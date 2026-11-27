@@ -8,6 +8,7 @@
 class gbGfxManager;
 class gbSceneGraph;
 class gbRenderEffect;
+class gbOctreeNode;
 struct gbRenderInfoObj;
 
 struct gbNodeMsgObj {
@@ -42,7 +43,7 @@ public:
     float TimeScale;             // +0x38 [14]: time scale (default 1.0)
     int bShow;                   // +0x3C [15]: visibility flag (default 1)
     int bDoShadow;               // +0x40 [16]: shadow enable flag
-    int field_44;                // +0x44 [17]: unknown
+    gbOctreeNode* pCullObj;      // +0x44 [17]: cull octree node (PDB+IDB agree; gbOctreeNode is engine-internal)
     gbVisNode* pCullPrev;        // +0x48 [18]: cull list prev
     gbVisNode* pCullNext;        // +0x4C [19]: cull list next
     float BlendParam;            // +0x50 [20]: blend value
