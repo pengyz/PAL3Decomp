@@ -414,51 +414,58 @@
   "0x178": {
    "name": "m_nTodo_178",
    "type": "int",
-   "source": "ida_gap_10refs | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "source": "边界定界20261128(#79)：命中指令 `0x46d347/0x46e447/0x4706a6/0x470727 lea ecx,[edi+0x178]` 的 edi 恒=esi+0x65cc（0x46d330/0x46e3db/0x47066f `lea edi,[esi+0x65cc]`）⇒ 真实基址=ml_ListProp+0xB8… 即绝对 0x6744=ml_ListProp(0x6474)+0x2D0，属 UIListBox 子对象内部；本偏移不是 PropUI 直属成员，不按此偏移定名。",
    "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
+   "access_spectrum": "zero_access",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
   },
   "0x190": {
    "name": "m_nTodo_190",
    "type": "int",
-   "source": "ida_gap_2refs | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "source": "边界定界20261128(#79)：20+ 条 PropUI 方法跨度内（VA+decomp size_bytes）0 命中，也无 ctor 写点 ⇒ 缺「谁分配/谁使用」证据，留白。",
    "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
+   "access_spectrum": "zero_access",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
   },
   "0x1f4": {
    "name": "m_nTodo_1F4",
    "type": "int",
-   "source": "ida_gap_4refs | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "source": "边界定界20261128(#79)：命中 `0x46fc3b/0x46fef0/0x46f20c/0x47014d mov ecx,[e+0x1f4]`，基址恒=esi+0x6104 ⇒ 真实绝对 0x62F8，落在 m_ScrollHB(0x6284,160B) 内部 +0x74；不是 PropUI 直属成员。",
    "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
+   "access_spectrum": "zero_access",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
   },
   "0x1f8": {
    "name": "m_nTodo_1F8",
    "type": "int",
-   "source": "ida_gap_4refs | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "source": "边界定界20261128(#79)：命中 `0x46fc33 cmp edi,[ebp+0x1f8]`/`0x46fee8`/`0x470145`，基址恒=esi+0x6104 ⇒ 真实绝对 0x62FC，m_ScrollHB 内部 +0x78，与 0x1f4 成对（上界比较）；不是 PropUI 直属成员。",
    "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
+   "access_spectrum": "zero_access",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
   },
   "0x22c": {
    "name": "m_nTodo_22C",
    "type": "int",
-   "source": "ida_gap_1refs | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "source": "边界定界20261128(#79)：20+ 条方法跨度内 0 命中；历史「1 ref」是立即数 0x22c 误配 ⇒ 缺任何访问证据，留白。",
    "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
+   "access_spectrum": "zero_access",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
   },
   "0x258": {
    "name": "m_nTodo_258",
    "type": "int",
-   "source": "ida_gap_2refs | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "source": "边界定界20261128(#79)：方法跨度内 0 命中，无 ctor 写点 ⇒ 留白。",
    "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
+   "access_spectrum": "zero_access",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
   },
   "0x260": {
    "name": "m_nTodo_260",
    "type": "int",
-   "source": "ida_gap_10refs | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "source": "边界定界20261128(#79)：命中 `0x46ff1d fild DWORD [eax+0x260]`、`0x46ff66 [edx+0x260]` 等，eax/edx 来自 `[esi+0x4008]`（m_pBuyListBase 的元素指针）⇒ 0x260 是堆列表元素结构的字段，不是 PropUI 成员；本偏移不成立。",
    "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
+   "access_spectrum": "zero_access",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
   },
   "0x264": {
    "name": "m_szItemTextA",
@@ -469,44 +476,50 @@
   "0x2d0": {
    "name": "m_nTodo_2D0",
    "type": "int",
-   "source": "ida_gap_5refs | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "source": "边界定界20261128(#79)：命中 `[edi+0x2d0]`，edi=esi+0x65cc ⇒ 真实绝对 0x689c=ml_ListProp+0x428；写入常量 0x20(InitUI)/0x18(InitPlayerList)，属 UIListBox 布局参数，不是 PropUI 直属成员。",
    "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
+   "access_spectrum": "zero_access",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
   },
   "0x2d4": {
    "name": "m_nTodo_2D4",
    "type": "int",
-   "source": "ida_gap_6refs | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "source": "边界定界20261128(#79)：同基址 ⇒ 真实 0x68a0=ml_ListProp+0x42C；常量 0x10/0x28 与 0x2d0 成对，属 UIListBox 布局参数。",
    "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
+   "access_spectrum": "zero_access",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
   },
   "0x2d8": {
    "name": "m_nTodo_2D8",
    "type": "int",
-   "source": "ida_gap_1refs | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "source": "边界定界20261128(#79)：`0x46d36b mov [edi+0x2d8],ebx` 清零，edi=esi+0x65cc ⇒ 真实 0x68a4=ml_ListProp+0x430。",
    "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
+   "access_spectrum": "zero_access",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
   },
   "0x2dc": {
    "name": "m_nTodo_2DC",
    "type": "int",
-   "source": "ida_gap_3refs | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "source": "边界定界20261128(#79)：`0x46d371` 清零、`0x4706b7/0x470702` 读，基址 esi+0x65cc ⇒ 真实 0x68a8=ml_ListProp+0x434。",
    "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
+   "access_spectrum": "zero_access",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
   },
   "0x2e0": {
    "name": "m_nTodo_2E0",
    "type": "int",
-   "source": "ida_gap_3refs | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "source": "边界定界20261128(#79)：`0x46e463 mov BYTE [edi+0x2e0],cl` 等三处字节访问，基址 esi+0x65cc ⇒ 真实 0x68ac=ml_ListProp+0x438，字节字段属 UIListBox（作 PalScript::OpenScript 的 pData 实参）。",
    "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
+   "access_spectrum": "zero_access",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
   },
   "0x320": {
    "name": "m_nTodo_320",
    "type": "int",
-   "source": "ida_gap_2refs | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "source": "边界定界20261128(#79)：方法跨度内 0 命中 ⇒ 留白。",
    "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
+   "access_spectrum": "zero_access",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
   },
   "0x43c": {
    "name": "m_SubTitleBBTY",
@@ -517,16 +530,18 @@
   "0x48c": {
    "name": "m_nTodo_48C",
    "type": "int",
-   "source": "ida_gap_1refs | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "source": "边界定界20261128(#79)：`0x46e217 mov DWORD [edi+0x48c],0xfffffffa`，edi=esi+0x6104 ⇒ 真实 0x6590=ml_ListProp+0x11C。",
    "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
+   "access_spectrum": "zero_access",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
   },
   "0x490": {
    "name": "m_nTodo_490",
    "type": "int",
-   "source": "ida_gap_1refs | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "source": "边界定界20261128(#79)：`0x46e221 mov [edi+0x490],0xa`，基址 0x6104 ⇒ 真实 0x6594=ml_ListProp+0x120，与 0x48c 成对。",
    "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
+   "access_spectrum": "zero_access",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
   },
   "0x564": {
    "name": "m_szItemTextB",
@@ -543,22 +558,25 @@
   "0x1118": {
    "name": "m_nTodo_1118",
    "type": "int",
-   "source": "ida_gap_3refs | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "source": "边界定界20261128(#79)：方法跨度内 0 命中 ⇒ 留白。",
    "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
+   "access_spectrum": "zero_access",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
   },
   "0x3648": {
    "name": "m_nTodo_3648",
    "type": "int",
-   "source": "ida_gap_1refs | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "source": "边界定界20261128(#79)：`0x46d17a lea ecx,[ebp+0x3648]` 而 ebp=esi+0x58（m_PropData 基）⇒ 真实绝对 0x36A0；下一个 DWORD 0x36A4 已是 m_nBuyListCap ⇒ 本偏移是基址 0x58 漏加产生的折算值，不是独立成员。",
    "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
+   "access_spectrum": "zero_access",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
   },
   "0x3650": {
    "name": "m_nTodo_3650",
    "type": "int",
-   "source": "ida_gap_1refs",
-   "evidence_level": "unverified"
+   "source": "边界定界20261128(#79)：`0x46d196 lea edi,[ebp+0x3650]`，ebp=esi+0x58 ⇒ 真实 0x36A8（m_nBuyListCap 之后 4B）；decomp 里 `*(&m_nTodo_3650+20)=0` 也指向 0x36A0 一线，属基址折算产物。",
+   "evidence_level": "unverified",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
   },
   "0x36a4": {
    "name": "m_nBuyListCap",
@@ -569,8 +587,9 @@
   "0x3c90": {
    "name": "m_nTodo_3C90",
    "type": "int",
-   "source": "ida_gap_1refs",
-   "evidence_level": "unverified"
+   "source": "边界定界20261128(#79)：`0x46d1b7 lea edi,[ebp+0x3c90]`，ebp=esi+0x58 ⇒ 真实 0x3CE8；该处 `memset(...,0x640)` 覆盖 0x3CE8..0x4328 与 m_bSelFlags@0x42D0 重叠 ⇒ 边界未闭合，需新探针（见文档 §3）。",
+   "evidence_level": "unverified",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
   },
   "0x4008": {
    "name": "m_pBuyListBase",
@@ -593,14 +612,16 @@
   "0x486c": {
    "name": "m_nTodo_486C",
    "type": "int",
-   "source": "ida_gap_1refs",
-   "evidence_level": "unverified"
+   "source": "边界定界20261128(#79)：`0x46ea84 mov [esi+0x486c],ecx`，esi=this ⇒ 绝对 0x486C 落在 m_Flag(UIStatic,0x47D4,160B) 内部 +0x98，属 UIStatic 运行期字段，不是 PropUI 直属成员。",
+   "evidence_level": "unverified",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
   },
   "0x4870": {
    "name": "m_nTodo_4870",
    "type": "int",
-   "source": "ida_gap_1refs",
-   "evidence_level": "unverified"
+   "source": "边界定界20261128(#79)：`0x46ea90 mov [esi+0x4870],eax` ⇒ 绝对 0x4870=m_Flag+0x9C，同属 UIStatic 内部字段。",
+   "evidence_level": "unverified",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
   },
   "0x559c": {
    "name": "m_EmbedSubPanel",
