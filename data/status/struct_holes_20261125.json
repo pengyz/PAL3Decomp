@@ -2,7 +2,7 @@
  "_meta": {
   "rule": "v3 对齐感知+四修：成员间/尾部 pad（VC6 char1/short2/其余4/double8）扣除后仅溢出计洞；尾部对齐含 bases；Win32 定尺寸拼写表；未知类型 offset 闭合兜底（unresolved 记账）；多态确证类 vptr 槽 [0,4) 豁免；无名字豁免；overlay 孪生单列",
   "classes_with_holes": 196,
-  "total_hole_bytes": 213151,
+  "total_hole_bytes": 201308,
   "total_holes": 893,
   "unresolved_type_members": 6,
   "vptr_exempt_classes": 56,
@@ -521,47 +521,6 @@
    ],
    "hole_bytes": 17260,
    "total_holes": 1
-  },
-  {
-   "cls": "StateUI",
-   "size": 171244,
-   "members": 66,
-   "bases": 1,
-   "holes": [
-    [
-     "0x49",
-     "0x118",
-     207
-    ],
-    [
-     "0x11254",
-     "0x115d4",
-     896
-    ],
-    [
-     "0x21554",
-     "0x218d4",
-     896
-    ],
-    [
-     "0x265cc",
-     "0x268ec",
-     800
-    ],
-    [
-     "0x27778",
-     "0x277d8",
-     96
-    ],
-    [
-     "0x278d0",
-     "0x29cec",
-     9244
-    ]
-   ],
-   "hole_bytes": 12139,
-   "total_holes": 6,
-   "vptr_slot_exempt": true
   },
   {
    "cls": "MainEquipUI",
@@ -3689,6 +3648,47 @@
    ],
    "hole_bytes": 308,
    "total_holes": 6
+  },
+  {
+   "cls": "StateUI",
+   "size": 171244,
+   "members": 20,
+   "bases": 1,
+   "holes": [
+    [
+     "0x11b0",
+     "0x11c0",
+     16
+    ],
+    [
+     "0x25b88",
+     "0x25c08",
+     128
+    ],
+    [
+     "0x25c38",
+     "0x25c48",
+     16
+    ],
+    [
+     "0x26398",
+     "0x263ac",
+     20
+    ],
+    [
+     "0x2699c",
+     "0x269f0",
+     84
+    ],
+    [
+     "0x27340",
+     "0x27360",
+     32
+    ]
+   ],
+   "hole_bytes": 296,
+   "total_holes": 6,
+   "vptr_slot_exempt": true
   },
   {
    "cls": "tagSkillCountBlock",

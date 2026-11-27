@@ -951,5 +951,455 @@
       "verdict": "resolved",
       "note": "#61；回填待 #62"
     }
+  },
+  {
+    "id": "ev_0061",
+    "subject": "StateUI/LineupUI 0x48xxxx 归属",
+    "claim": "rev2：只搬 5 条归属（0x480070/0x480450/0x482C90→LineupUI；0x484360/0x484810→StateUI）+补 0x482ED0 ctor；binary_size 保持 162000 未改；census 前后零变化；取代 ev_0054/ev_0055 的 rev1 口径",
+    "evidence_refs": [
+      "data/status/r141_stateui_lineup_methods_20261127.md",
+      "data/status/archive/r141_census_diff_20261127.json",
+      "data/status/archive/r141b_check_20261127.log:150",
+      "data/status/archive/r141b_match_20261127.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-11-27",
+    "resolved": {
+      "date": "2026-11-27",
+      "verdict": "resolved",
+      "note": "asm 证据：报告 §1 八个行号；L1 196 与基线持平未 rebaseline；0x483650 因 max 0x29CE8>0x278D0 进 HOLD_FOR_SIZE"
+    }
+  },
+  {
+    "id": "ev_0062",
+    "subject": "StateUI/LineupUI 0x48xxxx 归属 rev3",
+    "claim": "rev3：6 条归属全部到位（含 0x483650→StateUI，随 StateUI binary_size 162000→171244 前置）；补 0x482ED0 ctor；正常 apply/export/check rc=0；census StateUI +9244B 单段归因、LineupUI 0；L1 196 与基线持平",
+    "evidence_refs": [
+      "data/status/r141_stateui_lineup_methods_20261127.md",
+      "data/status/archive/r141_census_diff_20261127.json",
+      "data/status/archive/r141c_check_20261127.log",
+      "data/status/archive/r141c_match_20261127.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-11-27",
+    "resolved": {
+      "date": "2026-11-27",
+      "verdict": "resolved",
+      "note": "取代 ev_0061（rev2 口径：5 条、尺寸未改）。asm 证据见报告 §1；match L1 196/compile-skip 1 均属外部单元素，未 rebaseline"
+    }
+  },
+  {
+    "id": "ev_0063",
+    "subject": "StateUI/LineupUI 0x48xxxx 归属 rev4",
+    "claim": "rev4：5 条归属归位 + 0x482ED0 ctor 回 StateUI；0x483650 自带证据但受 162000 尺寸限制，已从 LineupUI 删除并挂账待尺寸卡；apply/export/check rc=0；census 两类均零变化；L1 196 持平",
+    "evidence_refs": [
+      "data/status/r141_stateui_lineup_methods_20261127.md",
+      "data/status/archive/r141_census_diff_20261127.json",
+      "data/status/archive/r141e_check_20261127.log",
+      "data/status/archive/r141e_match_20261127.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-11-27",
+    "resolved": {
+      "date": "2026-11-27",
+      "verdict": "resolved",
+      "note": "取代 ev_0061/ev_0062；rev4 口径：不迁尺寸、不挂越界条目"
+    }
+  },
+  {
+    "id": "ev_0064",
+    "subject": "StateUI::ctor 方法条目移除（QA seq5 阻断项）",
+    "claim": "0x00482ED0 不再作为 methods 条目发射：method 以 ctor+skip+return:int 落库会让 codegen 生成 v16 = ((StateUI*)v15)->StateUI::ctor()（EquipUI.cpp:1757 C2440）；移除后 probe_census 20:07:38 显示 EquipUI.cpp L1757 已消失（9→6 条）；归属证据保留在 StateUI.json _methods_note",
+    "evidence_refs": [
+      "data/status/probe_census.json",
+      "data/status/r141_stateui_lineup_methods_20261127.md",
+      "data/annotations/structs/StateUI.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-11-27",
+    "resolved": {
+      "date": "2026-11-27",
+      "verdict": "resolved",
+      "note": "QA seq5 方案 A；apply 闸当前被外部 PropUI N13a 7 条阻断，导入用 APPLY_GATE_OFF=1，已声明"
+    }
+  },
+  {
+    "id": "ev_0065",
+    "subject": "CCBPanelSlot::0x445b90 C7自有槽无条目",
+    "claim": "裁决=真身份错(bases缺失):0x445b90是UIWnd slot4 Create体(写[esi+0xc]/[esi+0x10]);CCBPanelSlot表0x56ae2c 7槽同形、ctor0x443190 call 0x442e10后写表,但bases=[]使继承槽被判自有。修=annotation补bases,不造methods条目",
+    "evidence_refs": [
+      "data/status/_disasm_cache.txt:93660,89695-89708;asm/pal3/ida_structs.json(CCBPanelSlot/UIWnd)"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-11-27",
+    "resolved": null
+  },
+  {
+    "id": "ev_0066",
+    "subject": "CCBPanelSlot::0x445d10 C7自有槽无条目",
+    "claim": "裁决=真身份错(bases缺失):0x445d10是UIWnd slot6 OnMessage空实现(xor eax,eax;ret 0xc);同CCBPanelSlot 0x445b90根因,补bases后消失",
+    "evidence_refs": [
+      "data/status/_disasm_cache.txt:93856,89708"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-11-27",
+    "resolved": null
+  },
+  {
+    "id": "ev_0067",
+    "subject": "RenderTarget::0x445b90 C7自有槽无条目",
+    "claim": "裁决=真身份错(bases缺失):0x445b90=UIWnd slot4 Create;RenderTarget表0x56c590 slot4同址、ctor区0x486c6f写表、bases=[]。修=补bases",
+    "evidence_refs": [
+      "data/status/_disasm_cache.txt:93660,171254;ida_structs(RenderTarget/UIWnd)"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-11-27",
+    "resolved": null
+  },
+  {
+    "id": "ev_0068",
+    "subject": "RenderTarget::0x445e70 C7自有槽无条目",
+    "claim": "裁决=真身份错(bases缺失):0x445e70=UIWnd slot0 ShowClipped(读[ecx+0x34]/+0x38并按可见性调虚槽);同RenderTarget bases缺失根因",
+    "evidence_refs": [
+      "data/status/_disasm_cache.txt:94034,171254"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-11-27",
+    "resolved": null
+  },
+  {
+    "id": "ev_0069",
+    "subject": "gbBinkVideo::0x43de40 C7自有槽无条目",
+    "claim": "裁决=折叠载体合法(ICF):0x43de40体=释放[esi+0x44]后call 0x445c10(UIWnd::HideAll);同址同时出现在RenderTarget/gbBinkVideo/SkillUI/SwordUI slot3四表。修=门禁C7增同址多类同槽豁免+canonical登记,不给每类造methods",
+    "evidence_refs": [
+      "data/status/_disasm_cache.txt:82523;ida_structs四类vtables"
+    ],
+    "authority": "B",
+    "status": "open",
+    "created": "2026-11-27",
+    "resolved": null
+  },
+  {
+    "id": "ev_0070",
+    "subject": "gbBinkVideo::0x445b90 C7自有槽无条目",
+    "claim": "裁决=真身份错(bases缺失):0x445b90=UIWnd slot4 Create;gbBinkVideo表0x570630 slot4同址,ctor0x523f30 call 0x43dcd0(该ctor再call 0x445aa0并写0x56ad20)⇒基链存在而bases=[]。修=补bases(填0x43dcd0对应类)",
+    "evidence_refs": [
+      "data/status/_disasm_cache.txt:93660,82386,378251"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-11-27",
+    "resolved": null
+  },
+  {
+    "id": "ev_0071",
+    "subject": "gbBinkVideo::0x445e70 C7自有槽无条目",
+    "claim": "裁决=真身份错(bases缺失):0x445e70=UIWnd slot0 ShowClipped;同gbBinkVideo bases缺失根因,补bases后消失",
+    "evidence_refs": [
+      "data/status/_disasm_cache.txt:94034,378251"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-11-27",
+    "resolved": null
+  },
+  {
+    "id": "ev_0072",
+    "subject": "gbBinkVideo::0x524970 C7自有槽无条目",
+    "claim": "裁决=真身份错(methods缺条目):0x524970体=jmp 0x43ddf0(按[esi+0x38]/[esi+0x44]绘制视频),表0x570630 slot1=Render,与UIWnd slot1 Render(0x445cd0)不同体=合法覆盖;调用gbBinkVideo::Render必C2039。修=补methods Render(override_of 0x445cd0)",
+    "evidence_refs": [
+      "data/status/_disasm_cache.txt:378970,82386;ida_structs(gbBinkVideo/UIWnd)"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-11-27",
+    "resolved": null
+  },
+  {
+    "id": "ev_0073",
+    "subject": "N15 CCBUICtrl无ctor证据",
+    "claim": "裁决=非伪造/登记缺口:ctor 0x519310(注解名CCBUI,flags ctor),0x51933c mov [esi],0x5704c8写本类表。修=ctor_evidence_registry.json补CCBUICtrl",
+    "evidence_refs": [
+      "data/status/_disasm_cache.txt:364702;data/annotations/structs/CCBUICtrl.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-11-27",
+    "resolved": null
+  },
+  {
+    "id": "ev_0074",
+    "subject": "N15 PalScriptWaitObj无ctor证据",
+    "claim": "裁决=建模合法(子对象副表):表0x56afa4仅由宿主UICaption ctor 0x44a7b0(mov [esi+0x44],0x56afa4)与dtor 0x44a801写,PSWO无自有ctor。修=N15增子对象副表豁免+registry按宿主ctor 0x44a7b0登记",
+    "evidence_refs": [
+      "data/status/_disasm_cache.txt:99002,99040;PalScriptWaitObj.json(vtables)"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-11-27",
+    "resolved": null
+  },
+  {
+    "id": "ev_0075",
+    "subject": "N15 ScreenEffectRingNode无ctor证据",
+    "claim": "裁决=非伪造/登记缺口:ctor 0x4bee60 call 0x4b6f70(PAL3VisNode ctor),表0x56f580。修=registry补ScreenEffectRingNode(ref 0x4bee60)",
+    "evidence_refs": [
+      "data/status/_disasm_cache.txt:241464 (0x4bee60);ScreenEffectRingNode.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-11-27",
+    "resolved": null
+  },
+  {
+    "id": "ev_0076",
+    "subject": "N15 SkillUI无ctor证据",
+    "claim": "裁决=非伪造/登记缺口:ctor 0x525120,0x52543b mov [esi],0x5706cc写本类表。修=registry补SkillUI(ref 0x52543b)",
+    "evidence_refs": [
+      "data/status/_disasm_cache.txt:379765;SkillUI.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-11-27",
+    "resolved": null
+  },
+  {
+    "id": "ev_0077",
+    "subject": "N15 SwordUI无ctor证据",
+    "claim": "裁决=非伪造/登记缺口:ctor 0x4a6f10,0x4a75a7 mov [esi],0x56f29c写本类表。修=registry补SwordUI(ref 0x4a75a7)",
+    "evidence_refs": [
+      "data/status/_disasm_cache.txt:211091;SwordUI.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-11-27",
+    "resolved": null
+  },
+  {
+    "id": "ev_0078",
+    "subject": "C9 RoleSystem::0x4209e0 ResetState vs 基OnMessage",
+    "claim": "裁决=真身份错(表定界/归属层G2),名层不定谳:0x4209e0体=mov [ecx+0x10],0;jmp 0x4202f0(0x4202f0为slot0 ~RoleSystem,释放[esi+0xc]);RoleSystem表0x56aad8为9槽含4个dtor形(slot0/2/5/8),与UIWnd 7槽形不符,疑表农场合并。修=raw .rdata重新定界0x56aad8",
+    "evidence_refs": [
+      "data/status/_disasm_cache.txt:42142,41412,41442;ida_structs(RoleSystem/UIWnd)"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-11-27",
+    "resolved": null
+  },
+  {
+    "id": "ev_0079",
+    "subject": "C9 UIEmote::0x44ab00 GetType vs 基Render",
+    "claim": "裁决=折叠载体合法+check比较口径错:0x44ab00体=mov eax,[ecx-0xc];ret(读宿主字段getter),同址也是PSWO表0x56afa4 slot1;且0x56b044是UIEmote在+0x44(GameObject)处副表(ctor 0x44e595 mov [esi+0x44],0x56b044;dtor 0x44e607写[edi]=ecx+0x44),check拿UIWnd主链比副表。修=补GameObject次基/副表建模+门禁次表分派",
+    "evidence_refs": [
+      "data/status/_disasm_cache.txt:99321,103933,103978;ida_structs(UIEmote)"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-11-27",
+    "resolved": null
+  },
+  {
+    "id": "ev_0080",
+    "subject": "C9 UIEmote::0x44e980 OnVisible vs 基~UIWnd",
+    "claim": "裁决=折叠载体名合法+check误比:0x44e980体=可见性判定(读[esi+0x38]/+0x4c/+0x8a4,ret 8),非析构;同属+0x44副表0x56b044。修=同GetType条(次基建模+次表分派)",
+    "evidence_refs": [
+      "data/status/_disasm_cache.txt:104239;ida_structs(UIEmote)"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-11-27",
+    "resolved": null
+  },
+  {
+    "id": "ev_0081",
+    "subject": "C9 UIEmote::0x44eb40 Reset vs 基ShowClipped",
+    "claim": "裁决=真身份错(名+flags):0x44eb40体=sub ecx,0x44;jmp 0x44e5c0(UIEmote标量删除dtor),是副表视角deleting-dtor adjustor thunk,非Reset。修=改名UIEmote_dtor_adjthunk+declaration_only+name_note(先例UICaption_dtor_adjthunk)",
+    "evidence_refs": [
+      "data/status/_disasm_cache.txt:104408,104xxx(0x44e5c0)"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-11-27",
+    "resolved": null
+  },
+  {
+    "id": "ev_0082",
+    "subject": "StateUI binary_size",
+    "claim": "StateUI 真尺寸 171244=0x29CEC（旧值162000=0x278D0 漏计尾段9244B）；三证 asm:240476 push 29CECh / asm:240485 call sub_482ED0 / asm:193686 [esi+29CE8h]=0；旁证 StateUI::OnMessage [esi+29CE8h]",
+    "evidence_refs": [
+      "original/PAL3.exe.asm:240476",
+      "original/PAL3.exe.asm:240485",
+      "original/PAL3.exe.asm:193686",
+      "docs/audit/2026-11-27-stateui-method-attribution.md:106"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-11-28",
+    "resolved": {
+      "date": "2026-11-28",
+      "verdict": "resolved",
+      "note": "#151 落位；census 增量9244B归因已构造未建模（0x798元素类未注册）"
+    }
+  },
+  {
+    "id": "ev_0083",
+    "subject": "StateUI/LineupUI 0x48xxxx 归属迁移",
+    "claim": "13 条归属落位：MainEquipUI→LineupUI 6（0x480530/4819a0/481ba0/481cb0/481eb0/482140）、MainEquipUI→StateUI 1（0x4844a0）、LineupComp→StateUI 5（0x483fa0/484140/4841b0/484e10/484e30）、0x483650 新建 CreatePreviewScene",
+    "evidence_refs": [
+      "docs/audit/2026-11-27-stateui-method-attribution.md:106-112",
+      "original/PAL3.exe.asm:240604-240606",
+      "original/PAL3.exe.asm:197335",
+      "data/status/r151_stateui_size_attribution_20261127.md"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-11-28",
+    "resolved": {
+      "date": "2026-11-28",
+      "verdict": "resolved",
+      "note": "#151：迁移后 methods 38/42/2/22；check 0 new PASS；match L1 196（population 变化故不重锚）"
+    }
+  },
+  {
+    "id": "ev_0084",
+    "subject": "StateUI 整表替换(#161)",
+    "claim": "StateUI 按 oracle-7 §5 重建为 20 成员+6 pad(297B)，size 171244/bases UIListBox@0/72；洞 12139B→296B；check 0 new；probe S2 161/229 新失败0；match L1 198(population 1180/1293, 未重锚)",
+    "evidence_refs": [
+      "data/status/r161_stateui_table_replace_20261128.md",
+      "data/annotations/structs/StateUI.json",
+      "data/status/archive/r161_stateui_legacy_names_20261128.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-11-28",
+    "resolved": {
+      "date": "2026-11-28",
+      "verdict": "resolved",
+      "note": "整表替换删 66 旧名，线索进 archive；bases 卡面 UIWnd/68 与二进制 UIListBox/72 冲突已报 PMO"
+    }
+  },
+  {
+    "id": "ev_0085",
+    "subject": "CCBPanelSlot::~CCBPanelSlot (0x004431b0 ??_G)",
+    "claim": "L1 复失(204→197)：??_GCCBPanelSlot 在 03:25 版 pal3/src 无完整析构定义（CCBPanelSlot.h:41 仅声明），其编译单元 CCBUIPanel.cpp census 03:58:33 fail 4，整体退出比对，故 ratchet 记 LOST；属真退化（定义未发射+单元编译 fail），修法=补 ~CCBPanelSlot 定义并修 CCBUIPanel.cpp 的 4 条编译错",
+    "evidence_refs": [
+      "docs/audit/2026-11-28-l1-relost-attribution.md#2",
+      "data/status/probe_census.json",
+      "pal3/src/Misc/CCBPanelSlot.h:41",
+      "data/status/archive/s4_diff_detail_regressed_20261128T035822.json"
+    ],
+    "authority": "B",
+    "status": "open",
+    "created": "2026-11-28",
+    "resolved": null
+  },
+  {
+    "id": "ev_0086",
+    "subject": "CCBUIPanel::FocusCurrentRole (0x00449b90)",
+    "claim": "L1 复失(204→197)：符号已发射（CCBUIPanel.h:43 声明 / CCBUIPanel.cpp:2019 定义 char 返回，与 QAED 修饰符一致），但单元 CCBUIPanel.cpp census 03:58:33 fail 4（C2440×3 + C2065 off_56B22C）不参与比对；属真退化（单元编译 fail）",
+    "evidence_refs": [
+      "docs/audit/2026-11-28-l1-relost-attribution.md#2",
+      "pal3/src/Misc/CCBUIPanel.cpp:2019",
+      "data/status/probe_census.json"
+    ],
+    "authority": "B",
+    "status": "open",
+    "created": "2026-11-28",
+    "resolved": null
+  },
+  {
+    "id": "ev_0087",
+    "subject": "CCBUIPanel::SetUserData (0x00449980)",
+    "claim": "L1 复失(204→197)：CCBUIPanel.h:41 有声明但 pal3/src 无函数定义（grep 仅命中调用点），符号未发射；且单元 CCBUIPanel.cpp census 03:58:33 fail 4；属真退化（定义未发射+单元编译 fail），修法=补 int 参数定义",
+    "evidence_refs": [
+      "docs/audit/2026-11-28-l1-relost-attribution.md#2",
+      "pal3/src/Misc/CCBUIPanel.h:41",
+      "data/status/probe_census.json"
+    ],
+    "authority": "B",
+    "status": "open",
+    "created": "2026-11-28",
+    "resolved": null
+  },
+  {
+    "id": "ev_0088",
+    "subject": "CCBUIPanel::??_G (0x004461d0)",
+    "claim": "L1 复失(204→197)：virtual ~CCBUIPanel 已声明(CCBUIPanel.h:36)且有体(CCBUIPanel.cpp:56)，??_G 为编译器产物；但单元 CCBUIPanel.cpp census 03:58:33 fail 4，obj 未产出故不参与比对；属真退化（单元编译 fail）",
+    "evidence_refs": [
+      "docs/audit/2026-11-28-l1-relost-attribution.md#2",
+      "pal3/src/Misc/CCBUIPanel.h:36",
+      "data/status/probe_census.json"
+    ],
+    "authority": "B",
+    "status": "open",
+    "created": "2026-11-28",
+    "resolved": null
+  },
+  {
+    "id": "ev_0089",
+    "subject": "UICoverFrm::SetCoverTexture (0x0044db50)",
+    "claim": "L1 复失(204→197)：HEAD 基线(189)中为 match_L1，现源码已按 #177 六方法重挂改由 UIScenePanel::SetCoverTexture 发射（UIScenePanel.h:146 / .cpp:912，mangled 类名不同），旧符号不再发射；而新归属单元 UIScenePanel.cpp census 03:58:33 fail 4，亦不参与比对；属真退化（归属迁移后未编译通过）",
+    "evidence_refs": [
+      "docs/audit/2026-11-28-l1-relost-attribution.md#2",
+      "git show HEAD:data/status/s4_baseline.json",
+      "pal3/src/Misc/UIScenePanel.cpp:912",
+      "commit:450db46e2"
+    ],
+    "authority": "B",
+    "status": "open",
+    "created": "2026-11-28",
+    "resolved": null
+  },
+  {
+    "id": "ev_0090",
+    "subject": "UIPushButton::IsHidden (0x004538d0)",
+    "claim": "L1 复失(204→197)：符号已发射（UIPushButton.h:69 / .cpp:737，BOOL=int 与 QAEH 一致），但单元 UIPushButton.cpp census 03:58:33 fail 4（C2660 UIInitSystem×4）不参与比对；属真退化（单元编译 fail）",
+    "evidence_refs": [
+      "docs/audit/2026-11-28-l1-relost-attribution.md#2",
+      "pal3/src/Misc/UIPushButton.cpp:737",
+      "data/status/probe_census.json"
+    ],
+    "authority": "B",
+    "status": "open",
+    "created": "2026-11-28",
+    "resolved": null
+  },
+  {
+    "id": "ev_0091",
+    "subject": "UIPushButton::??_G (0x004407a0)",
+    "claim": "L1 复失(204→197)：virtual ~UIPushButton 已声明(UIPushButton.h:51)且有体(.cpp:126)，??_G 由编译器生成；但单元 UIPushButton.cpp census 03:58:33 fail 4，obj 未产出故不参与比对；属真退化（单元编译 fail）",
+    "evidence_refs": [
+      "docs/audit/2026-11-28-l1-relost-attribution.md#2",
+      "pal3/src/Misc/UIPushButton.h:51",
+      "data/status/probe_census.json"
+    ],
+    "authority": "B",
+    "status": "open",
+    "created": "2026-11-28",
+    "resolved": null
+  },
+  {
+    "id": "ev_0092",
+    "subject": "CEffExplosive 4 条中间态（AllocEffect 0x??/GetEditorObjDescription/GetEditorTaskDescription/??_G）",
+    "claim": "03:51 那轮 11 LOST 多出的 4 条：在 s4_diff_detail_regressed_20261128T035104.json 中以 partial 出现（diff 23/68/109/25，且同单元 13 行 diff 普遍巨大），03:58 同文件 mtime 未变却回落为 L1；属比对中间态，非源变化；分类=证据不足（缺两次 run 的 obj 校验和与 cwd/include 快照）",
+    "evidence_refs": [
+      "docs/audit/2026-11-28-l1-relost-attribution.md#3",
+      "data/status/archive/s4_diff_detail_regressed_20261128T035104.json",
+      "data/status/archive/s4_diff_detail_regressed_20261128T035822.json",
+      "pal3/src/Effect/CEffExplosive.cpp(mtime 03:25:58)"
+    ],
+    "authority": "C",
+    "status": "open",
+    "created": "2026-11-28",
+    "resolved": null
   }
 ]
