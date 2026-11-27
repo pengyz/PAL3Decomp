@@ -204,3 +204,31 @@ data/status/baselines/2*.json
 # [目录组织 20261123] ghidra_track 实验产物不入库(可再生)
 experiments/ghidra_track/out/
 experiments/ghidra_track/config/parser-errors.log
+
+# [2026-11-28 #174] 生成物版本化收敛：只忽略「纯再生且无卡引用」的个体文件
+# 判据与例外清单见 docs/specs/2026-11-28-artifact-versioning-policy.md
+# 1) 退役的 IDA 数据库备份（88MB，已被原库取代；#170 §3 建议忽略）
+original/PAL3.exe.i64.bak-20261125-retire
+# 2) 一次性 basefix 运行日志（pipeline/_logs 下 loop_*.log 是跟踪基线，其余按此形忽略）
+pipeline/_logs/*_basefix_*.log
+
+# [2026-11-28 #180] data/status/archive 再生日志与一次性快照（逐条窄模式）
+# 判据：#179 只读分类（archive 229 项 = 146 .log + 83 快照；#177 在飞后 235 项 = 146 log + 89 快照）
+# 硬约束：每条模式 `git ls-files data/status` 交集为 0（实测 0 条已跟踪文件被藏）
+data/status/archive/*.log
+data/status/archive/probe_census_after_*.json
+data/status/archive/struct_holes_after_*.json
+data/status/archive/struct_holes_before_*.json
+data/status/archive/s4_lost_*
+data/status/archive/*_census_diff_*.json
+data/status/archive/r8_t*_*
+data/status/archive/r7_t*_*
+data/status/archive/r6_t*_*
+data/status/archive/r141_*
+data/status/archive/r5_*
+data/status/archive/r4_*
+# 注：`s4_diff_detail_regressed_*` 刻意不加——同名形状已有 39 个已跟踪文件，
+# 加规则会把它们从跟踪中藏掉（交集 39≠0），这 39 个新快照留给 #179 提交。
+# 反例外：`r177_*.log` 是 #177 已入库的门禁原始输出（7 条，见 git show 9faa4b848/cf2c4c56b），
+# 上面 `archive/*.log` 规则不作用于它们，避免把已跟踪文件藏掉。
+!data/status/archive/r177_*.log
