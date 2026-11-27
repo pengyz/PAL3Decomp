@@ -1,6 +1,6 @@
 {
  "name": "C2DSpark_tagSpark",
- "binary_size": 48,
+ "binary_size": 44,
  "known_members": {
   "0x0": {
    "name": "pTexture1",
@@ -67,14 +67,9 @@
    "type": "int",
    "source": "| normalize_key: 0x28 -> 40",
    "evidence_level": "unverified"
-  },
-  "0x2c": {
-   "name": "pRenderEffect",
-   "type": "int",
-   "source": "| normalize_key: 0x2C -> 44",
-   "evidence_level": "unverified"
   }
  },
  "note": "C2DSpark nested struct, originally C2DSpark::tagSpark. Size=48 from array stride (24576/512).",
- "methods": {}
+ "methods": {},
+ "binary_size_source": "#73：`rep movsd` 11×dword=44B；0x2c 的 pRenderEffect 是 48 反推留下的第 12 个 dword，按 44B 元素不存在。"
 }

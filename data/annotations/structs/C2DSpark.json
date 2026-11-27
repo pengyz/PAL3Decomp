@@ -1,6 +1,6 @@
 {
  "name": "C2DSpark",
- "binary_size": 24688,
+ "binary_size": 22640,
  "known_members": {
   "0x0": {
    "name": "m_Spark",
@@ -8,115 +8,115 @@
    "source": "annotation",
    "evidence_level": "unverified"
   },
-  "0x6000": {
+  "0x5800": {
    "name": "m_fDisplayWidth",
    "type": "float",
    "source": "annotation",
    "evidence_level": "unverified"
   },
-  "0x6004": {
+  "0x5804": {
    "name": "m_fDisplayHeight",
    "type": "float",
    "source": "annotation",
    "evidence_level": "unverified"
   },
-  "0x6008": {
+  "0x5808": {
    "name": "m_nCurrentSpark",
    "type": "int",
    "source": "annotation",
    "evidence_level": "unverified"
   },
-  "0x600c": {
+  "0x580c": {
    "name": "m_fBigLum",
    "type": "float",
    "source": "annotation",
    "evidence_level": "unverified"
   },
-  "0x6010": {
+  "0x5810": {
    "name": "m_nBigLumX",
    "type": "int",
    "source": "annotation",
    "evidence_level": "unverified"
   },
-  "0x6014": {
+  "0x5814": {
    "name": "m_nBigLumY",
    "type": "int",
    "source": "annotation",
    "evidence_level": "unverified"
   },
-  "0x6018": {
+  "0x5818": {
    "name": "m_bMouseTrack",
    "type": "BYTE",
    "source": "annotation",
    "evidence_level": "unverified"
   },
-  "0x601c": {
+  "0x581c": {
    "name": "m_pAdditiveBlend",
    "type": "gbRenderEffect *",
    "source": "annotation",
    "evidence_level": "unverified"
   },
-  "0x6020": {
+  "0x5820": {
    "name": "m_pRedBig",
    "type": "gbTexture *",
    "source": "annotation",
    "evidence_level": "unverified"
   },
-  "0x6024": {
+  "0x5824": {
    "name": "m_pRedBigArray",
    "type": "gbTextureArray *",
    "source": "annotation",
    "evidence_level": "unverified"
   },
-  "0x6028": {
+  "0x5828": {
    "name": "m_pBlue16",
    "type": "gbTexture *",
    "source": "annotation",
    "evidence_level": "unverified"
   },
-  "0x602c": {
+  "0x582c": {
    "name": "m_pBlue16Array",
    "type": "gbTextureArray *",
    "source": "annotation",
    "evidence_level": "unverified"
   },
-  "0x6030": {
+  "0x5830": {
    "name": "m_pGreen16",
    "type": "gbTexture *",
    "source": "annotation",
    "evidence_level": "unverified"
   },
-  "0x6034": {
+  "0x5834": {
    "name": "m_pGreen16Array",
    "type": "gbTextureArray *",
    "source": "annotation",
    "evidence_level": "unverified"
   },
-  "0x6038": {
+  "0x5838": {
    "name": "m_pRed16",
    "type": "gbTexture *",
    "source": "annotation",
    "evidence_level": "unverified"
   },
-  "0x603c": {
+  "0x583c": {
    "name": "m_pRed16Array",
    "type": "gbTextureArray *",
    "source": "annotation",
    "evidence_level": "unverified"
   },
-  "0x6040": {
+  "0x5840": {
    "name": "m_pYellow16",
    "type": "gbTexture *",
    "source": "annotation",
    "evidence_level": "unverified"
   },
-  "0x6044": {
+  "0x5844": {
    "name": "m_pYellow16Array",
    "type": "gbTextureArray *",
    "source": "annotation",
    "evidence_level": "unverified"
   },
-  "0x6048": {
+  "0x5848": {
    "name": "m_Quad",
    "type": "gbUIQuad",
    "source": "annotation",
@@ -296,5 +296,6 @@
    },
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(Render): int(vo"
   }
- }
+ },
+ "binary_size_source": "三证：#73 定谳 + asm:413627 唯一 `push 5870h`；ctor `rep stosd 0x161C`(22640B) 清零；元素 44B（stride 0x2C 三处循环互证、`rep movsd` 11×dword、(22640−112)/44=512 整数）；尾 `m_Quad@0x5848`+0x28=0x5870 收口。旧值 24,688 = 512×48+112，48 是按 24576/512 反推的元素尺寸，多算 2,048B。"
 }
