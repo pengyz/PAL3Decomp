@@ -81,3 +81,34 @@ python3 pipeline/cli.py probe all         # 新失败 0
 python3 pipeline/cli.py match             # L1 197
 ```
 ICE 复现：`cl /nologo /TP /c /W3 /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /GX /GR /MT /Gd pal3/src/Combat/CCBCamControl.cpp` → C1001 @1208。
+
+## §9 验收退回后的处置（2026-11-28 03:50）
+
+### 9.1 提交夹带 #165 在飞改动 —— 已修
+
+白砚 thread seq5 指出的问题成立：`450db46e2` 把工作树里 #165 未提交的 57 处 `name_note` 与 `0x48/0x4c` 的 `int→float` 改名改类型一并带入库。
+
+修法（`9faa4b848`）：以 `450db46e2^` 的 `UIScenePanel.json` 为基，只把 `methods` 字段换成当前值（新增 3 条），生成 blob 后 `git update-index --cacheinfo` 提交；工作树保持 #165 的改动未提交。
+
+复核（可复跑）：
+
+```
+python3 - <<'PY'
+import json,subprocess
+def at(r): return json.loads(subprocess.run(['git','show',f'{r}:data/annotations/structs/UIScenePanel.json'],capture_output=True,text=True).stdout)
+pre,head=at('450db46e2^'),at('HEAD')
+print(sorted(set(head['methods'])-set(pre['methods'])))            # ['0x0044c840','0x0044c8a0','0x0044db50']
+print(json.dumps(pre['known_members'],sort_keys=True)==json.dumps(head['known_members'],sort_keys=True))  # True
+print({k for k in pre if k!='methods' and json.dumps(pre[k],sort_keys=True)!=json.dumps(head.get(k),sort_keys=True)})  # set()
+PY
+git show 9faa4b848 -- data/annotations/structs/UIScenePanel.json | grep -cE '^\+.*name_note'   # 0
+git diff HEAD -- data/annotations/structs/UIScenePanel.json | grep -cE '^[-+].*name_note'      # 57（仍在工作树，#165 正主）
+```
+
+`450db46e2` message 里「尺寸/类型/成员未动」的表述作废，以 `9faa4b848` 为准。
+
+### 9.2 卡面第 3 条与第 1 条的写面冲突 —— 待 PMO 改口径
+
+- item1 要求「重挂（写清新宿主 + 写表/槽位证据）」；item3 写「只碰 `structs/UICoverFrm.json`、`functions/`、`data/status/`、`docs/specs/`，不碰其它类的 json」。重挂六方法里有五条宿主是 `UIScenePanel`(3)/`UIGameFrm`(1)/`SkillUI`(1)，必然写这三个 json 的 `methods`。
+- 建议口径（白砚在 seq5 也如此建议）：把 item3 改为「目标宿主类的 `methods` 字段可写（只限方法增删，不得改 `known_members`/`binary_size`/`bases`）」。本卡实际 diff 仅 methods，可逐键核对。
+- 若 PMO 不改口径，本卡只能退化为「删除 + 留证」形（六条从 UICoverFrm 删除、证据写 `name_note`，不落宿主），届时 L1 与 S2 的读数需重测，洞面不动。
