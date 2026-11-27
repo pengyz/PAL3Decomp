@@ -1,0 +1,199 @@
+S1 headers: 743/766 ok  (76s)
+  FAIL pal3/src/Misc/CPKTableU.h                C2011: 'CPKTableU' : 'union' type redefinition
+  FAIL pal3/src/Misc/DICOLORSET.h               C2371: 'DICOLORSET' : redefinition; different basic types
+  FAIL pal3/src/Misc/DIDEVCAPS.h                C2011: 'DIDEVCAPS' : 'struct' type redefinition
+  FAIL pal3/src/Misc/DIDEVICEINSTANCEA.h        C2011: 'DIDEVICEINSTANCEA' : 'struct' type redefinition
+  FAIL pal3/src/Misc/DIDEVICEOBJECTDATA.h       C2011: 'DIDEVICEOBJECTDATA' : 'struct' type redefinition
+  FAIL pal3/src/Misc/DIDEVICEOBJECTINSTANCEA.h  C2011: 'DIDEVICEOBJECTINSTANCEA' : 'struct' type redefinition
+  FAIL pal3/src/Misc/DIEFFECT.h                 C2011: 'DIEFFECT' : 'struct' type redefinition
+  FAIL pal3/src/Misc/DIEFFECTINFOA.h            C2011: 'DIEFFECTINFOA' : 'struct' type redefinition
+  FAIL pal3/src/Misc/DIEFFESCAPE.h              C2011: 'DIEFFESCAPE' : 'struct' type redefinition
+  FAIL pal3/src/Misc/DIENVELOPE.h               C2011: 'DIENVELOPE' : 'struct' type redefinition
+  FAIL pal3/src/Misc/DIFILEEFFECT.h             C2011: 'DIFILEEFFECT' : 'struct' type redefinition
+  FAIL pal3/src/Misc/DIPROPDWORD.h              C2011: 'DIPROPHEADER' : 'struct' type redefinition
+  FAIL pal3/src/Misc/DIPROPHEADER.h             C2011: 'DIPROPHEADER' : 'struct' type redefinition
+  FAIL pal3/src/Misc/PlayerAtt.h                C2146: syntax error : missing ';' before identifier 'skillCount'
+  FAIL pal3/src/Misc/RoleAtt.h                  C2146: syntax error : missing ';' before identifier 'skillCount'
+  FAIL pal3/src/Misc/RoleAttRemarkSkills.h      C2146: syntax error : missing ';' before identifier 'skillCount'
+  FAIL pal3/src/Misc/SaleUI_SortData.h          C2440: '=' : cannot convert from 'int' to 'char [4]'
+  FAIL pal3/src/Misc/_Collvec.h                 C2011: '_Collvec' : 'struct' type redefinition
+  FAIL pal3/src/Misc/gbSurfaceDesc.h            C1083: Cannot open include file: 'Misc/gbPixelFmtType.h': No such file or directory
+  FAIL pal3/src/Misc/lconv.h                    C2011: 'lconv' : 'struct' type redefinition
+  FAIL pal3/src/Misc/tagEffClass.h              C2440: '=' : cannot convert from 'int' to 'char [4]'
+  FAIL pal3/src/Misc/unchar.h                   C2371: 'unchar' : redefinition; different basic types
+  FAIL pal3/src/_ns_udts.h                      C2146: syntax error : missing ';' before identifier 'rc'
+S2 cpp: 161/229 ok | own-fail 68 | imported-only 0  (24s)
+Top root-cause headers (files blocked):
+report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
+================================================================================
+编译回归检测报告
+================================================================================
+基线: 20261126_191635
+基线时间: 2026-11-26T19:16:35.168886
+检测时间: 2026-11-28T03:29:48.651153
+
+📊 摘要:
+  总文件数: 997
+  新失败: 0
+  新错误(真新增 (code,msg)): 2
+  已修复: 3
+  错误收敛(消失 (code,msg)): 9
+  持续失败: 91
+
+🔢 逐错误码净增减 (正=增加，负=减少):
+----------------------------------------
+  C2664    -18
+  C2440    -9
+  C2107    +4  ⚠️ 增加
+  C2109    -3
+  C2297    -3
+  C2296    -2
+  C2110    -2
+  C2102    +2  ⚠️ 增加
+  C2230    -1
+  C2660    -1
+  C2059    -1
+  C2227    -1
+  C2653    -1
+  ⚠️ 注意: 以下错误码**净增** C2102, C2107 —— 即使总错误数在下降也要逐条归因
+
+⚠️  真新增错误 (同码出现数抵不掉消失数):
+----------------------------------------
+  pal3/src/Misc/SaleUI.cpp
+    错误数: 35 -> 33  真新增 6 {'C2107': 4, 'C2102': 2}
+    新增 L755: C2107 - illegal index, indirection not allowed
+    新增 L755: C2102 - '&' requires l-value
+    新增 L756: C2107 - illegal index, indirection not allowed
+    新增 L756: C2102 - '&' requires l-value
+    新增 L9275: C2107 - illegal index, indirection not allowed
+  pal3/src/Misc/UIGameFrm.cpp
+    错误数: 12 -> 10  真新增 1 {'C2440': 1}
+    新增 L737: C2440 - '=' : cannot convert from 'char *' to 'unsigned long *'
+
+🔁 报错文本/站点变化 (同码增删并存 —— 不是新的错误种类，常见于 msg 里嵌了实参类型):
+----------------------------------------
+  pal3/src/Misc/LineupUI.cpp: {'C2664': 1}
+  pal3/src/Role/Actor.cpp: {'C2664': 1}
+
+🔧 错误收敛 (仍失败，但部分错误消失):
+----------------------------------------
+  pal3/src/Misc/MainPropUI.cpp: 5 -> 4  (消失 1)
+  pal3/src/Misc/SaleUI.cpp: 35 -> 33  (消失 8)
+  pal3/src/Misc/LineupUI.cpp: 23 -> 11  (消失 13)
+  pal3/src/UI/StateUI.cpp: 6 -> 4  (消失 2)
+  pal3/src/Combat/CCBStageCam.cpp: 5 -> 1  (消失 4)
+  pal3/src/Misc/UIGameFrm.cpp: 12 -> 10  (消失 3)
+  pal3/src/UI/EquipUI.cpp: 9 -> 6  (消失 3)
+  pal3/src/Scene/Scene.cpp: 24 -> 22  (消失 2)
+  pal3/src/Role/Actor.cpp: 1 -> 1  (消失 1)
+
+✅ 已修复 (之前失败，现在成功):
+----------------------------------------
+  pal3/src/Misc/UITitle_JDHY.cpp
+  pal3/src/Combat/CCBCamControl.cpp
+  pal3/src/Misc/RoleStatePanel.cpp
+
+📈 错误数量变化:
+----------------------------------------
+  pal3/src/Misc/MainPropUI.cpp: 5 ↓ 4
+  pal3/src/Misc/SaleUI.cpp: 35 ↓ 33
+  pal3/src/Misc/LineupUI.cpp: 23 ↓ 11
+  pal3/src/UI/StateUI.cpp: 6 ↓ 4
+  pal3/src/Combat/CCBStageCam.cpp: 5 ↓ 1
+  pal3/src/Misc/UIGameFrm.cpp: 12 ↓ 10
+  pal3/src/UI/EquipUI.cpp: 9 ↓ 6
+  pal3/src/Scene/Scene.cpp: 24 ↓ 22
+
+🚨 需要归因：存在新失败 / 真新增错误 / 净增错误码 —— 请逐条说明来源。
+[vanished] 1 个失败单元从 census 蒸发(回归门视同回归):
+  pal3/src/Combat/CCCTData.cpp
+================================================================================
+编译回归检测报告
+================================================================================
+基线: 20261126_191635
+基线时间: 2026-11-26T19:16:35.168886
+检测时间: 2026-11-28T03:29:48.701614
+
+📊 摘要:
+  总文件数: 997
+  新失败: 0
+  新错误(真新增 (code,msg)): 2
+  已修复: 3
+  错误收敛(消失 (code,msg)): 9
+  持续失败: 91
+
+🔢 逐错误码净增减 (正=增加，负=减少):
+----------------------------------------
+  C2664    -18
+  C2440    -9
+  C2107    +4  ⚠️ 增加
+  C2109    -3
+  C2297    -3
+  C2110    -2
+  C2296    -2
+  C2102    +2  ⚠️ 增加
+  C2660    -1
+  C2227    -1
+  C2653    -1
+  C2059    -1
+  C2230    -1
+  ⚠️ 注意: 以下错误码**净增** C2102, C2107 —— 即使总错误数在下降也要逐条归因
+
+⚠️  真新增错误 (同码出现数抵不掉消失数):
+----------------------------------------
+  pal3/src/Misc/SaleUI.cpp
+    错误数: 35 -> 33  真新增 6 {'C2107': 4, 'C2102': 2}
+    新增 L755: C2107 - illegal index, indirection not allowed
+    新增 L755: C2102 - '&' requires l-value
+    新增 L756: C2107 - illegal index, indirection not allowed
+    新增 L756: C2102 - '&' requires l-value
+    新增 L9275: C2107 - illegal index, indirection not allowed
+  pal3/src/Misc/UIGameFrm.cpp
+    错误数: 12 -> 10  真新增 1 {'C2440': 1}
+    新增 L737: C2440 - '=' : cannot convert from 'char *' to 'unsigned long *'
+
+🔁 报错文本/站点变化 (同码增删并存 —— 不是新的错误种类，常见于 msg 里嵌了实参类型):
+----------------------------------------
+  pal3/src/Misc/LineupUI.cpp: {'C2664': 1}
+  pal3/src/Role/Actor.cpp: {'C2664': 1}
+
+🔧 错误收敛 (仍失败，但部分错误消失):
+----------------------------------------
+  pal3/src/Misc/MainPropUI.cpp: 5 -> 4  (消失 1)
+  pal3/src/Combat/CCBStageCam.cpp: 5 -> 1  (消失 4)
+  pal3/src/Misc/LineupUI.cpp: 23 -> 11  (消失 13)
+  pal3/src/UI/EquipUI.cpp: 9 -> 6  (消失 3)
+  pal3/src/Scene/Scene.cpp: 24 -> 22  (消失 2)
+  pal3/src/UI/StateUI.cpp: 6 -> 4  (消失 2)
+  pal3/src/Misc/SaleUI.cpp: 35 -> 33  (消失 8)
+  pal3/src/Misc/UIGameFrm.cpp: 12 -> 10  (消失 3)
+  pal3/src/Role/Actor.cpp: 1 -> 1  (消失 1)
+
+✅ 已修复 (之前失败，现在成功):
+----------------------------------------
+  pal3/src/Misc/UITitle_JDHY.cpp
+  pal3/src/Misc/RoleStatePanel.cpp
+  pal3/src/Combat/CCBCamControl.cpp
+
+📈 错误数量变化:
+----------------------------------------
+  pal3/src/Misc/MainPropUI.cpp: 5 ↓ 4
+  pal3/src/Combat/CCBStageCam.cpp: 5 ↓ 1
+  pal3/src/Misc/LineupUI.cpp: 23 ↓ 11
+  pal3/src/UI/EquipUI.cpp: 9 ↓ 6
+  pal3/src/Scene/Scene.cpp: 24 ↓ 22
+  pal3/src/UI/StateUI.cpp: 6 ↓ 4
+  pal3/src/Misc/SaleUI.cpp: 35 ↓ 33
+  pal3/src/Misc/UIGameFrm.cpp: 12 ↓ 10
+
+🚨 需要归因：存在新失败 / 真新增错误 / 净增错误码 —— 请逐条说明来源。
+[vanished] 1 个失败单元从 census 蒸发(回归门视同回归):
+  pal3/src/Combat/CCCTData.cpp
+
+[Regression] diff vs latest baseline:
+
+[Baseline] NOT refreshing: regressions detected (exit 1).
+        The baseline is intentionally left unchanged so the regression stays visible on the next run.
+        Evidence saved under pipeline/_logs/regression_detection/
+        After confirming the regressions are understood, refresh deliberately with:
+          python3 tools/regression_detector.py --save-baseline

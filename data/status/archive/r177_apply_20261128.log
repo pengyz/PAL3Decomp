@@ -1,0 +1,188 @@
+[N20 selftest] 现役 N20a=0 N20b=1 N20c=0 (活性单测见 test_n20)
+[vtable] 改进: 168 → 143 (update vtable_baseline.json)
+WARN: functions[0x00496190]: '__thiscall' without '::' in 'CreateSceneEntities' (sig: void __thiscall (int)) — likely member function, needs IDA investigation
+WARN: functions[0x0047f590]: '__thiscall' without '::' in 'ProcessTree' (sig: int __thiscall (int, int)) — likely member function, needs IDA investigation
+WARN: functions[0x004c4b00]: '__thiscall' without '::' in 'SetValue' (sig: int __thiscall (int)) — likely member function, needs IDA investigation
+WARN: functions[0x005306a0]: '__thiscall' without '::' in 'Initialize_06A0' (sig: void __thiscall (char *pszRoleDir)) — likely member function, needs IDA investigation
+WARN: functions[0x00523cb0]: '__thiscall' without '::' in 'Method_3CB0' (sig: int __thiscall ()) — likely member function, needs IDA investigation
+WARN: functions[0x00528d50]: '__thiscall' without '::' in 'LoadMainUITexture' (sig: int __thiscall ()) — likely member function, needs IDA investigation
+WARN: functions[0x0052ec90]: '__thiscall' without '::' in 'GetCurrentNode' (sig: int * __thiscall ()) — likely member function, needs IDA investigation
+WARN: functions[0x00504e20]: '__thiscall' without '::' in 'j_Method_4D70B0' (sig: bool __thiscall (void *)) — likely member function, needs IDA investigation
+WARN: functions[0x00505400]: '__thiscall' without '::' in 'j_j_Method_4D70B0' (sig: bool __thiscall (void *)) — likely member function, needs IDA investigation
+WARN: functions[0x0042c1c0]: '__thiscall' without '::' in 'CheckUIVisible' (sig: bool __thiscall (int)) — likely member function, needs IDA investigation
+WARN: functions[0x00456e20]: '__thiscall' without '::' in 'PauseAllStreams' (sig: void __thiscall (void *, unsigned __int8)) — likely member function, needs IDA investigation
+WARN: CXX_GATE:baseline_stale:same_addr:0x4BEF50:_UIWnd|~UIWnd
+WARN: N15[advisory普查]: 5个有vtable类无ctor证据=伪造候选(身份案队列): CCBUICtrl,PalScriptWaitObj,ScreenEffectRingNode,SkillUI,SwordUI
+WARN: REF:gen 树(1795806114)早于最新注解(1795807267)——生成头陈旧, resolve 结果以陈旧声明域为准; codegen 后复跑
+WARN: N20a[CCBUI]:0x00516100 del 压制态 L1 载体(注册符号 va=0x00516100 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
+WARN: N20b[CCBUI]: 类级载体全空(2条dtor全压制) → ??1/??_G 符号双丢(债务可见)
+WARN: N20a[SkillUI]:0x00525520 del 压制态 L1 载体(注册符号 va=0x00525520 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
+WARN: N20a[UIAnimateCtrlEX]:0x00452830 del 压制态 L1 载体(注册符号 va=0x00452830 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
+WARN: N20a[UIFrameContainer]:0x00442370 del 压制态 L1 载体(注册符号 va=0x00442370 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
+WARN: N22[dtor对偶闭环]: N22a 完全形缺失/误名 32 + N22b 裸claim 21 ——工作清单 data/status/n22_pair_closure.json(三态裁决逐案)
+WARN: name_drift: globals[0x00a01b01] 注解名'unk_A01B01' != IDB名'dword_A01B01'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00a01b10] 注解名'unk_A01B10' != IDB名'dword_A01B10'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00a01b14] 注解名'unk_A01B14' != IDB名'dword_A01B14'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00a01b18] 注解名'unk_A01B18' != IDB名'dword_A01B18'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00a01b20] 注解名'unk_A01B20' != IDB名'dword_A01B20'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00a01b05] 注解名'unk_A01B05' != IDB名'dword_A01B05'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00a01b09] 注解名'unk_A01B09' != IDB名'dword_A01B09'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x017a95e4] 注解名'unk_17A95E4' != IDB名'dword_17A95E4'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x017a9950] 注解名'unk_17A9950' != IDB名'dword_17A9950'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x017a9a50] 注解名'unk_17A9A50' != IDB名'dword_17A9A50'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x017a9b50] 注解名'unk_17A9B50' != IDB名'dword_17A9B50'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00c10d38] 注解名'unk_C10D38' != IDB名'dword_C10D38'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00d8b4a0] 注解名'unk_D8B4A0' != IDB名'dword_D8B4A0'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00d8b938] 注解名'unk_D8B938' != IDB名'dword_D8B938'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00d8c2c8] 注解名'unk_D8C2C8' != IDB名'dword_D8C2C8'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00d8c2e8] 注解名'unk_D8C2E8' != IDB名'dword_D8C2E8'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00d8c358] 注解名'unk_D8C358' != IDB名'dword_D8C358'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dba0d4] 注解名'unk_DBA0D4' != IDB名'dword_DBA0D4'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dba134] 注解名'unk_DBA134' != IDB名'dword_DBA134'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dc343c] 注解名'unk_DC343C' != IDB名'dword_DC343C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dc3f3c] 注解名'unk_DC3F3C' != IDB名'dword_DC3F3C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dc403c] 注解名'unk_DC403C' != IDB名'dword_DC403C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dc4c3c] 注解名'unk_DC4C3C' != IDB名'dword_DC4C3C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dc4d3c] 注解名'unk_DC4D3C' != IDB名'dword_DC4D3C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dc4e3c] 注解名'unk_DC4E3C' != IDB名'dword_DC4E3C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dc4f3c] 注解名'unk_DC4F3C' != IDB名'dword_DC4F3C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dc503c] 注解名'unk_DC503C' != IDB名'dword_DC503C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dc513c] 注解名'unk_DC513C' != IDB名'dword_DC513C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dc523c] 注解名'unk_DC523C' != IDB名'dword_DC523C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dc533c] 注解名'unk_DC533C' != IDB名'dword_DC533C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dc543c] 注解名'unk_DC543C' != IDB名'dword_DC543C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dc553c] 注解名'unk_DC553C' != IDB名'dword_DC553C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dc563c] 注解名'unk_DC563C' != IDB名'dword_DC563C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dc583c] 注解名'unk_DC583C' != IDB名'dword_DC583C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dc593c] 注解名'unk_DC593C' != IDB名'dword_DC593C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dc5a3c] 注解名'unk_DC5A3C' != IDB名'dword_DC5A3C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dc5b3c] 注解名'unk_DC5B3C' != IDB名'dword_DC5B3C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dc5c3c] 注解名'unk_DC5C3C' != IDB名'dword_DC5C3C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dc6a3c] 注解名'unk_DC6A3C' != IDB名'dword_DC6A3C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dc773c] 注解名'unk_DC773C' != IDB名'dword_DC773C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dc7d3c] 注解名'unk_DC7D3C' != IDB名'dword_DC7D3C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dcad3c] 注解名'unk_DCAD3C' != IDB名'dword_DCAD3C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dcbc3c] 注解名'unk_DCBC3C' != IDB名'dword_DCBC3C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dcc93c] 注解名'unk_DCC93C' != IDB名'dword_DCC93C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dcd03c] 注解名'unk_DCD03C' != IDB名'dword_DCD03C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dcd13c] 注解名'unk_DCD13C' != IDB名'dword_DCD13C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dcd23c] 注解名'unk_DCD23C' != IDB名'dword_DCD23C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dcd33c] 注解名'unk_DCD33C' != IDB名'dword_DCD33C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dcd53c] 注解名'unk_DCD53C' != IDB名'dword_DCD53C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dcd63c] 注解名'unk_DCD63C' != IDB名'dword_DCD63C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dcd93c] 注解名'unk_DCD93C' != IDB名'dword_DCD93C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dce83c] 注解名'unk_DCE83C' != IDB名'dword_DCE83C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dceb3c] 注解名'unk_DCEB3C' != IDB名'dword_DCEB3C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dcf43c] 注解名'unk_DCF43C' != IDB名'dword_DCF43C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dcfc3c] 注解名'unk_DCFC3C' != IDB名'dword_DCFC3C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dd013c] 注解名'unk_DD013C' != IDB名'dword_DD013C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dd023c] 注解名'unk_DD023C' != IDB名'dword_DD023C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dd1e3c] 注解名'unk_DD1E3C' != IDB名'dword_DD1E3C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dd1f3c] 注解名'unk_DD1F3C' != IDB名'dword_DD1F3C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dd393c] 注解名'unk_DD393C' != IDB名'dword_DD393C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dd3a3c] 注解名'unk_DD3A3C' != IDB名'dword_DD3A3C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dd3b3c] 注解名'unk_DD3B3C' != IDB名'dword_DD3B3C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dd3f3c] 注解名'unk_DD3F3C' != IDB名'dword_DD3F3C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dd413c] 注解名'unk_DD413C' != IDB名'dword_DD413C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dd8f3c] 注解名'unk_DD8F3C' != IDB名'dword_DD8F3C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dd903c] 注解名'unk_DD903C' != IDB名'dword_DD903C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dd913c] 注解名'unk_DD913C' != IDB名'dword_DD913C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dd9e3c] 注解名'unk_DD9E3C' != IDB名'dword_DD9E3C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dd9f3c] 注解名'unk_DD9F3C' != IDB名'dword_DD9F3C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dda03c] 注解名'unk_DDA03C' != IDB名'dword_DDA03C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dda13c] 注解名'unk_DDA13C' != IDB名'dword_DDA13C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dda23c] 注解名'unk_DDA23C' != IDB名'dword_DDA23C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dda33c] 注解名'unk_DDA33C' != IDB名'dword_DDA33C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dda43c] 注解名'unk_DDA43C' != IDB名'dword_DDA43C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dda53c] 注解名'unk_DDA53C' != IDB名'dword_DDA53C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dda63c] 注解名'unk_DDA63C' != IDB名'dword_DDA63C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dda73c] 注解名'unk_DDA73C' != IDB名'dword_DDA73C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00de54d4] 注解名'unk_DE54D4' != IDB名'dword_DE54D4'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00de54da] 注解名'unk_DE54DA' != IDB名'dword_DE54DA'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00de54e0] 注解名'unk_DE54E0' != IDB名'dword_DE54E0'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00de54e6] 注解名'unk_DE54E6' != IDB名'dword_DE54E6'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00de5f74] 注解名'unk_DE5F74' != IDB名'dword_DE5F74'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00de5f7a] 注解名'unk_DE5F7A' != IDB名'dword_DE5F7A'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00de5f80] 注解名'unk_DE5F80' != IDB名'dword_DE5F80'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00de5f86] 注解名'unk_DE5F86' != IDB名'dword_DE5F86'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00de5f8c] 注解名'unk_DE5F8C' != IDB名'dword_DE5F8C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00de6a44] 注解名'unk_DE6A44' != IDB名'dword_DE6A44'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00de6a48] 注解名'unk_DE6A48' != IDB名'dword_DE6A48'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00de9388] 注解名'unk_DE9388' != IDB名'dword_DE9388'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00de9cb0] 注解名'unk_DE9CB0' != IDB名'dword_DE9CB0'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: 60 个 decomp 引用的地址后缀标识符无 ida/注解条目(池余部病) — 字节直读取证后补 globals.json 条目: byte_A01B00, dword_56AEE8, dword_56B884, dword_570324, dword_573800, dword_573810, dword_573A5C, dword_573C64
+FROZEN: globals[0x00dba260]: 'g_UIListBoxDlg' (UIListBox, 72b) at +656 inside 'g_gamefrm' (UIGameFrm) range [0xDB9FD0-0xDC0E3C] (entirely within) — add 'overlaps_with' to globals[0x00dba260] if intentional
+FROZEN: globals[0x00dbaf10]: 'g_UISceneMapDlg' (UISceneMap, 1012b) at +3904 inside 'g_gamefrm' (UIGameFrm) range [0xDB9FD0-0xDC0E3C] (entirely within) — add 'overlaps_with' to globals[0x00dbaf10] if intentional
+FROZEN: globals[0x00dbb364]: 'g_CCBEditorInst' (CCBEditor, 9624b) at +5012 inside 'g_gamefrm' (UIGameFrm) range [0xDB9FD0-0xDC0E3C] (entirely within) — add 'overlaps_with' to globals[0x00dbb364] if intentional
+FROZEN: skip_functions[0x00411ba0] 'Array::_nearby_411ba0' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请标 declaration_only 或变参签名
+FROZEN: skip_functions[0x004b7ba0] 'sub_4B7BA0' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请标 declaration_only 或变参签名
+FROZEN: skip_functions[0x004b7f70] 'nullsub_11' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请标 declaration_only 或变参签名
+FROZEN: skip_functions[0x004c5d70] 'sub_4C5D70' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请标 declaration_only 或变参签名
+FROZEN: skip_functions[0x0053d3f0] 'sub_53D3F0' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请标 declaration_only 或变参签名
+FROZEN: skip_functions[0x00541dd9] 'std_logic_error_vf1_logic_error' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请标 declaration_only 或变参签名
+FROZEN: skip_functions[0x00541e40] 'std_logic_error_vf0_logic_error' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请标 declaration_only 或变参签名
+FROZEN: skip_functions[0x005420fc] 'SceneVisNode_adjthunk_20FC' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请标 declaration_only 或变参签名
+FROZEN: skip_functions[0x004c0620] 'RenderTarget2::scalar_deleting_dtor' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请标 declaration_only 或变参签名
+FROZEN: skip_functions[0x0054211a] '?Update@gbVisNode@@UAEXXZ' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请标 declaration_only 或变参签名
+FROZEN: skip_functions[0x004c27c0] 'sub_4C27C0' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请标 declaration_only 或变参签名
+FROZEN: skip_functions[0x004506c0] 'sub_4506C0' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请标 declaration_only 或变参签名
+FROZEN: skip_functions[0x004431b0] '_sdtor_call_dtor' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请标 declaration_only 或变参签名
+FROZEN: skip_functions[0x00551c66] 'MagicUI::InitComItem' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请标 declaration_only 或变参签名
+FROZEN: skip_functions[0x0054210e] 'SceneVisNode_adjthunk_210E' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请标 declaration_only 或变参签名
+FROZEN: skip_functions[0x0053c2b0] '_sdtor_call_dtor' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请标 declaration_only 或变参签名
+FROZEN: CANON:C1:gbBinkVideo:v0 gbBinkVideo v0: 2/7 槽缺name
+FROZEN: CANON:C7:CCBPanelSlot:0x00445b90:own CCBPanelSlot 自有槽 slot0 addr=0x00445b90 但本类 methods 无条目(定义路由断链→C2039; 地址∉祖先表=自有)
+FROZEN: CANON:C7:CCBPanelSlot:0x00445d10:own CCBPanelSlot 自有槽 slot0 addr=0x00445d10 但本类 methods 无条目(定义路由断链→C2039; 地址∉祖先表=自有)
+FROZEN: CANON:C7:RenderTarget:0x00445b90:own RenderTarget 自有槽 slot0 addr=0x00445b90 但本类 methods 无条目(定义路由断链→C2039; 地址∉祖先表=自有)
+FROZEN: CANON:C7:RenderTarget:0x00445e70:own RenderTarget 自有槽 slot0 addr=0x00445e70 但本类 methods 无条目(定义路由断链→C2039; 地址∉祖先表=自有)
+FROZEN: CANON:C7:gbBinkVideo:0x0043de40:own gbBinkVideo 自有槽 slot0 addr=0x0043de40 但本类 methods 无条目(定义路由断链→C2039; 地址∉祖先表=自有)
+FROZEN: CANON:C7:gbBinkVideo:0x00445b90:own gbBinkVideo 自有槽 slot0 addr=0x00445b90 但本类 methods 无条目(定义路由断链→C2039; 地址∉祖先表=自有)
+FROZEN: CANON:C7:gbBinkVideo:0x00445e70:own gbBinkVideo 自有槽 slot0 addr=0x00445e70 但本类 methods 无条目(定义路由断链→C2039; 地址∉祖先表=自有)
+FROZEN: CANON:C7:gbBinkVideo:0x00524970:own gbBinkVideo 自有槽 slot0 addr=0x00524970 但本类 methods 无条目(定义路由断链→C2039; 地址∉祖先表=自有)
+FROZEN: CANON:C9:RoleSystem:0x004209e0:name RoleSystem slot6 名字与基类不一致: 本=ResetState(004209e0) 基=OnMessage(00445d10) → 折叠载体名≠链律名, 语义名需定谳
+FROZEN: CANON:C9:UIEmote:0x0044ab00:name UIEmote slot1 名字与基类不一致: 本=GetType(0044ab00) 基=Render(00445cd0) → 折叠载体名≠链律名, 语义名需定谳
+FROZEN: CANON:C9:UIEmote:0x0044e980:name UIEmote slot5 名字与基类不一致: 本=OnVisible(0044e980) 基=~UIWnd(00445b20) → 折叠载体名≠链律名, 语义名需定谳
+FROZEN: CANON:C9:UIEmote:0x0044eb40:name UIEmote slot0 名字与基类不一致: 本=Reset(0044eb40) 基=ShowClipped(00445e70) → 折叠载体名≠链律名, 语义名需定谳
+FROZEN: CANON:C10:RoleCamera:m_nStackIdx:a RoleCamera.m_nStackIdx@+28 落入基类gbCamera子对象区[0,376) — 布局冲突
+FROZEN: CANON:C10:RoleCamera:m_nStackSize:a RoleCamera.m_nStackSize@+32 落入基类gbCamera子对象区[0,376) — 布局冲突
+
+0 new errors + 34 frozen(advisory), 111 warnings — PASS
+
+[Invariants] advisory 模式（只报告计数，不影响退出码）...
+[D] FAIL（根因前置）：注解有 vtables 但生成头 +0x0 不是 vptr 的类 **3 个**
+    CPK                      size=917948   (未找到生成头; 手写头 bad: include/pal3/gen/CPK.h)
+    gbChain1DNode            size=8        (未找到生成头; 手写头 bad: include/pal3/gen/gbChain1DNode.h)
+    gbLightObj               size=216      (未找到生成头; 手写头 bad: include/pal3/gen/gbLightObj.h)
+[A] PASS：没有任何 code 位置的 __vftable
+[B] PASS：198 个 sub_ 符号的声明/调用形参数全部一致（另 102 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
+
+[ADVISORY] 非门禁报告：以下计数不影响任何退出码
+编译阻塞项 3；潜伏项 0  => ADVISORY-ONLY（不阻断）
+[ADVISORY] 计数如上，**本模式恒 exit 0** —— 存量清零后才可升为硬失败 ✓
+
+[UnionTriviality] 检查 union 按值成员的平凡性（B34 成因，存量=0 ⇒ 硬失败）...
+union 按值成员类型共 7 个：FightItemScriptBlock, RoleAttRemarkSkills, tagAnimStateSplit, tagCPKTable, tagCpkAudioOvl, tagRoleSlot, tagTeamSlotsBOverlay
+检查：这些类不得有 ctor/dtor 形态的方法（方法名 == 类名 或 ~类名）
+
+✅ 无 landmine：没有 union 按值成员类带 ctor/dtor
+
+[MemberExtent] **advisory**：检查「成员末端 < binary_size」（apply 拒绝的前置）...
+成员末端 < binary_size 的检查：越界 1 个
+   ✗ scVARIANT_data: binary_size=4 但成员末端=5（as_float@1）
+[WARN] MemberExtent 报出违反（advisory，不影响退出码）—— 见上方清单；已登记为既存缺陷（Comp_DonateUI m_state），未取证前不改注解 ✓
+APPLY: updating annotations in PAL3.exe.i64 ...
+-> OK: annotations applied
+
+[Invariants] advisory 模式（只报告计数，不影响退出码）...
+[D] FAIL（根因前置）：注解有 vtables 但生成头 +0x0 不是 vptr 的类 **3 个**
+    CPK                      size=917948   (未找到生成头; 手写头 bad: include/pal3/gen/CPK.h)
+    gbChain1DNode            size=8        (未找到生成头; 手写头 bad: include/pal3/gen/gbChain1DNode.h)
+    gbLightObj               size=216      (未找到生成头; 手写头 bad: include/pal3/gen/gbLightObj.h)
+[A] PASS：没有任何 code 位置的 __vftable
+[B] PASS：198 个 sub_ 符号的声明/调用形参数全部一致（另 102 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
+
+[ADVISORY] 非门禁报告：以下计数不影响任何退出码
+编译阻塞项 3；潜伏项 0  => ADVISORY-ONLY（不阻断）
+[ADVISORY] 计数如上，**本模式恒 exit 0** —— 存量清零后才可升为硬失败 ✓
+
+Next: python pipeline/cli.py export

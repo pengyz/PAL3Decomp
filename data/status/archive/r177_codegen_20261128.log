@@ -1,0 +1,229 @@
+[ret-N evidence] 指令级(asm) 3148 / 裸扫描回退 285 / 无证据 6
+  Cleaned: /home/peng/workspace/PAL3Decomp/pal3/src/
+[clean] Done
+  [R91] 重归属路由 26 条（scope=batch0）: AddToArray, ClearActionArrays, ClearActionFlags, ClearAllActions, ClearAllocBuffers, ClearPathBuffer ...
+[case-collision] 大小写同盘名(注册表构建期呈报): UIEMOTE, UIEmote
+[C2011] ns-decls: 18 unique blocks, 5 byval-inc, 4 fwd-decls -> _ns_udts.h
+Generated 715 header files in /home/peng/workspace/PAL3Decomp/pal3/src
+  With annotation layout: 854
+  With methods: 233
+  Enums: 48
+  Template stubs: 0
+  Phantom globals skipped: 65 (arr, dword_C10A08, dword_C10A10, dword_C10A18, dword_C10A2C, dword_C10A30, dword_C10A3C, dword_C10A40, dword_C10A58, dword_C10A5C)
+    ... and 55 more
+  Annotation-skipped globals: 55
+  declared_globals refreshed post-emit: 2927
+  Globals: 3003 in globals.h
+
+[WARN] Header generation found 5 annotation conflicts (deduplicated):
+  DUPLICATE METHOD: AStarPathFinder::AStarPathFinder() (addr=0x0056a600)
+  DUPLICATE METHOD: Actor::~Actor() (addr=0x0041f340)
+  DUPLICATE METHOD: CCBCamControl::~CCBCamControl() (addr=0x005081e0)
+  DUPLICATE METHOD: ObjectCamera::~ObjectCamera() (addr=0x0047c580)
+  DUPLICATE METHOD: UICursor::~UICursor() (addr=0x00541ffb)
+  Globals: 2991 in globals.cpp
+  Globals: 2991 in globals.cpp
+  Scalar typedefs: 1 (type_aliases.json 显式别名唯一通道)
+Collecting functions from decomp...
+  [collect-census] 空/无名=0 sub_=83 | dtor形: 发射=112 拒发(意图)=22 拒发(无身份)=1
+  Classes with methods: 227
+  Free functions: 209
+  [fold-carrier] 折叠载体自由符号: CEffObj→DestroyEffect
+[L-VAR] WARN: 0x00538fa0 覆盖 pVal 但函数体内无声明行（参数变量？）
+[L-VAR] WARN: 0x004fce70 覆盖 v8 但函数体内无声明行（参数变量？）
+[DBG-CAM] 0x0041cba0 '~CameraCtrl' flags= ['dtor', 'deleting'] code前80: 'CCBAIWindow *__thiscall CameraCtrl(CameraCtrl *this, int a2)\n{\n  CameraCtrl::_ne'
+[L-VAR] WARN: 0x00408fd0 覆盖 pRoleTriple 但函数体内无声明行（参数变量？）
+[L-VAR] WARN: 0x004442b0 覆盖 v9 但函数体内无声明行（参数变量？）
+[L-VAR] WARN: 0x0052aab0 覆盖 v5 但函数体内无声明行（参数变量？）
+
+Generated 228 .cpp files (3478 functions) in /home/peng/workspace/PAL3Decomp/pal3/src
+  Combat/: 24 files
+  Data/: 1 files
+  Effect/: 18 files
+  GameBase/: 7 files
+  MiniGame/: 2 files
+  Misc/: 141 files
+  Render/: 4 files
+  Role/: 6 files
+  Scene/: 5 files
+  Script/: 3 files
+  UI/: 16 files
+S2 cpp: 161/229 ok | own-fail 68 | imported-only 0  (25s)
+Top root-cause headers (files blocked):
+report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
+================================================================================
+编译回归检测报告
+================================================================================
+基线: 20261126_191635
+基线时间: 2026-11-26T19:16:35.168886
+检测时间: 2026-11-28T03:28:08.188685
+
+📊 摘要:
+  总文件数: 997
+  新失败: 0
+  新错误(真新增 (code,msg)): 2
+  已修复: 3
+  错误收敛(消失 (code,msg)): 9
+  持续失败: 91
+
+🔢 逐错误码净增减 (正=增加，负=减少):
+----------------------------------------
+  C2664    -18
+  C2440    -9
+  C2107    +4  ⚠️ 增加
+  C2109    -3
+  C2297    -3
+  C2110    -2
+  C2296    -2
+  C2102    +2  ⚠️ 增加
+  C2653    -1
+  C2059    -1
+  C2227    -1
+  C2660    -1
+  C2230    -1
+  ⚠️ 注意: 以下错误码**净增** C2102, C2107 —— 即使总错误数在下降也要逐条归因
+
+⚠️  真新增错误 (同码出现数抵不掉消失数):
+----------------------------------------
+  pal3/src/Misc/UIGameFrm.cpp
+    错误数: 12 -> 10  真新增 1 {'C2440': 1}
+    新增 L737: C2440 - '=' : cannot convert from 'char *' to 'unsigned long *'
+  pal3/src/Misc/SaleUI.cpp
+    错误数: 35 -> 33  真新增 6 {'C2107': 4, 'C2102': 2}
+    新增 L755: C2107 - illegal index, indirection not allowed
+    新增 L755: C2102 - '&' requires l-value
+    新增 L756: C2107 - illegal index, indirection not allowed
+    新增 L756: C2102 - '&' requires l-value
+    新增 L9275: C2107 - illegal index, indirection not allowed
+
+🔁 报错文本/站点变化 (同码增删并存 —— 不是新的错误种类，常见于 msg 里嵌了实参类型):
+----------------------------------------
+  pal3/src/Role/Actor.cpp: {'C2664': 1}
+  pal3/src/Misc/LineupUI.cpp: {'C2664': 1}
+
+🔧 错误收敛 (仍失败，但部分错误消失):
+----------------------------------------
+  pal3/src/Misc/UIGameFrm.cpp: 12 -> 10  (消失 3)
+  pal3/src/UI/StateUI.cpp: 6 -> 4  (消失 2)
+  pal3/src/UI/EquipUI.cpp: 9 -> 6  (消失 3)
+  pal3/src/Scene/Scene.cpp: 24 -> 22  (消失 2)
+  pal3/src/Combat/CCBStageCam.cpp: 5 -> 1  (消失 4)
+  pal3/src/Role/Actor.cpp: 1 -> 1  (消失 1)
+  pal3/src/Misc/LineupUI.cpp: 23 -> 11  (消失 13)
+  pal3/src/Misc/SaleUI.cpp: 35 -> 33  (消失 8)
+  pal3/src/Misc/MainPropUI.cpp: 5 -> 4  (消失 1)
+
+✅ 已修复 (之前失败，现在成功):
+----------------------------------------
+  pal3/src/Combat/CCBCamControl.cpp
+  pal3/src/Misc/RoleStatePanel.cpp
+  pal3/src/Misc/UITitle_JDHY.cpp
+
+📈 错误数量变化:
+----------------------------------------
+  pal3/src/Misc/UIGameFrm.cpp: 12 ↓ 10
+  pal3/src/UI/StateUI.cpp: 6 ↓ 4
+  pal3/src/UI/EquipUI.cpp: 9 ↓ 6
+  pal3/src/Scene/Scene.cpp: 24 ↓ 22
+  pal3/src/Combat/CCBStageCam.cpp: 5 ↓ 1
+  pal3/src/Misc/LineupUI.cpp: 23 ↓ 11
+  pal3/src/Misc/SaleUI.cpp: 35 ↓ 33
+  pal3/src/Misc/MainPropUI.cpp: 5 ↓ 4
+
+🚨 需要归因：存在新失败 / 真新增错误 / 净增错误码 —— 请逐条说明来源。
+[vanished] 1 个失败单元从 census 蒸发(回归门视同回归):
+  pal3/src/Combat/CCCTData.cpp
+================================================================================
+编译回归检测报告
+================================================================================
+基线: 20261126_191635
+基线时间: 2026-11-26T19:16:35.168886
+检测时间: 2026-11-28T03:28:08.225490
+
+📊 摘要:
+  总文件数: 997
+  新失败: 0
+  新错误(真新增 (code,msg)): 2
+  已修复: 3
+  错误收敛(消失 (code,msg)): 9
+  持续失败: 91
+
+🔢 逐错误码净增减 (正=增加，负=减少):
+----------------------------------------
+  C2664    -18
+  C2440    -9
+  C2107    +4  ⚠️ 增加
+  C2109    -3
+  C2297    -3
+  C2110    -2
+  C2296    -2
+  C2102    +2  ⚠️ 增加
+  C2059    -1
+  C2230    -1
+  C2653    -1
+  C2660    -1
+  C2227    -1
+  ⚠️ 注意: 以下错误码**净增** C2102, C2107 —— 即使总错误数在下降也要逐条归因
+
+⚠️  真新增错误 (同码出现数抵不掉消失数):
+----------------------------------------
+  pal3/src/Misc/SaleUI.cpp
+    错误数: 35 -> 33  真新增 6 {'C2107': 4, 'C2102': 2}
+    新增 L755: C2107 - illegal index, indirection not allowed
+    新增 L755: C2102 - '&' requires l-value
+    新增 L756: C2107 - illegal index, indirection not allowed
+    新增 L756: C2102 - '&' requires l-value
+    新增 L9275: C2107 - illegal index, indirection not allowed
+  pal3/src/Misc/UIGameFrm.cpp
+    错误数: 12 -> 10  真新增 1 {'C2440': 1}
+    新增 L737: C2440 - '=' : cannot convert from 'char *' to 'unsigned long *'
+
+🔁 报错文本/站点变化 (同码增删并存 —— 不是新的错误种类，常见于 msg 里嵌了实参类型):
+----------------------------------------
+  pal3/src/Role/Actor.cpp: {'C2664': 1}
+  pal3/src/Misc/LineupUI.cpp: {'C2664': 1}
+
+🔧 错误收敛 (仍失败，但部分错误消失):
+----------------------------------------
+  pal3/src/Misc/SaleUI.cpp: 35 -> 33  (消失 8)
+  pal3/src/Misc/UIGameFrm.cpp: 12 -> 10  (消失 3)
+  pal3/src/UI/StateUI.cpp: 6 -> 4  (消失 2)
+  pal3/src/Combat/CCBStageCam.cpp: 5 -> 1  (消失 4)
+  pal3/src/Role/Actor.cpp: 1 -> 1  (消失 1)
+  pal3/src/Misc/MainPropUI.cpp: 5 -> 4  (消失 1)
+  pal3/src/Misc/LineupUI.cpp: 23 -> 11  (消失 13)
+  pal3/src/UI/EquipUI.cpp: 9 -> 6  (消失 3)
+  pal3/src/Scene/Scene.cpp: 24 -> 22  (消失 2)
+
+✅ 已修复 (之前失败，现在成功):
+----------------------------------------
+  pal3/src/Combat/CCBCamControl.cpp
+  pal3/src/Misc/UITitle_JDHY.cpp
+  pal3/src/Misc/RoleStatePanel.cpp
+
+📈 错误数量变化:
+----------------------------------------
+  pal3/src/Misc/SaleUI.cpp: 35 ↓ 33
+  pal3/src/Misc/UIGameFrm.cpp: 12 ↓ 10
+  pal3/src/UI/StateUI.cpp: 6 ↓ 4
+  pal3/src/Combat/CCBStageCam.cpp: 5 ↓ 1
+  pal3/src/Misc/MainPropUI.cpp: 5 ↓ 4
+  pal3/src/Misc/LineupUI.cpp: 23 ↓ 11
+  pal3/src/UI/EquipUI.cpp: 9 ↓ 6
+  pal3/src/Scene/Scene.cpp: 24 ↓ 22
+
+🚨 需要归因：存在新失败 / 真新增错误 / 净增错误码 —— 请逐条说明来源。
+[vanished] 1 个失败单元从 census 蒸发(回归门视同回归):
+  pal3/src/Combat/CCCTData.cpp
+
+[Regression] diff vs latest baseline:
+
+[Baseline] NOT refreshing: regressions detected (exit 1).
+        The baseline is intentionally left unchanged so the regression stays visible on the next run.
+        Evidence saved under pipeline/_logs/regression_detection/
+        After confirming the regressions are understood, refresh deliberately with:
+          python3 tools/regression_detector.py --save-baseline
+
+[Probe] Running probe s2 so compile_regression sees THIS codegen's census...
+[ERROR] probe s2 exited 1 — 本次 codegen 的编译普查未通过（新失败/退化，或 probe 自身出错）。
+        修好退化后再跑；若确要只跑 codegen，可加 '--skip-probe'（会使 compile_regression 的结论失去意义）。
