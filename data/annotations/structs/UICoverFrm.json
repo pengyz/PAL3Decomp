@@ -139,23 +139,6 @@
         "pending": false
       }
     },
-    "0x0044c8a0": {
-      "name": "UpdateAnimation",
-      "evidence_level": "unverified",
-      "sig_model": {
-        "return": "char",
-        "cc": "thiscall",
-        "params": [
-          {
-            "type": "float",
-            "name": "fVal"
-          }
-        ],
-        "varargs": false,
-        "pending": false
-      },
-      "sig_note": "2026-11-18 mangle硬真值全量定谳(UpdateAnimation): int(char,float); 原注解无"
-    },
     "0x0052c480": {
       "name": "Update",
       "ordinal": 2,
@@ -183,17 +166,6 @@
       "override_of": "0x0043bbc0",
       "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x0043bbc0(UIFrameWnd)注解签名匹配 2026-11-17 机械推导",
       "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-    },
-    "0x0044ff20": {
-      "name": "FindActiveSlot",
-      "evidence_level": "unverified",
-      "sig_model": {
-        "return": "int *",
-        "cc": "thiscall",
-        "params": [],
-        "varargs": false,
-        "pending": false
-      }
     },
     "0x0052bbb0": {
       "name": "~UICoverFrm",
@@ -239,72 +211,6 @@
       ],
       "override_of": "0x00445cd0",
       "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445cd0(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)"
-    },
-    "0x0044c840": {
-      "name": "SetDefaultValues",
-      "evidence_level": "unverified",
-      "sig_model": {
-        "return": "int",
-        "cc": "thiscall",
-        "params": [],
-        "varargs": false,
-        "pending": false
-      }
-    },
-    "0x0044db50": {
-      "name": "SetCoverTexture",
-      "evidence_level": "unverified",
-      "sig_model": {
-        "return": "int",
-        "cc": "thiscall",
-        "params": [
-          {
-            "type": "int",
-            "name": "nTexPtr"
-          }
-        ],
-        "varargs": false,
-        "pending": false
-      },
-      "sig_note": "2026-11-18 mangle硬真值全量定谳(SetCoverTexture): int(int,int); 原注解无"
-    },
-    "0x00527230": {
-      "name": "UpdateClouds",
-      "evidence_level": "unverified",
-      "sig_model": {
-        "return": "int",
-        "cc": "thiscall",
-        "params": [
-          {
-            "type": "int",
-            "name": "nVal"
-          },
-          {
-            "type": "int",
-            "name": "nVal2"
-          }
-        ],
-        "varargs": false,
-        "pending": false
-      },
-      "sig_note": "2026-11-18 mangle硬真值全量定谳(UpdateClouds): int(int,int,int); 原注解无"
-    },
-    "0x00527370": {
-      "name": "ResetStarFrames",
-      "evidence_level": "unverified",
-      "sig_model": {
-        "return": "int",
-        "cc": "thiscall",
-        "params": [
-          {
-            "type": "int",
-            "name": "nVal"
-          }
-        ],
-        "varargs": false,
-        "pending": false
-      },
-      "sig_note": "2026-11-18 mangle硬真值全量定谳(ResetStarFrames): int(int,int); 原注解无"
     },
     "0x0052ca10": {
       "name": "OnMessage",

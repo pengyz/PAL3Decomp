@@ -181,6 +181,46 @@
     "pending": false
    },
    "name_note": " | 归属定谳20261121: 本类方法(this直访0x3AA0×11∈102196界, 越CCBAttackSequen 456B界); 名=行为语义名(攻击序列槽位推进); B持有CCBAttackSequen子对象(B的Update驱动其状态)"
+  },
+  "0x00527230": {
+   "name": "UpdateClouds",
+   "evidence_level": "A-",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nVal"
+     },
+     {
+      "type": "int",
+      "name": "nVal2"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(UpdateClouds): int(int,int,int); 原注解无 | #177 重挂：原挂 UICoverFrm 系旧 14,952B 模型残留（max disp ≥0x329C），按 #166 §2 迁入 SkillUI",
+   "evidence": "#166 定谳 + #177 执行：调用者 sub_526A40 是 SkillUI vtable 0x5706CC 槽6 OnMessage，入口 mov esi,ecx 后 mov ecx,esi 调用；体访问 0x3AA0/0x3AA4/0x3AA8/0x3AAA/0x3AAC/0x3AB0/0x3AB8，SkillUI 有 m_nSlotInitialMode@0x3AAC/m_nSlotMode@0x3AB8"
+  },
+  "0x00527370": {
+   "name": "ResetStarFrames",
+   "evidence_level": "A-",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nVal"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(ResetStarFrames): int(int,int); 原注解无 | #177 重挂：原挂 UICoverFrm 系旧 14,952B 模型残留（max disp ≥0x329C），按 #166 §2 迁入 SkillUI",
+   "evidence": "#166 定谳 + #177 执行：同 sub_526A40(SkillUI OnMessage) mov ecx,esi 调用；体访问 0x3AAA/0x3AAC/0x1820，SkillUI 有 m_nSlotInitialMode@0x3AAC/m_animState[8]@0x1820"
   }
  },
  "known_members": {
