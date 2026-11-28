@@ -138,9 +138,36 @@ pipeline/_logs/loop_probe.log
 
 不在本卡写面、未提交：`docs/audit/2026-11-28-l1-relost-attribution.md`（M，属 #81 的文档，写面外）、`docs/**` 其余未跟踪件、`memory/`、`.zcode/`、`thirdparty/*`。
 
-## 6. 收尾读数
+## 6. 收尾读数（实跑）
 
-见提交后正文（`git status --short | wc -l` 23 → 目标 15；逐笔 `git show --stat` 见 Thread）。
+```
+$ git status --short | wc -l      # 提交前 23 → 提交后 11
+11
+ M docs/audit/2026-11-28-l1-relost-attribution.md        ← 写面外（#81 文档）
+ m thirdparty/ghidra-mcp
+ m thirdparty/pal3-redivivus
+?? .zcode/workflow-drafts/
+?? data/annotations/archive/gbBinkVideo_retired_20261125.json
+?? docs/audit/2026-11-28-accept-165.md
+?? docs/audit/2026-11-28-r8-batch1-oracle-8-gen.py
+?? docs/audit/2026-11-28-r8-batch1-oracle-8.md
+?? docs/audit/2026-11-28-uistatic-160-migration.md
+?? docs/ui-inventory/
+?? memory/
+```
+
+三笔（逐笔 `git show --stat` 原文首行）：
+
+```
+1b6432397 evidence(#188): L1 回退存证 4 份 + 逐份归因报告
+  5 files changed, 214488 insertions(+)
+b83e9fbce status(#188): 指标锚点刷新（L1 身份 / 账本 / registry / 裁决队列）
+  5 files changed, 143 insertions(+), 122 deletions(-)
+68f26490a chore(#188): loop 基线日志刷新（#184 05:12–05:20 运行）
+  3 files changed, 145 insertions(+), 90 deletions(-)
+```
+
+减少的 12 项全部在本卡写面内（`data/status` 5 + `archive` 4 + 报告 1 + `pipeline/_logs` 3，其中报告与存证同一笔）。剩余 11 项均写面外或未定归属（`docs/**`、`memory/`、`.zcode/`、`thirdparty/`、`data/annotations/archive/`），按卡面不夹带。
 
 ## 7. 复现命令
 
