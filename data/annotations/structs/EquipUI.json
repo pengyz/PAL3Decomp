@@ -30,7 +30,8 @@
    "name": "m_unk_0x64",
    "type": "unsigned char[4]",
    "evidence_level": "A",
-   "source": "页索引 dword 后 4B 无访问（复核 P1-2 指出的未用余量）"
+   "source": "页索引 dword 后 4B 无访问（复核 P1-2 指出的未用余量）",
+   "name_note": "保留留白（#163 §2.1）：0x60 m_nCurPage 与 0x68 item 路径缓冲之间的 4B 余量；18 个方法体扫描面 0 写/0 读，全库同偏移命中均属别类 ⇒ 未用余量，不定名。"
   },
   "0x68": {
    "name": "m_equipItemPathBuf",
@@ -96,7 +97,8 @@
    "name": "m_unk_0x171",
    "type": "unsigned char[3]",
    "evidence_level": "A",
-   "source": "ctor 无写点；0x174 前对齐"
+   "source": "ctor 无写点；0x174 前对齐",
+   "name_note": "保留留白（#163 §2.2）：0x170 _isCreatable(uchar) 与 0x174 _flashSpeed(float) 之间的 3B 对齐 pad（float 需 4B 对齐）；扫描面 0 命中。"
   },
   "0x174": {
    "name": "_flashSpeed",
@@ -114,19 +116,22 @@
    "name": "m_unk_0x26c",
    "type": "unsigned char[16]",
    "evidence_level": "A",
-   "source": "ctor 写 `[esi+26Ch..274h]`（bl/dword）+ `[270h]`，结构未证按字节留白"
+   "source": "ctor 写 `[esi+26Ch..274h]`（bl/dword）+ `[270h]`，结构未证按字节留白",
+   "name_note": "保留留白（#163 §2.3）：16B 内 26C byte 标志（OnMessage L235322 `mov byte ptr [esi+26Ch],1`）、270 byte ctor 清 0、274 int 记录下标（A 级，未拆）、279 byte ctor 清 0；类内对 26C 无读点 ⇒ 整段不定名。字段 evidence_level=A 为落位前遗留值，按 §2.2 以 C 为准，本卡不改该字段。"
   },
   "0x27c": {
    "name": "m_unk_0x27c",
    "type": "int[4]",
    "evidence_level": "A",
-   "source": "ctor `[27Ch/280h/284h/288h]` 四个 dword 清 0"
+   "source": "ctor `[27Ch/280h/284h/288h]` 四个 dword 清 0",
+   "name_note": "保留留白（#163 §2.4/§2.1）：16B 内 0x27C 槽位游标（NavigateSlots L234437 夹取 5、OnMessage 5 处读，A-）、0x280/0x288 仅 ctor 清 0（C）、0x284 页内记录下标（OnMessage 15 处 imul 131Ch 作索引，B+）；拆分方案见 §2.1，本卡不改布局、不拆成员。"
   },
   "0x28c": {
    "name": "m_unk_0x28c",
    "type": "unsigned char[8]",
    "evidence_level": "A",
-   "source": "ctor 写 `[28Dh/28Eh/28Fh]` 与 `[290h]`"
+   "source": "ctor 写 `[28Dh/28Eh/28Fh]` 与 `[290h]`",
+   "name_note": "保留留白（#163 §2.5）：8B 内 28C byte 为抑制同步标志（ctor 清 0；OnMessage L234788/234955/234983 写、L234991/235303/235312 读，非 0 时跳过 sub_49A360/SetGroupVisible），28D–28F 三 byte 与 290 int 有独立子字段；语义仅一处分支成立 ⇒ 保留 m_unk_ 形。"
   },
   "0x294": {
    "name": "m_unk_0x294",
@@ -222,7 +227,8 @@
    "name": "m_unk_0x2c34c",
    "type": "unsigned char[16]",
    "evidence_level": "A",
-   "source": "对齐间隙 16B（#41 §4 段22），无构造；给显式成员以消洞"
+   "source": "对齐间隙 16B（#41 §4 段22），无构造；给显式成员以消洞",
+   "name_note": "保留留白（#163 §2.6）：0x2C2B4 容器（152B）结束到 0x2C35C 容器起点之间的 16B 对齐间隙；本类 0 命中、无构造。"
   },
   "0x2c35c": {
    "name": "m_unk_0x2c35c",
@@ -295,7 +301,8 @@
    "name": "m_unk_0x2f8b4",
    "type": "unsigned char[16]",
    "evidence_level": "A",
-   "source": "0x2F8B4–0x2F8C4：上列 5 个 RECT 未用的 16B 余量（复核 P1-4）"
+   "source": "0x2F8B4–0x2F8C4：上列 5 个 RECT 未用的 16B 余量（复核 P1-4）",
+   "name_note": "保留留白（#163 §2.7）：0x2F864 tagRECT[5] 之后、0x2F8C4 三按钮数组之前的 16B 尾部余量；本类 0 命中、无构造。"
   },
   "0x2f8c4": {
    "name": "m_equipActionButtons",
