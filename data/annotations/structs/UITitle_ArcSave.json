@@ -3,10 +3,94 @@
  "binary_size": 4004,
  "known_members": {
   "0x48": {
-   "name": "m_YesNo",
-   "type": "MUIDialog",
-   "source": "annotation",
-   "evidence_level": "unverified"
+   "name": "m_rcWindow",
+   "type": "tagRECT",
+   "source": "oracle-8 §5：InitEquipScreen asm:183000–183003 写/读 48/4C/50/54（四 int 矩形）；ctor 未写",
+   "evidence_level": "A-"
+  },
+  "0x58": {
+   "name": "m_unk_0x58",
+   "type": "unsigned char[24]",
+   "source": "oracle-8 §5 B 级：ctor asm:182824–182829 写六个常量（58/5C/60/64/68/6C），语义未证，按跨度留白",
+   "evidence_level": "B",
+   "name_note": "无证据段：构造点已知（ctor asm:182824–182829 六个 dword 常量写 0x58–0x70），语义未证；按 #48 口径 B 级只给跨度（unsigned char[24]），不造类型。"
+  },
+  "0x70": {
+   "name": "m_unk_0x70",
+   "type": "unsigned char[8]",
+   "source": "oracle-8 §4 真无证据段：ctor_182777–182839 与 8 方法体（47BBF0/47BD20/47BD00/47BDF0/47BE20/47C370/47C3A0/47C430）对 0x70/0x74 零访问",
+   "evidence_level": "C",
+   "name_note": "真无证据段：oracle-8 §4「8 方法与 ctor 均无 0x70/0x74 访问」，实施时需补证；按留白形落跨度，不造类型。"
+  },
+  "0x78": {
+   "name": "m_unk_0x78",
+   "type": "unsigned char[4]",
+   "source": "oracle-8 §5 B 级：HideAll asm:182941/182947、InitEquipScreen asm:183252 写；语义未证",
+   "evidence_level": "B",
+   "name_note": "B 级只给跨度（4B），不造类型；访问点 HideAll asm:182941/182947 + InitEquipScreen asm:183252。"
+  },
+  "0x7c": {
+   "name": "m_unk_0x7C",
+   "type": "unsigned char[4]",
+   "source": "oracle-8 §5 B 级：ctor asm:182830 写0；Render asm:183485 / Update asm:183519 读",
+   "evidence_level": "B",
+   "name_note": "B 级只给跨度（4B），不造类型；读写点 ctor asm:182830、Render asm:183485、Update asm:183519。"
+  },
+  "0x80": {
+   "name": "m_unk_0x80",
+   "type": "UIFrameContainer",
+   "source": "oracle-8 §5 A-：ctor asm:182796 lea ecx,[esi+80h] / asm:182798 call sub_4422E0（表 0x56ADD0，152B）；共用构建层",
+   "evidence_level": "A-",
+   "name_note": "type 由共用构建函数 sub_4422E0（#38 八组之一）确定；无控件语义证据，按留白形挂账，不私有命名（§6）。"
+  },
+  "0x118": {
+   "name": "m_unk_0x118",
+   "type": "UIFrameContainer",
+   "source": "oracle-8 §5 A-：ctor asm:182799 / asm:182801 call sub_4422E0；152B",
+   "evidence_level": "A-",
+   "name_note": "同 0x80：共用构建层 sub_4422E0，不私有命名。"
+  },
+  "0x1b0": {
+   "name": "m_aFrames",
+   "type": "UIFrameContainer[3]",
+   "source": "oracle-8 §5 A-：ctor asm:182802–182809 ??_L(0x98,3,sub_4422E0,sub_442390) = 3×152",
+   "evidence_level": "A-",
+   "name_note": "矢量尺寸三证：??_L 三元组 (0x98=152, 3, sub_4422E0/sub_442390)；元素类型=共用构建层 UIFrameContainer。"
+  },
+  "0x378": {
+   "name": "m_unk_0x378",
+   "type": "unsigned char[1032]",
+   "source": "oracle-8 §5 C 级：ctor asm:182810/182813/182816 三次 sub_43A770（344B 步长，表 0x56AC70 未注册类）",
+   "evidence_level": "C",
+   "name_note": "实施时需补证：344B 按钮族（表 0x56AC70）未注册为类（oracle-8 §6），本卡只给跨度 1032=3×344，不私有命名。"
+  },
+  "0x780": {
+   "name": "m_unk_0x780",
+   "type": "unsigned char[2068]",
+   "source": "oracle-8 §5 C 级：ctor asm:182819 lea ecx,[esi+780h] / asm:182821 call sub_44B850；终点由下一字段 0xF94 定界",
+   "evidence_level": "C",
+   "name_note": "实施时需补证：内嵌对象 sub_44B850（内部布局未证，oracle-8 §10-3），只给跨度 2068B。"
+  },
+  "0xf94": {
+   "name": "m_unk_0xF94",
+   "type": "unsigned char[4]",
+   "source": "oracle-8 §5 B 级：ctor asm:182831 mov dword ptr [esi+0F94h],0；其余方法 0 访问",
+   "evidence_level": "B",
+   "name_note": "B 级只给跨度（4B），不造类型；写点 ctor asm:182831 置 0。"
+  },
+  "0xf98": {
+   "name": "m_unk_0xF98",
+   "type": "unsigned char[8]",
+   "source": "oracle-8 §4 真无证据段：8 方法体内 0xF98/0xF9C 零访问，无写点",
+   "evidence_level": "C",
+   "name_note": "真无证据段：oracle-8 §4，实施时需补证；按留白形落跨度 8B，不造类型。"
+  },
+  "0xfa0": {
+   "name": "m_unk_0xFA0",
+   "type": "unsigned char[1]",
+   "source": "oracle-8 §5 B 级：ctor asm:182832 mov byte ptr [esi+0FA0h],1；InitEquipScreen asm:183028/042/059/079/131/176 读",
+   "evidence_level": "B",
+   "name_note": "B 级只给跨度（1B），不造类型；写点 ctor asm:182832 置 1，读点 InitEquipScreen 六处（183028/042/059/079/131/176）。"
   }
  },
  "methods": {
@@ -217,7 +301,7 @@
  "base_size": 72,
  "bases": [
   {
-   "name": "UIFrameWnd",
+   "name": "UIListBox",
    "offset": 0
   }
  ],

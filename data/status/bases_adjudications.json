@@ -245,5 +245,14 @@
   "ctor_evidence": "ctor sub_52BA10 首调 sub_43DCD0(UIListBox ctor，体内写 off_56AD20)@asm:450731；从未调用 sub_43BB70(UIFrameWnd ctor，写 off_56ACB8+[44]=0)。基构造直调地址链：sub_52BA10→sub_43DCD0→sub_445AA0。",
   "dtor_evidence": "vtable 第一表 0x570830 登记于注解；dtor 待另卡裁（本卡只改 bases）",
   "verdict_by": "青岚 R8-T6 #156；依 #155 oracle §8-2（docs/audit/2026-11-27-r8-batch1-oracle-6.md）+ 本卡 asm 复核"
+ },
+ "UITitle_ArcSave": {
+  "bases": [
+   "UIListBox"
+  ],
+  "date": "2026-11-28",
+  "ctor_evidence": "ctor 0x0047BBF0 首调 asm:182795 `call sub_43DCD0`（UIListBox ctor，写表 off_56AD20 @asm:96584）；紧随 asm:182823 mov [esi],off_56B850 写本类表",
+  "dtor_evidence": "~UITitle_ArcSave 0x0047BD20 链（vtable 0x56B850 槽5=0x0047BD00 ??_G）",
+  "verdict_by": "#191 落位卡（oracle-8 §3 判定 bases UIFrameWnd→UIListBox；asm:123330 call sub_47BBF0 分配点）"
  }
 }
