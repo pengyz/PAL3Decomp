@@ -62,7 +62,8 @@
    "name": "m_unk_0x204",
    "type": "int[2]",
    "evidence_level": "A-",
-   "source": "ctor sub_4A6F10 @asm245123/245124 清 0；RenderSword 读 [esi+204h]/[esi+208h]（@asm249735/249681/249734）⇒ 有读写但语义未证，按 int[2] 落位（#69 §4.1）"
+   "source": "ctor sub_4A6F10 @asm245123/245124 清 0；RenderSword 读 [esi+204h]/[esi+208h]（@asm249735/249681/249734）⇒ 有读写但语义未证，按 int[2] 落位（#69 §4.1）",
+   "name_note": "按 #139 C11c 保留留白（不改名）：int[2] 有 6 写 3 读（写 asm:245123 `[esi+208h]`/245124 `[esi+204h]` 清零、253039/253040 置 ebp；读 RenderSword asm:249681/249734/249735），但 0x204/0x208 语义锚（是否六条 `m_avg*` 的分母）未落地 ⇒ 仍用 `m_unk_0x204`。证据见 docs/audit/2026-11-28-r8-c11c-rename-pack-review.md §2 #1 与原包 §1 行1。"
   },
   "0x20c": {
    "name": "m_purgeEquipNum",
@@ -116,7 +117,8 @@
    "name": "m_unk_0x5548",
    "type": "unsigned char[8]",
    "evidence_level": "C",
-   "source": "0x5548-0x5550 无写点（洞面诚实保留）"
+   "source": "0x5548-0x5550 无写点（洞面诚实保留）",
+   "name_note": "按 #139 C11c 保留留白（不改名）：0x5548–0x5550 全库 `5548h` 0 命中（含 lea），下一员 0x5550 `m_IsMsg`，本类 0 写 0 读 ⇒ 证据不足，仍用 `m_unk_0x5548`。证据见 review 报告 §2 #2。"
   },
   "0x5550": {
    "name": "m_IsMsg",
@@ -128,7 +130,8 @@
    "name": "m_unk_0x5551",
    "type": "unsigned char[3]",
    "evidence_level": "A",
-   "source": "ctor asm244806-244808 写 0x5551/2/3；Render 读 0x5553（asm0x4AB1CE）"
+   "source": "ctor asm244806-244808 写 0x5551/2/3；Render 读 0x5553（asm0x4AB1CE）",
+   "name_note": "按 #139 C11c 保留留白（不改名）：uchar[3] A 级——ctor asm:244806/244807/244808 写初值，读点 asm:249792/252486/252988/253011（5553）与 254313；三字节各自语义未证 ⇒ 仍用 `m_unk_0x5551`。证据见 review 报告 §2 #3。"
   },
   "0x5559": {
    "name": "m_IsCreateable",
@@ -620,7 +623,8 @@
    "name": "m_unk_0x61AA8",
    "type": "unsigned char[40]",
    "evidence_level": "C",
-   "source": "SwordUI ctor @asm245093 调 sub_40CC60（体内无写表）；40B 类候选多、无表可判 ⇒ 类名待证（#69 §8.2），按 40B 几何落位"
+   "source": "SwordUI ctor @asm245093 调 sub_40CC60（体内无写表）；40B 类候选多、无表可判 ⇒ 类名待证（#69 §8.2），按 40B 几何落位",
+   "name_note": "按 #139 C11c 保留留白（不改名）：40B POD 块，仅 ctor asm:245090 `lea ecx,[esi+61AA8h]`→asm:245093 `call sub_40CC60`（体内 `[eax]/[+4]/[+8]/…` 纯 POD、无 vtable、无写表），无消费者 ⇒ 仍用 `m_unk_0x61AA8`。证据见 review 报告 §2 #4。"
   },
   "0x61ad0": {
    "name": "m_Dlg",
@@ -650,7 +654,8 @@
    "name": "m_unk_0x62585",
    "type": "unsigned char[3]",
    "evidence_level": "C",
-   "source": "对象尾 3B 对齐；无写点（ctor 末段 0x62580+8 pad，仅 0x62584 有效）"
+   "source": "对象尾 3B 对齐；无写点（ctor 末段 0x62580+8 pad，仅 0x62584 有效）",
+   "name_note": "按 #139 C11c 保留留白（不改名）：尾 3B（0x62585–0x62587）全库 0 命中，前一员 0x62584 `m_bHasWeapon` 活；`push 62588h ; Size`@asm:240548（全库唯一）是分配立即数，0x62588=402,824 是对象尺寸、不是「激活标志字节」（review C2 更正）⇒ 仍用 `m_unk_0x62585`。"
   }
  },
  "methods": {
