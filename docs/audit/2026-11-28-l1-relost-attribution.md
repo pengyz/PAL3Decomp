@@ -175,6 +175,26 @@ grep -E '^\[L1 ratchet\]|^\[LOST\]|^\[GAIN\]' /tmp/l1_regress_check.log
 2. 再看 7 条是否被**改名/改归属**（如 `0x0044db50` 已是 `UIScenePanel::SetCoverTexture`，按新名查 `s4_baseline.rows`）；
 3. 最后才怀疑比较侧：用 `data/status/archive/` 里同日明细做集合包含比对，确认不是「同一符号两轮不同 size」造成的假 LOST。
 
+**7.5 机制自查的可执行入口（转写自拆骨 draft `/tmp/ccct83/appendix71.md`，2026-11-28；结论见 §0.1，此处只保留可执行判据，不重复论证）**
+
+```bash
+python3 - <<'PY'
+import json
+census=json.load(open('data/status/probe_census.json'))['s2']['results']
+det=json.load(open('data/status/s4_diff_detail.json'))
+units=set(det.get('units',{}))
+print('diff_units', len(units))
+for r in census:
+    u=r['unit']
+    if any(k in u for k in ('CCBUIPanel','UIPushButton','UIScenePanel')):
+        print(r.get('status'), u, 'IN_DIFF' if u in units else 'NOT_IN_DIFF')
+PY
+```
+
+- **修复前**：应复现 `diff_units 152` + `CCBUIPanel.cpp IN_DIFF` + `UIPushButton.cpp IN_DIFF` + `UIScenePanel.cpp NOT_IN_DIFF`（2026-11-28 02:34 census，日志 `/tmp/ccct83/mechanism_check.log`；15:17 现场同样成立）。若三者**全部** `NOT_IN_DIFF`，说明归因前提不成立，须重写本案再过 QA。
+- **修复后**：三单元 `status=ok` 且**全部** `IN_DIFF`，再按 §7.3 判据 B/C 核 7 条是否回到 L1（`current ≥ 204`、LOST 不含这 7 条、population 不缩）。
+- **顺序不可省**：先清三单元残留 obj 再跑 `match`；否则旧对象参与比对会把失败掩盖成「已恢复」（§0.1）。
+
 ## 8. 交付收口签署（#85）
 - 本卡：#85「双交付机械收口与交叉签署（L1 复失归因 + UIStatic C′ 定界）」；对应原卡：#81（本文件的主体交付）与 #83（§6 复核签署 / §7 回归验证方法由拆骨追加）。
 - 签署人：对影（QA）；日期：2026-11-28。
