@@ -96,3 +96,66 @@ census 03:58:33 三单元状态：`CCBUIPanel.cpp fail 4`、`UIPushButton.cpp fa
 - 本卡未跑 `apply/export/codegen/probe/match`；§2.1 的编译错来自我本地对单个 `.cpp` 的 cl 复跑（输出只写 `/tmp`，不触碰仓库产物），用于复核 census 的 fail 行号与报错原文。
 - `s4_baseline.json` 未被本卡改动、无 rebaseline 键；`data/annotations/structs/**` 未改。
 - 读数三限定：L1 数字按 `match` 当轮输出记；本轮 03:58 的 197 是在 l1=204 的上一基线下的 ratchet 结论，且 population 已被外部改动影响（`1234/1349` 一族），跨轮 L1 不宜直接外推为总体质量。
+
+
+## 6. 独立复核签署（#83）
+
+- 复核人：拆骨（mem_01M8DJA48GNHEDNKY82PTV，二进制分析）；复核日期：2026-11-28；依据：本文件 11,603B（mtime 2026-11-28 04:05）、`data/status/evidence_ledger.json`、`data/status/probe_census.json`（2026-11-28T03:58:33）、`data/status/archive/s4_diff_detail_regressed_20261128T{035104,035822}.json`、`pal3/src/**` 现场。
+- 抽查 3 条 VA + ev id（`python3 tools/evidence_ledger.py query --subject <VA>` 原文，2026-11-28 10:10 执行）：
+
+```
+$ python3 tools/evidence_ledger.py query --subject 0x004431b0
+[ev_0085] B/open CCBPanelSlot::~CCBPanelSlot (0x004431b0 ??_G) :: L1 复失(204→197)：??_GCCBPanelSlot 在 03:25 版 pal3/src 无完整析构定义（CCBPanelSlot.h:41 仅声明），其编译单元 CCBUIPanel.cpp census 03:58:33 fail 4，整体退出比对，故 ratchet 记 LOST；属真退化（定义未发射+单元编译 fail），修法=补 ~CCBPanelSlot 定义并修 CCBUIPanel.cpp 的 4 条编译错
+共 1 条命中
+
+$ python3 tools/evidence_ledger.py query --subject 0x00449b90
+[ev_0086] B/open CCBUIPanel::FocusCurrentRole (0x00449b90) :: L1 复失(204→197)：符号已发射（CCBUIPanel.h:43 声明 / CCBUIPanel.cpp:2019 定义 char 返回，与 QAED 修饰符一致），但单元 CCBUIPanel.cpp census 03:58:33 fail 4（C2440×3 + C2065 off_56B22C）不参与比对；属真退化（单元编译 fail）
+共 1 条命中
+
+$ python3 tools/evidence_ledger.py query --subject 0x004538d0
+[ev_0090] B/open UIPushButton::IsHidden (0x004538d0) :: L1 复失(204→197)：符号已发射（UIPushButton.h:69 / .cpp:737，BOOL=int 与 QAEH 一致），但单元 UIPushButton.cpp census 03:58:33 fail 4（C2660 UIInitSystem×4）不参与比对；属真退化（单元编译 fail）
+共 1 条命中
+```
+
+- 我对「7→11→7」的独立意见：**同意 §3 的「后 4 条是比对中间态」判定**。可复核的事实链有两条独立支撑：①`CEffExplosive.cpp` mtime 03:25:58 早于两次 match（03:51:04 / 03:58:22），源未变而 4 条由 partial 消失；②同单元 partial 的 diff 在 03:58 整体收小（`ResetState` 311→150、`Create` 721→563、`Destroy` 372→274），符合「同一编译结果两次被不同 include/cwd 或不同 obj 复用」的表现，而不是四个函数各自被修补。缺失的是两次 run 的 obj 校验和与 cl 命令行快照，因此把它定为 `证据不足（authority=C, ev_0092）` 是恰当的，不应升级为「已证实中间态机制」。
+- 7 条主表我逐条对照了现场：`grep -rn 'CCBPanelSlot::~CCBPanelSlot\|CCBUIPanel::SetUserData\|UIScenePanel::SetCoverTexture' pal3/src` 的结果与 §2 列②一致（前两者无定义、`SetCoverTexture` 以 `UIScenePanel::` 发射）；`data/status/s4_baseline.json` 现仍为 match 后的工作树版本（`git status --porcelain data/status/s4_baseline.json` 0 行），无 rebaseline 键。
+- 签署结论：**§0–§4 的归因、三态、修法落点成立，可作后续三单元修复卡的验收依据**；本签署不改变任何注解、基线或源码。
+
+## 7. 回归验证方法（三单元修好后如何证明 7 条 L1 回来）
+
+本卡不做预测，只给可执行判据；下面每条命令都在仓库根执行，**读数为 `match` 当轮输出**，不得把历史数字当本轮实测。
+
+**7.1 前置条件（缺一不可）**
+1. 三单元编译态转 ok：`python3 -c "import json;d=json.load(open('data/status/probe_census.json'));print({x['unit']:x['status'] for x in d['s2']['results'] if any(s in x['unit'] for s in ['CCBUIPanel.cpp','UIPushButton.cpp','UIScenePanel.cpp'])})"` 三个值均为 `ok`。**注意** `results[*].unit` 存的是含目录的仓库相对路径（实测为 `pal3/src/Misc/CCBUIPanel.cpp`、`pal3/src/Misc/UIPushButton.cpp`、`pal3/src/Misc/UIScenePanel.cpp`），不要只写 `Misc/...`，否则键匹配不上会打印空字典。
+2. 7 条符号在 `pal3/src` 有定义（不是调用点）：`grep -rn 'CCBPanelSlot::~CCBPanelSlot\|CCBUIPanel::SetUserData\|CCBUIPanel::FocusCurrentRole\|UIPushButton::IsHidden\|UIScenePanel::SetCoverTexture' pal3/src` 应至少各 1 条**定义行**；两个 `??_G` 由编译器随单元生成，无需 grep 定义。
+3. 窗口独占：跑之前 `ps -eo pid,cmd | grep -E "idat|run_apply_export|cli\.py (apply|export|codegen|probe|match|loop)" | grep -v grep` 应为空；跑之后再执行一次，两次都空才承认读数。
+
+**7.2 执行序列（不含 apply/export：本路径不改注解）**
+
+```bash
+python3 pipeline/cli.py codegen all --skip-probe     # 期望 rc=0；若 rc=1，先看是否仅 compile_regression 陈旧基线
+python3 pipeline/cli.py probe all                    # 记录 census generated_at 与 s2
+python3 pipeline/cli.py match | tee /tmp/l1_regress_check.log
+grep -E '^\[L1 ratchet\]|^\[LOST\]|^\[GAIN\]' /tmp/l1_regress_check.log
+```
+
+**7.3 判据（逐条，全部可机检）**
+- **判据 A（单元参与比对）**：`s2` 三单元 `status=ok`，且 `s4_diff_detail.json` 的 `units` 中出现这三个单元（说明它们重新进入比对）。
+- **判据 B（7 条回到 L1）**：以 `data/status/s4_baseline.json` 的 `rows` 为面，逐 VA 检查 `size` 与 §0 一致且该行出现在 L1 集合：`0x004431b0/30`、`0x00449b90/66`、`0x00449980/13`、`0x004461d0/30`、`0x0044db50/20`、`0x004538d0/11`、`0x004407a0/30`。任一缺失即为未回归，必须给出该 VA 的 `partial` diff 或 `LOST` 原因。
+- **判据 C（不误伤）**：`[L1 ratchet]` 行 `current` 不低于修复前基线 `204`；`[LOST]` 列表不含上述 7 个 VA；population（`matched/symbols`）与修复前同一次读数相比不缩（允许因单元转 ok 而变大）。
+- **对照/干扰项**：§3 的 4 条 `CEffExplosive` 中间态**不作为判据**——它们可能在两次 run 间自行回落/再现；若它们出现在 LOST/partial，按 `ev_0092`（证据不足）登记，不据此判回归。
+- **预期区间**：只允许写「7 条全回 ⇒ current ≥ 204」；`current` 具体值取决于同轮 population 与其它单元，不得预先写死（历史 197/193 是不同 population 下的读数）。
+
+**7.4 失败时的定位顺序（避免误判）**
+1. 先看 `probe_census` 三单元是否真为 ok（单元 fail 时 7 条必然不回）；
+2. 再看 7 条是否被**改名/改归属**（如 `0x0044db50` 已是 `UIScenePanel::SetCoverTexture`，按新名查 `s4_baseline.rows`）；
+3. 最后才怀疑比较侧：用 `data/status/archive/` 里同日明细做集合包含比对，确认不是「同一符号两轮不同 size」造成的假 LOST。
+
+## 8. 交付收口签署（#85）
+- 本卡：#85「双交付机械收口与交叉签署（L1 复失归因 + UIStatic C′ 定界）」；对应原卡：#81（本文件的主体交付）与 #83（§6 复核签署 / §7 回归验证方法由拆骨追加）。
+- 签署人：对影（QA）；日期：2026-11-28。
+- 签署声明：本文件内容与 #85 四条验收判据逐条核对一致，未改动既有技术结论（§0–§7 保持原样）。
+- 现场命令（回滚态读数）：
+  - `git status --porcelain data/annotations/structs` → 0 行；
+  - `data/annotations/structs/UIStatic.json` 的 `binary_size` = 152；
+  - `python3 pipeline/check_annotations.py | tail -3` → `0 new errors + 34 frozen(advisory), 110 warnings — PASS`，RC=0。
