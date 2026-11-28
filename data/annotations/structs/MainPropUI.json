@@ -21,10 +21,18 @@
    "source": "ctor sub_4909F0+0xAC: mov dword ptr [esi+5Ch], 258h（600）"
   },
   "0x60": {
-   "name": "m_unk_0x60",
-   "type": "unsigned char[264]",
-   "evidence_level": "C",
-   "source": "段2 余下 0x60–0x168（264B）：ctor 不写、仅方法访问，按不透明块；旧注解 m_nListIdx/m_szListBuf 起点与 ctor 表冲突（#51 §7），不沿用"
+   "name": "m_nSlotLoopIndex",
+   "type": "int",
+   "evidence_level": "B",
+   "source": "[#157 §1.1 拆分 2026-11-28] Update sub_4971E0 L221412 mov dword ptr [esi+60h], 0 / L221415/433/444 读 / L221542 mov [esi+60h], ecx；L221543 cmp eax, 5 作上界（0..4 槽位下标）；OnMessage sub_4974A0 7 处读写。4B@0x60",
+   "name_note": "0..4 槽位下标（cmp eax,5 上界 + 以它索引 5 组记录）；原 m_unk_0x60 unsigned char[264] 拆为 4+260，后续偏移不变"
+  },
+  "0x64": {
+   "name": "m_unk_0x64",
+   "type": "unsigned char[260]",
+   "evidence_level": "unverified",
+   "source": "[#157 §1.1 拆分 2026-11-28] 0x64–0x168 共 260B，在 MainPropUI 18 个方法体内 0 命中 ⇒ 留白待补证",
+   "name_note": "0x64–0x168 未访问；4+260=264=原段长"
   },
   "0x168": {
    "name": "m_pageFlags",
@@ -84,7 +92,8 @@
    "name": "m_unk_0x25B00",
    "type": "unsigned char[140]",
    "evidence_level": "C",
-   "source": "0x13700+128×0x248=0x25B00 到段17起点 0x25B8C 的 140B：ctor 不构造，仅收尾 12B（lea ecx,[esi+25B80h]; [ecx]=0;[ecx+4]=0;[esi+25B88h]=0）被清；元素边界未证，按不透明块（#51 §7 G7）"
+   "source": "0x13700+128×0x248=0x25B00 到段17起点 0x25B8C 的 140B：ctor 不构造，仅收尾 12B（lea ecx,[esi+25B80h]; [ecx]=0;[ecx+4]=0;[esi+25B88h]=0）被清；元素边界未证，按不透明块（#51 §7 G7）",
+   "name_note": "留白保留：140B 块，本类仅有块尾 12B（0x25B80–0x25B8C）读写证据（ctor 清 / OnMessage 读→写 / sub_496DD0 复清），主体 128B 零访问 ⇒ 不发明语义名。证据见 #157 §1 行2。"
   },
   "0x25b8c": {
    "name": "m_pageRecords",
@@ -102,7 +111,8 @@
    "name": "m_unk_0x32180",
    "type": "unsigned char[16]",
    "evidence_level": "C",
-   "source": "16B 未构造（#51 段19/G7）：ctor 与 dtor 均不写；留白并注明需要重读 ctor 尾段才能定归属"
+   "source": "16B 未构造（#51 段19/G7）：ctor 与 dtor 均不写；留白并注明需要重读 ctor 尾段才能定归属",
+   "name_note": "留白保留：16B，本类 18 个方法体命中 0、全库括号访问 0 ⇒ 无任何 this 访问证据，按 m_unk_ 留白。证据见 #157 §1 行3 / §3。"
   },
   "0x32190": {
    "name": "m_slotRecords",
@@ -132,7 +142,8 @@
    "name": "m_unk_0x341D4",
    "type": "unsigned char[16]",
    "evidence_level": "C",
-   "source": "16B 未构造（#51 段24/G7）：同 0x32180，ctor/dtor 均不写"
+   "source": "16B 未构造（#51 段24/G7）：同 0x32180，ctor/dtor 均不写",
+   "name_note": "留白保留：16B，本类方法体命中 0、全库括号访问 0 ⇒ 同上。证据见 #157 §1 行4 / §3。"
   },
   "0x341e4": {
    "name": "m_unk_0x341E4",
@@ -150,7 +161,8 @@
    "name": "m_unk_0x348A0",
    "type": "unsigned char[84]",
    "evidence_level": "B-",
-   "source": "ctor sub_4909F0+0x5BD: lea ecx,[esi+348A0h]; call sub_43D830 ⇒ 84B 控件；decomp 把 0x43D830 渲染为 UI3DCtrl::UI3DCtrl，而 UI3DCtrl.json 把该 ctor 记 0x43D830/表0x56ACFC，与 0x439030(UIProgressBar/表0x56AC20) 构成交叉线（存量债）；本员按 84B 不透明块，类名待裁决 [命名修订 2026-11-27：原拟用名 m_ctrl84 含数字后缀/尺寸编码，按验收口径改留白形 m_unk_<offset>；类型与证据不变]"
+   "source": "ctor sub_4909F0+0x5BD: lea ecx,[esi+348A0h]; call sub_43D830 ⇒ 84B 控件；decomp 把 0x43D830 渲染为 UI3DCtrl::UI3DCtrl，而 UI3DCtrl.json 把该 ctor 记 0x43D830/表0x56ACFC，与 0x439030(UIProgressBar/表0x56AC20) 构成交叉线（存量债）；本员按 84B 不透明块，类名待裁决 [命名修订 2026-11-27：原拟用名 m_ctrl84 含数字后缀/尺寸编码，按验收口径改留白形 m_unk_<offset>；类型与证据不变]",
+   "name_note": "留白保留：84B 控件（ctor sub_43D830 写表 0x56ACFC，被 sub_496190 当横向 Bar 铺设，资源 UI\\Flex\\Bar.tga、宽 0x140）；类名 UI3DCtrl/UIFlexBar 未裁（#97 K1 同批）⇒ 暂留 m_unk_，候选 m_pFlexBar。证据见 #157 §1 行5。"
   },
   "0x348f4": {
    "name": "m_unk_0x348F4",
@@ -186,7 +198,8 @@
    "name": "m_unk_0x35600",
    "type": "unsigned char[16]",
    "evidence_level": "C",
-   "source": "段32 尾 16B：ctor/dtor 不写，OnMessage 访问面待查（#51 段32 补证入口）"
+   "source": "段32 尾 16B：ctor/dtor 不写，OnMessage 访问面待查（#51 段32 补证入口）",
+   "name_note": "留白保留：16B，本类方法体命中 0、全库括号访问 0 ⇒ 同上。证据见 #157 §1 行5/§3。"
   },
   "0x35610": {
    "name": "m_unk_0x35610",
