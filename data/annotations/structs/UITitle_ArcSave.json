@@ -18,9 +18,9 @@
   "0x70": {
    "name": "m_unk_0x70",
    "type": "unsigned char[8]",
-   "source": "oracle-8 §4 真无证据段：ctor_182777–182839 与 8 方法体（47BBF0/47BD20/47BD00/47BDF0/47BE20/47C370/47C3A0/47C430）对 0x70/0x74 零访问",
+   "source": "#192 §3.1 真留白：ctor_182777–182839 与 10 个函数域（47BBF0/47BD00/47BD20/47BDF0/47BE20/47C1C0/47C260/47C370/47C3A0/47C430）对 0x70/0x74 零访问（asm 第 182770–183520 行段 grep `+70h]`/`+74h]` 命中 0）",
    "evidence_level": "C",
-   "name_note": "真无证据段：oracle-8 §4「8 方法与 ctor 均无 0x70/0x74 访问」，实施时需补证；按留白形落跨度，不造类型。"
+   "name_note": "真留白：ctor 与全部本类方法域对 0x70/0x74 读写命中 0（扫描 asm:182770–183520，grep -cE '\\+(70|74)h\\]' = 0）；构造未覆盖、方法未访问。保持 8B 跨度，不造类型。"
   },
   "0x78": {
    "name": "m_unk_0x78",
@@ -73,17 +73,24 @@
   },
   "0xf94": {
    "name": "m_unk_0xF94",
-   "type": "unsigned char[4]",
-   "source": "oracle-8 §5 B 级：ctor asm:182831 mov dword ptr [esi+0F94h],0；其余方法 0 访问",
+   "type": "void*",
+   "source": "#192 §7-1（PASS-WITH-NOTES）：sub_47C1C0 写 asm:183293 mov dword ptr [esi+0F94h],0 / asm:183307 mov dword ptr [esi+0F94h],0 / asm:183317 mov [esi+0F94h],eax（eax 指向带 +54h 成员的对象）；sub_47C260 读 asm:183340 mov eax,[ecx+0F94h] 并当指针用（[eax+54h] 消费）",
    "evidence_level": "B",
-   "name_note": "B 级只给跨度（4B），不造类型；写点 ctor asm:182831 置 0。"
+   "name_note": "4B 指针，非整型/跨度：三处写点（183293/307/317）+ 一处读点（183340）；读侧 `mov [esp+48h+var_44],eax` 后作结构指针消费。指向类型未证（访问 +54h），按 void* 落，语义名待证。"
   },
   "0xf98": {
    "name": "m_unk_0xF98",
-   "type": "unsigned char[8]",
-   "source": "oracle-8 §4 真无证据段：8 方法体内 0xF98/0xF9C 零访问，无写点",
-   "evidence_level": "C",
-   "name_note": "真无证据段：oracle-8 §4，实施时需补证；按留白形落跨度 8B，不造类型。"
+   "type": "float",
+   "source": "#192 §7-2：sub_47C1C0 写 asm:183286 mov [esi+0F9Ch],eax / asm:183287 mov [esi+0F98h],eax；sub_47C260 读 asm:183358 mov eax,[ecx+0F98h]（float 运算）",
+   "evidence_level": "B",
+   "name_note": "float 值域：写侧 eax 来自 3F400000h(0.75)/3F800000h(1.0) 全局分支，读侧 183358 作浮点比较。语义未证，按 float 落。"
+  },
+  "0xf9c": {
+   "name": "m_unk_0xF9C",
+   "type": "float",
+   "source": "#192 §7-2：sub_47C1C0 写 asm:183287 mov [esi+0F9Ch],eax；sub_47C260 读 asm:183356 mov edx,[ecx+0F9Ch]（float）",
+   "evidence_level": "B",
+   "name_note": "float：与 0xF98 同源写入（同一 eax），读侧 183356 作浮点；语义未证。"
   },
   "0xfa0": {
    "name": "m_unk_0xFA0",
