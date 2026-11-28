@@ -1401,5 +1401,62 @@
     "status": "open",
     "created": "2026-11-28",
     "resolved": null
+  },
+  {
+    "id": "ev_0093",
+    "subject": "C2DSpark/CCBStage R6 尺寸定档",
+    "claim": "C2DSpark 22640、tagSpark 44、CCBStage 672040；三数字定档（672040类/673968 arena/673988算术）",
+    "evidence_refs": [
+      "asm:413627 push 5870h",
+      "asm:438657 push 0A4128h",
+      "asm:413390 push 0A48B0h"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-11-28",
+    "resolved": {
+      "date": "2026-11-28",
+      "verdict": "resolved",
+      "note": "#184 落位并过 check PASS；C2DSpark 两条 L1 LOST 待逐字节归因"
+    }
+  },
+  {
+    "id": "ev_0094",
+    "subject": "UICoverFrm 六方法重挂(UIScenePanel/UIGameFrm/SkillUI)",
+    "claim": "六条 0x48xxxx 方法按 #166 §3 定谳重挂：UICoverFrm 18→12，UIScenePanel 16→19、UIGameFrm 11→12、SkillUI 8→10；provenance 为 caller this 非本类实例 + 体 max disp ≥0x329C",
+    "evidence_refs": [
+      "docs/audit/2026-11-28-uicoverfrm-method-residue-and-checker.md",
+      "data/annotations/structs/UICoverFrm.json",
+      "data/annotations/structs/UIScenePanel.json"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-11-28",
+    "resolved": {
+      "date": "2026-11-28",
+      "verdict": "resolved",
+      "note": "commit 450db46e2 + 9faa4b848（剔除#165在飞改动）+ 报告 bc8363a32；门禁 apply/export/check rc0，codegen/probe/match rc1"
+    }
+  },
+  {
+    "id": "ev_0095",
+    "subject": "L1 195 vs 204（#184 后）",
+    "claim": "4 份 s4_diff_detail_regressed 存证：T052606/T065314=真退化(C2DSpark 2 条, #184 引起, C2DSpark.cpp L421/L422 C2440 仍 fail)+单元编译 fail 债；T055107/T055734=并发污染(另一会话 05:4x 重建 pal3/src 子集, UIPushButton/UIScenePanel 从 fail 变 partial 而 UITitle_JDHY/TaskBookUI/UIAnimateCtrlEX 归零)。L1 身份 HEAD199→cur195: LOST8(C2DSpark×2/UIPushButton×2/UIScenePanel×2/UITitle_BBTY×2) ADDED4(UIAnimateCtrlEX×2/UITitle_JDHY×2)。",
+    "evidence_refs": [
+      "data/status/r188_l1_regressed_attribution_20261128.md",
+      "data/status/archive/s4_diff_detail_regressed_20261128T052606.json",
+      "data/status/archive/s4_diff_detail_regressed_20261128T055107.json",
+      "data/status/archive/s4_diff_detail_regressed_20261128T055734.json",
+      "data/status/archive/s4_diff_detail_regressed_20261128T065314.json",
+      "pipeline/_logs/loop_probe.log"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-11-28",
+    "resolved": {
+      "date": "2026-11-28",
+      "verdict": "resolved",
+      "note": "#188 判定；C2DSpark 两条为真退化未修回，修复动作=发射侧 LODWORD RHS 补 (unsigned long) 或注解侧换 int 字段"
+    }
   }
 ]

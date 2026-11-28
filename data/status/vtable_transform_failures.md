@@ -1384,3 +1384,7 @@
 | `UIScenePanel::CreateSettingsUI` | vftable_local | `_BYTE` | 32 | non_class_hint | `(*(int (**)(_BYTE *, int, int *, UIScenePanel *, int, int))(v18 + 32))( &this->m_unk_0x2c70[84], 161, &v49, this, off_59DDB4, v17)` |
 | `UITitle_JDHY::PopulateContent` | vftable_local | `char` | 28 | non_class_hint | `(*(void (**)(char *, int *, int *, UITitle_JDHY *, char *, int))(v16 + 28))( &this->m_ParticlesFront[125]._texName[12], &byte_A00704, &v112, this, aUiGamemainuiSy_6, v15)` |
 | `UITitle_XJTM::CreateSubWidgets` | inline | `_BYTE` | 16 | non_class_hint | `(*(int (**)(_BYTE *, _DWORD, int *, UITitle_XJTM *))(*(_DWORD *)p_m_mouseoff + 16))( p_m_mouseoff, 0, &v16, this)` |
+| `MainEquipUI::InitMainEquipUI` | vftable_local | `char` | 16 | non_class_hint | `(*(void (**)(char *, int, _DWORD *, MainEquipUI *))(v4 + 16))( &this->me_Role[2].m_RoleAtt[5].m_text[12], 4353, v75, this)` |
+| `MainEquipUI::CreateUI` | inline | `char` | 16 | non_class_hint | `(*(void (**)(char *, char *, int *, MainEquipUI *))(*(_DWORD *)&this->me_Role[1].m_RoleAtt[7].m_text[4] + 16))( &this->me_Role[1].m_RoleAtt[7].m_text[4], byte_A00602, &v75, this)` |
+| `MainEquipUI::HandleMessage` | inline | `gbTexture` | 24 | self_arg_mismatch | `(*(int (**)(gbTexture *, int, _DWORD, _DWORD))(*(_DWORD *)&v41->gbRefObject + 24))( v41, 1000, 0, 0)` |
+| `TaskBookUI::CreateEntry` | vftable_local | `_BYTE` | 16 | non_class_hint | `(*(void (**)(_BYTE *, _DWORD, int *, TaskBookUI *))(v9 + 16))( &this->m_btnPar2[13][4].m_isSubA, 0, &v43, this)` |
