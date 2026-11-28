@@ -14,8 +14,32 @@
 | 6 | `UIPushButton::IsHidden` | 0x004538d0 | UIPushButton.cpp fail 4 | 真退化（可修） | 先修 UIPushButton.cpp 的 4 条 C2660 | ev_0090 |
 | 7 | `UIPushButton::\`scalar deleting destructor'` | 0x004407a0 | UIPushButton.cpp fail 4 | 真退化（可修） | 先修 UIPushButton.cpp 的 4 条 C2660 | ev_0091 |
 
-一句话：这 7 条的共同退出分类是 **单元编译 fail ⇒ 该单元整体不参与比对**，不是 match 比较逻辑丢函数，也不是符号人口重算；
+一句话：在 03:51/03:58 这两份快照上，这 7 条的共同退出分类是 **单元编译 fail 且该单元无可用 obj ⇒ 整单元不参与比对**，不是 match 比较逻辑丢函数，也不是符号人口重算；
 它们上次成为 L1 是在 03:1x 那版 `pal3/src` 上，03:21（#177 六方法重挂注解）→ 03:25 codegen 之后三个单元重新生成成编译不过的形态。
+
+### 0.1 机制更正（2026-11-28 15:2x，作者自检）
+
+原文「单元编译 fail ⇒ 该单元整体不参与比对」只对**无残留 obj** 的场合成立，不能外推。两次现场：
+
+| 时点 | CCBUIPanel.cpp | UIPushButton.cpp | UIScenePanel.cpp | 数据 |
+|---|---|---|---|---|
+| 03:51/03:58 快照 | fail + 不参与 | fail + 不参与 | fail + 不参与 | `data/status/archive/s4_diff_detail_regressed_20261128T035104.json` / `…T035822.json` 的 `units` 均无这三个键 |
+| 15:17 现场 | **fail + 参与** | **fail + 参与** | fail + 不参与 | `probe_census.json`(15:17:05) 三单元均 fail；`s4_diff_detail.json`(152 units) 有前两个键、无第三个 |
+
+复现命令：
+
+```bash
+python3 - <<'PY'
+import json
+cen=json.load(open('data/status/probe_census.json'))
+fails=[r['unit'] for r in cen['s2']['results'] if not r.get('ok')]
+units=set(json.load(open('data/status/s4_diff_detail.json'))['units'])
+for f in ('pal3/src/Misc/CCBUIPanel.cpp','pal3/src/Misc/UIPushButton.cpp','pal3/src/Misc/UIScenePanel.cpp'):
+    print(f, f in fails, f in units)
+PY
+```
+
+结论边界：本卡 7 条 LOST 的判定仍以 03:51/03:58 两份归档快照为准（三单元都未参与比对）；「fail 必退出」改为「obj 缺失才退出，残留 obj 会以旧对象参与」，后者对修复卡才是可执行的判据——修完编译错后要**清掉这三个单元的残留 obj 再跑 match**，否则可能拿旧对象读数。
 
 ## 1. 证据基线与口径
 
@@ -29,7 +53,7 @@
 | 单元编译态 | `data/status/probe_census.json`（generated_at 2026-11-28T03:58:33，229/161/68） | 03:58:33 |
 | 源码时间戳 | `pal3/src/Misc/CCBUIPanel.cpp` 03:25:56、`UIPushButton.cpp` 03:27:24、`UIScenePanel.cpp` 03:27:28、`CCBPanelSlot.cpp` 03:25:22 | — |
 
-比对口径：`match` 只比对**编译出 obj 的函数**；某单元编译 fail 则整单元退出比对（明细 `units` 里该单元整体缺席），不产生 partial 行。`s4_baseline` 的 rows 保留「上次成为 L1」的状态，因此单元一旦不再参与比对，下一次 ratchet 就把它记成 LOST。
+比对口径：`match` 只比对**编译出 obj 的函数**；单元编译 fail 时，若 obj 缺失则该单元退出比对（明细 `units` 里整体缺席、不产生 partial 行），若仍有残留 obj 则以残留对象参与（见 §0.1）。`s4_baseline` 的 rows 保留「上次成为 L1」的状态，因此单元一旦不再参与比对，下一次 ratchet 就把它记成 LOST。
 
 ## 2. 逐条四列
 
