@@ -1,0 +1,1387 @@
+{
+ "generated_by": "/tmp/qa89/audit.py",
+ "inputs": {
+  "annotations_files": 928,
+  "pdb_classes": 1251
+ },
+ "census": {
+  "pdb_classes_total": 1251,
+  "pdb_unique_names": 1078,
+  "pdb_valid_covered": 841,
+  "anno_classes": 928,
+  "both": 667,
+  "pdb_only": 174,
+  "anno_only": 261,
+  "totals_4": {
+   "pdb_total": 1015,
+   "anno_total": 928,
+   "both": 667,
+   "pdb_only": 174,
+   "anno_only": 261
+  },
+  "excluded_pdb": {
+   "zero_size": 118,
+   "empty_members": 300,
+   "duplicate_entries": 173
+  }
+ },
+ "xml_fidelity": {
+  "bitfield_occurrences": 0,
+  "functions_total": 11412,
+  "return_type_empty": 3913,
+  "return_type_empty_pct": 34.29,
+  "functions_with_params": 4782,
+  "functions_without_params": 6630,
+  "pdb_unique_names": 1078,
+  "duplicate_entries": 173,
+  "zero_size_classes": 118,
+  "empty_members_classes": 300
+ },
+ "sample": {
+  "UIStatic": {
+   "pdb_size": 160,
+   "anno_size": 152,
+   "pdb_members": 21,
+   "anno_members": 18,
+   "offset_diff": [
+    0,
+    152,
+    156
+   ],
+   "width_diff": [],
+   "verdict": "偏移差",
+   "pdb_sample": [
+    {
+     "name": "pDebugTex",
+     "type": "gbTexture *",
+     "offset": "0x0"
+    },
+    {
+     "name": "m_bordersize",
+     "type": "int",
+     "offset": "0x44"
+    },
+    {
+     "name": "m_align",
+     "type": "int",
+     "offset": "0x48"
+    },
+    {
+     "name": "m_ratiow",
+     "type": "float",
+     "offset": "0x4c"
+    }
+   ],
+   "anno_sample": [
+    {
+     "name": "pDebugTex",
+     "type": "gbTexture *",
+     "offset": "0x44"
+    },
+    {
+     "name": "m_align",
+     "type": "int",
+     "offset": "0x48"
+    },
+    {
+     "name": "m_ratiow",
+     "type": "float",
+     "offset": "0x4c"
+    },
+    {
+     "name": "m_ratioh",
+     "type": "float",
+     "offset": "0x50"
+    }
+   ],
+   "anno_file": "data/annotations/structs/UIStatic.json"
+  },
+  "UIListBox": {
+   "pdb_size": 1288,
+   "anno_size": 72,
+   "pdb_members": 24,
+   "anno_members": 1,
+   "offset_diff": [
+    72,
+    76,
+    80,
+    448,
+    452,
+    1188,
+    1192,
+    1196
+   ],
+   "width_diff": [],
+   "verdict": "偏移差",
+   "pdb_sample": [
+    {
+     "name": "m_selcolor",
+     "type": "gbColorQuad",
+     "offset": "0x44"
+    },
+    {
+     "name": "m_showGrayBk",
+     "type": "int",
+     "offset": "0x48"
+    },
+    {
+     "name": "m_hasKeyCtrl",
+     "type": "unsigned char",
+     "offset": "0x4c"
+    },
+    {
+     "name": "m_scrollbar",
+     "type": "UIScrollBar",
+     "offset": "0x50"
+    }
+   ],
+   "anno_sample": [
+    {
+     "name": "m_selcolor",
+     "type": "gbColorQuad",
+     "offset": "0x44"
+    }
+   ],
+   "anno_file": "data/annotations/structs/UIListBox.json"
+  },
+  "PropUI": {
+   "pdb_size": 29384,
+   "anno_size": 29056,
+   "pdb_members": 76,
+   "anno_members": 95,
+   "offset_diff": [
+    356,
+    360,
+    376,
+    400,
+    500,
+    504,
+    556,
+    600
+   ],
+   "width_diff": [],
+   "verdict": "偏移差",
+   "pdb_sample": [
+    {
+     "name": "bkWndX",
+     "type": "int",
+     "offset": "0x48"
+    },
+    {
+     "name": "bkWndY",
+     "type": "int",
+     "offset": "0x4c"
+    },
+    {
+     "name": "m_ListWidth",
+     "type": "int",
+     "offset": "0x50"
+    },
+    {
+     "name": "m_ListHeight",
+     "type": "int",
+     "offset": "0x54"
+    }
+   ],
+   "anno_sample": [
+    {
+     "name": "bkWndX",
+     "type": "int",
+     "offset": "0x48"
+    },
+    {
+     "name": "bkWndY",
+     "type": "int",
+     "offset": "0x4c"
+    },
+    {
+     "name": "m_ListWidth",
+     "type": "int",
+     "offset": "0x50"
+    },
+    {
+     "name": "m_ListHeight",
+     "type": "int",
+     "offset": "0x54"
+    }
+   ],
+   "anno_file": "data/annotations/structs/PropUI.json"
+  },
+  "CEffSParticle": {
+   "pdb_size": 100,
+   "anno_size": 100,
+   "pdb_members": 11,
+   "anno_members": 11,
+   "offset_diff": [],
+   "width_diff": [],
+   "verdict": "一致",
+   "pdb_sample": [
+    {
+     "name": "m_pEffect",
+     "type": "CParticleEffect *",
+     "offset": "0x30"
+    },
+    {
+     "name": "m_vecPos",
+     "type": "gbVec3D",
+     "offset": "0x34"
+    },
+    {
+     "name": "m_fX",
+     "type": "float",
+     "offset": "0x40"
+    },
+    {
+     "name": "m_fY",
+     "type": "float",
+     "offset": "0x44"
+    }
+   ],
+   "anno_sample": [
+    {
+     "name": "m_pEffect",
+     "type": "CParticleEffect *",
+     "offset": "0x30"
+    },
+    {
+     "name": "m_vecPos",
+     "type": "gbVec3D",
+     "offset": "0x34"
+    },
+    {
+     "name": "m_fX",
+     "type": "float",
+     "offset": "0x40"
+    },
+    {
+     "name": "m_fY",
+     "type": "float",
+     "offset": "0x44"
+    }
+   ],
+   "anno_file": "data/annotations/structs/CEffSParticle.json"
+  },
+  "CEffTrackSParticle": {
+   "pdb_size": 116,
+   "anno_size": 116,
+   "pdb_members": 4,
+   "anno_members": 4,
+   "offset_diff": [],
+   "width_diff": [],
+   "verdict": "一致",
+   "pdb_sample": [
+    {
+     "name": "m_pTrack",
+     "type": "t3DModel *",
+     "offset": "0x64"
+    },
+    {
+     "name": "m_fTrackSpeed",
+     "type": "float",
+     "offset": "0x68"
+    },
+    {
+     "name": "m_fTrackDecPart",
+     "type": "float",
+     "offset": "0x6c"
+    },
+    {
+     "name": "m_nCurrTrackPos",
+     "type": "int",
+     "offset": "0x70"
+    }
+   ],
+   "anno_sample": [
+    {
+     "name": "m_pTrack",
+     "type": "t3DModel *",
+     "offset": "0x64"
+    },
+    {
+     "name": "m_fTrackSpeed",
+     "type": "float",
+     "offset": "0x68"
+    },
+    {
+     "name": "m_fTrackDecPart",
+     "type": "float",
+     "offset": "0x6c"
+    },
+    {
+     "name": "m_nCurrTrackPos",
+     "type": "int",
+     "offset": "0x70"
+    }
+   ],
+   "anno_file": "data/annotations/structs/CEffTrackSParticle.json"
+  },
+  "CEffExplosive": {
+   "pdb_size": 4288,
+   "anno_size": 4288,
+   "pdb_members": 32,
+   "anno_members": 32,
+   "offset_diff": [],
+   "width_diff": [],
+   "verdict": "一致",
+   "pdb_sample": [
+    {
+     "name": "m_pGeomQuad",
+     "type": "gbGeomQuad *",
+     "offset": "0x30"
+    },
+    {
+     "name": "m_pExplosive",
+     "type": "tagExplosive *",
+     "offset": "0x34"
+    },
+    {
+     "name": "m_pTexture",
+     "type": "gbTexture *",
+     "offset": "0x38"
+    },
+    {
+     "name": "m_pTextureArray",
+     "type": "gbTextureArray *",
+     "offset": "0x3c"
+    }
+   ],
+   "anno_sample": [
+    {
+     "name": "m_pGeomQuad",
+     "type": "gbGeomQuad *",
+     "offset": "0x30"
+    },
+    {
+     "name": "m_pExplosive",
+     "type": "tagExplosive *",
+     "offset": "0x34"
+    },
+    {
+     "name": "m_pTexture",
+     "type": "gbTexture *",
+     "offset": "0x38"
+    },
+    {
+     "name": "m_pTextureArray",
+     "type": "gbTextureArray *",
+     "offset": "0x3c"
+    }
+   ],
+   "anno_file": "data/annotations/structs/CEffExplosive.json"
+  },
+  "Scene": {
+   "pdb_size": 1094164,
+   "anno_size": 493156,
+   "pdb_members": 18,
+   "anno_members": 18,
+   "offset_diff": [
+    0,
+    4,
+    8,
+    12,
+    128,
+    57568,
+    57572,
+    456928
+   ],
+   "width_diff": [],
+   "verdict": "偏移差",
+   "pdb_sample": [
+    {
+     "name": "m_info",
+     "type": "SceneInfo",
+     "offset": "0x0"
+    },
+    {
+     "name": "m_geomnode",
+     "type": "gbGeomNode *",
+     "offset": "0x84"
+    },
+    {
+     "name": "m_lights",
+     "type": "gbVisNode *",
+     "offset": "0x88"
+    },
+    {
+     "name": "m_aabb",
+     "type": "gbAABBox",
+     "offset": "0x8c"
+    }
+   ],
+   "anno_sample": [
+    {
+     "name": "m_pDataBegin",
+     "type": "char *",
+     "offset": "0x4"
+    },
+    {
+     "name": "m_pDataEnd",
+     "type": "char *",
+     "offset": "0x8"
+    },
+    {
+     "name": "m_pCapacity",
+     "type": "char *[29]",
+     "offset": "0xc"
+    },
+    {
+     "name": "m_nReset",
+     "type": "int",
+     "offset": "0x80"
+    }
+   ],
+   "anno_file": "data/annotations/structs/Scene.json"
+  },
+  "Actor": {
+   "pdb_size": 596,
+   "anno_size": 820,
+   "pdb_members": 7,
+   "anno_members": 118,
+   "offset_diff": [
+    4,
+    8,
+    12,
+    28,
+    32,
+    36,
+    40,
+    44
+   ],
+   "width_diff": [
+    [
+     0,
+     "std::vector<gbActor *,std::allocator<gbActor *> >",
+     "char",
+     4,
+     1
+    ],
+    [
+     20,
+     "char[260]",
+     "char[8]",
+     260,
+     8
+    ],
+    [
+     280,
+     "char[260]",
+     "char[28]",
+     260,
+     28
+    ]
+   ],
+   "verdict": "偏移差",
+   "pdb_sample": [
+    {
+     "name": "m_actarray",
+     "type": "std::vector<gbActor *,std::allocator<gbActor *> >",
+     "offset": "0x0"
+    },
+    {
+     "name": "m_pact",
+     "type": "gbActor *",
+     "offset": "0x10"
+    },
+    {
+     "name": "m_name",
+     "type": "char[260]",
+     "offset": "0x14"
+    },
+    {
+     "name": "m_szTexture",
+     "type": "char[260]",
+     "offset": "0x118"
+    }
+   ],
+   "anno_sample": [
+    {
+     "name": "m_actarray_type",
+     "type": "char",
+     "offset": "0x0"
+    },
+    {
+     "name": "m_actarray_begin",
+     "type": "Actor *",
+     "offset": "0x4"
+    },
+    {
+     "name": "m_actarray_end",
+     "type": "Actor *",
+     "offset": "0x8"
+    },
+    {
+     "name": "m_actarray_capacity_end",
+     "type": "Actor *",
+     "offset": "0xc"
+    }
+   ],
+   "anno_file": "data/annotations/structs/Actor.json"
+  },
+  "CCBStageCam": {
+   "pdb_size": 6272,
+   "anno_size": 6272,
+   "pdb_members": 9,
+   "anno_members": 9,
+   "offset_diff": [],
+   "width_diff": [],
+   "verdict": "一致",
+   "pdb_sample": [
+    {
+     "name": "m_pStage",
+     "type": "CCBStage *",
+     "offset": "0x2b4"
+    },
+    {
+     "name": "m_pUtil",
+     "type": "CUtil *",
+     "offset": "0x2b8"
+    },
+    {
+     "name": "m_fLastMouseX",
+     "type": "float",
+     "offset": "0x2bc"
+    },
+    {
+     "name": "m_fLastMouseY",
+     "type": "float",
+     "offset": "0x2c0"
+    }
+   ],
+   "anno_sample": [
+    {
+     "name": "m_pStage",
+     "type": "CCBStage *",
+     "offset": "0x2b4"
+    },
+    {
+     "name": "m_pUtil",
+     "type": "CUtil *",
+     "offset": "0x2b8"
+    },
+    {
+     "name": "m_fLastMouseX",
+     "type": "float",
+     "offset": "0x2bc"
+    },
+    {
+     "name": "m_fLastMouseY",
+     "type": "float",
+     "offset": "0x2c0"
+    }
+   ],
+   "anno_file": "data/annotations/structs/CCBStageCam.json"
+  },
+  "MainEquipUI": {
+   "pdb_size": 205068,
+   "anno_size": 209008,
+   "pdb_members": 80,
+   "anno_members": 76,
+   "offset_diff": [
+    204068,
+    204412,
+    204756,
+    204760
+   ],
+   "width_diff": [],
+   "verdict": "偏移差",
+   "pdb_sample": [
+    {
+     "name": "rc",
+     "type": "tagRECT",
+     "offset": "0x48"
+    },
+    {
+     "name": "bkWndX",
+     "type": "int",
+     "offset": "0x58"
+    },
+    {
+     "name": "bkWndY",
+     "type": "int",
+     "offset": "0x5c"
+    },
+    {
+     "name": "i",
+     "type": "int",
+     "offset": "0x60"
+    }
+   ],
+   "anno_sample": [
+    {
+     "name": "m_rcLayout",
+     "type": "tagRECT",
+     "offset": "0x48"
+    },
+    {
+     "name": "m_nBkWndX",
+     "type": "int",
+     "offset": "0x58"
+    },
+    {
+     "name": "m_nBkWndY",
+     "type": "int",
+     "offset": "0x5c"
+    },
+    {
+     "name": "m_nListIdx",
+     "type": "int",
+     "offset": "0x60"
+    }
+   ],
+   "anno_file": "data/annotations/structs/MainEquipUI.json"
+  },
+  "ARC_ArcBrief": {
+   "pdb_size": 80,
+   "anno_size": 80,
+   "pdb_members": 4,
+   "anno_members": 4,
+   "offset_diff": [],
+   "width_diff": [],
+   "verdict": "一致",
+   "pdb_sample": [
+    {
+     "name": "gametime",
+     "type": "float",
+     "offset": "0x0"
+    },
+    {
+     "name": "inteam",
+     "type": "unsigned char[5]",
+     "offset": "0x4"
+    },
+    {
+     "name": "scenename",
+     "type": "char[64]",
+     "offset": "0x9"
+    },
+    {
+     "name": "money",
+     "type": "int",
+     "offset": "0x4c"
+    }
+   ],
+   "anno_sample": [
+    {
+     "name": "gametime",
+     "type": "float",
+     "offset": "0x0"
+    },
+    {
+     "name": "inteam",
+     "type": "unsigned char[5]",
+     "offset": "0x4"
+    },
+    {
+     "name": "scenename",
+     "type": "char[64]",
+     "offset": "0x9"
+    },
+    {
+     "name": "money",
+     "type": "int",
+     "offset": "0x4c"
+    }
+   ],
+   "anno_file": "data/annotations/structs/ARC_ArcBrief.json"
+  },
+  "ARC_ArcHeader": {
+   "pdb_size": 220,
+   "anno_size": 220,
+   "pdb_members": 14,
+   "anno_members": 14,
+   "offset_diff": [],
+   "width_diff": [],
+   "verdict": "一致",
+   "pdb_sample": [
+    {
+     "name": "magic",
+     "type": "char[4]",
+     "offset": "0x0"
+    },
+    {
+     "name": "ver",
+     "type": "unsigned char",
+     "offset": "0x4"
+    },
+    {
+     "name": "reverse",
+     "type": "unsigned long[16]",
+     "offset": "0x8"
+    },
+    {
+     "name": "brief",
+     "type": "ARC_ArcBrief",
+     "offset": "0x48"
+    }
+   ],
+   "anno_sample": [
+    {
+     "name": "magic",
+     "type": "char[4]",
+     "offset": "0x0"
+    },
+    {
+     "name": "ver",
+     "type": "BYTE",
+     "offset": "0x4"
+    },
+    {
+     "name": "reverse",
+     "type": "unsigned int[16]",
+     "offset": "0x8"
+    },
+    {
+     "name": "brief",
+     "type": "ARC_ArcBrief",
+     "offset": "0x48"
+    }
+   ],
+   "anno_file": "data/annotations/structs/ARC_ArcHeader.json"
+  },
+  "ARC_ArcLocaleRole": {
+   "pdb_size": 28,
+   "anno_size": 28,
+   "pdb_members": 2,
+   "anno_members": 2,
+   "offset_diff": [],
+   "width_diff": [],
+   "verdict": "一致",
+   "pdb_sample": [
+    {
+     "name": "active",
+     "type": "unsigned char",
+     "offset": "0x0"
+    },
+    {
+     "name": "offset",
+     "type": "unsigned char[27]",
+     "offset": "0x1"
+    }
+   ],
+   "anno_sample": [
+    {
+     "name": "active",
+     "type": "BYTE",
+     "offset": "0x0"
+    },
+    {
+     "name": "offset",
+     "type": "unsigned char[27]",
+     "offset": "0x1"
+    }
+   ],
+   "anno_file": "data/annotations/structs/ARC_ArcLocaleRole.json"
+  },
+  "ARC_ArcMsic": {
+   "pdb_size": 162476,
+   "anno_size": 552,
+   "pdb_members": 17,
+   "anno_members": 17,
+   "offset_diff": [],
+   "width_diff": [
+    [
+     296,
+     "unsigned char[162177]",
+     "unsigned char[256]",
+     162177,
+     256
+    ]
+   ],
+   "verdict": "宽度差",
+   "pdb_sample": [
+    {
+     "name": "byte6forwishPool",
+     "type": "unsigned char[12]",
+     "offset": "0x0"
+    },
+    {
+     "name": "m_isPurged",
+     "type": "unsigned char[5][2]",
+     "offset": "0xc"
+    },
+    {
+     "name": "m_isAllPurged",
+     "type": "unsigned char[5]",
+     "offset": "0x16"
+    },
+    {
+     "name": "m_totalNum",
+     "type": "int",
+     "offset": "0x1c"
+    }
+   ],
+   "anno_sample": [
+    {
+     "name": "byte6forwishPool",
+     "type": "unsigned char[12]",
+     "offset": "0x0"
+    },
+    {
+     "name": "m_isPurged",
+     "type": "unsigned char[5][2]",
+     "offset": "0xc"
+    },
+    {
+     "name": "m_isAllPurged",
+     "type": "unsigned char[5]",
+     "offset": "0x16"
+    },
+    {
+     "name": "m_totalNum",
+     "type": "int",
+     "offset": "0x1c"
+    }
+   ],
+   "anno_file": "data/annotations/structs/ARC_ArcMsic.json"
+  },
+  "ARC_ComboAttack": {
+   "pdb_size": 632,
+   "anno_size": 632,
+   "pdb_members": 12,
+   "anno_members": 12,
+   "offset_diff": [],
+   "width_diff": [],
+   "verdict": "一致",
+   "pdb_sample": [
+    {
+     "name": "name",
+     "type": "char[32]",
+     "offset": "0x0"
+    },
+    {
+     "name": "id",
+     "type": "unsigned long",
+     "offset": "0x20"
+    },
+    {
+     "name": "man",
+     "type": "unsigned long[4]",
+     "offset": "0x24"
+    },
+    {
+     "name": "pos",
+     "type": "unsigned char[4]",
+     "offset": "0x34"
+    }
+   ],
+   "anno_sample": [
+    {
+     "name": "name",
+     "type": "char[32]",
+     "offset": "0x0"
+    },
+    {
+     "name": "id",
+     "type": "DWORD",
+     "offset": "0x20"
+    },
+    {
+     "name": "man",
+     "type": "unsigned int[4]",
+     "offset": "0x24"
+    },
+    {
+     "name": "pos",
+     "type": "unsigned char[4]",
+     "offset": "0x34"
+    }
+   ],
+   "anno_file": "data/annotations/structs/ARC_ComboAttack.json"
+  },
+  "ARC_FightItem": {
+   "pdb_size": 800,
+   "anno_size": 800,
+   "pdb_members": 28,
+   "anno_members": 28,
+   "offset_diff": [],
+   "width_diff": [],
+   "verdict": "一致",
+   "pdb_sample": [
+    {
+     "name": "id",
+     "type": "unsigned long",
+     "offset": "0x0"
+    },
+    {
+     "name": "name",
+     "type": "char[32]",
+     "offset": "0x4"
+    },
+    {
+     "name": "ModelID",
+     "type": "char[30]",
+     "offset": "0x24"
+    },
+    {
+     "name": "ImageID",
+     "type": "char[30]",
+     "offset": "0x42"
+    }
+   ],
+   "anno_sample": [
+    {
+     "name": "id",
+     "type": "DWORD",
+     "offset": "0x0"
+    },
+    {
+     "name": "name",
+     "type": "char[32]",
+     "offset": "0x4"
+    },
+    {
+     "name": "ModelID",
+     "type": "char[30]",
+     "offset": "0x24"
+    },
+    {
+     "name": "ImageID",
+     "type": "char[30]",
+     "offset": "0x42"
+    }
+   ],
+   "anno_file": "data/annotations/structs/ARC_FightItem.json"
+  },
+  "ARC_FightSkill": {
+   "pdb_size": 760,
+   "anno_size": 760,
+   "pdb_members": 28,
+   "anno_members": 28,
+   "offset_diff": [],
+   "width_diff": [],
+   "verdict": "一致",
+   "pdb_sample": [
+    {
+     "name": "id",
+     "type": "unsigned long",
+     "offset": "0x0"
+    },
+    {
+     "name": "type",
+     "type": "unsigned char",
+     "offset": "0x4"
+    },
+    {
+     "name": "att",
+     "type": "int[5]",
+     "offset": "0x8"
+    },
+    {
+     "name": "name",
+     "type": "char[32]",
+     "offset": "0x1c"
+    }
+   ],
+   "anno_sample": [
+    {
+     "name": "id",
+     "type": "DWORD",
+     "offset": "0x0"
+    },
+    {
+     "name": "type",
+     "type": "BYTE",
+     "offset": "0x4"
+    },
+    {
+     "name": "att",
+     "type": "int[5]",
+     "offset": "0x8"
+    },
+    {
+     "name": "name",
+     "type": "char[32]",
+     "offset": "0x1c"
+    }
+   ],
+   "anno_file": "data/annotations/structs/ARC_FightSkill.json"
+  },
+  "ARC_Inventory": {
+   "pdb_size": 40,
+   "anno_size": 40,
+   "pdb_members": 4,
+   "anno_members": 4,
+   "offset_diff": [],
+   "width_diff": [],
+   "verdict": "一致",
+   "pdb_sample": [
+    {
+     "name": "m_items",
+     "type": "std::vector<ARC_PlayerItem,std::allocator<ARC_PlayerItem> >",
+     "offset": "0x0"
+    },
+    {
+     "name": "m_curtype",
+     "type": "int",
+     "offset": "0x10"
+    },
+    {
+     "name": "m_typeitems",
+     "type": "std::vector<ARC_PlayerItem,std::allocator<ARC_PlayerItem> >",
+     "offset": "0x14"
+    },
+    {
+     "name": "m_money",
+     "type": "int",
+     "offset": "0x24"
+    }
+   ],
+   "anno_sample": [
+    {
+     "name": "m_items",
+     "type": "std::vector<ARC_PlayerItem,std::allocator<ARC_PlayerItem> >",
+     "offset": "0x0"
+    },
+    {
+     "name": "m_curtype",
+     "type": "int",
+     "offset": "0x10"
+    },
+    {
+     "name": "m_typeitems",
+     "type": "std::vector<ARC_PlayerItem,std::allocator<ARC_PlayerItem> >",
+     "offset": "0x14"
+    },
+    {
+     "name": "m_money",
+     "type": "int",
+     "offset": "0x24"
+    }
+   ],
+   "anno_file": "data/annotations/structs/ARC_Inventory.json"
+  },
+  "ARC_MonsterStar": {
+   "pdb_size": 16,
+   "anno_size": 16,
+   "pdb_members": 4,
+   "anno_members": 4,
+   "offset_diff": [],
+   "width_diff": [],
+   "verdict": "一致",
+   "pdb_sample": [
+    {
+     "name": "needexp",
+     "type": "int",
+     "offset": "0x0"
+    },
+    {
+     "name": "active",
+     "type": "int",
+     "offset": "0x4"
+    },
+    {
+     "name": "exp",
+     "type": "int",
+     "offset": "0x8"
+    },
+    {
+     "name": "item",
+     "type": "unsigned long",
+     "offset": "0xc"
+    }
+   ],
+   "anno_sample": [
+    {
+     "name": "needexp",
+     "type": "int",
+     "offset": "0x0"
+    },
+    {
+     "name": "active",
+     "type": "int",
+     "offset": "0x4"
+    },
+    {
+     "name": "exp",
+     "type": "int",
+     "offset": "0x8"
+    },
+    {
+     "name": "item",
+     "type": "DWORD",
+     "offset": "0xc"
+    }
+   ],
+   "anno_file": "data/annotations/structs/ARC_MonsterStar.json"
+  },
+  "ARC_OutFile": {
+   "pdb_size": 160,
+   "anno_size": 160,
+   "pdb_members": 9,
+   "anno_members": 9,
+   "offset_diff": [],
+   "width_diff": [],
+   "verdict": "一致",
+   "pdb_sample": [
+    {
+     "name": "str",
+     "type": "char[128]",
+     "offset": "0x0"
+    },
+    {
+     "name": "RolePos",
+     "type": "unsigned long",
+     "offset": "0x80"
+    },
+    {
+     "name": "RoleNum",
+     "type": "int",
+     "offset": "0x84"
+    },
+    {
+     "name": "SkillPos",
+     "type": "unsigned long",
+     "offset": "0x88"
+    }
+   ],
+   "anno_sample": [
+    {
+     "name": "str",
+     "type": "char[128]",
+     "offset": "0x0"
+    },
+    {
+     "name": "RolePos",
+     "type": "DWORD",
+     "offset": "0x80"
+    },
+    {
+     "name": "RoleNum",
+     "type": "int",
+     "offset": "0x84"
+    },
+    {
+     "name": "SkillPos",
+     "type": "DWORD",
+     "offset": "0x88"
+    }
+   ],
+   "anno_file": "data/annotations/structs/ARC_OutFile.json"
+  },
+  "CCBStage": {
+   "pdb_size": 673992,
+   "anno_size": 672040,
+   "pdb_members": 28,
+   "anno_members": 17,
+   "offset_diff": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    68
+   ],
+   "width_diff": [
+    [
+     128,
+     "float[11]",
+     "float[5]",
+     44,
+     20
+    ]
+   ],
+   "verdict": "偏移差",
+   "pdb_sample": [
+    {
+     "name": "m_pCBSystem",
+     "type": "CCBSystem *",
+     "offset": "0x0"
+    },
+    {
+     "name": "m_pRoleState",
+     "type": "CCBRoleState *",
+     "offset": "0x4"
+    },
+    {
+     "name": "m_pEditor",
+     "type": "CCBEditor *",
+     "offset": "0x8"
+    },
+    {
+     "name": "m_pCam",
+     "type": "CCBStageCam *",
+     "offset": "0xc"
+    }
+   ],
+   "anno_sample": [
+    {
+     "name": "m_pShadow",
+     "type": "CCBStageShadow *",
+     "offset": "0x58"
+    },
+    {
+     "name": "m_pEffect",
+     "type": "CCBStageEffect *",
+     "offset": "0x5c"
+    },
+    {
+     "name": "m_BFARole",
+     "type": "int",
+     "offset": "0x60"
+    },
+    {
+     "name": "m_BFARound",
+     "type": "int",
+     "offset": "0x64"
+    }
+   ],
+   "anno_file": "data/annotations/structs/CCBStage.json"
+  },
+  "UIRoleDialog": {
+   "pdb_size": 720,
+   "anno_size": 1368,
+   "pdb_members": 13,
+   "anno_members": 14,
+   "offset_diff": [
+    72,
+    112,
+    240,
+    304,
+    404,
+    456,
+    568,
+    632
+   ],
+   "width_diff": [],
+   "verdict": "偏移差",
+   "pdb_sample": [
+    {
+     "name": "m_bk",
+     "type": "UIStatic",
+     "offset": "0x50"
+    },
+    {
+     "name": "m_ani",
+     "type": "UIAnimateCtrl",
+     "offset": "0xf0"
+    },
+    {
+     "name": "m_face",
+     "type": "UIStaticFlip",
+     "offset": "0x194"
+    },
+    {
+     "name": "m_static",
+     "type": "UITextArea",
+     "offset": "0x238"
+    }
+   ],
+   "anno_sample": [
+    {
+     "name": "baseclass2",
+     "type": "PalScriptWaitObj",
+     "offset": "0x48"
+    },
+    {
+     "name": "_todo_050",
+     "type": "char[32]",
+     "offset": "0x50"
+    },
+    {
+     "name": "m_static",
+     "type": "UITextArea",
+     "offset": "0x70"
+    },
+    {
+     "name": "_todo_130",
+     "type": "char[152]",
+     "offset": "0x130"
+    }
+   ],
+   "anno_file": "data/annotations/structs/UIRoleDialog.json"
+  },
+  "CCBUIPanel": {
+   "pdb_size": 0,
+   "anno_size": 22112,
+   "pdb_members": 0,
+   "anno_members": 11,
+   "offset_diff": [],
+   "width_diff": [],
+   "verdict": "PDB无有效成员（不可比）",
+   "pdb_sample": [],
+   "anno_sample": [],
+   "anno_file": "data/annotations/structs/CCBUIPanel.json"
+  },
+  "UIScenePanel": {
+   "pdb_size": 0,
+   "anno_size": 14236,
+   "pdb_members": 0,
+   "anno_members": 100,
+   "offset_diff": [],
+   "width_diff": [],
+   "verdict": "PDB无有效成员（不可比）",
+   "pdb_sample": [],
+   "anno_sample": [],
+   "anno_file": "data/annotations/structs/UIScenePanel.json"
+  },
+  "UIWnd": {
+   "pdb_size": 68,
+   "anno_size": 68,
+   "pdb_members": 10,
+   "anno_members": 10,
+   "offset_diff": [],
+   "width_diff": [],
+   "verdict": "一致",
+   "pdb_sample": [
+    {
+     "name": "m_fontcolor",
+     "type": "gbColorQuad",
+     "offset": "0x4"
+    },
+    {
+     "name": "m_wndcolor",
+     "type": "gbColorQuad",
+     "offset": "0x8"
+    },
+    {
+     "name": "m_id",
+     "type": "unsigned int",
+     "offset": "0xc"
+    },
+    {
+     "name": "m_rect",
+     "type": "tagRECT",
+     "offset": "0x10"
+    }
+   ],
+   "anno_sample": [
+    {
+     "name": "m_fontcolor",
+     "type": "gbColorQuad",
+     "offset": "0x4"
+    },
+    {
+     "name": "m_wndcolor",
+     "type": "gbColorQuad",
+     "offset": "0x8"
+    },
+    {
+     "name": "m_id",
+     "type": "unsigned int",
+     "offset": "0xc"
+    },
+    {
+     "name": "m_rect",
+     "type": "tagRECT",
+     "offset": "0x10"
+    }
+   ],
+   "anno_file": "data/annotations/structs/UIWnd.json"
+  }
+ },
+ "sample_missing": [
+  "CCBUIPanel",
+  "UIScenePanel",
+  "CEffRing",
+  "CEffSParticleData",
+  "tagRoleTaskData"
+ ],
+ "sample_tally": {
+  "偏移差": 8,
+  "一致": 14,
+  "宽度差": 1,
+  "PDB无有效成员（不可比）": 2
+ }
+}

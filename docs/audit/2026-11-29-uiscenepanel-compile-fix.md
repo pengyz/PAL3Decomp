@@ -142,3 +142,34 @@ python3 pipeline/cli.py match                       # ratchet 四行
 python3 -c "import json;d=json.load(open('data/status/probe_census.json'));print(d['generated_at'],d['s2'])"
 git diff --name-only
 ```
+
+## 5. 收口签署（#97）
+
+本卡承接已取消的 #87，技术修复由拆骨 rev5 完成、产物由 PMO 落库 `23169e59a`。签署人：对影（QA，独立复核）。
+
+### 5.1 产物锚点与两成员类型
+
+- `git show 23169e59a`：仅 `data/annotations/structs/UIScenePanel.json`（8 行，4+/4−）与本文档（144 行新增）。
+- `0x2b6c m_nTodo_11116`：`UIWnd` → `unsigned int`；`0x2c2c m_nTodo_11308`：`UIWnd` → `unsigned int`。偏移、字节、成员数均不变，`binary_size=14236`。
+- 复跑命令：`git show 23169e59a -- data/annotations/structs/UIScenePanel.json`；`python3 -c "import json;d=json.load(open('data/annotations/structs/UIScenePanel.json'));print(d['binary_size'])"` → `14236`。
+
+### 5.2 `check_annotations` 复跑（2026-11-29 15:58）
+
+`python3 pipeline/check_annotations.py` 末三行原文（中间一行为空行，按原样保留）：
+
+```
+FROZEN: CANON:C10:RoleCamera:m_nStackIdx:a RoleCamera.m_nStackIdx@+28 落入基类gbCamera子对象区[0,376) — 布局冲突
+FROZEN: CANON:C10:RoleCamera:m_nStackSize:a RoleCamera.m_nStackSize@+32 落入基类gbCamera子对象区[0,376) — 布局冲突
+
+0 new errors + 34 frozen(advisory), 110 warnings — PASS
+```
+
+RC=0。
+
+### 5.3 验收依据
+
+census `UIScenePanel.cpp` `ok/errors=[]`，`generated_at 2026-11-29T12:47:10` —— 引自 `23169e59a` commit 正文（PMO 落库记录）。该全量 census 原件已被后续轮次覆盖，§2 已声明 12:49 读数作废、本卡读数改用 scoped probe（`generated_at 2026-11-29T14:29:45`，0/1 ok、仅 L1061 两条由 ev_0100 独立卡承接）；签署不把 12:47 读数当作独立复算结果。
+
+### 5.4 夹带说明与边界
+
+主树 `UIScenePanel.json` 中 4 个方法 `source` 的改动来自 `e30b3c11`（13:31 的 coverage 文档提交夹带），不属于 `23169e59a`；本卡除本文档 5.1–5.4 外未改任何文件，未动 structs、未跑 apply/export/codegen。

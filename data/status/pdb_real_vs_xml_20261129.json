@@ -1,0 +1,460 @@
+{
+  "generated_at": "2026-11-29T13:23:05+08:00",
+  "generated_by": "tools/pdb/build_diff.py (stdlib)",
+  "inputs": {
+    "pdb": {
+      "path": "data/pdb/pdb_v2_export.json",
+      "sha256": "1a7e3037c829462a78bf85630ad8d4999a05ccf259d0bb3d7d3e523ff9752f10",
+      "bytes": 7979043
+    },
+    "xml": {
+      "path": "original/PAL3A.pdb.xml",
+      "sha256": "91279a46427380361efe15cb8fa8322ce7fc5aac9117e5473146397ee3b72161",
+      "bytes": 53099659
+    },
+    "derived": {
+      "path": "data/pdb/pdb_export.json",
+      "sha256": "965dda7a6fea11cf9263337ec4418ac3fcb6d305082db84ae3540fef1c9bb1fc",
+      "bytes": 11628898
+    }
+  },
+  "stats": {
+    "pdb": {
+      "classes": 1060,
+      "unique_class_names": 1051,
+      "data_members": 8520,
+      "statics": 241,
+      "methods": 11045,
+      "functions": 11411,
+      "functions_empty_return_type": 82,
+      "functions_empty_params": 6571,
+      "enums": 350,
+      "enum_values": 2773,
+      "enums_with_null_value": 0,
+      "bitfield_attr": 0,
+      "tpi": {
+        "version": 19961031,
+        "header_size": 56,
+        "type_begin": 4096,
+        "type_end": 24301,
+        "record_bytes": 1024508,
+        "hash_stream": 384,
+        "hash_aux": 65535,
+        "hash_key_size": 2,
+        "num_buckets": 4096,
+        "records": 20205,
+        "leaf_histogram": {
+          "LF_VTSHAPE": 23,
+          "LF_MODIFIER": 606,
+          "LF_POINTER": 2836,
+          "LF_ARRAY": 562,
+          "LF_CLASS": 1158,
+          "LF_STRUCTURE": 1020,
+          "LF_UNION": 6,
+          "LF_ENUM": 350,
+          "LF_PROCEDURE": 547,
+          "LF_MFUNCTION": 8046,
+          "LF_ARGLIST": 2629,
+          "LF_FIELDLIST": 1383,
+          "LF_METHODLIST": 1039
+        },
+        "walk_exact": true
+      },
+      "fieldlist_unknown": 443,
+      "pub_symbols": null,
+      "pub_resync_steps": null
+    },
+    "xml": {
+      "classes": 1057,
+      "members": 7779,
+      "statics": 310,
+      "functions": 11412,
+      "param_funcs": 4782,
+      "noparam": 6630,
+      "enums": 351,
+      "enum_values": 2860,
+      "bitfield_attr": 0,
+      "return_type_attr": 0
+    },
+    "derived": {
+      "classes": 1251,
+      "unique_class_names": 1078,
+      "data_members": 8673,
+      "statics": 73,
+      "functions": 11412,
+      "functions_empty_return_type": 3913,
+      "functions_empty_params": 6630,
+      "enums": 351,
+      "enum_values": 2860,
+      "bitfield_attr": 0
+    }
+  },
+  "dims": {
+    "bitfield": {
+      "pdb": "0 (TPI 20205 条中 LF_BITFIELD 计数=0)",
+      "xml": "0 (bitfield 属性出现 0 次)",
+      "derived": "0 (导出无 bitfield 字段)"
+    },
+    "classes": {
+      "pdb": 1060,
+      "xml": 1057,
+      "derived": 1251
+    },
+    "data_members": {
+      "pdb": 8520,
+      "xml": 7779,
+      "derived": 8673
+    },
+    "static_members": {
+      "pdb": 241,
+      "xml": 310,
+      "derived": 73
+    },
+    "functions": {
+      "pdb": 11411,
+      "xml": 11412,
+      "derived": 11412
+    },
+    "return_type": {
+      "pdb": 11329,
+      "xml": 0,
+      "derived": 7499,
+      "note": "XML 无 return_type 属性；PDB 有返回型+参数记录。派生 JSON 的 return_type 字段为 null 表示未解析。"
+    },
+    "parameters": {
+      "pdb": 4840,
+      "xml": 4782,
+      "derived": 4782,
+      "note": "XML 的 stack_variable kind=Parameter 是参数个数来源；PDB 直接给出参数类型序列。"
+    },
+    "enums": {
+      "pdb": 350,
+      "xml": 351,
+      "derived": 351
+    },
+    "enum_values": {
+      "pdb": 2773,
+      "xml": 2860,
+      "derived": 2860,
+      "note": "PDB 中 0 个枚举值的 numeric 编码为 REAL32，暂记为 null（保留原样）。"
+    }
+  },
+  "pdb_parse_quality": {
+    "tpi_walk_exact": true,
+    "fieldlist_unknown_subrecords": 443,
+    "fieldlist_parse_errors": 51,
+    "pub_symbols": 9433,
+    "pub_resync_steps": 487937,
+    "unresolved_width": 158,
+    "data_members_with_size": 8362,
+    "types_table_entries": 1198,
+    "note": "unknown/解析错误均为已记录并跳过的残量，不静默丢弃；见 raw 字段。"
+  },
+  "samples_xml_missing": [
+    {
+      "address": "0x0134fd",
+      "name": "AStarPathFinder::FindPath",
+      "class_name": "AStarPathFinder",
+      "mangled": "?FindPath@AStarPathFinder@@IAEHHHHH@Z",
+      "return_type": "int",
+      "parameters": [
+        "int",
+        "int",
+        "int",
+        "int"
+      ],
+      "line_bytes": 911
+    },
+    {
+      "address": "0x01389c",
+      "name": "AStarPathFinder::FindPathNear",
+      "class_name": "AStarPathFinder",
+      "mangled": "?FindPathNear@AStarPathFinder@@IAEHHHHHH@Z",
+      "return_type": "int",
+      "parameters": [
+        "int",
+        "int",
+        "int",
+        "int",
+        "int"
+      ],
+      "line_bytes": 964
+    },
+    {
+      "address": "0x013c60",
+      "name": "AStarPathFinder::GenerateSucc",
+      "class_name": "AStarPathFinder",
+      "mangled": "?GenerateSucc@AStarPathFinder@@IAEHPAUNODE@1@HHHH@Z",
+      "return_type": "int",
+      "parameters": [
+        "AStarPathFinder::NODE *",
+        "int",
+        "int",
+        "int",
+        "int"
+      ],
+      "line_bytes": 686
+    },
+    {
+      "address": "0x013f5e",
+      "name": "AStarPathFinder::CanGoTile",
+      "class_name": "AStarPathFinder",
+      "mangled": "?CanGoTile@AStarPathFinder@@MAEHHH@Z",
+      "return_type": "int",
+      "parameters": [
+        "int",
+        "int"
+      ],
+      "line_bytes": 15
+    },
+    {
+      "address": "0x013f6d",
+      "name": "AStarPathFinder::GetTileValue",
+      "class_name": "AStarPathFinder",
+      "mangled": "?GetTileValue@AStarPathFinder@@MAEEHH@Z",
+      "return_type": "unsigned char",
+      "parameters": [
+        "int",
+        "int"
+      ],
+      "line_bytes": 15
+    },
+    {
+      "address": "0x013f7c",
+      "name": "AStarPathFinder::CheckOPEN",
+      "class_name": "AStarPathFinder",
+      "mangled": "?CheckOPEN@AStarPathFinder@@IAEPAUNODE@1@H@Z",
+      "return_type": "AStarPathFinder::NODE *",
+      "parameters": [
+        "int"
+      ],
+      "line_bytes": 64
+    },
+    {
+      "address": "0x013fbc",
+      "name": "AStarPathFinder::CheckCLOSED",
+      "class_name": "AStarPathFinder",
+      "mangled": "?CheckCLOSED@AStarPathFinder@@IAEPAUNODE@1@H@Z",
+      "return_type": "AStarPathFinder::NODE *",
+      "parameters": [
+        "int"
+      ],
+      "line_bytes": 64
+    },
+    {
+      "address": "0x013ffc",
+      "name": "AStarPathFinder::InsertOpen",
+      "class_name": "AStarPathFinder",
+      "mangled": "?InsertOpen@AStarPathFinder@@IAEXPAUNODE@1@@Z",
+      "return_type": "void",
+      "parameters": [
+        "AStarPathFinder::NODE *"
+      ],
+      "line_bytes": 85
+    },
+    {
+      "address": "0x014051",
+      "name": "AStarPathFinder::DeleteNode",
+      "class_name": "AStarPathFinder",
+      "mangled": "?DeleteNode@AStarPathFinder@@IAEXPAUNODE@1@@Z",
+      "return_type": "void",
+      "parameters": [
+        "AStarPathFinder::NODE *"
+      ],
+      "line_bytes": 52
+    },
+    {
+      "address": "0x014085",
+      "name": "AStarPathFinder::PropagateDown",
+      "class_name": "AStarPathFinder",
+      "mangled": "?PropagateDown@AStarPathFinder@@IAEXPAUNODE@1@@Z",
+      "return_type": "void",
+      "parameters": [
+        "AStarPathFinder::NODE *"
+      ],
+      "line_bytes": 547
+    },
+    {
+      "address": "0x0142a8",
+      "name": "AStarPathFinder::Push",
+      "class_name": "AStarPathFinder",
+      "mangled": "?Push@AStarPathFinder@@IAEXPAUNODE@1@@Z",
+      "return_type": "void",
+      "parameters": [
+        "AStarPathFinder::NODE *"
+      ],
+      "line_bytes": 77
+    },
+    {
+      "address": "0x014770",
+      "name": "AStarPathFinder::`scalar deleting destructor'",
+      "class_name": "AStarPathFinder",
+      "mangled": "??_EAStarPathFinder@@UAEPAXI@Z",
+      "return_type": "type_0403",
+      "parameters": [
+        "unsigned int"
+      ],
+      "line_bytes": 46
+    },
+    {
+      "address": "0x014a5a",
+      "name": "BillBoardFace::Create",
+      "class_name": "BillBoardFace",
+      "mangled": "?Create@BillBoardFace@@QAEXHABUgbVec3D@@@Z",
+      "return_type": "void",
+      "parameters": [
+        "int",
+        "const gbVec3D *"
+      ],
+      "line_bytes": 344
+    },
+    {
+      "address": "0x014f94",
+      "name": "collision::traceCollision",
+      "class_name": "collision",
+      "mangled": "?traceCollision@collision@@CAXAAV?$vector@UsCollision@@V?$allocator@UsCollision@@@std@@@std@@@Z",
+      "return_type": "void",
+      "parameters": [
+        "std::vector<sCollision,std::allocator<sCollision> > *"
+      ],
+      "line_bytes": 5
+    },
+    {
+      "address": "0x014f99",
+      "name": "collision::unitSphereIntersection",
+      "class_name": "collision",
+      "mangled": "?unitSphereIntersection@collision@@CA_NABV?$matrix@$02$00M@@ABV?$Collide_Ray@$02M@@AAM@Z",
+      "return_type": "unsigned char",
+      "parameters": [
+        "const matrix<3,1,float> *",
+        "const Collide_Ray<3,float> *",
+        "float *"
+      ],
+      "line_bytes": 136
+    },
+    {
+      "address": "0x015021",
+      "name": "collision::isEmbedded",
+      "class_name": "collision",
+      "mangled": "?isEmbedded@collision@@CA_NABV?$primitive@$02M@@ABV?$matrix@$02$00M@@AAV3@@Z",
+      "return_type": "unsigned char",
+      "parameters": [
+        "const primitive<3,float> *",
+        "const matrix<3,1,float> *",
+        "matrix<3,1,float> *"
+      ],
+      "line_bytes": 228
+    },
+    {
+      "address": "0x015105",
+      "name": "collision::calcColliders",
+      "class_name": "collision",
+      "mangled": "?calcColliders@collision@@CA?AV?$vector@UsCollision@@V?$allocator@UsCollision@@@std@@@std@@AAV?$vector@V?$primitive@$02M@@V?$allocator@V?$primitive@$02M@@@std@@@3@ABV?$Collide_Ray@$02M@@@Z",
+      "return_type": "std::vector<sCollision,std::allocator<sCollision> >",
+      "parameters": [
+        "std::vector<primitive<3,float>,std::allocator<primitive<3,float> > > *",
+        "const Collide_Ray<3,float> *"
+      ],
+      "line_bytes": 3698
+    },
+    {
+      "address": "0x015f77",
+      "name": "collision::collideAndStop",
+      "class_name": "collision",
+      "mangled": "?collideAndStop@collision@@SA?AV?$matrix@$02$00M@@ABV2@AAV?$vector@V?$primitive@$02M@@V?$allocator@V?$primitive@$02M@@@std@@@std@@ABV?$Collide_Ray@$02M@@@Z",
+      "return_type": "matrix<3,1,float>",
+      "parameters": [
+        "const matrix<3,1,float> *",
+        "std::vector<primitive<3,float>,std::allocator<primitive<3,float> > > *",
+        "const Collide_Ray<3,float> *"
+      ],
+      "line_bytes": 630
+    },
+    {
+      "address": "0x0161ed",
+      "name": "collision::collideAndSlide",
+      "class_name": "collision",
+      "mangled": "?collideAndSlide@collision@@SA?AV?$matrix@$02$00M@@ABV2@AAV?$vector@V?$primitive@$02M@@V?$allocator@V?$primitive@$02M@@@std@@@std@@ABV?$Collide_Ray@$02M@@AAV2@AA_N_N@Z",
+      "return_type": "matrix<3,1,float>",
+      "parameters": [
+        "const matrix<3,1,float> *",
+        "std::vector<primitive<3,float>,std::allocator<primitive<3,float> > > *",
+        "const Collide_Ray<3,float> *",
+        "matrix<3,1,float> *",
+        "unsigned char *",
+        "const unsigned char"
+      ],
+      "line_bytes": 2228
+    },
+    {
+      "address": "0x017e90",
+      "name": "Collide_Ray<3,float>::Collide_Ray<3,float>",
+      "class_name": "Collide_Ray<3,float>",
+      "mangled": "??0?$Collide_Ray@$02M@@QAE@ABV0@@Z",
+      "return_type": "void",
+      "parameters": [
+        "const Collide_Ray<3,float> *"
+      ],
+      "line_bytes": 139
+    },
+    {
+      "address": "0x017f40",
+      "name": "Collide_Ray<3,float>::`scalar deleting destructor'",
+      "class_name": "Collide_Ray<3,float>",
+      "mangled": "??_E?$Collide_Ray@$02M@@UAEPAXI@Z",
+      "return_type": "type_0403",
+      "parameters": [
+        "unsigned int"
+      ],
+      "line_bytes": 46
+    },
+    {
+      "address": "0x017fd0",
+      "name": "Collide_Ray<3,float>::Collide_Ray<3,float>",
+      "class_name": "Collide_Ray<3,float>",
+      "mangled": "??0?$Collide_Ray@$02M@@QAE@ABV?$matrix@$02$00M@@0@Z",
+      "return_type": "void",
+      "parameters": [
+        "const matrix<3,1,float> *",
+        "const matrix<3,1,float> *"
+      ],
+      "line_bytes": 87
+    },
+    {
+      "address": "0x018060",
+      "name": "Collide_Ray<3,float>::operator=",
+      "class_name": "Collide_Ray<3,float>",
+      "mangled": "??4?$Collide_Ray@$02M@@QAEAAV0@ABV0@@Z",
+      "return_type": "Collide_Ray<3,float> *",
+      "parameters": [
+        "const Collide_Ray<3,float> *"
+      ],
+      "line_bytes": 130
+    },
+    {
+      "address": "0x018110",
+      "name": "Collide_Ray<3,float>::distance",
+      "class_name": "Collide_Ray<3,float>",
+      "mangled": "?distance@?$Collide_Ray@$02M@@QBE?BMABV?$matrix@$02$00M@@@Z",
+      "return_type": "const float",
+      "parameters": [
+        "const matrix<3,1,float> *"
+      ],
+      "line_bytes": 128
+    }
+  ],
+  "migration_pal3a_to_pal3": {
+    "what": "PDB 里的类/成员/函数签名在 PAL3A 与 PAL3 两版间可复用；地址不可直接复用（PAL3A 函数地址整体不同于 PAL3）。",
+    "reuse": [
+      "类名与成员名",
+      "成员偏移（与版本无关的结构布局）",
+      "成员函数签名/返回型/参数型",
+      "枚举名与枚举值"
+    ],
+    "redo": [
+      "函数地址：以 XML/二进制为准重新定位（本 PDB 与目标 EXE 不同版本）"
+    ],
+    "pub_symbols_with_mangled": null,
+    "example": "AStarPathFinder::FindPath int(int,int,int,int) —— 签名可迁移，地址 0x004134fd 只对 PAL3A 有效。"
+  }
+}

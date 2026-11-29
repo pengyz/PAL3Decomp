@@ -1,0 +1,800 @@
+{
+ "schema": "pdb-coverage-census/v1",
+ "generated_at": "2026-11-29T15:20:02",
+ "sources": {
+  "pdb_xml": {
+   "path": "original/PAL3A.pdb.xml",
+   "bytes": 53099659
+  },
+  "pdb_export": {
+   "path": "data/pdb/pdb_export.json",
+   "bytes": 11628898,
+   "functions": 11412,
+   "classes": 1251,
+   "enums": 351,
+   "source_file_index": 655
+  },
+  "globals_export": {
+   "path": "data/pdb/globals_export.json",
+   "bytes": 536299
+  },
+  "annotations": {
+   "dir": "data/annotations/structs",
+   "classes": 928
+  }
+ },
+ "class_states": {
+  "both": 705,
+  "pdb_only": 373,
+  "annotation_only": 223,
+  "pdb_dup_names": 173,
+  "pdb_names_with_size0": 108,
+  "pdb_names_with_no_members": 237
+ },
+ "member_states": {
+  "name_matched": 6037,
+  "offset_agree": 5396,
+  "offset_differ": 641,
+  "annotation_offsets_absent_in_pdb": 1587,
+  "pdb_offsets_absent_in_annotation": 1455,
+  "pdb_member_names_absent_in_annotation": 1312,
+  "annotation_member_names_absent_in_pdb": 1152
+ },
+ "sizes": {
+  "equal": 586,
+  "differ": 119
+ },
+ "four_numbers": {
+  "absorbable_classes": 373,
+  "absorbable_members": 2767,
+  "conflict_members": 641,
+  "conflict_classes": 54,
+  "pdb_gap_classes": 223,
+  "annotation_only_members": 1152
+ },
+ "note": "class 名按去除前导 ? 归一后比对；PDB raw 1251 条含 173 条重复名。conflict_classes 见下方逐类统计。",
+ "conflict_sample": {
+  "rule": "仅取「同名成员在注解与 PDB 偏移不同」且其中一侧偏移在 PAL3.exe 反汇编里有 ≥3 次 this 相对访问（[e?x/e?i/e?i+disp]，排除 [esp+]/[ebp+] 栈引用）；宽度取指令操作数宽度（BYTE/WORD/DWORD/QWORD/fld-fst=4 除非 qword）。",
+  "verdict_counts": {
+   "PAL3A≠PAL3漂移": 22,
+   "双方都错": 8,
+   "注解错": 4
+  },
+  "rows": [
+   {
+    "cls": "C2DSpark",
+    "member": "m_nCurrentSpark",
+    "ann_off": "0x5808",
+    "pdb_off": "0x6008",
+    "ann_type": "int",
+    "pdb_type": "int",
+    "ann_size": 22640,
+    "pdb_size": 24688,
+    "pal3_hits_ann_off": 9,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "4": 9
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x4d5efa",
+    "evidence_ins_ann": "mov    ecx,DWORD PTR [ebx+0x5808]",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "PAL3A≠PAL3漂移"
+   },
+   {
+    "cls": "C2DSpark",
+    "member": "m_fBigLum",
+    "ann_off": "0x580c",
+    "pdb_off": "0x600c",
+    "ann_type": "float",
+    "pdb_type": "float",
+    "ann_size": 22640,
+    "pdb_size": 24688,
+    "pal3_hits_ann_off": 8,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "4": 8
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x4d5f24",
+    "evidence_ins_ann": "mov    DWORD PTR [ecx+0x580c],0x0",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "PAL3A≠PAL3漂移"
+   },
+   {
+    "cls": "C2DSpark",
+    "member": "m_bMouseTrack",
+    "ann_off": "0x5818",
+    "pdb_off": "0x6018",
+    "ann_type": "BYTE",
+    "pdb_type": "unsigned char",
+    "ann_size": 22640,
+    "pdb_size": 24688,
+    "pal3_hits_ann_off": 4,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "1": 4
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x4d5af0",
+    "evidence_ins_ann": "mov    BYTE PTR [esi+0x5818],bl",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "PAL3A≠PAL3漂移"
+   },
+   {
+    "cls": "C2DSpark",
+    "member": "m_pAdditiveBlend",
+    "ann_off": "0x581c",
+    "pdb_off": "0x601c",
+    "ann_type": "gbRenderEffect *",
+    "pdb_type": "gbRenderEffect *",
+    "ann_size": 22640,
+    "pdb_size": 24688,
+    "pal3_hits_ann_off": 5,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "4": 5
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x4d5b0d",
+    "evidence_ins_ann": "mov    DWORD PTR [esi+0x581c],eax",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "PAL3A≠PAL3漂移"
+   },
+   {
+    "cls": "C2DSpark",
+    "member": "m_pRedBig",
+    "ann_off": "0x5820",
+    "pdb_off": "0x6020",
+    "ann_type": "gbTexture *",
+    "pdb_type": "gbTexture *",
+    "ann_size": 22640,
+    "pdb_size": 24688,
+    "pal3_hits_ann_off": 4,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "4": 4
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x4d5b31",
+    "evidence_ins_ann": "mov    DWORD PTR [esi+0x5820],eax",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "PAL3A≠PAL3漂移"
+   },
+   {
+    "cls": "C2DSpark",
+    "member": "m_pRedBigArray",
+    "ann_off": "0x5824",
+    "pdb_off": "0x6024",
+    "ann_type": "gbTextureArray *",
+    "pdb_type": "gbTextureArray *",
+    "ann_size": 22640,
+    "pdb_size": 24688,
+    "pal3_hits_ann_off": 4,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "4": 4
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x4d5b58",
+    "evidence_ins_ann": "mov    DWORD PTR [esi+0x5824],eax",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "PAL3A≠PAL3漂移"
+   },
+   {
+    "cls": "C2DSpark",
+    "member": "m_pBlue16",
+    "ann_off": "0x5828",
+    "pdb_off": "0x6028",
+    "ann_type": "gbTexture *",
+    "pdb_type": "gbTexture *",
+    "ann_size": 22640,
+    "pdb_size": 24688,
+    "pal3_hits_ann_off": 4,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "4": 4
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x4d5c99",
+    "evidence_ins_ann": "mov    DWORD PTR [esi+0x5828],eax",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "PAL3A≠PAL3漂移"
+   },
+   {
+    "cls": "C2DSpark",
+    "member": "m_pBlue16Array",
+    "ann_off": "0x582c",
+    "pdb_off": "0x602c",
+    "ann_type": "gbTextureArray *",
+    "pdb_type": "gbTextureArray *",
+    "ann_size": 22640,
+    "pdb_size": 24688,
+    "pal3_hits_ann_off": 4,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "4": 4
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x4d5cc0",
+    "evidence_ins_ann": "mov    DWORD PTR [esi+0x582c],eax",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "PAL3A≠PAL3漂移"
+   },
+   {
+    "cls": "C2DSpark",
+    "member": "m_pGreen16",
+    "ann_off": "0x5830",
+    "pdb_off": "0x6030",
+    "ann_type": "gbTexture *",
+    "pdb_type": "gbTexture *",
+    "ann_size": 22640,
+    "pdb_size": 24688,
+    "pal3_hits_ann_off": 4,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "4": 4
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x4d5c1d",
+    "evidence_ins_ann": "mov    DWORD PTR [esi+0x5830],eax",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "PAL3A≠PAL3漂移"
+   },
+   {
+    "cls": "C2DSpark",
+    "member": "m_pGreen16Array",
+    "ann_off": "0x5834",
+    "pdb_off": "0x6034",
+    "ann_type": "gbTextureArray *",
+    "pdb_type": "gbTextureArray *",
+    "ann_size": 22640,
+    "pdb_size": 24688,
+    "pal3_hits_ann_off": 4,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "4": 4
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x4d5c42",
+    "evidence_ins_ann": "mov    DWORD PTR [esi+0x5834],eax",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "PAL3A≠PAL3漂移"
+   },
+   {
+    "cls": "C2DSpark",
+    "member": "m_pRed16",
+    "ann_off": "0x5838",
+    "pdb_off": "0x6038",
+    "ann_type": "gbTexture *",
+    "pdb_type": "gbTexture *",
+    "ann_size": 22640,
+    "pdb_size": 24688,
+    "pal3_hits_ann_off": 4,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "4": 4
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x4d5ba7",
+    "evidence_ins_ann": "mov    DWORD PTR [esi+0x5838],eax",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "PAL3A≠PAL3漂移"
+   },
+   {
+    "cls": "C2DSpark",
+    "member": "m_pRed16Array",
+    "ann_off": "0x583c",
+    "pdb_off": "0x603c",
+    "ann_type": "gbTextureArray *",
+    "pdb_type": "gbTextureArray *",
+    "ann_size": 22640,
+    "pdb_size": 24688,
+    "pal3_hits_ann_off": 5,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "4": 5
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x4d5bce",
+    "evidence_ins_ann": "mov    DWORD PTR [esi+0x583c],eax",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "PAL3A≠PAL3漂移"
+   },
+   {
+    "cls": "C2DSpark",
+    "member": "m_pYellow16",
+    "ann_off": "0x5840",
+    "pdb_off": "0x6040",
+    "ann_type": "gbTexture *",
+    "pdb_type": "gbTexture *",
+    "ann_size": 22640,
+    "pdb_size": 24688,
+    "pal3_hits_ann_off": 4,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "4": 4
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x4d5d0f",
+    "evidence_ins_ann": "mov    DWORD PTR [esi+0x5840],eax",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "PAL3A≠PAL3漂移"
+   },
+   {
+    "cls": "C2DSpark",
+    "member": "m_pYellow16Array",
+    "ann_off": "0x5844",
+    "pdb_off": "0x6044",
+    "ann_type": "gbTextureArray *",
+    "pdb_type": "gbTextureArray *",
+    "ann_size": 22640,
+    "pdb_size": 24688,
+    "pal3_hits_ann_off": 4,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "4": 4
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x4d5d36",
+    "evidence_ins_ann": "mov    DWORD PTR [esi+0x5844],eax",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "PAL3A≠PAL3漂移"
+   },
+   {
+    "cls": "CEffectSystem",
+    "member": "m_pDisplay",
+    "ann_off": "0x4",
+    "pdb_off": "0x0",
+    "ann_type": "gbGfxManager *",
+    "pdb_type": "gbGfxManager *",
+    "ann_size": 360,
+    "pdb_size": 344,
+    "pal3_hits_ann_off": 13,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "4": 10,
+     "1": 3
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x4c5e3e",
+    "evidence_ins_ann": "mov    DWORD PTR [edx+0x4],eax",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "双方都错"
+   },
+   {
+    "cls": "CEffectSystem",
+    "member": "m_pAlphaBlend",
+    "ann_off": "0x10",
+    "pdb_off": "0xc",
+    "ann_type": "gbRenderEffect *",
+    "pdb_type": "gbRenderEffect *",
+    "ann_size": 360,
+    "pdb_size": 344,
+    "pal3_hits_ann_off": 1,
+    "pal3_hits_pdb_off": 12,
+    "ann_off_widths": {
+     "4": 1
+    },
+    "pdb_off_widths": {
+     "1": 1,
+     "4": 11
+    },
+    "evidence_va_ann": "0x4c687d",
+    "evidence_ins_ann": "mov    DWORD PTR [eax+0x10],ecx",
+    "evidence_va_pdb": "0x4c5d92",
+    "evidence_ins_pdb": "mov    BYTE PTR [edx+0xc],al",
+    "verdict": "注解错"
+   },
+   {
+    "cls": "CEffectSystem",
+    "member": "m_DefaultUVSet",
+    "ann_off": "0x14",
+    "pdb_off": "0x10",
+    "ann_type": "tagUVSet[16]",
+    "pdb_type": "tagUVSet[16]",
+    "ann_size": 360,
+    "pdb_size": 344,
+    "pal3_hits_ann_off": 8,
+    "pal3_hits_pdb_off": 1,
+    "ann_off_widths": {
+     "4": 8
+    },
+    "pdb_off_widths": {
+     "4": 1
+    },
+    "evidence_va_ann": "0x4c6880",
+    "evidence_ins_ann": "mov    DWORD PTR [eax+0x14],ecx",
+    "evidence_va_pdb": "0x4c687d",
+    "evidence_ins_pdb": "mov    DWORD PTR [eax+0x10],ecx",
+    "verdict": "双方都错"
+   },
+   {
+    "cls": "CUtil",
+    "member": "m_nRandHolder",
+    "ann_off": "0x4",
+    "pdb_off": "0x0",
+    "ann_type": "short",
+    "pdb_type": "int",
+    "ann_size": 1772,
+    "pdb_size": 1,
+    "pal3_hits_ann_off": 7,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "1": 2,
+     "4": 5
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x5231ac",
+    "evidence_ins_ann": "mov    BYTE PTR [ecx+0x4],al",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "双方都错"
+   },
+   {
+    "cls": "CUtil",
+    "member": "m_nRandCallCount",
+    "ann_off": "0x8",
+    "pdb_off": "0x0",
+    "ann_type": "int",
+    "pdb_type": "int",
+    "ann_size": 1772,
+    "pdb_size": 1,
+    "pal3_hits_ann_off": 5,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "4": 5
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x5232fb",
+    "evidence_ins_ann": "mov    DWORD PTR [edx+0x8],eax",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "双方都错"
+   },
+   {
+    "cls": "PalScriptMgr",
+    "member": "m_bGetSceneScript",
+    "ann_off": "0x4",
+    "pdb_off": "0x0",
+    "ann_type": "unsigned char",
+    "pdb_type": "unsigned char",
+    "ann_size": 9516,
+    "pdb_size": 1,
+    "pal3_hits_ann_off": 112,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "4": 112
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x41bde6",
+    "evidence_ins_ann": "mov    DWORD PTR [eax+0x4],ecx",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "PAL3A≠PAL3漂移"
+   },
+   {
+    "cls": "PalScriptMgr",
+    "member": "m_scefile",
+    "ann_off": "0x18",
+    "pdb_off": "0x0",
+    "ann_type": "scSCEFile *",
+    "pdb_type": "scSCEFile",
+    "ann_size": 9516,
+    "pdb_size": 1,
+    "pal3_hits_ann_off": 19,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "4": 19
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x42b93f",
+    "evidence_ins_ann": "mov    ecx,DWORD PTR [edi+0x18]",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "PAL3A≠PAL3漂移"
+   },
+   {
+    "cls": "PalScriptMgr",
+    "member": "m_scepath",
+    "ann_off": "0x50",
+    "pdb_off": "0x0",
+    "ann_type": "scSCEFile *",
+    "pdb_type": "std::basic_string<char,std::char_traits<char>,std::allocator<char> >",
+    "ann_size": 9516,
+    "pdb_size": 1,
+    "pal3_hits_ann_off": 17,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "1": 17
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x42af96",
+    "evidence_ins_ann": "mov    BYTE PTR [ecx+0x50],0x0",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "PAL3A≠PAL3漂移"
+   },
+   {
+    "cls": "SwordUI",
+    "member": "m_PositiveBtn",
+    "ann_off": "0x5d378",
+    "pdb_off": "0x59a30",
+    "ann_type": "unsigned char[344]",
+    "pdb_type": "UIButton",
+    "ann_size": 402824,
+    "pdb_size": 388952,
+    "pal3_hits_ann_off": 5,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "4": 5
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x4ad93f",
+    "evidence_ins_ann": "mov    edx,DWORD PTR [esi+0x5d378]",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "PAL3A≠PAL3漂移"
+   },
+   {
+    "cls": "SwordUI",
+    "member": "m_LunarBtn",
+    "ann_off": "0x5d4d0",
+    "pdb_off": "0x59b88",
+    "ann_type": "unsigned char[344]",
+    "pdb_type": "UIButton",
+    "ann_size": 402824,
+    "pdb_size": 388952,
+    "pal3_hits_ann_off": 3,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "4": 3
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x4add5d",
+    "evidence_ins_ann": "mov    eax,DWORD PTR [esi+0x5d4d0]",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "PAL3A≠PAL3漂移"
+   },
+   {
+    "cls": "SwordUI",
+    "member": "m_bHasWeapon",
+    "ann_off": "0x62584",
+    "pdb_off": "0x5ef54",
+    "ann_type": "unsigned char",
+    "pdb_type": "unsigned char",
+    "ann_size": 402824,
+    "pdb_size": 388952,
+    "pal3_hits_ann_off": 20,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "1": 20
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x4ad14c",
+    "evidence_ins_ann": "mov    al,BYTE PTR [esi+0x62584]",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "PAL3A≠PAL3漂移"
+   },
+   {
+    "cls": "UIButton",
+    "member": "m_texarrayInfo",
+    "ann_off": "0xa4",
+    "pdb_off": "0xb8",
+    "ann_type": "_PlugInfo *[3]",
+    "pdb_type": "_PlugInfo *[3]",
+    "ann_size": 344,
+    "pdb_size": 344,
+    "pal3_hits_ann_off": 1,
+    "pal3_hits_pdb_off": 5,
+    "ann_off_widths": {
+     "1": 1
+    },
+    "pdb_off_widths": {
+     "4": 5
+    },
+    "evidence_va_ann": "0x43f891",
+    "evidence_ins_ann": "mov    BYTE PTR [esi+0xa4],cl",
+    "evidence_va_pdb": "0x43f91b",
+    "evidence_ins_pdb": "mov    DWORD PTR [esi+0xb8],eax",
+    "verdict": "注解错"
+   },
+   {
+    "cls": "UIEmote",
+    "member": "m_role",
+    "ann_off": "0x8a4",
+    "pdb_off": "0x948",
+    "ann_type": "Role *",
+    "pdb_type": "Role *",
+    "ann_size": 2272,
+    "pdb_size": 2440,
+    "pal3_hits_ann_off": 3,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "4": 3
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x44e586",
+    "evidence_ins_ann": "mov    DWORD PTR [esi+0x8a4],edi",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "PAL3A≠PAL3漂移"
+   },
+   {
+    "cls": "UIEmote",
+    "member": "m_loopcount",
+    "ann_off": "0x8a8",
+    "pdb_off": "0x94c",
+    "ann_type": "int",
+    "pdb_type": "int",
+    "ann_size": 2272,
+    "pdb_size": 2440,
+    "pal3_hits_ann_off": 3,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "4": 3
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x44e59c",
+    "evidence_ins_ann": "mov    DWORD PTR [esi+0x8a8],0x2",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "PAL3A≠PAL3漂移"
+   },
+   {
+    "cls": "UIParticle",
+    "member": "_sizeX",
+    "ann_off": "0x23c",
+    "pdb_off": "0x244",
+    "ann_type": "int",
+    "pdb_type": "int",
+    "ann_size": 584,
+    "pdb_size": 592,
+    "pal3_hits_ann_off": 0,
+    "pal3_hits_pdb_off": 25,
+    "ann_off_widths": {},
+    "pdb_off_widths": {
+     "4": 25
+    },
+    "evidence_va_ann": null,
+    "evidence_ins_ann": "",
+    "evidence_va_pdb": "0x4b5205",
+    "evidence_ins_pdb": "fmul   DWORD PTR [esi+0x244]",
+    "verdict": "注解错"
+   },
+   {
+    "cls": "UIParticle",
+    "member": "_speed",
+    "ann_off": "0x244",
+    "pdb_off": "0x24c",
+    "ann_type": "float",
+    "pdb_type": "float",
+    "ann_size": 584,
+    "pdb_size": 592,
+    "pal3_hits_ann_off": 25,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "4": 25
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x4b5205",
+    "evidence_ins_ann": "fmul   DWORD PTR [esi+0x244]",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "双方都错"
+   },
+   {
+    "cls": "UIProgressBar",
+    "member": "m_decorateRc",
+    "ann_off": "0x48",
+    "pdb_off": "0x5c",
+    "ann_type": "tagRECT",
+    "pdb_type": "tagRECT",
+    "ann_size": 244,
+    "pdb_size": 244,
+    "pal3_hits_ann_off": 3,
+    "pal3_hits_pdb_off": 0,
+    "ann_off_widths": {
+     "1": 3
+    },
+    "pdb_off_widths": {},
+    "evidence_va_ann": "0x439f75",
+    "evidence_ins_ann": "mov    BYTE PTR [esi+0x48],0x0",
+    "evidence_va_pdb": null,
+    "evidence_ins_pdb": "",
+    "verdict": "双方都错"
+   },
+   {
+    "cls": "UIProgressBar",
+    "member": "m_MaxVal",
+    "ann_off": "0x68",
+    "pdb_off": "0x7c",
+    "ann_type": "float",
+    "pdb_type": "float",
+    "ann_size": 244,
+    "pdb_size": 244,
+    "pal3_hits_ann_off": 0,
+    "pal3_hits_pdb_off": 3,
+    "ann_off_widths": {},
+    "pdb_off_widths": {
+     "4": 3
+    },
+    "evidence_va_ann": null,
+    "evidence_ins_ann": "",
+    "evidence_va_pdb": "0x43fdf0",
+    "evidence_ins_pdb": "fld    DWORD PTR [ecx+0x7c]",
+    "verdict": "注解错"
+   },
+   {
+    "cls": "UIProgressBar",
+    "member": "m_tradius",
+    "ann_off": "0x7c",
+    "pdb_off": "0x90",
+    "ann_type": "float",
+    "pdb_type": "float",
+    "ann_size": 244,
+    "pdb_size": 244,
+    "pal3_hits_ann_off": 3,
+    "pal3_hits_pdb_off": 1,
+    "ann_off_widths": {
+     "4": 3
+    },
+    "pdb_off_widths": {
+     "4": 1
+    },
+    "evidence_va_ann": "0x43fdf0",
+    "evidence_ins_ann": "fld    DWORD PTR [ecx+0x7c]",
+    "evidence_va_pdb": "0x43fdd4",
+    "evidence_ins_pdb": "fstp   DWORD PTR [ecx+0x90]",
+    "verdict": "双方都错"
+   },
+   {
+    "cls": "UITitle_JDHY",
+    "member": "buf",
+    "ann_off": "0x60",
+    "pdb_off": "0x58",
+    "ann_type": "char[256]",
+    "pdb_type": "char[256]",
+    "ann_size": 290488,
+    "pdb_size": 377860,
+    "pal3_hits_ann_off": 8,
+    "pal3_hits_pdb_off": 2,
+    "ann_off_widths": {
+     "4": 8
+    },
+    "pdb_off_widths": {
+     "4": 2
+    },
+    "evidence_va_ann": "0x4b0d20",
+    "evidence_ins_ann": "mov    ebx,DWORD PTR [edi+0x60]",
+    "evidence_va_pdb": "0x4b0200",
+    "evidence_ins_pdb": "mov    DWORD PTR [esi+0x58],0x320",
+    "verdict": "双方都错"
+   }
+  ]
+ },
+ "class_states_valid_only": {
+  "rule": "PDB 条目按唯一类名取 size 最大者，且要求 size>0 且 data_members 非空（即对影 #89 的口径）",
+  "pdb_valid_entries": 841,
+  "both": 667,
+  "pdb_only": 174,
+  "annotation_only": 261
+ }
+}

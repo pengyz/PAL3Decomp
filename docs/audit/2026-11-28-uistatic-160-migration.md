@@ -39,6 +39,8 @@
 9 条 LOST（全部落在被位移的 UI 类）：
 `CCBPanelSlot::??_G@0x4431b0`、`CCBUIPanel::FocusCurrentRole@0x449b90`、`CCBUIPanel::SetUserData@0x449980`、`CCBUIPanel::??_G@0x4461d0`、`UIAnimateCtrlEX::SetTextBottom@0x5307d0`、`UIAnimateCtrlEX::??_G@0x4523f0`、`UICoverFrm::SetCoverTexture@0x44d7d0`、`UITitle_JDHY::Render@0x4b2d00`、`UITitle_JDHY::??_G@0x4b05b0`。
 
+这次 `match` 的 detail 归档在 `data/status/archive/s4_diff_detail_regressed_20261128T045501.json`（`[L1 ratchet] REGRESSION`，含上述 9 条的双方字节与 size）。
+
 ## 4. 那条「1 new」的根因（检查器缺陷，不是本卡错）
 
 ```
@@ -120,6 +122,22 @@ ERROR: CANON:C10:UITitle_JDHY:m_ItemCaptions:c UITitle_JDHY.m_ItemCaptions@+2845
 
 完整 236 行日志：`/tmp/ccct82/check_phase1_8classes.log`（同上命令可重建）。
 
+### 9.3 8 类 PDB 精确闭合的「8×实例数」算式（业务类 + 基类族）
+
+| 类 | 旧 size | 直接 UIStatic 实例 | 算式 | 新 size | PDB | 判定 |
+|---|---|---|---|---|---|---|
+| `s_RoleState` | 3788 | 20 | 3788+8×20 | 3948 | 3948 | 精确闭合 |
+| `m_RoleState` | 4132 | 20 | 4132+8×20 | 4292 | 4292 | 精确闭合 |
+| `p_RoleState` | 4132 | 20 | 4132+8×20 | 4292 | 4292 | 精确闭合 |
+| `me_RoleState` | 9372 | 41 | 9372+8×41 | 9700 | 9700 | 精确闭合 |
+| `UIGameOver` | 232 | 1 | 232+8×1 | 240 | 240 | 精确闭合 |
+| `UIParticle` | 584 | 1 | 584+8×1 | 592 | 592 | 精确闭合 |
+| `UISceneFace` | 1780 | 8 | 1780+8×8 | 1844 | 1844 | 精确闭合 |
+| `Note_Item` | 3560 | 21 | 3560+8×21 | 3728 | 3728 | 精确闭合 |
+| `UIStatic`（基类族，含 5 个派生） | 152 | 1 | 152+8×1 | 160 | 160 | 精确闭合 |
+
+说明：其余 46 类 PDB 差分 ≠ 8×实例数（各有既有尺寸债），逐类残差见附录 A；它们不构成「8×实例数」的否证，也不能反过来当闭合证据。
+
 ### 9.2 两个时点（回滚前后）
 
 | 时点 | 命令 | census |
@@ -135,7 +153,7 @@ ERROR: CANON:C10:UITitle_JDHY:m_ItemCaptions:c UITitle_JDHY.m_ItemCaptions@+2845
 
 说明：`直接 UIStatic 实例` 为该类 known_members 中 type=UIStatic 的实例数（数组按元素计）；`位移成员数` 为本次需改 offset 的成员数；`闭合判定` 中「PDB 精确闭合」= 新尺寸与 PDB size 完全相等，其余标出与 PDB 的残差（属既有债，本卡不处理）。
 
-|---|---|---|---|---|---|---|---|
+| 类 | 旧 binary_size | 新 binary_size | Δ | 直接 UIStatic 实例数 | 需位移成员数 | PDB size | 闭合判定 |
 | `UITitle_JDHY` | 290488 | 298584 | +8096 | 0 | 24 | 377860 | 本卡增量已落；PDB 另有残差 +79276（既有债，未处理） |
 | `SwordUI` | 402824 | 407560 | +4736 | 0 | 61 | 388952 | 本卡增量已落；PDB 另有残差 -18608（既有债，未处理） |
 | `EquipUI` | 266260 | 269268 | +3008 | 0 | 27 | 120484 | 本卡增量已落；PDB 另有残差 -148784（既有债，未处理） |
