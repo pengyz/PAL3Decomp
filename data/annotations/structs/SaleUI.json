@@ -38,11 +38,12 @@
    "span_bytes": 17504
   },
   "0x45d8": {
-   "name": "m_unk_0x45d8",
+   "name": "m_pSkillEntries",
    "type": "int",
    "source": "ctor ??0SaleUI(0x45A7B0) site 0x45A8A8 写 0",
    "evidence_level": "A",
-   "span_bytes": 4
+   "span_bytes": 4,
+   "name_note": "B 级（语义名）。证据链：SaleUI::UpdateSkillPanel(void)（0x00460a90）内 `if (this->m_unk_0x45d8) operator delete(...)` 后 `v16 = *(_DWORD *)&this->m_unk_0x19c86[286]; v17 = (char *)operator new(12 * v16);` 再把 v17 回写本成员；对应指令 0x00460ca8/0x00460cbb/0x00460d02 `mov eax,[esi+0x45d8]` / `mov [esi+0x45d8],0` / `mov [esi+0x45d8],eax`。⇒ 本成员是技能面板按条目数重建的 12B/条堆数组指针，改名 m_pSkillEntries。"
   },
   "0x45dc": {
    "name": "m_unk_0x45dc",
@@ -52,11 +53,12 @@
    "span_bytes": 7040
   },
   "0x615c": {
-   "name": "m_unk_0x615c",
+   "name": "m_SelTextureRect",
    "type": "unsigned char[16]",
    "source": "相邻构造点空隙",
    "evidence_level": "A",
-   "span_bytes": 16
+   "span_bytes": 16,
+   "name_note": "B 级（语义名）。证据链：SaleUI::InitCombatUI(int) 0x0045b99e `lea edi,[esi+0x615c]`；0x0045b9b0 `mov DWORD PTR [edi],ebp`(left=0)、0x0045b9a5 `mov [esi+0x6160],ebp`(top=0)、0x0045b9b7 `mov [esi+0x6164],0x320`(right=800)、0x0045b9bd `mov [esi+0x6168],0x258`(bottom=600)；随后 0x0045b9c7–0x0045b9db 把 [eax]/[eax+4]/[eax+8]/[eax+0xc] 四个 dword 拷到栈上，0x0045b9e3 `call 0x43dd60`=UIListBox::SetSelTexture(int,void *,int,int,int)（0x0043dd60）。⇒ 16B 块=四 int 矩形（left/top/right/bottom），改名 m_SelTextureRect。"
   },
   "0x616c": {
    "name": "m_unk_0x616c",
@@ -80,11 +82,12 @@
    "span_bytes": 152
   },
   "0x62f0": {
-   "name": "m_unk_0x62f0",
+   "name": "m_PageScene",
    "type": "unsigned char[164]",
    "source": "ctor ??0SaleUI(0x45A7B0) site 0x45A9A2；dtor ??1SaleUI(0x45AE60) 0x45B1A0；邻接 164B（IDB 2176 不适用）",
    "evidence_level": "A",
-   "span_bytes": 164
+   "span_bytes": 164,
+   "name_note": "B 级（语义名）。证据链：SaleUI::InitCombatUI(int) 0x0045e3d8 `lea edi,[esi+0x62f0]` 取本成员地址作接收者；0x0045e3f4 `call DWORD PTR [eax+0x10]` 走该对象虚槽 +0x10（Create）；0x0045e3f7 `push 0x5a6688` 传页面资源串（aUiScenePage）；0x0045e3fe `call 0x43a4c0` 进入 UIScene::LoadResource(0x0043a4c0)，ecx=0x45e3fc `mov ecx,edi` 即本成员。⇒ 该 164B 块是承载 `UIScene` 页面场景的对象，改名 m_PageScene。"
   },
   "0x6394": {
    "name": "m_unk_0x6394",
