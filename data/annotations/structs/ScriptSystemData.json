@@ -753,9 +753,10 @@
   },
   "0x100c": {
    "name": "m_bScriptFlag",
-   "type": "unsigned char",
+   "type": "unsigned char[4]",
    "source": "binary:10x abs refs, byte access 8A/88 (0x100C)",
-   "evidence_level": "unverified"
+   "evidence_level": "unverified",
+   "name_note": "F3(#146/#155): 下一成员0x1010跨度4B；访问形态为 byte 读/写 m_bScriptFlag[0]&4|8|0x10 (free_functions.cpp:2264-2288)；原标量 unsigned char 导致 C2109×6+C2106×3"
   },
   "0x1010": {
    "name": "m_CmdObjArray0",
