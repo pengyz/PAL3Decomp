@@ -178,14 +178,14 @@
   },
   "0x2b6c": {
    "name": "m_nTodo_11116",
-   "type": "UIWnd",
-   "source": "ctor:UIWnd::sub_4431D0/443190 | [批4 诚实化 2026-10-16] A偏移形：m_Wnd_11116⇒m_nTodo_11116（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动） | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+   "type": "unsigned int",
+   "source": "ctor:UIWnd::sub_4431D0/443190 | [批4 诚实化 2026-10-16] A偏移形：m_Wnd_11116⇒m_nTodo_11116（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动） | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名 [dword 视图 2026-11-29 #87: ctor 把该 UIWnd 的 vptr 当 dword 自赋值（decomp UIScenePanel_CreateSettingsUI 里是 int 型局部 `m_nTodo_11116`/`m_nTodo_11308`），生成 `(int)this-><name>` 触发 C2440 UIWnd→int。原件按 UIWnd(68B) 声明与 0x2bb0 的 88B 匿名块实际是两块对象；此处只声明首 4 字节为 dword（偏移不变），余 64B 保留在 0x2bb0 前的未声明区，不改布局不改字节]",
    "evidence_level": "unverified"
   },
   "0x2c2c": {
    "name": "m_nTodo_11308",
-   "type": "UIWnd",
-   "source": "ctor:UIWnd::sub_4431D0/443190 | [批4 诚实化 2026-10-16] A偏移形：m_Wnd_11308⇒m_nTodo_11308（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动） | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+   "type": "unsigned int",
+   "source": "ctor:UIWnd::sub_4431D0/443190 | [批4 诚实化 2026-10-16] A偏移形：m_Wnd_11308⇒m_nTodo_11308（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动） | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名 [dword 视图 2026-11-29 #87: ctor 把该 UIWnd 的 vptr 当 dword 自赋值（decomp UIScenePanel_CreateSettingsUI 里是 int 型局部 `m_nTodo_11116`/`m_nTodo_11308`），生成 `(int)this-><name>` 触发 C2440 UIWnd→int。原件按 UIWnd(68B) 声明与 0x2bb0 的 88B 匿名块实际是两块对象；此处只声明首 4 字节为 dword（偏移不变），余 64B 保留在 0x2bb0 前的未声明区，不改布局不改字节]",
    "evidence_level": "unverified"
   },
   "0x2cec": {
