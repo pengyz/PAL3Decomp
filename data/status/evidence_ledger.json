@@ -1458,5 +1458,33 @@
       "verdict": "resolved",
       "note": "#188 判定；C2DSpark 两条为真退化未修回，修复动作=发射侧 LODWORD RHS 补 (unsigned long) 或注解侧换 int 字段"
     }
+  },
+  {
+    "id": "ev_0096",
+    "subject": "UITitle_YXXX",
+    "claim": "UITitle_YXXX 3832B 布局重建为6员（C header320B + UITextArea@0x188 + UIFrameContainer@0x248 + UIButton[5]@0x2E0 + UIRoleDialog@0x998 + B tail8B@0xEF0），census 7段/1648B→0；旧11员UIStatic链与ctor实测不符，已快照退役",
+    "evidence_refs": [
+      "docs/specs/2026-11-29-r8-t9-uititle-yxxx-placement.md",
+      "docs/audit/2026-11-29-r8-batch1-oracle-9.md",
+      "original/PAL3.exe.asm:186169,186181,186184,186191,186194"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-11-29",
+    "resolved": null
+  },
+  {
+    "id": "ev_0097",
+    "subject": "UITitle_YXXX",
+    "claim": "bases UIFrameWnd@0→UIListBox@0：ctor sub_47DCA0 首调 asm:186169 call sub_43DCD0（UIListBox ctor，asm:96584 写表 off_56AD20），早于写自表 asm:186177/186178；自表0x56B8A4槽3=0x0043DE40 与 UIListBox 同值",
+    "evidence_refs": [
+      "data/status/bases_adjudications.json",
+      "docs/specs/2026-11-29-r8-t9-uititle-yxxx-placement.md",
+      "original/PAL3.exe.asm:186169,96584,186177"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-11-29",
+    "resolved": null
   }
 ]

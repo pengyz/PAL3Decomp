@@ -254,5 +254,14 @@
   "ctor_evidence": "ctor 0x0047BBF0 首调 asm:182795 `call sub_43DCD0`（UIListBox ctor，写表 off_56AD20 @asm:96584）；紧随 asm:182823 mov [esi],off_56B850 写本类表",
   "dtor_evidence": "~UITitle_ArcSave 0x0047BD20 链（vtable 0x56B850 槽5=0x0047BD00 ??_G）",
   "verdict_by": "#191 落位卡（oracle-8 §3 判定 bases UIFrameWnd→UIListBox；asm:123330 call sub_47BBF0 分配点）"
+ },
+ "UITitle_YXXX": {
+  "bases": [
+   "UIListBox"
+  ],
+  "date": "2026-11-29",
+  "ctor_evidence": "ctor sub_47DCA0 首调 asm:186169 call sub_43DCD0（UIListBox ctor，体 asm:96584 mov [esi],offset off_56AD20），在写自表 asm:186177/186178 之前；类内写界到 [esi+0EF6h]，与 base_size 72 不冲突",
+  "dtor_evidence": "自表 off_56B8A4 槽5 = 0x0047DD70 删除式 dtor（注解已登记 _scalar_dtor_DD70），slot3=0x0043DE40 与 UIListBox 槽3 同值",
+  "verdict_by": "#198 卡面 item3 + #196 §4 段1/§6 建议"
  }
 }
