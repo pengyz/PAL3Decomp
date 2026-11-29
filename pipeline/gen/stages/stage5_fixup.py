@@ -840,6 +840,14 @@ def _expr_is_pointer(e, vt, ctx):
         if m:
             t = vt.get(m.group(1))
             return bool(t) and t['kind'] in ('ptr', 'fnptr')
+        # `*(ptr - N)` / `*(ptr + N)`：解引用"指针的指针"型局部，结果仍是指针。
+        # 2026-11-29 C2DSpark L421 `LODWORD(m_Quad.sx) = *(p_pTexture5 - 8);`
+        # （p_pTexture5 声明 `gbTexture **`）——旧规则只认 `*ident`，括号+位移形态
+        # 落到 False ⇒ 不补铸 ⇒ C2440。仅 stars>=2 才判指针（*单星结果是值）。
+        m = re.match(r'\*\s*\(\s*([A-Za-z_]\w*)\s*(?:[-+]\s*[^()]+)?\)', e)
+        if m:
+            t = vt.get(m.group(1))
+            return bool(t) and t.get('stars', 0) >= 2
         return False
     if _CAST_PTR_RE.match(e):
         return True

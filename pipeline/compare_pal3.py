@@ -515,6 +515,11 @@ def rsite_bucket(aligned, exp_name, got_name):
 
 
 PROBE_FLAGS = ['/nologo', '/TP', '/c', '/W3']
+# 单单元编译上限（2026-11-29 #100）：180s 在并发负载下会误伤（CCBItemWindow 独立实测
+# 1.9s、全库最慢单元 22.6s），抬到 300s；超时再给一次 600s 重试，避免把瞬时慢算成
+# COMPILE-SKIP（skip 会让该单元的整体符号不进比对，直接影响 L1 读数）。
+COMPILE_TIMEOUT_S = 300
+COMPILE_TIMEOUT_RETRY_S = 600
 # docs/compiler_setup.md hypothesis flag set (needs byte-compare calibration —
 # that is exactly what --flags-matrix does)
 HYPOTHESIS_FLAGS = ['/O2', '/Ob2', '/Oi', '/Ot', '/Oy', '/GF', '/Gy',
@@ -556,10 +561,16 @@ def compare_units(passing, flags, decomp_idx, mangled_map, base_idx,
         # ROI-1：`.obj` 名改用**稳定哈希**。原来用内建 `hash(unit)`，受 PYTHONHASHSEED 影响
         # ⇒ 跨进程找不到同一个 .obj，任何"事后解释某个 partial"的工具都无法复用产物。
         obj = os.path.join(pc.OBJ_DIR, 's4_%s.obj' % hashlib.md5(unit.encode('utf-8')).hexdigest()[:8])
-        out, hard = pc.run_cl(
-            ['/Fo' + pc.wpath(obj), pc.wpath(src)]
-            + ['/I' + pc.wpath(d) for d in pc.INCLUDE_DIRS],
-            timeout=180, flags=flags)
+        cl_args = (['/Fo' + pc.wpath(obj), pc.wpath(src)]
+                   + ['/I' + pc.wpath(d) for d in pc.INCLUDE_DIRS])
+        out, hard = pc.run_cl(cl_args, timeout=COMPILE_TIMEOUT_S, flags=flags)
+        if hard == 'timeout after %ss' % COMPILE_TIMEOUT_S:
+            # 2026-11-29 #100：CCBItemWindow.cpp 在 12:53 的 match 里记 `timeout after 180s`，
+            # 但同一单元、同一 flags/includes 独立编译实测 1.9s（全库最慢单元 CCBControl 22.6s）。
+            # 180s 超时是并发负载下的瞬时现象，不是单元本身慢 ⇒ 抬高上限 + 超时重试一次。
+            print('  [%3d] COMPILE-TIMEOUT-RETRY %s (first try %ss, retry %ss)'
+                  % (n, unit, COMPILE_TIMEOUT_S, COMPILE_TIMEOUT_RETRY_S))
+            out, hard = pc.run_cl(cl_args, timeout=COMPILE_TIMEOUT_RETRY_S, flags=flags)
         if hard or not os.path.exists(obj):
             stats['compile_skip'] += 1
             print('  [%3d] COMPILE-SKIP %s (%s)' % (n, unit, hard or 'no obj'))
