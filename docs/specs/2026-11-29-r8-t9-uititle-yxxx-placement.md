@@ -8,7 +8,7 @@
 ## §0 一分钟结论
 
 1. 对象 `UITitle_YXXX`，`binary_size=3832=0xEF8`，与 alloc 立即数 `push 0EF8h`（唯一，`asm:122463`）一致，尺寸无矛盾。
-2. 注解布局由「11 员：`rc`+6×`UIStatic`+4×`UIButton/UIStatic` 排到 0x8B8」重建为「6 员：C 段 header 320B + `UITextArea`@0x188 + `UIFrameContainer`@0x248 + `UIButton[5]`@0x2E0 + `UIRoleDialog`@0x998 + B 段 tail 8B」；均按 ctor `sub_47DCA0` 实测段。
+2. 注解布局由「11 员：`rc`+6×`UIStatic`+4×`UIButton/UIStatic` 排到 0x8B8」重建为「6 员：C 段 header 320B + `UITextArea`@0x188 + `UIFrameContainer`@0x248 + 0x2E0 的 5×344B 元素留白 1,720B + `UIRoleDialog`@0x998 + B 段 tail 8B」；均按 ctor `sub_47DCA0` 实测段。0x2E0 元素类**未登记**（元素表 `0x56AC70` ≠ `UIButton` 表 `0x56AD64`），按命名铁律不写 `UIButton`、也不发明类名，留白。
 3. census 该类 **7 段 / 1,648B → 0 段 / 0B**（类从含洞清单消失）；旧 11 员名快照进 `data/status/archive/r198_uititle_yxxx_legacy_names_20261129.json`。
 4. bases `UIFrameWnd@0` → `UIListBox@0`（ctor 首调 `asm:186169 call sub_43DCD0`），条目已补 `data/status/bases_adjudications.json`。
 5. 门禁：`check` = `0 new errors + 34 frozen(advisory), 110 warnings — PASS`（rc0）。
@@ -29,10 +29,10 @@
 | # | 段 | 长度 | #196 类型 | 本卡落的成员（名/类型） | 证据 |
 |---:|---|---:|---|---|---|
 | 1 | 0x0–0x48 | 72 | A | base `UIListBox`（bases 条目） | ctor `asm:186169 call sub_43DCD0`（UIListBox ctor，`asm:96584 mov [esi],offset off_56AD20`），在写自表之前 |
-| 2 | 0x48–0x188 | 320 | C | `m_unk_0x48 unsigned char[320]`，name_note 写明 C 段 | 六个写点：`[48]` 子对象表、`[4C]`、`[60]=800`、`[64]=600`、`[180]`、`[184]`（`asm:186163/186166/186173/186175`）；其余 314B 无逐字段证据 |
-| 3 | 0x188–0x248 | 192 | A | `m_prompt UITextArea` | `asm:186181 call sub_444F60`，ecx=`esi+0x188`，间距 192 = `UITextArea.binary_size` |
-| 4 | 0x248–0x2E0 | 152 | A | `m_frame UIFrameContainer` | `asm:186184 call sub_4422E0`，ecx=`esi+0x248`，间距 152 = 类尺寸 |
-| 5 | 0x2E0–0x998 | 1,720 | A | `m_buttons UIButton[5]` | `asm:186191 ??_L(2E0h,158h,5)` = 5×344B，元素 ctor `sub_43A770`、元素表 `0x56AC70`；逐个语义未证，名字只到类级 |
+| 2 | 0x48–0x188 | 320 | C | `m_unk_0x48 unsigned char[320]`，name_note 写明 C 段 | 六个写点：`[48]` 子对象表、`[4C]`、`[60]=800`、`[64]=600`、`[180]`、`[184]`（`asm:186171/186173/186176/186177/186178/186179`）；其余 314B 无逐字段证据 |
+| 3 | 0x188–0x248 | 192 | A | `m_prompt UITextArea` | `asm:186180 call sub_444F60`，ecx=`esi+0x188`，间距 192 = `UITextArea.binary_size` |
+| 4 | 0x248–0x2E0 | 152 | A | `m_frame UIFrameContainer` | `asm:186183 call sub_4422E0`，ecx=`esi+0x248`，间距 152 = 类尺寸 |
+| 5 | 0x2E0–0x998 | 1,720 | A（形）/B（类型） | `m_unk_0x2e0 unsigned char[1720]`，name_note 记录 5×344B 事实 | `asm:186191 ??_L(2E0h,158h,5)` = 5×344B，元素 ctor `sub_43A770`、元素表 `0x56AC70`（**未登记类**，≠ `UIButton` 表 `0x56AD64`）；只证形与步长，类型留白 |
 | 6 | 0x998–0xEF0 | 1,368 | A | `m_dialog UIRoleDialog` | `asm:186194 call sub_4A12F0`，ecx=`esi+0x998`，止于 0xEF0，间距 = 类尺寸 |
 | 7 | 0xEF0–0xEF8 | 8 | B | `m_unk_0xef0 unsigned char[8]` | 0xEF5/0xEF6 有方法写读（`asm:186592/186593/186719/186720/186872/186906/186934/186935`），语义未证 |
 
@@ -70,16 +70,35 @@
 | 9 | `python3 pipeline/cli.py loop --expect-s2 164/229 --expect-errors 1300 --expect-l1 204` | 1 | `apply rc=0/25.3s · export rc=0/185.5s · codegen rc=1/232.4s · probe rc=1/92.8s`；S2 **160/229**（期望 164 ⇒ 差 4）；probe 早停 ⇒ L1=None，改单独 match。**本类不贡献该差异**：`UITitle_YXXX.cpp` 在 11-27 快照（`data/status/archive/probe_census_after_propui_20261127.json`）就是 fail 3 条，错误码/文案与本次完全一致（C2440 int→int* ×2 + C2664 `HandleDllEntryUITitle` 参数1），行号 307/396/400→313/403/407 仅是成员改名后的位移；与 11-27 相比新增失败仅 `C2DSpark.cpp`（#184 既有），反而有 3 个单元转绿 |
 | 10 | `python3 pipeline/cli.py match` | 1 | `matched 1165/1279 symbols \| L1 195 \| partial 832 \| oob 0 \| unmatched 253 \| compile-skip 1 \| unresolved-synth 138`；`[metric] L1 字节 8343 \| 重定位覆盖字节 2332 (28.0%) \| 被跳过且双侧不同的隐藏差异字节 1655 (19.8% 的 L1 字节 / 71.0% 的重定位字节)`；站点值核对 total=9194 ok=2103 mismatch=0 unresolved=7091；目标核对 total=9194 ok=108 mismatch=10 unresolved=13 unaligned=8611。棘轮 `previous 204 -> current 195`、population `1232/1348 -> 1165/1279`、LOST 9 个全部是外部单元（C2DSpark ×2、CCBPanelSlot/CCBUIPanel ×4、UICoverFrm ×1、UIPushButton ×2），**无一条是 `UITitle_YXXX`**；未 rebaseline，退化明细留 `data/status/archive/s4_diff_detail_regressed_20261129T133625.json` |
 
+### §5.1 复核整改后的最终重跑（读数以此为准）
+
+上表是首轮（0x2E0 仍写 `UIButton[5]` 时）。按 §10 复核意见整改后整条链重跑一遍，**首轮/次轮门禁 rc 与计数完全一致**（说明改名与留白改动没碰二进制语义）：
+
+| 步 | 命令 | rc | 读数（次轮） | 日志 |
+|---|---|---:|---|---|
+| 1 | `pipeline/cli.py apply` | 1 | 1 条 `N13a`（语料仍引用 `m_buttons`，自锁） | `r198b_apply1.log` |
+| 2 | `APPLY_GATE_OFF=1 … apply` | 0 | 破自锁 | `r198b_apply_gateoff.log` |
+| 3 | `pipeline/cli.py export` | 0 | — | `r198b_export1.log` |
+| 4 | `pipeline/cli.py codegen all` | 1 | 恒红；新失败 1=`Effect/C2DSpark.cpp`（外部）；`UITitle_YXXX` 不在失败清单 | `r198b_codegen.log` |
+| 5 | `pipeline/cli.py apply` | 0 | **`0 new errors + 34 frozen(advisory), 110 warnings — PASS`** | `r198b_apply2.log` |
+| 6 | `pipeline/cli.py export` | 0 | — | `r198b_export2.log` |
+| 7 | `pipeline/cli.py check` | 0 | **`0 new errors + 34 frozen(advisory), 110 warnings — PASS`** | `r198b_check.log` |
+| 8 | `tools/guard/preflight.py` | 0 | 干净 | `r198b_preflight.log` |
+| 9 | `pipeline/cli.py loop --expect-s2 160/229 --expect-errors 577 --expect-l1 195` | 1 | `apply rc=0/21.3s · export rc=0/185.5s · codegen rc=1/218.7s · probe rc=1/99.8s`；S2 **160/229**；probe 早停 ⇒ L1=None | `r198b_loop.log` |
+| 10 | `pipeline/cli.py match` | 1 | `matched 1165/1279 \| L1 195 \| partial 832 \| oob 0 \| unmatched 253 \| compile-skip 1 \| unresolved-synth 138`；`[metric] L1 字节 8343 \| 重定位覆盖 2332 (28.0%) \| 隐藏差异 1655 (19.8%/71.0%)`；站点值 ok=2103 mismatch=0 unresolved=7091；目标 ok=108 mismatch=10 unresolved=13 unaligned=8611；棘轮 `204→195`、population `1232/1348→1165/1279`、LOST 9 全外部、无 `UITitle_YXXX`；未 rebaseline | `r198b_match.log` |
+
+日志全部归档在 `data/status/archive/r198b_*.log`（10 份；仓库 `.gitignore` 忽略 `data/status/archive/*.log`，故为**本机留存**，复跑命令与读数已完整写入本表，无需依赖日志文件）。
+
 ## §6 bases 改动（带写表指令与槽位）
 
 - 改：`UIFrameWnd@0` → `UIListBox@0`。
-- 证据：ctor `sub_47DCA0` **首调** `asm:186169 call sub_43DCD0`（UIListBox ctor，`asm:96584 mov [esi],offset off_56AD20`），发生在写自表 `asm:186177/186178` 之前；类内写界到 `[esi+0EF6h]`，与 `base_size=72` 不冲突；自表 `0x56B8A4` 槽5=删除式 dtor `0x0047DD70`、槽3=`0x0043DE40`（与 UIListBox 槽3 同值）。
+- 证据：ctor `sub_47DCA0` **首调** `asm:186169 call sub_43DCD0`（UIListBox ctor，`asm:96584 mov [esi],offset off_56AD20`），发生在写自表 `asm:186196 [esi]=off_56B8A4` / `asm:186197 [esi+48h]=off_56B898` 之前；类内写界到 `[esi+0EF6h]`，与 `base_size=72` 不冲突；自表 `0x56B8A4` 槽5=删除式 dtor `0x0047DD70`、槽3=`0x0043DE40`（与 UIListBox 槽3 同值）。
 - 条目：`data/status/bases_adjudications.json` → `UITitle_YXXX`（bases/date/ctor_evidence/dtor_evidence/verdict_by）。
 
 ## §7 台账
 
-- `ev_0096`（A/open）：`UITitle_YXXX` 3,832B 布局重建为 6 员，census 7 段/1,648B→0；旧 11 员 `UIStatic` 链与 ctor 实测不符，已快照退役。
-- `ev_0097`（A/open）：bases `UIFrameWnd@0→UIListBox@0`，ctor 首调 `asm:186169 call sub_43DCD0` + 自表槽位证据。
+- `ev_0098`（A/open，最终形，取代 `ev_0096` 的 `UIButton[5]` 断言）：3,832B 六员布局；0x2E0 元素类未登记故留白 `uchar[1720]`；census 7 段/1,648B→0。
+- `ev_0099`（A/open，取代 `ev_0097` 的写表行号）：bases `UIFrameWnd@0→UIListBox@0`，`asm:186169 call sub_43DCD0` + 自表写 `asm:186196/186197`。
 
 **L1 三限定**（引用 L1 195 时必须同时带）：①编译产物先截到原函数长度再比（多出的尾部不可见）；②每处重定位覆盖的 4 字节计 don't care；③引用只能表述为「字节全同」而非「每字节已验证」。
 
@@ -87,10 +106,25 @@
 
 ```bash
 cd /home/peng/workspace/PAL3Decomp
-python3 data/status/archive/r198_land.py            # 只打印重建结果（idempotent）
+python3 data/status/archive/r198_land.py            # 只打印重建结果（不落盘）
+python3 data/status/archive/r198_land.py --apply    # 写注解+裁决条目；旧 11 员快照只在文件缺失时从 git HEAD 生成（不会覆盖已归档快照）
 python3 -c "import json;d=json.load(open('data/annotations/structs/UITitle_YXXX.json'));print(d['binary_size'],len(d['known_members']),d['bases'])"
 # 3832 6 [{'name':'UIListBox','offset':0}]
 ```
+
+## §10 独立对抗复核（只读，非本卡作者）与处置
+
+复核 verdict `pass_with_fixes`，三条必须修、已全部修完并重跑门禁：
+
+| # | 复核意见 | 处置 |
+|---|---|---|
+| 1 | 0x2E0 的元素判 `UIButton` 与实据冲突：元素 ctor `sub_43A770` 写表 `0x56AC70`（`asm:91334/91403`），`UIButton` 表是 `0x56AD64`；既有裁决明令未登记类不得写 `UIButton` | 改为 `m_unk_0x2e0 unsigned char[1720]` 留白 + name_note 记录 5×344B 事实与未登记表；类型不再断言 |
+| 2 | 三处证据行号偏差（header 写点、`sub_444F60`、`sub_4422E0`） | 已按 asm 实测改为 `186171/186173/186176/186177/186178/186179`、`186180`、`186183`；annotation source 同步 |
+| 3 | 裁决条目把「写自表」指到 `asm:186177/186178`（实为 `[64]=258h`、`[180]=0`） | 改为 `asm:186196 [esi]=off_56B8A4` / `asm:186197 [esi+48h]=off_56B898`；adjudication + 本报告 §6 + `ev_0099` 同步 |
+| 4 | 落位脚本重跑会用 6 员覆盖已归档 11 员快照 | 脚本改为：快照只在文件缺失时从 `git HEAD` 注解生成；无 `--apply` 只打印不落盘 |
+| 5 | check/首跑日志无留存 | 日志归档到 `data/status/archive/r198b_*.log`（apply 首跑/破锁/两次 export/codegen/check/loop/match 全量） |
+
+复核同时确认成立：六员首尾平铺无越界重叠、三证读数、B/C 留白纪律、census 该类 7 段 1,648B 前后一致、旧 11 员快照含 11 员。
 
 ## §9 边界与未覆盖
 
