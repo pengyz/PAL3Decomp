@@ -338,8 +338,228 @@ def census_class(d, table, only=None):
     return r
 
 
+# ---- arena（不写表区）与真洞拆分（2026-11-29 #102） ----
+# 判据（可复核，非写死类名）：
+#   A1 洞位于类尾且 end==class.size？（或任何洞）——不单独作判据，仅作候选说明。
+#   A2 对象级零填证据：decomp 语料中存在 `memset(this, 0, IMM)`，且
+#      class_size <= IMM <= class_size*1.05 —— 即零初始化尺寸略大/等于
+#      声明尺寸 ⇒ 声明外仍有被整体清零的保留区。
+#   A3 洞区间内没有 `this + 0xNN` 形态的裸偏移写（写表/写成员会留下）。
+#   同时满足 A2+A3 的洞 = arena；其余 = true（并记 reason；证据不足单列）。
+DECOMP_DIR = os.path.join(ROOT, 'asm', 'pal3', 'decomp')
+ARENA_REG_PATH = os.path.join(ROOT, 'data', 'status',
+                              'struct_holes_arena_registry_20261129.json')
+_OBJ_ZERO = re.compile(
+    r'memset\(\s*&?this\s*,\s*0\s*,\s*(0x[0-9a-fA-F]+|\d+)u?\s*\)')
+_RAW_WRITE = re.compile(r'this\s*\+\s*0x([0-9a-fA-F]+)')
+# A3 扩展（2026-11-29 rev4，#102 返工）：变量/指针步长的表写也要认。
+# 证据形态（asm/pal3/decomp 原文）：
+#   v8 = (char *)this + 2632 * v5;            ← 对象数组步进
+#   (char *)this + 60 * nVal;                 ← 变量步长
+#   *((_DWORD *)v2 + 43) = 2;                 ← v2 来自 this 的步进指针
+#   memset(v2 + 184, 0, 0xA00u);              ← 指针 + 常量写
+_STRIDE_BASE = re.compile(
+    r'\(\s*char\s*\*\s*\)\s*this\s*\+\s*'
+    r'(?:(?P<base>0x[0-9a-fA-F]+|[0-9]+)\s*\+\s*)?'
+    r'(?:(?P<k>0x[0-9a-fA-F]+|[0-9]+)\s*\*)?\s*[A-Za-z_]')
+_STRIDE_GENERIC = [
+    re.compile(r'\(\s*char\s*\*\s*\)\s*this\s*\+'),
+    re.compile(r'memset\(\s*[A-Za-z_]\w*\s*\+\s*(0x[0-9a-fA-F]+)\s*,'),
+    re.compile(r'\*\s*\(\s*\(\s*[A-Za-z_][A-Za-z0-9_ ]*\*\s*\)\s*[A-Za-z_]\w*\s*\+\s*[0-9]+\s*\)\s*='),
+]
+_decomp_idx = None
+
+
+def _decomp_files(cls):
+    global _decomp_idx
+    if _decomp_idx is None:
+        _decomp_idx = {}
+        for p in glob.glob(os.path.join(DECOMP_DIR, '*.json')):
+            b = os.path.basename(p)
+            _decomp_idx.setdefault(b.split('_')[0], []).append(p)
+    return _decomp_idx.get(cls, [])
+
+
+def classify_holes(r):
+    """逐洞三态：{'arena': [...], 'true': [...]} 并附证据。
+
+    true 里 reason ∈ {'no_object_zero_fill', 'raw_offset_write',
+    'no_decomp_entry'}；证据不足按 true 保守计（checklist：不足不算 arena）。
+    """
+    cls, size = r['cls'], r['size']
+    files = _decomp_files(cls)
+    fills = []          # (imm, call_text, file)
+    raw_offs = []       # (off, file)
+    stride_hits = []    # (snippet, file)
+    for p in files:
+        try:
+            j = json.load(open(p, encoding='utf-8'))
+        except Exception:
+            continue
+        c = j.get('decompiled_c') or ''
+        for m in _OBJ_ZERO.finditer(c):
+            try:
+                imm = int(m.group(1), 0)
+            except ValueError:
+                continue
+            fills.append((imm, m.group(0), os.path.basename(p)))
+        for m in _RAW_WRITE.finditer(c):
+            try:
+                raw_offs.append((int(m.group(1), 16), os.path.basename(p)))
+            except ValueError:
+                pass
+        for m in _STRIDE_BASE.finditer(c):
+            # 带常量基址/步长的形态：给出保守覆盖区间（索引按 0..255 估）
+            k = int(m.group('k'), 0) if m.group('k') else None
+            base = int(m.group('base'), 0) if m.group('base') else 0
+            hi = base + (k * 255 if k else 0) + 4
+            i = max(0, m.start() - 40)
+            stride_hits.append((base, hi, os.path.basename(p),
+                                c[i:m.end() + 40].replace('\n', ' ')[:180]))
+        if not stride_hits:
+            for pat in _STRIDE_GENERIC:
+                m = pat.search(c)
+                if m:
+                    i = max(0, m.start() - 40)
+                    stride_hits.append((0, None, os.path.basename(p),
+                                        c[i:m.end() + 40].replace('\n', ' ')[:180]))
+                    break
+    oversize = any(imm > int(size * 1.05) for imm, _, _ in fills)
+    eq_size = any(imm == size for imm, _, _ in fills)
+    obj_fill = None
+    for imm, call, f in fills:
+        # 必须是「对象级零初始化且略超出声明尺寸」，且覆盖某个尾洞
+        # （end==size）。仅等于/小于 size 的 ctor 清零不算证据。
+        if size < imm <= int(size * 1.05):
+            tails = [h for h in r['holes'] if int(h[1], 16) == size]
+            if any(imm >= int(h[1], 16) for h in tails):
+                obj_fill = (imm, call, f)
+                break
+    arena, true = [], []
+    for h in r['holes']:
+        s, e, b = int(h[0], 16), int(h[1], 16), h[2]
+        row = {'start': h[0], 'end': h[1], 'bytes': b}
+        if not files:
+            row.update(kind='true', reason='no_decomp_entry')
+            true.append(row)
+            continue
+        raw_in = [(o, f) for o, f in raw_offs if s <= o < e]
+        if raw_in:
+            row.update(kind='true', reason='raw_offset_write',
+                       evidence=[{'file': f, 'offset': hex(o)} for o, f in raw_in])
+            true.append(row)
+            continue
+        ov = [h for h in stride_hits
+              if h[1] is None or (s < h[1] and e > h[0])]
+        if ov:
+            # 变量/指针步长写：不能证明洞区间「无写入」，按真洞计（保守）。
+            direct = [h for h in ov if h[1] is not None]
+            row.update(kind='true',
+                       reason=('variable_stride_write' if direct
+                               else 'class_has_stride_write(保守)'),
+                       evidence=[{'file': h[2], 'range': [hex(h[0]), hex(h[1])]
+                                  if h[1] is not None else 'class-level',
+                                  'snippet': h[3]} for h in ov[:3]])
+            true.append(row)
+            continue
+        if obj_fill is None or obj_fill[0] < e:
+            if oversize:
+                reason = 'oversize_zero_fill(>1.05x,声明不足)'
+            elif eq_size:
+                reason = 'object_zero_fill_equals_declared_size'
+            elif fills:
+                reason = 'zero_fill_not_covering_tail'
+            else:
+                reason = 'no_object_zero_fill'
+            row.update(kind='true', reason=reason)
+            true.append(row)
+            continue
+        imm, call, f = obj_fill
+        all_files = sorted({fp for i, _, fp in fills if size <= i <= int(size * 1.05)})
+        row.update(kind='arena', evidence={
+            'memset': call, 'imm': imm, 'class_size': size,
+            'decomp_files': all_files})
+        arena.append(row)
+    return {'arena': arena, 'true': true}
+
+
+def split_and_registry(results, total_hb):
+    """逐洞三态拆分并写 registry；返回 reg dict。"""
+    arena_bytes = true_bytes = 0
+    arena_n = true_n = 0
+    arena_classes = []
+    for r in results:
+        c = classify_holes(r)
+        r['holes_split'] = c
+        ab = sum(h['bytes'] for h in c['arena'])
+        tb = sum(h['bytes'] for h in c['true'])
+        r['arena_bytes'], r['true_bytes'] = ab, tb
+        arena_bytes += ab
+        true_bytes += tb
+        arena_n += len(c['arena'])
+        true_n += len(c['true'])
+        if ab:
+            arena_classes.append(r['cls'])
+    reg = {
+        '_meta': {
+            'rule': ('arena=尾部洞(end==size)被对象级零初始化覆盖：decomp 语料中'
+                     '存在 memset(this,0,IMM) 且 class_size<IMM<=class_size*1.05，'
+                     '并覆盖某个尾洞；且洞区间没有任何写入证据（this+0xNN 裸偏移、'
+                     '(char*)this+N*expr 变量步长、指针派生写 memset(p+N)、'
+                     '间址 *((T*)p+k)=）。其余计 true（no_object_zero_fill/'
+                     'raw_offset_write/variable_stride_write/no_decomp_entry；'
+                     '证据不足不冒充 arena）'),
+            'generated_by': 'tools/census_struct_holes.py',
+            'inputs': {'structs': 'data/annotations/structs/*.json',
+                       'decomp': 'asm/pal3/decomp/*.json'},
+            'total_hole_bytes': total_hb,
+            'arena_holes_bytes': arena_bytes,
+            'true_holes_bytes': true_bytes,
+            'arena_holes': arena_n, 'true_holes': true_n,
+            'arena_classes': arena_classes,
+            'classes_with_holes': len(results),
+            'consistency': ('true+arena==total'
+                            if true_bytes + arena_bytes == total_hb else 'MISMATCH'),
+        },
+        'classes': [{'cls': r['cls'], 'size': r['size'],
+                     'hole_bytes': r['hole_bytes'],
+                     'arena_bytes': r['arena_bytes'],
+                     'true_bytes': r['true_bytes'],
+                     'holes': r['holes_split']['arena'] + r['holes_split']['true']}
+                    for r in results],
+    }
+    os.makedirs(os.path.dirname(ARENA_REG_PATH), exist_ok=True)
+    json.dump(reg, open(ARENA_REG_PATH, 'w', encoding='utf-8'),
+              ensure_ascii=False, indent=1)
+    print('[arena split] arena=%d处/%dB/%d类 | true=%d处/%dB | 合计=%dB (%s)' % (
+        arena_n, arena_bytes, len(arena_classes), true_n, true_bytes, total_hb,
+        reg['_meta']['consistency']))
+    if arena_classes:
+        print('[arena classes] ' + ', '.join(arena_classes))
+    print('-> %s' % ARENA_REG_PATH)
+    return reg
+
+
 def main():
     only = None
+    if '-h' in sys.argv or '--help' in sys.argv:
+        # 真 help：绝不触发全量重算/覆盖 census（2026-11-29 rev4，#102 返工）。
+        print('usage: python3 tools/census_struct_holes.py '
+              '[--split-only] [--class NAME]')
+        print('  --split-only  只读 data/status/struct_holes_20261125.json 做 '
+              'arena/true 拆分，不重算、不覆盖')
+        print('  --class NAME  只普查一个类')
+        print('  (默认)        全量重算并覆盖 data/status/struct_holes_20261125.json')
+        return
+    if '--split-only' in sys.argv:
+        # 只对既有 census 做 arena/true 拆分（不重算、不改写 holes JSON）。
+        # 用于基线冻结时：拆的是 11-25 口径，避免注解树漂移污染拆分口径。
+        base = json.load(open(OUT_PATH, encoding='utf-8'))
+        results = base['classes']
+        total_hb = base['_meta']['total_hole_bytes']
+        reg = split_and_registry(results, total_hb)
+        print('split-only: %d classes / total %dB' % (len(results), total_hb))
+        return
     if '--class' in sys.argv:
         only = sys.argv[sys.argv.index('--class') + 1]
     table = _type_table()
@@ -357,6 +577,7 @@ def main():
     twin_rows = [r for r in results if r['cls'] in twin_names]
     results = [r for r in results if r['cls'] not in twin_names]
     total_hb = sum(r['hole_bytes'] for r in results)
+    reg = split_and_registry(results, total_hb)
     n_unresolved = sum(len(r.get('unresolved_types') or []) for r in results)
     n_vptr = sum(1 for r in results if r.get('vptr_slot_exempt'))
     out = {'_meta': {
