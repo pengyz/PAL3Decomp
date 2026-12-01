@@ -54,7 +54,7 @@
   },
   "0x004c1640": {
    "name": "~CEffBink",
-   "source": "own_slot_backfill 20261115: 槽声明存在但实现条目缺(converge迁移/历史缺口); 名签=槽位契约/registry",
+   "source": "N22对偶闭环20261202: 对偶目标0x4c1660写vptr0x56F674后清理",
    "evidence_level": "binary_vtable_slot",
    "name_note": "B6定谳(A组dtor律): 体=资源释放+条件delete this=删除式dtor机制实证",
    "sig_model": {
@@ -68,7 +68,9 @@
     "dtor",
     "deleting"
    ],
-   "flags_evidence": "IDA名字形态=~CEffBink(??1/??_G析构族); decomp文件=CEffBink_~CEffBinkvoid_004c1640 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [N18 补标v2 2026-11-19] 体证据判据: 语料含条件 operator delete(this) 尾(flags 位测) = deleting 形铁证(织入物在体), 参数个数无关。"
+   "flags_evidence": "IDA名字形态=~CEffBink(??1/??_G析构族); decomp文件=CEffBink_~CEffBinkvoid_004c1640 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [N18 补标v2 2026-11-19] 体证据判据: 语料含条件 operator delete(this) 尾(flags 位测) = deleting 形铁证(织入物在体), 参数个数无关。",
+   "role": "scalar_deleting_dtor",
+   "product_of": "0x004c1660"
   },
   "0x004c2170": {
    "name": "Create",
