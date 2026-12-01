@@ -1120,6 +1120,32 @@ def _run_n17_addr_unique_gate(errors, warnings):
                       '归属错误须删认领(唯一所有者律)' % (_k, ','.join(_clss[:6])))
 
 
+RETIRED_HARD_FIELDS = ('declaration_only',)
+RETIRED_WARN_FIELDS = ('signature', 'sig')
+
+
+def scan_retired_fields(obj, skip_methods=True):
+    """[2026-12-04 #254] 递归收集退役字段：hard=禁入(声明收编由 methods 循环
+    另报，默认跳过 /methods/ 路径避免重复)；warn=迁移中字段计数。"""
+    hard, warn = [], {k: 0 for k in RETIRED_WARN_FIELDS}
+
+    def walk(o, path=''):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                p2 = path + '/' + str(k)
+                if k in RETIRED_HARD_FIELDS:
+                    if not (skip_methods and p2.startswith('/methods/')):
+                        hard.append(p2)
+                elif k in RETIRED_WARN_FIELDS:
+                    warn[k] += 1
+                walk(v, p2)
+        elif isinstance(o, list):
+            for i, x in enumerate(o):
+                walk(x, path + '[%d]' % i)
+    walk(obj)
+    return hard, warn
+
+
 def _run_n16_schema_gate(errors, warnings):
     """[N16 schema 2026-11-17 用户裁定] 标注层数据格式门禁——按
     data/annotations/annotation_schema.json 校验。退役字段=禁止存在。"""
@@ -1133,6 +1159,20 @@ def _run_n16_schema_gate(errors, warnings):
     _sc = _sch['structs_class']
     _me = _sc['methods_entry']
     _n = 0
+    # [退役字段门 2026-12-04·#254] declaration_only 硬错(属 methods 层)；
+    # signature/sig 全层(含 known_methods 遗留段)计数 WARN，迁移卡清零后转硬错。
+    _retired_warn = {'signature': 0, 'sig': 0, 'declaration_only': 0}
+    _RETIRED_HARD = ('declaration_only',)
+    _RETIRED_WARN = ('signature', 'sig')
+    # 存量 declaration_only 8 处(迁移卡清零)；同址再出现硬错，防复活扩散
+    _KNOWN_DECL = {('AStarPathFinder', '0x00401030'),
+                   ('PalScriptAnimTimer', '0x00438e90'),
+                   ('PalScriptBlendTimer', '0x00434d50'),
+                   ('UI3DModelNode', '0x004b74f0'),
+                   ('ScreenEffectNode', '0x004b7cc0'),
+                   ('CEffCylinder', '0x004c3db0'),
+                   ('ScreenEffectMgr', '0x004be060'),
+                   ('GRPinput', '0x00402bd0')}
     # [type_aliases 门 2026-11-24·用户批准重设计 P1a] 显式别名表唯一通道校验:
     #   1) 结构: aliases dict, 每条 base+evidence 必填(无证据=启发式=拒准)
     #   2) 枚举名禁入(enums.json 唯一真相, 平铺键+嵌套短名双查)
@@ -1188,6 +1228,19 @@ def _run_n16_schema_gate(errors, warnings):
             if _b in _d:
                 errors.append('N16:structs[%s] 退役字段 %s 存在(禁止, 非null=不存在)' % (_cls, _b))
                 _n += 1
+        def _scan_retired(_o, _path=''):
+            if isinstance(_o, dict):
+                for _k, _v in _o.items():
+                    if _k in _RETIRED_HARD:
+                        if not _path.startswith('/methods/'):  # methods 层已由上方 banned 循环报
+                            errors.append('N16:structs[%s]%s 退役字段 %s 存在(禁止)' % (_cls, _path, _k))
+                    elif _k in _RETIRED_WARN:
+                        _retired_warn[_k] += 1
+                    _scan_retired(_v, _path + '/' + str(_k))
+            elif isinstance(_o, list):
+                for _i, _x in enumerate(_o):
+                    _scan_retired(_x, _path + '[%d]' % _i)
+        _scan_retired(_d)
         if _cls != _d.get('name'):
             errors.append('N16:structs[%s] name=%r 与文件名不符' % (_cls, _d.get('name')))
             _n += 1
@@ -1205,6 +1258,13 @@ def _run_n16_schema_gate(errors, warnings):
             for _f in _fl:
                 if _f not in _me['flags_vocabulary']:
                     errors.append('N16:structs[%s].%s flags词表外: %r' % (_cls, _ea, _f))
+                    _n += 1
+            if 'declaration_only' in _m:
+                if (_cls, str(_ea).lower()) in _KNOWN_DECL:
+                    _retired_warn['declaration_only'] += 1
+                else:
+                    errors.append('N16:structs[%s].%s 退役字段 declaration_only 存在(禁止新增)'
+                                  % (_cls, _ea))
                     _n += 1
             if 'override' in _fl and not _m.get('override_of'):
                 errors.append('N16:structs[%s].%s override缺override_of' % (_cls, _ea))
@@ -1276,6 +1336,29 @@ def _run_n16_schema_gate(errors, warnings):
                     if _b in _s:
                         errors.append('N16:structs[%s] 槽退役字段 %s 存在' % (_cls, _b))
                         _n += 1
+    for _rfp in _glob.glob(os.path.join(_PROJECT_ROOT, 'data', 'annotations', '*.json')):
+        if os.path.basename(_rfp) == 'annotation_schema.json':
+            continue
+        try:
+            _rd = json.load(open(_rfp, encoding='utf-8'))
+        except Exception:
+            continue
+        def _scan_root(_o):
+            if isinstance(_o, dict):
+                for _k, _v in _o.items():
+                    if _k in _RETIRED_WARN:
+                        _retired_warn[_k] += 1
+                    _scan_root(_v)
+            elif isinstance(_o, list):
+                for _x in _o:
+                    _scan_root(_x)
+        _scan_root(_rd)
+    if _retired_warn['signature'] or _retired_warn['sig']:
+        warnings.append(
+            'N16:退役字段遗留(迁移中, WARN) declaration_only=%d signature=%d sig=%d '
+            '(structs 全域含 known_methods；清零后转硬错)' % (
+                _retired_warn['declaration_only'], _retired_warn['signature'],
+                _retired_warn['sig']))
     # functions.json
     _fj = _sch['functions_json']
     _fpj = os.path.join(_PROJECT_ROOT, 'data', 'annotations', 'functions.json')

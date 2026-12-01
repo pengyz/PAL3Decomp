@@ -1,6 +1,6 @@
 {
  "$id": "pal3-annotation-schema-v1",
- "_doc": "标注层数据格式定义 2026-11-17。check_annotations N16 门禁按此校验。退役字段=禁止存在(非null)。 | lvars.json 已退役(2026-11-18): 330条合并入structs methods lvars字段, 独立文件禁止存在。",
+ "_doc": "标注层数据格式定义 2026-11-17。check_annotations N16 门禁按此校验。退役字段=禁止存在(非null)。 | lvars.json 已退役(2026-11-18): 330条合并入structs methods lvars字段, 独立文件禁止存在。 | [退役 2026-12-04] 退役字段不再列入 allowed/banned：由 check_annotations N16 直接扫描执行。",
  "structs_class": {
   "required": [
    "name",
@@ -22,8 +22,6 @@
    "bases_note"
   ],
   "banned": [
-   "signature",
-   "sig",
    "semantic_sig",
    "alt_name",
    "pending_adjudication",
@@ -47,7 +45,6 @@
     "flags_evidence",
     "override_of",
     "ordinal",
-    "declaration_only",
     "static",
     "name_note",
     "adjudication",
@@ -56,8 +53,6 @@
     "local_vars"
    ],
    "banned": [
-    "signature",
-    "sig",
     "alt_name",
     "pending_adjudication",
     "semantic_sig",
@@ -97,15 +92,13 @@
     "name_note",
     "flags"
    ],
-   "banned": [
-    "sig"
-   ],
+   "banned": [],
    "flags_note": "2026-11-18 T1善后: 条目退役后槽级身份flags(dtor), 消费端emit_headers槽扫描读取"
   },
   "_doc": "[critical 退役 20261124] 导出完整性断言普遍化(known_members 非空⇒导出必含成员, export_full 全量推导)——opt-in 字段禁入。"
  },
  "functions_json": {
-  "_doc": "IDB命名通道——只许自由函数; 类方法名/类方法签名禁止(归属structs层)。[sig 退役收尾 20261123] signature 字段硬禁(schema banned+校验执行)——sig_model 唯一真相源(structs 域 20261117 同律, 本域漏改补齐)",
+  "_doc": "IDB命名通道——只许自由函数; 类方法名/类方法签名禁止(归属structs层)。[退役收尾 20261123] 旧签名字段硬禁(校验执行)——sig_model 唯一真相源(structs 域 20261117 同律, 本域漏改补齐)",
   "entry_required": [
    "name"
   ],
@@ -125,12 +118,7 @@
    "name": "禁止含'::'(类方法须走structs层)"
   },
   "key_format": "^0x[0-9a-f]{8}$",
-  "signature_banned_substrings": [
-   "= 0"
-  ],
   "banned": [
-   "signature",
-   "sig",
    "alt_name",
    "pending_adjudication"
   ]
