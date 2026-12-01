@@ -20,6 +20,7 @@ os.environ['PROJECT_ROOT'] = _project_dir
 
 from ast_transform import transform_oop_calls
 from stages.stage3_cleanup import run as stage3_run
+from stages import stage5_fixup as _s5
 
 
 def _make_ctx(cls_name=None, is_free_function=False):
@@ -509,6 +510,21 @@ class TestVftableFallback(unittest.TestCase):
         self.assertIn('ExceptionList = NtCurrentTeb()->NtTib.ExceptionList;', result)
         self.assertIn('std::_Xlen();', result)
         self.assertIn('Concurrency::IThreadProxy *Proxy;', result)
+
+    def test_zero_param_drops_args(self):
+        """[#258] 名单内（头文件零参声明）调用带实参 ⇒ 收敛为无参"""
+        out = _s5._fix_zero_param_calls('  _Xlen(v2);\n  _Xran(a, b);\n')
+        self.assertEqual(out, '  _Xlen();\n  _Xran();\n')
+
+    def test_zero_param_keeps_std_qualifier(self):
+        """[#258] `std::` 前缀不得丢（原实现捕获后把它丢了）"""
+        out = _s5._fix_zero_param_calls('  std::_Xlen(v2);\n')
+        self.assertEqual(out, '  std::_Xlen();\n')
+
+    def test_zero_param_misses_member_and_unknown_calls(self):
+        """成员调用/不在名单的调用原样不动"""
+        code = '  p->_Xlen(v2);\n  Foo(v2);\n'
+        self.assertEqual(_s5._fix_zero_param_calls(code), code)
 
     def test_ida_vftable_dead_branch_removed(self):
         """the unreachable `insert` / `comment_vft` actions no longer exist"""

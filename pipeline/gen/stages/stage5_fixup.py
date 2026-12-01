@@ -428,19 +428,23 @@ def _zero_param_names():
 
 
 def _fix_zero_param_calls(code):
-    """把 `f(<junk args>);` 收敛成 `f();`，仅当 f 在系统头里零参声明过。"""
+    """把 `f(<junk args>);` 收敛成 `f();`，仅当 f 在系统头里零参声明过。
+
+    [#258] 保留可选的 `std::` 前缀（原实现捕获后丢弃 ⇒ 会掉限定词）。
+    """
     names = _zero_param_names()
     if not names:
         return code
-    pat = re.compile(r'^(\s*)(?:std::)?([A-Za-z_]\w*)\s*\(([^;()]*)\)\s*;$', re.M)
+    pat = re.compile(r'^(\s*)((?:std::)?)([A-Za-z_]\w*)\s*\(([^;()]*)\)\s*;$', re.M)
 
     def _sub(m):
-        indent, name, args = m.group(1), m.group(2), m.group(3)
+        indent, qual, name, args = m.group(1), m.group(2), m.group(3), m.group(4)
         if name not in names or not args.strip():
             return m.group(0)
-        return '%s%s();' % (indent, name)
+        return '%s%s%s();' % (indent, qual, name)
 
     return pat.sub(_sub, code)
+
 
 def _fix_static_method_calls(code):
     """Convert ((ClassName *)0)->Method() to ClassName::Method() for static methods."""
