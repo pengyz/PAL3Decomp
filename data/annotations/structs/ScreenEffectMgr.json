@@ -165,7 +165,10 @@
    ],
    "flags_evidence": "IDA名字形态=_scalar_dtor_E060(??1/??_G析构族); decomp文件=ScreenEffect_scalar_dtor_E060int_004be060 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
    "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 m",
-   "name_note": " | #19 C8 定义源形状修正：删除式(??_G)为伴生侧，标 declaration_only；定义源=complete dtor 0x004be080"
+   "name_note": "删除式析构（??_G 形）：4be060: 56 8b f1 e8 18 00 00 00 call 0x4be080; test [esp+8],1; call 0x541d10; ret 4",
+   "role": "scalar_deleting_dtor",
+   "product_of": "0x004be080",
+   "declaration_only": true
   },
   "0x004be080": {
    "name": "~ScreenEffectMgr",
@@ -181,7 +184,8 @@
    "flags": [
     "dtor"
    ],
-   "name_note": "体证据：入口写 vptr 0x56F508、按成员逆声明序析构 +0x50→+0x38→+0x20→+0x4、释放 0x6C..0x94 分配器块 ⇒ 是 complete dtor（??1），原名 ClearAllEffects 系误名。slot0 由 deleting dtor 0x4BE060 占用 ⇒ 伴生侧 declaration_only | #16 §0-3/§4 | #19 C8：本形为家族定义源（complete dtor ??1，写 vptr + 逆序成员析构），删除式 0x004be060 退为伴生"
+   "name_note": "完整析构形：4be060: 56 8b f1 e8 18 00 00 00 call 0x4be080; test [esp+8],1; call 0x541d10; ret 4",
+   "role": "complete_dtor"
   },
   "0x004be1a0": {
    "name": "ProcessEffect",

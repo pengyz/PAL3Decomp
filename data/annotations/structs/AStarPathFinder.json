@@ -160,7 +160,11 @@
     "dtor",
     "deleting"
    ],
-   "flags_evidence": "IDA名字形态=_scalar_dtor_1030(??1/??_G析构族); decomp文件=AStarPathFinder_`scalar_deleting_destructoruint_00401030 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。"
+   "flags_evidence": "IDA名字形态=_scalar_dtor_1030(??1/??_G析构族); decomp文件=AStarPathFinder_`scalar_deleting_destructoruint_00401030 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。",
+   "role": "scalar_deleting_dtor",
+   "product_of": "0x00401050",
+   "declaration_only": true,
+   "name_note": "删除式析构（??_G 形）：401030: 56 8b f1 e8 18 00 00 00 call 0x401050; test [esp+8],1; call 0x541d10; ret 4"
   },
   "0x00401050": {
    "name": "~AStarPathFinder",
@@ -175,7 +179,8 @@
    "flags": [
     "dtor"
    ],
-   "name_note": "| [dtor对偶探针 20261122] 删除式存根 0x00401030 call@3 REL32 目标=本址(+0x20 邻接, 编译器配对语义铁证)——原名 ReleaseAll=IDB 名形漂移产物"
+   "name_note": "完整析构形：401030: 56 8b f1 e8 18 00 00 00 call 0x401050; test [esp+8],1; call 0x541d10; ret 4",
+   "role": "complete_dtor"
   },
   "0x004014e0": {
    "name": "IsInBounds",
