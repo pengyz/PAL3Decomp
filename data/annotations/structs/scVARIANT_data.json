@@ -4,17 +4,21 @@
  "binary_size": 4,
  "known_members": {
   "0x0": {
-   "name": "as_int",
-   "type": "float",
-   "source": "script_system_int_ops|fix:pointer_level:char *",
-   "note": "type corrected from int (was int, should be pointer based on IDB)",
-   "evidence_level": "unverified"
-  },
-  "0x0_1": {
-   "name": "as_float",
-   "type": "float",
-   "source": "script_system_float_ops",
-   "evidence_level": "unverified"
+   "name": "value",
+   "type": {
+    "union": [
+     {
+      "type": "float",
+      "name": "as_int"
+     },
+     {
+      "type": "float",
+      "name": "as_float"
+     }
+    ]
+   },
+   "source": "idapro:scVARIANT_data union{as_int@0,as_float@0} size=4；原 0x0/0x0_1 双键把 _1 后缀误解析为 offset=1",
+   "evidence_level": "A"
   }
  },
  "name_source_note": "[gap-fill 空壳治理 2026-10-16] ⚠️ **误挂定谳**：`scVARIANT_data`=**匈牙利变量名形**（小写前缀+大写体）被误收为类 · mangled 零命中"

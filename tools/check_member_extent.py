@@ -22,16 +22,21 @@ _DIM = re.compile(r'\[(\d+)\]')
 
 
 def norm_offset(k):
-    """offset 键归一：十进制 / 0x… / `NNN_N` 后缀 ⇒ int 或 None（不猜 ✗）。"""
-    ks = str(k)
+    """offset 键归一：十进制 / `0x…` / `NNN_N` 或 `0x…_N` 后缀 ⇒ int 或 None（不猜 ✗）。
+
+    `_N` 后缀的语义 = **同一偏移的第 N 个视图**（位面复用/重解释声明，
+    如 `0x0_1` = 与 `0x0` 同址的另一解释），不是偏移量的一部分。
+    因此先剥后缀再解析基址；不剥会把 `0x0_1` 误算成 `0x1`。
+    """
+    ks = str(k).strip()
+    m = re.fullmatch(r'(.+?)_(\d+)', ks)
+    if m:
+        ks = m.group(1)
     if ks.startswith('0x') or ks.startswith('0X'):
         try:
             return int(ks, 16)
         except ValueError:
             return None
-    if '_' in ks:
-        head = ks.split('_')[0]
-        return int(head, 10) if re.fullmatch(r'\d+', head) else None
     return int(ks, 10) if re.fullmatch(r'\d+', ks) else None
 
 
