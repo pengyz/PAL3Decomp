@@ -69,8 +69,10 @@
    "slots": [
     {
      "addr": "0x0044ab40",
-     "name": "~UICaption_44a7d0",
-     "name_note": "0x44AB40 体=`sub ecx,0x44; jmp 0x44A7D0`（8B，objdump data/status/_disasm_cache.txt）⇒ 二基子对象(PSWO@+0x44)的 adjustor thunk，落 UICaption 标量删除 dtor 0x44A7D0（??_G 体：call 0x44A7F0 → test al,1 → call 0x541D10 operator delete → ret 4）；0x44A7F0 双写 0x56AFB0(UI主表)/0x56AFA4(本表)；PDB 11412 条函数中无此 VA ⇒ 非本类自有析构器，名不用 '~' 形。2026-11-27 #59",
+     "name": "~UICaption",
+     "flags": ["dtor"],
+     "product_of": "0x0044a7d0",
+     "name_note": "0x44AB40 体=`sub ecx,0x44; jmp 0x44A7D0`（8B，objdump data/status/_disasm_cache.txt）⇒ 二基子对象(PSWO@+0x44)的 adjustor thunk，落 UICaption 标量删除 dtor 0x44A7D0（??_G 体：call 0x44A7F0 → test al,1 → call 0x541D10 operator delete → ret 4）；0x44A7F0 双写 0x56AFB0(UI主表)/0x56AFA4(本表)；PDB 11412 条函数中无此 VA ⇒ 非本类自有析构器；名用 `~UICaption` 但语义是 **UICaption 第二基子对象的析构器**（本表 slot0 存的是它的 adjustor thunk），与 PalScriptWaitObj 无关。2026-11-27 #59；2026-12-04 #253 补 flags=dtor/product_of",
      "source": "共享跳板：jmp 0x44a7d0（~UICaption 删除形）；宿主表错挂，属一址两名待裁定"
     },
     {
