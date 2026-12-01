@@ -66,15 +66,27 @@ class TestIdentityResolver(unittest.TestCase):
             functions={}, decomp={}, ida_methods={})
         self.assertEqual(got[3], 'rejected_bad_name')
 
-    def test_cross_class_allowlist(self):
-        # 样张6：UIWnd::OnMessage@0x445D10 跨类豁免——不搬迁
+    def test_cross_class_allowlist_removed(self):
+        # 样张6（改）：0x445D10 三源已一致 UIWnd::OnMessage，旧跨类豁免已删；
+        # 断言整条返回形状保真且不再带 allowlist_cross_class 标签（仅允许 structs）。
         from ast_transform import resolve_method_identity
         got = resolve_method_identity('0x00445D10',
-            ann_structs={'0x00445D10': {'cls': 'UIWnd', 'name': 'OnMessage', 'sig': 'int __thiscall(int,int,int)'}},
+            ann_structs={'0x00445D10': {'cls': 'UIWnd', 'name': 'OnMessage',
+                                        'sig': 'int __thiscall(int,int,int)'}},
             functions={},
             decomp={'name': 'CGameData::OnMessage(int,int,int)'},
             ida_methods={})
-        self.assertEqual(got[3], 'allowlist_cross_class')
+        self.assertEqual(got, ('UIWnd', 'OnMessage', 'int __thiscall(int,int,int)', 'structs'))
+
+    def test_no_exemption_when_structs_name_disagrees_with_class(self):
+        # 样张6 反例：旧放行址上注解自身写成 cls='CGameData' + name='UIWnd::OnMessage'
+        # （类段≠属主）⇒ 无豁免可走、_bad 照拦。
+        from ast_transform import resolve_method_identity
+        got = resolve_method_identity('0x00445D10',
+            ann_structs={'0x00445D10': {'cls': 'CGameData', 'name': 'UIWnd::OnMessage',
+                                        'sig': 'int __thiscall(int,int,int)'}},
+            functions={}, decomp={}, ida_methods={})
+        self.assertEqual(got[3], 'rejected_bad_name')
 
     def test_underscore_form_structs_wins(self):
         # 样张7：Actor_SetActorAction ≡ Actor::SetActorAction ——structs 形胜

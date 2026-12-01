@@ -1333,15 +1333,14 @@ def build_member_index_from_headers(hdrs, cls=None):
 
 
 def resolve_method_identity(addr, ann_structs=None, functions=None, decomp=None,
-                            ida_methods=None, allowlist=None):
+                            ida_methods=None):
     """A′ 身份决议器（复核修订案·TDD 9 样张）：同址多源身份决议。
     优先级：structs methods > functions.json > decomp > ida_structs（注解权威）。
-    ①坏名拒收 ②归一化等价 ③同名异址不合并 ④跨类豁免 ⑤同址多源幂等。"""
+    ①坏名拒收 ②归一化等价 ③同名异址不合并 ④同址多源幂等。"""
     a = ann_structs or {}
     f = functions or {}
     d = decomp or {}
     im = ida_methods or {}
-    allow = allowlist or {'0x00445D10'}
 
     def _norm(n):
         # 返工（复核：vector-dtor bug+__ovl_ 分叉）——对齐 collect/emit_headers 三处规则
@@ -1367,8 +1366,6 @@ def resolve_method_identity(addr, ann_structs=None, functions=None, decomp=None,
     if addr in a:
         e = a[addr]
         cls, name = e.get('cls'), _norm(e.get('name'))
-        if addr in allow:
-            return (cls, name, e.get('sig'), 'allowlist_cross_class')
         if _bad(cls, name):
             return (cls, name, e.get('sig'), 'rejected_bad_name')
         return (cls, name, e.get('sig'), 'structs')
