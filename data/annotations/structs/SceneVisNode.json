@@ -13,7 +13,6 @@
   "0x00542126": {
    "name": "VisRender",
    "source": "[余 9 挂账定案 2026-10-17 analyzer 证据账目制] A 级 IDA thunk：VisRender | 消双注 2026-10-17 verifier：skip_functions 同址=体排除面，本条=声明收编形 ⇒ declaration_only",
-   "declaration_only": true,
    "evidence_level": "A",
    "sig_model": {
     "return": "int",
@@ -35,12 +34,10 @@
     "varargs": false,
     "pending": false
    },
-   "name_note": " | 债清偿定谳20261121: debt_ready——真体洁净: 静态初始化守卫(g_bStaticInitFlags) (probe23函数头验证+probe24就地反编译) | 债清偿20261121: probe24就地反编译体洁净→摘declaration_only恢复体发射; skip孪生同步摘除",
-   "declaration_only": true
+   "name_note": " | 债清偿定谳20261121: debt_ready——真体洁净: 静态初始化守卫(g_bStaticInitFlags) (probe23函数头验证+probe24就地反编译) | 债清偿20261121: probe24就地反编译体洁净→摘declaration_only恢复体发射; skip孪生同步摘除"
   },
   "0x0052b9e0": {
    "name": "_todo_52B9E0",
-   "declaration_only": true,
    "source": "修复 2026-10-17: 待 idapro decompile 定真名 + declaration_only",
    "evidence_level": "unverified",
    "sig_model": {
@@ -54,7 +51,6 @@
   },
   "0x0052ba00": {
    "name": "_todo_52BA00",
-   "declaration_only": true,
    "source": "修复 2026-10-17: 待 idapro decompile 定真名 + declaration_only",
    "evidence_level": "unverified",
    "sig_model": {
@@ -107,7 +103,8 @@
     },
     {
      "addr": "0x00542120",
-     "name": "CScreenModeNode_adjthunk_2120"
+     "name": "Attach_542120",
+     "source": "共享跳板：0x542120 同时出现在 vtable 0x570794[4] 与 CScreenModeNode 0x570a24[4]；名以目标语义 Attach 为准，无单一拥有者"
     },
     {
      "addr": "0x0054211a"

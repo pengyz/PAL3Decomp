@@ -1,0 +1,358 @@
+{
+  "meta": {
+    "task": "#188 UIListBox 1288 全库重排规划",
+    "task_id": "tsk_01M8NB28K30T9HFSDBZKCZ",
+    "generated_at": "2026-11-30T12:53:24+08:00",
+    "zero_landing": true,
+    "write_scope_only": [
+      "docs/audit/2026-12-02-uilistbox-1288-migration-plan.md",
+      "data/status/uilistbox_1288_impact_20261202.json"
+    ]
+  },
+  "onsite": {
+    "ps": "无 cli.py/idat/codegen/probe 进程",
+    "git_status_data_annotations": [
+      "?? data/annotations/archive/gbBinkVideo_retired_20261125.json（既存，非本卡）"
+    ],
+    "UIListBox_sha256": "a34081a02987d075207a86d81f88e4bbb920d80334ecd47502a8f4b314e238d6",
+    "UIListBox_binary_size": 72,
+    "magicui_offsets": {
+      "0x3366c ml_SpeList": "UIListBox",
+      "0x33b74 ml_FengList": "UIListBox",
+      "0x3407c ml_LeiList": "UIListBox",
+      "0x34584 ml_ShuiList": "UIListBox",
+      "0x34a8c ml_HuoList": "UIListBox",
+      "0x34f94 ml_TuList": "UIListBox",
+      "0x3549c ml_SuangList": "UIListBox"
+    }
+  },
+  "evidence": {
+    "width_1288": {
+      "A_level": [
+        {
+          "asm": "original/PAL3.exe.asm:198682",
+          "insn": "lea ecx,[esi+33C18h]",
+          "step": "33C18h-3366Ch=5B4h=1460"
+        },
+        {
+          "asm": "original/PAL3.exe.asm:198685",
+          "insn": "lea ecx,[esi+33CB0h]"
+        },
+        {
+          "asm": "original/PAL3.exe.asm:198688",
+          "insn": "lea ecx,[esi+33D48h]"
+        },
+        {
+          "asm": "original/PAL3.exe.asm:198691",
+          "insn": "lea ecx,[esi+33DE0h]"
+        }
+      ],
+      "function": "MagicUI::InitUILayout 0x48a390–0x48b34a（lead 给定，本卡未逐字节复核）",
+      "pdb": "data/pdb/pdb_v2_export.json union UIListBox size=1288"
+    },
+    "spacing_1216": "1216=0x508−0x48（类首0x44/vtable0x48，间距算术，B 级）",
+    "withdrawn_1208": "#129 已撤回「1208」"
+  },
+  "impact": {
+    "total_members": 16,
+    "value_members": 12,
+    "pointer_members": 4,
+    "rows": [
+      {
+        "cls": "MagicUI",
+        "member": "ml_SpeList",
+        "offset": "0x3366c",
+        "span": 1288,
+        "current_type": "UIListBox",
+        "array_len": 1,
+        "need": 1288,
+        "overflow": 0,
+        "group": "A 纯尾部扩展"
+      },
+      {
+        "cls": "MagicUI",
+        "member": "ml_FengList",
+        "offset": "0x33b74",
+        "span": 1288,
+        "current_type": "UIListBox",
+        "array_len": 1,
+        "need": 1288,
+        "overflow": 0,
+        "group": "A 纯尾部扩展"
+      },
+      {
+        "cls": "MagicUI",
+        "member": "ml_LeiList",
+        "offset": "0x3407c",
+        "span": 1288,
+        "current_type": "UIListBox",
+        "array_len": 1,
+        "need": 1288,
+        "overflow": 0,
+        "group": "A 纯尾部扩展"
+      },
+      {
+        "cls": "MagicUI",
+        "member": "ml_ShuiList",
+        "offset": "0x34584",
+        "span": 1288,
+        "current_type": "UIListBox",
+        "array_len": 1,
+        "need": 1288,
+        "overflow": 0,
+        "group": "A 纯尾部扩展"
+      },
+      {
+        "cls": "MagicUI",
+        "member": "ml_HuoList",
+        "offset": "0x34a8c",
+        "span": 1288,
+        "current_type": "UIListBox",
+        "array_len": 1,
+        "need": 1288,
+        "overflow": 0,
+        "group": "A 纯尾部扩展"
+      },
+      {
+        "cls": "MagicUI",
+        "member": "ml_TuList",
+        "offset": "0x34f94",
+        "span": 1288,
+        "current_type": "UIListBox",
+        "array_len": 1,
+        "need": 1288,
+        "overflow": 0,
+        "group": "A 纯尾部扩展"
+      },
+      {
+        "cls": "MagicUI",
+        "member": "ml_SuangList",
+        "offset": "0x3549c",
+        "span": 1288,
+        "current_type": "UIListBox",
+        "array_len": 1,
+        "need": 1288,
+        "overflow": 0,
+        "group": "A 纯尾部扩展"
+      },
+      {
+        "cls": "MainEquipUI",
+        "member": "ml_Equiplist",
+        "offset": "0x316b0",
+        "span": 1288,
+        "current_type": "UIListBox",
+        "array_len": 1,
+        "need": 1288,
+        "overflow": 0,
+        "group": "A 纯尾部扩展"
+      },
+      {
+        "cls": "UIRoleSelectDialog",
+        "member": "m_list",
+        "offset": "0x318",
+        "span": 1288,
+        "current_type": "UIListBox",
+        "array_len": 1,
+        "need": 1288,
+        "overflow": 0,
+        "group": "A 纯尾部扩展"
+      },
+      {
+        "cls": "PropUI",
+        "member": "ml_ListProp",
+        "offset": "0x6474",
+        "span": 1244,
+        "current_type": "UIListBox",
+        "array_len": 1,
+        "need": 1288,
+        "overflow": 44,
+        "group": "B 可解释越界"
+      },
+      {
+        "cls": "UIRoleSelect",
+        "member": "m_list",
+        "offset": "0x58",
+        "span": 1208,
+        "current_type": "UIListBox",
+        "array_len": 1,
+        "need": 1288,
+        "overflow": 80,
+        "group": "B 可解释越界"
+      },
+      {
+        "cls": "SaleUI",
+        "member": "m_ListBoxes",
+        "offset": "0x18384",
+        "span": 1224,
+        "current_type": "UIListBox[17]",
+        "array_len": 17,
+        "need": 21896,
+        "overflow": 20672,
+        "group": "C 需改其他成员"
+      },
+      {
+        "cls": "CCBItemWindow",
+        "member": "m_pItemList",
+        "offset": "0x50",
+        "span": 12,
+        "current_type": "UIListBox *[3]",
+        "array_len": 0,
+        "need": null,
+        "overflow": null,
+        "group": "指针成员（不计布局）"
+      },
+      {
+        "cls": "CCBMagicWindow",
+        "member": "m_pMagicList",
+        "offset": "0x4c",
+        "span": 24,
+        "current_type": "UIListBox *[6]",
+        "array_len": 0,
+        "need": null,
+        "overflow": null,
+        "group": "指针成员（不计布局）"
+      },
+      {
+        "cls": "CCBParabolaWindow",
+        "member": "m_pItemList",
+        "offset": "0x50",
+        "span": 4,
+        "current_type": "UIListBox *",
+        "array_len": 0,
+        "need": null,
+        "overflow": null,
+        "group": "指针成员（不计布局）"
+      },
+      {
+        "cls": "CCBSkillWindow",
+        "member": "m_pSkillList",
+        "offset": "0x50",
+        "span": 4,
+        "current_type": "UIListBox *[1]",
+        "array_len": 0,
+        "need": null,
+        "overflow": null,
+        "group": "指针成员（不计布局）"
+      }
+    ],
+    "groups": {
+      "A 纯尾部扩展": [
+        "MagicUI.ml_SpeList",
+        "MagicUI.ml_FengList",
+        "MagicUI.ml_LeiList",
+        "MagicUI.ml_ShuiList",
+        "MagicUI.ml_HuoList",
+        "MagicUI.ml_TuList",
+        "MagicUI.ml_SuangList",
+        "MainEquipUI.ml_Equiplist",
+        "UIRoleSelectDialog.m_list"
+      ],
+      "B 可解释越界": [
+        "PropUI.ml_ListProp",
+        "UIRoleSelect.m_list"
+      ],
+      "C 需改其他成员": [
+        "SaleUI.m_ListBoxes"
+      ],
+      "指针成员（不计布局）": [
+        "CCBItemWindow.m_pItemList",
+        "CCBMagicWindow.m_pMagicList",
+        "CCBParabolaWindow.m_pItemList",
+        "CCBSkillWindow.m_pSkillList"
+      ]
+    }
+  },
+  "cascade": {
+    "UIRoleSelect": {
+      "new_size": 1568,
+      "container": "Comp_DonateUI.m_SelectDlg@0x6f18 span=1568",
+      "delta_in_container": 0,
+      "note": "+80 由容器既有 padding 吸收"
+    }
+  },
+  "order": [
+    {
+      "batch": 0,
+      "what": "前置：确认无管线进程；登记 sha；不跑 apply/export/codegen",
+      "gate": null
+    },
+    {
+      "batch": 1,
+      "what": "A9 成员类型 UIListBox→UIListBox（7 MagicUI + UIRoleSelectDialog + MainEquipUI），offset 不变",
+      "gate": "check 0 new + 22 frozen"
+    },
+    {
+      "batch": 2,
+      "what": "B1 UIRoleSelect.m_list span1208→1288：后移 m_bk 等 1 个成员 +80，size 1488→1568（Comp_DonateUI 0 变化）；B2 PropUI.m_ListProp span1244→1288：后移 15 个成员 +44，size 29056→29100",
+      "gate": "check + probe(gbBinkVideo/UIStatic 相关单元)+ match"
+    },
+    {
+      "batch": 3,
+      "what": "C SaleUI.m_ListBoxes[17] span1224→21896：后移 23 个成员 +20672，size 105912→126584；**建议单独卡**，需先审计 [0x1884c,0x19c86] 的绝对 offset 访问",
+      "gate": "check + probe SaleUI + match partial diff"
+    },
+    {
+      "batch": 4,
+      "what": "翻转 UIListBox.binary_size 72→1288（唯一类型宽度改动）；前面批次只调成员，不翻转宽度",
+      "gate": "check 0 new+22 frozen、probe ok 不降、match L1≥207、population 1273/1389、rebaseline null"
+    }
+  ],
+  "gates": {
+    "check": "python3 pipeline/check_annotations.py → `0 new errors + 22 frozen(advisory), 113 warnings — PASS`",
+    "probe": "python3 pipeline/cli.py probe all --only <受影响单元> → ok 不降（现场基线 ok166/fail63；卡面写 ok≥167，与现场差1，需 lead 确认判定口径）",
+    "match": "python3 pipeline/cli.py match → L1≥207、population 1273/1389、rebaseline null、LOST 0",
+    "dashboard": "python3 tools/gates/baseline_dashboard.py 读 s2/s4 原文"
+  },
+  "rollback": {
+    "per_batch": "每批前登记 8 文件 sha（下表），失败只回退本批（UIListBox 宽度翻转必须最后一步，回退先翻回 72 再退成员 offset）",
+    "files_sha256": {
+      "UIListBox": "a34081a02987d075207a86d81f88e4bbb920d80334ecd47502a8f4b314e238d6",
+      "MagicUI": "7ac9de7046850c27e0c4416de0c28fd6f9e150cad90e61ba32e218c0f228be1e",
+      "UIRoleSelectDialog": "f79877c962ade465304046153c2db61a1df31402731d2db334da4950fbb8a58c",
+      "MainEquipUI": "8b9a01fcb6f0a0ffdac4f4b3ee35e05ca02ca5287b5460a5b6866e3dad0f5320",
+      "UIRoleSelect": "55de86fca52595d9a354c38e9f252f013592807a1f3bf4a6de6334721faa73d6",
+      "PropUI": "2017e25c9193f220ca33ced525bc8054ca161752134dcb6f5ea1693cb65b3bdd",
+      "SaleUI": "e16cc5381f09e2fc9acaf7388b7f43e352db79816697b3d7a227e28138c8a35d",
+      "Comp_DonateUI": "1c8787a588cdcfe1588c89f8f0781dc13f04e937bcac64129ab47a50de57e8b4"
+    }
+  },
+  "repro": [
+    "python3 - <<PY …（本 JSON 由脚本从 data/annotations/structs/*.json 生成，见 doc §8）",
+    "grep -n \"33C18h\\|33CB0h\\|33D48h\\|33DE0h\" original/PAL3.exe.asm",
+    "python3 pipeline/check_annotations.py",
+    "python3 pipeline/cli.py probe all --only <units>",
+    "python3 pipeline/cli.py match"
+  ],
+  "boundary": [
+    "本卡零落地：未跑 apply/export/codegen/probe/match，未改 data/annotations/",
+    "probe ok 卡面167 vs 现场166：差1，需 lead 确认「≥167」是否含 #185 落地后的 ok 变化（#185 只降错误数、未新增 ok，现场仍166）",
+    "SaleUI 后移 20672B 涉及的绝对 offset 访问未逐一审计；建议 C 单独卡"
+  ],
+  "c10_estimate": {
+    "rule": "翻宽度后 span<1288*N 的每个值成员=1 条 C10",
+    "A": {
+      "members": 9,
+      "classes": 8,
+      "after_realign": 0,
+      "without_realign": 0
+    },
+    "B": {
+      "members": 2,
+      "classes": 2,
+      "after_realign": 0,
+      "without_realign": 2
+    },
+    "C": {
+      "members": 1,
+      "classes": 1,
+      "after_realign": 0,
+      "without_realign": 1
+    },
+    "pointer": {
+      "members": 4,
+      "classes": 4,
+      "after_realign": 0,
+      "without_realign": 0
+    }
+  }
+}

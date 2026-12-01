@@ -1,0 +1,698 @@
+{
+  "meta": {
+    "task": "tsk_01M8KA5NQPXNKHFPZVYVZP",
+    "title": "StateUI 12,139B（6 处）洞的逐洞定界与可建模性判定",
+    "generated_at": "2026-11-30T09:20:00+08:00",
+    "class": "StateUI",
+    "binary_size": 171244,
+    "scope": "PAL3.exe 现场注解树（data/annotations/structs/StateUI.json）+ _disasm_cache + asm/pal3/decomp + 11-25 洞普查",
+    "readonly": "未修改注解、未运行 apply/export/codegen/probe/match",
+    "drift": {
+      "card_bytes": 12139,
+      "card_holes": 6,
+      "census_bytes": 296,
+      "census_holes": 6,
+      "reason": "12,139B 是 2026-11-27 #151 尺寸修正后的读数（r151_stateui_size_attribution_20261127.md:11/:90：2,895B/5段→12,139B/6段，单段 0x278d0–0x29cec）；2026-11-28 #161 整表替换后为 296B/6段（r161_stateui_table_replace_20261128.md:13，目标297B，census 4B 粒度将 0x25c37 起算为 0x25c38 故少1B）。本表按当前 296B 交付，不凑 12,139。"
+    },
+    "totals": {
+      "holes": 6,
+      "bytes": 296,
+      "source_census": "data/status/struct_holes_20261125.json（_meta.total_hole_bytes=870516 / total_holes=892 / classes_with_holes=195）"
+    },
+    "verdict_summary": {
+      "可建模（类型确定）": 3,
+      "可建模（字段视图，类型待裁）": 3,
+      "证据不足": 0,
+      "非结构(padding/编译器填充)": 0
+    }
+  },
+  "holes": [
+    {
+      "id": "H1",
+      "start": "0x11b0",
+      "end": "0x11c0",
+      "bytes": 16,
+      "benefit_pct": 5.405,
+      "objdump_state": "不可建模（历史口径）",
+      "state": "可建模（类型确定）",
+      "model": {
+        "kind": "struct",
+        "candidate_type": "tagRECT",
+        "confidence": "高",
+        "fields": [
+          {
+            "offset": "0x11b0",
+            "rel": "0x00",
+            "type": "int",
+            "semantic": "left"
+          },
+          {
+            "offset": "0x11b4",
+            "rel": "0x04",
+            "type": "int",
+            "semantic": "top"
+          },
+          {
+            "offset": "0x11b8",
+            "rel": "0x08",
+            "type": "int",
+            "semantic": "right"
+          },
+          {
+            "offset": "0x11bc",
+            "rel": "0x0c",
+            "type": "int",
+            "semantic": "bottom"
+          }
+        ]
+      },
+      "access": {
+        "stateui_methods": [
+          "StateUI::RebuildNavPage(0x484810)"
+        ],
+        "hits": 43,
+        "forms": [
+          "lea",
+          "mov"
+        ],
+        "offsets": [
+          "0x11b0",
+          "0x11b4",
+          "0x11b8",
+          "0x11bc"
+        ],
+        "note": "值 38/546/148/596 按 left/top/right/bottom 使用（写入 UIParticle.viewRect 时分别 +35/+5/-36/-5）"
+      },
+      "evidence": [
+        {
+          "va": "0x4848ea",
+          "instruction": "lea edi,[esi+0x11b0]",
+          "cache_line": 168584
+        },
+        {
+          "va": "0x4848f0",
+          "instruction": "mov DWORD PTR [esi+0x11b4],ebx",
+          "cache_line": 168585
+        },
+        {
+          "va": "0x4848fc",
+          "instruction": "mov DWORD PTR [esi+0x11b8],0x94",
+          "cache_line": 168587
+        }
+      ],
+      "decomp": "asm/pal3/decomp/StateUI_RebuildNavPagevoid_00484810.json:80-97（*((_DWORD *)&this->m_unk_0x1118 + 38..41) 写 38/546/148/596，随后按 RECT 使用并 UIWnd::SetRect(&m_unk_0x1118+1)）",
+      "missing_probe": null,
+      "rank_note": "低风险：字段独立、无数组索引、写入值语义自洽"
+    },
+    {
+      "id": "H2",
+      "start": "0x25b88",
+      "end": "0x25c08",
+      "bytes": 128,
+      "benefit_pct": 43.243,
+      "objdump_state": "不可建模（历史口径）",
+      "state": "可建模（字段视图，类型待裁）",
+      "model": {
+        "kind": "struct_prefix_view",
+        "candidate_type": "UIParticle 前 0x80 字段视图",
+        "confidence": "中",
+        "fields": [
+          {
+            "rel": "0x00",
+            "type": "tagRECT",
+            "semantic": "m_viewRect"
+          },
+          {
+            "rel": "0x10",
+            "type": "int",
+            "semantic": "view_radiusX"
+          },
+          {
+            "rel": "0x14",
+            "type": "int",
+            "semantic": "view_radiusY"
+          },
+          {
+            "rel": "0x18",
+            "type": "int",
+            "semantic": "par_radiusX"
+          },
+          {
+            "rel": "0x1c",
+            "type": "int",
+            "semantic": "par_radiusY"
+          },
+          {
+            "rel": "0x20",
+            "type": "int",
+            "semantic": "_W"
+          },
+          {
+            "rel": "0x24",
+            "type": "int",
+            "semantic": "_H"
+          },
+          {
+            "rel": "0x28",
+            "type": "BYTE",
+            "semantic": "m_bGetBottom"
+          },
+          {
+            "rel": "0x29",
+            "type": "BYTE",
+            "semantic": "m_bBounceX"
+          },
+          {
+            "rel": "0x2c",
+            "type": "float",
+            "semantic": "m_HelixAngle"
+          },
+          {
+            "rel": "0x30",
+            "type": "float",
+            "semantic": "m_tempx"
+          },
+          {
+            "rel": "0x34",
+            "type": "float",
+            "semantic": "m_tempy"
+          }
+        ],
+        "open_question": "UIParticle 全长 584B，而 0x25c08 起是下一成员；只能按 128B 前缀视图建模，不能把数组长度改为129（会与后续成员重叠）。原类型身份需裁决。"
+      },
+      "access": {
+        "stateui_methods": [
+          "StateUI::RebuildNavPage(0x484810)"
+        ],
+        "hits": 32,
+        "forms": [
+          "mov"
+        ],
+        "offsets": [
+          "0x25b88",
+          "0x25b8c",
+          "0x25b90",
+          "0x25b94",
+          "0x25b98",
+          "0x25b9c",
+          "0x25ba0",
+          "0x25ba4",
+          "0x25ba8",
+          "0x25bac",
+          "0x25bb0",
+          "0x25bb4",
+          "0x25bb8",
+          "0x25bbc"
+        ],
+        "note": "固定偏移连续 dword，不是索引访问；Hex-Rays 用已声明 UIParticle[128] 渲染成 m_unk_0x13788[128] 越界视图"
+      },
+      "evidence": [
+        {
+          "va": "0x484942",
+          "instruction": "mov DWORD PTR [esi+0x25b8c],ecx",
+          "cache_line": 168605
+        },
+        {
+          "va": "0x48494d",
+          "instruction": "mov DWORD PTR [esi+0x25b88],edx",
+          "cache_line": 168608
+        },
+        {
+          "va": "0x48495c",
+          "instruction": "mov DWORD PTR [esi+0x25b90],eax",
+          "cache_line": 168611
+        }
+      ],
+      "decomp": "StateUI_RebuildNavPagevoid_00484810.json:94-97、111-114、128-131、150-153、180-183（m_unk_0x13788[128].m_viewRect/m_tempy/m_tempx/m_helix_rx/m_helix_ry/_H/_W 等）",
+      "missing_probe": "UIParticle[128] 之后是否有未声明第 129 元素：查 UIParticle ctor 调用次数与数组边界写（现有证据只有前缀 128B 被用）",
+      "rank_note": "收益最大（43.2%）但模型未定，暂不先动"
+    },
+    {
+      "id": "H3",
+      "start": "0x25c38",
+      "end": "0x25c48",
+      "bytes": 16,
+      "benefit_pct": 5.405,
+      "objdump_state": "不可建模（历史口径）",
+      "state": "可建模（类型确定）",
+      "model": {
+        "kind": "struct",
+        "candidate_type": "tagRECT",
+        "confidence": "高",
+        "fields": [
+          {
+            "offset": "0x25c38",
+            "rel": "0x00",
+            "type": "int",
+            "semantic": "left"
+          },
+          {
+            "offset": "0x25c3c",
+            "rel": "0x04",
+            "type": "int",
+            "semantic": "top"
+          },
+          {
+            "offset": "0x25c40",
+            "rel": "0x08",
+            "type": "int",
+            "semantic": "right"
+          },
+          {
+            "offset": "0x25c44",
+            "rel": "0x0c",
+            "type": "int",
+            "semantic": "bottom"
+          }
+        ]
+      },
+      "access": {
+        "stateui_methods": [
+          "StateUI::CreatePreviewScene(0x483650)"
+        ],
+        "hits": 4,
+        "forms": [
+          "lea",
+          "mov"
+        ],
+        "offsets": [
+          "0x25c38",
+          "0x25c3c",
+          "0x25c40",
+          "0x25c44"
+        ],
+        "note": "写入 0/0/488/110 后，作为 rect 指针传给 m_unk_0x25c48 的虚函数（CreatePreviewScene 内）"
+      },
+      "evidence": [
+        {
+          "va": "0x4838b8",
+          "instruction": "lea eax,[esi+0x25c38]",
+          "cache_line": 167352
+        },
+        {
+          "va": "0x4838c7",
+          "instruction": "mov DWORD PTR [esi+0x25c3c],ebx",
+          "cache_line": 167357
+        },
+        {
+          "va": "0x4838cf",
+          "instruction": "mov DWORD PTR [esi+0x25c40],0x1e8",
+          "cache_line": 167359
+        }
+      ],
+      "decomp": "StateUI_CreatePreviewSceneRoleStatePanel_00483650.json:126-137（&m_unk_0x25c08[48] 作为 rect 传入 &m_unk_0x25c48 的 virtual +16）",
+      "missing_probe": null,
+      "rank_note": "低风险，但只有 5.4% 收益"
+    },
+    {
+      "id": "H4",
+      "start": "0x26398",
+      "end": "0x263ac",
+      "bytes": 20,
+      "benefit_pct": 6.757,
+      "objdump_state": "不可建模（历史口径）",
+      "state": "可建模（类型确定）",
+      "model": {
+        "kind": "array",
+        "candidate_type": "int[5]",
+        "confidence": "高",
+        "index_form": "mov DWORD PTR [esi+eax*4+0x26398],ebp（eax=0..4）",
+        "element_count_source": "洞长 20B = 5×4B；UpdateVisibility 循环 v5=0..4 顺序写 v7（int*，起点 0x26398）",
+        "fields": [
+          {
+            "rel": "0x00",
+            "type": "int",
+            "semantic": "slot_order[0]"
+          },
+          {
+            "rel": "0x04",
+            "type": "int",
+            "semantic": "slot_order[1]"
+          },
+          {
+            "rel": "0x08",
+            "type": "int",
+            "semantic": "slot_order[2]"
+          },
+          {
+            "rel": "0x0c",
+            "type": "int",
+            "semantic": "slot_order[3]"
+          },
+          {
+            "rel": "0x10",
+            "type": "int",
+            "semantic": "slot_order[4]"
+          }
+        ]
+      },
+      "access": {
+        "stateui_methods": [
+          "StateUI::UpdateVisibility(0x484660)"
+        ],
+        "hits": 6,
+        "forms": [
+          "mov",
+          "lea"
+        ],
+        "offsets": [
+          "0x26398",
+          "0x2639c",
+          "0x263a0",
+          "0x263a4",
+          "0x263a8"
+        ],
+        "note": "真正的数组索引写；值与可见槽位顺序（v12 递增）对应"
+      },
+      "evidence": [
+        {
+          "va": "0x48470a",
+          "instruction": "mov DWORD PTR [esi+eax*4+0x26398],ebp",
+          "cache_line": 168428
+        },
+        {
+          "va": "0x48473f",
+          "instruction": "mov DWORD PTR [ebx],edx  ; ebx=[esi+0x26398]",
+          "cache_line": 168441
+        }
+      ],
+      "decomp": "StateUI_UpdateVisibilityvoid_00484660.json:36-55（v7=(int*)&m_unk_0x25ce0[1720]，循环写 *v7=v12、++v7，共5次）",
+      "missing_probe": "数组元素语义（槽位重排/可见顺序）需结合 PositionAt/DispatchSlotMethod 使用点确认命名",
+      "rank_note": "低风险：唯一明确数组，索引形态直接可见"
+    },
+    {
+      "id": "H5",
+      "start": "0x2699c",
+      "end": "0x269f0",
+      "bytes": 84,
+      "benefit_pct": 28.378,
+      "objdump_state": "不可建模（历史口径）",
+      "state": "可建模（字段视图，类型待裁）",
+      "model": {
+        "kind": "struct_prefix_view",
+        "candidate_type": "UIFrameContainer 前缀布局的 84B 结构（第6元素视图）",
+        "confidence": "中低",
+        "fields": [
+          {
+            "rel": "0x00",
+            "type": "?",
+            "semantic": "容器头/未访问"
+          },
+          {
+            "rel": "0x04",
+            "type": "?",
+            "semantic": "访问点"
+          },
+          {
+            "rel": "0x10",
+            "type": "tagRECT?",
+            "semantic": "m_rect（UpdateVisibility 取 &[5].m_rect）"
+          },
+          {
+            "rel": "0x2c",
+            "type": "?",
+            "semantic": "m_childs 相关"
+          },
+          {
+            "rel": "0x50",
+            "type": "dword",
+            "semantic": "UIFrameWnd+20（当前槽位索引）"
+          }
+        ],
+        "open_question": "0x2699c 起 84B 后即 UIRoleDialog(0x269f0)；声明 UIFrameContainer[5] 的下一元素需要 152B，放不下 ⇒ 只能按前缀视图建模。是数组长度少1（与 RoleDialog 重叠）还是独立小结构，需裁决。"
+      },
+      "access": {
+        "stateui_methods": [
+          "StateUI::CreatePreviewScene(0x483650)",
+          "StateUI::UpdateVisibility(0x484660)",
+          "StateUI::GetSlotRect(0x484360)",
+          "StateUI::OnMessage(0x485df0)",
+          "StateUI::FindChild(0x4a2f90)",
+          "StateUI::RefreshFromAtts(0x485cd0)"
+        ],
+        "hits": 48,
+        "forms": [
+          "lea",
+          "mov",
+          "cmp"
+        ],
+        "offsets": [
+          "0x2699c",
+          "0x269a0",
+          "0x269a4",
+          "0x269a8",
+          "0x269ac",
+          "0x269b0",
+          "0x269b4",
+          "0x269b8",
+          "0x269bc",
+          "0x269c0",
+          "0x269c4",
+          "0x269c8",
+          "0x269cc",
+          "0x269d0",
+          "0x269d8",
+          "0x269ec"
+        ],
+        "note": "固定偏移；Hex-Rays 用已声明 UIFrameContainer[5] 渲染成 m_unk_0x266a4[5] 越界视图，非真索引"
+      },
+      "evidence": [
+        {
+          "va": "0x4846a5",
+          "instruction": "lea ecx,[esi+0x2699c]",
+          "cache_line": 168405
+        },
+        {
+          "va": "0x484673",
+          "instruction": "mov DWORD PTR [esi+0x269ec],eax",
+          "cache_line": 168390
+        },
+        {
+          "va": "0x4838fa",
+          "instruction": "lea ecx,[esi+0x269a0]",
+          "cache_line": 167370
+        }
+      ],
+      "decomp": "StateUI_CreatePreviewSceneRoleStatePanel_00483650.json:139-166、325-335；StateUI_UpdateVisibilityvoid_00484660.json:17、29-59（均以 m_unk_0x266a4[5] 表达）",
+      "missing_probe": "查 UIRoleDialog 是否内含 UIFrameContainer 子对象（其 +0 是否有独立 vptr/构造），以及 0x266a4 数组 ctor 的 ??_L 计数（asm:193597 为 5×0x98）",
+      "rank_note": "收益大（28.4%）但需先裁模型"
+    },
+    {
+      "id": "H6",
+      "start": "0x27340",
+      "end": "0x27360",
+      "bytes": 32,
+      "benefit_pct": 10.811,
+      "objdump_state": "不可建模（历史口径）",
+      "state": "可建模（字段视图，类型待裁）",
+      "model": {
+        "kind": "struct_prefix_view",
+        "candidate_type": "6×byte 标志 + 2B 对齐 + 6×dword（容器第6元素前缀视图）",
+        "confidence": "中",
+        "fields": [
+          {
+            "rel": "0x00",
+            "type": "BYTE",
+            "semantic": "flag[0]"
+          },
+          {
+            "rel": "0x01",
+            "type": "BYTE",
+            "semantic": "flag[1]"
+          },
+          {
+            "rel": "0x02",
+            "type": "BYTE",
+            "semantic": "flag[2]"
+          },
+          {
+            "rel": "0x03",
+            "type": "BYTE",
+            "semantic": "flag[3]"
+          },
+          {
+            "rel": "0x04",
+            "type": "BYTE",
+            "semantic": "flag[4]"
+          },
+          {
+            "rel": "0x05",
+            "type": "BYTE",
+            "semantic": "flag[5]"
+          },
+          {
+            "rel": "0x08",
+            "type": "dword",
+            "semantic": "obj/handle[0]"
+          },
+          {
+            "rel": "0x0c",
+            "type": "dword",
+            "semantic": "obj/handle[1]"
+          },
+          {
+            "rel": "0x10",
+            "type": "dword",
+            "semantic": "obj/handle[2]"
+          },
+          {
+            "rel": "0x14",
+            "type": "dword",
+            "semantic": "obj/handle[3]"
+          },
+          {
+            "rel": "0x18",
+            "type": "dword",
+            "semantic": "obj/handle[4]"
+          },
+          {
+            "rel": "0x1c",
+            "type": "dword",
+            "semantic": "obj/handle[5]"
+          }
+        ],
+        "open_question": "与 H5 同型：UIFrameContainer[5] 之后固定偏移到 +0x20 即下一成员 0x27360；类型身份/边界需裁决。"
+      },
+      "access": {
+        "stateui_methods": [
+          "StateUI::RefreshStatsDisplay(0x485980)",
+          "StateUI::Update(0x485230)"
+        ],
+        "hits": 15,
+        "forms": [
+          "lea",
+          "mov"
+        ],
+        "offsets": [
+          "0x27340",
+          "0x27341",
+          "0x27342",
+          "0x27343",
+          "0x27344",
+          "0x27345",
+          "0x27348",
+          "0x2734c",
+          "0x27350",
+          "0x27354",
+          "0x27358",
+          "0x2735c"
+        ],
+        "note": "固定偏移；RefreshStatsDisplay 用 m_unk_0x27048[5] 越界视图读写标志；0x27348 起被当对象句柄基址（Update 里 lea ebp,[esi+0x27348]）"
+      },
+      "evidence": [
+        {
+          "va": "0x48598b",
+          "instruction": "lea eax,[esi+0x27340]",
+          "cache_line": 169862
+        },
+        {
+          "va": "0x485a7c",
+          "instruction": "mov BYTE PTR [esi+0x27340],0x1",
+          "cache_line": 169934
+        },
+        {
+          "va": "0x48573e",
+          "instruction": "lea ebp,[esi+0x27348]",
+          "cache_line": 169690
+        }
+      ],
+      "decomp": "StateUI_RefreshStatsDisplayvoid_00485980.json:153-164（m_unk_0x27048[5].UIWnd 按 v7 逐 byte 读）",
+      "missing_probe": "0x27348..0x2735c 的 dword 写入源与用途（Object3D* 数组？）需逐条找写入点",
+      "rank_note": "中等收益，模型待裁"
+    }
+  ],
+  "ranking": {
+    "by_benefit": [
+      {
+        "rank": 1,
+        "hole": "H2",
+        "bytes": 128,
+        "benefit_pct": 43.243,
+        "risk": "高（类型待裁）"
+      },
+      {
+        "rank": 2,
+        "hole": "H5",
+        "bytes": 84,
+        "benefit_pct": 28.378,
+        "risk": "高（类型待裁）"
+      },
+      {
+        "rank": 3,
+        "hole": "H6",
+        "bytes": 32,
+        "benefit_pct": 10.811,
+        "risk": "中"
+      },
+      {
+        "rank": 4,
+        "hole": "H4",
+        "bytes": 20,
+        "benefit_pct": 6.757,
+        "risk": "低"
+      },
+      {
+        "rank": 5,
+        "hole": "H1",
+        "bytes": 16,
+        "benefit_pct": 5.405,
+        "risk": "低"
+      },
+      {
+        "rank": 6,
+        "hole": "H3",
+        "bytes": 16,
+        "benefit_pct": 5.405,
+        "risk": "低"
+      }
+    ],
+    "recommended_first_two": [
+      {
+        "hole": "H4",
+        "bytes": 20,
+        "reason": "唯一明确数组（int[5]），索引形态与元素个数都有直接证据，零类型裁决风险"
+      },
+      {
+        "hole": "H1",
+        "bytes": 16,
+        "reason": "四字段 RECT，写入值 38/546/148/596 的 left/top/right/bottom 语义自洽，独立于其他结构"
+      }
+    ],
+    "recommended_first_two_coverage": {
+      "bytes": 36,
+      "pct": 12.162,
+      "note": "先动低风险2处；H2/H5/H6 共 244B（82.4%）需先裁类型/边界模型"
+    }
+  },
+  "off_56f314_relation": {
+    "same_source_as_holes": false,
+    "reason": "三处读点都是 .rdata 全局表（基址 0x56F314，元素为 0x5B0xxx 段字符串指针，与 0x56F328 同表、步长4），指令里没有 StateUI 实例基址参与；6 洞均为 [esi+实例偏移] 的实例内布局",
+    "reads": [
+      {
+        "va": "0x4b2527",
+        "instruction": "mov ecx,DWORD PTR [ebp+0x56f314]",
+        "cache_line": 224493,
+        "function": "StateUI::SaveData(0x4B2470)"
+      },
+      {
+        "va": "0x4b26ae",
+        "instruction": "mov edx,DWORD PTR [ebp*4+0x56f314]",
+        "cache_line": 224619,
+        "function": "StateUI::SaveData(0x4B2470)"
+      },
+      {
+        "va": "0x4b2b7b",
+        "instruction": "mov ecx,DWORD PTR [edi*4+0x56f314]",
+        "cache_line": 225041,
+        "function": "UITitle_JDHY::LoadData(0x4B2920)"
+      }
+    ],
+    "evidence_doc": "docs/audit/2026-11-28-undeclared-global-addressof.md:29-40（0x56F314/0x56F328 递减字符串指针表，元素作为 UIPushButton::CreateFromTemplate 的模板指针）",
+    "decomp": "StateUI_SaveDatavoid_004B2470.json:65/68/95/98（off_56F314[v11] / off_56F328[v11] / off_56F314[i] / off_56F328[i]）"
+  },
+  "recompute_commands": [
+    "python3 - <<'PY'\nimport json\nd=json.load(open('data/status/struct_holes_20261125.json'))\nc=[x for x in d['classes'] if x['cls']=='StateUI'][0]\nprint(c['size'], c['members'], c['holes'], c['hole_bytes'], c['total_holes'])\nprint(sum(h[2] for h in c['holes']))\nPY",
+    "grep -n '4848ea:\\|484942:\\|4838b8:\\|48470a:\\|4846a5:\\|48598b:' data/status/_disasm_cache.txt",
+    "grep -n '4b2527:\\|4b26ae:\\|4b2b7b:' data/status/_disasm_cache.txt"
+  ]
+}

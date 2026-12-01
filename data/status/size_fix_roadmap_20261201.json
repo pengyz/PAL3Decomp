@@ -1,0 +1,254 @@
+{
+  "meta": {
+    "generated_at": "2026-12-01T00:25:00+08:00",
+    "task": "#130 尺寸修正终局路线图",
+    "zero_landing": true,
+    "tri_state_def": {
+      "landable": "有 PAL3 直接证据且无冲突，可进落地卡",
+      "probe": "缺 PAL3 直接证据或身份/闭合冲突，需补指定探针",
+      "abandon": "已被 PAL3 证据或定谳否证，不再实施"
+    },
+    "checklist_conflict": "已按 #127 修正：UIListBox 1288 被 stride 上界（0x4B8/0x4BC<0x508）排除，三态=放弃；#117「既不能证实也不能否证」为其旧口径，现由 #127 E16-E22 修正。0x4B8 与 UISceneMap 的 1208 同值属巧合，非同一证据。"
+  },
+  "current_sizes": {
+    "UIStatic": {
+      "binary_size": 152,
+      "members": 18
+    },
+    "UIListBox": {
+      "binary_size": 72,
+      "members": 1
+    },
+    "UIMap": {
+      "binary_size": 152,
+      "members": 16
+    },
+    "MUIDialog": {
+      "binary_size": 1288,
+      "members": 11
+    },
+    "CG_UI": {
+      "binary_size": 39240,
+      "members": 63
+    },
+    "UISceneMap": {
+      "binary_size": 1012,
+      "members": 6
+    }
+  },
+  "lines": [
+    {
+      "id": "UIStatic",
+      "state": "abandon",
+      "claim": "UIStatic=152 定谳；160 线作废",
+      "cards": [
+        "#116",
+        "#127",
+        "#129"
+      ],
+      "sources": [
+        {
+          "path": "docs/audit/2026-11-30-uistatic-tail8-type.md",
+          "lines": "117-119",
+          "fact": "定谳：UIStatic=160 作废，152 唯一成立"
+        },
+        {
+          "path": "docs/audit/2026-11-30-uistatic-tail8-type.md",
+          "lines": "124-138",
+          "fact": "MainEquipUI +0x28290 地址闭合：152 布局精确命中"
+        },
+        {
+          "path": "docs/audit/2026-11-30-uistatic-160-migration.md",
+          "lines": "3",
+          "fact": "160 闭包落地不成立（实验记录）"
+        }
+      ],
+      "current_delta": "0（152 即真值）",
+      "probe_id": null
+    },
+    {
+      "id": "UIListBox+UIMap",
+      "state": "abandon",
+      "claim": "1288 无 sizeof/stride 直证；stride 站 0x4B8/0x4BC < 0x508 ⇒ 1288 被 #127 排除；72 有指令支持，但 0x43dfc0 的类名归属仍缺身份探针",
+      "cards": [
+        "#117"
+      ],
+      "sources": [
+        {
+          "path": "docs/audit/2026-12-01-uilistbox-1288-evidence.md",
+          "lines": "11-19",
+          "fact": "#127：全库 push 0x508 命中 0；stride 0x4B8/0x4BC < 0x508 ⇒ 1288 被排除；72 是 0x43dcd0 的真实尺寸"
+        },
+        {
+          "path": "docs/audit/2026-12-01-uilistbox-1288-evidence.md",
+          "lines": "36-42",
+          "fact": "E16-E22：连续构造间距 0x4B8/0x4BC，E22 全库 push 0x508=0"
+        },
+        {
+          "path": "docs/audit/2026-11-30-uilistbox-1288-verify.md",
+          "lines": "11-16,42-53",
+          "fact": "#117 旧结论（缺 stride）；其外层间距解释已被 #127 :13 修正为「上界排除」"
+        },
+        {
+          "path": "docs/audit/munk_census_20261126.json",
+          "lines": "1044",
+          "fact": "UIMap=152 的 stride 0x98 有 ??_L 证据（无待改尺寸）"
+        }
+      ],
+      "current_delta": "UIListBox 72（0x43dcd0 类）vs PDB 1288 被排除；0x43dfc0 类实际 ≥0x4B8；UIMap 152=0",
+      "probe_id": "P-ULB"
+    },
+    {
+      "id": "MUIDialog",
+      "state": "probe",
+      "claim": "1288 被否证；1384 由 PDB+16 处闭合支持（非直接 sizeof）；PropUI/UIChatRest 冲突",
+      "cards": [
+        "#118"
+      ],
+      "sources": [
+        {
+          "path": "docs/audit/2026-11-30-muidialog-1384-verify.md",
+          "lines": "5-12",
+          "fact": "1288 被直接否证；1384 分两步落地"
+        },
+        {
+          "path": "docs/audit/2026-11-30-muidialog-1384-verify.md",
+          "lines": "44-55",
+          "fact": "0x4a1623 读 [esi+0x554] ⇒ 字节下界 0x555、4B 对齐 0x558=1368"
+        },
+        {
+          "path": "docs/audit/2026-11-30-muidialog-1384-verify.md",
+          "lines": "110-114",
+          "fact": "PropUI/UIChatRest 间距 0x514/0x52c 与 1384 冲突，判据不足"
+        }
+      ],
+      "current_delta": "1288 vs 1384（+96）；16 成员/5 类闭合，6 成员冲突",
+      "probe_id": "P-MD"
+    },
+    {
+      "id": "CG_UI",
+      "state": "probe",
+      "claim": "m_pHP 应为值成员（B 级）；size 39240 不变；缺 A 级类内指令",
+      "cards": [
+        "#119",
+        "#126"
+      ],
+      "sources": [
+        {
+          "path": "docs/audit/2026-11-30-cgui-tail-verify.md",
+          "lines": "29-48",
+          "fact": "m_pHP 值成员 B 级；原 pointer 证据 0x442e2a 证伪"
+        },
+        {
+          "path": "docs/audit/2026-11-30-cgui-tail-verify.md",
+          "lines": "80-90",
+          "fact": "两处可 B 级先行，但按纪律需 A 级再改"
+        },
+        {
+          "path": "docs/audit/2026-12-01-cgui-tail-design.md",
+          "lines": "25-40",
+          "fact": "选(a) 改值成员、size 不变；选(b) 扩 39504 退回"
+        },
+        {
+          "path": "docs/audit/2026-12-01-cgui-tail-design.md",
+          "lines": "59",
+          "fact": "(a) 为 B 级，落地卡若要求 A 级需补探针"
+        }
+      ],
+      "current_delta": "0（类型改值，size 不变）",
+      "probe_id": "P-CG"
+    },
+    {
+      "id": "UISceneMap",
+      "state": "probe",
+      "claim": "1012/1208 均无 PAL3 直证；且原两个 ctor 候选均被证伪",
+      "cards": [
+        "#120",
+        "#128"
+      ],
+      "sources": [
+        {
+          "path": "docs/audit/2026-11-30-uiscenemap-verify.md",
+          "lines": "5-13",
+          "fact": "1012 vs 1208，196B 仅算术闭合、无独立 sizeof"
+        },
+        {
+          "path": "docs/audit/2026-12-01-uiscenemap-design.md",
+          "lines": "20-46",
+          "fact": "1208/1012 都无直证；0x44FFE0=UIGameOver ctor，0x450DC0≈1108B 第三类"
+        },
+        {
+          "path": "docs/audit/2026-12-01-uiscenemap-design.md",
+          "lines": "36-36",
+          "fact": "结论：不可落地"
+        }
+      ],
+      "current_delta": "1012 vs PDB 1208（+196）；UISceneFrm m_map 跨1012、CG_UI m_SceneMap 跨1208",
+      "probe_id": "P-USM"
+    }
+  ],
+  "probes": [
+    {
+      "id": "P-ULB",
+      "target": "0x43dfc0 的类身份（尺寸已定：≥0x4B8；1288 已排除）",
+      "form": "①找写 `mov dword ptr [reg],56AD40h` 的函数（0x43dfc0 的 vtable 写点）；②找 `push 4B8h; call ??2@YAPAXI@Z` 后接 `call 0x43dfc0` 的分配点；③核 `0x43dfc0` 体内最大写点（#127 已给 `[esi+0x4b4]`）并回读类名归属",
+      "where": "original/PAL3.exe.asm 0x43dfc0 及其调用点；data/status/_disasm_cache.txt 搜 56ad40/43dfc0；asm/pal3/decomp/UIListBox*.json",
+      "success": "命中即裁 0x43dfc0 的类名（是否 UIListBox）；不改变 1288 已排除、72/1208 尺寸结论"
+    },
+    {
+      "id": "P-MD",
+      "target": "MUIDialog 1384 的直接 sizeof 或 ctor 身份",
+      "form": "找写 `[obj+0x554]`/`[obj+0x53c]` 的 ctor 入口，或 `push 568h; call ??2@YAPAXI@Z; call <ctor>`；同时核 PropUI 0x5098 与 UIChatRest 0x7a8 的下一成员偏移是否错",
+      "where": "original/PAL3.exe.asm；asm/pal3/decomp/MUIDialog*.json；_disasm_cache.txt",
+      "success": "拿到 0x568 分配点或 PropUI/UIChatRest 冲突解释 ⇒ 可进落地卡"
+    },
+    {
+      "id": "P-CG",
+      "target": "CG_UI 类内 m_pHP@0x218c 的 A 级值访问",
+      "form": "找 `lea reg,[reg+218Ch]` / `mov reg,[reg+218Ch]` / `mov [reg+218Ch],reg`，且 reg 基址来自 CG_UI 方法（非 UIScenePanel）",
+      "where": "asm/pal3/decomp/CG_UI*.json；original/PAL3.exe.asm 的 CG_UI 方法体",
+      "success": "命中即 A 级，可改 `UIStatic *`→`UIStatic`（size 不变）"
+    },
+    {
+      "id": "P-USM",
+      "target": "UISceneMap 真 ctor/dtor 与 sizeof",
+      "form": "①找 `mov dword ptr [reg],56B0B4h` / `56B14Ch` 的写点；②找 `push imm(4A0h..4C0h); call ??2@YAPAXI@Z` 后紧跟写 `[obj+0x3F0]`（m_state）的 ctor；③核 UIGameFrm +0xF40 的 1108B 是否为同类",
+      "where": "original/PAL3.exe.asm 123xxx/1254xx 区间；asm/pal3/decomp/UISceneMap*.json；_disasm_cache.txt 搜 56B0B4/56B14C",
+      "success": "锁定真 ctor 且 sizeof∈{1012,1208} ⇒ 可进落地设计；否则保持 1012"
+    }
+  ],
+  "immediate_landing": {
+    "items": [],
+    "reason": "无：UIStatic 已定谳 152；UIListBox/MUIDialog/CG_UI/UISceneMap 均缺 PAL3 直接证据（CG_UI 仅 B 级）。下一批卡应先做 P-CG（最小、size 不变）与 P-MD（B 级闭合最强）两支探针。",
+    "note": "卡面要求「若为空说明下一步」——下一步=按 §priority 补探针，不直接改注解。"
+  },
+  "priority": [
+    {
+      "rank": 1,
+      "probe": "P-CG",
+      "why": "收益=修正 m_pHP 语义且 size 不变，影响面 0；成本=一条类内 A 级指令"
+    },
+    {
+      "rank": 2,
+      "probe": "P-MD",
+      "why": "16 成员/1536B 闭合已 B 级，缺的只是直接 sizeof；冲突类需同批核"
+    },
+    {
+      "rank": 3,
+      "probe": "P-ULB",
+      "why": "1288 已被 #127 排除（stride 0x4B8/0x4BC）；剩余为 0x43dfc0 类身份，影响 6 类 12 成员命名，不改尺寸"
+    },
+    {
+      "rank": 4,
+      "probe": "P-USM",
+      "why": "身份链最长（两候选已证伪，真 ctor 未知），且 1012/1208 影响仅 2 处内联；放在最后"
+    }
+  ],
+  "risks": [
+    "落地任一条都会触发类型尺寸传递闭包（C10）；历史记录 UIListBox 1208 已触发 280 项 C10（docs/knowledge/struct_hole_fill_campaign_20261126.md:143），1288/1384 未实测。",
+    "UISceneMap 若裁 1208，UISceneFrm.m_face 需 +196（3288→3484）；UIGameFrm 1108B 字节占位需另裁。",
+    "MUIDialog 1384 与 PropUI/UIChatRest 的 0x514/0x52c 间距冲突未解，整批改会重叠。",
+    "CG_UI 若坚持 A 级，B 级证据不足以上线；改类型本身 size 不变，但 C10 可能因表达式类型变化。",
+    "PDB 仅 PAL3A 参考，不得单独作落地依据。"
+  ]
+}

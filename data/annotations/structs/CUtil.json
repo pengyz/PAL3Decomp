@@ -115,9 +115,9 @@
  },
  "methods": {
   "0x005230f0": {
-   "name": "~CUtil",
-   "source": "pdb_ret",
-   "evidence_level": "unverified",
+   "name": "CUtil_005230f0",
+   "source": "pdb_ret | [批次3 2026-12-01 拆骨] 待证据（C）：体形 `5230f0 jmp 0x523100`，目标 `523100 mov eax,ds:0x5705f0; mov ds:0x17adb04,eax; ret` 是全局初始化/赋值，不是析构三段式；缺「该全局语义 + 调用点」证据，未改名。",
+   "evidence_level": "C",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
@@ -125,10 +125,10 @@
     "varargs": false,
     "pending": false
    },
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=~CUtil(??1/??_G析构族); decomp文件=CUtil_~CUtilvoid_005230f0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
+   "flags": [],
+   "flags_evidence": "IDA名字形态=~CUtil(??1/??_G析构族); decomp文件=CUtil_~CUtilvoid_005230f0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "role": null,
+   "name_note": "非析构待证据（C）：`377024:  5230f0: e9 0b 00 00 00  jmp 0x523100`；全库 `grep -n \"call   0x5230f0\" data/status/_disasm_cache.txt` = 0，唯一命中即自身定义行，无调用点、无 operator delete、无 ret 4、无 vtable slot0 关联。名字用地址消歧后缀（CUtil_005230f0），未做语义命名。"
   },
   "0x00523100": {
    "name": "Create",

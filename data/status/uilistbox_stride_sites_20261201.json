@@ -1,0 +1,200 @@
+{
+ "schema": "uilistbox-size-evidence/v1",
+ "task": "tsk_01M8M0DKD5KYMF4ZJPBGNY",
+ "created_at": "2026-11-30T00:10:00+08:00",
+ "data_source": "data/status/_disasm_cache.txt (objdump of original/PAL3.exe)",
+ "note": "只读取证；未跑 apply/export/codegen/probe/match",
+ "ctors": {
+  "0x43dcd0": {
+   "vtable": "0x56ad20",
+   "last_write": "0x44",
+   "implied_min_size": "0x48",
+   "size_bytes": 72
+  },
+  "0x43dfc0": {
+   "vtable": "0x56ad40",
+   "max_write": "0x4b4",
+   "implied_min_size": "0x4b8",
+   "size_bytes": 1208,
+   "evidence": [
+    "0x43e0cb mov [esi+0x4a4],edi",
+    "0x43e071 mov [esi+0x4ac],edi",
+    "0x43e066 mov [esi+0x4a8],al",
+    "0x43e0d1 mov [esi+0x48],edi"
+   ]
+  }
+ },
+ "size_1288": {
+  "direct_sizeof": 0,
+  "direct_stride": 0,
+  "allocation_immediate": 0,
+  "grep": "grep -cE 'push +0x508' data/status/_disasm_cache.txt -> 0"
+ },
+ "strides": [
+  {
+   "site": "0x486b79/0x486b89",
+   "base_a": "0x3a8c4",
+   "base_b": "0x3ad7c",
+   "delta": "0x4b8",
+   "cache_lines": [
+    171203,
+    171206
+   ]
+  },
+  {
+   "site": "0x498b19/0x498b29",
+   "base_a": "0x2db10",
+   "base_b": "0x2dfc8",
+   "delta": "0x4b8",
+   "cache_lines": [
+    192867,
+    192870
+   ]
+  },
+  {
+   "site": "0x470c9f/0x470caf",
+   "base_a": "0x1bcb4",
+   "base_b": "0x1c170",
+   "delta": "0x4bc",
+   "cache_lines": [
+    144590,
+    144593
+   ]
+  },
+  {
+   "site": "0x4a745f/0x4a746f",
+   "base_a": "0x5f360",
+   "base_b": "0x5f818",
+   "delta": "0x4b8",
+   "cache_lines": [
+    211029,
+    211032
+   ]
+  },
+  {
+   "site": "0x451888/0x451895",
+   "base_a": "0x58",
+   "base_b": "0x510",
+   "delta": "0x4b8",
+   "cache_lines": [
+    108501,
+    108504
+   ]
+  },
+  {
+   "site": "0x4794f8/0x479508",
+   "base_a": "0x28d40",
+   "base_b": "0x291f8",
+   "delta": "0x4b8",
+   "cache_lines": [
+    154928,
+    154931
+   ]
+  }
+ ],
+ "inline_members": [
+  {
+   "class": "MagicUI",
+   "size": 267300,
+   "members": [
+    [
+     "0x3366c",
+     "ml_SpeList"
+    ],
+    [
+     "0x33b74",
+     "ml_FengList"
+    ],
+    [
+     "0x3407c",
+     "ml_LeiList"
+    ],
+    [
+     "0x34584",
+     "ml_ShuiList"
+    ],
+    [
+     "0x34a8c",
+     "ml_HuoList"
+    ],
+    [
+     "0x34f94",
+     "ml_TuList"
+    ],
+    [
+     "0x3549c",
+     "ml_SuangList"
+    ]
+   ],
+   "stride": "0x508"
+  },
+  {
+   "class": "MainEquipUI",
+   "size": 209008,
+   "members": [
+    [
+     "0x316b0",
+     "ml_Equiplist"
+    ]
+   ],
+   "stride": "0x508"
+  },
+  {
+   "class": "PropUI",
+   "size": 29056,
+   "members": [
+    [
+     "0x6474",
+     "ml_ListProp"
+    ]
+   ],
+   "next": "0x6950 m_nCaptionOverlay",
+   "stride": "0x4dc"
+  },
+  {
+   "class": "SaleUI",
+   "size": 105912,
+   "members": [
+    [
+     "0x18384",
+     "m_ListBoxes[17]"
+    ]
+   ],
+   "next": "0x1884c",
+   "stride": "0x4c8"
+  },
+  {
+   "class": "UIRoleSelect",
+   "size": 1488,
+   "members": [
+    [
+     "0x58",
+     "m_list"
+    ]
+   ],
+   "next": "0x510",
+   "stride": "0x4b8"
+  },
+  {
+   "class": "UIRoleSelectDialog",
+   "size": 2292,
+   "members": [
+    [
+     "0x318",
+     "m_list"
+    ]
+   ],
+   "next": "0x820",
+   "stride": "0x508"
+  }
+ ],
+ "verdict": {
+  "size_1288": "no_direct_evidence_refuted_by_stride_upper_bound",
+  "size_72": "instruction_supported_but_class_identity_unresolved",
+  "actual_base_min": "0x4b8",
+  "observed_stride_range": [
+   "0x4b8",
+   "0x4dc"
+  ]
+ }
+}

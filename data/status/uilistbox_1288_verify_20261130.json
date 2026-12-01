@@ -1,0 +1,266 @@
+{
+ "meta": {
+  "generated_at": "2026-11-29T17:52:37+08:00",
+  "task": "#117 UIListBox 72→1288 逐类二进制核实（零落地）·按复核 seq2 降级",
+  "tree_snapshot_note": "开工时 MagicUI 267300/0x3366c；17:48:18 被并发改为 267540/0x3374c，本表按现树重取",
+  "inline_classes": 6,
+  "inline_members": 12,
+  "pdb_uilistbox_size": 1288,
+  "pdb_max_member_offset": 1272,
+  "annotation_uilistbox_size": 72
+ },
+ "conclusion": "判据不足·暂不改：本卡未找到 UIListBox 自身的 sizeof / operator new / 内联数组 stride 证据。PDB 1288 与 PAL3 ctor 初始化到 0x4a4 并不矛盾（成员尾部+可能的尾部扩展）；0x508 既不能证实也不能否证。",
+ "size_evidence": {
+  "pdb": {
+   "size": 1288,
+   "n_members": 24,
+   "max_off": 1272,
+   "tail": [
+    "m_scrollRc@1208",
+    "m_pbkpic@1224",
+    "m_seltexcolor@1256",
+    "m_itemoffset@1260",
+    "m_movesel@1268",
+    "m_rowenable@1272"
+   ]
+  },
+  "ctor_0x43dfc0": {
+   "ctor": "0x43dfc0",
+   "vtable": "0x43e0e0 mov [esi],0x56ad40",
+   "last_initialized_field": "data/status/_disasm_cache.txt:82771 43e0cb mov [esi+0x4a4],edi（0x43dfc0 自身 this 的字段，见 0x43e0d1 之后仍以 esi 为 this）",
+   "m_wndcolor_at_0x50": "data/status/_disasm_cache.txt:82733 43e00e lea ecx,[esi+0x50]；:82735 call 0x4410f0(UIMap::Init)：m_wndcolor 在本对象 +0x50，不是 this[1]",
+   "decomp_caveat": "asm/pal3/decomp/sub_43DFC0_0043dfc0.json:6 的 this[1].m_wndcolor 是 Hex-Rays 对不完整类型的下标写法，不能用来推 size+0x50"
+  },
+  "outer_object_spacing": [
+   {
+    "site": "0x486b84/94/a4 call 0x43dfc0",
+    "offsets": "0x3a8c4 -> 0x3ad7c -> 0x3b234",
+    "spacing": 1208,
+    "cache": [
+     "171205",
+     "171208",
+     "171211"
+    ],
+    "note": "外层类在三个偏移上调同一 ctor；是外层对象间距"
+   },
+   {
+    "site": "0x498b24/34 call 0x43dfc0",
+    "offsets": "0x2db10 -> 0x2dfc8",
+    "spacing": 1208,
+    "cache": [
+     "192869",
+     "192872"
+    ],
+    "note": "同上"
+   },
+   {
+    "site": "0x470caa/cba call 0x43dfc0",
+    "offsets": "0x1bcb4 -> 0x1c170",
+    "spacing": 1212,
+    "cache": [
+     "144592",
+     "144595"
+    ],
+    "note": "同一 ctor、不同间距 ⇒ 同静态类型不可能有两种 stride，只能说明是外层上下文间距"
+   },
+   {
+    "site": "SaleUI 0x45ab3f call 0x43dfc0；0x45ab44 lea edi,[esi+0x1884c] 后 0x43a770",
+    "gap": 1224,
+    "cache": [
+     "120685",
+     "120686"
+    ],
+    "note": "下一对象由另一 ctor 建造，0x4C8 不是 UIListBox stride"
+   }
+  ],
+  "literal_0x508_stride_found": false,
+  "no_self_size_evidence": [
+   ".text 无 0x4B8/0x4BC/0x4C8/0x508 的 operator new 或内联数组 stride 证据",
+   "注解中无 UIListBox[N] 内联数组（唯一 UIListBox[17] 在 SaleUI，二进制只建 1 个）"
+  ]
+ },
+ "old_72": {
+  "ctor": "0x43dcd0",
+  "vtable": "0x56ad20",
+  "last_field": 68,
+  "size": 72,
+  "why": "0x43dcd0 与 0x43dfc0 是两类（两套表 0x56ad20/0x56ad40、两个 ctor）。72 是该小类自身 size；可能错在 UIListBox 名字绑到小类，但这是身份问题，不是本卡尺寸结论。"
+ },
+ "impact": {
+  "derived_classes": 19,
+  "inline_classes": 6,
+  "estimate_c10": 280,
+  "basis": "docs/knowledge/struct_hole_fill_campaign_20261126.md:143 记换 1208 触发 C10 280 项；1288 未实测（零管线）"
+ },
+ "insufficiency": [
+  "无 UIListBox 自身 sizeof/operator new/数组 stride 证据",
+  "0x4B8/0x4BC/0x4C8 只是外层对象间距；两处步长不同，不能证明同类型 stride",
+  "0x41650a cmp [ecx+0x4b8],0x4 属 function_identity 的 Role(size72) 方法，本卡已删除该证据（不引用）",
+  "PDB 1288 与 ctor 初始化到 0x4a4 不矛盾"
+ ],
+ "classes": [
+  {
+   "cls": "SaleUI",
+   "member": "m_ListBoxes",
+   "type": "UIListBox[17]",
+   "start": "0x18384",
+   "class_size": 105912,
+   "binary_literal_refs": 42,
+   "next_member": "m_unk_0x1884c",
+   "next": "0x1884c",
+   "gap_to_next": 1224,
+   "closes_0x508": false,
+   "verdict": "判据不足·暂不改（ctor 0x45a7b0 只在 0x18384 建 1 个；0x4C8 是外层相邻对象间距（0x43a770 另一 ctor）；无 UIListBox 自身 sizeof/分配/数组 stride 证据）"
+  },
+  {
+   "cls": "UIRoleSelect",
+   "member": "m_list",
+   "type": "UIListBox",
+   "start": "0x58",
+   "class_size": 1488,
+   "binary_literal_refs": 29,
+   "next_member": "m_bk",
+   "next": "0x510",
+   "gap_to_next": 1208,
+   "closes_0x508": false,
+   "verdict": "判据不足·暂不改（注解间距 0x4B8 是外层间距，不能当 size；无 UIListBox 自身 sizeof/分配/数组 stride 证据）"
+  },
+  {
+   "cls": "MagicUI",
+   "member": "ml_SpeList",
+   "type": "UIListBox",
+   "start": "0x3374c",
+   "class_size": 267540,
+   "binary_literal_refs": 0,
+   "next_member": "ml_FengList",
+   "next": "0x33c54",
+   "gap_to_next": 1288,
+   "closes_0x508": true,
+   "verdict": "判据不足·暂不改（注解偏移无 PAL3 字面量引用；外层 ctor 候选建的 8 连排为外层对象间距；无 UIListBox 自身 sizeof/分配/数组 stride 证据）"
+  },
+  {
+   "cls": "MagicUI",
+   "member": "ml_FengList",
+   "type": "UIListBox",
+   "start": "0x33c54",
+   "class_size": 267540,
+   "binary_literal_refs": 0,
+   "next_member": "ml_LeiList",
+   "next": "0x3415c",
+   "gap_to_next": 1288,
+   "closes_0x508": true,
+   "verdict": "判据不足·暂不改（注解偏移无 PAL3 字面量引用；外层 ctor 候选建的 8 连排为外层对象间距；无 UIListBox 自身 sizeof/分配/数组 stride 证据）"
+  },
+  {
+   "cls": "MagicUI",
+   "member": "ml_LeiList",
+   "type": "UIListBox",
+   "start": "0x3415c",
+   "class_size": 267540,
+   "binary_literal_refs": 0,
+   "next_member": "ml_ShuiList",
+   "next": "0x34664",
+   "gap_to_next": 1288,
+   "closes_0x508": true,
+   "verdict": "判据不足·暂不改（注解偏移无 PAL3 字面量引用；外层 ctor 候选建的 8 连排为外层对象间距；无 UIListBox 自身 sizeof/分配/数组 stride 证据）"
+  },
+  {
+   "cls": "MagicUI",
+   "member": "ml_ShuiList",
+   "type": "UIListBox",
+   "start": "0x34664",
+   "class_size": 267540,
+   "binary_literal_refs": 0,
+   "next_member": "ml_HuoList",
+   "next": "0x34b6c",
+   "gap_to_next": 1288,
+   "closes_0x508": true,
+   "verdict": "判据不足·暂不改（注解偏移无 PAL3 字面量引用；外层 ctor 候选建的 8 连排为外层对象间距；无 UIListBox 自身 sizeof/分配/数组 stride 证据）"
+  },
+  {
+   "cls": "MagicUI",
+   "member": "ml_HuoList",
+   "type": "UIListBox",
+   "start": "0x34b6c",
+   "class_size": 267540,
+   "binary_literal_refs": 0,
+   "next_member": "ml_TuList",
+   "next": "0x35074",
+   "gap_to_next": 1288,
+   "closes_0x508": true,
+   "verdict": "判据不足·暂不改（注解偏移无 PAL3 字面量引用；外层 ctor 候选建的 8 连排为外层对象间距；无 UIListBox 自身 sizeof/分配/数组 stride 证据）"
+  },
+  {
+   "cls": "MagicUI",
+   "member": "ml_TuList",
+   "type": "UIListBox",
+   "start": "0x35074",
+   "class_size": 267540,
+   "binary_literal_refs": 0,
+   "next_member": "ml_SuangList",
+   "next": "0x3557c",
+   "gap_to_next": 1288,
+   "closes_0x508": true,
+   "verdict": "判据不足·暂不改（注解偏移无 PAL3 字面量引用；外层 ctor 候选建的 8 连排为外层对象间距；无 UIListBox 自身 sizeof/分配/数组 stride 证据）"
+  },
+  {
+   "cls": "MagicUI",
+   "member": "ml_SuangList",
+   "type": "UIListBox",
+   "start": "0x3557c",
+   "class_size": 267540,
+   "binary_literal_refs": 0,
+   "next_member": "m_TopFrame",
+   "next": "0x35a84",
+   "gap_to_next": 1288,
+   "closes_0x508": true,
+   "verdict": "判据不足·暂不改（注解偏移无 PAL3 字面量引用；外层 ctor 候选建的 8 连排为外层对象间距；无 UIListBox 自身 sizeof/分配/数组 stride 证据）"
+  },
+  {
+   "cls": "UIRoleSelectDialog",
+   "member": "m_list",
+   "type": "UIListBox",
+   "start": "0x318",
+   "class_size": 2292,
+   "binary_literal_refs": 33,
+   "next_member": "m_maxlen",
+   "next": "0x820",
+   "gap_to_next": 1288,
+   "closes_0x508": true,
+   "verdict": "判据不足·暂不改（注解间距 0x508 闭合，但未找到该实例 ctor；无 UIListBox 自身 sizeof/分配/数组 stride 证据）"
+  },
+  {
+   "cls": "MainEquipUI",
+   "member": "ml_Equiplist",
+   "type": "UIListBox",
+   "start": "0x316b0",
+   "class_size": 209008,
+   "binary_literal_refs": 0,
+   "next_member": "last_index",
+   "next": "0x31bb8",
+   "gap_to_next": 1288,
+   "closes_0x508": true,
+   "verdict": "判据不足·暂不改（0x316b0 无代码引用；ctor 0x479503 建在 0x28d40；无 UIListBox 自身 sizeof/分配/数组 stride 证据）"
+  },
+  {
+   "cls": "PropUI",
+   "member": "ml_ListProp",
+   "type": "UIListBox",
+   "start": "0x6484",
+   "class_size": 29056,
+   "binary_literal_refs": 0,
+   "next_member": "m_nCaptionOverlay",
+   "next": "0x6960",
+   "gap_to_next": 1244,
+   "closes_0x508": false,
+   "verdict": "判据不足·暂不改（0x6484 无代码引用；ctor 0x46d32b 建在 0x6104；注解间距 0x4F8；无 UIListBox 自身 sizeof/分配/数组 stride 证据）"
+  }
+ ],
+ "checklist_receipts": {
+  "c1": "6 类 12 个内联成员（现树）",
+  "c2": "0x43dfc0/0x4a4 成立；0x508 步长未观测到，且本卡不据此下强结论；0x41650a 已删除",
+  "c3": "72B 来源成立；0x4a4 属 0x43dfc0 自身",
+  "c4": "只碰 UIListBox 内联 6 类",
+  "c5": "零落地；git status 的 annotations M 属并发卡"
+ }
+}

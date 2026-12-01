@@ -1,705 +1,722 @@
 {
- "name": "EquipUI",
+ "base_size": 72,
+ "bases": [
+  {
+   "name": "UIListBox",
+   "offset": 0
+  }
+ ],
  "binary_size": 266260,
+ "binary_size_source": "ctor ??0EquipUI + push 0x41014 (EquipUI::Init [esi+0x2AFC4]) 编译器sizeof A级; 266KB大容器尾部+0x2AFB8..0x2AFD0七模块指针表 [2026-11-26 金表对账 probe_heap_alloc_census]",
  "known_members": {
-  "0x48": {
-   "name": "rc",
-   "type": "tagRECT",
-   "evidence_level": "A-",
-   "source": "复核 P1-1：L233245–233266（sub_49F2E0，工厂 [2AFC4] 调用）写 left@0x48=0/top@0x4C=0/right@0x50=800/bottom@0x54=600 并整块传 sub_43DD60；同类 MainPropUI/LineupUI 0x48 均为 tagRECT"
-  },
-  "0x58": {
-   "name": "m_equipWndWidth",
-   "type": "int",
-   "evidence_level": "A",
-   "source": "ctor L223667 `mov dword ptr [esi+58h], 320h`（800）"
-  },
-  "0x5c": {
-   "name": "m_equipWndHeight",
-   "type": "int",
-   "evidence_level": "A",
-   "source": "ctor L223668 `mov dword ptr [esi+5Ch], 258h`（600）"
-  },
-  "0x60": {
-   "name": "m_nCurPage",
-   "type": "int",
-   "evidence_level": "A",
-   "source": "复核 P1-2：L234645 `eax=[esi+60h]` 作页索引（×0x131C 记录/×16 RECT），L234826 OnMessage 写，L226221/226261/226270 页循环读写"
-  },
-  "0x64": {
-   "name": "m_unk_0x64",
-   "type": "unsigned char[4]",
-   "evidence_level": "A",
-   "source": "页索引 dword 后 4B 无访问（复核 P1-2 指出的未用余量）",
-   "name_note": "保留留白（#163 §2.1）：0x60 m_nCurPage 与 0x68 item 路径缓冲之间的 4B 余量；18 个方法体扫描面 0 写/0 读，全库同偏移命中均属别类 ⇒ 未用余量，不定名。"
-  },
-  "0x68": {
-   "name": "m_equipItemPathBuf",
-   "type": "char[232]",
-   "evidence_level": "C",
-   "source": "8 处 `lea e?,[esi+68h]` 作为 `Item\\%s%s.pol/.tga` 拼接缓冲（#77 段2 行为列）；长度按到 0x150 边界"
-  },
-  "0x150": {
-   "name": "m_SelNum",
-   "type": "int",
-   "evidence_level": "unverified",
-   "source": "annotation | 零访问分型20261120: EquipUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)"
-  },
-  "0x154": {
-   "name": "m_ListNum",
-   "type": "int *",
-   "evidence_level": "unverified",
-   "source": "annotation | 零访问分型20261120: EquipUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)"
-  },
-  "0x158": {
-   "name": "m_x",
-   "type": "int",
-   "evidence_level": "unverified",
-   "source": "annotation | 零访问分型20261120: EquipUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)"
-  },
-  "0x15c": {
-   "name": "m_y",
-   "type": "int",
-   "evidence_level": "unverified",
-   "source": "annotation | 零访问分型20261120: EquipUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)"
-  },
-  "0x160": {
-   "name": "m_Sum",
-   "type": "int",
-   "evidence_level": "unverified",
-   "source": "annotation | 零访问分型20261120: EquipUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)"
-  },
-  "0x164": {
-   "name": "i",
-   "type": "int",
-   "evidence_level": "unverified",
-   "source": "annotation | 零访问分型20261120: EquipUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)"
-  },
-  "0x168": {
-   "name": "j",
-   "type": "int",
-   "evidence_level": "unverified",
-   "source": "annotation"
-  },
-  "0x16c": {
-   "name": "k",
-   "type": "int",
-   "evidence_level": "unverified",
-   "source": "annotation"
-  },
-  "0x170": {
-   "name": "_isCreatable",
-   "type": "unsigned char",
-   "evidence_level": "unverified",
-   "source": "annotation"
-  },
-  "0x171": {
-   "name": "m_unk_0x171",
-   "type": "unsigned char[3]",
-   "evidence_level": "A",
-   "source": "ctor 无写点；0x174 前对齐",
-   "name_note": "保留留白（#163 §2.2）：0x170 _isCreatable(uchar) 与 0x174 _flashSpeed(float) 之间的 3B 对齐 pad（float 需 4B 对齐）；扫描面 0 命中。"
-  },
-  "0x174": {
-   "name": "_flashSpeed",
-   "type": "float",
-   "evidence_level": "unverified",
-   "source": "annotation"
-  },
-  "0x178": {
-   "name": "m_EquipData",
-   "type": "st_Manager",
-   "evidence_level": "unverified",
-   "source": "annotation"
-  },
-  "0x26c": {
-   "name": "m_unk_0x26c",
-   "type": "unsigned char[16]",
-   "evidence_level": "A",
-   "source": "ctor 写 `[esi+26Ch..274h]`（bl/dword）+ `[270h]`，结构未证按字节留白",
-   "name_note": "保留留白（#163 §2.3）：16B 内 26C byte 标志（OnMessage L235322 `mov byte ptr [esi+26Ch],1`）、270 byte ctor 清 0、274 int 记录下标（A 级，未拆）、279 byte ctor 清 0；类内对 26C 无读点 ⇒ 整段不定名。字段 evidence_level=A 为落位前遗留值，按 §2.2 以 C 为准，本卡不改该字段。"
-  },
-  "0x27c": {
-   "name": "m_unk_0x27c",
-   "type": "int[4]",
-   "evidence_level": "A",
-   "source": "ctor `[27Ch/280h/284h/288h]` 四个 dword 清 0",
-   "name_note": "保留留白（#163 §2.4/§2.1）：16B 内 0x27C 槽位游标（NavigateSlots L234437 夹取 5、OnMessage 5 处读，A-）、0x280/0x288 仅 ctor 清 0（C）、0x284 页内记录下标（OnMessage 15 处 imul 131Ch 作索引，B+）；拆分方案见 §2.1，本卡不改布局、不拆成员。"
-  },
-  "0x28c": {
-   "name": "m_unk_0x28c",
-   "type": "unsigned char[8]",
-   "evidence_level": "A",
-   "source": "ctor 写 `[28Dh/28Eh/28Fh]` 与 `[290h]`",
-   "name_note": "保留留白（#163 §2.5）：8B 内 28C byte 为抑制同步标志（ctor 清 0；OnMessage L234788/234955/234983 写、L234991/235303/235312 读，非 0 时跳过 sub_49A360/SetGroupVisible），28D–28F 三 byte 与 290 int 有独立子字段；语义仅一处分支成立 ⇒ 保留 m_unk_ 形。"
-  },
-  "0x294": {
-   "name": "m_unk_0x294",
-   "type": "UIFrameContainer",
-   "evidence_level": "A",
-   "source": "#41 §4 段3；ctor L223665 `lea [esi+294h]`+sub_4422E0"
-  },
-  "0x32c": {
-   "name": "m_unk_0x32c",
-   "type": "UIFrameContainer",
-   "evidence_level": "A",
-   "source": "#41 §4 段4；L223682+sub_4422E0"
-  },
-  "0x3c4": {
-   "name": "m_unk_0x3c4",
-   "type": "UIFrameContainer",
-   "evidence_level": "A",
-   "source": "#41 §4 段5；L223685+sub_4422E0"
-  },
-  "0x45c": {
-   "name": "m_sharedTabBarBlock",
-   "type": "unsigned char[3720]",
-   "evidence_level": "A",
-   "source": "共用层整块 0x45C–0x12E4（#77 §3：3 StpBar+9 页签+Effect+16B 状态），本类不得命名子件；A5 sub_4993D0 以宿主为 this 写入"
-  },
   "0x12e4": {
-   "name": "m_unk_0x12e4",
-   "type": "UIFrameContainer",
    "evidence_level": "A",
-   "source": "#41 §4 段12；L223727+sub_4422E0"
+   "name": "m_unk_0x12e4",
+   "source": "#41 §4 段12；L223727+sub_4422E0",
+   "type": "UIFrameContainer"
   },
   "0x137c": {
+   "evidence_level": "A",
    "name": "m_unk_0x137c",
-   "type": "UIFrameContainer",
-   "evidence_level": "A",
-   "source": "#41 §4 段13；L223730+sub_4422E0"
-  },
-  "0x1414": {
-   "name": "m_par",
-   "type": "UIParticle[128]",
-   "evidence_level": "A",
-   "source": "保留既有名；ctor L223736 `lea [esi+1414h]`+??_L(248h,80h)"
+   "source": "#41 §4 段13；L223730+sub_4422E0",
+   "type": "UIFrameContainer"
   },
   "0x13814": {
-   "name": "m_par2",
-   "type": "UIParticle[128]",
    "evidence_level": "A",
-   "source": "保留既有名；ctor L223744"
+   "name": "m_par2",
+   "source": "保留既有名；ctor L223744",
+   "type": "UIParticle[128]"
+  },
+  "0x1414": {
+   "evidence_level": "A",
+   "name": "m_par",
+   "source": "保留既有名；ctor L223736 `lea [esi+1414h]`+??_L(248h,80h)",
+   "type": "UIParticle[128]"
+  },
+  "0x150": {
+   "evidence_level": "unverified",
+   "name": "m_SelNum",
+   "source": "annotation | 零访问分型20261120: EquipUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "int"
+  },
+  "0x154": {
+   "evidence_level": "unverified",
+   "name": "m_ListNum",
+   "source": "annotation | 零访问分型20261120: EquipUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "int *"
+  },
+  "0x158": {
+   "evidence_level": "unverified",
+   "name": "m_x",
+   "source": "annotation | 零访问分型20261120: EquipUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "int"
+  },
+  "0x15c": {
+   "evidence_level": "unverified",
+   "name": "m_y",
+   "source": "annotation | 零访问分型20261120: EquipUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "int"
+  },
+  "0x160": {
+   "evidence_level": "unverified",
+   "name": "m_Sum",
+   "source": "annotation | 零访问分型20261120: EquipUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "int"
+  },
+  "0x164": {
+   "evidence_level": "unverified",
+   "name": "i",
+   "source": "annotation | 零访问分型20261120: EquipUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "int"
+  },
+  "0x168": {
+   "evidence_level": "unverified",
+   "name": "j",
+   "source": "annotation",
+   "type": "int"
+  },
+  "0x16c": {
+   "evidence_level": "unverified",
+   "name": "k",
+   "source": "annotation",
+   "type": "int"
+  },
+  "0x170": {
+   "evidence_level": "unverified",
+   "name": "_isCreatable",
+   "source": "annotation",
+   "type": "unsigned char"
+  },
+  "0x171": {
+   "evidence_level": "A",
+   "name": "m_unk_0x171",
+   "name_note": "保留留白（#163 §2.2）：0x170 _isCreatable(uchar) 与 0x174 _flashSpeed(float) 之间的 3B 对齐 pad（float 需 4B 对齐）；扫描面 0 命中。",
+   "source": "ctor 无写点；0x174 前对齐",
+   "type": "unsigned char[3]"
+  },
+  "0x174": {
+   "evidence_level": "unverified",
+   "name": "_flashSpeed",
+   "source": "annotation",
+   "type": "float"
+  },
+  "0x178": {
+   "evidence_level": "unverified",
+   "name": "m_EquipData",
+   "source": "annotation",
+   "type": "st_Manager"
   },
   "0x25c14": {
-   "name": "m_equipEffectState",
-   "type": "unsigned char[128]",
    "evidence_level": "A",
-   "source": "0x25C14–0x25C94：ctor 无写点，OnMessage 33 处/Render 5 处访问（#77 段16 行为列）"
+   "name": "m_equipEffectState",
+   "source": "0x25C14–0x25C94：ctor 无写点，OnMessage 33 处/Render 5 处访问（#77 段16 行为列）",
+   "type": "unsigned char[128]"
   },
   "0x25c94": {
-   "name": "m_equipEffectTail",
-   "type": "int[3]",
    "evidence_level": "A",
-   "source": "ctor 尾部 `lea ecx,[esi+25C94h]` + `mov [ecx]/[ecx+4]` 清 0 + `mov [esi+25C9Ch],ebx`"
+   "name": "m_equipEffectTail",
+   "source": "ctor 尾部 `lea ecx,[esi+25C94h]` + `mov [ecx]/[ecx+4]` 清 0 + `mov [esi+25C9Ch],ebx`",
+   "type": "int[3]"
   },
   "0x25ca0": {
-   "name": "m_equipRoleDialog",
-   "type": "UIRoleDialog",
    "evidence_level": "A",
-   "source": "#41 §4 段17 / #67 G2；ctor L223749+sub_4A12F0；尺寸三证见 #77 §2.2"
+   "name": "m_equipRoleDialog",
+   "source": "#41 §4 段17 / #67 G2；ctor L223749+sub_4A12F0；尺寸三证见 #77 §2.2",
+   "type": "UIRoleDialog"
   },
   "0x261f8": {
-   "name": "m_equipRecords",
-   "type": "unsigned char[5][4892]",
    "evidence_level": "A",
-   "source": "#41 §4 段18：`??_L(261F8,131Ch,5,sub_498C90,sub_498E60)` ⇒ 5×0x131C 记录；元素字段未证，按记录数组留白（禁单块 uchar[24460]）"
+   "name": "m_equipRecords",
+   "source": "#41 §4 段18：`??_L(261F8,131Ch,5,sub_498C90,sub_498E60)` ⇒ 5×0x131C 记录；元素字段未证，按记录数组留白（禁单块 uchar[24460]）",
+   "type": "unsigned char[5][4892]"
+  },
+  "0x26c": {
+   "evidence_level": "A",
+   "name": "m_unk_0x26c",
+   "name_note": "保留留白（#163 §2.3）：16B 内 26C byte 标志（OnMessage L235322 `mov byte ptr [esi+26Ch],1`）、270 byte ctor 清 0、274 int 记录下标（A 级，未拆）、279 byte ctor 清 0；类内对 26C 无读点 ⇒ 整段不定名。字段 evidence_level=A 为落位前遗留值，按 §2.2 以 C 为准，本卡不改该字段。",
+   "source": "ctor 写 `[esi+26Ch..274h]`（bl/dword）+ `[270h]`，结构未证按字节留白",
+   "type": "unsigned char[16]"
+  },
+  "0x27c": {
+   "evidence_level": "A",
+   "name": "m_unk_0x27c",
+   "name_note": "保留留白（#163 §2.4/§2.1）：16B 内 0x27C 槽位游标（NavigateSlots L234437 夹取 5、OnMessage 5 处读，A-）、0x280/0x288 仅 ctor 清 0（C）、0x284 页内记录下标（OnMessage 15 处 imul 131Ch 作索引，B+）；拆分方案见 §2.1，本卡不改布局、不拆成员。",
+   "source": "ctor `[27Ch/280h/284h/288h]` 四个 dword 清 0",
+   "type": "int[4]"
+  },
+  "0x28c": {
+   "evidence_level": "A",
+   "name": "m_unk_0x28c",
+   "name_note": "保留留白（#163 §2.5）：8B 内 28C byte 为抑制同步标志（ctor 清 0；OnMessage L234788/234955/234983 写、L234991/235303/235312 读，非 0 时跳过 sub_49A360/SetGroupVisible），28D–28F 三 byte 与 290 int 有独立子字段；语义仅一处分支成立 ⇒ 保留 m_unk_ 形。",
+   "source": "ctor 写 `[28Dh/28Eh/28Fh]` 与 `[290h]`",
+   "type": "unsigned char[8]"
+  },
+  "0x294": {
+   "evidence_level": "A",
+   "name": "m_unk_0x294",
+   "source": "#41 §4 段3；ctor L223665 `lea [esi+294h]`+sub_4422E0",
+   "type": "UIFrameContainer"
   },
   "0x2c184": {
-   "name": "m_unk_0x2c184",
-   "type": "UIFrameContainer",
    "evidence_level": "A",
-   "source": "#41 §4 段19；L223760"
+   "name": "m_unk_0x2c184",
+   "source": "#41 §4 段19；L223760",
+   "type": "UIFrameContainer"
   },
   "0x2c21c": {
-   "name": "m_unk_0x2c21c",
-   "type": "UIFrameContainer",
    "evidence_level": "A",
-   "source": "#41 §4 段20；L223763"
+   "name": "m_unk_0x2c21c",
+   "source": "#41 §4 段20；L223763",
+   "type": "UIFrameContainer"
   },
   "0x2c2b4": {
-   "name": "m_unk_0x2c2b4",
-   "type": "UIFrameContainer",
    "evidence_level": "A",
-   "source": "#41 §4 段21；L223766"
+   "name": "m_unk_0x2c2b4",
+   "source": "#41 §4 段21；L223766",
+   "type": "UIFrameContainer"
   },
   "0x2c34c": {
-   "name": "m_unk_0x2c34c",
-   "type": "unsigned char[16]",
    "evidence_level": "A",
+   "name": "m_unk_0x2c34c",
+   "name_note": "保留留白（#163 §2.6）：0x2C2B4 容器（152B）结束到 0x2C35C 容器起点之间的 16B 对齐间隙；本类 0 命中、无构造。",
    "source": "对齐间隙 16B（#41 §4 段22），无构造；给显式成员以消洞",
-   "name_note": "保留留白（#163 §2.6）：0x2C2B4 容器（152B）结束到 0x2C35C 容器起点之间的 16B 对齐间隙；本类 0 命中、无构造。"
+   "type": "unsigned char[16]"
   },
   "0x2c35c": {
-   "name": "m_unk_0x2c35c",
-   "type": "UIFrameContainer",
    "evidence_level": "A",
-   "source": "#41 §4 段23；L223769"
+   "name": "m_unk_0x2c35c",
+   "source": "#41 §4 段23；L223769",
+   "type": "UIFrameContainer"
   },
   "0x2c3f4": {
-   "name": "m_unk_0x2c3f4",
-   "type": "UIFrameContainer",
    "evidence_level": "A",
-   "source": "#41 §4 段24；L223772"
+   "name": "m_unk_0x2c3f4",
+   "source": "#41 §4 段24；L223772",
+   "type": "UIFrameContainer"
   },
   "0x2c48c": {
-   "name": "m_equipPageButtons",
-   "type": "unsigned char[6][344]",
    "evidence_level": "A",
-   "source": "#41 §4 段25 / #63 C7：`??_L(2C48C,158h,6,sub_43A770,sub_43A810)` ⇒ 6×344 元素数组；元素表 0x56AC70 与 UIButton(0x56AD64) 不同 ⇒ 不造类，按元素数组留白"
+   "name": "m_equipPageButtons",
+   "source": "#41 §4 段25 / #63 C7：`??_L(2C48C,158h,6,sub_43A770,sub_43A810)` ⇒ 6×344 元素数组；元素表 0x56AC70 与 UIButton(0x56AD64) 不同 ⇒ 不造类，按元素数组留白",
+   "type": "unsigned char[6][344]"
   },
   "0x2cc9c": {
-   "name": "m_Pushbtn",
-   "type": "UIPushButton[6]",
    "evidence_level": "A",
-   "source": "保留既有名；#41 §4 段26"
+   "name": "m_Pushbtn",
+   "source": "保留既有名；#41 §4 段26",
+   "type": "UIPushButton[6]"
   },
   "0x2d26c": {
-   "name": "m_unk_0x2d26c",
-   "type": "UIFrameContainer",
    "evidence_level": "A",
-   "source": "#41 §4 段27；L223791"
+   "name": "m_unk_0x2d26c",
+   "source": "#41 §4 段27；L223791",
+   "type": "UIFrameContainer"
   },
   "0x2d304": {
-   "name": "m_equipFlexBar",
-   "type": "UIFlexBar",
    "evidence_level": "A",
+   "name": "m_equipFlexBar",
+   "name_note": "84B 控件按 ctor sub_43D830 几何命名；UIFlexBar 语义未证（#41 §9-4）",
    "source": "#41 §4 段28；L223794+sub_43D830（84B）；类名 UIFlexBar 为几何名，语义未证（报告 §已知债）",
-   "name_note": "84B 控件按 ctor sub_43D830 几何命名；UIFlexBar 语义未证（#41 §9-4）"
+   "type": "UIFlexBar"
   },
   "0x2d358": {
-   "name": "m_unk_0x2d358",
-   "type": "UIFrameContainer",
    "evidence_level": "A",
-   "source": "#41 §4 段29；L223797"
+   "name": "m_unk_0x2d358",
+   "source": "#41 §4 段29；L223797",
+   "type": "UIFrameContainer"
   },
   "0x2d3f0": {
-   "name": "m_Frames",
-   "type": "UIFrameContainer[12]",
    "evidence_level": "A",
-   "source": "保留既有名；#41 §4 段30"
+   "name": "m_Frames",
+   "source": "保留既有名；#41 §4 段30",
+   "type": "UIFrameContainer[12]"
   },
   "0x2db10": {
-   "name": "m_equipDialogs",
-   "type": "unsigned char[6][1208]",
    "evidence_level": "A",
-   "source": "#41 §4 段31 / #67 G3：6×1208B（ctor sub_43DFC0 ×6，步长0x4B8）；元素类未登记（vtable 0x56AD40），按记录数组留白，禁单块 uchar[7248]"
+   "name": "m_equipDialogs",
+   "source": "#41 §4 段31 / #67 G3：6×1208B（ctor sub_43DFC0 ×6，步长0x4B8）；元素类未登记（vtable 0x56AD40），按记录数组留白，禁单块 uchar[7248]",
+   "type": "unsigned char[6][1208]"
   },
   "0x2f760": {
-   "name": "m_Player",
-   "type": "tagPlayerSet[5]",
    "evidence_level": "A",
-   "source": "保留既有名；#41 §4 段32"
+   "name": "m_Player",
+   "source": "保留既有名；#41 §4 段32",
+   "type": "tagPlayerSet[5]"
   },
   "0x2f864": {
-   "name": "m_equipSlotRects",
-   "type": "tagRECT[5]",
    "evidence_level": "A",
-   "source": "复核 P1-4：L225994–226002 写 left/top/right/bottom（idx 0..4），L234652–234665 以 [esi+60h] 页索引读 ⇒ 5×16B"
+   "name": "m_equipSlotRects",
+   "source": "复核 P1-4：L225994–226002 写 left/top/right/bottom（idx 0..4），L234652–234665 以 [esi+60h] 页索引读 ⇒ 5×16B",
+   "type": "tagRECT[5]"
   },
   "0x2f8b4": {
-   "name": "m_unk_0x2f8b4",
-   "type": "unsigned char[16]",
    "evidence_level": "A",
+   "name": "m_unk_0x2f8b4",
+   "name_note": "保留留白（#163 §2.7）：0x2F864 tagRECT[5] 之后、0x2F8C4 三按钮数组之前的 16B 尾部余量；本类 0 命中、无构造。",
    "source": "0x2F8B4–0x2F8C4：上列 5 个 RECT 未用的 16B 余量（复核 P1-4）",
-   "name_note": "保留留白（#163 §2.7）：0x2F864 tagRECT[5] 之后、0x2F8C4 三按钮数组之前的 16B 尾部余量；本类 0 命中、无构造。"
+   "type": "unsigned char[16]"
   },
   "0x2f8c4": {
-   "name": "m_equipActionButtons",
-   "type": "unsigned char[3][344]",
    "evidence_level": "A",
-   "source": "#41 §4 段34：三次 sub_43A770（表 0x56AC70 未注解族）⇒ 3×344 元素数组，不造类"
+   "name": "m_equipActionButtons",
+   "source": "#41 §4 段34：三次 sub_43A770（表 0x56AC70 未注解族）⇒ 3×344 元素数组，不造类",
+   "type": "unsigned char[3][344]"
   },
   "0x2fccc": {
-   "name": "m_equipSentinel",
-   "type": "int",
    "evidence_level": "A",
-   "source": "ctor `mov dword ptr [esi+2FCCCh], 0FFFFFFFFh`（-1 哨兵/索引）"
+   "name": "m_equipSentinel",
+   "source": "ctor `mov dword ptr [esi+2FCCCh], 0FFFFFFFFh`（-1 哨兵/索引）",
+   "type": "int"
   },
   "0x2fcd0": {
-   "name": "m_equipGauge",
-   "type": "UI3DCtrl",
    "evidence_level": "A",
-   "source": "#41 §4 段36；L223843+sub_439030；类名 UI3DCtrl（vtable 0x56AC20）"
+   "name": "m_equipGauge",
+   "source": "#41 §4 段36；L223843+sub_439030；类名 UI3DCtrl（vtable 0x56AC20）",
+   "type": "UI3DCtrl"
   },
   "0x2fe04": {
-   "name": "m_par3",
-   "type": "UIParticle[60]",
    "evidence_level": "A",
-   "source": "保留既有名；#41 §4 段37"
+   "name": "m_par3",
+   "source": "保留既有名；#41 §4 段37",
+   "type": "UIParticle[60]"
+  },
+  "0x32c": {
+   "evidence_level": "A",
+   "name": "m_unk_0x32c",
+   "source": "#41 §4 段4；L223682+sub_4422E0",
+   "type": "UIFrameContainer"
   },
   "0x386e4": {
-   "name": "m_par4",
-   "type": "UIParticle[60]",
    "evidence_level": "A",
-   "source": "保留既有名；#41 §4 段38"
+   "name": "m_par4",
+   "source": "保留既有名；#41 §4 段38",
+   "type": "UIParticle[60]"
+  },
+  "0x3c4": {
+   "evidence_level": "A",
+   "name": "m_unk_0x3c4",
+   "source": "#41 §4 段5；L223685+sub_4422E0",
+   "type": "UIFrameContainer"
   },
   "0x40fc4": {
-   "name": "m_equipParticleRects",
-   "type": "tagRECT[5]",
    "evidence_level": "A",
+   "name": "m_equipParticleRects",
+   "name_note": "ctor/dtor 内无 40FC4h 写点（构造由运行期做）；消费点 L233970–233983 证明是活 RECT[5]，非空白",
    "source": "复核 P1-3：L225875–225881 写 left/top/right/bottom（idx 0..4），L233970–233983 按四边求中心 spawn 粒子；ctor/dtor 无写点属实，但它是活 RECT[5]",
-   "name_note": "ctor/dtor 内无 40FC4h 写点（构造由运行期做）；消费点 L233970–233983 证明是活 RECT[5]，非空白"
+   "type": "tagRECT[5]"
+  },
+  "0x45c": {
+   "evidence_level": "A",
+   "name": "m_sharedTabBarBlock",
+   "source": "共用层整块 0x45C–0x12E4（#77 §3：3 StpBar+9 页签+Effect+16B 状态），本类不得命名子件；A5 sub_4993D0 以宿主为 this 写入",
+   "type": "unsigned char[3720]"
+  },
+  "0x48": {
+   "evidence_level": "A-",
+   "name": "rc",
+   "source": "复核 P1-1：L233245–233266（sub_49F2E0，工厂 [2AFC4] 调用）写 left@0x48=0/top@0x4C=0/right@0x50=800/bottom@0x54=600 并整块传 sub_43DD60；同类 MainPropUI/LineupUI 0x48 均为 tagRECT",
+   "type": "tagRECT"
+  },
+  "0x58": {
+   "evidence_level": "A",
+   "name": "m_equipWndWidth",
+   "source": "ctor L223667 `mov dword ptr [esi+58h], 320h`（800）",
+   "type": "int"
+  },
+  "0x5c": {
+   "evidence_level": "A",
+   "name": "m_equipWndHeight",
+   "source": "ctor L223668 `mov dword ptr [esi+5Ch], 258h`（600）",
+   "type": "int"
+  },
+  "0x60": {
+   "evidence_level": "A",
+   "name": "m_nCurPage",
+   "source": "复核 P1-2：L234645 `eax=[esi+60h]` 作页索引（×0x131C 记录/×16 RECT），L234826 OnMessage 写，L226221/226261/226270 页循环读写",
+   "type": "int"
+  },
+  "0x64": {
+   "evidence_level": "A",
+   "name": "m_unk_0x64",
+   "name_note": "保留留白（#163 §2.1）：0x60 m_nCurPage 与 0x68 item 路径缓冲之间的 4B 余量；18 个方法体扫描面 0 写/0 读，全库同偏移命中均属别类 ⇒ 未用余量，不定名。",
+   "source": "页索引 dword 后 4B 无访问（复核 P1-2 指出的未用余量）",
+   "type": "unsigned char[4]"
+  },
+  "0x68": {
+   "evidence_level": "C",
+   "name": "m_equipItemPathBuf",
+   "source": "8 处 `lea e?,[esi+68h]` 作为 `Item\\%s%s.pol/.tga` 拼接缓冲（#77 段2 行为列）；长度按到 0x150 边界",
+   "type": "char[232]"
+  }
+ },
+ "known_methods": {
+  "EquipUI": {
+   "address": "0x00498820",
+   "name": "EquipUI",
+   "signature": "void __thiscall ()",
+   "source": "manual:N13b 消解 20261122——语料限定引用 EquipUI, 注解 methods 直通依赖显式化为 known_methods 记录"
   }
  },
  "methods": {
-  "0x005137ef": {
-   "name": "ControlDealBTWnd",
-   "source": "pdb",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "uchar",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ControlDealBTWn"
-  },
-  "0x004a4220": {
-   "name": "Init",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00498820": {
-   "name": "EquipUI",
-   "type": "skip",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
-   "source": "| [ctor 名形核对 2026-10-16] 名 ctor/ctor_addr ⇒ EquipUI（ctor 名形=类名）：A 级 refs ??0UIListBox/??0UIRoleDialog/??0UI3DCtrl（成员 ctor）；idapro decompile session b1a7a222 零多余参 __thiscall | [签名层正交治理 2026-10-16] A返回型占位：int __thiscall() ⇒ void __thiscall()（ctor 无返回型；emit_headers:2565 is_ctor 丢返回型=生成物零影响·假参除外）A级：分类refs ??0UIListBox/??0UIRoleDialog/??0UI3DCtrl",
-   "evidence_level": "A",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "ctor"
-   ],
-   "flags_evidence": "IDA名字形态=EquipUI(??0构造); decomp文件=EquipUI_EquipUIvoid_00498820 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
-  "0x00499030": {
-   "name": "~EquipUI",
-   "type": "skip",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
-   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 EquipUI 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 ~EquipUI。refs: ?Reset@PalScript@@QAEXXZ ?Destroy2@UICaption@@QAEXXZ ?DeleteRow@UIListBox@@QAEXXZ ?_UIFram",
-   "evidence_level": "A",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=~EquipUI(??1/??_G析构族); decomp文件=EquipUI_~EquipUIvoid_00499030 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
   "0x00494040": {
-   "name": "UpdateSlot",
    "evidence_level": "unverified",
+   "name": "UpdateSlot",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nSlotIdx"
+      "name": "nSlotIdx",
+      "type": "int"
      },
      {
-      "type": "int",
-      "name": "nItemID"
+      "name": "nItemID",
+      "type": "int"
      },
      {
-      "type": "int",
-      "name": "nCount"
+      "name": "nCount",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(UpdateSlot): in"
   },
-  "0x00494d70": {
-   "name": "HandleInput",
+  "0x00494250": {
    "evidence_level": "unverified",
+   "name": "ResetProgressList",
    "sig_model": {
-    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "source": " | [W2 CScreenMode 退役·阶段二 2026-11-25] 邻域分析迁移: 地址夹于 EquipUI 方法间(距离<300B=编译单元聚合=真主强信号)。原 CScreenMode 归属=垃圾罐误标。"
+  },
+  "0x00494d70": {
+   "evidence_level": "unverified",
+   "name": "HandleInput",
+   "sig_model": {
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nInputID"
+      "name": "nInputID",
+      "type": "int"
      },
      {
-      "type": "int",
-      "name": "nParam"
+      "name": "nParam",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(HandleInput): i"
   },
-  "0x0049f9b0": {
-   "name": "SetGroupVisible",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "unsigned char",
-      "name": "bVisible"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetGroupVisible): int(int,unsigned int); 原注解2026-11-18 mangle硬真值定谳(HE): int(unsigned"
-  },
-  "0x0049fbe0": {
-   "name": "UpdateDisplay",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "BOOL",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nPage"
-     },
-     {
-      "type": "int",
-      "name": "nSlot"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(UpdateDisplay): int(int,int,int); 原注解无"
-  },
-  "0x0049fa10": {
-   "name": "InitParticleEffects",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(InitParticleEffects): int(int,int); 原注解无"
-  },
-  "0x004a0370": {
-   "name": "OnMessage",
-   "ordinal": 6,
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": null
-     },
-     {
-      "type": "unsigned int",
-      "name": null
-     },
-     {
-      "type": "int",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": " | C9sig基锚定20261117→int __thiscall(int nVal, unsigned int, int nVal2)(基=UIWnd) | C9name定谳20261117→OnMessage: 体switch dispatch; 链律(slot6位); sig同步基形int(int,int,int); 原名HandleEquipEvent留档 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 标签基锚20261117→int __thiscall(int nVal, int, int nVal2) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | 标签基锚二遍20261117→int __thiscall(int, unsigned int, int)",
+  "0x00498820": {
+   "evidence_level": "A",
    "flags": [
-    "override"
+    "ctor"
    ],
-   "override_of": "0x00445d10",
-   "flags_evidence": "同名+同归一签名(int,unsignedint,int)+基槽0x00445d10(UIWnd)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un",
-   "lvars_evidence": "buf[16] dword 读出=指针, 下标走查→指针型",
-   "source": " | [2026-11-25] v36/v33 C2440/C2110 挂账: 先考证成员注解层(buf/m_EquipData 型)能否让 hexrays 自然推断整型, lvar 标注需用户审批。",
-   "lvars": {
-    "v33": "unsigned int",
-    "v36": "unsigned int"
+   "flags_evidence": "IDA名字形态=EquipUI(??0构造); decomp文件=EquipUI_EquipUIvoid_00498820 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "name": "EquipUI",
+   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    },
-   "lvars_source": "[L-VAR 2026-11-25 用户批准] v33/v36: buf[16] 循环下标(eax 复用), hexrays eax 寄存器支配合并(CScreenMode* 指针流 v26-v30/Instance 同寄存器)致指针型误推断——成员层无解(buf 混用裸缓冲:buf[24]×32 字符串 vs DWORD 槽×38, char[256] 忠实), L-VAR 唯一精确通道(BuildCollisionMesh pVal:_WORD 2026-11-22 先例)。效果实测: EquipUI 9→2 错(C2440×4/C2110×2 全消)。"
+   "source": "| [ctor 名形核对 2026-10-16] 名 ctor/ctor_addr ⇒ EquipUI（ctor 名形=类名）：A 级 refs ??0UIListBox/??0UIRoleDialog/??0UI3DCtrl（成员 ctor）；idapro decompile session b1a7a222 零多余参 __thiscall | [签名层正交治理 2026-10-16] A返回型占位：int __thiscall() ⇒ void __thiscall()（ctor 无返回型；emit_headers:2565 is_ctor 丢返回型=生成物零影响·假参除外）A级：分类refs ??0UIListBox/??0UIRoleDialog/??0UI3DCtrl",
+   "type": "exclude"
   },
   "0x00498c70": {
-   "name": "~EquipUI",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic | [N20b 修复 20261122] 解除压制: deleted-form ABI 删除式可当定义源——??1/??_G 载体恢复(类级载体全空债务清偿)",
-   "ordinal": 5,
-   "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=EquipUI（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56E170）",
    "evidence_level": "A",
-   "sig_model": {
-    "return": "void *",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "char",
-      "name": "pData"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
    "flags": [
     "dtor",
     "deleting"
    ],
    "flags_evidence": "IDA名字形态=_scalar_dtor_8C70(??1/??_G析构族); decomp文件=EquipUI_scalar_dtor_8C70UIWnd_char_00498c70 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。",
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x0049fe00": {
-   "name": "Render",
-   "_misattrib_evidence": "max_offset=231140>class_size=1208",
-   "ordinal": 1,
-   "evidence_level": "chain_unified",
+   "name": "~EquipUI",
+   "ordinal": 5,
+   "reason": "compiler-generated ctor/dtor/thunk, not game logic | [N20b 修复 20261122] 解除压制: deleted-form ABI 删除式可当定义源——??1/??_G 载体恢复(类级载体全空债务清偿)",
    "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": "C9级联正名20261116: slot1位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名Render(基类同槽); 原名RenderEffects=体读数命名 | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x0043ddf0",
-   "flags_evidence": "sig_model同名+同参数结构()+基槽0x0043ddf0(UIListBox) 2026-11-17 机械推导(sig退役后纯结构化判定)"
-  },
-  "0x0049e840": {
-   "name": "SetSubTab2",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "unsigned __int8",
-      "name": "nTab"
+      "name": "pData",
+      "type": "char"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void *",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
+   "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=EquipUI（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56E170）"
+  },
+  "0x00499030": {
+   "evidence_level": "A",
+   "flags": [
+    "dtor"
+   ],
+   "flags_evidence": "IDA名字形态=~EquipUI(??1/??_G析构族); decomp文件=EquipUI_~EquipUIvoid_00499030 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "name": "~EquipUI",
+   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 EquipUI 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 ~EquipUI。refs: ?Reset@PalScript@@QAEXXZ ?Destroy2@UICaption@@QAEXXZ ?DeleteRow@UIListBox@@QAEXXZ ?_UIFram",
+   "type": "exclude"
+  },
+  "0x0049e840": {
+   "evidence_level": "unverified",
+   "name": "SetSubTab2",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nTab",
+      "type": "unsigned __int8"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(SetSubTab2): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
   },
-  "0x0049ff90": {
-   "name": "NavigateSlots",
-   "source": "| [T129] 同名消歧：@0x49FF90 全函数体（2302 字符）调用簇=EquipUI::FindNextSlot/FindPrevSlot（槽位导航）+ 成员 m_EquipData ⇒ 语义名 NavigateSlots（禁伪语义 ✓ 调用簇证据）；@0x494D70 HandleInput 保留（18370 字符大形=输入处理）",
+  "0x0049f9b0": {
    "evidence_level": "unverified",
+   "name": "SetGroupVisible",
    "sig_model": {
-    "return": "char",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004a00b0": {
-   "name": "Update",
-   "ordinal": 2,
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "BOOL",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": null
-     },
-     {
-      "type": "int",
-      "name": null
+      "name": "bVisible",
+      "type": "unsigned char"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    },
-   "name_note": " | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetGroupVisible): int(int,unsigned int); 原注解2026-11-18 mangle硬真值定谳(HE): int(unsigned"
+  },
+  "0x0049fa10": {
+   "evidence_level": "unverified",
+   "name": "InitParticleEffects",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nVal",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(InitParticleEffects): int(int,int); 原注解无"
+  },
+  "0x0049fbe0": {
+   "evidence_level": "unverified",
+   "name": "UpdateDisplay",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nPage",
+      "type": "int"
+     },
+     {
+      "name": "nSlot",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "BOOL",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(UpdateDisplay): int(int,int,int); 原注解无"
+  },
+  "0x0049fe00": {
+   "_misattrib_evidence": "max_offset=231140>class_size=1208",
+   "evidence_level": "chain_unified",
    "flags": [
     "override"
    ],
-   "override_of": "0x00445c60",
-   "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x00445c60(UIWnd)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "flags_evidence": "sig_model同名+同参数结构()+基槽0x0043ddf0(UIListBox) 2026-11-17 机械推导(sig退役后纯结构化判定)",
+   "name": "Render",
+   "name_note": "C9级联正名20261116: slot1位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名Render(基类同槽); 原名RenderEffects=体读数命名 | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
+   "ordinal": 1,
+   "override_of": "0x0043ddf0",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
   },
   "0x0049ff30": {
-   "name": "FindNextSlot",
    "evidence_level": "unverified",
+   "name": "FindNextSlot",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int *",
-      "name": "pCounter"
+      "name": "pCounter",
+      "type": "int *"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(FindNextSlot): int(int,int *); 原注解2026-11-18 mangle硬真值定谳(HPAH): int(int *)"
   },
   "0x0049ff60": {
-   "name": "FindPrevSlot",
    "evidence_level": "unverified",
+   "name": "FindPrevSlot",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int *",
-      "name": "pCounter"
+      "name": "pCounter",
+      "type": "int *"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(FindPrevSlot): int(int,int *); 原注解2026-11-18 mangle硬真值定谳(HPAH): int(int *)"
   },
-  "0x00494250": {
-   "name": "ResetProgressList",
+  "0x0049ff90": {
    "evidence_level": "unverified",
+   "name": "NavigateSlots",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "char",
+    "varargs": false
    },
-   "source": " | [W2 CScreenMode 退役·阶段二 2026-11-25] 邻域分析迁移: 地址夹于 EquipUI 方法间(距离<300B=编译单元聚合=真主强信号)。原 CScreenMode 归属=垃圾罐误标。"
+   "source": "| [T129] 同名消歧：@0x49FF90 全函数体（2302 字符）调用簇=EquipUI::FindNextSlot/FindPrevSlot（槽位导航）+ 成员 m_EquipData ⇒ 语义名 NavigateSlots（禁伪语义 ✓ 调用簇证据）；@0x494D70 HandleInput 保留（18370 字符大形=输入处理）"
+  },
+  "0x004a00b0": {
+   "evidence_level": "chain_unified",
+   "flags": [
+    "override"
+   ],
+   "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x00445c60(UIWnd)注解签名匹配 2026-11-17 机械推导",
+   "name": "Update",
+   "name_note": " | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
+   "ordinal": 2,
+   "override_of": "0x00445c60",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": null,
+      "type": "int"
+     },
+     {
+      "name": null,
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "BOOL",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+  },
+  "0x004a0370": {
+   "evidence_level": "chain_unified",
+   "flags": [
+    "override"
+   ],
+   "flags_evidence": "同名+同归一签名(int,unsignedint,int)+基槽0x00445d10(UIWnd)注解签名匹配 2026-11-17 机械推导",
+   "lvars": {
+    "v33": "unsigned int",
+    "v36": "unsigned int"
+   },
+   "lvars_evidence": "buf[16] dword 读出=指针, 下标走查→指针型",
+   "lvars_source": "[L-VAR 2026-11-25 用户批准] v33/v36: buf[16] 循环下标(eax 复用), hexrays eax 寄存器支配合并(CScreenMode* 指针流 v26-v30/Instance 同寄存器)致指针型误推断——成员层无解(buf 混用裸缓冲:buf[24]×32 字符串 vs DWORD 槽×38, char[256] 忠实), L-VAR 唯一精确通道(BuildCollisionMesh pVal:_WORD 2026-11-22 先例)。效果实测: EquipUI 9→2 错(C2440×4/C2110×2 全消)。",
+   "name": "OnMessage",
+   "name_note": " | C9sig基锚定20261117→int __thiscall(int nVal, unsigned int, int nVal2)(基=UIWnd) | C9name定谳20261117→OnMessage: 体switch dispatch; 链律(slot6位); sig同步基形int(int,int,int); 原名HandleEquipEvent留档 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 标签基锚20261117→int __thiscall(int nVal, int, int nVal2) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | 标签基锚二遍20261117→int __thiscall(int, unsigned int, int)",
+   "ordinal": 6,
+   "override_of": "0x00445d10",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": null,
+      "type": "int"
+     },
+     {
+      "name": null,
+      "type": "unsigned int"
+     },
+     {
+      "name": null,
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un",
+   "source": " | [2026-11-25] v36/v33 C2440/C2110 挂账: 先考证成员注解层(buf/m_EquipData 型)能否让 hexrays 自然推断整型, lvar 标注需用户审批。"
+  },
+  "0x004a4220": {
+   "evidence_level": "unverified",
+   "name": "Init",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x005137ef": {
+   "evidence_level": "unverified",
+   "name": "ControlDealBTWnd",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": null,
+      "type": "uchar"
+     }
+    ],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ControlDealBTWn",
+   "source": "pdb"
   }
  },
+ "name": "EquipUI",
  "vtables": [
   {
    "addr": "0x0056e170",
    "base": "UIListBox",
+   "base_note": "ctor 首调 sub_43DCD0 写 UIListBox 表 0x56AD20；本表 0x56E170 槽3=0x43DE40 同 UIListBox（#41 §5）",
    "slots": [
     {
      "addr": "0x00445e70"
@@ -727,24 +744,7 @@
      "addr": "0x004a0370",
      "name": "OnMessage"
     }
-   ],
-   "base_note": "ctor 首调 sub_43DCD0 写 UIListBox 表 0x56AD20；本表 0x56E170 槽3=0x43DE40 同 UIListBox（#41 §5）"
+   ]
   }
- ],
- "base_size": 72,
- "bases": [
-  {
-   "name": "UIListBox",
-   "offset": 0
-  }
- ],
- "known_methods": {
-  "EquipUI": {
-   "name": "EquipUI",
-   "signature": "void __thiscall ()",
-   "address": "0x00498820",
-   "source": "manual:N13b 消解 20261122——语料限定引用 EquipUI, 注解 methods 直通依赖显式化为 known_methods 记录"
-  }
- },
- "binary_size_source": "ctor ??0EquipUI + push 0x41014 (EquipUI::Init [esi+0x2AFC4]) 编译器sizeof A级; 266KB大容器尾部+0x2AFB8..0x2AFD0七模块指针表 [2026-11-26 金表对账 probe_heap_alloc_census]"
+ ]
 }

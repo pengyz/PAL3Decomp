@@ -1,0 +1,1921 @@
+{
+ "meta": {
+  "task": "#143 命名第二批取证包（期望值21–40）",
+  "source": "data/status/naming_candidates_20261201.json members[20:40]（已按 expected_value 降序，前20与 top20 一致）",
+  "generated_at": "2026-12-01T01:38:00+08:00",
+  "zero_landing": true,
+  "pipeline_run": false
+ },
+ "summary": {
+  "total": 20,
+  "decision_counts": {
+   "可进批次": 0,
+   "需补探针": 17,
+   "不进批次": 3
+  },
+  "alignment_134": "20 条中 18 条属 #134 的 188 上限（T2/T3 且函数数≥2），2 条属 46 桶（PropUI 两条，类内无访问点）；188 是卡面上限，脚本口径为 187（差 1 条已在 #135 记录）。本批可进批次 0、需补探针 17、不进批次 3。",
+  "note": "可进批次 0 的含义：没有一条已同时具备「类型+语义+对象来源」的 A 级证据；17 条过了「访问函数≥2 且属自身类」门槛但缺语义/对象来源，需补探针。"
+ },
+ "packets": [
+  {
+   "rank": 21,
+   "cls": "RoleStatePanel",
+   "offset": "0x1120",
+   "placeholder_name": "m_unk_0x1120",
+   "candidate_name": null,
+   "candidate_name_status": "证不足不造名",
+   "candidate_direction": "arg:ResetContainerState",
+   "inferred_type": "UIFrameContainer（值成员，160B 量级）",
+   "inferred_width": "未判（洞内跨度未闭合）",
+   "access_functions": [
+    {
+     "function": "InitUIvoid",
+     "va": "0x004a1e40",
+     "decomp_path": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+     "decomp_line": 27,
+     "code": "ResetContainerState(&this->m_unk_0x1120);",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "~RoleStatePanelvoid",
+     "va": "0x004a2450",
+     "decomp_path": "asm/pal3/decomp/RoleStatePanel_~RoleStatePanelvoid_004a2450.json",
+     "decomp_line": 13,
+     "code": "UIFrameContainer::~UIFrameContainer(&this->m_unk_0x1120);",
+     "ops": [
+      "arg"
+     ]
+    }
+   ],
+   "object_source_proof": "ResetContainerState(&this->m_unk_0x1120);",
+   "a_level_check": "dtor 调 `UIFrameContainer::~UIFrameContainer(&this->off)`、InitUI 调 `ResetContainerState(&this->off)`，类型方向为 UIFrameContainer；名字语义尚无 A 级。",
+   "counterexample_risk": "若按「第 N 个 FrameContainer」命名会造伪语义；反例风险=同族其它偏移可能共用同一模板（须查 InitUI 的 id/rect/贴图分配点确认各自角色）。",
+   "expected_value": 0.383,
+   "access_function_count": 2,
+   "difference_vs_top20": "与 Top20 的 RoleStatePanel 0x2a8/0x11c8/0x1260/0x178/0x210/0x340/0x3d8/0x470 同族：同为 UIFrameContainer 值成员；本条是新偏移，独立性成立，但同族连续命名须先拿到各自语义（不可按序编号命名）。",
+   "decision": "需补探针",
+   "missing_evidence": "InitUI 里该成员的 SetRect/id/贴图赋值点；或 ctor 写 vtable 的具体槽位。",
+   "tier": "T2",
+   "function_count": 2,
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "asm_sites": [
+    {
+     "va": "0x4028a3",
+     "line_no": 2450,
+     "owner": "GRPinput",
+     "line": "4028a3:\tc7 82 20 11 00 00 8b \tmov    DWORD PTR [edx+0x1120],0x8b"
+    },
+    {
+     "va": "0x4492cd",
+     "line_no": 97400,
+     "owner": "CCBUIPanel",
+     "line": "4492cd:\t89 86 20 11 00 00    \tmov    DWORD PTR [esi+0x1120],eax"
+    },
+    {
+     "va": "0x48278c",
+     "line_no": 166151,
+     "owner": "LineupUI",
+     "line": "48278c:\tc7 86 20 11 00 00 94 \tmov    DWORD PTR [esi+0x1120],0x94"
+    }
+   ]
+  },
+  {
+   "rank": 22,
+   "cls": "RoleStatePanel",
+   "offset": "0x25b94",
+   "placeholder_name": "m_unk_0x25b94",
+   "candidate_name": null,
+   "candidate_name_status": "证不足不造名",
+   "candidate_direction": "arg:ResetContainerState",
+   "inferred_type": "UIFrameContainer（值成员，160B 量级）",
+   "inferred_width": "未判（洞内跨度未闭合）",
+   "access_functions": [
+    {
+     "function": "InitUIvoid",
+     "va": "0x004a1e40",
+     "decomp_path": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+     "decomp_line": 30,
+     "code": "ResetContainerState(&this->m_unk_0x25b94);",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "~RoleStatePanelvoid",
+     "va": "0x004a2450",
+     "decomp_path": "asm/pal3/decomp/RoleStatePanel_~RoleStatePanelvoid_004a2450.json",
+     "decomp_line": 10,
+     "code": "UIFrameContainer::~UIFrameContainer(&this->m_unk_0x25b94);",
+     "ops": [
+      "arg"
+     ]
+    }
+   ],
+   "object_source_proof": "ResetContainerState(&this->m_unk_0x25b94);",
+   "a_level_check": "dtor 调 `UIFrameContainer::~UIFrameContainer(&this->off)`、InitUI 调 `ResetContainerState(&this->off)`，类型方向为 UIFrameContainer；名字语义尚无 A 级。",
+   "counterexample_risk": "若按「第 N 个 FrameContainer」命名会造伪语义；反例风险=同族其它偏移可能共用同一模板（须查 InitUI 的 id/rect/贴图分配点确认各自角色）。",
+   "expected_value": 0.383,
+   "access_function_count": 2,
+   "difference_vs_top20": "与 Top20 的 RoleStatePanel 0x2a8/0x11c8/0x1260/0x178/0x210/0x340/0x3d8/0x470 同族：同为 UIFrameContainer 值成员；本条是新偏移，独立性成立，但同族连续命名须先拿到各自语义（不可按序编号命名）。",
+   "decision": "需补探针",
+   "missing_evidence": "InitUI 里该成员的 SetRect/id/贴图赋值点；或 ctor 写 vtable 的具体槽位。",
+   "tier": "T2",
+   "function_count": 2,
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "asm_sites": [
+    {
+     "va": "0x48496b",
+     "line_no": 168614,
+     "owner": "StateUI",
+     "line": "48496b:\t89 8e 94 5b 02 00    \tmov    DWORD PTR [esi+0x25b94],ecx"
+    },
+    {
+     "va": "0x4a1ffa",
+     "line_no": 204500,
+     "owner": "RoleStatePanel",
+     "line": "4a1ffa:\t8d 8e 94 5b 02 00    \tlea    ecx,[esi+0x25b94]"
+    },
+    {
+     "va": "0x4a2537",
+     "line_no": 204801,
+     "owner": "RoleStatePanel",
+     "line": "4a2537:\t8d 8e 94 5b 02 00    \tlea    ecx,[esi+0x25b94]"
+    }
+   ]
+  },
+  {
+   "rank": 23,
+   "cls": "RoleStatePanel",
+   "offset": "0x25c2c",
+   "placeholder_name": "m_unk_0x25c2c",
+   "candidate_name": null,
+   "candidate_name_status": "证不足不造名",
+   "candidate_direction": "arg:ResetContainerState",
+   "inferred_type": "UIFrameContainer（值成员，160B 量级）",
+   "inferred_width": "未判（洞内跨度未闭合）",
+   "access_functions": [
+    {
+     "function": "InitUIvoid",
+     "va": "0x004a1e40",
+     "decomp_path": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+     "decomp_line": 31,
+     "code": "ResetContainerState(&this->m_unk_0x25c2c);",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "~RoleStatePanelvoid",
+     "va": "0x004a2450",
+     "decomp_path": "asm/pal3/decomp/RoleStatePanel_~RoleStatePanelvoid_004a2450.json",
+     "decomp_line": 9,
+     "code": "UIFrameContainer::~UIFrameContainer(&this->m_unk_0x25c2c);",
+     "ops": [
+      "arg"
+     ]
+    }
+   ],
+   "object_source_proof": "ResetContainerState(&this->m_unk_0x25c2c);",
+   "a_level_check": "dtor 调 `UIFrameContainer::~UIFrameContainer(&this->off)`、InitUI 调 `ResetContainerState(&this->off)`，类型方向为 UIFrameContainer；名字语义尚无 A 级。",
+   "counterexample_risk": "若按「第 N 个 FrameContainer」命名会造伪语义；反例风险=同族其它偏移可能共用同一模板（须查 InitUI 的 id/rect/贴图分配点确认各自角色）。",
+   "expected_value": 0.383,
+   "access_function_count": 2,
+   "difference_vs_top20": "与 Top20 的 RoleStatePanel 0x2a8/0x11c8/0x1260/0x178/0x210/0x340/0x3d8/0x470 同族：同为 UIFrameContainer 值成员；本条是新偏移，独立性成立，但同族连续命名须先拿到各自语义（不可按序编号命名）。",
+   "decision": "需补探针",
+   "missing_evidence": "InitUI 里该成员的 SetRect/id/贴图赋值点；或 ctor 写 vtable 的具体槽位。",
+   "tier": "T2",
+   "function_count": 2,
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "asm_sites": [
+    {
+     "va": "0x4996c2",
+     "line_no": 193552,
+     "owner": "LineupUI",
+     "line": "4996c2:\t89 96 2c 5c 02 00    \tmov    DWORD PTR [esi+0x25c2c],edx"
+    },
+    {
+     "va": "0x4a200a",
+     "line_no": 204503,
+     "owner": "RoleStatePanel",
+     "line": "4a200a:\t8d 8e 2c 5c 02 00    \tlea    ecx,[esi+0x25c2c]"
+    },
+    {
+     "va": "0x4a2527",
+     "line_no": 204798,
+     "owner": "RoleStatePanel",
+     "line": "4a2527:\t8d 8e 2c 5c 02 00    \tlea    ecx,[esi+0x25c2c]"
+    }
+   ]
+  },
+  {
+   "rank": 24,
+   "cls": "RoleStatePanel",
+   "offset": "0x25cc4",
+   "placeholder_name": "m_unk_0x25cc4",
+   "candidate_name": null,
+   "candidate_name_status": "证不足不造名",
+   "candidate_direction": "arg:ResetContainerState",
+   "inferred_type": "UIFrameContainer（值成员，160B 量级）",
+   "inferred_width": "未判（洞内跨度未闭合）",
+   "access_functions": [
+    {
+     "function": "InitUIvoid",
+     "va": "0x004a1e40",
+     "decomp_path": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+     "decomp_line": 32,
+     "code": "ResetContainerState(&this->m_unk_0x25cc4);",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "~RoleStatePanelvoid",
+     "va": "0x004a2450",
+     "decomp_path": "asm/pal3/decomp/RoleStatePanel_~RoleStatePanelvoid_004a2450.json",
+     "decomp_line": 8,
+     "code": "UIFrameContainer::~UIFrameContainer(&this->m_unk_0x25cc4);",
+     "ops": [
+      "arg"
+     ]
+    }
+   ],
+   "object_source_proof": "ResetContainerState(&this->m_unk_0x25cc4);",
+   "a_level_check": "dtor 调 `UIFrameContainer::~UIFrameContainer(&this->off)`、InitUI 调 `ResetContainerState(&this->off)`，类型方向为 UIFrameContainer；名字语义尚无 A 级。",
+   "counterexample_risk": "若按「第 N 个 FrameContainer」命名会造伪语义；反例风险=同族其它偏移可能共用同一模板（须查 InitUI 的 id/rect/贴图分配点确认各自角色）。",
+   "expected_value": 0.383,
+   "access_function_count": 2,
+   "difference_vs_top20": "与 Top20 的 RoleStatePanel 0x2a8/0x11c8/0x1260/0x178/0x210/0x340/0x3d8/0x470 同族：同为 UIFrameContainer 值成员；本条是新偏移，独立性成立，但同族连续命名须先拿到各自语义（不可按序编号命名）。",
+   "decision": "需补探针",
+   "missing_evidence": "InitUI 里该成员的 SetRect/id/贴图赋值点；或 ctor 写 vtable 的具体槽位。",
+   "tier": "T2",
+   "function_count": 2,
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "asm_sites": [
+    {
+     "va": "0x4a201a",
+     "line_no": 204506,
+     "owner": "RoleStatePanel",
+     "line": "4a201a:\t8d 8e c4 5c 02 00    \tlea    ecx,[esi+0x25cc4]"
+    },
+    {
+     "va": "0x4a2517",
+     "line_no": 204795,
+     "owner": "RoleStatePanel",
+     "line": "4a2517:\t8d 8e c4 5c 02 00    \tlea    ecx,[esi+0x25cc4]"
+    }
+   ]
+  },
+  {
+   "rank": 25,
+   "cls": "RoleStatePanel",
+   "offset": "0x25d5c",
+   "placeholder_name": "m_unk_0x25d5c",
+   "candidate_name": null,
+   "candidate_name_status": "证不足不造名",
+   "candidate_direction": "arg:ResetContainerState",
+   "inferred_type": "UIFrameContainer（值成员，160B 量级）",
+   "inferred_width": "未判（洞内跨度未闭合）",
+   "access_functions": [
+    {
+     "function": "InitUIvoid",
+     "va": "0x004a1e40",
+     "decomp_path": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+     "decomp_line": 33,
+     "code": "ResetContainerState(&this->m_unk_0x25d5c);",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "~RoleStatePanelvoid",
+     "va": "0x004a2450",
+     "decomp_path": "asm/pal3/decomp/RoleStatePanel_~RoleStatePanelvoid_004a2450.json",
+     "decomp_line": 7,
+     "code": "UIFrameContainer::~UIFrameContainer(&this->m_unk_0x25d5c);",
+     "ops": [
+      "arg"
+     ]
+    }
+   ],
+   "object_source_proof": "ResetContainerState(&this->m_unk_0x25d5c);",
+   "a_level_check": "dtor 调 `UIFrameContainer::~UIFrameContainer(&this->off)`、InitUI 调 `ResetContainerState(&this->off)`，类型方向为 UIFrameContainer；名字语义尚无 A 级。",
+   "counterexample_risk": "若按「第 N 个 FrameContainer」命名会造伪语义；反例风险=同族其它偏移可能共用同一模板（须查 InitUI 的 id/rect/贴图分配点确认各自角色）。",
+   "expected_value": 0.383,
+   "access_function_count": 2,
+   "difference_vs_top20": "与 Top20 的 RoleStatePanel 0x2a8/0x11c8/0x1260/0x178/0x210/0x340/0x3d8/0x470 同族：同为 UIFrameContainer 值成员；本条是新偏移，独立性成立，但同族连续命名须先拿到各自语义（不可按序编号命名）。",
+   "decision": "需补探针",
+   "missing_evidence": "InitUI 里该成员的 SetRect/id/贴图赋值点；或 ctor 写 vtable 的具体槽位。",
+   "tier": "T2",
+   "function_count": 2,
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "asm_sites": [
+    {
+     "va": "0x4a202a",
+     "line_no": 204509,
+     "owner": "RoleStatePanel",
+     "line": "4a202a:\t8d 8e 5c 5d 02 00    \tlea    ecx,[esi+0x25d5c]"
+    },
+    {
+     "va": "0x4a2507",
+     "line_no": 204792,
+     "owner": "RoleStatePanel",
+     "line": "4a2507:\t8d 8e 5c 5d 02 00    \tlea    ecx,[esi+0x25d5c]"
+    }
+   ]
+  },
+  {
+   "rank": 26,
+   "cls": "RoleStatePanel",
+   "offset": "0x2aa60",
+   "placeholder_name": "m_unk_0x2aa60",
+   "candidate_name": null,
+   "candidate_name_status": "证不足不造名",
+   "candidate_direction": "arg:ResetContainerState",
+   "inferred_type": "UIFrameContainer（值成员，160B 量级）",
+   "inferred_width": "未判（洞内跨度未闭合）",
+   "access_functions": [
+    {
+     "function": "InitUIvoid",
+     "va": "0x004a1e40",
+     "decomp_path": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+     "decomp_line": 34,
+     "code": "ResetContainerState(&this->m_unk_0x2aa60);",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "~RoleStatePanelvoid",
+     "va": "0x004a2450",
+     "decomp_path": "asm/pal3/decomp/RoleStatePanel_~RoleStatePanelvoid_004a2450.json",
+     "decomp_line": 6,
+     "code": "UIFrameContainer::~UIFrameContainer(&this->m_unk_0x2aa60);",
+     "ops": [
+      "arg"
+     ]
+    }
+   ],
+   "object_source_proof": "ResetContainerState(&this->m_unk_0x2aa60);",
+   "a_level_check": "dtor 调 `UIFrameContainer::~UIFrameContainer(&this->off)`、InitUI 调 `ResetContainerState(&this->off)`，类型方向为 UIFrameContainer；名字语义尚无 A 级。",
+   "counterexample_risk": "若按「第 N 个 FrameContainer」命名会造伪语义；反例风险=同族其它偏移可能共用同一模板（须查 InitUI 的 id/rect/贴图分配点确认各自角色）。",
+   "expected_value": 0.383,
+   "access_function_count": 2,
+   "difference_vs_top20": "与 Top20 的 RoleStatePanel 0x2a8/0x11c8/0x1260/0x178/0x210/0x340/0x3d8/0x470 同族：同为 UIFrameContainer 值成员；本条是新偏移，独立性成立，但同族连续命名须先拿到各自语义（不可按序编号命名）。",
+   "decision": "需补探针",
+   "missing_evidence": "InitUI 里该成员的 SetRect/id/贴图赋值点；或 ctor 写 vtable 的具体槽位。",
+   "tier": "T2",
+   "function_count": 2,
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "asm_sites": [
+    {
+     "va": "0x4a207e",
+     "line_no": 204528,
+     "owner": "RoleStatePanel",
+     "line": "4a207e:\t8d 8e 60 aa 02 00    \tlea    ecx,[esi+0x2aa60]"
+    },
+    {
+     "va": "0x4a24bd",
+     "line_no": 204775,
+     "owner": "RoleStatePanel",
+     "line": "4a24bd:\t8d 8e 60 aa 02 00    \tlea    ecx,[esi+0x2aa60]"
+    }
+   ]
+  },
+  {
+   "rank": 27,
+   "cls": "RoleStatePanel",
+   "offset": "0x2afdc",
+   "placeholder_name": "m_unk_0x2afdc",
+   "candidate_name": null,
+   "candidate_name_status": "证不足不造名",
+   "candidate_direction": "arg:ResetContainerState",
+   "inferred_type": "UIFrameContainer（值成员，160B 量级）",
+   "inferred_width": "未判（洞内跨度未闭合）",
+   "access_functions": [
+    {
+     "function": "InitUIvoid",
+     "va": "0x004a1e40",
+     "decomp_path": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+     "decomp_line": 44,
+     "code": "ResetContainerState(&this->m_unk_0x2afdc);",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "~RoleStatePanelvoid",
+     "va": "0x004a2450",
+     "decomp_path": "asm/pal3/decomp/RoleStatePanel_~RoleStatePanelvoid_004a2450.json",
+     "decomp_line": 4,
+     "code": "UIFrameContainer::~UIFrameContainer(&this->m_unk_0x2afdc);",
+     "ops": [
+      "arg"
+     ]
+    }
+   ],
+   "object_source_proof": "ResetContainerState(&this->m_unk_0x2afdc);",
+   "a_level_check": "dtor 调 `UIFrameContainer::~UIFrameContainer(&this->off)`、InitUI 调 `ResetContainerState(&this->off)`，类型方向为 UIFrameContainer；名字语义尚无 A 级。",
+   "counterexample_risk": "若按「第 N 个 FrameContainer」命名会造伪语义；反例风险=同族其它偏移可能共用同一模板（须查 InitUI 的 id/rect/贴图分配点确认各自角色）。",
+   "expected_value": 0.383,
+   "access_function_count": 2,
+   "difference_vs_top20": "与 Top20 的 RoleStatePanel 0x2a8/0x11c8/0x1260/0x178/0x210/0x340/0x3d8/0x470 同族：同为 UIFrameContainer 值成员；本条是新偏移，独立性成立，但同族连续命名须先拿到各自语义（不可按序编号命名）。",
+   "decision": "需补探针",
+   "missing_evidence": "InitUI 里该成员的 SetRect/id/贴图赋值点；或 ctor 写 vtable 的具体槽位。",
+   "tier": "T2",
+   "function_count": 2,
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "asm_sites": [
+    {
+     "va": "0x4a20e3",
+     "line_no": 204548,
+     "owner": "RoleStatePanel",
+     "line": "4a20e3:\t8d 8e dc af 02 00    \tlea    ecx,[esi+0x2afdc]"
+    },
+    {
+     "va": "0x4a2480",
+     "line_no": 204762,
+     "owner": "RoleStatePanel",
+     "line": "4a2480:\t8d 8e dc af 02 00    \tlea    ecx,[esi+0x2afdc]"
+    }
+   ]
+  },
+  {
+   "rank": 28,
+   "cls": "UITitle_ArcSave",
+   "offset": "0x80",
+   "placeholder_name": "m_unk_0x80",
+   "candidate_name": null,
+   "candidate_name_status": "证不足不造名",
+   "candidate_direction": "arg:UIFrameContainer",
+   "inferred_type": "UIPushButton*（CreateFromTemplate）/ UIFrameContainer（dtor）— 两说不一致",
+   "inferred_width": "未判（4B 或 152/160B 值）",
+   "access_functions": [
+    {
+     "function": "ArcSave_InitEquipScreenvoid",
+     "va": "0x0047be20",
+     "decomp_path": "asm/pal3/decomp/UITitle_ArcSave_InitEquipScreenvoid_0047be20.json",
+     "decomp_line": 41,
+     "code": "v2 = (int)this->m_unk_0x80.UIWnd;",
+     "ops": []
+    },
+    {
+     "function": "ArcSave_InitEquipScreenvoid",
+     "va": "0x0047be20",
+     "decomp_path": "asm/pal3/decomp/UITitle_ArcSave_InitEquipScreenvoid_0047be20.json",
+     "decomp_line": 47,
+     "code": "&this->m_unk_0x80,",
+     "ops": []
+    },
+    {
+     "function": "ArcSave_InitEquipScreenvoid",
+     "va": "0x0047be20",
+     "decomp_path": "asm/pal3/decomp/UITitle_ArcSave_InitEquipScreenvoid_0047be20.json",
+     "decomp_line": 52,
+     "code": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_unk_0x80, aUiAssistantDea, v3);",
+     "ops": []
+    },
+    {
+     "function": "ArcSave_~UITitle_ArcSavevoid",
+     "va": "0x0047bd20",
+     "decomp_path": "asm/pal3/decomp/UITitle_ArcSave_~UITitle_ArcSavevoid_0047bd20.json",
+     "decomp_line": 9,
+     "code": "UIFrameContainer::~UIFrameContainer(&this->m_unk_0x80);",
+     "ops": [
+      "arg"
+     ]
+    }
+   ],
+   "object_source_proof": "&this->m_unk_0x80,",
+   "a_level_check": "`UIPushButton::CreateFromTemplate(&this->m_unk_0x80, aUiAssistantDea)` 显示按钮对象，但 dtor 又调 UIFrameContainer 析构 ⇒ 访问形态不足 A。",
+   "counterexample_risk": "两说不一致，若按 UIPushButton* 落地则 4B 指针、若按 UIFrameContainer 则值成员，宽度差 150+B；不可择一硬上。",
+   "expected_value": 0.383,
+   "access_function_count": 4,
+   "difference_vs_top20": "Top20 无 UITitle_ArcSave；与同批 0x118 是同一类里两个相连的 UI 控件（模板 aUiAssistantDea / aUiAssistantDea_0 成对），须一起命名且互相区分。",
+   "decision": "需补探针",
+   "missing_evidence": "该字段的存表写点（vtable 写入）或 CreateFromTemplate 返回值写入的机器码，以及 sizeof 旁证。",
+   "tier": "T2",
+   "function_count": 2,
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "asm_sites": [
+    {
+     "va": "0x40347a",
+     "line_no": 3516,
+     "owner": "GRPinput",
+     "line": "40347a:\t89 82 80 00 00 00    \tmov    DWORD PTR [edx+0x80],eax"
+    },
+    {
+     "va": "0x406179",
+     "line_no": 7342,
+     "owner": "PAL3",
+     "line": "406179:\t89 b4 24 80 00 00 00 \tmov    DWORD PTR [esp+0x80],esi"
+    },
+    {
+     "va": "0x4061bb",
+     "line_no": 7358,
+     "owner": "PAL3",
+     "line": "4061bb:\tc7 84 24 80 00 00 00 \tmov    DWORD PTR [esp+0x80],0xffffffff"
+    }
+   ]
+  },
+  {
+   "rank": 29,
+   "cls": "UITitle_ArcSave",
+   "offset": "0x118",
+   "placeholder_name": "m_unk_0x118",
+   "candidate_name": null,
+   "candidate_name_status": "证不足不造名",
+   "candidate_direction": "arg:UIWnd::SetRect",
+   "inferred_type": "UIWnd*（SetRect）/ UIPushButton*（CreateFromTemplate）— 基类方向一致但具体类未定",
+   "inferred_width": "未判",
+   "access_functions": [
+    {
+     "function": "ArcSave_InitEquipScreenvoid",
+     "va": "0x0047be20",
+     "decomp_path": "asm/pal3/decomp/UITitle_ArcSave_InitEquipScreenvoid_0047be20.json",
+     "decomp_line": 53,
+     "code": "(*(void (__thiscall **)(UIFrameContainer *, int, int *, UITitle_ArcSave *))(*(_DWORD *)&this->m_unk_0x118.UIWnd + 16))(",
+     "ops": []
+    },
+    {
+     "function": "ArcSave_InitEquipScreenvoid",
+     "va": "0x0047be20",
+     "decomp_path": "asm/pal3/decomp/UITitle_ArcSave_InitEquipScreenvoid_0047be20.json",
+     "decomp_line": 54,
+     "code": "&this->m_unk_0x118,",
+     "ops": []
+    },
+    {
+     "function": "ArcSave_InitEquipScreenvoid",
+     "va": "0x0047be20",
+     "decomp_path": "asm/pal3/decomp/UITitle_ArcSave_InitEquipScreenvoid_0047be20.json",
+     "decomp_line": 59,
+     "code": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_unk_0x118, aUiAssistantDea_0, v4);",
+     "ops": []
+    },
+    {
+     "function": "ArcSave_InitEquipScreenvoid",
+     "va": "0x0047be20",
+     "decomp_path": "asm/pal3/decomp/UITitle_ArcSave_InitEquipScreenvoid_0047be20.json",
+     "decomp_line": 141,
+     "code": "UIWnd::SetRect(&this->m_unk_0x118, &v23);",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "ArcSave_~UITitle_ArcSavevoid",
+     "va": "0x0047bd20",
+     "decomp_path": "asm/pal3/decomp/UITitle_ArcSave_~UITitle_ArcSavevoid_0047bd20.json",
+     "decomp_line": 8,
+     "code": "UIFrameContainer::~UIFrameContainer(&this->m_unk_0x118);",
+     "ops": [
+      "arg"
+     ]
+    }
+   ],
+   "object_source_proof": "(*(void (__thiscall **)(UIFrameContainer *, int, int *, UITitle_ArcSave *))(*(_DWORD *)&this->m_unk_0x118.UIWnd + 16))(",
+   "a_level_check": "`UIWnd::SetRect((UIWnd*)&this->m_unk_0x118, ...)` + `UIPushButton::CreateFromTemplate(..., aUiAssistantDea_0)` 只给 UIWnd 家族方向。",
+   "counterexample_risk": "按钮是「指针」还是「内嵌值」尚不能区分；若误判为指针会把 152B 值压缩成4B。",
+   "expected_value": 0.383,
+   "access_function_count": 5,
+   "difference_vs_top20": "与同批 0x80 成对（两个 assistant 按钮），与 Top20 无同偏移先例。",
+   "decision": "需补探针",
+   "missing_evidence": "CreateFromTemplate 的返回是否存入本字段（4B）或本字段作 this 的取址（内嵌值）。",
+   "tier": "T2",
+   "function_count": 2,
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "asm_sites": [
+    {
+     "va": "0x40198f",
+     "line_no": 1036,
+     "owner": null,
+     "line": "40198f:\t8b 8c 24 18 01 00 00 \tmov    ecx,DWORD PTR [esp+0x118]"
+    },
+    {
+     "va": "0x40694d",
+     "line_no": 7931,
+     "owner": "PAL3",
+     "line": "40694d:\tc7 84 24 18 01 00 00 \tmov    DWORD PTR [esp+0x118],0xffffffff"
+    },
+    {
+     "va": "0x4108af",
+     "line_no": 21431,
+     "owner": "PalScript",
+     "line": "4108af:\tc7 80 18 01 00 00 00 \tmov    DWORD PTR [eax+0x118],0x41000000"
+    }
+   ]
+  },
+  {
+   "rank": 30,
+   "cls": "UITitle_ArcSave",
+   "offset": "0x378",
+   "placeholder_name": "m_unk_0x378",
+   "candidate_name": null,
+   "candidate_name_status": "证不足不造名",
+   "candidate_direction": "arg:AllocObject",
+   "inferred_type": "UIScene*/对象数组（`m_unk_0x378[344]` 索引 + AllocObject）",
+   "inferred_width": "未判（数组元素跨度未闭合）",
+   "access_functions": [
+    {
+     "function": "ArcSave_InitEquipScreenvoid",
+     "va": "0x0047be20",
+     "decomp_path": "asm/pal3/decomp/UITitle_ArcSave_InitEquipScreenvoid_0047be20.json",
+     "decomp_line": 82,
+     "code": "(*(void (__thiscall **)(_BYTE *, int, int *, UITitle_ArcSave *, char *, _DWORD, int))(*(_DWORD *)&this->m_unk_0x378[344]",
+     "ops": []
+    },
+    {
+     "function": "ArcSave_InitEquipScreenvoid",
+     "va": "0x0047be20",
+     "decomp_path": "asm/pal3/decomp/UITitle_ArcSave_InitEquipScreenvoid_0047be20.json",
+     "decomp_line": 84,
+     "code": "&this->m_unk_0x378[344],",
+     "ops": []
+    },
+    {
+     "function": "ArcSave_InitEquipScreenvoid",
+     "va": "0x0047be20",
+     "decomp_path": "asm/pal3/decomp/UITitle_ArcSave_InitEquipScreenvoid_0047be20.json",
+     "decomp_line": 91,
+     "code": "AllocObject(&this->m_unk_0x378[344]);",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "ArcSave_InitEquipScreenvoid",
+     "va": "0x0047be20",
+     "decomp_path": "asm/pal3/decomp/UITitle_ArcSave_InitEquipScreenvoid_0047be20.json",
+     "decomp_line": 92,
+     "code": "UIScene::SetTooltipText((UIScene *)&this->m_unk_0x378[344], (int)&dword_DCE83C);",
+     "ops": []
+    },
+    {
+     "function": "ArcSave_InitEquipScreenvoid",
+     "va": "0x0047be20",
+     "decomp_path": "asm/pal3/decomp/UITitle_ArcSave_InitEquipScreenvoid_0047be20.json",
+     "decomp_line": 93,
+     "code": "*(_DWORD *)&this->m_unk_0x378[552] = 1;",
+     "ops": []
+    },
+    {
+     "function": "ArcSave_InitEquipScreenvoid",
+     "va": "0x0047be20",
+     "decomp_path": "asm/pal3/decomp/UITitle_ArcSave_InitEquipScreenvoid_0047be20.json",
+     "decomp_line": 94,
+     "code": "*(_DWORD *)&this->m_unk_0x378[448] = 1;",
+     "ops": []
+    },
+    {
+     "function": "ArcSave_InitEquipScreenvoid",
+     "va": "0x0047be20",
+     "decomp_path": "asm/pal3/decomp/UITitle_ArcSave_InitEquipScreenvoid_0047be20.json",
+     "decomp_line": 95,
+     "code": "*(_DWORD *)&this->m_unk_0x378[452] = 3;",
+     "ops": []
+    },
+    {
+     "function": "ArcSave_InitEquipScreenvoid",
+     "va": "0x0047be20",
+     "decomp_path": "asm/pal3/decomp/UITitle_ArcSave_InitEquipScreenvoid_0047be20.json",
+     "decomp_line": 100,
+     "code": "v13 = *(_DWORD *)this->m_unk_0x378;",
+     "ops": []
+    },
+    {
+     "function": "ArcSave_InitEquipScreenvoid",
+     "va": "0x0047be20",
+     "decomp_path": "asm/pal3/decomp/UITitle_ArcSave_InitEquipScreenvoid_0047be20.json",
+     "decomp_line": 104,
+     "code": "this->m_unk_0x378,",
+     "ops": []
+    },
+    {
+     "function": "ArcSave_InitEquipScreenvoid",
+     "va": "0x0047be20",
+     "decomp_path": "asm/pal3/decomp/UITitle_ArcSave_InitEquipScreenvoid_0047be20.json",
+     "decomp_line": 111,
+     "code": "AllocObject(this->m_unk_0x378);",
+     "ops": [
+      "arg"
+     ]
+    }
+   ],
+   "object_source_proof": "(*(void (__thiscall **)(_BYTE *, int, int *, UITitle_ArcSave *, char *, _DWORD, int))(*(_DWORD *)&this->m_unk_0x378[344]",
+   "a_level_check": "`UIScene::SetTooltipText((UIScene*)this->m_unk_0x378, ...)`、`[344]` 索引、`AllocObject` 通过；类型方向 UIScene 家族但元素宽度未证。",
+   "counterexample_risk": "`m_unk_0x378[344]` 也可能是另一个大对象的字节偏移（不是数组），按数组落地会改类型/宽度。",
+   "expected_value": 0.383,
+   "access_function_count": 10,
+   "difference_vs_top20": "Top20 无 UITitle_ArcSave；本条是全类中唯一被当数组用（`[344]` 次索引）的偏移，与 0x80/0x118 不同物。",
+   "decision": "需补探针",
+   "missing_evidence": "`m_unk_0x378[k]` 的步长（4B vs 任意）与下界；AllocObject 的返回存储点。",
+   "tier": "T2",
+   "function_count": 2,
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "asm_sites": [
+    {
+     "va": "0x423846",
+     "line_no": 46771,
+     "owner": "BINK",
+     "line": "423846:\t89 9e 78 03 00 00    \tmov    DWORD PTR [esi+0x378],ebx"
+    },
+    {
+     "va": "0x424378",
+     "line_no": 47618,
+     "owner": "UIBigMap",
+     "line": "424378:\t89 85 78 03 00 00    \tmov    DWORD PTR [ebp+0x378],eax"
+    },
+    {
+     "va": "0x42455b",
+     "line_no": 47753,
+     "owner": "BINK",
+     "line": "42455b:\t89 9e 78 03 00 00    \tmov    DWORD PTR [esi+0x378],ebx"
+    }
+   ]
+  },
+  {
+   "rank": 31,
+   "cls": "CCBRoleState",
+   "offset": "0x60",
+   "placeholder_name": "m_unk_0x60",
+   "candidate_name": null,
+   "candidate_name_status": "证不足不造名",
+   "candidate_direction": "arg:LOBYTE",
+   "inferred_type": "bool/byte（1B 标志）",
+   "inferred_width": "1B（width_match=True）",
+   "access_functions": [
+    {
+     "function": "DispatchCombatActionint",
+     "va": "0x004dee80",
+     "decomp_path": "asm/pal3/decomp/CCBRoleState_DispatchCombatActionint_004dee80.json",
+     "decomp_line": 144,
+     "code": "LOBYTE(this->m_unk_0x60) = 0;",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "DispatchCombatActionint",
+     "va": "0x004dee80",
+     "decomp_path": "asm/pal3/decomp/CCBRoleState_DispatchCombatActionint_004dee80.json",
+     "decomp_line": 157,
+     "code": "LOBYTE(this->m_unk_0x60) = 1;",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "EndRoundTasksint",
+     "va": "0x004ddc90",
+     "decomp_path": "asm/pal3/decomp/CCBRoleState_EndRoundTasksint_004ddc90.json",
+     "decomp_line": 283,
+     "code": "LOBYTE(this->m_unk_0x60) = 1;",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "InitCombatDialogvoid",
+     "va": "0x004dc7a0",
+     "decomp_path": "asm/pal3/decomp/CCBRoleState_InitCombatDialogvoid_004dc7a0.json",
+     "decomp_line": 128,
+     "code": "LOBYTE(this->m_unk_0x60) = 1;",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "InitCombatDialogvoid",
+     "va": "0x004dc7a0",
+     "decomp_path": "asm/pal3/decomp/CCBRoleState_InitCombatDialogvoid_004dc7a0.json",
+     "decomp_line": 151,
+     "code": "LOBYTE(this->m_unk_0x60) = 1;",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "InitCombatDialogvoid",
+     "va": "0x004dc7a0",
+     "decomp_path": "asm/pal3/decomp/CCBRoleState_InitCombatDialogvoid_004dc7a0.json",
+     "decomp_line": 190,
+     "code": "LOBYTE(this->m_unk_0x60) = 1;",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "InitSelectionUIint",
+     "va": "0x004de8c0",
+     "decomp_path": "asm/pal3/decomp/CCBRoleState_InitSelectionUIint_004de8c0.json",
+     "decomp_line": 162,
+     "code": "LOBYTE(this->m_unk_0x60) = 1;",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "StartLineupPhaseint",
+     "va": "0x004dd650",
+     "decomp_path": "asm/pal3/decomp/CCBRoleState_StartLineupPhaseint_004dd650.json",
+     "decomp_line": 243,
+     "code": "LOBYTE(this->m_unk_0x60) = 1;",
+     "ops": [
+      "arg"
+     ]
+    }
+   ],
+   "object_source_proof": "无取址行（仅值访问；对象来源未证）",
+   "a_level_check": "全类访问均为 `LOBYTE(this->m_unk_0x60)=0/1`，1B 宽度有跨函数一致证据；语义（哪个开关）尚无 A 级。",
+   "counterexample_risk": "1B 标志可能被同字节内其它位复用（位域/位面），若按独立 bool 命名会掩盖共享。",
+   "expected_value": 0.36,
+   "access_function_count": 8,
+   "difference_vs_top20": "Top20 的 CCBRoleState 0x4fb8 是 UIFrameContainer（帧容器），本条是 1B 布尔标志，不同物；与先例无冲突。",
+   "decision": "需补探针",
+   "missing_evidence": "该字节的位级访问（and/or 掩码）与置位上下文（哪个状态机分支）。",
+   "tier": "T2",
+   "function_count": 5,
+   "attribution": "own_class_function_hit",
+   "width_match": true,
+   "bucket_188": true,
+   "bucket_46": false,
+   "asm_sites": [
+    {
+     "va": "0x40203f",
+     "line_no": 1682,
+     "owner": null,
+     "line": "40203f:\t89 42 60             \tmov    DWORD PTR [edx+0x60],eax"
+    },
+    {
+     "va": "0x40324a",
+     "line_no": 3307,
+     "owner": "GRPinput",
+     "line": "40324a:\t8b 6c 24 60          \tmov    ebp,DWORD PTR [esp+0x60]"
+    },
+    {
+     "va": "0x403b9a",
+     "line_no": 4179,
+     "owner": "GRPinput",
+     "line": "403b9a:\t8b 6c 24 60          \tmov    ebp,DWORD PTR [esp+0x60]"
+    }
+   ]
+  },
+  {
+   "rank": 32,
+   "cls": "PropUI",
+   "offset": "0x260",
+   "placeholder_name": "m_nTodo_260",
+   "candidate_name": null,
+   "candidate_name_status": "证不足不造名",
+   "candidate_direction": null,
+   "inferred_type": "未判（无访问点）",
+   "inferred_width": "未判（PDB 宽度匹配但无 PAL3 访问）",
+   "access_functions": [],
+   "object_source_proof": "无取址行（仅值访问；对象来源未证）",
+   "a_level_check": "类内 decomp 访问函数 0 个；仅反汇编里出现 +0x260 但无归属（不构成 A）。",
+   "counterexample_risk": "反汇编命中可能是别的类的同偏移，或编译器把结构体拆分访问；无访问点时命名必为猜测。",
+   "expected_value": 0.35,
+   "access_function_count": 0,
+   "difference_vs_top20": "Top20 无 PropUI；本条属 #134 的「b46 反汇编偏移形」桶，不是 decomp 可验证成员。",
+   "decision": "不进批次",
+   "missing_evidence": "该类实例化点/访问函数（当前 0）；若类未被实例化则整类排除。",
+   "tier": "T5",
+   "function_count": 0,
+   "attribution": "own_class_function_hit",
+   "width_match": true,
+   "bucket_188": false,
+   "bucket_46": true,
+   "asm_sites": [
+    {
+     "va": "0x40db07",
+     "line_no": 17295,
+     "owner": "PtrArray",
+     "line": "40db07:\t8b 9a 60 02 00 00    \tmov    ebx,DWORD PTR [edx+0x260]"
+    },
+    {
+     "va": "0x40db0d",
+     "line_no": 17296,
+     "owner": "PtrArray",
+     "line": "40db0d:\t3b 99 60 02 00 00    \tcmp    ebx,DWORD PTR [ecx+0x260]"
+    },
+    {
+     "va": "0x40dbf3",
+     "line_no": 17374,
+     "owner": "PtrArray",
+     "line": "40dbf3:\t8b 89 60 02 00 00    \tmov    ecx,DWORD PTR [ecx+0x260]"
+    }
+   ]
+  },
+  {
+   "rank": 33,
+   "cls": "PropUI",
+   "offset": "0x2d0",
+   "placeholder_name": "m_nTodo_2D0",
+   "candidate_name": null,
+   "candidate_name_status": "证不足不造名",
+   "candidate_direction": null,
+   "inferred_type": "未判（无访问点）",
+   "inferred_width": "未判",
+   "access_functions": [],
+   "object_source_proof": "无取址行（仅值访问；对象来源未证）",
+   "a_level_check": "类内 decomp 访问函数 0 个；不满足「访问函数≥2 且属自身类」。",
+   "counterexample_risk": "同 0x260：无访问点命名即猜测。",
+   "expected_value": 0.35,
+   "access_function_count": 0,
+   "difference_vs_top20": "同 PropUI 0x260：b46 桶；Top20 无 PropUI。",
+   "decision": "不进批次",
+   "missing_evidence": "该类实例化点/访问函数（当前 0）。",
+   "tier": "T5",
+   "function_count": 0,
+   "attribution": "own_class_function_hit",
+   "width_match": true,
+   "bucket_188": false,
+   "bucket_46": true,
+   "asm_sites": [
+    {
+     "va": "0x452a40",
+     "line_no": 110113,
+     "owner": "UIBigMap",
+     "line": "452a40:\t89 9e d0 02 00 00    \tmov    DWORD PTR [esi+0x2d0],ebx"
+    },
+    {
+     "va": "0x458570",
+     "line_no": 117718,
+     "owner": "RoleAtt",
+     "line": "458570:\t66 39 9e d0 02 00 00 \tcmp    WORD PTR [esi+0x2d0],bx"
+    },
+    {
+     "va": "0x45ab6b",
+     "line_no": 120694,
+     "owner": "SaleUI",
+     "line": "45ab6b:\tc7 87 d0 02 00 00 20 \tmov    DWORD PTR [edi+0x2d0],0x20"
+    }
+   ]
+  },
+  {
+   "rank": 34,
+   "cls": "CCBUICtrl",
+   "offset": "0x4c",
+   "placeholder_name": "_todo_4C",
+   "candidate_name": null,
+   "candidate_name_status": "证不足不造名",
+   "candidate_direction": "arg:void",
+   "inferred_type": "UIWnd* 数组/指针组（索引 [0..6] 用作 UIWnd*）",
+   "inferred_width": "未判（元素数未定）",
+   "access_functions": [
+    {
+     "function": "AddTasktagUITask_int",
+     "va": "0x0051a430",
+     "decomp_path": "asm/pal3/decomp/CCBUICtrl_AddTasktagUITask_int_0051a430.json",
+     "decomp_line": 48,
+     "code": "todo_4C = (UIListBox **)this->_todo_4C;",
+     "ops": []
+    },
+    {
+     "function": "ChangeSpecStateLumvoid",
+     "va": "0x0051a0f0",
+     "decomp_path": "asm/pal3/decomp/CCBUICtrl_ChangeSpecStateLumvoid_0051a0f0.json",
+     "decomp_line": 5,
+     "code": "v2 = &this->_todo_4C[4];",
+     "ops": []
+    },
+    {
+     "function": "ChangeSpecStateLumvoid",
+     "va": "0x0051a0f0",
+     "decomp_path": "asm/pal3/decomp/CCBUICtrl_ChangeSpecStateLumvoid_0051a0f0.json",
+     "decomp_line": 6,
+     "code": "CCBUICtrl::LineMove(this, (POINT *)&this->_todo_4C[4], (POINT *)0xB5);",
+     "ops": []
+    },
+    {
+     "function": "ChangeSpecStateLumvoid",
+     "va": "0x0051a0f0",
+     "decomp_path": "asm/pal3/decomp/CCBUICtrl_ChangeSpecStateLumvoid_0051a0f0.json",
+     "decomp_line": 8,
+     "code": "CCBUICtrl::LineMove(this, (POINT *)&this->_todo_4C[5], (POINT *)0xB6);",
+     "ops": []
+    },
+    {
+     "function": "ChangeSpecStateLumvoid",
+     "va": "0x0051a0f0",
+     "decomp_path": "asm/pal3/decomp/CCBUICtrl_ChangeSpecStateLumvoid_0051a0f0.json",
+     "decomp_line": 9,
+     "code": "(**(void (__thiscall ***)(UIWnd *, int))this->_todo_4C[5])(this->_todo_4C[5], 1);",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "ChangeSpecStateLumvoid",
+     "va": "0x0051a0f0",
+     "decomp_path": "asm/pal3/decomp/CCBUICtrl_ChangeSpecStateLumvoid_0051a0f0.json",
+     "decomp_line": 10,
+     "code": "CCBUICtrl::LineMove(this, (POINT *)&this->_todo_4C[6], (POINT *)0xB7);",
+     "ops": []
+    },
+    {
+     "function": "ChangeSpecStateLumvoid",
+     "va": "0x0051a0f0",
+     "decomp_path": "asm/pal3/decomp/CCBUICtrl_ChangeSpecStateLumvoid_0051a0f0.json",
+     "decomp_line": 11,
+     "code": "(**(void (__thiscall ***)(UIWnd *, int))this->_todo_4C[6])(this->_todo_4C[6], 1);",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "ClearAttackSequencevoid",
+     "va": "0x005193d0",
+     "decomp_path": "asm/pal3/decomp/CCBUICtrl_ClearAttackSequencevoid_005193d0.json",
+     "decomp_line": 4,
+     "code": "this->_todo_4C[0] = 0;",
+     "ops": []
+    },
+    {
+     "function": "ClearAttackSequencevoid",
+     "va": "0x005193d0",
+     "decomp_path": "asm/pal3/decomp/CCBUICtrl_ClearAttackSequencevoid_005193d0.json",
+     "decomp_line": 5,
+     "code": "this->_todo_4C[1] = 0;",
+     "ops": []
+    },
+    {
+     "function": "ClearAttackSequencevoid",
+     "va": "0x005193d0",
+     "decomp_path": "asm/pal3/decomp/CCBUICtrl_ClearAttackSequencevoid_005193d0.json",
+     "decomp_line": 6,
+     "code": "this->_todo_4C[2] = 0;",
+     "ops": []
+    }
+   ],
+   "object_source_proof": "v2 = &this->_todo_4C[4];",
+   "a_level_check": "`((UIWnd**)this->_todo_4C)[4..6]->vtable...`、`ClearAttackSequence` 把 [0..2] 置 0 ⇒ 元素是 UIWnd 家族指针；元素个数与语义未证。",
+   "counterexample_risk": "把「指针数组」误当「单个指针」会只覆盖第一个元素；索引上限 7 不代表只有 7 个元素。",
+   "expected_value": 0.306,
+   "access_function_count": 10,
+   "difference_vs_top20": "Top20 无 CCBUICtrl；与同批 0x48 同族（CreateButton/AddTask 链），须一起命名且区分「按钮」与「按钮组」。",
+   "decision": "需补探针",
+   "missing_evidence": "数组上界（ClearAttackSequence 清零范围 vs 索引范围）与每个槽的角色（攻击序列/展示序列）。",
+   "tier": "T2",
+   "function_count": 17,
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "asm_sites": [
+    {
+     "va": "0x401887",
+     "line_no": 941,
+     "owner": null,
+     "line": "401887:\t89 48 4c             \tmov    DWORD PTR [eax+0x4c],ecx"
+    },
+    {
+     "va": "0x401900",
+     "line_no": 992,
+     "owner": null,
+     "line": "401900:\t89 56 4c             \tmov    DWORD PTR [esi+0x4c],edx"
+    },
+    {
+     "va": "0x401a26",
+     "line_no": 1104,
+     "owner": null,
+     "line": "401a26:\t8d 57 4c             \tlea    edx,[edi+0x4c]"
+    }
+   ]
+  },
+  {
+   "rank": 35,
+   "cls": "CCBUICtrl",
+   "offset": "0x48",
+   "placeholder_name": "_todo_48",
+   "candidate_name": null,
+   "candidate_name_status": "证不足不造名",
+   "candidate_direction": "arg:void",
+   "inferred_type": "UIPushButton*（CreateFromTemplate/SetPosition/AllocObject 一致）",
+   "inferred_width": "4B（指针方向强）",
+   "access_functions": [
+    {
+     "function": "AddTasktagUITask_int",
+     "va": "0x0051a430",
+     "decomp_path": "asm/pal3/decomp/CCBUICtrl_AddTasktagUITask_int_0051a430.json",
+     "decomp_line": 24,
+     "code": "this->_todo_48 = v5;",
+     "ops": []
+    },
+    {
+     "function": "AddTasktagUITask_int",
+     "va": "0x0051a430",
+     "decomp_path": "asm/pal3/decomp/CCBUICtrl_AddTasktagUITask_int_0051a430.json",
+     "decomp_line": 37,
+     "code": "(*(void (__thiscall **)(UIWnd *, int, tagUITask *, CCBUICtrl *))(*(_DWORD *)this->_todo_48 + 16))(",
+     "ops": []
+    },
+    {
+     "function": "AddTasktagUITask_int",
+     "va": "0x0051a430",
+     "decomp_path": "asm/pal3/decomp/CCBUICtrl_AddTasktagUITask_int_0051a430.json",
+     "decomp_line": 38,
+     "code": "this->_todo_48,",
+     "ops": []
+    },
+    {
+     "function": "AddTasktagUITask_int",
+     "va": "0x0051a430",
+     "decomp_path": "asm/pal3/decomp/CCBUICtrl_AddTasktagUITask_int_0051a430.json",
+     "decomp_line": 42,
+     "code": "UIPushButton::CreateFromTemplate((UIPushButton *)this->_todo_48, asc_5DEF44, 0);",
+     "ops": []
+    },
+    {
+     "function": "AddTasktagUITask_int",
+     "va": "0x0051a430",
+     "decomp_path": "asm/pal3/decomp/CCBUICtrl_AddTasktagUITask_int_0051a430.json",
+     "decomp_line": 43,
+     "code": "(**(void (__thiscall ***)(UIWnd *, int))this->_todo_48)(this->_todo_48, 1);",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "AddTasktagUITask_int",
+     "va": "0x0051a430",
+     "decomp_path": "asm/pal3/decomp/CCBUICtrl_AddTasktagUITask_int_0051a430.json",
+     "decomp_line": 44,
+     "code": "UIScene::SetShow((UIScene *)this->_todo_48, 0);",
+     "ops": []
+    },
+    {
+     "function": "AddTasktagUITask_int",
+     "va": "0x0051a430",
+     "decomp_path": "asm/pal3/decomp/CCBUICtrl_AddTasktagUITask_int_0051a430.json",
+     "decomp_line": 45,
+     "code": "AllocObject(this->_todo_48);",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "AddTasktagUITask_int",
+     "va": "0x0051a430",
+     "decomp_path": "asm/pal3/decomp/CCBUICtrl_AddTasktagUITask_int_0051a430.json",
+     "decomp_line": 46,
+     "code": "UIFrameWnd::SetPosition((UIFrameWnd *)this->_todo_48, 40, 170);",
+     "ops": []
+    },
+    {
+     "function": "ClearAttackSequencevoid",
+     "va": "0x005193d0",
+     "decomp_path": "asm/pal3/decomp/CCBUICtrl_ClearAttackSequencevoid_005193d0.json",
+     "decomp_line": 3,
+     "code": "this->_todo_48 = 0;",
+     "ops": [
+      "const"
+     ]
+    },
+    {
+     "function": "CreateButtonint_int_int_int_UIButton",
+     "va": "0x00519bd0",
+     "decomp_path": "asm/pal3/decomp/CCBUICtrl_CreateButtonint_int_int_int_UIButton_00519bd0.json",
+     "decomp_line": 35,
+     "code": "this->_todo_48 = v10;",
+     "ops": []
+    }
+   ],
+   "object_source_proof": "无取址行（仅值访问；对象来源未证）",
+   "a_level_check": "`UIPushButton::CreateFromTemplate(this->_todo_48, aUiAssistantDea)`、`SetPosition`、`AllocObject` 三处一致指向 UIPushButton*；但该按钮的语义（创建/确认？）未证。",
+   "counterexample_risk": "若同一槽在不同状态下指向不同按钮（复用），单一语义名会错；反例=CreateButton/AddTask 两模板都用它。",
+   "expected_value": 0.306,
+   "access_function_count": 10,
+   "difference_vs_top20": "Top20 无 CCBUICtrl；与同批 0x4c 构成「单按钮 + 按钮组」，独立性成立。",
+   "decision": "需补探针",
+   "missing_evidence": "该指针的赋值点（哪个模板字符串、哪个 UI 模式）与是否被复用指向不同按钮。",
+   "tier": "T2",
+   "function_count": 13,
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "asm_sites": [
+    {
+     "va": "0x401890",
+     "line_no": 944,
+     "owner": null,
+     "line": "401890:\t89 48 48             \tmov    DWORD PTR [eax+0x48],ecx"
+    },
+    {
+     "va": "0x4018fb",
+     "line_no": 990,
+     "owner": null,
+     "line": "4018fb:\t89 4e 48             \tmov    DWORD PTR [esi+0x48],ecx"
+    },
+    {
+     "va": "0x40192a",
+     "line_no": 1003,
+     "owner": null,
+     "line": "40192a:\t8b 46 48             \tmov    eax,DWORD PTR [esi+0x48]"
+    }
+   ]
+  },
+  {
+   "rank": 36,
+   "cls": "CCBUIPanel",
+   "offset": "0x48b8",
+   "placeholder_name": "m_unk_0x48b8",
+   "candidate_name": null,
+   "candidate_name_status": "证不足不造名",
+   "candidate_direction": "cmp",
+   "inferred_type": "PalScript（ctor）vs UIWnd（SetRect）— 冲突，疑 union/误 cast",
+   "inferred_width": "未判",
+   "access_functions": [
+    {
+     "function": "ActivateSlotuint",
+     "va": "0x0044a4f0",
+     "decomp_path": "asm/pal3/decomp/CCBUIPanel_ActivateSlotuint_0044a4f0.json",
+     "decomp_line": 11,
+     "code": "*(_DWORD *)&this->m_unk_0x48b8[220] = -1;",
+     "ops": []
+    },
+    {
+     "function": "CCBUIPanelvoid",
+     "va": "0x004460d0",
+     "decomp_path": "asm/pal3/decomp/CCBUIPanel_CCBUIPanelvoid_004460d0.json",
+     "decomp_line": 5,
+     "code": "PalScript::PalScript((PalScript *)this->m_unk_0x48b8);",
+     "ops": []
+    },
+    {
+     "function": "CCBUIPanelvoid",
+     "va": "0x004460d0",
+     "decomp_path": "asm/pal3/decomp/CCBUIPanel_CCBUIPanelvoid_004460d0.json",
+     "decomp_line": 6,
+     "code": "*(_DWORD *)&this->m_unk_0x48b8[220] = 38;",
+     "ops": []
+    },
+    {
+     "function": "CenterSlotuint",
+     "va": "0x00449ab0",
+     "decomp_path": "asm/pal3/decomp/CCBUIPanel_CenterSlotuint_00449ab0.json",
+     "decomp_line": 21,
+     "code": "v7 = (double)*(&this->m_aSlots[nSlotIdx].m_nPosY + 3) + *(float *)&this->m_unk_0x48b8[164];",
+     "ops": []
+    },
+    {
+     "function": "CenterSlotuint",
+     "va": "0x00449ab0",
+     "decomp_path": "asm/pal3/decomp/CCBUIPanel_CenterSlotuint_00449ab0.json",
+     "decomp_line": 22,
+     "code": "*(float *)&this->m_unk_0x48b8[164] = v7;",
+     "ops": []
+    },
+    {
+     "function": "CenterSlotuint",
+     "va": "0x00449ab0",
+     "decomp_path": "asm/pal3/decomp/CCBUIPanel_CenterSlotuint_00449ab0.json",
+     "decomp_line": 23,
+     "code": "nSlotIdxa = (double)v6 + *(float *)&this->m_unk_0x48b8[168];",
+     "ops": []
+    },
+    {
+     "function": "CenterSlotuint",
+     "va": "0x00449ab0",
+     "decomp_path": "asm/pal3/decomp/CCBUIPanel_CenterSlotuint_00449ab0.json",
+     "decomp_line": 24,
+     "code": "*(float *)&this->m_unk_0x48b8[168] = nSlotIdxa;",
+     "ops": []
+    },
+    {
+     "function": "CenterSlotuint",
+     "va": "0x00449ab0",
+     "decomp_path": "asm/pal3/decomp/CCBUIPanel_CenterSlotuint_00449ab0.json",
+     "decomp_line": 26,
+     "code": "*(_DWORD *)&this->m_unk_0x48b8[172] = v8;",
+     "ops": []
+    },
+    {
+     "function": "CenterSlotuint",
+     "va": "0x00449ab0",
+     "decomp_path": "asm/pal3/decomp/CCBUIPanel_CenterSlotuint_00449ab0.json",
+     "decomp_line": 28,
+     "code": "*(_DWORD *)&this->m_unk_0x48b8[176] = v9;",
+     "ops": []
+    },
+    {
+     "function": "CenterSlotuint",
+     "va": "0x00449ab0",
+     "decomp_path": "asm/pal3/decomp/CCBUIPanel_CenterSlotuint_00449ab0.json",
+     "decomp_line": 33,
+     "code": "return UIWnd::SetRect((UIWnd *)this->m_unk_0x48b8, &this->m_unk_0x48a8);",
+     "ops": []
+    }
+   ],
+   "object_source_proof": "*(_DWORD *)&this->m_unk_0x48b8[220] = -1;",
+   "a_level_check": "ctor `PalScript::PalScript((PalScript*)this->m_unk_0x48b8)`、CenterSlot 又 `UIWnd::SetRect((UIWnd*)this->m_unk_0x48b8,...)`、`*(float*)&...[164]` 取 float ⇒ 访问形态自相矛盾，不构成 A。",
+   "counterexample_risk": "极可能是 PalScript 与 UIWnd 的内存重叠（union/位面），按任一单类型落地都会破坏另一视图；也可能是 Hex-Rays cast 误读。",
+   "expected_value": 0.306,
+   "access_function_count": 10,
+   "difference_vs_top20": "Top20 的 CCBUIPanel 0x168 是共享面板（UIFrameWnd::InitSharedPanel），本条被两种类型使用，不能沿用先例。",
+   "decision": "需补探针",
+   "missing_evidence": "该偏移的真实 sizeof/分配点；两视图各自的 vtable 写点；哪个是真对象、哪个是 cast。",
+   "tier": "T2",
+   "function_count": 8,
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "asm_sites": [
+    {
+     "va": "0x446127",
+     "line_no": 94381,
+     "owner": "CCBUIPanel",
+     "line": "446127:\t8d 8e b8 48 00 00    \tlea    ecx,[esi+0x48b8]"
+    },
+    {
+     "va": "0x446260",
+     "line_no": 94478,
+     "owner": "CCBUIPanel",
+     "line": "446260:\t8d 8e b8 48 00 00    \tlea    ecx,[esi+0x48b8]"
+    },
+    {
+     "va": "0x4497b4",
+     "line_no": 97701,
+     "owner": "CCBUIPanel",
+     "line": "4497b4:\t8d be b8 48 00 00    \tlea    edi,[esi+0x48b8]"
+    }
+   ]
+  },
+  {
+   "rank": 37,
+   "cls": "ScriptVM",
+   "offset": "0x358",
+   "placeholder_name": "m_nTodo_358",
+   "candidate_name": null,
+   "candidate_name_status": "证不足不造名",
+   "candidate_direction": "arg:LODWORD",
+   "inferred_type": "未判（仅作 char* 游标 +76 / qmemcpy）",
+   "inferred_width": "未判",
+   "access_functions": [
+    {
+     "function": "CallFunctionuchar_int",
+     "va": "0x0042cd90",
+     "decomp_path": "asm/pal3/decomp/ScriptVM_CallFunctionuchar_int_0042cd90.json",
+     "decomp_line": 5,
+     "code": "char *m_nTodo_358; // edi",
+     "ops": []
+    },
+    {
+     "function": "CallFunctionuchar_int",
+     "va": "0x0042cd90",
+     "decomp_path": "asm/pal3/decomp/ScriptVM_CallFunctionuchar_int_0042cd90.json",
+     "decomp_line": 37,
+     "code": "|| (m_nTodo_358 = this->m_nTodo_358, m_fPathEndY = this->m_fPathEndY, m_nTodo_358 == (char *)LODWORD(m_fPathEndY)) )",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "CallFunctionuchar_int",
+     "va": "0x0042cd90",
+     "decomp_path": "asm/pal3/decomp/ScriptVM_CallFunctionuchar_int_0042cd90.json",
+     "decomp_line": 98,
+     "code": "m_nTodo_358 = (char *)p_m_nPathMode[7];",
+     "ops": []
+    },
+    {
+     "function": "CallFunctionuchar_int",
+     "va": "0x0042cd90",
+     "decomp_path": "asm/pal3/decomp/ScriptVM_CallFunctionuchar_int_0042cd90.json",
+     "decomp_line": 99,
+     "code": "p_m_nPathMode[7] = (int)(m_nTodo_358 + 76);",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "CallFunctionuchar_int",
+     "va": "0x0042cd90",
+     "decomp_path": "asm/pal3/decomp/ScriptVM_CallFunctionuchar_int_0042cd90.json",
+     "decomp_line": 100,
+     "code": "if ( !m_nTodo_358 )",
+     "ops": [
+      "cmp"
+     ]
+    },
+    {
+     "function": "CallFunctionuchar_int",
+     "va": "0x0042cd90",
+     "decomp_path": "asm/pal3/decomp/ScriptVM_CallFunctionuchar_int_0042cd90.json",
+     "decomp_line": 104,
+     "code": "this->m_nTodo_358 = m_nTodo_358 + 76;",
+     "ops": []
+    },
+    {
+     "function": "CallFunctionuchar_int",
+     "va": "0x0042cd90",
+     "decomp_path": "asm/pal3/decomp/ScriptVM_CallFunctionuchar_int_0042cd90.json",
+     "decomp_line": 105,
+     "code": "if ( m_nTodo_358 + 76 != (char *)LODWORD(m_fPathEndY) )",
+     "ops": [
+      "cmp"
+     ]
+    },
+    {
+     "function": "CallFunctionuchar_int",
+     "va": "0x0042cd90",
+     "decomp_path": "asm/pal3/decomp/ScriptVM_CallFunctionuchar_int_0042cd90.json",
+     "decomp_line": 107,
+     "code": "if ( !m_nTodo_358 )",
+     "ops": [
+      "cmp"
+     ]
+    },
+    {
+     "function": "CallFunctionuchar_int",
+     "va": "0x0042cd90",
+     "decomp_path": "asm/pal3/decomp/ScriptVM_CallFunctionuchar_int_0042cd90.json",
+     "decomp_line": 115,
+     "code": "qmemcpy(m_nTodo_358, v29, 0x4Cu);",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "CallFunctionuchar_int",
+     "va": "0x0042cd90",
+     "decomp_path": "asm/pal3/decomp/ScriptVM_CallFunctionuchar_int_0042cd90.json",
+     "decomp_line": 118,
+     "code": "if ( m_nTodo_358 )",
+     "ops": [
+      "cmp"
+     ]
+    }
+   ],
+   "object_source_proof": "无取址行（仅值访问；对象来源未证）",
+   "a_level_check": "类内 decomp 访问为 0；不满足「访问函数≥2 且属自身类」。",
+   "counterexample_risk": "把别的类的 +0x358 当成 ScriptVM 成员会伪造布局；反例=指针算术 `m_nTodo_358+76` 说明它更像被外部持有的缓冲区。",
+   "expected_value": 0.306,
+   "access_function_count": 10,
+   "difference_vs_top20": "Top20 无 ScriptVM；本条归属为 other_class_only（访问函数不属于 ScriptVM），与同批 0x20 同族但归属不同。",
+   "decision": "不进批次",
+   "missing_evidence": "ScriptVM 自身对该偏移的访问点（当前 0）。",
+   "tier": "T2",
+   "function_count": 6,
+   "attribution": "other_class_only",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "asm_sites": [
+    {
+     "va": "0x4237cc",
+     "line_no": 46744,
+     "owner": "BINK",
+     "line": "4237cc:\t89 9e 58 03 00 00    \tmov    DWORD PTR [esi+0x358],ebx"
+    },
+    {
+     "va": "0x454945",
+     "line_no": 112856,
+     "owner": null,
+     "line": "454945:\t8d be 58 03 00 00    \tlea    edi,[esi+0x358]"
+    },
+    {
+     "va": "0x4554a9",
+     "line_no": 113681,
+     "owner": "TaskBookUI",
+     "line": "4554a9:\tc6 84 28 58 03 00 00 \tmov    BYTE PTR [eax+ebp*1+0x358],0x0"
+    }
+   ]
+  },
+  {
+   "rank": 38,
+   "cls": "ScriptVM",
+   "offset": "0x20",
+   "placeholder_name": "m_nTodo_20",
+   "candidate_name": null,
+   "candidate_name_status": "证不足不造名",
+   "candidate_direction": "arg:void",
+   "inferred_type": "疑 gbVisNode/gbGeomNode 嵌入或指针（cast 使用）",
+   "inferred_width": "未判",
+   "access_functions": [
+    {
+     "function": "ExecuteBlockvoid",
+     "va": "0x00424c20",
+     "decomp_path": "asm/pal3/decomp/ScriptVM_ExecuteBlockvoid_00424c20.json",
+     "decomp_line": 158,
+     "code": "if ( *((_BYTE *)&this->m_nTodo_20 + 48) )",
+     "ops": []
+    },
+    {
+     "function": "ExecuteBlockvoid",
+     "va": "0x00424c20",
+     "decomp_path": "asm/pal3/decomp/ScriptVM_ExecuteBlockvoid_00424c20.json",
+     "decomp_line": 160,
+     "code": "gbVisNode::SetTimeScale(*((gbVisNode **)&this->m_nTodo_20 + 15), 1.0);",
+     "ops": []
+    },
+    {
+     "function": "ExecuteBlockvoid",
+     "va": "0x00424c20",
+     "decomp_path": "asm/pal3/decomp/ScriptVM_ExecuteBlockvoid_00424c20.json",
+     "decomp_line": 161,
+     "code": "(*(void (__thiscall **)(_DWORD, _DWORD))(**(&_ESI->m_nTodo_20 + 15) + 24))(",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "ExecuteBlockvoid",
+     "va": "0x00424c20",
+     "decomp_path": "asm/pal3/decomp/ScriptVM_ExecuteBlockvoid_00424c20.json",
+     "decomp_line": 162,
+     "code": "*((_DWORD *)&_ESI->m_nTodo_20 + 15),",
+     "ops": []
+    },
+    {
+     "function": "ExecuteBlockvoid",
+     "va": "0x00424c20",
+     "decomp_path": "asm/pal3/decomp/ScriptVM_ExecuteBlockvoid_00424c20.json",
+     "decomp_line": 164,
+     "code": "*((_BYTE *)&_ESI->m_nTodo_20 + 48) = 4;",
+     "ops": []
+    },
+    {
+     "function": "ExecuteBlockvoid",
+     "va": "0x00424c20",
+     "decomp_path": "asm/pal3/decomp/ScriptVM_ExecuteBlockvoid_00424c20.json",
+     "decomp_line": 171,
+     "code": "if ( *((_BYTE *)&this->m_nTodo_20 + 48) )",
+     "ops": []
+    },
+    {
+     "function": "ExecuteBlockvoid",
+     "va": "0x00424c20",
+     "decomp_path": "asm/pal3/decomp/ScriptVM_ExecuteBlockvoid_00424c20.json",
+     "decomp_line": 173,
+     "code": "gbGeomNode::SetAnimLoop(*((gbGeomNode **)&this->m_nTodo_20 + 15), 1);",
+     "ops": []
+    },
+    {
+     "function": "ExecuteBlockvoid",
+     "va": "0x00424c20",
+     "decomp_path": "asm/pal3/decomp/ScriptVM_ExecuteBlockvoid_00424c20.json",
+     "decomp_line": 174,
+     "code": "gbVisNode::SetTimeScale(*((gbVisNode **)&_ESI->m_nTodo_20 + 15), 1.0);",
+     "ops": []
+    },
+    {
+     "function": "ExecuteBlockvoid",
+     "va": "0x00424c20",
+     "decomp_path": "asm/pal3/decomp/ScriptVM_ExecuteBlockvoid_00424c20.json",
+     "decomp_line": 175,
+     "code": "(*(void (__thiscall **)(_DWORD, _DWORD))(**(&_ESI->m_nTodo_20 + 15) + 24))(",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "ExecuteBlockvoid",
+     "va": "0x00424c20",
+     "decomp_path": "asm/pal3/decomp/ScriptVM_ExecuteBlockvoid_00424c20.json",
+     "decomp_line": 176,
+     "code": "*((_DWORD *)&_ESI->m_nTodo_20 + 15),",
+     "ops": []
+    }
+   ],
+   "object_source_proof": "if ( *((_BYTE *)&this->m_nTodo_20 + 48) )",
+   "a_level_check": "`(gbVisNode*)&m_nTodo_20+15`、`gbGeomNode` 调用、`*((_BYTE*)&m_nTodo_20+48)` 标志 ⇒ 至少两种视图，类型未定。",
+   "counterexample_risk": "节点对象与「+48 字节标志」若不在同一对象内，则本偏移可能只是 buffer 基址；按对象落地会改宽度。",
+   "expected_value": 0.306,
+   "access_function_count": 10,
+   "difference_vs_top20": "Top20 无 ScriptVM；与同批 0x358 不同物（0x20 被当节点/几何对象）。",
+   "decision": "需补探针",
+   "missing_evidence": "该偏移处的 vtable 写点/构造点（谁 new/构造了 gbVisNode），以及 +0x20 的分配大小。",
+   "tier": "T2",
+   "function_count": 5,
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "asm_sites": [
+    {
+     "va": "0x4010d7",
+     "line_no": 96,
+     "owner": null,
+     "line": "4010d7:\t8b 6c 24 20          \tmov    ebp,DWORD PTR [esp+0x20]"
+    },
+    {
+     "va": "0x401116",
+     "line_no": 116,
+     "owner": null,
+     "line": "401116:\t8b 4c 24 20          \tmov    ecx,DWORD PTR [esp+0x20]"
+    },
+    {
+     "va": "0x40141b",
+     "line_no": 423,
+     "owner": "AStarPathFinder",
+     "line": "40141b:\t8b 4c 24 20          \tmov    ecx,DWORD PTR [esp+0x20]"
+    }
+   ]
+  },
+  {
+   "rank": 39,
+   "cls": "SkillUI",
+   "offset": "0x1837c",
+   "placeholder_name": "m_unk_0x1837c",
+   "candidate_name": null,
+   "candidate_name_status": "证不足不造名",
+   "candidate_direction": "arg:LOBYTE",
+   "inferred_type": "指针/指针数组（`m_unk_0x1837c[1]` 再 +1756 读字节）",
+   "inferred_width": "未判",
+   "access_functions": [
+    {
+     "function": "InitSkillUIint",
+     "va": "0x005257b0",
+     "decomp_path": "asm/pal3/decomp/SkillUI_InitSkillUIint_005257b0.json",
+     "decomp_line": 93,
+     "code": "this->m_unk_0x1837c[1] = a2;",
+     "ops": []
+    },
+    {
+     "function": "InitSkillUIint",
+     "va": "0x005257b0",
+     "decomp_path": "asm/pal3/decomp/SkillUI_InitSkillUIint_005257b0.json",
+     "decomp_line": 104,
+     "code": "LOBYTE(v4) = *(_BYTE *)(this->m_unk_0x1837c[1] + 1756);",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "InitSkillUIint",
+     "va": "0x005257b0",
+     "decomp_path": "asm/pal3/decomp/SkillUI_InitSkillUIint_005257b0.json",
+     "decomp_line": 128,
+     "code": "LOBYTE(v7) = *(_BYTE *)(this->m_unk_0x1837c[1] + 1756);",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "InitSkillUIint",
+     "va": "0x005257b0",
+     "decomp_path": "asm/pal3/decomp/SkillUI_InitSkillUIint_005257b0.json",
+     "decomp_line": 138,
+     "code": "LOBYTE(v9) = *(_BYTE *)(this->m_unk_0x1837c[1] + 1756);",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "InitSkillUIint",
+     "va": "0x005257b0",
+     "decomp_path": "asm/pal3/decomp/SkillUI_InitSkillUIint_005257b0.json",
+     "decomp_line": 188,
+     "code": "LOBYTE(v14) = *(_BYTE *)(this->m_unk_0x1837c[1] + 1756);",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "InitSkillUIint",
+     "va": "0x005257b0",
+     "decomp_path": "asm/pal3/decomp/SkillUI_InitSkillUIint_005257b0.json",
+     "decomp_line": 198,
+     "code": "LOBYTE(v15) = *(_BYTE *)(this->m_unk_0x1837c[1] + 1756);",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "InitSkillUIint",
+     "va": "0x005257b0",
+     "decomp_path": "asm/pal3/decomp/SkillUI_InitSkillUIint_005257b0.json",
+     "decomp_line": 235,
+     "code": "LOBYTE(v19) = *(_BYTE *)(this->m_unk_0x1837c[1] + 1756);",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "InitSkillUIint",
+     "va": "0x005257b0",
+     "decomp_path": "asm/pal3/decomp/SkillUI_InitSkillUIint_005257b0.json",
+     "decomp_line": 252,
+     "code": "PalScript::OpenScript(m_aZoomButton, aSubgameApprais_7, *(_BYTE *)(this->m_unk_0x1837c[1] + 1756));",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "InitSkillUIint",
+     "va": "0x005257b0",
+     "decomp_path": "asm/pal3/decomp/SkillUI_InitSkillUIint_005257b0.json",
+     "decomp_line": 261,
+     "code": "v26 = this->m_unk_0x1837c[1];",
+     "ops": []
+    },
+    {
+     "function": "InitSkillUIint",
+     "va": "0x005257b0",
+     "decomp_path": "asm/pal3/decomp/SkillUI_InitSkillUIint_005257b0.json",
+     "decomp_line": 283,
+     "code": "v30 = this->m_unk_0x1837c[1];",
+     "ops": []
+    }
+   ],
+   "object_source_proof": "无取址行（仅值访问；对象来源未证）",
+   "a_level_check": "`m_unk_0x1837c[1]` 被当指针再取 `+1756`，至少 2 个访问函数；元素类型/数组长度未证。",
+   "counterexample_risk": "`[1]` 可能是指针数组第二个元素，也可能是结构体数组的第一个字段；按前者要 4B、按后者宽度差很多。",
+   "expected_value": 0.306,
+   "access_function_count": 10,
+   "difference_vs_top20": "Top20 无 SkillUI；本条是全库唯一把该偏移当「指针数组 + 大偏移」用的成员。",
+   "decision": "需补探针",
+   "missing_evidence": "该偏移的分配点/元素步长与数组上界。",
+   "tier": "T2",
+   "function_count": 5,
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "asm_sites": [
+    {
+     "va": "0x52540c",
+     "line_no": 379756,
+     "owner": "SkillUI",
+     "line": "52540c:\t88 9e 7c 83 01 00    \tmov    BYTE PTR [esi+0x1837c],bl"
+    },
+    {
+     "va": "0x52666b",
+     "line_no": 381059,
+     "owner": "SkillUI",
+     "line": "52666b:\t8a 85 7c 83 01 00    \tmov    al,BYTE PTR [ebp+0x1837c]"
+    },
+    {
+     "va": "0x5266b8",
+     "line_no": 381083,
+     "owner": "SkillUI",
+     "line": "5266b8:\tc6 85 7c 83 01 00 00 \tmov    BYTE PTR [ebp+0x1837c],0x0"
+    }
+   ]
+  },
+  {
+   "rank": 40,
+   "cls": "UI3DModelNode",
+   "offset": "0x68",
+   "placeholder_name": "m_nTodo_068",
+   "candidate_name": null,
+   "candidate_name_status": "证不足不造名",
+   "candidate_direction": "arg:memset",
+   "inferred_type": "gbTexture*[16]（16 个指针，64B）；但 0xA8 起另有 gbTextureArray 视图",
+   "inferred_width": "64B（16×4B 循环写入已证）",
+   "access_functions": [
+    {
+     "function": "LoadActorVisualint",
+     "va": "0x004b7980",
+     "decomp_path": "asm/pal3/decomp/UI3DModelNode_LoadActorVisualint_004b7980.json",
+     "decomp_line": 5,
+     "code": "int *m_nTodo_068; // edi",
+     "ops": []
+    },
+    {
+     "function": "LoadActorVisualint",
+     "va": "0x004b7980",
+     "decomp_path": "asm/pal3/decomp/UI3DModelNode_LoadActorVisualint_004b7980.json",
+     "decomp_line": 24,
+     "code": "m_nTodo_068 = this->m_nTodo_068;",
+     "ops": []
+    },
+    {
+     "function": "LoadActorVisualint",
+     "va": "0x004b7980",
+     "decomp_path": "asm/pal3/decomp/UI3DModelNode_LoadActorVisualint_004b7980.json",
+     "decomp_line": 30,
+     "code": "*m_nTodo_068 = (int)v7;",
+     "ops": []
+    },
+    {
+     "function": "LoadActorVisualint",
+     "va": "0x004b7980",
+     "decomp_path": "asm/pal3/decomp/UI3DModelNode_LoadActorVisualint_004b7980.json",
+     "decomp_line": 33,
+     "code": "++m_nTodo_068;",
+     "ops": []
+    },
+    {
+     "function": "RenderActorTransform2void",
+     "va": "0x004b7590",
+     "decomp_path": "asm/pal3/decomp/UI3DModelNode_RenderActorTransform2void_004b7590.json",
+     "decomp_line": 14,
+     "code": "v3 = &this->m_nTodo_068[16];",
+     "ops": []
+    },
+    {
+     "function": "RenderActorTransform2void",
+     "va": "0x004b7590",
+     "decomp_path": "asm/pal3/decomp/UI3DModelNode_RenderActorTransform2void_004b7590.json",
+     "decomp_line": 15,
+     "code": "this->m_nTodo_068[16] = this->m_nTodo_068[m_nTodo_05C];",
+     "ops": []
+    },
+    {
+     "function": "Rendervoid",
+     "va": "0x004b7650",
+     "decomp_path": "asm/pal3/decomp/UI3DModelNode_Rendervoid_004b7650.json",
+     "decomp_line": 95,
+     "code": "(gbTextureArray *)&this->m_nTodo_068[16]);",
+     "ops": []
+    },
+    {
+     "function": "UI3DModelNodevoid",
+     "va": "0x004b74a0",
+     "decomp_path": "asm/pal3/decomp/UI3DModelNode_UI3DModelNodevoid_004b74a0.json",
+     "decomp_line": 6,
+     "code": "memset(this->m_nTodo_068, 0, sizeof(this->m_nTodo_068));",
+     "ops": [
+      "arg"
+     ]
+    },
+    {
+     "function": "sub_4B7AF0",
+     "va": "0x004b7af0",
+     "decomp_path": "asm/pal3/decomp/UI3DModelNode_sub_4B7AF0_004b7af0.json",
+     "decomp_line": 6,
+     "code": "int *m_nTodo_068; // esi",
+     "ops": []
+    },
+    {
+     "function": "sub_4B7AF0",
+     "va": "0x004b7af0",
+     "decomp_path": "asm/pal3/decomp/UI3DModelNode_sub_4B7AF0_004b7af0.json",
+     "decomp_line": 22,
+     "code": "m_nTodo_068 = this->m_nTodo_068;",
+     "ops": []
+    }
+   ],
+   "object_source_proof": "v3 = &this->m_nTodo_068[16];",
+   "a_level_check": "`lea edi,[ebx+68h]` 循环 `mov [edi],eax`、`add edi,4`、`cmp eax,10h` ⇒ 16×4B 写入；值来自 gbTexture::LoadTexture（EffectScn 火焰/蜡烛贴图格式串）；Render 把 `&array[16]` 当 gbTextureArray*。",
+   "counterexample_risk": "0x68..0xA7 是 16 指针，但 0xA8 起的 gbTextureArray 视图可能说明成员其实是「16 个 id + 1 个容器」的复合；若按单一数组命名/改类型，0xA8 重叠会被吞。",
+   "expected_value": 0.306,
+   "access_function_count": 10,
+   "difference_vs_top20": "同属 UI3DModelNode：Top20 #5 0x64 是 m_pAdditiveBlend（gbRenderEffect*）、#7 0xec 是 gbTexture* 单贴图；本条是 16 格贴图数组，独立性成立。",
+   "decision": "需补探针",
+   "missing_evidence": "0xA8 起的 gbTextureArray 边界与 sizeof、下个成员；确认 0x68 是否只能声明为独立 16 指针数组。",
+   "tier": "T2",
+   "function_count": 5,
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "asm_sites": [
+    {
+     "va": "0x401ff1",
+     "line_no": 1660,
+     "owner": null,
+     "line": "401ff1:\t8d 7a 68             \tlea    edi,[edx+0x68]"
+    },
+    {
+     "va": "0x40222a",
+     "line_no": 1892,
+     "owner": "GRPinput",
+     "line": "40222a:\t8d 7a 68             \tlea    edi,[edx+0x68]"
+    },
+    {
+     "va": "0x4022c9",
+     "line_no": 1955,
+     "owner": "GRPinput",
+     "line": "4022c9:\t66 0f b6 44 08 68    \tmovzx  ax,BYTE PTR [eax+ecx*1+0x68]"
+    }
+   ]
+  }
+ ]
+}

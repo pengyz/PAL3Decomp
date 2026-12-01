@@ -1,0 +1,262 @@
+{
+ "meta": {
+  "class": "CCBStage",
+  "binary_size": 672040,
+  "binary_size_hex": "0xA4128",
+  "hole_bytes": 671888,
+  "hole_from": "0x0",
+  "hole_to": "0xA4128",
+  "generated_by": "#107 分段建模（只读）",
+  "date": "2026-11-30",
+  "method": "decomp 写点 + _disasm_cache 指令原文 + 既有 members_note/布局卡（#78/#184/R50/R58）交叉；未跑 apply/export/codegen/probe/match",
+  "coverage_check": "segments[].start/end 连续覆盖 0x0..0xA4128，无重叠；每段 bytes=end-start（S_base 为 UIListBox 基类子对象区，S0..S3 为 CCBStage 自有字段/缺口）",
+  "full_range_model": "全区间模型：S_base 0x0..0x48（72B 基类子对象，含 vptr/UIListBox 成员）+ S0/S1/S2/S3。缺口 671,888B = S0 16 + S2 671,160 + S3 712"
+ },
+ "segments": [
+  {
+   "id": "S_base",
+   "start": "0x0",
+   "end": "0x48",
+   "bytes": 72,
+   "stride": 4,
+   "index_limit": "18（vptr + UIListBox 72B/4）",
+   "kind": "annotated",
+   "role": "UIListBox 基类子对象（注解 bases=[{name:UIListBox,offset:0}]、base_size=72）",
+   "evidence": [
+    {
+     "va": "—",
+     "bytes": "—",
+     "text": "data/annotations/structs/CCBStage.json bases/base_size",
+     "meaning": "既有注解；UIListBox 真尺寸 1288B 与 72B 的模型冲突见 S0 note，本卡不裁"
+    }
+   ],
+   "confidence": "A（注解既有）",
+   "note": "全区间段的起点；本段不是缺口。"
+  },
+  {
+   "id": "S0",
+   "start": "0x48",
+   "end": "0x58",
+   "bytes": 16,
+   "stride": 4,
+   "index_limit": "3（4 个 dword 槽）",
+   "kind": "true",
+   "role": "CCBStage 自有字段的头部 4 槽（位于 UIListBox 基类子对象之后）",
+   "evidence": [
+    {
+     "va": "0x4FBF4E",
+     "bytes": "89 5e 48",
+     "text": "mov DWORD PTR [esi+0x48],ebx",
+     "meaning": "Create 里把新建对象写入 +0x48"
+    },
+    {
+     "va": "0x4FBF74",
+     "bytes": "89 5e 4c",
+     "text": "mov DWORD PTR [esi+0x4c],ebx",
+     "meaning": "Create 里把新建对象写入 +0x4c"
+    },
+    {
+     "va": "0x4FC1F7",
+     "bytes": "8b 46 50",
+     "text": "mov eax,DWORD PTR [esi+0x50]",
+     "meaning": "Update 读 +0x50（浮点/计数对之一）"
+    },
+    {
+     "va": "0x4FC2B8",
+     "bytes": "8b 46 58",
+     "text": "mov eax,DWORD PTR [esi+0x58]",
+     "meaning": "Update 读 +0x58（句柄/指针槽）"
+    }
+   ],
+   "confidence": "B（写点与读点齐全；四槽语义未定，只给形态：2 指针 + 2 标量）",
+   "note": "该 16B 在真实 UIListBox=1288B 基类模型下会落进基类子对象区；当前注解 base_size=72 把它算成派生类缺口。两模型互斥，本卡只记录不改。"
+  },
+  {
+   "id": "S1",
+   "start": "0x58",
+   "end": "0xA8",
+   "bytes": 80,
+   "stride": 4,
+   "index_limit": "20（已注解 17 员 + 3 处对齐/未用）",
+   "kind": "annotated",
+   "role": "已注解成员区（m_pShadow 0x58 … m_nRoleSlot 0xa4），不是洞；列出仅为区间连续",
+   "evidence": [
+    {
+     "va": "—",
+     "bytes": "—",
+     "text": "见 data/annotations/structs/CCBStage.json known_members 0x58..0xa4",
+     "meaning": "既有注解"
+    }
+   ],
+   "confidence": "A（注解既有）",
+   "note": "本段 0x94/0x99/0x9a/0x9b 是占位名，语义欠账不在本卡范围。"
+  },
+  {
+   "id": "S2",
+   "start": "0xA8",
+   "end": "0xA3E60",
+   "bytes": 671160,
+   "stride": 2632,
+   "index_limit": "255 组（索引 0..254）",
+   "kind": "true",
+   "role": "任务组数组（每组 2632B，字段见 internal_layout）",
+   "evidence": [
+    {
+     "va": "0x4FC725",
+     "bytes": "8d 83 ec 0a 00 00",
+     "text": "lea eax,[ebx+0xaec]",
+     "meaning": "从 this+0xAEC 起扫描组的 inUse 字节（组基址 + 2632 + 0x44）"
+    },
+    {
+     "va": "0x4FC731",
+     "bytes": "05 48 0a 00 00",
+     "text": "add eax,0xa48",
+     "meaning": "每步 +0xA48=2632B——组步长"
+    },
+    {
+     "va": "0x4FC736",
+     "bytes": "81 fd 00 01 00 00",
+     "text": "cmp ebp,0x100",
+     "meaning": "扫描上限 256 组（0x100）"
+    },
+    {
+     "va": "0x4FDB43",
+     "bytes": "8d 0c 80",
+     "text": "lea ecx,[eax+eax*4]",
+     "meaning": "2632*index 的强度削弱链第 1 步：5x"
+    },
+    {
+     "va": "0x4FDB46",
+     "bytes": "8d 14 c8",
+     "text": "lea edx,[eax+ecx*8]",
+     "meaning": "第 2 步：41x"
+    },
+    {
+     "va": "0x4FDB4F",
+     "bytes": "8d 04 d0",
+     "text": "lea eax,[eax+edx*8]",
+     "meaning": "第 3 步：329x"
+    },
+    {
+     "va": "0x4FDB55",
+     "bytes": "c1 e0 03",
+     "text": "shl eax,0x3",
+     "meaning": "329x*8=2632x——组步长的机器码生成点"
+    }
+   ],
+   "internal_layout": [
+    {
+     "off_start": "0x00",
+     "off_end": "0x10",
+     "bytes": 16,
+     "field": "id/state/curSlot/保留",
+     "evidence_va": "0x4FC75B",
+     "evidence_text": "mov DWORD PTR [edi+0xac],0x2（组内 +0x04 state=2）；id@+0x00、curSlot@+0x08 见 members_note 组视图"
+    },
+    {
+     "off_start": "0x10",
+     "off_end": "0xA10",
+     "bytes": 2560,
+     "field": "slot[32] × 80B",
+     "stride": 80,
+     "index_limit": 31,
+     "evidence_va": "0x4FDB43（80=5x<<4 的强度削弱，与 0x4FDB52 lea ecx,[ecx+ecx*4] 组合）",
+     "evidence_text": "lea ecx,[ecx+ecx*4]; shl ecx,0x4 => 80"
+    },
+    {
+     "off_start": "0xA10",
+     "off_end": "0xA14",
+     "bytes": 4,
+     "field": "endFlag",
+     "evidence_va": "0x4FC765",
+     "evidence_text": "mov BYTE PTR [edi+0xaec],0x1（组基 +0xA44 inUse 的相邻 0xA10 endFlag 见 members_note）"
+    },
+    {
+     "off_start": "0xA14",
+     "off_end": "0xA18",
+     "bytes": 4,
+     "field": "delResult",
+     "evidence_va": "0x4FC75B",
+     "evidence_text": "组内 delResult@+0xA14（members_note）"
+    },
+    {
+     "off_start": "0xA18",
+     "off_end": "0xA44",
+     "bytes": 44,
+     "field": "组尾 overlay（cursor@+224/token@208/roleIndex@284/队列 96B×26@248+96i，仅组 0 观测）",
+     "evidence_va": "0x5003A0",
+     "evidence_text": "lea eax,[edx+edx*2]; lea eax,[eax+eax*4]; lea ebx,[ecx+eax*4+0x98c]（60B 记录 + 0x98C 基）"
+    },
+    {
+     "off_start": "0xA44",
+     "off_end": "0xA48",
+     "bytes": 4,
+     "field": "inUse",
+     "evidence_va": "0x4FC725",
+     "evidence_text": "lea eax,[ebx+0xaec]（组基+2632+0x44=下一组 inUse 探测）"
+    }
+   ],
+   "confidence": "B（组步长/槽步长 A 级；组内 0x18..0x44 仅组 0 有观测，标 overlay）",
+   "note": "扫描上限 256 组，但 0xA8 + 256×2632 = 0xA48A8 > 0xA4128 ⇒ 实际完整组只有 255 个，第 256 组被对象尾截断（见 S3）。m_nTaskCount>=246 时 Create 会弹错误 UI（0x4FC705 cmp DWORD PTR [ebx+0x9c],0xf6），可视为运行期护栏。"
+  },
+  {
+   "id": "S3",
+   "start": "0xA3E60",
+   "end": "0xA4128",
+   "bytes": 712,
+   "stride": 2632,
+   "index_limit": "256（代码上限）/ 255（对象尺寸可容纳的完整组数）",
+   "kind": "true",
+   "role": "第 256 组（索引 255）的截断体：组头 16B + 8 个完整 slot（640B）+ 56B（第 9 槽前缀）",
+   "evidence": [
+    {
+     "va": "0x4FC731",
+     "bytes": "05 48 0a 00 00",
+     "text": "add eax,0xa48",
+     "meaning": "同一步长；0xA3E60 是 255 次步进后的组基（0xA8+255×0xA48）"
+    },
+    {
+     "va": "0x4FC736",
+     "bytes": "81 fd 00 01 00 00",
+     "text": "cmp ebp,0x100",
+     "meaning": "上限 256；对象尾 0xA4128 与 0xA3E60 相差 0x2C8=712B"
+    }
+   ],
+   "confidence": "A（算术闭合：0xA8+255×2632=0xA3E60；0xA4128−0xA3E60=0x2C8=712）",
+   "note": "这 712B 只能容纳 8 个完整 slot，第 9 槽缺 24B——数组形态若声明 [256] 会越过 binary_size。"
+  }
+ ],
+ "stride_proofs": {
+  "2632": {
+   "value": 2632,
+   "hex": "0xA48",
+   "generating_instructions": [
+    "0x4FDB43 lea ecx,[eax+eax*4]",
+    "0x4FDB46 lea edx,[eax+ecx*8]",
+    "0x4FDB4F lea eax,[eax+edx*8]",
+    "0x4FDB55 shl eax,0x3"
+   ],
+   "direct_step_instruction": "0x4FC731 add eax,0xa48"
+  },
+  "60": {
+   "value": 60,
+   "hex": "0x3C",
+   "generating_instructions": [
+    "0x500414 lea eax,[eax+eax*2]（3x）",
+    "0x500417 lea ecx,[eax+eax*4]（15x）",
+    "0x50041A fcomp DWORD PTR [edx+ecx*4+0x9a8]（15x*4=60x，+0x9A8=2472）"
+   ],
+   "site": "CCBStage::TaskExecSkill 0x500220 体；同一形态在 0x500668 复现（+0x98C 变体）"
+  }
+ },
+ "recompute": {
+  "cmd": "grep -rho '2632 \\*' asm/pal3/decomp | wc -l; grep -rl '2632 \\*' asm/pal3/decomp | wc -l; grep -rho '60 \\*' asm/pal3/decomp/CCBStage_*.json | wc -l; grep -c 'add *eax,0xa48' data/status/_disasm_cache.txt",
+  "expected": {
+   "2632_occurrences": 49,
+   "2632_files": 45,
+   "60_occurrences_in_CCBStage": 5,
+   "disasm_add_eax_0xa48": 3
+  },
+  "note": "第 4 项只数直接加步长指令；2632 的其余生成形态是 lea/shl 强度削弱链（0x4FDB43/46/4F/55），见 stride_proofs"
+ }
+}

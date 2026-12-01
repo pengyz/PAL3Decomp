@@ -1,1180 +1,1523 @@
 {
- "name": "PalScript",
+ "bases": [
+  {
+   "name": "UIWnd",
+   "offset": 0
+  }
+ ],
+ "bases_note": "继承证据(slot指纹): 表含0x445e70/0x445d10/0x445b90三UIWnd值; G2审计恢复 | 链法定谳20261117: ctor 0x43A160 call UIWnd ctor(0x445AA0)+存己表0x56AC4C@+0(本机capstone) → [UIWnd]保",
  "binary_size": 2176,
  "known_members": {
-  "0xdc": {
-   "name": "m_nRoleCount",
-   "type": "int",
-   "source": "binary:0x421560 mov esi,[ecx+0xDC] loop count; array starts at [ecx+0xE0] stride 896, each element has vtable",
-   "evidence_level": "unverified"
-  },
-  "0xec": {
-   "name": "m_nScriptState",
-   "type": "int",
-   "source": "decomp:compared_to_1_and_2(state_enum)",
-   "evidence_level": "unverified"
-  },
-  "0xf0": {
-   "name": "m_bCamActive",
-   "type": "unsigned char",
-   "source": "A:mov_byte_ptr_disp32_in_class_method",
-   "evidence_level": "unverified"
-  },
-  "0xf8": {
-   "name": "m_fCamScale",
-   "type": "float",
-   "source": "binary:5x access | annotate_todo",
-   "evidence_level": "unverified"
-  },
-  "0xfc": {
-   "name": "m_fScaleX",
-   "type": "float",
-   "source": "ida_decomp:_nearby_439410 gbMatrixStack::Scale(v2,this,...)",
-   "evidence_level": "unverified"
-  },
-  "0x124": {
-   "name": "m_fInterval",
-   "type": "float",
-   "source": "binary:sub_43A3E0 fld[ecx+0x44];fcomp 5e-5(active?);ctor=10.0; timer period",
-   "evidence_level": "unverified"
-  },
-  "0x514": {
-   "name": "m_szDialog1",
-   "type": {
-    "union": [
-     {
-      "type": {
-       "struct": [
-        {
-         "offset": 140,
-         "name": "pScriptVtable",
-         "type": "void *"
-        },
-        {
-         "offset": 148,
-         "name": "pScriptPtrA",
-         "type": "void *"
-        },
-        {
-         "offset": 152,
-         "name": "pScriptPtrB",
-         "type": "void *"
-        },
-        {
-         "offset": 160,
-         "name": "pScriptPtrC",
-         "type": "void *"
-        }
-       ]
-      },
-      "name": "overlay"
-     }
-    ]
-   },
-   "source": "binary:1x access | annotate_todo",
-   "evidence_level": "unverified"
-  },
-  "0x614": {
-   "name": "m_szDialog2",
-   "type": "char[256]",
-   "source": "binary:1x access | annotate_todo",
-   "evidence_level": "unverified"
-  },
-  "0x714": {
-   "name": "m_DialogSub",
-   "type": "unsigned char",
-   "source": "binary:1x access",
-   "evidence_level": "unverified"
-  },
-  "0x118": {
-   "name": "m_fScaleY",
-   "type": "float",
-   "source": "A+:gbMatrixStack::Scale(stack,this+276,this+280,this+284)_2nd_param=Y",
-   "evidence_level": "unverified"
-  },
-  "0x128": {
-   "name": "m_fElapsed",
-   "type": "float",
-   "source": "binary:sub_43A3E0 fadd[ecx+0x48];fst(accum); reset to 0 on trigger",
-   "evidence_level": "unverified"
-  },
-  "0x170": {
-   "name": "m_nRepeatCount",
-   "type": "int",
-   "source": "binary:sub_43A3E0 inc[ecx+0x90] on trigger; cmp with [ecx+0x94]; reset to 0",
-   "evidence_level": "unverified"
-  },
-  "0x174": {
-   "name": "m_nMaxRepeats",
-   "type": "int",
-   "source": "binary:sub_43A3E0 cmp[ecx+0x90],[ecx+0x94]; bounds repeat count",
-   "evidence_level": "unverified"
-  },
-  "0x17c": {
-   "name": "m_nMaxCycles",
-   "type": "int",
-   "source": "binary:sub_43A3E0 cmp[ecx+0x98],[ecx+0x9C]; ctor=-1(infinite); cycle limit",
-   "evidence_level": "unverified"
-  },
-  "0x18c": {
-   "name": "m_RoleSlotArray",
-   "type": {
-    "union": [
-     {
-      "type": "tagRoleSlot",
-      "name": "slot"
-     },
-     {
-      "type": {
-       "struct": [
-        {
-         "offset": 1,
-         "name": "_todo_18D",
-         "type": "unsigned char"
-        },
-        {
-         "offset": 36,
-         "name": "_todo_1B0",
-         "type": "int"
-        },
-        {
-         "offset": 52,
-         "name": "m_bRoleAction",
-         "type": "int"
-        },
-        {
-         "offset": 72,
-         "name": "m_RoleActionType",
-         "type": "unsigned char"
-        },
-        {
-         "offset": 76,
-         "name": "_todo_1B8",
-         "type": "float"
-        },
-        {
-         "offset": 84,
-         "name": "_todo_01E0",
-         "type": "float"
-        },
-        {
-         "offset": 88,
-         "name": "_todo_1C4",
-         "type": "float"
-        },
-        {
-         "offset": 92,
-         "name": "_todo_1C8",
-         "type": "float"
-        },
-        {
-         "offset": 96,
-         "name": "_todo_1CC",
-         "type": "float"
-        },
-        {
-         "offset": 100,
-         "name": "_todo_1D0",
-         "type": "float"
-        },
-        {
-         "offset": 104,
-         "name": "_todo_1F4",
-         "type": "float"
-        },
-        {
-         "offset": 108,
-         "name": "_todo_1F8",
-         "type": "float"
-        },
-        {
-         "offset": 112,
-         "name": "_todo_1FC",
-         "type": "float"
-        },
-        {
-         "offset": 116,
-         "name": "m_nLoadFromFile",
-         "type": "int"
-        },
-        {
-         "offset": 120,
-         "name": "m_nLoadState",
-         "type": "int"
-        },
-        {
-         "offset": 124,
-         "name": "m_nNext",
-         "type": "int"
-        },
-        {
-         "offset": 128,
-         "name": "m_DialogTemplate",
-         "type": "int"
-        },
-        {
-         "offset": 132,
-         "name": "m_nConfigIndex",
-         "type": "int"
-        },
-        {
-         "offset": 136,
-         "name": "m_SceneConfig",
-         "type": "int"
-        },
-        {
-         "offset": 140,
-         "name": "m_SceneCfg_flags1",
-         "type": "int"
-        },
-        {
-         "offset": 144,
-         "name": "m_SceneCfg_fParam0",
-         "type": "float"
-        },
-        {
-         "offset": 148,
-         "name": "m_SceneCfg_nParam0",
-         "type": "int"
-        },
-        {
-         "offset": 152,
-         "name": "m_SceneCfg_nParam1",
-         "type": "int"
-        },
-        {
-         "offset": 156,
-         "name": "m_SceneCfg_nParam2",
-         "type": "int"
-        },
-        {
-         "offset": 160,
-         "name": "m_SceneCfg_data",
-         "type": "int"
-        },
-        {
-         "offset": 164,
-         "name": "m_fSceneCfg",
-         "type": "float[48]"
-        },
-        {
-         "offset": 384,
-         "name": "m_nDialogData",
-         "type": "short"
-        },
-        {
-         "offset": 400,
-         "name": "m_nEmoteParam",
-         "type": "int"
-        },
-        {
-         "offset": 404,
-         "name": "m_nScreenWidth",
-         "type": "int"
-        },
-        {
-         "offset": 480,
-         "name": "m_EncampSound",
-         "type": "int"
-        },
-        {
-         "offset": 576,
-         "name": "m_CamFocusData",
-         "type": "int"
-        },
-        {
-         "offset": 644,
-         "name": "m_nDialogResult",
-         "type": "int"
-        },
-        {
-         "offset": 648,
-         "name": "m_DialogByte",
-         "type": "unsigned char"
-        },
-        {
-         "offset": 732,
-         "name": "_todo_468",
-         "type": "int"
-        },
-        {
-         "offset": 876,
-         "name": "m_nPathState",
-         "type": "int"
-        },
-        {
-         "offset": 880,
-         "name": "m_nOverlapId",
-         "type": "int"
-        },
-        {
-         "offset": 884,
-         "name": "_todo_500",
-         "type": "int"
-        },
-        {
-         "offset": 892,
-         "name": "_todo_508",
-         "type": "int"
-        }
-       ]
-      },
-      "name": "overlay"
-     },
-     {
-      "type": {
-       "struct": [
-        {
-         "offset": 456,
-         "name": "m_pCurrentScript",
-         "type": "PalScript *"
-        },
-        {
-         "offset": 460,
-         "name": "m_bFormationReady",
-         "type": "unsigned char"
-        },
-        {
-         "offset": 461,
-         "name": "m_nSceneTransitionParam",
-         "type": "unsigned char"
-        },
-        {
-         "offset": 464,
-         "name": "_todo_35c",
-         "type": "int"
-        },
-        {
-         "offset": 468,
-         "name": "_todo_360",
-         "type": "int"
-        },
-        {
-         "offset": 476,
-         "name": "m_fFadeTimer",
-         "type": "float"
-        },
-        {
-         "offset": 480,
-         "name": "_todo_36c",
-         "type": "int"
-        },
-        {
-         "offset": 580,
-         "name": "m_szSceneUIText",
-         "type": "char[256]"
-        },
-        {
-         "offset": 860,
-         "name": "_todo_4e8",
-         "type": "int"
-        }
-       ]
-      },
-      "name": "script_state"
-     }
-    ]
-   },
-   "source": "union views: role-slot array (slot), flat overlay (overlay), and script-state (script_state): +0x354 m_pCurrentScript (10 refs: PAL3::FullInit, ScriptSystem::Render, ScriptUpdate, Actor::LoadActorModel); +0x358 formation-ready (SetupPartyFormation x5, ScriptUpdate); +0x359 scene-transition param (StartCombatFromNPC, DoSceneTransition); +0x360 script-VM state (x59: scAsmDecoder::Execute, ScriptSystem_ProcessScriptEvent, Array::HandleItemPage); +0x368 fade timer (ScriptUpdate, DoSceneTransition); +0x3d0 scene-UI text buffer (300 refs: EquipUI, MainEquipUI, UIBigMap, CCBStage, PAL_GDB_ResetAllData). g_palScript is a STANDALONE instance (not in the 0xC04730 array: delta 0xC238); absolute refs in its span are script-state only; role-slot view lives in array instances via this+off.",
-   "evidence_level": "unverified"
-  },
-  "0x138": {
-   "name": "m_nTodo_138",
-   "type": "int",
-   "source": "reverted_auto_semantic:2x_access",
-   "evidence_level": "unverified"
-  },
-  "0x11c": {
-   "name": "m_fScaleZ",
-   "type": "float",
-   "source": "A+:gbMatrixStack::Scale(stack,this+276,this+280,this+284)_3rd_param=Z",
-   "evidence_level": "unverified"
-  },
-  "0x178": {
-   "name": "m_nCycleCount",
-   "type": "int",
-   "source": "binary:sub_43A3E0 inc[ecx+0x98] when repeats exhausted; cmp with [ecx+0x9C]",
-   "evidence_level": "unverified"
-  },
-  "0x44": {
-   "name": "m_fTimerLimit",
-   "type": "float",
-   "source": "reverted_auto_semantic:18x_access;A:decomp_batch_rename_usage_pattern | [型确认 2026-10-20·A 级] objdump `movl $0x41200000` = 10.0f 位型常量 ⇒ float 确认。",
-   "evidence_level": "A"
-  },
-  "0x48": {
-   "name": "m_fTimerAccum",
-   "type": "float",
-   "source": "reverted_auto_semantic:5x_access|reverted:pseudo_semantic;A:decomp_batch_rename_usage_pattern",
-   "note": "Discovered by member_scan after disp8 fix.",
-   "evidence_level": "unverified"
-  },
-  "0x4c": {
-   "name": "m_nTodo_04C",
-   "type": "_BYTE[68]",
-   "source": "[型订正 2026-10-20·A 级] 原 float ✗。objdump `lea 0x4c(%esi),%ecx; call 0x445ea0`（ZeroInitSelf68）⇒ 68 字节内嵌子对象基址。子对象真型待补，暂 _BYTE[68]（诚实占位）。",
-   "note": "Discovered by member_scan after disp8 fix.",
-   "evidence_level": "A"
-  },
-  "0x94": {
-   "name": "m_pTaskPtr",
-   "type": "void*",
-   "source": "binary_scan:3refs; type_fix:m_p*_int_to_void*",
-   "evidence_level": "unverified"
-  },
-  "0x98": {
-   "name": "m_nTimerCount",
-   "type": "int",
-   "source": "UpdateTimer:incremented_each_tick",
-   "evidence_level": "unverified"
-  },
-  "0x9c": {
-   "name": "m_nWaitTimer",
-   "type": "int",
-   "source": "binary_scan:5refs",
-   "evidence_level": "unverified"
-  },
-  "0xa0": {
-   "name": "m_nAnimState",
-   "type": "int",
-   "source": "binary_scan:3refs",
-   "evidence_level": "unverified"
-  },
-  "0xa4": {
-   "name": "m_nSnowParticles",
-   "type": "int",
-   "source": "binary_scan:1refs",
-   "evidence_level": "unverified"
-  },
-  "0xa8": {
-   "name": "m_nItemCheck",
-   "type": "int",
-   "source": "binary_scan:2refs",
-   "evidence_level": "unverified"
-  },
-  "0xb0": {
-   "name": "m_RoleEmoteData",
-   "type": "int",
-   "source": "binary_scan:1refs",
-   "evidence_level": "unverified"
-  },
-  "0xc4": {
-   "name": "m_pTexture",
-   "type": "gbTexture *",
-   "source": "OpenScript:gfxMgr_texture_create",
-   "evidence_level": "unverified"
-  },
-  "0xc8": {
-   "name": "m_pTextureInfo",
-   "type": "_PlugInfo *",
-   "source": "OpenScript:TextureLib_Data::Parent_Data",
-   "evidence_level": "unverified"
-  },
-  "0xd4": {
-   "name": "m_RoleEmoteSub",
-   "type": "int",
-   "source": "binary_scan:2refs",
-   "evidence_level": "unverified"
-  },
-  "0xd8": {
-   "name": "m_nTodo_0D8",
-   "type": "int",
-   "source": "binary_scan:1refs",
-   "evidence_level": "unverified"
-  },
-  "0xf4": {
-   "name": "m_bSoundType",
-   "type": "unsigned char",
-   "source": "binary:ida_refs",
-   "evidence_level": "unverified"
-  },
   "0x100": {
-   "name": "m_nUpdateState",
-   "type": "int",
-   "source": "binary_scan:6refs",
-   "evidence_level": "unverified"
-  },
-  "0x114": {
-   "name": "m_fRenderScaleX",
-   "type": "float",
-   "source": "Render:gbMatrixStack::Scale_X_component",
-   "evidence_level": "unverified"
-  },
-  "0x14c": {
-   "name": "m_nScriptCount",
-   "type": "int",
-   "source": "binary_scan:1refs",
-   "evidence_level": "unverified"
-  },
-  "0x160": {
-   "name": "m_EncampConfig",
-   "type": "int",
-   "source": "binary_scan:1refs",
-   "evidence_level": "unverified"
-  },
-  "0x510": {
-   "name": "m_nTodo_510",
-   "type": "int",
-   "source": "binary_scan:1refs",
-   "evidence_level": "unverified"
-  },
-  "0x728": {
-   "name": "_todo_730",
-   "type": "float",
-   "source": "binary: fstp flt_C11098 in Array::_nearby_411780 — float store",
-   "evidence_level": "unverified"
-  },
-  "0x734": {
-   "name": "m_fSceneTileSize",
-   "type": "float",
-   "source": "binary: 70 refs, fstp/fdiv/fmul flt_C1109C in RoleSystem::MoveToTile/MoveRole/UpdateRole/UpdateActionState (movement interpolation); accessor_00411760 returns it; semantic name from prior globals.json annotation g_fSceneTileSize (scene tile size feeding tile-step math)",
    "evidence_level": "unverified",
-   "audit": {
-    "level": "audited",
-    "method": "use_site_enumeration",
-    "sites_checked": 66,
-    "sites_consistent": 66,
-    "sites_contradicted": 0,
-    "contradictions": [],
-    "timestamp": "2026-11-12"
-   }
-  },
-  "0x764": {
-   "name": "_todo_764",
-   "type": "int",
-   "source": "binary: mov dword_C110CC in Role_Role ctor",
-   "evidence_level": "unverified"
-  },
-  "0x768": {
-   "name": "_todo_768",
-   "type": "int",
-   "source": "binary: mov dword_C110D0 in RoleSystem::PlayAction/UpdateActionState",
-   "evidence_level": "unverified"
-  },
-  "0x90": {
-   "name": "m_pCurrentTask",
-   "type": {
-    "union": [
-     {
-      "type": "int",
-      "name": "m_pCurrentTask"
-     },
-     {
-      "type": "float",
-      "name": "m_pCurrentTask_f"
-     },
-     {
-      "type": "char *",
-      "name": "m_pCurrentTask_p"
-     }
-    ]
-   },
-   "evidence_level": "verified",
-   "note": "union cell合并20261117: 三同址键(144)_f/_p=float/ptr双视图别名(decomp同cell异型解读), C10c消解; 先例CG_Scene m_sCombatDialog"
+   "name": "m_nUpdateState",
+   "source": "binary_scan:6refs",
+   "type": "int"
   },
   "0x104": {
-   "name": "m_WaitObjList",
-   "type": "PtrArray",
-   "source": "内嵌 PtrArray 值位面（`m_WaitObjList.capacity` 实证） | ⚠️ C1 variant 撤销 2026-10-16（verifier 当场读抓获误伤）：PtrArray=非平凡型（带 ctor）入匿名 union ⇒ C2620 全树崩（S2 0/205，每 TU L84）——MSVC6 union 禁非平凡成员；PAL3 L3195 `=0` 位面失配（C2679）改期他法（overlap 标注/值位面 POD 替身）",
-   "evidence_level": "unverified",
    "audit": {
+    "contradictions": [
+     {
+      "actual": "_DWORD",
+      "detail": "cast 型别不一致",
+      "expected": "PtrArray",
+      "file": "GameBase/PAL3.cpp",
+      "line": 3422
+     }
+    ],
     "level": "contradicted",
     "method": "use_site_enumeration",
     "sites_checked": 3,
     "sites_consistent": 0,
     "sites_contradicted": 1,
-    "contradictions": [
-     {
-      "file": "GameBase/PAL3.cpp",
-      "line": 3422,
-      "expected": "PtrArray",
-      "actual": "_DWORD",
-      "detail": "cast 型别不一致"
-     }
-    ],
     "timestamp": "2026-11-12"
+   },
+   "evidence_level": "unverified",
+   "name": "m_WaitObjList",
+   "source": "内嵌 PtrArray 值位面（`m_WaitObjList.capacity` 实证） | ⚠️ C1 variant 撤销 2026-10-16（verifier 当场读抓获误伤）：PtrArray=非平凡型（带 ctor）入匿名 union ⇒ C2620 全树崩（S2 0/205，每 TU L84）——MSVC6 union 禁非平凡成员；PAL3 L3195 `=0` 位面失配（C2679）改期他法（overlap 标注/值位面 POD 替身）",
+   "type": "PtrArray"
+  },
+  "0x114": {
+   "evidence_level": "unverified",
+   "name": "m_fRenderScaleX",
+   "source": "Render:gbMatrixStack::Scale_X_component",
+   "type": "float"
+  },
+  "0x118": {
+   "evidence_level": "unverified",
+   "name": "m_fScaleY",
+   "source": "A+:gbMatrixStack::Scale(stack,this+276,this+280,this+284)_2nd_param=Y",
+   "type": "float"
+  },
+  "0x11c": {
+   "evidence_level": "unverified",
+   "name": "m_fScaleZ",
+   "source": "A+:gbMatrixStack::Scale(stack,this+276,this+280,this+284)_3rd_param=Z",
+   "type": "float"
+  },
+  "0x124": {
+   "evidence_level": "unverified",
+   "name": "m_fInterval",
+   "source": "binary:sub_43A3E0 fld[ecx+0x44];fcomp 5e-5(active?);ctor=10.0; timer period",
+   "type": "float"
+  },
+  "0x128": {
+   "evidence_level": "unverified",
+   "name": "m_fElapsed",
+   "source": "binary:sub_43A3E0 fadd[ecx+0x48];fst(accum); reset to 0 on trigger",
+   "type": "float"
+  },
+  "0x138": {
+   "evidence_level": "unverified",
+   "name": "m_nTodo_138",
+   "source": "reverted_auto_semantic:2x_access",
+   "type": "int"
+  },
+  "0x14c": {
+   "evidence_level": "unverified",
+   "name": "m_nScriptCount",
+   "source": "binary_scan:1refs",
+   "type": "int"
+  },
+  "0x160": {
+   "evidence_level": "unverified",
+   "name": "m_EncampConfig",
+   "source": "binary_scan:1refs",
+   "type": "int"
+  },
+  "0x170": {
+   "evidence_level": "unverified",
+   "name": "m_nRepeatCount",
+   "source": "binary:sub_43A3E0 inc[ecx+0x90] on trigger; cmp with [ecx+0x94]; reset to 0",
+   "type": "int"
+  },
+  "0x174": {
+   "evidence_level": "unverified",
+   "name": "m_nMaxRepeats",
+   "source": "binary:sub_43A3E0 cmp[ecx+0x90],[ecx+0x94]; bounds repeat count",
+   "type": "int"
+  },
+  "0x178": {
+   "evidence_level": "unverified",
+   "name": "m_nCycleCount",
+   "source": "binary:sub_43A3E0 inc[ecx+0x98] when repeats exhausted; cmp with [ecx+0x9C]",
+   "type": "int"
+  },
+  "0x17c": {
+   "evidence_level": "unverified",
+   "name": "m_nMaxCycles",
+   "source": "binary:sub_43A3E0 cmp[ecx+0x98],[ecx+0x9C]; ctor=-1(infinite); cycle limit",
+   "type": "int"
+  },
+  "0x18c": {
+   "evidence_level": "unverified",
+   "name": "m_RoleSlotArray",
+   "source": "union views: role-slot array (slot), flat overlay (overlay), and script-state (script_state): +0x354 m_pCurrentScript (10 refs: PAL3::FullInit, ScriptSystem::Render, ScriptUpdate, Actor::LoadActorModel); +0x358 formation-ready (SetupPartyFormation x5, ScriptUpdate); +0x359 scene-transition param (StartCombatFromNPC, DoSceneTransition); +0x360 script-VM state (x59: scAsmDecoder::Execute, ScriptSystem_ProcessScriptEvent, Array::HandleItemPage); +0x368 fade timer (ScriptUpdate, DoSceneTransition); +0x3d0 scene-UI text buffer (300 refs: EquipUI, MainEquipUI, UIBigMap, CCBStage, PAL_GDB_ResetAllData). g_palScript is a STANDALONE instance (not in the 0xC04730 array: delta 0xC238); absolute refs in its span are script-state only; role-slot view lives in array instances via this+off.",
+   "type": {
+    "union": [
+     {
+      "name": "slot",
+      "type": "tagRoleSlot"
+     },
+     {
+      "name": "overlay",
+      "type": {
+       "struct": [
+        {
+         "name": "_todo_18D",
+         "offset": 1,
+         "type": "unsigned char"
+        },
+        {
+         "name": "_todo_1B0",
+         "offset": 36,
+         "type": "int"
+        },
+        {
+         "name": "m_bRoleAction",
+         "offset": 52,
+         "type": "int"
+        },
+        {
+         "name": "m_RoleActionType",
+         "offset": 72,
+         "type": "unsigned char"
+        },
+        {
+         "name": "_todo_1B8",
+         "offset": 76,
+         "type": "float"
+        },
+        {
+         "name": "_todo_01E0",
+         "offset": 84,
+         "type": "float"
+        },
+        {
+         "name": "_todo_1C4",
+         "offset": 88,
+         "type": "float"
+        },
+        {
+         "name": "_todo_1C8",
+         "offset": 92,
+         "type": "float"
+        },
+        {
+         "name": "_todo_1CC",
+         "offset": 96,
+         "type": "float"
+        },
+        {
+         "name": "_todo_1D0",
+         "offset": 100,
+         "type": "float"
+        },
+        {
+         "name": "_todo_1F4",
+         "offset": 104,
+         "type": "float"
+        },
+        {
+         "name": "_todo_1F8",
+         "offset": 108,
+         "type": "float"
+        },
+        {
+         "name": "_todo_1FC",
+         "offset": 112,
+         "type": "float"
+        },
+        {
+         "name": "m_nLoadFromFile",
+         "offset": 116,
+         "type": "int"
+        },
+        {
+         "name": "m_nLoadState",
+         "offset": 120,
+         "type": "int"
+        },
+        {
+         "name": "m_nNext",
+         "offset": 124,
+         "type": "int"
+        },
+        {
+         "name": "m_DialogTemplate",
+         "offset": 128,
+         "type": "int"
+        },
+        {
+         "name": "m_nConfigIndex",
+         "offset": 132,
+         "type": "int"
+        },
+        {
+         "name": "m_SceneConfig",
+         "offset": 136,
+         "type": "int"
+        },
+        {
+         "name": "m_SceneCfg_flags1",
+         "offset": 140,
+         "type": "int"
+        },
+        {
+         "name": "m_SceneCfg_fParam0",
+         "offset": 144,
+         "type": "float"
+        },
+        {
+         "name": "m_SceneCfg_nParam0",
+         "offset": 148,
+         "type": "int"
+        },
+        {
+         "name": "m_SceneCfg_nParam1",
+         "offset": 152,
+         "type": "int"
+        },
+        {
+         "name": "m_SceneCfg_nParam2",
+         "offset": 156,
+         "type": "int"
+        },
+        {
+         "name": "m_SceneCfg_data",
+         "offset": 160,
+         "type": "int"
+        },
+        {
+         "name": "m_fSceneCfg",
+         "offset": 164,
+         "type": "float[48]"
+        },
+        {
+         "name": "m_nDialogData",
+         "offset": 384,
+         "type": "short"
+        },
+        {
+         "name": "m_nEmoteParam",
+         "offset": 400,
+         "type": "int"
+        },
+        {
+         "name": "m_nScreenWidth",
+         "offset": 404,
+         "type": "int"
+        },
+        {
+         "name": "m_EncampSound",
+         "offset": 480,
+         "type": "int"
+        },
+        {
+         "name": "m_CamFocusData",
+         "offset": 576,
+         "type": "int"
+        },
+        {
+         "name": "m_nDialogResult",
+         "offset": 644,
+         "type": "int"
+        },
+        {
+         "name": "m_DialogByte",
+         "offset": 648,
+         "type": "unsigned char"
+        },
+        {
+         "name": "_todo_468",
+         "offset": 732,
+         "type": "int"
+        },
+        {
+         "name": "m_nPathState",
+         "offset": 876,
+         "type": "int"
+        },
+        {
+         "name": "m_nOverlapId",
+         "offset": 880,
+         "type": "int"
+        },
+        {
+         "name": "_todo_500",
+         "offset": 884,
+         "type": "int"
+        },
+        {
+         "name": "_todo_508",
+         "offset": 892,
+         "type": "int"
+        }
+       ]
+      }
+     },
+     {
+      "name": "script_state",
+      "type": {
+       "struct": [
+        {
+         "name": "m_pCurrentScript",
+         "offset": 456,
+         "type": "PalScript *"
+        },
+        {
+         "name": "m_bFormationReady",
+         "offset": 460,
+         "type": "unsigned char"
+        },
+        {
+         "name": "m_nSceneTransitionParam",
+         "offset": 461,
+         "type": "unsigned char"
+        },
+        {
+         "name": "_todo_35c",
+         "offset": 464,
+         "type": "int"
+        },
+        {
+         "name": "_todo_360",
+         "offset": 468,
+         "type": "int"
+        },
+        {
+         "name": "m_fFadeTimer",
+         "offset": 476,
+         "type": "float"
+        },
+        {
+         "name": "_todo_36c",
+         "offset": 480,
+         "type": "int"
+        },
+        {
+         "name": "m_szSceneUIText",
+         "offset": 580,
+         "type": "char[256]"
+        },
+        {
+         "name": "_todo_4e8",
+         "offset": 860,
+         "type": "int"
+        }
+       ]
+      }
+     }
+    ]
    }
+  },
+  "0x44": {
+   "evidence_level": "A",
+   "name": "m_fTimerLimit",
+   "source": "reverted_auto_semantic:18x_access;A:decomp_batch_rename_usage_pattern | [型确认 2026-10-20·A 级] objdump `movl $0x41200000` = 10.0f 位型常量 ⇒ float 确认。",
+   "type": "float"
+  },
+  "0x48": {
+   "evidence_level": "unverified",
+   "name": "m_fTimerAccum",
+   "note": "Discovered by member_scan after disp8 fix.",
+   "source": "reverted_auto_semantic:5x_access|reverted:pseudo_semantic;A:decomp_batch_rename_usage_pattern",
+   "type": "float"
+  },
+  "0x4c": {
+   "evidence_level": "A",
+   "name": "m_nTodo_04C",
+   "note": "Discovered by member_scan after disp8 fix.",
+   "source": "[型订正 2026-10-20·A 级] 原 float ✗。objdump `lea 0x4c(%esi),%ecx; call 0x445ea0`（ZeroInitSelf68）⇒ 68 字节内嵌子对象基址。子对象真型待补，暂 _BYTE[68]（诚实占位）。",
+   "type": "_BYTE[68]"
+  },
+  "0x510": {
+   "evidence_level": "unverified",
+   "name": "m_nTodo_510",
+   "source": "binary_scan:1refs",
+   "type": "int"
+  },
+  "0x514": {
+   "evidence_level": "unverified",
+   "name": "m_szDialog1",
+   "source": "binary:1x access | annotate_todo",
+   "type": {
+    "union": [
+     {
+      "name": "overlay",
+      "type": {
+       "struct": [
+        {
+         "name": "pScriptVtable",
+         "offset": 140,
+         "type": "void *"
+        },
+        {
+         "name": "pScriptPtrA",
+         "offset": 148,
+         "type": "void *"
+        },
+        {
+         "name": "pScriptPtrB",
+         "offset": 152,
+         "type": "void *"
+        },
+        {
+         "name": "pScriptPtrC",
+         "offset": 160,
+         "type": "void *"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "0x614": {
+   "evidence_level": "unverified",
+   "name": "m_szDialog2",
+   "source": "binary:1x access | annotate_todo",
+   "type": "char[256]"
+  },
+  "0x714": {
+   "evidence_level": "unverified",
+   "name": "m_DialogSub",
+   "source": "binary:1x access",
+   "type": "unsigned char"
+  },
+  "0x728": {
+   "evidence_level": "unverified",
+   "name": "_todo_730",
+   "source": "binary: fstp flt_C11098 in Array::_nearby_411780 — float store",
+   "type": "float"
+  },
+  "0x734": {
+   "audit": {
+    "contradictions": [],
+    "level": "audited",
+    "method": "use_site_enumeration",
+    "sites_checked": 66,
+    "sites_consistent": 66,
+    "sites_contradicted": 0,
+    "timestamp": "2026-11-12"
+   },
+   "evidence_level": "unverified",
+   "name": "m_fSceneTileSize",
+   "source": "binary: 70 refs, fstp/fdiv/fmul flt_C1109C in RoleSystem::MoveToTile/MoveRole/UpdateRole/UpdateActionState (movement interpolation); accessor_00411760 returns it; semantic name from prior globals.json annotation g_fSceneTileSize (scene tile size feeding tile-step math)",
+   "type": "float"
+  },
+  "0x764": {
+   "evidence_level": "unverified",
+   "name": "_todo_764",
+   "source": "binary: mov dword_C110CC in Role_Role ctor",
+   "type": "int"
+  },
+  "0x768": {
+   "evidence_level": "unverified",
+   "name": "_todo_768",
+   "source": "binary: mov dword_C110D0 in RoleSystem::PlayAction/UpdateActionState",
+   "type": "int"
+  },
+  "0x90": {
+   "evidence_level": "verified",
+   "name": "m_pCurrentTask",
+   "note": "union cell合并20261117: 三同址键(144)_f/_p=float/ptr双视图别名(decomp同cell异型解读), C10c消解; 先例CG_Scene m_sCombatDialog",
+   "type": {
+    "union": [
+     {
+      "name": "m_pCurrentTask",
+      "type": "int"
+     },
+     {
+      "name": "m_pCurrentTask_f",
+      "type": "float"
+     },
+     {
+      "name": "m_pCurrentTask_p",
+      "type": "char *"
+     }
+    ]
+   }
+  },
+  "0x94": {
+   "evidence_level": "unverified",
+   "name": "m_pTaskPtr",
+   "source": "binary_scan:3refs; type_fix:m_p*_int_to_void*",
+   "type": "void*"
+  },
+  "0x98": {
+   "evidence_level": "unverified",
+   "name": "m_nTimerCount",
+   "source": "UpdateTimer:incremented_each_tick",
+   "type": "int"
+  },
+  "0x9c": {
+   "evidence_level": "unverified",
+   "name": "m_nWaitTimer",
+   "source": "binary_scan:5refs",
+   "type": "int"
+  },
+  "0xa0": {
+   "evidence_level": "unverified",
+   "name": "m_nAnimState",
+   "source": "binary_scan:3refs",
+   "type": "int"
+  },
+  "0xa4": {
+   "evidence_level": "unverified",
+   "name": "m_nSnowParticles",
+   "source": "binary_scan:1refs",
+   "type": "int"
+  },
+  "0xa8": {
+   "evidence_level": "unverified",
+   "name": "m_nItemCheck",
+   "source": "binary_scan:2refs",
+   "type": "int"
+  },
+  "0xb0": {
+   "evidence_level": "unverified",
+   "name": "m_RoleEmoteData",
+   "source": "binary_scan:1refs",
+   "type": "int"
+  },
+  "0xc4": {
+   "evidence_level": "unverified",
+   "name": "m_pTexture",
+   "source": "OpenScript:gfxMgr_texture_create",
+   "type": "gbTexture *"
+  },
+  "0xc8": {
+   "evidence_level": "unverified",
+   "name": "m_pTextureInfo",
+   "source": "OpenScript:TextureLib_Data::Parent_Data",
+   "type": "_PlugInfo *"
+  },
+  "0xd4": {
+   "evidence_level": "unverified",
+   "name": "m_RoleEmoteSub",
+   "source": "binary_scan:2refs",
+   "type": "int"
+  },
+  "0xd8": {
+   "evidence_level": "unverified",
+   "name": "m_nTodo_0D8",
+   "source": "binary_scan:1refs",
+   "type": "int"
+  },
+  "0xdc": {
+   "evidence_level": "unverified",
+   "name": "m_nRoleCount",
+   "source": "binary:0x421560 mov esi,[ecx+0xDC] loop count; array starts at [ecx+0xE0] stride 896, each element has vtable",
+   "type": "int"
+  },
+  "0xec": {
+   "evidence_level": "unverified",
+   "name": "m_nScriptState",
+   "source": "decomp:compared_to_1_and_2(state_enum)",
+   "type": "int"
+  },
+  "0xf0": {
+   "evidence_level": "unverified",
+   "name": "m_bCamActive",
+   "source": "A:mov_byte_ptr_disp32_in_class_method",
+   "type": "unsigned char"
+  },
+  "0xf4": {
+   "evidence_level": "unverified",
+   "name": "m_bSoundType",
+   "source": "binary:ida_refs",
+   "type": "unsigned char"
+  },
+  "0xf8": {
+   "evidence_level": "unverified",
+   "name": "m_fCamScale",
+   "source": "binary:5x access | annotate_todo",
+   "type": "float"
+  },
+  "0xfc": {
+   "evidence_level": "unverified",
+   "name": "m_fScaleX",
+   "source": "ida_decomp:_nearby_439410 gbMatrixStack::Scale(v2,this,...)",
+   "type": "float"
   }
  },
  "methods": {
-  "0x00412680": {
-   "name": "DestroyScript",
+  "0x00410840": {
    "evidence_level": "unverified",
+   "name": "InitParticleSlht",
    "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00430290": {
-   "name": "LoadScript",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "pathAddr"
+      "name": "pPalScript",
+      "type": "PalScript *"
      }
     ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(LoadScript): int(int,int); 原注解无"
-  },
-  "0x00430570": {
-   "name": "SetAppName",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "char *",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "char *",
-      "name": "name"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetAppName): int(char *,char *); 原注解无"
-  },
-  "0x004318b0": {
-   "name": "LoadFromFile",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void *",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "char *",
-      "name": "filename"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(LoadFromFile): int(void *,char *); 原注解无"
-  },
-  "0x004319f0": {
-   "name": "SetDirectory",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "char *",
-      "name": "dir"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetDirectory): int(int,char *); 原注解2026-11-18 mangle硬真值定谳(HPAD): int(char *"
-  },
-  "0x00431a60": {
-   "name": "HasNext",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00431b60": {
-   "name": "LoadNext",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00431d80": {
-   "name": "_StaticInit",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00431f00": {
-   "name": "AddWaitObj",
-   "source": "pdb_ret",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00431f10": {
-   "name": "AddCamObj",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": " | cc修复20261120(batch2): fastcall→thiscall (D案: 零参成员ABI等价+VC6成员缺省thiscall)"
-  },
-  "0x00431fa0": {
-   "name": "ClearAllWaitObj",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00431fb0": {
-   "name": "ReLoadScript",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": "语义裁定20261116: 体=_CON_ReLoadScript+1KB异常缓冲 → 脚本重载; 原名Update=误名"
-  },
-  "0x00434c00": {
-   "name": "GetString",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "char *",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x0043aa00": {
-   "name": "OpenScript",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "gbVFileSystem *",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "const char *",
-      "name": "pszName"
-     },
-     {
-      "type": "char",
-      "name": "pData"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x00439130": {
-   "name": "Reset",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x0043a160": {
-   "name": "PalScript",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "ctor"
-   ],
-   "flags_evidence": "IDA名字形态=PalScript(??0构造); decomp文件=PalScript_PalScriptvoid_0043a160 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
-  "0x0043a1f0": {
-   "name": "~PalScript",
-   "type": "skip",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "dtor"
-   ],
-   "name_note": "[dtor对偶探针 20261122] 删除式存根 0x0043a1d0 call@3 REL32 目标=本址(+0x20 邻接, 编译器配对语义铁证)——_nearby 占位正名为完全形 | [摘decl_only 20261122] decl_only→skip_addrs派生→语料单元永缺=自我强化; 摘后下轮export 产出语料, 定义源回归完全形"
-  },
-  "0x004318a0": {
-   "name": "Cleanup",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004353a0": {
-   "name": "Op_InTeam",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00435320": {
-   "name": "Op_RoleActiveShort",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004352d0": {
-   "name": "Op_RoleScriptInitCam",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "char *",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
-  },
-  "0x00431c10": {
-   "name": "FindSaveStateString",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "signed __int32",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "char",
-      "name": null
-     },
-     {
-      "type": "char *",
-      "name": null
-     },
-     {
-      "type": "char *",
-      "name": null
-     },
-     {
-      "type": "int",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x00439230": {
-   "name": "LoadModel",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "gbGeomNode *",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "const char *",
-      "name": "szFilename"
-     },
-     {
-      "type": "int",
-      "name": "nActionIdx"
-     }
-    ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "PalScript *",
+    "varargs": false
    },
    "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 m"
   },
+  "0x00412680": {
+   "evidence_level": "unverified",
+   "name": "DestroyScript",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   }
+  },
+  "0x00421560": {
+   "evidence_level": "unverified",
+   "local_vars": [
+    {
+     "from_name": "p_m_RoleSlotArray",
+     "name": "pSlots",
+     "type": "tagRoleSlot *"
+    }
+   ],
+   "name": "SetAction",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nRoleID",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetAction): int"
+  },
   "0x00421ca0": {
+   "evidence_level": "unverified",
    "name": "BindRolesToStage",
-   "evidence_level": "unverified",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00435170": {
-   "name": "Op_GetDislike",
-   "evidence_level": "unverified",
-   "sig_model": {
+    "pending": false,
     "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004378e0": {
-   "name": "Op_HaveItem",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004384b0": {
-   "name": "Op_Dist",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
+    "varargs": false
    }
   },
   "0x00429d10": {
-   "name": "GetCount",
    "evidence_level": "unverified",
+   "name": "GetCount",
    "sig_model": {
-    "return": "int *",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nVal"
+      "name": "nVal",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int *",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(GetCount): int(int *,int); 原注解无"
   },
-  "0x00538d60": {
-   "name": "DestroyInstances",
+  "0x00429d40": {
    "evidence_level": "unverified",
+   "name": "SetIndex",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [
      {
-      "type": "double",
-      "name": "nActionID"
+      "name": "nVal",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetIndex): int(",
+   "source": "pdb_ret"
+  },
+  "0x0042c700": {
+   "evidence_level": "unverified",
+   "name": "StopSound3D",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00430290": {
+   "evidence_level": "unverified",
+   "name": "LoadScript",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "pathAddr",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(LoadScript): int(int,int); 原注解无"
+  },
+  "0x00430500": {
+   "evidence_level": "unverified",
+   "name": "ReleaseFrame",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00430570": {
+   "evidence_level": "unverified",
+   "name": "SetAppName",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "name",
+      "type": "char *"
+     }
+    ],
+    "pending": false,
+    "return": "char *",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetAppName): int(char *,char *); 原注解无"
+  },
+  "0x004307d0": {
+   "evidence_level": "unverified",
+   "name": "InitScriptObj",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "p_DWORD",
+      "type": "int *"
      },
      {
-      "type": "int *",
-      "name": "p_DWORD"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(DestroyInstance"
-  },
-  "0x00410840": {
-   "name": "InitParticleSlht",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "PalScript *",
-    "cc": "thiscall",
-    "params": [
+      "name": "dwVal",
+      "type": "unsigned int"
+     },
      {
-      "type": "PalScript *",
-      "name": "pPalScript"
+      "name": "dwVal2",
+      "type": "unsigned int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    },
-   "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 m"
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(InitScriptObj): int(int,int *,unsigned int,unsigned int); 原注解2026-11-18 mangle硬真值定谳(HPAHII): int(int "
   },
   "0x004309d0": {
-   "name": "EvalExpression",
    "evidence_level": "unverified",
+   "name": "EvalExpression",
    "sig_model": {
-    "return": "int *",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int *",
-      "name": "p_DWORD"
+      "name": "p_DWORD",
+      "type": "int *"
      },
      {
-      "type": "char *",
-      "name": "pszBuf"
+      "name": "pszBuf",
+      "type": "char *"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int *",
+    "varargs": false
    },
    "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 mangle硬真值全量定谳(EvalExpression): int(int "
   },
-  "0x00431040": {
-   "name": "GetVarRef",
-   "evidence_level": "unverified",
+  "0x00430c10": {
+   "name": "CopyFrom",
+   "name_note": "对象拷贝/赋值（vftable+m_pinst）",
+   "name_source": "IDA语义分析 2026-10-31 批3-6",
    "sig_model": {
-    "return": "int *",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int *",
-      "name": "pOut"
+      "name": "thisa",
+      "type": "_BYTE *"
      },
      {
-      "type": "int",
-      "name": "nIdx"
+      "name": "a2",
+      "type": "_DWORD *"
+     },
+     {
+      "name": "a3",
+      "type": "_BYTE *"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "_BYTE *",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+  },
+  "0x00431040": {
+   "evidence_level": "unverified",
+   "name": "GetVarRef",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "pOut",
+      "type": "int *"
+     },
+     {
+      "name": "nIdx",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "int *",
+    "varargs": false
    },
    "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 mangle硬真值全量定谳(GetVarRef): int(int *,int"
   },
   "0x00431100": {
-   "name": "EvalExprTree",
    "evidence_level": "unverified",
+   "name": "EvalExprTree",
    "sig_model": {
-    "return": "int *",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int *",
-      "name": "p_DWORD"
+      "name": "p_DWORD",
+      "type": "int *"
      },
      {
-      "type": "void *",
-      "name": "pData"
+      "name": "pData",
+      "type": "void *"
      },
      {
-      "type": "int *",
-      "name": "p_DWORD2"
+      "name": "p_DWORD2",
+      "type": "int *"
      },
      {
-      "type": "char *",
-      "name": "pszBuf"
+      "name": "pszBuf",
+      "type": "char *"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int *",
+    "varargs": false
    },
    "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 mangle硬真值全量定谳(EvalExprTree): int(int *,"
   },
-  "0x00431d20": {
-   "name": "CleanupInstances",
+  "0x00431390": {
    "evidence_level": "unverified",
+   "name": "ResolveScope",
    "sig_model": {
-    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nVal",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "int *",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 mangle硬真值全量定谳(ResolveScope): int(int *,"
+  },
+  "0x00431440": {
+   "evidence_level": "unverified",
+   "name": "IteratorNext",
+   "sig_model": {
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int *",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
+  },
+  "0x004314a0": {
+   "evidence_level": "unverified",
+   "name": "IteratorPrev",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int *",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
+  },
+  "0x004314f0": {
+   "evidence_level": "unverified",
+   "name": "ConstructStringObj",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "pszBuf",
+      "type": "char *"
+     }
+    ],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ConstructString"
+  },
+  "0x00431640": {
+   "evidence_level": "unverified",
+   "name": "SetWaitRange",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "dwVal",
+      "type": "unsigned int"
+     },
+     {
+      "name": "dwVal2",
+      "type": "unsigned int"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetWaitRange): int(int,unsigned int,unsigned int); 原注解2026-11-18 mangle硬真值定谳(HII): int(unsigne"
+  },
+  "0x00431760": {
+   "evidence_level": "chain_unified",
+   "flags": [
+    "dtor",
+    "deleting"
+   ],
+   "name": "~PalScript",
+   "name_note": "[#229 首批] 删除式析构伴生：体形 call <callee>; test al,1; je; operator delete; ret 4 与源函数 dtor 成对；callee PalScript::ReleaseFrame 后 delete",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": null,
+      "type": "char"
+     }
+    ],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00431780": {
+   "evidence_level": "unverified",
+   "name": "CompareBuffer",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nDescriptor",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(CompareBuffer): int(int,int); 原注解无"
+  },
+  "0x004318a0": {
+   "evidence_level": "unverified",
+   "name": "Cleanup",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004318b0": {
+   "evidence_level": "unverified",
+   "name": "LoadFromFile",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "filename",
+      "type": "char *"
+     }
+    ],
+    "pending": false,
+    "return": "void *",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(LoadFromFile): int(void *,char *); 原注解无"
+  },
+  "0x004319c0": {
+   "evidence_level": "unverified",
+   "name": "FreeLoadBuffer",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004319f0": {
+   "evidence_level": "unverified",
+   "name": "SetDirectory",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "dir",
+      "type": "char *"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetDirectory): int(int,char *); 原注解2026-11-18 mangle硬真值定谳(HPAD): int(char *"
+  },
+  "0x00431a60": {
+   "evidence_level": "unverified",
+   "name": "HasNext",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   }
+  },
+  "0x00431b60": {
+   "evidence_level": "unverified",
+   "name": "LoadNext",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   }
+  },
+  "0x00431c00": {
+   "evidence_level": "unverified",
+   "name": "SaveLoadState",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   }
+  },
+  "0x00431c10": {
+   "evidence_level": "unverified",
+   "name": "FindSaveStateString",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": null,
+      "type": "char"
+     },
+     {
+      "name": null,
+      "type": "char *"
+     },
+     {
+      "name": null,
+      "type": "char *"
+     },
+     {
+      "name": null,
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "signed __int32",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+  },
+  "0x00431d20": {
+   "evidence_level": "unverified",
+   "name": "CleanupInstances",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00431d80": {
+   "evidence_level": "unverified",
+   "name": "_StaticInit",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00431f00": {
+   "evidence_level": "unverified",
+   "name": "AddWaitObj",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "source": "pdb_ret"
+  },
+  "0x00431f10": {
+   "evidence_level": "unverified",
+   "name": "AddCamObj",
+   "name_note": " | cc修复20261120(batch2): fastcall→thiscall (D案: 零参成员ABI等价+VC6成员缺省thiscall)",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   }
+  },
+  "0x00431fa0": {
+   "evidence_level": "unverified",
+   "name": "ClearAllWaitObj",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00431fb0": {
+   "evidence_level": "unverified",
+   "name": "ReLoadScript",
+   "name_note": "语义裁定20261116: 体=_CON_ReLoadScript+1KB异常缓冲 → 脚本重载; 原名Update=误名",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00433f90": {
+   "evidence_level": "A",
+   "name": "ProcessGBKString",
+   "name_note": "[static裁决 20261123] 探针 static_thiscall_adjudicator_20261123 调用点ecx装载实锤=thiscall ABI真值, static标记删除(静态形调用点push实参无ecx=运行期ABI坏). cc=thiscall保留",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "source": "| ⑤型补强 2026-10-16（verifier A 级·签名 this 型补全）：C2228 根：this 型缺失（原 __cdecl 形）；A 级：0x433F90 链 m_nTodo_1050[i].mData（PalScript 成员）"
+  },
+  "0x00434c00": {
+   "evidence_level": "unverified",
+   "name": "GetString",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "char *",
+    "varargs": false
+   }
+  },
+  "0x00434ce0": {
+   "evidence_level": "unverified",
+   "name": "Op_Idle",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00434d70": {
-   "name": "Op_ScriptRunMode",
    "evidence_level": "unverified",
+   "name": "Op_ScriptRunMode",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00434d90": {
-   "name": "Op_RolePathOut",
    "evidence_level": "unverified",
+   "name": "Op_RolePathOut",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00434e50": {
-   "name": "Op_RoleScript",
    "evidence_level": "unverified",
+   "name": "Op_RoleScript",
    "sig_model": {
-    "return": "char *",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "char *",
+    "varargs": false
    }
   },
   "0x00434e90": {
-   "name": "Op_RoleCtrl",
    "evidence_level": "unverified",
+   "name": "Op_RoleCtrl",
    "sig_model": {
-    "return": "char *",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "char *",
+    "varargs": false
+   }
+  },
+  "0x00434ed0": {
+   "evidence_level": "unverified",
+   "name": "Op_RolePathOutToTile",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00434f90": {
+   "evidence_level": "unverified",
+   "name": "Op_RolePathTo",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00435010": {
+   "evidence_level": "unverified",
+   "name": "Op_TeamCloseA",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00435080": {
+   "evidence_level": "unverified",
+   "name": "Op_RoleSetPos",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x004350f0": {
-   "name": "Op_RoleOverlap",
    "evidence_level": "unverified",
+   "name": "Op_RoleOverlap",
    "sig_model": {
-    "return": "char *",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "char *",
+    "varargs": false
+   }
+  },
+  "0x00435130": {
+   "evidence_level": "unverified",
+   "name": "CmdGetSceneObject",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00435170": {
+   "evidence_level": "unverified",
+   "name": "Op_GetDislike",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x004351a0": {
-   "name": "Op_RoleActive",
    "evidence_level": "unverified",
+   "name": "Op_RoleActive",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004352d0": {
+   "evidence_level": "unverified",
+   "name": "Op_RoleScriptInitCam",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "char *",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
+  },
+  "0x00435320": {
+   "evidence_level": "unverified",
+   "name": "Op_RoleActiveShort",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004353a0": {
+   "evidence_level": "unverified",
+   "name": "Op_InTeam",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004353f0": {
+   "evidence_level": "unverified",
+   "name": "Op_RoleSetLayer",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00435470": {
+   "evidence_level": "unverified",
+   "name": "Op_RoleOverlapEx",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004354f0": {
+   "evidence_level": "unverified",
+   "name": "Op_RoleCtrlEx",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00435570": {
+   "evidence_level": "unverified",
+   "name": "Op_RoleScale",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00435600": {
+   "evidence_level": "unverified",
+   "name": "Op_CameraPush",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004356c0": {
+   "evidence_level": "unverified",
+   "name": "Op_ShowActAutoStand",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00435710": {
+   "evidence_level": "unverified",
+   "name": "Op_RoleMoveBack",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00435720": {
+   "evidence_level": "unverified",
+   "name": "Op_RoleFaceRole",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00435730": {
+   "evidence_level": "unverified",
+   "name": "Op_RoleTurnFaceA",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00435770": {
+   "evidence_level": "unverified",
+   "name": "Op_TeamOpenA",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004357b0": {
+   "evidence_level": "unverified",
+   "name": "Op_CameraPushState",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004357e0": {
+   "evidence_level": "unverified",
+   "name": "Op_CameraFocusRole",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00435830": {
-   "name": "Op_CameraFocusPoint",
+   "evidence_level": "unverified",
    "local_vars": [
     {
      "name": "nNextEventID",
@@ -1210,2224 +1553,1910 @@
      "type": "char[256]"
     },
     {
-     "name": "pSkillData",
      "from_name": "SkillNum",
+     "name": "pSkillData",
      "type": "FightItem *"
     },
     {
-     "name": "nAttrIdx",
-     "from_name": "i"
+     "from_name": "i",
+     "name": "nAttrIdx"
     },
     {
-     "name": "nCurAttrVal",
-     "from_name": "v6"
+     "from_name": "v6",
+     "name": "nCurAttrVal"
     },
     {
-     "name": "nMaxAttrVal",
-     "from_name": "v7"
+     "from_name": "v7",
+     "name": "nMaxAttrVal"
     },
     {
-     "name": "nItemType",
-     "from_name": "v8"
+     "from_name": "v8",
+     "name": "nItemType"
     },
     {
-     "name": "pSendTarget",
-     "from_name": "p_pConfig"
+     "from_name": "p_pConfig",
+     "name": "pSendTarget"
     },
     {
-     "name": "pszEventName",
-     "from_name": "v10"
+     "from_name": "v10",
+     "name": "pszEventName"
     },
     {
-     "name": "pScrEffMgr",
-     "from_name": "v11"
+     "from_name": "v11",
+     "name": "pScrEffMgr"
     },
     {
-     "name": "pScrEffect",
-     "from_name": "Instance"
+     "from_name": "Instance",
+     "name": "pScrEffect"
     },
     {
-     "name": "pScrMode",
-     "from_name": "v13"
+     "from_name": "v13",
+     "name": "pScrMode"
     },
     {
-     "name": "pszItemParam",
-     "from_name": "String"
+     "from_name": "String",
+     "name": "pszItemParam"
     },
     {
-     "name": "pszCountParam",
-     "from_name": "v3"
+     "from_name": "v3",
+     "name": "pszCountParam"
     },
     {
-     "name": "this",
-     "from_name": "v2"
+     "from_name": "v2",
+     "name": "this"
     }
    ],
-   "evidence_level": "unverified",
+   "name": "Op_CameraFocusPoint",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00435bf0": {
-   "name": "Op_LoseItem",
    "evidence_level": "unverified",
+   "name": "Op_LoseItem",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x004360f0": {
-   "name": "Op_RoleSpaceWalk",
    "evidence_level": "unverified",
+   "name": "Op_RoleSpaceWalk",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436120": {
+   "evidence_level": "unverified",
+   "name": "Op_RoleMoveTo",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00436130": {
-   "name": "Op_RoleMoveBackEx",
    "evidence_level": "unverified",
+   "name": "Op_RoleMoveBackEx",
    "sig_model": {
-    "return": "unsigned int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "unsigned int",
+    "varargs": false
    }
   },
   "0x00436190": {
-   "name": "Op_RoleShowAction",
    "evidence_level": "unverified",
+   "name": "Op_RoleShowAction",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436240": {
+   "evidence_level": "unverified",
+   "name": "Op_RoleScaleEx",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "float *",
+    "varargs": false
    }
   },
   "0x00436280": {
-   "name": "Op_RoleEndAction",
    "evidence_level": "unverified",
+   "name": "Op_RoleEndAction",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004362d0": {
+   "evidence_level": "unverified",
+   "name": "Op_ShowActAutoStandEx",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436360": {
+   "evidence_level": "unverified",
+   "name": "Op_TestGoto",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436380": {
+   "evidence_level": "unverified",
+   "name": "Op_Let",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004363b0": {
+   "evidence_level": "unverified",
+   "name": "Op_AddEx",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004363e0": {
+   "evidence_level": "unverified",
+   "name": "Op_GetSwitch",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436410": {
+   "evidence_level": "unverified",
+   "name": "Op_Call",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436440": {
+   "evidence_level": "unverified",
+   "name": "Op_LK_Ghost",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00436470": {
-   "name": "Op_FavorAdd",
    "evidence_level": "unverified",
+   "name": "Op_FavorAdd",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436490": {
+   "evidence_level": "unverified",
+   "name": "Op_Team",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x004364e0": {
-   "name": "Op_AddRoleAtt",
    "evidence_level": "unverified",
+   "name": "Op_AddRoleAtt",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436530": {
+   "evidence_level": "unverified",
+   "name": "Op_AddItem",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x004365a0": {
-   "name": "Op_RoleSetFace",
    "evidence_level": "unverified",
+   "name": "Op_RoleSetFace",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x004365b0": {
-   "name": "Op_RoleTurnFace",
    "evidence_level": "unverified",
+   "name": "Op_RoleTurnFace",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004365c0": {
+   "evidence_level": "unverified",
+   "name": "Op_RoleFaceRoleEx",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "char",
+    "varargs": false
+   }
+  },
+  "0x004365d0": {
+   "evidence_level": "unverified",
+   "name": "Op_RoleTurnFaceAEx",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "char",
+    "varargs": false
+   }
+  },
+  "0x004365e0": {
+   "evidence_level": "unverified",
+   "name": "Op_TeamOpen",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00436600": {
-   "name": "Op_TeamClose",
    "evidence_level": "unverified",
+   "name": "Op_TeamClose",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00436680": {
-   "name": "Op_RoleInput",
    "evidence_level": "unverified",
+   "name": "Op_RoleInput",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436710": {
+   "evidence_level": "unverified",
+   "name": "Op_GoTo",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436730": {
+   "evidence_level": "unverified",
+   "name": "Op_FCZero",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436740": {
+   "evidence_level": "unverified",
+   "name": "Op_Rand",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436760": {
+   "evidence_level": "unverified",
+   "name": "Op_FNOT",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436780": {
+   "evidence_level": "unverified",
+   "name": "Op_FOP",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004367b0": {
+   "evidence_level": "unverified",
+   "name": "Op_GT",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004367e0": {
+   "evidence_level": "unverified",
+   "name": "Op_LS",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436810": {
+   "evidence_level": "unverified",
+   "name": "Op_Between",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436860": {
+   "evidence_level": "unverified",
+   "name": "Op_EQ",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436890": {
+   "evidence_level": "unverified",
+   "name": "Op_NEQ",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004368c0": {
+   "evidence_level": "unverified",
+   "name": "Op_Music",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004368e0": {
+   "evidence_level": "unverified",
+   "name": "Op_GEQ",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436910": {
+   "evidence_level": "unverified",
+   "name": "Op_LEQ",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436940": {
+   "evidence_level": "unverified",
+   "name": "Op_RemoveItem",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004369a0": {
+   "evidence_level": "unverified",
+   "name": "Op_AddMoney",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004369c0": {
+   "evidence_level": "unverified",
+   "name": "Op_Movie",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436a10": {
+   "evidence_level": "unverified",
+   "name": "Op_CEft_Pos",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00436a60": {
-   "name": "Op_Sub",
    "evidence_level": "unverified",
+   "name": "Op_Sub",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00436ab0": {
-   "name": "Op_GetMoney",
    "evidence_level": "unverified",
+   "name": "Op_GetMoney",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436b40": {
+   "evidence_level": "unverified",
+   "name": "Op_TeamCloseAEx",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436bd0": {
+   "evidence_level": "unverified",
+   "name": "Op_GetHS_Period_type",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00436c00": {
-   "name": "Op_HY_Mode",
    "evidence_level": "unverified",
+   "name": "Op_HY_Mode",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436c60": {
+   "evidence_level": "unverified",
+   "name": "Op_FadeNormal",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436cb0": {
+   "evidence_level": "unverified",
+   "name": "Op_HY_FLY",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436d30": {
+   "evidence_level": "unverified",
+   "name": "Op_SetRoleTexture",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436db0": {
+   "evidence_level": "unverified",
+   "name": "Op_Rotate",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436e10": {
+   "evidence_level": "unverified",
+   "name": "Op_Quake",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436e70": {
+   "evidence_level": "unverified",
+   "name": "Op_ShowChatRest",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436ed0": {
+   "evidence_level": "unverified",
+   "name": "Op_GetHS_UnHock_type",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436f40": {
+   "evidence_level": "unverified",
+   "name": "Op_SetBigMapElement",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436f90": {
+   "evidence_level": "unverified",
+   "name": "Op_ObjectMove",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436fb0": {
+   "evidence_level": "unverified",
+   "name": "Op_KF_Entry",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00436fe0": {
+   "evidence_level": "unverified",
+   "name": "Op_ENCAMP_Entry",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00437010": {
-   "name": "Op_StopMusic",
    "evidence_level": "unverified",
+   "name": "Op_StopMusic",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00437040": {
+   "evidence_level": "unverified",
+   "name": "Op_SKEE_Entry",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00437080": {
+   "evidence_level": "unverified",
+   "name": "Op_Deal",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004370c0": {
+   "evidence_level": "unverified",
+   "name": "Op_APPR_Entry",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004370e0": {
+   "evidence_level": "unverified",
+   "name": "Op_GetHSLv",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00437120": {
+   "evidence_level": "unverified",
+   "name": "Op_SwitchRS",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00437170": {
+   "evidence_level": "unverified",
+   "name": "Op_GetFavor",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00437190": {
+   "evidence_level": "unverified",
+   "name": "Op_AddSkill",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004371b0": {
+   "evidence_level": "unverified",
+   "name": "Op_GetFavorite",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004371d0": {
+   "evidence_level": "unverified",
+   "name": "Op_Note",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004371f0": {
+   "evidence_level": "unverified",
+   "name": "Op_PlaySound",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00437210": {
+   "evidence_level": "unverified",
+   "name": "Op_FullRoleAtt",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00437280": {
+   "evidence_level": "unverified",
+   "name": "Op_DlgPos",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004373a0": {
+   "evidence_level": "unverified",
+   "name": "Op_FadeOut",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004373c0": {
+   "evidence_level": "unverified",
+   "name": "Op_FadeIn",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004373d0": {
+   "evidence_level": "unverified",
+   "name": "Op_DlgFace",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00437440": {
+   "evidence_level": "unverified",
+   "name": "Op_DlgFont",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004374a0": {
+   "evidence_level": "unverified",
+   "name": "Op_LoadScene",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004374e0": {
+   "evidence_level": "unverified",
+   "name": "Op_DlgHead",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00437500": {
+   "evidence_level": "unverified",
+   "name": "Op_DlgSel",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00437550": {
-   "name": "Op_CameraSet",
    "evidence_level": "unverified",
+   "name": "Op_CameraSet",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004375e0": {
+   "evidence_level": "unverified",
+   "name": "Op_CameraWag",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00437610": {
+   "evidence_level": "unverified",
+   "name": "Op_CameraMove",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00437630": {
-   "name": "Op_CameraRotate",
    "evidence_level": "unverified",
+   "name": "Op_CameraRotate",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00437650": {
-   "name": "Op_GetDlgSel",
    "evidence_level": "unverified",
+   "name": "Op_GetDlgSel",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004376a0": {
+   "evidence_level": "unverified",
+   "name": "Op_CameraTrans",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004376f0": {
+   "evidence_level": "unverified",
+   "name": "Op_CameraDefault",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00437740": {
+   "evidence_level": "unverified",
+   "name": "Op_RoleStop",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x004377f0": {
-   "name": "Op_RoleEmote",
    "evidence_level": "unverified",
+   "name": "Op_RoleEmote",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
-  "0x00437ae0": {
-   "name": "Op_RoleSetLayerByObj",
+  "0x004378e0": {
    "evidence_level": "unverified",
+   "name": "Op_HaveItem",
    "sig_model": {
-    "return": "char *",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00437a80": {
+   "evidence_level": "unverified",
+   "name": "Op_Climb",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00437ac0": {
+   "evidence_level": "unverified",
+   "name": "Op_InTeamExecScript",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "char *",
+    "varargs": false
    },
    "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
   },
-  "0x00437c40": {
-   "name": "Op_Enable_JusticeBook",
+  "0x00437ae0": {
    "evidence_level": "unverified",
+   "name": "Op_RoleSetLayerByObj",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "char *",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
+  },
+  "0x00437b20": {
+   "evidence_level": "unverified",
+   "name": "Op_Combat",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00437b90": {
+   "evidence_level": "unverified",
+   "name": "Op_DlgTime",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00437bb0": {
+   "evidence_level": "unverified",
+   "name": "Op_GetTimeSel",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00437c20": {
+   "evidence_level": "unverified",
+   "name": "Op_Get_Appr",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00437c30": {
+   "evidence_level": "unverified",
+   "name": "Op_Enable_Sword",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00437c40": {
+   "evidence_level": "unverified",
+   "name": "Op_Enable_JusticeBook",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00437c50": {
-   "name": "Op_Specify_Compos",
    "evidence_level": "unverified",
+   "name": "Op_Specify_Compos",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00437ff0": {
-   "name": "Op_Start_Wolf",
    "evidence_level": "unverified",
+   "name": "Op_Start_Wolf",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00438030": {
+   "evidence_level": "unverified",
+   "name": "Op_Start_HideFight",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x004381b0": {
-   "name": "ClearFloatParams",
    "evidence_level": "unverified",
+   "name": "ClearFloatParams",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004381e0": {
+   "evidence_level": "unverified",
+   "name": "Op_Trigger",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00438310": {
+   "evidence_level": "unverified",
+   "name": "Op_JT_Exhibit",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00438350": {
-   "name": "Op_GetHS_ManageType",
    "evidence_level": "unverified",
+   "name": "Op_GetHS_ManageType",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00438390": {
-   "name": "Op_GetHS_Accrual_type",
    "evidence_level": "unverified",
+   "name": "Op_GetHS_Accrual_type",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00438440": {
+   "evidence_level": "unverified",
+   "name": "Op_EntryRow",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00438450": {
+   "evidence_level": "unverified",
+   "name": "Op_RotateInv",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00438470": {
+   "evidence_level": "unverified",
+   "name": "Op_EntrySkee",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004384b0": {
+   "evidence_level": "unverified",
+   "name": "Op_Dist",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004384d0": {
+   "evidence_level": "unverified",
+   "name": "Op_CombatNotGameOver",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004385a0": {
+   "evidence_level": "unverified",
+   "name": "Op_GetCombat",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004386c0": {
+   "evidence_level": "unverified",
+   "name": "Op_RoleFadeOut",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004387b0": {
+   "evidence_level": "unverified",
+   "name": "Op_RoleFadeIn",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004387d0": {
+   "evidence_level": "unverified",
+   "name": "Op_TeamOpenAStartMove",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00438840": {
-   "name": "Op_ScrEft",
    "evidence_level": "unverified",
+   "name": "Op_ScrEft",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004388c0": {
+   "evidence_level": "unverified",
+   "name": "Op_IfInTeam",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00438910": {
+   "evidence_level": "unverified",
+   "name": "ClearIntParams",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00438930": {
+   "evidence_level": "unverified",
+   "name": "Op_Enable_SwordSkill",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00438980": {
+   "evidence_level": "unverified",
+   "name": "Op_CEft_Role",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004389a0": {
+   "evidence_level": "unverified",
+   "name": "Op_FogH",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x004389d0": {
-   "name": "Op_Snow",
    "evidence_level": "unverified",
+   "name": "Op_Snow",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00438a20": {
+   "evidence_level": "unverified",
+   "name": "Op_CEft",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00438a30": {
+   "evidence_level": "unverified",
+   "name": "Op_AverageLv",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00438b00": {
-   "name": "Op_EntrySmeltSys",
    "evidence_level": "unverified",
+   "name": "Op_EntrySmeltSys",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00438b40": {
+   "evidence_level": "unverified",
+   "name": "Op_Switch2Menu",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00438b60": {
-   "name": "Op_CEft_Load",
    "evidence_level": "unverified",
+   "name": "Op_CEft_Load",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00438b80": {
+   "evidence_level": "unverified",
+   "name": "Op_GiveCloth",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00438ba0": {
+   "evidence_level": "unverified",
+   "name": "Op_LoadAct",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00438d00": {
-   "name": "Op_Rain",
    "evidence_level": "unverified",
+   "name": "Op_Rain",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00438d20": {
+   "evidence_level": "unverified",
+   "name": "Op_WaterMagic",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00438f10": {
-   "name": "Op_FullTeamAtt",
    "evidence_level": "unverified",
+   "name": "Op_FullTeamAtt",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00438f30": {
-   "name": "Op_BeeInsertFrame",
    "evidence_level": "unverified",
+   "name": "Op_BeeInsertFrame",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
-  "0x0043a1d0": {
-   "name": "~PalScript",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic | [N20b 修复 20261122] 解除压制: deleted-form ABI 删除式可当定义源——??1/??_G 载体恢复(类级载体全空债务清偿)",
-   "ordinal": 5,
-   "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=PalScript（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56AC4C）",
-   "evidence_level": "A",
+  "0x00438f50": {
+   "evidence_level": "unverified",
+   "name": "Op_CameraYaw",
    "sig_model": {
-    "return": "void *",
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00439130": {
+   "evidence_level": "unverified",
+   "name": "Reset",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004391a0": {
+   "evidence_level": "unverified",
+   "name": "SetReady",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004391d0": {
+   "evidence_level": "unverified",
+   "name": "ReleaseStateResource",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00439230": {
+   "evidence_level": "unverified",
+   "name": "LoadModel",
+   "sig_model": {
     "cc": "thiscall",
     "params": [
      {
-      "type": "char",
-      "name": "pData"
+      "name": "szFilename",
+      "type": "const char *"
+     },
+     {
+      "name": "nActionIdx",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "gbGeomNode *",
+    "varargs": false
    },
+   "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 m"
+  },
+  "0x004393a0": {
+   "evidence_level": "unverified",
+   "name": "CheckAnimOver",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "char",
+    "varargs": false
+   }
+  },
+  "0x00439fe0": {
+   "evidence_level": "unverified",
+   "name": "GetRayToScreen",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "pRay",
+      "type": "void *"
+     },
+     {
+      "name": "pResult",
+      "type": "LPPOINT"
+     }
+    ],
+    "pending": false,
+    "return": "void *",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(GetRayToScreen): int(void *,void *,int); 原注解无"
+  },
+  "0x0043a160": {
+   "evidence_level": "unverified",
+   "flags": [
+    "ctor"
+   ],
+   "flags_evidence": "IDA名字形态=PalScript(??0构造); decomp文件=PalScript_PalScriptvoid_0043a160 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "name": "PalScript",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x0043a1d0": {
+   "evidence_level": "A",
    "flags": [
     "dtor",
     "deleting"
    ],
    "flags_evidence": "IDA名字形态=_scalar_dtor_A1D0(??1/??_G析构族); decomp文件=PalScript_scalar_dtor_A1D0UIWnd_char_0043a1d0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。 | [孤儿终裁 2026-11-19] 表 0x56AC4C slot5=本址(表内实证=PalScript 虚表成员); 体删尾+flags 位测双证; 提升为定义源(0x431760 保持伴生)。表 slot0=ShowClipped 违 slot0 律 → 次级基表形态, G2 表定谳挂账。",
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x0043a270": {
-   "name": "Render",
-   "ordinal": 1,
-   "evidence_level": "chain_unified",
+   "name": "~PalScript",
+   "ordinal": 5,
+   "reason": "compiler-generated ctor/dtor/thunk, not game logic | [N20b 修复 20261122] 解除压制: deleted-form ABI 删除式可当定义源——??1/??_G 载体恢复(类级载体全空债务清偿)",
    "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": "C9级联正名20261116: slot1位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名Render(基类同槽); 原名RenderUI=体读数命名 | 链约束统一20261117→void: UIWnd::Render基体子调用slot1虚调渲染void函数指针+无return; 24处直调零消费; 派生return result=尾部eax伪造(CGameData result=字段加载实证); override一致约束 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)"
-  },
-  "0x0043a3e0": {
-   "name": "Update",
-   "ordinal": 2,
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "BOOL",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": null
-     },
-     {
-      "type": "int",
-      "name": null
+      "name": "pData",
+      "type": "char"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void *",
+    "varargs": false
    },
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
+   "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=PalScript（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56AC4C）"
+  },
+  "0x0043a1f0": {
+   "evidence_level": "unverified",
+   "flags": [
+    "dtor"
+   ],
+   "name": "~PalScript",
+   "name_note": "[dtor对偶探针 20261122] 删除式存根 0x0043a1d0 call@3 REL32 目标=本址(+0x20 邻接, 编译器配对语义铁证)——_nearby 占位正名为完全形 | [摘decl_only 20261122] decl_only→skip_addrs派生→语料单元永缺=自我强化; 摘后下轮export 产出语料, 定义源回归完全形",
+   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "type": "exclude"
+  },
+  "0x0043a250": {
+   "alt_signature": "int __thiscall(PalScript *this)",
+   "evidence_level": "verified",
+   "name": "HideAll",
+   "name_note": "C9级联正名20261116: slot3位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名HideAll(基类同槽); 原名MoveAndHide=体读数命名 | L-TAILADDR定谳20261117: 返回型→void(体证据{'void_ish': 1})",
+   "name_source": "从 functions.json 迁移 2026-10-31 双副本清理",
+   "ordinal": 3,
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x0043a270": {
+   "evidence_level": "chain_unified",
+   "name": "Render",
+   "name_note": "C9级联正名20261116: slot1位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名Render(基类同槽); 原名RenderUI=体读数命名 | 链约束统一20261117→void: UIWnd::Render基体子调用slot1虚调渲染void函数指针+无return; 24处直调零消费; 派生return result=尾部eax伪造(CGameData result=字段加载实证); override一致约束 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
+   "ordinal": 1,
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x0043a3e0": {
+   "evidence_level": "chain_unified",
+   "name": "Update",
    "name_note": "C9级联正名batch4-20261116: slot2位+归属CONFIRMED+ABI一致, C8签名感知(与既有同名条目签名异=合法重载) → 链律名Update; 原名UpdateTimer | C9sig基锚定20261117→BOOL __thiscall(CCBUI **deltatime)(基=UIWnd) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
+   "ordinal": 2,
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": null,
+      "type": "int"
+     },
+     {
+      "name": null,
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "BOOL",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+  },
+  "0x0043aa00": {
+   "evidence_level": "unverified",
+   "name": "OpenScript",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "pszName",
+      "type": "const char *"
+     },
+     {
+      "name": "pData",
+      "type": "char"
+     }
+    ],
+    "pending": false,
+    "return": "gbVFileSystem *",
+    "varargs": false
+   },
    "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
   },
   "0x0044b8a0": {
-   "name": "SetDialogTemplate",
    "evidence_level": "unverified",
+   "name": "SetDialogTemplate",
    "sig_model": {
-    "return": "LPSTR",
     "cc": "thiscall",
     "params": [
      {
-      "type": "CHAR",
-      "name": "String1"
+      "name": "String1",
+      "type": "CHAR"
      },
      {
-      "type": "CHAR *",
-      "name": "lpString2"
+      "name": "lpString2",
+      "type": "CHAR *"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "LPSTR",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(SetDialogTemplate): int(int,char *,char *); 原注解2026-11-18 mangle硬真值定谳(HPADPAD): int(cha"
   },
-  "0x00522130": {
-   "name": "LoadSceneConfig",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "char",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "char *",
-      "name": "filename"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(LoadSceneConfig): int(char,char *); 原注解2026-11-18 mangle硬真值定谳(DPAD): char(char "
-  },
-  "0x00529440": {
-   "name": "LoadResource",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "char *",
-      "name": "filename"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(LoadResource): int(int,char *); 原注解2026-11-18 mangle硬真值定谳(HPAD): int(char *"
-  },
-  "0x00535710": {
-   "name": "LoadVisNode",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "struct gbVFileSystem *",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "double",
-      "name": "String2"
-     },
-     {
-      "type": "char *",
-      "name": "pszBuf"
-     },
-     {
-      "type": "char *",
-      "name": "pszBuf2"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 m"
-  },
-  "0x00430500": {
-   "name": "ReleaseFrame",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004307d0": {
-   "name": "InitScriptObj",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int *",
-      "name": "p_DWORD"
-     },
-     {
-      "type": "unsigned int",
-      "name": "dwVal"
-     },
-     {
-      "type": "unsigned int",
-      "name": "dwVal2"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(InitScriptObj): int(int,int *,unsigned int,unsigned int); 原注解2026-11-18 mangle硬真值定谳(HPAHII): int(int "
-  },
-  "0x00431390": {
-   "name": "ResolveScope",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int *",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 mangle硬真值全量定谳(ResolveScope): int(int *,"
-  },
-  "0x00431440": {
-   "name": "IteratorNext",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int *",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
-  },
-  "0x004314a0": {
-   "name": "IteratorPrev",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int *",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
-  },
-  "0x004314f0": {
-   "name": "ConstructStringObj",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "char *",
-      "name": "pszBuf"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ConstructString"
-  },
-  "0x00431640": {
-   "name": "SetWaitRange",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "unsigned int",
-      "name": "dwVal"
-     },
-     {
-      "type": "unsigned int",
-      "name": "dwVal2"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetWaitRange): int(int,unsigned int,unsigned int); 原注解2026-11-18 mangle硬真值定谳(HII): int(unsigne"
-  },
-  "0x00431780": {
-   "name": "CompareBuffer",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nDescriptor"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(CompareBuffer): int(int,int); 原注解无"
-  },
-  "0x004319c0": {
-   "name": "FreeLoadBuffer",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00431c00": {
-   "name": "SaveLoadState",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00434ce0": {
-   "name": "Op_Idle",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00434ed0": {
-   "name": "Op_RolePathOutToTile",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00434f90": {
-   "name": "Op_RolePathTo",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00435010": {
-   "name": "Op_TeamCloseA",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00435080": {
-   "name": "Op_RoleSetPos",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00435130": {
-   "name": "CmdGetSceneObject",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004353f0": {
-   "name": "Op_RoleSetLayer",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00435470": {
-   "name": "Op_RoleOverlapEx",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004354f0": {
-   "name": "Op_RoleCtrlEx",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00435570": {
-   "name": "Op_RoleScale",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00435600": {
-   "name": "Op_CameraPush",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004356c0": {
-   "name": "Op_ShowActAutoStand",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00435730": {
-   "name": "Op_RoleTurnFaceA",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00435770": {
-   "name": "Op_TeamOpenA",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004357b0": {
-   "name": "Op_CameraPushState",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004357e0": {
-   "name": "Op_CameraFocusRole",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436240": {
-   "name": "Op_RoleScaleEx",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "float *",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004362d0": {
-   "name": "Op_ShowActAutoStandEx",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436360": {
-   "name": "Op_TestGoto",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436380": {
-   "name": "Op_Let",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004363b0": {
-   "name": "Op_AddEx",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004363e0": {
-   "name": "Op_GetSwitch",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436410": {
-   "name": "Op_Call",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436440": {
-   "name": "Op_LK_Ghost",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436490": {
-   "name": "Op_Team",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436530": {
-   "name": "Op_AddItem",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004365c0": {
-   "name": "Op_RoleFaceRoleEx",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "char",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004365d0": {
-   "name": "Op_RoleTurnFaceAEx",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "char",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004365e0": {
-   "name": "Op_TeamOpen",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436710": {
-   "name": "Op_GoTo",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436760": {
-   "name": "Op_FNOT",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436780": {
-   "name": "Op_FOP",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004367b0": {
-   "name": "Op_GT",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004367e0": {
-   "name": "Op_LS",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436810": {
-   "name": "Op_Between",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436860": {
-   "name": "Op_EQ",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436890": {
-   "name": "Op_NEQ",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004368c0": {
-   "name": "Op_Music",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004368e0": {
-   "name": "Op_GEQ",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436910": {
-   "name": "Op_LEQ",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436940": {
-   "name": "Op_RemoveItem",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004369a0": {
-   "name": "Op_AddMoney",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004369c0": {
-   "name": "Op_Movie",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436a10": {
-   "name": "Op_CEft_Pos",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436b40": {
-   "name": "Op_TeamCloseAEx",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436bd0": {
-   "name": "Op_GetHS_Period_type",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436c60": {
-   "name": "Op_FadeNormal",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436cb0": {
-   "name": "Op_HY_FLY",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436d30": {
-   "name": "Op_SetRoleTexture",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436db0": {
-   "name": "Op_Rotate",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436e10": {
-   "name": "Op_Quake",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436e70": {
-   "name": "Op_ShowChatRest",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436ed0": {
-   "name": "Op_GetHS_UnHock_type",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436f40": {
-   "name": "Op_SetBigMapElement",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436f90": {
-   "name": "Op_ObjectMove",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436fb0": {
-   "name": "Op_KF_Entry",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436fe0": {
-   "name": "Op_ENCAMP_Entry",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00437040": {
-   "name": "Op_SKEE_Entry",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00437080": {
-   "name": "Op_Deal",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004370c0": {
-   "name": "Op_APPR_Entry",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004370e0": {
-   "name": "Op_GetHSLv",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00437120": {
-   "name": "Op_SwitchRS",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00437170": {
-   "name": "Op_GetFavor",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00437190": {
-   "name": "Op_AddSkill",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004371b0": {
-   "name": "Op_GetFavorite",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004371d0": {
-   "name": "Op_Note",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004371f0": {
-   "name": "Op_PlaySound",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00437210": {
-   "name": "Op_FullRoleAtt",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00437280": {
-   "name": "Op_DlgPos",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004373a0": {
-   "name": "Op_FadeOut",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004373c0": {
-   "name": "Op_FadeIn",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004373d0": {
-   "name": "Op_DlgFace",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00437440": {
-   "name": "Op_DlgFont",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004374a0": {
-   "name": "Op_LoadScene",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004374e0": {
-   "name": "Op_DlgHead",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00437500": {
-   "name": "Op_DlgSel",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004375e0": {
-   "name": "Op_CameraWag",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00437610": {
-   "name": "Op_CameraMove",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004376a0": {
-   "name": "Op_CameraTrans",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004376f0": {
-   "name": "Op_CameraDefault",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00437740": {
-   "name": "Op_RoleStop",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00437a80": {
-   "name": "Op_Climb",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00437ac0": {
-   "name": "Op_InTeamExecScript",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "char *",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
-  },
-  "0x00437b20": {
-   "name": "Op_Combat",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00437b90": {
-   "name": "Op_DlgTime",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00437bb0": {
-   "name": "Op_GetTimeSel",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00438030": {
-   "name": "Op_Start_HideFight",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004381e0": {
-   "name": "Op_Trigger",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00438310": {
-   "name": "Op_JT_Exhibit",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00438440": {
-   "name": "Op_EntryRow",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00438450": {
-   "name": "Op_RotateInv",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00438470": {
-   "name": "Op_EntrySkee",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004384d0": {
-   "name": "Op_CombatNotGameOver",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004385a0": {
-   "name": "Op_GetCombat",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004387b0": {
-   "name": "Op_RoleFadeIn",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004387d0": {
-   "name": "Op_TeamOpenAStartMove",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004388c0": {
-   "name": "Op_IfInTeam",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00438910": {
-   "name": "ClearIntParams",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00438980": {
-   "name": "Op_CEft_Role",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004389a0": {
-   "name": "Op_FogH",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00438a30": {
-   "name": "Op_AverageLv",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00438b40": {
-   "name": "Op_Switch2Menu",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00438ba0": {
-   "name": "Op_LoadAct",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00438d20": {
-   "name": "Op_WaterMagic",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00438f50": {
-   "name": "Op_CameraYaw",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004391a0": {
-   "name": "SetReady",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004391d0": {
-   "name": "ReleaseStateResource",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004393a0": {
-   "name": "CheckAnimOver",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "char",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x0052be40": {
-   "name": "LoadEncampConfig",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00535010": {
-   "name": "ResetAll",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x0042c700": {
-   "name": "StopSound3D",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00439fe0": {
-   "name": "GetRayToScreen",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void *",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "void *",
-      "name": "pRay"
-     },
-     {
-      "type": "LPPOINT",
-      "name": "pResult"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(GetRayToScreen): int(void *,void *,int); 原注解无"
-  },
-  "0x00436730": {
-   "name": "Op_FCZero",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436740": {
-   "name": "Op_Rand",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00435710": {
-   "name": "Op_RoleMoveBack",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00435720": {
-   "name": "Op_RoleFaceRole",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00436120": {
-   "name": "Op_RoleMoveTo",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004386c0": {
-   "name": "Op_RoleFadeOut",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00438a20": {
-   "name": "Op_CEft",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00438b80": {
-   "name": "Op_GiveCloth",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00437c20": {
-   "name": "Op_Get_Appr",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00437c30": {
-   "name": "Op_Enable_Sword",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00438930": {
-   "name": "Op_Enable_SwordSkill",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00433f90": {
-   "name": "ProcessGBKString",
-   "source": "| ⑤型补强 2026-10-16（verifier A 级·签名 this 型补全）：C2228 根：this 型缺失（原 __cdecl 形）；A 级：0x433F90 链 m_nTodo_1050[i].mData（PalScript 成员）",
-   "evidence_level": "A",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": "[static裁决 20261123] 探针 static_thiscall_adjudicator_20261123 调用点ecx装载实锤=thiscall ABI真值, static标记删除(静态形调用点push实参无ecx=运行期ABI坏). cc=thiscall保留"
-  },
-  "0x00421560": {
-   "name": "SetAction",
-   "local_vars": [
-    {
-     "from_name": "p_m_RoleSlotArray",
-     "name": "pSlots",
-     "type": "tagRoleSlot *"
-    }
-   ],
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nRoleID"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetAction): int"
-  },
-  "0x00429d40": {
-   "name": "SetIndex",
-   "source": "pdb_ret",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetIndex): int("
-  },
   "0x004573a0": {
-   "name": "FreeScriptBuffers",
    "_misattrib_evidence": "max_offset=805416>class_size=1816",
    "evidence_level": "unverified",
+   "name": "FreeScriptBuffers",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00487b60": {
-   "name": "InitMainUIScripts",
    "_misattrib_evidence": "max_offset=54700>class_size=1816",
    "evidence_level": "unverified",
+   "name": "InitMainUIScripts",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    }
   },
-  "0x00430c10": {
-   "name": "CopyFrom",
-   "name_source": "IDA语义分析 2026-10-31 批3-6",
-   "name_note": "对象拷贝/赋值（vftable+m_pinst）",
+  "0x00522130": {
+   "evidence_level": "unverified",
+   "name": "LoadSceneConfig",
    "sig_model": {
-    "return": "_BYTE *",
     "cc": "thiscall",
     "params": [
      {
-      "type": "_BYTE *",
-      "name": "thisa"
-     },
-     {
-      "type": "_DWORD *",
-      "name": "a2"
-     },
-     {
-      "type": "_BYTE *",
-      "name": "a3"
+      "name": "filename",
+      "type": "char *"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "char",
+    "varargs": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(LoadSceneConfig): int(char,char *); 原注解2026-11-18 mangle硬真值定谳(DPAD): char(char "
   },
   "0x00523e70": {
-   "name": "GetScriptBufferAddr",
-   "source": "[函数归属 2026-10-17·主攻点 2 终] PalScript——面卡④类=PalScript（Op_HY_FLY 族 ✓）（五面卡类归属面 ✓ decomp member access 证）",
    "evidence_level": "unverified",
+   "name": "GetScriptBufferAddr",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "source": "[函数归属 2026-10-17·主攻点 2 终] PalScript——面卡④类=PalScript（Op_HY_FLY 族 ✓）（五面卡类归属面 ✓ decomp member access 证）"
+  },
+  "0x00529440": {
+   "evidence_level": "unverified",
+   "name": "LoadResource",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "filename",
+      "type": "char *"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(LoadResource): int(int,char *); 原注解2026-11-18 mangle硬真值定谳(HPAD): int(char *"
+  },
+  "0x0052be40": {
+   "evidence_level": "unverified",
+   "name": "LoadEncampConfig",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
    }
   },
-  "0x0043a250": {
-   "name": "HideAll",
-   "ordinal": 3,
-   "evidence_level": "verified",
-   "name_source": "从 functions.json 迁移 2026-10-31 双副本清理",
-   "alt_signature": "int __thiscall(PalScript *this)",
+  "0x00535010": {
+   "evidence_level": "unverified",
+   "name": "ResetAll",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   }
+  },
+  "0x00535710": {
+   "evidence_level": "unverified",
+   "name": "LoadVisNode",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "String2",
+      "type": "double"
+     },
+     {
+      "name": "pszBuf",
+      "type": "char *"
+     },
+     {
+      "name": "pszBuf2",
+      "type": "char *"
+     }
+    ],
+    "pending": false,
+    "return": "struct gbVFileSystem *",
+    "varargs": false
    },
-   "name_note": "C9级联正名20261116: slot3位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名HideAll(基类同槽); 原名MoveAndHide=体读数命名 | L-TAILADDR定谳20261117: 返回型→void(体证据{'void_ish': 1})"
+   "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 m"
+  },
+  "0x00538d60": {
+   "evidence_level": "unverified",
+   "name": "DestroyInstances",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nActionID",
+      "type": "double"
+     },
+     {
+      "name": "p_DWORD",
+      "type": "int *"
+     }
+    ],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(DestroyInstance"
   }
  },
+ "name": "PalScript",
+ "note": " | C8伴生治理20261121: 非vtable绑定~X伴生删除(1条)——编译器自唯一virtual ~PalScript()再生(deleting/adjustor/ICF形态均再生); 槽绑定1+完整形0留",
  "vtables": [
   {
    "addr": "0x0056ac4c",
@@ -3460,13 +3489,5 @@
     }
    ]
   }
- ],
- "bases": [
-  {
-   "name": "UIWnd",
-   "offset": 0
-  }
- ],
- "bases_note": "继承证据(slot指纹): 表含0x445e70/0x445d10/0x445b90三UIWnd值; G2审计恢复 | 链法定谳20261117: ctor 0x43A160 call UIWnd ctor(0x445AA0)+存己表0x56AC4C@+0(本机capstone) → [UIWnd]保",
- "note": " | C8伴生治理20261121: 非vtable绑定~X伴生删除(1条)——编译器自唯一virtual ~PalScript()再生(deleting/adjustor/ICF形态均再生); 槽绑定1+完整形0留"
+ ]
 }

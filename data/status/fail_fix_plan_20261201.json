@@ -1,0 +1,409 @@
+{
+ "meta": {
+  "task": "#146",
+  "generated_for": "修复方案（零落地）",
+  "census_source": "data/status/probe_census.json 快照 /tmp/census_0146.json",
+  "census_mtime": "2026-11-30 01:51:44 +08:00",
+  "census_sha256": "376412a72d6f3bea1b9889bad789125d22c1cd0ac6a6996944a9f326aa84a678",
+  "census_stats": {
+   "total": 229,
+   "ok": 159,
+   "fail_own": 70
+  },
+  "note": "census 在同一时段被并行 probe 重写（01:49:09→01:51:44 两次读数不同：73/50/39 vs 67/44/33），本表以 67/44/33 快照为准，与 #145 卡面一致",
+  "rank_rule": "按 #145 可修桶（51）内错误数降序取前三：free_functions67、RoleSystem44、SaleUI33"
+ },
+ "order": {
+  "recommended": [
+   {
+    "step": 1,
+    "family": "F3",
+    "reason": "1 行标注、9 错、风险最低"
+   },
+   {
+    "step": 2,
+    "family": "R1",
+    "reason": "stage5 已有同构改写、20 错、可证明等价"
+   },
+   {
+    "step": 3,
+    "family": "S2",
+    "reason": "stage4 单点分支、9 错、A 级值验证"
+   },
+   {
+    "step": 4,
+    "family": "F1",
+    "reason": "11 错，但需先裁决全局名/地址（改 IDB 名）"
+   },
+   {
+    "step": 5,
+    "family": "F2",
+    "reason": "6 错，别名表要一次核全"
+   }
+  ],
+  "dependencies": "A 级三族（F3/R1/S2）互不依赖；F1 与 R1 都触及全局/寄存器解析，但改点不同；F2/R2 依赖各自发射点定位，不与前三冲突；设计停的 F4/F5/R4/S1 不得与已批准修复混批（#140 规程：首批≤5、≤2 文件）"
+ },
+ "units": [
+  {
+   "unit": "pal3/src/free_functions.cpp",
+   "rank_base_145": 1,
+   "errors_snapshot": 67,
+   "families": [
+    {
+     "id": "F3",
+     "name": "m_bScriptFlag 标量当数组用",
+     "lines": [
+      2264,
+      2266,
+      2274,
+      2276,
+      2286,
+      2288
+     ],
+     "errors": 9,
+     "layer": "注解层",
+     "change_points": [
+      "data/annotations/structs/ScriptSystemData.json:0x100c m_bScriptFlag 类型 unsigned char → unsigned char[4]（下一个成员 0x1010，跨度 4B；源码只用到 [0]，但 decomp/原始形态是字节数组位面）"
+     ],
+     "evidence_level": "A",
+     "action": "fix",
+     "expected_delta": -9,
+     "risk": "低（仅类型形状变化，4B 跨度已被下一成员锚定）",
+     "verify": "PROBE_ONLY=free_functions.cpp python3 pipeline/probe_compile.py s2 --out /tmp/probe_ff_0146.json",
+     "if_unchanged": "先确认 emit 的 ScriptSystemData.h 里 m_bScriptFlag 已是 [4]；再看 C2109 行号是否移动到别处（截断/连锁）"
+    },
+    {
+     "id": "F1",
+     "name": "nIndex 墓碑全局按 void* 回退",
+     "lines": [
+      1511,
+      1515,
+      1518,
+      1521,
+      1540,
+      1543
+     ],
+     "errors": 11,
+     "layer": "注解层 + 生成码层",
+     "change_points": [
+      "data/annotations/globals.json:0x00bfdb84（type=skip 墓碑，decomp 引用名 nIndex）与 :0x0058b770（int nIndex_0，语义=脚本对象计数）",
+      "pipeline/gen/stages/emit_headers.py:4801-4815 _ann_global_type / :5218-5235 skip 复活分支：无 orig_type 时回退 _prefix_type → void*"
+     ],
+     "evidence_level": "A",
+     "action": "fix(需先裁决命名)",
+     "expected_delta": -11,
+     "risk": "中（改的是全局名/地址映射，须保证 0xbfdb84 不被当作 int 对象另行发射）",
+     "verify": "PROBE_ONLY=free_functions.cpp python3 pipeline/probe_compile.py s2 --out /tmp/probe_ff_0146.json",
+     "if_unchanged": "若仍报 void*，查 globals.h 是否还存在 `extern void * nIndex; // 0xbfdb84`（说明复活分支没走到新规则）；若报重定义，说明墓碑与 nIndex_0 双发"
+    },
+    {
+     "id": "F2",
+     "name": "VFileSystem/scAsmDecoder 类型名无法解析",
+     "lines": [
+      1773,
+      1839
+     ],
+     "errors": 6,
+     "layer": "生成码层（类型名/包含推导）",
+     "change_points": [
+      "pipeline/gen/stages/emit_cpp.py:1059-1062 （扫描 `ClassName::`/(ClassName*) 后补 include 的地段；VFileSystem 不存在、真类名 gbVFileSystem；scAsmDecoder 有头但未补 include）"
+     ],
+     "evidence_level": "B",
+     "action": "fix(需先核别名表)",
+     "expected_delta": -6,
+     "risk": "中（别名表错会把别的类一起改坏）",
+     "verify": "PROBE_ONLY=free_functions.cpp python3 pipeline/probe_compile.py s2 --out /tmp/probe_ff_0146.json",
+     "if_unchanged": "grep 生成的 free_functions.cpp 头部有没有 VFileSystem.h/scAsmDecoder.h；若 include 了仍 C2653，是类名映射未替换"
+    },
+    {
+     "id": "F5",
+     "name": "函数指针实参 unsigned char* → char*",
+     "lines": [
+      6162,
+      6172,
+      6186,
+      6210,
+      6243,
+      6268,
+      6293,
+      6311,
+      6327
+     ],
+     "errors": 9,
+     "layer": "生成码层/签名层（待诊断）",
+     "change_points": [
+      "待定：先看这 9 行调用的函数指针来源（decomp 里的函数指针类型 vs 注解 sig_model）"
+     ],
+     "evidence_level": "C",
+     "action": "design_stop",
+     "expected_delta": null,
+     "risk": "未评估",
+     "verify": "PROBE_ONLY=free_functions.cpp python3 pipeline/probe_compile.py s2 --out /tmp/probe_ff_0146.json",
+     "if_unchanged": "逐行看被调函数的声明来自哪个头；char* vs unsigned char* 属于 ABI 等价但 VC6 严格失配，优先在指针类型源头统一"
+    },
+    {
+     "id": "F4",
+     "name": "PtrArray 值当基址做 + 运算",
+     "lines": [
+      2324,
+      2333,
+      2344
+     ],
+     "errors": 21,
+     "layer": "注解层（PtrArray 值/指针二义，证据不足）",
+     "change_points": [
+      "data/annotations/structs/ScriptSystemData.json:0x1010 m_CmdObjArray0 当前 type=PtrArray/evidence=unverified；同一函数既用 .capacity 又用 基址+4*n"
+     ],
+     "evidence_level": "C",
+     "action": "design_stop",
+     "expected_delta": null,
+     "risk": "高（改错影响整段脚本数组访问）",
+     "verify": "PROBE_ONLY=free_functions.cpp python3 pipeline/probe_compile.py s2 --out /tmp/probe_ff_0146.json",
+     "if_unchanged": "先取 IDB/机器码证据：0x1010 是对象还是指针（看 ctor 是否写 vtable/字段，或调用点是否先 mov ecx,[0x1010]）"
+    },
+    {
+     "id": "F6",
+     "name": "其余单点（C2065 未声明标识符、C2166/C2297/C2113/C2373/C2440）",
+     "lines": [
+      3834,
+      7238,
+      7240,
+      7515,
+      8132,
+      8785,
+      8911,
+      9355,
+      9434,
+      9500,
+      9542
+     ],
+     "errors": 11,
+     "layer": "混合（逐条另查）",
+     "change_points": [
+      "不并入本批；每条单列诊断（先按符号是否存在/类型是否一致二分）"
+     ],
+     "evidence_level": "C",
+     "action": "design_stop",
+     "expected_delta": null,
+     "risk": "未评估",
+     "verify": "PROBE_ONLY=free_functions.cpp python3 pipeline/probe_compile.py s2 --out /tmp/probe_ff_0146.json",
+     "if_unchanged": "按消息二分：C2065 先查发射头里有没有该符号；C2166 查 const 左值；C2440 double→PAL3* 属指针算术退化"
+    }
+   ]
+  },
+  {
+   "unit": "pal3/src/Role/RoleSystem.cpp",
+   "rank_base_145": 2,
+   "errors_snapshot": 44,
+   "families": [
+    {
+     "id": "R1",
+     "name": "reg_EAX 等寄存器地址转发只覆盖 -> 不覆盖 [idx]",
+     "lines": [
+      782,
+      789,
+      1787,
+      1793,
+      2034,
+      2084,
+      2090,
+      2105,
+      2112,
+      6278,
+      6279
+     ],
+     "errors": 20,
+     "layer": "生成码层（stage5 地址寄存器前向替换）",
+     "change_points": [
+      "pipeline/gen/stages/stage5_fixup.py:2161-2170 只定义 reg_X->M 的恒等式",
+      "pipeline/gen/stages/stage5_fixup.py:2182-2184 入口守卫 `'->' not in code` 早退",
+      "pipeline/gen/stages/stage5_fixup.py:2225 改写正则 `rn\\s*->`"
+     ],
+     "evidence_level": "A",
+     "action": "fix",
+     "expected_delta": -20,
+     "risk": "低-中（形状与既有 -> 改写同构：p=&e 时 p[i] ≡ (&e)[i]；需保证 reg 在下一次赋值前）",
+     "verify": "PROBE_ONLY=RoleSystem.cpp python3 pipeline/probe_compile.py s2 --out /tmp/probe_role_0146.json",
+     "if_unchanged": "查改写窗口是否被 `reg_EAX = ...` 重新赋值截断；并确认 `(&EXPR)[i]` 里 EXPR 是左值链（简单表达式限制）"
+    },
+    {
+     "id": "R2",
+     "name": "引用参数被传成指针（Translate/Rotate/SetMoveTarget/Normalize*）",
+     "lines": [
+      908,
+      910,
+      1157,
+      1794,
+      1860,
+      9545,
+      2006,
+      2119
+     ],
+     "errors": 8,
+     "layer": "生成码层（引用仿真）/签名层",
+     "change_points": [
+      "调用点实参产生处：pipeline/gen/stages/stage4_substitution.py 的 cast 处理（先在 emitted 代码搜 `(gbVec3D *)&` 找到发射器）",
+      "注解 sig_model：SetMoveTarget/Normalize/NormalizeDirection/Vec3Cross/ScaleVector 的形参是否真为引用（C2660 两条属元数不符，同族）"
+     ],
+     "evidence_level": "B",
+     "action": "fix(需先定位发射点)",
+     "expected_delta": -8,
+     "risk": "中（引用 vs 指针在 ABI 上等价，但改错会连锁）",
+     "verify": "PROBE_ONLY=RoleSystem.cpp python3 pipeline/probe_compile.py s2 --out /tmp/probe_role_0146.json",
+     "if_unchanged": "若 C2660 剩下的元数错误仍在，说明是 sig_model 问题不是引用仿真；先对 5 个函数做签名证据卡再改"
+    },
+    {
+     "id": "R3",
+     "name": "结构体被赋 double（零初始化退化）",
+     "lines": [
+      1140,
+      1155
+     ],
+     "errors": 2,
+     "layer": "生成码层（零初始化口径）",
+     "change_points": [
+      "pipeline/gen/stages/stage4_substitution.py（对 `Obj = 0.0/0` 且 Obj 为结构体类型的赋值改写为 memset/逐字段 0；先搜现有 `= 0.0` 处理分支）"
+     ],
+     "evidence_level": "B",
+     "action": "fix(需先定位分支)",
+     "expected_delta": -2,
+     "risk": "低",
+     "verify": "PROBE_ONLY=RoleSystem.cpp python3 pipeline/probe_compile.py s2 --out /tmp/probe_role_0146.json",
+     "if_unchanged": "确认 gbVec3D 是否有 operator=(double)；VC6 无，必须显式 memset"
+    },
+    {
+     "id": "R4",
+     "name": "指针↔float/unsigned long 类型互撞（寄存器仿真与指针算术）",
+     "lines": [
+      1181,
+      1182,
+      1282,
+      1283,
+      1433,
+      1686,
+      1689,
+      2168,
+      2169,
+      3337,
+      3338,
+      6971,
+      7289
+     ],
+     "errors": 13,
+     "layer": "生成码层（寄存器/局部变量类型推断，证据不足）",
+     "change_points": [
+      "pipeline/gen/stages/stage5_fixup.py:2153-2170（reg 标量 vs 指针假设矛盾，已处理 -> 未处理普通赋值）",
+      "pipeline/gen/stages/collect.py（局部变量声明类型来源）"
+     ],
+     "evidence_level": "C",
+     "action": "design_stop",
+     "expected_delta": null,
+     "risk": "中-高",
+     "verify": "PROBE_ONLY=RoleSystem.cpp python3 pipeline/probe_compile.py s2 --out /tmp/probe_role_0146.json",
+     "if_unchanged": "按形态分三种：float 当指针（decomp 地址算术）、char*↔ulong（reg 赋值）、int→int*（cast 冗余）；三种需不同改点，不要合并成一个正则"
+    },
+    {
+     "id": "R5",
+     "name": "C2110 两指针相加",
+     "lines": [
+      4074
+     ],
+     "errors": 1,
+     "layer": "生成码层",
+     "change_points": [
+      "不并入本批"
+     ],
+     "evidence_level": "C",
+     "action": "design_stop",
+     "expected_delta": null,
+     "risk": "未评估",
+     "verify": "PROBE_ONLY=RoleSystem.cpp python3 pipeline/probe_compile.py s2 --out /tmp/probe_role_0146.json",
+     "if_unchanged": "单点另查"
+    }
+   ]
+  },
+  {
+   "unit": "pal3/src/Misc/SaleUI.cpp",
+   "rank_base_145": 3,
+   "errors_snapshot": 33,
+   "families": [
+    {
+     "id": "S2",
+     "name": "skip 全局在下标基址位置被替换成其 dword 值",
+     "lines": [
+      774,
+      786,
+      796,
+      809,
+      833,
+      844,
+      857,
+      881,
+      905
+     ],
+     "errors": 9,
+     "layer": "生成码层（stage4 字面量替换）",
+     "change_points": [
+      "pipeline/gen/stages/stage4_substitution.py:68-100 _try_literal_replacement：对 skip 全局在**下标基址**位置也替换成其 dword 值",
+      "证据：PAL3.exe .rdata 0x56B3C8 处 dword=0x118、0x56B4DC=0x134、0x56B4F0=0x139、0x56B540=0x159；源码 0x118[v36] 即该值"
+     ],
+     "evidence_level": "A",
+     "action": "fix",
+     "expected_delta": -9,
+     "risk": "低（只在下标基址位置保留符号/地址形，不做取值）",
+     "verify": "PROBE_ONLY=SaleUI.cpp python3 pipeline/probe_compile.py s2 --out /tmp/probe_sale_0146.json",
+     "if_unchanged": "若错误变成 C2065 dword_56B3C8，说明符号未声明；此时用 `*(int *)0x56B3C8` 地址形（不要取值）"
+    },
+    {
+     "id": "S1",
+     "name": "局部指针/整型二义与冗余 cast",
+     "lines": [
+      297,
+      299,
+      753,
+      756,
+      757,
+      8966,
+      8968,
+      9275,
+      9276,
+      9286,
+      9290,
+      9294,
+      9443,
+      9444
+     ],
+     "errors": 23,
+     "layer": "生成码层（局部变量类型推断 + cast 口径，混合）",
+     "change_points": [
+      "先分三种形态：① `*(int **)slots = (int)(int *)v`（297/299/753/8966/9275/9443：cast 冗余，去掉 (int)）② `0x110[v36]` 型非法下标（756/757/9276/9286/9290/9294/9444，需先看替换来源）③ `v36` 声明成 unsigned long* 后与 int 比较（8968/9275/9286/9290/9294）"
+     ],
+     "evidence_level": "B",
+     "action": "design_stop(三分形态)",
+     "expected_delta": null,
+     "risk": "中-高（形态不同改点不同）",
+     "verify": "PROBE_ONLY=SaleUI.cpp python3 pipeline/probe_compile.py s2 --out /tmp/probe_sale_0146.json",
+     "if_unchanged": "按三种形态分别打点：①先查 LHS 指针槽的声明；②先查 0x110 常量从哪个符号来；③先查 v36 的局部声明（decomp JSON 的 type）"
+    },
+    {
+     "id": "S3",
+     "name": "CreateFromTemplate 参数 unsigned long* → int",
+     "lines": [
+      1062
+     ],
+     "errors": 1,
+     "layer": "签名层（单点）",
+     "change_points": [
+      "不并入本批"
+     ],
+     "evidence_level": "C",
+     "action": "design_stop",
+     "expected_delta": null,
+     "risk": "未评估",
+     "verify": "PROBE_ONLY=SaleUI.cpp python3 pipeline/probe_compile.py s2 --out /tmp/probe_sale_0146.json",
+     "if_unchanged": "单点另查"
+    }
+   ]
+  }
+ ]
+}

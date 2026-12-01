@@ -1,0 +1,148 @@
+{
+ "schema": "muidialog-1384-evidence/v1",
+ "question": "MUIDialog.binary_size=1384 是否有对象级 A 级直证？",
+ "searches": [
+  {
+   "form": "数组步长",
+   "command": "grep -cE 'add +(e[a-z]{2}|[a-z]{3}),0x568' data/status/_disasm_cache.txt",
+   "hits": 0,
+   "note": "全库 468K 行反汇编；0 命中；`imul.*0x568` 也 0"
+  },
+  {
+   "form": "分配点",
+   "command": "grep -cE 'push +(0x)?568\\b' data/status/_disasm_cache.txt",
+   "hits": 0,
+   "note": "0 命中。MUIDialog 三个已知方法（0x49cec0/0x4a1620/0x527130）的调用点 5/3/3 个，附近 push 尺寸为 0x40/0x48/0x54 等，未见 0x568；未发现写 MUIDialog vptr 的 ctor"
+  },
+  {
+   "form": "拷贝/清零长度",
+   "command": "grep -cE 'mov +ecx,0x568' data/status/_disasm_cache.txt",
+   "hits": 0,
+   "note": "0 命中；`0x568` 作为内存位移出现 5 处（0x411ab8、0x4175e2、0x4d9779、0x4f8c13、0x4f97ae），均为别类成员偏移，不是长度"
+  },
+  {
+   "form": "反向（1288 的对象级证据）",
+   "command": "grep -cE 'push +(0x)?508\\b' data/status/_disasm_cache.txt",
+   "hits": 0,
+   "note": "0 命中；`lea ecx,[esi+0x508]` 3 处（0x4a1ef0/0x4a2637/0x4a2819）属一个含 0x3d8/0x470/0x508/0x660/0x7b8 多个子对象的类（偏移超过 1288），不是 MUIDialog"
+  }
+ ],
+ "layout_evidence": {
+  "magicui_points": [
+   [
+    "m_DlgEx",
+    47460
+   ],
+   [
+    "m_Dlg",
+    181584
+   ],
+   [
+    "m_Msg",
+    182968
+   ]
+  ],
+  "magicui_delta": "0x2c550-0xb964=0x27BEC 的逐成员链上两两相邻差恒 0x568=1384；m_Msg→m_DlgMsg 同为 0x568",
+  "cross_class": "全库 22 处按值 MUIDialog：16 处的下一成员恰在 offset+1384；5 处越界（PropUI.m_Msg、UIChatRest×4）；1 处有额外间隙（UIBigMap.m_Answer）",
+  "level": "B"
+ },
+ "reverse_hypothesis": {
+  "claim": "96B 是间隙而非类型尾部",
+  "evidence": "无对象级直证支持；且同一 96B 在 16 处独立重现，间隙假设需要解释为何 16 个不同类都在 MUIDialog 后恰好留 96B",
+  "verdict": "不采纳，但保留为未定"
+ },
+ "conclusion": "B-only",
+ "conclusion_note": "1384 只有排布证据（B）。不改任何注解；记入 MUIDialog 未闭合项。A 级需 IDA 结构体回读（MUIDialog vtable/ctor 未知，binary_size 无 ida_structs 直读值）或运行期断点。",
+ "unclosed": {
+  "item": "MUIDialog.binary_size 1288→1384",
+  "blocked_on": "对象级 A 级直证（new/步长/长度）或 IDA UDT 回读"
+ },
+ "check_snapshot": {
+  "time": "2026-11-30T12:37+08:00",
+  "tail": [
+   "FROZEN: CANON:C10:RoleCamera:m_nStackSize:a … 布局冲突",
+   "0 new errors + 22 frozen(advisory), 114 warnings — PASS"
+  ],
+  "note": "claim 时 113；12:34:54 globals.json 改动来自 commit 7987cce40（#173 overlaps_with 数组化），非本卡引入"
+ },
+ "verdict": "1384 连 B 级都不牢（16 无缝 vs 5 冲突）⇒ 从尺寸修正队列摘除，转 IDA UDT 回读 open 项",
+ "overflow_analysis": [
+  {
+   "cls": "PropUI",
+   "member": "m_Msg",
+   "offset": "0x5088",
+   "next_offset": "0x559c",
+   "span": 1300,
+   "note": "间距 0x514=1300；1384−1300=84"
+  },
+  {
+   "cls": "UIChatRest",
+   "member": "m_answerDlg",
+   "offset": "0x780",
+   "next_offset": "0xcac",
+   "span": 1324,
+   "note": "下一成员 0xcac m_bAnswer(BYTE)；0xcc4 才是 m_noenoughmsg。间距 0x52C=1324；1384−1324=60"
+  },
+  {
+   "cls": "UIChatRest",
+   "member": "m_noenoughmsg",
+   "offset": "0xcc4",
+   "next_offset": "0x11f0",
+   "span": 1324,
+   "note": "0x52C=1324（m_noenoughmsg 自身到 m_enough）"
+  },
+  {
+   "cls": "UIChatRest",
+   "member": "m_enough",
+   "offset": "0x11f0",
+   "next_offset": "0x171c",
+   "span": 1324,
+   "note": "0x52C=1324"
+  },
+  {
+   "cls": "UIChatRest",
+   "member": "m_restover",
+   "offset": "0x171c",
+   "next_offset": "0x1c48",
+   "span": 1324,
+   "note": "0x52C=1324"
+  }
+ ],
+ "extra_gap": {
+  "cls": "UIBigMap",
+  "member": "m_Answer",
+  "offset": "0x1b78",
+  "next_offset": "0x2808",
+  "would_end": "0x20e0",
+  "note": "m_Answer 是末成员，0x2808 为类尾 binary_size（不是下一成员）；改1384不越界也不闭合"
+ },
+ "displacements_0x568": [
+  [
+   "0x411ab8",
+   "mov [esi+0x568],edi",
+   "非长度，成员偏移"
+  ],
+  [
+   "0x4175e2",
+   "mov [esi+0x568],ecx",
+   "非长度，成员偏移"
+  ],
+  [
+   "0x4d9779",
+   "mov dl,[edi+ecx*1+0x568]",
+   "索引位移"
+  ],
+  [
+   "0x4f8c13",
+   "mov byte [ebp+0x568],1",
+   "成员偏移"
+  ],
+  [
+   "0x4f97ae",
+   "mov dl,[ecx+edx*4+0x568]",
+   "索引位移"
+  ]
+ ],
+ "search_scope": "data/status/_disasm_cache.txt 全量 468K+ 行（PAL3.exe 全反汇编），2026-11-30 当天快照",
+ "note_warnings": "check 快照 113 warnings（claim 时）；提交前后他卡改 globals.json 致 114 warnings，非本卡引入"
+}

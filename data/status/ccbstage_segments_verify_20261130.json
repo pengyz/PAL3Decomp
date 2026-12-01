@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "task": "#109 复核 CCBStage 分段表：步长复算与证据抽查",
+    "task_id": "tsk_01M8K7WSWB6RHHT0ZGC2E4",
+    "reviewed": "#107 tsk_01M8K7W967G5B4A9KF2RMM rev3 (done rev4)",
+    "generated_at": "2026-11-30T17:03:00+08:00",
+    "author": "对影 (mem_re_verifier)",
+    "artifacts": {
+      "segments_json_sha256": "2c5a35787ac801da23e93f7e0e8a1056fb6c9fdd925ba0edb37b5c983784ee1f",
+      "arena_doc_sha256": "b13c67f15979ebc7fe587b6a3689fc08054a83f770fc09fa9728b88ab138a77b",
+      "arena_doc_lines": 130
+    },
+    "source_formula": "start/end/bytes from data/status/ccbstage_segments_20261130.json; size/base_size/known_members from data/annotations/structs/CCBStage.json; step/residue verified against data/status/_disasm_cache.txt"
+  },
+  "checklist": [
+    {
+      "id": 1,
+      "item": "分段表按 known_members+binary_size 重排：段首尾相接、0 重叠、0 越界，且每段 start/end 与 bytes 自洽（end-start==bytes）",
+      "passed": true,
+      "evidence": "binary_size=672040=0xA4128; known_members=17; segments=5; contiguous 0x0..0xA4128; total_bytes=672040; issues=[]; S2 0xA8..0xA3E60=671160; S3 0xA3E60..0xA4128=712; hole_bytes=16+671160+712=671888"
+    },
+    {
+      "id": 2,
+      "item": "独立复算两条步长：2632 与 60 各自的命中次数与拆骨文档不同则指出，并说明谁对（贴命令与输出）",
+      "passed": true,
+      "evidence": "doc: 2632*=49 / files=45; CCBStage 60*=5; add eax,0xa48=3. Replay identical. Nuance: 60* over all asm/pal3/decomp=21, but doc scoped CCBStage_*.json=5; both correct under their own scope. 2632 machine code is lea/shl chain at 0x4FDB43/46/4F/55 plus direct add at 0x4FC731; doc's add-only grep=3 is expected because most are lea/shl."
+    },
+    {
+      "id": 3,
+      "item": "抽查 ≥3 段各一条证据：decomp 文件:行 与指令 VA 对回 _disasm_cache.txt（贴原文三行），任一对不上即退回",
+      "passed": true,
+      "evidence": "S0: asm/pal3/decomp/CCBStage_Create_be50void_004fbe50.json:74 + 0x4FBF4E '89 5e 48 mov DWORD PTR [esi+0x48],ebx'; S2: asm/pal3/decomp/CCBStage_GetRoleIndexint_void_const_char_004fc700.json:15 'v8=(char*)this+2632*v5' + 0x4FC731 '05 48 0a 00 00 add eax,0xa48'; S3: same 0x4FC731 stride + 0x4FC736 '81 fd 00 01 00 00 cmp ebp,0x100' with 0xA8+255*2632=0xA3E60 and 0xA4128-0xA3E60=712. S3 has no direct access sample; it is the 256th truncated group derived from the verified stride, documented in doc §1/§5."
+    },
+    {
+      "id": 4,
+      "item": "「建议注解形态」两选一必须有判据：若选数组成员，需给出段是否连续、索引上限从哪来；若选留白+note，需说明为何不能建模",
+      "passed": true,
+      "evidence": "doc §5 chooses 留白+name_note with two structural reasons: 256 groups need 0xA48A8 > 0xA4128 by 1920B; 255 groups lose the 712B 256th tail (8 real slots); group0 slot[2..31] overlays cursor/token/roleIndex/96B queue. Index limit 256 from 0x4FC736 cmp ebp,0x100; cap by binary_size 255 full groups + truncated tail."
+    },
+    {
+      "id": 5,
+      "item": "git status --porcelain 与提交范围一致，且没有改动 data/annotations（本卡只读验收）",
+      "passed": true,
+      "evidence": "This review wrote only docs/audit/2026-11-30-ccbstage-segments-verify.md + data/status/ccbstage_segments_verify_20261130.json (both ??); no annotation file edited by this card. `git status --porcelain -- data/annotations` output only `?? data/annotations/archive/gbBinkVideo_retired_20261125.json` (mtime 2026-11-25 18:35, other card's archive). Note: #107 doc §6 literally says the command is empty; the actual output has that one pre-existing untracked archive. Non-blocking documentation discrepancy recorded below."
+    }
+  ],
+  "segment_assertions": {
+    "binary_size": 672040,
+    "base_size": 72,
+    "known_members": 17,
+    "segments": 5,
+    "contiguous": "0x0..0xA4128",
+    "total_bytes": 672040,
+    "overlaps": 0,
+    "out_of_range": 0,
+    "rows": [
+      {
+        "id": "S_base",
+        "start": "0x0",
+        "end": "0x48",
+        "bytes": 72,
+        "stride": 4,
+        "index_limit": 18,
+        "kind": "annotated"
+      },
+      {
+        "id": "S0",
+        "start": "0x48",
+        "end": "0x58",
+        "bytes": 16,
+        "stride": 4,
+        "index_limit": 4,
+        "kind": "hole"
+      },
+      {
+        "id": "S1",
+        "start": "0x58",
+        "end": "0xA8",
+        "bytes": 80,
+        "stride": 4,
+        "index_limit": 17,
+        "kind": "annotated"
+      },
+      {
+        "id": "S2",
+        "start": "0xA8",
+        "end": "0xA3E60",
+        "bytes": 671160,
+        "stride": 2632,
+        "index_limit": "255 groups (0..254)",
+        "kind": "hole"
+      },
+      {
+        "id": "S3",
+        "start": "0xA3E60",
+        "end": "0xA4128",
+        "bytes": 712,
+        "stride": 2632,
+        "index_limit": "256th truncated group",
+        "kind": "hole"
+      }
+    ],
+    "hole_total": 671888
+  },
+  "stride_counts": {
+    "doc_2632_all": 49,
+    "doc_2632_files": 45,
+    "doc_60_ccbstage_files": 5,
+    "doc_add_eax_a48": 3,
+    "replay_2632_all": 49,
+    "replay_2632_files": 45,
+    "replay_60_ccbstage_files": 5,
+    "replay_add_eax_a48": 3,
+    "replay_60_all_decomp": 21,
+    "note": "60* over all decomp=21 vs scoped CCBStage=5; doc's command is scoped, so its 5 is correct. 2632 generation uses lea/shl chain, so add-only count 3 is expected."
+  },
+  "evidence_samples": [
+    {
+      "segment": "S0",
+      "decomp_file_line": "asm/pal3/decomp/CCBStage_Create_be50void_004fbe50.json:74",
+      "decomp_text": "v13 = (CCBStageShadow *)*((_DWORD *)&this->UIListBox + 18);",
+      "va": "0x4FBF4E",
+      "cache_line": "326296:  4fbf4e:\t89 5e 48             \tmov    DWORD PTR [esi+0x48],ebx",
+      "match": true
+    },
+    {
+      "segment": "S2",
+      "decomp_file_line": "asm/pal3/decomp/CCBStage_GetRoleIndexint_void_const_char_004fc700.json:15",
+      "decomp_text": "v8 = (char *)this + 2632 * v5;",
+      "va": "0x4FC731",
+      "cache_line": "326966:  4fc731:\t05 48 0a 00 00       \tadd    eax,0xa48",
+      "match": true
+    },
+    {
+      "segment": "S3",
+      "decomp_file_line": "derived: 0xA8 + 255*2632 = 0xA3E60; no direct access sample in decomp",
+      "decomp_text": "truncated 256th group; stride evidence same 0x4FC731, cap evidence 0x4FC736 cmp ebp,0x100",
+      "va": "0x4FC736",
+      "cache_line": "326967:  4fc736:\t81 fd 00 01 00 00    \tcmp    ebp,0x100",
+      "match": true
+    }
+  ],
+  "annotation_form": {
+    "choice": "留白 + name_note (not fixed array)",
+    "criteria": [
+      "256 groups require 0xA8+256*2632=0xA48A8, exceeding binary_size 0xA4128 by 1920B",
+      "255 groups leave the 256th group's 712B (group header 16B + 8 slots + 56B) outside any array element",
+      "group0 slot[2..31] overlays instance cursor/token/roleIndex/96B queue; a fixed array would pin one view"
+    ],
+    "verdict": "justified; both structural reasons independently reproduced"
+  },
+  "deviations": [
+    {
+      "level": "non-blocking",
+      "item": "#107 doc §6 says `git status --porcelain -- data/annotations pal3/src` is empty; actual output includes `?? data/annotations/archive/gbBinkVideo_retired_20261125.json` (mtime 2026-11-25, other card). No annotation file was edited by #107/#109; the doc statement should say 'only a pre-existing untracked archive from another card'.",
+      "owner": "#107 doc author",
+      "action": "fix next time the doc is touched; not reopening #107"
+    },
+    {
+      "level": "non-blocking",
+      "item": "#107 doc §4 把 0xA48A8−0xA4128 写成 1,984B，实际 0x780=1920B。本卡初版复制了该错，rev4 已改为 1920B；#107 已结案不重开，记录以便下次修订。",
+      "owner": "#107 doc author",
+      "action": "do not copy; #107 closed"
+    },
+    {
+      "level": "info",
+      "item": "#107 segments 的 meta.hole_from=\"0x0\" 把 S_base(0x0–0x48, annotated) 也算进洞起点；实际 true 洞从 0x48 起。分段表本身用 kind 区分 annotated/hole，建议下次修订把 hole_from 改为 0x48。",
+      "owner": "#107 json author",
+      "action": "record only"
+    }
+  ],
+  "conclusion": {
+    "verdict": "pass",
+    "summary": "#107 分段表 5 段连续覆盖 0x0..0xA4128、0 重叠/0 越界、每段 end-start==bytes；hole=671888。2632/60 步长机器码与文档计数独立复算一致（60 的全库口径为 21，文档按 CCBStage 作用域为 5，需按各自作用域理解）。S0/S2/S3 证据对回 _disasm_cache 无误。留白+note 判据成立。偏差是 #107 doc §4 的 1984B 算术错（本卡初版复制，rev4 已改为 1920B）、#107 doc §6 对 annotations 状态的「空」字面不实，属其他卡遗留 untracked 文件，不判为本卡改注解。"
+  }
+}

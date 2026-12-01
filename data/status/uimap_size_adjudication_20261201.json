@@ -1,0 +1,242 @@
+{
+ "schema": "uimap-size-adjudication/v1",
+ "task": "tsk_01M8M13EXK8V7TKTS5CYQW",
+ "date": "2026-12-01",
+ "zero_landing": true,
+ "classes": [
+  {
+   "symbol": "UIFrameWnd",
+   "ctor": "0x43dcd0",
+   "vtable": "0x56ad20",
+   "binary_size": 72,
+   "binary_size_hex": "0x48",
+   "pdb": {
+    "name": "UIFrameWnd",
+    "size": 72,
+    "member_at_0x44": "m_pbktex gbTexture *"
+   },
+   "evidence": [
+    "ctor writes vptr 0x56ad20 at 0x43dcd8",
+    "ctor writes dword [esi+0x44]=0 at 0x43dcde",
+    "slot3=0x43de40 frees [esi+0x44] via [0x56a58c] then calls 0x445c10",
+    "41 PDB subclasses of UIFrameWnd; SwordUI(0x4a6f32)/MainEquipUI(0x47931f)/UIScenePanel(0x44ba81)/CCBUIPanel(0x4460ed) base ctor calls all target 0x43dcd0"
+   ],
+   "confidence": "A"
+  },
+  {
+   "symbol": "UIListBox",
+   "ctor": "0x43dfc0",
+   "vtable": "0x56ad40",
+   "binary_size": 1208,
+   "binary_size_hex": "0x4B8",
+   "pdb": {
+    "name": "UIListBox",
+    "size": 1288,
+    "pal3a_only": true
+   },
+   "evidence": [
+    "ctor writes vptr 0x56ad40 at 0x43e0e0",
+    "ctor writes [esi+0x44..0x47] color quad (m_selcolor), constructs UIScrollBar at +0x50 via 0x4410f0, builds 8x0x54 column array at +0x1b4",
+    "ctor writes up to [esi+0x4b4] (0x43e0cb)",
+    "dtor 0x43e140 writes vptr then frees [esi+0x4ac] and array at +0x1b4",
+    "operator new(0x4b8) at 0x519d05 then ctor 0x43dfc0 at 0x519d27 (also 0x51a558/0x51aeaa)",
+    "inlined stride sites 0x4B8/0x4BC (see stride_sites)"
+   ],
+   "confidence": "A"
+  },
+  {
+   "symbol": "UIDialog",
+   "ctor": "0x43bb70",
+   "vtable": "0x56acb8",
+   "binary_size": 72,
+   "binary_size_hex": "0x48",
+   "pdb": {
+    "name": "UIDialog",
+    "size": 72,
+    "member_at_0x44": "m_bmodal int"
+   },
+   "evidence": [
+    "UIRoleDialog ctor 0x4a12f0 calls 0x43bb70 at 0x4a130d",
+    "ctor writes vptr 0x56acb8 at 0x43bb78",
+    "PAL3A PDB UIRoleDialog base=UIDialog"
+   ],
+   "confidence": "B",
+   "caveat": "当前注解把 UIFrameWnd 绑在 0x43bb70/0x56acb8 上；本条为 B 级推断（依据 UIRoleDialog 基类调用+int@0x44 不释放），需独立卡确认"
+  }
+ ],
+ "current_annotation_conflicts": [
+  {
+   "file": "data/annotations/structs/UIListBox.json",
+   "line": 3,
+   "current": "binary_size 72 / vtable 0x0056ad20",
+   "should_be": "UIFrameWnd 的身份（0x43dcd0/0x56ad20/72）",
+   "impact": "名称-身份互换：真 UIListBox 的 68 个方法条目挂在这 72B 类上"
+  },
+  {
+   "file": "data/annotations/structs/UIFrameWnd.json",
+   "line": 3,
+   "current": "binary_size 72 / vtable 0x0056acb8 / ctor 0x43bb70",
+   "should_be": "0x56ad20/0x43dcd0（若 B 级推断成立）",
+   "impact": "与 UIListBox.json 的 vtable 身份互换"
+  }
+ ],
+ "stride_sites": [
+  {
+   "function": "RenderTarget::InitChildPanels",
+   "va": "0x4867f0",
+   "offset_first": "0x3a8c4",
+   "count": 8,
+   "stride": 1208,
+   "cache_lines": [
+    171203,
+    171206,
+    171209,
+    171212,
+    171215,
+    171218,
+    171221,
+    171224
+   ]
+  },
+  {
+   "function": "EquipUI::EquipUI",
+   "va": "0x498820",
+   "offset_first": "0x2db10",
+   "count": 6,
+   "stride": 1208,
+   "cache_lines": [
+    192867,
+    192870,
+    192873,
+    192876,
+    192879,
+    192882
+   ]
+  },
+  {
+   "function": "SwordUI::SwordUI",
+   "va": "0x4a6f10",
+   "offset_first": "0x5f360",
+   "count": 6,
+   "stride": 1208,
+   "cache_lines": [
+    211029,
+    211032,
+    211035,
+    211038,
+    211041,
+    211044
+   ]
+  },
+  {
+   "function": "UIListBox::InitWithPalScript",
+   "va": "0x470a60",
+   "offset_first": "0x1bcb4",
+   "count": 6,
+   "stride": 1212,
+   "cache_lines": [
+    144590,
+    144593,
+    144596,
+    144599,
+    144602,
+    144605
+   ]
+  },
+  {
+   "function": "MainEquipUI::MainEquipUI",
+   "va": "0x479300",
+   "offset_first": "0x28d40",
+   "count": 1,
+   "stride": null,
+   "cache_lines": [
+    154928
+   ]
+  },
+  {
+   "function": "PropUI::InitUI",
+   "va": "0x46d140",
+   "offset_first": "0x6104",
+   "count": 1,
+   "stride": null,
+   "cache_lines": [
+    140447
+   ]
+  },
+  {
+   "function": "SaleUI::SaleUI",
+   "va": "0x45a7b0",
+   "offset_first": "0x18384",
+   "count": 1,
+   "stride": null,
+   "cache_lines": [
+    120683
+   ]
+  },
+  {
+   "function": "MainPropUI::MainPropUI",
+   "va": "0x4909f0",
+   "offset_first": "0x35144",
+   "count": 1,
+   "stride": null,
+   "cache_lines": [
+    183496
+   ]
+  },
+  {
+   "function": "UIListBox::UIListBox_Init",
+   "va": "0x451850",
+   "offset_first": "0x58",
+   "count": 1,
+   "next_member": "0x510",
+   "stride": 1208,
+   "cache_lines": [
+    108501,
+    108504
+   ]
+  }
+ ],
+ "annotation_offsets_vs_binary": [
+  {
+   "class": "MagicUI",
+   "annotation": "ml_* 7 lists @0x3366c..0x3549c stride 0x508",
+   "binary": "no ctor call at these offsets; binary inlined UIListBox sites stride 0x4B8",
+   "verdict": "annotation offsets are PAL3A PDB layout, not PAL3"
+  },
+  {
+   "class": "MainEquipUI",
+   "annotation": "ml_Equiplist @0x316b0",
+   "binary": "ctor 0x479300 constructs one list at 0x28d40 (line 154928)",
+   "verdict": "offset mismatch; needs re-derive"
+  },
+  {
+   "class": "PropUI",
+   "annotation": "ml_ListProp @0x6474",
+   "binary": "InitUI constructs at 0x6104",
+   "verdict": "offset mismatch 0x370"
+  },
+  {
+   "class": "SaleUI",
+   "annotation": "m_ListBoxes[17] @0x18384",
+   "binary": "only one construct call at 0x18384",
+   "verdict": "offset matches; array count 17 needs re-derive"
+  },
+  {
+   "class": "UIRoleSelect",
+   "annotation": "m_list @0x58",
+   "binary": "0x451888 lea [esi+0x58]; next member constructed at +0x510",
+   "verdict": "matches 0x4B8"
+  }
+ ],
+ "landing_answer": {
+  "can_land_1208_directly": false,
+  "why": "当前 UIListBox 注解的 72B/0x56ad20 身份实为 UIFrameWnd；直接把 binary_size 改成 1208 会把 UIFrameWnd 的全部子类布局抬升 0x458，且真 UIListBox 方法/成员仍挂错类",
+  "required_steps": [
+   "1) 名称-身份互换：UIListBox.json -> UIFrameWnd（0x43dcd0/0x56ad20/72），UIFrameWnd.json -> UIDialog（0x43bb70/0x56acb8/72，B 级需确认）",
+   "2) 新建真 UIListBox：ctor 0x43dfc0，vtable 0x56ad40，size 0x4B8，成员按 PAL3 布局从 ctor/dtor 写点重推（m_selcolor@0x44、UIScrollBar@0x50、column 数组@0x1b4 元素0x54×8、尾部指针@0x4ac 等）",
+   "3) 内联消费类按 0x4B8 重排：MagicUI(7)、MainEquipUI(1)、PropUI(1)、SaleUI([17])、UIRoleSelect(1)、UIRoleSelectDialog(1)；指针成员 4 类不受尺寸传递影响",
+   "4) 以上任何一步都会改动 24 个引用 UIListBox 的 struct JSON，必须独立卡+四道门"
+  ],
+  "not_a_third_class": "0x508 步长不指向任何第三类：它是 PAL3A PDB 的 UIListBox=1288 布局；PAL3 二进制同语义类是 0x4B8=1208"
+ }
+}

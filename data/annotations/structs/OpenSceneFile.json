@@ -32,8 +32,8 @@
    "flags_evidence": "IDA名字形态=OpenSceneFile(??0构造); decomp文件=OpenSceneFile_OpenSceneFilechar_00401df0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
   },
   "0x00401f40": {
-   "name": "~OpenSceneFile",
-   "evidence_level": "unverified",
+   "name": "OpenSceneFile_00401f40",
+   "evidence_level": "C",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
@@ -41,10 +41,11 @@
     "varargs": false,
     "pending": false
    },
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=~OpenSceneFile(??1/??_G析构族); decomp文件=OpenSceneFile_~OpenSceneFilevoid_00401f40 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
+   "flags": [],
+   "flags_evidence": "IDA名字形态=~OpenSceneFile(??1/??_G析构族); decomp文件=OpenSceneFile_~OpenSceneFilevoid_00401f40 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "source": "[批次3 2026-12-01 拆骨] 调用点 8 条（_disasm_cache 行号：41226 420077、44670 422410、45886 422dcc、47283 423ed5、57024 42c37d、57404 42c7ee、400136 53590d、458615 55f5b6 jmp）⇒ 非析构，待语义取证；无 dtor flag。",
+   "role": null,
+   "name_note": "非析构待证据（C）：调用点原文 `41226:  420077: e8 c4 1e fe ff  call 0x401f40`、`44670:  422410: e8 2b fb fd ff  call 0x401f40`、`45886:  422dcc: e8 6f f1 ff ff  call 0x401f40`；体写 `[0x56a598]` 后 ret，无 operator delete、无 ret 4、无 vtable slot0 关联。名字用地址消歧后缀（OpenSceneFile_00401f40），未做语义命名。"
   }
  },
  "name_source_note": "[gap-fill 空壳治理 2026-10-16] ⚠️ **误挂定谳**：`OpenSceneFile`=**函数名**（动宾形）被 gap-fill 名解析误收为类名 · mangled 零命中",

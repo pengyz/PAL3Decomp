@@ -1,0 +1,810 @@
+{
+ "meta": {
+  "task": "#179",
+  "generated_at": "2026-12-02T10:55:00+08:00",
+  "sources": {
+   "skip": "data/annotations/skip_functions.json",
+   "decl": "data/annotations/structs/*.json#methods",
+   "functions": "data/annotations/functions.json"
+  },
+  "counts": {
+   "skip_total": 1909,
+   "decl_total": 128
+  },
+  "sums": {
+   "skip_buckets": 1909,
+   "decl_buckets": 128,
+   "abc": 2037
+  }
+ },
+ "skip_buckets": [
+  {
+   "bucket": "CRT/lib",
+   "count": 968,
+   "samples": [
+    {
+     "addr": "0x00401070",
+     "name": "sub_401070",
+     "reason": "crt_init",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x004014b0",
+     "name": "sub_4014B0",
+     "reason": "crt_init",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x004017d0",
+     "name": "unknown_libname_287",
+     "reason": "crt_runtime",
+     "skip_reason": "compiler_regenerated",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x00401860",
+     "name": "sub_401860",
+     "reason": "crt_init",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x00401870",
+     "name": "sub_401870",
+     "reason": "crt_init",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x00401880",
+     "name": "sub_401880",
+     "reason": "crt_init",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x004018a0",
+     "name": "sub_4018A0",
+     "reason": "crt_init",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x004018b0",
+     "name": "sub_4018B0",
+     "reason": "crt_init",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x004019f0",
+     "name": "sub_4019F0",
+     "reason": "crt_init",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x00401b40",
+     "name": "unknown_libname_288",
+     "reason": "crt_runtime",
+     "skip_reason": "compiler_regenerated",
+     "type": null,
+     "registered": null,
+     "source": ""
+    }
+   ],
+   "rule": "IDA library 标记或所在段/命名空间属 CRT/STL；当前注解数据无 library 标记，判据=reason 字段（人工）",
+   "auto_derivable": false,
+   "gap": "缺 IDA library/段归属导出",
+   "byte_effect_if_removed": "无 decomp 体可发；删后仅头侧合成名抑制与 completeness 分母变化，预计无机器码字节变化",
+   "abc": "B"
+  },
+  {
+   "bucket": "thunk-adjthunk",
+   "count": 373,
+   "samples": [
+    {
+     "addr": "0x00401840",
+     "name": "thunk_00401840",
+     "reason": "compiler_thunk",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x00401b70",
+     "name": "thunk_00401B70",
+     "reason": "compiler_thunk",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x00401bb0",
+     "name": "thunk_00401BB0",
+     "reason": "compiler_thunk",
+     "skip_reason": "compiler_regenerated",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x00401bf0",
+     "name": "thunk_00401BF0",
+     "reason": "compiler_thunk",
+     "skip_reason": "compiler_regenerated",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x00402b80",
+     "name": "GRPinput::SetMouseLimits_2b80",
+     "reason": "thunk",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x00403140",
+     "name": "GRPinput::GetMousePos_3140",
+     "reason": "thunk",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x00404460",
+     "name": "thunk_00404460",
+     "reason": "compiler_thunk",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x004044a0",
+     "name": "thunk_004044A0",
+     "reason": "compiler_thunk",
+     "skip_reason": "compiler_regenerated",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x004044e0",
+     "name": "thunk_004044E0",
+     "reason": "compiler_thunk",
+     "skip_reason": "compiler_regenerated",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x00404520",
+     "name": "thunk_00404520",
+     "reason": "compiler_thunk",
+     "skip_reason": "compiler_regenerated",
+     "type": null,
+     "registered": null,
+     "source": ""
+    }
+   ],
+   "rule": "体只含 jmp rel32 或 sub ecx,N; jmp rel32（机器码模式可判）",
+   "auto_derivable": true,
+   "gap": "需先对全量函数体做指令模式扫描（本次只抽样）",
+   "byte_effect_if_removed": "4 条 type=skip 的删后会发体（C2084 风险）→ 归 C；其余无 decomp，删后无字节变化",
+   "abc": "A"
+  },
+  {
+   "bucket": "待签名/边界",
+   "count": 299,
+   "samples": [
+    {
+     "addr": "0x00401850",
+     "name": "accessor_00401850",
+     "reason": "trivial_accessor",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x00401b80",
+     "name": "accessor_00401B80",
+     "reason": "trivial_accessor",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x00404470",
+     "name": "accessor_00404470",
+     "reason": "trivial_accessor",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x00407d90",
+     "name": "accessor_00407D90",
+     "reason": "trivial_accessor",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x00408010",
+     "name": "sub_408010",
+     "reason": "between_std_methods",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x004080f0",
+     "name": "sub_4080F0",
+     "reason": "between_std_methods",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x00408190",
+     "name": "sub_408190",
+     "reason": "between_std_methods",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x00408680",
+     "name": "accessor_00408680",
+     "reason": "trivial_accessor",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x00408690",
+     "name": "sub_408690",
+     "reason": "between_std_methods",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x004086a0",
+     "name": "sub_4086A0",
+     "reason": "between_std_methods",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    }
+   ],
+   "rule": "不能：按 reason=between_std_methods164+trivial_accessor125+non_real4+misattributed2+no_decomp2+vc6_intrinsic1+scalar_dtor1；同集按 skip_reason=awaiting_signature290+compiler_regenerated4+linker_generated1+空3+intrinsic1",
+   "auto_derivable": false,
+   "gap": "需 std 符号边界/体形态扫描与编译器版本知识",
+   "byte_effect_if_removed": "无 decomp 体；删后无字节变化，丢失签名待办登记",
+   "abc": "B"
+  },
+  {
+   "bucket": "空体/纯ret",
+   "count": 268,
+   "samples": [
+    {
+     "addr": "0x00404300",
+     "name": "nullsub_2",
+     "reason": "compiler_generated_nop",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x004083b0",
+     "name": "scalar_dtor_4083B0",
+     "reason": "compiler_scalar_dtor",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": "struct:Actor::~Actor",
+     "source": " | 消双注 2026-10-17 verifier：同址已注册 Actor.~Actor（methods/functions 实证）⇒ 本条=声明收编形标 d"
+    },
+    {
+     "addr": "0x0040fda0",
+     "name": "ui_col_init_40FDA0",
+     "reason": "compiler_generated_init",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x0040fdf0",
+     "name": "ui_col_init_40FDF0",
+     "reason": "compiler_generated_init",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x0040fe40",
+     "name": "ui_width_init_0040FE40",
+     "reason": "compiler_generated_init",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x0040fe90",
+     "name": "ui_col_init_40FE90",
+     "reason": "compiler_generated_init",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x0040fee0",
+     "name": "ui_col_init_40FEE0",
+     "reason": "compiler_generated_init",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x0040ff30",
+     "name": "ui_col_init_40FF30",
+     "reason": "compiler_generated_init",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x00411780",
+     "name": "Array::_nearby_411780",
+     "reason": "compiler_float_init_stub",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    },
+    {
+     "addr": "0x004117e0",
+     "name": "Array::_nearby_4117e0",
+     "reason": "trivial_global_stub",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    }
+   ],
+   "rule": "函数体长度<=2 或仅 ret（机器码可判）",
+   "auto_derivable": true,
+   "gap": "skip_functions 无 size 字段，需从反汇编补",
+   "byte_effect_if_removed": "无 decomp 体；删后无机器码字节变化，但丢失「空体」登记",
+   "abc": "A"
+  },
+  {
+   "bucket": "导入",
+   "count": 1,
+   "samples": [
+    {
+     "addr": "0x004221d0",
+     "name": "VFileSystem::_auto_4221d0",
+     "reason": "gbVFileSystem_external_class",
+     "skip_reason": "awaiting_signature",
+     "type": null,
+     "registered": null,
+     "source": ""
+    }
+   ],
+   "rule": "PE 导入表命中（IAT 槽/ __imp_ 转发）",
+   "auto_derivable": true,
+   "gap": "需导入表导出（当前未接入）",
+   "byte_effect_if_removed": "删后可能尝试定义 DLL 导入符号，链接期 LNK2001/重复定义",
+   "abc": "C"
+  }
+ ],
+ "decl_buckets": [
+  {
+   "bucket": "只有签名无体/槽位补位",
+   "count": 16,
+   "samples": [
+    {
+     "cls": "UICursor",
+     "addr": "0x00541dd9",
+     "name": "_todo_1DD9",
+     "source": "| [vtable 合并批 2026-10-16 analyzer] 槽注册 A 级本体=other:8b 41 10 85；表 0x00570A78 认领（U"
+    },
+    {
+     "cls": "UICursor",
+     "addr": "0x00541f13",
+     "name": "_todo_541F13",
+     "source": "修复 2026-10-17: 待 idapro decompile 定真名 + declaration_only"
+    },
+    {
+     "cls": "Object",
+     "addr": "0x00411bb0",
+     "name": "slot_unk_1bb0",
+     "source": "own_slot_backfill 20261115: 槽声明存在但实现条目缺(converge迁移/历史缺口); 名签=槽位契约/registry | dec"
+    },
+    {
+     "cls": "Object",
+     "addr": "0x00411b80",
+     "name": "slot_unk_1b80",
+     "source": "own_slot_backfill 20261115: 槽声明存在但实现条目缺(converge迁移/历史缺口); 名签=槽位契约/registry | dec"
+    },
+    {
+     "cls": "gbGfxManager",
+     "addr": "0x00010000",
+     "name": "_todo_010000",
+     "source": ""
+    },
+    {
+     "cls": "CameraCtrl",
+     "addr": "0x0041cbc0",
+     "name": "_nearby_41cbc0",
+     "source": "| [①渲染错族治理 2026-10-16 analyzer] A 级本体判读+声明性注册（declaration_only 消渲染 C2039，非归属认定）："
+    },
+    {
+     "cls": "UITitle_BBTY",
+     "addr": "0x00452570",
+     "name": "_nearby_452570",
+     "source": "| [①渲染错族治理 2026-10-16 analyzer] A 级本体判读+声明性注册（declaration_only 消渲染 C2039，非归属认定）："
+    },
+    {
+     "cls": "SceneVisNode",
+     "addr": "0x0052b9a0",
+     "name": "_todo_52B9A0",
+     "source": "修复 2026-10-17: 待 idapro decompile 定真名 + declaration_only"
+    },
+    {
+     "cls": "SceneVisNode",
+     "addr": "0x0052b9e0",
+     "name": "_todo_52B9E0",
+     "source": "修复 2026-10-17: 待 idapro decompile 定真名 + declaration_only"
+    },
+    {
+     "cls": "SceneVisNode",
+     "addr": "0x0052ba00",
+     "name": "_todo_52BA00",
+     "source": "修复 2026-10-17: 待 idapro decompile 定真名 + declaration_only"
+    }
+   ],
+   "rule": "collect 的 code 为空（体不存在）⇒ 不发定义，标记无字节作用",
+   "auto_derivable": true,
+   "gap": "需按 collect code 判空（现有字段）",
+   "byte_effect_if_removed": "删后 code 为空仍不发体 → 无字节变化；但头声明仍由槽位契约发射",
+   "abc": "A"
+  },
+  {
+   "bucket": "dtor伴生产物",
+   "count": 62,
+   "samples": [
+    {
+     "cls": "UICursor",
+     "addr": "0x00541ffb",
+     "name": "~UICursor",
+     "source": "| [vtable 合并批 2026-10-16 analyzer] 槽注册 A 级本体=real-method；表 0x00570AA8 认领（UICurso"
+    },
+    {
+     "cls": "AStarPathFinder",
+     "addr": "0x00401030",
+     "name": "~AStarPathFinder",
+     "source": "| 挂账③ F 案 2026-10-06：deleting-dtor 形（void* 回值+char 标志参+operator delete 体）→_scala"
+    },
+    {
+     "cls": "UIFrameWnd",
+     "addr": "0x0043bb90",
+     "name": "~UIFrameWnd",
+     "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（vptr写表链）②被调用者面="
+    },
+    {
+     "cls": "Actor",
+     "addr": "0x004083b0",
+     "name": "~Actor",
+     "source": "| [97 族 ctor 注册解锁批 2026-10-16 analyzer] 槽注册 kind=method 表 0x0056A6D0 认领连带 | [met"
+    },
+    {
+     "cls": "CEffSParticle",
+     "addr": "0x004d4f00",
+     "name": "~CEffSParticle",
+     "source": "vtable_gap_fill_v1(IDB:?CreateTask@CEffSParticle@@QAEPADD@Z) | [删析构 133 正名 2026-"
+    },
+    {
+     "cls": "UIFrameContainer",
+     "addr": "0x00442370",
+     "name": "~UIFrameContainer",
+     "source": "[vtable 55 续 2026-10-17 analyzer 证据账目制] deleting 三段式（包装 0x442390） | [删析构 133 正名 "
+    },
+    {
+     "cls": "SaleUI",
+     "addr": "0x0045ae40",
+     "name": "~SaleUI",
+     "source": "vtable_gap_fill_v1(from SaleUI.json)"
+    },
+    {
+     "cls": "CEffgbParticle",
+     "addr": "0x004c8950",
+     "name": "~CEffgbParticle",
+     "source": "vtable_gap_fill_v1(IDB:?DestroyEffect@CEffgbParticle@@QAEPADD@Z) | [删析构 133 正名 2"
+    },
+    {
+     "cls": "UIPushButton",
+     "addr": "0x004407a0",
+     "name": "~UIPushButton",
+     "source": "vtable_migrated | [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派"
+    },
+    {
+     "cls": "CEffModel",
+     "addr": "0x004d0ca0",
+     "name": "~CEffModel",
+     "source": "[余 47 路径 2026-10-17·CEffModel 注册] _scalar_dtor1（①虚分派槽（表域 ✓）②删析构形证（sdtor_N 名 + `("
+    }
+   ],
+   "rule": "??_G/??1 伴生关系 + 一边已是 deleting 形（可由 dtor_intent 自动判定）",
+   "auto_derivable": true,
+   "gap": "需 vtable/dtor 意图表全量（已有 dtor_intent.py）",
+   "byte_effect_if_removed": "删后 emit_cpp 会再发一份 dtor/??_G 定义 → C2084 或 LNK2005 重复符号",
+   "abc": "C"
+  },
+  {
+   "bucket": "体借用垃圾",
+   "count": 0,
+   "samples": [],
+   "rule": "source 含「体借用/垃圾/ICF/折叠/len全同」",
+   "auto_derivable": false,
+   "gap": "本次实测 0 条命中（关键词扫描）",
+   "byte_effect_if_removed": "若有：删后会发借用体→与真实定义重复（C2084/LNK2005）",
+   "abc": "C"
+  },
+  {
+   "bucket": "其它",
+   "count": 11,
+   "samples": [
+    {
+     "cls": "CEffSParticle",
+     "addr": "0x004d5860",
+     "name": "CreateTask",
+     "source": ""
+    },
+    {
+     "cls": "CEffGroupNode",
+     "addr": "0x004b7f70",
+     "name": "nullsub",
+     "source": "| [vtable 合并批 2026-10-16 analyzer] 槽注册 A 级本体=nullsub-retN；表 0x0056F4B0 认领（ctor R"
+    },
+    {
+     "cls": "CEffgbParticle",
+     "addr": "0x004c88c0",
+     "name": "Attach",
+     "source": ""
+    },
+    {
+     "cls": "RenderTargetNode",
+     "addr": "0x0054211a",
+     "name": "VisUpdate",
+     "source": "C7_backfill 20261115: 自有槽缺条目(定义路由断链), 名签=槽位契约"
+    },
+    {
+     "cls": "WeatherEffectNode",
+     "addr": "0x005420d2",
+     "name": "RainUpdate",
+     "source": "[vtable IMPOSSIBLE 族 2026-10-17 analyzer 证据账目制] A 级 IDA：`gbRain::Update` thunk |"
+    },
+    {
+     "cls": "PalScriptWaitObj",
+     "addr": "0x0044ab00",
+     "name": "GetType",
+     "source": "A裁定2026-11-27 #53 槽位契约(同址UIEmote/ArraySlots链)"
+    },
+    {
+     "cls": "PalScriptWaitObj",
+     "addr": "0x004af760",
+     "name": "UpdateFrame",
+     "source": "A裁定2026-11-27 #53 槽位契约(同址Role链)"
+    },
+    {
+     "cls": "SceneObj",
+     "addr": "0x004530c0",
+     "name": "_init_4530c0",
+     "source": "归属修正 2026-10-14（同名消歧族·T142 判读模式）：原 skip_functions 名 `string::_init_4530c0`(reaso"
+    },
+    {
+     "cls": "MagicUI",
+     "addr": "0x00551c66",
+     "name": "InitComItem",
+     "source": "pdb | 签名缺参批量 2026-10-06：ret 12/4=3 参 vs 签名 0——补 3 参（int 占位·nVal 序号惯例） | 回滚 2026-"
+    },
+    {
+     "cls": "SceneVisNode",
+     "addr": "0x00542126",
+     "name": "VisRender",
+     "source": "[余 9 挂账定案 2026-10-17 analyzer 证据账目制] A 级 IDA thunk：VisRender | 消双注 2026-10-17 ve"
+    }
+   ],
+   "rule": "槽位补齐/迁移遗留，无统一模式",
+   "auto_derivable": false,
+   "gap": "逐条人工核",
+   "byte_effect_if_removed": "待逐条核；当前 code 多为空，预计无字节变化",
+   "abc": "B"
+  },
+  {
+   "bucket": "thunk/adjthunk",
+   "count": 38,
+   "samples": [
+    {
+     "cls": "CEffSParticle",
+     "addr": "0x004d5850",
+     "name": "Create_adjthunk",
+     "source": "[97 族注册 2026-10-17·裁决 A] adjustor thunk（sub ecx,imm8;jmp 0x004D4FC0）⇒ 目标名 Create"
+    },
+    {
+     "cls": "CEffgbParticle",
+     "addr": "0x004c88b0",
+     "name": "_todo_88B0",
+     "source": "| [vtable 合并批 2026-10-16 analyzer] 槽注册 A 级本体=adjustor；表 0x0056F86C 认领（ctor 域 CEf"
+    },
+    {
+     "cls": "CEffgbParticle",
+     "addr": "0x004c9530",
+     "name": "ProcCommonTask_adjthunk",
+     "source": "[97 族注册 2026-10-17·裁决 A] adjustor thunk（sub ecx,imm8;jmp 0x004C8BF0）⇒ 目标名 ProcCo"
+    },
+    {
+     "cls": "CEffShock",
+     "addr": "0x004d4de0",
+     "name": "sub_4D3DC0_adjthunk",
+     "source": "[97 族注册 2026-10-17·裁决 A] adjustor thunk（sub ecx,imm8;jmp 0x004D3DC0）⇒ 目标名 sub_4D"
+    },
+    {
+     "cls": "CEffShock",
+     "addr": "0x004d4df0",
+     "name": "dtor_thunk",
+     "source": "修复 2026-10-17: 待 idapro decompile 定真名 + declaration_only"
+    },
+    {
+     "cls": "RenderTargetNode",
+     "addr": "0x0054210e",
+     "name": "SceneVisNode_adjthunk_210E",
+     "source": "C7_backfill 20261115: 自有槽缺条目(定义路由断链), 名签=槽位契约"
+    },
+    {
+     "cls": "WeatherEffectNode",
+     "addr": "0x00542072",
+     "name": "WeatherEffectNode_adjthunk1",
+     "source": "修复 2026-10-17: thunk 地址注册（5c 制式 _adjthunk）+ declaration_only（消双注）"
+    },
+    {
+     "cls": "WeatherEffectNode",
+     "addr": "0x00542078",
+     "name": "WeatherEffectNode_adjthunk2",
+     "source": "修复 2026-10-17: thunk 地址注册（5c 制式 _adjthunk）+ declaration_only（消双注）"
+    },
+    {
+     "cls": "WeatherEffectNode",
+     "addr": "0x0054207e",
+     "name": "WeatherEffectNode_adjthunk3",
+     "source": "修复 2026-10-17: thunk 地址注册（5c 制式 _adjthunk）+ declaration_only（消双注）"
+    },
+    {
+     "cls": "WeatherEffectNode",
+     "addr": "0x00542084",
+     "name": "WeatherEffectNode_adjthunk4",
+     "source": "修复 2026-10-17: thunk 地址注册（5c 制式 _adjthunk）+ declaration_only（消双注）"
+    }
+   ],
+   "rule": "sub ecx,N; jmp rel32 模式（机器码可判）",
+   "auto_derivable": true,
+   "gap": "需体反汇编",
+   "byte_effect_if_removed": "删后会发 thunk 体，与真函数定义重复/目标不一致 → C2084/LNK2005",
+   "abc": "C"
+  },
+  {
+   "bucket": "导入/转发",
+   "count": 1,
+   "samples": [
+    {
+     "cls": "WeatherEffectNode",
+     "addr": "0x005420c0",
+     "name": "SnowDraw",
+     "source": "[vtable IMPOSSIBLE 族 2026-10-17 analyzer 证据账目制] A 级 IDA：`gbSnow::Draw` thunk（__i"
+    }
+   ],
+   "rule": "__imp_/IAT 命中",
+   "auto_derivable": true,
+   "gap": "需导入表",
+   "byte_effect_if_removed": "删后会为 DLL 导入符号发定义 → LNK 错误",
+   "abc": "C"
+  }
+ ],
+ "cross": {
+  "skip_type_skip": 4,
+  "skip_type_skip_addrs": [
+   "0x00401820",
+   "0x0043a0e0",
+   "0x00493e40",
+   "0x00420430"
+  ],
+  "skip_awaiting_signature": 1059,
+  "skip_registered_structs": 64,
+  "skip_registered_functions": 23,
+  "dedup_note": "同一 VA 可同时出现在 skip_functions/structs methods/functions.json（64 条在 structs methods、23 条在 functions.json）；1909/128 是条目数、2037 是条目并集；去重后实体数本卡未统计，必然 ≤2037。",
+  "awaiting_signature_1059_vs_bucket_299": "1059 是 skip_reason 理由字段（跨桶）；299 是按 reason 的桶。299 同集两轴：reason=164+125+4+2+1+1+1；skip_reason=290+4+1+3+1。"
+ },
+ "abc": {
+  "counts": {
+   "A": 653,
+   "B": 1278,
+   "C": 106
+  },
+  "defs": {
+   "A": "可由规则推导替代（可删标记）",
+   "B": "必须保留登记但改形态/补判据",
+   "C": "现在删会坏（写明坏什么）"
+  }
+ },
+ "decisions": [
+  {
+   "mechanism": "skip_functions",
+   "verdict": "A 保留机制+把 thunk/空体 改自动推导",
+   "min_change": "tools/annotations/auto_skip.py：反汇编扫 jmp/ret 模式，生成 skip 候选；CRT 仍白名单+library 导出补判据",
+   "risk": "模式扫描误判会解禁体发射（需 check FROZEN 拦截）"
+  },
+  {
+   "mechanism": "declaration_only",
+   "verdict": "A 保留机制+伴生关系自动判定",
+   "min_change": "dtor_intent.py 扩展输出 auto_decl_only 集合；emit_cpp/check 消费同一份",
+   "risk": "??_G 伴生识别错会把定义源标声明→体丢失"
+  }
+ ],
+ "repro": {
+  "counts": "python3 - <<\"PY\" 见 docs §5 脚本",
+  "check": "python3 pipeline/check_annotations.py | tail -1"
+ },
+ "correction_log": [
+  {
+   "what": "lead seq6 要求按「164+125+4+6」凑 299 并称以 skip_reason 分布为准",
+   "why_wrong": "该分解未落源；299 的桶资格按 reason 定，skip_reason 是另一轴",
+   "final": "两轴并列写入 doc §1 与 JSON；不混用分母"
+  }
+ ]
+}

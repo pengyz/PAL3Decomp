@@ -1,0 +1,285 @@
+{
+ "meta": {
+  "task": "#122 DealData 17,260B(1处)洞逐洞定界与可建模性判定",
+  "task_id": "tsk_01M8KKN0XJ7MVQ1YVTQXV4",
+  "generated_at": "2026-11-30 20:2x +08:00",
+  "read_time": "2026-11-30T20:15+08:00",
+  "sources": {
+   "struct_holes": "data/status/struct_holes_20261125.json",
+   "struct_holes_sha256": "aefdd087c59e0073ed0e0db5728ee1ee3a8f31d39f32c492ad8a851b23d61cdc",
+   "dealdata_annotation": "data/annotations/structs/DealData.json",
+   "dealdata_sha256": "d98b29725a9cdca16d131e55f7e13a2d658d07f1878ae22b5e2270b9f504fa93",
+   "st_manager_annotation": "data/annotations/structs/st_Manager.json",
+   "st_manager_sha256": "ec20df94ff6f472838abb91132e4d04040fffdd44a93a50f9d66e2e2d04c847e",
+   "pdb_export": "data/pdb/pdb_v2_export.json",
+   "pdb_export_sha256": "1a7e3037c829462a78bf85630ad8d4999a05ccf259d0bb3d7d3e523ff9752f10",
+   "disasm_cache": "data/status/_disasm_cache.txt",
+   "disasm_cache_sha256": "7ef5524c78db69d762bcdd3a8abd32f63b10b5c60fb759b0f22a6e1833701985"
+  },
+  "scope": "零落地，不改注解、不跑管线",
+  "supersedes": "#113 版本 data/status/dealdata_holes_20261130.json（sha256 20673ca0…，已验收证据链的 subsegments 键在本卡首版被覆盖）",
+  "supersedes_note": "本卡 rev4 恢复 subsegments（#113 三段口径，字节数不变；段终点按地址算术修正为 0x10A0/0x1EB8，原文档 0xc927c 标签有算术误差）"
+ },
+ "hole": {
+  "cls": "DealData",
+  "class_binary_size": 833340,
+  "class_binary_size_hex": "0xcb73c",
+  "start": "0xc73d0",
+  "end": "0xcb73c",
+  "bytes": 17260,
+  "recompute_cmd": "python3 -c \"import json;h=json.load(open('data/status/struct_holes_20261125.json'));print([(c['cls'],c['size'],c['holes']) for c in h['classes'] if c['cls']=='DealData'])\"",
+  "recompute_output": "('DealData', 833340, [['0xc73d0', '0xcb73c', 17260]])",
+  "consistency": "与 struct_holes_20261125.json 原文一致；0xc73d0+17260=0xcb73c；0xcb73c=833340",
+  "subsegments_sum": 17260
+ },
+ "boundary": {
+  "prev_member": {
+   "name": "m_ManagerData",
+   "offset": "0xc72dc",
+   "type": "st_Manager",
+   "declared_bytes": 244,
+   "declared_end": "0xc73d0"
+  },
+  "next_member": null,
+  "closure": [
+   "0xc72dc + 0xF4(244) = 0xc73d0 = 洞 start",
+   "0xc72dc + 0x4460(17504) = 0xcb73c = 洞 end = 类尾"
+  ],
+  "is_class_tail_unmodeled": true,
+  "tail_reason": "m_ManagerData 是最后一个成员；其声明类型 st_Manager 只有 244B，而 PDB 同名类型 17,504B，差额 0x4460-0xF4=0x436c=17,260 正是本洞 ⇒ 本洞不是 DealData 自己的内部数组，而是内联成员类型的未建模尾部。"
+ },
+ "st_manager_evidence": {
+  "annotation": {
+   "size": 244,
+   "members": [
+    [
+     "0x0",
+     "m_Type",
+     "BYTE"
+    ],
+    [
+     "0x1",
+     "m_Dicker",
+     "BYTE"
+    ]
+   ]
+  },
+  "pdb": {
+   "size": 17504,
+   "members_count": 26,
+   "sample": [
+    [
+     0,
+     "m_Type"
+    ],
+    [
+     1,
+     "m_Dicker"
+    ],
+    [
+     2,
+     "m_ID"
+    ],
+    [
+     4,
+     "m_Name"
+    ],
+    [
+     260,
+     "m_C"
+    ],
+    [
+     264,
+     "m_Patience"
+    ],
+    [
+     268,
+     "m_BeginTalk"
+    ],
+    [
+     2316,
+     "m_AcptQuantum"
+    ],
+    [
+     2336,
+     "m_AcptTalk"
+    ],
+    [
+     4896,
+     "m_RfusQuantum"
+    ],
+    [
+     4916,
+     "m_RfusTalk"
+    ],
+    [
+     13896,
+     "m_StoreNum"
+    ],
+    [
+     13904,
+     "m_StoreID"
+    ],
+    [
+     15504,
+     "m_StoreData"
+    ],
+    [
+     17104,
+     "m_IsCtrl"
+    ]
+   ]
+  },
+  "layout_divergence": "PDB(PAL3A) 的 m_AcptTalk 在 st_Manager+2336，而 PAL3 的该区写点在 st_Manager+4264(0x10A8)/5864(0x16E8)/7464(0x1D28)，偏移不一致 ⇒ PDB 成员表不能直接照搬到 PAL3。",
+  "pdb_prefix_shift": {
+   "pdb_offsets": {
+    "m_StoreID": 13904,
+    "m_StoreData": 15504,
+    "m_IsCtrl": 17104
+   },
+   "pal3_observed": {
+    "id_array": "+0x10A8(4264)",
+    "ptr_array": "+0x16E8(5864)",
+    "flags": "+0x1D28(7464)"
+   },
+   "uniform_delta": 9640,
+   "meaning": "PDB 前缀与 PAL3 运行时布局不是同一形状，禁止按 PDB 整体移植"
+  }
+ },
+ "machine_evidence": {
+  "ctor": {
+   "symbol": "DealData::DealData",
+   "va": "0x457260",
+   "disasm_file_line": "data/status/_disasm_cache.txt:116224-116252",
+   "instructions": [
+    {
+     "va": "0x4572b7",
+     "text": "lea edi,[esi+0xc8384]",
+     "manager_rel": "+0x10A8(4264)"
+    },
+    {
+     "va": "0x4572c4",
+     "text": "mov ecx,0x190",
+     "meaning": "rep stosd 1600B，覆盖 +0x10A8..+0x16E8"
+    },
+    {
+     "va": "0x4572d0",
+     "text": "lea edi,[esi+0xc9004]",
+     "manager_rel": "+0x1D28(7464)"
+    },
+    {
+     "va": "0x4572cb",
+     "text": "mov ecx,0x64",
+     "meaning": "rep stosd 400B，覆盖 +0x1D28..+0x1EBC"
+    },
+    {
+     "va": "0x4572d8",
+     "text": "lea edi,[esi+0xc89c4]",
+     "manager_rel": "+0x16E8(5864)"
+    },
+    {
+     "va": "0x4572de",
+     "text": "mov ecx,0x190",
+     "meaning": "rep stosd 1600B，覆盖 +0x16E8..+0x1D28"
+    },
+    {
+     "va": "0x4572f6",
+     "text": "lea edi,[esi+0xc8384]",
+     "manager_rel": "+0x10A8(4264)"
+    },
+    {
+     "va": "0x4572f1",
+     "text": "mov ecx,0xc8",
+     "meaning": "rep stosd 800B，覆盖 +0x10A8..+0x13D8"
+    }
+   ],
+   "max_touched_offset": "0x1EB8(7864)",
+   "conclusion": "PAL3 机器码证明 st_Manager 真实尺寸 ≥7,868B（远大于注解 244B），洞区间内存在写入 ⇒ 不是 arena/不写表区。"
+  },
+  "stride_scan": {
+   "result": "st_Manager 内有 16×char[256] 的 0x100 步长串槽（+0xA0..+0xFA0，其中 15 个落洞内）；另有容量 200 的数组区（+0x10A4 计数 cmp 0xC8；+0x10A8/+0x16E8/+0x1D28 三段 1600/1600/400B 清零）。剩余 +0x1EB8..+0x4460（9,640B）无逐字段证据。",
+   "cmd": "grep -io 'ebp+0xc[0-9a-f]\\{4\\}' data/status/_disasm_cache.txt | sort -u",
+   "output": "0xC737C..0xC827C 步长 0x100 共 16 个；另 0x457d3b cmp DWORD PTR [ebp+0xc8380],0xc8（manager+0x10A4 计数，容量 200）"
+  },
+  "stride_evidence": {
+   "function": "DealData::LoadStoreConfig",
+   "va": "0x457490",
+   "form": "lea reg,[ebp+0xCXX7C]，ebp=DealData* 时相对 m_ManagerData 为 +0xA0..+0xFA0，步长 0x100",
+   "manager_offsets": [
+    "0xA0",
+    "0x1A0",
+    "0x2A0",
+    "0x3A0",
+    "0x4A0",
+    "0x5A0",
+    "0x6A0",
+    "0x7A0",
+    "0x8A0",
+    "0x9A0",
+    "0xAA0",
+    "0xBA0",
+    "0xCA0",
+    "0xDA0",
+    "0xEA0",
+    "0xFA0"
+   ],
+   "count": 16,
+   "inside_hole_count": 15,
+   "element": "char[256]（步长 0x100，连续 16 个串槽；PAL3 首串 +0xA0，PDB 首串 char[256] 在 +4/+0x10C，布局不同）",
+   "va_samples": {
+    "0xA0": "0x457c74 lea edx,[ebp+0xc737c]",
+    "0xCA0": "0x45790a lea edx,[ebp+0xc7f7c]",
+    "0xFA0": "0x457ca6 lea edx,[ebp+0xc827c]"
+   }
+  }
+ },
+ "verdict": {
+  "choice": "类尾未建模区（成员类型 st_Manager 欠声明）",
+  "status": "证据不足·暂不改",
+  "reason": "洞的 17,260B 恰等于 PDB st_Manager(17,504) − 注解 st_Manager(244)；PAL3 机器码证明 st_Manager 真实尺寸至少 7,864B：① ctor 0x457260 在 +0x10A8/+0x16E8/+0x1D28 三段 rep stosd 清零（末段到 +0x1EB8）；② LoadStoreConfig 0x457490 以 0x100 步长访问 +0xA0..+0xFA0 的 16 个 char[256] 串槽；③ 0x457d3b cmp [manager+0x10A4],0xC8 证明 200 项容量。故排除 arena；剩余 +0x1EB8..+0x4460（9,640B）没有逐字段证据，且 PDB 的 StoreID/StoreData/IsCtrl 偏移比 PAL3 运行时观察统一大 9,640B，不能按 PDB 补位 ⇒ 本卡不建模。",
+  "missing_probes": [
+   "st_Manager 全部字段的 PAL3 逐偏移访问点（全库 asm 按 [reg+abs] 与 [reg+索引*4+abs] 两种形态扫）",
+   "st_Manager 是否有自己的 ctor/operator new 与 sizeof 见证",
+   "0x1EBC..0x4460 区间的元素类型/步长（需要至少一条 lea/add stride 指令）"
+  ],
+  "note": "本卡不改注解（零落地）；建议另开 st_Manager 逐字段取证卡，而不是在 DealData 里补匿名字节数组。"
+ },
+ "impact": {
+  "inline_users_of_st_manager": [
+   "DealData.m_ManagerData@0xc72dc",
+   "EquipUI.m_EquipData@0x178",
+   "PropUI.m_PropData@0x58"
+  ],
+  "note": "三处按值内联：DealData.m_ManagerData@0xc72dc、EquipUI.m_EquipData@0x178、PropUI.m_PropData@0x58。PropUI 的下一个成员在 0x164（span 268）、EquipUI 在 0x26C（span 244）⇒ 直接把 st_Manager 改成 17,504 会吞掉两个类后续 17KB，必须先拆类型或另立专用类型名；PropUI 首洞 0x14c 也正好是 manager+0xF4（同源欠声明）。"
+ },
+ "checklist_receipts": {
+  "1_hole_recompute": "见 hole.recompute_output，与普查原文一致，无漂移。",
+  "2_boundary": "见 boundary：前成员 m_ManagerData@0xc72dc/244B/end0xc73d0；洞 end=类尾0xcb73c；闭合算式已给。",
+  "3_verdict": "三选一落到「类尾未建模区」；不是内联数组（无 stride）、不是 arena（ctor 在洞内有 rep stosd 写）。",
+  "4_modeling": "不建模：证据不足，缺 st_Manager 逐字段探针；本卡不改注解。",
+  "5_zero_landing": "见文档 §6：git status 校验与未跑管线命令。"
+ },
+ "subsegments": [
+  {
+   "range": "0xc73d0-0xc837c",
+   "relative": "+244..+4256",
+   "bytes": 4012,
+   "state": "modelable_struct",
+   "evidence": "15 个 256B 串槽（+0x1A0..+0xFA0，本卡另在 +0xA0 起数到 16 个）+ 计数/数组前缀；首串 0x457c74 lea edx,[ebp+0xc737c]"
+  },
+  {
+   "range": "0xc837c-0xc9194",
+   "relative": "+4256..+7864",
+   "bytes": 3608,
+   "state": "modelable_struct",
+   "evidence": "计数 int@+0x10A0/+0x10A4（cmp [ebp+0xc8380],0xC8 容量 200）+ 200 项 ID@+0x10A8(1600B) + 200 项指针@+0x16E8(0x640) + 200×2 标志@+0x1D28(0x190)，三段 memset 闭合到 +0x1EB8"
+  },
+  {
+   "range": "0xc9194-0xcb73c",
+   "relative": "+7864..+17504",
+   "bytes": 9640,
+   "state": "insufficient",
+   "evidence": "无类内静态访问；PDB StoreID/StoreData/IsCtrl 在 +13904/+15504/+17104，比运行时观察统一大 9640B，不能按 PDB 补"
+  }
+ ]
+}

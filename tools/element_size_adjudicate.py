@@ -116,7 +116,7 @@ def _load_retracted(ann_dir):
     if not isinstance(data, dict):
         return out
     for addr, v in data.items():
-        if not isinstance(v, dict) or v.get('type') != 'skip':
+        if not isinstance(v, dict) or v.get('type') not in ('skip', 'exclude'):
             continue
         na = _norm_addr(addr)
         if na is None:

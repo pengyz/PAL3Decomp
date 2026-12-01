@@ -87,3 +87,46 @@ def test_comment_and_string_ignored():
     out = forward_addr_reg_uses(src)
     assert '// reg_EAX->x 说明' in out
     assert '"reg_EAX->y"' in out
+
+
+def test_subscript_forward_r1():
+    """R1：`reg_X[i]` 当数组基址用 ⇒ `(&EXPR)[i]`（p=&e 时 p[i]≡(&e)[i]）。"""
+    src = ('  reg_EAX = (unsigned long)&g.m_bFlags;\n'
+           '  v = reg_EAX[0];\n'
+           '  reg_EAX[1] = 0;\n')
+    out = forward_addr_reg_uses(src)
+    assert 'v = (&(g.m_bFlags))[0];' in out
+    assert '(&(g.m_bFlags))[1] = 0;' in out
+    assert 'reg_EAX[' not in out
+
+
+def test_subscript_window_stops_at_reassignment():
+    src = ('  reg_EAX = (unsigned long)&a.arr;\n'
+           '  x = reg_EAX[0];\n'
+           '  reg_EAX = (unsigned long)&b.arr;\n'
+           '  y = reg_EAX[0];\n')
+    out = forward_addr_reg_uses(src)
+    assert 'x = (&(a.arr))[0];' in out
+    assert 'y = (&(b.arr))[0];' in out
+    assert '(&(a.arr))[1]' not in out
+
+
+def test_subscript_without_arrow_processed():
+    """只有下标、没有 -> 也要进入前向替换（旧实现会因 guard 提前返回）。"""
+    src = ('  reg_ECX = &v.buf;\n'
+           '  v.buf[2] = reg_ECX[2];\n')
+    out = forward_addr_reg_uses(src)
+    assert 'v.buf[2] = (&(v.buf))[2];' in out
+
+
+def test_subscript_no_address_assign_untouched():
+    src = '  reg_EAX = 5;\n  x = reg_EAX[0];\n'
+    assert forward_addr_reg_uses(src) == src
+
+
+def test_subscript_with_pointer_cast_before_amp():
+    """实测形：`reg_EDI = (unsigned long)(float *)&this->m_x; reg_EDI[1] = _ET1;`。"""
+    src = ('  reg_EDI = (unsigned long)(float *)&this->m_x;\n'
+           '  reg_EDI[1] = _ET1;\n')
+    out = forward_addr_reg_uses(src)
+    assert '(&(this->m_x))[1] = _ET1;' in out

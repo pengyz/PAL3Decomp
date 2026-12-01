@@ -163,9 +163,27 @@ def sm_text(m):
     return ('%s %s(%s)' % (ret, _ccp, params)).replace('  ', ' ')
 
 def skip_functions(store=None):
-    """`skip_functions.json` 的内容（dict）；不可读返回 `{}`（与调用方原语义一致）。"""
-    d = load_annotation_json('skip_functions.json', store=store)
-    return d if isinstance(d, dict) else {}
+    """skip 视图：只从 `store.plan` 的 skip_payload 生成（旧 `skip_functions.json` 已退役 #212）。
+
+    返回 {小写 hex VA: payload dict}；payload 缺失的行不计入。
+    """
+    try:
+        from pipeline.gen.data import store as _ds2
+    except ImportError:
+        import data as _data_mod2
+        _ds2 = _data_mod2.store
+    _pl = _ds2.plan
+    _pl.load()
+    d = {}
+    for _r in list(_pl.by_va.values()) + list(_pl.external):
+        _va = str(_r.get('va') or '').lower()
+        _pay = _r.get('skip_payload') if isinstance(_r, dict) else None
+        if not _va or not isinstance(_pay, dict):
+            continue
+        _key = '0x%08x' % int(_va, 16)
+        d[_key] = dict(_pay)
+    print('[PLAN] skip 视图=plan payload %d 条（唯一源=decompile_plan；不再读 skip_functions.json）' % len(d))
+    return d
 
 
 _LVAR_OVERRIDES_CACHE = None

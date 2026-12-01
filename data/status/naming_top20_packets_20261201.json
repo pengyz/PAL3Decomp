@@ -1,0 +1,912 @@
+{
+ "meta": {
+  "source": "#137 top20",
+  "generated_by": "#138",
+  "member_count": 20,
+  "note": "candidate_name 全 null：本卡只固化证据与复核判据，不生成语义名；inferred_width=null 表示未判定"
+ },
+ "packets": [
+  {
+   "rank": 1,
+   "cls": "UITitle_JDHY",
+   "offset": "0x46408",
+   "placeholder_name": "m_unk_0x46408",
+   "candidate_name": null,
+   "candidate_name_status": "未定名（命名铁律禁止无证据语义名；本包只固证据）",
+   "candidate_direction": "arg:UIRoleDialog::UIRoleDialog",
+   "inferred_type": "lea 取址（4B 地址）",
+   "inferred_width": 4,
+   "access_functions": [
+    {
+     "function": "JDHY_DestroyPagesvoid",
+     "va": "0x004b01d0",
+     "decomp_file": "asm/pal3/decomp/UITitle_JDHY_DestroyPagesvoid_004b01d0.json",
+     "line": 47,
+     "text": "UIRoleDialog::UIRoleDialog(&this->m_unk_0x46408);"
+    },
+    {
+     "function": "JDHY_HandleInputvoid",
+     "va": "0x004b20c0",
+     "decomp_file": "asm/pal3/decomp/UITitle_JDHY_HandleInputvoid_004b20c0.json",
+     "line": 33,
+     "text": "LOBYTE(result) = this->m_unk_0x46408.byMagicUseTime[6][1];"
+    },
+    {
+     "function": "JDHY_HandleNavigationvoid",
+     "va": "0x004b2d20",
+     "decomp_file": "asm/pal3/decomp/UITitle_JDHY_HandleNavigationvoid_004b2d20.json",
+     "line": 28,
+     "text": "LOBYTE(result) = this->m_unk_0x46408.byMagicUseTime[6][1];"
+    }
+   ],
+   "object_source_proof": {
+    "decomp_file": "asm/pal3/decomp/UITitle_JDHY_DestroyPagesvoid_004b01d0.json",
+    "line": 47,
+    "text": "UIRoleDialog::UIRoleDialog(&this->m_unk_0x46408);"
+   },
+   "a_level_check": {
+    "va": "0x4b04b7",
+    "line_no": 222112,
+    "owner": "UITitle_JDHY",
+    "instruction": "4b04b7:\t8d 8e 08 64 04 00    \tlea    ecx,[esi+0x46408]",
+    "judgement": "基址 esi，函数属 UITitle_JDHY；需确认为本类方法 this 且基址未被改写"
+   },
+   "counterexample_risk": "若实参地址是子对象/数组起点，名字应指子对象而非标量；若与相邻成员位面复用（union），单点访问会误判类型",
+   "expected_value": 0.383
+  },
+  {
+   "rank": 2,
+   "cls": "CCBUIPanel",
+   "offset": "0x168",
+   "placeholder_name": "m_unk_0x168",
+   "candidate_name": null,
+   "candidate_name_status": "未定名（命名铁律禁止无证据语义名；本包只固证据）",
+   "candidate_direction": "arg:ResetContainerState",
+   "inferred_type": "mov dword（4B）",
+   "inferred_width": 4,
+   "access_functions": [
+    {
+     "function": "CCBUIPanelvoid",
+     "va": "0x004460d0",
+     "decomp_file": "asm/pal3/decomp/CCBUIPanel_CCBUIPanelvoid_004460d0.json",
+     "line": 4,
+     "text": "UIFrameWnd::InitSharedPanel((UIFrameWnd *)&this->m_unk_0x168);"
+    },
+    {
+     "function": "InitPanelvoid",
+     "va": "0x004462c0",
+     "decomp_file": "asm/pal3/decomp/CCBUIPanel_InitPanelvoid_004462c0.json",
+     "line": 328,
+     "text": "(*(void (__thiscall **)(UIStatic *, int, int, int, int, int, int, int, int, CCBUIPanel *))(*(_DWORD *)&this->m_unk_0x168.UIWnd + 28))("
+    },
+    {
+     "function": "InitScrollStatevoid",
+     "va": "0x004a3ec0",
+     "decomp_file": "asm/pal3/decomp/CCBUIPanel_InitScrollStatevoid_004a3ec0.json",
+     "line": 10,
+     "text": "if ( *((_BYTE *)&this->m_unk_0x168.UIWnd + v2 + 1) )"
+    }
+   ],
+   "object_source_proof": {
+    "decomp_file": "asm/pal3/decomp/CCBUIPanel_CCBUIPanelvoid_004460d0.json",
+    "line": 4,
+    "text": "UIFrameWnd::InitSharedPanel((UIFrameWnd *)&this->m_unk_0x168);"
+   },
+   "a_level_check": {
+    "va": "0x43b407",
+    "line_no": 79090,
+    "owner": null,
+    "instruction": "43b407:\tc7 86 68 01 00 00 01 \tmov    DWORD PTR [esi+0x168],0x1",
+    "judgement": "该站点 owner=None（非本类或未覆盖），只能作偏移形态旁证，A 级需另核"
+   },
+   "counterexample_risk": "同偏移在 SaleUI,UITitle_JDHY,PropUI 也有命中（可能跨类基址偏移/ICF复用）；若实参地址是子对象/数组起点，名字应指子对象而非标量；若与相邻成员位面复用（union），单点访问会误判类型",
+   "expected_value": 0.383
+  },
+  {
+   "rank": 3,
+   "cls": "UITitle_JDHY",
+   "offset": "0x45eb0",
+   "placeholder_name": "m_unk_0x45EB0",
+   "candidate_name": null,
+   "candidate_name_status": "未定名（命名铁律禁止无证据语义名；本包只固证据）",
+   "candidate_direction": "arg:UIRoleDialog::UIRoleDialog",
+   "inferred_type": "lea 取址（4B 地址）",
+   "inferred_width": 4,
+   "access_functions": [
+    {
+     "function": "JDHY_DestroyPagesvoid",
+     "va": "0x004b01d0",
+     "decomp_file": "asm/pal3/decomp/UITitle_JDHY_DestroyPagesvoid_004b01d0.json",
+     "line": 46,
+     "text": "UIRoleDialog::UIRoleDialog(&this->m_unk_0x45EB0);"
+    },
+    {
+     "function": "JDHY_HandleInputvoid",
+     "va": "0x004b20c0",
+     "decomp_file": "asm/pal3/decomp/UITitle_JDHY_HandleInputvoid_004b20c0.json",
+     "line": 30,
+     "text": "LOBYTE(result) = this->m_unk_0x45EB0.byMagicUseTime[6][1];"
+    },
+    {
+     "function": "JDHY_HandleNavigationvoid",
+     "va": "0x004b2d20",
+     "decomp_file": "asm/pal3/decomp/UITitle_JDHY_HandleNavigationvoid_004b2d20.json",
+     "line": 25,
+     "text": "LOBYTE(result) = this->m_unk_0x45EB0.byMagicUseTime[6][1];"
+    }
+   ],
+   "object_source_proof": {
+    "decomp_file": "asm/pal3/decomp/UITitle_JDHY_DestroyPagesvoid_004b01d0.json",
+    "line": 46,
+    "text": "UIRoleDialog::UIRoleDialog(&this->m_unk_0x45EB0);"
+   },
+   "a_level_check": {
+    "va": "0x4b047b",
+    "line_no": 222101,
+    "owner": "UITitle_JDHY",
+    "instruction": "4b047b:\t8d 8e b0 5e 04 00    \tlea    ecx,[esi+0x45eb0]",
+    "judgement": "基址 esi，函数属 UITitle_JDHY；需确认为本类方法 this 且基址未被改写"
+   },
+   "counterexample_risk": "若实参地址是子对象/数组起点，名字应指子对象而非标量；若与相邻成员位面复用（union），单点访问会误判类型",
+   "expected_value": 0.383
+  },
+  {
+   "rank": 4,
+   "cls": "UITitle_JDHY",
+   "offset": "0x46960",
+   "placeholder_name": "m_unk_0x46960",
+   "candidate_name": null,
+   "candidate_name_status": "未定名（命名铁律禁止无证据语义名；本包只固证据）",
+   "candidate_direction": "arg:UIRoleDialog::UIRoleDialog",
+   "inferred_type": "lea 取址（4B 地址）",
+   "inferred_width": 4,
+   "access_functions": [
+    {
+     "function": "JDHY_DestroyPagesvoid",
+     "va": "0x004b01d0",
+     "decomp_file": "asm/pal3/decomp/UITitle_JDHY_DestroyPagesvoid_004b01d0.json",
+     "line": 48,
+     "text": "UIRoleDialog::UIRoleDialog(&this->m_unk_0x46960);"
+    },
+    {
+     "function": "JDHY_HandleInputvoid",
+     "va": "0x004b20c0",
+     "decomp_file": "asm/pal3/decomp/UITitle_JDHY_HandleInputvoid_004b20c0.json",
+     "line": 36,
+     "text": "LOBYTE(result) = this->m_unk_0x46960.byMagicUseTime[6][1];"
+    },
+    {
+     "function": "JDHY_HandleNavigationvoid",
+     "va": "0x004b2d20",
+     "decomp_file": "asm/pal3/decomp/UITitle_JDHY_HandleNavigationvoid_004b2d20.json",
+     "line": 31,
+     "text": "LOBYTE(result) = this->m_unk_0x46960.byMagicUseTime[6][1];"
+    }
+   ],
+   "object_source_proof": {
+    "decomp_file": "asm/pal3/decomp/UITitle_JDHY_DestroyPagesvoid_004b01d0.json",
+    "line": 48,
+    "text": "UIRoleDialog::UIRoleDialog(&this->m_unk_0x46960);"
+   },
+   "a_level_check": {
+    "va": "0x4b04c7",
+    "line_no": 222115,
+    "owner": "UITitle_JDHY",
+    "instruction": "4b04c7:\t8d 8e 60 69 04 00    \tlea    ecx,[esi+0x46960]",
+    "judgement": "基址 esi，函数属 UITitle_JDHY；需确认为本类方法 this 且基址未被改写"
+   },
+   "counterexample_risk": "若实参地址是子对象/数组起点，名字应指子对象而非标量；若与相邻成员位面复用（union），单点访问会误判类型",
+   "expected_value": 0.383
+  },
+  {
+   "rank": 5,
+   "cls": "UI3DModelNode",
+   "offset": "0x64",
+   "placeholder_name": "m_nTodo_064",
+   "candidate_name": null,
+   "candidate_name_status": "未定名（命名铁律禁止无证据语义名；本包只固证据）",
+   "candidate_direction": "arg:gbDynVertBuf::RenderGeomQuad",
+   "inferred_type": "mov dword（4B）",
+   "inferred_width": 4,
+   "access_functions": [
+    {
+     "function": "LoadActorVisualint",
+     "va": "0x004b7980",
+     "decomp_file": "asm/pal3/decomp/UI3DModelNode_LoadActorVisualint_004b7980.json",
+     "line": 16,
+     "text": "this->m_nTodo_064 = (int)gbEffectMgr::NewRenderEffect(gfxMgr->pEffectMgr, aGfxscriptAddit, 0);"
+    },
+    {
+     "function": "RenderActorTransform2void",
+     "va": "0x004b7590",
+     "decomp_file": "asm/pal3/decomp/UI3DModelNode_RenderActorTransform2void_004b7590.json",
+     "line": 6,
+     "text": "int m_nTodo_064; // eax"
+    },
+    {
+     "function": "Rendervoid",
+     "va": "0x004b7650",
+     "decomp_file": "asm/pal3/decomp/UI3DModelNode_Rendervoid_004b7650.json",
+     "line": 14,
+     "text": "gbRenderEffect *m_nTodo_064; // [esp+8h] [ebp-C0h]"
+    }
+   ],
+   "object_source_proof": {
+    "decomp_file": "asm/pal3/decomp/UI3DModelNode_LoadActorVisualint_004b7980.json",
+    "line": 16,
+    "text": "this->m_nTodo_064 = (int)gbEffectMgr::NewRenderEffect(gfxMgr->pEffectMgr, aGfxscriptAddit, 0);"
+   },
+   "a_level_check": {
+    "va": "0x402042",
+    "line_no": 1683,
+    "owner": null,
+    "instruction": "402042:\t89 42 64             \tmov    DWORD PTR [edx+0x64],eax",
+    "judgement": "该站点 owner=None（非本类或未覆盖），只能作偏移形态旁证，A 级需另核"
+   },
+   "counterexample_risk": "同偏移在 CCBRoleState,UIParticle,CameraCtrl 也有命中（可能跨类基址偏移/ICF复用）；若实参地址是子对象/数组起点，名字应指子对象而非标量；若与相邻成员位面复用（union），单点访问会误判类型",
+   "expected_value": 0.383
+  },
+  {
+   "rank": 6,
+   "cls": "RenderTarget",
+   "offset": "0xbc",
+   "placeholder_name": "m_nTodo_0BC",
+   "candidate_name": null,
+   "candidate_name_status": "未定名（命名铁律禁止无证据语义名；本包只固证据）",
+   "candidate_direction": "arg:UIFrameContainer",
+   "inferred_type": "未判定",
+   "inferred_width": 4,
+   "access_functions": [
+    {
+     "function": "InitNPCPanelvoid",
+     "va": "0x004870c0",
+     "decomp_file": "asm/pal3/decomp/RenderTarget_InitNPCPanelvoid_004870c0.json",
+     "line": 15,
+     "text": "UIFrameContainer::~UIFrameContainer((UIFrameContainer *)(&this[1059].m_nTodo_0BC + 1));"
+    },
+    {
+     "function": "InitParticleRendersvoid",
+     "va": "0x0047a400",
+     "decomp_file": "asm/pal3/decomp/RenderTarget_InitParticleRendersvoid_0047a400.json",
+     "line": 4,
+     "text": "int m_nTodo_0BC; // ebx"
+    },
+    {
+     "function": "OnRenderint",
+     "va": "0x0048f3a0",
+     "decomp_file": "asm/pal3/decomp/RenderTarget_OnRenderint_0048f3a0.json",
+     "line": 365,
+     "text": "UICaption::SetEnable((UICaption *)(&this[1059].m_nTodo_0BC + 1), (int)this[1].m_szTexPath, 0);"
+    }
+   ],
+   "object_source_proof": {
+    "decomp_file": "asm/pal3/decomp/RenderTarget_InitNPCPanelvoid_004870c0.json",
+    "line": 15,
+    "text": "UIFrameContainer::~UIFrameContainer((UIFrameContainer *)(&this[1059].m_nTodo_0BC + 1));"
+   },
+   "a_level_check": {
+    "va": "0x4204f5",
+    "line_no": 41703,
+    "owner": null,
+    "instruction": "4204f5:\t8b af bc 00 00 00    \tmov    ebp,DWORD PTR [edi+0xbc]",
+    "judgement": "该站点 owner=None（非本类或未覆盖），只能作偏移形态旁证，A 级需另核"
+   },
+   "counterexample_risk": "同偏移在 UIScene,UIGameOver,Actor 也有命中（可能跨类基址偏移/ICF复用）；若实参地址是子对象/数组起点，名字应指子对象而非标量；若与相邻成员位面复用（union），单点访问会误判类型",
+   "expected_value": 0.383
+  },
+  {
+   "rank": 7,
+   "cls": "UI3DModelNode",
+   "offset": "0xec",
+   "placeholder_name": "m_nTodo_0EC",
+   "candidate_name": null,
+   "candidate_name_status": "未定名（命名铁律禁止无证据语义名；本包只固证据）",
+   "candidate_direction": "arg:gbRefObject::Release",
+   "inferred_type": "未判定",
+   "inferred_width": 4,
+   "access_functions": [
+    {
+     "function": "LoadActorVisualint",
+     "va": "0x004b7980",
+     "decomp_file": "asm/pal3/decomp/UI3DModelNode_LoadActorVisualint_004b7980.json",
+     "line": 65,
+     "text": "this->m_nTodo_0EC = (int)v11;"
+    },
+    {
+     "function": "Rendervoid",
+     "va": "0x004b7650",
+     "decomp_file": "asm/pal3/decomp/UI3DModelNode_Rendervoid_004b7650.json",
+     "line": 96,
+     "text": "if ( this->m_nTodo_0EC )"
+    },
+    {
+     "function": "UI3DModelNodevoid",
+     "va": "0x004b74a0",
+     "decomp_file": "asm/pal3/decomp/UI3DModelNode_UI3DModelNodevoid_004b74a0.json",
+     "line": 10,
+     "text": "this->m_nTodo_0EC = 0;"
+    }
+   ],
+   "object_source_proof": {
+    "decomp_file": "asm/pal3/decomp/UI3DModelNode_LoadActorVisualint_004b7980.json",
+    "line": 65,
+    "text": "this->m_nTodo_0EC = (int)v11;"
+   },
+   "a_level_check": {
+    "va": "0x417aee",
+    "line_no": 30587,
+    "owner": "RoleSystem",
+    "instruction": "417aee:\t8b 83 ec 00 00 00    \tmov    eax,DWORD PTR [ebx+0xec]",
+    "judgement": "该站点 owner=RoleSystem（非本类或未覆盖），只能作偏移形态旁证，A 级需另核"
+   },
+   "counterexample_risk": "同偏移在 UIScene,UITitle_JDHY,UISceneFrm 也有命中（可能跨类基址偏移/ICF复用）；若实参地址是子对象/数组起点，名字应指子对象而非标量；若与相邻成员位面复用（union），单点访问会误判类型",
+   "expected_value": 0.383
+  },
+  {
+   "rank": 8,
+   "cls": "RoleStatePanel",
+   "offset": "0x2a8",
+   "placeholder_name": "m_unk_0x2a8",
+   "candidate_name": null,
+   "candidate_name_status": "未定名（命名铁律禁止无证据语义名；本包只固证据）",
+   "candidate_direction": "arg:ResetContainerState",
+   "inferred_type": "lea 取址（4B 地址）",
+   "inferred_width": 4,
+   "access_functions": [
+    {
+     "function": "InitUIvoid",
+     "va": "0x004a1e40",
+     "decomp_file": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+     "line": 14,
+     "text": "ResetContainerState(&this->m_unk_0x2a8);"
+    },
+    {
+     "function": "Updateint_int",
+     "va": "0x004a5b30",
+     "decomp_file": "asm/pal3/decomp/RoleStatePanel_Updateint_int_004a5b30.json",
+     "line": 10,
+     "text": "UIFrameContainer *m_unk_0x2a800; // ecx"
+    },
+    {
+     "function": "RoleStatePanel_~RoleStatePanelvoid_004a2450.json",
+     "va": "",
+     "decomp_file": "asm/pal3/decomp/RoleStatePanel_~RoleStatePanelvoid_004a2450.json",
+     "line": 26,
+     "text": "UIFrameContainer::~UIFrameContainer(&this->m_unk_0x2a8);"
+    }
+   ],
+   "object_source_proof": {
+    "decomp_file": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+    "line": 14,
+    "text": "ResetContainerState(&this->m_unk_0x2a8);"
+   },
+   "a_level_check": {
+    "va": "0x411a10",
+    "line_no": 23316,
+    "owner": "Role",
+    "instruction": "411a10:\t8d 8e a8 02 00 00    \tlea    ecx,[esi+0x2a8]",
+    "judgement": "该站点 owner=Role（非本类或未覆盖），只能作偏移形态旁证，A 级需另核"
+   },
+   "counterexample_risk": "同偏移在 RoleSystem,RoleAtt,Actor 也有命中（可能跨类基址偏移/ICF复用）；若实参地址是子对象/数组起点，名字应指子对象而非标量；若与相邻成员位面复用（union），单点访问会误判类型",
+   "expected_value": 0.383
+  },
+  {
+   "rank": 9,
+   "cls": "RoleStatePanel",
+   "offset": "0x11c8",
+   "placeholder_name": "m_unk_0x11c8",
+   "candidate_name": null,
+   "candidate_name_status": "未定名（命名铁律禁止无证据语义名；本包只固证据）",
+   "candidate_direction": "arg:ResetContainerState",
+   "inferred_type": "mov dword（4B）",
+   "inferred_width": 4,
+   "access_functions": [
+    {
+     "function": "InitUIvoid",
+     "va": "0x004a1e40",
+     "decomp_file": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+     "line": 28,
+     "text": "ResetContainerState(&this->m_unk_0x11c8);"
+    },
+    {
+     "function": "Updateint_int",
+     "va": "0x004a5b30",
+     "decomp_file": "asm/pal3/decomp/RoleStatePanel_Updateint_int_004a5b30.json",
+     "line": 76,
+     "text": "UICaption::SetEnable((UICaption *)&this->m_unk_0x11c8, (int)&this->m_unk_0x68, 0);"
+    },
+    {
+     "function": "RoleStatePanel_~RoleStatePanelvoid_004a2450.json",
+     "va": "",
+     "decomp_file": "asm/pal3/decomp/RoleStatePanel_~RoleStatePanelvoid_004a2450.json",
+     "line": 12,
+     "text": "UIFrameContainer::~UIFrameContainer(&this->m_unk_0x11c8);"
+    }
+   ],
+   "object_source_proof": {
+    "decomp_file": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+    "line": 28,
+    "text": "ResetContainerState(&this->m_unk_0x11c8);"
+   },
+   "a_level_check": {
+    "va": "0x412f61",
+    "line_no": 25006,
+    "owner": "RoleSystem",
+    "instruction": "412f61:\tc7 86 c8 11 00 00 02 \tmov    DWORD PTR [esi+0x11c8],0x2",
+    "judgement": "该站点 owner=RoleSystem（非本类或未覆盖），只能作偏移形态旁证，A 级需另核"
+   },
+   "counterexample_risk": "同偏移在 LineupUI,CCBStage,RoleSystem 也有命中（可能跨类基址偏移/ICF复用）；若实参地址是子对象/数组起点，名字应指子对象而非标量；若与相邻成员位面复用（union），单点访问会误判类型",
+   "expected_value": 0.383
+  },
+  {
+   "rank": 10,
+   "cls": "RoleStatePanel",
+   "offset": "0x1260",
+   "placeholder_name": "m_unk_0x1260",
+   "candidate_name": null,
+   "candidate_name_status": "未定名（命名铁律禁止无证据语义名；本包只固证据）",
+   "candidate_direction": "arg:ResetContainerState",
+   "inferred_type": "lea 取址（4B 地址）",
+   "inferred_width": 4,
+   "access_functions": [
+    {
+     "function": "InitUIvoid",
+     "va": "0x004a1e40",
+     "decomp_file": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+     "line": 29,
+     "text": "ResetContainerState(&this->m_unk_0x1260);"
+    },
+    {
+     "function": "Updateint_int",
+     "va": "0x004a5b30",
+     "decomp_file": "asm/pal3/decomp/RoleStatePanel_Updateint_int_004a5b30.json",
+     "line": 78,
+     "text": "UICaption::SetEnable((UICaption *)&this->m_unk_0x1260, (int)&this->m_unk_0x68, 0);"
+    },
+    {
+     "function": "RoleStatePanel_~RoleStatePanelvoid_004a2450.json",
+     "va": "",
+     "decomp_file": "asm/pal3/decomp/RoleStatePanel_~RoleStatePanelvoid_004a2450.json",
+     "line": 11,
+     "text": "UIFrameContainer::~UIFrameContainer(&this->m_unk_0x1260);"
+    }
+   ],
+   "object_source_proof": {
+    "decomp_file": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+    "line": 29,
+    "text": "ResetContainerState(&this->m_unk_0x1260);"
+   },
+   "a_level_check": {
+    "va": "0x4a1fa0",
+    "line_no": 204481,
+    "owner": "RoleStatePanel",
+    "instruction": "4a1fa0:\t8d 8e 60 12 00 00    \tlea    ecx,[esi+0x1260]",
+    "judgement": "基址 esi，函数属 RoleStatePanel；需确认为本类方法 this 且基址未被改写"
+   },
+   "counterexample_risk": "同偏移在 PAL_GDB,EquipUI,JusticeBookUI 也有命中（可能跨类基址偏移/ICF复用）；若实参地址是子对象/数组起点，名字应指子对象而非标量；若与相邻成员位面复用（union），单点访问会误判类型",
+   "expected_value": 0.383
+  },
+  {
+   "rank": 11,
+   "cls": "UITitle_JDHY",
+   "offset": "0x45d60",
+   "placeholder_name": "m_unk_0x45D60",
+   "candidate_name": null,
+   "candidate_name_status": "未定名（命名铁律禁止无证据语义名；本包只固证据）",
+   "candidate_direction": "arg:ResetContainerState",
+   "inferred_type": "lea 取址（4B 地址）",
+   "inferred_width": 4,
+   "access_functions": [
+    {
+     "function": "JDHY_DestroyPagesvoid",
+     "va": "0x004b01d0",
+     "decomp_file": "asm/pal3/decomp/UITitle_JDHY_DestroyPagesvoid_004b01d0.json",
+     "line": 38,
+     "text": "ResetContainerState(&this->m_unk_0x45D60);"
+    },
+    {
+     "function": "JDHY_PopulateContentvoid",
+     "va": "0x004b0820",
+     "decomp_file": "asm/pal3/decomp/UITitle_JDHY_PopulateContentvoid_004b0820.json",
+     "line": 376,
+     "text": "v51 = (int)this->m_unk_0x45D60.UIWnd;"
+    },
+    {
+     "function": "JDHYvoid",
+     "va": "0x004b0540",
+     "decomp_file": "asm/pal3/decomp/UITitle_JDHY_~UITitle_JDHYvoid_004b0540.json",
+     "line": 7,
+     "text": "UIFrameContainer::~UIFrameContainer(&this->m_unk_0x45D60);"
+    }
+   ],
+   "object_source_proof": {
+    "decomp_file": "asm/pal3/decomp/UITitle_JDHY_DestroyPagesvoid_004b01d0.json",
+    "line": 38,
+    "text": "ResetContainerState(&this->m_unk_0x45D60);"
+   },
+   "a_level_check": {
+    "va": "0x4b045b",
+    "line_no": 222095,
+    "owner": "UITitle_JDHY",
+    "instruction": "4b045b:\t8d 8e 60 5d 04 00    \tlea    ecx,[esi+0x45d60]",
+    "judgement": "基址 esi，函数属 UITitle_JDHY；需确认为本类方法 this 且基址未被改写"
+   },
+   "counterexample_risk": "若实参地址是子对象/数组起点，名字应指子对象而非标量；若与相邻成员位面复用（union），单点访问会误判类型",
+   "expected_value": 0.383
+  },
+  {
+   "rank": 12,
+   "cls": "UITitle_JDHY",
+   "offset": "0x45df8",
+   "placeholder_name": "m_unk_0x45DF8",
+   "candidate_name": null,
+   "candidate_name_status": "未定名（命名铁律禁止无证据语义名；本包只固证据）",
+   "candidate_direction": "arg:ResetContainerState",
+   "inferred_type": "lea 取址（4B 地址）",
+   "inferred_width": 4,
+   "access_functions": [
+    {
+     "function": "JDHY_DestroyPagesvoid",
+     "va": "0x004b01d0",
+     "decomp_file": "asm/pal3/decomp/UITitle_JDHY_DestroyPagesvoid_004b01d0.json",
+     "line": 39,
+     "text": "ResetContainerState(&this->m_unk_0x45DF8);"
+    },
+    {
+     "function": "JDHY_PopulateContentvoid",
+     "va": "0x004b0820",
+     "decomp_file": "asm/pal3/decomp/UITitle_JDHY_PopulateContentvoid_004b0820.json",
+     "line": 388,
+     "text": "v53 = (int)this->m_unk_0x45DF8.UIWnd;"
+    },
+    {
+     "function": "JDHYvoid",
+     "va": "0x004b0540",
+     "decomp_file": "asm/pal3/decomp/UITitle_JDHY_~UITitle_JDHYvoid_004b0540.json",
+     "line": 6,
+     "text": "UIFrameContainer::~UIFrameContainer(&this->m_unk_0x45DF8);"
+    }
+   ],
+   "object_source_proof": {
+    "decomp_file": "asm/pal3/decomp/UITitle_JDHY_DestroyPagesvoid_004b01d0.json",
+    "line": 39,
+    "text": "ResetContainerState(&this->m_unk_0x45DF8);"
+   },
+   "a_level_check": {
+    "va": "0x4b046b",
+    "line_no": 222098,
+    "owner": "UITitle_JDHY",
+    "instruction": "4b046b:\t8d 8e f8 5d 04 00    \tlea    ecx,[esi+0x45df8]",
+    "judgement": "基址 esi，函数属 UITitle_JDHY；需确认为本类方法 this 且基址未被改写"
+   },
+   "counterexample_risk": "若实参地址是子对象/数组起点，名字应指子对象而非标量；若与相邻成员位面复用（union），单点访问会误判类型",
+   "expected_value": 0.383
+  },
+  {
+   "rank": 13,
+   "cls": "CCBRoleState",
+   "offset": "0x4fb8",
+   "placeholder_name": "m_unk_0x4FB8",
+   "candidate_name": null,
+   "candidate_name_status": "未定名（命名铁律禁止无证据语义名；本包只固证据）",
+   "candidate_direction": "arg:ResetContainerState",
+   "inferred_type": "lea 取址（4B 地址）",
+   "inferred_width": 4,
+   "access_functions": [
+    {
+     "function": "CCBRoleStatevoid",
+     "va": "0x00456ab0",
+     "decomp_file": "asm/pal3/decomp/CCBRoleState_CCBRoleStatevoid_00456ab0.json",
+     "line": 6,
+     "text": "ResetContainerState(&this->m_unk_0x4FB8);"
+    },
+    {
+     "function": "CCBRoleState_~CCBRoleStatevoid_00456b80.json",
+     "va": "",
+     "decomp_file": "asm/pal3/decomp/CCBRoleState_~CCBRoleStatevoid_00456b80.json",
+     "line": 3,
+     "text": "UIFrameContainer::~UIFrameContainer(&this->m_unk_0x4FB8);"
+    }
+   ],
+   "object_source_proof": {
+    "decomp_file": "asm/pal3/decomp/CCBRoleState_CCBRoleStatevoid_00456ab0.json",
+    "line": 6,
+    "text": "ResetContainerState(&this->m_unk_0x4FB8);"
+   },
+   "a_level_check": {
+    "va": "0x456b16",
+    "line_no": 115557,
+    "owner": "CCBRoleState",
+    "instruction": "456b16:\t8d 8e b8 4f 00 00    \tlea    ecx,[esi+0x4fb8]",
+    "judgement": "基址 esi，函数属 CCBRoleState；需确认为本类方法 this 且基址未被改写"
+   },
+   "counterexample_risk": "若实参地址是子对象/数组起点，名字应指子对象而非标量；若与相邻成员位面复用（union），单点访问会误判类型",
+   "expected_value": 0.383
+  },
+  {
+   "rank": 14,
+   "cls": "NPC",
+   "offset": "0x24",
+   "placeholder_name": "m_nTodo_024",
+   "candidate_name": null,
+   "candidate_name_status": "未定名（命名铁律禁止无证据语义名；本包只固证据）",
+   "candidate_direction": "arg:fread",
+   "inferred_type": "未判定",
+   "inferred_width": null,
+   "access_functions": [
+    {
+     "function": "LoadFromStreamint",
+     "va": "0x0040f9e0",
+     "decomp_file": "asm/pal3/decomp/NPC_LoadFromStreamint_0040f9e0.json",
+     "line": 81,
+     "text": "return fread(&this->m_nTodo_024, 4u, 1u, (FILE *)Stream._ptr);"
+    },
+    {
+     "function": "SaveToStreamint",
+     "va": "0x0040f950",
+     "decomp_file": "asm/pal3/decomp/NPC_SaveToStreamint_0040f950.json",
+     "line": 20,
+     "text": "return fwrite(&this->m_nTodo_024, 4u, 1u, (FILE *)Stream._ptr);"
+    }
+   ],
+   "object_source_proof": {
+    "decomp_file": "asm/pal3/decomp/NPC_LoadFromStreamint_0040f9e0.json",
+    "line": 81,
+    "text": "return fread(&this->m_nTodo_024, 4u, 1u, (FILE *)Stream._ptr);"
+   },
+   "a_level_check": {
+    "va": null,
+    "instruction": null,
+    "judgement": "无可用归属机器码；A 级判据用 decomp 对象来源行（见 object_source_proof），并需补机器码"
+   },
+   "counterexample_risk": "同偏移在 RoleSystem,CCBStage,CCBRoleState 也有命中（可能跨类基址偏移/ICF复用）；若实参地址是子对象/数组起点，名字应指子对象而非标量；若与相邻成员位面复用（union），单点访问会误判类型",
+   "expected_value": 0.383
+  },
+  {
+   "rank": 15,
+   "cls": "PAL3",
+   "offset": "0xf9c",
+   "placeholder_name": "m_nTodo_F9C",
+   "candidate_name": null,
+   "candidate_name_status": "未定名（命名铁律禁止无证据语义名；本包只固证据）",
+   "candidate_direction": "arg:ScreenEffectRingNode::ResetFadeState",
+   "inferred_type": "未判定",
+   "inferred_width": 4,
+   "access_functions": [
+    {
+     "function": "GetValuevoid",
+     "va": "0x004bfd20",
+     "decomp_file": "asm/pal3/decomp/PAL3_GetValuevoid_004bfd20.json",
+     "line": 3,
+     "text": "if ( (*(_BYTE *)(&g_PAL3.m_nTodo_F9C + 71) & 1) == 0 )"
+    },
+    {
+     "function": "SetPanelStatesuchar",
+     "va": "0x00462030",
+     "decomp_file": "asm/pal3/decomp/PAL3_SetPanelStatesuchar_00462030.json",
+     "line": 3,
+     "text": "sub_445E50((int)(&this[20].m_nTodo_F9C + 182));"
+    }
+   ],
+   "object_source_proof": {
+    "decomp_file": "asm/pal3/decomp/PAL3_GetValuevoid_004bfd20.json",
+    "line": 3,
+    "text": "if ( (*(_BYTE *)(&g_PAL3.m_nTodo_F9C + 71) & 1) == 0 )"
+   },
+   "a_level_check": {
+    "va": "0x47c299",
+    "line_no": 158293,
+    "owner": "PAL3",
+    "instruction": "47c299:\t8b 91 9c 0f 00 00    \tmov    edx,DWORD PTR [ecx+0xf9c]",
+    "judgement": "基址 ecx，函数属 PAL3；需确认为本类方法 this 且基址未被改写"
+   },
+   "counterexample_risk": "同偏移在 UITitle_JDHY 也有命中（可能跨类基址偏移/ICF复用）；若实参地址是子对象/数组起点，名字应指子对象而非标量；若与相邻成员位面复用（union），单点访问会误判类型",
+   "expected_value": 0.383
+  },
+  {
+   "rank": 16,
+   "cls": "RoleStatePanel",
+   "offset": "0x178",
+   "placeholder_name": "m_unk_0x178",
+   "candidate_name": null,
+   "candidate_name_status": "未定名（命名铁律禁止无证据语义名；本包只固证据）",
+   "candidate_direction": "arg:ResetContainerState",
+   "inferred_type": "mov dword（4B）",
+   "inferred_width": 4,
+   "access_functions": [
+    {
+     "function": "InitUIvoid",
+     "va": "0x004a1e40",
+     "decomp_file": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+     "line": 12,
+     "text": "ResetContainerState(&this->m_unk_0x178);"
+    },
+    {
+     "function": "RoleStatePanel_~RoleStatePanelvoid_004a2450.json",
+     "va": "",
+     "decomp_file": "asm/pal3/decomp/RoleStatePanel_~RoleStatePanelvoid_004a2450.json",
+     "line": 28,
+     "text": "UIFrameContainer::~UIFrameContainer(&this->m_unk_0x178);"
+    }
+   ],
+   "object_source_proof": {
+    "decomp_file": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+    "line": 12,
+    "text": "ResetContainerState(&this->m_unk_0x178);"
+   },
+   "a_level_check": {
+    "va": "0x423790",
+    "line_no": 46734,
+    "owner": "BINK",
+    "instruction": "423790:\t89 9f 78 01 00 00    \tmov    DWORD PTR [edi+0x178],ebx",
+    "judgement": "该站点 owner=BINK（非本类或未覆盖），只能作偏移形态旁证，A 级需另核"
+   },
+   "counterexample_risk": "同偏移在 PropUI,LineupUI,SaleUI 也有命中（可能跨类基址偏移/ICF复用）；若实参地址是子对象/数组起点，名字应指子对象而非标量；若与相邻成员位面复用（union），单点访问会误判类型",
+   "expected_value": 0.383
+  },
+  {
+   "rank": 17,
+   "cls": "RoleStatePanel",
+   "offset": "0x210",
+   "placeholder_name": "m_unk_0x210",
+   "candidate_name": null,
+   "candidate_name_status": "未定名（命名铁律禁止无证据语义名；本包只固证据）",
+   "candidate_direction": "arg:ResetContainerState",
+   "inferred_type": "mov dword（4B）",
+   "inferred_width": 4,
+   "access_functions": [
+    {
+     "function": "InitUIvoid",
+     "va": "0x004a1e40",
+     "decomp_file": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+     "line": 13,
+     "text": "ResetContainerState(&this->m_unk_0x210);"
+    },
+    {
+     "function": "RoleStatePanel_~RoleStatePanelvoid_004a2450.json",
+     "va": "",
+     "decomp_file": "asm/pal3/decomp/RoleStatePanel_~RoleStatePanelvoid_004a2450.json",
+     "line": 27,
+     "text": "UIFrameContainer::~UIFrameContainer(&this->m_unk_0x210);"
+    }
+   ],
+   "object_source_proof": {
+    "decomp_file": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+    "line": 13,
+    "text": "ResetContainerState(&this->m_unk_0x210);"
+   },
+   "a_level_check": {
+    "va": "0x41bf47",
+    "line_no": 35923,
+    "owner": "Camera",
+    "instruction": "41bf47:\t89 be 10 02 00 00    \tmov    DWORD PTR [esi+0x210],edi",
+    "judgement": "该站点 owner=Camera（非本类或未覆盖），只能作偏移形态旁证，A 级需另核"
+   },
+   "counterexample_risk": "同偏移在 PalScript,CCBRoleState,TextureLib 也有命中（可能跨类基址偏移/ICF复用）；若实参地址是子对象/数组起点，名字应指子对象而非标量；若与相邻成员位面复用（union），单点访问会误判类型",
+   "expected_value": 0.383
+  },
+  {
+   "rank": 18,
+   "cls": "RoleStatePanel",
+   "offset": "0x340",
+   "placeholder_name": "m_unk_0x340",
+   "candidate_name": null,
+   "candidate_name_status": "未定名（命名铁律禁止无证据语义名；本包只固证据）",
+   "candidate_direction": "arg:ResetContainerState",
+   "inferred_type": "mov dword（4B）",
+   "inferred_width": 4,
+   "access_functions": [
+    {
+     "function": "InitUIvoid",
+     "va": "0x004a1e40",
+     "decomp_file": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+     "line": 15,
+     "text": "ResetContainerState(&this->m_unk_0x340);"
+    },
+    {
+     "function": "RoleStatePanel_~RoleStatePanelvoid_004a2450.json",
+     "va": "",
+     "decomp_file": "asm/pal3/decomp/RoleStatePanel_~RoleStatePanelvoid_004a2450.json",
+     "line": 25,
+     "text": "UIFrameContainer::~UIFrameContainer(&this->m_unk_0x340);"
+    }
+   ],
+   "object_source_proof": {
+    "decomp_file": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+    "line": 15,
+    "text": "ResetContainerState(&this->m_unk_0x340);"
+   },
+   "a_level_check": {
+    "va": "0x4237a8",
+    "line_no": 46738,
+    "owner": "BINK",
+    "instruction": "4237a8:\t89 9e 40 03 00 00    \tmov    DWORD PTR [esi+0x340],ebx",
+    "judgement": "该站点 owner=BINK（非本类或未覆盖），只能作偏移形态旁证，A 级需另核"
+   },
+   "counterexample_risk": "同偏移在 PalScriptMgr,CCBStageScene,CCBRoleState 也有命中（可能跨类基址偏移/ICF复用）；若实参地址是子对象/数组起点，名字应指子对象而非标量；若与相邻成员位面复用（union），单点访问会误判类型",
+   "expected_value": 0.383
+  },
+  {
+   "rank": 19,
+   "cls": "RoleStatePanel",
+   "offset": "0x3d8",
+   "placeholder_name": "m_unk_0x3d8",
+   "candidate_name": null,
+   "candidate_name_status": "未定名（命名铁律禁止无证据语义名；本包只固证据）",
+   "candidate_direction": "arg:ResetContainerState",
+   "inferred_type": "mov byte（1B 标量）",
+   "inferred_width": null,
+   "access_functions": [
+    {
+     "function": "InitUIvoid",
+     "va": "0x004a1e40",
+     "decomp_file": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+     "line": 16,
+     "text": "ResetContainerState(&this->m_unk_0x3d8);"
+    },
+    {
+     "function": "RoleStatePanel_~RoleStatePanelvoid_004a2450.json",
+     "va": "",
+     "decomp_file": "asm/pal3/decomp/RoleStatePanel_~RoleStatePanelvoid_004a2450.json",
+     "line": 24,
+     "text": "UIFrameContainer::~UIFrameContainer(&this->m_unk_0x3d8);"
+    }
+   ],
+   "object_source_proof": {
+    "decomp_file": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+    "line": 16,
+    "text": "ResetContainerState(&this->m_unk_0x3d8);"
+   },
+   "a_level_check": {
+    "va": "0x447bd7",
+    "line_no": 96029,
+    "owner": "CCBUIPanel",
+    "instruction": "447bd7:\t88 9e d8 03 00 00    \tmov    BYTE PTR [esi+0x3d8],bl",
+    "judgement": "该站点 owner=CCBUIPanel（非本类或未覆盖），只能作偏移形态旁证，A 级需另核"
+   },
+   "counterexample_risk": "同偏移在 CCBRoleState,LineupUI,CCBUIPanel 也有命中（可能跨类基址偏移/ICF复用）；若实参地址是子对象/数组起点，名字应指子对象而非标量；若与相邻成员位面复用（union），单点访问会误判类型",
+   "expected_value": 0.383
+  },
+  {
+   "rank": 20,
+   "cls": "RoleStatePanel",
+   "offset": "0x470",
+   "placeholder_name": "m_unk_0x470",
+   "candidate_name": null,
+   "candidate_name_status": "未定名（命名铁律禁止无证据语义名；本包只固证据）",
+   "candidate_direction": "arg:ResetContainerState",
+   "inferred_type": "lea 取址（4B 地址）",
+   "inferred_width": 4,
+   "access_functions": [
+    {
+     "function": "InitUIvoid",
+     "va": "0x004a1e40",
+     "decomp_file": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+     "line": 17,
+     "text": "ResetContainerState(&this->m_unk_0x470);"
+    },
+    {
+     "function": "RoleStatePanel_~RoleStatePanelvoid_004a2450.json",
+     "va": "",
+     "decomp_file": "asm/pal3/decomp/RoleStatePanel_~RoleStatePanelvoid_004a2450.json",
+     "line": 23,
+     "text": "UIFrameContainer::~UIFrameContainer(&this->m_unk_0x470);"
+    }
+   ],
+   "object_source_proof": {
+    "decomp_file": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+    "line": 17,
+    "text": "ResetContainerState(&this->m_unk_0x470);"
+   },
+   "a_level_check": {
+    "va": "0x4a1ee0",
+    "line_no": 204445,
+    "owner": "RoleStatePanel",
+    "instruction": "4a1ee0:\t8d 8e 70 04 00 00    \tlea    ecx,[esi+0x470]",
+    "judgement": "基址 esi，函数属 RoleStatePanel；需确认为本类方法 this 且基址未被改写"
+   },
+   "counterexample_risk": "同偏移在 CCBRoleState,CCBUI,UIListBox 也有命中（可能跨类基址偏移/ICF复用）；若实参地址是子对象/数组起点，名字应指子对象而非标量；若与相邻成员位面复用（union），单点访问会误判类型",
+   "expected_value": 0.383
+  }
+ ]
+}

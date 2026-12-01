@@ -1,0 +1,288 @@
+{
+ "meta": {
+  "task": "#155",
+  "generated_at": "2026-12-01T00:00:00+08:00",
+  "source_lost": "#151 docs/audit/2026-12-01-naming-byte-impact.md:71-95 + s4_baseline.json l1_identity 204 vs data/status/s4_l1_identity_cur.json 187",
+  "census": "data/status/probe_census.json s2 generated_at 2026-11-30T01:50:13",
+  "counts": {
+   "TOTAL": 19,
+   "①": 11,
+   "②": 5,
+   "③": 3,
+   "④": 0
+  },
+  "gain": 2,
+  "note": "④ 在 19 LOST 中为 0；2 条 GAIN 归④（配对域变化），单列"
+ },
+ "lost": [
+  {
+   "n": 1,
+   "va": "0x4431B0",
+   "symbol": "CCBPanelSlot::`scalar deleting destructor'(uint)",
+   "size": 30,
+   "unit": "pal3/src/Misc/CCBPanelSlot.cpp",
+   "probe": "ok/0",
+   "bucket": "③",
+   "evidence": "pal3/src/Misc/CCBPanelSlot.cpp 当前 ok/0；头 `pal3/src/Misc/CCBPanelSlot.h:41` 声明 `virtual ~CCBPanelSlot();` 但 .cpp 无定义、registry 无 0x4431b0 符号 ⇒ 生成码漏发射 dtor 体"
+  },
+  {
+   "n": 2,
+   "va": "0x443CA0",
+   "symbol": "UISceneMap::ProcessSceneChange(float)",
+   "size": 54,
+   "unit": "pal3/src/Misc/UISceneMap.cpp",
+   "probe": "fail/25",
+   "bucket": "①",
+   "evidence": "pal3/src/Misc/UISceneMap.cpp 当前 fail/25 错，首错为生成头缺失（C2039 m_unk_0x98 / C2676 UIStaticEX 无 operator[] / C2653 类名缺失）；函数随单元不编译而无 obj ⇒ 不进 match"
+  },
+  {
+   "n": 3,
+   "va": "0x444AA0",
+   "symbol": "CCBResultWindow::`scalar deleting destructor'(uint)",
+   "size": 30,
+   "unit": "pal3/src/Combat/CCBResultWindow.cpp",
+   "probe": "fail/8",
+   "bucket": "①",
+   "evidence": "pal3/src/Combat/CCBResultWindow.cpp 当前 fail/8 错，首错为生成头缺失（C2039 m_unk_0x98 / C2676 UIStaticEX 无 operator[] / C2653 类名缺失）；函数随单元不编译而无 obj ⇒ 不进 match"
+  },
+  {
+   "n": 4,
+   "va": "0x444AC0",
+   "symbol": "CCBResultWindow::~CCBResultWindow(void)",
+   "size": 11,
+   "unit": "pal3/src/Combat/CCBResultWindow.cpp",
+   "probe": "fail/8",
+   "bucket": "①",
+   "evidence": "pal3/src/Combat/CCBResultWindow.cpp 当前 fail/8 错，首错为生成头缺失（C2039 m_unk_0x98 / C2676 UIStaticEX 无 operator[] / C2653 类名缺失）；函数随单元不编译而无 obj ⇒ 不进 match"
+  },
+  {
+   "n": 5,
+   "va": "0x444D20",
+   "symbol": "CCBResultWindow::SetDirty(void)",
+   "size": 8,
+   "unit": "pal3/src/Combat/CCBResultWindow.cpp",
+   "probe": "fail/8",
+   "bucket": "①",
+   "evidence": "pal3/src/Combat/CCBResultWindow.cpp 当前 fail/8 错，首错为生成头缺失（C2039 m_unk_0x98 / C2676 UIStaticEX 无 operator[] / C2653 类名缺失）；函数随单元不编译而无 obj ⇒ 不进 match"
+  },
+  {
+   "n": 6,
+   "va": "0x4461D0",
+   "symbol": "CCBUIPanel::`scalar deleting destructor'(uint)",
+   "size": 30,
+   "unit": "pal3/src/Misc/CCBUIPanel.cpp",
+   "probe": "fail/15",
+   "bucket": "②",
+   "evidence": "pal3/src/Misc/CCBUIPanel.cpp 当前 fail/15 错，除头缺失外含本单元自有错（C2440 CCBPanelSlot→int / C2664 unsigned char*→char*）；①修好后单元仍 fail，函数仍无 obj"
+  },
+  {
+   "n": 7,
+   "va": "0x449980",
+   "symbol": "CCBUIPanel::SetUserData(int)",
+   "size": 13,
+   "unit": "pal3/src/Misc/CCBUIPanel.cpp",
+   "probe": "fail/15",
+   "bucket": "②",
+   "evidence": "pal3/src/Misc/CCBUIPanel.cpp 当前 fail/15 错，除头缺失外含本单元自有错（C2440 CCBPanelSlot→int / C2664 unsigned char*→char*）；①修好后单元仍 fail，函数仍无 obj"
+  },
+  {
+   "n": 8,
+   "va": "0x449B90",
+   "symbol": "CCBUIPanel::FocusCurrentRole(void)",
+   "size": 66,
+   "unit": "pal3/src/Misc/CCBUIPanel.cpp",
+   "probe": "fail/15",
+   "bucket": "②",
+   "evidence": "pal3/src/Misc/CCBUIPanel.cpp 当前 fail/15 错，除头缺失外含本单元自有错（C2440 CCBPanelSlot→int / C2664 unsigned char*→char*）；①修好后单元仍 fail，函数仍无 obj"
+  },
+  {
+   "n": 9,
+   "va": "0x44DB50",
+   "symbol": "UICoverFrm::SetCoverTexture(int)",
+   "size": 20,
+   "unit": "pal3/src/Misc/UIScenePanel.cpp",
+   "probe": "ok/0",
+   "bucket": "③",
+   "evidence": "pal3/src/Misc/UIScenePanel.cpp 当前 ok/0（单元已 ok）；该函数在本次 partial detail 中：`0x44DB50` 字节 diff 非零（TaskBookUI::Reset ndiff=13 / UICoverFrm::SetCoverTexture ndiff=2）⇒ 编译了但字节改变"
+  },
+  {
+   "n": 10,
+   "va": "0x450070",
+   "symbol": "UISceneMap::`scalar deleting destructor'(uint)",
+   "size": 30,
+   "unit": "pal3/src/Misc/UISceneMap.cpp",
+   "probe": "fail/25",
+   "bucket": "①",
+   "evidence": "pal3/src/Misc/UISceneMap.cpp 当前 fail/25 错，首错为生成头缺失（C2039 m_unk_0x98 / C2676 UIStaticEX 无 operator[] / C2653 类名缺失）；函数随单元不编译而无 obj ⇒ 不进 match"
+  },
+  {
+   "n": 11,
+   "va": "0x452830",
+   "symbol": "UIAnimateCtrlEX::`scalar deleting destructor'(uint)",
+   "size": 30,
+   "unit": "pal3/src/Misc/UIAnimateCtrlEX.cpp",
+   "probe": "fail/7",
+   "bucket": "②",
+   "evidence": "pal3/src/Misc/UIAnimateCtrlEX.cpp 当前 fail/7 错，除头缺失外含本单元自有错（C2440 CCBPanelSlot→int / C2664 unsigned char*→char*）；①修好后单元仍 fail，函数仍无 obj"
+  },
+  {
+   "n": 12,
+   "va": "0x456220",
+   "symbol": "TaskBookUI::Reset(void)",
+   "size": 84,
+   "unit": "pal3/src/Misc/TaskBookUI.cpp",
+   "probe": "ok/0",
+   "bucket": "③",
+   "evidence": "pal3/src/Misc/TaskBookUI.cpp 当前 ok/0（单元已 ok）；该函数在本次 partial detail 中：`0x456220` 字节 diff 非零（TaskBookUI::Reset ndiff=13 / UICoverFrm::SetCoverTexture ndiff=2）⇒ 编译了但字节改变"
+  },
+  {
+   "n": 13,
+   "va": "0x4B0520",
+   "symbol": "UITitle_JDHY::`scalar deleting destructor'(uint)",
+   "size": 30,
+   "unit": "pal3/src/Misc/UITitle_JDHY.cpp",
+   "probe": "fail/9",
+   "bucket": "①",
+   "evidence": "pal3/src/Misc/UITitle_JDHY.cpp 当前 fail/9 错，首错为生成头缺失（C2039 m_unk_0x98 / C2676 UIStaticEX 无 operator[] / C2653 类名缺失）；函数随单元不编译而无 obj ⇒ 不进 match"
+  },
+  {
+   "n": 14,
+   "va": "0x4B2C70",
+   "symbol": "UITitle_JDHY::Render(void)",
+   "size": 173,
+   "unit": "pal3/src/Misc/UITitle_JDHY.cpp",
+   "probe": "fail/9",
+   "bucket": "①",
+   "evidence": "pal3/src/Misc/UITitle_JDHY.cpp 当前 fail/9 错，首错为生成头缺失（C2039 m_unk_0x98 / C2676 UIStaticEX 无 operator[] / C2653 类名缺失）；函数随单元不编译而无 obj ⇒ 不进 match"
+  },
+  {
+   "n": 15,
+   "va": "0x523E60",
+   "symbol": "UISceneMap::GetSceneInfo(void)",
+   "size": 12,
+   "unit": "pal3/src/Misc/UISceneMap.cpp",
+   "probe": "fail/25",
+   "bucket": "①",
+   "evidence": "pal3/src/Misc/UISceneMap.cpp 当前 fail/25 错，首错为生成头缺失（C2039 m_unk_0x98 / C2676 UIStaticEX 无 operator[] / C2653 类名缺失）；函数随单元不编译而无 obj ⇒ 不进 match"
+  },
+  {
+   "n": 16,
+   "va": "0x52FBA0",
+   "symbol": "UISceneMap::SetCurrentMapID(int)",
+   "size": 13,
+   "unit": "pal3/src/Misc/UISceneMap.cpp",
+   "probe": "fail/25",
+   "bucket": "①",
+   "evidence": "pal3/src/Misc/UISceneMap.cpp 当前 fail/25 错，首错为生成头缺失（C2039 m_unk_0x98 / C2676 UIStaticEX 无 operator[] / C2653 类名缺失）；函数随单元不编译而无 obj ⇒ 不进 match"
+  },
+  {
+   "n": 17,
+   "va": "0x530990",
+   "symbol": "UIAnimateCtrlEX::SetTextBottom(int)",
+   "size": 13,
+   "unit": "pal3/src/Misc/UIAnimateCtrlEX.cpp",
+   "probe": "fail/7",
+   "bucket": "②",
+   "evidence": "pal3/src/Misc/UIAnimateCtrlEX.cpp 当前 fail/7 错，除头缺失外含本单元自有错（C2440 CCBPanelSlot→int / C2664 unsigned char*→char*）；①修好后单元仍 fail，函数仍无 obj"
+  },
+  {
+   "n": 18,
+   "va": "0x535960",
+   "symbol": "UISceneMap::SetColorIfValid(int)",
+   "size": 14,
+   "unit": "pal3/src/Misc/UISceneMap.cpp",
+   "probe": "fail/25",
+   "bucket": "①",
+   "evidence": "pal3/src/Misc/UISceneMap.cpp 当前 fail/25 错，首错为生成头缺失（C2039 m_unk_0x98 / C2676 UIStaticEX 无 operator[] / C2653 类名缺失）；函数随单元不编译而无 obj ⇒ 不进 match"
+  },
+  {
+   "n": 19,
+   "va": "0x535E50",
+   "symbol": "UISceneMap::SetFieldIfValid(int)",
+   "size": 17,
+   "unit": "pal3/src/Misc/UISceneMap.cpp",
+   "probe": "fail/25",
+   "bucket": "①",
+   "evidence": "pal3/src/Misc/UISceneMap.cpp 当前 fail/25 错，首错为生成头缺失（C2039 m_unk_0x98 / C2676 UIStaticEX 无 operator[] / C2653 类名缺失）；函数随单元不编译而无 obj ⇒ 不进 match"
+  }
+ ],
+ "gain": [
+  {
+   "va": "0x44BE00",
+   "symbol": "UIScenePanel::`scalar deleting destructor'(uint)",
+   "size": 30,
+   "unit": "pal3/src/Misc/UIScenePanel.cpp",
+   "probe": "ok/0",
+   "bucket": "④",
+   "evidence": "读数口径：population 1158/1271（前 1232/1348）、coverage 94（前 101），配对域缩小后同一函数换到新 VA/新单元"
+  },
+  {
+   "va": "0x451D80",
+   "symbol": "UITitle_BBTY::`scalar deleting destructor'(uint)",
+   "size": 30,
+   "unit": "pal3/src/Misc/UITitle_BBTY.cpp",
+   "probe": "ok/0",
+   "bucket": "④",
+   "evidence": "读数口径：population 1158/1271（前 1232/1348）、coverage 94（前 101），配对域缩小后同一函数换到新 VA/新单元"
+  }
+ ],
+ "verification": [
+  {
+   "step": 1,
+   "bucket": "①",
+   "command": "python3 -m pipeline.probe_compile s2 --units pal3/src/Misc/UISceneMap.cpp,pal3/src/Combat/CCBResultWindow.cpp,pal3/src/Misc/UITitle_JDHY.cpp --out /tmp/p155_1.json",
+   "target": "三单元 status 从 fail→ok 或错误数 25/8/9→0；用 /tmp 输出，不覆盖共享 census"
+  },
+  {
+   "step": 2,
+   "bucket": "②",
+   "command": "python3 -m pipeline.probe_compile s2 --units pal3/src/Misc/CCBUIPanel.cpp,pal3/src/Misc/UIAnimateCtrlEX.cpp --out /tmp/p155_2.json",
+   "target": "CCBUIPanel 15→0、UIAnimateCtrlEX 7→0；若①未修，这两个单元仍会因头缺失失败（②被①掩盖）"
+  },
+  {
+   "step": 3,
+   "bucket": "③",
+   "command": "python3 pipeline/cli.py match",
+   "target": "L1 187→206（19 恢复 + 2 GAIN 保留）；若只能到 204，说明 2 GAIN 属配对域变化未保留，需在 §5 断言表登记"
+  },
+  {
+   "step": 4,
+   "bucket": "验收",
+   "command": "python3 pipeline/cli.py status",
+   "target": "population matched 回到 1232/1348、coverage 101；L1=206、semantic=12；任何 <204 都不算清"
+  }
+ ],
+ "assertions_154": [
+  {
+   "unit": "pal3/src/Misc/UISceneMap.cpp",
+   "before": "fail / 25（C2676 17 + C2227 4 + C2653 4）",
+   "after_154": "fail→ok 或 C2676/C2653 计数→0",
+   "why": "include 枚举修好后 UIStaticEX::operator[] 与 SceneObj/UIWnd 类名应可见"
+  },
+  {
+   "unit": "pal3/src/Combat/CCBResultWindow.cpp",
+   "before": "fail / 8（C2039 m_unk_0x98 ×8）",
+   "after_154": "C2039 m_unk_0x98 →0",
+   "why": "UIStatic 成员 0x98 必须出现在生成头"
+  },
+  {
+   "unit": "pal3/src/Misc/UITitle_JDHY.cpp",
+   "before": "fail / 9（C2039 6 + C2227 1 + C2653 1 + C2664 1）",
+   "after_154": "C2039 m_unk_0x98 →0 且 UIWnd 类名可见；C2664 可能残留（属②）",
+   "why": "头修复只解 ① 类"
+  },
+  {
+   "unit": "pal3/src/Misc/CCBUIPanel.cpp",
+   "before": "fail / 15（C2440 2 + C2039 10 + C2228 2 + C2227 1）",
+   "after_154": "C2039 m_unk_0x98 8 条→0；C2440×2 与 baseclass2 残留",
+   "why": "①与②混，断言只对①部分"
+  },
+  {
+   "unit": "pal3/src/Misc/UIAnimateCtrlEX.cpp",
+   "before": "fail / 7（C2039 2 + C2227 1 + C2653 1 + C2664 3）",
+   "after_154": "C2039/C2227/C2653→0；C2664×3 残留",
+   "why": "①与②混"
+  }
+ ],
+ "boundary": "四桶互不掩盖的判据：①修好后若单元仍 fail，残余错误若属本单元自有类型/签名问题 ⇒ ②；若 match 显示函数 partial 且字节 diff>0 ⇒ ③；若函数在 registry 无符号而单元 ok ⇒ ③（发射缺失）；population/coverage 与上次不同 ⇒ 先按④登记再比较"
+}

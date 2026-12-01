@@ -40,7 +40,7 @@ def _load_skip_globals():
     gpath = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'annotations', 'globals.json')
     if os.path.exists(gpath):
         for addr_str, info in json.load(open(gpath, encoding='utf-8')).items():
-            if info.get('type') == 'skip':
+            if info.get('type') in ('skip', 'exclude'):
                 name = info.get('name', '')
                 if name:
                     skip.add(name)

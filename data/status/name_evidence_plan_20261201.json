@@ -1,0 +1,150 @@
+{
+ "meta": {
+  "task": "#134",
+  "task_id": "tsk_01M8M24Q4N9BDT6P5C6M7D",
+  "date": "2026-12-01",
+  "claim_revision": 2,
+  "title": "占位成员命名证据语料补全方案：574 需 IDA / 43 无访问点两类怎么补 + 工具链缺口（零落地）",
+  "scope": "只读设计：只给补语料手段、产出物、工具链缺口与定量口径；不改工具、不改注解、不跑管线",
+  "source_census": "data/status/placeholder_evidence_census_20261130.json",
+  "source_doc": "docs/audit/2026-11-30-placeholder-evidence-census.md:5-7,29-30"
+ },
+ "current": {
+  "placeholder_members": 617,
+  "classes": 59,
+  "need_ida": 574,
+  "no_access": 43,
+  "with_access": 346,
+  "decomp_zero": 271,
+  "zero_but_disasm_offset": 125,
+  "no_corpus_members": 103,
+  "no_corpus_classes": 13,
+  "disasm_and_decomp_zero": 43,
+  "access_reasons": {
+   "no_same_offset_candidate": 226,
+   "pdb_not_covered": 113,
+   "type_mismatch": 7
+  },
+  "b_level": 0
+ },
+ "gaps": {
+  "access_346": {
+   "tiers": {
+    "T1_str": 0,
+    "T2_use_arg_or_cmp": 184,
+    "T3_const_or_arith": 63,
+    "T5_read_only": 99
+   },
+   "rule_hit_2plus_funcs": 188,
+   "rule": "T1/T2/T3 且 ≥2 个不同 decomp 函数含该名 ⇒ 可生成候选名（188/346=54.3%）",
+   "why_no_name_today": "suggest.py 只看 PDB 同名/类型，不看 decomp 使用上下文；T2/T3 的调用/常量语义未被利用"
+  },
+  "disasm_125": {
+   "own_class_function_hit": 46,
+   "other_class_only": 77,
+   "no_attrib": 2,
+   "rule": "在 _disasm_cache.txt 找 '+0xOFF'，用 function_identity.json 把 VA 归到函数所属类；≥1 个函数 ann_class==成员类 ⇒ 可做 A/B 级归属",
+   "why_blocked": "census 只统计 decomp 名称引用；raw-offset 访问没有按类聚合的工具；77 条是跨类同偏移碰撞，需基址/类型才能归属"
+  },
+  "no_corpus_103": {
+   "classes": {
+    "tagCombatTaskData": 26,
+    "ARC_RoleAtt": 16,
+    "ScriptSystemData": 15,
+    "tagRoleActionState": 14,
+    "tagCombatTimerState": 7,
+    "tagRoleSystemData": 7,
+    "PalScriptSlotStateOverlay": 4,
+    "tagFormationSceneState": 4,
+    "CLoad3DS": 3,
+    "PlayerAtts": 3,
+    "tagStageRoleData": 2,
+    "SceneMgrCamBlock": 1,
+    "TaskMgr_SceneObjParam_SceneObj": 1
+   },
+   "why_blocked": "这 13 类没有任何 decomp 文件（asm/pal3/decomp/<Cls>_*.json=0）；不是工具判定问题，是语料没导"
+  },
+  "no_access_43": {
+   "rule": "decomp 名称引用 0 且全库 _disasm_cache '+0xOFF' 0 ⇒ 当前语料无证据",
+   "semantic_yield": "0（不能凭‘没有访问’起语义名）；只能二分：①补语料后重跑；②若 ctor 覆盖全偏移+无读写，按‘保留/对齐空洞’做结构结论（需机器码证明）"
+  }
+ },
+ "means": {
+  "P1_access_346": {
+   "action": "按 (类,偏移) 聚合 decomp 上下文：函数集合、操作种类（write_const/str/arg/cmp/arith/memset）、调用者函数名与类型",
+   "range": "全库 59 类 / 346 员；只读 asm/pal3/decomp/*.json",
+   "yield_basis": "实测 T2=184、T3=63、≥2函数命中188"
+  },
+  "P2_disasm_125": {
+   "action": "用 _disasm_cache + function_identity 做 raw-offset 归属；同函数内 ≥2 次或 ctor+method 双现才升 B",
+   "range": "125 员；实测 46 员能归到自身类，77 员只撞到别类，2 员无命中"
+  },
+  "P3_no_corpus_103": {
+   "action": "为 13 类补 decomp（Hex-Rays 导出后进 P1）；导出前不做判定",
+   "range": "13 类/103 员"
+  },
+  "P4_no_access_43": {
+   "action": "全库 raw 偏移扫描 + ctor memset 覆盖；仍无则按 ‘未使用/对齐’ 结构结论，不造语义名",
+   "range": "43 员"
+  }
+ },
+ "toolchain_gap": [
+  {
+   "file": "tools/naming/suggest.py",
+   "func": "build_suggestion(cls) (L224)",
+   "already": "PDB 同名/类型匹配、A/B/缺证分级、batch 全库排名",
+   "missing": "读 decomp 使用上下文；无 (类,偏移)→调用者/操作种类聚合；无候选名生成"
+  },
+  {
+   "file": "tools/naming/census_evidence.py",
+   "func": "classify(row, cls, pdb_names) (L118)",
+   "already": "统计名称引用次数、零访问分桶（125/103/43）",
+   "missing": "raw-offset 归属：不读 _disasm_cache 的 '+0xOFF'、不查 function_identity；零访问只分类不产出候选"
+  },
+  {
+   "file": "（缺文件）tools/naming/context_census.py",
+   "func": "collect_context(cls,name) / context_tier(ops) / attribute_offset(cls,off)",
+   "already": "—",
+   "missing": "需新增：按偏移聚合 decomp 上下文；把 offset 命中归到类；输出候选名与证据等级"
+  }
+ ],
+ "estimate": {
+  "denominator": {
+   "total": 617,
+   "need_ida": 574,
+   "no_access": 43,
+   "breakdown": "574=346(有访问)+125(反汇编有偏移形)+103(无语料)；43 另计"
+  },
+  "rule": "可定名候选：≥2 个不同函数 + (字符串常量/调用实参/比较 或 常量赋值/算术) 且类型宽度已知；A 级还须机器码/分配点/数组步长之一",
+  "upper_bound": {
+   "access": 188,
+   "disasm": 46,
+   "no_corpus": 103,
+   "no_access": 0,
+   "total": 337,
+   "ratio": "337/617=54.6%",
+   "caveat": "这是‘补完语料+工具后按规则可产出候选’的上限，不是已验证可定名数；A 级复核会再打折"
+  },
+  "not_estimated": "不打折后的实际定名数须 P1/P2 落地后按同一规则重算；本卡不拍具体折减率"
+ },
+ "priority": [
+  "P1(346,188)",
+  "P2(125,46 可归)",
+  "P3(103/13 类补语料)",
+  "P4(43 结构结论)"
+ ],
+ "risks": [
+  "decomp 文本启发式：同名局部变量会多计、宏/内联会少计；单条定名仍要指令级证据",
+  "PDB 是 PAL3A：任何落到 PAL3 注解的名称必须另有 PAL3 侧证据",
+  "offset 碰撞：77/125 只撞到别类，不能按同偏移直接归属",
+  "13 类无语料：补语料前‘需IDA’是语料级结论，不是二进制结论",
+  "43 无访问：不能反推‘字段不存在/可删’，只能做结构结论"
+ ],
+ "zero_change": "未改 tools/naming/*、data/annotations/structs；未跑 apply/export/codegen/probe/match",
+ "repro": [
+  "python3 tools/naming/census_evidence.py --out /tmp/census_check.json",
+  "python3 - <<'EOF'  # 346 的 T1/T2/T3 与 ≥2 函数计数（见 doc §3 脚本）\nEOF",
+  "grep -rl 'm_nTodo_19C' asm/pal3/decomp/CCBStageRole_*.json | wc -l   # 0",
+  "grep -c '+0x19c' data/status/_disasm_cache.txt                     # 104"
+ ]
+}

@@ -1,1030 +1,1037 @@
 {
- "name": "PropUI",
+ "base_size": 72,
+ "bases": [
+  {
+   "name": "UIFrameWnd",
+   "offset": 0
+  }
+ ],
  "binary_size": 29056,
  "known_members": {
-  "0x48": {
-   "name": "bkWndX",
-   "type": "int",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x4c": {
-   "name": "bkWndY",
-   "type": "int",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x50": {
-   "name": "m_ListWidth",
-   "type": "int",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x54": {
-   "name": "m_ListHeight",
-   "type": "int",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x58": {
-   "name": "m_PropData",
-   "type": "st_Manager",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x44b8": {
-   "name": "p_DealData",
-   "type": "PlayerItem *",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x44bc": {
-   "name": "buf",
-   "type": "char[256]",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x45bc": {
-   "name": "remarkbuf",
-   "type": "char[256]",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x46bc": {
-   "name": "m_SelNum",
-   "type": "int",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x46c0": {
-   "name": "m_ListSelNum",
-   "type": "int *",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x46c4": {
-   "name": "m_MaxNum",
-   "type": "int *",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x46c8": {
-   "name": "m_x",
-   "type": "int",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x46cc": {
-   "name": "m_y",
-   "type": "int",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x46d0": {
-   "name": "m_Sum",
-   "type": "int",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x46d4": {
-   "name": "i",
-   "type": "int",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x46d8": {
-   "name": "j",
-   "type": "int",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x46dc": {
-   "name": "_isCreatable",
-   "type": "unsigned char",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x46e0": {
-   "name": "m_Frame",
-   "type": "UIStatic",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x4780": {
-   "name": "m_FrameBar",
-   "type": "UIFlexBar",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x47d4": {
-   "name": "m_Flag",
-   "type": "UIStatic",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x4874": {
-   "name": "m_OutFrameT",
-   "type": "UIStatic",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x4914": {
-   "name": "m_OutFrameR",
-   "type": "UIStatic",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+  "0x1118": {
+   "access_spectrum": "zero_access",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。",
    "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x49b4": {
-   "name": "m_OutFrameL",
-   "type": "UIStatic",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x4a54": {
-   "name": "m_OutFrameB",
-   "type": "UIStatic",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x4af4": {
-   "name": "mb_ExitRc",
-   "type": "tagRECT",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x4b04": {
-   "name": "mb_Exit",
-   "type": "UIButton",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x4c5c": {
-   "name": "m_ani",
-   "type": "UIAnimateCtrl",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x4d00": {
-   "name": "m_Role",
-   "type": "UIStatic[5]",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x5020": {
-   "name": "m_RoleRc",
-   "type": "tagRECT[5]",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x5070": {
-   "name": "RoleX",
-   "type": "int",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x5074": {
-   "name": "RoleY",
-   "type": "int",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x5078": {
-   "name": "HeadW",
-   "type": "int",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x507c": {
-   "name": "HeadH",
-   "type": "int",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x5080": {
-   "name": "m_Is",
-   "type": "unsigned char[5]",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x5088": {
-   "name": "m_Msg",
-   "type": "MUIDialog",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x55f0": {
-   "name": "m_3DObj",
-   "type": "UI3DCtrl",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x5724": {
-   "name": "m_Dlg",
-   "type": "UIStatic",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x57c4": {
-   "name": "m_DlgRc",
-   "type": "tagRECT",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x57d4": {
-   "name": "m_TalkFrame",
-   "type": "UIStatic",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x5874": {
-   "name": "m_Ready",
-   "type": "UIStatic",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x5914": {
-   "name": "m_ReadyRc",
-   "type": "tagRECT",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x5924": {
-   "name": "m_ListFrame",
-   "type": "UIStatic",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x59c4": {
-   "name": "m_ListGrid",
-   "type": "UIStatic[14]",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x6284": {
-   "name": "m_ScrollHB",
-   "type": "UIStatic",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x6324": {
-   "name": "m_EquipFlag",
-   "type": "UIStatic",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x63c4": {
-   "name": "m_ListPropTitle",
-   "type": "UIStatic",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x6464": {
-   "name": "m_ListPropTitleRc",
-   "type": "tagRECT",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x6474": {
-   "name": "ml_ListProp",
-   "type": "UIListBox",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x697c": {
-   "name": "ml_ListPropRc",
-   "type": "tagRECT",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x698c": {
-   "name": "m_btnGroup",
-   "type": "BtnGroup",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x6c70": {
-   "name": "m_ctrlTime",
-   "type": "float",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x6c74": {
-   "name": "m_bCanUpdate1",
-   "type": "unsigned char",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x6c75": {
-   "name": "m_bCanUpdate2",
-   "type": "unsigned char",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x6c78": {
-   "name": "m_PropRemarkBk",
-   "type": "UIStatic",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x6d18": {
-   "name": "m_PropRemark",
-   "type": "UIStatic",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x6db8": {
-   "name": "m_PropAtt",
-   "type": "UIStatic",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x6e58": {
-   "name": "m_MoneyRemark",
-   "type": "UIStatic",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x6ef8": {
-   "name": "m_MoneyRc",
-   "type": "tagRECT",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x6f08": {
-   "name": "m_SumProp",
-   "type": "UIStatic",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x6fa8": {
-   "name": "m_SumRc",
-   "type": "tagRECT",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x6fb8": {
-   "name": "mb_OK",
-   "type": "UIButton",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x7110": {
-   "name": "mb_OKRc",
-   "type": "tagRECT",
-   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
+   "name": "m_nTodo_1118",
+   "source": "边界定界20261128(#79)：方法跨度内 0 命中 ⇒ 留白。",
+   "type": "int"
   },
   "0x164": {
+   "evidence_level": "unverified",
    "name": "m_nListCount",
-   "type": "int",
    "source": "正名20261120(R5第三批): ShowCategory0: 列表填充循环主计数(55处, ml_ListProp 下标×4) | 原 m_nTodo_164",
-   "evidence_level": "unverified"
+   "type": "int"
   },
   "0x168": {
+   "evidence_level": "unverified",
    "name": "m_nListSub",
-   "type": "int",
    "source": "正名20261120(R5第三批): ShowCategory0: ++自增副计数 | 原 m_nTodo_168",
-   "evidence_level": "unverified"
+   "type": "int"
   },
   "0x178": {
-   "name": "m_nTodo_178",
-   "type": "int",
-   "source": "边界定界20261128(#79)：命中指令 `0x46d347/0x46e447/0x4706a6/0x470727 lea ecx,[edi+0x178]` 的 edi 恒=esi+0x65cc（0x46d330/0x46e3db/0x47066f `lea edi,[esi+0x65cc]`）⇒ 真实基址=ml_ListProp+0xB8… 即绝对 0x6744=ml_ListProp(0x6474)+0x2D0，属 UIListBox 子对象内部；本偏移不是 PropUI 直属成员，不按此偏移定名。",
-   "evidence_level": "unverified",
    "access_spectrum": "zero_access",
-   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。",
+   "evidence_level": "unverified",
+   "name": "m_nTodo_178",
+   "source": "边界定界20261128(#79)：命中指令 `0x46d347/0x46e447/0x4706a6/0x470727 lea ecx,[edi+0x178]` 的 edi 恒=esi+0x65cc（0x46d330/0x46e3db/0x47066f `lea edi,[esi+0x65cc]`）⇒ 真实基址=ml_ListProp+0xB8… 即绝对 0x6744=ml_ListProp(0x6474)+0x2D0，属 UIListBox 子对象内部；本偏移不是 PropUI 直属成员，不按此偏移定名。",
+   "type": "int"
   },
   "0x190": {
-   "name": "m_nTodo_190",
-   "type": "int",
-   "source": "边界定界20261128(#79)：20+ 条 PropUI 方法跨度内（VA+decomp size_bytes）0 命中，也无 ctor 写点 ⇒ 缺「谁分配/谁使用」证据，留白。",
-   "evidence_level": "unverified",
    "access_spectrum": "zero_access",
-   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。",
+   "evidence_level": "unverified",
+   "name": "m_nTodo_190",
+   "source": "边界定界20261128(#79)：20+ 条 PropUI 方法跨度内（VA+decomp size_bytes）0 命中，也无 ctor 写点 ⇒ 缺「谁分配/谁使用」证据，留白。",
+   "type": "int"
   },
   "0x1f4": {
-   "name": "m_nTodo_1F4",
-   "type": "int",
-   "source": "边界定界20261128(#79)：命中 `0x46fc3b/0x46fef0/0x46f20c/0x47014d mov ecx,[e+0x1f4]`，基址恒=esi+0x6104 ⇒ 真实绝对 0x62F8，落在 m_ScrollHB(0x6284,160B) 内部 +0x74；不是 PropUI 直属成员。",
-   "evidence_level": "unverified",
    "access_spectrum": "zero_access",
-   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。",
+   "evidence_level": "unverified",
+   "name": "m_nTodo_1F4",
+   "source": "边界定界20261128(#79)：命中 `0x46fc3b/0x46fef0/0x46f20c/0x47014d mov ecx,[e+0x1f4]`，基址恒=esi+0x6104 ⇒ 真实绝对 0x62F8，落在 m_ScrollHB(0x6284,160B) 内部 +0x74；不是 PropUI 直属成员。",
+   "type": "int"
   },
   "0x1f8": {
-   "name": "m_nTodo_1F8",
-   "type": "int",
-   "source": "边界定界20261128(#79)：命中 `0x46fc33 cmp edi,[ebp+0x1f8]`/`0x46fee8`/`0x470145`，基址恒=esi+0x6104 ⇒ 真实绝对 0x62FC，m_ScrollHB 内部 +0x78，与 0x1f4 成对（上界比较）；不是 PropUI 直属成员。",
-   "evidence_level": "unverified",
    "access_spectrum": "zero_access",
-   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。",
+   "evidence_level": "unverified",
+   "name": "m_nTodo_1F8",
+   "source": "边界定界20261128(#79)：命中 `0x46fc33 cmp edi,[ebp+0x1f8]`/`0x46fee8`/`0x470145`，基址恒=esi+0x6104 ⇒ 真实绝对 0x62FC，m_ScrollHB 内部 +0x78，与 0x1f4 成对（上界比较）；不是 PropUI 直属成员。",
+   "type": "int"
   },
   "0x22c": {
-   "name": "m_nTodo_22C",
-   "type": "int",
-   "source": "边界定界20261128(#79)：20+ 条方法跨度内 0 命中；历史「1 ref」是立即数 0x22c 误配 ⇒ 缺任何访问证据，留白。",
-   "evidence_level": "unverified",
    "access_spectrum": "zero_access",
-   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。",
+   "evidence_level": "unverified",
+   "name": "m_nTodo_22C",
+   "source": "边界定界20261128(#79)：20+ 条方法跨度内 0 命中；历史「1 ref」是立即数 0x22c 误配 ⇒ 缺任何访问证据，留白。",
+   "type": "int"
   },
   "0x258": {
-   "name": "m_nTodo_258",
-   "type": "int",
-   "source": "边界定界20261128(#79)：方法跨度内 0 命中，无 ctor 写点 ⇒ 留白。",
-   "evidence_level": "unverified",
    "access_spectrum": "zero_access",
-   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。",
+   "evidence_level": "unverified",
+   "name": "m_nTodo_258",
+   "source": "边界定界20261128(#79)：方法跨度内 0 命中，无 ctor 写点 ⇒ 留白。",
+   "type": "int"
   },
   "0x260": {
-   "name": "m_nTodo_260",
-   "type": "int",
-   "source": "边界定界20261128(#79)：命中 `0x46ff1d fild DWORD [eax+0x260]`、`0x46ff66 [edx+0x260]` 等，eax/edx 来自 `[esi+0x4008]`（m_pBuyListBase 的元素指针）⇒ 0x260 是堆列表元素结构的字段，不是 PropUI 成员；本偏移不成立。",
-   "evidence_level": "unverified",
    "access_spectrum": "zero_access",
-   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。",
+   "evidence_level": "unverified",
+   "name": "m_nTodo_260",
+   "source": "边界定界20261128(#79)：命中 `0x46ff1d fild DWORD [eax+0x260]`、`0x46ff66 [edx+0x260]` 等，eax/edx 来自 `[esi+0x4008]`（m_pBuyListBase 的元素指针）⇒ 0x260 是堆列表元素结构的字段，不是 PropUI 成员；本偏移不成立。",
+   "type": "int"
   },
   "0x264": {
+   "evidence_level": "unverified",
    "name": "m_szItemTextA",
-   "type": "char[64]",
    "source": "正名20261120(R5第三批): OnMessage: lstrlenA((LPCSTR)&m_nTodo_264) 字符串直证 | 原 m_nTodo_264",
-   "evidence_level": "unverified"
+   "type": "char[64]"
   },
   "0x2d0": {
-   "name": "m_nTodo_2D0",
-   "type": "int",
-   "source": "边界定界20261128(#79)：命中 `[edi+0x2d0]`，edi=esi+0x65cc ⇒ 真实绝对 0x689c=ml_ListProp+0x428；写入常量 0x20(InitUI)/0x18(InitPlayerList)，属 UIListBox 布局参数，不是 PropUI 直属成员。",
-   "evidence_level": "unverified",
    "access_spectrum": "zero_access",
-   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。",
+   "evidence_level": "unverified",
+   "name": "m_nTodo_2D0",
+   "source": "边界定界20261128(#79)：命中 `[edi+0x2d0]`，edi=esi+0x65cc ⇒ 真实绝对 0x689c=ml_ListProp+0x428；写入常量 0x20(InitUI)/0x18(InitPlayerList)，属 UIListBox 布局参数，不是 PropUI 直属成员。",
+   "type": "int"
   },
   "0x2d4": {
-   "name": "m_nTodo_2D4",
-   "type": "int",
-   "source": "边界定界20261128(#79)：同基址 ⇒ 真实 0x68a0=ml_ListProp+0x42C；常量 0x10/0x28 与 0x2d0 成对，属 UIListBox 布局参数。",
-   "evidence_level": "unverified",
    "access_spectrum": "zero_access",
-   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。",
+   "evidence_level": "unverified",
+   "name": "m_nTodo_2D4",
+   "source": "边界定界20261128(#79)：同基址 ⇒ 真实 0x68a0=ml_ListProp+0x42C；常量 0x10/0x28 与 0x2d0 成对，属 UIListBox 布局参数。",
+   "type": "int"
   },
   "0x2d8": {
-   "name": "m_nTodo_2D8",
-   "type": "int",
-   "source": "边界定界20261128(#79)：`0x46d36b mov [edi+0x2d8],ebx` 清零，edi=esi+0x65cc ⇒ 真实 0x68a4=ml_ListProp+0x430。",
-   "evidence_level": "unverified",
    "access_spectrum": "zero_access",
-   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。",
+   "evidence_level": "unverified",
+   "name": "m_nTodo_2D8",
+   "source": "边界定界20261128(#79)：`0x46d36b mov [edi+0x2d8],ebx` 清零，edi=esi+0x65cc ⇒ 真实 0x68a4=ml_ListProp+0x430。",
+   "type": "int"
   },
   "0x2dc": {
-   "name": "m_nTodo_2DC",
-   "type": "int",
-   "source": "边界定界20261128(#79)：`0x46d371` 清零、`0x4706b7/0x470702` 读，基址 esi+0x65cc ⇒ 真实 0x68a8=ml_ListProp+0x434。",
-   "evidence_level": "unverified",
    "access_spectrum": "zero_access",
-   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。",
+   "evidence_level": "unverified",
+   "name": "m_nTodo_2DC",
+   "source": "边界定界20261128(#79)：`0x46d371` 清零、`0x4706b7/0x470702` 读，基址 esi+0x65cc ⇒ 真实 0x68a8=ml_ListProp+0x434。",
+   "type": "int"
   },
   "0x2e0": {
-   "name": "m_nTodo_2E0",
-   "type": "int",
-   "source": "边界定界20261128(#79)：`0x46e463 mov BYTE [edi+0x2e0],cl` 等三处字节访问，基址 esi+0x65cc ⇒ 真实 0x68ac=ml_ListProp+0x438，字节字段属 UIListBox（作 PalScript::OpenScript 的 pData 实参）。",
-   "evidence_level": "unverified",
    "access_spectrum": "zero_access",
-   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。",
+   "evidence_level": "unverified",
+   "name": "m_nTodo_2E0",
+   "source": "边界定界20261128(#79)：`0x46e463 mov BYTE [edi+0x2e0],cl` 等三处字节访问，基址 esi+0x65cc ⇒ 真实 0x68ac=ml_ListProp+0x438，字节字段属 UIListBox（作 PalScript::OpenScript 的 pData 实参）。",
+   "type": "int"
   },
   "0x320": {
+   "access_spectrum": "zero_access",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。",
+   "evidence_level": "unverified",
    "name": "m_nTodo_320",
-   "type": "int",
    "source": "边界定界20261128(#79)：方法跨度内 0 命中 ⇒ 留白。",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access",
-   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
-  },
-  "0x43c": {
-   "name": "m_SubTitleBBTY",
-   "type": "void *",
-   "source": "正名20261120(R5第三批): Init: UITitle_BBTY::CreateFromScript cast(子对象) | 原 m_nTodo_43C",
-   "evidence_level": "unverified"
-  },
-  "0x48c": {
-   "name": "m_nTodo_48C",
-   "type": "int",
-   "source": "边界定界20261128(#79)：`0x46e217 mov DWORD [edi+0x48c],0xfffffffa`，edi=esi+0x6104 ⇒ 真实 0x6590=ml_ListProp+0x11C。",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access",
-   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
-  },
-  "0x490": {
-   "name": "m_nTodo_490",
-   "type": "int",
-   "source": "边界定界20261128(#79)：`0x46e221 mov [edi+0x490],0xa`，基址 0x6104 ⇒ 真实 0x6594=ml_ListProp+0x120，与 0x48c 成对。",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access",
-   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
-  },
-  "0x564": {
-   "name": "m_szItemTextB",
-   "type": "char[64]",
-   "source": "正名20261120(R5第三批): OnMessage lstrlenA 字符串直证 | 原 m_nTodo_564",
-   "evidence_level": "unverified"
-  },
-  "0x864": {
-   "name": "m_szItemTextC",
-   "type": "char[64]",
-   "source": "正名20261120(R5第三批): OnMessage lstrlenA 字符串直证 | 原 m_nTodo_864",
-   "evidence_level": "unverified"
-  },
-  "0x1118": {
-   "name": "m_nTodo_1118",
-   "type": "int",
-   "source": "边界定界20261128(#79)：方法跨度内 0 命中 ⇒ 留白。",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access",
-   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
+   "type": "int"
   },
   "0x3648": {
-   "name": "m_nTodo_3648",
-   "type": "int",
-   "source": "边界定界20261128(#79)：`0x46d17a lea ecx,[ebp+0x3648]` 而 ebp=esi+0x58（m_PropData 基）⇒ 真实绝对 0x36A0；下一个 DWORD 0x36A4 已是 m_nBuyListCap ⇒ 本偏移是基址 0x58 漏加产生的折算值，不是独立成员。",
-   "evidence_level": "unverified",
    "access_spectrum": "zero_access",
-   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。",
+   "evidence_level": "unverified",
+   "name": "m_nTodo_3648",
+   "source": "边界定界20261128(#79)：`0x46d17a lea ecx,[ebp+0x3648]` 而 ebp=esi+0x58（m_PropData 基）⇒ 真实绝对 0x36A0；下一个 DWORD 0x36A4 已是 m_nBuyListCap ⇒ 本偏移是基址 0x58 漏加产生的折算值，不是独立成员。",
+   "type": "int"
   },
   "0x3650": {
-   "name": "m_nTodo_3650",
-   "type": "int",
-   "source": "边界定界20261128(#79)：`0x46d196 lea edi,[ebp+0x3650]`，ebp=esi+0x58 ⇒ 真实 0x36A8（m_nBuyListCap 之后 4B）；decomp 里 `*(&m_nTodo_3650+20)=0` 也指向 0x36A0 一线，属基址折算产物。",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。",
    "evidence_level": "unverified",
-   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
+   "name": "m_nTodo_3650",
+   "source": "边界定界20261128(#79)：`0x46d196 lea edi,[ebp+0x3650]`，ebp=esi+0x58 ⇒ 真实 0x36A8（m_nBuyListCap 之后 4B）；decomp 里 `*(&m_nTodo_3650+20)=0` 也指向 0x36A0 一线，属基址折算产物。",
+   "type": "int"
   },
   "0x36a4": {
+   "evidence_level": "unverified",
    "name": "m_nBuyListCap",
-   "type": "int",
    "source": "正名20261120(R5第三批): OnMessage: operator new(4*count)+memset——购买列表容量 | 原 m_nTodo_36A4",
-   "evidence_level": "unverified"
+   "type": "int"
   },
   "0x3c90": {
-   "name": "m_nTodo_3C90",
-   "type": "int",
-   "source": "边界定界20261128(#79)：`0x46d1b7 lea edi,[ebp+0x3c90]`，ebp=esi+0x58 ⇒ 真实 0x3CE8；该处 `memset(...,0x640)` 覆盖 0x3CE8..0x4328 与 m_bSelFlags@0x42D0 重叠 ⇒ 边界未闭合，需新探针（见文档 §3）。",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。",
    "evidence_level": "unverified",
-   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
+   "name": "m_nTodo_3C90",
+   "source": "边界定界20261128(#79)：`0x46d1b7 lea edi,[ebp+0x3c90]`，ebp=esi+0x58 ⇒ 真实 0x3CE8；该处 `memset(...,0x640)` 覆盖 0x3CE8..0x4328 与 m_bSelFlags@0x42D0 重叠 ⇒ 边界未闭合，需新探针（见文档 §3）。",
+   "type": "int"
   },
   "0x4008": {
+   "evidence_level": "unverified",
    "name": "m_pBuyListBase",
-   "type": "int",
    "source": "正名20261120(R5第三批): OnMessage 20处: 列表基指针(m_Sum 累加算术主数据) | 原 m_nTodo_4008",
-   "evidence_level": "unverified"
+   "type": "int"
   },
   "0x42d0": {
+   "evidence_level": "unverified",
    "name": "m_bSelFlags",
-   "type": "int",
    "source": "正名20261120(R5第三批): DisplayItemInfo: m_ListSelNum[i]>0 逐字节写 | 原 m_nTodo_42D0",
-   "evidence_level": "unverified"
+   "type": "int"
+  },
+  "0x43c": {
+   "evidence_level": "unverified",
+   "name": "m_SubTitleBBTY",
+   "source": "正名20261120(R5第三批): Init: UITitle_BBTY::CreateFromScript cast(子对象) | 原 m_nTodo_43C",
+   "type": "void *"
+  },
+  "0x44b8": {
+   "evidence_level": "unverified",
+   "name": "p_DealData",
+   "source": "annotation",
+   "type": "PlayerItem *"
+  },
+  "0x44bc": {
+   "evidence_level": "unverified",
+   "name": "buf",
+   "source": "annotation",
+   "type": "char[256]"
+  },
+  "0x45bc": {
+   "evidence_level": "unverified",
+   "name": "remarkbuf",
+   "source": "annotation",
+   "type": "char[256]"
+  },
+  "0x46bc": {
+   "evidence_level": "unverified",
+   "name": "m_SelNum",
+   "source": "annotation",
+   "type": "int"
+  },
+  "0x46c0": {
+   "evidence_level": "unverified",
+   "name": "m_ListSelNum",
+   "source": "annotation",
+   "type": "int *"
+  },
+  "0x46c4": {
+   "evidence_level": "unverified",
+   "name": "m_MaxNum",
+   "source": "annotation",
+   "type": "int *"
+  },
+  "0x46c8": {
+   "evidence_level": "unverified",
+   "name": "m_x",
+   "source": "annotation",
+   "type": "int"
+  },
+  "0x46cc": {
+   "evidence_level": "unverified",
+   "name": "m_y",
+   "source": "annotation",
+   "type": "int"
+  },
+  "0x46d0": {
+   "evidence_level": "unverified",
+   "name": "m_Sum",
+   "source": "annotation",
+   "type": "int"
+  },
+  "0x46d4": {
+   "evidence_level": "unverified",
+   "name": "i",
+   "source": "annotation",
+   "type": "int"
+  },
+  "0x46d8": {
+   "evidence_level": "unverified",
+   "name": "j",
+   "source": "annotation",
+   "type": "int"
+  },
+  "0x46dc": {
+   "evidence_level": "unverified",
+   "name": "_isCreatable",
+   "source": "annotation",
+   "type": "unsigned char"
+  },
+  "0x46e0": {
+   "evidence_level": "unverified",
+   "name": "m_Frame",
+   "source": "annotation",
+   "type": "UIStatic"
   },
   "0x4778": {
+   "evidence_level": "unverified",
    "name": "m_EmbedUI3DCtrl",
-   "type": "int",
    "source": "ida_gap_4refs;A:decomp_batch_rename_usage_pattern",
-   "evidence_level": "unverified"
+   "type": "int"
+  },
+  "0x4780": {
+   "evidence_level": "unverified",
+   "name": "m_FrameBar",
+   "source": "annotation",
+   "type": "UIFlexBar"
+  },
+  "0x47d4": {
+   "evidence_level": "unverified",
+   "name": "m_Flag",
+   "source": "annotation",
+   "type": "UIStatic"
+  },
+  "0x48": {
+   "evidence_level": "unverified",
+   "name": "bkWndX",
+   "source": "annotation",
+   "type": "int"
   },
   "0x486c": {
-   "name": "m_nTodo_486C",
-   "type": "int",
-   "source": "边界定界20261128(#79)：`0x46ea84 mov [esi+0x486c],ecx`，esi=this ⇒ 绝对 0x486C 落在 m_Flag(UIStatic,0x47D4,160B) 内部 +0x98，属 UIStatic 运行期字段，不是 PropUI 直属成员。",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。",
    "evidence_level": "unverified",
-   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
+   "name": "m_nTodo_486C",
+   "source": "边界定界20261128(#79)：`0x46ea84 mov [esi+0x486c],ecx`，esi=this ⇒ 绝对 0x486C 落在 m_Flag(UIStatic,0x47D4,160B) 内部 +0x98，属 UIStatic 运行期字段，不是 PropUI 直属成员。",
+   "type": "int"
   },
   "0x4870": {
-   "name": "m_nTodo_4870",
-   "type": "int",
-   "source": "边界定界20261128(#79)：`0x46ea90 mov [esi+0x4870],eax` ⇒ 绝对 0x4870=m_Flag+0x9C，同属 UIStatic 内部字段。",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。",
    "evidence_level": "unverified",
-   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。"
+   "name": "m_nTodo_4870",
+   "source": "边界定界20261128(#79)：`0x46ea90 mov [esi+0x4870],eax` ⇒ 绝对 0x4870=m_Flag+0x9C，同属 UIStatic 内部字段。",
+   "type": "int"
+  },
+  "0x4874": {
+   "evidence_level": "unverified",
+   "name": "m_OutFrameT",
+   "source": "annotation",
+   "type": "UIStatic"
+  },
+  "0x48c": {
+   "access_spectrum": "zero_access",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。",
+   "evidence_level": "unverified",
+   "name": "m_nTodo_48C",
+   "source": "边界定界20261128(#79)：`0x46e217 mov DWORD [edi+0x48c],0xfffffffa`，edi=esi+0x6104 ⇒ 真实 0x6590=ml_ListProp+0x11C。",
+   "type": "int"
+  },
+  "0x490": {
+   "access_spectrum": "zero_access",
+   "boundary_note": "#79 对象边界定界：基址折算结论见 source；本偏移不作为成员语义依据，未改名。",
+   "evidence_level": "unverified",
+   "name": "m_nTodo_490",
+   "source": "边界定界20261128(#79)：`0x46e221 mov [edi+0x490],0xa`，基址 0x6104 ⇒ 真实 0x6594=ml_ListProp+0x120，与 0x48c 成对。",
+   "type": "int"
+  },
+  "0x4914": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "m_OutFrameR",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "UIStatic"
+  },
+  "0x49b4": {
+   "evidence_level": "unverified",
+   "name": "m_OutFrameL",
+   "source": "annotation",
+   "type": "UIStatic"
+  },
+  "0x4a54": {
+   "evidence_level": "unverified",
+   "name": "m_OutFrameB",
+   "source": "annotation",
+   "type": "UIStatic"
+  },
+  "0x4af4": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "mb_ExitRc",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "tagRECT"
+  },
+  "0x4b04": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "mb_Exit",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "UIButton"
+  },
+  "0x4c": {
+   "evidence_level": "unverified",
+   "name": "bkWndY",
+   "source": "annotation",
+   "type": "int"
+  },
+  "0x4c5c": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "m_ani",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "UIAnimateCtrl"
+  },
+  "0x4d00": {
+   "evidence_level": "unverified",
+   "name": "m_Role",
+   "source": "annotation",
+   "type": "UIStatic[5]"
+  },
+  "0x50": {
+   "evidence_level": "unverified",
+   "name": "m_ListWidth",
+   "source": "annotation",
+   "type": "int"
+  },
+  "0x5020": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "m_RoleRc",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "tagRECT[5]"
+  },
+  "0x5070": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "RoleX",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "int"
+  },
+  "0x5074": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "RoleY",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "int"
+  },
+  "0x5078": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "HeadW",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "int"
+  },
+  "0x507c": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "HeadH",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "int"
+  },
+  "0x5080": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "m_Is",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "unsigned char[5]"
+  },
+  "0x5088": {
+   "evidence_level": "unverified",
+   "name": "m_Msg",
+   "source": "annotation",
+   "type": "MUIDialog"
+  },
+  "0x54": {
+   "evidence_level": "unverified",
+   "name": "m_ListHeight",
+   "source": "annotation",
+   "type": "int"
   },
   "0x559c": {
+   "evidence_level": "unverified",
    "name": "m_EmbedSubPanel",
-   "type": "int",
    "source": "ida_gap_3refs;A:decomp_batch_rename_usage_pattern",
-   "evidence_level": "unverified"
+   "type": "int"
+  },
+  "0x55f0": {
+   "evidence_level": "unverified",
+   "name": "m_3DObj",
+   "source": "annotation",
+   "type": "UI3DCtrl"
+  },
+  "0x564": {
+   "evidence_level": "unverified",
+   "name": "m_szItemTextB",
+   "source": "正名20261120(R5第三批): OnMessage lstrlenA 字符串直证 | 原 m_nTodo_564",
+   "type": "char[64]"
+  },
+  "0x5724": {
+   "evidence_level": "unverified",
+   "name": "m_Dlg",
+   "source": "annotation",
+   "type": "UIStatic"
+  },
+  "0x57c4": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "m_DlgRc",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "tagRECT"
+  },
+  "0x57d4": {
+   "evidence_level": "unverified",
+   "name": "m_TalkFrame",
+   "source": "annotation",
+   "type": "UIStatic"
+  },
+  "0x58": {
+   "evidence_level": "unverified",
+   "name": "m_PropData",
+   "source": "annotation",
+   "type": "st_Manager"
+  },
+  "0x5874": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "m_Ready",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "UIStatic"
+  },
+  "0x5914": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "m_ReadyRc",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "tagRECT"
+  },
+  "0x5924": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "m_ListFrame",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "UIStatic"
+  },
+  "0x59c4": {
+   "evidence_level": "unverified",
+   "name": "m_ListGrid",
+   "source": "annotation",
+   "type": "UIStatic[14]"
+  },
+  "0x6284": {
+   "evidence_level": "unverified",
+   "name": "m_ScrollHB",
+   "source": "annotation",
+   "type": "UIStatic"
+  },
+  "0x6324": {
+   "evidence_level": "unverified",
+   "name": "m_EquipFlag",
+   "source": "annotation",
+   "type": "UIStatic"
+  },
+  "0x63c4": {
+   "evidence_level": "unverified",
+   "name": "m_ListPropTitle",
+   "source": "annotation",
+   "type": "UIStatic"
+  },
+  "0x6464": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "m_ListPropTitleRc",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "tagRECT"
+  },
+  "0x6474": {
+   "evidence_level": "unverified",
+   "name": "ml_ListProp",
+   "source": "annotation",
+   "type": "UIListBox"
   },
   "0x6950": {
+   "evidence_level": "unverified",
    "name": "m_nCaptionOverlay",
-   "type": "int",
    "source": "A:decomp_UICaption_SetEnable_cast_embed_caption",
-   "evidence_level": "unverified"
+   "type": "int"
+  },
+  "0x697c": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "ml_ListPropRc",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "tagRECT"
+  },
+  "0x698c": {
+   "evidence_level": "unverified",
+   "name": "m_btnGroup",
+   "source": "annotation",
+   "type": "BtnGroup"
+  },
+  "0x6c70": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "m_ctrlTime",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "float"
+  },
+  "0x6c74": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "m_bCanUpdate1",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "unsigned char"
+  },
+  "0x6c75": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "m_bCanUpdate2",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "unsigned char"
+  },
+  "0x6c78": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "m_PropRemarkBk",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "UIStatic"
+  },
+  "0x6d18": {
+   "evidence_level": "unverified",
+   "name": "m_PropRemark",
+   "source": "annotation",
+   "type": "UIStatic"
+  },
+  "0x6db8": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "m_PropAtt",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "UIStatic"
+  },
+  "0x6e58": {
+   "evidence_level": "unverified",
+   "name": "m_MoneyRemark",
+   "source": "annotation",
+   "type": "UIStatic"
+  },
+  "0x6ef8": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "m_MoneyRc",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "tagRECT"
+  },
+  "0x6f08": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "m_SumProp",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "UIStatic"
+  },
+  "0x6fa8": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "m_SumRc",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "tagRECT"
+  },
+  "0x6fb8": {
+   "evidence_level": "unverified",
+   "name": "mb_OK",
+   "source": "annotation",
+   "type": "UIButton"
+  },
+  "0x7110": {
+   "access_spectrum": "zero_access",
+   "evidence_level": "unverified",
+   "name": "mb_OKRc",
+   "source": "annotation | 零访问分型20261120: PropUI 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+   "type": "tagRECT"
+  },
+  "0x864": {
+   "evidence_level": "unverified",
+   "name": "m_szItemTextC",
+   "source": "正名20261120(R5第三批): OnMessage lstrlenA 字符串直证 | 原 m_nTodo_864",
+   "type": "char[64]"
   }
  },
  "methods": {
   "0x00452670": {
+   "evidence_level": "unverified",
    "name": "Init",
-   "evidence_level": "unverified",
    "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
     "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
+    "varargs": false
    }
-  },
-  "0x0046d4e0": {
-   "name": "~PropUI",
-   "type": "skip",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
-   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 ctor 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 ~PropUI。refs: ??3@YAXPAX@Z Destroy ?_UIFrameWnd@UIFrameWnd@@QAEXXZ ?Destroy2@UICaption@@QAEXXZ ?DeleteRo",
-   "evidence_level": "A",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=~PropUI(??1/??_G析构族); decomp文件=PropUI_~PropUIvoid_0046d4e0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
-  "0x0046d140": {
-   "name": "InitUI",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x0046ecc0": {
-   "name": "DisplayItemInfo",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x0046f620": {
-   "name": "Update",
-   "ordinal": 2,
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "BOOL",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": null
-     },
-     {
-      "type": "int",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": "C9级联正名20261116: slot2位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名Update(基类同槽); 原名HandleInput=体读数命名 | 链约束统一20261117→BOOL: UIWnd::Update体return v6==0计算值(BOOL)+override一致约束 | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x0043bbc0",
-   "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x0043bbc0(UIFrameWnd)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x0046f650": {
-   "name": "OnMessage",
-   "ordinal": 6,
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "arg0"
-     },
-     {
-      "type": "unsigned int",
-      "name": "nVal"
-     },
-     {
-      "type": "int",
-      "name": "dwVal"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": " | C9sig基锚定20261117→int __thiscall(int arg0, unsigned int nVal, int dwVal)(基=UIWnd) | C9name定谳20261117→OnMessage: 体尾default: return UIWnd::OnMessage(this,...)+switch dispatch铁证; 原名InitListUI留档 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 标签基锚20261117→int __thiscall(int arg0, int nVal, int dwVal) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x00445d10",
-   "flags_evidence": "同名+同归一签名(int,unsignedint,int)+基槽0x00445d10(UIWnd)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un"
   },
   "0x0045b200": {
-   "name": "ShowCategory0",
    "evidence_level": "unverified",
+   "name": "ShowCategory0",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "unsigned __int8",
-      "name": "pData"
+      "name": "pData",
+      "type": "unsigned __int8"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(ShowCategory0): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
   },
   "0x0045b320": {
-   "name": "ShowCategory1",
    "evidence_level": "unverified",
+   "name": "ShowCategory1",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "unsigned __int8",
-      "name": "pData"
+      "name": "pData",
+      "type": "unsigned __int8"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(ShowCategory1): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
   },
   "0x0045b440": {
-   "name": "ShowCategory2",
    "evidence_level": "unverified",
+   "name": "ShowCategory2",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "unsigned __int8",
-      "name": "pData"
+      "name": "pData",
+      "type": "unsigned __int8"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(ShowCategory2): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
   },
   "0x0045b560": {
-   "name": "ShowCategory3",
    "evidence_level": "unverified",
+   "name": "ShowCategory3",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "unsigned __int8",
-      "name": "pData"
+      "name": "pData",
+      "type": "unsigned __int8"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(ShowCategory3): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
   },
   "0x0045b680": {
-   "name": "ShowCategory4",
    "evidence_level": "unverified",
+   "name": "ShowCategory4",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "unsigned __int8",
-      "name": "pData"
+      "name": "pData",
+      "type": "unsigned __int8"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(ShowCategory4): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
   },
-  "0x0046dd10": {
-   "name": "UpdateItemList",
+  "0x0046d140": {
    "evidence_level": "unverified",
+   "name": "InitUI",
    "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "const void *",
-      "name": "arg0"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x0046df40": {
-   "name": "InitPlayerList",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(InitPlayerList): int(int,int); 原注解无"
-  },
-  "0x0046ec30": {
-   "name": "SetSlotLock",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetSlotLock): int(int,int); 原注解无"
-  },
-  "0x0046ec50": {
-   "name": "CheckMode",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "bool",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "unsigned int",
-      "name": "dwVal"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x0046ec70": {
-   "name": "SetSceneStates",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "unsigned char",
-      "name": "pData"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetSceneStates): int(int,unsigned int); 原注解2026-11-18 mangle硬真值定谳(HE): int(unsigned"
-  },
-  "0x0046f160": {
-   "name": "UpdateCaptions",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    }
   },
-  "0x0046f300": {
-   "name": "UpdateItemDetail",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nItemIdx"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(UpdateItemDetai"
-  },
-  "0x00521a50": {
-   "name": "SetPendingMessage",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "char",
-      "name": "msg"
-     },
-     {
-      "type": "int",
-      "name": "wparam"
-     },
-     {
-      "type": "int",
-      "name": "lparam"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetPendingMessage): int(int,char,int,int); 原注解无"
-  },
   "0x0046d4c0": {
-   "name": "~PropUI",
-   "source": "vtable_migrated | [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=PropUI（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56B688）",
-   "ordinal": 5,
    "evidence_level": "A",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "char",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
    "flags": [
     "dtor",
     "deleting"
    ],
    "flags_evidence": "IDA名字形态=_scalar_dtor_D4C0(??1/??_G析构族); decomp文件=PropUI_scalar_dtor_D4C0void_char_0046d4c0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。",
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(_scalar_dtor_D4C0): int(int,void *,char); 原注解2026-11-18 mangle硬真值定谳(HPAXD): int(void ",
-   "reason": "[N20b 修复 20261122] 解除压制: deleted-form ABI 删除式可当定义源——??1/??_G 载体恢复(类级载体全空债务清偿)"
-  },
-  "0x0046f3d0": {
-   "name": "GetInputFlag",
-   "source": "[函数归属判定 2026-10-17·主攻点 2] 迁入 PropUI（①PropUI::HandleInput ✓ ③this[21261] 读 ✓ ⑤输入状态查询 ✓——五面满卡面证（前批 049a9ed82））——成员访问谱比对类布局 ✓ （禁止仅凭 signature this ✓ 本条为 decomp member access 证）",
-   "evidence_level": "unverified",
+   "name": "~PropUI",
+   "ordinal": 5,
+   "reason": "[N20b 修复 20261122] 解除压制: deleted-form ABI 删除式可当定义源——??1/??_G 载体恢复(类级载体全空债务清偿)",
    "sig_model": {
-    "return": "char",
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": null,
+      "type": "char"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(_scalar_dtor_D4C0): int(int,void *,char); 原注解2026-11-18 mangle硬真值定谳(HPAXD): int(void ",
+   "source": "vtable_migrated | [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=PropUI（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56B688）"
+  },
+  "0x0046d4e0": {
+   "evidence_level": "A",
+   "flags": [
+    "dtor"
+   ],
+   "flags_evidence": "IDA名字形态=~PropUI(??1/??_G析构族); decomp文件=PropUI_~PropUIvoid_0046d4e0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "name": "~PropUI",
+   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
+   "sig_model": {
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 ctor 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 ~PropUI。refs: ??3@YAXPAX@Z Destroy ?_UIFrameWnd@UIFrameWnd@@QAEXXZ ?Destroy2@UICaption@@QAEXXZ ?DeleteRo",
+   "type": "exclude"
+  },
+  "0x0046dd10": {
+   "evidence_level": "unverified",
+   "name": "UpdateItemList",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "arg0",
+      "type": "const void *"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+  },
+  "0x0046df40": {
+   "evidence_level": "unverified",
+   "name": "InitPlayerList",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nVal",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(InitPlayerList): int(int,int); 原注解无"
+  },
+  "0x0046ec30": {
+   "evidence_level": "unverified",
+   "name": "SetSlotLock",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nVal",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetSlotLock): int(int,int); 原注解无"
+  },
+  "0x0046ec50": {
+   "evidence_level": "unverified",
+   "name": "CheckMode",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "dwVal",
+      "type": "unsigned int"
+     }
+    ],
+    "pending": false,
+    "return": "bool",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+  },
+  "0x0046ec70": {
+   "evidence_level": "unverified",
+   "name": "SetSceneStates",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "pData",
+      "type": "unsigned char"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetSceneStates): int(int,unsigned int); 原注解2026-11-18 mangle硬真值定谳(HE): int(unsigned"
+  },
+  "0x0046ecc0": {
+   "evidence_level": "unverified",
+   "name": "DisplayItemInfo",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
    }
   },
+  "0x0046f160": {
+   "evidence_level": "unverified",
+   "name": "UpdateCaptions",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   }
+  },
+  "0x0046f300": {
+   "evidence_level": "unverified",
+   "name": "UpdateItemDetail",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nItemIdx",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(UpdateItemDetai"
+  },
+  "0x0046f3d0": {
+   "evidence_level": "unverified",
+   "name": "GetInputFlag",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "char",
+    "varargs": false
+   },
+   "source": "[函数归属判定 2026-10-17·主攻点 2] 迁入 PropUI（①PropUI::HandleInput ✓ ③this[21261] 读 ✓ ⑤输入状态查询 ✓——五面满卡面证（前批 049a9ed82））——成员访问谱比对类布局 ✓ （禁止仅凭 signature this ✓ 本条为 decomp member access 证）"
+  },
+  "0x0046f620": {
+   "evidence_level": "chain_unified",
+   "flags": [
+    "override"
+   ],
+   "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x0043bbc0(UIFrameWnd)注解签名匹配 2026-11-17 机械推导",
+   "name": "Update",
+   "name_note": "C9级联正名20261116: slot2位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名Update(基类同槽); 原名HandleInput=体读数命名 | 链约束统一20261117→BOOL: UIWnd::Update体return v6==0计算值(BOOL)+override一致约束 | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
+   "ordinal": 2,
+   "override_of": "0x0043bbc0",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": null,
+      "type": "int"
+     },
+     {
+      "name": null,
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "BOOL",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+  },
+  "0x0046f650": {
+   "evidence_level": "chain_unified",
+   "flags": [
+    "override"
+   ],
+   "flags_evidence": "同名+同归一签名(int,unsignedint,int)+基槽0x00445d10(UIWnd)注解签名匹配 2026-11-17 机械推导",
+   "name": "OnMessage",
+   "name_note": " | C9sig基锚定20261117→int __thiscall(int arg0, unsigned int nVal, int dwVal)(基=UIWnd) | C9name定谳20261117→OnMessage: 体尾default: return UIWnd::OnMessage(this,...)+switch dispatch铁证; 原名InitListUI留档 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 标签基锚20261117→int __thiscall(int arg0, int nVal, int dwVal) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
+   "ordinal": 6,
+   "override_of": "0x00445d10",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "arg0",
+      "type": "int"
+     },
+     {
+      "name": "nVal",
+      "type": "unsigned int"
+     },
+     {
+      "name": "dwVal",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un"
+  },
+  "0x00521a50": {
+   "evidence_level": "unverified",
+   "name": "SetPendingMessage",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "msg",
+      "type": "char"
+     },
+     {
+      "name": "wparam",
+      "type": "int"
+     },
+     {
+      "name": "lparam",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetPendingMessage): int(int,char,int,int); 原注解无"
+  },
   "0x0056b688": {
-   "name": "PropUI",
+   "evidence_level": "binary_vtable_slot",
    "flags": [
     "ctor"
    ],
-   "evidence_level": "binary_vtable_slot",
-   "source": "ctor写表普查20261116(verdict=CONFIRMED, 写表['0x0056b688'])",
    "flags_evidence": "ctor写表普查在册(census annotated=0x0056b688) 2026-11-17 机械补迁(P0-1-B缺口72类)",
+   "name": "PropUI",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": true
-   }
+    "pending": true,
+    "return": "void",
+    "varargs": false
+   },
+   "source": "ctor写表普查20261116(verdict=CONFIRMED, 写表['0x0056b688'])"
   }
  },
+ "name": "PropUI",
  "vtables": [
   {
    "addr": "0x0056b688",
@@ -1057,13 +1064,6 @@
      "name": "OnMessage"
     }
    ]
-  }
- ],
- "base_size": 72,
- "bases": [
-  {
-   "name": "UIFrameWnd",
-   "offset": 0
   }
  ]
 }

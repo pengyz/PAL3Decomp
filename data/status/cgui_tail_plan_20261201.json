@@ -1,0 +1,241 @@
+{
+ "meta": {
+  "generated_at": "2026-12-01T00:10:00+08:00",
+  "sources": [
+   "data/annotations/structs/CG_UI.json",
+   "data/annotations/structs/st_Manager.json",
+   "data/pdb/pdb_v2_export.json",
+   "asm/pal3/function_identity.json",
+   "data/status/_disasm_cache.txt",
+   "docs/audit/2026-11-30-cgui-tail-verify.md",
+   "docs/audit/2026-11-30-dealdata-hole.md"
+  ],
+  "zero_landing": true,
+  "foreign_drift": {
+   "path": "data/annotations/structs/UIButton.json",
+   "mtime": "2026-11-29T23:51:31+08:00",
+   "change": "m_bBigFont BYTE->char",
+   "touched_by_this_card": false
+  }
+ },
+ "current_state": {
+  "binary_size": 39240,
+  "hex": "0x9948",
+  "head_same": true,
+  "card_claimed_size": 39024,
+  "card_claim_delta": 216,
+  "members": 63,
+  "base": "UIFrameWnd",
+  "base_size": 72
+ },
+ "pdb_state": {
+  "binary_size": 39504,
+  "record": "non-fwdref count=109",
+  "diff": 264,
+  "diff_breakdown": {
+   "tail_gap_0x9948_to_0x9a34": 236,
+   "tail_members_0x9a34_to_0x9a50": 28
+  }
+ },
+ "members": {
+  "m_pHP": {
+   "offset": "0x218c",
+   "current_type": "UIStatic *",
+   "current_size": 4,
+   "pdb": {
+    "offset": 8588,
+    "offset_hex": "0x218c",
+    "type": "UIStatic",
+    "next_offset": "0x222c",
+    "span": 160
+   },
+   "pointer_evidence_refuted": true,
+   "recommended_type": "UIStatic",
+   "value_size_152": 152,
+   "span_left_pad": 8,
+   "size_delta_if_value": 0
+  },
+  "m_PropData": {
+   "offset": "0x55d4",
+   "current": "undeclared (hole start)",
+   "pdb_type": "st_Manager",
+   "pdb_size": 17504,
+   "pdb_next": "0x9a34",
+   "annotation_st_Manager_size": 244,
+   "conflict_with_task": 122
+  },
+  "tail": {
+   "end": "0x9a50",
+   "members": [
+    {
+     "name": "bUseKeyLocked",
+     "offset": "0x9a34",
+     "type": "unsigned char",
+     "size": 1
+    },
+    {
+     "name": "m_nPropNum",
+     "offset": "0x9a38",
+     "type": "unsigned int[20]",
+     "size": 20
+    },
+    {
+     "name": "m_dwCurPropID",
+     "offset": "0x9a4c",
+     "type": "unsigned long",
+     "size": 4
+    }
+   ]
+  }
+ },
+ "evidence": [
+  {
+   "id": "E1",
+   "va": "0x442e2a",
+   "text": "mov DWORD PTR [esi+0x9c],eax",
+   "owner": "CCBResultWindow",
+   "role": "annotation 把这条当 CG_UI m_pHP=0 的 A 级证据；实际 esi+0x9c 是 CCBResultWindow 自身 m_pHP，既非 CG_UI 也非 0x218c",
+   "verdict": "refutes-pointer-evidence"
+  },
+  {
+   "id": "E2",
+   "va": "0x44ce00",
+   "text": "mov ecx,DWORD PTR [edx+ebx*1+0x218c]",
+   "owner": "RoleSystem",
+   "role": "0x218c 在 RoleSystem 的数组/结构上，不是 CG_UI",
+   "verdict": "not-cgui"
+  },
+  {
+   "id": "E3",
+   "va": "0x44d105",
+   "text": "mov DWORD PTR [esi+0x218c],eax",
+   "owner": "UIEmote",
+   "role": "写 4B 到 +0x218c 属 UIEmote 自己",
+   "verdict": "not-cgui"
+  },
+  {
+   "id": "E4",
+   "va": "0x44d6d1",
+   "text": "mov edx,DWORD PTR [esi+0x218c]",
+   "owner": "UIGameOver",
+   "role": "读 4B 属 UIGameOver",
+   "verdict": "not-cgui"
+  },
+  {
+   "id": "E5",
+   "va": "0x44d718",
+   "text": "fstp DWORD PTR [esi+0x2194]",
+   "owner": "UIGameOver",
+   "role": "+0x2194 是 UIGameOver 的 float，不证明 CG_UI 值布局",
+   "verdict": "not-cgui"
+  },
+  {
+   "id": "E6",
+   "va": "0x448003",
+   "text": "mov BYTE PTR [esi+0x2198],bl",
+   "owner": "CCBUIPanel",
+   "role": "+0x2198 属 CCBUIPanel",
+   "verdict": "not-cgui"
+  },
+  {
+   "id": "E7",
+   "va": "0x4572a8",
+   "text": "lea ecx,[esi+0xc837c]",
+   "owner": "DealData ctor",
+   "role": "st_Manager StoreID 容量字段所在区（ebp/esi+0xc837c）；PAL3 可证区到 +0x1eb8，不能扩到 PDB 0x4460",
+   "verdict": "tail-evidence-limits"
+  },
+  {
+   "id": "E8",
+   "va": "0x457cd4",
+   "text": "cmp DWORD PTR [ebp+0xc837c],0xc8",
+   "owner": "DealData::LoadStoreConfig",
+   "role": "容量200，确认 st_Manager 前缀区，但后续232B+无逐字段证据",
+   "verdict": "tail-evidence-limits"
+  }
+ ],
+ "cgui_specific_evidence": {
+  "0x218c_in_cgui_methods": 0,
+  "tail_offsets_0x9a34_0x9a38_0x9a4c_in_cgui": 0,
+  "note": "disasm_cache 全 .text 扫 CG_UI 方法范围（identity 无 CG_UI 方法行，故无法按类归属扫）⇒ 0 命中不能证明「未使用」，只能证明「无直接指令证据」；m_pHP 类型判定据 PDB 结构 + 现有 pointer 证据被证伪"
+ },
+ "candidates": [
+  {
+   "id": "A",
+   "name": "m_pHP 改 UIStatic 值成员（推荐）",
+   "changes": [
+    "type: UIStatic * -> UIStatic",
+    "offset 0x218c 不变"
+   ],
+   "binary_size": "39240 不变",
+   "span": "0x218c..0x222c=160；值152+8B pad",
+   "impact": "无按值内联者；CG_UI 仅 CG_Entry::m_pUI 指针引用；C10 布局不变",
+   "risk": "若生成代码有 m_pHP-> 用法会编译报错——全库 grep pal3/src 只有 CCBResultWindow::m_pHP，CG_UI 无用法",
+   "reason": "pointer 证据被 E1 证伪；PDB 明确 UIStatic（值）；现有160B槽位已容纳152B"
+  },
+  {
+   "id": "B",
+   "name": "保持指针，binary_size 扩到 39504",
+   "changes": [
+    "m_pHP 保持 UIStatic *",
+    "声明 m_PropData st_Manager 17504B",
+    "补 bUseKeyLocked/m_nPropNum/m_dwCurPropID"
+   ],
+   "binary_size": "39504",
+   "impact": "st_Manager 17504 与 #122 冲突；CG_UI 无内联者，传递影响局部",
+   "risk": "PAL3 侧 st_Manager 仅证到 +0x1eb8(7864B)，232B 后半无字段证据；等于用 PDB 数字凑 size",
+   "reason": "reject：违反 #122 硬约束，证据不足"
+  }
+ ],
+ "inlining": {
+  "by_value": false,
+  "pointer_holder": "CG_Entry::m_pUI @0x8 (CG_UI *)",
+  "other_value_members": 0,
+  "impact": "无内联者，改动局部"
+ },
+ "landing_plan": [
+  {
+   "step": 1,
+   "action": "把 CG_UI.json 0x218c m_pHP 的 type 改为 UIStatic（去 *）",
+   "size_delta": 0,
+   "gate": "改后 offsets 0x222c 及以后不变；check_annotations 布局 PASS"
+  },
+  {
+   "step": 2,
+   "action": "不改 binary_size（保持39240）",
+   "size_delta": 0,
+   "gate": "C10 无新增；compile_regression 不退化"
+  },
+  {
+   "step": 3,
+   "action": "st_Manager/m_PropData 尾部维持现状，等 #122 的 PAL3 侧逐字段证据",
+   "size_delta": 0,
+   "gate": "#122 结论不变"
+  },
+  {
+   "step": 4,
+   "action": "如未来 #122 被推翻并有 PAL3 证据声明 st_Manager17504，再把 binary_size 改39504 并补3个尾成员",
+   "size_delta": 264,
+   "gate": "需 lead 裁决；本卡不做"
+  }
+ ],
+ "rollback": {
+  "point": "type 改回 UIStatic *；binary_size 未动，无需回滚尺寸",
+  "command": "git checkout -- data/annotations/structs/CG_UI.json（仅在落地卡执行）"
+ },
+ "task_122_alignment": {
+  "st_Manager_size": 244,
+  "changed_by_this_card": false,
+  "pdb_17504_adopted": false,
+  "conflict": false,
+  "note": "264B 尾部属 st_Manager 域，本卡不改"
+ },
+ "card_discrepancy": {
+  "claimed_current": 39024,
+  "actual_current": 39240,
+  "claimed_delta_to_39504": 480,
+  "actual_pdb_diff": 264,
+  "unexplained": 216,
+  "note": "39024 在盘与 HEAD 均不存在；480=264+216，216 无成员可解释。本卡按盘上39240 设计，39024→39504 的卡面口径需 lead 修订或书面豁免"
+ }
+}

@@ -74,7 +74,24 @@ def load_entries():
                 # (??1+??_G+多态链), flags含deleting∨declaration_only 的成员不参与
                 # same_name/cxx_rule 计数 (与 check_annotations C8 豁免同律)
                 _fl = m.get('flags') or []
-                if 'deleting' in _fl or m.get('declaration_only'):
+                _plan_decl = set()
+                for _nm in ('entity_decisions', 'external_exclusions'):
+                    try:
+                        _rows = json.load(open(ROOT / 'data' / 'annotations' / 'decompile_plan' / (_nm + '.json'), encoding='utf-8'))
+                    except Exception:
+                        continue
+                    for _r in (_rows or []):
+                        if isinstance(_r, dict) and _r.get('reason') == 'declaration_only':
+                            try:
+                                _plan_decl.add(int(str(_r.get('va')), 16))
+                            except (ValueError, TypeError):
+                                pass
+                _is_decl = False
+                try:
+                    _is_decl = int(str(addr), 16) in _plan_decl
+                except (ValueError, TypeError):
+                    pass
+                if 'deleting' in _fl or _is_decl:
                     continue
                 import sys as _sys, os as _os
                 _sys.path.insert(0, str(ROOT / 'pipeline' / 'gen'))

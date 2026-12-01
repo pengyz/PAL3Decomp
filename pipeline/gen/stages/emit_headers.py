@@ -81,24 +81,13 @@ def _imported_slot_addrs():
     导出表证据推翻)。"""
     global _imported_slot_addr_cache
     if _imported_slot_addr_cache is None:
-        import glob as _glob
-        _s = set()
-        _base = os.path.normpath(os.path.join(
-            os.path.dirname(os.path.abspath(__file__)), '..', '..', '..',
-            'data', 'annotations', 'structs'))
-        for _p in _glob.glob(os.path.join(_base, '*.json')):
-            try:
-                _d = json.load(open(_p, encoding='utf-8'))
-            except Exception:
-                continue
-            if not _d.get('imported_dll'):
-                continue
-            for _ai in (_d.get('methods') or {}):
-                try:
-                    _s.add(int(str(_ai), 16))
-                except (ValueError, TypeError):
-                    pass
-        _imported_slot_addr_cache = _s
+        # [#210 单一真值] imported_dll 类的方法地址集由 store.plan 汇总，
+        # 不在两个模块各扫一遍 structs/。
+        try:
+            from data import store as _store_imp
+        except ImportError:
+            from pipeline.gen.data import store as _store_imp
+        _imported_slot_addr_cache = set(_store_imp.plan.imported_method_addrs())
     return _imported_slot_addr_cache
 
 
@@ -339,6 +328,27 @@ DECOMP_DIR = PROJECT_ROOT / "asm" / "pal3" / "decomp"
 OUTPUT_DIR = PROJECT_ROOT / "pal3" / "src"
 OVERRIDES_DIR = PROJECT_ROOT / "include" / "pal3" / "overrides"
 
+def _is_enum_header(path, inner):
+    """纯函数：头文件内容里是否真的定义了 `enum <inner>`（P0 2026-11-30）。"""
+    try:
+        txt = path.read_text(encoding='utf-8', errors='replace')
+    except Exception:
+        return False
+    return re.search(r'^\s*(?:typedef\s+)?enum\s+%s\b' % re.escape(inner), txt, re.M) is not None
+
+
+def _dedupe_header_paths(paths):
+    """纯函数：按出现顺序去重 include 的真实头路径。"""
+    seen = set()
+    out = []
+    for p in paths:
+        if p in seen:
+            continue
+        seen.add(p)
+        out.append(p)
+    return out
+
+
 # ---------------------------------------------------------------------------
 # S0：decomp 派生的头决策事实缓存
 # ---------------------------------------------------------------------------
@@ -414,15 +424,12 @@ def _system_type_names():
     global _system_type_names_cache
     if _system_type_names_cache is not None:
         return _system_type_names_cache
-    _names, _prefs = set(), ()
+    # [#210 单一真值] 名单/前缀由 data.py 的 store.plan 提供，本模块不再直读文件。
     try:
-        _dex = json.load(open(PROJECT_ROOT / 'data' / 'annotations' / 'domain_exclude.json',
-                              encoding='utf-8'))
-        _ty = _dex.get('types', {})
-        _names = set(_ty.get('system_names') or [])
-        _prefs = tuple(_ty.get('system_prefixes') or [])
-    except Exception:
-        pass
+        from data import store as _store_st
+    except ImportError:
+        from pipeline.gen.data import store as _store_st
+    _names, _prefs = _store_st.plan.system_type_rule()
     _system_type_names_cache = (_names, _prefs)
     return _names, _prefs
 
@@ -811,7 +818,6 @@ def class_vtable_slots(cls_name, with_addr=False, vtables=None, methods=None):
 #   硬编码集退役——全部内容已并入 data/annotations/domain_exclude.json types 段
 #   (system_names/prefixes/suffixes)，消费统一走 should_skip_class 数据驱动路径。
 #   本集仅保留 gbengine 头自动侦测（外部项目头=数据源非硬编码，下方扫描填充）。
-_GBENGINE_CLASSES: set = set()
 
 # Auto-detect classes defined in gbengine headers
 _GBENGINE_DIR = Path(__file__).parent.parent.parent.parent / "include" / "gbengine"
@@ -936,14 +942,6 @@ def _class_decl_name(line):
     _m = _CLASS_DECL_RE.match(s)
     return _m.group(1) if _m else None
 
-
-if _GBENGINE_DIR.exists():
-    for _hf in _GBENGINE_DIR.glob("*.h"):
-        with open(_hf, 'r', encoding='utf-8', errors='replace') as _fh:
-            for _line in _fh:
-                _nm = _class_decl_name(_line)
-                if _nm:
-                    _GBENGINE_CLASSES.add(_nm)
 
 # [语义分歧定谳 20261122 → P1b 收敛 20261124] 头碰撞卫生与域排除语义统一:
 #   「跳过的从头到尾都是系统库」(用户裁定 20261124)——gbengine 头侦测保留为
@@ -1096,28 +1094,6 @@ def _nested_kind(cls_name, nested_name):
 _SYSTEM_TYPES_CACHE = None
 
 
-def _system_types():
-    """[数据驱动 20261124] domain_exclude.json types 段懒加载——
-    names/prefixes/suffixes 三集(export 与 emit 共享同一标记)。"""
-    global _SYSTEM_TYPES_CACHE
-    if _SYSTEM_TYPES_CACHE is None:
-        import json as _j
-        _d = {}
-        try:
-            _dex = _j.load(open(PROJECT_ROOT / 'data' / 'annotations' / 'domain_exclude.json',
-                                encoding='utf-8'))
-            _ty = _dex.get('types', {})
-            _d = {
-                'names': set(_ty.get('system_names') or []),
-                'prefixes': tuple(_ty.get('system_prefixes') or []),
-                'suffixes': tuple(_ty.get('system_suffixes') or []),
-            }
-        except Exception:
-            _d = {'names': set(), 'prefixes': (), 'suffixes': ()}
-        _SYSTEM_TYPES_CACHE = _d
-    return _SYSTEM_TYPES_CACHE
-
-
 _MAPPED_INSTS_CACHE = None
 
 
@@ -1157,22 +1133,13 @@ def should_skip_class(name):
     # (template def + alias header); system prefixes ('gb' etc.) do not block
     if name in _mapped_instantiations():
         return False
-    _st = _system_types()
-    if name in _st['names']:
-        return True
-    if name in _GBENGINE_CLASSES:
-        return True
-    # [P4 语义归位 2026-11-24] _inline_ 合成名 = IDA 伪影(inline UDT hoist 通道
-    #   专用), 不发独立头——原挂 domain_exclude 系统库前缀(语义错挂已退役)
-    if name.startswith('_inline_'):
-        return True
-    for _p in _st['prefixes']:
-        if name.startswith(_p):
-            return True
-    for _s in _st['suffixes']:
-        if name.endswith(_s):
-            return True
-    return False
+    # [#210 单一真值] 类级排除判定只在 data.py 的 store.plan 实现：
+    #   class_exclusions(121) + domain types + gbengine 头扫描 + _inline_ 合成名。
+    try:
+        from data import store as _store_cls
+    except ImportError:
+        from pipeline.gen.data import store as _store_cls
+    return _store_cls.plan.is_excluded_class(name)
 
 # Type mapping for header output (includes IDA internal type names)
 TYPE_REMAP = {
@@ -1383,12 +1350,17 @@ def _skip_addr_set():
     按址罩全 skip 会误杀 legacy decl（_nearby_/_init_ 等 C2039 实证）。"""
     global _SK
     if _SK is None:
+        # [#210 单一真值] 地址级排除只查 store.plan（三份真源 2014 条）；
+        # 合成名收窄保留在调用点（_is_synthesized_member），此处不再读旧 skip 存储。
         try:
-            import annotation_view as _av
+            from data import store as _store_sk
         except ImportError:
-            from pipeline.gen import annotation_view as _av
-        _d = _av.load_annotation_json('skip_functions.json') or {}
-        _SK = {a for a, i in _d.items() if _is_synthesized_member((i or {}).get('name', ''))}
+            from pipeline.gen.data import store as _store_sk
+        # 与旧 skip_functions 同口径：只对「合成物命名址」启用地址级跳过
+        # （按址罩全会误杀 legacy decl，T4 收窄结论不变）；name 来自
+        # entity_decisions 的 payload，exclude 仍由 store.plan 单源判定。
+        _SK = {a for a, _r in _store_sk.plan.exclusion_addrs().items()
+               if _is_synthesized_member((_r or {}).get('name', ''))}
     return _SK
 
 def collect_methods():
@@ -2256,12 +2228,16 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
     _self_hdr_rel = '%s/%s.h' % (get_class_dir(cls_name), cls_name)
     if needs_stl:
         lines.append('#include "pal3/pal3_stl.h"')
+    _emitted_inc = set()
     for t in sorted(include_types):
         _hp = _reg_inc.header_for(t)
         if _hp is None:
             _hp = '%s/%s.h' % (get_class_dir(t), t)
         if _hp == _self_hdr_rel:
             continue
+        if _hp in _emitted_inc:
+            continue   # [P0 2026-11-30] 同一真实头路径只 include 一次（多个类型共头）
+        _emitted_inc.add(_hp)
         lines.append('#include "%s"' % _hp)
     if include_types or needs_stl:
         lines.append("")
@@ -2274,7 +2250,8 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
             _hp = _reg_inc.header_for(t)
             if _hp is None:
                 _hp = '%s/%s.h' % (get_class_dir(t), t)
-            if _hp != _self_hdr_rel:
+            if _hp != _self_hdr_rel and _hp not in _emitted_inc:
+                _emitted_inc.add(_hp)
                 lines.append('#include "%s"' % _hp)
         fwd_types -= enum_fwd
 
@@ -3168,8 +3145,20 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
                     # is ClassName_SimpleName.
                     _inner = mtype.strip()
                     _flat = '%s_%s' % (cls_name, _inner)
-                    if (OUTPUT_DIR / ('%s.h' % _flat)).exists() or any((OUTPUT_DIR / d / ('%s.h' % _flat)).exists() for d in ('', 'Misc', 'Combat', 'UI', 'Effect', 'Scene', 'Role', 'GameBase', 'Render', 'Data', 'MiniGame', 'Script')):
-                        mtype = _flat
+                    # [P0 2026-11-30] 只认「头里真有 enum <inner>」的平铺头：
+                    # 类属枚举跟类走后不再单独发平铺头；残留的 class 桩曾让
+                    # 本重写把成员改名成不存在的扁平类型（UIButton_UIBUTTON_STATE）。
+                    _flat_hdr = None
+                    for _d in ('', 'Misc', 'Combat', 'UI', 'Effect', 'Scene', 'Role', 'GameBase', 'Render', 'Data', 'MiniGame', 'Script'):
+                        _cand = (OUTPUT_DIR / _d / ('%s.h' % _flat)) if _d else (OUTPUT_DIR / ('%s.h' % _flat))
+                        if _cand.exists():
+                            _flat_hdr = _cand
+                            break
+                    if _flat_hdr is not None:
+                        if _is_enum_header(_flat_hdr, _inner):
+                            mtype = _flat
+                        elif os.environ.get('PAL3_STRICT_FLAT_ENUM', '1') != '0':
+                            raise SystemExit('flat header %s exists but has no enum %s' % (_flat_hdr, _inner))
                 # Check for _variants (union with alternative views)
                 # Read from ida_structs.json (passed through by export_full.py)
                 _ida_variants = _get_ida_structs().get(cls_name, {}).get('_variants', {})
@@ -3858,10 +3847,12 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
                 continue
             seen_methods.add(method_key)
 
-            # Fix IDA type misidentification in method declarations
-            decl = decl.replace('stdiobuf *', 'UIWnd *')
-            decl = decl.replace('stdiobuf', 'UIWnd')
-            decl = decl.replace('std::ios_base *', 'UIWnd *')
+            # [#246 数据化] 伪类型→真类型映射读 hardcode_policies.json
+            #   （原写死 stdiobuf / std::ios_base；emit_cpp fwd 侧同表）。
+            import hardcode_policies as _hp
+            for _old_t, _new_t in _hp.type_aliases().items():
+                decl = decl.replace(_old_t + ' *', _new_t + ' *')
+                decl = decl.replace(_old_t, _new_t)
             lines.append("%s // %s" % (decl, addr))
 
     # If class has parameterized ctor but no default ctor, add one
@@ -3903,8 +3894,6 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
             8: "*(__int64*)this = (__int64)v",
         }.get(_isd_size)
         if _ctor_body:
-            if os.environ.get('PAL3_DEBUG_SCALAR') and cls_name == 'SaleUI_SortData':
-                sys.stderr.write('DEBUG_SCALAR %s: seen=%r\n' % (cls_name, sorted(seen_methods)))
             if (cls_name + '()') not in seen_methods:
                 lines.append("    // Scalar-wrapper: ctors for IDA (Cls)int casts (no init code)")
                 lines.append("    %s() {}" % cls_name)
@@ -4121,9 +4110,13 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
                 for _ga, _gm in sorted(_g1b_ms.items()):
                     _gn = str(_gm.get('name') or '')
                     _gs = sm_text(_gm)  # [导出层sig退役迁移 2026-11-18]
-                    _is_decl_only = _gm.get('declaration_only')
+                    try:
+                        _is_decl_only = ('0x%08x' % int(_ga, 16)) in store.plan.declaration_only_addrs()
+                    except Exception:
+                        _is_decl_only = False
                     _g1b_cls = _g1b_data.get('name') or cls_name
                     import json as _j_g1b
+                    # 遗留（#210 裁定接受）：声明分支直读 imported_dll，非排除判定；排除判定已走 store.plan
                     _is_dll = _j_g1b.loads(open(_g1b_path, encoding='utf-8').read()).get('imported_dll')
                     if not _gn or not _gs:
                         continue
@@ -4236,9 +4229,13 @@ def main():
 
     # Build scope tree from ida_structs.json for type-to-header mapping.
     scope_tree = ScopeTree()
+    try:
+        from data import store as _store_scope
+    except ImportError:
+        from pipeline.gen.data import store as _store_scope
+    _roots, _root_prefixes = _store_scope.plan.system_class_roots()
     scope_tree.build(_is_data if isinstance(_is_data, dict) else {},
-                     _system_types()['names'] | _GBENGINE_CLASSES,
-                     _system_types()['prefixes'], ida_enums=ida_enums)
+                     _roots, _root_prefixes, ida_enums=ida_enums)
 
     # [P3a TypeRegistry 2026-11-24·用户批准重设计] 单一类型注册表——注解枚举
     #   唯一真相 + gbengine 域 + 别名表。IDB _enums 对账只报不改(面2):
@@ -4798,7 +4795,7 @@ def _ann_global_type_map(data):
         if not isinstance(_e, dict):
             continue
         _t = _e.get('orig_type') or _e.get('type')
-        if _t and _t != 'skip':
+        if _t and _t not in ('skip', 'exclude'):
             try:
                 out[int(_a, 16)] = _t
             except (ValueError, TypeError):
@@ -5034,7 +5031,7 @@ def generate_globals():
             _addr = int(_addr_s, 16)
             _ann_key = ('0x%08X' % _addr).lower()  # [KEYCASE 20261123] 注解键规范小写, 查找侧归一(大写键查找=迁移前旧病, 41文件归一后全断链实录)
             _ann_entry = _ann_data.get(_ann_key, {})
-            if _ann_entry.get('type') == 'skip' \
+            if _ann_entry.get('type') in ('skip', 'exclude') \
                     and _ginfo.get('name') not in _forced_names:
                 _ann_skipped += 1
                 continue
@@ -5057,7 +5054,7 @@ def generate_globals():
                 # 对无证据条目的拦截，有证据条目不再被静默丢弃
                 # （nIndex int / off_56B97C const char* 两实证）
                 _t93 = _ann_entry.get('orig_type') or (
-                    _ann_entry.get('type') if _ann_entry.get('type') != 'skip' else None)
+                    _ann_entry.get('type') if _ann_entry.get('type') not in ('skip', 'exclude') else None)
                 if _t93:
                     _ginfo['type'] = _t93
             # G1 分区：category 字段随注解流入（发射分区用；globals.cpp 不消费）
@@ -5220,7 +5217,7 @@ def generate_globals():
             h_lines.append('extern %s (*%s[%s])(); // %s' % (_nt_arr.group(1), name, _nt_arr.group(2), addr_str))
             continue
 
-        if typ == 'skip':
+        if typ in ('skip', 'exclude'):
             # export-layer skip — resurrect when the decompiler references
             # the name（W3 类型源律：墓碑 orig_type 优先 → 名字启发仅最后回退——
             # 头/定义两侧必须同源解析，否则 extern int vs 定义 void*/int[5] 相撞 C2040）
@@ -5260,14 +5257,6 @@ def generate_globals():
             continue
 
         base_typ = extract_base_type(typ)
-        if base_typ == 'RoleCameraCtrl':
-            import sys as _s_dbg
-            _hh = any((gen_header_dir / d / ("%s.h" % base_typ)).exists()
-                      for d in ('', 'Misc', 'Combat', 'UI', 'Effect', 'Scene',
-                                'Role', 'GameBase', 'Render', 'Data', 'MiniGame', 'Script'))
-            _hs = _ann_struct_path(base_typ) is not None
-            print('[DEBUG-INC] %s typ=%r has_header=%s has_struct=%s pointer_only=%s' % (
-                name, typ, _hh, _hs, is_pointer_only if 'is_pointer_only' in dir() else '?'), file=_s_dbg.stderr)
         is_pointer_only = '*' in typ and '[' not in typ
         has_header = any((gen_header_dir / d / ("%s.h" % base_typ)).exists()
                          for d in ('', 'Misc', 'Combat', 'UI', 'Effect', 'Scene',
@@ -5505,6 +5494,63 @@ def _is_pod_type(tp):
             return True
     return False
 
+
+def _read_init_array(addr, base_type, n, exe_data):
+    """Read N whole-array initializer elements (#217).
+
+    Element width follows the element type: int/DWORD 4B, float 4B (as <f),
+    short 2B, double 8B.  Trailing zero elements are trimmed; an all-zero
+    array returns None so the caller keeps `{0}`.  char/unsigned char and
+    pointer element types are deliberately not handled here.
+    """
+    import struct as _st
+    if '*' in base_type:
+        return None
+    bt = base_type.lower()
+    if 'char' in bt or '__int8' in bt:
+        return None
+    if n <= 1:
+        return None
+    foff = addr - 0x400000
+    if addr >= 0xBF0000 or foff < 0:
+        return None
+    if 'double' in bt:
+        width, fmt, unit = 8, '<d', 8
+    elif 'float' in bt:
+        width, fmt, unit = 4, '<f', 4
+    elif 'short' in bt or '__int16' in bt or 'word' in bt:
+        width, fmt, unit = 2, '<H', 2
+    elif any(t in bt for t in ('int', 'dword', 'long', 'uint', 'bool')):
+        width, fmt, unit = 4, '<I', 4
+    else:
+        return None
+    if foff + width * n > len(exe_data):
+        return None
+    vals = []
+    for i in range(n):
+        v = _st.unpack_from(fmt, exe_data, foff + i * width)[0]
+        vals.append(v)
+    last = -1
+    for i, v in enumerate(vals):
+        if v != 0:
+            last = i
+    if last < 0:
+        return None
+    out = []
+    for v in vals[:last + 1]:
+        if unit == 8:
+            out.append('%.15g' % v)
+        elif unit == 4 and 'float' in bt:
+            if v == int(v):
+                out.append('%d.0f' % int(v))
+            else:
+                out.append('%.7gf' % v)
+        elif unit == 2:
+            out.append('0x%X' % v if v > 255 else str(v))
+        else:
+            out.append('0x%X' % v if v > 0x7FFFFFFF else str(v))
+    return ','.join(out)
+
 def _read_init_value(addr, typ, exe_data):
     """Read initial value for a global from PE binary data section.
     Type checks are ordered by size (smallest first) to avoid false matches."""
@@ -5657,7 +5703,7 @@ def generate_globals_cpp():
             return True
         if name in _forced_names:
             return False  # referenced by decomp bodies: must be defined
-        if ann_info.get('type') == 'skip':
+        if ann_info.get('type') in ('skip', 'exclude'):
             return True
         # [task-9 2026-10-19·确保生成] **DATA_VA 启发跳撤除**：.rdata 标量（flt_/dword_
         # 等）被代码引用者必声明——原启发跳致 flt_D90060 等被跳 ✗✗ C2065 面
@@ -5699,7 +5745,7 @@ def generate_globals_cpp():
         if (ann_info or {}).get('category') == 'ptr_table' or \
                 (ann_info or {}).get('evidence_level') == 'use_site_majority':
             _t_lv = (ann_info or {}).get('orig_type') or (
-                (ann_info or {}).get('type') if (ann_info or {}).get('type') != 'skip' else None)
+                (ann_info or {}).get('type') if (ann_info or {}).get('type') not in ('skip', 'exclude') else None)
             if _t_lv:
                 tp = _t_lv
 
@@ -5724,7 +5770,7 @@ def generate_globals_cpp():
 
         if '__stdcall' in tp and '*)' in tp:
             continue  # WinAPI GetProcAddress pointers: windows.h declares
-        if tp == 'skip':
+        if tp in ('skip', 'exclude'):
             if nm not in _forced_names:
                 continue
             # 复活型解析（W3 类型源律）：注解 orig_type（墓碑原类型）优先 →
@@ -5781,6 +5827,12 @@ def generate_globals_cpp():
             base_t = m.group(1).strip()
             arr_t = m.group(2)
             tp_out = f'{base_t} {nm}{arr_t}'
+            if exe_data:
+                _md = _re.match(r'^\[(\d+)\]$', arr_t)
+                if _md:
+                    _arr_iv = _read_init_array(addr, base_t, int(_md.group(1)), exe_data)
+                    if _arr_iv:
+                        iv = _arr_iv
             if iv:
                 # [C2440 修 2026-10-19] 数组型全局的标量初值必须**花括号包裹**
                 # 病灶：`float g_fHeuristicScale[8] = 1.0f;`（数组 + 标量）

@@ -1,297 +1,305 @@
 {
- "name": "UIRoleSelectDialog",
+ "_cascade_note": "2026-09-22 级联平移 +0x58：内嵌 UITextArea 的真实尺寸为 0xC0（旧注解 0x68 ✗）⇒ 其后成员整体后移（emit 报 start_off 由 0x314 起 ✓）。证据：UITextArea 尺寸三线独立证明 ✓",
+ "base_size": 72,
+ "bases": [
+  {
+   "name": "UIDialog",
+   "offset": 0
+  }
+ ],
  "binary_size": 2292,
  "known_members": {
-  "0x48": {
-   "name": "m_state",
-   "type": "int",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x4c": {
-   "name": "m_bk",
-   "type": "UIStaticFlex",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
   "0x10c": {
+   "evidence_level": "unverified",
    "name": "m_ani",
-   "type": "UIAnimateCtrl",
    "source": "annotation",
-   "evidence_level": "unverified"
+   "type": "UIAnimateCtrl"
   },
   "0x1b0": {
+   "evidence_level": "unverified",
    "name": "m_face",
-   "type": "UIStaticFlip",
    "source": "annotation",
-   "evidence_level": "unverified"
+   "type": "UIStaticFlip"
   },
   "0x254": {
+   "evidence_level": "unverified",
    "name": "m_static",
-   "type": "UITextArea",
    "source": "annotation",
-   "evidence_level": "unverified"
+   "type": "UITextArea"
   },
   "0x314": {
+   "evidence_level": "unverified",
    "name": "m_texth",
-   "type": "int",
    "source": "annotation",
-   "evidence_level": "unverified"
+   "type": "int"
   },
   "0x318": {
+   "evidence_level": "unverified",
    "name": "m_list",
-   "type": "UIListBox",
    "source": "annotation",
-   "evidence_level": "unverified"
+   "type": "UIListBox"
+  },
+  "0x48": {
+   "evidence_level": "unverified",
+   "name": "m_state",
+   "source": "annotation",
+   "type": "int"
+  },
+  "0x4c": {
+   "evidence_level": "unverified",
+   "name": "m_bk",
+   "source": "annotation",
+   "type": "UIStaticFlex"
   },
   "0x820": {
+   "evidence_level": "unverified",
    "name": "m_maxlen",
-   "type": "int",
    "source": "annotation",
-   "evidence_level": "unverified"
+   "type": "int"
   },
   "0x824": {
+   "evidence_level": "unverified",
    "name": "m_last",
-   "type": "float",
    "source": "annotation",
-   "evidence_level": "unverified"
+   "type": "float"
   },
   "0x828": {
+   "evidence_level": "unverified",
    "name": "m_sel",
-   "type": "int",
    "source": "annotation",
-   "evidence_level": "unverified"
+   "type": "int"
   },
   "0x82c": {
+   "evidence_level": "unverified",
    "name": "m_mode",
-   "type": "int",
    "source": "annotation",
-   "evidence_level": "unverified"
+   "type": "int"
   }
  },
  "methods": {
   "0x00451980": {
-   "name": "CreateDialog",
    "evidence_level": "unverified",
+   "name": "CreateDialog",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "id"
+      "name": "id",
+      "type": "int"
      },
      {
-      "type": "void *",
-      "name": "pRect"
+      "name": "pRect",
+      "type": "void *"
      },
      {
-      "type": "int",
-      "name": "parent"
+      "name": "parent",
+      "type": "int"
      },
      {
-      "type": "char *",
-      "name": "tex"
+      "name": "tex",
+      "type": "char *"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(CreateDialog): int(int,int,void *,int,char *); 原注解2026-11-18 mangle硬真值定谳(HHPAXHPAD): int(i"
   },
-  "0x00529790": {
-   "name": "~UIRoleSelectDialog",
-   "type": "skip",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
-   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 ctor 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 ~UIRoleSelectDialog。refs: ?GetInstance@UIQuadManager@@QAEPAV1@XZ ??1UIRenderObj@@QAE@H@Z UITextArea_Destroy ?_UIFram",
-   "evidence_level": "A",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=~UIRoleSelectDialog(??1/??_G析构族); decomp文件=UIRoleSelectDialog_~UIRoleSelectDialogvoid_00529790 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
   "0x005295f0": {
-   "name": "UIRoleSelectDialog",
-   "source": "| [签名层正交治理 2026-10-16] A返回型占位：int __thiscall() ⇒ void __thiscall()（ctor 无返回型；emit_headers:2565 is_ctor 丢返回型=生成物零影响·假参除外）A级：分类refs ??0UIListBox/??0CCBResultWindow",
    "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
    "flags": [
     "ctor"
    ],
-   "flags_evidence": "IDA名字形态=UIRoleSelectDialog(??0构造); decomp文件=UIRoleSelectDialog_UIRoleSelectDialogvoid_005295f0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
-  "0x0052aa50": {
-   "name": "SubtractFromStats",
-   "evidence_level": "unverified",
+   "flags_evidence": "IDA名字形态=UIRoleSelectDialog(??0构造); decomp文件=UIRoleSelectDialog_UIRoleSelectDialogvoid_005295f0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "name": "UIRoleSelectDialog",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00529e40": {
-   "name": "Update",
-   "ordinal": 2,
-   "evidence_level": "chain_unified",
-   "lvars_source": "v10=PtInRect死存(×2站)持函数地址无读用; 与PtInRect型恒等; v10=0对指针型合法(null常量) | [修 2026-11-13] 文本对齐 PtInRect 恒等型(BOOL/RECT/POINT), 消除与 IDB 解析形的 codegen 侧互踩 | 退役20261121: v10 override(BOOL(__stdcall*)(const RECT*,POINT))与单元现行型矛盾(20261121 19:58 export 单元v10=DWORD+体v10=GetTickCount(), PtInRect死存形已消——抖动家族重定型). override强制注入非法声明形 BOOL(__stdcall*)(...) v10; → C2059/C2440×2/C2065(UIRoleSelectDialog.cpp L169/256/277/576). 律: 单元=导出快照, override与单元矛盾时退役override(20261113对齐注记的历史使命已尽)",
-   "sig_model": {
-    "return": "BOOL",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": null
-     },
-     {
-      "type": "int",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    },
-   "name_note": " | C9sig基锚定20261117→BOOL __thiscall(CCBUI **deltatime)(基=UIWnd) | C9name定谳20261117→Update: 体含::Update调用(中段)+链律(slot2=Update位); 原名HandleInput留档 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 标签基锚20261117→BOOL __thiscall(int, int) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | 标签基锚二遍20261117→BOOL __thiscall(CCBUI **deltatime, int) | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x00445c60",
-   "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x00445c60(UIWnd)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "source": "| [签名层正交治理 2026-10-16] A返回型占位：int __thiscall() ⇒ void __thiscall()（ctor 无返回型；emit_headers:2565 is_ctor 丢返回型=生成物零影响·假参除外）A级：分类refs ??0UIListBox/??0CCBResultWindow"
   },
   "0x00529770": {
-   "name": "~UIRoleSelectDialog",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic | [N20b 修复 20261122] 解除压制: deleted-form ABI 删除式可当定义源——??1/??_G 载体恢复(类级载体全空债务清偿)",
-   "ordinal": 5,
-   "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=UIRoleSelectDialog（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x57076C）",
    "evidence_level": "A",
-   "sig_model": {
-    "return": "void *",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "char",
-      "name": "pData"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
    "flags": [
     "dtor",
     "deleting"
    ],
-   "flags_evidence": "IDA名字形态=_scalar_dtor_9770(??1/??_G析构族); decomp文件=UIRoleSelectDialog_`scalar_deleting_destructoruint_00529770 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。"
-  },
-  "0x00529cf0": {
-   "name": "Render",
-   "ordinal": 1,
-   "evidence_level": "chain_unified",
+   "flags_evidence": "IDA名字形态=_scalar_dtor_9770(??1/??_G析构族); decomp文件=UIRoleSelectDialog_`scalar_deleting_destructoruint_00529770 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。",
+   "name": "~UIRoleSelectDialog",
+   "ordinal": 5,
+   "reason": "compiler-generated ctor/dtor/thunk, not game logic | [N20b 修复 20261122] 解除压制: deleted-form ABI 删除式可当定义源——??1/??_G 载体恢复(类级载体全空债务清偿)",
    "sig_model": {
-    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "pData",
+      "type": "char"
+     }
+    ],
+    "pending": false,
+    "return": "void *",
+    "varargs": false
+   },
+   "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=UIRoleSelectDialog（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x57076C）"
+  },
+  "0x00529790": {
+   "evidence_level": "A",
+   "flags": [
+    "dtor"
+   ],
+   "flags_evidence": "IDA名字形态=~UIRoleSelectDialog(??1/??_G析构族); decomp文件=UIRoleSelectDialog_~UIRoleSelectDialogvoid_00529790 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "name": "~UIRoleSelectDialog",
+   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
+   "sig_model": {
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    },
-   "name_note": " | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
+   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 ctor 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 ~UIRoleSelectDialog。refs: ?GetInstance@UIQuadManager@@QAEPAV1@XZ ??1UIRenderObj@@QAE@H@Z UITextArea_Destroy ?_UIFram",
+   "type": "exclude"
+  },
+  "0x00529cf0": {
+   "evidence_level": "chain_unified",
    "flags": [
     "override"
    ],
+   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445cd0(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)",
+   "name": "Render",
+   "name_note": " | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
+   "ordinal": 1,
    "override_of": "0x00445cd0",
-   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445cd0(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)"
-  },
-  "0x0052bbd0": {
-   "name": "DestroyStatics",
-   "evidence_level": "unverified",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
-  "0x0052bc90": {
-   "name": "DestroyFrames",
-   "evidence_level": "unverified",
+  "0x00529e40": {
+   "evidence_level": "chain_unified",
+   "flags": [
+    "override"
+   ],
+   "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x00445c60(UIWnd)注解签名匹配 2026-11-17 机械推导",
+   "lvars_source": "v10=PtInRect死存(×2站)持函数地址无读用; 与PtInRect型恒等; v10=0对指针型合法(null常量) | [修 2026-11-13] 文本对齐 PtInRect 恒等型(BOOL/RECT/POINT), 消除与 IDB 解析形的 codegen 侧互踩 | 退役20261121: v10 override(BOOL(__stdcall*)(const RECT*,POINT))与单元现行型矛盾(20261121 19:58 export 单元v10=DWORD+体v10=GetTickCount(), PtInRect死存形已消——抖动家族重定型). override强制注入非法声明形 BOOL(__stdcall*)(...) v10; → C2059/C2440×2/C2065(UIRoleSelectDialog.cpp L169/256/277/576). 律: 单元=导出快照, override与单元矛盾时退役override(20261113对齐注记的历史使命已尽)",
+   "name": "Update",
+   "name_note": " | C9sig基锚定20261117→BOOL __thiscall(CCBUI **deltatime)(基=UIWnd) | C9name定谳20261117→Update: 体含::Update调用(中段)+链律(slot2=Update位); 原名HandleInput留档 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 标签基锚20261117→BOOL __thiscall(int, int) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | 标签基锚二遍20261117→BOOL __thiscall(CCBUI **deltatime, int) | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
+   "ordinal": 2,
+   "override_of": "0x00445c60",
    "sig_model": {
-    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": null,
+      "type": "int"
+     },
+     {
+      "name": null,
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "BOOL",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+  },
+  "0x0052aa50": {
+   "evidence_level": "unverified",
+   "name": "SubtractFromStats",
+   "sig_model": {
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    }
   },
   "0x0052aab0": {
-   "name": "OnMessage",
-   "ordinal": 6,
-   "source": "| 签名缺参批量 2026-10-06：ret 12/4=3 参 vs 签名 0——补 3 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）",
    "evidence_level": "chain_unified",
+   "flags": [
+    "override"
+   ],
+   "flags_evidence": "同名+同归一签名(int,unsignedint,int)+基槽0x00445d10(UIWnd)注解签名匹配 2026-11-17 机械推导",
    "lvars": {
     "v5": "char *"
    },
    "lvars_source": " | L-VAR 2026-11-11 S1槽位首批判定(纯赢=全部使用点自洽): v5 声明 float; 写侧 v5=&m_list.m_column[5].head[24](char*); 读侧全 (_DWORD*)v5 cast",
+   "name": "OnMessage",
+   "name_note": "C9级联正名20261116: slot6位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名OnMessage(基类同槽); 原名ProcessDialog=体读数命名 | C9sig链统一20261117→int __thiscall(int a2, unsigned int nVal, int nVal2): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 个数对齐census 20261117: decomp=1 census ABI=3 (RET字节=硬证据) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
+   "ordinal": 6,
+   "override_of": "0x00445d10",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "a2"
+      "name": "a2",
+      "type": "int"
      },
      {
-      "type": "unsigned int",
-      "name": "nVal"
+      "name": "nVal",
+      "type": "unsigned int"
      },
      {
-      "type": "int",
-      "name": "nVal2"
+      "name": "nVal2",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    },
-   "name_note": "C9级联正名20261116: slot6位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名OnMessage(基类同槽); 原名ProcessDialog=体读数命名 | C9sig链统一20261117→int __thiscall(int a2, unsigned int nVal, int nVal2): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 个数对齐census 20261117: decomp=1 census ABI=3 (RET字节=硬证据) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x00445d10",
-   "flags_evidence": "同名+同归一签名(int,unsignedint,int)+基槽0x00445d10(UIWnd)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un"
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un",
+   "source": "| 签名缺参批量 2026-10-06：ret 12/4=3 参 vs 签名 0——补 3 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）"
+  },
+  "0x0052bbd0": {
+   "evidence_level": "unverified",
+   "name": "DestroyStatics",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x0052bc90": {
+   "evidence_level": "unverified",
+   "name": "DestroyFrames",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
   },
   "0x0052d200": {
-   "name": "IsRoleSelectable",
    "evidence_level": "unverified",
+   "name": "IsRoleSelectable",
    "sig_model": {
-    "return": "char",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nVal"
+      "name": "nVal",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "char",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(IsRoleSelectable): int(char,int); 原注解无"
   }
  },
+ "name": "UIRoleSelectDialog",
  "vtables": [
   {
    "addr": "0x0057076c",
@@ -324,14 +332,6 @@
      "name": "OnMessage"
     }
    ]
-  }
- ],
- "base_size": 72,
- "_cascade_note": "2026-09-22 级联平移 +0x58：内嵌 UITextArea 的真实尺寸为 0xC0（旧注解 0x68 ✗）⇒ 其后成员整体后移（emit 报 start_off 由 0x314 起 ✓）。证据：UITextArea 尺寸三线独立证明 ✓",
- "bases": [
-  {
-   "name": "UIDialog",
-   "offset": 0
   }
  ]
 }

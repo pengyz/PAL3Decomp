@@ -1,0 +1,1585 @@
+{
+ "meta": {
+  "task": "#145 剩余 fail 单元三桶分类",
+  "census_generated_at": "2026-11-29T19:01:50",
+  "census_source": "data/status/probe_census.json s2",
+  "baseline": "data/status/compile_baseline.json（2026-11-27T21:43:18，s2 ok160/fail69）",
+  "zero_landing": true
+ },
+ "summary": {
+  "fail_own": 64,
+  "units_in_doc": 64,
+  "total_errors": 545,
+  "bucket_counts": {
+   "放弃": 8,
+   "可修": 51,
+   "受限": 5
+  },
+  "baseline_relation": "当前64个fail_own是2026-11-27基线69个的子集（5个已转ok：CCBUIPanel/RenderTargetNode/UIPushButton/UIScenePanel/UITitle_JDHY），基线失败集不是当前失败集；compile_baseline.json只记录 ok/fail 快照，不按单元列原因。",
+  "frozen_relation": "check_annotations 的 frozen advisory（34条）是注解检查告警，与编译单元 fail 不是同一维度；fail 单元不因「frozen」而被豁免，也不能拿 frozen 数解释 fail 数。"
+ },
+ "buckets": {
+  "可修": {
+   "criteria": "错误指向具体注解/实现缺陷，且有工具链（annotation/codegen/sig_model）能改",
+   "count": 51,
+   "top3": [
+    {
+     "unit": "pal3/src/free_functions.cpp",
+     "file": "free_functions.cpp",
+     "class": null,
+     "error_count": 67,
+     "first_error": {
+      "code": "C2446",
+      "msg": "'<' : no conversion from 'void *' to 'int'",
+      "file": "pal3/src/free_functions.cpp",
+      "line": 1511
+     },
+     "code_hist": {
+      "C2446": 4,
+      "C2040": 4,
+      "C2440": 4,
+      "C2065": 8,
+      "C2059": 2,
+      "C2653": 2,
+      "C2109": 6,
+      "C2106": 3,
+      "C2784": 18,
+      "C2676": 3,
+      "C2166": 1,
+      "C2664": 9,
+      "C2297": 1,
+      "C2113": 1,
+      "C2373": 1
+     },
+     "bucket": "可修",
+     "reason": "C2446/C2784 等集中在 void* 比较与模板匹配，属类型/全局声明问题，annotation 与 codegen 可改",
+     "next_step": "定位 free_functions.cpp:1511 的 void* 比较与 C2784 的模板实参，分组补 cast/修全局类型，再跑 scoped probe",
+     "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+    },
+    {
+     "unit": "pal3/src/Role/RoleSystem.cpp",
+     "file": "RoleSystem.cpp",
+     "class": "RoleSystem",
+     "error_count": 44,
+     "first_error": {
+      "code": "C2109",
+      "msg": "subscript requires array or pointer type",
+      "file": "pal3/src/Role/RoleSystem.cpp",
+      "line": 782
+     },
+     "code_hist": {
+      "C2109": 11,
+      "C2106": 9,
+      "C2664": 6,
+      "C2679": 2,
+      "C2440": 13,
+      "C2660": 2,
+      "C2110": 1
+     },
+     "bucket": "可修",
+     "reason": "C2109 11 + C2440 13 指向成员数组/指针类型声明，annotation 可改",
+     "next_step": "查 RoleSystem.cpp:782 的下标对象（C2109 11 条），确认数组/指针成员注解，改后 scoped probe",
+     "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+    },
+    {
+     "unit": "pal3/src/Misc/SaleUI.cpp",
+     "file": "SaleUI.cpp",
+     "class": "SaleUI",
+     "error_count": 33,
+     "first_error": {
+      "code": "C2440",
+      "msg": "'=' : cannot convert from 'int' to 'int *'",
+      "file": "pal3/src/Misc/SaleUI.cpp",
+      "line": 297
+     },
+     "code_hist": {
+      "C2440": 6,
+      "C2107": 7,
+      "C2102": 2,
+      "C2109": 9,
+      "C2664": 1,
+      "C2446": 4,
+      "C2040": 4
+     },
+     "bucket": "可修",
+     "reason": "C2109/C2107/C2440 指向数组与指针混用，annotation 可改",
+     "next_step": "查 SaleUI.cpp:297 的指针赋值与 C2109/C2107 同族，按数组 vs 指针修声明",
+     "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+    }
+   ]
+  },
+  "受限": {
+   "criteria": "需要 IDA/PDB/二进制新探针或引擎级类型定义才能定，当前无直接改法",
+   "count": 5,
+   "top3": [
+    {
+     "unit": "pal3/src/GameBase/GRPinput.cpp",
+     "file": "GRPinput.cpp",
+     "class": "GRPinput",
+     "error_count": 15,
+     "first_error": {
+      "code": "C2664",
+      "msg": "'int (struct IDirectInput8A *,int *,struct IDirectInputDevice8A ** ,unsigned long)' : cannot convert parameter 2 from 'int' to 'int *'",
+      "file": "pal3/src/GameBase/GRPinput.cpp",
+      "line": 40
+     },
+     "code_hist": {
+      "C2664": 5,
+      "C2259": 3,
+      "C2440": 6,
+      "C2678": 1
+     },
+     "bucket": "受限",
+     "reason": "C2664/C2259 涉及 IDirectInput8A/IDirectInputDevice8A 的 COM 接口声明，属引擎级类型定义",
+     "next_step": "补 IDirectInput8A/IDirectInputDevice8A 的 COM 接口声明（引擎级类型），或先判为受阻不动",
+     "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+    },
+    {
+     "unit": "pal3/src/Scene/CameraCtrl.cpp",
+     "file": "CameraCtrl.cpp",
+     "class": "CameraCtrl",
+     "error_count": 11,
+     "first_error": {
+      "code": "C2440",
+      "msg": "'=' : cannot convert from 'float' to 'float *'",
+      "file": "pal3/src/Scene/CameraCtrl.cpp",
+      "line": 236
+     },
+     "code_hist": {
+      "C2440": 3,
+      "C2664": 8
+     },
+     "bucket": "受限",
+     "reason": "C2440 float→float* 需 IDA 核成员指针/偏移后才能定注解",
+     "next_step": "用 IDA 核 CameraCtrl 成员偏移/类型（+0x?? 的 float vs float*），再改注解",
+     "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+    },
+    {
+     "unit": "pal3/src/Data/PAL_GDB.cpp",
+     "file": "PAL_GDB.cpp",
+     "class": "PAL_GDB",
+     "error_count": 3,
+     "first_error": {
+      "code": "C2440",
+      "msg": "'=' : cannot convert from 'unsigned long [5]' to 'unsigned int *'",
+      "file": "pal3/src/Data/PAL_GDB.cpp",
+      "line": 746
+     },
+     "code_hist": {
+      "C2440": 2,
+      "C2065": 1
+     },
+     "bucket": "受限",
+     "reason": "C2440 ulong[5]→uint* 需 IDA 核全局数组元素类型/步长",
+     "next_step": "用 IDA 核该全局 ulong[5] 的真实元素类型/步长，再改注解",
+     "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+    }
+   ]
+  },
+  "放弃": {
+   "criteria": "Hex-Rays 或 CRT/模板边界所致，annotation/codegen 无等价修复路径",
+   "count": 8,
+   "top3": [
+    {
+     "unit": "pal3/src/Misc/UIBigMap.cpp",
+     "file": "UIBigMap.cpp",
+     "class": "UIBigMap",
+     "error_count": 27,
+     "first_error": {
+      "code": "C2143",
+      "msg": "syntax error : missing ',' before '*'",
+      "file": "pal3/src/Misc/UIBigMap.cpp",
+      "line": 282
+     },
+     "code_hist": {
+      "C2143": 1,
+      "C2059": 1,
+      "C2440": 3,
+      "C2109": 9,
+      "C2106": 4,
+      "C2664": 9
+     },
+     "bucket": "放弃",
+     "reason": "C2143/C2059 是 Hex-Rays 对成员函数指针/模板类型的语法渲染，codegen 不解析",
+     "next_step": "判为 Hex-Rays 语法渲染（`<tag>::*`），无 annotation 修复路径；如需可另评估 codegen 预处理",
+     "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+    },
+    {
+     "unit": "pal3/src/MiniGame/MiniGame3.cpp",
+     "file": "MiniGame3.cpp",
+     "class": "MiniGame3",
+     "error_count": 6,
+     "first_error": {
+      "code": "C2451",
+      "msg": "conditional expression of type 'class MiniGame3' is illegal",
+      "file": "pal3/src/MiniGame/MiniGame3.cpp",
+      "line": 35
+     },
+     "code_hist": {
+      "C2451": 3,
+      "C2440": 3
+     },
+     "bucket": "放弃",
+     "reason": "C2451 把类对象当 bool 条件，Hex-Rays 条件表达式限制",
+     "next_step": "判为 Hex-Rays 把类当 bool，保持现状；如要修需引擎级重写条件表达式",
+     "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+    },
+    {
+     "unit": "pal3/src/Misc/UITitle_ArcSave.cpp",
+     "file": "UITitle_ArcSave.cpp",
+     "class": "UITitle_ArcSave",
+     "error_count": 6,
+     "first_error": {
+      "code": "C2059",
+      "msg": "syntax error : ')'",
+      "file": "pal3/src/Misc/UITitle_ArcSave.cpp",
+      "line": 91
+     },
+     "code_hist": {
+      "C2059": 6
+     },
+     "bucket": "放弃",
+     "reason": "C2059 纯语法残渣（Hex-Rays 输出），codegen 无法等价修复",
+     "next_step": "判为 Hex-Rays 语法残渣，无等价修复；保持现状或另开 codegen 语法清洗卡",
+     "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+    }
+   ]
+  }
+ },
+ "units": [
+  {
+   "unit": "pal3/src/Combat/CCBAI.cpp",
+   "file": "CCBAI.cpp",
+   "class": "CCBAI",
+   "error_count": 4,
+   "first_error": {
+    "code": "C2143",
+    "msg": "syntax error : missing ')' before '<tag>::*'",
+    "file": "pal3/src/Combat/CCBAI.cpp",
+    "line": 1297
+   },
+   "code_hist": {
+    "C2143": 2,
+    "C2059": 2
+   },
+   "bucket": "放弃",
+   "reason": "C2143 `<tag>::*` 是 Hex-Rays 成员函数指针语法渲染，codegen 不解析",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Combat/CCBRoleState.cpp",
+   "file": "CCBRoleState.cpp",
+   "class": "CCBRoleState",
+   "error_count": 9,
+   "first_error": {
+    "code": "C2440",
+    "msg": "'type cast' : cannot convert from 'class UIWnd' to 'void (__cdecl ** )(class UIWnd *,unsigned long)'",
+    "file": "pal3/src/Combat/CCBRoleState.cpp",
+    "line": 259
+   },
+   "code_hist": {
+    "C2440": 9
+   },
+   "bucket": "可修",
+   "reason": "C2440 type cast UIWnd→函数指针表，annotation 可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Combat/CCBStage.cpp",
+   "file": "CCBStage.cpp",
+   "class": "CCBStage",
+   "error_count": 19,
+   "first_error": {
+    "code": "C2440",
+    "msg": "'=' : cannot convert from 'int (__cdecl *)(class CCBStage *,int)' to 'unsigned long'",
+    "file": "pal3/src/Combat/CCBStage.cpp",
+    "line": 2249
+   },
+   "code_hist": {
+    "C2440": 12,
+    "C2660": 1,
+    "C2109": 1,
+    "C2143": 1,
+    "C2059": 1,
+    "C2064": 1,
+    "C2065": 2
+   },
+   "bucket": "可修",
+   "reason": "C2440 函数指针类型转换，annotation 的函数指针类型可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Combat/CCBStageCam.cpp",
+   "file": "CCBStageCam.cpp",
+   "class": "CCBStageCam",
+   "error_count": 1,
+   "first_error": {
+    "code": "C2512",
+    "msg": "'RoleCamera' : no appropriate default constructor available",
+    "file": "pal3/src/Combat/CCBStageCam.cpp",
+    "line": 2002
+   },
+   "code_hist": {
+    "C2512": 1
+   },
+   "bucket": "可修",
+   "reason": "C2512 无默认构造，构造器 annotation 可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Combat/CCBStageScene.cpp",
+   "file": "CCBStageScene.cpp",
+   "class": "CCBStageScene",
+   "error_count": 3,
+   "first_error": {
+    "code": "C2440",
+    "msg": "'=' : cannot convert from 'void *' to 'class gbVisNode *'",
+    "file": "pal3/src/Combat/CCBStageScene.cpp",
+    "line": 1306
+   },
+   "code_hist": {
+    "C2440": 3
+   },
+   "bucket": "可修",
+   "reason": "C2440 void*→gbVisNode* 属 codegen cast/成员类型",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Combat/CCBSystem.cpp",
+   "file": "CCBSystem.cpp",
+   "class": "CCBSystem",
+   "error_count": 9,
+   "first_error": {
+    "code": "C2440",
+    "msg": "'=' : cannot convert from 'int' to 'class C3DSpark *'",
+    "file": "pal3/src/Combat/CCBSystem.cpp",
+    "line": 1331
+   },
+   "code_hist": {
+    "C2440": 2,
+    "C2664": 1,
+    "C2065": 1,
+    "C2446": 2,
+    "C2040": 2,
+    "C2276": 1
+   },
+   "bucket": "可修",
+   "reason": "C2440 int→C3DSpark* 等属成员类型/codegen cast",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Combat/CUtil.cpp",
+   "file": "CUtil.cpp",
+   "class": "CUtil",
+   "error_count": 1,
+   "first_error": {
+    "code": "C2440",
+    "msg": "'=' : cannot convert from 'int' to 'char *'",
+    "file": "pal3/src/Combat/CUtil.cpp",
+    "line": 168
+   },
+   "code_hist": {
+    "C2440": 1
+   },
+   "bucket": "可修",
+   "reason": "C2440 int→char* 属成员类型/codegen cast",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Data/PAL_GDB.cpp",
+   "file": "PAL_GDB.cpp",
+   "class": "PAL_GDB",
+   "error_count": 3,
+   "first_error": {
+    "code": "C2440",
+    "msg": "'=' : cannot convert from 'unsigned long [5]' to 'unsigned int *'",
+    "file": "pal3/src/Data/PAL_GDB.cpp",
+    "line": 746
+   },
+   "code_hist": {
+    "C2440": 2,
+    "C2065": 1
+   },
+   "bucket": "受限",
+   "reason": "C2440 ulong[5]→uint* 需 IDA 核全局数组元素类型/步长",
+   "next_step": "用 IDA 核该全局 ulong[5] 的真实元素类型/步长，再改注解",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Effect/CEffMgr.cpp",
+   "file": "CEffMgr.cpp",
+   "class": "CEffMgr",
+   "error_count": 5,
+   "first_error": {
+    "code": "C2440",
+    "msg": "'=' : cannot convert from 'class gbRenderEffect *' to 'unsigned long'",
+    "file": "pal3/src/Effect/CEffMgr.cpp",
+    "line": 623
+   },
+   "code_hist": {
+    "C2440": 3,
+    "C2065": 1,
+    "C2070": 1
+   },
+   "bucket": "可修",
+   "reason": "C2440 gbRenderEffect*→ulong 属成员类型/codegen cast",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Effect/CEffModel.cpp",
+   "file": "CEffModel.cpp",
+   "class": "CEffModel",
+   "error_count": 2,
+   "first_error": {
+    "code": "C2440",
+    "msg": "'return' : cannot convert from 'class CEffModel' to 'void *'",
+    "file": "pal3/src/Effect/CEffModel.cpp",
+    "line": 118
+   },
+   "code_hist": {
+    "C2440": 1,
+    "C2511": 1
+   },
+   "bucket": "可修",
+   "reason": "C2440 CEffModel→void* 与 C2511，codegen/签名可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/GameBase/GRPinput.cpp",
+   "file": "GRPinput.cpp",
+   "class": "GRPinput",
+   "error_count": 15,
+   "first_error": {
+    "code": "C2664",
+    "msg": "'int (struct IDirectInput8A *,int *,struct IDirectInputDevice8A ** ,unsigned long)' : cannot convert parameter 2 from 'int' to 'int *'",
+    "file": "pal3/src/GameBase/GRPinput.cpp",
+    "line": 40
+   },
+   "code_hist": {
+    "C2664": 5,
+    "C2259": 3,
+    "C2440": 6,
+    "C2678": 1
+   },
+   "bucket": "受限",
+   "reason": "C2664/C2259 涉及 IDirectInput8A/IDirectInputDevice8A 的 COM 接口声明，属引擎级类型定义",
+   "next_step": "补 IDirectInput8A/IDirectInputDevice8A 的 COM 接口声明（引擎级类型），或先判为受阻不动",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/GameBase/InputSystem.cpp",
+   "file": "InputSystem.cpp",
+   "class": "InputSystem",
+   "error_count": 4,
+   "first_error": {
+    "code": "C2036",
+    "msg": "'void *' : unknown size",
+    "file": "pal3/src/GameBase/InputSystem.cpp",
+    "line": 35
+   },
+   "code_hist": {
+    "C2036": 2,
+    "C2440": 1,
+    "C2664": 1
+   },
+   "bucket": "可修",
+   "reason": "C2036 void* 未知大小属指针算术，annotation/codegen 可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/GameBase/PAL3.cpp",
+   "file": "PAL3.cpp",
+   "class": "PAL3",
+   "error_count": 27,
+   "first_error": {
+    "code": "C2440",
+    "msg": "'=' : cannot convert from 'void *' to 'struct HWND__ *'",
+    "file": "pal3/src/GameBase/PAL3.cpp",
+    "line": 226
+   },
+   "code_hist": {
+    "C2440": 15,
+    "C2109": 1,
+    "C2664": 1,
+    "C2660": 7,
+    "C2102": 1,
+    "C2297": 2
+   },
+   "bucket": "可修",
+   "reason": "C2440 void*→HWND 等属 codegen 缺显式 cast 或注解类型，可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/GameBase/SoundContext.cpp",
+   "file": "SoundContext.cpp",
+   "class": "SoundContext",
+   "error_count": 2,
+   "first_error": {
+    "code": "C2440",
+    "msg": "'type cast' : cannot convert from 'class PAL_GDB *' to 'class SoundContext'",
+    "file": "pal3/src/GameBase/SoundContext.cpp",
+    "line": 39
+   },
+   "code_hist": {
+    "C2440": 2
+   },
+   "bucket": "可修",
+   "reason": "C2440 PAL_GDB*→SoundContext 属 codegen cast",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/MiniGame/MiniGame3.cpp",
+   "file": "MiniGame3.cpp",
+   "class": "MiniGame3",
+   "error_count": 6,
+   "first_error": {
+    "code": "C2451",
+    "msg": "conditional expression of type 'class MiniGame3' is illegal",
+    "file": "pal3/src/MiniGame/MiniGame3.cpp",
+    "line": 35
+   },
+   "code_hist": {
+    "C2451": 3,
+    "C2440": 3
+   },
+   "bucket": "放弃",
+   "reason": "C2451 把类对象当 bool 条件，Hex-Rays 条件表达式限制",
+   "next_step": "判为 Hex-Rays 把类当 bool，保持现状；如要修需引擎级重写条件表达式",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/AStarPathFinder.cpp",
+   "file": "AStarPathFinder.cpp",
+   "class": "AStarPathFinder",
+   "error_count": 2,
+   "first_error": {
+    "code": "C2556",
+    "msg": "'unsigned __int8 __thiscall AStarPathFinder::GetHeuristicIdx(int,int)' : overloaded function differs only by return type from 'unsigned char __thiscall AStarPathFinder::GetHeuristicIdx(int,int)'",
+    "file": "pal3/src/Misc/AStarPathFinder.cpp",
+    "line": 147
+   },
+   "code_hist": {
+    "C2556": 1,
+    "C2371": 1
+   },
+   "bucket": "可修",
+   "reason": "C2556 返回型不同重载冲突，codegen/签名可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/Array.cpp",
+   "file": "Array.cpp",
+   "class": "Array",
+   "error_count": 3,
+   "first_error": {
+    "code": "C2440",
+    "msg": "'=' : cannot convert from 'unsigned long' to 'class NPC *'",
+    "file": "pal3/src/Misc/Array.cpp",
+    "line": 534
+   },
+   "code_hist": {
+    "C2440": 2,
+    "C2297": 1
+   },
+   "bucket": "可修",
+   "reason": "C2440 ulong→NPC* 属数组元素类型，annotation 可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/CCBUICtrl.cpp",
+   "file": "CCBUICtrl.cpp",
+   "class": "CCBUICtrl",
+   "error_count": 18,
+   "first_error": {
+    "code": "C2664",
+    "msg": "'CreateUIObj' : cannot convert parameter 1 from 'int *' to 'class CCBUI ** '",
+    "file": "pal3/src/Misc/CCBUICtrl.cpp",
+    "line": 623
+   },
+   "code_hist": {
+    "C2664": 6,
+    "C2059": 4,
+    "C2440": 6,
+    "C2065": 2
+   },
+   "bucket": "可修",
+   "reason": "C2664 CreateUIObj(int*→CCB*) 与 C2440，注解/签名可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/GeomNode.cpp",
+   "file": "GeomNode.cpp",
+   "class": "GeomNode",
+   "error_count": 2,
+   "first_error": {
+    "code": "C2446",
+    "msg": "'==' : no conversion from 'const int' to 'class gbChain1DNode *'",
+    "file": "pal3/src/Misc/GeomNode.cpp",
+    "line": 36
+   },
+   "code_hist": {
+    "C2446": 1,
+    "C2040": 1
+   },
+   "bucket": "可修",
+   "reason": "C2446 int→gbChain1DNode* 指针比较，codegen cast",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/LineupUI.cpp",
+   "file": "LineupUI.cpp",
+   "class": "LineupUI",
+   "error_count": 11,
+   "first_error": {
+    "code": "C2109",
+    "msg": "subscript requires array or pointer type",
+    "file": "pal3/src/Misc/LineupUI.cpp",
+    "line": 266
+   },
+   "code_hist": {
+    "C2109": 8,
+    "C2664": 1,
+    "C2440": 1,
+    "C2065": 1
+   },
+   "bucket": "可修",
+   "reason": "C2109 8 条指向数组/指针成员声明，annotation 可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/MainEquipUI.cpp",
+   "file": "MainEquipUI.cpp",
+   "class": "MainEquipUI",
+   "error_count": 2,
+   "first_error": {
+    "code": "C2113",
+    "msg": "pointer can only be subtracted from another pointer",
+    "file": "pal3/src/Misc/MainEquipUI.cpp",
+    "line": 1103
+   },
+   "code_hist": {
+    "C2113": 1,
+    "C2664": 1
+   },
+   "bucket": "放弃",
+   "reason": "C2113 指针减指针，Hex-Rays 指针算术限制",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/MainPropUI.cpp",
+   "file": "MainPropUI.cpp",
+   "class": "MainPropUI",
+   "error_count": 4,
+   "first_error": {
+    "code": "C2109",
+    "msg": "subscript requires array or pointer type",
+    "file": "pal3/src/Misc/MainPropUI.cpp",
+    "line": 881
+   },
+   "code_hist": {
+    "C2109": 3,
+    "C2065": 1
+   },
+   "bucket": "可修",
+   "reason": "C2109 下标对象类型，annotation 可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/MatrixStack.cpp",
+   "file": "MatrixStack.cpp",
+   "class": "MatrixStack",
+   "error_count": 2,
+   "first_error": {
+    "code": "C2678",
+    "msg": "binary '==' : no operator defined which takes a left-hand operand of type 'class MatrixStack' (or there is no acceptable conversion)",
+    "file": "pal3/src/Misc/MatrixStack.cpp",
+    "line": 183
+   },
+   "code_hist": {
+    "C2678": 2
+   },
+   "bucket": "放弃",
+   "reason": "C2678 模板 operator== 无左操作数，属 STL/template 边界",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/RoleAtt.cpp",
+   "file": "RoleAtt.cpp",
+   "class": "RoleAtt",
+   "error_count": 4,
+   "first_error": {
+    "code": "C2556",
+    "msg": "'int __thiscall RoleAtt::OnMessage(int,int,int)' : overloaded function differs only by return type from '__int32 __thiscall RoleAtt::OnMessage(int,int,int)'",
+    "file": "pal3/src/Misc/RoleAtt.cpp",
+    "line": 74
+   },
+   "code_hist": {
+    "C2556": 1,
+    "C2371": 1,
+    "C2440": 1,
+    "C2197": 1
+   },
+   "bucket": "可修",
+   "reason": "C2556 返回型不同重载冲突，codegen/签名可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/RoleCamera.cpp",
+   "file": "RoleCamera.cpp",
+   "class": "RoleCamera",
+   "error_count": 1,
+   "first_error": {
+    "code": "C2664",
+    "msg": "'SetListenerOrientation' : cannot convert parameter 1 from 'struct gbVec3D *' to 'struct gbVec3D &'",
+    "file": "pal3/src/Misc/RoleCamera.cpp",
+    "line": 174
+   },
+   "code_hist": {
+    "C2664": 1
+   },
+   "bucket": "受限",
+   "reason": "C2664 SetListenerOrientation 参数类型涉及音频/相机 API，需引擎类型",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/RoleShadow.cpp",
+   "file": "RoleShadow.cpp",
+   "class": "RoleShadow",
+   "error_count": 1,
+   "first_error": {
+    "code": "C2109",
+    "msg": "subscript requires array or pointer type",
+    "file": "pal3/src/Misc/RoleShadow.cpp",
+    "line": 126
+   },
+   "code_hist": {
+    "C2109": 1
+   },
+   "bucket": "可修",
+   "reason": "C2109 下标对象类型，annotation 可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/SaleUI.cpp",
+   "file": "SaleUI.cpp",
+   "class": "SaleUI",
+   "error_count": 33,
+   "first_error": {
+    "code": "C2440",
+    "msg": "'=' : cannot convert from 'int' to 'int *'",
+    "file": "pal3/src/Misc/SaleUI.cpp",
+    "line": 297
+   },
+   "code_hist": {
+    "C2440": 6,
+    "C2107": 7,
+    "C2102": 2,
+    "C2109": 9,
+    "C2664": 1,
+    "C2446": 4,
+    "C2040": 4
+   },
+   "bucket": "可修",
+   "reason": "C2109/C2107/C2440 指向数组与指针混用，annotation 可改",
+   "next_step": "查 SaleUI.cpp:297 的指针赋值与 C2109/C2107 同族，按数组 vs 指针修声明",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/ScriptVM.cpp",
+   "file": "ScriptVM.cpp",
+   "class": "ScriptVM",
+   "error_count": 28,
+   "first_error": {
+    "code": "C2660",
+    "msg": "'_ftol' : function does not take 0 parameters",
+    "file": "pal3/src/Misc/ScriptVM.cpp",
+    "line": 355
+   },
+   "code_hist": {
+    "C2660": 4,
+    "C2109": 11,
+    "C2440": 7,
+    "C2100": 1,
+    "C2664": 1,
+    "C2106": 2,
+    "C2065": 2
+   },
+   "bucket": "可修",
+   "reason": "C2660 _ftol 0 参与 C2109 指向签名/成员类型，改 sig_model/注解",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/UI3DModelNode.cpp",
+   "file": "UI3DModelNode.cpp",
+   "class": "UI3DModelNode",
+   "error_count": 1,
+   "first_error": {
+    "code": "C2440",
+    "msg": "'=' : cannot convert from 'char' to 'char *'",
+    "file": "pal3/src/Misc/UI3DModelNode.cpp",
+    "line": 263
+   },
+   "code_hist": {
+    "C2440": 1
+   },
+   "bucket": "可修",
+   "reason": "C2440 char→char* 属成员类型/codegen cast",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/UIBigMap.cpp",
+   "file": "UIBigMap.cpp",
+   "class": "UIBigMap",
+   "error_count": 27,
+   "first_error": {
+    "code": "C2143",
+    "msg": "syntax error : missing ',' before '*'",
+    "file": "pal3/src/Misc/UIBigMap.cpp",
+    "line": 282
+   },
+   "code_hist": {
+    "C2143": 1,
+    "C2059": 1,
+    "C2440": 3,
+    "C2109": 9,
+    "C2106": 4,
+    "C2664": 9
+   },
+   "bucket": "放弃",
+   "reason": "C2143/C2059 是 Hex-Rays 对成员函数指针/模板类型的语法渲染，codegen 不解析",
+   "next_step": "判为 Hex-Rays 语法渲染（`<tag>::*`），无 annotation 修复路径；如需可另评估 codegen 预处理",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/UIButton.cpp",
+   "file": "UIButton.cpp",
+   "class": "UIButton",
+   "error_count": 5,
+   "first_error": {
+    "code": "C2440",
+    "msg": "'=' : cannot convert from 'long' to 'enum UIButton::UIBUTTON_STATE'",
+    "file": "pal3/src/Misc/UIButton.cpp",
+    "line": 103
+   },
+   "code_hist": {
+    "C2440": 5
+   },
+   "bucket": "可修",
+   "reason": "C2440 long→enum，enum 类型注解可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/UIEmote.cpp",
+   "file": "UIEmote.cpp",
+   "class": "UIEmote",
+   "error_count": 1,
+   "first_error": {
+    "code": "C2440",
+    "msg": "'=' : cannot convert from 'unsigned long [23]' to 'long *'",
+    "file": "pal3/src/Misc/UIEmote.cpp",
+    "line": 144
+   },
+   "code_hist": {
+    "C2440": 1
+   },
+   "bucket": "可修",
+   "reason": "C2440 ulong[23]→long* 数组元素类型，annotation 可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/UIGameFrm.cpp",
+   "file": "UIGameFrm.cpp",
+   "class": "UIGameFrm",
+   "error_count": 10,
+   "first_error": {
+    "code": "C2440",
+    "msg": "'=' : cannot convert from 'class UIScenePanel *' to 'class CCBUI *'",
+    "file": "pal3/src/Misc/UIGameFrm.cpp",
+    "line": 563
+   },
+   "code_hist": {
+    "C2440": 4,
+    "C2039": 3,
+    "C2653": 1,
+    "C2059": 1,
+    "C2451": 1
+   },
+   "bucket": "可修",
+   "reason": "C2440 UIScenePanel*→CCBUI* 与 C2039，成员/继承注解可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/UIGameOver.cpp",
+   "file": "UIGameOver.cpp",
+   "class": "UIGameOver",
+   "error_count": 1,
+   "first_error": {
+    "code": "C2113",
+    "msg": "pointer can only be subtracted from another pointer",
+    "file": "pal3/src/Misc/UIGameOver.cpp",
+    "line": 255
+   },
+   "code_hist": {
+    "C2113": 1
+   },
+   "bucket": "放弃",
+   "reason": "C2113 指针减指针，Hex-Rays 指针算术限制",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/UIParabolaCtrl.cpp",
+   "file": "UIParabolaCtrl.cpp",
+   "class": "UIParabolaCtrl",
+   "error_count": 1,
+   "first_error": {
+    "code": "C2440",
+    "msg": "'type cast' : cannot convert from 'class UIParabolaCtrl' to 'int'",
+    "file": "pal3/src/Misc/UIParabolaCtrl.cpp",
+    "line": 11
+   },
+   "code_hist": {
+    "C2440": 1
+   },
+   "bucket": "放弃",
+   "reason": "C2440 类→int 是 Hex-Rays 强制转换误读，无 annot 入口",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/UISceneFrm.cpp",
+   "file": "UISceneFrm.cpp",
+   "class": "UISceneFrm",
+   "error_count": 10,
+   "first_error": {
+    "code": "C2440",
+    "msg": "'=' : cannot convert from 'const int' to 'enum UIButton::UIBUTTON_STATE'",
+    "file": "pal3/src/Misc/UISceneFrm.cpp",
+    "line": 424
+   },
+   "code_hist": {
+    "C2440": 10
+   },
+   "bucket": "可修",
+   "reason": "C2440 long→enum，enum 类型注解可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/UITabCtrl.cpp",
+   "file": "UITabCtrl.cpp",
+   "class": "UITabCtrl",
+   "error_count": 3,
+   "first_error": {
+    "code": "C2065",
+    "msg": "'MEMORY' : undeclared identifier",
+    "file": "pal3/src/Misc/UITabCtrl.cpp",
+    "line": 21
+   },
+   "code_hist": {
+    "C2065": 1,
+    "C2109": 1,
+    "C2106": 1
+   },
+   "bucket": "可修",
+   "reason": "C2065 MEMORY 未声明，缺 extern/全局声明，annotation 可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/UITitle_ArcSave.cpp",
+   "file": "UITitle_ArcSave.cpp",
+   "class": "UITitle_ArcSave",
+   "error_count": 6,
+   "first_error": {
+    "code": "C2059",
+    "msg": "syntax error : ')'",
+    "file": "pal3/src/Misc/UITitle_ArcSave.cpp",
+    "line": 91
+   },
+   "code_hist": {
+    "C2059": 6
+   },
+   "bucket": "放弃",
+   "reason": "C2059 纯语法残渣（Hex-Rays 输出），codegen 无法等价修复",
+   "next_step": "判为 Hex-Rays 语法残渣，无等价修复；保持现状或另开 codegen 语法清洗卡",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/UITitle_BBTY.cpp",
+   "file": "UITitle_BBTY.cpp",
+   "class": "UITitle_BBTY",
+   "error_count": 1,
+   "first_error": {
+    "code": "C2664",
+    "msg": "'void (char *,int,struct tagRECT *,class UITitle_BBTY *)' : cannot convert parameter 1 from 'unsigned char *' to 'char *'",
+    "file": "pal3/src/Misc/UITitle_BBTY.cpp",
+    "line": 75
+   },
+   "code_hist": {
+    "C2664": 1
+   },
+   "bucket": "可修",
+   "reason": "C2664 函数指针参数类型，annotation 可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/UITitle_XJTM.cpp",
+   "file": "UITitle_XJTM.cpp",
+   "class": "UITitle_XJTM",
+   "error_count": 1,
+   "first_error": {
+    "code": "C2109",
+    "msg": "subscript requires array or pointer type",
+    "file": "pal3/src/Misc/UITitle_XJTM.cpp",
+    "line": 623
+   },
+   "code_hist": {
+    "C2109": 1
+   },
+   "bucket": "可修",
+   "reason": "C2109 下标对象类型，annotation 可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/UITitle_YXXX.cpp",
+   "file": "UITitle_YXXX.cpp",
+   "class": "UITitle_YXXX",
+   "error_count": 3,
+   "first_error": {
+    "code": "C2440",
+    "msg": "'=' : cannot convert from 'int' to 'int *'",
+    "file": "pal3/src/Misc/UITitle_YXXX.cpp",
+    "line": 291
+   },
+   "code_hist": {
+    "C2440": 2,
+    "C2664": 1
+   },
+   "bucket": "可修",
+   "reason": "C2440 int→int* 属成员类型/指针声明",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/gbBinkVideo.cpp",
+   "file": "gbBinkVideo.cpp",
+   "class": "gbBinkVideo",
+   "error_count": 12,
+   "first_error": {
+    "code": "C2440",
+    "msg": "'=' : cannot convert from 'void' to 'int'",
+    "file": "pal3/src/Misc/gbBinkVideo.cpp",
+    "line": 1426
+   },
+   "code_hist": {
+    "C2440": 2,
+    "C2664": 6,
+    "C2675": 2,
+    "C2100": 1,
+    "C2143": 1
+   },
+   "bucket": "可修",
+   "reason": "C2440 void→int 与 C2675，codegen/注解可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/gbCamera.cpp",
+   "file": "gbCamera.cpp",
+   "class": "gbCamera",
+   "error_count": 1,
+   "first_error": {
+    "code": "C2440",
+    "msg": "'type cast' : cannot convert from 'struct gbMatrix4' to 'int'",
+    "file": "pal3/src/Misc/gbCamera.cpp",
+    "line": 11
+   },
+   "code_hist": {
+    "C2440": 1
+   },
+   "bucket": "受限",
+   "reason": "C2440 gbMatrix4→int 需 IDA 核成员/结构体布局",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Misc/gbChain1DNode.cpp",
+   "file": "gbChain1DNode.cpp",
+   "class": "gbChain1DNode",
+   "error_count": 5,
+   "first_error": {
+    "code": "C2556",
+    "msg": "'int __thiscall gbChain1DNode::Process(void)' : overloaded function differs only by return type from 'void __thiscall gbChain1DNode::Process(void)'",
+    "file": "pal3/src/Misc/gbChain1DNode.cpp",
+    "line": 13
+   },
+   "code_hist": {
+    "C2556": 1,
+    "C2371": 1,
+    "C2039": 1,
+    "C2673": 2
+   },
+   "bucket": "可修",
+   "reason": "C2556/C2371 返回型不同重载冲突，codegen 命名/签名可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Render/RenderTarget.cpp",
+   "file": "RenderTarget.cpp",
+   "class": "RenderTarget",
+   "error_count": 1,
+   "first_error": {
+    "code": "C2440",
+    "msg": "'=' : cannot convert from 'int' to 'const char ** '",
+    "file": "pal3/src/Render/RenderTarget.cpp",
+    "line": 1228
+   },
+   "code_hist": {
+    "C2440": 1
+   },
+   "bucket": "可修",
+   "reason": "C2440 int→const char** 属成员类型",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Render/RenderTarget3.cpp",
+   "file": "RenderTarget3.cpp",
+   "class": "RenderTarget3",
+   "error_count": 1,
+   "first_error": {
+    "code": "C2440",
+    "msg": "'=' : cannot convert from 'class gbRenderEffect *' to 'unsigned long'",
+    "file": "pal3/src/Render/RenderTarget3.cpp",
+    "line": 131
+   },
+   "code_hist": {
+    "C2440": 1
+   },
+   "bucket": "可修",
+   "reason": "C2440 gbRenderEffect*→ulong 属成员类型/codegen cast",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Role/Actor.cpp",
+   "file": "Actor.cpp",
+   "class": "Actor",
+   "error_count": 1,
+   "first_error": {
+    "code": "C2664",
+    "msg": "'LoadAudioFromFile' : cannot convert parameter 2 from 'struct _iobuf *' to 'int'",
+    "file": "pal3/src/Role/Actor.cpp",
+    "line": 2330
+   },
+   "code_hist": {
+    "C2664": 1
+   },
+   "bucket": "可修",
+   "reason": "C2664 LoadAudioFromFile FILE* 参数类型，签名可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Role/Object3D.cpp",
+   "file": "Object3D.cpp",
+   "class": "Object3D",
+   "error_count": 2,
+   "first_error": {
+    "code": "C2664",
+    "msg": "'void __thiscall gbMatrix4::RightTranslate(struct gbVec3D &)' : cannot convert parameter 1 from 'struct gbVec3D *' to 'struct gbVec3D &'",
+    "file": "pal3/src/Role/Object3D.cpp",
+    "line": 43
+   },
+   "code_hist": {
+    "C2664": 2
+   },
+   "bucket": "可修",
+   "reason": "C2664 gbMatrix4::RightTranslate 参数类型，签名可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Role/RoleSystem.cpp",
+   "file": "RoleSystem.cpp",
+   "class": "RoleSystem",
+   "error_count": 44,
+   "first_error": {
+    "code": "C2109",
+    "msg": "subscript requires array or pointer type",
+    "file": "pal3/src/Role/RoleSystem.cpp",
+    "line": 782
+   },
+   "code_hist": {
+    "C2109": 11,
+    "C2106": 9,
+    "C2664": 6,
+    "C2679": 2,
+    "C2440": 13,
+    "C2660": 2,
+    "C2110": 1
+   },
+   "bucket": "可修",
+   "reason": "C2109 11 + C2440 13 指向成员数组/指针类型声明，annotation 可改",
+   "next_step": "查 RoleSystem.cpp:782 的下标对象（C2109 11 条），确认数组/指针成员注解，改后 scoped probe",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Scene/Camera.cpp",
+   "file": "Camera.cpp",
+   "class": "Camera",
+   "error_count": 1,
+   "first_error": {
+    "code": "C2664",
+    "msg": "'IntersectPlane' : cannot convert parameter 2 from 'struct gbVec3D *' to 'struct gbVec3D &'",
+    "file": "pal3/src/Scene/Camera.cpp",
+    "line": 221
+   },
+   "code_hist": {
+    "C2664": 1
+   },
+   "bucket": "可修",
+   "reason": "C2664 IntersectPlane 参数类型，签名可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Scene/CameraCtrl.cpp",
+   "file": "CameraCtrl.cpp",
+   "class": "CameraCtrl",
+   "error_count": 11,
+   "first_error": {
+    "code": "C2440",
+    "msg": "'=' : cannot convert from 'float' to 'float *'",
+    "file": "pal3/src/Scene/CameraCtrl.cpp",
+    "line": 236
+   },
+   "code_hist": {
+    "C2440": 3,
+    "C2664": 8
+   },
+   "bucket": "受限",
+   "reason": "C2440 float→float* 需 IDA 核成员指针/偏移后才能定注解",
+   "next_step": "用 IDA 核 CameraCtrl 成员偏移/类型（+0x?? 的 float vs float*），再改注解",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Scene/Scene.cpp",
+   "file": "Scene.cpp",
+   "class": "Scene",
+   "error_count": 22,
+   "first_error": {
+    "code": "C2446",
+    "msg": "'<' : no conversion from 'void *' to 'int'",
+    "file": "pal3/src/Scene/Scene.cpp",
+    "line": 65
+   },
+   "code_hist": {
+    "C2446": 1,
+    "C2040": 1,
+    "C2664": 20
+   },
+   "bucket": "可修",
+   "reason": "C2664 20 条集中参数类型，签名 annotation 可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Scene/SceneObj.cpp",
+   "file": "SceneObj.cpp",
+   "class": "SceneObj",
+   "error_count": 2,
+   "first_error": {
+    "code": "C2446",
+    "msg": "'==' : no conversion from 'char *' to 'unsigned char *'",
+    "file": "pal3/src/Scene/SceneObj.cpp",
+    "line": 214
+   },
+   "code_hist": {
+    "C2446": 1,
+    "C2230": 1
+   },
+   "bucket": "可修",
+   "reason": "C2446 char*→uchar* 指针比较，类型可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Script/PalScript.cpp",
+   "file": "PalScript.cpp",
+   "class": "PalScript",
+   "error_count": 27,
+   "first_error": {
+    "code": "C2664",
+    "msg": "'CopyFrom' : cannot convert parameter 2 from 'char [5]' to 'unsigned long *'",
+    "file": "pal3/src/Script/PalScript.cpp",
+    "line": 635
+   },
+   "code_hist": {
+    "C2664": 2,
+    "C2440": 4,
+    "C2446": 9,
+    "C2040": 9,
+    "C2065": 1,
+    "C2102": 1,
+    "C2039": 1
+   },
+   "bucket": "可修",
+   "reason": "C2664 CopyFrom 参数类型 + C2446/C2040 指针比较，签名/类型可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Script/PalScriptMgr.cpp",
+   "file": "PalScriptMgr.cpp",
+   "class": "PalScriptMgr",
+   "error_count": 23,
+   "first_error": {
+    "code": "C2664",
+    "msg": "'SetAt' : cannot convert parameter 1 from 'void *' to 'int'",
+    "file": "pal3/src/Script/PalScriptMgr.cpp",
+    "line": 109
+   },
+   "code_hist": {
+    "C2664": 3,
+    "C2102": 1,
+    "C2440": 2,
+    "C2784": 12,
+    "C2676": 2,
+    "C2227": 1,
+    "C2653": 1,
+    "C2109": 1
+   },
+   "bucket": "可修",
+   "reason": "C2664 SetAt(void*→int) 与 C2784 模板匹配指向签名/容器元素类型",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/Script/ScriptSystem.cpp",
+   "file": "ScriptSystem.cpp",
+   "class": "ScriptSystem",
+   "error_count": 13,
+   "first_error": {
+    "code": "C2446",
+    "msg": "'<' : no conversion from 'void *' to 'int'",
+    "file": "pal3/src/Script/ScriptSystem.cpp",
+    "line": 101
+   },
+   "code_hist": {
+    "C2446": 6,
+    "C2040": 6,
+    "C2664": 1
+   },
+   "bucket": "可修",
+   "reason": "C2446/C2040 void* 比较，指针类型可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/UI/EquipUI.cpp",
+   "file": "EquipUI.cpp",
+   "class": "EquipUI",
+   "error_count": 6,
+   "first_error": {
+    "code": "C2109",
+    "msg": "subscript requires array or pointer type",
+    "file": "pal3/src/UI/EquipUI.cpp",
+    "line": 798
+   },
+   "code_hist": {
+    "C2109": 4,
+    "C2440": 1,
+    "C2664": 1
+   },
+   "bucket": "可修",
+   "reason": "C2109 下标对象类型，annotation 可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/UI/PropUI.cpp",
+   "file": "PropUI.cpp",
+   "class": "PropUI",
+   "error_count": 4,
+   "first_error": {
+    "code": "C2109",
+    "msg": "subscript requires array or pointer type",
+    "file": "pal3/src/UI/PropUI.cpp",
+    "line": 762
+   },
+   "code_hist": {
+    "C2109": 1,
+    "C2440": 2,
+    "C2664": 1
+   },
+   "bucket": "可修",
+   "reason": "C2109 下标对象类型，annotation 可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/UI/StateUI.cpp",
+   "file": "StateUI.cpp",
+   "class": "StateUI",
+   "error_count": 4,
+   "first_error": {
+    "code": "C2660",
+    "msg": "'RenderObjectScene' : function does not take 3 parameters",
+    "file": "pal3/src/UI/StateUI.cpp",
+    "line": 1202
+   },
+   "code_hist": {
+    "C2660": 1,
+    "C2664": 2,
+    "C2440": 1
+   },
+   "bucket": "可修",
+   "reason": "C2660 RenderObjectScene 参数个数，sig_model 可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/UI/UIListBox.cpp",
+   "file": "UIListBox.cpp",
+   "class": "UIListBox",
+   "error_count": 1,
+   "first_error": {
+    "code": "C2660",
+    "msg": "'UIDestorySystem' : function does not take 6 parameters",
+    "file": "pal3/src/UI/UIListBox.cpp",
+    "line": 649
+   },
+   "code_hist": {
+    "C2660": 1
+   },
+   "bucket": "可修",
+   "reason": "C2660 UIDestorySystem 6 参，sig_model 可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/UI/UIManager.cpp",
+   "file": "UIManager.cpp",
+   "class": "UIManager",
+   "error_count": 3,
+   "first_error": {
+    "code": "C2039",
+    "msg": "'type' : is not a member of 'gbFogParam'",
+    "file": "pal3/src/UI/UIManager.cpp",
+    "line": 108
+   },
+   "code_hist": {
+    "C2039": 1,
+    "C2440": 2
+   },
+   "bucket": "可修",
+   "reason": "C2039 gbFogParam.type 缺成员，annotation 可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/UI/UIScene.cpp",
+   "file": "UIScene.cpp",
+   "class": "UIScene",
+   "error_count": 1,
+   "first_error": {
+    "code": "C2660",
+    "msg": "'Normalize' : function does not take 1 parameters",
+    "file": "pal3/src/UI/UIScene.cpp",
+    "line": 96
+   },
+   "code_hist": {
+    "C2660": 1
+   },
+   "bucket": "可修",
+   "reason": "C2660 Normalize 参数个数，sig_model 可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/free_functions.cpp",
+   "file": "free_functions.cpp",
+   "class": null,
+   "error_count": 67,
+   "first_error": {
+    "code": "C2446",
+    "msg": "'<' : no conversion from 'void *' to 'int'",
+    "file": "pal3/src/free_functions.cpp",
+    "line": 1511
+   },
+   "code_hist": {
+    "C2446": 4,
+    "C2040": 4,
+    "C2440": 4,
+    "C2065": 8,
+    "C2059": 2,
+    "C2653": 2,
+    "C2109": 6,
+    "C2106": 3,
+    "C2784": 18,
+    "C2676": 3,
+    "C2166": 1,
+    "C2664": 9,
+    "C2297": 1,
+    "C2113": 1,
+    "C2373": 1
+   },
+   "bucket": "可修",
+   "reason": "C2446/C2784 等集中在 void* 比较与模板匹配，属类型/全局声明问题，annotation 与 codegen 可改",
+   "next_step": "定位 free_functions.cpp:1511 的 void* 比较与 C2784 的模板实参，分组补 cast/修全局类型，再跑 scoped probe",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  },
+  {
+   "unit": "pal3/src/globals.cpp",
+   "file": "globals.cpp",
+   "class": null,
+   "error_count": 2,
+   "first_error": {
+    "code": "C2372",
+    "msg": "'aDatascriptComb' : redefinition; different types of indirection",
+    "file": "pal3/src/globals.cpp",
+    "line": 658
+   },
+   "code_hist": {
+    "C2372": 2
+   },
+   "bucket": "可修",
+   "reason": "C2372 全局重定义（不同间接层），annotation 全局声明可改",
+   "next_step": "按首错码定位到具体声明：C2109/C2440/C2664/C2660 改注解或 sig_model；改后 scoped probe 复核",
+   "evidence_level": "B（错误码+文件行号指向具体声明；未做二进制复核）"
+  }
+ ]
+}

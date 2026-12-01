@@ -1,0 +1,265 @@
+{
+ "task": "#175 FROZEN 清单作战图（零落地）",
+ "meta": {
+  "source": "python3 pipeline/check_annotations.py（2026-11-30T09:50 现场）",
+  "total_frozen": 31,
+  "classes": {
+   "skip_functions 双注": 16,
+   "CANON:C1 槽缺 name": 1,
+   "CANON:C7 定义路由断链": 8,
+   "CANON:C9 折叠载体名": 4,
+   "CANON:C10 基类子对象区冲突": 2,
+   "globals overlap": 0
+  }
+ },
+ "classes": [
+  {
+   "id": "skip_functions",
+   "name": "skip_functions 双注",
+   "count": 16,
+   "tristate": "可清",
+   "evidence": "pipeline/check_annotations.py:883-903；16 条 addr 在 structs methods 有定义意图，但均无 declaration_only/变参签名；pal3/src grep 无对应定义（skip 已排除发射）",
+   "first_example": "FROZEN: skip_functions[0x00411ba0] 'Array::_nearby_411ba0' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请标 declaration_only 或变参签名"
+  },
+  {
+   "id": "C1",
+   "name": "C1 槽缺 name",
+   "count": 1,
+   "tristate": "不可清（缺表身份证据）",
+   "evidence": "pipeline/check_annotations.py:1450-1458；gbBinkVideo v0 槽0=0x445e70（UIWnd::ShowClipped）、槽4=0x445b90（UIWnd::Create），而 gbBinkVideo bases=None — 该表含 UIWnd 族函数，表归属/基链本身可疑，直接补名会制造伪归属",
+   "first_example": "FROZEN: CANON:C1:gbBinkVideo:v0 gbBinkVideo v0: 2/7 槽缺name"
+  },
+  {
+   "id": "C7",
+   "name": "C7 定义路由断链",
+   "count": 8,
+   "tristate": "不可清（与 C1 同根，需表归属裁决）",
+   "evidence": "pipeline/check_annotations.py:1465-1508；8 条都是「自有槽地址在别类 methods 有名字、本类无条目」。0x00445b90/0x00445e70/0x00445d10/0x00445cd0 分别为 UIWnd::Create/ShowClipped/OnMessage/Render，0x0043de40=UIListBox::HideAll、0x00524970=CCBRoleState::Render — 说明这些表不是该类的真表（或多类共享表），补 methods 属伪造归属",
+   "first_example": "FROZEN: CANON:C7:CCBPanelSlot:0x00445b90:own CCBPanelSlot 自有槽 slot0 addr=0x00445b90 但本类 methods 无条目(定义路由断链→C2039; 地址∉祖先表=自有)",
+   "addresses": [
+    "0x00445b90",
+    "0x00445d10",
+    "0x00445e70",
+    "0x0043de40",
+    "0x00524970"
+   ]
+  },
+  {
+   "id": "C9",
+   "name": "C9 折叠载体名与基类不一致",
+   "count": 4,
+   "tristate": "不可清（需语义定谳）",
+   "evidence": "pipeline/check_annotations.py:1612-1692；4 条为 RoleSystem/UIEmote 的折叠载体名≠基类链律名，需按 vtable/二进制定语义名后才能改，无机器码直接证据前不动",
+   "first_example": "FROZEN: CANON:C9:RoleSystem:0x004209e0:name RoleSystem slot6 名字与基类不一致: 本=ResetState(004209e0) 基=OnMessage(00445d10) → 折叠载体名≠链律名, 语义名需定谳"
+  },
+  {
+   "id": "C10",
+   "name": "C10 基类子对象区冲突",
+   "count": 2,
+   "tristate": "不可清（需布局裁决）",
+   "evidence": "pipeline/check_annotations.py:1888-1900；RoleCamera.m_nStackIdx@+28/m_nStackSize@+32 落在 gbCamera[0,376) 内，而 gbCamera 0x18 处是 gbViewPort Viewport、0x30 处 Plane — 两侧布局必有一错，需 IDB 访问证据裁",
+   "first_example": "FROZEN: CANON:C10:RoleCamera:m_nStackIdx:a RoleCamera.m_nStackIdx@+28 落入基类gbCamera子对象区[0,376) — 布局冲突"
+  },
+  {
+   "id": "globals_overlap",
+   "name": "globals overlap",
+   "count": 0,
+   "tristate": "已清（#173）",
+   "evidence": "#173 把 g_CCBEditorInst/g_UIListBoxDlg 的 overlaps_with 字符串改数组后，该类 FROZEN 已为 0（check_baseline_errors.json 未改，grep 计数仍 4）",
+   "first_example": null
+  }
+ ],
+ "cleanup_plan": {
+  "target_class": "skip_functions",
+  "now": 31,
+  "expected": 15,
+  "arithmetic": "31 − 16 = 15（其余五类不动）",
+  "items": [
+   {
+    "addr": "0x00411ba0",
+    "skip_name": "Array::_nearby_411ba0",
+    "owner_class": "PalScriptBlendTimer",
+    "method_name": "~PalScriptBlendTimer",
+    "family": "dtor",
+    "fix": "为 struct methods 条目补 declaration_only: true（skip 侧保留）",
+    "evidence_grade": "B（check 规则注释 `pipeline/check_annotations.py:883-903` + skip 已排除发射 + `grep -rn` 在 pal3/src 无该定义）",
+    "new_warning_risk": "预计 0 新 error/FROZEN；C8 产物族检查可能受 declaration_only 影响，需落地卡重跑验证"
+   },
+   {
+    "addr": "0x004b7ba0",
+    "skip_name": "sub_4B7BA0",
+    "owner_class": "UI3DModelNode",
+    "method_name": "_todo_7BA0",
+    "family": "body",
+    "fix": "为 struct methods 条目补 declaration_only: true（skip 侧保留）",
+    "evidence_grade": "B（check 规则注释 `pipeline/check_annotations.py:883-903` + skip 已排除发射 + `grep -rn` 在 pal3/src 无该定义）",
+    "new_warning_risk": "预计 0 新 error/FROZEN；C8 产物族检查可能受 declaration_only 影响，需落地卡重跑验证"
+   },
+   {
+    "addr": "0x004b7f70",
+    "skip_name": "nullsub_11",
+    "owner_class": "CEffGroupNode",
+    "method_name": "nullsub",
+    "family": "dtor",
+    "fix": "为 struct methods 条目补 declaration_only: true（skip 侧保留）",
+    "evidence_grade": "B（check 规则注释 `pipeline/check_annotations.py:883-903` + skip 已排除发射 + `grep -rn` 在 pal3/src 无该定义）",
+    "new_warning_risk": "预计 0 新 error/FROZEN；C8 产物族检查可能受 declaration_only 影响，需落地卡重跑验证"
+   },
+   {
+    "addr": "0x004c5d70",
+    "skip_name": "sub_4C5D70",
+    "owner_class": "CEffectSystem",
+    "method_name": "~CEffectSystem",
+    "family": "dtor",
+    "fix": "为 struct methods 条目补 declaration_only: true（skip 侧保留）",
+    "evidence_grade": "B（check 规则注释 `pipeline/check_annotations.py:883-903` + skip 已排除发射 + `grep -rn` 在 pal3/src 无该定义）",
+    "new_warning_risk": "预计 0 新 error/FROZEN；C8 产物族检查可能受 declaration_only 影响，需落地卡重跑验证"
+   },
+   {
+    "addr": "0x0053d3f0",
+    "skip_name": "sub_53D3F0",
+    "owner_class": "CScreenModeNode",
+    "method_name": "~CScreenModeNode",
+    "family": "dtor",
+    "fix": "为 struct methods 条目补 declaration_only: true（skip 侧保留）",
+    "evidence_grade": "B（check 规则注释 `pipeline/check_annotations.py:883-903` + skip 已排除发射 + `grep -rn` 在 pal3/src 无该定义）",
+    "new_warning_risk": "预计 0 新 error/FROZEN；C8 产物族检查可能受 declaration_only 影响，需落地卡重跑验证"
+   },
+   {
+    "addr": "0x00541dd9",
+    "skip_name": "std_logic_error_vf1_logic_error",
+    "owner_class": "UICursor",
+    "method_name": "_todo_1DD9",
+    "family": "body",
+    "fix": "为 struct methods 条目补 declaration_only: true（skip 侧保留）",
+    "evidence_grade": "B（check 规则注释 `pipeline/check_annotations.py:883-903` + skip 已排除发射 + `grep -rn` 在 pal3/src 无该定义）",
+    "new_warning_risk": "预计 0 新 error/FROZEN；C8 产物族检查可能受 declaration_only 影响，需落地卡重跑验证"
+   },
+   {
+    "addr": "0x00541e40",
+    "skip_name": "std_logic_error_vf0_logic_error",
+    "owner_class": "UICursor",
+    "method_name": "~UICursor",
+    "family": "dtor",
+    "fix": "为 struct methods 条目补 declaration_only: true（skip 侧保留）",
+    "evidence_grade": "B（check 规则注释 `pipeline/check_annotations.py:883-903` + skip 已排除发射 + `grep -rn` 在 pal3/src 无该定义）",
+    "new_warning_risk": "预计 0 新 error/FROZEN；C8 产物族检查可能受 declaration_only 影响，需落地卡重跑验证"
+   },
+   {
+    "addr": "0x005420fc",
+    "skip_name": "SceneVisNode_adjthunk_20FC",
+    "owner_class": "ParticleVisNode",
+    "method_name": "ParticleVisNode_adjthunk_20FC",
+    "family": "body",
+    "fix": "为 struct methods 条目补 declaration_only: true（skip 侧保留）",
+    "evidence_grade": "B（check 规则注释 `pipeline/check_annotations.py:883-903` + skip 已排除发射 + `grep -rn` 在 pal3/src 无该定义）",
+    "new_warning_risk": "预计 0 新 error/FROZEN；C8 产物族检查可能受 declaration_only 影响，需落地卡重跑验证"
+   },
+   {
+    "addr": "0x004c0620",
+    "skip_name": "RenderTarget2::scalar_deleting_dtor",
+    "owner_class": "CEffObj",
+    "method_name": "~CEffObj",
+    "family": "dtor",
+    "fix": "为 struct methods 条目补 declaration_only: true（skip 侧保留）",
+    "evidence_grade": "B（check 规则注释 `pipeline/check_annotations.py:883-903` + skip 已排除发射 + `grep -rn` 在 pal3/src 无该定义）",
+    "new_warning_risk": "预计 0 新 error/FROZEN；C8 产物族检查可能受 declaration_only 影响，需落地卡重跑验证"
+   },
+   {
+    "addr": "0x0054211a",
+    "skip_name": "?Update@gbVisNode@@UAEXXZ",
+    "owner_class": "RenderTargetNode",
+    "method_name": "VisUpdate",
+    "family": "body",
+    "fix": "为 struct methods 条目补 declaration_only: true（skip 侧保留）",
+    "evidence_grade": "B（check 规则注释 `pipeline/check_annotations.py:883-903` + skip 已排除发射 + `grep -rn` 在 pal3/src 无该定义）",
+    "new_warning_risk": "预计 0 新 error/FROZEN；C8 产物族检查可能受 declaration_only 影响，需落地卡重跑验证"
+   },
+   {
+    "addr": "0x004c27c0",
+    "skip_name": "sub_4C27C0",
+    "owner_class": "EffBinkNode",
+    "method_name": "slot_5",
+    "family": "body",
+    "fix": "为 struct methods 条目补 declaration_only: true（skip 侧保留）",
+    "evidence_grade": "B（check 规则注释 `pipeline/check_annotations.py:883-903` + skip 已排除发射 + `grep -rn` 在 pal3/src 无该定义）",
+    "new_warning_risk": "预计 0 新 error/FROZEN；C8 产物族检查可能受 declaration_only 影响，需落地卡重跑验证"
+   },
+   {
+    "addr": "0x004506c0",
+    "skip_name": "sub_4506C0",
+    "owner_class": "UICaption",
+    "method_name": "~UICaption_adjthunk",
+    "family": "dtor",
+    "fix": "为 struct methods 条目补 declaration_only: true（skip 侧保留）",
+    "evidence_grade": "B（check 规则注释 `pipeline/check_annotations.py:883-903` + skip 已排除发射 + `grep -rn` 在 pal3/src 无该定义）",
+    "new_warning_risk": "预计 0 新 error/FROZEN；C8 产物族检查可能受 declaration_only 影响，需落地卡重跑验证"
+   },
+   {
+    "addr": "0x004431b0",
+    "skip_name": "_sdtor_call_dtor",
+    "owner_class": "CCBPanelSlot",
+    "method_name": "~CCBPanelSlot",
+    "family": "dtor",
+    "fix": "为 struct methods 条目补 declaration_only: true（skip 侧保留）",
+    "evidence_grade": "B（check 规则注释 `pipeline/check_annotations.py:883-903` + skip 已排除发射 + `grep -rn` 在 pal3/src 无该定义）",
+    "new_warning_risk": "预计 0 新 error/FROZEN；C8 产物族检查可能受 declaration_only 影响，需落地卡重跑验证"
+   },
+   {
+    "addr": "0x00551c66",
+    "skip_name": "MagicUI::InitComItem",
+    "owner_class": "MagicUI",
+    "method_name": "InitComItem",
+    "family": "body",
+    "fix": "为 struct methods 条目补 declaration_only: true（skip 侧保留）",
+    "evidence_grade": "B（check 规则注释 `pipeline/check_annotations.py:883-903` + skip 已排除发射 + `grep -rn` 在 pal3/src 无该定义）",
+    "new_warning_risk": "预计 0 新 error/FROZEN；C8 产物族检查可能受 declaration_only 影响，需落地卡重跑验证"
+   },
+   {
+    "addr": "0x0054210e",
+    "skip_name": "SceneVisNode_adjthunk_210E",
+    "owner_class": "RenderTargetNode",
+    "method_name": "SceneVisNode_adjthunk_210E",
+    "family": "body",
+    "fix": "为 struct methods 条目补 declaration_only: true（skip 侧保留）",
+    "evidence_grade": "B（check 规则注释 `pipeline/check_annotations.py:883-903` + skip 已排除发射 + `grep -rn` 在 pal3/src 无该定义）",
+    "new_warning_risk": "预计 0 新 error/FROZEN；C8 产物族检查可能受 declaration_only 影响，需落地卡重跑验证"
+   },
+   {
+    "addr": "0x0053c2b0",
+    "skip_name": "_sdtor_call_dtor",
+    "owner_class": "CPK",
+    "method_name": "~CPK",
+    "family": "dtor",
+    "fix": "为 struct methods 条目补 declaration_only: true（skip 侧保留）",
+    "evidence_grade": "B（check 规则注释 `pipeline/check_annotations.py:883-903` + skip 已排除发射 + `grep -rn` 在 pal3/src 无该定义）",
+    "new_warning_risk": "预计 0 新 error/FROZEN；C8 产物族检查可能受 declaration_only 影响，需落地卡重跑验证"
+   }
+  ],
+  "caveat": "本卡零落地，15 是算术预期；落地卡需重跑 check_annotations.py 证明，并用 card_gate 三段确认 probe/match 不变"
+ },
+ "risk_table": [
+  {
+   "action": "改 data/status/check_baseline_errors.json",
+   "verdict": "禁止"
+  },
+  {
+   "action": "改 16 条 structs methods 的 declaration_only",
+   "verdict": "允许（只改注解）"
+  },
+  {
+   "action": "C1/C7 补槽名或 methods",
+   "verdict": "需先 IDB/归属裁决（另开卡）"
+  },
+  {
+   "action": "C9 改折叠载体名",
+   "verdict": "需语义定谳（另开卡）"
+  },
+  {
+   "action": "C10 改 RoleCamera/gbCamera 成员",
+   "verdict": "需布局证据（另开卡）"
+  }
+ ],
+ "zero_landing": true,
+ "zero_landing_note": "git status data/annotations 现有 M globals.json 属 #173 已验收但未提交的落地改动（本卡未触碰）；?? archive/gbBinkVideo_retired_20261125.json 为既存件。本卡零落地。"
+}

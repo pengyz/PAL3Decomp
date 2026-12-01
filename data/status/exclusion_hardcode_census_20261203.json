@@ -1,0 +1,130 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-11-30T16:42:08+08:00",
+ "source_card": "#210 (tsk_01M8NP89P5DQ0HV2CQYFBR)",
+ "before": {
+  "should_skip_class": {
+   "emit_headers": 18,
+   "emit_cpp": 2
+  },
+  "domain_exclude": {
+   "emit_headers": 10,
+   "collect": 4,
+   "export_full": 3,
+   "scope_tree": 1,
+   "emit_cpp": 1
+  },
+  "imported_dll": {
+   "emit_headers": 4,
+   "data.py": 4
+  },
+  "_flags_dtor_addrs": {
+   "emit_headers": 7
+  },
+  "skip_addr_set": {
+   "emit_headers": 3
+  },
+  "free_func_sigs": {
+   "emit_cpp": 17,
+   "data.py": 9
+  }
+ },
+ "after": {
+  "should_skip_class": {
+   "emit_headers": "delegates to store.plan.is_excluded_class"
+  },
+  "domain_exclude": {
+   "emit_headers": "delegates to store.plan.system_type_rule/system_class_roots",
+   "scope_tree": "delegates"
+  },
+  "imported_dll": {
+   "emit_headers": "delegates to store.plan.imported_method_addrs"
+  },
+  "skip_addr_set": {
+   "emit_headers": "delegates to store.plan.exclusion_addrs + _is_synthesized_member"
+  },
+  "_flags_dtor_addrs": {
+   "status": "kept（无对应数据字段，T5 未动）"
+  },
+  "free_func_sigs": {
+   "status": "kept（无对应数据字段）"
+  }
+ },
+ "three_states": {
+  "in_data": [
+   "class_exclusions 121",
+   "external_exclusions 963",
+   "entity_decisions 1051"
+  ],
+  "in_code": [
+   "_flags_dtor_addrs（无数据字段）",
+   "free_func_sigs（无数据字段）",
+   "_is_synthesized_member（名字形态判定）"
+  ],
+  "both": [
+   "should_skip_class 18/2 处已改为委托",
+   "domain_exclude 10/4/3/1/1 处已改为委托",
+   "imported_dll 4/4 处已改",
+   "skip_addr_set 3 处已改"
+  ]
+ },
+ "equivalence": {
+  "class_decisions_928": {
+   "diff": 0
+  },
+  "imported_addr_set": {
+   "old": 1,
+   "new": 1,
+   "equal": true
+  },
+  "skip_addr_set": {
+   "old": 53,
+   "new": 52,
+   "note": "0x005090a0 external 缺 name payload，已在 migration 补；表尚未重生成"
+  },
+  "tree_sha_same_window": "e3bc8ebe... (legacy vs new, 已被 #214 P0 打乱，待重测)"
+ },
+ "gates": {
+  "check": "0 new +22 frozen PASS",
+  "probe": "S1 742/783, s2 ok0（#214 P0，非本卡回归）",
+  "match": "未跑"
+ },
+ "six_faces": {
+  "should_skip_class": {
+   "refs": 20,
+   "before": "emit_headers 内 _GBENGINE_CLASSES + _system_types()",
+   "after": "data.py PlanStore.is_excluded_class（唯一实现）",
+   "equivalence": "928 类 diff=0；by_class 121 类为有意新增，单列行为变化"
+  },
+  "domain_exclude": {
+   "refs": 17,
+   "before": "emit 内读 domain_exclude.json types 段",
+   "after": "PlanStore.system_type_rule/system_class_roots",
+   "equivalence": "同源同段，等价"
+  },
+  "imported_dll": {
+   "refs": 10,
+   "before": "emit 扫 structs imported_dll+methods",
+   "after": "PlanStore.imported_method_addrs",
+   "equivalence": "地址集 old1=new1"
+  },
+  "skip_addr_set": {
+   "refs": 3,
+   "before": "annotation_view.skip_functions + _is_synthesized_member",
+   "after": "PlanStore.exclusion_addrs + 同一过滤",
+   "equivalence": "old53 vs new52；差 0x005090a0，migration 已补 name、表待重生成"
+  },
+  "_flags_dtor_addrs": {
+   "refs": 7,
+   "before": "emit 现场建集",
+   "after": "保留在代码",
+   "equivalence": "不改判（纯编排过滤，无数据字段）"
+  },
+  "free_func_sigs": {
+   "refs": 35,
+   "before": "data.py 从 functions.json 聚合",
+   "after": "保留（声明注入，非排除判定）",
+   "equivalence": "不改判"
+  }
+ }
+}

@@ -1,0 +1,281 @@
+{
+  "meta": {
+    "task": "#120",
+    "title": "UISceneMap 尺寸（当前注解 vs 真值）逐字段二进制核实（零落地）",
+    "generated_at": "2026-11-29T18:58:34+08:00",
+    "write_scopes": [
+      "docs/audit/2026-11-30-uiscenemap-verify.md",
+      "data/status/uiscenemap_verify_20261130.json"
+    ],
+    "zero_landing": true,
+    "boundary": "未改 annotations/pal3/src；未跑 apply/export/codegen/probe/match"
+  },
+  "drift": {
+    "observed_first": {
+      "size": 1020,
+      "members": {
+        "0x44": "m_probe",
+        "0x19c": "m_base",
+        "0x23c": "m_compass",
+        "0x2f4": "m_mapbk",
+        "0x3b4": "m_icons",
+        "0x3f8": "m_state"
+      },
+      "when": "2026-11-29 18:55 前后读取"
+    },
+    "observed_final": {
+      "size": 1012,
+      "members": {
+        "0x44": "m_probe",
+        "0x19c": "m_base",
+        "0x234": "m_compass",
+        "0x2ec": "m_mapbk",
+        "0x3ac": "m_icons",
+        "0x3f0": "m_state"
+      },
+      "when": "2026-11-29T18:57:44+08:00"
+    },
+    "none": false,
+    "note": "读取期间 data/annotations/structs/UISceneMap.json 被并发改写（mtime 18:54:56）；当前文件=HEAD（1012，git status 无 M）。本报告以 1012/HEAD 为基线。"
+  },
+  "current_annotation": {
+    "size": 1012,
+    "read_at": "2026-11-29T18:57:44+08:00",
+    "file_mtime": "2026-11-29 18:54:56 +0800",
+    "members": [
+      {
+        "offset": "0x44",
+        "name": "m_probe",
+        "type": "UIButton"
+      },
+      {
+        "offset": "0x19c",
+        "name": "m_base",
+        "type": "UIStatic"
+      },
+      {
+        "offset": "0x234",
+        "name": "m_compass",
+        "type": "UIStaticEX"
+      },
+      {
+        "offset": "0x2ec",
+        "name": "m_mapbk",
+        "type": "UIStaticFlex"
+      },
+      {
+        "offset": "0x3ac",
+        "name": "m_icons",
+        "type": "UITextureArray"
+      },
+      {
+        "offset": "0x3f0",
+        "name": "m_state",
+        "type": "int"
+      }
+    ]
+  },
+  "pdb": {
+    "size": 1208,
+    "members": [
+      {
+        "offset": 68,
+        "name": "m_bLeft",
+        "type": "unsigned char"
+      },
+      {
+        "offset": 69,
+        "name": "m_bPlayer",
+        "type": "unsigned char"
+      },
+      {
+        "offset": 72,
+        "name": "m_lastZ",
+        "type": "float"
+      },
+      {
+        "offset": 76,
+        "name": "m_lastLookAt",
+        "type": "gbVec3D"
+      },
+      {
+        "offset": 88,
+        "name": "m_probe",
+        "type": "UIButton"
+      },
+      {
+        "offset": 432,
+        "name": "m_base",
+        "type": "UIStatic"
+      },
+      {
+        "offset": 592,
+        "name": "m_addin",
+        "type": "UIStatic"
+      },
+      {
+        "offset": 752,
+        "name": "m_compass",
+        "type": "UIStaticEX"
+      },
+      {
+        "offset": 944,
+        "name": "m_mapbk",
+        "type": "UIStaticFlex"
+      },
+      {
+        "offset": 1136,
+        "name": "m_icons",
+        "type": "UITextureArray"
+      },
+      {
+        "offset": 1204,
+        "name": "m_state",
+        "type": "int"
+      }
+    ],
+    "source": "data/pdb/pdb_v2_export.json（PAL3A，只作参考）"
+  },
+  "diff_closure": {
+    "delta_bytes": 196,
+    "delta_hex": "0xC4",
+    "formula": "1208 = 1012 + 20(缺失前缀 m_bLeft/m_bPlayer/m_lastZ/m_lastLookAt) + 160(m_addin@592) + 8(UIStatic 152→160) + 8(UIStaticEX 184→192)",
+    "components": [
+      {
+        "kind": "missing_prefix",
+        "bytes": 20,
+        "range": "68..88",
+        "members": [
+          {
+            "offset": 68,
+            "name": "m_bLeft",
+            "type": "unsigned char"
+          },
+          {
+            "offset": 69,
+            "name": "m_bPlayer",
+            "type": "unsigned char"
+          },
+          {
+            "offset": 72,
+            "name": "m_lastZ",
+            "type": "float"
+          },
+          {
+            "offset": 76,
+            "name": "m_lastLookAt",
+            "type": "gbVec3D"
+          }
+        ],
+        "note": "当前注解无此前缀，m_probe 直接位于0x44；PDB 前缀到88后 m_probe 才从88开始"
+      },
+      {
+        "kind": "missing_member",
+        "bytes": 160,
+        "member": {
+          "offset": 592,
+          "name": "m_addin",
+          "type": "UIStatic"
+        },
+        "note": "PDB 在 m_base(432) 与 m_compass(752) 之间；当前注解 m_base(412) 后直接 m_compass(564)"
+      },
+      {
+        "kind": "base_size_understatement",
+        "bytes": 8,
+        "member": "UIStatic",
+        "from": 152,
+        "to": 160,
+        "note": "当前注解 m_base→m_compass 间距152（564-412），与 UIStatic 现行注解160不符；按160需+8"
+      },
+      {
+        "kind": "base_size_understatement",
+        "bytes": 8,
+        "member": "UIStaticEX",
+        "from": 184,
+        "to": 192,
+        "note": "当前注解 m_compass→m_mapbk 间距184（748-564），PDB 为192（944-752）；+8"
+      }
+    ],
+    "conclusion": "差值可完整解释为 20+160+8+8=196，但『196 可解释』不等于『PAL3 真值=1208』：1208 的独立 sizeof 见证缺失，且内联间距证据互相矛盾，故整体判证据不足·暂不改。"
+  },
+  "machine_evidence": [
+    {
+      "claim": "PAL3 中 0x4B8(=1208) 的 operator new 只与 UIListBox 链相邻，未见与 UISceneMap ctor 相邻",
+      "evidence": "original/PAL3.exe.asm:425051/425905/426872 三处 `push 4B8h; call operator new; mov ecx,eax; call sub_43DFC0`；sub_43DFC0 是 #117 已核的 UIListBox 链 ctor",
+      "limit": "不能据此把1208归给 UISceneMap"
+    },
+    {
+      "claim": "identity 标为 UISceneMap ctor 的 0x44FFE0，其对象分配只有 0xE8=232B",
+      "evidence": "original/PAL3.exe.asm:123165-123178 `loc_44F96D push 0E8h; call operator new; ... call sub_44FFE0`；0x44FFE0 体只写 vtable off_56B0B4、在+0x4C 建一个子对象；0x450090 dtor 只销毁+0x4C并写同一 vtable",
+      "limit": "与注解字段最远到0x3F0/1208 直接矛盾 ⇒ 该 identity 归属可疑，不能作为 UISceneMap 的尺寸见证"
+    },
+    {
+      "claim": "identity 标为 UISceneMap::Init 的 0x450DC0 实际是构造函数形态，构造到 0x448，尺寸约0x44C=1100",
+      "evidence": "original/PAL3.exe.asm:125403-125454：写 off_56B14C/off_56B140，lea+call 子对象 0x50/0x110/0x1B4/0x250/0x2B8/0x350，写 [esi+448h]=0 后 retn",
+      "limit": "off_56B14C/off_56B140 不被任何注解类的 vtables 拥有；UIGameFrm 把 +0xF40 处字节占位成 unsigned char[1108]，属未建模类，不能直接当 UISceneMap"
+    },
+    {
+      "claim": "CG_UI.m_SceneMap(0x4EB0)→m_Exit(0x5368) 间距 0x4B8=1208",
+      "evidence": "data/annotations/structs/CG_UI.json known_members 0x4eb0/0x5368",
+      "limit": "两端偏移均为 annotation/unverified，非机器码；original/PAL3.exe.asm 中无 4EB0h/5368h 字面引用（grep rc=1）"
+    },
+    {
+      "claim": "UISceneFrm.m_map(0x48)→m_face(0x43C) 间距 0x3F4=1012",
+      "evidence": "data/annotations/structs/UISceneFrm.json known_members 0x48/0x43c",
+      "limit": "同样为 annotation/unverified；UISceneFrm ctor 0x4590D0 不构造 +0x48，无法从 ctor 闭合"
+    }
+  ],
+  "inline_impact": [
+    {
+      "class": "CG_UI",
+      "member": "m_SceneMap",
+      "offset": "0x4eb0",
+      "next": "m_Exit@0x5368",
+      "gap": 1208,
+      "implication": "若 UISceneMap=1208，CG_UI 布局不变（间距已按1208留）"
+    },
+    {
+      "class": "UISceneFrm",
+      "member": "m_map",
+      "offset": "0x48",
+      "next": "m_face@0x43c",
+      "gap": 1012,
+      "implication": "若 UISceneMap=1208，m_face 需 +196 → 1280，需同步改；当前两处间距互相矛盾"
+    },
+    {
+      "class": "UIGameFrm",
+      "member": "m_SceneMap",
+      "offset": "0xf40",
+      "next": "m_pDialog@0x1394",
+      "gap": 1108,
+      "type": "unsigned char[1108]",
+      "implication": "字节占位，非类型化内联；若该占位其实是 UISceneMap，则又给出第三种候选尺寸1108"
+    }
+  ],
+  "verdict": {
+    "decision": "证据不足·暂不改",
+    "blockers": [
+      "类身份待裁：0x44FFE0/0x450090（232B，vtable56B0B4）与 0x450DC0/0x450EB0（~1100B，vtable56B14C）哪一组才是 UISceneMap 的真 ctor/dtor；identity 与注解 vtable 互相矛盾",
+      "内联间距待裁：CG_UI 支持1208，UISceneFrm 支持1012，二者均为 unverified 偏移，无机器码可区分"
+    ],
+    "if_identity_resolved_to_cg_ui": {
+      "target_size": 1208,
+      "then": "UISceneFrm.m_face 需由0x43c改0x4c8(1280)，并核对 m_face 之后的成员；CG_UI 无需改"
+    },
+    "if_identity_resolved_to_232": {
+      "target_size": 232,
+      "then": "现有 UISceneMap 注解的大字段全部错位，属重写级改动，不在本批范围"
+    }
+  },
+  "c10_estimate": {
+    "now": 0,
+    "after_change": "未测（零落地）；若目标1208，至少 UISceneFrm.m_face +196 一处偏移移动，C10 条数须在落地轮实测，本卡不预估为0"
+  },
+  "checklist_receipts": {
+    "1_对照与差值算式": "已给：1012 vs 1208，差196=20+160+8+8，逐组件带偏移；并声明该算式只解释 PDB 形状，不是 PAL3 sizeof 证据",
+    "2_逐字段判据": "6个成员无一有类内机器码判据；给『证据不足·暂不改』清单与缺失探针（真 ctor 身份、1208 allocation site）",
+    "3_内联影响面": "CG_UI 1208 / UISceneFrm 1012 / UIGameFrm 1108 三处，逐处给偏移与含义；指出互相矛盾",
+    "4_零落地": "git status --porcelain -- data/annotations pal3/src 仅 1 条非本卡 untracked（archive/gbBinkVideo_retired）。未跑管线",
+    "5_与#116~#119边界": "不改 UIStatic/UIListBox/MUIDialog/CG_UI；发现 UISceneMap 与 UISceneFrm/CG_UI 内联偏移冲突，单列阻断交 lead"
+  }
+}

@@ -113,10 +113,14 @@ def _thunk_keep_tailjump(code, ctx, is_thunk):
     另：函数体必须只有一条调用语句（decomp 里带 `int result; … return result;` 的是**签名误标**产物，
     属注解批，不在这里处理）。
     """
+    _noinline = 'noinline' in (getattr(ctx, 'flags', None) or [])
+    if not (is_thunk or _noinline):
+        return code
+    if is_thunk and (getattr(ctx, 'is_ctor', False) or getattr(ctx, 'is_dtor', False)):
+        return code
     if not is_thunk:
-        return code
-    if getattr(ctx, 'is_ctor', False) or getattr(ctx, 'is_dtor', False):
-        return code
+        return ('#pragma inline_depth(0)\n#pragma auto_inline(off)\n%s\n'
+                '#pragma auto_inline(on)\n#pragma inline_depth()') % code
     # 只取**大括号之间**的语句：先把签名行/标记注释排除掉（首版用 split()[1:] 误把签名行当语句，
     # 导致门恒不通过、stage6 完全空转——已由 A/B（L1 未变）暴露）。
     _ls = code.split('\n')

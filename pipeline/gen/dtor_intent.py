@@ -32,6 +32,23 @@ class DtorIntent:
     data_suspect: str = field(default='' )
 
 
+
+def _plan_decl(entry, addr=None):
+    """#212：声明收编判定统一走 plan（旧注解 declaration_only 字段已退役）。"""
+    try:
+        if entry.get('_declaration_only'):
+            return True
+        _a = addr or entry.get('addr') or entry.get('va')
+        if not _a:
+            return False
+        from pipeline.gen.data import store as _st
+    except Exception:
+        return False
+    try:
+        return ('0x%08x' % int(_a, 16)) in _st.plan.declaration_only_addrs()
+    except Exception:
+        return False
+
 def _is_dtor_flags(entry):
     fl = entry.get('flags') or []
     return 'dtor' in fl
@@ -82,8 +99,8 @@ def resolve_dtor_intent(*, cls, entry_addr, entry, siblings, unit_present,
     fl = entry.get('flags') or []
     deleting = 'deleting' in fl or 'deleting' in (flags_channel or [])
     is_dtor = _is_dtor_flags(entry) or 'dtor' in (flags_channel or [])
-    suppressed = entry.get('type') == 'skip'
-    decl_only = bool(entry.get('declaration_only'))
+    suppressed = entry.get('type') in ('skip', 'exclude')
+    decl_only = _plan_decl(entry, entry_addr)
 
     # sig-vs-deleting 交叉核（T14/ParticleEffect 0x4bc790 形 + TextureLib 0x53f4d0 镜像）
     data_suspect = ''
@@ -105,7 +122,7 @@ def resolve_dtor_intent(*, cls, entry_addr, entry, siblings, unit_present,
 
     def _sup(r):
         e = r['entry']
-        return e.get('type') == 'skip' or bool(e.get('declaration_only'))
+        return e.get('type') in ('skip', 'exclude') or _plan_decl(e, r['addr'])
 
     def _del(r):
         return 'deleting' in (r['entry'].get('flags') or [])

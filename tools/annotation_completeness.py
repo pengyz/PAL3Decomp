@@ -137,11 +137,11 @@ def collect(ann_dir=ANN_DIR):
 
     # 签名面 —— **分母是游戏逻辑函数**，不是「已在注解里的函数」
     # [口径修正 2026-10-20·用户指正] 原分母用 functions.json 条目数（自指，覆盖率恒 100%）。
-    # 正确分母：decomp 全量 − skip_functions.json 的 CRT/库函数
+    # 正确分母：decomp 全量 − decompile_plan skip_payload 的 CRT/库函数
     #   （库函数不属游戏逻辑、我们不映射；用户明确要求排除）。
     # 实测：decomp 3691 · skip 1912（crt_init/crt_runtime…）· 游戏逻辑 1779。
     fp_fn = os.path.join(ann_dir, 'functions.json')
-    fp_skip = os.path.join(ann_dir, 'skip_functions.json')
+    plan_dir = os.path.join(ann_dir, 'decompile_plan')
     n_sig = n_weak_sig = 0
     ann_names = set()
     try:
@@ -177,15 +177,17 @@ def collect(ann_dir=ANN_DIR):
                 _me_signed.add(str(_a))
     ann_names.update(_me_signed)
     skip_names = set()
-    try:
-        with open(fp_skip, encoding='utf-8') as fh:
-            _sk = json.load(fh)
-        for _v in (_sk.values() if isinstance(_sk, dict) else _sk):
-            for _x in (_v if isinstance(_v, list) else [_v]):
-                if isinstance(_x, dict) and _x.get('name'):
-                    skip_names.add(str(_x['name']))
-    except (OSError, ValueError):
-        pass
+    # [单一真值 20261203] skip 名字来自 decompile_plan 行的 skip_payload。
+    for _fn in ('entity_decisions.json', 'external_exclusions.json'):
+        try:
+            _v = json.load(open(os.path.join(plan_dir, _fn), encoding='utf-8'))
+        except (OSError, ValueError):
+            continue
+        _rows = _v if isinstance(_v, list) else (_v.get('decisions') or _v.get('rows') or [])
+        for _x in _rows:
+            _pl = (_x.get('skip_payload') or {}) if isinstance(_x, dict) else {}
+            if _pl.get('name'):
+                skip_names.add(str(_pl['name']))
     n_skip_sig = 0
     try:
         with open(fp_fn, encoding='utf-8') as fh:
@@ -197,7 +199,7 @@ def collect(ann_dir=ANN_DIR):
                 continue
             if not (f.get('signature') or f.get('sig')):
                 continue
-            if f.get('type') == 'skip' or str(f.get('name') or '') in skip_names:
+            if f.get('type') in ('skip', 'exclude') or str(f.get('name') or '') in skip_names:
                 n_skip_sig += 1
     except (OSError, ValueError):
         pass

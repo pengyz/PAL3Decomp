@@ -204,7 +204,7 @@ def analyze_global(gname, globals_data, norm_globals):
         entry = globals_data[addr_8]
         info['known_type'] = entry.get('type', '')
         info['has_type'] = bool(info['known_type'])
-        if entry.get('type') == 'skip':
+        if entry.get('type') in ('skip', 'exclude'):
             info['action'] = 'ALREADY_SKIPPED'
         elif info['has_type']:
             info['action'] = 'ALREADY_NAMED'

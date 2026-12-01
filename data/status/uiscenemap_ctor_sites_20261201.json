@@ -1,0 +1,246 @@
+{
+ "schema": "uiscenemap-ctor-sites/v1",
+ "date": "2026-12-01",
+ "task": "#133",
+ "factory": {
+  "va": "0x44F8D0",
+  "switch": "jmp DWORD PTR [eax*4+0x44FEDC]",
+  "cases": 16,
+  "jump_table_va": "0x44FEDC",
+  "jump_table": [
+   "0x44FA43",
+   "0x44FEC7",
+   "0x44FA78",
+   "0x44FB16",
+   "0x44F9DD",
+   "0x44FB6D",
+   "0x44FA5C",
+   "0x44FB9E",
+   "0x44FC45",
+   "0x44FCA3",
+   "0x44FCF3",
+   "0x44FD41",
+   "0x44FDA4",
+   "0x44FE65",
+   "0x44F8FD",
+   "0x44F96D"
+  ],
+  "cases_detail": [
+   {
+    "case": 0,
+    "target": "0x44FA43",
+    "size": null,
+    "ctor": null,
+    "class": "cached",
+    "evidence": "0x44FA43: mov eax,[edi+0x6E10]; ret 4（无分配）"
+   },
+   {
+    "case": 1,
+    "target": "0x44FEC7",
+    "size": null,
+    "ctor": null,
+    "class": "null",
+    "evidence": "0x44FEC7: xor eax,eax; ret 4"
+   },
+   {
+    "case": 2,
+    "target": "0x44FA78",
+    "size": "0xCD8",
+    "size_dec": 3288,
+    "ctor": "0x4590D0",
+    "class": "UISceneFrm",
+    "evidence": "0x4591F0: mov [esi],0x56B394"
+   },
+   {
+    "case": 3,
+    "target": "0x44FB16",
+    "size": "0xFA4",
+    "size_dec": 4004,
+    "ctor": "0x47BBF0",
+    "class": "UITitle_ArcSave",
+    "evidence": "0x47BC9B: mov [esi],0x56B850"
+   },
+   {
+    "case": 4,
+    "target": "0x44F9DD",
+    "size": "0x379C",
+    "size_dec": 14236,
+    "ctor": "0x44BA60",
+    "class": "UIScenePanel",
+    "evidence": "0x44BDBD: mov [esi],0x56B018"
+   },
+   {
+    "case": 5,
+    "target": "0x44FB6D",
+    "size": null,
+    "ctor": null,
+    "class": "reuse",
+    "evidence": "0x44FB6D: mov ecx,[edi+0x6E14]; call 0x4A4780/0x4A5010（无分配）"
+   },
+   {
+    "case": 6,
+    "target": "0x44FA5C",
+    "size": null,
+    "ctor": null,
+    "class": "global_return",
+    "evidence": "0x44FA62: mov eax,[ecx+4]（ecx=ds:0xBFDA74）"
+   },
+   {
+    "case": 7,
+    "target": "0x44FB9E",
+    "size": "0x6EC",
+    "size_dec": 1772,
+    "ctor": "0x523130",
+    "class": "CUtil",
+    "evidence": "0x5231A4: mov [esi],0x5705F4"
+   },
+   {
+    "case": 8,
+    "target": "0x44FC45",
+    "size": "0x6E0",
+    "size_dec": 1760,
+    "ctor": "0x527950",
+    "class": "UICoverFrm",
+    "evidence": "0x5279AE: mov [esi],0x5706EC"
+   },
+   {
+    "case": 9,
+    "target": "0x44FCA3",
+    "size": "0x89C",
+    "size_dec": 2204,
+    "ctor": "0x5295F0",
+    "class": "UIRoleSelectDialog",
+    "evidence": "0x5296E3: mov [esi],0x57076C"
+   },
+   {
+    "case": 10,
+    "target": "0x44FCF3",
+    "size": "0x414",
+    "size_dec": 1044,
+    "ctor": "0x52B1E0",
+    "class": "unresolved",
+    "evidence": "0x44FD12: call 0x52B1E0；0x44FD33: mov ds:0xBFDA80,esi；ctor 前 0x200B 无 vtable 写"
+   },
+   {
+    "case": 11,
+    "target": "0x44FD41",
+    "size": "0x130",
+    "size_dec": 304,
+    "ctor": "0x52EC90",
+    "class": "unresolved",
+    "evidence": "0x44FD60: call 0x52EC90；0x44FD88: mov ds:0xBFDA7C,esi；同上"
+   },
+   {
+    "case": 12,
+    "target": "0x44FDA4",
+    "size": "0x40",
+    "size_dec": 64,
+    "ctor": "0x534F50",
+    "class": "unresolved",
+    "evidence": "0x44FE0C: call 0x534F50；0x44FE1F: mov ds:0xBFDA84,eax；单例"
+   },
+   {
+    "case": 13,
+    "target": "0x44FE65",
+    "size": "0x5660",
+    "size_dec": 22112,
+    "ctor": "0x4460D0",
+    "class": "CCBUIPanel",
+    "evidence": "0x446175: mov [esi],0x56AF80"
+   },
+   {
+    "case": 14,
+    "target": "0x44F8FD",
+    "size": "0x14C",
+    "size_dec": 332,
+    "ctor": "0x450710",
+    "class": "UILoadingFrm",
+    "evidence": "0x450746: mov [esi],0x56B100"
+   },
+   {
+    "case": 15,
+    "target": "0x44F96D",
+    "size": "0xE8",
+    "size_dec": 232,
+    "ctor": "0x44FFE0",
+    "class": "UISceneMap",
+    "evidence": "0x44F96D push 0xE8；0x44F98C call 0x44FFE0；0x450012 mov [esi],0x56B0B4"
+   }
+  ]
+ },
+ "conclusion": {
+  "uiscenemap_ctor": "0x44FFE0",
+  "uiscenemap_new_size": "0xE8",
+  "uiscenemap_new_size_dec": 232,
+  "vtable": "0x56B0B4",
+  "annotation_size": 1012,
+  "size_1012_verdict": "false（全 .text 无 push 0x3F4，命中 0）",
+  "size_1208_verdict": "false for UISceneMap（0x4B8 是 UIListBox，#129）",
+  "method_offset_upper_bound": "0xE4（ctor/Update 0x4501A0/Render 0x450230/dtor 0x450070/0x450090 一致）",
+  "annotation_layout_coherence": "不自洽：m_probe@0x44 等 6 个成员 >0xE8；Init 0x450DC0 访问 +0x448"
+ },
+ "scan": {
+  "method": "PE .text 字节级 68 <imm32 LE>，不做文本匹配",
+  "range": [
+   ".text 0x401000..0x569000（1,482,240B）"
+  ],
+  "hits": {
+   "0x3F4": [],
+   "0x4B8": [
+    "0x4E11A9",
+    "0x4E9D20",
+    "0x4EA038",
+    "0x4EBD50",
+    "0x4EBFB0",
+    "0x4EC212",
+    "0x519D05",
+    "0x51A558",
+    "0x51AEAA"
+   ],
+   "0xE8": [
+    "0x44F96D",
+    "0x51B252"
+   ]
+  },
+  "notes": {
+   "0x3F4": "命中 0 条；浮点常量 0x3F4CCCCD 在文本匹配里出现 6 次，字节匹配已排除",
+   "0x4B8": "9 处均 UIListBox 构造（call 0x43DFC0，见 #129）",
+   "0xE8": "0x44F96D=工厂 case15；0x51B252 为另一处 push 0xE8（call [edx+0x10] 虚工厂）"
+  }
+ },
+ "hosts": [
+  {
+   "member": "UISceneFrm.m_map",
+   "offset": "0x48",
+   "current_type": "UISceneMap",
+   "current_size": 1012,
+   "verdict": "证据不足，保持现值",
+   "missing_probe": "UISceneFrm ctor 0x4590D0 未构造 +0x48（只构造 0xA4/0x13C/0x1D4[5]/0x4CC/0x624/0x77C/0x8D4/0xA30/0xB88/0xC20）；全库 call 0x44FFE0 仅工厂一处；需 [this+0x48] 按 UISceneMap 成员访问的调用点"
+  },
+  {
+   "member": "CG_UI.m_SceneMap",
+   "offset": "0x4EB0",
+   "current_type": "UISceneMap",
+   "current_size": 1012,
+   "verdict": "证据不足，保持现值",
+   "missing_probe": "同上；另需 CG_UI ctor 内 +0x4EB0 写点与首次使用点"
+  },
+  {
+   "member": "UISceneMap.binary_size",
+   "offset": "-",
+   "current_type": "UISceneMap",
+   "current_size": 1012,
+   "verdict": "建议改 232 但本卡零落地",
+   "missing_probe": "Init(0x450DC0) 访问 +0x448 的类归属；m_probe@0x44 等成员真正宿主"
+  }
+ ],
+ "open_items": [
+  "1012B 大布局（m_probe/m_base/m_compass/m_mapbk/m_icons/m_state + Init/LoadCompass）应迁往哪个类，需另开身份裁决卡",
+  "UISceneMap.methods 中 0x52FBA0/0x535960 等远方法疑错挂",
+  "宿主 m_map/m_SceneMap 的嵌入构造点探针"
+ ],
+ "zero_landing": {
+  "structs_modified": [],
+  "note": "git status --porcelain data/annotations/structs 唯一 M 为 #123 遗留 UIButton.json；未跑 apply/export/codegen/probe/match"
+ }
+}

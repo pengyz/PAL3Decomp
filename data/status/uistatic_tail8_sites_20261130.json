@@ -1,0 +1,217 @@
+{
+ "schema": "uistatic-tail8-sites/v1",
+ "generated_at": "2026-11-29T20:15:00+08:00",
+ "anchor_instructions": [
+  {
+   "va": "0x46ea84",
+   "text": "mov DWORD PTR [esi+0x486c],ecx",
+   "note": "m_Flag@0x47D4 +0x98：写 DWORD"
+  },
+  {
+   "va": "0x46ea90",
+   "text": "mov DWORD PTR [esi+0x4870],eax",
+   "note": "m_Flag@0x47D4 +0x9C：写 DWORD"
+  },
+  {
+   "va": "0x46ea7f",
+   "text": "mov DWORD PTR [edx],ecx (edx=esi+0x4864)",
+   "note": "同一块 rect 的 left"
+  },
+  {
+   "va": "0x46ea76",
+   "text": "mov DWORD PTR [esi+0x4868],eax",
+   "note": "同一块 rect 的 top"
+  },
+  {
+   "va": "0x46ea67",
+   "text": "lea edi,[esi+0x4874]",
+   "note": "rect 之后的下一个成员指针"
+  }
+ ],
+ "census": {
+  "pattern": "[reg+0x98] 或 [reg+0x9c] 的指令，全库",
+  "sites": 651,
+  "kinds": {
+   "read/addr": 378,
+   "store": 177,
+   "float": 86,
+   "other": 9,
+   "fnptr_call": 1
+  },
+  "attribution_caveat": "按偏移统计不能等同 UIStatic 实例访问：命中最多的是 CEffMgr::sub_4D22F0(52)、UIScene::sub_43CDF0(13)、CCBPanelSlot::sub_442FF0(13)，这些 +0x98 是各自成员。段①的三分类只能在确定 UIStatic 实例后做，本表只作为全库上界。"
+ },
+ "function_pointer_evidence": {
+  "count": 0,
+  "excluded_sample": {
+   "va": "0x4c650f",
+   "text": "call DWORD PTR [edx+0x98]",
+   "why": "0x4c6460 CEffectSystem::IsVisible 内：mov edx,[eax]; call [edx+0x98] = 管理器接口虚表槽 +0x98，与 UIStatic 实例无关"
+  }
+ },
+ "samples": {
+  "read/addr": [
+   [
+    "0x403189",
+    "mov    eax,DWORD PTR [ecx+0x98]"
+   ],
+   [
+    "0x40319c",
+    "mov    edi,DWORD PTR [ecx+0x9c]"
+   ],
+   [
+    "0x4073a1",
+    "mov    ecx,DWORD PTR [esi+0x98]"
+   ],
+   [
+    "0x4073af",
+    "cmp    eax,DWORD PTR [esi+0x9c]"
+   ],
+   [
+    "0x40841c",
+    "cmp    edx,DWORD PTR [eax+0x98]"
+   ],
+   [
+    "0x40842c",
+    "cmp    ecx,DWORD PTR [eax+0x9c]"
+   ],
+   [
+    "0x40843a",
+    "mov    esi,DWORD PTR [eax+0x98]"
+   ],
+   [
+    "0x40e6c1",
+    "mov    edx,DWORD PTR [ecx+0x98]"
+   ],
+   [
+    "0x40e6cd",
+    "mov    edx,DWORD PTR [ecx+0x9c]"
+   ],
+   [
+    "0x412292",
+    "mov    edx,DWORD PTR [esi+0x98]"
+   ]
+  ],
+  "store": [
+   [
+    "0x40e1fc",
+    "mov    DWORD PTR [esi+0x98],eax"
+   ],
+   [
+    "0x40e204",
+    "mov    DWORD PTR [esi+0x9c],ecx"
+   ],
+   [
+    "0x40e534",
+    "mov    DWORD PTR [esi+0x98],eax"
+   ],
+   [
+    "0x40e53a",
+    "mov    DWORD PTR [esi+0x9c],ecx"
+   ],
+   [
+    "0x4119a0",
+    "mov    DWORD PTR [esi+0x98],edi"
+   ],
+   [
+    "0x4119a6",
+    "mov    DWORD PTR [esi+0x9c],edi"
+   ],
+   [
+    "0x41224e",
+    "mov    DWORD PTR [esi+0x98],edx"
+   ],
+   [
+    "0x41225d",
+    "mov    DWORD PTR [esi+0x9c],ecx"
+   ],
+   [
+    "0x415504",
+    "mov    DWORD PTR [esi+0x9c],ecx"
+   ],
+   [
+    "0x415747",
+    "mov    DWORD PTR [esi+0x9c],eax"
+   ]
+  ],
+  "float": [
+   [
+    "0x41227c",
+    "fstp   DWORD PTR [esi+0x98]"
+   ],
+   [
+    "0x415633",
+    "fsub   DWORD PTR [esi+0x98]"
+   ],
+   [
+    "0x41831e",
+    "fsub   DWORD PTR [esi+0x98]"
+   ],
+   [
+    "0x4183fd",
+    "fadd   DWORD PTR [esi+0x9c]"
+   ],
+   [
+    "0x41840a",
+    "fadd   DWORD PTR [esi+0x98]"
+   ],
+   [
+    "0x4184d7",
+    "fadd   DWORD PTR [esi+0x9c]"
+   ],
+   [
+    "0x4184e4",
+    "fadd   DWORD PTR [esi+0x98]"
+   ],
+   [
+    "0x4185a6",
+    "fadd   DWORD PTR [esi+0x9c]"
+   ],
+   [
+    "0x4185b3",
+    "fadd   DWORD PTR [esi+0x98]"
+   ],
+   [
+    "0x4186b1",
+    "fadd   DWORD PTR [esi+0x9c]"
+   ]
+  ],
+  "other": [
+   [
+    "0x4204eb",
+    "fild   DWORD PTR [eax+0x98]"
+   ],
+   [
+    "0x420503",
+    "fild   DWORD PTR [eax+0x9c]"
+   ],
+   [
+    "0x421343",
+    "imul   eax,DWORD PTR [edi+0x98]"
+   ],
+   [
+    "0x4fcd38",
+    "dec    DWORD PTR [esi+0x9c]"
+   ],
+   [
+    "0x518827",
+    "fild   DWORD PTR [eax+0x9c]"
+   ],
+   [
+    "0x54e68b",
+    "movq   mm1,QWORD PTR [esp+0x9c]"
+   ],
+   [
+    "0x54e6e6",
+    "movq   mm1,QWORD PTR [esp+0x9c]"
+   ],
+   [
+    "0x54eae3",
+    "movq   mm1,QWORD PTR [esp+0x9c]"
+   ],
+   [
+    "0x54eb3e",
+    "movq   mm1,QWORD PTR [esp+0x9c]"
+   ]
+  ]
+ }
+}

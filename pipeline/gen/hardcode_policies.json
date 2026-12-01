@@ -1,0 +1,27 @@
+{
+  "_doc": "管线里少量『名字/类型覆盖』的数据化落点。每条必须带 reason 与证据；代码侧只做通用匹配，不再出现具体类名/类型名字面量。新增条目须在对应卡的 doc 里登记。",
+  "call_arg_casts": [
+    {
+      "rule": "pmf_address_to_int_param",
+      "cast": "(int)",
+      "condition": "调用实参是已知成员函数地址（形如 Class::Method，且 method_sigs 有该键）；被调函数第1个形参类型为 int。满足则在该实参前加显式 cast——原始源码本有，Hex-Rays 渲染时省略。",
+      "reason": "sig_model/签名回填把该形参定为 int；Hex-Rays 对成员函数地址实参省略显式 cast，MSVC6 不做隐式转换（C2664）。",
+      "evidence": [
+        "asm/pal3/decomp/CCBStage_ClearTaskForRoleAllint_00500ad0.json 中 `(int)CCBStage::ProcTurnToRole`（原始源码带显式 cast）",
+        "docs/audit/2026-12-04-hardcode-cleanup-1.md §B1 两态 tree_sha 对照"
+      ]
+    }
+  ],
+  "type_aliases": [
+    {
+      "from": "stdiobuf",
+      "to": "UIWnd",
+      "reason": "Hex-Rays 对 fp 铸造桩渲染出的伪类型名，真类型是 UIWnd；PAL3/PAL3A 注解与 PDB 都没有 stdiobuf 类（见 docs/audit/2026-12-03-codegen-tree-p0.md #223）。"
+    },
+    {
+      "from": "std::ios_base",
+      "to": "UIWnd",
+      "reason": "同上的 Hex-Rays 伪类型（iostream 基类名被误挂到 UIWnd 参数上）；产物两态 tree_sha 相同。"
+    }
+  ]
+}

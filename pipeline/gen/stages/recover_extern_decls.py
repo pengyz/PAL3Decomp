@@ -1,0 +1,73 @@
+"""[#228] 回收 declaration_only 删除后的裸函数声明。
+
+#212 删掉 functions.json 的 26 条 declaration_only 后，这些被调用但无体的函数
+在任何头里都没有声明 ⇒ C2065。判据不是「名字像内部符号」，而是：
+  1) 该名字在 `data/annotations/functions.json` 里有 sig_model（地址级登记）；
+  2) 生成代码里存在**裸调用**（不是 `Class::Method(` 形态，不是成员调用）；
+  3) 现有头里没有该声明。
+满足三条才在 `free_functions.h` 末尾补 `extern` 声明。
+"""
+import json, os, re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+FUNCS = os.path.join(ROOT, 'data', 'annotations', 'functions.json')
+SRC = os.path.join(ROOT, 'pal3', 'src')
+HDR = os.path.join(SRC, 'free_functions.h')
+
+_CALL = re.compile(r'(?<![:\w])([A-Za-z_][A-Za-z_0-9]*)\s*\(')
+_KW = {'if','for','while','switch','return','sizeof','catch','throw','new','delete','defined',
+       'void','int','char','float','double','long','short','unsigned','signed','const','static',
+       '__int64','__int32','__int16','__int8','bool','true','false','NULL','case','do','else'}
+
+def _fmt_params(params):
+    out = []
+    for p in params or []:
+        t = str(p.get('type') or 'int').strip()
+        n = str(p.get('name') or '').strip()
+        out.append((t + (' ' + n if n else '')).strip())
+    return ', '.join(out) if out else 'void'
+
+def _decl(name, sm):
+    ret = str(sm.get('return') or 'void').strip()
+    cc = str(sm.get('cc') or 'cdecl').strip()
+    return 'extern %s __%s %s(%s);' % (ret, cc, name, _fmt_params(sm.get('params')))
+
+def run_recover_extern_decls():
+    funcs = json.load(open(FUNCS, encoding='utf-8'))
+    by_name = {}
+    for va, v in funcs.items():
+        if not isinstance(v, dict) or not v.get('sig_model'):
+            continue
+        n = str(v.get('name') or '').strip()
+        if not n or '::' in n or n.startswith('_'):
+            continue
+        by_name[n] = v['sig_model']
+    used = set()
+    for dp, _, fs in os.walk(SRC):
+        for f in fs:
+            if not f.endswith(('.cpp', '.h')):
+                continue
+            try:
+                txt = open(os.path.join(dp, f), encoding='utf-8', errors='ignore').read()
+            except Exception:
+                continue
+            for m in _CALL.finditer(txt):
+                n = m.group(1)
+                if n not in _KW:
+                    used.add(n)
+    existing = ''
+    if os.path.exists(HDR):
+        existing = open(HDR, encoding='utf-8', errors='ignore').read()
+    add = []
+    for n in sorted(used):
+        if n not in by_name:
+            continue
+        pat = re.compile(r'\b' + re.escape(n) + r'\s*\(')
+        if pat.search(existing):
+            continue
+        add.append(_decl(n, by_name[n]))
+    if add:
+        with open(HDR, 'a', encoding='utf-8') as fh:
+            fh.write('\n// [#228] bare function decls recovered (evidence: functions.json sig_model + bare call sites)\n')
+            fh.write('\n'.join(add) + '\n')
+    print('[recover_extern_decls] 回收 %d 条裸函数声明' % len(add))

@@ -1,383 +1,397 @@
 {
- "name": "UISceneFrm",
+ "base_size": 72,
+ "bases": [
+  {
+   "name": "UIFrameWnd",
+   "offset": 0
+  }
+ ],
  "binary_size": 3288,
  "known_members": {
-  "0x48": {
-   "name": "m_map",
-   "type": "unsigned char[1012]",
-   "source": "B-level decouple: UISceneMap 真实宽度 1108(#164 ev), 本内联槽仅 1012(m_face@0x43c)",
-   "evidence_level": "unverified"
-  },
   "0x43c": {
+   "evidence_level": "unverified",
    "name": "m_face",
-   "type": "UISceneFace",
    "source": "PAL3patch_verified",
-   "evidence_level": "unverified"
+   "type": "UISceneFace"
+  },
+  "0x48": {
+   "evidence_level": "unverified",
+   "name": "m_map",
+   "source": "B-level decouple: UISceneMap 真实宽度 1108(#164 ev), 本内联槽仅 1012(m_face@0x43c)",
+   "type": "unsigned char[1012]"
+  }
+ },
+ "known_methods": {
+  "UISceneFrm": {
+   "address": "0x004590d0",
+   "name": "UISceneFrm",
+   "signature": "void __thiscall ()",
+   "source": "manual:N13b 消解 20261122——语料限定引用 UISceneFrm, 注解 methods 直通依赖显式化为 known_methods 记录"
   }
  },
  "methods": {
   "0x004590d0": {
-   "name": "UISceneFrm",
-   "type": "skip",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
-   "source": "| [ctor 名形核对 2026-10-16] 名 ctor/ctor_addr ⇒ UISceneFrm（ctor 名形=类名）：A 级 refs ??0UIListBox（成员 ctor）；idapro decompile session b1a7a222 零多余参 __thiscall | [签名层正交治理 2026-10-16] A返回型占位：int __thiscall() ⇒ void __thiscall()（ctor 无返回型；emit_headers:2565 is_ctor 丢返回型=生成物零影响·假参除外）A级：分类refs ??0UIListBox",
    "evidence_level": "A",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
    "flags": [
     "ctor"
    ],
-   "flags_evidence": "IDA名字形态=UISceneFrm(??0构造); decomp文件=UISceneFrm_UISceneFrmvoid_004590d0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
-  "0x00459260": {
-   "name": "~UISceneFrm",
-   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 UISceneFrm 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 ~UISceneFrm。refs: ?Destroy@UISceneFrm@@QAEXXZ ?_UIFrameWnd@UIFrameWnd@@QAEXXZ ?Destroy2@UICaption@@QAEXXZ ??",
-   "evidence_level": "A",
+   "flags_evidence": "IDA名字形态=UISceneFrm(??0构造); decomp文件=UISceneFrm_UISceneFrmvoid_004590d0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "name": "UISceneFrm",
+   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    },
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=~UISceneFrm(??1/??_G析构族); decomp文件=UISceneFrm_~UISceneFrmvoid_00459260 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
-  "0x0045a4f0": {
-   "name": "Update",
-   "ordinal": 2,
-   "source": "manual_fix_vtable+canonical_rename",
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "BOOL",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": null
-     },
-     {
-      "type": "int",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": " | C9sig链统一20261117→void __thiscall(PlayerItem *a1, PlayerItem *a2, PlayerItem *a3): 家族投票获胜签名(真体票body证据加权) | C9sig基锚定20261117→BOOL __thiscall(CCBUI **deltatime)(基=UIFrameWnd) | C9name定谳20261117→Update: 链律(slot2=Update位); 体=状态机switch弱证据; 原名fill留档 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 标签基锚20261117→BOOL __thiscall(int, int) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | 标签基锚二遍20261117→BOOL __thiscall(CCBUI **deltatime, int) | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x0043bbc0",
-   "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x0043bbc0(UIFrameWnd)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "source": "| [ctor 名形核对 2026-10-16] 名 ctor/ctor_addr ⇒ UISceneFrm（ctor 名形=类名）：A 级 refs ??0UIListBox（成员 ctor）；idapro decompile session b1a7a222 零多余参 __thiscall | [签名层正交治理 2026-10-16] A返回型占位：int __thiscall() ⇒ void __thiscall()（ctor 无返回型；emit_headers:2565 is_ctor 丢返回型=生成物零影响·假参除外）A级：分类refs ??0UIListBox",
+   "type": "exclude"
   },
   "0x00459240": {
-   "name": "~UISceneFrm",
-   "type": "skip",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
-   "ordinal": 5,
-   "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=UISceneFrm（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56B394）",
    "evidence_level": "A",
-   "declaration_only": true,
-   "sig_model": {
-    "return": "void *",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "char",
-      "name": "pData"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
    "flags": [
     "dtor",
     "deleting"
    ],
-   "flags_evidence": "IDA名字形态=_scalar_dtor_9240(??1/??_G析构族); decomp文件=UISceneFrm_`scalar_deleting_destructoruint_00459240 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。"
-  },
-  "0x00459360": {
-   "name": "HideAll",
-   "ordinal": 3,
-   "evidence_level": "chain_unified",
+   "flags_evidence": "IDA名字形态=_scalar_dtor_9240(??1/??_G析构族); decomp文件=UISceneFrm_`scalar_deleting_destructoruint_00459240 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。",
+   "name": "~UISceneFrm",
+   "ordinal": 5,
+   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
    "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": "C9级联正名20261116: slot3位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名HideAll(基类同槽); 原名Destroy=体读数命名 | L-TAILADDR定谳20261117: 返回型→void(体证据{'void_ish': 1}) | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x00445c10",
-   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445c10(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)"
-  },
-  "0x0045a600": {
-   "name": "OnMessage",
-   "ordinal": 6,
-   "source": "manual_fix_vtable+canonical_rename | 签名缺参批量 2026-10-06：ret 12/4=3 参 vs 签名 2——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）",
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "a2"
-     },
-     {
-      "type": "unsigned int",
-      "name": "nVal"
-     },
-     {
-      "type": "int",
-      "name": "nVal2"
+      "name": "pData",
+      "type": "char"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void *",
+    "varargs": false
    },
-   "name_note": "C9级联正名20261116: slot6位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名OnMessage(基类同槽); 原名_Construct=体读数命名 | C9sig链统一20261117→int __thiscall(int a2, unsigned int nVal, int nVal2): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 个数对齐census 20261117: decomp=2 census ABI=3 (RET字节=硬证据) | 标签基锚20261117→int __thiscall(int, int, int) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
+   "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=UISceneFrm（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56B394）",
+   "type": "exclude"
+  },
+  "0x00459260": {
+   "evidence_level": "A",
+   "flags": [
+    "dtor"
+   ],
+   "flags_evidence": "IDA名字形态=~UISceneFrm(??1/??_G析构族); decomp文件=UISceneFrm_~UISceneFrmvoid_00459260 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "name": "~UISceneFrm",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 UISceneFrm 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 ~UISceneFrm。refs: ?Destroy@UISceneFrm@@QAEXXZ ?_UIFrameWnd@UIFrameWnd@@QAEXXZ ?Destroy2@UICaption@@QAEXXZ ??"
+  },
+  "0x00459360": {
+   "evidence_level": "chain_unified",
    "flags": [
     "override"
    ],
-   "override_of": "0x00445d10",
-   "flags_evidence": "同名+同归一签名(int,unsignedint,int)+基槽0x00445d10(UIWnd)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un"
+   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445c10(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)",
+   "name": "HideAll",
+   "name_note": "C9级联正名20261116: slot3位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名HideAll(基类同槽); 原名Destroy=体读数命名 | L-TAILADDR定谳20261117: 返回型→void(体证据{'void_ish': 1}) | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
+   "ordinal": 3,
+   "override_of": "0x00445c10",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x004593c0": {
+   "evidence_level": "unverified",
+   "name": "InitGameUI",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "source": " | [W2 CScreenMode 退役·阶段二 2026-11-25] 邻域分析迁移: 地址夹于 UISceneFrm 方法间(距离<300B=编译单元聚合=真主强信号)。原 CScreenMode 归属=垃圾罐误标。"
   },
   "0x0045a490": {
-   "name": "Render",
-   "ordinal": 1,
    "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": " | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
    "flags": [
     "override"
    ],
+   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445cd0(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)",
+   "name": "Render",
+   "name_note": " | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
+   "ordinal": 1,
    "override_of": "0x00445cd0",
-   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445cd0(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)"
-  },
-  "0x004bb330": {
-   "name": "InitGraph_Base",
-   "evidence_level": "unverified",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x0045a4f0": {
+   "evidence_level": "chain_unified",
+   "flags": [
+    "override"
+   ],
+   "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x0043bbc0(UIFrameWnd)注解签名匹配 2026-11-17 机械推导",
+   "name": "Update",
+   "name_note": " | C9sig链统一20261117→void __thiscall(PlayerItem *a1, PlayerItem *a2, PlayerItem *a3): 家族投票获胜签名(真体票body证据加权) | C9sig基锚定20261117→BOOL __thiscall(CCBUI **deltatime)(基=UIFrameWnd) | C9name定谳20261117→Update: 链律(slot2=Update位); 体=状态机switch弱证据; 原名fill留档 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 标签基锚20261117→BOOL __thiscall(int, int) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | 标签基锚二遍20261117→BOOL __thiscall(CCBUI **deltatime, int) | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
+   "ordinal": 2,
+   "override_of": "0x0043bbc0",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": null,
+      "type": "int"
+     },
+     {
+      "name": null,
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "BOOL",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
+   "source": "manual_fix_vtable+canonical_rename"
+  },
+  "0x0045a600": {
+   "evidence_level": "chain_unified",
+   "flags": [
+    "override"
+   ],
+   "flags_evidence": "同名+同归一签名(int,unsignedint,int)+基槽0x00445d10(UIWnd)注解签名匹配 2026-11-17 机械推导",
+   "name": "OnMessage",
+   "name_note": "C9级联正名20261116: slot6位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名OnMessage(基类同槽); 原名_Construct=体读数命名 | C9sig链统一20261117→int __thiscall(int a2, unsigned int nVal, int nVal2): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 个数对齐census 20261117: decomp=2 census ABI=3 (RET字节=硬证据) | 标签基锚20261117→int __thiscall(int, int, int) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
+   "ordinal": 6,
+   "override_of": "0x00445d10",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "a2",
+      "type": "int"
+     },
+     {
+      "name": "nVal",
+      "type": "unsigned int"
+     },
+     {
+      "name": "nVal2",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un",
+   "source": "manual_fix_vtable+canonical_rename | 签名缺参批量 2026-10-06：ret 12/4=3 参 vs 签名 2——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）"
+  },
+  "0x004bb200": {
+   "evidence_level": "unverified",
+   "name": "ScreenToLocal",
+   "name_source": "从 functions.json 迁移 2026-10-31 双副本清理",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "pOutX",
+      "type": "float *"
+     },
+     {
+      "name": "pInX",
+      "type": "float *"
+     },
+     {
+      "name": "pInY",
+      "type": "float *"
+     }
+    ],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ScreenToLocal):"
+  },
+  "0x004bb330": {
+   "evidence_level": "unverified",
+   "name": "InitGraph_Base",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
    }
   },
   "0x004bb4e0": {
-   "name": "InitGraph_Rotation",
    "evidence_level": "unverified",
+   "name": "InitGraph_Rotation",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    }
   },
   "0x004bb690": {
-   "name": "InitGraph_VertexAlpha",
    "evidence_level": "unverified",
+   "name": "InitGraph_VertexAlpha",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    }
   },
   "0x004bb830": {
-   "name": "InitGraph_RGBColor",
    "evidence_level": "unverified",
+   "name": "InitGraph_RGBColor",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    }
   },
   "0x004bba50": {
-   "name": "InitGraph_Direction",
    "evidence_level": "unverified",
+   "name": "InitGraph_Direction",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    }
   },
   "0x004bbca0": {
-   "name": "InitGraph_RandomVelocity",
    "evidence_level": "unverified",
+   "name": "InitGraph_RandomVelocity",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    }
   },
   "0x004bbeb0": {
-   "name": "InitGraph_EmissionRate",
    "evidence_level": "unverified",
+   "name": "InitGraph_EmissionRate",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    }
   },
   "0x004bc0c0": {
-   "name": "InitGraph_Lifetime",
    "evidence_level": "unverified",
+   "name": "InitGraph_Lifetime",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    }
   },
   "0x004bc2d0": {
-   "name": "InitGraph_SizeMultiplier",
    "evidence_level": "unverified",
+   "name": "InitGraph_SizeMultiplier",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    }
   },
   "0x004bc4e0": {
-   "name": "InitGraph_RotationMultiplier",
    "evidence_level": "unverified",
+   "name": "InitGraph_RotationMultiplier",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    }
   },
   "0x00528cd0": {
-   "name": "CallFaceMethod",
    "evidence_level": "unverified",
+   "name": "CallFaceMethod",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nVal"
+      "name": "nVal",
+      "type": "int"
      },
      {
-      "type": "unsigned char",
-      "name": "pData"
+      "name": "pData",
+      "type": "unsigned char"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(CallFaceMethod): int(int,int,unsigned int); 原注解2026-11-18 mangle硬真值定谳(HHE): int(int,uns"
   },
   "0x00535630": {
-   "name": "ShowAndRelease",
    "_misattrib_evidence": "max_offset=3216>class_size=1012",
    "evidence_level": "unverified",
+   "name": "ShowAndRelease",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    }
   },
   "0x00535650": {
-   "name": "InitTemplateStrings",
    "evidence_level": "unverified",
+   "name": "InitTemplateStrings",
    "sig_model": {
-    "return": "LPSTR",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "LPSTR",
+    "varargs": false
    }
   },
   "0x00535930": {
    "name": "LoadOverlayTexture",
    "name_source": "从 functions.json 迁移 2026-10-31 双副本清理",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
-  },
-  "0x004bb200": {
-   "name": "ScreenToLocal",
-   "evidence_level": "unverified",
-   "name_source": "从 functions.json 迁移 2026-10-31 双副本清理",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "float *",
-      "name": "pOutX"
-     },
-     {
-      "type": "float *",
-      "name": "pInX"
-     },
-     {
-      "type": "float *",
-      "name": "pInY"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ScreenToLocal):"
-  },
-  "0x004593c0": {
-   "name": "InitGameUI",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "source": " | [W2 CScreenMode 退役·阶段二 2026-11-25] 邻域分析迁移: 地址夹于 UISceneFrm 方法间(距离<300B=编译单元聚合=真主强信号)。原 CScreenMode 归属=垃圾罐误标。"
   }
  },
+ "name": "UISceneFrm",
  "vtables": [
   {
    "addr": "0x0056b394",
@@ -411,20 +425,5 @@
     }
    ]
   }
- ],
- "base_size": 72,
- "bases": [
-  {
-   "name": "UIFrameWnd",
-   "offset": 0
-  }
- ],
- "known_methods": {
-  "UISceneFrm": {
-   "name": "UISceneFrm",
-   "signature": "void __thiscall ()",
-   "address": "0x004590d0",
-   "source": "manual:N13b 消解 20261122——语料限定引用 UISceneFrm, 注解 methods 直通依赖显式化为 known_methods 记录"
-  }
- }
+ ]
 }

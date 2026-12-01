@@ -264,7 +264,8 @@
   }
  },
  "0x00540070": {
-  "name": "_todo_540070",
+  "name": "gbUIQuad_RenderTextured",
+  "name_note": "取 gbVertPoolMgr 的 0x114 字节动态顶点缓冲，调 gbDynVertBuf::RenderUIQuad(quad,1,g_pRenderEffect_1895050,0)；17 个调用点全在 *::Render（A 级体形，B 级语义）",
   "source": "[去伪CRT标签 2026-11-13] 体内 gbUIQuad/gbGfxManager 调用=游戏函数非CRT(逐字节核实无CRT特征); 原名 crt_sub_* 系早期错误分类; 改名待归属 | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "sig_model": {
    "return": "int",
@@ -315,7 +316,8 @@
   "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
  },
  "0x00541590": {
-  "name": "_todo_541590",
+  "name": "gbUIObject_SetCurrentIndex",
+  "name_note": "对象 +0xC 索引变更时置 +0x1D 标志并调 vtable+0x64 通知；调用点 WinProc/PAL3::Update/CameraCtrl::UpdateInternal/LoadUICursor",
   "source": "[去伪CRT标签 2026-11-13] 体内 gbUIQuad/gbGfxManager 调用=游戏函数非CRT(逐字节核实无CRT特征); 原名 crt_sub_* 系早期错误分类(其中3个ecx-this证据); 改名待归属(归属候选) | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "sig_model": {
    "return": "int",
@@ -419,7 +421,6 @@
   "name": "ResetContainerState",
   "source": " | 非语义名再创作 2026-10-17（verifier·功能驱动·A 级 decompile 语义）：原名 sub_4422E0（地址后缀伪语义禁族）⇒ 再创作命名（功能驱动）：容器重置：调 `PtrArray::Clear` 系（sub_445AA0）+ 清零 this+96/+100/+104 三字段（0x4422E0 decompile） | check warnings 清理 2026-10-17（verifier·类限定补全·证据账目制）：类限定补全后本条=声明收编形 ⇒ declaration_only | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建 | [free_helper 确认 20261123] 跨类共享 init helper: 373 调用点全 thiscall 形(mov ecx,X;call), 调用者跨全 UI 家族(CCBAIWindow/Control/Result/RoleState ctor 族), 不写 vtable=非 ctor=普通公共 init; this=UIWnd 派生实例, 清 [0x60..0x80]=各派生类「子控件指针区」共同布局习惯(CCBAIWindow 按钮族@0x60 实证); 显式 this 参声明(free 形)调用点 1 参吻合",
   "source_note": "[非语义 5 条补面 2026-10-17·五面满卡] ResetContainerState 保留（补面完成）：①调用者 100 站（PalScript::Op_WaterMagic/UIPushButton::CtorWithFlag 广布 ✓）②本体=thiscall(this) 重置形 ✓ ③成员=this+N 触面 ✓ ④类归属=广泛基类 utility ✓ ⑤交互=构造/操作重置 ✓ 5/5 满卡——体语义单面 → 机械补面（调用者 xref 具名族 + 调用约定 + 交互路径）",
-  "declaration_only": true,
   "sig_model": {
    "return": "void",
    "cc": "thiscall",
@@ -585,7 +586,8 @@
   }
  },
  "0x00541210": {
-  "name": "_todo_541210",
+  "name": "gbFont_RenderString",
+  "name_note": "strlen 文本后逐字生成 quad（v26[12]/[13]=g_DrvInfo 宽高缩放）；调用点 UICaption::RenderContent 与 UIRenderPar",
   "source": "[去伪CRT标签 2026-11-13] 体内 gbUIQuad/gbGfxManager 调用=游戏函数非CRT(逐字节核实无CRT特征); 原名 crt_sub_* 系早期错误分类(其中3个ecx-this证据); 改名待归属(归属候选) | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "sig_model": {
    "return": "int",
@@ -776,7 +778,6 @@
  },
  "0x00509230": {
   "name": "compiler_init_00509230",
-  "declaration_only": true,
   "source": "批5 返工 2026-10-07：0 参实参形（atexit void(*)() 兼容——变参形×atexit 参型爆教训） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "sig_model": {
    "return": "void",
@@ -789,7 +790,6 @@
  "0x00452550": {
   "name": "accessor_00452550",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；0 参访问器；调用面 NavFaceLayer::GetVertexNum | [函数19登记批 收编形] declaration_only（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "declaration_only": true,
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
   "sig_model": {
@@ -803,7 +803,6 @@
  "0x00512420": {
   "name": "compiler_init_00512420",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；0 参编译器初始化族；调用面 CCBSystem::GetFreeID | [函数19登记批 收编形] declaration_only（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "declaration_only": true,
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
   "sig_model": {
@@ -879,7 +878,6 @@
  "0x00542533": {
   "name": "D3DXVec3Normalize",
   "source": "[T1 修 2026-10-28·A 级] j_D3DXVec3TransformCoord_0 错名退役：PSGP 跳板 jmp [0x6090C4]，槽#7 default=0x5450B5 c_D3DXVec3Normalize（157B 逐字节）⇒ 声明走 <d3dx9math.h> D3DXVec3Normalize（PSGP 入口 _D3DXVec3Normalize@8，lib_relink_ok 路由=系统库可重链接免定义体）| evidence: dx_static §2.2 槽位+字节 | confidence: high | [修 2026-10-28] cc 对齐 WINAPI（cdecl 误写致 284 redefinition） | [修] declaration_only=真（声明收编形：d3dx9math.h 供原型，免定义体） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "declaration_only": true,
   "sig_model": {
    "return": "D3DXVECTOR3 *",
    "cc": "stdcall",
@@ -900,7 +898,6 @@
  "0x00544771": {
   "name": "D3DXQuaternionSlerp",
   "source": "[T1 修 2026-10-28·A 级] j_D3DXMatrixMultiply 错名退役：PSGP 跳板 jmp [0x609134]，槽#35 default=0x544777 c_D3DXQuaternionSlerp（227B 逐字节）⇒ 声明走 <d3dx9math.h> D3DXQuaternionSlerp（_D3DXQuaternionSlerp@16，lib_relink_ok 路由）| evidence: dx_static §2.2 + 调用方 c_D3DXQuaternionSquad Slerp×3 对应 d3dx9math.h | confidence: high | [修 2026-10-28] cc 对齐 WINAPI（同上） | [修] declaration_only=真（同上） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "declaration_only": true,
   "sig_model": {
    "return": "D3DXQUATERNION *",
    "cc": "stdcall",
@@ -2307,7 +2304,8 @@
   "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
  },
  "0x00540d20": {
-  "name": "_todo_540d20",
+  "name": "gbUIQuad_RenderOffsetQuad",
+  "name_note": "与 0x540070 同形，但坐标先 +0.5 像素（fsub g_570a6c=-0.5f）、效果用 g_pTexColorEffect、纹理数组由第 7 参传入",
   "source": "[去伪CRT标签 2026-11-13] 体内 gbUIQuad/gbGfxManager 调用=游戏函数非CRT(逐字节核实无CRT特征); 原名 crt_sub_* 系早期错误分类; 改名待归属 | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "sig_model": {
    "return": "int",
@@ -2318,7 +2316,8 @@
   }
  },
  "0x00540dc0": {
-  "name": "_todo_540dc0",
+  "name": "gbUIQuad_RenderRectQuad",
+  "name_note": "按目标对象 +0x418/+0x428 源矩形与 gbGfxManager 视口 +0x18/+0x1c 换算 UV 后调 gbDynVertBuf::RenderUIQuad",
   "source": "[去伪CRT标签 2026-11-13] 体内 gbUIQuad/gbGfxManager 调用=游戏函数非CRT(逐字节核实无CRT特征); 原名 crt_sub_* 系早期错误分类(其中3个ecx-this证据); 改名待归属(归属候选) | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "sig_model": {
    "return": "int",
@@ -2329,7 +2328,8 @@
   }
  },
  "0x00540fd0": {
-  "name": "_todo_540fd0",
+  "name": "gbFont_MakeGlyphQuads",
+  "name_note": "按 0xC/0x10/0x14/0x18 字号从 gbGfxManager+0xD0 选字体对象，用 g_bfd6d0/d4 视口尺寸算字形 UV",
   "source": "[去伪CRT标签 2026-11-13] 体内 gbUIQuad/gbGfxManager 调用=游戏函数非CRT(逐字节核实无CRT特征); 原名 crt_sub_* 系早期错误分类; 改名待归属 | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "sig_model": {
    "return": "int",
@@ -2571,7 +2571,6 @@
  "0x005090a0": {
   "name": "compiler_init_005090A0",
   "source": "批18 收编 2026-09-29：函数体证据（全访问全局址/零参数读）⇒ 0 参；CRT 初始化数组间接调用（.CRT$XCU）无直调点——调用点清理证据法失效（定谳） | 变参形 2026-10-06：调用点渲染名带 this 实参（0 参体证 vs 1 实参渲染）——变参形收（回波参待渲染面统一后订正） | [T56-分析驱动重试] 根因已诊断：slots 喂入断（自由函数不入 sig_slots map，门恒 None）+ 变参形槽数未知——两半均已补（stage2 free_func_sigs 喂入 + 0 参形）。A 级 0x509090 `e9 0b 00 00 00` jmp 形无实参设置 ✓ | 消双注 2026-10-17 verifier：skip_functions 同址=体排除面，本条=声明收编形 ⇒ declaration_only（check:748 判据面） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "declaration_only": true,
   "sig_model": {
    "return": "void",
    "cc": "cdecl",
@@ -2583,7 +2582,6 @@
  "0x0047e536": {
   "name": "HandleDllEntryUITitle",
   "source": "挂账③ E 案 2026-10-06：0x47E4E0 jz 尾跳目标（mov eax,1; retn 0xC）=stdcall 3 参回 1 桩——原名 _DllMain@12_* 无任何权威源（PAL3 字节串/PDB/FLIRT 三处零命中）疑跨库泄漏；改 _todo_ 真名未知形+实参形声明（元数=retn 0xC A 级；型保守 int 形） | 25账目续 2026-10-17（verifier·五面深读·证据账目制）：⚠️ 五面未满（raw-offset 自由函数成员面不可达）⇒ 挂账不赋名；已记调用者/被调面：双胞壳·HandleMsgDLL@UITitle_YXXX 域 | 消双注+双胞壳收口 2026-10-17（verifier·五面：调用者域消歧）：原名 HandleDllEntry ⇒ HandleDllEntryUITitle | evidence: 五面①调用者=HandleMsgDLL@UITitle_YXXX（UI 标题域）②114B DLL 消息件 ③int(int,int,int) ④UITitle_YXXX 域 ⑤DLL 消息处理——与 0x5329BE 同签名硬撞 ⇒ 域后缀消歧 | confidence: high | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "declaration_only": true,
   "face3_rule": "stdcall 自由形 ⇒ 第③面=参数+offset 语义（降级判据 _RULE_face3_downgrade）",
   "source_note": "[余 8 补面 2026-10-17·五面满卡] HandleDllEntry（①UITitle_YXXX::HandleMsgDLL ✓ ②**DllMain 签名形**（HINSTANCE/DWORD/LPVOID ✓）③参数语义=HINSTANCE/原因码 ✓ ④UITitle_YXXX ✓ ⑤DLL 生命周期处理 ✓）· A 级 conf 92",
   "sig_model": {
@@ -2610,7 +2608,6 @@
  "0x005329be": {
   "name": "HandleDllEntryRoleSystem",
   "source": "挂账③ E 案 2026-10-06：0x47E4E0 jz 尾跳目标（mov eax,1; retn 0xC）=stdcall 3 参回 1 桩——原名 _DllMain@12_* 无任何权威源（PAL3 字节串/PDB/FLIRT 三处零命中）疑跨库泄漏；改 _todo_ 真名未知形+实参形声明（元数=retn 0xC A 级；型保守 int 形） | 25账目续 2026-10-17（verifier·五面深读·证据账目制）：⚠️ 五面未满（raw-offset 自由函数成员面不可达）⇒ 挂账不赋名；已记调用者/被调面：双胞壳·HandleMsgDLL@RoleSystem 域 | 消双注+双胞壳收口 2026-10-17（verifier·五面：调用者域消歧）：原名 HandleDllEntry ⇒ HandleDllEntryRoleSystem | evidence: 五面①调用者=HandleMsgDLL@RoleSystem（角色系统域）②114B 同形件 ③同签名 ④RoleSystem 域 ⑤DLL 消息处理 ⇒ 域后缀消歧（挂账19「双胞壳」收口） | confidence: high | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "declaration_only": true,
   "face3_rule": "stdcall 自由形 ⇒ 第③面=参数+offset 语义（降级判据 _RULE_face3_downgrade）",
   "source_note": "[余 8 补面 2026-10-17·五面满卡] HandleDllEntry（①RoleSystem::HandleMsgDLL ✓ ②DllMain 签名形 ✓ ③参数语义 ✓ ④RoleSystem ✓ ⑤DLL 生命周期 ✓）· A 级 conf 92",
   "sig_model": {
@@ -2637,7 +2634,6 @@
  "0x00431d90": {
   "name": "SingletonThunk_00431D90",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；体 return Iostream_init::Iostream_init(&unk_D8C338) 0 参 CRT iostream 静态初始化跳板；调用面 PalScript::_StaticInit | [函数19登记批 收编形] declaration_only（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "declaration_only": true,
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
   "object_addr": "0x00d8c338",
@@ -2654,7 +2650,6 @@
  "0x00431db0": {
   "name": "SingletonThunk_00431DB0",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；0 参跳板；调用面 PalScript::_StaticInit | [函数19登记批 收编形] declaration_only（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "declaration_only": true,
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
   "object_addr": "0x00d8c338",
@@ -2671,7 +2666,6 @@
  "0x00431e70": {
   "name": "SingletonThunk_00431E70",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；返回 PtrArray* 0 参；调用面 PalScriptMgr ctor | [函数19登记批 收编形] declaration_only（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "declaration_only": true,
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
   "object_addr": "0x00d8c2e8",
@@ -2688,7 +2682,6 @@
  "0x00431ec0": {
   "name": "SingletonThunk_00431EC0",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；返回 PtrArray* 0 参；调用面 PalScriptMgr::OpenSCE | [函数19登记批 收编形] declaration_only（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "declaration_only": true,
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
   "object_addr": "0x00d8c2c8",
@@ -2705,7 +2698,6 @@
  "0x004b6d70": {
   "name": "SingletonThunk_004B6D70",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；1 参；调用面 PAL3::GetInstance | [函数19登记批 收编形] declaration_only（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "declaration_only": true,
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
   "object_addr": "0x00de6cd8",
@@ -2727,7 +2719,6 @@
  "0x004bfd60": {
   "name": "SingletonThunk_004BFD60",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；1 参；调用面 PAL3::GetInstance_fd20 | [函数19登记批 收编形] declaration_only（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "declaration_only": true,
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
   "object_addr": "0x00de8b40",
@@ -2749,7 +2740,6 @@
  "0x00450a30": {
   "name": "accessor_00450A30",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；体 dword_DC1B5C=1094713344 0 参访问器；调用面 RoleCameraCtrl dtor + thunk_00450A20 | [函数19登记批 收编形] declaration_only（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "declaration_only": true,
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
   "sig_model": {
@@ -2763,7 +2753,6 @@
  "0x004792d0": {
   "name": "accessor_004792D0",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；0 参访问器；调用面 PAL_GDB::GDB_GetComboID | [函数19登记批 收编形] declaration_only（双注冲突按门禁处方声明收编=extern 兜底形） | 收编形(accessor双注冲突declaration_only) | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "declaration_only": true,
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
   "sig_model": {
@@ -2777,7 +2766,6 @@
  "0x00511ca0": {
   "name": "compiler_init_00511CA0",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；0 参编译器初始化族；调用面 CCBStageScene::SaveRolePos | [函数19登记批 收编形] declaration_only（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "declaration_only": true,
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
   "sig_model": {
@@ -2791,7 +2779,6 @@
  "0x005415c0": {
   "name": "crt_sub_005415C0",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；1 参 CRT 释放族（decomp 形 void __thiscall(gbRefObject **this)）；调用面 PAL3::Destroy + crt_sub_00541490 | [函数19登记批 收编形] declaration_only（双注冲突按门禁处方声明收编=extern 兜底形） | [函数19登记批 收尾] __thiscall 自由函数声明致发射跳过（MSVC6 thiscall=成员限定）⇒ 改 __cdecl 声明形；⚠️ 调用约定字节面（ECX vs 栈传）挂账 A/B 对拍族 | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "declaration_only": true,
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
   "sig_model": {
@@ -2809,7 +2796,6 @@
  },
  "0x004074c0": {
   "name": "ProcessKeyboard",
-  "declaration_only": true,
   "source": "[函数19登记批 2026-10-16] declaration_only 兜底（j_ 跳板 VA 机械搜未果挂账）：调用站 PalScript.cpp:2902 渲染自由函数形 ProcessKeyboard_2(LODWORD(v7))；A 级=idapro 0x4074C0 本体+0x436190 调用面；跳板 j_InputSystem::ProcessKeyboard_2 VA 待查 | 路径修正20261121(用户裁定手写不需要): 体借用根因=j_跳板VA机械搜未果——正确路径=0x4074c0真身汇编定谳(探针头部=StartCombat借用体非本体)+j_跳板目标函数边界重界+sig验证, 不存在手写选项 | 根因定谳20261121(probe43): 0x4074c0=StartCombat(0x407320..0x40755e, 574B)的中段内部地址(非独立函数, IDA get_func(0x4074c0)=StartCombat函数)——ProcessKeyboard名=转移器误挂; declaration_only=正确(压制幻影体); 调用站PalScript.cpp:2902=中段入口(字节一致重建限制, 挂账) | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "name_note": "中段入口(StartCombat内部偏移, 非独立函数)",
   "sig_model": {
@@ -3758,7 +3744,6 @@
  },
  "0x004c9540": {
   "name": "sub_4C9540",
-  "declaration_only": true,
   "source": "C2661根因定谳20261121: 8B体=sub ecx,0Ch; jmp 0x4c8950(~CEffgbParticle删除式)——删除式dtor的adjustor thunk(编译器产物); 历史反编译单元以文件名前缀兜底进CEffgbParticle.cpp发射假名定义→C2661; decl_only后单元出域。注: thunk为CEffgbParticle成员性, functions.json登记=排除通道(生成器无置名需求) | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "sig_model": {
    "return": "void",
@@ -3806,7 +3791,6 @@
  },
  "0x0043a0e0": {
   "name": "UIPushButton_SetParam",
-  "declaration_only": true,
   "source": " | [声明收编 20261123] skip(misattributed in struct, removed)+本条=声明收编形(批12合法共存): 语料2调用站(SystemUI::Update/ProcessTree)单值实参形(0x41CC0000=float位模式25.5)+skip自带sig int __cdecl(int)——调用ABI=cdecl值传递自洽; 命名UIPushButton_SetParam=IDA时代名(归属已裁误, 名暂留待真名)",
   "sig_model": {
    "return": "int",
@@ -3927,7 +3911,6 @@
  },
  "0x00504e20": {
   "name": "j_Method_4D70B0",
-  "declaration_only": true,
   "sig_model": {
    "return": "bool",
    "cc": "thiscall",
@@ -3944,7 +3927,6 @@
  },
  "0x00505400": {
   "name": "j_j_Method_4D70B0",
-  "declaration_only": true,
   "sig_model": {
    "return": "bool",
    "cc": "thiscall",
@@ -3994,7 +3976,6 @@
    "pending": false
   },
   "source": " | [W2 CScreenMode 退役·壳退役 2026-11-25] 自 CScreenMode.json 方法表退役——thiscall=孤儿方法待真主类(非 CScreenMode 成员, this-disp 排除)。",
-  "declaration_only": true,
   "free_helper_confirmed": false
  },
  "0x00456e20": {
@@ -4016,7 +3997,6 @@
    "pending": false
   },
   "source": "| param1 fn-ptr-table -> void *: body iterates 52 objects of 0x178 bytes dispatching vtable slot 0 with the flag — an object pointer with unknown class, void * per generalization rule | [W2 CScreenMode 退役·壳退役 2026-11-25] 自 CScreenMode.json 方法表退役——thiscall=孤儿方法待真主类(非 CScreenMode 成员, this-disp 排除)。",
-  "declaration_only": true,
   "free_helper_confirmed": false
  },
  "0x00569320": {

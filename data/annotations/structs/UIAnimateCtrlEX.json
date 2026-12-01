@@ -1,281 +1,288 @@
 {
- "name": "UIAnimateCtrlEX",
+ "base_size": 68,
+ "bases": [
+  {
+   "name": "UIWnd",
+   "offset": 0
+  }
+ ],
+ "bases_note": "链法定谳20261117: ctor 0x452790直调UIWnd ctor(0x445AA0)+存己表0x56B1DC@+0(本机capstone); 原UIAnimateCtrl=幻影嫌疑(无表/语料仅GetRoleBySlot一文件/无ctor, 本类ctor不调它)——若后续发现UIAnimateCtrl实体再升级为链",
  "binary_size": 1012,
  "known_members": {
-  "0x44": {
-   "name": "m_Scene",
-   "type": "UIScene",
-   "source": "ctor_embed_evidence",
-   "evidence_level": "unverified"
-  },
   "0x19c": {
+   "evidence_level": "unverified",
    "name": "m_Frame",
-   "type": "UIStatic",
    "source": "ctor_embed_evidence",
-   "evidence_level": "unverified"
+   "type": "UIStatic"
   },
   "0x234": {
+   "evidence_level": "unverified",
    "name": "m_ResultWnd",
-   "type": "CCBResultWindow",
    "source": "ctor_embed_evidence",
-   "evidence_level": "unverified"
+   "type": "CCBResultWindow"
   },
   "0x2ec": {
+   "evidence_level": "unverified",
    "name": "m_TextArea",
-   "type": "UITextArea",
    "source": "ctor_embed_evidence",
-   "evidence_level": "unverified"
+   "type": "UITextArea"
   },
   "0x3ac": {
+   "evidence_level": "unverified",
    "name": "m_ChildWnd",
-   "type": "UIWnd",
    "source": "ctor_embed_evidence",
-   "evidence_level": "unverified"
+   "type": "UIWnd"
   },
   "0x3f0": {
+   "evidence_level": "unverified",
    "name": "m_bAnimFlag",
-   "type": "unsigned char",
    "source": "A:toggle_0_1_byte_flag | ida_xref2",
-   "evidence_level": "unverified"
+   "type": "unsigned char"
+  },
+  "0x44": {
+   "evidence_level": "unverified",
+   "name": "m_Scene",
+   "source": "ctor_embed_evidence",
+   "type": "UIScene"
   }
  },
  "methods": {
-  "0x00452790": {
-   "name": "UIAnimateCtrlEX",
-   "_misattrib_evidence": "max_offset=1008>class_size=204",
+  "0x00441d50": {
    "evidence_level": "unverified",
+   "name": "StepAnimation",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
-   },
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   }
+  },
+  "0x00441dc0": {
+   "evidence_level": "unverified",
+   "name": "NextFrame",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   }
+  },
+  "0x00452790": {
+   "_misattrib_evidence": "max_offset=1008>class_size=204",
+   "evidence_level": "unverified",
    "flags": [
     "ctor"
    ],
-   "flags_evidence": "IDA名字形态=UIAnimateCtrlEX(??0构造); decomp文件=UIAnimateCtrlEX_UIAnimateCtrlEX_00452790 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
-  "0x00452850": {
-   "name": "~UIAnimateCtrlEX",
-   "_misattrib_evidence": "max_offset=940>class_size=204",
-   "evidence_level": "unverified",
+   "flags_evidence": "IDA名字形态=UIAnimateCtrlEX(??0构造); decomp文件=UIAnimateCtrlEX_UIAnimateCtrlEX_00452790 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "name": "UIAnimateCtrlEX",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=~UIAnimateCtrlEX(??1/??_G析构族); decomp文件=UIAnimateCtrlEX_UIAnimateCtrlEX_00452850 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
-  "0x00535e70": {
-   "name": "NormalizeVector",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal"
-     },
-     {
-      "type": "int",
-      "name": "nVal2"
-     },
-     {
-      "type": "int",
-      "name": "nVal3"
-     },
-     {
-      "type": "int",
-      "name": "nVal4"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(NormalizeVector): int(int,int,int,int,int); 原注解无"
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
   },
   "0x00452830": {
-   "name": "~UIAnimateCtrlEX",
-   "type": "skip",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
-   "ordinal": 5,
-   "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=UIAnimateCtrlEX（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56B1DC）",
    "evidence_level": "A",
-   "declaration_only": true,
-   "sig_model": {
-    "return": "void *",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "char",
-      "name": "pData"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
    "flags": [
     "dtor",
     "deleting"
    ],
-   "flags_evidence": "IDA名字形态=_scalar_dtor_2830(??1/??_G析构族); decomp文件=UIAnimateCtrlEX_`scalar_deleting_destructoruint_00452830 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。"
-  },
-  "0x00452aa0": {
-   "name": "Render",
-   "_misattrib_evidence": "max_offset=1008>class_size=204",
-   "ordinal": 1,
-   "evidence_level": "chain_unified",
+   "flags_evidence": "IDA名字形态=_scalar_dtor_2830(??1/??_G析构族); decomp文件=UIAnimateCtrlEX_`scalar_deleting_destructoruint_00452830 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。",
+   "name": "~UIAnimateCtrlEX",
+   "ordinal": 5,
+   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
    "sig_model": {
-    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "pData",
+      "type": "char"
+     }
+    ],
+    "pending": false,
+    "return": "void *",
+    "varargs": false
+   },
+   "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=UIAnimateCtrlEX（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56B1DC）",
+   "type": "exclude"
+  },
+  "0x00452850": {
+   "_misattrib_evidence": "max_offset=940>class_size=204",
+   "evidence_level": "unverified",
+   "flags": [
+    "dtor"
+   ],
+   "flags_evidence": "IDA名字形态=~UIAnimateCtrlEX(??1/??_G析构族); decomp文件=UIAnimateCtrlEX_UIAnimateCtrlEX_00452850 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "name": "~UIAnimateCtrlEX",
+   "sig_model": {
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": " | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00452aa0": {
+   "_misattrib_evidence": "max_offset=1008>class_size=204",
+   "evidence_level": "chain_unified",
    "flags": [
     "override"
    ],
+   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445cd0(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)",
+   "name": "Render",
+   "name_note": " | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
+   "ordinal": 1,
    "override_of": "0x00445cd0",
-   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445cd0(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)"
-  },
-  "0x00441d50": {
-   "name": "StepAnimation",
-   "evidence_level": "unverified",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00441dc0": {
-   "name": "NextFrame",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00452d30": {
-   "name": "Update",
-   "ordinal": 2,
    "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "BOOL",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": null
-     },
-     {
-      "type": "int",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": "C9级联正名20261116: slot2位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名Update(基类同槽); 原名ComputeStatBonus=体读数命名 | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
    "flags": [
     "override"
    ],
-   "override_of": "0x00445c60",
    "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x00445c60(UIWnd)注解签名匹配 2026-11-17 机械推导",
+   "name": "Update",
+   "name_note": "C9级联正名20261116: slot2位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名Update(基类同槽); 原名ComputeStatBonus=体读数命名 | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
+   "ordinal": 2,
+   "override_of": "0x00445c60",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": null,
+      "type": "int"
+     },
+     {
+      "name": null,
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "BOOL",
+    "varargs": false
+   },
    "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
   },
   "0x00452da0": {
-   "name": "OnMessage",
-   "ordinal": 6,
    "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "msg"
-     },
-     {
-      "type": "unsigned int",
-      "name": "wparam"
-     },
-     {
-      "type": "int",
-      "name": "lparam"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": "C9级联正名20261116: slot6位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名OnMessage(基类同槽); 原名OnNotify=体读数命名 | C9sig链统一20261117→int __thiscall(int msg, unsigned int wparam, int lparam): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
    "flags": [
     "override"
    ],
-   "override_of": "0x00445d10",
    "flags_evidence": "同名+同归一签名(int,unsignedint,int)+基槽0x00445d10(UIWnd)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un"
-  },
-  "0x00530990": {
-   "name": "SetTextBottom",
-   "_misattrib_evidence": "max_offset=776>class_size=204",
-   "evidence_level": "unverified",
+   "name": "OnMessage",
+   "name_note": "C9级联正名20261116: slot6位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名OnMessage(基类同槽); 原名OnNotify=体读数命名 | C9sig链统一20261117→int __thiscall(int msg, unsigned int wparam, int lparam): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
+   "ordinal": 6,
+   "override_of": "0x00445d10",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nVal"
+      "name": "msg",
+      "type": "int"
+     },
+     {
+      "name": "wparam",
+      "type": "unsigned int"
+     },
+     {
+      "name": "lparam",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un"
+  },
+  "0x00530990": {
+   "_misattrib_evidence": "max_offset=776>class_size=204",
+   "evidence_level": "unverified",
+   "name": "SetTextBottom",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nVal",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(SetTextBottom): int(int,int); 原注解无"
   },
   "0x00530be0": {
-   "name": "SwapBuffer",
    "_misattrib_evidence": "max_offset=788>class_size=204",
    "evidence_level": "unverified",
+   "name": "SwapBuffer",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nNewBuf"
+      "name": "nNewBuf",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(SwapBuffer): int(int,int); 原注解无"
   },
   "0x00535a70": {
-   "name": "InitMatrix",
    "evidence_level": "unverified",
+   "name": "InitMatrix",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    }
+  },
+  "0x00535e70": {
+   "evidence_level": "unverified",
+   "name": "NormalizeVector",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nVal",
+      "type": "int"
+     },
+     {
+      "name": "nVal2",
+      "type": "int"
+     },
+     {
+      "name": "nVal3",
+      "type": "int"
+     },
+     {
+      "name": "nVal4",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(NormalizeVector): int(int,int,int,int,int); 原注解无"
   }
  },
+ "name": "UIAnimateCtrlEX",
  "vtables": [
   {
    "addr": "0x0056b1dc",
@@ -308,13 +315,5 @@
     }
    ]
   }
- ],
- "base_size": 68,
- "bases": [
-  {
-   "name": "UIWnd",
-   "offset": 0
-  }
- ],
- "bases_note": "链法定谳20261117: ctor 0x452790直调UIWnd ctor(0x445AA0)+存己表0x56B1DC@+0(本机capstone); 原UIAnimateCtrl=幻影嫌疑(无表/语料仅GetRoleBySlot一文件/无ctor, 本类ctor不调它)——若后续发现UIAnimateCtrl实体再升级为链"
+ ]
 }

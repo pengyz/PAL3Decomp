@@ -56,6 +56,29 @@ def _exe_text_span(exe_path):
 
 
 
+def _plan_decl_addrs(root):
+    """#212：declaration_only 的唯一数据源（plan 迁移字段）；不在 check 里读旧注解字段。"""
+    import glob as _g
+    import json as _j
+    import os as _o
+    out = set()
+    for name in ('entity_decisions', 'external_exclusions'):
+        fp = _o.path.join(root, 'data', 'annotations', 'decompile_plan', name + '.json')
+        try:
+            rows = _j.load(open(fp, encoding='utf-8'))
+        except Exception:
+            continue
+        if not isinstance(rows, list):
+            continue
+        for r in rows:
+            if isinstance(r, dict) and r.get('reason') == 'declaration_only':
+                try:
+                    out.add(int(str(r.get('va')), 16))
+                except (ValueError, TypeError):
+                    pass
+    return out
+
+
 def _sig_str_of_local(m):
     """[退役字段修正 2026-11-21] sig_model 单源渲染（apply_annotations._sig_str_of
     同款）——signature 字段已退役，一切 structs 域签名读取必须走此处。"""
@@ -214,6 +237,7 @@ def _check_type_object(tdef, sname, errors, path=""):
 
 
 def check(struct_dir=None):
+    _PLAN_DECL = _plan_decl_addrs(_PROJECT_ROOT)
     """契约修 2026-10-07（复核）：struct_dir 可注入（测试契约——7 红修复）。
     一致性扩（基线权威单一化 2026-10-07）：三方基线一致检查。"""
     errors = []
@@ -326,7 +350,7 @@ def check(struct_dir=None):
     OVL_SUFFIX = re.compile(r'__ovl_[0-9a-fA-F]+$')  # [D7] 语义=vc6_mangler.strip_stamp 单源
     for addr, info in funcs.items():
         name = info.get('name', '')
-        if not name or info.get('type') == 'skip':
+        if not name or info.get('type') in ('skip', 'exclude'):
             continue
         base = OVL_SUFFIX.sub('', name)
         has_ovl = bool(OVL_SUFFIX.search(name))
@@ -442,7 +466,7 @@ def check(struct_dir=None):
     globs = ann.get('globals', {})
     no_type = 0
     for addr, info in globs.items():
-        if info.get('type') == 'skip':
+        if info.get('type') in ('skip', 'exclude'):
             continue  # known-unnameable entries are valid
         if not info.get('name'):
             errors.append(f"globals[{addr}]: missing name")
@@ -456,7 +480,7 @@ def check(struct_dir=None):
     all_structs = ann.get('structs', {})
     global_ranges = []  # [(addr_start, addr_end, name, type)]
     for addr_str, info in globs.items():
-        if info.get('type') == 'skip':
+        if info.get('type') in ('skip', 'exclude'):
             continue
         gtype = info.get('type', '')
         gname = info.get('name', '')
@@ -474,7 +498,7 @@ def check(struct_dir=None):
         global_ranges.append((gaddr, gaddr + int(gsize), gname, gtype))
 
     for addr_str, info in globs.items():
-        if info.get('type') == 'skip':
+        if info.get('type') in ('skip', 'exclude'):
             continue
         gtype = info.get('type', '')
         gname = info.get('name', '')
@@ -529,7 +553,7 @@ def check(struct_dir=None):
                 continue
             _exp_ranges3.append((_ga, _ga + _sz, _gn, _gt))
         for _addr_s, _ginfo in globs.items():
-            if _ginfo.get('type') == 'skip':
+            if _ginfo.get('type') in ('skip', 'exclude'):
                 continue
             _gn = _ginfo.get('name', '')
             _gt = _ginfo.get('type', '')
@@ -858,9 +882,15 @@ def check(struct_dir=None):
     # When a function is in skip as reason=thunk AND in struct methods,
     # apply_annotations step 1 sets the mangled name, then the skip override
     # (line 1038) overwrites it with the raw skip name, breaking the mangler.
-    skip_path = os.path.join(ANN_DIR, 'skip_functions.json')
-    if os.path.exists(skip_path):
-        skip_data = json.load(open(skip_path, encoding='utf-8'))
+    # [#212] skip 数据已并入 plan（旧 skip_functions.json 退役）；经唯一读点取，文件不再直读。
+    try:
+        import sys as _sys212
+        _sys212.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gen'))
+        import annotation_view as _av212
+        skip_data = _av212.skip_functions()
+    except Exception:
+        skip_data = {}
+    if skip_data:
         # Build set of all method addresses from structs + functions
         # [KEYCASE 20261123] int 归一比较——键大小写漂移不再能击败本门
         #   (0x004CB3A0 vs 0x004cb3a0 三类ctor案教训); KEYCASE 门另管数据规范形
@@ -881,19 +911,31 @@ def check(struct_dir=None):
         # functions.json=声明收编（C2065 修）——语义不同源、共存合法。round 7 教训：
         # 误删 skip 侧=意外解禁（C2556/2373 ×144 爆）——标记形（declaration_only 或
         # 变参签名 `(...)`）即认可；真双注（同为定义意图）才旗）。
+        # [#212] 键大小写无关的登记表（skip 视图键统一小写，注解键可能混合大小写）
+        _reg_by_int = {}
+        for _ka, _ra in (funcs or {}).items():
+            try:
+                _reg_by_int[int(_ka, 16)] = _ra
+            except (ValueError, TypeError):
+                pass
+        for _sdat in structs.values():
+            for _ka, _ra in ((_sdat.get('methods', {}) or {}).items()):
+                try:
+                    _reg_by_int[int(_ka, 16)] = _ra
+                except (ValueError, TypeError):
+                    pass
         for addr in skip_data:
             try:
                 _an = int(addr, 16)
             except (ValueError, TypeError):
                 _an = addr
             if _an in method_addrs:
-                _reg = funcs.get(addr) or {}
-                if not _reg:
-                    for _sdat in structs.values():
-                        _reg = (_sdat.get('methods', {}) or {}).get(addr) or {}
-                        if _reg:
-                            break
-                _decl_only = bool(_reg.get('declaration_only')) or \
+                _reg = _reg_by_int.get(_an) or {}
+                try:
+                    _an_int = int(addr, 16) if isinstance(addr, str) else addr
+                except (ValueError, TypeError):
+                    _an_int = None
+                _decl_only = (_an_int in _PLAN_DECL) or \
                     str(_sig_str_of_local(_reg) or '').rstrip().endswith('(...)')  # [退役字段修正] sig_model单源
                 if _decl_only:
                     continue
@@ -901,7 +943,7 @@ def check(struct_dir=None):
                 errors.append(
                     f"skip_functions[{addr}] '{skip_name}' also exists in"
                     f" struct methods or functions.json — 真双注（同为定义意图）；"
-                    f"若为声明收编形请标 declaration_only 或变参签名"
+                    f"若为声明收编形请在 plan 标 reason=declaration_only 或变参签名"
                         )
 
     _run_claim_gate(errors, warnings)
@@ -1555,7 +1597,12 @@ def check_canonical_contract():
             if not nm8: continue
             bare = nm8.split('::')[-1] if '::' in nm8 else nm8
             _fl8 = m8.get('flags') or []
-            if bare.startswith('~') and m8.get('declaration_only'):
+            _p8 = _plan_decl_addrs(_PROJECT_ROOT)
+            try:
+                _a8n = int(a8, 16)
+            except (ValueError, TypeError):
+                _a8n = ''
+            if bare.startswith('~') and _a8n in _p8:
                 _dtor_family.setdefault(bare, []).append(a8)
                 continue  # 产物成员不参与同名冲突计数
             if bare in _seen_nm:
@@ -1598,7 +1645,7 @@ def check_canonical_contract():
                     _has_src = True
                     break
             if not _has_src:
-                _msg = '%s %s 产物族(%s)无定义源条目——伴生标记缺失, 补 declaration_only/' \
+                _msg = '%s %s 产物族(%s)无定义源条目——伴生标记缺失, 在 plan 登记 reason=declaration_only/' \
                        'deleting 判定' % (cls8, _fb, ','.join(_faddrs))
                 if _src_bad:
                     _msg += '；[T4-P0] 定义源形状违例: %s 含deleting flag(删除式不得立为定义源)' % ','.join(_src_bad)
@@ -1764,7 +1811,12 @@ def check_canonical_contract():
                 cur_viol['N7:%s:%s' % (cls, a)] = '%s sig括号不平衡: %s' % (cls, sig[:50])
             if sig and re.search(r'__(thiscall|cdecl|stdcall|fastcall)\b[^()]*__(thiscall|cdecl|stdcall|fastcall)\b', sig):
                 cur_viol['N8:%s:%s' % (cls, a)] = '%s 双调用约定: %s' % (cls, sig[:50])
-            if not sig and not m.get('declaration_only') and m.get('evidence_level') in ('A', 'B'):
+            _pn = _plan_decl_addrs(_PROJECT_ROOT)
+            try:
+                _an9 = int(a, 16)
+            except (ValueError, TypeError):
+                _an9 = ''
+            if not sig and _an9 not in _pn and m.get('evidence_level') in ('A', 'B'):
                 cur_viol['N6b:%s:%s' % (cls, a)] = '%s %s: A/B级证据但sig为空' % (cls, nm[:40])
             # [N10 2026-11-15 用户裁定"格式规则加入门禁"] methods键格式非法
             try:
@@ -2022,6 +2074,15 @@ def check_canonical_contract():
                     _queue13.append(_bn13)
         _kmnames[cls] = names
         return names
+    # [N13a waiver 2026-12-03 #221] c 类语料漂移逐条白名单：不做静默扣减，
+    # 命中的条目在汇总前单列 waived N 条；语料修正后必须删除对应 waiver。
+    _n13a_waivers = {}
+    try:
+        for _w13 in json.load(open(os.path.join(root, 'data', 'status', 'n13a_waivers.json'), encoding='utf-8')):
+            _n13a_waivers[(str(_w13.get('class')), str(_w13.get('member')))] = _w13
+    except Exception:
+        _n13a_waivers = {}
+    _n13a_waived = []
     _field_miss = {}
     for _cp13, _mp13, _body13 in _corpus_fn:
         for _m13 in _re_arrow.findall(_body13):
@@ -2029,8 +2090,12 @@ def check_canonical_contract():
             if _m13 in _struct_names:
                 continue
             if _m13 not in _chain_km(_cp13) and _m13 not in ('m_pData',):
+                if (_cp13, _m13) in _n13a_waivers:
+                    _n13a_waived.append((_cp13, _m13))
+                    continue
                 _field_miss.setdefault((_cp13, _m13), 0)
                 _field_miss[(_cp13, _m13)] += 1
+    globals()['_N13A_WAIVED'] = _n13a_waived
     for (_c13, _m13), _n13 in sorted(_field_miss.items()):
         errors.append('DATA:N13a:%s::%s 字段契约断(语料->引用%d次, 类链known_members无名) '
                       '→ C2227族预测' % (_c13, _m13, _n13))
@@ -2122,7 +2187,15 @@ def check_canonical_contract():
                 'ctype', 'num_put', 'num_get', 'basic_filebuf', 'int_char',
                 'HANDLE', 'tagRECT', 'tagPOINT'):
             continue
-        _type_miss[_c13] += 1
+            _type_miss[_c13] += 1
+    _type_waived = []
+    for _t14 in list(_type_miss):
+        if ('TYPE', _t14) in _n13a_waivers:
+            _type_waived.append(_t14)
+            del _type_miss[_t14]
+    if _type_waived:
+        print("waived %d 条 DATA:N14（内建/基础类型前缀，data/status/n13a_waivers.json）：%s" % (
+            len(_type_waived), ', '.join(sorted(_type_waived))))
     for _t13, _n13 in _type_miss.most_common(15):
         errors.append('DATA:N14:%s 引用类型无建档(语料限定前缀%d次) → C2061族预测' % (_t13, _n13))
     # [N11s 2026-11-16 用户裁定] structs注解键形门禁: 不合法十六进制全ban。
@@ -2231,7 +2304,7 @@ def check_name_drift():
         idb_name = idb_by_addr.get(addr, '')
         # 空名条目=占位(非漂移): revival 路径按 IDB 名/orig_type 处理(pEnd/asc_ 族编译通过为证)
         if ann_name and idb_name and ann_name != idb_name and idb_name in toks:
-            if e.get('type') == 'skip':
+            if e.get('type') in ('skip', 'exclude'):
                 errors.append(
                     "name_drift: globals[%s] 注解名'%s' != IDB名'%s'(decomp引用中) 且 type=skip"
                     " —— skip 不进 globals_map 改名链, body 引用悬空 ⇒ 对齐注解名" % (k, ann_name, idb_name))
@@ -2310,7 +2383,7 @@ def _n20_scan(cls_forms, s4_rows):
                 if kind == 'del':
                     warnings.append(_msg + '——del 压制 advisory(coverage 棘轮兜底))')
                 else:
-                    errors.append(_msg + '; 恢复=解除declaration_only/type=skip)')
+                    errors.append(_msg + '; 恢复=在 plan 解除 reason=declaration_only 或对应 compiler-product reason)')
         allr = recs['del'] + recs['comp']
         if allr and all(r['suppressed'] for r in allr):
             warnings.append(
@@ -2412,6 +2485,7 @@ def _n20_scan(cls_forms, s4_rows):
 
 
 def check_dtor_carrier_gate(_selftest=False):
+    _PLAN_DECL = _plan_decl_addrs(_PROJECT_ROOT)
     """[N20 dtor 载体门 2026-11-21] 压制 dtor 条目前置检出符号供给链断裂。
 
     方法论: docs/knowledge/methodology_dtor_governance_20261121.md
@@ -2455,8 +2529,12 @@ def check_dtor_carrier_gate(_selftest=False):
             nm = str(m.get('name') or '')
             if not ('dtor' in fl or nm.startswith('~')):
                 continue
-            rec = {'addr': a, 'suppressed': m.get('type') == 'skip'
-                   or bool(m.get('declaration_only'))}
+            try:
+                _a_int = int(a, 16)
+            except (ValueError, TypeError):
+                _a_int = None
+            rec = {'addr': a, 'suppressed': m.get('type') in ('skip', 'exclude')
+                   or (_a_int in _PLAN_DECL)}
             recs['del' if 'deleting' in fl else 'comp'].append(rec)
 
     errors, warnings = _n20_scan(cls_forms, _s4_rows)
@@ -2545,9 +2623,19 @@ if __name__ == '__main__':
         except Exception:
             pass
 
-    _new_errors = [e for e in errors if e not in _baseline_set]
-    _frozen_errors = [e for e in errors if e in _baseline_set]
+    def _errkey(s):
+        # 文案尾部提示不参与身份判定：[#212] 文案从 declaration_only 改为
+        # migrated_declaration_only 时，7 条 skip 双注被误判新增（2026-11-30）。
+        return s.split(' — 真双注')[0]
+    _frozen_keys = {_errkey(e) for e in _baseline_set}
+    _new_errors = [e for e in errors if _errkey(e) not in _frozen_keys]
+    _frozen_errors = [e for e in errors if _errkey(e) in _frozen_keys]
 
+    _n13a_waived = globals().get('_N13A_WAIVED') or []
+    if _n13a_waived:
+        _uw = sorted(set(_n13a_waived))
+        print("waived %d 条 DATA:N13a（%d 个引用，data/status/n13a_waivers.json）：%s" % (
+            len(_uw), len(_n13a_waived), ', '.join('%s::%s' % x for x in _uw)))
     for e in _frozen_errors:
         print(f"FROZEN: {e}")
     for e in _new_errors:

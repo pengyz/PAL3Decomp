@@ -1,0 +1,202 @@
+{
+ "schema": "size-candidates-decisions/v1",
+ "card": "#161",
+ "captured_at": "2026-11-30T03:45+08:00",
+ "counts": {
+  "total": 6,
+  "can_land": 0,
+  "need_evidence": 5,
+  "abandon": 1,
+  "sum_ok": true
+ },
+ "sources": [
+  {
+   "file": "docs/audit/2026-11-30-uistatic-tail8-type.md",
+   "lines": 198,
+   "sha256_16": "d6bc39c2bd4602f1"
+  },
+  {
+   "file": "docs/audit/2026-12-01-uilistbox-1288-evidence.md",
+   "lines": 90,
+   "sha256_16": "49a0532cfa17cc49"
+  },
+  {
+   "file": "docs/audit/2026-12-01-uimap-size-adjudication.md",
+   "lines": 91,
+   "sha256_16": "00e3cb713bf02b3f"
+  },
+  {
+   "file": "docs/audit/2026-11-30-uiscenemap-verify.md",
+   "lines": 156,
+   "sha256_16": "047f05094675140b"
+  },
+  {
+   "file": "docs/audit/2026-12-01-cgui-muidialog-evidence.md",
+   "lines": 164,
+   "sha256_16": "727e7c361f3cce9e"
+  },
+  {
+   "file": "docs/audit/2026-12-01-cgui-scenemap-gap.md",
+   "lines": 178,
+   "sha256_16": "b6b5c023ac0883b0"
+  },
+  {
+   "file": "docs/audit/2026-11-30-muidialog-1384-verify.md",
+   "lines": 156,
+   "sha256_16": "05bac0d125033bbe"
+  },
+  {
+   "file": "docs/audit/2026-12-01-size-fix-roadmap.md",
+   "card": "#130",
+   "lines": 78,
+   "sha256_16": "48d350927010deaf"
+  },
+  {
+   "file": "data/status/size_fix_roadmap_20261201.json",
+   "card": "#130",
+   "lines": 254,
+   "sha256_16": "efae36e389ede194"
+  }
+ ],
+ "candidates": [
+  {
+   "n": 1,
+   "target": "UIStatic 尺寸",
+   "current": 152,
+   "candidate": 160,
+   "grade": "无",
+   "evidence": "2026-11-30-uistatic-tail8-type.md:119,:124,:151-165,:179",
+   "action": "无（前提不成立）",
+   "bucket": "abandon"
+  },
+  {
+   "n": 2,
+   "target": "UIListBox.binary_size",
+   "current": 72,
+   "candidate": 1208,
+   "grade": "A",
+   "evidence": "2026-12-01-uimap-size-adjudication.md:11,:24; 0x519d05 push 0x4b8 -> operator new -> 0x519d27 call 0x43dfc0; ctor 尾写 [esi+0x4b4]",
+   "action": "名称-身份互换 + 6 类偏移重推后再改尺寸（:20,:77）",
+   "bucket": "need_evidence",
+   "next_probe": "P-ULB（size-fix-roadmap.md:50）搜 56ad40/43dfc0 写点与 push 4B8h 分配点"
+  },
+  {
+   "n": 3,
+   "target": "UISceneMap.binary_size",
+   "current": 1012,
+   "candidate": 1208,
+   "grade": "A+B",
+   "evidence": "2026-12-01-cgui-scenemap-gap.md:89,:92,:114,:130,:134; 0x450E6D/0x45122B/0x451235/0x45123F/0x451255",
+   "action": "先裁 identity（vtable 0x56B0B4 的类=232 vs 1208）",
+   "bucket": "need_evidence",
+   "next_probe": "P-USM（:53）搜 56B0B4/56B14C 写点与 push 4A0h..4C0h"
+  },
+  {
+   "n": 4,
+   "target": "CG_UI.m_pHP@0x218c",
+   "current": "UIStatic *",
+   "candidate": "156B 值槽",
+   "grade": "B",
+   "evidence": "2026-12-01-cgui-muidialog-evidence.md:19,:28,:55,:69",
+   "action": "先补 CG_UI 实例方法归属再取访问探针",
+   "bucket": "need_evidence",
+   "next_probe": "P-CG（:52）CG_UI*.json 找 lea/mov [reg+218Ch]"
+  },
+  {
+   "n": 5,
+   "target": "MUIDialog.binary_size",
+   "current": 1288,
+   "candidate": "1368 或 1384",
+   "grade": "A(下界)",
+   "evidence": "2026-12-01-cgui-muidialog-evidence.md:79,:93; 2026-11-30-muidialog-1384-verify.md:9,:101,:114",
+   "action": "裁 96B 尾区归属 + 解 PropUI/UIChatRest 间距冲突",
+   "bucket": "need_evidence",
+   "next_probe": "P-MD（:51）找 push 568h 或 [obj+0x554] 写点"
+  },
+  {
+   "n": 6,
+   "target": "CG_UI.m_SceneMap@0x4eb0（槽宽）",
+   "current": "UISceneMap(1012)",
+   "candidate": "1208 或 232",
+   "grade": "B",
+   "evidence": "2026-12-01-cgui-scenemap-gap.md:7,:18,:89,:130,:134; 2026-11-30-uiscenemap-verify.md:103,:107",
+   "action": "随 UISceneMap 尺寸裁定；232 路线先找 P-139-1/2",
+   "bucket": "need_evidence",
+   "next_probe": "P-USM（同候选3）+ cgui-scenemap-gap.md:152 的 P-139-1/2"
+  }
+ ],
+ "refuted": [
+  {
+   "claim": "UIStatic=160",
+   "by": "lead(洞渊)",
+   "where": "2026-11-30-uistatic-tail8-type.md:119",
+   "how": "地址闭合 + 两条写入实为 m_Flag.m_FVF/m_nTextW + PDB 属 PAL3A"
+  },
+  {
+   "claim": "UIListBox=1288",
+   "by": "拆骨",
+   "where": "2026-12-01-uilistbox-1288-evidence.md:15,:59; 2026-12-01-uimap-size-adjudication.md:11",
+   "how": "9 组 stride 0x4B8/0x4BC ⇒ sizeof≤0x4B8<0x508; operator new(0x4b8)"
+  },
+  {
+   "claim": "UISceneMap=1012",
+   "by": "拆骨",
+   "where": "2026-12-01-cgui-scenemap-gap.md:89,:92",
+   "how": "自身写点 +0x448/0x44C/0x450 ⇒ ≥1108; 1012 端点无见证"
+  },
+  {
+   "claim": "CG_UI.m_pHP=4B 指针",
+   "by": "拆骨",
+   "where": "2026-12-01-cgui-muidialog-evidence.md:28,:55,:69",
+   "how": "0x442E2A 归 CCBResultWindow; +0x218C 全库 3 条皆 UIScenePanel"
+  },
+  {
+   "claim": "MUIDialog=1288",
+   "by": "拆骨",
+   "where": "2026-12-01-cgui-muidialog-evidence.md:79,:93",
+   "how": "0x4A1623 mov al,[esi+0x554] ⇒ ≥1368；1384 未推翻"
+  },
+  {
+   "claim": "#133 的 96B 差额",
+   "by": "拆骨",
+   "where": "2026-12-01-cgui-scenemap-gap.md:7",
+   "how": "实际 196（0x4EB0→m_Exit@0x5368）"
+  },
+  {
+   "claim": "#133 的 UISceneMap=232",
+   "by": "拆骨",
+   "where": "2026-12-01-cgui-scenemap-gap.md:130,:134",
+   "how": "232 与 1208 互斥；1208 路线有 1108 下界"
+  },
+  {
+   "claim": "CG_UI.m_pHP=156B",
+   "by": null,
+   "where": "2026-12-01-cgui-muidialog-evidence.md:19",
+   "how": "未被推翻：156B 值槽仍是 B 级；被推翻的是 4B 指针旧形态（同文件:28）",
+   "status": "not_refuted"
+  },
+  {
+   "claim": "MUIDialog=1384",
+   "by": null,
+   "where": "2026-12-01-cgui-muidialog-evidence.md:93",
+   "how": "未被推翻：1384 与 1368 机器码不可区分；被否证的只有 1288",
+   "status": "not_refuted"
+  }
+ ],
+ "zero_landing": {
+  "annotations_changed": false,
+  "pipelines_run": [],
+  "new_files_only": true
+ },
+ "roadmap_130": {
+  "file": "docs/audit/2026-12-01-size-fix-roadmap.md",
+  "lines": "5-16,39-46,48-56",
+  "agree": [
+   "可落地清单为空",
+   "UIStatic160 放弃",
+   "UIListBox1288 放弃",
+   "MUIDialog/CG_UI/UISceneMap 缺探针"
+  ],
+  "diff": "#130 把 UIListBox 记“放弃1288+待 P-ULB 身份”；本卡候选2是 1208 尺寸修正，归需补证据（A 级分配点已有，缺身份互换）"
+ }
+}

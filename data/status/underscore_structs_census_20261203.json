@@ -1,0 +1,1153 @@
+{
+ "meta": {
+  "total": 95,
+  "has_header": 23,
+  "referenced": 26,
+  "annotation_ref": 46,
+  "zero_all": 41,
+  "delete": 41,
+  "keep": 52,
+  "needs_evidence": 2,
+  "generated_at": "2026-11-30T21:47:20",
+  "family_counts": {
+   "game": 25,
+   "WinSDK/DX": 25,
+   "D3D": 33,
+   "CRT": 12
+  },
+  "moved_from_sdk_20261203": [
+   "_ADPCMDATATAG",
+   "_Btn_BtnID",
+   "_CLOUD",
+   "_DIG_DRIVER",
+   "_MapElement",
+   "_PURGE_INFO",
+   "_PlugInfo",
+   "_SAMPLE",
+   "_STREAM",
+   "_Tex_uv",
+   "_Texture_Info",
+   "_Texture_uv",
+   "_TimeMgr",
+   "_UIPOS",
+   "_btnOPTDATA"
+  ]
+ },
+ "rows": [
+  {
+   "name": "_ADPCMDATATAG",
+   "has_header": true,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/Misc/_ADPCMDATATAG.h:2",
+    "pal3/src/Misc/_ADPCMDATATAG.h:5",
+    "pal3/src/Misc/_SAMPLE.h:6"
+   ],
+   "family": "game",
+   "ann_ref": true,
+   "action": "keep",
+   "evidence": "game patch: thirdparty/pal3-redivivus/reconstruct-out/_unnamespaced.h"
+  },
+  {
+   "name": "_Btn_BtnID",
+   "has_header": true,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/Misc/_Btn_BtnID.h:2",
+    "pal3/src/Misc/_Btn_BtnID.h:7"
+   ],
+   "family": "game",
+   "ann_ref": true,
+   "action": "keep",
+   "evidence": "game patch: thirdparty/PAL3patch/src/PAL3Apatch/include/PAL3Apatch/pal3a.h"
+  },
+  {
+   "name": "_CLOUD",
+   "has_header": true,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/Misc/_CLOUD.h:2",
+    "pal3/src/Misc/_CLOUD.h:7"
+   ],
+   "family": "game",
+   "ann_ref": false,
+   "action": "keep",
+   "evidence": "game patch: thirdparty/PAL3patch/src/PAL3Apatch/include/PAL3Apatch/pal3a.h"
+  },
+  {
+   "name": "_CONTEXT",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "WinSDK/DX",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "SDK: tools/vc6/Include/EXCPT.H"
+  },
+  {
+   "name": "_Collvec",
+   "has_header": true,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/Misc/_Collvec.h:2",
+    "pal3/src/Misc/_Collvec.h:5"
+   ],
+   "family": "WinSDK/DX",
+   "ann_ref": false,
+   "action": "keep",
+   "evidence": "SDK: tools/vc6/Include/xlocinfo.h"
+  },
+  {
+   "name": "_Console",
+   "has_header": true,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/GameBase/PAL3.cpp:69",
+    "pal3/src/GameBase/PAL3.cpp:1855",
+    "pal3/src/GameBase/PAL3.cpp:2319"
+   ],
+   "family": "game",
+   "ann_ref": true,
+   "action": "keep",
+   "evidence": "emitted header pal3/src/**/_Console.h; src pal3/src/GameBase/PAL3.cpp:69"
+  },
+  {
+   "name": "_Console__ConCmd",
+   "has_header": true,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/Misc/_Console__ConCmd.h:2",
+    "pal3/src/Misc/_Console__ConCmd.h:5",
+    "pal3/src/Misc/_Console.h:5"
+   ],
+   "family": "game",
+   "ann_ref": true,
+   "action": "keep",
+   "evidence": "emitted header pal3/src/**/_Console__ConCmd.h; src pal3/src/Misc/_Console__ConCmd.h:2"
+  },
+  {
+   "name": "_Ctypevec",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "WinSDK/DX",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/xlocinfo.h"
+  },
+  {
+   "name": "_Cvtvec",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "WinSDK/DX",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/xlocinfo.h"
+  },
+  {
+   "name": "_D3DADAPTER_IDENTIFIER9",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "SDK: tools/vc6/Include/d3d9types.h"
+  },
+  {
+   "name": "_D3DBOX",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/d3d8types.h"
+  },
+  {
+   "name": "_D3DCAPS9",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "SDK: tools/vc6/Include/d3d9caps.h"
+  },
+  {
+   "name": "_D3DCLIPSTATUS9",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/d3d9types.h"
+  },
+  {
+   "name": "_D3DCOLORVALUE",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "SDK: tools/vc6/Include/d3d8types.h"
+  },
+  {
+   "name": "_D3DDEVICE_CREATION_PARAMETERS",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/d3d8types.h"
+  },
+  {
+   "name": "_D3DDISPLAYMODE",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "SDK: tools/vc6/Include/d3d8types.h"
+  },
+  {
+   "name": "_D3DGAMMARAMP",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/d3d8types.h"
+  },
+  {
+   "name": "_D3DINDEXBUFFER_DESC",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/d3d8types.h"
+  },
+  {
+   "name": "_D3DLIGHT9",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/d3d9types.h"
+  },
+  {
+   "name": "_D3DLOCKED_BOX",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/d3d8types.h"
+  },
+  {
+   "name": "_D3DLOCKED_RECT",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/d3d8types.h"
+  },
+  {
+   "name": "_D3DMATERIAL9",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/d3d9types.h"
+  },
+  {
+   "name": "_D3DMATRIX",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/d3dx9math.h"
+  },
+  {
+   "name": "_D3DPRESENT_PARAMETERS_",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "SDK: tools/vc6/Include/d3d8types.h"
+  },
+  {
+   "name": "_D3DPSHADERCAPS2_0",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "SDK: tools/vc6/Include/d3d9caps.h"
+  },
+  {
+   "name": "_D3DRASTER_STATUS",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/d3d8types.h"
+  },
+  {
+   "name": "_D3DRECT",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/d3d8types.h"
+  },
+  {
+   "name": "_D3DRECTPATCH_INFO",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/d3d8types.h"
+  },
+  {
+   "name": "_D3DSURFACE_DESC",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "SDK: tools/vc6/Include/d3d8types.h"
+  },
+  {
+   "name": "_D3DTRIPATCH_INFO",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/d3d8types.h"
+  },
+  {
+   "name": "_D3DVECTOR",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "SDK: tools/vc6/Include/d3dx9math.h"
+  },
+  {
+   "name": "_D3DVERTEXBUFFER_DESC",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/d3d8types.h"
+  },
+  {
+   "name": "_D3DVERTEXELEMENT9",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/d3d9types.h"
+  },
+  {
+   "name": "_D3DVIEWPORT9",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/d3d9types.h"
+  },
+  {
+   "name": "_D3DVOLUME_DESC",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/d3d8types.h"
+  },
+  {
+   "name": "_D3DVSHADERCAPS2_0",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "SDK: tools/vc6/Include/d3d9caps.h"
+  },
+  {
+   "name": "_D3DXEFFECT_DESC",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/d3dx9effect.h"
+  },
+  {
+   "name": "_D3DXFUNCTION_DESC",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/d3dx9effect.h"
+  },
+  {
+   "name": "_D3DXPARAMETER_DESC",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/d3dx9effect.h"
+  },
+  {
+   "name": "_D3DXPASS_DESC",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/d3dx9effect.h"
+  },
+  {
+   "name": "_D3DXSEMANTIC",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "SDK: tools/vc6/Include/d3dx9shader.h"
+  },
+  {
+   "name": "_D3DXTECHNIQUE_DESC",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "D3D",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/d3dx9effect.h"
+  },
+  {
+   "name": "_DIACTIONA",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "WinSDK/DX",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "SDK: tools/vc6/Include/dinput.h"
+  },
+  {
+   "name": "_DIACTIONFORMATA",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "WinSDK/DX",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "SDK: tools/vc6/Include/dinput.h"
+  },
+  {
+   "name": "_DICOLORSET",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "WinSDK/DX",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "SDK: tools/vc6/Include/dinput.h"
+  },
+  {
+   "name": "_DICONFIGUREDEVICESPARAMSA",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "WinSDK/DX",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/dinput.h"
+  },
+  {
+   "name": "_DIDATAFORMAT",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "WinSDK/DX",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/dinput.h"
+  },
+  {
+   "name": "_DIDEVICEIMAGEINFOA",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "WinSDK/DX",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "SDK: tools/vc6/Include/dinput.h"
+  },
+  {
+   "name": "_DIDEVICEIMAGEINFOHEADERA",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "WinSDK/DX",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/dinput.h"
+  },
+  {
+   "name": "_DIG_DRIVER",
+   "has_header": false,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/Misc/_FLTPROVIDER.h:5",
+    "pal3/src/Misc/_FLTPROVIDER.h:23",
+    "pal3/src/Misc/_SAMPLE.h:8"
+   ],
+   "family": "game",
+   "ann_ref": true,
+   "action": "keep",
+   "evidence": "game patch: thirdparty/PAL3patch/src/PAL3patch/include/PAL3patch/pal3.h"
+  },
+  {
+   "name": "_DIOBJECTDATAFORMAT",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "WinSDK/DX",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "SDK: tools/vc6/Include/dinput.h"
+  },
+  {
+   "name": "_EH3_EXCEPTION_REGISTRATION",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "CRT",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "CRT explicit name list (MSVC runtime type)"
+  },
+  {
+   "name": "_EXCEPTION_POINTERS",
+   "has_header": false,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/free_functions.h:37"
+   ],
+   "family": "WinSDK/DX",
+   "ann_ref": false,
+   "action": "keep",
+   "evidence": "SDK: tools/vc6/Include/winbase.h"
+  },
+  {
+   "name": "_EXCEPTION_RECORD",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "WinSDK/DX",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "SDK: tools/vc6/Include/EXCPT.H"
+  },
+  {
+   "name": "_FLOATING_SAVE_AREA",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "WinSDK/DX",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "SDK: tools/vc6/Include/vdmdbg.h"
+  },
+  {
+   "name": "_FLOORPARAM",
+   "has_header": true,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/Misc/_FLOORPARAM.h:2",
+    "pal3/src/Misc/_FLOORPARAM.h:5",
+    "pal3/src/Misc/CG_Edit.h:5"
+   ],
+   "family": "game",
+   "ann_ref": true,
+   "action": "keep",
+   "evidence": "emitted header pal3/src/**/_FLOORPARAM.h; src pal3/src/Misc/_FLOORPARAM.h:2"
+  },
+  {
+   "name": "_FLTPROVIDER",
+   "has_header": true,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/Misc/_FLTPROVIDER.h:2",
+    "pal3/src/Misc/_FLTPROVIDER.h:5",
+    "pal3/src/Misc/_FLTPROVIDER.h:7"
+   ],
+   "family": "game",
+   "ann_ref": true,
+   "action": "keep",
+   "evidence": "emitted header pal3/src/**/_FLTPROVIDER.h; src pal3/src/Misc/_FLTPROVIDER.h:2"
+  },
+  {
+   "name": "_IMAGE_DATA_DIRECTORY",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "WinSDK/DX",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "SDK: tools/vc6/Include/WINNT.H"
+  },
+  {
+   "name": "_IMAGE_DOS_HEADER",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "WinSDK/DX",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/WINNT.H"
+  },
+  {
+   "name": "_IMAGE_FILE_HEADER",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "WinSDK/DX",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "SDK: tools/vc6/Include/WINNT.H"
+  },
+  {
+   "name": "_IMAGE_NT_HEADERS",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "WinSDK/DX",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/WINNT.H"
+  },
+  {
+   "name": "_IMAGE_OPTIONAL_HEADER",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "WinSDK/DX",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "SDK: tools/vc6/Include/WINNT.H"
+  },
+  {
+   "name": "_Item",
+   "has_header": true,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/Misc/_Item_List_Info.h:9",
+    "pal3/src/Misc/_Item_List_Info.h:17",
+    "pal3/src/Misc/_Item.h:2"
+   ],
+   "family": "game",
+   "ann_ref": true,
+   "action": "keep",
+   "evidence": "emitted header pal3/src/**/_Item.h; src pal3/src/Misc/_Item_List_Info.h:9"
+  },
+  {
+   "name": "_Item_List_Info",
+   "has_header": true,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/Misc/_Item_List_Info.h:2",
+    "pal3/src/Misc/_Item_List_Info.h:9",
+    "pal3/src/Misc/_Item_List_Info.h:11"
+   ],
+   "family": "game",
+   "ann_ref": false,
+   "action": "keep",
+   "evidence": "emitted header pal3/src/**/_Item_List_Info.h; src pal3/src/Misc/_Item_List_Info.h:2"
+  },
+  {
+   "name": "_LARGE_INTEGER",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "WinSDK/DX",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "SDK: tools/vc6/Include/WTYPES.H"
+  },
+  {
+   "name": "_MapElement",
+   "has_header": true,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/Misc/UIBigMap.h:10",
+    "pal3/src/Misc/UIBigMap.h:23",
+    "pal3/src/Misc/_MapElement.h:2"
+   ],
+   "family": "game",
+   "ann_ref": true,
+   "action": "keep",
+   "evidence": "game patch: thirdparty/PAL3patch/src/PAL3Apatch/include/PAL3Apatch/pal3a.h"
+  },
+  {
+   "name": "_PMD",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "game",
+   "ann_ref": true,
+   "action": "needs_evidence",
+   "reason_extra": "game-owned candidate but no header/source/annotation evidence yet",
+   "evidence": "annotation-only"
+  },
+  {
+   "name": "_PURGE_INFO",
+   "has_header": true,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/Misc/_PURGE_INFO.h:2",
+    "pal3/src/Misc/_PURGE_INFO.h:5"
+   ],
+   "family": "game",
+   "ann_ref": false,
+   "action": "keep",
+   "evidence": "game patch: thirdparty/pal3-redivivus/reconstruct-out/_unnamespaced.h"
+  },
+  {
+   "name": "_PlugInfo",
+   "has_header": true,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/GameBase/PAL3.cpp:70",
+    "pal3/src/GameBase/PAL3.cpp:3245",
+    "pal3/src/free_functions.h:38"
+   ],
+   "family": "game",
+   "ann_ref": true,
+   "action": "keep",
+   "evidence": "game patch: thirdparty/PAL3patch/src/PAL3Apatch/include/PAL3Apatch/pal3a.h"
+  },
+  {
+   "name": "_RGNDATA",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "WinSDK/DX",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/WINGDI.H"
+  },
+  {
+   "name": "_RGNDATAHEADER",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "WinSDK/DX",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "SDK: tools/vc6/Include/WINGDI.H"
+  },
+  {
+   "name": "_SAMPLE",
+   "has_header": true,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/Misc/_SAMPLE.h:2",
+    "pal3/src/Misc/_SAMPLE.h:6",
+    "pal3/src/Misc/_SAMPLE.h:8"
+   ],
+   "family": "game",
+   "ann_ref": true,
+   "action": "keep",
+   "evidence": "game patch: thirdparty/PAL3patch/src/PAL3patch/include/PAL3patch/pal3.h"
+  },
+  {
+   "name": "_SCOPETABLE_ENTRY",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "CRT",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "CRT explicit name list (MSVC runtime type)"
+  },
+  {
+   "name": "_STREAM",
+   "has_header": true,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/Misc/_STREAM.h:2",
+    "pal3/src/Misc/_STREAM.h:6",
+    "pal3/src/Misc/_STREAM.h:8"
+   ],
+   "family": "game",
+   "ann_ref": true,
+   "action": "keep",
+   "evidence": "game patch: thirdparty/PAL3patch/src/PAL3patch/include/PAL3patch/pal3.h"
+  },
+  {
+   "name": "_SUBMAP",
+   "has_header": true,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/Misc/UIMap.h:11",
+    "pal3/src/Misc/UIMap.h:21",
+    "pal3/src/Misc/_SUBMAP.h:2"
+   ],
+   "family": "game",
+   "ann_ref": true,
+   "action": "keep",
+   "evidence": "emitted header pal3/src/**/_SUBMAP.h; src pal3/src/Misc/UIMap.h:11"
+  },
+  {
+   "name": "_Tex_uv",
+   "has_header": true,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/Misc/_Texture_Info.h:5",
+    "pal3/src/Misc/_Texture_Info.h:17",
+    "pal3/src/Misc/_Texture_Info.h:18"
+   ],
+   "family": "game",
+   "ann_ref": true,
+   "action": "keep",
+   "evidence": "game patch: thirdparty/PAL3patch/src/PAL3patch/include/PAL3patch/pal3.h"
+  },
+  {
+   "name": "_Texture_Info",
+   "has_header": true,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/GameBase/PAL3.cpp:71",
+    "pal3/src/Script/PalScript.cpp:73",
+    "pal3/src/Script/PalScript.cpp:5885"
+   ],
+   "family": "game",
+   "ann_ref": true,
+   "action": "keep",
+   "evidence": "game patch: thirdparty/PAL3patch/src/PAL3patch/include/PAL3patch/pal3.h"
+  },
+  {
+   "name": "_Texture_uv",
+   "has_header": true,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/Misc/_PlugInfo.h:5",
+    "pal3/src/Misc/_PlugInfo.h:21",
+    "pal3/src/Misc/_PlugInfo.h:22"
+   ],
+   "family": "game",
+   "ann_ref": true,
+   "action": "keep",
+   "evidence": "game patch: thirdparty/PAL3patch/src/PAL3Apatch/include/PAL3Apatch/pal3a.h"
+  },
+  {
+   "name": "_ThrowInfo",
+   "has_header": false,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/Data/PAL_GDB.cpp:211",
+    "pal3/src/GameBase/PAL3.cpp:232",
+    "pal3/src/GameBase/PAL3.cpp:243"
+   ],
+   "family": "CRT",
+   "ann_ref": false,
+   "action": "keep",
+   "evidence": "CRT explicit name list (MSVC runtime type)"
+  },
+  {
+   "name": "_TimeMgr",
+   "has_header": true,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/Misc/_TimeMgr.h:2",
+    "pal3/src/Misc/_TimeMgr.h:5"
+   ],
+   "family": "game",
+   "ann_ref": false,
+   "action": "keep",
+   "evidence": "game patch: thirdparty/PAL3patch/src/PAL3patch/include/PAL3patch/pal3.h"
+  },
+  {
+   "name": "_TypeDescriptor",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "CRT",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "CRT explicit name list (MSVC runtime type)"
+  },
+  {
+   "name": "_UDACCEL",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "WinSDK/DX",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/commctrl.h"
+  },
+  {
+   "name": "_UIPOS",
+   "has_header": true,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/Misc/UIPosMaker.h:5",
+    "pal3/src/Misc/UIPosMaker.h:11",
+    "pal3/src/Misc/_UIPOS.h:2"
+   ],
+   "family": "game",
+   "ann_ref": true,
+   "action": "keep",
+   "evidence": "game patch: thirdparty/PAL3patch/src/PAL3Apatch/include/PAL3Apatch/pal3a.h"
+  },
+  {
+   "name": "_XCPT_ACTION",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "CRT",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "CRT explicit name list (MSVC runtime type)"
+  },
+  {
+   "name": "__m64",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "CRT",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "CRT explicit name list (MSVC runtime type)"
+  },
+  {
+   "name": "__old_sbh_page_struct",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "CRT",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "CRT explicit name list (MSVC runtime type)"
+  },
+  {
+   "name": "__unnamed",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "game",
+   "ann_ref": true,
+   "action": "needs_evidence",
+   "reason_extra": "game-owned candidate but no header/source/annotation evidence yet",
+   "evidence": "annotation-only"
+  },
+  {
+   "name": "_better_note",
+   "has_header": true,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/Misc/_better_note.h:2",
+    "pal3/src/Misc/_better_note.h:5"
+   ],
+   "family": "game",
+   "ann_ref": false,
+   "action": "keep",
+   "evidence": "emitted header pal3/src/**/_better_note.h; src pal3/src/Misc/_better_note.h:2"
+  },
+  {
+   "name": "_btnOPTDATA",
+   "has_header": true,
+   "referenced": true,
+   "ref_sites": [
+    "pal3/src/Misc/UIButtonEX.h:6",
+    "pal3/src/Misc/UIButtonEX.h:10",
+    "pal3/src/Misc/_btnOPTDATA.h:2"
+   ],
+   "family": "game",
+   "ann_ref": true,
+   "action": "keep",
+   "evidence": "game patch: thirdparty/PAL3patch/src/PAL3Apatch/include/PAL3Apatch/pal3a.h"
+  },
+  {
+   "name": "_count_string",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "CRT",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "CRT explicit name list (MSVC runtime type)"
+  },
+  {
+   "name": "_cpinfo",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "WinSDK/DX",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "SDK: tools/vc6/Include/winnls.h"
+  },
+  {
+   "name": "_s__CatchableType",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "CRT",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "CRT explicit name list (MSVC runtime type)"
+  },
+  {
+   "name": "_s__CatchableTypeArray",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "CRT",
+   "ann_ref": true,
+   "action": "keep",
+   "reason_extra": "annotation-only dependency (member type in other structs); not emitted, not in pal3/src",
+   "evidence": "CRT explicit name list (MSVC runtime type)"
+  },
+  {
+   "name": "_s__ThrowInfo",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "CRT",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "CRT explicit name list (MSVC runtime type)"
+  },
+  {
+   "name": "_strflt",
+   "has_header": false,
+   "referenced": false,
+   "ref_sites": [],
+   "family": "CRT",
+   "ann_ref": false,
+   "action": "delete",
+   "reason_extra": "no emitted header, no pal3/src reference, no annotation reference",
+   "evidence": "CRT explicit name list (MSVC runtime type)"
+  }
+ ]
+}

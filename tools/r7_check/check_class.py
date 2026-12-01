@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """R7/R8 落位第三方核对器（只读）。
 
+rev6（#195）：入表 UITitle_ArcSave（真尺寸 4,004=0xFA4 / 15 段 / UIListBox@0 / base 72，
+             落位提交 e28ba5b59；census 无条目时按既有口径判「待落位」，不当 0/PASS）；
 rev5（#166）：入表 UICoverFrm（真尺寸 12,956 / 17 段 / UIListBox@0 / base_size 72 / vtable 0x570830，落位提交 14ba2cd40）；
 并新增 base_size 常量核对（仅对声明 base_size 的类）。
 rev4（#160）：入表 StateUI（真尺寸 171,244=0x29CEC，ctor sub_482ED0，#158/T6）；
@@ -92,10 +94,15 @@ ORACLE = {
                    "source": "#155 17段 oracle + #164 第三方核对 + 落位提交 14ba2cd40（表 0x570830）",
                    "ctor": "0x52BA10", "bases": ("UIListBox", 0),
                    "base_size": 72, "vtable": 0x00570830},
+    # R8-T8：#192 15 行 oracle；#193 落位 e28ba5b59（F94 指针 / F98 拆两 float / 0x70–0x78 8B 留白）。
+    "UITitle_ArcSave": {"sizeof": 4004, "segments": 15, "landed": True, "max_holes": 0,
+                        "source": "#192 15行 oracle + #193 落位 e28ba5b59（表 0x56B850；census 无条目=0洞类）",
+                        "ctor": "0x47BBF0", "bases": ("UIListBox", 0), "base_size": 72,
+                        "vtable": 0x0056B850},
 }
 
 # R8-T4 结束时应当已在表内的落位类（#146 覆盖闭环；缺类直接报错，不静默跳过）。
-R8_LANDED = ("CCBRoleState", "UIScenePanel", "CCBUIPanel", "MainEquipUI", "UITitle", "UICoverFrm")
+R8_LANDED = ("CCBRoleState", "UIScenePanel", "CCBUIPanel", "MainEquipUI", "UITitle", "UICoverFrm", "UITitle_ArcSave")
 
 HEADER = ("类", "oracle尺寸", "注解sizeof", "差额", "成员数", "oracle段数", "census洞字节", "判定")
 

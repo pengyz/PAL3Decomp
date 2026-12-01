@@ -17,9 +17,9 @@
  "methods": {
   "0x00438190": {
    "name": "~PalScriptProgressTimer",
-   "source": "own_slot_backfill 20261115: 槽声明存在但实现条目缺(converge迁移/历史缺口); 名签=槽位契约/registry",
-   "evidence_level": "binary_vtable_slot",
-   "name_note": "槽链传播: 同址语义名(_scalar_dtor_8190)沿override链正名",
+   "source": "own_slot_backfill 20261115: 槽声明存在但实现条目缺(converge迁移/历史缺口); 名签=槽位契约/registry | [批次3 2026-12-01 拆骨] ??_G A 级：`438190 push esi; mov esi,ecx; call 0x4381b0; test BYTE[esp+8],1; je; push esi; call 0x541d10; ret 4`；slot0=vtable 0x56abd4(slots[0]=0x00438190)；伴生 ??1=0x004381b0（`mov ds:0xc12b28/2c/30,0; mov [ecx],0x56a9c0; ret`）。",
+   "evidence_level": "A",
+   "name_note": "??_G：call 0x4381b0 + delete + ret 4；slot0=vtable 0x56abd4。",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
@@ -31,7 +31,9 @@
     "dtor",
     "deleting"
    ],
-   "flags_evidence": "IDA名字形态=_scalar_dtor_8190(??1/??_G析构族); decomp文件=PalScript_`scalar_deleting_destructoruint_00438190 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [N18 补标v2 2026-11-19] 体证据判据: 语料含条件 operator delete(this) 尾(flags 位测) = deleting 形铁证(织入物在体), 参数个数无关。"
+   "flags_evidence": "IDA名字形态=_scalar_dtor_8190(??1/??_G析构族); decomp文件=PalScript_`scalar_deleting_destructoruint_00438190 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [N18 补标v2 2026-11-19] 体证据判据: 语料含条件 operator delete(this) 尾(flags 位测) = deleting 形铁证(织入物在体), 参数个数无关。",
+   "role": "scalar_deleting_dtor",
+   "product_of": "0x004381b0"
   },
   "0x00438110": {
    "name": "UpdateWaitTimer",

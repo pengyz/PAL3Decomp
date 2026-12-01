@@ -1,423 +1,434 @@
 {
- "name": "UIGameFrm",
- "note": "类改名20261120(用户裁定): CGameData→UIGameFrm——证据=实例名g_gamefrm(game frame)+UI*Frm命名族+旧patch注PAL3patch:UIGameFrm*; CGameData名=早期误读(Large game data container,PDB无档)。真身=游戏主框架窗口(模式切换中枢+场景装载+子对象族)。 | Large game data container. Not in PAL3A PDB. Size estimated from offset analysis.",
+ "_ctor_entry_note": "0x56B094 ctor 错挂摘除20261120: 该地址=vtable 表址(vtables[0].addr 已登记), 写表普查产物误挂 methods; 真 ctor 待查(写表者函数址)",
+ "_phantom_absorbed": "幻影壳档案吸收20261120: 原UIGameFrm.json(方法尽迁RoleStatePanel后空壳)——其 bases PalScriptWaitObj@68 无证据弃置(真bases=[UIWnd]: dtor调UIWnd dtor+slot0指纹), size 28448 弃置(真size=28268: ctor/dtor链)",
+ "_subclass_verdict": "dtor 0x44f050 清理四子对象直证: 0x1394=UITitle(9236B!)/0xF40=UIWnd/0x290=UIListBox/0x164=RoleCameraCtrl(76B)——CGameData 真语义=游戏主框架窗口(g_gamefrm=game frame 名直证), 28KB 大部分=子对象区; \"Large game data container\" note=早期误读; 50 零踪迹成员多数=子对象区伪标量。type 回退原因: UITitle 9236B 覆盖 0x1394-0x3744 与现有散成员大面积冲突, RoleCameraCtrl 76B>52B 窗口——子对象布局重划=独立战役(牵动数十成员)挂账",
+ "bases": [
+  {
+   "name": "UIWnd",
+   "offset": 0
+  }
+ ],
+ "bases_note": "继承证据: 表slot0=UIWnd删除式dtor 0x445e70(继承指纹) | 链法定谳20261117: dtor 0x44F050 call UIWnd~(0x445B40) → [UIWnd]保; ctor 0x44EB40存表待深trace",
+ "binary_size": 28268,
  "known_members": {
-  "0x38c4": {
-   "name": "m_pSceneObjRef",
-   "type": "SceneObj *",
-   "source": "binary:Render+manual_ida_load",
-   "evidence_level": "unverified"
-  },
-  "0x38c8": {
-   "name": "m_nPrevSceneState",
-   "type": "int",
-   "source": "binary:Render+manual_ida_load",
-   "evidence_level": "unverified"
-  },
   "0x100": {
+   "evidence_level": "unverified",
    "name": "m_nStartPos",
-   "type": "short",
    "source": "binary:raw_batch",
-   "evidence_level": "unverified"
-  },
-  "0x280": {
-   "name": "m_nTodo_280",
-   "type": "unsigned char",
-   "source": "binary:5x abs refs, byte access (0x280) | [批4 诚实化 2026-10-16] A偏移形：m_bFlag280⇒m_nTodo_280（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动）",
-   "evidence_level": "unverified"
-  },
-  "0x281": {
-   "name": "m_nTodo_281",
-   "type": "unsigned char",
-   "source": "binary:6x abs refs, byte access (0x281) | [批4 诚实化 2026-10-16] A偏移形：m_bFlag281⇒m_nTodo_281（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动）",
-   "evidence_level": "unverified"
-  },
-  "0x282": {
-   "name": "m_nTodo_282",
-   "type": "unsigned char",
-   "source": "binary:6x abs refs, byte access (0x282) | [批4 诚实化 2026-10-16] A偏移形：m_bFlag282⇒m_nTodo_282（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动）",
-   "evidence_level": "unverified"
-  },
-  "0x6e10": {
-   "name": "m_pGameObj",
-   "type": "unsigned char *",
-   "evidence_level": "A",
-   "source": "[R6-T2 20261127] ctor0x44F19F push 0xB30 → 0x44F1BB call 0x452580 → 0x44F1CA mov [esi+0x6e10]。对象表 0x56B1BC=2864B 类，类名无直接证据 ⇒ 保留待定名（#26 oracle P3/P8；缺 ctor 归属/vtable 归属证据）。"
-  },
-  "0x6e14": {
-   "name": "m_nMode",
-   "type": "RoleStatePanel *",
-   "evidence_level": "A",
-   "source": "[R6-T2 20261127] ctor0x44F1D5 push 0x2B080 → 0x44F1F1 call 0x4A1E40 → 0x44F200 mov [esi+0x6e14] → 0x44F206 call 0x4A4220(Init)。对象尺寸 0x2B080=176256=RoleStatePanel ⇒ 类型改 RoleStatePanel*。"
-  },
-  "0x6e18": {
-   "name": "m_pGameObjB",
-   "type": "UITitle_YXXX *",
-   "evidence_level": "A",
-   "source": "[R6-T2 20261127] ctor0x44F264 push 0xEF8 → 0x44F280 call 0x47DCA0 → 0x44F28F mov [esi+0x6e18] → 0x44F295 call 0x47DE40。尺寸 0xEF8=3832=UITitle_YXXX ⇒ 类型改 UITitle_YXXX*。"
-  },
-  "0x44": {
-   "name": "m_nField_044",
-   "type": "int",
-   "source": "binary:gap_r2",
-   "evidence_level": "unverified"
-  },
-  "0xf4": {
-   "name": "m_pStartScene",
-   "type": "UIScene *",
-   "source": "binary:gap_r2",
-   "evidence_level": "unverified"
-  },
-  "0x270": {
-   "name": "m_nPlayerMoney",
-   "type": "int",
-   "source": "binary:3x abs refs, store/load eax(dword)",
-   "evidence_level": "unverified"
-  },
-  "0x274": {
-   "name": "m_nMoneyAdd",
-   "type": "int",
-   "source": "binary:gamedata_gap",
-   "evidence_level": "unverified"
-  },
-  "0x278": {
-   "name": "m_nMoneySub",
-   "type": "int",
-   "source": "binary:gamedata_gap",
-   "evidence_level": "unverified"
-  },
-  "0x27c": {
-   "name": "m_nStorePriceMod",
-   "type": "int",
-   "source": "binary:gamedata_gap",
-   "evidence_level": "unverified"
-  },
-  "0x284": {
-   "name": "m_nReputation",
-   "type": "int",
-   "source": "binary:gamedata_gap",
-   "evidence_level": "unverified"
-  },
-  "0x288": {
-   "name": "m_nSceneLoadParam",
-   "type": "int",
-   "source": "binary:gamedata_gap+manual_ida_load",
-   "evidence_level": "unverified"
-  },
-  "0x28c": {
-   "name": "m_bSceneLoaded",
-   "type": "char",
-   "source": "manual_fix:shrink_to_gap | ida_xref",
-   "evidence_level": "unverified"
-  },
-  "0x28d": {
-   "name": "m_bSceneActive",
-   "type": "unsigned char",
-   "source": "binary:gamedata_gap | ida_xref",
-   "evidence_level": "unverified"
-  },
-  "0x48": {
-   "name": "m_nDataCRC",
-   "type": "int",
-   "source": "globals_merge",
-   "evidence_level": "unverified"
-  },
-  "0x38cc": {
-   "name": "m_nSceneTransition",
-   "type": "int",
-   "source": "gap_fill:ida_decomp_access+manual_ida_load",
-   "evidence_level": "unverified"
-  },
-  "0xdc": {
-   "name": "g_pSceneTransitionEnd",
-   "type": "unchar *",
-   "source": "region-audit: interior extern @0xDBA0AC",
-   "evidence_level": "unverified"
-  },
-  "0x290": {
-   "name": "m_bAnimLoop",
-   "type": "int",
-   "evidence_level": "B",
-   "source": "[R6-T2 20261127] 0x290 复合体 1488B（dtor0x451900 写 0x56B178/+0x48 0x56B16C；lea 0x510→0x445010 UITextArea192 ⇒ 0x510+0xC0=0x5D0=1488）。语料 m_bAnimLoop 引用 1 处 ⇒ 名保留；按 int 占位避免 2B 对齐伪洞（vptr 真实类型未证）。"
-  },
-  "0x860": {
-   "name": "m_aDialogItems",
-   "type": "unsigned char[5][352]",
-   "evidence_level": "A",
-   "source": "[R6-T2 20261127] ctor0x44F2FA lea 0x860 + call 0x4503D0；dtor0x44F0D5 ??_M(0x860,0x160,5,0x450390) ⇒ 5 元素×352B，元素类名未定 ⇒ 字节数组占位。"
-  },
-  "0xf40": {
-   "name": "m_SceneMap",
-   "type": "unsigned char[1108]",
-   "evidence_level": "A",
-   "source": "[R6-T2 20261127] ctor0x44F2CD lea 0xf40 + call 0x450F90；dtor0x44F0B8 lea 0xf40 + call 0x450EB0。0x450EB0 写 vtable 0x56B14C/+0x48 0x56B140 并 lea 0x350/0x2b8/0x250/0x1b4/0x110/0x50 调子对象 dtor，与 UISceneMap dtor(0x450090/0x56B0B4) 不同类 ⇒ 不写 UISceneMap 类型，按 span 1108B 字节占位（1012/1108 二义未定）。"
-  },
-  "0x1394": {
-   "name": "m_pDialog",
-   "type": "char *",
-   "evidence_level": "A",
-   "source": "[R6-T2 20261127] ctor0x44F386 lea 0x1394；dtor0x44F0A8 lea 0x1394 + call 0x44ACE0（写 vtable 0x56AFD4=UITitle 9520B）。语料 m_pDialog 引用 1 处 ⇒ 保留名。"
-  },
-  "0x168": {
-   "name": "m_nSceneTransFlag",
-   "type": "int",
-   "evidence_level": "A",
-   "source": "[R6-T2 20261127] 同 RoleCameraCtrl span；语料 m_nSceneTransFlag 引用 1 处 ⇒ 保留名。"
-  },
-  "0x16c": {
-   "name": "m_CameraCtrlBytes",
-   "type": "unsigned char[256]",
-   "evidence_level": "A",
-   "source": "[R6-T2 20261127] RoleCameraCtrl 实为 264B（UIFrameWnd72 + UITextArea192@+0x48，dtor0x450AD0 `lea 0x48`+call0x445010 与 call0x43BBB0 互证）⇒ 0x16c 余量 256B 到 0x26c，其后 4B 对齐 pad，无逐字段语义 ⇒ 字节占位。"
-  },
-  "0x294": {
-   "name": "m_nUIColorMode",
-   "type": "int",
-   "evidence_level": "B",
-   "source": "[R6-T2 20261127] 同复合体；语料 m_nUIColorMode 引用 1 处 ⇒ 名保留（类型未证）。"
-  },
-  "0x108": {
-   "name": "m_CaptionBytes",
-   "type": "unsigned char[92]",
-   "evidence_level": "A",
-   "source": "[R6-T2 20261127] UICaption 96B span（0x104–0x164）余量，无逐字段语义 ⇒ 字节占位。"
+   "type": "short"
   },
   "0x104": {
+   "evidence_level": "A",
    "name": "m_nInit",
-   "type": "UIWnd *",
-   "evidence_level": "A",
-   "source": "[R6-T2 20261127] ctor0x44F3C1 lea 0x104；dtor0x44F0FA lea 0x104 + call 0x44A7F0（写 vtable 0x56AFB0=UICaption 96B）。语料 m_nInit 引用 4 处（m_nInit->...）⇒ 保留名/指针类型；span 余量见 0x10c。"
+   "source": "[R6-T2 20261127] ctor0x44F3C1 lea 0x104；dtor0x44F0FA lea 0x104 + call 0x44A7F0（写 vtable 0x56AFB0=UICaption 96B）。语料 m_nInit 引用 4 处（m_nInit->...）⇒ 保留名/指针类型；span 余量见 0x10c。",
+   "type": "UIWnd *"
   },
-  "0x164": {
-   "name": "m_nSaveSlot",
-   "type": "int",
+  "0x108": {
    "evidence_level": "A",
-   "source": "[R6-T2 20261127] ctor0x44F37A lea 0x164 + 0x44F380 call 0x450B30；dtor0x44F0EA lea 0x164 + call 0x450AD0（vtable 0x56B120=RoleCameraCtrl 76B）。语料 m_nSaveSlot 引用 3 处 ⇒ 保留名。"
+   "name": "m_CaptionBytes",
+   "source": "[R6-T2 20261127] UICaption 96B span（0x104–0x164）余量，无逐字段语义 ⇒ 字节占位。",
+   "type": "unsigned char[92]"
   },
-  "0x298": {
-   "name": "m_ListBoxDialogBytes",
-   "type": "unsigned char[1480]",
+  "0x1394": {
    "evidence_level": "A",
-   "source": "[R6-T2 20261127] 复合体 1488B span（0x290–0x860）余量，无逐字段语义 ⇒ 字节占位。"
+   "name": "m_pDialog",
+   "source": "[R6-T2 20261127] ctor0x44F386 lea 0x1394；dtor0x44F0A8 lea 0x1394 + call 0x44ACE0（写 vtable 0x56AFD4=UITitle 9520B）。语料 m_pDialog 引用 1 处 ⇒ 保留名。",
+   "type": "char *"
   },
   "0x1398": {
-   "name": "m_TitleBytes",
-   "type": "unsigned char[9516]",
    "evidence_level": "A",
-   "source": "[R6-T2 20261127] UITitle 9520B span（0x1394–0x38C4）余量，无逐字段语义 ⇒ 字节占位。"
+   "name": "m_TitleBytes",
+   "source": "[R6-T2 20261127] UITitle 9520B span（0x1394–0x38C4）余量，无逐字段语义 ⇒ 字节占位。",
+   "type": "unsigned char[9516]"
+  },
+  "0x164": {
+   "evidence_level": "A",
+   "name": "m_nSaveSlot",
+   "source": "[R6-T2 20261127] ctor0x44F37A lea 0x164 + 0x44F380 call 0x450B30；dtor0x44F0EA lea 0x164 + call 0x450AD0（vtable 0x56B120=RoleCameraCtrl 76B）。语料 m_nSaveSlot 引用 3 处 ⇒ 保留名。",
+   "type": "int"
+  },
+  "0x168": {
+   "evidence_level": "A",
+   "name": "m_nSceneTransFlag",
+   "source": "[R6-T2 20261127] 同 RoleCameraCtrl span；语料 m_nSceneTransFlag 引用 1 处 ⇒ 保留名。",
+   "type": "int"
+  },
+  "0x16c": {
+   "evidence_level": "A",
+   "name": "m_CameraCtrlBytes",
+   "source": "[R6-T2 20261127] RoleCameraCtrl 实为 264B（UIFrameWnd72 + UITextArea192@+0x48，dtor0x450AD0 `lea 0x48`+call0x445010 与 call0x43BBB0 互证）⇒ 0x16c 余量 256B 到 0x26c，其后 4B 对齐 pad，无逐字段语义 ⇒ 字节占位。",
+   "type": "unsigned char[256]"
+  },
+  "0x270": {
+   "evidence_level": "unverified",
+   "name": "m_nPlayerMoney",
+   "source": "binary:3x abs refs, store/load eax(dword)",
+   "type": "int"
+  },
+  "0x274": {
+   "evidence_level": "unverified",
+   "name": "m_nMoneyAdd",
+   "source": "binary:gamedata_gap",
+   "type": "int"
+  },
+  "0x278": {
+   "evidence_level": "unverified",
+   "name": "m_nMoneySub",
+   "source": "binary:gamedata_gap",
+   "type": "int"
+  },
+  "0x27c": {
+   "evidence_level": "unverified",
+   "name": "m_nStorePriceMod",
+   "source": "binary:gamedata_gap",
+   "type": "int"
+  },
+  "0x280": {
+   "evidence_level": "unverified",
+   "name": "m_nTodo_280",
+   "source": "binary:5x abs refs, byte access (0x280) | [批4 诚实化 2026-10-16] A偏移形：m_bFlag280⇒m_nTodo_280（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动）",
+   "type": "unsigned char"
+  },
+  "0x281": {
+   "evidence_level": "unverified",
+   "name": "m_nTodo_281",
+   "source": "binary:6x abs refs, byte access (0x281) | [批4 诚实化 2026-10-16] A偏移形：m_bFlag281⇒m_nTodo_281（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动）",
+   "type": "unsigned char"
+  },
+  "0x282": {
+   "evidence_level": "unverified",
+   "name": "m_nTodo_282",
+   "source": "binary:6x abs refs, byte access (0x282) | [批4 诚实化 2026-10-16] A偏移形：m_bFlag282⇒m_nTodo_282（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动）",
+   "type": "unsigned char"
+  },
+  "0x284": {
+   "evidence_level": "unverified",
+   "name": "m_nReputation",
+   "source": "binary:gamedata_gap",
+   "type": "int"
+  },
+  "0x288": {
+   "evidence_level": "unverified",
+   "name": "m_nSceneLoadParam",
+   "source": "binary:gamedata_gap+manual_ida_load",
+   "type": "int"
+  },
+  "0x28c": {
+   "evidence_level": "unverified",
+   "name": "m_bSceneLoaded",
+   "source": "manual_fix:shrink_to_gap | ida_xref",
+   "type": "char"
+  },
+  "0x28d": {
+   "evidence_level": "unverified",
+   "name": "m_bSceneActive",
+   "source": "binary:gamedata_gap | ida_xref",
+   "type": "unsigned char"
+  },
+  "0x290": {
+   "evidence_level": "B",
+   "name": "m_bAnimLoop",
+   "source": "[R6-T2 20261127] 0x290 复合体 1488B（dtor0x451900 写 0x56B178/+0x48 0x56B16C；lea 0x510→0x445010 UITextArea192 ⇒ 0x510+0xC0=0x5D0=1488）。语料 m_bAnimLoop 引用 1 处 ⇒ 名保留；按 int 占位避免 2B 对齐伪洞（vptr 真实类型未证）。",
+   "type": "int"
+  },
+  "0x294": {
+   "evidence_level": "B",
+   "name": "m_nUIColorMode",
+   "source": "[R6-T2 20261127] 同复合体；语料 m_nUIColorMode 引用 1 处 ⇒ 名保留（类型未证）。",
+   "type": "int"
+  },
+  "0x298": {
+   "evidence_level": "A",
+   "name": "m_ListBoxDialogBytes",
+   "source": "[R6-T2 20261127] 复合体 1488B span（0x290–0x860）余量，无逐字段语义 ⇒ 字节占位。",
+   "type": "unsigned char[1480]"
+  },
+  "0x38c4": {
+   "evidence_level": "unverified",
+   "name": "m_pSceneObjRef",
+   "source": "binary:Render+manual_ida_load",
+   "type": "SceneObj *"
+  },
+  "0x38c8": {
+   "evidence_level": "unverified",
+   "name": "m_nPrevSceneState",
+   "source": "binary:Render+manual_ida_load",
+   "type": "int"
+  },
+  "0x38cc": {
+   "evidence_level": "unverified",
+   "name": "m_nSceneTransition",
+   "source": "gap_fill:ida_decomp_access+manual_ida_load",
+   "type": "int"
   },
   "0x38d0": {
-   "name": "m_aItemData",
-   "type": "int",
    "evidence_level": "A",
-   "source": "[R6-T2 20261127] ctor0x44F29A lea 0x38d0；dtor0x44F098 ??_M(0x38D0,0x8E0,6,0x44E5E0) ⇒ UIEmote[6] 6×2272=13632B。语料 m_aItemData 引用 1 处 ⇒ 保留名。"
+   "name": "m_aItemData",
+   "source": "[R6-T2 20261127] ctor0x44F29A lea 0x38d0；dtor0x44F098 ??_M(0x38D0,0x8E0,6,0x44E5E0) ⇒ UIEmote[6] 6×2272=13632B。语料 m_aItemData 引用 1 处 ⇒ 保留名。",
+   "type": "int"
   },
   "0x38d4": {
-   "name": "m_aEmotesBytes",
-   "type": "unsigned char[13628]",
    "evidence_level": "A",
-   "source": "[R6-T2 20261127] UIEmote[6] 13632B span（0x38D0–0x6E10，含 0x38C4–0x38D0 之后 12B 对齐 pad）余量，无逐字段语义 ⇒ 字节占位。"
+   "name": "m_aEmotesBytes",
+   "source": "[R6-T2 20261127] UIEmote[6] 13632B span（0x38D0–0x6E10，含 0x38C4–0x38D0 之后 12B 对齐 pad）余量，无逐字段语义 ⇒ 字节占位。",
+   "type": "unsigned char[13628]"
+  },
+  "0x44": {
+   "evidence_level": "unverified",
+   "name": "m_nField_044",
+   "source": "binary:gap_r2",
+   "type": "int"
+  },
+  "0x48": {
+   "evidence_level": "unverified",
+   "name": "m_nDataCRC",
+   "source": "globals_merge",
+   "type": "int"
+  },
+  "0x6e10": {
+   "evidence_level": "A",
+   "name": "m_pGameObj",
+   "source": "[R6-T2 20261127] ctor0x44F19F push 0xB30 → 0x44F1BB call 0x452580 → 0x44F1CA mov [esi+0x6e10]。对象表 0x56B1BC=2864B 类，类名无直接证据 ⇒ 保留待定名（#26 oracle P3/P8；缺 ctor 归属/vtable 归属证据）。",
+   "type": "unsigned char *"
+  },
+  "0x6e14": {
+   "evidence_level": "A",
+   "name": "m_nMode",
+   "source": "[R6-T2 20261127] ctor0x44F1D5 push 0x2B080 → 0x44F1F1 call 0x4A1E40 → 0x44F200 mov [esi+0x6e14] → 0x44F206 call 0x4A4220(Init)。对象尺寸 0x2B080=176256=RoleStatePanel ⇒ 类型改 RoleStatePanel*。",
+   "type": "RoleStatePanel *"
+  },
+  "0x6e18": {
+   "evidence_level": "A",
+   "name": "m_pGameObjB",
+   "source": "[R6-T2 20261127] ctor0x44F264 push 0xEF8 → 0x44F280 call 0x47DCA0 → 0x44F28F mov [esi+0x6e18] → 0x44F295 call 0x47DE40。尺寸 0xEF8=3832=UITitle_YXXX ⇒ 类型改 UITitle_YXXX*。",
+   "type": "UITitle_YXXX *"
+  },
+  "0x860": {
+   "evidence_level": "A",
+   "name": "m_aDialogItems",
+   "source": "[R6-T2 20261127] ctor0x44F2FA lea 0x860 + call 0x4503D0；dtor0x44F0D5 ??_M(0x860,0x160,5,0x450390) ⇒ 5 元素×352B，元素类名未定 ⇒ 字节数组占位。",
+   "type": "unsigned char[5][352]"
+  },
+  "0xdc": {
+   "evidence_level": "unverified",
+   "name": "g_pSceneTransitionEnd",
+   "source": "region-audit: interior extern @0xDBA0AC",
+   "type": "unchar *"
+  },
+  "0xf4": {
+   "evidence_level": "unverified",
+   "name": "m_pStartScene",
+   "source": "binary:gap_r2",
+   "type": "UIScene *"
+  },
+  "0xf40": {
+   "evidence_level": "A",
+   "name": "m_SceneMap",
+   "source": "[R6-T2 20261127] ctor0x44F2CD lea 0xf40 + call 0x450F90；dtor0x44F0B8 lea 0xf40 + call 0x450EB0。0x450EB0 写 vtable 0x56B14C/+0x48 0x56B140 并 lea 0x350/0x2b8/0x250/0x1b4/0x110/0x50 调子对象 dtor，与 UISceneMap dtor(0x450090/0x56B0B4) 不同类 ⇒ 不写 UISceneMap 类型，按 span 1108B 字节占位（1012/1108 二义未定）。",
+   "type": "unsigned char[1108]"
   }
  },
- "binary_size": 28268,
+ "members_note": "超界仲裁 20261124(探针 #10 A 案): g_UISceneMapDlg@0xF40/g_UIListBoxDlg@0x290/g_CCBEditorInst@0x1394 = 独立对象实锤(绑定全景: 17/29/1 处代码引用全部来自 PalScript 系 Op_* 脚本操作/RoleSystem::UpdateFollowerMovement/UITitle::OnMessage/sub_426EB0——零 UIGameFrm 方法内嵌构造证据) → 对应折叠成员 m_nRender/m_nGameMode/m_UITitle 删除(双活渲染将在重导后转全局形). g_gamefrm 真类确认(75 接收站调 UIGameFrm::Load/InitUIComponents/GetMode).\n[R6-T2 落位 20261127] sizeof 28268 非独立证据：全 .text 无 `push 6E6Ch`（16 处 6E6Ch 均为他类 [+26E6C] 偏移），g_gamefrm 全局亦无 size 字段；可证下界 0x6E1C（最后访问 +0x6E18），尾 0x6E1C–0x6E6C 80B 无访问点，属估算。\n[R6-T2 落位 20261127] sizeof 28268 非独立证据：全 .text 无 `push 6E6Ch`（16 处 6E6Ch 均为他类 [+26E6C] 偏移），g_gamefrm 全局亦无 size 字段；可证下界 0x6E1C（最后访问 +0x6E18），尾 0x6E1C–0x6E6C 80B 无访问点，属估算。",
  "methods": {
-  "0x0044f5b0": {
-   "name": "Render",
-   "ordinal": 1,
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": "C9级联正名20261116: slot1位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名Render(基类同槽); 原名ProcessDialog=体读数命名 | 链约束统一20261117→void: UIWnd::Render基体子调用slot1虚调渲染void函数指针+无return; 24处直调零消费; 派生return result=尾部eax伪造(CGameData result=字段加载实证); override一致约束 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)"
-  },
-  "0x0044f8a0": {
-   "name": "SetMode",
+  "0x00445a60": {
    "evidence_level": "unverified",
+   "name": "SetDefaultColors",
    "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetMode): int(int,int); 原注解无"
-  },
-  "0x0044f430": {
-   "name": "HideAll",
-   "ordinal": 3,
-   "evidence_level": "verified",
-   "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": "C9级联正名20261116: slot3位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名HideAll(基类同槽); 原名Cleanup=体读数命名"
-  },
-  "0x0044f610": {
-   "name": "Load",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "CUtil *",
-      "name": "pUtil"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x0044f050": {
-   "name": "~UIGameFrm",
-   "type": "skip",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
-   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 ctor 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 ~CGameData。refs: ?Cleanup@CGameData@@QAEXXZ ??1UITitle@@QAE@XZ ??1RoleAtt@@QAE@PAVUIWnd@@@Z ?DestroyContent | 方法名随类改名20261120",
-   "evidence_level": "A",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=~CGameData(??1/??_G析构族); decomp文件=CGameData_~CGameDatavoid_0044f050 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
-  "0x0044ff60": {
-   "name": "GetMode",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "char",
+    "varargs": false
    }
   },
   "0x0044f030": {
-   "name": "~UIGameFrm",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic | [N20b 修复 20261122] 解除压制: deleted-form ABI 删除式可当定义源——??1/??_G 载体恢复(类级载体全空债务清偿)",
-   "ordinal": 5,
-   "source": "| 签名缺参批量 2026-10-06：ret 4/4=1 参 vs 签名 0——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧） | [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=CGameData（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56B094） | 方法名随类改名20261120",
    "evidence_level": "A",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal1"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
    "flags": [
     "dtor",
     "deleting"
    ],
    "flags_evidence": "IDA名字形态=_scalar_dtor_F030(??1/??_G析构族); decomp文件=CGameData_scalar_dtor_F030int_0044f030 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。",
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(_scalar_dtor_F0"
-  },
-  "0x00445a60": {
-   "name": "SetDefaultColors",
-   "evidence_level": "unverified",
+   "name": "~UIGameFrm",
+   "ordinal": 5,
+   "reason": "compiler-generated ctor/dtor/thunk, not game logic | [N20b 修复 20261122] 解除压制: deleted-form ABI 删除式可当定义源——??1/??_G 载体恢复(类级载体全空债务清偿)",
    "sig_model": {
-    "return": "char",
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nVal1",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(_scalar_dtor_F0",
+   "source": "| 签名缺参批量 2026-10-06：ret 4/4=1 参 vs 签名 0——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧） | [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=CGameData（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56B094） | 方法名随类改名20261120"
+  },
+  "0x0044f050": {
+   "evidence_level": "A",
+   "flags": [
+    "dtor"
+   ],
+   "flags_evidence": "IDA名字形态=~CGameData(??1/??_G析构族); decomp文件=CGameData_~CGameDatavoid_0044f050 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "name": "~UIGameFrm",
+   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
+   "sig_model": {
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 ctor 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 ~CGameData。refs: ?Cleanup@CGameData@@QAEXXZ ??1UITitle@@QAE@XZ ??1RoleAtt@@QAE@PAVUIWnd@@@Z ?DestroyContent | 方法名随类改名20261120",
+   "type": "exclude"
+  },
+  "0x0044f130": {
+   "evidence_level": "verified",
+   "name": "InitUIComponents",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "source": "[归属迁移 20261122] 自由函数→UIGameFrm 成员。铁证: ①调用点 mov ecx,0xdb9fd0=g_gamefrm(UIGameFrm 全局单例) ②体首 UIWnd::Create((UIWnd*)this,...) this 作基类传递 ③内嵌组件族布局全吻合: UIEmote@14544/CJ_FindFile@3904/UIDialog@2144/UIRoleSelectDialog@656/UITitle@5012/RoleStatePanel 槽@28180——g_gamefrm 内嵌 UI 组件初始化语义"
+  },
+  "0x0044f430": {
+   "evidence_level": "verified",
+   "name": "HideAll",
+   "name_note": "C9级联正名20261116: slot3位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名HideAll(基类同槽); 原名Cleanup=体读数命名",
+   "ordinal": 3,
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
+  "0x0044f4c0": {
+   "adjudication": "rejected",
+   "evidence_level": "chain_unified",
+   "name": "Update",
+   "name_note": "C9级联正名20261116: slot2位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名Update(基类同槽); 原名SceneUpdate=体读数命名 | C9sig基锚定20261117→BOOL __thiscall(CCBUI **deltatime)(基=UIWnd) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
+   "name_source": "从 functions.json 迁移 2026-10-31 双副本清理",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": null,
+      "type": "int"
+     },
+     {
+      "name": null,
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "BOOL",
+    "varargs": false
+   },
+   "source": " | multiclaim 裁决 2026-11-03: 败于 CGameData（uniq=8）"
+  },
+  "0x0044f5b0": {
+   "evidence_level": "chain_unified",
+   "name": "Render",
+   "name_note": "C9级联正名20261116: slot1位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名Render(基类同槽); 原名ProcessDialog=体读数命名 | 链约束统一20261117→void: UIWnd::Render基体子调用slot1虚调渲染void函数指针+无return; 24处直调零消费; 派生return result=尾部eax伪造(CGameData result=字段加载实证); override一致约束 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
+   "ordinal": 1,
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x0044f610": {
+   "evidence_level": "unverified",
+   "name": "Load",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "pUtil",
+      "type": "CUtil *"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+  },
+  "0x0044f8a0": {
+   "evidence_level": "unverified",
+   "name": "SetMode",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nVal",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetMode): int(int,int); 原注解无"
+  },
   "0x0044f8d0": {
-   "name": "_init_44f8d0",
-   "source": "[函数归属判定 2026-10-17·主攻点 2 续] IDB 类限定名 CGameData::_init_44f8d0（A 级归属证=decomp 限定名形 ✓ 非 signature this）⇒ 迁入 CGameData 方法面",
    "evidence_level": "A",
    "lvars": {
     "v10": "CCBUI *"
    },
    "lvars_source": " | L-VAR 2026-11-11c(P-A16⑤退役承接): decomp v10=(CCBUI*)v9 赋值 cast 即类型意图, result=v10 返回链同型; 全局文本替换(全局裸 replace)误伤 CCBUI 同形声明, 改由本注解按地址承接",
+   "name": "_init_44f8d0",
    "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "a2",
+      "type": "int"
+     }
+    ],
+    "pending": false,
     "return": "CCBUI *",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "a2"
-     }
-    ],
-    "varargs": false,
-    "pending": false
+    "varargs": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x0044f4c0": {
-   "name": "Update",
-   "name_source": "从 functions.json 迁移 2026-10-31 双副本清理",
-   "adjudication": "rejected",
-   "source": " | multiclaim 裁决 2026-11-03: 败于 CGameData（uniq=8）",
-   "sig_model": {
-    "return": "BOOL",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": null
-     },
-     {
-      "type": "int",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "evidence_level": "chain_unified",
-   "name_note": "C9级联正名20261116: slot2位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名Update(基类同槽); 原名SceneUpdate=体读数命名 | C9sig基锚定20261117→BOOL __thiscall(CCBUI **deltatime)(基=UIWnd) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int"
-  },
-  "0x0044f130": {
-   "name": "InitUIComponents",
-   "source": "[归属迁移 20261122] 自由函数→UIGameFrm 成员。铁证: ①调用点 mov ecx,0xdb9fd0=g_gamefrm(UIGameFrm 全局单例) ②体首 UIWnd::Create((UIWnd*)this,...) this 作基类传递 ③内嵌组件族布局全吻合: UIEmote@14544/CJ_FindFile@3904/UIDialog@2144/UIRoleSelectDialog@656/UITitle@5012/RoleStatePanel 槽@28180——g_gamefrm 内嵌 UI 组件初始化语义",
-   "evidence_level": "verified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
+   "source": "[函数归属判定 2026-10-17·主攻点 2 续] IDB 类限定名 CGameData::_init_44f8d0（A 级归属证=decomp 限定名形 ✓ 非 signature this）⇒ 迁入 CGameData 方法面"
   },
   "0x0044ff20": {
-   "name": "FindActiveSlot",
+   "evidence": "#166 定谳 + #177 执行：唯一调用点 sub_437210+31：mov ecx,offset dword_DB9FD0(g_gamefrm) → call；体 lea [ecx+3908h]/add 8E0h/cmp eax,6，UIGameFrm 有 UIEmote[6]@0x38D0 stride0x8E0，尺寸 28,268",
    "evidence_level": "A-",
+   "name": "FindActiveSlot",
    "sig_model": {
-    "return": "int *",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int *",
+    "varargs": false
    },
-   "evidence": "#166 定谳 + #177 执行：唯一调用点 sub_437210+31：mov ecx,offset dword_DB9FD0(g_gamefrm) → call；体 lea [ecx+3908h]/add 8E0h/cmp eax,6，UIGameFrm 有 UIEmote[6]@0x38D0 stride0x8E0，尺寸 28,268",
    "sig_note": "#177 重挂：原挂 UICoverFrm 系旧 14,952B 模型残留（max disp ≥0x329C），按 #166 §2 迁入 UIGameFrm"
+  },
+  "0x0044ff60": {
+   "evidence_level": "unverified",
+   "name": "GetMode",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   }
   }
  },
+ "name": "UIGameFrm",
+ "note": "类改名20261120(用户裁定): CGameData→UIGameFrm——证据=实例名g_gamefrm(game frame)+UI*Frm命名族+旧patch注PAL3patch:UIGameFrm*; CGameData名=早期误读(Large game data container,PDB无档)。真身=游戏主框架窗口(模式切换中枢+场景装载+子对象族)。 | Large game data container. Not in PAL3A PDB. Size estimated from offset analysis.",
  "vtables": [
   {
    "addr": "0x0056b094",
@@ -453,16 +464,5 @@
     }
    ]
   }
- ],
- "bases": [
-  {
-   "name": "UIWnd",
-   "offset": 0
-  }
- ],
- "bases_note": "继承证据: 表slot0=UIWnd删除式dtor 0x445e70(继承指纹) | 链法定谳20261117: dtor 0x44F050 call UIWnd~(0x445B40) → [UIWnd]保; ctor 0x44EB40存表待深trace",
- "_ctor_entry_note": "0x56B094 ctor 错挂摘除20261120: 该地址=vtable 表址(vtables[0].addr 已登记), 写表普查产物误挂 methods; 真 ctor 待查(写表者函数址)",
- "_subclass_verdict": "dtor 0x44f050 清理四子对象直证: 0x1394=UITitle(9236B!)/0xF40=UIWnd/0x290=UIListBox/0x164=RoleCameraCtrl(76B)——CGameData 真语义=游戏主框架窗口(g_gamefrm=game frame 名直证), 28KB 大部分=子对象区; \"Large game data container\" note=早期误读; 50 零踪迹成员多数=子对象区伪标量。type 回退原因: UITitle 9236B 覆盖 0x1394-0x3744 与现有散成员大面积冲突, RoleCameraCtrl 76B>52B 窗口——子对象布局重划=独立战役(牵动数十成员)挂账",
- "_phantom_absorbed": "幻影壳档案吸收20261120: 原UIGameFrm.json(方法尽迁RoleStatePanel后空壳)——其 bases PalScriptWaitObj@68 无证据弃置(真bases=[UIWnd]: dtor调UIWnd dtor+slot0指纹), size 28448 弃置(真size=28268: ctor/dtor链)",
- "members_note": "超界仲裁 20261124(探针 #10 A 案): g_UISceneMapDlg@0xF40/g_UIListBoxDlg@0x290/g_CCBEditorInst@0x1394 = 独立对象实锤(绑定全景: 17/29/1 处代码引用全部来自 PalScript 系 Op_* 脚本操作/RoleSystem::UpdateFollowerMovement/UITitle::OnMessage/sub_426EB0——零 UIGameFrm 方法内嵌构造证据) → 对应折叠成员 m_nRender/m_nGameMode/m_UITitle 删除(双活渲染将在重导后转全局形). g_gamefrm 真类确认(75 接收站调 UIGameFrm::Load/InitUIComponents/GetMode).\n[R6-T2 落位 20261127] sizeof 28268 非独立证据：全 .text 无 `push 6E6Ch`（16 处 6E6Ch 均为他类 [+26E6C] 偏移），g_gamefrm 全局亦无 size 字段；可证下界 0x6E1C（最后访问 +0x6E18），尾 0x6E1C–0x6E6C 80B 无访问点，属估算。\n[R6-T2 落位 20261127] sizeof 28268 非独立证据：全 .text 无 `push 6E6Ch`（16 处 6E6Ch 均为他类 [+26E6C] 偏移），g_gamefrm 全局亦无 size 字段；可证下界 0x6E1C（最后访问 +0x6E18），尾 0x6E1C–0x6E6C 80B 无访问点，属估算。"
+ ]
 }

@@ -1,0 +1,215 @@
+{
+ "meta": {
+  "task": "#132",
+  "task_id": "tsk_01M8M6X156PBAE7A0B1V46",
+  "title": "P-CG 探针：CG_UI 类内 0x218c A 级访问 / 2,895B→39,504 全链机器码验证（零落地）",
+  "date": "2026-12-01",
+  "claim_revision": 2,
+  "scope": "只读探针：只回答「PAL3 里有没有 CG_UI 类内对 +0x218c 的 A 级访问」以及全链机器码支持；不写注解、不跑管线",
+  "boundary": [
+   "不改 data/annotations/structs 任何文件",
+   "不跑 apply/export/codegen/probe/match",
+   "不把 UIScenePanel/PDB/序列化/邻接当 CG_UI 的 A 级"
+  ],
+  "annotations_sha256": "86b2e02ac3f32b7aa502cbfe13ba379009145edcfe8e8d22531eb81298625add",
+  "pdb_export_sha256": "1a7e3037c829462a78bf85630ad8d4999a05ccf259d0bb3d7d3e523ff9752f10",
+  "verdict": "A 级类内访问 = 0；0x218c 在 PAL3 .text 中仅 4 条指令出现，全部属 UIScenePanel 方法链（sub_44CD90/sub_44D0B0），不是 CG_UI；CG_UI.m_pHP 维持「值成员·B 级（无类内直证）」，尺寸 39,240→39,504 仍不可落地"
+ },
+ "three_layers": {
+  "A_direct": {
+   "count": 0,
+   "definition": "指令基址属于 CG_UI 类方法（function_identity ann_class=CG_UI）且偏移为 +0x218c 的读/写/取址",
+   "searches": [
+    {
+     "form": "objdump -d | grep '0x218c'（位移形）",
+     "found": 4,
+     "note": "4 条全在 0x44ce00/0x44d105/0x44d395/0x44d6d1，均属 UIScenePanel 链"
+    },
+    {
+     "form": "CG_UI identity 方法体内扫描 +0x218c",
+     "found": 0
+    },
+    {
+     "form": "call 目标 = 0x218c",
+     "found": 0,
+     "note": "6 条 call 操作数里的 218c 都是 0x_218c__ 高字节，不是函数 0x218c"
+    }
+   ]
+  },
+  "near_neighbor": {
+   "count": 4,
+   "chain_proof": {
+    "alloc_site": "0x44F8F6 jumptable case 4 → 0x442? push 0x379c（14,236 = UIScenePanel size）→ call sub_44BA60",
+    "ctor": "sub_44BA60（UIScenePanel ctor）",
+    "call_1": "sub_44C120 ← call site 0x44c?（asm original/PAL3.exe.asm:123224）",
+    "call_2": "sub_44CD90 ← call site（original/PAL3.exe.asm:118245）",
+    "target": "sub_44D0B0 ← call site（original/PAL3.exe.asm:119264）"
+   },
+   "instructions": [
+    [
+     "0x44ce00",
+     [
+      "Disassembly of section .text:",
+      "0044cdf5 <.text+0x4bdf5>:",
+      "44cdf5:\tff                   \t(bad)",
+      "44cdf6:\tff 8d 0c 7f 8d 14    \tdec    DWORD PTR [ebp+0x148d7f0c]",
+      "44cdfc:\t8f c1                \tpop    ecx",
+      "44cdfe:\te2 04                \tloop   0x44ce04",
+      "44ce00:\t8b 8c 1a 8c 21 00 00 \tmov    ecx,DWORD PTR [edx+ebx*1+0x218c]",
+      "44ce07:\t8d 04 1a             \tlea    eax,[edx+ebx*1]"
+     ],
+     "读 [edx+ebx*1+0x218c]；归属 sub_44CD90（UIScenePanel 方法链）"
+    ],
+    [
+     "0x44d105",
+     [
+      "Disassembly of section .text:",
+      "0044d100 <.text+0x4c100>:",
+      "44d100:\tb9 00 01 00 00       \tmov    ecx,0x100",
+      "44d105:\t89 86 8c 21 00 00    \tmov    DWORD PTR [esi+0x218c],eax",
+      "44d10b:\t89                   \t.byte 0x89"
+     ],
+     "写 [esi+0x218c]=eax；随后连写 0x2190/0x225c/0x2260/0x232c/0x2330/0x23fc/0x2400/0x24cc/0x24d0/0x259c/0x25a0/0x266c/0x2670/0x273c；归属 sub_44D0B0（UIScenePanel）"
+    ],
+    [
+     "0x44d395",
+     [
+      "Disassembly of section .text:",
+      "0044d390 <.text+0x4c390>:",
+      "44d390:\t10 00                \tadc    BYTE PTR [eax],al",
+      "44d392:\t83 c4 04             \tadd    esp,0x4",
+      "44d395:\t81                   \t.byte 0x81",
+      "44d396:\tc6                   \t(bad)",
+      "44d397:\t8c 21                \tmov    WORD PTR [ecx],fs"
+     ],
+     "add esi,0x218c；sub_44D0B0 内指针推进"
+    ],
+    [
+     "0x44d6d1",
+     [
+      "Disassembly of section .text:",
+      "0044d6cc <.text+0x4c6cc>:",
+      "44d6cc:\t9e                   \tsahf",
+      "44d6cd:\t88 21                \tmov    BYTE PTR [ecx],ah",
+      "44d6cf:\t00 00                \tadd    BYTE PTR [eax],al",
+      "44d6d1:\t8b                   \t.byte 0x8b",
+      "44d6d2:\t96                   \txchg   esi,eax",
+      "44d6d3:\t8c 21                \tmov    WORD PTR [ecx],fs"
+     ],
+     "读 [esi+0x218c]；sub_44D0B0"
+    ]
+   ],
+   "conclusion": "这 4 条属于 UIScenePanel 的方法（对象 0x379C=14,236B），不是 CG_UI 的方法；offset 0x218c 在 UIScenePanel 内是另一个字段的位面，不能外推到 CG_UI"
+  },
+  "semantic_pointer": {
+   "items": [
+    "PDB st 记录：m_pHP@0x218c 类型 UIStatic（值，非指针）",
+    "闭包：0x218c + 160(UIStatic 152+8pad) = 0x222c = m_pBossHP，链到 0x9a50 = 39,504",
+    "现有注解声明 UIStatic*（指针），与 PDB 值类型冲突"
+   ],
+   "conclusion": "语义上指向「值成员」，但这是 PDB+闭包推论，属 B 级，不是 A 级类内访问"
+  }
+ },
+ "code_sites": [
+  {
+   "va": "0x44ce00",
+   "bytes": "8b 8c 1a 8c 21 00 00",
+   "disasm": "mov ecx,DWORD PTR [edx+ebx*1+0x218c]",
+   "owner": "sub_44CD90",
+   "kind": "read"
+  },
+  {
+   "va": "0x44d105",
+   "bytes": "89 86 8c 21 00 00",
+   "disasm": "mov DWORD PTR [esi+0x218c],eax",
+   "owner": "sub_44D0B0",
+   "kind": "write"
+  },
+  {
+   "va": "0x44d395",
+   "bytes": "81 c6 8c 21 00 00",
+   "disasm": "add esi,0x218c",
+   "owner": "sub_44D0B0",
+   "kind": "addr"
+  },
+  {
+   "va": "0x44d6d1",
+   "bytes": "8b 96 8c 21 00 00",
+   "disasm": "mov edx,DWORD PTR [esi+0x218c]",
+   "owner": "sub_44D0B0",
+   "kind": "read"
+  }
+ ],
+ "annotation_state": {
+  "file": "data/annotations/structs/CG_UI.json",
+  "sha256": "86b2e02ac3f32b7aa502cbfe13ba379009145edcfe8e8d22531eb81298625add",
+  "binary_size": 39240,
+  "member_count_printed": 33,
+  "last_member": {
+   "name": "m_PropData",
+   "offset": "0x55d4"
+  },
+  "m_pHP": {
+   "offset": "0x218c",
+   "declared_type": "UIStatic *",
+   "pdb_type": "UIStatic"
+  },
+  "target_size": 39504
+ },
+ "pdb_comparison": {
+  "pdb_size": 39504,
+  "tail_closure": "0x218c+0xA0=0x222c(m_pBossHP)；……0x9a34+1+3+20+4=0x9a50=39,504；增量 236+28=264",
+  "shift_2895": "卡面『2,895B』未在盘上找到定义（annotation 39,240 vs PDB 39,504 差 264，不是 2,895）——按「卡面与盘上冲突单列」处理，不硬凑口径"
+ },
+ "counterexamples": [
+  {
+   "claim": "218c 字面命中 16 处",
+   "correction": "16 是把 loc_4C218C 等标签地址算成命中；精确位移 grep '0x218c' 只有 4 条",
+   "evidence": "objdump -d -M intel original/PAL3.exe | grep -E '0x218c'"
+  },
+  {
+   "claim": "0x7b4e30 push 0x218c 可作为类内访问",
+   "correction": "0x7b4e30 不在 .text（.text 结束 0x370a76），该条是先前 grep 误记；已剔除",
+   "evidence": "objdump 反汇编范围检查"
+  }
+ ],
+ "conclusion": {
+  "a_level_218c_cgui": 0,
+  "m_pHP": "值成员·B 级（PDB 值类型 + 0x218c+0xA0=0x222c 闭包；无 CG_UI 类内访问直证）",
+  "size_39504": "仍不可落地：缺 CG_UI 自身 sizeof/分配点直证；264B 只能作算术闭合",
+  "can_alone_change": "不能单独宣布 m_pHP 改值；需要 P-CG-2 的实例初始化站点点名"
+ },
+ "next_probes": [
+  {
+   "id": "P-CG-2",
+   "question": "CG_UI 实例的初始化函数里是否写 [reg+0x218c]",
+   "form": "找静态 CG_UI 实例（非 new；全库 push 0x9948=0）的首个初始化函数，检查其中 [reg+0x218c]/[reg+0x222c] 写点",
+   "where": "asm/pal3/_disasm_cache.json 搜 imm 0x9948/0x9a50 的地址常量引用；或从 g_CG_UI 全局指针初始化点反查"
+  },
+  {
+   "id": "P-CG-3",
+   "question": "CG_UI 是否 heap 分配",
+   "form": "全库 push 0x9948/0x9a50 = 0 ⇒ 若为静态实例，找 .data/.bss 中的 CG_UI 符号并在 ctor/init 中看写点",
+   "where": "original/PAL3.exe.asm 的 .data/.bss + globals 注解"
+  }
+ ],
+ "repro_commands": [
+  "objdump -d -M intel original/PAL3.exe | grep -E '0x218c'   # 期望 4 行",
+  "python3 -c \"import json;d=json.load(open('asm/pal3/function_identity.json'));print([ (k,v) for k,v in d.items() if isinstance(v,dict) and v.get('ann_class')=='CG_UI' ][:5])\"",
+  "grep -n 'call    sub_44D0B0' original/PAL3.exe.asm; grep -n 'push    379Ch' original/PAL3.exe.asm"
+ ],
+ "repro_outputs": {
+  "0x218c_displacement_hits": 4,
+  "push_0x379c_sites": [
+   "original/PAL3.exe.asm:123205"
+  ],
+  "call_sub_44D0B0": [
+   "original/PAL3.exe.asm:119264"
+  ]
+ },
+ "written_scope": [
+  "data/status/cgui_218c_probe_20261201.json",
+  "docs/audit/2026-12-01-cgui-218c-probe.md"
+ ],
+ "zero_change": "未改 data/annotations/structs；未跑 apply/export/codegen/probe/match"
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "identity-probe/v1",
+ "card": "164",
+ "candidate": "UISceneMap (P-USM)",
+ "captured_at": "2026-11-30T03:52+08:00",
+ "read_161": {
+  "file": "docs/audit/2026-12-01-size-candidates-decisions.md",
+  "lines": 85,
+  "sha256_16": "74b32c1873e02ba6",
+  "row": "候选3 UISceneMap 1012→1208 A+B 需补证据",
+  "probe_id": "P-USM",
+  "sha256": "74b32c1873e02ba634646295cc66f6fe187de924bbd68f3783304b605713c01d",
+  "row_line": 12,
+  "version_note": "对影复核引用 81 行/ed4c552c；本机仅见 85 行/74b32c（未跟踪新文件），两版候选3文字一致，引用取盘上实况"
+ },
+ "verdict": {
+  "state": "直证成立（可落地）",
+  "value": 1108,
+  "hex": "0x454",
+  "basis": "UIGameFrm 内嵌槽 0xF40→0x1394=0x454；ctor 0x450DC0 写 vtable 0x56B14C；方法访问上界 +0x450"
+ },
+ "a_level": [
+  {
+   "va": "0x44EFA6",
+   "text": "8d 8e 40 0f 00 00 lea ecx,[esi+0xf40]",
+   "role": "this=&UIGameFrm.m_SceneMap"
+  },
+  {
+   "va": "0x44EFB1",
+   "text": "e8 0a 1e 00 00 call 0x450dc0",
+   "role": "UISceneMap ctor"
+  },
+  {
+   "va": "0x44EFB6",
+   "text": "8d 8e 94 13 00 00 lea ecx,[esi+0x1394]",
+   "role": "下一成员，槽宽 0x454"
+  },
+  {
+   "va": "0x450E59",
+   "text": "c7 06 4c b1 56 00 mov [esi],0x56b14c",
+   "role": "主 vtable"
+  },
+  {
+   "va": "0x450E5F",
+   "text": "c7 46 48 40 b1 56 00 mov [esi+0x48],0x56b140",
+   "role": "次基 vtable"
+  },
+  {
+   "va": "0x450E6D",
+   "text": "c7 86 48 04 00 00 00 mov [esi+0x448],0",
+   "role": "最后初始化字段"
+  },
+  {
+   "va": "0x451235",
+   "text": "c7 86 4c 04 00 00 00 mov [esi+0x44c],0",
+   "role": "使用上界"
+  },
+  {
+   "va": "0x45123F",
+   "text": "c7 86 50 04 00 00 00 mov [esi+0x450],0",
+   "role": "0x450+4=0x454"
+  },
+  {
+   "va": "0x451255",
+   "text": "8b 86 48 04 00 00 mov eax,[esi+0x448]",
+   "role": "读点"
+  }
+ ],
+ "attribution": {
+  "embedding": "0x454",
+  "vtable_owner": "0x450E59/0x450E5F（0x56B14C/0x56B140 全库仅此 ctor+dtor 两处写）",
+  "field_range": "+0x450 ≤ 0x454",
+  "pass": 3
+ },
+ "conflicts": [
+  {
+   "claim": "UISceneMap=1012",
+   "src": "UISceneMap.json / 2026-11-30-uiscenemap-verify.md:3",
+   "refuted_by": "槽宽0x454=1108>1012，装不下 +0x448/+0x44C/+0x450"
+  },
+  {
+   "claim": "UISceneMap=1208",
+   "src": "PDB / cgui-scenemap-gap.md:130,:134",
+   "refuted_by": "槽宽0x454=1108；1208会使下一成员落在0x13F8≠0x1394"
+  },
+  {
+   "claim": "0x44FFE0 是 UISceneMap ctor",
+   "src": "function_identity.json",
+   "refuted_by": "0x450012 写0x56B0B4 后只到+0x4C，对象约0x50B，远小于1108"
+  },
+  {
+   "claim": "#139 的 1208 或 232",
+   "src": "cgui-scenemap-gap.md:130",
+   "refuted_by": "实际1108；232是0x44FFE0 小类的 new 尺寸"
+  }
+ ],
+ "zero_hits": {
+  "cgui_4eb0": "CG_UI 类内构造/访问=0（CG_UI.json methods 空；#136 §1.4）",
+  "not_rescanned": true
+ },
+ "next_probes": [
+  {
+   "id": "P-USM-1",
+   "target": "known_members 0x3f0..0x454",
+   "read": "UISceneMap.json",
+   "success": "现有成员≤0x44C 且三 dword 有归属"
+  },
+  {
+   "id": "P-USM-2",
+   "target": "子对象链 0x50/0x110/0x1b4/0x250/0x2b8/0x350",
+   "read": "asm/pal3/decomp/UISceneMap*.json Init/LoadCompass",
+   "success": "6 子对象对上 6 成员"
+  },
+  {
+   "id": "P-USM-3",
+   "target": "0x44FFE0 小类身份",
+   "read": "其调用点 push 尺寸",
+   "success": "尺寸与写点闭合，从 UISceneMap 名下摘除"
+  }
+ ],
+ "zero_landing": {
+  "annotations_changed": false,
+  "pipelines_run": [],
+  "new_files_only": true
+ }
+}

@@ -1,0 +1,77 @@
+{
+  "task": "#201",
+  "generated_at": "2026-11-30T13:59:00+08:00",
+  "env_flag": "PAL3_SOT",
+  "off_on_tree_sha": {
+    "off": "e429af33ce2dd271a0b49ed914f65a72c82677c17d4e20e1b14a2f2abe0ff7e5",
+    "on": "e429af33ce2dd271a0b49ed914f65a72c82677c17d4e20e1b14a2f2abe0ff7e5",
+    "diff": "empty"
+  },
+  "readings": {
+    "check": {
+      "off": "0 new errors + 22 frozen(advisory), 113 warnings — PASS",
+      "on": "0 new errors + 22 frozen(advisory), 113 warnings — PASS"
+    },
+    "census": {
+      "off": {
+        "total": 229,
+        "ok": 166,
+        "fail_own": 63,
+        "errors": 511
+      },
+      "on": {
+        "total": 229,
+        "ok": 166,
+        "fail_own": 63,
+        "errors": 511
+      }
+    },
+    "match": {
+      "off": {
+        "l1": 207,
+        "semantic": 12,
+        "matched": 1273,
+        "symbols": 1389,
+        "rebaseline": null,
+        "lost": 0,
+        "carrier_paired": 105
+      },
+      "on": {
+        "l1": 207,
+        "semantic": 12,
+        "matched": 1273,
+        "symbols": 1389,
+        "rebaseline": null,
+        "lost": 0,
+        "carrier_paired": 105
+      }
+    }
+  },
+  "semantic_delta_expected": "ON 只允许 77 条 decompile:none 不发射；实测与 OFF 逐字节相同，差异为空",
+  "rollback": {
+    "commands": [
+      "git checkout -- pipeline/gen/annotation_view.py pipeline/gen/stages/emit_headers.py",
+      "rm -f pipeline/gen/sot_view.py"
+    ],
+    "self_test": "删除三文件后 card_gate check = 0 new + 22 frozen(advisory), 113 warnings — PASS；恢复后仍 PASS"
+  },
+  "single_read_point": {
+    "file": "pipeline/gen/sot_view.py",
+    "sha256": "5f82309a7add8da081e81fb4ddb1abf18f0ffd2d840da15f5e2052d8415d43b4",
+    "grep_direct_reads_excluding_sot_view": 0
+  },
+  "doc": "docs/audit/2026-12-02-sot-cutover.md",
+  "merge_diff": {
+    "exclude_rows": 2014,
+    "skip_keys": 1909,
+    "skip_minus_exclude": 0,
+    "exclude_not_in_skip": 105,
+    "meta_flip_rows": 77,
+    "meta_flip_already_in_skip": 77,
+    "meta_flip_new_keys": 0,
+    "added_keys_emitted_targets": 0,
+    "note": "105=2014-1909；77 meta_flip 全部已在 skip 内（新增0），故断言值=105 而非77；105 条在 pal3/src 无定义体（30条仅调用点/声明出现）",
+    "skip_subset_of_exclude": 1909,
+    "asserted_new_keys": 105
+  }
+}

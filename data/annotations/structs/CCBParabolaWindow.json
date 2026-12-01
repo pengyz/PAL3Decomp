@@ -1,234 +1,242 @@
 {
- "name": "CCBParabolaWindow",
+ "base_size": 72,
+ "bases": [
+  {
+   "name": "UIFrameWnd",
+   "offset": 0
+  }
+ ],
  "binary_size": 84,
  "known_members": {
   "0x48": {
+   "evidence_level": "unverified",
    "name": "m_pBack",
-   "type": "UIStatic *",
    "offset": 72,
-   "evidence_level": "unverified"
+   "type": "UIStatic *"
   },
   "0x4c": {
+   "evidence_level": "unverified",
    "name": "m_pDescription",
-   "type": "UIStatic *",
    "offset": 76,
-   "evidence_level": "unverified"
+   "type": "UIStatic *"
   },
   "0x50": {
+   "evidence_level": "unverified",
    "name": "m_pItemList",
-   "type": "UIListBox *",
    "offset": 80,
-   "evidence_level": "unverified"
+   "type": "UIListBox *"
   }
  },
  "methods": {
-  "0x0051b710": {
-   "name": "CCBParabolaWindow",
+  "0x00440be0": {
    "evidence_level": "unverified",
+   "name": "LoadResourceEx",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int *",
-      "name": "pnVal"
+      "name": "pszName",
+      "type": "const char *"
      },
      {
-      "type": "int",
-      "name": "nVal"
+      "name": "pData",
+      "type": "char"
      }
     ],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "ctor"
-   ],
-   "flags_evidence": "IDA名字形态=CCBParabolaWindow(??0构造); decomp文件=CCBParabolaWindow_CCBParabolaWindowint_int_0051b710 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
-  "0x0051b950": {
-   "name": "OnMessage_b950",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "bool",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "msg"
-     },
-     {
-      "type": "unsigned int",
-      "name": "wparam"
-     },
-     {
-      "type": "unsigned int",
-      "name": "lparam"
-     }
-    ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "gbVFileSystem *",
+    "varargs": false
    },
    "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
   },
-  "0x0051c280": {
-   "name": "~CCBParabolaWindow",
-   "type": "skip",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
+  "0x0051b710": {
    "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
    "flags": [
-    "dtor"
+    "ctor"
    ],
-   "flags_evidence": "IDA名字形态=_scalar_dtor(??1/??_G析构族); decomp文件=CCBParabolaWindow_`scalar_deleting_destructoruint_0051c280 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
-   "name_note": " | declaration_only20261121: 完全dtor形=编译器产物(删除式0x51c260持表slot5发定义); 双body发射C2084显形——apply改IDB名→hexrays重渲染使0x51c260体由空转非空(抖动家族) | C8源模型修正20261121(T4-P0批量): 摘declaration_only(本形=定义源, 体织入stage1 4d剥)"
-  },
-  "0x00440be0": {
-   "name": "LoadResourceEx",
-   "evidence_level": "unverified",
+   "flags_evidence": "IDA名字形态=CCBParabolaWindow(??0构造); decomp文件=CCBParabolaWindow_CCBParabolaWindowint_int_0051b710 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "name": "CCBParabolaWindow",
    "sig_model": {
-    "return": "gbVFileSystem *",
     "cc": "thiscall",
     "params": [
      {
-      "type": "const char *",
-      "name": "pszName"
+      "name": "pnVal",
+      "type": "int *"
      },
      {
-      "type": "char",
-      "name": "pData"
+      "name": "nVal",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x0051b950": {
+   "evidence_level": "unverified",
+   "name": "OnMessage_b950",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "msg",
+      "type": "int"
+     },
+     {
+      "name": "wparam",
+      "type": "unsigned int"
+     },
+     {
+      "name": "lparam",
+      "type": "unsigned int"
+     }
+    ],
+    "pending": false,
+    "return": "bool",
+    "varargs": false
    },
    "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
   },
   "0x0051c260": {
-   "name": "~CCBParabolaWindow",
-   "source": "vtable_gap_fill_v1(from CCBParabolaWindow.json) | [T142R] 同 CCBParabolaWindow.json 0x0051C260（跨类重复条目同名同步）：T138 形 objdump A 级=call 0x51C280(完整析构,vptr 0x57058C)+test flag+operator delete+ret 4 ⇒ 真标量删除析构",
-   "evidence_level": "chain_unified",
    "adjudication": "shared_impl",
-   "sig_model": {
-    "return": "void *",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "flags"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": " | dtor规范形20261117: 删除式dtor MSVC标准形(ret 4=1参flags+返回this); 原sig='void * __thiscall(int)'误型(hexrays参数分裂/隐藏) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 个数对齐census 20261117: decomp=2 census ABI=1 (RET字节=硬证据) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | C8源模型修正20261121(T4-P0批量): 删除式形=编译器产物→declaration_only; 定义源=完全形0x0051c280",
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(_scalar_deleting_destructor_): int(void *,int); 原注解无",
+   "evidence_level": "chain_unified",
    "flags": [
     "dtor",
     "deleting"
    ],
    "flags_evidence": " | [N18 验收门修 2026-11-19] 旧名=`scalar deleting destructor' (hexrays 反引号特名) — mangle 形 ?...@@QAEPAXH@Z = deleting dtor 铁证(返this/参int flags), 名归一 ~Cls + deleting 形态标注。",
-   "reason": "[N20b 修复 20261122] 解除压制: deleted-form ABI 删除式可当定义源——??1/??_G 载体恢复(类级载体全空债务清偿)"
+   "name": "~CCBParabolaWindow",
+   "name_note": " | dtor规范形20261117: 删除式dtor MSVC标准形(ret 4=1参flags+返回this); 原sig='void * __thiscall(int)'误型(hexrays参数分裂/隐藏) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 个数对齐census 20261117: decomp=2 census ABI=1 (RET字节=硬证据) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | C8源模型修正20261121(T4-P0批量): 删除式形=编译器产物→declaration_only; 定义源=完全形0x0051c280",
+   "reason": "[N20b 修复 20261122] 解除压制: deleted-form ABI 删除式可当定义源——??1/??_G 载体恢复(类级载体全空债务清偿)",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "flags",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "void *",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(_scalar_deleting_destructor_): int(void *,int); 原注解无",
+   "source": "vtable_gap_fill_v1(from CCBParabolaWindow.json) | [T142R] 同 CCBParabolaWindow.json 0x0051C260（跨类重复条目同名同步）：T138 形 objdump A 级=call 0x51C280(完整析构,vptr 0x57058C)+test flag+operator delete+ret 4 ⇒ 真标量删除析构"
+  },
+  "0x0051c280": {
+   "evidence_level": "unverified",
+   "flags": [
+    "dtor"
+   ],
+   "flags_evidence": "IDA名字形态=_scalar_dtor(??1/??_G析构族); decomp文件=CCBParabolaWindow_`scalar_deleting_destructoruint_0051c280 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "name": "~CCBParabolaWindow",
+   "name_note": " | declaration_only20261121: 完全dtor形=编译器产物(删除式0x51c260持表slot5发定义); 双body发射C2084显形——apply改IDB名→hexrays重渲染使0x51c260体由空转非空(抖动家族) | C8源模型修正20261121(T4-P0批量): 摘declaration_only(本形=定义源, 体织入stage1 4d剥)",
+   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "type": "exclude"
   },
   "0x0051c880": {
-   "name": "HideAll",
-   "source": "vtable_gap_fill_v1(from CCBParabolaWindow.json)",
-   "evidence_level": "chain_unified",
    "adjudication": "shared_impl",
-   "name_note": "C9级联正名20261116: slot3位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名HideAll(基类同槽); 原名Destroy=体读数命名 | 链约束统一20261117→void: HideAll三证(体对子物件slot3虚调渲染void+result未初始化+19+折叠载体无返回)+链多数void+override一致约束 | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
+   "evidence_level": "chain_unified",
    "flags": [
     "override"
    ],
+   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445c10(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)",
+   "name": "HideAll",
+   "name_note": "C9级联正名20261116: slot3位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名HideAll(基类同槽); 原名Destroy=体读数命名 | 链约束统一20261117→void: HideAll三证(体对子物件slot3虚调渲染void+result未初始化+19+折叠载体无返回)+链多数void+override一致约束 | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
    "override_of": "0x00445c10",
-   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445c10(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)"
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "source": "vtable_gap_fill_v1(from CCBParabolaWindow.json)"
   },
   "0x0051c9f0": {
-   "name": "Update",
-   "source": "vtable_gap_fill_v1(from CCBParabolaWindow.json)",
-   "evidence_level": "chain_unified",
    "adjudication": "shared_impl",
+   "evidence_level": "chain_unified",
+   "flags": [
+    "override"
+   ],
+   "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x0043bbc0(UIFrameWnd)注解签名匹配 2026-11-17 机械推导",
+   "name": "Update",
+   "name_note": " | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
+   "override_of": "0x0043bbc0",
    "sig_model": {
-    "return": "BOOL",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": null
+      "name": null,
+      "type": "int"
      },
      {
-      "type": "int",
-      "name": null
+      "name": null,
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "BOOL",
+    "varargs": false
    },
-   "name_note": " | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
+   "source": "vtable_gap_fill_v1(from CCBParabolaWindow.json)"
+  },
+  "0x0051ca50": {
+   "adjudication": "shared_impl",
+   "evidence_level": "chain_unified",
    "flags": [
     "override"
    ],
-   "override_of": "0x0043bbc0",
-   "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x0043bbc0(UIFrameWnd)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x0051ca50": {
+   "flags_evidence": "同名+同归一签名(int)+基槽0x00445e70(UIWnd)注解签名匹配 2026-11-17 机械推导",
    "name": "ShowClipped",
-   "source": "vtable_gap_fill_v1(from CCBParabolaWindow.json)",
-   "evidence_level": "chain_unified",
-   "adjudication": "shared_impl",
+   "name_note": "C9级联正名20261116: slot0位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名ShowClipped(基类同槽); 原名ToggleSlots=体读数命名 | L-TAILADDR定谳20261117: 返回型→void(体证据{'void_ish': 1}) | C9sig链统一20261117→void __thiscall(int nVal): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
+   "override_of": "0x00445e70",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nVal"
+      "name": "nVal",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    },
-   "name_note": "C9级联正名20261116: slot0位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名ShowClipped(基类同槽); 原名ToggleSlots=体读数命名 | L-TAILADDR定谳20261117: 返回型→void(体证据{'void_ish': 1}) | C9sig链统一20261117→void __thiscall(int nVal): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x00445e70",
-   "flags_evidence": "同名+同归一签名(int)+基槽0x00445e70(UIWnd)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ShowClipped): i"
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ShowClipped): i",
+   "source": "vtable_gap_fill_v1(from CCBParabolaWindow.json)"
   },
   "0x0051caa0": {
-   "name": "Render",
-   "source": "vtable_gap_fill_v1(from CCBParabolaWindow.json)",
-   "evidence_level": "chain_unified",
    "adjudication": "shared_impl",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": "; C2555链对齐(结构化sweep): B: 真override返回漂移(基void); 置信度中高(史前+基形式多数证据) | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
+   "evidence_level": "chain_unified",
    "flags": [
     "override"
    ],
+   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445cd0(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)",
+   "name": "Render",
+   "name_note": "; C2555链对齐(结构化sweep): B: 真override返回漂移(基void); 置信度中高(史前+基形式多数证据) | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
    "override_of": "0x00445cd0",
-   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445cd0(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)"
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "source": "vtable_gap_fill_v1(from CCBParabolaWindow.json)"
   }
  },
+ "name": "CCBParabolaWindow",
+ "note": " | dtor对治理20261121: 0x51c280 declaration_only",
  "vtables": [
   {
    "addr": "0x0057058c",
@@ -263,13 +271,5 @@
     }
    ]
   }
- ],
- "base_size": 72,
- "bases": [
-  {
-   "name": "UIFrameWnd",
-   "offset": 0
-  }
- ],
- "note": " | dtor对治理20261121: 0x51c280 declaration_only"
+ ]
 }

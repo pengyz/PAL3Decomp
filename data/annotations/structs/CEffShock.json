@@ -376,21 +376,20 @@
    "flags_evidence": "sig_model同名+同参数结构()+基槽0x00401800(CEffObj) 2026-11-17 机械推导(sig退役后纯结构化判定)"
   },
   "0x004d4de0": {
-   "name": "sub_4D3DC0_adjthunk",
-   "source": "[97 族注册 2026-10-17·裁决 A] adjustor thunk（sub ecx,imm8;jmp 0x004D3DC0）⇒ 目标名 sub_4D3DC0 继承+_adjthunk（零语义发明 ✓ 证据账目：体形 A 级+目标名注解面）",
+   "name": "UpdateTasks_4D3DC0",
+   "source": "[批次3尾巴 2026-12-01] adjustor（this-0x0C）跳 0x4d3dc0（CEffShock 任务推进）；companion=无。",
    "evidence_level": "A",
-   "declaration_only": true,
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
     "params": [],
     "varargs": false,
     "pending": false
-   }
+   },
+   "name_note": "this-0xC 调整 thunk：体 `4d4de0: 83 e9 0c (sub ecx,0xc); e9 .. jmp 0x4d3dc0`；目标 decomp `void __thiscall sub_4D3DC0(CEffShock*, float)`，体内 `m_fDeltaTime = nVal - m_fCurTime` 并按 m_pTask 推进帧/阈值 ⇒ UpdateTasks；机制词只留 source/name_note。"
   },
   "0x004d4df0": {
    "name": "dtor_thunk",
-   "declaration_only": true,
    "source": "修复 2026-10-17: 待 idapro decompile 定真名 + declaration_only",
    "evidence_level": "unverified",
    "sig_model": {
@@ -637,7 +636,7 @@
    "slots": [
     {
      "addr": "0x004d4de0",
-     "name": "sub_4D3DC0_adjthunk"
+     "name": "UpdateTasks_4D3DC0"
     },
     {
      "addr": "0x004c2850"

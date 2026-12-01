@@ -1,0 +1,149 @@
+{
+  "generated_at": "2026-11-30T09:12:00+08:00",
+  "commands": {
+    "pytest": {
+      "cmd": "pytest tests/test_naming_contract.py tests/test_apply_batch.py tests/test_check_conflicts.py tests/test_suggest_context.py -q",
+      "rc": 0,
+      "tail": "41 passed in 0.78s"
+    },
+    "apply_batch_dry": {
+      "cmd": "apply_batch.py --dry-run data/status/naming_batch3_packet_20261201.json",
+      "rc": 0,
+      "tail": "[plan] 无可落地条目（20 条全部为占位名/未裁决）；[dry-run] 未写入任何文件"
+    },
+    "check_conflicts_literal": {
+      "cmd": "check_conflicts.py --packet … --batch-name smoke",
+      "rc": 2,
+      "tail": "error: the following arguments are required: kind"
+    },
+    "check_conflicts_corrected": {
+      "cmd": "check_conflicts.py --packet … --batch-name smoke all",
+      "rc": 0,
+      "tail": "entries=13 block=0 warn=0"
+    },
+    "suggest_literal": {
+      "cmd": "suggest.py --limit 20",
+      "rc": 2,
+      "tail": "error: unrecognized arguments: --limit 20"
+    },
+    "suggest_default": {
+      "cmd": "suggest.py --top 20",
+      "rc": 1,
+      "tail": "KeyError: 'not_in_pdb_classes' (line 539 print_batch)"
+    },
+    "suggest_json": {
+      "cmd": "suggest.py --json --top 20",
+      "rc": 0,
+      "tail": "JSON 输出可解析"
+    },
+    "dashboard": {
+      "cmd": "baseline_dashboard.py",
+      "rc": 0,
+      "tail": "四条口径陷阱 + 无旧快照提示"
+    }
+  },
+  "contract_table": [
+    {
+      "file": "data/status/naming_batch3_packet_20261201.json",
+      "shape": "meta/landed_batches/packets/stats/summary",
+      "apply_dry": "RC0 plan0",
+      "conflicts": "RC0 entries=13 block=0",
+      "verdict": "吃得下"
+    },
+    {
+      "file": "data/status/naming_top20_packets_20261201.json",
+      "shape": "meta/packets",
+      "apply_dry": "RC0 plan0",
+      "conflicts": "RC0 entries=20 block=0",
+      "verdict": "吃得下"
+    },
+    {
+      "file": "data/status/naming_batch2_packets_20261201.json",
+      "shape": "meta/summary/packets",
+      "apply_dry": "RC0 plan0",
+      "conflicts": "RC0 entries=20 block=0",
+      "verdict": "吃得下"
+    },
+    {
+      "file": "data/status/name_evidence_plan_20261201.json",
+      "shape": "meta/current/gaps/means/toolchain_gap/estimate/priority/risks",
+      "apply_dry": "RC2 不是补丁规格",
+      "conflicts": "同一 load 入口拒收",
+      "verdict": "会拒收（预期）"
+    }
+  ],
+  "fixed_breaks": [
+    "#163 packets 适配：缺 type/source/name_note、candidate_name 空 → 显式 skip+[info]，不再 RC=2/3",
+    "旧 entries/batch_members 形状仍支持（单测）",
+    "多余字段仅 [info]",
+    "inferred_type 不冒充 type（冲突降为名称比对）"
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "missing": "check_conflicts 不读 packet.landed_batches，跨批同一成员二次改名不报错",
+      "impact": "第二批落地前无闸",
+      "fix": "load_packet 后把 landed_batches 的 (cls,offset) 并入已落地集合，命中 block；补丁前用每批开跑前人工对账兜底",
+      "status": "已核 grep=0"
+    },
+    {
+      "id": "G2",
+      "missing": "suggest 非 --json 输出崩（print_batch 读 meta['not_in_pdb_classes']，实际键 not_in_pdb_classes_tool）",
+      "impact": "人工选条入口不可用",
+      "fix": "改读 not_in_pdb_classes_tool（1 行）+ 冒烟单测",
+      "status": "已复现 RC=1"
+    },
+    {
+      "id": "G3",
+      "missing": "（已更正，不是缺口）apply_batch --rollback 已有 5 条单测覆盖",
+      "impact": "——",
+      "fix": "无需补；pytest -k rollback 5 passed",
+      "status": "已核（此前 grep 截断误判）"
+    },
+    {
+      "id": "G4",
+      "missing": "可复制命令与 CLI 不一致（--limit 不存在、kind 位置参数）",
+      "impact": "照抄 checklist 直接 RC=2",
+      "fix": "文档统一 --top/all，或加 --limit 别名/kind 默认值",
+      "status": "已实测 RC=2"
+    },
+    {
+      "id": "G5",
+      "missing": "apply 原子写失败分支无测试覆盖（无失败注入）",
+      "impact": "写盘中途异常路径无回归保护",
+      "fix": "注入异常跑一次，断言已替换文件还原",
+      "status": "未验证（grep _atomic_write_many tests/=0）"
+    }
+  ],
+  "max_batch": {
+    "safe": 10,
+    "first_batch": 10,
+    "basis": "工具侧：dry-run/apply 共用 build_plan+validate_entries；单批原子写；回滚5条单测覆盖（pytest -k rollback 5 passed）。G1 用每批开跑前人工 landed_batches 对账兜底，不折半；G5 只影响罕见异常路径，不构成折半理由"
+  },
+  "manual_steps": [
+    "候选定名（candidate_name 必须人裁）",
+    "语义冲突判定（同名不同类型仅名称级比对）",
+    "落地后 L1/替换率复核（不自动跑 match）",
+    "是否回滚的决策"
+  ],
+  "next_priority": {
+    "gap": "G1",
+    "reason": "影响面最大（防两批打同一成员）、成本最小（读已有 landed_batches + 一条单测）",
+    "then": "G2",
+    "note": "G3 已确认有测试；G5 可选收口"
+  },
+  "zero_landing": {
+    "annotations_dirty": [
+      "M globals.json（#166/#167 并发）",
+      "M structs/UISceneFrm.json（#166/#167 并发）",
+      "M structs/UISceneMap.json（#166/#167 并发）",
+      "?? archive/gbBinkVideo_retired_20261125.json（既存）"
+    ],
+    "note": "均非本卡产物；本卡未跑 apply/export/codegen/probe/match，未改注解与基线"
+  },
+  "doc": {
+    "path": "docs/audit/2026-12-02-naming-toolchain-smoke.md",
+    "lines": 88,
+    "sha256": "5f2935c5b452aff6c5554d4052e7f91da74e9d66a6ab5fac0eb058d16fdaef53"
+  }
+}

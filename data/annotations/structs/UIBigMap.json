@@ -540,6 +540,23 @@
     "pending": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(SetEntryVisible): int(int,int,int); 原注解2026-11-18 mangle硬真值定谳(HHH): int(int,int"
+  },
+  "0x004945c0": {
+   "name": "SetSelectedTab",
+   "evidence_level": "B",
+   "name_note": "[批次2b 20261201] 0x4945C0: mov [ecx+0x169],al; and eax,0xff; push 0; call 0x492E10(UIBigMap::SetEntryVisible); ret4; ecx=RoleStatePanel+0x2AFC0",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "unsigned __int8",
+      "name": "nTab"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
   }
  },
  "base_size": 72,

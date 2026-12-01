@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "task": "#171",
+    "generated_at": "2026-11-30T09:31:34+08:00",
+    "source": "data/annotations/globals.json + data/annotations/structs/*.json",
+    "excluded": "0x00dbaf10 g_UISceneMapDlg（#170 在改）",
+    "totals": {
+      "globals_entries": 2433,
+      "struct_typed": 43,
+      "struct_typed_with_size": 6,
+      "struct_typed_no_size": 37,
+      "mismatch": 1,
+      "non_struct_scalar": 2079,
+      "non_struct_array": 207,
+      "non_struct_pointer": 99,
+      "non_struct_complex": 4,
+      "non_struct_total": 2389,
+      "classification_rule": "结构型=type 为标识符且有同名 struct JSON；其余按 []→数组、*→指针、含 ( 或 const→复合、否则标量"
+    }
+  },
+  "mismatches": [
+    {
+      "address": "0x00dba260",
+      "name": "g_UIListBoxDlg",
+      "type": "UIListBox",
+      "global_binary_size": 1208,
+      "struct_binary_size": 72,
+      "delta": -1136,
+      "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真 | 窗口切片定谳20261120: 该地址=g_gamefrm(UIGameFrm)内部子对象窗口(布局锚点表精确互证: +0x290=UIListBox容器段)——IDA切片锚名, 非独立分配"
+    }
+  ],
+  "taxonomy": {
+    "A_需改": {
+      "count": 0,
+      "rule": "类型解析明确、结构体 binary_size 有 A/B 级证据、且无身份歧义",
+      "items": []
+    },
+    "B_形态问题": {
+      "count": 1,
+      "rule": "overlaps_with 为字符串而非数组（check 端 set(str) 永不匹配，同 #168 已修模式）",
+      "items": [
+        {
+          "address": "0x00dbb364",
+          "name": "g_CCBEditorInst",
+          "form": "overlaps_with='g_gamefrm'（字符串）",
+          "fix": "改为 ['g_gamefrm']",
+          "risk": "不改类型/尺寸，仅形态；不影响 check 门槛"
+        }
+      ],
+      "note": "0x00dba260 g_UIListBoxDlg 同形态，但主分类为 C"
+    },
+    "C_证据不足": {
+      "count": 38,
+      "rule": "尺寸无法比较（无 binary_size）或身份绑定未裁决",
+      "items": [
+        {
+          "address": "0x00dba260",
+          "name": "g_UIListBoxDlg",
+          "type": "UIListBox",
+          "global_binary_size": 1208,
+          "struct_binary_size": 72,
+          "why": "#127 结论：72=0x43dcd0(A级)但 0x43dfc0 另一类≥1208；UIListBox 这个名字绑哪一类仍未裁决。该 global 是 UIGameFrm+0x290 切片、实际对象宽 1208 与全局声明一致 ⇒ 不是尺寸文本笔误，先裁类型名/切片身份",
+          "next": "等 #170 落地后，按身份裁决结果改 type 或 binary_size（二选一）；同时把 overlaps_with 改数组"
+        },
+        {
+          "address": "0x005888a8",
+          "name": "g_CCBStageData",
+          "type": "tagCCBStageData",
+          "global_binary_size": null,
+          "struct_binary_size": null,
+          "why": "结构体型但没有 binary_size，无法比较；属缺字段而非写错",
+          "next": "是否补 binary_size 需先定该 global 的实际占位（tagCCBStageData 的 struct JSON 也未给 size）"
+        },
+        {
+          "address": "0x0058b260",
+          "name": "g_RoleSystemData",
+          "type": "tagRoleSystemData",
+          "global_binary_size": null,
+          "struct_binary_size": null,
+          "why": "同上：结构体型无 binary_size",
+          "next": "同上，先在 struct JSON 定 size 再补 global 文本"
+        }
+      ],
+      "no_size_entries": 37,
+      "no_size_examples": [
+        [
+          "0x005888a8",
+          "g_CCBStageData",
+          "tagCCBStageData"
+        ],
+        [
+          "0x0058b260",
+          "g_RoleSystemData",
+          "tagRoleSystemData"
+        ],
+        [
+          "0x005d4dac",
+          "g_EffMgrData",
+          "tagEffMgrData"
+        ],
+        [
+          "0x005d550c",
+          "stru_5D550C",
+          "Logger"
+        ],
+        [
+          "0x006ebfa0",
+          "g_VFileSystem",
+          "gbVFileSystem"
+        ]
+      ]
+    }
+  },
+  "overlap_with_inflight": {
+    "#170": [
+      "data/annotations/globals.json",
+      "data/annotations/structs/CG_UI.json"
+    ],
+    "note": "本卡只产 doc+JSON，不写 globals/structs"
+  }
+}

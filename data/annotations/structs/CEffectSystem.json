@@ -565,6 +565,21 @@
    },
    "evidence_level": "binary_dtor_call_target",
    "name_note": "[dtor对偶探针 20261122] 删除式存根 0x004c5d50 call@3 REL32 目标=本址(+0x20 邻接, 编译器配对语义铁证)——完全形补注(deleted-form 模型精化: 完全形缺失=注解缺口非 ABI 真相)"
+  },
+  "0x004c5850": {
+   "name": "Reset",
+   "name_note": "语义=Reset（#238 拆骨定名：0x4c5850 在 CEffectSystem 构造时初始化效果链并清零字段，两调用点均在 Create 内、ret 无 callee-cleanup；ABI=__thiscall 无显式参：入口 mov edx,ecx、0x4c5829/0x4c5935 call 前无 push、体尾 ret）。原被 skip 名册 between_std_methods/awaiting_signature 误排除，plan 行已改 decompile。",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "flags": [
+    "noinline"
+   ]
   }
  },
  "vtables": [

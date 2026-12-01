@@ -1,0 +1,317 @@
+{
+  "meta": {
+    "card": "#160",
+    "generated_at": "2026-12-01T03:34:00+08:00",
+    "packet": "data/status/naming_batch3_packet_20261201.json",
+    "packet_sha256": "9d4510528a4ad851730b78569b21819859b4dd5ba7b2aa915031409e9245ee14",
+    "packet_size": 39132
+  },
+  "tools": {
+    "apply_batch_help": "usage: apply_batch.py [-h] (--dry-run SPEC | --apply SPEC | --rollback BATCH_ID_OR_SHA | --rollback-sha SHA256) [--structs-dir STRUCTS_DIR] [--backup-root BACKUP_ROOT]",
+    "check_conflicts_help": "usage: check_conflicts.py [-h] --packet PACKET [--structs-dir STRUCTS_DIR] [--batch-name BATCH_NAME] {batch,against-repo,all}"
+  },
+  "dry_run": {
+    "on_152_packet": {
+      "rc": 2,
+      "stderr": "[error] 第 1 条缺字段: name, source, name_note；已派生 type<-inferred_type；candidate_name 为空，无法派生 name"
+    },
+    "adapter": {
+      "path": "/tmp/batch3_m_entries.json",
+      "note": "把 13 条 M 档映射成 entries（name=占位名、type=inferred_type）",
+      "rc": 0,
+      "plan_entries": 13,
+      "files": 8,
+      "wrote": "[dry-run] 未写入任何文件",
+      "finding": "plan 会把注解类型改成 inferred_type（如 float→“UIListBox（按值内嵌）”“指针（vtable 调用/空判）”），不是可编译 C 类型，只能证明工具可跑，不能当落地规格"
+    }
+  },
+  "conflicts": {
+    "on_152_packet": {
+      "rc": 3,
+      "stderr": "[ERROR] 取证包缺 entries/batch_members 字段：data/status/naming_batch3_packet_20261201.json"
+    },
+    "adapter_all": {
+      "rc": 0,
+      "entries": 13,
+      "batch_conflicts": 0,
+      "repo_block": 13,
+      "repo_warn": 5,
+      "summary": "summary: block=13 warn=5",
+      "scope": "13 条 M 档、8 个类；batch 内同偏移/同名互查，对库扫描 data/annotations/structs 全量；13 条阻断均为「同偏移同名但类型不同（对库）」，原因是适配器 type 用了 inferred_type 语义串"
+    }
+  },
+  "tri_state": {
+    "landable": 0,
+    "need_probe": 13,
+    "reject": 0,
+    "total": 13,
+    "vs_152": {
+      "N": 0,
+      "M": 13,
+      "K": 7,
+      "note": "与 #152 一致 N0/M13；K7 是 #152 已剔除条目，本次只对 M13 试跑，不含 K7"
+    }
+  },
+  "entries": [
+    {
+      "rank": 41,
+      "cls": "RenderTarget",
+      "offset": "0x2c",
+      "placeholder_name": "m_nTodo_02C",
+      "function_count": 4,
+      "tier": "T2",
+      "expected_value": 0.306,
+      "inferred_type": "UIListBox（按值内嵌）",
+      "width_match": null,
+      "a_level_verdict": "不成立",
+      "missing_evidence": [
+        "A级访问点（owner+this偏移同址指令）",
+        "可编译的 C 类型与宽度（inferred_type 是语义描述，不是 C 类型）",
+        "对象来源（构造/分配点）"
+      ],
+      "state": "缺探针"
+    },
+    {
+      "rank": 42,
+      "cls": "RoleStatePanel",
+      "offset": "0x2afd0",
+      "placeholder_name": "m_unk_0x2afd0",
+      "function_count": 4,
+      "tier": "T2",
+      "expected_value": 0.306,
+      "inferred_type": "指针（vtable 调用/空判）",
+      "width_match": null,
+      "a_level_verdict": "不成立",
+      "missing_evidence": [
+        "A级访问点（owner+this偏移同址指令）",
+        "可编译的 C 类型与宽度（inferred_type 是语义描述，不是 C 类型）",
+        "对象来源（构造/分配点）"
+      ],
+      "state": "缺探针"
+    },
+    {
+      "rank": 43,
+      "cls": "RoleSystem",
+      "offset": "0x7c",
+      "placeholder_name": "m_nTodo_7C",
+      "function_count": 4,
+      "tier": "T2",
+      "expected_value": 0.306,
+      "inferred_type": "指针（vtable 调用/空判）",
+      "width_match": null,
+      "a_level_verdict": "不成立",
+      "missing_evidence": [
+        "A级访问点（owner+this偏移同址指令）",
+        "可编译的 C 类型与宽度（inferred_type 是语义描述，不是 C 类型）",
+        "对象来源（构造/分配点）"
+      ],
+      "state": "缺探针"
+    },
+    {
+      "rank": 44,
+      "cls": "UI3DModelNode",
+      "offset": "0x5c",
+      "placeholder_name": "m_nTodo_05C",
+      "function_count": 4,
+      "tier": "T2",
+      "expected_value": 0.306,
+      "inferred_type": "1B 标志（0/1）",
+      "width_match": null,
+      "a_level_verdict": "不成立",
+      "missing_evidence": [
+        "A级访问点（owner+this偏移同址指令）",
+        "可编译的 C 类型与宽度（inferred_type 是语义描述，不是 C 类型）",
+        "对象来源（构造/分配点）"
+      ],
+      "state": "缺探针"
+    },
+    {
+      "rank": 45,
+      "cls": "UI3DModelNode",
+      "offset": "0xf0",
+      "placeholder_name": "m_nTodo_0F0",
+      "function_count": 4,
+      "tier": "T2",
+      "expected_value": 0.306,
+      "inferred_type": "指针（vtable 调用/空判）",
+      "width_match": null,
+      "a_level_verdict": "不成立",
+      "missing_evidence": [
+        "A级访问点（owner+this偏移同址指令）",
+        "可编译的 C 类型与宽度（inferred_type 是语义描述，不是 C 类型）",
+        "对象来源（构造/分配点）"
+      ],
+      "state": "缺探针"
+    },
+    {
+      "rank": 46,
+      "cls": "RoleStatePanel",
+      "offset": "0x174",
+      "placeholder_name": "m_unk_0x174",
+      "function_count": 3,
+      "tier": "T2",
+      "expected_value": 0.306,
+      "inferred_type": "未定",
+      "width_match": null,
+      "a_level_verdict": "不成立",
+      "missing_evidence": [
+        "A级访问点（owner+this偏移同址指令）",
+        "可编译的 C 类型与宽度（inferred_type 是语义描述，不是 C 类型）",
+        "对象来源（构造/分配点）"
+      ],
+      "state": "缺探针"
+    },
+    {
+      "rank": 47,
+      "cls": "SkillUI",
+      "offset": "0x3abd",
+      "placeholder_name": "m_unk_0x3ABD",
+      "function_count": 3,
+      "tier": "T2",
+      "expected_value": 0.306,
+      "inferred_type": "索引（下标）",
+      "width_match": null,
+      "a_level_verdict": "不成立",
+      "missing_evidence": [
+        "A级访问点（owner+this偏移同址指令）",
+        "可编译的 C 类型与宽度（inferred_type 是语义描述，不是 C 类型）",
+        "对象来源（构造/分配点）"
+      ],
+      "state": "缺探针"
+    },
+    {
+      "rank": 48,
+      "cls": "UI3DModelNode",
+      "offset": "0xf4",
+      "placeholder_name": "m_nTodo_0F4",
+      "function_count": 3,
+      "tier": "T2",
+      "expected_value": 0.306,
+      "inferred_type": "1B 标志（0/1）",
+      "width_match": null,
+      "a_level_verdict": "不成立",
+      "missing_evidence": [
+        "A级访问点（owner+this偏移同址指令）",
+        "可编译的 C 类型与宽度（inferred_type 是语义描述，不是 C 类型）",
+        "对象来源（构造/分配点）"
+      ],
+      "state": "缺探针"
+    },
+    {
+      "rank": 49,
+      "cls": "UITitle",
+      "offset": "0x7c",
+      "placeholder_name": "m_nTodo_07C",
+      "function_count": 3,
+      "tier": "T2",
+      "expected_value": 0.306,
+      "inferred_type": "UIPushButton（按值内嵌）",
+      "width_match": null,
+      "a_level_verdict": "不成立",
+      "missing_evidence": [
+        "A级访问点（owner+this偏移同址指令）",
+        "可编译的 C 类型与宽度（inferred_type 是语义描述，不是 C 类型）",
+        "对象来源（构造/分配点）"
+      ],
+      "state": "缺探针"
+    },
+    {
+      "rank": 50,
+      "cls": "ScriptVM",
+      "offset": "0xa8",
+      "placeholder_name": "m_nTodo_0A8",
+      "function_count": 2,
+      "tier": "T2",
+      "expected_value": 0.306,
+      "inferred_type": "未定",
+      "width_match": null,
+      "a_level_verdict": "不成立",
+      "missing_evidence": [
+        "A级访问点（owner+this偏移同址指令）",
+        "可编译的 C 类型与宽度（inferred_type 是语义描述，不是 C 类型）",
+        "对象来源（构造/分配点）"
+      ],
+      "state": "缺探针"
+    },
+    {
+      "rank": 51,
+      "cls": "UIScenePanel",
+      "offset": "0x2b60",
+      "placeholder_name": "m_nTodo_2B60",
+      "function_count": 2,
+      "tier": "T2",
+      "expected_value": 0.306,
+      "inferred_type": "1B 标志（0/1）",
+      "width_match": null,
+      "a_level_verdict": "不成立",
+      "missing_evidence": [
+        "A级访问点（owner+this偏移同址指令）",
+        "可编译的 C 类型与宽度（inferred_type 是语义描述，不是 C 类型）",
+        "对象来源（构造/分配点）"
+      ],
+      "state": "缺探针"
+    },
+    {
+      "rank": 52,
+      "cls": "UIScenePanel",
+      "offset": "0x2b6c",
+      "placeholder_name": "m_nTodo_11116",
+      "function_count": 2,
+      "tier": "T2",
+      "expected_value": 0.306,
+      "inferred_type": "UIPushButton（按值内嵌）",
+      "width_match": null,
+      "a_level_verdict": "不成立",
+      "missing_evidence": [
+        "A级访问点（owner+this偏移同址指令）",
+        "可编译的 C 类型与宽度（inferred_type 是语义描述，不是 C 类型）",
+        "对象来源（构造/分配点）"
+      ],
+      "state": "缺探针"
+    },
+    {
+      "rank": 53,
+      "cls": "UIScenePanel",
+      "offset": "0x2c2c",
+      "placeholder_name": "m_nTodo_11308",
+      "function_count": 2,
+      "tier": "T2",
+      "expected_value": 0.306,
+      "inferred_type": "UIPushButton（按值内嵌）",
+      "width_match": null,
+      "a_level_verdict": "不成立",
+      "missing_evidence": [
+        "A级访问点（owner+this偏移同址指令）",
+        "可编译的 C 类型与宽度（inferred_type 是语义描述，不是 C 类型）",
+        "对象来源（构造/分配点）"
+      ],
+      "state": "缺探针"
+    }
+  ],
+  "cheapest_three": [
+    {
+      "cls": "UI3DModelNode",
+      "offset": "0x5c",
+      "probe": "grep -nE \"cmp byte ptr \\[e[a-z]+\\+0x5c\\],0|mov byte ptr \\[e[a-z]+\\+0x5c\\]\" data/status/_disasm_cache.txt",
+      "read": "asm/pal3/decomp/UI3DModelNode_*.json 现有 cmp/赋值行",
+      "why": "同族 0xf4 可同批一次扫完",
+      "next": "命中即补 1B 标志 A 级判据，进下一批"
+    },
+    {
+      "cls": "RoleSystem",
+      "offset": "0x7c",
+      "probe": "grep -nE \"mov \\[e[a-z]+\\+0x7c\\], ?e?ax|lea e[a-z]+, \\[e[a-z]+\\+0x7c\\]\" data/status/_disasm_cache.txt",
+      "read": "data/status/_disasm_cache.txt + asm/pal3/decomp/RoleSystem_*.json",
+      "why": "source 已给 45 站调用与三槽写，只差一条 this+0x7c 写点",
+      "next": "写点命中即补指针类型/对象来源"
+    },
+    {
+      "cls": "UIScenePanel",
+      "offset": "0x2b60",
+      "probe": "grep -nE \"cmp byte ptr \\[e[a-z]+\\+0x2b60\\],0|mov byte ptr \\[e[a-z]+\\+0x2b60\\]\" data/status/_disasm_cache.txt",
+      "read": "data/status/_disasm_cache.txt + asm/pal3/decomp/UIScenePanel_*.json",
+      "why": "ida_gap_2refs 已锁定引用，只差访问宽度",
+      "next": "byte 读写命中即补 1B 标志"
+    }
+  ]
+}

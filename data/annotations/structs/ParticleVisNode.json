@@ -43,7 +43,6 @@
   },
   "0x0052b9e0": {
    "name": "_todo_52B9E0",
-   "declaration_only": true,
    "source": "修复 2026-10-17: 待 idapro decompile 定真名 + declaration_only",
    "evidence_level": "unverified",
    "sig_model": {
@@ -57,7 +56,6 @@
   },
   "0x0052ba00": {
    "name": "_todo_52BA00",
-   "declaration_only": true,
    "source": "修复 2026-10-17: 待 idapro decompile 定真名 + declaration_only",
    "evidence_level": "unverified",
    "sig_model": {
@@ -70,8 +68,7 @@
    "name_note": " | 债清偿定谳20261121: compiler_regen——浮点×2编译器桩 (probe23函数头验证+probe24就地反编译)"
   },
   "0x00542108": {
-   "name": "ParticleVisNode_adjthunk_2108",
-   "declaration_only": true,
+   "name": "Render_542108",
    "source": "修复 2026-10-17: thunk 地址注册（5c 制式 _adjthunk）+ declaration_only",
    "evidence_level": "unverified",
    "sig_model": {
@@ -83,8 +80,7 @@
    }
   },
   "0x005420f6": {
-   "name": "ParticleVisNode_adjthunk_20F6",
-   "declaration_only": true,
+   "name": "Attach_5420f6",
    "source": "修复 2026-10-17: thunk 地址注册（5c 制式 _adjthunk）+ declaration_only",
    "evidence_level": "unverified",
    "sig_model": {
@@ -96,8 +92,7 @@
    }
   },
   "0x005420f0": {
-   "name": "ParticleVisNode_adjthunk_20F0",
-   "declaration_only": true,
+   "name": "Update_5420f0",
    "source": "修复 2026-10-17: thunk 地址注册（5c 制式 _adjthunk）+ declaration_only",
    "evidence_level": "unverified",
    "sig_model": {
@@ -109,8 +104,7 @@
    }
   },
   "0x005420e4": {
-   "name": "TextureLib_adjthunk_20E4",
-   "declaration_only": true,
+   "name": "GetBoundSphere_5420e4",
    "source": "修复 2026-10-17: thunk 地址注册（5c 制式 _adjthunk）+ declaration_only",
    "evidence_level": "unverified",
    "sig_model": {
@@ -140,8 +134,7 @@
    "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
   },
   "0x005420ea": {
-   "name": "TextureLib_adjthunk_20EA",
-   "declaration_only": true,
+   "name": "Reset_5420ea",
    "source": "修复 2026-10-17: thunk 地址注册（5c 制式 _adjthunk）+ declaration_only",
    "evidence_level": "unverified",
    "sig_model": {
@@ -167,7 +160,7 @@
    "sig_note": "2026-11-18 mangle硬真值全量定谳(TextureLib_adjthunk_20EA): int(int,int,int,int); 原注解无"
   },
   "0x005420fc": {
-   "name": "ParticleVisNode_adjthunk_20FC",
+   "name": "AttachSelf_5420fc",
    "source": "C7_backfill 20261115: 自有槽缺条目(定义路由断链), 名签=槽位契约",
    "evidence_level": "binary_vtable_slot",
    "name_note": "槽链传播: 同址语义名(ParticleVisNode_adjthunk_20FC)沿override链正名",
@@ -178,8 +171,7 @@
     "varargs": false,
     "pending": false
    },
-   "restore_note": "2026-11-17 T1b事故恢复: owner条目误删后还原; HEAD恢复+退役字段剥离",
-   "declaration_only": true
+   "restore_note": "2026-11-17 T1b事故恢复: owner条目误删后还原; HEAD恢复+退役字段剥离"
   }
  },
  "vtables": [
@@ -193,31 +185,31 @@
     },
     {
      "addr": "0x00542108",
-     "name": "ParticleVisNode_adjthunk_2108"
+     "name": "Render_542108"
     },
     {
      "addr": "0x00542102",
-     "name": "SceneVisNode_adjthunk_2102"
+     "name": "RenderShadowVolume_542102"
     },
     {
      "addr": "0x005420fc",
-     "name": "ParticleVisNode_adjthunk_20FC"
+     "name": "AttachSelf_5420fc"
     },
     {
      "addr": "0x005420f6",
-     "name": "ParticleVisNode_adjthunk_20F6"
+     "name": "Attach_5420f6"
     },
     {
      "addr": "0x005420f0",
-     "name": "ParticleVisNode_adjthunk_20F0"
+     "name": "Update_5420f0"
     },
     {
      "addr": "0x005420ea",
-     "name": "TextureLib_adjthunk_20EA"
+     "name": "Reset_5420ea"
     },
     {
      "addr": "0x005420e4",
-     "name": "TextureLib_adjthunk_20E4"
+     "name": "GetBoundSphere_5420e4"
     },
     {
      "addr": "0x005420de",

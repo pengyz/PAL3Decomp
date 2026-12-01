@@ -391,7 +391,7 @@ def iter_type_refs(refs_out, refgraph):
                                         'globals.json'), encoding='utf-8'))
         for addr, e in g.items():
             t = e.get('type')
-            if isinstance(t, str) and t and t != 'skip':
+            if isinstance(t, str) and t and t not in ('skip', 'exclude'):
                 refs_out.append(('globals', addr, 'type', t,
                                  classify_kind(t)))
     except (OSError, json.JSONDecodeError):
@@ -458,7 +458,7 @@ class Resolver:
                                       'value')
             return
         s = str(t or '').strip()
-        if not s or s == 'skip':
+        if not s or s in ('skip', 'exclude'):
             return
         s = re.sub(r'\s*&\s*$', '', s)   # 引用尾剥除(FP参数模板形实证)
         if not s:

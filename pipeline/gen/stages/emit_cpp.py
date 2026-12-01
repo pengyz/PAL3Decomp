@@ -903,31 +903,30 @@ def generate_class_cpp(cls_name, methods):
     transformed_methods = []
     # 本输出文件共享的 stub 去重集合（同一签名只发射一次定义，避免 C2084/C2371/C2556）
     _stub_reg = set()
+    # [declaration_only #212] 唯一数据源=plan 迁移字段；legacy 分支仅同窗口对照
+    try:
+        _decl_addrs = store.plan.declaration_only_addrs()
+    except Exception:
+        _decl_addrs = set()
     for m in methods:
         # [declaration_only 尊重 2026-11-15] 体借用垃圾(collect已置空code) → 跳过定义发射,
         # 头声明由 emit_headers 常规产出 (证据: 0x4C2640系4文件len全同=体借用实证)
         if not (m.get('code') or '').strip():
             continue
-        # [declaration_only 2026-11-15] 注解标记不发cpp定义
-        if m.get('declaration_only'):
-            continue
-        # [declaration_only 2026-11-15] 查注解决定是否跳过cpp定义
+        # [declaration_only #212] 注解标记不发cpp定义（plan 集合查址，不再读注解文件）
         _addr_key = m.get('addr', '')
-        if _addr_key:
-            try:
-                _ann_dp = os.path.normpath(os.path.join(
-                    os.path.dirname(os.path.abspath(__file__)), '..', '..', '..',
-                    'data', 'annotations', 'structs', cls_name + '.json'))
-                _ann_do = json.load(open(_ann_dp, encoding='utf-8')).get('methods', {}).get(_addr_key, {}).get('declaration_only')
-                if _ann_do:
-                    continue
-            except Exception:
-                pass
-        if cls_name=='CameraCtrl' and '~' in str(m.get('method')):
-            print('[DBG-CAM]', m.get('addr'), repr(m.get('method')), 'flags=', _ida_flags_for(cls_name, m.get('addr','')), 'code前80:', repr((m.get('code') or '')[:80]))
+        try:
+            _addr_norm = '0x%08x' % int(_addr_key, 16) if _addr_key else ''
+        except (ValueError, TypeError):
+            _addr_norm = ''
+        if _addr_norm and _addr_norm in _decl_addrs:
+            continue
+        _mflags = list(dict.fromkeys(
+            (_ida_flags_for(cls_name, m.get('addr', '')) or [])
+            + _ann_flags_for(cls_name, m.get('addr', ''))))
         ctx = make_context(cls_name, m['method'], sig=m.get('sig', ''),
                            stub_registry=_stub_reg,
-                           flags=_ida_flags_for(cls_name, m.get('addr', '')))
+                           flags=_mflags)
         code = _apply_lvar_overrides(m['code'].strip(), m['addr'])
         code = run_transforms(code, ctx)
         code = rewrite_memberfn_slot_assignments(code)   # [T9] memfnptr 槽赋值
@@ -1035,14 +1034,27 @@ def generate_class_cpp(cls_name, methods):
 
     content = '\n'.join(lines)
 
-    # [sig_model int 参数接收函数名 2026-11-18] hexrays 渲染函数地址为
-    #   限定名(如 CCBStage::CalcFacingAngle), 但 sig_model 该参数类型=int
-    #   → MSVC6 不允许隐式转换 → C2664。修: 加 (int) cast(原始源码本有的
-    #   显式转换, hexrays 渲染省略)。判据: 限定名含:: 且 sig_model 参数=int。
-    #   当前仅 GetProperCurAction(后续同型按此规则扩展)。
-    _cc = re.compile(r'(GetProperCurAction\()((?:CCBStage::|CCBRoleState::)\w+)([,)])')
-    if _cc.search(content):
-        content = _cc.sub(r'\1(int)\2\3', content)
+    # [#246 数据化] PMF 地址实参→int 形参的显式 cast。
+    #   规则与证据在 pipeline/gen/hardcode_policies.json 的 pmf_address_to_int_param，
+    #   代码侧只按「实参是已知成员函数地址 + 被调函数首参为 int」通用判定，
+    #   不再出现具体被调名/类名。
+    import hardcode_policies as _hp
+    _pmf_rule = _hp.pmf_cast_rule()
+    if _pmf_rule:
+        _method_keys = set(store.method_sigs)
+        def _first_param_is_int(_sig):
+            _m = re.search(r'\(\s*([^,)]+)', _sig or '')
+            if not _m:
+                return False
+            _t = re.sub(r'\b(const|volatile|struct|class|unsigned|signed)\b', ' ', _m.group(1)).strip()
+            return _t in ('int',) or _t.endswith(' int')
+        def _pmf_sub(_m):
+            _callee, _arg, _tail = _m.group(1), _m.group(2), _m.group(3)
+            _sig = store.method_sigs.get(_arg) or store.method_sigs.get(_callee) or ''
+            if _arg in _method_keys and _first_param_is_int(_sig):
+                return '%s(%s%s%s' % (_callee, _pmf_rule.get('cast', ''), _arg, _tail)
+            return _m.group(0)
+        content = re.sub(r'([A-Za-z_]\w*)\s*\(\s*([A-Za-z_]\w*::[A-Za-z_]\w*)\s*([,)])', _pmf_sub, content)
 
     if '_Tidy(' in content:                 # [T9] 私有成员访问面 workaround
         content = _STRING_PRIVATE_HACK + content
@@ -1111,16 +1123,9 @@ def generate_free_funcs_cpp(funcs, atexit_aliases=None):
     # [declaration_only 尊重 2026-11-21] functions.json 的 declaration_only=true 条目
     #   不发定义体(头声明走 fwd-decl 通道)——StartCombat 0x4074c0 体借用双定义 C2084 实证:
     #   functions.json 2026-10-16 已注册 declaration_only(体借用垃圾防波堤), 自由函数发射器未消费。
-    _fn_decl_only = set()
+    # [declaration_only #212] 唯一数据源=plan 迁移字段；legacy 分支仅同窗口对照
     try:
-        import annotation_view as _av
-        _fns = _av.load_annotation_json('functions.json', store=store) or {}
-        for _ka, _ev in _fns.items():
-            if isinstance(_ev, dict) and _ev.get('declaration_only'):
-                try:
-                    _fn_decl_only.add('0x%08X' % int(_ka, 16))
-                except (ValueError, TypeError):
-                    pass
+        _fn_decl_only = store.plan.declaration_only_addrs()
     except Exception:
         _fn_decl_only = set()
     def _is_skipped(f):
@@ -1131,7 +1136,7 @@ def generate_free_funcs_cpp(funcs, atexit_aliases=None):
             return False
         _k = ('0x%08X' % _ai).lower()  # [KEYCASE 20261123] skip键已规范小写, 查找侧归一
         _e = _fn_skip.get(_k)
-        if _e and _e.get('type') == 'skip':
+        if _e and _e.get('type') in ('skip', 'exclude'):
             return True
         return _k in _fn_decl_only
     funcs = [f for f in funcs if not _is_skipped(f)]
@@ -1223,11 +1228,19 @@ def _emit_free_functions_header(store, header_dir):
                      'WPARAM', 'LPARAM', 'LRESULT', 'LCID',
                      'INT_PTR', 'UINT_PTR', 'LONG_PTR', 'ULONG_PTR', 'DWORD_PTR',
                      '__int8', '__int16', '__int32', '__int64',
-                     'unsigned __int8', 'unsigned __int16', 'unsigned __int32', 'unsigned __int64'}
+                     'unsigned __int8', 'unsigned __int16', 'unsigned __int32', 'unsigned __int64',
+                     # MSVC 内建/向量/编译器内部类型（class 前置=必然 C2371）
+                     '__m64', '__m128', '__m128d', '__m128i', '_PMD', '_ThrowInfo'}
     fwd_types = set()
     for fname, decl in store.free_func_sigs.items():
         for m in re.finditer(r'\b(\w+)\s*\*', decl):
             t = m.group(1)
+            # [#246 数据化] 伪类型→真类型映射读 hardcode_policies.json
+            #   （原写死 stdiobuf；emit_headers 声明侧同表）。
+            import hardcode_policies as _hp
+            _alias = _hp.type_aliases()
+            if t in _alias:
+                t = _alias[t]
             if t not in _SYSTEM_TYPES:
                 fwd_types.add(t)
     # [C2371修 2026-11-17] POD标量typedef型排除（scalar_typedefs.h已有typedef,
@@ -1248,15 +1261,17 @@ def _emit_free_functions_header(store, header_dir):
         from pipeline.gen import annotation_view as _av_ff
     _ff_emitted = []
     for t in sorted(fwd_types):
-        _dom, _ = _reg_ff.resolve(t)
-        if _dom == 'external':
-            if _reg_ff.external_kind(t) in ('typedef', 'macro', 'enum'):
+        # [C2371修 #223] 只有 annotation 里确实是类（struct_by_class 非 None）才发
+        # `class X;`。IID/_ThrowInfo 是 Windows SDK typedef（registry external），
+        # __m64 是 MSVC 内建——它们已由 prelude/ida_defs 提供，再 class 前置即
+        # redefinition C2371（188 单元首因）。非类/未知名一律不发，未知入裁决队列。
+        if _av_ff.struct_by_class(t) is None:
+            _dom, _ = _reg_ff.resolve(t)
+            if _dom == 'external':
                 continue
-        elif (_av_ff.struct_by_class(t) is None
-              and _reg_ff.header_for(t) is None
-              and t not in _ida_known_ff()):
-            _adjudicate_type(t, 'free_functions.h', sample='free-func decl')
-            continue   # 未知名: 裁决队列, 不静默前置
+            if t not in _ida_known_ff():
+                _adjudicate_type(t, 'free_functions.h', sample='free-func decl')
+                continue
         _ff_emitted.append(t)
         h_lines.append('class %s;' % t)
     if _ff_emitted:
@@ -1264,15 +1279,55 @@ def _emit_free_functions_header(store, header_dir):
     # [作用域限定声明守卫 2026-11-14] `Class::Method(...)` 形的类外成员声明
     # = 非法C++(C2653/C2039) —— free_functions.h 只发真自由函数。
     # 限定名函数 = 方法错归属(collect按显示名路由, sig类域泄漏) → 跳过+计数。
+    # [varargs 发射 2026-12-03·#207] sm_text() 只读 sig_model.params、忽略
+    # varargs 字段 ⇒ 零参 varargs 函数被 free_sig_decl 渲染成 `(void)`。
+    # 证据锚：0x00540B20 UIInitSystem（sig_model.varargs=true、params=[]；
+    # 调用点各 5 实参、被调体 0x540B3B/0x540B4D 读 [esp+0x38]/[esp+0x44]）。
+    # 仅对「varargs=true 且 params 为空」的注解条目把 `(void)` 改写为
+    # `(...)`，不动有具名参数的函数（C++ 要求具名参数在前，混排须重排参数表）。
+    _varargs_names = set()
+    try:
+        import annotation_view as _av_va
+    except ImportError:
+        from pipeline.gen import annotation_view as _av_va
+    for _va_addr, _va_info in (_av_va.load_annotation_json('functions.json', store=store) or {}).items():
+        if not isinstance(_va_info, dict):
+            continue
+        _va_sm = _va_info.get('sig_model') or {}
+        if _va_sm.get('varargs') and not _va_sm.get('params'):
+            _va_name = str(_va_info.get('name') or '').strip()
+            if _va_name:
+                _varargs_names.add(_va_name)
+    # [P0 #223] 排除集（plan payload 1909）里的函数不发声明的唯一入口：
+    # #212 删掉 skip/declaration_only 副本后，这些 decomp 名（sub_*/stdiobuf 族）
+    # 重新进入 free_func_sigs；定义侧已由 _fn_skip 过滤，头侧若不过滤 →
+    # 无类型名的垃圾声明 + fwd 类型（C2501/C2086/C2556 群）。
+    try:
+        _skip_names = {v.get('name') for v in (_av_ff.skip_functions(store=store) or {}).values()
+                       if isinstance(v, dict) and v.get('name')}
+    except Exception:
+        _skip_names = set()
     _scoped_skipped = 0
+    _skip_decl = 0
     for fname, decl in sorted(store.free_func_sigs.items()):
+        if fname in _skip_names:
+            _skip_decl += 1
+            continue
+        import hardcode_policies as _hp_sd
+        for _old_t, _new_t in _hp_sd.type_aliases().items():
+            if _old_t in str(decl):
+                decl = str(decl).replace(_old_t + ' *', _new_t + ' *').replace(_old_t, _new_t)
         if re.search(r'\b\w+::\w+\s*\(', str(decl)) and not str(decl).strip().startswith('//'):
             _scoped_skipped += 1
             continue
+        if fname in _varargs_names:
+            decl = re.sub(r'\(\s*void\s*\)', '(...)', str(decl))
         h_lines.append('%s;' % decl)
     h_lines.append('')
     if _scoped_skipped:
         print('[free_functions.h] 跳过作用域限定声明 %d 条(方法错归属, C2653守卫)' % _scoped_skipped)
+    if _skip_decl:
+        print('[free_functions.h] 跳过 plan 排除集声明 %d 条(#223)' % _skip_decl)
     content = '\n'.join(h_lines)
     canonical = store.project_root / 'pal3' / 'src' / 'free_functions.h'
     targets = [canonical]
@@ -1363,6 +1418,32 @@ def _flush_adjudication_queue():
 # [N18 2026-11-19] ida_structs flags 通道——export 盖章的注解复制(单向流合法),
 # 与直读 data/annotations 划清界限; 缓存一次加载。
 _IDA_STRUCTS_FLAGS_CACHE = None
+def _ann_flags_for(cls_name, addr):
+    """注解 methods[addr].flags（数据驱动通道）；经 annotation_view 单读点加载。
+    ida_structs 的 flags 不保证携带注解新词（#235 实测 noinline 未透传），
+    故这里直接读注解文件——与 _ida_flags_for 合并，供 noinline 等通用 flag 消费。"""
+    global _ANN_FLAGS_CACHE
+    try:
+        _ANN_FLAGS_CACHE
+    except NameError:
+        _ANN_FLAGS_CACHE = {}
+    key = (cls_name, str(addr).lower())
+    if key in _ANN_FLAGS_CACHE:
+        return _ANN_FLAGS_CACHE[key]
+    flags = []
+    try:
+        import annotation_view as _av
+        _p = os.path.join(_av.structs_dir(store), '%s.json' % cls_name)
+        _d = _av.load_struct(_p)
+        _m = (_d or {}).get('methods', {}).get(str(addr))
+        if isinstance(_m, dict):
+            flags = list(_m.get('flags') or [])
+    except Exception:
+        flags = []
+    _ANN_FLAGS_CACHE[key] = flags
+    return flags
+
+
 def _ida_flags_for(cls_name, addr):
     global _IDA_STRUCTS_FLAGS_CACHE
     if _IDA_STRUCTS_FLAGS_CACHE is None:

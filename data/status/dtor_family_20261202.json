@@ -1,0 +1,279 @@
+{
+ "schema": "dtor-family-adjudication/v1",
+ "generated": "2026-12-02",
+ "scope": "#182 9 条 dtor 族（7 族 + 2 单删除/调整 thunk 形）",
+ "families": [
+  {
+   "cls": "PalScriptBlendTimer",
+   "pair": true,
+   "deleting": "0x00434d50",
+   "complete": "0x00411ba0",
+   "complete_body": "mov [ecx],0x56a9c0; ret（vptr 复位桩，无成员释放）",
+   "verdict": "定义源标 declaration_only",
+   "reason": "完整形 body 存在且=411ba0；deleting 形=编译器产物",
+   "frozen_delta": 0,
+   "deleting_identity": {
+    "va": "0x434d50",
+    "size": 30,
+    "ann_class": "PalScriptBlendTimer",
+    "ann_kind": "deleting_dtor",
+    "flags": [
+     "dtor",
+     "deleting"
+    ],
+    "slot_verified": true
+   },
+   "complete_identity": {
+    "va": "0x411ba0",
+    "size": 7,
+    "ann_class": "PalScriptBlendTimer",
+    "ann_kind": "complete_dtor",
+    "flags": [
+     "dtor"
+    ],
+    "slot_verified": false
+   }
+  },
+  {
+   "cls": "CEffectSystem",
+   "pair": true,
+   "deleting": "0x004c5d50",
+   "complete": "0x004c5d70",
+   "complete_body": "mov [ecx],0x56f824; jmp 0x4c5de0（清 0x1801c 字节 rep stosd）",
+   "verdict": "定义源标 declaration_only",
+   "reason": "完整形体存在（真实成员释放）",
+   "frozen_delta": 0,
+   "deleting_identity": {
+    "va": "0x4c5d50",
+    "size": 30,
+    "ann_class": "CEffectSystem",
+    "ann_kind": "deleting_dtor",
+    "flags": [
+     "dtor",
+     "deleting"
+    ],
+    "slot_verified": true
+   },
+   "complete_identity": {
+    "va": "0x4c5d70",
+    "size": 11,
+    "ann_class": "CEffectSystem",
+    "ann_kind": "complete_dtor",
+    "flags": [
+     "dtor"
+    ],
+    "slot_verified": false
+   }
+  },
+  {
+   "cls": "CPK",
+   "pair": false,
+   "deleting": "0x0053c2b0",
+   "complete": "0x0053c2d0",
+   "complete_body": "SEH+写 vptr 0x570a04、call 0x53c420、释放 [esi+0xe01cc]/[esi+0x10]（=??1strstreambuf@std@@）",
+   "verdict": "需 IDA 探针",
+   "reason": "所谓完整形=CRT 的 std::strstreambuf dtor，skip_functions 已登记 0x0053c2d0；给 CPK 补该条会触发真双注 ERROR（实测 1 new）。CPK@0x53c2b0 归属待核",
+   "frozen_delta": null,
+   "deleting_identity": {
+    "va": "0x53c2b0",
+    "size": 30,
+    "ann_class": "CPK",
+    "ann_kind": "deleting_dtor",
+    "flags": [
+     "dtor",
+     "deleting"
+    ],
+    "slot_verified": true
+   },
+   "complete_identity": {
+    "va": "0x53c2d0",
+    "size": null,
+    "ann_class": null,
+    "ann_kind": null,
+    "flags": [],
+    "slot_verified": null
+   }
+  },
+  {
+   "cls": "CScreenModeNode",
+   "pair": true,
+   "deleting": "0x0053d3d0",
+   "complete": "0x0053d3f0",
+   "complete_body": "SEH 体 111B（0x53d3f0..0x53d45e）",
+   "verdict": "定义源标 declaration_only",
+   "reason": "完整形体存在",
+   "frozen_delta": 0,
+   "deleting_identity": {
+    "va": "0x53d3d0",
+    "size": 30,
+    "ann_class": "CScreenModeNode",
+    "ann_kind": "deleting_dtor",
+    "flags": [
+     "dtor",
+     "deleting"
+    ],
+    "slot_verified": true
+   },
+   "complete_identity": {
+    "va": "0x53d3f0",
+    "size": 111,
+    "ann_class": "CScreenModeNode",
+    "ann_kind": "complete_dtor",
+    "flags": [
+     "dtor"
+    ],
+    "slot_verified": false
+   }
+  },
+  {
+   "cls": "CCBPanelSlot",
+   "pair": false,
+   "deleting": "0x004431b0",
+   "complete": "0x004431d0",
+   "complete_body": "mov [ecx],0x56ae2c; jmp 0x442e80（基类 dtor 链）",
+   "verdict": "需 IDA 探针",
+   "reason": "完整形存在但 identity 记成 UIFrameWnd method（0x4431d0 size11）⇒ 共享基类体，补条目前要先裁归属",
+   "frozen_delta": null,
+   "deleting_identity": {
+    "va": "0x4431b0",
+    "size": 30,
+    "ann_class": "CCBPanelSlot",
+    "ann_kind": "deleting_dtor",
+    "flags": [
+     "dtor",
+     "deleting"
+    ],
+    "slot_verified": true
+   },
+   "complete_identity": {
+    "va": "0x4431d0",
+    "size": 11,
+    "ann_class": "UIFrameWnd",
+    "ann_kind": "method",
+    "flags": [],
+    "slot_verified": false
+   }
+  },
+  {
+   "cls": "UICaption",
+   "pair": true,
+   "deleting": "0x00450370",
+   "complete": "0x00450390",
+   "complete_body": "写 0x56b0e0/0x56b0d4/0x56a9c0 三个 vptr 后 jmp 0x43bbb0（34B）",
+   "verdict": "需 IDA 探针",
+   "reason": "完整形存在但 identity 记成 UIWnd method ⇒ 疑似 ICF 共享体；adjthunk 0x004506c0 可单独标 declaration_only",
+   "frozen_delta": null,
+   "deleting_identity": {
+    "va": "0x450370",
+    "size": 30,
+    "ann_class": "UICaption",
+    "ann_kind": "complete_dtor",
+    "flags": [
+     "dtor"
+    ],
+    "slot_verified": false
+   },
+   "complete_identity": {
+    "va": "0x450390",
+    "size": 34,
+    "ann_class": "UIWnd",
+    "ann_kind": "method",
+    "flags": [],
+    "slot_verified": false
+   }
+  },
+  {
+   "cls": "UICursor",
+   "pair": true,
+   "deleting": "0x00541e40",
+   "complete": "0x00541e03",
+   "complete_body": "SEH 体 19 行：写 vptr 0x570a98、释放 [esi+0xc]、call 0x55525e",
+   "verdict": "需 IDA 探针",
+   "reason": "完整形体存在（另一具 0x541fa1），但两个 complete 地址都不在 function_identity（size=None）⇒ 先补身份再标",
+   "frozen_delta": null,
+   "deleting_identity": {
+    "va": "0x541e40",
+    "size": 28,
+    "ann_class": "UICursor",
+    "ann_kind": "complete_dtor",
+    "flags": [
+     "dtor"
+    ],
+    "slot_verified": false
+   },
+   "complete_identity": {
+    "va": "0x541e03",
+    "size": null,
+    "ann_class": null,
+    "ann_kind": null,
+    "flags": [],
+    "slot_verified": null
+   }
+  },
+  {
+   "cls": "CEffObj",
+   "pair": false,
+   "deleting": "0x004c0620",
+   "complete": null,
+   "complete_body": "无独立完整形：删除形体内联（写 vptr 0x56f62c 后 operator delete），size32",
+   "verdict": "改 flags 形态",
+   "reason": "族内唯一形态=删除式 ⇒ 按 2026-11-21 deleted-form ABI 可作合法定义源；移除 declaration_only 实测 frozen 22→23、warnings 114→112、PASS（+1 冻结换掉 orphan 告警）",
+   "frozen_delta": 1,
+   "deleting_identity": {
+    "va": "0x4c0620",
+    "size": 32,
+    "ann_class": "CEffObj",
+    "ann_kind": "deleting_dtor",
+    "flags": [
+     "dtor",
+     "deleting"
+    ],
+    "slot_verified": true
+   }
+  },
+  {
+   "cls": "UICaption（伴生 adjthunk）",
+   "pair": false,
+   "deleting": "0x004506c0",
+   "complete": "0x00450370",
+   "complete_body": "sub ecx,0x48; jmp 0x450370（8B adjustor thunk）",
+   "verdict": "伴生侧，不单独裁决",
+   "reason": "8B 调整 thunk（sub ecx,0x48; jmp 0x450370），不是定义源；只作为 0x00450370 的伴生侧列在族清单，随 #6 落地时一起标 declaration_only",
+   "frozen_delta": 0,
+   "deleting_identity": {
+    "va": "0x4506c0",
+    "size": 8,
+    "ann_class": "UICaption",
+    "ann_kind": "method",
+    "flags": [
+     "dtor"
+    ],
+    "slot_verified": false
+   },
+   "complete_identity": {
+    "va": "0x450370",
+    "size": 30,
+    "ann_class": "UICaption",
+    "ann_kind": "complete_dtor",
+    "flags": [
+     "dtor"
+    ],
+    "slot_verified": false
+   }
+  }
+ ],
+ "totals": {
+  "families": 9,
+  "pair": 5,
+  "single": 4,
+  "verdict_counts": {
+   "定义源标 declaration_only": 3,
+   "需 IDA 探针": 4,
+   "改 flags 形态": 1,
+   "伴生侧，不单独裁决": 1
+  },
+  "complete_body_exists": 7,
+  "complete_body_missing": 1,
+  "unresolved_identity": 4
+ }
+}

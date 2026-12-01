@@ -1,1121 +1,1146 @@
 {
- "name": "UIListBox",
+ "_attribution_migrations": [
+  {
+   "0x0046b4b0": {
+    "name": "OnMessage",
+    "signature": "int __thiscall(int nVal, char *pszBuf, int nVal2)",
+    "source": "vtable_gap_fill_v1(from SaleUI.json) | [T102] 归属迁移：0x0046B4B0 decomp 类归属=SaleUI（成员访问证据双证）——本类误挂条目移除"
+   },
+   "from": "UIListBox",
+   "to": "SaleUI"
+  }
+ ],
+ "base_size": 68,
+ "bases": [
+  {
+   "name": "UIWnd",
+   "offset": 0
+  }
+ ],
  "binary_size": 72,
  "known_members": {
   "0x44": {
+   "evidence_level": "unverified",
    "name": "m_selcolor",
-   "type": "gbColorQuad",
    "source": "annotation",
-   "evidence_level": "unverified"
+   "type": "gbColorQuad"
+  }
+ },
+ "known_methods": {
+  "ctor": {
+   "address": "0x00527950",
+   "name": "ctor",
+   "signature": "int __thiscall ()",
+   "source": "manual:N13b 消解 20261122——语料限定引用 ctor, 注解 methods 直通依赖显式化为 known_methods 记录"
   }
  },
  "methods": {
-  "0x0043de90": {
-   "name": "Destroy_thunk_3de90",
-   "name_source": "IDA取证 2026-11-09",
-   "name_note": "剥壳回退: 产出thunk机制名仍非语义; 待thunk建模裁决",
+  "0x00431cd0": {
+   "evidence_level": "unverified",
+   "name": "RefreshSelection",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00432680": {
+   "evidence_level": "unverified",
+   "name": "ReleaseVtable",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   }
+  },
+  "0x0043dcd0": {
+   "evidence_level": "unverified",
+   "flags": [
+    "ctor"
+   ],
+   "flags_evidence": "IDA名字形态=UIListBox(??0构造); decomp文件=UIListBox_UIListBoxvoid_0043dcd0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [双类定谳20261126 uilistbox_chain_adjudication_20261126.json] 本址=72B类ctor加固实证(本机capstone+PE直读): 体8指令[43DCD0,43DCE9) = call UIWnd ctor 0x445AA0 + mov [esi],0x56AD20 + mov dword[esi+0x44],0 + ret; 字段尾0x48=72; 72B独立旁证: 72B数组元素助手 0x43DED0/0x43DEF0 rep stosd 0x12 dwords(=0x48B); _todo_ctor 0x452580 第二子对象 lea [esi+0x48] call 0x452790; 槽方法只触≤0x44。⚠️1208 构造链(ctor 0x43DFC0/表0x56AD40)属独立未名类 cls_43dfc0, 与本类无构造链交集(两表两ctor, 20261016『MI双表形』证伪)",
+   "name": "UIListBox",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int *",
+    "varargs": false
+   }
+  },
+  "0x0043dcf0": {
+   "evidence_level": "chain_unified",
+   "flags": [
+    "dtor",
+    "deleting"
+   ],
+   "name": "~UIListBox",
+   "ordinal": 5,
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": null,
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "source": "vtable_evidence | [T142R] 删除析构族机械判定（T138 形，逐形 objdump A 级）：全形=call 0x43DD10 + testb $0x1,0x8(%esp) + call 0x541d10(operator delete) + mov eax,esi + ret $4；被调 0x43DD10 本体=SEH + vptr store 0x56AD20 + try-level 递减 + call 0x43DE40/0x445B40 ⇒ 完整析构 ⇒ 本体=真标量删除析构。⚠️ 归属挂账：vtable 0x56AD20(base None) slot5=0x43DCF0，类标识待定（非 UIListBox 本体 vtable 0x56AD40）；名描述函数语义 ✓ T135 撞名核=0 ✓ | [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=UIListBox（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56AD20） | [双类定谳20261126] 0x56AD20 表归属闭合=本72B类(写者普查 0x43DCD8/0x43DD2D); 『非 UIListBox 本体 vtable 0x56AD40』判定成立——0x56AD40=独立未名类 cls_43dfc0(1208B)"
+  },
+  "0x0043dd10": {
+   "evidence_level": "unverified",
+   "flags": [
+    "dtor"
+   ],
+   "flags_evidence": "IDA名字形态=~UIListBox(??1/??_G析构族); decomp文件=UIListBox_~UIListBoxvoid_0043dd10 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [双类定谳20261126] 体证: SEH + 存表0x56AD20@0x43DD2D + call 0x43DE40(HideAll) + 尾 UIWnd dtor; 127 xrefs",
+   "name": "~UIListBox",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x0043dd60": {
+   "evidence_level": "unverified",
+   "name": "SetSelTexture",
+   "name_note": "[双类定谳20261126 体证] 本址=72B类 own 非虚方法: 经 [0xBFDA60] 管理器虚表+8 载纹理→[esi+0x44](m_selcolor), 非零则 [0x56A594] AddRef, 再 call UIWnd::Create 0x445B90 重创窗口; ret 0x18(6栈参); 体[43DD60,43DEE3)",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "id",
+      "type": "int"
+     },
+     {
+      "name": "pRect",
+      "type": "void *"
+     },
+     {
+      "name": "nVal",
+      "type": "int"
+     },
+     {
+      "name": "nVal2",
+      "type": "int"
+     },
+     {
+      "name": "nVal3",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetSelTexture):"
+  },
+  "0x0043ddf0": {
+   "evidence_level": "chain_unified",
+   "flags": [
+    "override"
+   ],
+   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445cd0(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)",
+   "name": "Render",
+   "name_note": "; C9链对齐: slot1链源级void(基体eax垃圾渲染+史前同态双void+三叶零返回); 调用点20消费样例疑AllocBuffer他族待逐站点vtable追踪 | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | C9sig基锚定20261117→void __thiscall() | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | [双类定谳20261126 体证] 表0x56AD20 slot1; 读 [esi+0x38]/[esi+0x44](m_selcolor 非零才画)/[esi+8]/[esi+0x10], call 0x540440(DrawImage 0x114) + call 0x445CD0(UIWnd slot1); 触场≤0x44 ✓",
+   "override_of": "0x00445cd0",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "source": "C7_backfill 20261115: 自有槽缺条目(定义路由断链), 名签=槽位契约"
+  },
+  "0x0043de40": {
+   "evidence_level": "chain_unified",
+   "flags": [
+    "override"
+   ],
+   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445c10(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)",
+   "name": "HideAll",
+   "name_note": "C9级联正名20261116: slot3位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名HideAll(基类同槽); 原名ReleaseTempStorage=体读数命名 | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | [双类定谳20261126 体证] 表0x56AD20 slot3; 释放 [esi+0x44] 纹理(call [0x56A58C])+置0 + call 0x445C10(UIWnd slot3)",
+   "override_of": "0x00445c10",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x0043de90": {
+   "name": "Destroy_thunk_3de90",
+   "name_note": "剥壳回退: 产出thunk机制名仍非语义; 待thunk建模裁决",
+   "name_source": "IDA取证 2026-11-09",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x0043dea0": {
-   "name": "AddColumn",
-   "source": "pdb_ret",
    "evidence_level": "unverified",
+   "name": "AddColumn",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
-   }
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "source": "pdb_ret"
   },
   "0x0043deb0": {
-   "name": "AddRow",
    "evidence_level": "unverified",
+   "name": "AddRow",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x0043dec0": {
-   "name": "SetSubItem",
    "evidence_level": "unverified",
+   "name": "SetSubItem",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x0043ded0": {
-   "name": "GetSubItemInfo",
    "evidence_level": "unverified",
+   "name": "GetSubItemInfo",
    "sig_model": {
-    "return": "UIListBox *",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "UIListBox *",
+    "varargs": false
    }
   },
   "0x0043def0": {
-   "name": "Render_DEF0",
-   "source": "+fix:sig_match_base",
    "evidence_level": "unverified",
+   "name": "Render_DEF0",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
-   }
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "source": "+fix:sig_match_base"
   },
   "0x0043df10": {
-   "name": "CalHeightCount",
    "evidence_level": "unverified",
+   "name": "CalHeightCount",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x0043df20": {
-   "name": "GetItemPos",
    "evidence_level": "unverified",
+   "name": "GetItemPos",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x0043df70": {
+   "evidence_level": "unverified",
+   "name": "GetItemAt",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x0043e1c0": {
-   "name": "CalScrollBarRange",
-   "source": "pdb_ret",
-   "ordinal": 7,
    "evidence_level": "unverified",
+   "name": "CalScrollBarRange",
+   "ordinal": 7,
    "sig_model": {
-    "return": "signed __int32",
     "cc": "thiscall",
     "params": [
      {
-      "type": "void *",
-      "name": null
+      "name": null,
+      "type": "void *"
      },
      {
-      "type": "int",
-      "name": null
+      "name": null,
+      "type": "int"
      },
      {
-      "type": "int *",
-      "name": null
+      "name": null,
+      "type": "int *"
      },
      {
-      "type": "int",
-      "name": null
+      "name": null,
+      "type": "int"
      },
      {
-      "type": "int",
-      "name": null
+      "name": null,
+      "type": "int"
      },
      {
-      "type": "char",
-      "name": null
+      "name": null,
+      "type": "char"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "signed __int32",
+    "varargs": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
+   "source": "pdb_ret"
   },
   "0x0043e330": {
-   "name": "GetSel",
    "evidence_level": "unverified",
+   "name": "GetSel",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nVal"
+      "name": "nVal",
+      "type": "int"
      },
      {
-      "type": "int",
-      "name": "nVal2"
+      "name": "nVal2",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(GetSel): int(vo"
   },
   "0x0043e3b0": {
-   "name": "GetLockSel",
    "evidence_level": "unverified",
+   "name": "GetLockSel",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nVal"
+      "name": "nVal",
+      "type": "int"
      },
      {
-      "type": "int *",
-      "name": "p_DWORD"
+      "name": "p_DWORD",
+      "type": "int *"
      },
      {
-      "type": "int",
-      "name": "nVal2"
+      "name": "nVal2",
+      "type": "int"
      },
      {
-      "type": "int",
-      "name": "nVal3"
+      "name": "nVal3",
+      "type": "int"
      },
      {
-      "type": "char",
-      "name": "pData"
+      "name": "pData",
+      "type": "char"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(GetLockSel): int(int,int,int *,int,int,char); 原注解2026-11-18 mangle硬真值定谳(HHPAHHHD): int(in"
   },
   "0x0043e440": {
-   "name": "SetSel",
-   "source": "pdb_ret",
    "evidence_level": "unverified",
+   "name": "SetSel",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "sel"
+      "name": "sel",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetSel): int(vo"
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetSel): int(vo",
+   "source": "pdb_ret"
   },
   "0x0043e480": {
-   "name": "OnMessage",
-   "ordinal": 6,
    "evidence_level": "chain_unified",
-   "name_note": "剥壳定谳(验证pass): OnMessage: m_movesel/m_rowenable消息处理+槽6链名与UIWnd canonical对齐=强实证 | C9sig链统一20261117→int __thiscall(int height, unsigned int nVal, int nVal2): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "height"
-     },
-     {
-      "type": "unsigned int",
-      "name": "nVal"
-     },
-     {
-      "type": "int",
-      "name": "nVal2"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
    "flags": [
     "override"
    ],
-   "override_of": "0x00445d10",
    "flags_evidence": "同名+同归一签名(int,unsignedint,int)+基槽0x00445d10(UIWnd)注解签名匹配 2026-11-17 机械推导",
+   "name": "OnMessage",
+   "name_note": "剥壳定谳(验证pass): OnMessage: m_movesel/m_rowenable消息处理+槽6链名与UIWnd canonical对齐=强实证 | C9sig链统一20261117→int __thiscall(int height, unsigned int nVal, int nVal2): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
+   "ordinal": 6,
+   "override_of": "0x00445d10",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "height",
+      "type": "int"
+     },
+     {
+      "name": "nVal",
+      "type": "unsigned int"
+     },
+     {
+      "name": "nVal2",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un"
   },
   "0x0043e520": {
    "name": "Destroy",
-   "name_source": "IDA语义分析 2026-11-01 批7",
    "name_note": "清理+释放纹理",
+   "name_source": "IDA语义分析 2026-11-01 批7",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x0043e560": {
-   "name": "SetColumnHead",
-   "source": "| [T103] 同名消歧：@0x43E560 体=strncpy(m_column[m_numcol].head,src,0x40)（decomp 成员访问证据）⇒ 语义名 SetColumnHead（禁伪语义 ✓）；@0x43F670 族 SetItemOffset 保留（m_itemoffset.x/y 直存）",
    "evidence_level": "unverified",
+   "name": "SetColumnHead",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nVal"
+      "name": "nVal",
+      "type": "int"
      },
      {
-      "type": "int",
-      "name": "nOffset"
+      "name": "nOffset",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetColumnHead): int(int,int,int); 原注解无"
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetColumnHead): int(int,int,int); 原注解无",
+   "source": "| [T103] 同名消歧：@0x43E560 体=strncpy(m_column[m_numcol].head,src,0x40)（decomp 成员访问证据）⇒ 语义名 SetColumnHead（禁伪语义 ✓）；@0x43F670 族 SetItemOffset 保留（m_itemoffset.x/y 直存）"
   },
   "0x0043e5c0": {
-   "name": "LoadListItems",
-   "source": "| [T114] 同名消歧：@0x43E5C0 全函数体（2976 字符）调用簇=gbTexture::LoadTexture/UIListBox::CreateChild/GetSubItemInfo/PtrArray::SetAt/InitScrollbar（列循环+子项构造+纹理加载+滚动条初始化）⇒ 语义名 LoadListItems（禁伪语义 ✓ 调用簇证据）；@0x43F670 SetItemOffset 保留（m_itemoffset 直存）",
    "evidence_level": "unverified",
+   "name": "LoadListItems",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "char",
-      "name": "Source"
+      "name": "Source",
+      "type": "char"
      },
      {
-      "type": "int",
-      "name": "y"
+      "name": "y",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(LoadListItems): int(int,char *,int); 原注解2026-11-18 mangle硬真值定谳(HPADH): int(char "
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(LoadListItems): int(int,char *,int); 原注解2026-11-18 mangle硬真值定谳(HPADH): int(char ",
+   "source": "| [T114] 同名消歧：@0x43E5C0 全函数体（2976 字符）调用簇=gbTexture::LoadTexture/UIListBox::CreateChild/GetSubItemInfo/PtrArray::SetAt/InitScrollbar（列循环+子项构造+纹理加载+滚动条初始化）⇒ 语义名 LoadListItems（禁伪语义 ✓ 调用簇证据）；@0x43F670 SetItemOffset 保留（m_itemoffset 直存）"
   },
   "0x0043e7d0": {
-   "name": "SetMouseMoveSel",
    "evidence_level": "unverified",
+   "name": "SetMouseMoveSel",
    "sig_model": {
-    "return": "gbVFileSystem *",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "movesel"
+      "name": "movesel",
+      "type": "int"
      },
      {
-      "type": "int",
-      "name": "nVal"
+      "name": "nVal",
+      "type": "int"
      },
      {
-      "type": "char",
-      "name": "Source"
+      "name": "Source",
+      "type": "char"
      },
      {
-      "type": "int",
-      "name": "nVal2"
+      "name": "nVal2",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "gbVFileSystem *",
+    "varargs": false
    },
    "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
   },
   "0x0043e8a0": {
    "name": "Render_E8A0",
-   "name_source": "IDA语义分析 2026-11-01 批7",
    "name_note": "渲染（capacity/firstshow）",
+   "name_source": "IDA语义分析 2026-11-01 批7",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    }
   },
   "0x0043eba0": {
+   "evidence_level": "unverified",
    "name": "SetDefaultSel",
-   "source": "pdb_ret",
-   "evidence_level": "unverified",
    "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
     "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
+    "varargs": false
+   },
+   "source": "pdb_ret"
   },
-  "0x00527950": {
-   "name": "ctor",
-   "type": "skip",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
+  "0x0043ebb0": {
    "evidence_level": "unverified",
+   "name": "GetGridOffset",
    "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00470a60": {
-   "name": "InitWithPalScript",
-   "_misattrib_evidence": "max_offset=124248>class_size=1208",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nVal"
+      "name": "pOut",
+      "type": "int *"
      },
      {
-      "type": "int",
-      "name": "nVal2"
+      "name": "index",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(InitWithPalScript): int(int,int,int); 原注解无"
-  },
-  "0x005279f0": {
-   "name": "~UIListBox",
-   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 ctor_79F0 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 _scalar_dtor_79F0。refs: ??1UIRoleDialog@@QAE@XZ ??1UIListBox@@QAE@XZ",
-   "evidence_level": "A",
-   "declaration_only": true,
-   "sig_model": {
+    "pending": false,
     "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
+    "varargs": false
    },
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=_scalar_dtor_79F0(??1/??_G析构族); decomp文件=UIListBox_scalar_dtor_79F0void_005279f0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
-  "0x004b4690": {
-   "name": "Reset",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00452600": {
-   "name": "~UIListBox",
-   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 ctor_2600 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 _scalar_dtor_2600。refs: ?ctor@UITitle_BBTY@@QAEXXZ UIAnimateCtrlEX__UIAnimateCtrlEX ??1UIListBox@@QAE@XZ",
-   "evidence_level": "A",
-   "declaration_only": true,
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=_scalar_dtor_2600(??1/??_G析构族); decomp文件=UIListBox_`scalar_deleting_destructoruint_00452600 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
-  "0x0043f5b0": {
-   "name": "GetItem",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x0043f360": {
-   "name": "ClearAll",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x0043f650": {
-   "name": "GetItemData",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x0043f640": {
-   "name": "SetLockSel",
-   "source": "| 签名缺参批量 2026-10-06：ret 4/4=1 参 vs 签名 0——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal1"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetLockSel): in"
-  },
-  "0x0043fe90": {
-   "name": "GetCurSel",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00432680": {
-   "name": "ReleaseVtable",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004a9870": {
-   "name": "_todo",
-   "_misattrib_evidence": "max_offset=400040>class_size=1208",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00451ad0": {
-   "name": "ReinitScrollbar",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00451af0": {
-   "name": "CalcVisibleRange",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "char",
-      "name": "Source"
-     },
-     {
-      "type": "int",
-      "name": "nVal"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(CalcVisibleRange): int(int,char *,int); 原注解2026-11-18 mangle硬真值定谳(HPADH): int(char "
-  },
-  "0x00431cd0": {
-   "name": "RefreshSelection",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(GetGridOffset):"
   },
   "0x0043ebe0": {
-   "name": "Update",
-   "ordinal": 2,
    "evidence_level": "chain_unified",
+   "name": "Update",
+   "name_note": " | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
+   "ordinal": 2,
    "sig_model": {
-    "return": "BOOL",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": null
+      "name": null,
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "BOOL",
+    "varargs": false
    },
-   "name_note": " | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
    "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
   },
   "0x0043f080": {
+   "evidence_level": "unverified",
    "name": "ProcessSelection",
-   "evidence_level": "unverified",
    "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
     "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
+    "varargs": false
    }
   },
-  "0x0043f520": {
-   "name": "InitScrollbar",
+  "0x0043f360": {
    "evidence_level": "unverified",
+   "name": "ClearAll",
    "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
     "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x0043f6a0": {
-   "name": "SetChildParam",
-   "_misattrib_evidence": "max_offset=1196>class_size=308",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "unsigned int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "unsigned int",
-      "name": "dwVal"
-     },
-     {
-      "type": "int",
-      "name": "nVal"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetChildParam): int(unsigned int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(IIH): unsigned in"
-  },
-  "0x004526c0": {
-   "name": "ShouldProcessInput",
-   "ordinal": 2,
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "BOOL",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal"
-     },
-     {
-      "type": "int",
-      "name": "nVal2"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(ShouldProcessInput): int(int,int,int); 原注解无"
-  },
-  "0x004526f0": {
-   "name": "RenderMagic",
-   "ordinal": 1,
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00519af0": {
-   "name": "InitAndRender",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "CCBUI *",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x0043df70": {
-   "name": "GetItemAt",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
+    "varargs": false
    }
   },
   "0x0043f410": {
-   "name": "AdjustScroll",
    "evidence_level": "unverified",
+   "name": "AdjustScroll",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nVal"
+      "name": "nVal",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(AdjustScroll): int(int,int); 原注解无"
   },
-  "0x0043f590": {
-   "name": "GetLockedSel",
+  "0x0043f520": {
    "evidence_level": "unverified",
+   "name": "InitScrollbar",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    }
   },
-  "0x0043f670": {
-   "name": "SetItemOffset",
+  "0x0043f560": {
+   "_misattrib_evidence": "round4: 33 xrefs all UIListBox block (physically adjacent); offsets +0x1B0/+0x45C/+0x460 fit UIListBox(1208B) not NPC(1152B) usage zone",
    "evidence_level": "unverified",
+   "name": "CreateChild",
    "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
     "return": "int",
+    "varargs": false
+   }
+  },
+  "0x0043f590": {
+   "evidence_level": "unverified",
+   "name": "GetLockedSel",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   }
+  },
+  "0x0043f5b0": {
+   "evidence_level": "unverified",
+   "name": "GetItem",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   }
+  },
+  "0x0043f640": {
+   "evidence_level": "unverified",
+   "name": "SetLockSel",
+   "sig_model": {
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nVal"
-     },
-     {
-      "type": "int",
-      "name": "nVal2"
+      "name": "nVal1",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetLockSel): in",
+   "source": "| 签名缺参批量 2026-10-06：ret 4/4=1 参 vs 签名 0——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）"
+  },
+  "0x0043f650": {
+   "evidence_level": "unverified",
+   "name": "GetItemData",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   }
+  },
+  "0x0043f670": {
+   "evidence_level": "unverified",
+   "name": "SetItemOffset",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nVal",
+      "type": "int"
+     },
+     {
+      "name": "nVal2",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(SetItemOffset): int(int,int,int); 原注解无"
   },
   "0x0043f690": {
-   "name": "SetItemData",
    "_misattrib_evidence": "max_offset=1188>class_size=308",
    "evidence_level": "unverified",
+   "name": "SetItemData",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nData"
+      "name": "nData",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(SetItemData): int(int,int); 原注解无"
   },
-  "0x00451850": {
-   "name": "UIListBox_Init",
+  "0x0043f6a0": {
+   "_misattrib_evidence": "max_offset=1196>class_size=308",
    "evidence_level": "unverified",
+   "name": "SetChildParam",
    "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x0049cf20": {
-   "name": "GetSkillSlotLevel",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nVal"
+      "name": "dwVal",
+      "type": "unsigned int"
      },
      {
-      "type": "int",
-      "name": "nVal2"
+      "name": "nVal",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "unsigned int",
+    "varargs": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(GetSkillSlotLevel): int(int,int,int); 原注解无"
-  },
-  "0x00532a40": {
-   "name": "ResetRect",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int *",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x0053d100": {
-   "name": "RefreshList",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetChildParam): int(unsigned int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(IIH): unsigned in"
   },
   "0x0043f6d0": {
-   "name": "SetFirstShow",
    "_misattrib_evidence": "max_offset=1200>class_size=308",
    "evidence_level": "unverified",
+   "name": "SetFirstShow",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "unsigned int",
-      "name": "dwVal"
+      "name": "dwVal",
+      "type": "unsigned int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(SetFirstShow): int(int,unsigned int); 原注解2026-11-18 mangle硬真值定谳(HI): int(unsigned"
   },
-  "0x004aa1b0": {
-   "name": "ResetAllListBoxes",
-   "_misattrib_evidence": "max_offset=394816>class_size=1208",
+  "0x0043fe90": {
    "evidence_level": "unverified",
+   "name": "GetCurSel",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    }
   },
-  "0x004aa230": {
-   "name": "ShowSlotUI",
-   "_misattrib_evidence": "max_offset=397552>class_size=1208",
+  "0x00451850": {
    "evidence_level": "unverified",
+   "name": "UIListBox_Init",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    }
   },
-  "0x004aa320": {
-   "name": "InsertUIListBox",
-   "_misattrib_evidence": "max_offset=400536>class_size=1208",
-   "evidence_level": "unverified",
+  "0x00451900": {
+   "evidence_level": "A",
+   "name": "DestroyContent",
    "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
     "return": "void",
+    "varargs": false
+   },
+   "source": "sig_evidence_A(ret-N arity) | [rsite 根治 2026-10-16] 归属迁移 UIListBox⇒UILoadingFrm + 名 DestroyContent⇒~UILoadingFrm：A级 idapro 2f27f612：删析构 vtable 槽 xref（0x4518E0@0x56B178 from=UILoadingFrm / 0x4D3930@0x56FADC from=CEffShock / 0x43E100@0x56AD40 from=None=UIListBox）+ call 完整dtor(this)+flags 条件 delete ABI 配对 ⇒ 目标=同类完整析构 | [停车场清理 2026-10-16 回改] A级 idapro d9a0f50c+objdump：0x451850 基类 call 0x43bb70（≠UIListBox 簇 0x445AA0）+ call 0x43dfc0(UIListBox ctor) 于子对象 + UITextArea::InitAfterClear ⇒ 0x4518xx=独立类（UIFrameWnd 系+UIListBox/UITextArea 成员）；UILoadingFrm=0x4507xx 簇（m_LoadProgress+m_MaxValue=100 语义吻合）⇒ 上轮 ~UILoadingFrm 误迁回改，真名待 0x4518xx 簇裁决"
+  },
+  "0x00451aa0": {
+   "name": "OnMessage_1AA0",
+   "name_note": "消息处理（1007=设颜色）；vtable[1] slot6 自有槽。原名 OnMessage 与 0x00450990(消息1000分派,OnMessage)撞名 → 消歧名",
+   "name_source": "IDA语义分析 2026-11-01 批7 + 2026-11-09 C2084消歧",
+   "sig_model": {
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nVal"
+      "name": "a2",
+      "type": "int"
+     },
+     {
+      "name": "a3",
+      "type": "int"
+     },
+     {
+      "name": "a4",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage_1AA0): int(int,int,int,int); 原注解无"
+  },
+  "0x00451ad0": {
+   "evidence_level": "unverified",
+   "name": "ReinitScrollbar",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   }
+  },
+  "0x00451af0": {
+   "evidence_level": "unverified",
+   "name": "CalcVisibleRange",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "Source",
+      "type": "char"
+     },
+     {
+      "name": "nVal",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(CalcVisibleRange): int(int,char *,int); 原注解2026-11-18 mangle硬真值定谳(HPADH): int(char "
+  },
+  "0x00451b40": {
+   "adjudication": "shared_impl",
+   "evidence_level": "unverified",
+   "name": "ResizeToContent",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "source": "vtable_gap_fill_v1(from UIListBox.json)"
+  },
+  "0x00451c10": {
+   "adjudication": "shared_impl",
+   "evidence_level": "unverified",
+   "name": "IsVisible",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "source": "vtable_gap_fill_v1(from UIListBox.json)"
+  },
+  "0x00451c70": {
+   "evidence_level": "A",
+   "flags": [
+    "dtor"
+   ],
+   "flags_evidence": "IDA名字形态=_sdtor_28_adjthunk(??1/??_G析构族); decomp文件=无独立decomp 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "name": "~UIListBox",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "source": "[97 族注册 2026-10-17·裁决 A] adjustor thunk（sub ecx,imm8;jmp 0x004518E0）⇒ 目标名 _sdtor_28 继承+_adjthunk（零语义发明 ✓ 证据账目：体形 A 级+目标名注解面）"
+  },
+  "0x00452600": {
+   "evidence_level": "A",
+   "flags": [
+    "dtor"
+   ],
+   "flags_evidence": "IDA名字形态=_scalar_dtor_2600(??1/??_G析构族); decomp文件=UIListBox_`scalar_deleting_destructoruint_00452600 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "name": "~UIListBox",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 ctor_2600 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 _scalar_dtor_2600。refs: ?ctor@UITitle_BBTY@@QAEXXZ UIAnimateCtrlEX__UIAnimateCtrlEX ??1UIListBox@@QAE@XZ"
+  },
+  "0x004526c0": {
+   "evidence_level": "unverified",
+   "name": "ShouldProcessInput",
+   "ordinal": 2,
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nVal",
+      "type": "int"
+     },
+     {
+      "name": "nVal2",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "BOOL",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(ShouldProcessInput): int(int,int,int); 原注解无"
+  },
+  "0x004526f0": {
+   "evidence_level": "unverified",
+   "name": "RenderMagic",
+   "ordinal": 1,
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   }
+  },
+  "0x00470a60": {
+   "_misattrib_evidence": "max_offset=124248>class_size=1208",
+   "evidence_level": "unverified",
+   "name": "InitWithPalScript",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nVal",
+      "type": "int"
+     },
+     {
+      "name": "nVal2",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(InitWithPalScript): int(int,int,int); 原注解无"
+  },
+  "0x0049cf20": {
+   "evidence_level": "unverified",
+   "name": "GetSkillSlotLevel",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nVal",
+      "type": "int"
+     },
+     {
+      "name": "nVal2",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(GetSkillSlotLevel): int(int,int,int); 原注解无"
+  },
+  "0x004a9870": {
+   "_misattrib_evidence": "max_offset=400040>class_size=1208",
+   "evidence_level": "unverified",
+   "name": "_todo",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   }
+  },
+  "0x004aa1b0": {
+   "_misattrib_evidence": "max_offset=394816>class_size=1208",
+   "evidence_level": "unverified",
+   "name": "ResetAllListBoxes",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   }
+  },
+  "0x004aa230": {
+   "_misattrib_evidence": "max_offset=397552>class_size=1208",
+   "evidence_level": "unverified",
+   "name": "ShowSlotUI",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   }
+  },
+  "0x004aa320": {
+   "_misattrib_evidence": "max_offset=400536>class_size=1208",
+   "evidence_level": "unverified",
+   "name": "InsertUIListBox",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nVal",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(InsertUIListBox"
   },
   "0x004aa680": {
-   "name": "ProcessListInput",
    "_misattrib_evidence": "max_offset=397552>class_size=1208",
    "evidence_level": "unverified",
+   "name": "ProcessListInput",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nVal"
+      "name": "nVal",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ProcessListInpu"
   },
-  "0x0043ebb0": {
-   "name": "GetGridOffset",
+  "0x004b4690": {
    "evidence_level": "unverified",
+   "name": "Reset",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
-    "params": [
-     {
-      "type": "int *",
-      "name": "pOut"
-     },
-     {
-      "type": "int",
-      "name": "index"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(GetGridOffset):"
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
   },
-  "0x0043f560": {
-   "name": "CreateChild",
-   "_misattrib_evidence": "round4: 33 xrefs all UIListBox block (physically adjacent); offsets +0x1B0/+0x45C/+0x460 fit UIListBox(1208B) not NPC(1152B) usage zone",
+  "0x00519af0": {
    "evidence_level": "unverified",
+   "name": "InitAndRender",
    "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "CCBUI *",
+    "varargs": false
+   }
+  },
+  "0x00527950": {
+   "evidence_level": "unverified",
+   "name": "ctor",
+   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
     "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00451900": {
-   "name": "DestroyContent",
-   "source": "sig_evidence_A(ret-N arity) | [rsite 根治 2026-10-16] 归属迁移 UIListBox⇒UILoadingFrm + 名 DestroyContent⇒~UILoadingFrm：A级 idapro 2f27f612：删析构 vtable 槽 xref（0x4518E0@0x56B178 from=UILoadingFrm / 0x4D3930@0x56FADC from=CEffShock / 0x43E100@0x56AD40 from=None=UIListBox）+ call 完整dtor(this)+flags 条件 delete ABI 配对 ⇒ 目标=同类完整析构 | [停车场清理 2026-10-16 回改] A级 idapro d9a0f50c+objdump：0x451850 基类 call 0x43bb70（≠UIListBox 簇 0x445AA0）+ call 0x43dfc0(UIListBox ctor) 于子对象 + UITextArea::InitAfterClear ⇒ 0x4518xx=独立类（UIFrameWnd 系+UIListBox/UITextArea 成员）；UILoadingFrm=0x4507xx 簇（m_LoadProgress+m_MaxValue=100 语义吻合）⇒ 上轮 ~UILoadingFrm 误迁回改，真名待 0x4518xx 簇裁决",
-   "evidence_level": "A",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00451c70": {
-   "name": "~UIListBox",
-   "source": "[97 族注册 2026-10-17·裁决 A] adjustor thunk（sub ecx,imm8;jmp 0x004518E0）⇒ 目标名 _sdtor_28 继承+_adjthunk（零语义发明 ✓ 证据账目：体形 A 级+目标名注解面）",
-   "evidence_level": "A",
-   "declaration_only": true,
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
+    "varargs": false
    },
+   "type": "exclude"
+  },
+  "0x005279f0": {
+   "evidence_level": "A",
    "flags": [
     "dtor"
    ],
-   "flags_evidence": "IDA名字形态=_sdtor_28_adjthunk(??1/??_G析构族); decomp文件=无独立decomp 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
-  "0x00451b40": {
-   "name": "ResizeToContent",
-   "source": "vtable_gap_fill_v1(from UIListBox.json)",
-   "evidence_level": "unverified",
-   "adjudication": "shared_impl",
+   "flags_evidence": "IDA名字形态=_scalar_dtor_79F0(??1/??_G析构族); decomp文件=UIListBox_scalar_dtor_79F0void_005279f0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "name": "~UIListBox",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00451c10": {
-   "name": "IsVisible",
-   "source": "vtable_gap_fill_v1(from UIListBox.json)",
-   "evidence_level": "unverified",
-   "adjudication": "shared_impl",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00451aa0": {
-   "name": "OnMessage_1AA0",
-   "name_source": "IDA语义分析 2026-11-01 批7 + 2026-11-09 C2084消歧",
-   "name_note": "消息处理（1007=设颜色）；vtable[1] slot6 自有槽。原名 OnMessage 与 0x00450990(消息1000分派,OnMessage)撞名 → 消歧名",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "a2"
-     },
-     {
-      "type": "int",
-      "name": "a3"
-     },
-     {
-      "type": "int",
-      "name": "a4"
-     }
-    ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage_1AA0): int(int,int,int,int); 原注解无"
+   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 ctor_79F0 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 _scalar_dtor_79F0。refs: ??1UIRoleDialog@@QAE@XZ ??1UIListBox@@QAE@XZ"
   },
-  "0x0043dcd0": {
-   "name": "UIListBox",
+  "0x00532a40": {
    "evidence_level": "unverified",
+   "name": "ResetRect",
    "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
     "return": "int *",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "ctor"
-   ],
-   "flags_evidence": "IDA名字形态=UIListBox(??0构造); decomp文件=UIListBox_UIListBoxvoid_0043dcd0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [双类定谳20261126 uilistbox_chain_adjudication_20261126.json] 本址=72B类ctor加固实证(本机capstone+PE直读): 体8指令[43DCD0,43DCE9) = call UIWnd ctor 0x445AA0 + mov [esi],0x56AD20 + mov dword[esi+0x44],0 + ret; 字段尾0x48=72; 72B独立旁证: 72B数组元素助手 0x43DED0/0x43DEF0 rep stosd 0x12 dwords(=0x48B); _todo_ctor 0x452580 第二子对象 lea [esi+0x48] call 0x452790; 槽方法只触≤0x44。⚠️1208 构造链(ctor 0x43DFC0/表0x56AD40)属独立未名类 cls_43dfc0, 与本类无构造链交集(两表两ctor, 20261016『MI双表形』证伪)"
+    "varargs": false
+   }
   },
-  "0x0043dcf0": {
-   "name": "~UIListBox",
-   "source": "vtable_evidence | [T142R] 删除析构族机械判定（T138 形，逐形 objdump A 级）：全形=call 0x43DD10 + testb $0x1,0x8(%esp) + call 0x541d10(operator delete) + mov eax,esi + ret $4；被调 0x43DD10 本体=SEH + vptr store 0x56AD20 + try-level 递减 + call 0x43DE40/0x445B40 ⇒ 完整析构 ⇒ 本体=真标量删除析构。⚠️ 归属挂账：vtable 0x56AD20(base None) slot5=0x43DCF0，类标识待定（非 UIListBox 本体 vtable 0x56AD40）；名描述函数语义 ✓ T135 撞名核=0 ✓ | [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=UIListBox（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56AD20） | [双类定谳20261126] 0x56AD20 表归属闭合=本72B类(写者普查 0x43DCD8/0x43DD2D); 『非 UIListBox 本体 vtable 0x56AD40』判定成立——0x56AD40=独立未名类 cls_43dfc0(1208B)",
-   "ordinal": 5,
-   "evidence_level": "chain_unified",
-   "declaration_only": true,
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "dtor",
-    "deleting"
-   ]
-  },
-  "0x0043dd10": {
-   "name": "~UIListBox",
+  "0x0053d100": {
    "evidence_level": "unverified",
+   "name": "RefreshList",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=~UIListBox(??1/??_G析构族); decomp文件=UIListBox_~UIListBoxvoid_0043dd10 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [双类定谳20261126] 体证: SEH + 存表0x56AD20@0x43DD2D + call 0x43DE40(HideAll) + 尾 UIWnd dtor; 127 xrefs"
-  },
-  "0x0043dd60": {
-   "name": "SetSelTexture",
-   "evidence_level": "unverified",
-   "sig_model": {
+    "pending": false,
     "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "id"
-     },
-     {
-      "type": "void *",
-      "name": "pRect"
-     },
-     {
-      "type": "int",
-      "name": "nVal"
-     },
-     {
-      "type": "int",
-      "name": "nVal2"
-     },
-     {
-      "type": "int",
-      "name": "nVal3"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetSelTexture):",
-   "name_note": "[双类定谳20261126 体证] 本址=72B类 own 非虚方法: 经 [0xBFDA60] 管理器虚表+8 载纹理→[esi+0x44](m_selcolor), 非零则 [0x56A594] AddRef, 再 call UIWnd::Create 0x445B90 重创窗口; ret 0x18(6栈参); 体[43DD60,43DEE3)"
-  },
-  "0x0043ddf0": {
-   "name": "Render",
-   "source": "C7_backfill 20261115: 自有槽缺条目(定义路由断链), 名签=槽位契约",
-   "evidence_level": "chain_unified",
-   "name_note": "; C9链对齐: slot1链源级void(基体eax垃圾渲染+史前同态双void+三叶零返回); 调用点20消费样例疑AllocBuffer他族待逐站点vtable追踪 | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | C9sig基锚定20261117→void __thiscall() | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | [双类定谳20261126 体证] 表0x56AD20 slot1; 读 [esi+0x38]/[esi+0x44](m_selcolor 非零才画)/[esi+8]/[esi+0x10], call 0x540440(DrawImage 0x114) + call 0x445CD0(UIWnd slot1); 触场≤0x44 ✓",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x00445cd0",
-   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445cd0(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)"
-  },
-  "0x0043de40": {
-   "name": "HideAll",
-   "name_note": "C9级联正名20261116: slot3位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名HideAll(基类同槽); 原名ReleaseTempStorage=体读数命名 | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | [双类定谳20261126 体证] 表0x56AD20 slot3; 释放 [esi+0x44] 纹理(call [0x56A58C])+置0 + call 0x445C10(UIWnd slot3)",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "evidence_level": "chain_unified",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x00445c10",
-   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445c10(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)"
+    "varargs": false
+   }
   }
  },
+ "name": "UIListBox",
+ "note": " | 双类定谳20261126: 本struct=72B类(ctor 0x43DCD0, 表0x56AD20 7槽)。独立未名类 cls_43dfc0(1208B, ctor 0x43DFC0, 表0x56AD40 8槽, UIScrollBar子对象@0x50+列数组@0x1B4+动态数组@0x4AC)已与本类切割——两表两ctor, 无构造链交集; 其方法(0x43DFC0簇)在本methods中的存量条目归属挂账, cls_43dfc0 struct JSON 待建; 名义重锚(PDB UIListBox=列表形0x508)为后续战役议题。详见 data/status/uilistbox_chain_adjudication_20261126.json",
+ "size_evidence": "[双类定谳 2026-11-26 重写] 本类 72: ctor 0x43DCD0 体[43DCD0,43DCE9) 8指令, 字段写最大 disp=0x44(dword)尾0x48=72; 独立旁证A: 72B数组元素助手 0x43DED0/0x43DEF0 = rep stosd 0x12 dwords(=0x48B, 0x43DEF0 先经 [0x56A58C] 释放 [edi] 纹理句柄); 独立旁证B: _todo_ctor 0x452580 构造链第二子对象 lea ecx,[esi+0x48] call 0x452790; 独立旁证C: 槽方法(0x43DDF0 Render/0x43DE40 HideAll)只触 ≤0x44。⚠️旧『1208 确认』证据链已整体改判归属 cls_43dfc0(未名1208B类): 真new算子 push $0x4B8→operator new 0x55353B→ctor 0x43DFC0 ×3(0x519D05/0x51A558/0x51AEAA); 原引 0x4E11A9/0x4E9D20 等6处 push 0x4B8 系对话框控制ID序列(call edi 间接, 上下文 WM_INITDIALOG 0x110 分派), 非operator new——证据源证伪; m_rowenable@1192/UITitle_BBTY@1084 等成员面证据随 0x43DFC0 类迁移。本类消费面: 43 call 位点(RSPanel InitUI 首调@this+0/CCBUICtrl 0x51932D/SkillUI 0x525140/_todo_ctor 0x45259D), dtor 127 xrefs, 全部 ≤0x48 基区语义",
+ "size_note": "[双类定谳20261126 uilistbox_chain_adjudication_20261126.json] 72 对本类(ctor 0x43DCD0)成立并加固: ①ctor 体8指令字段尾0x48=72 ②独立旁证 72B元素助手 0x43DED0/0x43DEF0 rep stosd 0x12 dwords ③_composite旁证 _todo_ctor 0x452580 第二子对象@+0x48。历史『1208 确认』(20261016)与『chimera矫正 1208→72』(20261117)的自相矛盾已解: 1208 属独立未名派生类 cls_43dfc0(ctor 0x43DFC0, 表0x56AD40 8槽, 写面收口[esi+0x4B4]+4=0x4B8, new 1208×3@sub_519BB0, 嵌入步距0x4B8), 与本类无构造链交集(两ctor各写一表, 20261016『MI双表形』证伪)。cls_43dfc0 struct JSON 待建(债务账); 名义重锚(PDB UIListBox=0x508 列表形)为后续战役议题。",
  "vtables": [
   {
    "addr": "0x0056ad20",
@@ -1148,34 +1173,5 @@
    ],
    "source": "binary:ctor UIListBox(0x43DCD0)@0x43DCD8 单写[esi]=0x56AD20; raw .rdata 7码指针槽(slot7=0x41400000浮点=表尾); 0x445B90=Create/0x445D10=OnMessage registry名吻合; slot0/2/4/6=UIWnd原址继承指纹; [双类定谳20261126] 本表=72B类专属(写者普查仅0x43DCD8/0x43DD2D); 0x56AD40 表(8槽)=独立未名类 cls_43dfc0(1208B), 详见裁决JSON"
   }
- ],
- "base_size": 68,
- "size_note": "[双类定谳20261126 uilistbox_chain_adjudication_20261126.json] 72 对本类(ctor 0x43DCD0)成立并加固: ①ctor 体8指令字段尾0x48=72 ②独立旁证 72B元素助手 0x43DED0/0x43DEF0 rep stosd 0x12 dwords ③_composite旁证 _todo_ctor 0x452580 第二子对象@+0x48。历史『1208 确认』(20261016)与『chimera矫正 1208→72』(20261117)的自相矛盾已解: 1208 属独立未名派生类 cls_43dfc0(ctor 0x43DFC0, 表0x56AD40 8槽, 写面收口[esi+0x4B4]+4=0x4B8, new 1208×3@sub_519BB0, 嵌入步距0x4B8), 与本类无构造链交集(两ctor各写一表, 20261016『MI双表形』证伪)。cls_43dfc0 struct JSON 待建(债务账); 名义重锚(PDB UIListBox=0x508 列表形)为后续战役议题。",
- "_attribution_migrations": [
-  {
-   "0x0046b4b0": {
-    "name": "OnMessage",
-    "signature": "int __thiscall(int nVal, char *pszBuf, int nVal2)",
-    "source": "vtable_gap_fill_v1(from SaleUI.json) | [T102] 归属迁移：0x0046B4B0 decomp 类归属=SaleUI（成员访问证据双证）——本类误挂条目移除"
-   },
-   "from": "UIListBox",
-   "to": "SaleUI"
-  }
- ],
- "size_evidence": "[双类定谳 2026-11-26 重写] 本类 72: ctor 0x43DCD0 体[43DCD0,43DCE9) 8指令, 字段写最大 disp=0x44(dword)尾0x48=72; 独立旁证A: 72B数组元素助手 0x43DED0/0x43DEF0 = rep stosd 0x12 dwords(=0x48B, 0x43DEF0 先经 [0x56A58C] 释放 [edi] 纹理句柄); 独立旁证B: _todo_ctor 0x452580 构造链第二子对象 lea ecx,[esi+0x48] call 0x452790; 独立旁证C: 槽方法(0x43DDF0 Render/0x43DE40 HideAll)只触 ≤0x44。⚠️旧『1208 确认』证据链已整体改判归属 cls_43dfc0(未名1208B类): 真new算子 push $0x4B8→operator new 0x55353B→ctor 0x43DFC0 ×3(0x519D05/0x51A558/0x51AEAA); 原引 0x4E11A9/0x4E9D20 等6处 push 0x4B8 系对话框控制ID序列(call edi 间接, 上下文 WM_INITDIALOG 0x110 分派), 非operator new——证据源证伪; m_rowenable@1192/UITitle_BBTY@1084 等成员面证据随 0x43DFC0 类迁移。本类消费面: 43 call 位点(RSPanel InitUI 首调@this+0/CCBUICtrl 0x51932D/SkillUI 0x525140/_todo_ctor 0x45259D), dtor 127 xrefs, 全部 ≤0x48 基区语义",
- "bases": [
-  {
-   "name": "UIWnd",
-   "offset": 0
-  }
- ],
- "note": " | 双类定谳20261126: 本struct=72B类(ctor 0x43DCD0, 表0x56AD20 7槽)。独立未名类 cls_43dfc0(1208B, ctor 0x43DFC0, 表0x56AD40 8槽, UIScrollBar子对象@0x50+列数组@0x1B4+动态数组@0x4AC)已与本类切割——两表两ctor, 无构造链交集; 其方法(0x43DFC0簇)在本methods中的存量条目归属挂账, cls_43dfc0 struct JSON 待建; 名义重锚(PDB UIListBox=列表形0x508)为后续战役议题。详见 data/status/uilistbox_chain_adjudication_20261126.json",
- "known_methods": {
-  "ctor": {
-   "name": "ctor",
-   "signature": "int __thiscall ()",
-   "address": "0x00527950",
-   "source": "manual:N13b 消解 20261122——语料限定引用 ctor, 注解 methods 直通依赖显式化为 known_methods 记录"
-  }
- }
+ ]
 }

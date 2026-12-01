@@ -1,0 +1,677 @@
+{
+  "meta": {
+    "task": "#124 st_Manager 类型设计（零落地）",
+    "task_id": "tsk_01M8KTGRWVF5CPRAW4X0DE",
+    "generated_at": "2026-11-29T22:17:16+08:00",
+    "read_time": "2026-11-30T22:15+08:00",
+    "sources": {
+      "pdb": "data/pdb/pdb_v2_export.json",
+      "pdb_sha256": "1a7e3037c829462a78bf85630ad8d4999a05ccf259d0bb3d7d3e523ff9752f10",
+      "st_manager_annotation": "data/annotations/structs/st_Manager.json",
+      "st_manager_sha256": "ec20df94ff6f472838abb91132e4d04040fffdd44a93a50f9d66e2e2d04c847e",
+      "dealdata_annotation": "data/annotations/structs/DealData.json",
+      "dealdata_sha256": "d98b29725a9cdca16d131e55f7e13a2d658d07f1878ae22b5e2270b9f504fa93",
+      "propui": "data/annotations/structs/PropUI.json",
+      "propui_sha256": "2017e25c9193f220ca33ced525bc8054ca161752134dcb6f5ea1693cb65b3bdd",
+      "equipui": "data/annotations/structs/EquipUI.json",
+      "equipui_sha256": "bd62df5178079a50d236c0b607e5e4b4a6effe99390ddabe940b05c5304b4df0",
+      "disasm_cache": "data/status/_disasm_cache.txt",
+      "disasm_cache_sha256": "7ef5524c78db69d762bcdd3a8abd32f63b10b5c60fb759b0f22a6e1833701985"
+    },
+    "scope": "零落地：不改注解、不跑管线；尺寸变化另开卡"
+  },
+  "pdb_type": {
+    "name": "st_Manager",
+    "size": 17504,
+    "members_count": 26,
+    "members": [
+      {
+        "pdb_offset": 0,
+        "pdb_offset_hex": "0x0",
+        "name": "m_Type",
+        "type": "unsigned char",
+        "size": 1,
+        "type_index": 32
+      },
+      {
+        "pdb_offset": 1,
+        "pdb_offset_hex": "0x1",
+        "name": "m_Dicker",
+        "type": "unsigned char",
+        "size": 1,
+        "type_index": 32
+      },
+      {
+        "pdb_offset": 2,
+        "pdb_offset_hex": "0x2",
+        "name": "m_ID",
+        "type": "unsigned short",
+        "size": 2,
+        "type_index": 33
+      },
+      {
+        "pdb_offset": 4,
+        "pdb_offset_hex": "0x4",
+        "name": "m_Name",
+        "type": "char[256]",
+        "size": 256,
+        "type_index": 4285
+      },
+      {
+        "pdb_offset": 260,
+        "pdb_offset_hex": "0x104",
+        "name": "m_C",
+        "type": "unsigned char",
+        "size": 1,
+        "type_index": 32
+      },
+      {
+        "pdb_offset": 264,
+        "pdb_offset_hex": "0x108",
+        "name": "m_Patience",
+        "type": "int",
+        "size": 4,
+        "type_index": 116
+      },
+      {
+        "pdb_offset": 268,
+        "pdb_offset_hex": "0x10c",
+        "name": "m_BeginTalk",
+        "type": "char[256]",
+        "size": 256,
+        "type_index": 4285
+      },
+      {
+        "pdb_offset": 524,
+        "pdb_offset_hex": "0x20c",
+        "name": "m_EntryBuy",
+        "type": "char[256]",
+        "size": 256,
+        "type_index": 4285
+      },
+      {
+        "pdb_offset": 780,
+        "pdb_offset_hex": "0x30c",
+        "name": "m_EntrySale",
+        "type": "char[256]",
+        "size": 256,
+        "type_index": 4285
+      },
+      {
+        "pdb_offset": 1036,
+        "pdb_offset_hex": "0x40c",
+        "name": "m_NormalAcptTalk",
+        "type": "char[256]",
+        "size": 256,
+        "type_index": 4285
+      },
+      {
+        "pdb_offset": 1292,
+        "pdb_offset_hex": "0x50c",
+        "name": "m_NormalCnslTalk",
+        "type": "char[256]",
+        "size": 256,
+        "type_index": 4285
+      },
+      {
+        "pdb_offset": 1548,
+        "pdb_offset_hex": "0x60c",
+        "name": "m_NoEnoughMoney",
+        "type": "char[256]",
+        "size": 256,
+        "type_index": 4285
+      },
+      {
+        "pdb_offset": 1804,
+        "pdb_offset_hex": "0x70c",
+        "name": "m_Leave",
+        "type": "char[256]",
+        "size": 256,
+        "type_index": 4285
+      },
+      {
+        "pdb_offset": 2060,
+        "pdb_offset_hex": "0x80c",
+        "name": "m_HarshTalkbuy",
+        "type": "char[256]",
+        "size": 256,
+        "type_index": 4285
+      },
+      {
+        "pdb_offset": 2316,
+        "pdb_offset_hex": "0x90c",
+        "name": "m_AcptQuantum",
+        "type": "float[20]",
+        "size": 20,
+        "type_index": 6211
+      },
+      {
+        "pdb_offset": 2336,
+        "pdb_offset_hex": "0x920",
+        "name": "m_AcptTalk",
+        "type": "char[256][512][2560]",
+        "size": 2560,
+        "type_index": 20343
+      },
+      {
+        "pdb_offset": 4896,
+        "pdb_offset_hex": "0x1320",
+        "name": "m_RfusQuantum",
+        "type": "float[20]",
+        "size": 20,
+        "type_index": 6211
+      },
+      {
+        "pdb_offset": 4916,
+        "pdb_offset_hex": "0x1334",
+        "name": "m_RfusTalk",
+        "type": "char[256][512][2560]",
+        "size": 2560,
+        "type_index": 20343
+      },
+      {
+        "pdb_offset": 7476,
+        "pdb_offset_hex": "0x1d34",
+        "name": "m_HarshQuantum",
+        "type": "float[20]",
+        "size": 20,
+        "type_index": 6211
+      },
+      {
+        "pdb_offset": 7496,
+        "pdb_offset_hex": "0x1d48",
+        "name": "m_HarshTalk",
+        "type": "char[256][512][2560]",
+        "size": 2560,
+        "type_index": 20343
+      },
+      {
+        "pdb_offset": 10056,
+        "pdb_offset_hex": "0x2748",
+        "name": "m_ForceAcptTalk",
+        "type": "char[256][512][2560]",
+        "size": 2560,
+        "type_index": 20343
+      },
+      {
+        "pdb_offset": 12616,
+        "pdb_offset_hex": "0x3148",
+        "name": "m_ForceAcptTalkback",
+        "type": "char[256][1280]",
+        "size": 1280,
+        "type_index": 5362
+      },
+      {
+        "pdb_offset": 13896,
+        "pdb_offset_hex": "0x3648",
+        "name": "m_StoreNum",
+        "type": "int[8]",
+        "size": 8,
+        "type_index": 6988
+      },
+      {
+        "pdb_offset": 13904,
+        "pdb_offset_hex": "0x3650",
+        "name": "m_StoreID",
+        "type": "unsigned long[800][1600]",
+        "size": 1600,
+        "type_index": 20345
+      },
+      {
+        "pdb_offset": 15504,
+        "pdb_offset_hex": "0x3c90",
+        "name": "m_StoreData",
+        "type": "FightItem *[800][1600]",
+        "size": 1600,
+        "type_index": 20347
+      },
+      {
+        "pdb_offset": 17104,
+        "pdb_offset_hex": "0x42d0",
+        "name": "m_IsCtrl",
+        "type": "unsigned char[200][400]",
+        "size": 400,
+        "type_index": 20349
+      }
+    ]
+  },
+  "annotation_type": {
+    "size": 244,
+    "members_count": 2,
+    "members": [
+      {
+        "offset": "0x0",
+        "name": "m_Type",
+        "type": "BYTE"
+      },
+      {
+        "offset": "0x1",
+        "name": "m_Dicker",
+        "type": "BYTE"
+      }
+    ]
+  },
+  "pal3_evidence": {
+    "ctor_clear": {
+      "symbol": "DealData::DealData",
+      "va": "0x457260",
+      "max_touched": "0x1EB8(7864)",
+      "instructions": [
+        {
+          "va": "0x4572b7",
+          "text": "lea edi,[esi+0xc8384]",
+          "rel": "manager+0x10A8"
+        },
+        {
+          "va": "0x4572c4",
+          "text": "mov ecx,0x190",
+          "then": "rep stosd 1600B -> +0x10A8..+0x16E8"
+        },
+        {
+          "va": "0x4572d8",
+          "text": "lea edi,[esi+0xc89c4]",
+          "rel": "manager+0x16E8"
+        },
+        {
+          "va": "0x4572de",
+          "text": "mov ecx,0x190",
+          "then": "rep stosd 1600B -> +0x16E8..+0x1D28"
+        },
+        {
+          "va": "0x4572d0",
+          "text": "lea edi,[esi+0xc9004]",
+          "rel": "manager+0x1D28"
+        },
+        {
+          "va": "0x4572cb",
+          "text": "mov ecx,0x64",
+          "then": "rep stosd 400B -> +0x1D28..+0x1EB8"
+        }
+      ]
+    },
+    "string_slots": {
+      "symbol": "DealData::LoadStoreConfig",
+      "va": "0x457490",
+      "form": "lea reg,[ebp+0xCXX7C], manager-relative +0xA0..+0xFA0, stride0x100",
+      "count": 16,
+      "inside_hole": 15,
+      "element": "char[256]",
+      "samples": [
+        {
+          "rel": "+0xA0",
+          "va": "0x457c74",
+          "text": "lea edx,[ebp+0xc737c]"
+        },
+        {
+          "rel": "+0xCA0",
+          "va": "0x45790a",
+          "text": "lea edx,[ebp+0xc7f7c]"
+        },
+        {
+          "rel": "+0xFA0",
+          "va": "0x457ca6",
+          "text": "lea edx,[ebp+0xc827c]"
+        }
+      ]
+    },
+    "count_capacity": {
+      "va": "0x457d3b",
+      "text": "cmp DWORD PTR [ebp+0xc8380],0xc8",
+      "rel": "manager+0x10A4",
+      "capacity": 200
+    },
+    "arrays": {
+      "ids": {
+        "rel": "+0x10A8",
+        "zero_bytes": 1600,
+        "decomp_write": "*((_DWORD *)&m_ManagerData + (count+1066))，步长4"
+      },
+      "ptrs": {
+        "rel": "+0x16E8",
+        "zero_bytes": 1600
+      },
+      "flags": {
+        "rel": "+0x1D28",
+        "zero_bytes": 400
+      }
+    },
+    "observed_min_size": 7864,
+    "observed_max_access": "+0x1EB8（ctor 清零末）"
+  },
+  "member_mapping": [
+    {
+      "pdb_offset": "0x0",
+      "name": "m_Type",
+      "type": "unsigned char",
+      "size": 1,
+      "pal3_evidence": "无访问证据"
+    },
+    {
+      "pdb_offset": "0x1",
+      "name": "m_Dicker",
+      "type": "unsigned char",
+      "size": 1,
+      "pal3_evidence": "无访问证据"
+    },
+    {
+      "pdb_offset": "0x2",
+      "name": "m_ID",
+      "type": "unsigned short",
+      "size": 2,
+      "pal3_evidence": "无访问证据"
+    },
+    {
+      "pdb_offset": "0x4",
+      "name": "m_Name",
+      "type": "char[256]",
+      "size": 256,
+      "pal3_evidence": "无访问证据"
+    },
+    {
+      "pdb_offset": "0x104",
+      "name": "m_C",
+      "type": "unsigned char",
+      "size": 1,
+      "pal3_evidence": "无访问证据"
+    },
+    {
+      "pdb_offset": "0x108",
+      "name": "m_Patience",
+      "type": "int",
+      "size": 4,
+      "pal3_evidence": "无访问证据"
+    },
+    {
+      "pdb_offset": "0x10c",
+      "name": "m_BeginTalk",
+      "type": "char[256]",
+      "size": 256,
+      "pal3_evidence": "无访问证据"
+    },
+    {
+      "pdb_offset": "0x20c",
+      "name": "m_EntryBuy",
+      "type": "char[256]",
+      "size": 256,
+      "pal3_evidence": "无访问证据"
+    },
+    {
+      "pdb_offset": "0x30c",
+      "name": "m_EntrySale",
+      "type": "char[256]",
+      "size": 256,
+      "pal3_evidence": "无访问证据"
+    },
+    {
+      "pdb_offset": "0x40c",
+      "name": "m_NormalAcptTalk",
+      "type": "char[256]",
+      "size": 256,
+      "pal3_evidence": "无访问证据"
+    },
+    {
+      "pdb_offset": "0x50c",
+      "name": "m_NormalCnslTalk",
+      "type": "char[256]",
+      "size": 256,
+      "pal3_evidence": "无访问证据"
+    },
+    {
+      "pdb_offset": "0x60c",
+      "name": "m_NoEnoughMoney",
+      "type": "char[256]",
+      "size": 256,
+      "pal3_evidence": "无访问证据"
+    },
+    {
+      "pdb_offset": "0x70c",
+      "name": "m_Leave",
+      "type": "char[256]",
+      "size": 256,
+      "pal3_evidence": "无访问证据"
+    },
+    {
+      "pdb_offset": "0x80c",
+      "name": "m_HarshTalkbuy",
+      "type": "char[256]",
+      "size": 256,
+      "pal3_evidence": "无访问证据"
+    },
+    {
+      "pdb_offset": "0x90c",
+      "name": "m_AcptQuantum",
+      "type": "float[20]",
+      "size": 20,
+      "pal3_evidence": "无同偏移访问；PAL3 串槽段 +0xA0..+0xFA0 与之不同相位"
+    },
+    {
+      "pdb_offset": "0x920",
+      "name": "m_AcptTalk",
+      "type": "char[256][512][2560]",
+      "size": 2560,
+      "pal3_evidence": "无同偏移访问；PAL3 串槽段 +0xA0..+0xFA0 与之不同相位"
+    },
+    {
+      "pdb_offset": "0x1320",
+      "name": "m_RfusQuantum",
+      "type": "float[20]",
+      "size": 20,
+      "pal3_evidence": "无同偏移访问；PAL3 串槽段 +0xA0..+0xFA0 与之不同相位"
+    },
+    {
+      "pdb_offset": "0x1334",
+      "name": "m_RfusTalk",
+      "type": "char[256][512][2560]",
+      "size": 2560,
+      "pal3_evidence": "无同偏移访问；PAL3 串槽段 +0xA0..+0xFA0 与之不同相位"
+    },
+    {
+      "pdb_offset": "0x1d34",
+      "name": "m_HarshQuantum",
+      "type": "float[20]",
+      "size": 20,
+      "pal3_evidence": "无同偏移访问；PAL3 串槽段 +0xA0..+0xFA0 与之不同相位"
+    },
+    {
+      "pdb_offset": "0x1d48",
+      "name": "m_HarshTalk",
+      "type": "char[256][512][2560]",
+      "size": 2560,
+      "pal3_evidence": "无同偏移访问；PAL3 串槽段 +0xA0..+0xFA0 与之不同相位"
+    },
+    {
+      "pdb_offset": "0x2748",
+      "name": "m_ForceAcptTalk",
+      "type": "char[256][512][2560]",
+      "size": 2560,
+      "pal3_evidence": "无同偏移访问；PAL3 串槽段 +0xA0..+0xFA0 与之不同相位"
+    },
+    {
+      "pdb_offset": "0x3148",
+      "name": "m_ForceAcptTalkback",
+      "type": "char[256][1280]",
+      "size": 1280,
+      "pal3_evidence": "无同偏移访问；PAL3 串槽段 +0xA0..+0xFA0 与之不同相位"
+    },
+    {
+      "pdb_offset": "0x3648",
+      "name": "m_StoreNum",
+      "type": "int[8]",
+      "size": 8,
+      "pal3_evidence": "count int@+0x10A0/+0x10A4",
+      "note": "PDB int[8] vs PAL3 计数+容量，形状不同"
+    },
+    {
+      "pdb_offset": "0x3650",
+      "name": "m_StoreID",
+      "type": "unsigned long[800][1600]",
+      "size": 1600,
+      "pal3_evidence": "200 项数组@+0x10A8(1600B)",
+      "note": "size 1600 相等"
+    },
+    {
+      "pdb_offset": "0x3c90",
+      "name": "m_StoreData",
+      "type": "FightItem *[800][1600]",
+      "size": 1600,
+      "pal3_evidence": "200 项指针数组@+0x16E8(1600B)",
+      "note": "size 1600 相等"
+    },
+    {
+      "pdb_offset": "0x42d0",
+      "name": "m_IsCtrl",
+      "type": "unsigned char[200][400]",
+      "size": 400,
+      "pal3_evidence": "200×2 标志@+0x1D28(400B)",
+      "note": "size 400 相等"
+    }
+  ],
+  "shift_9640": {
+    "delta": 9640,
+    "pairs": [
+      {
+        "member": "m_StoreID",
+        "pdb_offset": 13904,
+        "pal3_offset": 4264,
+        "delta": 9640,
+        "size_match": true
+      },
+      {
+        "member": "m_StoreData",
+        "pdb_offset": 15504,
+        "pal3_offset": 5864,
+        "delta": 9640,
+        "size_match": true
+      },
+      {
+        "member": "m_IsCtrl",
+        "pdb_offset": 17104,
+        "pal3_offset": 7464,
+        "delta": 9640,
+        "size_match": true
+      }
+    ],
+    "preceding_region": {
+      "pdb_to_storenum": 13896,
+      "pal3_to_count": 4260,
+      "delta": 9636
+    },
+    "verdict": "不采信 PDB 偏移",
+    "reason": "三个 Store 成员的尺寸与 PAL3 数组逐项相等（1600/1600/400）却整体平移9,640B，说明平移发生在其前的整段区域；但串槽相位也对不上（PDB char[256] 自+4/+268 起，PAL3 串槽自+160 起、步长0x100），不是单一字段解析错，也不是简单整体平移。最可能是 PAL3A/PAL3 版本内容差（PAL3A 多约9,640B 对白/强制交易数据），但无 PAL3A 侧访问证据可判别。",
+    "discriminator_plan": [
+      "在 PAL3A 侧定位 DealData::GetManagerData（PDB 0x100eeb）并反编译，核对它访问 StoreID/StoreData 用的偏移是 +13904 还是 +4264；若是 +13904 则支持版本差",
+      "全库扫 PAL3 与 PAL3A 的 `cmp [reg+?],0xC8`（200 容量）出现点，比较两侧数组基址",
+      "用 PAL3A 的 'St'/'Force' 字符串交叉引用定位其 LoadStoreConfig 等价函数，比较串槽数量"
+    ]
+  },
+  "span_conflict": {
+    "dealdata": {
+      "member": "m_ManagerData",
+      "offset": "0xc72dc",
+      "class_size": 833340
+    },
+    "propui": {
+      "member": "m_PropData",
+      "offset": "0x58",
+      "next_member": "m_nListCount@0x164",
+      "span": 268
+    },
+    "equipui": {
+      "member": "m_EquipData",
+      "offset": "0x178",
+      "next_member": "m_unk_0x26c@0x26c",
+      "span": 244
+    },
+    "options": [
+      {
+        "id": "A",
+        "name": "DealData 专用新类型",
+        "desc": "新建 DealDataManager（暂定名）仅用于 DealData.m_ManagerData；st_Manager 保持244 不动 PropUI/EquipUI",
+        "complexity": "低-中",
+        "affected_classes": 1,
+        "overlay": false,
+        "pros": [
+          "不影响 PropUI/EquipUI 布局",
+          "不引入位面复用",
+          "可只声明已证字段"
+        ],
+        "cons": [
+          "新类型需另证成员名",
+          "DealData 与另两类类型不再统一"
+        ],
+        "recommended": true
+      },
+      {
+        "id": "B",
+        "name": "原类型扩容+重排两方",
+        "desc": "st_Manager 扩到7,864/17,504，PropUI 的 m_nListCount 与 EquipUI 的 m_unk_0x26c 整体后移",
+        "complexity": "高",
+        "affected_classes": 3,
+        "overlay": false,
+        "pros": [
+          "类型统一"
+        ],
+        "cons": [
+          "改两类全部后续偏移，C10 风险高",
+          "PropUI/EquipUI 多成员需重定位"
+        ],
+        "recommended": false
+      },
+      {
+        "id": "C",
+        "name": "前缀保留+DealData 侧后缀成员",
+        "desc": "st_Manager 保持244；在 DealData 的 m_ManagerData 之后新增专用后缀类型成员覆盖17,260B",
+        "complexity": "低",
+        "affected_classes": 1,
+        "overlay": false,
+        "pros": [
+          "改动面最小",
+          "不动其他两类"
+        ],
+        "cons": [
+          "洞被拆成两个类型边界，语义仍待证",
+          "后缀类型命名/成员仍需证据"
+        ],
+        "recommended": false
+      },
+      {
+        "id": "D",
+        "name": "inline union 位面复用",
+        "desc": "DealData.m_ManagerData 用 union{st_Manager244; DealDataManager}",
+        "complexity": "高",
+        "affected_classes": 1,
+        "overlay": true,
+        "pros": [
+          "保留旧视图"
+        ],
+        "cons": [
+          "codegen/TPI 复杂度高",
+          "位面复用语义易误读"
+        ],
+        "recommended": false
+      }
+    ],
+    "recommendation": "A（专用类型名，仅 DealData 使用；分两批：先只落已证字段，剩余尾部继续留洞等证据）",
+    "fallback": "若 lead 不接受新类型名，退 C（DealData 侧后缀成员），仍不碰 PropUI/EquipUI"
+  },
+  "verdict": {
+    "choice": "新类型 + 零落地",
+    "status": "设计完成，落地另开卡",
+    "blocking": [
+      "PAL3 侧只证到+0x1EB8，剩余9,640B无证据",
+      "9640 平移无法判别（不采信 PDB 偏移）"
+    ],
+    "next_steps": [
+      "PAL3A 侧判别探针（见 shift_9640.discriminator_plan）",
+      "对+0x1EB8..+0x4460做全形态访问扫描",
+      "成员名逐条取证后再落地"
+    ]
+  },
+  "checklist_receipts": {
+    "1_members": "见 pdb_type.members 26 条 + annotation_type + member_mapping 三列",
+    "2_machine_code": "见 pal3_evidence（+0x10A4 容量200 / +0xA0..+0xFA0 16串槽 / ctor 到+0x1EB8）",
+    "3_shift": "见 shift_9640：不采信 PDB 偏移 + 判别探针",
+    "4_span": "见 span_conflict：A/B/C/D 四方案与推荐 A",
+    "5_zero": "见 doc §6：git status 与未跑管线"
+  }
+}

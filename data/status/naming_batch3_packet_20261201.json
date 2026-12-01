@@ -1,0 +1,950 @@
+{
+ "meta": {
+  "task": "#152",
+  "generated_at": "2026-12-01T02:45:00+08:00",
+  "source": "data/status/naming_candidates_20261201.json members[40:60]",
+  "criteria": "A 级=目标类自有函数内、this 基址、+0xOFF 同址的机器码指令（或 sizeof/分配点/stride 闭合）；旁证不升格",
+  "structs_sha_note": "只读，不落注解"
+ },
+ "landed_batches": {
+  "2026-12-01 naming batch1 (#141)": [
+   {
+    "cls": "UI3DModelNode",
+    "offset": "0x64",
+    "name": "m_pAdditiveBlend",
+    "type": "gbRenderEffect *"
+   }
+  ],
+  "2026-11-29 SaleUI (#105, B)": [
+   {
+    "cls": "SaleUI",
+    "offset": "0x62f0",
+    "name": "m_pXXX"
+   },
+   {
+    "cls": "SaleUI",
+    "offset": "0x615c",
+    "name": ""
+   },
+   {
+    "cls": "SaleUI",
+    "offset": "0x45d8",
+    "name": ""
+   }
+  ]
+ },
+ "packets": [
+  {
+   "rank": 41,
+   "cls": "RenderTarget",
+   "offset": "0x2c",
+   "placeholder_name": "m_nTodo_02C",
+   "candidate_name": null,
+   "candidate_name_status": "未裁决（需补探针）",
+   "inferred_type": "UIListBox（按值内嵌）",
+   "inferred_width": null,
+   "access_functions": [
+    {
+     "name": "RenderTarget_ClearTexturevoid",
+     "va": "0x004bb0b0",
+     "file": "asm/pal3/decomp/RenderTarget_ClearTexturevoid_004bb0b0.json",
+     "line": 13
+    },
+    {
+     "name": "RenderTarget_InitNPCPanelvoid",
+     "va": "0x004870c0",
+     "file": "asm/pal3/decomp/RenderTarget_InitNPCPanelvoid_004870c0.json",
+     "line": 7
+    },
+    {
+     "name": "RenderTarget_OnRenderint",
+     "va": "0x0048f3a0",
+     "file": "asm/pal3/decomp/RenderTarget_OnRenderint_0048f3a0.json",
+     "line": 325
+    },
+    {
+     "name": "RenderTarget_ValidateDeviceint_int",
+     "va": "0x0048ef80",
+     "file": "asm/pal3/decomp/RenderTarget_ValidateDeviceint_int_0048ef80.json",
+     "line": 56
+    }
+   ],
+   "function_count": 4,
+   "access_sites": 9,
+   "a_level_check": {
+    "verdict": "不成立",
+    "criteria": "目标类自有函数、this 基址、同址机器码指令；本行只有 decomp 文本形态，无 owner+偏移同址指令",
+    "evidence": "candidates 只给 owner 归属与字面偏移，无指令→this 绑定"
+   },
+   "verdict": "需补探针",
+   "next_probe": "在 RenderTarget ctor/Init 中找 `push <该类size>; call operator new; call UIListBox::ctor` 后 `mov [reg+0x2c],eax` 或 `lea reg,[reg+0x2c]`（对象内嵌/数组定界）",
+   "candidate_direction": "cmp",
+   "object_source_proof": "this->m_nTodo_02C = 0.0;",
+   "counterexample_risk": "decomp 可能把内嵌对象数组按下标渲染，候选名/类型不唯一；其他类 owner 命中不证明本类同址",
+   "access_function_count": 4,
+   "expected_value": 0.306,
+   "tier": "T2",
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "bucket_103": false,
+   "difference_vs_landed": "与 #144 回退的 Top5 无重叠；#105 SaleUI 三条为另一批 B 级落地（不在 188 上限）；#147 可进0",
+   "difference_vs_top20": "与 Top20 零重叠（Top20 的 20 个 cls/offset 均不在本批）"
+  },
+  {
+   "rank": 42,
+   "cls": "RoleStatePanel",
+   "offset": "0x2afd0",
+   "placeholder_name": "m_unk_0x2afd0",
+   "candidate_name": null,
+   "candidate_name_status": "未裁决（需补探针）",
+   "inferred_type": "指针（vtable 调用/空判）",
+   "inferred_width": "4B",
+   "access_functions": [
+    {
+     "name": "RoleStatePanel_HideAllvoid",
+     "va": "0x004a6600",
+     "file": "asm/pal3/decomp/RoleStatePanel_HideAllvoid_004a6600.json",
+     "line": 9
+    },
+    {
+     "name": "RoleStatePanel_InitUIvoid",
+     "va": "0x004a1e40",
+     "file": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+     "line": 42
+    },
+    {
+     "name": "RoleStatePanel_Rendervoid",
+     "va": "0x004a5930",
+     "file": "asm/pal3/decomp/RoleStatePanel_Rendervoid_004a5930.json",
+     "line": 40
+    },
+    {
+     "name": "RoleStatePanel_Updateint_int",
+     "va": "0x004a5b30",
+     "file": "asm/pal3/decomp/RoleStatePanel_Updateint_int_004a5b30.json",
+     "line": 15
+    }
+   ],
+   "function_count": 4,
+   "access_sites": 18,
+   "a_level_check": {
+    "verdict": "不成立",
+    "criteria": "目标类自有函数、this 基址、同址机器码指令；本行只有 decomp 文本形态，无 owner+偏移同址指令",
+    "evidence": "candidates 只给 owner 归属与字面偏移，无指令→this 绑定"
+   },
+   "verdict": "需补探针",
+   "next_probe": "在 RoleStatePanel ctor 中找 `mov [reg+0x2afd0], eax`（eax=new 返回值）或 vtable 写点，再用 vtable 地址定类",
+   "candidate_direction": "arg:void",
+   "object_source_proof": "m_unk_0x2afd0 = this->m_unk_0x2afd0;",
+   "counterexample_risk": "decomp 可能把内嵌对象数组按下标渲染，候选名/类型不唯一；其他类 owner 命中不证明本类同址",
+   "access_function_count": 4,
+   "expected_value": 0.306,
+   "tier": "T2",
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "bucket_103": false,
+   "difference_vs_landed": "与 #144 回退的 Top5 无重叠；#105 SaleUI 三条为另一批 B 级落地（不在 188 上限）；#147 可进0",
+   "difference_vs_top20": "与 Top20 零重叠（Top20 的 20 个 cls/offset 均不在本批）"
+  },
+  {
+   "rank": 43,
+   "cls": "RoleSystem",
+   "offset": "0x7c",
+   "placeholder_name": "m_nTodo_7C",
+   "candidate_name": null,
+   "candidate_name_status": "未裁决（需补探针）",
+   "inferred_type": "指针（vtable 调用/空判）",
+   "inferred_width": "4B",
+   "access_functions": [
+    {
+     "name": "RoleSystem_AllocPathPageint_int",
+     "va": "0x0041af50",
+     "file": "asm/pal3/decomp/RoleSystem_AllocPathPageint_int_0041af50.json",
+     "line": 4
+    }
+   ],
+   "function_count": 4,
+   "access_sites": 43,
+   "a_level_check": {
+    "verdict": "不成立",
+    "criteria": "目标类自有函数、this 基址、同址机器码指令；本行只有 decomp 文本形态，无 owner+偏移同址指令",
+    "evidence": "candidates 只给 owner 归属与字面偏移，无指令→this 绑定"
+   },
+   "verdict": "需补探针",
+   "next_probe": "在 RoleSystem ctor 中找 `mov [reg+0x7c], eax`（eax=new 返回值）或 vtable 写点，再用 vtable 地址定类",
+   "candidate_direction": "arg:void",
+   "object_source_proof": "|| (m_nTodo_7C = (_DWORD *)this->m_nTodo_7C, m_nPathFlag = this->m_nPathFlag, m_nTodo_7C == (_DWORD *)m_nPathFlag) )",
+   "counterexample_risk": "decomp 可能把内嵌对象数组按下标渲染，候选名/类型不唯一；其他类 owner 命中不证明本类同址",
+   "access_function_count": 1,
+   "expected_value": 0.306,
+   "tier": "T2",
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "bucket_103": false,
+   "difference_vs_landed": "与 #144 回退的 Top5 无重叠；#105 SaleUI 三条为另一批 B 级落地（不在 188 上限）；#147 可进0",
+   "difference_vs_top20": "与 Top20 零重叠（Top20 的 20 个 cls/offset 均不在本批）"
+  },
+  {
+   "rank": 44,
+   "cls": "UI3DModelNode",
+   "offset": "0x5c",
+   "placeholder_name": "m_nTodo_05C",
+   "candidate_name": null,
+   "candidate_name_status": "未裁决（需补探针）",
+   "inferred_type": "1B 标志（0/1）",
+   "inferred_width": "1B",
+   "access_functions": [
+    {
+     "name": "UI3DModelNode_LoadActorVisualint",
+     "va": "0x004b7980",
+     "file": "asm/pal3/decomp/UI3DModelNode_LoadActorVisualint_004b7980.json",
+     "line": 36
+    },
+    {
+     "name": "UI3DModelNode_RenderActorTransform2void",
+     "va": "0x004b7590",
+     "file": "asm/pal3/decomp/UI3DModelNode_RenderActorTransform2void_004b7590.json",
+     "line": 3
+    },
+    {
+     "name": "UI3DModelNode_UI3DModelNodevoid",
+     "va": "0x004b74a0",
+     "file": "asm/pal3/decomp/UI3DModelNode_UI3DModelNodevoid_004b74a0.json",
+     "line": 7
+    },
+    {
+     "name": "UI3DModelNode_todo_7B60void",
+     "va": "0x004b7b60",
+     "file": "asm/pal3/decomp/UI3DModelNode_todo_7B60void_004b7b60.json",
+     "line": 12
+    }
+   ],
+   "function_count": 4,
+   "access_sites": 9,
+   "a_level_check": {
+    "verdict": "不成立",
+    "criteria": "目标类自有函数、this 基址、同址机器码指令；本行只有 decomp 文本形态，无 owner+偏移同址指令",
+    "evidence": "candidates 只给 owner 归属与字面偏移，无指令→this 绑定"
+   },
+   "verdict": "需补探针",
+   "next_probe": "在 UI3DModelNode 类内函数找 `cmp byte ptr [reg+0x5c],0` / `mov byte ptr [reg+0x5c],1`（reg 为 this）",
+   "candidate_direction": "cmp",
+   "object_source_proof": "this->m_nTodo_05C = 0;",
+   "counterexample_risk": "decomp 可能把内嵌对象数组按下标渲染，候选名/类型不唯一；其他类 owner 命中不证明本类同址",
+   "access_function_count": 4,
+   "expected_value": 0.306,
+   "tier": "T2",
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "bucket_103": false,
+   "difference_vs_landed": "同类 0x64 曾由 #141 改 m_pAdditiveBlend，#144 Top5 已整批回退（#151），现名仍 m_nTodo_064/int、不占 188 上限；本条为同类不同偏移",
+   "difference_vs_top20": "与 Top20 零重叠（Top20 的 20 个 cls/offset 均不在本批）"
+  },
+  {
+   "rank": 45,
+   "cls": "UI3DModelNode",
+   "offset": "0xf0",
+   "placeholder_name": "m_nTodo_0F0",
+   "candidate_name": null,
+   "candidate_name_status": "未裁决（需补探针）",
+   "inferred_type": "指针（vtable 调用/空判）",
+   "inferred_width": "4B",
+   "access_functions": [
+    {
+     "name": "UI3DModelNode_LoadActorVisualint",
+     "va": "0x004b7980",
+     "file": "asm/pal3/decomp/UI3DModelNode_LoadActorVisualint_004b7980.json",
+     "line": 53
+    },
+    {
+     "name": "UI3DModelNode_ResetMatrixint",
+     "va": "0x004b7560",
+     "file": "asm/pal3/decomp/UI3DModelNode_ResetMatrixint_004b7560.json",
+     "line": 3
+    },
+    {
+     "name": "UI3DModelNode_UI3DModelNodevoid",
+     "va": "0x004b74a0",
+     "file": "asm/pal3/decomp/UI3DModelNode_UI3DModelNodevoid_004b74a0.json",
+     "line": 9
+    },
+    {
+     "name": "UI3DModelNode_sub_4B7AF0",
+     "va": "0x004b7af0",
+     "file": "asm/pal3/decomp/UI3DModelNode_sub_4B7AF0_004b7af0.json",
+     "line": 8
+    }
+   ],
+   "function_count": 4,
+   "access_sites": 15,
+   "a_level_check": {
+    "verdict": "不成立",
+    "criteria": "目标类自有函数、this 基址、同址机器码指令；本行只有 decomp 文本形态，无 owner+偏移同址指令",
+    "evidence": "candidates 只给 owner 归属与字面偏移，无指令→this 绑定"
+   },
+   "verdict": "需补探针",
+   "next_probe": "在 UI3DModelNode ctor 中找 `mov [reg+0xf0], eax`（eax=new 返回值）或 vtable 写点，再用 vtable 地址定类",
+   "candidate_direction": "arg:void",
+   "object_source_proof": "this->m_nTodo_0F0 = (int)v10;",
+   "counterexample_risk": "decomp 可能把内嵌对象数组按下标渲染，候选名/类型不唯一；其他类 owner 命中不证明本类同址",
+   "access_function_count": 4,
+   "expected_value": 0.306,
+   "tier": "T2",
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "bucket_103": false,
+   "difference_vs_landed": "同类 0x64 曾由 #141 改 m_pAdditiveBlend，#144 Top5 已整批回退（#151），现名仍 m_nTodo_064/int、不占 188 上限；本条为同类不同偏移",
+   "difference_vs_top20": "与 Top20 零重叠（Top20 的 20 个 cls/offset 均不在本批）"
+  },
+  {
+   "rank": 46,
+   "cls": "RoleStatePanel",
+   "offset": "0x174",
+   "placeholder_name": "m_unk_0x174",
+   "candidate_name": null,
+   "candidate_name_status": "未裁决（需补探针）",
+   "inferred_type": "未定",
+   "inferred_width": null,
+   "access_functions": [
+    {
+     "name": "RoleStatePanel_InitUIvoid",
+     "va": "0x004a1e40",
+     "file": "asm/pal3/decomp/RoleStatePanel_InitUIvoid_004a1e40.json",
+     "line": 10
+    },
+    {
+     "name": "RoleStatePanel_OnMessageint_uint_int",
+     "va": "0x004a6120",
+     "file": "asm/pal3/decomp/RoleStatePanel_OnMessageint_uint_int_004a6120.json",
+     "line": 37
+    },
+    {
+     "name": "RoleStatePanel_Updateint_int",
+     "va": "0x004a5b30",
+     "file": "asm/pal3/decomp/RoleStatePanel_Updateint_int_004a5b30.json",
+     "line": 25
+    }
+   ],
+   "function_count": 3,
+   "access_sites": 4,
+   "a_level_check": {
+    "verdict": "不成立",
+    "criteria": "目标类自有函数、this 基址、同址机器码指令；本行只有 decomp 文本形态，无 owner+偏移同址指令",
+    "evidence": "candidates 只给 owner 归属与字面偏移，无指令→this 绑定"
+   },
+   "verdict": "需补探针",
+   "next_probe": "在 RoleStatePanel 类内函数找 `[reg+0x174]`（reg 为 this）机器码；若类无 decomp 语料，用 IDA xref 全库扫该偏移形态",
+   "candidate_direction": "cmp",
+   "object_source_proof": "this->m_unk_0x174 = 0;",
+   "counterexample_risk": "decomp 可能把内嵌对象数组按下标渲染，候选名/类型不唯一；其他类 owner 命中不证明本类同址",
+   "access_function_count": 3,
+   "expected_value": 0.306,
+   "tier": "T2",
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "bucket_103": false,
+   "difference_vs_landed": "与 #144 回退的 Top5 无重叠；#105 SaleUI 三条为另一批 B 级落地（不在 188 上限）；#147 可进0",
+   "difference_vs_top20": "与 Top20 零重叠（Top20 的 20 个 cls/offset 均不在本批）"
+  },
+  {
+   "rank": 47,
+   "cls": "SkillUI",
+   "offset": "0x3abd",
+   "placeholder_name": "m_unk_0x3ABD",
+   "candidate_name": null,
+   "candidate_name_status": "未裁决（需补探针）",
+   "inferred_type": "索引（下标）",
+   "inferred_width": null,
+   "access_functions": [
+    {
+     "name": "SkillUI_AdvanceToNextSlotvoid",
+     "va": "0x00527510",
+     "file": "asm/pal3/decomp/SkillUI_AdvanceToNextSlotvoid_00527510.json",
+     "line": 31
+    },
+    {
+     "name": "SkillUI_SkillUIvoid",
+     "va": "0x00525120",
+     "file": "asm/pal3/decomp/SkillUI_SkillUIvoid_00525120.json",
+     "line": 60
+    },
+    {
+     "name": "SkillUI_Updateint_int",
+     "va": "0x00526740",
+     "file": "asm/pal3/decomp/SkillUI_Updateint_int_00526740.json",
+     "line": 19
+    }
+   ],
+   "function_count": 3,
+   "access_sites": 4,
+   "a_level_check": {
+    "verdict": "不成立",
+    "criteria": "目标类自有函数、this 基址、同址机器码指令；本行只有 decomp 文本形态，无 owner+偏移同址指令",
+    "evidence": "candidates 只给 owner 归属与字面偏移，无指令→this 绑定"
+   },
+   "verdict": "需补探针",
+   "next_probe": "在 SkillUI 类内函数找 `cmp dword ptr [reg+0x3abd], imm` / `mov eax,[reg+0x3abd]`（reg 为 this），并取 switch 分支常量",
+   "candidate_direction": "cmp",
+   "object_source_proof": "this->m_unk_0x3ABD = 1;",
+   "counterexample_risk": "decomp 可能把内嵌对象数组按下标渲染，候选名/类型不唯一；其他类 owner 命中不证明本类同址",
+   "access_function_count": 3,
+   "expected_value": 0.306,
+   "tier": "T2",
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "bucket_103": false,
+   "difference_vs_landed": "与 #144 回退的 Top5 无重叠；#105 SaleUI 三条为另一批 B 级落地（不在 188 上限）；#147 可进0",
+   "difference_vs_top20": "与 Top20 零重叠（Top20 的 20 个 cls/offset 均不在本批）"
+  },
+  {
+   "rank": 48,
+   "cls": "UI3DModelNode",
+   "offset": "0xf4",
+   "placeholder_name": "m_nTodo_0F4",
+   "candidate_name": null,
+   "candidate_name_status": "未裁决（需补探针）",
+   "inferred_type": "1B 标志（0/1）",
+   "inferred_width": "1B",
+   "access_functions": [
+    {
+     "name": "UI3DModelNode_LoadActorVisualint",
+     "va": "0x004b7980",
+     "file": "asm/pal3/decomp/UI3DModelNode_LoadActorVisualint_004b7980.json",
+     "line": 68
+    },
+    {
+     "name": "UI3DModelNode_Rendervoid",
+     "va": "0x004b7650",
+     "file": "asm/pal3/decomp/UI3DModelNode_Rendervoid_004b7650.json",
+     "line": 7
+    },
+    {
+     "name": "UI3DModelNode_UI3DModelNodevoid",
+     "va": "0x004b74a0",
+     "file": "asm/pal3/decomp/UI3DModelNode_UI3DModelNodevoid_004b74a0.json",
+     "line": 11
+    }
+   ],
+   "function_count": 3,
+   "access_sites": 7,
+   "a_level_check": {
+    "verdict": "不成立",
+    "criteria": "目标类自有函数、this 基址、同址机器码指令；本行只有 decomp 文本形态，无 owner+偏移同址指令",
+    "evidence": "candidates 只给 owner 归属与字面偏移，无指令→this 绑定"
+   },
+   "verdict": "需补探针",
+   "next_probe": "在 UI3DModelNode 类内函数找 `cmp byte ptr [reg+0xf4],0` / `mov byte ptr [reg+0xf4],1`（reg 为 this）",
+   "candidate_direction": "cmp",
+   "object_source_proof": "this->m_nTodo_0F4 = a2;",
+   "counterexample_risk": "decomp 可能把内嵌对象数组按下标渲染，候选名/类型不唯一；其他类 owner 命中不证明本类同址",
+   "access_function_count": 3,
+   "expected_value": 0.306,
+   "tier": "T2",
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "bucket_103": false,
+   "difference_vs_landed": "同类 0x64 曾由 #141 改 m_pAdditiveBlend，#144 Top5 已整批回退（#151），现名仍 m_nTodo_064/int、不占 188 上限；本条为同类不同偏移",
+   "difference_vs_top20": "与 Top20 零重叠（Top20 的 20 个 cls/offset 均不在本批）"
+  },
+  {
+   "rank": 49,
+   "cls": "UITitle",
+   "offset": "0x7c",
+   "placeholder_name": "m_nTodo_07C",
+   "candidate_name": null,
+   "candidate_name_status": "未裁决（需补探针）",
+   "inferred_type": "UIPushButton（按值内嵌）",
+   "inferred_width": null,
+   "access_functions": [
+    {
+     "name": "UITitle_InitRolesint",
+     "va": "0x0044ade0",
+     "file": "asm/pal3/decomp/UITitle_InitRolesint_0044ade0.json",
+     "line": 17
+    },
+    {
+     "name": "UITitle_UITitlevoid",
+     "va": "0x0044ab90",
+     "file": "asm/pal3/decomp/UITitle_UITitlevoid_0044ab90.json",
+     "line": 6
+    },
+    {
+     "name": "UITitle_~UITitlevoid",
+     "va": "0x0044ace0",
+     "file": "asm/pal3/decomp/UITitle_~UITitlevoid_0044ace0.json",
+     "line": 12
+    }
+   ],
+   "function_count": 3,
+   "access_sites": 7,
+   "a_level_check": {
+    "verdict": "不成立",
+    "criteria": "目标类自有函数、this 基址、同址机器码指令；本行只有 decomp 文本形态，无 owner+偏移同址指令",
+    "evidence": "candidates 只给 owner 归属与字面偏移，无指令→this 绑定"
+   },
+   "verdict": "需补探针",
+   "next_probe": "在 UITitle ctor/Init 中找 `push <该类size>; call operator new; call UIPushButton::ctor` 后 `mov [reg+0x7c],eax` 或 `lea reg,[reg+0x7c]`（对象内嵌/数组定界）",
+   "candidate_direction": "arg:void",
+   "object_source_proof": "v5 = (int)this->m_nTodo_07C.UIWnd;",
+   "counterexample_risk": "decomp 可能把内嵌对象数组按下标渲染，候选名/类型不唯一；其他类 owner 命中不证明本类同址",
+   "access_function_count": 3,
+   "expected_value": 0.306,
+   "tier": "T2",
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "bucket_103": false,
+   "difference_vs_landed": "与 #144 回退的 Top5 无重叠；#105 SaleUI 三条为另一批 B 级落地（不在 188 上限）；#147 可进0",
+   "difference_vs_top20": "与 Top20 零重叠（Top20 的 20 个 cls/offset 均不在本批）"
+  },
+  {
+   "rank": 50,
+   "cls": "ScriptVM",
+   "offset": "0xa8",
+   "placeholder_name": "m_nTodo_0A8",
+   "candidate_name": null,
+   "candidate_name_status": "未裁决（需补探针）",
+   "inferred_type": "未定",
+   "inferred_width": null,
+   "access_functions": [
+    {
+     "name": "ScriptVM_ExecuteBlockvoid",
+     "va": "0x00424c20",
+     "file": "asm/pal3/decomp/ScriptVM_ExecuteBlockvoid_00424c20.json",
+     "line": 133
+    }
+   ],
+   "function_count": 2,
+   "access_sites": 41,
+   "a_level_check": {
+    "verdict": "不成立",
+    "criteria": "目标类自有函数、this 基址、同址机器码指令；本行只有 decomp 文本形态，无 owner+偏移同址指令",
+    "evidence": "candidates 只给 owner 归属与字面偏移，无指令→this 绑定"
+   },
+   "verdict": "需补探针",
+   "next_probe": "在 ScriptVM 类内函数找 `[reg+0xa8]`（reg 为 this）机器码；若类无 decomp 语料，用 IDA xref 全库扫该偏移形态",
+   "candidate_direction": "cmp",
+   "object_source_proof": "v2 = *((_BYTE *)&this->m_nTodo_0A8 + 6);",
+   "counterexample_risk": "decomp 可能把内嵌对象数组按下标渲染，候选名/类型不唯一；其他类 owner 命中不证明本类同址",
+   "access_function_count": 1,
+   "expected_value": 0.306,
+   "tier": "T2",
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "bucket_103": false,
+   "difference_vs_landed": "与 #144 回退的 Top5 无重叠；#105 SaleUI 三条为另一批 B 级落地（不在 188 上限）；#147 可进0",
+   "difference_vs_top20": "与 Top20 零重叠（Top20 的 20 个 cls/offset 均不在本批）"
+  },
+  {
+   "rank": 51,
+   "cls": "UIScenePanel",
+   "offset": "0x2b60",
+   "placeholder_name": "m_nTodo_2B60",
+   "candidate_name": null,
+   "candidate_name_status": "未裁决（需补探针）",
+   "inferred_type": "1B 标志（0/1）",
+   "inferred_width": "1B",
+   "access_functions": [
+    {
+     "name": "UIScenePanel_CreateSettingsUIvoid",
+     "va": "0x0044c120",
+     "file": "asm/pal3/decomp/UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+     "line": 300
+    },
+    {
+     "name": "UIScenePanel_UpdateAnimationfloat",
+     "va": "0x0044c8a0",
+     "file": "asm/pal3/decomp/UIScenePanel_UpdateAnimationfloat_0044c8a0.json",
+     "line": 18
+    }
+   ],
+   "function_count": 2,
+   "access_sites": 2,
+   "a_level_check": {
+    "verdict": "不成立",
+    "criteria": "目标类自有函数、this 基址、同址机器码指令；本行只有 decomp 文本形态，无 owner+偏移同址指令",
+    "evidence": "candidates 只给 owner 归属与字面偏移，无指令→this 绑定"
+   },
+   "verdict": "需补探针",
+   "next_probe": "在 UIScenePanel 类内函数找 `cmp byte ptr [reg+0x2b60],0` / `mov byte ptr [reg+0x2b60],1`（reg 为 this）",
+   "candidate_direction": "arg:LOBYTE",
+   "object_source_proof": "LOBYTE(this->m_nTodo_2B60) = 1;",
+   "counterexample_risk": "decomp 可能把内嵌对象数组按下标渲染，候选名/类型不唯一；其他类 owner 命中不证明本类同址",
+   "access_function_count": 2,
+   "expected_value": 0.306,
+   "tier": "T2",
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "bucket_103": false,
+   "difference_vs_landed": "与 #144 回退的 Top5 无重叠；#105 SaleUI 三条为另一批 B 级落地（不在 188 上限）；#147 可进0",
+   "difference_vs_top20": "与 Top20 零重叠（Top20 的 20 个 cls/offset 均不在本批）"
+  },
+  {
+   "rank": 52,
+   "cls": "UIScenePanel",
+   "offset": "0x2b6c",
+   "placeholder_name": "m_nTodo_11116",
+   "candidate_name": null,
+   "candidate_name_status": "未裁决（需补探针）",
+   "inferred_type": "UIPushButton（按值内嵌）",
+   "inferred_width": null,
+   "access_functions": [
+    {
+     "name": "UIScenePanel_CreateSettingsUIvoid",
+     "va": "0x0044c120",
+     "file": "asm/pal3/decomp/UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+     "line": 13
+    },
+    {
+     "name": "UIScenePanel_UIScenePanelvoid",
+     "va": "0x0044ba60",
+     "file": "asm/pal3/decomp/UIScenePanel_UIScenePanelvoid_0044ba60.json",
+     "line": 9
+    }
+   ],
+   "function_count": 2,
+   "access_sites": 8,
+   "a_level_check": {
+    "verdict": "不成立",
+    "criteria": "目标类自有函数、this 基址、同址机器码指令；本行只有 decomp 文本形态，无 owner+偏移同址指令",
+    "evidence": "candidates 只给 owner 归属与字面偏移，无指令→this 绑定"
+   },
+   "verdict": "需补探针",
+   "next_probe": "在 UIScenePanel ctor/Init 中找 `push <该类size>; call operator new; call UIPushButton::ctor` 后 `mov [reg+0x2b6c],eax` 或 `lea reg,[reg+0x2b6c]`（对象内嵌/数组定界）",
+   "candidate_direction": "arg:void",
+   "object_source_proof": "m_nTodo_11116 = this->m_nTodo_11116;",
+   "counterexample_risk": "decomp 可能把内嵌对象数组按下标渲染，候选名/类型不唯一；其他类 owner 命中不证明本类同址",
+   "access_function_count": 2,
+   "expected_value": 0.306,
+   "tier": "T2",
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "bucket_103": false,
+   "difference_vs_landed": "与 #144 回退的 Top5 无重叠；#105 SaleUI 三条为另一批 B 级落地（不在 188 上限）；#147 可进0",
+   "difference_vs_top20": "与 Top20 零重叠（Top20 的 20 个 cls/offset 均不在本批）"
+  },
+  {
+   "rank": 53,
+   "cls": "UIScenePanel",
+   "offset": "0x2c2c",
+   "placeholder_name": "m_nTodo_11308",
+   "candidate_name": null,
+   "candidate_name_status": "未裁决（需补探针）",
+   "inferred_type": "UIPushButton（按值内嵌）",
+   "inferred_width": null,
+   "access_functions": [
+    {
+     "name": "UIScenePanel_CreateSettingsUIvoid",
+     "va": "0x0044c120",
+     "file": "asm/pal3/decomp/UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+     "line": 15
+    },
+    {
+     "name": "UIScenePanel_UIScenePanelvoid",
+     "va": "0x0044ba60",
+     "file": "asm/pal3/decomp/UIScenePanel_UIScenePanelvoid_0044ba60.json",
+     "line": 10
+    }
+   ],
+   "function_count": 2,
+   "access_sites": 8,
+   "a_level_check": {
+    "verdict": "不成立",
+    "criteria": "目标类自有函数、this 基址、同址机器码指令；本行只有 decomp 文本形态，无 owner+偏移同址指令",
+    "evidence": "candidates 只给 owner 归属与字面偏移，无指令→this 绑定"
+   },
+   "verdict": "需补探针",
+   "next_probe": "在 UIScenePanel ctor/Init 中找 `push <该类size>; call operator new; call UIPushButton::ctor` 后 `mov [reg+0x2c2c],eax` 或 `lea reg,[reg+0x2c2c]`（对象内嵌/数组定界）",
+   "candidate_direction": "arg:void",
+   "object_source_proof": "m_nTodo_11308 = this->m_nTodo_11308;",
+   "counterexample_risk": "decomp 可能把内嵌对象数组按下标渲染，候选名/类型不唯一；其他类 owner 命中不证明本类同址",
+   "access_function_count": 2,
+   "expected_value": 0.306,
+   "tier": "T2",
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": true,
+   "bucket_46": false,
+   "bucket_103": false,
+   "difference_vs_landed": "与 #144 回退的 Top5 无重叠；#105 SaleUI 三条为另一批 B 级落地（不在 188 上限）；#147 可进0",
+   "difference_vs_top20": "与 Top20 零重叠（Top20 的 20 个 cls/offset 均不在本批）"
+  },
+  {
+   "rank": 54,
+   "cls": "CUtil",
+   "offset": "0x540",
+   "placeholder_name": "m_nTodo_540",
+   "candidate_name": null,
+   "candidate_name_status": "未裁决（需补探针）",
+   "inferred_type": "未定",
+   "inferred_width": null,
+   "access_functions": [],
+   "function_count": 0,
+   "access_sites": 0,
+   "a_level_check": {
+    "verdict": "不成立",
+    "criteria": "目标类自有函数、this 基址、同址机器码指令；本行只有 decomp 文本形态，无 owner+偏移同址指令",
+    "evidence": "candidates 只给 owner 归属与字面偏移，无指令→this 绑定"
+   },
+   "verdict": "剔除",
+   "next_probe": "整类语料补全后再处理：CUtil 在 PAL3 无 decomp 函数，需先补该类反编译语料/IDA xref 全库扫 `[reg+0x540]`",
+   "candidate_direction": "unknown",
+   "object_source_proof": null,
+   "counterexample_risk": "decomp 可能把内嵌对象数组按下标渲染，候选名/类型不唯一；其他类 owner 命中不证明本类同址",
+   "access_function_count": 0,
+   "expected_value": 0.297,
+   "tier": "T5",
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": false,
+   "bucket_46": true,
+   "bucket_103": false,
+   "difference_vs_landed": "与 #144 回退的 Top5 无重叠；#105 SaleUI 三条为另一批 B 级落地（不在 188 上限）；#147 可进0",
+   "difference_vs_top20": "与 Top20 零重叠（Top20 的 20 个 cls/offset 均不在本批）",
+   "missing_reason": "访问点0、类在 asm/pal3/decomp 零命中（属 #134 b103 整类无语料桶），本批无法给 A/B 级判据"
+  },
+  {
+   "rank": 55,
+   "cls": "Camera",
+   "offset": "0x28",
+   "placeholder_name": "m_nTodo_28",
+   "candidate_name": null,
+   "candidate_name_status": "未裁决（需补探针）",
+   "inferred_type": "未定",
+   "inferred_width": null,
+   "access_functions": [],
+   "function_count": 0,
+   "access_sites": 0,
+   "a_level_check": {
+    "verdict": "不成立",
+    "criteria": "目标类自有函数、this 基址、同址机器码指令；本行只有 decomp 文本形态，无 owner+偏移同址指令",
+    "evidence": "candidates 只给 owner 归属与字面偏移，无指令→this 绑定"
+   },
+   "verdict": "剔除",
+   "next_probe": "整类语料补全后再处理：Camera 在 PAL3 无 decomp 函数，需先补该类反编译语料/IDA xref 全库扫 `[reg+0x28]`",
+   "candidate_direction": "unknown",
+   "object_source_proof": null,
+   "counterexample_risk": "decomp 可能把内嵌对象数组按下标渲染，候选名/类型不唯一；其他类 owner 命中不证明本类同址",
+   "access_function_count": 0,
+   "expected_value": 0.297,
+   "tier": "T5",
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": false,
+   "bucket_46": true,
+   "bucket_103": false,
+   "difference_vs_landed": "与 #144 回退的 Top5 无重叠；#105 SaleUI 三条为另一批 B 级落地（不在 188 上限）；#147 可进0",
+   "difference_vs_top20": "与 Top20 零重叠（Top20 的 20 个 cls/offset 均不在本批）",
+   "missing_reason": "访问点0、类在 asm/pal3/decomp 零命中（属 #134 b103 整类无语料桶），本批无法给 A/B 级判据"
+  },
+  {
+   "rank": 56,
+   "cls": "Logger",
+   "offset": "0x12f8",
+   "placeholder_name": "m_nTodo_12F8",
+   "candidate_name": null,
+   "candidate_name_status": "未裁决（需补探针）",
+   "inferred_type": "未定",
+   "inferred_width": null,
+   "access_functions": [],
+   "function_count": 0,
+   "access_sites": 0,
+   "a_level_check": {
+    "verdict": "不成立",
+    "criteria": "目标类自有函数、this 基址、同址机器码指令；本行只有 decomp 文本形态，无 owner+偏移同址指令",
+    "evidence": "candidates 只给 owner 归属与字面偏移，无指令→this 绑定"
+   },
+   "verdict": "剔除",
+   "next_probe": "整类语料补全后再处理：Logger 在 PAL3 无 decomp 函数，需先补该类反编译语料/IDA xref 全库扫 `[reg+0x12f8]`",
+   "candidate_direction": "unknown",
+   "object_source_proof": null,
+   "counterexample_risk": "decomp 可能把内嵌对象数组按下标渲染，候选名/类型不唯一；其他类 owner 命中不证明本类同址",
+   "access_function_count": 0,
+   "expected_value": 0.297,
+   "tier": "T5",
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": false,
+   "bucket_46": true,
+   "bucket_103": false,
+   "difference_vs_landed": "与 #144 回退的 Top5 无重叠；#105 SaleUI 三条为另一批 B 级落地（不在 188 上限）；#147 可进0",
+   "difference_vs_top20": "与 Top20 零重叠（Top20 的 20 个 cls/offset 均不在本批）",
+   "missing_reason": "访问点0、类在 asm/pal3/decomp 零命中（属 #134 b103 整类无语料桶），本批无法给 A/B 级判据"
+  },
+  {
+   "rank": 57,
+   "cls": "NPC",
+   "offset": "0x30",
+   "placeholder_name": "m_nTodo_30",
+   "candidate_name": null,
+   "candidate_name_status": "未裁决（需补探针）",
+   "inferred_type": "未定",
+   "inferred_width": null,
+   "access_functions": [],
+   "function_count": 0,
+   "access_sites": 0,
+   "a_level_check": {
+    "verdict": "不成立",
+    "criteria": "目标类自有函数、this 基址、同址机器码指令；本行只有 decomp 文本形态，无 owner+偏移同址指令",
+    "evidence": "candidates 只给 owner 归属与字面偏移，无指令→this 绑定"
+   },
+   "verdict": "剔除",
+   "next_probe": "整类语料补全后再处理：NPC 在 PAL3 无 decomp 函数，需先补该类反编译语料/IDA xref 全库扫 `[reg+0x30]`",
+   "candidate_direction": "unknown",
+   "object_source_proof": null,
+   "counterexample_risk": "decomp 可能把内嵌对象数组按下标渲染，候选名/类型不唯一；其他类 owner 命中不证明本类同址",
+   "access_function_count": 0,
+   "expected_value": 0.297,
+   "tier": "T5",
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": false,
+   "bucket_46": true,
+   "bucket_103": false,
+   "difference_vs_landed": "与 #144 回退的 Top5 无重叠；#105 SaleUI 三条为另一批 B 级落地（不在 188 上限）；#147 可进0",
+   "difference_vs_top20": "与 Top20 零重叠（Top20 的 20 个 cls/offset 均不在本批）",
+   "missing_reason": "访问点0、类在 asm/pal3/decomp 零命中（属 #134 b103 整类无语料桶），本批无法给 A/B 级判据"
+  },
+  {
+   "rank": 58,
+   "cls": "PAL3",
+   "offset": "0x864",
+   "placeholder_name": "m_nTodo_864",
+   "candidate_name": null,
+   "candidate_name_status": "未裁决（需补探针）",
+   "inferred_type": "未定",
+   "inferred_width": null,
+   "access_functions": [],
+   "function_count": 0,
+   "access_sites": 0,
+   "a_level_check": {
+    "verdict": "不成立",
+    "criteria": "目标类自有函数、this 基址、同址机器码指令；本行只有 decomp 文本形态，无 owner+偏移同址指令",
+    "evidence": "candidates 只给 owner 归属与字面偏移，无指令→this 绑定"
+   },
+   "verdict": "剔除",
+   "next_probe": "整类语料补全后再处理：PAL3 在 PAL3 无 decomp 函数，需先补该类反编译语料/IDA xref 全库扫 `[reg+0x864]`",
+   "candidate_direction": "unknown",
+   "object_source_proof": null,
+   "counterexample_risk": "decomp 可能把内嵌对象数组按下标渲染，候选名/类型不唯一；其他类 owner 命中不证明本类同址",
+   "access_function_count": 0,
+   "expected_value": 0.297,
+   "tier": "T5",
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": false,
+   "bucket_46": true,
+   "bucket_103": false,
+   "difference_vs_landed": "与 #144 回退的 Top5 无重叠；#105 SaleUI 三条为另一批 B 级落地（不在 188 上限）；#147 可进0",
+   "difference_vs_top20": "与 Top20 零重叠（Top20 的 20 个 cls/offset 均不在本批）",
+   "missing_reason": "访问点0、类在 asm/pal3/decomp 零命中（属 #134 b103 整类无语料桶），本批无法给 A/B 级判据"
+  },
+  {
+   "rank": 59,
+   "cls": "PAL3",
+   "offset": "0xf98",
+   "placeholder_name": "m_nTodo_F98",
+   "candidate_name": null,
+   "candidate_name_status": "未裁决（需补探针）",
+   "inferred_type": "未定",
+   "inferred_width": null,
+   "access_functions": [],
+   "function_count": 0,
+   "access_sites": 0,
+   "a_level_check": {
+    "verdict": "不成立",
+    "criteria": "目标类自有函数、this 基址、同址机器码指令；本行只有 decomp 文本形态，无 owner+偏移同址指令",
+    "evidence": "candidates 只给 owner 归属与字面偏移，无指令→this 绑定"
+   },
+   "verdict": "剔除",
+   "next_probe": "整类语料补全后再处理：PAL3 在 PAL3 无 decomp 函数，需先补该类反编译语料/IDA xref 全库扫 `[reg+0xf98]`",
+   "candidate_direction": "unknown",
+   "object_source_proof": null,
+   "counterexample_risk": "decomp 可能把内嵌对象数组按下标渲染，候选名/类型不唯一；其他类 owner 命中不证明本类同址",
+   "access_function_count": 0,
+   "expected_value": 0.297,
+   "tier": "T5",
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": false,
+   "bucket_46": true,
+   "bucket_103": false,
+   "difference_vs_landed": "与 #144 回退的 Top5 无重叠；#105 SaleUI 三条为另一批 B 级落地（不在 188 上限）；#147 可进0",
+   "difference_vs_top20": "与 Top20 零重叠（Top20 的 20 个 cls/offset 均不在本批）",
+   "missing_reason": "访问点0、类在 asm/pal3/decomp 零命中（属 #134 b103 整类无语料桶），本批无法给 A/B 级判据"
+  },
+  {
+   "rank": 60,
+   "cls": "PalScriptMgr",
+   "offset": "0x64",
+   "placeholder_name": "m_nTodo_060",
+   "candidate_name": null,
+   "candidate_name_status": "未裁决（需补探针）",
+   "inferred_type": "未定",
+   "inferred_width": null,
+   "access_functions": [],
+   "function_count": 0,
+   "access_sites": 0,
+   "a_level_check": {
+    "verdict": "不成立",
+    "criteria": "目标类自有函数、this 基址、同址机器码指令；本行只有 decomp 文本形态，无 owner+偏移同址指令",
+    "evidence": "candidates 只给 owner 归属与字面偏移，无指令→this 绑定"
+   },
+   "verdict": "剔除",
+   "next_probe": "整类语料补全后再处理：PalScriptMgr 在 PAL3 无 decomp 函数，需先补该类反编译语料/IDA xref 全库扫 `[reg+0x64]`",
+   "candidate_direction": "unknown",
+   "object_source_proof": null,
+   "counterexample_risk": "decomp 可能把内嵌对象数组按下标渲染，候选名/类型不唯一；其他类 owner 命中不证明本类同址",
+   "access_function_count": 0,
+   "expected_value": 0.297,
+   "tier": "T5",
+   "attribution": "own_class_function_hit",
+   "width_match": null,
+   "bucket_188": false,
+   "bucket_46": true,
+   "bucket_103": false,
+   "difference_vs_landed": "与 #144 回退的 Top5 无重叠；#105 SaleUI 三条为另一批 B 级落地（不在 188 上限）；#147 可进0",
+   "difference_vs_top20": "与 Top20 零重叠（Top20 的 20 个 cls/offset 均不在本批）",
+   "missing_reason": "访问点0、类在 asm/pal3/decomp 零命中（属 #134 b103 整类无语料桶），本批无法给 A/B 级判据"
+  }
+ ],
+ "stats": {
+  "N": 0,
+  "M": 13,
+  "K": 7,
+  "total": 20,
+  "limit_188_remaining": 188,
+  "note": "#144 Top5 已整批回退（#151 验收：UI3DModelNode 0x64 仍 m_nTodo_064/int 等），#147 可进0 ⇒ 188 上限已落地 0 条，剩余 188；#105 SaleUI 三条为另一批 B 级落地，不在 188 上限内"
+ },
+ "summary": {
+  "N": 0,
+  "M": 13,
+  "K": 7,
+  "total": 20,
+  "limit_188_remaining": 188,
+  "note": "#144 Top5 已整批回退（#151 验收：UI3DModelNode 0x64 仍 m_nTodo_064/int 等），#147 可进0 ⇒ 188 上限已落地 0 条，剩余 188；#105 SaleUI 三条为另一批 B 级落地，不在 188 上限内"
+ }
+}

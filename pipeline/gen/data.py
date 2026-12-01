@@ -47,6 +47,230 @@ def free_sig_decl(name, sig):
     return '%s %s %s(%s)' % (ret, cc, name, params)
 
 
+class PlanStore:
+    """`data/annotations/decompile_plan/` 三份真源的运行期查询面（#208）。
+
+    真源只有三份文件：class_exclusions / external_exclusions / entity_decisions。
+    本类**不落盘、不生成**，只在 load() 时读一次，之后按 va / class 查。
+    优先级：entity > class > external（越具体越优先，命中即停）。
+    """
+
+    def __init__(self, annotations_dir):
+        self.dir = str(annotations_dir) + '/decompile_plan'
+        self.loaded = False
+        self.by_va = {}
+        self.by_class = {}
+        self.external = []
+        self.class_rows = []
+        self._class_rules = None
+        self._imported_methods = None
+        import os as _os
+        self.legacy = _os.environ.get('PAL3_EXCL_LEGACY') == '1'
+
+    def load(self):
+        if self.loaded:
+            return
+        import json as _json
+
+        def _read(name, default):
+            import os as _os
+            fp = _os.path.join(self.dir, name)
+            if not _os.path.exists(fp):
+                return default
+            with open(fp, encoding='utf-8') as f:
+                return _json.load(f)
+
+        def _rows(x):
+            if isinstance(x, dict):
+                return [v for v in x.values() if isinstance(v, dict)]
+            return x if isinstance(x, list) else []
+
+        self.class_rows = _rows(_read('class_exclusions.json', []))
+        self.external = _rows(_read('external_exclusions.json', []))
+        for r in _rows(_read('entity_decisions.json', [])):
+            va = str(r.get('va', '')).lower()
+            if va:
+                self.by_va[va] = r
+        self.all_va = set(self.by_va)
+        self.external_va = set()
+        for r in self.external:
+            va = str(r.get('va', '')).lower()
+            if va:
+                self.all_va.add(va)
+                self.external_va.add(va)
+        for r in self.class_rows:
+            nm = r.get('name')
+            if nm:
+                self.by_class[nm] = r
+        self.loaded = True
+
+    def from_va(self, va):
+        self.load()
+        return self.by_va.get(str(va).lower())
+
+    def from_class(self, cls):
+        self.load()
+        return self.by_class.get(cls)
+
+    def from_symbol(self, module, symbol):
+        # 目前没有 module!symbol 形态的来源（imported_dll.json 为空），显式返回 None，
+        # 不用 reason 间接判据冒充符号判据。
+        self.load()
+        for r in self.external:
+            if r.get('module') == module and r.get('symbol') == symbol:
+                return r
+        return None
+
+    def is_excluded(self, va=None, cls=None):
+        """va/class 任一命中即排除（优先级由 from_* 各自保证）。"""
+        if va is not None:
+            _v = str(va).lower()
+            if self.from_va(_v) is not None or _v in self.external_va:
+                return True
+        if cls and self.from_class(cls) is not None:
+            return True
+        return False
+
+    # ---- 类级排除（#210 唯一实现点）----
+    def _class_rules_load(self):
+        """类级排除规则：class_exclusions 已含 121 类；prefix/suffix 取自
+        domain_exclude.json types 段（数据），gbengine 头按声明扫描（数据源，
+        非代码常量）。只在本模块内组装，不落盘。"""
+        if self._class_rules is not None:
+            return self._class_rules
+        import json as _json
+        import os as _os
+        import re as _re
+        import glob as _glob
+        ann = _os.path.dirname(self.dir)
+        names, prefixes, suffixes = set(), (), ()
+        try:
+            with open(_os.path.join(ann, 'domain_exclude.json'), encoding='utf-8') as f:
+                _ty = (_json.load(f) or {}).get('types') or {}
+            names = set(_ty.get('system_names') or [])
+            prefixes = tuple(_ty.get('system_prefixes') or [])
+            suffixes = tuple(_ty.get('system_suffixes') or [])
+        except Exception:
+            pass
+        gb = set()
+        proj = _os.path.dirname(_os.path.dirname(ann))  # data/annotations → 仓库根
+        gbdir = _os.path.join(proj, 'include', 'gbengine')
+        # 与旧 emit_headers._class_decl_name 同口径：去 __declspec(...)，
+        # 再剥导出宏前缀（宏清单单一定义点 type_registry._EXPORT_MACROS）。
+        try:
+            from pipeline.gen.type_registry import _EXPORT_MACROS as _macros
+        except ImportError:
+            _macros = ('GBAPI', 'DLLAPI', 'DLLEXPORT', 'DECLSPEC', 'EXPORT', 'API')
+        decl = _re.compile(r'^(?:class|struct|enum)\s+(\w+)')
+        try:
+            for hf in _glob.glob(_os.path.join(gbdir, '*.h')):
+                with open(hf, encoding='utf-8', errors='replace') as fh:
+                    for line in fh:
+                        z = _re.sub(r'__declspec\s*\([^)]*\)\s*', '', line)
+                        for mac in _macros:
+                            z = _re.sub(r'^(class|struct|enum)\s+%s\s+' % mac, r'\1 ', z)
+                        m = decl.match(z)
+                        if m:
+                            gb.add(m.group(1))
+        except Exception:
+            pass
+        self._class_rules = {'names': names, 'prefixes': prefixes,
+                             'suffixes': suffixes, 'gbengine': gb}
+        return self._class_rules
+
+    def is_excluded_class(self, name):
+        """类名是否属系统/外部域（替代 emit_headers 的本地集合判定）。"""
+        self.load()
+        if not name or len(name) <= 1:
+            return True
+        if name.startswith('_inline_'):   # IDA 合成名（语法产物，非域排除）
+            return True
+        r = self._class_rules_load()
+        if name in r['names'] or name in r['gbengine']:
+            return True
+        if name in self.by_class and not self.legacy:
+            # by_class 让类级判定与 scope_tree 同源；legacy 仅用于同窗口对照
+            return True
+        for p in r['prefixes']:
+            if name.startswith(p):
+                return True
+        for sf in r['suffixes']:
+            if name.endswith(sf):
+                return True
+        return False
+
+    def system_type_rule(self):
+        """域系统类型名单+前缀（`_system_type_names()` 的唯一数据源）。"""
+        r = self._class_rules_load()
+        return set(r['names']), r['prefixes']
+
+    def system_class_roots(self):
+        """scope_tree 需要的 (names∪gbengine, prefixes)——同一数据源。"""
+        self.load()
+        r = self._class_rules_load()
+        return (set(r['names']) | set(r['gbengine']), r['prefixes'])
+
+
+    def exclusion_addrs(self):
+        """地址级排除集合（供 emit_headers 的合成物命名址闸使用）。
+
+        唯一源：三份真源里带 payload name 的行（旧 skip_functions.json 已退役，
+        #212；PAL3_EXCL_LEGACY 只保留给数据迁移期对照，现无旧集可读 ⇒ no-op）。"""
+        self.load()
+        out = {}
+        for va, row in self.by_va.items():
+            if (row or {}).get('name'):
+                out[va] = row
+        for row in self.external:
+            if not isinstance(row, dict):
+                continue
+            _va = row.get('va')
+            if _va and row.get('name'):
+                out[str(_va).lower()] = row
+        return out
+
+    def declaration_only_addrs(self):
+        """声明收编地址集（#212 迁移字段；旧字段删除前的唯一数据源）。
+
+        唯一源：plan 行 `reason='declaration_only'`（entity+external）；
+        旧注解字段已删（#212），无 LEGACY 分支。返回小写 `0x%08x` 集合。"""
+        self.load()
+        if getattr(self, '_decl_addrs', None) is not None:
+            return self._decl_addrs
+        out = set()
+        for row in list(self.by_va.values()) + list(self.external):
+            if isinstance(row, dict) and row.get('reason') == 'declaration_only':
+                out.add('0x%08x' % int(str(row.get('va')), 16))
+        self._decl_addrs = out
+        return out
+
+    def imported_method_addrs(self):
+        """imported_dll=true 类的 methods 地址集（IAT 槽，链接器产物）。"""
+        self.load()
+        if self._imported_methods is not None:
+            return self._imported_methods
+        import glob as _glob
+        import json as _json
+        import os as _os
+        ann = _os.path.dirname(self.dir)
+        out = set()
+        for fp in _glob.glob(_os.path.join(ann, 'structs', '*.json')):
+            try:
+                with open(fp, encoding='utf-8') as f:
+                    d = _json.load(f)
+            except Exception:
+                continue
+            if not d.get('imported_dll'):
+                continue
+            for a in (d.get('methods') or {}):
+                try:
+                    out.add(int(str(a), 16))
+                except (ValueError, TypeError):
+                    pass
+        self._imported_methods = out
+        return out
+
+
 class DataStore:
     """All annotation + binary resources needed by codegen transforms."""
 
@@ -56,6 +280,7 @@ class DataStore:
         # Paths from pipeline config (must be configured)
         from pipeline.config import cfg
         self.annotations_dir = cfg.annotations_dir
+        self.plan = PlanStore(self.annotations_dir)   # [#208] 三份真源查询面
         self.decomp_dir = cfg.decomp_dir
         self.project_root = cfg.annotations_dir.parent.parent
         self.header_dir = cfg.output_headers
@@ -167,7 +392,7 @@ class DataStore:
         # Separate skip entries from real globals
         _skip_names = set()
         for _addr_s, _ginfo in list(_globals.items()):
-            if _ginfo.get('type') == 'skip':
+            if _ginfo.get('type') in ('skip', 'exclude'):
                 _skip_names.add(_ginfo.get('name', ''))
                 _skip_addr = int(_addr_s, 16) if isinstance(_addr_s, str) else _addr_s
                 self.skip_globals[_ginfo.get('name', '')] = _skip_addr
@@ -435,7 +660,7 @@ class DataStore:
             return
         ida_prefixes = ('dword_', 'byte_', 'word_', 'stru_', 'off_', 'unk_', 'flt_')
         for _addr_s, _info in _data.items():
-            if _info.get('type') == 'skip':
+            if _info.get('type') in ('skip', 'exclude'):
                 continue
             _name = _info.get('name', '')
             _type = _info.get('type', '')

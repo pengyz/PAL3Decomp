@@ -1,0 +1,283 @@
+{
+  "schema": "naming_batch_protocol.v1",
+  "generated_at": "2026-12-01T01:30:00+08:00",
+  "task": "tsk_01M8M50S4NDV3BC04ZFAG9",
+  "purpose": "一批占位成员定名后如何安全落地：批次边界、单条步骤、门禁、回滚、冲突检测（零落地，只写规程）",
+  "batch_bounds": {
+    "pilot_max_members": 5,
+    "pilot_reason": "首次验证证据→改名→apply/export→probe 链路；5 条失败面可在一次类级 scoped probe 内定位",
+    "regular_max_members": 10,
+    "regular_max_annotation_files": 2,
+    "regular_reason": [
+      "probe 以类/单元为粒度报错：一个成员改坏整类 fail（pipeline/probe_compile.py:157-178 PROBE_ONLY 的 census 单元键是 .cpp）",
+      "回滚最小单位是注解文件：文件越多回滚面越大",
+      "复核成本 2 步/条（docs/audit/2026-12-01-naming-top20-packets.md:17），10 条约 20 步、30-45 分钟"
+    ],
+    "forbidden": [
+      "A 级与 B 级证据混批",
+      "改名与尺寸/偏移改动混批"
+    ],
+    "why_not_more": "match 的 L1 是可比符号集内计数；population 变化时两次 L1 不可直接比较（pipeline/cli.py:793-797 打印 warning），批越大越难二分是哪条导致 L1 变化。",
+    "why_not_one_by_one": "apply→export 单次约 6 分钟（CLAUDE.md 记录唯一可用通路 tools/run_apply_export_idalib.py）；逐条落地把时间全花在重跑管线上。"
+  },
+  "per_member_steps": [
+    {
+      "n": 0,
+      "action": "开工前文件锁",
+      "command": "git status --porcelain data/annotations/structs/<Cls>.json && sha256sum data/annotations/structs/<Cls>.json",
+      "pass": "status 为空；sha 记入批台账",
+      "on_fail": "停批，先查是谁的改动（冲突 A）"
+    },
+    {
+      "n": 1,
+      "action": "改注解：known_members[off].name=new_name，补 source/evidence_level；offset/type 不动",
+      "command": "编辑 data/annotations/structs/<Cls>.json",
+      "pass": "JSON 可解析",
+      "on_fail": "回退"
+    },
+    {
+      "n": 2,
+      "action": "静态校验",
+      "command": "python3 pipeline/check_annotations.py",
+      "pass": "末行 0 new errors + N frozen(advisory), M warnings — PASS；N 不增（当前 34）",
+      "source": "pipeline/check_annotations.py:2549-2563"
+    },
+    {
+      "n": 3,
+      "action": "回写 IDB + 重导语料",
+      "command": "python3 tools/run_apply_export_idalib.py",
+      "pass": "RC=0、FATAL=0；asm/pal3/ida_structs.json mtime 晚于注解改动",
+      "source": "CLAUDE.md 验证前强制全链检查"
+    },
+    {
+      "n": 4,
+      "action": "类级 scoped probe",
+      "command": "PROBE_ONLY=<Cls>.cpp python3 pipeline/probe_compile.py s2 --out /tmp/probe_<Cls>.json",
+      "pass": "该单元 ok，错误多重集与批前逐条相同（无新增 (file,line,code,msg)）",
+      "source": "pipeline/probe_compile.py:157-178"
+    },
+    {
+      "n": 5,
+      "action": "全量 probe",
+      "command": "python3 pipeline/cli.py probe all",
+      "pass": "exit 0；census ok 不低于 data/status/baselines/latest.json；无 new_failures/new_errors",
+      "source": "pipeline/cli.py:942-951"
+    },
+    {
+      "n": 6,
+      "action": "字节裁判",
+      "command": "python3 pipeline/cli.py match",
+      "pass": "[L1 ratchet] previous 204 -> current >=204；不得 --rebaseline",
+      "source": "pipeline/cli.py:788-800 / :719-722"
+    },
+    {
+      "n": 7,
+      "action": "提交",
+      "command": "git add <本批注解文件> && git commit",
+      "pass": "一批一 commit；message 引卡号+每条 name_note 证据 VA/指令；git status 无其他 M",
+      "on_fail": "回退"
+    }
+  ],
+  "gates": [
+    {
+      "gate": "check",
+      "pass_rule": "0 new errors + N frozen(advisory), M warnings — PASS，exit 0；有 _new_errors 则 exit 1",
+      "source": "pipeline/check_annotations.py:2549-2563",
+      "current_reading": {
+        "when": "2026-12-01 本卡实跑",
+        "output": "0 new errors + 34 frozen(advisory), 110 warnings — PASS",
+        "rc": 0
+      }
+    },
+    {
+      "gate": "probe_scoped",
+      "pass_rule": "scoped 单元 ok，错误多重集与批前相同",
+      "source": "pipeline/probe_compile.py:157-178",
+      "current_reading": null
+    },
+    {
+      "gate": "probe_all",
+      "pass_rule": "无 new_failures/new_errors；有则 exit 1 且不刷新基线",
+      "source": "pipeline/cli.py:942-951",
+      "current_reading": null
+    },
+    {
+      "gate": "match_l1",
+      "pass_rule": "L1 不低于基线；低于时仅当 L1+semantic 不降可维持（寄存器迁移豁免），否则必须显式 rebaseline 且给理由",
+      "source": "pipeline/cli.py:788-800 / :805-830 / :719-722",
+      "current_reading": {
+        "when": "2026-12-01 本卡读取 data/status/s4_baseline.json",
+        "match_L1": 204,
+        "match_L1_semantic": 12,
+        "symbols": 1348,
+        "matched": 1232
+      }
+    },
+    {
+      "gate": "population",
+      "pass_rule": "population（matched/symbols）变化时两次 L1 不可直接比较；按 warning 显式处理",
+      "source": "pipeline/cli.py:793-797",
+      "current_reading": null
+    },
+    {
+      "gate": "layout_c10",
+      "applies_when": "本批动了 type/offset/size",
+      "pass_rule": "C10 三类不得命中：落入基类子对象区 / 末端越界 / 与非 union 成员重叠",
+      "source": "pipeline/check_annotations.py:1898 / 1907 / 1918"
+    },
+    {
+      "gate": "corpus_freshness",
+      "pass_rule": "asm/pal3/ida_structs.json 晚于最近注解改动",
+      "source": "CLAUDE.md"
+    }
+  ],
+  "rollback": {
+    "stop_batch_triggers": [
+      "check 出现任何 new error",
+      "类级 scoped probe 新增任一错误或 ok→fail",
+      "全量 probe 出现 new_failures/new_errors 或 ok 低于 latest",
+      "match L1 低于批前且 L1+semantic 也下降",
+      "发现同文件/同偏移被另一张卡并发修改"
+    ],
+    "allowed_to_continue": [
+      "check frozen 行数不变（advisory）",
+      "scoped probe 既有错误集合原样保留",
+      "match population 变化但 L1 未降（批次记录写明不可逐字节比较）"
+    ],
+    "target_state": "批前文件 sha（不是上一个 commit）",
+    "files": "只回滚本批注解文件：git checkout -- <本批注解文件>",
+    "annotation_rollback_is_not_idb_rollback": "git checkout 不撤销已落库 IDB 类型/名字；回滚后必须重跑 apply→export",
+    "proof_commands": [
+      "git status --porcelain data/annotations/structs  # 期望空",
+      "sha256sum data/annotations/structs/<Cls>.json  # 等于批前 sha",
+      "python3 tools/run_apply_export_idalib.py  # RC=0 FATAL=0",
+      "python3 pipeline/check_annotations.py  # 0 new errors + 34 frozen — PASS",
+      "PROBE_ONLY=<Cls>.cpp python3 pipeline/probe_compile.py s2 --out /tmp/probe_<Cls>_after_rollback.json",
+      "python3 pipeline/cli.py probe all  # ok 回到批前",
+      "python3 pipeline/cli.py match  # previous 204 -> current 204，未 rebaseline"
+    ],
+    "template": "docs/audit/2026-11-30-uistatic-160-migration.md:135-146",
+    "forbidden": "用 match --rebaseline 代替回滚（pipeline/cli.py:719-722 要求理由；棘轮回写使事后无法查基线）"
+  },
+  "conflicts": [
+    {
+      "id": "A",
+      "type": "同一注解文件被并发改",
+      "detect": "写前 git status --porcelain <file> 必须空；批台账记 sha",
+      "rule": "#123 一行改动（data/annotations/structs/UIButton.json m_bBigFont BYTE→char）在 #126 期间仍是未提交 M，被多卡记为他卡遗留",
+      "action": "停批，问 lead 谁的改动；不覆盖、不 merge"
+    },
+    {
+      "id": "B",
+      "type": "同一偏移被两张卡同时定名",
+      "detect": "卡 writeScopes 必须点名到具体 structs/<Cls>.json；claim 时重叠会被拒；再叠加 sha 锁",
+      "rule": "team 工具说明：并行卡 writeScopes 不得重叠、claim 会拒",
+      "action": "后到者挂 blockedBy 或拆批"
+    },
+    {
+      "id": "C",
+      "type": "同类成员重名",
+      "detect": "check 直接报 duplicate member",
+      "rule": "pipeline/check_annotations.py:583-588",
+      "action": "改名或改证据；不许用重载解释成员"
+    },
+    {
+      "id": "D",
+      "type": "同类方法同名双地址",
+      "detect": "check C8",
+      "rule": "pipeline/check_annotations.py:1534-1564（同名同签双址=真冲突；同名异签=合法重载；dtor 产物成员不参与计数）",
+      "action": "回退该条，补 vtable/调用点证据后再定名"
+    },
+    {
+      "id": "E",
+      "type": "ICF 折叠载体（不同语义同地址）",
+      "detect": "check C9 折叠载体名≠链律名",
+      "rule": "pipeline/check_annotations.py:1691；本卡 check 输出的 FROZEN CANON:C9:RoleSystem/UIEmote 即样本",
+      "action": "不以单侧链律名硬定；先判是否同一语义/编译器产物对"
+    },
+    {
+      "id": "F",
+      "type": "改尺寸/偏移导致跨类位移",
+      "detect": "check C10",
+      "rule": "pipeline/check_annotations.py:1898/1907/1918",
+      "action": "不进本规程；另开尺寸卡，按 #121 scoped probe 先证"
+    },
+    {
+      "id": "G",
+      "type": "可比总体变化导致 L1 假退/假进",
+      "detect": "读 [L1 ratchet] population: 行",
+      "rule": "pipeline/cli.py:793-797",
+      "action": "批次记录写 population 变化；必要时按 --rebaseline 理由推进（需 lead 裁）"
+    }
+  ],
+  "precedents": [
+    {
+      "card": "#71",
+      "doc": "docs/audit/2026-11-28-rename-batch1.md:8,10,18,105",
+      "fact": "14 条改名（UITitle_JDHY 10 + SaleUI 4）；check 0 new errors + 34 frozen；probe 229/ok163；match L1 196→202，population 1161/1278→1215/1328；未 rebaseline",
+      "lesson": "同批同链可以一次落多条；但 population 变化时 L1 不能逐字节比较，必须写在记录里"
+    },
+    {
+      "card": "#105",
+      "doc": "docs/audit/2026-11-29-saleui-naming.md:5,8,14",
+      "fact": "57 个占位只改 3 条（全 B 级），54 条保持原名；同树 probe 39==39；A 级 0",
+      "lesson": "证据不足就整批不落地，不凑批次硬改名"
+    },
+    {
+      "card": "#121/#116",
+      "doc": "docs/audit/2026-11-30-uistatic-160-migration.md:4-5,101-105,135-146",
+      "fact": "152→160 落地后 MainEquipUI 2→10 错、ok165→161、L1 206→195，按变多即回滚；回滚证明给 git status/probe/match 命令",
+      "lesson": "止损线=任一门禁变差即整批回滚；回滚后必须重跑 apply→export 并复跑证明"
+    },
+    {
+      "card": "#121",
+      "doc": "docs/audit/2026-11-30-uistatic-tail8-type.md:76,92",
+      "fact": "尾 8B 类型裁决后用 scoped probe MainEquipUI.cpp fail 8 错阻断；重导 21 函数后 8 条逐条相同（不是语料陈旧）",
+      "lesson": "类级 scoped probe 必须作为门禁；不是只看全量 ok"
+    },
+    {
+      "card": "#123",
+      "doc": "data/annotations/structs/UIButton.json（当前 M，git diff 2 行）",
+      "fact": "一行 BYTE→char，source=B:call_site_char_ptr_contract(MainEquipUI.cpp:3029 ...)",
+      "lesson": "任何注解改动（含一行）写前必须文件锁 + sha"
+    },
+    {
+      "card": "#135/#137/#138",
+      "doc": "docs/audit/2026-12-01-naming-top20-packets.md:17",
+      "fact": "617 员分 187/46/103；Top20 每包 2 步复核；候选名全 null",
+      "lesson": "落地批次只从已复核包取条；单批 ≤10 与单包复核成本对齐"
+    }
+  ],
+  "current_readings": {
+    "read_at": "2026-12-01T01:19:00+08:00",
+    "check": {
+      "command": "python3 pipeline/check_annotations.py",
+      "tail": "0 new errors + 34 frozen(advisory), 110 warnings — PASS",
+      "rc": 0
+    },
+    "s4_baseline_stats": {
+      "match_L1": 204,
+      "match_L1_semantic": 12,
+      "symbols": 1348,
+      "matched": 1232,
+      "partial": 882,
+      "oob": 0,
+      "compile_skip": 1
+    },
+    "git_status_annotations_structs": [
+      "M data/annotations/structs/UIButton.json"
+    ]
+  },
+  "boundaries": {
+    "zero_landing": true,
+    "annotations_modified_by_this_task": false,
+    "pipeline_run": [],
+    "note": "该 M 属 #123 一行改动遗留，非本卡写入"
+  },
+  "not_covered": [
+    "证据复核流程（属 #135/#137/#138）",
+    "尺寸/偏移改动的落地（本规程只给冲突判据）",
+    "rollback 自动化脚本（当前手跑序列；可另开 tools/naming/land_batch.py）",
+    "多批并行时的 commit 顺序与 rebase 冲突（建议顺序落地）"
+  ]
+}

@@ -90,7 +90,7 @@
  "methods": {
   "0x004cd0a0": {
    "name": "~CMeteorChain",
-   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 CMeteorChain 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 ~CMeteorChain。refs: ??3@YAXPAX@Z",
+   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 CMeteorChain 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 ~CMeteorChain。refs: ??3@YAXPAX@Z | [批次3 2026-12-01 拆骨] 完整 dtor（非 ??_G）A 级：`4cd0a0 mov edi,ecx; mov esi,[edi+0x14]; loop{push eax; call 0x541d10(operator delete)}; mov eax,[edi+4]; ... call 0x541d10; ret`（无 ret 4、无 deleting 参数）⇒ 析构体本身；全库 `call 0x4cd0a0`=0、`jmp 0x4cd0a0`=0 ⇒ 无删除式伴生。",
    "evidence_level": "A",
    "sig_model": {
     "return": "void",
@@ -102,7 +102,9 @@
    "flags": [
     "dtor"
    ],
-   "flags_evidence": "IDA名字形态=~CMeteorChain(??1/??_G析构族); decomp文件=CMeteorChain_~CMeteorChainvoid_004cd0a0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
+   "flags_evidence": "IDA名字形态=~CMeteorChain(??1/??_G析构族); decomp文件=CMeteorChain_~CMeteorChainvoid_004cd0a0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "role": "complete_dtor",
+   "name_note": "完整析构体：循环 delete [edi+0x14] 链 + delete [edi+4]；无 ret 4；call/jmp 0x4cd0a0 全库=0 ⇒ 无删除式伴生。"
   },
   "0x004cd7e0": {
    "name": "Update",

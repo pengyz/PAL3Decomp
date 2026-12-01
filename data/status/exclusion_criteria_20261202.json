@@ -1,0 +1,726 @@
+{
+ "schema": "exclusion-criteria/v1",
+ "task": "tsk_01M8N50QDVYBK3W7QVMDTS",
+ "generated_at": "2026-11-30T10:43:34+08:00",
+ "scope": {
+  "skip_functions": {
+   "path": "data/annotations/skip_functions.json",
+   "sha256": "adc1179273b99bc51a8cc7ba9348301f983ffd6d0e736c23397f7feaed761023",
+   "count": 1909
+  },
+  "declaration_only": {
+   "count": 128,
+   "source": "data/annotations/structs/*.json#methods[declaration_only=true]"
+  },
+  "function_identity": {
+   "path": "asm/pal3/function_identity.json",
+   "count": 3501,
+   "with_size": 3483,
+   "skip_covered": 64
+  },
+  "imports": {
+   "path": "/tmp/pe_imports.json (not in repo)",
+   "dlls": 7,
+   "count": 368,
+   "iat_range": [
+    "0x56a000",
+    "0x56a5d4"
+   ]
+  }
+ },
+ "categories": [
+  {
+   "id": "CRT_RUNTIME",
+   "name": "CRT/编译器运行时",
+   "criteria": ".text; 无 IAT 引用; 大函数/尾跳/__chkstk; 名 sub_/crt_/unknown_libname_",
+   "byte_only": "partial",
+   "counterexample": "游戏侧大函数同形; relink 后地址已换",
+   "misjudge": "多发射⇒与 libc 重定义; 少发射⇒链接缺符号"
+  },
+  {
+   "id": "EXT_API",
+   "name": "Win32/DX/D3DX",
+   "criteria": "体内 call/jmp dword ptr [0x56a0xx] 或 jmp 到只做 IAT 跳转的 thunk",
+   "byte_only": "partial",
+   "counterexample": "游戏 wrapper 与 thunk 同形; 运行时 patch",
+   "misjudge": "把真实游戏方法当外部 API 排除"
+  },
+  {
+   "id": "EXT_ENGINE",
+   "name": "第三方/引擎导入(Miles/Bink/gb*)",
+   "criteria": "IAT 命中 + DLL 名/导出名风格",
+   "byte_only": "partial",
+   "counterexample": "静态链接或改名导出; 自研共享库外观一致",
+   "misjudge": "排除依据写成第三方但实际是引擎契约"
+  },
+  {
+   "id": "COMPILER_PRODUCT",
+   "name": "紧贴 CRT 的编译器产物",
+   "criteria": "jmp 单条转发; sub ecx,N; jmp; deleting dtor(call operator delete+ret 4); vptr-only ctor; nop/int3 对齐",
+   "byte_only": "yes",
+   "counterexample": "手写小转发函数/手写调整器/只写 vptr 的游戏 ctor",
+   "misjudge": "少发射伴生⇒删除/虚分派错; 多发射⇒重复符号"
+  },
+  {
+   "id": "GAME_LOGIC",
+   "name": "游戏自有",
+   "criteria": "有 ann_class 归属, 或 vtable 写者/成员访问/字符串引用/游戏方法调用",
+   "byte_only": "no",
+   "counterexample": "—",
+   "misjudge": "误排除⇒缺实现"
+  }
+ ],
+ "sampling": {
+  "skip_indices": [
+   0,
+   190,
+   380,
+   570,
+   760,
+   950,
+   1140,
+   1330,
+   1520,
+   1710
+  ],
+  "declaration_only_indices": [
+   3,
+   15,
+   27,
+   39,
+   51,
+   63,
+   75,
+   87,
+   99,
+   111
+  ],
+  "n": 20
+ },
+ "samples": [
+  {
+   "index": 1,
+   "source": "skip_functions",
+   "index_in_source": 0,
+   "va": "0x00401070",
+   "current_name": "sub_401070",
+   "class_hint": null,
+   "list_reason": "crt_init",
+   "list_skip_reason": "awaiting_signature",
+   "section": ".text",
+   "import_hits": [],
+   "size_identity": null,
+   "size_scanned": 500,
+   "insn_count": 198,
+   "first_instructions": [
+    "sub    esp,0x8",
+    "push   ebx"
+   ],
+   "last_instructions": [
+    "mov    DWORD PTR [esi+0xc],edi",
+    "jmp    0x401247"
+   ],
+   "category": "CRT_RUNTIME",
+   "byte_only_decidable": false,
+   "basis_detail": "reason=crt_init + 5 段首尾(FPU 初始化, 198 条指令)",
+   "misjudge": "名与 reason 来自注解; 体形本身与普通大函数同形",
+   "misjudge_cost": "多发射 CRT 符号 ⇒ 与 libc 重定义冲突"
+  },
+  {
+   "index": 2,
+   "source": "skip_functions",
+   "index_in_source": 190,
+   "va": "0x00420250",
+   "current_name": "sub_420250",
+   "class_hint": null,
+   "list_reason": "between_std_methods",
+   "list_skip_reason": "awaiting_signature",
+   "section": ".text",
+   "import_hits": [],
+   "size_identity": null,
+   "size_scanned": 20,
+   "insn_count": 7,
+   "first_instructions": [
+    "mov    eax,ecx",
+    "xor    ecx,ecx"
+   ],
+   "last_instructions": [
+    "mov    DWORD PTR [eax+0x4],ecx",
+    "ret    "
+   ],
+   "category": "CRT_RUNTIME",
+   "byte_only_decidable": false,
+   "basis_detail": "reason=between_std_methods + 体 mov eax,ecx;ret",
+   "misjudge": "同名同形可出现在游戏类(返回 this 的 getter)",
+   "misjudge_cost": "少发射游戏 getter ⇒ 链接缺符号"
+  },
+  {
+   "index": 3,
+   "source": "skip_functions",
+   "index_in_source": 380,
+   "va": "0x0044eb70",
+   "current_name": "UISceneMap::_nearby_44eb70",
+   "class_hint": null,
+   "list_reason": "thunk",
+   "list_skip_reason": "awaiting_signature",
+   "section": ".text",
+   "import_hits": [],
+   "size_identity": null,
+   "size_scanned": 5,
+   "insn_count": 1,
+   "first_instructions": [
+    "jmp    0x44eb80"
+   ],
+   "last_instructions": [
+    "jmp    0x44eb80"
+   ],
+   "category": "COMPILER_PRODUCT",
+   "byte_only_decidable": true,
+   "basis_detail": "体=jmp 0x44eb80 单条无回边",
+   "misjudge": "手写跳转小函数同形",
+   "misjudge_cost": "把一个游戏转发函数当 thunk 跳过"
+  },
+  {
+   "index": 4,
+   "source": "skip_functions",
+   "index_in_source": 570,
+   "va": "0x004b4670",
+   "current_name": "RenderTarget::_nearby_4b4670",
+   "class_hint": null,
+   "list_reason": "thunk",
+   "list_skip_reason": "awaiting_signature",
+   "section": ".text",
+   "import_hits": [],
+   "size_identity": null,
+   "size_scanned": 5,
+   "insn_count": 1,
+   "first_instructions": [
+    "jmp    0x4b4680"
+   ],
+   "last_instructions": [
+    "jmp    0x4b4680"
+   ],
+   "category": "COMPILER_PRODUCT",
+   "byte_only_decidable": true,
+   "basis_detail": "体=jmp 0x4b4680 单条",
+   "misjudge": "同上",
+   "misjudge_cost": "同上"
+  },
+  {
+   "index": 5,
+   "source": "skip_functions",
+   "index_in_source": 760,
+   "va": "0x004cd9f0",
+   "current_name": "sub_4CD9F0",
+   "class_hint": null,
+   "list_reason": "compiler_thunk",
+   "list_skip_reason": "compiler_regenerated",
+   "section": ".text",
+   "import_hits": [],
+   "size_identity": 8,
+   "size_scanned": 8,
+   "insn_count": 2,
+   "first_instructions": [
+    "sub    ecx,0xc",
+    "jmp    0x4cbfc0"
+   ],
+   "last_instructions": [
+    "sub    ecx,0xc",
+    "jmp    0x4cbfc0"
+   ],
+   "category": "COMPILER_PRODUCT",
+   "byte_only_decidable": true,
+   "basis_detail": "体=sub ecx,0xc;jmp 0x4cbfc0(MSVC adjustor thunk 标准形)",
+   "misjudge": "非 MSVC 编译的手写调整器",
+   "misjudge_cost": "少发射虚表调整器 ⇒ 多继承调用错位"
+  },
+  {
+   "index": 6,
+   "source": "skip_functions",
+   "index_in_source": 950,
+   "va": "0x00506340",
+   "current_name": "sub_506340",
+   "class_hint": null,
+   "list_reason": "between_std_methods",
+   "list_skip_reason": "awaiting_signature",
+   "section": ".text",
+   "import_hits": [],
+   "size_identity": null,
+   "size_scanned": 48,
+   "insn_count": 14,
+   "first_instructions": [
+    "mov    eax,DWORD PTR [ecx+0x68fd0]",
+    "mov    edx,DWORD PTR [ecx+0x68fd4]"
+   ],
+   "last_instructions": [
+    "lea    eax,[ecx+eax*4]",
+    "jmp    0x506372"
+   ],
+   "category": "UNKNOWN",
+   "byte_only_decidable": false,
+   "basis_detail": "体=mov eax,[ecx+0x68fd0];jmp(尾调用 getter, 目标偏移 0x68fd0 远超 UIWnd 族尺寸)",
+   "misjudge": "归属类未知: 可能是引擎大对象 getter",
+   "misjudge_cost": "错判成 thunk 跳过 ⇒ 少发射 getter"
+  },
+  {
+   "index": 7,
+   "source": "skip_functions",
+   "index_in_source": 1140,
+   "va": "0x00534d50",
+   "current_name": "unknown_libname_500",
+   "class_hint": null,
+   "list_reason": "crt_runtime",
+   "list_skip_reason": "compiler_regenerated",
+   "section": ".text",
+   "import_hits": [],
+   "size_identity": null,
+   "size_scanned": 25,
+   "insn_count": 7,
+   "first_instructions": [
+    "mov    cl,BYTE PTR ds:0x189598e",
+    "mov    al,0x1"
+   ],
+   "last_instructions": [
+    "mov    BYTE PTR ds:0x189598e,cl",
+    "jmp    0x534d70"
+   ],
+   "category": "UNKNOWN",
+   "byte_only_decidable": false,
+   "basis_detail": "体=mov cl,ds:0x189598e; jmp 0x534d70(读 .rsrc 段字节后尾跳)",
+   "misjudge": "名 unknown_libname 但体形不稳定",
+   "misjudge_cost": "错判类别 ⇒ 排除依据写错"
+  },
+  {
+   "index": 8,
+   "source": "skip_functions",
+   "index_in_source": 1330,
+   "va": "0x005432ce",
+   "current_name": "crt_sub_005432CE",
+   "class_hint": null,
+   "list_reason": "crt_runtime",
+   "list_skip_reason": "awaiting_signature",
+   "section": ".text",
+   "import_hits": [],
+   "size_identity": null,
+   "size_scanned": 13,
+   "insn_count": 3,
+   "first_instructions": [
+    "push   0x1",
+    "call   0x546f41"
+   ],
+   "last_instructions": [
+    "call   0x546f41",
+    "jmp    DWORD PTR ds:0x60913c"
+   ],
+   "category": "CRT_RUNTIME",
+   "byte_only_decidable": false,
+   "basis_detail": "体=push 1;jmp ds:0x60913c(经函数指针尾跳)",
+   "misjudge": "0x60913c 是指针槽, 目标未解析",
+   "misjudge_cost": "把游戏调用当 CRT"
+  },
+  {
+   "index": 9,
+   "source": "skip_functions",
+   "index_in_source": 1520,
+   "va": "0x0054e2de",
+   "current_name": "sub_54E2DE",
+   "class_hint": null,
+   "list_reason": "crt_runtime",
+   "list_skip_reason": "awaiting_signature",
+   "section": ".text",
+   "import_hits": [],
+   "size_identity": null,
+   "size_scanned": 2563,
+   "insn_count": 596,
+   "first_instructions": [
+    "push   ebp",
+    "mov    ebp,esp"
+   ],
+   "last_instructions": [
+    "femms  ",
+    "ret    0x1c"
+   ],
+   "category": "CRT_RUNTIME",
+   "byte_only_decidable": false,
+   "basis_detail": "体 2563B / 596 条指令, ret 0x1c(大函数, 无 IAT 命中)",
+   "misjudge": "大函数体形与游戏函数同形",
+   "misjudge_cost": "少发射真实函数"
+  },
+  {
+   "index": 10,
+   "source": "skip_functions",
+   "index_in_source": 1710,
+   "va": "0x00556bf2",
+   "current_name": "__output",
+   "class_hint": null,
+   "list_reason": "crt_runtime",
+   "list_skip_reason": "lib_relink_ok",
+   "section": ".text",
+   "import_hits": [],
+   "size_identity": null,
+   "size_scanned": 44,
+   "insn_count": 18,
+   "first_instructions": [
+    "push   ebp",
+    "mov    ebp,esp"
+   ],
+   "last_instructions": [
+    "xor    edx,edx",
+    "jmp    0x556c26"
+   ],
+   "category": "CRT_RUNTIME",
+   "byte_only_decidable": false,
+   "basis_detail": "体=push ebp;...;jmp 0x556c26(尾跳)",
+   "misjudge": "尾跳形普遍",
+   "misjudge_cost": "同上"
+  },
+  {
+   "index": 11,
+   "source": "declaration_only",
+   "index_in_source": 3,
+   "va": "0x00401030",
+   "current_name": "~AStarPathFinder",
+   "class_hint": "AStarPathFinder",
+   "list_reason": "declaration_only",
+   "list_skip_reason": null,
+   "section": ".text",
+   "import_hits": [],
+   "size_identity": 30,
+   "size_scanned": 30,
+   "insn_count": 11,
+   "first_instructions": [
+    "push   esi",
+    "mov    esi,ecx"
+   ],
+   "last_instructions": [
+    "pop    esi",
+    "ret    0x4"
+   ],
+   "category": "COMPILER_PRODUCT",
+   "byte_only_decidable": true,
+   "basis_detail": "deleting dtor 形: call operator delete(0x55353b)+ret 4",
+   "misjudge": "游戏函数若同样以 delete+ret4 结尾",
+   "misjudge_cost": "少发射析构伴生 ⇒ 删除路径错"
+  },
+  {
+   "index": 12,
+   "source": "declaration_only",
+   "index_in_source": 15,
+   "va": "0x004c88b0",
+   "current_name": "_todo_88B0",
+   "class_hint": "CEffgbParticle",
+   "list_reason": "declaration_only",
+   "list_skip_reason": null,
+   "section": ".text",
+   "import_hits": [],
+   "size_identity": 8,
+   "size_scanned": 8,
+   "insn_count": 2,
+   "first_instructions": [
+    "sub    ecx,0xc",
+    "jmp    0x4c7150"
+   ],
+   "last_instructions": [
+    "sub    ecx,0xc",
+    "jmp    0x4c7150"
+   ],
+   "category": "COMPILER_PRODUCT",
+   "byte_only_decidable": true,
+   "basis_detail": "sub ecx,0xc;jmp 0x4c7150",
+   "misjudge": "手写调整器",
+   "misjudge_cost": "虚表调整错位"
+  },
+  {
+   "index": 13,
+   "source": "declaration_only",
+   "index_in_source": 27,
+   "va": "0x0054211a",
+   "current_name": "VisUpdate",
+   "class_hint": "RenderTargetNode",
+   "list_reason": "declaration_only",
+   "list_skip_reason": null,
+   "section": ".text",
+   "import_hits": [
+    "?Update@gbVisNode@@UAEXXZ"
+   ],
+   "size_identity": 6,
+   "size_scanned": 6,
+   "insn_count": 1,
+   "first_instructions": [
+    "jmp    DWORD PTR ds:0x56a3ac"
+   ],
+   "last_instructions": [
+    "jmp    DWORD PTR ds:0x56a3ac"
+   ],
+   "category": "EXT_ENGINE",
+   "byte_only_decidable": true,
+   "basis_detail": "体=jmp DWORD PTR ds:0x56a3ac, IAT 符号 ?Update@gbVisNode@@UAEXXZ",
+   "misjudge": "IAT 槽可被运行时 patch(导入转发)",
+   "misjudge_cost": "把真实游戏方法当插件接口"
+  },
+  {
+   "index": 14,
+   "source": "declaration_only",
+   "index_in_source": 39,
+   "va": "0x0054209c",
+   "current_name": "WeatherEffectNode_adjthunk8",
+   "class_hint": "WeatherEffectNode",
+   "list_reason": "declaration_only",
+   "list_skip_reason": null,
+   "section": ".text",
+   "import_hits": [
+    "?RenderShadowVolume@gbGeomNode@@UAEXPAUgbRenderInfoObj@@@Z"
+   ],
+   "size_identity": 6,
+   "size_scanned": 6,
+   "insn_count": 1,
+   "first_instructions": [
+    "jmp    DWORD PTR ds:0x56a5c8"
+   ],
+   "last_instructions": [
+    "jmp    DWORD PTR ds:0x56a5c8"
+   ],
+   "category": "EXT_ENGINE",
+   "byte_only_decidable": true,
+   "basis_detail": "jmp DWORD PTR ds:0x56a5c8, IAT=?RenderShadowVolume@gbGeomNode@@",
+   "misjudge": "同上",
+   "misjudge_cost": "同上"
+  },
+  {
+   "index": 15,
+   "source": "declaration_only",
+   "index_in_source": 51,
+   "va": "0x0041cbc0",
+   "current_name": "_nearby_41cbc0",
+   "class_hint": "CameraCtrl",
+   "list_reason": "declaration_only",
+   "list_skip_reason": null,
+   "section": ".text",
+   "import_hits": [],
+   "size_identity": 7,
+   "size_scanned": 7,
+   "insn_count": 2,
+   "first_instructions": [
+    "mov    DWORD PTR [ecx],0x56a9c0",
+    "ret    "
+   ],
+   "last_instructions": [
+    "mov    DWORD PTR [ecx],0x56a9c0",
+    "ret    "
+   ],
+   "category": "COMPILER_PRODUCT",
+   "byte_only_decidable": true,
+   "basis_detail": "体=mov [ecx],0x56a9c0;ret(vptr 写入后直接返回, 空 ctor 形)",
+   "misjudge": "手写 vptr 初始化函数",
+   "misjudge_cost": "少发射 ctor 伴生"
+  },
+  {
+   "index": 16,
+   "source": "declaration_only",
+   "index_in_source": 63,
+   "va": "0x004c34b0",
+   "current_name": "~EffCallBackNode",
+   "class_hint": "EffCallBackNode",
+   "list_reason": "declaration_only",
+   "list_skip_reason": null,
+   "section": ".text",
+   "import_hits": [],
+   "size_identity": 30,
+   "size_scanned": 30,
+   "insn_count": 11,
+   "first_instructions": [
+    "push   esi",
+    "mov    esi,ecx"
+   ],
+   "last_instructions": [
+    "pop    esi",
+    "ret    0x4"
+   ],
+   "category": "COMPILER_PRODUCT",
+   "byte_only_decidable": true,
+   "basis_detail": "deleting dtor 形 call operator delete+ret 4",
+   "misjudge": "同上反例",
+   "misjudge_cost": "同上"
+  },
+  {
+   "index": 17,
+   "source": "declaration_only",
+   "index_in_source": 75,
+   "va": "0x004cda00",
+   "current_name": "dtor_thunk",
+   "class_hint": "CEffMeteor",
+   "list_reason": "declaration_only",
+   "list_skip_reason": null,
+   "section": ".text",
+   "import_hits": [],
+   "size_identity": 8,
+   "size_scanned": 8,
+   "insn_count": 2,
+   "first_instructions": [
+    "sub    ecx,0xc",
+    "jmp    0x4cb4a0"
+   ],
+   "last_instructions": [
+    "sub    ecx,0xc",
+    "jmp    0x4cb4a0"
+   ],
+   "category": "COMPILER_PRODUCT",
+   "byte_only_decidable": true,
+   "basis_detail": "sub ecx,0xc;jmp 0x4cb4a0",
+   "misjudge": "手写调整器",
+   "misjudge_cost": "同上"
+  },
+  {
+   "index": 18,
+   "source": "declaration_only",
+   "index_in_source": 87,
+   "va": "0x0051a390",
+   "current_name": "~CCBItemWindow",
+   "class_hint": "CCBItemWindow",
+   "list_reason": "declaration_only",
+   "list_skip_reason": null,
+   "section": ".text",
+   "import_hits": [],
+   "size_identity": 30,
+   "size_scanned": 30,
+   "insn_count": 11,
+   "first_instructions": [
+    "push   esi",
+    "mov    esi,ecx"
+   ],
+   "last_instructions": [
+    "pop    esi",
+    "ret    0x4"
+   ],
+   "category": "COMPILER_PRODUCT",
+   "byte_only_decidable": true,
+   "basis_detail": "deleting dtor 形 call operator delete+ret 4",
+   "misjudge": "同上",
+   "misjudge_cost": "同上"
+  },
+  {
+   "index": 19,
+   "source": "declaration_only",
+   "index_in_source": 99,
+   "va": "0x00446200",
+   "current_name": "~CCBUIPanel",
+   "class_hint": "CCBUIPanel",
+   "list_reason": "declaration_only",
+   "list_skip_reason": null,
+   "section": ".text",
+   "import_hits": [],
+   "size_identity": 188,
+   "size_scanned": 188,
+   "insn_count": 42,
+   "first_instructions": [
+    "push   0xffffffff",
+    "push   0x560259"
+   ],
+   "last_instructions": [
+    "add    esp,0x10",
+    "ret    "
+   ],
+   "category": "COMPILER_PRODUCT",
+   "byte_only_decidable": true,
+   "basis_detail": "SEH dtor 形: push 0xffffffff; __EH_prolog; call operator delete; ret",
+   "misjudge": "带 SEH 的游戏函数",
+   "misjudge_cost": "少发射 SEH 析构"
+  },
+  {
+   "index": 20,
+   "source": "declaration_only",
+   "index_in_source": 111,
+   "va": "0x005420ea",
+   "current_name": "TextureLib_adjthunk_20EA",
+   "class_hint": "ParticleVisNode",
+   "list_reason": "declaration_only",
+   "list_skip_reason": null,
+   "section": ".text",
+   "import_hits": [
+    "?Reset@gbParticleEffect@@UAEXM@Z"
+   ],
+   "size_identity": 6,
+   "size_scanned": 6,
+   "insn_count": 1,
+   "first_instructions": [
+    "jmp    DWORD PTR ds:0x56a278"
+   ],
+   "last_instructions": [
+    "jmp    DWORD PTR ds:0x56a278"
+   ],
+   "category": "EXT_ENGINE",
+   "byte_only_decidable": true,
+   "basis_detail": "jmp DWORD PTR ds:0x56a278, IAT=?Reset@gbParticleEffect@@UAEXM@Z",
+   "misjudge": "同上",
+   "misjudge_cost": "同上"
+  }
+ ],
+ "quantification": {
+  "auto": 13,
+  "manual": 7,
+  "auto_pct": 65,
+  "by_source": {
+   "skip": {
+    "auto": 3,
+    "total": 10
+   },
+   "declaration_only": {
+    "auto": 10,
+    "total": 10
+   }
+  },
+  "whole_list": {
+   "skip_reason_mechanical": 1890,
+   "skip_total": 1909,
+   "awaiting_signature": 1059,
+   "identity_covered": 64
+  },
+  "caveat": "n=20 抽样, skip 侧可判率 40% 与全表 reason 分布不一致(对 between_std_methods/trivial_accessor 抽多), 不可外推",
+  "category_counts": {
+   "CRT_RUNTIME": 5,
+   "COMPILER_PRODUCT": 10,
+   "UNKNOWN": 2,
+   "EXT_ENGINE": 3
+  }
+ },
+ "counter_evidence": {
+  "dot_rdata_dword_refs": 72,
+  "callers_any": 847,
+  "callers_annotated_class": 13,
+  "no_callers": 1062,
+  "total": 1909,
+  "cost_note": "单条≈5–10 分钟人工; 2037 条≈170–340 小时; 55.6% 无调用者, 反证链无法起步 ⇒ 只能白名单正判据"
+ },
+ "minimal_fields": {
+  "entity_key": "VA hex",
+  "category": "enum",
+  "basis_type": "import|section|shape|pdb|manual",
+  "evidence": "array of pointers",
+  "confidence": "A|B",
+  "who": "string",
+  "when": "date",
+  "review_by": "string"
+ },
+ "existing_fields": {
+  "used": [
+   "skip_functions.reason",
+   "skip_functions.skip_reason",
+   "methods.declaration_only",
+   "function_identity.ann_class/ann_kind/owners/flags/data_suspect"
+  ],
+  "unused_or_thin": [
+   "function_identity.size (skip 仅覆盖 64/1909)",
+   "skip_functions.evidence_level (仅 2 条)",
+   "skip_functions 无 va 字段(键即 VA)"
+  ],
+  "missing": [
+   "PE 导入表落地文件(建议 data/status/pe_imports.json)"
+  ]
+ },
+ "lead_decision": "请裁：COMPILER_PRODUCT 是否允许只用体形判据进排除表（不要求 vtable 写者证据）。允许⇒declaration_only 10/10 可自动；不许⇒该类 128 条需逐条找写表点，自动化上限接近 0。",
+ "zero_landing": {
+  "annotations_modified": false,
+  "pipeline_run": false,
+  "note": "本卡未写仓库注解; data/annotations 下 8 个 M 与 1 个 ?? 为他人并发改动"
+ }
+}

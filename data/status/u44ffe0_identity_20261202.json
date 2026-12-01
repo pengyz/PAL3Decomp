@@ -1,0 +1,42 @@
+{
+  "schema": "u44ffe0-identity/v1",
+  "address": "0x0044ffe0",
+  "conclusion": "UIGameOver::UIGameOver (ctor, 232 bytes); NOT UISceneMap",
+  "evidence_grade": "A",
+  "ctor_chain": {
+    "base_ctor": {"call": "0x43dcd0", "class": "UIFrameWnd", "base_size": 72},
+    "subobject": {"offset": "0x4c", "ctor": "0x4422e0", "type": "UIStatic"},
+    "vptr_writes": ["0x450012 mov [esi],0x56b0b4"],
+    "max_write_offset": "0x4c"
+  },
+  "factory": {
+    "function": "0x44f8d0",
+    "case": 15,
+    "push_size": "0xe8",
+    "new": "0x55353b",
+    "ctor_call": "0x44f98c call 0x44ffe0",
+    "after_ctor": "0x44f99d call 0x4500f0 (UIGameOver::Create)"
+  },
+  "size_criteria": {
+    "body_max_write": "0x4c (subobject UIStatic ctor writes to 0x4c+0x98=0xe4; m_fTime float at 0xe4 => end 0xe8)",
+    "access_bound": "0xe4 (fld dword ptr [esi+0xe4] at 0x450234, vtable slot 1 Render)",
+    "consistent_size": 232
+  },
+  "vtable_0x56b0b4": {
+    "slots": ["0x445e70", "0x450230", "0x4501a0", "0x408bd0", "0x445b90", "0x450070", "0x445d10"],
+    "terminator": "0x41400000",
+    "owner": "UIGameOver",
+    "slot_roles": {"1": "Render (reads +0xe4 float timer)", "2": "Update (reads global frame/time)", "5": "scalar deleting dtor", "6": "query returns 0, ret 0xc"}
+  },
+  "related_0x450dc0": {
+    "vptr_writes": ["0x450e59 mov [esi],0x56b14c", "0x450ed1 mov [esi],0x56b14c"],
+    "class": "1108-byte class (UISceneMap per #164 slot closure; name still B-level)",
+    "relation": "different class from 0x44FFE0"
+  },
+  "annotation_mismatch": {
+    "UISceneMap.json": "vtables[0].addr=0x56B0B4 is mis-attributed; should be 0x56B14C",
+    "UIGameOver.json": "vtables missing; should own 0x56B0B4"
+  },
+  "zero_landing": true,
+  "next_step_card": "swap vtable ownership: UIGameOver <- 0x56B0B4, UISceneMap <- 0x56B14C; expect check 0 new + 33 frozen"
+}

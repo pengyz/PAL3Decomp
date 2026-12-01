@@ -33,7 +33,6 @@
    "name": "~WeatherEffectNode",
    "source": "[vtable IMPOSSIBLE 族 2026-10-17 analyzer 证据账目制] A 级：删际析构（6 槽尾视图）",
    "evidence_level": "A",
-   "declaration_only": true,
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
@@ -51,7 +50,6 @@
    "name": "~WeatherEffectNode",
    "source": "[vtable IMPOSSIBLE 族 2026-10-17 analyzer 证据账目制] A 级：删际析构（3 槽尾视图=gbRain/gbSnow 基）",
    "evidence_level": "A",
-   "declaration_only": true,
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
@@ -68,7 +66,6 @@
   "0x005420c0": {
    "name": "SnowDraw",
    "source": "[vtable IMPOSSIBLE 族 2026-10-17 analyzer 证据账目制] A 级 IDA：`gbSnow::Draw` thunk（__imp_?Draw@gbSnow@@EAEXXZ 转发） | 消双注 2026-10-17 verifier：skip_functions 同址=体排除面，本条=声明收编形 ⇒ declaration_only",
-   "declaration_only": true,
    "evidence_level": "A",
    "sig_model": {
     "return": "void",
@@ -81,7 +78,6 @@
   "0x005420d2": {
    "name": "RainUpdate",
    "source": "[vtable IMPOSSIBLE 族 2026-10-17 analyzer 证据账目制] A 级 IDA：`gbRain::Update` thunk | 消双注 2026-10-17 verifier：skip_functions 同址=体排除面，本条=声明收编形 ⇒ declaration_only",
-   "declaration_only": true,
    "evidence_level": "A",
    "sig_model": {
     "return": "void",
@@ -99,8 +95,7 @@
    "name_note": " | 导入表import thunk(jmp ds:__imp_?Update@gbRain)"
   },
   "0x00542072": {
-   "name": "WeatherEffectNode_adjthunk1",
-   "declaration_only": true,
+   "name": "EnableShadow_542072",
    "source": "修复 2026-10-17: thunk 地址注册（5c 制式 _adjthunk）+ declaration_only（消双注）",
    "evidence_level": "unverified",
    "sig_model": {
@@ -112,8 +107,7 @@
    }
   },
   "0x00542078": {
-   "name": "WeatherEffectNode_adjthunk2",
-   "declaration_only": true,
+   "name": "GetAABBox_542078",
    "source": "修复 2026-10-17: thunk 地址注册（5c 制式 _adjthunk）+ declaration_only（消双注）",
    "evidence_level": "unverified",
    "sig_model": {
@@ -125,8 +119,7 @@
    }
   },
   "0x0054207e": {
-   "name": "WeatherEffectNode_adjthunk3",
-   "declaration_only": true,
+   "name": "GetBoundSphere_54207e",
    "source": "修复 2026-10-17: thunk 地址注册（5c 制式 _adjthunk）+ declaration_only（消双注）",
    "evidence_level": "unverified",
    "sig_model": {
@@ -138,8 +131,7 @@
    }
   },
   "0x00542084": {
-   "name": "WeatherEffectNode_adjthunk4",
-   "declaration_only": true,
+   "name": "Reset_542084",
    "source": "修复 2026-10-17: thunk 地址注册（5c 制式 _adjthunk）+ declaration_only（消双注）",
    "evidence_level": "unverified",
    "sig_model": {
@@ -151,8 +143,7 @@
    }
   },
   "0x0054208a": {
-   "name": "WeatherEffectNode_adjthunk5",
-   "declaration_only": true,
+   "name": "Update_54208a",
    "source": "修复 2026-10-17: thunk 地址注册（5c 制式 _adjthunk）+ declaration_only（消双注）",
    "evidence_level": "unverified",
    "sig_model": {
@@ -164,8 +155,7 @@
    }
   },
   "0x00542090": {
-   "name": "WeatherEffectNode_adjthunk6",
-   "declaration_only": true,
+   "name": "Attach_542090",
    "source": "修复 2026-10-17: thunk 地址注册（5c 制式 _adjthunk）+ declaration_only（消双注）",
    "evidence_level": "unverified",
    "sig_model": {
@@ -177,8 +167,7 @@
    }
   },
   "0x00542096": {
-   "name": "WeatherEffectNode_adjthunk7",
-   "declaration_only": true,
+   "name": "AttachSelf_542096",
    "source": "修复 2026-10-17: thunk 地址注册（5c 制式 _adjthunk）+ declaration_only（消双注）",
    "evidence_level": "unverified",
    "sig_model": {
@@ -190,8 +179,7 @@
    }
   },
   "0x0054209c": {
-   "name": "WeatherEffectNode_adjthunk8",
-   "declaration_only": true,
+   "name": "RenderShadowVolume_54209c",
    "source": "修复 2026-10-17: thunk 地址注册（5c 制式 _adjthunk）+ declaration_only（消双注）",
    "evidence_level": "unverified",
    "sig_model": {
@@ -203,8 +191,7 @@
    }
   },
   "0x005420a2": {
-   "name": "WeatherEffectNode_adjthunk9",
-   "declaration_only": true,
+   "name": "Render_5420a2",
    "source": "修复 2026-10-17: thunk 地址注册（5c 制式 _adjthunk）+ declaration_only（消双注）",
    "evidence_level": "unverified",
    "sig_model": {
@@ -216,8 +203,7 @@
    }
   },
   "0x005420a8": {
-   "name": "WeatherEffectNode_adjthunk10",
-   "declaration_only": true,
+   "name": "Compute_5420a8",
    "source": "修复 2026-10-17: thunk 地址注册（5c 制式 _adjthunk）+ declaration_only（消双注）",
    "evidence_level": "unverified",
    "sig_model": {
@@ -229,8 +215,7 @@
    }
   },
   "0x005420ae": {
-   "name": "WeatherEffectNode_adjthunk11",
-   "declaration_only": true,
+   "name": "GetEffectOnPoint_5420ae",
    "source": "修复 2026-10-17: thunk 地址注册（5c 制式 _adjthunk）+ declaration_only（消双注）",
    "evidence_level": "unverified",
    "sig_model": {
@@ -242,8 +227,7 @@
    }
   },
   "0x005420b4": {
-   "name": "WeatherEffectNode_adjthunk12",
-   "declaration_only": true,
+   "name": "GetBoundSphere_5420b4",
    "source": "修复 2026-10-17: thunk 地址注册（5c 制式 _adjthunk）+ declaration_only（消双注）",
    "evidence_level": "unverified",
    "sig_model": {
@@ -255,8 +239,7 @@
    }
   },
   "0x005420ba": {
-   "name": "WeatherEffectNode_adjthunk13",
-   "declaration_only": true,
+   "name": "GetType_5420ba",
    "source": "修复 2026-10-17: thunk 地址注册（5c 制式 _adjthunk）+ declaration_only（消双注）",
    "evidence_level": "unverified",
    "sig_model": {
@@ -268,8 +251,7 @@
    }
   },
   "0x005420c6": {
-   "name": "WeatherEffectNode_adjthunk14",
-   "declaration_only": true,
+   "name": "Update_5420c6",
    "source": "修复 2026-10-17: thunk 地址注册（5c 制式 _adjthunk）+ declaration_only（消双注）",
    "evidence_level": "unverified",
    "sig_model": {
@@ -281,8 +263,7 @@
    }
   },
   "0x005420cc": {
-   "name": "WeatherEffectNode_adjthunk15",
-   "declaration_only": true,
+   "name": "Draw_5420cc",
    "source": "修复 2026-10-17: thunk 地址注册（5c 制式 _adjthunk）+ declaration_only（消双注）",
    "evidence_level": "unverified",
    "sig_model": {
@@ -314,7 +295,6 @@
     "deleting"
    ],
    "flags_evidence": "[A 级 mangle 2026-11-19] ??1WeatherEffectNode@@QAE@PAVgbGeomNode@@D@Z = deleting dtor (PAVgbGeomNode@@D = gbGeomNode*,char flags 形参); 31B stub: call gbGeomNode::~gbGeomNode + test (*(_BYTE*)&Block&1) + operator delete(this) + return this = 织入物全谱; stage1 4c 剥离后发 ~WeatherEffectNode() 源级形",
-   "declaration_only": true,
    "name_note": " | C8源模型修正20261121: 删除式形=编译器产物→declaration_only; 定义源=完全形0x00405310"
   }
  },
@@ -329,39 +309,39 @@
     },
     {
      "addr": "0x005420a2",
-     "name": "WeatherEffectNode_adjthunk9"
+     "name": "Render_5420a2"
     },
     {
      "addr": "0x0054209c",
-     "name": "WeatherEffectNode_adjthunk8"
+     "name": "RenderShadowVolume_54209c"
     },
     {
      "addr": "0x00542096",
-     "name": "WeatherEffectNode_adjthunk7"
+     "name": "AttachSelf_542096"
     },
     {
      "addr": "0x00542090",
-     "name": "WeatherEffectNode_adjthunk6"
+     "name": "Attach_542090"
     },
     {
      "addr": "0x0054208a",
-     "name": "WeatherEffectNode_adjthunk5"
+     "name": "Update_54208a"
     },
     {
      "addr": "0x00542084",
-     "name": "WeatherEffectNode_adjthunk4"
+     "name": "Reset_542084"
     },
     {
      "addr": "0x0054207e",
-     "name": "WeatherEffectNode_adjthunk3"
+     "name": "GetBoundSphere_54207e"
     },
     {
      "addr": "0x00542078",
-     "name": "WeatherEffectNode_adjthunk2"
+     "name": "GetAABBox_542078"
     },
     {
      "addr": "0x00542072",
-     "name": "WeatherEffectNode_adjthunk1"
+     "name": "EnableShadow_542072"
     },
     {
      "addr": "0x00405310",
@@ -369,19 +349,19 @@
     },
     {
      "addr": "0x005420ba",
-     "name": "WeatherEffectNode_adjthunk13"
+     "name": "GetType_5420ba"
     },
     {
      "addr": "0x005420b4",
-     "name": "WeatherEffectNode_adjthunk12"
+     "name": "GetBoundSphere_5420b4"
     },
     {
      "addr": "0x005420ae",
-     "name": "WeatherEffectNode_adjthunk11"
+     "name": "GetEffectOnPoint_5420ae"
     },
     {
      "addr": "0x005420a8",
-     "name": "WeatherEffectNode_adjthunk10"
+     "name": "Compute_5420a8"
     },
     {
      "addr": "0x00405580",
@@ -393,7 +373,7 @@
     },
     {
      "addr": "0x005420cc",
-     "name": "WeatherEffectNode_adjthunk15"
+     "name": "Draw_5420cc"
     },
     {
      "addr": "0x00405560",
@@ -401,7 +381,7 @@
     },
     {
      "addr": "0x005420c6",
-     "name": "WeatherEffectNode_adjthunk14"
+     "name": "Update_5420c6"
     },
     {
      "addr": "0x005420c0",
@@ -420,19 +400,19 @@
     },
     {
      "addr": "0x005420ba",
-     "name": "WeatherEffectNode_adjthunk13"
+     "name": "GetType_5420ba"
     },
     {
      "addr": "0x005420b4",
-     "name": "WeatherEffectNode_adjthunk12"
+     "name": "GetBoundSphere_5420b4"
     },
     {
      "addr": "0x005420ae",
-     "name": "WeatherEffectNode_adjthunk11"
+     "name": "GetEffectOnPoint_5420ae"
     },
     {
      "addr": "0x005420a8",
-     "name": "WeatherEffectNode_adjthunk10"
+     "name": "Compute_5420a8"
     },
     {
      "addr": "0x00405580",
@@ -444,7 +424,7 @@
     },
     {
      "addr": "0x005420cc",
-     "name": "WeatherEffectNode_adjthunk15"
+     "name": "Draw_5420cc"
     },
     {
      "addr": "0x00405560",
@@ -452,7 +432,7 @@
     },
     {
      "addr": "0x005420c6",
-     "name": "WeatherEffectNode_adjthunk14"
+     "name": "Update_5420c6"
     },
     {
      "addr": "0x005420c0",
@@ -475,7 +455,7 @@
     },
     {
      "addr": "0x005420cc",
-     "name": "WeatherEffectNode_adjthunk15"
+     "name": "Draw_5420cc"
     },
     {
      "addr": "0x00405560",
@@ -483,7 +463,7 @@
     },
     {
      "addr": "0x005420c6",
-     "name": "WeatherEffectNode_adjthunk14"
+     "name": "Update_5420c6"
     },
     {
      "addr": "0x005420c0",
@@ -502,7 +482,7 @@
     },
     {
      "addr": "0x005420c6",
-     "name": "WeatherEffectNode_adjthunk14"
+     "name": "Update_5420c6"
     },
     {
      "addr": "0x005420c0",

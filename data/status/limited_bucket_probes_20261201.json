@@ -1,0 +1,188 @@
+{
+ "meta": {
+  "task": "#153",
+  "generated_at": "2026-12-01T00:00:00+08:00",
+  "source": "data/status/probe_census.json s2 generated_at 2026-11-30T01:50:13",
+  "bucket_total": 5,
+  "note": "受限桶 5 条全取（与 #145 一致）；三态判定为设计判定，未落地"
+ },
+ "entries": [
+  {
+   "unit": "pal3/src/Data/PAL_GDB.cpp",
+   "errors_total": 3,
+   "errors": [
+    {
+     "line": 746,
+     "code": "C2440",
+     "msg": "'=' : cannot convert from 'unsigned long [5]' to 'unsigned int *'"
+    },
+    {
+     "line": 758,
+     "code": "C2440",
+     "msg": "'=' : cannot convert from 'unsigned long [5]' to 'unsigned int *'"
+    },
+    {
+     "line": 1045,
+     "code": "C2065",
+     "msg": "'index_0' : undeclared identifier"
+    }
+   ],
+   "mechanism": "源码 `_DWORD pOut[5];`（PAL_GDB.cpp:626）按 ida_defs 的 `_DWORD` 展开为 `unsigned long[5]`，而下标游标 v25/v27 被生成成 `unsigned int *`；同一存储两个 unsigned 宽度名（4B 相同但 MSVC6 严格失配）。C2065 是 SetupSkillConfig 里 `index_0` 局部名在生成码中丢失声明。",
+   "probe": {
+    "cmd": "grep -n 'typedef.*_DWORD\\|define _DWORD' include/pal3/ida_defs.h; sed -n '626p;746p;758p' pal3/src/Data/PAL_GDB.cpp",
+    "watch": "_DWORD 的真实 typedef，以及 pOut 与 v25/v27 的声明行",
+    "result_a": "若 _DWORD=unsigned long（且 decomp 同样 `_DWORD pOut[5]`）⇒ 根因在 codegen 类型映射：`_DWORD` 应统一映射 `unsigned int`；属②需改工具",
+    "result_b": "若 _DWORD 实为 unsigned int 或 pOut 声明已是 unsigned int ⇒ 只是 v25/v27 游标类型生成错，属①一次修补（改游标声明/加 cast）"
+   },
+   "verdict": {
+    "state": "②需改工具",
+    "action": "`pipeline/gen/` 的 ida 类型映射表把 `_DWORD` 统一为 `unsigned int`（现为 unsigned long），C2065 单独按局部名丢失修 emit",
+    "impact": "涉及所有 `_DWORD` 局部/成员的生成码；改前需全链 probe 对照，预计影响面大于收益，先只做 SelectBestTarget 的 scoped 验证"
+   },
+   "boundary": "若改类型映射导致其它单元 C2440/C2664 增加（>0），按「变多即回滚」转回①并对 pOut 做单点 cast；仍不成立则转③"
+  },
+  {
+   "unit": "pal3/src/GameBase/GRPinput.cpp",
+   "errors_total": 15,
+   "errors": [
+    {
+     "line": 40,
+     "code": "C2664",
+     "msg": "'int (struct IDirectInput8A *,int *,struct IDirectInputDevice8A **,unsigned long)' : cannot convert parameter 2 from 'int' to 'int *'"
+    },
+    {
+     "line": 789,
+     "code": "C2259",
+     "msg": "'IDirectInputDevice8A' : cannot instantiate abstract class"
+    },
+    {
+     "line": 826,
+     "code": "C2678",
+     "msg": "binary '==' : no operator defined which takes a left-hand operand of type 'struct IDirectInputDevice8A'"
+    },
+    {
+     "line": 800,
+     "code": "C2440",
+     "msg": "'=' : cannot convert from 'class GRPinput *const' to 'unsigned long'"
+    }
+   ],
+   "mechanism": "Hex-Rays 把 COM 的 AddRef/Release 内联序列（`m_lpDIDKeyboard[-1]` 读 refcount、`operator delete(v8)`）渲染成 `IDirectInputDevice8A` 值对象赋值/比较；`include/pal3/ida_defs.h:37` 已 `#include <dinput.h>`，SDK 的 `IDirectInputDevice8A` 是纯虚接口，故 C2259/C2678 是「值实例化抽象类」的必然结果。另有 `int` 实参传 `int*`（L40/44/59/63）与指针→unsigned long（L800）。",
+   "probe": {
+    "cmd": "sed -n '785,833p' pal3/src/GameBase/GRPinput.cpp; grep -n 'IDirectInputDevice8A v9\\|m_lpDIDKeyboard\\[-1\\]' pal3/src/GameBase/GRPinput.cpp",
+    "watch": "v9 的声明是否为值对象、`[-1]` refcount 读写是否只出现在 `operator delete` 内联块",
+    "result_a": "若 v9 等值对象只服务 refcount 释放 ⇒ 根因是 codegen 未识别 COM Release 模式，属②需改工具（把该块渲染成 `p->Release()` 或 `_BYTE` 局部）",
+    "result_b": "若存在非 refcount 的字段访问 ⇒ 说明 decomp 真的把接口当对象用，属①逐点把值对象改成指针/`_BYTE`（一次修补但 15 点）"
+   },
+   "verdict": {
+    "state": "②需改工具",
+    "action": "`pipeline/gen/stages/stage5_fixup.py` 增加 COM refcount 内联模式识别：`T v9 = ptr[-1]; if(!*(_BYTE*)&v9) delete...(v8)` ⇒ `_BYTE v9 = *((_BYTE*)ptr - 4)` + 原 delete；C2664 的 `int`→`int*` 属 ref-param/地址丢失的另一类",
+    "impact": "该模式在多个 COM 单元复用（GRPinput 15 条为主）；改后需全库 probe 对照 C2259/C2678/C2440 三类"
+   },
+   "boundary": "若 COM 模式识别需要跨 stage 改两处以上且 GRPinput 不是当前最高收益单元，可在剩余错误 ≤3 时转③放弃（Windows SDK 抽象接口语义与源码级等价物不可得）"
+  },
+  {
+   "unit": "pal3/src/Misc/RoleCamera.cpp",
+   "errors_total": 1,
+   "errors": [
+    {
+     "line": 174,
+     "code": "C2664",
+     "msg": "'SetListenerOrientation' : cannot convert parameter 1 from 'struct gbVec3D *' to 'struct gbVec3D &'"
+    }
+   ],
+   "mechanism": "decomp 的该实参本身就是 `(gbVec3D *)&this->m_side.y`（RoleCamera_UpdateAudioListenerint_int_00534cf0.json:24），而签名取 `gbVec3D&`。`SetListenerOrientation` 已在 `_GB_REF_PARAM_FUNCS` 表里（tables.py），但 ref_params 只处理 `*var`/`&var` 形态，未处理 `(T *)&expr` 的显式 cast 指针实参，故 table 命中却没有改写。",
+   "probe": {
+    "cmd": "python3 - <<'PY'\nfrom pipeline.gen.tables import _GB_REF_PARAM_FUNCS as T\nprint('SetListenerOrientation' in T)\nPY\npython3 - <<'PY'\nimport json\ns=json.load(open('asm/pal3/decomp/RoleCamera_UpdateAudioListenerint_int_00534cf0.json'))['decompiled_c']\nprint([l for l in s.splitlines() if 'SetListenerOrientation' in l])\nPY",
+    "watch": "table 是否命中；decomp 实参是否带 `(gbVec3D *)&` 前缀",
+    "result_a": "table 命中 + 实参是 cast-ptr ⇒ 属②需改工具：ref_params 增加 `(T *)&expr` ⇒ `*(T *)&expr` 形态（一处 pattern）",
+    "result_b": "table 未命中或实参无 cast ⇒ 属①一次修补：补 table 条目或改该行实参为 `*(gbVec3D *)&...`"
+   },
+   "verdict": {
+    "state": "②需改工具",
+    "action": "`pipeline/gen/ref_params.py` 的 `_fix_single_ref_arg` 增加「实参为 `(T *)&X` ⇒ `*(T *)&X`」分支；只 1 条错误但模式通用",
+    "impact": "ref 参数改写对所有 gbAudioManager/gbMatrix4/gbVec3D 调用点生效；需全库 probe 对照 C2664 增减"
+   },
+   "boundary": "若加 pattern 后其它单元 C2664 增加，回退该 pattern，改为该行一次修补（①）；两者都失败转③（错误 1 条，投入产出低）"
+  },
+  {
+   "unit": "pal3/src/Misc/gbCamera.cpp",
+   "errors_total": 1,
+   "errors": [
+    {
+     "line": 11,
+     "code": "C2440",
+     "msg": "'type cast' : cannot convert from 'struct gbMatrix4' to 'int'"
+    }
+   ],
+   "mechanism": "源码 `result = (int)this->ViewMatrix;`（gbCamera.cpp:11）；注解 `ViewMatrix@0x94` 是 `gbMatrix4` 值成员（64B），decomp 的 RenderPost 却把它当整数/指针做 if 判空（`(int)this->ViewMatrix`）。0x94 是已知成员里最后一个，binary_size=376，说明其后无成员约束；宽度判别要靠二进制对 `[reg+0x94]` 的读取宽度。",
+   "probe": {
+    "cmd": "python3 - <<'PY'\nimport json\na=json.load(open('data/annotations/structs/gbCamera.json'))\nprint(a['binary_size']); print(sorted(a['known_members'], key=lambda k:int(k,16))[-3:])\nPY\n# IDA 侧（只读）：反编译/反汇编 RenderPost 0x004be460，看 [+0x94] 的读取宽度\n# 降级：objdump -d --start-address=0x4be460 --stop-address=0x4be4c0 original/PAL3.exe | grep -n '94h'",
+    "watch": "`[reg+0x94]` 是 `mov eax,[reg+94h]`（4B）还是整块矩阵拷贝/64B 访问",
+    "result_a": "若只有 4B 读 ⇒ ViewMatrix 实为指针/整数（注解类型错），属①一次修补：`gbMatrix4`→`gbMatrix4 *`（4B 布局不变，因是最后成员）",
+    "result_b": "若有 64B 矩阵访问/传址 ⇒ 注解对，是 codegen 把 matrix 强转 int 的 cast 错，属②需改工具（stage5 cast 修补）"
+   },
+   "verdict": {
+    "state": "①一次修补（待探针确认宽度）",
+    "action": "若确认 4B：`data/annotations/structs/gbCamera.json` 的 `ViewMatrix` 类型 `gbMatrix4`→`gbMatrix4 *`，同步 source 生成（apply→export→codegen→scoped probe）",
+    "impact": "只 1 个成员类型，binary_size 不变；若判断错（实际64B）会把 64B 成员压成4B，必须先用宽度探针定案"
+   },
+   "boundary": "探针显示 64B 访问 ⇒ 转②；IDA 与 objdump 两路都读不出宽度 ⇒ 保持受限，不猜"
+  },
+  {
+   "unit": "pal3/src/Scene/CameraCtrl.cpp",
+   "errors_total": 11,
+   "errors": [
+    {
+     "line": 236,
+     "code": "C2440",
+     "msg": "'=' : cannot convert from 'float' to 'float *'"
+    },
+    {
+     "line": 239,
+     "code": "C2664",
+     "msg": "'sin' : cannot convert parameter 1 from 'float *' to 'double'"
+    },
+    {
+     "line": 1023,
+     "code": "C2664",
+     "msg": "'GetPosition' : cannot convert parameter 1 from 'float' to 'float *'"
+    },
+    {
+     "line": 2011,
+     "code": "C2440",
+     "msg": "'=' : cannot convert from 'unsigned long [5]' to 'int *'"
+    },
+    {
+     "line": 2823,
+     "code": "C2664",
+     "msg": "cannot convert parameter 1 from 'unsigned short *' to 'unsigned __int16 *'"
+    }
+   ],
+   "mechanism": "混了三类：①decomp 有 `&pOut[0].x`（CameraCtrl_UpdateInternalfloat_0041d9a0.json:411）而源码丢了 `&` ⇒ codegen 地址丢失；②`unsigned long[5]`→`int*` 与 PAL_GDB 同型（`_DWORD` 映射）；③`unsigned short*` vs `unsigned __int16*` 与 `void*`→`const char*` 是 cast/typedef 名不一致。11 条不是单一机制。",
+   "probe": {
+    "cmd": "python3 - <<'PY'\nimport json\ns=json.load(open('asm/pal3/decomp/CameraCtrl_UpdateInternalfloat_0041d9a0.json'))['decompiled_c']\nprint([l.strip() for l in s.splitlines() if 'GetPosition' in l][:2])\nPY\ngrep -n 'GetPosition(pOut\\[0\\].x' pal3/src/Scene/CameraCtrl.cpp",
+    "watch": "decomp 是否带 `&`、源码是否缺 `&`；以及 2823 行两侧类型名是否同一 typedef",
+    "result_a": "decomp 带 `&` 而源码缺 ⇒ 地址丢失类，属②需改工具（stage5 对 ref/pointer 实参的 `&` 保留），一次可清多条",
+    "result_b": "若 decomp 本身无 `&` ⇒ 签名注解与调用不匹配，属①改 sig_model（float*→float 值参）"
+   },
+   "verdict": {
+    "state": "②需改工具（主因地址丢失），次因①改 sig_model",
+    "action": "stage5 增加「实参为结构体成员/数组元素且形参为指针/引用 ⇒ 保留 decomp 的 &」规则；sig_model 侧只改 GetPosition 与 2011 的数组元素类型",
+    "impact": "地址保留规则影响全库 pointer/ref 参数调用点；需全链 probe 对照 C2664 净变化"
+   },
+   "boundary": "若地址保留规则使其它单元 C2664 净增 ⇒ 回退，只做 sig_model 与单点 `&` 的①；剩余 >5 条且两轮无净降 ⇒ 转③"
+  }
+ ],
+ "boundary_rule": {
+  "limited_to_abandon": [
+   "同一判别性探针连续两次跑不出可区分结果（两路证据互相抵消）",
+   "修复需要改两个以上 codegen stage 且该单元错误数 ≤2",
+   "机制依赖 Windows SDK 抽象接口/CRT 语义，源码级无等价物",
+   "修后全链 probe 无净降（错误数不减或 S2 单元不增）"
+  ],
+  "abandon_to_limited": [
+   "出现新的可执行判别探针（IDA 新数据/新 decomp/新 SDK 头）能把『两路都可能』收敛成单路"
+  ],
+  "one_line_vs_tool": "改一个注解字段/一行生成码即可解且不改变其它单元 ⇒ ①；需要改 pipeline/gen 里被全库复用的表/规则 ⇒ ②；两者都不成立且收益低于成本 ⇒ ③"
+ }
+}

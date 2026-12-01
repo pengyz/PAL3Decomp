@@ -1,575 +1,584 @@
 {
- "name": "MainPropUI",
+ "base_size": 72,
+ "bases": [
+  {
+   "name": "UIListBox",
+   "offset": 0
+  }
+ ],
+ "bases_note": "原 bases=[UIFrameWnd@0] 与 vtables[0].base=UIBigMap 均被 ctor 否定：MainPropUI ctor 首调 0x43DCD0=UIListBox ctor（表0x56AD20，size72）且表 0x56D618 slot3=0x43DE40 与 UIListBox 相同；UIFrameWnd ctor=0x43BB70/表0x56ACB8。2026-11-27 独立复核更正为 UIListBox@0（base_size 72 不变）",
  "binary_size": 219984,
+ "binary_size_source": "0x35B50=219984：push 35B50h 全库唯一(asm240512) + ctor sub_4909F0 建链求和（0x35A1C+308）三证一致；#39 oracle",
  "known_members": {
-  "0x48": {
-   "name": "rc",
-   "type": "tagRECT",
-   "evidence_level": "A-",
-   "source": "DisplayCaption/Update/OnMessage 访问；#51 段2 首 16B（tagRECT）"
-  },
-  "0x58": {
-   "name": "m_nBkWndX",
-   "type": "int",
-   "evidence_level": "A",
-   "source": "ctor sub_4909F0+0xA5: mov dword ptr [esi+58h], 320h（800）"
-  },
-  "0x5c": {
-   "name": "m_nBkWndY",
-   "type": "int",
-   "evidence_level": "A",
-   "source": "ctor sub_4909F0+0xAC: mov dword ptr [esi+5Ch], 258h（600）"
-  },
-  "0x60": {
-   "name": "m_nSlotLoopIndex",
-   "type": "int",
-   "evidence_level": "B",
-   "source": "[#157 §1.1 拆分 2026-11-28] Update sub_4971E0 L221412 mov dword ptr [esi+60h], 0 / L221415/433/444 读 / L221542 mov [esi+60h], ecx；L221543 cmp eax, 5 作上界（0..4 槽位下标）；OnMessage sub_4974A0 7 处读写。4B@0x60",
-   "name_note": "0..4 槽位下标（cmp eax,5 上界 + 以它索引 5 组记录）；原 m_unk_0x60 unsigned char[264] 拆为 4+260，后续偏移不变"
-  },
-  "0x64": {
-   "name": "m_unk_0x64",
-   "type": "unsigned char[260]",
-   "evidence_level": "unverified",
-   "source": "[#157 §1.1 拆分 2026-11-28] 0x64–0x168 共 260B，在 MainPropUI 18 个方法体内 0 命中 ⇒ 留白待补证",
-   "name_note": "0x64–0x168 未访问；4+260=264=原段长"
-  },
-  "0x168": {
-   "name": "m_pageFlags",
-   "type": "unsigned char[24]",
-   "evidence_level": "A-",
-   "source": "ctor sub_4909F0+0xB3–0xC0: [168h]=0,[169h..16Fh]=0,[170h/174h]=0,mov dword ptr [esi+178h],7,[17Ch]=0；OnMessage 26 / HandleKeyInput 7"
-  },
-  "0x180": {
-   "name": "m_unk_0x180",
-   "type": "UIFrameContainer",
-   "evidence_level": "A-",
-   "source": "ctor sub_4909F0+0xCD: lea ecx,[esi+180h]; call sub_4422E0 [命名修订 2026-11-27：原拟用名 m_topFrame0 含数字后缀/尺寸编码，按验收口径改留白形 m_unk_<offset>；类型与证据不变]"
-  },
-  "0x218": {
-   "name": "m_unk_0x218",
-   "type": "UIFrameContainer",
-   "evidence_level": "A-",
-   "source": "ctor sub_4909F0+0xE3: lea ecx,[esi+218h]; call sub_4422E0 [命名修订 2026-11-27：原拟用名 m_topFrame1 含数字后缀/尺寸编码，按验收口径改留白形 m_unk_<offset>；类型与证据不变]"
-  },
-  "0x2b0": {
-   "name": "m_unk_0x2B0",
-   "type": "UIFrameContainer",
-   "evidence_level": "A-",
-   "source": "ctor sub_4909F0+0xF7: lea ecx,[esi+2B0h]; call sub_4422E0；ShowSubPanels 2 [命名修订 2026-11-27：原拟用名 m_topFrame2 含数字后缀/尺寸编码，按验收口径改留白形 m_unk_<offset>；类型与证据不变]"
-  },
-  "0x348": {
-   "name": "m_sharedTabBarBlock",
-   "type": "unsigned char[3720]",
-   "evidence_level": "A",
-   "source": "共用层页签栏整块（#51 §4）：3×152 容器 0x348/0x3E0/0x478 + 9×344 页签 0x510..0xFD0(步长 0x158) + 152 Effect 页签 0x1128 + 16B 状态 0x11C0；ctor 只建空容器（sub_4422E0/sub_43A770），运行期由 A4 sub_491630 灌入 StpBarL/M/R.tga 与 9 个页签，故不拆成 MainPropUI 私有成员"
-  },
   "0x11d0": {
-   "name": "m_unk_0x11D0",
-   "type": "UIFrameContainer",
    "evidence_level": "A-",
-   "source": "ctor sub_4909F0+0x2B1: lea ecx,[esi+11D0h]; call sub_4422E0 [命名修订 2026-11-27：原拟用名 m_frame152_0 含数字后缀，按验收口径改留白形 m_unk_<offset>；类型与证据不变]"
+   "name": "m_unk_0x11D0",
+   "source": "ctor sub_4909F0+0x2B1: lea ecx,[esi+11D0h]; call sub_4422E0 [命名修订 2026-11-27：原拟用名 m_frame152_0 含数字后缀，按验收口径改留白形 m_unk_<offset>；类型与证据不变]",
+   "type": "UIFrameContainer"
   },
   "0x1268": {
-   "name": "m_unk_0x1268",
-   "type": "UIFrameContainer",
    "evidence_level": "A-",
-   "source": "ctor sub_4909F0+0x2C5: lea ecx,[esi+1268h]; call sub_4422E0 [命名修订 2026-11-27：原拟用名 m_frame152_1 含数字后缀，按验收口径改留白形 m_unk_<offset>；类型与证据不变]"
+   "name": "m_unk_0x1268",
+   "source": "ctor sub_4909F0+0x2C5: lea ecx,[esi+1268h]; call sub_4422E0 [命名修订 2026-11-27：原拟用名 m_frame152_1 含数字后缀，按验收口径改留白形 m_unk_<offset>；类型与证据不变]",
+   "type": "UIFrameContainer"
   },
   "0x1300": {
-   "name": "m_particlePoolUpdateByMode",
-   "type": "UIParticle[128]",
    "evidence_level": "A-",
-   "source": "ctor sub_4909F0+0x2D9: ??_L(0x1300, 0x248, 0x80, ctor=0x4B4690, dtor=0x4B47E0) ⇒ 128×584B；Render 0x496FA0 按页取 16 个元素并 UIParticle::Apply(元素, 0Bh)，Apply 的 switch 中 case 11 → UIParticle::UpdateByMode（UIParticle_Applyint_004b4dc0.json），故命名按唯一可证的调用语义"
+   "name": "m_particlePoolUpdateByMode",
+   "source": "ctor sub_4909F0+0x2D9: ??_L(0x1300, 0x248, 0x80, ctor=0x4B4690, dtor=0x4B47E0) ⇒ 128×584B；Render 0x496FA0 按页取 16 个元素并 UIParticle::Apply(元素, 0Bh)，Apply 的 switch 中 case 11 → UIParticle::UpdateByMode（UIParticle_Applyint_004b4dc0.json），故命名按唯一可证的调用语义",
+   "type": "UIParticle[128]"
   },
   "0x13700": {
-   "name": "m_particlePoolLoadLibrary",
-   "type": "UIParticle[128]",
    "evidence_level": "A-",
-   "source": "ctor sub_4909F0+0x304: ??_L(0x13700, 0x248, 0x80, ctor=0x4B4690, dtor=0x4B47E0) ⇒ 128×584B；Render 按页取 16 个元素并 Apply(元素, 0Ah)，Apply switch 中 case 10 → UIParticle::LoadLibrary；两池元素宽度相同、唯一可证差异是 Apply 模式，故以该模式函数命名（不声称页面用途）"
+   "name": "m_particlePoolLoadLibrary",
+   "source": "ctor sub_4909F0+0x304: ??_L(0x13700, 0x248, 0x80, ctor=0x4B4690, dtor=0x4B47E0) ⇒ 128×584B；Render 按页取 16 个元素并 Apply(元素, 0Ah)，Apply switch 中 case 10 → UIParticle::LoadLibrary；两池元素宽度相同、唯一可证差异是 Apply 模式，故以该模式函数命名（不声称页面用途）",
+   "type": "UIParticle[128]"
+  },
+  "0x168": {
+   "evidence_level": "A-",
+   "name": "m_pageFlags",
+   "source": "ctor sub_4909F0+0xB3–0xC0: [168h]=0,[169h..16Fh]=0,[170h/174h]=0,mov dword ptr [esi+178h],7,[17Ch]=0；OnMessage 26 / HandleKeyInput 7",
+   "type": "unsigned char[24]"
+  },
+  "0x180": {
+   "evidence_level": "A-",
+   "name": "m_unk_0x180",
+   "source": "ctor sub_4909F0+0xCD: lea ecx,[esi+180h]; call sub_4422E0 [命名修订 2026-11-27：原拟用名 m_topFrame0 含数字后缀/尺寸编码，按验收口径改留白形 m_unk_<offset>；类型与证据不变]",
+   "type": "UIFrameContainer"
+  },
+  "0x218": {
+   "evidence_level": "A-",
+   "name": "m_unk_0x218",
+   "source": "ctor sub_4909F0+0xE3: lea ecx,[esi+218h]; call sub_4422E0 [命名修订 2026-11-27：原拟用名 m_topFrame1 含数字后缀/尺寸编码，按验收口径改留白形 m_unk_<offset>；类型与证据不变]",
+   "type": "UIFrameContainer"
   },
   "0x25b00": {
-   "name": "m_unk_0x25B00",
-   "type": "unsigned char[140]",
    "evidence_level": "C",
+   "name": "m_unk_0x25B00",
+   "name_note": "留白保留：140B 块，本类仅有块尾 12B（0x25B80–0x25B8C）读写证据（ctor 清 / OnMessage 读→写 / sub_496DD0 复清），主体 128B 零访问 ⇒ 不发明语义名。证据见 #157 §1 行2。",
    "source": "0x13700+128×0x248=0x25B00 到段17起点 0x25B8C 的 140B：ctor 不构造，仅收尾 12B（lea ecx,[esi+25B80h]; [ecx]=0;[ecx+4]=0;[esi+25B88h]=0）被清；元素边界未证，按不透明块（#51 §7 G7）",
-   "name_note": "留白保留：140B 块，本类仅有块尾 12B（0x25B80–0x25B8C）读写证据（ctor 清 / OnMessage 读→写 / sub_496DD0 复清），主体 128B 零访问 ⇒ 不发明语义名。证据见 #157 §1 行2。"
+   "type": "unsigned char[140]"
   },
   "0x25b8c": {
-   "name": "m_pageRecords",
-   "type": "unsigned char[49916]",
    "evidence_level": "B",
-   "source": "ctor sub_4909F0+0x33C: ??_L(0x25B8C, 0x26FC, 5, ctor=0x490E90, dtor=0x4910B0) ⇒ 5×9980B=49900B（0xC2EC），到下一成员 0x31E88（49916B）另含 16B 未构造 tail；ShowSubPanels 14，元素内部字段未证，按不透明记录"
+   "name": "m_pageRecords",
+   "source": "ctor sub_4909F0+0x33C: ??_L(0x25B8C, 0x26FC, 5, ctor=0x490E90, dtor=0x4910B0) ⇒ 5×9980B=49900B（0xC2EC），到下一成员 0x31E88（49916B）另含 16B 未构造 tail；ShowSubPanels 14，元素内部字段未证，按不透明记录",
+   "type": "unsigned char[49916]"
+  },
+  "0x2b0": {
+   "evidence_level": "A-",
+   "name": "m_unk_0x2B0",
+   "source": "ctor sub_4909F0+0xF7: lea ecx,[esi+2B0h]; call sub_4422E0；ShowSubPanels 2 [命名修订 2026-11-27：原拟用名 m_topFrame2 含数字后缀/尺寸编码，按验收口径改留白形 m_unk_<offset>；类型与证据不变]",
+   "type": "UIFrameContainer"
   },
   "0x31e88": {
-   "name": "m_unk_0x31E88",
-   "type": "UIFrameContainer[5]",
    "evidence_level": "A-",
-   "source": "ctor sub_4909F0+0x3AC 起 5 处 lea 0x31E88/0x31F20/0x31FB8/0x32050/0x320E8(步长0x98); call sub_4422E0 [命名修订 2026-11-27：原拟用名 m_frame152_grp2 含数字后缀/尺寸编码，按验收口径改留白形 m_unk_<offset>；类型与证据不变]"
+   "name": "m_unk_0x31E88",
+   "source": "ctor sub_4909F0+0x3AC 起 5 处 lea 0x31E88/0x31F20/0x31FB8/0x32050/0x320E8(步长0x98); call sub_4422E0 [命名修订 2026-11-27：原拟用名 m_frame152_grp2 含数字后缀/尺寸编码，按验收口径改留白形 m_unk_<offset>；类型与证据不变]",
+   "type": "UIFrameContainer[5]"
   },
   "0x32180": {
-   "name": "m_unk_0x32180",
-   "type": "unsigned char[16]",
    "evidence_level": "C",
+   "name": "m_unk_0x32180",
+   "name_note": "留白保留：16B，本类 18 个方法体命中 0、全库括号访问 0 ⇒ 无任何 this 访问证据，按 m_unk_ 留白。证据见 #157 §1 行3 / §3。",
    "source": "16B 未构造（#51 段19/G7）：ctor 与 dtor 均不写；留白并注明需要重读 ctor 尾段才能定归属",
-   "name_note": "留白保留：16B，本类 18 个方法体命中 0、全库括号访问 0 ⇒ 无任何 this 访问证据，按 m_unk_ 留白。证据见 #157 §1 行3 / §3。"
+   "type": "unsigned char[16]"
   },
   "0x32190": {
-   "name": "m_slotRecords",
-   "type": "unsigned char[4260]",
    "evidence_level": "B",
-   "source": "ctor sub_4909F0+0x3E3 起循环 5 次：每项 0x354B（=852），首字段 int、lstrcpyA 目标 +6/+0x200/+0x21E/+0x252、rep stosd 12 dword 于 +0x276；#51 段20 判 B（4 个字符串用途 inferred）"
+   "name": "m_slotRecords",
+   "source": "ctor sub_4909F0+0x3E3 起循环 5 次：每项 0x354B（=852），首字段 int、lstrcpyA 目标 +6/+0x200/+0x21E/+0x252、rep stosd 12 dword 于 +0x276；#51 段20 判 B（4 个字符串用途 inferred）",
+   "type": "unsigned char[4260]"
   },
   "0x33234": {
-   "name": "m_roleDialog",
-   "type": "UIRoleDialog",
    "evidence_level": "A",
-   "source": "ctor sub_4909F0+0x4C6: lea ecx,[esi+33234h]; call sub_4A12F0（vtable 0x56E190）"
+   "name": "m_roleDialog",
+   "source": "ctor sub_4909F0+0x4C6: lea ecx,[esi+33234h]; call sub_4A12F0（vtable 0x56E190）",
+   "type": "UIRoleDialog"
   },
   "0x3378c": {
-   "name": "m_unk_0x3378C",
-   "type": "UIButton[5]",
    "evidence_level": "A-",
-   "source": "ctor sub_4909F0+0x4D4: ??_L(0x3378C, 0x158, 5, ctor=0x43A770, dtor=0x43A810) [命名修订 2026-11-27：原拟用名 m_btn344_grp3 含数字后缀，按验收口径改留白形 m_unk_<offset>；类型与证据不变]"
+   "name": "m_unk_0x3378C",
+   "source": "ctor sub_4909F0+0x4D4: ??_L(0x3378C, 0x158, 5, ctor=0x43A770, dtor=0x43A810) [命名修订 2026-11-27：原拟用名 m_btn344_grp3 含数字后缀，按验收口径改留白形 m_unk_<offset>；类型与证据不变]",
+   "type": "UIButton[5]"
   },
   "0x33e44": {
-   "name": "m_unk_0x33E44",
-   "type": "UIFrameContainer[6]",
    "evidence_level": "A-",
-   "source": "ctor sub_4909F0+0x4F2 起 6 处 lea 0x33E44..0x3413C(步长0x98); call sub_4422E0 [命名修订 2026-11-27：原拟用名 m_frame152_grp3 含数字后缀，按验收口径改留白形 m_unk_<offset>；类型与证据不变]"
+   "name": "m_unk_0x33E44",
+   "source": "ctor sub_4909F0+0x4F2 起 6 处 lea 0x33E44..0x3413C(步长0x98); call sub_4422E0 [命名修订 2026-11-27：原拟用名 m_frame152_grp3 含数字后缀，按验收口径改留白形 m_unk_<offset>；类型与证据不变]",
+   "type": "UIFrameContainer[6]"
   },
   "0x341d4": {
-   "name": "m_unk_0x341D4",
-   "type": "unsigned char[16]",
    "evidence_level": "C",
+   "name": "m_unk_0x341D4",
+   "name_note": "留白保留：16B，本类方法体命中 0、全库括号访问 0 ⇒ 同上。证据见 #157 §1 行4 / §3。",
    "source": "16B 未构造（#51 段24/G7）：同 0x32180，ctor/dtor 均不写",
-   "name_note": "留白保留：16B，本类方法体命中 0、全库括号访问 0 ⇒ 同上。证据见 #157 §1 行4 / §3。"
+   "type": "unsigned char[16]"
   },
   "0x341e4": {
-   "name": "m_unk_0x341E4",
-   "type": "UIButton[5]",
    "evidence_level": "A-",
-   "source": "ctor sub_4909F0+0x57C: ??_L(0x341E4, 0x158, 5, ...); DisplayCaption 索引触达 [命名修订 2026-11-27：原拟用名 m_btn344_grp4 含数字后缀，按验收口径改留白形 m_unk_<offset>；类型与证据不变]"
+   "name": "m_unk_0x341E4",
+   "source": "ctor sub_4909F0+0x57C: ??_L(0x341E4, 0x158, 5, ...); DisplayCaption 索引触达 [命名修订 2026-11-27：原拟用名 m_btn344_grp4 含数字后缀，按验收口径改留白形 m_unk_<offset>；类型与证据不变]",
+   "type": "UIButton[5]"
+  },
+  "0x348": {
+   "evidence_level": "A",
+   "name": "m_sharedTabBarBlock",
+   "source": "共用层页签栏整块（#51 §4）：3×152 容器 0x348/0x3E0/0x478 + 9×344 页签 0x510..0xFD0(步长 0x158) + 152 Effect 页签 0x1128 + 16B 状态 0x11C0；ctor 只建空容器（sub_4422E0/sub_43A770），运行期由 A4 sub_491630 灌入 StpBarL/M/R.tga 与 9 个页签，故不拆成 MainPropUI 私有成员",
+   "type": "unsigned char[3720]"
   },
   "0x3489c": {
-   "name": "m_gaugeIndex",
-   "type": "int",
    "evidence_level": "A-",
-   "source": "ctor sub_4909F0+0x5B4: mov [esi+3489Ch], -1（0FFFFFFFFh）"
+   "name": "m_gaugeIndex",
+   "source": "ctor sub_4909F0+0x5B4: mov [esi+3489Ch], -1（0FFFFFFFFh）",
+   "type": "int"
   },
   "0x348a0": {
-   "name": "m_unk_0x348A0",
-   "type": "unsigned char[84]",
    "evidence_level": "B-",
+   "name": "m_unk_0x348A0",
+   "name_note": "留白保留：84B 控件（ctor sub_43D830 写表 0x56ACFC，被 sub_496190 当横向 Bar 铺设，资源 UI\\Flex\\Bar.tga、宽 0x140）；类名 UI3DCtrl/UIFlexBar 未裁（#97 K1 同批）⇒ 暂留 m_unk_，候选 m_pFlexBar。证据见 #157 §1 行5。",
    "source": "ctor sub_4909F0+0x5BD: lea ecx,[esi+348A0h]; call sub_43D830 ⇒ 84B 控件；decomp 把 0x43D830 渲染为 UI3DCtrl::UI3DCtrl，而 UI3DCtrl.json 把该 ctor 记 0x43D830/表0x56ACFC，与 0x439030(UIProgressBar/表0x56AC20) 构成交叉线（存量债）；本员按 84B 不透明块，类名待裁决 [命名修订 2026-11-27：原拟用名 m_ctrl84 含数字后缀/尺寸编码，按验收口径改留白形 m_unk_<offset>；类型与证据不变]",
-   "name_note": "留白保留：84B 控件（ctor sub_43D830 写表 0x56ACFC，被 sub_496190 当横向 Bar 铺设，资源 UI\\Flex\\Bar.tga、宽 0x140）；类名 UI3DCtrl/UIFlexBar 未裁（#97 K1 同批）⇒ 暂留 m_unk_，候选 m_pFlexBar。证据见 #157 §1 行5。"
+   "type": "unsigned char[84]"
   },
   "0x348f4": {
-   "name": "m_unk_0x348F4",
-   "type": "UIFrameContainer",
    "evidence_level": "A-",
-   "source": "ctor sub_4909F0+0x5D1: lea ecx,[esi+348F4h]; call sub_4422E0 [命名修订 2026-11-27：原拟用名 m_frame152_2 含数字后缀，按验收口径改留白形 m_unk_<offset>；类型与证据不变]"
+   "name": "m_unk_0x348F4",
+   "source": "ctor sub_4909F0+0x5D1: lea ecx,[esi+348F4h]; call sub_4422E0 [命名修订 2026-11-27：原拟用名 m_frame152_2 含数字后缀，按验收口径改留白形 m_unk_<offset>；类型与证据不变]",
+   "type": "UIFrameContainer"
   },
   "0x3498c": {
-   "name": "m_unk_0x3498C",
-   "type": "UIFrameContainer[12]",
    "evidence_level": "A-",
-   "source": "ctor sub_4909F0+0x5E5: ??_L(0x3498C, 0x98, 0xC, ctor=0x4422E0, dtor=0x442390) [命名修订 2026-11-27：原拟用名 m_frame152_grp4 含数字后缀，按验收口径改留白形 m_unk_<offset>；类型与证据不变]"
+   "name": "m_unk_0x3498C",
+   "source": "ctor sub_4909F0+0x5E5: ??_L(0x3498C, 0x98, 0xC, ctor=0x4422E0, dtor=0x442390) [命名修订 2026-11-27：原拟用名 m_frame152_grp4 含数字后缀，按验收口径改留白形 m_unk_<offset>；类型与证据不变]",
+   "type": "UIFrameContainer[12]"
   },
   "0x350ac": {
-   "name": "m_unk_0x350AC",
-   "type": "UIFrameContainer",
    "evidence_level": "A-",
-   "source": "ctor sub_4909F0+0x62A: lea ecx,[esi+350ACh]; call sub_4422E0 [命名修订 2026-11-27：原拟用名 m_frame152_3 含数字后缀，按验收口径改留白形 m_unk_<offset>；类型与证据不变]"
+   "name": "m_unk_0x350AC",
+   "source": "ctor sub_4909F0+0x62A: lea ecx,[esi+350ACh]; call sub_4422E0 [命名修订 2026-11-27：原拟用名 m_frame152_3 含数字后缀，按验收口径改留白形 m_unk_<offset>；类型与证据不变]",
+   "type": "UIFrameContainer"
   },
   "0x35144": {
-   "name": "m_itemList",
-   "type": "unsigned char[1208]",
    "evidence_level": "A-",
-   "source": "ctor sub_4909F0+0x63D: lea ecx,[esi+35144h]; call sub_43DFC0 ⇒ 1208B 列表控件（vtable 0x56AD40），类未登记注解故按字节；OnMessage 8"
+   "name": "m_itemList",
+   "source": "ctor sub_4909F0+0x63D: lea ecx,[esi+35144h]; call sub_43DFC0 ⇒ 1208B 列表控件（vtable 0x56AD40），类未登记注解故按字节；OnMessage 8",
+   "type": "unsigned char[1208]"
   },
   "0x355fc": {
-   "name": "m_listIndex",
-   "type": "int",
    "evidence_level": "B-",
-   "source": "ctor sub_4909F0+0x68B: mov [esi+355FCh], -1；其后 16B 未构造（#51 段32）"
+   "name": "m_listIndex",
+   "source": "ctor sub_4909F0+0x68B: mov [esi+355FCh], -1；其后 16B 未构造（#51 段32）",
+   "type": "int"
   },
   "0x35600": {
-   "name": "m_unk_0x35600",
-   "type": "unsigned char[16]",
    "evidence_level": "C",
+   "name": "m_unk_0x35600",
+   "name_note": "留白保留：16B，本类方法体命中 0、全库括号访问 0 ⇒ 同上。证据见 #157 §1 行5/§3。",
    "source": "段32 尾 16B：ctor/dtor 不写，OnMessage 访问面待查（#51 段32 补证入口）",
-   "name_note": "留白保留：16B，本类方法体命中 0、全库括号访问 0 ⇒ 同上。证据见 #157 §1 行5/§3。"
+   "type": "unsigned char[16]"
   },
   "0x35610": {
-   "name": "m_unk_0x35610",
-   "type": "UIButton",
    "evidence_level": "A-",
-   "source": "ctor sub_4909F0+0x68E: lea ecx,[esi+35610h]; call sub_43A770 [命名修订 2026-11-27：原拟用名 m_btn344_5 含数字后缀，按验收口径改留白形 m_unk_<offset>；类型与证据不变]"
+   "name": "m_unk_0x35610",
+   "source": "ctor sub_4909F0+0x68E: lea ecx,[esi+35610h]; call sub_43A770 [命名修订 2026-11-27：原拟用名 m_btn344_5 含数字后缀，按验收口径改留白形 m_unk_<offset>；类型与证据不变]",
+   "type": "UIButton"
   },
   "0x35768": {
-   "name": "m_unk_0x35768",
-   "type": "UIButton",
    "evidence_level": "A-",
-   "source": "ctor sub_4909F0+0x6A2: lea ecx,[esi+35768h]; call sub_43A770 [命名修订 2026-11-27：原拟用名 m_btn344_6 含数字后缀，按验收口径改留白形 m_unk_<offset>；类型与证据不变]"
+   "name": "m_unk_0x35768",
+   "source": "ctor sub_4909F0+0x6A2: lea ecx,[esi+35768h]; call sub_43A770 [命名修订 2026-11-27：原拟用名 m_btn344_6 含数字后缀，按验收口径改留白形 m_unk_<offset>；类型与证据不变]",
+   "type": "UIButton"
   },
   "0x358c0": {
-   "name": "m_unk_0x358C0",
-   "type": "UIButton",
    "evidence_level": "A-",
-   "source": "ctor sub_4909F0+0x6B5: lea ecx,[esi+358C0h]; call sub_43A770 [命名修订 2026-11-27：原拟用名 m_btn344_7 含数字后缀，按验收口径改留白形 m_unk_<offset>；类型与证据不变]"
+   "name": "m_unk_0x358C0",
+   "source": "ctor sub_4909F0+0x6B5: lea ecx,[esi+358C0h]; call sub_43A770 [命名修订 2026-11-27：原拟用名 m_btn344_7 含数字后缀，按验收口径改留白形 m_unk_<offset>；类型与证据不变]",
+   "type": "UIButton"
   },
   "0x35a18": {
-   "name": "m_scaleIndex",
-   "type": "int",
    "evidence_level": "A-",
-   "source": "ctor sub_4909F0+0x6C4: mov [esi+35A18h], -1"
+   "name": "m_scaleIndex",
+   "source": "ctor sub_4909F0+0x6C4: mov [esi+35A18h], -1",
+   "type": "int"
   },
   "0x35a1c": {
-   "name": "m_scaleCtrl",
-   "type": "UI3DCtrl",
    "evidence_level": "A-",
+   "name": "m_scaleCtrl",
+   "name_note": "ctor 0x439030 当前在 UIProgressBar.json 记 ctor（表0x56AC20），UI3DCtrl.json 却记 ctor0x43D830/表0x56ACFC/308B，两者交叉线为存量债；该 ctor 写面（0x44 m_numobj、0x48 m_obj[5]×0x20、0xE8/0xEC/0xF0、0xF4=0x62、0xF8..0x130）与 UI3DCtrl 成员表逐项吻合⇒308B 尺寸成立，类名不标 verified，待交叉线裁决",
    "source": "ctor sub_4909F0+0x6C8: lea ecx,[esi+35A1Ch]; call sub_439030（vtable 0x56AC20）；0x35A1C+308=0x35B50=sizeof",
-   "name_note": "ctor 0x439030 当前在 UIProgressBar.json 记 ctor（表0x56AC20），UI3DCtrl.json 却记 ctor0x43D830/表0x56ACFC/308B，两者交叉线为存量债；该 ctor 写面（0x44 m_numobj、0x48 m_obj[5]×0x20、0xE8/0xEC/0xF0、0xF4=0x62、0xF8..0x130）与 UI3DCtrl 成员表逐项吻合⇒308B 尺寸成立，类名不标 verified，待交叉线裁决"
+   "type": "UI3DCtrl"
+  },
+  "0x48": {
+   "evidence_level": "A-",
+   "name": "rc",
+   "source": "DisplayCaption/Update/OnMessage 访问；#51 段2 首 16B（tagRECT）",
+   "type": "tagRECT"
+  },
+  "0x58": {
+   "evidence_level": "A",
+   "name": "m_nBkWndX",
+   "source": "ctor sub_4909F0+0xA5: mov dword ptr [esi+58h], 320h（800）",
+   "type": "int"
+  },
+  "0x5c": {
+   "evidence_level": "A",
+   "name": "m_nBkWndY",
+   "source": "ctor sub_4909F0+0xAC: mov dword ptr [esi+5Ch], 258h（600）",
+   "type": "int"
+  },
+  "0x60": {
+   "evidence_level": "B",
+   "name": "m_nSlotLoopIndex",
+   "name_note": "0..4 槽位下标（cmp eax,5 上界 + 以它索引 5 组记录）；原 m_unk_0x60 unsigned char[264] 拆为 4+260，后续偏移不变",
+   "source": "[#157 §1.1 拆分 2026-11-28] Update sub_4971E0 L221412 mov dword ptr [esi+60h], 0 / L221415/433/444 读 / L221542 mov [esi+60h], ecx；L221543 cmp eax, 5 作上界（0..4 槽位下标）；OnMessage sub_4974A0 7 处读写。4B@0x60",
+   "type": "int"
+  },
+  "0x64": {
+   "evidence_level": "unverified",
+   "name": "m_unk_0x64",
+   "name_note": "0x64–0x168 未访问；4+260=264=原段长",
+   "source": "[#157 §1.1 拆分 2026-11-28] 0x64–0x168 共 260B，在 MainPropUI 18 个方法体内 0 命中 ⇒ 留白待补证",
+   "type": "unsigned char[260]"
   }
  },
  "methods": {
-  "0x004909f0": {
-   "name": "MainPropUI",
-   "_misattrib_evidence": "max_offset=219676>class_size=10248",
-   "source": "| sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl) | 挂账③ F 案改名 2026-10-06：~MainPropUI→_scalar_dtor（deleting-dtor 形（void* 回值+标志参）非纯析构——~名+参=C2631；UIListBox 先例） | 挂账③ 返工重定谳 2026-10-06：构造函数误判重定谳（体=基类/成员构造级联——ctor 名形）",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "ctor"
-   ],
-   "flags_evidence": "IDA名字形态=MainPropUI(??0构造); decomp文件=MainPropUI_MainPropUIvoid_004909f0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
-  "0x0048c4a0": {
-   "name": "SetPage",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "unsigned char",
-      "name": "nPageIdx"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetPage): int(int,unsigned int); 原注解2026-11-18 mangle硬真值定谳(HE): int(unsigned"
-  },
-  "0x00491b40": {
-   "name": "ShowPage",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00492bb0": {
-   "name": "ShowSubPanels",
-   "_misattrib_evidence": "max_offset=212204>class_size=54024",
-   "evidence_level": "unverified",
-   "source": "member_attribution_20261113: 调用点5个(EquipUI.cpp:501外部+free内部); 命名形态+UI族一致性 | [修 2026-11-13] +owner: functions.json 旧free条目占坑致merge静默丢弃(T5-F5 owner顶替语义)",
-   "owner": "MainPropUI",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(ShowSubPanels): int(int,int); 原注解无"
-  },
   "0x00487650": {
-   "name": "CreateCoverTemplate",
    "_misattrib_evidence": "max_offset=205768>class_size=14952",
    "evidence_level": "unverified",
+   "name": "CreateCoverTemplate",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    }
   },
   "0x00488660": {
-   "name": "DisplayCaption",
    "evidence_level": "unverified",
+   "name": "DisplayCaption",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nVal"
+      "name": "nVal",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(DisplayCaption)"
   },
   "0x00489030": {
-   "name": "CalcBarWidth",
    "evidence_level": "unverified",
+   "name": "CalcBarWidth",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nVal"
+      "name": "nVal",
+      "type": "int"
      },
      {
-      "type": "float",
-      "name": "fVal"
+      "name": "fVal",
+      "type": "float"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(CalcBarWidth): int(int,int,float); 原注解无"
   },
   "0x00489ed0": {
-   "name": "InitNPCs",
    "evidence_level": "unverified",
+   "name": "InitNPCs",
    "sig_model": {
-    "return": "int *",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nVal"
+      "name": "nVal",
+      "type": "int"
      },
      {
-      "type": "int",
-      "name": "arg4"
+      "name": "arg4",
+      "type": "int"
      },
      {
-      "type": "int",
-      "name": "nVal2"
+      "name": "nVal2",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int *",
+    "varargs": false
    },
    "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 mangle硬真值全量定谳(InitNPCs): int(int *,int,"
   },
-  "0x0048cee0": {
-   "name": "FindValidSaveSlot",
+  "0x0048c4a0": {
    "evidence_level": "unverified",
+   "name": "SetPage",
    "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nPageIdx",
+      "type": "unsigned char"
+     }
+    ],
+    "pending": false,
     "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetPage): int(int,unsigned int); 原注解2026-11-18 mangle硬真值定谳(HE): int(unsigned"
+  },
+  "0x0048cee0": {
+   "evidence_level": "unverified",
+   "name": "FindValidSaveSlot",
+   "sig_model": {
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "int",
+    "varargs": false
    }
   },
   "0x0048cf10": {
-   "name": "SetCaption",
    "evidence_level": "unverified",
+   "name": "SetCaption",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nVal"
+      "name": "nVal",
+      "type": "int"
      },
      {
-      "type": "int",
-      "name": "nVal2"
+      "name": "nVal2",
+      "type": "int"
      },
      {
-      "type": "int",
-      "name": "nVal3"
+      "name": "nVal3",
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetCaption): in"
   },
-  "0x004970b0": {
-   "name": "HandleKeyInput",
+  "0x004909f0": {
+   "_misattrib_evidence": "max_offset=219676>class_size=10248",
    "evidence_level": "unverified",
+   "flags": [
+    "ctor"
+   ],
+   "flags_evidence": "IDA名字形态=MainPropUI(??0构造); decomp文件=MainPropUI_MainPropUIvoid_004909f0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "name": "MainPropUI",
    "sig_model": {
-    "return": "char",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00497050": {
-   "name": "ProcessSlotCounter",
-   "evidence_level": "unverified",
-   "sig_model": {
+    "pending": false,
     "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int *",
-      "name": "pCounter"
-     }
-    ],
-    "varargs": false,
-    "pending": false
+    "varargs": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(ProcessSlotCounter): int(int,int *); 原注解2026-11-18 mangle硬真值定谳(HPAH): int(int *)"
-  },
-  "0x00497080": {
-   "name": "FindNextValid",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int *",
-      "name": "pCounter"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(FindNextValid): int(int,int *); 原注解2026-11-18 mangle硬真值定谳(HPAH): int(int *)"
+   "source": "| sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl) | 挂账③ F 案改名 2026-10-06：~MainPropUI→_scalar_dtor（deleting-dtor 形（void* 回值+标志参）非纯析构——~名+参=C2631；UIListBox 先例） | 挂账③ 返工重定谳 2026-10-06：构造函数误判重定谳（体=基类/成员构造级联——ctor 名形）"
   },
   "0x00490e70": {
-   "name": "~MainPropUI",
-   "type": "skip",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
    "evidence_level": "unverified",
-   "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=MainPropUI（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56D618）",
-   "sig_model": {
-    "return": "void *",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "char",
-      "name": "pData"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
    "flags": [
     "dtor",
     "deleting"
    ],
-   "flags_evidence": "IDA名字形态=_scalar_dtor(??1/??_G析构族); decomp文件=MainPropUI_`scalar_deleting_destructoruint_00490e70 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [N18 补标v2 2026-11-19] 体证据判据: 语料含条件 operator delete(this) 尾(flags 位测) = deleting 形铁证(织入物在体), 参数个数无关。"
-  },
-  "0x00496fa0": {
-   "name": "Render",
-   "evidence_level": "chain_unified",
+   "flags_evidence": "IDA名字形态=_scalar_dtor(??1/??_G析构族); decomp文件=MainPropUI_`scalar_deleting_destructoruint_00490e70 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [N18 补标v2 2026-11-19] 体证据判据: 语料含条件 operator delete(this) 尾(flags 位测) = deleting 形铁证(织入物在体), 参数个数无关。",
+   "name": "~MainPropUI",
+   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
    "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": "; C2555链对齐(结构化sweep): B: 返回漂移; 置信度中高(史前+基形式多数证据) | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x00445cd0",
-   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445cd0(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)"
-  },
-  "0x004971e0": {
-   "name": "Update",
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "BOOL",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": null
-     },
-     {
-      "type": "int",
-      "name": null
+      "name": "pData",
+      "type": "char"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void *",
+    "varargs": false
    },
-   "name_note": "C9级联正名20261116: slot2位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名Update(基类同槽); 原名ProcessInput=体读数命名 | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x0043bbc0",
-   "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x0043bbc0(UIFrameWnd)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x004974a0": {
-   "name": "OnMessage",
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": null
-     },
-     {
-      "type": "unsigned int",
-      "name": null
-     },
-     {
-      "type": "int",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": " | C9sig链统一20261117→int __thiscall(int, unsigned int, int): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x00445d10",
-   "flags_evidence": "同名+同归一签名(int,unsignedint,int)+基槽0x00445d10(UIWnd)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un"
+   "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=MainPropUI（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56D618）",
+   "type": "exclude"
   },
   "0x004912d0": {
-   "name": "~MainPropUI",
+   "evidence_level": "binary_dtor_call_target",
    "flags": [
     "dtor"
    ],
+   "name": "~MainPropUI",
+   "name_note": "[dtor对偶探针 20261122/D12解链] MainPropUI 删除式存根 0x00490E70 call@3 REL32 目标=本址——Destroy_912D0=CRT域误判解链: 真身=MainPropUI 完全形 dtor",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00491b40": {
+   "evidence_level": "unverified",
+   "name": "ShowPage",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   }
+  },
+  "0x00492bb0": {
+   "_misattrib_evidence": "max_offset=212204>class_size=54024",
+   "evidence_level": "unverified",
+   "name": "ShowSubPanels",
+   "owner": "MainPropUI",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nVal",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
    },
-   "evidence_level": "binary_dtor_call_target",
-   "name_note": "[dtor对偶探针 20261122/D12解链] MainPropUI 删除式存根 0x00490E70 call@3 REL32 目标=本址——Destroy_912D0=CRT域误判解链: 真身=MainPropUI 完全形 dtor"
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(ShowSubPanels): int(int,int); 原注解无",
+   "source": "member_attribution_20261113: 调用点5个(EquipUI.cpp:501外部+free内部); 命名形态+UI族一致性 | [修 2026-11-13] +owner: functions.json 旧free条目占坑致merge静默丢弃(T5-F5 owner顶替语义)"
+  },
+  "0x00496fa0": {
+   "evidence_level": "chain_unified",
+   "flags": [
+    "override"
+   ],
+   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445cd0(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)",
+   "name": "Render",
+   "name_note": "; C2555链对齐(结构化sweep): B: 返回漂移; 置信度中高(史前+基形式多数证据) | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
+   "override_of": "0x00445cd0",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00497050": {
+   "evidence_level": "unverified",
+   "name": "ProcessSlotCounter",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "pCounter",
+      "type": "int *"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(ProcessSlotCounter): int(int,int *); 原注解2026-11-18 mangle硬真值定谳(HPAH): int(int *)"
+  },
+  "0x00497080": {
+   "evidence_level": "unverified",
+   "name": "FindNextValid",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "pCounter",
+      "type": "int *"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(FindNextValid): int(int,int *); 原注解2026-11-18 mangle硬真值定谳(HPAH): int(int *)"
+  },
+  "0x004970b0": {
+   "evidence_level": "unverified",
+   "name": "HandleKeyInput",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "char",
+    "varargs": false
+   }
+  },
+  "0x004971e0": {
+   "evidence_level": "chain_unified",
+   "flags": [
+    "override"
+   ],
+   "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x0043bbc0(UIFrameWnd)注解签名匹配 2026-11-17 机械推导",
+   "name": "Update",
+   "name_note": "C9级联正名20261116: slot2位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名Update(基类同槽); 原名ProcessInput=体读数命名 | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
+   "override_of": "0x0043bbc0",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": null,
+      "type": "int"
+     },
+     {
+      "name": null,
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "BOOL",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+  },
+  "0x004974a0": {
+   "evidence_level": "chain_unified",
+   "flags": [
+    "override"
+   ],
+   "flags_evidence": "同名+同归一签名(int,unsignedint,int)+基槽0x00445d10(UIWnd)注解签名匹配 2026-11-17 机械推导",
+   "name": "OnMessage",
+   "name_note": " | C9sig链统一20261117→int __thiscall(int, unsigned int, int): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
+   "override_of": "0x00445d10",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": null,
+      "type": "int"
+     },
+     {
+      "name": null,
+      "type": "unsigned int"
+     },
+     {
+      "name": null,
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un"
   }
  },
+ "name": "MainPropUI",
  "vtables": [
   {
    "addr": "0x0056d618",
@@ -603,14 +612,5 @@
     }
    ]
   }
- ],
- "base_size": 72,
- "bases": [
-  {
-   "name": "UIListBox",
-   "offset": 0
-  }
- ],
- "binary_size_source": "0x35B50=219984：push 35B50h 全库唯一(asm240512) + ctor sub_4909F0 建链求和（0x35A1C+308）三证一致；#39 oracle",
- "bases_note": "原 bases=[UIFrameWnd@0] 与 vtables[0].base=UIBigMap 均被 ctor 否定：MainPropUI ctor 首调 0x43DCD0=UIListBox ctor（表0x56AD20，size72）且表 0x56D618 slot3=0x43DE40 与 UIListBox 相同；UIFrameWnd ctor=0x43BB70/表0x56ACB8。2026-11-27 独立复核更正为 UIListBox@0（base_size 72 不变）"
+ ]
 }

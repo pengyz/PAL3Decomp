@@ -1,0 +1,207 @@
+{
+  "task": "tsk_01M8MYTZGFTKMR99GS2D0R",
+  "number": 165,
+  "generated_at": "2026-11-30T08:58:30+08:00",
+  "floor": {
+    "probe_census": {
+      "path": "data/status/probe_census.json",
+      "mtime": "2026-11-30T03:12:14+08:00",
+      "generated_at": "2026-11-30T03:11:48",
+      "s2": {
+        "total": 229,
+        "ok": 165,
+        "fail_own": 64,
+        "total_errors": 544
+      }
+    },
+    "s4_baseline": {
+      "path": "data/status/s4_baseline.json",
+      "mtime": "2026-11-30T03:27:42+08:00",
+      "stats": {
+        "match_L1": 206,
+        "match_L1_semantic": 12,
+        "matched": 1249,
+        "symbols": 1364,
+        "partial": 893
+      },
+      "has_rebaseline": false,
+      "head_snapshot": {
+        "symbols": 1348,
+        "matched": 1232,
+        "match_L1": 204,
+        "rows": 1086,
+        "l1_identity": 204
+      },
+      "worktree_snapshot": {
+        "symbols": 1364,
+        "matched": 1249,
+        "match_L1": 206,
+        "rows": 1099,
+        "l1_identity": 205
+      },
+      "delta": {
+        "symbols": 16,
+        "matched": 17,
+        "rows": 13,
+        "match_L1": 2,
+        "explain": "#154 整树重生成后 #159 核实 19/19 L1 回位与 5 单元转 ok；未逐符号归因（无逐次 population 快照），只证不缩且未 rebaseline"
+      }
+    },
+    "compile_baseline": {
+      "path": "data/status/compile_baseline.json",
+      "mtime": "2026-11-27T21:43:18+08:00",
+      "s2": {
+        "total": 229,
+        "ok": 160,
+        "fail_own": 69
+      },
+      "note": "旧快照（11-27），不作为当前地板"
+    }
+  },
+  "thresholds": [
+    {
+      "id": "P1",
+      "criterion": "前置 probe ok≥165",
+      "source": "docs/audit/2026-12-01-naming-byte-impact.md:126-130",
+      "actual": "ok=165 (probe_census 2026-11-30T03:11:48)",
+      "verdict": "满足"
+    },
+    {
+      "id": "P2",
+      "criterion": "枚举 include 缺陷已修",
+      "source": "同 :126-130；#159 docs/audit/2026-12-01-l1-relost-verification.md 118行 sha e7b38c36…",
+      "actual": "#159 证 19/19 回位、5 单元转 ok；census 159ok→165ok",
+      "verdict": "满足"
+    },
+    {
+      "id": "P3",
+      "criterion": "population 回到 matched≥1232/1348，无 rebaseline",
+      "source": "同 :130",
+      "actual": "matched=1249/1364，has_rebaseline=False；超出部分来自其他落地卡新增符号（git log a9e177b7f/40da70739/0a8c73c59/1858fca14）",
+      "verdict": "满足"
+    },
+    {
+      "id": "E1",
+      "criterion": "生成行替换率 ≥80%",
+      "source": "同 :136",
+      "actual": "无落地样本：13 条 candidate_name 全为空，dry-run plan=0",
+      "verdict": "无法判定"
+    },
+    {
+      "id": "E2",
+      "criterion": "与本批相关的 L1 变化 = 0",
+      "source": "同 :137",
+      "actual": "需落地后跑 match 的 ratchet 四行；本卡零落地",
+      "verdict": "无法判定"
+    },
+    {
+      "id": "E3",
+      "criterion": "population 前后不缩",
+      "source": "同 :138",
+      "actual": "无批次前后对照；当前 1249/1364 不缩无从测起",
+      "verdict": "无法判定"
+    },
+    {
+      "id": "E4",
+      "criterion": "单批规模：前置满足后≤20，未满足≤5",
+      "source": "同 :139",
+      "actual": "前置满足但无候选可落",
+      "verdict": "不适用（无候选）"
+    }
+  ],
+  "dryrun": {
+    "packet": "data/status/naming_batch3_packet_20261201.json",
+    "packet_sha256": "9d4510528a4ad851730b78569b21819859b4dd5ba7b2aa915031409e9245ee14",
+    "apply": {
+      "cmd": "python3 tools/naming/apply_batch.py --dry-run <packet>",
+      "rc": 0,
+      "out": "[plan] 无可落地条目（20 条全部为占位名/未裁决）；13 条 candidate_name 为空 + 7 条 verdict=剔除；未写入任何文件"
+    },
+    "conflicts": {
+      "cmd": "python3 tools/naming/check_conflicts.py --packet <packet> --batch-name batch3 all",
+      "rc": 0,
+      "entries": 13,
+      "block": 0,
+      "warn": 0,
+      "scope": "data/annotations/structs"
+    },
+    "note": "#163 契约统一后原包直接跑通；13 条仍全是缺探针，不涉及 CG_UI/UISceneMap，#164 P-USM 不能解锁任何一条"
+  },
+  "verdict": {
+    "can_open_batch3": false,
+    "reason": "地板三条前置已满足（ok165 / include 已修 / matched1249/1364 未重锚），但 13 条 M 档 candidate_name 全为空、dry-run plan=0，可落地候选=0；扩批判据的替换率与 L1 变化在无落地样本时无法判定",
+    "recommended_batch_size": "先补探针把可落地条数做到 3–5 再开小批；不要按 20 条上限开",
+    "expansion_rule": "expected_value ÷ 探针成本；13 条 EV 全为 0.306，因此按探针成本升序、成本同按 access_sites 升序",
+    "p_usm_note": "#164 的 UISceneMap=1108 与这 13 条无交集（无 CG_UI/UISceneMap 条目）",
+    "population_equivalence": "满足「不缩」判据；逐符号等价未证，不声称等价"
+  },
+  "top5": [
+    {
+      "rank": 1,
+      "member": "UIScenePanel 0x2b60",
+      "ev": 0.306,
+      "probe_cost": 1,
+      "ratio": 0.306,
+      "probe": "byte cmp/mov 字面扫描",
+      "sites": 2
+    },
+    {
+      "rank": 2,
+      "member": "RoleStatePanel 0x174",
+      "ev": 0.306,
+      "probe_cost": 1,
+      "ratio": 0.306,
+      "probe": "[reg+0x174] 任意访问",
+      "sites": 4
+    },
+    {
+      "rank": 3,
+      "member": "UI3DModelNode 0xf4",
+      "ev": 0.306,
+      "probe_cost": 1,
+      "ratio": 0.306,
+      "probe": "byte cmp/mov 字面扫描",
+      "sites": 7
+    },
+    {
+      "rank": 4,
+      "member": "UI3DModelNode 0x5c",
+      "ev": 0.306,
+      "probe_cost": 1,
+      "ratio": 0.306,
+      "probe": "byte cmp/mov 字面扫描",
+      "sites": 9
+    },
+    {
+      "rank": 5,
+      "member": "ScriptVM 0xa8",
+      "ev": 0.306,
+      "probe_cost": 1,
+      "ratio": 0.306,
+      "probe": "[reg+0xa8] 任意访问",
+      "sites": 41
+    }
+  ],
+  "hard_criteria": [
+    "L1 变化=0：落地后单跑 `match`，`[L1 ratchet] previous→current` 四行里 L1 不回退且 previous==current；再比 `s4_baseline.json` rows：本批成员访问函数 VA 集合的 status 变化数==0（≠0 即停批、不回滚基线）",
+    "成员覆盖率≥80%（#151 称「生成行替换率」，本卡显式改名为成员覆盖率）：落地成员中在 pal3/src 任意 .cpp/.h 出现 `this-><新名>` 的成员数 ÷ 落地成员数 ≥0.8；未出现者逐条写原因（内联/未发射/别名）",
+    "冲突数：`python3 tools/naming/check_conflicts.py --packet <包> --batch-name <名> all` 必须 block=0；warn 逐条记录；block>0 立即停批"
+  ],
+  "boundary": {
+    "zero_landing": true,
+    "annotations_touched": false,
+    "pipeline_run": false,
+    "annotations_status": {
+      "lines": 1,
+      "entry": "?? data/annotations/archive/gbBinkVideo_retired_20261125.json",
+      "size": 2450,
+      "mtime": "2026-11-25 18:35",
+      "owner_note": "他卡退役归档未跟踪遗留；git log 无记录；本卡未创建/删除/移动"
+    }
+  },
+  "hard_criteria_commands": {
+    "replacement_rate": "for name in <成员新名...>; do hit=$(grep -rl --include='*.cpp' --include='*.h' \"this->$name\" pal3/src | wc -l); echo \"$name $hit\"; done；通过：hit>=1 的成员数 >= 0.8 × 落地成员数（按成员计，不按总出现次数）",
+    "l1_related": "落地前保存访问函数 VA 集；落地后逐条读 s4_baseline rows 的 status/match_pct，变化数必须为0；同时看 match 的 [L1 ratchet] 四行 previous==current",
+    "conflicts": "python3 tools/naming/check_conflicts.py --packet <包> --batch-name <名> all；block 必须=0"
+  }
+}

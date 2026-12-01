@@ -1,0 +1,212 @@
+{
+ "schema": "naming-byte-impact/v1",
+ "generated_at": "2026-11-30T02:45:00+08:00",
+ "batches": {
+  "#144": {
+   "landed_members": 0,
+   "verdict": "rolled_back"
+  },
+  "#147": {
+   "landed_members": 0,
+   "verdict": "zero_eligible"
+  }
+ },
+ "entries": [
+  {
+   "class": "UI3DModelNode",
+   "offset": "0x64",
+   "batch": "#144",
+   "annotation_name_after": "m_nTodo_064",
+   "landed": false,
+   "generated_line_evidence": {
+    "file": "pal3/src/Misc/UI3DModelNode.h",
+    "line": 15,
+    "text": "gbRenderEffect * m_pAdditiveBlend; // +0x64",
+    "note": "实验期生成物，注解已回退，树待重生成"
+   },
+   "byte_note": "名字不进二进制；该成员类型未变"
+  },
+  {
+   "class": "RoleStatePanel",
+   "offset": "0x1120",
+   "batch": "#144",
+   "annotation_name_after": "m_unk_0x1120",
+   "landed": false,
+   "byte_note": "未落地，无生成行变化"
+  },
+  {
+   "class": "RoleStatePanel",
+   "offset": "0x25b94",
+   "batch": "#147",
+   "annotation_name_after": "m_unk_0x25b94",
+   "landed": false,
+   "byte_note": "#143 判可进批次0；类型已是 UIFrameContainer，仅语义缺证"
+  },
+  {
+   "class": "UITitle_ArcSave",
+   "offset": "0x80",
+   "batch": "#147",
+   "annotation_name_after": "m_unk_0x80",
+   "landed": false,
+   "byte_note": "同上"
+  },
+  {
+   "class": "UITitle_ArcSave",
+   "offset": "0x118",
+   "batch": "#147",
+   "annotation_name_after": "m_unk_0x118",
+   "landed": false,
+   "byte_note": "同上"
+  }
+ ],
+ "match": {
+  "log": "/tmp/c144_match2.log",
+  "lines": {
+   "ratchet_l1": 196,
+   "ratchet_sem": 197,
+   "ratchet_population": 198
+  },
+  "previous_l1": 204,
+  "current_l1": 187,
+  "previous_matched": "1232/1348",
+  "current_matched": "1158/1271",
+  "attribution": "codegen headers enum-include defect, not naming",
+  "lost_total": 19,
+  "gain_total": 2,
+  "net_delta": 17,
+  "lost": [
+   [
+    "CCBPanelSlot::`scalar deleting destructor'(uint)",
+    4469168,
+    30
+   ],
+   [
+    "UISceneMap::ProcessSceneChange(float)",
+    4471968,
+    54
+   ],
+   [
+    "CCBResultWindow::`scalar deleting destructor'(uint)",
+    4475552,
+    30
+   ],
+   [
+    "CCBResultWindow::~CCBResultWindow(void)",
+    4475584,
+    11
+   ],
+   [
+    "CCBResultWindow::SetDirty(void)",
+    4476192,
+    8
+   ],
+   [
+    "CCBUIPanel::`scalar deleting destructor'(uint)",
+    4481488,
+    30
+   ],
+   [
+    "CCBUIPanel::SetUserData(int)",
+    4495744,
+    13
+   ],
+   [
+    "CCBUIPanel::FocusCurrentRole(void)",
+    4496272,
+    66
+   ],
+   [
+    "UICoverFrm::SetCoverTexture(int)",
+    4512592,
+    20
+   ],
+   [
+    "UISceneMap::`scalar deleting destructor'(uint)",
+    4522096,
+    30
+   ],
+   [
+    "UIAnimateCtrlEX::`scalar deleting destructor'(uint)",
+    4532272,
+    30
+   ],
+   [
+    "TaskBookUI::Reset(void)",
+    4547104,
+    84
+   ],
+   [
+    "UITitle_JDHY::`scalar deleting destructor'(uint)",
+    4916512,
+    30
+   ],
+   [
+    "UITitle_JDHY::Render(void)",
+    4926576,
+    173
+   ],
+   [
+    "UISceneMap::GetSceneInfo(void)",
+    5389920,
+    12
+   ],
+   [
+    "UISceneMap::SetCurrentMapID(int)",
+    5438368,
+    13
+   ],
+   [
+    "UIAnimateCtrlEX::SetTextBottom(int)",
+    5441936,
+    13
+   ],
+   [
+    "UISceneMap::SetColorIfValid(int)",
+    5462368,
+    14
+   ],
+   [
+    "UISceneMap::SetFieldIfValid(int)",
+    5463632,
+    17
+   ]
+  ],
+  "gain": [
+   [
+    "UIScenePanel::`scalar deleting destructor'(uint)",
+    4505088,
+    30
+   ],
+   [
+    "UITitle_BBTY::`scalar deleting destructor'(uint)",
+    4529536,
+    30
+   ]
+  ],
+  "lost_source": "s4_baseline.json l1_identity(204) minus s4_l1_identity_cur.json(187); /tmp/c144_match2.log:201-214 only prints 12 then '共 19'",
+  "correction": "previous submission said 17 LOST; 17 is net delta (19 lost - 2 gain)"
+ },
+ "census": {
+  "generated_at": "2026-11-30T01:50:13",
+  "total": 229,
+  "ok": 159
+ },
+ "next_batch": {
+  "prereq_ok_min": 165,
+  "landed_line_replacement_min": 0.8,
+  "l1_delta_must_be": 0,
+  "sizes": {
+   "before_prereq": 5,
+   "after_prereq": 20
+  }
+ },
+ "readonly": {
+  "structs_status": "M data/annotations/structs/UIButton.json (#123 leftover)",
+  "pal3_src_status": "clean (untracked)"
+ },
+ "doc": {
+  "path": "docs/audit/2026-12-01-naming-byte-impact.md",
+  "sha256": "28f7ed04f834c6ae66bd2825b0e0ab793e1680ec639ccde046278e063be66045",
+  "lines": 146
+ }
+}

@@ -1,276 +1,290 @@
 {
- "name": "UITitle_ArcSave",
+ "base_size": 72,
+ "bases": [
+  {
+   "name": "UIListBox",
+   "offset": 0
+  }
+ ],
  "binary_size": 4004,
  "known_members": {
-  "0x48": {
-   "name": "m_rcWindow",
-   "type": "tagRECT",
-   "source": "oracle-8 §5：InitEquipScreen asm:183000–183003 写/读 48/4C/50/54（四 int 矩形）；ctor 未写",
-   "evidence_level": "A-"
-  },
-  "0x58": {
-   "name": "m_unk_0x58",
-   "type": "unsigned char[24]",
-   "source": "oracle-8 §5 B 级：ctor asm:182824–182829 写六个常量（58/5C/60/64/68/6C），语义未证，按跨度留白",
-   "evidence_level": "B",
-   "name_note": "无证据段：构造点已知（ctor asm:182824–182829 六个 dword 常量写 0x58–0x70），语义未证；按 #48 口径 B 级只给跨度（unsigned char[24]），不造类型。"
-  },
-  "0x70": {
-   "name": "m_unk_0x70",
-   "type": "unsigned char[8]",
-   "source": "#192 §3.1 真留白：ctor_182777–182839 与 10 个函数域（47BBF0/47BD00/47BD20/47BDF0/47BE20/47C1C0/47C260/47C370/47C3A0/47C430）对 0x70/0x74 零访问（asm 第 182770–183520 行段 grep `+70h]`/`+74h]` 命中 0）",
-   "evidence_level": "C",
-   "name_note": "真留白：ctor 与全部本类方法域对 0x70/0x74 读写命中 0（扫描 asm:182770–183520，grep -cE '\\+(70|74)h\\]' = 0）；构造未覆盖、方法未访问。保持 8B 跨度，不造类型。"
-  },
-  "0x78": {
-   "name": "m_unk_0x78",
-   "type": "unsigned char[4]",
-   "source": "oracle-8 §5 B 级：HideAll asm:182941/182947、InitEquipScreen asm:183252 写；语义未证",
-   "evidence_level": "B",
-   "name_note": "B 级只给跨度（4B），不造类型；访问点 HideAll asm:182941/182947 + InitEquipScreen asm:183252。"
-  },
-  "0x7c": {
-   "name": "m_unk_0x7C",
-   "type": "unsigned char[4]",
-   "source": "oracle-8 §5 B 级：ctor asm:182830 写0；Render asm:183485 / Update asm:183519 读",
-   "evidence_level": "B",
-   "name_note": "B 级只给跨度（4B），不造类型；读写点 ctor asm:182830、Render asm:183485、Update asm:183519。"
-  },
-  "0x80": {
-   "name": "m_unk_0x80",
-   "type": "UIFrameContainer",
-   "source": "oracle-8 §5 A-：ctor asm:182796 lea ecx,[esi+80h] / asm:182798 call sub_4422E0（表 0x56ADD0，152B）；共用构建层",
-   "evidence_level": "A-",
-   "name_note": "type 由共用构建函数 sub_4422E0（#38 八组之一）确定；无控件语义证据，按留白形挂账，不私有命名（§6）。"
-  },
   "0x118": {
-   "name": "m_unk_0x118",
-   "type": "UIFrameContainer",
-   "source": "oracle-8 §5 A-：ctor asm:182799 / asm:182801 call sub_4422E0；152B",
    "evidence_level": "A-",
-   "name_note": "同 0x80：共用构建层 sub_4422E0，不私有命名。"
+   "name": "m_unk_0x118",
+   "name_note": "同 0x80：共用构建层 sub_4422E0，不私有命名。",
+   "source": "oracle-8 §5 A-：ctor asm:182799 / asm:182801 call sub_4422E0；152B",
+   "type": "UIFrameContainer"
   },
   "0x1b0": {
-   "name": "m_aFrames",
-   "type": "UIFrameContainer[3]",
-   "source": "oracle-8 §5 A-：ctor asm:182802–182809 ??_L(0x98,3,sub_4422E0,sub_442390) = 3×152",
    "evidence_level": "A-",
-   "name_note": "矢量尺寸三证：??_L 三元组 (0x98=152, 3, sub_4422E0/sub_442390)；元素类型=共用构建层 UIFrameContainer。"
+   "name": "m_aFrames",
+   "name_note": "矢量尺寸三证：??_L 三元组 (0x98=152, 3, sub_4422E0/sub_442390)；元素类型=共用构建层 UIFrameContainer。",
+   "source": "oracle-8 §5 A-：ctor asm:182802–182809 ??_L(0x98,3,sub_4422E0,sub_442390) = 3×152",
+   "type": "UIFrameContainer[3]"
   },
   "0x378": {
-   "name": "m_unk_0x378",
-   "type": "unsigned char[1032]",
-   "source": "oracle-8 §5 C 级：ctor asm:182810/182813/182816 三次 sub_43A770（344B 步长，表 0x56AC70 未注册类）",
    "evidence_level": "C",
-   "name_note": "实施时需补证：344B 按钮族（表 0x56AC70）未注册为类（oracle-8 §6），本卡只给跨度 1032=3×344，不私有命名。"
+   "name": "m_unk_0x378",
+   "name_note": "实施时需补证：344B 按钮族（表 0x56AC70）未注册为类（oracle-8 §6），本卡只给跨度 1032=3×344，不私有命名。",
+   "source": "oracle-8 §5 C 级：ctor asm:182810/182813/182816 三次 sub_43A770（344B 步长，表 0x56AC70 未注册类）",
+   "type": "unsigned char[1032]"
+  },
+  "0x48": {
+   "evidence_level": "A-",
+   "name": "m_rcWindow",
+   "source": "oracle-8 §5：InitEquipScreen asm:183000–183003 写/读 48/4C/50/54（四 int 矩形）；ctor 未写",
+   "type": "tagRECT"
+  },
+  "0x58": {
+   "evidence_level": "B",
+   "name": "m_unk_0x58",
+   "name_note": "无证据段：构造点已知（ctor asm:182824–182829 六个 dword 常量写 0x58–0x70），语义未证；按 #48 口径 B 级只给跨度（unsigned char[24]），不造类型。",
+   "source": "oracle-8 §5 B 级：ctor asm:182824–182829 写六个常量（58/5C/60/64/68/6C），语义未证，按跨度留白",
+   "type": "unsigned char[24]"
+  },
+  "0x70": {
+   "evidence_level": "C",
+   "name": "m_unk_0x70",
+   "name_note": "真留白：ctor 与全部本类方法域对 0x70/0x74 读写命中 0（扫描 asm:182770–183520，grep -cE '\\+(70|74)h\\]' = 0）；构造未覆盖、方法未访问。保持 8B 跨度，不造类型。",
+   "source": "#192 §3.1 真留白：ctor_182777–182839 与 10 个函数域（47BBF0/47BD00/47BD20/47BDF0/47BE20/47C1C0/47C260/47C370/47C3A0/47C430）对 0x70/0x74 零访问（asm 第 182770–183520 行段 grep `+70h]`/`+74h]` 命中 0）",
+   "type": "unsigned char[8]"
+  },
+  "0x78": {
+   "evidence_level": "B",
+   "name": "m_unk_0x78",
+   "name_note": "B 级只给跨度（4B），不造类型；访问点 HideAll asm:182941/182947 + InitEquipScreen asm:183252。",
+   "source": "oracle-8 §5 B 级：HideAll asm:182941/182947、InitEquipScreen asm:183252 写；语义未证",
+   "type": "unsigned char[4]"
   },
   "0x780": {
-   "name": "m_unk_0x780",
-   "type": "unsigned char[2068]",
-   "source": "oracle-8 §5 C 级：ctor asm:182819 lea ecx,[esi+780h] / asm:182821 call sub_44B850；终点由下一字段 0xF94 定界",
    "evidence_level": "C",
-   "name_note": "实施时需补证：内嵌对象 sub_44B850（内部布局未证，oracle-8 §10-3），只给跨度 2068B。"
+   "name": "m_unk_0x780",
+   "name_note": "实施时需补证：内嵌对象 sub_44B850（内部布局未证，oracle-8 §10-3），只给跨度 2068B。",
+   "source": "oracle-8 §5 C 级：ctor asm:182819 lea ecx,[esi+780h] / asm:182821 call sub_44B850；终点由下一字段 0xF94 定界",
+   "type": "unsigned char[2068]"
+  },
+  "0x7c": {
+   "evidence_level": "B",
+   "name": "m_unk_0x7C",
+   "name_note": "B 级只给跨度（4B），不造类型；读写点 ctor asm:182830、Render asm:183485、Update asm:183519。",
+   "source": "oracle-8 §5 B 级：ctor asm:182830 写0；Render asm:183485 / Update asm:183519 读",
+   "type": "unsigned char[4]"
+  },
+  "0x80": {
+   "evidence_level": "A-",
+   "name": "m_unk_0x80",
+   "name_note": "type 由共用构建函数 sub_4422E0（#38 八组之一）确定；无控件语义证据，按留白形挂账，不私有命名（§6）。",
+   "source": "oracle-8 §5 A-：ctor asm:182796 lea ecx,[esi+80h] / asm:182798 call sub_4422E0（表 0x56ADD0，152B）；共用构建层",
+   "type": "UIFrameContainer"
   },
   "0xf94": {
-   "name": "m_unk_0xF94",
-   "type": "void*",
-   "source": "#192 §7-1（PASS-WITH-NOTES）：sub_47C1C0 写 asm:183293 mov dword ptr [esi+0F94h],0 / asm:183307 mov dword ptr [esi+0F94h],0 / asm:183317 mov [esi+0F94h],eax（eax 指向带 +54h 成员的对象）；sub_47C260 读 asm:183340 mov eax,[ecx+0F94h] 并当指针用（[eax+54h] 消费）",
    "evidence_level": "B",
-   "name_note": "4B 指针，非整型/跨度：三处写点（183293/307/317）+ 一处读点（183340）；读侧 `mov [esp+48h+var_44],eax` 后作结构指针消费。指向类型未证（访问 +54h），按 void* 落，语义名待证。"
+   "name": "m_unk_0xF94",
+   "name_note": "4B 指针，非整型/跨度：三处写点（183293/307/317）+ 一处读点（183340）；读侧 `mov [esp+48h+var_44],eax` 后作结构指针消费。指向类型未证（访问 +54h），按 void* 落，语义名待证。",
+   "source": "#192 §7-1（PASS-WITH-NOTES）：sub_47C1C0 写 asm:183293 mov dword ptr [esi+0F94h],0 / asm:183307 mov dword ptr [esi+0F94h],0 / asm:183317 mov [esi+0F94h],eax（eax 指向带 +54h 成员的对象）；sub_47C260 读 asm:183340 mov eax,[ecx+0F94h] 并当指针用（[eax+54h] 消费）",
+   "type": "void*"
   },
   "0xf98": {
-   "name": "m_unk_0xF98",
-   "type": "float",
-   "source": "#192 §7-2：sub_47C1C0 写 asm:183286 mov [esi+0F9Ch],eax / asm:183287 mov [esi+0F98h],eax；sub_47C260 读 asm:183358 mov eax,[ecx+0F98h]（float 运算）",
    "evidence_level": "B",
-   "name_note": "float 值域：写侧 eax 来自 3F400000h(0.75)/3F800000h(1.0) 全局分支，读侧 183358 作浮点比较。语义未证，按 float 落。"
+   "name": "m_unk_0xF98",
+   "name_note": "float 值域：写侧 eax 来自 3F400000h(0.75)/3F800000h(1.0) 全局分支，读侧 183358 作浮点比较。语义未证，按 float 落。",
+   "source": "#192 §7-2：sub_47C1C0 写 asm:183286 mov [esi+0F9Ch],eax / asm:183287 mov [esi+0F98h],eax；sub_47C260 读 asm:183358 mov eax,[ecx+0F98h]（float 运算）",
+   "type": "float"
   },
   "0xf9c": {
-   "name": "m_unk_0xF9C",
-   "type": "float",
-   "source": "#192 §7-2：sub_47C1C0 写 asm:183287 mov [esi+0F9Ch],eax；sub_47C260 读 asm:183356 mov edx,[ecx+0F9Ch]（float）",
    "evidence_level": "B",
-   "name_note": "float：与 0xF98 同源写入（同一 eax），读侧 183356 作浮点；语义未证。"
+   "name": "m_unk_0xF9C",
+   "name_note": "float：与 0xF98 同源写入（同一 eax），读侧 183356 作浮点；语义未证。",
+   "source": "#192 §7-2：sub_47C1C0 写 asm:183287 mov [esi+0F9Ch],eax；sub_47C260 读 asm:183356 mov edx,[ecx+0F9Ch]（float）",
+   "type": "float"
   },
   "0xfa0": {
-   "name": "m_unk_0xFA0",
-   "type": "unsigned char[1]",
-   "source": "oracle-8 §5 B 级：ctor asm:182832 mov byte ptr [esi+0FA0h],1；InitEquipScreen asm:183028/042/059/079/131/176 读",
    "evidence_level": "B",
-   "name_note": "B 级只给跨度（1B），不造类型；写点 ctor asm:182832 置 1，读点 InitEquipScreen 六处（183028/042/059/079/131/176）。"
+   "name": "m_unk_0xFA0",
+   "name_note": "B 级只给跨度（1B），不造类型；写点 ctor asm:182832 置 1，读点 InitEquipScreen 六处（183028/042/059/079/131/176）。",
+   "source": "oracle-8 §5 B 级：ctor asm:182832 mov byte ptr [esi+0FA0h],1；InitEquipScreen asm:183028/042/059/079/131/176 读",
+   "type": "unsigned char[1]"
+  }
+ },
+ "known_methods": {
+  "UITitle_ArcSave": {
+   "address": "0x0047bbf0",
+   "name": "UITitle_ArcSave",
+   "signature": "void __thiscall ()",
+   "source": "manual:N13b 消解 20261122——语料限定引用 UITitle_ArcSave, 注解 methods 直通依赖显式化为 known_methods 记录"
   }
  },
  "methods": {
   "0x0047bbf0": {
-   "name": "UITitle_ArcSave",
-   "type": "skip",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
-   "source": "| [ctor 名形核对 2026-10-16] 名 ctor/ctor_addr ⇒ UITitle_ArcSave（ctor 名形=类名）：A 级 refs ??0UIListBox/??0LineupComp（成员 ctor）；idapro decompile session b1a7a222 零多余参 __thiscall | [签名层正交治理 2026-10-16] A返回型占位：int __thiscall() ⇒ void __thiscall()（ctor 无返回型；emit_headers:2565 is_ctor 丢返回型=生成物零影响·假参除外）A级：分类refs ??0UIListBox/??0LineupComp",
    "evidence_level": "A",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
    "flags": [
     "ctor"
    ],
-   "flags_evidence": "IDA名字形态=UITitle_ArcSave(??0构造); decomp文件=UITitle_ArcSave_UITitle_ArcSavevoid_0047bbf0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
-  "0x0047bd20": {
-   "name": "~UITitle_ArcSave",
-   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 UITitle_ArcSave 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 ~UITitle_ArcSave。refs: ?Destroy@UITitle_ArcSave@@QAEXXZ j_PalScript_Cleanup ?Destroy2@UICaption@@QAEXXZ ?_UIFrame",
-   "evidence_level": "A",
+   "flags_evidence": "IDA名字形态=UITitle_ArcSave(??0构造); decomp文件=UITitle_ArcSave_UITitle_ArcSavevoid_0047bbf0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "name": "UITitle_ArcSave",
+   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    },
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=~UITitle_ArcSave(??1/??_G析构族); decomp文件=UITitle_ArcSave_~UITitle_ArcSavevoid_0047bd20 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
-  "0x0047c3a0": {
-   "name": "Update",
-   "ordinal": 2,
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "BOOL",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": null
-     },
-     {
-      "type": "int",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": " | C9sig基锚定20261117→BOOL __thiscall(CCBUI **deltatime)(基=UIFrameWnd) | C9name定谳20261117→Update: 链律(slot2=Update位); 体弱证据; 原名ProcessPageAction留档 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 标签基锚20261117→BOOL __thiscall(int, int nVal) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | 标签基锚二遍20261117→BOOL __thiscall(CCBUI **deltatime, int) | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x0043bbc0",
-   "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x0043bbc0(UIFrameWnd)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "source": "| [ctor 名形核对 2026-10-16] 名 ctor/ctor_addr ⇒ UITitle_ArcSave（ctor 名形=类名）：A 级 refs ??0UIListBox/??0LineupComp（成员 ctor）；idapro decompile session b1a7a222 零多余参 __thiscall | [签名层正交治理 2026-10-16] A返回型占位：int __thiscall() ⇒ void __thiscall()（ctor 无返回型；emit_headers:2565 is_ctor 丢返回型=生成物零影响·假参除外）A级：分类refs ??0UIListBox/??0LineupComp",
+   "type": "exclude"
   },
   "0x0047bd00": {
-   "name": "~UITitle_ArcSave",
-   "type": "skip",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
-   "ordinal": 5,
-   "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=UITitle_ArcSave（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56B850）",
    "evidence_level": "A",
-   "declaration_only": true,
-   "sig_model": {
-    "return": "void *",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "char",
-      "name": "pData"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
    "flags": [
     "dtor",
     "deleting"
    ],
    "flags_evidence": "IDA名字形态=_scalar_dtor_BD00(??1/??_G析构族); decomp文件=UITitle_ArcSave_scalar_dtor_BD00UIWnd_char_0047bd00 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。",
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x0047bdf0": {
-   "name": "HideAll",
-   "ordinal": 3,
-   "evidence_level": "chain_unified",
+   "name": "~UITitle_ArcSave",
+   "ordinal": 5,
+   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
    "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": "C9级联正名20261116: slot3位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名HideAll(基类同槽); 原名Destroy=体读数命名 | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x00445c10",
-   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445c10(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)"
-  },
-  "0x0047c370": {
-   "name": "Render",
-   "ordinal": 1,
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": " | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x00445cd0",
-   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445cd0(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)"
-  },
-  "0x0047c430": {
-   "name": "OnMessage",
-   "ordinal": 6,
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nVal"
-     },
-     {
-      "type": "unsigned int",
-      "name": "nVal2"
-     },
-     {
-      "type": "int",
-      "name": "nVal3"
+      "name": "pData",
+      "type": "char"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void *",
+    "varargs": false
    },
-   "name_note": " | C9sig链统一20261117→int __thiscall(int nVal, unsigned int nVal2, int nVal3): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
+   "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=UITitle_ArcSave（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56B850）",
+   "type": "exclude"
+  },
+  "0x0047bd20": {
+   "evidence_level": "A",
+   "flags": [
+    "dtor"
+   ],
+   "flags_evidence": "IDA名字形态=~UITitle_ArcSave(??1/??_G析构族); decomp文件=UITitle_ArcSave_~UITitle_ArcSavevoid_0047bd20 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "name": "~UITitle_ArcSave",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 UITitle_ArcSave 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 ~UITitle_ArcSave。refs: ?Destroy@UITitle_ArcSave@@QAEXXZ j_PalScript_Cleanup ?Destroy2@UICaption@@QAEXXZ ?_UIFrame"
+  },
+  "0x0047bdf0": {
+   "evidence_level": "chain_unified",
    "flags": [
     "override"
    ],
-   "override_of": "0x00445d10",
-   "flags_evidence": "同名+同归一签名(int,unsignedint,int)+基槽0x00445d10(UIWnd)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un"
-  },
-  "0x0047be20": {
-   "name": "InitEquipScreen",
-   "evidence_level": "unverified",
+   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445c10(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)",
+   "name": "HideAll",
+   "name_note": "C9级联正名20261116: slot3位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名HideAll(基类同槽); 原名Destroy=体读数命名 | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
+   "ordinal": 3,
+   "override_of": "0x00445c10",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x0047be20": {
+   "evidence_level": "unverified",
+   "name": "InitEquipScreen",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
    },
    "source": " | [W2 CScreenMode 退役·阶段二 2026-11-25] 邻域分析迁移: 地址夹于 UITitle_ArcSave 方法间(距离<300B=编译单元聚合=真主强信号)。原 CScreenMode 归属=垃圾罐误标。"
+  },
+  "0x0047c370": {
+   "evidence_level": "chain_unified",
+   "flags": [
+    "override"
+   ],
+   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445cd0(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)",
+   "name": "Render",
+   "name_note": " | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
+   "ordinal": 1,
+   "override_of": "0x00445cd0",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x0047c3a0": {
+   "evidence_level": "chain_unified",
+   "flags": [
+    "override"
+   ],
+   "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x0043bbc0(UIFrameWnd)注解签名匹配 2026-11-17 机械推导",
+   "name": "Update",
+   "name_note": " | C9sig基锚定20261117→BOOL __thiscall(CCBUI **deltatime)(基=UIFrameWnd) | C9name定谳20261117→Update: 链律(slot2=Update位); 体弱证据; 原名ProcessPageAction留档 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 标签基锚20261117→BOOL __thiscall(int, int nVal) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | 标签基锚二遍20261117→BOOL __thiscall(CCBUI **deltatime, int) | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
+   "ordinal": 2,
+   "override_of": "0x0043bbc0",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": null,
+      "type": "int"
+     },
+     {
+      "name": null,
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "BOOL",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+  },
+  "0x0047c430": {
+   "evidence_level": "chain_unified",
+   "flags": [
+    "override"
+   ],
+   "flags_evidence": "同名+同归一签名(int,unsignedint,int)+基槽0x00445d10(UIWnd)注解签名匹配 2026-11-17 机械推导",
+   "name": "OnMessage",
+   "name_note": " | C9sig链统一20261117→int __thiscall(int nVal, unsigned int nVal2, int nVal3): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
+   "ordinal": 6,
+   "override_of": "0x00445d10",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nVal",
+      "type": "int"
+     },
+     {
+      "name": "nVal2",
+      "type": "unsigned int"
+     },
+     {
+      "name": "nVal3",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un"
   }
  },
+ "name": "UITitle_ArcSave",
  "vtables": [
   {
    "addr": "0x0056b850",
@@ -304,20 +318,5 @@
     }
    ]
   }
- ],
- "base_size": 72,
- "bases": [
-  {
-   "name": "UIListBox",
-   "offset": 0
-  }
- ],
- "known_methods": {
-  "UITitle_ArcSave": {
-   "name": "UITitle_ArcSave",
-   "signature": "void __thiscall ()",
-   "address": "0x0047bbf0",
-   "source": "manual:N13b 消解 20261122——语料限定引用 UITitle_ArcSave, 注解 methods 直通依赖显式化为 known_methods 记录"
-  }
- }
+ ]
 }

@@ -359,7 +359,10 @@ def collect_functions(decomp_dir=None):
                 # [declaration_only 尊重 2026-11-15] 注解声明收编条目(体借用/ICF折叠垃圾):
                 # Hex-Rays 对非起点地址渲染出借用体(实证: 0x4C2640系4文件 len=1236 全同,
                 # 而二进制 4 址体互异) ⇒ cpp 不发射定义体, 头声明由 emit 常规产出
-                _decl_only5 = isinstance(_anm5, dict) and _anm5.get('declaration_only')
+                try:
+                    _decl_only5 = ('0x%08x' % int(addr, 16)) in store.plan.declaration_only_addrs()
+                except Exception:
+                    _decl_only5 = False
                 if _an5 and _an5 != method:
                     # 体文本定义行同步改名(stage1 重建按 ctx.method 搜定义行——
                     # 不同步则搜不到 → 保留旧名 → C2084 复活)

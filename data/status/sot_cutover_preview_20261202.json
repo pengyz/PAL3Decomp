@@ -1,0 +1,1573 @@
+{
+ "meta": {
+  "generated_at": "2026-11-30T13:20:00+08:00",
+  "author": "mem_architect",
+  "inputs_sha256": {
+   "data/annotations/skip_functions.json": "adc1179273b99bc51a8cc7ba9348301f983ffd6d0e736c23397f7feaed761023",
+   "tools/sot/generate.py": "f5f7e75d1b40b7bbe615a69d473577d07de01bdd10dc147bb83d4865c5b2f2f7",
+   "data/status/probe_census.json": "8c3dd0531c60d62354df071b2964ea50c53501e524f2b2eec94cbfdd0277633d",
+   "data/status/s4_baseline.json": "999e8547904b59bbc5c9f362ca419dd7cb458a4a1af2eb1bbda04510802636b8"
+  },
+  "baseline_time": {
+   "probe_census": "2026-11-30T12:29:28",
+   "probe": "229 units / 166 ok / 63 fail / 511 errors",
+   "s4_L1": 207,
+   "matched": 1273,
+   "symbols": 1389,
+   "rebaseline": null
+  }
+ },
+ "universe": {
+  "skip_functions_entries": 1909,
+  "declaration_only_entries": 128,
+  "declaration_only_detail": {
+   "methods": 123,
+   "functions": 5
+  },
+  "type_skip_entries": 65,
+  "type_skip_detail": {
+   "methods": 44,
+   "functions": 21
+  },
+  "raw_entries_sum": 2102,
+  "duplicates_removed": 88,
+  "duplicates_detail": {
+   "skip_x_methods": 57,
+   "skip_x_functions": 21,
+   "methods_decl_x_type_skip": 10
+  },
+  "entities": 2014,
+  "note": "1909+128=2037 只是 skip 与 declaration_only 的条目和；含 type=skip 后条目2102，去重后实体2014。本轮参与判定=2014。"
+ },
+ "current_side": {
+  "control_points": [
+   {
+    "id": 1,
+    "file": "pipeline/gen/stages/emit_cpp.py:1108-1139",
+    "role": "skip 表抑制自由函数体"
+   },
+   {
+    "id": 1,
+    "file": "pipeline/gen/stages/emit_headers.py:1390",
+    "role": "仅合成物命名址抑制（thunk_ 名不在此集合）"
+   },
+   {
+    "id": 11,
+    "file": "pipeline/gen/stages/emit_cpp.py:1126-1136",
+    "role": "type=skip 显式抑制"
+   },
+   {
+    "id": 4,
+    "file": "pipeline/gen/stages/emit_headers.py:1141-1170",
+    "role": "类级 domain_exclude"
+   },
+   {
+    "id": 7,
+    "file": "skip reason=crt_runtime + should_skip_class",
+    "role": "CRT 边界"
+   }
+  ],
+  "current_emitted_definition": "free function: 有 decomp 语料才发射；无语料=未发射（本77条全部无语料）"
+ },
+ "buckets": {
+  "same": 1937,
+  "to_decompile": 77,
+  "to_exclude": 0,
+  "new_from_relation": 0,
+  "conflict_unresolved": 0,
+  "sum": 2014,
+  "check": "1937+77=2014"
+ },
+ "to_decompile": [
+  {
+   "va": "0x00401bb0",
+   "name": "thunk_00401BB0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00401bf0",
+   "name": "thunk_00401BF0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004044a0",
+   "name": "thunk_004044A0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004044e0",
+   "name": "thunk_004044E0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00404520",
+   "name": "thunk_00404520",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00404560",
+   "name": "thunk_00404560",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004045a0",
+   "name": "thunk_004045A0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004045e0",
+   "name": "thunk_004045E0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00404650",
+   "name": "SingletonThunk_00404650",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "stl_internal",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004086b0",
+   "name": "thunk_004086B0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004086f0",
+   "name": "thunk_004086F0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00408730",
+   "name": "thunk_00408730",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004087a0",
+   "name": "thunk_004087A0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004087f0",
+   "name": "thunk_004087F0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00408950",
+   "name": "thunk_00408950",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00408a10",
+   "name": "thunk_00408A10",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00408a60",
+   "name": "thunk_00408A60",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00408ab0",
+   "name": "thunk_00408AB0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00408b30",
+   "name": "thunk_00408B30",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00408b80",
+   "name": "thunk_00408B80",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00411790",
+   "name": "thunk_00411790",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x0041be30",
+   "name": "Object_adjthunk_1be30",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x0041d910",
+   "name": "thunk_0041D910",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x0041f2c0",
+   "name": "sub_41F2C0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "between_std_methods",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00422550",
+   "name": "ScriptSystemData_thunk_422550",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "non_real_function_auto_gen_name",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00432860",
+   "name": "thunk_00432860",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004328a0",
+   "name": "thunk_004328A0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004328f0",
+   "name": "thunk_004328F0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00434b90",
+   "name": "thunk_00434B90",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x0044ed70",
+   "name": "UISceneMap_thunk_44ED70",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "non_real_function_auto_gen_name",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004ce0c0",
+   "name": "thunk_004CE0C0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004ce0f0",
+   "name": "sub_4CE0F0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "between_std_methods",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004dbfe0",
+   "name": "compiler_init_004DBFE0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004dc080",
+   "name": "compiler_init_004DC080",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004dc0d0",
+   "name": "compiler_init_004DC0D0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004dc120",
+   "name": "compiler_init_004DC120",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004df4e0",
+   "name": "compiler_init_004DF4E0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004df530",
+   "name": "compiler_init_004DF530",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004df5d0",
+   "name": "compiler_init_004DF5D0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004df620",
+   "name": "compiler_init_004DF620",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004df670",
+   "name": "compiler_init_004DF670",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004e0100",
+   "name": "compiler_init_004E0100",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004e0150",
+   "name": "compiler_init_004E0150",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004e01f0",
+   "name": "compiler_init_004E01F0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004e0240",
+   "name": "compiler_init_004E0240",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004e0290",
+   "name": "compiler_init_004E0290",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004ec4b0",
+   "name": "compiler_init_004EC4B0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004ec500",
+   "name": "compiler_init_004EC500",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004ec5a0",
+   "name": "compiler_init_004EC5A0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004ec5f0",
+   "name": "compiler_init_004EC5F0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004ec640",
+   "name": "compiler_init_004EC640",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004fb7d0",
+   "name": "compiler_init_004FB7D0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004fb820",
+   "name": "compiler_init_004FB820",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004fb8c0",
+   "name": "compiler_init_004FB8C0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004fb910",
+   "name": "compiler_init_004FB910",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x004fb960",
+   "name": "compiler_init_004FB960",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00503dd0",
+   "name": "compiler_init_00503DD0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00503e20",
+   "name": "compiler_init_00503E20",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00503ec0",
+   "name": "compiler_init_00503EC0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00503f10",
+   "name": "compiler_init_00503F10",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00503f60",
+   "name": "compiler_init_00503F60",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x0050fb30",
+   "name": "compiler_init_0050FB30",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x0050fb80",
+   "name": "compiler_init_0050FB80",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x0050fc20",
+   "name": "compiler_init_0050FC20",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x0050fc70",
+   "name": "compiler_init_0050FC70",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x0050fcc0",
+   "name": "compiler_init_0050FCC0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00511d40",
+   "name": "compiler_init_00511D40",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00511d90",
+   "name": "compiler_init_00511D90",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00511de0",
+   "name": "compiler_init_00511DE0",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00516020",
+   "name": "compiler_init_00516020",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_generated_init",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x0053c2d0",
+   "name": "??1strstreambuf@std@@UAE@XZ",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "S2回滚20261122: IDB名亦错(strstreambuf亦非真身)——真类归属待定谳(同上)",
+   "reason_field": "std_library",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x0053c880",
+   "name": "thunk_0053C880",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x0053c890",
+   "name": "thunk_0053C890",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x0053df30",
+   "name": "thunk_0053DF30",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "compiler_regenerated",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00542102",
+   "name": "SceneVisNode_adjthunk_2102",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "MI adjustor thunk",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x00542114",
+   "name": "SceneVisNode_adjthunk_2114",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "MI adjustor thunk",
+   "reason_field": "compiler_thunk",
+   "synthesized_name": true,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  },
+  {
+   "va": "0x0055beb5",
+   "name": "_abort",
+   "class": "",
+   "sot_decision": "decompile",
+   "sot_reason": "GAME_LOGIC",
+   "decided_by": "game_logic",
+   "rule_fired": [
+    "game_logic"
+   ],
+   "current": "未发射（free function 无 decomp 语料，skip 表抑制定义；见 emit_cpp.py:1108-1139）",
+   "current_basis": "no_corpus",
+   "current_control_point": "#1 skip_functions（emit_cpp.py:1108-1139；emit_headers.py:1390 仅合成物）",
+   "skip_reason": "lib_relink_ok",
+   "reason_field": "crt_builtin",
+   "synthesized_name": false,
+   "evidence": "decomp:none",
+   "agree": "n/a"
+  }
+ ],
+ "to_decompile_breakdown_by_reason": {
+  "compiler_generated_init": 38,
+  "compiler_thunk": 32,
+  "between_std_methods": 2,
+  "non_real_function_auto_gen_name": 2,
+  "stl_internal": 1,
+  "std_library": 1,
+  "crt_builtin": 1
+ },
+ "risk_consequence": [
+  {
+   "group": "77（SoT 判 decompile，现侧未发射）",
+   "today_observable": "若切换只改决策表而不删 skip 条目：check/census/match 均无变化（无 decomp 语料、不登记 functions；L1 与 population 不变）。最先变化的是 `tools/sot/generate.py --check` 自身读数：na_by_reason.no_corpus 77→0、same 1937→2014。",
+   "if_skip_entries_deleted": "skip 条目 1909→1832；check 报错集合不变（22 frozen 的7条无 decl 不在本77内）；census 511 不变；L1 207 不变。风险在语义：38条编译器初始化/41条合成名将来若补语料会按 decompile 误发射。",
+   "first_gate_that_moves": "tools/sot/generate.py --check（自身）；check_annotations/census/match 在删除 skip 条目前均不动。"
+  }
+ ],
+ "minimal_experiment": {
+  "cmd": "python3 tools/sot/generate.py --explain 0x00401bb0 && python3 tools/sot/generate.py --check --out /tmp/sot_after.json",
+  "expect": "--explain 显示 rule_fired=['game_logic'] 且 agree='n/a'、evidence='decomp:none'；--check RC=0 但 states 里 na 77。证明 SoT 把 compiler_thunk 当 game_logic，而语料不存在。"
+ },
+ "repro": {
+  "entities": "python3 tools/sot/generate.py --out /tmp/sot195.json && python3 -c \"import json;d=json.load(open('/tmp/sot195.json'));print(len(d['rows']))\"",
+  "dedupe": "见 JSON universe.dedupe_detail",
+  "explain": "python3 tools/sot/generate.py --explain 0x004dbfe0"
+ },
+ "boundary": "只读预演；未改注解、未跑 apply/export/codegen/probe/match、未接线 SoT（grep -rln tools/sot pipeline/ = 0）。77 条未逐条人工复核语义，只按生成器 decision 与 skip 表原值列。"
+}

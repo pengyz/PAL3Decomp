@@ -28,7 +28,25 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 EXE = PROJECT_ROOT / 'original' / 'PAL3.exe'
-SKIP_PATH = PROJECT_ROOT / 'data' / 'annotations' / 'skip_functions.json'
+PLAN_DIR = PROJECT_ROOT / 'data' / 'annotations' / 'decompile_plan'
+
+
+def _plan_skip():
+    """[单一真值 20261203] skip 登记来自 decompile_plan 行的 skip_payload。"""
+    import json as _j
+    out = {}
+    for _fn in ('entity_decisions.json', 'external_exclusions.json'):
+        _p = PLAN_DIR / _fn
+        try:
+            _v = _j.loads(_p.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            continue
+        _rows = _v if isinstance(_v, list) else (_v.get('decisions') or _v.get('rows') or [])
+        for _r in _rows:
+            if isinstance(_r, dict) and _r.get('skip_payload'):
+                _e = dict(_r['skip_payload']); _e.setdefault('reason', _r.get('reason'))
+                out[str(_r.get('va'))] = _e
+    return out
 
 IAT_LO, IAT_HI = 0x0056A000, 0x00580000     # .rdata IAT 槽区（R2a-2 段界实测）
 PSGP_LO, PSGP_HI = 0x006090A8, 0x006092F4   # PSGP 分发表 73 槽（review_dx 数字审计）
@@ -147,13 +165,13 @@ def scan(entries, exe):
 def main():
     ap = argparse.ArgumentParser(description='跳板形态自动识别（字节形 census）')
     ap.add_argument('--skip-unknown-libname', action='store_true',
-                    help='扫描 skip_functions 的 unknown_libname_* 族')
-    ap.add_argument('--all-skip', action='store_true', help='扫描 skip_functions 全量')
+                    help='扫描 decompile_plan skip_payload 的 unknown_libname_* 族')
+    ap.add_argument('--all-skip', action='store_true', help='扫描 decompile_plan skip_payload 全量')
     ap.add_argument('--addr', action='append', default=[], help='指定地址（可重复）')
     ap.add_argument('-o', '--out', help='输出 JSON 路径（默认 stdout 摘要）')
     args = ap.parse_args()
 
-    skip = json.loads(SKIP_PATH.read_text(encoding='utf-8'))
+    skip = _plan_skip()
     entries = []
 
     def _ent(a, e):

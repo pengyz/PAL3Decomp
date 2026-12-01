@@ -1,0 +1,350 @@
+{
+ "schema": "vtable-ownership-3way/v1",
+ "generated_at": "2026-11-30T10:26:00+08:00",
+ "card": "tsk_01M8N488MZH5SBZQR10F93",
+ "scope": "zero-landing adjudication of UISceneMap / RoleAtt / 0x450DC0 on 0x56B0B4 and 0x56B140",
+ "sources": {
+  "exe": "original/PAL3.exe",
+  "disasm": "data/status/_disasm_cache.txt",
+  "function_sizes": "asm/pal3/function_identity.json rows[].size",
+  "annotations": [
+   "data/annotations/structs/UISceneMap.json",
+   "data/annotations/structs/RoleAtt.json",
+   "data/annotations/structs/UIGameOver.json"
+  ]
+ },
+ "annotation_state": {
+  "UISceneMap": {
+   "binary_size": 1108,
+   "vtables": [
+    {
+     "addr": "0x0056b0b4",
+     "slots": 7
+    }
+   ],
+   "bases": [
+    {
+     "name": "UIWnd",
+     "offset": 0
+    }
+   ],
+   "methods": 19
+  },
+  "RoleAtt": {
+   "binary_size": 852,
+   "vtables": [
+    {
+     "addr": "0x0056b140",
+     "slots": 10
+    }
+   ],
+   "bases": null,
+   "methods": 27
+  },
+  "UIGameOver": {
+   "binary_size": 232,
+   "vtables": [],
+   "bases": [
+    {
+     "name": "UIFrameWnd",
+     "offset": 0
+    }
+   ],
+   "methods": 7
+  }
+ },
+ "raw_rdata_dwords": {
+  "range": [
+   "0x56b140",
+   "0x56b168"
+  ],
+  "note": "PE .rdata 直读；0x41400000 是表终止哨兵（大量表实测如此，例 0x57058c/0x56f33c/0x56adac），但其存在不普遍（0x56abe0 表后即代码地址）",
+  "dwords": [
+   [
+    "0x56b13c",
+    "0x41400000",
+    "前一表终止哨兵"
+   ],
+   [
+    "0x56b140",
+    "0x451800",
+    "table?[0]"
+   ],
+   [
+    "0x56b144",
+    "0x450f80",
+    "table?[1]"
+   ],
+   [
+    "0x56b148",
+    "0x4af760",
+    "table?[2]"
+   ],
+   [
+    "0x56b14c",
+    "0x451740",
+    "0x56b140+0xC"
+   ],
+   [
+    "0x56b150",
+    "0x4512f0",
+    ""
+   ],
+   [
+    "0x56b154",
+    "0x4515e0",
+    ""
+   ],
+   [
+    "0x56b158",
+    "0x451320",
+    ""
+   ],
+   [
+    "0x56b15c",
+    "0x445b90",
+    ""
+   ],
+   [
+    "0x56b160",
+    "0x450e90",
+    ""
+   ],
+   [
+    "0x56b164",
+    "0x4515a0",
+    ""
+   ],
+   [
+    "0x56b168",
+    "0x41400000",
+    "0x56b14c 表终止哨兵"
+   ]
+  ]
+ },
+ "slot_evidence": {
+  "0x56b0b4": [
+   {
+    "va": "0x445e70",
+    "size": 37,
+    "max_this_off": "0x38",
+    "insn_va": "0x445e7b",
+    "insn": "mov edx,DWORD PTR [ecx+0x38]"
+   },
+   {
+    "va": "0x450230",
+    "size": 114,
+    "max_this_off": "0xe4",
+    "insn_va": "0x450234",
+    "insn": "fld DWORD PTR [esi+0xe4]"
+   },
+   {
+    "va": "0x4501a0",
+    "size": 136,
+    "max_this_off": "0xe4",
+    "insn_va": "0x4501f0",
+    "insn": "fld DWORD PTR [esi+0xe4]"
+   },
+   {
+    "va": "0x408bd0",
+    "size": 1,
+    "max_this_off": null,
+    "insn_va": null,
+    "insn": "ret 形态，无成员访问"
+   },
+   {
+    "va": "0x445b90",
+    "size": 87,
+    "max_this_off": "0x3c",
+    "insn_va": "0x445be0",
+    "insn": "mov DWORD PTR [esi+0x3c],eax"
+   },
+   {
+    "va": "0x450070",
+    "size": 30,
+    "max_this_off": null,
+    "insn_va": null,
+    "insn": "无成员访问"
+   },
+   {
+    "va": "0x445d10",
+    "size": 5,
+    "max_this_off": null,
+    "insn_va": null,
+    "insn": "无成员访问"
+   }
+  ],
+  "0x56b140": [
+   {
+    "va": "0x451800",
+    "size": 8,
+    "max_this_off": null,
+    "insn_va": null,
+    "insn": "sub ecx,8; jmp ... 调整 thunk 形态"
+   },
+   {
+    "va": "0x450f80",
+    "size": 11,
+    "max_this_off": null,
+    "insn_va": null,
+    "insn": "无成员访问"
+   },
+   {
+    "va": "0x4af760",
+    "size": 3,
+    "max_this_off": null,
+    "insn_va": null,
+    "insn": "无成员访问（identity 亦记 PalScriptWaitObj 共享）"
+   }
+  ],
+  "0x56b14c": [
+   {
+    "va": "0x451740",
+    "size": 95,
+    "max_this_off": "0x388",
+    "insn_va": "0x45175e",
+    "insn": "mov ebp,DWORD PTR [esi+0x388]"
+   },
+   {
+    "va": "0x4512f0",
+    "size": 37,
+    "max_this_off": "0xfc",
+    "insn_va": "0x451303",
+    "insn": "cmp DWORD PTR [esi+0xfc],0x2"
+   },
+   {
+    "va": "0x4515e0",
+    "size": 327,
+    "max_this_off": "0x450",
+    "insn_va": "0x451685",
+    "insn": "mov DWORD PTR [esi+0x450],0x1"
+   },
+   {
+    "va": "0x451320",
+    "size": 51,
+    "max_this_off": "0x250",
+    "insn_va": "0x45133b",
+    "insn": "mov eax,DWORD PTR [esi+0x250]"
+   },
+   {
+    "va": "0x445b90",
+    "size": 87,
+    "max_this_off": "0x3c",
+    "insn_va": "0x445be0",
+    "insn": "mov DWORD PTR [esi+0x3c],eax"
+   },
+   {
+    "va": "0x450e90",
+    "size": 30,
+    "max_this_off": null,
+    "insn_va": null,
+    "insn": "无成员访问"
+   },
+   {
+    "va": "0x4515a0",
+    "size": 52,
+    "max_this_off": null,
+    "insn_va": null,
+    "insn": "无成员访问"
+   }
+  ]
+ },
+ "class_size_fit": {
+  "0x56b0b4": {
+   "max_this_off": "0xe4",
+   "min_class_size": 232,
+   "fits": "UIGameOver(232)",
+   "does_not_fit": "UISceneMap(1108) 也放得下但槽体语义与 232 精确对齐"
+  },
+  "0x56b140": {
+   "max_this_off": null,
+   "min_class_size": null,
+   "fits": "无法由槽体判类（3 槽均 thunk/空体）"
+  },
+  "0x56b14c": {
+   "max_this_off": "0x450",
+   "min_class_size": 1108,
+   "fits": "UISceneMap(1108)",
+   "does_not_fit": "RoleAtt(852) 放不下 [esi+0x450]"
+  }
+ },
+ "writers": {
+  "0x44ffe0": {
+   "role": "UIGameOver ctor",
+   "writes": [
+    {
+     "va": "0x450012",
+     "insn": "mov DWORD PTR [esi],0x56b0b4"
+    }
+   ],
+   "size": 142
+  },
+  "0x450090": {
+   "role": "second ctor/derived",
+   "writes": [
+    {
+     "va": "0x4500ad",
+     "insn": "mov DWORD PTR [esi],0x56b0b4"
+    }
+   ],
+   "size": 82
+  },
+  "0x450dc0": {
+   "role": "UISceneMap ctor (UIGameFrm+0xF40 子对象)",
+   "writes": [
+    {
+     "va": "0x450e59",
+     "insn": "mov DWORD PTR [esi],0x56b14c"
+    },
+    {
+     "va": "0x450e5f",
+     "insn": "mov DWORD PTR [esi+0x48],0x56b140"
+    },
+    {
+     "va": "0x450e66",
+     "insn": "mov DWORD PTR [esi+0x44],0x1"
+    },
+    {
+     "va": "0x450e6d",
+     "insn": "mov DWORD PTR [esi+0x448],0x0"
+    }
+   ],
+   "size": 197
+  },
+  "0x450eb0": {
+   "role": "UISceneMap dtor",
+   "writes": [
+    {
+     "va": "0x450ed1/0x450ed7",
+     "insn": "[esi]=0x56b14c / [esi+0x48]=0x56b140"
+    }
+   ]
+  }
+ },
+ "three_answers": {
+  "q1_table_start_or_slot3": "0x56B14C 是独立表起点（7 槽，哨兵在 0x56B168）；它前面的 0x56B140..0x56B148 是另一张 3 槽表的完整内容（无哨兵分隔，因为哨兵不普遍），ctor 同时写 [esi]=0x56B14C 与 [esi+0x48]=0x56B140，两表分别服务主/次基类子对象",
+  "q2_roleatt_10slot_claim": "不成立：0x56B140 只有 3 个 dword 可归 RoleAtt 面（451800/450f80/4af760，均 thunk/空体）；其后的 7 槽访问到 [esi+0x450]=1108B，超 RoleAtt 852 ⇒ 0x56B14C 起的 7 槽属 UISceneMap，RoleAtt 的 10 槽是把两张相邻表连读",
+  "q3_ctors": "0x44FFE0 与 0x450090 写 0x56B0B4（UIGameOver 面，槽体最大 0xE4=232 精确对齐）；0x450DC0 写 0x56B14C（主）与 0x56B140（+0x48 次基），是 UISceneMap ctor；0x56B0B4 与 UISceneMap 无写入关系 ⇒ UISceneMap.json 当前挂表是错挂"
+ },
+ "verdict": {
+  "split": {
+   "UISceneMap": {
+    "code": "A",
+    "summary": "挂错表：应 0x0056b0b4 → 0x0056b14c（7 槽，最大偏移 0x450 ⇒ 1108 对齐）",
+    "next": "UISceneMap.json vtables[0].addr=0x0056b14c，slots=0x451740/0x4512f0/0x4515e0/0x451320/0x445b90/0x450e90/0x4515a0"
+   },
+   "UIGameOver": {
+    "code": "A",
+    "summary": "0x56B0B4 属 UIGameOver（槽体最大 0xE4 ⇒ 232 精确对齐），但当前注解无 vtables 字段",
+    "next": "UIGameOver.json 补 vtables[{addr:0x0056b0b4, slots:0x445e70/0x450230/0x4501a0/0x408bd0/0x445b90/0x450070/0x445d10}]"
+   },
+   "RoleAtt": {
+    "code": "C",
+    "summary": "证据不足：0x56B140 三槽全为 thunk/空体（size 8/11/3），无成员访问，判不了类；只能判「其后的 0x56B14C 起 7 槽属 UISceneMap」，不能把 3 槽表判给 RoleAtt(852)",
+    "next": "删除/停用 RoleAtt.json 的 10 槽读法（改 note 说明其后 7 槽属 UISceneMap），不改 RoleAtt.json 的槽归属；0x56B140 三槽归属待裁，需探针：三槽函数体特征 + RoleAtt vtable 写入点/构造序列"
+   }
+  },
+  "code": "A/C 拆分（UISceneMap=A、UIGameOver=A、RoleAtt=C）",
+  "must_not": "不要在没有三槽归属证据时把 RoleAtt.json slots 改 10→3（这与「判不了类」冲突）；不要在 UIGameOver 未补 vtables 前让 0x56B0B4 无主"
+ }
+}

@@ -1,76 +1,76 @@
 {
- "name": "Average",
  "binary_size": 24,
  "known_members": {
   "0x0": {
+   "evidence_level": "unverified",
    "name": "_size",
-   "type": "UINT",
    "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x4": {
-   "name": "_data",
-   "type": "float *",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x8": {
-   "name": "ret",
-   "type": "float",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0xc": {
-   "name": "_cur",
-   "type": "UINT",
-   "source": "annotation",
-   "evidence_level": "unverified"
+   "type": "UINT"
   },
   "0x10": {
+   "evidence_level": "unverified",
    "name": "_real",
-   "type": "UINT",
    "source": "annotation",
-   "evidence_level": "unverified"
+   "type": "UINT"
   },
   "0x14": {
+   "evidence_level": "unverified",
    "name": "_initialize",
-   "type": "BYTE",
    "source": "annotation",
-   "evidence_level": "unverified"
+   "type": "BYTE"
   },
   "0x15": {
+   "evidence_level": "unverified",
    "name": "_invalid",
-   "type": "BYTE",
    "source": "annotation",
-   "evidence_level": "unverified"
+   "type": "BYTE"
   },
   "0x16": {
+   "evidence_level": "unverified",
    "name": "_full",
-   "type": "BYTE",
    "source": "annotation",
-   "evidence_level": "unverified"
+   "type": "BYTE"
+  },
+  "0x4": {
+   "evidence_level": "unverified",
+   "name": "_data",
+   "source": "annotation",
+   "type": "float *"
+  },
+  "0x8": {
+   "evidence_level": "unverified",
+   "name": "ret",
+   "source": "annotation",
+   "type": "float"
+  },
+  "0xc": {
+   "evidence_level": "unverified",
+   "name": "_cur",
+   "source": "annotation",
+   "type": "UINT"
   }
  },
  "methods": {
   "0x004e5410": {
-   "name": "Setsize",
-   "source": "pdb",
-   "type": "skip",
-   "reason": "misattributed: 0x004E5410 is GetEditBoxText (char * __cdecl(HWND)) — SendMessageA WM_GETTEXT into g_RoleSystemCombat buffer; 3 direct callers in CCBUI cluster (0x4EAE4B/0x4EB053/0x4EB086). Setsize not found at this address",
    "evidence_level": "unverified",
+   "name": "Setsize",
+   "reason": "misattributed: 0x004E5410 is GetEditBoxText (char * __cdecl(HWND)) — SendMessageA WM_GETTEXT into g_RoleSystemCombat buffer; 3 direct callers in CCBUI cluster (0x4EAE4B/0x4EB053/0x4EB086). Setsize not found at this address",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [
      {
-      "type": "uint",
-      "name": null
+      "name": null,
+      "type": "uint"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    },
-   "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。"
+   "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。",
+   "source": "pdb",
+   "type": "exclude"
   }
- }
+ },
+ "name": "Average"
 }

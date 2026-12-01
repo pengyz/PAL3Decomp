@@ -116,6 +116,11 @@ def cmd_cpp(filter_classes=None):
     store.load()
     from stages.emit_cpp import run_cpp_generation
     run_cpp_generation(filter_classes=filter_classes)
+    try:
+        from stages.recover_extern_decls import run_recover_extern_decls
+        run_recover_extern_decls()
+    except Exception as _e:
+        print('[recover_extern_decls] skipped: %s' % _e)
 
 
 def main():

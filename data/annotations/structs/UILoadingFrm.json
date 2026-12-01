@@ -1,231 +1,247 @@
 {
- "name": "UILoadingFrm",
+ "base_size": 72,
+ "bases": [
+  {
+   "name": "UIFrameWnd",
+   "offset": 0
+  }
+ ],
  "binary_size": 332,
  "known_members": {
-  "0x48": {
-   "name": "m_LoadProgress",
-   "type": "UIProgressBar",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
   "0x13c": {
+   "evidence_level": "unverified",
    "name": "m_anitime",
-   "type": "float",
    "source": "annotation",
-   "evidence_level": "unverified"
+   "type": "float"
   },
   "0x140": {
+   "evidence_level": "unverified",
    "name": "m_aniFlag",
-   "type": "int",
    "source": "annotation",
-   "evidence_level": "unverified"
+   "type": "int"
   },
   "0x144": {
+   "evidence_level": "unverified",
    "name": "m_MaxValue",
-   "type": "float",
    "source": "annotation",
-   "evidence_level": "unverified"
+   "type": "float"
   },
   "0x148": {
+   "evidence_level": "unverified",
    "name": "m_isOverProgress",
-   "type": "unsigned char",
    "source": "annotation",
-   "evidence_level": "unverified"
+   "type": "unsigned char"
+  },
+  "0x48": {
+   "evidence_level": "unverified",
+   "name": "m_LoadProgress",
+   "source": "annotation",
+   "type": "UIProgressBar"
+  }
+ },
+ "known_methods": {
+  "UILoadingFrm": {
+   "address": "0x00450710",
+   "name": "UILoadingFrm",
+   "signature": "void __thiscall ()",
+   "source": "manual:N13b 消解 20261122——语料限定引用 UILoadingFrm, 注解 methods 直通依赖显式化为 known_methods 记录"
   }
  },
  "methods": {
   "0x00450710": {
-   "name": "UILoadingFrm",
-   "type": "skip",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
-   "source": "| [ctor 名形核对 2026-10-16] 名 ctor/ctor_addr ⇒ UILoadingFrm（ctor 名形=类名）：A 级 refs ??0UIListBox@@QAE@XZ（成员 ctor）；idapro decompile session b1a7a222 零多余参 __thiscall | [签名层正交治理 2026-10-16] A返回型占位：int *__thiscall() ⇒ void __thiscall()（ctor 无返回型；emit_headers:2565 is_ctor 丢返回型=生成物零影响·假参除外）A级：分类refs ??0UIListBox",
    "evidence_level": "A",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
    "flags": [
     "ctor"
    ],
-   "flags_evidence": "IDA名字形态=UILoadingFrm(??0构造); decomp文件=UILoadingFrm_UILoadingFrmvoid_00450710 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
-  "0x00450790": {
-   "name": "~UILoadingFrm",
-   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 UILoadingFrm 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 ~UILoadingFrm。refs: ??1UIButton@@QAE@XZ ??1UIListBox@@QAE@XZ",
-   "evidence_level": "A",
+   "flags_evidence": "IDA名字形态=UILoadingFrm(??0构造); decomp文件=UILoadingFrm_UILoadingFrmvoid_00450710 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "name": "UILoadingFrm",
+   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    },
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=~UILoadingFrm(??1/??_G析构族); decomp文件=UILoadingFrm_~UILoadingFrmvoid_00450790 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
+   "source": "| [ctor 名形核对 2026-10-16] 名 ctor/ctor_addr ⇒ UILoadingFrm（ctor 名形=类名）：A 级 refs ??0UIListBox@@QAE@XZ（成员 ctor）；idapro decompile session b1a7a222 零多余参 __thiscall | [签名层正交治理 2026-10-16] A返回型占位：int *__thiscall() ⇒ void __thiscall()（ctor 无返回型；emit_headers:2565 is_ctor 丢返回型=生成物零影响·假参除外）A级：分类refs ??0UIListBox",
+   "type": "exclude"
   },
   "0x00450770": {
-   "name": "~UILoadingFrm",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
-   "ordinal": 5,
-   "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=UILoadingFrm（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56B100）",
    "evidence_level": "A",
-   "sig_model": {
-    "return": "void *",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "char",
-      "name": "pData"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
    "flags": [
     "dtor",
     "deleting"
    ],
    "flags_evidence": "IDA名字形态=_scalar_dtor_0770(??1/??_G析构族); decomp文件=UILoadingFrm_`scalar_deleting_destructoruint_00450770 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。",
-   "name_note": " | C8源模型修正20261121: 删除式形=编译器产物→declaration_only(VC6自virtual ~X()再生); 定义源=完全形0x00450790(体织入由stage1剥) | L1恢复20261121: S4字节证据证伪C8压制前提——03:17基线本wrapper定义编译产物=?_G注册符号100.0%字节完美; 20261121 C8批次(decl_only/type=skip)+清仓拔除单元后S4全量对比??_G丢失(12/12相关性). 删除declaration_only+type=skip, wrapper定义恢复发射. C8模型修正: ??_G匹配载体=wrapper定义单元(非头声明合成)"
-  },
-  "0x00450990": {
-   "name": "OnMessage",
-   "ordinal": 6,
-   "evidence_level": "chain_unified",
+   "name": "~UILoadingFrm",
+   "name_note": " | C8源模型修正20261121: 删除式形=编译器产物→declaration_only(VC6自virtual ~X()再生); 定义源=完全形0x00450790(体织入由stage1剥) | L1恢复20261121: S4字节证据证伪C8压制前提——03:17基线本wrapper定义编译产物=?_G注册符号100.0%字节完美; 20261121 C8批次(decl_only/type=skip)+清仓拔除单元后S4全量对比??_G丢失(12/12相关性). 删除declaration_only+type=skip, wrapper定义恢复发射. C8模型修正: ??_G匹配载体=wrapper定义单元(非头声明合成)",
+   "ordinal": 5,
+   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
    "sig_model": {
-    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nVal"
-     },
-     {
-      "type": "unsigned int",
-      "name": "nVal2"
-     },
-     {
-      "type": "int",
-      "name": "nVal3"
+      "name": "pData",
+      "type": "char"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void *",
+    "varargs": false
    },
-   "name_note": " | C9sig链统一20261117→int __thiscall(int nVal, unsigned int nVal2, int nVal3): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x00445d10",
-   "flags_evidence": "同名+同归一签名(int,unsignedint,int)+基槽0x00445d10(UIWnd)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un"
+   "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=UILoadingFrm（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56B100）"
   },
-  "0x00483300": {
-   "name": "DestroyFrames",
-   "evidence_level": "unverified",
+  "0x00450790": {
+   "evidence_level": "A",
+   "flags": [
+    "dtor"
+   ],
+   "flags_evidence": "IDA名字形态=~UILoadingFrm(??1/??_G析构族); decomp文件=UILoadingFrm_~UILoadingFrmvoid_00450790 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "name": "~UILoadingFrm",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
-   }
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 UILoadingFrm 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 ~UILoadingFrm。refs: ??1UIButton@@QAE@XZ ??1UIListBox@@QAE@XZ"
   },
   "0x004507f0": {
-   "name": "InitFullScreen",
    "evidence_level": "unverified",
+   "name": "InitFullScreen",
    "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "void",
+    "varargs": false
    }
   },
   "0x00450900": {
-   "name": "Update",
-   "ordinal": 2,
    "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "BOOL",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": null
-     },
-     {
-      "type": "int",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": "C9级联正名20261116: slot2位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名Update(基类同槽); 原名UpdateAnimation=体读数命名 | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
    "flags": [
     "override"
    ],
-   "override_of": "0x0043bbc0",
    "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x0043bbc0(UIFrameWnd)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x00483280": {
-   "name": "DestroyStatics",
-   "evidence_level": "unverified",
+   "name": "Update",
+   "name_note": "C9级联正名20261116: slot2位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名Update(基类同槽); 原名UpdateAnimation=体读数命名 | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
+   "ordinal": 2,
+   "override_of": "0x0043bbc0",
    "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x0052dd60": {
-   "name": "ResetState",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x0052de00": {
-   "name": "ResetAllState",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x0052e820": {
-   "name": "CheckProgress",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "char",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nVal"
+      "name": null,
+      "type": "int"
+     },
+     {
+      "name": null,
+      "type": "int"
      }
     ],
-    "varargs": false,
-    "pending": false
+    "pending": false,
+    "return": "BOOL",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+  },
+  "0x00450990": {
+   "evidence_level": "chain_unified",
+   "flags": [
+    "override"
+   ],
+   "flags_evidence": "同名+同归一签名(int,unsignedint,int)+基槽0x00445d10(UIWnd)注解签名匹配 2026-11-17 机械推导",
+   "name": "OnMessage",
+   "name_note": " | C9sig链统一20261117→int __thiscall(int nVal, unsigned int nVal2, int nVal3): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
+   "ordinal": 6,
+   "override_of": "0x00445d10",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nVal",
+      "type": "int"
+     },
+     {
+      "name": "nVal2",
+      "type": "unsigned int"
+     },
+     {
+      "name": "nVal3",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un"
+  },
+  "0x00483280": {
+   "evidence_level": "unverified",
+   "name": "DestroyStatics",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x00483300": {
+   "evidence_level": "unverified",
+   "name": "DestroyFrames",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
+  },
+  "0x0052dd60": {
+   "evidence_level": "unverified",
+   "name": "ResetState",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   }
+  },
+  "0x0052de00": {
+   "evidence_level": "unverified",
+   "name": "ResetAllState",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "int",
+    "varargs": false
+   }
+  },
+  "0x0052e820": {
+   "evidence_level": "unverified",
+   "name": "CheckProgress",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nVal",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "char",
+    "varargs": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(CheckProgress): int(char,int); 原注解无"
   }
  },
+ "name": "UILoadingFrm",
+ "note": " | C8源模型修正20261121: dtor对翻转——删除式0x00450770→declaration_only, 完全形0x00450790→定义源(体织入stage1剥)",
  "vtables": [
   {
    "addr": "0x0056b100",
@@ -259,21 +275,5 @@
     }
    ]
   }
- ],
- "base_size": 72,
- "bases": [
-  {
-   "name": "UIFrameWnd",
-   "offset": 0
-  }
- ],
- "note": " | C8源模型修正20261121: dtor对翻转——删除式0x00450770→declaration_only, 完全形0x00450790→定义源(体织入stage1剥)",
- "known_methods": {
-  "UILoadingFrm": {
-   "name": "UILoadingFrm",
-   "signature": "void __thiscall ()",
-   "address": "0x00450710",
-   "source": "manual:N13b 消解 20261122——语料限定引用 UILoadingFrm, 注解 methods 直通依赖显式化为 known_methods 记录"
-  }
- }
+ ]
 }

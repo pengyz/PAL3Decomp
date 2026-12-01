@@ -1,0 +1,240 @@
+{
+ "meta": {
+  "task": "#132",
+  "task_id": "tsk_01M8M1SFHZMVVXDBWY8W7S",
+  "title": "MUIDialog 尺寸修正落地设计：1288 vs 1384 直证状态 + 与 UIMap 类关系互校（零落地）",
+  "date": "2026-12-01",
+  "claim_revision": 2,
+  "scope": "只读设计：只回答 MUIDialog 1288/1384 的直证状态、能否落地、需同步类；不写注解、不跑管线",
+  "annotations_sha256": "1158f71d78f52055e956ace6dfa5d12943d967d8ae87d794d855186528a6347a",
+  "verdict": "不可落地：1288(0x508) 被 PAL3 指令直接否证；1384(0x568) 只有 PDB+间距+PDB 尾序三类旁证，缺 0x558..0x567 的实例访问直证；需先补「tail28 直证」这一条探针"
+ },
+ "current": {
+  "binary_size": 1288,
+  "hex": "0x508",
+  "pdb_size": 1384,
+  "diff": 96,
+  "member_count": 11,
+  "last_member": {
+   "offset": "0x3d0",
+   "name": "pCallbackVtable2"
+  },
+  "note": "0x3d4..0x508 本身已是未声明空洞；PDB 尾段 0x538 Lacune/0x53c m_type/0x540 m_getMsg/0x544 dft_W/0x548 dft_H/0x54c m_IsModel/0x54d m_isDoModel/0x550 m_xOffset/0x554 m_yOffset/0x558 _m_timeMgr(12B)/0x564 _m_canEndDlg/0x565 _haveSound，+1 对齐到 0x568"
+ },
+ "direct_evidence": {
+  "count": 4,
+  "rows": [
+   {
+    "va": "0x4a1623",
+    "bytes": "8a 86 54 05 00 00",
+    "disasm": "mov al,BYTE PTR [esi+0x554]",
+    "owner": "MUIDialog::InvokeCallback(0x4a1620,159B,identity)",
+    "level": "A",
+    "role": "读 m_yOffset ⇒ 下界 0x555，4 对齐 0x558=1368"
+   },
+   {
+    "va": "0x4a1641",
+    "bytes": "8b 86 2c 05 00 00",
+    "disasm": "mov eax,DWORD PTR [esi+0x52c]",
+    "owner": "MUIDialog::InvokeCallback",
+    "level": "A",
+    "role": "读 0x52c"
+   },
+   {
+    "va": "0x4a16aa",
+    "bytes": "c6 86 3d 05 00 00 00",
+    "disasm": "mov BYTE PTR [esi+0x53d],0x0",
+    "owner": "MUIDialog::InvokeCallback",
+    "level": "A",
+    "role": "写 0x53d"
+   },
+   {
+    "va": "0x4a16b1",
+    "bytes": "c6 86 3c 05 00 00 00",
+    "disasm": "mov BYTE PTR [esi+0x53c],0x0",
+    "owner": "MUIDialog::InvokeCallback",
+    "level": "A",
+    "role": "写 0x53c"
+   }
+  ],
+  "lower_bound": {
+   "value": 1368,
+   "why": "0x554 BYTE 读 ⇒ 至少 0x555，按 4 对齐 0x558=1368"
+  },
+  "no_alloc": {
+   "push_0x568": 0,
+   "push_0x508": 0,
+   "meaning": "MUIDialog 无 heap 分配立即数，不能靠 new 钉 size"
+  },
+  "tail28_probe": {
+   "result": 0,
+   "scope": "对 22 个按值内联起点的 +0x558/+0x565 操作数全库扫，0 命中",
+   "meaning": "0x558..0x567 无 A 级访问，1368 与 1384 在机器码上不可区分"
+  }
+ },
+ "inline_impact": {
+  "members": 22,
+  "classes": 8,
+  "rows": [
+   {
+    "class": "CG_UI",
+    "offsets": [
+     "0x28c8",
+     "0x2e30",
+     "0x3398",
+     "0x3900",
+     "0x3e68",
+     "0x43d0",
+     "0x4938"
+    ],
+    "diffs": [
+     "0x568",
+     "0x568",
+     "0x568",
+     "0x568",
+     "0x568",
+     "0x568"
+    ]
+   },
+   {
+    "class": "Comp_DonateUI",
+    "offsets": [
+     "0x9d78",
+     "0xa2e0",
+     "0xa848"
+    ],
+    "diffs": [
+     "0x568",
+     "0x568"
+    ]
+   },
+   {
+    "class": "MagicUI",
+    "offsets": [
+     "0xb964",
+     "0x2c550",
+     "0x2cab8"
+    ],
+    "diffs": [
+     "0x20bec",
+     "0x568"
+    ]
+   },
+   {
+    "class": "MainEquipUI",
+    "offsets": [
+     "0x1564",
+     "0x2f5b0"
+    ],
+    "diffs": [
+     "0x2e04c"
+    ]
+   },
+   {
+    "class": "UIChatRest",
+    "offsets": [
+     "0x780",
+     "0xcc4",
+     "0x11f0",
+     "0x171c"
+    ],
+    "diffs": [
+     "0x544",
+     "0x52c",
+     "0x52c"
+    ]
+   },
+   {
+    "class": "UIBigMap",
+    "offsets": [
+     "0x1b78"
+    ],
+    "diffs": []
+   },
+   {
+    "class": "TaskBookUI",
+    "offsets": [
+     "0xfec"
+    ],
+    "diffs": []
+   },
+   {
+    "class": "PropUI",
+    "offsets": [
+     "0x5088"
+    ],
+    "diffs": []
+   }
+  ],
+  "reading": "CG_UI 6 对（注解偏移）、Comp_DonateUI 2 对、MagicUI 1 对连续内联间距都=0x568=1384 ⇒ 支持 1384 为上界；UIChatRest 3 对间距 1324/1348<1384 ⇒ 该类的 MUIDialog 偏移与 1288/1384 都不自洽，若改 1384 必须先修 UIChatRest"
+ },
+ "uimap_crosscheck": {
+  "question": "1288(MUIDialog) 与 #127/#129 的 1208(UIMap 族/UIListBox) 是否同一类或存在继承/内联关系",
+  "answer": "不是同一类。1208=UIListBox（vtable 0x56ad40，ctor 0x43dfc0，#129 §1:18）；1288=MUIDialog（bases UIDialog 72）。UIMap 是第三类：size152、bases UIWnd(68)，与 MUIDialog 无继承/内联关系。",
+  "evidence": [
+   "docs/audit/2026-12-01-uimap-size-adjudication.md:18（0x56ad40=UIListBox 1208）",
+   "docs/audit/2026-12-01-uilistbox-1288-evidence.md:13（stride 0x4B8/0x4BC<0x508）",
+   "data/annotations/structs/UIMap.json：binary_size152、bases UIWnd"
+  ]
+ },
+ "landing": {
+  "decision": "不可落地（需先裁 tail28）",
+  "if_later_1384": {
+   "sync": [
+    {
+     "class": "MUIDialog",
+     "now": 1288,
+     "new": 1384,
+     "basis": "0x568 尾段闭合"
+    },
+    {
+     "class": "UIChatRest",
+     "now": "成员 0x780/0xcc4/0x11f0/0x171c",
+     "new": "需重排 Δ+96",
+     "basis": "间距 0x52c/0x544<0x568，不自洽"
+    }
+   ]
+  },
+  "missing_probe": {
+   "id": "P-MD-1",
+   "form": "找对 MUIDialog 实例 +0x558..+0x567 的访问（m_timeMgr 12B / _haveSound），或 push 0x568 后接 ctor",
+   "where": "asm/pal3/_disasm_cache.json；已知内联起点 22 个 +0x558/+0x565 全库扫"
+  }
+ },
+ "rollback": {
+  "lock_sha": "data/annotations/structs/MUIDialog.json 当前 sha256=1158f71d78f52055e956ace6dfa5d12943d967d8ae87d794d855186528a6347a",
+  "note": "落地前记录；回滚=恢复该 sha"
+ },
+ "zero_change": "未改 data/annotations/structs；未跑 apply/export/codegen/probe/match",
+ "repro_commands": [
+  "objdump -d -M intel --start-address=0x4a1620 --stop-address=0x4a16bf original/PAL3.exe | grep -E '0x5[0-9a-f]{2}'",
+  "objdump -d -M intel original/PAL3.exe | grep -cE 'push\\s+0x(568|508)\\b'   # 期望 0",
+  "objdump -d -M intel --start-address=0x527130 --stop-address=0x527240 original/PAL3.exe  # 0x1340/0x3ab8 访问"
+ ],
+ "non_binary_evidence": [
+  {
+   "kind": "PDB",
+   "claim": "PAL3A PDB MUIDialog=1384、24 成员，尾段 0x538..0x565，+1 对齐 0x568",
+   "level": "B",
+   "why": "PDB 是 PAL3A，不是 PAL3 直证"
+  },
+  {
+   "kind": "stride",
+   "claim": "CG_UI 6 对、Comp_DonateUI 2 对、MagicUI 1 对连续 MUIDialog 内联间距=0x568=1384",
+   "level": "B",
+   "why": "间距=size+尾部填充，是上界；且偏移来自注解，非机器码"
+  },
+  {
+   "kind": "closure",
+   "claim": "1368+16pad=1384；PDB 尾字段 _haveSound@0x565 后按4对齐到0x568",
+   "level": "B",
+   "why": "算术闭合不等于直证"
+  }
+ ],
+ "identity_risk": {
+  "row": "function_identity.json 0x00527130 ann_class=MUIDialog size=255",
+  "observation": "该函数体访问 [esi+0x3ab8]/[esi+0x1340]/[esi+0x134c]，远超 1384，与 MUIDialog 尺寸矛盾",
+  "judgement": "要么该 identity 归属误判，要么 MUIDialog 远大于 1384；两种都不改变 1288 已被 0x554 否证，但不能用这条 identity 作尺寸证据",
+  "action": "交 #132 复核定归属（列风险，不改 identity 文件）"
+ }
+}

@@ -1,0 +1,345 @@
+{
+ "schema": "magicui-holes/v2",
+ "class_": "MagicUI",
+ "source": "data/status/struct_holes_20261125.json",
+ "registry": {
+  "size": 267300,
+  "members": 76,
+  "hole_bytes": 44652,
+  "total_holes": 16
+ },
+ "summary": {
+  "modelable_array": 0,
+  "modelable_struct": 10,
+  "insufficient": 6
+ },
+ "benefit_total": 8800,
+ "holes": [
+  {
+   "hole": "0x25d8",
+   "start": 9688,
+   "end": 42308,
+   "bytes": 32620,
+   "prev": {
+    "offset": 588,
+    "name": "m_RoleSkill",
+    "type": "SkillData[7][5]"
+   },
+   "next": {
+    "offset": 42308,
+    "name": "pStateUI",
+    "type": "StateUI *"
+   },
+   "tri_state": "insufficient",
+   "access_kind": "读写",
+   "evidence": "类内 `MagicUI_UpdateViewListItemsvoid_0048b8f0.json`: `v67 += 75; ... v76 += 75;`（dword，循环 8 次）⇒ SkillData 二进制步长 300B；35 元素仅 10,500B，不能解释 32,620B",
+   "benefit_bytes": 0
+  },
+  {
+   "hole": "0xbe6c",
+   "start": 48748,
+   "end": 48844,
+   "bytes": 96,
+   "prev": {
+    "offset": 47460,
+    "name": "m_DlgEx",
+    "type": "MUIDialog"
+   },
+   "next": {
+    "offset": 48844,
+    "name": "m_btnPar",
+    "type": "UIParticle[16][7]"
+   },
+   "tri_state": "modelable_struct",
+   "access_kind": "00",
+   "evidence": "无类内位移访问；B 级：相邻 MUIDialog 间距 1384、跨类 6 类重复（Comp_DonateUI/MainEquipUI/CG_UI）",
+   "benefit_bytes": 96
+  },
+  {
+   "hole": "0x1be4c",
+   "start": 114252,
+   "end": 115148,
+   "bytes": 896,
+   "prev": {
+    "offset": 48844,
+    "name": "m_btnPar",
+    "type": "UIParticle[16][7]"
+   },
+   "next": {
+    "offset": 115148,
+    "name": "m_btnPar2",
+    "type": "UIParticle[16][7]"
+   },
+   "tri_state": "insufficient",
+   "access_kind": "取址",
+   "evidence": "类内 `MagicUI_InitUILayoutint_0048a390.json`: `v6=8; do { sub_445E50((int)v5); v5 += 344; --v6; }` ⇒ 344 vs 注解间距 592 冲突",
+   "benefit_bytes": 0
+  },
+  {
+   "hole": "0x2c14c",
+   "start": 180556,
+   "end": 181452,
+   "bytes": 896,
+   "prev": {
+    "offset": 115148,
+    "name": "m_btnPar2",
+    "type": "UIParticle[16][7]"
+   },
+   "next": {
+    "offset": 181452,
+    "name": "m_btnParRc",
+    "type": "tagRECT[7]"
+   },
+   "tri_state": "insufficient",
+   "access_kind": "取址",
+   "evidence": "同 H02（同一 344B 粒子循环）",
+   "benefit_bytes": 0
+  },
+  {
+   "hole": "0x2ca58",
+   "start": 182872,
+   "end": 182968,
+   "bytes": 96,
+   "prev": {
+    "offset": 181584,
+    "name": "m_Dlg",
+    "type": "MUIDialog"
+   },
+   "next": {
+    "offset": 182968,
+    "name": "m_Msg",
+    "type": "MUIDialog"
+   },
+   "tri_state": "modelable_struct",
+   "access_kind": "00",
+   "evidence": "无类内位移访问；B 级：m_Dlg→m_Msg 间距 1384",
+   "benefit_bytes": 96
+  },
+  {
+   "hole": "0x2cfc0",
+   "start": 184256,
+   "end": 184352,
+   "bytes": 96,
+   "prev": {
+    "offset": 182968,
+    "name": "m_Msg",
+    "type": "MUIDialog"
+   },
+   "next": {
+    "offset": 184352,
+    "name": "m_DlgMsg",
+    "type": "DLG_MSG"
+   },
+   "tri_state": "modelable_struct",
+   "access_kind": "00",
+   "evidence": "无类内位移访问；B 级：m_Msg→m_DlgMsg 间距 1384",
+   "benefit_bytes": 96
+  },
+  {
+   "hole": "0x329e4",
+   "start": 207332,
+   "end": 208132,
+   "bytes": 800,
+   "prev": {
+    "offset": 186672,
+    "name": "m_Role",
+    "type": "m_RoleState[5]"
+   },
+   "next": {
+    "offset": 208132,
+    "name": "m_Ctrlbtn",
+    "type": "UIButton[7]"
+   },
+   "tri_state": "insufficient",
+   "access_kind": "读写",
+   "evidence": "类内 `0x48a141 mov DWORD PTR [esi+0x323d8],edi` = m_Role[4].m_F.m_mouseoff；按 4132 步长闭合（0x2d930+4×4132+0x98c+0x8c），若 4292 应为 0x32658 ⇒ 800B 不是 m_RoleState 尾部",
+   "benefit_bytes": 0
+  },
+  {
+   "hole": "0x336b4",
+   "start": 210612,
+   "end": 211828,
+   "bytes": 1216,
+   "prev": {
+    "offset": 210540,
+    "name": "ml_SpeList",
+    "type": "UIListBox"
+   },
+   "next": {
+    "offset": 211828,
+    "name": "ml_FengList",
+    "type": "UIListBox"
+   },
+   "tri_state": "modelable_struct",
+   "access_kind": "读写",
+   "evidence": "类内 `0x48b2f4 mov edx,[esi+0x33d48]`、`0x48b2fa/0x48b311/0x48b323/0x48b335 lea ecx,[esi+0x33d48/0x33c18/0x33cb0/0x33de0]`（= ml_FengList +0x1D4/+0xA4/+0x13C/+0x26C，均在 1288 内、72 外）",
+   "benefit_bytes": 1216
+  },
+  {
+   "hole": "0x33bbc",
+   "start": 211900,
+   "end": 213116,
+   "bytes": 1216,
+   "prev": {
+    "offset": 211828,
+    "name": "ml_FengList",
+    "type": "UIListBox"
+   },
+   "next": {
+    "offset": 213116,
+    "name": "ml_LeiList",
+    "type": "UIListBox"
+   },
+   "tri_state": "modelable_struct",
+   "access_kind": "读写",
+   "evidence": "同 H07（0x508 连续排布 + 上述类内位移覆盖 ml_LeiList 段）",
+   "benefit_bytes": 1216
+  },
+  {
+   "hole": "0x340c4",
+   "start": 213188,
+   "end": 214404,
+   "bytes": 1216,
+   "prev": {
+    "offset": 213116,
+    "name": "ml_LeiList",
+    "type": "UIListBox"
+   },
+   "next": {
+    "offset": 214404,
+    "name": "ml_ShuiList",
+    "type": "UIListBox"
+   },
+   "tri_state": "modelable_struct",
+   "access_kind": "读写",
+   "evidence": "同 H07",
+   "benefit_bytes": 1216
+  },
+  {
+   "hole": "0x345cc",
+   "start": 214476,
+   "end": 215692,
+   "bytes": 1216,
+   "prev": {
+    "offset": 214404,
+    "name": "ml_ShuiList",
+    "type": "UIListBox"
+   },
+   "next": {
+    "offset": 215692,
+    "name": "ml_HuoList",
+    "type": "UIListBox"
+   },
+   "tri_state": "modelable_struct",
+   "access_kind": "读写",
+   "evidence": "同 H07",
+   "benefit_bytes": 1216
+  },
+  {
+   "hole": "0x34ad4",
+   "start": 215764,
+   "end": 216980,
+   "bytes": 1216,
+   "prev": {
+    "offset": 215692,
+    "name": "ml_HuoList",
+    "type": "UIListBox"
+   },
+   "next": {
+    "offset": 216980,
+    "name": "ml_TuList",
+    "type": "UIListBox"
+   },
+   "tri_state": "modelable_struct",
+   "access_kind": "读写",
+   "evidence": "同 H07",
+   "benefit_bytes": 1216
+  },
+  {
+   "hole": "0x34fdc",
+   "start": 217052,
+   "end": 218268,
+   "bytes": 1216,
+   "prev": {
+    "offset": 216980,
+    "name": "ml_TuList",
+    "type": "UIListBox"
+   },
+   "next": {
+    "offset": 218268,
+    "name": "ml_SuangList",
+    "type": "UIListBox"
+   },
+   "tri_state": "modelable_struct",
+   "access_kind": "读写",
+   "evidence": "同 H07",
+   "benefit_bytes": 1216
+  },
+  {
+   "hole": "0x354e4",
+   "start": 218340,
+   "end": 219556,
+   "bytes": 1216,
+   "prev": {
+    "offset": 218268,
+    "name": "ml_SuangList",
+    "type": "UIListBox"
+   },
+   "next": {
+    "offset": 219556,
+    "name": "m_TopFrame",
+    "type": "UIStatic"
+   },
+   "tri_state": "modelable_struct",
+   "access_kind": "读写",
+   "evidence": "同 H07",
+   "benefit_bytes": 1216
+  },
+  {
+   "hole": "0x3b614",
+   "start": 243220,
+   "end": 243540,
+   "bytes": 320,
+   "prev": {
+    "offset": 219860,
+    "name": "m_parRainbow",
+    "type": "UIParticle[8][5]"
+   },
+   "next": {
+    "offset": 243540,
+    "name": "m_parRise",
+    "type": "UIParticle[8][5]"
+   },
+   "tri_state": "insufficient",
+   "access_kind": "取址",
+   "evidence": "同 H02（344B 步长与 592 冲突）",
+   "benefit_bytes": 0
+  },
+  {
+   "hole": "0x41294",
+   "start": 266900,
+   "end": 267220,
+   "bytes": 320,
+   "prev": {
+    "offset": 243540,
+    "name": "m_parRise",
+    "type": "UIParticle[8][5]"
+   },
+   "next": {
+    "offset": 267220,
+    "name": "m_parRc",
+    "type": "tagRECT[5]"
+   },
+   "tri_state": "insufficient",
+   "access_kind": "取址",
+   "evidence": "同 H14",
+   "benefit_bytes": 0
+  }
+ ],
+ "reconciliation": {
+  "prior_audit": "docs/audit/2026-11-30-magicui-holes.md",
+  "prior_summary": "0/10/6",
+  "adopted": true,
+  "note": "本卡首版 0/16/0 的「缺口÷元素数」算式被类内机器码否证，撤回；结论回到与旧审计一致的 0/10/6"
+ }
+}

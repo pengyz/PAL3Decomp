@@ -1,0 +1,34 @@
+{
+ "name": "gbBinkVideo",
+ "binary_size": 1835912,
+ "known_members": {
+  "0x4": {
+   "name": "m_pos",
+   "type": "tagPOINT",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0xc": {
+   "name": "m_hBink",
+   "type": "BINK *",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x10": {
+   "name": "m_Cpk",
+   "type": "CPK",
+   "source": "annotation | 双CPK视频包(ctor直证+算术闭合)",
+   "evidence_level": "binary_layout_closure"
+  },
+  "0xe01cc": {
+   "name": "m_Cpk2",
+   "type": "CPK",
+   "source": "annotation | 双CPK第二分包(尺寸闭合直证)",
+   "evidence_level": "binary_layout_closure"
+  }
+ },
+ "methods": {},
+ "note": "布局定性20261120: Bink视频播放器(双CPK分包管理器), 尺寸精确闭合 0xE01CC+0xE01BC=0x1C0388✓✓, 结构完整非缺口",
+ "source": " | [Wave1 考据 2026-11-25] 三面证据: ①??0gbBinkVideo@@ 在 IDB 零命中(11-24 全量重初始化丢失未入注解的改名——m_Cpk 注记'ctor直证+算术闭合'系旧 IDB 时代证据) ②语料零引用(仅生成头自身) ③binary_size 1.8MB=0x10+双 CPK(0xE01BC×2)算术形自洽但差 2048B 待精考。结论: 捏造嫌疑降级为'证据链断裂待重续'——下步工厂链重取证(视频播放调用面/CPK 双实例接收者)。 | [W1 第四孪生发现 2026-11-25] g_ScreenMode@0xa3a7d8 单例被三名字瓜分: gbBinkVideo/CScreenMode(69 方法散布 0x40eb10-0x5694f0=垃圾罐型历史归属, ProcessGameMode/SetTooltipText/SetProgress 等 UI 方法混入)+SoundMgr(2 方法 InitCPK/PlayCPKStream, CPK 音频语义)+gbBinkVideo(0 方法, 双 CPK 1.8MB 发明尺寸)。语料同址双人格实锤: PAL3.cpp L234 (SoundMgr*)&g_ScreenMode->InitCPK vs L350-353 (CScreenMode*)&g_ScreenMode->PlayVideo(CreateDevice(\"movie\\\\logo.bik\"))/GetHeight/GetWidth/SetViewport。语义同源=BINK 视频+CPK 媒体管理器单例(vtable=CPK 系 B9 旧证)。=SystemUI/Scene/UISystem 三孪生案第四组。定谳战役待开: 逐方法接收者证据+三名字合并(媒体管理器单一真值源)。",
+ "_doc": "[退役归档 2026-11-25] 第四孪生合并: gbBinkVideo 名退役。三面证据(0 ctor mangle/语料零引用/成员 unverified)+同例语义(媒体管理器)已由 CScreenMode 承接。其双 CPK 布局主张(0x10 CPK×2)与接收者证据(CPK@0=InitPackFiles 基址)矛盾, 成员视为 stale 未采信。若后续视频播放面取证需要, 从本归档恢复考据。"
+}

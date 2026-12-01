@@ -1388,3 +1388,150 @@
 | `MainEquipUI::CreateUI` | inline | `char` | 16 | non_class_hint | `(*(void (**)(char *, char *, int *, MainEquipUI *))(*(_DWORD *)&this->me_Role[1].m_RoleAtt[7].m_text[4] + 16))( &this->me_Role[1].m_RoleAtt[7].m_text[4], byte_A00602, &v75, this)` |
 | `MainEquipUI::HandleMessage` | inline | `gbTexture` | 24 | self_arg_mismatch | `(*(int (**)(gbTexture *, int, _DWORD, _DWORD))(*(_DWORD *)&v41->gbRefObject + 24))( v41, 1000, 0, 0)` |
 | `TaskBookUI::CreateEntry` | vftable_local | `_BYTE` | 16 | non_class_hint | `(*(void (**)(_BYTE *, _DWORD, int *, TaskBookUI *))(v9 + 16))( &this->m_btnPar2[13][4].m_isSubA, 0, &v43, this)` |
+| `UITitle_ArcSave::InitEquipScreen` | inline | `UIFrameContainer` | 16 | self_arg_mismatch | `(*(void (**)(UIFrameContainer *, int, int *, UITitle_ArcSave *))(*(_DWORD *)&this->m_unk_0x118.UIWnd + 16))( &this->m_unk_0x118, 1025, &v23, this)` |
+| `UITitle_ArcSave::InitEquipScreen` | inline | `_BYTE` | 28 | non_class_hint | `(*(void (**)(_BYTE *, int, int *, UITitle_ArcSave *, char *, _DWORD, int))(*(_DWORD *)&this->m_unk_0x378[344] + 28))( &this->m_unk_0x378[344], 1028, &a2, this, aSubgameHocksho_0, 0` |
+| `UITitle_ArcSave::InitEquipScreen` | vftable_local | `_BYTE` | 28 | non_class_hint | `(*(void (**)(_BYTE *, int, int *, UITitle_ArcSave *, char *, _DWORD, int))(v13 + 28))( this->m_unk_0x378, 1027, &a2, this, aSubgameHocksho_0, 0, v12)` |
+| `UITitle_YXXX::Init` | inline | `UIFrameContainer` | 16 | self_arg_mismatch | `(*(void (**)(UIFrameContainer *, int, _DWORD *, UITitle_YXXX *))(*(_DWORD *)&this->m_frame.UIWnd + 16))( &this->m_frame, -1430519792, v8, this)` |
+| `UITitle_YXXX::Init` | inline | `UIButton` | 28 | self_arg_mismatch | `(*(void (**)(UIButton *, int, _DWORD *, UITitle_YXXX *, char *, _DWORD, int))(*(_DWORD *)&m_buttons->UIWnd + 28))( m_buttons, *v6, v8, this, aSubgameHocksho_0, 0, 1)` |
+| `UITitle_YXXX::Init` | inline | `PalScript` | 28 | no_idb_vtbl_struct | `(*(void (**)(PalScript *, int, _DWORD *, UITitle_YXXX *, char *, _DWORD, int))(*(_DWORD *)m_unk_0x2e0 + 28))( m_unk_0x2e0, *v6, v8, this, aSubgameHocksho_0, 0, 1)` |
+| `ChoseCompose::Init` | inline | `UIButton::UIBUTTON_STATE` | 24 | no_vtables_declaration | `(*(void (**)(UIButton::UIBUTTON_STATE, int, _DWORD, _DWORD))(*(_DWORD *)v6 + 24))(v6, 1000, 0, 0)` |
+| `MainEquipUI::InitMainEquipUI` | vftable_local | `_BYTE` | 28 | non_class_hint | `(*(void (**)(_BYTE *, int, int *, MainEquipUI *, char *, _DWORD, int))(v38 + 28))( &this->me_Role[2].m_EquipAdorn2.m_bBigFont, 4372, &v63, this, aUiGamemainuiMu_0, 0, v36)` |
+| `MainEquipUI::CreateFromData` | inline | `UIStatic` | 28 | self_arg_mismatch | `(*(void (**)(UIStatic *, char *, _DWORD *, MainEquipUI *, char *, int, int))(*(_DWORD *)&this->me_Role[4].m_RoleAtt[2].UIWnd + 28))( &this->me_Role[4].m_RoleAtt[2], &byte_A00403, v` |
+| `RoleStatePanel::Render` | inline | `_DWORD` | 4 | non_class_hint | `(*(void (**)(_DWORD))(*(_DWORD *)LODWORD(this->m_roles[4].m_WuLing[1].m_ratioh) + 4))(LODWORD(this->m_roles[4].m_WuLing[1].m_ratioh))` |
+| `RoleStatePanel::Render` | inline | `int` | 4 | non_class_hint | `(*(void (**)(int))(*(_DWORD *)this->m_roles[4].m_WuLing[1].m_align + 4))(this->m_roles[4].m_WuLing[1].m_align)` |
+| `RoleStatePanel::Render` | inline | `Parent_Data` | 4 | no_vtables_declaration | `(*(void (**)(Parent_Data *))(*(_DWORD *)this->m_roles[4].m_WuLing[1].m_fonttype + 4))(this->m_roles[4].m_WuLing[1].m_fonttype)` |
+| `RoleStatePanel::Update` | inline | `_DWORD` | 8 | non_class_hint | `(*(void (**)(_DWORD, int, int))(*(_DWORD *)LODWORD(this->m_roles[4].m_WuLing[1].m_ratioh) + 8))( LODWORD(this->m_roles[4].m_WuLing[1].m_ratioh), a2, a3)` |
+| `RoleStatePanel::Update` | inline | `int` | 8 | non_class_hint | `(*(void (**)(int, int, int))(*(_DWORD *)this->m_roles[4].m_WuLing[1].m_align + 8))( this->m_roles[4].m_WuLing[1].m_align, a2, a3)` |
+| `RoleStatePanel::Update` | inline | `Parent_Data` | 8 | no_vtables_declaration | `(*(void (**)(Parent_Data *, int, int))(*(_DWORD *)this->m_roles[4].m_WuLing[1].m_fonttype + 8))( this->m_roles[4].m_WuLing[1].m_fonttype, a2, a3)` |
+| `RoleStatePanel::HideAll` | inline | `int` | 12 | non_class_hint | `(*(void (**)(int))(*(_DWORD *)this->m_roles[4].m_WuLing[1].m_align + 12))(this->m_roles[4].m_WuLing[1].m_align)` |
+| `RoleStatePanel::HideAll` | inline | `float` | 20 | self_arg_mismatch | `(*(void (**)(float, int))(*(_DWORD *)LODWORD(m_ratiow) + 20))(_pal3_coerce_f32(LODWORD(m_ratiow)), 1)` |
+| `RoleStatePanel::HideAll` | inline | `Parent_Data` | 20 | no_vtables_declaration | `(*(void (**)(Parent_Data *, int))(*(_DWORD *)m_fonttype + 20))(m_fonttype, 1)` |
+| `CCBUI::HideAll` | inline | `UIStaticCB` | 20 | no_vtables_declaration | `(*(void (**)(UIStaticCB *, int))(*(_DWORD *)m_pTrickName + 20))(m_pTrickName, 1)` |
+| `PropUI::InitPlayerList` | inline | `_BYTE` | 16 | non_class_hint | `(*(void (**)(_BYTE *, int, _BYTE *, PropUI *))(*(_DWORD *)&this->m_MoneyRemark.m_unk_0x98[4] + 16))( &this->m_MoneyRemark.m_unk_0x98[4], 513, &this->m_MoneyRemark.m_mouseoff, this)` |
+| `UIRoleSelectDialog::Render` | inline | `UIWnd` | 4 | no_idb_vtbl_struct | `(*(void (**)(UIWnd *))(*(_DWORD *)v2 + 4))(v2)` |
+| `UIRoleSelectDialog::Update` | inline | `int` | 8 | self_arg_mismatch | `(*(void (__stdcall **)(int, int))(*(_DWORD *)&this->m_face[184 * v8 + 80] + 8))(arg0, a3)` |
+| `UISceneFrm::InitGameUI` | inline | `_BYTE` | 28 | non_class_hint | `(*(void (**)(_BYTE *, int, gbColorQuad *, UISceneFrm *, char *, _DWORD, int))(*(_DWORD *)this->m_face.m_state[1].m_unk_0x98 + 28))( this->m_face.m_state[1].m_unk_0x98, 8, p_m_wndco` |
+| `UISceneFrm::InitGameUI` | vftable_local | `_BYTE` | 16 | non_class_hint | `(*(int (**)(_BYTE *, int, _BYTE *, UISceneFrm *))(v5 + 16))( &this->m_map[92], 2, &this->m_map[24], this)` |
+| `UISceneFrm::InitGameUI` | inline | `_BYTE` | 16 | non_class_hint | `(*(int (**)(_BYTE *, int, _BYTE *, UISceneFrm *))(*(_DWORD *)&this->m_map[244] + 16))( &this->m_map[244], 2, &this->m_map[24], this)` |
+| `CCBControlWindow::CreateControls` | inline | `unsigned int` | 16 | non_class_hint | `(*(void (**)(unsigned int, int, int *, UIWnd *))(*(_DWORD *)v5[1].m_fontcolor.Color + 16))( v5[1].m_fontcolor.Color, 161, pRect, v5)` |
+| `CCBPanelSlot::ShowClipped_2` | vftable_local | `int` | 24 | self_arg_mismatch | `(*(void (__stdcall **)(int, int, _DWORD))(v2 + 24))(1000, a2, 0)` |
+| `RoleSystem::CheckScriptTrigger` | inline | `_DWORD` | 32 | non_class_hint | `(*(void (**)(_DWORD, _DWORD *))(*(_DWORD *)LODWORD(this->m_fDirY) + 32))(LODWORD(this->m_fDirY), v8)` |
+| `::Create_28` | inline | `IDirectInput8` | 12 | no_vtables_declaration | `(*(int (__stdcall **)(IDirectInput8 *, int *, IDirectInputDevice8 **, _DWORD))(*(_DWORD *)_this->m_lpDI + 12))( _this->m_lpDI, dword_573810, &_this->m_lpDIDMouse, 0)` |
+| `::Create_28` | inline | `IDirectInputDevice8` | 44 | no_vtables_declaration | `(*(void (__stdcall **)(IDirectInputDevice8 *, int *))(*(_DWORD *)*p_m_lpDIDMouse + 44))( *p_m_lpDIDMouse, dword_573C64)` |
+| `::Create_28` | inline | `IDirectInputDevice8` | 52 | no_vtables_declaration | `(*(void (__stdcall **)(IDirectInputDevice8 *, int, int))(*(_DWORD *)v7 + 52))(v7, hwnd, 5)` |
+| `::_thunk_vtbl8` | inline | `IDirectInputDevice8` | 32 | no_vtables_declaration | `(*(int (__stdcall **)(IDirectInputDevice8 *))(*(_DWORD *)m_lpDIDMouse + 32))(m_lpDIDMouse)` |
+| `::GRPinput` | inline | `IDirectInputDevice8` | 36 | no_vtables_declaration | `(*(int (__stdcall **)(IDirectInputDevice8 *, int, _BYTE *))(*(_DWORD *)_this->m_lpDIDKeyboard + 36))( _this->m_lpDIDKeyboard, 256, &_this->m_keyStates[270])` |
+| `::Update_34` | inline | `int` | 20 | non_class_hint | `(*(void (**)(int))(*(_DWORD *)g_nRenderMode + 20))(g_nRenderMode)` |
+| `::Render_21` | inline | `gbGfxManager` | 48 | no_vtables_declaration | `(*(void (**)(gbGfxManager *))(*(_DWORD *)gfxMgr->_tail_000 + 48))(gfxMgr)` |
+| `::Render_21` | inline | `gbGfxManager` | 52 | no_vtables_declaration | `(*(void (**)(gbGfxManager *))(*(_DWORD *)gfxMgr->_tail_000 + 52))(gfxMgr)` |
+| `::Render_21` | inline | `gbGfxManager` | 112 | no_vtables_declaration | `(*(void (**)(gbGfxManager *, int *))(*(_DWORD *)gfxMgr->_tail_000 + 112))(gfxMgr, &g_nPAL3_D8E488)` |
+| `::Render_21` | inline | `_DWORD` | 4 | non_class_hint | `(*(void (**)(_DWORD))(*(_DWORD *)LODWORD(g_fGameSpeed) + 4))(LODWORD(g_fGameSpeed))` |
+| `::Render_29` | inline | `unsigned int` | 16 | non_class_hint | `(*(void (**)(unsigned int, _DWORD))(*(_DWORD *)dword_C10CBC + 16))(dword_C10CBC, 0)` |
+| `::UpdateTimers` | inline | `int` | 4 | non_class_hint | `(*(int (**)(int))(*(_DWORD *)(_ESI + 56) + 4))(_ESI + 56)` |
+| `::LoadScene_1` | inline | `int` | 24 | non_class_hint | `(*(void (**)(int, _DWORD))(*(_DWORD *)_this->bkWndY + 24))(_this->bkWndY, 0)` |
+| `::RenderRole_0` | inline | `int` | 16 | non_class_hint | `(*(void (**)(int, _DWORD))(*(_DWORD *)_this->m_bcreateok + 16))(_this->m_bcreateok, 0)` |
+| `::RenderRole_0` | inline | `_DWORD` | 16 | non_class_hint | `(*(void (**)(_DWORD, _DWORD))(*(_DWORD *)LODWORD(v18.x) + 16))(LODWORD(v18.x), 0)` |
+| `::RenderRole_0` | inline | `_DWORD` | 16 | self_arg_mismatch | `(*(void (__cdecl **)(_DWORD))(*(_DWORD *)LODWORD(x) + 16))(0)` |
+| `::Op_Team` | inline | `UISceneMap` | 8 | self_arg_mismatch | `(*(void (**)(UISceneMap *, _DWORD, _DWORD))(*(_DWORD *)&g_UISceneMapDlg.UIWnd + 8))( &g_UISceneMapDlg, 0, 0)` |
+| `::Op_AddItem` | inline | `CCBItemWindow` | 8 | self_arg_mismatch | `(*(void (**)(CCBItemWindow *, _DWORD, _DWORD))(*(_DWORD *)&v4->UIWnd + 8))(v4, 0, 0)` |
+| `::_PalScriptAnimTimer_0` | inline | `_DWORD` | 20 | non_class_hint | `(*(void (**)(_DWORD, int))(*(_DWORD *)LODWORD(g_fGameSpeed) + 20))(LODWORD(g_fGameSpeed), 1)` |
+| `::OnMessage_26` | inline | `UIWnd` | 24 | no_idb_vtbl_struct | `(*(void (**)(UIWnd *, int, unsigned int, int))(*(_DWORD *)m_pfather + 24))( m_pfather, 1006, _this->m_id, Child)` |
+| `::Update_54` | inline | `UIWnd` | 24 | no_idb_vtbl_struct | `(*(void (**)(UIWnd *, int, unsigned int, int))(*(_DWORD *)m_pfather + 24))( m_pfather, 1006, _this->m_id, Child)` |
+| `::Update_54` | inline | `int` | 24 | self_arg_mismatch | `(*(void (__stdcall **)(int, unsigned int, int))(*(_DWORD *)v31 + 24))( 1008, _this->m_id, _this[15].m_childs.m_nSize)` |
+| `::Update_54` | vftable_local | `int` | 24 | self_arg_mismatch | `(*(void (__stdcall **)(int, unsigned int, int))(v21 + 24))(1007, _this->m_id, m_nSize)` |
+| `::GetChildCount_0` | inline | `gbGfxManager` | 8 | no_vtables_declaration | `(*(int (**)(gbGfxManager *, char *))(*(_DWORD *)gfxMgr->_tail_000 + 8))( gfxMgr, v1)` |
+| `::GetChildCount_0` | vftable_local | `gbGfxManager` | 8 | no_vtables_declaration | `(*(int (**)(gbGfxManager *, int))(v5 + 8))(gfxMgr, v6)` |
+| `::LoadResource_1` | vftable_local | `gbGfxManager` | 8 | no_vtables_declaration | `(*(int (**)(gbGfxManager *, int))(v5 + 8))(gfxMgr, v6)` |
+| `::LoadResource_1` | inline | `gbGfxManager` | 8 | no_vtables_declaration | `(*(int (**)(gbGfxManager *, _DWORD))(*(_DWORD *)gfxMgr->_tail_000 + 8))( gfxMgr, lpString)` |
+| `::LoadTexture_5` | vftable_local | `gbGfxManager` | 8 | no_vtables_declaration | `(*(int (**)(gbGfxManager *, int))(v5 + 8))(gfxMgr, v6)` |
+| `::LoadTexture_5` | inline | `gbGfxManager` | 8 | no_vtables_declaration | `(*(int (**)(gbGfxManager *, const char *))(*(_DWORD *)gfxMgr->_tail_000 + 8))( gfxMgr, pszName)` |
+| `::CreateFromTemplate_1` | vftable_local | `gbGfxManager` | 8 | no_vtables_declaration | `(*(int (**)(gbGfxManager *, int))(v7 + 8))(gfxMgr, v8)` |
+| `::CreateFromTemplate_1` | inline | `gbGfxManager` | 8 | no_vtables_declaration | `(*(int (**)(gbGfxManager *, CHAR *))(*(_DWORD *)gfxMgr->_tail_000 + 8))( gfxMgr, v3)` |
+| `::HitTest_0` | inline | `UIWnd` | 24 | no_idb_vtbl_struct | `(*(void (**)(UIWnd *, int, _DWORD, _DWORD))(*(_DWORD *)_this + 24))(_this, 1022, 0, 0)` |
+| `::SetRect_1` | inline | `UIWnd` | 24 | no_idb_vtbl_struct | `(*(int (**)(UIWnd *, int, _DWORD, _DWORD))(*(_DWORD *)_this + 24))(_this, 1022, 0, 0)` |
+| `::Destroy_30` | inline | `int` | 20 | non_class_hint | `(*(void (**)(int, int))(*(_DWORD *)v2 + 20))(v2, 1)` |
+| `::Init_12` | inline | `ChoseCompose` | 24 | self_arg_mismatch | `(*(void (**)(ChoseCompose *, int, int, _DWORD))(*(_DWORD *)&_this->UIWnd + 24))(_this, 1000, 1, 0)` |
+| `::Init_12` | inline | `int` | 24 | self_arg_mismatch | `(*(void (__stdcall **)(int, _DWORD, _DWORD))(*(_DWORD *)v3 + 24))(1000, 0, 0)` |
+| `::Init_12` | inline | `int` | 24 | non_class_hint | `(*(void (**)(int, int, _DWORD, _DWORD))(*(_DWORD *)v6 + 24))(v6, 1000, 0, 0)` |
+| `::Load_1` | inline | `SceneObj` | 24 | self_arg_mismatch | `(*(void (**)(SceneObj *, int, _DWORD, _DWORD))(*(_DWORD *)&m_pSceneObjRef->UIWnd + 24))( m_pSceneObjRef, 1000, 0, 0)` |
+| `::Load_1` | inline | `SceneObj` | 20 | self_arg_mismatch | `(*(void (**)(SceneObj *, int))(*(_DWORD *)&v12->UIWnd + 20))(v12, 1)` |
+| `::_init_44f8d0` | inline | `UISceneFrm` | 24 | self_arg_mismatch | `(*(void (**)(UISceneFrm *, int, int, _DWORD))(*(_DWORD *)&m_pUtil->UIWnd + 24))(m_pUtil, 1000, 1, 0)` |
+| `::Create_35` | inline | `gbGfxManager` | 8 | no_vtables_declaration | `(*(int (**)(gbGfxManager *, char *))(*(_DWORD *)gfxMgr->_tail_000 + 8))(gfxMgr, tex)` |
+| `::Create_26` | vftable_local | `char` | 16 | non_class_hint | `(*(void (**)(char *, int, char *, CJ_FindFile *))(v6 + 16))(&_this->m_fileName[100], 2, pData, _this)` |
+| `::Create_26` | inline | `char` | 16 | non_class_hint | `(*(void (**)(char *, int, char *, CJ_FindFile *))(*(_DWORD *)&_this->m_strRoot[272] + 16))( &_this->m_strRoot[272], 2, pData, _this)` |
+| `::IsVisible_2` | inline | `UIListBox` | 4 | self_arg_mismatch | `(*(int (**)(UIListBox *))(*(_DWORD *)&_this[18].UIWnd + 4))(_this + 18)` |
+| `::GetCellStateByte_0` | inline | `SaleUI` | 24 | self_arg_mismatch | `(*(int (**)(SaleUI *, int, int, _DWORD))(*(_DWORD *)&_this->UIWnd + 24))(_this, 1001, 262, 0)` |
+| `::ProcessMouseInput_0` | inline | `LineupUI` | 24 | self_arg_mismatch | `(*(void (**)(LineupUI *, int, int, _DWORD))(*(_DWORD *)&_this->UIWnd + 24))(_this, 1001, 822, 0)` |
+| `::Init_27` | inline | `UIFrameContainer` | 16 | self_arg_mismatch | `(*(void (**)(UIFrameContainer *, int, _DWORD *, UITitle_YXXX *))(*(_DWORD *)&_this->m_frame.UIWnd + 16))( &_this->m_frame, -1430519792, v8, _this)` |
+| `::Init_27` | inline | `PalScript` | 28 | no_idb_vtbl_struct | `(*(void (**)(PalScript *, int, _DWORD *, UITitle_YXXX *, char *, _DWORD, int))(*(_DWORD *)m_unk_0x2e0 + 28))( m_unk_0x2e0, *v6, v8, _this, aSubgameHocksho_0, 0, 1)` |
+| `::HandleKeyInput_0` | inline | `MainPropUI` | 24 | self_arg_mismatch | `(*(void (**)(MainPropUI *, int, char *, _DWORD))(*(_DWORD *)&_this->UIWnd + 24))( _this, 1001, &byte_A00323, 0)` |
+| `::Init_13` | inline | `st_Manager` | 16 | self_arg_mismatch | `(*(void (**)(st_Manager *, int, int *, EquipUI *))(*(_DWORD *)&_this->m_EquipData.m_Type + 16))( &_this->m_EquipData, 161, &v38, _this)` |
+| `::Init_13` | vftable_local | `_BYTE` | 16 | non_class_hint | `(*(void (**)(_BYTE *, int, int *, EquipUI *))(v6 + 16))(&_this->m_EquipData.m_Dicker + 151, 161, &v38, _this)` |
+| `::Init_13` | inline | `UIPushButton` | 16 | self_arg_mismatch | `(*(void (**)(UIPushButton *, int, _DWORD *, EquipUI *))(*(_DWORD *)&v9->UIWnd + 16))(v9, 161, v42, _this)` |
+| `::_SwordUI_0` | inline | `UI3DCtrl` | 12 | self_arg_mismatch | `(*(void (**)(UI3DCtrl *))(*(_DWORD *)&_this->m_Sword.UIWnd + 12))(&_this->m_Sword)` |
+| `::HandleNavigation_0` | inline | `UITitle_JDHY` | 24 | self_arg_mismatch | `(*(int (**)(UITitle_JDHY *, int, int *, _DWORD))(*(_DWORD *)&_this->UIWnd + 24))( _this, 1001, &byte_A00704, 0)` |
+| `::LoadTexture_2` | inline | `gbGfxManager` | 8 | no_vtables_declaration | `(*(int (**)(gbGfxManager *, char *))(*(_DWORD *)gfxMgr->_tail_000 + 8))( gfxMgr, m_szTexPath)` |
+| `::Begin_0` | inline | `int` | 4 | non_class_hint | `(*(void (**)(int, gbRenderEffect *))(*(_DWORD *)v5 + 4))(v5, _this->m_ptr_4)` |
+| `::Resolve_0` | inline | `_DWORD` | 228 | non_class_hint | `(*(void (__stdcall **)(_DWORD, int, int))(*(_DWORD *)LODWORD(gfxMgr[1].InvViewMatrix.xy) + 228))( LODWORD(gfxMgr[1].InvViewMatrix.xy), 168, 7)` |
+| `::Create_31` | inline | `gbGfxManager` | 84 | no_vtables_declaration | `(*(int (**)(gbGfxManager *, int *, int))(*(_DWORD *)gfxMgr->_tail_000 + 84))(gfxMgr, &v2, 1)` |
+| `::Create_31` | inline | `gbGfxManager` | 88 | no_vtables_declaration | `(*(void (**)(gbGfxManager *))(*(_DWORD *)gfxMgr->_tail_000 + 88))(gfxMgr)` |
+| `::Init_18` | inline | `float` | 28 | self_arg_mismatch | `(*(void (__stdcall **)(float, _DWORD *))(*(_DWORD *)LODWORD(xy) + 28))(_pal3_coerce_f32(LODWORD(xy)), v48)` |
+| `::Init_18` | inline | `_DWORD` | 92 | non_class_hint | `(*(int (__stdcall **)(_DWORD, int, int, int, _DWORD, int, int, char *, _DWORD))(*(_DWORD *)LODWORD(v2[1].InvViewMatrix.xy) + 92))( LODWORD(v2[1].InvViewMatrix.xy), 256, 256, 1, 0, ` |
+| `::Init_18` | inline | `float` | 268 | self_arg_mismatch | `(*(void (__stdcall **)(float, _DWORD, int, int))(*(_DWORD *)LODWORD(v9) + 268))( _pal3_coerce_f32(LODWORD(v9)), 0, 7, 1008981770)` |
+| `::Init_18` | inline | `_DWORD` | 104 | non_class_hint | `(*(int (__stdcall **)(_DWORD, int, int, int, int, char *, _DWORD))(*(_DWORD *)LODWORD(v2[1].InvViewMatrix.xy) + 104))( LODWORD(v2[1].InvViewMatrix.xy), 2800, 8, 514, 1, &v1->_tail_` |
+| `::Init_18` | vftable_local | `float` | 108 | self_arg_mismatch | `(*(int (__stdcall **)(float, int, int, int, _DWORD, char *, _DWORD))(v25 + 108))( _pal3_coerce_f32(LODWORD(v23)), 1200, 512, 101, 0, v24, 0)` |
+| `::Init_18` | inline | `int` | 44 | non_class_hint | `(*(int (__stdcall **)(int, _DWORD, _DWORD, _BYTE **, _DWORD))(*(_DWORD *)v26 + 44))(v26, 0, 0, &v41, 0)` |
+| `::Update_38` | inline | `BOOL` | 44 | non_class_hint | `(*(int (__stdcall **)(BOOL, _DWORD, _DWORD, float *, _DWORD))(*(_DWORD *)result + 44))( result, 0, 0, &fVal, 0)` |
+| `::Update_23` | inline | `_DWORD` | 148 | non_class_hint | `(*(void (__stdcall **)(_DWORD, _DWORD, _DWORD))(*(_DWORD *)LODWORD(gfxMgr[1].InvViewMatrix.xy) + 148))( LODWORD(gfxMgr[1].InvViewMatrix.xy), 0, LODWORD(_this[2].m_DefaultUVSet[5].e` |
+| `::Update_23` | inline | `_DWORD` | 172 | non_class_hint | `(*(void (__stdcall **)(_DWORD, _DWORD, _DWORD, int, int, int, _DWORD))(*(_DWORD *)LODWORD(gfxMgr[1].InvViewMatrix.xy) + 172))( LODWORD(gfxMgr[1].InvViewMatrix.xy), 0, 0, 3, -167772` |
+| `::Init_7` | inline | `CEffObj` | 48 | no_idb_vtbl_struct | `(*(void (**)(CEffObj *, int *))(*(_DWORD *)_this->m_spSlots[Effect].m_pEffect + 48))( _this->m_spSlots[Effect].m_pEffect, v8)` |
+| `::C2DSpark` | inline | `gbGfxManager` | 8 | no_vtables_declaration | `(*(int (**)(gbGfxManager *, char *))(*(_DWORD *)gfxMgr->_tail_000 + 8))( gfxMgr, &stru_5D550C.m_callbacks[5].szDesc[72])` |
+| `::C3DSpark` | inline | `gbGfxManager` | 8 | no_vtables_declaration | `(*(int (**)(gbGfxManager *, char *))(*(_DWORD *)gfxMgr->_tail_000 + 8))( gfxMgr, &stru_5D550C.m_callbacks[5].szDesc[72])` |
+| `::ProcShowFiveLineup` | inline | `_DWORD` | 1080 | self_arg_mismatch | `(***(void (****)(_DWORD, int))(*(_DWORD *)(v11 + 4) + 1080))(*(_DWORD *)(*(_DWORD *)(v11 + 4) + 1080), 1)` |
+| `::FormatItemResultText` | inline | `_DWORD` | 1096 | self_arg_mismatch | `(***(void (__stdcall ****)(_DWORD))(*(_DWORD *)(*(_DWORD *)&_this->UIWnd + 4) + 1096))(0)` |
+| `::FormatItemResultText` | inline | `_DWORD` | 1100 | self_arg_mismatch | `(***(void (__stdcall ****)(_DWORD))(*(_DWORD *)(*(_DWORD *)&_this->UIWnd + 4) + 1100))(0)` |
+| `::FormatItemResultText` | inline | `_DWORD` | 1092 | self_arg_mismatch | `(***(void (__stdcall ****)(_DWORD))(*(_DWORD *)(*(_DWORD *)&_this->UIWnd + 4) + 1092))(0)` |
+| `::FormatItemResultText` | inline | `_DWORD` | 1088 | self_arg_mismatch | `(***(void (__stdcall ****)(_DWORD))(*(_DWORD *)(*(_DWORD *)&_this->UIWnd + 4) + 1088))(0)` |
+| `::FormatItemResultText` | inline | `_DWORD` | 1104 | self_arg_mismatch | `(***(void (__stdcall ****)(_DWORD))(*(_DWORD *)(*(_DWORD *)&_this->UIWnd + 4) + 1104))(0)` |
+| `::FormatItemResultText` | inline | `_DWORD` | 1084 | self_arg_mismatch | `(***(void (__stdcall ****)(_DWORD))(*(_DWORD *)(*(_DWORD *)&_this->UIWnd + 4) + 1084))(0)` |
+| `::FormatItemResultText` | inline | `int` | 1084 | self_arg_mismatch | `(***(void (__stdcall ****)(int))(*(_DWORD *)(*(_DWORD *)&_this->UIWnd + 4) + 1084))(1)` |
+| `::CCBStageScene` | inline | `gbGfxManager` | 8 | no_vtables_declaration | `(*(int (**)(gbGfxManager *, char *))(*(_DWORD *)gfxMgr->_tail_000 + 8))( gfxMgr, asc_5DBFD0)` |
+| `::CCBStageShadow` | inline | `gbGfxManager` | 8 | no_vtables_declaration | `(*(int (**)(gbGfxManager *, char *))(*(_DWORD *)gfxMgr->_tail_000 + 8))( gfxMgr, asc_5DC254)` |
+| `::Reset_13` | inline | `UIProgressBar` | 16 | self_arg_mismatch | `(*(void (**)(UIProgressBar *, int, int *, CCBUI *))(*(_DWORD *)&v8->UIWnd + 16))(v8, 784, &v10, _this)` |
+| `::CreateButton_1` | inline | `unsigned int` | 16 | non_class_hint | `(*(void (**)(unsigned int, int, int, UIWnd *))(*(_DWORD *)v8[1].m_fontcolor.Color + 16))( v8[1].m_fontcolor.Color, 131, parent, v8)` |
+| `::CreateButton_1` | inline | `UIListBox` | 28 | self_arg_mismatch | `(*(void (**)(UIListBox *, int, int, UIWnd *, _DWORD, int, _DWORD))(*(_DWORD *)&(*p_m_id)->UIWnd + 28))( *p_m_id, *v11, parent, v8, 0, 1, 0)` |
+| `::AddTask_1` | inline | `UIWnd` | 16 | no_idb_vtbl_struct | `(*(void (**)(UIWnd *, int, tagUITask *, CCBUICtrl *))(*(_DWORD *)_this->_todo_48 + 16))( _this->_todo_48, 150, pTask, _this)` |
+| `::AddTask_1` | inline | `UIListBox` | 28 | self_arg_mismatch | `(*(void (**)(UIListBox *, int, tagUITask *, CCBUICtrl *, _DWORD, int, _DWORD))(*(_DWORD *)&(*todo_4C)->UIWnd + 28))( *todo_4C, *v6, pTask, _this, 0, 1, 0)` |
+| `::Create_2` | inline | `UIButton` | 28 | self_arg_mismatch | `(*(void (**)(UIButton *, int, tagRECT *, CCBControlWindow *, int, _DWORD))(*(_DWORD *)&v7->UIWnd + 28))( v7, nCtrlID, rc, _this, nDataIdx, 0)` |
+| `::Create_3` | inline | `UIStatic` | 16 | self_arg_mismatch | `(*(void (**)(UIStatic *, int, int *, CCBItemWindow *))(*(_DWORD *)&(*p_m_pBack)->UIWnd + 16))( *p_m_pBack, 232, pRect, _this)` |
+| `::Create_3` | inline | `UIPushButton` | 28 | self_arg_mismatch | `(*(void (**)(UIPushButton *, int, int *, CCBItemWindow *, int, _DWORD))(*(_DWORD *)&(*p_m_pButtonAttack)->UIWnd + 28))( *p_m_pButtonAttack, 214, pRect, _this, g_nUnkDataTable[22], ` |
+| `::Create_3` | inline | `int` | 28 | non_class_hint | `(*(void (**)(int, int, int *, CCBItemWindow *, int, _DWORD))(*(_DWORD *)*p_m_nActivePage + 28))( *p_m_nActivePage, 216, pRect, _this, g_nUnkDataTable[24], 0)` |
+| `::Create_3` | inline | `UIPushButton` | 16 | self_arg_mismatch | `(*(void (**)(UIPushButton *, int, int *, CCBItemWindow *))(*(_DWORD *)&(*p_m_pDescription)->UIWnd + 16))( *p_m_pDescription, g_nPropIDs_208[i], pRect, _this)` |
+| `::CCBParabolaWindow` | inline | `UIPushButton` | 16 | self_arg_mismatch | `(*(void (**)(UIPushButton *, int, int *, CCBParabolaWindow *))(*(_DWORD *)&(*p_m_wndcolor)->UIWnd + 16))( *p_m_wndcolor, 240, pnVal, _this)` |
+| `::CreateButton_0` | inline | `UIPushButton` | 16 | self_arg_mismatch | `(*(void (**)(UIPushButton *, int, int *, CCBMagicWindow *))(*(_DWORD *)&(*p_m_pBack)->UIWnd + 16))( *p_m_pBack, 272, ppButton, _this)` |
+| `::CreateButton_0` | inline | `UIScene` | 16 | self_arg_mismatch | `(*(void (**)(UIScene *, int, int *, CCBMagicWindow *))(*(_DWORD *)&(*v7)->UIWnd + 16))( *v7, g_nPropIDs_241[8], ppButton, _this)` |
+| `::CreateButton_0` | inline | `UIListBox` | 28 | self_arg_mismatch | `(*(void (**)(UIListBox *, int, int *, CCBMagicWindow *, char *, _DWORD))(*(_DWORD *)&(*m_pMagicList)->UIWnd + 28))( *m_pMagicList, g_nPropIDs_241[5], ppButton, _this, asc_5DF6F4, 0` |
+| `::CreateButton_0` | inline | `UIPushButton` | 28 | self_arg_mismatch | `(*(void (**)(UIPushButton *, int, int *, CCBMagicWindow *, char *, _DWORD))(*(_DWORD *)&(*v19)->UIWnd + 28))( *v19, g_nPropIDs_241[6], ppButton, _this, asc_5DF6D0, 0)` |
+| `::Create_8` | inline | `UIStatic` | 16 | self_arg_mismatch | `(*(void (**)(UIStatic *, int, int *, CCBSkillWindow *))(*(_DWORD *)&(*p_m_pBack)->UIWnd + 16))( *p_m_pBack, 513, pRect, _this)` |
+| `::Create_8` | inline | `UIPushButton` | 16 | self_arg_mismatch | `(*(void (**)(UIPushButton *, int, int *, CCBSkillWindow *))(*(_DWORD *)&(*p_right)->UIWnd + 16))( *p_right, 528, pRect, _this)` |
+| `::Create_8` | inline | `UIListBox` | 16 | self_arg_mismatch | `(*(void (**)(UIListBox *, int, int *, CCBSkillWindow *))(*(_DWORD *)&(*m_pSkillList)->UIWnd + 16))( *m_pSkillList, 547, pRect, _this)` |
+| `::Create_8` | inline | `gbTexture` | 16 | self_arg_mismatch | `(*(void (**)(gbTexture *, int, int *, CCBSkillWindow *))(*(_DWORD *)&(*p_m_pbktex)->gbRefObject + 16))( *p_m_pbktex, 544, pRect, _this)` |
+| `::Create_8` | inline | `unsigned int` | 16 | non_class_hint | `(*(void (**)(unsigned int, int, int *, CCBSkillWindow *))(*(_DWORD *)p_m_fontcolor->Color + 16))( p_m_fontcolor->Color, 517, pRect, _this)` |
+| `::Create_8` | inline | `LONG` | 16 | non_class_hint | `(*(void (**)(LONG, int, int *, CCBSkillWindow *))(*(_DWORD *)p_m_rect->left + 16))( p_m_rect->left, 529, pRect, _this)` |
+| `::Method_2` | inline | `CScreenMode` | 20 | self_arg_mismatch | `(*(void (**)(CScreenMode *, int))(*(_DWORD *)&m_pScreenMode->UIWnd + 20))(m_pScreenMode, 1)` |
+| `::Method_2` | inline | `char` | 20 | non_class_hint | `(*(void (**)(char *, int))(*(_DWORD *)m_pBattleSystem + 20))(m_pBattleSystem, 1)` |
+| `::Method_2` | inline | `PropUI` | 20 | self_arg_mismatch | `(*(void (**)(PropUI *, int))(*(_DWORD *)&m_pPropUI->UIWnd + 20))(m_pPropUI, 1)` |
+| `::Update_25` | inline | `CUtil` | 24 | self_arg_mismatch | `(*(void (**)(CUtil *, int, int, _DWORD))(*(_DWORD *)&_this->m_bCanWarp + 24))(_this, 1000, 1, 0)` |
+| `::Update_25` | inline | `CScreenMode` | 24 | self_arg_mismatch | `(*(void (**)(CScreenMode *, int, _DWORD, _DWORD))(*(_DWORD *)&m_pScreenMode->UIWnd + 24))( m_pScreenMode, 1000, 0, 0)` |
+| `::Update_25` | inline | `char` | 24 | non_class_hint | `(*(void (**)(char *, int, _DWORD, _DWORD))(*(_DWORD *)m_pBattleSystem + 24))( m_pBattleSystem, 1000, 0, 0)` |
+| `::Update_25` | inline | `int` | 24 | self_arg_mismatch | `(*(void (__stdcall **)(int, _DWORD, _DWORD))(*(_DWORD *)v9 + 24))(1000, 0, 0)` |
+| `::Update_25` | inline | `PropUI` | 24 | self_arg_mismatch | `(*(void (**)(PropUI *, int, _DWORD, _DWORD))(*(_DWORD *)&m_pPropUI->UIWnd + 24))( m_pPropUI, 1000, 0, 0)` |
+| `::Render_38` | inline | `UIPushButton` | 16 | self_arg_mismatch | `(*(void (**)(UIPushButton *, int, int *, UIEmote *))(*(_DWORD *)&v3->UIWnd + 16))( v3, *v20, &_this->m_sub48, _this)` |
+| `::LoadModel_1` | inline | `float` | 40 | self_arg_mismatch | `(*(void (**)(float, int))(*(_DWORD *)LODWORD(v4) + 40))(_pal3_coerce_f32(LODWORD(v4)), 3)` |
+| `::RenderWithStack_0` | inline | `_DWORD` | 16 | non_class_hint | `(*(void (**)(_DWORD, _DWORD))(*(_DWORD *)LODWORD(_this->time) + 16))(LODWORD(_this->time), 0)` |
+| `::Destroy_0` | inline | `float` | 20 | self_arg_mismatch | `(*(void (**)(float, int))(*(_DWORD *)LODWORD(rotate) + 20))(_pal3_coerce_f32(LODWORD(rotate)), 1)` |
+| `::Render_20` | inline | `int` | 16 | non_class_hint | `(*(void (**)(int, _DWORD))(*(_DWORD *)v6 + 16))(v6, 0)` |
+| `::_UIRenderObj` | inline | `gbGfxManager` | 104 | no_vtables_declaration | `(*(void (**)(gbGfxManager *, _DWORD))(*(_DWORD *)gfxMgr->_tail_000 + 104))(gfxMgr, v2)` |
+| `::gbFont_RenderString` | inline | `float` | 8 | non_class_hint | `(*(int (**)(float *))(*(_DWORD *)v26 + 8))(v26)` |
+| `::gbFont_RenderString` | inline | `int` | 16 | self_arg_mismatch | `(*(void (__stdcall **)(int *, _DWORD, _DWORD, int, int))(*(_DWORD *)v26 + 16))( &v28, LODWORD(v16), LODWORD(v17), 1176256512, 1176256512)` |
+| `::gbUIObject_SetCurrentIndex` | inline | `gbGfxManager` | 100 | no_vtables_declaration | `(*(int (**)(gbGfxManager *, _DWORD))(*(_DWORD *)gfxMgr->_tail_000 + 100))( gfxMgr, *(_DWORD *)(result + 4 * param_1))` |

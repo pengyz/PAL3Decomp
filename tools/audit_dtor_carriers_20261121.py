@@ -106,7 +106,7 @@ print('健康L1 %d | 曾L1丢 %d | 新L1 %d | 从未L1 %d' % (healthy, lost, gai
 f2, f3, f4, f5 = [], [], [], []
 for cls, forms in pop.items():
     dels, comps = forms['del'], forms['comp']
-    sup = lambda r: r['type'] == 'skip' or r['decl']
+    sup = lambda r: r['type'] in ('skip', 'exclude') or r['decl']
     if dels and comps and all(sup(r) for r in dels + comps):
         f2.append(cls)
     if dels and not comps and all(sup(r) for r in dels):

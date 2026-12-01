@@ -1,0 +1,506 @@
+{
+ "schema": "propui-holes/v1",
+ "generated": "2026-12-01",
+ "class": "PropUI",
+ "binary_size": 29056,
+ "members": 95,
+ "hole_bytes": 18652,
+ "total_holes": 45,
+ "buckets": {
+  "le32": {
+   "n": 23,
+   "bytes": 208
+  },
+  "33_512": {
+   "n": 15,
+   "bytes": 1784
+  },
+  "gt512": {
+   "n": 7,
+   "bytes": 16660
+  }
+ },
+ "root_cause_counts": {
+  "blob-copy": 19,
+  "blob-array-0x3650": 2,
+  "align-pad": 1,
+  "uistatic-stride": 16,
+  "uistatic-array": 2,
+  "muidialog-tail": 1,
+  "unannotated": 2,
+  "uilistbox-size": 1,
+  "class-tail": 1
+ },
+ "root_cause_bytes": {
+  "blob-copy": 15376,
+  "blob-array-0x3650": 1592,
+  "align-pad": 4,
+  "uistatic-stride": 128,
+  "uistatic-array": 152,
+  "muidialog-tail": 12,
+  "unannotated": 120,
+  "uilistbox-size": 1172,
+  "class-tail": 96
+ },
+ "verdict_counts": {
+  "只能 gap 声明": 42,
+  "能补成员": 2,
+  "需先裁身份": 1
+ },
+ "in_79_range": {
+  "count": 8,
+  "bytes": 1348
+ },
+ "holes": [
+  {
+   "idx": 1,
+   "start": "0x14c",
+   "end": "0x164",
+   "bytes": 24,
+   "root_cause": "blob-copy",
+   "modelability": "只能 gap 声明",
+   "evidence": "0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ 0x58..0x44b8 按 4400 dword 整块清零/拷贝",
+   "in_79_range": false
+  },
+  {
+   "idx": 2,
+   "start": "0x16c",
+   "end": "0x178",
+   "bytes": 12,
+   "root_cause": "blob-copy",
+   "modelability": "只能 gap 声明",
+   "evidence": "0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ 0x58..0x44b8 按 4400 dword 整块清零/拷贝",
+   "in_79_range": false
+  },
+  {
+   "idx": 3,
+   "start": "0x17c",
+   "end": "0x190",
+   "bytes": 20,
+   "root_cause": "blob-copy",
+   "modelability": "只能 gap 声明",
+   "evidence": "0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ 0x58..0x44b8 按 4400 dword 整块清零/拷贝",
+   "in_79_range": false
+  },
+  {
+   "idx": 4,
+   "start": "0x194",
+   "end": "0x1f4",
+   "bytes": 96,
+   "root_cause": "blob-copy",
+   "modelability": "只能 gap 声明",
+   "evidence": "0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ 0x58..0x44b8 按 4400 dword 整块清零/拷贝",
+   "in_79_range": false
+  },
+  {
+   "idx": 5,
+   "start": "0x1fc",
+   "end": "0x22c",
+   "bytes": 48,
+   "root_cause": "blob-copy",
+   "modelability": "只能 gap 声明",
+   "evidence": "0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ 0x58..0x44b8 按 4400 dword 整块清零/拷贝",
+   "in_79_range": false
+  },
+  {
+   "idx": 6,
+   "start": "0x230",
+   "end": "0x258",
+   "bytes": 40,
+   "root_cause": "blob-copy",
+   "modelability": "只能 gap 声明",
+   "evidence": "0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ 0x58..0x44b8 按 4400 dword 整块清零/拷贝",
+   "in_79_range": false
+  },
+  {
+   "idx": 7,
+   "start": "0x25c",
+   "end": "0x260",
+   "bytes": 4,
+   "root_cause": "blob-copy",
+   "modelability": "只能 gap 声明",
+   "evidence": "0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ 0x58..0x44b8 按 4400 dword 整块清零/拷贝",
+   "in_79_range": false
+  },
+  {
+   "idx": 8,
+   "start": "0x2a4",
+   "end": "0x2d0",
+   "bytes": 44,
+   "root_cause": "blob-copy",
+   "modelability": "只能 gap 声明",
+   "evidence": "0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ 0x58..0x44b8 按 4400 dword 整块清零/拷贝",
+   "in_79_range": false
+  },
+  {
+   "idx": 9,
+   "start": "0x2e4",
+   "end": "0x320",
+   "bytes": 60,
+   "root_cause": "blob-copy",
+   "modelability": "只能 gap 声明",
+   "evidence": "0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ 0x58..0x44b8 按 4400 dword 整块清零/拷贝",
+   "in_79_range": false
+  },
+  {
+   "idx": 10,
+   "start": "0x324",
+   "end": "0x43c",
+   "bytes": 280,
+   "root_cause": "blob-copy",
+   "modelability": "只能 gap 声明",
+   "evidence": "0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ 0x58..0x44b8 按 4400 dword 整块清零/拷贝",
+   "in_79_range": false
+  },
+  {
+   "idx": 11,
+   "start": "0x440",
+   "end": "0x48c",
+   "bytes": 76,
+   "root_cause": "blob-copy",
+   "modelability": "只能 gap 声明",
+   "evidence": "0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ 0x58..0x44b8 按 4400 dword 整块清零/拷贝",
+   "in_79_range": false
+  },
+  {
+   "idx": 12,
+   "start": "0x494",
+   "end": "0x564",
+   "bytes": 208,
+   "root_cause": "blob-copy",
+   "modelability": "只能 gap 声明",
+   "evidence": "0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ 0x58..0x44b8 按 4400 dword 整块清零/拷贝",
+   "in_79_range": false
+  },
+  {
+   "idx": 13,
+   "start": "0x5a4",
+   "end": "0x864",
+   "bytes": 704,
+   "root_cause": "blob-copy",
+   "modelability": "只能 gap 声明",
+   "evidence": "0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ 0x58..0x44b8 按 4400 dword 整块清零/拷贝",
+   "in_79_range": false
+  },
+  {
+   "idx": 14,
+   "start": "0x8a4",
+   "end": "0x1118",
+   "bytes": 2164,
+   "root_cause": "blob-copy",
+   "modelability": "只能 gap 声明",
+   "evidence": "0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ 0x58..0x44b8 按 4400 dword 整块清零/拷贝",
+   "in_79_range": false
+  },
+  {
+   "idx": 15,
+   "start": "0x111c",
+   "end": "0x3648",
+   "bytes": 9516,
+   "root_cause": "blob-copy",
+   "modelability": "只能 gap 声明",
+   "evidence": "0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ 0x58..0x44b8 按 4400 dword 整块清零/拷贝",
+   "in_79_range": false
+  },
+  {
+   "idx": 16,
+   "start": "0x364c",
+   "end": "0x3650",
+   "bytes": 4,
+   "root_cause": "blob-copy",
+   "modelability": "只能 gap 声明",
+   "evidence": "0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ 0x58..0x44b8 按 4400 dword 整块清零/拷贝",
+   "in_79_range": false
+  },
+  {
+   "idx": 17,
+   "start": "0x3654",
+   "end": "0x36a4",
+   "bytes": 80,
+   "root_cause": "blob-array-0x3650",
+   "modelability": "能补成员",
+   "evidence": "0x46d1a3 mov ecx,0x190; 0x46d1a8 rep stos dword [ebp+0x3650] ⇒ 0x3650..0x3c90 是 400 个 dword 的整块数组（1600B）",
+   "in_79_range": false
+  },
+  {
+   "idx": 18,
+   "start": "0x36a8",
+   "end": "0x3c90",
+   "bytes": 1512,
+   "root_cause": "blob-array-0x3650",
+   "modelability": "能补成员",
+   "evidence": "0x46d1a3 mov ecx,0x190; 0x46d1a8 rep stos dword [ebp+0x3650] ⇒ 0x3650..0x3c90 是 400 个 dword 的整块数组（1600B）",
+   "in_79_range": false
+  },
+  {
+   "idx": 19,
+   "start": "0x3c94",
+   "end": "0x4008",
+   "bytes": 884,
+   "root_cause": "blob-copy",
+   "modelability": "只能 gap 声明",
+   "evidence": "0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ 0x58..0x44b8 按 4400 dword 整块清零/拷贝",
+   "in_79_range": false
+  },
+  {
+   "idx": 20,
+   "start": "0x400c",
+   "end": "0x42d0",
+   "bytes": 708,
+   "root_cause": "blob-copy",
+   "modelability": "只能 gap 声明",
+   "evidence": "0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ 0x58..0x44b8 按 4400 dword 整块清零/拷贝",
+   "in_79_range": false
+  },
+  {
+   "idx": 21,
+   "start": "0x42d4",
+   "end": "0x44b8",
+   "bytes": 484,
+   "root_cause": "blob-copy",
+   "modelability": "只能 gap 声明",
+   "evidence": "0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ 0x58..0x44b8 按 4400 dword 整块清零/拷贝",
+   "in_79_range": false
+  },
+  {
+   "idx": 22,
+   "start": "0x477c",
+   "end": "0x4780",
+   "bytes": 4,
+   "root_cause": "align-pad",
+   "modelability": "只能 gap 声明",
+   "evidence": "UIFlexBar（8B 对齐）前 4B 填充",
+   "in_79_range": false
+  },
+  {
+   "idx": 23,
+   "start": "0x490c",
+   "end": "0x4914",
+   "bytes": 8,
+   "root_cause": "uistatic-stride",
+   "modelability": "只能 gap 声明",
+   "evidence": "UIStatic 注解 152B vs 实际步长 160B：0x490C+0xA0=0x49AC（#79 段8-13）",
+   "in_79_range": false
+  },
+  {
+   "idx": 24,
+   "start": "0x49ac",
+   "end": "0x49b4",
+   "bytes": 8,
+   "root_cause": "uistatic-stride",
+   "modelability": "只能 gap 声明",
+   "evidence": "UIStatic 注解 152B vs 实际步长 160B：0x49AC+0xA0=0x4A4C（#79 段8-13）",
+   "in_79_range": false
+  },
+  {
+   "idx": 25,
+   "start": "0x4a4c",
+   "end": "0x4a54",
+   "bytes": 8,
+   "root_cause": "uistatic-stride",
+   "modelability": "只能 gap 声明",
+   "evidence": "UIStatic 注解 152B vs 实际步长 160B：0x4A4C+0xA0=0x4AEC（#79 段8-13）",
+   "in_79_range": false
+  },
+  {
+   "idx": 26,
+   "start": "0x4aec",
+   "end": "0x4af4",
+   "bytes": 8,
+   "root_cause": "uistatic-stride",
+   "modelability": "只能 gap 声明",
+   "evidence": "UIStatic 注解 152B vs 实际步长 160B：0x4AEC+0xA0=0x4B8C（#79 段8-13）",
+   "in_79_range": false
+  },
+  {
+   "idx": 27,
+   "start": "0x4ff8",
+   "end": "0x5020",
+   "bytes": 40,
+   "root_cause": "uistatic-array",
+   "modelability": "只能 gap 声明",
+   "evidence": "UIStatic[5] m_Role：5×152=0x2F8 ⇒ 0x4FF8；实际 5×160=0x320 ⇒ 0x5020",
+   "in_79_range": false
+  },
+  {
+   "idx": 28,
+   "start": "0x5590",
+   "end": "0x559c",
+   "bytes": 12,
+   "root_cause": "muidialog-tail",
+   "modelability": "只能 gap 声明",
+   "evidence": "MUIDialog 0x5088+0x508=0x5590，m_EmbedSubPanel@0x559c",
+   "in_79_range": false
+  },
+  {
+   "idx": 29,
+   "start": "0x55a0",
+   "end": "0x55f0",
+   "bytes": 80,
+   "root_cause": "unannotated",
+   "modelability": "只能 gap 声明",
+   "evidence": "相邻成员之间未注解区间，无独立写点证据（§3 逐条说明缺口）",
+   "in_79_range": false
+  },
+  {
+   "idx": 30,
+   "start": "0x57bc",
+   "end": "0x57c4",
+   "bytes": 8,
+   "root_cause": "uistatic-stride",
+   "modelability": "只能 gap 声明",
+   "evidence": "UIStatic 注解 152B vs 实际步长 160B：0x57BC+0xA0=0x585C（#79 段8-13）",
+   "in_79_range": false
+  },
+  {
+   "idx": 31,
+   "start": "0x586c",
+   "end": "0x5874",
+   "bytes": 8,
+   "root_cause": "uistatic-stride",
+   "modelability": "只能 gap 声明",
+   "evidence": "UIStatic 注解 152B vs 实际步长 160B：0x586C+0xA0=0x590C（#79 段8-13）",
+   "in_79_range": false
+  },
+  {
+   "idx": 32,
+   "start": "0x590c",
+   "end": "0x5914",
+   "bytes": 8,
+   "root_cause": "uistatic-stride",
+   "modelability": "只能 gap 声明",
+   "evidence": "UIStatic 注解 152B vs 实际步长 160B：0x590C+0xA0=0x59AC（#79 段8-13）",
+   "in_79_range": false
+  },
+  {
+   "idx": 33,
+   "start": "0x59bc",
+   "end": "0x59c4",
+   "bytes": 8,
+   "root_cause": "uistatic-stride",
+   "modelability": "只能 gap 声明",
+   "evidence": "UIStatic 注解 152B vs 实际步长 160B：0x59BC+0xA0=0x5A5C（#79 段8-13）",
+   "in_79_range": false
+  },
+  {
+   "idx": 34,
+   "start": "0x6214",
+   "end": "0x6284",
+   "bytes": 112,
+   "root_cause": "uistatic-array",
+   "modelability": "只能 gap 声明",
+   "evidence": "UIStatic[14] m_ListGrid：14×152=0x854 ⇒ 0x6214；实际 14×160=0x8C0 ⇒ 0x6284",
+   "in_79_range": false
+  },
+  {
+   "idx": 35,
+   "start": "0x631c",
+   "end": "0x6324",
+   "bytes": 8,
+   "root_cause": "uistatic-stride",
+   "modelability": "只能 gap 声明",
+   "evidence": "UIStatic 注解 152B vs 实际步长 160B：0x631C+0xA0=0x63BC（#79 段8-13）",
+   "in_79_range": false
+  },
+  {
+   "idx": 36,
+   "start": "0x63bc",
+   "end": "0x63c4",
+   "bytes": 8,
+   "root_cause": "uistatic-stride",
+   "modelability": "只能 gap 声明",
+   "evidence": "UIStatic 注解 152B vs 实际步长 160B：0x63BC+0xA0=0x645C（#79 段8-13）",
+   "in_79_range": false
+  },
+  {
+   "idx": 37,
+   "start": "0x645c",
+   "end": "0x6464",
+   "bytes": 8,
+   "root_cause": "uistatic-stride",
+   "modelability": "只能 gap 声明",
+   "evidence": "UIStatic 注解 152B vs 实际步长 160B：0x645C+0xA0=0x64FC（#79 段8-13）",
+   "in_79_range": false
+  },
+  {
+   "idx": 38,
+   "start": "0x64bc",
+   "end": "0x6950",
+   "bytes": 1172,
+   "root_cause": "uilistbox-size",
+   "modelability": "需先裁身份",
+   "evidence": "0x6474 无构造点；真 UIListBox 构造在 0x6104（0x46d320 lea ecx,[esi+0x6104]; 0x46d32b call 0x43dfc0），size=0x4B8（0x519d05 push 0x4b8/operator new）",
+   "in_79_range": true
+  },
+  {
+   "idx": 39,
+   "start": "0x6954",
+   "end": "0x697c",
+   "bytes": 40,
+   "root_cause": "unannotated",
+   "modelability": "只能 gap 声明",
+   "evidence": "相邻成员之间未注解区间，无独立写点证据（§3 逐条说明缺口）",
+   "in_79_range": true
+  },
+  {
+   "idx": 40,
+   "start": "0x6d10",
+   "end": "0x6d18",
+   "bytes": 8,
+   "root_cause": "uistatic-stride",
+   "modelability": "只能 gap 声明",
+   "evidence": "UIStatic 注解 152B vs 实际步长 160B：0x6D10+0xA0=0x6DB0（#79 段8-13）",
+   "in_79_range": true
+  },
+  {
+   "idx": 41,
+   "start": "0x6db0",
+   "end": "0x6db8",
+   "bytes": 8,
+   "root_cause": "uistatic-stride",
+   "modelability": "只能 gap 声明",
+   "evidence": "UIStatic 注解 152B vs 实际步长 160B：0x6DB0+0xA0=0x6E50（#79 段8-13）",
+   "in_79_range": true
+  },
+  {
+   "idx": 42,
+   "start": "0x6e50",
+   "end": "0x6e58",
+   "bytes": 8,
+   "root_cause": "uistatic-stride",
+   "modelability": "只能 gap 声明",
+   "evidence": "UIStatic 注解 152B vs 实际步长 160B：0x6E50+0xA0=0x6EF0（#79 段8-13）",
+   "in_79_range": true
+  },
+  {
+   "idx": 43,
+   "start": "0x6ef0",
+   "end": "0x6ef8",
+   "bytes": 8,
+   "root_cause": "uistatic-stride",
+   "modelability": "只能 gap 声明",
+   "evidence": "UIStatic 注解 152B vs 实际步长 160B：0x6EF0+0xA0=0x6F90（#79 段8-13）",
+   "in_79_range": true
+  },
+  {
+   "idx": 44,
+   "start": "0x6fa0",
+   "end": "0x6fa8",
+   "bytes": 8,
+   "root_cause": "uistatic-stride",
+   "modelability": "只能 gap 声明",
+   "evidence": "UIStatic 注解 152B vs 实际步长 160B：0x6FA0+0xA0=0x7040（#79 段8-13）",
+   "in_79_range": true
+  },
+  {
+   "idx": 45,
+   "start": "0x7120",
+   "end": "0x7180",
+   "bytes": 96,
+   "root_cause": "class-tail",
+   "modelability": "只能 gap 声明",
+   "evidence": "末成员 mb_OKRc@0x7110+16=0x7120，0x7120..0x7180 对象尾保留",
+   "in_79_range": true
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "schema": "cgui-scenemap-gap/v1",
+ "date": "2026-12-01",
+ "task": "tsk_01M8M508WDJH28FH6D2HKR",
+ "zero_landing": true,
+ "arithmetic": {
+  "slot_start": "0x4EB0",
+  "slot_end": "0x5368",
+  "slot_width": 1208,
+  "annotation_size": 1012,
+  "gap": 196,
+  "correction": "#136/#133 中的 96B 是算术错误；正确为 1208-1012=196"
+ },
+ "pdb": {
+  "exe": "PAL3A",
+  "CG_UI": {
+   "size": 39504,
+   "m_SceneMap": 20144,
+   "m_Exit": 21352,
+   "delta": 1208
+  },
+  "UISceneMap": {
+   "size": 1208,
+   "members": [
+    {
+     "off": 68,
+     "name": "m_bLeft"
+    },
+    {
+     "off": 69,
+     "name": "m_bPlayer"
+    },
+    {
+     "off": 72,
+     "name": "m_lastZ"
+    },
+    {
+     "off": 76,
+     "name": "m_lastLookAt"
+    },
+    {
+     "off": 88,
+     "name": "m_probe"
+    },
+    {
+     "off": 432,
+     "name": "m_base"
+    },
+    {
+     "off": 592,
+     "name": "m_addin"
+    },
+    {
+     "off": 752,
+     "name": "m_compass"
+    },
+    {
+     "off": 944,
+     "name": "m_mapbk"
+    },
+    {
+     "off": 1136,
+     "name": "m_icons"
+    },
+    {
+     "off": 1204,
+     "name": "m_state"
+    }
+   ]
+  }
+ },
+ "annotation": {
+  "UISceneMap": {
+   "size": 1012,
+   "members": [
+    {
+     "off": 68,
+     "name": "m_probe"
+    },
+    {
+     "off": 412,
+     "name": "m_base"
+    },
+    {
+     "off": 564,
+     "name": "m_compass"
+    },
+    {
+     "off": 748,
+     "name": "m_mapbk"
+    },
+    {
+     "off": 940,
+     "name": "m_icons"
+    },
+    {
+     "off": 1008,
+     "name": "m_state"
+    }
+   ]
+  }
+ },
+ "gap_decomposition": {
+  "total": 196,
+  "parts": [
+   {
+    "bytes": 20,
+    "item": "head: m_bLeft/m_bPlayer/m_lastZ/m_lastLookAt (68..87)"
+   },
+   {
+    "bytes": 160,
+    "item": "m_addin UIStatic (PDB @592)"
+   },
+   {
+    "bytes": 16,
+    "item": "two UIStatic/UIStaticEX size deltas (PDB 160 -> PAL3 152, -8 each)"
+   }
+  ],
+  "status": "arithmetic closes; exact which-two-deltas unproven (needs P-139-2)"
+ },
+ "gap_access_scan": {
+  "range": "[CG_UI+0x52A4, CG_UI+0x5368)",
+  "method": "full objdump cache displacement regex",
+  "hits": 8,
+  "cg_ui_instance_hits": 0,
+  "rows": [
+   {
+    "va": "0x46D26E",
+    "insn": "lea ecx,[esi+0x5328]",
+    "fn": "0x46D140 PropUI"
+   },
+   {
+    "va": "0x46D6BA",
+    "insn": "lea ecx,[esi+0x5328]",
+    "fn": "0x46D4E0 PropUI dtor"
+   },
+   {
+    "va": "0x46EAAE",
+    "insn": "lea edi,[esi+0x5328]",
+    "fn": "0x46DF40 PropUI"
+   },
+   {
+    "va": "0x46F3D4",
+    "insn": "mov al,[esi+0x530d]",
+    "fn": "0x46F3D0 PropUI"
+   },
+   {
+    "va": "0x4703E1",
+    "insn": "lea edi,[esi+0x5328]",
+    "fn": "0x46F650 PropUI"
+   },
+   {
+    "va": "0x470408",
+    "insn": "lea edi,[esi+0x5328]",
+    "fn": "0x46F650 PropUI"
+   },
+   {
+    "va": "0x470436",
+    "insn": "lea edi,[esi+0x5328]",
+    "fn": "0x46F650 PropUI"
+   },
+   {
+    "va": "0x470454",
+    "insn": "lea edi,[esi+0x5328]",
+    "fn": "0x46F650 PropUI"
+   }
+  ]
+ },
+ "endpoint_witness": {
+  "offset": "0x3F0 (m_state)",
+  "hits": 11,
+  "uiscenemap_owner_hits": 0,
+  "note": "all belong to other classes (0x448xxx, UIAnimateCtrlEX 0x452790/0x452AA0, 0x4BF07A, stack frame 0x4CE983, 0x52B244)"
+ },
+ "verdict": {
+  "attribution": "UISceneMap own layout (not CG_UI member, not padding)",
+  "grade": "A+B (A: machine-code accesses inside gap; B: slot width + PDB 1208)",
+  "basis": "slot 1208 == PDB UISceneMap 1208; gap decomposes 20+160+16; PLUS A-level: Init/LoadCompass access +0x448/+0x44C/+0x450 (>=1108)",
+  "counter_evidence": "0x44FFE0 ctor allocates 0xE8 and its vtable methods access <= +0xE4, incompatible with Init/LoadCompass accessing +0x450 => one attribution is wrong (#133 vs Init/LoadCompass)",
+  "if_133_holds": "attribution degrades to 无证据 (slot contains undetermined object)"
+ },
+ "missing_probes": [
+  "P-139-1: vptr write to [CG_UI+0x4EB0] or lea+call ctor",
+  "P-139-2: instance access to +0x470(1136)/+0x4B4(1204) in CG_UI coordinates",
+  "P-139-3: all writes of 0x56B0B4 (beyond ctor/dtor)"
+ ],
+ "sync_if_changed": {
+  "UISceneMap.json": "1012->1208, add head 4 members and m_addin@592, shift 6 existing members",
+  "CG_UI.json": "size unchanged; only member visibility"
+ },
+ "uiscenemap_gap_access": {
+  "range": "[0x3F4,0x4B8) in UISceneMap own coordinates",
+  "global_hits": 1502,
+  "own_code_hits": 5,
+  "rows": [
+   {
+    "va": "0x450E6D",
+    "insn": "mov DWORD PTR [esi+0x448],0x0",
+    "fn": "0x450DC0 UISceneMap::Init",
+    "offset": 1096
+   },
+   {
+    "va": "0x45122B",
+    "insn": "mov DWORD PTR [esi+0x448],ecx",
+    "fn": "0x451200 UISceneMap::LoadCompass",
+    "offset": 1096
+   },
+   {
+    "va": "0x451235",
+    "insn": "mov DWORD PTR [esi+0x44c],0x0",
+    "fn": "0x451200 UISceneMap::LoadCompass",
+    "offset": 1100
+   },
+   {
+    "va": "0x45123F",
+    "insn": "mov DWORD PTR [esi+0x450],0x0",
+    "fn": "0x451200 UISceneMap::LoadCompass",
+    "offset": 1104
+   },
+   {
+    "va": "0x451255",
+    "insn": "mov eax,DWORD PTR [esi+0x448]",
+    "fn": "0x451200 UISceneMap::LoadCompass",
+    "offset": 1096
+   }
+  ],
+  "conclusion": "object >= 0x454 = 1108 > 1012; A-level proof annotation size is too small"
+ }
+}

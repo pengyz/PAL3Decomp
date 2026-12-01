@@ -1,0 +1,1241 @@
+{
+ "meta": {
+  "generated_at": "2026-11-29T17:59:50+08:00",
+  "task": "#118 MUIDialog 1288→1384 逐类二进制核实（零落地）",
+  "source_files": [
+   "data/annotations/structs/MUIDialog.json",
+   "data/pdb/pdb_v2_export.json",
+   "data/status/struct_holes_20261125.json",
+   "original/PAL3.exe"
+  ],
+  "zero_landing": true,
+  "annotation_modified": false,
+  "pipeline_run": false
+ },
+ "size_evidence": {
+  "annotation_size": 1288,
+  "target_size": 1384,
+  "delta": 96,
+  "pdb_record_size": 1384,
+  "pdb_member_count": 24,
+  "pdb_last_member": "0x565 _haveSound (1B) -> 0x566, rounded to 0x568=1384",
+  "direct_machine_code": [
+   {
+    "va": "0x4a1623",
+    "instruction": "mov al,byte ptr [esi+0x554]",
+    "function": "MUIDialog::InvokeCallback",
+    "offset": "0x554",
+    "note": "读 m_yOffset（PDB@0x554）"
+   },
+   {
+    "va": "0x4a1641",
+    "instruction": "mov eax,dword ptr [esi+0x52c]",
+    "function": "MUIDialog::InvokeCallback",
+    "offset": "0x52c",
+    "note": "0x52c>0x508，1288 无法覆盖"
+   },
+   {
+    "va": "0x4a16aa",
+    "instruction": "mov byte ptr [esi+0x53d],0",
+    "function": "MUIDialog::InvokeCallback",
+    "offset": "0x53d"
+   },
+   {
+    "va": "0x4a16b1",
+    "instruction": "mov byte ptr [esi+0x53c],0",
+    "function": "MUIDialog::InvokeCallback",
+    "offset": "0x53c",
+    "note": "PDB m_type@0x53c"
+   }
+  ],
+  "minimum_size_from_offsets": "0x4a1623 是 BYTE 读 [esi+0x554] ⇒ 字节下界 0x555；按 4B 对齐下界 0x558=1368。1288(0x508) 被该读点直接否证；1384 与下界相容但不是机器码直接 sizeof 证据",
+  "total_size_witness": {
+   "class": "MainEquipUI",
+   "va": "0x47c16d",
+   "instruction": "push 0x33070",
+   "function": "UITitle_ArcSave::InitEquipScreen (0x47be20)",
+   "source": "asm/pal3/decomp/UITitle_ArcSave_InitEquipScreenvoid_0047be20.json",
+   "size": 209008,
+   "note": "operator new(0x33070u) 的实参；0x33070=209,008，与注解 MainEquipUI.binary_size=209008 一致。此前误引 0x35B50（=219,984，EquipUI::Init 里 MainPropUI 的分配）作本证据，已更正"
+  },
+  "literal_disp_scan": {
+   "text_bytes": 1478656,
+   "offsets_checked": 22,
+   "occurrences": {
+    "0x7a8": 1,
+    "0xcec": 6,
+    "0xfec": 1,
+    "0x1218": 8,
+    "0x1564": 1,
+    "0x1744": 0,
+    "0x1b78": 0,
+    "0x28c8": 0,
+    "0x2e30": 0,
+    "0x3398": 1,
+    "0x3900": 3,
+    "0x3e68": 0,
+    "0x43d0": 0,
+    "0x4938": 2,
+    "0x5098": 4,
+    "0x9d78": 0,
+    "0xa2e0": 0,
+    "0xa848": 0,
+    "0xb9dc": 0,
+    "0x2c5c8": 0,
+    "0x2cb30": 0,
+    "0x2f5b0": 0
+   },
+   "conclusion": "22 个内联偏移作为 4B 立即数并非全 0：0x7a8:1、0xcec:6、0xfec:1、0x1218:8、0x1564:1、0x3398:1、0x3900:3、0x4938:2、0x5098:4，其余 0；这些命中尚未按基址寄存器归属到目标类（0x3398 一处为 0x529174 [ebx+0x3398]，非 CG_UI 上下文）⇒ 不能当 A 级逐条原文；闭合证据定 B 级（相邻注解成员+外部类总尺寸）"
+  }
+ },
+ "provenance_1288": {
+  "current_annotation": 1288,
+  "source": "历史注解值，早于 #116 UIStatic 152→160 迁移；data/audit/2026-11-28-uistatic-160-migration.md 表列「MUIDialog 1288→1304(+16)→PDB1384 残差+80」",
+  "why_1384": "PDB 24 成员末项 0x565；machine code 直读 0x52c/0x554 证明 1288 不可能；1384=0x568 使 5 类 16 个内联点相邻闭合",
+  "refutation_of_1288": "0x4a1623 读 [esi+0x554]，超出 1288(0x508) 76B；0x4a1641 读 [esi+0x52c]，超出 36B"
+ },
+ "classes": [
+  {
+   "cls": "UIBigMap",
+   "annotation_size": 10248,
+   "members": [
+    {
+     "offset": "0x1b78",
+     "name": "m_Answer",
+     "type": "MUIDialog",
+     "next_member_gap": null,
+     "closure_96": null,
+     "next_member_offset": null
+    }
+   ],
+   "holes_20261125": [
+    [
+     "0x200",
+     "0x208",
+     8
+    ],
+    [
+     "0x2080",
+     "0x2808",
+     1928
+    ]
+   ]
+  },
+  {
+   "cls": "MagicUI",
+   "annotation_size": 267540,
+   "members": [
+    {
+     "offset": "0xb9dc",
+     "name": "m_DlgEx",
+     "type": "MUIDialog",
+     "next_member_gap": 1384,
+     "closure_96": true,
+     "next_member_offset": "0xbf44"
+    },
+    {
+     "offset": "0x2c5c8",
+     "name": "m_Dlg",
+     "type": "MUIDialog",
+     "next_member_gap": 1384,
+     "closure_96": true,
+     "next_member_offset": "0x2cb30"
+    },
+    {
+     "offset": "0x2cb30",
+     "name": "m_Msg",
+     "type": "MUIDialog",
+     "next_member_gap": 1384,
+     "closure_96": true,
+     "next_member_offset": "0x2d098"
+    }
+   ],
+   "holes_20261125": [
+    [
+     "0x25d8",
+     "0xa544",
+     32620
+    ],
+    [
+     "0xbe6c",
+     "0xbecc",
+     96
+    ],
+    [
+     "0x1be4c",
+     "0x1c1cc",
+     896
+    ],
+    [
+     "0x2c14c",
+     "0x2c4cc",
+     896
+    ],
+    [
+     "0x2ca58",
+     "0x2cab8",
+     96
+    ],
+    [
+     "0x2cfc0",
+     "0x2d020",
+     96
+    ],
+    [
+     "0x329e4",
+     "0x32d04",
+     800
+    ],
+    [
+     "0x336b4",
+     "0x33b74",
+     1216
+    ],
+    [
+     "0x33bbc",
+     "0x3407c",
+     1216
+    ],
+    [
+     "0x340c4",
+     "0x34584",
+     1216
+    ],
+    [
+     "0x345cc",
+     "0x34a8c",
+     1216
+    ],
+    [
+     "0x34ad4",
+     "0x34f94",
+     1216
+    ],
+    [
+     "0x34fdc",
+     "0x3549c",
+     1216
+    ],
+    [
+     "0x354e4",
+     "0x359a4",
+     1216
+    ],
+    [
+     "0x3b614",
+     "0x3b754",
+     320
+    ],
+    [
+     "0x41294",
+     "0x413d4",
+     320
+    ]
+   ]
+  },
+  {
+   "cls": "Comp_DonateUI",
+   "annotation_size": 46840,
+   "members": [
+    {
+     "offset": "0x9d78",
+     "name": "m_Msg",
+     "type": "MUIDialog",
+     "next_member_gap": 1384,
+     "closure_96": true,
+     "next_member_offset": "0xa2e0"
+    },
+    {
+     "offset": "0xa2e0",
+     "name": "m_ActiveDlg",
+     "type": "MUIDialog",
+     "next_member_gap": 1384,
+     "closure_96": true,
+     "next_member_offset": "0xa848"
+    },
+    {
+     "offset": "0xa848",
+     "name": "m_ExitDlg",
+     "type": "MUIDialog",
+     "next_member_gap": 1384,
+     "closure_96": true,
+     "next_member_offset": "0xadb0"
+    }
+   ],
+   "holes_20261125": [
+    [
+     "0x522c",
+     "0x5234",
+     8
+    ],
+    [
+     "0x52cc",
+     "0x52d4",
+     8
+    ],
+    [
+     "0x536c",
+     "0x5374",
+     8
+    ],
+    [
+     "0x540c",
+     "0x5414",
+     8
+    ],
+    [
+     "0x54ac",
+     "0x54b4",
+     8
+    ],
+    [
+     "0x696c",
+     "0x69bc",
+     80
+    ],
+    [
+     "0x74e8",
+     "0x7538",
+     80
+    ],
+    [
+     "0xa280",
+     "0xa2e0",
+     96
+    ],
+    [
+     "0xa7e8",
+     "0xa848",
+     96
+    ],
+    [
+     "0xad50",
+     "0xadb0",
+     96
+    ],
+    [
+     "0xb628",
+     "0xb6f8",
+     208
+    ]
+   ]
+  },
+  {
+   "cls": "MainEquipUI",
+   "annotation_size": 209008,
+   "members": [
+    {
+     "offset": "0x1564",
+     "name": "m_DlgEx",
+     "type": "MUIDialog",
+     "next_member_gap": 1384,
+     "closure_96": true,
+     "next_member_offset": "0x1acc"
+    },
+    {
+     "offset": "0x2f5b0",
+     "name": "m_Dlg",
+     "type": "MUIDialog",
+     "next_member_gap": 1384,
+     "closure_96": true,
+     "next_member_offset": "0x2fb18"
+    }
+   ],
+   "holes_20261125": [
+    [
+     "0x218",
+     "0x220",
+     8
+    ],
+    [
+     "0x2b8",
+     "0x2c0",
+     8
+    ],
+    [
+     "0x358",
+     "0x360",
+     8
+    ],
+    [
+     "0x3f8",
+     "0x400",
+     8
+    ],
+    [
+     "0x498",
+     "0x4a0",
+     8
+    ],
+    [
+     "0x538",
+     "0x540",
+     8
+    ],
+    [
+     "0x5d8",
+     "0x5e0",
+     8
+    ],
+    [
+     "0x678",
+     "0x680",
+     8
+    ],
+    [
+     "0x718",
+     "0x720",
+     8
+    ],
+    [
+     "0x7b8",
+     "0x7c0",
+     8
+    ],
+    [
+     "0x8ac",
+     "0x8b4",
+     8
+    ],
+    [
+     "0x140c",
+     "0x1414",
+     8
+    ],
+    [
+     "0x14bc",
+     "0x14c4",
+     8
+    ],
+    [
+     "0x155c",
+     "0x1564",
+     8
+    ],
+    [
+     "0x1a6c",
+     "0x1acc",
+     96
+    ],
+    [
+     "0x11a4c",
+     "0x11dcc",
+     896
+    ],
+    [
+     "0x21d4c",
+     "0x220cc",
+     896
+    ],
+    [
+     "0x2d854",
+     "0x2debc",
+     1640
+    ],
+    [
+     "0x2df54",
+     "0x2df5c",
+     8
+    ],
+    [
+     "0x2dff4",
+     "0x2dffc",
+     8
+    ],
+    [
+     "0x2e094",
+     "0x2e09c",
+     8
+    ],
+    [
+     "0x2e134",
+     "0x2e13c",
+     8
+    ],
+    [
+     "0x2e1d4",
+     "0x2e1dc",
+     8
+    ],
+    [
+     "0x2e274",
+     "0x2e27c",
+     8
+    ],
+    [
+     "0x2e314",
+     "0x2e31c",
+     8
+    ],
+    [
+     "0x2e3b4",
+     "0x2e3bc",
+     8
+    ],
+    [
+     "0x2e454",
+     "0x2e45c",
+     8
+    ],
+    [
+     "0x2e4f4",
+     "0x2e4fc",
+     8
+    ],
+    [
+     "0x2fab8",
+     "0x2fb18",
+     96
+    ],
+    [
+     "0x30268",
+     "0x30270",
+     8
+    ],
+    [
+     "0x30308",
+     "0x30310",
+     8
+    ],
+    [
+     "0x303a8",
+     "0x303b0",
+     8
+    ],
+    [
+     "0x30448",
+     "0x30450",
+     8
+    ],
+    [
+     "0x304e8",
+     "0x304f0",
+     8
+    ],
+    [
+     "0x30588",
+     "0x30590",
+     8
+    ],
+    [
+     "0x30d48",
+     "0x30d50",
+     8
+    ],
+    [
+     "0x315a0",
+     "0x31610",
+     112
+    ],
+    [
+     "0x316a8",
+     "0x316b0",
+     8
+    ],
+    [
+     "0x316f8",
+     "0x31bb8",
+     1216
+    ],
+    [
+     "0x31d24",
+     "0x33070",
+     4940
+    ]
+   ]
+  },
+  {
+   "cls": "CG_UI",
+   "annotation_size": 39240,
+   "members": [
+    {
+     "offset": "0x28c8",
+     "name": "m_pWinAnswer",
+     "type": "MUIDialog",
+     "next_member_gap": 1384,
+     "closure_96": true,
+     "next_member_offset": "0x2e30"
+    },
+    {
+     "offset": "0x2e30",
+     "name": "m_pLoseAnswer",
+     "type": "MUIDialog",
+     "next_member_gap": 1384,
+     "closure_96": true,
+     "next_member_offset": "0x3398"
+    },
+    {
+     "offset": "0x3398",
+     "name": "m_pNoMoneyMsg",
+     "type": "MUIDialog",
+     "next_member_gap": 1384,
+     "closure_96": true,
+     "next_member_offset": "0x3900"
+    },
+    {
+     "offset": "0x3900",
+     "name": "m_pSurpassMsg",
+     "type": "MUIDialog",
+     "next_member_gap": 1384,
+     "closure_96": true,
+     "next_member_offset": "0x3e68"
+    },
+    {
+     "offset": "0x3e68",
+     "name": "m_pAccountMsg",
+     "type": "MUIDialog",
+     "next_member_gap": 1384,
+     "closure_96": true,
+     "next_member_offset": "0x43d0"
+    },
+    {
+     "offset": "0x43d0",
+     "name": "m_pOverGameMsg",
+     "type": "MUIDialog",
+     "next_member_gap": 1384,
+     "closure_96": true,
+     "next_member_offset": "0x4938"
+    },
+    {
+     "offset": "0x4938",
+     "name": "m_pExitDlg",
+     "type": "MUIDialog",
+     "next_member_gap": 1384,
+     "closure_96": true,
+     "next_member_offset": "0x4ea0"
+    }
+   ],
+   "holes_20261125": [
+    [
+     "0x204",
+     "0x20c",
+     8
+    ],
+    [
+     "0x2a4",
+     "0x2ac",
+     8
+    ],
+    [
+     "0x344",
+     "0x34c",
+     8
+    ],
+    [
+     "0x3e4",
+     "0x3ec",
+     8
+    ],
+    [
+     "0x484",
+     "0x48c",
+     8
+    ],
+    [
+     "0x524",
+     "0x52c",
+     8
+    ],
+    [
+     "0x5c4",
+     "0x5cc",
+     8
+    ],
+    [
+     "0x127c",
+     "0x1284",
+     8
+    ],
+    [
+     "0x131c",
+     "0x1324",
+     8
+    ],
+    [
+     "0x13bc",
+     "0x13c4",
+     8
+    ],
+    [
+     "0x145c",
+     "0x1464",
+     8
+    ],
+    [
+     "0x17ac",
+     "0x17b4",
+     8
+    ],
+    [
+     "0x2164",
+     "0x218c",
+     40
+    ],
+    [
+     "0x2190",
+     "0x222c",
+     156
+    ],
+    [
+     "0x24ac",
+     "0x24b4",
+     8
+    ],
+    [
+     "0x254c",
+     "0x2554",
+     8
+    ],
+    [
+     "0x25ec",
+     "0x25f4",
+     8
+    ],
+    [
+     "0x26a8",
+     "0x26b0",
+     8
+    ],
+    [
+     "0x2764",
+     "0x276c",
+     8
+    ],
+    [
+     "0x2820",
+     "0x2828",
+     8
+    ],
+    [
+     "0x28c0",
+     "0x28c8",
+     8
+    ],
+    [
+     "0x2dd0",
+     "0x2e30",
+     96
+    ],
+    [
+     "0x3338",
+     "0x3398",
+     96
+    ],
+    [
+     "0x38a0",
+     "0x3900",
+     96
+    ],
+    [
+     "0x3e08",
+     "0x3e68",
+     96
+    ],
+    [
+     "0x4370",
+     "0x43d0",
+     96
+    ],
+    [
+     "0x48d8",
+     "0x4938",
+     96
+    ],
+    [
+     "0x4e40",
+     "0x4ea0",
+     96
+    ],
+    [
+     "0x52a4",
+     "0x5368",
+     196
+    ],
+    [
+     "0x55b0",
+     "0x55b8",
+     8
+    ],
+    [
+     "0x55d4",
+     "0x9948",
+     17268
+    ]
+   ]
+  },
+  {
+   "cls": "UIChatRest",
+   "annotation_size": 9564,
+   "members": [
+    {
+     "offset": "0x7a8",
+     "name": "m_answerDlg",
+     "type": "MUIDialog",
+     "next_member_gap": 1324,
+     "closure_96": false,
+     "next_member_offset": "0xcd4"
+    },
+    {
+     "offset": "0xcec",
+     "name": "m_noenoughmsg",
+     "type": "MUIDialog",
+     "next_member_gap": 1324,
+     "closure_96": false,
+     "next_member_offset": "0x1218"
+    },
+    {
+     "offset": "0x1218",
+     "name": "m_enough",
+     "type": "MUIDialog",
+     "next_member_gap": 1324,
+     "closure_96": false,
+     "next_member_offset": "0x1744"
+    },
+    {
+     "offset": "0x1744",
+     "name": "m_restover",
+     "type": "MUIDialog",
+     "next_member_gap": 1324,
+     "closure_96": false,
+     "next_member_offset": "0x1c70"
+    }
+   ],
+   "holes_20261125": [
+    [
+     "0xc88",
+     "0xcac",
+     36
+    ],
+    [
+     "0x11cc",
+     "0x11f0",
+     36
+    ],
+    [
+     "0x16f8",
+     "0x171c",
+     36
+    ],
+    [
+     "0x1c24",
+     "0x1c48",
+     36
+    ]
+   ]
+  },
+  {
+   "cls": "TaskBookUI",
+   "annotation_size": 143672,
+   "members": [
+    {
+     "offset": "0xfec",
+     "name": "m_DlgEx",
+     "type": "MUIDialog",
+     "next_member_gap": 1384,
+     "closure_96": true,
+     "next_member_offset": "0x1554"
+    }
+   ],
+   "holes_20261125": [
+    [
+     "0x100",
+     "0x108",
+     8
+    ],
+    [
+     "0x1a0",
+     "0x1a8",
+     8
+    ],
+    [
+     "0x240",
+     "0x248",
+     8
+    ],
+    [
+     "0x2e0",
+     "0x2e8",
+     8
+    ],
+    [
+     "0x380",
+     "0x388",
+     8
+    ],
+    [
+     "0x474",
+     "0x47c",
+     8
+    ],
+    [
+     "0xfd4",
+     "0xfdc",
+     8
+    ],
+    [
+     "0x14f4",
+     "0x1554",
+     96
+    ],
+    [
+     "0x114d4",
+     "0x11854",
+     896
+    ],
+    [
+     "0x217d4",
+     "0x21b54",
+     896
+    ],
+    [
+     "0x21c68",
+     "0x21c70",
+     8
+    ],
+    [
+     "0x21d08",
+     "0x21d10",
+     8
+    ],
+    [
+     "0x229c0",
+     "0x229c8",
+     8
+    ],
+    [
+     "0x22a60",
+     "0x22a68",
+     8
+    ],
+    [
+     "0x22bc8",
+     "0x22bd8",
+     16
+    ],
+    [
+     "0x22c74",
+     "0x22c7c",
+     8
+    ],
+    [
+     "0x22d14",
+     "0x22d1c",
+     8
+    ],
+    [
+     "0x22db4",
+     "0x22dbc",
+     8
+    ],
+    [
+     "0x22e54",
+     "0x22e5c",
+     8
+    ],
+    [
+     "0x22ef4",
+     "0x22efc",
+     8
+    ],
+    [
+     "0x22f94",
+     "0x22f9c",
+     8
+    ],
+    [
+     "0x23034",
+     "0x2303c",
+     8
+    ],
+    [
+     "0x23048",
+     "0x23138",
+     240
+    ]
+   ]
+  },
+  {
+   "cls": "PropUI",
+   "annotation_size": 29056,
+   "members": [
+    {
+     "offset": "0x5098",
+     "name": "m_Msg",
+     "type": "MUIDialog",
+     "next_member_gap": 1300,
+     "closure_96": false,
+     "next_member_offset": "0x55ac"
+    }
+   ],
+   "holes_20261125": [
+    [
+     "0x14c",
+     "0x164",
+     24
+    ],
+    [
+     "0x16c",
+     "0x178",
+     12
+    ],
+    [
+     "0x17c",
+     "0x190",
+     20
+    ],
+    [
+     "0x194",
+     "0x1f4",
+     96
+    ],
+    [
+     "0x1fc",
+     "0x22c",
+     48
+    ],
+    [
+     "0x230",
+     "0x258",
+     40
+    ],
+    [
+     "0x25c",
+     "0x260",
+     4
+    ],
+    [
+     "0x2a4",
+     "0x2d0",
+     44
+    ],
+    [
+     "0x2e4",
+     "0x320",
+     60
+    ],
+    [
+     "0x324",
+     "0x43c",
+     280
+    ],
+    [
+     "0x440",
+     "0x48c",
+     76
+    ],
+    [
+     "0x494",
+     "0x564",
+     208
+    ],
+    [
+     "0x5a4",
+     "0x864",
+     704
+    ],
+    [
+     "0x8a4",
+     "0x1118",
+     2164
+    ],
+    [
+     "0x111c",
+     "0x3648",
+     9516
+    ],
+    [
+     "0x364c",
+     "0x3650",
+     4
+    ],
+    [
+     "0x3654",
+     "0x36a4",
+     80
+    ],
+    [
+     "0x36a8",
+     "0x3c90",
+     1512
+    ],
+    [
+     "0x3c94",
+     "0x4008",
+     884
+    ],
+    [
+     "0x400c",
+     "0x42d0",
+     708
+    ],
+    [
+     "0x42d4",
+     "0x44b8",
+     484
+    ],
+    [
+     "0x477c",
+     "0x4780",
+     4
+    ],
+    [
+     "0x490c",
+     "0x4914",
+     8
+    ],
+    [
+     "0x49ac",
+     "0x49b4",
+     8
+    ],
+    [
+     "0x4a4c",
+     "0x4a54",
+     8
+    ],
+    [
+     "0x4aec",
+     "0x4af4",
+     8
+    ],
+    [
+     "0x4ff8",
+     "0x5020",
+     40
+    ],
+    [
+     "0x5590",
+     "0x559c",
+     12
+    ],
+    [
+     "0x55a0",
+     "0x55f0",
+     80
+    ],
+    [
+     "0x57bc",
+     "0x57c4",
+     8
+    ],
+    [
+     "0x586c",
+     "0x5874",
+     8
+    ],
+    [
+     "0x590c",
+     "0x5914",
+     8
+    ],
+    [
+     "0x59bc",
+     "0x59c4",
+     8
+    ],
+    [
+     "0x6214",
+     "0x6284",
+     112
+    ],
+    [
+     "0x631c",
+     "0x6324",
+     8
+    ],
+    [
+     "0x63bc",
+     "0x63c4",
+     8
+    ],
+    [
+     "0x645c",
+     "0x6464",
+     8
+    ],
+    [
+     "0x64bc",
+     "0x6950",
+     1172
+    ],
+    [
+     "0x6954",
+     "0x697c",
+     40
+    ],
+    [
+     "0x6d10",
+     "0x6d18",
+     8
+    ],
+    [
+     "0x6db0",
+     "0x6db8",
+     8
+    ],
+    [
+     "0x6e50",
+     "0x6e58",
+     8
+    ],
+    [
+     "0x6ef0",
+     "0x6ef8",
+     8
+    ],
+    [
+     "0x6fa0",
+     "0x6fa8",
+     8
+    ],
+    [
+     "0x7120",
+     "0x7180",
+     96
+    ]
+   ]
+  }
+ ],
+ "tail_96_relation": {
+  "meaning": "96B=1384−1288，是 MUIDialog 尾区（0x508..0x568）：先 0x508..0x538 48B 无 PDB 成员（对齐/未建模），0x538 Lacune..0x565 _haveSound 共48B 字段；不是「某个 96B 子数组」",
+  "not_a_member_array": "lacune/m_type/m_getMsg/dft_W/dft_H/m_IsModel/m_isDoModel/m_xOffset/m_yOffset/_m_timeMgr/_m_canEndDlg/_haveSound 均为标量/结构字段"
+ },
+ "closure_conflict": {
+  "consistent_classes": [
+   "CG_UI",
+   "Comp_DonateUI",
+   "MagicUI",
+   "MainEquipUI",
+   "TaskBookUI"
+  ],
+  "inconsistent": [
+   {
+    "cls": "PropUI",
+    "member": "0x5098 m_Msg",
+    "next": "0x55ac",
+    "gap": 1300,
+    "why": "1300≠1384，若改1384会与下一成员重叠"
+   },
+   {
+    "cls": "UIChatRest",
+    "members": [
+     "0x7a8",
+     "0xcec",
+     "0x1218",
+     "0x1744"
+    ],
+    "gap": 1324,
+    "why": "1324≠1384，若改1384会与下一成员重叠"
+   }
+  ],
+  "verdict": "1384 有机器码支持；但 PropUI/UIChatRest 的相邻闭合与 1384 冲突，这两类不能随批改，需先核其 MUIDialog 成员是否为指针/布局是否另有错位"
+ },
+ "impact": {
+  "classes_with_inline": 8,
+  "inline_instances": 22,
+  "bytes_recovered_if_modified": "5 类 16 个成员×96B=1536B（CG_UI7×96=672、Comp3×96=288、MagicUI3×96=288、MainEquipUI2×96=192、TaskBookUI1×96=96）",
+  "excluded": "PropUI/UIChatRest 共6个成员不计",
+  "c10_estimate": "未跑管线；按 #117 经验预计 MUIDialog 改尺寸会触发 C10 布局冲突，需单独一轮实测"
+ },
+ "verdict": "1288 被机器码直接否证（0x4a1623/0x4a1641 读点）；1384 由 PDB 24 成员闭合 + 16 个 0x568 内联闭合支持，属间接证据而非直接 sizeof；PropUI/UIChatRest 6 个成员与 1384 冲突，判据不足·暂不改"
+}

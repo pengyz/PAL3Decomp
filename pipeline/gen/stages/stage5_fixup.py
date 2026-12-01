@@ -16,6 +16,7 @@ Topics:
 - Struct overlap resolution
 - Struct global array access fix
 """
+import os
 import re
 import struct as _struct
 
@@ -107,7 +108,13 @@ def _apply_text_substitutions(code, ctx):
         if i != -1:
             head, body = code[:i + 1], code[i + 1:]
             body = re.sub(r'\bthis\b', '_this', body)
-            code = head + ('\n    %s *_this = this;' % ctx.cls_name) + body
+            # [#228] 若重写后没有任何 `_this = ...` 赋值（纯寄存器复用视图，
+            # 如 CEffectSystem::Create），别名是多余的：保持 this 本体，
+            # 不引入 `Cls *_this = this;` 局部（它会改变 prologue 字节）。
+            if not re.search(r'\b_this\s*=[^=]', body):
+                code = head + body.replace('_this', 'this')
+            else:
+                code = head + ('\n    %s *_this = this;' % ctx.cls_name) + body
 
     # F82（2026-09-25）：__asm 块内 `符号.x/.y/.z/.w` 烘焙为数字偏移。Hex-Rays 对
     # 浮点指令序列渲染原生 __asm，成员引用（gbVec3D/四元数的 x/y/z/w=0/4/8/12）
@@ -391,6 +398,49 @@ def _fix_asm_hex_ambiguity(code):
 # ============================================================
 # Static method call: ((Type*)0)->Method() → Type::Method()
 # ============================================================
+
+_ZERO_PARAM_NAMES = None
+
+def _zero_param_names():
+    """[#228] 系统头里以 `name()` 声明的 0 参函数名集合。
+
+    VC6 的 CRT 头（如 XSTRING 的 `_Xlen()`/`_Xran()`）用空参数表声明；
+    C++ 语义 = 无参。Hex-Rays 会把寄存器残留当实参渲染成 `_Xlen(v2)`。
+    这里只按「已有声明」收敛实参，不按名字白名单：任何在系统头里
+    零参声明过的函数都适用。
+    """
+    global _ZERO_PARAM_NAMES
+    if _ZERO_PARAM_NAMES is not None:
+        return _ZERO_PARAM_NAMES
+    import glob as _g, re as _re
+    names = set()
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+        os.path.dirname(os.path.abspath(__file__))))), 'tools', 'compilers', 'msvc6.0', 'Include')
+    for path in _g.glob(os.path.join(root, '*')):
+        try:
+            text = open(path, 'rb').read().decode('latin-1')
+        except OSError:
+            continue
+        for m in _re.finditer(r'\b([A-Za-z_]\w*)\s*\(\s*\)\s*;', text):
+            names.add(m.group(1))
+    _ZERO_PARAM_NAMES = names
+    return names
+
+
+def _fix_zero_param_calls(code):
+    """把 `f(<junk args>);` 收敛成 `f();`，仅当 f 在系统头里零参声明过。"""
+    names = _zero_param_names()
+    if not names:
+        return code
+    pat = re.compile(r'^(\s*)(?:std::)?([A-Za-z_]\w*)\s*\(([^;()]*)\)\s*;$', re.M)
+
+    def _sub(m):
+        indent, name, args = m.group(1), m.group(2), m.group(3)
+        if name not in names or not args.strip():
+            return m.group(0)
+        return '%s%s();' % (indent, name)
+
+    return pat.sub(_sub, code)
 
 def _fix_static_method_calls(code):
     """Convert ((ClassName *)0)->Method() to ClassName::Method() for static methods."""
@@ -1000,6 +1050,24 @@ def _fix_line_dword_slots(line, vt, ctx):
 # ============================================================
 
 
+def _fix_line_dword_store_ptr(line, vt, ptr_idents=None):
+    """[#228] `*(_DWORD *)X = <指针变量>;` → `= (_DWORD)<指针变量>;`（泛型）。
+
+    Hex-Rays 的 C 语义允许把指针直接写进 32 位整型槽；MSVC C++ 下是
+    C2440（实测 UIScenePanel.cpp:761 `*(_DWORD *)v48 = v33;`，v33 来自
+    `(char *)operator new(...)`）。判据只看 `vt`：RHS 是已声明指针局部才插
+    cast；非指针不动。字节等价（32 位槽）。
+    """
+    m = re.match(r'^(\s*)\*\(\s*_DWORD\s*\*\s*\)([^=;]+?)\s*=\s*([A-Za-z_]\w*)\s*;\s*$', line)
+    if not m:
+        return line
+    ident = m.group(3)
+    t = vt.get(ident) or {}
+    if t.get('kind') != 'ptr' and ident not in (ptr_idents or set()):
+        return line
+    return '%s*(_DWORD *)%s = (_DWORD)%s;' % (m.group(1), m.group(2).strip(), ident)
+
+
 def _fix_line_plain_var_assign(line, vt, ctx):
     """Statement `ident = RHS;` where the LHS is a declared local/param:
 
@@ -1199,6 +1267,8 @@ def _fix_float_literal_form(code, ctx):
     """
     import struct as _struct
     vt = _build_var_types(code, ctx)
+    _PTR_ALIAS = ('LPVOID','LPSTR','LPCSTR','LPDWORD','LPBYTE','LPVOID','void')
+    ptr_idents = set(re.findall(r'(?:[A-Za-z_]\w*\s*\*+|LPVOID|LPSTR|LPCSTR|LPDWORD|LPBYTE)\s*([A-Za-z_]\w*)\s*[;=\[]', code))
     out = []
     _NUM = re.compile(r'(?<![\w.])(\d+\.\d+(?:[eE][+-]?\d+)?)(?![fF\w])')
 
@@ -1274,9 +1344,12 @@ def _fix_c2440_casts(code, ctx):
     pointer RHS into a DWORD-width value local → (unsigned long).
     """
     vt = _build_var_types(code, ctx)
+    _PTR_ALIAS = ('LPVOID','LPSTR','LPCSTR','LPDWORD','LPBYTE','LPVOID','void')
+    ptr_idents = set(re.findall(r'(?:[A-Za-z_]\w*\s*\*+|LPVOID|LPSTR|LPCSTR|LPDWORD|LPBYTE)\s*([A-Za-z_]\w*)\s*[;=\[]', code))
     out = []
     for line in code.split('\n'):
         line = _fix_line_dword_slots(line, vt, ctx)
+        line = _fix_line_dword_store_ptr(line, vt, ptr_idents)
         line = _fix_line_plain_var_assign(line, vt, ctx)
         out.append(line)
     return '\n'.join(out)
@@ -1784,7 +1857,9 @@ def _run_inner(code, ctx):
     #   P-A18 归一化只处理签名/头文件; 体内 fn-ptr cast 形参表是漏网形态。
     code = re.sub(
         r'\(__return_ptr\s+__struct_ptr,', '(', code)
-    code = re.sub(r'__return_ptr\s+__struct_ptr,', '', code)
+    # #228：`RET *__return_ptr __struct_ptr, X` 剥标记时必须保留逗号，
+    # 否则 `gbVec3D * gbOBBox *` 两个形参粘成一个 ⇒ C2059 `syntax error ')'`。
+    code = re.sub(r'__return_ptr\s+__struct_ptr,', ', ', code)
 
     # P-A12 (2026-11-10) static 方法 this-cast 误渲染——Hex-Rays 把按值实参
     #   构造缓冲(gbVec3D v8)误读为 this：`(((Object3D *)v8))->RenderObjectScene(v10)`
@@ -1897,6 +1972,7 @@ def _run_inner(code, ctx):
 
     # Static method call conversion
     code = _fix_static_method_calls(code)
+    code = _fix_zero_param_calls(code)
 
     # ⚠️ `_fix_explicit_this_calls` **已实现但故意不接线**（2026-09-21 实测后撤下）：
     # 它的安全闸依赖"形参数"，而 `store.method_sigs` 是 **decomp 侧**签名，
@@ -2132,6 +2208,8 @@ def _run_inner(code, ctx):
             _mem_names = set()
         code = qualify_shadowed_free_calls(code, _load_free_func_names(), _mem_names)
     code = cast_reg_ptr_rhs(code)
+    # R1 后置：F83 改名/铸形之后 reg_X 才与 &EXPR 同现；再扫一次下标基址形。
+    code = forward_addr_reg_uses(code)
 
     return code
 
@@ -2159,7 +2237,8 @@ _RE_REG_PTR_RHS = re.compile(
 #   恒等式：p = &e 时 p->m ≡ (*p).m ≡ e.m  ✓（位/语义完全一致）
 #   改写后 reg_X 不再有指针用法 ⇒ I1 消除；赋值本身是合法的整型铸，保留无害。
 _RE_REG_ADDR_ASSIGN = re.compile(
-    r'\b(reg_[A-Z]\w*)\s*=\s*(?:\(\s*unsigned\s+long\s*\)\s*)?&')
+    r'\b(reg_[A-Z]\w*)\s*=\s*(?:\(\s*unsigned\s+long\s*\)\s*)?'
+    r'(?:\(\s*[A-Za-z_]\w*\s*\*\s*\)\s*)?&')
 _RE_REG_REASSIGN = re.compile(r'\b(reg_[A-Z]\w*)\s*=[^=]')
 
 
@@ -2181,7 +2260,7 @@ def _match_paren(src, i):
 
 def forward_addr_reg_uses(code):
     """`reg_X = (unsigned long)&EXPR;` ... `reg_X->M` ⇒ `(EXPR).M`（可证明等价）。"""
-    if not code or 'reg_' not in code or '->' not in code:
+    if not code or 'reg_' not in code or ('->' not in code and '[' not in code):
         return code
     try:
         from ast_transform import _mask_strings_comments as _msc
@@ -2230,10 +2309,14 @@ def forward_addr_reg_uses(code):
         win_end = nxt if nxt is not None else len(masked)
         seg_m = masked[endpos:win_end]
         pat = re.compile(r'\b' + re.escape(rn) + r'\s*->')
-        if not pat.search(seg_m):
+        pat_sub = re.compile(r'\b' + re.escape(rn) + r'\s*\[')
+        if not pat.search(seg_m) and not pat_sub.search(seg_m):
             continue
         seg = out[endpos:win_end]
         seg_new = pat.sub('(%s).' % expr, seg)
+        # R1：地址寄存器被当**数组基址**用（`reg_X[i]`，机理见 doc §R1）。
+        # 恒等式 p=&e ⇒ p[i] ≡ (&e)[i]（对数组/标量均成立，位语义不变）。
+        seg_new = pat_sub.sub('(&(%s))[' % expr, seg_new)
         out = out[:endpos] + seg_new + out[win_end:]
     return out
 

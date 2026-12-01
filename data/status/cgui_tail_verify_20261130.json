@@ -1,0 +1,427 @@
+{
+  "meta": {
+    "task": "tsk_01M8KCS9KXNWZSGM5RWRJF",
+    "task_no": 119,
+    "generated_at": "2026-11-29T18:35:00+08:00",
+    "scope": "CG_UI 尾区：m_pHP 值成员 + binary_size 39240→39504；零落地",
+    "inputs": [
+      "data/annotations/structs/CG_UI.json",
+      "data/pdb/pdb_v2_export.json",
+      "data/status/cg_ui_holes_20261130.json",
+      "data/status/_disasm_cache.txt",
+      "original/PAL3.exe.asm"
+    ],
+    "caveats": [
+      "PDB 为 PAL3A.exe，仅参考，不作 PAL3 标注落地证据",
+      "PAL3 机器码未观测到 CG_UI 类内对 0x218c/0x55d4 的引用；m_pHP 与 m_PropData 的值语义只能到 B 级（PDB+闭合）",
+      "「0x55d4/0x9a34 零命中」指精确操作数形态 [reg+55D4h]/[reg+9A34h]；宽 grep 有 7 条字面命中（loc_455D45/loc_49A34E/浮点 3F49A34Dh/字符串 QCYM_J2.tga@0x5955D4），均为符号名/标签/常量/字符串，不是成员访问。"
+    ]
+  },
+  "checklist2_note": "m_pHP 的「值 vs 指针」机器码判据：PAL3 .text 中 0x218c 共 4 处，全部属 UIScenePanel（调用链 123205 push 379Ch → sub_44BA60 → 123224 ecx=esi call sub_44C120 → sub_44CD90 → sub_44D0B0 写 218Ch），不是 CG_UI；CG_UI 自身（PDB 地址 0x6e/0x6f 段）无字面 0x218c 引用，故 A 级类内指令缺失，改判 B 级：PDB 类型 UIStatic + 相邻成员闭合（0x218c+160=0x222c）。",
+  "holes_31": [
+    {
+      "id": "H01",
+      "start": "0x204",
+      "end": "0x20c",
+      "bytes": 8,
+      "prev": "m_OutFrameT@0x16c",
+      "next": "m_OutFrameR@0x20c",
+      "model": "UIStatic 152→160（每个对象的 8B 尾区）",
+      "attribution": "#116 UIStatic 8B 尾区"
+    },
+    {
+      "id": "H02",
+      "start": "0x2a4",
+      "end": "0x2ac",
+      "bytes": 8,
+      "prev": "m_OutFrameR@0x20c",
+      "next": "m_OutFrameL@0x2ac",
+      "model": "UIStatic 152→160（每个对象的 8B 尾区）",
+      "attribution": "#116 UIStatic 8B 尾区"
+    },
+    {
+      "id": "H03",
+      "start": "0x344",
+      "end": "0x34c",
+      "bytes": 8,
+      "prev": "m_OutFrameL@0x2ac",
+      "next": "m_OutFrameB@0x34c",
+      "model": "UIStatic 152→160（每个对象的 8B 尾区）",
+      "attribution": "#116 UIStatic 8B 尾区"
+    },
+    {
+      "id": "H04",
+      "start": "0x3e4",
+      "end": "0x3ec",
+      "bytes": 8,
+      "prev": "m_OutFrameB@0x34c",
+      "next": "m_pTime@0x3ec",
+      "model": "UIStatic 152→160（每个对象的 8B 尾区）",
+      "attribution": "#116 UIStatic 8B 尾区"
+    },
+    {
+      "id": "H05",
+      "start": "0x484",
+      "end": "0x48c",
+      "bytes": 8,
+      "prev": "m_pTime@0x3ec",
+      "next": "m_pMoney@0x48c",
+      "model": "UIStatic 152→160（每个对象的 8B 尾区）",
+      "attribution": "#116 UIStatic 8B 尾区"
+    },
+    {
+      "id": "H06",
+      "start": "0x524",
+      "end": "0x52c",
+      "bytes": 8,
+      "prev": "m_pMoney@0x48c",
+      "next": "m_pTools@0x52c",
+      "model": "UIStatic 152→160（每个对象的 8B 尾区）",
+      "attribution": "#116 UIStatic 8B 尾区"
+    },
+    {
+      "id": "H07",
+      "start": "0x5c4",
+      "end": "0x5cc",
+      "bytes": 8,
+      "prev": "m_pTools@0x52c",
+      "next": "m_pItems@0x5cc",
+      "model": "UIStatic 152→160（每个对象的 8B 尾区）",
+      "attribution": "#116 UIStatic 8B 尾区"
+    },
+    {
+      "id": "H08",
+      "start": "0x127c",
+      "end": "0x1284",
+      "bytes": 8,
+      "prev": "m_pName@0x11e4",
+      "next": "m_pPrice@0x1284",
+      "model": "UIStatic 152→160（每个对象的 8B 尾区）",
+      "attribution": "#116 UIStatic 8B 尾区"
+    },
+    {
+      "id": "H09",
+      "start": "0x131c",
+      "end": "0x1324",
+      "bytes": 8,
+      "prev": "m_pPrice@0x1284",
+      "next": "m_pHurt@0x1324",
+      "model": "UIStatic 152→160（每个对象的 8B 尾区）",
+      "attribution": "#116 UIStatic 8B 尾区"
+    },
+    {
+      "id": "H10",
+      "start": "0x13bc",
+      "end": "0x13c4",
+      "bytes": 8,
+      "prev": "m_pHurt@0x1324",
+      "next": "m_pInfo@0x13c4",
+      "model": "UIStatic 152→160（每个对象的 8B 尾区）",
+      "attribution": "#116 UIStatic 8B 尾区"
+    },
+    {
+      "id": "H11",
+      "start": "0x145c",
+      "end": "0x1464",
+      "bytes": 8,
+      "prev": "m_pInfo@0x13c4",
+      "next": "m_pBuy@0x1464",
+      "model": "UIStatic 152→160（每个对象的 8B 尾区）",
+      "attribution": "#116 UIStatic 8B 尾区"
+    },
+    {
+      "id": "H12",
+      "start": "0x17ac",
+      "end": "0x17b4",
+      "bytes": 8,
+      "prev": "m_pProp@0x1714",
+      "next": "m_pProps@0x17b4",
+      "model": "UIStatic 152→160（每个对象的 8B 尾区）",
+      "attribution": "#116 UIStatic 8B 尾区"
+    },
+    {
+      "id": "H13",
+      "start": "0x2164",
+      "end": "0x218c",
+      "bytes": 40,
+      "prev": "m_pPropsNum@0x1e6c",
+      "next": "m_pHP@0x218c",
+      "model": "UIStatic[5] 5×8B 尾区（1e6c..218c 内 5 个元素各差 8）",
+      "attribution": "#116 UIStatic 8B 尾区"
+    },
+    {
+      "id": "H14",
+      "start": "0x2190",
+      "end": "0x222c",
+      "bytes": 156,
+      "prev": "m_pHP@0x218c",
+      "next": "m_pBossHP@0x222c",
+      "model": "m_pHP 由 UIStatic* 改为 UIStatic 值成员（4→160，156=160−4）",
+      "attribution": "本卡：m_pHP 值成员（156B 差）"
+    },
+    {
+      "id": "H15",
+      "start": "0x24ac",
+      "end": "0x24b4",
+      "bytes": 8,
+      "prev": "m_pRoleFace@0x2414",
+      "next": "m_pBossFace@0x24b4",
+      "model": "UIStatic 152→160（每个对象的 8B 尾区）",
+      "attribution": "#116 UIStatic 8B 尾区"
+    },
+    {
+      "id": "H16",
+      "start": "0x254c",
+      "end": "0x2554",
+      "bytes": 8,
+      "prev": "m_pBossFace@0x24b4",
+      "next": "m_pTimeBackground@0x2554",
+      "model": "UIStatic 152→160（每个对象的 8B 尾区）",
+      "attribution": "#116 UIStatic 8B 尾区"
+    },
+    {
+      "id": "H17",
+      "start": "0x25ec",
+      "end": "0x25f4",
+      "bytes": 8,
+      "prev": "m_pTimeBackground@0x2554",
+      "next": "m_pTimeHunDigit@0x25f4",
+      "model": "UIStatic 152→160（每个对象的 8B 尾区）",
+      "attribution": "#116 UIStatic 8B 尾区"
+    },
+    {
+      "id": "H18",
+      "start": "0x26a8",
+      "end": "0x26b0",
+      "bytes": 8,
+      "prev": "m_pTimeHunDigit@0x25f4",
+      "next": "m_pTimeTenDigit@0x26b0",
+      "model": "UIStatic 152→160（每个对象的 8B 尾区）",
+      "attribution": "#116 UIStatic 8B 尾区"
+    },
+    {
+      "id": "H19",
+      "start": "0x2764",
+      "end": "0x276c",
+      "bytes": 8,
+      "prev": "m_pTimeTenDigit@0x26b0",
+      "next": "m_pTimeSinDigit@0x276c",
+      "model": "UIStatic 152→160（每个对象的 8B 尾区）",
+      "attribution": "#116 UIStatic 8B 尾区"
+    },
+    {
+      "id": "H20",
+      "start": "0x2820",
+      "end": "0x2828",
+      "bytes": 8,
+      "prev": "m_pTimeSinDigit@0x276c",
+      "next": "m_pResult@0x2828",
+      "model": "UIStatic 152→160（每个对象的 8B 尾区）",
+      "attribution": "#116 UIStatic 8B 尾区"
+    },
+    {
+      "id": "H21",
+      "start": "0x28c0",
+      "end": "0x28c8",
+      "bytes": 8,
+      "prev": "m_pResult@0x2828",
+      "next": "m_pWinAnswer@0x28c8",
+      "model": "UIStatic 152→160（每个对象的 8B 尾区）",
+      "attribution": "#116 UIStatic 8B 尾区"
+    },
+    {
+      "id": "H22",
+      "start": "0x2dd0",
+      "end": "0x2e30",
+      "bytes": 96,
+      "prev": "m_pWinAnswer@0x28c8",
+      "next": "m_pLoseAnswer@0x2e30",
+      "model": "MUIDialog 1288→1384（96B 尾区）",
+      "attribution": "#118 MUIDialog 96B"
+    },
+    {
+      "id": "H23",
+      "start": "0x3338",
+      "end": "0x3398",
+      "bytes": 96,
+      "prev": "m_pLoseAnswer@0x2e30",
+      "next": "m_pNoMoneyMsg@0x3398",
+      "model": "MUIDialog 1288→1384（96B 尾区）",
+      "attribution": "#118 MUIDialog 96B"
+    },
+    {
+      "id": "H24",
+      "start": "0x38a0",
+      "end": "0x3900",
+      "bytes": 96,
+      "prev": "m_pNoMoneyMsg@0x3398",
+      "next": "m_pSurpassMsg@0x3900",
+      "model": "MUIDialog 1288→1384（96B 尾区）",
+      "attribution": "#118 MUIDialog 96B"
+    },
+    {
+      "id": "H25",
+      "start": "0x3e08",
+      "end": "0x3e68",
+      "bytes": 96,
+      "prev": "m_pSurpassMsg@0x3900",
+      "next": "m_pAccountMsg@0x3e68",
+      "model": "MUIDialog 1288→1384（96B 尾区）",
+      "attribution": "#118 MUIDialog 96B"
+    },
+    {
+      "id": "H26",
+      "start": "0x4370",
+      "end": "0x43d0",
+      "bytes": 96,
+      "prev": "m_pAccountMsg@0x3e68",
+      "next": "m_pOverGameMsg@0x43d0",
+      "model": "MUIDialog 1288→1384（96B 尾区）",
+      "attribution": "#118 MUIDialog 96B"
+    },
+    {
+      "id": "H27",
+      "start": "0x48d8",
+      "end": "0x4938",
+      "bytes": 96,
+      "prev": "m_pOverGameMsg@0x43d0",
+      "next": "m_pExitDlg@0x4938",
+      "model": "MUIDialog 1288→1384（96B 尾区）",
+      "attribution": "#118 MUIDialog 96B"
+    },
+    {
+      "id": "H28",
+      "start": "0x4e40",
+      "end": "0x4ea0",
+      "bytes": 96,
+      "prev": "m_pExitDlg@0x4938",
+      "next": "m_ComboBuffer@0x4ea0",
+      "model": "MUIDialog 1288→1384（96B 尾区）",
+      "attribution": "#118 MUIDialog 96B"
+    },
+    {
+      "id": "H29",
+      "start": "0x52a4",
+      "end": "0x5368",
+      "bytes": 196,
+      "prev": "m_SceneMap@0x4eb0",
+      "next": "m_Exit@0x5368",
+      "model": "UISceneMap 1012→1208（196B 尾区）",
+      "attribution": "UISceneMap 196B（后续卡）"
+    },
+    {
+      "id": "H30",
+      "start": "0x55b0",
+      "end": "0x55b8",
+      "bytes": 8,
+      "prev": "m_pCombo@0x5518",
+      "next": "m_mouseon@0x55b8",
+      "model": "UIStatic 152→160（每个对象的 8B 尾区）",
+      "attribution": "#116 UIStatic 8B 尾区"
+    },
+    {
+      "id": "H31",
+      "start": "0x55d4",
+      "end": "0x9948",
+      "bytes": 17268,
+      "prev": "m_bRenderBuyUI@0x55d0",
+      "next": "EndOfClass",
+      "model": "缺成员 st_Manager m_PropData@0x55d4（PDB 17504B），当前 binary_size 39240 落在该成员内部",
+      "attribution": "本卡：m_PropData 尾区 17,268B（改后扩到 17,504 + 28B 尾字段）"
+    }
+  ],
+  "members": [
+    {
+      "id": "H14",
+      "member": "m_pHP",
+      "offset": "0x218c",
+      "current_decl": "UIStatic *",
+      "suggest_decl": "UIStatic",
+      "target_offset": "0x218c",
+      "bytes": "156（值成员占用 160，原指针 4）",
+      "evidence": [
+        "PDB CG_UI m_pHP@0x218c 类型 UIStatic（非指针），PDB UIStatic size=160",
+        "相邻闭合：0x218c + UIStatic(160) = 0x222c = m_pBossHP；若按 4B 指针则 0x2190..0x222c 留下 156B 无解释空洞",
+        "PDB 链：m_pBossHP UIProgressBar(244)@0x222c→0x2320 m_pRoleHP→0x2414 m_pRoleFace；各段间距等于 PDB 类型尺寸，整链均为值成员"
+      ],
+      "machine_code": "PAL3 无 CG_UI 类内 0x218c 指令（见 checklist2_note 的 UIScenePanel 反例链）；0x218c 的 4 处访问均为 UIScenePanel 偏移",
+      "grade": "B（PDB+闭合）；A 级类内指令缺失",
+      "state": "建议值成员，落地等级 B"
+    },
+    {
+      "id": "H31",
+      "member": "m_PropData",
+      "offset": "0x55d4",
+      "current_decl": "（缺成员；binary_size 截断在成员内部）",
+      "suggest_decl": "st_Manager m_PropData[1]",
+      "target_offset": "0x55d4",
+      "bytes": "17,504（当前洞 17,268，差 236）",
+      "evidence": [
+        "PDB CG_UI m_PropData@0x55d4 类型 st_Manager，PDB st_Manager size=17504 (0x4460)",
+        "0x55d4+0x4460=0x9a34 = PDB bUseKeyLocked 偏移",
+        "PAL3 无字面 0x55d4/0x9a34 访问（grep 计数 0），机器码层同样只有闭合"
+      ],
+      "machine_code": "无成员访问；精确操作数 [reg+55D4h]/[reg+9A34h] 0 命中（宽 grep 7 条为 loc_455D45/loc_49A34E/浮点常量/字符串，非访问）",
+      "grade": "B（PDB+闭合）；A 级缺失",
+      "state": "建议补值成员，落地等级 B"
+    }
+  ],
+  "tail_264": {
+    "current_size": 39240,
+    "target_size": 39504,
+    "delta": 264,
+    "closure": [
+      [
+        "m_PropData@0x55d4 size 17504 (0x4460)",
+        "0x55d4+0x4460=0x9a34"
+      ],
+      [
+        "bUseKeyLocked@0x9a34 uchar",
+        "+1=0x9a35，对齐3B→0x9a38"
+      ],
+      [
+        "m_nPropNum@0x9a38 unsigned int[20]",
+        "+20=0x9a4c"
+      ],
+      [
+        "m_dwCurPropID@0x9a4c unsigned long",
+        "+4=0x9a50=39504"
+      ]
+    ],
+    "current_truncation": "39240=0x9948；0x9948-0x55d4=0x4374=17,268，落在 st_Manager 内部（距其尾部还差 236B）",
+    "arithmetic": "236（补足 st_Manager）+28（bUseKeyLocked1+pad3+m_nPropNum20+m_dwCurPropID4）=264 ✓"
+  },
+  "impact": {
+    "by_value_embedders": 0,
+    "pointer_owners": [
+      {
+        "class": "CG_Entry",
+        "member": "m_pUI@0x8",
+        "type": "CG_UI *"
+      }
+    ],
+    "c10_estimate": "按在库注解无按值内嵌 ⇒ sizeof(CG_UI) 变化不推动任何内联类，预计 C10 新增 0 条；若代码用 operator new(sizeof(CG_UI)) 常量，未在 PAL3 .text 搜到 0x9948/0x9a50 立即数",
+    "note": "仅 CG_UI 自身 binary_size 变化，需另跑管线验证 C10（本卡零落地）"
+  },
+  "insufficient": [
+    {
+      "item": "m_pHP 值语义",
+      "missing": "CG_UI 类内 A 级指令（PAL3 未观测 0x218c 访问）",
+      "current_grade": "B"
+    },
+    {
+      "item": "m_PropData 值语义",
+      "missing": "CG_UI 类内 A 级指令（0x55d4/0x9a34 零命中）",
+      "current_grade": "B"
+    },
+    {
+      "item": "st_Manager 成员布局",
+      "missing": "PAL3 侧 st_Manager 类身份/构造点，未在本卡展开",
+      "current_grade": "参考"
+    }
+  ],
+  "validations": {
+    "annotations_untouched": true,
+    "pipeline_not_run": true
+  }
+}

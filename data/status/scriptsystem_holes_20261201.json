@@ -1,0 +1,233 @@
+{
+ "meta": {
+  "schema": "scriptsystem-holes/v1",
+  "class": "ScriptSystem",
+  "binary_size": 8704,
+  "holes": 20,
+  "hole_bytes": 8446,
+  "buckets": {
+   "le32": {
+    "holes": 10,
+    "bytes": 117
+   },
+   "b33_512": {
+    "holes": 9,
+    "bytes": 1125
+   },
+   "gt512": {
+    "holes": 1,
+    "bytes": 7204
+   }
+  },
+  "verify": "python3 -c \"import json,sys;sys.path.insert(0,'tools');import census_struct_holes as C;d=json.load(open('data/annotations/structs/ScriptSystem.json'));r=C.census_class(d,C._type_table(),'ScriptSystem');print(r['total_holes'],r['hole_bytes'])\"",
+  "source_file": "data/status/struct_holes_20261125.json",
+  "source_row": {
+   "size": 8704,
+   "total_holes": 20,
+   "hole_bytes": 8446,
+   "cross_check": "file row == census_class recompute, 20/20 identical"
+  }
+ },
+ "rows": [
+  {
+   "start": "0x10",
+   "end": "0x14",
+   "bytes": 4,
+   "prev": "m_vPos_z@0xc",
+   "next": "m_nTodo_014@0x14",
+   "accesses_scriptsystem_code": 56,
+   "verdict": "能补成员（有直证）",
+   "why": "有非栈访问，具体类型需逐站点定"
+  },
+  {
+   "start": "0x2c",
+   "end": "0x68",
+   "bytes": 60,
+   "prev": "m_nTodo_28@0x28",
+   "next": "m_szFmtBuf@0x68",
+   "accesses_scriptsystem_code": 177,
+   "verdict": "能补成员（有直证）",
+   "why": "有非栈访问，具体类型需逐站点定"
+  },
+  {
+   "start": "0xac",
+   "end": "0xb0",
+   "bytes": 4,
+   "prev": "m_vDir_z@0xa8",
+   "next": "m_nTodo_0B0@0xb0",
+   "accesses_scriptsystem_code": 32,
+   "verdict": "能补成员（有直证）",
+   "why": "有非栈访问，具体类型需逐站点定"
+  },
+  {
+   "start": "0xb4",
+   "end": "0xc8",
+   "bytes": 20,
+   "prev": "m_nTodo_0B0@0xb0",
+   "next": "m_nTodo_0C8@0xc8",
+   "accesses_scriptsystem_code": 3,
+   "verdict": "能补成员（有直证）",
+   "why": "有非栈访问，具体类型需逐站点定"
+  },
+  {
+   "start": "0xcc",
+   "end": "0xd0",
+   "bytes": 4,
+   "prev": "m_nTodo_0C8@0xc8",
+   "next": "m_nTodo_0D0@0xd0",
+   "accesses_scriptsystem_code": 0,
+   "verdict": "只能 gap 声明",
+   "why": "脚本系统自身代码段内 0 条非栈访问，类型/语义均无证据"
+  },
+  {
+   "start": "0xd4",
+   "end": "0x10c",
+   "bytes": 56,
+   "prev": "m_nTodo_0D0@0xd0",
+   "next": "m_nTodo_10C@0x10c",
+   "accesses_scriptsystem_code": 53,
+   "verdict": "能补成员（有直证）",
+   "why": "有非栈访问，具体类型需逐站点定"
+  },
+  {
+   "start": "0x110",
+   "end": "0x1c0",
+   "bytes": 176,
+   "prev": "m_nTodo_10C@0x10c",
+   "next": "m_nTodo_1C0@0x1c0",
+   "accesses_scriptsystem_code": 88,
+   "verdict": "能补成员（有直证）",
+   "why": "0x130 计数字、0x134 数组源、0x11c8 计数副本"
+  },
+  {
+   "start": "0x1c4",
+   "end": "0x274",
+   "bytes": 176,
+   "prev": "m_nTodo_1C0@0x1c0",
+   "next": "m_nActionID@0x274",
+   "accesses_scriptsystem_code": 303,
+   "verdict": "能补成员（有直证）",
+   "why": "有非栈访问，具体类型需逐站点定"
+  },
+  {
+   "start": "0x280",
+   "end": "0x2a8",
+   "bytes": 40,
+   "prev": "m_nTodo_27C@0x27c",
+   "next": "m_Object3D@0x2a8",
+   "accesses_scriptsystem_code": 25,
+   "verdict": "能补成员（有直证）",
+   "why": "有非栈访问，具体类型需逐站点定"
+  },
+  {
+   "start": "0x2ac",
+   "end": "0x36d",
+   "bytes": 193,
+   "prev": "m_Object3D@0x2a8",
+   "next": "m_nTodo_36D@0x36d",
+   "accesses_scriptsystem_code": 16,
+   "verdict": "能补成员（有直证）",
+   "why": "0x2bc 取址、0x2ec word 比较、0x33c dword 清零"
+  },
+  {
+   "start": "0x370",
+   "end": "0x384",
+   "bytes": 20,
+   "prev": "m_nTodo_36D@0x36d",
+   "next": "m_pScriptEvent@0x384",
+   "accesses_scriptsystem_code": 2,
+   "verdict": "能补成员（有直证）",
+   "why": "有非栈访问，具体类型需逐站点定"
+  },
+  {
+   "start": "0x38c",
+   "end": "0x38d",
+   "bytes": 1,
+   "prev": "m_nEventParam@0x388",
+   "next": "m_bOpcodeFlag@0x38d",
+   "accesses_scriptsystem_code": 1,
+   "verdict": "能补成员（有直证）",
+   "why": "有非栈访问，具体类型需逐站点定"
+  },
+  {
+   "start": "0x390",
+   "end": "0x43c",
+   "bytes": 172,
+   "prev": "m_bBlockFlag@0x38f",
+   "next": "m_nTodo_43C@0x43c",
+   "accesses_scriptsystem_code": 2,
+   "verdict": "能补成员（有直证）",
+   "why": "有非栈访问，具体类型需逐站点定"
+  },
+  {
+   "start": "0x440",
+   "end": "0x4f0",
+   "bytes": 176,
+   "prev": "m_nTodo_43C@0x43c",
+   "next": "m_nActionState@0x4f0",
+   "accesses_scriptsystem_code": 226,
+   "verdict": "能补成员（有直证）",
+   "why": "0x4d8/0x4dc/0x4e0 连续 dword 清零"
+  },
+  {
+   "start": "0x4f8",
+   "end": "0x504",
+   "bytes": 12,
+   "prev": "m_nMoveMode@0x4f4",
+   "next": "m_nSceneState@0x504",
+   "accesses_scriptsystem_code": 14,
+   "verdict": "能补成员（有直证）",
+   "why": "有非栈访问，具体类型需逐站点定"
+  },
+  {
+   "start": "0x508",
+   "end": "0x510",
+   "bytes": 8,
+   "prev": "m_nSceneState@0x504",
+   "next": "m_vSavePos1_x@0x510",
+   "accesses_scriptsystem_code": 37,
+   "verdict": "能补成员（有直证）",
+   "why": "有非栈访问，具体类型需逐站点定"
+  },
+  {
+   "start": "0x534",
+   "end": "0x540",
+   "bytes": 12,
+   "prev": "m_vMoveDir_z@0x530",
+   "next": "m_vTargetPos@0x540",
+   "accesses_scriptsystem_code": 14,
+   "verdict": "能补成员（有直证）",
+   "why": "有非栈访问，具体类型需逐站点定"
+  },
+  {
+   "start": "0x54c",
+   "end": "0x56c",
+   "bytes": 32,
+   "prev": "m_fTargetDir@0x548",
+   "next": "m_nTodo_56C@0x56c",
+   "accesses_scriptsystem_code": 64,
+   "verdict": "能补成员（有直证）",
+   "why": "有非栈访问，具体类型需逐站点定"
+  },
+  {
+   "start": "0x570",
+   "end": "0x5bc",
+   "bytes": 76,
+   "prev": "m_nTodo_56C@0x56c",
+   "next": "m_nTodo_5BC@0x5bc",
+   "accesses_scriptsystem_code": 153,
+   "verdict": "能补成员（有直证）",
+   "why": "有非栈访问，具体类型需逐站点定"
+  },
+  {
+   "start": "0x5cc",
+   "end": "0x21f0",
+   "bytes": 7204,
+   "prev": "m_nSubObjBase@0x5c8",
+   "next": "m_nSaveRot_x@0x21f0",
+   "accesses_scriptsystem_code": 42,
+   "verdict": "需先裁身份",
+   "why": "12B 步进数组（0x4172f8 base=this+0x5cc、0x41730b add ecx,0xc），元素数与最大长度无直证"
+  }
+ ]
+}

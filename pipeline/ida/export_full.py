@@ -10,6 +10,22 @@ import json, os, sys, time, glob, re
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(os.path.dirname(SCRIPT_DIR))
+
+
+def _plan_rows_export():
+    rows = []
+    _dd = os.path.join(PROJECT_ROOT, "data", "annotations", "decompile_plan")
+    for _fn in ("entity_decisions.json", "external_exclusions.json", "class_exclusions.json"):
+        _p = os.path.join(_dd, _fn)
+        if not os.path.exists(_p):
+            continue
+        try:
+            _v = _ann_json.load(open(_p, encoding="utf-8"))
+        except Exception:
+            continue
+        _rows = _v if isinstance(_v, list) else (_v.get("decisions") or _v.get("rows") or [])
+        rows.extend(r for r in _rows if isinstance(r, dict))
+    return rows
 sys.path.insert(0, PROJECT_ROOT)
 OUTPUT_DIR = os.path.join(PROJECT_ROOT, "asm", "pal3", "decomp")
 
@@ -49,7 +65,7 @@ RDATA_END = 0x0057F178
 #
 # 不迁移的三条实测理由（详细数字见交付物）：
 #  1. 这些信息在当前 IDB 中**没有等价可查询形式**：apply_annotations.py 对
-#     skip_functions.json 只做 set_name/add_func（无 skip 标记）；对 globals.json
+#     decompile_plan 的 exclude 行只做 set_name/add_func（无 skip 标记）；对 globals.json
 #     的 type=="skip" 明确不写入 IDB（:1710 排除）；methods/vtables/known_members
 #     的 JSON 形态与 skip 名单也未被 apply 持久化成任何磁盘产物（apply 只写
 #     _logs/*.txt、gbengine_flat_ida.h、sig-fail log）。
@@ -404,51 +420,39 @@ def main():
         except Exception as _e:
             log("[!] annotation lvars merge failed: %s" % _e)
 
-        # Load skip list
-        # [t4-DECLARED-EXCEPTION] skip_functions.json → skip_addrs(1955)；
-        # apply 会为这些地址 add_func（apply:1686-1687）但**不留 skip 标记**，
-        # 故 IDB 无法自证"哪些地址不该导出"。实测与 3594 个导出地址交集=0。
+        # Load exclusion set from the single source of truth (decompile_plan).
+        # [单一真值 20261203] skip_functions.json 已退役：排除地址=plan 中 decision=exclude 的行
+        # （含 entity 的 skip 副本与 external 的 CRT/导入集）。
         skip_addrs = set()
-        skip_file = os.path.join(PROJECT_ROOT, "data", "annotations", "skip_functions.json")
-        if os.path.exists(skip_file):
-            import json as _json
-            skip_data = _json.load(open(skip_file, encoding='utf-8'))
-            skip_addrs = set(int(a, 16) for a in skip_data.keys())
+        import json as _json
 
-        # [第一性修正 20261121] 单一真值源: declaration_only(权威注册: structs+functions)
-        # 自动派生进 skip_addrs。发射抑制意图此前要求人工维护 skip_functions 孪生
-        # (双文件手工同步)——静默失效模式 = RenderTargetNode _ParticleEffect_0 C2039 案
-        # 根因(T4-P1-2)。此后孪生协议退役: skip_functions 仅存 legacy 条目(无害)与
-        # thunk 别名/非函数目录角色。
+        # [单一真值源 20261203] 发射抑制意图唯一数据源=data/annotations/decompile_plan/
+        # entity_decisions.json + external_exclusions.json（旧 structs/functions 字段已退役）。
         try:
             import glob as _glob
-            _decl = set()
-            _skipd = set()
-            for _sf in _glob.glob(os.path.join(os.path.dirname(skip_file), 'structs', '*.json')):
-                _sd = _json.load(open(_sf, encoding='utf-8'))
-                for _a, _m in (_sd.get('methods') or {}).items():
-                    if not isinstance(_m, dict):
+            _excl = set()
+            _plan_dir = os.path.join(PROJECT_ROOT, 'data', 'annotations', 'decompile_plan')
+            for _pf in _glob.glob(os.path.join(_plan_dir, '*.json')):
+                try:
+                    _pd = _json.load(open(_pf, encoding='utf-8'))
+                except Exception:
+                    continue
+                _rows = _pd if isinstance(_pd, list) else (_pd.get('decisions') or [])
+                for _r in _rows:
+                    if not isinstance(_r, dict):
                         continue
-                    if _m.get('declaration_only'):
-                        _decl.add(int(_a, 16))
-                    # [type=skip 派生 20261121] structs methods type='skip' 同属发射抑制意图
-                    # (此前只被 emit_headers 头抑制消费, export 不知情 → 单元每次 export
-                    #  复活、清仓打地鼠: UIRoleSelectDialog dtor 对 0x529770/0x529790 案)
-                    if _m.get('type') == 'skip':
-                        _skipd.add(int(_a, 16))
-            _ff = os.path.join(os.path.dirname(skip_file), 'functions.json')
-            if os.path.exists(_ff):
-                _fd = _json.load(open(_ff, encoding='utf-8'))
-                for _a, _v in _fd.items():
-                    if isinstance(_v, dict):
-                        if _v.get('declaration_only'):
-                            _decl.add(int(_a, 16))
-                        if _v.get('type') == 'skip':
-                            _skipd.add(int(_a, 16))
-            skip_addrs |= _decl
-            skip_addrs |= _skipd
-            log("[skip-derive] declaration_only auto-derived: %d addrs; type=skip derived: %d addrs"
-                % (len(_decl), len(_skipd)))
+                    _va = _r.get('va') or _r.get('address')
+                    if not _va:
+                        continue
+                    try:
+                        _n = int(str(_va), 16)
+                    except (ValueError, TypeError):
+                        continue
+                    if _r.get('decision') == 'exclude':
+                        _excl.add(_n)
+            skip_addrs |= _excl
+            log("[skip-derive] plan exclude: %d addrs（含 declaration_only 与类型跳过产物；唯一判据=decision）"
+                % len(_excl))
         except Exception as _e:
             log("[!] declaration_only derive failed: %s" % _e)
 
@@ -1356,7 +1360,7 @@ def export_structs(log):
                 _ga = int(_gk, 16) if isinstance(_gk, str) else _gk
                 _globals_by_addr[_ga] = _gk
             for _a_s, _ainfo in _ann_data.items():
-                if _ainfo.get('type') == 'skip':
+                if _ainfo.get('type') in ('skip', 'exclude'):
                     _addr = int(_a_s, 16) if isinstance(_a_s, str) else int(_a_s, 0)
                     _ann_name = _ainfo.get('name', '')
                     _reason = _ainfo.get('reason', '') or 'annotation'
@@ -1373,24 +1377,21 @@ def export_structs(log):
         except:
             pass
 
-    # Export skip_functions.json names (non-thunk) as _skip_function_names metadata
+    # Export skip names (non-thunk) as _skip_function_names metadata from plan payloads
     # so codegen knows which functions to exclude from forward declarations.
-    # [t4-DECLARED-EXCEPTION] 实测导出 1816 个名字 == (1955 - 139 thunk) 的非 thunk
-    # 名单（集合相等），下游消费者 pipeline/gen/data.py:188。
-    _skip_funcs_path = os.path.join(os.path.dirname(structs_path), "..", "..", "data", "annotations", "skip_functions.json")
-    if os.path.exists(_skip_funcs_path):
-        try:
-            _skip_data = _ann_json.load(open(_skip_funcs_path, encoding='utf-8'))
-            _skip_names = []
-            for _info in _skip_data.values():
-                if _info.get('reason') == 'thunk':
-                    continue
-                _n = _info.get('name')
-                if _n:
-                    _skip_names.append(_n)
-            result['_skip_function_names'] = {'_names': _skip_names}
-        except:
-            pass
+    # [单一真值 20261203] skip_functions.json 已退役；名字取 skip_payload.name。
+    try:
+        _skip_names = []
+        for _r in _plan_rows_export():
+            _pl = _r.get('skip_payload') or {}
+            if _pl.get('reason') == 'thunk':
+                continue
+            _n = _pl.get('name')
+            if _n:
+                _skip_names.append(_n)
+        result['_skip_function_names'] = {'_names': _skip_names}
+    except Exception:
+        pass
 
     with open(structs_path, 'w', encoding='utf-8') as f:
         json.dump(result, f, indent=2, ensure_ascii=False)

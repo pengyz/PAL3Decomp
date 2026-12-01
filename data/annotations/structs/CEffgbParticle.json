@@ -123,7 +123,6 @@
     "pending": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(Attach): int(char *,char); 原注解无",
-   "declaration_only": true,
    "name_note": " | C2661根因定谳20261121: 8B体=sub ecx,0Ch; jmp 0x4c6960(~CEffExplosive删除式)——删除式dtor的adjustor thunk(this-0xC调整); 旧名Attach=name-pass误挂; hexrays因旧IDB名形似ctor渲染成构造调用→C2661(名字错觉) | C2661根因定谳20261121: 8B体=sub ecx,0Ch; jmp 0x4c6960(~CEffExplosive删除式)——删除式dtor的adjustor thunk(this-0xC调整, 编译器产物); 旧名Attach=incumbent保留(N12); hexrays因旧IDB名形似ctor渲染成构造调用→C2661(名字错觉); decl_only后单元出域 | N12纠正20261121: CEffExplosive_dtor_adjthunk=非语义名禁入(N12)——恢复incumbent名Attach; decl_only保留(export派生排除)"
   },
   "0x004c88d0": {
@@ -404,7 +403,6 @@
    "name": "_todo_88B0",
    "source": "| [vtable 合并批 2026-10-16 analyzer] 槽注册 A 级本体=adjustor；表 0x0056F86C 认领（ctor 域 CEffectSystem::FillDefaultUVSet@0）连带",
    "evidence_level": "A",
-   "declaration_only": true,
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
@@ -415,23 +413,24 @@
    "name_note": " | 分类修正20261121(债第二批): 本形=adjustor thunk编译器产物(体=CEffExplosive::UpdateFrame(this-12,v1)转发)——账本分类compiler_regen(注记关键词补齐)"
   },
   "0x004c9530": {
-   "name": "ProcCommonTask_adjthunk",
-   "source": "[97 族注册 2026-10-17·裁决 A] adjustor thunk（sub ecx,imm8;jmp 0x004C8BF0）⇒ 目标名 ProcCommonTask 继承+_adjthunk（零语义发明 ✓ 证据账目：体形 A 级+目标名注解面）",
+   "name": "UpdateFrame_4c8bf0",
+   "source": "[97 族注册 2026-10-17·裁决 A] adjustor thunk（sub ecx,imm8;jmp 0x004C8BF0）⇒ 目标名 ProcCommonTask 继承+_adjthunk（零语义发明 ✓ 证据账目：体形 A 级+目标名注解面） | [批次3 2026-12-01 拆骨] 体形 A 级：`4c9530 sub ecx,0xc; 4c9533 jmp 0x4c8bf0`（目标 decomp=CEffgbParticle::UpdateFrame(float)，0x4c8bf0）⇒ 虚函数调整 thunk，非析构；旧名 ProcCommonTask_adjthunk 与目标不符。companion=无（thunk 无删除式对端）。",
    "evidence_level": "A",
-   "declaration_only": true,
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
     "params": [],
     "varargs": false,
     "pending": false
-   }
+   },
+   "role": "adjustor_thunk",
+   "product_of": "0x004c8bf0",
+   "name_note": "虚函数调整 thunk：`sub ecx,0xc; jmp 0x4c8bf0`（目标 CEffgbParticle::UpdateFrame(float)）；无删除式对端。"
   },
   "0x004c8950": {
    "name": "~CEffgbParticle",
    "source": "vtable_gap_fill_v1(IDB:?DestroyEffect@CEffgbParticle@@QAEPADD@Z) | [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=CEffgbParticle（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56F8B4,0x56F878,0x56F86C,0x56F8CC,0x56F8C0）",
    "evidence_level": "A",
-   "declaration_only": true,
    "adjudication": "confirmed",
    "sig_model": {
     "return": "char *",
@@ -529,7 +528,7 @@
    "slots": [
     {
      "addr": "0x004c9530",
-     "name": "ProcCommonTask_adjthunk"
+     "name": "UpdateFrame_4c8bf0"
     },
     {
      "addr": "0x004c2850"

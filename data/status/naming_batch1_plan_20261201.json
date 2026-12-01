@@ -1,0 +1,212 @@
+{
+  "schema": "naming_batch1_plan.v1",
+  "generated_at": "2026-12-01T01:40:00+08:00",
+  "task": "tsk_01M8M5CYAC0683X12S3ZKM",
+  "source_packets": "data/status/naming_top20_packets_20261201.json（#138，Top20 按 #137 期望值排序）",
+  "rule": "只收 A 级：有直接机器码证明「对象类型/宽度」或「语义指向」；B 级（只靠方法名/邻居构造/命名类比）一律不进批次1。",
+  "top5_evaluated": [
+    {
+      "rank": 1,
+      "cls": "UITitle_JDHY",
+      "offset": "0x46408",
+      "placeholder_name": "m_unk_0x46408",
+      "current_type": "UIRoleDialog",
+      "inferred_width": 1368,
+      "decision": "不进批次1",
+      "stop_at": "A 级判据（改名前置条件）",
+      "stop_reason": "ctor 调用只证明类型 UIRoleDialog；三个同型实例（0x45EB0/0x46408/0x46960）语义不可区分，无直接机器码指向「哪一个是什么角色/页」。按命名铁律不能用人造序号凑名。",
+      "evidence": [
+        "asm/pal3/decomp/UITitle_JDHY_DestroyPagesvoid_004b01d0.json decompiled_c L47 `UIRoleDialog::UIRoleDialog(&this->m_unk_0x46408);`",
+        "asm/pal3/decomp/UITitle_JDHY_HandleInputvoid_004b20c0.json decompiled_c L33 仅做 byMagicUseTime 状态读"
+      ]
+    },
+    {
+      "rank": 2,
+      "cls": "CCBUIPanel",
+      "offset": "0x168",
+      "placeholder_name": "m_unk_0x168",
+      "current_type": "UIStatic",
+      "inferred_width": 152,
+      "decision": "不进批次1",
+      "stop_at": "A 级判据（改名前置条件）",
+      "stop_reason": "`UIFrameWnd::InitSharedPanel(&this->m_unk_0x168)` 只证明「被共享面板初始化函数初始化」，名字只能由方法名反推为 B 级（m_SharedPanel）；且类型 UIStatic 与 InitSharedPanel 的 this 类型（UIFrameWnd*）是否一致未单独证。",
+      "evidence": [
+        "asm/pal3/decomp/CCBUIPanel_CCBUIPanelvoid_004460d0.json decompiled_c L4 `UIFrameWnd::InitSharedPanel((UIFrameWnd *)&this->m_unk_0x168);`",
+        "original/PAL3.exe.asm:106062-106088 InitSharedPanel 写 [+0x74..+0x8C]、vtable off_56AE64、id 0x318、rect 0x54..（对象 152B，与 UIStatic 尺寸吻合）"
+      ]
+    },
+    {
+      "rank": 3,
+      "cls": "UITitle_JDHY",
+      "offset": "0x45EB0",
+      "placeholder_name": "m_unk_0x45EB0",
+      "current_type": "UIRoleDialog",
+      "inferred_width": 1368,
+      "decision": "不进批次1",
+      "stop_at": "A 级判据（改名前置条件）",
+      "stop_reason": "同 rank1：类型可证、语义不可区分（三实例）",
+      "evidence": [
+        "asm/pal3/decomp/UITitle_JDHY_DestroyPagesvoid_004b01d0.json decompiled_c L46",
+        "asm/pal3/decomp/UITitle_JDHY_HandleInputvoid_004b20c0.json decompiled_c L30"
+      ]
+    },
+    {
+      "rank": 4,
+      "cls": "UITitle_JDHY",
+      "offset": "0x46960",
+      "placeholder_name": "m_unk_0x46960",
+      "current_type": "UIRoleDialog",
+      "inferred_width": 1368,
+      "decision": "不进批次1",
+      "stop_at": "A 级判据（改名前置条件）",
+      "stop_reason": "同 rank1：类型可证、语义不可区分（三实例）",
+      "evidence": [
+        "asm/pal3/decomp/UITitle_JDHY_DestroyPagesvoid_004b01d0.json decompiled_c L48",
+        "asm/pal3/decomp/UITitle_JDHY_HandleInputvoid_004b20c0.json decompiled_c L36"
+      ]
+    },
+    {
+      "rank": 5,
+      "cls": "UI3DModelNode",
+      "offset": "0x64",
+      "placeholder_name": "m_nTodo_064",
+      "current_type": "int",
+      "final_type": "gbRenderEffect *",
+      "inferred_width": 4,
+      "decision": "进入批次1",
+      "final_name": "m_pAdditiveBlend",
+      "evidence_grade": "A",
+      "evidence": [
+        "original/PAL3.exe.asm:268186 `push offset aGfxscriptAddit ; \"gfxscript\\\\AdditiveBlend.gbf\"`",
+        "original/PAL3.exe.asm:268187 `call ds:?NewRenderEffect@gbEffectMgr@@QAEPAVgbRenderEffect@@PBDI@Z`",
+        "original/PAL3.exe.asm:268189 `mov [ebx+64h], eax`（34B 处 ebx=ecx=this；直接存回 0x64）",
+        "asm/pal3/decomp/UI3DModelNode_LoadActorVisualint_004b7980.json decompiled_c L16 `this->m_nTodo_064 = (int)gbEffectMgr::NewRenderEffect(...)`",
+        "asm/pal3/decomp/UI3DModelNode_Rendervoid_004b7650.json decompiled_c L94/141 `RenderGeomQuad(..., (gbRenderEffect *)this->m_nTodo_064, ...)`",
+        "asm/pal3/decomp/UI3DModelNode_RenderActorTransform2void_004b7590.json decompiled_c L21 `v4->pEffect = (gbRenderEffect *)m_nTodo_064;`",
+        "命名类比：data/annotations/structs/C3DSpark.json `0x1c04 m_pAdditiveBlend gbRenderEffect *`（同一 AdditiveBlend.gbf 效果类型）"
+      ],
+      "stop_at": "无（可走完步骤1–7；本次未执行，零落地）",
+      "diff_draft": {
+        "file": "data/annotations/structs/UI3DModelNode.json",
+        "old": {
+          "name": "m_nTodo_064",
+          "type": "int",
+          "source": "binary: ctor sets to 0; *(this+25)",
+          "evidence_level": "unverified"
+        },
+        "new": {
+          "name": "m_pAdditiveBlend",
+          "type": "gbRenderEffect *",
+          "source": "A:NewRenderEffect store asm:268186-268189 push \"gfxscript\\\\AdditiveBlend.gbf\"+call gbEffectMgr::NewRenderEffect+mov [ebx+64h],eax; used as pEffect in decomp UI3DModelNode_Rendervoid_004b7650.json decompiled_c L94/141 and RenderActorTransform2void_004b7590.json decompiled_c L21",
+          "evidence_level": "A",
+          "name_note": "效果文件字面量 AdditiveBlend.gbf + 与 C3DSpark.m_pAdditiveBlend 同型；无第二语义候选"
+        }
+      }
+    }
+  ],
+  "batch_members": [
+    {
+      "cls": "UI3DModelNode",
+      "offset": "0x64",
+      "final_name": "m_pAdditiveBlend",
+      "type_before": "int",
+      "type_after": "gbRenderEffect *",
+      "width": 4,
+      "layout_impact": "无：int 与 32 位指针同为 4B；0x64 前后成员（0x5c int、0x68 int[16]）不变，sizeof=248 不变",
+      "check_c10": "不触发（未改 offset/size、未跨 union）"
+    }
+  ],
+  "diff_draft_note": "以下为草案，尚未写入任何文件；落地时只把 known_members[\"0x64\"] 对象整块替换为新对象。",
+  "gates": [
+    {
+      "step": 0,
+      "action": "文件锁",
+      "command": "git status --porcelain data/annotations/structs/UI3DModelNode.json && sha256sum data/annotations/structs/UI3DModelNode.json",
+      "pass": "status 为空；记下 sha 作为回滚点",
+      "on_fail": "停批（文件被并发改）"
+    },
+    {
+      "step": 1,
+      "action": "应用 diff（只改 name/type/source/evidence_level/name_note）",
+      "command": "编辑 data/annotations/structs/UI3DModelNode.json",
+      "pass": "json.load 可解析"
+    },
+    {
+      "step": 2,
+      "action": "静态检查",
+      "command": "python3 pipeline/check_annotations.py",
+      "pass": "末行 `0 new errors + 34 frozen(advisory), 110 warnings — PASS`，RC=0",
+      "source": "pipeline/check_annotations.py:2549-2563"
+    },
+    {
+      "step": 3,
+      "action": "回写 IDB + 重导语料",
+      "command": "python3 tools/run_apply_export_idalib.py",
+      "pass": "RC=0、FATAL=0；asm/pal3/ida_structs.json mtime 晚于本次注解改动"
+    },
+    {
+      "step": 4,
+      "action": "类级 scoped probe",
+      "command": "PROBE_ONLY=UI3DModelNode.cpp python3 pipeline/probe_compile.py s2 --out /tmp/probe_UI3DModelNode.json",
+      "pass": "该单元 ok，错误多重集与批前逐条相同",
+      "source": "pipeline/probe_compile.py:157-178（_raw 在 :163-164，basename 匹配在 :173-174）"
+    },
+    {
+      "step": 5,
+      "action": "全量 probe",
+      "command": "python3 pipeline/cli.py probe all",
+      "pass": "无 new_failures/new_errors；ok 不低于 data/status/baselines/latest.json",
+      "source": "pipeline/cli.py:942-951"
+    },
+    {
+      "step": 6,
+      "action": "字节裁判",
+      "command": "python3 pipeline/cli.py match",
+      "pass": "`[L1 ratchet] previous 204 -> current >= 204`；不得 --rebaseline",
+      "source": "pipeline/cli.py:788-800 / :719-722"
+    },
+    {
+      "step": 7,
+      "action": "提交",
+      "command": "git add data/annotations/structs/UI3DModelNode.json && git commit -m \"naming batch1 #141: UI3DModelNode.m_nTodo_064→m_pAdditiveBlend(A)\"",
+      "pass": "一批一 commit；message 引卡号与证据 VA/指令"
+    }
+  ],
+  "baseline_readings": {
+    "read_at": "2026-12-01T01:39:00+08:00",
+    "check": "0 new errors + 34 frozen(advisory), 110 warnings — PASS（2026-12-01 01:20 实跑）",
+    "s4_baseline": {
+      "match_L1": 204,
+      "match_L1_semantic": 12,
+      "symbols": 1348,
+      "matched": 1232,
+      "partial": 882
+    }
+  },
+  "rollback_single_member": {
+    "scenario": "Top5 中 N 条失败（本批实际入选 1 条）",
+    "principle": "单条回退=把该条 known_members[off] 整块换回 diff.old；不是 git checkout 整文件（除非它是文件里唯一改动）",
+    "steps": [
+      "1. 把失败条目的 known_members[off] 恢复为 JSON 里 diff_draft.old（其余成功条目保留）",
+      "2. python3 pipeline/check_annotations.py → 0 new errors + 34 frozen — PASS",
+      "3. python3 tools/run_apply_export_idalib.py → RC=0 FATAL=0（注解回滚≠IDB 回滚，必须重跑）",
+      "4. PROBE_ONLY=<Cls>.cpp python3 pipeline/probe_compile.py s2 --out /tmp/probe_<Cls>_rb.json → 该单元 ok",
+      "5. python3 pipeline/cli.py probe all → 无 new_failures/new_errors",
+      "6. python3 pipeline/cli.py match → previous 204 -> current 204",
+      "7. 重新 commit（只含保留的成功条目）"
+    ],
+    "whole_batch_abort": "若 check/probe/match 任一出现退化：整批回退到步骤0记录的 sha（git checkout -- data/annotations/structs/UI3DModelNode.json），再重跑 apply→export 与上述证明命令",
+    "source": "docs/audit/2026-12-01-naming-batch-protocol.md §4（依据 #140 验收版）"
+  },
+  "current_drift": {
+    "git_status_annotations_structs": [
+      "M data/annotations/structs/UIButton.json（#123 遗留一行 BYTE→char，不属于本卡；本卡未触碰）"
+    ]
+  },
+  "boundaries": {
+    "zero_landing": true,
+    "annotations_modified": false,
+    "pipeline_run": [],
+    "note": "diff 草案只在 JSON/doc 中；仓库内注解未改，未跑 apply/export/codegen/probe/match，未 commit"
+  }
+}

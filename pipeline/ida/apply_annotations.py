@@ -31,6 +31,24 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(os.path.dirname(SCRIPT_DIR))
 sys.path.insert(0, PROJECT_ROOT)
 ANNOTATIONS_DIR = os.path.join(PROJECT_ROOT, "data", "annotations")
+
+
+def _plan_rows():
+    """[单一真值 20261203] 排除/声明意图唯一数据源=data/annotations/decompile_plan/。"""
+    rows = []
+    _d = os.path.join(ANNOTATIONS_DIR, "decompile_plan")
+    for _fn in ("entity_decisions.json", "external_exclusions.json", "class_exclusions.json"):
+        _p = os.path.join(_d, _fn)
+        if not os.path.exists(_p):
+            continue
+        try:
+            _v = json.load(open(_p, encoding="utf-8"))
+        except Exception:
+            continue
+        _rows = _v if isinstance(_v, list) else (_v.get("decisions") or _v.get("rows") or [])
+        rows.extend(r for r in _rows if isinstance(r, dict))
+    return rows
+
 LOG_DIR = os.path.join(SCRIPT_DIR, "_logs")
 LOG_FILE = os.path.join(LOG_DIR, "apply_annotations_log.txt")
 PDB_EXPORT = os.path.join(PROJECT_ROOT, "data", "pdb", "pdb_export.json")
@@ -2516,13 +2534,15 @@ def apply_annotations():
             _ann_addrs.add(int(_k, 16))
         except (ValueError, TypeError):
             _bad_addr_keys.append(("functions.json", _k))
-    _skip_path = os.path.join(ANNOTATIONS_DIR, "skip_functions.json")
-    if os.path.exists(_skip_path):
-        for _k in json.load(open(_skip_path, encoding="utf-8")):
-            try:
-                _ann_addrs.add(int(_k, 16))
-            except (ValueError, TypeError):
-                _bad_addr_keys.append(("skip_functions.json", _k))
+    # [单一真值 20261203] skip_functions.json 已退役；排除地址来自 decompile_plan 行。
+    for _r in _plan_rows():
+        _k = _r.get("va")
+        if not _k:
+            continue
+        try:
+            _ann_addrs.add(int(str(_k), 16))
+        except (ValueError, TypeError):
+            _bad_addr_keys.append(("decompile_plan", _k))
     if _bad_addr_keys:
         # 响亮但非致命：这些键会被忽略，可能让"stale function 清理"漏掉真实地址。
         log("[WARN] %d malformed address key(s) ignored (not valid hex addresses):" %
@@ -2606,14 +2626,17 @@ def apply_annotations():
                 if ida_name.set_name(addr, _target, ida_name.SN_NOWARN | ida_name.SN_FORCE):
                     renamed += 1
 
-    # Also name skip_functions (not decompiled, but callers need their names)
-    skip_path = os.path.join(ANNOTATIONS_DIR, "skip_functions.json")
+    # Also name plan skip_payload entries (not decompiled, but callers need their names)
+    # [单一真值 20261203] skip 名字来自 plan 行的 skip_payload。
     skip_named = 0
     _skip_bad_keys = []
     skip_funcs = {}
-    if os.path.exists(skip_path):
-        with open(skip_path, "r", encoding="utf-8") as f:
-            skip_funcs = json.load(f)
+    for _r in _plan_rows():
+        _pl = _r.get("skip_payload") or {}
+        _n = _pl.get("name")
+        if _n:
+            skip_funcs[str(_r.get("va"))] = {"name": _n, "reason": _pl.get("reason") or _r.get("reason")}
+    if skip_funcs:
         for addr_str, info in skip_funcs.items():
             name = info.get("name", "")
             # 畸形键不得让整个 apply 崩溃（同 1635/1643 处的守卫）。
@@ -2632,7 +2655,7 @@ def apply_annotations():
                     skip_named += 1
 
     if _skip_bad_keys:
-        log("[WARN] skip_functions.json: %d malformed key(s) ignored: %s" % (
+        log("[WARN] decompile_plan: %d malformed key(s) ignored: %s" % (
             len(_skip_bad_keys), ", ".join(repr(k) for k in _skip_bad_keys[:10])))
 
     log("[1] Functions: created=%d, renamed=%d/%d, skip_named=%d, rename_fail=%d" %
@@ -3352,8 +3375,6 @@ def apply_annotations():
                         if (ida_nalt.get_tinfo(_cur5, _addr5)
                                 and _cur5 == _ptif):
                             _applied5 = True
-                elif _au5 in ('0x004c20b0', '0x004c34b0'):
-                    log("  [5b-PROG-ERR] %s: %s" % (_au5, _perr))
             if not _applied5 and _qsig5 is not None:
                 _applied5 = _apply_func_type_parse(_addr5, _qsig5, til)
             if not _applied5:
@@ -3408,7 +3429,7 @@ def apply_annotations():
         # [归一律 2026-11-20·修订] 数据型保留 SetType: 它承担**数据项创建/尺寸调整**
         # 语义([6b] g_palScript unk_XXX 病实证), apply_tinfo 无 item 魔法(T3 实证
         # [6b] fail 3→1216)。弱路径退役的作用域=函数型(静默不采纳实证病)。
-        if name and gtype and gtype != "skip":
+        if name and gtype and gtype not in ("skip", "exclude"):
             if idc.SetType(addr, gtype):
                 g_typed += 1
 
@@ -3695,7 +3716,7 @@ def apply_annotations():
         addr = int(addr_str, 16)
         typ = info.get("type", "")
         if typ:
-            if typ.strip() == "skip":
+            if typ.strip() in ("skip", "exclude"):
                 g_typed += 1
                 continue
             type_str = typ.rstrip(";") + ";"

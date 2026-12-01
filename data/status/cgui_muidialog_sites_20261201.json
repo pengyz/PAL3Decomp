@@ -1,0 +1,342 @@
+{
+ "schema": "cgui-muidialog-sites/v1",
+ "date": "2026-12-01",
+ "task": "tsk_01M8M2K0DHHK7DDJGGMYCB",
+ "zero_landing": true,
+ "coverage": {
+  "text_va": "0x401000-0x569000",
+  "text_bytes": 1482240,
+  "method": "PE section table -> .text raw; exact byte patterns 68<imm32 LE>; F3A5/F3A4 rep movs; full objdump cache for displacements"
+ },
+ "allocation_sites": {
+  "push_0x9c_156": [
+   {
+    "va": "0x5177D2",
+    "bytes": "68 9c 00 00 00",
+    "next_call": "0x55353B operator new",
+    "ctor": "0x442D00 UIPushButton::CtorWithFlag"
+   },
+   {
+    "va": "0x517801",
+    "bytes": "68 9c 00 00 00",
+    "next_call": "0x55353B operator new",
+    "ctor": "0x442D00 UIPushButton::CtorWithFlag"
+   }
+  ],
+  "push_0x98_152": [
+   {
+    "va": "0x51766D",
+    "ctor": "0x4422E0 (UIFrameContainer, vtable 0x56ADD0)"
+   },
+   {
+    "va": "0x51772E",
+    "ctor": "0x4422E0"
+   },
+   {
+    "va": "0x519439",
+    "ctor": "0x4422E0"
+   },
+   {
+    "va": "0x519C0F",
+    "ctor": "0x4422E0"
+   },
+   {
+    "va": "0x519E3F",
+    "ctor": "0x4422E0"
+   },
+   {
+    "va": "0x51A46B",
+    "ctor": "0x4422E0"
+   },
+   {
+    "va": "0x51AD4F",
+    "ctor": "0x4422E0"
+   },
+   {
+    "va": "0x51ADF8",
+    "ctor": "0x4422E0"
+   },
+   {
+    "va": "0x51CB7B",
+    "ctor": "0x4422E0"
+   },
+   {
+    "va": "0x51D2AB",
+    "ctor": "0x4422E0"
+   }
+  ],
+  "push_0x98_total": 199,
+  "cg_ui_or_uistatic_alloc": 0
+ },
+ "copy_sites": {
+  "rep_movs_counts": [
+   38,
+   39,
+   152,
+   156,
+   86
+  ],
+  "hits": 0,
+  "note": "counts checked as mov ecx,imm32 within 40B before F3A5/F3A4"
+ },
+ "cgui_slot_access": {
+  "range": "0x2190-0x222b (m_pHP 160B slot, beyond 4B pointer)",
+  "literal_hits": 168,
+  "attribution_samples": [
+   {
+    "va": "0x411B19",
+    "insn": "mov DWORD PTR [esi+0x21f4],edi",
+    "owner": "other class (same fn writes +0x21f0/+0x21f8/+0x21fc)"
+   },
+   {
+    "va": "0x412C33",
+    "insn": "fld DWORD PTR [ecx+0x21f0]",
+    "owner": "other class"
+   },
+   {
+    "va": "0x44D105",
+    "insn": "mov DWORD PTR [esi+0x218c],eax",
+    "owner": "UIScenePanel chain sub_44D0B0"
+   },
+   {
+    "va": "0x44D6D1",
+    "insn": "mov edx,DWORD PTR [esi+0x218c]",
+    "owner": "UIScenePanel chain sub_44D0B0"
+   }
+  ],
+  "cg_ui_internal_hits": 0,
+  "cg_ui_methods_count": 0
+ },
+ "cgui_m_php": {
+  "offset": "0x218C",
+  "annotated_type": "UIStatic *",
+  "slot_width": 160,
+  "verdict": "156B value slot (UIStatic 152 + 8B pad), grade B; 4B pointer refuted",
+  "pointer_evidence_refuted": {
+   "va": "0x442E2A",
+   "owner": "CCBResultWindow::m_pHP@0x9C"
+  },
+  "pdb": {
+   "type": "UIStatic (value)",
+   "pdb_exe": "PAL3A"
+  },
+  "closure": "0x218C + 0xA0 = 0x222C (m_pBossHP)",
+  "landable": false,
+  "missing_probe": "P-CG-2: CG_UI instance write of [reg+0x218C] or [0x2190..+0x222B]",
+  "displacement_census": {
+   "pattern": "+0x218c]",
+   "hits": 3,
+   "sites": [
+    {
+     "va": "0x44CE00",
+     "insn": "mov ecx,DWORD PTR [edx+ebx*1+0x218c]",
+     "fn": "sub_44CC30"
+    },
+    {
+     "va": "0x44D105",
+     "insn": "mov DWORD PTR [esi+0x218c],eax",
+     "fn": "sub_44D0B0"
+    },
+    {
+     "va": "0x44D6D1",
+     "insn": "mov edx,DWORD PTR [esi+0x218c]",
+     "fn": "sub_44D0B0"
+    }
+   ],
+   "cgui_internal": 0,
+   "note": "all three belong to UIScenePanel chain; CG_UI has no instance access => P-CG-2 is a hard prerequisite"
+  }
+ },
+ "muidialog": {
+  "annotation_size": 1288,
+  "pdb_size": 1384,
+  "allocation": {
+   "push_0x508": 0,
+   "push_0x568": 0,
+   "push_0x558": 0
+  },
+  "identity_functions": [
+   {
+    "va": "0x49CEC0",
+    "name": "GetPlayerAttField"
+   },
+   {
+    "va": "0x4A1620",
+    "name": "InvokeCallback"
+   },
+   {
+    "va": "0x527130",
+    "name": "SetSlotCaption",
+    "risk": "accesses +0x3AB8/+0x1340/+0x134C, identity doubtful"
+   }
+  ],
+  "vptr_writes_in_identity": 0,
+  "ctor_found": false,
+  "out_of_bounds_accesses": [
+   {
+    "va": "0x4A1623",
+    "insn": "mov al,BYTE PTR [esi+0x554]",
+    "offset": 1378
+   },
+   {
+    "va": "0x4A1641",
+    "insn": "mov eax,DWORD PTR [esi+0x52c]",
+    "offset": 1324
+   },
+   {
+    "va": "0x4A16AA",
+    "insn": "mov BYTE PTR [esi+0x53d],0",
+    "offset": 1341
+   },
+   {
+    "va": "0x4A16B1",
+    "insn": "mov BYTE PTR [esi+0x53c],0",
+    "offset": 1340
+   },
+   {
+    "va": "0x4A16F3",
+    "insn": "mov eax,DWORD PTR [esi+0x52c]",
+    "offset": 1324
+   },
+   {
+    "va": "0x4A17C0",
+    "insn": "mov eax,DWORD PTR [esi+0x52c]",
+    "offset": 1324
+   }
+  ],
+  "offsets_0x558_0x567_hits": 0,
+  "verdict": "1288 refuted by +0x554 access; 1368 vs 1384 indistinguishable in machine code (PDB + inline stride 0x568 + tail order only, grade B)",
+  "inline_consumers": 22,
+  "consumer_classes": 8,
+  "chatrest_conflict": "UIChatRest members stride 0x544/0x52C/0x52C < 0x568",
+  "landable": false,
+  "missing_probe": "P-MD-1: instance access to +0x558..+0x567 or push 0x568 followed by ctor",
+  "vtable_refs_in_rdata_data": 0,
+  "vtable_note": "no dword in .rdata/.data equals 0x4A1620/0x49CEC0/0x527130"
+ },
+ "references": [
+  "docs/audit/2026-12-01-cgui-218c-probe.md",
+  "docs/audit/2026-12-01-cgui-tail-design.md",
+  "docs/audit/2026-12-01-muidialog-design.md",
+  "docs/audit/2026-12-01-uiscenemap-ctor.md"
+ ],
+ "cgui_scene_map_slot": {
+  "offset": "0x4EB0",
+  "annotated_type": "UISceneMap",
+  "annotation_size": 1012,
+  "slot_width": "0x5368-0x4EB0 = 0x4B8 = 1208 (neighbor +0x5368)",
+  "push_0xe8_sites": [
+   {
+    "va": "0x44F96D",
+    "ctor": "0x44FFE0 UISceneMap"
+   },
+   {
+    "va": "0x51B252",
+    "note": "virtual factory, not this object"
+   }
+  ],
+  "accesses_in_slot": {
+   "range": "0x4EB0-0x4F37",
+   "hits": 9,
+   "items": [
+    {
+     "va": "0x446151",
+     "insn": "lea ecx,[esi+0x4ef0]",
+     "owner": "CCBUIPanel::CCBUIPanel"
+    },
+    {
+     "va": "0x446240",
+     "insn": "lea ecx,[esi+0x4ef0]",
+     "owner": "CCBUIPanel chain (no decomp entry)"
+    },
+    {
+     "va": "0x44989D",
+     "insn": "lea edi,[esi+0x4ef0]",
+     "owner": "CCBUIPanel::InitPanel"
+    },
+    {
+     "va": "0x44A1B4",
+     "insn": "mov al,BYTE PTR [esi+0x4ed5]",
+     "owner": "CCBUIPanel::Update"
+    },
+    {
+     "va": "0x44A650",
+     "insn": "lea ecx,[ebp+0x4ef0]",
+     "owner": "CCBUIPanel::OnMessage"
+    },
+    {
+     "va": "0x4EB5F7",
+     "insn": "add BYTE PTR [esi+0x4eb3],bh",
+     "owner": "undetermined (no decomp entry)"
+    },
+    {
+     "va": "0x4EC757",
+     "insn": "lea edi,[ebp+0x4ed0]",
+     "owner": "CIniFile::LoadData"
+    },
+    {
+     "va": "0x4FA51E",
+     "insn": "mov eax,[ecx+eax*4+0x4ecc]",
+     "owner": "CCBRoleState::GetRoleCount"
+    },
+    {
+     "va": "0x4FA532",
+     "insn": "mov eax,[ecx+eax*4+0x4ecc]",
+     "owner": "CCBRoleState::GetRoleCount"
+    }
+   ],
+   "cg_ui_internal_hits": 0
+  },
+  "accesses_above": {
+   "range": "0x4F40-0x4FFF",
+   "hits": 8,
+   "items": [
+    {
+     "va": "0x456B16",
+     "insn": "lea ecx,[esi+0x4fb8]",
+     "owner": "CCBRoleState ctor"
+    },
+    {
+     "va": "0x456BA3",
+     "insn": "lea ecx,[esi+0x4fb8]",
+     "owner": "CCBRoleState ctor"
+    },
+    {
+     "va": "0x456D7B",
+     "insn": "mov edx,[esi+0x4fb8]",
+     "owner": "sub_456C20"
+    },
+    {
+     "va": "0x456D81",
+     "insn": "lea edi,[esi+0x4fb8]",
+     "owner": "sub_456C20"
+    },
+    {
+     "va": "0x456E6E",
+     "insn": "mov eax,[ebp+0x4fb8]",
+     "owner": "sub_456C20"
+    },
+    {
+     "va": "0x456E74",
+     "insn": "lea ecx,[ebp+0x4fb8]",
+     "owner": "sub_456C20"
+    },
+    {
+     "va": "0x4571E9",
+     "insn": "lea ecx,[edi+0x4fb8]",
+     "owner": "sub_456C20"
+    },
+    {
+     "va": "0x46FE0F",
+     "insn": "lea ecx,[esi+0x4f98]",
+     "owner": "PropUI::OnMessage"
+    }
+   ],
+   "cg_ui_internal_hits": 0
+  },
+  "copy": {
+   "rep_movs_count_0xe8": 0
+  },
+  "conclusion": "m_SceneMap slot width 1208 vs annotation UISceneMap 1012 -> 96B hole; no CG_UI-internal construct/access/copy evidence"
+ }
+}

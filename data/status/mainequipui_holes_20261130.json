@@ -1,0 +1,965 @@
+{
+ "class": "MainEquipUI",
+ "binary_size": 209008,
+ "binary_size_hex": "0x33070",
+ "total_holes": 40,
+ "hole_bytes": 10148,
+ "buckets": {
+  "<=32": 256,
+  "33-512": 304,
+  ">512": 9588
+ },
+ "summary": {
+  "inline_size_underestimated": 39,
+  "insufficient": 1
+ },
+ "holes": [
+  {
+   "index": 1,
+   "start": "0x218",
+   "end": "0x220",
+   "bytes": 8,
+   "prev": {
+    "name": "m_Frame",
+    "offset": "0x180",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_TimeMoney",
+    "offset": "0x220",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_Frame type UIStatic at 0x180; next m_TimeMoney at 0x220; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 2,
+   "start": "0x2b8",
+   "end": "0x2c0",
+   "bytes": 8,
+   "prev": {
+    "name": "m_TimeMoney",
+    "offset": "0x220",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_TopFrame",
+    "offset": "0x2c0",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_TimeMoney type UIStatic at 0x220; next m_TopFrame at 0x2c0; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 3,
+   "start": "0x358",
+   "end": "0x360",
+   "bytes": 8,
+   "prev": {
+    "name": "m_TopFrame",
+    "offset": "0x2c0",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_TopFrameZB",
+    "offset": "0x360",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_TopFrame type UIStatic at 0x2c0; next m_TopFrameZB at 0x360; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 4,
+   "start": "0x3f8",
+   "end": "0x400",
+   "bytes": 8,
+   "prev": {
+    "name": "m_TopFrameZB",
+    "offset": "0x360",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_ScrollHB",
+    "offset": "0x400",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_TopFrameZB type UIStatic at 0x360; next m_ScrollHB at 0x400; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 5,
+   "start": "0x498",
+   "end": "0x4a0",
+   "bytes": 8,
+   "prev": {
+    "name": "m_ScrollHB",
+    "offset": "0x400",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_OutFrameT",
+    "offset": "0x4a0",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_ScrollHB type UIStatic at 0x400; next m_OutFrameT at 0x4a0; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 6,
+   "start": "0x538",
+   "end": "0x540",
+   "bytes": 8,
+   "prev": {
+    "name": "m_OutFrameT",
+    "offset": "0x4a0",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_OutFrameR",
+    "offset": "0x540",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_OutFrameT type UIStatic at 0x4a0; next m_OutFrameR at 0x540; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 7,
+   "start": "0x5d8",
+   "end": "0x5e0",
+   "bytes": 8,
+   "prev": {
+    "name": "m_OutFrameR",
+    "offset": "0x540",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_OutFrameL",
+    "offset": "0x5e0",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_OutFrameR type UIStatic at 0x540; next m_OutFrameL at 0x5e0; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 8,
+   "start": "0x678",
+   "end": "0x680",
+   "bytes": 8,
+   "prev": {
+    "name": "m_OutFrameL",
+    "offset": "0x5e0",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_OutFrameB",
+    "offset": "0x680",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_OutFrameL type UIStatic at 0x5e0; next m_OutFrameB at 0x680; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 9,
+   "start": "0x718",
+   "end": "0x720",
+   "bytes": 8,
+   "prev": {
+    "name": "m_OutFrameB",
+    "offset": "0x680",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "stp_BarL",
+    "offset": "0x720",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_OutFrameB type UIStatic at 0x680; next stp_BarL at 0x720; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 10,
+   "start": "0x7b8",
+   "end": "0x7c0",
+   "bytes": 8,
+   "prev": {
+    "name": "stp_BarL",
+    "offset": "0x720",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "stp_BarM",
+    "offset": "0x7c0",
+    "type": "UIFlexBar"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev stp_BarL type UIStatic at 0x720; next stp_BarM at 0x7c0; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 11,
+   "start": "0x8ac",
+   "end": "0x8b4",
+   "bytes": 8,
+   "prev": {
+    "name": "stp_BarR",
+    "offset": "0x814",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "stp_State",
+    "offset": "0x8b4",
+    "type": "UIButton"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev stp_BarR type UIStatic at 0x814; next stp_State at 0x8b4; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 12,
+   "start": "0x140c",
+   "end": "0x1414",
+   "bytes": 8,
+   "prev": {
+    "name": "stp_Effect",
+    "offset": "0x1374",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "stp_Rect",
+    "offset": "0x1414",
+    "type": "tagRECT"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev stp_Effect type UIStatic at 0x1374; next stp_Rect at 0x1414; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 13,
+   "start": "0x14bc",
+   "end": "0x14c4",
+   "bytes": 8,
+   "prev": {
+    "name": "m_GameTime",
+    "offset": "0x1424",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_GameMoney",
+    "offset": "0x14c4",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_GameTime type UIStatic at 0x1424; next m_GameMoney at 0x14c4; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 14,
+   "start": "0x155c",
+   "end": "0x1564",
+   "bytes": 8,
+   "prev": {
+    "name": "m_GameMoney",
+    "offset": "0x14c4",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_DlgEx",
+    "offset": "0x1564",
+    "type": "MUIDialog"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_GameMoney type UIStatic at 0x14c4; next m_DlgEx at 0x1564; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 15,
+   "start": "0x1a6c",
+   "end": "0x1acc",
+   "bytes": 96,
+   "prev": {
+    "name": "m_DlgEx",
+    "offset": "0x1564",
+    "type": "MUIDialog"
+   },
+   "next": {
+    "name": "m_btnPar",
+    "offset": "0x1acc",
+    "type": "UIParticle[16][7]"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "MUIDialog 1288->1384 (PDB 1384); tail 96B",
+   "evidence_grade": "B",
+   "access_note": "m_DlgEx MUIDialog @0x1564; next m_btnPar @0x1acc; gap 96 = 1384-1288"
+  },
+  {
+   "index": 16,
+   "start": "0x11a4c",
+   "end": "0x11dcc",
+   "bytes": 896,
+   "prev": {
+    "name": "m_btnPar",
+    "offset": "0x1acc",
+    "type": "UIParticle[16][7]"
+   },
+   "next": {
+    "name": "m_btnPar2",
+    "offset": "0x11dcc",
+    "type": "UIParticle[16][7]"
+   },
+   "access_form": "direct_member_access_inside_gap",
+   "evidence": [
+    {
+     "va": "4848ea",
+     "disasm_line": "  4848ea",
+     "text": "lea edi,[esi+0x11b0]",
+     "grade": "A",
+     "note": "inside H17 gap 0x11a4c..0x11dcc (m_btnPar region)"
+    },
+    {
+     "va": "4848f0",
+     "disasm_line": "  4848f0",
+     "text": "mov DWORD PTR [esi+0x11b4],ebx",
+     "grade": "A",
+     "note": "inside H17 gap"
+    }
+   ],
+   "state": "inline_size_underestimated",
+   "model": "UIParticle 584->592 (PDB 592); 112 elements x8B=896",
+   "evidence_grade": "A",
+   "access_note": ""
+  },
+  {
+   "index": 17,
+   "start": "0x21d4c",
+   "end": "0x220cc",
+   "bytes": 896,
+   "prev": {
+    "name": "m_btnPar2",
+    "offset": "0x11dcc",
+    "type": "UIParticle[16][7]"
+   },
+   "next": {
+    "name": "m_btnParRc",
+    "offset": "0x220cc",
+    "type": "tagRECT[7]"
+   },
+   "access_form": "direct_member_access_inside_gap",
+   "evidence": [
+    {
+     "va": "4848ea",
+     "disasm_line": "  4848ea",
+     "text": "lea edi,[esi+0x11b0]",
+     "grade": "A",
+     "note": "inside H17 gap 0x11a4c..0x11dcc (m_btnPar region)"
+    },
+    {
+     "va": "4848f0",
+     "disasm_line": "  4848f0",
+     "text": "mov DWORD PTR [esi+0x11b4],ebx",
+     "grade": "A",
+     "note": "inside H17 gap"
+    }
+   ],
+   "state": "inline_size_underestimated",
+   "model": "UIParticle 584->592 (PDB 592); 112 elements x8B=896",
+   "evidence_grade": "A",
+   "access_note": ""
+  },
+  {
+   "index": 18,
+   "start": "0x2d854",
+   "end": "0x2debc",
+   "bytes": 1640,
+   "prev": {
+    "name": "me_Role",
+    "offset": "0x22148",
+    "type": "me_RoleState[5]"
+   },
+   "next": {
+    "name": "m_WeaponName",
+    "offset": "0x2debc",
+    "type": "UIStatic"
+   },
+   "access_form": "direct_member_access_inside_gap",
+   "evidence": [
+    {
+     "va": "498b19",
+     "disasm_line": "  498b19",
+     "text": "lea ecx,[esi+0x2db10]",
+     "grade": "A",
+     "note": "0x2db10 lies in hole 0x2d854..0x2debc; object submember accessed, not padding"
+    }
+   ],
+   "state": "inline_size_underestimated",
+   "model": "me_RoleState 9372->9700 (PDB 9700); 5 elements x328B=1640",
+   "evidence_grade": "A",
+   "access_note": ""
+  },
+  {
+   "index": 19,
+   "start": "0x2df54",
+   "end": "0x2df5c",
+   "bytes": 8,
+   "prev": {
+    "name": "m_WeaponName",
+    "offset": "0x2debc",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_ClothName",
+    "offset": "0x2df5c",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_WeaponName type UIStatic at 0x2debc; next m_ClothName at 0x2df5c; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 20,
+   "start": "0x2dff4",
+   "end": "0x2dffc",
+   "bytes": 8,
+   "prev": {
+    "name": "m_ClothName",
+    "offset": "0x2df5c",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_ShoesName",
+    "offset": "0x2dffc",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_ClothName type UIStatic at 0x2df5c; next m_ShoesName at 0x2dffc; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 21,
+   "start": "0x2e094",
+   "end": "0x2e09c",
+   "bytes": 8,
+   "prev": {
+    "name": "m_ShoesName",
+    "offset": "0x2dffc",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_HatName",
+    "offset": "0x2e09c",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_ShoesName type UIStatic at 0x2dffc; next m_HatName at 0x2e09c; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 22,
+   "start": "0x2e134",
+   "end": "0x2e13c",
+   "bytes": 8,
+   "prev": {
+    "name": "m_HatName",
+    "offset": "0x2e09c",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_Adorn1Name",
+    "offset": "0x2e13c",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_HatName type UIStatic at 0x2e09c; next m_Adorn1Name at 0x2e13c; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 23,
+   "start": "0x2e1d4",
+   "end": "0x2e1dc",
+   "bytes": 8,
+   "prev": {
+    "name": "m_Adorn1Name",
+    "offset": "0x2e13c",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_Adorn2Name",
+    "offset": "0x2e1dc",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_Adorn1Name type UIStatic at 0x2e13c; next m_Adorn2Name at 0x2e1dc; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 24,
+   "start": "0x2e274",
+   "end": "0x2e27c",
+   "bytes": 8,
+   "prev": {
+    "name": "m_Adorn2Name",
+    "offset": "0x2e1dc",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_RemarkBk",
+    "offset": "0x2e27c",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_Adorn2Name type UIStatic at 0x2e1dc; next m_RemarkBk at 0x2e27c; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 25,
+   "start": "0x2e314",
+   "end": "0x2e31c",
+   "bytes": 8,
+   "prev": {
+    "name": "m_RemarkBk",
+    "offset": "0x2e27c",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_Remark",
+    "offset": "0x2e31c",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_RemarkBk type UIStatic at 0x2e27c; next m_Remark at 0x2e31c; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 26,
+   "start": "0x2e3b4",
+   "end": "0x2e3bc",
+   "bytes": 8,
+   "prev": {
+    "name": "m_Remark",
+    "offset": "0x2e31c",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_RemarkVal",
+    "offset": "0x2e3bc",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_Remark type UIStatic at 0x2e31c; next m_RemarkVal at 0x2e3bc; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 27,
+   "start": "0x2e454",
+   "end": "0x2e45c",
+   "bytes": 8,
+   "prev": {
+    "name": "m_RemarkVal",
+    "offset": "0x2e3bc",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_typeWord",
+    "offset": "0x2e45c",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_RemarkVal type UIStatic at 0x2e3bc; next m_typeWord at 0x2e45c; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 28,
+   "start": "0x2e4f4",
+   "end": "0x2e4fc",
+   "bytes": 8,
+   "prev": {
+    "name": "m_typeWord",
+    "offset": "0x2e45c",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_remarkRc",
+    "offset": "0x2e4fc",
+    "type": "tagRECT"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_typeWord type UIStatic at 0x2e45c; next m_remarkRc at 0x2e4fc; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 29,
+   "start": "0x2fab8",
+   "end": "0x2fb18",
+   "bytes": 96,
+   "prev": {
+    "name": "m_Dlg",
+    "offset": "0x2f5b0",
+    "type": "MUIDialog"
+   },
+   "next": {
+    "name": "m_Ctrlbtn",
+    "offset": "0x2fb18",
+    "type": "UIButton[5]"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "MUIDialog 1288->1384 (PDB 1384); tail 96B",
+   "evidence_grade": "B",
+   "access_note": "m_Dlg MUIDialog @0x2f5b0; next m_Ctrlbtn @0x2fb18; gap 96 = 1384-1288"
+  },
+  {
+   "index": 30,
+   "start": "0x30268",
+   "end": "0x30270",
+   "bytes": 8,
+   "prev": {
+    "name": "m_ClothIcon",
+    "offset": "0x301d0",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_HatIcon",
+    "offset": "0x30270",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_ClothIcon type UIStatic at 0x301d0; next m_HatIcon at 0x30270; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 31,
+   "start": "0x30308",
+   "end": "0x30310",
+   "bytes": 8,
+   "prev": {
+    "name": "m_HatIcon",
+    "offset": "0x30270",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_ShoesIcon",
+    "offset": "0x30310",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_HatIcon type UIStatic at 0x30270; next m_ShoesIcon at 0x30310; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 32,
+   "start": "0x303a8",
+   "end": "0x303b0",
+   "bytes": 8,
+   "prev": {
+    "name": "m_ShoesIcon",
+    "offset": "0x30310",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_WeaponIcon",
+    "offset": "0x303b0",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_ShoesIcon type UIStatic at 0x30310; next m_WeaponIcon at 0x303b0; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 33,
+   "start": "0x30448",
+   "end": "0x30450",
+   "bytes": 8,
+   "prev": {
+    "name": "m_WeaponIcon",
+    "offset": "0x303b0",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_AdornIcon1",
+    "offset": "0x30450",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_WeaponIcon type UIStatic at 0x303b0; next m_AdornIcon1 at 0x30450; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 34,
+   "start": "0x304e8",
+   "end": "0x304f0",
+   "bytes": 8,
+   "prev": {
+    "name": "m_AdornIcon1",
+    "offset": "0x30450",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_AdornIcon2",
+    "offset": "0x304f0",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_AdornIcon1 type UIStatic at 0x30450; next m_AdornIcon2 at 0x304f0; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 35,
+   "start": "0x30588",
+   "end": "0x30590",
+   "bytes": 8,
+   "prev": {
+    "name": "m_AdornIcon2",
+    "offset": "0x304f0",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_SelRc",
+    "offset": "0x30590",
+    "type": "tagRECT"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_AdornIcon2 type UIStatic at 0x304f0; next m_SelRc at 0x30590; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 36,
+   "start": "0x30d48",
+   "end": "0x30d50",
+   "bytes": 8,
+   "prev": {
+    "name": "m_ListFrame",
+    "offset": "0x30cb0",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "m_ListGrid",
+    "offset": "0x30d50",
+    "type": "UIStatic[14]"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_ListFrame type UIStatic at 0x30cb0; next m_ListGrid at 0x30d50; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 37,
+   "start": "0x315a0",
+   "end": "0x31610",
+   "bytes": 112,
+   "prev": {
+    "name": "m_ListGrid",
+    "offset": "0x30d50",
+    "type": "UIStatic[14]"
+   },
+   "next": {
+    "name": "m_title",
+    "offset": "0x31610",
+    "type": "UIStatic"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_ListGrid type UIStatic[14] at 0x30d50; next m_title at 0x31610; (next-prev)=2240 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 38,
+   "start": "0x316a8",
+   "end": "0x316b0",
+   "bytes": 8,
+   "prev": {
+    "name": "m_title",
+    "offset": "0x31610",
+    "type": "UIStatic"
+   },
+   "next": {
+    "name": "ml_Equiplist",
+    "offset": "0x316b0",
+    "type": "UIListBox"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIStatic 152->160 (PDB 160); each field tail 8B",
+   "evidence_grade": "B",
+   "access_note": "prev m_title type UIStatic at 0x31610; next ml_Equiplist at 0x316b0; (next-prev)=160 matches PDB UIStatic 160 stride; no direct hole instruction found"
+  },
+  {
+   "index": 39,
+   "start": "0x316f8",
+   "end": "0x31bb8",
+   "bytes": 1216,
+   "prev": {
+    "name": "ml_Equiplist",
+    "offset": "0x316b0",
+    "type": "UIListBox"
+   },
+   "next": {
+    "name": "last_index",
+    "offset": "0x31bb8",
+    "type": "int"
+   },
+   "access_form": "type_stride_inferred",
+   "evidence": [],
+   "state": "inline_size_underestimated",
+   "model": "UIListBox 72->1288 (PDB 1288); tail 1216B",
+   "evidence_grade": "B",
+   "access_note": "UIListBox nested members accessed via call sites; no direct hole instruction in this class"
+  },
+  {
+   "index": 40,
+   "start": "0x31d24",
+   "end": "0x33070",
+   "bytes": 4940,
+   "prev": {
+    "name": "mb_SortDefault",
+    "offset": "0x31bcc",
+    "type": "UIButton"
+   },
+   "next": {
+    "name": "__end__",
+    "offset": "0x33070",
+    "type": "__none__"
+   },
+   "access_form": "direct_member_access_inside_gap",
+   "evidence": [
+    {
+     "va": "155353",
+     "disasm_line": "  479b94",
+     "text": "mov DWORD PTR [esi+0x33060],eax",
+     "grade": "A",
+     "note": "inside tail hole 0x31d24..0x33070"
+    },
+    {
+     "va": "155354",
+     "disasm_line": "  479b9a",
+     "text": "mov DWORD PTR [esi+0x3305c],eax",
+     "grade": "A",
+     "note": "inside tail hole"
+    },
+    {
+     "va": "155361",
+     "disasm_line": "  479bb3",
+     "text": "mov DWORD PTR [esi+0x33064],0x10c",
+     "grade": "A",
+     "note": "inside tail hole"
+    },
+    {
+     "va": "155363",
+     "disasm_line": "  479bbd",
+     "text": "mov DWORD PTR [esi+0x33068],0x148",
+     "grade": "A",
+     "note": "inside tail hole"
+    }
+   ],
+   "state": "insufficient",
+   "model": "class tail unmodeled; PDB MainEquipUI size 205068 (0x321cc) < annotation 209008 (0x33070)",
+   "evidence_grade": "A",
+   "access_note": ""
+  }
+ ]
+}

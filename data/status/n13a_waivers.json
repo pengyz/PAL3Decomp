@@ -1,0 +1,130 @@
+[
+ {
+  "class": "CCBPanelSlot",
+  "member": "m_bcreateok",
+  "va": "0x00445b90",
+  "reason": "c 类语料陈旧：语料按旧类归属生成，字段实为 UIWnd 基族成员；注解 CCBPanelSlot bases=[]，不加补成员",
+  "evidence": "asm/pal3/decomp/CCBPanelSlot_Create_40_00445b90.json 体属 UIWnd 基族",
+  "date": "2026-12-03"
+ },
+ {
+  "class": "CCBPanelSlot",
+  "member": "m_benable",
+  "va": "0x00445b90",
+  "reason": "c 类语料陈旧：语料按旧类归属生成，字段实为 UIWnd 基族成员；注解 CCBPanelSlot bases=[]，不加补成员",
+  "evidence": "同上",
+  "date": "2026-12-03"
+ },
+ {
+  "class": "CCBPanelSlot",
+  "member": "m_bvisible",
+  "va": "0x00445b90",
+  "reason": "c 类语料陈旧：语料按旧类归属生成，字段实为 UIWnd 基族成员；注解 CCBPanelSlot bases=[]，不加补成员",
+  "evidence": "同上 + CCBPanelSlot_ShowClipped_2_00445e70.json",
+  "date": "2026-12-03"
+ },
+ {
+  "class": "CCBPanelSlot",
+  "member": "m_id",
+  "va": "0x00445b90",
+  "reason": "c 类语料陈旧：语料按旧类归属生成，字段实为 UIWnd 基族成员；注解 CCBPanelSlot bases=[]，不加补成员",
+  "evidence": "同上",
+  "date": "2026-12-03"
+ },
+ {
+  "class": "CCBPanelSlot",
+  "member": "m_pfather",
+  "va": "0x00445b90",
+  "reason": "c 类语料陈旧：语料按旧类归属生成，字段实为 UIWnd 基族成员；注解 CCBPanelSlot bases=[]，不加补成员",
+  "evidence": "同上",
+  "date": "2026-12-03"
+ },
+ {
+  "class": "CCBPanelSlot",
+  "member": "m_rect",
+  "va": "0x00445b90",
+  "reason": "c 类语料陈旧：语料按旧类归属生成，字段实为 UIWnd 基族成员；注解 CCBPanelSlot bases=[]，不加补成员",
+  "evidence": "同上；m_rect 是 UIWnd 成员",
+  "date": "2026-12-03"
+ },
+ {
+  "class": "CCBControlWindow",
+  "member": "m_selcolor",
+  "va": "0x0043ddf0",
+  "reason": "c 类语料归属错：m_selcolor 实为 UIListBox@0x44 own 成员，语料 Render 把 ListBox 路径记成本类",
+  "evidence": "docs/audit/2026-12-03-exclusion-sot-phase2.md §7.8 #7",
+  "date": "2026-12-03"
+ },
+ {
+  "class": "scScriptInstance",
+  "member": "m_ani",
+  "va": "0x0044e980",
+  "reason": "c 类语料归属错：语料类名记成 scScriptInstance，体首 this 是 UIEmote",
+  "evidence": "asm/pal3/decomp/scScriptInstance_OnVisible_0044e980.json；体首 OnVisible(UIEmote *this)",
+  "date": "2026-12-03"
+ },
+ {
+  "class": "scScriptInstance",
+  "member": "m_cur",
+  "va": "0x0044e980",
+  "reason": "c 类语料归属错：语料类名记成 scScriptInstance，体首 this 是 UIEmote",
+  "evidence": "asm/pal3/decomp/scScriptInstance_OnVisible_0044e980.json；同上",
+  "date": "2026-12-03"
+ },
+ {
+  "class": "scScriptInstance",
+  "member": "m_loopcount",
+  "va": "0x0044e980",
+  "reason": "c 类语料归属错：语料类名记成 scScriptInstance，体首 this 是 UIEmote",
+  "evidence": "asm/pal3/decomp/scScriptInstance_OnVisible_0044e980.json；同上",
+  "date": "2026-12-03"
+ },
+ {
+  "class": "scScriptInstance",
+  "member": "m_role",
+  "va": "0x0044e980",
+  "reason": "c 类语料归属错：语料类名记成 scScriptInstance，体首 this 是 UIEmote",
+  "evidence": "asm/pal3/decomp/scScriptInstance_OnVisible_0044e980.json；同上",
+  "date": "2026-12-03"
+ },
+ {
+  "class": "TYPE",
+  "member": "_m64",
+  "va": "",
+  "reason": "c 类语料漂移：__m64 编译器内建类型无注解建档，语料前缀引用58次",
+  "evidence": "asm/pal3/decomp 语料 cpp_qualified 前缀扫描（#218 export 刷新后暴露）",
+  "date": "2026-12-03"
+ },
+ {
+  "class": "TYPE",
+  "member": "double",
+  "va": "",
+  "reason": "c 类语料漂移：double 基础类型被当限定前缀引用34次",
+  "evidence": "asm/pal3/decomp 语料 cpp_qualified 前缀扫描（#218 export 刷新后暴露）",
+  "date": "2026-12-03"
+ },
+ {
+  "class": "TYPE",
+  "member": "_m128",
+  "va": "",
+  "reason": "c 类语料漂移：__m128 编译器内建类型无注解建档，引用19次",
+  "evidence": "asm/pal3/decomp 语料 cpp_qualified 前缀扫描（#218 export 刷新后暴露）",
+  "date": "2026-12-03"
+ },
+ {
+  "class": "TYPE",
+  "member": "_m128i",
+  "va": "",
+  "reason": "c 类语料漂移：__m128i 编译器内建类型无注解建档，引用1次",
+  "evidence": "asm/pal3/decomp 语料 cpp_qualified 前缀扫描（#218 export 刷新后暴露）",
+  "date": "2026-12-03"
+ },
+ {
+  "class": "TYPE",
+  "member": "BYTE",
+  "va": "",
+  "reason": "c 类语料漂移：BYTE 基础类型被当限定前缀引用1次",
+  "evidence": "asm/pal3/decomp 语料 cpp_qualified 前缀扫描（#218 export 刷新后暴露）",
+  "date": "2026-12-03"
+ }
+]
