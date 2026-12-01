@@ -59,13 +59,30 @@ def run_recover_extern_decls():
     if os.path.exists(HDR):
         existing = open(HDR, encoding='utf-8', errors='ignore').read()
     add = []
+    _va_names = set()
+    try:
+        import sys as _sys
+        _sys.path.insert(0, os.path.join(ROOT, 'pipeline', 'gen'))
+        import annotation_view as _av
+        from data import store as _st
+        _va_names = set(_av.varargs_index(store=_st)[0])
+    except Exception:
+        pass
     for n in sorted(used):
         if n not in by_name:
             continue
         pat = re.compile(r'\b' + re.escape(n) + r'\s*\(')
         if pat.search(existing):
             continue
-        add.append(_decl(n, by_name[n]))
+        _d = _decl(n, by_name[n])
+        if n in _va_names and _d.endswith(')'):
+            if _d.endswith('(void)'):
+                _d = _d[:-6] + '...)'
+            elif _d.endswith('()'):
+                _d = _d[:-2] + '...)'
+            else:
+                _d = _d[:-1] + ', ...)'
+        add.append(_d)
     if add:
         with open(HDR, 'a', encoding='utf-8') as fh:
             fh.write('\n// [#228] bare function decls recovered (evidence: functions.json sig_model + bare call sites)\n')

@@ -158,6 +158,8 @@ def sm_text(m):
         if not t:
             continue
         ps.append(t if t.endswith('*') or t.endswith('&') else t)
+    if sm.get('varargs'):
+        ps = ps + ['...']
     params = ', '.join(ps)
     _ccp = ('__%s ' % cc) if cc else ''
     return ('%s %s(%s)' % (ret, _ccp, params)).replace('  ', ' ')
@@ -300,3 +302,42 @@ def base_entries(info):
         return []
     bs = info.get('bases')
     return [x for x in bs if isinstance(x, dict) and x.get('name')] if isinstance(bs, list) else []
+
+def varargs_index(store=None):
+    """sig_model.varargs=true 的索引：({名字}, {地址小写}, {(类,方法名)})。
+
+    仅供发射端补 `...`（sm_text 不承载跨来源声明）；数据源仍是注解。
+    """
+    names, addrs, cls_methods = set(), set(), set()
+    for a, e in (load_annotation_json('functions.json', store=store) or {}).items():
+        if not isinstance(e, dict):
+            continue
+        sm = e.get('sig_model') or {}
+        if not sm.get('varargs'):
+            continue
+        nm = str(e.get('name') or '').strip()
+        if nm:
+            names.add(nm.split('(')[0])
+        try:
+            addrs.add('%x' % int(str(a), 0))
+        except ValueError:
+            addrs.add(str(a).lower())
+    try:
+        for _p, d in iter_structs(None, store=store):
+            cls = str(d.get('name') or '')
+            for a, e in (d.get('methods') or {}).items():
+                if not isinstance(e, dict):
+                    continue
+                sm = e.get('sig_model') or {}
+                if not sm.get('varargs'):
+                    continue
+                nm = str(e.get('name') or '').split('(')[0].split('::')[-1]
+                if nm:
+                    cls_methods.add((cls, nm))
+                try:
+                    addrs.add('%x' % int(str(a), 0))
+                except ValueError:
+                    addrs.add(str(a).lower())
+    except Exception:
+        pass
+    return names, addrs, cls_methods

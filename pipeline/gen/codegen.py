@@ -121,6 +121,25 @@ def cmd_cpp(filter_classes=None):
         run_recover_extern_decls()
     except Exception as _e:
         print('[recover_extern_decls] skipped: %s' % _e)
+    try:
+        import re as _re, os as _os
+        from data import store as _st_fv
+        import annotation_view as _av_fv
+        _va = set(_av_fv.varargs_index(store=_st_fv)[0])
+        _h = _os.path.join('pal3', 'src', 'free_functions.h')
+        if _va and _os.path.exists(_h):
+            from stages.emit_headers import _add_varargs
+            _lines = open(_h, encoding='utf-8', errors='ignore').read().splitlines()
+            _ch = 0
+            for _i, _l in enumerate(_lines):
+                _m = _re.search(r'\b([A-Za-z_]\w*)\s*\(', _l)
+                if _l.rstrip().endswith(';') and _m and _m.group(1) in _va and '...' not in _l:
+                    _lines[_i] = _add_varargs(_l); _ch += 1
+            if _ch:
+                open(_h, 'w', encoding='utf-8').write('\n'.join(_lines) + '\n')
+                print('[varargs] free_functions.h 行级补 ... %d 条' % _ch)
+    except Exception as _e:
+        print('[varargs] finalize skipped: %s' % _e)
 
 
 def main():

@@ -1279,25 +1279,6 @@ def _emit_free_functions_header(store, header_dir):
     # [作用域限定声明守卫 2026-11-14] `Class::Method(...)` 形的类外成员声明
     # = 非法C++(C2653/C2039) —— free_functions.h 只发真自由函数。
     # 限定名函数 = 方法错归属(collect按显示名路由, sig类域泄漏) → 跳过+计数。
-    # [varargs 发射 2026-12-03·#207] sm_text() 只读 sig_model.params、忽略
-    # varargs 字段 ⇒ 零参 varargs 函数被 free_sig_decl 渲染成 `(void)`。
-    # 证据锚：0x00540B20 UIInitSystem（sig_model.varargs=true、params=[]；
-    # 调用点各 5 实参、被调体 0x540B3B/0x540B4D 读 [esp+0x38]/[esp+0x44]）。
-    # 仅对「varargs=true 且 params 为空」的注解条目把 `(void)` 改写为
-    # `(...)`，不动有具名参数的函数（C++ 要求具名参数在前，混排须重排参数表）。
-    _varargs_names = set()
-    try:
-        import annotation_view as _av_va
-    except ImportError:
-        from pipeline.gen import annotation_view as _av_va
-    for _va_addr, _va_info in (_av_va.load_annotation_json('functions.json', store=store) or {}).items():
-        if not isinstance(_va_info, dict):
-            continue
-        _va_sm = _va_info.get('sig_model') or {}
-        if _va_sm.get('varargs') and not _va_sm.get('params'):
-            _va_name = str(_va_info.get('name') or '').strip()
-            if _va_name:
-                _varargs_names.add(_va_name)
     # [P0 #223] 排除集（plan payload 1909）里的函数不发声明的唯一入口：
     # #212 删掉 skip/declaration_only 副本后，这些 decomp 名（sub_*/stdiobuf 族）
     # 重新进入 free_func_sigs；定义侧已由 _fn_skip 过滤，头侧若不过滤 →
@@ -1309,10 +1290,18 @@ def _emit_free_functions_header(store, header_dir):
         _skip_names = set()
     _scoped_skipped = 0
     _skip_decl = 0
+    try:
+        import annotation_view as _av_vf
+    except ImportError:
+        from pipeline.gen import annotation_view as _av_vf
+    _va_free_names, _va_addrs_free, _va_cm_free = _av_vf.varargs_index(store=store)
+    from pipeline.gen.stages.emit_headers import _add_varargs
     for fname, decl in sorted(store.free_func_sigs.items()):
         if fname in _skip_names:
             _skip_decl += 1
             continue
+        if fname in _va_free_names:
+            decl = _add_varargs(decl)
         import hardcode_policies as _hp_sd
         for _old_t, _new_t in _hp_sd.type_aliases().items():
             if _old_t in str(decl):
@@ -1320,14 +1309,22 @@ def _emit_free_functions_header(store, header_dir):
         if re.search(r'\b\w+::\w+\s*\(', str(decl)) and not str(decl).strip().startswith('//'):
             _scoped_skipped += 1
             continue
-        if fname in _varargs_names:
-            decl = re.sub(r'\(\s*void\s*\)', '(...)', str(decl))
         h_lines.append('%s;' % decl)
     h_lines.append('')
     if _scoped_skipped:
         print('[free_functions.h] 跳过作用域限定声明 %d 条(方法错归属, C2653守卫)' % _scoped_skipped)
     if _skip_decl:
         print('[free_functions.h] 跳过 plan 排除集声明 %d 条(#223)' % _skip_decl)
+    # [#270] 最终行级兜底：按声明函数名补 `...`（防签名来自非注解通道）
+    _va_final = set(_va_free_names)
+    _fixed = []
+    for _l in h_lines:
+        if _l.endswith(';') and '(' in _l:
+            _mfn = re.search(r'\b([A-Za-z_]\w*)\s*\(', _l)
+            if _mfn and _mfn.group(1) in _va_final:
+                _l = _add_varargs(_l[:-1]) + ';'
+        _fixed.append(_l)
+    h_lines = _fixed
     content = '\n'.join(h_lines)
     canonical = store.project_root / 'pal3' / 'src' / 'free_functions.h'
     targets = [canonical]

@@ -599,6 +599,44 @@ def _ann_struct_path(name):
 _GLOBAL_SIG_BY_ADDR = None
 
 
+
+
+def _add_varargs(sig):
+    """声明参数表末尾补 `...`（无参 void→...）。支持行尾 `// 注释`。幂等。"""
+    if '...' in sig:
+        return sig
+    code, sep, comment = sig.partition('//')
+    m = re.search(r'\(([^()]*)\)\s*;\s*$', code)
+    if not m:
+        return sig
+    inner = m.group(1).strip()
+    if inner in ('', 'void'):
+        inner = '...'
+    else:
+        inner = inner + ', ...'
+    new_code = code[:m.start(1)] + inner + code[m.end(1):]
+    if sep:
+        return new_code + ' ' + sep + comment
+    return new_code
+
+
+
+
+
+_VARARGS_ADDRS_CACHE = None
+
+
+def _varargs_addr_set():
+    global _VARARGS_ADDRS_CACHE
+    if _VARARGS_ADDRS_CACHE is None:
+        try:
+            from data import store as _st_va
+            _n, _a, _p = _annview.varargs_index(store=_st_va)
+            _VARARGS_ADDRS_CACHE = {str(x).lower().replace('0x', '') for x in _a}
+        except Exception:
+            _VARARGS_ADDRS_CACHE = set()
+    return _VARARGS_ADDRS_CACHE
+
 def _global_sig_by_addr():
     """[地址级签名统一 2026-11-17] sig退役裁定(2026-11-14"签名一致性走地址级统一")
     的发射器落地: 一地址一签名, methods条目=真值。全局映射从ida_structs(export透传)
@@ -1367,6 +1405,11 @@ def collect_methods():
     """Collect all class methods from decomp JSONs."""
     classes = defaultdict(list)
     seen_addrs = set()
+    try:
+        from data import store as _st_cm_va
+        _va_names_cm, _va_addrs_cm, _va_pairs_cm = _annview.varargs_index(store=_st_cm_va)
+    except Exception:
+        _va_names_cm, _va_addrs_cm, _va_pairs_cm = set(), set(), set()
 
     # Primary source: decomp JSONs
     _bad_json = 0
@@ -1420,6 +1463,8 @@ def collect_methods():
                 cls, method = _r91
         if not cls or not method:
             continue
+        if str(addr).lower().replace('0x', '') in _va_addrs_cm and sig and '...' not in sig:
+            sig = _add_varargs(sig)
         # P-A5h (2026-11-09): structs annotation methods[addr].name 覆盖 decomp 错名。
         # 与 stages/collect.py P-A5 同源裁决（头/体名字必须同源——否则体改名而
         # 头无声明 → C2039 is not a member，UIListBox Destroy_thunk_3de90 实证）。
@@ -1495,6 +1540,18 @@ def collect_methods():
                 continue
             classes[_sname].append((_method, _sig, _addr_str))
             seen_addrs.add(_addr_str)
+
+    # [#270] sig_model.varargs=true ⇒ 方法声明补 `...`（跨来源统一，最后一步）。
+    try:
+        _va_names, _va_addrs, _va_cm = _annview.varargs_index(store=store)
+        for _cname, _lst in classes.items():
+            for _idx, (_m, _sg, _a) in enumerate(_lst):
+                if not _sg or '...' in _sg:
+                    continue
+                if (_cname, _m) in _va_cm or str(_a).lower() in _va_addrs:
+                    _lst[_idx] = (_m, _add_varargs(_sg), _a)
+    except Exception:
+        pass
 
     # Supplement: add methods from annotation known_methods
     # (virtual methods that lack decomp JSONs, e.g. UIWnd::OnMessage)
@@ -1825,6 +1882,26 @@ def _offset0_vptr_placeholder(cls_name):
 _dup_reports = []   # [真重复collect 2026-11-17] generate_header全程收集, main末尾统一assert(APPLY_GATE_OFF可关)
 
 
+
+
+def _amend_varargs_in_lines(lines):
+    """[#270] 头文件行级兜底：含 `//0x<addr>` 且该址注解 varargs=true ⇒ 参数表补 `...`。"""
+    _va = _varargs_addr_set()
+    if not _va:
+        return lines
+    _out = []
+    for _l in lines:
+        _m = re.search(r'//\s*(0x[0-9a-fA-F]+)', _l)
+        if _m and '...' not in _l:
+            try:
+                _k = '%x' % int(_m.group(1), 16)
+            except ValueError:
+                _k = _m.group(1).lower().replace('0x', '')
+            if _k in _va:
+                _l = _add_varargs(_l)
+        _out.append(_l)
+    return _out
+
 def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_names=None,
                     colliding_enums=None, template_expr=None, template_param_count=0,
                     nested_types=None, nested_methods=None, scope_node=None):
@@ -1885,7 +1962,7 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
         #   templates.json instantiation 显式 "alias": true 才发(数据驱动)。
         if _inst.get('alias'):
             _lines.append('typedef %s<%s> %s;' % (_inst['template'], _full, _alias))
-        return '\n'.join(_lines) + '\n'
+        return '\n'.join(_amend_varargs_in_lines(_lines)) + '\n'
 
     # [P3b POD 早退退役 2026-11-24] 无成员伪类不再 typedef 化(静默降级废除):
     #   枚举伪影→registry 枚举头(R-4); RTTI 真结构→按真成员渲染(暴露原则);
@@ -3853,6 +3930,8 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
             for _old_t, _new_t in _hp.type_aliases().items():
                 decl = decl.replace(_old_t + ' *', _new_t + ' *')
                 decl = decl.replace(_old_t, _new_t)
+            if addr and str(addr).lower().replace('0x', '') in _varargs_addr_set() and '...' not in decl:
+                decl = _add_varargs(decl)
             lines.append("%s // %s" % (decl, addr))
 
     # If class has parameterized ctor but no default ctor, add one
@@ -4172,7 +4251,7 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
         lines = _keep_head + _rest[:1] + _moved + _rest[1:]
     except ValueError:
         pass
-    return '\n'.join(lines)
+    return '\n'.join(_amend_varargs_in_lines(lines))
 
 
 def main():
