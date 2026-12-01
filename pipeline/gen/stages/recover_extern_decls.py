@@ -32,7 +32,28 @@ def _decl(name, sm):
     cc = str(sm.get('cc') or 'cdecl').strip()
     return 'extern %s __%s %s(%s);' % (ret, cc, name, _fmt_params(sm.get('params')))
 
-def run_recover_extern_decls():
+def _with_varargs(decl, name, va_names):
+    """[#280] 裸声明按 varargs 表补 `...`（纯函数，单测入口）。
+
+    声明形如 `extern ... name(params);`，尾分号保留；`(void)`/`()` 统一成 `(...)`。
+    """
+    if name not in (va_names or set()):
+        return decl
+    t = decl.rstrip()
+    semi = ';' if t.endswith(';') else ''
+    core = t[:-1] if semi else t
+    if not core.endswith(')'):
+        return decl
+    if core.endswith('(void)'):
+        core = core[:-6] + '(...)'
+    elif core.endswith('()'):
+        core = core[:-2] + '(...)'
+    else:
+        core = core[:-1] + ', ...)'
+    return core + semi + decl[len(t):]
+
+
+def run_recover_extern_decls(va_names=None):
     funcs = json.load(open(FUNCS, encoding='utf-8'))
     by_name = {}
     for va, v in funcs.items():
@@ -60,28 +81,24 @@ def run_recover_extern_decls():
         existing = open(HDR, encoding='utf-8', errors='ignore').read()
     add = []
     _va_names = set()
-    try:
-        import sys as _sys
-        _sys.path.insert(0, os.path.join(ROOT, 'pipeline', 'gen'))
-        import annotation_view as _av
-        from data import store as _st
-        _va_names = set(_av.varargs_index(store=_st)[0])
-    except Exception:
-        pass
+    if va_names is not None:
+        _va_names = set(va_names)
+    else:
+        try:
+            import sys as _sys
+            _sys.path.insert(0, os.path.join(ROOT, 'pipeline', 'gen'))
+            import annotation_view as _av
+            from data import store as _st
+            _va_names = set(_av.varargs_index(store=_st)[0])
+        except Exception:
+            pass
     for n in sorted(used):
         if n not in by_name:
             continue
         pat = re.compile(r'\b' + re.escape(n) + r'\s*\(')
         if pat.search(existing):
             continue
-        _d = _decl(n, by_name[n])
-        if n in _va_names and _d.endswith(')'):
-            if _d.endswith('(void)'):
-                _d = _d[:-6] + '...)'
-            elif _d.endswith('()'):
-                _d = _d[:-2] + '...)'
-            else:
-                _d = _d[:-1] + ', ...)'
+        _d = _with_varargs(_decl(n, by_name[n]), n, _va_names)
         add.append(_d)
     if add:
         with open(HDR, 'a', encoding='utf-8') as fh:

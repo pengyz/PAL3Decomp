@@ -1884,9 +1884,12 @@ _dup_reports = []   # [真重复collect 2026-11-17] generate_header全程收集,
 
 
 
-def _amend_varargs_in_lines(lines):
-    """[#270] 头文件行级兜底：含 `//0x<addr>` 且该址注解 varargs=true ⇒ 参数表补 `...`。"""
-    _va = _varargs_addr_set()
+def _amend_varargs_in_lines(lines, va_set=None):
+    """[#270] 头文件行级兜底：含 `//0x<addr>` 且该址注解 varargs=true ⇒ 参数表补 `...`。
+
+    va_set 仅供单测注入；None 时走 store 派生集合。
+    """
+    _va = _varargs_addr_set() if va_set is None else set(va_set)
     if not _va:
         return lines
     _out = []
