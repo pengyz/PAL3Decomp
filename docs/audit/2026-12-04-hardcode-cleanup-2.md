@@ -162,3 +162,16 @@ python3 pipeline/check_annotations.py  # 末行 PASS
 - 未改 `data/annotations/**`；未 rebaseline；未跑 `match`。
 - 白名单未换规则（行为敏感，见 §4）；C1/C2 只判断未落地。
 - `tests/` 里仍有 4 个历史测试直读已删的 `skip_functions.json`（`test_thunk_scan.py:80`、`test_skip_reason_schema.py:11`、`test_crt_sub_unskip.py:13`、`test_synthesized_no_emit.py:55`），属 #212 退役遗留，本卡未改（不影响 codegen/check；建议另卡）。
+
+## 10. 补证（验收后回帖，2026-12-04）
+
+**确定性两跑**：同一工作树连续两次 `python3 pipeline/gen/codegen.py all`：
+
+```
+run1 rc=0  files 1000 tree_sha 46de4650db1f466da03484a60e9c14ee61f19e06146d46b7660dd202a04f33e4
+run2 rc=0  files 1000 tree_sha 46de4650db1f466da03484a60e9c14ee61f19e06146d46b7660dd202a04f33e4
+```
+
+两次 `tree_sha` 相同 ⇒ 同码同数据两跑确定。需要如实记录：跑前/跑后 `git status --porcelain data/annotations | sha256sum` 分别为 `a03c19d1…` / `0a304917…`，即并行卡在两次跑之间改过注解；在「输入有并发变化」的条件下两跑仍同 sha，说明确定性更强，但也意味着这不是严格同一输入快照的对照。`46de4650…` 与 #246 的 `12b3888a…` 差异仍按 §7 归因到注解漂移。
+
+**原文可核性说明**：A1 删除的 `PAL3_PLAN` 分支在交付时已不在 git HEAD（`git log --all -S PAL3_PLAN -- pipeline/gen/annotation_view.py` 为空），它是当时工作树里的未提交改动；因此 doc 只能保留 `grep` 命中行与消费点审计，无法从历史恢复整段原文。教训：删除前应先把被删段贴进 doc 再改代码。

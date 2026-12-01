@@ -421,7 +421,7 @@ def tail(va):
 
 | # | address | 名字 | 函数 size | 尾部原文 | `ret N` | 栈参数个数 | 重判 |
 |---|---|---|---|---|---|---|---|
-| 1 | `0x00442e10` | `CCBResultWindow::ctor` | 76 | `442e5b: c3 ret` | 0 | 0 | confirmed（返回 `Cls*`，见 §1.1） |
+| 1 | `0x00442e10` | `CCBResultWindow::ctor` | 76 | `442e5b: c3 ret` | 0 | 0 | confirmed（返回取 `void`；`eax=this` 属 ctor 约定，见 §1.1） |
 | 2 | `0x00519310` | `CCBUI` | 73 | `5196b8: c3 ret` | 0 | 0 | confirmed |
 | 3 | `0x0041cbc0` | `CameraCtrl::_nearby_41cbc0` | 7 | `41cbc6: c3 ret` | 0 | 0 | confirmed |
 | 4 | `0x00498820` | `EquipUI` | 1104 | `498c6e: c3 ret` | 0 | 0 | confirmed |
