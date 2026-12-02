@@ -2996,15 +2996,6 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
                     sys.stderr.write('[emit] %s: member at +0x%X is behind bookkeeping '
                                      '(start_off=0x%X, +0x%X) — 不跳过，交由布局审计裁决\n'
                                      % (cls_name, off, start_off, start_off - off))
-                # F65（第 113 轮）调试开关：`PAL3_EMIT_TRACE=<ClassName>` 时打印每个成员的
-                # (注解偏移 off, 记账起点 start_off)，用来定位"记账与实际发射字节不一致"的成员
-                # —— SceneMgr 的 `_variants` 联合（注解 +0xC67E）被发射到 +0xC664 且 gap 未补，
-                # 说明某个成员的估计尺寸 > 实际发射尺寸（start_off 被提前推到 off 之上）。
-                if os.environ.get('PAL3_EMIT_TRACE') == cls_name:
-                    sys.stderr.write('TRACE %-16s off=0x%-5X start_off=0x%-5X %s\n' % (
-                        cls_name, off, start_off,
-                        (group[0].get('name') or '')[:32]))
-
                 if len(group) > 1:
                     # Union: multiple variants at same offset
                     if off > start_off:

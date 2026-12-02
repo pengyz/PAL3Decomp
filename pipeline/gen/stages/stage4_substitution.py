@@ -516,30 +516,8 @@ _MEMBER_ASSIGN_ANY_RE = re.compile(
 _NEWTEXTURE_RE = re.compile(r'\bNewTexture\(\s*([A-Za-z_]\w*)\s*\)')
 
 
-def _fix_newtexture_args(code):
-    """[T18] NewTexture 调用点补显式 (const char *) cast（字节等价：同一寄存器
-    值传参）。仅单标识符实参；已是 cast/字串实参不匹配 ⇒ 幂等。
-    实测：CEffQuad.cpp:567（NewTexture(nQuad)）+ UI3DCtrl.cpp:47（NewTexture(nVal)）
-    两处 C2664 —— gbGfxManager.h:146 声明 NewTexture(const char*)。"""
-    return _NEWTEXTURE_RE.sub(r'NewTexture((const char *)\1)', code)
 
 
-# [T26] SetLibFolder(const char*) 实参为 & 成员址（unsigned char* 等窄型）⇒
-# 补 (const char *) cast（字节等价：同一指针值传参；已 cast 形不匹配 ⇒ 幂等）。
-# 实测：UIButton.cpp:303 `SetLibFolder(&this->m_bBigFont, ...)` C2664
-# 'unsigned char *'→'const char *'（同文件 238/278/286 行已带 cast ✓）。
-_SETLIB_RE = re.compile(r'\bSetLibFolder\(\s*(&[\w\->.\[\]]+)\s*([,)])')
-
-
-def _fix_setlibfolder_args(code):
-    return _SETLIB_RE.sub(r'SetLibFolder((const char *)\1\2', code)
-
-
-# [F-CST 2026-10-15] enum|enum 实参 ⇒ 显式 (GBPARAMHANDLE) cast（字节等价：
-# 同一立即数/寄存器值传参；C2664 'const int'→'enum GBPARAMHANDLE' 实测
-# RenderTarget3.cpp L151 + ScriptSystem.cpp L68 + CCBStage.cpp L7092/7097
-# 共 4 站点 3 文件——CCBStage 2 站点在 C1003 截断单元内此前被遮蔽）。
-# 幂等守卫：已带 (GBPARAMHANDLE) cast 的不动。
 _SETVARIANT_ENUMOR_RE = re.compile(
     r'\bSetVariant\((?!\(GBPARAMHANDLE\))((?:GBPARAM_\w+\s*\|\s*)+GBPARAM_\w+)\s*,')
 
@@ -1640,20 +1618,21 @@ _TAGRECT_FIELDS = {'left': 0, 'top': 1, 'right': 2, 'bottom': 3}
 
 # 判据③唯一裁决来源：**objdump 实证白名单**。新增站点必须先经
 # `tools/audit_callsite_evidence.py`（任务 0）+ 全量反汇编缓存核证再入表。
-_PTR_DISGUISE_STRIDE4 = {
-    # (类, 方法, 变量) -> {va, stride, evidence}
-    ('UIPushButton', 'CreateWithTextures', 'p_m_rect'): {
-        'va': '0x00440810',
-        'stride': 4,
-        # 全量反汇编核证（data/status/_disasm_cache.txt 与 objdump 原文逐字一致）：
-        'evidence': (
-            '0x44086a 8d 75 54    lea esi,[ebp+0x54]          ; m_texarray（gbTexture*[2] @+0x54）',
-            '0x4408bd 89 06       mov DWORD PTR [esi],eax     ; 每轮第 1 写：m_texarray[i]（NewTexture 返回值）',
-            '0x4408ce 89 46 08    mov DWORD PTR [esi+0x8],eax ; 每轮第 2 写：m_texarrayInfo[i]（@+0x5C）',
-            '0x4408f4 83 c6 04    add esi,0x4                 ; 步长 4',
-        ),
-    },
-}
+def _load_ptr_disguise_stride4():
+    """判据③的唯一裁决来源：data/status/ptr_disguise_stride4.json（#292 D5）。"""
+    import json as _json, os as _os
+    p = _os.path.join(_os.path.dirname(__file__), '..', '..', '..',
+                      'data', 'status', 'ptr_disguise_stride4.json')
+    try:
+        with open(p, encoding='utf-8') as f:
+            rows = _json.load(f).get('entries', [])
+    except OSError:
+        return {}
+    return {(r['cls'], r['method'], r['var']): {
+        'va': r['va'], 'stride': r['stride'], 'evidence': tuple(r.get('evidence', ()))}
+        for r in rows}
+
+_PTR_DISGUISE_STRIDE4 = _load_ptr_disguise_stride4()
 
 _method_ret_cache = None
 
@@ -2259,13 +2238,242 @@ def run(code, ctx):
     result = _fix_member_assign_forms(result, ctx)
     # [T37] 指针值→unsigned long 整型别名 lvalue ⇒ (unsigned long) 位拷贝 cast
     result = _fix_ptr_to_ulong_assigns(result, ctx)
-    # [T18] NewTexture 实参 int 退化 ⇒ 显式 cast（字节等价）
-    result = _fix_newtexture_args(result)
+    # [D4 #293] 声明形/策略驱动的实参 cast
+    result = _fix_call_arg_casts(result)
     # [T59] LOBYTE 截断-return 坍缩（thunk #2 尾直通形）
     result = _fix_lobyte_return(result)
-    # [T26] SetLibFolder 实参窄型 ⇒ (const char *) cast（字节等价）
-    result = _fix_setlibfolder_args(result)
     # [F-CST 2026-10-15] SetVariant enum|enum 实参 ⇒ (GBPARAMHANDLE) cast
+    result = _fix_setvariant_enum_or(result)
+    # [T23-F1] 带实参删除析构调用 ⇒ _sdtor_call_dtor 形（与定义侧一致）
+    result = _fix_sdtor_calls(result)
+    # fn-ptr 限定形接线 2026-10-07（C2273 族——子对象引用形）
+    try:
+        from ast_transform import (fix_fnptr_qualified_call, fix_winqapi_fnptr_casts,
+                                   apply_mrect_allowlist)
+        result = fix_fnptr_qualified_call(result, base_names={'UIWnd', 'gbRefObject', 'ObjectInfoBase'})
+        # [F-CG#23 2026-10-15] Win32 import 族 fnptr cast 补 __stdcall
+        result = fix_winqapi_fnptr_casts(result)
+        # [型名替换 28 条定向应用 2026-10-16] 机械全量逆转已回退（误伤真访问：
+        # S2 141→131·错误 +273）⇒ 改 analyzer 28 条 allowlist **逐站定向**：
+        # file+line 锚定 + current 串校验（6 条 current 重复 ⇒ 必须行锚定）。
+        # 判据=DEFECT 值入指针位 + 豁免A/B（&取址/存储重解释/坐标运算）。
+        try:
+            import json as _json, os as _os
+            _al_path = _os.path.join(_os.path.dirname(_os.path.dirname(
+                _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))),
+                'data', 'annotations', 'mrect_allowlist.json')
+            with open(_al_path, encoding='utf-8') as _fh:
+                _entries = _json.load(_fh)['sites']
+            result, _applied, _skipped = apply_mrect_allowlist(
+                result, _entries, unit_name=getattr(ctx, 'cls_name', None))
+        except Exception:
+            pass
+        # [F-CG 尾 5 项 2026-10-16] verifier A 级取证 7 站 allowlist（同款应用器）
+        try:
+            _al2 = _os.path.join(_os.path.dirname(_al_path), 'fcg_tail_allowlist.json')
+            with open(_al2, encoding='utf-8') as _fh:
+                _entries2 = _json.load(_fh)['sites']
+            result, _a2, _s2 = apply_mrect_allowlist(
+                result, _entries2, unit_name=getattr(ctx, 'cls_name', None))
+        except Exception:
+            pass
+        # [A/C 族强转 24 站接线 2026-10-16 verifier] 44a62490b 清单落库但**未装
+        # 载**（同款应用器第三处缺接线 ⇒ 24 站零生效，RoleAtt 实文未变实证）——补接。
+        # 三态：行锚定+current 串校验+顺序消费回退（apply_mrect_allowlist 本体）。
+        try:
+            _al4 = _os.path.join(_os.path.dirname(_al_path), 'ac_family_cast_allowlist.json')
+            with open(_al4, encoding='utf-8') as _fh:
+                _entries4 = _json.load(_fh)['sites']
+            result, _a4, _s4 = apply_mrect_allowlist(
+                result, _entries4, unit_name=getattr(ctx, 'cls_name', None))
+        except Exception:
+            pass
+        # [型名泄漏并案 2026-10-16] C2653 毒名剥离（渲染层缺口族，与 COERCE_INT 并案）
+        # ⚠️ 仅安全集（成员访问冗余限定）；限定直调形 25 站挂账（剥=变字节红线）
+        try:
+            _al5 = _os.path.join(_os.path.dirname(_al_path), 'type_leak_allowlist.json')
+            with open(_al5, encoding='utf-8') as _fh:
+                _entries5 = _json.load(_fh)['sites']
+            result, _a5, _s5 = apply_mrect_allowlist(
+                result, _entries5, unit_name=getattr(ctx, 'cls_name', None))
+        except Exception:
+            pass
+        # [型名替换第三形 2026-10-16] ⚠️ **接线暂回退**（三态对照定谳中）：
+        # int** 形位等价误伤（L1 202→190）已修为 int* 槽读形；但复测 L1 读数 128
+        # 伴总体崩（1356→898）——与树竞态/基线交织叠加，须「无 sig-3」基线对照才能
+        # 归因。清单/库/测试保留（data/annotations/sig3_allowlist.json 119 站）。
+        # try:
+        #     _al3 = _os.path.join(_os.path.dirname(_al_path), 'sig3_allowlist.json')
+        #     with open(_al3, encoding='utf-8') as _fh:
+        #         _entries3 = _json.load(_fh)['sites']
+        #     result, _a3, _s3 = apply_mrect_allowlist(
+        #         result, _entries3, unit_name=getattr(ctx, 'cls_name', None))
+        # except Exception:
+        #     pass
+    except Exception:
+        pass
+    # F2 offset 形接线 2026-10-07（非零基类——复核 N4/N5 通路）
+    try:
+        from ast_transform import rewrite_base_offset_read
+        _bo = {('CCBRoleState', 'TaskMgr_SceneObjParam_SceneObj'): 40}
+        result = rewrite_base_offset_read(result, base_offsets=_bo)
+    except Exception:
+        pass
+    # 参铸接线 2026-10-07（C2664 族通解——元数门保守）
+    # 根因修（96 轮）：sig=**被调函数** sig（非含函数）——method_sigs 查表
+    try:
+        from ast_transform import fix_arg_type_casts
+        import re as _re
+        # sig 源=注解直读（懒加载修——method_sigs 空实证）
+        global _SIG_CACHE
+        if _SIG_CACHE is None:
+            import glob as _g, os as _o, json as _j
+            _SIG_CACHE = {}
+            for _p in _g.glob(_o.path.join(_o.path.dirname(_o.path.dirname(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))))), 'data', 'annotations', 'structs', '*.json')):
+                try:
+                    _d = _j.load(open(_p, encoding='utf-8'))
+                    for _mk, _mv in (_d.get('methods') or {}).items():
+                        if isinstance(_mv, dict) and _mv.get('name') and _sm_text(_mv):
+                            _SIG_CACHE[str(_mv['name']).split('(')[0]] = _sm_text(_mv)  # [sig退役迁移]
+                except Exception:
+                    continue
+        _ms = _SIG_CACHE
+        def _callee_sig(name):
+            for k, v in _ms.items():
+                if k.endswith('::' + name) or k == name:
+                    return v or ''
+            return ''
+        for _cm in _re.finditer(r'(?:->|\.)(\w+)\([^;]*\)\s*;', result):
+            _nm = _cm.group(1)
+            _sig = _callee_sig(_nm)
+            if '(' not in _sig:
+                continue
+            _inner = _sig[_sig.find('(') + 1:_sig.rfind(')')]
+            _sp = [x.strip() for x in _inner.split(',') if x.strip() and x.strip() != 'void']
+            if _sp:
+                result = fix_arg_type_casts(result, sig_params=_sp)
+                break
+    except Exception:
+        pass
+    # C2036 形修 2026-10-07：(void*)p+N → (char*)p+N（字节算术等价）
+    try:
+        from ast_transform import fix_void_ptr_arith_cast
+        result = fix_void_ptr_arith_cast(result)
+    except Exception:
+        pass
+    # B′ 窄形接线 2026-10-07（C2100 教训——this-> 链限定）
+    global _BASE_NAMES_CACHE
+    try:
+        if _BASE_NAMES_CACHE is None:
+            import glob as _g, os as _o, json as _j
+            _bn = set()
+            _bs = {}
+            for _p in _g.glob(_o.path.join(_o.path.dirname(_o.path.dirname(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))))), 'data', 'annotations', 'structs', '*.json')):
+                try:
+                    _d = _j.load(open(_p, encoding='utf-8'))
+                    for _b in (_base_names(_d)):
+                        if isinstance(_b, str) and len(_b) >= 3:
+                            _bn.add(_b)      # 短/泛名拒（B 型污染教训 2026-10-07）
+                            _bs[_b] = 4
+                except Exception:
+                    continue
+            _BASE_NAMES_CACHE = (_bn, _bs)
+        _bn, _bs = _BASE_NAMES_CACHE
+        if _bn:
+            from ast_transform import rewrite_base_suffix_bare_form
+            result = rewrite_base_suffix_bare_form(result, base_names=_bn, base_sizes=_bs)
+    except Exception:
+        pass
+    # 接线批 2026-10-07（三清账全备）：限定链冗余中间段删除（C2039 通路）
+    # pairs=基链（类→基类）——判别器（合法三段形拒）。pairs 源：struct_bases（载后）+
+    # 注解 base_class 直构（懒加载空时备选——2026-10-07 no-op 实证修）
+    try:
+        from ast_transform import drop_redundant_mid_qualifier
+        _pairs = set()
+        _bm = getattr(store, 'struct_bases', None) or {}
+        for _c, _bs in _bm.items():
+            for _b in (_bs or {}):
+                _pairs.add((_c, _b))
+        if not _pairs:
+            # 备选源：注解 base_class 直读（struct_bases 懒加载空时——declared-exception 族）
+            import glob as _glob
+            import json as _json
+            import os as _os
+            for _f in _glob.glob(_os.path.join(
+                    getattr(store, 'PROJECT_ROOT', _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))))),
+                    'data', 'annotations', 'structs', '*.json')):
+                try:
+                    _d = _json.load(open(_f, encoding='utf-8'))
+                    _c = _d.get('name') or _os.path.basename(_f)[:-5]
+                    for _b in (_base_names(_d)):
+                        if isinstance(_b, dict):
+                            _b = _b.get('baseName') or _b.get('name')
+                        if _b:
+                            _pairs.add((_c, _b))
+                    for _b in (_d.get('bases') or []):
+                        if isinstance(_b, dict):
+                            _b = _b.get('baseName') or _b.get('name')
+                        if _b:
+                            _pairs.add((_c, _b))
+                except Exception:
+                    continue
+        if _pairs:
+            result = drop_redundant_mid_qualifier(result, pairs=_pairs)
+    except Exception:
+        pass
+    return _fix_member_fn_callbacks(result, ctx)
+
+    # [D4 #293] 实参 cast 由声明形驱动：注解 sig_model.params[i].type 优先，
+# hardcode_policies.json 的 call_arg_casts 兜底（规则 declared_char_ptr_arg）。
+def _load_declared_arg_casts():
+    try:
+        from pipeline.gen import hardcode_policies as _hp
+        from pipeline.gen import annotation_view as _av
+    except ImportError:
+        import hardcode_policies as _hp
+        import annotation_view as _av
+    rules = [r for r in _hp.load().get('call_arg_casts', [])
+             if r.get('rule') == 'declared_char_ptr_arg' and r.get('callee')]
+    sig = {}
+    try:
+        for _cls, _ann in _av.iter_structs():
+            for _m in (_ann.get('methods') or {}).values():
+                if not isinstance(_m, dict):
+                    continue
+                _n = _m.get('name') or ''
+                _ps = (_m.get('sig_model') or {}).get('params') or []
+                if _n and _ps:
+                    sig.setdefault(_n, []).append(_ps)
+    except Exception:
+        sig = {}
+    out = []
+    for r in rules:
+        name = r['callee']; idx = int(r.get('arg_index') or 0); cast = r.get('cast') or ''
+        for ps in sig.get(name, [])[:1]:
+            if idx < len(ps) and isinstance(ps[idx], dict) and ps[idx].get('type'):
+                cast = '(%s)' % ps[idx]['type']
+        out.append((name, idx, cast))
+    return out
+
+
+def _fix_declared_arg_casts(code, callee, arg_index, cast):
+    """字节等价：只改实参的静态类型，不引入指令；已带 cast 的不再匹配。"""
+    if not callee or not cast:
+        return code
+    arg = r'(&[\w\->.\[\]]+|[A-Za-z_]\w*)'
+    pre = r'((?:[^,()]*,\s*){%d})' % arg_index
+    pat = re.compile(r'\b%s\(\s*%s%s\s*([,)])' % (re.escape(callee), pre, arg))
+    return pat.sub(lambda m: '%s(%s%s%s%s' % (callee, m.group(1), cast,
+                                               m.group(2), m.group(3)), code)
+
+
+def _fix_call_arg_casts(code):
+    for _name, _idx, _cast in _load_declared_arg_casts():
+        code = _fix_declared_arg_casts(code, _name, _idx, _cast)
+    return code
+
+
+# [F-CST 2026-10-15] SetVariant enum|enum 实参 ⇒ (GBPARAMHANDLE) cast
     result = _fix_setvariant_enum_or(result)
     # [T23-F1] 带实参删除析构调用 ⇒ _sdtor_call_dtor 形（与定义侧一致）
     result = _fix_sdtor_calls(result)

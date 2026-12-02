@@ -538,6 +538,7 @@ class DataStore:
         except ImportError:
             from pipeline.gen import annotation_view as _av
         _skip_data = _av.skip_functions(store=self)
+        _short_candidates = {}
         if _skip_data:
             try:
                 for _addr_s, _tinfo in _skip_data.items():
@@ -551,20 +552,22 @@ class DataStore:
                     self.thunks[_tname.replace('~', '_')] = _ttarget.replace('~', '_')
                     if '::' in _tname:
                         _short = _tname.split('::')[1]
-                        if _short not in ('Destroy', 'Create', 'Update', 'Render', 'Init',
-                                          'Reset', 'Load', 'Save', 'Release', 'Free', 'Show',
-                                          'Hide', 'Set', 'Get', 'Add', 'Remove', 'Clear',
-                                          'Move', 'Copy', 'Find', 'Close', 'Open',
-                                          'IsValid', 'IsReady', 'Process', 'Handle',
-                                          'CCBAI', 'MoveWindow'):
-                            if _short not in self.thunks:
-                                self.thunks[_short] = _ttarget
-                            _short_dtor = _short.replace('~', '_')
-                            if _short_dtor not in self.thunks:
-                                self.thunks[_short_dtor] = _ttarget.replace('~', '_')
+                        # 类名同形的短名（如 CCBAI）不是方法名；修饰名目标
+                        # （??0CCBAI@@…，构造/析构 thunk）也不是可写的源码名。
+                        if _short == _tname.split('::')[0] or not re.match(
+                                r'^[A-Za-z_]\w*::', _ttarget):
+                            continue
+                        _short_candidates.setdefault(_short, set()).add(_ttarget)
+                        _short_candidates.setdefault(
+                            _short.replace('~', '_'), set()).add(_ttarget.replace('~', '_'))
                         self.thunk_classes.add(_tname.split('::')[0] if '::' in _tname else '')
             except:
                 pass
+        # [D2 #293] 短名别名只在「目标唯一」时才建：短名是多意的通用动词，
+        # 全局别名会把不同类的方法指向同一目标；唯一目标才无歧义。
+        for _short, _targets in _short_candidates.items():
+            if len(_targets) == 1 and _short not in self.thunks:
+                self.thunks[_short] = next(iter(_targets))
         self.thunk_classes.add('j_std')
         self.thunk_classes.add('j_j_codecvt_base')
 

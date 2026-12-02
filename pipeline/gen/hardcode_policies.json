@@ -10,6 +10,28 @@
         "asm/pal3/decomp/CCBStage_ClearTaskForRoleAllint_00500ad0.json 中 `(int)CCBStage::ProcTurnToRole`（原始源码带显式 cast）",
         "docs/audit/2026-12-04-hardcode-cleanup-1.md §B1 两态 tree_sha 对照"
       ]
+    },
+    {
+      "rule": "declared_char_ptr_arg",
+      "callee": "NewTexture",
+      "arg_index": 0,
+      "cast": "(const char *)",
+      "reason": "gbGfxManager::NewTexture 声明形参 const char*；Hex-Rays 对 int 退化实参省略 cast（C2664）。",
+      "evidence": [
+        "gbGfxManager.h:146 声明 NewTexture(const char*)",
+        "CEffQuad.cpp:567 / UI3DCtrl.cpp:47 两处 C2664 实测"
+      ]
+    },
+    {
+      "rule": "declared_char_ptr_arg",
+      "callee": "SetLibFolder",
+      "arg_index": 0,
+      "cast": "(const char *)",
+      "reason": "TextureLibDataBase::SetLibFolder 首参 sig_model 为 const char*；实参是 &成员（unsigned char* 等）时需显式 cast。",
+      "evidence": [
+        "TextureLibDataBase.json SetLibFolder sig_model params[0].type=const char *",
+        "UIButton.cpp:303 C2664 'unsigned char *'→'const char *'"
+      ]
     }
   ],
   "type_aliases": [

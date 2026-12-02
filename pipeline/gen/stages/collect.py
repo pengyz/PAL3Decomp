@@ -40,8 +40,7 @@ CLASS_DIRS = {
     'C2DSpark': 'Effect', 'C3DSpark': 'Effect',
     'ScreenEffect': 'Effect', 'ScreenEffectMgr': 'Effect',
     # UI
-    'UIWnd': 'UI', 'UIScene': 'UI', 'UIManager': 'UI', 'UISystem': 'UI',
-    'UIDialog': 'UI', 'UIBigDialog': 'UI', 'UISelectDialog': 'UI',
+    'UIWnd': 'UI', 'UIScene': 'UI', 'UIManager': 'UI', 'UIDialog': 'UI', 'UIBigDialog': 'UI', 'UISelectDialog': 'UI',
     'UIItem': 'UI', 'UIBase': 'UI', 'UICamera': 'UI', 'UICursor': 'UI',
     'UIListBox': 'UI', 'UILBColumn': 'UI', 'UILBItem': 'UI',
     'UINote': 'UI', 'UIQuadManager': 'UI', 'UIRenderObj': 'UI',
@@ -61,10 +60,10 @@ CLASS_DIRS = {
     # Scene/Role
     'Role': 'Role', 'RoleSystem': 'Role', 'NPC': 'Role',
     'Actor': 'Role', 'Object3D': 'Role', 'ObjectCamera': 'Role',
-    'Scene': 'Scene', 'SceneMgr': 'Scene', 'SceneObj': 'Scene',
+    'Scene': 'Scene', 'SceneObj': 'Scene',
     'Camera': 'Scene', 'CameraCtrl': 'Scene', 'CameraSystem': 'Scene',
     # Data
-    'CGameData': 'Data', 'PAL_GDB': 'Data',
+    'PAL_GDB': 'Data',
     # Misc
     'MiniGame1': 'MiniGame', 'MiniGame3': 'MiniGame',
     'ParabolaCalculator': 'Misc', 'PtrArray': 'Misc', 'Array': 'Misc',
