@@ -10107,21 +10107,14 @@
   },
   {
     "basis": "skip_functions.json#0x004c0620",
-    "decision": "exclude",
+    "decision": "decompile",
     "evidence_level": "A",
     "name": "RenderTarget2::scalar_deleting_dtor",
     "provenance": "structs.methods:CEffObj#0x004c0620",
-    "reason": "declaration_only",
+    "reason": "compiler_product",
     "rule_fired": [
       "compiler_product"
     ],
-    "skip_payload": {
-      "name": "RenderTarget2::scalar_deleting_dtor",
-      "reason": "compiler_generated",
-      "skip_reason": "awaiting_signature",
-      "source": "批0 复位 2026-10-06：单源清误删 skip 侧=意外解禁（C2556/2373 ×144 爆）——skip=体排除语义与声明收编不同源，check 指引须区分 | 消双注 2026-10-17 verifier：同址已注册 EffObjectPool._scalar_dtor,RenderTarget2._scalar_dtor_0620（methods/functions 实证）⇒ 本条=声明收编形标 declaration_only | evidence: 同址注册面 | confidence: high"
-    },
-    "skip_reason": "awaiting_signature",
     "source": "批0 复位 2026-10-06：单源清误删 skip 侧=意外解禁（C2556/2373 ×144 爆）——skip=体排除语义与声明收编不同源，check 指引须区分 | 消双注 2026-10-17 verifier：同址已注册 EffObjectPool._scalar_dtor,RenderTarget2._scalar_dtor_0620（methods/functions 实证）⇒ 本条=声明收编形标 declaration_only | evidence: 同址注册面 | confidence: high",
     "va": "0x004c0620"
   },
@@ -16203,10 +16196,10 @@
   },
   {
     "basis": "decompile_plan.json#0x00516120（provenance 指回旧条目）",
-    "decision": "exclude",
+    "decision": "decompile",
     "evidence_level": "A",
     "provenance": "structs.methods:CCBUI#0x00516120",
-    "reason": "COMPILER_PRODUCT",
+    "reason": "compiler_product",
     "rule_fired": [
       "compiler_product"
     ],
