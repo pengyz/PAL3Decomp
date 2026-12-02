@@ -303,6 +303,42 @@ def base_entries(info):
     bs = info.get('bases')
     return [x for x in bs if isinstance(x, dict) and x.get('name')] if isinstance(bs, list) else []
 
+def base_offset_map(cls_name, store=None):
+    """当前类的**非零**基类偏移：`{基类名: offset}`（由 `bases` 派生，不硬编码类/名）。
+
+    供 `stage4` 的 F2 offset 形接线用：把「本类有哪些非零基类」从注解数据推出来，
+    取代写死的 `{('CCBRoleState','TaskMgr_SceneObjParam_SceneObj'): 40}`。
+    零偏移基类不入表（+0 基类不走 offset 形）。
+    """
+    info = struct_by_class(cls_name, store=store)
+    out = {}
+    for x in base_entries(info):
+        off = x.get('offset')
+        if isinstance(off, int) and off > 0:
+            out[str(x.get('name'))] = off
+    return out
+
+
+def ancestor_names(cls_name, store=None, _seen=None):
+    """当前类的全部祖先名（传递闭包，防环）。
+
+    供「fn-ptr 限定形」判定用：哪些名字是当前类型的基类/祖先。
+    读 `bases`（经 `base_names`），不读退役字段。
+    """
+    seen = _seen if _seen is not None else set()
+    if cls_name in seen:
+        return set()
+    seen.add(cls_name)
+    out = set()
+    info = struct_by_class(cls_name, store=store)
+    for b in base_names(info):
+        if b in seen:
+            continue
+        out.add(b)
+        out |= ancestor_names(b, store=store, _seen=seen)
+    return out
+
+
 def varargs_index(store=None):
     """sig_model.varargs=true 的索引：({名字}, {地址小写}, {(类,方法名)})。
 

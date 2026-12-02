@@ -4436,6 +4436,13 @@ def main():
         # :: names are nested types — emitted inside parent via scope tree
         if '::' in cls_name:
             continue
+        # [2026-12-02 嵌套枚举不独立成类单元] 类属枚举只在 owner 类内发射；
+        #   IDB 导出把它当顶层 UDT 时，不再生成 class + char _tail_000[1] 伪类
+        #   （UIPUSHBUTTON_STATE.h 实证；C2065 的真正修法在 stage4 值限定）。
+        _ne = get_type_registry().enum_entry(cls_name)
+        if (_ne is not None and _ne.get('form') == 'nested'
+                and _ne.get('owner_cls') and _ne['owner_cls'] != cls_name):
+            continue
         # Generate template specialization headers for concrete template instantiations
         if cls_name in _template_concrete:
             _tpl_expr = _tpl_data.get(cls_name, {}).get('template', '')
@@ -5496,6 +5503,18 @@ def generate_globals():
             insert_pos += 1
         if _fwd_emitted:
             h_lines.insert(insert_pos, '')
+
+    # [C2440 pmf->int] 共享合法形：pmf/函数指针经 union 取位（MSVC6 允许），
+    # 供 stage5 的 _PmfToInt(...) 调用点使用；只定义不自动实例化。
+    h_lines.extend([
+        '',
+        'template<class _PmfT> static unsigned long _PmfToInt(const _PmfT &_p)',
+        '{',
+        '    union { _PmfT _q; unsigned long _u; } _x;',
+        '    _x._q = _p;',
+        '    return _x._u;',
+        '}',
+    ])
 
     globals_h = OUTPUT_DIR / "globals.h"
     with open(globals_h, 'w', encoding='utf-8') as f:

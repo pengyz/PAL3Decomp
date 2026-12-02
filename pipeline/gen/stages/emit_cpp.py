@@ -648,6 +648,9 @@ def _strip_param_names(params):
         if not p:
             continue
         m = re.match(r'^(.*\S)\s+([A-Za-z_]\w*)$', p)
+        if m and re.match(r'^_\d+$', m.group(2)):
+            out.append(m.group(1))
+            continue
         if m and m.group(2) not in _TYPE_KEYWORDS:
             out.append(m.group(1))
         else:
@@ -708,6 +711,13 @@ def rewrite_memberfn_slot_assignments(body):
     def _repl(m):
         indent, lhs, rhs, term = (m.group(1), m.group(2).strip(),
                                   m.group(3), m.group(4))
+        if '::**' in lhs or '[' in lhs:
+            return m.group(0)
+        # 指针到成员函数指针的声明形（`*(int (Cls::**)(...))&v4[34]`）与数组
+        # 下标槽（v13[2]）都不是「变量槽」，按 `&(var)` 重建会把下标挤进类型
+        # （#312 回归：`int34`）。原样放行。
+        if '::**' in lhs or '[' in lhs:
+            return m.group(0)
         cls, method = rhs.rsplit('::', 1)
         lhs_var = None
         if lhs.startswith('*'):
@@ -720,6 +730,8 @@ def rewrite_memberfn_slot_assignments(body):
             target = '*(%s)%s' % (pmf_ptr, lhs[1:].strip())
         else:
             target = '*(%s)&(%s)' % (pmf_ptr, lhs)
+        if re.search(r'\b(?:int|char|unsigned\s+long|void|bool|DWORD)\s+\d+\s*\)', target) or re.search(r'\*\s*\d+\s*\)', target):
+            return m.group(0)
         return '%s%s = %s%s' % (indent, target, rhs, term)
 
     def _repl_cast(m):

@@ -15,7 +15,9 @@ Does NOT do text-level substitutions — those belong in Stage5.
 Every replacement is scoped to a single AST node (identifier, type_identifier,
 field_identifier, number_literal). No blind text replace.
 """
-from annotation_view import base_names as _base_names, base_entries as _base_entries
+from annotation_view import (base_names as _base_names, base_entries as _base_entries,
+                               base_offset_map as _base_offset_map,
+                               ancestor_names as _ancestor_names)
 import re
 import struct as _struct
 
@@ -224,6 +226,38 @@ def _get_subscript_array_name(node):
 # ============================================================
 # AST-based token replacement (single walk, batch edits)
 # ============================================================
+
+
+
+_NESTED_ENUM_CONSTS = None
+
+
+def _load_nested_enum_consts():
+    """{枚举值名: 属主类} —— 注解 nested_types(kind=enum) 的类属枚举值。
+
+    [2026-12-02 嵌套枚举作用域限定] 类属枚举值在类外裸用时不在全局作用域
+    （UITitle_JDHY 的 PUSH_UP/PUSH_DOWN ⇒ C2065/C2440）。发射 cpp 时按
+    「值 → 属主类」加作用域限定（UIPushButton::PUSH_UP）。
+    同名值跨类出现（NUMSTATE/NORMAL）时**不限定**（无法判定属主，留原形），
+    只对全库唯一值生效——避免猜错归属。"""
+    global _NESTED_ENUM_CONSTS
+    if _NESTED_ENUM_CONSTS is None:
+        try:
+            import annotation_view as _av
+        except ImportError:
+            from pipeline.gen import annotation_view as _av
+        owners = {}
+        for _p, _d in _av.iter_structs(_av.structs_dir(store=store), store=store):
+            for _nt, _info in (_d.get('nested_types') or {}).items():
+                if not isinstance(_info, dict) or _info.get('kind') != 'enum':
+                    continue
+                _owner = _d.get('name')
+                for _v in (_info.get('values') or {}):
+                    owners.setdefault(_v, set()).add(_owner)
+        _NESTED_ENUM_CONSTS = {k: next(iter(v)) for k, v in owners.items()
+                               if len(v) == 1}
+    return _NESTED_ENUM_CONSTS
+
 
 _MEMBER_NAMES = None
 
@@ -801,6 +835,17 @@ def _collect_token_edits(code_bytes, tree, ctx):
         return False
 
     def visit(node):
+        if node.type == 'identifier':
+            # [2026-12-02] 类属枚举值作用域限定：PUSH_UP → UIPushButton::PUSH_UP
+            # （只在表达式位改；声明位/已限定形不动，全库唯一值才生效）
+            _txt = node.text.decode('utf-8')
+            _owner = _load_nested_enum_consts().get(_txt)
+            if _owner and not _in_declaration(node):
+                _p = node.parent
+                if _p is None or _p.type != 'qualified_identifier':
+                    edits.append((node.start_byte, node.end_byte,
+                                  ('%s::%s' % (_owner, _txt)).encode('utf-8')))
+                    return
         if node.type == 'for_statement':
             # [task-6 2026-10-15] 单循环变量结构改写优先（详见 _try_loop_carry_rewrite）：
             # 命中即取代下方 [T44] 增量基址改写（T44 形对 MSVC6 复制传播无效，
@@ -2250,7 +2295,7 @@ def run(code, ctx):
     try:
         from ast_transform import (fix_fnptr_qualified_call, fix_winqapi_fnptr_casts,
                                    apply_mrect_allowlist)
-        result = fix_fnptr_qualified_call(result, base_names={'UIWnd', 'gbRefObject', 'ObjectInfoBase'})
+        result = fix_fnptr_qualified_call(result, base_names=_ancestor_names(getattr(ctx, 'cls_name', None)))
         # [F-CG#23 2026-10-15] Win32 import 族 fnptr cast 补 __stdcall
         result = fix_winqapi_fnptr_casts(result)
         # [型名替换 28 条定向应用 2026-10-16] 机械全量逆转已回退（误伤真访问：
@@ -2315,7 +2360,8 @@ def run(code, ctx):
     # F2 offset 形接线 2026-10-07（非零基类——复核 N4/N5 通路）
     try:
         from ast_transform import rewrite_base_offset_read
-        _bo = {('CCBRoleState', 'TaskMgr_SceneObjParam_SceneObj'): 40}
+        _cls = getattr(ctx, 'cls_name', None)
+        _bo = {(str(_cls), k): v for k, v in _base_offset_map(_cls).items()} if _cls else {}
         result = rewrite_base_offset_read(result, base_offsets=_bo)
     except Exception:
         pass
@@ -2481,7 +2527,7 @@ def _fix_call_arg_casts(code):
     try:
         from ast_transform import (fix_fnptr_qualified_call, fix_winqapi_fnptr_casts,
                                    apply_mrect_allowlist)
-        result = fix_fnptr_qualified_call(result, base_names={'UIWnd', 'gbRefObject', 'ObjectInfoBase'})
+        result = fix_fnptr_qualified_call(result, base_names=_ancestor_names(getattr(ctx, 'cls_name', None)))
         # [F-CG#23 2026-10-15] Win32 import 族 fnptr cast 补 __stdcall
         result = fix_winqapi_fnptr_casts(result)
         # [型名替换 28 条定向应用 2026-10-16] 机械全量逆转已回退（误伤真访问：
@@ -2546,7 +2592,8 @@ def _fix_call_arg_casts(code):
     # F2 offset 形接线 2026-10-07（非零基类——复核 N4/N5 通路）
     try:
         from ast_transform import rewrite_base_offset_read
-        _bo = {('CCBRoleState', 'TaskMgr_SceneObjParam_SceneObj'): 40}
+        _cls = getattr(ctx, 'cls_name', None)
+        _bo = {(str(_cls), k): v for k, v in _base_offset_map(_cls).items()} if _cls else {}
         result = rewrite_base_offset_read(result, base_offsets=_bo)
     except Exception:
         pass

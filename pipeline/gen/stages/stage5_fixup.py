@@ -751,10 +751,11 @@ _DWORD_SLOT_BASES = frozenset((
 ))
 
 # Calls returning pointers that are not in decomp signatures (Win32/CRT).
+# 判据（#306，按“补偿形态是否仍存在”而非 tree_sha）：decomp 语料中 operator new 413、
+# GetDlgItem 543、malloc 22、calloc 3 处确有“返回值进指针位”形态；realloc/LocalAlloc/
+# GlobalAlloc/HeapAlloc/LoadIcon/LoadCursor/LoadBitmap/LoadMenu 在语料中 0 处，无补偿对象。
 _PTR_RETURN_FUNCS = frozenset((
-    'operator new', 'GetDlgItem', 'malloc', 'calloc', 'realloc',
-    'LocalAlloc', 'GlobalAlloc', 'HeapAlloc',
-    'LoadIcon', 'LoadCursor', 'LoadBitmap', 'LoadMenu',
+    'operator new', 'GetDlgItem', 'malloc', 'calloc',
 ))
 
 # IDA auto-named globals whose bare reference yields a pointer (address):
@@ -1072,6 +1073,94 @@ def _fix_line_dword_store_ptr(line, vt, ptr_idents=None):
     return '%s*(_DWORD *)%s = (_DWORD)%s;' % (m.group(1), m.group(2).strip(), ident)
 
 
+# [C2440-assign 2026-12-02] Hex-Rays 丢隐式转换的两类赋值：
+#   (void *)X / (int)X 或 int 局部 → 接收方是 Win32 指针 typedef 或已知指针
+#   时，MSVC6 不允许隐式转换，按接收方声明类型补显式 cast（纯类型层、字节中性）。
+# 接收方类型来源：同函数局部声明（vt）；全局取 globals.h 的 extern 声明。
+_PTR_TYPEDEFS = frozenset((
+    'HWND', 'HINSTANCE', 'HANDLE', 'HDC', 'HDESK', 'HWINSTA', 'HBITMAP',
+    'HBRUSH', 'HPEN', 'HFONT', 'HICON', 'HMENU', 'HHOOK', 'HKEY', 'HRGN',
+    'HPALETTE', 'HMETAFILE', 'HGLRC', 'HMONITOR', 'HLOCAL', 'HGLOBAL',
+))
+_INT_BASES = frozenset((
+    'int', 'unsigned int', 'long', 'unsigned long', '_DWORD', 'DWORD',
+    '__int32', 'unsigned __int32', 'signed int',
+))
+_GLOBALS_H_TYPES = None
+
+
+def _globals_h_types():
+    global _GLOBALS_H_TYPES
+    if _GLOBALS_H_TYPES is not None:
+        return _GLOBALS_H_TYPES
+    m = {}
+    try:
+        root = getattr(store, 'project_root', None)
+        if root:
+            gh = root / 'pal3' / 'src' / 'globals.h'
+            if gh.exists():
+                for line in gh.read_text(encoding='utf-8', errors='replace').splitlines():
+                    mm = re.match(r'extern\s+(.+?)\s+(g_\w+)\s*;', line)
+                    if mm:
+                        m[mm.group(2)] = mm.group(1).strip()
+    except Exception:
+        pass
+    _GLOBALS_H_TYPES = m
+    return m
+
+
+def _lhs_decl_type(name, vt, ctx):
+    """('ptr', base, stars) / ('value', base) / None."""
+    t = vt.get(name)
+    if t:
+        if t.get('kind') == 'ptr':
+            return ('ptr', t.get('base'), t.get('stars', 1))
+        if t.get('kind') == 'value':
+            return ('value', t.get('base'))
+        return None
+    g = _globals_h_types().get(name)
+    if not g:
+        return None
+    mm = re.match(r'(.+?)\s*(\*+)$', g)
+    if mm:
+        return ('ptr', mm.group(1).strip(), len(mm.group(2)))
+    return ('value', g)
+
+
+def _cast_text(decl):
+    kind, base = decl[0], decl[1]
+    if kind == 'ptr':
+        return '(%s %s)' % (base, '*' * max(decl[2], 1))
+    return '(%s)' % base
+
+
+def _fix_line_implicit_conv_assign(line, vt, ctx):
+    m = re.match(r'^(\s*)([A-Za-z_]\w*)\s*=(?!=)\s*', line)
+    if not m:
+        return line
+    decl = _lhs_decl_type(m.group(2), vt, ctx)
+    if not decl:
+        return line
+    kind, base = decl[0], decl[1]
+    is_ptr = (kind == 'ptr') or (kind == 'value' and base in _PTR_TYPEDEFS)
+    if not is_ptr:
+        return line
+    rhs = line[m.end():]
+    cast = _cast_text(decl)
+    mm = re.match(r'^\(void \*\)', rhs)
+    if mm:
+        return line[:m.end()] + cast + rhs[mm.end():]
+    mm = re.match(r'^\(int\)', rhs)
+    if mm:
+        return line[:m.end()] + cast + rhs[mm.end():]
+    mt = re.match(r'^([A-Za-z_]\w*)\s*(?:;|,|$)', rhs)
+    if mt:
+        rt = vt.get(mt.group(1))
+        if rt and rt.get('kind') == 'value' and rt.get('base') in _INT_BASES:
+            return line[:m.end()] + cast + rhs
+    return line
+
+
 def _fix_line_plain_var_assign(line, vt, ctx):
     """Statement `ident = RHS;` where the LHS is a declared local/param:
 
@@ -1271,6 +1360,8 @@ def _fix_float_literal_form(code, ctx):
     """
     import struct as _struct
     vt = _build_var_types(code, ctx)
+    _pmf_vars = set(re.findall(r'\(\s*\w+\s*::\*\s*(\w+)\s*\)', code))
+    _int_vars = set(re.findall(r'\bint\s+([A-Za-z_]\w*)\s*;', code))
     _PTR_ALIAS = ('LPVOID','LPSTR','LPCSTR','LPDWORD','LPBYTE','LPVOID','void')
     ptr_idents = set(re.findall(r'(?:[A-Za-z_]\w*\s*\*+|LPVOID|LPSTR|LPCSTR|LPDWORD|LPBYTE)\s*([A-Za-z_]\w*)\s*[;=\[]', code))
     out = []
@@ -1335,6 +1426,78 @@ def _fix_singleton_byvalue_decls(code):
     return "\n".join(out)
 
 
+_PMF_INT_CAST_RE = re.compile(
+    r'\((unsigned long|int|char|unsigned int)\)\s*(&?\s*[A-Za-z_]\w*\s*::\s*[A-Za-z_]\w*)\b')
+_PMF_FNPTR_CAST_RE = re.compile(
+    r'\((?:unsigned long|int|char)\)\s*\(\s*[A-Za-z_][\w\s\*\(\),]*\)\s*'
+    r'([A-Za-z_]\w*\s*::\s*[A-Za-z_]\w*)\b')
+_PMF_VAR_CAST_RE = re.compile(r'\((char|int|unsigned long)\)\s*([A-Za-z_]\w*)\b')
+_PMF_LOBYTE_LHS_RE = re.compile(r'LOBYTE\(\s*([A-Za-z_]\w*)\s*\)\s*=')
+_PMF_HELPER = 'template<class T> static unsigned long _PmfToInt(const T &p)\n{\n    union { T q; unsigned long u; } x;\n    x.q = p;\n    return x.u;\n}\n'
+
+def _fix_line_pmf_int_cast(line, vt, ctx, pmf_vars=None, int_vars=None):
+    """[C2440 pmf->int] MSVC6 不允许成员函数指针直接转整数（C2440 'type cast'）。
+    合法形=经 union 取位（_PmfToInt<T>，定义在 globals.h）。只按「表达式是
+    成员函数指针/目标是整数」判定，不按函数名或单元名。"""
+    changed = False
+    pmf_vars = pmf_vars or set()
+    int_vars = int_vars or set()
+    _RX = re.compile(r'\((unsigned long|unsigned int|unsigned char|int|char|DWORD|WORD|BYTE)\)'
+                     r'\s*(?:\((?:[^()]|\([^()]*\))*\)\s*)?(&?)\s*([A-Za-z_]\w*::\w+)(?!\s*\()')
+    line2 = _RX.sub(lambda m: '_PmfToInt(&%s)' % m.group(3), line)
+    if line2 != line:
+        changed = True
+    def _sub_lob(m):
+        nonlocal changed
+        var = m.group(1)
+        if var not in pmf_vars and '::*' not in str(vt.get(var, '')):
+            return m.group(0)
+        changed = True
+        return '*((unsigned char *)&%s) =' % var
+    line2 = re.sub(r'LOBYTE\((\w+)\)\s*=', _sub_lob, line2)
+    def _sub_ret(m):
+        nonlocal changed
+        ty, var = m.group(1), m.group(2)
+        if var not in pmf_vars and '::*' not in str(vt.get(var, '')):
+            return m.group(0)
+        changed = True
+        return 'return *((%s *)&%s);' % (ty, var)
+    line2 = re.sub(r'return \((char|unsigned long|unsigned int)\)(\w+);', _sub_ret, line2)
+    # 裸赋值：整数变量 = Cls::Member; -> var = _PmfToInt(&Cls::Member);
+    def _sub_bare_assign(m):
+        nonlocal changed
+        var, rhs = m.group(1), m.group(2)
+        ty = str(vt.get(var, ''))
+        if '::*' in ty:
+            return m.group(0)
+        if not re.search(r'\b(int|long|char|short|unsigned|DWORD|BYTE|BOOL)\b', ty):
+            return m.group(0)
+        changed = True
+        return '%s = _PmfToInt(&%s);' % (m.group(0).split('=')[0].rstrip(), rhs)
+    def _sub_bare(m):
+        nonlocal changed
+        var, rhs = m.group(2), m.group(3)
+        t = vt.get(var)
+        if isinstance(t, dict) and t.get('kind') == 'ptr':
+            base = str(t.get('base') or '')
+            if base in ('void', 'char') and t.get('stars') == 1:
+                changed = True
+                return '%s%s = (void *)_PmfToInt(&%s);' % (m.group(1), var, rhs)
+            return m.group(0)
+        if (var in int_vars or
+                (isinstance(t, str) and re.search(r'\b(int|long|char|short|unsigned|DWORD|BYTE|BOOL|_DWORD|_BYTE)\b', t))):
+            changed = True
+            return '%s%s = _PmfToInt(&%s);' % (m.group(1), var, rhs)
+        return m.group(0)
+    line2 = re.sub(r'^(\s*)([A-Za-z_]\w*)\s*=\s*((?:[A-Za-z_]\w*::)+[A-Za-z_~]\w*)\s*;\s*$',
+                   _sub_bare, line2)
+    # 比较：X == _PmfToInt(pmf) -> (unsigned long)(X) == _PmfToInt(pmf)
+    m_eq = re.search(r'^(\s*(?:if|while)\s*\(\s*)(.+?)(\s*==\s*_PmfToInt\()', line2)
+    if m_eq:
+        line2 = line2[:m_eq.start(2)] + '(unsigned long)(' + m_eq.group(2) + ')' + line2[m_eq.end(2):]
+        changed = True
+    return line2
+
 def _fix_c2440_casts(code, ctx):
     """Insert explicit casts where Hex-Rays relies on implicit pointer
     conversions MSVC6 rejects (C2440).
@@ -1348,13 +1511,22 @@ def _fix_c2440_casts(code, ctx):
     pointer RHS into a DWORD-width value local → (unsigned long).
     """
     vt = _build_var_types(code, ctx)
+    _pmf_vars = set(re.findall(r'\(\s*\w+\s*::\*\s*(\w+)\s*\)', code))
+    _int_vars = set(re.findall(r'\bint\s+([A-Za-z_]\w*)\s*;', code))
     _PTR_ALIAS = ('LPVOID','LPSTR','LPCSTR','LPDWORD','LPBYTE','LPVOID','void')
     ptr_idents = set(re.findall(r'(?:[A-Za-z_]\w*\s*\*+|LPVOID|LPSTR|LPCSTR|LPDWORD|LPBYTE)\s*([A-Za-z_]\w*)\s*[;=\[]', code))
     out = []
     for line in code.split('\n'):
+        # 指针到成员函数指针的强转（::**）与「&arr[i]」混用是 Hex-Rays 的
+        # 声明形，任何按 LHS 类型回填的改写都会把下标数字挤进类型里（#312 回归）。
+        if '::**' in line:
+            out.append(line)
+            continue
         line = _fix_line_dword_slots(line, vt, ctx)
         line = _fix_line_dword_store_ptr(line, vt, ptr_idents)
+        line = _fix_line_implicit_conv_assign(line, vt, ctx)
         line = _fix_line_plain_var_assign(line, vt, ctx)
+        line = _fix_line_pmf_int_cast(line, vt, ctx, _pmf_vars, _int_vars)
         out.append(line)
     return '\n'.join(out)
 
