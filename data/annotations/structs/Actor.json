@@ -3357,24 +3357,6 @@
    },
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(OnEvent): int(v"
   },
-  "0x004b7330": {
-   "name": "ProcessChain",
-   "name_source": "IDA语义分析 2026-11-01 批8",
-   "name_note": "链式节点处理（gbChain1DNode）",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "a2"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ProcessChain): "
-  },
   "0x004ba230": {
    "name": "CheckState",
    "name_source": "IDA语义分析 2026-11-01 批8",
@@ -3588,7 +3570,9 @@
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ReleasePath): i"
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ReleasePath): i",
+   "role": "complete_dtor",
+   "product_of": "0x004083b0"
   },
   "0x004b73e0": {
    "name": "_todo_004B73E0",

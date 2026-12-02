@@ -236,6 +236,26 @@
     "deleting"
    ],
    "flags_evidence": "IDA名字形态=~CCBPanelSlot(??1/??_G析构族); decomp文件=无独立decomp 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [N18 补标 2026-11-19] deleting 形机械判据: sig_model params 恰=1标量(this+flags形参), 与语料 (this,int) 渲染一致。"
+  },
+  "0x004431d0": {
+   "evidence_level": "unverified",
+   "name": "DestroyCallingCtor",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nVal1",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(DestroyCallingC",
+   "source": "| 签名缺参批量 2026-10-06：ret 8/4=2 参 vs 签名 0——补 2 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）",
+   "role": "complete_dtor",
+   "product_of": "0x004431b0"
   }
  },
  "vtables": [

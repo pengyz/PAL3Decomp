@@ -2303,22 +2303,14 @@
     "va": "0x00420430"
   },
   {
-    "basis": "skip_functions.json#0x00420450",
-    "decision": "exclude",
+    "basis": "#288 N22落地：完全析构对偶体（删除式 0x420430 call 本址），定义源由 methods 条目承担",
+    "decision": "decompile",
     "evidence_level": "A",
     "name": "sub_420450",
-    "provenance": "skip_functions.json#0x00420450",
-    "reason": "between_std_methods",
+    "reason": "compiler_product",
     "rule_fired": [
-      "game_logic",
-      "needs_probe"
+      "compiler_product"
     ],
-    "skip_payload": {
-      "name": "sub_420450",
-      "reason": "between_std_methods",
-      "skip_reason": "awaiting_signature"
-    },
-    "skip_reason": "awaiting_signature",
     "va": "0x00420450"
   },
   {
@@ -16838,11 +16830,10 @@
     "va": "0x005279d0"
   },
   {
-    "basis": "decompile_plan.json#0x005279f0（provenance 指回旧条目）",
-    "decision": "exclude",
+    "basis": "#288 N22落地：完全析构对偶体（删除式 0x5279D0 call 本址），定义源由 methods 条目承担",
+    "decision": "decompile",
     "evidence_level": "A",
-    "provenance": "structs.methods:UIListBox#0x005279f0",
-    "reason": "declaration_only",
+    "reason": "compiler_product",
     "rule_fired": [
       "compiler_product"
     ],

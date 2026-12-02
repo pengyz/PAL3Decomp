@@ -79,6 +79,20 @@
     "pending": false
    },
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。"
+  },
+  "0x004c20d0": {
+   "name": "Destroy",
+   "role": "complete_dtor",
+   "product_of": "0x004c20b0",
+   "evidence_level": "A",
+   "name_note": "#288 N22落地：ebp 帧完全形，删除式 0x4c20b0 call 本址",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
   }
  },
  "vtables": [],

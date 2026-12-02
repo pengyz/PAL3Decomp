@@ -2641,7 +2641,9 @@
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(InitInternal): "
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(InitInternal): ",
+   "role": "complete_dtor",
+   "product_of": "0x00420910"
   },
   "0x00420940": {
    "name": "CopyRoleToSlot",
@@ -4080,6 +4082,19 @@
    "name_note": " | C9sig基锚定20261117→int __thiscall(int, unsigned int, int)(基=UIWnd) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 个数对齐census 20261117: decomp=1 census ABI=0 (RET字节=硬证据) | 标签基锚20261117→int __thiscall(int, int, int) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | 标签基锚二遍20261117→int __thiscall(int, unsigned int, int)",
    "sig_note": "2026-11-18 mangle硬真值全量定谳(ResetState): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un",
    "adjudication": "confirmed"
+  },
+  "0x00420450": {
+   "name": "Destroy",
+   "role": "complete_dtor",
+   "product_of": "0x00420430",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "name_note": "#288 N22落地：SEH 完全形（push 0xffffffff 帧），删除式 0x420430 call 本址；plan 行由 exclude 翻 decompile"
   }
  },
  "vtables": [

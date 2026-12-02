@@ -900,7 +900,9 @@
     "return": "void",
     "varargs": false
    },
-   "source": "[97 族注册 2026-10-17·裁决 A] adjustor thunk（sub ecx,imm8;jmp 0x004518E0）⇒ 目标名 _sdtor_28 继承+_adjthunk（零语义发明 ✓ 证据账目：体形 A 级+目标名注解面）"
+   "source": "[97 族注册 2026-10-17·裁决 A] adjustor thunk（sub ecx,imm8;jmp 0x004518E0）⇒ 目标名 _sdtor_28 继承+_adjthunk（零语义发明 ✓ 证据账目：体形 A 级+目标名注解面）",
+   "role": "adjustor_thunk",
+   "product_of": "0x004518e0"
   },
   "0x00452600": {
    "evidence_level": "A",
@@ -916,7 +918,9 @@
     "return": "void",
     "varargs": false
    },
-   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 ctor_2600 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 _scalar_dtor_2600。refs: ?ctor@UITitle_BBTY@@QAEXXZ UIAnimateCtrlEX__UIAnimateCtrlEX ??1UIListBox@@QAE@XZ"
+   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 ctor_2600 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 _scalar_dtor_2600。refs: ?ctor@UITitle_BBTY@@QAEXXZ UIAnimateCtrlEX__UIAnimateCtrlEX ??1UIListBox@@QAE@XZ",
+   "role": "complete_dtor",
+   "product_of": "0x004525e0"
   },
   "0x004526c0": {
    "evidence_level": "unverified",
@@ -1102,22 +1106,6 @@
    },
    "type": "exclude"
   },
-  "0x005279f0": {
-   "evidence_level": "A",
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=_scalar_dtor_79F0(??1/??_G析构族); decomp文件=UIListBox_scalar_dtor_79F0void_005279f0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
-   "name": "~UIListBox",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 ctor_79F0 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 _scalar_dtor_79F0。refs: ??1UIRoleDialog@@QAE@XZ ??1UIListBox@@QAE@XZ"
-  },
   "0x00532a40": {
    "evidence_level": "unverified",
    "name": "ResetRect",
@@ -1139,6 +1127,23 @@
     "return": "void",
     "varargs": false
    }
+  },
+  "0x004518e0": {
+   "name": "~UIListBox_004518e0",
+   "role": "scalar_deleting_dtor",
+   "product_of": "0x00451900",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "flags": [
+    "dtor",
+    "deleting"
+   ],
+   "name_note": "#288 N22：0x451C70 adjustor 的 jmp 目标（删除式桩 call 0x451900）"
   }
  },
  "name": "UIListBox",
