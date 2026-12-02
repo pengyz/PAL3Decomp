@@ -1,0 +1,134 @@
+{
+ "task": "#294",
+ "date": "2026-12-02",
+ "readings": {
+  "codegen": {
+   "rc": 0,
+   "cpp": 229
+  },
+  "probe": {
+   "units": 229,
+   "ok": 165,
+   "fail_own": 64,
+   "errors": 687,
+   "generated_at": "2026-12-02T14:31:15"
+  },
+  "match": {
+   "L1": 221,
+   "semantic_L1": 11,
+   "matched": 1355,
+   "symbols": 1466,
+   "partial": 978,
+   "lost": [
+    "SkillUI::scalar_deleting_destructor",
+    "UITitle_JDHY::Render",
+    "UITitle_JDHY::scalar_deleting_destructor",
+    "gbLightObj::IsIdle"
+   ],
+   "added": 0
+  },
+  "check": "0 new errors + 20 frozen(advisory), 110 warnings — PASS"
+ },
+ "baseline": {
+  "ok": 168,
+  "fail": 61,
+  "L1": 221,
+  "population": "1355/1466",
+  "delta": {
+   "ok": -3,
+   "fail": 3,
+   "L1": 0,
+   "sem": -1
+  },
+  "checklist4_note": "168 那轮 per-unit census 已被覆盖、无存档；168→165 无法归因到单元/卡。A/B 证明 #288 前后 229 单元 0 差异（base ok165，非168）。"
+ },
+ "candidates": [
+  {
+   "unit": "CEffMgr.cpp",
+   "n": 5,
+   "first": "CEffMgr.cpp:623 C2440 '=' : cannot convert from 'class gbRenderEffect *' to 'unsigned long'"
+  },
+  {
+   "unit": "CEffModel.cpp",
+   "n": 2,
+   "first": "CEffModel.cpp:118 C2440 'return' : cannot convert from 'class CEffModel' to 'void *'"
+  },
+  {
+   "unit": "UIBigMap.cpp",
+   "n": 25,
+   "first": "UIBigMap.cpp:282 C2440 'type cast' : cannot convert from '' to 'struct gbVec3D *(__cdecl *)(struct gbVec3D *,struct gbVec3D *)'"
+  },
+  {
+   "unit": "gbLightObj.cpp",
+   "n": 74,
+   "first": "gbLightObj.cpp:18 C2039 'ProcessFrame' : is not a member of 'gbLightObj'"
+  },
+  {
+   "unit": "Actor.cpp",
+   "n": 1,
+   "first": "Actor.cpp:2331 C2664 'LoadAudioFromFile' : cannot convert parameter 2 from 'int' to 'struct _iobuf *'"
+  },
+  {
+   "unit": "RoleSystem.cpp",
+   "n": 29,
+   "first": "RoleSystem.cpp:811 C2094 label 'var_18' was undefined"
+  }
+ ],
+ "caveats": [
+  "pipeline/ 5 M（#293 未提交）在树中，读数=#288+#293 未提交态",
+  "13:22 per-unit census 被本次 probe 覆盖，无法给出精确单元差集",
+  "本卡未改 annotations/pipeline"
+ ],
+ "unit_diff": {
+  "method": "controlled A/B: checkout annotations (no #288) vs git apply /tmp/n288_full.patch",
+  "base_census": "/tmp/base_census.json sha256 e380843c21d33600 generated 2026-12-02T14:57:08",
+  "cur_census": "/tmp/cur_census.json sha256 a8837e923daa43b0 generated 2026-12-02T15:02:44",
+  "units": 229,
+  "ok_base": 165,
+  "ok_cur": 165,
+  "errors_base": 687,
+  "errors_cur": 687,
+  "regress_ok_to_fail": 0,
+  "fixed_fail_to_ok": 0,
+  "still_fail_errors_up": 0,
+  "verdict": "#288 annotation changes are compile-neutral on 229 units; no regress unit attributable.",
+  "base_note": "base 为 HEAD622e0fa4c 无#288 注解的受控 A/B，ok165；不是 168 那轮（不可得）"
+ },
+ "lost": {
+  "count": 4,
+  "names": [
+   "gbLightObj::IsIdle",
+   "UITitle_JDHY::Render",
+   "UITitle_JDHY scalar deleting dtor",
+   "SkillUI scalar deleting dtor"
+  ],
+  "attribution": "not #288 (unit statuses identical before/after); belongs to HEAD 622e0fa4c delta vs earlier LOST0 baseline"
+ },
+ "candidates_baseline": {
+  "gbLightObj.cpp": {
+   "base": "fail74",
+   "cur": "fail74"
+  },
+  "RoleSystem.cpp": {
+   "base": "fail29",
+   "cur": "fail29"
+  },
+  "UIBigMap.cpp": {
+   "base": "fail25",
+   "cur": "fail25"
+  },
+  "CEffMgr.cpp": {
+   "base": "fail5",
+   "cur": "fail5"
+  },
+  "CEffModel.cpp": {
+   "base": "fail2",
+   "cur": "fail2"
+  },
+  "Actor.cpp": {
+   "base": "fail1",
+   "cur": "fail1"
+  }
+ },
+ "doc_sha256": "fe586890f4e6801aa336bc32a93f04f8bc09c09494caed98ab8ab5f56dc87f4c"
+}

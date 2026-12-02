@@ -1535,3 +1535,10 @@
 | `::gbFont_RenderString` | inline | `float` | 8 | non_class_hint | `(*(int (**)(float *))(*(_DWORD *)v26 + 8))(v26)` |
 | `::gbFont_RenderString` | inline | `int` | 16 | self_arg_mismatch | `(*(void (__stdcall **)(int *, _DWORD, _DWORD, int, int))(*(_DWORD *)v26 + 16))( &v28, LODWORD(v16), LODWORD(v17), 1176256512, 1176256512)` |
 | `::gbUIObject_SetCurrentIndex` | inline | `gbGfxManager` | 100 | no_vtables_declaration | `(*(int (**)(gbGfxManager *, _DWORD))(*(_DWORD *)gfxMgr->_tail_000 + 100))( gfxMgr, *(_DWORD *)(result + 4 * param_1))` |
+| `UICoverFrm::~UICoverFrm_005279f0` | inline | `int` | 20 | non_class_hint | `(*(void (**)(int, int))(*(_DWORD *)v2 + 20))(v2, 1)` |
+| `UICoverFrm::Destroy` | inline | `int` | 20 | non_class_hint | `(*(void (**)(int, int))(*(_DWORD *)v2 + 20))(v2, 1)` |
+| `CUtil::~CUtil` | inline | `CScreenMode` | 20 | self_arg_mismatch | `(*(void (**)(CScreenMode *, int))(*(_DWORD *)&m_pScreenMode->UIWnd + 20))(m_pScreenMode, 1)` |
+| `CUtil::~CUtil` | inline | `char` | 20 | non_class_hint | `(*(void (**)(char *, int))(*(_DWORD *)m_pBattleSystem + 20))(m_pBattleSystem, 1)` |
+| `CUtil::~CUtil` | inline | `PropUI` | 20 | self_arg_mismatch | `(*(void (**)(PropUI *, int))(*(_DWORD *)&m_pPropUI->UIWnd + 20))(m_pPropUI, 1)` |
+| `ScriptVM::ExecuteBlock` | inline | `gbVisNode` | 24 | self_arg_mismatch | `(*(void (**)(gbVisNode *, _DWORD))(*(_DWORD *)&_ESI->m_pCmdVisNode->gbChain1DNode + 24))( _ESI->m_pCmdVisNode, 0)` |
+| `ScriptVM::OpenSceneScript` | inline | `gbVisNode` | 24 | self_arg_mismatch | `(*(void (**)(gbVisNode *, _DWORD))(*(_DWORD *)&this->m_pCmdVisNode->gbChain1DNode + 24))( this->m_pCmdVisNode, 0)` |

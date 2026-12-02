@@ -1,0 +1,18 @@
+{
+  "_doc": "判据③唯一裁决来源：objdump 实证白名单（#292 D5 从 stage4_substitution.py 迁出）。新增站点须先经 tools/audit_callsite_evidence.py + 全量反汇编缓存核证。",
+  "entries": [
+    {
+      "cls": "UIPushButton",
+      "method": "CreateWithTextures",
+      "var": "p_m_rect",
+      "va": "0x00440810",
+      "stride": 4,
+      "evidence": [
+        "0x44086a 8d 75 54    lea esi,[ebp+0x54]          ; m_texarray（gbTexture*[2] @+0x54）",
+        "0x4408bd 89 06       mov DWORD PTR [esi],eax     ; 每轮第 1 写：m_texarray[i]（NewTexture 返回值）",
+        "0x4408ce 89 46 08    mov DWORD PTR [esi+0x8],eax ; 每轮第 2 写：m_texarrayInfo[i]（@+0x5C）",
+        "0x4408f4 83 c6 04    add esi,0x4                 ; 步长 4"
+      ]
+    }
+  ]
+}
