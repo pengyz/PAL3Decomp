@@ -3,10 +3,11 @@
  "pdb_size": 4,
  "known_members": {
   "0x358": {
-   "name": "m_nTodo_358",
+   "name": "m_pPathCursor",
    "type": "char *",
+   "name_note": "ScriptVM::ExecuteOpcode @0x0042c950: `m_nTodo_358=(char*)p_m_nPathMode[7]; p_m_nPathMode[7]=(int)(m_nTodo_358+76); if(!m_nTodo_358)...; this->m_nTodo_358=m_nTodo_358+76;` 并与 `m_fPathEndY` 比较。A：路径缓冲游标，每步+76，越界即停。",
    "source": "codegen_offset_infer | [批4 诚实化 2026-10-16] A偏移形：m_ptr_358⇒m_nTodo_358（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动）",
-   "evidence_level": "unverified"
+   "evidence_level": "A"
   },
   "0x20": {
    "name": "m_nTodo_20",

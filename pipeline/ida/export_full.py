@@ -12,6 +12,26 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(os.path.dirname(SCRIPT_DIR))
 
 
+
+def _rdata_skip_verdict(name, declared_type):
+    """`.rdata` 前缀名无名全局的导出判据（#317 纯函数，单测覆盖）。
+
+    → 'keep'（按声明类型导出）| 'skip'（compiler_generated）
+    规则：声明类型是「非 char 的数组/结构」⇒ keep；其余（DWORD/float/char[]/空）⇒ skip。
+    只看类型事实，不看地址/名字表以外的单元；`char[]` 是字符串字面量池，仍归 skip。
+    """
+    t = (declared_type or '').strip()
+    if not t:
+        return 'skip'
+    if t.startswith('char') or t.startswith('wchar') or t.startswith('const char'):
+        return 'skip'
+    if '[' in t:                      # int[5] / GUID[2] / tagX[4] …
+        return 'keep'
+    head = t.split('::')[-1].strip()
+    if head.startswith(('struct ', 'union ', 'class ')) or head.endswith('*'):
+        return 'skip' if head.endswith('*') else 'keep'
+    return 'skip'
+
 def _plan_rows_export():
     rows = []
     _dd = os.path.join(PROJECT_ROOT, "data", "annotations", "decompile_plan")
@@ -1333,14 +1353,43 @@ def export_structs(log):
     _RDATA_VA = 0x56A000
     _RDATA_END = 0x57F000
     _rdata_skip_names = ('dword_', 'byte_', 'word_', 'off_', 'stru_', 'unk_', 'flt_', 'asc_', 'a')
+    # [#317] 类型判据先于段判据：literal_pool/globals 里声明为非 char 数组/结构的地址，
+    # 不因 `dword_`/`byte_` 前缀被无条件标 skip（否则注解类型永远到不了生成器）。
+    _declared_rdata_types = {}
+    try:
+        _lp_path = os.path.join(os.path.dirname(structs_path), '..', '..',
+                                'data', 'annotations', 'literal_pool.json')
+        if os.path.exists(_lp_path):
+            _lp = json.load(open(_lp_path, encoding='utf-8'))
+            for _a_s, _ent in ((_lp.get('entries') or {})).items():
+                if isinstance(_ent, dict) and _ent.get('type'):
+                    try:
+                        _declared_rdata_types[int(_a_s, 0)] = str(_ent['type']).strip()
+                    except Exception:
+                        pass
+        for _a_s, _ent in ((_ann_data or {})).items():
+            if isinstance(_ent, dict) and _ent.get('type'):
+                try:
+                    _declared_rdata_types.setdefault(int(_a_s, 16), str(_ent['type']).strip())
+                except Exception:
+                    pass
+    except Exception as _e:
+        log('[!] declared rdata types load failed: %s' % _e)
     for _a_s in list(result.get('_globals', {}).keys()):
         _addr = int(_a_s, 16) if isinstance(_a_s, str) else _a_s
         if _RDATA_VA <= _addr < _RDATA_END:
             _info = result['_globals'][_a_s]
             _name = _info.get('name', '')
             if _name.startswith(_rdata_skip_names):
-                _info['type'] = 'skip'
-                _info['skip_reason'] = 'rdata:compiler_generated'
+                _decl = _declared_rdata_types.get(_addr)
+                _verdict = _rdata_skip_verdict(_name, _decl)
+                if _verdict == 'keep':
+                    # 按声明类型导出（IDB 的 type 可能仍是 dword_ 形态，这里以注解为准）
+                    _info['type'] = _decl
+                    _info.pop('skip_reason', None)
+                else:
+                    _info['type'] = 'skip'
+                    _info['skip_reason'] = 'rdata:compiler_generated'
 
     # Merge annotation-skipped globals into export (closing the annotation→export→codegen gap)
     # Two cases:

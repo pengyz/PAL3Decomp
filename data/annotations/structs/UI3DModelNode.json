@@ -3,10 +3,11 @@
  "binary_size": 248,
  "known_members": {
   "0x5c": {
-   "name": "m_nTodo_05C",
+   "name": "m_nTransformRingIndex",
    "type": "int",
+   "name_note": "UI3DModelNode::_todo_7B60 @0x004b7b60: `++this->m_nTodo_05C; if(this->m_nTodo_05C>=16) this->m_nTodo_05C=0;`；RenderActorTransform2 用它取 m_nTodo_068[m_nTodo_05C] 并复制到[16] ⇒ 16 槽环写指针。A：decomp 自增/回绕边界直证。",
    "source": "binary: ctor sets to 0; *(this+23)",
-   "evidence_level": "unverified"
+   "evidence_level": "A"
   },
   "0x60": {
    "name": "m_nTodo_060",
@@ -15,16 +16,18 @@
    "evidence_level": "unverified"
   },
   "0x64": {
-   "name": "m_nTodo_064",
+   "name": "m_renderEffectHandle",
    "type": "int",
+   "name_note": "UI3DModelNode::Render @0x004b7650: `(gbRenderEffect *)this->m_nTodo_064` 作为 RenderGeomQuad 的 pEffect 实参；RenderActorTransform2 写 `v4->pEffect=(gbRenderEffect*)m_nTodo_064`。A：跨函数同一成员被当 gbRenderEffect* 使用。",
    "source": "binary: ctor sets to 0; *(this+25)",
-   "evidence_level": "unverified"
+   "evidence_level": "A"
   },
   "0x68": {
-   "name": "m_nTodo_068",
+   "name": "m_transformRing",
    "type": "int[16]",
+   "name_note": "UI3DModelNode::RenderActorTransform2 @0x004b7590: `this->m_nTodo_068[16]=this->m_nTodo_068[m_nTodo_05C]`，Render 把 `&m_nTodo_068[16]` 作 gbTextureArray* 传入；ctor memset 0x40。A：16 元素环+第17槽输出。",
    "source": "binary: ctor memset(this+104, 0, 0x40)",
-   "evidence_level": "unverified"
+   "evidence_level": "A"
   },
   "0xe8": {
    "name": "m_nTodo_0E8",

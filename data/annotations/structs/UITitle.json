@@ -14,16 +14,18 @@
    "evidence_level": "unverified"
   },
   "0x6c": {
-   "name": "m_nTodo_06C",
+   "name": "m_nWidgetLeft",
    "type": "int",
+   "name_note": "UITitle::InitRoles @0x0044ade0: `m_nTodo_06C=this->m_nTodo_06C; this->m_rcWidgetRect.left=m_nTodo_06C; right=m_nTodo_06C+68;`，ctor 赋 360。A：直接写入 RECT.left 并在同函数+68 得 right。",
    "source": "normalize_key: 0x6C -> 108 | 分家迁移20261120: InitRoles(this=+0x1394) 访问族——13方法this普查定谳(调用链0x44f38c直证), 原 CGameData 顶层错标",
-   "evidence_level": "unverified"
+   "evidence_level": "A"
   },
   "0x70": {
-   "name": "m_nTodo_070",
+   "name": "m_nWidgetTop",
    "type": "int",
+   "name_note": "UITitle::InitRoles @0x0044ade0: `m_nTodo_070=this->m_nTodo_070; m_rcWidgetRect.top=m_nTodo_070; bottom=m_nTodo_070+32;`，ctor 赋 136。A：直接写入 RECT.top 并在同函数+32 得 bottom。",
    "source": "normalize_key: 0x70 -> 112 | 分家迁移20261120: InitRoles(this=+0x1394) 访问族——13方法this普查定谳(调用链0x44f38c直证), 原 CGameData 顶层错标",
-   "evidence_level": "unverified"
+   "evidence_level": "A"
   },
   "0x74": {
    "name": "m_unk_0x74",
@@ -38,9 +40,10 @@
    "source": "ctor asm:116355 mov dword [esi+78h],18h；语义待补（#143 §4）"
   },
   "0x7c": {
-   "name": "m_nTodo_07C",
+   "name": "m_roleContainer",
    "type": "UIFrameContainer",
    "evidence_level": "A-",
+   "name_note": "UITitle::InitRoles @0x0044ade0/ctor @0x0044ab90: `ResetContainerState(&this->m_nTodo_07C)`、`UIPushButton::CreateFromTemplate((UIPushButton*)&this->m_nTodo_07C, off_59BA88, 1)`、虚调用 `(*(...))&this->m_nTodo_07C.UIWnd`。A：UIFrameContainer 子对象直接被本类当容器建按钮。",
    "source": "ctor asm:116309 call sub_4422E0（写表 0x56ADD0=UIFrameContainer，size 152）；写界 asm:116314；0x7C+152=0x114 相接（既有名 m_nTodo_07C 为过渡态，本轮只修类型不改名，防语料契约断）"
   },
   "0x114": {

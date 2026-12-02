@@ -65,7 +65,9 @@
     "pending": false,
     "return": "void",
     "varargs": false
-   }
+   },
+   "role": "complete_dtor",
+   "product_of": "0x0043bb90"
   },
   "0x0043bbc0": {
    "adjudication": "shared_impl",
@@ -95,18 +97,6 @@
    },
    "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
    "source": "vtable_gap_fill_v1(from UIFrameWnd.json)"
-  },
-  "0x0043d880": {
-   "name": "__deleting_view",
-   "name_note": "UIWnd 基类构造调用（批 15-16 改名遗留）",
-   "name_source": "P1 数据源修复 2026-11-01",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   }
   },
   "0x00442540": {
    "evidence_level": "unverified",
@@ -223,24 +213,6 @@
    },
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(_UIFrameWnd_ovl",
    "source": "| sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl) | 签名缺参批量 2026-10-06：ret 4/4=1 参 vs 签名 0——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）"
-  },
-  "0x004431d0": {
-   "evidence_level": "unverified",
-   "name": "DestroyCallingCtor",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nVal1",
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(DestroyCallingC",
-   "source": "| 签名缺参批量 2026-10-06：ret 8/4=2 参 vs 签名 0——补 2 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）"
   },
   "0x004433c0": {
    "evidence_level": "unverified",

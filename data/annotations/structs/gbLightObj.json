@@ -225,9 +225,14 @@
    "source": "| [97 族 ctor 注册解锁批 2026-10-16 analyzer] 槽注册 kind=method 表 0x0056AB28 认领连带 | [97 族 ctor 注册解锁批 2026-10-16 analyzer] 槽注册 kind=method 表 0x0056AB34 认领连带 | [method 27 余量批 2026-10-16 analyzer] 直接注册（表 0x56AB28/34）：本体 56 8b f1 e8 18 00 00 00 | [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=gbLightObj（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56AB34,0x56AB28）",
    "evidence_level": "A",
    "sig_model": {
-    "return": "void",
+    "return": "void *",
     "cc": "thiscall",
-    "params": [],
+    "params": [
+     {
+      "name": "flags",
+      "type": "int"
+     }
+    ],
     "varargs": false,
     "pending": false
    },
@@ -236,6 +241,23 @@
     "deleting"
    ],
    "flags_evidence": "IDA名字形态=~gbLightObj(??1/??_G析构族); decomp文件=gbLightObj_~gbLightObjvoid_00423860 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [N18 补标v2 2026-11-19] 体证据判据: 语料含条件 operator delete(this) 尾(flags 位测) = deleting 形铁证(织入物在体), 参数个数无关。"
+  },
+  "0x00423880": {
+   "name": "~gbLightObj",
+   "source": "| [名账正名 2026-10-16] idapro decompile：体=`BINK::Destroy(this)` + m_nPathStep 循环 + operator delete（??3）——**清理/析构形 ⇒ 非 ctor**（lead 疑「gbLightObj ctor」证否）· xref 零命中 ⇒ **禁猜挂账**（保留现名 ProcessFrame；清理语义明但真名待全形核）",
+   "evidence_level": "unverified",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "role": "complete_dtor",
+   "product_of": "0x00423860",
+   "flags": [
+    "dtor"
+   ]
   }
  },
  "vtables": [

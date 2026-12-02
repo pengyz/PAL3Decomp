@@ -1292,10 +1292,11 @@
    "access_spectrum": "zero_access"
   },
   "0x690": {
-   "name": "m_nTodo_690",
+   "name": "m_defaultPositionData",
    "type": "float",
+   "name_note": "RoleSystem::InitDefaultPositions @0x0044cec0: 以 `*((_DWORD*)&this->m_nTodo_690 + 11/12/63/64/115/116/167/168)` 写 128/64/256/590 等默认坐标；同函数连续初始化 ⇒ 下标表基（0x690 为第0项）。A：基址+固定下标写值。",
    "source": "Actor::UpdatePhysics accesses via this[1].m_pEquipAtt0+0x1B4 | normalize_key: 0x690 -> 1680",
-   "evidence_level": "unverified"
+   "evidence_level": "A"
   },
   "0xc00": {
    "name": "m_teamSlotsB",

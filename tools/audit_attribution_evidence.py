@@ -18,6 +18,7 @@
     python3 tools/audit_attribution_evidence.py                 # 对账全部（本地数据，秒级）
     python3 tools/audit_attribution_evidence.py --json
     python3 tools/audit_attribution_evidence.py --ctor --session <id>   # 追加 ctor vptr 证据（需 MCP）
+    python3 tools/audit_attribution_evidence.py --strict               # 有矛盾时 exit 1（CI 用）
 只读、只报警、**不自动改归属** ✓
 """
 # ── stdio UTF-8 单源引导：Windows GBK 控制台 print ⚠/⇒ 即崩（UnicodeEncodeError）──
@@ -48,6 +49,31 @@ def load_ida():
     return json.load(open(IDA_STRUCTS, encoding='utf-8'))
 
 
+def _vt_list(v):
+    """`vtables` 的历史形态兼容（2026-12-02 #315）：list / dict / 缺失。
+
+    - list：元素是 vtable dict（可能含 `slots`）
+    - dict：旧形 `{名字: vtable}` ⇒ 取 values
+    - 缺失/其它：空
+    """
+    if isinstance(v, list):
+        return [x for x in v if isinstance(x, dict)]
+    if isinstance(v, dict):
+        vts = v.get('vtables')
+        if isinstance(vts, list):
+            return [x for x in vts if isinstance(x, dict)]
+        if isinstance(vts, dict):
+            return [x for x in vts.values() if isinstance(x, dict)]
+    return []
+
+
+def _methods_of(v):
+    if not isinstance(v, dict):
+        return {}
+    m = v.get('methods') or {}
+    return m if isinstance(m, dict) else {}
+
+
 # ==================== 纯逻辑（单测覆盖） ====================
 
 def ancestors(cls, ida):
@@ -74,7 +100,7 @@ def vtable_evidence(ida):
     """
     out = {}
     for cls, v in (ida or {}).items():
-        for vt in ((v or {}).get('vtables') or []):
+        for vt in _vt_list(v):
             for s in (vt.get('slots') or []):
                 a = s.get('addr')
                 if not a:
@@ -94,7 +120,7 @@ def vtable_addr_to_class(ida):
     """→ {vtable_addr_str: cls}"""
     out = {}
     for cls, v in (ida or {}).items():
-        for vt in ((v or {}).get('vtables') or []):
+        for vt in _vt_list(v):
             a = vt.get('addr')
             if a:
                 out[str(a)] = cls
@@ -105,7 +131,7 @@ def current_attribution(ida):
     """当前归属（来自 `methods` 表）→ {func_addr:int: cls}（同一地址多类时保留首个并标注）"""
     out = {}
     for cls, v in (ida or {}).items():
-        for a in (((v or {}).get('methods') or {})).keys():
+        for a in _methods_of(v).keys():
             try:
                 ai = int(str(a), 16)
             except Exception:
@@ -199,7 +225,7 @@ def ctor_evidence(call, ida, limit=400):
     idx = vtable_addr_to_class(ida)
     out = {}
     for cls, v in ida.items():
-        for a, m in ((v or {}).get('methods') or {}).items():
+        for a, m in _methods_of(v).items():
             nm = (m.get('name') if isinstance(m, dict) else str(m)) or ''
             if not (nm.startswith('ctor') or nm.startswith('dtor') or nm.startswith('~')
                     or 'ctor' in nm or 'dtor' in nm):
@@ -224,14 +250,18 @@ def main():
     ap.add_argument('--ctor', action='store_true', help='追加 ctor vptr 证据（需 MCP）')
     ap.add_argument('--session')
     ap.add_argument('--limit', type=int, default=40)
+    ap.add_argument('--strict', action='store_true', help='有 contradiction 时 exit 1（默认 exit 0）')
     a = ap.parse_args()
 
     ida = load_ida()
     ev = vtable_evidence(ida)
     cur = current_attribution(ida)
     print('=' * 96)
-    print('函数归属证据审计（vtable 槽位 + 祖先关系）· vtable 证据函数 %d · 现有归属 %d 个函数'
-          % (len(ev), len(cur)))
+    n_slots = sum(len(vt.get('slots') or []) for v in ida.values() for vt in _vt_list(v))
+    n_vt = sum(1 for v in ida.values() for _ in _vt_list(v))
+    print('函数归属证据审计（vtable 槽位 + 祖先关系）')
+    print('载体: vtable %d 张 / 槽 %d 个 · 候选(有 vtable 证据的函数) %d · 现有归属 %d 个函数'
+          % (n_vt, n_slots, len(ev), len(cur)))
     print('=' * 96)
 
     rows, n_c, n_ok, n_ne = [], 0, 0, 0
@@ -267,7 +297,7 @@ def main():
     print('⇒ contradiction 是**可证告警**：人工判断（可能是归属错，或 IDB 的 vtable 数据陈旧）✓')
     if a.json:
         print(json.dumps(rows, ensure_ascii=False, indent=1))
-    return 1 if n_c else 0
+    return 1 if (n_c and a.strict) else 0
 
 
 if __name__ == '__main__':
