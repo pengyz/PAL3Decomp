@@ -2064,6 +2064,12 @@ def _resolve_stru_overlap(code):
 
 def _run_inner(code, ctx):
     """Stage 5: compiler compatibility fixups (text-level, no AST)."""
+    # [#364] IDA 内建名 → 标准 C 拼写的唯一映射点（type_names），幂等。
+    try:
+        from type_names import normalize_ida_int_types as _norm_tn
+    except ImportError:
+        from pipeline.gen.type_names import normalize_ida_int_types as _norm_tn
+    code = _norm_tn(code)
     # Strip __noreturn (VC6 doesn't support this IDA attribute)
     # 2026-10-14 T145：同 emit_headers.py:767——原正则漏 `void __noreturn Cls::M()` 声明符形
     # ⇒ RenderTarget2.cpp:3260 C2143/C2182/C1004；实测 `\b__noreturn\b\s*` 后消失。

@@ -30,6 +30,33 @@ from pipeline.gen.type_registry import TypeRegistry
 from pipeline.gen.stages.collect import get_class_dir
 from tools.format_non_slot_decl import format_non_slot_decl as _format_non_slot_decl  # G1b 格式函数(20用例钉死)
 
+# [#366] _ns_udts.h 内联 union/struct 的「按值引用」判定——唯一实现。
+# 病灶: 旧内联正则只认 `Type name;`，漏掉 `Type name[2];`/`Type name[2][3];`
+#  ⇒ 该块被误判为「自含块」排在 byval include 之前 ⇒ C2079 未定义类型。
+# 这里把「按值声明」统一成数组感知的形态，两处（byval 类型收集 / 块依赖判定）共用。
+_BYVAL_DECL_RE = re.compile(
+    r'^\s*(?:const\s+)?([A-Za-z_]\w*)\s+[A-Za-z_]\w*\s*(?:\[[^\]]*\])*\s*;')
+
+
+def _byval_decl_types(lines, primitives):
+    """从文本行里提取按值声明的基础类型（数组感知），排除内建类型。"""
+    out = set()
+    for ln in lines:
+        m = _BYVAL_DECL_RE.match(ln)
+        if m and m.group(1) not in primitives:
+            out.add(m.group(1))
+    return out
+
+
+def _block_depends_byval(block, byval_needed):
+    """块内是否按值引用 byval_needed 中的类型（数组感知）。"""
+    for ln in block:
+        m = _BYVAL_DECL_RE.match(ln)
+        if m and m.group(1) in byval_needed:
+            return True
+    return False
+
+
 # Module-level cache for _scalar_dtor detection (populated lazily)
 _scalar_dtor_classes = None
 
@@ -1205,24 +1232,11 @@ def should_skip_class(name):
     return _store_cls.plan.is_excluded_class(name)
 
 # Type mapping for header output (includes IDA internal type names)
-TYPE_REMAP = {
-    'unsigned char': 'BYTE',
-    'unsigned int': 'UINT',
-    'unsigned long': 'DWORD',
-    'signed __int8': 'char',
-    '__int8': 'char',
-    'signed __int16': 'short',
-    '__int16': 'short',
-    'signed __int32': 'int',
-    '__int32': 'int',
-    '__int64': '__int64',
-    'unsigned __int8': 'unsigned char',
-    'unsigned __int16': 'unsigned short',
-    'unsigned __int32': 'unsigned int',
-    'unsigned short': 'WORD',
-    '_iobuf *': 'FILE *',
-    '__int128': 'unsigned char _val_16[16]',
-}
+# [#364 单一映射点] 表内容只在 pipeline/gen/type_names.py 维护，本文件仅别名导入。
+try:
+    from type_names import HEADER_REMAP as TYPE_REMAP, normalize_ida_int_types
+except ImportError:  # 以 pipeline/gen 为包导入时
+    from pipeline.gen.type_names import HEADER_REMAP as TYPE_REMAP, normalize_ida_int_types
 
 
 def parse_signature(sig):
@@ -2945,6 +2959,11 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
                 # [C2501 修 2026-10-19·P2] 员型合成名→具名顶替（单点覆盖 ✓）
                 mtype = _supersede_type_name(mtype)
                 """Emit a single member line (with type remap + function pointer fix)."""
+                # [2026-12-03] 先把 `__int8/16/32`（含 signed/unsigned 前缀）收敛到标准 C
+                # 拼写，再走 TYPE_REMAP。否则 `signed __int16` 会被 TYPE_REMAP 里的
+                # `__int16 -> WORD` 切成 `signed WORD`（windows.h 的 WORD 是 typedef，
+                # 不能带 signed）⇒ C2146 级联，2026-12-03 18:40 全树 229 单元全红。
+                mtype = normalize_ida_int_types(mtype)
                 # Remap IDA internal types to C types
                 for ida_type, c_type in TYPE_REMAP.items():
                     if re.search(r'(?:^|\s)' + re.escape(ida_type) + r'(?=\s|$|\[|\*)', mtype):
@@ -4494,7 +4513,12 @@ def main():
                     #   文件一致: get_class_dir/<类名>.h)——扁平化长名退役
                     output_path = _tpl_subdir_path / ("%s.h" % _sanitize_filename(cls_name))
                     with open(output_path, 'w', encoding='utf-8') as f:
-                        f.write(content)
+                        # [#364 单一映射点] 头文件全文统一拼写（__int8/16/32→标准 C）
+                        try:
+                            from type_names import normalize_ida_int_types as _n_tn
+                        except ImportError:
+                            from pipeline.gen.type_names import normalize_ida_int_types as _n_tn
+                        f.write(_n_tn(content))
                     expected_outputs.add(str(output_path))
                     generated += 1
                     # [模板形直呼 2026-11-24·用户裁定] 短别名 typedef 垫片头退役——
@@ -4553,7 +4577,12 @@ def main():
         _subdir_path.mkdir(parents=True, exist_ok=True)
         output_path = _subdir_path / ("%s.h" % _sanitize_filename(cls_name))
         with open(output_path, 'w', encoding='utf-8') as f:
-            f.write(content)
+            # [#364 单一映射点] 头文件全文统一拼写（__int8/16/32→标准 C）
+            try:
+                from type_names import normalize_ida_int_types as _n_tn2
+            except ImportError:
+                from pipeline.gen.type_names import normalize_ida_int_types as _n_tn2
+            f.write(_n_tn2(content))
         expected_outputs.add(str(output_path))
         # [C2143 根治·T56 #13 修 2026-10-19] **include 垫片**（非全副本！）
         # 全副本镜像=C2011 新源（双定义 ×213 TU ×20 类 ✗✗ 我的 C2143 修引入）——
@@ -4711,9 +4740,8 @@ def main():
             # [C1083 修 2026-10-23·Task4 实测] 前向声明行 `class X;` 被本扫描误读为
             #   **型名 class** ⇒ 生成 `#include "Misc/class.h"` ⇒ C1083 ×214（全 TU）。
             #   修：剔除声明关键字（class/struct/union/enum）。
-            _byval_types = (set(_re_fwd.findall(
-                r'^\s*([A-Za-z_]\w*)\s+[A-Za-z_]\w*\s*;', '\n'.join(_all_lines), _re_fwd.M))
-                - {'class', 'struct', 'union', 'enum'})
+            _byval_types = _byval_decl_types(_all_lines, _builtin) - {
+                'class', 'struct', 'union', 'enum'}
             # SDK/系统型（tagRECT 等）定义在 ida_types.h 链上 ⇒ 无需生成头 include
             _byval_needed = sorted(
                 t for t in (((_byval_types - _defined_here) - _builtin) - set(_fwd_needed))
@@ -4745,10 +4773,12 @@ def main():
                 return {
                     _m.group(1)
                     for _bl in _blk
-                    for _m in [_re_fwd.match(r'^\s*([A-Za-z_]\w*)\s+[A-Za-z_]\w*\s*;', _bl)]
+                    for _m in [_BYVAL_DECL_RE.match(_bl)]
                     if _m and _m.group(1) in set(_byval_needed)}
-            _leaf_blocks = [b for b in _ordered_blocks if not _block_byval_deps(b)]
-            _dep_blocks = [b for b in _ordered_blocks if _block_byval_deps(b)]
+            _leaf_blocks = [b for b in _ordered_blocks
+                            if not _block_depends_byval(b, set(_byval_needed))]
+            _dep_blocks = [b for b in _ordered_blocks
+                           if _block_depends_byval(b, set(_byval_needed))]
             # [守卫替代 pragma once 20261123] 双址镜像(include/pal3/gen + pal3/src)
             #   同内容不同路径——#pragma once 按路径去重, 跨路径双 include 不防
             #   (RoleAttRemarkSkills.h 内嵌 "pal3/gen/_ns_udts.h" 又被
