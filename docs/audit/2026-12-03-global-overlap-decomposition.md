@@ -5,6 +5,15 @@
 - **A（`#define 别名 (Owner.member)`）否决**：那只是把第二个名字偷偷定义出来，存储仍有两个 C++ 对象、引用面仍可经别名走；用户裁定改为**检测+分解**：同一地址只保留一个 C++ 对象，引用直接改写成 `owner.member`。
 - 机制建立在既有 `struct_instances` 范围表与 `_resolve_offset` 之上，新增唯一读点 `pipeline/gen/global_overlap.py`；`g_apSceneScriptPtrs` 一例落地。
 
+### 0.1 A/B 取舍（VC6 链接与初始化风险）
+
+| 方案 | 做法 | 链接风险 | 初始化顺序风险 | 结论 |
+|---|---|---|---|---|
+| A：`#define 别名 (Owner.member)` | 预处理期文本替换 | 不产生第二对象，但宏名会污染所有同名标识符，`&别名`/函数重载/模板实参处易被不必要地展开；被展开成 `(a,b)` 形时在逗号表达式上下文会改变语义 | 宏不创建对象，初始化顺序不变 | **用户否决**：只是把第二个名字藏起来，存储语义仍是别名而非分解 |
+| B：引用期分解（本卡） | 代码生成期把 `Y` 改写为 `Owner.member`，`globals.cpp/h` 不再定义/声明 Y | 不产生第二个对象 ⇒ 无重复符号；`extern` 删除后仅剩 owner 一份定义 | owner 的构造/零初始化仍按原顺序发生；视图地址不再有独立初始化 | **采用**：同一地址只有一个 C++ 对象，未命中/指针/类型不兼容一律不动（返回 None 保持原样） |
+
+B 的未命中处理：`resolve_named_global` 对「自身是实例起点 / 偏移未命中成员 / 类型不兼容」三种情况返回 None，发射层不跳过定义、引用不改写 ⇒ 不会出现悬空引用。
+
 ## 1. 机制（现状与缺口）
 
 既有分解链：
@@ -31,6 +40,8 @@
 - `g_ScriptSystemData` @ `0xd8b318`，`ScriptSystemData` sizeof `4128=0x1020`；
 - `0xd8b318 + 0x1010 = 0xd8c328 (g_apSceneScriptPtrs)`；
 - `ida_structs['ScriptSystemData'].data_members` 在 `0x1010` 有 `m_CmdObjArray0: PtrArray`（16B），`PtrArray` 成员 `m_nSize/m_nMaxSize/m_nGrowBy/m_pData`；
+- **读指令原文**（`objdump -d -M intel original/PAL3.exe`）：`0004323e2: a1 28 c3 d8 00  mov eax,ds:0xd8c328`（位于 `StopSceneScripts` 0x4323c0 内）；同函数另有 `00043226e: 8b 15 28 c3 d8 00  mov edx,DWORD PTR ds:0xd8c328`、`00043241e: 8b 15 28 c3 d8 00`。这三个绝对地址读 = `m_CmdObjArray0` 起点 = `m_pData`（PtrArray @0），与「`g_ScriptSystemData 0xd8b318 +0x1010`」逐字节对齐。
+- 另有一处取址指令：`00076263: b9 28 c3 d8 00  mov ecx,0xd8c328`（把 `PtrArray *` 作 this 传入）。
 - 扫描 `_globals`（51 个 struct 实例）全库：语义名全局落范围且偏移精确命中成员 **14 条**；按类型兼容过滤后分解集 **8 条**：
 
 | alias | owner | offset | path | member type |
@@ -62,6 +73,12 @@ for ( i = g_ScriptSystemData.m_CmdObjArray0.m_pData; ; i += 4 )
 全树 `g_apSceneScriptPtrs` 引用 0 处（`grep -rn`）。
 
 ## 4. 读数（2026-12-03 16:0x）
+
+- `tree_sha` 差异逐文件归因（A→B，三文件）：
+  - `globals.cpp`：8 条分解视图（g_apSceneScriptPtrs、KEEP_dword_0205C、dword_17AA450、dword_DBA134、flt_D8BBC0、flt_D8BEF0、unk_D8B628、unk_D8B7B0）的定义被 `_should_skip_global()` 跳过，定义数 3004→2996；
+  - `globals.h`：同 8 条 `extern` 被跳过，`#include "Misc/SceneMapPlayer.h"` 因不再有任何该类型视图引用而一并消失；
+  - `_manifest.json`：仅 `generated_at` 时间戳与清单随重生成变化，非语义差异。
+
 
 - `python3 pipeline/cli.py probe all`：**A = B = 229 单元 / ok 180 / sum 408 / C2784 0**；
 - 逐单元 diff（A vs B）：**0 条差异**；
