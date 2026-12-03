@@ -1,0 +1,148 @@
+{
+ "generated_at": "2026-12-04T06:24:00+08:00",
+ "tree": {
+  "cpp_files": 229,
+  "tree_sha256": "a24379d3c676f2e5e748d77cfa1d7252d26ba25f665d65a6ed396cff65bd8894",
+  "census_generated_at": "2026-12-04T06:23:39",
+  "census": {
+   "total": 229,
+   "ok": 176,
+   "fail_own": 53
+  }
+ },
+ "definitions": {
+  "naive": "`this->(\\w+)` 且名字不在本类 known_members（不解析 bases）",
+  "recursive": "同上但递归解析 bases 的 known_members",
+  "genuine": "递归解析后，且该 token 不后随 `::`，也不属于 `_tail_/_gap_` 合成补位"
+ },
+ "counts": {
+  "total_this_refs": 44187,
+  "naive_missing": {
+   "occurrences": 3345,
+   "pairs": 439
+  },
+  "recursive_missing": {
+   "occurrences": 16,
+   "pairs": 5
+  },
+  "genuine_missing": {
+   "occurrences": 0,
+   "pairs": 0
+  },
+  "card_claim": 83,
+  "card_claim_reproducible": false
+ },
+ "cases": [
+  {
+   "id": "case01",
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "line": 224,
+   "code": "this->UIListBox::UIListBox();",
+   "token": "UIListBox",
+   "kind": "base_qualified_ctor",
+   "class": "CCBRoleState",
+   "class_bases": [
+    "UIListBox"
+   ],
+   "token_in_own_members": false,
+   "token_in_bases": true,
+   "annotation_grep": "data/annotations/structs/CCBRoleState.json: bases=[{name:UIListBox}], known_members 75 项无 name=UIListBox",
+   "verdict": "false_missing_base_qualifier",
+   "evidence_level": "A",
+   "why": "this->Base::Base() 是基类构造函数直调；UIListBox 是类型名，不是成员"
+  },
+  {
+   "id": "case02",
+   "file": "pal3/src/Scene/SceneObj.cpp",
+   "line": 167,
+   "code": "this->UIWnd::~UIWnd();",
+   "token": "UIWnd",
+   "kind": "base_qualified_dtor",
+   "class": "SceneObj",
+   "class_bases": [
+    "UIWnd"
+   ],
+   "token_in_own_members": false,
+   "token_in_bases": true,
+   "annotation_grep": "data/annotations/structs/SceneObj.json: bases=[{name:UIWnd}], known_members 46 项无 name=UIWnd",
+   "verdict": "false_missing_base_qualifier",
+   "evidence_level": "A",
+   "why": "显式基类析构直调；UIWnd 是类型名"
+  },
+  {
+   "id": "case03",
+   "file": "pal3/src/Combat/CCBSkillWindow.cpp",
+   "line": 36,
+   "code": "return this->UIWnd::OnMessage(nVal, nVal2, nVal3);",
+   "token": "UIWnd",
+   "kind": "base_qualified_method",
+   "class": "CCBSkillWindow",
+   "class_bases": [
+    "UIFrameWnd"
+   ],
+   "token_in_own_members": false,
+   "token_in_bases": false,
+   "token_in_base_chain": true,
+   "annotation_grep": "data/annotations/structs/CCBSkillWindow.json: bases=[{name:UIFrameWnd}]; UIFrameWnd.json bases=[{name:UIWnd}] ⇒ UIWnd 为间接基类",
+   "verdict": "false_missing_base_qualifier",
+   "evidence_level": "A",
+   "why": "this->Base::Method 是限定基类直调（ast_transform 生成），UIWnd 为二跳基类名"
+  },
+  {
+   "id": "case04",
+   "file": "pal3/src/Combat/CCBControlWindow.cpp",
+   "line": 414,
+   "code": "this->UIWnd::ShowClipped(a2);",
+   "token": "UIWnd",
+   "kind": "base_qualified_method",
+   "class": "CCBControlWindow",
+   "class_bases": [
+    "UIFrameWnd"
+   ],
+   "token_in_own_members": false,
+   "token_in_bases": false,
+   "token_in_base_chain": true,
+   "annotation_grep": "data/annotations/structs/CCBControlWindow.json: bases=[{name:UIFrameWnd}] ⇒ UIWnd 为间接基类",
+   "verdict": "false_missing_base_qualifier",
+   "evidence_level": "A",
+   "why": "非虚/基类限定调用；类名被正则当作成员"
+  },
+  {
+   "id": "case05",
+   "file": "pal3/src/Misc/UIEmote.cpp",
+   "line": 163,
+   "code": "return (**(int (***)(UIEmote *, _DWORD))this->scScriptInstance::_tail_000)((UIEmote *)(this), (_DWORD)0);",
+   "token": "scScriptInstance",
+   "kind": "base_qualified_member",
+   "class": "UIEmote",
+   "class_bases": [
+    "scScriptInstance",
+    "GameObject"
+   ],
+   "token_in_own_members": false,
+   "token_in_bases": true,
+   "annotation_grep": "data/annotations/structs/UIEmote.json: bases=[scScriptInstance,GameObject]；scScriptInstance.json known_members=0（无 _tail_000）；pal3/src/Misc/scScriptInstance.h:14 `_BYTE _tail_000[68];`",
+   "verdict": "synthetic_filler_base_member",
+   "evidence_level": "A",
+   "why": "scScriptInstance 是直接基类名；_tail_000 是 emit_headers 对偏移0无名区的合成补位成员，不在注解但在生成头"
+  }
+ ],
+ "case_count": 5,
+ "categories": {
+  "base_qualified_ctor": 1,
+  "base_qualified_dtor": 1,
+  "base_qualified_method": 2,
+  "synthetic_filler_base_member": 1
+ },
+ "root_cause": {
+  "generator_rules": [
+   "pipeline/gen/ast_transform.py:1855 `new_text = 'this->%s::%s()'`（基类构造函数直调）",
+   "pipeline/gen/ast_transform.py:1880/1918 `this->Cls::Cls(args)`（构造调用）",
+   "pipeline/gen/ast_transform.py:1931/1942/2014/2317 `this->Base::Method(args)`（基类方法直调）",
+   "pipeline/gen/stages/emit_headers.py:3351 `char _tail_%03X[N]`（偏移0无名区合成补位成员）"
+  ],
+  "scanner_defect": "对 `this->` 后的标识符取 `(\\w+)`，未识别紧随的 `::` 限定符；把类型名当成员名，未递归 bases。"
+ },
+ "minimal_fix": "把引用扫描改为语法感知：`this->X::` 视为限定类型，校验 X 在 bases 链或自身类；`_tail_/_gap_` 允许由生成头声明豁免；仅对「非限定 token 且递归 bases 后仍不存在」报 missing。生成器无需改（当前生成码合法，改写法有字节风险）。",
+ "risk_if_unfixed": "83 类误报持续污染『注解缺失成员』统计，诱导错误改名/删代码或错开卡；真缺失成员被噪声淹没。"
+}
