@@ -1,275 +1,277 @@
 {
- "name": "UI3DModelNode",
- "binary_size": 248,
- "known_members": {
-  "0x5c": {
-   "name": "m_nTransformRingIndex",
-   "type": "int",
-   "name_note": "UI3DModelNode::_todo_7B60 @0x004b7b60: `++this->m_nTodo_05C; if(this->m_nTodo_05C>=16) this->m_nTodo_05C=0;`；RenderActorTransform2 用它取 m_nTodo_068[m_nTodo_05C] 并复制到[16] ⇒ 16 槽环写指针。A：decomp 自增/回绕边界直证。",
-   "source": "binary: ctor sets to 0; *(this+23)",
-   "evidence_level": "A"
-  },
-  "0x60": {
-   "name": "m_nTodo_060",
-   "type": "int",
-   "source": "binary: ctor sets to 0; *(this+24)",
-   "evidence_level": "unverified"
-  },
-  "0x64": {
-   "name": "m_renderEffectHandle",
-   "type": "int",
-   "name_note": "UI3DModelNode::Render @0x004b7650: `(gbRenderEffect *)this->m_nTodo_064` 作为 RenderGeomQuad 的 pEffect 实参；RenderActorTransform2 写 `v4->pEffect=(gbRenderEffect*)m_nTodo_064`。A：跨函数同一成员被当 gbRenderEffect* 使用。",
-   "source": "binary: ctor sets to 0; *(this+25)",
-   "evidence_level": "A"
-  },
-  "0x68": {
-   "name": "m_transformRing",
-   "type": "int[16]",
-   "name_note": "UI3DModelNode::RenderActorTransform2 @0x004b7590: `this->m_nTodo_068[16]=this->m_nTodo_068[m_nTodo_05C]`，Render 把 `&m_nTodo_068[16]` 作 gbTextureArray* 传入；ctor memset 0x40。A：16 元素环+第17槽输出。",
-   "source": "binary: ctor memset(this+104, 0, 0x40)",
-   "evidence_level": "A"
-  },
-  "0xe8": {
-   "name": "m_nTodo_0E8",
-   "type": "int",
-   "source": "binary: ctor sets to 0; *(this+58)",
-   "evidence_level": "unverified"
-  },
-  "0xec": {
-   "name": "m_nTodo_0EC",
-   "type": "int",
-   "source": "binary: ctor sets to 0; *(this+59)",
-   "evidence_level": "unverified"
-  },
-  "0xf0": {
-   "name": "m_nTodo_0F0",
-   "type": "int",
-   "source": "binary: ctor sets to 0; *(this+60)",
-   "evidence_level": "unverified"
-  },
-  "0xf4": {
-   "name": "m_nTodo_0F4",
-   "type": "int",
-   "source": "binary: ctor sets to 0; *(this+61)",
-   "evidence_level": "unverified"
-  }
- },
- "methods": {
-  "0x004b7510": {
-   "name": "~UI3DModelNode",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=~UI3DModelNode(??1/??_G析构族); decomp文件=UI3DModelNode_~UI3DModelNodevoid_004b7510 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
-   "role": "complete_dtor",
-   "name_note": "完整析构形：4b74f0: 56 8b f1 e8 18 00 00 00 call 0x4b7510; test [esp+8],1; call 0x541d10; ret 4"
-  },
-  "0x004b74a0": {
-   "name": "UI3DModelNode",
-   "_misattrib_evidence": "max_offset=244>class_size=4",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "ctor"
-   ],
-   "flags_evidence": "IDA名字形态=UI3DModelNode(??0构造); decomp文件=UI3DModelNode_UI3DModelNodevoid_004b74a0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
-  "0x004b74f0": {
-   "name": "~UI3DModelNode",
-   "source": "| [vtable 合并批 2026-10-16 analyzer] 槽注册 A 级本体=real-method；表 0x0056F404 认领（ctor UI3DModelNode@0x4B74A0+27 + ~UI3DMo）连带 | [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=UI3DModelNode（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56F404）",
-   "evidence_level": "A",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "dtor",
-    "deleting"
-   ],
-   "flags_evidence": "IDA名字形态=_scalar_dtor_74F0(??1/??_G析构族); decomp文件=UI3DModelNode_scalar_dtor_74F0void_004b74f0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。",
-   "role": "scalar_deleting_dtor",
-   "product_of": "0x004b7510",
-   "name_note": "删除式析构（??_G 形）：4b74f0: 56 8b f1 e8 18 00 00 00 call 0x4b7510; test [esp+8],1; call 0x541d10; ret 4"
-  },
-  "0x004b7b60": {
-   "name": "_todo_7B60",
-   "source": "| [vtable 合并批 2026-10-16 analyzer] 槽注册 A 级本体=other:d9 44 24 04；表 0x0056F404 认领（ctor UI3DModelNode@0x4B74A0+27 + ~UI3DMo）连带 | 消双注 2026-10-17 verifier：skip_functions 同址=体排除面，本条=声明收编形 ⇒ declaration_only",
-   "evidence_level": "A",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": " | 债清偿定谳20261121: debt_ready——真体洁净: 浮点累加+计数器16回绕(动画相位驱动) (probe23函数头验证+probe24就地反编译) | 债清偿20261121: probe24就地反编译体洁净→摘declaration_only恢复体发射; skip孪生同步摘除"
-  },
-  "0x004b7ba0": {
-   "name": "_todo_7BA0",
-   "source": "| [vtable 合并批 2026-10-16 analyzer] 槽注册 A 级本体=real-method；表 0x0056F404 认领（ctor UI3DModelNode@0x4B74A0+27 + ~UI3DMo）连带",
-   "evidence_level": "A",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004b7560": {
-   "name": "ResetMatrix",
-   "name_source": "IDA语义分析 2026-11-01 批8",
-   "name_note": "矩阵重置（虚调用链）",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
+  "name": "UI3DModelNode",
+  "binary_size": 248,
+  "known_members": {
+    "0x5c": {
+      "name": "m_nTransformRingIndex",
       "type": "int",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(ResetMatrix): int(int,int); 原注解无"
-  },
-  "0x004b7590": {
-   "name": "RenderActorTransform2",
-   "source": "深证批1 2026-10-06：A 级 vtable 槽（0x56f404 Actor 簇）+偏移[92,100,104,168,232] Actor 多偏移证（ctor 装配实证表） | [G3 C1 2026-10-25] 名对齐 IDB 现名 RenderActorTransform2（原 _todo_004B7590）",
-   "evidence_level": "A",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004b7650": {
-   "name": "Render",
-   "name_source": "IDA语义分析 2026-11-01 批8",
-   "name_note": "渲染（MatrixStack+GeomQuad+DynVertBuf）; C2555链对齐(结构化sweep): B: 返回漂移; 置信度中高(史前+基形式多数证据)",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004b7980": {
-   "name": "LoadActorVisual",
-   "source": "深证批1 2026-10-06：A 级 vtable 槽（0x56f404 Actor 簇）+偏移[100,104] Actor 多偏移证（ctor 装配实证表） | [G3 C1 2026-10-25] 名对齐 IDB 现名 LoadActorVisual（原 _todo_004B7980）",
-   "evidence_level": "A",
-   "sig_model": {
-    "return": "gbParticleEffect *",
-    "cc": "thiscall",
-    "params": [
-     {
+      "name_note": "UI3DModelNode::_todo_7B60 @0x004b7b60: `++this->m_nTodo_05C; if(this->m_nTodo_05C>=16) this->m_nTodo_05C=0;`；RenderActorTransform2 用它取 m_nTodo_068[m_nTodo_05C] 并复制到[16] ⇒ 16 槽环写指针。A：decomp 自增/回绕边界直证。",
+      "source": "binary: ctor sets to 0; *(this+23)",
+      "evidence_level": "A"
+    },
+    "0x60": {
+      "name": "m_nTodo_060",
       "type": "int",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x004b7af0": {
-   "name": "ReleaseAllTextures",
-   "evidence_level": "unverified",
-   "adjudication": "rejected",
-   "source": " | multiclaim 裁决 2026-11-03: 败于 UI3DModelNode（uniq=4）",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  }
- },
- "base_size": 92,
- "vtables": [
-  {
-   "addr": "0x0056f404",
-   "base": null,
-   "slots": [
-    {
-     "addr": "0x004b74f0",
-     "name": "_scalar_dtor_74F0"
+      "source": "binary: ctor sets to 0; *(this+24)",
+      "evidence_level": "unverified"
     },
-    {
-     "addr": "0x004b7650",
-     "name": "Render"
+    "0x64": {
+      "name": "m_renderEffectHandle",
+      "type": "int",
+      "name_note": "UI3DModelNode::Render @0x004b7650: `(gbRenderEffect *)this->m_nTodo_064` 作为 RenderGeomQuad 的 pEffect 实参；RenderActorTransform2 写 `v4->pEffect=(gbRenderEffect*)m_nTodo_064`。A：跨函数同一成员被当 gbRenderEffect* 使用。",
+      "source": "binary: ctor sets to 0; *(this+25)",
+      "evidence_level": "A"
     },
-    {
-     "addr": "0x00542102"
+    "0x68": {
+      "name": "m_transformRing",
+      "type": "int[16]",
+      "name_note": "UI3DModelNode::RenderActorTransform2 @0x004b7590: `this->m_nTodo_068[16]=this->m_nTodo_068[m_nTodo_05C]`，Render 把 `&m_nTodo_068[16]` 作 gbTextureArray* 传入；ctor memset 0x40。A：16 元素环+第17槽输出。",
+      "source": "binary: ctor memset(this+104, 0, 0x40)",
+      "evidence_level": "A"
     },
-    {
-     "addr": "0x004b7590",
-     "name": "RenderActorTransform2"
+    "0xe8": {
+      "name": "m_bTransformActive",
+      "type": "int",
+      "source": "binary: ctor sets to 0; *(this+58)",
+      "evidence_level": "A",
+      "name_note": "A: RenderActorTransform2 0x4b7590 每次 this->_todo_0E8=1（写入变换环后置激活）；ctor清0"
     },
-    {
-     "addr": "0x004b7560",
-     "name": "ResetMatrix"
+    "0xec": {
+      "name": "m_pFlareTexture",
+      "type": "int",
+      "source": "binary: ctor sets to 0; *(this+59)",
+      "evidence_level": "A",
+      "name_note": "A: LoadActorVisual 0x4b7980 this->_todo_0EC=(int)v11; gbTexture::LoadTexture(v11,1); Render 0x4b7650 作 pTexPt[0] 传给 RenderGeomQuad；sub_4B7AF0 gbRefObject::Release ⇒ gbTexture* 闪光贴图"
     },
-    {
-     "addr": "0x0054211a"
+    "0xf0": {
+      "name": "m_nTodo_0F0",
+      "type": "int",
+      "source": "binary: ctor sets to 0; *(this+60)",
+      "evidence_level": "unverified"
     },
-    {
-     "addr": "0x00542114"
-    },
-    {
-     "addr": "0x0054210e"
-    },
-    {
-     "addr": "0x005420de"
-    },
-    {
-     "addr": "0x005420d8"
-    },
-    {
-     "addr": "0x004b7980",
-     "name": "LoadActorVisual"
-    },
-    {
-     "addr": "0x004b7af0",
-     "name": "ReleaseAllTextures"
-    },
-    {
-     "addr": "0x004b7b60",
-     "name": "_todo_7B60"
-    },
-    {
-     "addr": "0x004b7f70"
+    "0xf4": {
+      "name": "m_nTodo_0F4",
+      "type": "int",
+      "source": "binary: ctor sets to 0; *(this+61)",
+      "evidence_level": "unverified"
     }
-   ],
-   "source": "[vtable 合并批 2026-10-16 analyzer] 认领 A 级：ctor UI3DModelNode@0x4B74A0+27 + ~UI3DModelNode@0x4B7510+29 双自证"
-  }
- ],
- "bases": [
-  {
-   "name": "PAL3VisNode",
-   "offset": 0
-  }
- ]
+  },
+  "methods": {
+    "0x004b7510": {
+      "name": "~UI3DModelNode",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "flags": [
+        "dtor"
+      ],
+      "flags_evidence": "IDA名字形态=~UI3DModelNode(??1/??_G析构族); decomp文件=UI3DModelNode_~UI3DModelNodevoid_004b7510 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+      "role": "complete_dtor",
+      "name_note": "完整析构形：4b74f0: 56 8b f1 e8 18 00 00 00 call 0x4b7510; test [esp+8],1; call 0x541d10; ret 4"
+    },
+    "0x004b74a0": {
+      "name": "UI3DModelNode",
+      "_misattrib_evidence": "max_offset=244>class_size=4",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "flags": [
+        "ctor"
+      ],
+      "flags_evidence": "IDA名字形态=UI3DModelNode(??0构造); decomp文件=UI3DModelNode_UI3DModelNodevoid_004b74a0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
+    },
+    "0x004b74f0": {
+      "name": "~UI3DModelNode",
+      "source": "| [vtable 合并批 2026-10-16 analyzer] 槽注册 A 级本体=real-method；表 0x0056F404 认领（ctor UI3DModelNode@0x4B74A0+27 + ~UI3DMo）连带 | [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=UI3DModelNode（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56F404）",
+      "evidence_level": "A",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "flags": [
+        "dtor",
+        "deleting"
+      ],
+      "flags_evidence": "IDA名字形态=_scalar_dtor_74F0(??1/??_G析构族); decomp文件=UI3DModelNode_scalar_dtor_74F0void_004b74f0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。",
+      "role": "scalar_deleting_dtor",
+      "product_of": "0x004b7510",
+      "name_note": "删除式析构（??_G 形）：4b74f0: 56 8b f1 e8 18 00 00 00 call 0x4b7510; test [esp+8],1; call 0x541d10; ret 4"
+    },
+    "0x004b7b60": {
+      "name": "_todo_7B60",
+      "source": "| [vtable 合并批 2026-10-16 analyzer] 槽注册 A 级本体=other:d9 44 24 04；表 0x0056F404 认领（ctor UI3DModelNode@0x4B74A0+27 + ~UI3DMo）连带 | 消双注 2026-10-17 verifier：skip_functions 同址=体排除面，本条=声明收编形 ⇒ declaration_only",
+      "evidence_level": "A",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "name_note": " | 债清偿定谳20261121: debt_ready——真体洁净: 浮点累加+计数器16回绕(动画相位驱动) (probe23函数头验证+probe24就地反编译) | 债清偿20261121: probe24就地反编译体洁净→摘declaration_only恢复体发射; skip孪生同步摘除"
+    },
+    "0x004b7ba0": {
+      "name": "_todo_7BA0",
+      "source": "| [vtable 合并批 2026-10-16 analyzer] 槽注册 A 级本体=real-method；表 0x0056F404 认领（ctor UI3DModelNode@0x4B74A0+27 + ~UI3DMo）连带",
+      "evidence_level": "A",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x004b7560": {
+      "name": "ResetMatrix",
+      "name_source": "IDA语义分析 2026-11-01 批8",
+      "name_note": "矩阵重置（虚调用链）",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": null
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(ResetMatrix): int(int,int); 原注解无"
+    },
+    "0x004b7590": {
+      "name": "RenderActorTransform2",
+      "source": "深证批1 2026-10-06：A 级 vtable 槽（0x56f404 Actor 簇）+偏移[92,100,104,168,232] Actor 多偏移证（ctor 装配实证表） | [G3 C1 2026-10-25] 名对齐 IDB 现名 RenderActorTransform2（原 _todo_004B7590）",
+      "evidence_level": "A",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x004b7650": {
+      "name": "Render",
+      "name_source": "IDA语义分析 2026-11-01 批8",
+      "name_note": "渲染（MatrixStack+GeomQuad+DynVertBuf）; C2555链对齐(结构化sweep): B: 返回漂移; 置信度中高(史前+基形式多数证据)",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x004b7980": {
+      "name": "LoadActorVisual",
+      "source": "深证批1 2026-10-06：A 级 vtable 槽（0x56f404 Actor 簇）+偏移[100,104] Actor 多偏移证（ctor 装配实证表） | [G3 C1 2026-10-25] 名对齐 IDB 现名 LoadActorVisual（原 _todo_004B7980）",
+      "evidence_level": "A",
+      "sig_model": {
+        "return": "gbParticleEffect *",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": null
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+    },
+    "0x004b7af0": {
+      "name": "ReleaseAllTextures",
+      "evidence_level": "unverified",
+      "adjudication": "rejected",
+      "source": " | multiclaim 裁决 2026-11-03: 败于 UI3DModelNode（uniq=4）",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    }
+  },
+  "base_size": 92,
+  "vtables": [
+    {
+      "addr": "0x0056f404",
+      "base": null,
+      "slots": [
+        {
+          "addr": "0x004b74f0",
+          "name": "_scalar_dtor_74F0"
+        },
+        {
+          "addr": "0x004b7650",
+          "name": "Render"
+        },
+        {
+          "addr": "0x00542102"
+        },
+        {
+          "addr": "0x004b7590",
+          "name": "RenderActorTransform2"
+        },
+        {
+          "addr": "0x004b7560",
+          "name": "ResetMatrix"
+        },
+        {
+          "addr": "0x0054211a"
+        },
+        {
+          "addr": "0x00542114"
+        },
+        {
+          "addr": "0x0054210e"
+        },
+        {
+          "addr": "0x005420de"
+        },
+        {
+          "addr": "0x005420d8"
+        },
+        {
+          "addr": "0x004b7980",
+          "name": "LoadActorVisual"
+        },
+        {
+          "addr": "0x004b7af0",
+          "name": "ReleaseAllTextures"
+        },
+        {
+          "addr": "0x004b7b60",
+          "name": "_todo_7B60"
+        },
+        {
+          "addr": "0x004b7f70"
+        }
+      ],
+      "source": "[vtable 合并批 2026-10-16 analyzer] 认领 A 级：ctor UI3DModelNode@0x4B74A0+27 + ~UI3DModelNode@0x4B7510+29 双自证"
+    }
+  ],
+  "bases": [
+    {
+      "name": "PAL3VisNode",
+      "offset": 0
+    }
+  ]
 }

@@ -1,954 +1,961 @@
 {
- "base_size": null,
- "bases": [],
- "bases_note": "基声明摘除20261116(置信HIGH~92%): ①+0起=RenderTarget专属字段(m_iMode/m_Texture/m_nRenderX...零UIWnd重名) ②机器码位移直方图177/239命中 ③无ctor条目(Init模式)且~RenderTarget(0x4bdac0)直调无UIWnd dtor族(0x445b20/0x43bb90不在列) ④vtable槽值共享=ICF折叠旁系(本类slot1/2/5/6均为自有方法, slot0/3/4=同体折叠)",
- "binary_size": 200,
- "known_members": {
-  "0x0": {
-   "evidence_level": "unverified",
-   "name": "m_iMode",
-   "source": "annotation",
-   "type": "int"
-  },
-  "0x10": {
-   "evidence_level": "unverified",
-   "name": "m_nHalfW",
-   "source": "B:naming_m_n+FPU_misattrib",
-   "type": "int"
-  },
-  "0x14": {
-   "evidence_level": "unverified",
-   "name": "m_nHalfH",
-   "source": "A:mov_byte_ptr_in_class_method",
-   "type": "unsigned char"
-  },
-  "0x18": {
-   "evidence_level": "unverified",
-   "name": "m_nHalfWidth",
-   "source": "B:naming_m_n+FPU_misattrib",
-   "type": "int"
-  },
-  "0x1c": {
-   "evidence_level": "unverified",
-   "name": "m_nHalfHeight",
-   "source": "B:naming_m_n+FPU_misattrib",
-   "type": "int"
-  },
-  "0x20": {
-   "evidence_level": "unverified",
-   "name": "m_nWidth",
-   "source": "B:naming_m_n+FPU_misattrib",
-   "type": "int"
-  },
-  "0x24": {
-   "evidence_level": "unverified",
-   "name": "m_nHeight",
-   "source": "B:naming_m_n+FPU_misattrib",
-   "type": "int"
-  },
-  "0x28": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_028",
-   "source": "A:mov_byte_ptr_in_class_method | [批4 诚实化 2026-10-16] A偏移形：m_nRT_028⇒m_nTodo_028（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动）",
-   "type": "unsigned char"
-  },
-  "0x2c": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_02C",
-   "source": "A:FPU_post_reattrib_0x485435 | [批4 诚实化 2026-10-16] A偏移形：m_fRT_02C⇒m_nTodo_02C（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动）",
-   "type": "float"
-  },
-  "0x30": {
-   "evidence_level": "unverified",
-   "name": "m_fX",
-   "source": "A+:decomp_param_name_fX_assigned_to_this+48",
-   "type": "float"
-  },
-  "0x34": {
-   "evidence_level": "unverified",
-   "name": "m_fY",
-   "source": "A+:decomp_param_name_fY_assigned_to_this+52,default=1.0f",
-   "type": "float"
-  },
-  "0x38": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_038",
-   "source": "binary:1x access in RenderTarget:: methods | [批4 诚实化 2026-10-16] A偏移形：m_nRT_038⇒m_nTodo_038（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动）",
-   "type": "int"
-  },
-  "0x3c": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_03C",
-   "source": "binary:1x access in RenderTarget:: methods | [批4 诚实化 2026-10-16] A偏移形：m_nRT_03C⇒m_nTodo_03C（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动）",
-   "type": "int"
-  },
-  "0x4": {
-   "evidence_level": "unverified",
-   "name": "m_Texture",
-   "source": "annotation",
-   "type": "gbTexture_D3D *"
-  },
-  "0x40": {
-   "evidence_level": "unverified",
-   "name": "m_fileHeader",
-   "source": "A:FPU_disp8_in_class_method",
-   "type": "float"
-  },
-  "0x44": {
-   "evidence_level": "unverified",
-   "name": "m_fRenderX",
-   "source": "ida_decomp:Render (float *)this+17 = pos calc, 5 refs",
-   "type": "float"
-  },
-  "0x48": {
-   "evidence_level": "unverified",
-   "name": "m_fRenderY",
-   "source": "ida_decomp:Render store/compare/clamp, 10 refs",
-   "type": "float"
-  },
-  "0x4c": {
-   "evidence_level": "unverified",
-   "name": "m_fileData",
-   "source": "A:FPU_disp8_in_class_method",
-   "type": "float"
-  },
-  "0x50": {
-   "evidence_level": "unverified",
-   "name": "m_fFileParam",
-   "source": "A:decomp RenderTarget::ApplyScale unscales+rescales with all pos/dim fields; ReadVFile reads 4 bytes from file",
-   "type": "float"
-  },
-  "0x54": {
-   "evidence_level": "unverified",
-   "name": "m_nColor",
-   "source": "B:naming_m_n+FPU_misattrib",
-   "type": "int"
-  },
-  "0x58": {
-   "evidence_level": "unverified",
-   "name": "m_szPath",
-   "source": "ida_decomp:ctor = 800, Read 64 bytes, strcat as string",
-   "type": "int"
-  },
-  "0x5c": {
-   "evidence_level": "unverified",
-   "name": "m_nDefaultH",
-   "source": "B:naming+compile+FPU_misattrib(naming_m_n+FPU_misattrib+compile_error)",
-   "type": "int"
-  },
-  "0x64": {
-   "evidence_level": "unverified",
-   "name": "m_ScreenPlane",
-   "source": "annotation",
-   "type": "gbTexture_D3D *"
-  },
-  "0x7c": {
-   "evidence_level": "unverified",
-   "name": "m_nAlpha",
-   "source": "ida_decomp:SetColor = a4",
-   "type": "int"
-  },
-  "0x8": {
-   "evidence_level": "unverified",
-   "name": "m_nRenderX",
-   "source": "B:naming_m_n+FPU_misattrib",
-   "type": "int"
-  },
-  "0x80": {
-   "evidence_level": "unverified",
-   "name": "m_bVisible",
-   "source": "ida_decomp:SetVisible = a2",
-   "type": "int"
-  },
-  "0x84": {
-   "evidence_level": "unverified",
-   "name": "m_fRenderIntensity",
-   "source": "A:20 callers to SetField084 pass constant floats(1.0/1.6/2.0); called after SetColor/SetAlpha, before SetState; render intensity/glow factor",
-   "type": "float"
-  },
-  "0x88": {
-   "evidence_level": "unverified",
-   "name": "m_fOffsetParam",
-   "source": "ida_decomp:_sub_4B4B10 add to v6, 4 refs",
-   "type": "float"
-  },
-  "0x8c": {
-   "evidence_level": "unverified",
-   "name": "m_fRender",
-   "source": "binary:2x access in RenderTarget:: methods",
-   "type": "float"
-  },
-  "0x90": {
-   "evidence_level": "A",
-   "name": "m_fOffsetX",
-   "source": "B:naming_m_n+FPU_misattrib | task-6 案例B 2026-10-15 int→float：A 级=SetOffset 0x4B4D88/0x4B4D8E 裸 mov 位拷贝 float 参数（调用侧 push float 常量/ fild-fstp 转换）+ 受控实验 float,float 编出 23 字节全同；名字泄漏用法核过（InitChildPanels `this[16].m_nOffsetX=0`（0==0.0f 位型）/LOBYTE 置0/`&this[1060].m_nOffsetX` 取址）⇒ 型改安全",
-   "type": "float"
-  },
-  "0x94": {
-   "evidence_level": "A",
-   "name": "m_fOffsetY",
-   "source": "B:naming_m_n+FPU_misattrib | task-6 案例B 2026-10-15 int→float：A 级=SetOffset 0x4B4D88/0x4B4D8E 裸 mov 位拷贝 float 参数（调用侧 push float 常量/ fild-fstp 转换）+ 受控实验 float,float 编出 23 字节全同；名字泄漏用法核过（InitChildPanels `this[16].m_nOffsetX=0`（0==0.0f 位型）/LOBYTE 置0/`&this[1060].m_nOffsetX` 取址）⇒ 型改安全",
-   "type": "float"
-  },
-  "0x98": {
-   "evidence_level": "unverified",
-   "name": "m_nScaleX",
-   "source": "B:naming_m_n+FPU_misattrib",
-   "type": "int"
-  },
-  "0x9c": {
-   "evidence_level": "unverified",
-   "name": "m_nScaleY",
-   "source": "B:naming_m_n+FPU_misattrib",
-   "type": "int"
-  },
-  "0xa0": {
-   "evidence_level": "unverified",
-   "name": "m_szTexPath",
-   "source": "A:lstrcpyA(&this+A0,szFilename)@0x4B493E + Read(&this+A0,4)@0x4BAF07",
-   "type": "char[16]"
-  },
-  "0xb0": {
-   "evidence_level": "unverified",
-   "name": "m_fInvScale",
-   "source": "ida_decomp:_nearby_4bb0f0 1.0/this, 3 refs",
-   "type": "float"
-  },
-  "0xb8": {
-   "evidence_level": "unverified",
-   "name": "m_nDeviceLost",
-   "source": "binary:disp32_1hits_1funcs",
-   "type": "int"
-  },
-  "0xbc": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_0BC",
-   "source": "gap_fill:ida_decomp_access",
-   "type": "int"
-  },
-  "0xc": {
-   "evidence_level": "unverified",
-   "name": "m_nRenderY",
-   "source": "A:PAL3patch_verified(running_code)",
-   "type": "int"
-  },
-  "0xc4": {
-   "evidence_level": "unverified",
-   "name": "m_nState",
-   "source": "annotation",
-   "type": "int"
-  }
- },
- "known_methods": {
-  "InitChildPanels": {
-   "address": "0x004867f0",
-   "name": "InitChildPanels",
-   "sig_model": {
-    "return": "int",
-    "cc": "__thiscall",
-    "params": []
-   },
-   "source": "manual:N13b 消解 20261122——语料限定引用 InitChildPanels, 注解 methods 直通依赖显式化为 known_methods 记录"
-  }
- },
- "methods": {
-  "0x0047a400": {
-   "_misattrib_evidence": "max_offset=209000>class_size=200",
-   "evidence_level": "unverified",
-   "name": "InitParticleRenders",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   }
-  },
-  "0x004867f0": {
-   "_misattrib_evidence": "max_offset=307036>class_size=200",
-   "evidence_level": "unverified",
-   "name": "InitChildPanels",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "type": "exclude"
-  },
-  "0x00486ce0": {
-   "evidence_level": "unverified",
-   "name": "Init",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "int *",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
-  },
-  "0x00486d00": {
-   "evidence_level": "A",
-   "flags": [
-    "dtor",
-    "deleting"
-   ],
-   "flags_evidence": "IDA名字形态=_scalar_dtor_6D00(??1/??_G析构族); decomp文件=RenderTarget_scalar_dtor_6D00UIWnd_char_00486d00 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。",
-   "name": "~RenderTarget",
-   "ordinal": 5,
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "pData",
-      "type": "char"
-     }
-    ],
-    "pending": false,
-    "return": "void *",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
-   "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=RenderTarget（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56C590）",
-   "type": "exclude"
-  },
-  "0x004870c0": {
-   "_misattrib_evidence": "max_offset=249476>class_size=200",
-   "evidence_level": "unverified",
-   "name": "InitNPCPanel",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "role": "complete_dtor",
-   "product_of": "0x00486d00"
-  },
-  "0x0048eb40": {
-   "_misattrib_evidence": "max_offset=307040>class_size=200",
-   "adjudication": "transplant_valid",
-   "evidence_level": "unverified",
-   "name": "RenderWithEffects",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "source": "vtable_gap_fill_v1(from MainPropUI.json)"
-  },
-  "0x0048ef80": {
-   "_misattrib_evidence": "max_offset=209892>class_size=200",
-   "adjudication": "transplant_valid",
-   "evidence_level": "unverified",
-   "name": "ValidateDevice",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": null,
+  "base_size": null,
+  "bases": [],
+  "bases_note": "基声明摘除20261116(置信HIGH~92%): ①+0起=RenderTarget专属字段(m_iMode/m_Texture/m_nRenderX...零UIWnd重名) ②机器码位移直方图177/239命中 ③无ctor条目(Init模式)且~RenderTarget(0x4bdac0)直调无UIWnd dtor族(0x445b20/0x43bb90不在列) ④vtable槽值共享=ICF折叠旁系(本类slot1/2/5/6均为自有方法, slot0/3/4=同体折叠)",
+  "binary_size": 200,
+  "known_members": {
+    "0x0": {
+      "evidence_level": "unverified",
+      "name": "m_iMode",
+      "source": "annotation",
       "type": "int"
-     },
-     {
-      "name": null,
+    },
+    "0x4": {
+      "evidence_level": "unverified",
+      "name": "m_Texture",
+      "source": "annotation",
+      "type": "gbTexture_D3D *"
+    },
+    "0x8": {
+      "evidence_level": "unverified",
+      "name": "m_nRenderX",
+      "source": "B:naming_m_n+FPU_misattrib",
       "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "BOOL",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(ValidateDevice): int(int,int,int); 原注解无",
-   "source": "vtable_gap_fill_v1(from CameraCtrl.json)"
-  },
-  "0x0048f3a0": {
-   "evidence_level": "unverified",
-   "lvars": {
-    "nVal": "const char **"
-   },
-   "lvars_source": " | L-VAR 2026-11-12 纯赢: 声明本就是 const char**(另一函数 523 行同形), 3 使用点全 char** 语境(L1240/1264 cast 同型), L1234 (int)&off 系 Hex-Rays 位惯例——IDB 真型后自渲染消 cast",
-   "name": "OnRender",
-   "ordinal": 6,
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nVal1",
+    },
+    "0xc": {
+      "evidence_level": "unverified",
+      "name": "m_nRenderY",
+      "source": "A:PAL3patch_verified(running_code)",
       "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnRender): int(int,int); 原注解无",
-   "source": "| 签名缺参批量 2026-10-06：ret 12/4=3 参 vs 签名 0——补 3 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）"
-  },
-  "0x004b4820": {
-   "evidence_level": "unverified",
-   "name": "SetVisible",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "bVisible",
-      "type": "BOOL"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetVisible): in"
-  },
-  "0x004b4830": {
-   "evidence_level": "unverified",
-   "name": "IsVisible",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "char",
-    "varargs": false
-   },
-   "source": "[函数归属 2026-10-17·余 8] RenderTarget——②`IsVisible(RenderTarget *this)` 类名直证 ✓ + ①31 站（MainEquipUI::Render 族）③return m_bVisible ✓（**decompile 类名直证**（非 signature this ✗ 铁律）=decomp 产出的类限定 ✓）"
-  },
-  "0x004b4840": {
-   "evidence_level": "unverified",
-   "name": "SetField084",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nVal1",
+    },
+    "0x10": {
+      "evidence_level": "unverified",
+      "name": "m_nHalfW",
+      "source": "B:naming_m_n+FPU_misattrib",
       "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetField084): i",
-   "source": "| 签名缺参批量 2026-10-06：ret 4/4=1 参 vs 签名 0——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）"
-  },
-  "0x004b4850": {
-   "evidence_level": "unverified",
-   "name": "SetColor",
-   "name_note": " | REF修复20261120: unsigned cha→unsigned char (N4拼写) | REF修复20261120: unsined char→unsigned char (N4拼写)",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "r",
+    },
+    "0x14": {
+      "evidence_level": "unverified",
+      "name": "m_nHalfH",
+      "source": "A:mov_byte_ptr_in_class_method",
       "type": "unsigned char"
-     },
-     {
-      "name": "g",
+    },
+    "0x18": {
+      "evidence_level": "unverified",
+      "name": "m_nHalfWidth",
+      "source": "B:naming_m_n+FPU_misattrib",
+      "type": "int"
+    },
+    "0x1c": {
+      "evidence_level": "unverified",
+      "name": "m_nHalfHeight",
+      "source": "B:naming_m_n+FPU_misattrib",
+      "type": "int"
+    },
+    "0x20": {
+      "evidence_level": "unverified",
+      "name": "m_nWidth",
+      "source": "B:naming_m_n+FPU_misattrib",
+      "type": "int"
+    },
+    "0x24": {
+      "evidence_level": "unverified",
+      "name": "m_nHeight",
+      "source": "B:naming_m_n+FPU_misattrib",
+      "type": "int"
+    },
+    "0x28": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_028",
+      "source": "A:mov_byte_ptr_in_class_method | [批4 诚实化 2026-10-16] A偏移形：m_nRT_028⇒m_nTodo_028（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动）",
       "type": "unsigned char"
-     },
-     {
-      "name": "b",
-      "type": "unsigned char"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetColor): int("
-  },
-  "0x004b48b0": {
-   "evidence_level": "unverified",
-   "name": "SetAlpha",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nAlpha",
-      "type": "unsigned char"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetAlpha): int("
-  },
-  "0x004b48e0": {
-   "evidence_level": "unverified",
-   "name": "SetSize",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nHeight",
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetSize): int(v",
-   "source": "| 签名缺参批量 2026-10-06：ret 8/4=2 参 vs 签名 1——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）"
-  },
-  "0x004b4910": {
-   "evidence_level": "unverified",
-   "name": "SetState",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nVal1",
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetState): int(",
-   "source": "| 签名缺参批量 2026-10-06：ret 4/4=1 参 vs 签名 0——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）"
-  },
-  "0x004b4920": {
-   "evidence_level": "unverified",
-   "name": "LoadTexture",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "szFilename",
-      "type": "const char *"
-     }
-    ],
-    "pending": false,
-    "return": "gbVFileSystem *",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x004b49c0": {
-   "evidence_level": "unverified",
-   "name": "UpdateTransform",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "fX",
+    },
+    "0x2c": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_02C",
+      "source": "A:FPU_post_reattrib_0x485435 | [批4 诚实化 2026-10-16] A偏移形：m_fRT_02C⇒m_nTodo_02C（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动）",
       "type": "float"
-     },
-     {
-      "name": "fY",
+    },
+    "0x30": {
+      "evidence_level": "unverified",
+      "name": "m_fX",
+      "source": "A+:decomp_param_name_fX_assigned_to_this+48",
       "type": "float"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(UpdateTransform"
-  },
-  "0x004b4b10": {
-   "evidence_level": "unverified",
-   "name": "CalcRenderDimensions",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nVal",
-      "type": "int"
-     },
-     {
-      "name": "nVal2",
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(CalcRenderDimen"
-  },
-  "0x004b4c60": {
-   "evidence_level": "unverified",
-   "name": "Render",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nY",
-      "type": "int"
-     },
-     {
-      "name": "nWidth",
-      "type": "int"
-     },
-     {
-      "name": "nHeight",
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(Render): int(vo"
-  },
-  "0x004b4d80": {
-   "evidence_level": "A",
-   "name": "SetOffset",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "fVal1",
+    },
+    "0x34": {
+      "evidence_level": "unverified",
+      "name": "m_fY",
+      "source": "A+:decomp_param_name_fY_assigned_to_this+52,default=1.0f",
       "type": "float"
-     },
-     {
-      "name": "fVal2",
+    },
+    "0x38": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_038",
+      "source": "binary:1x access in RenderTarget:: methods | [批4 诚实化 2026-10-16] A偏移形：m_nRT_038⇒m_nTodo_038（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动）",
+      "type": "int"
+    },
+    "0x3c": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_03C",
+      "source": "binary:1x access in RenderTarget:: methods | [批4 诚实化 2026-10-16] A偏移形：m_nRT_03C⇒m_nTodo_03C（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动）",
+      "type": "int"
+    },
+    "0x40": {
+      "evidence_level": "unverified",
+      "name": "m_fileHeader",
+      "source": "A:FPU_disp8_in_class_method",
       "type": "float"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetOffset): int",
-   "source": "| 签名缺参批量 2026-10-06：ret 8/4=2 参 vs 签名 1——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧） | task-6 案例B 2026-10-15 补 2 参 float：A 级定义侧 0x4B4D80 `8b 44 24 04/8b 54 24 08/89 81 90 00 00 00/89 91 94 00 00 00/c2 08 00`（读 [esp+4]/[esp+8] 双槽+ret 8=2 参，裸 mov 位拷贝无 FPU 转换）；调用侧 4 处全核（0x482E12/0x47A507/0x48EDCE/0x47A54E）实参 float 位型（push 0x40000000=2.0f、0x41200000=10.0f 常量、fild/fstp int→float 转换）；受控实验 float,float+float 成员编出与原 23 字节逐字节全同"
-  },
-  "0x004b4da0": {
-   "evidence_level": "A",
-   "name": "SetScale",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nVal1",
-      "type": "int"
-     },
-     {
-      "name": "nVal2",
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetScale): int(",
-   "source": "| 签名缺参批量 2026-10-06：ret 8/4=2 参 vs 签名 1——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧） | task-6 案例B 2026-10-15 补第 2 参：A 级定义侧 0x4B4DA0 `8b 44 24 04/8b 54 24 08/89 81 98/89 91 9c/c2 08 00`（ret 8=2 参）；⚠️ 型刻意留 int 不改 float：152/156 被名字泄漏进 int 语境（SetRenderState `this[1].m_nScaleY=nVal` int 存=L1 函数 13B、OnRender `this[1247].m_nScaleX=1`、RenderToTexture `m_nScaleX>0`）⇒ float 化必插转换破 L1；调用侧实参 float 位型证据留档（0x47A54E fild/fstp 双槽），待名字泄漏治理后复议 float 化"
-  },
-  "0x004bb050": {
-   "evidence_level": "unverified",
-   "name": "ReadVFile",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "pFile",
-      "type": "struct gbVFile *"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x004bb0b0": {
-   "evidence_level": "unverified",
-   "name": "ClearTexture",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   }
-  },
-  "0x004bb0f0": {
-   "evidence_level": "unverified",
-   "name": "ApplyScale",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "fVal",
+    },
+    "0x44": {
+      "evidence_level": "unverified",
+      "name": "m_fRenderX",
+      "source": "ida_decomp:Render (float *)this+17 = pos calc, 5 refs",
       "type": "float"
-     }
-    ],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(ApplyScale): int(int,float); 原注解无"
-  },
-  "0x004bb180": {
-   "evidence_level": "unverified",
-   "name": "SetRenderState",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nVal",
+    },
+    "0x48": {
+      "evidence_level": "unverified",
+      "name": "m_fRenderY",
+      "source": "ida_decomp:Render store/compare/clamp, 10 refs",
+      "type": "float"
+    },
+    "0x4c": {
+      "evidence_level": "unverified",
+      "name": "m_fileData",
+      "source": "A:FPU_disp8_in_class_method",
+      "type": "float"
+    },
+    "0x50": {
+      "evidence_level": "unverified",
+      "name": "m_fFileParam",
+      "source": "A:decomp RenderTarget::ApplyScale unscales+rescales with all pos/dim fields; ReadVFile reads 4 bytes from file",
+      "type": "float"
+    },
+    "0x54": {
+      "evidence_level": "unverified",
+      "name": "m_nColor",
+      "source": "B:naming_m_n+FPU_misattrib",
       "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetRenderState): int(int,int); 原注解无",
-   "source": "| rename:_todo_→fn_"
-  },
-  "0x004bb260": {
-   "_misattrib_evidence": "max_offset=1664>class_size=200",
-   "evidence_level": "unverified",
-   "name": "LoadFromFile",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "pFile",
-      "type": "gbVFile *"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x004bc7b0": {
-   "evidence_level": "unverified",
-   "name": "UpdateTimeStep",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   }
-  },
-  "0x004bc8a0": {
-   "evidence_level": "unverified",
-   "name": "RenderToTexture",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   }
-  },
-  "0x004bd6c0": {
-   "evidence_level": "unverified",
-   "name": "LoadParticleTextures",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "pszName",
-      "type": "const char *"
-     }
-    ],
-    "pending": false,
-    "return": "char",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x004bd9c0": {
-   "evidence_level": "unverified",
-   "name": "SetDefaultParams",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nVal",
+    },
+    "0x58": {
+      "evidence_level": "unverified",
+      "name": "m_szPath",
+      "source": "ida_decomp:ctor = 800, Read 64 bytes, strcat as string",
       "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetDefaultParams): int(int,int); 原注解无"
-  },
-  "0x004bdac0": {
-   "evidence_level": "A",
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=~RenderTarget(??1/??_G析构族); decomp文件=RenderTarget_~RenderTargetvoid_004bdac0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
-   "name": "~RenderTarget",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 RenderTarget 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 ~RenderTarget。refs: ??1gbTexture_D3D@@UAE@XZ",
-   "role": "complete_dtor",
-   "product_of": "0x004bdaa0"
-  },
-  "0x004bdb60": {
-   "evidence_level": "unverified",
-   "name": "Create",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "source": "pdb_ret"
-  },
-  "0x004bdc10": {
-   "evidence_level": "unverified",
-   "name": "OnDeviceLost",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nVal",
+    },
+    "0x5c": {
+      "evidence_level": "unverified",
+      "name": "m_nDefaultH",
+      "source": "B:naming+compile+FPU_misattrib(naming_m_n+FPU_misattrib+compile_error)",
       "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(OnDeviceLost): "
-  },
-  "0x004bdc40": {
-   "evidence_level": "unverified",
-   "name": "OnResetDevice",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nVal",
+    },
+    "0x60": {
+      "name": "m_bDeviceValid",
+      "type": "int",
+      "source": "0x48f042 mov DWORD PTR [esi+0x60],0x0（ValidateDevice）",
+      "evidence_level": "A",
+      "name_note": "ValidateDevice 清零并在重建后置位，按 dword 状态位。"
+    },
+    "0x64": {
+      "evidence_level": "unverified",
+      "name": "m_ScreenPlane",
+      "source": "annotation",
+      "type": "gbTexture_D3D *"
+    },
+    "0x7c": {
+      "evidence_level": "unverified",
+      "name": "m_nAlpha",
+      "source": "ida_decomp:SetColor = a4",
       "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "bool",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x004bdd90": {
-   "evidence_level": "unverified",
-   "name": "RenderToScreen",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   }
-  },
-  "0x004bdeb0": {
-   "evidence_level": "unverified",
-   "name": "GetActiveTexture",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "gbTexture *",
-    "varargs": false
-   }
-  },
-  "0x004be8d0": {
-   "evidence_level": "unverified",
-   "name": "ResetHorizontal",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   }
-  },
-  "0x004bea60": {
-   "evidence_level": "unverified",
-   "name": "ResetVertical",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "RenderTarget *",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
-  },
-  "0x004bebb0": {
-   "evidence_level": "unverified",
-   "name": "ResetVertical2",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "RenderTarget *",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
-  },
-  "0x004bed00": {
-   "evidence_level": "unverified",
-   "name": "ResetBase",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "RenderTarget *",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
-  }
- },
- "name": "RenderTarget",
- "vtables": [
-  {
-   "addr": "0x0056c590",
-   "base": "UIWnd",
-   "slots": [
-    {
-     "addr": "0x00445e70"
     },
-    {
-     "addr": "0x0048eb40",
-     "name": "RenderWithEffects"
+    "0x80": {
+      "evidence_level": "unverified",
+      "name": "m_bVisible",
+      "source": "ida_decomp:SetVisible = a2",
+      "type": "int"
     },
-    {
-     "addr": "0x0048ef80",
-     "name": "ValidateDevice"
+    "0x84": {
+      "evidence_level": "unverified",
+      "name": "m_fRenderIntensity",
+      "source": "A:20 callers to SetField084 pass constant floats(1.0/1.6/2.0); called after SetColor/SetAlpha, before SetState; render intensity/glow factor",
+      "type": "float"
     },
-    {
-     "addr": "0x0043de40",
-     "name": "HideAll"
+    "0x88": {
+      "evidence_level": "unverified",
+      "name": "m_fOffsetParam",
+      "source": "ida_decomp:_sub_4B4B10 add to v6, 4 refs",
+      "type": "float"
     },
-    {
-     "addr": "0x00445b90"
+    "0x8c": {
+      "evidence_level": "unverified",
+      "name": "m_fRender",
+      "source": "binary:2x access in RenderTarget:: methods",
+      "type": "float"
     },
-    {
-     "addr": "0x00486d00",
-     "name": "_scalar_dtor_6D00"
+    "0x90": {
+      "evidence_level": "A",
+      "name": "m_fOffsetX",
+      "source": "B:naming_m_n+FPU_misattrib | task-6 案例B 2026-10-15 int→float：A 级=SetOffset 0x4B4D88/0x4B4D8E 裸 mov 位拷贝 float 参数（调用侧 push float 常量/ fild-fstp 转换）+ 受控实验 float,float 编出 23 字节全同；名字泄漏用法核过（InitChildPanels `this[16].m_nOffsetX=0`（0==0.0f 位型）/LOBYTE 置0/`&this[1060].m_nOffsetX` 取址）⇒ 型改安全",
+      "type": "float"
     },
-    {
-     "addr": "0x0048f3a0",
-     "name": "OnRender"
+    "0x94": {
+      "evidence_level": "A",
+      "name": "m_fOffsetY",
+      "source": "B:naming_m_n+FPU_misattrib | task-6 案例B 2026-10-15 int→float：A 级=SetOffset 0x4B4D88/0x4B4D8E 裸 mov 位拷贝 float 参数（调用侧 push float 常量/ fild-fstp 转换）+ 受控实验 float,float 编出 23 字节全同；名字泄漏用法核过（InitChildPanels `this[16].m_nOffsetX=0`（0==0.0f 位型）/LOBYTE 置0/`&this[1060].m_nOffsetX` 取址）⇒ 型改安全",
+      "type": "float"
+    },
+    "0x98": {
+      "evidence_level": "unverified",
+      "name": "m_nScaleX",
+      "source": "B:naming_m_n+FPU_misattrib",
+      "type": "int"
+    },
+    "0x9c": {
+      "evidence_level": "unverified",
+      "name": "m_nScaleY",
+      "source": "B:naming_m_n+FPU_misattrib",
+      "type": "int"
+    },
+    "0xa0": {
+      "evidence_level": "unverified",
+      "name": "m_szTexPath",
+      "source": "A:lstrcpyA(&this+A0,szFilename)@0x4B493E + Read(&this+A0,4)@0x4BAF07",
+      "type": "char[16]"
+    },
+    "0xb0": {
+      "evidence_level": "unverified",
+      "name": "m_fInvScale",
+      "source": "ida_decomp:_nearby_4bb0f0 1.0/this, 3 refs",
+      "type": "float"
+    },
+    "0xb8": {
+      "evidence_level": "unverified",
+      "name": "m_nDeviceLost",
+      "source": "binary:disp32_1hits_1funcs",
+      "type": "int"
+    },
+    "0xbc": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_0BC",
+      "source": "gap_fill:ida_decomp_access",
+      "type": "int"
+    },
+    "0xc4": {
+      "evidence_level": "unverified",
+      "name": "m_nState",
+      "source": "annotation",
+      "type": "int"
     }
-   ]
-  }
- ]
+  },
+  "known_methods": {
+    "InitChildPanels": {
+      "address": "0x004867f0",
+      "name": "InitChildPanels",
+      "sig_model": {
+        "return": "int",
+        "cc": "__thiscall",
+        "params": []
+      },
+      "source": "manual:N13b 消解 20261122——语料限定引用 InitChildPanels, 注解 methods 直通依赖显式化为 known_methods 记录"
+    }
+  },
+  "methods": {
+    "0x0047a400": {
+      "_misattrib_evidence": "max_offset=209000>class_size=200",
+      "evidence_level": "unverified",
+      "name": "InitParticleRenders",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      }
+    },
+    "0x004867f0": {
+      "_misattrib_evidence": "max_offset=307036>class_size=200",
+      "evidence_level": "unverified",
+      "name": "InitChildPanels",
+      "reason": "compiler-generated ctor/dtor/thunk, not game logic",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "type": "exclude"
+    },
+    "0x00486ce0": {
+      "evidence_level": "unverified",
+      "name": "Init",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "int *",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
+    },
+    "0x00486d00": {
+      "evidence_level": "A",
+      "flags": [
+        "dtor",
+        "deleting"
+      ],
+      "flags_evidence": "IDA名字形态=_scalar_dtor_6D00(??1/??_G析构族); decomp文件=RenderTarget_scalar_dtor_6D00UIWnd_char_00486d00 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。",
+      "name": "~RenderTarget",
+      "ordinal": 5,
+      "reason": "compiler-generated ctor/dtor/thunk, not game logic",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "pData",
+            "type": "char"
+          }
+        ],
+        "pending": false,
+        "return": "void *",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
+      "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=RenderTarget（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56C590）",
+      "type": "exclude"
+    },
+    "0x004870c0": {
+      "_misattrib_evidence": "max_offset=249476>class_size=200",
+      "evidence_level": "unverified",
+      "name": "InitNPCPanel",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "role": "complete_dtor",
+      "product_of": "0x00486d00"
+    },
+    "0x0048eb40": {
+      "_misattrib_evidence": "max_offset=307040>class_size=200",
+      "adjudication": "transplant_valid",
+      "evidence_level": "unverified",
+      "name": "RenderWithEffects",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "source": "vtable_gap_fill_v1(from MainPropUI.json)"
+    },
+    "0x0048ef80": {
+      "_misattrib_evidence": "max_offset=209892>class_size=200",
+      "adjudication": "transplant_valid",
+      "evidence_level": "unverified",
+      "name": "ValidateDevice",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": null,
+            "type": "int"
+          },
+          {
+            "name": null,
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "BOOL",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(ValidateDevice): int(int,int,int); 原注解无",
+      "source": "vtable_gap_fill_v1(from CameraCtrl.json)"
+    },
+    "0x0048f3a0": {
+      "evidence_level": "unverified",
+      "lvars": {
+        "nVal": "const char **"
+      },
+      "lvars_source": " | L-VAR 2026-11-12 纯赢: 声明本就是 const char**(另一函数 523 行同形), 3 使用点全 char** 语境(L1240/1264 cast 同型), L1234 (int)&off 系 Hex-Rays 位惯例——IDB 真型后自渲染消 cast",
+      "name": "OnRender",
+      "ordinal": 6,
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nVal1",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(OnRender): int(int,int); 原注解无",
+      "source": "| 签名缺参批量 2026-10-06：ret 12/4=3 参 vs 签名 0——补 3 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）"
+    },
+    "0x004b4820": {
+      "evidence_level": "unverified",
+      "name": "SetVisible",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "bVisible",
+            "type": "BOOL"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetVisible): in"
+    },
+    "0x004b4830": {
+      "evidence_level": "unverified",
+      "name": "IsVisible",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "char",
+        "varargs": false
+      },
+      "source": "[函数归属 2026-10-17·余 8] RenderTarget——②`IsVisible(RenderTarget *this)` 类名直证 ✓ + ①31 站（MainEquipUI::Render 族）③return m_bVisible ✓（**decompile 类名直证**（非 signature this ✗ 铁律）=decomp 产出的类限定 ✓）"
+    },
+    "0x004b4840": {
+      "evidence_level": "unverified",
+      "name": "SetField084",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nVal1",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetField084): i",
+      "source": "| 签名缺参批量 2026-10-06：ret 4/4=1 参 vs 签名 0——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）"
+    },
+    "0x004b4850": {
+      "evidence_level": "unverified",
+      "name": "SetColor",
+      "name_note": " | REF修复20261120: unsigned cha→unsigned char (N4拼写) | REF修复20261120: unsined char→unsigned char (N4拼写)",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "r",
+            "type": "unsigned char"
+          },
+          {
+            "name": "g",
+            "type": "unsigned char"
+          },
+          {
+            "name": "b",
+            "type": "unsigned char"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetColor): int("
+    },
+    "0x004b48b0": {
+      "evidence_level": "unverified",
+      "name": "SetAlpha",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nAlpha",
+            "type": "unsigned char"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetAlpha): int("
+    },
+    "0x004b48e0": {
+      "evidence_level": "unverified",
+      "name": "SetSize",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nHeight",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetSize): int(v",
+      "source": "| 签名缺参批量 2026-10-06：ret 8/4=2 参 vs 签名 1——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）"
+    },
+    "0x004b4910": {
+      "evidence_level": "unverified",
+      "name": "SetState",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nVal1",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetState): int(",
+      "source": "| 签名缺参批量 2026-10-06：ret 4/4=1 参 vs 签名 0——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）"
+    },
+    "0x004b4920": {
+      "evidence_level": "unverified",
+      "name": "LoadTexture",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "szFilename",
+            "type": "const char *"
+          }
+        ],
+        "pending": false,
+        "return": "gbVFileSystem *",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+    },
+    "0x004b49c0": {
+      "evidence_level": "unverified",
+      "name": "UpdateTransform",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "fX",
+            "type": "float"
+          },
+          {
+            "name": "fY",
+            "type": "float"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(UpdateTransform"
+    },
+    "0x004b4b10": {
+      "evidence_level": "unverified",
+      "name": "CalcRenderDimensions",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nVal",
+            "type": "int"
+          },
+          {
+            "name": "nVal2",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(CalcRenderDimen"
+    },
+    "0x004b4c60": {
+      "evidence_level": "unverified",
+      "name": "Render",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nY",
+            "type": "int"
+          },
+          {
+            "name": "nWidth",
+            "type": "int"
+          },
+          {
+            "name": "nHeight",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(Render): int(vo"
+    },
+    "0x004b4d80": {
+      "evidence_level": "A",
+      "name": "SetOffset",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "fVal1",
+            "type": "float"
+          },
+          {
+            "name": "fVal2",
+            "type": "float"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetOffset): int",
+      "source": "| 签名缺参批量 2026-10-06：ret 8/4=2 参 vs 签名 1——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧） | task-6 案例B 2026-10-15 补 2 参 float：A 级定义侧 0x4B4D80 `8b 44 24 04/8b 54 24 08/89 81 90 00 00 00/89 91 94 00 00 00/c2 08 00`（读 [esp+4]/[esp+8] 双槽+ret 8=2 参，裸 mov 位拷贝无 FPU 转换）；调用侧 4 处全核（0x482E12/0x47A507/0x48EDCE/0x47A54E）实参 float 位型（push 0x40000000=2.0f、0x41200000=10.0f 常量、fild/fstp int→float 转换）；受控实验 float,float+float 成员编出与原 23 字节逐字节全同"
+    },
+    "0x004b4da0": {
+      "evidence_level": "A",
+      "name": "SetScale",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nVal1",
+            "type": "int"
+          },
+          {
+            "name": "nVal2",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetScale): int(",
+      "source": "| 签名缺参批量 2026-10-06：ret 8/4=2 参 vs 签名 1——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧） | task-6 案例B 2026-10-15 补第 2 参：A 级定义侧 0x4B4DA0 `8b 44 24 04/8b 54 24 08/89 81 98/89 91 9c/c2 08 00`（ret 8=2 参）；⚠️ 型刻意留 int 不改 float：152/156 被名字泄漏进 int 语境（SetRenderState `this[1].m_nScaleY=nVal` int 存=L1 函数 13B、OnRender `this[1247].m_nScaleX=1`、RenderToTexture `m_nScaleX>0`）⇒ float 化必插转换破 L1；调用侧实参 float 位型证据留档（0x47A54E fild/fstp 双槽），待名字泄漏治理后复议 float 化"
+    },
+    "0x004bb050": {
+      "evidence_level": "unverified",
+      "name": "ReadVFile",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "pFile",
+            "type": "struct gbVFile *"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+    },
+    "0x004bb0b0": {
+      "evidence_level": "unverified",
+      "name": "ClearTexture",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      }
+    },
+    "0x004bb0f0": {
+      "evidence_level": "unverified",
+      "name": "ApplyScale",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "fVal",
+            "type": "float"
+          }
+        ],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(ApplyScale): int(int,float); 原注解无"
+    },
+    "0x004bb180": {
+      "evidence_level": "unverified",
+      "name": "SetRenderState",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nVal",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(SetRenderState): int(int,int); 原注解无",
+      "source": "| rename:_todo_→fn_"
+    },
+    "0x004bb260": {
+      "_misattrib_evidence": "max_offset=1664>class_size=200",
+      "evidence_level": "unverified",
+      "name": "LoadFromFile",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "pFile",
+            "type": "gbVFile *"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+    },
+    "0x004bc7b0": {
+      "evidence_level": "unverified",
+      "name": "UpdateTimeStep",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      }
+    },
+    "0x004bc8a0": {
+      "evidence_level": "unverified",
+      "name": "RenderToTexture",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      }
+    },
+    "0x004bd6c0": {
+      "evidence_level": "unverified",
+      "name": "LoadParticleTextures",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "pszName",
+            "type": "const char *"
+          }
+        ],
+        "pending": false,
+        "return": "char",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+    },
+    "0x004bd9c0": {
+      "evidence_level": "unverified",
+      "name": "SetDefaultParams",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nVal",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(SetDefaultParams): int(int,int); 原注解无"
+    },
+    "0x004bdac0": {
+      "evidence_level": "A",
+      "flags": [
+        "dtor"
+      ],
+      "flags_evidence": "IDA名字形态=~RenderTarget(??1/??_G析构族); decomp文件=RenderTarget_~RenderTargetvoid_004bdac0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+      "name": "~RenderTarget",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "source": "| [ctor/dtor 错位改名 2026-10-16] 名 RenderTarget 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 ~RenderTarget。refs: ??1gbTexture_D3D@@UAE@XZ",
+      "role": "complete_dtor",
+      "product_of": "0x004bdaa0"
+    },
+    "0x004bdb60": {
+      "evidence_level": "unverified",
+      "name": "Create",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "source": "pdb_ret"
+    },
+    "0x004bdc10": {
+      "evidence_level": "unverified",
+      "name": "OnDeviceLost",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nVal",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(OnDeviceLost): "
+    },
+    "0x004bdc40": {
+      "evidence_level": "unverified",
+      "name": "OnResetDevice",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nVal",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "bool",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+    },
+    "0x004bdd90": {
+      "evidence_level": "unverified",
+      "name": "RenderToScreen",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      }
+    },
+    "0x004bdeb0": {
+      "evidence_level": "unverified",
+      "name": "GetActiveTexture",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "gbTexture *",
+        "varargs": false
+      }
+    },
+    "0x004be8d0": {
+      "evidence_level": "unverified",
+      "name": "ResetHorizontal",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      }
+    },
+    "0x004bea60": {
+      "evidence_level": "unverified",
+      "name": "ResetVertical",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "RenderTarget *",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
+    },
+    "0x004bebb0": {
+      "evidence_level": "unverified",
+      "name": "ResetVertical2",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "RenderTarget *",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
+    },
+    "0x004bed00": {
+      "evidence_level": "unverified",
+      "name": "ResetBase",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "RenderTarget *",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
+    }
+  },
+  "name": "RenderTarget",
+  "vtables": [
+    {
+      "addr": "0x0056c590",
+      "base": "UIWnd",
+      "slots": [
+        {
+          "addr": "0x00445e70"
+        },
+        {
+          "addr": "0x0048eb40",
+          "name": "RenderWithEffects"
+        },
+        {
+          "addr": "0x0048ef80",
+          "name": "ValidateDevice"
+        },
+        {
+          "addr": "0x0043de40",
+          "name": "HideAll"
+        },
+        {
+          "addr": "0x00445b90"
+        },
+        {
+          "addr": "0x00486d00",
+          "name": "_scalar_dtor_6D00"
+        },
+        {
+          "addr": "0x0048f3a0",
+          "name": "OnRender"
+        }
+      ]
+    }
+  ]
 }

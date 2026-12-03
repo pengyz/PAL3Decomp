@@ -19,8 +19,9 @@
   "0x64": {
    "evidence_level": "A",
    "name": "m_aSlots",
-   "source": "[vtable 55 续 2026-10-17 analyzer 证据账目制] A 级：0x4422E0 `+100..+128 清零区`",
-   "type": "int[6]"
+   "source": "disasm 0x442306-0x442348 零初始化 [esi+0x7c..0x88]；Render 访问 m_aSlots[7..12]",
+   "type": "int[13]",
+   "name_note": "UIFrameContainer::Render 使用 m_aSlots[3/4/5/7/8/9/10/11/12]（对应 0x70/0x74/0x78/0x80/0x84/0x88/0x8c/0x90/0x94），ctor 清零 0x7c/0x80/0x84/0x88，故数组长度13（0x64..0x97），覆盖 A 洞0x7c..0x97"
   }
  },
  "methods": {

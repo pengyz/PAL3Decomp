@@ -656,6 +656,41 @@
    "evidence_level": "C",
    "source": "对象尾 3B 对齐；无写点（ctor 末段 0x62580+8 pad，仅 0x62584 有效）",
    "name_note": "按 #139 C11c 保留留白（不改名）：尾 3B（0x62585–0x62587）全库 0 命中，前一员 0x62584 `m_bHasWeapon` 活；`push 62588h ; Size`@asm:240548（全库唯一）是分配立即数，0x62588=402,824 是对象尺寸、不是「激活标志字节」（review C2 更正）⇒ 仍用 `m_unk_0x62585`。"
+  },
+  "0x5554": {
+   "name": "m_CtrlRole",
+   "type": "int",
+   "source": "PDB PAL3A SwordUI 0x5554 + 0x4a6fdf",
+   "evidence_level": "A",
+   "name_note": "PDB PAL3A SwordUI m_CtrlRole@0x5554；0x004a6fdf mov [esi+0x5554],ebx 在 ctor 0x004a6f10 内写。"
+  },
+  "0x5558": {
+   "name": "m_IsActive",
+   "type": "unsigned char",
+   "source": "PDB PAL3A SwordUI 0x5558 + 0x4a6fe5",
+   "evidence_level": "A",
+   "name_note": "PDB PAL3A SwordUI m_IsActive@0x5558；0x004a6fe5 mov [esi+0x5558],ebx 同 ctor 初始化。"
+  },
+  "0x555c": {
+   "name": "m_SelNum",
+   "type": "int",
+   "source": "PDB PAL3A SwordUI 0x555c + 0x4a6feb",
+   "evidence_level": "A",
+   "name_note": "PDB PAL3A SwordUI m_SelNum@0x555c；0x004a6feb mov [esi+0x555c],0x43340000 写入 180.0f 位型。"
+  },
+  "0x5560": {
+   "name": "m_CurPage",
+   "type": "int",
+   "source": "PDB PAL3A SwordUI 0x5560 + 0x4ada89",
+   "evidence_level": "A",
+   "name_note": "PDB PAL3A SwordUI m_CurPage@0x5560；0x004ada89 fadd [esi+0x5560] 参与翻页插值。"
+  },
+  "0x5564": {
+   "name": "m_angle",
+   "type": "float",
+   "source": "PDB PAL3A SwordUI 0x5564 + 0x4aa53c",
+   "evidence_level": "A",
+   "name_note": "PDB PAL3A SwordUI m_angle@0x5564；0x004aa53c lea eax,[esi+0x5564] 取址传入旋转计算。"
   }
  },
  "methods": {

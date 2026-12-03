@@ -1,2239 +1,2254 @@
 {
- "name": "PalScriptMgr",
- "binary_size": 9516,
- "known_members": {
-  "0x4": {
-   "name": "m_bGetSceneScript",
-   "type": "unsigned char",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x8": {
-   "name": "m_scriptMain",
-   "type": "PtrArray",
-   "source": "gen_headers_9.2 | [P2 成员消歧 2026-10-19] m_script→m_scriptMain（消歧（C2371 同名双偏移双型）：@8=PtrArray（型证 ✓ 主容器形）⇒ Main 后缀（lead 制式）· 同名 @88=int 另立 · ⚠️ Main 语义=lead 制式占位（真语义待五面——型证=容器/标量分野 ✓））",
-   "evidence_level": "unverified"
-  },
-  "0x18": {
-   "name": "m_scefile",
-   "type": "scSCEFile *",
-   "source": "fix:span=4_next_hits=22_ptr",
-   "evidence_level": "unverified"
-  },
-  "0x34": {
-   "name": "m_fCamZ",
-   "type": "float",
-   "source": "A:decomp PalScriptMgr::ExecuteFrame (0x42F460) used as float camera Z along m_fCamX/m_fCamY — 5 accesses: lerp, LODWORD copy, float addition",
-   "evidence_level": "unverified"
-  },
-  "0x50": {
-   "name": "m_scepath",
-   "type": "scSCEFile *",
-   "source": "A:decomp LODWORD(this->m_scepath)=this->m_scesys where m_scesys is scSCEFile*",
-   "evidence_level": "unverified"
-  },
-  "0x54": {
-   "name": "m_bBigMapState",
-   "type": "unsigned char",
-   "source": "A:decomp PalScriptMgr::ExecuteFrame LOBYTE(this->m_bigMapState) compare to 0/1 + SetBigMapState LOBYTE assignment — byte-only access",
-   "evidence_level": "unverified"
-  },
-  "0x2c": {
-   "name": "m_fCamX",
-   "type": "float",
-   "source": "binary:raw_31votes",
-   "evidence_level": "unverified"
-  },
-  "0x30": {
-   "name": "m_fCamY",
-   "type": "float",
-   "source": "binary:raw_29votes",
-   "evidence_level": "unverified"
-  },
-  "0x3c": {
-   "name": "m_nFrameCounter",
-   "type": "int",
-   "source": "binary:raw_14votes | decomp:counter_in_SetPauseState_ExecuteBlock",
-   "evidence_level": "unverified"
-  },
-  "0x40": {
-   "name": "m_fPauseCamY",
-   "type": "float",
-   "source": "binary:raw_12votes | [97挂账裁决 2026-10-16] m_fField3C ⇒ m_nTodo_3C（泛化词 Field+偏移尾（PalScriptMgr 对实证 PDB 漂移 0x3C→0x40 差+4）=禁令形；零表达式/零布局改动） | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 正名（原 m_nTodo_3C）：SetPauseState `m = m_fCamY`（保存相机 Y）；五面：①SetPauseState ②m_fCamY 赋值源 ③float 域 ④PalScriptMgr ⑤暂停/恢复交互；confidence=75",
-   "evidence_level": "unverified"
-  },
-  "0x44": {
-   "name": "m_pBigMapSce",
-   "type": "scSCEFile *",
-   "source": "A:decomp LODWORD(this->m_fField40)=this->m_scesys where m_scesys is scSCEFile* | decomp:assigned_from_m_scesys_and_m_nSavedDataB",
-   "evidence_level": "unverified"
-  },
-  "0x48": {
-   "name": "m_wndTextBox",
-   "type": "float",
-   "source": "binary:raw_14votes | decomp:Normalize_called_on_this_field | [97挂账裁决 2026-10-16] m_fField44 ⇒ m_nTodo_44（泛化词 Field+偏移尾（PalScriptMgr 对实证 PDB 漂移 0x3C→0x40 差+4）=禁令形；零表达式/零布局改动） | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 正名（原 m_nTodo_44）：ShowTextBox `UIWnd::sub_445FA0((UIWnd*)&m,a2)` + SetName(pszText)（嵌入 UI 对象文本设置）；①ShowTextBox ②UIWnd 子对象方法 ③+72 嵌入域 ④PalScriptMgr ⑤文本框展示；confidence=72",
-   "evidence_level": "unverified"
-  },
-  "0x4c": {
-   "name": "m_fPosZ",
-   "type": "float",
-   "source": "binary:raw_18votes | decomp:used_as_Z_coord_in_ExecuteBlock",
-   "evidence_level": "unverified"
-  },
-  "0x58": {
-   "name": "m_scriptAux",
-   "type": "int",
-   "source": "B:naming_m_n+FPU_misattrib | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 正名（原 m_nTodo_054）：UpdateScript `PalScript::GetCount((PalScript*)&m,0)`（嵌入 PalScript 子对象起始位）+ `m==3` 状态首域视图；①UpdateScript ②PalScript 方法 ③+88 嵌入域 ④PalScriptMgr ⑤脚本更新；confidence=72 | [P2 成员消歧 2026-10-19] m_script→m_scriptAux（消歧：@88=int（型证 ✓ 标量）⇒ Aux（对偶消歧）· 与 @8 主容器分立 ✓）",
-   "evidence_level": "unverified"
-  },
-  "0x5c": {
-   "name": "m_pScriptObjMain",
-   "type": "gbVisNode *",
-   "source": "binary:raw_5votes | [主攻点2续 2026-10-17] 五面满卡 5/5 正名：①调用者=PalScriptMgr::UpdateScriptRoles 脚本角色更新帧（31 站）②被调=gbVisNode::SetTimeScale(node,0.0) 时间缩放 + slot24 虚调用（Update 族）③成员访问=+92 读为 gbVisNode* 指针 ④类归属=PalScriptMgr 脚本管理 ⑤交互=脚本角色更新帧内时间缩放/状态更新生命周期；A 级=idapro decomp 用法 31 站（SetTimeScale 实参 cast 形）；原名 m_nTodo_058 ⇒ 再创作命名 m_pRoleVisNode（功能驱动：脚本角色可视节点指针）；类型正名 int→gbVisNode *（同宽 4B 布局等价） | evidence: 详前文 A 级形证 | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 正名（原 m_pRoleVisNode）：UpdateScript 虚调用 `(*(fn)(m+24))(...)`（对象指针+虚表偏移）；①UpdateScript ②虚分派 ③+92 指针域 ④PalScriptMgr ⑤脚本对象驱动；confidence=72 | [P2 成员消歧 2026-10-19] m_pScriptObj→m_pScriptObjMain（消歧（C2371）：@92=gbVisNode*（型证 ✓ 可视节点指针）⇒ Main · @304=PalScriptMgr* 另立）",
-   "evidence_level": "A"
-  },
-  "0x60": {
-   "name": "m_pExecSystem",
-   "type": "char *",
-   "source": "binary:raw_7votes | fix:int_to_ptr",
-   "note": "replaced void* with char* (IDB struct compat)",
-   "evidence_level": "unverified"
-  },
-  "0x38": {
-   "name": "m_pPauseBackup",
-   "type": "void *",
-   "source": "正名20261120(R5第五批): SetPauseState: 备份 m_pPopScript | 原 m_nTodo_0034",
-   "evidence_level": "unverified"
-  },
-  "0xd8": {
-   "name": "m_nExecuteBlock",
-   "type": "int",
-   "source": "binary:6x access",
-   "evidence_level": "unverified"
-  },
-  "0xdc": {
-   "name": "m_nSavedDataA",
-   "type": "int",
-   "source": "B:naming_m_n+FPU_misattrib",
-   "evidence_level": "unverified"
-  },
-  "0xe0": {
-   "name": "m_nSavedDataB",
-   "type": "int",
-   "source": "ida_decomp:ExecuteBlock *64 = *220, 16 refs",
-   "evidence_level": "unverified"
-  },
-  "0xe4": {
-   "name": "m_fAngle",
-   "type": "float",
-   "source": "binary:3x access",
-   "evidence_level": "unverified"
-  },
-  "0xf8": {
-   "name": "m_nCmdType",
-   "type": "unsigned char",
-   "source": "ida_decomp:RunCommand/ExecuteBlock switch(this), 11 refs",
-   "evidence_level": "unverified"
-  },
-  "0xfc": {
-   "name": "m_nCmdValue",
-   "type": "int",
-   "source": "B:naming_m_n+FPU_misattrib",
-   "evidence_level": "unverified"
-  },
-  "0x100": {
-   "name": "m_nCmdParam0",
-   "type": "short",
-   "source": "A:66_prefix_word_access_in_class_method",
-   "evidence_level": "unverified"
-  },
-  "0x104": {
-   "name": "m_nCmdParam1",
-   "type": "short",
-   "source": "A:66_prefix_word_access_in_class_method",
-   "evidence_level": "unverified"
-  },
-  "0x10c": {
-   "name": "m_nExecCounter",
-   "type": "int",
-   "source": "B:naming_m_n+FPU_misattrib | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x130": {
-   "name": "m_pScriptObjAux",
-   "type": "PalScriptMgr *",
-   "source": "ida_decomp:ExecuteBlock Destroy(this), if(this), 10 refs+codegen_infer | [P2 成员消歧 2026-10-19] m_pScriptObj→m_pScriptObjAux（消歧：@304=PalScriptMgr*（型证 ✓ 自指针/管理器域）⇒ Aux · 与 @92 分立 ✓）",
-   "evidence_level": "unverified"
-  },
-  "0x134": {
-   "name": "m_nScriptDepth",
-   "type": "int",
-   "source": "ida_decomp:ExecuteOpcode +1, >0 check, 4 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x144": {
-   "name": "m_fExecuteBlock",
-   "type": "float",
-   "source": "binary:1x access | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x148": {
-   "name": "m_fCurPosY",
-   "type": "float",
-   "source": "ida_decomp:ExecuteBlock this - +312 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x14c": {
-   "name": "m_fAnimSpeed",
-   "type": "float",
-   "source": "binary:1x access | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x1f8": {
-   "name": "m_nScriptID",
-   "type": "short",
-   "source": "ida_decomp:ExecScript_42bf90 ==0xFFFF sentinel | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x21c": {
-   "name": "m_fPosAX",
-   "type": "float",
-   "source": "ida_decomp:ExecuteBlock = this+548 + this, 3 refs",
-   "evidence_level": "unverified"
-  },
-  "0x228": {
-   "name": "m_fPosBX",
-   "type": "float",
-   "source": "ida_decomp:ExecuteBlock added to posA, 3 refs",
-   "evidence_level": "unverified"
-  },
-  "0x22c": {
-   "name": "m_fPosBY",
-   "type": "float",
-   "source": "ida_decomp:ExecuteBlock added to posA, 3 refs",
-   "evidence_level": "unverified"
-  },
-  "0x230": {
-   "name": "m_fPosBZ",
-   "type": "float",
-   "source": "ida_decomp:ExecuteBlock added to posA, 3 refs",
-   "evidence_level": "unverified"
-  },
-  "0x234": {
-   "name": "m_nMatrixData",
-   "type": "int",
-   "source": "binary:1x access",
-   "evidence_level": "unverified"
-  },
-  "0x31c": {
-   "name": "m_nBlockHandle",
-   "type": "int",
-   "source": "ida_decomp:loaded in ExecuteOpcode",
-   "evidence_level": "unverified"
-  },
-  "0x320": {
-   "name": "m_pRoleSystem",
-   "type": "RoleSystem *",
-   "source": "ida_decomp:ExecuteOpcode GetRolePtr(*(this+16)), 33 refs+codegen_infer | 名修正 20261124: m_pSceneMgr 名型冲突(SceneMgr 类已退役实锤; 本槽型=RoleSystem*), 名随型对齐",
-   "evidence_level": "unverified",
-   "name_old": "m_pSceneMgr"
-  },
-  "0x324": {
-   "name": "m_bRoleCmd",
-   "type": "unsigned char",
-   "source": "binary:3x access",
-   "evidence_level": "unverified"
-  },
-  "0x328": {
-   "name": "m_nExecState",
-   "type": "int",
-   "source": "ida_decomp:ExecuteBlock = 1/2, 8 refs",
-   "evidence_level": "unverified"
-  },
-  "0x330": {
-   "name": "m_nLoopCountA",
-   "type": "int",
-   "source": "ida_decomp:this-1, decrement",
-   "evidence_level": "unverified"
-  },
-  "0x334": {
-   "name": "m_nLoopCountB",
-   "type": "int",
-   "source": "ida_decomp:this+1, increment",
-   "evidence_level": "unverified"
-  },
-  "0x338": {
-   "name": "m_nLoopCountC",
-   "type": "int",
-   "source": "ida_decomp:this+1, increment",
-   "evidence_level": "unverified"
-  },
-  "0x33c": {
-   "name": "m_nSavedPosX",
-   "type": "int",
-   "source": "binary:2x access | annotate_todo",
-   "evidence_level": "unverified"
-  },
-  "0x344": {
-   "name": "m_nScriptCamX",
-   "type": "int",
-   "source": "fix:decomp_LODWORD_only_no_fpu",
-   "evidence_level": "unverified"
-  },
-  "0x34c": {
-   "name": "m_pScriptBlock",
-   "type": "char *",
-   "source": "ida_decomp:ExecuteOpcode = this+76, 11 refs | type_fix:int→void*(decomp ptr usage)",
-   "note": "replaced void* with char* (IDB struct compat)",
-   "evidence_level": "unverified"
-  },
-  "0x350": {
-   "name": "m_pExecObj",
-   "type": "char *",
-   "source": "ida_decomp:ExecuteOpcode deref as void***, 12 refs | type_fix:int→void*(triple deref)",
-   "note": "replaced void* with char* (IDB struct compat)",
-   "evidence_level": "unverified"
-  },
-  "0x354": {
-   "name": "m_fExecParam",
-   "type": "float",
-   "source": "ida_decomp:ExecuteOpcode = v52/v39, 8 refs",
-   "evidence_level": "unverified"
-  },
-  "0x364": {
-   "name": "m_pWaitObj",
-   "type": "char *",
-   "source": "ida_decomp:ExecuteOpcode deref as void**, 4 refs | type_fix:int→void*(double deref)",
-   "note": "replaced void* with char* (IDB struct compat)",
-   "evidence_level": "unverified"
-  },
-  "0x36c": {
-   "name": "m_nWaitCount",
-   "type": "int",
-   "source": "ida_decomp:ExecuteOpcode if(this), this-1, 21 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x378": {
-   "name": "m_pClearResult",
-   "type": "char *",
-   "source": "ida_decomp:ExecuteOpcode = Destroy(v2+64), 12 refs | fix:int_to_ptr",
-   "note": "replaced void* with char* (IDB struct compat)",
-   "evidence_level": "unverified"
-  },
-  "0xcd8": {
-   "name": "m_nField_CD4",
-   "type": "unsigned char",
-   "source": "binary:3x access | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xcdc": {
-   "name": "m_nScreenEffect",
-   "type": "int",
-   "source": "ida_decomp:_init_44b0f0 = ProcessEffect(2), 4 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xce0": {
-   "name": "m_nEffectTick",
-   "type": "int",
-   "source": "ida_decomp:_init_44b0f0 = TickCount, 2 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xce4": {
-   "name": "m_nTickStamp",
-   "type": "int",
-   "source": "ida_decomp:_init_44b0f0 = TickCount, 3 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xce8": {
-   "name": "m_bEffectInit",
-   "type": "unsigned char",
-   "source": "ida_decomp:_init_44b0f0 if(!this) set 1, 3 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xcec": {
-   "name": "m_bEffectActive",
-   "type": "unsigned char",
-   "source": "ida_decomp:_init_44b0f0 set 0, if(this), 8 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xa0": {
-   "name": "m_nBlockEndAddr",
-   "type": "int",
-   "source": "binary:disp32_1hits_1funcs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xb2": {
-   "name": "m_bExecuteBlock",
-   "type": "unsigned char",
-   "source": "binary:disp32_23hits_1funcs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xb3": {
-   "name": "m_bScriptPause",
-   "type": "unsigned char",
-   "source": "ida_decomp:ExecuteBlock if(!this) + toggle, 13 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xd5": {
-   "name": "m_bOpcodeFlag",
-   "type": "unsigned char",
-   "source": "ida_decomp:ExecuteOpcode = v2+60, ExecuteBlock = _bScriptPause, 9 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xe8": {
-   "name": "m_nExecRangeA",
-   "type": "int",
-   "source": "ida_decomp:ExecuteBlock this+228+this+236",
-   "evidence_level": "unverified"
-  },
-  "0xec": {
-   "name": "m_nExecRangeB",
-   "type": "int",
-   "source": "B:naming_m_n+FPU_misattrib",
-   "evidence_level": "unverified"
-  },
-  "0xf0": {
-   "name": "m_nExecRangeC",
-   "type": "int",
-   "source": "B:naming_m_n+FPU_misattrib",
-   "evidence_level": "unverified"
-  },
-  "0xf4": {
-   "name": "m_nExecRangeD",
-   "type": "int",
-   "source": "ida_decomp:ExecuteBlock LODWORD(v129)=this",
-   "evidence_level": "unverified"
-  },
-  "0x108": {
-   "name": "m_nCmdParam2",
-   "type": "int",
-   "source": "ida_decomp:ExecuteBlock param, also as float, 3 refs",
-   "evidence_level": "unverified"
-  },
-  "0x138": {
-   "name": "m_fPrevPosX",
-   "type": "float",
-   "source": "ida_decomp:ExecuteBlock +320-this = deltaX",
-   "evidence_level": "unverified"
-  },
-  "0x13c": {
-   "name": "m_fPrevPosY",
-   "type": "float",
-   "source": "ida_decomp:ExecuteBlock +324-this = deltaY",
-   "evidence_level": "unverified"
-  },
-  "0x140": {
-   "name": "m_nExecuteOpcode",
-   "type": "int",
-   "source": "binary:disp32_2hits_2funcs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x21a": {
-   "name": "m_bScriptByte",
-   "type": "unsigned char",
-   "source": "ida_decomp:if(this!=0xFF), 2 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x220": {
-   "name": "m_fPosAY",
-   "type": "float",
-   "source": "ida_decomp:ExecuteBlock = this+552 + this, 3 refs",
-   "evidence_level": "unverified"
-  },
-  "0x224": {
-   "name": "m_fPosAZ",
-   "type": "float",
-   "source": "ida_decomp:ExecuteBlock = this+556 + this, 3 refs",
-   "evidence_level": "unverified"
-  },
-  "0x32c": {
-   "name": "m_pCmdBuffer",
-   "type": "char *",
-   "source": "ida_decomp:PAL3_Helper_426E80(this,&a2) | type_fix:int→void*(naming+decomp)",
-   "note": "replaced void* with char* (IDB struct compat)",
-   "evidence_level": "unverified"
-  },
-  "0x340": {
-   "name": "m_pSubScriptB",
-   "type": "PalScriptMgr *",
-   "source": "ida_decomp:ExecuteOpcode _sub_42FCC0(this), 12 refs+codegen_infer",
-   "evidence_level": "unverified"
-  },
-  "0x348": {
-   "name": "m_nScriptCamY",
-   "type": "int",
-   "source": "fix:decomp_LODWORD_only_no_fpu",
-   "evidence_level": "unverified"
-  },
-  "0x374": {
-   "name": "m_fDirNeg",
-   "type": "float",
-   "source": "ida_decomp:ExecuteBlock -this(negated)",
-   "evidence_level": "unverified"
-  },
-  "0x780": {
-   "name": "m_ctrlParabola",
-   "type": "int",
-   "source": "ida_decomp:UIParabolaCtrl::GetState(this) | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x948": {
-   "name": "m_wndTextDisplay",
-   "type": "UIWnd *",
-   "source": "ida_decomp:UIWnd::SetEnable(this,Buffer,0)+codegen_infer | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x2110": {
-   "name": "m_nCapacity",
-   "type": "int",
-   "source": "ida_decomp:_init_44b0f0 loaded, >= compare, 3 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x2514": {
-   "name": "m_pScriptInstA",
-   "type": "char *",
-   "source": "ida_decomp:Destroy(this)→+9500, 2 refs | type_fix:int→void*(destroy pattern) | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "note": "replaced void* with char* (IDB struct compat)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x2518": {
-   "name": "m_pScriptInstD",
-   "type": "PalScriptMgr *",
-   "source": "ida_decomp:Destroy(this)→+9504, 2 refs+codegen_infer | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x251c": {
-   "name": "m_pScriptInstE",
-   "type": "char *",
-   "source": "ida_decomp:Destroy(this), 2 refs | type_fix:int→void*(destroy pattern) | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "note": "replaced void* with char* (IDB struct compat)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x2520": {
-   "name": "m_nScriptResultA",
-   "type": "int",
-   "source": "ida_decomp:= Destroy(+9488), if+ClearAllScript, 3 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x2524": {
-   "name": "m_nScriptResultB",
-   "type": "int",
-   "source": "ida_decomp:= Destroy(+9492), 2 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x2528": {
-   "name": "m_nScriptResultC",
-   "type": "int",
-   "source": "ida_decomp:= 0, if+ClearAllScript, 2 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xd4": {
-   "name": "m_pTodo_84",
-   "type": "unsigned char",
-   "source": "raw_decomp:Hex-Rays_type_cast | downgraded:2026-10-15 名型冲突(名断言具体类/型char*或void*且全库decomp零解引用)→诚实占位名,待A级this调用证据后语义化 | 主攻点2续 2026-10-17（verifier·A 级逐条）：型保留 | 0x42B75B `*(DWORD*)&m_pTodo_84=*(DWORD*)(x+40)`+`m_nTodo_024=*(DWORD*)&` **DWORD 位搬双视**（判据③）；伪名挂账 | evidence: 详前文 A 级形证",
-   "note": "原名 m_pSavedIndex 降级(未证语义名,CLAUDE.md 禁伪语义)",
-   "evidence_level": "A"
-  },
-  "0xf9": {
-   "name": "m_nTodo_0F5",
-   "type": "unsigned char",
-   "source": "raw_decomp:Hex-Rays_type_cast | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "B",
-   "access_spectrum": "zero_access"
-  },
-  "0xfa": {
-   "name": "m_bExecuteOpcode",
-   "type": "unsigned char",
-   "source": "raw_decomp:Hex-Rays_type_cast | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "B",
-   "access_spectrum": "zero_access"
-  },
-  "0xfb": {
-   "name": "m_nTodo_0F7",
-   "type": "unsigned char",
-   "source": "raw_decomp:Hex-Rays_type_cast | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "B",
-   "access_spectrum": "zero_access"
-  },
-  "0x114": {
-   "name": "m_wRoleField114",
-   "type": "unsigned short",
-   "source": "正名20261120(R5第五批): UpdateScriptRoles: 从脚本对象 +104 处拷 WORD | 原 m_nTodo_110",
-   "evidence_level": "B"
-  },
-  "0x116": {
-   "name": "m_wRoleField116",
-   "type": "unsigned short",
-   "source": "正名20261120(R5第五批): 从 +106 拷 WORD | 原 m_nTodo_112",
-   "evidence_level": "B"
-  },
-  "0x118": {
-   "name": "m_Actor",
-   "type": "short",
-   "source": "raw_decomp:Hex-Rays_type_cast | name_from_Camera",
-   "evidence_level": "B"
-  },
-  "0x11a": {
-   "name": "m_bRoleField11A",
-   "type": "unsigned char",
-   "source": "正名20261120(R5第五批): 从 +110 拷 BYTE | 原 m_nTodo_116",
-   "evidence_level": "B"
-  },
-  "0x11c": {
-   "name": "m_nField_0118",
-   "type": "short",
-   "source": "raw_decomp:Hex-Rays_type_cast | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "B",
-   "access_spectrum": "zero_access"
-  },
-  "0x11e": {
-   "name": "m_nTodo_11A",
-   "type": "unsigned char",
-   "source": "reverted_auto_semantic:2x_access|reverted:pseudo_semantic | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x238": {
-   "name": "m_bRunCommand",
-   "type": "unsigned char",
-   "source": "raw_decomp:Hex-Rays_type_cast | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "B",
-   "access_spectrum": "zero_access"
-  },
-  "0x240": {
-   "name": "m_bScriptInputBlock",
-   "type": "int",
-   "source": "raw_decomp:Hex-Rays_type_cast | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 正名（原 m_nTodo_23C）：IsInputBlocked `if (m || m_bInputBlock)` 阻断或逻辑 + UpdateScript `= *(DWORD*)(src+404)` 参数拷贝；①IsInputBlocked ②阻断判 ③+576 标志 ④PalScriptMgr ⑤输入阻断交互；confidence=80",
-   "evidence_level": "B"
-  },
-  "0x244": {
-   "name": "m_bInputBlock",
-   "type": "int",
-   "source": "raw_decomp:Hex-Rays_type_cast",
-   "evidence_level": "B"
-  },
-  "0x248": {
-   "name": "m_bRoleLock",
-   "type": "int",
-   "source": "reverted_auto_semantic:3x_access|reverted:pseudo_semantic",
-   "evidence_level": "unverified"
-  },
-  "0x358": {
-   "name": "m_fExecPosY",
-   "type": "float",
-   "source": "ida_decomp:ExecuteOpcode = y, 4 refs",
-   "evidence_level": "unverified"
-  },
-  "0x35c": {
-   "name": "m_fExecPosZ",
-   "type": "float",
-   "source": "ida_decomp:ExecuteOpcode = v53, 4 refs",
-   "evidence_level": "unverified"
-  },
-  "0x360": {
-   "name": "m_nExecState2",
-   "type": "int",
-   "source": "ida_decomp:ExecuteOpcode = v55, 4 refs",
-   "evidence_level": "unverified"
-  },
-  "0x37c": {
-   "name": "m_nExecHandle",
-   "type": "int",
-   "source": "ida_decomp:*(this+222) loaded | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xa4": {
-   "name": "m_pExecState",
-   "type": "void *",
-   "source": "A:0_fpu_in_14+_refs_all_mov_load_store | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xa8": {
-   "name": "m_pVarContext",
-   "type": "int",
-   "source": "A:0_fpu_in_14+_refs_all_mov_load_store | 主攻点2续 2026-10-17（verifier·A 级逐条）：型保留 | 0x42B9xx `*((char*)&m_pVarContext+strlen+3)-48` **取址字节走查+ASCII 转数**（判据②） | evidence: 详前文 A 级形证",
-   "evidence_level": "A"
-  },
-  "0xac": {
-   "name": "m_szScriptFile",
-   "type": "char[6]",
-   "source": "fix:span=6_next_hits=4",
-   "evidence_level": "unverified"
-  },
-  "0xcc": {
-   "name": "m_nTodo_0C8",
-   "type": "int",
-   "source": "gap_fill:ida_decomp_access | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xd0": {
-   "name": "m_nSavedBlockNum",
-   "type": "int",
-   "source": "gap_fill:ida_decomp_access | annotate_todo",
-   "evidence_level": "unverified"
-  },
-  "0x110": {
-   "name": "m_pRoleSystemCache",
-   "type": "RoleSystem *",
-   "source": "A+:decomp_assigned_from_m_pRoleSystem_in_UpdateScriptRoles",
-   "evidence_level": "unverified"
-  },
-  "0x128": {
-   "name": "m_pTodo_128",
-   "type": "char *",
-   "source": "gap_fill:ida_decomp_access | type_fix:int→void*(naming m_p + annotate_todo) | downgraded:2026-10-15 名型冲突(名断言具体类/型char*或void*且全库decomp零解引用)→诚实占位名,待A级this调用证据后语义化",
-   "note": "replaced void* with char* (IDB struct compat) | 原名 m_pSubScript 降级(未证语义名,CLAUDE.md 禁伪语义)",
-   "evidence_level": "unverified"
-  },
-  "0x12c": {
-   "name": "m_nScriptCount",
-   "type": "int",
-   "source": "gap_fill:ida_decomp_access | annotate_todo",
-   "evidence_level": "unverified"
-  },
-  "0x1f0": {
-   "name": "m_fSpeed1",
-   "type": "float",
-   "source": "A:FPU_binary_evidence | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x212": {
-   "name": "m_nRoleIndex",
-   "type": "short",
-   "source": "gap_fill:ida_decomp_access | annotate_todo | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x214": {
-   "name": "m_ScriptRoleState",
-   "type": "int",
-   "source": "正名20261120(R5第五批): BYTE2=从+362 拷(≠0xFF 判定)+gbVec3D 接力——脚本角色状态机 | 原 m_nTodo_214",
-   "note": "原名 m_fPosAYTarget 降级(未证语义名,CLAUDE.md 禁伪语义)",
-   "evidence_level": "unverified"
-  },
-  "0x23c": {
-   "name": "m_nRoleField23C",
-   "type": "int",
-   "source": "正名20261120(R5第五批): 从 +400 拷 DWORD | 原 m_nTodo_238",
-   "evidence_level": "unverified"
-  },
-  "0x318": {
-   "name": "m_pTodo_318",
-   "type": "char *",
-   "source": "gap_fill:ida_decomp_access | type_fix:int→void*(naming m_p + annotate_todo) | downgraded:2026-10-15 名型冲突(名断言具体类/型char*或void*且全库decomp零解引用)→诚实占位名,待A级this调用证据后语义化 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "note": "replaced void* with char* (IDB struct compat) | 原名 m_pRoleSystem 降级(未证语义名,CLAUDE.md 禁伪语义)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x370": {
-   "name": "m_pTodo_370",
-   "type": "char *",
-   "source": "gap_fill:ida_decomp_access | type_fix:int→void*(naming m_p + annotate_todo) | downgraded:2026-10-15 名型冲突(名断言具体类/型char*或void*且全库decomp零解引用)→诚实占位名,待A级this调用证据后语义化 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "note": "replaced void* with char* (IDB struct compat) | 原名 m_pScriptInst 降级(未证语义名,CLAUDE.md 禁伪语义)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x778": {
-   "name": "m_nTodo_774",
-   "type": "int",
-   "source": "gap_fill:ida_decomp_access | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x940": {
-   "name": "m_nTodo_93C",
-   "type": "int",
-   "source": "gap_fill:ida_decomp_access | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xcd0": {
-   "name": "m_bDeviceResetFlag",
-   "type": "int",
-   "source": "gap_fill:ida_decomp_access | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 正名（原 m_nTodo_CCC）：PAL3::HandleDeviceReset `m = v4`（设备复位处理器置值）；①HandleDeviceReset ②设备复位流程 ③+3280 域 ④PalScriptMgr ⑤设备复位交互；confidence=65 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xcd4": {
-   "name": "m_pTodo_CD4",
-   "type": "char *",
-   "source": "gap_fill:ida_decomp_access | type_fix:int→void*(naming m_p + annotate_todo) | downgraded:2026-10-15 名型冲突(名断言具体类/型char*或void*且全库decomp零解引用)→诚实占位名,待A级this调用证据后语义化 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "note": "replaced void* with char* (IDB struct compat) | 原名 m_pScreenEffect 降级(未证语义名,CLAUDE.md 禁伪语义)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x2108": {
-   "name": "m_nCost",
-   "type": "int",
-   "source": "gap_fill:ida_decomp_access | annotate_todo | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x250c": {
-   "name": "m_pTodo_250C",
-   "type": "char *",
-   "source": "gap_fill:ida_decomp_access | type_fix:int→void*(naming m_p + annotate_todo) | downgraded:2026-10-15 名型冲突(名断言具体类/型char*或void*且全库decomp零解引用)→诚实占位名,待A级this调用证据后语义化 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "note": "replaced void* with char* (IDB struct compat) | 原名 m_pScriptInstB 降级(未证语义名,CLAUDE.md 禁伪语义)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x2510": {
-   "name": "m_pTodo_2510",
-   "type": "char *",
-   "source": "gap_fill:ida_decomp_access | type_fix:int→void*(naming m_p + annotate_todo) | downgraded:2026-10-15 名型冲突(名断言具体类/型char*或void*且全库decomp零解引用)→诚实占位名,待A级this调用证据后语义化 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "note": "replaced void* with char* (IDB struct compat) | 原名 m_pScriptInstC 降级(未证语义名,CLAUDE.md 禁伪语义)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x1c": {
-   "name": "m_fPopA",
-   "type": "float",
-   "source": "正名20261120(R5第五批): PopScript 清零——弹栈浮点 A | 原 m_nTodo_018",
-   "evidence_level": "unverified"
-  },
-  "0x20": {
-   "name": "m_fPopB",
-   "type": "float",
-   "source": "正名20261120(R5第五批): PopScript 清零——弹栈浮点 B | 原 m_nTodo_01C",
-   "evidence_level": "unverified"
-  },
-  "0x24": {
-   "name": "m_pPopScript",
-   "type": "void *",
-   "source": "正名20261120(R5第五批): PopScript 读+UpdateScriptRoles 16处主循环指针——活动脚本弹栈槽 | 原 m_nTodo_020",
-   "evidence_level": "unverified"
-  },
-  "0x28": {
-   "name": "m_nTodo_024",
-   "type": "int",
-   "source": "reverted_auto_semantic:1x_access | [主攻点2续 2026-10-17] 五面 4/5 挂账（不达五面不赋名）：①调用者=UpdateScriptRoles case 分支族 ②被调=目标值流入 ProcessAction 族（值型未定）③成员=+40 读写·与 m_pTodo_84 表 3×idx 联动·与 m_fCamX/m_fCamY 同流 ④类归属=PalScriptMgr ✓ ⑤交互=脚本命令 case 重置/赋值；**③值型面未定**（int vs 指针）⇒ 挂账；功能定性=脚本命令目标槽 | evidence: 详前文 A 级形证 | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名",
-   "evidence_level": "A"
-  },
-  "0x64": {
-   "name": "m_nTodo_060",
-   "type": "int",
-   "source": "reverted_auto_semantic:2x_access|reverted:pseudo_semantic | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x68": {
-   "name": "m_nTodo_064",
-   "type": "int",
-   "source": "transfer_from_Camera_off_504 | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x6c": {
-   "name": "m_nTodo_068",
-   "type": "short",
-   "source": "A:66_prefix_word_access_in_class_method | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x70": {
-   "name": "m_nTodo_06C",
-   "type": "short",
-   "source": "A:66_prefix_word_access_in_class_method | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x74": {
-   "name": "m_nTodo_070",
-   "type": "int",
-   "source": "transfer_from_Camera_off_516 | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x78": {
-   "name": "m_nTodo_074",
-   "type": "float",
-   "source": "A:FPU_disp8_in_class_method | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x7c": {
-   "name": "m_nTodo_078",
-   "type": "int",
-   "source": "transfer_from_Camera_off_524 | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x80": {
-   "name": "m_nTodo_07C",
-   "type": "float",
-   "source": "A:FPU_disp8_in_class_method | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x84": {
-   "name": "m_nExecParam",
-   "type": "int",
-   "source": "A:0_fpu_in_14+_refs_all_mov_load_store | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x88": {
-   "name": "m_vRolePos",
-   "type": "int",
-   "source": "transfer_from_Camera_off_536 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x8c": {
-   "name": "m_fDefaultFOV",
-   "type": "float",
-   "source": "transfer_from_Camera_off_540 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x120": {
-   "name": "m_nTodo_11C",
-   "type": "int",
-   "source": "transfer_from_Camera_off_688 | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x3bc": {
-   "name": "m_nState",
-   "type": "int",
-   "source": "transfer_from_Camera_off_1356 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x420": {
-   "name": "m_bDirty",
-   "type": "int",
-   "source": "transfer_from_Camera_off_1456 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x98": {
-   "name": "m_nScriptIdx",
-   "type": "int",
-   "source": "binary_scan:2refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x9c": {
-   "name": "m_pCurScriptBlock",
-   "type": "void *",
-   "source": "binary_scan:8refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xb4": {
-   "name": "m_RoleAnimData",
-   "type": "int",
-   "source": "binary_scan:2refs",
-   "evidence_level": "unverified"
-  },
-  "0xbc": {
-   "name": "m_bRunning",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xc0": {
-   "name": "m_bBlockActive",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xc4": {
-   "name": "m_bBlockFlag",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x16c": {
-   "name": "m_nField_0168",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x170": {
-   "name": "m_RolePos",
-   "type": "int",
-   "source": "binary_scan:2refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x17c": {
-   "name": "m_RoleDir",
-   "type": "int",
-   "source": "binary_scan:2refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x188": {
-   "name": "m_nRoleState",
-   "type": "int",
-   "source": "binary_scan:2refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x18c": {
-   "name": "m_RoleSubData",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x194": {
-   "name": "m_nRoleParam1",
-   "type": "int",
-   "source": "binary_scan:2refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x198": {
-   "name": "m_nRoleParam2",
-   "type": "int",
-   "source": "binary_scan:2refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x19c": {
-   "name": "m_nRoleParam3",
-   "type": "int",
-   "source": "binary_scan:2refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x1a0": {
-   "name": "m_pRoleScript",
-   "type": "void *",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x1a8": {
-   "name": "m_nField_01A4",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x1c4": {
-   "name": "m_pOpResult",
-   "type": "void *",
-   "source": "binary_scan:4refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x1d8": {
-   "name": "m_bTileType",
-   "type": "unsigned char",
-   "source": "binary:ida_refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x1f4": {
-   "name": "m_fSpeed2",
-   "type": "float",
-   "source": "binary_scan:1refs",
-   "evidence_level": "unverified"
-  },
-  "0x278": {
-   "name": "m_pCaseTable",
-   "type": "void *",
-   "source": "binary_scan:8refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x27c": {
-   "name": "m_nTodo_278",
-   "type": "int",
-   "source": "binary_scan:1refs | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x47c": {
-   "name": "m_nFrameState",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x4f8": {
-   "name": "m_nOpType",
-   "type": "int",
-   "source": "binary_scan:2refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x508": {
-   "name": "m_nCmdData",
-   "type": "int",
-   "source": "binary_scan:4refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x514": {
-   "name": "m_fFramePosX",
-   "type": "int",
-   "source": "binary_scan:3refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x518": {
-   "name": "m_fFramePosY",
-   "type": "int",
-   "source": "binary_scan:4refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x51c": {
-   "name": "m_fFramePosZ",
-   "type": "int",
-   "source": "binary_scan:3refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x520": {
-   "name": "m_fFrameScale",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x524": {
-   "name": "m_fFrameRot",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x528": {
-   "name": "m_nFrameParam",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x5cc": {
-   "name": "m_OpSubObj",
-   "type": "int",
-   "source": "binary_scan:3refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x5d0": {
-   "name": "m_OpParam",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x5d4": {
-   "name": "m_OpData",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x5e0": {
-   "name": "m_OpBuffer",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x7d4": {
-   "name": "m_nField_07D0",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x970": {
-   "name": "m_nField_096C",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xb40": {
-   "name": "m_nField_0B3C",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xb78": {
-   "name": "m_nField_0B74",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xc08": {
-   "name": "m_nField_0C04",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xc68": {
-   "name": "m_nField_0C64",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xc74": {
-   "name": "m_nField_0C70",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xced": {
-   "name": "m_nTodo_CE9",
-   "type": "unsigned char",
-   "source": "binary_scan:3refs | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xe74": {
-   "name": "m_nField_0E70",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0xfc0": {
-   "name": "m_RoleCmdCtx",
-   "type": "int",
-   "source": "binary_scan:11refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x11cc": {
-   "name": "m_nTileFlags",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x11d0": {
-   "name": "m_fTileHeight",
-   "type": "float",
-   "source": "binary_scan:2refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x13b0": {
-   "name": "m_nField_13AC",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x146c": {
-   "name": "m_nField_1468",
-   "type": "int",
-   "source": "binary_scan:1refs",
-   "evidence_level": "unverified"
-  },
-  "0x1494": {
-   "name": "m_nField_1490",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x1568": {
-   "name": "m_nField_1564",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x1600": {
-   "name": "m_nField_15FC",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x162c": {
-   "name": "m_nField_1628",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x1b14": {
-   "name": "m_nField_1B10",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x1b64": {
-   "name": "m_nField_1B60",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x1c10": {
-   "name": "m_nField_1C0C",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x1d98": {
-   "name": "m_nField_1D94",
-   "type": "int",
-   "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x21f8": {
-   "name": "m_fFrameTime",
-   "type": "float",
-   "source": "binary_scan:7refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x21fc": {
-   "name": "m_fFrameDelta",
-   "type": "float",
-   "source": "binary_scan:5refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  },
-  "0x2200": {
-   "name": "m_fFrameTotal",
-   "type": "float",
-   "source": "binary_scan:7refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "access_spectrum": "zero_access"
-  }
- },
- "methods": {
-  "0x00431e60": {
-   "name": "PalScriptMgr",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "ctor"
-   ],
-   "flags_evidence": "IDA名字形态=PalScriptMgr(??0构造); decomp文件=PalScriptMgr_PalScriptMgrvoid_00431e60 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
-  "0x00431eb0": {
-   "name": "OpenSCE",
-   "source": "pdb_ret",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004320a0": {
-   "name": "Update",
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "BOOL",
-    "cc": "cdecl",
-    "params": [
-     {
-      "type": "const char *",
-      "name": "pszName"
-     }
-    ],
-    "varargs": false,
-    "pending": true
-   },
-   "name_note": "链约束统一20261117→BOOL: UIWnd::Update体return v6==0计算值(BOOL)+override一致约束 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | [static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变",
-   "sig_note": "2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, 待RET判据+IDB类型逐条定谳。2026-11-18 mangle硬真值全量定谳(Update): int(int,?P,?B,ch",
-   "flags": [
-    "static"
-   ]
-  },
-  "0x00432170": {
-   "name": "Destroy",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00432260": {
-   "name": "_CON_State",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "const char **",
-    "cc": "cdecl",
-    "params": [
-     {
-      "type": "const char *",
-      "name": "pszName"
-     }
-    ],
-    "varargs": false,
-    "pending": true
-   },
-   "sig_note": "2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, 待RET判据+IDB类型逐条定谳。2026-11-18 mangle硬真值全量定谳(_CON_State): int(?P,?A,?P",
-   "flags": [
-    "static"
-   ],
-   "name_note": "[static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变"
-  },
-  "0x004322a0": {
-   "name": "IfAnyScriptRunning",
-   "source": "pdb_ret",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "bool",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x004322c0": {
-   "name": "IsScriptRuning",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "pal"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(IsScriptRuning): int(int,int); 原注解无"
-  },
-  "0x00432480": {
-   "name": "_CON_ReLoadScript",
-   "source": "| sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl)",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004324a0": {
-   "name": "_CON_CloseScript",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "BOOL",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004324b0": {
-   "name": "ClearAllScript",
-   "source": "pdb_ret",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "cdecl",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "static"
-   ],
-   "name_note": "[static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变"
-  },
-  "0x00432500": {
-   "name": "FindScriptByDesc",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int *",
-    "cc": "cdecl",
-    "params": [
-     {
-      "type": "const char *",
-      "name": "pszName"
-     },
-     {
-      "type": "const char *",
-      "name": "desc"
-     }
-    ],
-    "varargs": false,
-    "pending": true
-   },
-   "sig_note": "2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, 待RET判据+IDB类型逐条定谳。2026-11-18 mangle硬真值全量定谳(FindScriptByDesc): int(in",
-   "flags": [
-    "static"
-   ],
-   "name_note": "[static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变"
-  },
-  "0x00432550": {
-   "name": "IfHaveScript",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00434c40": {
-   "name": "NotifyEvent",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "cdecl",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "static"
-   ],
-   "name_note": "[static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变"
-  },
-  "0x0042ebe0": {
-   "name": "ExecuteOpcode",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00434ca0": {
-   "name": "InitVtable",
-   "source": "| 签名缺参批量 2026-10-06：ret 4/4=1 参 vs 签名 0——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal1"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(InitVtable): in"
-  },
-  "0x0041bde0": {
-   "name": "Get_result",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int *",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x0042af80": {
-   "name": "GetScriptState",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "char",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x0042b350": {
-   "name": "ProcessRoleLoading",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x0042bf90": {
-   "name": "ExecuteScriptByID",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "PalScriptMgr *",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
-  },
-  "0x0042bfe0": {
-   "name": "IsScriptReady",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "bool",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x0042e6c0": {
-   "name": "CmdRoleMoveDirect",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "unsigned __int8",
-      "name": "pData"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(CmdRoleMoveDirect): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
-  },
-  "0x0042fcc0": {
-   "name": "PopScript",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00420b40": {
-   "name": "CheckTileScript",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "signed __int32",
-    "cc": "thiscall",
-    "params": [
-     {
+  "name": "PalScriptMgr",
+  "binary_size": 9516,
+  "known_members": {
+    "0x4": {
+      "name": "m_bGetSceneScript",
+      "type": "unsigned char",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x8": {
+      "name": "m_scriptMain",
+      "type": "PtrArray",
+      "source": "gen_headers_9.2 | [P2 成员消歧 2026-10-19] m_script→m_scriptMain（消歧（C2371 同名双偏移双型）：@8=PtrArray（型证 ✓ 主容器形）⇒ Main 后缀（lead 制式）· 同名 @88=int 另立 · ⚠️ Main 语义=lead 制式占位（真语义待五面——型证=容器/标量分野 ✓））",
+      "evidence_level": "unverified"
+    },
+    "0x18": {
+      "name": "m_scefile",
+      "type": "scSCEFile *",
+      "source": "fix:span=4_next_hits=22_ptr",
+      "evidence_level": "unverified"
+    },
+    "0x1c": {
+      "name": "m_fPopA",
+      "type": "float",
+      "source": "正名20261120(R5第五批): PopScript 清零——弹栈浮点 A | 原 m_nTodo_018",
+      "evidence_level": "unverified"
+    },
+    "0x20": {
+      "name": "m_fPopB",
+      "type": "float",
+      "source": "正名20261120(R5第五批): PopScript 清零——弹栈浮点 B | 原 m_nTodo_01C",
+      "evidence_level": "unverified"
+    },
+    "0x24": {
+      "name": "m_pPopScript",
       "type": "void *",
-      "name": null
-     },
-     {
+      "source": "正名20261120(R5第五批): PopScript 读+UpdateScriptRoles 16处主循环指针——活动脚本弹栈槽 | 原 m_nTodo_020",
+      "evidence_level": "unverified"
+    },
+    "0x28": {
+      "name": "m_nTodo_024",
+      "type": "int",
+      "source": "reverted_auto_semantic:1x_access | [主攻点2续 2026-10-17] 五面 4/5 挂账（不达五面不赋名）：①调用者=UpdateScriptRoles case 分支族 ②被调=目标值流入 ProcessAction 族（值型未定）③成员=+40 读写·与 m_pTodo_84 表 3×idx 联动·与 m_fCamX/m_fCamY 同流 ④类归属=PalScriptMgr ✓ ⑤交互=脚本命令 case 重置/赋值；**③值型面未定**（int vs 指针）⇒ 挂账；功能定性=脚本命令目标槽 | evidence: 详前文 A 级形证 | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名",
+      "evidence_level": "A"
+    },
+    "0x2c": {
+      "name": "m_fCamX",
       "type": "float",
-      "name": null
-     },
-     {
-      "type": "char",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x00429db0": {
-   "name": "BuildCmdTransform",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "gbMatrix4 *",
-      "name": "pMatrix"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x0042b5b0": {
-   "name": "UpdateScriptRoles",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "double",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "double",
-      "name": "thisa"
-     },
-     {
-      "type": "int",
-      "name": "nVal"
-     },
-     {
-      "type": "int",
-      "name": "nVal2"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(UpdateScriptRoles): int(double,double,int,int); 原注解无"
-  },
-  "0x0042bef0": {
-   "name": "HandleGetItem",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "cdecl",
-    "params": [
-     {
-      "type": "int",
-      "name": "nSkillGDBID"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(HandleGetItem):",
-   "flags": [
-    "static"
-   ],
-   "name_note": "[static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变"
-  },
-  "0x0042c280": {
-   "name": "LoadSceneGeometry",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "struct gbVFileSystem *",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "char",
-      "name": "bNoPol"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 m"
-  },
-  "0x0042cf60": {
-   "name": "CmdPushCmd04",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal"
-     },
-     {
-      "type": "unsigned __int8",
-      "name": "pData"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(CmdPushCmd04): int(int,int,int); 原注解2026-11-18 mangle硬真值定谳(HHH): int(int,int"
-  },
-  "0x0042d130": {
-   "name": "CmdPushCmd05",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "unsigned __int8",
-      "name": "pData"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(CmdPushCmd05): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
-  },
-  "0x0042d2f0": {
-   "name": "CmdPushCmd07",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "unsigned __int8",
-      "name": "pData"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(CmdPushCmd07): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
-  },
-  "0x0042d830": {
-   "name": "CmdPushCmd10",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "unsigned __int8",
-      "name": "pData"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(CmdPushCmd10): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
-  },
-  "0x0042f460": {
-   "name": "ExecuteFrame",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
+      "source": "binary:raw_31votes",
+      "evidence_level": "unverified"
+    },
+    "0x30": {
+      "name": "m_fCamY",
       "type": "float",
-      "name": "fVal"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ExecuteFrame): "
-  },
-  "0x0042fb40": {
-   "name": "SetBigMapState",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "char",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "char",
-      "name": "nState"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetBigMapState): int(char,char); 原注解无"
-  },
-  "0x00450bc0": {
-   "name": "ShowTextBox",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "const char *",
-      "name": "pszText"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x00410920": {
-   "name": "LoadYlfScript",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int *",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
-  },
-  "0x0042aae0": {
-   "name": "CheckTileCollision",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "BOOL",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int *",
-      "name": "pnVal"
-     },
-     {
-      "type": "int",
-      "name": "nVal"
-     },
-     {
-      "type": "struct gbVec3D *",
-      "name": "p"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x0042bea0": {
-   "name": "OnAnimFinish",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x0042c030": {
-   "name": "SetPauseState",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "bPause"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetPauseState):"
-  },
-  "0x0042df30": {
-   "name": "CmdPushCmd14",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal"
-     },
-     {
-      "type": "unsigned __int8",
-      "name": "pData"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(CmdPushCmd14): int(int,int,int); 原注解2026-11-18 mangle硬真值定谳(HHH): int(int,int"
-  },
-  "0x0042e100": {
-   "name": "CmdPushCmd15",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "unsigned __int8",
-      "name": "pData"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(CmdPushCmd15): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
-  },
-  "0x0042e2c0": {
-   "name": "CmdCameraOrbitPos",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "char *",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal"
-     },
-     {
+      "source": "binary:raw_29votes",
+      "evidence_level": "unverified"
+    },
+    "0x34": {
+      "name": "m_fCamZ",
       "type": "float",
-      "name": "fVal"
-     },
-     {
+      "source": "A:decomp PalScriptMgr::ExecuteFrame (0x42F460) used as float camera Z along m_fCamX/m_fCamY — 5 accesses: lerp, LODWORD copy, float addition",
+      "evidence_level": "unverified"
+    },
+    "0x38": {
+      "name": "m_pPauseBackup",
+      "type": "void *",
+      "source": "正名20261120(R5第五批): SetPauseState: 备份 m_pPopScript | 原 m_nTodo_0034",
+      "evidence_level": "unverified"
+    },
+    "0x3c": {
+      "name": "m_nFrameCounter",
+      "type": "int",
+      "source": "binary:raw_14votes | decomp:counter_in_SetPauseState_ExecuteBlock",
+      "evidence_level": "unverified"
+    },
+    "0x40": {
+      "name": "m_fPauseCamY",
       "type": "float",
-      "name": "fVal2"
-     },
-     {
-      "type": "unsigned __int8",
-      "name": "pData"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 mangle硬真值全量定谳(CmdCameraOrbitPos): int(c"
-  },
-  "0x0042e4d0": {
-   "name": "CmdRoleMoveSmooth",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
+      "source": "binary:raw_12votes | [97挂账裁决 2026-10-16] m_fField3C ⇒ m_nTodo_3C（泛化词 Field+偏移尾（PalScriptMgr 对实证 PDB 漂移 0x3C→0x40 差+4）=禁令形；零表达式/零布局改动） | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 正名（原 m_nTodo_3C）：SetPauseState `m = m_fCamY`（保存相机 Y）；五面：①SetPauseState ②m_fCamY 赋值源 ③float 域 ④PalScriptMgr ⑤暂停/恢复交互；confidence=75",
+      "evidence_level": "unverified"
+    },
+    "0x44": {
+      "name": "m_pBigMapSce",
+      "type": "scSCEFile *",
+      "source": "A:decomp LODWORD(this->m_fField40)=this->m_scesys where m_scesys is scSCEFile* | decomp:assigned_from_m_scesys_and_m_nSavedDataB",
+      "evidence_level": "unverified"
+    },
+    "0x48": {
+      "name": "m_wndTextBox",
+      "type": "float",
+      "source": "binary:raw_14votes | decomp:Normalize_called_on_this_field | [97挂账裁决 2026-10-16] m_fField44 ⇒ m_nTodo_44（泛化词 Field+偏移尾（PalScriptMgr 对实证 PDB 漂移 0x3C→0x40 差+4）=禁令形；零表达式/零布局改动） | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 正名（原 m_nTodo_44）：ShowTextBox `UIWnd::sub_445FA0((UIWnd*)&m,a2)` + SetName(pszText)（嵌入 UI 对象文本设置）；①ShowTextBox ②UIWnd 子对象方法 ③+72 嵌入域 ④PalScriptMgr ⑤文本框展示；confidence=72",
+      "evidence_level": "unverified"
+    },
+    "0x4c": {
+      "name": "m_fPosZ",
+      "type": "float",
+      "source": "binary:raw_18votes | decomp:used_as_Z_coord_in_ExecuteBlock",
+      "evidence_level": "unverified"
+    },
+    "0x50": {
+      "name": "m_scepath",
+      "type": "scSCEFile *",
+      "source": "A:decomp LODWORD(this->m_scepath)=this->m_scesys where m_scesys is scSCEFile*",
+      "evidence_level": "unverified"
+    },
+    "0x54": {
+      "name": "m_bBigMapState",
+      "type": "unsigned char",
+      "source": "A:decomp PalScriptMgr::ExecuteFrame LOBYTE(this->m_bigMapState) compare to 0/1 + SetBigMapState LOBYTE assignment — byte-only access",
+      "evidence_level": "unverified"
+    },
+    "0x58": {
+      "name": "m_scriptAux",
       "type": "int",
-      "name": "nVal"
-     },
-     {
-      "type": "unsigned __int8",
-      "name": "pData"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(CmdRoleMoveSmooth): int(int,int,int); 原注解2026-11-18 mangle硬真值定谳(HHH): int(int,int"
-  },
-  "0x00429d80": {
-   "name": "InitControlBlock",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00429f90": {
-   "name": "BuildFullTransform",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "gbMatrix4 *",
-      "name": "pMatrix"
-     },
-     {
-      "type": "struct gbVec3D *",
-      "name": "pPos"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x0042ac80": {
-   "name": "CmdUpdateRolePath",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "float *",
-      "name": "pfVal"
-     },
-     {
-      "type": "float *",
-      "name": "pfVal2"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(CmdUpdateRolePath): int(int,float *,float *); 原注解2026-11-18 mangle硬真值定谳(HPAMPAM): int(flo"
-  },
-  "0x0042afa0": {
-   "name": "SaveExecutionState",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x0042b450": {
-   "name": "IsPosInBounds",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "BOOL",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "float *",
-      "name": "pfPos"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(IsPosInBounds): int(int,float *); 原注解2026-11-18 mangle硬真值定谳(HPAM): int(float "
-  },
-  "0x0042c3a0": {
-   "name": "IsInputBlocked",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "bool",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00434cc0": {
-   "name": "IsWaitComplete",
-   "ordinal": 1,
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "BOOL",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00434c80": {
-   "name": "UpdateLoadProgress",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void *",
-    "cc": "cdecl",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "static"
-   ],
-   "name_note": "[static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变"
-  },
-  "0x004100a0": {
-   "name": "RunScript",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "cdecl",
-    "params": [
-     {
+      "source": "B:naming_m_n+FPU_misattrib | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 正名（原 m_nTodo_054）：UpdateScript `PalScript::GetCount((PalScript*)&m,0)`（嵌入 PalScript 子对象起始位）+ `m==3` 状态首域视图；①UpdateScript ②PalScript 方法 ③+88 嵌入域 ④PalScriptMgr ⑤脚本更新；confidence=72 | [P2 成员消歧 2026-10-19] m_script→m_scriptAux（消歧：@88=int（型证 ✓ 标量）⇒ Aux（对偶消歧）· 与 @8 主容器分立 ✓）",
+      "evidence_level": "unverified"
+    },
+    "0x5c": {
+      "name": "m_pScriptObjMain",
+      "type": "gbVisNode *",
+      "source": "binary:raw_5votes | [主攻点2续 2026-10-17] 五面满卡 5/5 正名：①调用者=PalScriptMgr::UpdateScriptRoles 脚本角色更新帧（31 站）②被调=gbVisNode::SetTimeScale(node,0.0) 时间缩放 + slot24 虚调用（Update 族）③成员访问=+92 读为 gbVisNode* 指针 ④类归属=PalScriptMgr 脚本管理 ⑤交互=脚本角色更新帧内时间缩放/状态更新生命周期；A 级=idapro decomp 用法 31 站（SetTimeScale 实参 cast 形）；原名 m_nTodo_058 ⇒ 再创作命名 m_pRoleVisNode（功能驱动：脚本角色可视节点指针）；类型正名 int→gbVisNode *（同宽 4B 布局等价） | evidence: 详前文 A 级形证 | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 正名（原 m_pRoleVisNode）：UpdateScript 虚调用 `(*(fn)(m+24))(...)`（对象指针+虚表偏移）；①UpdateScript ②虚分派 ③+92 指针域 ④PalScriptMgr ⑤脚本对象驱动；confidence=72 | [P2 成员消歧 2026-10-19] m_pScriptObj→m_pScriptObjMain（消歧（C2371）：@92=gbVisNode*（型证 ✓ 可视节点指针）⇒ Main · @304=PalScriptMgr* 另立）",
+      "evidence_level": "A"
+    },
+    "0x60": {
+      "name": "m_pExecSystem",
+      "type": "char *",
+      "source": "binary:raw_7votes | fix:int_to_ptr",
+      "note": "replaced void* with char* (IDB struct compat)",
+      "evidence_level": "unverified"
+    },
+    "0x64": {
+      "name": "m_nTodo_060",
       "type": "int",
-      "name": "nVal"
-     },
-     {
+      "source": "reverted_auto_semantic:2x_access|reverted:pseudo_semantic | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x68": {
+      "name": "m_nTodo_064",
       "type": "int",
-      "name": "nVal2"
-     },
-     {
+      "source": "transfer_from_Camera_off_504 | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x6c": {
+      "name": "m_nTodo_068",
+      "type": "short",
+      "source": "A:66_prefix_word_access_in_class_method | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x70": {
+      "name": "m_nTodo_06C",
+      "type": "short",
+      "source": "A:66_prefix_word_access_in_class_method | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x74": {
+      "name": "m_nTodo_070",
       "type": "int",
-      "name": "nVal3"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(RunScript): int(int,int,int,int); 原注解无",
-   "flags": [
-    "static"
-   ],
-   "name_note": "[static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变"
+      "source": "transfer_from_Camera_off_516 | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x78": {
+      "name": "m_nTodo_074",
+      "type": "float",
+      "source": "A:FPU_disp8_in_class_method | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x7c": {
+      "name": "m_nTodo_078",
+      "type": "int",
+      "source": "transfer_from_Camera_off_524 | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x80": {
+      "name": "m_nTodo_07C",
+      "type": "float",
+      "source": "A:FPU_disp8_in_class_method | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x84": {
+      "name": "m_nExecParam",
+      "type": "int",
+      "source": "A:0_fpu_in_14+_refs_all_mov_load_store | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x88": {
+      "name": "m_vRolePos",
+      "type": "int",
+      "source": "transfer_from_Camera_off_536 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x8c": {
+      "name": "m_fDefaultFOV",
+      "type": "float",
+      "source": "transfer_from_Camera_off_540 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x98": {
+      "name": "m_nScriptIdx",
+      "type": "int",
+      "source": "binary_scan:2refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x9c": {
+      "name": "m_pCurScriptBlock",
+      "type": "void *",
+      "source": "binary_scan:8refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xa0": {
+      "name": "m_nBlockEndAddr",
+      "type": "int",
+      "source": "binary:disp32_1hits_1funcs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xa4": {
+      "name": "m_pExecState",
+      "type": "void *",
+      "source": "A:0_fpu_in_14+_refs_all_mov_load_store | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xa8": {
+      "name": "m_pVarContext",
+      "type": "int",
+      "source": "A:0_fpu_in_14+_refs_all_mov_load_store | 主攻点2续 2026-10-17（verifier·A 级逐条）：型保留 | 0x42B9xx `*((char*)&m_pVarContext+strlen+3)-48` **取址字节走查+ASCII 转数**（判据②） | evidence: 详前文 A 级形证",
+      "evidence_level": "A"
+    },
+    "0xac": {
+      "name": "m_szScriptFile",
+      "type": "char[6]",
+      "source": "fix:span=6_next_hits=4",
+      "evidence_level": "unverified"
+    },
+    "0xb2": {
+      "name": "m_bExecuteBlock",
+      "type": "unsigned char",
+      "source": "binary:disp32_23hits_1funcs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xb3": {
+      "name": "m_bScriptPause",
+      "type": "unsigned char",
+      "source": "ida_decomp:ExecuteBlock if(!this) + toggle, 13 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xb4": {
+      "name": "m_RoleAnimData",
+      "type": "int",
+      "source": "binary_scan:2refs",
+      "evidence_level": "unverified"
+    },
+    "0xbc": {
+      "name": "m_bRunning",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xc0": {
+      "name": "m_bBlockActive",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xc4": {
+      "name": "m_bBlockFlag",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xcc": {
+      "name": "m_nTodo_0C8",
+      "type": "int",
+      "source": "gap_fill:ida_decomp_access | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xd0": {
+      "name": "m_nSavedBlockNum",
+      "type": "int",
+      "source": "gap_fill:ida_decomp_access | annotate_todo",
+      "evidence_level": "unverified"
+    },
+    "0xd4": {
+      "name": "m_pTodo_84",
+      "type": "unsigned char",
+      "source": "raw_decomp:Hex-Rays_type_cast | downgraded:2026-10-15 名型冲突(名断言具体类/型char*或void*且全库decomp零解引用)→诚实占位名,待A级this调用证据后语义化 | 主攻点2续 2026-10-17（verifier·A 级逐条）：型保留 | 0x42B75B `*(DWORD*)&m_pTodo_84=*(DWORD*)(x+40)`+`m_nTodo_024=*(DWORD*)&` **DWORD 位搬双视**（判据③）；伪名挂账 | evidence: 详前文 A 级形证",
+      "note": "原名 m_pSavedIndex 降级(未证语义名,CLAUDE.md 禁伪语义)",
+      "evidence_level": "A"
+    },
+    "0xd5": {
+      "name": "m_bOpcodeFlag",
+      "type": "unsigned char",
+      "source": "ida_decomp:ExecuteOpcode = v2+60, ExecuteBlock = _bScriptPause, 9 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xd8": {
+      "name": "m_nExecuteBlock",
+      "type": "int",
+      "source": "binary:6x access",
+      "evidence_level": "unverified"
+    },
+    "0xdc": {
+      "name": "m_nSavedDataA",
+      "type": "int",
+      "source": "B:naming_m_n+FPU_misattrib",
+      "evidence_level": "unverified"
+    },
+    "0xe0": {
+      "name": "m_nSavedDataB",
+      "type": "int",
+      "source": "ida_decomp:ExecuteBlock *64 = *220, 16 refs",
+      "evidence_level": "unverified"
+    },
+    "0xe4": {
+      "name": "m_fAngle",
+      "type": "float",
+      "source": "binary:3x access",
+      "evidence_level": "unverified"
+    },
+    "0xe8": {
+      "name": "m_nExecRangeA",
+      "type": "int",
+      "source": "ida_decomp:ExecuteBlock this+228+this+236",
+      "evidence_level": "unverified"
+    },
+    "0xec": {
+      "name": "m_nExecRangeB",
+      "type": "int",
+      "source": "B:naming_m_n+FPU_misattrib",
+      "evidence_level": "unverified"
+    },
+    "0xf0": {
+      "name": "m_nExecRangeC",
+      "type": "int",
+      "source": "B:naming_m_n+FPU_misattrib",
+      "evidence_level": "unverified"
+    },
+    "0xf4": {
+      "name": "m_nExecRangeD",
+      "type": "int",
+      "source": "ida_decomp:ExecuteBlock LODWORD(v129)=this",
+      "evidence_level": "unverified"
+    },
+    "0xf8": {
+      "name": "m_nCmdType",
+      "type": "unsigned char",
+      "source": "ida_decomp:RunCommand/ExecuteBlock switch(this), 11 refs",
+      "evidence_level": "unverified"
+    },
+    "0xf9": {
+      "name": "m_nTodo_0F5",
+      "type": "unsigned char",
+      "source": "raw_decomp:Hex-Rays_type_cast | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "B",
+      "access_spectrum": "zero_access"
+    },
+    "0xfa": {
+      "name": "m_bExecuteOpcode",
+      "type": "unsigned char",
+      "source": "raw_decomp:Hex-Rays_type_cast | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "B",
+      "access_spectrum": "zero_access"
+    },
+    "0xfb": {
+      "name": "m_nTodo_0F7",
+      "type": "unsigned char",
+      "source": "raw_decomp:Hex-Rays_type_cast | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "B",
+      "access_spectrum": "zero_access"
+    },
+    "0xfc": {
+      "name": "m_nCmdValue",
+      "type": "int",
+      "source": "B:naming_m_n+FPU_misattrib",
+      "evidence_level": "unverified"
+    },
+    "0x100": {
+      "name": "m_nCmdParam0",
+      "type": "short",
+      "source": "A:66_prefix_word_access_in_class_method",
+      "evidence_level": "unverified"
+    },
+    "0x104": {
+      "name": "m_nCmdParam1",
+      "type": "short",
+      "source": "A:66_prefix_word_access_in_class_method",
+      "evidence_level": "unverified"
+    },
+    "0x108": {
+      "name": "m_nCmdParam2",
+      "type": "int",
+      "source": "ida_decomp:ExecuteBlock param, also as float, 3 refs",
+      "evidence_level": "unverified"
+    },
+    "0x10c": {
+      "name": "m_nExecCounter",
+      "type": "int",
+      "source": "B:naming_m_n+FPU_misattrib | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x110": {
+      "name": "m_pRoleSystemCache",
+      "type": "RoleSystem *",
+      "source": "A+:decomp_assigned_from_m_pRoleSystem_in_UpdateScriptRoles",
+      "evidence_level": "unverified"
+    },
+    "0x114": {
+      "name": "m_wRoleField114",
+      "type": "unsigned short",
+      "source": "正名20261120(R5第五批): UpdateScriptRoles: 从脚本对象 +104 处拷 WORD | 原 m_nTodo_110",
+      "evidence_level": "B"
+    },
+    "0x116": {
+      "name": "m_wRoleField116",
+      "type": "unsigned short",
+      "source": "正名20261120(R5第五批): 从 +106 拷 WORD | 原 m_nTodo_112",
+      "evidence_level": "B"
+    },
+    "0x118": {
+      "name": "m_Actor",
+      "type": "short",
+      "source": "raw_decomp:Hex-Rays_type_cast | name_from_Camera",
+      "evidence_level": "B"
+    },
+    "0x11a": {
+      "name": "m_bRoleField11A",
+      "type": "unsigned char",
+      "source": "正名20261120(R5第五批): 从 +110 拷 BYTE | 原 m_nTodo_116",
+      "evidence_level": "B"
+    },
+    "0x11c": {
+      "name": "m_nField_0118",
+      "type": "short",
+      "source": "raw_decomp:Hex-Rays_type_cast | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "B",
+      "access_spectrum": "zero_access"
+    },
+    "0x11e": {
+      "name": "m_nTodo_11A",
+      "type": "unsigned char",
+      "source": "reverted_auto_semantic:2x_access|reverted:pseudo_semantic | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x120": {
+      "name": "m_nTodo_11C",
+      "type": "int",
+      "source": "transfer_from_Camera_off_688 | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x128": {
+      "name": "m_aRoleScriptAux",
+      "type": "char *",
+      "source": "gap_fill:ida_decomp_access | type_fix:int→void*(naming m_p + annotate_todo) | downgraded:2026-10-15 名型冲突(名断言具体类/型char*或void*且全库decomp零解引用)→诚实占位名,待A级this调用证据后语义化",
+      "note": "replaced void* with char* (IDB struct compat) | 原名 m_pSubScript 降级(未证语义名,CLAUDE.md 禁伪语义)",
+      "evidence_level": "A",
+      "name_note": "A: PalScriptMgr::UpdateScriptRoles 0x42b5b0 idx=m_pScriptObjAux; v29=*((DWORD*)&this->m_pTodo_128+3*idx); v30=&field+3*idx ⇒ 每角色3 dword 的辅助脚本数据数组"
+    },
+    "0x12c": {
+      "name": "m_nScriptCount",
+      "type": "int",
+      "source": "gap_fill:ida_decomp_access | annotate_todo",
+      "evidence_level": "unverified"
+    },
+    "0x130": {
+      "name": "m_pScriptObjAux",
+      "type": "PalScriptMgr *",
+      "source": "ida_decomp:ExecuteBlock Destroy(this), if(this), 10 refs+codegen_infer | [P2 成员消歧 2026-10-19] m_pScriptObj→m_pScriptObjAux（消歧：@304=PalScriptMgr*（型证 ✓ 自指针/管理器域）⇒ Aux · 与 @92 分立 ✓）",
+      "evidence_level": "unverified"
+    },
+    "0x134": {
+      "name": "m_nScriptDepth",
+      "type": "int",
+      "source": "ida_decomp:ExecuteOpcode +1, >0 check, 4 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x138": {
+      "name": "m_fPrevPosX",
+      "type": "float",
+      "source": "ida_decomp:ExecuteBlock +320-this = deltaX",
+      "evidence_level": "unverified"
+    },
+    "0x13c": {
+      "name": "m_fPrevPosY",
+      "type": "float",
+      "source": "ida_decomp:ExecuteBlock +324-this = deltaY",
+      "evidence_level": "unverified"
+    },
+    "0x140": {
+      "name": "m_nExecuteOpcode",
+      "type": "int",
+      "source": "binary:disp32_2hits_2funcs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x144": {
+      "name": "m_fExecuteBlock",
+      "type": "float",
+      "source": "binary:1x access | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x148": {
+      "name": "m_fCurPosY",
+      "type": "float",
+      "source": "ida_decomp:ExecuteBlock this - +312 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x14c": {
+      "name": "m_fAnimSpeed",
+      "type": "float",
+      "source": "binary:1x access | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x16c": {
+      "name": "m_nField_0168",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x170": {
+      "name": "m_RolePos",
+      "type": "int",
+      "source": "binary_scan:2refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x17c": {
+      "name": "m_RoleDir",
+      "type": "int",
+      "source": "binary_scan:2refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x188": {
+      "name": "m_nRoleState",
+      "type": "int",
+      "source": "binary_scan:2refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x18c": {
+      "name": "m_RoleSubData",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x194": {
+      "name": "m_nRoleParam1",
+      "type": "int",
+      "source": "binary_scan:2refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x198": {
+      "name": "m_nRoleParam2",
+      "type": "int",
+      "source": "binary_scan:2refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x19c": {
+      "name": "m_nRoleParam3",
+      "type": "int",
+      "source": "binary_scan:2refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x1a0": {
+      "name": "m_pRoleScript",
+      "type": "void *",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x1a8": {
+      "name": "m_nField_01A4",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x1c4": {
+      "name": "m_pOpResult",
+      "type": "void *",
+      "source": "binary_scan:4refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x1d8": {
+      "name": "m_bTileType",
+      "type": "unsigned char",
+      "source": "binary:ida_refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x1f0": {
+      "name": "m_fSpeed1",
+      "type": "float",
+      "source": "A:FPU_binary_evidence | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x1f4": {
+      "name": "m_fSpeed2",
+      "type": "float",
+      "source": "binary_scan:1refs",
+      "evidence_level": "unverified"
+    },
+    "0x1f8": {
+      "name": "m_nScriptID",
+      "type": "short",
+      "source": "ida_decomp:ExecScript_42bf90 ==0xFFFF sentinel | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x212": {
+      "name": "m_nRoleIndex",
+      "type": "short",
+      "source": "gap_fill:ida_decomp_access | annotate_todo | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x214": {
+      "name": "m_ScriptRoleState",
+      "type": "int",
+      "source": "正名20261120(R5第五批): BYTE2=从+362 拷(≠0xFF 判定)+gbVec3D 接力——脚本角色状态机 | 原 m_nTodo_214",
+      "note": "原名 m_fPosAYTarget 降级(未证语义名,CLAUDE.md 禁伪语义)",
+      "evidence_level": "unverified"
+    },
+    "0x21a": {
+      "name": "m_bScriptByte",
+      "type": "unsigned char",
+      "source": "ida_decomp:if(this!=0xFF), 2 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x21c": {
+      "name": "m_fPosAX",
+      "type": "float",
+      "source": "ida_decomp:ExecuteBlock = this+548 + this, 3 refs",
+      "evidence_level": "unverified"
+    },
+    "0x220": {
+      "name": "m_fPosAY",
+      "type": "float",
+      "source": "ida_decomp:ExecuteBlock = this+552 + this, 3 refs",
+      "evidence_level": "unverified"
+    },
+    "0x224": {
+      "name": "m_fPosAZ",
+      "type": "float",
+      "source": "ida_decomp:ExecuteBlock = this+556 + this, 3 refs",
+      "evidence_level": "unverified"
+    },
+    "0x228": {
+      "name": "m_fPosBX",
+      "type": "float",
+      "source": "ida_decomp:ExecuteBlock added to posA, 3 refs",
+      "evidence_level": "unverified"
+    },
+    "0x22c": {
+      "name": "m_fPosBY",
+      "type": "float",
+      "source": "ida_decomp:ExecuteBlock added to posA, 3 refs",
+      "evidence_level": "unverified"
+    },
+    "0x230": {
+      "name": "m_fPosBZ",
+      "type": "float",
+      "source": "ida_decomp:ExecuteBlock added to posA, 3 refs",
+      "evidence_level": "unverified"
+    },
+    "0x234": {
+      "name": "m_nMatrixData",
+      "type": "int",
+      "source": "binary:1x access",
+      "evidence_level": "unverified"
+    },
+    "0x238": {
+      "name": "m_bRunCommand",
+      "type": "unsigned char",
+      "source": "raw_decomp:Hex-Rays_type_cast | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "B",
+      "access_spectrum": "zero_access"
+    },
+    "0x23c": {
+      "name": "m_nRoleField23C",
+      "type": "int",
+      "source": "正名20261120(R5第五批): 从 +400 拷 DWORD | 原 m_nTodo_238",
+      "evidence_level": "unverified"
+    },
+    "0x240": {
+      "name": "m_bScriptInputBlock",
+      "type": "int",
+      "source": "raw_decomp:Hex-Rays_type_cast | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 正名（原 m_nTodo_23C）：IsInputBlocked `if (m || m_bInputBlock)` 阻断或逻辑 + UpdateScript `= *(DWORD*)(src+404)` 参数拷贝；①IsInputBlocked ②阻断判 ③+576 标志 ④PalScriptMgr ⑤输入阻断交互；confidence=80",
+      "evidence_level": "B"
+    },
+    "0x244": {
+      "name": "m_bInputBlock",
+      "type": "int",
+      "source": "raw_decomp:Hex-Rays_type_cast",
+      "evidence_level": "B"
+    },
+    "0x248": {
+      "name": "m_bRoleLock",
+      "type": "int",
+      "source": "reverted_auto_semantic:3x_access|reverted:pseudo_semantic",
+      "evidence_level": "unverified"
+    },
+    "0x278": {
+      "name": "m_pCaseTable",
+      "type": "void *",
+      "source": "binary_scan:8refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x27c": {
+      "name": "m_nTodo_278",
+      "type": "int",
+      "source": "binary_scan:1refs | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x318": {
+      "name": "m_pTodo_318",
+      "type": "char *",
+      "source": "gap_fill:ida_decomp_access | type_fix:int→void*(naming m_p + annotate_todo) | downgraded:2026-10-15 名型冲突(名断言具体类/型char*或void*且全库decomp零解引用)→诚实占位名,待A级this调用证据后语义化 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "note": "replaced void* with char* (IDB struct compat) | 原名 m_pRoleSystem 降级(未证语义名,CLAUDE.md 禁伪语义)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x31c": {
+      "name": "m_nBlockHandle",
+      "type": "int",
+      "source": "ida_decomp:loaded in ExecuteOpcode",
+      "evidence_level": "unverified"
+    },
+    "0x320": {
+      "name": "m_pRoleSystem",
+      "type": "RoleSystem *",
+      "source": "ida_decomp:ExecuteOpcode GetRolePtr(*(this+16)), 33 refs+codegen_infer | 名修正 20261124: m_pSceneMgr 名型冲突(SceneMgr 类已退役实锤; 本槽型=RoleSystem*), 名随型对齐",
+      "evidence_level": "unverified",
+      "name_old": "m_pSceneMgr"
+    },
+    "0x324": {
+      "name": "m_bRoleCmd",
+      "type": "unsigned char",
+      "source": "binary:3x access",
+      "evidence_level": "unverified"
+    },
+    "0x328": {
+      "name": "m_nExecState",
+      "type": "int",
+      "source": "ida_decomp:ExecuteBlock = 1/2, 8 refs",
+      "evidence_level": "unverified"
+    },
+    "0x32c": {
+      "name": "m_pCmdBuffer",
+      "type": "char *",
+      "source": "ida_decomp:PAL3_Helper_426E80(this,&a2) | type_fix:int→void*(naming+decomp)",
+      "note": "replaced void* with char* (IDB struct compat)",
+      "evidence_level": "unverified"
+    },
+    "0x330": {
+      "name": "m_nLoopCountA",
+      "type": "int",
+      "source": "ida_decomp:this-1, decrement",
+      "evidence_level": "unverified"
+    },
+    "0x334": {
+      "name": "m_nLoopCountB",
+      "type": "int",
+      "source": "ida_decomp:this+1, increment",
+      "evidence_level": "unverified"
+    },
+    "0x338": {
+      "name": "m_nLoopCountC",
+      "type": "int",
+      "source": "ida_decomp:this+1, increment",
+      "evidence_level": "unverified"
+    },
+    "0x33c": {
+      "name": "m_nSavedPosX",
+      "type": "int",
+      "source": "binary:2x access | annotate_todo",
+      "evidence_level": "unverified"
+    },
+    "0x340": {
+      "name": "m_pSubScriptB",
+      "type": "PalScriptMgr *",
+      "source": "ida_decomp:ExecuteOpcode _sub_42FCC0(this), 12 refs+codegen_infer",
+      "evidence_level": "unverified"
+    },
+    "0x344": {
+      "name": "m_nScriptCamX",
+      "type": "int",
+      "source": "fix:decomp_LODWORD_only_no_fpu",
+      "evidence_level": "unverified"
+    },
+    "0x348": {
+      "name": "m_nScriptCamY",
+      "type": "int",
+      "source": "fix:decomp_LODWORD_only_no_fpu",
+      "evidence_level": "unverified"
+    },
+    "0x34c": {
+      "name": "m_pScriptBlock",
+      "type": "char *",
+      "source": "ida_decomp:ExecuteOpcode = this+76, 11 refs | type_fix:int→void*(decomp ptr usage)",
+      "note": "replaced void* with char* (IDB struct compat)",
+      "evidence_level": "unverified"
+    },
+    "0x350": {
+      "name": "m_pExecObj",
+      "type": "char *",
+      "source": "ida_decomp:ExecuteOpcode deref as void***, 12 refs | type_fix:int→void*(triple deref)",
+      "note": "replaced void* with char* (IDB struct compat)",
+      "evidence_level": "unverified"
+    },
+    "0x354": {
+      "name": "m_fExecParam",
+      "type": "float",
+      "source": "ida_decomp:ExecuteOpcode = v52/v39, 8 refs",
+      "evidence_level": "unverified"
+    },
+    "0x358": {
+      "name": "m_fExecPosY",
+      "type": "float",
+      "source": "ida_decomp:ExecuteOpcode = y, 4 refs",
+      "evidence_level": "unverified"
+    },
+    "0x35c": {
+      "name": "m_fExecPosZ",
+      "type": "float",
+      "source": "ida_decomp:ExecuteOpcode = v53, 4 refs",
+      "evidence_level": "unverified"
+    },
+    "0x360": {
+      "name": "m_nExecState2",
+      "type": "int",
+      "source": "ida_decomp:ExecuteOpcode = v55, 4 refs",
+      "evidence_level": "unverified"
+    },
+    "0x364": {
+      "name": "m_pWaitObj",
+      "type": "char *",
+      "source": "ida_decomp:ExecuteOpcode deref as void**, 4 refs | type_fix:int→void*(double deref)",
+      "note": "replaced void* with char* (IDB struct compat)",
+      "evidence_level": "unverified"
+    },
+    "0x368": {
+      "name": "m_nRoleMoveTarget",
+      "type": "int",
+      "source": "0x42e6d1 mov eax,DWORD PTR [esi+0x368]（CmdRoleMoveDirect）",
+      "evidence_level": "A",
+      "name_note": "CmdRoleMoveDirect 读 0x368 作移动目标参数，4B int。"
+    },
+    "0x36c": {
+      "name": "m_nWaitCount",
+      "type": "int",
+      "source": "ida_decomp:ExecuteOpcode if(this), this-1, 21 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x370": {
+      "name": "m_pTodo_370",
+      "type": "char *",
+      "source": "gap_fill:ida_decomp_access | type_fix:int→void*(naming m_p + annotate_todo) | downgraded:2026-10-15 名型冲突(名断言具体类/型char*或void*且全库decomp零解引用)→诚实占位名,待A级this调用证据后语义化 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "note": "replaced void* with char* (IDB struct compat) | 原名 m_pScriptInst 降级(未证语义名,CLAUDE.md 禁伪语义)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x374": {
+      "name": "m_fDirNeg",
+      "type": "float",
+      "source": "ida_decomp:ExecuteBlock -this(negated)",
+      "evidence_level": "unverified"
+    },
+    "0x378": {
+      "name": "m_pClearResult",
+      "type": "char *",
+      "source": "ida_decomp:ExecuteOpcode = Destroy(v2+64), 12 refs | fix:int_to_ptr",
+      "note": "replaced void* with char* (IDB struct compat)",
+      "evidence_level": "unverified"
+    },
+    "0x37c": {
+      "name": "m_nExecHandle",
+      "type": "int",
+      "source": "ida_decomp:*(this+222) loaded | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x3bc": {
+      "name": "m_nState",
+      "type": "int",
+      "source": "transfer_from_Camera_off_1356 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x420": {
+      "name": "m_bDirty",
+      "type": "int",
+      "source": "transfer_from_Camera_off_1456 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x47c": {
+      "name": "m_nFrameState",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x4f8": {
+      "name": "m_nOpType",
+      "type": "int",
+      "source": "binary_scan:2refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x508": {
+      "name": "m_nCmdData",
+      "type": "int",
+      "source": "binary_scan:4refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x50c": {
+      "name": "m_nFrameScriptId",
+      "type": "int[2]",
+      "source": "0x42f5da mov DWORD PTR [esi+0x510],eax（ExecuteFrame）",
+      "evidence_level": "A",
+      "name_note": "ExecuteFrame 以 dword 写 0x510；0x50c–0x514 8B 按 int[2]。"
+    },
+    "0x514": {
+      "name": "m_fFramePosX",
+      "type": "int",
+      "source": "binary_scan:3refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x518": {
+      "name": "m_fFramePosY",
+      "type": "int",
+      "source": "binary_scan:4refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x51c": {
+      "name": "m_fFramePosZ",
+      "type": "int",
+      "source": "binary_scan:3refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x520": {
+      "name": "m_fFrameScale",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x524": {
+      "name": "m_fFrameRot",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x528": {
+      "name": "m_nFrameParam",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x5cc": {
+      "name": "m_OpSubObj",
+      "type": "int",
+      "source": "binary_scan:3refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x5d0": {
+      "name": "m_OpParam",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x5d4": {
+      "name": "m_OpData",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x5e0": {
+      "name": "m_OpBuffer",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x778": {
+      "name": "m_nTodo_774",
+      "type": "int",
+      "source": "gap_fill:ida_decomp_access | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x780": {
+      "name": "m_ctrlParabola",
+      "type": "int",
+      "source": "ida_decomp:UIParabolaCtrl::GetState(this) | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x7d4": {
+      "name": "m_nField_07D0",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x940": {
+      "name": "m_nTodo_93C",
+      "type": "int",
+      "source": "gap_fill:ida_decomp_access | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x948": {
+      "name": "m_wndTextDisplay",
+      "type": "UIWnd *",
+      "source": "ida_decomp:UIWnd::SetEnable(this,Buffer,0)+codegen_infer | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x970": {
+      "name": "m_nField_096C",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xb40": {
+      "name": "m_nField_0B3C",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xb78": {
+      "name": "m_nField_0B74",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xc08": {
+      "name": "m_nField_0C04",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xc68": {
+      "name": "m_nField_0C64",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xc74": {
+      "name": "m_nField_0C70",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xcd0": {
+      "name": "m_bDeviceResetFlag",
+      "type": "int",
+      "source": "gap_fill:ida_decomp_access | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 正名（原 m_nTodo_CCC）：PAL3::HandleDeviceReset `m = v4`（设备复位处理器置值）；①HandleDeviceReset ②设备复位流程 ③+3280 域 ④PalScriptMgr ⑤设备复位交互；confidence=65 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xcd4": {
+      "name": "m_pTodo_CD4",
+      "type": "char *",
+      "source": "gap_fill:ida_decomp_access | type_fix:int→void*(naming m_p + annotate_todo) | downgraded:2026-10-15 名型冲突(名断言具体类/型char*或void*且全库decomp零解引用)→诚实占位名,待A级this调用证据后语义化 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "note": "replaced void* with char* (IDB struct compat) | 原名 m_pScreenEffect 降级(未证语义名,CLAUDE.md 禁伪语义)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xcd8": {
+      "name": "m_nField_CD4",
+      "type": "unsigned char",
+      "source": "binary:3x access | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xcdc": {
+      "name": "m_nScreenEffect",
+      "type": "int",
+      "source": "ida_decomp:_init_44b0f0 = ProcessEffect(2), 4 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xce0": {
+      "name": "m_nEffectTick",
+      "type": "int",
+      "source": "ida_decomp:_init_44b0f0 = TickCount, 2 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xce4": {
+      "name": "m_nTickStamp",
+      "type": "int",
+      "source": "ida_decomp:_init_44b0f0 = TickCount, 3 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xce8": {
+      "name": "m_bEffectInit",
+      "type": "unsigned char",
+      "source": "ida_decomp:_init_44b0f0 if(!this) set 1, 3 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xcec": {
+      "name": "m_bEffectActive",
+      "type": "unsigned char",
+      "source": "ida_decomp:_init_44b0f0 set 0, if(this), 8 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xced": {
+      "name": "m_nTodo_CE9",
+      "type": "unsigned char",
+      "source": "binary_scan:3refs | [成员用法语义 2026-10-17 analyzer·PalScriptMgr+ScriptSystemData 分片] 挂账：无用法/跨类同名碰撞噪声/仅参数拷贝——五面不闭合不赋名 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xe74": {
+      "name": "m_nField_0E70",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0xfc0": {
+      "name": "m_RoleCmdCtx",
+      "type": "int",
+      "source": "binary_scan:11refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x11cc": {
+      "name": "m_nTileFlags",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x11d0": {
+      "name": "m_fTileHeight",
+      "type": "float",
+      "source": "binary_scan:2refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x13b0": {
+      "name": "m_nField_13AC",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x146c": {
+      "name": "m_nField_1468",
+      "type": "int",
+      "source": "binary_scan:1refs",
+      "evidence_level": "unverified"
+    },
+    "0x1494": {
+      "name": "m_nField_1490",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x1568": {
+      "name": "m_nField_1564",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x1600": {
+      "name": "m_nField_15FC",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x162c": {
+      "name": "m_nField_1628",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x1b14": {
+      "name": "m_nField_1B10",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x1b64": {
+      "name": "m_nField_1B60",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x1c10": {
+      "name": "m_nField_1C0C",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x1d98": {
+      "name": "m_nField_1D94",
+      "type": "int",
+      "source": "binary_scan:1refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x2108": {
+      "name": "m_nCost",
+      "type": "int",
+      "source": "gap_fill:ida_decomp_access | annotate_todo | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x2110": {
+      "name": "m_nCapacity",
+      "type": "int",
+      "source": "ida_decomp:_init_44b0f0 loaded, >= compare, 3 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x21f8": {
+      "name": "m_fFrameTime",
+      "type": "float",
+      "source": "binary_scan:7refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x21fc": {
+      "name": "m_fFrameDelta",
+      "type": "float",
+      "source": "binary_scan:5refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x2200": {
+      "name": "m_fFrameTotal",
+      "type": "float",
+      "source": "binary_scan:7refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x250c": {
+      "name": "m_pTodo_250C",
+      "type": "char *",
+      "source": "gap_fill:ida_decomp_access | type_fix:int→void*(naming m_p + annotate_todo) | downgraded:2026-10-15 名型冲突(名断言具体类/型char*或void*且全库decomp零解引用)→诚实占位名,待A级this调用证据后语义化 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "note": "replaced void* with char* (IDB struct compat) | 原名 m_pScriptInstB 降级(未证语义名,CLAUDE.md 禁伪语义)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x2510": {
+      "name": "m_pTodo_2510",
+      "type": "char *",
+      "source": "gap_fill:ida_decomp_access | type_fix:int→void*(naming m_p + annotate_todo) | downgraded:2026-10-15 名型冲突(名断言具体类/型char*或void*且全库decomp零解引用)→诚实占位名,待A级this调用证据后语义化 | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "note": "replaced void* with char* (IDB struct compat) | 原名 m_pScriptInstC 降级(未证语义名,CLAUDE.md 禁伪语义)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x2514": {
+      "name": "m_pScriptInstA",
+      "type": "char *",
+      "source": "ida_decomp:Destroy(this)→+9500, 2 refs | type_fix:int→void*(destroy pattern) | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "note": "replaced void* with char* (IDB struct compat)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x2518": {
+      "name": "m_pScriptInstD",
+      "type": "PalScriptMgr *",
+      "source": "ida_decomp:Destroy(this)→+9504, 2 refs+codegen_infer | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x251c": {
+      "name": "m_pScriptInstE",
+      "type": "char *",
+      "source": "ida_decomp:Destroy(this), 2 refs | type_fix:int→void*(destroy pattern) | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "note": "replaced void* with char* (IDB struct compat)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x2520": {
+      "name": "m_nScriptResultA",
+      "type": "int",
+      "source": "ida_decomp:= Destroy(+9488), if+ClearAllScript, 3 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x2524": {
+      "name": "m_nScriptResultB",
+      "type": "int",
+      "source": "ida_decomp:= Destroy(+9492), 2 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    },
+    "0x2528": {
+      "name": "m_nScriptResultC",
+      "type": "int",
+      "source": "ida_decomp:= 0, if+ClearAllScript, 2 refs | 零访问分型20261120: PalScriptMgr 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
+      "evidence_level": "unverified",
+      "access_spectrum": "zero_access"
+    }
   },
-  "0x0042c440": {
-   "name": "RunCommand",
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(RunCommand): in",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "a1"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   }
+  "methods": {
+    "0x00431e60": {
+      "name": "PalScriptMgr",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "flags": [
+        "ctor"
+      ],
+      "flags_evidence": "IDA名字形态=PalScriptMgr(??0构造); decomp文件=PalScriptMgr_PalScriptMgrvoid_00431e60 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
+    },
+    "0x00431eb0": {
+      "name": "OpenSCE",
+      "source": "pdb_ret",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x004320a0": {
+      "name": "Update",
+      "evidence_level": "chain_unified",
+      "sig_model": {
+        "return": "BOOL",
+        "cc": "cdecl",
+        "params": [
+          {
+            "type": "const char *",
+            "name": "pszName"
+          }
+        ],
+        "varargs": false,
+        "pending": true
+      },
+      "name_note": "链约束统一20261117→BOOL: UIWnd::Update体return v6==0计算值(BOOL)+override一致约束 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | [static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变",
+      "sig_note": "2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, 待RET判据+IDB类型逐条定谳。2026-11-18 mangle硬真值全量定谳(Update): int(int,?P,?B,ch",
+      "flags": [
+        "static"
+      ]
+    },
+    "0x00432170": {
+      "name": "Destroy",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x00432260": {
+      "name": "_CON_State",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "const char **",
+        "cc": "cdecl",
+        "params": [
+          {
+            "type": "const char *",
+            "name": "pszName"
+          }
+        ],
+        "varargs": false,
+        "pending": true
+      },
+      "sig_note": "2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, 待RET判据+IDB类型逐条定谳。2026-11-18 mangle硬真值全量定谳(_CON_State): int(?P,?A,?P",
+      "flags": [
+        "static"
+      ],
+      "name_note": "[static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变"
+    },
+    "0x004322a0": {
+      "name": "IfAnyScriptRunning",
+      "source": "pdb_ret",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "bool",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "nVal"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+    },
+    "0x004322c0": {
+      "name": "IsScriptRuning",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "pal"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(IsScriptRuning): int(int,int); 原注解无"
+    },
+    "0x00432480": {
+      "name": "_CON_ReLoadScript",
+      "source": "| sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl)",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x004324a0": {
+      "name": "_CON_CloseScript",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "BOOL",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x004324b0": {
+      "name": "ClearAllScript",
+      "source": "pdb_ret",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "cdecl",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "flags": [
+        "static"
+      ],
+      "name_note": "[static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变"
+    },
+    "0x00432500": {
+      "name": "FindScriptByDesc",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int *",
+        "cc": "cdecl",
+        "params": [
+          {
+            "type": "const char *",
+            "name": "pszName"
+          },
+          {
+            "type": "const char *",
+            "name": "desc"
+          }
+        ],
+        "varargs": false,
+        "pending": true
+      },
+      "sig_note": "2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, 待RET判据+IDB类型逐条定谳。2026-11-18 mangle硬真值全量定谳(FindScriptByDesc): int(in",
+      "flags": [
+        "static"
+      ],
+      "name_note": "[static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变"
+    },
+    "0x00432550": {
+      "name": "IfHaveScript",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x00434c40": {
+      "name": "NotifyEvent",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "cdecl",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "flags": [
+        "static"
+      ],
+      "name_note": "[static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变"
+    },
+    "0x0042ebe0": {
+      "name": "ExecuteOpcode",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x00434ca0": {
+      "name": "InitVtable",
+      "source": "| 签名缺参批量 2026-10-06：ret 4/4=1 参 vs 签名 0——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "nVal1"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(InitVtable): in"
+    },
+    "0x0041bde0": {
+      "name": "Get_result",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int *",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x0042af80": {
+      "name": "GetScriptState",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "char",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x0042b350": {
+      "name": "ProcessRoleLoading",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x0042bf90": {
+      "name": "ExecuteScriptByID",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "PalScriptMgr *",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
+    },
+    "0x0042bfe0": {
+      "name": "IsScriptReady",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "bool",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x0042e6c0": {
+      "name": "CmdRoleMoveDirect",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "unsigned __int8",
+            "name": "pData"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(CmdRoleMoveDirect): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
+    },
+    "0x0042fcc0": {
+      "name": "PopScript",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x00420b40": {
+      "name": "CheckTileScript",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "signed __int32",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "void *",
+            "name": null
+          },
+          {
+            "type": "float",
+            "name": null
+          },
+          {
+            "type": "char",
+            "name": null
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+    },
+    "0x00429db0": {
+      "name": "BuildCmdTransform",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "gbMatrix4 *",
+            "name": "pMatrix"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+    },
+    "0x0042b5b0": {
+      "name": "UpdateScriptRoles",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "double",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "double",
+            "name": "thisa"
+          },
+          {
+            "type": "int",
+            "name": "nVal"
+          },
+          {
+            "type": "int",
+            "name": "nVal2"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(UpdateScriptRoles): int(double,double,int,int); 原注解无"
+    },
+    "0x0042bef0": {
+      "name": "HandleGetItem",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "cdecl",
+        "params": [
+          {
+            "type": "int",
+            "name": "nSkillGDBID"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(HandleGetItem):",
+      "flags": [
+        "static"
+      ],
+      "name_note": "[static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变"
+    },
+    "0x0042c280": {
+      "name": "LoadSceneGeometry",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "struct gbVFileSystem *",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "char",
+            "name": "bNoPol"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 m"
+    },
+    "0x0042cf60": {
+      "name": "CmdPushCmd04",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "nVal"
+          },
+          {
+            "type": "unsigned __int8",
+            "name": "pData"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(CmdPushCmd04): int(int,int,int); 原注解2026-11-18 mangle硬真值定谳(HHH): int(int,int"
+    },
+    "0x0042d130": {
+      "name": "CmdPushCmd05",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "unsigned __int8",
+            "name": "pData"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(CmdPushCmd05): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
+    },
+    "0x0042d2f0": {
+      "name": "CmdPushCmd07",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "unsigned __int8",
+            "name": "pData"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(CmdPushCmd07): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
+    },
+    "0x0042d830": {
+      "name": "CmdPushCmd10",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "unsigned __int8",
+            "name": "pData"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(CmdPushCmd10): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
+    },
+    "0x0042f460": {
+      "name": "ExecuteFrame",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "float",
+            "name": "fVal"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ExecuteFrame): "
+    },
+    "0x0042fb40": {
+      "name": "SetBigMapState",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "char",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "char",
+            "name": "nState"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(SetBigMapState): int(char,char); 原注解无"
+    },
+    "0x00450bc0": {
+      "name": "ShowTextBox",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "const char *",
+            "name": "pszText"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+    },
+    "0x00410920": {
+      "name": "LoadYlfScript",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int *",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
+    },
+    "0x0042aae0": {
+      "name": "CheckTileCollision",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "BOOL",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int *",
+            "name": "pnVal"
+          },
+          {
+            "type": "int",
+            "name": "nVal"
+          },
+          {
+            "type": "struct gbVec3D *",
+            "name": "p"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+    },
+    "0x0042bea0": {
+      "name": "OnAnimFinish",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x0042c030": {
+      "name": "SetPauseState",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "bPause"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetPauseState):"
+    },
+    "0x0042df30": {
+      "name": "CmdPushCmd14",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "nVal"
+          },
+          {
+            "type": "unsigned __int8",
+            "name": "pData"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(CmdPushCmd14): int(int,int,int); 原注解2026-11-18 mangle硬真值定谳(HHH): int(int,int"
+    },
+    "0x0042e100": {
+      "name": "CmdPushCmd15",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "unsigned __int8",
+            "name": "pData"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(CmdPushCmd15): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
+    },
+    "0x0042e2c0": {
+      "name": "CmdCameraOrbitPos",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "char *",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "nVal"
+          },
+          {
+            "type": "float",
+            "name": "fVal"
+          },
+          {
+            "type": "float",
+            "name": "fVal2"
+          },
+          {
+            "type": "unsigned __int8",
+            "name": "pData"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 mangle硬真值全量定谳(CmdCameraOrbitPos): int(c"
+    },
+    "0x0042e4d0": {
+      "name": "CmdRoleMoveSmooth",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "nVal"
+          },
+          {
+            "type": "unsigned __int8",
+            "name": "pData"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(CmdRoleMoveSmooth): int(int,int,int); 原注解2026-11-18 mangle硬真值定谳(HHH): int(int,int"
+    },
+    "0x00429d80": {
+      "name": "InitControlBlock",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x00429f90": {
+      "name": "BuildFullTransform",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "gbMatrix4 *",
+            "name": "pMatrix"
+          },
+          {
+            "type": "struct gbVec3D *",
+            "name": "pPos"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+    },
+    "0x0042ac80": {
+      "name": "CmdUpdateRolePath",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "float *",
+            "name": "pfVal"
+          },
+          {
+            "type": "float *",
+            "name": "pfVal2"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(CmdUpdateRolePath): int(int,float *,float *); 原注解2026-11-18 mangle硬真值定谳(HPAMPAM): int(flo"
+    },
+    "0x0042afa0": {
+      "name": "SaveExecutionState",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x0042b450": {
+      "name": "IsPosInBounds",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "BOOL",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "float *",
+            "name": "pfPos"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(IsPosInBounds): int(int,float *); 原注解2026-11-18 mangle硬真值定谳(HPAM): int(float "
+    },
+    "0x0042c3a0": {
+      "name": "IsInputBlocked",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "bool",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x00434cc0": {
+      "name": "IsWaitComplete",
+      "ordinal": 1,
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "BOOL",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x00434c80": {
+      "name": "UpdateLoadProgress",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void *",
+        "cc": "cdecl",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "flags": [
+        "static"
+      ],
+      "name_note": "[static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变"
+    },
+    "0x004100a0": {
+      "name": "RunScript",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "cdecl",
+        "params": [
+          {
+            "type": "int",
+            "name": "nVal"
+          },
+          {
+            "type": "int",
+            "name": "nVal2"
+          },
+          {
+            "type": "int",
+            "name": "nVal3"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(RunScript): int(int,int,int,int); 原注解无",
+      "flags": [
+        "static"
+      ],
+      "name_note": "[static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变"
+    },
+    "0x0042c440": {
+      "name": "RunCommand",
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(RunCommand): in",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "a1"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x00525080": {
+      "name": "GetData",
+      "name_source": "IDA语义分析 2026-11-01 批16",
+      "name_note": "从 decomp 推断",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    }
   },
-  "0x00525080": {
-   "name": "GetData",
-   "name_source": "IDA语义分析 2026-11-01 批16",
-   "name_note": "从 decomp 推断",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  }
- },
- "vtables": [
-  {
-   "addr": "0x0056abb8",
-   "base": "PalScriptMgr",
-   "slots": []
-  }
- ],
- "_vptr_note": "2026-09-22 补 __vftable@0x0：vtable 0x56ABB8(6 slots ✓) 被 0x434CA8 存于 [this+0] ✓；所有成员 +4 ✓（编译器 offsetof 确认 m_script=0x8 ✓）"
+  "vtables": [
+    {
+      "addr": "0x0056abb8",
+      "base": "PalScriptMgr",
+      "slots": []
+    }
+  ],
+  "_vptr_note": "2026-09-22 补 __vftable@0x0：vtable 0x56ABB8(6 slots ✓) 被 0x434CA8 存于 [this+0] ✓；所有成员 +4 ✓（编译器 offsetof 确认 m_script=0x8 ✓）"
 }

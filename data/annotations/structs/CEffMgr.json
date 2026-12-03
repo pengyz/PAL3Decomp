@@ -13,6 +13,34 @@
    "type": "float",
    "source": "binary A 级 20261124: SetEffectsTimeScale +0x07 mov [ecx+0A92Ch],eax 直写参数; Create+0x5a 初始化 3F800000h(=1.0f); 方法名直证语义",
    "evidence_level": "verified"
+  },
+  "0xa920": {
+   "name": "m_fLastSceneTime",
+   "type": "float",
+   "source": "disasm 0x4cdb74-0x4cdba6; decomp CEffMgr::SceneMgrUpdate",
+   "evidence_level": "A",
+   "name_note": "0x4cdb74 fsub [ecx+0xa920]; 0x4cdb81 mov [ecx+0xa920],eax：保存上一帧传入的 fVal（SceneMgrUpdate 开头 v1[10824]）"
+  },
+  "0xa924": {
+   "name": "m_fSceneDelta",
+   "type": "float",
+   "source": "disasm 0x4cdb74-0x4cdba6; decomp CEffMgr::SceneMgrUpdate",
+   "evidence_level": "A",
+   "name_note": "0x4cdb8d fstp [ecx+0xa924]：fVal-上一帧，帧差；下一行累加"
+  },
+  "0xa928": {
+   "name": "m_fSceneTimeAccum",
+   "type": "float",
+   "source": "disasm 0x4cdb74-0x4cdba6; decomp CEffMgr::SceneMgrUpdate",
+   "evidence_level": "A",
+   "name_note": "0x4cdb93 fld [ecx+0xa928]; 0x4cdb99 fadd；0x4cdba6 fstp：累加帧差的时间累计器"
+  },
+  "0xa91c": {
+   "name": "m_nEff",
+   "type": "int",
+   "source": "PDB PAL3A CEffMgr 0xa91c; decomp CreateEffect 004cdca0 末尾计数器",
+   "evidence_level": "A",
+   "name_note": "PDB PAL3A CEffMgr m_nEff@0xa91c；CreateEffect 0x004cdca0 中 m_spSlots[2048].m_nParam 自增/自减，disasm 0x4cdd39 mov eax,[edi+0xa91c]、0x4cdd4f cmp [edi+0xa91c],esi。"
   }
  },
  "methods": {

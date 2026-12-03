@@ -1,845 +1,887 @@
 {
- "_methods_note": " | #141: 0x00483650 CreatePreviewScene 归属证据成立（asm:240606 以 StateUI 实例调用），但 max 0x29CE8 超出本类 162000，按卡面「改名不改布局/不动尺寸」暂不挂入；已自 LineupUI 移除错归属，待尺寸卡（#127 §2 三证）落 171244 后回填。 | #141: 0x00482ED0 归属 StateUI 已定（ctor：asm:240476 push 29CECh → asm:240485 call sub_482ED0；体 asm:193688 mov [esi],offset off_56BA30；尾 asm:193686 mov [esi+29CE8h],ebx），但不作为 methods 条目发射——以 ctor+type=skip 落库会让 codegen 生成 `v16 = ((StateUI*)v15)->StateUI::ctor();`（EquipUI.cpp:1757 C2440 cannot convert from 'void' to 'int'）。归属结论保留在本注记里，等构造器发射机制（ctor 调用点返回型）修好后再回填 methods。\n\n#161 整表替换（2026-11-28）：按 #158 oracle-7 §5 的 27 行重建为 20 成员 + 6 对齐 pad(297B)。旧布局三处（m_Frame@0x128 / m_par[16][7]@0x12D4 / 尾部指针组@0x277D8）全部移出；旧 66 名按 #159 判「必须废弃」处理，名字线索存 data/status/archive/r161_stateui_legacy_names_20261128.json。bases=UIListBox@0/base_size=72 由 ctor asm:193527 call sub_43DCD0 写表 0x56AD20 与 +0x44 字段定谳（卡面写 UIWnd/68 与二进制不符，已在报告 §1 记录）。",
- "base_size": 72,
- "bases": [
-  {
-   "name": "UIListBox",
-   "offset": 0
-  }
- ],
- "binary_size": 171244,
- "binary_size_source": "#161/#158 oracle-7 §0+§5：asm:240476 push 29CECh → asm:240485 call sub_482ED0 → asm:240496 mov [2AFB8h],eax；ctor 尾 asm:193686 [esi+29CE8h]=ebx；自表 0x56BA30（asm:193688 写 [esi]）；11 段构造链求和+6 pad=171244",
- "known_members": {
-  "0x1118": {
-   "evidence_level": "A-",
-   "name": "m_unk_0x1118",
-   "source": "A-：asm:193577 sub_4422E0",
-   "type": "UIFrameContainer"
-  },
-  "0x11c0": {
-   "evidence_level": "A-",
-   "name": "m_unk_0x11c0",
-   "source": "A-：asm:193580/584/586 三次 sub_4422E0",
-   "type": "UIFrameContainer[3]"
-  },
-  "0x13788": {
-   "evidence_level": "A-",
-   "name": "m_unk_0x13788",
-   "source": "A-：asm:193599 同池第二块，同 ctor/dtor 对",
-   "type": "UIParticle[128]"
-  },
-  "0x1388": {
-   "evidence_level": "A-",
-   "name": "m_unk_0x1388",
-   "source": "A-：asm:193591 push 80h / push 248h / ??_L sub_4B4690+sub_4B47E0",
-   "type": "UIParticle[128]"
-  },
-  "0x170": {
-   "evidence_level": "A-",
-   "name": "m_unk_0x170",
-   "source": "A-：asm:193529/535/538/541/544/547 六次 sub_4422E0",
-   "type": "UIFrameContainer[6]"
-  },
-  "0x25c08": {
-   "evidence_level": "C",
-   "name": "m_unk_0x25c08",
-   "source": "C：asm:193699 起清零 25C08/25C10/25C14；asm:193608 写 25C32..25C36=07；需补证",
-   "type": "unsigned char[47]"
-  },
-  "0x25c48": {
-   "evidence_level": "A-",
-   "name": "m_unk_0x25c48",
-   "source": "A-：asm:193613 sub_4422E0",
-   "type": "UIFrameContainer"
-  },
-  "0x25ce0": {
-   "evidence_level": "A-",
-   "name": "m_unk_0x25ce0",
-   "source": "A-：asm:193621 push 5 / push 158h / ??_L sub_43A770+sub_43A810（5×344）",
-   "type": "unsigned char[1720]"
-  },
-  "0x263ac": {
-   "evidence_level": "A-",
-   "name": "m_unk_0x263ac",
-   "source": "A-：asm:193629 push 5 / push 98h / ??_L sub_4422E0+sub_442390",
-   "type": "UIFrameContainer[5]"
-  },
-  "0x266a4": {
-   "evidence_level": "A-",
-   "name": "m_unk_0x266a4",
-   "source": "A-：asm:193637 同对",
-   "type": "UIFrameContainer[5]"
-  },
-  "0x269f0": {
-   "evidence_level": "A-",
-   "name": "m_unk_0x269f0",
-   "source": "A-：asm:193642 lea ecx,[esi+269F0h] / call sub_4A12F0",
-   "type": "UIRoleDialog"
-  },
-  "0x26f48": {
-   "evidence_level": "C",
-   "name": "m_unk_0x26f48",
-   "source": "C：ctor 写 26F48=C2180000h/26F4C=3FE66666h/26F50=0/26F54=41400000h，余 16B 无写；需补证",
-   "type": "unsigned char[32]"
-  },
-  "0x26f68": {
-   "evidence_level": "B",
-   "name": "m_unk_0x26f68",
-   "source": "B：asm:193647 lea edi,[esi+26F68h]，6×步长 0Ch",
-   "type": "gbVec3D[6]"
-  },
-  "0x26fb0": {
-   "evidence_level": "C",
-   "name": "m_unk_0x26fb0",
-   "source": "C：asm:193658 lea ecx,[esi+26FB0h] / call sub_47CAD0（无 vtable，字段写至 +0x90）；需补证",
-   "type": "unsigned char[152]"
-  },
-  "0x27048": {
-   "evidence_level": "A-",
-   "name": "m_unk_0x27048",
-   "source": "A-：asm:193663 push 5 / push 98h / 同对",
-   "type": "UIFrameContainer[5]"
-  },
-  "0x27360": {
-   "evidence_level": "A-",
-   "name": "m_unk_0x27360",
-   "source": "A-：asm:193671 push 6 / push 98h / 同对",
-   "type": "UIFrameContainer[6]"
-  },
-  "0x276f0": {
-   "evidence_level": "C",
-   "name": "m_unk_0x276f0",
-   "source": "C：asm:193679 push 5 / push 798h / ??_L sub_483280+sub_483300（元素=3×152+6×248）；需补证",
-   "type": "unsigned char[9720]"
-  },
-  "0x29ce8": {
-   "evidence_level": "B",
-   "name": "m_unk_0x29ce8",
-   "source": "B：ctor 尾 asm:193686 mov [esi+29CE8h],ebx",
-   "type": "int"
-  },
-  "0x48": {
-   "evidence_level": "C",
-   "name": "m_unk_0x048",
-   "source": "C：ctor 只写 [58]=320/[5C]=258 与 [168]~[16D] 五次 byte 写，无整块构造；需补证",
-   "type": "unsigned char[296]"
-  },
-  "0x500": {
-   "evidence_level": "A-",
-   "name": "m_unk_0x500",
-   "source": "A-：asm:193550..193574 九次 sub_43A770（344B 元素类未注册，字节视图）",
-   "type": "unsigned char[3096]"
-  }
- },
- "methods": {
-  "0x0047f390": {
-   "evidence_level": "unverified",
-   "name": "LoadRoleList",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   }
-  },
-  "0x0047f410": {
-   "evidence_level": "unverified",
-   "name": "ReleaseResource",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   }
-  },
-  "0x0047f450": {
-   "evidence_level": "unverified",
-   "name": "CategorizeRoles",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   }
-  },
-  "0x00483260": {
-   "evidence_level": "A",
-   "flags": [
-    "dtor",
-    "deleting"
-   ],
-   "flags_evidence": "IDA名字形态=~StateUI(??1/??_G析构族); decomp文件=StateUI_~StateUIUIWnd_char_00483260 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [N18 补标v2 2026-11-19] 体证据判据: 语料含条件 operator delete(this) 尾(flags 位测) = deleting 形铁证(织入物在体), 参数个数无关。",
-   "name": "~StateUI",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": null,
-      "type": "char"
-     }
-    ],
-    "pending": false,
-    "return": "void *",
-    "varargs": false
-   },
-   "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=StateUI（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56BA30）"
-  },
-  "0x00483380": {
-   "evidence_level": "unverified",
-   "flags": [
-    "dtor"
-   ],
-   "name": "~StateUI",
-   "name_note": "[dtor对偶探针 20261122] 删除式存根 0x00483260 call@3 REL32 目标=本址(+0x20 邻接, 编译器配对语义铁证)——_nearby 占位正名为完全形",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "type": "exclude"
-  },
-  "0x00483650": {
-   "evidence_level": "A",
-   "name": "CreatePreviewScene",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "pOwner",
-      "type": "RoleStatePanel *"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "[#151/#127 0x483650 CreatePreviewScene 新建，A 级] 唯一调用点 asm:240604 mov ecx,[esi+2AFB8h] → asm:240605 push esi → asm:240606 call sub_483650；ecx=RoleStatePanel.m_pTabPanel（RoleStatePanel.json:391 已有 verified 证据：pointee 171,244B 未名类=StateUI 尺寸，类型 void*），实参 esi=RoleStatePanel 宿主（binary_size 176,256=0x2B080 > 0x2AFB8h；同函数还访问 [esi+2AFCCh] m_pLineupUI、[esi+2AFD0h]）⇒ 参数类型 RoleStatePanel*，不是 StateUI*（0x2AFB8=175,032 超出 StateUI 171,244）。return void、1 参数、thiscall 不变。",
-   "source": "[#151/#127 0x483650 CreatePreviewScene 新建，A 级] 唯一调用点 asm:240604 mov ecx,[esi+2AFB8h] → asm:240605 push esi → asm:240606 call sub_483650；ecx=RoleStatePanel.m_pTabPanel（RoleStatePanel.json:391 已有 verified 证据：pointee 171,244B 未名类=StateUI 尺寸，类型 void*），实参 esi=RoleStatePanel 宿主（binary_size 176,256=0x2B080 > 0x2AFB8h；同函数还访问 [esi+2AFCCh] m_pLineupUI、[esi+2AFD0h]）⇒ 参数类型 RoleStatePanel*，不是 StateUI*（0x2AFB8=175,032 超出 StateUI 171,244）。return void、1 参数、thiscall 不变。"
-  },
-  "0x00483fa0": {
-   "evidence_level": "unverified",
-   "name": "ShowById",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "id",
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(ShowById): int(int,int); 原注解无"
-  },
-  "0x00484140": {
-   "evidence_level": "unverified",
-   "name": "CallSlotMethod",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nIndex",
-      "type": "int"
-     },
-     {
-      "name": "dwParam",
-      "type": "unsigned int"
-     }
-    ],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(CallSlotMethod): int(int,int,unsigned int); 原注解2026-11-18 mangle硬真值定谳(HHI): int(int,uns"
-  },
-  "0x004841b0": {
-   "evidence_level": "unverified",
-   "name": "PositionAt",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "arg0",
-      "type": "int"
-     },
-     {
-      "name": "nVal",
-      "type": "int"
-     },
-     {
-      "name": "nVal2",
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(PositionAt): int(int,int,int,int); 原注解无"
-  },
-  "0x00484360": {
-   "evidence_level": "unverified",
-   "name": "GetSlotRect",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nVal",
-      "type": "int"
-     },
-     {
-      "name": "dwVal",
-      "type": "unsigned int"
-     }
-    ],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(GetSlotRect): int(int,int,unsigned int); 原注解2026-11-18 mangle硬真值定谳(HHI): int(int,uns"
-  },
-  "0x004844a0": {
-   "evidence_level": "unverified",
-   "name": "CountVisibleStats",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   }
-  },
-  "0x004845f0": {
-   "class": "StateUI",
-   "evidence_level": "unverified",
-   "name": "IteratePlayerAtts",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   }
-  },
-  "0x00484660": {
-   "evidence_level": "unverified",
-   "name": "UpdateVisibility",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   }
-  },
-  "0x00484810": {
-   "evidence_level": "unverified",
-   "name": "RebuildNavPage",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   }
-  },
-  "0x00484e10": {
-   "evidence_level": "unverified",
-   "name": "DispatchSlotMethod",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nIndex",
-      "type": "int"
-     },
-     {
-      "name": "dwParam",
-      "type": "unsigned int"
-     }
-    ],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(DispatchSlotMethod): int(int,int,unsigned int); 原注解2026-11-18 mangle硬真值定谳(HHI): int(int,uns"
-  },
-  "0x00484e30": {
-   "evidence_level": "unverified",
-   "name": "GetSlotWidget",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nIndex",
-      "type": "int"
-     },
-     {
-      "name": "dwParam",
-      "type": "unsigned int"
-     }
-    ],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(GetSlotWidget): int(int,int,unsigned int); 原注解2026-11-18 mangle硬真值定谳(HHI): int(int,uns"
-  },
-  "0x00484e90": {
-   "evidence_level": "unverified",
-   "name": "SelectTab1",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nTab",
-      "type": "unsigned __int8"
-     }
-    ],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SelectTab1): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
-  },
-  "0x00484eb0": {
-   "evidence_level": "unverified",
-   "name": "SelectTab2",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nTab",
-      "type": "unsigned __int8"
-     }
-    ],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SelectTab2): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
-  },
-  "0x004850e0": {
-   "adjudication": "confirmed",
-   "evidence": "成员实访独占证据 uniq=6: m_DlgEx,m_Frame,m_LeaveHere,m_RoleState,m_par（adjudicate_multiclaim 2026-11-03）",
-   "evidence_level": "chain_unified",
-   "flags": [
-    "override"
-   ],
-   "flags_evidence": "sig_model同名+同参数结构()+基槽0x0043ddf0(UIListBox) 2026-11-17 机械推导(sig退役后纯结构化判定)",
-   "name": "Render",
-   "name_note": " | C9sig基锚定20261117→void __thiscall()(基=UIListBox) | C9name定谳20261117→Render: 链律(slot1=Render位); 体=PopMatrixStacks渲染邻证(原名sub_N12形); 原名sub_4850E0留档 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
-   "name_source": "从 functions.json 迁移 2026-10-31 双副本清理",
-   "override_of": "0x0043ddf0",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   }
-  },
-  "0x00485230": {
-   "adjudication": "transplant_valid",
-   "evidence": "vtable 槽成员资格 + decomp sig CScreenMode*this + 成员实访 m_nLayoutOffX",
-   "evidence_level": "chain_unified",
-   "flags": [
-    "override"
-   ],
-   "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x00445c60(UIWnd)注解签名匹配 2026-11-17 机械推导",
-   "name": "Update",
-   "name_note": " | C9sig基锚定20261117→BOOL __thiscall(CCBUI **deltatime)(基=UIWnd) | C9name定谳20261117→Update: 链律(slot2=Update位); 原名sub_N12形; 原名sub_485230留档 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | 标签基锚二遍20261117→BOOL __thiscall(CCBUI **deltatime, int) | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
-   "override_of": "0x00445c60",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": null,
-      "type": "int"
-     },
-     {
-      "name": null,
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "BOOL",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
-   "source": "vtable_gap_fill_v1 + F4(b) 回落 2026-11-03（真名待证·StateUI::sub 污染名剥离）"
-  },
-  "0x00485980": {
-   "evidence_level": "unverified",
-   "name": "RefreshStatsDisplay",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   }
-  },
-  "0x00485cd0": {
-   "evidence_level": "unverified",
-   "name": "RefreshFromAtts",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "char *",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
-  },
-  "0x00485df0": {
-   "evidence_level": "chain_unified",
-   "flags": [
-    "override"
-   ],
-   "flags_evidence": "同名+同归一签名(int,unsignedint,int)+基槽0x00445d10(UIWnd)注解签名匹配 2026-11-17 机械推导",
-   "name": "OnMessage",
-   "name_note": " | C9sig基锚定20261117→int __thiscall(int, unsigned int, int)(基=UIWnd) | C9name定谳20261117→OnMessage: 体default: result=UIWnd::OnMessage(this,...)铁证(原名OnRender误名); 原名OnRender留档 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 标签基锚20261117→int __thiscall(int, int, int) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
-   "ordinal": 6,
-   "override_of": "0x00445d10",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": null,
-      "type": "int"
-     },
-     {
-      "name": null,
-      "type": "unsigned int"
-     },
-     {
-      "name": null,
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un",
-   "source": "| 签名缺参批量 2026-10-06：ret 12/4=3 参 vs 签名 0——补 3 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）"
-  },
-  "0x0048a310": {
-   "evidence_level": "unverified",
-   "name": "SelectSubTab1",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nTab",
-      "type": "unsigned __int8"
-     }
-    ],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SelectSubTab1): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
-  },
-  "0x0048a330": {
-   "evidence_level": "unverified",
-   "name": "SelectSubTab2",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nTab",
-      "type": "unsigned __int8"
-     }
-    ],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SelectSubTab2): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
-  },
-  "0x00492850": {
-   "evidence_level": "unverified",
-   "name": "UpdateRoleTooltip",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nVal",
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(UpdateRoleToolt"
-  },
-  "0x00493420": {
-   "evidence_level": "unverified",
-   "name": "UpdateAttributeDisplay",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "arg0",
-      "type": "int"
-     },
-     {
-      "name": "pszBuf",
-      "type": "char *"
-     },
-     {
-      "name": "id",
-      "type": "float"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(UpdateAttribute"
-  },
-  "0x004940f0": {
-   "evidence_level": "unverified",
-   "name": "UpdateScrollBars",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   }
-  },
-  "0x004945e0": {
-   "evidence_level": "unverified",
-   "name": "ForwardToBigMap",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "pData",
-      "type": "char"
-     }
-    ],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(ForwardToBigMap): int(int,char); 原注解无"
-  },
-  "0x00494600": {
-   "evidence_level": "unverified",
-   "name": "SelectBigMapTab2",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nTab",
-      "type": "char"
-     }
-    ],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SelectBigMapTab2): int(int,char); 原注解无"
-  },
-  "0x004998e0": {
-   "evidence_level": "unverified",
-   "name": "ShowPage",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   }
-  },
-  "0x0049a360": {
-   "evidence_level": "unverified",
-   "name": "DisplayCaption",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nVal",
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(DisplayCaption)"
-  },
-  "0x0049ac70": {
-   "evidence_level": "unverified",
-   "name": "UpdateScrollValues",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   }
-  },
-  "0x0049e860": {
-   "evidence_level": "unverified",
-   "name": "SelectXJTMTab1",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nTab",
-      "type": "unsigned __int8"
-     }
-    ],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SelectXJTMTab1): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
-  },
-  "0x0049e880": {
-   "evidence_level": "unverified",
-   "name": "SelectXJTMTab2",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nTab",
-      "type": "unsigned __int8"
-     }
-    ],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SelectXJTMTab2): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
-  },
-  "0x004a2bd0": {
-   "evidence_level": "unverified",
-   "lvars_source": " | L-VAR auto-R2 2026-11-11: StateUI.cpp:2098 下标/解引用+同函数dword cast形态",
-   "name": "GetChildPtr",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "index",
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "UIWnd *",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x004a2f90": {
-   "evidence_level": "unverified",
-   "name": "FindChild",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "id",
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "UIWnd *",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x004b2470": {
-   "evidence_level": "unverified",
-   "name": "SaveData",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   }
-  },
-  "0x00482ed0": {
-   "name": "StateUI",
-   "flags": [
-    "ctor"
-   ],
-   "evidence_level": "B",
-   "name_note": "[批次2b 20261201] 0x482ED0 由 0x4A45AF 以 ecx=operator new(0x29CEC) 结果调用, 0x29CEC=StateUI.binary_size(171244); 体含 SEH 序言与 vptr 初始化 ⇒ ctor",
-   "flags_evidence": "分配尺寸==类尺寸 + 写 vptr (B级)",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00484e70": {
-   "name": "SetSelectedTab",
-   "evidence_level": "B",
-   "name_note": "[批次2b 20261201] 0x484E70: mov [ecx+0x169],al; push 0; call 0x484E10(StateUI::DispatchSlotMethod); ret 4; 调用点 ecx=RoleStatePanel+0x2AFB8(StateUI 子对象)",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "unsigned __int8",
-      "name": "nTab"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   }
-  }
- },
- "name": "StateUI",
- "vtables": [
-  {
-   "addr": "0x0056ba30",
-   "base": "CScreenMode",
-   "slots": [
+  "_methods_note": " | #141: 0x00483650 CreatePreviewScene 归属证据成立（asm:240606 以 StateUI 实例调用），但 max 0x29CE8 超出本类 162000，按卡面「改名不改布局/不动尺寸」暂不挂入；已自 LineupUI 移除错归属，待尺寸卡（#127 §2 三证）落 171244 后回填。 | #141: 0x00482ED0 归属 StateUI 已定（ctor：asm:240476 push 29CECh → asm:240485 call sub_482ED0；体 asm:193688 mov [esi],offset off_56BA30；尾 asm:193686 mov [esi+29CE8h],ebx），但不作为 methods 条目发射——以 ctor+type=skip 落库会让 codegen 生成 `v16 = ((StateUI*)v15)->StateUI::ctor();`（EquipUI.cpp:1757 C2440 cannot convert from 'void' to 'int'）。归属结论保留在本注记里，等构造器发射机制（ctor 调用点返回型）修好后再回填 methods。\n\n#161 整表替换（2026-11-28）：按 #158 oracle-7 §5 的 27 行重建为 20 成员 + 6 对齐 pad(297B)。旧布局三处（m_Frame@0x128 / m_par[16][7]@0x12D4 / 尾部指针组@0x277D8）全部移出；旧 66 名按 #159 判「必须废弃」处理，名字线索存 data/status/archive/r161_stateui_legacy_names_20261128.json。bases=UIListBox@0/base_size=72 由 ctor asm:193527 call sub_43DCD0 写表 0x56AD20 与 +0x44 字段定谳（卡面写 UIWnd/68 与二进制不符，已在报告 §1 记录）。",
+  "base_size": 72,
+  "bases": [
     {
-     "addr": "0x00445e70"
-    },
-    {
-     "addr": "0x004850e0",
-     "name": "Render"
-    },
-    {
-     "addr": "0x00485230",
-     "name": "Update"
-    },
-    {
-     "addr": "0x0043de40",
-     "name": "HideAll"
-    },
-    {
-     "addr": "0x00445b90"
-    },
-    {
-     "addr": "0x00483260",
-     "name": "~StateUI"
-    },
-    {
-     "addr": "0x00485df0",
-     "name": "OnMessage"
+      "name": "UIListBox",
+      "offset": 0
     }
-   ]
-  }
- ]
+  ],
+  "binary_size": 171244,
+  "binary_size_source": "#161/#158 oracle-7 §0+§5：asm:240476 push 29CECh → asm:240485 call sub_482ED0 → asm:240496 mov [2AFB8h],eax；ctor 尾 asm:193686 [esi+29CE8h]=ebx；自表 0x56BA30（asm:193688 写 [esi]）；11 段构造链求和+6 pad=171244",
+  "known_members": {
+    "0x48": {
+      "evidence_level": "C",
+      "name": "m_unk_0x048",
+      "source": "C：ctor 只写 [58]=320/[5C]=258 与 [168]~[16D] 五次 byte 写，无整块构造；需补证",
+      "type": "unsigned char[296]"
+    },
+    "0x170": {
+      "evidence_level": "A-",
+      "name": "m_unk_0x170",
+      "source": "A-：asm:193529/535/538/541/544/547 六次 sub_4422E0",
+      "type": "UIFrameContainer[6]"
+    },
+    "0x500": {
+      "evidence_level": "A-",
+      "name": "m_unk_0x500",
+      "source": "A-：asm:193550..193574 九次 sub_43A770（344B 元素类未注册，字节视图）",
+      "type": "unsigned char[3096]"
+    },
+    "0x1118": {
+      "evidence_level": "A-",
+      "name": "m_unk_0x1118",
+      "source": "A-：asm:193577 sub_4422E0",
+      "type": "UIFrameContainer"
+    },
+    "0x11c0": {
+      "evidence_level": "A-",
+      "name": "m_unk_0x11c0",
+      "source": "A-：asm:193580/584/586 三次 sub_4422E0",
+      "type": "UIFrameContainer[3]"
+    },
+    "0x1388": {
+      "evidence_level": "A-",
+      "name": "m_unk_0x1388",
+      "source": "A-：asm:193591 push 80h / push 248h / ??_L sub_4B4690+sub_4B47E0",
+      "type": "UIParticle[128]"
+    },
+    "0x13788": {
+      "evidence_level": "A-",
+      "name": "m_unk_0x13788",
+      "source": "A-：asm:193599 同池第二块，同 ctor/dtor 对",
+      "type": "UIParticle[128]"
+    },
+    "0x25b88": {
+      "name": "m_aNavItemParams",
+      "type": "int[32]",
+      "source": "0x4849xx RebuildNavPage 连续写 0x25b88..0x25c04（32 个 dword）",
+      "evidence_level": "A",
+      "name_note": "RebuildNavPage 逐 dword 写满 128B，判 int[32]。"
+    },
+    "0x25c08": {
+      "evidence_level": "C",
+      "name": "m_unk_0x25c08",
+      "source": "C：asm:193699 起清零 25C08/25C10/25C14；asm:193608 写 25C32..25C36=07；需补证",
+      "type": "unsigned char[47]"
+    },
+    "0x25c48": {
+      "evidence_level": "A-",
+      "name": "m_unk_0x25c48",
+      "source": "A-：asm:193613 sub_4422E0",
+      "type": "UIFrameContainer"
+    },
+    "0x25ce0": {
+      "evidence_level": "A-",
+      "name": "m_unk_0x25ce0",
+      "source": "A-：asm:193621 push 5 / push 158h / ??_L sub_43A770+sub_43A810（5×344）",
+      "type": "unsigned char[1720]"
+    },
+    "0x263ac": {
+      "evidence_level": "A-",
+      "name": "m_unk_0x263ac",
+      "source": "A-：asm:193629 push 5 / push 98h / ??_L sub_4422E0+sub_442390",
+      "type": "UIFrameContainer[5]"
+    },
+    "0x266a4": {
+      "evidence_level": "A-",
+      "name": "m_unk_0x266a4",
+      "source": "A-：asm:193637 同对",
+      "type": "UIFrameContainer[5]"
+    },
+    "0x2699c": {
+      "name": "m_aRoleDialogParams",
+      "type": "int[21]",
+      "source": "0x4830xx ctor 连续写 0x2699c..0x269ec（21 个 dword；0x269f0 为 UIRoleDialog 子对象）",
+      "evidence_level": "A",
+      "name_note": "ctor 按顺序写满 84B 共 21 个 dword，判为 int[21] 参数块。"
+    },
+    "0x269f0": {
+      "evidence_level": "A-",
+      "name": "m_unk_0x269f0",
+      "source": "A-：asm:193642 lea ecx,[esi+269F0h] / call sub_4A12F0",
+      "type": "UIRoleDialog"
+    },
+    "0x26f48": {
+      "evidence_level": "C",
+      "name": "m_unk_0x26f48",
+      "source": "C：ctor 写 26F48=C2180000h/26F4C=3FE66666h/26F50=0/26F54=41400000h，余 16B 无写；需补证",
+      "type": "unsigned char[32]"
+    },
+    "0x26f68": {
+      "evidence_level": "B",
+      "name": "m_unk_0x26f68",
+      "source": "B：asm:193647 lea edi,[esi+26F68h]，6×步长 0Ch",
+      "type": "gbVec3D[6]"
+    },
+    "0x26fb0": {
+      "evidence_level": "C",
+      "name": "m_unk_0x26fb0",
+      "source": "C：asm:193658 lea ecx,[esi+26FB0h] / call sub_47CAD0（无 vtable，字段写至 +0x90）；需补证",
+      "type": "unsigned char[152]"
+    },
+    "0x27048": {
+      "evidence_level": "A-",
+      "name": "m_unk_0x27048",
+      "source": "A-：asm:193663 push 5 / push 98h / 同对",
+      "type": "UIFrameContainer[5]"
+    },
+    "0x27360": {
+      "evidence_level": "A-",
+      "name": "m_unk_0x27360",
+      "source": "A-：asm:193671 push 6 / push 98h / 同对",
+      "type": "UIFrameContainer[6]"
+    },
+    "0x276f0": {
+      "evidence_level": "C",
+      "name": "m_unk_0x276f0",
+      "source": "C：asm:193679 push 5 / push 798h / ??_L sub_483280+sub_483300（元素=3×152+6×248）；需补证",
+      "type": "unsigned char[9720]"
+    },
+    "0x29ce8": {
+      "evidence_level": "B",
+      "name": "m_unk_0x29ce8",
+      "source": "B：ctor 尾 asm:193686 mov [esi+29CE8h],ebx",
+      "type": "int"
+    },
+    "0x11b0": {
+      "name": "m_nNavRectLeft",
+      "type": "int",
+      "source": "disasm 0x4848ea-0x484917; decomp RECT writes",
+      "evidence_level": "A",
+      "name_note": "0x4848f0 mov [esi+0x11b4],ebx / 0x4848fc mov [esi+0x11b8],0x94 / 0x48490f mov [esi+0x11bc],ecx；decomp StateUI::RebuildNavPage 用 *((_DWORD*)&m_unk_0x1118+38..41) 填四值并 SetRect(...,&m_unk_0x1118+1)，故 0x11b0 为 RECT left"
+    },
+    "0x11b4": {
+      "name": "m_nNavRectTop",
+      "type": "int",
+      "source": "disasm 0x4848f0",
+      "evidence_level": "A",
+      "name_note": "0x4848f0 mov DWORD PTR [esi+0x11b4],ebx；+39 dword"
+    },
+    "0x11b8": {
+      "name": "m_nNavRectRight",
+      "type": "int",
+      "source": "disasm 0x4848fc",
+      "evidence_level": "A",
+      "name_note": "0x4848fc mov DWORD PTR [esi+0x11b8],0x94；+40 dword"
+    },
+    "0x11bc": {
+      "name": "m_nNavRectBottom",
+      "type": "int",
+      "source": "disasm 0x48490f",
+      "evidence_level": "A",
+      "name_note": "0x48490f mov DWORD PTR [esi+0x11bc],ecx；+41 dword"
+    }
+  },
+  "methods": {
+    "0x0047f390": {
+      "evidence_level": "unverified",
+      "name": "LoadRoleList",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      }
+    },
+    "0x0047f410": {
+      "evidence_level": "unverified",
+      "name": "ReleaseResource",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      }
+    },
+    "0x0047f450": {
+      "evidence_level": "unverified",
+      "name": "CategorizeRoles",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      }
+    },
+    "0x00483260": {
+      "evidence_level": "A",
+      "flags": [
+        "dtor",
+        "deleting"
+      ],
+      "flags_evidence": "IDA名字形态=~StateUI(??1/??_G析构族); decomp文件=StateUI_~StateUIUIWnd_char_00483260 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [N18 补标v2 2026-11-19] 体证据判据: 语料含条件 operator delete(this) 尾(flags 位测) = deleting 形铁证(织入物在体), 参数个数无关。",
+      "name": "~StateUI",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": null,
+            "type": "char"
+          }
+        ],
+        "pending": false,
+        "return": "void *",
+        "varargs": false
+      },
+      "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=StateUI（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56BA30）"
+    },
+    "0x00483380": {
+      "evidence_level": "unverified",
+      "flags": [
+        "dtor"
+      ],
+      "name": "~StateUI",
+      "name_note": "[dtor对偶探针 20261122] 删除式存根 0x00483260 call@3 REL32 目标=本址(+0x20 邻接, 编译器配对语义铁证)——_nearby 占位正名为完全形",
+      "reason": "compiler-generated ctor/dtor/thunk, not game logic",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "type": "exclude"
+    },
+    "0x00483650": {
+      "evidence_level": "A",
+      "name": "CreatePreviewScene",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "pOwner",
+            "type": "RoleStatePanel *"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "[#151/#127 0x483650 CreatePreviewScene 新建，A 级] 唯一调用点 asm:240604 mov ecx,[esi+2AFB8h] → asm:240605 push esi → asm:240606 call sub_483650；ecx=RoleStatePanel.m_pTabPanel（RoleStatePanel.json:391 已有 verified 证据：pointee 171,244B 未名类=StateUI 尺寸，类型 void*），实参 esi=RoleStatePanel 宿主（binary_size 176,256=0x2B080 > 0x2AFB8h；同函数还访问 [esi+2AFCCh] m_pLineupUI、[esi+2AFD0h]）⇒ 参数类型 RoleStatePanel*，不是 StateUI*（0x2AFB8=175,032 超出 StateUI 171,244）。return void、1 参数、thiscall 不变。",
+      "source": "[#151/#127 0x483650 CreatePreviewScene 新建，A 级] 唯一调用点 asm:240604 mov ecx,[esi+2AFB8h] → asm:240605 push esi → asm:240606 call sub_483650；ecx=RoleStatePanel.m_pTabPanel（RoleStatePanel.json:391 已有 verified 证据：pointee 171,244B 未名类=StateUI 尺寸，类型 void*），实参 esi=RoleStatePanel 宿主（binary_size 176,256=0x2B080 > 0x2AFB8h；同函数还访问 [esi+2AFCCh] m_pLineupUI、[esi+2AFD0h]）⇒ 参数类型 RoleStatePanel*，不是 StateUI*（0x2AFB8=175,032 超出 StateUI 171,244）。return void、1 参数、thiscall 不变。"
+    },
+    "0x00483fa0": {
+      "evidence_level": "unverified",
+      "name": "ShowById",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "id",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(ShowById): int(int,int); 原注解无"
+    },
+    "0x00484140": {
+      "evidence_level": "unverified",
+      "name": "CallSlotMethod",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nIndex",
+            "type": "int"
+          },
+          {
+            "name": "dwParam",
+            "type": "unsigned int"
+          }
+        ],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(CallSlotMethod): int(int,int,unsigned int); 原注解2026-11-18 mangle硬真值定谳(HHI): int(int,uns"
+    },
+    "0x004841b0": {
+      "evidence_level": "unverified",
+      "name": "PositionAt",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "arg0",
+            "type": "int"
+          },
+          {
+            "name": "nVal",
+            "type": "int"
+          },
+          {
+            "name": "nVal2",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(PositionAt): int(int,int,int,int); 原注解无"
+    },
+    "0x00484360": {
+      "evidence_level": "unverified",
+      "name": "GetSlotRect",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nVal",
+            "type": "int"
+          },
+          {
+            "name": "dwVal",
+            "type": "unsigned int"
+          }
+        ],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(GetSlotRect): int(int,int,unsigned int); 原注解2026-11-18 mangle硬真值定谳(HHI): int(int,uns"
+    },
+    "0x004844a0": {
+      "evidence_level": "unverified",
+      "name": "CountVisibleStats",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      }
+    },
+    "0x004845f0": {
+      "class": "StateUI",
+      "evidence_level": "unverified",
+      "name": "IteratePlayerAtts",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      }
+    },
+    "0x00484660": {
+      "evidence_level": "unverified",
+      "name": "UpdateVisibility",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      }
+    },
+    "0x00484810": {
+      "evidence_level": "unverified",
+      "name": "RebuildNavPage",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      }
+    },
+    "0x00484e10": {
+      "evidence_level": "unverified",
+      "name": "DispatchSlotMethod",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nIndex",
+            "type": "int"
+          },
+          {
+            "name": "dwParam",
+            "type": "unsigned int"
+          }
+        ],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(DispatchSlotMethod): int(int,int,unsigned int); 原注解2026-11-18 mangle硬真值定谳(HHI): int(int,uns"
+    },
+    "0x00484e30": {
+      "evidence_level": "unverified",
+      "name": "GetSlotWidget",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nIndex",
+            "type": "int"
+          },
+          {
+            "name": "dwParam",
+            "type": "unsigned int"
+          }
+        ],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(GetSlotWidget): int(int,int,unsigned int); 原注解2026-11-18 mangle硬真值定谳(HHI): int(int,uns"
+    },
+    "0x00484e90": {
+      "evidence_level": "unverified",
+      "name": "SelectTab1",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nTab",
+            "type": "unsigned __int8"
+          }
+        ],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(SelectTab1): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
+    },
+    "0x00484eb0": {
+      "evidence_level": "unverified",
+      "name": "SelectTab2",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nTab",
+            "type": "unsigned __int8"
+          }
+        ],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(SelectTab2): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
+    },
+    "0x004850e0": {
+      "adjudication": "confirmed",
+      "evidence": "成员实访独占证据 uniq=6: m_DlgEx,m_Frame,m_LeaveHere,m_RoleState,m_par（adjudicate_multiclaim 2026-11-03）",
+      "evidence_level": "chain_unified",
+      "flags": [
+        "override"
+      ],
+      "flags_evidence": "sig_model同名+同参数结构()+基槽0x0043ddf0(UIListBox) 2026-11-17 机械推导(sig退役后纯结构化判定)",
+      "name": "Render",
+      "name_note": " | C9sig基锚定20261117→void __thiscall()(基=UIListBox) | C9name定谳20261117→Render: 链律(slot1=Render位); 体=PopMatrixStacks渲染邻证(原名sub_N12形); 原名sub_4850E0留档 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
+      "name_source": "从 functions.json 迁移 2026-10-31 双副本清理",
+      "override_of": "0x0043ddf0",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      }
+    },
+    "0x00485230": {
+      "adjudication": "transplant_valid",
+      "evidence": "vtable 槽成员资格 + decomp sig CScreenMode*this + 成员实访 m_nLayoutOffX",
+      "evidence_level": "chain_unified",
+      "flags": [
+        "override"
+      ],
+      "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x00445c60(UIWnd)注解签名匹配 2026-11-17 机械推导",
+      "name": "Update",
+      "name_note": " | C9sig基锚定20261117→BOOL __thiscall(CCBUI **deltatime)(基=UIWnd) | C9name定谳20261117→Update: 链律(slot2=Update位); 原名sub_N12形; 原名sub_485230留档 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | 标签基锚二遍20261117→BOOL __thiscall(CCBUI **deltatime, int) | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
+      "override_of": "0x00445c60",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": null,
+            "type": "int"
+          },
+          {
+            "name": null,
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "BOOL",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
+      "source": "vtable_gap_fill_v1 + F4(b) 回落 2026-11-03（真名待证·StateUI::sub 污染名剥离）"
+    },
+    "0x00485980": {
+      "evidence_level": "unverified",
+      "name": "RefreshStatsDisplay",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      }
+    },
+    "0x00485cd0": {
+      "evidence_level": "unverified",
+      "name": "RefreshFromAtts",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "char *",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
+    },
+    "0x00485df0": {
+      "evidence_level": "chain_unified",
+      "flags": [
+        "override"
+      ],
+      "flags_evidence": "同名+同归一签名(int,unsignedint,int)+基槽0x00445d10(UIWnd)注解签名匹配 2026-11-17 机械推导",
+      "name": "OnMessage",
+      "name_note": " | C9sig基锚定20261117→int __thiscall(int, unsigned int, int)(基=UIWnd) | C9name定谳20261117→OnMessage: 体default: result=UIWnd::OnMessage(this,...)铁证(原名OnRender误名); 原名OnRender留档 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 标签基锚20261117→int __thiscall(int, int, int) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
+      "ordinal": 6,
+      "override_of": "0x00445d10",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": null,
+            "type": "int"
+          },
+          {
+            "name": null,
+            "type": "unsigned int"
+          },
+          {
+            "name": null,
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un",
+      "source": "| 签名缺参批量 2026-10-06：ret 12/4=3 参 vs 签名 0——补 3 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）"
+    },
+    "0x0048a310": {
+      "evidence_level": "unverified",
+      "name": "SelectSubTab1",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nTab",
+            "type": "unsigned __int8"
+          }
+        ],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(SelectSubTab1): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
+    },
+    "0x0048a330": {
+      "evidence_level": "unverified",
+      "name": "SelectSubTab2",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nTab",
+            "type": "unsigned __int8"
+          }
+        ],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(SelectSubTab2): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
+    },
+    "0x00492850": {
+      "evidence_level": "unverified",
+      "name": "UpdateRoleTooltip",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nVal",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(UpdateRoleToolt"
+    },
+    "0x00493420": {
+      "evidence_level": "unverified",
+      "name": "UpdateAttributeDisplay",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "arg0",
+            "type": "int"
+          },
+          {
+            "name": "pszBuf",
+            "type": "char *"
+          },
+          {
+            "name": "id",
+            "type": "float"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(UpdateAttribute"
+    },
+    "0x004940f0": {
+      "evidence_level": "unverified",
+      "name": "UpdateScrollBars",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      }
+    },
+    "0x004945e0": {
+      "evidence_level": "unverified",
+      "name": "ForwardToBigMap",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "pData",
+            "type": "char"
+          }
+        ],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(ForwardToBigMap): int(int,char); 原注解无"
+    },
+    "0x00494600": {
+      "evidence_level": "unverified",
+      "name": "SelectBigMapTab2",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nTab",
+            "type": "char"
+          }
+        ],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(SelectBigMapTab2): int(int,char); 原注解无"
+    },
+    "0x004998e0": {
+      "evidence_level": "unverified",
+      "name": "ShowPage",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      }
+    },
+    "0x0049a360": {
+      "evidence_level": "unverified",
+      "name": "DisplayCaption",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nVal",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(DisplayCaption)"
+    },
+    "0x0049ac70": {
+      "evidence_level": "unverified",
+      "name": "UpdateScrollValues",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      }
+    },
+    "0x0049e860": {
+      "evidence_level": "unverified",
+      "name": "SelectXJTMTab1",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nTab",
+            "type": "unsigned __int8"
+          }
+        ],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(SelectXJTMTab1): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
+    },
+    "0x0049e880": {
+      "evidence_level": "unverified",
+      "name": "SelectXJTMTab2",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nTab",
+            "type": "unsigned __int8"
+          }
+        ],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(SelectXJTMTab2): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
+    },
+    "0x004a2bd0": {
+      "evidence_level": "unverified",
+      "lvars_source": " | L-VAR auto-R2 2026-11-11: StateUI.cpp:2098 下标/解引用+同函数dword cast形态",
+      "name": "GetChildPtr",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "index",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "UIWnd *",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+    },
+    "0x004a2f90": {
+      "evidence_level": "unverified",
+      "name": "FindChild",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "id",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "UIWnd *",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+    },
+    "0x004b2470": {
+      "evidence_level": "unverified",
+      "name": "SaveData",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      }
+    },
+    "0x00482ed0": {
+      "name": "StateUI",
+      "flags": [
+        "ctor"
+      ],
+      "evidence_level": "B",
+      "name_note": "[批次2b 20261201] 0x482ED0 由 0x4A45AF 以 ecx=operator new(0x29CEC) 结果调用, 0x29CEC=StateUI.binary_size(171244); 体含 SEH 序言与 vptr 初始化 ⇒ ctor",
+      "flags_evidence": "分配尺寸==类尺寸 + 写 vptr (B级)",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x00484e70": {
+      "name": "SetSelectedTab",
+      "evidence_level": "B",
+      "name_note": "[批次2b 20261201] 0x484E70: mov [ecx+0x169],al; push 0; call 0x484E10(StateUI::DispatchSlotMethod); ret 4; 调用点 ecx=RoleStatePanel+0x2AFB8(StateUI 子对象)",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "unsigned __int8",
+            "name": "nTab"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      }
+    }
+  },
+  "name": "StateUI",
+  "vtables": [
+    {
+      "addr": "0x0056ba30",
+      "base": "CScreenMode",
+      "slots": [
+        {
+          "addr": "0x00445e70"
+        },
+        {
+          "addr": "0x004850e0",
+          "name": "Render"
+        },
+        {
+          "addr": "0x00485230",
+          "name": "Update"
+        },
+        {
+          "addr": "0x0043de40",
+          "name": "HideAll"
+        },
+        {
+          "addr": "0x00445b90"
+        },
+        {
+          "addr": "0x00483260",
+          "name": "~StateUI"
+        },
+        {
+          "addr": "0x00485df0",
+          "name": "OnMessage"
+        }
+      ]
+    }
+  ]
 }

@@ -1,82 +1,83 @@
 {
- "name": "ScreenEffect",
- "binary_size": 24,
- "known_members": {
-  "0x8": {
-   "name": "m_nType",
-   "type": "int",
-   "source": "binary:first_member",
-   "evidence_level": "unverified"
+  "name": "ScreenEffect",
+  "binary_size": 24,
+  "known_members": {
+    "0x8": {
+      "name": "m_nType",
+      "type": "int",
+      "source": "binary:first_member",
+      "evidence_level": "unverified"
+    },
+    "0xc": {
+      "name": "m_life",
+      "type": "float",
+      "source": "binary+PDB:0x403ae9 d8 46 0c fadd DWORD PTR [esi+0xc]",
+      "evidence_level": "A",
+      "name_note": "PDB ScreenEffect 0xc 为 float；二进制 0x403ae9 d8 46 0c fadd DWORD PTR [esi+0xc] 以 x87 浮点访存该偏移，原标 int 系类型错误，改为 float（4B 不变）。"
+    },
+    "0x10": {
+      "name": "m_age",
+      "type": "float",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x14": {
+      "name": "m_hold",
+      "type": "BYTE",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    }
   },
-  "0xc": {
-   "name": "m_life",
-   "type": "int",
-   "source": "annotation",
-   "evidence_level": "unverified"
+  "methods": {
+    "0x004be830": {
+      "name": "CopyParams",
+      "source": "| 签名缺参批量 2026-10-06：ret 8/4=2 参 vs 签名 1——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int *",
+            "name": "pParams"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(CopyParams): in"
+    },
+    "0x004bdf10": {
+      "name": "ScreenEffect",
+      "evidence_level": "A",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "flags": [
+        "ctor"
+      ],
+      "flags_evidence": "ctor 体：写 vptr 0x56F4F0、`[8]=1`、`[4]/[0xC]/[0x10]=0`、`[0x14]=0` 字节；24B 成员 m_nType/m_life/m_age/m_hold 恰为其写的四个字段 | #16 §0-2/§4 行1"
+    }
   },
-  "0x10": {
-   "name": "m_age",
-   "type": "float",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x14": {
-   "name": "m_hold",
-   "type": "BYTE",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  }
- },
- "methods": {
-  "0x004be830": {
-   "name": "CopyParams",
-   "source": "| 签名缺参批量 2026-10-06：ret 8/4=2 参 vs 签名 1——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int *",
-      "name": "pParams"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(CopyParams): in"
-  },
-  "0x004bdf10": {
-   "name": "ScreenEffect",
-   "evidence_level": "A",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "ctor"
-   ],
-   "flags_evidence": "ctor 体：写 vptr 0x56F4F0、`[8]=1`、`[4]/[0xC]/[0x10]=0`、`[0x14]=0` 字节；24B 成员 m_nType/m_life/m_age/m_hold 恰为其写的四个字段 | #16 §0-2/§4 行1"
-  }
- },
- "base_size": 8,
- "vtables": [
-  {
-   "addr": "0x0056f4f0",
-   "base": null,
-   "slots": [],
-   "source": "binary: ScreenEffect ctor 0x4BDF10 写 vptr 0x56F4F0（体：`[8]=1`，`[4]/[0xC]/[0x10]=0`，`[0x14]=0` 字节）；IDB 未登记该表，槽内容待后续取证 | #16 §2.2/§4",
-   "evidence_level": "binary_ctor_write"
-  }
- ],
- "bases": [
-  {
-   "name": "PalScriptWaitObj",
-   "offset": 0
-  }
- ],
- "note": "R4 拆类 2026-11-26：#19 去掉误挂的 ctor 0x4BDFB0 / dtor 0x4BE060 / vtable 0x56F508（均属 ScreenEffectMgr），补回真正的 ctor 0x4BDF10（vptr 0x56F4F0），成员布局不变"
+  "base_size": 8,
+  "vtables": [
+    {
+      "addr": "0x0056f4f0",
+      "base": null,
+      "slots": [],
+      "source": "binary: ScreenEffect ctor 0x4BDF10 写 vptr 0x56F4F0（体：`[8]=1`，`[4]/[0xC]/[0x10]=0`，`[0x14]=0` 字节）；IDB 未登记该表，槽内容待后续取证 | #16 §2.2/§4",
+      "evidence_level": "binary_ctor_write"
+    }
+  ],
+  "bases": [
+    {
+      "name": "PalScriptWaitObj",
+      "offset": 0
+    }
+  ],
+  "note": "R4 拆类 2026-11-26：#19 去掉误挂的 ctor 0x4BDFB0 / dtor 0x4BE060 / vtable 0x56F508（均属 ScreenEffectMgr），补回真正的 ctor 0x4BDF10（vptr 0x56F4F0），成员布局不变"
 }

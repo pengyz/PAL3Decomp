@@ -1,292 +1,295 @@
 {
- "name": "UIRoleDialog",
- "binary_size": 1368,
- "known_members": {
-  "0x48": {
-   "name": "baseclass2",
-   "type": "PalScriptWaitObj",
-   "source": "PAL3patch_verified",
-   "evidence_level": "unverified"
-  },
-  "0x50": {
-   "name": "_todo_050",
-   "type": "char[32]",
-   "source": "binary:ctor 0x4A12F0 无此区构造，0x50..0x70 未建模区（PalScriptWaitObj 之后、UITextArea 之前）",
-   "evidence_level": "unverified"
-  },
-  "0x70": {
-   "name": "m_static",
-   "type": "UITextArea",
-   "source": "binary:ctor 0x4A12F0 lea 0x70(%esi),%ecx; call 0x444F60（UITextArea ctor，arg=1）⇒ 内嵌 UITextArea@0x70（192B，与 UITextArea 重建尺寸互证 ✓）",
-   "evidence_level": "unverified"
-  },
-  "0x130": {
-   "name": "_todo_130",
-   "type": "char[152]",
-   "source": "binary:ctor lea 0x130(%esi),%ecx; call 0x4422E0（arg=2，无名 ctor，存 vtable 0x56ADD0=UIFrameWnd 系折叠槽）",
-   "evidence_level": "unverified"
-  },
-  "0x1c8": {
-   "name": "_todo_1c8",
-   "type": "char[176]",
-   "source": "binary:ctor lea 0x1c8(%esi),%ecx; call 0x4422E0（arg=3）",
-   "evidence_level": "unverified"
-  },
-  "0x278": {
-   "name": "m_captionObject",
-   "type": "char[344]",
-   "name_note": "UIRoleDialog::~UIRoleDialog @0x004a1410: `UICaption::Destroy2((UICaption*)this->_todo_278)`；Update @0x004a1aa0: `(**(...))this->_todo_278)(this->_todo_278,1)` 虚调用与 `this->_todo_278[100]=1`；OnMessage 写[100]=0。A：UICaption 对象指针视图（类型仍按现注解 char[344]，改名不改变布局）。",
-   "source": "binary:ctor lea 0x278(%esi),%ecx; call 0x43A770（arg=4；0x43A770 存 vtable 0x56AC70=UICaption）",
-   "evidence_level": "A"
-  },
-  "0x3d0": {
-   "name": "_todo_3d0",
-   "type": "char[328]",
-   "source": "binary:ctor lea 0x3d0(%esi),%ecx; call 0x43A770（arg=5；Create 读 [0x3D0] dword）；X4=0x3D0..0x518（328B，byMagicUseTime@0x518 紧随）",
-   "evidence_level": "unverified"
-  },
-  "0x518": {
-   "name": "byMagicUseTime",
-   "type": "unsigned char[8][6]",
-   "source": "保留：ctor 写 0x528/0x530/0x534/0x538 全落在 [0x518..0x548) ✓ 与 Hex-Rays byMagicUseTime[4][0]=-1/[4][4]=208 等精确吻合",
-   "evidence_level": "B"
-  },
-  "0x548": {
-   "name": "_todo_548",
-   "type": "int",
-   "source": "binary:ctor mov %eax,0x548(%esi)=0",
-   "evidence_level": "unverified"
-  },
-  "0x54c": {
-   "name": "_todo_54c",
-   "type": "int",
-   "source": "binary:ctor mov %eax,0x54c(%esi)=0",
-   "evidence_level": "unverified"
-  },
-  "0x550": {
-   "name": "_todo_550",
-   "type": "unsigned char",
-   "source": "binary:ctor mov %al,0x550(%esi)=0",
-   "evidence_level": "unverified"
-  },
-  "0x551": {
-   "name": "_gap_551",
-   "type": "char[4]",
-   "source": "binary:0x551..0x555 未访问区",
-   "evidence_level": "unverified"
-  },
-  "0x555": {
-   "name": "_todo_555",
-   "type": "unsigned char",
-   "source": "binary:Create movb $1,0x555(%esi)",
-   "evidence_level": "unverified"
-  },
-  "0x556": {
-   "name": "m_nTodo_556",
-   "type": "char[2]",
-   "source": "binary:binary_size=1368 尾部填充 | [批4 诚实化 2026-10-16] A偏移形：_tail_556⇒m_nTodo_556（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动）",
-   "evidence_level": "unverified"
-  }
- },
- "methods": {
-  "0x004a1410": {
-   "name": "~UIRoleDialog",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=~UIRoleDialog(??1/??_G析构族); decomp文件=UIRoleDialog_~UIRoleDialogvoid_004a1410 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
-  "0x004a1a80": {
-   "name": "Render",
-   "ordinal": 1,
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": "C9级联正名20261116: slot1位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名Render(基类同槽); 原名RemoveChild=体读数命名 | 链约束统一20261117→void: UIWnd::Render基体子调用slot1虚调渲染void函数指针+无return; 24处直调零消费; 派生return result=尾部eax伪造(CGameData result=字段加载实证); override一致约束 | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 个数对齐census 20261117: decomp=2 census ABI=0 (RET字节=硬证据)",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x00445cd0",
-   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445cd0(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)"
-  },
-  "0x004a1aa0": {
-   "name": "Update",
-   "ordinal": 2,
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "BOOL",
-    "cc": "thiscall",
-    "params": [
-     {
+  "name": "UIRoleDialog",
+  "binary_size": 1368,
+  "known_members": {
+    "0x48": {
+      "name": "baseclass2",
+      "type": "PalScriptWaitObj",
+      "source": "PAL3patch_verified",
+      "evidence_level": "unverified"
+    },
+    "0x50": {
+      "name": "_todo_050",
+      "type": "char[32]",
+      "source": "binary:ctor 0x4A12F0 无此区构造，0x50..0x70 未建模区（PalScriptWaitObj 之后、UITextArea 之前）",
+      "evidence_level": "unverified"
+    },
+    "0x70": {
+      "name": "m_static",
+      "type": "UITextArea",
+      "source": "binary:ctor 0x4A12F0 lea 0x70(%esi),%ecx; call 0x444F60（UITextArea ctor，arg=1）⇒ 内嵌 UITextArea@0x70（192B，与 UITextArea 重建尺寸互证 ✓）",
+      "evidence_level": "unverified"
+    },
+    "0x130": {
+      "name": "_todo_130",
+      "type": "char[152]",
+      "source": "binary:ctor lea 0x130(%esi),%ecx; call 0x4422E0（arg=2，无名 ctor，存 vtable 0x56ADD0=UIFrameWnd 系折叠槽）",
+      "evidence_level": "unverified"
+    },
+    "0x1c8": {
+      "name": "_todo_1c8",
+      "type": "char[176]",
+      "source": "binary:ctor lea 0x1c8(%esi),%ecx; call 0x4422E0（arg=3）",
+      "evidence_level": "unverified"
+    },
+    "0x278": {
+      "name": "m_captionObject",
+      "type": "char[344]",
+      "name_note": "UIRoleDialog::~UIRoleDialog @0x004a1410: `UICaption::Destroy2((UICaption*)this->_todo_278)`；Update @0x004a1aa0: `(**(...))this->_todo_278)(this->_todo_278,1)` 虚调用与 `this->_todo_278[100]=1`；OnMessage 写[100]=0。A：UICaption 对象指针视图（类型仍按现注解 char[344]，改名不改变布局）。",
+      "source": "binary:ctor lea 0x278(%esi),%ecx; call 0x43A770（arg=4；0x43A770 存 vtable 0x56AC70=UICaption）",
+      "evidence_level": "A"
+    },
+    "0x3d0": {
+      "name": "_todo_3d0",
+      "type": "char[328]",
+      "source": "binary:ctor lea 0x3d0(%esi),%ecx; call 0x43A770（arg=5；Create 读 [0x3D0] dword）；X4=0x3D0..0x518（328B，byMagicUseTime@0x518 紧随）",
+      "evidence_level": "unverified"
+    },
+    "0x518": {
+      "name": "byMagicUseTime",
+      "type": "unsigned char[8][6]",
+      "source": "保留：ctor 写 0x528/0x530/0x534/0x538 全落在 [0x518..0x548) ✓ 与 Hex-Rays byMagicUseTime[4][0]=-1/[4][4]=208 等精确吻合",
+      "evidence_level": "B"
+    },
+    "0x548": {
+      "name": "m_dwLastTick",
       "type": "int",
-      "name": null
-     },
-     {
+      "source": "binary:ctor mov %eax,0x548(%esi)=0",
+      "evidence_level": "A",
+      "name_note": "A: UIRoleDialog::Update 0x4a1aa0 每帧 TickCount=GetTickCount(); this->_todo_548=TickCount（记录本次刷新时刻）"
+    },
+    "0x54c": {
+      "name": "m_dwLastAnimTick",
       "type": "int",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": "C9级联正名20261116: slot2位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名Update(基类同槽); 原名ProcessFrame=体读数命名 | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x0043bbc0",
-   "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x0043bbc0(UIFrameWnd)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x004a13f0": {
-   "name": "~UIRoleDialog",
-   "ordinal": 5,
-   "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=UIRoleDialog（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56E190）",
-   "evidence_level": "A",
-   "sig_model": {
-    "return": "UIItem *",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "char",
-      "name": "pData"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "dtor",
-    "deleting"
-   ],
-   "flags_evidence": "IDA名字形态=_scalar_dtor_13F0(??1/??_G析构族); decomp文件=UIRoleDialog_scalar_dtor_13F0void_char_004a13f0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。",
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
-   "name_note": " | L1恢复20261121: S4字节证据证伪C8压制前提——03:17基线本wrapper定义编译产物=?_G注册符号100.0%字节完美; 20261121 C8批次(decl_only/type=skip)+清仓拔除单元后S4全量对比??_G丢失(12/12相关性). 删除declaration_only+type=skip, wrapper定义恢复发射. C8模型修正: ??_G匹配载体=wrapper定义单元(非头声明合成)"
-  },
-  "0x004a1d10": {
-   "name": "OnMessage",
-   "ordinal": 6,
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal"
-     },
-     {
-      "type": "unsigned int",
-      "name": "nVal2"
-     },
-     {
-      "type": "int",
-      "name": "nVal3"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": "C9级联正名20261116: slot6位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名OnMessage(基类同槽); 原名OnCommand=体读数命名 | C9sig链统一20261117→int __thiscall(int nVal, unsigned int nVal2, int nVal3): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x00445d10",
-   "flags_evidence": "同名+同归一签名(int,unsignedint,int)+基槽0x00445d10(UIWnd)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un"
-  },
-  "0x004a12f0": {
-   "name": "UIRoleDialog",
-   "_attribution_evidence": "ctor stores own vtable 0x56E190 at this+0 (0x4a13c1); vtable slots = UIRoleDialog::RemoveChild/_sdtor/OnCommand/ProcessFrame (func_bounds); PDB 名 Refresh@ARC_PlayerAtt 为误归属 ✗",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "ctor"
-   ],
-   "flags_evidence": "IDA名字形态=UIRoleDialog(??0构造); decomp文件=UIRoleDialog_UIRoleDialogvoid_004a12f0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
-  "0x004a14c0": {
-   "name": "HideAll",
-   "source": "vtable_migrated | 签名缺参批量 2026-10-06：ret 16/4=4 参 vs 签名 0——补 4 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧） | D 案契约正名 2026-10-06：thunk jmp->retn=0 栈参契约（A 级）",
-   "ordinal": 3,
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": " | L-TAILADDR定谳20261117: 返回型→void(体证据{'void_ish': 1}) | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x00445c10",
-   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445c10(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)"
-  }
- },
- "vtables": [
-  {
-   "addr": "0x0056e190",
-   "base": "UIWnd",
-   "slots": [
-    {
-     "addr": "0x00445e70"
+      "source": "binary:ctor mov %eax,0x54c(%esi)=0",
+      "evidence_level": "A",
+      "name_note": "A: UIRoleDialog::Update 0x4a1aa0 v7=GetTickCount()-this->_todo_54c（与0x548配对算帧间隔）"
     },
-    {
-     "addr": "0x004a1a80",
-     "name": "Render"
+    "0x550": {
+      "name": "m_bTimerInitialized",
+      "type": "unsigned char",
+      "source": "binary:ctor mov %al,0x550(%esi)=0",
+      "evidence_level": "A",
+      "name_note": "A: UIRoleDialog::Update 0x4a1aa0 if(!this->_todo_550){置0x548/0x54c=TickCount; _todo_550=1;} 一次性初始化标志"
     },
-    {
-     "addr": "0x004a1aa0",
-     "name": "Update"
+    "0x551": {
+      "name": "_gap_551",
+      "type": "char[4]",
+      "source": "binary:0x551..0x555 未访问区",
+      "evidence_level": "unverified"
     },
-    {
-     "addr": "0x004a14c0",
-     "name": "HideAll"
+    "0x555": {
+      "name": "_todo_555",
+      "type": "unsigned char",
+      "source": "binary:Create movb $1,0x555(%esi)",
+      "evidence_level": "unverified"
     },
-    {
-     "addr": "0x00445b90"
-    },
-    {
-     "addr": "0x004a13f0",
-     "name": "_scalar_dtor_13F0"
-    },
-    {
-     "addr": "0x004a1d10",
-     "name": "OnMessage"
+    "0x556": {
+      "name": "m_nTodo_556",
+      "type": "char[2]",
+      "source": "binary:binary_size=1368 尾部填充 | [批4 诚实化 2026-10-16] A偏移形：_tail_556⇒m_nTodo_556（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动）",
+      "evidence_level": "unverified"
     }
-   ]
-  }
- ],
- "base_size": 72,
- "_cascade_note": "2026-09-22 级联平移 +0x58：内嵌 UITextArea 的真实尺寸为 0xC0（旧注解 0x68 ✗）⇒ 其后成员整体后移（emit 报 start_off 由 0x310 起 ✓）。证据：UITextArea 尺寸三线独立证明 ✓",
- "_note": "binary_size 808：内部注解⇄编译头自洽 ✓；但 ctor(0x4A12F0) 证据表明子对象真布局在 0x70/0x130/0x1C8/0x278/0x3D0 ⇒ 全类重建挂起（r21 判定），binary_size 待重建后复核",
- "_rebuild_note": "2026-09-24 全类重建（ctor 0x4A12F0 序列为纲）：旧注解 0x50-0x310 子对象布局与 ctor 矛盾已废弃（m_bk/m_ani/m_face/旧 m_static@0x250/timeclose 待 PDB 对账）；0x328..0x558 未建模区已按 ctor/Create 写集填充",
- "bases": [
-  {
-   "name": "UIFrameWnd",
-   "offset": 0
-  }
- ],
- "bases_note": "链法定谳20261117: ctor 0x4A12F0首调UIFrameWnd ctor(0x43BB70)+存己表0x56E190@+0(本机capstone); 原UIDialog=幻影(无表/无语料ctor/binary=72恰=UIFrameWnd疑别名), PalScriptWaitObj=幻影(无表8B)",
- "note": " | 挂账20261121: 0x4bef50 ~UIWnd=基析构残段误注册于本类(非本类方法; C8门同名分组不报; 发射面影响待查)"
+  },
+  "methods": {
+    "0x004a1410": {
+      "name": "~UIRoleDialog",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "flags": [
+        "dtor"
+      ],
+      "flags_evidence": "IDA名字形态=~UIRoleDialog(??1/??_G析构族); decomp文件=UIRoleDialog_~UIRoleDialogvoid_004a1410 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
+    },
+    "0x004a1a80": {
+      "name": "Render",
+      "ordinal": 1,
+      "evidence_level": "chain_unified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "name_note": "C9级联正名20261116: slot1位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名Render(基类同槽); 原名RemoveChild=体读数命名 | 链约束统一20261117→void: UIWnd::Render基体子调用slot1虚调渲染void函数指针+无return; 24处直调零消费; 派生return result=尾部eax伪造(CGameData result=字段加载实证); override一致约束 | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 个数对齐census 20261117: decomp=2 census ABI=0 (RET字节=硬证据)",
+      "flags": [
+        "override"
+      ],
+      "override_of": "0x00445cd0",
+      "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445cd0(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)"
+    },
+    "0x004a1aa0": {
+      "name": "Update",
+      "ordinal": 2,
+      "evidence_level": "chain_unified",
+      "sig_model": {
+        "return": "BOOL",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": null
+          },
+          {
+            "type": "int",
+            "name": null
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "name_note": "C9级联正名20261116: slot2位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名Update(基类同槽); 原名ProcessFrame=体读数命名 | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
+      "flags": [
+        "override"
+      ],
+      "override_of": "0x0043bbc0",
+      "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x0043bbc0(UIFrameWnd)注解签名匹配 2026-11-17 机械推导",
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+    },
+    "0x004a13f0": {
+      "name": "~UIRoleDialog",
+      "ordinal": 5,
+      "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=UIRoleDialog（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56E190）",
+      "evidence_level": "A",
+      "sig_model": {
+        "return": "UIItem *",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "char",
+            "name": "pData"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "flags": [
+        "dtor",
+        "deleting"
+      ],
+      "flags_evidence": "IDA名字形态=_scalar_dtor_13F0(??1/??_G析构族); decomp文件=UIRoleDialog_scalar_dtor_13F0void_char_004a13f0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。",
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
+      "name_note": " | L1恢复20261121: S4字节证据证伪C8压制前提——03:17基线本wrapper定义编译产物=?_G注册符号100.0%字节完美; 20261121 C8批次(decl_only/type=skip)+清仓拔除单元后S4全量对比??_G丢失(12/12相关性). 删除declaration_only+type=skip, wrapper定义恢复发射. C8模型修正: ??_G匹配载体=wrapper定义单元(非头声明合成)"
+    },
+    "0x004a1d10": {
+      "name": "OnMessage",
+      "ordinal": 6,
+      "evidence_level": "chain_unified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "nVal"
+          },
+          {
+            "type": "unsigned int",
+            "name": "nVal2"
+          },
+          {
+            "type": "int",
+            "name": "nVal3"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "name_note": "C9级联正名20261116: slot6位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名OnMessage(基类同槽); 原名OnCommand=体读数命名 | C9sig链统一20261117→int __thiscall(int nVal, unsigned int nVal2, int nVal3): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
+      "flags": [
+        "override"
+      ],
+      "override_of": "0x00445d10",
+      "flags_evidence": "同名+同归一签名(int,unsignedint,int)+基槽0x00445d10(UIWnd)注解签名匹配 2026-11-17 机械推导",
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un"
+    },
+    "0x004a12f0": {
+      "name": "UIRoleDialog",
+      "_attribution_evidence": "ctor stores own vtable 0x56E190 at this+0 (0x4a13c1); vtable slots = UIRoleDialog::RemoveChild/_sdtor/OnCommand/ProcessFrame (func_bounds); PDB 名 Refresh@ARC_PlayerAtt 为误归属 ✗",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "flags": [
+        "ctor"
+      ],
+      "flags_evidence": "IDA名字形态=UIRoleDialog(??0构造); decomp文件=UIRoleDialog_UIRoleDialogvoid_004a12f0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
+    },
+    "0x004a14c0": {
+      "name": "HideAll",
+      "source": "vtable_migrated | 签名缺参批量 2026-10-06：ret 16/4=4 参 vs 签名 0——补 4 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧） | D 案契约正名 2026-10-06：thunk jmp->retn=0 栈参契约（A 级）",
+      "ordinal": 3,
+      "evidence_level": "chain_unified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "name_note": " | L-TAILADDR定谳20261117: 返回型→void(体证据{'void_ish': 1}) | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
+      "flags": [
+        "override"
+      ],
+      "override_of": "0x00445c10",
+      "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445c10(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)"
+    }
+  },
+  "vtables": [
+    {
+      "addr": "0x0056e190",
+      "base": "UIWnd",
+      "slots": [
+        {
+          "addr": "0x00445e70"
+        },
+        {
+          "addr": "0x004a1a80",
+          "name": "Render"
+        },
+        {
+          "addr": "0x004a1aa0",
+          "name": "Update"
+        },
+        {
+          "addr": "0x004a14c0",
+          "name": "HideAll"
+        },
+        {
+          "addr": "0x00445b90"
+        },
+        {
+          "addr": "0x004a13f0",
+          "name": "_scalar_dtor_13F0"
+        },
+        {
+          "addr": "0x004a1d10",
+          "name": "OnMessage"
+        }
+      ]
+    }
+  ],
+  "base_size": 72,
+  "_cascade_note": "2026-09-22 级联平移 +0x58：内嵌 UITextArea 的真实尺寸为 0xC0（旧注解 0x68 ✗）⇒ 其后成员整体后移（emit 报 start_off 由 0x310 起 ✓）。证据：UITextArea 尺寸三线独立证明 ✓",
+  "_note": "binary_size 808：内部注解⇄编译头自洽 ✓；但 ctor(0x4A12F0) 证据表明子对象真布局在 0x70/0x130/0x1C8/0x278/0x3D0 ⇒ 全类重建挂起（r21 判定），binary_size 待重建后复核",
+  "_rebuild_note": "2026-09-24 全类重建（ctor 0x4A12F0 序列为纲）：旧注解 0x50-0x310 子对象布局与 ctor 矛盾已废弃（m_bk/m_ani/m_face/旧 m_static@0x250/timeclose 待 PDB 对账）；0x328..0x558 未建模区已按 ctor/Create 写集填充",
+  "bases": [
+    {
+      "name": "UIFrameWnd",
+      "offset": 0
+    }
+  ],
+  "bases_note": "链法定谳20261117: ctor 0x4A12F0首调UIFrameWnd ctor(0x43BB70)+存己表0x56E190@+0(本机capstone); 原UIDialog=幻影(无表/无语料ctor/binary=72恰=UIFrameWnd疑别名), PalScriptWaitObj=幻影(无表8B)",
+  "note": " | 挂账20261121: 0x4bef50 ~UIWnd=基析构残段误注册于本类(非本类方法; C8门同名分组不报; 发射面影响待查)"
 }

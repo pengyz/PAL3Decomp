@@ -1,174 +1,175 @@
 {
- "name": "CEffGroupNode",
- "binary_size": 116,
- "known_members": {
-  "0x5c": {
-   "name": "m_nTodo_05C",
-   "type": "int",
-   "source": "binary: ctor sets to 0; *(this+23)",
-   "evidence_level": "unverified"
-  },
-  "0x60": {
-   "name": "m_nTodo_060",
-   "type": "int",
-   "source": "binary: ctor sets to 0; *(this+24)",
-   "evidence_level": "unverified"
-  },
-  "0x64": {
-   "name": "m_nTodo_064",
-   "type": "int",
-   "source": "binary: ctor sets to 0; *(this+25)",
-   "evidence_level": "unverified"
-  },
-  "0x68": {
-   "name": "m_nTodo_068",
-   "type": "int",
-   "source": "binary: ctor sets to 0; *(this+26)",
-   "evidence_level": "unverified"
-  },
-  "0x6c": {
-   "name": "m_nTodo_06C",
-   "type": "int",
-   "source": "binary: ctor sets to 0; *(this+27)",
-   "evidence_level": "unverified"
-  },
-  "0x70": {
-   "name": "m_nTodo_070",
-   "type": "int",
-   "source": "binary: ctor sets to 0; *(this+28)",
-   "evidence_level": "unverified"
-  }
- },
- "methods": {
-  "0x004b72e0": {
-   "name": "CEffGroupNode",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "ctor"
-   ],
-   "flags_evidence": "IDA名字形态=CEffGroupNode(??0构造); decomp文件=CEffGroupNode_CEffGroupNodevoid_004b72e0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
-  "0x004b7310": {
-   "name": "~CEffGroupNode",
-   "source": "N22对偶闭环20261202: 对偶目标0x4b7330=写vptr0x56F3C0后jmp0x4B6FB0，调整thunk形；真完全形为0x4B6FB0",
-   "evidence_level": "A",
-   "name_note": "??_G 三段式：call 0x4b7330 + test BYTE[esp+8],1 + call 0x541d10(delete) + ret 4；slot0=vtable 0x56f3c0。",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "dtor",
-    "deleting"
-   ],
-   "flags_evidence": "IDA名字形态=~CEffGroupNode(??1/??_G析构族); decomp文件=CEffGroupNode_~CEffGroupNodevoid_004b7310 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [N18 补标v2 2026-11-19] 体证据判据: 语料含条件 operator delete(this) 尾(flags 位测) = deleting 形铁证(织入物在体), 参数个数无关。",
-   "role": "scalar_deleting_dtor",
-   "product_of": "0x004b7330"
-  },
-  "0x004b73d0": {
-   "name": "SetComponent",
-   "_misattrib_evidence": "max_offset=92>class_size=4",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
+  "name": "CEffGroupNode",
+  "binary_size": 116,
+  "known_members": {
+    "0x5c": {
+      "name": "m_nComponent",
       "type": "int",
-      "name": "nVal"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetComponent): int(int,int); 原注解无"
-  },
-  "0x004b7f70": {
-   "name": "nullsub",
-   "source": "| [vtable 合并批 2026-10-16 analyzer] 槽注册 A 级本体=nullsub-retN；表 0x0056F4B0 认领（ctor RenderTargetNode@0x4BD830+8 + GetMa）连带 | [vtable 合并批 2026-10-16 analyzer] 槽注册 A 级本体=nullsub-retN；表 0x0056F4B0 认领（ctor RenderTargetNode@0x4BD830+8 + GetMa）连带",
-   "evidence_level": "A",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004b7330": {
-   "name": "ProcessChain",
-   "name_source": "IDA语义分析 2026-11-01 批8",
-   "name_note": "链式节点处理（gbChain1DNode）",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "a2"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ProcessChain): ",
-   "role": "complete_dtor",
-   "product_of": "0x004b7310"
-  }
- },
- "base_size": 92,
- "vtables": [
-  {
-   "addr": "0x0056f3c0",
-   "base": null,
-   "slots": [
-    {
-     "addr": "0x004b7310",
-     "name": "~CEffGroupNode"
+      "source": "binary: ctor sets to 0; *(this+23)",
+      "evidence_level": "A",
+      "name_note": "A: CEffGroupNode::SetComponent 0x4b73d0 this->_todo_05C=nVal; return nVal ⇒ 组件号"
     },
-    {
-     "addr": "0x004b7f70",
-     "name": "nullsub"
+    "0x60": {
+      "name": "m_nTodo_060",
+      "type": "int",
+      "source": "binary: ctor sets to 0; *(this+24)",
+      "evidence_level": "unverified"
+    },
+    "0x64": {
+      "name": "m_nTodo_064",
+      "type": "int",
+      "source": "binary: ctor sets to 0; *(this+25)",
+      "evidence_level": "unverified"
+    },
+    "0x68": {
+      "name": "m_nTodo_068",
+      "type": "int",
+      "source": "binary: ctor sets to 0; *(this+26)",
+      "evidence_level": "unverified"
+    },
+    "0x6c": {
+      "name": "m_nTodo_06C",
+      "type": "int",
+      "source": "binary: ctor sets to 0; *(this+27)",
+      "evidence_level": "unverified"
+    },
+    "0x70": {
+      "name": "m_nTodo_070",
+      "type": "int",
+      "source": "binary: ctor sets to 0; *(this+28)",
+      "evidence_level": "unverified"
     }
-   ],
-   "source": "binary:vtable_walk 20261114 (ctor写表三元组裁决)",
-   "evidence_level": "binary_ctor_write"
+  },
+  "methods": {
+    "0x004b72e0": {
+      "name": "CEffGroupNode",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "flags": [
+        "ctor"
+      ],
+      "flags_evidence": "IDA名字形态=CEffGroupNode(??0构造); decomp文件=CEffGroupNode_CEffGroupNodevoid_004b72e0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
+    },
+    "0x004b7310": {
+      "name": "~CEffGroupNode",
+      "source": "N22对偶闭环20261202: 对偶目标0x4b7330=写vptr0x56F3C0后jmp0x4B6FB0，调整thunk形；真完全形为0x4B6FB0",
+      "evidence_level": "A",
+      "name_note": "??_G 三段式：call 0x4b7330 + test BYTE[esp+8],1 + call 0x541d10(delete) + ret 4；slot0=vtable 0x56f3c0。",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "flags": [
+        "dtor",
+        "deleting"
+      ],
+      "flags_evidence": "IDA名字形态=~CEffGroupNode(??1/??_G析构族); decomp文件=CEffGroupNode_~CEffGroupNodevoid_004b7310 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [N18 补标v2 2026-11-19] 体证据判据: 语料含条件 operator delete(this) 尾(flags 位测) = deleting 形铁证(织入物在体), 参数个数无关。",
+      "role": "scalar_deleting_dtor",
+      "product_of": "0x004b7330"
+    },
+    "0x004b73d0": {
+      "name": "SetComponent",
+      "_misattrib_evidence": "max_offset=92>class_size=4",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "nVal"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(SetComponent): int(int,int); 原注解无"
+    },
+    "0x004b7f70": {
+      "name": "nullsub",
+      "source": "| [vtable 合并批 2026-10-16 analyzer] 槽注册 A 级本体=nullsub-retN；表 0x0056F4B0 认领（ctor RenderTargetNode@0x4BD830+8 + GetMa）连带 | [vtable 合并批 2026-10-16 analyzer] 槽注册 A 级本体=nullsub-retN；表 0x0056F4B0 认领（ctor RenderTargetNode@0x4BD830+8 + GetMa）连带",
+      "evidence_level": "A",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x004b7330": {
+      "name": "ProcessChain",
+      "name_source": "IDA语义分析 2026-11-01 批8",
+      "name_note": "链式节点处理（gbChain1DNode）",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "a2"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ProcessChain): ",
+      "role": "complete_dtor",
+      "product_of": "0x004b7310"
+    }
+  },
+  "base_size": 92,
+  "vtables": [
+    {
+      "addr": "0x0056f3c0",
+      "base": null,
+      "slots": [
+        {
+          "addr": "0x004b7310",
+          "name": "~CEffGroupNode"
+        },
+        {
+          "addr": "0x004b7f70",
+          "name": "nullsub"
+        }
+      ],
+      "source": "binary:vtable_walk 20261114 (ctor写表三元组裁决)",
+      "evidence_level": "binary_ctor_write"
+    }
+  ],
+  "bases": [
+    {
+      "name": "PAL3VisNode",
+      "offset": 0
+    }
+  ],
+  "_phantom_tables_removed": [
+    {
+      "addr": "__DEDUP__",
+      "keep": "0056f3c0",
+      "date": "2026-11-16",
+      "evidence": "0距离完全重复"
+    }
+  ],
+  "known_methods": {
+    "nullsub": {
+      "name": "nullsub",
+      "sig_model": {
+        "return": "int",
+        "cc": "__thiscall",
+        "params": []
+      },
+      "address": "0x004b7f70",
+      "source": "manual:N13b 消解 20261122——语料限定引用 nullsub, 注解 methods 直通依赖显式化为 known_methods 记录"
+    }
   }
- ],
- "bases": [
-  {
-   "name": "PAL3VisNode",
-   "offset": 0
-  }
- ],
- "_phantom_tables_removed": [
-  {
-   "addr": "__DEDUP__",
-   "keep": "0056f3c0",
-   "date": "2026-11-16",
-   "evidence": "0距离完全重复"
-  }
- ],
- "known_methods": {
-  "nullsub": {
-   "name": "nullsub",
-   "sig_model": {
-    "return": "int",
-    "cc": "__thiscall",
-    "params": []
-   },
-   "address": "0x004b7f70",
-   "source": "manual:N13b 消解 20261122——语料限定引用 nullsub, 注解 methods 直通依赖显式化为 known_methods 记录"
-  }
- }
 }

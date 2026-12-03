@@ -1,62 +1,63 @@
 {
- "name": "UIStaticEX",
- "binary_size": 184,
- "known_members": {
-  "0x98": {
-   "name": "m_rotate",
-   "type": "float",
-   "source": "PDB_verified",
-   "evidence_level": "unverified"
+  "name": "UIStaticEX",
+  "binary_size": 184,
+  "known_members": {
+    "0x98": {
+      "name": "m_rotate",
+      "type": "float",
+      "source": "PDB_verified",
+      "evidence_level": "unverified"
+    },
+    "0x9c": {
+      "name": "m_rotmode",
+      "type": "int",
+      "source": "PDB_verified",
+      "evidence_level": "unverified"
+    },
+    "0xa0": {
+      "name": "m_rotdst",
+      "type": "float",
+      "source": "PDB_verified",
+      "evidence_level": "unverified"
+    },
+    "0xa4": {
+      "name": "m_rotspeed",
+      "type": "float",
+      "source": "PDB_verified",
+      "evidence_level": "unverified"
+    },
+    "0xa8": {
+      "name": "m_rotdir",
+      "type": "float",
+      "source": "binary+PDB:0x414cb4 d8 a6 a8 00 00 00 fsub DWORD PTR [esi+0xa8]",
+      "evidence_level": "A",
+      "name_note": "PDB UIStaticEX 0xa8 为 float；二进制 0x414cb4 d8 a6 a8 00 00 00 fsub DWORD PTR [esi+0xa8] 以 x87 浮点访存该偏移，原标 int 系类型错误，改为 float（4B 不变）。"
+    },
+    "0xac": {
+      "name": "m_isStoped",
+      "type": "unsigned char",
+      "source": "PDB_verified",
+      "evidence_level": "unverified"
+    },
+    "0xb0": {
+      "name": "m_accelerate",
+      "type": "float",
+      "source": "PDB_verified",
+      "evidence_level": "unverified"
+    },
+    "0xb4": {
+      "name": "m_notespeed",
+      "type": "float",
+      "source": "PDB_verified",
+      "evidence_level": "unverified"
+    }
   },
-  "0x9c": {
-   "name": "m_rotmode",
-   "type": "int",
-   "source": "PDB_verified",
-   "evidence_level": "unverified"
-  },
-  "0xa0": {
-   "name": "m_rotdst",
-   "type": "float",
-   "source": "PDB_verified",
-   "evidence_level": "unverified"
-  },
-  "0xa4": {
-   "name": "m_rotspeed",
-   "type": "float",
-   "source": "PDB_verified",
-   "evidence_level": "unverified"
-  },
-  "0xa8": {
-   "name": "m_rotdir",
-   "type": "int",
-   "source": "PDB_verified",
-   "evidence_level": "unverified"
-  },
-  "0xac": {
-   "name": "m_isStoped",
-   "type": "unsigned char",
-   "source": "PDB_verified",
-   "evidence_level": "unverified"
-  },
-  "0xb0": {
-   "name": "m_accelerate",
-   "type": "float",
-   "source": "PDB_verified",
-   "evidence_level": "unverified"
-  },
-  "0xb4": {
-   "name": "m_notespeed",
-   "type": "float",
-   "source": "PDB_verified",
-   "evidence_level": "unverified"
-  }
- },
- "methods": {},
- "base_size": 152,
- "bases": [
-  {
-   "name": "UIStatic",
-   "offset": 0
-  }
- ]
+  "methods": {},
+  "base_size": 152,
+  "bases": [
+    {
+      "name": "UIStatic",
+      "offset": 0
+    }
+  ]
 }

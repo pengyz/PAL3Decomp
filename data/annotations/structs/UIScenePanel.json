@@ -1,1108 +1,1184 @@
 {
- "base_size": 72,
- "bases": [
-  {
-   "name": "UIListBox",
-   "offset": 0,
-   "source": "ctor sub_44BA60 首调 asm:117665 call sub_43DCD0（UIListBox ctor，写表 0x56AD20 @asm:96584）；#117 §2 bases 行"
-  }
- ],
- "binary_size": 14236,
- "known_members": {
-  "0x13e0": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_13E0",
-   "source": "binary_discovery:1refs;batch_fix:int_or_float_to_v*_LEA | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "void *"
-  },
-  "0x13e4": {
-   "name": "m_unk_0x13e4",
-   "source": "0x13E0 起 16×208B 匿名元素构造区（??_L push 10h，asm:117681-117685）；同上；段内洞 0x13E4+3324B",
-   "type": "unsigned char[3324]"
-  },
-  "0x158": {
-   "evidence_level": "unverified",
-   "name": "m_SlotData",
-   "source": "A:15refs_4xLEA_array",
-   "type": "int"
-  },
-  "0x15c": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_15C",
-   "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "int"
-  },
-  "0x160": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_160",
-   "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "int"
-  },
-  "0x164": {
-   "evidence_level": "unverified",
-   "name": "m_nCategoryIdx",
-   "source": "A:decomp_category_index_edi_register_70refs",
-   "type": "int"
-  },
-  "0x168": {
-   "evidence_level": "unverified",
-   "name": "m_Static_360",
-   "source": "ctor:UIStatic::_UIStatic",
-   "type": "UIStatic"
-  },
-  "0x200": {
-   "evidence_level": "A",
-   "name": "m_pSubPanel",
-   "source": "binary_discovery:1refs | ida_xref2 | [T76] int→float：A 级 objdump 0x200 站点 `fstp DWORD PTR [ecx+0x200]`/`fmul`/`fld` 形（8 个浮点指令站点）⇒ 浮点字段；T73「指针坍缩」表征对本成员证伪。探测器 verdict=float（tools/audit_member_use_pattern.py）",
-   "type": "float"
-  },
-  "0x204": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_204",
-   "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "int"
-  },
-  "0x208": {
-   "name": "m_unk_0x208",
-   "source": "0x200 起 22×208B 匿名元素构造区（??_L push 16h/0D0h，asm:117673-117677）；元素类未注解，#117 C 级禁给类名，按不透明区留白；段内洞 0x208+638B",
-   "type": "unsigned char[638]"
-  },
-  "0x20e0": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_20E0",
-   "source": "binary_discovery:1refs;batch_fix:int_or_float_to_v*_LEA | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "void *"
-  },
-  "0x20e4": {
-   "name": "m_unk_0x20e4",
-   "source": "0x20E0 起 10×208B 匿名元素构造区（??_L push 0Ah，asm:117689-117693）；同上；段内洞 0x20E4+2076B",
-   "type": "unsigned char[2076]"
-  },
-  "0x2900": {
-   "evidence_level": "unverified",
-   "name": "m_Static_10496",
-   "source": "ctor:UIStatic::_UIStatic",
-   "type": "UIStatic"
-  },
-  "0x2998": {
-   "evidence_level": "unverified",
-   "name": "m_Static_10648",
-   "source": "ctor:UIStatic::_UIStatic",
-   "type": "UIStatic"
-  },
-  "0x2a30": {
-   "evidence_level": "unverified",
-   "name": "m_Static_10800",
-   "source": "ctor:UIStatic::_UIStatic",
-   "type": "UIStatic"
-  },
-  "0x2ac8": {
-   "evidence_level": "unverified",
-   "name": "m_Static_10952",
-   "source": "ctor:UIStatic::_UIStatic",
-   "type": "UIStatic"
-  },
-  "0x2b60": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_2B60",
-   "source": "ida_gap_2refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "int"
-  },
-  "0x2b64": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_2B64",
-   "source": "ida_gap_5refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "int"
-  },
-  "0x2b6c": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_11116",
-   "source": "ctor:UIWnd::sub_4431D0/443190 | [批4 诚实化 2026-10-16] A偏移形：m_Wnd_11116⇒m_nTodo_11116（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动） | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名 [dword 视图 2026-11-29 #87: ctor 把该 UIWnd 的 vptr 当 dword 自赋值（decomp UIScenePanel_CreateSettingsUI 里是 int 型局部 `m_nTodo_11116`/`m_nTodo_11308`），生成 `(int)this-><name>` 触发 C2440 UIWnd→int。原件按 UIWnd(68B) 声明与 0x2bb0 的 88B 匿名块实际是两块对象；此处只声明首 4 字节为 dword（偏移不变），余 64B 保留在 0x2bb0 前的未声明区，不改布局不改字节]",
-   "type": "unsigned int"
-  },
-  "0x2bb0": {
-   "name": "m_unk_0x2bb0",
-   "source": "192B 匿名块（sub_443190，表 0x56AE48 未注解，asm:117708）；不写成 UITextArea；块内洞 0x2BB0+88B",
-   "type": "unsigned char[88]"
-  },
-  "0x2c08": {
-   "audit": {
-    "contradictions": [],
-    "level": "audited",
-    "method": "use_site_enumeration",
-    "sites_checked": 2,
-    "sites_consistent": 2,
-    "sites_contradicted": 0,
-    "timestamp": "2026-11-12"
-   },
-   "evidence_level": "unverified",
-   "name": "m_nTodo_2C08",
-   "source": "ida_gap_2refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "int"
-  },
-  "0x2c0c": {
-   "audit": {
-    "contradictions": [],
-    "level": "audited",
-    "method": "use_site_enumeration",
-    "sites_checked": 2,
-    "sites_consistent": 2,
-    "sites_contradicted": 0,
-    "timestamp": "2026-11-12"
-   },
-   "evidence_level": "unverified",
-   "name": "m_nTodo_2C0C",
-   "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "int"
-  },
-  "0x2c10": {
-   "audit": {
-    "contradictions": [],
-    "level": "audited",
-    "method": "use_site_enumeration",
-    "sites_checked": 2,
-    "sites_consistent": 2,
-    "sites_contradicted": 0,
-    "timestamp": "2026-11-12"
-   },
-   "evidence_level": "unverified",
-   "name": "m_nTodo_2C10",
-   "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "int"
-  },
-  "0x2c14": {
-   "audit": {
-    "contradictions": [],
-    "level": "audited",
-    "method": "use_site_enumeration",
-    "sites_checked": 2,
-    "sites_consistent": 2,
-    "sites_contradicted": 0,
-    "timestamp": "2026-11-12"
-   },
-   "evidence_level": "unverified",
-   "name": "m_nTodo_2C14",
-   "source": "ida_gap_2refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "int"
-  },
-  "0x2c18": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_2C18",
-   "source": "ida_gap_3refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "int"
-  },
-  "0x2c1c": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_2C1C",
-   "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "int"
-  },
-  "0x2c20": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_2C20",
-   "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "int"
-  },
-  "0x2c24": {
-   "name": "m_unk_0x2c24",
-   "source": "192B 匿名块（sub_443190，表 0x56AE48 未注解，asm:117708）；不写成 UITextArea；块内洞 0x2C24+8B",
-   "type": "unsigned char[8]"
-  },
-  "0x2c2c": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_11308",
-   "source": "ctor:UIWnd::sub_4431D0/443190 | [批4 诚实化 2026-10-16] A偏移形：m_Wnd_11308⇒m_nTodo_11308（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动） | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名 [dword 视图 2026-11-29 #87: ctor 把该 UIWnd 的 vptr 当 dword 自赋值（decomp UIScenePanel_CreateSettingsUI 里是 int 型局部 `m_nTodo_11116`/`m_nTodo_11308`），生成 `(int)this-><name>` 触发 C2440 UIWnd→int。原件按 UIWnd(68B) 声明与 0x2bb0 的 88B 匿名块实际是两块对象；此处只声明首 4 字节为 dword（偏移不变），余 64B 保留在 0x2bb0 前的未声明区，不改布局不改字节]",
-   "type": "unsigned int"
-  },
-  "0x2c70": {
-   "name": "m_unk_0x2c70",
-   "source": "192B 匿名块（sub_443190，asm:117711）；同上；块内洞 0x2C70+88B",
-   "type": "unsigned char[88]"
-  },
-  "0x2cc8": {
-   "audit": {
-    "contradictions": [],
-    "level": "audited",
-    "method": "use_site_enumeration",
-    "sites_checked": 2,
-    "sites_consistent": 2,
-    "sites_contradicted": 0,
-    "timestamp": "2026-11-12"
-   },
-   "evidence_level": "unverified",
-   "name": "m_nTodo_2CC8",
-   "source": "ida_gap_2refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "int"
-  },
-  "0x2ccc": {
-   "audit": {
-    "contradictions": [],
-    "level": "audited",
-    "method": "use_site_enumeration",
-    "sites_checked": 2,
-    "sites_consistent": 2,
-    "sites_contradicted": 0,
-    "timestamp": "2026-11-12"
-   },
-   "evidence_level": "unverified",
-   "name": "m_nTodo_2CCC",
-   "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "int"
-  },
-  "0x2cd0": {
-   "audit": {
-    "contradictions": [],
-    "level": "audited",
-    "method": "use_site_enumeration",
-    "sites_checked": 2,
-    "sites_consistent": 2,
-    "sites_contradicted": 0,
-    "timestamp": "2026-11-12"
-   },
-   "evidence_level": "unverified",
-   "name": "m_nTodo_2CD0",
-   "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "int"
-  },
-  "0x2cd4": {
-   "audit": {
-    "contradictions": [],
-    "level": "audited",
-    "method": "use_site_enumeration",
-    "sites_checked": 2,
-    "sites_consistent": 2,
-    "sites_contradicted": 0,
-    "timestamp": "2026-11-12"
-   },
-   "evidence_level": "unverified",
-   "name": "m_nTodo_2CD4",
-   "source": "ida_gap_2refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "int"
-  },
-  "0x2cd8": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_2CD8",
-   "source": "ida_gap_3refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "int"
-  },
-  "0x2cdc": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_2CDC",
-   "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "int"
-  },
-  "0x2ce0": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_2CE0",
-   "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "int"
-  },
-  "0x2ce4": {
-   "name": "m_unk_0x2ce4",
-   "source": "192B 匿名块（sub_443190，asm:117711）；同上；块内洞 0x2CE4+8B",
-   "type": "unsigned char[8]"
-  },
-  "0x2cec": {
-   "evidence_level": "unverified",
-   "name": "m_SceneA",
-   "source": "decomp:ctor_UIScene_dtor_at_212+11308",
-   "type": "UIScene"
-  },
-  "0x2e44": {
-   "name": "m_unk_0x2e44",
-   "source": "192B 匿名块（sub_443190，asm:117711）；同上；块内洞 0x2E44+48B",
-   "type": "unsigned char[48]"
-  },
-  "0x2e74": {
-   "evidence_level": "unverified",
-   "name": "m_SceneB",
-   "source": "decomp:ctor_UIScene_dtor",
-   "type": "UIScene"
-  },
-  "0x2fcc": {
-   "name": "m_unk_0x2fcc",
-   "source": "192B 匿名块（sub_443190，asm:117711）；同上；块内洞 0x2FCC+48B",
-   "type": "unsigned char[48]"
-  },
-  "0x2ffc": {
-   "evidence_level": "unverified",
-   "name": "m_SceneC",
-   "source": "decomp:ctor_UIScene_dtor",
-   "type": "UIScene"
-  },
-  "0x3154": {
-   "name": "m_unk_0x3154",
-   "source": "192B 匿名块（sub_443190，asm:117711）；同上；块内洞 0x3154+48B",
-   "type": "unsigned char[48]"
-  },
-  "0x3184": {
-   "evidence_level": "unverified",
-   "name": "m_SceneD",
-   "source": "decomp:ctor_UIScene_dtor",
-   "type": "UIScene"
-  },
-  "0x32dc": {
-   "name": "m_unk_0x32dc",
-   "source": "192B 匿名块（sub_443190，asm:117711）；同上；块内洞 0x32DC+48B",
-   "type": "unsigned char[48]"
-  },
-  "0x330c": {
-   "evidence_level": "unverified",
-   "name": "m_SceneE",
-   "source": "decomp:ctor_UIScene_dtor",
-   "type": "UIScene"
-  },
-  "0x3464": {
-   "name": "m_unk_0x3464",
-   "source": "192B 匿名块（sub_443190，asm:117711）；同上；块内洞 0x3464+48B",
-   "type": "unsigned char[48]"
-  },
-  "0x3494": {
-   "evidence_level": "unverified",
-   "name": "m_SceneF",
-   "source": "decomp:ctor_UIScene_dtor",
-   "type": "UIScene"
-  },
-  "0x35ec": {
-   "name": "m_unk_0x35ec",
-   "source": "192B 匿名块（sub_443190，asm:117711）；同上；块内洞 0x35EC+28B",
-   "type": "unsigned char[28]"
-  },
-  "0x3608": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_3608",
-   "source": "decomp:this->0+N access pattern | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "unsigned char"
-  },
-  "0x3609": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_3609",
-   "source": "decomp:this->0+N access pattern | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "unsigned char"
-  },
-  "0x360c": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_360C",
-   "source": "decomp:this->0+N access pattern | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "int"
-  },
-  "0x3610": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_3610",
-   "source": "decomp:this->0+N access pattern | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "int"
-  },
-  "0x3614": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_3614",
-   "source": "decomp:this->0+N access pattern | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "int"
-  },
-  "0x3618": {
-   "evidence_level": "unverified",
-   "name": "m_nObjStore",
-   "source": "A:decomp_ptr_storage_and_byte_flag_27refs",
-   "type": "int"
-  },
-  "0x3628": {
-   "evidence_level": "unverified",
-   "name": "m_hSettingsUI",
-   "source": "reverted_auto_semantic:2x_access | ida_xref2",
-   "type": "int"
-  },
-  "0x3630": {
-   "evidence_level": "unverified",
-   "name": "m_bPanelFlagA",
-   "source": "decomp:ctor_LOBYTE_set_0",
-   "type": "unsigned char"
-  },
-  "0x3631": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_3631",
-   "source": "decomp:this->0+N access pattern | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "unsigned char"
-  },
-  "0x3632": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_3632",
-   "source": "reverted_auto_semantic:7x_access|reverted:pseudo_semantic | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
-   "type": "unsigned char"
-  },
-  "0x3634": {
-   "evidence_level": "unverified",
-   "name": "m_nPanelState",
-   "source": "decomp:ctor_set_0",
-   "type": "int"
-  },
-  "0x3638": {
-   "evidence_level": "unverified",
-   "name": "m_bCoverReady",
-   "source": "ida_gap_4refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 正名（原 m_nTodo_3638）：CreateSettings 域置位（+3638 int 标志）⚠️ 用途形仅置位，语义弱——按覆盖区准备标志挂 conf 60 待复核；confidence=60",
-   "type": "int"
-  },
-  "0x363c": {
-   "evidence_level": "unverified",
-   "name": "m_nSceneIdx",
-   "source": "decomp:ctor_set_0",
-   "type": "int"
-  },
-  "0x3644": {
-   "evidence_level": "unverified",
-   "name": "m_bFlags0",
-   "source": "A:LOBYTE_=_1_in_ctor",
-   "type": "unsigned char"
-  },
-  "0x3645": {
-   "evidence_level": "unverified",
-   "name": "m_bFlags1",
-   "source": "A:BYTE1_=_1_in_ctor",
-   "type": "unsigned char"
-  },
-  "0x364c": {
-   "evidence_level": "unverified",
-   "name": "m_pCoverTexture",
-   "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 正名（原 m_nTodo_364C）：UICoverFrm::SetCoverText `= nTexPtr`（纹理指针赋值实参名）；五面：①SetCoverText 调用域 ②纹理指针存储 ③+13900 域 ④UIScenePanel/UICoverFrm 覆盖文本域 ⑤文本设置交互；confidence=78",
-   "type": "int"
-  },
-  "0x3650": {
-   "evidence_level": "unverified",
-   "name": "m_Static_13904",
-   "source": "ctor:UIStatic::_UIStatic",
-   "type": "UIStatic"
-  },
-  "0x36e8": {
-   "evidence_level": "unverified",
-   "name": "m_nCoverLeft",
-   "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 正名（原 m_nTodo_36E8）：CreateSettings `=220`（覆盖区矩形左界）+ 取址传参（布局计算）；五面闭合（初始化常量+布局域）；confidence=76",
-   "type": "int"
-  },
-  "0x36ec": {
-   "evidence_level": "unverified",
-   "name": "m_nCoverTop",
-   "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 正名（原 m_nTodo_36EC）：CreateSettings `=518` 矩形上界 + UpdateAnimation 联动；confidence=76",
-   "type": "int"
-  },
-  "0x36f0": {
-   "evidence_level": "unverified",
-   "name": "m_nCoverRight",
-   "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 正名（原 m_nTodo_36F0）：CreateSettings `=586` 矩形右界；confidence=76",
-   "type": "int"
-  },
-  "0x36f4": {
-   "evidence_level": "unverified",
-   "name": "m_nCoverBottom",
-   "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 正名（原 m_nTodo_36F4）：CreateSettings `=1542` 矩形下界 + UpdateAnimation `+1024` 偏移联动；confidence=76",
-   "type": "int"
-  },
-  "0x36f8": {
-   "evidence_level": "unverified",
-   "name": "m_fAnimRate",
-   "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 正名（原 m_nTodo_36F8）：UpdateAnimation `v3 = m_36FC - fVal * m_36F8`（float 位面 `*(float*)&m` 乘率）+ CreateSettings 初值 1099264164=0x41831264 float≈16.19；五面：动画更新乘率；confidence=74",
-   "type": "int"
-  },
-  "0x36fc": {
-   "evidence_level": "unverified",
-   "name": "m_fAnimBase",
-   "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 正名（原 m_nTodo_36FC）：UpdateAnimation 减数基值（float 位面 0x44038000=526.0）；动画基线；confidence=74",
-   "type": "int"
-  },
-  "0x3700": {
-   "evidence_level": "A",
-   "name": "m_settingsUI",
-   "name_note": "UIScenePanel::CreateSettingsUI @0x0044c120: `ResetContainerState(&this->m_Static_14080)`、`UIPushButton::CreateFromTemplate((UIPushButton*)&this->m_Static_14080, off_59DDDC, 0)`、`(*(...))&this->m_Static_14080.UIWnd`；SetDefaultValues 用 `UIWnd::SetRect(&this->m_Static_14080,&m_nCoverLeft)`。A：设置界面容器子对象。",
-   "source": "ctor:UIStatic::_UIStatic",
-   "type": "UIStatic"
-  },
-  "0x3798": {
-   "name": "m_unk_0x3798",
-   "source": "Init sub_44C120 asm:118316 mov [esi+3798h],bl；StopAllSounds asm:120644 读/120705 写；OnMessage asm:120879 读；分配 379Ch 收口",
-   "type": "unsigned char"
-  },
-  "0x3799": {
-   "name": "m_gap_0x3799",
-   "source": "#117 六列行31：尾部对齐 3B（分配 0x379C 收口）",
-   "type": "unsigned char[3]"
-  },
-  "0x48": {
-   "name": "m_unk_0x48",
-   "source": "ctor asm:117812 mov [esi+48h],ebx（写 0）；CreateSettingsUI asm:118209 lea ebp,[esi+48h] 作基址；UIScene 同偏移名为 m_fScaleY，本类无浮点访问证据故留白形",
-   "type": "int"
-  },
-  "0x486": {
-   "evidence_level": "unverified",
-   "name": "m_bPanelActive",
-   "source": "A:mov_byte_1_in_ActivatePanel",
-   "type": "unsigned char"
-  },
-  "0x488": {
-   "name": "m_unk_0x488",
-   "source": "0x200 起 22×208B 匿名元素构造区（??_L push 16h/0D0h，asm:117673-117677）；元素类未注解，#117 C 级禁给类名，按不透明区留白；段内洞 0x488+1264B",
-   "type": "unsigned char[1264]"
-  },
-  "0x4c": {
-   "name": "m_unk_0x4c",
-   "source": "ctor asm:117811 mov [esi+4Ch],ebx（写 0）；UIScene 同偏移 m_fScaleX，本类证据仅清零",
-   "type": "int"
-  },
-  "0x50": {
-   "name": "m_nWndWidth",
-   "source": "ctor asm:117813 mov dword [esi+50h],320h（窗口宽 800）",
-   "type": "int"
-  },
-  "0x54": {
-   "name": "m_nWndHeight",
-   "source": "ctor asm:117814 mov dword [esi+54h],258h（窗口高 600）",
-   "type": "int"
-  },
-  "0x978": {
-   "evidence_level": "unverified",
-   "name": "m_pPanelSlot0",
-   "source": "binary_discovery:3refs | ida_xref",
-   "type": "int"
-  },
-  "0x97c": {
-   "name": "m_unk_0x97c",
-   "source": "0x200 起 22×208B 匿名元素构造区（??_L push 16h/0D0h，asm:117673-117677）；元素类未注解，#117 C 级禁给类名，按不透明区留白；段内洞 0x97C+148B",
-   "type": "unsigned char[148]"
-  },
-  "0xa10": {
-   "evidence_level": "unverified",
-   "name": "m_pPanelSlot1",
-   "source": "binary_discovery:3refs | ida_xref",
-   "type": "int"
-  },
-  "0xa14": {
-   "name": "m_unk_0xa14",
-   "source": "0x200 起 22×208B 匿名元素构造区（??_L push 16h/0D0h，asm:117673-117677）；元素类未注解，#117 C 级禁给类名，按不透明区留白；段内洞 0xA14+148B",
-   "type": "unsigned char[148]"
-  },
-  "0xaa8": {
-   "evidence_level": "unverified",
-   "name": "m_pPanelSlot2",
-   "source": "binary_discovery:3refs | ida_xref",
-   "type": "int"
-  },
-  "0xaac": {
-   "name": "m_unk_0xaac",
-   "source": "0x200 起 22×208B 匿名元素构造区（??_L push 16h/0D0h，asm:117673-117677）；元素类未注解，#117 C 级禁给类名，按不透明区留白；段内洞 0xAAC+148B",
-   "type": "unsigned char[148]"
-  },
-  "0xb40": {
-   "evidence_level": "unverified",
-   "name": "m_pPanelSlot3",
-   "source": "binary_discovery:3refs | ida_xref",
-   "type": "int"
-  },
-  "0xb44": {
-   "name": "m_unk_0xb44",
-   "source": "0x200 起 22×208B 匿名元素构造区（??_L push 16h/0D0h，asm:117673-117677）；元素类未注解，#117 C 级禁给类名，按不透明区留白；段内洞 0xB44+148B",
-   "type": "unsigned char[148]"
-  },
-  "0xbd8": {
-   "evidence_level": "A",
-   "name": "m_pPanelSlot4",
-   "source": "binary_discovery:3refs | ida_xref | 主攻点2续 2026-10-17（verifier·A 级逐条）：型保留 | 0x46DF2C `*((BYTE*)&this[1].m_pPanelSlot4+nVal+128)` 取址字节走查（判据②） | evidence: 详前文 A 级形证",
-   "type": "int"
-  },
-  "0xbdc": {
-   "name": "m_unk_0xbdc",
-   "source": "0x200 起 22×208B 匿名元素构造区（??_L push 16h/0D0h，asm:117673-117677）；元素类未注解，#117 C 级禁给类名，按不透明区留白；段内洞 0xBDC+240B",
-   "type": "unsigned char[240]"
-  },
-  "0xccc": {
-   "evidence_level": "unverified",
-   "name": "m_pPanelSlot5",
-   "source": "binary_discovery:3refs | ida_xref",
-   "type": "int"
-  },
-  "0xcd0": {
-   "name": "m_unk_0xcd0",
-   "source": "0x200 起 22×208B 匿名元素构造区（??_L push 16h/0D0h，asm:117673-117677）；元素类未注解，#117 C 级禁给类名，按不透明区留白；段内洞 0xCD0+148B",
-   "type": "unsigned char[148]"
-  },
-  "0xd64": {
-   "evidence_level": "unverified",
-   "name": "m_pPanelSlot6",
-   "source": "binary_discovery:3refs | ida_xref",
-   "type": "int"
-  },
-  "0xd68": {
-   "name": "m_unk_0xd68",
-   "source": "0x200 起 22×208B 匿名元素构造区（??_L push 16h/0D0h，asm:117673-117677）；元素类未注解，#117 C 级禁给类名，按不透明区留白；段内洞 0xD68+148B",
-   "type": "unsigned char[148]"
-  },
-  "0xdfc": {
-   "evidence_level": "unverified",
-   "name": "m_pPanelSlot7",
-   "source": "binary_discovery:3refs | ida_xref",
-   "type": "int"
-  },
-  "0xe00": {
-   "name": "m_unk_0xe00",
-   "source": "0x200 起 22×208B 匿名元素构造区（??_L push 16h/0D0h，asm:117673-117677）；元素类未注解，#117 C 级禁给类名，按不透明区留白；段内洞 0xE00+240B",
-   "type": "unsigned char[240]"
-  },
-  "0xef0": {
-   "evidence_level": "unverified",
-   "name": "m_pPanelSlot8",
-   "source": "binary_discovery:2refs | ida_xref",
-   "type": "int"
-  },
-  "0xef4": {
-   "name": "m_unk_0xef4",
-   "source": "0x200 起 22×208B 匿名元素构造区（??_L push 16h/0D0h，asm:117673-117677）；元素类未注解，#117 C 级禁给类名，按不透明区留白；段内洞 0xEF4+1260B",
-   "type": "unsigned char[1260]"
-  }
- },
- "methods": {
-  "0x0043ad40": {
-   "confidence": "中",
-   "evidence_level": "chain_unified",
-   "flags": [
-    "override"
-   ],
-   "flags_evidence": "sig_model同名+同参数结构()+基槽0x0043cdf0(UIScene) 2026-11-17 机械推导(sig退役后纯结构化判定)",
-   "name": "Render",
-   "name_note": "G2批: slot1折叠Render(UICaption同址已定谳void链) | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
-   "override_of": "0x0043cdf0",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   }
-  },
-  "0x0043b1e0": {
-   "evidence_level": "chain_unified",
-   "flags": [
-    "override"
-   ],
-   "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x0043bbc0(UIScene)注解签名匹配 2026-11-17 机械推导",
-   "name": "Update",
-   "name_note": " | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
-   "override_of": "0x0043bbc0",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": null,
-      "type": "int"
-     },
-     {
-      "name": null,
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "BOOL",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x0043b4b0": {
-   "evidence_level": "chain_unified",
-   "flags": [
-    "dtor",
-    "deleting"
-   ],
-   "name": "~UIScenePanel",
-   "name_note": "[#229 首批] 删除式析构伴生：体形 call <callee>; test al,1; je; operator delete; ret 4 与源函数 dtor 成对；callee 0x43B4D0 UIScenePanel::~UIScenePanel 后 delete",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": null,
-      "type": "char"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   }
-  },
-  "0x0043b4d0": {
-   "evidence_level": "unverified",
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=~UIScenePanel(??1/??_G析构族); decomp文件=UIScenePanel_~UIScenePanelvoid_0043b4d0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
-   "name": "~UIScenePanel",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "source": "A-evidence: 本函数与 ctor 0x0043B3E0(已在本类 methods) 写同一个 vptr 0x0056AC90(本类 vtables[0])；析构 [this+0x158](=known_members[344] m_SlotData) 并清零；被 0x004461F0(UICaption::DestroyPanel, add ecx,0x60; jmp) 与 0x0043B4B0(??_GUICaption 标量删除析构) 调用。多继承下 UIScenePanel 子对象位于 UICaption(binary_size=96=0x60) 之后。"
-  },
-  "0x0043b570": {
-   "evidence_level": "unverified",
-   "name": "CreateLabelWidget",
-   "ordinal": 8,
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": null,
-      "type": "int"
-     },
-     {
-      "name": null,
-      "type": "int"
-     },
-     {
-      "name": null,
-      "type": "void *"
-     },
-     {
-      "name": null,
-      "type": "int"
-     },
-     {
-      "name": null,
-      "type": "char"
-     }
-    ],
-    "pending": false,
-    "return": "signed __int32",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
-   "source": "vtable_migrated+pdb_correct"
-  },
-  "0x0043b900": {
-   "name": "ProcessMessage",
-   "name_note": "UIScene 消息处理（rect/widget 遍历）",
-   "name_source": "IDA语义分析 2026-10-31 批3-6",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": null,
-      "type": "int"
-     },
-     {
-      "name": null,
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "BOOL",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(ProcessMessage): int(int,int,int); 原注解无"
-  },
-  "0x0044ba60": {
-   "evidence_level": "unverified",
-   "flags": [
-    "ctor"
-   ],
-   "flags_evidence": "IDA名字形态=UIScenePanel(??0构造); decomp文件=UIScenePanel_UIScenePanelvoid_0044ba60 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
-   "name": "UIScenePanel",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "source": "| [签名层正交治理 2026-10-16] A返回型占位：int __thiscall() ⇒ void __thiscall()（ctor 无返回型；emit_headers:2565 is_ctor 丢返回型=生成物零影响·假参除外）A级：分类refs ??0UIListBox"
-  },
-  "0x0044be00": {
-   "evidence_level": "unverified",
-   "flags": [
-    "dtor",
-    "deleting"
-   ],
-   "flags_evidence": "IDA名字形态=_sdtor_24(??1/??_G析构族); decomp文件=UIScenePanel_`scalar_deleting_destructoruint_0044be00 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。",
-   "name": "~UIScenePanel",
-   "reason": "[N20b 修复 20261122] 解除压制: deleted-form ABI 删除式可当定义源——??1/??_G 载体恢复(类级载体全空债务清偿)",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "a2",
-      "type": "char"
-     }
-    ],
-    "pending": false,
-    "return": "UICaption *",
-    "varargs": false
-   },
-   "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=UIScenePanel（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56B018,0x56AFFC）"
-  },
-  "0x0044be80": {
-   "evidence_level": "A",
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=_scalar_dtor_BE80(??1/??_G析构族); decomp文件=UIScenePanel_scalar_dtor_BE80void_0044be80 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
-   "name": "~UIScenePanel",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "source": "| [ctor/dtor 错位改名 2026-10-16] 名 ctor 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 _scalar_dtor_BE80。refs: ?Destroy_C910@UIScene@@QAEXXZ ?_UIFrameWnd@UIFrameWnd@@QAEXXZ ??3@YAXPAX@Z ?Destroy2@UICap",
-   "type": "exclude"
-  },
-  "0x0044c120": {
-   "evidence_level": "unverified",
-   "name": "CreateSettingsUI",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   }
-  },
-  "0x0044c840": {
-   "evidence": "#166 定谳 + #177 执行：调用点 asm:120701(sub_44DB70 UIScenePanel::StopAllSounds) 与 asm:120933(sub_44DFC0 表 0x56B004 槽4 OnMessage)，均 mov ecx,esi；体写 0x36E8..0x36FC/0x3700(UIStatic)/0x3798(uchar)",
-   "evidence_level": "A-",
-   "name": "SetDefaultValues",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "sig_note": "#177 重挂：原挂 UICoverFrm 系旧 14,952B 模型残留（max disp ≥0x329C），按 #166 §2 迁入 UIScenePanel"
-  },
-  "0x0044c8a0": {
-   "evidence": "#166 定谳 + #177 执行：调用者 sub_44DB70=UIScenePanel::StopAllSounds(表 0x56B004) 在 asm:120649 以 mov ecx,esi 调用；体访问 0x36E8/0x36EC/0x36F4/0x36F8/0x36FC/0x3700/0x3798，均落 UIScenePanel(14,236=0x379C) 内；UICoverFrm 仅 0x329C",
-   "evidence_level": "A-",
-   "name": "UpdateAnimation",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "fVal",
-      "type": "float"
-     }
-    ],
-    "pending": false,
-    "return": "char",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(UpdateAnimation): int(char,float); 原注解无 | #177 重挂：原挂 UICoverFrm 系旧 14,952B 模型残留（max disp ≥0x329C），按 #166 §2 迁入 UIScenePanel"
-  },
-  "0x0044c910": {
-   "name": "Destroy",
-   "name_note": "销毁（虚调用链）",
-   "name_source": "IDA语义分析 2026-11-01 批7",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   }
-  },
-  "0x0044dac0": {
-   "adjudication": "rejected",
-   "evidence_level": "unverified",
-   "name": "PostRender",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "source": "vtable_gap_fill_v1(from UIScenePanel.json)"
-  },
-  "0x0044db50": {
-   "evidence": "#166 定谳 + #177 执行：体写 [ecx+3648h]=1 与 [ecx+364Ch]=eax，0x364C=UIScenePanel.m_pCoverTexture；调用点 asm:131266 ecx=[esi+14C0] → asm:131270 call",
-   "evidence_level": "A-",
-   "name": "SetCoverTexture",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nTexPtr",
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetCoverTexture): int(int,int); 原注解无 | #177 重挂：原挂 UICoverFrm 系旧 14,952B 模型残留（max disp ≥0x329C），按 #166 §2 迁入 UIScenePanel"
-  },
-  "0x0044db70": {
-   "adjudication": "rejected",
-   "evidence_level": "unverified",
-   "name": "StopAllSounds",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "fFade",
-      "type": "float"
-     },
-     {
-      "name": "nFlags",
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "source": "vtable_gap_fill_v1(from UIScenePanel.json)"
-  },
-  "0x0044dfc0": {
-   "adjudication": "rejected",
-   "evidence_level": "chain_unified",
-   "flags": [
-    "override"
-   ],
-   "flags_evidence": "同名+同归一签名(int,unsignedint,int)+基槽0x0043d7a0(UIScene)注解签名匹配 2026-11-17 机械推导",
-   "name": "OnMessage",
-   "name_note": " | C9sig链统一20261117→int __thiscall(int, unsigned int wparam, int lparam): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
-   "override_of": "0x0043d7a0",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": null,
-      "type": "int"
-     },
-     {
-      "name": "wparam",
-      "type": "unsigned int"
-     },
-     {
-      "name": "lparam",
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "source": "vtable_gap_fill_v1(from UIScenePanel.json)"
-  },
-  "0x0046df10": {
-   "evidence_level": "unverified",
-   "name": "ValidateIndex",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nVal",
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "char",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(ValidateIndex): int(char,int); 原注解无"
-  },
-  "0x0052caf0": {
-   "evidence_level": "unverified",
-   "lvars_source": " | L-VAR auto-R2 2026-11-11: UIScenePanel.cpp:1068 下标/解引用+同函数dword cast形态",
-   "name": "ActivatePanel",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "id",
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(ActivatePanel): int(int,int); 原注解无"
-  },
-  "0x0052cd40": {
-   "evidence_level": "unverified",
-   "name": "LayoutSlot",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "arg0",
-      "type": "int"
-     },
-     {
-      "name": "nVal",
-      "type": "int"
-     },
-     {
-      "name": "nVal2",
-      "type": "int"
-     },
-     {
-      "name": "nVal3",
-      "type": "int"
-     },
-     {
-      "name": "nVal4",
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(LayoutSlot): int(int,int,int,int,int,int); 原注解无"
-  },
-  "0x0044bda0": {
-   "evidence_level": "unverified",
-   "name": "DestroyAll",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "source": "batch:sub_fix_from_decomp_this_type",
-   "role": "complete_dtor",
-   "product_of": "0x0044be00"
-  }
- },
- "name": "UIScenePanel",
- "note": " | C8伴生治理20261121: 非vtable绑定~X伴生删除(2条)——编译器自唯一virtual ~UIScenePanel()再生(deleting/adjustor/ICF形态均再生); 槽绑定1+完整形2留",
- "vtables": [
-  {
-   "addr": "0x0056b018",
-   "base": "UICaption",
-   "slots": [
+  "base_size": 72,
+  "bases": [
     {
-     "addr": "0x00445e70"
-    },
-    {
-     "addr": "0x0043ad40",
-     "name": "Render"
-    },
-    {
-     "addr": "0x0043b1e0",
-     "name": "Update"
-    },
-    {
-     "addr": "0x0043ab00"
-    },
-    {
-     "addr": "0x00445b90"
-    },
-    {
-     "addr": "0x0044be00",
-     "name": "_sdtor_24"
+      "name": "UIListBox",
+      "offset": 0,
+      "source": "ctor sub_44BA60 首调 asm:117665 call sub_43DCD0（UIListBox ctor，写表 0x56AD20 @asm:96584）；#117 §2 bases 行"
     }
-   ],
-   "source": "[vtable 100 认领续 2026-10-17 analyzer 证据账目制] 认领五面卡：①调用者面=ctor `UIScenePanel::UIScenePanel` +306/+365/+424 三写（MI 子对象组装）②被调用者面=UICaption impl（Render/Destroy/删际 0x44BE00）③成员访问面=UICaption 子对象布局 ④类归属面=UIScenePanel:base(UICaption) ⑤交互模式面=MI 构造序；evidence=[ctor 三写偏移,槽行 UICaption 族,删际 0x44BE00] confidence=90"
-  }
- ]
+  ],
+  "binary_size": 14236,
+  "known_members": {
+    "0x48": {
+      "name": "m_fScaleX",
+      "source": "decomp UIScenePanel_Render：1.0 - *(float*)&this->m_unk_0x48；v7=v29*(float*)&m_unk_0x48｜#335",
+      "type": "float",
+      "evidence_level": "A",
+      "name_note": "Render(0x43AD00) `1.0 - *(float*)&m_unk_0x48` 与 `v29 * *(float*)&m_unk_0x48`；同偏移 UIScene 名 m_fScaleY，浮点公式直接证据"
+    },
+    "0x4c": {
+      "name": "m_fScaleY",
+      "source": "decomp UIScenePanel_Render 浮点缩放对｜#335",
+      "type": "float",
+      "evidence_level": "A",
+      "name_note": "Render 中与 0x48 成对参与缩放（同一文字坐标公式）；UIScene 同偏移为 m_fScaleY"
+    },
+    "0x50": {
+      "name": "m_nWndWidth",
+      "source": "ctor asm:117813 mov dword [esi+50h],320h（窗口宽 800）",
+      "type": "int"
+    },
+    "0x54": {
+      "name": "m_nWndHeight",
+      "source": "ctor asm:117814 mov dword [esi+54h],258h（窗口高 600）",
+      "type": "int"
+    },
+    "0x60": {
+      "name": "m_nRenderState",
+      "type": "int",
+      "source": "disasm 0x43aded-0x43afee; decomp UIScenePanel::Render",
+      "evidence_level": "A",
+      "name_note": "0x43aded/0x43ae05 mov eax,[esi+0x60]；0x43ae0b 用其作索引 [esi+ecx*4+0xb8]；ProcessMessage 写 0/1/2 三态"
+    },
+    "0x68": {
+      "name": "m_nStateTextOffsetY",
+      "type": "int",
+      "evidence_level": "A",
+      "name_note": "Render `v20 = *(&m_nRenderState + 3)`（0x60+0xC=0x6C）与 `*(&m_nRenderState + 2)+v18`（0x60+8=0x68）组成文字坐标偏移",
+      "source": "decomp UIScenePanel_Render：*(&this->m_nRenderState + 2/3) 用于文字 X/Y｜#335"
+    },
+    "0x6c": {
+      "name": "m_nStateTextOffsetX",
+      "type": "int",
+      "evidence_level": "A",
+      "name_note": "Render: `v20 = *(&this->m_nRenderState + 3);` → *(int *)(0x60+0xC)=0x6C，记文字 X 偏移，与 0x68 的 Y 偏移相加；非地址式推断。",
+      "source": "decomp UIScenePanel_Render｜#335"
+    },
+    "0x70": {
+      "name": "m_bStateTextUseStateColor",
+      "type": "unsigned char",
+      "evidence_level": "A",
+      "name_note": "Render `if (*((_BYTE*)&m_nRenderState + 16))`（0x60+0x10=0x70）选择状态颜色参数",
+      "source": "decomp UIScenePanel_Render 分支｜#335"
+    },
+    "0xb8": {
+      "name": "m_aStateTextureIndices",
+      "type": "int[3]",
+      "source": "disasm 0x43aded-0x43afee; decomp UIScenePanel::Render",
+      "evidence_level": "A",
+      "name_note": "0x43ae0b mov edx,[esi+ecx*4+0xb8]（ecx=state 0..2）；Render 用 GetTableEntry16 取表项，故为状态→纹理索引数组"
+    },
+    "0xc4": {
+      "name": "m_pStateTexture",
+      "type": "gbTexture *",
+      "source": "disasm 0x43aded-0x43afee; decomp UIScenePanel::Render",
+      "evidence_level": "A",
+      "name_note": "0x43ae43 mov eax,[esi+0xc4]；空则走纯色，非空则 0x43ae63 gbTextureArray(...,*((gbTexture**)&+28))"
+    },
+    "0xc8": {
+      "name": "m_nStateTextureColor",
+      "type": "unsigned int",
+      "source": "disasm 0x43aded-0x43afee; decomp UIScenePanel::Render",
+      "evidence_level": "A",
+      "name_note": "0x43ae4d mov ecx,[esi+0xc8]；作为 gbColorQuad 颜色传入"
+    },
+    "0xd0": {
+      "name": "m_nStateParamColor",
+      "type": "unsigned int",
+      "source": "disasm 0x43aded-0x43afee; decomp UIScenePanel::Render",
+      "evidence_level": "A",
+      "name_note": "0x43af66 mov edx,[esi+0xd0]；UIRenderPar 第5参（颜色/参数）"
+    },
+    "0xd4": {
+      "name": "m_bStateTextParamEnabled",
+      "type": "unsigned char",
+      "evidence_level": "A",
+      "name_note": "Render `if (*((_BYTE*)&m_nStateParamColor + 4))`（0xd0+4=0xd4）才构建 UIRenderPar 文本参数",
+      "source": "decomp UIScenePanel_Render 分支｜#335"
+    },
+    "0x158": {
+      "evidence_level": "unverified",
+      "name": "m_SlotData",
+      "source": "A:15refs_4xLEA_array",
+      "type": "int"
+    },
+    "0x15c": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_15C",
+      "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "int"
+    },
+    "0x160": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_160",
+      "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "int"
+    },
+    "0x164": {
+      "evidence_level": "unverified",
+      "name": "m_nCategoryIdx",
+      "source": "A:decomp_category_index_edi_register_70refs",
+      "type": "int"
+    },
+    "0x168": {
+      "evidence_level": "unverified",
+      "name": "m_Static_360",
+      "source": "ctor:UIStatic::_UIStatic",
+      "type": "UIStatic"
+    },
+    "0x200": {
+      "evidence_level": "A",
+      "name": "m_pSubPanel",
+      "source": "binary_discovery:1refs | ida_xref2 | [T76] int→float：A 级 objdump 0x200 站点 `fstp DWORD PTR [ecx+0x200]`/`fmul`/`fld` 形（8 个浮点指令站点）⇒ 浮点字段；T73「指针坍缩」表征对本成员证伪。探测器 verdict=float（tools/audit_member_use_pattern.py）",
+      "type": "float"
+    },
+    "0x204": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_204",
+      "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "int"
+    },
+    "0x208": {
+      "name": "m_unk_0x208",
+      "source": "0x200 起 22×208B 匿名元素构造区（??_L push 16h/0D0h，asm:117673-117677）；元素类未注解，#117 C 级禁给类名，按不透明区留白；段内洞 0x208+638B",
+      "type": "unsigned char[638]"
+    },
+    "0x486": {
+      "evidence_level": "unverified",
+      "name": "m_bPanelActive",
+      "source": "A:mov_byte_1_in_ActivatePanel",
+      "type": "unsigned char"
+    },
+    "0x488": {
+      "name": "m_unk_0x488",
+      "source": "0x200 起 22×208B 匿名元素构造区（??_L push 16h/0D0h，asm:117673-117677）；元素类未注解，#117 C 级禁给类名，按不透明区留白；段内洞 0x488+1264B",
+      "type": "unsigned char[1264]"
+    },
+    "0x978": {
+      "evidence_level": "unverified",
+      "name": "m_pPanelSlot0",
+      "source": "binary_discovery:3refs | ida_xref",
+      "type": "int"
+    },
+    "0x97c": {
+      "name": "m_unk_0x97c",
+      "source": "0x200 起 22×208B 匿名元素构造区（??_L push 16h/0D0h，asm:117673-117677）；元素类未注解，#117 C 级禁给类名，按不透明区留白；段内洞 0x97C+148B",
+      "type": "unsigned char[148]"
+    },
+    "0xa10": {
+      "evidence_level": "unverified",
+      "name": "m_pPanelSlot1",
+      "source": "binary_discovery:3refs | ida_xref",
+      "type": "int"
+    },
+    "0xa14": {
+      "name": "m_unk_0xa14",
+      "source": "0x200 起 22×208B 匿名元素构造区（??_L push 16h/0D0h，asm:117673-117677）；元素类未注解，#117 C 级禁给类名，按不透明区留白；段内洞 0xA14+148B",
+      "type": "unsigned char[148]"
+    },
+    "0xaa8": {
+      "evidence_level": "unverified",
+      "name": "m_pPanelSlot2",
+      "source": "binary_discovery:3refs | ida_xref",
+      "type": "int"
+    },
+    "0xaac": {
+      "name": "m_unk_0xaac",
+      "source": "0x200 起 22×208B 匿名元素构造区（??_L push 16h/0D0h，asm:117673-117677）；元素类未注解，#117 C 级禁给类名，按不透明区留白；段内洞 0xAAC+148B",
+      "type": "unsigned char[148]"
+    },
+    "0xb40": {
+      "evidence_level": "unverified",
+      "name": "m_pPanelSlot3",
+      "source": "binary_discovery:3refs | ida_xref",
+      "type": "int"
+    },
+    "0xb44": {
+      "name": "m_unk_0xb44",
+      "source": "0x200 起 22×208B 匿名元素构造区（??_L push 16h/0D0h，asm:117673-117677）；元素类未注解，#117 C 级禁给类名，按不透明区留白；段内洞 0xB44+148B",
+      "type": "unsigned char[148]"
+    },
+    "0xbd8": {
+      "evidence_level": "A",
+      "name": "m_pPanelSlot4",
+      "source": "binary_discovery:3refs | ida_xref | 主攻点2续 2026-10-17（verifier·A 级逐条）：型保留 | 0x46DF2C `*((BYTE*)&this[1].m_pPanelSlot4+nVal+128)` 取址字节走查（判据②） | evidence: 详前文 A 级形证",
+      "type": "int"
+    },
+    "0xbdc": {
+      "name": "m_unk_0xbdc",
+      "source": "0x200 起 22×208B 匿名元素构造区（??_L push 16h/0D0h，asm:117673-117677）；元素类未注解，#117 C 级禁给类名，按不透明区留白；段内洞 0xBDC+240B",
+      "type": "unsigned char[240]"
+    },
+    "0xccc": {
+      "evidence_level": "unverified",
+      "name": "m_pPanelSlot5",
+      "source": "binary_discovery:3refs | ida_xref",
+      "type": "int"
+    },
+    "0xcd0": {
+      "name": "m_unk_0xcd0",
+      "source": "0x200 起 22×208B 匿名元素构造区（??_L push 16h/0D0h，asm:117673-117677）；元素类未注解，#117 C 级禁给类名，按不透明区留白；段内洞 0xCD0+148B",
+      "type": "unsigned char[148]"
+    },
+    "0xd64": {
+      "evidence_level": "unverified",
+      "name": "m_pPanelSlot6",
+      "source": "binary_discovery:3refs | ida_xref",
+      "type": "int"
+    },
+    "0xd68": {
+      "name": "m_unk_0xd68",
+      "source": "0x200 起 22×208B 匿名元素构造区（??_L push 16h/0D0h，asm:117673-117677）；元素类未注解，#117 C 级禁给类名，按不透明区留白；段内洞 0xD68+148B",
+      "type": "unsigned char[148]"
+    },
+    "0xdfc": {
+      "evidence_level": "unverified",
+      "name": "m_pPanelSlot7",
+      "source": "binary_discovery:3refs | ida_xref",
+      "type": "int"
+    },
+    "0xe00": {
+      "name": "m_unk_0xe00",
+      "source": "0x200 起 22×208B 匿名元素构造区（??_L push 16h/0D0h，asm:117673-117677）；元素类未注解，#117 C 级禁给类名，按不透明区留白；段内洞 0xE00+240B",
+      "type": "unsigned char[240]"
+    },
+    "0xef0": {
+      "evidence_level": "unverified",
+      "name": "m_pPanelSlot8",
+      "source": "binary_discovery:2refs | ida_xref",
+      "type": "int"
+    },
+    "0xef4": {
+      "name": "m_unk_0xef4",
+      "source": "0x200 起 22×208B 匿名元素构造区（??_L push 16h/0D0h，asm:117673-117677）；元素类未注解，#117 C 级禁给类名，按不透明区留白；段内洞 0xEF4+1260B",
+      "type": "unsigned char[1260]"
+    },
+    "0x13e0": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_13E0",
+      "source": "binary_discovery:1refs;batch_fix:int_or_float_to_v*_LEA | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "void *"
+    },
+    "0x13e4": {
+      "name": "m_unk_0x13e4",
+      "source": "0x13E0 起 16×208B 匿名元素构造区（??_L push 10h，asm:117681-117685）；同上；段内洞 0x13E4+3324B",
+      "type": "unsigned char[3324]"
+    },
+    "0x20e0": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_20E0",
+      "source": "binary_discovery:1refs;batch_fix:int_or_float_to_v*_LEA | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "void *"
+    },
+    "0x20e4": {
+      "name": "m_unk_0x20e4",
+      "source": "0x20E0 起 10×208B 匿名元素构造区（??_L push 0Ah，asm:117689-117693）；同上；段内洞 0x20E4+2076B",
+      "type": "unsigned char[2076]"
+    },
+    "0x2900": {
+      "evidence_level": "unverified",
+      "name": "m_Static_10496",
+      "source": "ctor:UIStatic::_UIStatic",
+      "type": "UIStatic"
+    },
+    "0x2998": {
+      "evidence_level": "unverified",
+      "name": "m_Static_10648",
+      "source": "ctor:UIStatic::_UIStatic",
+      "type": "UIStatic"
+    },
+    "0x2a30": {
+      "evidence_level": "unverified",
+      "name": "m_Static_10800",
+      "source": "ctor:UIStatic::_UIStatic",
+      "type": "UIStatic"
+    },
+    "0x2ac8": {
+      "evidence_level": "unverified",
+      "name": "m_Static_10952",
+      "source": "ctor:UIStatic::_UIStatic",
+      "type": "UIStatic"
+    },
+    "0x2b60": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_2B60",
+      "source": "ida_gap_2refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "int"
+    },
+    "0x2b64": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_2B64",
+      "source": "ida_gap_5refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "int"
+    },
+    "0x2b6c": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_11116",
+      "source": "ctor:UIWnd::sub_4431D0/443190 | [批4 诚实化 2026-10-16] A偏移形：m_Wnd_11116⇒m_nTodo_11116（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动） | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名 [dword 视图 2026-11-29 #87: ctor 把该 UIWnd 的 vptr 当 dword 自赋值（decomp UIScenePanel_CreateSettingsUI 里是 int 型局部 `m_nTodo_11116`/`m_nTodo_11308`），生成 `(int)this-><name>` 触发 C2440 UIWnd→int。原件按 UIWnd(68B) 声明与 0x2bb0 的 88B 匿名块实际是两块对象；此处只声明首 4 字节为 dword（偏移不变），余 64B 保留在 0x2bb0 前的未声明区，不改布局不改字节]",
+      "type": "unsigned int"
+    },
+    "0x2bb0": {
+      "name": "m_unk_0x2bb0",
+      "source": "192B 匿名块（sub_443190，表 0x56AE48 未注解，asm:117708）；不写成 UITextArea；块内洞 0x2BB0+88B",
+      "type": "unsigned char[88]"
+    },
+    "0x2c08": {
+      "audit": {
+        "contradictions": [],
+        "level": "audited",
+        "method": "use_site_enumeration",
+        "sites_checked": 2,
+        "sites_consistent": 2,
+        "sites_contradicted": 0,
+        "timestamp": "2026-11-12"
+      },
+      "evidence_level": "unverified",
+      "name": "m_nTodo_2C08",
+      "source": "ida_gap_2refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "int"
+    },
+    "0x2c0c": {
+      "audit": {
+        "contradictions": [],
+        "level": "audited",
+        "method": "use_site_enumeration",
+        "sites_checked": 2,
+        "sites_consistent": 2,
+        "sites_contradicted": 0,
+        "timestamp": "2026-11-12"
+      },
+      "evidence_level": "unverified",
+      "name": "m_nTodo_2C0C",
+      "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "int"
+    },
+    "0x2c10": {
+      "audit": {
+        "contradictions": [],
+        "level": "audited",
+        "method": "use_site_enumeration",
+        "sites_checked": 2,
+        "sites_consistent": 2,
+        "sites_contradicted": 0,
+        "timestamp": "2026-11-12"
+      },
+      "evidence_level": "unverified",
+      "name": "m_nTodo_2C10",
+      "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "int"
+    },
+    "0x2c14": {
+      "audit": {
+        "contradictions": [],
+        "level": "audited",
+        "method": "use_site_enumeration",
+        "sites_checked": 2,
+        "sites_consistent": 2,
+        "sites_contradicted": 0,
+        "timestamp": "2026-11-12"
+      },
+      "evidence_level": "unverified",
+      "name": "m_nTodo_2C14",
+      "source": "ida_gap_2refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "int"
+    },
+    "0x2c18": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_2C18",
+      "source": "ida_gap_3refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "int"
+    },
+    "0x2c1c": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_2C1C",
+      "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "int"
+    },
+    "0x2c20": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_2C20",
+      "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "int"
+    },
+    "0x2c24": {
+      "name": "m_unk_0x2c24",
+      "source": "192B 匿名块（sub_443190，表 0x56AE48 未注解，asm:117708）；不写成 UITextArea；块内洞 0x2C24+8B",
+      "type": "unsigned char[8]"
+    },
+    "0x2c2c": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_11308",
+      "source": "ctor:UIWnd::sub_4431D0/443190 | [批4 诚实化 2026-10-16] A偏移形：m_Wnd_11308⇒m_nTodo_11308（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动） | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名 [dword 视图 2026-11-29 #87: ctor 把该 UIWnd 的 vptr 当 dword 自赋值（decomp UIScenePanel_CreateSettingsUI 里是 int 型局部 `m_nTodo_11116`/`m_nTodo_11308`），生成 `(int)this-><name>` 触发 C2440 UIWnd→int。原件按 UIWnd(68B) 声明与 0x2bb0 的 88B 匿名块实际是两块对象；此处只声明首 4 字节为 dword（偏移不变），余 64B 保留在 0x2bb0 前的未声明区，不改布局不改字节]",
+      "type": "unsigned int"
+    },
+    "0x2c70": {
+      "name": "m_unk_0x2c70",
+      "source": "192B 匿名块（sub_443190，asm:117711）；同上；块内洞 0x2C70+88B",
+      "type": "unsigned char[88]"
+    },
+    "0x2cc8": {
+      "audit": {
+        "contradictions": [],
+        "level": "audited",
+        "method": "use_site_enumeration",
+        "sites_checked": 2,
+        "sites_consistent": 2,
+        "sites_contradicted": 0,
+        "timestamp": "2026-11-12"
+      },
+      "evidence_level": "unverified",
+      "name": "m_nTodo_2CC8",
+      "source": "ida_gap_2refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "int"
+    },
+    "0x2ccc": {
+      "audit": {
+        "contradictions": [],
+        "level": "audited",
+        "method": "use_site_enumeration",
+        "sites_checked": 2,
+        "sites_consistent": 2,
+        "sites_contradicted": 0,
+        "timestamp": "2026-11-12"
+      },
+      "evidence_level": "unverified",
+      "name": "m_nTodo_2CCC",
+      "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "int"
+    },
+    "0x2cd0": {
+      "audit": {
+        "contradictions": [],
+        "level": "audited",
+        "method": "use_site_enumeration",
+        "sites_checked": 2,
+        "sites_consistent": 2,
+        "sites_contradicted": 0,
+        "timestamp": "2026-11-12"
+      },
+      "evidence_level": "unverified",
+      "name": "m_nTodo_2CD0",
+      "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "int"
+    },
+    "0x2cd4": {
+      "audit": {
+        "contradictions": [],
+        "level": "audited",
+        "method": "use_site_enumeration",
+        "sites_checked": 2,
+        "sites_consistent": 2,
+        "sites_contradicted": 0,
+        "timestamp": "2026-11-12"
+      },
+      "evidence_level": "unverified",
+      "name": "m_nTodo_2CD4",
+      "source": "ida_gap_2refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "int"
+    },
+    "0x2cd8": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_2CD8",
+      "source": "ida_gap_3refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "int"
+    },
+    "0x2cdc": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_2CDC",
+      "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "int"
+    },
+    "0x2ce0": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_2CE0",
+      "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "int"
+    },
+    "0x2ce4": {
+      "name": "m_unk_0x2ce4",
+      "source": "192B 匿名块（sub_443190，asm:117711）；同上；块内洞 0x2CE4+8B",
+      "type": "unsigned char[8]"
+    },
+    "0x2cec": {
+      "evidence_level": "unverified",
+      "name": "m_SceneA",
+      "source": "decomp:ctor_UIScene_dtor_at_212+11308",
+      "type": "UIScene"
+    },
+    "0x2e44": {
+      "name": "m_unk_0x2e44",
+      "source": "192B 匿名块（sub_443190，asm:117711）；同上；块内洞 0x2E44+48B",
+      "type": "unsigned char[48]"
+    },
+    "0x2e74": {
+      "evidence_level": "unverified",
+      "name": "m_SceneB",
+      "source": "decomp:ctor_UIScene_dtor",
+      "type": "UIScene"
+    },
+    "0x2fcc": {
+      "name": "m_unk_0x2fcc",
+      "source": "192B 匿名块（sub_443190，asm:117711）；同上；块内洞 0x2FCC+48B",
+      "type": "unsigned char[48]"
+    },
+    "0x2ffc": {
+      "evidence_level": "unverified",
+      "name": "m_SceneC",
+      "source": "decomp:ctor_UIScene_dtor",
+      "type": "UIScene"
+    },
+    "0x3154": {
+      "name": "m_unk_0x3154",
+      "source": "192B 匿名块（sub_443190，asm:117711）；同上；块内洞 0x3154+48B",
+      "type": "unsigned char[48]"
+    },
+    "0x3184": {
+      "evidence_level": "unverified",
+      "name": "m_SceneD",
+      "source": "decomp:ctor_UIScene_dtor",
+      "type": "UIScene"
+    },
+    "0x32dc": {
+      "name": "m_unk_0x32dc",
+      "source": "192B 匿名块（sub_443190，asm:117711）；同上；块内洞 0x32DC+48B",
+      "type": "unsigned char[48]"
+    },
+    "0x330c": {
+      "evidence_level": "unverified",
+      "name": "m_SceneE",
+      "source": "decomp:ctor_UIScene_dtor",
+      "type": "UIScene"
+    },
+    "0x3464": {
+      "name": "m_unk_0x3464",
+      "source": "192B 匿名块（sub_443190，asm:117711）；同上；块内洞 0x3464+48B",
+      "type": "unsigned char[48]"
+    },
+    "0x3494": {
+      "evidence_level": "unverified",
+      "name": "m_SceneF",
+      "source": "decomp:ctor_UIScene_dtor",
+      "type": "UIScene"
+    },
+    "0x35ec": {
+      "name": "m_unk_0x35ec",
+      "source": "192B 匿名块（sub_443190，asm:117711）；同上；块内洞 0x35EC+28B",
+      "type": "unsigned char[28]"
+    },
+    "0x3608": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_3608",
+      "source": "decomp:this->0+N access pattern | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "unsigned char"
+    },
+    "0x3609": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_3609",
+      "source": "decomp:this->0+N access pattern | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "unsigned char"
+    },
+    "0x360c": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_360C",
+      "source": "decomp:this->0+N access pattern | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "int"
+    },
+    "0x3610": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_3610",
+      "source": "decomp:this->0+N access pattern | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "int"
+    },
+    "0x3614": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_3614",
+      "source": "decomp:this->0+N access pattern | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "int"
+    },
+    "0x3618": {
+      "evidence_level": "unverified",
+      "name": "m_nObjStore",
+      "source": "A:decomp_ptr_storage_and_byte_flag_27refs",
+      "type": "int"
+    },
+    "0x3628": {
+      "evidence_level": "unverified",
+      "name": "m_hSettingsUI",
+      "source": "reverted_auto_semantic:2x_access | ida_xref2",
+      "type": "int"
+    },
+    "0x3630": {
+      "evidence_level": "unverified",
+      "name": "m_bPanelFlagA",
+      "source": "decomp:ctor_LOBYTE_set_0",
+      "type": "unsigned char"
+    },
+    "0x3631": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_3631",
+      "source": "decomp:this->0+N access pattern | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "unsigned char"
+    },
+    "0x3632": {
+      "evidence_level": "unverified",
+      "name": "m_nTodo_3632",
+      "source": "reverted_auto_semantic:7x_access|reverted:pseudo_semantic | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 挂账：corpus 无用法或仅 ctor 清零/走查基——五面不闭合不赋名",
+      "type": "unsigned char"
+    },
+    "0x3634": {
+      "evidence_level": "unverified",
+      "name": "m_nPanelState",
+      "source": "decomp:ctor_set_0",
+      "type": "int"
+    },
+    "0x3638": {
+      "evidence_level": "unverified",
+      "name": "m_bCoverReady",
+      "source": "ida_gap_4refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 正名（原 m_nTodo_3638）：CreateSettings 域置位（+3638 int 标志）⚠️ 用途形仅置位，语义弱——按覆盖区准备标志挂 conf 60 待复核；confidence=60",
+      "type": "int"
+    },
+    "0x363c": {
+      "evidence_level": "unverified",
+      "name": "m_nSceneIdx",
+      "source": "decomp:ctor_set_0",
+      "type": "int"
+    },
+    "0x3644": {
+      "evidence_level": "unverified",
+      "name": "m_bFlags0",
+      "source": "A:LOBYTE_=_1_in_ctor",
+      "type": "unsigned char"
+    },
+    "0x3645": {
+      "evidence_level": "unverified",
+      "name": "m_bFlags1",
+      "source": "A:BYTE1_=_1_in_ctor",
+      "type": "unsigned char"
+    },
+    "0x3648": {
+      "name": "m_bSettingsUIFlags",
+      "type": "unsigned char[4]",
+      "source": "0x44c761 mov BYTE PTR [esi+0x3648],bl（CreateSettingsUI）",
+      "evidence_level": "A",
+      "name_note": "CreateSettingsUI 以 BYTE 写 0x3648；4B 洞按 byte[4]。"
+    },
+    "0x364c": {
+      "evidence_level": "unverified",
+      "name": "m_pCoverTexture",
+      "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 正名（原 m_nTodo_364C）：UICoverFrm::SetCoverText `= nTexPtr`（纹理指针赋值实参名）；五面：①SetCoverText 调用域 ②纹理指针存储 ③+13900 域 ④UIScenePanel/UICoverFrm 覆盖文本域 ⑤文本设置交互；confidence=78",
+      "type": "int"
+    },
+    "0x3650": {
+      "evidence_level": "unverified",
+      "name": "m_Static_13904",
+      "source": "ctor:UIStatic::_UIStatic",
+      "type": "UIStatic"
+    },
+    "0x36e8": {
+      "evidence_level": "unverified",
+      "name": "m_nCoverLeft",
+      "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 正名（原 m_nTodo_36E8）：CreateSettings `=220`（覆盖区矩形左界）+ 取址传参（布局计算）；五面闭合（初始化常量+布局域）；confidence=76",
+      "type": "int"
+    },
+    "0x36ec": {
+      "evidence_level": "unverified",
+      "name": "m_nCoverTop",
+      "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 正名（原 m_nTodo_36EC）：CreateSettings `=518` 矩形上界 + UpdateAnimation 联动；confidence=76",
+      "type": "int"
+    },
+    "0x36f0": {
+      "evidence_level": "unverified",
+      "name": "m_nCoverRight",
+      "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 正名（原 m_nTodo_36F0）：CreateSettings `=586` 矩形右界；confidence=76",
+      "type": "int"
+    },
+    "0x36f4": {
+      "evidence_level": "unverified",
+      "name": "m_nCoverBottom",
+      "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 正名（原 m_nTodo_36F4）：CreateSettings `=1542` 矩形下界 + UpdateAnimation `+1024` 偏移联动；confidence=76",
+      "type": "int"
+    },
+    "0x36f8": {
+      "evidence_level": "unverified",
+      "name": "m_fAnimRate",
+      "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 正名（原 m_nTodo_36F8）：UpdateAnimation `v3 = m_36FC - fVal * m_36F8`（float 位面 `*(float*)&m` 乘率）+ CreateSettings 初值 1099264164=0x41831264 float≈16.19；五面：动画更新乘率；confidence=74",
+      "type": "int"
+    },
+    "0x36fc": {
+      "evidence_level": "unverified",
+      "name": "m_fAnimBase",
+      "source": "ida_gap_1refs | [成员用法语义 2026-10-17 analyzer·UIScenePanel 批] 正名（原 m_nTodo_36FC）：UpdateAnimation 减数基值（float 位面 0x44038000=526.0）；动画基线；confidence=74",
+      "type": "int"
+    },
+    "0x3700": {
+      "evidence_level": "A",
+      "name": "m_settingsUI",
+      "name_note": "UIScenePanel::CreateSettingsUI @0x0044c120: `ResetContainerState(&this->m_Static_14080)`、`UIPushButton::CreateFromTemplate((UIPushButton*)&this->m_Static_14080, off_59DDDC, 0)`、`(*(...))&this->m_Static_14080.UIWnd`；SetDefaultValues 用 `UIWnd::SetRect(&this->m_Static_14080,&m_nCoverLeft)`。A：设置界面容器子对象。",
+      "source": "ctor:UIStatic::_UIStatic",
+      "type": "UIStatic"
+    },
+    "0x3798": {
+      "name": "m_bSettingsUIActive",
+      "source": "decomp UIScenePanel_CreateSettingsUI/UpdateAnimation/OnMessage｜#335",
+      "type": "unsigned char",
+      "evidence_level": "A",
+      "name_note": "CreateSettingsUI 写1、StopAllSounds/UpdateAnimation 写0、OnMessage 读；控制设置界面存活"
+    },
+    "0x3799": {
+      "name": "m_gap_0x3799",
+      "source": "#117 六列行31：尾部对齐 3B（分配 0x379C 收口）",
+      "type": "unsigned char[3]"
+    }
+  },
+  "methods": {
+    "0x0043ad40": {
+      "confidence": "中",
+      "evidence_level": "chain_unified",
+      "flags": [
+        "override"
+      ],
+      "flags_evidence": "sig_model同名+同参数结构()+基槽0x0043cdf0(UIScene) 2026-11-17 机械推导(sig退役后纯结构化判定)",
+      "name": "Render",
+      "name_note": "G2批: slot1折叠Render(UICaption同址已定谳void链) | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
+      "override_of": "0x0043cdf0",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      }
+    },
+    "0x0043b1e0": {
+      "evidence_level": "chain_unified",
+      "flags": [
+        "override"
+      ],
+      "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x0043bbc0(UIScene)注解签名匹配 2026-11-17 机械推导",
+      "name": "Update",
+      "name_note": " | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
+      "override_of": "0x0043bbc0",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": null,
+            "type": "int"
+          },
+          {
+            "name": null,
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "BOOL",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+    },
+    "0x0043b4b0": {
+      "evidence_level": "chain_unified",
+      "flags": [
+        "dtor",
+        "deleting"
+      ],
+      "name": "~UIScenePanel",
+      "name_note": "[#229 首批] 删除式析构伴生：体形 call <callee>; test al,1; je; operator delete; ret 4 与源函数 dtor 成对；callee 0x43B4D0 UIScenePanel::~UIScenePanel 后 delete",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": null,
+            "type": "char"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      }
+    },
+    "0x0043b4d0": {
+      "evidence_level": "unverified",
+      "flags": [
+        "dtor"
+      ],
+      "flags_evidence": "IDA名字形态=~UIScenePanel(??1/??_G析构族); decomp文件=UIScenePanel_~UIScenePanelvoid_0043b4d0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+      "name": "~UIScenePanel",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "source": "A-evidence: 本函数与 ctor 0x0043B3E0(已在本类 methods) 写同一个 vptr 0x0056AC90(本类 vtables[0])；析构 [this+0x158](=known_members[344] m_SlotData) 并清零；被 0x004461F0(UICaption::DestroyPanel, add ecx,0x60; jmp) 与 0x0043B4B0(??_GUICaption 标量删除析构) 调用。多继承下 UIScenePanel 子对象位于 UICaption(binary_size=96=0x60) 之后。"
+    },
+    "0x0043b570": {
+      "evidence_level": "unverified",
+      "name": "CreateLabelWidget",
+      "ordinal": 8,
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": null,
+            "type": "int"
+          },
+          {
+            "name": null,
+            "type": "int"
+          },
+          {
+            "name": null,
+            "type": "void *"
+          },
+          {
+            "name": null,
+            "type": "int"
+          },
+          {
+            "name": null,
+            "type": "char"
+          }
+        ],
+        "pending": false,
+        "return": "signed __int32",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
+      "source": "vtable_migrated+pdb_correct"
+    },
+    "0x0043b900": {
+      "name": "ProcessMessage",
+      "name_note": "UIScene 消息处理（rect/widget 遍历）",
+      "name_source": "IDA语义分析 2026-10-31 批3-6",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": null,
+            "type": "int"
+          },
+          {
+            "name": null,
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "BOOL",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(ProcessMessage): int(int,int,int); 原注解无"
+    },
+    "0x0044ba60": {
+      "evidence_level": "unverified",
+      "flags": [
+        "ctor"
+      ],
+      "flags_evidence": "IDA名字形态=UIScenePanel(??0构造); decomp文件=UIScenePanel_UIScenePanelvoid_0044ba60 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+      "name": "UIScenePanel",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "source": "| [签名层正交治理 2026-10-16] A返回型占位：int __thiscall() ⇒ void __thiscall()（ctor 无返回型；emit_headers:2565 is_ctor 丢返回型=生成物零影响·假参除外）A级：分类refs ??0UIListBox"
+    },
+    "0x0044be00": {
+      "evidence_level": "unverified",
+      "flags": [
+        "dtor",
+        "deleting"
+      ],
+      "flags_evidence": "IDA名字形态=_sdtor_24(??1/??_G析构族); decomp文件=UIScenePanel_`scalar_deleting_destructoruint_0044be00 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。",
+      "name": "~UIScenePanel",
+      "reason": "[N20b 修复 20261122] 解除压制: deleted-form ABI 删除式可当定义源——??1/??_G 载体恢复(类级载体全空债务清偿)",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "a2",
+            "type": "char"
+          }
+        ],
+        "pending": false,
+        "return": "UICaption *",
+        "varargs": false
+      },
+      "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=UIScenePanel（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56B018,0x56AFFC）"
+    },
+    "0x0044be80": {
+      "evidence_level": "A",
+      "flags": [
+        "dtor"
+      ],
+      "flags_evidence": "IDA名字形态=_scalar_dtor_BE80(??1/??_G析构族); decomp文件=UIScenePanel_scalar_dtor_BE80void_0044be80 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+      "name": "~UIScenePanel",
+      "reason": "compiler-generated ctor/dtor/thunk, not game logic",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "source": "| [ctor/dtor 错位改名 2026-10-16] 名 ctor 语义实为**真析构**：idapro decompile（session ddd274bb）callee 修饰名前缀 ??1/??3/??_G（dtor/operator delete/scalar deleting）无 ??0（ctor）⇒ A 级改名 _scalar_dtor_BE80。refs: ?Destroy_C910@UIScene@@QAEXXZ ?_UIFrameWnd@UIFrameWnd@@QAEXXZ ??3@YAXPAX@Z ?Destroy2@UICap",
+      "type": "exclude"
+    },
+    "0x0044c120": {
+      "evidence_level": "unverified",
+      "name": "CreateSettingsUI",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      }
+    },
+    "0x0044c840": {
+      "evidence": "#166 定谳 + #177 执行：调用点 asm:120701(sub_44DB70 UIScenePanel::StopAllSounds) 与 asm:120933(sub_44DFC0 表 0x56B004 槽4 OnMessage)，均 mov ecx,esi；体写 0x36E8..0x36FC/0x3700(UIStatic)/0x3798(uchar)",
+      "evidence_level": "A-",
+      "name": "SetDefaultValues",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "sig_note": "#177 重挂：原挂 UICoverFrm 系旧 14,952B 模型残留（max disp ≥0x329C），按 #166 §2 迁入 UIScenePanel"
+    },
+    "0x0044c8a0": {
+      "evidence": "#166 定谳 + #177 执行：调用者 sub_44DB70=UIScenePanel::StopAllSounds(表 0x56B004) 在 asm:120649 以 mov ecx,esi 调用；体访问 0x36E8/0x36EC/0x36F4/0x36F8/0x36FC/0x3700/0x3798，均落 UIScenePanel(14,236=0x379C) 内；UICoverFrm 仅 0x329C",
+      "evidence_level": "A-",
+      "name": "UpdateAnimation",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "fVal",
+            "type": "float"
+          }
+        ],
+        "pending": false,
+        "return": "char",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(UpdateAnimation): int(char,float); 原注解无 | #177 重挂：原挂 UICoverFrm 系旧 14,952B 模型残留（max disp ≥0x329C），按 #166 §2 迁入 UIScenePanel"
+    },
+    "0x0044c910": {
+      "name": "Destroy",
+      "name_note": "销毁（虚调用链）",
+      "name_source": "IDA语义分析 2026-11-01 批7",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      }
+    },
+    "0x0044dac0": {
+      "adjudication": "rejected",
+      "evidence_level": "unverified",
+      "name": "PostRender",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "source": "vtable_gap_fill_v1(from UIScenePanel.json)"
+    },
+    "0x0044db50": {
+      "evidence": "#166 定谳 + #177 执行：体写 [ecx+3648h]=1 与 [ecx+364Ch]=eax，0x364C=UIScenePanel.m_pCoverTexture；调用点 asm:131266 ecx=[esi+14C0] → asm:131270 call",
+      "evidence_level": "A-",
+      "name": "SetCoverTexture",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nTexPtr",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(SetCoverTexture): int(int,int); 原注解无 | #177 重挂：原挂 UICoverFrm 系旧 14,952B 模型残留（max disp ≥0x329C），按 #166 §2 迁入 UIScenePanel"
+    },
+    "0x0044db70": {
+      "adjudication": "rejected",
+      "evidence_level": "unverified",
+      "name": "StopAllSounds",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "fFade",
+            "type": "float"
+          },
+          {
+            "name": "nFlags",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "source": "vtable_gap_fill_v1(from UIScenePanel.json)"
+    },
+    "0x0044dfc0": {
+      "adjudication": "rejected",
+      "evidence_level": "chain_unified",
+      "flags": [
+        "override"
+      ],
+      "flags_evidence": "同名+同归一签名(int,unsignedint,int)+基槽0x0043d7a0(UIScene)注解签名匹配 2026-11-17 机械推导",
+      "name": "OnMessage",
+      "name_note": " | C9sig链统一20261117→int __thiscall(int, unsigned int wparam, int lparam): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
+      "override_of": "0x0043d7a0",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": null,
+            "type": "int"
+          },
+          {
+            "name": "wparam",
+            "type": "unsigned int"
+          },
+          {
+            "name": "lparam",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "source": "vtable_gap_fill_v1(from UIScenePanel.json)"
+    },
+    "0x0046df10": {
+      "evidence_level": "unverified",
+      "name": "ValidateIndex",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nVal",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "char",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(ValidateIndex): int(char,int); 原注解无"
+    },
+    "0x0052caf0": {
+      "evidence_level": "unverified",
+      "lvars_source": " | L-VAR auto-R2 2026-11-11: UIScenePanel.cpp:1068 下标/解引用+同函数dword cast形态",
+      "name": "ActivatePanel",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "id",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(ActivatePanel): int(int,int); 原注解无"
+    },
+    "0x0052cd40": {
+      "evidence_level": "unverified",
+      "name": "LayoutSlot",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "arg0",
+            "type": "int"
+          },
+          {
+            "name": "nVal",
+            "type": "int"
+          },
+          {
+            "name": "nVal2",
+            "type": "int"
+          },
+          {
+            "name": "nVal3",
+            "type": "int"
+          },
+          {
+            "name": "nVal4",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(LayoutSlot): int(int,int,int,int,int,int); 原注解无"
+    },
+    "0x0044bda0": {
+      "evidence_level": "unverified",
+      "name": "DestroyAll",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "source": "batch:sub_fix_from_decomp_this_type",
+      "role": "complete_dtor",
+      "product_of": "0x0044be00"
+    }
+  },
+  "name": "UIScenePanel",
+  "note": " | C8伴生治理20261121: 非vtable绑定~X伴生删除(2条)——编译器自唯一virtual ~UIScenePanel()再生(deleting/adjustor/ICF形态均再生); 槽绑定1+完整形2留",
+  "vtables": [
+    {
+      "addr": "0x0056b018",
+      "base": "UICaption",
+      "slots": [
+        {
+          "addr": "0x00445e70"
+        },
+        {
+          "addr": "0x0043ad40",
+          "name": "Render"
+        },
+        {
+          "addr": "0x0043b1e0",
+          "name": "Update"
+        },
+        {
+          "addr": "0x0043ab00"
+        },
+        {
+          "addr": "0x00445b90"
+        },
+        {
+          "addr": "0x0044be00",
+          "name": "_sdtor_24"
+        }
+      ],
+      "source": "[vtable 100 认领续 2026-10-17 analyzer 证据账目制] 认领五面卡：①调用者面=ctor `UIScenePanel::UIScenePanel` +306/+365/+424 三写（MI 子对象组装）②被调用者面=UICaption impl（Render/Destroy/删际 0x44BE00）③成员访问面=UICaption 子对象布局 ④类归属面=UIScenePanel:base(UICaption) ⑤交互模式面=MI 构造序；evidence=[ctor 三写偏移,槽行 UICaption 族,删际 0x44BE00] confidence=90"
+    }
+  ]
 }

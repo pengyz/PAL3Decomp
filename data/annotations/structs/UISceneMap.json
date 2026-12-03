@@ -36,8 +36,9 @@
   "0x3f0": {
    "evidence_level": "unverified",
    "name": "m_state",
-   "source": "PAL3patch_verified",
-   "type": "int"
+   "source": "disasm 0x45122b mov [esi+0x448],ecx / 0x451235 [0x44c] / 0x45123f [0x450]；decomp UISceneMap::LoadCompass 用 *(&m_state+22..24)",
+   "type": "int[25]",
+   "name_note": "LoadCompass 把 nVal 写 *(&m_state+22)（0x448）、+23/+24 清0，并以 +22 读回；0x448/0x44c/0x450 在二进制直写，故 m_state 为 int[25]（0x3f0..0x453）覆盖 A 洞"
   },
   "0x44": {
    "evidence_level": "unverified",

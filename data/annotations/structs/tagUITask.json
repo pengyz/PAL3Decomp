@@ -1,60 +1,61 @@
 {
- "name": "tagUITask",
- "binary_size": 72,
- "known_members": {
-  "0x0": {
-   "name": "fp",
-   "type": "char *[4]",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x10": {
-   "name": "bValid",
-   "type": "BYTE",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x11": {
-   "name": "bExecuted",
-   "type": "BYTE",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x12": {
-   "name": "bFinished",
-   "type": "BYTE",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x14": {
-   "name": "dwID",
-   "type": "DWORD",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x18": {
-   "name": "fStartTime",
-   "type": "float",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x1c": {
-   "name": "fExpectStartTime",
-   "type": "int",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x20": {
-   "name": "fExpectEndTime",
-   "type": "float",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x24": {
-   "name": "param",
-   "type": "tagUIParam",
-   "source": "annotation | adjudicated:2026-10-15 __tail_drift__疑启发式误报:末成员param(tagUIParam binary_size=32)@36+32=68,+4B尾垫=72=binary_size自洽;启发式_mx+8<_bsize(44<72)对大末成员误触发;待编译器sizeof实测定谳",
-   "evidence_level": "unverified"
+  "name": "tagUITask",
+  "binary_size": 72,
+  "known_members": {
+    "0x0": {
+      "name": "fp",
+      "type": "char *[4]",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x10": {
+      "name": "bValid",
+      "type": "BYTE",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x11": {
+      "name": "bExecuted",
+      "type": "BYTE",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x12": {
+      "name": "bFinished",
+      "type": "BYTE",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x14": {
+      "name": "dwID",
+      "type": "DWORD",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x18": {
+      "name": "fStartTime",
+      "type": "float",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x1c": {
+      "name": "fExpectStartTime",
+      "type": "float",
+      "source": "binary+PDB:0x413460 d8 4e 1c fmul DWORD PTR [esi+0x1c]",
+      "evidence_level": "A",
+      "name_note": "PDB tagUITask 0x1c 为 float；二进制 0x413460 d8 4e 1c fmul DWORD PTR [esi+0x1c] 以 x87 浮点访存该偏移，原标 int 系类型错误，改为 float（4B 不变）。"
+    },
+    "0x20": {
+      "name": "fExpectEndTime",
+      "type": "float",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x24": {
+      "name": "param",
+      "type": "tagUIParam",
+      "source": "annotation | adjudicated:2026-10-15 __tail_drift__疑启发式误报:末成员param(tagUIParam binary_size=32)@36+32=68,+4B尾垫=72=binary_size自洽;启发式_mx+8<_bsize(44<72)对大末成员误触发;待编译器sizeof实测定谳",
+      "evidence_level": "unverified"
+    }
   }
- }
 }

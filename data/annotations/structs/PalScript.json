@@ -8,6 +8,156 @@
  "bases_note": "继承证据(slot指纹): 表含0x445e70/0x445d10/0x445b90三UIWnd值; G2审计恢复 | 链法定谳20261117: ctor 0x43A160 call UIWnd ctor(0x445AA0)+存己表0x56AC4C@+0(本机capstone) → [UIWnd]保",
  "binary_size": 2176,
  "known_members": {
+  "0x44": {
+   "evidence_level": "A",
+   "name": "m_fTimerLimit",
+   "source": "reverted_auto_semantic:18x_access;A:decomp_batch_rename_usage_pattern | [型确认 2026-10-20·A 级] objdump `movl $0x41200000` = 10.0f 位型常量 ⇒ float 确认。",
+   "type": "float"
+  },
+  "0x48": {
+   "evidence_level": "unverified",
+   "name": "m_fTimerAccum",
+   "note": "Discovered by member_scan after disp8 fix.",
+   "source": "reverted_auto_semantic:5x_access|reverted:pseudo_semantic;A:decomp_batch_rename_usage_pattern",
+   "type": "float"
+  },
+  "0x4c": {
+   "evidence_level": "A",
+   "name": "m_nTodo_04C",
+   "note": "Discovered by member_scan after disp8 fix.",
+   "source": "[型订正 2026-10-20·A 级] 原 float ✗。objdump `lea 0x4c(%esi),%ecx; call 0x445ea0`（ZeroInitSelf68）⇒ 68 字节内嵌子对象基址。子对象真型待补，暂 _BYTE[68]（诚实占位）。",
+   "type": "_BYTE[68]"
+  },
+  "0x90": {
+   "evidence_level": "verified",
+   "name": "m_pCurrentTask",
+   "note": "union cell合并20261117: 三同址键(144)_f/_p=float/ptr双视图别名(decomp同cell异型解读), C10c消解; 先例CG_Scene m_sCombatDialog",
+   "type": {
+    "union": [
+     {
+      "name": "m_pCurrentTask",
+      "type": "int"
+     },
+     {
+      "name": "m_pCurrentTask_f",
+      "type": "float"
+     },
+     {
+      "name": "m_pCurrentTask_p",
+      "type": "char *"
+     }
+    ]
+   }
+  },
+  "0x94": {
+   "evidence_level": "unverified",
+   "name": "m_pTaskPtr",
+   "source": "binary_scan:3refs; type_fix:m_p*_int_to_void*",
+   "type": "void*"
+  },
+  "0x98": {
+   "evidence_level": "unverified",
+   "name": "m_nTimerCount",
+   "source": "UpdateTimer:incremented_each_tick",
+   "type": "int"
+  },
+  "0x9c": {
+   "evidence_level": "unverified",
+   "name": "m_nWaitTimer",
+   "source": "binary_scan:5refs",
+   "type": "int"
+  },
+  "0xa0": {
+   "evidence_level": "unverified",
+   "name": "m_nAnimState",
+   "source": "binary_scan:3refs",
+   "type": "int"
+  },
+  "0xa4": {
+   "evidence_level": "unverified",
+   "name": "m_nSnowParticles",
+   "source": "binary_scan:1refs",
+   "type": "int"
+  },
+  "0xa8": {
+   "evidence_level": "unverified",
+   "name": "m_nItemCheck",
+   "source": "binary_scan:2refs",
+   "type": "int"
+  },
+  "0xac": {
+   "name": "m_bEmoteFlags",
+   "type": "unsigned char[4]",
+   "source": "0x43783a mov BYTE PTR [esi+0xad],cl（Op_RoleEmote）",
+   "evidence_level": "A",
+   "name_note": "Op_RoleEmote 以 BYTE 写 0xad；0xac–0xb0 4B 按 byte[4]。"
+  },
+  "0xb0": {
+   "evidence_level": "unverified",
+   "name": "m_RoleEmoteData",
+   "source": "binary_scan:1refs",
+   "type": "int"
+  },
+  "0xc4": {
+   "evidence_level": "unverified",
+   "name": "m_pTexture",
+   "source": "OpenScript:gfxMgr_texture_create",
+   "type": "gbTexture *"
+  },
+  "0xc8": {
+   "evidence_level": "unverified",
+   "name": "m_pTextureInfo",
+   "source": "OpenScript:TextureLib_Data::Parent_Data",
+   "type": "_PlugInfo *"
+  },
+  "0xd4": {
+   "evidence_level": "unverified",
+   "name": "m_RoleEmoteSub",
+   "source": "binary_scan:2refs",
+   "type": "int"
+  },
+  "0xd8": {
+   "evidence_level": "unverified",
+   "name": "m_nTodo_0D8",
+   "source": "binary_scan:1refs",
+   "type": "int"
+  },
+  "0xdc": {
+   "evidence_level": "unverified",
+   "name": "m_nRoleCount",
+   "source": "binary:0x421560 mov esi,[ecx+0xDC] loop count; array starts at [ecx+0xE0] stride 896, each element has vtable",
+   "type": "int"
+  },
+  "0xec": {
+   "evidence_level": "unverified",
+   "name": "m_nScriptState",
+   "source": "decomp:compared_to_1_and_2(state_enum)",
+   "type": "int"
+  },
+  "0xf0": {
+   "evidence_level": "unverified",
+   "name": "m_bCamActive",
+   "source": "A:mov_byte_ptr_disp32_in_class_method",
+   "type": "unsigned char"
+  },
+  "0xf4": {
+   "evidence_level": "unverified",
+   "name": "m_bSoundType",
+   "source": "binary:ida_refs",
+   "type": "unsigned char"
+  },
+  "0xf8": {
+   "evidence_level": "unverified",
+   "name": "m_fCamScale",
+   "source": "binary:5x access | annotate_todo",
+   "type": "float"
+  },
+  "0xfc": {
+   "evidence_level": "unverified",
+   "name": "m_fScaleX",
+   "source": "ida_decomp:_nearby_439410 gbMatrixStack::Scale(v2,this,...)",
+   "type": "float"
+  },
   "0x100": {
    "evidence_level": "unverified",
    "name": "m_nUpdateState",
@@ -371,26 +521,6 @@
     ]
    }
   },
-  "0x44": {
-   "evidence_level": "A",
-   "name": "m_fTimerLimit",
-   "source": "reverted_auto_semantic:18x_access;A:decomp_batch_rename_usage_pattern | [型确认 2026-10-20·A 级] objdump `movl $0x41200000` = 10.0f 位型常量 ⇒ float 确认。",
-   "type": "float"
-  },
-  "0x48": {
-   "evidence_level": "unverified",
-   "name": "m_fTimerAccum",
-   "note": "Discovered by member_scan after disp8 fix.",
-   "source": "reverted_auto_semantic:5x_access|reverted:pseudo_semantic;A:decomp_batch_rename_usage_pattern",
-   "type": "float"
-  },
-  "0x4c": {
-   "evidence_level": "A",
-   "name": "m_nTodo_04C",
-   "note": "Discovered by member_scan after disp8 fix.",
-   "source": "[型订正 2026-10-20·A 级] 原 float ✗。objdump `lea 0x4c(%esi),%ecx; call 0x445ea0`（ZeroInitSelf68）⇒ 68 字节内嵌子对象基址。子对象真型待补，暂 _BYTE[68]（诚实占位）。",
-   "type": "_BYTE[68]"
-  },
   "0x510": {
    "evidence_level": "unverified",
    "name": "m_nTodo_510",
@@ -477,129 +607,6 @@
    "name": "_todo_768",
    "source": "binary: mov dword_C110D0 in RoleSystem::PlayAction/UpdateActionState",
    "type": "int"
-  },
-  "0x90": {
-   "evidence_level": "verified",
-   "name": "m_pCurrentTask",
-   "note": "union cell合并20261117: 三同址键(144)_f/_p=float/ptr双视图别名(decomp同cell异型解读), C10c消解; 先例CG_Scene m_sCombatDialog",
-   "type": {
-    "union": [
-     {
-      "name": "m_pCurrentTask",
-      "type": "int"
-     },
-     {
-      "name": "m_pCurrentTask_f",
-      "type": "float"
-     },
-     {
-      "name": "m_pCurrentTask_p",
-      "type": "char *"
-     }
-    ]
-   }
-  },
-  "0x94": {
-   "evidence_level": "unverified",
-   "name": "m_pTaskPtr",
-   "source": "binary_scan:3refs; type_fix:m_p*_int_to_void*",
-   "type": "void*"
-  },
-  "0x98": {
-   "evidence_level": "unverified",
-   "name": "m_nTimerCount",
-   "source": "UpdateTimer:incremented_each_tick",
-   "type": "int"
-  },
-  "0x9c": {
-   "evidence_level": "unverified",
-   "name": "m_nWaitTimer",
-   "source": "binary_scan:5refs",
-   "type": "int"
-  },
-  "0xa0": {
-   "evidence_level": "unverified",
-   "name": "m_nAnimState",
-   "source": "binary_scan:3refs",
-   "type": "int"
-  },
-  "0xa4": {
-   "evidence_level": "unverified",
-   "name": "m_nSnowParticles",
-   "source": "binary_scan:1refs",
-   "type": "int"
-  },
-  "0xa8": {
-   "evidence_level": "unverified",
-   "name": "m_nItemCheck",
-   "source": "binary_scan:2refs",
-   "type": "int"
-  },
-  "0xb0": {
-   "evidence_level": "unverified",
-   "name": "m_RoleEmoteData",
-   "source": "binary_scan:1refs",
-   "type": "int"
-  },
-  "0xc4": {
-   "evidence_level": "unverified",
-   "name": "m_pTexture",
-   "source": "OpenScript:gfxMgr_texture_create",
-   "type": "gbTexture *"
-  },
-  "0xc8": {
-   "evidence_level": "unverified",
-   "name": "m_pTextureInfo",
-   "source": "OpenScript:TextureLib_Data::Parent_Data",
-   "type": "_PlugInfo *"
-  },
-  "0xd4": {
-   "evidence_level": "unverified",
-   "name": "m_RoleEmoteSub",
-   "source": "binary_scan:2refs",
-   "type": "int"
-  },
-  "0xd8": {
-   "evidence_level": "unverified",
-   "name": "m_nTodo_0D8",
-   "source": "binary_scan:1refs",
-   "type": "int"
-  },
-  "0xdc": {
-   "evidence_level": "unverified",
-   "name": "m_nRoleCount",
-   "source": "binary:0x421560 mov esi,[ecx+0xDC] loop count; array starts at [ecx+0xE0] stride 896, each element has vtable",
-   "type": "int"
-  },
-  "0xec": {
-   "evidence_level": "unverified",
-   "name": "m_nScriptState",
-   "source": "decomp:compared_to_1_and_2(state_enum)",
-   "type": "int"
-  },
-  "0xf0": {
-   "evidence_level": "unverified",
-   "name": "m_bCamActive",
-   "source": "A:mov_byte_ptr_disp32_in_class_method",
-   "type": "unsigned char"
-  },
-  "0xf4": {
-   "evidence_level": "unverified",
-   "name": "m_bSoundType",
-   "source": "binary:ida_refs",
-   "type": "unsigned char"
-  },
-  "0xf8": {
-   "evidence_level": "unverified",
-   "name": "m_fCamScale",
-   "source": "binary:5x access | annotate_todo",
-   "type": "float"
-  },
-  "0xfc": {
-   "evidence_level": "unverified",
-   "name": "m_fScaleX",
-   "source": "ida_decomp:_nearby_439410 gbMatrixStack::Scale(v2,this,...)",
-   "type": "float"
   }
  },
  "methods": {

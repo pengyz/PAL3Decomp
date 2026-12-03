@@ -1,773 +1,774 @@
 {
- "name": "Scene",
- "binary_size": 493156,
- "known_members": {
-  "0x84": {
-   "name": "m_geomnode",
-   "type": "gbGeomNode *",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x88": {
-   "name": "m_lights",
-   "type": "gbVisNode *",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x8c": {
-   "name": "m_aabb",
-   "type": "gbAABBox",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0xa4": {
-   "name": "m_bbArray",
-   "type": "PtrArray",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0xb4": {
-   "name": "m_objmap",
-   "type": "SceneMapObj[2]",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0xdc": {
-   "name": "m_numobj",
-   "type": "int",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x4": {
-   "name": "m_pDataBegin",
-   "type": "char *",
-   "source": "fix_scene_struct",
-   "note": "replaced void* with char* (IDB struct compat)",
-   "evidence_level": "unverified"
-  },
-  "0x8": {
-   "name": "m_pDataEnd",
-   "type": "char *",
-   "source": "fix_scene_struct",
-   "note": "replaced void* with char* (IDB struct compat)",
-   "evidence_level": "unverified"
-  },
-  "0xc": {
-   "name": "m_pCapacity",
-   "type": "char *[29]",
-   "source": "fix_scene_struct | fix:[30]->[29] span=116, 29*4=116",
-   "evidence_level": "unverified"
-  },
-  "0x80": {
-   "name": "m_nReset",
-   "type": "int",
-   "source": "binary:disp32_26hits_6funcs",
-   "evidence_level": "unverified"
-  },
-  "0xe0e0": {
-   "name": "m_nRoleCount",
-   "type": "int",
-   "source": "binary 20261124: ClearInactiveRoles 读 [this+0xE0E0]=计数, walk this+0xE35C 步距 0x2200(sub_420xxx shl 链 idx*8704+0xE0E4 内联槽首); FindNearestTarget/AnimUpdate 等 32 站同域. 原 SceneMgr.m_nRoleCount 误归属纠正.",
-   "evidence_level": "verified"
-  },
-  "0x78650": {
-   "name": "m_nTodo_78650",
-   "type": "int",
-   "source": "ctor 0x0041F6F0: mov [esi+78650h],0；sub_41F8C0 对其做虚调用",
-   "evidence_level": "unverified"
-  },
-  "0x78654": {
-   "name": "m_nTodo_78654",
-   "type": "int",
-   "source": "ctor 0x0041F6F0: mov [esi+78654h],0",
-   "evidence_level": "unverified"
-  },
-  "0x78658": {
-   "name": "m_nTodo_78658",
-   "type": "int",
-   "source": "sub_421870: mov ecx,[esi+78658h] / mov dword ptr [esi+78658h],0",
-   "evidence_level": "unverified"
-  },
-  "0x7865c": {
-   "name": "m_nTodo_7865c",
-   "type": "BYTE",
-   "source": "ctor 0x0041F6F0: mov byte ptr [esi+7865Ch],0FFh",
-   "evidence_level": "unverified"
-  },
-  "0x78660": {
-   "name": "m_nTodo_78660",
-   "type": "int",
-   "source": "ctor 0x0041F6F0: mov [esi+78660h],0",
-   "evidence_level": "unverified"
-  },
-  "0xe0": {
-   "name": "m_roleSlots",
-   "type": "tagRoleSlot[64]",
-   "source": "[A 级双证 2026-10-21·R65/R66] IDA Scene data_members **m_roleSlots@+224** 实录 · tagRoleSlot binary_size=896（annotation+IDA 双证）· span +224..+57572（57348B ≈ 64×896+4，尾 4B 待核）· ⚠️ R62「896B=Actor」/R64「896B=UIManager」**均撤回**（元素尺寸≠宿主类尺寸教训）· 真数组=Scene.m_roleSlots tagRoleSlot[64]（57344B）",
-   "evidence_level": "A"
-  },
-  "0xe0e4": {
-   "name": "m_roles",
-   "type": "Role[50]",
-   "source": "ctor 0x0041F6F0: ??_L(esi+0E0E4h, 0x2200, 0x32, sub_411900=Role, sub_411CA0) ⇒ 50×Role(8704)；末端 0xE0E4+0x6A400=0x784E4 与紧随的子对象构造精确衔接",
-   "evidence_level": "unverified"
-  }
- },
- "methods": {
-  "0x00456fc0": {
-   "name": "GetNumObj",
-   "source": "pdb",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。"
-  },
-  "0x00410990": {
-   "name": "AddRoleEntry",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "const int *",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(AddRoleEntry): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注",
-   "name_note": " | REF修复20261120: const int pRoleTriple[3]→const int * (导出直证const int*指针形, N5参数名污染清除)"
-  },
-  "0x00421230": {
-   "name": "GetTileHeight",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "double",
-    "cc": "thiscall",
-    "params": [
-     {
+  "name": "Scene",
+  "binary_size": 493156,
+  "known_members": {
+    "0x84": {
+      "name": "m_geomnode",
+      "type": "gbGeomNode *",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x88": {
+      "name": "m_lights",
+      "type": "gbVisNode *",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x8c": {
+      "name": "m_aabb",
+      "type": "gbAABBox",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0xa4": {
+      "name": "m_bbArray",
+      "type": "PtrArray",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0xb4": {
+      "name": "m_objmap",
+      "type": "SceneMapObj[2]",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0xdc": {
+      "name": "m_numobj",
       "type": "int",
-      "name": "nSceneIdx"
-     },
-     {
-      "type": "int",
-      "name": "nX"
-     },
-     {
-      "type": "int",
-      "name": "nY"
-     },
-     {
-      "type": "int *",
-      "name": "pFlags"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(GetTileHeight): int(double,int,int,int,int *); 原注解2026-11-18 mangle硬真值定谳(NHHHPAH): double("
-  },
-  "0x0040c7d0": {
-   "name": "Render2",
-   "source": "pdb_ret | sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl)",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00421870": {
-   "name": "RemoveVisNode",
-   "name_source": "IDA语义分析 2026-10-31 批3-6",
-   "name_note": "场景图节点移除",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00421830": {
-   "name": "AddVisNode",
-   "name_source": "IDA语义分析 2026-10-31 批3-6",
-   "name_note": "场景图节点注册",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00421c00": {
-   "name": "RenderActiveRoles",
-   "_misattrib_evidence": "max_offset=57572>class_size=204",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "source": "20261124 SceneMgr 捏造实锤退役归位(archive/scenemgr_retired_20261124.json); this=UISceneUpdate 返回值(call UISceneUpdate;mov ecx,eax;call 本函数 3+ 站 A 级); [this+0xE0E0] 域访问 32 站"
-  },
-  "0x00421c40": {
-   "name": "UINotifyUpdate",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "source": "20261124 SceneMgr 捏造实锤退役归位(archive/scenemgr_retired_20261124.json); this=UISceneUpdate 返回值(call UISceneUpdate;mov ecx,eax;call 本函数 3+ 站 A 级); [this+0xE0E0] 域访问 32 站"
-  },
-  "0x00422050": {
-   "name": "FindRoleByState",
-   "_misattrib_evidence": "max_offset=57744>class_size=8684",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int *",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "char",
-      "name": "nState"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 mangle硬真值全量定谳(FindRoleByState): int(int",
-   "source": "20261124 SceneMgr 捏造实锤退役归位(archive/scenemgr_retired_20261124.json); this=UISceneUpdate 返回值(call UISceneUpdate;mov ecx,eax;call 本函数 3+ 站 A 级); [this+0xE0E0] 域访问 32 站"
-  },
-  "0x0041f6f0": {
-   "name": "Reset",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "ctor"
-   ],
-   "source": " | 元素构造器 A 级 20261124: ??_L(g_SceneBuf,3,0x78664,ctor=本函数,dtor=Close) 编译器字面量; sizeof(SystemUI 布局)=0x78664"
-  },
-  "0x0041f800": {
-   "name": "Close",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004200a0": {
-   "name": "ProcessNoteMap",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": "语义裁定20261116: 体=m_NoteItem[98].m_NoteTime+UIBigMap处理带参nVal, 非槽(slot1真Render=(已迁 SwordUI)已正名) → 笔记地图处理; 原名Render=误名; 部分体证据置信中",
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(ProcessNoteMap): int(int,int); 原注解无"
-  },
-  "0x00420110": {
-   "name": "RenderWithStack",
-   "_misattrib_evidence": "max_offset=57572>class_size=204",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "void *",
-      "name": "pStack"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(RenderWithStack): int(int,void *); 原注解2026-11-18 mangle硬真值定谳(HPAX): int(void *"
-  },
-  "0x00420150": {
-   "name": "UIUpdate",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "double",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "double",
-      "name": "result"
-     },
-     {
-      "type": "double",
-      "name": "pData"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(UIUpdate): int(double,double,double); 原注解无"
-  },
-  "0x00421a40": {
-   "name": "GetNoteItemData",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int *",
-      "name": "item"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(GetNoteItemData): int(int,int *); 原注解2026-11-18 mangle硬真值定谳(HPAH): int(int *)"
-  },
-  "0x004a7c40": {
-   "name": "LayoutWidgets",
-   "_misattrib_evidence": "max_offset=177412>class_size=33228",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004a8150": {
-   "name": "ShowPage",
-   "_misattrib_evidence": "max_offset=26968>class_size=1816",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004a8260": {
-   "name": "CreateNoteEntry",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "char",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal"
-     },
-     {
-      "type": "int",
-      "name": "nVal2"
-     },
-     {
-      "type": "int",
-      "name": "nVal3"
-     },
-     {
-      "type": "char",
-      "name": "pData"
-     },
-     {
-      "type": "int",
-      "name": "nVal4"
-     },
-     {
-      "type": "int",
-      "name": "nVal5"
-     },
-     {
-      "type": "unsigned __int8",
-      "name": "a8"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(CreateNoteEntry): int(char,int,int,int,char,int,int,int); 原注解2026-11-18 mangle硬真值定谳(DHHHDHHH): char(i"
-  },
-  "0x004ac8b0": {
-   "name": "ReplaceTextures",
-   "_misattrib_evidence": "max_offset=382744>class_size=4280",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004acc10": {
-   "name": "InitSlotEffects",
-   "_misattrib_evidence": "max_offset=177420>class_size=200",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(InitSlotEffects): int(int,int); 原注解无"
-  },
-  "0x004acde0": {
-   "name": "UpdateNoteScroll",
-   "_misattrib_evidence": "max_offset=283700>class_size=200",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004acf90": {
-   "name": "UpdateNoteScrollAlt",
-   "_misattrib_evidence": "max_offset=283704>class_size=200",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x0051f130": {
-   "name": "UpdateParticles",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00422df0": {
-   "name": "Destroy",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "source": " | UISystem 桩退役并入 20261124"
-  },
-  "0x004215b0": {
-   "name": "AdvanceOnPath",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int *",
-      "name": "pResult"
-     },
-     {
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x4": {
+      "name": "m_pDataBegin",
       "type": "char *",
-      "name": "nFlag"
-     },
-     {
-      "type": "int",
-      "name": "nVal"
-     },
-     {
+      "source": "fix_scene_struct",
+      "note": "replaced void* with char* (IDB struct compat)",
+      "evidence_level": "unverified"
+    },
+    "0x8": {
+      "name": "m_pDataEnd",
       "type": "char *",
-      "name": "pszBuf"
-     },
-     {
+      "source": "fix_scene_struct",
+      "note": "replaced void* with char* (IDB struct compat)",
+      "evidence_level": "unverified"
+    },
+    "0xc": {
+      "name": "m_pCapacity",
+      "type": "char *[29]",
+      "source": "fix_scene_struct | fix:[30]->[29] span=116, 29*4=116",
+      "evidence_level": "unverified"
+    },
+    "0x80": {
+      "name": "m_nReset",
       "type": "int",
-      "name": "nVal2"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(AdvanceOnPath): int(int,int *,char *,int,char *,int); 原注解2026-11-18 mangle硬真值定谳(HPAHPADHPADH): in",
-   "source": " | B 案 SCENE-LEAN 迁移 20261124: 台账四分类 (static7=0/rs_heap=0/场景窗命中) → this=UISceneUpdate 返回的 Scene 对象, 原 RoleSystem 归属误挂(archive/scene_attribution_ledger_20261124.json)"
+      "source": "binary:disp32_26hits_6funcs",
+      "evidence_level": "unverified"
+    },
+    "0xe0e0": {
+      "name": "m_nRoleCount",
+      "type": "int",
+      "source": "binary 20261124: ClearInactiveRoles 读 [this+0xE0E0]=计数, walk this+0xE35C 步距 0x2200(sub_420xxx shl 链 idx*8704+0xE0E4 内联槽首); FindNearestTarget/AnimUpdate 等 32 站同域. 原 SceneMgr.m_nRoleCount 误归属纠正.",
+      "evidence_level": "verified"
+    },
+    "0x78650": {
+      "name": "m_nTodo_78650",
+      "type": "int",
+      "source": "ctor 0x0041F6F0: mov [esi+78650h],0；sub_41F8C0 对其做虚调用",
+      "evidence_level": "unverified"
+    },
+    "0x78654": {
+      "name": "m_bNoteMapActive",
+      "type": "int",
+      "source": "ctor 0x0041F6F0: mov [esi+78654h],0",
+      "evidence_level": "A",
+      "name_note": "A: Scene::ProcessNoteMap 0x4200a0/UIUpdate 0x420150 `if(this->m_nTodo_78654)` 才 SetTimeScale 驱动 m_nTodo_78650 视节点；Scene::Reset 清0 ⇒ 便签地图激活开关"
+    },
+    "0x78658": {
+      "name": "m_nTodo_78658",
+      "type": "int",
+      "source": "sub_421870: mov ecx,[esi+78658h] / mov dword ptr [esi+78658h],0",
+      "evidence_level": "unverified"
+    },
+    "0x7865c": {
+      "name": "m_nTodo_7865c",
+      "type": "BYTE",
+      "source": "ctor 0x0041F6F0: mov byte ptr [esi+7865Ch],0FFh",
+      "evidence_level": "unverified"
+    },
+    "0x78660": {
+      "name": "m_nTodo_78660",
+      "type": "int",
+      "source": "ctor 0x0041F6F0: mov [esi+78660h],0",
+      "evidence_level": "unverified"
+    },
+    "0xe0": {
+      "name": "m_roleSlots",
+      "type": "tagRoleSlot[64]",
+      "source": "[A 级双证 2026-10-21·R65/R66] IDA Scene data_members **m_roleSlots@+224** 实录 · tagRoleSlot binary_size=896（annotation+IDA 双证）· span +224..+57572（57348B ≈ 64×896+4，尾 4B 待核）· ⚠️ R62「896B=Actor」/R64「896B=UIManager」**均撤回**（元素尺寸≠宿主类尺寸教训）· 真数组=Scene.m_roleSlots tagRoleSlot[64]（57344B）",
+      "evidence_level": "A"
+    },
+    "0xe0e4": {
+      "name": "m_roles",
+      "type": "Role[50]",
+      "source": "ctor 0x0041F6F0: ??_L(esi+0E0E4h, 0x2200, 0x32, sub_411900=Role, sub_411CA0) ⇒ 50×Role(8704)；末端 0xE0E4+0x6A400=0x784E4 与紧随的子对象构造精确衔接",
+      "evidence_level": "unverified"
+    }
   },
-  "0x00422000": {
-   "name": "BuildModelPath",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "BOOL",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "const char *",
-      "name": "pszName"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
-   "source": " | B 案 SCENE-LEAN 迁移 20261124: 台账四分类 (static7=0/rs_heap=0/场景窗命中) → this=UISceneUpdate 返回的 Scene 对象, 原 RoleSystem 归属误挂(archive/scene_attribution_ledger_20261124.json)"
+  "methods": {
+    "0x00456fc0": {
+      "name": "GetNumObj",
+      "source": "pdb",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。"
+    },
+    "0x00410990": {
+      "name": "AddRoleEntry",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "const int *",
+            "name": null
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(AddRoleEntry): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注",
+      "name_note": " | REF修复20261120: const int pRoleTriple[3]→const int * (导出直证const int*指针形, N5参数名污染清除)"
+    },
+    "0x00421230": {
+      "name": "GetTileHeight",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "double",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "nSceneIdx"
+          },
+          {
+            "type": "int",
+            "name": "nX"
+          },
+          {
+            "type": "int",
+            "name": "nY"
+          },
+          {
+            "type": "int *",
+            "name": "pFlags"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(GetTileHeight): int(double,int,int,int,int *); 原注解2026-11-18 mangle硬真值定谳(NHHHPAH): double("
+    },
+    "0x0040c7d0": {
+      "name": "Render2",
+      "source": "pdb_ret | sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl)",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x00421870": {
+      "name": "RemoveVisNode",
+      "name_source": "IDA语义分析 2026-10-31 批3-6",
+      "name_note": "场景图节点移除",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x00421830": {
+      "name": "AddVisNode",
+      "name_source": "IDA语义分析 2026-10-31 批3-6",
+      "name_note": "场景图节点注册",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x00421c00": {
+      "name": "RenderActiveRoles",
+      "_misattrib_evidence": "max_offset=57572>class_size=204",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "source": "20261124 SceneMgr 捏造实锤退役归位(archive/scenemgr_retired_20261124.json); this=UISceneUpdate 返回值(call UISceneUpdate;mov ecx,eax;call 本函数 3+ 站 A 级); [this+0xE0E0] 域访问 32 站"
+    },
+    "0x00421c40": {
+      "name": "UINotifyUpdate",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "source": "20261124 SceneMgr 捏造实锤退役归位(archive/scenemgr_retired_20261124.json); this=UISceneUpdate 返回值(call UISceneUpdate;mov ecx,eax;call 本函数 3+ 站 A 级); [this+0xE0E0] 域访问 32 站"
+    },
+    "0x00422050": {
+      "name": "FindRoleByState",
+      "_misattrib_evidence": "max_offset=57744>class_size=8684",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int *",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "char",
+            "name": "nState"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 mangle硬真值全量定谳(FindRoleByState): int(int",
+      "source": "20261124 SceneMgr 捏造实锤退役归位(archive/scenemgr_retired_20261124.json); this=UISceneUpdate 返回值(call UISceneUpdate;mov ecx,eax;call 本函数 3+ 站 A 级); [this+0xE0E0] 域访问 32 站"
+    },
+    "0x0041f6f0": {
+      "name": "Reset",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "flags": [
+        "ctor"
+      ],
+      "source": " | 元素构造器 A 级 20261124: ??_L(g_SceneBuf,3,0x78664,ctor=本函数,dtor=Close) 编译器字面量; sizeof(SystemUI 布局)=0x78664"
+    },
+    "0x0041f800": {
+      "name": "Close",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x004200a0": {
+      "name": "ProcessNoteMap",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "nVal"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "name_note": "语义裁定20261116: 体=m_NoteItem[98].m_NoteTime+UIBigMap处理带参nVal, 非槽(slot1真Render=(已迁 SwordUI)已正名) → 笔记地图处理; 原名Render=误名; 部分体证据置信中",
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(ProcessNoteMap): int(int,int); 原注解无"
+    },
+    "0x00420110": {
+      "name": "RenderWithStack",
+      "_misattrib_evidence": "max_offset=57572>class_size=204",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "void *",
+            "name": "pStack"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(RenderWithStack): int(int,void *); 原注解2026-11-18 mangle硬真值定谳(HPAX): int(void *"
+    },
+    "0x00420150": {
+      "name": "UIUpdate",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "double",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "double",
+            "name": "result"
+          },
+          {
+            "type": "double",
+            "name": "pData"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(UIUpdate): int(double,double,double); 原注解无"
+    },
+    "0x00421a40": {
+      "name": "GetNoteItemData",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int *",
+            "name": "item"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(GetNoteItemData): int(int,int *); 原注解2026-11-18 mangle硬真值定谳(HPAH): int(int *)"
+    },
+    "0x004a7c40": {
+      "name": "LayoutWidgets",
+      "_misattrib_evidence": "max_offset=177412>class_size=33228",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x004a8150": {
+      "name": "ShowPage",
+      "_misattrib_evidence": "max_offset=26968>class_size=1816",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x004a8260": {
+      "name": "CreateNoteEntry",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "char",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "nVal"
+          },
+          {
+            "type": "int",
+            "name": "nVal2"
+          },
+          {
+            "type": "int",
+            "name": "nVal3"
+          },
+          {
+            "type": "char",
+            "name": "pData"
+          },
+          {
+            "type": "int",
+            "name": "nVal4"
+          },
+          {
+            "type": "int",
+            "name": "nVal5"
+          },
+          {
+            "type": "unsigned __int8",
+            "name": "a8"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(CreateNoteEntry): int(char,int,int,int,char,int,int,int); 原注解2026-11-18 mangle硬真值定谳(DHHHDHHH): char(i"
+    },
+    "0x004ac8b0": {
+      "name": "ReplaceTextures",
+      "_misattrib_evidence": "max_offset=382744>class_size=4280",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x004acc10": {
+      "name": "InitSlotEffects",
+      "_misattrib_evidence": "max_offset=177420>class_size=200",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "nVal"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(InitSlotEffects): int(int,int); 原注解无"
+    },
+    "0x004acde0": {
+      "name": "UpdateNoteScroll",
+      "_misattrib_evidence": "max_offset=283700>class_size=200",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x004acf90": {
+      "name": "UpdateNoteScrollAlt",
+      "_misattrib_evidence": "max_offset=283704>class_size=200",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x0051f130": {
+      "name": "UpdateParticles",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x00422df0": {
+      "name": "Destroy",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "source": " | UISystem 桩退役并入 20261124"
+    },
+    "0x004215b0": {
+      "name": "AdvanceOnPath",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int *",
+            "name": "pResult"
+          },
+          {
+            "type": "char *",
+            "name": "nFlag"
+          },
+          {
+            "type": "int",
+            "name": "nVal"
+          },
+          {
+            "type": "char *",
+            "name": "pszBuf"
+          },
+          {
+            "type": "int",
+            "name": "nVal2"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(AdvanceOnPath): int(int,int *,char *,int,char *,int); 原注解2026-11-18 mangle硬真值定谳(HPAHPADHPADH): in",
+      "source": " | B 案 SCENE-LEAN 迁移 20261124: 台账四分类 (static7=0/rs_heap=0/场景窗命中) → this=UISceneUpdate 返回的 Scene 对象, 原 RoleSystem 归属误挂(archive/scene_attribution_ledger_20261124.json)"
+    },
+    "0x00422000": {
+      "name": "BuildModelPath",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "BOOL",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "const char *",
+            "name": "pszName"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
+      "source": " | B 案 SCENE-LEAN 迁移 20261124: 台账四分类 (static7=0/rs_heap=0/场景窗命中) → this=UISceneUpdate 返回的 Scene 对象, 原 RoleSystem 归属误挂(archive/scene_attribution_ledger_20261124.json)"
+    },
+    "0x00421020": {
+      "name": "CheckCollision",
+      "source": "| 签名缺参批量 2026-10-06：ret 16/4=4 参 vs 签名 2——补 2 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧） | B 案 SCENE-LEAN 迁移 20261124: 台账四分类 (static7=0/rs_heap=0/场景窗命中) → this=UISceneUpdate 返回的 Scene 对象, 原 RoleSystem 归属误挂(archive/scene_attribution_ledger_20261124.json)",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "BOOL",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int *",
+            "name": "pResult"
+          },
+          {
+            "type": "int",
+            "name": "nFlag"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(CheckCollision): int(int,int *,int); 原注解2026-11-18 mangle硬真值定谳(HPAHH): int(int *"
+    },
+    "0x00420f50": {
+      "name": "GetMapNodePtr",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "char *",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "nIndex"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 mangle硬真值全量定谳(GetMapNodePtr): int(char ",
+      "source": " | B 案 SCENE-LEAN 迁移 20261124: 台账四分类 (static7=0/rs_heap=0/场景窗命中) → this=UISceneUpdate 返回的 Scene 对象, 原 RoleSystem 归属误挂(archive/scene_attribution_ledger_20261124.json)"
+    },
+    "0x004218b0": {
+      "name": "GetPathTarget",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "BOOL",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int *",
+            "name": "pResult"
+          },
+          {
+            "type": "int *",
+            "name": "nFlag"
+          },
+          {
+            "type": "int *",
+            "name": "pnVal"
+          },
+          {
+            "type": "char *",
+            "name": "pszBuf"
+          },
+          {
+            "type": "int",
+            "name": "nVal"
+          },
+          {
+            "type": "int **",
+            "name": "a7"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
+      "source": " | B 案 SCENE-LEAN 迁移 20261124: 台账四分类 (static7=0/rs_heap=0/场景窗命中) → this=UISceneUpdate 返回的 Scene 对象, 原 RoleSystem 归属误挂(archive/scene_attribution_ledger_20261124.json)"
+    },
+    "0x00420a10": {
+      "name": "IsTileInBounds",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int *",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "nVal"
+          },
+          {
+            "type": "int",
+            "name": "nY"
+          },
+          {
+            "type": "int",
+            "name": "nVal2"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(IsTileInBounds): int(int *,int,int,int); 原注解无",
+      "source": " | B 案 SCENE-LEAN 迁移 20261124: 台账四分类 (static7=0/rs_heap=0/场景窗命中) → this=UISceneUpdate 返回的 Scene 对象, 原 RoleSystem 归属误挂(archive/scene_attribution_ledger_20261124.json)"
+    },
+    "0x00421bf0": {
+      "name": "NotifyPathEnd",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "char *",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "nVal"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(NotifyPathEnd): int(char *,int); 原注解无",
+      "source": " | B 案 SCENE-LEAN 迁移 20261124: 台账四分类 (static7=0/rs_heap=0/场景窗命中) → this=UISceneUpdate 返回的 Scene 对象, 原 RoleSystem 归属误挂(archive/scene_attribution_ledger_20261124.json)"
+    },
+    "0x00421ea0": {
+      "name": "ResetTransition",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "source": " | B 案 SCENE-LEAN 迁移 20261124: 台账四分类 (static7=0/rs_heap=0/场景窗命中) → this=UISceneUpdate 返回的 Scene 对象, 原 RoleSystem 归属误挂(archive/scene_attribution_ledger_20261124.json)"
+    },
+    "0x0041c190": {
+      "name": "SetInactive",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "nVal"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(SetInactive): int(int,int); 原注解无",
+      "source": " | B 案 SCENE-LEAN 迁移 20261124: 台账四分类 (static7=0/rs_heap=0/场景窗命中) → this=UISceneUpdate 返回的 Scene 对象, 原 RoleSystem 归属误挂(archive/scene_attribution_ledger_20261124.json)"
+    },
+    "0x00421440": {
+      "name": "SetRoleParam",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "index"
+          },
+          {
+            "type": "float *",
+            "name": "pfVal"
+          },
+          {
+            "type": "int *",
+            "name": "pnVal"
+          },
+          {
+            "type": "int *",
+            "name": "p_DWORD"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetRoleParam): ",
+      "source": " | B 案 SCENE-LEAN 迁移 20261124: 台账四分类 (static7=0/rs_heap=0/场景窗命中) → this=UISceneUpdate 返回的 Scene 对象, 原 RoleSystem 归属误挂(archive/scene_attribution_ledger_20261124.json)"
+    },
+    "0x00421710": {
+      "name": "ValidatePath",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int *",
+            "name": "pResult"
+          },
+          {
+            "type": "int *",
+            "name": "nFlag"
+          },
+          {
+            "type": "int *",
+            "name": "pnVal"
+          },
+          {
+            "type": "int",
+            "name": "nVal"
+          },
+          {
+            "type": "int",
+            "name": "nVal2"
+          },
+          {
+            "type": "int **",
+            "name": "a7"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
+      "source": " | B 案 SCENE-LEAN 迁移 20261124: 台账四分类 (static7=0/rs_heap=0/场景窗命中) → this=UISceneUpdate 返回的 Scene 对象, 原 RoleSystem 归属误挂(archive/scene_attribution_ledger_20261124.json)"
+    }
   },
-  "0x00421020": {
-   "name": "CheckCollision",
-   "source": "| 签名缺参批量 2026-10-06：ret 16/4=4 参 vs 签名 2——补 2 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧） | B 案 SCENE-LEAN 迁移 20261124: 台账四分类 (static7=0/rs_heap=0/场景窗命中) → this=UISceneUpdate 返回的 Scene 对象, 原 RoleSystem 归属误挂(archive/scene_attribution_ledger_20261124.json)",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "BOOL",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int *",
-      "name": "pResult"
-     },
-     {
-      "type": "int",
-      "name": "nFlag"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(CheckCollision): int(int,int *,int); 原注解2026-11-18 mangle硬真值定谳(HPAHH): int(int *"
-  },
-  "0x00420f50": {
-   "name": "GetMapNodePtr",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "char *",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nIndex"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 mangle硬真值全量定谳(GetMapNodePtr): int(char ",
-   "source": " | B 案 SCENE-LEAN 迁移 20261124: 台账四分类 (static7=0/rs_heap=0/场景窗命中) → this=UISceneUpdate 返回的 Scene 对象, 原 RoleSystem 归属误挂(archive/scene_attribution_ledger_20261124.json)"
-  },
-  "0x004218b0": {
-   "name": "GetPathTarget",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "BOOL",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int *",
-      "name": "pResult"
-     },
-     {
-      "type": "int *",
-      "name": "nFlag"
-     },
-     {
-      "type": "int *",
-      "name": "pnVal"
-     },
-     {
-      "type": "char *",
-      "name": "pszBuf"
-     },
-     {
-      "type": "int",
-      "name": "nVal"
-     },
-     {
-      "type": "int **",
-      "name": "a7"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
-   "source": " | B 案 SCENE-LEAN 迁移 20261124: 台账四分类 (static7=0/rs_heap=0/场景窗命中) → this=UISceneUpdate 返回的 Scene 对象, 原 RoleSystem 归属误挂(archive/scene_attribution_ledger_20261124.json)"
-  },
-  "0x00420a10": {
-   "name": "IsTileInBounds",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int *",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal"
-     },
-     {
-      "type": "int",
-      "name": "nY"
-     },
-     {
-      "type": "int",
-      "name": "nVal2"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(IsTileInBounds): int(int *,int,int,int); 原注解无",
-   "source": " | B 案 SCENE-LEAN 迁移 20261124: 台账四分类 (static7=0/rs_heap=0/场景窗命中) → this=UISceneUpdate 返回的 Scene 对象, 原 RoleSystem 归属误挂(archive/scene_attribution_ledger_20261124.json)"
-  },
-  "0x00421bf0": {
-   "name": "NotifyPathEnd",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "char *",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(NotifyPathEnd): int(char *,int); 原注解无",
-   "source": " | B 案 SCENE-LEAN 迁移 20261124: 台账四分类 (static7=0/rs_heap=0/场景窗命中) → this=UISceneUpdate 返回的 Scene 对象, 原 RoleSystem 归属误挂(archive/scene_attribution_ledger_20261124.json)"
-  },
-  "0x00421ea0": {
-   "name": "ResetTransition",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "source": " | B 案 SCENE-LEAN 迁移 20261124: 台账四分类 (static7=0/rs_heap=0/场景窗命中) → this=UISceneUpdate 返回的 Scene 对象, 原 RoleSystem 归属误挂(archive/scene_attribution_ledger_20261124.json)"
-  },
-  "0x0041c190": {
-   "name": "SetInactive",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetInactive): int(int,int); 原注解无",
-   "source": " | B 案 SCENE-LEAN 迁移 20261124: 台账四分类 (static7=0/rs_heap=0/场景窗命中) → this=UISceneUpdate 返回的 Scene 对象, 原 RoleSystem 归属误挂(archive/scene_attribution_ledger_20261124.json)"
-  },
-  "0x00421440": {
-   "name": "SetRoleParam",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "index"
-     },
-     {
-      "type": "float *",
-      "name": "pfVal"
-     },
-     {
-      "type": "int *",
-      "name": "pnVal"
-     },
-     {
-      "type": "int *",
-      "name": "p_DWORD"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetRoleParam): ",
-   "source": " | B 案 SCENE-LEAN 迁移 20261124: 台账四分类 (static7=0/rs_heap=0/场景窗命中) → this=UISceneUpdate 返回的 Scene 对象, 原 RoleSystem 归属误挂(archive/scene_attribution_ledger_20261124.json)"
-  },
-  "0x00421710": {
-   "name": "ValidatePath",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int *",
-      "name": "pResult"
-     },
-     {
-      "type": "int *",
-      "name": "nFlag"
-     },
-     {
-      "type": "int *",
-      "name": "pnVal"
-     },
-     {
-      "type": "int",
-      "name": "nVal"
-     },
-     {
-      "type": "int",
-      "name": "nVal2"
-     },
-     {
-      "type": "int **",
-      "name": "a7"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
-   "source": " | B 案 SCENE-LEAN 迁移 20261124: 台账四分类 (static7=0/rs_heap=0/场景窗命中) → this=UISceneUpdate 返回的 Scene 对象, 原 RoleSystem 归属误挂(archive/scene_attribution_ledger_20261124.json)"
-  }
- },
- "members_note": "孪生合并(方法层) 20261124: SystemUI/UISystem 退役→Scene 存续(用户裁决)。方法 29 个(场景方法族+ctor Reset/dtor Close+UISystem Destroy)。**成员合并撤回——双布局冲突**: SystemUI 时代大区成员(m_NoteItem Note_Item[99]@0x22A0C 524 arrow refs/m_roleSlots tagRoleSlot[64]@0xE0/m_par2/m_szTimeBuf...)与 Scene 时代 m_roles Role[50]@0xE0E4(元素 8704B=0x2200!)争夺同一 350KB 区, 双方都有语料使用 → 需逐站点取证仲裁(B 案核心, 独立战役)。头域小冲突同样待仲裁(m_szTimeBuf@104 vs m_nReset@0x80 26hits; m_pDataBegin@4 vs UIFrameWnd 基区 72B)。binary_size 维持 493156(编译器字面量)。SystemUI vtable@0x56F29C/slots(Render/Update/HideAll)待 UIWnd 槽契约仲裁后并入。"
+  "members_note": "孪生合并(方法层) 20261124: SystemUI/UISystem 退役→Scene 存续(用户裁决)。方法 29 个(场景方法族+ctor Reset/dtor Close+UISystem Destroy)。**成员合并撤回——双布局冲突**: SystemUI 时代大区成员(m_NoteItem Note_Item[99]@0x22A0C 524 arrow refs/m_roleSlots tagRoleSlot[64]@0xE0/m_par2/m_szTimeBuf...)与 Scene 时代 m_roles Role[50]@0xE0E4(元素 8704B=0x2200!)争夺同一 350KB 区, 双方都有语料使用 → 需逐站点取证仲裁(B 案核心, 独立战役)。头域小冲突同样待仲裁(m_szTimeBuf@104 vs m_nReset@0x80 26hits; m_pDataBegin@4 vs UIFrameWnd 基区 72B)。binary_size 维持 493156(编译器字面量)。SystemUI vtable@0x56F29C/slots(Render/Update/HideAll)待 UIWnd 槽契约仲裁后并入。"
 }

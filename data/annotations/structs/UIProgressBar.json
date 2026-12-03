@@ -1,495 +1,497 @@
 {
- "base_size": 68,
- "bases": [
-  {
-   "name": "UIWnd",
-   "offset": 0
-  }
- ],
- "binary_size": 244,
- "known_members": {
-  "0x44": {
-   "evidence_level": "unverified",
-   "name": "m_mode",
-   "source": "pdb_merge",
-   "type": "int"
-  },
-  "0x48": {
-   "evidence_level": "unverified",
-   "name": "m_decorateRc",
-   "source": "annotation",
-   "type": "tagRECT"
-  },
-  "0x58": {
-   "evidence_level": "unverified",
-   "name": "m_progress",
-   "source": "A:PAL3patch_verified(running_code); type_fix:m_p*_int_to_void*",
-   "type": "int"
-  },
-  "0x5c": {
-   "evidence_level": "unverified",
-   "name": "m_speed",
-   "source": "A:PAL3patch_verified(running_code)",
-   "type": "int"
-  },
-  "0x60": {
-   "evidence_level": "unverified",
-   "name": "m_SetProgress",
-   "source": "A:PAL3patch_verified(running_code)",
-   "type": "int"
-  },
-  "0x64": {
-   "evidence_level": "unverified",
-   "name": "m_Lenth",
-   "source": "A:PAL3patch_verified(running_code)",
-   "type": "int"
-  },
-  "0x68": {
-   "evidence_level": "unverified",
-   "name": "m_MaxVal",
-   "source": "gen_headers_9.2",
-   "type": "float"
-  },
-  "0x6c": {
-   "evidence_level": "unverified",
-   "name": "m_stepval",
-   "source": "gen_headers_9.2",
-   "type": "float"
-  },
-  "0x70": {
-   "evidence_level": "unverified",
-   "name": "m_radius",
-   "source": "A:PAL3patch_verified(running_code)",
-   "type": "int"
-  },
-  "0x74": {
-   "evidence_level": "unverified",
-   "name": "m_lradius",
-   "source": "A:PAL3patch_verified(running_code)",
-   "type": "int"
-  },
-  "0x78": {
-   "evidence_level": "unverified",
-   "name": "m_rradius",
-   "source": "A:PAL3patch_verified(running_code)",
-   "type": "int"
-  },
-  "0x7c": {
-   "evidence_level": "unverified",
-   "name": "m_tradius",
-   "source": "gen_headers_9.2",
-   "type": "float"
-  },
-  "0x80": {
-   "evidence_level": "unverified",
-   "name": "m_bradius",
-   "source": "gen_headers_9.2",
-   "type": "float"
-  },
-  "0x84": {
-   "evidence_level": "unverified",
-   "name": "m_step",
-   "source": "A:PAL3patch_verified(running_code)",
-   "type": "int"
-  },
-  "0x88": {
-   "evidence_level": "unverified",
-   "name": "m_Val",
-   "source": "gen_headers_9.2",
-   "type": "float"
-  },
-  "0x8c": {
-   "evidence_level": "unverified",
-   "name": "m_IsGetit",
-   "source": "gen_headers_9.2",
-   "type": "BYTE"
-  },
-  "0x90": {
-   "evidence_level": "unverified",
-   "name": "m_bkColor",
-   "source": "gen_headers_9.2",
-   "type": "gbColorQuad"
-  },
-  "0x94": {
-   "evidence_level": "unverified",
-   "name": "m_foColor",
-   "source": "gen_headers_9.2",
-   "type": "gbColorQuad"
-  },
-  "0x98": {
-   "evidence_level": "unverified",
-   "name": "m_pbk",
-   "source": "gen_headers_9.2",
-   "type": "gbTexture *"
-  },
-  "0x9c": {
-   "evidence_level": "unverified",
-   "name": "m_pbkInfo",
-   "source": "gen_headers_9.2",
-   "type": "_PlugInfo *"
-  },
-  "0xa0": {
-   "evidence_level": "unverified",
-   "name": "m_ppic",
-   "source": "gen_headers_9.2",
-   "type": "gbTexture *"
-  },
-  "0xa4": {
-   "evidence_level": "unverified",
-   "name": "m_ppicInfo",
-   "source": "gen_headers_9.2",
-   "type": "_PlugInfo *"
-  },
-  "0xa8": {
-   "evidence_level": "unverified",
-   "name": "m_pdecorate",
-   "source": "gen_headers_9.2",
-   "type": "gbTexture *"
-  },
-  "0xac": {
-   "evidence_level": "unverified",
-   "name": "m_pdecorateInfo",
-   "source": "gen_headers_9.2",
-   "type": "_PlugInfo *"
-  },
-  "0xb0": {
-   "evidence_level": "unverified",
-   "name": "m_decorateW",
-   "source": "gen_headers_9.2",
-   "type": "int"
-  },
-  "0xb4": {
-   "evidence_level": "unverified",
-   "name": "m_decorateH",
-   "source": "gen_headers_9.2",
-   "type": "int"
-  },
-  "0xb8": {
-   "evidence_level": "unverified",
-   "name": "m_decorateOffsetX",
-   "source": "gen_headers_9.2",
-   "type": "int"
-  },
-  "0xbc": {
-   "evidence_level": "unverified",
-   "name": "m_decorateOffsetY",
-   "source": "gen_headers_9.2",
-   "type": "int"
-  },
-  "0xc0": {
-   "evidence_level": "unverified",
-   "name": "m_pgrmode",
-   "source": "RC2-member-type 修复 2026-11-25: 全语料唯一访问点 UILoadingFrm::ResetAllState 写 1065353216=0x3F800000(1.0f 位型, CLAUDE.md 值位面判据#1); PGR_MODE 成员值 {NORMAL_PGR=0,ALPHA_PGR=1} 全语料零使用, 0x3F800000 既非 0 也非 1; 邻位 m_bradius/m_Val 同函数写 1.0f; PDB(PAL3A 参考级) m_pgrmode@0xD4 与 PAL3 偏移差 -0x14, 名随 PDB 型不随; 原 PGR_MODE 类型致 C2440 const int→enum PGR_MODE ×1 (UILoadingFrm.cpp:190)",
-   "type": "float"
-  },
-  "0xc4": {
-   "evidence_level": "unverified",
-   "name": "m_color",
-   "source": "gen_headers_9.2",
-   "type": "gbColorQuad"
-  },
-  "0xc8": {
-   "evidence_level": "unverified",
-   "name": "m_dstAlpha",
-   "source": "gen_headers_9.2",
-   "type": "int"
-  },
-  "0xcc": {
-   "evidence_level": "unverified",
-   "name": "m_alpha",
-   "source": "gen_headers_9.2",
-   "type": "int"
-  },
-  "0xd0": {
-   "evidence_level": "unverified",
-   "name": "m_minAlpha",
-   "source": "gen_headers_9.2",
-   "type": "int"
-  },
-  "0xd4": {
-   "evidence_level": "unverified",
-   "name": "m_fadespeed",
-   "source": "gen_headers_9.2",
-   "type": "float"
-  },
-  "0xd8": {
-   "evidence_level": "unverified",
-   "name": "m_isAdd",
-   "source": "gen_headers_9.2",
-   "type": "BYTE"
-  },
-  "0xd9": {
-   "evidence_level": "unverified",
-   "name": "m_isFlash",
-   "source": "gen_headers_9.2",
-   "type": "BYTE"
-  },
-  "0xda": {
-   "evidence_level": "unverified",
-   "name": "m_stop",
-   "source": "gen_headers_9.2",
-   "type": "BYTE"
-  },
-  "0xdc": {
-   "evidence_level": "unverified",
-   "name": "m_warningval",
-   "source": "gen_headers_9.2",
-   "type": "int"
-  }
- },
- "known_methods": {
-  "ctor": {
-   "address": "0x00439030",
-   "name": "ctor",
-   "sig_model": {
-    "return": "int *",
-    "cc": "__thiscall",
-    "params": []
-   },
-   "source": "manual:N13b 消解 20261122——语料限定引用 ctor, 注解 methods 直通依赖显式化为 known_methods 记录"
-  }
- },
- "methods": {
-  "0x00439030": {
-   "evidence_level": "unverified",
-   "name": "ctor",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "int *",
-    "varargs": false
-   },
-   "type": "exclude"
-  },
-  "0x00439110": {
-   "evidence_level": "A",
-   "flags": [
-    "dtor",
-    "deleting"
-   ],
-   "flags_evidence": "IDA名字形态=~UIProgressBar(??1/??_G析构族); decomp文件=UIProgressBar_~UIProgressBarUIWnd_char_00439110 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [N18 补标v2 2026-11-19] 体证据判据: 语料含条件 operator delete(this) 尾(flags 位测) = deleting 形铁证(织入物在体), 参数个数无关。",
-   "name": "~UIProgressBar",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": null,
-      "type": "char"
-     }
-    ],
-    "pending": false,
-    "return": "void *",
-    "varargs": false
-   },
-   "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=UIProgressBar（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56AC20） | [批次3 2026-12-01 拆骨] ??_G A 级（体形）：`439110 push esi; mov esi,ecx; call 0x439130; test BYTE[esp+8],1; je; push esi; call 0x541d10; ret 4`；伴生 ??1=0x00439130（SEH 体，`43914d mov [esi],0x56ac20` 写 vtable 0x56ac20）；slot0 锚定未中：vtable 0x56ac20 slots[0]=0x00445e70、本函数在 slot5 ⇒ slot0 归属待 IDA UDT 回读（C 级补证项）。",
-   "role": "scalar_deleting_dtor",
-   "product_of": "0x00439130",
-   "name_note": "??_G：call 0x439130 + delete + ret 4；slot0 未锚定（vtable 0x56ac20 slot0=0x445e70，本函数 slot5）。"
-  },
-  "0x00439410": {
-   "evidence_level": "chain_unified",
-   "flags": [
-    "override"
-   ],
-   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445cd0(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)",
-   "name": "Render",
-   "name_note": "; C9定谳(中高): slot1链源级void——result零赋值=纯未初始化eax; 对齐基契约 | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
-   "ordinal": 1,
-   "override_of": "0x00445cd0",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   }
-  },
-  "0x00439810": {
-   "evidence_level": "chain_unified",
-   "flags": [
-    "override"
-   ],
-   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445c10(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)",
-   "name": "HideAll",
-   "name_note": " | C9sig基锚定20261117→void __thiscall()(基=UIWnd) | C9name定谳20261117→HideAll: 链律(slot3位); 体=m_decorateRc循环部分证据; 原名Destroy留档 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
-   "ordinal": 3,
-   "override_of": "0x00445c10",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   }
-  },
-  "0x00439a20": {
-   "evidence_level": "chain_unified",
-   "flags": [
-    "override"
-   ],
-   "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x00445c60(UIWnd)注解签名匹配 2026-11-17 机械推导",
-   "name": "Update",
-   "name_note": " | C9sig基锚定20261117→BOOL __thiscall(CCBUI **deltatime)(基=UIWnd) | C9name定谳20261117→Update: 体尾return UIWnd::Update(this,nVal,nVal2)铁证; 原名CheckRayHitRole留档 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
-   "ordinal": 2,
-   "override_of": "0x00445c60",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": null,
-      "type": "int"
-     },
-     {
-      "name": null,
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "BOOL",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x0043fdc0": {
-   "_evidence": "fstps +0x8c/+0x90/+0x94(140/144/148) 4B float > sizeof(UIWnd)=68; callers pass UIProgressBar (UILoadingFrm.m_LoadProgress lea 0x48(%edi); CCBUI.m_pRoleStateGP[1] 0x42c(%esi)); sizeof(UIProgressBar)=308",
-   "_migrated_from": "UIWnd",
-   "evidence_level": "A",
-   "name": "GetWidth",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nWidth",
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(GetWidth): int("
-  },
-  "0x0043fdd0": {
-   "_evidence": "fstps +0x8c/+0x90/+0x94(140/144/148) 4B float > sizeof(UIWnd)=68; callers pass UIProgressBar (UILoadingFrm.m_LoadProgress lea 0x48(%edi); CCBUI.m_pRoleStateGP[1] 0x42c(%esi)); sizeof(UIProgressBar)=308",
-   "_migrated_from": "UIWnd",
-   "evidence_level": "unverified",
-   "name": "GetHeight",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nHeight",
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(GetHeight): int"
-  },
-  "0x0043fde0": {
-   "_evidence": "fstps +0x8c/+0x90/+0x94(140/144/148) 4B float > sizeof(UIWnd)=68; callers pass UIProgressBar (UILoadingFrm.m_LoadProgress lea 0x48(%edi); CCBUI.m_pRoleStateGP[1] 0x42c(%esi)); sizeof(UIProgressBar)=308",
-   "_migrated_from": "UIWnd",
-   "evidence_level": "unverified",
-   "name": "GetPosition",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "pPos",
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(GetPosition): i"
-  },
-  "0x0043fdf0": {
-   "evidence_level": "unverified",
-   "name": "FindChildByName",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "fValue",
-      "type": "float"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(FindChildByName"
-  },
-  "0x004c6831": {
-   "evidence_level": "unverified",
-   "name": "SetRadiusWidth",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": null,
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。",
-   "source": "pdb"
-  },
-  "0x00439130": {
-   "evidence_level": "unverified",
-   "name": "Reset",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "role": "complete_dtor",
-   "product_of": "0x00439110"
-  }
- },
- "name": "UIProgressBar",
- "vtables": [
-  {
-   "addr": "0x0056ac20",
-   "base": "UIWnd",
-   "slots": [
+  "base_size": 68,
+  "bases": [
     {
-     "addr": "0x00445e70"
-    },
-    {
-     "addr": "0x00439410",
-     "name": "Render"
-    },
-    {
-     "addr": "0x00439a20",
-     "name": "Update"
-    },
-    {
-     "addr": "0x00439810",
-     "name": "HideAll"
-    },
-    {
-     "addr": "0x00445b90"
-    },
-    {
-     "addr": "0x00439110",
-     "name": "~UIProgressBar"
-    },
-    {
-     "addr": "0x00445d10"
+      "name": "UIWnd",
+      "offset": 0
     }
-   ]
-  }
- ]
+  ],
+  "binary_size": 244,
+  "known_members": {
+    "0x44": {
+      "evidence_level": "unverified",
+      "name": "m_mode",
+      "source": "pdb_merge",
+      "type": "int"
+    },
+    "0x48": {
+      "evidence_level": "unverified",
+      "name": "m_decorateRc",
+      "source": "annotation",
+      "type": "tagRECT"
+    },
+    "0x58": {
+      "evidence_level": "unverified",
+      "name": "m_progress",
+      "source": "A:PAL3patch_verified(running_code); type_fix:m_p*_int_to_void*",
+      "type": "int"
+    },
+    "0x5c": {
+      "evidence_level": "unverified",
+      "name": "m_speed",
+      "source": "A:PAL3patch_verified(running_code)",
+      "type": "int"
+    },
+    "0x60": {
+      "evidence_level": "unverified",
+      "name": "m_SetProgress",
+      "source": "A:PAL3patch_verified(running_code)",
+      "type": "int"
+    },
+    "0x64": {
+      "evidence_level": "unverified",
+      "name": "m_Lenth",
+      "source": "A:PAL3patch_verified(running_code)",
+      "type": "int"
+    },
+    "0x68": {
+      "evidence_level": "unverified",
+      "name": "m_MaxVal",
+      "source": "gen_headers_9.2",
+      "type": "float"
+    },
+    "0x6c": {
+      "evidence_level": "unverified",
+      "name": "m_stepval",
+      "source": "gen_headers_9.2",
+      "type": "float"
+    },
+    "0x70": {
+      "evidence_level": "A",
+      "name": "m_radius",
+      "source": "binary+PDB:0x440595 d8 4e 70 fmul DWORD PTR [esi+0x70]",
+      "type": "float",
+      "name_note": "PDB UIProgressBar 0x70 为 float；二进制 0x440595 d8 4e 70 fmul DWORD PTR [esi+0x70] 以 x87 浮点访存该偏移，原标 int 系类型错误，改为 float（4B 不变）。"
+    },
+    "0x74": {
+      "evidence_level": "unverified",
+      "name": "m_lradius",
+      "source": "A:PAL3patch_verified(running_code)",
+      "type": "int"
+    },
+    "0x78": {
+      "evidence_level": "unverified",
+      "name": "m_rradius",
+      "source": "A:PAL3patch_verified(running_code)",
+      "type": "int"
+    },
+    "0x7c": {
+      "evidence_level": "unverified",
+      "name": "m_tradius",
+      "source": "gen_headers_9.2",
+      "type": "float"
+    },
+    "0x80": {
+      "evidence_level": "unverified",
+      "name": "m_bradius",
+      "source": "gen_headers_9.2",
+      "type": "float"
+    },
+    "0x84": {
+      "evidence_level": "A",
+      "name": "m_step",
+      "source": "binary+PDB:0x43fccc d8 a1 84 00 00 00 fsub DWORD PTR [ecx+0x84]",
+      "type": "float",
+      "name_note": "PDB UIProgressBar 0x84 为 float；二进制 0x43fccc d8 a1 84 00 00 00 fsub DWORD PTR [ecx+0x84] 以 x87 浮点访存该偏移，原标 int 系类型错误，改为 float（4B 不变）。"
+    },
+    "0x88": {
+      "evidence_level": "unverified",
+      "name": "m_Val",
+      "source": "gen_headers_9.2",
+      "type": "float"
+    },
+    "0x8c": {
+      "evidence_level": "unverified",
+      "name": "m_IsGetit",
+      "source": "gen_headers_9.2",
+      "type": "BYTE"
+    },
+    "0x90": {
+      "evidence_level": "unverified",
+      "name": "m_bkColor",
+      "source": "gen_headers_9.2",
+      "type": "gbColorQuad"
+    },
+    "0x94": {
+      "evidence_level": "unverified",
+      "name": "m_foColor",
+      "source": "gen_headers_9.2",
+      "type": "gbColorQuad"
+    },
+    "0x98": {
+      "evidence_level": "unverified",
+      "name": "m_pbk",
+      "source": "gen_headers_9.2",
+      "type": "gbTexture *"
+    },
+    "0x9c": {
+      "evidence_level": "unverified",
+      "name": "m_pbkInfo",
+      "source": "gen_headers_9.2",
+      "type": "_PlugInfo *"
+    },
+    "0xa0": {
+      "evidence_level": "unverified",
+      "name": "m_ppic",
+      "source": "gen_headers_9.2",
+      "type": "gbTexture *"
+    },
+    "0xa4": {
+      "evidence_level": "unverified",
+      "name": "m_ppicInfo",
+      "source": "gen_headers_9.2",
+      "type": "_PlugInfo *"
+    },
+    "0xa8": {
+      "evidence_level": "unverified",
+      "name": "m_pdecorate",
+      "source": "gen_headers_9.2",
+      "type": "gbTexture *"
+    },
+    "0xac": {
+      "evidence_level": "unverified",
+      "name": "m_pdecorateInfo",
+      "source": "gen_headers_9.2",
+      "type": "_PlugInfo *"
+    },
+    "0xb0": {
+      "evidence_level": "unverified",
+      "name": "m_decorateW",
+      "source": "gen_headers_9.2",
+      "type": "int"
+    },
+    "0xb4": {
+      "evidence_level": "unverified",
+      "name": "m_decorateH",
+      "source": "gen_headers_9.2",
+      "type": "int"
+    },
+    "0xb8": {
+      "evidence_level": "unverified",
+      "name": "m_decorateOffsetX",
+      "source": "gen_headers_9.2",
+      "type": "int"
+    },
+    "0xbc": {
+      "evidence_level": "unverified",
+      "name": "m_decorateOffsetY",
+      "source": "gen_headers_9.2",
+      "type": "int"
+    },
+    "0xc0": {
+      "evidence_level": "unverified",
+      "name": "m_pgrmode",
+      "source": "RC2-member-type 修复 2026-11-25: 全语料唯一访问点 UILoadingFrm::ResetAllState 写 1065353216=0x3F800000(1.0f 位型, CLAUDE.md 值位面判据#1); PGR_MODE 成员值 {NORMAL_PGR=0,ALPHA_PGR=1} 全语料零使用, 0x3F800000 既非 0 也非 1; 邻位 m_bradius/m_Val 同函数写 1.0f; PDB(PAL3A 参考级) m_pgrmode@0xD4 与 PAL3 偏移差 -0x14, 名随 PDB 型不随; 原 PGR_MODE 类型致 C2440 const int→enum PGR_MODE ×1 (UILoadingFrm.cpp:190)",
+      "type": "float"
+    },
+    "0xc4": {
+      "evidence_level": "unverified",
+      "name": "m_color",
+      "source": "gen_headers_9.2",
+      "type": "gbColorQuad"
+    },
+    "0xc8": {
+      "evidence_level": "unverified",
+      "name": "m_dstAlpha",
+      "source": "gen_headers_9.2",
+      "type": "int"
+    },
+    "0xcc": {
+      "evidence_level": "unverified",
+      "name": "m_alpha",
+      "source": "gen_headers_9.2",
+      "type": "int"
+    },
+    "0xd0": {
+      "evidence_level": "unverified",
+      "name": "m_minAlpha",
+      "source": "gen_headers_9.2",
+      "type": "int"
+    },
+    "0xd4": {
+      "evidence_level": "unverified",
+      "name": "m_fadespeed",
+      "source": "gen_headers_9.2",
+      "type": "float"
+    },
+    "0xd8": {
+      "evidence_level": "unverified",
+      "name": "m_isAdd",
+      "source": "gen_headers_9.2",
+      "type": "BYTE"
+    },
+    "0xd9": {
+      "evidence_level": "unverified",
+      "name": "m_isFlash",
+      "source": "gen_headers_9.2",
+      "type": "BYTE"
+    },
+    "0xda": {
+      "evidence_level": "unverified",
+      "name": "m_stop",
+      "source": "gen_headers_9.2",
+      "type": "BYTE"
+    },
+    "0xdc": {
+      "evidence_level": "unverified",
+      "name": "m_warningval",
+      "source": "gen_headers_9.2",
+      "type": "int"
+    }
+  },
+  "known_methods": {
+    "ctor": {
+      "address": "0x00439030",
+      "name": "ctor",
+      "sig_model": {
+        "return": "int *",
+        "cc": "__thiscall",
+        "params": []
+      },
+      "source": "manual:N13b 消解 20261122——语料限定引用 ctor, 注解 methods 直通依赖显式化为 known_methods 记录"
+    }
+  },
+  "methods": {
+    "0x00439030": {
+      "evidence_level": "unverified",
+      "name": "ctor",
+      "reason": "compiler-generated ctor/dtor/thunk, not game logic",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "int *",
+        "varargs": false
+      },
+      "type": "exclude"
+    },
+    "0x00439110": {
+      "evidence_level": "A",
+      "flags": [
+        "dtor",
+        "deleting"
+      ],
+      "flags_evidence": "IDA名字形态=~UIProgressBar(??1/??_G析构族); decomp文件=UIProgressBar_~UIProgressBarUIWnd_char_00439110 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [N18 补标v2 2026-11-19] 体证据判据: 语料含条件 operator delete(this) 尾(flags 位测) = deleting 形铁证(织入物在体), 参数个数无关。",
+      "name": "~UIProgressBar",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": null,
+            "type": "char"
+          }
+        ],
+        "pending": false,
+        "return": "void *",
+        "varargs": false
+      },
+      "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=UIProgressBar（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56AC20） | [批次3 2026-12-01 拆骨] ??_G A 级（体形）：`439110 push esi; mov esi,ecx; call 0x439130; test BYTE[esp+8],1; je; push esi; call 0x541d10; ret 4`；伴生 ??1=0x00439130（SEH 体，`43914d mov [esi],0x56ac20` 写 vtable 0x56ac20）；slot0 锚定未中：vtable 0x56ac20 slots[0]=0x00445e70、本函数在 slot5 ⇒ slot0 归属待 IDA UDT 回读（C 级补证项）。",
+      "role": "scalar_deleting_dtor",
+      "product_of": "0x00439130",
+      "name_note": "??_G：call 0x439130 + delete + ret 4；slot0 未锚定（vtable 0x56ac20 slot0=0x445e70，本函数 slot5）。"
+    },
+    "0x00439410": {
+      "evidence_level": "chain_unified",
+      "flags": [
+        "override"
+      ],
+      "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445cd0(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)",
+      "name": "Render",
+      "name_note": "; C9定谳(中高): slot1链源级void——result零赋值=纯未初始化eax; 对齐基契约 | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
+      "ordinal": 1,
+      "override_of": "0x00445cd0",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      }
+    },
+    "0x00439810": {
+      "evidence_level": "chain_unified",
+      "flags": [
+        "override"
+      ],
+      "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445c10(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)",
+      "name": "HideAll",
+      "name_note": " | C9sig基锚定20261117→void __thiscall()(基=UIWnd) | C9name定谳20261117→HideAll: 链律(slot3位); 体=m_decorateRc循环部分证据; 原名Destroy留档 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
+      "ordinal": 3,
+      "override_of": "0x00445c10",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      }
+    },
+    "0x00439a20": {
+      "evidence_level": "chain_unified",
+      "flags": [
+        "override"
+      ],
+      "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x00445c60(UIWnd)注解签名匹配 2026-11-17 机械推导",
+      "name": "Update",
+      "name_note": " | C9sig基锚定20261117→BOOL __thiscall(CCBUI **deltatime)(基=UIWnd) | C9name定谳20261117→Update: 体尾return UIWnd::Update(this,nVal,nVal2)铁证; 原名CheckRayHitRole留档 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
+      "ordinal": 2,
+      "override_of": "0x00445c60",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": null,
+            "type": "int"
+          },
+          {
+            "name": null,
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "BOOL",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+    },
+    "0x0043fdc0": {
+      "_evidence": "fstps +0x8c/+0x90/+0x94(140/144/148) 4B float > sizeof(UIWnd)=68; callers pass UIProgressBar (UILoadingFrm.m_LoadProgress lea 0x48(%edi); CCBUI.m_pRoleStateGP[1] 0x42c(%esi)); sizeof(UIProgressBar)=308",
+      "_migrated_from": "UIWnd",
+      "evidence_level": "A",
+      "name": "GetWidth",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nWidth",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(GetWidth): int("
+    },
+    "0x0043fdd0": {
+      "_evidence": "fstps +0x8c/+0x90/+0x94(140/144/148) 4B float > sizeof(UIWnd)=68; callers pass UIProgressBar (UILoadingFrm.m_LoadProgress lea 0x48(%edi); CCBUI.m_pRoleStateGP[1] 0x42c(%esi)); sizeof(UIProgressBar)=308",
+      "_migrated_from": "UIWnd",
+      "evidence_level": "unverified",
+      "name": "GetHeight",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nHeight",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(GetHeight): int"
+    },
+    "0x0043fde0": {
+      "_evidence": "fstps +0x8c/+0x90/+0x94(140/144/148) 4B float > sizeof(UIWnd)=68; callers pass UIProgressBar (UILoadingFrm.m_LoadProgress lea 0x48(%edi); CCBUI.m_pRoleStateGP[1] 0x42c(%esi)); sizeof(UIProgressBar)=308",
+      "_migrated_from": "UIWnd",
+      "evidence_level": "unverified",
+      "name": "GetPosition",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "pPos",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(GetPosition): i"
+    },
+    "0x0043fdf0": {
+      "evidence_level": "unverified",
+      "name": "FindChildByName",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "fValue",
+            "type": "float"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(FindChildByName"
+    },
+    "0x004c6831": {
+      "evidence_level": "unverified",
+      "name": "SetRadiusWidth",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": null,
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。",
+      "source": "pdb"
+    },
+    "0x00439130": {
+      "evidence_level": "unverified",
+      "name": "Reset",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "role": "complete_dtor",
+      "product_of": "0x00439110"
+    }
+  },
+  "name": "UIProgressBar",
+  "vtables": [
+    {
+      "addr": "0x0056ac20",
+      "base": "UIWnd",
+      "slots": [
+        {
+          "addr": "0x00445e70"
+        },
+        {
+          "addr": "0x00439410",
+          "name": "Render"
+        },
+        {
+          "addr": "0x00439a20",
+          "name": "Update"
+        },
+        {
+          "addr": "0x00439810",
+          "name": "HideAll"
+        },
+        {
+          "addr": "0x00445b90"
+        },
+        {
+          "addr": "0x00439110",
+          "name": "~UIProgressBar"
+        },
+        {
+          "addr": "0x00445d10"
+        }
+      ]
+    }
+  ]
 }
