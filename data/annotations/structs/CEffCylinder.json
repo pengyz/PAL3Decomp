@@ -546,7 +546,6 @@
    "flags_evidence": "IDA名字形态=_scalar_dtor_3DB0(??1/??_G析构族); decomp文件=CEffCylinder_scalar_dtor_3DB0int_004c3db0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。",
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(_scalar_dtor_3D",
    "role": "scalar_deleting_dtor",
-   "product_of": "0x004c3dd0",
    "name_note": "删除式析构（??_G 形）：4c3db0: 56 8b f1 e8 18 00 00 00 call 0x4c3dd0; test [esp+8],1; call 0x541d10; ret 4"
   },
   "0x004c2620": {
@@ -612,7 +611,6 @@
    "restore_note": "2026-11-17 T1b事故恢复: owner条目误删后还原; HEAD恢复+退役字段剥离",
    "sig_note": " | [params清零v2 2026-11-19] ~Cls complete dtor 恒无参(VC6规则集); 语料渲染的参数为旧IDB名 deleting 调用的 hexrays 残留伪影, 清零。 | [R3-T5 复核回滚 2026-11-19] 恢复 params=[int] (deleting 形 1 参 ABI); v2 params清零误判——二进制 ret 0x4/adjustor thunk 硬证, 语料文本缺删尾≠非 deleting (adjustor/链式调用不直接含删尾)。",
    "role": "adjustor_thunk",
-   "product_of": "0x004c3db0",
    "name_note": "虚函数调整 thunk：4c5810: 83 e9 0c sub ecx,0xc; e9 98 e5 ff ff jmp 0x4c3db0（目标为删除式析构）；无独立语义"
   }
  },

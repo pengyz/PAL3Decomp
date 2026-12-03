@@ -128,8 +128,7 @@
     "deleting"
    ],
    "flags_evidence": "IDA名字形态=~CEffCallBack(??1/??_G析构族); decomp文件=CEffCallBack_~CEffCallBackvoid_004c2870 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [N18 补标v2 2026-11-19] 体证据判据: 语料含条件 operator delete(this) 尾(flags 位测) = deleting 形铁证(织入物在体), 参数个数无关。",
-   "role": "scalar_deleting_dtor",
-   "product_of": "0x004c2890"
+   "role": "scalar_deleting_dtor"
   },
   "0x004c2930": {
    "name": "ResetState",
@@ -194,7 +193,6 @@
     "pending": false
    },
    "role": "complete_dtor",
-   "product_of": "0x004c2870",
    "name_note": "完全形析构器：删除式桩 0x004c2870 的 +0x3 call 目标（product_of 互指），体 成员释放形，符合析构形态；旧名 BeginMultiPass 系跨二进制/旧命名污染。证据 asm/pal3/decomp/*004c2890.json + original/PAL3.exe 反汇编。",
    "flags": [
     "dtor"

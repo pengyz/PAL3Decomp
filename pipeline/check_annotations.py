@@ -1145,7 +1145,7 @@ def _run_n17_addr_unique_gate(errors, warnings):
                       '归属错误须删认领(唯一所有者律)' % (_k, ','.join(_clss[:6])))
 
 
-RETIRED_HARD_FIELDS = ('declaration_only',)
+RETIRED_HARD_FIELDS = ('declaration_only', 'product_of')  # 2026-12-03 Human 裁 C：product_of 零消费者，删；role 保留为 check 唯一例外
 RETIRED_WARN_FIELDS = ('signature', 'sig')
 
 

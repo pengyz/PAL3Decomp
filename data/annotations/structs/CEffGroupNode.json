@@ -73,8 +73,7 @@
         "deleting"
       ],
       "flags_evidence": "IDA名字形态=~CEffGroupNode(??1/??_G析构族); decomp文件=CEffGroupNode_~CEffGroupNodevoid_004b7310 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [N18 补标v2 2026-11-19] 体证据判据: 语料含条件 operator delete(this) 尾(flags 位测) = deleting 形铁证(织入物在体), 参数个数无关。",
-      "role": "scalar_deleting_dtor",
-      "product_of": "0x004b7330"
+      "role": "scalar_deleting_dtor"
     },
     "0x004b73d0": {
       "name": "SetComponent",
@@ -119,7 +118,6 @@
       },
       "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ProcessChain): ",
       "role": "complete_dtor",
-      "product_of": "0x004b7310",
       "flags": [
         "dtor"
       ]

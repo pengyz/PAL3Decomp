@@ -69,8 +69,7 @@
     "deleting"
    ],
    "flags_evidence": "IDA名字形态=~CEffBink(??1/??_G析构族); decomp文件=CEffBink_~CEffBinkvoid_004c1640 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [N18 补标v2 2026-11-19] 体证据判据: 语料含条件 operator delete(this) 尾(flags 位测) = deleting 形铁证(织入物在体), 参数个数无关。",
-   "role": "scalar_deleting_dtor",
-   "product_of": "0x004c1660"
+   "role": "scalar_deleting_dtor"
   },
   "0x004c2170": {
    "name": "Create",
@@ -214,7 +213,6 @@
     "pending": false
    },
    "role": "complete_dtor",
-   "product_of": "0x004c1640",
    "name_note": "完全形析构器：删除式桩 0x004c1640 的 +0x3 call 目标（product_of 互指），体 释放 m_pTask 数组并清零容量，符合析构形态；旧名 DestroyEffBase 系跨二进制/旧命名污染。证据 asm/pal3/decomp/*004c1660.json + original/PAL3.exe 反汇编。",
    "flags": [
     "dtor"
