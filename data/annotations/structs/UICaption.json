@@ -81,9 +81,9 @@
    }
   },
   "0x0043a810": {
-   "evidence_level": "unverified",
-   "name": "Destroy2",
-   "name_note": " | 债清偿20261121(真债批): 摘declaration_only——重反编译体197字正常(vptr写+Destroy_29+MoveWindow+基dtor=真销毁序列)",
+   "evidence_level": "A",
+   "name": "~UICaption",
+   "name_note": "完整形析构源：删除式 0x0043a7f0 的 +0x3 call 目标，体写 vptr 后 Destroy+MoveWindow+UIWnd::~UIWnd；#384 A pilot：dtor flag + 合法类名",
    "sig_model": {
     "cc": "thiscall",
     "params": [],
@@ -91,7 +91,10 @@
     "return": "void",
     "varargs": false
    },
-   "role": "complete_dtor"
+   "role": "complete_dtor",
+   "flags": [
+    "dtor"
+   ]
   },
   "0x0043a870": {
    "adjudication": "rejected",
@@ -206,23 +209,6 @@
     "varargs": false
    }
   },
-  "0x00450370": {
-   "evidence_level": "A",
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=_scalar_dtor_0370(??1/??_G析构族); decomp文件=sdtor_15_00450370 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
-   "name": "~UICaption",
-   "name_note": " | C8定义源20261121: declaration_only剥除——本形为家族定义源(伴生删除后唯一~Cls条目, 体织入由stage1剥)",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "source": "| [method 27 余量批 2026-10-16 analyzer] 表 0x0056B0E0 认领连带注册 | [批 3 阶段 2 2026-10-17 analyzer] 正名赋值（五面闭合证据卡）：①调用者面=本类 vtable 槽（虚析构入口）②被调用者面=wrapped dtor 0x450390 写 vptr 0x56B0E0（类 dtor）③成员访问面=析构清理语义 ④类归属面=写表 0x56B0E0→UICaption（已认领）⑤交互模式面=deleting 三段式（flag test+operator delete）；原 IDB 名=无 误名 | [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（vptr写表链）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=UICaption（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=wrapped dtor 0x450390 写 vptr 0x56B0E0"
-  },
   "0x004503c0": {
    "name": "OnEvent",
    "name_note": "空覆盖虚方法",
@@ -286,23 +272,6 @@
     "varargs": false
    },
    "source": "| [method 27 余量批 2026-10-16 analyzer] 表 0x0056B0E0 认领连带注册"
-  },
-  "0x004506c0": {
-   "evidence_level": "A",
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=~UICaption_adjthunk(??1/??_G析构族); decomp文件=无独立decomp 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
-   "name": "~UICaption_450370",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "source": "[97 族注册 2026-10-17·裁决 A] adjustor thunk（sub ecx,imm8;jmp 0x00450370）⇒ 目标名 ~UICaption 继承+_adjthunk（零语义发明 ✓ 证据账目：体形 A 级+目标名注解面）",
-   "role": "adjustor_thunk"
   }
  },
  "name": "UICaption",
