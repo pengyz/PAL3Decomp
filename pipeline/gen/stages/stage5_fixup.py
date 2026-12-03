@@ -59,6 +59,31 @@ def _type_alias_map():
     return _TYPEALIAS_CACHE
 
 
+
+_ASM_STACK_VAR_RE = re.compile(r'\bvar_([0-9A-Fa-f]+)\b')
+
+
+def _bake_asm_stack_vars(code):
+    """把 __asm 块内的 IDA 栈变量名 `var_NN` 烘焙成数值 `-0xNN`。
+
+    MSVC6 内联汇编不认识 `var_NN`（既非 C 符号也非已定义标签），会报
+    C2094 label undefined。IDA 的 `[esp+1Ch+var_18]` 语义即 `esp+0x1C-0x18`，
+    因此逐块做纯文本替换，块外文本不动。
+    """
+    chunks = re.split(r'(__asm\s*\{)', code)
+    if len(chunks) == 1:
+        return code
+    out = [chunks[0]]
+    for i in range(1, len(chunks), 2):
+        txt = chunks[i + 1]
+        end = txt.find('}')
+        body, rest = (txt[:end], txt[end:]) if end != -1 else (txt, '')
+        body = _ASM_STACK_VAR_RE.sub(lambda m: '-0x' + m.group(1), body)
+        body = re.sub(r'\+\s*(-0x)', r'\1', body)
+        out.append(chunks[i]); out.append(body); out.append(rest)
+    return ''.join(out)
+
+
 def _apply_text_substitutions(code, ctx):
     """Apply text-level substitutions: type aliases, suffixes, thunk classes."""
 
@@ -135,6 +160,11 @@ def _apply_text_substitutions(code, ctx):
                 _in_asm)
             _rebuilt.append(_asm_chunks[_i]); _rebuilt.append(_in_asm); _rebuilt.append(_rest)
         code = ''.join(_rebuilt)
+
+    # C2094（2026-12-03）：__asm 块内 `var_NN` 是 IDA 的栈变量名（ebp-NN），
+    # 不是 C 符号也不是 asm 标签；MSVC6 内联汇编把它当未定义标签报 C2094。
+    # 忠实翻译 = 直接换成 `-0xNN`（Hex-Rays 的 `[esp+1Ch+var_18]` 即 esp+0x1C-0x18）。
+    code = _bake_asm_stack_vars(code)
 
     # C′ R1：别名修复**前置**（F83 前——删 `_ESI = this;` 后 _assigned_regs 不见 ⇒ 无悬挂声明）
     code = _fix_register_this_alias(code)
@@ -361,20 +391,42 @@ def _decompose_raw_pointer_arithmetic(code):
 # Inline asm fixes
 # ============================================================
 
+_ASM_FLOAT_DEFS = {}
+
+
 def _fix_asm_float_constants(code):
     """Replace IDA 'ds:1.2f' style float constants with static const variable syntax.
     
     Hex-Rays generates inline float literals like 'ds:1.5f' inside __asm blocks.
     MSVC doesn't support this inline syntax, so we need to extract them.
     """
+    _ASM_FLOAT_DEFS.clear()
     floats = set(re.findall(r'ds:(-?\d+\.\d+[eE]?[+-]?\d*)[fF]?', code))
-    lines = code.split('\n')
-    out = []
     for f in sorted(floats):
         _varname = '_flt_%s' % f.replace('.', '_').replace('-', 'neg').replace('+', 'pos')
-        code = code.replace('ds:%sf' % f, _varname)
-        code = code.replace('ds:%s' % f, _varname)
+        try:
+            _ASM_FLOAT_DEFS[_varname] = float(f.replace('f', ''))
+        except ValueError:
+            continue
+        code = code.replace('ds:%sf' % f, 'dword ptr [%s]' % _varname)
+        code = code.replace('ds:%s' % f, 'dword ptr [%s]' % _varname)
     return code
+
+
+def _emit_asm_float_defs(code):
+    """为 __asm 里 `dword ptr [_flt_x]` 的符号补文件级 static const 定义。
+
+    `_fix_asm_float_constants` 只把 `ds:1.0f` 换成符号名，不补定义 ⇒ MSVC6
+    把 `_flt_1_0` 当未定义标签报 C2094。这里按收集到的映射在文件头补定义。
+    """
+    if not _ASM_FLOAT_DEFS:
+        return code
+    decls = ''.join(
+        '\n    static const float %s = %r;' % (n, v) for n, v in sorted(_ASM_FLOAT_DEFS.items()))
+    i = code.find('{')
+    if i == -1:
+        return code
+    return code[:i + 1] + decls + code[i + 1:]
 
 
 def _fix_asm_data_labels(code):
@@ -2395,6 +2447,7 @@ def _run_inner(code, ctx):
 
     # ASM fixups
     code = _fix_asm_float_constants(code)
+    code = _emit_asm_float_defs(code)
     code = _fix_asm_data_labels(code)
     code = _fix_asm_hex_ambiguity(code)
 
