@@ -478,6 +478,20 @@ def _make_vtable_method_type(ann_sig, vm_short, til, cls_name=None):
     return mtif
 
 
+def _ann_member_name(minfo, off, cls_name):
+    """[#366] 缺 name 的成员注解 → 可读错误（文件由调用方日志补），禁止裸 KeyError。"""
+    if not isinstance(minfo, dict):
+        raise ValueError(
+            "annotation member at class '%s' offset=0x%X: entry is %r, expected object"
+            % (cls_name, off, type(minfo).__name__))
+    nm = minfo.get('name')
+    if not nm:
+        raise ValueError(
+            "annotation member at class '%s' offset=0x%X: missing 'name' "
+            "(add it under known_members['0x%X'])" % (cls_name, off, off))
+    return nm
+
+
 def build_struct_decl(name, struct_info, all_structs=None, vtables=None):
     """从 known_members + size 生成带 gap 填充的 C struct 声明。支持基类继承、数组类型和虚函数。"""
     import re as _re
@@ -551,7 +565,7 @@ def build_struct_decl(name, struct_info, all_structs=None, vtables=None):
         cursor = 4
 
     for offset, info in sorted_members:
-        mname = info["name"]
+        mname = _ann_member_name(info, offset, name)
         mtype_raw = info.get("type", "int")
         if isinstance(mtype_raw, dict):
             continue
@@ -761,7 +775,7 @@ def create_fixed_struct_diff(name, struct_info, til):
         if off < 0:
             continue
 
-        mname = minfo["name"]
+        mname = _ann_member_name(minfo, off, name)
         mtype_str = minfo["type"]
 
         tinfo = _resolve_member_type(mtype_str, til)
@@ -1093,7 +1107,7 @@ def create_fixed_struct(name, struct_info, all_structs, vtables, til):
             # already covers the vtable pointer within the base subobject.
             continue
 
-        mname = minfo["name"]
+        mname = _ann_member_name(minfo, offset, name)
         mtype_raw = minfo.get("type", "int")
 
         # Handle object-typed member (inline union/struct)

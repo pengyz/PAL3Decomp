@@ -261,6 +261,11 @@ def _check_type_object(tdef, sname, errors, path=""):
             _check_type_object(mtype, sname, errors, "%s.%s[%d].type" % (path, tkey, i))
 
 
+def _overlap_view_warn(alias, owner, off):
+    """[#359] 重叠但 owner 该偏移无成员建模：视图待分解（WARN，不阻断）。"""
+    return ('OVERLAP-VIEW: %s 落在 %s 范围内 +0x%x，但 owner 该偏移无成员建模'
+            '（视图待分解；见 global_overlap.build_overlap_table）') % (alias, owner, off)
+
 def check(struct_dir=None):
     _PLAN_DECL = _plan_decl_addrs(_PROJECT_ROOT)
     """契约修 2026-10-07（复核）：struct_dir 可注入（测试契约——7 红修复）。
@@ -546,9 +551,9 @@ def check(struct_dir=None):
                 _hit = _members.get(off)
                 if _hit and _hit.get('name'):
                     continue  # 可分解视图：Y ≡ gname._hit.name
-                # 未命中成员：重叠本身成立（地址范围），但无分解路径——
-                # 由 global_overlap.build_overlap_table 报告，不在此逐条灌 warning。
-                pass
+                # 未命中成员：重叠本身成立（地址范围，二进制证据），但无分解路径
+                # ⇒ 「视图待分解」WARN，不阻断（历史 overlaps_with 白名单退役）。
+                warnings.append(_overlap_view_warn(gname, rname, off))
 
     # 3c. Annotation globals that are neither in export nor in struct_instance range
     # A global in globals.json with a type must be either:
@@ -754,6 +759,14 @@ def check(struct_dir=None):
                 mtype = m.get('type', '')
                 if not isinstance(mtype, dict):
                     continue
+                # [#366] inline union/struct 外层成员缺 name：advisory，不硬错。
+                # 理由：apply 侧已改为可读错误（文件由调用方日志补），但历史注解
+                # 里存在「外层匿名」写法（apply 用 _unk_ 兜底）；门禁先可见地提示，
+                # 待迁移完再升级为硬错，避免一次性挡死存量。
+                if not m.get('name'):
+                    warnings.append(
+                        f"INLINE-UNION-NAME: structs[{sname}] offset {off_str} "
+                        f"type=object 外层缺 name（advisory；apply 侧会报可读错误）")
                 _check_type_object(mtype, sname, errors)
 
             # Check member overlap (using known struct sizes) - structs only
