@@ -202,23 +202,25 @@
    "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
   },
   "0x0042c8d0": {
-   "name": "GetCGEntry",
-   "source": "vtable_migrated+pdb_correct",
-   "ordinal": 2,
-   "evidence_level": "unverified",
+   "name": "gbLightObj_dtorAdjustorThunk",
+   "role": "adjustor_thunk",
+   "product_of": "0x00423860",
+   "source": "#393 清理抢注：0x42C8D0 体=sub ecx,8; jmp 0x423860（8B，无 ret）⇒ ~gbLightObj 的 +8 adjustor thunk，不是 GetCGEntry；目标 0x423860 删除式 call 0x423880+operator delete(0x541D10)",
+   "evidence_level": "A",
+   "name_note": "#392 取证（docs/audit/2026-12-04-three-invalid-names-evidence.md）：0x42C8D0 无自身出口、纯 jmp 到 0x423860；原注 GetCGEntry(int,char) 是把 adjustor thunk 当方法，生成码因此把 dtor 目标当两参 ctor。保留条目只为满足 vtable slot→methods 路由，语义标为析构 adjustor thunk。",
    "sig_model": {
-    "return": "int",
+    "return": "void *",
     "cc": "thiscall",
     "params": [
      {
-      "type": "char",
-      "name": null
+      "type": "int",
+      "name": "flags"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(GetCGEntry): int(int,char); 原注解无"
+   "sig_note": "#393 按目标 0x423860（~gbLightObj deleting，ret 4）定形：void* thiscall(int flags)；thunk 自身不消费参数"
   },
   "0x00423860": {
    "name": "~gbLightObj",
@@ -274,7 +276,8 @@
     },
     {
      "addr": "0x0042c8d0",
-     "name": "GetCGEntry"
+     "name": "gbLightObj_dtorAdjustorThunk",
+     "source": "#393 0x42C8D0=~gbLightObj +8 adjustor thunk（sub ecx,8; jmp 0x423860），原槽名 GetCGEntry 为误名；不是独立虚方法体"
     },
     {
      "addr": "0x00423860",
@@ -304,7 +307,8 @@
     },
     {
      "addr": "0x0042c8d0",
-     "name": "GetCGEntry"
+     "name": "gbLightObj_dtorAdjustorThunk",
+     "source": "#393 0x42C8D0=~gbLightObj +8 adjustor thunk（sub ecx,8; jmp 0x423860），原槽名 GetCGEntry 为误名；不是独立虚方法体"
     },
     {
      "addr": "0x00423860",
