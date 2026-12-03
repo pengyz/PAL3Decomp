@@ -1314,6 +1314,13 @@ def _emit_free_functions_header(store, header_dir):
             continue
         if fname in _va_free_names:
             decl = _add_varargs(decl)
+        # [#364 单一映射点] 自由函数声明同样走 type_names：__int8/16/32 → 标准 C
+        # （否则头里 unsigned __int8*、体里 unsigned char* ⇒ C2664 假不匹配）。
+        try:
+            from type_names import normalize_ida_int_types as _norm_tn
+        except ImportError:
+            from pipeline.gen.type_names import normalize_ida_int_types as _norm_tn
+        decl = _norm_tn(str(decl))
         import hardcode_policies as _hp_sd
         for _old_t, _new_t in _hp_sd.type_aliases().items():
             if _old_t in str(decl):

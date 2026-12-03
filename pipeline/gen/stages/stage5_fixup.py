@@ -1773,6 +1773,106 @@ def _normalize_int16_spelling(code):
     return code
 
 
+
+# ------------------------------------------------------------
+# [#370] enum 成员赋整型常量 ⇒ 补枚举 cast（C2440 最大族）
+# 数据驱动：从 data/annotations/enums.json + structs/*.json 收集
+# 「成员名→枚举类型」（含 inline struct/union 嵌套成员）；只在 LHS
+# 末段标识符命中该表且 RHS 是整型常量时生效，不按类名/地址写死。
+# ------------------------------------------------------------
+_ENUM_MEMBER_TYPES = None
+
+def _enum_member_types():
+    global _ENUM_MEMBER_TYPES
+    if _ENUM_MEMBER_TYPES is not None:
+        return _ENUM_MEMBER_TYPES
+    import json, glob
+    enum_names = set()
+    try:
+        with open('data/annotations/enums.json', encoding='utf-8') as f:
+            enums = json.load(f)
+        enum_names |= set(enums.keys())
+    except Exception:
+        pass
+    mapping = {}
+    def add_member(mname, mtype):
+        if isinstance(mtype, str):
+            if mtype in enum_names and mname:
+                mapping.setdefault(mname, mtype)
+        elif isinstance(mtype, dict):
+            for k in ('struct', 'union'):
+                for mm in (mtype.get(k) or []):
+                    add_member(mm.get('name'), mm.get('type'))
+    def walk(members):
+        for m in (members or {}).values():
+            if isinstance(m, dict):
+                add_member(m.get('name'), m.get('type'))
+    for fp in glob.glob('data/annotations/structs/*.json'):
+        try:
+            with open(fp, encoding='utf-8') as f:
+                d = json.load(f)
+        except Exception:
+            continue
+        walk(d.get('known_members') or d.get('data_members') or {})
+    _ENUM_MEMBER_TYPES = mapping
+    return mapping
+
+_ASG_CONST_RE = re.compile(r'^(\s*)([^=;]+?)\s*=\s*(-?(?:0[xX][0-9A-Fa-f]+|\d+))\s*;\s*$')
+_LAST_IDENT_RE = re.compile(r'([A-Za-z_]\w*)(?:\s*\[[^\]]*\])*\s*$')
+
+def _fix_line_enum_const_assign(line):
+    """#370：LHS 末段是枚举类型成员、RHS 是整型常量 ⇒ `= (Enum)(rhs);`。"""
+    if '=' not in line or ';' not in line:
+        return line
+    m = _ASG_CONST_RE.match(line)
+    if not m:
+        return line
+    lhs = m.group(2).strip()
+    mm = _LAST_IDENT_RE.search(lhs)
+    if not mm:
+        return line
+    et = _enum_member_types().get(mm.group(1))
+    if not et:
+        return line
+    return f"{m.group(1)}{lhs} = ({et})({m.group(3)});"
+
+
+_ASG_ANY_RE = re.compile(r'^(\s*)([^=;]+?)\s*=\s*(.+?)\s*;\s*$')
+
+
+def _fix_line_enum_rhs_cast(line, vt):
+    """#370：LHS 末段是枚举成员、RHS 是变量/调用等非常量整型表达式 ⇒ `(Enum)(rhs)`。
+
+    与 `_fix_line_enum_const_assign` 同源判据（枚举成员表），只覆盖 RHS 不是
+    已带 `(Enum)` cast 的情况；指针/浮点字面量不处理。
+    """
+    if '=' not in line or ';' not in line:
+        return line
+    m = _ASG_ANY_RE.match(line)
+    if not m:
+        return line
+    lhs = m.group(2).strip()
+    mm = _LAST_IDENT_RE.search(lhs)
+    if not mm:
+        return line
+    et = _enum_member_types().get(mm.group(1))
+    if not et:
+        return line
+    rhs = m.group(3).strip()
+    ok = False
+    if re.match(r'^[A-Za-z_]\w*$', rhs):
+        t = (vt or {}).get(rhs)
+        kind = (t or {}).get('kind')
+        ok = kind in ('int', 'uint', 'long', 'ulong', 'short', 'ushort', 'char', 'uchar', 'bool')
+    elif re.match(r'^LODWORD\(.+?\)$', rhs):
+        ok = True
+    elif re.match(r'^\*\(\s*(?:_DWORD|DWORD|unsigned int|int)\s*\*\)', rhs):
+        ok = True
+    if not ok:
+        return line
+    return f"{m.group(1)}{lhs} = ({et})({rhs});"
+
+
 def _fix_line_uint_minus_ptr(line, ctx):
     """`(unsigned int)A - (char *)B` → `(unsigned int)((char *)A - (char *)B)`（C2113）。
 
@@ -1871,8 +1971,10 @@ def _fix_c2440_casts(code, ctx):
             line = _fix_line_obj_to_int_cast(line, vt, ctx)
         import os as _os333
         if not _os333.environ.get('PAL3_DISABLE_333'):
-            line = _fix_line_int_to_ptr_assign(line, vt, ctx)
             line = _fix_line_hex_base_subscript(line, code)
+        line = _fix_line_enum_const_assign(line)
+        line = _fix_line_enum_rhs_cast(line, vt)
+        line = _fix_line_int_to_ptr_assign(line, vt, ctx)
         import os as _os338
         if not _os338.environ.get('PAL3_DISABLE_338'):
             line = _fix_line_literal_subscript(line, ctx)
@@ -2747,6 +2849,8 @@ def _run_inner(code, ctx):
     code = cast_reg_ptr_rhs(code)
     # R1 后置：F83 改名/铸形之后 reg_X 才与 &EXPR 同现；再扫一次下标基址形。
     code = forward_addr_reg_uses(code)
+    # [#375] 具名全局+成员 的重叠视图分解：g_X.m → owner.path.m（规则级，表来自注解 globals）
+    code = decompose_global_member_refs(code)
 
     return code
 
@@ -2777,6 +2881,33 @@ _RE_REG_ADDR_ASSIGN = re.compile(
     r'\b(reg_[A-Z]\w*)\s*=\s*(?:\(\s*unsigned\s+long\s*\)\s*)?'
     r'(?:\(\s*[A-Za-z_]\w*\s*\*\s*\)\s*)?&')
 _RE_REG_REASSIGN = re.compile(r'\b(reg_[A-Z]\w*)\s*=[^=]')
+
+
+_ANN_OVERLAP_TABLE = None
+
+
+def decompose_global_member_refs(code):
+    """[#375] 把 `g_X.member` 改写为 `owner.path.member`（global_overlap 唯一表）。"""
+    global _ANN_OVERLAP_TABLE
+    import os
+    if not code or os.environ.get('PAL3_NO_GMD'):
+        return code
+    if _ANN_OVERLAP_TABLE is None:
+        try:
+            from data import store as _st
+            from global_overlap import build_annotation_overlap_table
+            if not getattr(_st, 'struct_instances', None):
+                _st._load_exported_data()
+            _ANN_OVERLAP_TABLE = build_annotation_overlap_table(_st)
+        except Exception:
+            _ANN_OVERLAP_TABLE = []
+    if not _ANN_OVERLAP_TABLE:
+        return code
+    try:
+        from global_overlap import rewrite_global_member_access
+        return rewrite_global_member_access(code, _ANN_OVERLAP_TABLE)
+    except Exception:
+        return code
 
 
 def _match_paren(src, i):
