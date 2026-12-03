@@ -2,7 +2,7 @@
 
 - 日期：2026-12-03　任务：#354（C2784 30 条 / 2 单元）
 - 结论：**这不是 std::string 代码，也不是模板实例化**。真实错误是生成码把 `PtrArray` 对象当整数/数组基址参与 `+ 4*i`；VC6 在报错时把候选重载 `std::operator+(basic_string, …)` 一并列出，C2784 是次生症状。
-- 修法：`pipeline/gen/stages/stage5_fixup.py::_fix_ptrarray_member_arith()`——注解里类型为 `PtrArray` 的成员出现在 `<obj>.member + <offset>` 时，改写为 `<obj>.member.m_pData + <offset>`（PtrArray 首成员 `m_pData` 就是数组基址，原式 `4*i` 保持 byte 语义）。
+- 修法：`pipeline/gen/stages/stage5_fixup.py::_fix_ptrarray_member_arith()`——注解里类型为 `PtrArray` 的成员出现在 `<obj>.member + <offset>` 时，改写为**下标形态** `<obj>.member.m_pData[<idx>]`（PtrArray 首成员 `m_pData` 就是数组基址；`+4*i` 只是字节偏移，最终形态是 `array[i]`）。
 
 ## 1. 错误原文与根因链
 
@@ -23,11 +23,11 @@ PalScriptMgr.cpp(3419): error C2784: 'class std::basic_string<...> std::operator
 
 | 单元 | 行 | 改前 | 改后 |
 |---|---|---|---|
-| `Script/PalScriptMgr.cpp` | 3419 | `(void **)(g_ScriptSystemData.m_CmdObjArray0 + 4 * i)` | `(void **)(g_ScriptSystemData.m_CmdObjArray0.m_pData + 4 * i)` |
-| `Script/PalScriptMgr.cpp` | 3422 | `(UIListBox **)(g_ScriptSystemData.m_CmdObjArray0 + 4 * i)` | 同上 + `.m_pData` |
-| `free_functions.cpp` | 2324 | `(UIListBox **)(g_ScriptSystemData.m_CmdObjArray0 + 4 * v2)` | 同上 + `.m_pData` |
-| `free_functions.cpp` | 2333 | `*(_DWORD *)(g_ScriptSystemData.m_CmdObjArray0 + 4 * v2) = 0` | 同上 + `.m_pData` |
-| `free_functions.cpp` | 2344 | `*(_DWORD *)(g_ScriptSystemData.m_CmdObjArray0 + 4 * i)` | 同上 + `.m_pData` |
+| `Script/PalScriptMgr.cpp` | 3419 | `(void **)(g_ScriptSystemData.m_CmdObjArray0 + 4 * i)` | `(void *)g_ScriptSystemData.m_CmdObjArray0.m_pData[i]` |
+| `Script/PalScriptMgr.cpp` | 3422 | `(UIListBox **)(g_ScriptSystemData.m_CmdObjArray0 + 4 * i)` | `(UIListBox *)g_ScriptSystemData.m_CmdObjArray0.m_pData[i]` |
+| `free_functions.cpp` | 2324 | `(UIListBox **)(g_ScriptSystemData.m_CmdObjArray0 + 4 * v2)` | `(UIListBox *)g_ScriptSystemData.m_CmdObjArray0.m_pData[v2]` |
+| `free_functions.cpp` | 2333 | `*(_DWORD *)(g_ScriptSystemData.m_CmdObjArray0 + 4 * v2) = 0` | `*(_DWORD *)&g_ScriptSystemData.m_CmdObjArray0.m_pData[v2] = 0` |
+| `free_functions.cpp` | 2344 | `*(_DWORD *)(g_ScriptSystemData.m_CmdObjArray0 + 4 * i)` | `*(_DWORD *)&g_ScriptSystemData.m_CmdObjArray0.m_pData[i]` |
 
 （行号取 census `2026-12-03T12:31:55` 那棵树；行号会随后续 codegen 漂移，复核以同代 census 为准。）
 
@@ -39,9 +39,9 @@ PalScriptMgr.cpp(3419): error C2784: 'class std::basic_string<...> std::operator
 
 ## 4. 改动与验证
 
-- 代码：`pipeline/gen/stages/stage5_fixup.py` 新增 `_ptrarray_member_names()`（读注解，进程内缓存）+ `_fix_ptrarray_member_arith()`，在 `_fix_c2440_casts` 之后调用；规则幂等（已带 `.m_pData` 不再匹配）。
-- 反向测试 `/tmp/test_c2784_ptrarray.py`：5 passed（正例 2、裸引用/下标/已带 m_pData 反例 3）。
-- 直编两单元：`PalScriptMgr.cpp` C2784 12→0、`free_functions.cpp` C2784 18→0（两单元仍有其它既存错误族：C2664/C2440/C2109/C2446 等，与本卡无关）。
+- 代码：`pipeline/gen/stages/stage5_fixup.py` 新增 `_ptrarray_member_names()`（读注解，进程内缓存）+ `_fix_ptrarray_member_arith()`，在 `_fix_c2440_casts` 之后调用；规则把 `*(T **)(B + 4*i)` 与 `*(T *)(B + 4*i)` 都收成 `B.m_pData[i]` 下标形（lvalue 保留取址 `&…[i]`），幂等。
+- 反向测试 `/tmp/test_c2784_ptrarray.py`：7 passed（双星读/单星读/赋值/裸引用/下标/已带 m_pData 中间态）。
+- 重生成后直编两单元：`PalScriptMgr.cpp` C2784 0、`free_functions.cpp` C2784 0（两单元仍有其它既存错误族：C2664/C2440/C2109/C2446 等，与本卡无关）。
 - `probe all`：`229 units / ok 182 / fail_own 47 / sum 389`（ok 不降；sum 不高于改前 402）；`C2784=0`。
 - `check_annotations`：`0 new errors + 19 frozen(advisory), 110 warnings — PASS`。
 - `git status pal3/src`：生成物由 codegen 产出，未手改。

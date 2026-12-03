@@ -1545,3 +1545,7 @@
 | `PalScript::GetCount` | inline | `scScriptInstance` | 20 | no_idb_vtbl_struct | `(*(int (**)(scScriptInstance *))(*(_DWORD *)this->m_pinst + 20))(this->m_pinst)` |
 | `PalScript::GetCount` | inline | `scScriptInstance` | 48 | no_idb_vtbl_struct | `(*(int (**)(scScriptInstance *, int))(*(_DWORD *)this->m_pinst + 48))(this->m_pinst, nVal)` |
 | `PalScript::SetIndex` | inline | `scScriptInstance` | 16 | no_idb_vtbl_struct | `(*(void (**)(scScriptInstance *, int))(*(_DWORD *)this->m_pinst + 16))(this->m_pinst, nVal)` |
+| `CCBItemWindow::HideAll` | inline | `UIButton` | 20 | self_arg_mismatch | `(*(void (**)(UIButton *, int))(*(_DWORD *)&m_unk_0x6c->UIWnd + 20))(m_unk_0x6c, 1)` |
+| `CCBItemWindow::Create` | inline | `UIButton` | 28 | self_arg_mismatch | `(*(void (**)(UIButton *, int, int *, CCBItemWindow *, int, _DWORD))(*(_DWORD *)&(*p_m_unk_0x6c)->UIWnd + 28))( *p_m_unk_0x6c, 217, pRect, this, g_nUnkDataTable[25], 0)` |
+| `UIWnd::HideAll` | inline | `unsigned int` | 12 | non_class_hint | `(*(void (**)(unsigned int))(*(_DWORD *)v3 + 12))(v3)` |
+| `UIWnd::Update` | inline | `unsigned int` | 8 | non_class_hint | `(*(int (**)(unsigned int, int, int))(*(_DWORD *)v7 + 8))(v7, a2, v6)` |
