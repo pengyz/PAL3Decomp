@@ -752,6 +752,13 @@ class DataStore:
                     # Free function: build forward declaration
                     if (_name.startswith('_') and not _name.startswith('_todo_')) \
                             or _name.startswith('$') or _name.startswith('?'):
+                        # [#391] `_Cls_N`（IDA 同名消歧）曾是路由盲区：这里先 continue，
+                        # 候选都没进 ⇒ G3 归一永远见不到它。候选只喂 decide_routing，
+                        # G1 地址归属 + G3 名归一 + G5 范围门会把无关名挡在外面。
+                        if '__thiscall' in _sig and not _name.startswith(('$', '?')) \
+                                and 'unknown_libname' not in _name and 'nullsub' not in _name:
+                            self._free_candidates.append(
+                                (_name.split('(')[0], _dd.get('address', ''), _sig))
                         continue
                     if 'unknown_libname' in _name or 'nullsub' in _name:
                         continue

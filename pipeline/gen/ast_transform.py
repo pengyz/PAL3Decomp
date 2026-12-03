@@ -1698,11 +1698,14 @@ def rewrite_routed_free_calls(code, routed_by_name, param_types=None):
         if cur.strip():
             parts.append(cur)
         args = [p.strip() for p in parts if p.strip()]
-        if len(args) != nparams + 1 or not args:    # 元数门（recv + nparams）
+        # [#391] 析构器调用源形恒为 `->Cls::~Cls()`（0 实参）；decomp 侧的
+        # 伴生 dt/删除形会多渲染一个 flags 形参，不能按 nparams 门拦，也不能转发。
+        _is_dtor = str(method).startswith('~')
+        if not args or (not _is_dtor and len(args) != nparams + 1):
             out.append(code[i:j])
             i = j
             continue
-        recv, rest = args[0], args[1:]
+        recv, rest = args[0], ([] if _is_dtor else args[1:])
         # recv 已带 cast（cast 形态）⇒ 剥掉旧 cast 再统一包裹，避免 (Cls*)(Cls*) 双重
         _rc = re.match(r'^\(\s*\w+\s*\*\s*\)\s*(.+)$', recv, re.S)
         if _rc:

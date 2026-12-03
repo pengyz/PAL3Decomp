@@ -102,6 +102,28 @@ def build_attribution_index(structs_iter):
     return addr_index, multi
 
 
+_DEDUP_SUFFIX = re.compile(r'_\d+$')
+
+
+def _norm_decomp_bare(name):
+    """IDA 同名消歧后缀归一：`_UIFrameContainer_2` → `UIFrameContainer`。
+
+    [#391] IDA 对同名函数做 `_数字` 消歧（dtor 对偶/重载产物常见），
+    decomp 裸名因此漂移；G3 逐字相等会在 dtor 对偶上恒不路由，
+    把类析构发成 `Cls_1/Cls_2` 自由函数（C2065）。"""
+    n = (name or '').lstrip('_')
+    return _DEDUP_SUFFIX.sub('', n)
+
+
+def _name_matches_method(name, method):
+    """G3：解释名归一后与注解方法名相等；dtor 方法 `~Cls` 对 decomp 裸名 `Cls`。"""
+    bare = _norm_decomp_bare(name)
+    meth = method or ''
+    if bare == meth:
+        return True
+    return meth.startswith('~') and bare == meth[1:]
+
+
 _PARAM_SPLIT = re.compile(r'\((.*)\)\s*$', re.S)
 _THIS_TYPE = re.compile(r'__thiscall\s*\(\s*([\w]+)\s*\*?\s*(?:this\b)?')
 
@@ -156,14 +178,24 @@ def decide_routing(free_candidates, addr_index, multi, scope=None, corpus_text=N
         if not hit:                                              # G1
             continue
         cls, method = hit
-        if len(multi.get((cls, method) or ('', ''), [])) > 1:    # G2
-            continue
-        if name != method:                                       # G3
+        _multi_addrs = multi.get((cls, method) or ('', ''), [])
+        if len(_multi_addrs) > 1:                                # G2
+            # [#391] dtor 族放行：同一 (Cls,~Cls) 多址=完全形/删除形/伴生体，
+            # 注解已逐址绑定身份；体发射由 dtor_intent 唯一源律仲裁（只一址 body_emit），
+            # 这里放行只为让调用侧转写/自由定义移除同批成立。
+            if not (method.startswith('~') and all(
+                    str(addr_index.get(_a, ('', ''))[1]).startswith('~')
+                    for _a in _multi_addrs)):
+                continue
+        if not _name_matches_method(name, method):               # G3
             continue
         if name in EXCLUDED_PENDING_ADJUDICATION:                # G4
             continue
         if scope == 'batch0' and name not in ROUTED_BATCH0_NAMES:  # G5
-            continue
+            # [#391] dtor 伴生体例外：地址身份由注解逐址绑定（G1 已过），
+            # 不属「按名猜」范畴；体发射仍由 dtor_intent 唯一源律仲裁。
+            if not method.startswith('~'):
+                continue
         if corpus_text is not None and re.search(                # G6
                 r'\b%s\b(?!\s*\()' % re.escape(name), corpus_text):
             continue

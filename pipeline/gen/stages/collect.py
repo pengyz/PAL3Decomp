@@ -394,6 +394,41 @@ def collect_functions(decomp_dir=None):
                 _r = None
             if _r:
                 _rc, _rm = _r
+                # [#391] 路由进类的 dtor 伴生体：体发射交 dtor_intent 唯一源律。
+                # IDA 同名消歧名（_Cls_1/_2）过去在 G3 逐字门被拒 → 落自由函数发射，
+                # 头无原型 ⇒ 调用方 C2065。此处只补「身份已绑定 → 不发自由体」的收口；
+                # 真正定义源仍由 ~Cls 条目唯一发射（防 C2084 双定义）。
+                if str(_rm).startswith('~'):
+                    try:
+                        try:
+                            import annotation_view as _av_dx
+                        except ImportError:
+                            from pipeline.gen import annotation_view as _av_dx
+                        _spx = _av_dx.struct_by_class(_rc, store=store)
+                        _mdx = (_spx.get('methods', {}) or {}) if _spx else {}
+                        _ex = _mdx.get(addr)
+                        if _ex is None:
+                            _aux = str(addr).upper().replace('0X', '0x')
+                            for _kx, _vx in _mdx.items():
+                                if str(_kx).upper() == _aux:
+                                    _ex = _vx
+                                    break
+                        if isinstance(_ex, dict):
+                            from pipeline.gen.dtor_intent import resolve_dtor_intent as _rdx
+                            _sibx = [{'addr': _ka, 'entry': _kv, 'unit_present': True}
+                                     for _ka, _kv in _mdx.items() if _ka != addr and
+                                     ('dtor' in (_kv.get('flags') or []) or
+                                      str(_kv.get('name') or '').startswith('~'))]
+                            _itx = _rdx(cls=_rc, entry_addr=addr, entry=_ex,
+                                        siblings=_sibx, unit_present=True,
+                                        unit_vintage='named', flags_channel=None,
+                                        header_facts_scalar=False)
+                            if not _itx.body_emit:
+                                _census['dtor_reject_intent'] += 1
+                                continue
+                    except Exception as _edx:
+                        print("  [collect-#391-ERR] %s %s: %s" % (_rc, addr, _edx))
+                        continue
                 by_class[_rc].append({
                     'name': '%s::%s' % (_rc, _rm),
                     'method': _rm,
