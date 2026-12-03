@@ -56,6 +56,66 @@ def _exe_text_span(exe_path):
 
 
 
+# [N26/N27/N28 命名规则落地 2026-12-04 #390] 依据 docs/knowledge/naming_rules.md §1/§5。
+#   N26 硬错：析构器名禁用尺寸/地址序号后缀（~Cls_<digits>），dtor 必须 ~Cls。
+#   N27 advisory：占位名（todo/unknown 下划线包夹、slot_数字、裸 sub_地址）。
+#   N28 advisory：地址后缀名（_<hex>）必须留依据（name_note/source 含该 hex 或 地址/VA/0x）。
+#   开关：PAL3_CHECK_N26=0 / PAL3_CHECK_N27=0 / PAL3_CHECK_N28=0 分别关闭（默认全开）。
+_N26_RE = re.compile(r'^~[A-Za-z_]\w*_\d+$')
+_N27_RE = re.compile(r'(^|_)(todo|unknown)(_|$)|^slot_\d+$|^sub_[0-9A-Fa-f]{6,}$')
+_N28_RE = re.compile(r'_[0-9A-Fa-f]{3,}$')
+
+
+def _n28_has_addr_basis(name, entry):
+    """地址后缀名是否留了依据：name_note/source 含后缀 hex、地址/VA/0x。"""
+    basis = (str(entry.get('name_note') or '') + ' ' + str(entry.get('source') or '')).lower()
+    suffix = name.rsplit('_', 1)[-1].lower()
+    if ('0x' + suffix) in basis:
+        return True
+    if suffix in basis and ('addr' in basis or '地址' in basis or 'va' in basis):
+        return True
+    return False
+
+
+def naming_rule_checks(root):
+    """N26/N27/N28 命名规则检查（纯函数，供单测与主流程共用）。
+
+    返回 (n26_errors, n27_warnings, n28_warnings)；三开关分别读环境变量，默认开。
+    """
+    import glob as _gl
+    n26_on = os.environ.get('PAL3_CHECK_N26', '1') != '0'
+    n27_on = os.environ.get('PAL3_CHECK_N27', '1') != '0'
+    n28_on = os.environ.get('PAL3_CHECK_N28', '1') != '0'
+    errs, w27, w28 = [], [], []
+    if not (n26_on or n27_on or n28_on):
+        return errs, w27, w28
+    for fp in sorted(_gl.glob(os.path.join(root, 'data', 'annotations', 'structs', '*.json'))):
+        cls = os.path.basename(fp)[:-5]
+        try:
+            d = json.load(open(fp, encoding='utf-8'))
+        except Exception:
+            continue
+        entries = []
+        for addr, m in (d.get('methods') or {}).items():
+            if isinstance(m, dict):
+                entries.append((addr, m))
+        for off, m in (d.get('known_members') or {}).items():
+            if isinstance(m, dict):
+                entries.append((off, m))
+        for key, m in entries:
+            nm = str(m.get('name') or '')
+            if not nm:
+                continue
+            if n26_on and _N26_RE.match(nm):
+                errs.append('DATA:N26:%s:%s 析构器名禁用尺寸/地址序号后缀: %s (须 ~Cls + dtor flag + product_of)'
+                            % (cls, key, nm))
+            if n27_on and _N27_RE.search(nm):
+                w27.append('N27:%s:%s 占位名仍存: %s (naming_rules §1.3)' % (cls, key, nm))
+            if n28_on and _N28_RE.search(nm) and not _n28_has_addr_basis(nm, m):
+                w28.append('N28:%s:%s 地址后缀名缺依据: %s (naming_rules §1.1)' % (cls, key, nm))
+    return errs, w27, w28
+
+
 def is_nonsemantic_name(name, mangled=None):
     """N12 判据：占位/无语义方法名（命名铁律 2026-11-15）。
 
@@ -2815,6 +2875,14 @@ if __name__ == '__main__':
                 print(f"[vtable] 改进: {_old_u} → {_new_u} (update vtable_baseline.json)")
     except Exception as _vt_err:
         warnings.append(f'vtable check skipped: {_vt_err}')
+
+    # [N26/N27/N28 命名规则 2026-12-04 #390] N26 硬错；N27/N28 advisory（聚合打印，避免 500+ 行刷屏）
+    _n26_e, _n27_w, _n28_w = naming_rule_checks(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    errors.extend(_n26_e)
+    if _n27_w:
+        warnings.append('N27 占位名 advisory %d 条: %s' % (len(_n27_w), '; '.join(_n27_w[:5])))
+    if _n28_w:
+        warnings.append('N28 地址后缀名缺依据 advisory %d 条: %s' % (len(_n28_w), '; '.join(_n28_w[:5])))
 
     # [Holes] 结构洞段（2026-12-03 Human 拍板：只吃注解；默认 advisory）
     _holes_argv = [a for a in sys.argv[1:] if not a.startswith('-')]
