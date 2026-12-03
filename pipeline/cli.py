@@ -993,6 +993,41 @@ def cmd_probe(args):
             print("        确认后重锚：python3 pipeline/link_probe.py --rebaseline \"<理由>\"")
             sys.exit(link_rc if link_rc > 0 else 1)
 
+        # [Link 分类 2026-12-03] 把 unresolved 拆成五桶（crt_boundary / unit_not_linked /
+        # declared_undefined / signature_mismatch / engine_sdk_boundary），默认只报不判红；
+        # 判定边界与阈值待真实分布稳定后再接门禁（首版只做观测，见 #374 拆分）。
+        if '--skip-link' in args:
+            print("[Link] SKIPPED (--skip-link)：本次跳过链接层符号分类")
+        else:
+            _cls = os.path.join(_PROJECT_DIR, 'tools', 'link_unresolved_classify.py')
+            print("\n[Link] unresolved 五桶分类 (tools/link_unresolved_classify.py)...")
+            _r = subprocess.run([sys.executable, _cls], capture_output=True, text=True,
+                                encoding='utf-8', errors='replace')
+            if _r.returncode != 0:
+                print("[Link] WARN: classifier exited %d —— 跳过五桶摘要" % _r.returncode)
+            else:
+                try:
+                    import json as _json
+                    with open(os.path.join(_PROJECT_DIR, 'data/status/link_unresolved_buckets.json'),
+                              encoding='utf-8') as _f:
+                        _d = _json.load(_f)
+                    _b = _d.get('buckets') or {}
+                    _counts = {k: len(v) for k, v in _b.items()}
+                    print("[Link] buckets: " + " | ".join("%s %d" % (k, n) for k, n in _counts.items())
+                          + " = %d" % sum(_counts.values()))
+                    _gaps = _b.get('declared_undefined') or []
+                    if _gaps:
+                        print("[Link] 真缺口（声明未定义）前 10 条：")
+                        for _e in _gaps[:10]:
+                            print("        %-8s %s  (refs=%s)  %s"
+                                  % (_e.get('class') or '-', _e.get('method') or _e.get('symbol'),
+                                     _e.get('ref_sites'), _e.get('suggestion') or ''))
+                    _sig = _b.get('signature_mismatch') or []
+                    if _sig:
+                        print("[Link] 签名不匹配 %d 条（真问题，需对照 sig_model）" % len(_sig))
+                except Exception as _e:  # noqa: BLE001 - 观测段不应打断管线
+                    print("[Link] WARN: could not read buckets json: %s" % _e)
+
 
 def cmd_compile():
     """CMake configure (if needed) + ninja build with -k 0."""
