@@ -1,6 +1,6 @@
 {
-  "name": "20261126_191635",
-  "timestamp": "2026-11-30T14:35:17",
+  "name": "20261203_190203",
+  "timestamp": "2026-12-03T19:02:03.136927",
   "results": {
     "s1:pal3/src/Combat/CCBAI.h": {
       "status": "ok",
@@ -2210,6 +2210,11 @@
       "error_count": 0,
       "errors": []
     },
+    "s1:pal3/src/Misc/ScreenEffectRingNode.h": {
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
+    },
     "s1:pal3/src/Misc/ScreenFadeIn.h": {
       "status": "ok",
       "error_count": 0,
@@ -2526,11 +2531,6 @@
       "errors": []
     },
     "s1:pal3/src/Misc/UIObj.h": {
-      "status": "ok",
-      "error_count": 0,
-      "errors": []
-    },
-    "s1:pal3/src/Misc/UIPUSHBUTTON_STATE.h": {
       "status": "ok",
       "error_count": 0,
       "errors": []
@@ -3040,11 +3040,6 @@
       "error_count": 0,
       "errors": []
     },
-    "s1:pal3/src/Misc/gbOctreeNode.h": {
-      "status": "ok",
-      "error_count": 0,
-      "errors": []
-    },
     "s1:pal3/src/Misc/gbRenderEffect_D3D.h": {
       "status": "ok",
       "error_count": 0,
@@ -3416,6 +3411,11 @@
       "errors": []
     },
     "s1:pal3/src/Misc/tagControlThread.h": {
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
+    },
+    "s1:pal3/src/Misc/tagCpkAudioView.h": {
       "status": "ok",
       "error_count": 0,
       "errors": []
@@ -4044,30 +4044,9 @@
       "errors": []
     },
     "pal3/src/Combat/CCBAI.cpp": {
-      "status": "fail",
-      "error_count": 4,
-      "errors": [
-        {
-          "code": "C2143",
-          "msg": "syntax error : missing ')' before '<tag>::*'",
-          "line": 1297
-        },
-        {
-          "code": "C2059",
-          "msg": "syntax error : ')'",
-          "line": 1297
-        },
-        {
-          "code": "C2143",
-          "msg": "syntax error : missing ')' before '<tag>::*'",
-          "line": 1306
-        },
-        {
-          "code": "C2059",
-          "msg": "syntax error : ')'",
-          "line": 1306
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/Combat/CCBAIWindow.cpp": {
       "status": "ok",
@@ -4080,15 +4059,9 @@
       "errors": []
     },
     "pal3/src/Combat/CCBCamControl.cpp": {
-      "status": "fail",
-      "error_count": 1,
-      "errors": [
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'class gbRenderEffect *' to 'unsigned long'",
-          "line": 1097
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/Combat/CCBControl.cpp": {
       "status": "ok",
@@ -4132,52 +4105,42 @@
     },
     "pal3/src/Combat/CCBRoleState.cpp": {
       "status": "fail",
-      "error_count": 9,
+      "error_count": 7,
       "errors": [
         {
           "code": "C2440",
           "msg": "'type cast' : cannot convert from 'class UIWnd' to 'void (__cdecl ** )(class UIWnd *,unsigned long)'",
-          "line": 379
+          "line": 259
         },
         {
           "code": "C2440",
           "msg": "'type cast' : cannot convert from '' to 'int (__stdcall *)(struct HWND__ *,unsigned int,unsigned int,long)'",
-          "line": 2403
+          "line": 2274
         },
         {
           "code": "C2440",
           "msg": "'type cast' : cannot convert from '' to 'int (__stdcall *)(struct HWND__ *,unsigned int,unsigned int,long)'",
-          "line": 2419
+          "line": 2290
         },
         {
           "code": "C2440",
           "msg": "'type cast' : cannot convert from '' to 'int (__stdcall *)(struct HWND__ *,unsigned int,unsigned int,long)'",
-          "line": 2432
+          "line": 2303
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'unsigned char *' to 'char *'",
-          "line": 3351
+          "line": 3183
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'unsigned char *' to 'char *'",
-          "line": 3415
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'unsigned short *' to 'unsigned __int16 *'",
-          "line": 5025
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'unsigned short *' to 'unsigned __int16 *'",
-          "line": 5031
+          "line": 3247
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'unsigned char *' to 'char *'",
-          "line": 9979
+          "line": 9661
         }
       ]
     },
@@ -4188,8 +4151,23 @@
     },
     "pal3/src/Combat/CCBStage.cpp": {
       "status": "fail",
-      "error_count": 26,
+      "error_count": 36,
       "errors": [
+        {
+          "code": "C2440",
+          "msg": "'=' : cannot convert from 'const int' to 'enum ECBStageTask'",
+          "line": 1174
+        },
+        {
+          "code": "C2440",
+          "msg": "'=' : cannot convert from 'const int' to 'enum ECBStageTaskState'",
+          "line": 1175
+        },
+        {
+          "code": "C2440",
+          "msg": "'=' : cannot convert from 'const int' to 'enum ECBStageTaskState'",
+          "line": 1178
+        },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'unsigned char *' to 'char *'",
@@ -4207,149 +4185,164 @@
         },
         {
           "code": "C2440",
-          "msg": "'type cast' : cannot convert from 'int (__thiscall CCBStage::*)(int)' to 'unsigned long'",
-          "line": 2255
-        },
-        {
-          "code": "C2440",
           "msg": "'=' : cannot convert from 'unsigned char *' to 'char *'",
           "line": 2321
         },
         {
           "code": "C2440",
-          "msg": "'type cast' : cannot convert from 'void (__thiscall CCBStage::*)(int)' to 'unsigned long'",
-          "line": 2341
-        },
-        {
-          "code": "C2440",
-          "msg": "'type cast' : cannot convert from '' to 'unsigned int (__cdecl *)(class CCBStage *,int)'",
-          "line": 5255
-        },
-        {
-          "code": "C2440",
           "msg": "'=' : cannot convert from 'unsigned long' to 'unsigned int (__thiscall CCBStage::*)(class CCBStage *,int)'",
-          "line": 5259
+          "line": 5250
         },
         {
           "code": "C2440",
           "msg": "'type cast' : cannot convert from 'unsigned int (__thiscall CCBStage::*)(class CCBStage *,int)' to 'int'",
-          "line": 5261
+          "line": 5252
         },
         {
-          "code": "C2660",
-          "msg": "'ProcessKeyboard' : function does not take 6 parameters",
-          "line": 6580
+          "code": "C2440",
+          "msg": "'=' : cannot convert from 'int' to 'enum ECBStageTaskState'",
+          "line": 6500
         },
         {
-          "code": "C2664",
-          "msg": "'void __thiscall gbMatrixStack::Translate(struct gbVec3D &)' : cannot convert parameter 1 from 'struct gbVec3D *' to 'struct gbVec3D &'",
-          "line": 7465
+          "code": "C2227",
+          "msg": "left of '->ProcessKeyboard' must point to class/struct/union",
+          "line": 6563
+        },
+        {
+          "code": "C2440",
+          "msg": "'=' : cannot convert from 'unsigned int' to 'enum ECBStageTaskState'",
+          "line": 7002
+        },
+        {
+          "code": "C2440",
+          "msg": "'=' : cannot convert from 'unsigned long' to 'enum ECBStageTaskState'",
+          "line": 7238
         },
         {
           "code": "C2109",
           "msg": "subscript requires array or pointer type",
-          "line": 7468
-        },
-        {
-          "code": "C2664",
-          "msg": "'void __thiscall gbMatrix4::RightTranslate(struct gbVec3D &)' : cannot convert parameter 1 from 'struct gbVec3D *' to 'struct gbVec3D &'",
-          "line": 7737
-        },
-        {
-          "code": "C2143",
-          "msg": "syntax error : missing ',' before '*'",
-          "line": 7935
-        },
-        {
-          "code": "C2059",
-          "msg": "syntax error : '*'",
-          "line": 7935
+          "line": 7448
         },
         {
           "code": "C2440",
-          "msg": "'type cast' : cannot convert from '' to 'struct gbVec3D *(__cdecl *)(struct gbVec3D *)'",
-          "line": 7935
+          "msg": "'type cast' : cannot convert from '' to 'struct gbVec3D *(__cdecl *)(struct gbVec3D *,struct gbOBBox *)'",
+          "line": 7905
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'unsigned long [3]' to 'int *'",
-          "line": 8101
+          "line": 8070
+        },
+        {
+          "code": "C2440",
+          "msg": "'=' : cannot convert from 'int' to 'enum ECBStageTaskState'",
+          "line": 8114
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'unsigned long [3]' to 'int *'",
-          "line": 8222
+          "line": 8169
         },
         {
           "code": "C2440",
-          "msg": "'type cast' : cannot convert from 'int (__thiscall CCBStage::*)(int)' to 'char'",
-          "line": 8354
+          "msg": "'=' : cannot convert from 'int' to 'enum ECBStageTaskState'",
+          "line": 8199
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'int (__cdecl *)(char *,int)' to 'int (__thiscall CCBStage::*)(int)'",
-          "line": 8366
-        },
-        {
-          "code": "C2440",
-          "msg": "'type cast' : cannot convert from 'int (__thiscall CCBStage::*)(int)' to 'char'",
-          "line": 8369
+          "line": 8306
         },
         {
           "code": "C2064",
           "msg": "term does not evaluate to a function",
-          "line": 8644
+          "line": 8584
+        },
+        {
+          "code": "C2440",
+          "msg": "'=' : cannot convert from 'unsigned long' to 'enum ECBStageTaskState'",
+          "line": 8711
+        },
+        {
+          "code": "C2440",
+          "msg": "'=' : cannot convert from 'unsigned long' to 'enum ECBStageTaskState'",
+          "line": 8928
+        },
+        {
+          "code": "C2440",
+          "msg": "'=' : cannot convert from 'unsigned long' to 'enum ECBStageTaskState'",
+          "line": 9127
+        },
+        {
+          "code": "C2440",
+          "msg": "'=' : cannot convert from 'unsigned long' to 'enum ECBStageTaskState'",
+          "line": 9177
+        },
+        {
+          "code": "C2440",
+          "msg": "'=' : cannot convert from 'unsigned long' to 'enum ECBStageTaskState'",
+          "line": 9280
+        },
+        {
+          "code": "C2440",
+          "msg": "'=' : cannot convert from 'unsigned long' to 'enum ECBStageTaskState'",
+          "line": 9357
+        },
+        {
+          "code": "C2440",
+          "msg": "'=' : cannot convert from 'unsigned long' to 'enum ECBStageTaskState'",
+          "line": 9364
+        },
+        {
+          "code": "C2440",
+          "msg": "'=' : cannot convert from 'unsigned long' to 'enum ECBStageTaskState'",
+          "line": 9477
+        },
+        {
+          "code": "C2440",
+          "msg": "'=' : cannot convert from 'unsigned long' to 'enum ECBStageTaskState'",
+          "line": 9553
+        },
+        {
+          "code": "C2440",
+          "msg": "'=' : cannot convert from 'unsigned long' to 'enum ECBStageTaskState'",
+          "line": 9560
         },
         {
           "code": "C2065",
           "msg": "'aWd' : undeclared identifier",
-          "line": 10325
+          "line": 10073
+        },
+        {
+          "code": "C2653",
+          "msg": "'UISystem' : is not a class or namespace name",
+          "line": 10253
+        },
+        {
+          "code": "C2660",
+          "msg": "'Destroy' : function does not take 1 parameters",
+          "line": 10253
         },
         {
           "code": "C2065",
           "msg": "'aWe' : undeclared identifier",
-          "line": 10539
+          "line": 10264
         },
         {
-          "code": "C2660",
-          "msg": "'CheckActionValid' : function does not take 1 parameters",
-          "line": 11985
-        },
-        {
-          "code": "C1903",
-          "msg": "unable to recover from previous error(s); stopping compilation",
-          "line": 11985
+          "code": "C2440",
+          "msg": "'=' : cannot convert from 'unsigned long' to 'enum ECBStageTaskState'",
+          "line": 10710
         }
       ]
     },
     "pal3/src/Combat/CCBStageCam.cpp": {
       "status": "fail",
-      "error_count": 5,
+      "error_count": 1,
       "errors": [
-        {
-          "code": "C2660",
-          "msg": "'UpdateCamera' : function does not take 0 parameters",
-          "line": 122
-        },
-        {
-          "code": "C2227",
-          "msg": "left of '->CCCTData' must point to class/struct/union",
-          "line": 569
-        },
-        {
-          "code": "C2653",
-          "msg": "'CCCTData' : is not a class or namespace name",
-          "line": 569
-        },
         {
           "code": "C2512",
           "msg": "'RoleCamera' : no appropriate default constructor available",
-          "line": 2001
-        },
-        {
-          "code": "C2059",
-          "msg": "syntax error : ')'",
-          "line": 2233
+          "line": 2002
         }
       ]
     },
@@ -4370,17 +4363,17 @@
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'void *' to 'class gbVisNode *'",
-          "line": 1306
+          "line": 1299
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'char *' to 'unsigned long'",
-          "line": 1697
+          "line": 1690
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'void *' to 'unsigned long'",
-          "line": 1783
+          "line": 1776
         }
       ]
     },
@@ -4391,62 +4384,47 @@
     },
     "pal3/src/Combat/CCBSystem.cpp": {
       "status": "fail",
-      "error_count": 11,
+      "error_count": 8,
       "errors": [
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'int' to 'class C3DSpark *'",
-          "line": 1331
-        },
-        {
-          "code": "C2661",
-          "msg": "'CCBSystem::CCBSystem' : no overloaded function takes 2 parameters",
-          "line": 1430
-        },
-        {
-          "code": "C2661",
-          "msg": "'CCBSystem::CCBSystem' : no overloaded function takes 2 parameters",
-          "line": 1444
-        },
         {
           "code": "C2664",
           "msg": "'EditorUpdate' : cannot convert parameter 1 from 'class CCBStage *' to 'float'",
-          "line": 1668
+          "line": 1662
         },
         {
           "code": "C2065",
           "msg": "'aPal3CombatSyst' : undeclared identifier",
-          "line": 2974
+          "line": 2968
         },
         {
           "code": "C2446",
           "msg": "'!=' : no conversion from 'int (__thiscall CCBSystem::*)(int,class tagCmdData *)' to 'int (__cdecl *)(class CCBSystem *,int,class tagCmdData *)'",
-          "line": 2991
+          "line": 2985
         },
         {
           "code": "C2040",
           "msg": "'!=' : 'int (__cdecl *)(class CCBSystem *,int,class tagCmdData *)' differs in levels of indirection from 'int (__thiscall CCBSystem::*)(int,class tagCmdData *)'",
-          "line": 2991
+          "line": 2985
         },
         {
           "code": "C2446",
           "msg": "'==' : no conversion from 'int (__thiscall CCBSystem::*)(void)' to 'int (__cdecl *)(class CCBSystem *)'",
-          "line": 3011
+          "line": 3005
         },
         {
           "code": "C2040",
           "msg": "'==' : 'int (__cdecl *)(class CCBSystem *)' differs in levels of indirection from 'int (__thiscall CCBSystem::*)(void)'",
-          "line": 3011
+          "line": 3005
         },
         {
           "code": "C2276",
           "msg": "'!' : illegal operation on bound member function expression",
-          "line": 3011
+          "line": 3005
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'unsigned char *' to 'char *'",
-          "line": 3017
+          "line": 3011
         }
       ]
     },
@@ -4456,15 +4434,9 @@
       "errors": []
     },
     "pal3/src/Combat/CUtil.cpp": {
-      "status": "fail",
-      "error_count": 1,
-      "errors": [
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'int' to 'char *'",
-          "line": 168
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/Combat/Combat.cpp": {
       "status": "ok",
@@ -4478,17 +4450,17 @@
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'unsigned long [5]' to 'unsigned int *'",
-          "line": 746
+          "line": 747
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'unsigned long [5]' to 'unsigned int *'",
-          "line": 758
+          "line": 759
         },
         {
           "code": "C2065",
           "msg": "'index_0' : undeclared identifier",
-          "line": 1045
+          "line": 1046
         }
       ]
     },
@@ -4524,7 +4496,7 @@
     },
     "pal3/src/Effect/CEffMgr.cpp": {
       "status": "fail",
-      "error_count": 5,
+      "error_count": 4,
       "errors": [
         {
           "code": "C2440",
@@ -4545,11 +4517,6 @@
           "code": "C2070",
           "msg": "illegal sizeof operand",
           "line": 970
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'int' to 'class CEffModel *'",
-          "line": 1366
         }
       ]
     },
@@ -4651,57 +4618,57 @@
         {
           "code": "C2259",
           "msg": "'IDirectInputDevice8A' : cannot instantiate abstract class due to following members:",
-          "line": 789
+          "line": 790
         },
         {
           "code": "C2259",
           "msg": "'IDirectInputDevice8A' : cannot instantiate abstract class due to following members:",
-          "line": 789
+          "line": 790
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'class GRPinput *const ' to 'unsigned long'",
-          "line": 800
+          "line": 801
         },
         {
           "code": "C2678",
           "msg": "binary '==' : no operator defined which takes a left-hand operand of type 'struct IDirectInputDevice8A' (or there is no acceptable conversion)",
-          "line": 826
+          "line": 827
         },
         {
           "code": "C2259",
           "msg": "'IDirectInputDevice8A' : cannot instantiate abstract class due to following members:",
-          "line": 829
+          "line": 830
         },
         {
           "code": "C2440",
           "msg": "'type cast' : cannot convert from 'int' to 'struct IDirectInputDevice8A'",
-          "line": 829
+          "line": 830
         },
         {
           "code": "C2664",
           "msg": "'int __thiscall gbRay::IsColTriangle(struct gbVec3D &,struct gbVec3D &,struct gbVec3D &,struct gbVec3D &)' : cannot convert parameter 2 from 'struct gbVec3D *' to 'struct gbVec3D &'",
-          "line": 1697
+          "line": 1698
         },
         {
           "code": "C2440",
           "msg": "'type cast' : cannot convert from 'struct IDirectInput8A' to 'void (__cdecl *)(class GRPinput *,int,int,unsigned long)'",
-          "line": 1788
+          "line": 1789
         },
         {
           "code": "C2440",
           "msg": "'type cast' : cannot convert from 'struct IDirectInput8A' to 'void (__cdecl *)(class GRPinput *,int,int,unsigned long)'",
-          "line": 1803
+          "line": 1804
         },
         {
           "code": "C2440",
           "msg": "'type cast' : cannot convert from 'struct IDirectInput8A' to 'void (__cdecl *)(class GRPinput *,int,int,unsigned long)'",
-          "line": 1838
+          "line": 1839
         },
         {
           "code": "C2440",
           "msg": "'type cast' : cannot convert from 'struct IDirectInput8A' to 'void (__cdecl *)(class GRPinput *,int,int,unsigned long)'",
-          "line": 1853
+          "line": 1854
         }
       ]
     },
@@ -4738,112 +4705,107 @@
     },
     "pal3/src/GameBase/PAL3.cpp": {
       "status": "fail",
-      "error_count": 21,
+      "error_count": 20,
       "errors": [
         {
           "code": "C2440",
-          "msg": "'=' : cannot convert from 'void *' to 'struct HWND__ *'",
-          "line": 223
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'int' to 'class CameraCtrl *'",
-          "line": 386
-        },
-        {
-          "code": "C2065",
-          "msg": "'Update_53' : undeclared identifier",
-          "line": 610
-        },
-        {
-          "code": "C2440",
           "msg": "'=' : cannot convert from 'class RoleSystem *' to 'unsigned long'",
-          "line": 793
+          "line": 797
         },
         {
           "code": "C2109",
           "msg": "subscript requires array or pointer type",
-          "line": 798
-        },
-        {
-          "code": "C2664",
-          "msg": "'crt_sub_005415C0' : cannot convert parameter 1 from 'class UIQuadManager *' to 'class gbRefObject ** '",
-          "line": 1198
+          "line": 802
         },
         {
           "code": "C2440",
           "msg": "'type cast' : cannot convert from 'float' to 'void *'",
-          "line": 1218
+          "line": 1222
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'int (__stdcall *)(struct HWND__ *,unsigned int,unsigned int,long)' to 'long (__stdcall *)(struct HWND__ *,unsigned int,unsigned int,long)'",
-          "line": 1268
+          "line": 1272
+        },
+        {
+          "code": "C2660",
+          "msg": "'ReadSectionAsInt' : function does not take 4 parameters",
+          "line": 1288
+        },
+        {
+          "code": "C2660",
+          "msg": "'ReadSectionAsInt' : function does not take 4 parameters",
+          "line": 1289
+        },
+        {
+          "code": "C2660",
+          "msg": "'ReadSectionAsInt' : function does not take 4 parameters",
+          "line": 1290
+        },
+        {
+          "code": "C2660",
+          "msg": "'ReadSectionAsInt' : function does not take 4 parameters",
+          "line": 1291
+        },
+        {
+          "code": "C2660",
+          "msg": "'ReadSectionAsInt' : function does not take 4 parameters",
+          "line": 1292
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'unsigned int' to 'struct HWND__ *'",
-          "line": 1317
+          "line": 1321
+        },
+        {
+          "code": "C2660",
+          "msg": "'ReadSectionAsInt' : function does not take 4 parameters",
+          "line": 1427
+        },
+        {
+          "code": "C2660",
+          "msg": "'ReadSectionAsInt' : function does not take 4 parameters",
+          "line": 1457
         },
         {
           "code": "C2102",
           "msg": "'&' requires l-value",
-          "line": 1465
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'unsigned char *' to 'unsigned __int8 *'",
-          "line": 1701
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'unsigned char *' to 'unsigned __int8 *'",
-          "line": 1722
+          "line": 1469
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'char []' to 'unsigned long'",
-          "line": 2276
+          "line": 2429
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'void *[5]' to 'unsigned long'",
-          "line": 2277
+          "line": 2430
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'char *' to 'char'",
-          "line": 2290
+          "line": 2443
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'int' to 'char *'",
-          "line": 3079
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'int' to 'char *'",
-          "line": 3084
+          "line": 3238
         },
         {
           "code": "C2297",
           "msg": "'*' : illegal, right operand has type 'char *'",
-          "line": 3094
+          "line": 3253
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'int' to 'char *'",
-          "line": 3127
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'int' to 'char *'",
-          "line": 3132
+          "line": 3286
         },
         {
           "code": "C2297",
           "msg": "'*' : illegal, right operand has type 'char *'",
-          "line": 3142
+          "line": 3301
         }
       ]
     },
@@ -4915,20 +4877,9 @@
       "errors": []
     },
     "pal3/src/Misc/AStarPathFinder.cpp": {
-      "status": "fail",
-      "error_count": 2,
-      "errors": [
-        {
-          "code": "C2556",
-          "msg": "'unsigned __int8 __thiscall AStarPathFinder::GetHeuristicIdx(int,int)' : overloaded function differs only by return type from 'unsigned char __thiscall AStarPathFinder::GetHeuristicIdx(int,int)'",
-          "line": 147
-        },
-        {
-          "code": "C2371",
-          "msg": "'GetHeuristicIdx' : redefinition; different basic types",
-          "line": 147
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/Misc/ArcLocaleRole.cpp": {
       "status": "ok",
@@ -4952,22 +4903,17 @@
     },
     "pal3/src/Misc/Array.cpp": {
       "status": "fail",
-      "error_count": 3,
+      "error_count": 2,
       "errors": [
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'unsigned long' to 'class NPC *'",
-          "line": 534
+          "line": 535
         },
         {
           "code": "C2297",
           "msg": "'+=' : illegal, right operand has type 'class ScriptSystem *'",
-          "line": 944
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'const int' to 'class NPC *'",
-          "line": 1351
+          "line": 945
         }
       ]
     },
@@ -4998,85 +4944,99 @@
     },
     "pal3/src/Misc/CCBUICtrl.cpp": {
       "status": "fail",
-      "error_count": 10,
+      "error_count": 17,
       "errors": [
         {
           "code": "C2664",
           "msg": "'CreateUIObj' : cannot convert parameter 1 from 'int *' to 'class CCBUI ** '",
-          "line": 619
+          "line": 625
         },
         {
           "code": "C2059",
           "msg": "syntax error : ')'",
-          "line": 630
+          "line": 636
+        },
+        {
+          "code": "C2440",
+          "msg": "'type cast' : cannot convert from '' to 'int (__stdcall *)(struct HWND__ *,unsigned int,unsigned int,long)'",
+          "line": 878
+        },
+        {
+          "code": "C2440",
+          "msg": "'type cast' : cannot convert from '' to 'int (__stdcall *)(struct HWND__ *,unsigned int,unsigned int,long)'",
+          "line": 899
+        },
+        {
+          "code": "C2440",
+          "msg": "'type cast' : cannot convert from '' to 'int (__stdcall *)(struct HWND__ *,unsigned int,unsigned int,long)'",
+          "line": 922
         },
         {
           "code": "C2059",
           "msg": "syntax error : ')'",
-          "line": 819
+          "line": 984
+        },
+        {
+          "code": "C2440",
+          "msg": "'type cast' : cannot convert from '' to 'int (__stdcall *)(struct HWND__ *,unsigned int,unsigned int,long)'",
+          "line": 992
+        },
+        {
+          "code": "C2440",
+          "msg": "'type cast' : cannot convert from '' to 'int (__stdcall *)(struct HWND__ *,unsigned int,unsigned int,long)'",
+          "line": 1009
+        },
+        {
+          "code": "C2065",
+          "msg": "'aPal3CombatSyst' : undeclared identifier",
+          "line": 1052
+        },
+        {
+          "code": "C2059",
+          "msg": "syntax error : ')'",
+          "line": 1060
         },
         {
           "code": "C2065",
           "msg": "'index_0' : undeclared identifier",
-          "line": 1196
+          "line": 1437
         },
         {
           "code": "C2664",
           "msg": "'void (struct HWND__ *,unsigned int,unsigned int,long)' : cannot convert parameter 1 from 'void *' to 'struct HWND__ *'",
-          "line": 1548
+          "line": 1789
         },
         {
           "code": "C2664",
           "msg": "'SendMessageA' : cannot convert parameter 1 from 'void *' to 'struct HWND__ *'",
-          "line": 1675
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'struct HWND__ *' to 'unsigned long'",
-          "line": 1922
+          "line": 1916
         },
         {
           "code": "C2059",
           "msg": "syntax error : ')'",
-          "line": 1985
+          "line": 2226
+        },
+        {
+          "code": "C2664",
+          "msg": "'SendWindowMessage' : cannot convert parameter 1 from 'class CCBUICtrl *' to 'struct HWND__ *'",
+          "line": 2313
+        },
+        {
+          "code": "C2664",
+          "msg": "'SendWindowMessage' : cannot convert parameter 1 from 'class CCBUICtrl *' to 'struct HWND__ *'",
+          "line": 2315
         },
         {
           "code": "C2664",
           "msg": "'FormatCombatBuffer' : cannot convert parameter 1 from 'class CCBUICtrl *' to 'struct HWND__ *'",
-          "line": 2165
-        },
-        {
-          "code": "C2660",
-          "msg": "'DlgProcCameraConfig' : function does not take 5 parameters",
-          "line": 2429
+          "line": 2468
         }
       ]
     },
     "pal3/src/Misc/CCBUIPanel.cpp": {
-      "status": "fail",
-      "error_count": 4,
-      "errors": [
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'const int' to 'int *'",
-          "line": 2432
-        },
-        {
-          "code": "C2065",
-          "msg": "'off_56B22C' : undeclared identifier",
-          "line": 2448
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'const int' to 'int *'",
-          "line": 2475
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'const int' to 'int *'",
-          "line": 2520
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/Misc/CEffAction.cpp": {
       "status": "ok",
@@ -5216,122 +5176,17 @@
     },
     "pal3/src/Misc/LineupUI.cpp": {
       "status": "fail",
-      "error_count": 23,
+      "error_count": 2,
       "errors": [
         {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 264
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 272
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 282
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 292
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 302
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 312
-        },
-        {
           "code": "C2664",
-          "msg": "'void (char *,unsigned long,unsigned long *,class LineupUI *,char *,unsigned long,int)' : cannot convert parameter 1 from 'unsigned char *' to 'char *'",
-          "line": 689
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (char *,int,int *,class LineupUI *)' : cannot convert parameter 1 from 'unsigned char *' to 'char *'",
-          "line": 723
-        },
-        {
-          "code": "C2440",
-          "msg": "'type cast' : cannot convert from 'class Parent_Data' to 'void (__cdecl *)(class Parent_Data ** ,int,unsigned long *,class LineupUI *)'",
-          "line": 752
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (char *,int,unsigned long *,class LineupUI *)' : cannot convert parameter 1 from 'unsigned char *' to 'char *'",
-          "line": 765
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (char *,int,int *,class LineupUI *)' : cannot convert parameter 1 from 'unsigned char *' to 'char *'",
-          "line": 790
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 2032
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 2044
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'const int' to 'int *'",
-          "line": 4219
+          "msg": "'void (char *,int,void ** ,class LineupUI *,unsigned long,int,int)' : cannot convert parameter 1 from 'unsigned char *' to 'char *'",
+          "line": 503
         },
         {
           "code": "C2065",
           "msg": "'off_56B794' : undeclared identifier",
-          "line": 4224
-        },
-        {
-          "code": "C2440",
-          "msg": "'type cast' : cannot convert from 'class Parent_Data' to 'void (__cdecl *)(class Parent_Data ** ,int,unsigned long *,class LineupUI *)'",
-          "line": 7267
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (char *,char *,class UIStatic *,class LineupUI *,char *,int,int)' : cannot convert parameter 1 from 'unsigned char *' to 'char *'",
-          "line": 7317
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (char *,char *,class UIStatic *,class LineupUI *,char *,int,unsigned int)' : cannot convert parameter 1 from 'unsigned char *' to 'char *'",
-          "line": 7355
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (char *,char *,class UIStatic *,class LineupUI *,char *,int,unsigned int)' : cannot convert parameter 1 from 'unsigned char *' to 'char *'",
-          "line": 7377
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (char *,char *,class UIStatic *,class LineupUI *,char *,int,unsigned int)' : cannot convert parameter 1 from 'unsigned char *' to 'char *'",
-          "line": 7399
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (char *,char *,class UIStatic *,class LineupUI *,char *,int,unsigned int)' : cannot convert parameter 1 from 'unsigned char *' to 'char *'",
-          "line": 7421
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (char *,char *,class UIStatic *,class LineupUI *,char *,int,unsigned int)' : cannot convert parameter 1 from 'unsigned char *' to 'char *'",
-          "line": 7439
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (char *,char *,class UIStatic *,class LineupUI *,char *,int,unsigned int)' : cannot convert parameter 1 from 'unsigned char *' to 'char *'",
-          "line": 7453
+          "line": 4245
         }
       ]
     },
@@ -5341,49 +5196,18 @@
       "errors": []
     },
     "pal3/src/Misc/MainEquipUI.cpp": {
-      "status": "fail",
-      "error_count": 2,
-      "errors": [
-        {
-          "code": "C2113",
-          "msg": "pointer can only be subtracted from another pointer",
-          "line": 1110
-        },
-        {
-          "code": "C2664",
-          "msg": "'int (char *,char *,unsigned long *,class MainEquipUI *,char *,int,int)' : cannot convert parameter 1 from 'unsigned char *' to 'char *'",
-          "line": 3760
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/Misc/MainPropUI.cpp": {
       "status": "fail",
-      "error_count": 5,
+      "error_count": 1,
       "errors": [
-        {
-          "code": "C2664",
-          "msg": "'void (char *,int,unsigned long *,class MainPropUI *)' : cannot convert parameter 1 from 'unsigned char *' to 'char *'",
-          "line": 104
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 895
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 902
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 1122
-        },
         {
           "code": "C2065",
           "msg": "'SceneMgr_FormatStatusCaption' : undeclared identifier",
-          "line": 1127
+          "line": 1110
         }
       ]
     },
@@ -5504,9 +5328,20 @@
       "errors": []
     },
     "pal3/src/Misc/PtrArray.cpp": {
-      "status": "ok",
-      "error_count": 0,
-      "errors": []
+      "status": "fail",
+      "error_count": 2,
+      "errors": [
+        {
+          "code": "C2440",
+          "msg": "'=' : cannot convert from 'unsigned long [5]' to 'int *'",
+          "line": 527
+        },
+        {
+          "code": "C2440",
+          "msg": "'=' : cannot convert from 'unsigned long [5]' to 'int *'",
+          "line": 533
+        }
+      ]
     },
     "pal3/src/Misc/PtrVec.cpp": {
       "status": "ok",
@@ -5514,77 +5349,30 @@
       "errors": []
     },
     "pal3/src/Misc/RenderTargetNode.cpp": {
-      "status": "fail",
-      "error_count": 6,
-      "errors": [
-        {
-          "code": "C2039",
-          "msg": "'_ParticleEffect_0' : is not a member of 'RenderTargetNode'",
-          "line": 18
-        },
-        {
-          "code": "C2673",
-          "msg": "'_ParticleEffect_0' : global functions do not have 'this' pointers",
-          "line": 22
-        },
-        {
-          "code": "C2227",
-          "msg": "left of '->RenderTarget' must point to class/struct/union",
-          "line": 22
-        },
-        {
-          "code": "C2653",
-          "msg": "'RenderTarget' : is not a class or namespace name",
-          "line": 22
-        },
-        {
-          "code": "C2673",
-          "msg": "'_ParticleEffect_0' : global functions do not have 'this' pointers",
-          "line": 24
-        },
-        {
-          "code": "C2673",
-          "msg": "'_ParticleEffect_0' : global functions do not have 'this' pointers",
-          "line": 25
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/Misc/RoleAtt.cpp": {
       "status": "fail",
-      "error_count": 4,
+      "error_count": 2,
       "errors": [
-        {
-          "code": "C2556",
-          "msg": "'int __thiscall RoleAtt::OnMessage(int,int,int)' : overloaded function differs only by return type from '__int32 __thiscall RoleAtt::OnMessage(int,int,int)'",
-          "line": 75
-        },
-        {
-          "code": "C2371",
-          "msg": "'OnMessage' : redefinition; different basic types",
-          "line": 75
-        },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'void (__cdecl ** )(class RoleAtt *,unsigned long)' to 'void (__cdecl ** )(unsigned long)'",
-          "line": 117
+          "line": 116
         },
         {
           "code": "C2197",
           "msg": "'void (__cdecl *)(unsigned long)' : too many actual parameters",
-          "line": 119
+          "line": 118
         }
       ]
     },
     "pal3/src/Misc/RoleCamera.cpp": {
-      "status": "fail",
-      "error_count": 1,
-      "errors": [
-        {
-          "code": "C2664",
-          "msg": "'SetListenerOrientation' : cannot convert parameter 1 from 'struct gbVec3D *' to 'struct gbVec3D &'",
-          "line": 174
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/Misc/RoleCameraCtrl.cpp": {
       "status": "ok",
@@ -5592,205 +5380,188 @@
       "errors": []
     },
     "pal3/src/Misc/RoleShadow.cpp": {
-      "status": "fail",
-      "error_count": 1,
-      "errors": [
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 126
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/Misc/RoleStatePanel.cpp": {
-      "status": "fail",
-      "error_count": 1,
-      "errors": [
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'char [8]' to 'unsigned long *'",
-          "line": 777
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/Misc/SaleUI.cpp": {
       "status": "fail",
-      "error_count": 35,
+      "error_count": 34,
       "errors": [
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'int' to 'int *'",
-          "line": 301
+          "line": 296
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'int' to 'int *'",
-          "line": 303
+          "line": 298
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'unsigned long' to 'unsigned long *'",
-          "line": 768
+          "line": 752
         },
         {
-          "code": "C2297",
-          "msg": "'*' : illegal, right operand has type 'unsigned long *'",
-          "line": 771
+          "code": "C2107",
+          "msg": "illegal index, indirection not allowed",
+          "line": 755
         },
         {
-          "code": "C2297",
-          "msg": "'*' : illegal, right operand has type 'unsigned long *'",
-          "line": 772
+          "code": "C2102",
+          "msg": "'&' requires l-value",
+          "line": 755
         },
         {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 793
+          "code": "C2107",
+          "msg": "illegal index, indirection not allowed",
+          "line": 756
         },
         {
-          "code": "C2440",
-          "msg": "'type cast' : cannot convert from 'class Parent_Data' to 'void (__cdecl *)(class Parent_Data ** ,int,unsigned long *,class SaleUI *)'",
-          "line": 803
+          "code": "C2102",
+          "msg": "'&' requires l-value",
+          "line": 756
         },
         {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 805
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 818
-        },
-        {
-          "code": "C2440",
-          "msg": "'type cast' : cannot convert from 'class Parent_Data' to 'void (__cdecl *)(class Parent_Data ** ,int,unsigned long *,class SaleUI *)'",
-          "line": 828
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 830
-        },
-        {
-          "code": "C2440",
-          "msg": "'type cast' : cannot convert from 'class Parent_Data' to 'void (__cdecl *)(class Parent_Data ** ,int,unsigned long *,class SaleUI *)'",
-          "line": 853
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 855
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 868
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 879
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 902
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 923
+          "code": "C2110",
+          "msg": "cannot add two pointers",
+          "line": 757
         },
         {
           "code": "C2664",
           "msg": "'CreateFromTemplate' : cannot convert parameter 2 from 'unsigned long *' to 'int'",
-          "line": 1102
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (float *,int,char *,class SaleUI *)' : cannot convert parameter 3 from 'unsigned char *' to 'char *'",
-          "line": 1572
+          "line": 1061
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'unsigned long' to 'unsigned long *'",
-          "line": 9267
+          "line": 8965
         },
         {
           "code": "C2446",
           "msg": "'>=' : no conversion from 'const int' to 'unsigned long *'",
-          "line": 9269
+          "line": 8967
         },
         {
           "code": "C2040",
           "msg": "'>=' : 'unsigned long *' differs in levels of indirection from 'const int'",
-          "line": 9269
+          "line": 8967
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'unsigned long' to 'unsigned long *'",
-          "line": 9585
+          "line": 9274
+        },
+        {
+          "code": "C2107",
+          "msg": "illegal index, indirection not allowed",
+          "line": 9275
         },
         {
           "code": "C2110",
           "msg": "cannot add two pointers",
-          "line": 9586
+          "line": 9277
+        },
+        {
+          "code": "C2110",
+          "msg": "cannot add two pointers",
+          "line": 9281
         },
         {
           "code": "C2107",
           "msg": "illegal index, indirection not allowed",
-          "line": 9596
+          "line": 9285
         },
         {
           "code": "C2446",
           "msg": "'==' : no conversion from 'const char ** ' to 'const char *'",
-          "line": 9596
+          "line": 9285
         },
         {
           "code": "C2040",
           "msg": "'==' : 'const char *' differs in levels of indirection from 'const char ** '",
-          "line": 9596
+          "line": 9285
         },
         {
           "code": "C2107",
           "msg": "illegal index, indirection not allowed",
-          "line": 9600
+          "line": 9289
         },
         {
           "code": "C2446",
           "msg": "'==' : no conversion from 'const char ** ' to 'const char *'",
-          "line": 9600
+          "line": 9289
         },
         {
           "code": "C2040",
           "msg": "'==' : 'const char *' differs in levels of indirection from 'const char ** '",
-          "line": 9600
+          "line": 9289
         },
         {
           "code": "C2107",
           "msg": "illegal index, indirection not allowed",
-          "line": 9604
+          "line": 9293
         },
         {
           "code": "C2446",
           "msg": "'==' : no conversion from 'const char ** ' to 'const char *'",
-          "line": 9604
+          "line": 9293
         },
         {
           "code": "C2040",
           "msg": "'==' : 'const char *' differs in levels of indirection from 'const char ** '",
-          "line": 9604
+          "line": 9293
+        },
+        {
+          "code": "C2110",
+          "msg": "cannot add two pointers",
+          "line": 9299
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'unsigned long' to 'unsigned long *'",
-          "line": 9761
+          "line": 9442
+        },
+        {
+          "code": "C2107",
+          "msg": "illegal index, indirection not allowed",
+          "line": 9443
         },
         {
           "code": "C2110",
           "msg": "cannot add two pointers",
-          "line": 9762
+          "line": 9445
+        },
+        {
+          "code": "C2110",
+          "msg": "cannot add two pointers",
+          "line": 9446
+        },
+        {
+          "code": "C2110",
+          "msg": "cannot add two pointers",
+          "line": 9447
+        },
+        {
+          "code": "C2110",
+          "msg": "cannot add two pointers",
+          "line": 9448
+        },
+        {
+          "code": "C2110",
+          "msg": "cannot add two pointers",
+          "line": 9449
+        },
+        {
+          "code": "C2110",
+          "msg": "cannot add two pointers",
+          "line": 9450
         }
       ]
     },
@@ -5824,6 +5595,11 @@
       "error_count": 0,
       "errors": []
     },
+    "pal3/src/Misc/ScreenEffectRingNode.cpp": {
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
+    },
     "pal3/src/Misc/ScriptPoolPage.cpp": {
       "status": "ok",
       "error_count": 0,
@@ -5831,147 +5607,127 @@
     },
     "pal3/src/Misc/ScriptVM.cpp": {
       "status": "fail",
-      "error_count": 28,
+      "error_count": 24,
       "errors": [
         {
           "code": "C2660",
           "msg": "'_ftol' : function does not take 0 parameters",
-          "line": 355
+          "line": 318
         },
         {
           "code": "C2660",
           "msg": "'_ftol' : function does not take 0 parameters",
-          "line": 364
+          "line": 327
         },
         {
           "code": "C2109",
           "msg": "subscript requires array or pointer type",
-          "line": 385
+          "line": 348
         },
         {
           "code": "C2109",
           "msg": "subscript requires array or pointer type",
-          "line": 386
+          "line": 349
         },
         {
           "code": "C2109",
           "msg": "subscript requires array or pointer type",
-          "line": 389
+          "line": 352
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'class RoleSystem *' to 'unsigned long'",
-          "line": 431
+          "line": 394
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'class RoleSystem *' to 'unsigned long'",
-          "line": 480
+          "line": 443
         },
         {
           "code": "C2100",
           "msg": "illegal indirection",
-          "line": 774
+          "line": 735
         },
         {
           "code": "C2664",
           "msg": "'CmdUpdateRolePath' : cannot convert parameter 1 from 'unsigned long' to 'float *'",
-          "line": 797
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 817
-        },
-        {
-          "code": "C2106",
-          "msg": "'=' : left operand must be l-value",
-          "line": 817
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 824
-        },
-        {
-          "code": "C2106",
-          "msg": "'=' : left operand must be l-value",
-          "line": 824
+          "line": 758
         },
         {
           "code": "C2660",
           "msg": "'StartPathMove' : function does not take 7 parameters",
-          "line": 1081
+          "line": 1042
         },
         {
           "code": "C2660",
           "msg": "'ExecuteOpcode' : function does not take 5 parameters",
-          "line": 1681
+          "line": 1642
         },
         {
           "code": "C2109",
           "msg": "subscript requires array or pointer type",
-          "line": 1893
+          "line": 1854
         },
         {
           "code": "C2109",
           "msg": "subscript requires array or pointer type",
-          "line": 1894
+          "line": 1855
         },
         {
           "code": "C2109",
           "msg": "subscript requires array or pointer type",
-          "line": 1898
+          "line": 1859
         },
         {
           "code": "C2109",
           "msg": "subscript requires array or pointer type",
-          "line": 1962
+          "line": 1923
         },
         {
           "code": "C2109",
           "msg": "subscript requires array or pointer type",
-          "line": 1963
+          "line": 1924
         },
         {
           "code": "C2109",
           "msg": "subscript requires array or pointer type",
-          "line": 1965
+          "line": 1926
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'class RoleSystem *' to 'unsigned long'",
-          "line": 2015
+          "line": 1976
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'class RoleSystem *' to 'unsigned long'",
-          "line": 2045
+          "line": 2006
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'class RoleSystem *' to 'unsigned long'",
-          "line": 2069
+          "line": 2030
         },
         {
           "code": "C2065",
           "msg": "'a4CCvd' : undeclared identifier",
-          "line": 2142
+          "line": 2103
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'int' to 'const char *'",
-          "line": 2142
+          "line": 2103
         },
         {
           "code": "C2065",
           "msg": "'a4C1Cvd' : undeclared identifier",
-          "line": 2144
+          "line": 2105
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'int' to 'const char *'",
-          "line": 2144
+          "line": 2105
         }
       ]
     },
@@ -6033,21 +5789,11 @@
     },
     "pal3/src/Misc/UIBigMap.cpp": {
       "status": "fail",
-      "error_count": 27,
+      "error_count": 16,
       "errors": [
         {
-          "code": "C2143",
-          "msg": "syntax error : missing ',' before '*'",
-          "line": 282
-        },
-        {
-          "code": "C2059",
-          "msg": "syntax error : '*'",
-          "line": 282
-        },
-        {
           "code": "C2440",
-          "msg": "'type cast' : cannot convert from '' to 'struct gbVec3D *(__cdecl *)(struct gbVec3D *)'",
+          "msg": "'type cast' : cannot convert from '' to 'struct gbVec3D *(__cdecl *)(struct gbVec3D *,struct gbVec3D *)'",
           "line": 282
         },
         {
@@ -6106,26 +5852,6 @@
           "line": 887
         },
         {
-          "code": "C2664",
-          "msg": "'void __thiscall gbMatrixStack::Translate(struct gbVec3D &)' : cannot convert parameter 1 from 'struct gbVec3D *' to 'struct gbVec3D &'",
-          "line": 904
-        },
-        {
-          "code": "C2664",
-          "msg": "'void __thiscall gbMatrixStack::Translate(struct gbVec3D &)' : cannot convert parameter 1 from 'struct gbVec3D *' to 'struct gbVec3D &'",
-          "line": 914
-        },
-        {
-          "code": "C2664",
-          "msg": "'void __thiscall gbMatrixStack::Translate(struct gbVec3D &)' : cannot convert parameter 1 from 'struct gbVec3D *' to 'struct gbVec3D &'",
-          "line": 928
-        },
-        {
-          "code": "C2664",
-          "msg": "'void __thiscall gbMatrixStack::Translate(struct gbVec3D &)' : cannot convert parameter 1 from 'struct gbVec3D *' to 'struct gbVec3D &'",
-          "line": 938
-        },
-        {
           "code": "C2109",
           "msg": "subscript requires array or pointer type",
           "line": 943
@@ -6142,33 +5868,8 @@
         },
         {
           "code": "C2664",
-          "msg": "'void __thiscall gbMatrixStack::Translate(struct gbVec3D &)' : cannot convert parameter 1 from 'struct gbVec3D *' to 'struct gbVec3D &'",
-          "line": 977
-        },
-        {
-          "code": "C2664",
-          "msg": "'void __thiscall gbMatrixStack::Translate(struct gbVec3D &)' : cannot convert parameter 1 from 'struct gbVec3D *' to 'struct gbVec3D &'",
-          "line": 1047
-        },
-        {
-          "code": "C2664",
-          "msg": "'void __thiscall gbMatrixStack::Translate(struct gbVec3D &)' : cannot convert parameter 1 from 'struct gbVec3D *' to 'struct gbVec3D &'",
-          "line": 1053
-        },
-        {
-          "code": "C2664",
-          "msg": "'void __thiscall gbMatrixStack::Translate(struct gbVec3D &)' : cannot convert parameter 1 from 'struct gbVec3D *' to 'struct gbVec3D &'",
-          "line": 1061
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 1603
-        },
-        {
-          "code": "C2664",
           "msg": "'void (int *,unsigned long)' : cannot convert parameter 1 from 'long *' to 'int *'",
-          "line": 1801
+          "line": 1808
         }
       ]
     },
@@ -6179,27 +5880,27 @@
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'long' to 'enum UIButton::UIBUTTON_STATE'",
-          "line": 103
+          "line": 99
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from '__int64' to 'enum UIButton::UIBUTTON_STATE'",
-          "line": 190
+          "line": 186
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from '__int64' to 'enum UIButton::UIBUTTON_STATE'",
-          "line": 215
+          "line": 211
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from '__int64' to 'enum UIButton::UIBUTTON_STATE'",
-          "line": 244
+          "line": 240
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'unsigned int' to 'enum UIButton::UIBUTTON_STATE'",
-          "line": 270
+          "line": 266
         }
       ]
     },
@@ -6215,17 +5916,12 @@
     },
     "pal3/src/Misc/UIEmote.cpp": {
       "status": "fail",
-      "error_count": 2,
+      "error_count": 1,
       "errors": [
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'unsigned long [23]' to 'long *'",
-          "line": 150
-        },
-        {
-          "code": "C2661",
-          "msg": "'UIEmote::UIEmote' : no overloaded function takes 2 parameters",
-          "line": 242
+          "line": 144
         }
       ]
     },
@@ -6241,80 +5937,64 @@
     },
     "pal3/src/Misc/UIGameFrm.cpp": {
       "status": "fail",
-      "error_count": 12,
+      "error_count": 10,
       "errors": [
-        {
-          "code": "C2664",
-          "msg": "'void (char *)' : cannot convert parameter 1 from 'unsigned char *' to 'char *'",
-          "line": 220
-        },
-        {
-          "code": "C2664",
-          "msg": "'int (char *,int,int)' : cannot convert parameter 1 from 'unsigned char *' to 'char *'",
-          "line": 281
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (char *)' : cannot convert parameter 1 from 'unsigned char *' to 'char *'",
-          "line": 308
-        },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'class UIScenePanel *' to 'class CCBUI *'",
-          "line": 558
+          "line": 565
         },
         {
           "code": "C2039",
           "msg": "'UIScenePanel' : is not a member of 'CCBUI'",
-          "line": 561
+          "line": 568
         },
         {
           "code": "C2039",
           "msg": "'UIScenePanel' : is not a member of 'CCBUI'",
-          "line": 561
+          "line": 568
         },
         {
           "code": "C2653",
           "msg": "'UIScenePanel' : is not a class or namespace name",
-          "line": 561
+          "line": 568
         },
         {
           "code": "C2039",
           "msg": "'UIScenePanel' : is not a member of 'CCBUI'",
-          "line": 561
+          "line": 568
         },
         {
           "code": "C2059",
           "msg": "syntax error : ')'",
-          "line": 568
+          "line": 575
         },
         {
           "code": "C2440",
           "msg": "'type cast' : cannot convert from 'class MiniGame3' to 'class CCBUI *'",
-          "line": 653
+          "line": 660
         },
         {
           "code": "C2451",
           "msg": "conditional expression of type 'class MiniGame3' is illegal",
-          "line": 666
+          "line": 673
         },
         {
           "code": "C2440",
           "msg": "'type cast' : cannot convert from 'class MiniGame3' to 'class CCBUI *'",
-          "line": 668
+          "line": 675
+        },
+        {
+          "code": "C2440",
+          "msg": "'=' : cannot convert from 'char *' to 'unsigned long *'",
+          "line": 739
         }
       ]
     },
     "pal3/src/Misc/UIGameOver.cpp": {
-      "status": "fail",
-      "error_count": 1,
-      "errors": [
-        {
-          "code": "C2113",
-          "msg": "pointer can only be subtracted from another pointer",
-          "line": 255
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/Misc/UILoadingFrm.cpp": {
       "status": "ok",
@@ -6327,15 +6007,9 @@
       "errors": []
     },
     "pal3/src/Misc/UIParabolaCtrl.cpp": {
-      "status": "fail",
-      "error_count": 1,
-      "errors": [
-        {
-          "code": "C2440",
-          "msg": "'type cast' : cannot convert from 'class UIParabolaCtrl' to 'int'",
-          "line": 11
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/Misc/UIParticle.cpp": {
       "status": "ok",
@@ -6348,30 +6022,9 @@
       "errors": []
     },
     "pal3/src/Misc/UIPushButton.cpp": {
-      "status": "fail",
-      "error_count": 4,
-      "errors": [
-        {
-          "code": "C2660",
-          "msg": "'UIInitSystem' : function does not take 5 parameters",
-          "line": 654
-        },
-        {
-          "code": "C2660",
-          "msg": "'UIInitSystem' : function does not take 5 parameters",
-          "line": 662
-        },
-        {
-          "code": "C2660",
-          "msg": "'UIInitSystem' : function does not take 5 parameters",
-          "line": 675
-        },
-        {
-          "code": "C2660",
-          "msg": "'UIInitSystem' : function does not take 5 parameters",
-          "line": 683
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/Misc/UIRoleDialog.cpp": {
       "status": "ok",
@@ -6394,60 +6047,9 @@
       "errors": []
     },
     "pal3/src/Misc/UISceneFrm.cpp": {
-      "status": "fail",
-      "error_count": 10,
-      "errors": [
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'const int' to 'enum UIButton::UIBUTTON_STATE'",
-          "line": 424
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'const int' to 'enum UIButton::UIBUTTON_STATE'",
-          "line": 499
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'const int' to 'enum UIButton::UIBUTTON_STATE'",
-          "line": 574
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'const int' to 'enum UIButton::UIBUTTON_STATE'",
-          "line": 649
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'const int' to 'enum UIButton::UIBUTTON_STATE'",
-          "line": 732
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'const int' to 'enum UIButton::UIBUTTON_STATE'",
-          "line": 815
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'const int' to 'enum UIButton::UIBUTTON_STATE'",
-          "line": 894
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'const int' to 'enum UIButton::UIBUTTON_STATE'",
-          "line": 973
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'const int' to 'enum UIButton::UIBUTTON_STATE'",
-          "line": 1052
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'const int' to 'enum UIButton::UIBUTTON_STATE'",
-          "line": 1131
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/Misc/UISceneMap.cpp": {
       "status": "ok",
@@ -6455,30 +6057,9 @@
       "errors": []
     },
     "pal3/src/Misc/UIScenePanel.cpp": {
-      "status": "fail",
-      "error_count": 4,
-      "errors": [
-        {
-          "code": "C2440",
-          "msg": "'type cast' : cannot convert from 'class UIWnd' to 'int'",
-          "line": 646
-        },
-        {
-          "code": "C2440",
-          "msg": "'type cast' : cannot convert from 'class UIWnd' to 'int'",
-          "line": 665
-        },
-        {
-          "code": "C2440",
-          "msg": "'type cast' : cannot convert from 'double' to 'class TaskBookUI *'",
-          "line": 1039
-        },
-        {
-          "code": "C2227",
-          "msg": "left of '->_todo_456200' must point to class/struct/union",
-          "line": 1039
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/Misc/UIScrollBar.cpp": {
       "status": "ok",
@@ -6512,9 +6093,25 @@
       "errors": []
     },
     "pal3/src/Misc/UITitle.cpp": {
-      "status": "ok",
-      "error_count": 0,
-      "errors": []
+      "status": "fail",
+      "error_count": 3,
+      "errors": [
+        {
+          "code": "C2664",
+          "msg": "'void (class UIFrameContainer *,unsigned char *,struct tagRECT *,class UITitle *)' : cannot convert parameter 2 from 'unsigned __int8 []' to 'unsigned char *'",
+          "line": 86
+        },
+        {
+          "code": "C2664",
+          "msg": "'void (class UIFrameContainer *,unsigned char *,struct tagRECT *,class UITitle *)' : cannot convert parameter 2 from 'unsigned __int8 []' to 'unsigned char *'",
+          "line": 98
+        },
+        {
+          "code": "C2664",
+          "msg": "'void (class UIFrameContainer *,unsigned char *,struct tagRECT *,class UITitle *)' : cannot convert parameter 2 from 'unsigned __int8 []' to 'unsigned char *'",
+          "line": 110
+        }
+      ]
     },
     "pal3/src/Misc/UITitle_ArcSave.cpp": {
       "status": "fail",
@@ -6523,32 +6120,32 @@
         {
           "code": "C2059",
           "msg": "syntax error : ')'",
-          "line": 92
+          "line": 91
         },
         {
           "code": "C2059",
           "msg": "syntax error : ')'",
-          "line": 99
+          "line": 98
         },
         {
           "code": "C2059",
           "msg": "syntax error : ')'",
-          "line": 110
+          "line": 109
         },
         {
           "code": "C2059",
           "msg": "syntax error : ')'",
-          "line": 129
+          "line": 127
         },
         {
           "code": "C2059",
           "msg": "syntax error : ')'",
-          "line": 151
+          "line": 148
         },
         {
           "code": "C2059",
           "msg": "syntax error : ')'",
-          "line": 170
+          "line": 167
         }
       ]
     },
@@ -6564,40 +6161,9 @@
       ]
     },
     "pal3/src/Misc/UITitle_JDHY.cpp": {
-      "status": "fail",
-      "error_count": 6,
-      "errors": [
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'class Parent_Data *' to 'unsigned long'",
-          "line": 465
-        },
-        {
-          "code": "C2230",
-          "msg": "'-' : indirection to different types",
-          "line": 1626
-        },
-        {
-          "code": "C2296",
-          "msg": "'^' : illegal, left operand has type 'class gbTexture *'",
-          "line": 1626
-        },
-        {
-          "code": "C2296",
-          "msg": "'^' : illegal, left operand has type 'class gbTexture *'",
-          "line": 1626
-        },
-        {
-          "code": "C2297",
-          "msg": "'^' : illegal, right operand has type 'char *'",
-          "line": 1626
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 2097
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/Misc/UITitle_QCYM.cpp": {
       "status": "ok",
@@ -6605,36 +6171,14 @@
       "errors": []
     },
     "pal3/src/Misc/UITitle_XJTM.cpp": {
-      "status": "fail",
-      "error_count": 1,
-      "errors": [
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 623
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/Misc/UITitle_YXXX.cpp": {
-      "status": "fail",
-      "error_count": 3,
-      "errors": [
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'int' to 'int *'",
-          "line": 307
-        },
-        {
-          "code": "C2664",
-          "msg": "'HandleDllEntryUITitle' : cannot convert parameter 1 from 'struct HINSTANCE__ *' to 'int'",
-          "line": 396
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'int' to 'int *'",
-          "line": 400
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/Misc/VideoPlayer.cpp": {
       "status": "ok",
@@ -6658,17 +6202,12 @@
     },
     "pal3/src/Misc/gbBinkVideo.cpp": {
       "status": "fail",
-      "error_count": 10,
+      "error_count": 12,
       "errors": [
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'void' to 'int'",
           "line": 1426
-        },
-        {
-          "code": "C2660",
-          "msg": "'OpenBinkVideo' : function does not take 4 parameters",
-          "line": 1435
         },
         {
           "code": "C2664",
@@ -6698,61 +6237,44 @@
         {
           "code": "C2664",
           "msg": "'ComparePointers' : cannot convert parameter 3 from 'long *' to 'int *'",
-          "line": 2393
+          "line": 2402
         },
         {
           "code": "C2143",
           "msg": "syntax error : missing ';' before '}'",
-          "line": 2421
+          "line": 2430
         },
         {
           "code": "C2440",
           "msg": "'return' : cannot convert from 'class gbBinkVideo *const ' to 'unsigned long *'",
-          "line": 2617
+          "line": 2626
+        },
+        {
+          "code": "C2664",
+          "msg": "'BinkOpen' : cannot convert parameter 1 from 'const char *' to 'void *'",
+          "line": 2641
+        },
+        {
+          "code": "C2664",
+          "msg": "'BinkOpen' : cannot convert parameter 1 from 'unsigned int' to 'void *'",
+          "line": 2660
+        },
+        {
+          "code": "C2664",
+          "msg": "'BinkSetVolume' : cannot convert parameter 1 from 'class BINK *' to 'int'",
+          "line": 2668
         }
       ]
     },
     "pal3/src/Misc/gbCamera.cpp": {
-      "status": "fail",
-      "error_count": 1,
-      "errors": [
-        {
-          "code": "C2440",
-          "msg": "'type cast' : cannot convert from 'struct gbMatrix4' to 'int'",
-          "line": 11
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/Misc/gbChain1DNode.cpp": {
-      "status": "fail",
-      "error_count": 5,
-      "errors": [
-        {
-          "code": "C2556",
-          "msg": "'int __thiscall gbChain1DNode::Process(void)' : overloaded function differs only by return type from 'void __thiscall gbChain1DNode::Process(void)'",
-          "line": 13
-        },
-        {
-          "code": "C2371",
-          "msg": "'Process' : redefinition; different basic types",
-          "line": 13
-        },
-        {
-          "code": "C2039",
-          "msg": "'Method' : is not a member of 'gbChain1DNode'",
-          "line": 23
-        },
-        {
-          "code": "C2673",
-          "msg": "'Method' : global functions do not have 'this' pointers",
-          "line": 27
-        },
-        {
-          "code": "C2673",
-          "msg": "'Method' : global functions do not have 'this' pointers",
-          "line": 29
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/Misc/gbLightObj.cpp": {
       "status": "ok",
@@ -6805,15 +6327,9 @@
       "errors": []
     },
     "pal3/src/Render/RenderTarget.cpp": {
-      "status": "fail",
-      "error_count": 1,
-      "errors": [
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'int' to 'const char ** '",
-          "line": 1227
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/Render/RenderTarget2.cpp": {
       "status": "ok",
@@ -6821,15 +6337,9 @@
       "errors": []
     },
     "pal3/src/Render/RenderTarget3.cpp": {
-      "status": "fail",
-      "error_count": 1,
-      "errors": [
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'class gbRenderEffect *' to 'unsigned long'",
-          "line": 131
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/Render/TextureLib.cpp": {
       "status": "ok",
@@ -6842,8 +6352,8 @@
       "errors": [
         {
           "code": "C2664",
-          "msg": "'LoadAudioFromFile' : cannot convert parameter 2 from 'struct _iobuf *' to 'int'",
-          "line": 2330
+          "msg": "'LoadAudioFromFile' : cannot convert parameter 2 from 'int' to 'struct _iobuf *'",
+          "line": 2331
         }
       ]
     },
@@ -6853,20 +6363,9 @@
       "errors": []
     },
     "pal3/src/Role/Object3D.cpp": {
-      "status": "fail",
-      "error_count": 2,
-      "errors": [
-        {
-          "code": "C2664",
-          "msg": "'void __thiscall gbMatrix4::RightTranslate(struct gbVec3D &)' : cannot convert parameter 1 from 'struct gbVec3D *' to 'struct gbVec3D &'",
-          "line": 43
-        },
-        {
-          "code": "C2664",
-          "msg": "'void __thiscall gbMatrix4::RightTranslate(struct gbVec3D &)' : cannot convert parameter 1 from 'struct gbVec3D *' to 'struct gbVec3D &'",
-          "line": 102
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/Role/ObjectCamera.cpp": {
       "status": "ok",
@@ -6880,249 +6379,123 @@
     },
     "pal3/src/Role/RoleSystem.cpp": {
       "status": "fail",
-      "error_count": 45,
+      "error_count": 21,
       "errors": [
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 779
-        },
-        {
-          "code": "C2106",
-          "msg": "'=' : left operand must be l-value",
-          "line": 779
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 786
-        },
-        {
-          "code": "C2106",
-          "msg": "'=' : left operand must be l-value",
-          "line": 786
-        },
-        {
-          "code": "C2664",
-          "msg": "'void __thiscall gbMatrixStack::Translate(struct gbVec3D &)' : cannot convert parameter 1 from 'struct gbVec3D *' to 'struct gbVec3D &'",
-          "line": 905
-        },
-        {
-          "code": "C2664",
-          "msg": "'void __thiscall gbMatrixStack::Rotate(float,struct gbVec3D &)' : cannot convert parameter 2 from 'struct gbVec3D *' to 'struct gbVec3D &'",
-          "line": 907
-        },
         {
           "code": "C2679",
           "msg": "binary '=' : no operator defined which takes a right-hand operand of type 'const double' (or there is no acceptable conversion)",
-          "line": 1137
+          "line": 1141
         },
         {
           "code": "C2679",
           "msg": "binary '=' : no operator defined which takes a right-hand operand of type 'double' (or there is no acceptable conversion)",
-          "line": 1152
+          "line": 1156
         },
         {
           "code": "C2664",
           "msg": "'SetMoveTarget' : cannot convert parameter 1 from 'struct gbVec3D *' to 'float *'",
-          "line": 1154
+          "line": 1158
         },
         {
           "code": "C2440",
           "msg": "'type cast' : cannot convert from 'float' to 'class UIWnd *'",
-          "line": 1178
+          "line": 1182
         },
         {
           "code": "C2440",
           "msg": "'type cast' : cannot convert from 'float' to 'char *'",
-          "line": 1179
+          "line": 1183
         },
         {
           "code": "C2440",
           "msg": "'type cast' : cannot convert from 'float' to 'class UIWnd *'",
-          "line": 1279
+          "line": 1283
         },
         {
           "code": "C2440",
           "msg": "'type cast' : cannot convert from 'float' to 'char *'",
-          "line": 1280
+          "line": 1284
         },
         {
           "code": "C2440",
           "msg": "'type cast' : cannot convert from 'float' to 'class UIWnd *'",
-          "line": 1430
+          "line": 1434
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'char *' to 'unsigned long'",
-          "line": 1683
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'unsigned long' to 'char *'",
-          "line": 1686
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 1784
-        },
-        {
-          "code": "C2106",
-          "msg": "'=' : left operand must be l-value",
-          "line": 1784
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 1790
-        },
-        {
-          "code": "C2106",
-          "msg": "'=' : left operand must be l-value",
-          "line": 1790
+          "line": 1694
         },
         {
           "code": "C2664",
           "msg": "'NormalizeDirection' : cannot convert parameter 1 from 'unsigned long' to 'float *'",
-          "line": 1791
+          "line": 1802
         },
         {
           "code": "C2664",
           "msg": "'Vec3Cross' : cannot convert parameter 3 from 'unsigned long' to 'struct gbVec3D *'",
-          "line": 1857
+          "line": 1868
         },
         {
           "code": "C2660",
           "msg": "'Normalize' : function does not take 1 parameters",
-          "line": 2003
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 2031
-        },
-        {
-          "code": "C2106",
-          "msg": "'=' : left operand must be l-value",
-          "line": 2031
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 2081
-        },
-        {
-          "code": "C2106",
-          "msg": "'=' : left operand must be l-value",
-          "line": 2081
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 2087
-        },
-        {
-          "code": "C2106",
-          "msg": "'=' : left operand must be l-value",
-          "line": 2087
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 2102
-        },
-        {
-          "code": "C2106",
-          "msg": "'=' : left operand must be l-value",
-          "line": 2102
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 2109
-        },
-        {
-          "code": "C2106",
-          "msg": "'=' : left operand must be l-value",
-          "line": 2109
+          "line": 2017
         },
         {
           "code": "C2660",
           "msg": "'ScaleVector' : function does not take 3 parameters",
-          "line": 2116
+          "line": 2130
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'class UIWnd *' to 'unsigned long'",
-          "line": 2165
+          "line": 2176
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'char *' to 'unsigned long'",
-          "line": 2166
+          "line": 2177
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'class UIWnd *' to 'unsigned long'",
-          "line": 3334
+          "line": 3342
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'char *' to 'unsigned long'",
-          "line": 3335
+          "line": 3343
         },
         {
           "code": "C2110",
           "msg": "cannot add two pointers",
-          "line": 4071
+          "line": 4079
         },
         {
           "code": "C2109",
           "msg": "subscript requires array or pointer type",
-          "line": 6275
+          "line": 6283
         },
         {
           "code": "C2109",
           "msg": "subscript requires array or pointer type",
-          "line": 6276
+          "line": 6284
         },
         {
           "code": "C2440",
-          "msg": "'=' : cannot convert from 'unsigned char *' to 'unsigned __int8 *'",
-          "line": 6968
-        },
-        {
-          "code": "C2065",
-          "msg": "'RoleSystem_2' : undeclared identifier",
-          "line": 7007
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'int' to 'int *'",
-          "line": 7286
-        },
-        {
-          "code": "C2664",
-          "msg": "'HandleDllEntryRoleSystem' : cannot convert parameter 1 from 'struct HINSTANCE__ *' to 'int'",
-          "line": 9542
+          "msg": "'=' : cannot convert from 'int ** ' to 'int *'",
+          "line": 7302
         }
       ]
     },
     "pal3/src/Scene/Camera.cpp": {
-      "status": "fail",
-      "error_count": 1,
-      "errors": [
-        {
-          "code": "C2664",
-          "msg": "'IntersectPlane' : cannot convert parameter 2 from 'struct gbVec3D *' to 'struct gbVec3D &'",
-          "line": 221
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/Scene/CameraCtrl.cpp": {
       "status": "fail",
-      "error_count": 11,
+      "error_count": 8,
       "errors": [
         {
           "code": "C2440",
@@ -7142,42 +6515,27 @@
         {
           "code": "C2664",
           "msg": "'GetPosition' : cannot convert parameter 1 from 'float' to 'float *'",
-          "line": 1023
+          "line": 1022
         },
         {
           "code": "C2664",
           "msg": "'GetPosition' : cannot convert parameter 1 from 'float' to 'float *'",
-          "line": 1068
+          "line": 1067
         },
         {
           "code": "C2664",
           "msg": "'GetPosition' : cannot convert parameter 1 from 'float' to 'float *'",
-          "line": 1185
+          "line": 1184
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'unsigned long [5]' to 'int *'",
-          "line": 2011
+          "line": 2010
         },
         {
           "code": "C2664",
-          "msg": "'void (unsigned __int16 *,int *,unsigned long *,class CameraCtrl *,char *,int,int)' : cannot convert parameter 1 from 'unsigned short *' to 'unsigned __int16 *'",
-          "line": 2823
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (void ** ,__int16 *,unsigned long *,class CameraCtrl *,char *,int,int)' : cannot convert parameter 2 from 'unsigned short *' to '__int16 *'",
-          "line": 2895
-        },
-        {
-          "code": "C2664",
-          "msg": "'int (class CameraCtrl *,int,const char *,unsigned long)' : cannot convert parameter 3 from 'void *' to 'const char *'",
-          "line": 3102
-        },
-        {
-          "code": "C2664",
-          "msg": "'int (class CameraCtrl *,int,const char *,unsigned long)' : cannot convert parameter 3 from 'void *' to 'const char *'",
-          "line": 3114
+          "msg": "'void (void ** ,short *,unsigned long *,class CameraCtrl *,char *,int,int)' : cannot convert parameter 2 from 'unsigned short *' to 'short *'",
+          "line": 2894
         }
       ]
     },
@@ -7188,127 +6546,17 @@
     },
     "pal3/src/Scene/Scene.cpp": {
       "status": "fail",
-      "error_count": 24,
+      "error_count": 2,
       "errors": [
         {
           "code": "C2446",
           "msg": "'<' : no conversion from 'void *' to 'int'",
-          "line": 81
+          "line": 65
         },
         {
           "code": "C2040",
           "msg": "'<' : 'int' differs in levels of indirection from 'void *'",
-          "line": 81
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (unsigned __int16 *,int,unsigned long *,class Scene *)' : cannot convert parameter 1 from 'unsigned short *' to 'unsigned __int16 *'",
-          "line": 1060
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (unsigned __int16 *,int,unsigned long *,class Scene *)' : cannot convert parameter 1 from 'unsigned short *' to 'unsigned __int16 *'",
-          "line": 1070
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (unsigned __int16 *,int,unsigned long *,class Scene *)' : cannot convert parameter 1 from 'unsigned short *' to 'unsigned __int16 *'",
-          "line": 1080
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (unsigned __int16 *,char *,unsigned __int16 *,class Scene *,char *,int,int)' : cannot convert parameter 3 from 'unsigned short *' to 'unsigned __int16 *'",
-          "line": 1095
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (unsigned __int16 *,char *,unsigned __int16 *,class Scene *,char *,int,int)' : cannot convert parameter 1 from 'unsigned short *' to 'unsigned __int16 *'",
-          "line": 1095
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (char *,unsigned __int16 *,class Scene *,char *,int,int)' : cannot convert parameter 2 from 'unsigned short *' to 'unsigned __int16 *'",
-          "line": 1113
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (char *,unsigned __int16 *,class Scene *,char *,int,int)' : cannot convert parameter 2 from 'unsigned short *' to 'unsigned __int16 *'",
-          "line": 1131
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (unsigned __int16 *,char *,unsigned __int16 *,class Scene *,char *,int,int)' : cannot convert parameter 3 from 'unsigned short *' to 'unsigned __int16 *'",
-          "line": 1151
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (unsigned __int16 *,char *,unsigned __int16 *,class Scene *,char *,int,int)' : cannot convert parameter 1 from 'unsigned short *' to 'unsigned __int16 *'",
-          "line": 1151
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (unsigned __int16 *,char *,unsigned __int16 *,class Scene *,char *,int,int)' : cannot convert parameter 3 from 'unsigned short *' to 'unsigned __int16 *'",
-          "line": 1172
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (unsigned __int16 *,char *,unsigned __int16 *,class Scene *,char *,int,int)' : cannot convert parameter 1 from 'unsigned short *' to 'unsigned __int16 *'",
-          "line": 1172
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (unsigned __int16 *,int,unsigned long *,class Scene *)' : cannot convert parameter 1 from 'unsigned short *' to 'unsigned __int16 *'",
-          "line": 1194
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (unsigned __int16 *,char *,unsigned __int16 *,class Scene *,char *,int,int)' : cannot convert parameter 3 from 'unsigned short *' to 'unsigned __int16 *'",
-          "line": 1205
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (unsigned __int16 *,char *,unsigned __int16 *,class Scene *,char *,int,int)' : cannot convert parameter 1 from 'unsigned short *' to 'unsigned __int16 *'",
-          "line": 1205
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (unsigned __int16 *,char *,unsigned __int16 *,class Scene *,char *,int,int)' : cannot convert parameter 3 from 'unsigned short *' to 'unsigned __int16 *'",
-          "line": 1226
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (unsigned __int16 *,char *,unsigned __int16 *,class Scene *,char *,int,int)' : cannot convert parameter 1 from 'unsigned short *' to 'unsigned __int16 *'",
-          "line": 1226
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (unsigned __int16 *,char *,unsigned __int16 *,class Scene *,char *,int,int)' : cannot convert parameter 3 from 'unsigned short *' to 'unsigned __int16 *'",
-          "line": 1243
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (unsigned __int16 *,char *,unsigned __int16 *,class Scene *,char *,int,int)' : cannot convert parameter 1 from 'unsigned short *' to 'unsigned __int16 *'",
-          "line": 1243
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (unsigned __int16 *,char *,unsigned __int16 *,class Scene *,char *,int,int)' : cannot convert parameter 3 from 'unsigned short *' to 'unsigned __int16 *'",
-          "line": 1257
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (unsigned __int16 *,char *,unsigned __int16 *,class Scene *,char *,int,int)' : cannot convert parameter 1 from 'unsigned short *' to 'unsigned __int16 *'",
-          "line": 1257
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'void *' to 'unsigned long'",
-          "line": 2327
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'class gbImage2D *' to 'unsigned long'",
-          "line": 2328
+          "line": 65
         }
       ]
     },
@@ -7319,18 +6567,18 @@
         {
           "code": "C2446",
           "msg": "'==' : no conversion from 'char *' to 'unsigned char *'",
-          "line": 212
+          "line": 215
         },
         {
           "code": "C2230",
           "msg": "'==' : indirection to different types",
-          "line": 212
+          "line": 215
         }
       ]
     },
     "pal3/src/Script/PalScript.cpp": {
       "status": "fail",
-      "error_count": 33,
+      "error_count": 24,
       "errors": [
         {
           "code": "C2664",
@@ -7349,274 +6597,224 @@
         },
         {
           "code": "C2446",
-          "msg": "'!=' : no conversion from 'class PalScript *' to 'unsigned long'",
-          "line": 750
-        },
-        {
-          "code": "C2040",
-          "msg": "'!=' : 'unsigned long' differs in levels of indirection from 'class PalScript *'",
-          "line": 750
-        },
-        {
-          "code": "C2446",
           "msg": "'!=' : no conversion from 'class PalScript *' to 'int'",
-          "line": 775
+          "line": 773
         },
         {
           "code": "C2040",
           "msg": "'!=' : 'int' differs in levels of indirection from 'class PalScript *'",
-          "line": 775
+          "line": 773
         },
         {
           "code": "C2446",
           "msg": "'!=' : no conversion from 'class PalScript *' to 'int'",
-          "line": 812
+          "line": 810
         },
         {
           "code": "C2040",
           "msg": "'!=' : 'int' differs in levels of indirection from 'class PalScript *'",
-          "line": 812
+          "line": 810
         },
         {
           "code": "C2446",
           "msg": "'!=' : no conversion from 'class PalScript *' to 'unsigned long'",
-          "line": 836
+          "line": 834
         },
         {
           "code": "C2040",
           "msg": "'!=' : 'unsigned long' differs in levels of indirection from 'class PalScript *'",
-          "line": 836
+          "line": 834
         },
         {
           "code": "C2446",
           "msg": "'!=' : no conversion from 'class PalScript *' to 'int'",
-          "line": 887
+          "line": 883
         },
         {
           "code": "C2040",
           "msg": "'!=' : 'int' differs in levels of indirection from 'class PalScript *'",
-          "line": 887
+          "line": 883
         },
         {
           "code": "C2446",
           "msg": "'==' : no conversion from 'class PalScript *' to 'int'",
-          "line": 918
+          "line": 914
         },
         {
           "code": "C2040",
           "msg": "'==' : 'int' differs in levels of indirection from 'class PalScript *'",
-          "line": 918
+          "line": 914
         },
         {
           "code": "C2446",
           "msg": "'!=' : no conversion from 'unsigned long' to 'int ** '",
-          "line": 934
+          "line": 930
         },
         {
           "code": "C2040",
           "msg": "'!=' : 'int ** ' differs in levels of indirection from 'unsigned long'",
-          "line": 934
+          "line": 930
         },
         {
           "code": "C2446",
           "msg": "'!=' : no conversion from 'unsigned long' to 'int *'",
-          "line": 970
+          "line": 966
         },
         {
           "code": "C2040",
           "msg": "'!=' : 'int *' differs in levels of indirection from 'unsigned long'",
-          "line": 970
+          "line": 966
         },
         {
           "code": "C2446",
           "msg": "'!=' : no conversion from 'class PalScript *' to 'int'",
-          "line": 976
+          "line": 972
         },
         {
           "code": "C2040",
           "msg": "'!=' : 'int' differs in levels of indirection from 'class PalScript *'",
-          "line": 976
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'void *' to 'unsigned long *'",
-          "line": 2581
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'void *' to 'unsigned long *'",
-          "line": 2588
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'void *' to 'unsigned long *'",
-          "line": 2595
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'void *' to 'unsigned long *'",
-          "line": 2602
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'void *' to 'unsigned long *'",
-          "line": 2609
-        },
-        {
-          "code": "C2065",
-          "msg": "'CON_State' : undeclared identifier",
-          "line": 2887
-        },
-        {
-          "code": "C2065",
-          "msg": "'ProcessKeyboard_2' : undeclared identifier",
-          "line": 2890
-        },
-        {
-          "code": "C2102",
-          "msg": "'&' requires l-value",
-          "line": 4527
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'unsigned long [3]' to 'int *'",
-          "line": 5327
+          "line": 972
         },
         {
           "code": "C2039",
           "msg": "'ProcessKeyboard_2' : is not a member of 'InputSystem'",
-          "line": 5463
+          "line": 2893
+        },
+        {
+          "code": "C2102",
+          "msg": "'&' requires l-value",
+          "line": 4535
+        },
+        {
+          "code": "C2440",
+          "msg": "'=' : cannot convert from 'unsigned long [3]' to 'int *'",
+          "line": 5335
+        },
+        {
+          "code": "C2039",
+          "msg": "'ProcessKeyboard_2' : is not a member of 'InputSystem'",
+          "line": 5471
         },
         {
           "code": "C2440",
           "msg": "'type cast' : cannot convert from 'union _inline_PalScript_m_pCurrentTask' to 'int'",
-          "line": 5843
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'class Scene *' to 'unsigned long'",
-          "line": 6697
+          "line": 5838
         }
       ]
     },
     "pal3/src/Script/PalScriptMgr.cpp": {
       "status": "fail",
-      "error_count": 23,
+      "error_count": 22,
       "errors": [
         {
           "code": "C2664",
           "msg": "'SetAt' : cannot convert parameter 1 from 'void *' to 'int'",
-          "line": 104
+          "line": 109
         },
         {
           "code": "C2102",
           "msg": "'&' requires l-value",
-          "line": 3154
+          "line": 3210
         },
         {
           "code": "C2664",
           "msg": "'CopyRange' : cannot convert parameter 1 from 'char (*)[32]' to 'int *'",
-          "line": 3156
+          "line": 3212
         },
         {
           "code": "C2664",
           "msg": "'CopyRange' : cannot convert parameter 1 from 'short *' to 'int *'",
-          "line": 3160
+          "line": 3216
         },
         {
-          "code": "C2440",
-          "msg": "'type cast' : cannot convert from 'class PtrArray' to 'int *'",
-          "line": 3295
+          "code": "C2065",
+          "msg": "'g_apSceneScriptPtrs' : undeclared identifier",
+          "line": 3228
         },
         {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const class std::basic_string<`template-parameter257',`template-parameter258',",
-          "line": 3324
+          "code": "C2228",
+          "msg": "left of '.m_nSize' must have class/struct/union type",
+          "line": 3228
         },
         {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const class std::basic_string<`template-parameter257',`template-parameter258',",
-          "line": 3324
+          "code": "C2228",
+          "msg": "left of '.m_nSize' must have class/struct/union type",
+          "line": 3246
         },
         {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const _E,const class std::basic_string<`template-parameter257',`template-param",
-          "line": 3324
+          "code": "C2228",
+          "msg": "left of '.m_pData' must have class/struct/union type",
+          "line": 3248
         },
         {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const _E *,const class std::basic_string<`template-parameter257',`template-par",
-          "line": 3324
+          "code": "C2228",
+          "msg": "left of '.m_nSize' must have class/struct/union type",
+          "line": 3250
         },
         {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const class std::basic_string<`template-parameter257',`template-parameter258',",
-          "line": 3324
+          "code": "C2228",
+          "msg": "left of '.m_nSize' must have class/struct/union type",
+          "line": 3259
         },
         {
-          "code": "C2784",
-          "msg": "'class std::reverse_iterator<`template-parameter257',`template-parameter258',`template-parameter259',`template-parameter260',`template-parameter261'> __cdecl std::operator +(_D,const class std::revers",
-          "line": 3324
+          "code": "C2228",
+          "msg": "left of '.m_nSize' must have class/struct/union type",
+          "line": 3362
         },
         {
-          "code": "C2676",
-          "msg": "binary '+' : 'class PtrArray' does not define this operator or a conversion to a type acceptable to the predefined operator",
-          "line": 3324
+          "code": "C2228",
+          "msg": "left of '.m_nSize' must have class/struct/union type",
+          "line": 3376
         },
         {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const class std::basic_string<`template-parameter257',`template-parameter258',",
-          "line": 3327
+          "code": "C2228",
+          "msg": "left of '.m_pData' must have class/struct/union type",
+          "line": 3378
         },
         {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const class std::basic_string<`template-parameter257',`template-parameter258',",
-          "line": 3327
+          "code": "C2228",
+          "msg": "left of '.m_nSize' must have class/struct/union type",
+          "line": 3381
         },
         {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const _E,const class std::basic_string<`template-parameter257',`template-param",
-          "line": 3327
+          "code": "C2228",
+          "msg": "left of '.m_nSize' must have class/struct/union type",
+          "line": 3390
         },
         {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const _E *,const class std::basic_string<`template-parameter257',`template-par",
-          "line": 3327
+          "code": "C2228",
+          "msg": "left of '.m_nSize' must have class/struct/union type",
+          "line": 3416
         },
         {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const class std::basic_string<`template-parameter257',`template-parameter258',",
-          "line": 3327
+          "code": "C2228",
+          "msg": "left of '.m_pData' must have class/struct/union type",
+          "line": 3421
         },
         {
-          "code": "C2784",
-          "msg": "'class std::reverse_iterator<`template-parameter257',`template-parameter258',`template-parameter259',`template-parameter260',`template-parameter261'> __cdecl std::operator +(_D,const class std::revers",
-          "line": 3327
-        },
-        {
-          "code": "C2676",
-          "msg": "binary '+' : 'class PtrArray' does not define this operator or a conversion to a type acceptable to the predefined operator",
-          "line": 3327
+          "code": "C2228",
+          "msg": "left of '.m_pData' must have class/struct/union type",
+          "line": 3424
         },
         {
           "code": "C2227",
           "msg": "left of '->UIListBox' must point to class/struct/union",
-          "line": 3327
+          "line": 3424
         },
         {
           "code": "C2653",
           "msg": "'UIListBox' : is not a class or namespace name",
-          "line": 3327
+          "line": 3424
         },
         {
-          "code": "C2065",
-          "msg": "'CON_State' : undeclared identifier",
-          "line": 3344
+          "code": "C2228",
+          "msg": "left of '.m_nSize' must have class/struct/union type",
+          "line": 3426
         },
         {
           "code": "C2109",
           "msg": "subscript requires array or pointer type",
-          "line": 3377
+          "line": 3474
         }
       ]
     },
@@ -7637,17 +6835,7 @@
         {
           "code": "C2664",
           "msg": "'SetAt' : cannot convert parameter 1 from 'void *' to 'int'",
-          "line": 242
-        },
-        {
-          "code": "C2446",
-          "msg": "'==' : no conversion from 'class ScriptSystem *' to 'int'",
-          "line": 1183
-        },
-        {
-          "code": "C2040",
-          "msg": "'==' : 'int' differs in levels of indirection from 'class ScriptSystem *'",
-          "line": 1183
+          "line": 251
         },
         {
           "code": "C2446",
@@ -7672,73 +6860,43 @@
         {
           "code": "C2446",
           "msg": "'==' : no conversion from 'class ScriptSystem *' to 'int'",
-          "line": 1215
+          "line": 1216
         },
         {
           "code": "C2040",
           "msg": "'==' : 'int' differs in levels of indirection from 'class ScriptSystem *'",
-          "line": 1215
+          "line": 1216
         },
         {
           "code": "C2446",
           "msg": "'==' : no conversion from 'class ScriptSystem *' to 'int'",
-          "line": 1225
+          "line": 1226
         },
         {
           "code": "C2040",
           "msg": "'==' : 'int' differs in levels of indirection from 'class ScriptSystem *'",
-          "line": 1225
+          "line": 1226
+        },
+        {
+          "code": "C2446",
+          "msg": "'==' : no conversion from 'class ScriptSystem *' to 'int'",
+          "line": 1236
+        },
+        {
+          "code": "C2040",
+          "msg": "'==' : 'int' differs in levels of indirection from 'class ScriptSystem *'",
+          "line": 1236
         }
       ]
     },
     "pal3/src/UI/EquipUI.cpp": {
       "status": "fail",
-      "error_count": 9,
+      "error_count": 1,
       "errors": [
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 856
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 873
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'const unsigned int' to 'int *'",
-          "line": 1093
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 1310
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 1654
-        },
         {
           "code": "C2664",
           "msg": "'void (char *,int,int *,class EquipUI *)' : cannot convert parameter 1 from 'unsigned char *' to 'char *'",
-          "line": 1756
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (char *,__int16 *,int *,class EquipUI *)' : cannot convert parameter 2 from 'unsigned short *' to '__int16 *'",
-          "line": 2096
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (class UIPUSHBUTTON_STATE *,char *,int *,class EquipUI *)' : cannot convert parameter 1 from 'enum UIPushButton::UIPUSHBUTTON_STATE *' to 'class UIPUSHBUTTON_STATE *'",
-          "line": 2414
-        },
-        {
-          "code": "C2664",
-          "msg": "'void (char *,char *,unsigned long *,class EquipUI *,char *,int,int)' : cannot convert parameter 1 from 'unsigned char *' to 'char *'",
-          "line": 2455
+          "line": 1695
         }
       ]
     },
@@ -7749,13 +6907,8 @@
     },
     "pal3/src/UI/PropUI.cpp": {
       "status": "fail",
-      "error_count": 4,
+      "error_count": 3,
       "errors": [
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 762
-        },
         {
           "code": "C2440",
           "msg": "'type cast' : cannot convert from 'char *' to 'enum UIButton::UIBUTTON_STATE'",
@@ -7775,37 +6928,27 @@
     },
     "pal3/src/UI/StateUI.cpp": {
       "status": "fail",
-      "error_count": 6,
+      "error_count": 4,
       "errors": [
         {
           "code": "C2660",
           "msg": "'RenderObjectScene' : function does not take 3 parameters",
-          "line": 573
+          "line": 1266
         },
         {
           "code": "C2664",
           "msg": "'void (unsigned long,unsigned long)' : cannot convert parameter 1 from 'void (__cdecl ***  )(unsigned long,unsigned long)' to 'unsigned long'",
-          "line": 1633
+          "line": 2312
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'void (__cdecl ***  )(int,int)' to 'void (__cdecl ***  )(unsigned long,int)'",
-          "line": 1651
+          "line": 2330
         },
         {
           "code": "C2664",
           "msg": "'void (unsigned long,int)' : cannot convert parameter 1 from 'void (__cdecl ***  )(unsigned long,int)' to 'unsigned long'",
-          "line": 1655
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 2553
-        },
-        {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 2583
+          "line": 2334
         }
       ]
     },
@@ -7835,34 +6978,18 @@
       "errors": []
     },
     "pal3/src/UI/UIListBox.cpp": {
-      "status": "fail",
-      "error_count": 1,
-      "errors": [
-        {
-          "code": "C2660",
-          "msg": "'UIDestorySystem' : function does not take 6 parameters",
-          "line": 649
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     },
     "pal3/src/UI/UIManager.cpp": {
       "status": "fail",
-      "error_count": 3,
+      "error_count": 1,
       "errors": [
         {
           "code": "C2039",
           "msg": "'type' : is not a member of 'gbFogParam'",
           "line": 108
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'class gbRenderEffect *' to 'unsigned long'",
-          "line": 150
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'class gbRenderEffect *' to 'unsigned long'",
-          "line": 151
         }
       ]
     },
@@ -7899,450 +7026,269 @@
     },
     "pal3/src/free_functions.cpp": {
       "status": "fail",
-      "error_count": 85,
+      "error_count": 51,
       "errors": [
         {
           "code": "C2446",
           "msg": "'<' : no conversion from 'void *' to 'int'",
-          "line": 1690
+          "line": 1511
         },
         {
           "code": "C2040",
           "msg": "'<' : 'int' differs in levels of indirection from 'void *'",
-          "line": 1690
+          "line": 1511
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'void *' to 'int'",
-          "line": 1694
+          "line": 1515
         },
         {
           "code": "C2446",
           "msg": "'<' : no conversion from 'void *' to 'int'",
-          "line": 1697
+          "line": 1518
         },
         {
           "code": "C2040",
           "msg": "'<' : 'int' differs in levels of indirection from 'void *'",
-          "line": 1697
+          "line": 1518
         },
         {
           "code": "C2446",
           "msg": "'<' : no conversion from 'void *' to 'int'",
-          "line": 1700
+          "line": 1521
         },
         {
           "code": "C2040",
           "msg": "'<' : 'int' differs in levels of indirection from 'void *'",
-          "line": 1700
+          "line": 1521
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'void *' to 'int'",
-          "line": 1700
+          "line": 1521
         },
         {
           "code": "C2440",
           "msg": "'=' : cannot convert from 'void *' to 'int'",
-          "line": 1719
+          "line": 1540
         },
         {
           "code": "C2446",
           "msg": "'<' : no conversion from 'void *' to 'int'",
-          "line": 1722
+          "line": 1543
         },
         {
           "code": "C2040",
           "msg": "'<' : 'int' differs in levels of indirection from 'void *'",
-          "line": 1722
+          "line": 1543
         },
         {
           "code": "C2065",
           "msg": "'VFileSystem' : undeclared identifier",
-          "line": 2157
+          "line": 1772
         },
         {
           "code": "C2059",
           "msg": "syntax error : ')'",
-          "line": 2157
+          "line": 1772
         },
         {
           "code": "C2653",
           "msg": "'VFileSystem' : is not a class or namespace name",
-          "line": 2157
+          "line": 1772
         },
         {
           "code": "C2065",
           "msg": "'scAsmDecoder' : undeclared identifier",
-          "line": 2223
+          "line": 1840
         },
         {
           "code": "C2059",
           "msg": "syntax error : ')'",
-          "line": 2223
+          "line": 1840
         },
         {
           "code": "C2653",
           "msg": "'scAsmDecoder' : is not a class or namespace name",
-          "line": 2223
+          "line": 1840
         },
         {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 2661
+          "code": "C2065",
+          "msg": "'g_apSceneScriptPtrs' : undeclared identifier",
+          "line": 2314
         },
         {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 2663
+          "code": "C2228",
+          "msg": "left of '.m_nSize' must have class/struct/union type",
+          "line": 2314
         },
         {
-          "code": "C2106",
-          "msg": "'|=' : left operand must be l-value",
-          "line": 2663
+          "code": "C2228",
+          "msg": "left of '.m_nSize' must have class/struct/union type",
+          "line": 2317
         },
         {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 2671
+          "code": "C2228",
+          "msg": "left of '.m_nSize' must have class/struct/union type",
+          "line": 2321
         },
         {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 2673
+          "code": "C2228",
+          "msg": "left of '.m_pData' must have class/struct/union type",
+          "line": 2324
         },
         {
-          "code": "C2106",
-          "msg": "'|=' : left operand must be l-value",
-          "line": 2673
+          "code": "C2228",
+          "msg": "left of '.m_nSize' must have class/struct/union type",
+          "line": 2332
         },
         {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 2683
+          "code": "C2228",
+          "msg": "left of '.m_pData' must have class/struct/union type",
+          "line": 2333
         },
         {
-          "code": "C2109",
-          "msg": "subscript requires array or pointer type",
-          "line": 2685
+          "code": "C2228",
+          "msg": "left of '.m_nSize' must have class/struct/union type",
+          "line": 2341
         },
         {
-          "code": "C2106",
-          "msg": "'|=' : left operand must be l-value",
-          "line": 2685
+          "code": "C2228",
+          "msg": "left of '.m_nSize' must have class/struct/union type",
+          "line": 2342
         },
         {
-          "code": "C2440",
-          "msg": "'type cast' : cannot convert from 'class PtrArray' to 'int *'",
-          "line": 2758
+          "code": "C2228",
+          "msg": "left of '.m_nSize' must have class/struct/union type",
+          "line": 2342
         },
         {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const class std::basic_string<`template-parameter257',`template-parameter258',",
-          "line": 2796
+          "code": "C2228",
+          "msg": "left of '.m_pData' must have class/struct/union type",
+          "line": 2344
         },
         {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const class std::basic_string<`template-parameter257',`template-parameter258',",
-          "line": 2796
+          "code": "C2556",
+          "msg": "'unsigned char *__cdecl GetOpcodeParamTypes(void)' : overloaded function differs only by return type from 'unsigned __int8 *__cdecl GetOpcodeParamTypes(void)'",
+          "line": 2372
         },
         {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const _E,const class std::basic_string<`template-parameter257',`template-param",
-          "line": 2796
-        },
-        {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const _E *,const class std::basic_string<`template-parameter257',`template-par",
-          "line": 2796
-        },
-        {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const class std::basic_string<`template-parameter257',`template-parameter258',",
-          "line": 2796
-        },
-        {
-          "code": "C2784",
-          "msg": "'class std::reverse_iterator<`template-parameter257',`template-parameter258',`template-parameter259',`template-parameter260',`template-parameter261'> __cdecl std::operator +(_D,const class std::revers",
-          "line": 2796
-        },
-        {
-          "code": "C2676",
-          "msg": "binary '+' : 'class PtrArray' does not define this operator or a conversion to a type acceptable to the predefined operator",
-          "line": 2796
-        },
-        {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const class std::basic_string<`template-parameter257',`template-parameter258',",
-          "line": 2805
-        },
-        {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const class std::basic_string<`template-parameter257',`template-parameter258',",
-          "line": 2805
-        },
-        {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const _E,const class std::basic_string<`template-parameter257',`template-param",
-          "line": 2805
-        },
-        {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const _E *,const class std::basic_string<`template-parameter257',`template-par",
-          "line": 2805
-        },
-        {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const class std::basic_string<`template-parameter257',`template-parameter258',",
-          "line": 2805
-        },
-        {
-          "code": "C2784",
-          "msg": "'class std::reverse_iterator<`template-parameter257',`template-parameter258',`template-parameter259',`template-parameter260',`template-parameter261'> __cdecl std::operator +(_D,const class std::revers",
-          "line": 2805
-        },
-        {
-          "code": "C2676",
-          "msg": "binary '+' : 'class PtrArray' does not define this operator or a conversion to a type acceptable to the predefined operator",
-          "line": 2805
-        },
-        {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const class std::basic_string<`template-parameter257',`template-parameter258',",
-          "line": 2816
-        },
-        {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const class std::basic_string<`template-parameter257',`template-parameter258',",
-          "line": 2816
-        },
-        {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const _E,const class std::basic_string<`template-parameter257',`template-param",
-          "line": 2816
-        },
-        {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const _E *,const class std::basic_string<`template-parameter257',`template-par",
-          "line": 2816
-        },
-        {
-          "code": "C2784",
-          "msg": "'class std::basic_string<`template-parameter257',`template-parameter258',`template-parameter259'> __cdecl std::operator +(const class std::basic_string<`template-parameter257',`template-parameter258',",
-          "line": 2816
-        },
-        {
-          "code": "C2784",
-          "msg": "'class std::reverse_iterator<`template-parameter257',`template-parameter258',`template-parameter259',`template-parameter260',`template-parameter261'> __cdecl std::operator +(_D,const class std::revers",
-          "line": 2816
-        },
-        {
-          "code": "C2676",
-          "msg": "binary '+' : 'class PtrArray' does not define this operator or a conversion to a type acceptable to the predefined operator",
-          "line": 2816
+          "code": "C2371",
+          "msg": "'GetOpcodeParamTypes' : redefinition; different basic types",
+          "line": 2372
         },
         {
           "code": "C2166",
           "msg": "l-value specifies const object",
-          "line": 4596
+          "line": 3836
         },
         {
-          "code": "C2440",
-          "msg": "'type cast' : cannot convert from '' to 'int (__stdcall *)(struct HWND__ *,unsigned int,unsigned int,long)'",
-          "line": 6676
-        },
-        {
-          "code": "C2440",
-          "msg": "'type cast' : cannot convert from '' to 'int (__stdcall *)(struct HWND__ *,unsigned int,unsigned int,long)'",
-          "line": 6697
-        },
-        {
-          "code": "C2440",
-          "msg": "'type cast' : cannot convert from '' to 'int (__stdcall *)(struct HWND__ *,unsigned int,unsigned int,long)'",
-          "line": 6720
-        },
-        {
-          "code": "C2440",
-          "msg": "'type cast' : cannot convert from '' to 'int (__stdcall *)(struct HWND__ *,unsigned int,unsigned int,long)'",
-          "line": 6790
-        },
-        {
-          "code": "C2440",
-          "msg": "'type cast' : cannot convert from '' to 'int (__stdcall *)(struct HWND__ *,unsigned int,unsigned int,long)'",
-          "line": 6807
-        },
-        {
-          "code": "C2065",
-          "msg": "'aPal3CombatSyst' : undeclared identifier",
-          "line": 6850
-        },
-        {
-          "code": "C2664",
-          "msg": "'SendWindowMessage' : cannot convert parameter 1 from 'class CCBUICtrl *' to 'struct HWND__ *'",
-          "line": 7110
-        },
-        {
-          "code": "C2664",
-          "msg": "'SendWindowMessage' : cannot convert parameter 1 from 'class CCBUICtrl *' to 'struct HWND__ *'",
-          "line": 7112
+          "code": "C2653",
+          "msg": "'UISystem' : is not a class or namespace name",
+          "line": 5180
         },
         {
           "code": "C2664",
           "msg": "'void (int,char *,int *,int)' : cannot convert parameter 2 from 'unsigned char *' to 'char *'",
-          "line": 7585
+          "line": 6163
         },
         {
           "code": "C2664",
           "msg": "'void (int,char *,int *,int)' : cannot convert parameter 2 from 'unsigned char *' to 'char *'",
-          "line": 7595
+          "line": 6173
         },
         {
           "code": "C2664",
           "msg": "'void (int,char *,int *,int)' : cannot convert parameter 2 from 'unsigned char *' to 'char *'",
-          "line": 7609
+          "line": 6187
         },
         {
           "code": "C2664",
           "msg": "'int (int,char *,int *,int)' : cannot convert parameter 2 from 'unsigned char *' to 'char *'",
-          "line": 7633
+          "line": 6211
         },
         {
           "code": "C2664",
           "msg": "'void (int,char *,int *,int)' : cannot convert parameter 2 from 'unsigned char *' to 'char *'",
-          "line": 7666
+          "line": 6244
         },
         {
           "code": "C2664",
           "msg": "'int (int,char *,int *,int)' : cannot convert parameter 2 from 'unsigned char *' to 'char *'",
-          "line": 7691
+          "line": 6269
         },
         {
           "code": "C2664",
           "msg": "'int (int,char *,int *,int)' : cannot convert parameter 2 from 'unsigned char *' to 'char *'",
-          "line": 7716
+          "line": 6294
         },
         {
           "code": "C2664",
           "msg": "'void (int,char *,int *,int)' : cannot convert parameter 2 from 'unsigned char *' to 'char *'",
-          "line": 7734
+          "line": 6312
         },
         {
           "code": "C2664",
           "msg": "'void (int,char *,int *,int)' : cannot convert parameter 2 from 'unsigned char *' to 'char *'",
-          "line": 7750
+          "line": 6328
         },
         {
           "code": "C2065",
           "msg": "'COERCE_UNSIGNED_INT64' : undeclared identifier",
-          "line": 8713
+          "line": 7239
         },
         {
           "code": "C2065",
           "msg": "'nearby_5359B0' : undeclared identifier",
-          "line": 8715
+          "line": 7241
         },
         {
           "code": "C2065",
           "msg": "'SingletonThunk_00539530' : undeclared identifier",
-          "line": 8990
+          "line": 7516
         },
         {
           "code": "C2297",
           "msg": "'+=' : illegal, right operand has type 'char *'",
-          "line": 9607
+          "line": 8133
         },
         {
           "code": "C2113",
           "msg": "pointer can only be subtracted from another pointer",
-          "line": 10281
+          "line": 8786
         },
         {
           "code": "C2065",
           "msg": "'aWt' : undeclared identifier",
-          "line": 10407
+          "line": 8912
         },
         {
           "code": "C2373",
           "msg": "'PAL3_LoadUICursor' : redefinition; different type modifiers",
-          "line": 10851
+          "line": 9356
         },
         {
           "code": "C2065",
           "msg": "'crt_sub_00541490' : undeclared identifier",
-          "line": 10930
-        },
-        {
-          "code": "C2065",
-          "msg": "'v13' : undeclared identifier",
-          "line": 10969
-        },
-        {
-          "code": "C2296",
-          "msg": "'*' : illegal, left operand has type 'void *(__cdecl *)(class CCBSystem *,int)'",
-          "line": 10969
+          "line": 9437
         },
         {
           "code": "C2065",
           "msg": "'fn' : undeclared identifier",
-          "line": 10996
+          "line": 9503
         },
         {
           "code": "C2440",
           "msg": "'type cast' : cannot convert from 'double' to 'class PAL3 *'",
-          "line": 11038
-        },
-        {
-          "code": "C2440",
-          "msg": "'=' : cannot convert from 'class CCBSystem *' to 'int'",
-          "line": 11043
-        },
-        {
-          "code": "C2059",
-          "msg": "syntax error : ')'",
-          "line": 11043
-        },
-        {
-          "code": "C2143",
-          "msg": "syntax error : missing ';' before '{'",
-          "line": 11044
-        },
-        {
-          "code": "C2181",
-          "msg": "illegal else without matching if",
-          "line": 11049
-        },
-        {
-          "code": "C2664",
-          "msg": "'BinkOpen' : cannot convert parameter 1 from 'const char *' to 'void *'",
-          "line": 11196
-        },
-        {
-          "code": "C2664",
-          "msg": "'BinkOpen' : cannot convert parameter 1 from 'unsigned int' to 'void *'",
-          "line": 11215
-        },
-        {
-          "code": "C2664",
-          "msg": "'BinkSetVolume' : cannot convert parameter 1 from 'class BINK *' to 'int'",
-          "line": 11223
+          "line": 9545
         }
       ]
     },
     "pal3/src/globals.cpp": {
-      "status": "fail",
-      "error_count": 2,
-      "errors": [
-        {
-          "code": "C2372",
-          "msg": "'aDatascriptComb' : redefinition; different types of indirection",
-          "line": 658
-        },
-        {
-          "code": "C2372",
-          "msg": "'aDatascriptComb_0' : redefinition; different types of indirection",
-          "line": 729
-        }
-      ]
+      "status": "ok",
+      "error_count": 0,
+      "errors": []
     }
   }
 }
