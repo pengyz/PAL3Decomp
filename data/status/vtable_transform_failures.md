@@ -1542,3 +1542,6 @@
 | `CUtil::~CUtil` | inline | `PropUI` | 20 | self_arg_mismatch | `(*(void (**)(PropUI *, int))(*(_DWORD *)&m_pPropUI->UIWnd + 20))(m_pPropUI, 1)` |
 | `ScriptVM::ExecuteBlock` | inline | `gbVisNode` | 24 | self_arg_mismatch | `(*(void (**)(gbVisNode *, _DWORD))(*(_DWORD *)&_ESI->m_pCmdVisNode->gbChain1DNode + 24))( _ESI->m_pCmdVisNode, 0)` |
 | `ScriptVM::OpenSceneScript` | inline | `gbVisNode` | 24 | self_arg_mismatch | `(*(void (**)(gbVisNode *, _DWORD))(*(_DWORD *)&this->m_pCmdVisNode->gbChain1DNode + 24))( this->m_pCmdVisNode, 0)` |
+| `PalScript::GetCount` | inline | `scScriptInstance` | 20 | no_idb_vtbl_struct | `(*(int (**)(scScriptInstance *))(*(_DWORD *)this->m_pinst + 20))(this->m_pinst)` |
+| `PalScript::GetCount` | inline | `scScriptInstance` | 48 | no_idb_vtbl_struct | `(*(int (**)(scScriptInstance *, int))(*(_DWORD *)this->m_pinst + 48))(this->m_pinst, nVal)` |
+| `PalScript::SetIndex` | inline | `scScriptInstance` | 16 | no_idb_vtbl_struct | `(*(void (**)(scScriptInstance *, int))(*(_DWORD *)this->m_pinst + 16))(this->m_pinst, nVal)` |
