@@ -1,6 +1,30 @@
-[PLAN] skip 视图=plan payload 1909 条（旧 skip_functions 1909）
-[N20 selftest] 现役 N20a=0 N20b=2 N20c=0 (活性单测见 test_n20)
+[PLAN] skip 视图=plan payload 1906 条（唯一源=decompile_plan；不再读 skip_functions.json）
+[N20 selftest] 现役 N20a=0 N20b=0 N20c=0 (活性单测见 test_n20)
 [vtable] 改进: 168 → 142 (update vtable_baseline.json)
+[Holes] 结构洞（advisory；输入=注解 known_members+binary_size，不读 decomp）
+  类数=871 未覆盖=1508486B 尾填充=247B 内部未覆盖=1331段/529319B size_unknown=0 size_source_ida=0
+  Top20（按未覆盖字节）:
+    tagCpkAudioOvl               size=917504    uncovered=916844   uncovered_interior=0/0B 
+    ParticleEffect               size=362860    uncovered=362836   uncovered_interior=1/362836B 
+    MagicUI                      size=267300    uncovered=44732    uncovered_interior=21/44732B 
+    PropUI                       size=29056     uncovered=18732    uncovered_interior=48/18636B 
+    CG_UI                        size=39240     uncovered=18377    uncovered_interior=32/1106B 
+    DealData                     size=833340    uncovered=17266    uncovered_interior=2/6B 
+    MainEquipUI                  size=209008    uncovered=10221    uncovered_interior=41/5281B 
+    PalScriptMgr                 size=9516      uncovered=8762     uncovered_interior=67/8762B 
+    ScriptSystem                 size=8704      uncovered=8448     uncovered_interior=20/8448B 
+    RoleSystem                   size=8704      uncovered=5613     uncovered_interior=35/5613B 
+    UITitle_QCYM                 size=17676     uncovered=5212     uncovered_interior=7/120B 
+    PAL3                         size=4936      uncovered=4540     uncovered_interior=13/3604B 
+    CCBRoleState                 size=20568     uncovered=4522     uncovered_interior=24/4522B 
+    CEffTrackCylinder            size=4320      uncovered=4292     uncovered_interior=1/4292B 
+    CEffTrackGrid                size=4308      uncovered=4280     uncovered_interior=1/4280B 
+    CEffTrackQuad                size=4300      uncovered=4272     uncovered_interior=1/4272B 
+    CameraCtrl                   size=4088      uncovered=3476     uncovered_interior=24/2744B 
+    PathObj                      size=7208      uncovered=3048     uncovered_interior=1/3048B 
+    TaskBookUI                   size=143672    uncovered=2355     uncovered_interior=24/2115B 
+    CEffMgr                      size=43312     uncovered=2332     uncovered_interior=1/2332B 
+  基线对比（data/status/struct_holes_baseline.json）: 新增类=0 已修复=1 恶化=0 基线类数=872
 WARN: functions[0x00496190]: '__thiscall' without '::' in 'CreateSceneEntities' (sig: void __thiscall (int)) — likely member function, needs IDA investigation
 WARN: functions[0x0047f590]: '__thiscall' without '::' in 'ProcessTree' (sig: int __thiscall (int, int)) — likely member function, needs IDA investigation
 WARN: functions[0x004c4b00]: '__thiscall' without '::' in 'SetValue' (sig: int __thiscall (int)) — likely member function, needs IDA investigation
@@ -12,17 +36,395 @@ WARN: functions[0x00504e20]: '__thiscall' without '::' in 'j_Method_4D70B0' (sig
 WARN: functions[0x00505400]: '__thiscall' without '::' in 'j_j_Method_4D70B0' (sig: bool __thiscall (void *)) — likely member function, needs IDA investigation
 WARN: functions[0x0042c1c0]: '__thiscall' without '::' in 'CheckUIVisible' (sig: bool __thiscall (int)) — likely member function, needs IDA investigation
 WARN: functions[0x00456e20]: '__thiscall' without '::' in 'PauseAllStreams' (sig: void __thiscall (void *, unsigned __int8)) — likely member function, needs IDA investigation
+WARN: OVERLAP-VIEW: g_nRoleSystem_58B38C 落在 g_RoleSystemData 范围内 +0x12c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_EffEditorState 落在 g_EffMgrData 范围内 +0x48，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: FileName 落在 g_effectLogger 范围内 +0x80，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nTargetSlot 落在 g_effectLogger 范围内 +0xadc，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nSaveDataSize 落在 g_BaseVFileSystem 范围内 +0xb7348，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_PlayerAttBuffer 落在 g_ScreenMode 范围内 +0x66328，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_PalScriptTemplate 落在 g_ScreenMode 范围内 +0x7171e，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_PlayerAttBuffer2 落在 g_ScreenMode 范围内 +0x82528，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_PlayerAttTemplate 落在 g_ScreenMode 范围内 +0x82828，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_PlayerAttTemplate 落在 g_PlayerAttBuffer2 范围内 +0x300，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nRoleMoveParam 落在 g_RoleSystemMain 范围内 +0x278，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_fScriptTimeAccum 落在 g_RoleSystemMain 范围内 +0x21f0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nPtrArray_C04300 落在 g_C10Data 范围内 +0x8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_pRoleTeam1_Capacity 落在 g_RoleTeamArray 范围内 +0xc，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nSceneMode 落在 g_nSceneFlags 范围内 +0x4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nPAL3_C0437C 落在 g_nSceneFlags 范围内 +0xc，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nSceneState_0 落在 g_SceneArray 范围内 +0x4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nSceneType 落在 g_SceneArray 范围内 +0x8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_pSceneArrayEnd 落在 g_SceneArray 范围内 +0xc，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_pSceneArrayEnd2 落在 g_SceneArray2 范围内 +0xc，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_pRoleSystems 落在 g_RoleSlotBuf 范围内 +0x1bc0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nUnk61D8 落在 g_RoleSlotBuf 范围内 +0x1e38，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_vRotateAxis 落在 g_ScriptSystemData 范围内 +0x908，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_iniReadBuf 落在 g_ScriptSystemData 范围内 +0xe94，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_pSceneTransitionEnd 落在 g_gamefrm 范围内 +0xdc，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_UIListBoxDlg 落在 g_gamefrm 范围内 +0x290，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_UISceneMapDlg 落在 g_gamefrm 范围内 +0xf40，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_CCBEditorInst 落在 g_gamefrm 范围内 +0x1394，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_EffTableEnd 落在 g_17A7BData 范围内 +0x20，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_pCCBRoleStateArrayEnd 落在 g_RoleSystemCombat 范围内 +0x40c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_fCBTimer 落在 g_RoleSystemCombat 范围内 +0x698，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: pfVal 落在 g_RoleSystemCombat 范围内 +0x9f8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_CCBStageCamBuffer 落在 g_RoleSystemCombat 范围内 +0x9fc，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dwInitParam 落在 g_RoleSystemCombat 范围内 +0xe28，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nActorRenderCount 落在 g_RoleSystemCombat 范围内 +0xe34，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_hCBStageCamDlg 落在 g_RoleSystemCombat 范围内 +0xe38，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_bWPARAM_17A9926 落在 g_RoleSystemCombat 范围内 +0xe3e，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nCCBUISelectedRole 落在 g_RoleSystemCombat 范围内 +0xe54，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nCCBUI_17A9940 落在 g_RoleSystemCombat 范围内 +0xe58，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_bCommandEdited 落在 g_RoleSystemCombat 范围内 +0xe5e，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_CCBStageState 落在 g_RoleSystemCombat 范围内 +0x1d88，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nCBStageFlags 落在 g_RoleSystemCombat 范围内 +0x1d98，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nCBRoleAnimData 落在 g_RoleSystemCombat 范围内 +0x1db8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_fCombatHalfParam 落在 g_CombatTaskData 范围内 +0x8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_fCombatTimer 落在 g_StageRoleData 范围内 +0x7c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nCombatViewMode 落在 g_RoleSystemCombat 范围内 +0xe24，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_hCombatDlg1 落在 g_RoleSystemCombat 范围内 +0xe2c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_hCombatDlg2 落在 g_RoleSystemCombat 范围内 +0xe30，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: flt_17AA800 落在 g_RoleSystemCombat 范围内 +0x1d18，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_AISelectItems 落在 g_RoleSystemCombat 范围内 +0x1168，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_AISelectSkills 落在 g_RoleSystemCombat 范围内 +0x1268，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_AISelectHealItems 落在 g_RoleSystemCombat 范围内 +0x1368，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A9F50 落在 g_RoleSystemCombat 范围内 +0x1468，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17AA050 落在 g_RoleSystemCombat 范围内 +0x1568，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17AA150 落在 g_RoleSystemCombat 范围内 +0x1668，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17AA250 落在 g_RoleSystemCombat 范围内 +0x1768，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17AA350 落在 g_RoleSystemCombat 范围内 +0x1868，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17AA450 落在 g_RoleSystemCombat 范围内 +0x1968，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17AA808 落在 g_RoleSystemCombat 范围内 +0x1d20，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17AA818 落在 g_RoleSystemCombat 范围内 +0x1d30，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17AA828 落在 g_RoleSystemCombat 范围内 +0x1d40，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17AA838 落在 g_RoleSystemCombat 范围内 +0x1d50，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17AA848 落在 g_RoleSystemCombat 范围内 +0x1d60，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17AA858 落在 g_RoleSystemCombat 范围内 +0x1d70，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_afRoleDebuffTickFactor 落在 g_RoleSystemCombat 范围内 +0x1a68，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17AA914 落在 g_RoleSystemCombat 范围内 +0x1e2c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17AA918 落在 g_RoleSystemCombat 范围内 +0x1e30，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17AAA20 落在 g_RoleSystemCombat 范围内 +0x1f38，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17AAA24 落在 g_RoleSystemCombat 范围内 +0x1f3c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17AAA28 落在 g_RoleSystemCombat 范围内 +0x1f40，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_800000 落在 g_BaseVFileSystem 范围内 +0x33e88，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_AABC04 落在 g_ScreenMode 范围内 +0x7142c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_DBA118 落在 g_gamefrm 范围内 +0x148，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_DBA830 落在 g_gamefrm 范围内 +0x860，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_80AB19 落在 g_BaseVFileSystem 范围内 +0x3e9a1，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_80AB20 落在 g_BaseVFileSystem 范围内 +0x3e9a8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_80AB21 落在 g_BaseVFileSystem 范围内 +0x3e9a9，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_80AC01 落在 g_BaseVFileSystem 范围内 +0x3ea89，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_80AC02 落在 g_BaseVFileSystem 范围内 +0x3ea8a，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_80AC03 落在 g_BaseVFileSystem 范围内 +0x3ea8b，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_80AC04 落在 g_BaseVFileSystem 范围内 +0x3ea8c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_80AC05 落在 g_BaseVFileSystem 范围内 +0x3ea8d，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_80AC06 落在 g_BaseVFileSystem 范围内 +0x3ea8e，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_80AC07 落在 g_BaseVFileSystem 范围内 +0x3ea8f，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_AABC03 落在 g_ScreenMode 范围内 +0x7142b，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_AABEF7 落在 g_ScreenMode 范围内 +0x7171f，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_AABEF8 落在 g_ScreenMode 范围内 +0x71720，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_AABEF9 落在 g_ScreenMode 范围内 +0x71721，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_ABAB09 落在 g_ScreenMode 范围内 +0x80331，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_ABC000 落在 g_ScreenMode 范围内 +0x81828，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_ABC001 落在 g_ScreenMode 范围内 +0x81829，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: word_ABC002 落在 g_ScreenMode 范围内 +0x8182a，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_ABC00B 落在 g_ScreenMode 范围内 +0x81833，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_ABC00C 落在 g_ScreenMode 范围内 +0x81834，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_ABC00D 落在 g_ScreenMode 范围内 +0x81835，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: word_ABC00E 落在 g_ScreenMode 范围内 +0x81836，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_ABE000 落在 g_ScreenMode 范围内 +0x83828，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_ABE00B 落在 g_ScreenMode 范围内 +0x83833，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17AA91C 落在 g_RoleSystemCombat 范围内 +0x1e34，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17AA920 落在 g_RoleSystemCombat 范围内 +0x1e38，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17AAA2C 落在 g_RoleSystemCombat 范围内 +0x1f44，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_pathFinder 落在 g_palScript 范围内 +0x488，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C1096C 落在 g_palScript 范围内 +0x4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C109F0 落在 g_palScript 范围内 +0x88，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_C10A0E 落在 g_palScript 范围内 +0xa6，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_fTileWidth 落在 g_palScript 范围内 +0x734，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C110CC 落在 g_palScript 范围内 +0x764，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C110D0 落在 g_palScript 范围内 +0x768，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10BA0 落在 g_palScript 范围内 +0x238，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A8EF5 落在 g_RoleSystemCombat 范围内 +0x40d，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A8EF6 落在 g_RoleSystemCombat 范围内 +0x40e，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A8EF7 落在 g_RoleSystemCombat 范围内 +0x40f，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A8EF8 落在 g_RoleSystemCombat 范围内 +0x410，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_bCCBDisplayInitialized 落在 g_RoleSystemCombat 范围内 +0xe3c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A9925 落在 g_RoleSystemCombat 范围内 +0xe3d，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A9927 落在 g_RoleSystemCombat 范围内 +0xe3f，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A9930 落在 g_RoleSystemCombat 范围内 +0xe48，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A9931 落在 g_RoleSystemCombat 范围内 +0xe49，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A9932 落在 g_RoleSystemCombat 范围内 +0xe4a，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A9933 落在 g_RoleSystemCombat 范围内 +0xe4b，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A9934 落在 g_RoleSystemCombat 范围内 +0xe4c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A9935 落在 g_RoleSystemCombat 范围内 +0xe4d，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A9936 落在 g_RoleSystemCombat 范围内 +0xe4e，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A9937 落在 g_RoleSystemCombat 范围内 +0xe4f，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A9938 落在 g_RoleSystemCombat 范围内 +0xe50，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A9944 落在 g_RoleSystemCombat 范围内 +0xe5c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A9945 落在 g_RoleSystemCombat 范围内 +0xe5d，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A9947 落在 g_RoleSystemCombat 范围内 +0xe5f，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A9948 落在 g_RoleSystemCombat 范围内 +0xe60，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A9949 落在 g_RoleSystemCombat 范围内 +0xe61，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A994A 落在 g_RoleSystemCombat 范围内 +0xe62，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A994B 落在 g_RoleSystemCombat 范围内 +0xe63，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A994C 落在 g_RoleSystemCombat 范围内 +0xe64，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A994D 落在 g_RoleSystemCombat 范围内 +0xe65，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A994E 落在 g_RoleSystemCombat 范围内 +0xe66，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_17A994F 落在 g_RoleSystemCombat 范围内 +0xe67，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8E6C 落在 g_RoleSystemCombat 范围内 +0x384，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8E7C 落在 g_RoleSystemCombat 范围内 +0x394，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8E88 落在 g_RoleSystemCombat 范围内 +0x3a0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8E8C 落在 g_RoleSystemCombat 范围内 +0x3a4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8E94 落在 g_RoleSystemCombat 范围内 +0x3ac，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8E98 落在 g_RoleSystemCombat 范围内 +0x3b0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8E9C 落在 g_RoleSystemCombat 范围内 +0x3b4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8EA0 落在 g_RoleSystemCombat 范围内 +0x3b8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8EA4 落在 g_RoleSystemCombat 范围内 +0x3bc，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8EB0 落在 g_RoleSystemCombat 范围内 +0x3c8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8EB4 落在 g_RoleSystemCombat 范围内 +0x3cc，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8EB8 落在 g_RoleSystemCombat 范围内 +0x3d0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8EBC 落在 g_RoleSystemCombat 范围内 +0x3d4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8EC0 落在 g_RoleSystemCombat 范围内 +0x3d8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8EC4 落在 g_RoleSystemCombat 范围内 +0x3dc，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8EC8 落在 g_RoleSystemCombat 范围内 +0x3e0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8ECC 落在 g_RoleSystemCombat 范围内 +0x3e4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8ED0 落在 g_RoleSystemCombat 范围内 +0x3e8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8EDC 落在 g_RoleSystemCombat 范围内 +0x3f4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: flt_17A8E68 落在 g_RoleSystemCombat 范围内 +0x380，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_MagicUseTimeByRole 落在 g_RoleSystemCombat 范围内 +0x3f8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_ScriptMgrStringBuffer 落在 g_ScriptSystemData 范围内 +0xfa0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_bPartyFormationFlag 落在 g_palScript 范围内 +0x358，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_C10CC1 落在 g_palScript 范围内 +0x359，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_C10D94 落在 g_palScript 范围内 +0x42c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_C10DA4 落在 g_palScript 范围内 +0x43c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_D8BC2C 落在 g_ScriptSystemData 范围内 +0x914，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_D8C324 落在 g_ScriptSystemData 范围内 +0x100c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_DBA25C 落在 g_gamefrm 范围内 +0x28c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8E74 落在 g_RoleSystemCombat 范围内 +0x38c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8E78 落在 g_RoleSystemCombat 范围内 +0x390，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8E80 落在 g_RoleSystemCombat 范围内 +0x398，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8E84 落在 g_RoleSystemCombat 范围内 +0x39c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8E90 落在 g_RoleSystemCombat 范围内 +0x3a8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8EA8 落在 g_RoleSystemCombat 范围内 +0x3c0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8EAC 落在 g_RoleSystemCombat 范围内 +0x3c4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_17A8ED8 落在 g_RoleSystemCombat 范围内 +0x3f0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A10 落在 g_palScript 范围内 +0xa8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A18 落在 g_palScript 范围内 +0xb0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A1C 落在 g_palScript 范围内 +0xb4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A20 落在 g_palScript 范围内 +0xb8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A28 落在 g_palScript 范围内 +0xc0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A2C 落在 g_palScript 范围内 +0xc4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A30 落在 g_palScript 范围内 +0xc8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A38 落在 g_palScript 范围内 +0xd0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A3C 落在 g_palScript 范围内 +0xd4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A40 落在 g_palScript 范围内 +0xd8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A48 落在 g_palScript 范围内 +0xe0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A4C 落在 g_palScript 范围内 +0xe4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A50 落在 g_palScript 范围内 +0xe8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A58 落在 g_palScript 范围内 +0xf0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A5C 落在 g_palScript 范围内 +0xf4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A60 落在 g_palScript 范围内 +0xf8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A68 落在 g_palScript 范围内 +0x100，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A6C 落在 g_palScript 范围内 +0x104，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A70 落在 g_palScript 范围内 +0x108，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A78 落在 g_palScript 范围内 +0x110，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A7C 落在 g_palScript 范围内 +0x114，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A80 落在 g_palScript 范围内 +0x118，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A88 落在 g_palScript 范围内 +0x120，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A8C 落在 g_palScript 范围内 +0x124，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A90 落在 g_palScript 范围内 +0x128，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A98 落在 g_palScript 范围内 +0x130，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A9C 落在 g_palScript 范围内 +0x134，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10AA0 落在 g_palScript 范围内 +0x138，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10AA8 落在 g_palScript 范围内 +0x140，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10AAC 落在 g_palScript 范围内 +0x144，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10AB0 落在 g_palScript 范围内 +0x148，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10AB8 落在 g_palScript 范围内 +0x150，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10ABC 落在 g_palScript 范围内 +0x154，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10AC0 落在 g_palScript 范围内 +0x158，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10AC8 落在 g_palScript 范围内 +0x160，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10ACC 落在 g_palScript 范围内 +0x164，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10AD0 落在 g_palScript 范围内 +0x168，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10AD8 落在 g_palScript 范围内 +0x170，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10ADC 落在 g_palScript 范围内 +0x174，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10AE0 落在 g_palScript 范围内 +0x178，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10AE8 落在 g_palScript 范围内 +0x180，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10AEC 落在 g_palScript 范围内 +0x184，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10AF0 落在 g_palScript 范围内 +0x188，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10AF8 落在 g_palScript 范围内 +0x190，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10AFC 落在 g_palScript 范围内 +0x194，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B00 落在 g_palScript 范围内 +0x198，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B08 落在 g_palScript 范围内 +0x1a0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B0C 落在 g_palScript 范围内 +0x1a4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B10 落在 g_palScript 范围内 +0x1a8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B18 落在 g_palScript 范围内 +0x1b0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B1C 落在 g_palScript 范围内 +0x1b4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B20 落在 g_palScript 范围内 +0x1b8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B28 落在 g_palScript 范围内 +0x1c0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B2C 落在 g_palScript 范围内 +0x1c4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B30 落在 g_palScript 范围内 +0x1c8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B38 落在 g_palScript 范围内 +0x1d0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B3C 落在 g_palScript 范围内 +0x1d4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B40 落在 g_palScript 范围内 +0x1d8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B48 落在 g_palScript 范围内 +0x1e0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B4C 落在 g_palScript 范围内 +0x1e4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B50 落在 g_palScript 范围内 +0x1e8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B58 落在 g_palScript 范围内 +0x1f0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B5C 落在 g_palScript 范围内 +0x1f4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B60 落在 g_palScript 范围内 +0x1f8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B68 落在 g_palScript 范围内 +0x200，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B6C 落在 g_palScript 范围内 +0x204，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B70 落在 g_palScript 范围内 +0x208，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B78 落在 g_palScript 范围内 +0x210，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B7C 落在 g_palScript 范围内 +0x214，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B80 落在 g_palScript 范围内 +0x218，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B88 落在 g_palScript 范围内 +0x220，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B8C 落在 g_palScript 范围内 +0x224，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B90 落在 g_palScript 范围内 +0x228，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B98 落在 g_palScript 范围内 +0x230，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10B9C 落在 g_palScript 范围内 +0x234，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10BA4 落在 g_palScript 范围内 +0x23c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10BA8 落在 g_palScript 范围内 +0x240，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10BAC 落在 g_palScript 范围内 +0x244，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10BB0 落在 g_palScript 范围内 +0x248，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10BB4 落在 g_palScript 范围内 +0x24c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10BB8 落在 g_palScript 范围内 +0x250，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10BBC 落在 g_palScript 范围内 +0x254，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10BC0 落在 g_palScript 范围内 +0x258，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10BC4 落在 g_palScript 范围内 +0x25c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10BC8 落在 g_palScript 范围内 +0x260，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10BCC 落在 g_palScript 范围内 +0x264，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10BD0 落在 g_palScript 范围内 +0x268，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10BD4 落在 g_palScript 范围内 +0x26c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10BD8 落在 g_palScript 范围内 +0x270，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10BDC 落在 g_palScript 范围内 +0x274，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10BE0 落在 g_palScript 范围内 +0x278，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10BE4 落在 g_palScript 范围内 +0x27c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10BE8 落在 g_palScript 范围内 +0x280，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10BEC 落在 g_palScript 范围内 +0x284，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10BF0 落在 g_palScript 范围内 +0x288，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10BF4 落在 g_palScript 范围内 +0x28c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10BF8 落在 g_palScript 范围内 +0x290，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10BFC 落在 g_palScript 范围内 +0x294，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C00 落在 g_palScript 范围内 +0x298，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C04 落在 g_palScript 范围内 +0x29c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C08 落在 g_palScript 范围内 +0x2a0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C0C 落在 g_palScript 范围内 +0x2a4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C10 落在 g_palScript 范围内 +0x2a8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C14 落在 g_palScript 范围内 +0x2ac，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C18 落在 g_palScript 范围内 +0x2b0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C1C 落在 g_palScript 范围内 +0x2b4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C20 落在 g_palScript 范围内 +0x2b8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C24 落在 g_palScript 范围内 +0x2bc，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C28 落在 g_palScript 范围内 +0x2c0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C2C 落在 g_palScript 范围内 +0x2c4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C30 落在 g_palScript 范围内 +0x2c8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C34 落在 g_palScript 范围内 +0x2cc，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C38 落在 g_palScript 范围内 +0x2d0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C3C 落在 g_palScript 范围内 +0x2d4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C40 落在 g_palScript 范围内 +0x2d8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C44 落在 g_palScript 范围内 +0x2dc，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C48 落在 g_palScript 范围内 +0x2e0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C4C 落在 g_palScript 范围内 +0x2e4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C50 落在 g_palScript 范围内 +0x2e8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C54 落在 g_palScript 范围内 +0x2ec，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C58 落在 g_palScript 范围内 +0x2f0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C5C 落在 g_palScript 范围内 +0x2f4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C60 落在 g_palScript 范围内 +0x2f8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C64 落在 g_palScript 范围内 +0x2fc，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C68 落在 g_palScript 范围内 +0x300，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C6C 落在 g_palScript 范围内 +0x304，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C70 落在 g_palScript 范围内 +0x308，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C74 落在 g_palScript 范围内 +0x30c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C78 落在 g_palScript 范围内 +0x310，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C7C 落在 g_palScript 范围内 +0x314，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C80 落在 g_palScript 范围内 +0x318，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C84 落在 g_palScript 范围内 +0x31c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C88 落在 g_palScript 范围内 +0x320，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10C8C 落在 g_palScript 范围内 +0x324，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_bParticleSlhtInitFlag 落在 g_palScript 范围内 +0x354，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10CD0 落在 g_palScript 范围内 +0x368，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10CD4 落在 g_palScript 范围内 +0x36c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10D40 落在 g_palScript 范围内 +0x3d8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10D54 落在 g_palScript 范围内 +0x3ec，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10D58 落在 g_palScript 范围内 +0x3f0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10D5C 落在 g_palScript 范围内 +0x3f4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10D60 落在 g_palScript 范围内 +0x3f8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10D64 落在 g_palScript 范围内 +0x3fc，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10D68 落在 g_palScript 范围内 +0x400，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10D6C 落在 g_palScript 范围内 +0x404，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10D70 落在 g_palScript 范围内 +0x408，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10D74 落在 g_palScript 范围内 +0x40c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10D78 落在 g_palScript 范围内 +0x410，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10D7C 落在 g_palScript 范围内 +0x414，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10D8C 落在 g_palScript 范围内 +0x424，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10D90 落在 g_palScript 范围内 +0x428，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10D98 落在 g_palScript 范围内 +0x430，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10D9C 落在 g_palScript 范围内 +0x434，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10DA0 落在 g_palScript 范围内 +0x438，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nSceneLoadMode 落在 g_ScriptSystemData 范围内 +0x8d4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_vBigMapRoleAxisY 落在 g_ScriptSystemData 范围内 +0x8dc，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_vBigMapRoleAxisZ 落在 g_ScriptSystemData 范围内 +0x8e0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_D8BC04 落在 g_ScriptSystemData 范围内 +0x8ec，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_D8BC08 落在 g_ScriptSystemData 范围内 +0x8f0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_D8BC14 落在 g_ScriptSystemData 范围内 +0x8fc，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_D8BC18 落在 g_ScriptSystemData 范围内 +0x900，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nSceneTransitionParamA 落在 g_ScriptSystemData 范围内 +0x918，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nSceneTransitionParamB 落在 g_ScriptSystemData 范围内 +0x91c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_bScriptPauseState 落在 g_ScriptSystemData 范围内 +0x920，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_D8C17C 落在 g_ScriptSystemData 范围内 +0xe64，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nScriptEventCount 落在 g_ScriptSystemData 范围内 +0x1004，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_pScriptEventArray 落在 g_ScriptSystemData 范围内 +0x1008，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nArcSaveMoney 落在 g_gamefrm 范围内 +0x270，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nArcSaveMoneyAdd 落在 g_gamefrm 范围内 +0x274，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nArcSaveMoneySub 落在 g_gamefrm 范围内 +0x278，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_pScenePanelConfig 落在 g_gamefrm 范围内 +0x280，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_DBA2B0 落在 g_gamefrm 范围内 +0x2e0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: flt_C10D44 落在 g_palScript 范围内 +0x3dc，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_fRoleMoveSpeedThreshold 落在 g_palScript 范围内 +0x3e0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_fRoleAnimFrameTime 落在 g_ScriptSystemData 范围内 +0x8a8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_fScriptTimerB 落在 g_ScriptSystemData 范围内 +0xbd8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_C10D80 落在 g_palScript 范围内 +0x418，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: byte_C10E2C 落在 g_palScript 范围内 +0x4c4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10A08 落在 g_palScript 范围内 +0xa0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nPrevActiveRoleIndex 落在 g_palScript 范围内 +0x35c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nActiveRoleIndex 落在 g_palScript 范围内 +0x360，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10D50 落在 g_palScript 范围内 +0x3e8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10D88 落在 g_palScript 范围内 +0x420，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_C10E50 落在 g_palScript 范围内 +0x4e8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_vBigMapRoleAxisX 落在 g_ScriptSystemData 范围内 +0x8d8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_D8BC00 落在 g_ScriptSystemData 范围内 +0x8e8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_vecBigMapRoleRotation 落在 g_ScriptSystemData 范围内 +0x8f8，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_fTileHeight 落在 g_ScriptSystemData 范围内 +0xbac，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_pBigMapRoleSystem 落在 g_ScriptSystemData 范围内 +0xbd4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_pScriptScopeSentinel 落在 g_ScriptSystemData 范围内 +0xf98，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_apSceneScriptPtrs 落在 g_ScriptSystemData 范围内 +0x1010，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nSceneScriptCount 落在 g_ScriptSystemData 范围内 +0x1014，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nSceneScriptCount 落在 g_apSceneScriptPtrs 范围内 +0x4，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_anScriptHSPeriodTable 落在 g_gamefrm 范围内 +0x44，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nArcSaveStorePriceMod 落在 g_gamefrm 范围内 +0x27c，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: g_nArcSaveReputation 落在 g_gamefrm 范围内 +0x284，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: dword_DC0DE8 落在 g_gamefrm 范围内 +0x6e18，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: unk_17A95E4 落在 g_RoleSystemCombat 范围内 +0xafc，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: unk_17A9950 落在 g_RoleSystemCombat 范围内 +0xe68，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: unk_17A9A50 落在 g_RoleSystemCombat 范围内 +0xf68，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: unk_17A9B50 落在 g_RoleSystemCombat 范围内 +0x1068，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: unk_C10D38 落在 g_palScript 范围内 +0x3d0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: unk_D8B4A0 落在 g_ScriptSystemData 范围内 +0x188，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: unk_D8B938 落在 g_ScriptSystemData 范围内 +0x620，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: unk_D8C2C8 落在 g_ScriptSystemData 范围内 +0xfb0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: unk_D8C2E8 落在 g_ScriptSystemData 范围内 +0xfd0，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: unk_DBA0D4 落在 g_gamefrm 范围内 +0x104，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
+WARN: OVERLAP-VIEW: unk_DBA134 落在 g_gamefrm 范围内 +0x164，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.build_overlap_table）
 WARN: CXX_GATE:baseline_stale:same_addr:0x4BEF50:_UIWnd|~UIWnd
 WARN: N15[advisory普查]: 5个有vtable类无ctor证据=伪造候选(身份案队列): CCBUICtrl,PalScriptWaitObj,ScreenEffectRingNode,SkillUI,SwordUI
-WARN: C8:no_complete_family:CEffObj:~CEffObj CEffObj ~CEffObj 产物族(0x004c0620)无定义源条目——伴生标记缺失, 在 plan 登记 reason=declaration_only/deleting 判定 — 无完全形族(源dtor体待手写, 债登记)
+WARN: N16:退役字段遗留(迁移中, WARN) declaration_only=0 signature=32 sig=0 (structs 全域含 known_methods；清零后转硬错)
 WARN: N20a[CCBUI]:0x00516100 del 压制态 L1 载体(注册符号 va=0x00516100 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
-WARN: N20b[CCBUI]: 类级载体全空(2条dtor全压制) → ??1/??_G 符号双丢(债务可见)
-WARN: N20b[CEffObj]: 类级载体全空(1条dtor全压制) → ??1/??_G 符号双丢(债务可见)
 WARN: N20a[SkillUI]:0x00525520 del 压制态 L1 载体(注册符号 va=0x00525520 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
 WARN: N20a[UIAnimateCtrlEX]:0x00452830 del 压制态 L1 载体(注册符号 va=0x00452830 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
-WARN: N20a[UIFrameContainer]:0x00442370 del 压制态 L1 载体(注册符号 va=0x00442370 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
 WARN: N20a[UISceneFrm]:0x00459240 del 压制态 L1 载体(注册符号 va=0x00459240 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
-WARN: N22[dtor对偶闭环]: N22a 完全形缺失/误名 32 + N22b 裸claim 17 ——工作清单 data/status/n22_pair_closure.json(三态裁决逐案)
+WARN: N22[dtor对偶闭环]: N22a 完全形缺失/误名 26 + N22b 裸claim 9 ——工作清单 data/status/n22_pair_closure.json(三态裁决逐案)
 WARN: name_drift: globals[0x00a01b01] 注解名'unk_A01B01' != IDB名'dword_A01B01'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x00a01b10] 注解名'unk_A01B10' != IDB名'dword_A01B10'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x00a01b14] 注解名'unk_A01B14' != IDB名'dword_A01B14'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
@@ -113,12 +515,10 @@ WARN: name_drift: globals[0x00de6a44] 注解名'unk_DE6A44' != IDB名'dword_DE6A
 WARN: name_drift: globals[0x00de6a48] 注解名'unk_DE6A48' != IDB名'dword_DE6A48'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x00de9388] 注解名'unk_DE9388' != IDB名'dword_DE9388'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x00de9cb0] 注解名'unk_DE9CB0' != IDB名'dword_DE9CB0'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
-WARN: name_drift: 246 个 decomp 引用的地址后缀标识符无 ida/注解条目(池余部病) — 字节直读取证后补 globals.json 条目: byte_1010100, byte_1895330, byte_1895338, byte_189537C, byte_1895502, byte_189598F, byte_1896AC0, byte_60AF10
+WARN: name_drift: 59 个 decomp 引用的地址后缀标识符无 ida/注解条目(池余部病) — 字节直读取证后补 globals.json 条目: byte_A01B00, dword_56AEE8, dword_56B884, dword_570324, dword_573800, dword_573810, dword_573A5C, dword_573C64
 FROZEN: skip_functions[0x00411ba0] 'Array::_nearby_411ba0' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请在 plan 标 reason=declaration_only 或变参签名
 FROZEN: skip_functions[0x004431b0] '_sdtor_call_dtor' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请在 plan 标 reason=declaration_only 或变参签名
-FROZEN: skip_functions[0x004506c0] 'sub_4506C0' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请在 plan 标 reason=declaration_only 或变参签名
 FROZEN: skip_functions[0x004c5d70] 'sub_4C5D70' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请在 plan 标 reason=declaration_only 或变参签名
-FROZEN: skip_functions[0x0053c2b0] '_sdtor_call_dtor' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请在 plan 标 reason=declaration_only 或变参签名
 FROZEN: skip_functions[0x0053d3f0] 'sub_53D3F0' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请在 plan 标 reason=declaration_only 或变参签名
 FROZEN: skip_functions[0x00541e40] 'std_logic_error_vf0_logic_error' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请在 plan 标 reason=declaration_only 或变参签名
 FROZEN: CANON:C1:gbBinkVideo:v0 gbBinkVideo v0: 2/7 槽缺name
@@ -134,21 +534,18 @@ FROZEN: CANON:C9:RoleSystem:0x004209e0:name RoleSystem slot6 名字与基类不�
 FROZEN: CANON:C9:UIEmote:0x0044ab00:name UIEmote slot1 名字与基类不一致: 本=GetType(0044ab00) 基=Render(00445cd0) → 折叠载体名≠链律名, 语义名需定谳
 FROZEN: CANON:C9:UIEmote:0x0044e980:name UIEmote slot5 名字与基类不一致: 本=OnVisible(0044e980) 基=~UIWnd(00445b20) → 折叠载体名≠链律名, 语义名需定谳
 FROZEN: CANON:C9:UIEmote:0x0044eb40:name UIEmote slot0 名字与基类不一致: 本=Reset(0044eb40) 基=ShowClipped(00445e70) → 折叠载体名≠链律名, 语义名需定谳
-FROZEN: CANON:C10:RoleCamera:m_nStackIdx:a RoleCamera.m_nStackIdx@+28 落入基类gbCamera子对象区[0,376) — 布局冲突
-FROZEN: CANON:C10:RoleCamera:m_nStackSize:a RoleCamera.m_nStackSize@+32 落入基类gbCamera子对象区[0,376) — 布局冲突
 
-0 new errors + 22 frozen(advisory), 113 warnings — PASS
+0 new errors + 18 frozen(advisory), 491 warnings — PASS
 
 [Invariants] advisory 模式（只报告计数，不影响退出码）...
-[D] FAIL（根因前置）：注解有 vtables 但生成头 +0x0 不是 vptr 的类 **3 个**
-    CPK                      size=917948   (未找到生成头; 手写头 bad: include/pal3/gen/CPK.h)
+[D] FAIL（根因前置）：注解有 vtables 但生成头 +0x0 不是 vptr 的类 **2 个**
     gbChain1DNode            size=8        (未找到生成头; 手写头 bad: include/pal3/gen/gbChain1DNode.h)
     gbLightObj               size=216      (未找到生成头; 手写头 bad: include/pal3/gen/gbLightObj.h)
 [A] PASS：没有任何 code 位置的 __vftable
-[B] PASS：207 个 sub_ 符号的声明/调用形参数全部一致（另 104 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
+[B] PASS：125 个 sub_ 符号的声明/调用形参数全部一致（另 51 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
 
 [ADVISORY] 非门禁报告：以下计数不影响任何退出码
-编译阻塞项 3；潜伏项 0  => ADVISORY-ONLY（不阻断）
+编译阻塞项 2；潜伏项 0  => ADVISORY-ONLY（不阻断）
 [ADVISORY] 计数如上，**本模式恒 exit 0** —— 存量清零后才可升为硬失败 ✓
 
 [UnionTriviality] 检查 union 按值成员的平凡性（B34 成因，存量=0 ⇒ 硬失败）...
@@ -158,22 +555,20 @@ union 按值成员类型共 7 个：FightItemScriptBlock, RoleAttRemarkSkills, t
 ✅ 无 landmine：没有 union 按值成员类带 ctor/dtor
 
 [MemberExtent] **advisory**：检查「成员末端 < binary_size」（apply 拒绝的前置）...
-成员末端 < binary_size 的检查：越界 1 个
-   ✗ scVARIANT_data: binary_size=4 但成员末端=5（as_float@1）
-[WARN] MemberExtent 报出违反（advisory，不影响退出码）—— 见上方清单；已登记为既存缺陷（Comp_DonateUI m_state），未取证前不改注解 ✓
+成员末端 < binary_size 的检查：越界 0 个
+   ✅ 无不变量破坏
 APPLY: updating annotations in PAL3.exe.i64 ...
 -> OK: annotations applied
 
 [Invariants] advisory 模式（只报告计数，不影响退出码）...
-[D] FAIL（根因前置）：注解有 vtables 但生成头 +0x0 不是 vptr 的类 **3 个**
-    CPK                      size=917948   (未找到生成头; 手写头 bad: include/pal3/gen/CPK.h)
+[D] FAIL（根因前置）：注解有 vtables 但生成头 +0x0 不是 vptr 的类 **2 个**
     gbChain1DNode            size=8        (未找到生成头; 手写头 bad: include/pal3/gen/gbChain1DNode.h)
     gbLightObj               size=216      (未找到生成头; 手写头 bad: include/pal3/gen/gbLightObj.h)
 [A] PASS：没有任何 code 位置的 __vftable
-[B] PASS：207 个 sub_ 符号的声明/调用形参数全部一致（另 104 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
+[B] PASS：128 个 sub_ 符号的声明/调用形参数全部一致（另 54 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
 
 [ADVISORY] 非门禁报告：以下计数不影响任何退出码
-编译阻塞项 3；潜伏项 0  => ADVISORY-ONLY（不阻断）
+编译阻塞项 2；潜伏项 0  => ADVISORY-ONLY（不阻断）
 [ADVISORY] 计数如上，**本模式恒 exit 0** —— 存量清零后才可升为硬失败 ✓
 
 Next: python pipeline/cli.py export
