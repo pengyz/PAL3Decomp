@@ -204,7 +204,7 @@
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(UpdateFrame): i"
   },
   "0x004c1660": {
-   "name": "DestroyEffBase",
+   "name": "~CEffBink",
    "evidence_level": "unverified",
    "sig_model": {
     "return": "int",
@@ -214,7 +214,11 @@
     "pending": false
    },
    "role": "complete_dtor",
-   "product_of": "0x004c1640"
+   "product_of": "0x004c1640",
+   "name_note": "完全形析构器：删除式桩 0x004c1640 的 +0x3 call 目标（product_of 互指），体 释放 m_pTask 数组并清零容量，符合析构形态；旧名 DestroyEffBase 系跨二进制/旧命名污染。证据 asm/pal3/decomp/*004c1660.json + original/PAL3.exe 反汇编。",
+   "flags": [
+    "dtor"
+   ]
   }
  },
  "base_size": 52,

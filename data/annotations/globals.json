@@ -602,11 +602,13 @@
   "category": "const_data"
  },
  "0x00592da4": {
-  "name": "byte_592DA4",
+  "name": "g_szSaveStateEndMarker",
   "reason": ".data string pointer used in string comparison; runtime-initialized",
   "type": "char[3]",
   "category": "const_data",
-  "source": " | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）"
+  "source": " | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
+  "name_note": "PalScript_FindSaveStateString 0x431c10 _strcmpi 与存档串比较；字面值 \"End\"",
+  "evidence_level": "B"
  },
  "0x00595960": {
   "name": "a13i2",
@@ -1339,10 +1341,11 @@
   "category": "ptr_table"
  },
  "0x005d3c68": {
-  "name": "unk_5D3C68",
+  "name": "g_afParticleColorTable",
   "type": "float",
   "source": "C2065:skip_to_int | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、 | [全局类型账 2026-10-16] int→**float**（A 级 opcode 证：访问点 0x4b487b 等 `flds 0x5d3c68` = x87 单精度浮点装载 ⇒ 型=float 铁证；原 retyping int 失败系型错 ✓）",
-  "category": "const_data"
+  "category": "const_data",
+  "name_note": "粒子颜色浮点表：UIParticle::AutoScrollParticlesEx@0x004b51a0 第52行与 Update3@0x004b59b0 第63行取 *(float*)((char*)&0x005d3c68+idx) 作颜色分量，RenderTarget::SetColor@0x004b4850 同用。"
  },
  "0x005d3c6c": {
   "name": "unk_5D3C6C",
@@ -1448,10 +1451,11 @@
   "source": " | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）"
  },
  "0x005d8884": {
-  "name": "dword_5D8884",
+  "name": "g_szCCBEditorStatusText",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "CCB 编辑器状态文本：CCBUICtrl::UpdateDisplay@0x004e0740 第50行与 DlgProcEditorMain@0x004e0a60 第122/221行用 \"%s\" 读取 (char*)&0x005d8884 写入 g_CCBStageCamBuffer。"
  },
  "0x005d88bc": {
   "name": "a164229",
@@ -4411,10 +4415,11 @@
   "category": "const_data"
  },
  "0x017aa550": {
-  "name": "flt_17AA550",
+  "name": "g_afRoleDebuffTickFactor",
   "type": "float",
   "source": "phantom_auto | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、",
-  "category": "const_data"
+  "category": "const_data",
+  "name_note": "按角色索引的 Debuff 每跳系数：CCBRoleState::TickDebuffs@0x004f48c0 第47-49行写 *(&0x017aa550+roleIdx)=值*-0.02，再乘1.5 并传给 AddCommand。"
  },
  "0x017aa914": {
   "name": "dword_17AA914",
@@ -4513,10 +4518,11 @@
   "category": "const_data"
  },
  "0x00dce33c": {
-  "name": "dword_DCE33C",
+  "name": "g_szCCBTooltipBuffer",
   "type": "int",
   "source": "phantom_auto | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "category": "const_data"
+  "category": "const_data",
+  "name_note": "CCB Stage 工具提示文本缓冲：Update@0x0051dfd0 第576行与 CCBStage::OnMessage@0x0051f1b0 第1203行均以 (const char*)&0x00dce33c 传给 CCBUICtrl::SetTooltip。"
  },
  "0x00dce43c": {
   "name": "dword_DCE43C",
@@ -5225,22 +5231,25 @@
   "category": "const_data"
  },
  "0x00dd4e3c": {
-  "name": "dword_DD4E3C",
+  "name": "g_szUILineBufferA",
   "type": "int",
   "source": "phantom_auto | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "category": "const_data"
+  "category": "const_data",
+  "name_note": "UI 文本行缓冲 A：UITitle_JDHY::HandleInput@0x004b20c0 第138行与 TaskBookUI::HandleInput@0x00455c40 第101行、HandleNavigation@0x004562c0 第72行用 sprintf(\"\\n      %s\", (char*)&0x00dd4e3c)。"
  },
  "0x00dd4f3c": {
-  "name": "dword_DD4F3C",
+  "name": "g_szUILineBufferB",
   "type": "int",
   "source": "phantom_auto | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "category": "const_data"
+  "category": "const_data",
+  "name_note": "UI 文本行缓冲 B：UITitle_JDHY::HandleInput@0x004b20c0 第148行、TaskBookUI::HandleInput@0x00455c40 第110行与 HandleNavigation@0x004562c0 第78行用 \"\\n %s\" 读取本地址。"
  },
  "0x00dd933c": {
-  "name": "dword_DD933C",
+  "name": "g_szSaveSectionLabelA",
   "type": "int",
   "source": "phantom_auto | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "category": "const_data"
+  "category": "const_data",
+  "name_note": "存档区段标签 A：StateUI::SaveData@0x004b2470 第51行、TaskBookUI::SaveData@0x00455f20 第51行与 UITitle_JDHY::LoadData@0x004b2920 第58行以 \"%s %s\" 读取本地址。"
  },
  "0x00dc25e8": {
   "name": "dword_DC25E8",
@@ -5393,10 +5402,11 @@
   "category": "const_data"
  },
  "0x00dca33c": {
-  "name": "dword_DCA33C",
+  "name": "g_szChineseDigitTable",
   "type": "int",
   "source": "phantom_auto | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "category": "const_data"
+  "category": "const_data",
+  "name_note": "中文数字字符串表，步长256字节：FormatChineseNumber@0x004a36b0 第6/7/10行以 (char*)&0x00dca33c + 256*n 取个位/十位字符串；gbBinkVideo 第85行直接当首串。"
  },
  "0x00dccd3c": {
   "name": "dword_DCCD3C",
@@ -5405,10 +5415,11 @@
   "category": "const_data"
  },
  "0x00dcce3c": {
-  "name": "dword_DCCE3C",
+  "name": "g_szBinkPlayerDataLabel",
   "type": "int",
   "source": "phantom_auto | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "category": "const_data"
+  "category": "const_data",
+  "name_note": "Bink 播放器数据标签：gbBinkVideo::InitPlayerData@0x0052d230 第73/92/109行均以其地址作为格式参数读取，用于初始化播放器数据串。"
  },
  "0x00dccf3c": {
   "name": "dword_DCCF3C",
@@ -5813,10 +5824,12 @@
   "category": "const_data"
  },
  "0x00dc373c": {
-  "name": "dword_DC373C",
+  "name": "g_fCameraBlendFactor",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "category": "const_data"
+  "category": "const_data",
+  "name_note": "CameraCtrl_UpdateBlendWeight 0x48d040 读取作浮点混合系数",
+  "evidence_level": "B"
  },
  "0x00dc413c": {
   "name": "dword_DC413C",
@@ -5843,10 +5856,11 @@
   "category": "const_data"
  },
  "0x00dc633c": {
-  "name": "dword_DC633C",
+  "name": "g_szSaveSectionLabelB",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "category": "const_data"
+  "category": "const_data",
+  "name_note": "存档区段标签 B：StateUI::SaveData@0x004b2470 第49行、TaskBookUI::SaveData@0x00455f20 第49行与 UITitle_JDHY::LoadData@0x004b2920 第56行以 \"%s %d\" 读取本地址。"
  },
  "0x00dc643c": {
   "name": "dword_DC643C",
@@ -5945,10 +5959,11 @@
   "category": "const_data"
  },
  "0x00dccc3c": {
-  "name": "dword_DCCC3C",
+  "name": "g_szUIHintLabel",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "category": "const_data"
+  "category": "const_data",
+  "name_note": "UI 提示文本标签：PropUI::OnMessage@0x0046f650 第370行、SaleUI::sub_46B4B0@0x0046b4b0 第359行、CameraCtrl::InitBlendState@0x0048cce0 第87行用 \"\\n %s\" 读取本地址。"
  },
  "0x00dcec3c": {
   "name": "dword_DCEC3C",
@@ -6281,10 +6296,12 @@
   "category": "const_data"
  },
  "0x00a00110": {
-  "name": "byte_A00110",
+  "name": "g_nKeyCodeBound",
   "type": "char[261]",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账） | 2026-11-24 Family B 类型修正: int→char[261] (下一符号间距+0x105, 编译器裁判 C2664 uchar*→char*)",
-  "category": "const_data"
+  "category": "const_data",
+  "name_note": "UITitle_JDHY/SwordUI/EquipUI OnMessage 以 a3 > 本值作按键码上界",
+  "evidence_level": "B"
  },
  "0x00a00215": {
   "name": "byte_A00215",
@@ -6863,10 +6880,12 @@
   "category": "const_data"
  },
  "0x00a00703": {
-  "name": "byte_A00703",
+  "name": "g_bNoteItemsInitFlag",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "category": "const_data"
+  "category": "const_data",
+  "name_note": "UITitle_JDHY_InitNoteItems 0x4b15f0 初始化、TaskBookUI_RefreshTaskList 0x4551a0 读",
+  "evidence_level": "B"
  },
  "0x00a00704": {
   "name": "byte_A00704",
@@ -7055,16 +7074,18 @@
   "category": "game_state"
  },
  "0x00dc25f4": {
-  "name": "dword_DC25F4",
+  "name": "g_bUIAnimateCtrlInitFlag",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "UIAnimateCtrlEX 延迟初始化标志：Render@0x00452aa0 第67-70行检查 (0x00dc25f4 & 1) 并置位低字节，属一次性初始化守卫。"
  },
  "0x00de6a4c": {
-  "name": "dword_DE6A4C",
+  "name": "g_bRenderTarget3InitFlag",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "RenderTarget3 单例延迟初始化标志：RenderTarget3::GetInstance@0x004b65a0 第3-5行检查并置位 (0x00de6a4c & 1) 低字节。"
  },
  "0x00ec9f0c": {
   "name": "byte_EC9F0C",
@@ -7205,10 +7226,12 @@
   "category": "function_static"
  },
  "0x00bfdab0": {
-  "name": "dword_BFDAB0",
+  "name": "g_pUITextArea",
   "type": "int",
   "source": "final_fix | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：锚",
-  "category": "anchor_object"
+  "category": "anchor_object",
+  "name_note": "NPCAnimUpdate 0x4105b0 / PAL3_InitSubsystems 0x408be0 读取的 UITextArea 指针",
+  "evidence_level": "B"
  },
  "0x005dbfb0": {
   "name": "asc_5DBFB0",
@@ -7560,10 +7583,12 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
  "0x00c1109c": {
-  "name": "dword_C1109C",
+  "name": "g_fTileWidth",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "RoleSystem_CalcTileDistance 0x4163b0 与 MoveToTile 0x412a90 用它除世界坐标得格子索引",
+  "evidence_level": "B"
  },
  "0x00c110cc": {
   "name": "dword_C110CC",
@@ -8309,10 +8334,12 @@
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_A00319; BSS 零初始化域"
  },
  "0x00c10cc0": {
-  "name": "byte_C10CC0",
+  "name": "g_bPartyFormationFlag",
   "type": "char",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_C10CC0; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_C10CC0; BSS 零初始化域",
+  "name_note": "SetupPartyFormation 0x40e110 与 SetupPartyFormationWide 0x40e3c0 共用阵型宽度标志",
+  "evidence_level": "B"
  },
  "0x00c10cc1": {
   "name": "byte_C10CC1",
@@ -10907,10 +10934,12 @@
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10C8C; BSS 零初始化域"
  },
  "0x00c10cbc": {
-  "name": "dword_C10CBC",
+  "name": "g_bParticleSlhtInitFlag",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10CBC; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10CBC; BSS 零初始化域",
+  "name_note": "PalScript_InitParticleSlht 0x410840 赋值、ScriptSystem_Render 0x40c630 判断",
+  "evidence_level": "B"
  },
  "0x00c10cd0": {
   "name": "dword_C10CD0",
@@ -11027,10 +11056,11 @@
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10DA0; BSS 零初始化域"
  },
  "0x00c11740": {
-  "name": "dword_C11740",
+  "name": "g_nCameraPathMode",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C11740; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C11740; BSS 零初始化域",
+  "name_note": "相机路径/战斗模式标志：PAL3::StartCombat@0x00407320 第69行由 atoi 写入、第71行置1；CameraCtrl::InitPathState@0x0041ef30 第9行置1。"
  },
  "0x00c1174c": {
   "name": "dword_C1174C",
@@ -11039,10 +11069,12 @@
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C1174C; BSS 零初始化域"
  },
  "0x00d8bbec": {
-  "name": "dword_D8BBEC",
+  "name": "g_nSceneLoadMode",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BBEC; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BBEC; BSS 零初始化域",
+  "name_note": "LoadScene 0x422950 保存、PAL3_ResetForNewScene 0x569110 按 1/2 分支",
+  "evidence_level": "B"
  },
  "0x00d8bbf4": {
   "name": "dword_D8BBF4",
@@ -11081,22 +11113,26 @@
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BC18; BSS 零初始化域"
  },
  "0x00d8bc30": {
-  "name": "dword_D8BC30",
+  "name": "g_nSceneTransitionParamA",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BC30; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BC30; BSS 零初始化域",
+  "name_note": "场景切换参数 A：ResetSceneFlags@0x004236b0 第6行清零；Actor::DoSceneTransition@0x00537a90 第159行写入；Actor::LoadActorModel@0x00538500 第214行读入 Buffer_1512。"
  },
  "0x00d8bc34": {
-  "name": "dword_D8BC34",
+  "name": "g_nSceneTransitionParamB",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BC34; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BC34; BSS 零初始化域",
+  "name_note": "场景切换参数 B：ResetSceneFlags@0x004236b0 第7行清零；Actor::DoSceneTransition@0x00537a90 第155行写入；Actor::LoadActorModel@0x00538500 第215行读入 Buffer_1516。"
  },
  "0x00d8bc38": {
-  "name": "dword_D8BC38",
+  "name": "g_bScriptPauseState",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BC38; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BC38; BSS 零初始化域",
+  "name_note": "ScriptVM_UpdatePauseState 0x42c810 与 PalScript_Op_CameraYaw 0x438f50 读写暂停状态",
+  "evidence_level": "B"
  },
  "0x00d8c17c": {
   "name": "dword_D8C17C",
@@ -11105,16 +11141,18 @@
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8C17C; BSS 零初始化域"
  },
  "0x00d8c31c": {
-  "name": "dword_D8C31C",
+  "name": "g_nScriptEventCount",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8C31C; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8C31C; BSS 零初始化域",
+  "name_note": "脚本事件数组计数（低16位有效）：PtrArray::IsArrayReady@0x004325a0 第8/12行用 (_WORD)0x00d8c31c 做 0 判断与自增上界，FindScriptEventByID@0x00432600 同用。"
  },
  "0x00d8c320": {
-  "name": "dword_D8C320",
+  "name": "g_pScriptEventArray",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8C320; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8C320; BSS 零初始化域",
+  "name_note": "脚本事件数组基址：PtrArray::IsArrayReady@0x004325a0 第10/15行以 0x00d8c320 为基址按72字节步进取字符串/指针，FindScriptEventByID@0x00432600 第9行按18 DWORD步进查事件ID。"
  },
  "0x00d8c478": {
   "name": "dword_D8C478",
@@ -12149,10 +12187,11 @@
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8E4B8; BSS 零初始化域"
  },
  "0x00d92780": {
-  "name": "dword_D92780",
+  "name": "g_nMiniGameParamBackup",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D92780; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D92780; BSS 零初始化域",
+  "name_note": "小游戏参数备份：UIGameFrm::_init_44f8d0@0x0044f8d0 第180行与 g_nMiniGameParam 比较；gbBinkVideo::LoadScreenScene@0x00533250 第94行用它恢复 g_nMiniGameParam；PalScript::Op_GetHS_UnHock_type 第25行写回。"
  },
  "0x00dba240": {
   "name": "dword_DBA240",
@@ -12173,10 +12212,12 @@
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_DBA248; BSS 零初始化域"
  },
  "0x00dba250": {
-  "name": "dword_DBA250",
+  "name": "g_pScenePanelConfig",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_DBA250; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_DBA250; BSS 零初始化域",
+  "name_note": "UIScenePanel_CreateSettingsUI 0x44c120 读取的场景设置面板配置指针",
+  "evidence_level": "B"
  },
  "0x00dba2b0": {
   "name": "dword_DBA2B0",
@@ -12251,16 +12292,20 @@
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_DE997C; BSS 零初始化域"
  },
  "0x00de99b4": {
-  "name": "dword_DE99B4",
+  "name": "g_nParticleEffectPassCount",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_DE99B4; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_DE99B4; BSS 零初始化域",
+  "name_note": "CEffgbParticle_RenderEffectPass 0x4c8e90 读取的粒子 pass 计数",
+  "evidence_level": "B"
  },
  "0x00de99e8": {
-  "name": "dword_DE99E8",
+  "name": "g_nGridEffectPassCount",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_DE99E8; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_DE99E8; BSS 零初始化域",
+  "name_note": "CEffGrid_RenderEffectPass 0x4ca1d0 读取的网格 pass 计数",
+  "evidence_level": "B"
  },
  "0x00de99f0": {
   "name": "dword_DE99F0",
@@ -12329,10 +12374,11 @@
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 flt_C10D44; BSS 零初始化域"
  },
  "0x00c10d48": {
-  "name": "flt_C10D48",
+  "name": "g_fRoleMoveSpeedThreshold",
   "type": "float",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 flt_C10D48; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 flt_C10D48; BSS 零初始化域",
+  "name_note": "寻路移动速度阈值：RoleSystem::UpdateMoveTimer@0x00414a10 第3行写 12.0*14.0；PathFind@0x00414a30 第73行比较、第82行用本值除以速度，属路径步长阈值。"
  },
  "0x00d8bbc0": {
   "name": "flt_D8BBC0",
@@ -13643,10 +13689,12 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
  "0x00de333c": {
-  "name": "byte_DE333C",
+  "name": "g_szStringFormatBuffer",
   "type": "char",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "RoleAtt_FormatAttributeText 0x457f90 与 ArcSceneObject_FormatDescription 0x458a20 逐字节写 0x100 缓冲",
+  "evidence_level": "B"
  },
  "0x00de5784": {
   "name": "byte_DE5784",
@@ -13811,16 +13859,20 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
  "0x00c10cc4": {
-  "name": "dword_C10CC4",
+  "name": "g_nPrevActiveRoleIndex",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "CCBUICtrl_CreatePanelUI 0x4aa9c0 与 SwordUI_Update 0x4ad540 读取上一活动角色下标",
+  "evidence_level": "B"
  },
  "0x00c10cc8": {
-  "name": "dword_C10CC8",
+  "name": "g_nActiveRoleIndex",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "ScriptUpdate 0x40c230 以 352*本值索引 g_RoleSlotBuf，是活动角色槽下标",
+  "evidence_level": "B"
  },
  "0x00c10d50": {
   "name": "dword_C10D50",
@@ -13859,16 +13911,19 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
  "0x00d8bc10": {
-  "name": "dword_D8BC10",
+  "name": "g_vecBigMapRoleRotation",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "大地图角色旋转向量：UIBigMap::RenderRole@0x00424570 第43行写 1065353216(1.0f)，第144/228行把 &0x00d8bc10 强转为 gbVec3D* 传给 gbMatrixStack::Rotate。"
  },
  "0x00d8bec4": {
-  "name": "dword_D8BEC4",
+  "name": "g_fTileHeight",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "RoleSystem_ProcessAction 0x42a010 用它除坐标得格子索引，是格子高度",
+  "evidence_level": "B"
  },
  "0x00d8beec": {
   "name": "dword_D8BEEC",
@@ -13877,22 +13932,28 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
  "0x00d8c2b0": {
-  "name": "dword_D8C2B0",
+  "name": "g_pScriptScopeSentinel",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "PalScript_EvalExprTree 0x431100 与 ResolveScope 0x431390 作作用域哨兵指针比较",
+  "evidence_level": "B"
  },
  "0x00d8c328": {
-  "name": "dword_D8C328",
+  "name": "g_apSceneScriptPtrs",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "StopSceneScripts 0x4323c0 以 本值+4*i 取脚本指针，是场景脚本数组首址",
+  "evidence_level": "B"
  },
  "0x00d8c32c": {
-  "name": "dword_D8C32C",
+  "name": "g_nSceneScriptCount",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "StopSceneScripts 0x4323c0 / PalScriptMgr_ClearAllScript 0x4324b0 作循环上界",
+  "evidence_level": "B"
  },
  "0x00d8c348": {
   "name": "dword_D8C348",
@@ -13913,10 +13974,11 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
  "0x00d8c368": {
-  "name": "dword_D8C368",
+  "name": "g_anScriptSlotValues",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "按脚本槽索引的临时值表：PalScript::ProcessGBKString@0x00433f90 第61/80/93行写 *(&0x00d8c368 + 2*g_ScriptSlotIdx)，步长2 DWORD。"
  },
  "0x00d8c468": {
   "name": "dword_D8C468",
@@ -13925,10 +13987,11 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
  "0x00dba014": {
-  "name": "dword_DBA014",
+  "name": "g_anScriptHSPeriodTable",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "按索引的 HS 周期表：PalScript::Op_GetHS_Period_type@0x00436bd0 第17行写 *(&0x00dba014+idx)=v4；Actor::DoSceneTransition 第171行与 LoadActorModel 第231行取本地址作数组基。"
  },
  "0x00dba24c": {
   "name": "dword_DBA24C",
@@ -13949,10 +14012,11 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
  "0x00de6a40": {
-  "name": "dword_DE6A40",
+  "name": "g_pRenderTarget3Singleton",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "RenderTarget3 单例指针：InitRenderTarget3Singleton@0x004b65e0 第4行 operator delete((void*)0x00de6a40)，第5行置0，是单例销毁/复位的持有地址。"
  },
  "0x00de9350": {
   "name": "dword_DE9350",

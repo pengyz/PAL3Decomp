@@ -329,8 +329,8 @@
    "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445c10(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)"
   },
   "0x0043d880": {
-   "name": "__deleting_view",
-   "name_note": "UIWnd 基类构造调用（批 15-16 改名遗留）",
+   "name": "~UI3DCtrl",
+   "name_note": "完全形析构器：删除式桩 0x0043d860 的 +0x3 call 目标（product_of 互指），体 尾调 UIWnd::~UIWnd，符合析构形态；旧名 __deleting_view 系跨二进制/旧命名污染。证据 asm/pal3/decomp/*0043d880.json + original/PAL3.exe 反汇编。",
    "name_source": "P1 数据源修复 2026-11-01",
    "sig_model": {
     "cc": "thiscall",
@@ -340,7 +340,10 @@
     "varargs": false
    },
    "role": "complete_dtor",
-   "product_of": "0x0043d860"
+   "product_of": "0x0043d860",
+   "flags": [
+    "dtor"
+   ]
   }
  },
  "vtables": [

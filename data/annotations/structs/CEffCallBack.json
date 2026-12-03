@@ -184,7 +184,7 @@
    "flags_evidence": "sig_model同名+同参数结构()+基槽0x0055434f(CEffObj) 2026-11-17 机械推导(sig退役后纯结构化判定)"
   },
   "0x004c2890": {
-   "name": "BeginMultiPass",
+   "name": "~CEffCallBack",
    "evidence_level": "unverified",
    "sig_model": {
     "return": "int",
@@ -194,7 +194,11 @@
     "pending": false
    },
    "role": "complete_dtor",
-   "product_of": "0x004c2870"
+   "product_of": "0x004c2870",
+   "name_note": "完全形析构器：删除式桩 0x004c2870 的 +0x3 call 目标（product_of 互指），体 成员释放形，符合析构形态；旧名 BeginMultiPass 系跨二进制/旧命名污染。证据 asm/pal3/decomp/*004c2890.json + original/PAL3.exe 反汇编。",
+   "flags": [
+    "dtor"
+   ]
   }
  },
  "base_size": 52,

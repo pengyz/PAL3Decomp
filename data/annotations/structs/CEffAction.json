@@ -230,7 +230,7 @@
    "adjudication": "transplant_valid"
   },
   "0x004c0560": {
-   "name": "ExecutePasses",
+   "name": "~CEffAction",
    "evidence_level": "unverified",
    "sig_model": {
     "return": "int",
@@ -240,7 +240,11 @@
     "pending": false
    },
    "role": "complete_dtor",
-   "product_of": "0x004c0540"
+   "product_of": "0x004c0540",
+   "name_note": "完全形析构器：删除式桩 0x004c0540 的 +0x3 call 目标（product_of 互指），体 释放 task 数组并逐项 delete，符合析构形态；旧名 ExecutePasses 系跨二进制/旧命名污染。证据 asm/pal3/decomp/*004c0560.json + original/PAL3.exe 反汇编。",
+   "flags": [
+    "dtor"
+   ]
   }
  },
  "vtables": [

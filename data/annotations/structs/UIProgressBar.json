@@ -448,7 +448,7 @@
     },
     "0x00439130": {
       "evidence_level": "unverified",
-      "name": "Reset",
+      "name": "~UIProgressBar",
       "sig_model": {
         "cc": "thiscall",
         "params": [],
@@ -457,7 +457,11 @@
         "varargs": false
       },
       "role": "complete_dtor",
-      "product_of": "0x00439110"
+      "product_of": "0x00439110",
+      "name_note": "完全形析构器：删除式桩 0x00439110 的 +0x3 call 目标（product_of 互指），体 调 HideAll + UIWnd::~UIWnd，符合析构形态；旧名 Reset 系跨二进制/旧命名污染。证据 asm/pal3/decomp/*00439130.json + original/PAL3.exe 反汇编。",
+      "flags": [
+        "dtor"
+      ]
     }
   },
   "name": "UIProgressBar",

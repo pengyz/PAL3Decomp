@@ -107,24 +107,22 @@
       }
     },
     "0x004b7330": {
-      "name": "ProcessChain",
+      "name": "~CEffGroupNode",
       "name_source": "IDA语义分析 2026-11-01 批8",
-      "name_note": "链式节点处理（gbChain1DNode）",
+      "name_note": "完全形析构器：删除式桩 0x004b7310 的 +0x3 call 目标（product_of 互指），体 尾调 PAL3VisNode::Process 基析构，符合析构形态；旧名 ProcessChain 系跨二进制/旧命名污染。证据 asm/pal3/decomp/*004b7330.json + original/PAL3.exe 反汇编。",
       "sig_model": {
         "return": "void",
-        "cc": "thiscall",
-        "params": [
-          {
-            "type": "int",
-            "name": "a2"
-          }
-        ],
+        "cc": "__thiscall",
+        "params": [],
         "varargs": false,
         "pending": false
       },
       "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ProcessChain): ",
       "role": "complete_dtor",
-      "product_of": "0x004b7310"
+      "product_of": "0x004b7310",
+      "flags": [
+        "dtor"
+      ]
     }
   },
   "base_size": 92,

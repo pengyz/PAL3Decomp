@@ -239,23 +239,22 @@
   },
   "0x004431d0": {
    "evidence_level": "unverified",
-   "name": "DestroyCallingCtor",
+   "name": "~CCBPanelSlot",
    "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nVal1",
-      "type": "int"
-     }
-    ],
-    "pending": false,
     "return": "void",
-    "varargs": false
+    "cc": "__thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
    },
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(DestroyCallingC",
    "source": "| 签名缺参批量 2026-10-06：ret 8/4=2 参 vs 签名 0——补 2 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）",
    "role": "complete_dtor",
-   "product_of": "0x004431b0"
+   "product_of": "0x004431b0",
+   "name_note": "完全形析构器：删除式桩 0x004431b0 的 +0x3 call 目标（product_of 互指），体 尾调 UICaption::~UICaption 基子对象析构，符合析构形态；旧名 DestroyCallingCtor 系跨二进制/旧命名污染。证据 asm/pal3/decomp/*004431d0.json + original/PAL3.exe 反汇编。",
+   "flags": [
+    "dtor"
+   ]
   }
  },
  "vtables": [

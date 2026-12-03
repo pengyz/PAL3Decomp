@@ -56,7 +56,7 @@
    "name_note": " | 债清偿定谳20261121: debt_ready——真体洁净: gbMatrix4::LoadIdentity+清零(矩阵复位), 可恢复体发射 (probe23函数头验证+probe24就地反编译) | 债清偿20261121: probe24就地反编译体洁净→摘declaration_only恢复体发射; skip孪生同步摘除"
   },
   "0x004b6fb0": {
-   "name": "Process",
+   "name": "~PAL3VisNode",
    "evidence_level": "unverified",
    "sig_model": {
     "return": "int",
@@ -66,7 +66,11 @@
     "pending": false
    },
    "role": "complete_dtor",
-   "product_of": "0x004b6f90"
+   "product_of": "0x004b6f90",
+   "name_note": "完全形析构器：删除式桩 0x004b6f90 的 +0x3 call 目标（product_of 互指），体 写 gbVisNode/gbNBTreeNode vftable + gbChain1D 析构，符合析构形态；旧名 Process 系跨二进制/旧命名污染。证据 asm/pal3/decomp/*004b6fb0.json + original/PAL3.exe 反汇编。",
+   "flags": [
+    "dtor"
+   ]
   }
  },
  "base_size": 88,
