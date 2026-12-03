@@ -167,8 +167,14 @@ def _try_global_name(name):
         return None
     # Handle named globals (e.g. Buffer): 全局地址重叠检测/分解唯一读点 [#357]
     if name in store.global_addrs:
+        addr = store.global_addrs[name]
+        # 自身实例优先：该地址已有独立 struct_instance ⇒ 它是对象本体，不是视图
+        # （#357 回归：缺此守卫会把 g_gamefrm.m_pDialog 这类指针槽位拆成成员路径，
+        #   生成 `g_gamefrm.m_pDialog.m_dwTrickID[361]` 触发 C2228，见 #361 census）
+        if any(b == addr for b, _e, _n, _t in store.struct_instances):
+            return None
         from global_overlap import resolve_named_global
-        return resolve_named_global(name, store.global_addrs[name], store)
+        return resolve_named_global(name, addr, store)
     return None
 
 

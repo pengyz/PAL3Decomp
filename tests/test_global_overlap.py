@@ -52,3 +52,16 @@ def test_nested_member_path():
     s.struct_members['S'][0x8] = ('arr', 'PtrArray[3]')
     s.struct_sizes['PtrArray'] = 16
     assert member_at_offset(s, 'S', 0x8 + 16) == ('.arr[1]', 'PtrArray')
+
+
+def test_exact_instance_not_decomposed():
+    """#357 回归：地址本身是某实例起点时不得分解为成员路径（否则生成 ptr.member 触发 C2228）。"""
+    from pipeline.gen import global_overlap  # noqa: F401
+    class S:
+        global_addrs = {'g_ptr': 0x1000}
+        global_types = {'g_ptr': 'void *'}
+        struct_instances = [(0x1000, 0x1004, 'g_ptr', 'PtrBox')]
+        struct_members = {'PtrBox': {0: ('m_pNext', 'void *')}}
+        struct_sizes = {'PtrBox': 4}
+    # stage4 的守卫在调用前拦截；这里断言 resolve 本身也拒绝自身实例
+    assert global_overlap.resolve_named_global('g_ptr', 0x1000, S) is None
