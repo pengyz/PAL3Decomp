@@ -220,6 +220,24 @@
   }
  ],
  "known_members": {
+  "0x5c": {
+   "name": "m_unk_0x5c",
+   "type": "int",
+   "offset": 92,
+   "size": 4,
+   "evidence_level": "B",
+   "source": "binary:disasm 0x004b72f3/0x004b74c6 写 dword；0x004b734a cmp dword [esi+0x5c],0x113；0x004b7377/0x004b7410/0x004b7599 读",
+   "name_note": "0x004b734a 将 [esi+0x5c] 与 0x113 比较，0x004b7377/0x004b7410/0x004b7599 连续取该 dword 作对象字段，写入点 0x004b72f3/0x004b74c6；宽度 4 字节可证，语义（效果/状态编号）不足以定名，暂用 m_unk_0x5c。"
+  },
+  "0x60": {
+   "name": "m_unk_0x60",
+   "type": "void *",
+   "offset": 96,
+   "size": 4,
+   "evidence_level": "B",
+   "source": "binary:disasm 0x004b7d76 mov [esi+0x60],eax; mov ecx,eax; call edi; 0x004b7f47 mov ecx,[esi+0x60]; cmp ecx,edi",
+   "name_note": "0x004b7d76 把新建对象指针写入 [esi+0x60]，随后 0x004b7f47 取该槽当对象基址比较/清理；可证为对象指针（4B），具体基类未证，暂用 void * m_unk_0x60。"
+  },
   "0xa4": {
    "name": "m_pTexture",
    "type": "gbTexture *",

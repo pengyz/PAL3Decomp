@@ -43,6 +43,22 @@
    "type": "int",
    "offset": 104,
    "evidence_level": "unverified"
+  },
+  "0x6c": {
+   "name": "m_unk_0x6c",
+   "type": "UIButton *",
+   "offset": 108,
+   "evidence_level": "B",
+   "source": "binary:disasm 0x0051a8cc mov ecx,[esi+0x6c] 后 test + call [eax+0x14]; 0x0051b1f2 构造函数写 0",
+   "name_note": "0x0051a8cc 取 [esi+0x6c] 当对象基址，解引用 vtable 后调用槽+0x14（UIWnd 族释放/隐藏形），0x0051b1f2 在构造函数中写 0；可证为指针，槽位语义不足以定具体按钮名，暂用 m_unk_0x6c。"
+  },
+  "0x70": {
+   "name": "m_unk_0x70",
+   "type": "UIButton *",
+   "offset": 112,
+   "evidence_level": "B",
+   "source": "binary:disasm 0x0051a8dd mov ecx,[esi+0x70]; cmp ecx,ebp; je; mov eax,[ecx]; call [eax+0x14]; 0x0051a8eb 写 0",
+   "name_note": "0x0051a8dd 取 [esi+0x70] 作为对象基址，与 0x6c 同形（解引用 vtable 调槽+0x14，随后 0x0051a8eb 清 0）；类型指针 A，语义名不足，暂用 m_unk_0x70。"
   }
  },
  "methods": {
