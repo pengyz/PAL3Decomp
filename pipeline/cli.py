@@ -908,6 +908,70 @@ def cmd_match(args=()):
             pass
 
 
+def _link_delta(cur, prev):
+    """五桶计数与上版差值（prev 为 None 时不带差值）。返回 [(name, n, delta|None)]。"""
+    out = []
+    for k, n in cur.items():
+        d = None
+        if isinstance(prev, dict) and k in prev:
+            try:
+                d = n - int(prev[k])
+            except (TypeError, ValueError):
+                d = None
+        out.append((k, n, d))
+    return out
+
+
+def _link_gate_should_fail(cur_gaps, prev_gaps):
+    """真缺口（declared_undefined）增长即门禁失败；无基线时不算失败。"""
+    if prev_gaps is None:
+        return False
+    return cur_gaps > prev_gaps
+
+
+def _link_section(top=10, skip_link=False):
+    """[Link] 五桶摘要 + 上版差值 + 真缺口清单 + 真缺口增长门禁。
+
+    判定/基线语义全部收敛到 pipeline/link_check.evaluate（唯一读点）：
+    - 基线 data/status/link_buckets_baseline.json 只在通过时刷新；
+    - `skip_link=True` 时不跑分类、不读上次 census、直接 ok；
+    - 返回 0（通过/首跑/跳过）或 1（真缺口增长）。
+    """
+    from link_check import evaluate
+    r = evaluate(_PROJECT_DIR, skip_link=skip_link)
+    if r['skipped']:
+        print('\n[Link] SKIPPED (--skip-link)：本次跳过链接层符号分类')
+        return 0
+    if r['reason'] and not r['counts']:
+        print('[Link] WARN: %s —— 跳过五桶摘要' % r['reason'])
+        return 0
+    counts = r['counts']
+    gaps = r['gaps']
+    sig = r['sig']
+    parts = []
+    for k, n, delta in _link_delta(counts, r.get('prev_buckets')):
+        parts.append('%s %d%s' % (k, n, '' if delta is None else (' (%+d)' % delta)))
+    print('\n[Link] unresolved 五桶摘要 (tools/link_unresolved_classify.py)...')
+    print('[Link] buckets: ' + ' | '.join(parts) + ' = %d' % sum(counts.values()))
+    if gaps:
+        print('[Link] 真缺口（声明未定义）前 %d 条：' % top)
+        for e in gaps[:top]:
+            loc = e.get('source_ref') or e.get('evidence_file_line') or ''
+            print('        %-8s %s  (refs=%s)  %s%s'
+                  % (e.get('class') or '-', e.get('method') or e.get('symbol'),
+                     e.get('ref_sites'), e.get('suggestion') or '',
+                     ('  [%s]' % loc) if loc else ''))
+    if sig:
+        print('[Link] 签名不匹配 %d 条（真问题，需对照 sig_model）' % len(sig))
+    if not r['ok']:
+        print('[Link] REGRESSION: 真缺口 %s → %d（增长，基线不刷新）'
+              % (r.get('prev_gaps'), len(gaps)))
+        return 1
+    if r.get('baseline_written'):
+        print('[Link] 基线已更新: data/status/link_buckets_baseline.json（真缺口 %d）' % len(gaps))
+    return 0
+
+
 def cmd_probe(args):
     """S1/S2 probe-compile census + 自动回归对账.
 
@@ -1252,6 +1316,13 @@ def cmd_loop(argv):
 
     # [Phase2 overlay 体系退役 2026-11-23·用户裁定] retain 状态块拆除——
     #   overlay 34/34 全漂移从未在现役树生效(纯态运行), phase2/ 目录+工具链整体退役
+
+    # [Link 门禁 2026-12-03] loop 默认输出五桶摘要 + 真缺口增长门禁（--skip-link 可跳）
+    if '--skip-link' in argv:
+        print('\n[Link] SKIPPED (--skip-link)：本次跳过链接层符号分类')
+    else:
+        if _link_section() != 0:
+            report['failed'].append('link')
 
     # 汇总 + 断言
     print()
