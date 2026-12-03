@@ -124,6 +124,24 @@ def _annotation_class_map():
 _ANN_CLS_MAP = None
 
 
+def _is_synthetic_product(method, entry):
+    """[#394] 编译器产物/IDA 消歧名判据：不是源码里的独立成员函数。
+
+    ①无注解身份且名形为 `_Cls_N`（IDA 同名消歧）或 `*Adjustor*`；
+    ②有注解身份且 role 显式标 adjustor_thunk/complete_dtor/deleting_dtor
+      但名不是 `~`（伴生体/调试 thunk 的源码侧没有这个成员）。
+    注解层方法名无 `_` 前缀（命名规则 §1），故不会误伤普通成员。
+    """
+    role = (entry.get('role') or '') if isinstance(entry, dict) else ''
+    if method in ('_scalar_dtor', '_vector_dtor') or method.startswith('_sdtor'):
+        return False  # 已有专门路由（backtick 归一形），不由本判据拦
+    if entry is None and (method.startswith('_') or method.startswith('sub_')
+                           or 'djustor' in method):
+        return True
+    return role in ('adjustor_thunk', 'complete_dtor', 'deleting_dtor') \
+        and not method.startswith('~')
+
+
 def collect_functions(decomp_dir=None):
     """Collect all functions from decomp, grouped by class and free functions.
 
@@ -144,7 +162,7 @@ def collect_functions(decomp_dir=None):
     free_funcs = []
     # [D2 计数可见 20261121] 静默丢弃改显式计数(5a7a3b86 静默吞教训同族)
     _census = {'empty': 0, 'sub_': 0, 'dtor_reject_no_identity': 0,
-               'dtor_emit': 0, 'dtor_reject_intent': 0}
+               'dtor_emit': 0, 'dtor_reject_intent': 0, 'synthetic_skip': 0}
 
     for f in sorted(decomp_dir.glob("*.json")):
         try:
@@ -281,6 +299,18 @@ def collect_functions(decomp_dir=None):
                 # 决策器故障 = fail-loud(静默回退=旧理论过滤复辟)
                 print("  [collect-D1-ERR] %s %s: %s" % (cls, addr, _e_di))
                 continue
+            # [#394 2026-12-04] 编译器产物/IDA 消歧名不是源码函数：
+            #   ①无注解身份且名带 `_` 前缀（IDA 同名消歧 `_Cls_N`）或 Adjustor 形
+            #   ②有注解身份但 role 显式标 adjustor_thunk/complete_dtor/deleting_dtor
+            #     （伴生体/调试 thunk，本源里没有独立成员函数）
+            # 此前这类体被当成员发射（如 PalScriptWaitObj::_ArraySlots /
+            # RenderTargetNode::_ParticleEffect_0 / gbLightObj_dtorAdjustorThunk），
+            # 但类头（SDK 类无生成头、注解无条目）没有声明 ⇒ C2039。
+            # 判据只认「注解身份 + 名形」，不发散到普通下划线成员（注解层无 `_` 名前缀）。
+            if _is_synthetic_product(method, _e):
+                _census['synthetic_skip'] += 1
+                continue
+
             from pipeline.gen.dtor_intent import should_route_dtor as _srd
             if _srd(method, _e):
                 # [D1 泛化跳过退役→意图路由 20261121] "编译器包装无源体"理论过滤
