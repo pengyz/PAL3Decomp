@@ -1,6 +1,6 @@
 {
  "$id": "pal3-annotation-schema-v1",
- "_doc": "标注层数据格式定义 2026-11-17。check_annotations N16 门禁按此校验。退役字段=禁止存在(非null)。 | lvars.json 已退役(2026-11-18): 330条合并入structs methods lvars字段, 独立文件禁止存在。 | [退役 2026-12-04] 退役字段不再列入 allowed/banned：由 check_annotations N16 直接扫描执行。",
+ "_doc": "标注层数据格式定义 2026-11-17。check_annotations N16 门禁按此校验。退役字段=禁止存在(非null)。 | lvars.json 已退役(2026-11-18): 330条合并入structs methods lvars字段, 独立文件禁止存在。 | [退役 2026-12-04] 退役字段不再列入 allowed/banned：由 check_annotations N16 直接扫描执行。 | [退役 2026-12-03·#357] overlaps_with 退役：重叠合法性改由地址范围+成员偏移(global_overlap.member_at_offset)判定；globals.json 禁存该字段。",
  "structs_class": {
   "required": [
    "name",
@@ -122,5 +122,11 @@
    "alt_name",
    "pending_adjudication"
   ]
+ },
+ "globals_json": {
+  "banned": [
+   "overlaps_with"
+  ],
+  "note": "全局地址重叠由 global_overlap 检测/分解；字段仅供注释, 禁止入 annotations"
  }
 }

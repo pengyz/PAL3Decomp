@@ -533,23 +533,22 @@ def check(struct_dir=None):
             gaddr = int(addr_str, 16)
         except ValueError:
             continue
-        # Check if this address falls within any other global's range
-        expected_overlaps = set(info.get('overlaps_with', []) or [])
+        # [#357 overlaps_with 退役] 重叠合法性=结构判据：owner 成员表在
+        # offset 处命中成员 ⇒ 可分解视图（不报）；owner 未建模该成员 ⇒ WARN
+        # 「视图待分解」（overlap 本身由二进制地址证明，不是注解写出来的）。
         for rstart, rend, rname, rtype in global_ranges:
             if rname == gname:
                 continue  # skip self
             if rstart <= gaddr < rend:
-                if rname in expected_overlaps:
-                    continue  # explicitly marked as intended overlap
-                gstruct = all_structs.get(gtype, {})
-                gsize = gstruct.get('binary_size', 0) or gstruct.get('pdb_size', 0)
-                if gsize:
-                    gend = gaddr + int(gsize)
-                    containment = "(entirely within)" if gend <= rend else "(extends beyond)"
-                    errors.append(
-                        f"globals[{addr_str}]: '{gname}' ({gtype}, {gsize}b) at +{gaddr - rstart} "
-                        f"inside '{rname}' ({rtype}) range [0x{rstart:X}-0x{rend:X}] "
-                        f"{containment} — add 'overlaps_with' to globals[{addr_str}] if intentional")
+                off = gaddr - rstart
+                _members = {m.get('offset'): m for m in
+                            (all_structs.get(rtype, {}) or {}).get('data_members', []) or []}
+                _hit = _members.get(off)
+                if _hit and _hit.get('name'):
+                    continue  # 可分解视图：Y ≡ gname._hit.name
+                # 未命中成员：重叠本身成立（地址范围），但无分解路径——
+                # 由 global_overlap.build_overlap_table 报告，不在此逐条灌 warning。
+                pass
 
     # 3c. Annotation globals that are neither in export nor in struct_instance range
     # A global in globals.json with a type must be either:
@@ -1384,6 +1383,22 @@ def _run_n16_schema_gate(errors, warnings):
             '(structs 全域含 known_methods；清零后转硬错)' % (
                 _retired_warn['declaration_only'], _retired_warn['signature'],
                 _retired_warn['sig']))
+    # [#357] globals.json 退役字段门（overlaps_with 等）
+    _gj = _sch.get('globals_json') or {}
+    _gp = os.path.join(_PROJECT_ROOT, 'data', 'annotations', 'globals.json')
+    try:
+        _gd = json.load(open(_gp, encoding='utf-8'))
+    except Exception as _e:
+        errors.append('N16:globals_unreadable %s' % _e)
+        _gd = {}
+    for _ga, _gv in _gd.items():
+        if not isinstance(_gv, dict):
+            continue
+        for _b in _gj.get('banned') or []:
+            if _b in _gv:
+                errors.append('N16:globals.%s 退役字段 %s 存在(见 annotation_schema.json globals_json.banned)' % (_ga, _b))
+                _n += 1
+
     # functions.json
     _fj = _sch['functions_json']
     _fpj = os.path.join(_PROJECT_ROOT, 'data', 'annotations', 'functions.json')

@@ -2264,10 +2264,7 @@
   "name": "g_PlayerAttBuffer",
   "source": "binary: ARC_PlayerAtt::Create(&g_PlayerAttBuffer, nVal); player attribute data buffer | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "type": "ARC_PlayerAtt",
-  "category": "const_data",
-  "overlaps_with": [
-   "g_ScreenMode"
-  ]
+  "category": "const_data"
  },
  "0x00aabef6": {
   "name": "g_PalScriptTemplate",
@@ -2279,10 +2276,7 @@
   "name": "g_PlayerAttBuffer2",
   "source": "binary: CUtil_InitGameSystems: ARC_PlayerAtt::Create(&g_PlayerAttBuffer2, nVal) | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "type": "ARC_PlayerAtt",
-  "category": "const_data",
-  "overlaps_with": [
-   "g_ScreenMode"
-  ]
+  "category": "const_data"
  },
  "0x00abd000": {
   "name": "g_PlayerAttTemplate",
@@ -2735,9 +2729,6 @@
   "name": "g_palScript",
   "type": "PalScript",
   "source": "binary: dynamic-init ctor thunk 0x4086c0 'mov ecx,offset stru_C10968; jmp PalScript::PalScript'; ctor installs vtable stru_56AC4C and writes +0x44/+0x48/+0x90/+0x94/+0x9C matching PalScript.json exactly; ctor EH unwind target UIWnd::_UIWnd (UIWnd-derived window); InitSubsystems Create/LoadResource('ui\\scene\\tiao')/ShowWindow on it; 729 instr refs, max access +0x768. Embedded singleton instance (was skip via PDB SceneMgrCamBlock.m_pUIScript pointer — PAL3A-only layout, disproven). | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：锚",
-  "overlaps_with": [
-   "g_SceneMgr"
-  ],
   "category": "anchor_object"
  },
  "0x00c11360": {
@@ -2876,9 +2867,6 @@
  },
  "0x00d8bc20": {
   "name": "g_vRotateAxis",
-  "overlaps_with": [
-   "g_ScriptSystemData"
-  ],
   "source": "binary: UIBigMap_RenderRole: gbMatrixStack::Rotate(pStack, angle, &g_vRotateAxis) | categorize: G5 分类标注：static 块三元组命中（注册内入账） | alias:2026-10-15 同址符号别名=类成员 ScriptSystemData.g_vRotateAxis(+0x908) 的全局视图,同字节双声明;治理=成员名权威,本条仅别名标注(非union场景,无字段级复用)",
   "type": "gbVec3D",
   "category": "function_static",
@@ -2975,20 +2963,14 @@
   "name": "g_UIListBoxDlg",
   "type": "UIListBox",
   "category": "game_state",
-  "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真 | 窗口切片定谳20261120: 该地址=g_gamefrm(UIGameFrm)内部子对象窗口(布局锚点表精确互证: +0x290=UIListBox容器段)——IDA切片锚名, 非独立分配",
-  "overlaps_with": [
-   "g_gamefrm"
-  ]
+  "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真 | 窗口切片定谳20261120: 该地址=g_gamefrm(UIGameFrm)内部子对象窗口(布局锚点表精确互证: +0x290=UIListBox容器段)——IDA切片锚名, 非独立分配"
  },
  "0x00dbaf10": {
   "binary_size": 1108,
   "name": "g_UISceneMapDlg",
   "type": "UISceneMap",
   "category": "game_state",
-  "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真 | 窗口切片定谳20261120: 该地址=g_gamefrm(UIGameFrm)内部子对象窗口(布局锚点表精确互证: +0xF40=UISceneMap)——IDA切片锚名, 非独立分配",
-  "overlaps_with": [
-   "g_gamefrm"
-  ]
+  "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真 | 窗口切片定谳20261120: 该地址=g_gamefrm(UIGameFrm)内部子对象窗口(布局锚点表精确互证: +0xF40=UISceneMap)——IDA切片锚名, 非独立分配"
  },
  "0x00dbb364": {
   "binary_size": 9624,
@@ -2996,10 +2978,7 @@
   "type": "CCBEditor",
   "overlap_evidence": "2026-09-21 撤除：原声明建立在\"UIStatic=248/Δ=96\"上，前提已被钉死复核 f314ccac 证伪（UIStatic=152，248 属 UIPushButton）⇒ 按 152，g_UISceneMapDlg@0xDBAF10 占位 1012、末端 0xDBB304，距 0xDBB364 余 96B ⇒ 不重叠 ⇒ 待重新取证。",
   "category": "pending",
-  "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：待 | 窗口切片定谳20261120: 该地址=g_gamefrm(UIGameFrm)内部子对象窗口(布局锚点表精确互证: +0x1394=UITitle段(CCBEditor型=另一切片误型))——IDA切片锚名, 非独立分配",
-  "overlaps_with": [
-   "g_gamefrm"
-  ]
+  "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：待 | 窗口切片定谳20261120: 该地址=g_gamefrm(UIGameFrm)内部子对象窗口(布局锚点表精确互证: +0x1394=UITitle段(CCBEditor型=另一切片误型))——IDA切片锚名, 非独立分配"
  },
  "0x00dc10fc": {
   "name": "g_nsub_41FA90_DC10FC",
@@ -7471,9 +7450,6 @@
   "name": "g_RoleSlotBuf",
   "type": "RoleSystem",
   "rename_reason": "Buffer collides with Hex-Rays local char Buffer[N] convention - shadow C2228s in StateUI(44)/Array(56). 5-slot x 1408B slot array per raw decomp (&::Buffer + 1408*elem) - adversarial review 2026-09-14. Slot-view array modeling of scalar members (m_fMatrixA etc.) pending; C2109s expected to remain until then.",
-  "overlaps_with": [
-   "g_SceneMgr"
-  ],
   "category": "anchor_object",
   "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：锚"
  },
@@ -7523,20 +7499,13 @@
   "name": "g_pathFinder",
   "type": "AStarPathFinder",
   "source": "global_add: W2-SceneMgr 处置闭合（84fd2ef7 Q1-3）：ctor thunk 0x4117A0→0x408390（call AStarPathFinder::AStarPathFinder@0x401000+写 vtable 0x56A6D0）+dtor 0x4117C0→0x4083D0+push@0x4117B0；3 处 this 物化。span≥33B 下界（精确 sizeof 留 W5 核） | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：锚 | 批0 单源清 2026-10-06：嵌入实例重叠标注（check 指引 overlaps_with）",
-  "category": "anchor_object",
-  "overlaps_with": [
-   "g_SceneMgr",
-   "g_palScript"
-  ]
+  "category": "anchor_object"
  },
  "0x00c11758": {
   "name": "g_UIManager",
   "type": "UIManager",
   "source": "global_add: W2-SceneMgr 处置闭合（84fd2ef7 Q1-4）：ctor thunk 0x41F2D0→0x41F300（55×0x44B 槽循环初始化+vtable 0x56AAC4）+dtor+push@0x41F2E0；2 处 this 物化（UIManager::LoadShadowTexture 0x41F5E0/UIManager::Render）；span≥0x95C | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：锚 | 批0 单源清 2026-10-06：嵌入实例重叠标注（check 指引 overlaps_with）",
-  "category": "anchor_object",
-  "overlaps_with": [
-   "g_SceneMgr"
-  ]
+  "category": "anchor_object"
  },
  "0x00de8e0c": {
   "name": "g_nRenderTarget2_DE8E0C",
@@ -8134,10 +8103,7 @@
   "type": "RoleSystem",
   "category": "anchor_object",
   "source": "[SetType 条目 20261122] 全局 RoleSystem 实例(0xC0A360)。name=stru_C0A360=SetType 后 IDA typed-struct 惯例稳定名——set_name 与 SetType 同名⇒幂等, 零管线改动。原 unk_C0A360=无类型时代hexrays 合成名, 类型已知(RoleSystem)后 unk_ 语义过时退役。union 落地后 hexrays 渲染 stru_C0A360.m_animStateU.m_nAnimState (char[2] 退化 char*) ⇒ Actor.cpp C2664×3(strcmpi/strcpy)消解; overlaps g_SceneMgr 大池区(门指引声明)",
-  "evidence_level": "verified",
-  "overlaps_with": [
-   "g_SceneMgr"
-  ]
+  "evidence_level": "verified"
  },
  "0x005d54e0": {
   "name": "byte_5D54E0",
@@ -13941,7 +13907,7 @@
  },
  "0x00d8c328": {
   "name": "g_apSceneScriptPtrs",
-  "type": "unsigned int",
+  "type": "PtrArray",
   "category": "game_state",
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
   "name_note": "StopSceneScripts 0x4323c0 以 本值+4*i 取脚本指针，是场景脚本数组首址",

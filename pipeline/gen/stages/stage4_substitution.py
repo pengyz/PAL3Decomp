@@ -165,21 +165,10 @@ def _try_global_name(name):
                     store.globals_map[name] = result
                     return result
         return None
-    # Handle named globals (e.g. Buffer): check struct_instance ranges
+    # Handle named globals (e.g. Buffer): 全局地址重叠检测/分解唯一读点 [#357]
     if name in store.global_addrs:
-        addr = store.global_addrs[name]
-        # If the name has its own struct_instance (exact address match),
-        # it's an independent global — don't resolve through parent
-        for base, end, _, _ in store.struct_instances:
-            if base == addr:
-                return None
-        # No exact match: try resolving through parent struct range
-        for base, end, gname, gtype in store.struct_instances:
-            if base < addr < end:
-                offset = addr - base
-                resolved = _resolve_offset(gtype, offset, '')
-                if resolved:
-                    return '%s%s' % (gname, resolved)
+        from global_overlap import resolve_named_global
+        return resolve_named_global(name, store.global_addrs[name], store)
     return None
 
 

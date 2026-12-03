@@ -5328,6 +5328,9 @@ def generate_globals():
             h_lines.append('extern %s (*%s[%s])(); // %s' % (_nt_arr.group(1), name, _nt_arr.group(2), addr_str))
             continue
 
+        # [#357] 分解视图不在头里重复声明（引用侧已改写成 owner.member）
+        if int(addr_str, 16) in _decomposed_global_addrs():
+            continue
         if typ in ('skip', 'exclude'):
             # export-layer skip — resurrect when the decompiler references
             # the name（W3 类型源律：墓碑 orig_type 优先 → 名字启发仅最后回退——
@@ -5790,6 +5793,22 @@ def _read_crt_init_data():
             return result
     return {}
 
+_DECOMPOSED_CACHE = {}
+
+
+def _decomposed_global_addrs():
+    """[#357] 分解视图地址集——唯一检测函数 global_overlap.build_overlap_table。
+    两态开关：PAL3_NO_GLOBAL_OVERLAP=1 关闭（等价性对照用）。"""
+    import os as _os357
+    if _os357.environ.get('PAL3_NO_GLOBAL_OVERLAP'):
+        return set()
+    if not _DECOMPOSED_CACHE:
+        from data import store as _st357
+        from global_overlap import build_overlap_table
+        _DECOMPOSED_CACHE['addrs'] = {row['alias_addr'] for row in build_overlap_table(_st357)}
+    return _DECOMPOSED_CACHE['addrs']
+
+
 def generate_globals_cpp():
     """Generate globals.cpp from ida_structs.json + PE binary + CRT init data."""
     import json as _json, re as _re
@@ -5826,7 +5845,11 @@ def generate_globals_cpp():
 
     _forced_names, _extra_entries = _forced_global_entries()
 
+    # [#357] 全局≡成员视图：地址落 owner 范围且偏移命中成员 ⇒ 存储归成员，不建独立对象
     def _should_skip_global(addr, name, typ, ann_info):
+        _a = addr if isinstance(addr, int) else int(str(addr), 16)
+        if _a in _decomposed_global_addrs():
+            return True
         # [导入引擎接口族 2026-11-19] IAT 槽=dllimport 成员调用的链接器产物,
         # 非源实体——判据**优先于** _forced_names(语料 bare 引用会被 stage5
         # 改写成成员调用消化; 类头已声明成员, 定义缺位合法)
