@@ -917,11 +917,65 @@ def cmd_probe(args):
     baseline afterwards so the next loop has a fresh reference.
     """
     script = os.path.join(_PIPELINE_DIR, 'probe_compile.py')
-    rc = subprocess.run([sys.executable, script] + args).returncode
+    # [Link 分类 2026-12-03] --skip-link 只控制 [Link] 摘要段，不透传给 probe_compile
+    _skip_link = '--skip-link' in args
+    _pc_args = [a for a in args if a != '--skip-link']
+    rc = subprocess.run([sys.executable, script] + _pc_args).returncode
     if rc != 0:
         sys.exit(rc)
 
     tools_dir = os.path.join(_PROJECT_DIR, 'tools')
+    # 3. [link 门禁 2026-10-16] 链接层盲区探针（S2 只编译不链接的 LNK 族盲区，
+    #    幽灵符号/ODR 重复在此可见）。棘轮语义：LNK2005 增长 / 单元未增而
+    #    unresolved 增长 ⇒ exit 1 且不刷新基线（保持退化可见）。
+    # 仅全量 probe 触发（args 空或 'all'）——codegen 链里的 `probe s2` 不触发，
+    # 避免每次 codegen 多付全量重编+链接成本。
+    if not args or args[0] in ('all', 'link'):
+        print("\n[Link] link-layer probe (LNK census, ratchet gate)...")
+        link_rc = subprocess.run(
+            [sys.executable, os.path.join(_PIPELINE_DIR, 'link_probe.py'), '--check']
+        ).returncode
+        if link_rc != 0:
+            print("[ERROR] link_probe --check exited %d —— 链接层回归"
+                  "（LNK2005 重复定义增长 / 未解析符号增长），基线未刷新。" % link_rc)
+            print("        确认后重锚：python3 pipeline/link_probe.py --rebaseline \"<理由>\"")
+            sys.exit(link_rc if link_rc > 0 else 1)
+
+        # [Link 分类 2026-12-03] 把 unresolved 拆成五桶（crt_boundary / unit_not_linked /
+        # declared_undefined / signature_mismatch / engine_sdk_boundary），默认只报不判红；
+        # 判定边界与阈值待真实分布稳定后再接门禁（首版只做观测，见 #374 拆分）。
+        if '--skip-link' in args:
+            print("[Link] SKIPPED (--skip-link)：本次跳过链接层符号分类")
+        else:
+            _cls = os.path.join(_PROJECT_DIR, 'tools', 'link_unresolved_classify.py')
+            print("\n[Link] unresolved 五桶分类 (tools/link_unresolved_classify.py)...")
+            _r = subprocess.run([sys.executable, _cls], capture_output=True, text=True,
+                                encoding='utf-8', errors='replace')
+            if _r.returncode != 0:
+                print("[Link] WARN: classifier exited %d —— 跳过五桶摘要" % _r.returncode)
+            else:
+                try:
+                    import json as _json
+                    with open(os.path.join(_PROJECT_DIR, 'data/status/link_unresolved_buckets.json'),
+                              encoding='utf-8') as _f:
+                        _d = _json.load(_f)
+                    _b = _d.get('buckets') or {}
+                    _counts = {k: len(v) for k, v in _b.items()}
+                    print("[Link] buckets: " + " | ".join("%s %d" % (k, n) for k, n in _counts.items())
+                          + " = %d" % sum(_counts.values()))
+                    _gaps = _b.get('declared_undefined') or []
+                    if _gaps:
+                        print("[Link] 真缺口（声明未定义）前 10 条：")
+                        for _e in _gaps[:10]:
+                            print("        %-8s %s  (refs=%s)  %s"
+                                  % (_e.get('class') or '-', _e.get('method') or _e.get('symbol'),
+                                     _e.get('ref_sites'), _e.get('suggestion') or ''))
+                    _sig = _b.get('signature_mismatch') or []
+                    if _sig:
+                        print("[Link] 签名不匹配 %d 条（真问题，需对照 sig_model）" % len(_sig))
+                except Exception as _e:  # noqa: BLE001 - 观测段不应打断管线
+                    print("[Link] WARN: could not read buckets json: %s" % _e)
+
     det_script = os.path.join(tools_dir, 'regression_detector.py')
 
     # 1. 对账：当前 census vs 上次基线（有基线才比）
@@ -976,57 +1030,6 @@ def cmd_probe(args):
         # 原先此处的 rc 也被丢弃（census 缺失时该脚本会抛错 → rc 2）。
         print("[ERROR] regression_detector.py --save-baseline exited %d." % save_rc)
         sys.exit(save_rc if save_rc > 0 else 1)
-
-    # 3. [link 门禁 2026-10-16] 链接层盲区探针（S2 只编译不链接的 LNK 族盲区，
-    #    幽灵符号/ODR 重复在此可见）。棘轮语义：LNK2005 增长 / 单元未增而
-    #    unresolved 增长 ⇒ exit 1 且不刷新基线（保持退化可见）。
-    # 仅全量 probe 触发（args 空或 'all'）——codegen 链里的 `probe s2` 不触发，
-    # 避免每次 codegen 多付全量重编+链接成本。
-    if not args or args[0] in ('all', 'link'):
-        print("\n[Link] link-layer probe (LNK census, ratchet gate)...")
-        link_rc = subprocess.run(
-            [sys.executable, os.path.join(_PIPELINE_DIR, 'link_probe.py'), '--check']
-        ).returncode
-        if link_rc != 0:
-            print("[ERROR] link_probe --check exited %d —— 链接层回归"
-                  "（LNK2005 重复定义增长 / 未解析符号增长），基线未刷新。" % link_rc)
-            print("        确认后重锚：python3 pipeline/link_probe.py --rebaseline \"<理由>\"")
-            sys.exit(link_rc if link_rc > 0 else 1)
-
-        # [Link 分类 2026-12-03] 把 unresolved 拆成五桶（crt_boundary / unit_not_linked /
-        # declared_undefined / signature_mismatch / engine_sdk_boundary），默认只报不判红；
-        # 判定边界与阈值待真实分布稳定后再接门禁（首版只做观测，见 #374 拆分）。
-        if '--skip-link' in args:
-            print("[Link] SKIPPED (--skip-link)：本次跳过链接层符号分类")
-        else:
-            _cls = os.path.join(_PROJECT_DIR, 'tools', 'link_unresolved_classify.py')
-            print("\n[Link] unresolved 五桶分类 (tools/link_unresolved_classify.py)...")
-            _r = subprocess.run([sys.executable, _cls], capture_output=True, text=True,
-                                encoding='utf-8', errors='replace')
-            if _r.returncode != 0:
-                print("[Link] WARN: classifier exited %d —— 跳过五桶摘要" % _r.returncode)
-            else:
-                try:
-                    import json as _json
-                    with open(os.path.join(_PROJECT_DIR, 'data/status/link_unresolved_buckets.json'),
-                              encoding='utf-8') as _f:
-                        _d = _json.load(_f)
-                    _b = _d.get('buckets') or {}
-                    _counts = {k: len(v) for k, v in _b.items()}
-                    print("[Link] buckets: " + " | ".join("%s %d" % (k, n) for k, n in _counts.items())
-                          + " = %d" % sum(_counts.values()))
-                    _gaps = _b.get('declared_undefined') or []
-                    if _gaps:
-                        print("[Link] 真缺口（声明未定义）前 10 条：")
-                        for _e in _gaps[:10]:
-                            print("        %-8s %s  (refs=%s)  %s"
-                                  % (_e.get('class') or '-', _e.get('method') or _e.get('symbol'),
-                                     _e.get('ref_sites'), _e.get('suggestion') or ''))
-                    _sig = _b.get('signature_mismatch') or []
-                    if _sig:
-                        print("[Link] 签名不匹配 %d 条（真问题，需对照 sig_model）" % len(_sig))
-                except Exception as _e:  # noqa: BLE001 - 观测段不应打断管线
-                    print("[Link] WARN: could not read buckets json: %s" % _e)
 
 
 def cmd_compile():
