@@ -13,7 +13,8 @@
   "known_members": {
     "0x48": {
       "evidence_level": "B",
-      "name": "m_unk_0x48",
+      "name": "m_lineupPhaseFlags",
+      "name_note": "#395 正名 m_unk_0x48->m_lineupPhaseFlags：0x456B33 897e48 mov [esi+0x48],edi；StartLineupPhase 清 LOBYTE/BYTE1，按位表达阶段状态",
       "source": "#115 §4 行2 / #76 §1.2：ctor asm:134655 写 [48h]=0；与既有 0x4C m_nState_04C 并列而非成组，故按单 int 落位（清单 int[4] 需拆开）",
       "type": "int"
     },
@@ -103,8 +104,8 @@
     },
     "0xa8": {
       "evidence_level": "unverified",
-      "name": "m_unk_0xA8",
-      "name_note": "m_unk_0xA8：F3 数字后缀（旧名 m_nState2），#121 §4 行3：与 0x68–0x168 sprintf 缓冲关系未定（_sprintf 写入点 asm:134819 / 135283），拆出成员属落位动作 ⇒ 按缓冲视角退回留白。",
+      "name": "m_aSkillResultSlots",
+      "name_note": "#395 正名 m_unk_0xA8->m_aSkillResultSlots：0x5025E9 8db4c8b8000000 lea esi,[eax+ecx*8+0xb8]（this+0xa8 数组元素）；0x5025F0 8a84c8e1000000 mov al,[eax+ecx*8+0xe1]；FormatSkillResultText 以 0xa0/0xa4 计数索引",
       "repro_pointer": "ptr:offset@168..272|fold-20261016 int[26]（m_nState2）",
       "source": "[伪语义批 3 折叠 2026-10-16·T56 修正] 168..272 int[26]（m_nState_0A8.._10C 15 散名 → 1；含空槽）。证据等级同 m_nState",
       "type": "int[26]"

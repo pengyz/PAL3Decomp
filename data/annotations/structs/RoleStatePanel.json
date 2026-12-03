@@ -484,7 +484,8 @@
    "source": "[R3 ??_L 三元组落位 2026-11-26 verified] ctor 内 ??_L@YGXPAXIHP6EX0@Z1@Z 构造现场 site 0x4a20ab 三元组 (offset,count,stride)=(0x2ab08,5,0x98=152)（lea ecx,[esi+2AB08h] + push 98h + push 5，probe array_ctls[4]）；元素类 UIFrameContainer 直接 usable：callback_owners_agree=true + annotation_match verdict=both （ctor ResetContainerState 0x4422e0 evidence A + dtor ??1UIFrameContainer@@QAE@XZ 0x442390 真名 mangle，UIFrameContainer.json binary_size=152 对账，candidate_basis=ctor_callback_owner candidate_usable=true）；stride 0x98 上 UIStatic/UIScene/Object3D/UIMap 同尺寸候选按回调地址同一性排除（R2 gate② fix2 同款钥匙）；span [0x2ab08,0x2ae00) 精确闭合；消费面 disp 走步 0x2ab08 (InitUI/~RoleStatePanel)（stride 0x98 逐员）。probe data/status/probe_rolestatepanel_layout_20261126.json"
   },
   "0x178": {
-   "name": "m_unk_0x178",
+   "name": "m_roleListFrame",
+   "name_note": "#395 正名 m_unk_0x178->m_roleListFrame：0x4A1E65 8d8e78010000 lea ecx,[esi+0x178]；UIFrameContainer，InitUI 初始化/析构链",
    "type": "UIFrameContainer",
    "evidence_level": "verified",
    "source": "[R3 ctor 解码落位 2026-11-26 verified] InitUI@0x4a1e40 就地构造 152B 子对象 @this+178：call ResetContainerState(0x4422e0) 前置 lea ecx,[esi+178h]（call site 0x4a1e9b，probe ctor_decode.sub_ctor_pairs 第2对 + ctor_layout_map inplace_obj_152B owner=UIFrameContainer(A)）；类钥匙三证：①回调对 adjudication=verdict both（ctor ResetContainerState 0x4422e0 + dtor ??1UIFrameContainer@@QAE@XZ 0x442390 真名 mangle，UIFrameContainer.json binary_size=152，ctor_cb_max_this_disp=0x94⊆152）；②~RoleStatePanel@0x4a2450 尾段连呼 ??1UIFrameContainer@0x4a2662..0x4a26a2 ×5 后 0x4a26b1 ??1UIListBox 收尾（probe bases_evidence.dtor_calls_tail）；③decomp 语料 ~RoleStatePanel 体同址 UIFrameContainer::~UIFrameContainer 直调（this+0x178=corpus m_bSlotFlags[15] 记法形）；152B=corpus UIFrameContainer（R2 定谳 136→152，equipui_r2_adjustments_20261126.json uiframecontainer_resize）；⚠尺寸孪生 UIStatic=152 库内并存，本落位按回调地址同一性+dtor 真名取 UIFrameContainer（R2 gate② fix2 同款），双条目成员级调和挂账。probe data/status/probe_rolestatepanel_layout_20261126.json"

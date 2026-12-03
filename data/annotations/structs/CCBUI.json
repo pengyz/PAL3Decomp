@@ -365,17 +365,17 @@
    "type": "UIStatic *[11]"
   },
   "0xa40": {
-   "name": "m_unk_0xa40",
+   "name": "m_nResultWindowCloseCounter",
    "type": "int",
    "source": "binary:disp32_class_scoped",
-   "name_note": "类内访问：0x518396 mov [esi+0xa40],edx；0x51923f/0x519246 读写 [ecx+0xa40]；0x51839c mov [esi+0xa44],0xffffffff；0x518fe0/0x519086 读 [ecx+0xa44]，均 dword。",
+   "name_note": "#395 正名 m_unk_0xa40->m_nResultWindowCloseCounter：0x518396 8996400a0000 mov [esi+0xa40],edx；IsResultWindowClosed ++/--，>=19 判断",
    "evidence_level": "B"
   },
   "0xa44": {
-   "name": "m_unk_0xa44",
+   "name": "m_nActiveWindowIndex",
    "type": "int",
    "source": "binary:disp32_class_scoped",
-   "name_note": "类内访问：0x518396 mov [esi+0xa40],edx；0x51923f/0x519246 读写 [ecx+0xa40]；0x51839c mov [esi+0xa44],0xffffffff；0x518fe0/0x519086 读 [ecx+0xa44]，均 dword。",
+   "name_note": "#395 正名 m_unk_0xa44->m_nActiveWindowIndex：0x51839C c786440a0000ff mov [esi+0xa44],-1；ShowBattleFieldAttr/ShowControlWindow 18*index 选择窗口",
    "evidence_level": "B"
   }
  },

@@ -220,13 +220,13 @@
  ],
  "known_members": {
   "0x5c": {
-   "name": "m_unk_0x5c",
+   "name": "m_fRotationAngle",
    "type": "int",
    "offset": 92,
    "size": 4,
    "evidence_level": "B",
    "source": "binary:disasm 0x004b72f3/0x004b74c6 写 dword；0x004b734a cmp dword [esi+0x5c],0x113；0x004b7377/0x004b7410/0x004b7599 读",
-   "name_note": "0x004b734a 将 [esi+0x5c] 与 0x113 比较，0x004b7377/0x004b7410/0x004b7599 连续取该 dword 作对象字段，写入点 0x004b72f3/0x004b74c6；宽度 4 字节可证，语义（效果/状态编号）不足以定名，暂用 m_unk_0x5c。"
+   "name_note": "#395 正名 m_unk_0x5c->m_fRotationAngle：0x4B7EA2 895e5c mov [esi+0x5c],ebx；0x4B7F64 d8415c fadd [ecx+0x5c]；RenderTransformed sin(angle*3)*8+25、*57.29578"
   },
   "0x60": {
    "name": "m_unk_0x60",

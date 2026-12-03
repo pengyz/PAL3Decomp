@@ -12,7 +12,8 @@
   "known_members": {
     "0x48": {
       "evidence_level": "C",
-      "name": "m_unk_0x048",
+      "name": "m_aTabStates",
+      "name_note": "#395 正名 m_unk_0x048->m_aTabStates：0x483670 8d7e48 lea edi,[esi+0x48]；字节表，SelectSubTab 写 BYTE2/HIBYTE 索引",
       "source": "C：ctor 只写 [58]=320/[5C]=258 与 [168]~[16D] 五次 byte 写，无整块构造；需补证",
       "type": "unsigned char[296]"
     },
@@ -122,7 +123,8 @@
     },
     "0x27048": {
       "evidence_level": "A-",
-      "name": "m_unk_0x27048",
+      "name": "m_aRoleSceneFrames",
+      "name_note": "#395 正名 m_unk_0x27048->m_aRoleSceneFrames：0x483175 8d8e48700200 lea ecx,[esi+0x27048]；UIFrameContainer[5]，角色场景槽",
       "source": "A-：asm:193663 push 5 / push 98h / 同对",
       "type": "UIFrameContainer[5]"
     },
@@ -140,7 +142,8 @@
     },
     "0x29ce8": {
       "evidence_level": "B",
-      "name": "m_unk_0x29ce8",
+      "name": "m_pMainEquipUI",
+      "name_note": "#395 正名 m_unk_0x29ce8->m_pMainEquipUI：0x4831DC 899ee89c0200 mov [esi+0x29ce8],ebx；CreatePreviewScene 存 pOwner，OnMessage 调 MainEquipUI::HandleMessage",
       "source": "B：ctor 尾 asm:193686 mov [esi+29CE8h],ebx",
       "type": "int"
     },

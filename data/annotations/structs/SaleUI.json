@@ -31,7 +31,8 @@
    "span_bytes": 40
   },
   "0x178": {
-   "name": "m_unk_0x178",
+   "name": "m_aRoleAttSlots",
+   "name_note": "#395 正名 m_unk_0x178->m_aRoleAttSlots：0x45A868 899e78010000 mov [esi+0x178],ebx；HandleInput 4*nFlags+15504 取 RoleAtt* 写入 g_RoleSlotBuf",
    "type": "unsigned char[17504]",
    "source": "ctor ??0SaleUI(0x45A7B0) site 0x45ACFB rep stosd 0x1118 dword 整段清零（含 0x37C8/0x3E08/0x4448 子清零）",
    "evidence_level": "A",
@@ -119,7 +120,8 @@
    "span_bytes": 3840
   },
   "0x10474": {
-   "name": "m_unk_0x10474",
+   "name": "m_aCombatSlotFlags",
+   "name_note": "#395 正名 m_unk_0x10474->m_aCombatSlotFlags：0x45AD54 8dbe74040100 lea edi,[esi+0x10474]；48 字节步长，字段0/2/4/6 标志，与 0x10568 并行",
    "type": "unsigned char[240]",
    "source": "ctor ??0SaleUI(0x45A7B0) site 0x45AD54 rep stosd 0x3C 清零（无构造调用）",
    "evidence_level": "A",
@@ -133,7 +135,8 @@
    "span_bytes": 4
   },
   "0x10568": {
-   "name": "m_unk_0x10568",
+   "name": "m_aCombatSlotStates",
+   "name_note": "#395 正名 m_unk_0x10568->m_aCombatSlotStates：0x45AD61 8dbe68050100 lea edi,[esi+0x10568]；48 字节步长，字段0/1/2/5/6 标志；与 0x10474 并行",
    "type": "unsigned char[240]",
    "source": "ctor ??0SaleUI(0x45A7B0) site 0x45AD61 rep stosd 0x3C 清零",
    "evidence_level": "A",
@@ -170,7 +173,8 @@
    "name_note": "与 0x14618 成对：`UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_unk_0x15b30[6*page + k], …)` 同索引创建，且 HandleInput 以 `&this->m_unk_0x15b30[6*nInputID].UIWnd` 调 vtable slot0 ⇒ 结果窗对应的 30 个容器框。证据：SaleUI_InitCombatUIint_0045b990.json / HandleInputint_int_int_00469eb0.json"
   },
   "0x16d00": {
-   "name": "m_unk_0x16d00",
+   "name": "m_inputSlotStates",
+   "name_note": "#395 正名 m_unk_0x16d00->m_inputSlotStates：0x45AA3F 889e006d0100 mov BYTE PTR [esi+0x16d00],bl；HandleInput 以 nInputID 索引 [24*n+36]/[4*n+36]，[32]/[156] 指针槽",
    "type": "unsigned char[176]",
    "source": "ctor ??0SaleUI(0x45A7B0) site 0x45AA3C–0x45AA5E 写 0x16D00/0x16D1F/0x16D20/0x16D9C/0x16DA0；0x16D01/0x16D24/0x16DA4 三处清零",
    "evidence_level": "A",
@@ -219,7 +223,8 @@
    "span_bytes": 152
   },
   "0x17604": {
-   "name": "m_unk_0x17604",
+   "name": "m_combatFrame",
+   "name_note": "#395 正名 m_unk_0x17604->m_combatFrame：0x45AAA2 8d8e04760100 lea ecx,[esi+0x17604]；ResetContainerState/UIFrameContainer dtor/UIScene::SetShow 调用",
    "type": "UIFrameContainer",
    "evidence_level": "A",
    "source": "ctor ??0SaleUI(0x45A7B0)/??_L 构造点 sub_4422E0（UIFrameContainer ctor，表 0x56ADD0）；原 char[168] 拆容器(152)+尾随 tagRECT(16)：sub_4422E0 体最高写 +0x94 ⇒ 152B"
@@ -293,7 +298,8 @@
    "name_note": "直接作 UIListBox 的 this：`UIListBox::GetItem((UIListBox *)this->m_unk_0x18384)`、`GetItemData`、`SetColumnHead`；1224B / 72B(sizeof UIListBox)=17 个 ⇒ 17 个列表框对象（原为 unsigned char[1224]，类型修正）。证据：SaleUI_Updateint_0046a8b0.json"
   },
   "0x1884c": {
-   "name": "m_unk_0x1884c",
+   "name": "m_combatLayoutRects",
+   "name_note": "#395 正名 m_unk_0x1884c->m_combatLayoutRects：0x45AB44 8dbe4c880100 lea edi,[esi+0x1884c]；InitCombatUI 写首 RECT=476/158/500/198，[32] 指针槽",
    "type": "unsigned char[344]",
    "source": "dtor ??1SaleUI(0x45AE60) 0x45AFF8 ?Destroy2@UICaption；段长 344 与 IDB UICaption(96) 不符 ⇒ 字节闭合",
    "evidence_level": "A",
@@ -439,7 +445,8 @@
    "span_bytes": 256
   },
   "0x19c86": {
-   "name": "m_unk_0x19c86",
+   "name": "m_combatInputConfig",
+   "name_note": "#395 正名 m_unk_0x19c86->m_combatInputConfig：0x45ACE6 8d96869c0100 lea edx,[esi+0x19c86]；ctor 0x45AC86 lstrcpyA 写入；[294] 标志、[298] 对象指针（+0x3284 状态字节），用于 HandleInput/InitCombatUI 输入配置",
    "type": "unsigned char[306]",
    "source": "ctor ??0SaleUI(0x45A7B0) site 0x45AC86 lstrcpyA 目标；至 class_size",
    "evidence_level": "A",

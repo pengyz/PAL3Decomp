@@ -66,8 +66,8 @@
     },
     "0x208": {
       "evidence_level": "B",
-      "name": "m_unk_0x208",
-      "name_note": "旧注解语料名 m_TimeMoney 已按 #81/#42 归到 0xDD0（资产串 StpCtl\\System）；本 0x208 是 ctor 独立构造的 152B 容器（sub_4422E0），保留留白名",
+      "name": "m_characterListFrame",
+      "name_note": "#395 正名 m_unk_0x208->m_characterListFrame：0x47E614 8d8e08020000 lea ecx,[esi+0x208]；UIFrameContainer，PopulateList 按行/列布局",
       "source": "SetItemColors(0x476ED0) 读 [esi+250h]=m_bfocus（真方法 asm 实测）；对象边界=ctor sub_47E5C0 L187108 lea [esi+208h] call sub_4422E0(152B UIFrameContainer)；m_bfocus@对象内 +0x48；另 CreatePreviewScene/RebuildSystemPage 对其 m_FVF 调 UIPushButton::CreateFromTemplate、ctor 末 ResetContainerState(&m_TimeMoney.m_FVF)",
       "span_bytes": 152,
       "type": "UIFrameContainer"
@@ -166,13 +166,15 @@
     },
     "0x1128": {
       "evidence_level": "A",
-      "name": "m_unk_0x1128",
+      "name": "m_exitButton",
+      "name_note": "#395 正名 m_unk_0x1128->m_exitButton：0x47E6F4 8d8e28110000 lea ecx,[esi+0x1128]；UIPushButton::CreateFromTemplate 目标",
       "source": "ctor sub_47E5C0 头块写点 (L187102-187104)｜核对表#19：L187150 `lea ..,[esi+1128h]`",
       "type": "unsigned char[152]"
     },
     "0x11c0": {
       "evidence_level": "A",
-      "name": "m_unk_0x11c0",
+      "name": "m_aExitPageFrames",
+      "name_note": "#395 正名 m_unk_0x11c0->m_aExitPageFrames：0x47E704 8d8ec0110000 lea ecx,[esi+0x11c0]；UIFrameContainer[3]，以页索引基址传入 Release/Save",
       "source": "ctor sub_47E5C0 头块写点 (L187102-187104)｜核对表#20：L187153 `lea ..,[esi+11C0h]`",
       "type": "unsigned char[152]"
     },
@@ -209,7 +211,8 @@
     },
     "0x25ae4": {
       "evidence_level": "A",
-      "name": "m_unk_0x25ae4",
+      "name": "m_exitPageRect",
+      "name_note": "#395 正名 m_unk_0x25ae4->m_exitPageRect：0x47E75E 8d8ee45a0200 lea ecx,[esi+0x25ae4]；退出页布局 RECT 数据（SetRect 源）",
       "source": "ctor sub_47E5C0 头块写点 (L187102-187104)｜核对表#25：L187172 `lea ..,[esi+25AE4h]`",
       "type": "unsigned char[308]"
     },
