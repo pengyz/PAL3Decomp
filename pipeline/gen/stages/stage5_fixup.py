@@ -1786,6 +1786,54 @@ def _fix_line_uint_minus_ptr(line, ctx):
     return '%s(unsigned int)((char *)%s - (char *)%s);' % (m.group(1), m.group(2).strip(), m.group(4).strip())
 
 
+_PTRARRAY_MEMBERS_CACHE = None
+
+
+def _ptrarray_member_names():
+    """注解里类型为 PtrArray 的成员名集合（进程内缓存）。"""
+    global _PTRARRAY_MEMBERS_CACHE
+    if _PTRARRAY_MEMBERS_CACHE is None:
+        names = set()
+        try:
+            import annotation_view as _av
+            for _p, d in _av.iter_structs(None):
+                for m in (d.get('known_members') or {}).values():
+                    if isinstance(m, dict) and m.get('type') == 'PtrArray' and m.get('name'):
+                        names.add(m['name'])
+        except Exception:
+            names = set()
+        _PTRARRAY_MEMBERS_CACHE = names
+    return _PTRARRAY_MEMBERS_CACHE
+
+
+def _fix_ptrarray_member_arith(code):
+    """PtrArray 对象作数组基址的表达式 → 下标形态（最终形态是 `array[i]`，不是字节算术）。
+
+    [#354 2026-12-03] stage4 会把 `g_apSceneScriptPtrs`（unsigned int 全局）解析成
+    `g_ScriptSystemData.m_CmdObjArray0`（PtrArray 对象）；decomp 的
+    `*(T **)(g_apSceneScriptPtrs + 4 * i)` 于是变成「类对象 + 偏移」。
+    PtrArray 的数组基址是首成员 `m_pData`（`void **`，步长 4），故：
+      rvalue `*(T **)(B + 4 * i)`   → `(T *)B.m_pData[i]`
+      lvalue `*(T *)(B + 4 * i) = v` → `*(T *)&B.m_pData[i] = v`
+    兼容已带 `.m_pData` 的中间态；不含该形态的行逐字不变。
+    """
+    names = _ptrarray_member_names()
+    if not names:
+        return code
+    alt = '|'.join(re.escape(n) for n in sorted(names))
+    base = r'([A-Za-z_]\w*(?:(?:\.|->)' + alt + r'|\.m_pData|->m_pData))'
+    # 先 lvalue（后面必须跟赋值），再 rvalue；cast 类型名可含空格/冒号/星号
+    lvalue = re.compile(
+        r'\*\(\s*([A-Za-z_][\w: ]*?)\s*\*\s*\)\s*\(\s*' + base +
+        r'\s*\+\s*4\s*\*\s*([A-Za-z_]\w*)\s*\)(\s*=(?!=))')
+    code = lvalue.sub(lambda m: '*(%s *)&%s[%s]%s' % (m.group(1).strip(), m.group(2), m.group(3), m.group(4)), code)
+    rvalue = re.compile(
+        r'\*\(\s*([A-Za-z_][\w: ]*?)\s*\*\*\s*\)\s*\(\s*' + base +
+        r'\s*\+\s*4\s*\*\s*([A-Za-z_]\w*)\s*\)')
+    code = rvalue.sub(lambda m: '(%s *)%s[%s]' % (m.group(1).strip(), m.group(2), m.group(3)), code)
+    return code
+
+
 def _fix_c2440_casts(code, ctx):
     """Insert explicit casts where Hex-Rays relies on implicit pointer
     conversions MSVC6 rejects (C2440).
@@ -2500,6 +2548,8 @@ def _run_inner(code, ctx):
     # C2440 cast insertion: pointer RHS into DWORD slots + ptr/ptr sign
     code = _fix_singleton_byvalue_decls(code)
     code = _fix_c2440_casts(code, ctx)
+    # [#354] PtrArray 对象被当数组基址（C2784 std::operator+ 模板残留）→ .m_pData
+    code = _fix_ptrarray_member_arith(code)
 
     # 浮点字面量形态：float 目标赋值表达式的 double 字面量/cast → float 形态
     # （原始 x87 dword 操作数尺寸为证据；FPU 批次组件 3.5）
