@@ -1784,11 +1784,65 @@
     "timestamp": "2026-11-12"
    }
   },
+  "0x2ad": {
+   "name": "m_bDirStopDistancePending",
+   "type": "unsigned char",
+   "source": "A:0x530b03 mov BYTE PTR [esi+0x2ad],al; 0x531c5d mov BYTE PTR [ebp+0x2ad],0; 0x531bf6 mov al,BYTE PTR [ebp+0x2ad]; decomp Actor::UpdateFrame `if (*(&m_bDirFlag+1))` 判定、389 清零、ResetTransformState 置1——方向停步距离到期待处理标志",
+   "evidence_level": "A"
+  },
+  "0x2b0": {
+   "name": "m_fDirStopDistance",
+   "type": "float",
+   "source": "A:0x531c10 mov DWORD PTR [ebp+0x2b0],eax / 0x531b7f 读回；Actor::UpdateFrame 398 `*(DWORD*)&m_bDirFlag+1=LODWORD(m_fDistAccum)`、388 `float&+1` 读入 ValidateRange——方向停步时累计距离",
+   "evidence_level": "A"
+  },
+  "0x2b4": {
+   "name": "m_dwDirStopTickCurrent",
+   "type": "unsigned int",
+   "source": "A:0x531c10 mov DWORD PTR [ebp+0x2b4],eax / 0x531c33 读；Actor::UpdateFrame 376-383 GetTickCount 存当前时刻并做差——方向停步计时当前 tick",
+   "evidence_level": "A"
+  },
+  "0x2b8": {
+   "name": "m_dwDirStopTickLast",
+   "type": "unsigned int",
+   "source": "A:0x531c16 mov DWORD PTR [ebp+0x2b8],eax / 0x531c29 读；Actor::UpdateFrame 377/386 存上一 tick——方向停步计时基准 tick",
+   "evidence_level": "A"
+  },
+  "0x2bc": {
+   "name": "m_bDirStopTimerStarted",
+   "type": "unsigned char",
+   "source": "A:0x531c1c mov BYTE PTR [ebp+0x2bc],1 / 0x531c47 mov BYTE PTR [ebp+0x2bc],0；Actor::UpdateFrame 374 `!*(&m_bDirFlag+16)` 惰性初始化、379 置1、387 清零——方向停步计时器已启动",
+   "evidence_level": "A"
+  },
   "0x2d4": {
    "name": "m_nAnimCounter",
    "type": "int",
    "source": "A:decomp Actor::UpdateFrame",
    "evidence_level": "unverified"
+  },
+  "0x2e4": {
+   "name": "m_nMaterialBlinkInterval",
+   "type": "int",
+   "source": "A:0x530ba5 mov DWORD PTR [esi+0x2e4],edx / 0x531789 读；Actor::UpdateFrame 243 `*(&m_nAnimCounter+4)=rand()%2600+1000`、235 用作超时阈值——材质闪烁间隔毫秒",
+   "evidence_level": "A"
+  },
+  "0x2e8": {
+   "name": "m_dwMaterialBlinkStartTick",
+   "type": "unsigned int",
+   "source": "A:0x53179f mov DWORD PTR [ebp+0x2e8],eax / 0x5317c2 读；Actor::UpdateFrame 228 初始化 GetTickCount 写入——材质闪烁计时起始 tick",
+   "evidence_level": "A"
+  },
+  "0x2ec": {
+   "name": "m_dwMaterialBlinkLastTick",
+   "type": "unsigned int",
+   "source": "A:0x5317a5 mov DWORD PTR [ebp+0x2ec],eax / 0x5317b8 读；Actor::UpdateFrame 229/233/241 GetTickCount 差——材质闪烁上次 tick",
+   "evidence_level": "A"
+  },
+  "0x2f0": {
+   "name": "m_bMaterialBlinkTimerStarted",
+   "type": "unsigned char",
+   "source": "A:0x5317ab mov BYTE PTR [ebp+0x2f0],1 / 0x5317d2 mov BYTE PTR [ebp+0x2f0],0；Actor::UpdateFrame 225 `!*((BYTE*)&m_nAnimCounter+28)` 惰性初始化、230 置1、242 清零——材质闪烁计时器已启动",
+   "evidence_level": "A"
   },
   "0x305": {
    "name": "m_bStateFlag",
@@ -3555,9 +3609,10 @@
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(Method_D390): i"
   },
   "0x004083d0": {
-   "name": "ReleasePath",
+   "flags": ["dtor"],
+   "name": "~Actor_2",
    "name_source": "IDA语义分析 2026-10-31 批3-6",
-   "name_note": "A* 路径释放",
+   "name_note": "N22 对偶闭环：目标址=删除式 call@3 配对完整形（vptr 写点/SEH/ebp 帧已核），N18 要求 dtor 名 ~X 形；原名字 'ReleasePath' 保留于本备注。 | A* 路径释放",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",

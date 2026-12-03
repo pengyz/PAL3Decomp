@@ -2628,7 +2628,8 @@
       "flags_evidence": "IDA名字形态=RoleSystem(??0构造); decomp文件=RoleSystem_RoleSystemvoid_00420290 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
     },
     "0x00420930": {
-      "name": "InitInternal",
+     "flags": ["dtor"],
+      "name": "~RoleSystem_2",
       "source": "| 签名缺参批量 2026-10-06：ret 8/4=2 参 vs 签名 0——补 2 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）",
       "evidence_level": "unverified",
       "sig_model": {
@@ -4085,7 +4086,8 @@
       "adjudication": "confirmed"
     },
     "0x00420450": {
-      "name": "Destroy",
+     "flags": ["dtor"],
+      "name": "~RoleSystem_3",
       "role": "complete_dtor",
       "sig_model": {
         "return": "void",
@@ -4094,7 +4096,7 @@
         "varargs": false,
         "pending": false
       },
-      "name_note": "#288 N22落地：SEH 完全形（push 0xffffffff 帧），删除式 0x420430 call 本址；plan 行由 exclude 翻 decompile"
+      "name_note": "N22 对偶闭环：目标址=删除式 call@3 配对完整形（vptr 写点/SEH/ebp 帧已核），N18 要求 dtor 名 ~X 形；原名字 'Destroy' 保留于本备注。 | #288 N22落地：SEH 完全形（push 0xffffffff 帧），删除式 0x420430 call 本址；plan 行由 exclude 翻 decompile"
     }
   },
   "vtables": [

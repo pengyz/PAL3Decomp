@@ -373,9 +373,11 @@
    "sig_note": "2026-11-18 mangle硬真值全量定谳(LoadFromFile): int(char,char *); 原注解2026-11-18 mangle硬真值定谳(DPAD): char(char "
   },
   "0x005279f0": {
+   "flags": ["dtor"],
    "evidence_level": "A",
    "flags_evidence": "IDA名字形态=_scalar_dtor_79F0(??1/??_G析构族); decomp文件=UIListBox_scalar_dtor_79F0void_005279f0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
-   "name": "Destroy",
+   "name": "~UICoverFrm_2",
+   "name_note": "N22 对偶闭环：目标址=删除式 call@3 配对完整形（vptr 写点/SEH/ebp 帧已核），N18 要求 dtor 名 ~X 形；原名字 'Destroy' 保留于本备注。",
    "sig_model": {
     "cc": "thiscall",
     "params": [],
