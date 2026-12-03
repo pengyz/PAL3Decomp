@@ -18,29 +18,29 @@
   "/Gd"
  ],
  "stats": {
-  "symbols": 1700,
-  "matched": 1565,
+  "symbols": 1707,
+  "matched": 1573,
   "unmatched": 318,
-  "match_L1": 254,
+  "match_L1": 260,
   "match_L1_semantic": 14,
-  "partial": 1138,
-  "oob": 0,
+  "partial": 1139,
+  "oob": 1,
   "compile_skip": 1,
   "oob_text_end": 0,
-  "oob_file_end": 0,
+  "oob_file_end": 1,
   "unresolved_synth": 173,
-  "reloc_total": 13965,
-  "reloc_ok": 3018,
+  "reloc_total": 13860,
+  "reloc_ok": 2998,
   "reloc_mismatch": 0,
-  "reloc_unresolved": 10947,
-  "rsite_total": 13965,
-  "rsite_unaligned": 13270,
-  "l1_bytes": 10536,
-  "l1_hidden_reloc_bytes": 1914,
-  "l1_reloc_covered_bytes": 2780,
-  "rsite_ok": 145,
-  "rsite_class_ok": 481,
-  "rsite_unresolved": 25,
+  "reloc_unresolved": 10862,
+  "rsite_total": 13860,
+  "rsite_unaligned": 13163,
+  "l1_bytes": 10717,
+  "l1_hidden_reloc_bytes": 1920,
+  "l1_reloc_covered_bytes": 2788,
+  "rsite_ok": 143,
+  "rsite_class_ok": 484,
+  "rsite_unresolved": 26,
   "rsite_unresolved_samples": [
    {
     "va": "0x0051b160",
@@ -97,6 +97,13 @@
     "tgt": "0x004c5d70",
     "exp": "sub_4C5D70",
     "sym": "??1CEffectSystem@@UAE@XZ"
+   },
+   {
+    "va": "0x00401000",
+    "off": 9,
+    "tgt": "0x0056a600",
+    "exp": "sub_56A600",
+    "sym": "??_7AStarPathFinder@@6B@"
    },
    {
     "va": "0x004461d0",
@@ -413,8 +420,6 @@
    "paired": 125,
    "unpaired": 79,
    "unpaired_syms": [
-    "??1AStarPathFinder@@UAE@XZ",
-    "??_GAStarPathFinder@@UAEPAXI@Z",
     "??1Actor@@UAE@XZ",
     "??_GActor@@UAEPAXI@Z",
     "??1CCBRoleState@@UAE@XZ",
@@ -436,7 +441,9 @@
     "??_GCScreenMode@@UAEPAXI@Z",
     "??1CScreenModeNode@@UAE@XZ",
     "??1CameraCtrl@@UAE@XZ",
-    "??1EffAudioNode@@UAE@XZ"
+    "??1EffAudioNode@@UAE@XZ",
+    "??_GEffAudioNode@@UAEPAXI@Z",
+    "??1EquipUI@@UAE@XZ"
    ]
   },
   "carrier_suspect_l1_n": 3
@@ -2343,7 +2350,7 @@
   },
   {
    "file": "pal3/src/Combat/Combat.cpp",
-   "symbol": "?HandleControlCmd@Combat@@QAE_EH@Z",
+   "symbol": "?HandleControlCmd@Combat@@QAEEH@Z",
    "name": "Combat::HandleControlCmd(int)",
    "va": "0x004f4820",
    "status": "partial",
@@ -3459,7 +3466,7 @@
   },
   {
    "file": "pal3/src/Effect/CEffectSystem.cpp",
-   "symbol": "?SetEffectVisible@CEffectSystem@@QAEXH_E@Z",
+   "symbol": "?SetEffectVisible@CEffectSystem@@QAEXHE@Z",
    "name": "CEffectSystem::SetEffectVisible(int,uchar)",
    "va": "0x004c5b90",
    "status": "partial",
@@ -4187,6 +4194,140 @@
    "size": 956
   },
   {
+   "file": "pal3/src/Misc/AStarPathFinder.cpp",
+   "symbol": "??0AStarPathFinder@@QAE@XZ",
+   "name": "AStarPathFinder::AStarPathFinder(void)",
+   "va": "0x00401000",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 39
+  },
+  {
+   "file": "pal3/src/Misc/AStarPathFinder.cpp",
+   "symbol": "??0AStarPathFinder@@QAE@XZ",
+   "name": "AStarPathFinder::AStarPathFinder",
+   "va": "0x0056a600",
+   "status": "out_of_range",
+   "size": 48
+  },
+  {
+   "file": "pal3/src/Misc/AStarPathFinder.cpp",
+   "symbol": "??_GAStarPathFinder@@UAEPAXI@Z",
+   "name": "AStarPathFinder::`scalar deleting destructor'(uint)",
+   "va": "0x00401030",
+   "status": "partial",
+   "match_pct": 33.3,
+   "size": 30
+  },
+  {
+   "file": "pal3/src/Misc/AStarPathFinder.cpp",
+   "symbol": "??1AStarPathFinder@@UAE@XZ",
+   "name": "AStarPathFinder::~AStarPathFinder(void)",
+   "va": "0x00401050",
+   "status": "partial",
+   "match_pct": 32.1,
+   "size": 28
+  },
+  {
+   "file": "pal3/src/Misc/AStarPathFinder.cpp",
+   "symbol": "?TryExpand@AStarPathFinder@@QAEHPAUNODE@1@HHHH@Z",
+   "name": "AStarPathFinder::TryExpand(AStarPathFinder::NODE *,int,int,int,int)",
+   "va": "0x004012a0",
+   "status": "partial",
+   "match_pct": 6.3,
+   "size": 523
+  },
+  {
+   "file": "pal3/src/Misc/AStarPathFinder.cpp",
+   "symbol": "?IsInBounds@AStarPathFinder@@UAEHHH@Z",
+   "name": "AStarPathFinder::IsInBounds(int,int)",
+   "va": "0x004014e0",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 5
+  },
+  {
+   "file": "pal3/src/Misc/AStarPathFinder.cpp",
+   "symbol": "?GetHeuristicIdx@AStarPathFinder@@UAEEHH@Z",
+   "name": "AStarPathFinder::GetHeuristicIdx(int,int)",
+   "va": "0x004014f0",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 5
+  },
+  {
+   "file": "pal3/src/Misc/AStarPathFinder.cpp",
+   "symbol": "?FindInOpen@AStarPathFinder@@QAEHH@Z",
+   "name": "AStarPathFinder::FindInOpen(int)",
+   "va": "0x00401500",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 34
+  },
+  {
+   "file": "pal3/src/Misc/AStarPathFinder.cpp",
+   "symbol": "?FindInClosed@AStarPathFinder@@QAEHH@Z",
+   "name": "AStarPathFinder::FindInClosed(int)",
+   "va": "0x00401530",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 34
+  },
+  {
+   "file": "pal3/src/Misc/AStarPathFinder.cpp",
+   "symbol": "?PushOpen@AStarPathFinder@@QAEHPAUNODE@1@@Z",
+   "name": "AStarPathFinder::PushOpen(AStarPathFinder::NODE *)",
+   "va": "0x00401560",
+   "status": "partial",
+   "match_pct": 35.4,
+   "size": 48
+  },
+  {
+   "file": "pal3/src/Misc/AStarPathFinder.cpp",
+   "symbol": "?Release@AStarPathFinder@@QAEHPAUNODE@1@@Z",
+   "name": "AStarPathFinder::Release(AStarPathFinder::NODE *)",
+   "va": "0x00401590",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 31
+  },
+  {
+   "file": "pal3/src/Misc/AStarPathFinder.cpp",
+   "symbol": "?UpdateNeighbors@AStarPathFinder@@QAEHPAUNODE@1@@Z",
+   "name": "AStarPathFinder::UpdateNeighbors(AStarPathFinder::NODE *)",
+   "va": "0x004015b0",
+   "status": "partial",
+   "match_pct": 9.5,
+   "size": 401
+  },
+  {
+   "file": "pal3/src/Misc/AStarPathFinder.cpp",
+   "symbol": "?ResortNode@AStarPathFinder@@QAEHH@Z",
+   "name": "AStarPathFinder::ResortNode(int)",
+   "va": "0x00401750",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 40
+  },
+  {
+   "file": "pal3/src/Misc/AStarPathFinder.cpp",
+   "symbol": "?PopStack@AStarPathFinder@@QAEPAUNODE@1@XZ",
+   "name": "AStarPathFinder::PopStack(void)",
+   "va": "0x00401780",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 28
+  },
+  {
+   "file": "pal3/src/Misc/AStarPathFinder.cpp",
+   "symbol": "?Reset@AStarPathFinder@@QAEHXZ",
+   "name": "AStarPathFinder::Reset(void)",
+   "va": "0x004017a0",
+   "status": "partial",
+   "match_pct": 13.9,
+   "size": 36
+  },
+  {
    "file": "pal3/src/Misc/ArcLocaleRole.cpp",
    "symbol": "?HandleKeyInput@ArcLocaleRole@@QAEHXZ",
    "name": "ArcLocaleRole::HandleKeyInput(void)",
@@ -4773,7 +4914,7 @@
   },
   {
    "file": "pal3/src/Misc/CCBUIPanel.cpp",
-   "symbol": "?SetAllSlotsVisible@CCBUIPanel@@QAEH_E@Z",
+   "symbol": "?SetAllSlotsVisible@CCBUIPanel@@QAEHE@Z",
    "name": "CCBUIPanel::SetAllSlotsVisible(uchar)",
    "va": "0x0044a180",
    "status": "partial",
@@ -5682,7 +5823,7 @@
   },
   {
    "file": "pal3/src/Misc/LineupComp.cpp",
-   "symbol": "?SetVisible@LineupComp@@QAEH_E@Z",
+   "symbol": "?SetVisible@LineupComp@@QAEHE@Z",
    "name": "LineupComp::SetVisible(uchar)",
    "va": "0x004543c0",
    "status": "partial",
@@ -6537,7 +6678,7 @@
   },
   {
    "file": "pal3/src/Misc/RoleShadow.cpp",
-   "symbol": "?CreateFromTemplate@RoleShadow@@QAEH_E@Z",
+   "symbol": "?CreateFromTemplate@RoleShadow@@QAEHE@Z",
    "name": "RoleShadow::CreateFromTemplate(uchar)",
    "va": "0x00454420",
    "status": "partial",
@@ -8706,7 +8847,7 @@
   },
   {
    "file": "pal3/src/Misc/UIPushButton.cpp",
-   "symbol": "?LoadResource@UIPushButton@@QAEH_FD@Z",
+   "symbol": "?LoadResource@UIPushButton@@QAEHFD@Z",
    "name": "UIPushButton::LoadResource(int,char)",
    "va": "0x00440a20",
    "status": "partial",
@@ -9201,7 +9342,7 @@
   },
   {
    "file": "pal3/src/Misc/UISceneFrm.cpp",
-   "symbol": "?CallFaceMethod@UISceneFrm@@QAEHH_E@Z",
+   "symbol": "?CallFaceMethod@UISceneFrm@@QAEHHE@Z",
    "name": "UISceneFrm::CallFaceMethod(int,uchar)",
    "va": "0x00528cd0",
    "status": "partial",
@@ -9614,69 +9755,6 @@
    "size": 8
   },
   {
-   "file": "pal3/src/Misc/UITitle.cpp",
-   "symbol": "??0UITitle@@QAE@XZ",
-   "name": "UITitle::UITitle(void)",
-   "va": "0x0044ab90",
-   "status": "partial",
-   "match_pct": 37.2,
-   "size": 298
-  },
-  {
-   "file": "pal3/src/Misc/UITitle.cpp",
-   "symbol": "??_GUITitle@@UAEPAXI@Z",
-   "name": "UITitle::`scalar deleting destructor'(uint)",
-   "va": "0x0044acc0",
-   "status": "match_L1",
-   "match_pct": 100.0,
-   "size": 30
-  },
-  {
-   "file": "pal3/src/Misc/UITitle.cpp",
-   "symbol": "??1UITitle@@UAE@XZ",
-   "name": "UITitle::~UITitle(void)",
-   "va": "0x0044ace0",
-   "status": "partial",
-   "match_pct": 42.7,
-   "size": 255
-  },
-  {
-   "file": "pal3/src/Misc/UITitle.cpp",
-   "symbol": "?InitRoles@UITitle@@QAEHH@Z",
-   "name": "UITitle::InitRoles(int)",
-   "va": "0x0044ade0",
-   "status": "partial",
-   "match_pct": 19.9,
-   "size": 772
-  },
-  {
-   "file": "pal3/src/Misc/UITitle.cpp",
-   "symbol": "?Update@UITitle@@UAEHHH@Z",
-   "name": "UITitle::Update(int,int)",
-   "va": "0x0044b0f0",
-   "status": "partial",
-   "match_pct": 28.1,
-   "size": 878
-  },
-  {
-   "file": "pal3/src/Misc/UITitle.cpp",
-   "symbol": "?Render@UITitle@@UAEXXZ",
-   "name": "UITitle::Render(void)",
-   "va": "0x0044b460",
-   "status": "match_L1",
-   "match_pct": 100.0,
-   "size": 5
-  },
-  {
-   "file": "pal3/src/Misc/UITitle.cpp",
-   "symbol": "?OnMessage@UITitle@@UAEHHIH@Z",
-   "name": "UITitle::OnMessage(int,uint,int)",
-   "va": "0x0044b710",
-   "status": "partial",
-   "match_pct": 24.5,
-   "size": 319
-  },
-  {
    "file": "pal3/src/Misc/UITitle_JDHY.cpp",
    "symbol": "?LayoutCalcRects@UITitle_JDHY@@QAEXXZ",
    "name": "UITitle_JDHY::LayoutCalcRects(void)",
@@ -9939,7 +10017,7 @@
   },
   {
    "file": "pal3/src/Misc/UITitle_XJTM.cpp",
-   "symbol": "?SetMonsterTab@UITitle_XJTM@@QAEH_E@Z",
+   "symbol": "?SetMonsterTab@UITitle_XJTM@@QAEHE@Z",
    "name": "UITitle_XJTM::SetMonsterTab(uchar)",
    "va": "0x0048a2f0",
    "status": "partial",
@@ -10425,7 +10503,7 @@
   },
   {
    "file": "pal3/src/Render/RenderTarget.cpp",
-   "symbol": "?SetColor@RenderTarget@@QAEX_E00@Z",
+   "symbol": "?SetColor@RenderTarget@@QAEXEEE@Z",
    "name": "RenderTarget::SetColor(uchar,uchar,uchar)",
    "va": "0x004b4850",
    "status": "partial",
@@ -10434,7 +10512,7 @@
   },
   {
    "file": "pal3/src/Render/RenderTarget.cpp",
-   "symbol": "?SetAlpha@RenderTarget@@QAEX_E@Z",
+   "symbol": "?SetAlpha@RenderTarget@@QAEXE@Z",
    "name": "RenderTarget::SetAlpha(uchar)",
    "va": "0x004b48b0",
    "status": "match_L1",
@@ -11406,7 +11484,7 @@
   },
   {
    "file": "pal3/src/Role/Object3D.cpp",
-   "symbol": "?LoadObject@Object3D@@QAE_EPBDH@Z",
+   "symbol": "?LoadObject@Object3D@@QAEEPBDH@Z",
    "name": "Object3D::LoadObject(char const *,int)",
    "va": "0x0047cd70",
    "status": "partial",
@@ -11874,7 +11952,7 @@
   },
   {
    "file": "pal3/src/UI/MagicUI.cpp",
-   "symbol": "?SelectTab3@MagicUI@@QAEH_E@Z",
+   "symbol": "?SelectTab3@MagicUI@@QAEHE@Z",
    "name": "MagicUI::SelectTab3(uchar)",
    "va": "0x00484ed0",
    "status": "partial",
@@ -11883,7 +11961,7 @@
   },
   {
    "file": "pal3/src/UI/MagicUI.cpp",
-   "symbol": "?SelectTab4@MagicUI@@QAEH_E@Z",
+   "symbol": "?SelectTab4@MagicUI@@QAEHE@Z",
    "name": "MagicUI::SelectTab4(uchar)",
    "va": "0x00484ef0",
    "status": "partial",
@@ -11901,7 +11979,7 @@
   },
   {
    "file": "pal3/src/UI/MagicUI.cpp",
-   "symbol": "?SelectSubTab3@MagicUI@@QAEH_E@Z",
+   "symbol": "?SelectSubTab3@MagicUI@@QAEHE@Z",
    "name": "MagicUI::SelectSubTab3(uchar)",
    "va": "0x0048a350",
    "status": "partial",
@@ -11910,7 +11988,7 @@
   },
   {
    "file": "pal3/src/UI/MagicUI.cpp",
-   "symbol": "?SelectSubTab4@MagicUI@@QAEH_E@Z",
+   "symbol": "?SelectSubTab4@MagicUI@@QAEHE@Z",
    "name": "MagicUI::SelectSubTab4(uchar)",
    "va": "0x0048a370",
    "status": "partial",
@@ -11964,7 +12042,7 @@
   },
   {
    "file": "pal3/src/UI/MagicUI.cpp",
-   "symbol": "?SelectXJTMTab3@MagicUI@@QAEH_E@Z",
+   "symbol": "?SelectXJTMTab3@MagicUI@@QAEHE@Z",
    "name": "MagicUI::SelectXJTMTab3(uchar)",
    "va": "0x0049e8a0",
    "status": "partial",
@@ -11973,7 +12051,7 @@
   },
   {
    "file": "pal3/src/UI/MagicUI.cpp",
-   "symbol": "?SelectXJTMTab4@MagicUI@@QAEH_E@Z",
+   "symbol": "?SelectXJTMTab4@MagicUI@@QAEHE@Z",
    "name": "MagicUI::SelectXJTMTab4(uchar)",
    "va": "0x0049e8c0",
    "status": "partial",
@@ -12972,6 +13050,46 @@
   }
  ],
  "l1_identity": [
+  [
+   "AStarPathFinder::AStarPathFinder(void)",
+   4198400,
+   39
+  ],
+  [
+   "AStarPathFinder::FindInClosed(int)",
+   4199728,
+   34
+  ],
+  [
+   "AStarPathFinder::FindInOpen(int)",
+   4199680,
+   34
+  ],
+  [
+   "AStarPathFinder::GetHeuristicIdx(int,int)",
+   4199664,
+   5
+  ],
+  [
+   "AStarPathFinder::IsInBounds(int,int)",
+   4199648,
+   5
+  ],
+  [
+   "AStarPathFinder::PopStack(void)",
+   4200320,
+   28
+  ],
+  [
+   "AStarPathFinder::Release(AStarPathFinder::NODE *)",
+   4199824,
+   31
+  ],
+  [
+   "AStarPathFinder::ResortNode(int)",
+   4200272,
+   40
+  ],
   [
    "ArcSceneObject::InitFromConfig(void)",
    5395648,
@@ -14151,16 +14269,6 @@
    "UITextArea::ShowClipped(int)",
    4478752,
    57
-  ],
-  [
-   "UITitle::Render(void)",
-   4502624,
-   5
-  ],
-  [
-   "UITitle::`scalar deleting destructor'(uint)",
-   4500672,
-   30
   ],
   [
    "UITitle_JDHY::Render(void)",
