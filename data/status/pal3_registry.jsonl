@@ -106,7 +106,7 @@
 {"addr": "0x0051d340", "name": "CCBLineupWindow::OnMessage_d340(int *)", "file": "pal3/src/Combat/CCBLineupWindow.cpp", "status": "partial", "match_pct": 53.4, "size": 176}
 {"addr": "0x0051d3f0", "name": "CCBLineupWindow::Update_d3f0(int *)", "file": "pal3/src/Combat/CCBLineupWindow.cpp", "status": "partial", "match_pct": 15.3, "size": 176}
 {"addr": "0x0051d580", "name": "CCBLineupWindow::IsPtOnFace(void)", "file": "pal3/src/Combat/CCBLineupWindow.cpp", "status": "match_L1", "match_pct": 100.0, "size": 5}
-{"addr": "0x0051d590", "name": "CCBLineupWindow::Method(void)", "file": "pal3/src/Combat/CCBLineupWindow.cpp", "status": "partial", "match_pct": 54.5, "size": 11}
+{"addr": "0x0051d590", "name": "CCBLineupWindow::Update_51d590(void)", "file": "pal3/src/Combat/CCBLineupWindow.cpp", "status": "partial", "match_pct": 54.5, "size": 11}
 {"addr": "0x0051d5a0", "name": "CCBLineupWindow::IsPtOnInitPos(void)", "file": "pal3/src/Combat/CCBLineupWindow.cpp", "status": "match_L1", "match_pct": 100.0, "size": 5}
 {"addr": "0x0051d5b0", "name": "CCBLineupWindow::Initialize(void)", "file": "pal3/src/Combat/CCBLineupWindow.cpp", "status": "partial", "match_pct": 33.3, "size": 15}
 {"addr": "0x0051d5f0", "name": "CCBLineupWindow::IsFaceOnInitPos(void)", "file": "pal3/src/Combat/CCBLineupWindow.cpp", "status": "match_L1", "match_pct": 100.0, "size": 24}
@@ -114,7 +114,7 @@
 {"addr": "0x0051d6d0", "name": "CCBLineupWindow::RefreshFacePos(void)", "file": "pal3/src/Combat/CCBLineupWindow.cpp", "status": "partial", "match_pct": 100.0, "size": 5}
 {"addr": "0x0051b690", "name": "CCBMagicWindow::~CCBMagicWindow(void)", "file": "pal3/src/Combat/CCBMagicWindow.cpp", "status": "partial", "match_pct": 63.3, "size": 79}
 {"addr": "0x0051b9f0", "name": "CCBMagicWindow::CCBMagicWindow(int,int,int *)", "file": "pal3/src/Combat/CCBMagicWindow.cpp", "status": "partial", "match_pct": 21.9, "size": 178}
-{"addr": "0x0051bab0", "name": "CCBMagicWindow::Method(int)", "file": "pal3/src/Combat/CCBMagicWindow.cpp", "status": "partial", "match_pct": 7.0, "size": 71}
+{"addr": "0x0051bab0", "name": "CCBMagicWindow::FindMaxMagicSlot(int)", "file": "pal3/src/Combat/CCBMagicWindow.cpp", "status": "partial", "match_pct": 7.0, "size": 71}
 {"addr": "0x0051bb00", "name": "CCBMagicWindow::Reset(int,int)", "file": "pal3/src/Combat/CCBMagicWindow.cpp", "status": "partial", "match_pct": 86.8, "size": 53}
 {"addr": "0x0051bb40", "name": "CCBMagicWindow::Create(int)", "file": "pal3/src/Combat/CCBMagicWindow.cpp", "status": "match_L1", "match_pct": 100.0, "size": 10}
 {"addr": "0x0051bb90", "name": "CCBMagicWindow::ForbidPage(void)", "file": "pal3/src/Combat/CCBMagicWindow.cpp", "status": "partial", "match_pct": 8.2, "size": 73}
@@ -198,7 +198,7 @@
 {"addr": "0x00523110", "name": "CUtil::Destroy(void)", "file": "pal3/src/Combat/CUtil.cpp", "status": "match_L1", "match_pct": 100.0, "size": 5}
 {"addr": "0x00523120", "name": "CUtil::Init(void)", "file": "pal3/src/Combat/CUtil.cpp", "status": "partial", "match_pct": 33.3, "size": 15}
 {"addr": "0x00523130", "name": "CUtil::CUtil(void)", "file": "pal3/src/Combat/CUtil.cpp", "status": "partial", "match_pct": 31.4, "size": 159}
-{"addr": "0x005231f0", "name": "CUtil::Method(void)", "file": "pal3/src/Combat/CUtil.cpp", "status": "partial", "match_pct": 7.6, "size": 185}
+{"addr": "0x005231f0", "name": "CUtil::~CUtil(void)", "file": "pal3/src/Combat/CUtil.cpp", "status": "partial", "match_pct": 34.6, "size": 185}
 {"addr": "0x005232b0", "name": "CUtil::InitGameSystems(void)", "file": "pal3/src/Combat/CUtil.cpp", "status": "partial", "match_pct": 24.6, "size": 680}
 {"addr": "0x00523560", "name": "CUtil::RectIntersection(void)", "file": "pal3/src/Combat/CUtil.cpp", "status": "partial", "match_pct": 40.3, "size": 159}
 {"addr": "0x00523600", "name": "CUtil::CalulateParabola(void)", "file": "pal3/src/Combat/CUtil.cpp", "status": "partial", "match_pct": 8.6, "size": 105}
@@ -206,7 +206,7 @@
 {"addr": "0x005236e0", "name": "CUtil::RenderFrameY(int,int)", "file": "pal3/src/Combat/CUtil.cpp", "status": "partial", "match_pct": 43.6, "size": 287}
 {"addr": "0x00523820", "name": "CUtil::Update(float)", "file": "pal3/src/Combat/CUtil.cpp", "status": "partial", "match_pct": 12.8, "size": 849}
 {"addr": "0x00523e80", "name": "CUtil::DispatchCommand(int *)", "file": "pal3/src/Combat/CUtil.cpp", "status": "partial", "match_pct": 57.4, "size": 61}
-{"addr": "0x0040ccd0", "name": "Combat::GetSlotCount(void)", "file": "pal3/src/Combat/Combat.cpp", "status": "partial", "match_pct": 21.9, "size": 32}
+{"addr": "0x0040ccd0", "name": "Combat::GetSlotCount(void)", "file": "pal3/src/Combat/Combat.cpp", "status": "partial", "match_pct": 18.8, "size": 32}
 {"addr": "0x004cdb60", "name": "Combat::ReleaseCompletedEffects(void)", "file": "pal3/src/Combat/Combat.cpp", "status": "match_L1", "match_pct": 100.0, "size": 8}
 {"addr": "0x004dfd20", "name": "Combat::LogMessage(char *,int,char *)", "file": "pal3/src/Combat/Combat.cpp", "status": "partial", "match_pct": 86.6, "size": 216}
 {"addr": "0x004f4820", "name": "Combat::HandleControlCmd(int)", "file": "pal3/src/Combat/Combat.cpp", "status": "partial", "match_pct": 98.7, "size": 155}
@@ -298,7 +298,7 @@
 {"addr": "0x004d33b0", "name": "CEffQuake::RenderEffectPass(float)", "file": "pal3/src/Effect/CEffQuake.cpp", "status": "partial", "match_pct": 17.7, "size": 559}
 {"addr": "0x004d3660", "name": "CEffQuake::GetEditorTaskDescription(int)", "file": "pal3/src/Effect/CEffQuake.cpp", "status": "match_L1", "match_pct": 100.0, "size": 64}
 {"addr": "0x004c2600", "name": "CEffSParticle::UpdateDelta(void)", "file": "pal3/src/Effect/CEffSParticle.cpp", "status": "partial", "match_pct": 0.0, "size": 20}
-{"addr": "0x004c2850", "name": "CEffSParticle::Method(void)", "file": "pal3/src/Effect/CEffSParticle.cpp", "status": "partial", "match_pct": 25.0, "size": 20}
+{"addr": "0x004c2850", "name": "CEffSParticle::ForwardToCallee(void)", "file": "pal3/src/Effect/CEffSParticle.cpp", "status": "partial", "match_pct": 25.0, "size": 20}
 {"addr": "0x004d4ee0", "name": "CEffSParticle::AllocEffect(void)", "file": "pal3/src/Effect/CEffSParticle.cpp", "status": "partial", "match_pct": 75.0, "size": 24}
 {"addr": "0x004d4f20", "name": "CEffSParticle::~CEffSParticle(void)", "file": "pal3/src/Effect/CEffSParticle.cpp", "status": "partial", "match_pct": 14.5, "size": 145}
 {"addr": "0x004d4f00", "name": "CEffSParticle::`scalar deleting destructor'(uint)", "file": "pal3/src/Effect/CEffSParticle.cpp", "status": "match_L1", "match_pct": 100.0, "size": 30}
@@ -374,7 +374,7 @@
 {"addr": "0x004cd7e0", "name": "CMeteorChain::Update(int,int,int,int *,int,int)", "file": "pal3/src/Effect/CMeteorChain.cpp", "status": "partial", "match_pct": 7.0, "size": 213}
 {"addr": "0x004bdf10", "name": "ScreenEffect::ScreenEffect(void)", "file": "pal3/src/Effect/ScreenEffect.cpp", "status": "partial", "match_pct": 83.3, "size": 30}
 {"addr": "0x004be830", "name": "ScreenEffect::CopyParams(int *)", "file": "pal3/src/Effect/ScreenEffect.cpp", "status": "partial", "match_pct": 5.9, "size": 34}
-{"addr": "0x004bdf30", "name": "ScreenEffectMgr::AdvanceAge(float)", "file": "pal3/src/Effect/ScreenEffectMgr.cpp", "status": "partial", "match_pct": 33.3, "size": 36}
+{"addr": "0x004bdf30", "name": "ScreenEffectMgr::AdvanceAge(float)", "file": "pal3/src/Effect/ScreenEffectMgr.cpp", "status": "partial", "match_pct": 38.9, "size": 36}
 {"addr": "0x004bdf60", "name": "ScreenEffectMgr::IsScriptDelNeeded(void)", "file": "pal3/src/Effect/ScreenEffectMgr.cpp", "status": "match_L1", "match_pct": 100.0, "size": 4}
 {"addr": "0x004bdf70", "name": "ScreenEffectMgr::StartFade(void)", "file": "pal3/src/Effect/ScreenEffectMgr.cpp", "status": "match_L1", "match_pct": 100.0, "size": 15}
 {"addr": "0x004bdfb0", "name": "ScreenEffectMgr::ScreenEffectMgr(void)", "file": "pal3/src/Effect/ScreenEffectMgr.cpp", "status": "partial", "match_pct": 47.2, "size": 163}
@@ -464,6 +464,30 @@
 {"addr": "0x00442ff0", "name": "CCBPanelSlot::Update_2ff0(int,int)", "file": "pal3/src/Misc/CCBPanelSlot.cpp", "status": "partial", "match_pct": 22.0, "size": 404}
 {"addr": "0x004431d0", "name": "CCBPanelSlot::DestroyCallingCtor(int)", "file": "pal3/src/Misc/CCBPanelSlot.cpp", "status": "partial", "match_pct": 0.0, "size": 11}
 {"addr": "0x00443200", "name": "CCBPanelSlot::Render(void)", "file": "pal3/src/Misc/CCBPanelSlot.cpp", "status": "partial", "match_pct": 27.8, "size": 378}
+{"addr": "0x004460d0", "name": "CCBUIPanel::CCBUIPanel(void)", "file": "pal3/src/Misc/CCBUIPanel.cpp", "status": "partial", "match_pct": 40.4, "size": 213}
+{"addr": "0x004461d0", "name": "CCBUIPanel::`scalar deleting destructor'(uint)", "file": "pal3/src/Misc/CCBUIPanel.cpp", "status": "match_L1", "match_pct": 100.0, "size": 30}
+{"addr": "0x004431b0", "name": "CCBPanelSlot::`scalar deleting destructor'(uint)", "file": "pal3/src/Misc/CCBUIPanel.cpp", "status": "match_L1", "match_pct": 100.0, "size": 30}
+{"addr": "0x00446200", "name": "CCBUIPanel::~CCBUIPanel", "file": "pal3/src/Misc/CCBUIPanel.cpp", "status": "partial", "match_pct": 35.6, "size": 188}
+{"addr": "0x00453e70", "name": "CCBUIPanel::~CCBUIPanel", "file": "pal3/src/Misc/CCBUIPanel.cpp", "status": "partial", "match_pct": 29.3, "size": 290}
+{"addr": "0x004462c0", "name": "CCBUIPanel::InitPanel(void)", "file": "pal3/src/Misc/CCBUIPanel.cpp", "status": "partial", "match_pct": 13.0, "size": 14007}
+{"addr": "0x00449980", "name": "CCBUIPanel::SetUserData(int)", "file": "pal3/src/Misc/CCBUIPanel.cpp", "status": "match_L1", "match_pct": 100.0, "size": 13}
+{"addr": "0x00449990", "name": "CCBUIPanel::HideAll(void)", "file": "pal3/src/Misc/CCBUIPanel.cpp", "status": "partial", "match_pct": 100.0, "size": 5}
+{"addr": "0x00449ab0", "name": "CCBUIPanel::CenterSlot(uint)", "file": "pal3/src/Misc/CCBUIPanel.cpp", "status": "partial", "match_pct": 21.0, "size": 224}
+{"addr": "0x00449b90", "name": "CCBUIPanel::FocusCurrentRole(void)", "file": "pal3/src/Misc/CCBUIPanel.cpp", "status": "match_L1", "match_pct": 100.0, "size": 66}
+{"addr": "0x00449c20", "name": "CCBUIPanel::Render(void)", "file": "pal3/src/Misc/CCBUIPanel.cpp", "status": "partial", "match_pct": 51.2, "size": 43}
+{"addr": "0x00449c50", "name": "CCBUIPanel::UpdateSlotClipping(void)", "file": "pal3/src/Misc/CCBUIPanel.cpp", "status": "partial", "match_pct": 55.8, "size": 154}
+{"addr": "0x00449cf0", "name": "CCBUIPanel::UpdateSlotPositions(int)", "file": "pal3/src/Misc/CCBUIPanel.cpp", "status": "partial", "match_pct": 26.9, "size": 361}
+{"addr": "0x00449e60", "name": "CCBUIPanel::EnsureSize(int,int)", "file": "pal3/src/Misc/CCBUIPanel.cpp", "status": "partial", "match_pct": 39.7, "size": 151}
+{"addr": "0x0044a180", "name": "CCBUIPanel::SetAllSlotsVisible(uchar)", "file": "pal3/src/Misc/CCBUIPanel.cpp", "status": "partial", "match_pct": 14.9, "size": 47}
+{"addr": "0x0044a1b0", "name": "CCBUIPanel::Update(int,int)", "file": "pal3/src/Misc/CCBUIPanel.cpp", "status": "partial", "match_pct": 50.2, "size": 291}
+{"addr": "0x0044a4f0", "name": "CCBUIPanel::ActivateSlot(uint)", "file": "pal3/src/Misc/CCBUIPanel.cpp", "status": "partial", "match_pct": 25.3, "size": 79}
+{"addr": "0x0044a540", "name": "CCBUIPanel::OnMessage(int,uint,int)", "file": "pal3/src/Misc/CCBUIPanel.cpp", "status": "partial", "match_pct": 22.3, "size": 480}
+{"addr": "0x00453d10", "name": "CCBUIPanel::Init(void)", "file": "pal3/src/Misc/CCBUIPanel.cpp", "status": "partial", "match_pct": 19.8, "size": 313}
+{"addr": "0x004544f0", "name": "CCBUIPanel::UpdateButtonVisibility(void)", "file": "pal3/src/Misc/CCBUIPanel.cpp", "status": "partial", "match_pct": 12.8, "size": 94}
+{"addr": "0x00454550", "name": "CCBUIPanel::RenderIfUnlocked(void)", "file": "pal3/src/Misc/CCBUIPanel.cpp", "status": "partial", "match_pct": 6.2, "size": 16}
+{"addr": "0x00454560", "name": "CCBUIPanel::ProcessInputIfUnlocked(int,int)", "file": "pal3/src/Misc/CCBUIPanel.cpp", "status": "partial", "match_pct": 36.1, "size": 36}
+{"addr": "0x0048a170", "name": "CCBUIPanel::InitSlots(void)", "file": "pal3/src/Misc/CCBUIPanel.cpp", "status": "partial", "match_pct": 20.0, "size": 380}
+{"addr": "0x004a3ec0", "name": "CCBUIPanel::InitScrollState(void)", "file": "pal3/src/Misc/CCBUIPanel.cpp", "status": "partial", "match_pct": 23.1, "size": 851}
 {"addr": "0x004c0520", "name": "CEffAction::AllocEffect(void)", "file": "pal3/src/Misc/CEffAction.cpp", "status": "match_L1", "match_pct": 100.0, "size": 24}
 {"addr": "0x004c0540", "name": "CEffAction::`scalar deleting destructor'(uint)", "file": "pal3/src/Misc/CEffAction.cpp", "status": "match_L1", "match_pct": 100.0, "size": 30}
 {"addr": "0x004c0560", "name": "CEffAction::ExecutePasses(void)", "file": "pal3/src/Misc/CEffAction.cpp", "status": "partial", "match_pct": 9.0, "size": 145}
@@ -560,6 +584,30 @@
 {"addr": "0x0049cec0", "name": "MUIDialog::GetPlayerAttField(int,int)", "file": "pal3/src/Misc/MUIDialog.cpp", "status": "partial", "match_pct": 64.4, "size": 90}
 {"addr": "0x004a1620", "name": "MUIDialog::InvokeCallback(void)", "file": "pal3/src/Misc/MUIDialog.cpp", "status": "partial", "match_pct": 12.6, "size": 159}
 {"addr": "0x00527130", "name": "MUIDialog::SetSlotCaption(int)", "file": "pal3/src/Misc/MUIDialog.cpp", "status": "partial", "match_pct": 25.5, "size": 255}
+{"addr": "0x00479300", "name": "MainEquipUI::MainEquipUI(void)", "file": "pal3/src/Misc/MainEquipUI.cpp", "status": "partial", "match_pct": 35.2, "size": 849}
+{"addr": "0x00479660", "name": "MainEquipUI::`scalar deleting destructor'(uint)", "file": "pal3/src/Misc/MainEquipUI.cpp", "status": "match_L1", "match_pct": 100.0, "size": 30}
+{"addr": "0x00450e90", "name": "RoleAtt::`scalar deleting destructor'(uint)", "file": "pal3/src/Misc/MainEquipUI.cpp", "status": "match_L1", "match_pct": 100.0, "size": 30}
+{"addr": "0x00439110", "name": "UIProgressBar::`scalar deleting destructor'(uint)", "file": "pal3/src/Misc/MainEquipUI.cpp", "status": "match_L1", "match_pct": 100.0, "size": 30}
+{"addr": "0x00479680", "name": "MainEquipUI::~MainEquipUI", "file": "pal3/src/Misc/MainEquipUI.cpp", "status": "partial", "match_pct": 29.8, "size": 524}
+{"addr": "0x00479890", "name": "MainEquipUI::InitMainEquipUI(int)", "file": "pal3/src/Misc/MainEquipUI.cpp", "status": "partial", "match_pct": 15.1, "size": 2918}
+{"addr": "0x0047a580", "name": "MainEquipUI::ValidateRoles(void)", "file": "pal3/src/Misc/MainEquipUI.cpp", "status": "partial", "match_pct": 20.7, "size": 1320}
+{"addr": "0x0047aab0", "name": "MainEquipUI::UpdateLayout(void)", "file": "pal3/src/Misc/MainEquipUI.cpp", "status": "partial", "match_pct": 20.6, "size": 831}
+{"addr": "0x0047adf0", "name": "MainEquipUI::UpdateCompareLayout(void)", "file": "pal3/src/Misc/MainEquipUI.cpp", "status": "partial", "match_pct": 23.5, "size": 752}
+{"addr": "0x0047b140", "name": "MainEquipUI::FormatItemPath(int)", "file": "pal3/src/Misc/MainEquipUI.cpp", "status": "partial", "match_pct": 27.2, "size": 180}
+{"addr": "0x0047b200", "name": "MainEquipUI::Render(void)", "file": "pal3/src/Misc/MainEquipUI.cpp", "status": "partial", "match_pct": 25.7, "size": 421}
+{"addr": "0x0047b3b0", "name": "MainEquipUI::Update(int,int)", "file": "pal3/src/Misc/MainEquipUI.cpp", "status": "partial", "match_pct": 23.2, "size": 770}
+{"addr": "0x0047b6c0", "name": "MainEquipUI::OnMessage(int,uint,int)", "file": "pal3/src/Misc/MainEquipUI.cpp", "status": "partial", "match_pct": 32.5, "size": 1164}
+{"addr": "0x0047ec00", "name": "MainEquipUI::ClearState(void)", "file": "pal3/src/Misc/MainEquipUI.cpp", "status": "partial", "match_pct": 92.8, "size": 166}
+{"addr": "0x0047ecb0", "name": "MainEquipUI::CreateUI(void)", "file": "pal3/src/Misc/MainEquipUI.cpp", "status": "partial", "match_pct": 14.0, "size": 1760}
+{"addr": "0x004930e0", "name": "MainEquipUI::UpdateTooltip(int)", "file": "pal3/src/Misc/MainEquipUI.cpp", "status": "partial", "match_pct": 63.3, "size": 398}
+{"addr": "0x0049aea0", "name": "MainEquipUI::ShowWithCursor(int)", "file": "pal3/src/Misc/MainEquipUI.cpp", "status": "partial", "match_pct": 22.6, "size": 1062}
+{"addr": "0x0049b2e0", "name": "MainEquipUI::SetupRoleList(int,char)", "file": "pal3/src/Misc/MainEquipUI.cpp", "status": "partial", "match_pct": 25.6, "size": 4038}
+{"addr": "0x0049c9f0", "name": "MainEquipUI::SetSlotLabel(int,int,int)", "file": "pal3/src/Misc/MainEquipUI.cpp", "status": "partial", "match_pct": 87.5, "size": 120}
+{"addr": "0x0049e670", "name": "MainEquipUI::ResetControls(void)", "file": "pal3/src/Misc/MainEquipUI.cpp", "status": "partial", "match_pct": 21.3, "size": 451}
+{"addr": "0x0049e8e0", "name": "MainEquipUI::CreateFromData(int *)", "file": "pal3/src/Misc/MainEquipUI.cpp", "status": "partial", "match_pct": 28.6, "size": 2548}
+{"addr": "0x0049f2e0", "name": "MainEquipUI::CreateListPanel(int)", "file": "pal3/src/Misc/MainEquipUI.cpp", "status": "partial", "match_pct": 15.6, "size": 1732}
+{"addr": "0x004a4ed0", "name": "MainEquipUI::ShowPage(void)", "file": "pal3/src/Misc/MainEquipUI.cpp", "status": "partial", "match_pct": 37.2, "size": 231}
+{"addr": "0x004a5010", "name": "MainEquipUI::HandleMessage(int)", "file": "pal3/src/Misc/MainEquipUI.cpp", "status": "partial", "match_pct": 8.5, "size": 1826}
 {"addr": "0x0052fbd0", "name": "MiniGame2Scene::GetOBBox(void)", "file": "pal3/src/Misc/MiniGame2Scene.cpp", "status": "match_L1", "match_pct": 100.0, "size": 82}
 {"addr": "0x0052fe30", "name": "MiniGame2Scene::UpdateMiniGame2(float)", "file": "pal3/src/Misc/MiniGame2Scene.cpp", "status": "partial", "match_pct": 19.7, "size": 941}
 {"addr": "0x0043a770", "name": "NameSys::GetSys(void)", "file": "pal3/src/Misc/NameSys.cpp", "status": "partial", "match_pct": 11.1, "size": 126}
@@ -606,42 +654,13 @@
 {"addr": "0x00407dc0", "name": "PathObj::CalcLength(void)", "file": "pal3/src/Misc/PathObj.cpp", "status": "partial", "match_pct": 14.7, "size": 251}
 {"addr": "0x0041f120", "name": "PathObj::GetPosition(float,float *,int *)", "file": "pal3/src/Misc/PathObj.cpp", "status": "partial", "match_pct": 6.0, "size": 299}
 {"addr": "0x0043a690", "name": "PlayerAtt::CheckCurRV(void)", "file": "pal3/src/Misc/PlayerAtt.cpp", "status": "partial", "match_pct": 63.6, "size": 44}
-{"addr": "0x004019b0", "name": "PtrArray::ReleasePtrArray(void)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 31.5, "size": 54}
-{"addr": "0x0040d620", "name": "PtrArray::GetSize(void)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 18.8, "size": 32}
-{"addr": "0x0040d640", "name": "PtrArray::GetAt(void *,uint)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 4.8, "size": 105}
-{"addr": "0x0040d6b0", "name": "PtrArray::Insert(void *)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 14.8, "size": 1282}
-{"addr": "0x0040dbd0", "name": "PtrArray::Find(void *,void *)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 8.6, "size": 222}
-{"addr": "0x0040dcd0", "name": "PtrArray::CompareValues(int *,int *)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "match_L1", "match_pct": 100.0, "size": 22}
-{"addr": "0x00411290", "name": "PtrArray::ParseStringPair(void)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 12.2, "size": 765}
-{"addr": "0x00431cb0", "name": "PtrArray::Reset(void)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 20.0, "size": 25}
-{"addr": "0x004325a0", "name": "PtrArray::IsArrayReady(void)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 27.1, "size": 85}
-{"addr": "0x00432660", "name": "PtrArray::Clear(void)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 45.0, "size": 20}
-{"addr": "0x00432770", "name": "PtrArray::SetAt(int,int)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 30.8, "size": 52}
-{"addr": "0x004327b0", "name": "PtrArray::RemoveAt(int,int)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 11.9, "size": 59}
-{"addr": "0x004327f0", "name": "PtrArray::FindFirst(void *)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 13.6, "size": 59}
-{"addr": "0x00432980", "name": "PtrArray::ResizeOpcodeParams(void)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 36.4, "size": 11}
-{"addr": "0x00433c50", "name": "PtrArray::ReadFromVFile(void)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 25.7, "size": 113}
-{"addr": "0x00433dc0", "name": "PtrArray::CopyRange(int *,int,int)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 7.4, "size": 443}
-{"addr": "0x00434130", "name": "PtrArray::InitFromStream(int,int,char)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 15.8, "size": 152}
-{"addr": "0x004341e0", "name": "PtrArray::~PtrArray(void)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 24.1, "size": 87}
-{"addr": "0x00432960", "name": "PtrArray::`scalar deleting destructor'(uint)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 13.3, "size": 30}
-{"addr": "0x00434240", "name": "PtrArray::SetSize(void)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 19.6, "size": 363}
-{"addr": "0x004343b0", "name": "PtrArray::SetAtGrow(ushort,int *)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 49.1, "size": 53}
-{"addr": "0x004343f0", "name": "PtrArray::FindByName(char const *)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 66.4, "size": 113}
-{"addr": "0x00434490", "name": "PtrArray::Remove(void)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 14.5, "size": 83}
-{"addr": "0x004344f0", "name": "PtrArray::InsertAt(char const *)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 22.3, "size": 382}
-{"addr": "0x00434670", "name": "PtrArray::DestroyAll(void)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 24.8, "size": 226}
-{"addr": "0x004348e0", "name": "PtrArray::ReadFileSection(int)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 21.1, "size": 565}
-{"addr": "0x0044bd60", "name": "PtrArray::PtrArray(void)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 60.0, "size": 20}
-{"addr": "0x0053d0b0", "name": "PtrArray::ClearBoth(void)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 8.8, "size": 68}
-{"addr": "0x0053d1a0", "name": "PtrArray::SetResolution(int,int)", "file": "pal3/src/Misc/PtrArray.cpp", "status": "partial", "match_pct": 19.6, "size": 46}
 {"addr": "0x004bd830", "name": "RenderTargetNode::RenderTargetNode(void)", "file": "pal3/src/Misc/RenderTargetNode.cpp", "status": "partial", "match_pct": 84.0, "size": 25}
 {"addr": "0x004bd880", "name": "RenderTargetNode::CreateParticleEffect(int)", "file": "pal3/src/Misc/RenderTargetNode.cpp", "status": "partial", "match_pct": 13.6, "size": 125}
 {"addr": "0x004bd900", "name": "RenderTargetNode::UpdateParticleEffect(int)", "file": "pal3/src/Misc/RenderTargetNode.cpp", "status": "partial", "match_pct": 18.2, "size": 66}
 {"addr": "0x004bd950", "name": "RenderTargetNode::Stop(int)", "file": "pal3/src/Misc/RenderTargetNode.cpp", "status": "partial", "match_pct": 48.3, "size": 29}
 {"addr": "0x004bd970", "name": "RenderTargetNode::ReleaseDefault(void)", "file": "pal3/src/Misc/RenderTargetNode.cpp", "status": "partial", "match_pct": 0.0, "size": 25}
 {"addr": "0x004bd990", "name": "RenderTargetNode::SetPathMode(int,int,int)", "file": "pal3/src/Misc/RenderTargetNode.cpp", "status": "partial", "match_pct": 31.6, "size": 38}
-{"addr": "0x0041d410", "name": "RoleCamera::PushState(void)", "file": "pal3/src/Misc/RoleCamera.cpp", "status": "partial", "match_pct": 14.4, "size": 376}
+{"addr": "0x0041d410", "name": "RoleCamera::PushState(void)", "file": "pal3/src/Misc/RoleCamera.cpp", "status": "partial", "match_pct": 14.1, "size": 376}
 {"addr": "0x0044d180", "name": "RoleCamera::InitParticles(void)", "file": "pal3/src/Misc/RoleCamera.cpp", "status": "partial", "match_pct": 75.6, "size": 266}
 {"addr": "0x00534cf0", "name": "RoleCamera::UpdateAudioListener(int,int)", "file": "pal3/src/Misc/RoleCamera.cpp", "status": "match_L1", "match_pct": 100.0, "size": 95}
 {"addr": "0x00445860", "name": "RoleCameraCtrl::SetName(char const *)", "file": "pal3/src/Misc/RoleCameraCtrl.cpp", "status": "partial", "match_pct": 24.8, "size": 165}
@@ -842,6 +861,13 @@
 {"addr": "0x0045a220", "name": "UIFrameWnd::OnPaintUpdate(void)", "file": "pal3/src/Misc/UIFrameWnd.cpp", "status": "partial", "match_pct": 13.3, "size": 600}
 {"addr": "0x00478880", "name": "UIFrameWnd::ProcessTimer(int,int,int,int)", "file": "pal3/src/Misc/UIFrameWnd.cpp", "status": "partial", "match_pct": 13.6, "size": 841}
 {"addr": "0x0048cfb0", "name": "UIFrameWnd::RollProbability(float)", "file": "pal3/src/Misc/UIFrameWnd.cpp", "status": "partial", "match_pct": 25.2, "size": 131}
+{"addr": "0x0044d470", "name": "UIGameOver::InitParticle(int)", "file": "pal3/src/Misc/UIGameOver.cpp", "status": "partial", "match_pct": 71.1, "size": 263}
+{"addr": "0x0044d580", "name": "UIGameOver::RandomizeEffects(int)", "file": "pal3/src/Misc/UIGameOver.cpp", "status": "partial", "match_pct": 28.3, "size": 244}
+{"addr": "0x0044d680", "name": "UIGameOver::InitParticle2(int)", "file": "pal3/src/Misc/UIGameOver.cpp", "status": "partial", "match_pct": 28.3, "size": 244}
+{"addr": "0x004500f0", "name": "UIGameOver::Create(void)", "file": "pal3/src/Misc/UIGameOver.cpp", "status": "partial", "match_pct": 18.0, "size": 161}
+{"addr": "0x0052e500", "name": "UIGameOver::SetupDisplay(int)", "file": "pal3/src/Misc/UIGameOver.cpp", "status": "partial", "match_pct": 19.0, "size": 788}
+{"addr": "0x00530570", "name": "UIGameOver::ClearState(void)", "file": "pal3/src/Misc/UIGameOver.cpp", "status": "partial", "match_pct": 38.6, "size": 44}
+{"addr": "0x005305a0", "name": "UIGameOver::ResetState(void)", "file": "pal3/src/Misc/UIGameOver.cpp", "status": "partial", "match_pct": 7.3, "size": 178}
 {"addr": "0x00450790", "name": "UILoadingFrm::~UILoadingFrm(void)", "file": "pal3/src/Misc/UILoadingFrm.cpp", "status": "match_L1", "match_pct": 100.0, "size": 82}
 {"addr": "0x00450770", "name": "UILoadingFrm::`scalar deleting destructor'(uint)", "file": "pal3/src/Misc/UILoadingFrm.cpp", "status": "match_L1", "match_pct": 100.0, "size": 30}
 {"addr": "0x004507f0", "name": "UILoadingFrm::InitFullScreen(void)", "file": "pal3/src/Misc/UILoadingFrm.cpp", "status": "partial", "match_pct": 18.3, "size": 268}
@@ -860,6 +886,7 @@
 {"addr": "0x004414f0", "name": "UIMap::Render(void)", "file": "pal3/src/Misc/UIMap.cpp", "status": "partial", "match_pct": 9.9, "size": 573}
 {"addr": "0x00441730", "name": "UIMap::Update(int,int)", "file": "pal3/src/Misc/UIMap.cpp", "status": "partial", "match_pct": 17.2, "size": 1548}
 {"addr": "0x004420c0", "name": "UIMap::OnMessage(int,uint,int)", "file": "pal3/src/Misc/UIMap.cpp", "status": "match_L1", "match_pct": 100.0, "size": 51}
+{"addr": "0x004a1cf0", "name": "UIParabolaCtrl::GetState(void)", "file": "pal3/src/Misc/UIParabolaCtrl.cpp", "status": "partial", "match_pct": 35.3, "size": 17}
 {"addr": "0x004b4dc0", "name": "UIParticle::Apply(int)", "file": "pal3/src/Misc/UIParticle.cpp", "status": "partial", "match_pct": 23.4, "size": 491}
 {"addr": "0x004b4fe0", "name": "UIParticle::AutoScrollParticles(char *,int,TextureLibDataBase *,int)", "file": "pal3/src/Misc/UIParticle.cpp", "status": "partial", "match_pct": 13.6, "size": 441}
 {"addr": "0x004b51a0", "name": "UIParticle::AutoScrollParticlesEx(char *,TextureLibDataBase *,int,int)", "file": "pal3/src/Misc/UIParticle.cpp", "status": "partial", "match_pct": 13.6, "size": 479}
@@ -1020,6 +1047,30 @@
 {"addr": "0x004b3470", "name": "UITitle_JDHY::OnMessage(int,uint,int)", "file": "pal3/src/Misc/UITitle_JDHY.cpp", "status": "partial", "match_pct": 20.7, "size": 2161}
 {"addr": "0x004b43e0", "name": "UITitle_JDHY::InitPageState(int)", "file": "pal3/src/Misc/UITitle_JDHY.cpp", "status": "partial", "match_pct": 28.2, "size": 454}
 {"addr": "0x00529be0", "name": "UITitle_QCYM::HandleDeviceLostC(void)", "file": "pal3/src/Misc/UITitle_QCYM.cpp", "status": "partial", "match_pct": 38.4, "size": 159}
+{"addr": "0x0044cc60", "name": "UITitle_XJTM::CreateSubWidgets(void)", "file": "pal3/src/Misc/UITitle_XJTM.cpp", "status": "partial", "match_pct": 25.8, "size": 291}
+{"addr": "0x00486d20", "name": "UITitle_XJTM::DestroyStatics(void)", "file": "pal3/src/Misc/UITitle_XJTM.cpp", "status": "partial", "match_pct": 23.9, "size": 457}
+{"addr": "0x00486ef0", "name": "UITitle_XJTM::DestroyFrames(void)", "file": "pal3/src/Misc/UITitle_XJTM.cpp", "status": "partial", "match_pct": 23.7, "size": 460}
+{"addr": "0x00487c40", "name": "UITitle_XJTM::UpdateMonsterEntry(int,int *)", "file": "pal3/src/Misc/UITitle_XJTM.cpp", "status": "partial", "match_pct": 21.7, "size": 817}
+{"addr": "0x004889e0", "name": "UITitle_XJTM::LayoutGetRects(void)", "file": "pal3/src/Misc/UITitle_XJTM.cpp", "status": "partial", "match_pct": 14.8, "size": 656}
+{"addr": "0x00488c70", "name": "UITitle_XJTM::SetMonsterState(int,uint)", "file": "pal3/src/Misc/UITitle_XJTM.cpp", "status": "partial", "match_pct": 11.1, "size": 368}
+{"addr": "0x0048a2f0", "name": "UITitle_XJTM::SetMonsterTab(uchar)", "file": "pal3/src/Misc/UITitle_XJTM.cpp", "status": "partial", "match_pct": 33.3, "size": 21}
+{"addr": "0x0048f360", "name": "UITitle_XJTM::UpdateNPCAnims2(int,int)", "file": "pal3/src/Misc/UITitle_XJTM.cpp", "status": "partial", "match_pct": 17.9, "size": 56}
+{"addr": "0x00498c90", "name": "UITitle_XJTM::DestroyStaticsEx(void)", "file": "pal3/src/Misc/UITitle_XJTM.cpp", "status": "partial", "match_pct": 23.9, "size": 457}
+{"addr": "0x00498e60", "name": "UITitle_XJTM::DestroyFramesEx(void)", "file": "pal3/src/Misc/UITitle_XJTM.cpp", "status": "partial", "match_pct": 23.7, "size": 460}
+{"addr": "0x004999d0", "name": "UITitle_XJTM::UpdateMonsterEntry2(int,int *)", "file": "pal3/src/Misc/UITitle_XJTM.cpp", "status": "partial", "match_pct": 20.3, "size": 752}
+{"addr": "0x0049a6e0", "name": "UITitle_XJTM::Layout(int,int *)", "file": "pal3/src/Misc/UITitle_XJTM.cpp", "status": "partial", "match_pct": 8.6, "size": 663}
+{"addr": "0x0049a980", "name": "UITitle_XJTM::SetMonsterState2(int,uint)", "file": "pal3/src/Misc/UITitle_XJTM.cpp", "status": "partial", "match_pct": 11.7, "size": 368}
+{"addr": "0x004a0330", "name": "UITitle_XJTM::UpdateNPCAnims(int,int)", "file": "pal3/src/Misc/UITitle_XJTM.cpp", "status": "partial", "match_pct": 17.9, "size": 56}
+{"addr": "0x00459970", "name": "UITitle_YXXX::LayoutWidgets(void)", "file": "pal3/src/Misc/UITitle_YXXX.cpp", "status": "partial", "match_pct": 12.0, "size": 1451}
+{"addr": "0x0047dca0", "name": "UITitle_YXXX::Create(void)", "file": "pal3/src/Misc/UITitle_YXXX.cpp", "status": "partial", "match_pct": 7.9, "size": 189}
+{"addr": "0x0047dd60", "name": "UITitle_YXXX::SetBlendMode(void)", "file": "pal3/src/Misc/UITitle_YXXX.cpp", "status": "match_L1", "match_pct": 100.0, "size": 9}
+{"addr": "0x0047dd90", "name": "UITitle_YXXX::~UITitle_YXXX(void)", "file": "pal3/src/Misc/UITitle_YXXX.cpp", "status": "partial", "match_pct": 32.2, "size": 171}
+{"addr": "0x0047e570", "name": "UITitle_YXXX::~UITitle_YXXX", "file": "pal3/src/Misc/UITitle_YXXX.cpp", "status": "partial", "match_pct": 50.0, "size": 8}
+{"addr": "0x0047dd70", "name": "UITitle_YXXX::`scalar deleting destructor'(uint)", "file": "pal3/src/Misc/UITitle_YXXX.cpp", "status": "match_L1", "match_pct": 100.0, "size": 30}
+{"addr": "0x0047de40", "name": "UITitle_YXXX::Init(void)", "file": "pal3/src/Misc/UITitle_YXXX.cpp", "status": "partial", "match_pct": 15.8, "size": 494}
+{"addr": "0x0047e3e0", "name": "UITitle_YXXX::Update(int,int)", "file": "pal3/src/Misc/UITitle_YXXX.cpp", "status": "partial", "match_pct": 24.4, "size": 254}
+{"addr": "0x0047e4e0", "name": "UITitle_YXXX::OnMessage(int,uint,int)", "file": "pal3/src/Misc/UITitle_YXXX.cpp", "status": "partial", "match_pct": 27.9, "size": 86}
+{"addr": "0x004af770", "name": "UITitle_YXXX::CreateTitle(char *,uint,int)", "file": "pal3/src/Misc/UITitle_YXXX.cpp", "status": "partial", "match_pct": 8.7, "size": 808}
 {"addr": "0x0053b720", "name": "VideoPlayer::SetRegion(int,int)", "file": "pal3/src/Misc/VideoPlayer.cpp", "status": "partial", "match_pct": 8.3, "size": 336}
 {"addr": "0x00405310", "name": "WeatherEffectNode::~WeatherEffectNode(void)", "file": "pal3/src/Misc/WeatherEffectNode.cpp", "status": "partial", "match_pct": 25.8, "size": 31}
 {"addr": "0x00404d40", "name": "WeatherEffectNode::`scalar deleting destructor'(uint)", "file": "pal3/src/Misc/WeatherEffectNode.cpp", "status": "partial", "match_pct": 48.4, "size": 31}
@@ -1029,6 +1080,8 @@
 {"addr": "0x0041c170", "name": "_Console::SetActive(int)", "file": "pal3/src/Misc/_Console.cpp", "status": "match_L1", "match_pct": 100.0, "size": 32}
 {"addr": "0x0041c1e0", "name": "_Console::ScriptPoolPage_Alloc(void)", "file": "pal3/src/Misc/_Console.cpp", "status": "partial", "match_pct": 84.0, "size": 150}
 {"addr": "0x0053fcf0", "name": "_Texture_Info::_CalculateUV(char *)", "file": "pal3/src/Misc/_Texture_Info.cpp", "status": "partial", "match_pct": 38.9, "size": 211}
+{"addr": "0x004be460", "name": "gbCamera::RenderPost(void *)", "file": "pal3/src/Misc/gbCamera.cpp", "status": "partial", "match_pct": 8.8, "size": 57}
+{"addr": "0x004b7090", "name": "gbChain1DNode::~gbChain1DNode(void)", "file": "pal3/src/Misc/gbChain1DNode.cpp", "status": "partial", "match_pct": 30.0, "size": 30}
 {"addr": "0x00423880", "name": "gbLightObj::~gbLightObj(void)", "file": "pal3/src/Misc/gbLightObj.cpp", "status": "partial", "match_pct": 21.9, "size": 319}
 {"addr": "0x0042bee0", "name": "gbLightObj::IsIdle(void)", "file": "pal3/src/Misc/gbLightObj.cpp", "status": "match_L1", "match_pct": 100.0, "size": 11}
 {"addr": "0x0042c6a0", "name": "gbLightObj::GetAABBox(gbAABBox *)", "file": "pal3/src/Misc/gbLightObj.cpp", "status": "partial", "match_pct": 54.9, "size": 51}
@@ -1111,6 +1164,21 @@
 {"addr": "0x004cf340", "name": "RenderTarget2::AddGenericEffect(RenderTarget2 *,int,RenderTarget2 *)", "file": "pal3/src/Render/RenderTarget2.cpp", "status": "partial", "match_pct": 15.6, "size": 276}
 {"addr": "0x004cfa00", "name": "RenderTarget2::AddBinkEffect(RenderTarget2 *,int,RenderTarget2 *)", "file": "pal3/src/Render/RenderTarget2.cpp", "status": "partial", "match_pct": 15.4, "size": 279}
 {"addr": "0x004d05e0", "name": "RenderTarget2::CameraInterpCallback(int)", "file": "pal3/src/Render/RenderTarget2.cpp", "status": "partial", "match_pct": 13.9, "size": 624}
+{"addr": "0x004b63c0", "name": "RenderTarget3::GenerateRingMesh(float,float,int,int,int,int,float)", "file": "pal3/src/Render/RenderTarget3.cpp", "status": "partial", "match_pct": 13.1, "size": 274}
+{"addr": "0x004b6550", "name": "RenderTarget3::InitStruct(void)", "file": "pal3/src/Render/RenderTarget3.cpp", "status": "partial", "match_pct": 6.7, "size": 30}
+{"addr": "0x004b65a0", "name": "RenderTarget3::GetInstance(void)", "file": "pal3/src/Render/RenderTarget3.cpp", "status": "partial", "match_pct": 68.6, "size": 51}
+{"addr": "0x004b65f0", "name": "RenderTarget3::Init(void)", "file": "pal3/src/Render/RenderTarget3.cpp", "status": "match_L1", "match_pct": 100.0, "size": 55}
+{"addr": "0x004b6630", "name": "RenderTarget3::Begin(void)", "file": "pal3/src/Render/RenderTarget3.cpp", "status": "partial", "match_pct": 14.6, "size": 123}
+{"addr": "0x004b66b0", "name": "RenderTarget3::ResetAndRender(int,int)", "file": "pal3/src/Render/RenderTarget3.cpp", "status": "partial", "match_pct": 37.5, "size": 256}
+{"addr": "0x004b67b0", "name": "RenderTarget3::EndSceneGraph(void)", "file": "pal3/src/Render/RenderTarget3.cpp", "status": "partial", "match_pct": 95.7, "size": 47}
+{"addr": "0x004b67e0", "name": "RenderTarget3::SwapBuffers(void)", "file": "pal3/src/Render/RenderTarget3.cpp", "status": "partial", "match_pct": 0.0, "size": 56}
+{"addr": "0x004b6820", "name": "RenderTarget3::UpdateRender(int)", "file": "pal3/src/Render/RenderTarget3.cpp", "status": "partial", "match_pct": 20.1, "size": 973}
+{"addr": "0x004b6c20", "name": "RenderTarget3::ClearEffects(void)", "file": "pal3/src/Render/RenderTarget3.cpp", "status": "partial", "match_pct": 2.2, "size": 92}
+{"addr": "0x004b6c80", "name": "RenderTarget3::`scalar deleting destructor'(uint)", "file": "pal3/src/Render/RenderTarget3.cpp", "status": "partial", "match_pct": 26.7, "size": 30}
+{"addr": "0x004b6ca0", "name": "RenderTarget3::OnEvent(void * *)", "file": "pal3/src/Render/RenderTarget3.cpp", "status": "partial", "match_pct": 0.0, "size": 7}
+{"addr": "0x004b6d20", "name": "RenderTarget3::Reset(void)", "file": "pal3/src/Render/RenderTarget3.cpp", "status": "match_L1", "match_pct": 100.0, "size": 13}
+{"addr": "0x004b6df0", "name": "RenderTarget3::End(void)", "file": "pal3/src/Render/RenderTarget3.cpp", "status": "partial", "match_pct": 27.3, "size": 33}
+{"addr": "0x004b6e20", "name": "RenderTarget3::Resolve(void)", "file": "pal3/src/Render/RenderTarget3.cpp", "status": "partial", "match_pct": 14.5, "size": 282}
 {"addr": "0x004a6930", "name": "TextureLib::LoadTexture(char *)", "file": "pal3/src/Render/TextureLib.cpp", "status": "match_L1", "match_pct": 100.0, "size": 36}
 {"addr": "0x004a6960", "name": "TextureLib::CreateFromFile(int)", "file": "pal3/src/Render/TextureLib.cpp", "status": "partial", "match_pct": 8.9, "size": 773}
 {"addr": "0x004a6ca0", "name": "TextureLib::CreateFromMemory(uint,int,char)", "file": "pal3/src/Render/TextureLib.cpp", "status": "partial", "match_pct": 14.6, "size": 609}
