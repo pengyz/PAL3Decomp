@@ -581,6 +581,20 @@
    "type": "float",
    "source": "binary:disasm@0x534000 (0x1D0 有 fadds/fstps ⇒ 浮点 ✓；原注解此处 std::stack 系编造 ✗) | [批4 诚实化 2026-10-16] A偏移形：m_fTodo_1D0⇒m_nTodo_1D0（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动）",
    "evidence_level": "A"
+  },
+  "0x272": {
+   "name": "m_unk_0x272",
+   "type": "short",
+   "source": "binary:disp32_class_scoped",
+   "name_note": "类内访问：0x48c5d8/0x48c748/0x48cb2b 对 WORD [reg+0x272] 比较/搬运（short）；0x41de8b 起 0x274 多处 dword 比较/读写（int）。",
+   "evidence_level": "B"
+  },
+  "0x274": {
+   "name": "m_unk_0x274",
+   "type": "int",
+   "source": "binary:disp32_class_scoped",
+   "name_note": "类内访问：0x48c5d8/0x48c748/0x48cb2b 对 WORD [reg+0x272] 比较/搬运（short）；0x41de8b 起 0x274 多处 dword 比较/读写（int）。",
+   "evidence_level": "B"
   }
  },
  "binary_size": 4088,

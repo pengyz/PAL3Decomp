@@ -293,6 +293,27 @@
    "type": "void *",
    "source": "binary_discovery:1refs;batch_fix:int_to_v*_LEA_embed",
    "evidence_level": "unverified"
+  },
+  "0xac": {
+   "name": "m_unk_0xac",
+   "type": "unsigned char",
+   "source": "binary:disp32_class_scoped",
+   "name_note": "类内精确位移访问：0x52c2a5/0x52c2b9 mov BYTE [edi+0xac]（flag）；0x52c070 lea eax,[ecx+0xb0]（取址）；0x52c2b3 fstp DWORD [edi+0xb4]（float）。类型由指令宽度定，语义未定。",
+   "evidence_level": "B"
+  },
+  "0xb0": {
+   "name": "m_unk_0xb0",
+   "type": "void *",
+   "source": "binary:disp32_class_scoped",
+   "name_note": "类内精确位移访问：0x52c2a5/0x52c2b9 mov BYTE [edi+0xac]（flag）；0x52c070 lea eax,[ecx+0xb0]（取址）；0x52c2b3 fstp DWORD [edi+0xb4]（float）。类型由指令宽度定，语义未定。",
+   "evidence_level": "B"
+  },
+  "0xb4": {
+   "name": "m_unk_0xb4",
+   "type": "float",
+   "source": "binary:disp32_class_scoped",
+   "name_note": "类内精确位移访问：0x52c2a5/0x52c2b9 mov BYTE [edi+0xac]（flag）；0x52c070 lea eax,[ecx+0xb0]（取址）；0x52c2b3 fstp DWORD [edi+0xb4]（float）。类型由指令宽度定，语义未定。",
+   "evidence_level": "B"
   }
  },
  "binary_size": 544,
