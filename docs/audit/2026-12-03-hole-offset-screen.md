@@ -38,3 +38,19 @@ python3 tools/screen_hole_writes.py                # 全量摘要
 python3 tools/screen_hole_writes.py --only-hot 1   # 只列有命中的
 python3 tools/screen_hole_writes.py --json /tmp/hole_screen.json
 ```
+
+## 01 反例更正（2026-12-03，被 #350 rev6 证伪）
+
+本工具被用来质疑 `PalScript 0x5B8 92B` 时，我在 #350 把 `_disasm_cache.txt:24957` 的
+`412eb3: mov [esi+0x5b8],0` 判为「PalScript ctor 写入」。**这是错的**：
+
+```
+asm/pal3/function_identity.json: 0x00412e60 size 422 ann_class=RoleSystem
+data/annotations/structs/RoleSystem.json: 0x5b4 m_nMoveRole / 0x5b8 m_nRetryCount
+asm/pal3/function_identity.json: 0x0043a160 size 106 ann_class=PalScript (ctor)
+```
+
+`0x412e60` 是 **RoleSystem** 的构造器，写的是 RoleSystem 自己的成员；PalScript 的 ctor 只写 `+0x48/+0x90/+0x94/+0x9C`，不碰 `0x5B8`。
+所以该洞确是「本类无访问」，**工具报告的 168 是「区间内任意位移命中、不做类归属」的宽口径，不能当归属证据。**
+
+结论：本工具只能当**筛子**（零命中→强候选；有命中→必须做类归属），**不能跨类反证填充**。
