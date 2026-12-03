@@ -18,29 +18,29 @@
   "/Gd"
  ],
  "stats": {
-  "symbols": 1706,
-  "matched": 1562,
+  "symbols": 1700,
+  "matched": 1565,
   "unmatched": 318,
-  "match_L1": 251,
+  "match_L1": 254,
   "match_L1_semantic": 14,
-  "partial": 1140,
+  "partial": 1138,
   "oob": 0,
   "compile_skip": 1,
   "oob_text_end": 0,
   "oob_file_end": 0,
-  "unresolved_synth": 171,
-  "reloc_total": 13968,
-  "reloc_ok": 3009,
+  "unresolved_synth": 173,
+  "reloc_total": 13965,
+  "reloc_ok": 3018,
   "reloc_mismatch": 0,
-  "reloc_unresolved": 10959,
-  "rsite_total": 13968,
-  "rsite_unaligned": 13284,
-  "l1_bytes": 10435,
-  "l1_hidden_reloc_bytes": 1890,
-  "l1_reloc_covered_bytes": 2736,
-  "rsite_ok": 134,
+  "reloc_unresolved": 10947,
+  "rsite_total": 13965,
+  "rsite_unaligned": 13270,
+  "l1_bytes": 10536,
+  "l1_hidden_reloc_bytes": 1914,
+  "l1_reloc_covered_bytes": 2780,
+  "rsite_ok": 145,
   "rsite_class_ok": 481,
-  "rsite_unresolved": 20,
+  "rsite_unresolved": 25,
   "rsite_unresolved_samples": [
    {
     "va": "0x0051b160",
@@ -106,6 +106,27 @@
     "sym": "??1CCBUIPanel@@UAE@XZ"
    },
    {
+    "va": "0x004c1640",
+    "off": 4,
+    "tgt": "0x004c1660",
+    "exp": "sub_4C1660",
+    "sym": "??1CEffBink@@UAE@XZ"
+   },
+   {
+    "va": "0x004c2870",
+    "off": 4,
+    "tgt": "0x004c2890",
+    "exp": "sub_4C2890",
+    "sym": "??1CEffCallBack@@UAE@XZ"
+   },
+   {
+    "va": "0x004b7330",
+    "off": 2,
+    "tgt": "0x0056f3c0",
+    "exp": "sub_56F3C0",
+    "sym": "??_7CEffGroupNode@@6B@"
+   },
+   {
     "va": "0x004c0620",
     "off": 11,
     "tgt": "0x0056f62c",
@@ -132,6 +153,41 @@
     "tgt": "0x005708cc",
     "exp": "sub_5708CC",
     "sym": "??_7SceneObjParam@@6B@"
+   },
+   {
+    "va": "0x004b7ce0",
+    "off": 9,
+    "tgt": "0x00000000",
+    "exp": "sub_0",
+    "sym": "__except_list"
+   },
+   {
+    "va": "0x004b7ce0",
+    "off": 17,
+    "tgt": "0x00000000",
+    "exp": "sub_0",
+    "sym": "__except_list"
+   },
+   {
+    "va": "0x004b7ce0",
+    "off": 31,
+    "tgt": "0x0056f450",
+    "exp": "sub_56F450",
+    "sym": "??_7ScreenEffectNode@@6B@"
+   },
+   {
+    "va": "0x004b7ce0",
+    "off": 71,
+    "tgt": "0x00000000",
+    "exp": "sub_0",
+    "sym": "__except_list"
+   },
+   {
+    "va": "0x0043d880",
+    "off": 2,
+    "tgt": "0x0056acfc",
+    "exp": "sub_56ACFC",
+    "sym": "??_7UI3DCtrl@@6B@"
    },
    {
     "va": "0x004461f0",
@@ -273,9 +329,9 @@
     "orig": null
    }
   ],
-  "rsite_self_local": 23,
-  "rsite_class_mismatch": 9,
-  "rsite_mismatch": 17,
+  "rsite_self_local": 24,
+  "rsite_class_mismatch": 12,
+  "rsite_mismatch": 8,
   "rsite_mismatch_samples": [
    {
     "va": "0x004c8950",
@@ -285,67 +341,11 @@
     "sym": "??1CEffgbParticle@@UAE@XZ"
    },
    {
-    "va": "0x004431b0",
-    "off": 4,
-    "orig": "CCBPanelSlot::DestroyCallingCtor(int)",
-    "ours": "CCBPanelSlot::~CCBPanelSlot",
-    "sym": "??1CCBPanelSlot@@UAE@XZ"
-   },
-   {
-    "va": "0x004c0540",
-    "off": 4,
-    "orig": "CEffAction::ExecutePasses(void)",
-    "ours": "CEffAction::~CEffAction",
-    "sym": "??1CEffAction@@UAE@XZ"
-   },
-   {
-    "va": "0x004c1640",
-    "off": 4,
-    "orig": "CEffBink::DestroyEffBase(void)",
-    "ours": "CEffBink::~CEffBink",
-    "sym": "??1CEffBink@@UAE@XZ"
-   },
-   {
-    "va": "0x004c2870",
-    "off": 4,
-    "orig": "CEffCallBack::BeginMultiPass(void)",
-    "ours": "CEffCallBack::~CEffCallBack",
-    "sym": "??1CEffCallBack@@UAE@XZ"
-   },
-   {
-    "va": "0x004b7310",
-    "off": 4,
-    "orig": "CEffGroupNode::ProcessChain(int)",
-    "ours": "CEffGroupNode::~CEffGroupNode",
-    "sym": "??1CEffGroupNode@@UAE@XZ"
-   },
-   {
     "va": "0x004c34b0",
     "off": 4,
     "orig": "EffCallBackNode::DestroyEffCallBack(void)",
     "ours": "EffCallBackNode::~EffCallBackNode",
     "sym": "??1EffCallBackNode@@UAE@XZ"
-   },
-   {
-    "va": "0x00439110",
-    "off": 4,
-    "orig": "UIProgressBar::Reset(void)",
-    "ours": "UIProgressBar::~UIProgressBar",
-    "sym": "??1UIProgressBar@@UAE@XZ"
-   },
-   {
-    "va": "0x004b6f90",
-    "off": 4,
-    "orig": "PAL3VisNode::Process(void)",
-    "ours": "PAL3VisNode::~PAL3VisNode",
-    "sym": "??1PAL3VisNode@@UAE@XZ"
-   },
-   {
-    "va": "0x0043d860",
-    "off": 4,
-    "orig": "UI3DCtrl::__deleting_view(void)",
-    "ours": "UI3DCtrl::~UI3DCtrl",
-    "sym": "??1UI3DCtrl@@UAE@XZ"
    },
    {
     "va": "0x005279d0",
@@ -355,13 +355,6 @@
     "sym": "??1UICoverFrm@@UAE@XZ"
    },
    {
-    "va": "0x00442d20",
-    "off": 4,
-    "orig": "UIFrameWnd::_UIFrameWnd_ovl_00442d40(int)",
-    "ours": "UIFrameWnd::~UIFrameWnd",
-    "sym": "??1UIFrameWnd@@UAE@XZ"
-   },
-   {
     "va": "0x0043bb90",
     "off": 4,
     "orig": "UIFrameWnd::BBB0(void)",
@@ -369,11 +362,11 @@
     "sym": "??1UIFrameWnd@@UAE@XZ"
    },
    {
-    "va": "0x00439110",
+    "va": "0x00442d20",
     "off": 4,
-    "orig": "UIProgressBar::Reset(void)",
-    "ours": "UIProgressBar::~UIProgressBar",
-    "sym": "??1UIProgressBar@@UAE@XZ"
+    "orig": "UIFrameWnd::_UIFrameWnd_ovl_00442d40(int)",
+    "ours": "UIFrameWnd::~UIFrameWnd",
+    "sym": "??1UIFrameWnd@@UAE@XZ"
    },
    {
     "va": "0x0044be00",
@@ -405,6 +398,11 @@
     "va": "0x004c34b0"
    },
    {
+    "symbol": "??_GUIFrameWnd@@UAEPAXI@Z",
+    "name": "UIFrameWnd::`scalar deleting destructor'(uint)",
+    "va": "0x00442d20"
+   },
+   {
     "symbol": "??_GUIScenePanel@@UAEPAXI@Z",
     "name": "UIScenePanel::`scalar deleting destructor'(uint)",
     "va": "0x0043b4b0"
@@ -412,14 +410,13 @@
   ],
   "carrier": {
    "expected": 204,
-   "paired": 120,
-   "unpaired": 84,
+   "paired": 125,
+   "unpaired": 79,
    "unpaired_syms": [
     "??1AStarPathFinder@@UAE@XZ",
     "??_GAStarPathFinder@@UAEPAXI@Z",
     "??1Actor@@UAE@XZ",
     "??_GActor@@UAEPAXI@Z",
-    "??1CCBPanelSlot@@UAE@XZ",
     "??1CCBRoleState@@UAE@XZ",
     "??_GCCBRoleState@@UAEPAXI@Z",
     "??1CCBStage@@UAE@XZ",
@@ -428,7 +425,6 @@
     "??_GCCBStageCam@@UAEPAXI@Z",
     "??1CCBUICtrl@@UAE@XZ",
     "??_GCCBUICtrl@@UAEPAXI@Z",
-    "??1CEffAction@@UAE@XZ",
     "??1CEffExplosive@@UAE@XZ",
     "??1CEffModel@@UAE@XZ",
     "??_GCEffModel@@UAEPAXI@Z",
@@ -438,10 +434,12 @@
     "??1CEffectSystem@@UAE@XZ",
     "??1CScreenMode@@UAE@XZ",
     "??_GCScreenMode@@UAEPAXI@Z",
-    "??1CScreenModeNode@@UAE@XZ"
+    "??1CScreenModeNode@@UAE@XZ",
+    "??1CameraCtrl@@UAE@XZ",
+    "??1EffAudioNode@@UAE@XZ"
    ]
   },
-  "carrier_suspect_l1_n": 2
+  "carrier_suspect_l1_n": 3
  },
  "rows": [
   {
@@ -4622,12 +4620,21 @@
   },
   {
    "file": "pal3/src/Misc/CCBPanelSlot.cpp",
-   "symbol": "?DestroyCallingCtor@CCBPanelSlot@@QAEXH@Z",
-   "name": "CCBPanelSlot::DestroyCallingCtor(int)",
+   "symbol": "??1CCBPanelSlot@@UAE@XZ",
+   "name": "CCBPanelSlot::~CCBPanelSlot(void)",
    "va": "0x004431d0",
    "status": "partial",
-   "match_pct": 0.0,
+   "match_pct": 54.5,
    "size": 11
+  },
+  {
+   "file": "pal3/src/Misc/CCBPanelSlot.cpp",
+   "symbol": "??_GCCBPanelSlot@@UAEPAXI@Z",
+   "name": "CCBPanelSlot::`scalar deleting destructor'(uint)",
+   "va": "0x004431b0",
+   "status": "partial",
+   "match_pct": 26.7,
+   "size": 30
   },
   {
    "file": "pal3/src/Misc/CCBPanelSlot.cpp",
@@ -4865,21 +4872,21 @@
   },
   {
    "file": "pal3/src/Misc/CEffAction.cpp",
+   "symbol": "??1CEffAction@@UAE@XZ",
+   "name": "CEffAction::~CEffAction(void)",
+   "va": "0x004c0560",
+   "status": "partial",
+   "match_pct": 14.5,
+   "size": 145
+  },
+  {
+   "file": "pal3/src/Misc/CEffAction.cpp",
    "symbol": "??_GCEffAction@@UAEPAXI@Z",
    "name": "CEffAction::`scalar deleting destructor'(uint)",
    "va": "0x004c0540",
    "status": "match_L1",
    "match_pct": 100.0,
    "size": 30
-  },
-  {
-   "file": "pal3/src/Misc/CEffAction.cpp",
-   "symbol": "?ExecutePasses@CEffAction@@QAEHXZ",
-   "name": "CEffAction::ExecutePasses(void)",
-   "va": "0x004c0560",
-   "status": "partial",
-   "match_pct": 9.0,
-   "size": 145
   },
   {
    "file": "pal3/src/Misc/CEffAction.cpp",
@@ -4959,8 +4966,17 @@
    "name": "CEffBink::~CEffBink(void)",
    "va": "0x004c1640",
    "status": "partial",
-   "match_pct": 43.3,
+   "match_pct": 20.0,
    "size": 30
+  },
+  {
+   "file": "pal3/src/Misc/CEffBink.cpp",
+   "symbol": "??1CEffBink@@UAE@XZ",
+   "name": "CEffBink::~CEffBink",
+   "va": "0x004c1660",
+   "status": "partial",
+   "match_pct": 14.5,
+   "size": 145
   },
   {
    "file": "pal3/src/Misc/CEffBink.cpp",
@@ -4970,15 +4986,6 @@
    "status": "match_L1",
    "match_pct": 100.0,
    "size": 30
-  },
-  {
-   "file": "pal3/src/Misc/CEffBink.cpp",
-   "symbol": "?DestroyEffBase@CEffBink@@QAEHXZ",
-   "name": "CEffBink::DestroyEffBase(void)",
-   "va": "0x004c1660",
-   "status": "partial",
-   "match_pct": 9.0,
-   "size": 145
   },
   {
    "file": "pal3/src/Misc/CEffBink.cpp",
@@ -5058,8 +5065,17 @@
    "name": "CEffCallBack::~CEffCallBack(void)",
    "va": "0x004c2870",
    "status": "partial",
-   "match_pct": 43.3,
+   "match_pct": 20.0,
    "size": 30
+  },
+  {
+   "file": "pal3/src/Misc/CEffCallBack.cpp",
+   "symbol": "??1CEffCallBack@@UAE@XZ",
+   "name": "CEffCallBack::~CEffCallBack",
+   "va": "0x004c2890",
+   "status": "partial",
+   "match_pct": 14.5,
+   "size": 145
   },
   {
    "file": "pal3/src/Misc/CEffCallBack.cpp",
@@ -5069,15 +5085,6 @@
    "status": "match_L1",
    "match_pct": 100.0,
    "size": 30
-  },
-  {
-   "file": "pal3/src/Misc/CEffCallBack.cpp",
-   "symbol": "?BeginMultiPass@CEffCallBack@@QAEHXZ",
-   "name": "CEffCallBack::BeginMultiPass(void)",
-   "va": "0x004c2890",
-   "status": "partial",
-   "match_pct": 9.7,
-   "size": 145
   },
   {
    "file": "pal3/src/Misc/CEffCallBack.cpp",
@@ -5137,18 +5144,9 @@
    "file": "pal3/src/Misc/CEffGroupNode.cpp",
    "symbol": "??1CEffGroupNode@@UAE@XZ",
    "name": "CEffGroupNode::~CEffGroupNode(void)",
-   "va": "0x004b7310",
-   "status": "partial",
-   "match_pct": 43.3,
-   "size": 30
-  },
-  {
-   "file": "pal3/src/Misc/CEffGroupNode.cpp",
-   "symbol": "?ProcessChain@CEffGroupNode@@QAEXH@Z",
-   "name": "CEffGroupNode::ProcessChain(int)",
    "va": "0x004b7330",
-   "status": "partial",
-   "match_pct": 36.4,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 11
   },
   {
@@ -5634,7 +5632,7 @@
    "name": "JusticeBookUI::~JusticeBookUI(void)",
    "va": "0x005284e0",
    "status": "partial",
-   "match_pct": 37.6,
+   "match_pct": 33.5,
    "size": 367
   },
   {
@@ -6046,15 +6044,6 @@
    "file": "pal3/src/Misc/PAL3VisNode.cpp",
    "symbol": "??1PAL3VisNode@@UAE@XZ",
    "name": "PAL3VisNode::~PAL3VisNode(void)",
-   "va": "0x004b6f90",
-   "status": "partial",
-   "match_pct": 43.3,
-   "size": 30
-  },
-  {
-   "file": "pal3/src/Misc/PAL3VisNode.cpp",
-   "symbol": "?Process@PAL3VisNode@@QAEHXZ",
-   "name": "PAL3VisNode::Process(void)",
    "va": "0x004b6fb0",
    "status": "partial",
    "match_pct": 14.4,
@@ -6929,8 +6918,8 @@
    "symbol": "??1ScreenEffectNode@@UAE@XZ",
    "name": "ScreenEffectNode::~ScreenEffectNode(void)",
    "va": "0x004b7ce0",
-   "status": "partial",
-   "match_pct": 77.2,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 79
   },
   {
@@ -7146,7 +7135,7 @@
    "name": "SkillUI::~SkillUI(void)",
    "va": "0x00525540",
    "status": "partial",
-   "match_pct": 23.1,
+   "match_pct": 19.3,
    "size": 611
   },
   {
@@ -7299,7 +7288,7 @@
    "name": "SwordUI::~SwordUI(void)",
    "va": "0x004a7690",
    "status": "partial",
-   "match_pct": 30.2,
+   "match_pct": 29.4,
    "size": 1441
   },
   {
@@ -7601,11 +7590,11 @@
   },
   {
    "file": "pal3/src/Misc/UI3DCtrl.cpp",
-   "symbol": "?__deleting_view@UI3DCtrl@@QAEXXZ",
-   "name": "UI3DCtrl::__deleting_view(void)",
+   "symbol": "??1UI3DCtrl@@UAE@XZ",
+   "name": "UI3DCtrl::~UI3DCtrl(void)",
    "va": "0x0043d880",
-   "status": "partial",
-   "match_pct": 36.4,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 11
   },
   {
@@ -8062,7 +8051,7 @@
    "file": "pal3/src/Misc/UIFrameWnd.cpp",
    "symbol": "??_GUIFrameWnd@@UAEPAXI@Z",
    "name": "UIFrameWnd::`scalar deleting destructor'(uint)",
-   "va": "0x00442d20",
+   "va": "0x0043bb90",
    "status": "match_L1",
    "match_pct": 100.0,
    "size": 30
@@ -8071,7 +8060,7 @@
    "file": "pal3/src/Misc/UIFrameWnd.cpp",
    "symbol": "??_GUIFrameWnd@@UAEPAXI@Z",
    "name": "UIFrameWnd::`scalar deleting destructor'(uint)",
-   "va": "0x0043bb90",
+   "va": "0x00442d20",
    "status": "match_L1",
    "match_pct": 100.0,
    "size": 30
@@ -8143,6 +8132,15 @@
    "file": "pal3/src/Misc/UIFrameWnd.cpp",
    "symbol": "??1UIFrameWnd@@UAE@XZ",
    "name": "UIFrameWnd::~UIFrameWnd(void)",
+   "va": "0x00442d20",
+   "status": "partial",
+   "match_pct": 26.7,
+   "size": 30
+  },
+  {
+   "file": "pal3/src/Misc/UIFrameWnd.cpp",
+   "symbol": "??1UIFrameWnd@@UAE@XZ",
+   "name": "UIFrameWnd::~UIFrameWnd",
    "va": "0x004433c0",
    "status": "match_L1",
    "match_pct": 100.0,
@@ -8379,7 +8377,7 @@
    "name": "UIMap::~UIMap(void)",
    "va": "0x004411d0",
    "status": "partial",
-   "match_pct": 55.6,
+   "match_pct": 50.0,
    "size": 108
   },
   {
@@ -8573,21 +8571,21 @@
   },
   {
    "file": "pal3/src/Misc/UIProgressBar.cpp",
+   "symbol": "??1UIProgressBar@@UAE@XZ",
+   "name": "UIProgressBar::~UIProgressBar(void)",
+   "va": "0x00439130",
+   "status": "partial",
+   "match_pct": 38.2,
+   "size": 102
+  },
+  {
+   "file": "pal3/src/Misc/UIProgressBar.cpp",
    "symbol": "??_GUIProgressBar@@UAEPAXI@Z",
    "name": "UIProgressBar::`scalar deleting destructor'(uint)",
    "va": "0x00439110",
    "status": "match_L1",
    "match_pct": 100.0,
    "size": 30
-  },
-  {
-   "file": "pal3/src/Misc/UIProgressBar.cpp",
-   "symbol": "?Reset@UIProgressBar@@QAEXXZ",
-   "name": "UIProgressBar::Reset(void)",
-   "va": "0x00439130",
-   "status": "partial",
-   "match_pct": 15.7,
-   "size": 102
   },
   {
    "file": "pal3/src/Misc/UIProgressBar.cpp",
@@ -11030,6 +11028,15 @@
   },
   {
    "file": "pal3/src/Render/RenderTarget3.cpp",
+   "symbol": "??1RenderTarget3@@UAE@XZ",
+   "name": "RenderTarget3::~RenderTarget3(void)",
+   "va": "0x004b6c80",
+   "status": "partial",
+   "match_pct": 13.3,
+   "size": 30
+  },
+  {
+   "file": "pal3/src/Render/RenderTarget3.cpp",
    "symbol": "??_GRenderTarget3@@UAEPAXI@Z",
    "name": "RenderTarget3::`scalar deleting destructor'(uint)",
    "va": "0x004b6c80",
@@ -13336,6 +13343,11 @@
    30
   ],
   [
+   "CEffGroupNode::~CEffGroupNode(void)",
+   4944688,
+   11
+  ],
+  [
    "CEffMeteor::GetEditorObjDescription(int)",
    5032864,
    128
@@ -13756,6 +13768,11 @@
    30
   ],
   [
+   "ScreenEffectNode::~ScreenEffectNode(void)",
+   4947168,
+   79
+  ],
+  [
    "ScreenEffectRingNode::CleanupTextures(void)",
    4977008,
    65
@@ -13836,6 +13853,11 @@
    30
   ],
   [
+   "UI3DCtrl::~UI3DCtrl(void)",
+   4446336,
+   11
+  ],
+  [
    "UIAnimateCtrlEX::SetTextBottom(int)",
    5441936,
    13
@@ -13906,7 +13928,7 @@
    30
   ],
   [
-   "UIFrameWnd::~UIFrameWnd(void)",
+   "UIFrameWnd::~UIFrameWnd",
    4469696,
    11
   ],
