@@ -1549,3 +1549,4 @@
 | `CCBItemWindow::Create` | inline | `UIButton` | 28 | self_arg_mismatch | `(*(void (**)(UIButton *, int, int *, CCBItemWindow *, int, _DWORD))(*(_DWORD *)&(*p_m_unk_0x6c)->UIWnd + 28))( *p_m_unk_0x6c, 217, pRect, this, g_nUnkDataTable[25], 0)` |
 | `UIWnd::HideAll` | inline | `unsigned int` | 12 | non_class_hint | `(*(void (**)(unsigned int))(*(_DWORD *)v3 + 12))(v3)` |
 | `UIWnd::Update` | inline | `unsigned int` | 8 | non_class_hint | `(*(int (**)(unsigned int, int, int))(*(_DWORD *)v7 + 8))(v7, a2, v6)` |
+| `UICoverFrm::~UICoverFrm_2` | inline | `int` | 20 | non_class_hint | `(*(void (**)(int, int))(*(_DWORD *)v2 + 20))(v2, 1)` |

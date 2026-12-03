@@ -414,6 +414,21 @@
 {"addr": "0x0041ed00", "name": "SoundSystem::Init(void)", "file": "pal3/src/GameBase/SoundSystem.cpp", "status": "partial", "match_pct": 57.8, "size": 306}
 {"addr": "0x0052b860", "name": "MiniGame1::Render(void)", "file": "pal3/src/MiniGame/MiniGame1.cpp", "status": "partial", "match_pct": 26.7, "size": 146}
 {"addr": "0x004a16c0", "name": "ARC_PlayerAtt::Create(void)", "file": "pal3/src/Misc/ARC_PlayerAtt.cpp", "status": "partial", "match_pct": 13.9, "size": 956}
+{"addr": "0x00401000", "name": "AStarPathFinder::AStarPathFinder(void)", "file": "pal3/src/Misc/AStarPathFinder.cpp", "status": "match_L1", "match_pct": 100.0, "size": 39}
+{"addr": "0x0056a600", "name": "AStarPathFinder::AStarPathFinder", "file": "pal3/src/Misc/AStarPathFinder.cpp", "status": "out_of_range", "match_pct": null, "size": 48}
+{"addr": "0x00401030", "name": "AStarPathFinder::`scalar deleting destructor'(uint)", "file": "pal3/src/Misc/AStarPathFinder.cpp", "status": "partial", "match_pct": 33.3, "size": 30}
+{"addr": "0x00401050", "name": "AStarPathFinder::~AStarPathFinder(void)", "file": "pal3/src/Misc/AStarPathFinder.cpp", "status": "partial", "match_pct": 32.1, "size": 28}
+{"addr": "0x004012a0", "name": "AStarPathFinder::TryExpand(AStarPathFinder::NODE *,int,int,int,int)", "file": "pal3/src/Misc/AStarPathFinder.cpp", "status": "partial", "match_pct": 6.3, "size": 523}
+{"addr": "0x004014e0", "name": "AStarPathFinder::IsInBounds(int,int)", "file": "pal3/src/Misc/AStarPathFinder.cpp", "status": "match_L1", "match_pct": 100.0, "size": 5}
+{"addr": "0x004014f0", "name": "AStarPathFinder::GetHeuristicIdx(int,int)", "file": "pal3/src/Misc/AStarPathFinder.cpp", "status": "match_L1", "match_pct": 100.0, "size": 5}
+{"addr": "0x00401500", "name": "AStarPathFinder::FindInOpen(int)", "file": "pal3/src/Misc/AStarPathFinder.cpp", "status": "match_L1", "match_pct": 100.0, "size": 34}
+{"addr": "0x00401530", "name": "AStarPathFinder::FindInClosed(int)", "file": "pal3/src/Misc/AStarPathFinder.cpp", "status": "match_L1", "match_pct": 100.0, "size": 34}
+{"addr": "0x00401560", "name": "AStarPathFinder::PushOpen(AStarPathFinder::NODE *)", "file": "pal3/src/Misc/AStarPathFinder.cpp", "status": "partial", "match_pct": 35.4, "size": 48}
+{"addr": "0x00401590", "name": "AStarPathFinder::Release(AStarPathFinder::NODE *)", "file": "pal3/src/Misc/AStarPathFinder.cpp", "status": "match_L1", "match_pct": 100.0, "size": 31}
+{"addr": "0x004015b0", "name": "AStarPathFinder::UpdateNeighbors(AStarPathFinder::NODE *)", "file": "pal3/src/Misc/AStarPathFinder.cpp", "status": "partial", "match_pct": 9.5, "size": 401}
+{"addr": "0x00401750", "name": "AStarPathFinder::ResortNode(int)", "file": "pal3/src/Misc/AStarPathFinder.cpp", "status": "match_L1", "match_pct": 100.0, "size": 40}
+{"addr": "0x00401780", "name": "AStarPathFinder::PopStack(void)", "file": "pal3/src/Misc/AStarPathFinder.cpp", "status": "match_L1", "match_pct": 100.0, "size": 28}
+{"addr": "0x004017a0", "name": "AStarPathFinder::Reset(void)", "file": "pal3/src/Misc/AStarPathFinder.cpp", "status": "partial", "match_pct": 13.9, "size": 36}
 {"addr": "0x0047f930", "name": "ArcLocaleRole::HandleKeyInput(void)", "file": "pal3/src/Misc/ArcLocaleRole.cpp", "status": "partial", "match_pct": 61.0, "size": 59}
 {"addr": "0x004a6c70", "name": "ArcLocaleRole::Release(void)", "file": "pal3/src/Misc/ArcLocaleRole.cpp", "status": "partial", "match_pct": 11.8, "size": 34}
 {"addr": "0x004af410", "name": "ArcLocaleRole::IterateColors(void)", "file": "pal3/src/Misc/ArcLocaleRole.cpp", "status": "partial", "match_pct": 7.1, "size": 56}
@@ -1017,13 +1032,6 @@
 {"addr": "0x00445720", "name": "UITextArea::ShowClipped(int)", "file": "pal3/src/Misc/UITextArea.cpp", "status": "match_L1", "match_pct": 100.0, "size": 57}
 {"addr": "0x00445760", "name": "UITextArea::UpdateChildLayout(RECT *,uint)", "file": "pal3/src/Misc/UITextArea.cpp", "status": "partial", "match_pct": 32.4, "size": 244}
 {"addr": "0x00445920", "name": "UITextArea::HideAll(void)", "file": "pal3/src/Misc/UITextArea.cpp", "status": "match_L1", "match_pct": 100.0, "size": 8}
-{"addr": "0x0044ab90", "name": "UITitle::UITitle(void)", "file": "pal3/src/Misc/UITitle.cpp", "status": "partial", "match_pct": 37.2, "size": 298}
-{"addr": "0x0044acc0", "name": "UITitle::`scalar deleting destructor'(uint)", "file": "pal3/src/Misc/UITitle.cpp", "status": "match_L1", "match_pct": 100.0, "size": 30}
-{"addr": "0x0044ace0", "name": "UITitle::~UITitle(void)", "file": "pal3/src/Misc/UITitle.cpp", "status": "partial", "match_pct": 42.7, "size": 255}
-{"addr": "0x0044ade0", "name": "UITitle::InitRoles(int)", "file": "pal3/src/Misc/UITitle.cpp", "status": "partial", "match_pct": 19.9, "size": 772}
-{"addr": "0x0044b0f0", "name": "UITitle::Update(int,int)", "file": "pal3/src/Misc/UITitle.cpp", "status": "partial", "match_pct": 28.1, "size": 878}
-{"addr": "0x0044b460", "name": "UITitle::Render(void)", "file": "pal3/src/Misc/UITitle.cpp", "status": "match_L1", "match_pct": 100.0, "size": 5}
-{"addr": "0x0044b710", "name": "UITitle::OnMessage(int,uint,int)", "file": "pal3/src/Misc/UITitle.cpp", "status": "partial", "match_pct": 24.5, "size": 319}
 {"addr": "0x0045e9f0", "name": "UITitle_JDHY::LayoutCalcRects(void)", "file": "pal3/src/Misc/UITitle_JDHY.cpp", "status": "partial", "match_pct": 8.3, "size": 8194}
 {"addr": "0x0047c1c0", "name": "UITitle_JDHY::HandleDeviceLostA(void)", "file": "pal3/src/Misc/UITitle_JDHY.cpp", "status": "partial", "match_pct": 39.6, "size": 159}
 {"addr": "0x004b01d0", "name": "UITitle_JDHY::DestroyPages(void)", "file": "pal3/src/Misc/UITitle_JDHY.cpp", "status": "partial", "match_pct": 16.4, "size": 839}
