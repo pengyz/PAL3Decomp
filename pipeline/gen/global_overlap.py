@@ -118,3 +118,74 @@ def resolve_named_global(name, addr, store):
             if hit:
                 return '%s%s' % (owner, hit[0])
     return None
+
+
+def build_annotation_overlap_table(store, globals_json_path=None):
+    """从注解 globals.json（地址为键）构造「全局 → 实例成员」分解表（#375）。
+
+    与 build_overlap_table 的区别：数据源是注解（含 decomp 实际使用的具名全局），
+    用于把 decomp 产出的 `g_X.member` 改写成 `owner.path.member`。
+    """
+    import json
+    from pathlib import Path
+    if globals_json_path is None:
+        globals_json_path = Path(store.project_root) / 'data' / 'annotations' / 'globals.json'
+    try:
+        doc = json.load(open(globals_json_path, encoding='utf-8'))
+    except Exception:
+        return []
+    entries = doc.get('globals') if isinstance(doc, dict) and 'globals' in doc else doc
+    if not isinstance(entries, dict):
+        return []
+    parsed = []
+    for key, val in entries.items():
+        if not isinstance(val, dict):
+            continue
+        name, typ = val.get('name'), val.get('type') or ''
+        try:
+            addr = int(key, 16) if str(key).lower().startswith('0x') else int(key)
+        except Exception:
+            continue
+        if name and isinstance(addr, int) and typ not in ('skip', 'exclude'):
+            parsed.append((name, addr, typ))
+    instances = list(getattr(store, 'struct_instances', []) or [])
+    out = []
+    names = {n for n, _a, _t in parsed}
+    for name, addr, typ in parsed:
+        for base, end, owner, owner_type in instances:
+            if base == addr or not (base <= addr < end):
+                continue
+            # #375 只分解「别名自身是类/结构体类型」的视图（decomp 才会产 .member）；
+            # 标量全局落在结构范围里属独立变量，改写会破坏语义（实测 sum +50）。
+            if not (typ.strip() in (getattr(store, 'struct_members', {}) or {})
+                    or typ.strip() in (getattr(store, 'struct_sizes', {}) or {})):
+                continue
+            hit = member_at_offset(store, owner_type, addr - base)
+            if not hit or not types_compatible(typ, hit[1]):
+                continue
+            path = owner + hit[0]
+            # 防自指/环：owner 路径不能等于自身
+            if path == name:
+                continue
+            out.append(dict(alias=name, alias_addr=addr, owner=owner,
+                            owner_addr=base, offset=addr - base,
+                            path=hit[0], member_type=hit[1]))
+            break
+    return sorted(out, key=lambda r: r['alias'])
+
+
+def rewrite_global_member_access(code, table):
+    """把 `g_X.member` 改写成 `owner.path.member`（字符串字面量内不替换）。"""
+    if not code or not table:
+        return code
+    parts = code.split('"')
+    for i in range(0, len(parts), 2):
+        seg = parts[i]
+        for row in table:
+            alias = row['alias']
+            if alias not in seg:
+                continue
+            seg = re.sub(r'(?<![\w])%s(?=\s*(?:\.|->))' % re.escape(alias),
+                         lambda _m, p=row['owner'] + row['path']: p, seg)
+        parts[i] = seg
+    return '"'.join(parts)
