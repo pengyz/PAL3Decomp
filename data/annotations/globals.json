@@ -96,11 +96,12 @@
   "source": "[T31] C266x：A 级 objdump 0x483fb1 `mov ecx,DWORD PTR [ebp*4+0x56ba1c]`（scale-4 DWORD 元素）；消费=LineupComp 调用点实参 `(&off_56BA1C)[id]` 传 const char* 形参 ⇒ const char*[]（字符串指针表）"
  },
  "0x0056c548": {
-  "name": "off_56C548",
+  "name": "g_apsSaveSlotNames",
   "reason": "rdata offset: codegen auto-substitutes",
   "type": "const char *",
   "category": "game_state",
-  "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真"
+  "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
+  "name_note": "[B档] 指针表：CameraCtrl::ProcessSaveSlotNav 以 m_nBlendWeight(0..7) 索引取值作存读档名；RenderTarget::OnRender 同址按元素扫描 ID。"
  },
  "0x0056c568": {
   "name": "g_MonsterEntryTable",
@@ -175,11 +176,12 @@
   "source": " | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）"
  },
  "0x0056f1f4": {
-  "name": "off_56F1F4",
+  "name": "g_apsSwordMenuNames",
   "reason": "rdata offset: codegen auto-substitutes",
   "type": "const char *",
   "category": "game_state",
-  "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真"
+  "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
+  "name_note": "[B档] 指针表基址：SwordUI::OnMessage 取 &off_56F1F4 后按索引遍历菜单项。"
  },
  "0x0056f208": {
   "name": "off_56F208",
@@ -375,7 +377,8 @@
   "source": " | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）"
  },
  "0x005707d0": {
-  "name": "off_5707D0",
+  "name": "g_panelNameTable",
+ "name_note": "decomp UIScenePanel_ActivatePanel：`(&g)[id]` 作 const char* 传面板虚函数（+16），为面板名/资源名表基址。",
   "reason": "rdata offset: codegen auto-substitutes",
   "type": "const char *",
   "category": "ptr_table",
@@ -1024,7 +1027,8 @@
   "category": "ptr_table"
  },
  "0x005b46b4": {
-  "name": "g_pCScreenMode_5B46B4",
+  "name": "g_pBgmPathSaleUI",
+ "name_note": "decomp SaleUI_sub_46B4B0：作 char* 传 gbBinkVideo::AudioSetPosition，为商店界面 BGM 路径。",
   "source": "A+:decomp_calls_GetInstance_df70 | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "type": "const char *",
   "category": "const_data"
@@ -1124,19 +1128,22 @@
   "category": "ptr_table"
  },
  "0x005c3eac": {
-  "name": "off_5C3EAC",
+  "name": "g_pBgmPathLineupUI",
+ "name_note": "decomp LineupUI_OnMessage：作 const void* 传 AudioSetPosition，为阵容界面 BGM 路径。",
   "type": "int",
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "category": "ptr_table"
  },
  "0x005c3ed4": {
-  "name": "off_5C3ED4",
+  "name": "g_pBgmPathLineupUI_B",
+ "name_note": "decomp LineupUI_OnMessage：另一分支传 AudioSetPosition，为阵容界面 BGM 路径（分支 B）。",
   "type": "int",
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "category": "ptr_table"
  },
  "0x005c5ebc": {
-  "name": "off_5C5EBC",
+  "name": "g_pBgmPathStateUI",
+ "name_note": "decomp StateUI_OnMessage：作 char* 传 AudioSetPosition，为状态界面 BGM 路径。",
   "type": "int",
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "category": "ptr_table"
@@ -1157,7 +1164,8 @@
   "category": "ptr_table"
  },
  "0x005c775c": {
-  "name": "off_5C775C",
+  "name": "g_pBgmPathRenderTarget",
+ "name_note": "decomp RenderTarget_OnRender：作 char* 传 AudioSetPosition，为渲染目标/场景 BGM 路径。",
   "type": "int",
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "category": "ptr_table"
@@ -1176,7 +1184,8 @@
   "source": " | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）"
  },
  "0x005c7768": {
-  "name": "g_pCScreenMode_5C7768",
+  "name": "g_pBgmPathScriptEvent",
+ "name_note": "decomp ScriptSystem_ProcessScriptEvent / RenderTarget_OnRender：两者均把本指针作 char* 传 AudioSetPosition，为脚本事件 BGM 路径。",
   "source": "A+:decomp_cast_to_CScreenMode* | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "type": "const char *",
   "category": "const_data"
@@ -1207,7 +1216,8 @@
   "source": " | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）"
  },
  "0x005c936c": {
-  "name": "off_5C936C",
+  "name": "g_pBgmPathMainPropUI",
+ "name_note": "decomp MainPropUI_OnMessage：`(char*)off` 传 gbBinkVideo::AudioSetPosition，为主道具界面 BGM 路径。",
   "type": "int",
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "category": "ptr_table"
@@ -1221,7 +1231,8 @@
   "orig_type": "char *[]"
  },
  "0x005cadc4": {
-  "name": "off_5CADC4",
+  "name": "g_pBgmPathEquipUI",
+ "name_note": "decomp EquipUI_OnMessage：`(const void*)off` 传 AudioSetPosition，为装备界面 BGM 路径。",
   "type": "int",
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "category": "ptr_table"
@@ -1245,7 +1256,8 @@
   "category": "ptr_table"
  },
  "0x005cc7ac": {
-  "name": "off_5CC7AC",
+  "name": "g_pBgmPathRoleStatePanel",
+ "name_note": "decomp RoleStatePanel_OnMessage：case 0xA00103/0xA00104 作 const void* 传 AudioSetPosition，为角色状态面板 BGM 路径。",
   "type": "int",
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "category": "ptr_table"
@@ -1257,13 +1269,15 @@
   "source": " | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）"
  },
  "0x005cefa9": {
-  "name": "g_bRoleSystem_5CEFA9",
+  "name": "g_bRoleEquipDirty",
+ "name_note": "decomp RoleStatePanel_SetEquipSlotData：置 1 后调 MainEquipUI::HandleMessage(7)，MainEquipUI 读取；装备槽脏标记。",
   "source": "binary:8 decomp refs, 1-byte access; cls=RoleSystem, 6 funcs | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "type": "unsigned char",
   "category": "game_state"
  },
  "0x005cf1e8": {
-  "name": "g_pCScreenMode_5CF1E8",
+  "name": "g_pBgmPathSwordUI_B",
+ "name_note": "decomp SwordUI_OnMessage：与 0x5CF1F4 同函数互为分支，作 char* 传 AudioSetPosition(...,1)，为剑侠界面另一 BGM 路径。",
   "source": "A+:decomp_calls_GetInstance_df70 | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "type": "const char *",
   "category": "const_data"
@@ -1281,7 +1295,8 @@
   "category": "ptr_table"
  },
  "0x005cf1f4": {
-  "name": "g_pCScreenMode_5CF1F4",
+  "name": "g_pBgmPathSwordUI_A",
+ "name_note": "decomp SwordUI_OnMessage：本指针作 char* 实参传 gbBinkVideo::AudioSetPosition(...,1)，为剑侠界面 BGM/语音路径。",
   "source": "A+:decomp_calls_GetInstance_df70 | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "type": "const char *",
   "category": "const_data"
@@ -1305,13 +1320,15 @@
   "source": " | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）"
  },
  "0x005d11b8": {
-  "name": "off_5D11B8",
+  "name": "g_pBgmPathUITitle_A",
+ "name_note": "decomp UITitle_JDHY_OnMessage：作 const void* 传 AudioSetPosition，为标题界面 BGM 路径（分支 A）。",
   "type": "int",
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "category": "ptr_table"
  },
  "0x005d11c0": {
-  "name": "off_5D11C0",
+  "name": "g_pBgmPathUITitle_B",
+ "name_note": "decomp UITitle_JDHY_OnMessage：与 off_5D11B8 同函数不同分支，传 AudioSetPosition，为标题界面 BGM 路径（分支 B）。",
   "type": "int",
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "category": "ptr_table"
@@ -1926,7 +1943,8 @@
   "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：仅"
  },
  "0x005dfdeb": {
-  "name": "byte_5DFDEB",
+  "name": "g_bDamageScaleTenthEnabled",
+ "name_note": "decomp CCBRoleState_ApplyItemEffect/CalcCombatDamage：为真时伤害 `*0.1`，为战斗伤害缩放开关。",
   "type": "char[25]",
   "source": "C2065:skip_to_int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真 | [name_drift对齐 20261122] 注解名 'unk_5DFDEB' → IDB名 'byte_5DFDEB'(decomp引用真值, pipeline-data-flow-law) | 2026-11-24 Family B 类型修正: int→char[25] (下一符号间距+0x19, 编译器裁判 C2664 uchar*→char*)",
   "category": "game_state"
@@ -2251,7 +2269,7 @@
   "type": "gbBinkVideo",
   "binary_size": 1835912,
   "naming_note": "2026-09-27 B9 裁决：dtor 0x53C2D0 写自身 vtable 0x570A04（vtables 注解反解=CPK）；初始化 thunk 0x4044F0→jmp CPK::InitPackFiles 与 dtor 成对管理同一对象；CScreenMode::GetInstance(0x53DF70) 返回 &g_CScreenMode@0x17B41E8（真 CScreenMode 另址）。原名 g_ScreenMode/CScreenMode 为 IDB 命名漂移（0x53C2-0x53F4 区 CPK 方法被误名 CScreenMode::*）。",
-  "source": "region-audit: D:xcu atexit_thunk 链 + vtable 反解 | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：锚 | [第四孪生定谳 2026-11-25] type CScreenMode→gbBinkVideo, binary_size→0x1C0388(双 CPK 算术)。ARC 缓冲表(g_PlayerAttBuffer@g_PlayerAttBuffer2)落 CPK#1 表区=overlaps_with 裁决(表尾复用或表容量待 W2 精考)。",
+  "source": "region-audit: D:xcu atexit_thunk 链 + vtable 反解 | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：锚 | [第四孪生定谳 2026-11-25] type CScreenMode→gbBinkVideo, binary_size→0x1C0388(双 CPK 算术)。ARC 缓冲表(g_PlayerAttBuffer@g_PlayerAttBuffer2)落 CPK#1 表区=重叠视图裁决(表尾复用或表容量待 W2 精考)。",
   "rename_deferred": {
    "reason": "改名需成批迁移：ida_structs _globals 同步 + 0x53C2-0x53F4 区 CPK 方法簇（PlayVideo/CreateDevice/CloseBinkVideo/WaitBinkFrame/IsSceneReady/CheckFieldReady 被误名 CScreenMode::*）+ 引用点改写。复核 agent_aafbe56e/20d9a2a7 裁定中间态不可扩大，故挂起待专项批次。",
    "target_name": "g_CPKPackFiles",
@@ -3173,13 +3191,15 @@
   "category": "function_static"
  },
  "0x00de8e08": {
-  "name": "g_nRenderTarget2_DE8E08",
+  "name": "g_fRenderTarget2ColorR",
+ "name_note": "decomp RenderTarget2_SceneRoleCallback：从 v8[0] 读取并赋本址，与 +0x0C/+0x10 三连（RGB）同组；类型 float，初值 0.0。",
   "type": "float",
   "source": "CRT init: converted from skip to int | global_retype: B 批填充重定向（W2 后归属改对）：ff86c62f 浮点证据 47 站点字节级 0 失配（x87 fadd/fstp/fld 族，0x4C0C00..0x4C1100 数学区）；该槽=RenderTarget2::SceneRoleCallback 函数内 static vec3 分量，float 定型证据充分 | categorize: G5 分类标注：static 块三元组命中（注册内入账）",
   "category": "function_static"
  },
  "0x00de8e10": {
-  "name": "g_nRenderTarget2_DE8E10",
+  "name": "g_fRenderTarget2ColorB",
+ "name_note": "同函数 v8[2] 拷贝；与 +0x08/+0x0C 三连 RGB，float，初值 0.0。",
   "type": "float",
   "source": "CRT init: converted from skip to int | global_retype: B 批填充重定向（W2 后归属改对）：ff86c62f 浮点证据 47 站点字节级 0 失配（x87 fadd/fstp/fld 族，0x4C0C00..0x4C1100 数学区）；该槽=RenderTarget2::SceneRoleCallback 函数内 static vec3 分量，float 定型证据充分 | categorize: G5 分类标注：static 块三元组命中（注册内入账）",
   "category": "function_static"
@@ -3203,13 +3223,15 @@
   "category": "function_static"
  },
  "0x00de8e24": {
-  "name": "g_nRenderTarget2State_DE8E24",
+  "name": "g_renderTarget2State",
+ "name_note": "decomp RenderTarget2_SceneRoleCallback：bit0/bit1 一次性初始化守卫，set 后建 atexit 清理；0xDE8E24 在 .bss。",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G5 分类标注：static 块三元组命中（注册内入账）",
   "category": "function_static"
  },
  "0x00de937c": {
-  "name": "g_bCEffCylinderFlag_DE937C",
+  "name": "g_bEffCylinderStaticsInited",
+ "name_note": "decomp CEffCylinder_Destroy：`(flag & 1)==0` 一次性守卫，置位后写 0xDE9370/74/78 并 atexit；static 初始化标志。",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "category": "game_state"
@@ -3775,11 +3797,12 @@
   "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：锚"
  },
  "0x00d90060": {
-  "name": "flt_D90060",
+  "name": "g_fUILBFrameTime",
   "type": "float",
   "source": "manual:UILBColumn.cpp needs this float global for C2065 fix | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真 | alias:2026-10-15 同址符号别名=类成员 CGameData.m_fTimerC(+0x1BA0) 的全局视图,同字节双声明;治理=成员名权威,本条仅别名标注(非union场景,无字段级复用)",
   "category": "game_state",
-  "note": "alias of CGameData.m_fTimerC (same bytes; member authoritative)"
+  "note": "alias of CGameData.m_fTimerC (same bytes; member authoritative)",
+  "name_note": "[B档] float 宽度：UILBColumn::Destroy 写 12.0+12.0=24.0。"
  },
  "0x017aa800": {
   "name": "flt_17AA800",
@@ -4720,10 +4743,11 @@
   "category": "const_data"
  },
  "0x00c1171c": {
-  "name": "dword_C1171C",
+  "name": "g_nScriptFadeDistance",
   "type": "int",
   "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "category": "game_state"
+  "category": "game_state",
+  "name_note": "[B档] int 宽度：PalScript::Op_FadeOut 写入脚本参数；PAL3::CheckViewCollision/Update、RoleSystem::UpdateTransform、CameraCtrl::InitPathState 均置哨兵 0x7FFFFFFF。"
  },
  "0x00c9a63c": {
   "name": "dword_C9A63C",
@@ -5491,10 +5515,11 @@
   "category": "game_state"
  },
  "0x00de4c94": {
-  "name": "dword_DE4C94",
+  "name": "g_fMagicAnimSpeed",
   "type": "int",
   "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "category": "game_state"
+  "category": "game_state",
+  "name_note": "[B档] int 宽度存 float 位型：SetMagicConstant 写 1094713344(0x41400000=12.0f)。"
  },
  "0x00de4a00": {
   "name": "flt_DE4A00",
@@ -5557,16 +5582,18 @@
   "category": "game_state"
  },
  "0x00c11424": {
-  "name": "dword_C11424",
+  "name": "g_fCameraResetParam",
   "type": "int",
   "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "category": "game_state"
+  "category": "game_state",
+  "name_note": "[B档] int 宽度：CameraCtrl::ResetSceneMgrParams 置0；未发现读取点，暂按复位参数命名。"
  },
  "0x00c11428": {
-  "name": "dword_C11428",
+  "name": "g_fCameraBoundZ",
   "type": "int",
   "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "category": "game_state"
+  "category": "game_state",
+  "name_note": "[B档] int 宽度：CameraCtrl::UpdateInternal 第264行 LODWORD(pBounds.z)=dword_C11428；ResetSceneMgrParams 置0。"
  },
  "0x00c116f0": {
   "name": "dword_C116F0",
@@ -5731,10 +5758,11 @@
   "category": "const_data"
  },
  "0x00d90064": {
-  "name": "dword_D90064",
+  "name": "g_fMagicConstant",
   "type": "int",
   "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "category": "game_state"
+  "category": "game_state",
+  "name_note": "[B档] int 宽度存 float 位型：SetMagicConstant 写 1094713344=12.0f；与 g_fMagicAnimSpeed 同值不同址。"
  },
  "0x00dc913c": {
   "name": "dword_DC913C",
@@ -5823,7 +5851,8 @@
   "category": "const_data"
  },
  "0x00dc433c": {
-  "name": "dword_DC433C",
+  "name": "g_szAttrPercentSuffix",
+ "name_note": "decomp RoleAtt_FormatAttributeText：`sprintf(\"%s%d%%\",(char*)&g,...)` 与 `\"%s%d\"` 分支，作为属性百分比后缀字符串的存储。",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "category": "const_data"
@@ -7023,34 +7052,39 @@
   "category": "const_data"
  },
  "0x00bfda40": {
-  "name": "byte_BFDA40",
+  "name": "g_bRoleFadeInFlag",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "category": "game_state"
+  "category": "game_state",
+  "name_note": "[B档] byte 宽度：PalScript::Op_RoleFadeIn 写脚本参数、Actor::DoSceneTransition 从 v61[19] 灌入；PAL3::Render 在 g_pDropGroup 时读。"
  },
  "0x00bfda41": {
-  "name": "byte_BFDA41",
+  "name": "g_bSwitch2MenuFlag",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "category": "game_state"
+  "category": "game_state",
+  "name_note": "[B档] byte 宽度：PalScript::Op_Switch2Menu 写脚本参数、Actor::DoSceneTransition 从 v61[18] 灌入；PAL3::Render 读。"
  },
  "0x00bfdb78": {
-  "name": "byte_BFDB78",
+  "name": "g_bScriptObjArrayInited",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "category": "game_state"
+  "category": "game_state",
+  "name_note": "[B档] byte 延迟初始化标志：InitScriptObjArray 第3行 (byte&1)==0 守卫、第5行置位。"
  },
  "0x00d8b314": {
-  "name": "byte_D8B314",
+  "name": "g_pSceneBufferEnd",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "category": "const_data"
+  "category": "const_data",
+  "name_note": "[B档] 指针/循环上界：Scene::Destroy 以 &byte_D8B314 为遍历终点（v2 按 123289 步进）。"
  },
  "0x00d92785": {
-  "name": "byte_D92785",
+  "name": "g_bUICoverPending",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "category": "game_state"
+  "category": "game_state",
+  "name_note": "[B档] byte 宽度（decomp LOBYTE 读写）：Actor::DoSceneTransition@0x004…183 从场景缓冲 v92 写入；UIGameFrm::Load@…16 读它决定是否跳过读档、UICoverFrm::OnMessageEx@…12 置1。"
  },
  "0x00dc25f4": {
   "name": "g_bUIAnimateCtrlInitFlag",
@@ -7115,10 +7149,11 @@
   "category": "function_static"
  },
  "0x017aaee0": {
-  "name": "byte_17AAEE0",
+  "name": "g_bCircleSetInited",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "category": "game_state"
+  "category": "game_state",
+  "name_note": "[B档] byte 延迟初始化标志：CCBCamControl::UpdateCircleSet (byte&1)==0 守卫并置位。"
  },
  "0x017aaf21": {
   "name": "byte_17AAF21",
@@ -7181,19 +7216,22 @@
   "category": "const_data"
  },
  "0x017b3ed0": {
-  "name": "byte_17B3ED0",
+  "name": "g_bSoundListInited",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "category": "game_state"
+  "category": "game_state",
+  "name_note": "[B档] byte 延迟初始化标志：gbBinkVideo::GetSoundList (byte&1)==0 守卫并置位。"
  },
  "0x01895558": {
-  "name": "byte_1895558",
+  "name": "g_bStageParamInited",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "category": "game_state"
+  "category": "game_state",
+  "name_note": "[B档] byte 延迟初始化标志：CCBStage::SetParam (byte&1)==0 守卫并置位。"
  },
  "0x01895559": {
-  "name": "byte_1895559",
+  "name": "g_bEffMgrShutdownRegistered",
+ "name_note": "decomp CCBUICtrl_DlgProcInput：`(g & 1)==0` 一次性守卫，置位后 atexit(CEffMgr::Reset)，为效果管理器退出清理注册标志。",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G5 分类标注：static 块三元组命中（注册内入账）",
   "category": "function_static"
@@ -7498,17 +7536,18 @@
  "0x00c10df0": {
   "name": "g_pathFinder",
   "type": "AStarPathFinder",
-  "source": "global_add: W2-SceneMgr 处置闭合（84fd2ef7 Q1-3）：ctor thunk 0x4117A0→0x408390（call AStarPathFinder::AStarPathFinder@0x401000+写 vtable 0x56A6D0）+dtor 0x4117C0→0x4083D0+push@0x4117B0；3 处 this 物化。span≥33B 下界（精确 sizeof 留 W5 核） | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：锚 | 批0 单源清 2026-10-06：嵌入实例重叠标注（check 指引 overlaps_with）",
+  "source": "global_add: W2-SceneMgr 处置闭合（84fd2ef7 Q1-3）：ctor thunk 0x4117A0→0x408390（call AStarPathFinder::AStarPathFinder@0x401000+写 vtable 0x56A6D0）+dtor 0x4117C0→0x4083D0+push@0x4117B0；3 处 this 物化。span≥33B 下界（精确 sizeof 留 W5 核） | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：锚 | 批0 单源清 2026-10-06：嵌入实例重叠标注（check 指引重叠视图）",
   "category": "anchor_object"
  },
  "0x00c11758": {
   "name": "g_UIManager",
   "type": "UIManager",
-  "source": "global_add: W2-SceneMgr 处置闭合（84fd2ef7 Q1-4）：ctor thunk 0x41F2D0→0x41F300（55×0x44B 槽循环初始化+vtable 0x56AAC4）+dtor+push@0x41F2E0；2 处 this 物化（UIManager::LoadShadowTexture 0x41F5E0/UIManager::Render）；span≥0x95C | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：锚 | 批0 单源清 2026-10-06：嵌入实例重叠标注（check 指引 overlaps_with）",
+  "source": "global_add: W2-SceneMgr 处置闭合（84fd2ef7 Q1-4）：ctor thunk 0x41F2D0→0x41F300（55×0x44B 槽循环初始化+vtable 0x56AAC4）+dtor+push@0x41F2E0；2 处 this 物化（UIManager::LoadShadowTexture 0x41F5E0/UIManager::Render）；span≥0x95C | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：锚 | 批0 单源清 2026-10-06：嵌入实例重叠标注（check 指引重叠视图）",
   "category": "anchor_object"
  },
  "0x00de8e0c": {
-  "name": "g_nRenderTarget2_DE8E0C",
+  "name": "g_fRenderTarget2ColorG",
+ "name_note": "同函数 v8[1] 拷贝；与 +0x08/+0x10 三连 RGB，float，初值 0.0。",
   "type": "float",
   "source": "global_add: B 批填充重定向：同族补注册（邻槽 DE8E08/DE8E10 同名规约），float 证据同上（0x004C0E76 fadd/0x004C0E7C fstp/0x004C0FC7 fcomp/0x004C0FF7 fld）；name_evidence=家族地址后缀规约（既有债，W5 统一清理时正名） | categorize: G5 分类标注：static 块三元组命中（注册内入账）",
   "category": "function_static"
@@ -7711,7 +7750,8 @@
   "address": "0x17a9924",
   "type": "BYTE",
   "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9924（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "name": "byte_17A9924"
+  "name": "g_bCCBDisplayInitialized",
+ "name_note": "decomp CCBUICtrl_UpdateDisplay：`if(!flag){flag=1;sprintf(g_CCBStageCamBuffer,...)}` 一次性初始化，为 CCB 显示初始化标志。"
  },
  "0x17a9925": {
   "address": "0x17a9925",
@@ -8040,7 +8080,8 @@
   "source": " | L-VAR 2026-11-12 通用墓碑律(与 0x57C068 ctor 同族): 函数值槽(gbengine.dll 0x100250A0 Normalize, IAT 0x57C1EC 导入表取证)——真签名住 functions.json+IAT 白名单(IDB 已 set), globals 数据 extern 不需要(decomp 引用 gbVec3D::Normalize 伪名, P-A13d 族已改写, 槽名零引用); skip+orig_type=W3 律: 未引用不发射, 复活走 P-A18 归一"
  },
  "0x005d550c": {
-  "name": "stru_5D550C",
+  "name": "g_effectLogger",
+ "name_note": "type=Logger(6360B)；decomp CEffQuad_GetEditorTaskDescription 用 `.m_callbacks[2].szName[28]`、UIWnd_BringWindowToTop 用 `.m_callbacks[4].szDesc[40]` 作字符串源，为效果模块全局日志对象。",
   "type": "Logger",
   "category": "data",
   "source": "[钉回基线 2026-11-13] 恢复 IDB 既有 Logger 型+原名(char[6360] 实验已回退——字符串池区块 retyp 引发全树重渲净亏34错; 本条仅钉回实验前状态, 非新标注)",
@@ -8269,11 +8310,12 @@
   "source": "| 2026-11-24 Family B 逐地址定谳(用户质询字面量/全局存储规则后 PE 节表+间距双证)"
  },
  "0x00d8c2b8": {
-  "name": "byte_D8C2B8",
+  "name": "g_ScriptMgrStringBuffer",
   "type": "char[16]",
   "category": "game_state",
   "reason": "BSS 零初始化工作全局(Family B 签名族): &%s 传 fnptr char* 形参(UI 文本/路径槽, 编译器裁判 C2664 uchar*→char*)。间距证据: 下一符号 +0x%X → %s。PE 节表: .data raw 背书止于 0x60C000, 本址在 BSS 段(加载器零初始化, 无文件静态内容=非字面量)。",
-  "source": "| 2026-11-24 Family B 逐地址定谳(用户质询字面量/全局存储规则后 PE 节表+间距双证)"
+  "source": "| 2026-11-24 Family B 逐地址定谳(用户质询字面量/全局存储规则后 PE 节表+间距双证)",
+  "name_note": "[B档] 对象宽度：PalScriptMgr::Update 把该地址当 String 对象（String::_Tidy(byte_D8C2B8,1)、[+4]/[+8]/[+12] 取指针/计数）；注：注解类型 GRPinput 与此用法不符，另案处理。"
  },
  "0x005b74b8": {
   "name": "asc_5B74B8",
@@ -11043,16 +11085,18 @@
   "evidence_level": "B"
  },
  "0x00d8bbf4": {
-  "name": "dword_D8BBF4",
+  "name": "g_vBigMapRoleAxisY",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BBF4; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BBF4; BSS 零初始化域",
+  "name_note": "[A档] 同上向量 y 分量：UIBigMap::RenderRole 置0；VA= g_ScriptSystemData+0x8dc，成员 m_nTodo_8DC(float)。"
  },
  "0x00d8bbf8": {
-  "name": "dword_D8BBF8",
+  "name": "g_vBigMapRoleAxisZ",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BBF8; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BBF8; BSS 零初始化域",
+  "name_note": "[A档] 同上向量 z 分量：UIBigMap::RenderRole 置1.0(0x3f800000)；VA= g_ScriptSystemData+0x8e0，成员 m_nTodo_8E0(float)。"
  },
  "0x00d8bc04": {
   "name": "dword_D8BC04",
@@ -12160,22 +12204,25 @@
   "name_note": "小游戏参数备份：UIGameFrm::_init_44f8d0@0x0044f8d0 第180行与 g_nMiniGameParam 比较；gbBinkVideo::LoadScreenScene@0x00533250 第94行用它恢复 g_nMiniGameParam；PalScript::Op_GetHS_UnHock_type 第25行写回。"
  },
  "0x00dba240": {
-  "name": "dword_DBA240",
+  "name": "g_nArcSaveMoney",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_DBA240; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_DBA240; BSS 零初始化域",
+  "name_note": "[A档] UITitle_ArcSave::OnMessage case0x403 以 dword_DBA240 作存档金额判据；同一性 VA 0x00dba240 = g_gamefrm(0x00db9fd0)+0x270，成员 m_nPlayerMoney(int)；PalScript::Op_CEft_Pos 写入脚本参数。"
  },
  "0x00dba244": {
-  "name": "dword_DBA244",
+  "name": "g_nArcSaveMoneyAdd",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_DBA244; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_DBA244; BSS 零初始化域",
+  "name_note": "[A档] PalScript::Op_FadeNormal 写入脚本参数；VA= g_gamefrm+0x274，成员 m_nMoneyAdd(int)。"
  },
  "0x00dba248": {
-  "name": "dword_DBA248",
+  "name": "g_nArcSaveMoneySub",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_DBA248; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_DBA248; BSS 零初始化域",
+  "name_note": "[A档] PalScript::Op_SwitchRS 写入脚本参数；VA= g_gamefrm+0x278，成员 m_nMoneySub(int)。"
  },
  "0x00dba250": {
   "name": "g_pScenePanelConfig",
@@ -12347,16 +12394,18 @@
   "name_note": "寻路移动速度阈值：RoleSystem::UpdateMoveTimer@0x00414a10 第3行写 12.0*14.0；PathFind@0x00414a30 第73行比较、第82行用本值除以速度，属路径步长阈值。"
  },
  "0x00d8bbc0": {
-  "name": "flt_D8BBC0",
+  "name": "g_fRoleAnimFrameTime",
   "type": "float",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 flt_D8BBC0; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 flt_D8BBC0; BSS 零初始化域",
+  "name_note": "[B档] float 宽度：RoleSystem::SetAnimFrame 写 12.0+12.0=24.0。"
  },
  "0x00d8bef0": {
-  "name": "flt_D8BEF0",
+  "name": "g_fScriptTimerB",
   "type": "float",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 flt_D8BEF0; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 flt_D8BEF0; BSS 零初始化域",
+  "name_note": "[A档] PalScriptMgr::ExecuteOpcode 比较脚本相机边界；VA= g_ScriptSystemData(0x00d8b318)+0xbd8，成员 m_fTimerB(float)。旧名 flt_D8BEF0 且 skip 原因标注与存储不符。"
  },
  "0x00de71f8": {
   "name": "flt_DE71F8",
@@ -13865,10 +13914,11 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
  "0x00d8bbf0": {
-  "name": "dword_D8BBF0",
+  "name": "g_vBigMapRoleAxisX",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "[A档] UIBigMap::RenderRole 置0 后作 gbVec3D.x 参与 SetTwoVector/Rotate；VA= g_ScriptSystemData+0x8d8，成员 m_nTodo_8D8(float)。"
  },
  "0x00d8bc00": {
   "name": "dword_D8BC00",
@@ -13892,10 +13942,11 @@
   "evidence_level": "B"
  },
  "0x00d8beec": {
-  "name": "dword_D8BEEC",
+  "name": "g_pBigMapRoleSystem",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "[A档] UIBigMap::RenderRole 在 buf[140]==27 时把该值当 RoleSystem* 传给 RenderRole；VA= g_ScriptSystemData+0xbd4，成员 m_nTodo_D8BEEC(RoleSystem *)。"
  },
  "0x00d8c2b0": {
   "name": "g_pScriptScopeSentinel",
@@ -13960,16 +14011,18 @@
   "name_note": "按索引的 HS 周期表：PalScript::Op_GetHS_Period_type@0x00436bd0 第17行写 *(&0x00dba014+idx)=v4；Actor::DoSceneTransition 第171行与 LoadActorModel 第231行取本地址作数组基。"
  },
  "0x00dba24c": {
-  "name": "dword_DBA24C",
+  "name": "g_nArcSaveStorePriceMod",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "[A档] gbBinkVideo::LoadScreenScene 用它做 PalScriptMgr 销毁参数（类型被误读）；VA= g_gamefrm+0x27c，成员 m_nStorePriceMod(int)。"
  },
  "0x00dba254": {
-  "name": "dword_DBA254",
+  "name": "g_nArcSaveReputation",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "[A档] PalScript::Op_SetBigMapElement 写入脚本参数、MiniGame2Update 作 PalScriptMgr 销毁参数；VA= g_gamefrm+0x284，成员 m_nReputation(int)。"
  },
  "0x00dc0de8": {
   "name": "dword_DC0DE8",
@@ -14345,22 +14398,25 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
  "0x017a7e58": {
-  "name": "stru_17A7E58",
+  "name": "g_vShockAxisX",
   "type": "int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "[B档] gbVec3D 宽度（12B，_QWORD清零后写 z=1.0）：CEffShock::sub_4D4110 作 Rotate 的 x 轴向量。"
  },
  "0x017a7e68": {
-  "name": "stru_17A7E68",
+  "name": "g_vShockAxisY",
   "type": "int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "[B档] gbVec3D 宽度：同上，作 Rotate 的 y 轴向量（y=1.0）。"
  },
  "0x017a7e78": {
-  "name": "stru_17A7E78",
+  "name": "g_vShockAxisZ",
   "type": "int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "[B档] gbVec3D 宽度：同上，作 Rotate 的 z 轴向量（x=1.0）。"
  },
  "0x017ab828": {
   "name": "stru_17AB828",
@@ -14381,13 +14437,15 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
  "0x01894b78": {
-  "name": "stru_1894B78",
+  "name": "g_textureLibData",
+ "name_note": "decomp UIPushButton_LoadResource：`(TextureLibDataBase*)&g` 传 CreateParentData、`(_Texture_Info*)&g` 传 CalculateUV，为纹理库全局数据块。",
   "type": "int",
   "category": "game_state",
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
  "0x00c08160": {
-  "name": "stru_C08160",
+  "name": "g_roleStateTable",
+ "name_note": "decomp ScriptSystem_UpdateObjects：`*(&g+321)` 与 actor+1284 比较并回写，作角色状态表基址；324 槽量级。",
   "type": "int",
   "category": "game_state",
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
