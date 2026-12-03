@@ -2650,6 +2650,80 @@ def check_dtor_carrier_gate(_selftest=False):
     return errors, warnings
 
 
+def _holes_segment(strict=False, baseline_path=None, json_out=None, only=None):
+    """[Holes] 段：只吃注解（structs known_members+binary_size），不读 decomp。
+
+    口径（Human 2026-12-03 拍板 B）：uncovered_bytes / tail_padding / interior_holes
+    三类计数；默认 advisory（不改退出码），--strict-holes 时尾部字节增长算硬错。
+    """
+    try:
+        import json as _json
+        _gen = os.path.join(_PROJECT_ROOT, 'pipeline', 'gen')
+        if _gen not in sys.path:
+            sys.path.insert(0, _gen)
+        import struct_holes as _sh
+        data = _sh.scan(only=only)
+    except Exception as e:
+        return [f'holes check skipped: {e}'], []
+    rows, summary = data['classes'], data['summary']
+    bp = baseline_path or os.path.join(_PROJECT_ROOT, 'data', 'status',
+                                       'struct_holes_baseline.json')
+    base = {}
+    try:
+        b = _json.load(open(bp, encoding='utf-8'))
+        base = b.get('classes', b) if isinstance(b, dict) else {}
+    except Exception:
+        base = {}
+    print('[Holes] 结构洞（advisory；输入=注解 known_members+binary_size，不读 decomp）')
+    print('  类数=%d 未覆盖=%dB 尾填充=%dB 内部未覆盖=%d段/%dB size_unknown=%d size_source_ida=%d'
+          % (summary['classes'], summary['uncovered_bytes'], summary['tail_padding'],
+             summary['uncovered_interior'], summary['interior_bytes'],
+             summary['size_unknown'], summary['size_source_ida']))
+    print('  Top20（按未覆盖字节）:')
+    for r in _sh.top_n(rows, 20):
+        print('    %-28s size=%-9s uncovered=%-8d uncovered_interior=%d/%dB %s'
+              % (r['cls'], r.get('size'), r.get('uncovered_bytes') or 0,
+                 r.get('uncovered_interior') or 0, r.get('interior_bytes') or 0,
+                 '' if r['size_source'] == 'binary_size' else '['+r['size_source']+']'))
+    new, fixed, worse = [], [], []
+    for r in rows:
+        old = base.get(r['cls'])
+        if not old:
+            if (r.get('uncovered_bytes') or 0) > 0:
+                new.append(r)
+            continue
+        old_u = old.get('uncovered_bytes', 0) if isinstance(old, dict) else 0
+        old_h = old.get('uncovered_interior', 0) if isinstance(old, dict) else 0
+        if old_u - (r.get('uncovered_bytes') or 0) > 0:
+            fixed.append(r)
+        elif (r.get('uncovered_bytes') or 0) - old_u > 0 or (r.get('uncovered_interior') or 0) - old_h > 0:
+            worse.append(r)
+    print('  基线对比（%s）: 新增类=%d 已修复=%d 恶化=%d 基线类数=%d'
+          % (os.path.relpath(bp, _PROJECT_ROOT), len(new), len(fixed), len(worse), len(base)))
+    for r in worse[:10]:
+        print('    WARN: N23[STRUCT-HOLE] %s uncovered %d→%d interior %d→%d'
+              % (r['cls'], base[r['cls']].get('uncovered_bytes', 0), r.get('uncovered_bytes') or 0,
+                 base[r['cls']].get('uncovered_interior', 0), r.get('uncovered_interior') or 0))
+    warns = [f'N23[STRUCT-HOLE] 新增类 {r["cls"]} uncovered={r.get("uncovered_bytes") or 0}B' for r in new[:20]]
+    if json_out:
+        try:
+            with open(json_out, 'w', encoding='utf-8') as f:
+                _json.dump({'summary': summary, 'classes': rows,
+                            'baseline_diff': {'new': [r['cls'] for r in new],
+                                              'fixed': [r['cls'] for r in fixed],
+                                              'worse': [r['cls'] for r in worse]}},
+                           f, ensure_ascii=False, indent=1)
+            print('  json -> %s' % json_out)
+        except Exception as e:
+            warns.append(f'N23[STRUCT-HOLE] json 写失败: {e}')
+    errs = []
+    if strict and worse:
+        errs.append('N23[STRUCT-HOLE] strict: %d 类未覆盖/内部未覆盖恶化' % len(worse))
+    if strict and new:
+        errs.append('N23[STRUCT-HOLE] strict: %d 个新类有未覆盖字节' % len(new))
+    return errs, warns
+
+
 if __name__ == '__main__':
     errors, warnings = check()
 
@@ -2713,6 +2787,17 @@ if __name__ == '__main__':
                 print(f"[vtable] 改进: {_old_u} → {_new_u} (update vtable_baseline.json)")
     except Exception as _vt_err:
         warnings.append(f'vtable check skipped: {_vt_err}')
+
+    # [Holes] 结构洞段（2026-12-03 Human 拍板：只吃注解；默认 advisory）
+    _holes_argv = [a for a in sys.argv[1:] if not a.startswith('-')]
+    _holes_only = _holes_argv[0] if _holes_argv else None
+    _holes_errs, _holes_warns = ([], []) if '--no-holes' in sys.argv else _holes_segment(
+        strict=('--strict-holes' in sys.argv),
+        baseline_path=next((a.split('=',1)[1] for a in sys.argv if a.startswith('--holes-baseline=')), None),
+        json_out=next((a.split('=',1)[1] for a in sys.argv if a.startswith('--holes-json-out=')), None),
+        only=_holes_only)
+    errors.extend(_holes_errs)
+    warnings.extend(_holes_warns)
 
     for w in warnings:
         print(f"WARN: {w}")

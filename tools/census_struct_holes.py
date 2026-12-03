@@ -614,3 +614,115 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+# ---------------------------------------------------------------------------
+# [2026-12-03 #351] 注解-only 结构洞扫描（check_annotations 的 [Holes] 段复用本函数）
+# 口径（Human 拍板 B）：只读 structs/*.json 的 known_members+binary_size（缺则
+# ida_structs.size 兜底并标 size_source），不读 asm/pal3/decomp。三类计数，不做语义分类。
+# ---------------------------------------------------------------------------
+import re as _re_351
+
+
+def _merge_intervals_351(intervals):
+    out = []
+    for s0, e0 in sorted(intervals):
+        if e0 <= s0:
+            continue
+        if out and s0 <= out[-1][1]:
+            out[-1][1] = max(out[-1][1], e0)
+        else:
+            out.append([s0, e0])
+    return out
+
+
+def _ida_sizes_351(ida_path=None):
+    path = ida_path or os.path.join(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__))), 'asm', 'pal3', 'ida_structs.json')
+    try:
+        d = json.load(open(path, encoding='utf-8'))
+    except Exception:
+        return {}
+    return {k: v['size'] for k, v in d.items()
+            if isinstance(v, dict) and isinstance(v.get('size'), int)}
+
+
+def scan_annotation_holes_class(d, table, ida_sizes=None):
+    """单个 struct：三类计数。返回 None（无 known_members）。"""
+    cls = d.get('class_name') or d.get('name')
+    members = _member_list(d, table)
+    if not members:
+        return None
+    size = d.get('binary_size')
+    source = 'binary_size'
+    if not isinstance(size, int):
+        size = (ida_sizes or {}).get(cls)
+        source = 'ida_structs' if isinstance(size, int) else 'unknown'
+    if not isinstance(size, int) or size <= 0:
+        return {'cls': cls, 'size': None, 'size_source': 'unknown',
+                'uncovered_bytes': None, 'tail_padding': None,
+                'uncovered_interior': 0, 'interior_bytes': 0, 'holes': [],
+                'members': len(members)}
+    covered = []
+    for off, mem in members:
+        _sz = member_end(off, mem, table)
+        end = off + _sz if isinstance(_sz, int) else None
+        if isinstance(end, int) and end > off:
+            covered.append([off, min(end, size)])
+    covered = _merge_intervals_351(covered)
+    uncovered = max(0, size - sum(e - s0 for s0, e in covered))
+    last_end = covered[-1][1] if covered else 0
+    align = 4
+    for _, mem in members:
+        try:
+            a = type_align(mem.get('type'), table)
+        except Exception:
+            a = 1
+        if isinstance(a, int) and a > align:
+            align = a
+    tail_pad = min(uncovered, (align - (last_end % align)) % align) if last_end else 0
+    holes, cur = [], 0
+    for s0, e0 in covered:
+        if s0 > cur and s0 < last_end:
+            holes.append((cur, min(s0, size)))
+        cur = max(cur, e0)
+    holes = [(a, b) for a, b in holes if b > a]
+    return {'cls': cls, 'size': size, 'size_source': source,
+            'uncovered_bytes': uncovered, 'tail_padding': tail_pad,
+            'uncovered_interior': len(holes), 'interior_bytes': sum(b - a for a, b in holes),
+            'holes': holes, 'members': len(members)}
+
+
+def scan_annotation_holes(structs_dir=None, ida_path=None, only=None):
+    """全库注解-only 扫描；返回 {'classes':[...], 'summary':{...}}。"""
+    structs_dir = structs_dir or os.path.join(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__))), 'data', 'annotations', 'structs')
+    table = _type_table()
+    ida_sizes = _ida_sizes_351(ida_path)
+    rows = []
+    for fn in sorted(os.listdir(structs_dir)):
+        if not fn.endswith('.json'):
+            continue
+        try:
+            d = json.load(open(os.path.join(structs_dir, fn), encoding='utf-8'))
+        except Exception:
+            continue
+        if not isinstance(d, dict):
+            continue
+        cls = d.get('class_name') or d.get('name') or fn[:-5]
+        if only and cls != only:
+            continue
+        r = scan_annotation_holes_class(d, table, ida_sizes)
+        if r:
+            rows.append(r)
+    rows.sort(key=lambda r: (-(r.get('uncovered_bytes') or 0), r['cls']))
+    summary = {
+        'classes': len(rows),
+        'uncovered_bytes': sum(r.get('uncovered_bytes') or 0 for r in rows),
+        'tail_padding': sum(r.get('tail_padding') or 0 for r in rows),
+        'uncovered_interior': sum(r.get('uncovered_interior') or 0 for r in rows),
+        'interior_bytes': sum(r.get('interior_bytes') or 0 for r in rows),
+        'size_unknown': sum(1 for r in rows if r.get('size') is None),
+        'size_source_ida': sum(1 for r in rows if r.get('size_source') == 'ida_structs'),
+    }
+    return {'classes': rows, 'summary': summary}
