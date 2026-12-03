@@ -56,9 +56,8 @@
    "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（vptr写表链）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=UIFrameWnd（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=wrapped dtor 0x43BBB0 写 vptr 0x56ACB8"
   },
   "0x0043bbb0": {
-   "flags": ["dtor"],
-   "name": "~UIFrameWnd_2",
-   "name_note": "N22 对偶闭环：目标址=删除式 call@3 配对完整形（vptr 写点/SEH/ebp 帧已核），N18 要求 dtor 名 ~X 形；原名字 'BBB0' 保留于本备注。 | UIWnd 基类构造调用（批 15-16 改名遗留）",
+   "name": "BBB0",
+   "name_note": "UIWnd 基类构造调用（批 15-16 改名遗留）",
    "name_source": "P1 数据源修复 2026-11-01",
    "sig_model": {
     "cc": "thiscall",
@@ -192,10 +191,8 @@
    }
   },
   "0x00442d40": {
-   "flags": ["dtor"],
    "evidence_level": "unverified",
-   "name": "~UIFrameWnd_3",
-   "name_note": "N22 对偶闭环：目标址=删除式 call@3 配对完整形（vptr 写点/SEH/ebp 帧已核），N18 要求 dtor 名 ~X 形；原名字 '_UIFrameWnd_completeDtor' 保留于本备注。",
+   "name": "_UIFrameWnd_ovl_00442d40",
    "sig_model": {
     "cc": "thiscall",
     "params": [
@@ -240,7 +237,7 @@
   },
   "0x00443550": {
    "evidence_level": "unverified",
-   "name": "_UIFrameWnd_compilerThunk",
+   "name": "_UIFrameWnd_ovl_00443550",
    "reason": "compiler-generated ctor/dtor/thunk, not game logic",
    "sig_model": {
     "cc": "thiscall",

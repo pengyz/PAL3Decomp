@@ -81,11 +81,10 @@
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。"
   },
   "0x004c20d0": {
-   "flags": ["dtor"],
-   "name": "~EffBinkNode_2",
+   "name": "Destroy",
    "role": "complete_dtor",
    "evidence_level": "A",
-   "name_note": "N22 对偶闭环：目标址=删除式 call@3 配对完整形（vptr 写点/SEH/ebp 帧已核），N18 要求 dtor 名 ~X 形；原名字 'Destroy' 保留于本备注。 | #288 N22落地：ebp 帧完全形，删除式 0x4c20b0 call 本址",
+   "name_note": "#288 N22落地：ebp 帧完全形，删除式 0x4c20b0 call 本址",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",

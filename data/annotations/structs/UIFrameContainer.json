@@ -133,9 +133,12 @@
   },
   "0x00442e80": {
    "evidence_level": "chain_unified",
-   "flags": ["dtor"],
-   "name": "~UIFrameContainer_2",
-   "name_note": "N22 对偶闭环：目标址=删除式 call@3 配对完整形（vptr 写点/SEH/ebp 帧已核），N18 要求 dtor 名 ~X 形；原名字 '~UIFrameContainer' 保留于本备注。 | [#229 首批] 删除式析构伴生：体形 call <callee>; test al,1; je; operator delete; ret 4 与源函数 dtor 成对；尾调 UIFrameContainer::~UIFrameContainer 的完整形（vptr 0x56AE10）",
+   "flags": [
+    "dtor",
+    "deleting"
+   ],
+   "name": "~UIFrameContainer",
+   "name_note": "[#229 首批] 删除式析构伴生：体形 call <callee>; test al,1; je; operator delete; ret 4 与源函数 dtor 成对；尾调 UIFrameContainer::~UIFrameContainer 的完整形（vptr 0x56AE10）",
    "sig_model": {
     "cc": "thiscall",
     "params": [
