@@ -43,6 +43,31 @@ _MACRO_CONFLICT_NAMES = {'CreateDialog', 'CreateWindow', 'DestroyWindow',
 # 派生类继承同名同址函数不得再声明(重复声明=返回型漂移→C2555 大面积事故根因)
 _global_slot_addr_cache = None
 
+# [#347] vfptr-slot 静态化成员定义登记: cls -> set((decl_type, member_name))
+_VFPTR_STATIC_DEFS = {}
+
+
+def _vfptr_static_record(cls, decl_type, name):
+    _VFPTR_STATIC_DEFS.setdefault(cls, set()).add((str(decl_type).strip(), str(name).strip()))
+
+
+def render_vfptr_static_defs():
+    """[#347] 为 vfptr-slot 静态化成员发射文件作用域定义（static 成员无定义 => LNK2001）。
+
+    输入 = 本轮 header 生成时登记的表；输出 = globals.cpp 尾部追加的行。
+    只覆盖**由本生成器改写成 static 的成员**；SDK 头自带的 dllimport 静态成员不在此列。
+    """
+    if not _VFPTR_STATIC_DEFS:
+        return []
+    out = ['', '// [#347] vfptr-slot static member definitions (declared static in class headers)']
+    for cls in sorted(_VFPTR_STATIC_DEFS):
+        _sub = get_class_dir(cls)
+        out.append('#include "%s/%s.h"' % (_sub, cls))
+    for cls in sorted(_VFPTR_STATIC_DEFS):
+        for _typ, _name in sorted(_VFPTR_STATIC_DEFS[cls]):
+            out.append('%s %s::%s = 0;' % (_typ, cls, _name))
+    return out
+
 
 def _global_vtable_slot_addrs():
     global _global_slot_addr_cache
@@ -2974,6 +2999,8 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
                         or _vfptr_slot_marked(cls_name)):
                     lines.append("    static %s %s; // +0x0 (vfptr slot; 布局由编译器隐式 vfptr 提供)"
                                  % (group[0].get('type', 'void *'), group[0].get('name')))
+                    _vfptr_static_record(cls_name, str(group[0].get('type', 'void *')),
+                                         str(group[0].get('name')))
                     start_off = max(start_off, 4)
                     # [R70 P0-1 修法 2026-10-21] 承认隐式 vptr 4 字节，**跳过冗余 gap**
                     # 机理（verifier R69 wine cl 隔离 5 结构）：
@@ -3299,6 +3326,7 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
                     start_off = max(start_off, 4)
                 if template_expr and _offset0_vptr_placeholder(cls_name):
                     lines.append("    static void * __vftable; // +0x0 (vfptr slot; 引用兼容，无存储)")
+                    _vfptr_static_record(cls_name, 'void *', '__vftable')
                 tail_size = int(ann_size) - start_off
                 if tail_size > 0:
                     lines.append("    char _tail_%03X[%d]; // +0x%X" % (start_off, tail_size, start_off))
@@ -4093,6 +4121,8 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
                 if _m and not _l.lstrip().startswith('static '):
                     _l = '%sstatic %s; // +0x0 (vfptr slot; 布局由编译器隐式 vfptr 提供)' % (
                         _m.group(1), _m.group(2))
+                    _mt, _mn = str(_m.group(2)).rsplit(None, 1)
+                    _vfptr_static_record(cls_name, _mt, _mn)
                     _static_rewritten = True
                 # [R71 P0-1 修法 2026-10-22] 删冗余 gap（隐式 vptr 已覆盖 +0..+3）
                 # 机理（verifier R69 wine cl 隔离 5 结构）：
@@ -4249,6 +4279,7 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
 
 
 def main():
+    _VFPTR_STATIC_DEFS.clear()
     # Load export data (ida_structs.json) — the ONLY legitimate source for struct info
     _is_data = _get_ida_structs()
     # [P2a 留痕段守卫] _shadowed(list)/_enum_divergence(dict) 等非条目段跳过
@@ -5367,6 +5398,14 @@ def generate_globals():
                 # 头与注解均无 → 纯外部类型(非本项目类), 前向声明
                 fwd_classes.add(base_typ)
 
+        # [C2372 修 2026-12-02 #320] 字符串字面量全局：定义侧 generate_globals_cpp
+        # 对名字 ^a[A-Z] 一律发 `char NAME[] = "...";`，声明侧若照 IDA 的 `char *`
+        # 发 `extern char * NAME;` 即 C2372(redefinition; different types)，globals.cpp
+        # 2 条实证(aDatascriptComb/aDatascriptComb_0)。声明与定义必须同源判据。
+        if re.match(r'^a[A-Z]', name) and typ.strip() in ('char *', 'char*'):
+            typ = 'char[]'
+            g = dict(g, type=typ)
+
         # Emit extern declaration with correct C syntax
         # Split array type: "unsigned __int8[768]" -> base="unsigned __int8", arr="[768]"
 
@@ -5956,6 +5995,7 @@ def generate_globals_cpp():
         inc += 1
     
     lines.append('')
+    lines.extend(render_vfptr_static_defs())
     out_path = OUTPUT_DIR / "globals.cpp"
     out_path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
     print("  Globals: %d in globals.cpp" % inc)

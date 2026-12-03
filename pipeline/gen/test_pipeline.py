@@ -669,5 +669,51 @@ class TestW3ExternTypeSource(unittest.TestCase):
         self.assertIn("class %s;", src)
 
 
+
+class TestCompoundAssignNotSplit(unittest.TestCase):
+    """#336：复合赋值 `+=` 不得被整数槽 cast 规则拆成 `+ =`。"""
+
+    def test_plus_equals_preserved(self):
+        line = '          *(_DWORD *)(p_bAlive + 14) += v20 - v19;'
+        out = _s5._fix_line_deref_slot_ptr_assign(line, {}, _make_ctx('CCBRoleState'))
+        self.assertIn('+=', out, '复合赋值 `+=` 必须保持完整')
+        self.assertNotIn('+ =', out, '不得拆成 `+ =`')
+
+    def test_plain_assign_still_cast(self):
+        line = '          *(_DWORD *)(p_bAlive + 14) = v20;'
+        out = _s5._fix_line_deref_slot_ptr_assign(line, {}, _make_ctx('CCBRoleState'))
+        self.assertIn('(unsigned long)(v20)', out)
+
+
+class TestBatch5Fixes(unittest.TestCase):
+    """#338 第五批：C2109 字面量下标、C2113 指针相减。"""
+
+    class _Ctx:
+        sig = ''
+
+    def _fix(self, code):
+        return _s5._fix_c2440_casts(code, self._Ctx())
+
+    def test_c2109_literal_subscript(self):
+        out = self._fix('  v14 = 0x118[v2];\n')
+        self.assertIn('v14 = (*((_DWORD *)0x118 + (v2)));', out)
+
+    def test_c2109_nested_subscript(self):
+        out = self._fix('  f(0x328[this->m_btnPar2[76]._element.m_wndcolor.Color]);\n')
+        self.assertIn('(*((_DWORD *)0x328 + (this->m_btnPar2[76]._element.m_wndcolor.Color)))', out)
+
+    def test_c2109_value_subscript_untouched(self):
+        src = '  x = arr[0x118];\n'
+        self.assertEqual(self._fix(src), src)
+
+    def test_c2113_pointer_minus(self):
+        out = self._fix('  v6 = (unsigned int)v5 - (char *)this->m_texty;\n')
+        self.assertIn('v6 = (unsigned int)((char *)v5 - (char *)this->m_texty);', out)
+
+    def test_c2113_plain_int_untouched(self):
+        src = '  v6 = v5 - 3;\n'
+        self.assertEqual(self._fix(src), src)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

@@ -56,6 +56,31 @@ def _exe_text_span(exe_path):
 
 
 
+def is_nonsemantic_name(name, mangled=None):
+    """N12 判据：占位/无语义方法名（命名铁律 2026-11-15）。
+
+    只按**注解层方法名**判定（不是生成文本）：
+    - slot_N / sub_<hex> / Method_<hex> / *_todo_* / v1_* / adjthunk*
+    - 纯地址后缀形（`_<4..8 hex>`）且 stem 为空/Method/sub
+    语义名与消歧后缀（`Update_2ff0` 形的 stem 有语义）不在表中。
+    """
+    _stem = re.sub(r'_[0-9a-fA-F]{4,8}$', '', name)
+    # [N12 裸 Method 2026-12-03 #327] 裸 `Method`（大小写不敏感）也是占位名：
+    # #325 doc 的漏判 6 条全为 `"name": "Method"`（真实语义名 GetMethod/MethodId 不命中）。
+    if name.strip().lower() == 'method':
+        # 真符号名就叫 Method（`?Method@...` mangle 可证）⇒ 合法语义名，不判占位。
+        return not (mangled and re.search(r'\?Method@', str(mangled)))
+    return bool(
+        re.match(r'^slot_\d+$', name)
+        or re.match(r'^sub_[0-9a-fA-F]+$', name)
+        or '_todo_' in name
+        or name.startswith('v1_')
+        or re.match(r'^Method_[0-9a-fA-F]+$', name)
+        or 'adjthunk' in name
+        or (re.search(r'_[0-9a-fA-F]{4,8}$', name) and _stem in ('', 'Method', 'sub'))
+    )
+
+
 def _plan_decl_addrs(root):
     """#212：declaration_only 的唯一数据源（plan 迁移字段）；不在 check 里读旧注解字段。"""
     import glob as _g
@@ -1919,11 +1944,7 @@ def check_canonical_contract():
         #   存量冻结(N12自基线ratchet), 新增=硬错; 语义名+消歧后缀(Update_2ff0形)不在模式表
         for a12, mv12 in (d.get('methods') or {}).items():
             _n12 = str(mv12.get('name') or '')
-            _stem = re.sub(r'_[0-9a-fA-F]{4,8}$', '', _n12)
-            if (re.match(r'^slot_\d+$', _n12) or re.match(r'^sub_[0-9a-fA-F]+$', _n12)
-                    or '_todo_' in _n12 or _n12.startswith('v1_')
-                    or re.match(r'^Method_[0-9a-fA-F]+$', _n12) or 'adjthunk' in _n12
-                    or (re.search(r'_[0-9a-fA-F]{4,8}$', _n12) and _stem in ('', 'Method', 'sub'))):
+            if is_nonsemantic_name(_n12, mv12.get('mangled_name') if isinstance(mv12, dict) else None):
                 cur_viol['N12:%s:%s' % (cls, a12)] = '%s 非语义名(命名铁律禁入): %s' % (cls, _n12)
         for vt in d.get('vtables') or []:
             for s in (vt.get('slots') or []):

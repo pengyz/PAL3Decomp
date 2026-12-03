@@ -362,6 +362,11 @@ def _fix_single_ref_arg(arg, vt=None, ref_type=None):
     deref_chain_m = re.match(r'^\s*\*\s*\(\s*(.+?)\s*\)\s*$', arg)
     if deref_chain_m and ref_type:
         inner = deref_chain_m.group(1)
+        # [C2664 修 2026-12-02 #320] inner 是 cast-to-pointer 时不是「lvalue 链」：
+        # `*((gbVec3D *)&x)` 是 Case2 刚生成的解引用，Case4 再剥 * 会把引用实参
+        # 退回指针（Camera.cpp:221/RoleCamera.cpp:174 实证 C2664）。cast 形 fail-safe 保留。
+        if re.match(r'^\s*\(', inner):
+            return arg
         _norm_t = lambda t: re.sub(r'^(?:struct|class|enum|union)\s+', '', t.strip())
         plus_m = re.match(r'^(.+?)\s*\+\s*([0-9]+)\s*$', inner)
         if plus_m:

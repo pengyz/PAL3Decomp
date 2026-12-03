@@ -1161,6 +1161,194 @@ def _fix_line_implicit_conv_assign(line, vt, ctx):
     return line
 
 
+_INT_SLOT_CAST_RE = re.compile(
+    r'^(\s*)\*\(\s*(?:_DWORD|DWORD|unsigned long|unsigned int|int|long)\s*\*\s*\)\s*(.+?)\s*(?<![+\-*/|&%^])=(?!=)\s*(.+?);\s*$')
+
+# [2026-12-03 #330] 只在「操作数就是 this[N]/this->Member 本身」时生效：
+# 后缀链（`.m_pfather`/`->x`/`[i]`）属对象表达式，括号必须覆盖整条链，
+# 前缀命中会把 `(int)(&this[3]).m_pfather` 生成出来（#328 实证 C2228）。
+_OBJ_TO_INT_CAST_RE = re.compile(
+    r'\(\s*(int|unsigned long|unsigned int)\s*\)\s*'
+    r'((?:this\[\d+\]|this->\w+))(?!\s*(?:\.|->|\[))')
+
+# [2026-12-03 #330] 两条规则各带独立开关（默认开），便于单条回退定位。
+_STAGE5_DEREF_SLOT_PTR = True
+_STAGE5_OBJ_TO_INT = True
+
+# RHS 可证为指针值：标识符/成员访问、&expr、调用、new、cast-to-pointer（不含函数指针 cast）。
+_PTR_RHS_HEAD_RE = re.compile(
+    r'^(?:[A-Za-z_]\w*(?:(?:\.|->)[A-Za-z_]\w*)*|&\s*[A-Za-z_]\w*|[A-Za-z_]\w*\s*\(|new\b)')
+
+
+def _rhs_provably_ptr(rhs):
+    """RHS 是否可证为指针值（保守判定，证不了就返回 False）。"""
+    rhs = rhs.strip()
+    if not rhs:
+        return False
+    if rhs.startswith('('):
+        depth = 0
+        for i, ch in enumerate(rhs):
+            if ch == '(':
+                depth += 1
+            elif ch == ')':
+                depth -= 1
+                if depth == 0:
+                    cast, rest = rhs[:i + 1], rhs[i + 1:].strip()
+                    if '(*' in cast.replace(' ', '') or re.search(r'__\w+', cast):
+                        return False
+                    return '*' in cast and bool(rest)
+        return False
+    return bool(_PTR_RHS_HEAD_RE.match(rhs))
+
+
+
+def _fix_line_deref_slot_ptr_assign(line, vt, ctx):
+    """`*(_DWORD *)X = <expr>;` —— 整数槽赋值统一补 `(unsigned long)`。
+
+    Hex-Rays 在 C 语义下把指针值写进 4 字节槽时省略 cast；C++ 下 C2440。
+    只对「解引用整型指针」的左值形生效（槽宽已由 _DWORD 决定，cast 字节中性）。
+    """
+    if not _STAGE5_DEREF_SLOT_PTR:
+        return line
+    m = _INT_SLOT_CAST_RE.match(line)
+    if not m:
+        return line
+    rhs = m.group(3).strip()
+    if not rhs or re.match(r'^\(\s*(?:unsigned long|unsigned int|int|long|DWORD)\s*\)$', rhs):
+        return line
+    # [2026-12-03 #330] RHS 必须是可证指针值；函数指针 cast 形（含 `(*`）原先
+    # 被套 (unsigned long) 后丢操作数（#328 实证 CCBRoleState C2440）。
+    if not _rhs_provably_ptr(rhs):
+        return line
+    return '%s*(%s *)%s = (unsigned long)(%s);' % (
+        m.group(1), '_DWORD', m.group(2), rhs)
+
+
+_PTR_INT_RHS_RE = re.compile(r'^(?:0x[0-9A-Fa-f]+|\d+)$|^(?:dword_|byte_|word_|flt_|unk_)\w+$')
+
+
+def _fix_line_hex_base_subscript(line, ctx):
+    """`0xHEX[i]`（HEX 是镜像地址常量）→ `(*((_DWORD *)0xHEX + (i)))`，消 C2109。
+
+    只对 ≥0x10000 的六位以上字面量生效（小偏移多为成员偏移，不在此列）。
+    """
+    def repl(m):
+        lit = m.group(1)
+        if len(lit) < 5:
+            return m.group(0)
+        idx = m.group(2)
+        return '(*((_DWORD *)0x%s + (%s)))' % (lit, idx)
+    return re.sub(r'\b0x([0-9A-Fa-f]{5,8})\s*\[([^\[\]]+)\]', repl, line)
+
+
+
+
+def _fix_line_literal_subscript(line, ctx):
+    """`0xHEX[i]`（任意位数的十六进制字面量作基址）→ `(*((_DWORD *)0xHEX + (i)))`，消 C2109。
+
+    #338 把 #333 的「≥0x10000 地址常量」扩展到任意十六进制字面量：C 里整型
+    字面量不可下标，出现即 Hex-Rays 的「基址+4*i」写法。下标内部可能含嵌套
+    方括号（如 `0x328[m_obj[76].m_color]`），用括号配对取完整下标。
+    """
+    out = []
+    i = 0
+    n = len(line)
+    pat = re.compile(r'(?<![\w.])0x([0-9A-Fa-f]{2,8})\s*\[')
+    while True:
+        m = pat.search(line, i)
+        if not m:
+            out.append(line[i:])
+            break
+        out.append(line[i:m.start()])
+        depth = 1
+        j = m.end()
+        while j < n and depth:
+            if line[j] == '[':
+                depth += 1
+            elif line[j] == ']':
+                depth -= 1
+            j += 1
+        if depth:
+            out.append(line[m.start():])
+            break
+        idx = line[m.end():j-1].strip()
+        out.append('(*((_DWORD *)0x%s + (%s)))' % (m.group(1), idx))
+        i = j
+    return ''.join(out)
+
+def _fix_line_int_to_ptr_assign(line, vt, ctx):
+    """`ptrVar = <整数>;`（或整数全局）——补指向 LHS 声明类型的 cast。"""
+    m = re.match(r'^(\s*)([A-Za-z_]\w*)\s*=(?!=)\s*(.+?);\s*$', line)
+    if not m:
+        return line
+    t = vt.get(m.group(2))
+    if not (t and t.get('kind') == 'ptr' and t.get('base')):
+        return line
+    rhs = m.group(3).strip()
+    if not _PTR_INT_RHS_RE.match(rhs):
+        return line
+    base = t['base']
+    if not re.match(r'^[A-Za-z_][\w:]*(?:\s+(?:unsigned|signed|const|long|short|int|char))*$', base):
+        return line
+    cast = '(%s %s)' % (base, '*' * max(t.get('stars', 1), 1))
+    return '%s%s = %s%s;' % (m.group(1), m.group(2), cast, rhs)
+
+
+_BUILTIN_VALUE_TYPES = frozenset(('int', 'unsigned int', 'long', 'unsigned long',
+                                  'short', 'unsigned short', 'char', 'unsigned char',
+                                  'float', 'double', 'bool', 'BOOL', 'DWORD', 'BYTE',
+                                  '__int64', 'unsigned __int64'))
+
+
+def _fix_line_obj_to_int_cast(line, vt, ctx):
+    """`(int)this[N]` / `(int)this->Member`——对象取整型是「取地址位」，
+    补 `&`；只对可证为对象/结构体操作数生效（内置标量成员不动）。"""
+    if not _STAGE5_OBJ_TO_INT:
+        return line
+
+    def _sub(mm):
+        ty, expr = mm.group(1), mm.group(2)
+        if expr.startswith('this['):
+            return '(%s)(&%s)' % (ty, expr)
+        member = expr.split('->', 1)[1]
+        cls = None
+        # 从函数体声明找不到 this 类型时，用 SDK 成员表按成员名反查
+        try:
+            import gen.stage5_fixup as _self  # noqa
+        except Exception:
+            pass
+        from ref_params import _GB_REF_PARAM_FUNCS  # noqa: F401
+        # 只用 SDK 头按成员名查找（唯一命中才改）
+        hits = []
+        try:
+            import os as _os
+            root = _os.path.dirname(_os.path.dirname(_os.path.dirname(
+                _os.path.dirname(_os.path.abspath(__file__)))))
+            gdir = _os.path.join(root, 'include', 'gbengine')
+            for fn in sorted(_os.listdir(gdir)):
+                if not fn.endswith('.h'):
+                    continue
+                cur = None
+                for ln in open(_os.path.join(gdir, fn), encoding='utf-8', errors='replace'):
+                    cm = re.match(r'(?:class|struct)\s+(?:GBAPI\s+)?(\w+)', ln)
+                    if cm and '{' in ln:
+                        cur = cm.group(1)
+                        continue
+                    dm = re.match(r'\s+(?:GBAPI\s+|static\s+)*([A-Za-z_]\w*(?:\s+\**)?)\s+(\w+)\s*(?:\[[^\]]*\])?\s*;', ln)
+                    if dm and cur and dm.group(2) == member:
+                        hits.append((cur, dm.group(1).strip()))
+        except Exception:
+            return mm.group(0)
+        types = {t.replace('struct ', '').replace(' *', '').strip() for _c, t in hits}
+        if len(types) == 1:
+            t = types.pop()
+            if t and t not in _BUILTIN_VALUE_TYPES:
+                return '(%s)(&%s)' % (ty, expr)
+        return mm.group(0)
+
+    return _OBJ_TO_INT_CAST_RE.sub(_sub, line)
+
+
 def _fix_line_plain_var_assign(line, vt, ctx):
     """Statement `ident = RHS;` where the LHS is a declared local/param:
 
@@ -1435,6 +1623,25 @@ _PMF_VAR_CAST_RE = re.compile(r'\((char|int|unsigned long)\)\s*([A-Za-z_]\w*)\b'
 _PMF_LOBYTE_LHS_RE = re.compile(r'LOBYTE\(\s*([A-Za-z_]\w*)\s*\)\s*=')
 _PMF_HELPER = 'template<class T> static unsigned long _PmfToInt(const T &p)\n{\n    union { T q; unsigned long u; } x;\n    x.q = p;\n    return x.u;\n}\n'
 
+_ADDR_OF_MEMBER_CALL_CAST_RE = re.compile(
+    r'\((unsigned long|unsigned int|int|DWORD|WORD|BYTE|char|unsigned char)\)\s*(?:&\s*)?'
+    r'(?=[A-Za-z_]\w*(?:::\w+)?\s*\(\s*\)\s*(?:->|\.))')
+_ADDR_OF_MEMBER_CALL_BARE_RE = re.compile(
+    r'([=(,]\s*)&\s*(?=[A-Za-z_]\w*(?:::\w+)?\s*\(\s*\)\s*(?:->|\.))')
+
+
+def _fix_line_addr_of_member_call(line):
+    """[C2440/C2039] `(INT)&Cls::GetInstance()->member` 的 Hex-Rays 原意是
+    「取该成员的字节值」，不是「取函数地址」。按形判定：`&` 作用于「调用结果的
+    成员访问」⇒ 去掉 `&`，整数 cast 保留（cast 的是成员值）。
+    只认 `Cls::Call()`/`Call()` 后紧跟 `->`/`.` 的形态，普通 `&global` 不动。"""
+    # 去掉整个整数 cast：Hex-Rays 原文无 cast，成员值直接参与外层表达式；
+    # 成员是 DWORD 时 `(unsigned long)` 为恒等 cast，删去与保留字节等价。
+    line2 = _ADDR_OF_MEMBER_CALL_CAST_RE.sub('', line)
+    line2 = _ADDR_OF_MEMBER_CALL_BARE_RE.sub(lambda m: m.group(1), line2)
+    return line2
+
+
 def _fix_line_pmf_int_cast(line, vt, ctx, pmf_vars=None, int_vars=None):
     """[C2440 pmf->int] MSVC6 不允许成员函数指针直接转整数（C2440 'type cast'）。
     合法形=经 union 取位（_PmfToInt<T>，定义在 globals.h）。只按「表达式是
@@ -1442,8 +1649,11 @@ def _fix_line_pmf_int_cast(line, vt, ctx, pmf_vars=None, int_vars=None):
     changed = False
     pmf_vars = pmf_vars or set()
     int_vars = int_vars or set()
+    # 负向断言必须两道：(?!\w) 阻止 \w+ 回退到标识符中间（否则 `X::GetInstance()`
+    # 会退成 `X::GetInstanc` 再命中，产出 `_PmfToInt(&X::GetInstanc)e()` —— C2039）；
+    # (?!\s*\() 再挡「后面紧跟调用括号」的成员函数地址。
     _RX = re.compile(r'\((unsigned long|unsigned int|unsigned char|int|char|DWORD|WORD|BYTE)\)'
-                     r'\s*(?:\((?:[^()]|\([^()]*\))*\)\s*)?(&?)\s*([A-Za-z_]\w*::\w+)(?!\s*\()')
+                     r'\s*(?:\((?:[^()]|\([^()]*\))*\)\s*)?(&?)\s*([A-Za-z_]\w*::\w+)(?!\w)(?!\s*\()')
     line2 = _RX.sub(lambda m: '_PmfToInt(&%s)' % m.group(3), line)
     if line2 != line:
         changed = True
@@ -1498,6 +1708,32 @@ def _fix_line_pmf_int_cast(line, vt, ctx, pmf_vars=None, int_vars=None):
         changed = True
     return line2
 
+def _normalize_int16_spelling(code):
+    """统一 `__int16` 族拼写为 `short` 族，消 C2664 的「同 ABI 异写法」参数拒绝。
+
+    VC6 把 `unsigned short *` 与 `unsigned __int16 *` 当不同类型（C2664），但
+    ABI 完全一致。生成器从 typedef/注解两侧各自渲染，调用点与形参声明拼写
+    不同就报 C2664。此处只做拼写归一，不改类型语义。
+    """
+    code = re.sub(r'\bunsigned\s+__int16\b', 'unsigned short', code)
+    code = re.sub(r'\bsigned\s+__int16\b', 'short', code)
+    code = re.sub(r'\b__int16\b', 'short', code)
+    return code
+
+
+def _fix_line_uint_minus_ptr(line, ctx):
+    """`(unsigned int)A - (char *)B` → `(unsigned int)((char *)A - (char *)B)`（C2113）。
+
+    Hex-Rays 把指针差的一方先转整型，VC6 要求减法两侧都是指针；两侧最终都按
+    字节指针算，语义不变。只对「显式 `(unsigned int)/(int)` + 另一侧显式
+    `(char *)`」的减法生效。
+    """
+    m = re.match(r'^(\s*[\w\[\].\->]+\s*=\s*)\((?:unsigned int|int|unsigned long)\)\s*(.+?)\s*-\s*\((char|unsigned char)\s*\*\)\s*(.+?);\s*$', line)
+    if not m:
+        return line
+    return '%s(unsigned int)((char *)%s - (char *)%s);' % (m.group(1), m.group(2).strip(), m.group(4).strip())
+
+
 def _fix_c2440_casts(code, ctx):
     """Insert explicit casts where Hex-Rays relies on implicit pointer
     conversions MSVC6 rejects (C2440).
@@ -1510,6 +1746,9 @@ def _fix_c2440_casts(code, ctx):
     RHS into a differently-typed pointer local → cast to LHS declared type;
     pointer RHS into a DWORD-width value local → (unsigned long).
     """
+    import os as _os333n
+    if _os333n.environ.get('PAL3_ENABLE_INT16') == '1':
+        code = _normalize_int16_spelling(code)
     vt = _build_var_types(code, ctx)
     _pmf_vars = set(re.findall(r'\(\s*\w+\s*::\*\s*(\w+)\s*\)', code))
     _int_vars = set(re.findall(r'\bint\s+([A-Za-z_]\w*)\s*;', code))
@@ -1526,7 +1765,20 @@ def _fix_c2440_casts(code, ctx):
         line = _fix_line_dword_store_ptr(line, vt, ptr_idents)
         line = _fix_line_implicit_conv_assign(line, vt, ctx)
         line = _fix_line_plain_var_assign(line, vt, ctx)
+        import os as _os324
+        if not _os324.environ.get('PAL3_DISABLE_324'):
+            line = _fix_line_deref_slot_ptr_assign(line, vt, ctx)
+            line = _fix_line_obj_to_int_cast(line, vt, ctx)
+        import os as _os333
+        if not _os333.environ.get('PAL3_DISABLE_333'):
+            line = _fix_line_int_to_ptr_assign(line, vt, ctx)
+            line = _fix_line_hex_base_subscript(line, code)
+        import os as _os338
+        if not _os338.environ.get('PAL3_DISABLE_338'):
+            line = _fix_line_literal_subscript(line, ctx)
+            line = _fix_line_uint_minus_ptr(line, ctx)
         line = _fix_line_pmf_int_cast(line, vt, ctx, _pmf_vars, _int_vars)
+        line = _fix_line_addr_of_member_call(line)
         out.append(line)
     return '\n'.join(out)
 
