@@ -1,0 +1,236 @@
+{
+  "stats": {
+    "same": 1,
+    "reloc_only": 0,
+    "diff": 8,
+    "missing": 0
+  },
+  "rows": [
+    {
+      "function": "??0CEffGrid@@QAE@XZ",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,ecx",
+        "or edx,-1",
+        "xor ecx,ecx",
+        "mov [eax+4],ecx",
+        "mov [eax+8],cl",
+        "mov [eax+16],ecx",
+        "mov [eax+20],ecx",
+        "mov [eax+24],ecx"
+      ],
+      "cg": [
+        "mov eax,ecx",
+        "or edx,-1",
+        "xor ecx,ecx",
+        "mov [eax],offset flat:@ADDR",
+        "mov [eax+4],ecx",
+        "mov [eax+8],cl",
+        "mov [eax+16],ecx",
+        "mov [eax+20],ecx"
+      ],
+      "offset": 3,
+      "n_truth": 43,
+      "n_cg": 32
+    },
+    {
+      "function": "??_GCEffGrid@@UAEPAXI@Z",
+      "status": "SAME",
+      "n": 11
+    },
+    {
+      "function": "?AllocEffect@CEffGrid@@UAEPAXXZ",
+      "status": "DIFF",
+      "truth": [
+        "push 4280",
+        "call @ADDR",
+        "add esp,4",
+        "test eax,eax",
+        "je @ADDR",
+        "mov ecx,eax",
+        "jmp @ADDR",
+        "xor eax,eax"
+      ],
+      "cg": [
+        "push ecx",
+        "push 4280",
+        "call @ADDR",
+        "add esp,4",
+        "test eax,eax",
+        "jne @ADDR",
+        "pop ecx",
+        "ret 0"
+      ],
+      "offset": 0,
+      "n_truth": 9,
+      "n_cg": 13
+    },
+    {
+      "function": "??1CEffGrid@@UAE@XZ",
+      "status": "DIFF",
+      "truth": [
+        "push -1",
+        "push @ADDR",
+        "mov eax,0",
+        "push eax",
+        "mov 0,esp",
+        "push ecx",
+        "push ebx",
+        "push ebp"
+      ],
+      "cg": [
+        "push ebx",
+        "push ebp",
+        "mov ebp,ecx",
+        "xor ebx,ebx",
+        "push esi",
+        "push edi",
+        "mov eax,[ebp+48]",
+        "mov [ebp],offset flat:@ADDR"
+      ],
+      "offset": 0,
+      "n_truth": 87,
+      "n_cg": 82
+    },
+    {
+      "function": "?ResetState@CEffGrid@@UAEXHHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "fld [esp+@ADDR]",
+        "push ebx",
+        "push esi",
+        "push edi",
+        "mov edi,[esp+@ADDR]",
+        "mov esi,ecx",
+        "xor ebx,ebx",
+        "mov [esi+8],bl"
+      ],
+      "cg": [
+        "fld [esp+@ADDR]",
+        "push ebx",
+        "push esi",
+        "push edi",
+        "mov edi,[esp+@ADDR]",
+        "mov esi,ecx",
+        "xor ebx,ebx",
+        "mov [esi+8],bl"
+      ],
+      "offset": 32,
+      "n_truth": 104,
+      "n_cg": 100
+    },
+    {
+      "function": "?Destroy@CEffGrid@@UAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,28",
+        "mov al,1",
+        "push esi",
+        "mov esi,ecx",
+        "mov cl,@ADDR",
+        "test al,cl",
+        "jne @ADDR",
+        "mov dl,cl"
+      ],
+      "cg": [
+        "push ecx",
+        "push ebx",
+        "push esi",
+        "mov esi,ecx",
+        "mov al,1",
+        "mov cl,@ADDR",
+        "xor ebx,ebx",
+        "test cl,al"
+      ],
+      "offset": 0,
+      "n_truth": 137,
+      "n_cg": 119
+    },
+    {
+      "function": "?RenderEffectPass@CEffGrid@@UAEXM@Z",
+      "status": "DIFF",
+      "truth": [
+        "push ecx",
+        "push ebx",
+        "push ebp",
+        "lea ebx,[ecx+12]",
+        "push esi",
+        "push edi",
+        "xor edi,edi",
+        "mov ecx,[ebx+28]"
+      ],
+      "cg": [
+        "push ecx",
+        "push ebx",
+        "push ebp",
+        "push esi",
+        "push edi",
+        "lea ebp,[ecx+12]",
+        "mov ecx,[ecx+40]",
+        "xor edi,edi"
+      ],
+      "offset": 3,
+      "n_truth": 188,
+      "n_cg": 195
+    },
+    {
+      "function": "?GetEditorTaskDescription@CEffGrid@@UAEPBDH@Z",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,[esp+@ADDR]",
+        "cmp eax,20",
+        "ja @ADDR",
+        "jmp [eax*4+@ADDR]",
+        "mov eax,@ADDR",
+        "ret 4",
+        "mov eax,@ADDR",
+        "ret 4"
+      ],
+      "cg": [
+        "mov eax,[esp+@ADDR]",
+        "cmp eax,20",
+        "ja @ADDR",
+        "jmp @ADDR[eax*4]",
+        "mov eax,offset flat:@ADDR",
+        "ret 4",
+        "mov eax,offset flat:@ADDR",
+        "ret 4"
+      ],
+      "offset": 3,
+      "n_truth": 46,
+      "n_cg": 67
+    },
+    {
+      "function": "?GetEditorObjDescription@CEffGrid@@UAEPBDH@Z",
+      "status": "DIFF",
+      "truth": [
+        "clc",
+        "pop es",
+        "ja @ADDR",
+        "jmp [eax*4+@ADDR]",
+        "mov eax,@ADDR",
+        "ret 4",
+        "mov eax,@ADDR",
+        "ret 4"
+      ],
+      "cg": [
+        "mov eax,[esp+@ADDR]",
+        "cmp eax,7",
+        "ja @ADDR",
+        "jmp @ADDR[eax*4]",
+        "mov eax,offset flat:@ADDR",
+        "ret 4",
+        "mov eax,offset flat:@ADDR",
+        "ret 4"
+      ],
+      "offset": 0,
+      "n_truth": 22,
+      "n_cg": 30
+    }
+  ],
+  "unit": "pal3/src/Effect/CEffGrid.cpp",
+  "cod": "/tmp/asm426/CEffGrid.cod",
+  "truth_functions": 9,
+  "generated_functions": 13,
+  "skip_prologue": false
+}

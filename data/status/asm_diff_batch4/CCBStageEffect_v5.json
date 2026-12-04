@@ -1,0 +1,74 @@
+{
+ "unit": "pal3/src/Combat/CCBStageEffect.cpp",
+ "stats": {
+  "same": 0,
+  "reloc_only": 0,
+  "diff": 4,
+  "missing": 0
+ },
+ "rows": [
+  {
+   "function": "??0CCBStageEffect@@QAE@XZ",
+   "status": "DIFF",
+   "truth": [
+    "push -1",
+    "push @ADDR",
+    "mov eax,0"
+   ],
+   "cg": [
+    "push -1",
+    "push @ADDR",
+    "mov eax,fs:__except_list"
+   ],
+   "n_truth": 61,
+   "n_cg": 90
+  },
+  {
+   "function": "??1CCBStageEffect@@QAE@XZ",
+   "status": "DIFF",
+   "truth": [
+    "push -1",
+    "push @ADDR",
+    "mov eax,0"
+   ],
+   "cg": [
+    "push -1",
+    "push @ADDR",
+    "mov eax,fs:__except_list"
+   ],
+   "n_truth": 60,
+   "n_cg": 86
+  },
+  {
+   "function": "?Destroy@CCBStageEffect@@QAE_NXZ",
+   "status": "DIFF",
+   "truth": [
+    "mov eax,@ADDR",
+    "mov @ADDR,eax",
+    "ret 0"
+   ],
+   "cg": [
+    "mov @ADDR,1094713344",
+    "xor al,al",
+    "ret 0"
+   ],
+   "n_truth": 3,
+   "n_cg": 3
+  },
+  {
+   "function": "?GetLinkerIndex@CCBStageEffect@@QAEXXZ",
+   "status": "DIFF",
+   "truth": [
+    "fld @ADDR",
+    "fadd st(0),st",
+    "fstp @ADDR"
+   ],
+   "cg": [
+    "mov @ADDR,1103101952",
+    "ret 0"
+   ],
+   "n_truth": 4,
+   "n_cg": 2
+  }
+ ]
+}

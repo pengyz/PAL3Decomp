@@ -1,0 +1,260 @@
+{
+ "unit": "pal3/src/Effect/CEffCylinder.cpp",
+ "stats": {
+  "same": 2,
+  "reloc_only": 0,
+  "diff": 15,
+  "missing": 0
+ },
+ "rows": [
+  {
+   "function": "?ProcessData@CEffCylinder@@QAEXXZ",
+   "status": "DIFF",
+   "truth": [
+    "push ebx",
+    "mov ebx,ecx",
+    "push ebp"
+   ],
+   "cg": [
+    "push ecx",
+    "push ebp",
+    "mov ebp,ecx"
+   ],
+   "n_truth": 77,
+   "n_cg": 73
+  },
+  {
+   "function": "?CheckState@CEffCylinder@@QAEXXZ",
+   "status": "DIFF",
+   "truth": [
+    "push esi",
+    "mov esi,ecx",
+    "mov eax,[esi+28]"
+   ],
+   "cg": [
+    "push ecx",
+    "push esi",
+    "mov esi,ecx"
+   ],
+   "n_truth": 44,
+   "n_cg": 44
+  },
+  {
+   "function": "?Init@CEffCylinder@@QAEPAPAV1@XZ",
+   "status": "DIFF",
+   "truth": [
+    "mov eax,ecx",
+    "or edx,-1",
+    "xor ecx,ecx"
+   ],
+   "cg": [
+    "mov eax,ecx",
+    "or edx,-1",
+    "xor ecx,ecx"
+   ],
+   "n_truth": 52,
+   "n_cg": 40
+  },
+  {
+   "function": "?AllocEffect@CEffCylinder@@UAEPAXXZ",
+   "status": "SAME",
+   "n": 9
+  },
+  {
+   "function": "??1CEffCylinder@@UAE@XZ",
+   "status": "DIFF",
+   "truth": [
+    "mov [ecx],@ADDR",
+    "ret 0"
+   ],
+   "cg": [
+    "push -1",
+    "push @ADDR",
+    "mov eax,fs:__except_list"
+   ],
+   "n_truth": 2,
+   "n_cg": 86
+  },
+  {
+   "function": "??_GCEffCylinder@@UAEPAXI@Z",
+   "status": "SAME",
+   "n": 11
+  },
+  {
+   "function": "?ResetState@CEffCylinder@@UAEXHHHH@Z",
+   "status": "DIFF",
+   "truth": [
+    "fld [esp+@ADDR]",
+    "push ebx",
+    "push esi"
+   ],
+   "cg": [
+    "fld [esp+@ADDR]",
+    "push ebx",
+    "push esi"
+   ],
+   "n_truth": 104,
+   "n_cg": 100
+  },
+  {
+   "function": "?Create@CEffCylinder@@UAEDPAVtagEffObjType@@@Z",
+   "status": "DIFF",
+   "truth": [
+    "push ebp",
+    "mov ebp,esp",
+    "push -1"
+   ],
+   "cg": [
+    "sub esp,1028",
+    "push ebx",
+    "push ebp"
+   ],
+   "n_truth": 213,
+   "n_cg": 174
+  },
+  {
+   "function": "?Destroy@CEffCylinder@@UAEXXZ",
+   "status": "DIFF",
+   "truth": [
+    "sub esp,32",
+    "mov al,1",
+    "push esi"
+   ],
+   "cg": [
+    "sub esp,8",
+    "mov al,1",
+    "push ebx"
+   ],
+   "n_truth": 141,
+   "n_cg": 124
+  },
+  {
+   "function": "?UpdateFrame@CEffCylinder@@UAEXM@Z",
+   "status": "DIFF",
+   "truth": [
+    "push ebp",
+    "mov ebp,esp",
+    "sub esp,16"
+   ],
+   "cg": [
+    "sub esp,16",
+    "fld [esp+@ADDR]",
+    "push ebp"
+   ],
+   "n_truth": 257,
+   "n_cg": 254
+  },
+  {
+   "function": "?RenderEffectPass@CEffCylinder@@UAEXM@Z",
+   "status": "DIFF",
+   "truth": [
+    "push ecx",
+    "push ebx",
+    "push ebp"
+   ],
+   "cg": [
+    "push ecx",
+    "push ebx",
+    "push ebp"
+   ],
+   "n_truth": 188,
+   "n_cg": 195
+  },
+  {
+   "function": "?GetEditorTaskDescription@CEffCylinder@@UAEPBDH@Z",
+   "status": "DIFF",
+   "truth": [
+    "mov eax,[esp+@ADDR]",
+    "cmp eax,23",
+    "ja @ADDR"
+   ],
+   "cg": [
+    "mov eax,[esp+@ADDR]",
+    "cmp eax,23",
+    "ja @ADDR"
+   ],
+   "n_truth": 54,
+   "n_cg": 78
+  },
+  {
+   "function": "?GetEditorObjDescription@CEffCylinder@@UAEPBDH@Z",
+   "status": "DIFF",
+   "truth": [
+    "inc esp",
+    "and al,4",
+    "cmp eax,12"
+   ],
+   "cg": [
+    "mov eax,[esp+@ADDR]",
+    "cmp eax,12",
+    "ja @ADDR"
+   ],
+   "n_truth": 33,
+   "n_cg": 45
+  },
+  {
+   "function": "?InitDefaultUVSet@CEffCylinder@@QAEXHH@Z",
+   "status": "DIFF",
+   "truth": [
+    "sub esp,8",
+    "push ebx",
+    "push ebp"
+   ],
+   "cg": [
+    "push ebp",
+    "mov ebp,esp",
+    "and esp,-8"
+   ],
+   "n_truth": 61,
+   "n_cg": 65
+  },
+  {
+   "function": "?LoadTexture@CEffCylinder@@QAEPAHPAD@Z",
+   "status": "DIFF",
+   "truth": [
+    "sub esp,2048",
+    "push esi",
+    "mov esi,ecx"
+   ],
+   "cg": [
+    "sub esp,1028",
+    "mov edx,[esp+@ADDR]",
+    "push ebx"
+   ],
+   "n_truth": 44,
+   "n_cg": 53
+  },
+  {
+   "function": "?ProcCommonTask@CEffCylinder@@QAEHH@Z",
+   "status": "DIFF",
+   "truth": [
+    "sub esp,108",
+    "push ebp",
+    "push esi"
+   ],
+   "cg": [
+    "sub esp,108",
+    "push ebx",
+    "push ebp"
+   ],
+   "n_truth": 273,
+   "n_cg": 275
+  },
+  {
+   "function": "?UpdateGeometry@CEffCylinder@@QAEHH@Z",
+   "status": "DIFF",
+   "truth": [
+    "sub esp,112",
+    "push ebp",
+    "mov ebp,ecx"
+   ],
+   "cg": [
+    "sub esp,112",
+    "push ebx",
+    "push ebp"
+   ],
+   "n_truth": 381,
+   "n_cg": 385
+  }
+ ]
+}

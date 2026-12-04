@@ -1,0 +1,362 @@
+{
+  "stats": {
+    "same": 3,
+    "reloc_only": 3,
+    "diff": 12,
+    "missing": 0
+  },
+  "rows": [
+    {
+      "function": "?AdvanceAge@ScreenEffectMgr@@QAEXM@Z",
+      "status": "DIFF",
+      "truth": [
+        "fld [esp+@ADDR]",
+        "fadd [ecx+16]",
+        "fst [ecx+16]",
+        "fcomp [ecx+12]",
+        "fnstsw ax",
+        "test ah,65",
+        "jne @ADDR",
+        "mov eax,[ecx+12]"
+      ],
+      "cg": [
+        "fld [esp+@ADDR]",
+        "fadd [ecx+16]",
+        "fst [ecx+16]",
+        "fld [ecx+12]",
+        "fxch st(1)",
+        "fcompp",
+        "fnstsw ax",
+        "test ah,65"
+      ],
+      "offset": 3,
+      "n_truth": 11,
+      "n_cg": 13
+    },
+    {
+      "function": "?IsScriptDelNeeded@ScreenEffectMgr@@QAEHXZ",
+      "status": "SAME",
+      "n": 2
+    },
+    {
+      "function": "?StartFade@ScreenEffectMgr@@QAEXXZ",
+      "status": "SAME",
+      "n": 3
+    },
+    {
+      "function": "??0ScreenEffectMgr@@QAE@XZ",
+      "status": "DIFF",
+      "truth": [
+        "push -1",
+        "push @ADDR",
+        "mov eax,0",
+        "push eax",
+        "mov 0,esp",
+        "sub esp,8",
+        "push esi",
+        "mov esi,ecx"
+      ],
+      "cg": [
+        "push ecx",
+        "push ebx",
+        "push ebp",
+        "push esi",
+        "mov esi,ecx",
+        "push edi",
+        "lea edi,[esi+4]",
+        "mov ecx,edi"
+      ],
+      "offset": 0,
+      "n_truth": 43,
+      "n_cg": 51
+    },
+    {
+      "function": "??_GScreenEffectMgr@@UAEPAXI@Z",
+      "status": "SAME",
+      "n": 11
+    },
+    {
+      "function": "??1ScreenEffectMgr@@UAE@XZ",
+      "status": "DIFF",
+      "truth": [
+        "push -1",
+        "push @ADDR",
+        "mov eax,0",
+        "push eax",
+        "mov 0,esp",
+        "push ecx",
+        "push esi",
+        "mov esi,ecx"
+      ],
+      "cg": [
+        "push ebx",
+        "push ebp",
+        "push esi",
+        "mov esi,ecx",
+        "push edi",
+        "xor edi,edi",
+        "mov ecx,[esi+148]",
+        "mov [esi],offset flat:@ADDR"
+      ],
+      "offset": 0,
+      "n_truth": 85,
+      "n_cg": 80
+    },
+    {
+      "function": "?ProcessEffect@ScreenEffectMgr@@QAEHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,[esp+@ADDR]",
+        "sub esp,16",
+        "push ebp",
+        "xor ebp,ebp",
+        "dec eax",
+        "push esi",
+        "cmp eax,3",
+        "mov esi,ecx"
+      ],
+      "cg": [
+        "mov eax,[esp+@ADDR]",
+        "sub esp,8",
+        "dec eax",
+        "push ebx",
+        "push ebp",
+        "push esi",
+        "push edi",
+        "cmp eax,3"
+      ],
+      "offset": 1,
+      "n_truth": 233,
+      "n_cg": 225
+    },
+    {
+      "function": "?UpdateFrontEffect@ScreenEffectMgr@@QAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,16",
+        "push esi",
+        "mov esi,ecx",
+        "push edi",
+        "mov eax,[esi+148]",
+        "test eax,eax",
+        "je @ADDR",
+        "lea eax,[esi+108]"
+      ],
+      "cg": [
+        "push ebx",
+        "push esi",
+        "mov esi,ecx",
+        "xor ebx,ebx",
+        "push edi",
+        "cmp [esi+148],ebx",
+        "je @ADDR",
+        "mov eax,[esi+116]"
+      ],
+      "offset": 0,
+      "n_truth": 83,
+      "n_cg": 64
+    },
+    {
+      "function": "?GetInstance@ScreenEffectMgr@@QAEPAVScreenEffect@@XZ",
+      "status": "RELOC",
+      "n": 14
+    },
+    {
+      "function": "?IsFadeWhiteHolding@ScreenEffectMgr@@QAE_NXZ",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,[ecx+148]",
+        "test eax,eax",
+        "setne al",
+        "ret 0"
+      ],
+      "cg": [
+        "mov edx,[ecx+148]",
+        "xor eax,eax",
+        "test edx,edx",
+        "setne al",
+        "ret 0"
+      ],
+      "offset": 0,
+      "n_truth": 4,
+      "n_cg": 5
+    },
+    {
+      "function": "?DrainQueue@ScreenEffectMgr@@QAEHXZ",
+      "status": "DIFF",
+      "truth": [
+        "push esi",
+        "mov esi,ecx",
+        "mov eax,[esi+148]",
+        "test eax,eax",
+        "je @ADDR",
+        "push ebp",
+        "push edi",
+        "mov edx,[esi+116]"
+      ],
+      "cg": [
+        "push esi",
+        "mov esi,ecx",
+        "push edi",
+        "xor edi,edi",
+        "mov eax,[esi+148]",
+        "cmp eax,edi",
+        "je @ADDR",
+        "mov ecx,[esi+116]"
+      ],
+      "offset": 2,
+      "n_truth": 62,
+      "n_cg": 51
+    },
+    {
+      "function": "?AllocEffectBlock@ScreenEffectMgr@@QAEPADXZ",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,24",
+        "push ebx",
+        "push esi",
+        "push edi",
+        "mov esi,ecx",
+        "push 4096",
+        "call @ADDR",
+        "mov ebx,eax"
+      ],
+      "cg": [
+        "sub esp,12",
+        "push ebx",
+        "push ebp",
+        "push esi",
+        "mov esi,ecx",
+        "push 4096",
+        "call @ADDR",
+        "mov ebx,eax"
+      ],
+      "offset": 0,
+      "n_truth": 124,
+      "n_cg": 123
+    },
+    {
+      "function": "?GetFadeFlags@ScreenEffectMgr@@QAEPAHXZ",
+      "status": "DIFF",
+      "truth": [
+        "push esi",
+        "mov esi,ecx",
+        "mov eax,[esi+40]",
+        "shl eax,2",
+        "jns @ADDR",
+        "xor eax,eax",
+        "push eax",
+        "call @ADDR"
+      ],
+      "cg": [
+        "push esi",
+        "mov esi,ecx",
+        "mov eax,[esi+40]",
+        "test eax,536870912",
+        "lea ecx,[eax*4]",
+        "je @ADDR",
+        "xor ecx,ecx",
+        "push ecx"
+      ],
+      "offset": 3,
+      "n_truth": 12,
+      "n_cg": 13
+    },
+    {
+      "function": "?RenderFadeOut@ScreenEffectMgr@@QAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "push -1",
+        "push @ADDR",
+        "mov eax,0",
+        "push eax",
+        "mov 0,esp",
+        "sub esp,8",
+        "push ebx",
+        "push esi"
+      ],
+      "cg": [
+        "push ecx",
+        "lea ecx,[esp+@ADDR]",
+        "call @ADDR",
+        "call @ADDR",
+        "xor ecx,ecx",
+        "call @ADDR",
+        "pop ecx",
+        "ret 0"
+      ],
+      "offset": 0,
+      "n_truth": 41,
+      "n_cg": 8
+    },
+    {
+      "function": "?ToggleFade@ScreenEffectMgr@@QAEXM@Z",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,[ecx+24]",
+        "test eax,eax",
+        "je @ADDR",
+        "mov [ecx+24],0",
+        "ret 4",
+        "mov eax,[esp+@ADDR]",
+        "push eax",
+        "call @ADDR"
+      ],
+      "cg": [
+        "mov eax,[ecx+24]",
+        "xor edx,edx",
+        "cmp eax,edx",
+        "je @ADDR",
+        "mov [ecx+24],edx",
+        "ret 4",
+        "fld [esp+@ADDR]",
+        "fadd [ecx+16]"
+      ],
+      "offset": 1,
+      "n_truth": 9,
+      "n_cg": 19
+    },
+    {
+      "function": "?RenderFadeIn@ScreenEffectMgr@@QAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "push -1",
+        "push @ADDR",
+        "mov eax,0",
+        "push eax",
+        "mov 0,esp",
+        "sub esp,8",
+        "push ebx",
+        "push esi"
+      ],
+      "cg": [
+        "push ecx",
+        "lea ecx,[esp+@ADDR]",
+        "call @ADDR",
+        "call @ADDR",
+        "xor ecx,ecx",
+        "call @ADDR",
+        "pop ecx",
+        "ret 0"
+      ],
+      "offset": 0,
+      "n_truth": 40,
+      "n_cg": 8
+    },
+    {
+      "function": "?RenderFadeWhiteOut@ScreenEffectMgr@@QAEXXZ",
+      "status": "RELOC",
+      "n": 32
+    },
+    {
+      "function": "?RenderFadeWhiteIn@ScreenEffectMgr@@QAEXXZ",
+      "status": "RELOC",
+      "n": 33
+    }
+  ],
+  "unit": "pal3/src/Effect/ScreenEffectMgr.cpp",
+  "cod": "/tmp/asm426/ScreenEffectMgr.cod",
+  "truth_functions": 18,
+  "generated_functions": 26,
+  "skip_prologue": false
+}

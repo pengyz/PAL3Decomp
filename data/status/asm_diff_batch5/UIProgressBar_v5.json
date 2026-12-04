@@ -1,0 +1,192 @@
+{
+  "stats": {
+    "same": 3,
+    "reloc_only": 0,
+    "diff": 6,
+    "missing": 0
+  },
+  "rows": [
+    {
+      "function": "??1UIProgressBar@@UAE@XZ",
+      "status": "DIFF",
+      "truth": [
+        "push -1",
+        "push @ADDR",
+        "mov eax,0",
+        "push eax",
+        "mov 0,esp",
+        "push ecx",
+        "push esi",
+        "mov esi,ecx"
+      ],
+      "cg": [
+        "push ebx",
+        "push esi",
+        "mov esi,ecx",
+        "xor ebx,ebx",
+        "mov eax,[esi+292]",
+        "mov [esi],offset flat:@ADDR",
+        "cmp eax,ebx",
+        "je @ADDR"
+      ],
+      "offset": 0,
+      "n_truth": 27,
+      "n_cg": 29
+    },
+    {
+      "function": "??_GUIProgressBar@@UAEPAXI@Z",
+      "status": "DIFF",
+      "truth": [
+        "push esi",
+        "mov esi,ecx",
+        "call @ADDR",
+        "test [esp+@ADDR],1",
+        "je @ADDR",
+        "push esi",
+        "call @ADDR",
+        "add esp,4"
+      ],
+      "cg": [
+        "push ebx",
+        "push esi",
+        "mov esi,ecx",
+        "xor ebx,ebx",
+        "mov eax,[esi+292]",
+        "mov [esi],offset flat:@ADDR",
+        "cmp eax,ebx",
+        "je @ADDR"
+      ],
+      "offset": 0,
+      "n_truth": 11,
+      "n_cg": 35
+    },
+    {
+      "function": "?Render@UIProgressBar@@UAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,136",
+        "mov eax,@ADDR",
+        "push ebx",
+        "mov ebx,@ADDR",
+        "push ebp",
+        "mov ebp,[eax+212]",
+        "push esi",
+        "push edi"
+      ],
+      "cg": [
+        "sub esp,132",
+        "mov eax,@ADDR",
+        "push ebx",
+        "push ebp",
+        "push esi",
+        "mov ebp,[eax+212]",
+        "push edi",
+        "mov edi,[eax+216]"
+      ],
+      "offset": 0,
+      "n_truth": 188,
+      "n_cg": 187
+    },
+    {
+      "function": "?HideAll@UIProgressBar@@UAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "push esi",
+        "mov esi,ecx",
+        "push edi",
+        "xor edi,edi",
+        "mov eax,[esi+292]",
+        "cmp eax,edi",
+        "je @ADDR",
+        "push eax"
+      ],
+      "cg": [
+        "push ebx",
+        "push esi",
+        "mov esi,ecx",
+        "xor ebx,ebx",
+        "mov eax,[esi+292]",
+        "cmp eax,ebx",
+        "je @ADDR",
+        "push eax"
+      ],
+      "offset": 0,
+      "n_truth": 26,
+      "n_cg": 26
+    },
+    {
+      "function": "?Update@UIProgressBar@@UAEHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,132",
+        "push ebx",
+        "push ebp",
+        "mov ebp,ecx",
+        "push esi",
+        "push edi",
+        "mov eax,[ebp+56]",
+        "test eax,eax"
+      ],
+      "cg": [
+        "sub esp,144",
+        "push ebx",
+        "push ebp",
+        "mov ebp,ecx",
+        "push esi",
+        "push edi",
+        "lea ecx,[esp+@ADDR]",
+        "call __imp_@ADDR"
+      ],
+      "offset": 0,
+      "n_truth": 478,
+      "n_cg": 577
+    },
+    {
+      "function": "?GetWidth@UIProgressBar@@QAEXH@Z",
+      "status": "SAME",
+      "n": 3
+    },
+    {
+      "function": "?GetHeight@UIProgressBar@@QAEXH@Z",
+      "status": "SAME",
+      "n": 3
+    },
+    {
+      "function": "?GetPosition@UIProgressBar@@QAEXH@Z",
+      "status": "SAME",
+      "n": 3
+    },
+    {
+      "function": "?FindChildByName@UIProgressBar@@QAEXM@Z",
+      "status": "DIFF",
+      "truth": [
+        "fld [ecx+124]",
+        "fcomp @ADDR",
+        "fnstsw ax",
+        "test ah,65",
+        "jne @ADDR",
+        "fld [esp+@ADDR]",
+        "fcom @ADDR",
+        "fnstsw ax"
+      ],
+      "cg": [
+        "fld [ecx+124]",
+        "fcomp __real@4@0",
+        "fnstsw ax",
+        "test ah,65",
+        "jne @ADDR",
+        "fld [esp+@ADDR]",
+        "fld [esp+@ADDR]",
+        "fcomp __real@4@0"
+      ],
+      "offset": 1,
+      "n_truth": 44,
+      "n_cg": 49
+    }
+  ],
+  "unit": "pal3/src/Misc/UIProgressBar.cpp",
+  "cod": "/tmp/asm426/UIProgressBar.cod",
+  "truth_functions": 9,
+  "generated_functions": 11,
+  "skip_prologue": false
+}

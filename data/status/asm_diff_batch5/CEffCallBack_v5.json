@@ -1,0 +1,165 @@
+{
+  "stats": {
+    "same": 3,
+    "reloc_only": 0,
+    "diff": 5,
+    "missing": 0
+  },
+  "rows": [
+    {
+      "function": "?AllocEffect@CEffCallBack@@UAEPAXXZ",
+      "status": "SAME",
+      "n": 9
+    },
+    {
+      "function": "?OnTest@CEffCallBack@@UAEDXZ",
+      "status": "SAME",
+      "n": 2
+    },
+    {
+      "function": "??1CEffCallBack@@UAE@XZ",
+      "status": "DIFF",
+      "truth": [
+        "push ebp",
+        "mov ebp,ecx",
+        "push esi",
+        "mov esi,ebp",
+        "neg esi",
+        "lea eax,[ebp+12]",
+        "mov [ebp+0],@ADDR",
+        "sbb esi,esi"
+      ],
+      "cg": [
+        "push ebp",
+        "mov ebp,ecx",
+        "test ebp,ebp",
+        "push esi",
+        "mov [ebp],offset flat:@ADDR",
+        "je @ADDR",
+        "lea esi,[ebp+12]",
+        "jmp @ADDR"
+      ],
+      "offset": 2,
+      "n_truth": 54,
+      "n_cg": 55
+    },
+    {
+      "function": "??_GCEffCallBack@@UAEPAXI@Z",
+      "status": "SAME",
+      "n": 11
+    },
+    {
+      "function": "?ResetState@CEffCallBack@@UAEXHHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,[esp+@ADDR]",
+        "mov [ecx+8],0",
+        "fld [esp+@ADDR]",
+        "fadd [eax+184]",
+        "push ebx",
+        "push esi",
+        "mov esi,[ecx+4]",
+        "fstp [ecx+48]"
+      ],
+      "cg": [
+        "fld [esp+@ADDR]",
+        "push esi",
+        "mov esi,[esp+@ADDR]",
+        "mov [ecx+8],0",
+        "push edi",
+        "fadd [esi+184]",
+        "mov edi,[ecx+4]",
+        "xor eax,eax"
+      ],
+      "offset": 0,
+      "n_truth": 36,
+      "n_cg": 35
+    },
+    {
+      "function": "?Update@CEffCallBack@@UAEHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "push ebp",
+        "mov ebp,esp",
+        "push ebx",
+        "push esi",
+        "mov esi,[ebp+8]",
+        "push edi",
+        "mov edi,ecx",
+        "mov bl,1"
+      ],
+      "cg": [
+        "push ebx",
+        "push esi",
+        "mov esi,[esp+@ADDR]",
+        "push edi",
+        "mov edi,ecx",
+        "mov bl,1",
+        "fld [esi]",
+        "fcomp __real@4@0"
+      ],
+      "offset": 0,
+      "n_truth": 109,
+      "n_cg": 97
+    },
+    {
+      "function": "?RenderEffectPass@CEffCallBack@@UAEXM@Z",
+      "status": "DIFF",
+      "truth": [
+        "push ecx",
+        "push ebx",
+        "push ebp",
+        "lea ebx,[ecx+12]",
+        "push esi",
+        "push edi",
+        "xor edi,edi",
+        "mov ecx,[ebx+28]"
+      ],
+      "cg": [
+        "push ecx",
+        "push ebx",
+        "push ebp",
+        "push esi",
+        "push edi",
+        "lea ebp,[ecx+12]",
+        "mov ecx,[ecx+40]",
+        "xor edi,edi"
+      ],
+      "offset": 3,
+      "n_truth": 188,
+      "n_cg": 194
+    },
+    {
+      "function": "?GetEditorTaskDescription@CEffCallBack@@UAEPBDH@Z",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,[esp+@ADDR]",
+        "cmp eax,20",
+        "ja @ADDR",
+        "jmp [eax*4+@ADDR]",
+        "mov eax,@ADDR",
+        "ret 4",
+        "mov eax,@ADDR",
+        "ret 4"
+      ],
+      "cg": [
+        "mov eax,[esp+@ADDR]",
+        "cmp eax,20",
+        "ja @ADDR",
+        "jmp @ADDR[eax*4]",
+        "mov eax,offset flat:@ADDR",
+        "ret 4",
+        "mov eax,offset flat:@ADDR",
+        "ret 4"
+      ],
+      "offset": 3,
+      "n_truth": 42,
+      "n_cg": 63
+    }
+  ],
+  "unit": "pal3/src/Misc/CEffCallBack.cpp",
+  "cod": "/tmp/asm426/CEffCallBack.cod",
+  "truth_functions": 8,
+  "generated_functions": 10,
+  "skip_prologue": false
+}

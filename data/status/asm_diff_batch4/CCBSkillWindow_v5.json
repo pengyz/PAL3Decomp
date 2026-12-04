@@ -1,0 +1,90 @@
+{
+ "unit": "pal3/src/Combat/CCBSkillWindow.cpp",
+ "stats": {
+  "same": 2,
+  "reloc_only": 1,
+  "diff": 4,
+  "missing": 0
+ },
+ "rows": [
+  {
+   "function": "?OnMessage@CCBSkillWindow@@UAEHHIH@Z",
+   "status": "DIFF",
+   "truth": [
+    "push ebx",
+    "mov ebx,[esp+@ADDR]",
+    "push ebp"
+   ],
+   "cg": [
+    "push ebx",
+    "mov ebx,[esp+@ADDR]",
+    "push ebp"
+   ],
+   "n_truth": 32,
+   "n_cg": 32
+  },
+  {
+   "function": "??1CCBSkillWindow@@UAE@XZ",
+   "status": "DIFF",
+   "truth": [
+    "push -1",
+    "push @ADDR",
+    "mov eax,0"
+   ],
+   "cg": [
+    "push -1",
+    "push @ADDR",
+    "mov eax,fs:__except_list"
+   ],
+   "n_truth": 20,
+   "n_cg": 24
+  },
+  {
+   "function": "??_GCCBSkillWindow@@UAEPAXI@Z",
+   "status": "SAME",
+   "n": 11
+  },
+  {
+   "function": "?HideAll@CCBSkillWindow@@UAEXXZ",
+   "status": "DIFF",
+   "truth": [
+    "push esi",
+    "push edi",
+    "mov esi,ecx"
+   ],
+   "cg": [
+    "push ebx",
+    "push esi",
+    "mov esi,ecx"
+   ],
+   "n_truth": 64,
+   "n_cg": 82
+  },
+  {
+   "function": "?Update@CCBSkillWindow@@UAEHHH@Z",
+   "status": "SAME",
+   "n": 28
+  },
+  {
+   "function": "?Reset@CCBSkillWindow@@QAEXXZ",
+   "status": "RELOC",
+   "n": 26
+  },
+  {
+   "function": "?Create@CCBSkillWindow@@QAE_NPAHH@Z",
+   "status": "DIFF",
+   "truth": [
+    "sub esp,16",
+    "push ebx",
+    "mov ebx,[esp+@ADDR]"
+   ],
+   "cg": [
+    "sub esp,16",
+    "push ebx",
+    "mov ebx,[esp+@ADDR]"
+   ],
+   "n_truth": 428,
+   "n_cg": 420
+  }
+ ]
+}

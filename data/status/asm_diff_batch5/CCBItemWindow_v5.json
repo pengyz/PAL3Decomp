@@ -1,0 +1,214 @@
+{
+  "stats": {
+    "same": 1,
+    "reloc_only": 1,
+    "diff": 7,
+    "missing": 0
+  },
+  "rows": [
+    {
+      "function": "??0CCBItemWindow@@QAE@XZ",
+      "status": "DIFF",
+      "truth": [
+        "push esi",
+        "mov esi,ecx",
+        "lea ecx,[esi+96]",
+        "mov [esi],0",
+        "call @ADDR",
+        "mov [esi+472],0",
+        "mov eax,esi",
+        "pop esi"
+      ],
+      "cg": [
+        "push esi",
+        "mov esi,ecx",
+        "call @ADDR",
+        "lea eax,[esi+96]",
+        "mov [esi],offset flat:@ADDR",
+        "push eax",
+        "mov [esi],0",
+        "call @ADDR"
+      ],
+      "offset": 2,
+      "n_truth": 9,
+      "n_cg": 13
+    },
+    {
+      "function": "??_GCCBItemWindow@@UAEPAXI@Z",
+      "status": "DIFF",
+      "truth": [
+        "push esi",
+        "mov esi,ecx",
+        "call @ADDR",
+        "test [esp+@ADDR],1",
+        "je @ADDR",
+        "push esi",
+        "call @ADDR",
+        "add esp,4"
+      ],
+      "cg": [
+        "push esi",
+        "mov esi,ecx",
+        "push esi",
+        "mov [esi],offset flat:@ADDR",
+        "call @ADDR",
+        "add esp,4",
+        "mov ecx,esi",
+        "call @ADDR"
+      ],
+      "offset": 2,
+      "n_truth": 11,
+      "n_cg": 16
+    },
+    {
+      "function": "?SetItemName@CCBItemWindow@@QAEPADPAD@Z",
+      "status": "RELOC",
+      "n": 8
+    },
+    {
+      "function": "??1CCBItemWindow@@UAE@XZ",
+      "status": "DIFF",
+      "truth": [
+        "push -1",
+        "push @ADDR",
+        "mov eax,0",
+        "push eax",
+        "mov 0,esp",
+        "push ecx",
+        "push esi",
+        "mov esi,ecx"
+      ],
+      "cg": [
+        "push esi",
+        "mov esi,ecx",
+        "push esi",
+        "mov [esi],offset flat:@ADDR",
+        "call @ADDR",
+        "add esp,4",
+        "mov ecx,esi",
+        "call @ADDR"
+      ],
+      "offset": 0,
+      "n_truth": 20,
+      "n_cg": 10
+    },
+    {
+      "function": "?OnMessage@CCBItemWindow@@UAEHHIH@Z",
+      "status": "DIFF",
+      "truth": [
+        "push ebx",
+        "mov ebx,[esp+@ADDR]",
+        "push ebp",
+        "mov ebp,[esp+@ADDR]",
+        "mov eax,ebp",
+        "push esi",
+        "push edi",
+        "mov edi,[esp+@ADDR]"
+      ],
+      "cg": [
+        "push ebx",
+        "mov ebx,[esp+@ADDR]",
+        "push ebp",
+        "mov ebp,[esp+@ADDR]",
+        "push esi",
+        "push edi",
+        "mov edi,[esp+@ADDR]",
+        "cmp ebp,1001"
+      ],
+      "offset": 4,
+      "n_truth": 74,
+      "n_cg": 73
+    },
+    {
+      "function": "?Update@CCBItemWindow@@UAEHHH@Z",
+      "status": "SAME",
+      "n": 29
+    },
+    {
+      "function": "?Reset@CCBItemWindow@@QAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "push esi",
+        "xor eax,eax",
+        "lea esi,[ecx+76]",
+        "xor edx,edx",
+        "mov [ecx+72],eax",
+        "mov [esi],edx",
+        "mov [esi+4],edx",
+        "mov [esi+8],edx"
+      ],
+      "cg": [
+        "xor eax,eax",
+        "mov [ecx+124],-1",
+        "mov [ecx+72],eax",
+        "mov [ecx+76],eax",
+        "mov [ecx+80],eax",
+        "mov [ecx+84],eax",
+        "mov [ecx+88],eax",
+        "mov [ecx+92],eax"
+      ],
+      "offset": 0,
+      "n_truth": 20,
+      "n_cg": 16
+    },
+    {
+      "function": "?Create@CCBItemWindow@@QAE_NPAHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,[esp+@ADDR]",
+        "push ebx",
+        "push ebp",
+        "push esi",
+        "mov esi,[esp+@ADDR]",
+        "push edi",
+        "push eax",
+        "push esi"
+      ],
+      "cg": [
+        "mov eax,[esp+@ADDR]",
+        "push ebx",
+        "push ebp",
+        "push esi",
+        "mov esi,[esp+@ADDR]",
+        "push edi",
+        "push eax",
+        "push esi"
+      ],
+      "offset": 11,
+      "n_truth": 222,
+      "n_cg": 247
+    },
+    {
+      "function": "?ConstructUIListBox@CCBItemWindow@@QAEPAVUIListBox@@XZ",
+      "status": "DIFF",
+      "truth": [
+        "push -1",
+        "push @ADDR",
+        "mov eax,0",
+        "push eax",
+        "mov 0,esp",
+        "push ecx",
+        "push esi",
+        "mov esi,ecx"
+      ],
+      "cg": [
+        "push esi",
+        "mov esi,ecx",
+        "call @ADDR",
+        "push esi",
+        "call @ADDR",
+        "add esp,4",
+        "mov eax,esi",
+        "pop esi"
+      ],
+      "offset": 0,
+      "n_truth": 20,
+      "n_cg": 9
+    }
+  ],
+  "unit": "pal3/src/Combat/CCBItemWindow.cpp",
+  "cod": "/tmp/asm426/CCBItemWindow.cod",
+  "truth_functions": 9,
+  "generated_functions": 12,
+  "skip_prologue": false
+}

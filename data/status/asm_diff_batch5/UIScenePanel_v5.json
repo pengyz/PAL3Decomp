@@ -1,0 +1,381 @@
+{
+  "stats": {
+    "same": 3,
+    "reloc_only": 0,
+    "diff": 13,
+    "missing": 0
+  },
+  "rows": [
+    {
+      "function": "?Render@UIScenePanel@@UAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,120",
+        "push ebx",
+        "push ebp",
+        "push esi",
+        "mov esi,ecx",
+        "push edi",
+        "mov eax,[esi+56]",
+        "test eax,eax"
+      ],
+      "cg": [
+        "sub esp,84",
+        "push esi",
+        "mov esi,ecx",
+        "lea ecx,[esp+@ADDR]",
+        "call __imp_@ADDR",
+        "mov eax,[esi+56]",
+        "test eax,eax",
+        "je @ADDR"
+      ],
+      "offset": 0,
+      "n_truth": 202,
+      "n_cg": 134
+    },
+    {
+      "function": "?Update@UIScenePanel@@UAEHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,12",
+        "push ebx",
+        "push esi",
+        "mov esi,ecx",
+        "xor ebx,ebx",
+        "cmp [esi+56],ebx",
+        "jne @ADDR",
+        "pop esi"
+      ],
+      "cg": [
+        "sub esp,12",
+        "push ebx",
+        "push esi",
+        "mov esi,ecx",
+        "xor ebx,ebx",
+        "cmp [esi+56],ebx",
+        "jne @ADDR",
+        "pop esi"
+      ],
+      "offset": 32,
+      "n_truth": 177,
+      "n_cg": 184
+    },
+    {
+      "function": "??1UIScenePanel@@UAE@XZ",
+      "status": "DIFF",
+      "truth": [
+        "push -1",
+        "push @ADDR",
+        "mov eax,0",
+        "push eax",
+        "mov 0,esp",
+        "sub esp,8",
+        "push esi",
+        "mov esi,ecx"
+      ],
+      "cg": [
+        "push esi",
+        "mov esi,ecx",
+        "lea ecx,[esi+14080]",
+        "mov [esi],offset flat:@ADDR",
+        "call @ADDR",
+        "lea ecx,[esi+13904]",
+        "call @ADDR",
+        "lea ecx,[esi+13460]"
+      ],
+      "offset": 0,
+      "n_truth": 155,
+      "n_cg": 33
+    },
+    {
+      "function": "??_GUIScenePanel@@UAEPAXI@Z",
+      "status": "SAME",
+      "n": 11
+    },
+    {
+      "function": "?CreateLabelWidget@UIScenePanel@@UAEHHHPAXHD@Z",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,0",
+        "push -1",
+        "push @ADDR",
+        "push eax",
+        "mov eax,[esp+@ADDR]",
+        "mov 0,esp",
+        "push ebp",
+        "push esi"
+      ],
+      "cg": [
+        "push ebx",
+        "push ebp",
+        "mov ebp,[esp+@ADDR]",
+        "xor ebx,ebx",
+        "push esi",
+        "cmp ebp,ebx",
+        "push edi",
+        "mov esi,ecx"
+      ],
+      "offset": 0,
+      "n_truth": 73,
+      "n_cg": 58
+    },
+    {
+      "function": "?ProcessMessage@UIScenePanel@@QAEHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,12",
+        "push ebx",
+        "push esi",
+        "mov esi,ecx",
+        "xor ebx,ebx",
+        "cmp [esi+56],ebx",
+        "jne @ADDR",
+        "pop esi"
+      ],
+      "cg": [
+        "sub esp,12",
+        "push ebx",
+        "push esi",
+        "mov esi,ecx",
+        "xor ebx,ebx",
+        "cmp [esi+56],ebx",
+        "jne @ADDR",
+        "pop esi"
+      ],
+      "offset": 32,
+      "n_truth": 176,
+      "n_cg": 183
+    },
+    {
+      "function": "??0UIScenePanel@@QAE@XZ",
+      "status": "DIFF",
+      "truth": [
+        "push -1",
+        "push @ADDR",
+        "mov eax,0",
+        "push eax",
+        "mov 0,esp",
+        "sub esp,8",
+        "push ebx",
+        "push esi"
+      ],
+      "cg": [
+        "push ebx",
+        "push ebp",
+        "push esi",
+        "push edi",
+        "mov esi,ecx",
+        "call @ADDR",
+        "lea edi,[esi+360]",
+        "mov ecx,edi"
+      ],
+      "offset": 0,
+      "n_truth": 173,
+      "n_cg": 105
+    },
+    {
+      "function": "??_GUIScene@@UAEPAXI@Z",
+      "status": "SAME",
+      "n": 11
+    },
+    {
+      "function": "?CreateSettingsUI@UIScenePanel@@QAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "push -1",
+        "push @ADDR",
+        "mov eax,0",
+        "push eax",
+        "mov 0,esp",
+        "sub esp,92",
+        "push ebx",
+        "push ebp"
+      ],
+      "cg": [
+        "sub esp,60",
+        "push ebx",
+        "push ebp",
+        "push esi",
+        "mov esi,ecx",
+        "push edi",
+        "xor ebx,ebx",
+        "mov eax,[esi+84]"
+      ],
+      "offset": 0,
+      "n_truth": 451,
+      "n_cg": 443
+    },
+    {
+      "function": "?SetDefaultValues@UIScenePanel@@QAEHXZ",
+      "status": "DIFF",
+      "truth": [
+        "push esi",
+        "mov esi,ecx",
+        "push edi",
+        "lea edi,[esi+14080]",
+        "lea eax,[esi+14056]",
+        "push eax",
+        "mov ecx,edi",
+        "mov [esi+14072],1102409892"
+      ],
+      "cg": [
+        "push esi",
+        "mov esi,ecx",
+        "push edi",
+        "lea edi,[esi+14080]",
+        "lea eax,[esi+14056]",
+        "push eax",
+        "mov ecx,edi",
+        "mov [esi+14072],1102409892"
+      ],
+      "offset": 12,
+      "n_truth": 20,
+      "n_cg": 21
+    },
+    {
+      "function": "?UpdateAnimation@UIScenePanel@@QAEDM@Z",
+      "status": "DIFF",
+      "truth": [
+        "fld [esp+@ADDR]",
+        "push esi",
+        "mov esi,ecx",
+        "push edi",
+        "fmul [esi+14072]",
+        "fsubr [esi+14076]",
+        "fst [esi+14076]",
+        "call @ADDR"
+      ],
+      "cg": [
+        "fld [esp+@ADDR]",
+        "push esi",
+        "mov esi,ecx",
+        "push edi",
+        "fmul [esi+14072]",
+        "fsubr [esi+14076]",
+        "fst [esi+14076]",
+        "call __ftol"
+      ],
+      "offset": 7,
+      "n_truth": 32,
+      "n_cg": 33
+    },
+    {
+      "function": "?Destroy@UIScenePanel@@QAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "push esi",
+        "mov esi,ecx",
+        "call @ADDR",
+        "mov ecx,[esi+13856]",
+        "test ecx,ecx",
+        "je @ADDR",
+        "mov eax,[ecx]",
+        "push 1"
+      ],
+      "cg": [
+        "push esi",
+        "mov esi,ecx",
+        "call @ADDR",
+        "mov eax,[esi+13856]",
+        "test eax,eax",
+        "je @ADDR",
+        "mov ecx,[eax]",
+        "push 1"
+      ],
+      "offset": 3,
+      "n_truth": 26,
+      "n_cg": 32
+    },
+    {
+      "function": "?SetCoverTexture@UIScenePanel@@QAEHH@Z",
+      "status": "SAME",
+      "n": 4
+    },
+    {
+      "function": "?ValidateIndex@UIScenePanel@@QAEDH@Z",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,[esp+@ADDR]",
+        "mov edx,[ecx+13988]",
+        "cmp eax,edx",
+        "jl @ADDR",
+        "xor al,al",
+        "ret 4",
+        "test eax,eax",
+        "jge @ADDR"
+      ],
+      "cg": [
+        "mov eax,[esp+@ADDR]",
+        "mov edx,[ecx+13988]",
+        "cmp eax,edx",
+        "jge @ADDR",
+        "test eax,eax",
+        "jl @ADDR",
+        "mov al,[eax+ecx+17392]",
+        "ret 4"
+      ],
+      "offset": 3,
+      "n_truth": 12,
+      "n_cg": 10
+    },
+    {
+      "function": "?ActivatePanel@UIScenePanel@@QAEHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,60",
+        "push ebx",
+        "mov ebx,[esp+@ADDR]",
+        "push ebp",
+        "push esi",
+        "lea eax,[ebx+ebx*2]",
+        "mov esi,ecx",
+        "shl eax,5"
+      ],
+      "cg": [
+        "sub esp,56",
+        "push ebx",
+        "push ebp",
+        "mov ebp,[esp+@ADDR]",
+        "push esi",
+        "push edi",
+        "mov edi,ecx",
+        "lea esi,[ebp+ebp*2]"
+      ],
+      "offset": 0,
+      "n_truth": 184,
+      "n_cg": 172
+    },
+    {
+      "function": "?LayoutSlot@UIScenePanel@@QAEHHHHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,128",
+        "mov eax,[esp+@ADDR]",
+        "push ebx",
+        "push esi",
+        "push edi",
+        "mov edi,ecx",
+        "lea edx,[esp+@ADDR]",
+        "lea ecx,[eax+eax*2]"
+      ],
+      "cg": [
+        "sub esp,100",
+        "mov eax,[esp+@ADDR]",
+        "push ebx",
+        "push ebp",
+        "push esi",
+        "lea esi,[eax+eax*2]",
+        "mov ebp,ecx",
+        "shl esi,5"
+      ],
+      "offset": 0,
+      "n_truth": 195,
+      "n_cg": 166
+    }
+  ],
+  "unit": "pal3/src/Misc/UIScenePanel.cpp",
+  "cod": "/tmp/asm426/UIScenePanel.cod",
+  "truth_functions": 16,
+  "generated_functions": 19,
+  "skip_prologue": false
+}
