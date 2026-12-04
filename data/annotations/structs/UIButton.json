@@ -16,9 +16,9 @@
   },
   "0x4c": {
    "name": "m_state",
-   "type": "UIButton::UIBUTTON_STATE",
-   "source": "annotation",
-   "evidence_level": "unverified"
+   "type": "int",
+   "source": "binary B 级 20261205: UIButton+0x4C 按 32 位整数读写（生成侧 5 条 C2440 为 long/__int64/uint→enum）；全库无对 enum 类型的取址/成员指针依赖，UIBUTTON_STATE 常量仍用于比较，整数存储不丢值",
+   "evidence_level": "B"
   },
   "0x50": {
    "name": "m_canctrl",

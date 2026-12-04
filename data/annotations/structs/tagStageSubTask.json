@@ -4,15 +4,15 @@
  "known_members": {
   "0x0": {
    "name": "fp",
-   "type": "char *[4]",
-   "source": "annotation",
-   "evidence_level": "unverified"
+   "type": "unsigned int[4]",
+   "source": "binary A 级 20261205: CCBStage::GetOBBox 0x005092b0 内 0x509383/0x509390/0x50939D/0x5093AA 依次 `89 83 F4/F8/FC/00 1A 00 00` 存 gbCrc32Compute 的 32 位返回值到 SubTask 0x19F4..0x1A00（fp[0..3]）；同函数 fp[i]=0 清零，证明每槽 4B 整数哈希，不是 char*",
+   "evidence_level": "A"
   },
   "0x10": {
    "name": "eStats",
-   "type": "ECBStageTaskState",
-   "source": "annotation",
-   "evidence_level": "unverified"
+   "type": "int",
+   "source": "binary A 级 20261205: 0x005093B7 `89 83 04 1A 00 00 mov [ebx+0x1a04],eax` 存 gbCrc32Compute(aFlyup) 返回值（CCBStage::GetOBBox 0x005092b0，SubTask[15].eStats=0x1a04）；同函数 0x00509383-0x5093AA 依次存 fp[0..3]=0x19f4..0x1a00 后紧接 eStats=0x1a04；decomp 另有 `SubTask[14].eStats=CBSTS_Null` 与 `nVal5` 整数赋值，证明该槽按 32 位整数读写而非 enum 强类型",
+   "evidence_level": "A"
   },
   "0x14": {
    "name": "dwID",

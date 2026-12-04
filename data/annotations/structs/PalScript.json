@@ -831,10 +831,10 @@
      }
     ],
     "pending": false,
-    "return": "_BYTE *",
+    "return": "PalScript *",
     "varargs": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, 2026-12-04 A级改返回：0x430c10 `8b c1 mov eax,ecx`、`c2 08 00 ret 8` 返回 this(PalScript*)，调用点 Cxxx.cpp:656 将返回值赋 PalScript* 字段"
   },
   "0x00431040": {
    "evidence_level": "unverified",

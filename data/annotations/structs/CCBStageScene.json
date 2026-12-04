@@ -65,9 +65,10 @@
   },
   "0x264": {
    "name": "m_pLights",
-   "type": "gbVisNode *",
+   "type": "void *",
    "offset": 612,
-   "evidence_level": "unverified"
+   "evidence_level": "B",
+   "source": "SDK gbLoadLightFile 在 include/gbengine_api.h:1378 声明为 void*；二进制 0x005115C5 `89 86 64 02 00 00 mov [esi+0x264],eax`（CCBStageScene::LoadModel 0x00511340 内，eax=gbLoadLightFile 返回值）直接存 untyped 指针。成员本身无类型信息；使用点显式转 gbVisNode*（同文件 958 `(gbVisNode *)this->m_pLights`）。"
   },
   "0x268": {
    "name": "m_pPointer",
