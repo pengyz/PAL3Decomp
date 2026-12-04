@@ -155,8 +155,8 @@
    "flags_evidence": "sig_model同名+同参数结构()+基槽0x0055434f(CEffObj) 2026-11-17 机械推导(sig退役后纯结构化判定)"
   },
   "0x004c8970": {
-   "name": "Destroy__fastcall",
-   "evidence_level": "unverified",
+   "name": "~CEffgbParticle",
+   "evidence_level": "A",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
@@ -164,7 +164,12 @@
     "varargs": false,
     "pending": false
    },
-   "role": "complete_dtor"
+   "role": "complete_dtor",
+   "flags": [
+    "dtor"
+   ],
+   "product_of": "0x004c8950",
+   "name_note": "N22 #403：同删除式 0x004c8950 的 call@3 REL32 目标=本址；完全形首指令 6a ff push -1; SEH；精确名 ~CEffgbParticle + flags dtor + product_of。"
   },
   "0x004c8a40": {
    "name": "Create",
@@ -256,21 +261,6 @@
     "pending": false
    },
    "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x004c6980": {
-   "name": "~CEffgbParticle",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": "| cc修复20261120(batch2): fastcall→thiscall (D案: 零参成员ABI等价+VC6成员缺省thiscall) | [dtor对偶探针 20261122] 删除式存根 0x004C6960 call@3 REL32 目标=本址(编译器配对语义铁证, +0x20邻接)+挂账复核 V-P2 obj reloc 语义锚定——原名为 IDB 名形漂移产物, 真身=本类完全形 dtor",
-   "flags": [
-    "dtor"
-   ]
   },
   "0x004d0a60": {
    "name": "DestroyEffect",

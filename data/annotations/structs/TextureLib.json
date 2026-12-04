@@ -264,15 +264,21 @@
    "sig_note": "2026-11-18 mangle硬真值全量定谳(SetPath): int(char *,char *); 原注解无"
   },
   "0x0053f5e0": {
-   "name": "FreeTexture",
-   "evidence_level": "unverified",
+   "name": "~TextureLib",
+   "evidence_level": "A",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
     "params": [],
     "varargs": false,
     "pending": false
-   }
+   },
+   "role": "complete_dtor",
+   "flags": [
+    "dtor"
+   ],
+   "product_of": "0x0053f5c0",
+   "name_note": "N22 #403：同删除式 0x0053f5c0 的 call@3 REL32 目标=本址；完全形首指令 56 8b f1 8b 86 10 02 00 00; push esi; mov esi,ecx；精确名 ~TextureLib + flags dtor + product_of。"
   },
   "0x0053f500": {
    "name": "CheckEndKey",
@@ -448,7 +454,12 @@
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
-    "params": [],
+    "params": [
+     {
+      "type": "int",
+      "name": "flags"
+     }
+    ],
     "varargs": false,
     "pending": false
    },

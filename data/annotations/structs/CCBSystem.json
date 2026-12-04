@@ -239,6 +239,15 @@
   }
  },
  "methods": {
+  "0x00408bd0": {
+   "name": "~CCBSystem",
+   "evidence_level": "A",
+   "sig_model": {"return": "void", "cc": "thiscall", "params": [], "varargs": false, "pending": false},
+   "role": "complete_dtor",
+   "flags": ["dtor"],
+   "product_of": "0x00515dd0",
+   "name_note": "#403 N22：删除式 0x515dd0 的 call@3 目标=本址；完全形体=空 ret（ICF 折叠共享体，同一地址亦被 CEffSParticle::DestroyEffect 引用）；精确名 ~CCBSystem + flags dtor + product_of。"
+  },
   "0x004db3a0": {
    "name": "InitCmdTable1_thunk",
    "source": "| sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl)",

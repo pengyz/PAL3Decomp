@@ -3555,23 +3555,23 @@
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(Method_D390): i"
   },
   "0x004083d0": {
-   "name": "ReleasePath",
+   "name": "~Actor",
    "name_source": "IDA语义分析 2026-10-31 批3-6",
-   "name_note": "A* 路径释放",
+   "name_note": "A* 路径释放；N22 #403：同删除式 0x004083b0 的 call@3 REL32 目标=本址；完全形首指令 56 8b f1 c7 06 0c?; complete；精确名 ~Actor + flags dtor + product_of。",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "a2"
-     }
-    ],
+    "params": [],
     "varargs": false,
     "pending": false
    },
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ReleasePath): i",
-   "role": "complete_dtor"
+   "role": "complete_dtor",
+   "flags": [
+    "dtor"
+   ],
+   "product_of": "0x004083b0",
+   "evidence_level": "A"
   },
   "0x004b73e0": {
    "name": "_todo_004B73E0",
@@ -3598,15 +3598,22 @@
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
-    "params": [],
+    "params": [
+     {
+      "type": "int",
+      "name": "flags"
+     }
+    ],
     "varargs": false,
     "pending": false
    },
    "flags": [
-    "dtor"
+    "dtor",
+    "deleting"
    ],
    "flags_evidence": "IDA名字形态=_scalar_dtor_F340(??1/??_G析构族); decomp文件=无独立decomp 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
-   "name_note": " | C8定义源20261121: declaration_only剥除——本形为家族定义源(伴生删除后唯一~Cls条目, 体织入由stage1剥)"
+   "name_note": " | C8定义源20261121: declaration_only剥除——本形为家族定义源(伴生删除后唯一~Cls条目, 体织入由stage1剥)",
+   "role": "scalar_deleting_dtor"
   },
   "0x004083b0": {
    "name": "~Actor",

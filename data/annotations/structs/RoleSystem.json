@@ -1419,6 +1419,23 @@
   "base_size": 68,
   "note": " | binary_size set to 8704 (stride from binary, was 8908) | C8伴生治理20261121: 非vtable绑定~X伴生删除(1条)——编译器自唯一virtual ~RoleSystem()再生(deleting/adjustor/ICF形态均再生); 槽绑定4+完整形0留",
   "methods": {
+    "0x00420450": {
+      "name": "~RoleSystem",
+      "evidence_level": "A",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "role": "complete_dtor",
+      "flags": [
+        "dtor"
+      ],
+      "product_of": "0x00420430",
+      "name_note": "#403 N22：删除式 0x00420430 的 call@3 目标=本址；完全形 SEH 体（push 0xffffffff 帧）；精确名 ~RoleSystem + flags dtor + product_of。"
+    },
     "0x0040be50": {
       "name": "Init",
       "evidence_level": "unverified",
@@ -3297,17 +3314,7 @@
       },
       "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
     },
-    "0x0041c090": {
-      "name": "FlushCommandQueue",
-      "evidence_level": "unverified",
-      "sig_model": {
-        "return": "int",
-        "cc": "thiscall",
-        "params": [],
-        "varargs": false,
-        "pending": false
-      }
-    },
+
     "0x0041d220": {
       "name": "AddCameraKeyframe",
       "evidence_level": "unverified",
@@ -4007,22 +4014,18 @@
       }
     },
     "0x004202f0": {
-      "name": "~RoleSystem",
+      "name": "ResetInternal",
       "name_source": "从 functions.json 迁移 2026-10-31 双副本清理",
       "adjudication": "rejected",
       "source": " | multiclaim 裁决 2026-11-03: 败于 gbRenderEffect（成员实访独占 uniq=3）",
-      "name_note": "; B6定谳: slot0=删除式dtor正主(槽位律); 伴生complete=0x531e70(declaration_only)",
+      "name_note": "B6定谳: slot0=删除式dtor正主(槽位律); 伴生complete=0x531e70(declaration_only)；#403：体为字段清零复位（无vptr写/无delete），正名 ResetInternal；0x56AAD8 经 #311 判非真vtable，已移出 vtables。",
       "sig_model": {
         "return": "int",
         "cc": "thiscall",
         "params": [],
         "varargs": false,
         "pending": false
-      },
-      "flags": [
-        "dtor"
-      ],
-      "flags_evidence": "IDA名字形态=~RoleSystem(??1/??_G析构族); decomp文件=RoleSystem_RoleSystem_004202f0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
+      }
     },
     "0x004202a0": {
       "name": "AllocSlotData",
@@ -4083,65 +4086,9 @@
       "name_note": " | C9sig基锚定20261117→int __thiscall(int, unsigned int, int)(基=UIWnd) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 个数对齐census 20261117: decomp=1 census ABI=0 (RET字节=硬证据) | 标签基锚20261117→int __thiscall(int, int, int) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | 标签基锚二遍20261117→int __thiscall(int, unsigned int, int)",
       "sig_note": "2026-11-18 mangle硬真值全量定谳(ResetState): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un",
       "adjudication": "confirmed"
-    },
-    "0x00420450": {
-      "name": "Destroy",
-      "role": "complete_dtor",
-      "sig_model": {
-        "return": "void",
-        "cc": "thiscall",
-        "params": [],
-        "varargs": false,
-        "pending": false
-      },
-      "name_note": "#288 N22落地：SEH 完全形（push 0xffffffff 帧），删除式 0x420430 call 本址；plan 行由 exclude 翻 decompile"
     }
   },
-  "vtables": [
-    {
-      "addr": "0x0056aad8",
-      "base": null,
-      "slots": [
-        {
-          "addr": "0x004202f0",
-          "name": "~RoleSystem"
-        },
-        {
-          "addr": "0x004202a0",
-          "name": "AllocBuffer"
-        },
-        {
-          "addr": "0x00420270",
-          "name": "_scalar_dtor_0270"
-        },
-        {
-          "addr": "0x004208a0",
-          "name": "HideAll"
-        },
-        {
-          "addr": "0x004202a0",
-          "name": "Create",
-          "name_note": "槽名链律对齐20261116: 承UIWnd slot4根槽名(每槽一名)"
-        },
-        {
-          "addr": "0x00420430",
-          "name": "_scalar_dtor_0430"
-        },
-        {
-          "addr": "0x004209e0",
-          "name": "ResetState"
-        },
-        {
-          "addr": "0x004202a0",
-          "name": "slot_7"
-        },
-        {
-          "addr": "0x00420910",
-          "name": "_scalar_dtor_0910"
-        }
-      ]
-    }
-  ],
+  "vtables": [],
   "_change_log": [],
   "size_note": "Type/size under re-adjudication (round 6b/7): the global g_RoleSlotBuf @0xC043A0 shows a 5-slot x 1408B structure (raw decomp &::Buffer+1408*elem; slot-boundary instance starts at 2x/4x/5x1408). RoleSystem size 4868 does not tile 5 slots - either the global type is wrong or RoleSystem layout needs the slot-row model. Access-radius census: data/status/_buffer_zone_census.json",
   "size_evidence": "[IMPOSSIBLE 尺寸修正 2026-10-16] 4868 → 7600（A 级 new-ctor 三元组：new@0x52eda7 push $0x1db0(7600) → call 0x531D20（_todo_531D20=SEH ctor 候选 ✓ C2084 消歧件的 ctor 真值证））· req=7600 吻合 ✓ 原尺寸低估（IMPOSSIBLE 成因）",

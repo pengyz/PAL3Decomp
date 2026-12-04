@@ -110,21 +110,6 @@
    },
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(InitFromStream)"
   },
-  "0x004341e0": {
-   "name": "~PtrArray",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=~PtrArray(??1/??_G析构族); decomp文件=PtrArray_~PtrArrayvoid_004341e0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
   "0x00434240": {
    "name": "SetSize",
    "evidence_level": "unverified",
@@ -557,9 +542,9 @@
    }
   },
   "0x00432980": {
-   "name": "ResizeOpcodeParams",
+   "name": "~PtrArray",
    "source": "| [名账正名 2026-10-16] idapro decompile（session 753ed139）：体=`PtrArray::SetSize(this)` 单行包装——**无 vptr 写 ⇒ 非 ctor 本体**（构造闭包/尺寸重置形候选）· xref 零命中 ⇒ **禁猜挂账**（保留现名 ResizeOpcodeParams，ctor 真名待调用面取证）",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
@@ -568,7 +553,11 @@
     "pending": false
    },
    "role": "complete_dtor",
-   "product_of": "0x00432960"
+   "product_of": "0x00432960",
+   "flags": [
+    "dtor"
+   ],
+   "name_note": "N22 #403：同删除式 0x00432960 的 call@3 REL32 目标=本址；完全形首指令 complete；精确名 ~PtrArray + flags dtor + product_of。"
   },
   "0x00432960": {
    "name": "~PtrArray",

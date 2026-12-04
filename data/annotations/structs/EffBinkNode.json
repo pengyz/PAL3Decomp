@@ -52,7 +52,12 @@
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
-    "params": [],
+    "params": [
+     {
+      "type": "int",
+      "name": "flags"
+     }
+    ],
     "varargs": false,
     "pending": false
    },
@@ -81,17 +86,21 @@
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。"
   },
   "0x004c20d0": {
-   "name": "Destroy",
+   "name": "~EffBinkNode",
    "role": "complete_dtor",
    "evidence_level": "A",
-   "name_note": "#288 N22落地：ebp 帧完全形，删除式 0x4c20b0 call 本址",
+   "name_note": "#288 N22落地：ebp 帧完全形，删除式 0x4c20b0 call 本址；N22 #403：同删除式 0x004c20b0 的 call@3 REL32 目标=本址；完全形首指令 55 8b e9 56; push ebp; mov ebp,ecx；精确名 ~EffBinkNode + flags dtor + product_of。",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
     "params": [],
     "varargs": false,
     "pending": false
-   }
+   },
+   "flags": [
+    "dtor"
+   ],
+   "product_of": "0x004c20b0"
   }
  },
  "vtables": [],

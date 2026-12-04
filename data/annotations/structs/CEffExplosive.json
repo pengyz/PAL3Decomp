@@ -475,6 +475,23 @@
    "override_of": "0x004af760",
    "flags_evidence": "同名+同归一签名(float)+基槽0x004af760(CEffObj)注解签名匹配 2026-11-17 机械推导",
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(RenderEffectPas"
+  },
+  "0x004c6980": {
+   "name": "~CEffExplosive",
+   "role": "complete_dtor",
+   "flags": [
+    "dtor"
+   ],
+   "product_of": "0x004c6960",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "name_note": "N22 #403：同删除式 0x004c6960 的 call@3 REL32 目标=本址；完全形首指令 6a ff push -1; SEH；精确名 ~CEffExplosive + flags dtor + product_of。"
   }
  },
  "base_size": 16,
