@@ -2069,6 +2069,96 @@ def _fix_line_todo_member_call(line):
         m.group(1), m.group(2), m.group(4), m.group(2), m.group(3))
 
 
+
+
+def _fix_ptr_misc_families(code, ctx):
+    """[#411] 剩余指针形态小族：const 指针写、DWORD 槽 += 指针、指针减法。
+
+    - `const char *x` 被当可写数组基：`x[...] = *x;` -> `((char *)x)[...] = *x;`
+    - `*((_DWORD *)p+N) += ptr;` -> RHS 加 `(unsigned long)`
+    - `(int)a - ptr;` -> `(int)a - (int)ptr;`
+    仅按声明类型判定，不按函数/名字。
+    """
+    import os as _os411
+    if _os411.environ.get('PAL3_DISABLE_411_MISC'):
+        return code
+    constptr = set(re.findall(r'\bconst\s+char\s*\*\s*([A-Za-z_]\w*)', code)) | set(re.findall(r'\bLPCSTR\s+([A-Za-z_]\w*)', code))
+    ptrvars = set(re.findall(r'\b(?:char|unsigned char|_BYTE|BYTE|short|int|unsigned int|_DWORD|LONG|ULONG|void)\s*\*\s*([A-Za-z_]\w*)', code))
+    out = []
+    for line in code.split('\n'):
+        for n in constptr:
+            line = re.sub(r'(?<![\w>])' + re.escape(n) + r'(\s*\[[^\]]*\]\s*=\s*\*\s*' + re.escape(n) + r'\s*;)',
+                          lambda m: '((char *)%s)%s' % (n, m.group(1)), line)
+        m = re.match(r'^(\s*)(\*\s*\(\(\s*_DWORD\s*\*\s*\).+?)\+=\s*([A-Za-z_]\w*)\s*;$', line)
+        if m and m.group(3) in ptrvars:
+            line = '%s%s += (unsigned long)%s;' % (m.group(1), m.group(2), m.group(3))
+        m = re.match(r'^(\s*)([A-Za-z_]\w*)\s*=\s*\(int\)\s*([A-Za-z_]\w*)\s*-\s*([A-Za-z_]\w*)\s*;$', line)
+        if m and m.group(4) in ptrvars and m.group(4) not in constptr:
+            line = '%s%s = (int)%s - (int)%s;' % (m.group(1), m.group(2), m.group(3), m.group(4))
+        out.append(line)
+    return '\n'.join(out)
+
+def _fix_ptr_int_compare(code, ctx):
+    """[#411] `void *` 局部与整型的比较：`v2 < nIndex` -> `(int)v2 < nIndex`。
+
+    只认声明为 `void *vN`（或 `LPVOID vN`）的局部；比较另一侧为数字或整型局部。
+    x86 上 32 位同宽，位值不变；不是按函数/名字特判。
+    """
+    import os as _os411
+    if _os411.environ.get('PAL3_DISABLE_411_PTRCMP'):
+        return code
+    vt = _build_var_types(code, ctx)
+    voidvars = {n for n, i in vt.items() if i.get('kind') == 'ptr' and i.get('base') in ('void', 'LPVOID')}
+    voidvars |= set(re.findall(r'\bvoid\s*\*\s*([A-Za-z_]\w*)', code))
+    if not voidvars:
+        return code
+    intvars = {n for n, i in vt.items() if i.get('kind') == 'value' and i.get('base') in ('int', 'unsigned int', 'unsigned long', '_DWORD', 'LONG', 'ULONG')}
+    intvars |= set(re.findall(r'\b(?:int|unsigned int|unsigned long|_DWORD|LONG|ULONG)\s+([A-Za-z_]\w*)', code))
+    out = []
+    for line in code.split('\n'):
+        for n in voidvars:
+            if n not in line:
+                continue
+            # name OP rhs(int)
+            line = re.sub(r'(?<![\w>])' + re.escape(n) + r'\s*(<=|>=|==|!=|<|>)\s*(\d+|[A-Za-z_]\w*)',
+                          lambda m: '(int)%s %s %s' % (n, m.group(1), m.group(2))
+                          if (m.group(2).isdigit() or m.group(2) in intvars) else m.group(0), line)
+            # lhs(int) OP name
+            line = re.sub(r'(\d+|[A-Za-z_]\w*)\s*(<=|>=|==|!=|<|>)\s*(?<![\w>])' + re.escape(n) + r'\b',
+                          lambda m: '%s %s (int)%s' % (m.group(1), m.group(2), n)
+                          if (m.group(1).isdigit() or m.group(1) in intvars) else m.group(0), line)
+        out.append(line)
+    return '\n'.join(out)
+
+
+def _fix_uchar_arg_to_char(code):
+    """[#411] 函数指针调用实参 `&byte_X/&unk_X`（unsigned char[]）传给形参 `char *`。
+
+    只在同一行出现 `(int, char *, int *, int)` 或 `(int, char *, int *, int)` 的函数指针
+    cast 类型时生效：类型字面量里已写 char *，调 `(char *)` 是符号性归一、位不变。
+    """
+    import os as _os411
+    if _os411.environ.get('PAL3_DISABLE_411_CHARARG'):
+        return code
+    out = []
+    prev = ['', '']
+    for line in code.split('\n'):
+        castctx = ('char *' in line and '(int, char *, int *, int)' in line)
+        if castctx:
+            line = re.sub(r'(?<![\w)])&(byte_[A-Za-z0-9_]+|unk_[A-Za-z0-9_]+)', r'(char *)&\1', line)
+        out.append(line)
+        prev = [prev[-1], line]
+    return '\n'.join(out)
+
+
+def _fix_coerce_macro(code):
+    """[#411] `COERCE_UNSIGNED_INT64(x)` 是 IDA 伪宏，项目头未定义；展开为位型读取。"""
+    import os as _os411
+    if _os411.environ.get('PAL3_DISABLE_411_COERCE'):
+        return code
+    return re.sub(r'COERCE_UNSIGNED_INT64\(([^()]*)\)', r'(*(unsigned __int64 *)(void *)&(\1))', code)
+
+
 def _fix_stale_pointer_lvar(code):
     """[#408] Hex-Rays 在 union 双视图注解后仍把局部判成整数指针（如 `_DWORD *v36`），
     但其唯一赋值来自 `...dword[N]`（unsigned int）且无解引用/取址/成员访问 ⇒ 是
@@ -2163,11 +2253,47 @@ def _fix_c2440_casts(code, ctx):
         line = _fix_line_pmf_int_cast(line, vt, ctx, _pmf_vars, _int_vars)
         line = _fix_line_addr_of_member_call(line)
         line = _fix_line_dword_signed_compare(line)
+        line = _fix_line_qualified_call_receiver(line, vt, ctx)
         out.append(line)
     return '\n'.join(out)
 
 _DWORD_SIGNED_CMP_RE = re.compile(
     r'\*\(\s*_DWORD\s*\*\s*\)\s*\(([^()]*(?:\([^()]*\))?[^()]*&this\[\d+\][\w\.\[\]]*)\)\s*(>=|<=|>|<)\s*0(?!\w)')
+
+
+def _ancestors_of(cls):
+    seen = set()
+    stack = [cls]
+    while stack:
+        c = stack.pop()
+        for b in (store.struct_bases.get(c) or {}):
+            if b not in seen:
+                seen.add(b)
+                stack.append(b)
+    return seen
+
+
+_RE_QUAL_CALL_RECEIVER = re.compile(
+    r'(?<![\w>.])' + r'([A-Za-z_]\w*)->([A-Za-z_]\w+)::([A-Za-z_]\w*)\(')
+
+
+def _fix_line_qualified_call_receiver(line, vt, ctx):
+    """[#420] `v->Cls::Method(` 的接收者声明类型与 Cls 无继承关系 => 强转接收者。
+
+    病灶：decomp/生成端把临时对象（`v10 = (UIScenePanel*)operator new(...)`）
+    仍按旧局部 `CCBUI *v10` 发射限定调用 `v10->UIScenePanel::UIScenePanel()`，
+    MSVC 解析成 CCBUI 的嵌套类 => C2039/C2653。强转只改接收者，限定名不变，
+    `((Cls *)(v))->Cls::M()` 与原 `v->Cls::M()` 在 v 实际指向 Cls 时等价；
+    只有当声明类型 K 与 Cls 无祖先关系时才触发，避免误伤正常基类调用。
+    """
+    def _repl(m):
+        recv, cls, meth = m.group(1), m.group(2), m.group(3)
+        info = vt.get(recv) or {}
+        base = info.get('base') if info.get('kind') == 'ptr' else None
+        if not base or base == cls or cls in _ancestors_of(base):
+            return m.group(0)
+        return '((%s *)(%s))->%s::%s(' % (cls, recv, cls, meth)
+    return _RE_QUAL_CALL_RECEIVER.sub(_repl, line)
 
 
 def _fix_line_dword_signed_compare(line):
@@ -2854,6 +2980,10 @@ def _run_inner(code, ctx):
     code = _fix_singleton_byvalue_decls(code)
     code = _fix_c2440_casts(code, ctx)
     code = _fix_stale_pointer_lvar(code)
+    code = _fix_ptr_int_compare(code, ctx)
+    code = _fix_uchar_arg_to_char(code)
+    code = _fix_coerce_macro(code)
+    code = _fix_ptr_misc_families(code, ctx)
     # [#354] PtrArray 对象被当数组基址（C2784 std::operator+ 模板残留）→ .m_pData
     code = _fix_ptrarray_member_arith(code)
 
@@ -3017,6 +3147,7 @@ def _run_inner(code, ctx):
     #     必须在 F83 之后（reg_ 名与声明此时才存在）、在 cast 之前（保持 & 形可匹配）。
     code = forward_addr_reg_uses(code)
     code = fix_reg_deref_forms(code)
+    code = fix_reg_subscript_reads(code)
     # [C2660 修 2026-10-20] 自由函数被当前类成员遮蔽 ⇒ 加 `::` 解除遮蔽
     # （实测 I3 命中的 19 站全部是这一类；详见 qualify_shadowed_free_calls docstring）
     _cls_nm = getattr(ctx, 'cls_name', None) if ctx is not None else None
@@ -3202,6 +3333,23 @@ _RE_REG_DEREF_READ = re.compile(
     r'(\.\s*[xyzw][xyzw]?\s*=\s*)\*\s*(reg_[A-Z]\w*)\s*;')
 _RE_REG_DEREF_ET = re.compile(
     r'^([ \t]*)\*\s*(reg_[A-Z]\w*)\s*=\s*(_ET\d+)\s*;[ \t]*$', re.M)
+
+
+_RE_REG_PTR_INDEX_READ = re.compile(
+    r'\b(reg_[A-Z]\w*)\[([^\]]+)\](?![ \t]*=(?!=))')
+
+
+def fix_reg_subscript_reads(code):
+    """[#419] reg_X 伪名标量声明（F83）但按指针下标读 ⇒ `((_DWORD *)reg_X)[i]`。
+
+    病灶：decomp `_EDI = (_DWORD *)RolePtr; v19 = _EDI[38];` 经 F83 提升成
+    `unsigned long reg_EDI` 后仍保留 `[38]` ⇒ C2109（9 站，全在 ScriptVM::ExecuteBlock）。
+    `_DWORD` 来自 decomp 的显式 `(_DWORD *)` 铸；只改读位置（后随非空白不是 `=`），
+    LHS 写形（`reg_EAX[1] = _ET1;`）不动。p[i] ≡ ((T*)p)[i] 位等价。
+    """
+    if not code or 'reg_' not in code:
+        return code
+    return _RE_REG_PTR_INDEX_READ.sub(r'((_DWORD *)\1)[\2]', code)
 
 
 def fix_reg_deref_forms(code):

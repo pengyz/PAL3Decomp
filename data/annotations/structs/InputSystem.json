@@ -11,6 +11,13 @@
  },
  "binary_size": 36,
  "methods": {
+  "0x0041d590": {
+   "name": "ProcessKeyboard_2",
+   "evidence_level": "A",
+   "sig_model": {"return": "void", "cc": "thiscall", "params": [{"type": "int", "name": "nVal"}], "varargs": false, "pending": false},
+   "sig_note": "A: asm 0x41d590 `mov eax,[esp+arg_0]; push 1; mov [ecx+1C8h],eax; call sub_41C710; retn 4` = 真体（非纯 jmp），ecx=this、栈参1个32位。",
+   "name_note": "IDA 名 `j_InputSystem::ProcessKeyboard_2`；体语义=写 this->+0x1C8 后调 ProcessKeyboard(0x41c710)；`_2` 是同根名双址消歧后缀、非占位名。"
+  },
   "0x0041c540": {
    "name": "ProcessMouse",
    "evidence_level": "unverified",
