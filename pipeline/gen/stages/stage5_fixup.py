@@ -2271,6 +2271,105 @@ def _fix_typed_fnptr_args(code):
         import sys as _s; print('[DBG429] in=%d out=%d' % (_dbg_before, ''.join(out).count('(**)' ) + 0), file=_s.stderr)
     return ''.join(out)
 
+
+
+# ---- #444 C2664 具名调用实参对齐（每族一条显式条目，env 总开关）----
+# 键=被调方法名（`Cls::Name` 与 `Name` 都按尾名匹配；`->Name(`/`Name(` 同规则）
+# 值=(实参序号0基, 修形)；修形：int=指针值→int；ptr=整型/他指针→目标指针；hwnd=→HWND；addr=取地址
+_C2664_RULES = {
+    'PtrArray::SetAt': (0, 'int'),
+    'RoleSystem::GetPosition': (0, 'addr'),
+    'CCBUICtrl::SendWindowMessage': (0, 'hwnd'),
+    'CCBUICtrl::FormatCombatBuffer': (0, 'hwnd'),
+    'SendMessageA': (0, 'hwnd'),
+    'BinkOpen': (0, 'voidptr'),
+    'BinkCopyToBuffer': (1, 'voidptr'),
+    'BinkSetVolume': (0, 'int'),
+    'PtrArray::CopyRange': (0, 'intptr'),
+    'PalScript::CopyFrom': (0, 'charptr'),
+    'ComparePointers': (2, 'intptr'),
+    'AddSoundEntry': (1, 'charptr'),
+    'LoadAudioFromFile': (1, 'int'),
+    'SetMoveTarget': (0, 'floatptr'),
+    'Vec3Cross': (2, 'gbvecptr'),
+    'NormalizeDirection': (0, 'floatptr'),
+    'CmdUpdateRolePath': (1, 'floatptr'),
+    'CCBSystem::CreateUIObj': (0, 'ccbuiptr'),
+    'UIPushButton::CreateFromTemplate': (1, 'int'),
+}
+
+def _c2664_cast(kind, arg):
+    a = arg.strip()
+    if a.startswith('('):  # 已有 cast 不再叠
+        return arg
+    if kind == 'int':
+        return '(int)(unsigned long)(%s)' % a
+    if kind == 'voidptr':
+        return '(void *)(%s)' % a
+    if kind == 'hwnd':
+        return '(HWND)(%s)' % a
+    if kind == 'addr':
+        if re.match(r'^[-+]?\d', a) or not re.match(r'^[A-Za-z_][\w.\[\]\-]*(?:->[A-Za-z_]\w*)*(?:\[[^\]]*\])*$', a):
+            return arg  # 常量/表达式不取址
+        return '&(%s)' % a
+    if kind == 'intptr':
+        return '(int *)(%s)' % a
+    if kind == 'charptr':
+        return '(char *)(%s)' % a
+    if kind == 'floatptr':
+        return '(float *)(%s)' % a
+    if kind == 'gbvecptr':
+        return '(gbVec3D *)(%s)' % a
+    if kind == 'ccbuiptr':
+        return '(CCBUI **)(%s)' % a
+    return arg
+
+_C2664_CALL = re.compile(r'(?P<callee>(?:[A-Za-z_]\w*::)?[A-Za-z_]\w*)\s*\(')
+
+def _split_args(s):
+    out, depth, cur = [], 0, ''
+    for ch in s:
+        if ch in '([{': depth += 1
+        elif ch in ')]}': depth -= 1
+        if ch == ',' and depth == 0:
+            out.append(cur); cur = ''
+        else:
+            cur += ch
+    out.append(cur)
+    return out
+
+def _fix_c2664_named_calls(code):
+    if os.environ.get('PAL3_DISABLE_444_C2664'):
+        return code
+    lines = code.split('\n')
+    for i, ln in enumerate(lines):
+        for m in _C2664_CALL.finditer(ln):
+            callee = m.group('callee')
+            rule = _C2664_RULES.get(callee) or _C2664_RULES.get(callee.split('::')[-1])
+            if not rule or ';' not in ln[m.end():]:
+                continue
+            # 取到与本调用匹配的右括号
+            depth, j = 1, m.end()
+            while j < len(ln) and depth:
+                if ln[j] == '(': depth += 1
+                elif ln[j] == ')': depth -= 1
+                j += 1
+            if depth:
+                continue
+            inner = ln[m.end():j-1]
+            args = _split_args(inner)
+            idx, kind = rule
+            if len(args) <= idx:
+                continue
+            old = args[idx]
+            args[idx] = _c2664_cast(kind, old)
+            if args[idx] == old:
+                continue
+            lines[i] = ln[:m.end()] + ','.join(args) + ln[j-1:]
+            ln = lines[i]
+    return '\n'.join(lines)
+
+
 def _fix_c2440_casts(code, ctx):
     """Insert explicit casts where Hex-Rays relies on implicit pointer
     conversions MSVC6 rejects (C2440).
@@ -4141,6 +4240,7 @@ def run(code, ctx):
         code = _fix_c2440_ulong_slots(code)
         code = _fix_c2440_ptr_from_int(code)
         code = _fix_ptr_int_compare_families(code)
+    code = _fix_c2664_named_calls(code)
     if _os429.environ.get('PAL3_DISABLE_436_C2440') != '1':
         code = _fix_c2440_ptr_to_ulong(code)
         code = _fix_c2440_numeric_to_ptr(code)
