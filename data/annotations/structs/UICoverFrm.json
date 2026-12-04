@@ -9,6 +9,12 @@
  "bases_note": "[R8-T6 2026-11-27] 基类实测 UIListBox@0：ctor 首调 sub_43DCD0（写 off_56AD20），从未调用 sub_43BB70(UIFrameWnd ctor)；按 UIListBox 已用 68B + 0x44–0x48 4B 尾隙取 base_size=68。",
  "binary_size": 12956,
  "known_members": {
+  "0x58": {
+   "name": "m_coverLayoutState",
+   "type": "char[1044]",
+   "source": "A类洞#439: 区间内有直接访问，按原字节宽度保留为原始记录区；语义名取自所属系统用途，字段细分待证据",
+   "evidence_level": "B"
+  },
   "0x27c8": {
    "evidence_level": "A",
    "name": "m_stateBlock",

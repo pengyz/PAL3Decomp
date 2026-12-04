@@ -1306,10 +1306,192 @@
           {
             "type": "tagTeamSlotsBOverlay",
             "name": "combat"
+          },
+          {
+            "type": {
+              "struct": [
+                {
+                  "offset": 548,
+                  "name": "g_nCombatViewMode",
+                  "type": "int"
+                },
+                {
+                  "offset": 552,
+                  "name": "dwInitParam",
+                  "type": "int"
+                },
+                {
+                  "offset": 556,
+                  "name": "g_hCombatDlg1",
+                  "type": "int"
+                },
+                {
+                  "offset": 560,
+                  "name": "g_hCombatDlg2",
+                  "type": "int"
+                },
+                {
+                  "offset": 564,
+                  "name": "g_nActorRenderCount",
+                  "type": "int"
+                },
+                {
+                  "offset": 568,
+                  "name": "g_hCBStageCamDlg",
+                  "type": "int"
+                },
+                {
+                  "offset": 572,
+                  "name": "g_bCCBDisplayInitialized",
+                  "type": "BYTE"
+                },
+                {
+                  "offset": 573,
+                  "name": "byte_17A9925",
+                  "type": "BYTE"
+                },
+                {
+                  "offset": 574,
+                  "name": "g_bWPARAM_17A9926",
+                  "type": "int"
+                },
+                {
+                  "offset": 575,
+                  "name": "byte_17A9927",
+                  "type": "BYTE"
+                },
+                {
+                  "offset": 584,
+                  "name": "byte_17A9930",
+                  "type": "BYTE"
+                },
+                {
+                  "offset": 585,
+                  "name": "byte_17A9931",
+                  "type": "BYTE"
+                },
+                {
+                  "offset": 586,
+                  "name": "byte_17A9932",
+                  "type": "BYTE"
+                },
+                {
+                  "offset": 587,
+                  "name": "byte_17A9933",
+                  "type": "BYTE"
+                },
+                {
+                  "offset": 588,
+                  "name": "byte_17A9934",
+                  "type": "BYTE"
+                },
+                {
+                  "offset": 589,
+                  "name": "byte_17A9935",
+                  "type": "BYTE"
+                },
+                {
+                  "offset": 590,
+                  "name": "byte_17A9936",
+                  "type": "BYTE"
+                },
+                {
+                  "offset": 591,
+                  "name": "byte_17A9937",
+                  "type": "BYTE"
+                },
+                {
+                  "offset": 592,
+                  "name": "byte_17A9938",
+                  "type": "BYTE"
+                },
+                {
+                  "offset": 596,
+                  "name": "g_nCCBUISelectedRole",
+                  "type": "int"
+                },
+                {
+                  "offset": 600,
+                  "name": "g_nCCBUI_17A9940",
+                  "type": "int"
+                },
+                {
+                  "offset": 604,
+                  "name": "byte_17A9944",
+                  "type": "BYTE"
+                },
+                {
+                  "offset": 605,
+                  "name": "byte_17A9945",
+                  "type": "BYTE"
+                },
+                {
+                  "offset": 606,
+                  "name": "g_bCommandEdited",
+                  "type": "int"
+                },
+                {
+                  "offset": 607,
+                  "name": "byte_17A9947",
+                  "type": "BYTE"
+                },
+                {
+                  "offset": 608,
+                  "name": "byte_17A9948",
+                  "type": "BYTE"
+                },
+                {
+                  "offset": 609,
+                  "name": "byte_17A9949",
+                  "type": "BYTE"
+                },
+                {
+                  "offset": 610,
+                  "name": "byte_17A994A",
+                  "type": "BYTE"
+                },
+                {
+                  "offset": 611,
+                  "name": "byte_17A994B",
+                  "type": "BYTE"
+                },
+                {
+                  "offset": 612,
+                  "name": "byte_17A994C",
+                  "type": "BYTE"
+                },
+                {
+                  "offset": 613,
+                  "name": "byte_17A994D",
+                  "type": "BYTE"
+                },
+                {
+                  "offset": 614,
+                  "name": "byte_17A994E",
+                  "type": "BYTE"
+                },
+                {
+                  "offset": 615,
+                  "name": "byte_17A994F",
+                  "type": "BYTE"
+                },
+                {
+                  "offset": 616,
+                  "name": "unk_17A9950",
+                  "type": "int"
+                },
+                {
+                  "offset": 872,
+                  "name": "unk_17A9A50",
+                  "type": "int"
+                }
+              ]
+            },
+            "name": "combatRaw"
           }
         ]
       },
-      "source": "binary_scan:5refs|FullInit: array access indices 94-190",
+      "source": "binary_scan:5refs|FullInit: array access indices 94-190 | [2026-12-05 #437] combatRaw inline union view covers 44 aliases 0x224..0x368 (relative), evidence B",
       "evidence_level": "unverified",
       "audit": {
         "level": "contradicted",
@@ -1413,6 +1595,211 @@
       "type": "gbVec3D",
       "source": "binary A 级 20261124: SetTargetRotation(0x416490) mov [ecx+21F4h/21F8h/21FCh],edx/eax/edx = 12B gbVec3D 目标向量复制; 真尺寸三向证据: 本成员末端 0x2200 + Extra0→Extra1 间距 0x2200 + g_SceneBuf 角色槽步距 0x2200 三点闭合 → sizeof(RoleSystem)=0x2200",
       "evidence_level": "verified"
+    },
+    "0x694": {
+      "name": "m_unk_0x694",
+      "type": {
+        "union": [
+          {
+            "type": {
+              "struct": [
+                {
+                  "offset": 4,
+                  "name": "g_fCBTimer",
+                  "type": "int"
+                },
+                {
+                  "offset": 868,
+                  "name": "pfVal",
+                  "type": "int"
+                },
+                {
+                  "offset": 872,
+                  "name": "g_CCBStageCamBuffer",
+                  "type": "int"
+                },
+                {
+                  "offset": 1128,
+                  "name": "unk_17A95E4",
+                  "type": "int"
+                }
+              ]
+            },
+            "name": "aliases"
+          },
+          {
+            "type": "unsigned char[1276]",
+            "name": "raw"
+          }
+        ]
+      },
+      "source": "B:g_RoleSystemCombat alias view 0x694..0xb90; exact alias offsets + raw keep size",
+      "evidence_level": "B"
+    },
+    "0x1304": {
+      "name": "m_unk_0x1304",
+      "type": {
+        "union": [
+          {
+            "type": {
+              "struct": [
+                {
+                  "offset": 100,
+                  "name": "g_AISelectHealItems",
+                  "type": "int"
+                },
+                {
+                  "offset": 356,
+                  "name": "dword_17A9F50",
+                  "type": "int"
+                },
+                {
+                  "offset": 612,
+                  "name": "dword_17AA050",
+                  "type": "int"
+                },
+                {
+                  "offset": 868,
+                  "name": "dword_17AA150",
+                  "type": "int"
+                },
+                {
+                  "offset": 1124,
+                  "name": "dword_17AA250",
+                  "type": "int"
+                },
+                {
+                  "offset": 1380,
+                  "name": "dword_17AA350",
+                  "type": "int"
+                }
+              ]
+            },
+            "name": "aliases"
+          },
+          {
+            "type": "unsigned char[1636]",
+            "name": "raw"
+          }
+        ]
+      },
+      "source": "B:g_RoleSystemCombat alias view 0x1304..0x1968; exact alias offsets + raw keep size",
+      "evidence_level": "B"
+    },
+    "0x196c": {
+      "name": "m_unk_0x196c",
+      "type": {
+        "union": [
+          {
+            "type": {
+              "struct": [
+                {
+                  "offset": 252,
+                  "name": "g_afRoleDebuffTickFactor",
+                  "type": "float"
+                },
+                {
+                  "offset": 940,
+                  "name": "flt_17AA800",
+                  "type": "float"
+                },
+                {
+                  "offset": 948,
+                  "name": "dword_17AA808",
+                  "type": "int"
+                },
+                {
+                  "offset": 964,
+                  "name": "dword_17AA818",
+                  "type": "int"
+                },
+                {
+                  "offset": 980,
+                  "name": "dword_17AA828",
+                  "type": "int"
+                },
+                {
+                  "offset": 996,
+                  "name": "dword_17AA838",
+                  "type": "int"
+                },
+                {
+                  "offset": 1012,
+                  "name": "dword_17AA848",
+                  "type": "int"
+                },
+                {
+                  "offset": 1028,
+                  "name": "dword_17AA858",
+                  "type": "int"
+                },
+                {
+                  "offset": 1052,
+                  "name": "g_CCBStageState",
+                  "type": "unsigned char"
+                },
+                {
+                  "offset": 1068,
+                  "name": "g_nCBStageFlags",
+                  "type": "int[8]"
+                },
+                {
+                  "offset": 1100,
+                  "name": "g_nCBRoleAnimData",
+                  "type": "int[24]"
+                },
+                {
+                  "offset": 1216,
+                  "name": "dword_17AA914",
+                  "type": "int"
+                },
+                {
+                  "offset": 1220,
+                  "name": "dword_17AA918",
+                  "type": "int"
+                },
+                {
+                  "offset": 1224,
+                  "name": "byte_17AA91C",
+                  "type": "int"
+                },
+                {
+                  "offset": 1228,
+                  "name": "byte_17AA920",
+                  "type": "char[256]"
+                },
+                {
+                  "offset": 1484,
+                  "name": "dword_17AAA20",
+                  "type": "int"
+                },
+                {
+                  "offset": 1488,
+                  "name": "dword_17AAA24",
+                  "type": "int"
+                },
+                {
+                  "offset": 1492,
+                  "name": "dword_17AAA28",
+                  "type": "int"
+                },
+                {
+                  "offset": 1496,
+                  "name": "byte_17AAA2C",
+                  "type": "int"
+                }
+              ]
+            },
+            "name": "aliases"
+          },
+          {
+            "type": "unsigned char[2184]",
+            "name": "raw"
+          }
+        ]
+      },
+      "source": "B:g_RoleSystemCombat alias view 0x196c..0x21f4; exact alias offsets + raw keep size",
+      "evidence_level": "B"
     }
   },
   "binary_size": 8704,
@@ -3743,11 +4130,18 @@
     },
     "0x004161e0": {
       "name": "ScaleVector",
-      "evidence_level": "unverified",
+      "evidence_level": "A",
+      "flags": [
+        "static"
+      ],
       "sig_model": {
         "return": "void",
-        "cc": "thiscall",
+        "cc": "cdecl",
         "params": [
+          {
+            "type": "void *",
+            "name": "ignoredThis"
+          },
           {
             "type": "float *",
             "name": "pVec"

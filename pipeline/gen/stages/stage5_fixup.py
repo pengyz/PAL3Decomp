@@ -3785,6 +3785,216 @@ def _fix_ptr_int_compare_families(code):
     return '\n'.join(out)
 
 
+def _c2440_ptr_vars(code):
+    """[#436] 本函数体内声明为指针的简单变量名（`T *v` / `T **v`）。"""
+    out = set()
+    for m in re.finditer(r'(?m)^[ \t]*(?:const[ \t]+)?(?:class[ \t]+|struct[ \t]+|unsigned[ \t]+)?[A-Za-z_]\w*(?:[ \t]+[A-Za-z_]\w*)*[ \t]*\*+[ \t]*([A-Za-z_]\w*)[ \t]*(?:;|=|,)', code):
+        out.add(m.group(1))
+    return out
+
+
+def _c2440_rhs_pointerish(rhs, ptrvars):
+    r = rhs.strip()
+    if not r:
+        return False
+    if r.startswith('&') or r.startswith('new ') or '->' in r:
+        return True
+    if re.match(r'^\([^()]*\*\)', r):
+        return True
+    if re.match(r'^[A-Za-z_]\w*$', r) and r in ptrvars:
+        return True
+    if r == 'this' or r.startswith('this->'):
+        return True
+    if re.match(r'^[gs]_[A-Za-z_]\w*$', r):
+        return True
+    return False
+
+
+def _fix_c2440_ptr_to_ulong(code):
+    """[#436] 族1：`unsigned long` 左值 ← 指针右值 ⇒ 右值补 `(unsigned long)`。
+
+    左值形态（按声明/文本判定，不认类名）：`unsigned long` 标量变量、其数组元素、
+    `LODWORD(...)`、`*((_DWORD *)...)`。右值按指针形态判定（&、cast-to-pointer、
+    `->`、已知指针变量）。
+    关闭：PAL3_DISABLE_436_PTR2UL=1。
+    """
+    if os.environ.get('PAL3_DISABLE_436_PTR2UL') == '1':
+        return code
+    ul_scalar = set(re.findall(r'(?m)^[ \t]*(?:unsigned long|_DWORD|ULONG)[ \t]+([A-Za-z_]\w*)[ \t]*(?:;|=|,)', code))
+    ul_ptr = set(re.findall(r'(?m)^[ \t]*(?:unsigned long|_DWORD|ULONG)[ \t]*\*+[ \t]*([A-Za-z_]\w*)[ \t]*(?:;|=|,)', code))
+    ul_arr = set(re.findall(r'(?m)^[ \t]*(?:unsigned long|_DWORD|ULONG)[ \t]+([A-Za-z_]\w*)[ \t]*\[', code))
+    ul_ptr |= ul_arr
+    ptrvars = _c2440_ptr_vars(code)
+    out = []
+    for line in code.split('\n'):
+        if '"' in line:
+            out.append(line)
+            continue
+        m = re.match(r'^(\s*)(.*?)\s*=\s*(.+?);(\s*)$', line)
+        if not m or line.lstrip().startswith(('if', 'while', 'for', 'return', '#')):
+            out.append(line); continue
+        lhs, rhs = m.group(2).strip(), m.group(3).strip()
+        if rhs.startswith('(unsigned long)'):
+            out.append(line); continue
+        lhs_ok = (lhs.startswith('LODWORD(')
+                  or re.match(r'^\*\(\s*\(\s*_DWORD\s*\*\s*\)', lhs)
+                  or (re.match(r'^([A-Za-z_]\w*)\s*\[', lhs) and re.match(r'^([A-Za-z_]\w*)\s*\[', lhs).group(1) in ul_ptr)
+                  or (re.match(r'^[A-Za-z_]\w*$', lhs) and lhs in ul_scalar))
+        if lhs_ok and _c2440_rhs_pointerish(rhs, ptrvars) and lhs.count('(') == lhs.count(')') and rhs.count('(') == rhs.count(')'):
+            line = f"{m.group(1)}{lhs} = (unsigned long)({rhs});{m.group(4)}"
+        out.append(line)
+    return '\n'.join(out)
+
+
+def _fix_c2440_numeric_to_ptr(code):
+    """[#436] 族2：指针变量/指针 cast ← 数值 ⇒ 补 `(T *)`（float 先经 `(unsigned long)`）。
+
+    B1 `(T *)<float>`（type cast 形）→ `(T *)(unsigned long)<float>`；
+    B2 `T *v; v = <int 形>` → `v = (T *)<int 形>`。
+    关闭：PAL3_DISABLE_436_NUM2PTR=1。
+    """
+    if os.environ.get('PAL3_DISABLE_436_NUM2PTR') == '1':
+        return code
+    ptype = {}
+    for t, v in re.findall(r'(?m)^[ \t]*([A-Za-z_]\w*(?:[ \t]+[A-Za-z_]\w*)*)[ \t]*\*+[ \t]*([A-Za-z_]\w*)[ \t]*(?:;|=|,)', code):
+        ptype[v] = t.strip() + ' *'
+    flt = set(re.findall(r'(?m)^[ \t]*float[ \t]+([A-Za-z_]\w*)[ \t]*(?:;|=|,)', code))
+    out = []
+    for line in code.split('\n'):
+        if '"' in line:
+            out.append(line)
+            continue
+        # B1: explicit cast to pointer whose operand starts numeric/float
+        line = re.sub(r'\(\s*([A-Za-z_]\w*(?:[ \t]+[A-Za-z_]\w*)*[ \t]*\*+)\s*\)\s*(?=(-?\d+\.\d+(?:[eE][-+]?\d+)?[fF]?|\d+[fF])\b)',
+                      r'(\1)(unsigned long)', line)
+        # B2: simple pointer var <- numeric expression
+        m = re.match(r'^(\s*)([A-Za-z_]\w*)\s*=\s*(.+?);(\s*)$', line)
+        if m and m.group(2) in ptype:
+            rhs = m.group(3).strip()
+            sum_ints = bool(re.match(r'^([A-Za-z_]\w*)\s*\+\s*([A-Za-z_]\w*)$', rhs)) and all(
+                g not in ptype for g in re.match(r'^([A-Za-z_]\w*)\s*\+\s*([A-Za-z_]\w*)$', rhs).groups())
+            if (rhs.startswith('(int)') or (re.match(r'^[A-Za-z_]\w*$', rhs) and rhs in flt) or sum_ints) and not rhs.startswith('(' + ptype[m.group(2)]):
+                if re.match(r'^[A-Za-z_]\w*$', rhs) and rhs in flt:
+                    line = f"{m.group(1)}{m.group(2)} = ({ptype[m.group(2)]})(unsigned long)({rhs});{m.group(4)}"
+                else:
+                    line = f"{m.group(1)}{m.group(2)} = ({ptype[m.group(2)]})({rhs});{m.group(4)}"
+        out.append(line)
+    return '\n'.join(out)
+
+
+
+
+def _fix_c2440_fnptr_name_cast(code):
+    """[#436] 族3：函数指针 cast 直接套在成员函数名上（C2440 from '' to fnptr）。
+
+    `(DLGPROC)CCBStageCam::StoreCurrentView` → `(DLGPROC)&CCBStageCam::StoreCurrentView`。
+    只认 cast 文本含 `__cdecl/__stdcall/__thiscall` 与 `(*` 的函数指针类型 + 紧跟
+    `Qualified::Name`；不碰普通对象指针 cast。关闭：PAL3_DISABLE_436_FNPTRADDR=1。
+    """
+    if os.environ.get('PAL3_DISABLE_436_FNPTRADDR') == '1':
+        return code
+    out = []
+    for line in code.split('\n'):
+        if '"' in line:
+            out.append(line)
+            continue
+        line = re.sub(r'(?<![\w)])\(([A-Za-z_]\w*)\)(?=[A-Za-z_]\w*::[A-Za-z_]\w*\s*[,)])',
+                      r'(\1)&', line)
+        # 复杂 fnptr cast：`(RET (*)(...))Cls::Method` → `(…)&Cls::Method`
+        line = re.sub(r'(\([^()]*\(\s*\*[^()]*\)[^()]*\))(?=[A-Za-z_]\w*::[A-Za-z_]\w*)',
+                      r'\1&', line)
+        out.append(line)
+    return '\n'.join(out)
+
+
+def _fix_c2440_deref_to_ptr(code):
+    """[#436] 族4：指针变量 ← 解引用/整型 cast 表达式 ⇒ 补 `(T *)`。
+
+    `NPC *v; v = *((_DWORD *)p + 1);` → `v = (NPC *)(*((_DWORD *)p + 1));`
+    只对「本函数内声明为指针的简单变量 + RHS 以 `*`/`((` 开头的表达式」生效。
+    关闭：PAL3_DISABLE_436_DEREFPTR=1。
+    """
+    if os.environ.get('PAL3_DISABLE_436_DEREFPTR') == '1':
+        return code
+    ptype = {}
+    for t, v in re.findall(r'(?m)^[ \t]*([A-Za-z_]\w*(?:[ \t]+[A-Za-z_]\w*)*)[ \t]*\*+[ \t]*([A-Za-z_]\w*)[ \t]*(?:;|=|,)', code):
+        ptype[v] = t.strip() + ' *'
+    out = []
+    for line in code.split('\n'):
+        if '"' in line:
+            out.append(line)
+            continue
+        m = re.match(r'^(\s*)([A-Za-z_]\w*)\s*=\s*(.+?);(\s*)$', line)
+        if m and m.group(2) in ptype:
+            rhs = m.group(3).strip()
+            if re.match(r'^\*\s*\(\s*\(\s*(?:_DWORD|unsigned long|DWORD)\s*\*\s*\)', rhs) and not rhs.startswith('(' + ptype[m.group(2)]):
+                line = f"{m.group(1)}{m.group(2)} = ({ptype[m.group(2)]})({rhs});{m.group(4)}"
+        out.append(line)
+    return '\n'.join(out)
+
+
+
+
+def _fix_c2440_cast_float_lvalue_ptr(code):
+    """[#436] 族5：`(T *)((T *)floatLvalue)` ⇒ `(T *)(unsigned long)(floatLvalue)`。
+
+    依据：`((UIWnd *)((UIWnd *)pTargetPos[1]))` 内层是 lvalue→指针直接 cast（float→T* 非法）；
+    PAL3 原码该槽存的是整数/指针位型。关闭：PAL3_DISABLE_436_FLOATPTR=1。
+    """
+    if os.environ.get('PAL3_DISABLE_436_FLOATPTR') == '1':
+        return code
+    out = []
+    for line in code.split('\n'):
+        if '"' in line:
+            out.append(line)
+            continue
+        line = re.sub(r'\(([A-Za-z_]\w*) \*\)\(\(\1 \*\)([A-Za-z_]\w*\[[^\]]+\])\)',
+                      r'(\1 *)(unsigned long)(\2)', line)
+        out.append(line)
+    return '\n'.join(out)
+
+
+def _fix_c2440_int_cast_before_ptr(code):
+    """[#436] 族6：`= (int)(T *)X` 当左值是指针 ⇒ 去掉外层 (int)。
+
+    依据：`*(int **)(...) = (int)(int *)99`（SaleUI）外层 int 让右值降为 int；
+    目标槽是 4B 指针槽，保留 `(T *)X` 即可。关闭：PAL3_DISABLE_436_INTPTR=1。
+    """
+    if os.environ.get('PAL3_DISABLE_436_INTPTR') == '1':
+        return code
+    out = []
+    for line in code.split('\n'):
+        if '"' in line or '\t' in line:
+            out.append(line); continue
+        if re.search(r'\*\([^()]*\*\*\)', line):
+            line = re.sub(r'= \(int\)\(([A-Za-z_]\w*) \*\)', r'= (\1 *)', line)
+        out.append(line)
+    return '\n'.join(out)
+
+
+
+
+def _fix_c2440_fnptr_pmf_address(code):
+    """[#436] 族7：`(DLGPROC)&Cls::Method` ⇒ `(DLGPROC)_PmfToInt(&Cls::Method)`。
+
+    依据：`(GLGPROC)`/含 `(*` 的静态函数指针 cast 不能直接吃 thiscall 成员指针
+    （C2440：无转换上下文）；`_PmfToInt` 以 union 做位型中转，MSVC6 实测可编译，
+    `(整数)→函数指针` 的 C 风格 cast 在 VC6 合法。仅认 `Cls::Name`（无尾 `(`）。
+    关闭：PAL3_DISABLE_436_PMFADDR=1。
+    """
+    if os.environ.get('PAL3_DISABLE_436_PMFADDR') == '1':
+        return code
+    out = []
+    for line in code.split('\n'):
+        if '"' in line:
+            out.append(line); continue
+        line = re.sub(
+            r'\(([A-Za-z_]\w*)\)&([A-Za-z_]\w*::[A-Za-z_]\w*)(?!\s*\()',
+            r'(\1)_PmfToInt(&\2)', line)
+        out.append(line)
+    return '\n'.join(out)
+
+
 def run(code, ctx):
     import os as _os429
     code = _run_inner(code, ctx)
@@ -3795,4 +4005,12 @@ def run(code, ctx):
         code = _fix_c2440_ulong_slots(code)
         code = _fix_c2440_ptr_from_int(code)
         code = _fix_ptr_int_compare_families(code)
+    if _os429.environ.get('PAL3_DISABLE_436_C2440') != '1':
+        code = _fix_c2440_ptr_to_ulong(code)
+        code = _fix_c2440_numeric_to_ptr(code)
+        code = _fix_c2440_fnptr_name_cast(code)
+        code = _fix_c2440_deref_to_ptr(code)
+        code = _fix_c2440_cast_float_lvalue_ptr(code)
+        code = _fix_c2440_int_cast_before_ptr(code)
+        code = _fix_c2440_fnptr_pmf_address(code)
     return code

@@ -55,11 +55,11 @@
   },
   "0x0042fde0": {
    "name": "ReadSectionAsInt",
-   "source": "| 签名缺参批量 2026-10-06：ret 16/4=4 参 vs 签名 2——补 2 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）",
-   "evidence_level": "unverified",
+   "source": "| #438：0x42FE58/0x42FE7A ret 0x10 ⇒ 4 栈参；成员定义 this 隐式 thiscall，旧 cdecl 计数错位致 C2660。 | 旧记录：签名缺参批量 2026-10-06：ret 16/4=4 参 vs 签名 2——补 2 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）",
+   "evidence_level": "A",
    "sig_model": {
     "return": "bool",
-    "cc": "cdecl",
+    "cc": "thiscall",
     "params": [
      {
       "type": "char *",
@@ -79,7 +79,7 @@
      }
     ],
     "varargs": false,
-    "pending": true
+    "pending": false
    },
    "sig_note": "2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, 待RET判据+IDB类型逐条定谳。2026-11-18 mangle硬真值全量定谳(ReadSectionAsInt): int(?_"
   },
