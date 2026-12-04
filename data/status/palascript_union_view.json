@@ -1,0 +1,1573 @@
+{
+ "generated_at": "2026-12-05T02:05:00+08:00",
+ "owner": "g_palScript",
+ "base": "0x00c10968",
+ "binary_size": 2176,
+ "union_extent": {
+  "start": 396,
+  "end": 1292
+ },
+ "counts": {
+  "aliases": 153,
+  "modeled": 127,
+  "in_union": 127
+ },
+ "a_level_evidence": [
+  {
+   "alias": "g_nActiveRoleIndex",
+   "addr": "0x00c10cc8",
+   "insn": "0x004092CA 89 1D C8 0C C1 00 mov DWORD PTR ds:0xc10cc8,ebx"
+  },
+  {
+   "alias": "g_bParticleSlhtInitFlag",
+   "addr": "0x00c10cbc",
+   "insn": "0x00408FE7 8B 0D BC 0C C1 00 mov ecx,DWORD PTR ds:0xc10cbc"
+  },
+  {
+   "alias": "g_pathFinder",
+   "addr": "0x00c10df0",
+   "insn": "ctor thunk 0x4117A0 -> 0x408390 writes vtable 0x56A6D0; RoleSystem::PathFollowUpdate 0x413CD0 calls via instance base"
+  }
+ ],
+ "view": {
+  "union_member": "m_RoleSlotArray@0x18C",
+  "variant": "role_slot_alias_view",
+  "fields": 127
+ },
+ "aliases": [
+  {
+   "alias": "dword_C1096C",
+   "addr": "0x00c1096c",
+   "offset": "0x4",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C109F0",
+   "addr": "0x00c109f0",
+   "offset": "0x88",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "byte_C10A0E",
+   "addr": "0x00c10a0e",
+   "offset": "0xa6",
+   "alias_type": "char",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C10A1C",
+   "addr": "0x00c10a1c",
+   "offset": "0xb4",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C10A20",
+   "addr": "0x00c10a20",
+   "offset": "0xb8",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C10A28",
+   "addr": "0x00c10a28",
+   "offset": "0xc0",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C10A38",
+   "addr": "0x00c10a38",
+   "offset": "0xd0",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C10A48",
+   "addr": "0x00c10a48",
+   "offset": "0xe0",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C10A4C",
+   "addr": "0x00c10a4c",
+   "offset": "0xe4",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C10A50",
+   "addr": "0x00c10a50",
+   "offset": "0xe8",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C10A70",
+   "addr": "0x00c10a70",
+   "offset": "0x108",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C10A78",
+   "addr": "0x00c10a78",
+   "offset": "0x110",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C10A88",
+   "addr": "0x00c10a88",
+   "offset": "0x120",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C10A98",
+   "addr": "0x00c10a98",
+   "offset": "0x130",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C10A9C",
+   "addr": "0x00c10a9c",
+   "offset": "0x134",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C10AA8",
+   "addr": "0x00c10aa8",
+   "offset": "0x140",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C10AAC",
+   "addr": "0x00c10aac",
+   "offset": "0x144",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C10AB0",
+   "addr": "0x00c10ab0",
+   "offset": "0x148",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C10AB8",
+   "addr": "0x00c10ab8",
+   "offset": "0x150",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C10ABC",
+   "addr": "0x00c10abc",
+   "offset": "0x154",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C10AC0",
+   "addr": "0x00c10ac0",
+   "offset": "0x158",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C10ACC",
+   "addr": "0x00c10acc",
+   "offset": "0x164",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C10AD0",
+   "addr": "0x00c10ad0",
+   "offset": "0x168",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C10AE8",
+   "addr": "0x00c10ae8",
+   "offset": "0x180",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C10AEC",
+   "addr": "0x00c10aec",
+   "offset": "0x184",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C10AF0",
+   "addr": "0x00c10af0",
+   "offset": "0x188",
+   "alias_type": "unsigned int",
+   "modeled": null,
+   "in_union": false,
+   "path": null,
+   "gap_reason": "在 union 外，需顶层成员（本卡未加）"
+  },
+  {
+   "alias": "dword_C10AF8",
+   "addr": "0x00c10af8",
+   "offset": "0x190",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x04",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x04",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10AFC",
+   "addr": "0x00c10afc",
+   "offset": "0x194",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x08",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x08",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B00",
+   "addr": "0x00c10b00",
+   "offset": "0x198",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x0c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x0c",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B08",
+   "addr": "0x00c10b08",
+   "offset": "0x1a0",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x14",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x14",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B0C",
+   "addr": "0x00c10b0c",
+   "offset": "0x1a4",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x18",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x18",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B10",
+   "addr": "0x00c10b10",
+   "offset": "0x1a8",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x1c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x1c",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B18",
+   "addr": "0x00c10b18",
+   "offset": "0x1b0",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x24",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x24",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B1C",
+   "addr": "0x00c10b1c",
+   "offset": "0x1b4",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x28",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x28",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B20",
+   "addr": "0x00c10b20",
+   "offset": "0x1b8",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x2c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x2c",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B28",
+   "addr": "0x00c10b28",
+   "offset": "0x1c0",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x34",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x34",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B2C",
+   "addr": "0x00c10b2c",
+   "offset": "0x1c4",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x38",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x38",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B30",
+   "addr": "0x00c10b30",
+   "offset": "0x1c8",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x3c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x3c",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B38",
+   "addr": "0x00c10b38",
+   "offset": "0x1d0",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x44",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x44",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B3C",
+   "addr": "0x00c10b3c",
+   "offset": "0x1d4",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x48",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x48",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B40",
+   "addr": "0x00c10b40",
+   "offset": "0x1d8",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x4c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x4c",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B48",
+   "addr": "0x00c10b48",
+   "offset": "0x1e0",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x54",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x54",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B4C",
+   "addr": "0x00c10b4c",
+   "offset": "0x1e4",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x58",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x58",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B50",
+   "addr": "0x00c10b50",
+   "offset": "0x1e8",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x5c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x5c",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B58",
+   "addr": "0x00c10b58",
+   "offset": "0x1f0",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x64",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x64",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B5C",
+   "addr": "0x00c10b5c",
+   "offset": "0x1f4",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x68",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x68",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B60",
+   "addr": "0x00c10b60",
+   "offset": "0x1f8",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x6c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x6c",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B68",
+   "addr": "0x00c10b68",
+   "offset": "0x200",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x74",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x74",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B6C",
+   "addr": "0x00c10b6c",
+   "offset": "0x204",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x78",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x78",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B70",
+   "addr": "0x00c10b70",
+   "offset": "0x208",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x7c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x7c",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B78",
+   "addr": "0x00c10b78",
+   "offset": "0x210",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x84",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x84",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B7C",
+   "addr": "0x00c10b7c",
+   "offset": "0x214",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x88",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x88",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B80",
+   "addr": "0x00c10b80",
+   "offset": "0x218",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x8c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x8c",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B88",
+   "addr": "0x00c10b88",
+   "offset": "0x220",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x94",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x94",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B8C",
+   "addr": "0x00c10b8c",
+   "offset": "0x224",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x98",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x98",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B90",
+   "addr": "0x00c10b90",
+   "offset": "0x228",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x9c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x9c",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B98",
+   "addr": "0x00c10b98",
+   "offset": "0x230",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0xa4",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0xa4",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10B9C",
+   "addr": "0x00c10b9c",
+   "offset": "0x234",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0xa8",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0xa8",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10BA0",
+   "addr": "0x00c10ba0",
+   "offset": "0x238",
+   "alias_type": "int",
+   "modeled": "m_unk_0xac",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0xac",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10BA4",
+   "addr": "0x00c10ba4",
+   "offset": "0x23c",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0xb0",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0xb0",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10BA8",
+   "addr": "0x00c10ba8",
+   "offset": "0x240",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0xb4",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0xb4",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10BAC",
+   "addr": "0x00c10bac",
+   "offset": "0x244",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0xb8",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0xb8",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10BB0",
+   "addr": "0x00c10bb0",
+   "offset": "0x248",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0xbc",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0xbc",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10BB4",
+   "addr": "0x00c10bb4",
+   "offset": "0x24c",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0xc0",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0xc0",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10BB8",
+   "addr": "0x00c10bb8",
+   "offset": "0x250",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0xc4",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0xc4",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10BBC",
+   "addr": "0x00c10bbc",
+   "offset": "0x254",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0xc8",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0xc8",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10BC0",
+   "addr": "0x00c10bc0",
+   "offset": "0x258",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0xcc",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0xcc",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10BC4",
+   "addr": "0x00c10bc4",
+   "offset": "0x25c",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0xd0",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0xd0",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10BC8",
+   "addr": "0x00c10bc8",
+   "offset": "0x260",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0xd4",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0xd4",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10BCC",
+   "addr": "0x00c10bcc",
+   "offset": "0x264",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0xd8",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0xd8",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10BD0",
+   "addr": "0x00c10bd0",
+   "offset": "0x268",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0xdc",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0xdc",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10BD4",
+   "addr": "0x00c10bd4",
+   "offset": "0x26c",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0xe0",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0xe0",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10BD8",
+   "addr": "0x00c10bd8",
+   "offset": "0x270",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0xe4",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0xe4",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10BDC",
+   "addr": "0x00c10bdc",
+   "offset": "0x274",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0xe8",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0xe8",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10BE0",
+   "addr": "0x00c10be0",
+   "offset": "0x278",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0xec",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0xec",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10BE4",
+   "addr": "0x00c10be4",
+   "offset": "0x27c",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0xf0",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0xf0",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10BE8",
+   "addr": "0x00c10be8",
+   "offset": "0x280",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0xf4",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0xf4",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10BEC",
+   "addr": "0x00c10bec",
+   "offset": "0x284",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0xf8",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0xf8",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10BF0",
+   "addr": "0x00c10bf0",
+   "offset": "0x288",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0xfc",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0xfc",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10BF4",
+   "addr": "0x00c10bf4",
+   "offset": "0x28c",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x100",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x100",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10BF8",
+   "addr": "0x00c10bf8",
+   "offset": "0x290",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x104",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x104",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10BFC",
+   "addr": "0x00c10bfc",
+   "offset": "0x294",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x108",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x108",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C00",
+   "addr": "0x00c10c00",
+   "offset": "0x298",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x10c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x10c",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C04",
+   "addr": "0x00c10c04",
+   "offset": "0x29c",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x110",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x110",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C08",
+   "addr": "0x00c10c08",
+   "offset": "0x2a0",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x114",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x114",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C0C",
+   "addr": "0x00c10c0c",
+   "offset": "0x2a4",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x118",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x118",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C10",
+   "addr": "0x00c10c10",
+   "offset": "0x2a8",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x11c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x11c",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C14",
+   "addr": "0x00c10c14",
+   "offset": "0x2ac",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x120",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x120",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C18",
+   "addr": "0x00c10c18",
+   "offset": "0x2b0",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x124",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x124",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C1C",
+   "addr": "0x00c10c1c",
+   "offset": "0x2b4",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x128",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x128",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C20",
+   "addr": "0x00c10c20",
+   "offset": "0x2b8",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x12c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x12c",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C24",
+   "addr": "0x00c10c24",
+   "offset": "0x2bc",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x130",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x130",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C28",
+   "addr": "0x00c10c28",
+   "offset": "0x2c0",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x134",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x134",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C2C",
+   "addr": "0x00c10c2c",
+   "offset": "0x2c4",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x138",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x138",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C30",
+   "addr": "0x00c10c30",
+   "offset": "0x2c8",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x13c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x13c",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C34",
+   "addr": "0x00c10c34",
+   "offset": "0x2cc",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x140",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x140",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C38",
+   "addr": "0x00c10c38",
+   "offset": "0x2d0",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x144",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x144",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C3C",
+   "addr": "0x00c10c3c",
+   "offset": "0x2d4",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x148",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x148",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C40",
+   "addr": "0x00c10c40",
+   "offset": "0x2d8",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x14c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x14c",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C44",
+   "addr": "0x00c10c44",
+   "offset": "0x2dc",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x150",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x150",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C48",
+   "addr": "0x00c10c48",
+   "offset": "0x2e0",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x154",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x154",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C4C",
+   "addr": "0x00c10c4c",
+   "offset": "0x2e4",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x158",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x158",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C50",
+   "addr": "0x00c10c50",
+   "offset": "0x2e8",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x15c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x15c",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C54",
+   "addr": "0x00c10c54",
+   "offset": "0x2ec",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x160",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x160",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C58",
+   "addr": "0x00c10c58",
+   "offset": "0x2f0",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x164",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x164",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C5C",
+   "addr": "0x00c10c5c",
+   "offset": "0x2f4",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x168",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x168",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C60",
+   "addr": "0x00c10c60",
+   "offset": "0x2f8",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x16c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x16c",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C64",
+   "addr": "0x00c10c64",
+   "offset": "0x2fc",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x170",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x170",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C68",
+   "addr": "0x00c10c68",
+   "offset": "0x300",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x174",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x174",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C6C",
+   "addr": "0x00c10c6c",
+   "offset": "0x304",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x178",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x178",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C70",
+   "addr": "0x00c10c70",
+   "offset": "0x308",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x17c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x17c",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C74",
+   "addr": "0x00c10c74",
+   "offset": "0x30c",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x180",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x180",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C78",
+   "addr": "0x00c10c78",
+   "offset": "0x310",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x184",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x184",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C7C",
+   "addr": "0x00c10c7c",
+   "offset": "0x314",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x188",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x188",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C80",
+   "addr": "0x00c10c80",
+   "offset": "0x318",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x18c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x18c",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C84",
+   "addr": "0x00c10c84",
+   "offset": "0x31c",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x190",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x190",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C88",
+   "addr": "0x00c10c88",
+   "offset": "0x320",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x194",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x194",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10C8C",
+   "addr": "0x00c10c8c",
+   "offset": "0x324",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x198",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x198",
+   "gap_reason": null
+  },
+  {
+   "alias": "g_bParticleSlhtInitFlag",
+   "addr": "0x00c10cbc",
+   "offset": "0x354",
+   "alias_type": "unsigned int",
+   "modeled": "m_bParticleSlhtInitFlag",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_bParticleSlhtInitFlag",
+   "gap_reason": null
+  },
+  {
+   "alias": "g_bPartyFormationFlag",
+   "addr": "0x00c10cc0",
+   "offset": "0x358",
+   "alias_type": "char",
+   "modeled": "m_bPartyFormationFlag",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_bPartyFormationFlag",
+   "gap_reason": null
+  },
+  {
+   "alias": "byte_C10CC1",
+   "addr": "0x00c10cc1",
+   "offset": "0x359",
+   "alias_type": "char",
+   "modeled": "m_unk_0x1cd",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x1cd",
+   "gap_reason": null
+  },
+  {
+   "alias": "g_nPrevActiveRoleIndex",
+   "addr": "0x00c10cc4",
+   "offset": "0x35c",
+   "alias_type": "unsigned int",
+   "modeled": "m_nPrevActiveRoleIndex",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_nPrevActiveRoleIndex",
+   "gap_reason": null
+  },
+  {
+   "alias": "g_nActiveRoleIndex",
+   "addr": "0x00c10cc8",
+   "offset": "0x360",
+   "alias_type": "unsigned int",
+   "modeled": "m_nActiveRoleIndex",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_nActiveRoleIndex",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10CD0",
+   "addr": "0x00c10cd0",
+   "offset": "0x368",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x1dc",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x1dc",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10CD4",
+   "addr": "0x00c10cd4",
+   "offset": "0x36c",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x1e0",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x1e0",
+   "gap_reason": null
+  },
+  {
+   "alias": "unk_C10D38",
+   "addr": "0x00c10d38",
+   "offset": "0x3d0",
+   "alias_type": "int",
+   "modeled": "m_unk_0x244",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x244",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10D40",
+   "addr": "0x00c10d40",
+   "offset": "0x3d8",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x24c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x24c",
+   "gap_reason": null
+  },
+  {
+   "alias": "flt_C10D44",
+   "addr": "0x00c10d44",
+   "offset": "0x3dc",
+   "alias_type": "float",
+   "modeled": "m_unk_0x250",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x250",
+   "gap_reason": null
+  },
+  {
+   "alias": "g_fRoleMoveSpeedThreshold",
+   "addr": "0x00c10d48",
+   "offset": "0x3e0",
+   "alias_type": "float",
+   "modeled": "m_fRoleMoveSpeedThreshold",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_fRoleMoveSpeedThreshold",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10D50",
+   "addr": "0x00c10d50",
+   "offset": "0x3e8",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x25c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x25c",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10D54",
+   "addr": "0x00c10d54",
+   "offset": "0x3ec",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x260",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x260",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10D58",
+   "addr": "0x00c10d58",
+   "offset": "0x3f0",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x264",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x264",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10D5C",
+   "addr": "0x00c10d5c",
+   "offset": "0x3f4",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x268",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x268",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10D60",
+   "addr": "0x00c10d60",
+   "offset": "0x3f8",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x26c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x26c",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10D64",
+   "addr": "0x00c10d64",
+   "offset": "0x3fc",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x270",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x270",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10D68",
+   "addr": "0x00c10d68",
+   "offset": "0x400",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x274",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x274",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10D6C",
+   "addr": "0x00c10d6c",
+   "offset": "0x404",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x278",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x278",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10D70",
+   "addr": "0x00c10d70",
+   "offset": "0x408",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x27c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x27c",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10D74",
+   "addr": "0x00c10d74",
+   "offset": "0x40c",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x280",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x280",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10D78",
+   "addr": "0x00c10d78",
+   "offset": "0x410",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x284",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x284",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10D7C",
+   "addr": "0x00c10d7c",
+   "offset": "0x414",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x288",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x288",
+   "gap_reason": null
+  },
+  {
+   "alias": "byte_C10D80",
+   "addr": "0x00c10d80",
+   "offset": "0x418",
+   "alias_type": "char",
+   "modeled": "m_unk_0x28c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x28c",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10D88",
+   "addr": "0x00c10d88",
+   "offset": "0x420",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x294",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x294",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10D8C",
+   "addr": "0x00c10d8c",
+   "offset": "0x424",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x298",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x298",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10D90",
+   "addr": "0x00c10d90",
+   "offset": "0x428",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x29c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x29c",
+   "gap_reason": null
+  },
+  {
+   "alias": "byte_C10D94",
+   "addr": "0x00c10d94",
+   "offset": "0x42c",
+   "alias_type": "char",
+   "modeled": "m_unk_0x2a0",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x2a0",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10D98",
+   "addr": "0x00c10d98",
+   "offset": "0x430",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x2a4",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x2a4",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10D9C",
+   "addr": "0x00c10d9c",
+   "offset": "0x434",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x2a8",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x2a8",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10DA0",
+   "addr": "0x00c10da0",
+   "offset": "0x438",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x2ac",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x2ac",
+   "gap_reason": null
+  },
+  {
+   "alias": "byte_C10DA4",
+   "addr": "0x00c10da4",
+   "offset": "0x43c",
+   "alias_type": "char",
+   "modeled": "m_unk_0x2b0",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x2b0",
+   "gap_reason": null
+  },
+  {
+   "alias": "g_pathFinder",
+   "addr": "0x00c10df0",
+   "offset": "0x488",
+   "alias_type": "AStarPathFinder",
+   "modeled": "m_pathFinder",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_pathFinder",
+   "gap_reason": null
+  },
+  {
+   "alias": "byte_C10E2C",
+   "addr": "0x00c10e2c",
+   "offset": "0x4c4",
+   "alias_type": "char",
+   "modeled": "m_unk_0x338",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x338",
+   "gap_reason": null
+  },
+  {
+   "alias": "dword_C10E50",
+   "addr": "0x00c10e50",
+   "offset": "0x4e8",
+   "alias_type": "unsigned int",
+   "modeled": "m_unk_0x35c",
+   "in_union": true,
+   "path": "g_palScript.m_RoleSlotArray.role_slot_alias_view.m_unk_0x35c",
+   "gap_reason": null
+  }
+ ],
+ "union_view_warnings": {
+  "before": 305,
+  "after": 178
+ }
+}
