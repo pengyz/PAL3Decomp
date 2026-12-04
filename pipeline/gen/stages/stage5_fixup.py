@@ -2069,6 +2069,46 @@ def _fix_line_todo_member_call(line):
         m.group(1), m.group(2), m.group(4), m.group(2), m.group(3))
 
 
+def _fix_stale_pointer_lvar(code):
+    """[#408] Hex-Rays 在 union 双视图注解后仍把局部判成整数指针（如 `_DWORD *v36`），
+    但其唯一赋值来自 `...dword[N]`（unsigned int）且无解引用/取址/成员访问 ⇒ 是
+    反编译器的 lvar 类型残留，不是位面语义。把声明改成 `unsigned int`，恢复合法 C。
+    只认「单赋值 + 右值 dword 视图 + 无指针用法」，不做按名/按函数特判。
+    """
+    import os as _os408
+    if _os408.environ.get('PAL3_DISABLE_408_STALE_LVAR'):
+        return code
+    cands = {}
+    for m in re.finditer(
+            r'(?m)^(\s*)(?:unsigned long|_DWORD|ULONG)\s*\*\s*(v\d+)\s*;([^\n]*)',
+            code):
+        cands.setdefault(m.group(2), []).append(m)
+    if not cands:
+        return code
+    for name, decls in list(cands.items()):
+        if len(decls) != 1:
+            continue
+        assigns = [m for m in re.finditer(
+            r'(?m)^\s*%s\s*=\s*([^;\n]+);' % re.escape(name), code)
+            if not re.match(r'\s*=', code[m.end(1):m.end(1) + 2])]
+        if len(assigns) != 1:
+            continue
+        rhs = assigns[0].group(1)
+        if '.dword[' not in rhs:
+            continue
+        body_wo = code.replace(decls[0].group(0), '').replace(assigns[0].group(0), '')
+        if re.search(r'(?<![\w.>])\*\s*%s\b|\b%s\s*->|&\s*%s\b' % (
+                re.escape(name), re.escape(name), re.escape(name)), body_wo):
+            continue
+        d = decls[0]
+        indent = d.group(1)
+        comment = d.group(3) or ''
+        code = code.replace(d.group(0),
+            '%sunsigned int %s;%s // [#408] Hex-Rays stale pointer lvar (union dword view)' % (
+                indent, name, comment))
+    return code
+
+
 def _fix_c2440_casts(code, ctx):
     """Insert explicit casts where Hex-Rays relies on implicit pointer
     conversions MSVC6 rejects (C2440).
@@ -2122,8 +2162,24 @@ def _fix_c2440_casts(code, ctx):
             line = _fix_line_uint_minus_ptr(line, ctx)
         line = _fix_line_pmf_int_cast(line, vt, ctx, _pmf_vars, _int_vars)
         line = _fix_line_addr_of_member_call(line)
+        line = _fix_line_dword_signed_compare(line)
         out.append(line)
     return '\n'.join(out)
+
+_DWORD_SIGNED_CMP_RE = re.compile(
+    r'\*\(\s*_DWORD\s*\*\s*\)\s*\(([^()]*(?:\([^()]*\))?[^()]*&this\[\d+\][\w\.\[\]]*)\)\s*(>=|<=|>|<)\s*0(?!\w)')
+
+
+def _fix_line_dword_signed_compare(line):
+    """[#406] `*(_DWORD *)&this[N].x >0` 归一为有符号比较。
+
+    依据：真值 `GetItemData@0x43f650`=`jg`、`GetLockedSel@0x43f590`=`jle`，
+    生成端 `_DWORD`（unsigned）产生 `jbe/jg` 的无符号形；仅在 `this[N].x`
+    形（未注解成员的 HEXRAYS 数组索引访问）上加 `(int)`，其余不动。
+    """
+    def _repl(m):
+        return '(int)(*(_DWORD *)(%s)) %s0' % (m.group(1), m.group(2))
+    return _DWORD_SIGNED_CMP_RE.sub(_repl, line)
 
 def _fix_ulong_uint_cast(code):
     """Add explicit casts for unsigned long* → unsigned int* conversions.
@@ -2797,6 +2853,7 @@ def _run_inner(code, ctx):
     # C2440 cast insertion: pointer RHS into DWORD slots + ptr/ptr sign
     code = _fix_singleton_byvalue_decls(code)
     code = _fix_c2440_casts(code, ctx)
+    code = _fix_stale_pointer_lvar(code)
     # [#354] PtrArray 对象被当数组基址（C2784 std::operator+ 模板残留）→ .m_pData
     code = _fix_ptrarray_member_arith(code)
 

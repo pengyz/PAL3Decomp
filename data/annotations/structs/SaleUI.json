@@ -25,8 +25,19 @@
   },
   "0x150": {
    "name": "m_unk_0x150_view",
-   "type": "unsigned char[40]",
-   "source": "ctor ??0SaleUI(0x45A7B0) site 0x45A805–0x45A830 写 0x150/0x154/0x160..0x170(byte)/0x174(=11.0f)；[2026-11-26 21:35 语料契约] 该成员名对齐当前 decomp 语料引用名（上一轮 export 以 union 双视图渲染后语料只引用此名），类型仍取池/清跨度证据",
+   "type": {
+    "union": [
+     {
+      "type": "unsigned char[40]",
+      "name": "raw"
+     },
+     {
+      "type": "unsigned int[10]",
+      "name": "dword"
+     }
+    ]
+   },
+   "source": "dword 读 *( _DWORD *)&m_unk_0x150_view[20] (SaleUI.cpp:740/8954/9263)；byte 访问 original/PAL3.exe.asm:410712 mov al,[esi+158h]、:466778 mov dl,[esi+153h]",
    "evidence_level": "A",
    "span_bytes": 40
   },
@@ -99,8 +110,19 @@
   },
   "0x668c": {
    "name": "m_unk_0x668c",
-   "type": "unsigned char[104]",
-   "source": "相邻池空隙",
+   "type": {
+    "union": [
+     {
+      "type": "unsigned char[104]",
+      "name": "raw"
+     },
+     {
+      "type": "unsigned int[26]",
+      "name": "dword"
+     }
+    ]
+   },
+   "source": "dword 访问 original/PAL3.exe.asm:141696 mov [eax+esi+668Ch],ecx、:141701 mov edx,[edx+esi+668Ch]；按 16B 步长记录块；byte 视图 raw 保留",
    "evidence_level": "A",
    "span_bytes": 104
   },
@@ -175,8 +197,19 @@
   "0x16d00": {
    "name": "m_inputSlotStates",
    "name_note": "#395 正名 m_unk_0x16d00->m_inputSlotStates：0x45AA3F 889e006d0100 mov BYTE PTR [esi+0x16d00],bl；HandleInput 以 nInputID 索引 [24*n+36]/[4*n+36]，[32]/[156] 指针槽",
-   "type": "unsigned char[176]",
-   "source": "ctor ??0SaleUI(0x45A7B0) site 0x45AA3C–0x45AA5E 写 0x16D00/0x16D1F/0x16D20/0x16D9C/0x16DA0；0x16D01/0x16D24/0x16DA4 三处清零",
+   "type": {
+    "union": [
+     {
+      "type": "unsigned char[176]",
+      "name": "raw"
+     },
+     {
+      "type": "unsigned int[44]",
+      "name": "dword"
+     }
+    ]
+   },
+   "source": "byte 写 original/PAL3.exe.asm:141156 mov [esi+16D00h],bl；dword 读 :141464 mov eax,[esi+16D9Ch]、:141482 mov eax,[esi+16DA0h]",
    "evidence_level": "A",
    "span_bytes": 176
   },
