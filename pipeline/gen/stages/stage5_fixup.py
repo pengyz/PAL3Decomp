@@ -3674,6 +3674,84 @@ def _ptr_int_compare_vars(code):
     return ptr
 
 
+def _fix_raw_newline_in_strings(code: str) -> str:
+    """#435: 生成串字面量里的真实换行转义成 \\n（C2001 根因）。
+
+    decomp 文本里字符串常量含裸换行时，codegen 原样落盘会让 MSVC 报 C2001。
+    只处理双引号串内部（转义感知），不改串外文本。
+    """
+    if not os.environ.get('PAL3_ENABLE_435_STRNL'):
+        return code
+    out = []
+    i = 0
+    in_str = False
+    while i < len(code):
+        ch = code[i]
+        if ch == '"' and (i == 0 or code[i-1] != '\\'):
+            in_str = not in_str
+            out.append(ch)
+        elif in_str and ch == '\n':
+            out.append('\\n')
+        elif in_str and ch == '\r':
+            out.append('\\r')
+        else:
+            out.append(ch)
+        i += 1
+    return ''.join(out)
+
+
+def _fix_c2440_ulong_slots(code: str) -> str:
+    """#435 F1: DWORD 槽（LODWORD/`*(_DWORD*)`/DWORD 数组元素）左值 ← 指针右值时补 `(unsigned long)`。
+
+    依据：PAL3 里这些槽原样存的是 32 位指针值（如 m_vecFiveLineup[0].x 与
+    gbLoadLightFile 返回值同槽），decomp 槽位语义即 `unsigned long`；
+    只认 LHS 形态 + RHS 指针形态，不认类名/函数名。
+    """
+    if not os.environ.get('PAL3_ENABLE_435_ULONGSLOT'):
+        return code
+    import re as _re
+    dw = set(_re.findall(r'\b(?:_DWORD|unsigned long)\s+\*?\s*(\w+)\s*(?:\[|;|=|,)', code))
+    ptr = set(_re.findall(r'\b[A-Za-z_]\w*\s*\*+\s*([A-Za-z_]\w*)\s*(?:\[|;|=|,|\))', code))
+    out = []
+    for line in code.splitlines():
+        m = _re.match(r'^(\s*)(.*?)\s*=\s*(.+?);(\s*)$', line)
+        if m and not line.lstrip().startswith(('if', 'while', 'for', 'return')):
+            lhs, rhs = m.group(2).strip(), m.group(3).strip()
+            lhs_ok = (lhs.startswith('LODWORD(') or _re.match(r'^\*\(\s*\(\s*_DWORD\s*\*\s*\)', lhs)
+                      or (lhs.split('[')[0].strip() in dw and '[' in lhs))
+            rhs_ptr = ('->' in rhs or rhs.startswith('&') or _re.match(r'^\w+\s*\(', rhs)
+                       or any(_re.match(r'(this->)?' + _re.escape(v) + r'$', rhs.strip()) for v in ptr))
+            balanced = rhs.count('(') == rhs.count(')') and lhs.count('(') == lhs.count(')')
+            if lhs_ok and rhs_ptr and balanced and not rhs.startswith('(unsigned long)'):
+                line = f"{m.group(1)}{lhs} = (unsigned long)({rhs});{m.group(4)}"
+        out.append(line)
+    return '\n'.join(out) + ('\n' if code.endswith('\n') else '')
+
+
+def _fix_c2440_ptr_from_int(code: str) -> str:
+    """#435 F2: `T *v; v = <整数形表达式>` ⇒ `v = (T *)<expr>`。
+
+    依据：decomp 里 v 是指针变量，但 RHS 是整数运算（地址算术）或 `(int)` 强转，
+    MSVC 报 C2440 int→T*；只对「本函数内声明为指针的简单变量」生效，不认类名。
+    """
+    if not os.environ.get('PAL3_ENABLE_435_PTRINT2'):
+        return code
+    import re as _re
+    decl = dict(_re.findall(r'\b([A-Za-z_]\w*(?:\s*\*+)?)\s*\*+\s*([A-Za-z_]\w*)\s*(?:;|=|,)', code))
+    ptype = {}
+    for t, v in _re.findall(r'\b([A-Za-z_]\w*(?:\s+[A-Za-z_]\w*)*)\s*\*+\s*([A-Za-z_]\w*)\s*(?:;|=|,)', code):
+        ptype[v] = t.strip() + ' *'
+    out = []
+    for line in code.splitlines():
+        m = _re.match(r'^(\s*)([A-Za-z_]\w*)\s*=\s*(.+?);(\s*)$', line)
+        if m and m.group(2) in ptype:
+            rhs = m.group(3).strip()
+            if (_re.match(r'^\(int\)', rhs) or _re.match(r'^[\w\]\[]+\s*\+\s*[\w\]\[]+$', rhs)) and not rhs.startswith('(' + ptype[m.group(2)]):
+                line = f"{m.group(1)}{m.group(2)} = ({ptype[m.group(2)]})({rhs});{m.group(4)}"
+        out.append(line)
+    return '\n'.join(out) + ('\n' if code.endswith('\n') else '')
+
+
 def _fix_ptr_int_compare_families(code):
     """[#433] 指针↔整数比较三族（按声明形态判族，不认名字表）：
     1) void* 变量与整型变量/常量做 < > <= >= 比较 → (int)var
@@ -3713,5 +3791,8 @@ def run(code, ctx):
     if _os429.environ.get('PAL3_DISABLE_429_FNPTR') != '1':
         code = _fix_typed_fnptr_args(code)
     if _os429.environ.get('PAL3_DISABLE_433_PTRINT') != '1':
+        code = _fix_raw_newline_in_strings(code)
+        code = _fix_c2440_ulong_slots(code)
+        code = _fix_c2440_ptr_from_int(code)
         code = _fix_ptr_int_compare_families(code)
     return code
