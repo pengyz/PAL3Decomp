@@ -18947,5 +18947,26 @@
     },
     "skip_reason": "lib_relink_ok",
     "va": "0x0055beb5"
+  },
+  {
+    "basis": "0x432870 b9 58 c3 d8 00 mov ecx,0xd8c358; e9 d6 00 00 00 jmp 0x432950（全局对象 ctor thunk）",
+    "decision": "exclude",
+    "evidence_level": "A",
+    "reason": "compiler_global_init_stub",
+    "rule_fired": [
+      "compiler_global_init_stub"
+    ],
+    "va": "0x00432870"
+  },
+  {
+    "basis": "0x5414a0 SEH prologue + PAL3_InitGame 0x404800 调用点；真实函数，按函数名参与生成",
+    "decision": "decompile",
+    "evidence_level": "B",
+    "name": "PAL3_LoadUICursor",
+    "reason": "game_logic",
+    "rule_fired": [
+      "game_logic"
+    ],
+    "va": "0x005414a0"
   }
 ]
