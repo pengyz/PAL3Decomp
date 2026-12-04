@@ -424,7 +424,7 @@ WARN: N20a[CCBUI]:0x00516100 del 压制态 L1 载体(注册符号 va=0x00516100 
 WARN: N20a[SkillUI]:0x00525520 del 压制态 L1 载体(注册符号 va=0x00525520 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
 WARN: N20a[UIAnimateCtrlEX]:0x00452830 del 压制态 L1 载体(注册符号 va=0x00452830 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
 WARN: N20a[UISceneFrm]:0x00459240 del 压制态 L1 载体(注册符号 va=0x00459240 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
-WARN: N22[dtor对偶闭环]: N22a 完全形缺失/误名 26 + N22b 裸claim 9 ——工作清单 data/status/n22_pair_closure.json(三态裁决逐案)
+WARN: N22[dtor对偶闭环]: N22a 完全形缺失/误名 25 + N22b 裸claim 8 ——工作清单 data/status/n22_pair_closure.json(三态裁决逐案)
 WARN: name_drift: globals[0x00a01b01] 注解名'unk_A01B01' != IDB名'dword_A01B01'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x00a01b10] 注解名'unk_A01B10' != IDB名'dword_A01B10'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x00a01b14] 注解名'unk_A01B14' != IDB名'dword_A01B14'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
@@ -516,6 +516,8 @@ WARN: name_drift: globals[0x00de6a48] 注解名'unk_DE6A48' != IDB名'dword_DE6A
 WARN: name_drift: globals[0x00de9388] 注解名'unk_DE9388' != IDB名'dword_DE9388'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x00de9cb0] 注解名'unk_DE9CB0' != IDB名'dword_DE9CB0'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: 59 个 decomp 引用的地址后缀标识符无 ida/注解条目(池余部病) — 字节直读取证后补 globals.json 条目: byte_A01B00, dword_56AEE8, dword_56B884, dword_570324, dword_573800, dword_573810, dword_573A5C, dword_573C64
+WARN: N27 占位名 advisory 111 条: N27:ARC_RoleAtt:0x6 占位名仍存: _todo_006 (naming_rules §1.3); N27:ARC_RoleAtt:0x48 占位名仍存: _todo_048 (naming_rules §1.3); N27:ARC_RoleAtt:0x4c 占位名仍存: _todo_04c (naming_rules §1.3); N27:ARC_RoleAtt:0x50 占位名仍存: _todo_050 (naming_rules §1.3); N27:ARC_RoleAtt:0x54 占位名仍存: _todo_054 (naming_rules §1.3)
+WARN: N28 地址后缀名缺依据 advisory 464 条: N28:ARC_RoleAtt:0x6 地址后缀名缺依据: _todo_006 (naming_rules §1.1); N28:ARC_RoleAtt:0x48 地址后缀名缺依据: _todo_048 (naming_rules §1.1); N28:ARC_RoleAtt:0x4c 地址后缀名缺依据: _todo_04c (naming_rules §1.1); N28:ARC_RoleAtt:0x50 地址后缀名缺依据: _todo_050 (naming_rules §1.1); N28:ARC_RoleAtt:0x54 地址后缀名缺依据: _todo_054 (naming_rules §1.1)
 FROZEN: skip_functions[0x00411ba0] 'Array::_nearby_411ba0' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请在 plan 标 reason=declaration_only 或变参签名
 FROZEN: skip_functions[0x004431b0] '_sdtor_call_dtor' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请在 plan 标 reason=declaration_only 或变参签名
 FROZEN: skip_functions[0x004c5d70] 'sub_4C5D70' also exists in struct methods or functions.json — 真双注（同为定义意图）；若为声明收编形请在 plan 标 reason=declaration_only 或变参签名
@@ -534,15 +536,16 @@ FROZEN: CANON:C9:RoleSystem:0x004209e0:name RoleSystem slot6 名字与基类不�
 FROZEN: CANON:C9:UIEmote:0x0044ab00:name UIEmote slot1 名字与基类不一致: 本=GetType(0044ab00) 基=Render(00445cd0) → 折叠载体名≠链律名, 语义名需定谳
 FROZEN: CANON:C9:UIEmote:0x0044e980:name UIEmote slot5 名字与基类不一致: 本=OnVisible(0044e980) 基=~UIWnd(00445b20) → 折叠载体名≠链律名, 语义名需定谳
 FROZEN: CANON:C9:UIEmote:0x0044eb40:name UIEmote slot0 名字与基类不一致: 本=Reset(0044eb40) 基=ShowClipped(00445e70) → 折叠载体名≠链律名, 语义名需定谳
+ERROR: REF:UIPushButton:0x50:member type='UIPUSHBUTTON_STATE' 未resolve(未resolve)
 
-0 new errors + 18 frozen(advisory), 491 warnings — PASS
+1 new errors + 18 frozen (advisory), 493 warnings — FAIL (新增违规阻断; 存量冻结请修后从基线移除)
 
 [Invariants] advisory 模式（只报告计数，不影响退出码）...
 [D] FAIL（根因前置）：注解有 vtables 但生成头 +0x0 不是 vptr 的类 **2 个**
     gbChain1DNode            size=8        (未找到生成头; 手写头 bad: include/pal3/gen/gbChain1DNode.h)
     gbLightObj               size=216      (未找到生成头; 手写头 bad: include/pal3/gen/gbLightObj.h)
 [A] PASS：没有任何 code 位置的 __vftable
-[B] PASS：125 个 sub_ 符号的声明/调用形参数全部一致（另 51 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
+[B] PASS：88 个 sub_ 符号的声明/调用形参数全部一致（另 2 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
 
 [ADVISORY] 非门禁报告：以下计数不影响任何退出码
 编译阻塞项 2；潜伏项 0  => ADVISORY-ONLY（不阻断）
@@ -557,18 +560,5 @@ union 按值成员类型共 7 个：FightItemScriptBlock, RoleAttRemarkSkills, t
 [MemberExtent] **advisory**：检查「成员末端 < binary_size」（apply 拒绝的前置）...
 成员末端 < binary_size 的检查：越界 0 个
    ✅ 无不变量破坏
-APPLY: updating annotations in PAL3.exe.i64 ...
--> OK: annotations applied
-
-[Invariants] advisory 模式（只报告计数，不影响退出码）...
-[D] FAIL（根因前置）：注解有 vtables 但生成头 +0x0 不是 vptr 的类 **2 个**
-    gbChain1DNode            size=8        (未找到生成头; 手写头 bad: include/pal3/gen/gbChain1DNode.h)
-    gbLightObj               size=216      (未找到生成头; 手写头 bad: include/pal3/gen/gbLightObj.h)
-[A] PASS：没有任何 code 位置的 __vftable
-[B] PASS：128 个 sub_ 符号的声明/调用形参数全部一致（另 54 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
-
-[ADVISORY] 非门禁报告：以下计数不影响任何退出码
-编译阻塞项 2；潜伏项 0  => ADVISORY-ONLY（不阻断）
-[ADVISORY] 计数如上，**本模式恒 exit 0** —— 存量清零后才可升为硬失败 ✓
-
-Next: python pipeline/cli.py export
+[ERROR] annotation check FAIL (exit 1) — 违规数据不允许进apply。
+        修复 data/annotations 后重试; 存量冻结债务见 check 输出。

@@ -1,4 +1,4 @@
-S1 headers: 743/766 ok  (51s)
+S1 headers: 743/766 ok  (49s)
   FAIL pal3/src/Misc/CPKTableU.h                C2011: 'CPKTableU' : 'union' type redefinition
   FAIL pal3/src/Misc/DICOLORSET.h               C2371: 'DICOLORSET' : redefinition; different basic types
   FAIL pal3/src/Misc/DIDEVCAPS.h                C2011: 'DIDEVCAPS' : 'struct' type redefinition
@@ -22,33 +22,32 @@ S1 headers: 743/766 ok  (51s)
   FAIL pal3/src/Misc/tagEffClass.h              C2440: '=' : cannot convert from 'int' to 'char [4]'
   FAIL pal3/src/Misc/unchar.h                   C2371: 'unchar' : redefinition; different basic types
   FAIL pal3/src/_ns_udts.h                      C2146: syntax error : missing ';' before identifier 'rc'
-S2 cpp: 176/229 ok | own-fail 53 | imported-only 0  (20s)
+S2 cpp: 182/229 ok | own-fail 47 | imported-only 0  (19s)
 Top root-cause headers (files blocked):
 report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
-S2-passing units to link: 176
-compiled 176/176 objs (0 skipped)
-linking 176 objs ...
+S2-passing units to link: 182
+compiled 182/182 objs (0 skipped)
+linking 182 objs ...
 
 === link census ===
-linker errors by code: {'LNK2001': 1807, 'LNK1120': 1}
-unresolved external symbols: 961 (referenced by 1807 sites)
-   24x  (?GetInstance@gbBinkVideo@@SAPAVCScreenMode@@XZ)
-   23x  (__imp_?Release@gbRefObject@@QAEXXZ)
+linker errors by code: {'LNK2001': 1883, 'LNK1120': 1}
+unresolved external symbols: 978 (referenced by 1883 sites)
+   25x  (__imp_?Release@gbRefObject@@QAEXXZ)
+   25x  (?GetInstance@gbBinkVideo@@SAPAVCScreenMode@@XZ)
+   21x  (?ResetContainerState@@YAXPAVUIWnd@@@Z)
    20x  (?_TI1_AV_Exception__@@3U_s__ThrowInfo@@A)
-   20x  (?ResetContainerState@@YAXPAVUIWnd@@@Z)
+   20x  (__imp_?GetDynVertBuf@gbVertPoolMgr@@QAEPAVgbDynVertBuf@@I@Z)
    20x  (?AudioSetPosition@gbBinkVideo@@QAEXPBXH@Z)
-   19x  (__imp_?GetDynVertBuf@gbVertPoolMgr@@QAEPAVgbDynVertBuf@@I@Z)
-   18x  (__imp_?LoadTexture@gbTexture@@QAEXH@Z)
+   19x  (__imp_?LoadTexture@gbTexture@@QAEXH@Z)
+   19x  (?Pop@gbMatrixStack@@QAEXXZ)
+   19x  (?Push@gbMatrixStack@@QAEXXZ)
    17x  (?GetCursorPos@GRPinput@@QAEHPAUtagPOINT@@@Z)
-   17x  (?Pop@gbMatrixStack@@QAEXXZ)
-   17x  (?Push@gbMatrixStack@@QAEXXZ)
    15x  (?AllocObject@@YAPAXPAX@Z)
    15x  (?DestroyEffect@@YAXXZ)
+   14x  (??0UIWnd@@QAE@XZ)
    14x  (?Reset@CEffMgr@@QAEPAHXZ)
-   13x  (??0UIWnd@@QAE@XZ)
    12x  (?sub_445E50@@YAHH@Z)
 duplicate definitions: 0 symbols
-[link-gate] ADVISORY: unresolved externs: 1 -> 961（units_linked 0 -> 176 增长期视野扩大，advisory）
 [link-gate] ✓ 无链接层回归（duplicates/unresolved 均未恶化）
 report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
 ================================================================================
@@ -56,102 +55,91 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
 ================================================================================
 基线: 20261203_202654
 基线时间: 2026-12-03T20:26:54.311840
-检测时间: 2026-12-04T06:26:21.360026
+检测时间: 2026-12-04T10:59:55.386339
 
 📊 摘要:
   总文件数: 995
-  新失败: 7
-  新错误(真新增 (code,msg)): 10
+  新失败: 1
+  新错误(真新增 (code,msg)): 9
   已修复: 1
-  错误收敛(消失 (code,msg)): 4
+  错误收敛(消失 (code,msg)): 13
   持续失败: 69
 
 🔢 逐错误码净增减 (正=增加，负=减少):
 ----------------------------------------
+  C2440    -34
   C2228    -24
-  C2059    +21  ⚠️ 增加
-  C2065    +12  ⚠️ 增加
-  C2440    -10
-  C2296    +5  ⚠️ 增加
+  C2109    +5  ⚠️ 增加
+  C2106    +5  ⚠️ 增加
+  C2065    +5  ⚠️ 增加
   C2660    -4
-  C2661    +4  ⚠️ 增加
-  C2673    +3  ⚠️ 增加
-  C2039    +2  ⚠️ 增加
-  C2143    +2  ⚠️ 增加
+  C2059    -1
   C2653    -1
   C1903    +1  ⚠️ 增加
-  C2373    +1  ⚠️ 增加
-  C2062    +1  ⚠️ 增加
-  C2447    +1  ⚠️ 增加
-  ⚠️ 注意: 以下错误码**净增** C1903, C2039, C2059, C2062, C2065, C2143, C2181, C2296, C2352, C2373, C2447, C2661, C2673 —— 即使总错误数在下降也要逐条归因
+  C2661    +1  ⚠️ 增加
+  ⚠️ 注意: 以下错误码**净增** C1903, C2065, C2106, C2109, C2661 —— 即使总错误数在下降也要逐条归因
 
 ❌ 新失败 (之前成功，现在失败):
 ----------------------------------------
-  pal3/src/Misc/PalScriptWaitObj.cpp
-    L14: C2039 - '_ArraySlots' : is not a member of 'PalScriptWaitObj'
-    L16: C2673 - '_ArraySlots' : global functions do not have 'this' pointers
-  pal3/src/Misc/gbLightObj.cpp
-    L93: C2661 - 'gbLightObj::gbLightObj' : no overloaded function takes 2 pa
-  pal3/src/Misc/UIAnimateCtrlEX.cpp
-    L109: C2065 - 'UIFrameContainer_2' : undeclared identifier
-  pal3/src/Misc/UICoverFrm.cpp
-    L170: C2065 - 'UIFrameContainer_2' : undeclared identifier
-  pal3/src/Misc/CCBPanelSlot.cpp
-    L143: C2065 - 'UIFrameContainer_2' : undeclared identifier
-  pal3/src/Misc/RenderTargetNode.cpp
-    L17: C2039 - '_ParticleEffect_0' : is not a member of 'RenderTargetNode'
-    L21: C2352 - 'ParticleEffect::GetManagedTexture' : illegal call of non-st
-    L23: C2673 - '_ParticleEffect_0' : global functions do not have 'this' po
-    ... 还有 1 个错误
   pal3/src/Misc/UIScenePanel.cpp
-    L1064: C2440 - 'type cast' : cannot convert from 'double' to 'class TaskBoo
-    L1064: C2227 - left of '->_todo_456200' must point to class/struct/union
+    L1062: C2440 - 'type cast' : cannot convert from 'double' to 'class TaskBoo
+    L1062: C2227 - left of '->_todo_456200' must point to class/struct/union
 
 ⚠️  真新增错误 (同码出现数抵不掉消失数):
 ----------------------------------------
-  pal3/src/Combat/CCBStage.cpp
-    错误数: 33 -> 23  真新增 2 {'C2660': 1, 'C1903': 1}
-    新增 L11617: C2660 - 'CheckActionValid' : function does not take 1 parameters
-    新增 L11617: C1903 - unable to recover from previous error(s); stopping compilation
-  pal3/src/Misc/UIEmote.cpp
-    错误数: 1 -> 2  真新增 1 {'C2661': 1}
-    新增 L236: C2661 - 'UIEmote::UIEmote' : no overloaded function takes 2 parameters
-  pal3/src/free_functions.cpp
-    错误数: 51 -> 93  真新增 17 {'C2065': 5, 'C2296': 5, 'C2373': 1, 'C2062': 1, 'C2143': 2, 'C2447': 1, 'C2440': 1, 'C2181': 1}
-    新增 L3722: C2065 - 'v0' : undeclared identifier
-    新增 L3722: C2296 - '*' : illegal, left operand has type 'void (__cdecl *)(class PalScript
-    新增 L3724: C2065 - 'v2' : undeclared identifier
-    新增 L3724: C2296 - '*' : illegal, left operand has type 'void (__cdecl *)(class PalScript
-    新增 L3743: C2296 - '*' : illegal, left operand has type 'void (__cdecl *)(class PalScript
+  pal3/src/Misc/UIGameFrm.cpp
+    错误数: 10 -> 12  真新增 2 {'C2065': 1, 'C2440': 1}
+    新增 L125: C2065 - 'todo_ctor' : undeclared identifier
+    新增 L125: C2440 - '=' : cannot convert from 'int' to 'char *'
   pal3/src/Script/PalScriptMgr.cpp
     错误数: 22 -> 7  真新增 1 {'C2065': 1}
     新增 L3344: C2065 - 'CON_State' : undeclared identifier
   pal3/src/Misc/gbBinkVideo.cpp
     错误数: 12 -> 10  真新增 1 {'C2660': 1}
     新增 L1433: C2660 - 'OpenBinkVideo' : function does not take 4 parameters
-  pal3/src/Role/RoleSystem.cpp
-    错误数: 21 -> 22  真新增 1 {'C2065': 1}
-    新增 L7021: C2065 - 'RoleSystem_2' : undeclared identifier
-  pal3/src/GameBase/PAL3.cpp
-    错误数: 20 -> 14  真新增 1 {'C2065': 1}
-    新增 L614: C2065 - 'Update_53' : undeclared identifier
-  pal3/src/Combat/CCBSystem.cpp
-    错误数: 8 -> 10  真新增 2 {'C2661': 2}
-    新增 L1430: C2661 - 'CCBSystem::CCBSystem' : no overloaded function takes 2 parameters
-    新增 L1444: C2661 - 'CCBSystem::CCBSystem' : no overloaded function takes 2 parameters
   pal3/src/Misc/CCBUICtrl.cpp
     错误数: 17 -> 9  真新增 1 {'C2660': 1}
     新增 L2431: C2660 - 'DlgProcCameraConfig' : function does not take 5 parameters
   pal3/src/Script/PalScript.cpp
-    错误数: 24 -> 25  真新增 1 {'C2065': 1}
-    新增 L2884: C2065 - 'CON_State' : undeclared identifier
+    错误数: 24 -> 24  真新增 1 {'C2065': 1}
+    新增 L2890: C2065 - 'CON_State' : undeclared identifier
+  pal3/src/GameBase/PAL3.cpp
+    错误数: 20 -> 13  真新增 1 {'C2065': 1}
+    新增 L614: C2065 - 'Update_53' : undeclared identifier
+  pal3/src/Combat/CCBStage.cpp
+    错误数: 33 -> 18  真新增 2 {'C2660': 1, 'C1903': 1}
+    新增 L11617: C2660 - 'CheckActionValid' : function does not take 1 parameters
+    新增 L11617: C1903 - unable to recover from previous error(s); stopping compilation
+  pal3/src/Misc/UIEmote.cpp
+    错误数: 1 -> 1  真新增 1 {'C2661': 1}
+    新增 L236: C2661 - 'UIEmote::UIEmote' : no overloaded function takes 2 parameters
+  pal3/src/Role/RoleSystem.cpp
+    错误数: 21 -> 32  真新增 11 {'C2109': 5, 'C2106': 5, 'C2065': 1}
+    新增 L2043: C2109 - subscript requires array or pointer type
+    新增 L2043: C2106 - '=' : left operand must be l-value
+    新增 L2093: C2109 - subscript requires array or pointer type
+    新增 L2093: C2106 - '=' : left operand must be l-value
+    新增 L2099: C2109 - subscript requires array or pointer type
+
+🔁 报错文本/站点变化 (同码增删并存 —— 不是新的错误种类，常见于 msg 里嵌了实参类型):
+----------------------------------------
+  pal3/src/Role/Actor.cpp: {'C2664': 1}
 
 🔧 错误收敛 (仍失败，但部分错误消失):
 ----------------------------------------
-  pal3/src/Combat/CCBStage.cpp: 33 -> 23  (消失 12)
-  pal3/src/free_functions.cpp: 51 -> 93  (消失 10)
+  pal3/src/Combat/CCBSystem.cpp: 8 -> 7  (消失 1)
+  pal3/src/Combat/CCBRoleState.cpp: 7 -> 4  (消失 3)
   pal3/src/Script/PalScriptMgr.cpp: 22 -> 7  (消失 16)
-  pal3/src/GameBase/PAL3.cpp: 20 -> 14  (消失 7)
+  pal3/src/Misc/CCBUICtrl.cpp: 17 -> 9  (消失 4)
+  pal3/src/Script/PalScript.cpp: 24 -> 24  (消失 1)
+  pal3/src/Data/PAL_GDB.cpp: 3 -> 1  (消失 2)
+  pal3/src/GameBase/PAL3.cpp: 20 -> 13  (消失 8)
+  pal3/src/free_functions.cpp: 51 -> 50  (消失 13)
+  pal3/src/Role/Actor.cpp: 1 -> 1  (消失 1)
+  pal3/src/Misc/ScriptVM.cpp: 24 -> 19  (消失 5)
+  pal3/src/Scene/CameraCtrl.cpp: 8 -> 7  (消失 1)
+  pal3/src/Combat/CCBStage.cpp: 33 -> 18  (消失 17)
+  pal3/src/Misc/UIEmote.cpp: 1 -> 1  (消失 1)
 
 ✅ 已修复 (之前失败，现在成功):
 ----------------------------------------
@@ -159,16 +147,19 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
 
 📈 错误数量变化:
 ----------------------------------------
-  pal3/src/Combat/CCBStage.cpp: 33 ↓ 23
-  pal3/src/Misc/UIEmote.cpp: 1 → 2
-  pal3/src/free_functions.cpp: 51 → 93
+  pal3/src/Combat/CCBSystem.cpp: 8 ↓ 7
+  pal3/src/Combat/CCBRoleState.cpp: 7 ↓ 4
+  pal3/src/Misc/UIGameFrm.cpp: 10 → 12
   pal3/src/Script/PalScriptMgr.cpp: 22 ↓ 7
   pal3/src/Misc/gbBinkVideo.cpp: 12 ↓ 10
-  pal3/src/Role/RoleSystem.cpp: 21 → 22
-  pal3/src/GameBase/PAL3.cpp: 20 ↓ 14
-  pal3/src/Combat/CCBSystem.cpp: 8 → 10
   pal3/src/Misc/CCBUICtrl.cpp: 17 ↓ 9
-  pal3/src/Script/PalScript.cpp: 24 → 25
+  pal3/src/Data/PAL_GDB.cpp: 3 ↓ 1
+  pal3/src/GameBase/PAL3.cpp: 20 ↓ 13
+  pal3/src/free_functions.cpp: 51 ↓ 50
+  pal3/src/Misc/ScriptVM.cpp: 24 ↓ 19
+  pal3/src/Scene/CameraCtrl.cpp: 8 ↓ 7
+  pal3/src/Combat/CCBStage.cpp: 33 ↓ 18
+  pal3/src/Role/RoleSystem.cpp: 21 → 32
 
 🚨 需要归因：存在新失败 / 真新增错误 / 净增错误码 —— 请逐条说明来源。
 ================================================================================
@@ -176,102 +167,91 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
 ================================================================================
 基线: 20261203_202654
 基线时间: 2026-12-03T20:26:54.311840
-检测时间: 2026-12-04T06:26:21.405688
+检测时间: 2026-12-04T10:59:55.422016
 
 📊 摘要:
   总文件数: 995
-  新失败: 7
-  新错误(真新增 (code,msg)): 10
+  新失败: 1
+  新错误(真新增 (code,msg)): 9
   已修复: 1
-  错误收敛(消失 (code,msg)): 4
+  错误收敛(消失 (code,msg)): 13
   持续失败: 69
 
 🔢 逐错误码净增减 (正=增加，负=减少):
 ----------------------------------------
+  C2440    -34
   C2228    -24
-  C2059    +21  ⚠️ 增加
-  C2065    +12  ⚠️ 增加
-  C2440    -10
-  C2296    +5  ⚠️ 增加
+  C2065    +5  ⚠️ 增加
+  C2109    +5  ⚠️ 增加
+  C2106    +5  ⚠️ 增加
   C2660    -4
-  C2661    +4  ⚠️ 增加
-  C2673    +3  ⚠️ 增加
-  C2143    +2  ⚠️ 增加
-  C2039    +2  ⚠️ 增加
+  C2059    -1
   C2653    -1
+  C2661    +1  ⚠️ 增加
   C1903    +1  ⚠️ 增加
-  C2352    +1  ⚠️ 增加
-  C2373    +1  ⚠️ 增加
-  C2062    +1  ⚠️ 增加
-  ⚠️ 注意: 以下错误码**净增** C1903, C2039, C2059, C2062, C2065, C2143, C2181, C2296, C2352, C2373, C2447, C2661, C2673 —— 即使总错误数在下降也要逐条归因
+  ⚠️ 注意: 以下错误码**净增** C1903, C2065, C2106, C2109, C2661 —— 即使总错误数在下降也要逐条归因
 
 ❌ 新失败 (之前成功，现在失败):
 ----------------------------------------
-  pal3/src/Misc/UIAnimateCtrlEX.cpp
-    L109: C2065 - 'UIFrameContainer_2' : undeclared identifier
-  pal3/src/Misc/RenderTargetNode.cpp
-    L17: C2039 - '_ParticleEffect_0' : is not a member of 'RenderTargetNode'
-    L21: C2352 - 'ParticleEffect::GetManagedTexture' : illegal call of non-st
-    L23: C2673 - '_ParticleEffect_0' : global functions do not have 'this' po
-    ... 还有 1 个错误
-  pal3/src/Misc/CCBPanelSlot.cpp
-    L143: C2065 - 'UIFrameContainer_2' : undeclared identifier
-  pal3/src/Misc/PalScriptWaitObj.cpp
-    L14: C2039 - '_ArraySlots' : is not a member of 'PalScriptWaitObj'
-    L16: C2673 - '_ArraySlots' : global functions do not have 'this' pointers
-  pal3/src/Misc/UICoverFrm.cpp
-    L170: C2065 - 'UIFrameContainer_2' : undeclared identifier
-  pal3/src/Misc/gbLightObj.cpp
-    L93: C2661 - 'gbLightObj::gbLightObj' : no overloaded function takes 2 pa
   pal3/src/Misc/UIScenePanel.cpp
-    L1064: C2440 - 'type cast' : cannot convert from 'double' to 'class TaskBoo
-    L1064: C2227 - left of '->_todo_456200' must point to class/struct/union
+    L1062: C2440 - 'type cast' : cannot convert from 'double' to 'class TaskBoo
+    L1062: C2227 - left of '->_todo_456200' must point to class/struct/union
 
 ⚠️  真新增错误 (同码出现数抵不掉消失数):
 ----------------------------------------
-  pal3/src/GameBase/PAL3.cpp
-    错误数: 20 -> 14  真新增 1 {'C2065': 1}
-    新增 L614: C2065 - 'Update_53' : undeclared identifier
-  pal3/src/Misc/gbBinkVideo.cpp
-    错误数: 12 -> 10  真新增 1 {'C2660': 1}
-    新增 L1433: C2660 - 'OpenBinkVideo' : function does not take 4 parameters
   pal3/src/Misc/CCBUICtrl.cpp
     错误数: 17 -> 9  真新增 1 {'C2660': 1}
     新增 L2431: C2660 - 'DlgProcCameraConfig' : function does not take 5 parameters
+  pal3/src/Role/RoleSystem.cpp
+    错误数: 21 -> 32  真新增 11 {'C2109': 5, 'C2106': 5, 'C2065': 1}
+    新增 L2043: C2109 - subscript requires array or pointer type
+    新增 L2043: C2106 - '=' : left operand must be l-value
+    新增 L2093: C2109 - subscript requires array or pointer type
+    新增 L2093: C2106 - '=' : left operand must be l-value
+    新增 L2099: C2109 - subscript requires array or pointer type
+  pal3/src/Misc/UIEmote.cpp
+    错误数: 1 -> 1  真新增 1 {'C2661': 1}
+    新增 L236: C2661 - 'UIEmote::UIEmote' : no overloaded function takes 2 parameters
   pal3/src/Combat/CCBStage.cpp
-    错误数: 33 -> 23  真新增 2 {'C2660': 1, 'C1903': 1}
+    错误数: 33 -> 18  真新增 2 {'C2660': 1, 'C1903': 1}
     新增 L11617: C2660 - 'CheckActionValid' : function does not take 1 parameters
     新增 L11617: C1903 - unable to recover from previous error(s); stopping compilation
-  pal3/src/Misc/UIEmote.cpp
-    错误数: 1 -> 2  真新增 1 {'C2661': 1}
-    新增 L236: C2661 - 'UIEmote::UIEmote' : no overloaded function takes 2 parameters
+  pal3/src/Misc/UIGameFrm.cpp
+    错误数: 10 -> 12  真新增 2 {'C2065': 1, 'C2440': 1}
+    新增 L125: C2065 - 'todo_ctor' : undeclared identifier
+    新增 L125: C2440 - '=' : cannot convert from 'int' to 'char *'
+  pal3/src/Misc/gbBinkVideo.cpp
+    错误数: 12 -> 10  真新增 1 {'C2660': 1}
+    新增 L1433: C2660 - 'OpenBinkVideo' : function does not take 4 parameters
+  pal3/src/GameBase/PAL3.cpp
+    错误数: 20 -> 13  真新增 1 {'C2065': 1}
+    新增 L614: C2065 - 'Update_53' : undeclared identifier
   pal3/src/Script/PalScriptMgr.cpp
     错误数: 22 -> 7  真新增 1 {'C2065': 1}
     新增 L3344: C2065 - 'CON_State' : undeclared identifier
-  pal3/src/Role/RoleSystem.cpp
-    错误数: 21 -> 22  真新增 1 {'C2065': 1}
-    新增 L7021: C2065 - 'RoleSystem_2' : undeclared identifier
-  pal3/src/free_functions.cpp
-    错误数: 51 -> 93  真新增 17 {'C2065': 5, 'C2296': 5, 'C2373': 1, 'C2062': 1, 'C2143': 2, 'C2447': 1, 'C2440': 1, 'C2181': 1}
-    新增 L3722: C2065 - 'v0' : undeclared identifier
-    新增 L3722: C2296 - '*' : illegal, left operand has type 'void (__cdecl *)(class PalScript
-    新增 L3724: C2065 - 'v2' : undeclared identifier
-    新增 L3724: C2296 - '*' : illegal, left operand has type 'void (__cdecl *)(class PalScript
-    新增 L3743: C2296 - '*' : illegal, left operand has type 'void (__cdecl *)(class PalScript
-  pal3/src/Combat/CCBSystem.cpp
-    错误数: 8 -> 10  真新增 2 {'C2661': 2}
-    新增 L1430: C2661 - 'CCBSystem::CCBSystem' : no overloaded function takes 2 parameters
-    新增 L1444: C2661 - 'CCBSystem::CCBSystem' : no overloaded function takes 2 parameters
   pal3/src/Script/PalScript.cpp
-    错误数: 24 -> 25  真新增 1 {'C2065': 1}
-    新增 L2884: C2065 - 'CON_State' : undeclared identifier
+    错误数: 24 -> 24  真新增 1 {'C2065': 1}
+    新增 L2890: C2065 - 'CON_State' : undeclared identifier
+
+🔁 报错文本/站点变化 (同码增删并存 —— 不是新的错误种类，常见于 msg 里嵌了实参类型):
+----------------------------------------
+  pal3/src/Role/Actor.cpp: {'C2664': 1}
 
 🔧 错误收敛 (仍失败，但部分错误消失):
 ----------------------------------------
-  pal3/src/GameBase/PAL3.cpp: 20 -> 14  (消失 7)
-  pal3/src/Combat/CCBStage.cpp: 33 -> 23  (消失 12)
+  pal3/src/Combat/CCBRoleState.cpp: 7 -> 4  (消失 3)
+  pal3/src/Misc/CCBUICtrl.cpp: 17 -> 9  (消失 4)
+  pal3/src/Role/Actor.cpp: 1 -> 1  (消失 1)
+  pal3/src/Misc/UIEmote.cpp: 1 -> 1  (消失 1)
+  pal3/src/Combat/CCBStage.cpp: 33 -> 18  (消失 17)
+  pal3/src/Data/PAL_GDB.cpp: 3 -> 1  (消失 2)
+  pal3/src/GameBase/PAL3.cpp: 20 -> 13  (消失 8)
   pal3/src/Script/PalScriptMgr.cpp: 22 -> 7  (消失 16)
-  pal3/src/free_functions.cpp: 51 -> 93  (消失 10)
+  pal3/src/Misc/ScriptVM.cpp: 24 -> 19  (消失 5)
+  pal3/src/free_functions.cpp: 51 -> 50  (消失 13)
+  pal3/src/Scene/CameraCtrl.cpp: 8 -> 7  (消失 1)
+  pal3/src/Combat/CCBSystem.cpp: 8 -> 7  (消失 1)
+  pal3/src/Script/PalScript.cpp: 24 -> 24  (消失 1)
 
 ✅ 已修复 (之前失败，现在成功):
 ----------------------------------------
@@ -279,16 +259,19 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
 
 📈 错误数量变化:
 ----------------------------------------
-  pal3/src/GameBase/PAL3.cpp: 20 ↓ 14
-  pal3/src/Misc/gbBinkVideo.cpp: 12 ↓ 10
+  pal3/src/Combat/CCBRoleState.cpp: 7 ↓ 4
   pal3/src/Misc/CCBUICtrl.cpp: 17 ↓ 9
-  pal3/src/Combat/CCBStage.cpp: 33 ↓ 23
-  pal3/src/Misc/UIEmote.cpp: 1 → 2
+  pal3/src/Role/RoleSystem.cpp: 21 → 32
+  pal3/src/Combat/CCBStage.cpp: 33 ↓ 18
+  pal3/src/Misc/UIGameFrm.cpp: 10 → 12
+  pal3/src/Data/PAL_GDB.cpp: 3 ↓ 1
+  pal3/src/Misc/gbBinkVideo.cpp: 12 ↓ 10
+  pal3/src/GameBase/PAL3.cpp: 20 ↓ 13
   pal3/src/Script/PalScriptMgr.cpp: 22 ↓ 7
-  pal3/src/Role/RoleSystem.cpp: 21 → 22
-  pal3/src/free_functions.cpp: 51 → 93
-  pal3/src/Combat/CCBSystem.cpp: 8 → 10
-  pal3/src/Script/PalScript.cpp: 24 → 25
+  pal3/src/Misc/ScriptVM.cpp: 24 ↓ 19
+  pal3/src/free_functions.cpp: 51 ↓ 50
+  pal3/src/Scene/CameraCtrl.cpp: 8 ↓ 7
+  pal3/src/Combat/CCBSystem.cpp: 8 ↓ 7
 
 🚨 需要归因：存在新失败 / 真新增错误 / 净增错误码 —— 请逐条说明来源。
 
