@@ -1127,7 +1127,7 @@
    "sig_note": "2026-11-18 mangle硬真值全量定谳(PassCmdToThread): int(int,int); 原注解无"
   },
   "0x00515200": {
-   "name": "PassCmdToThread_5200",
+   "name": "PassCmdToThread",
    "source": "| sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl)",
    "evidence_level": "unverified",
    "sig_model": {
@@ -1146,7 +1146,8 @@
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
+   "name_note": "#432 正名：PassCmdToThread_5200→PassCmdToThread；地址 0x00515200，函数体/调用点证据见 #432 doc §2。"
   },
   "0x005155d0": {
    "name": "PassCmdToTask",
@@ -1360,9 +1361,9 @@
    }
   },
   "0x00515e70": {
-   "name": "Cleanup_5E70",
+   "name": "Cleanup",
    "name_source": "IDA语义分析 2026-11-01 批15",
-   "name_note": "从 decomp 推断",
+   "name_note": "#432 正名：Cleanup_5E70→Cleanup；地址 0x00515e70，函数体/调用点证据见 #432 doc §2。",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
@@ -1398,7 +1399,6 @@
   "0x00515f30": {
    "name": "Initialize_5F30",
    "name_source": "IDA语义分析 2026-11-01 批15",
-   "name_note": "从 decomp 推断",
    "sig_model": {
     "return": "int",
     "cc": "thiscall",

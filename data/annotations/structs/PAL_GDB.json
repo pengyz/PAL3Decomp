@@ -823,7 +823,7 @@
    "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
   },
   "0x004790f0": {
-   "name": "GDB_GetRoleNum_90F0",
+   "name": "GDB_GetRoleNum",
    "source": "[函数归属 2026-10-17·余 8] PAL_GDB——②`GDB_GetRoleNum(PAL_GDB *this)` 类名直证 ✓ + ①NPC::Create/Init ③return m_head.SkillNum ✓（**decompile 类名直证**（非 signature this ✗ 铁律）=decomp 产出的类限定 ✓）",
    "evidence_level": "unverified",
    "sig_model": {
@@ -832,10 +832,11 @@
     "params": [],
     "varargs": false,
     "pending": false
-   }
+   },
+   "name_note": "#432 正名：GDB_GetRoleNum_90F0→GDB_GetRoleNum；地址 0x004790f0，原语义已由函数体/调用点证据确认，去地址后缀。二进制证据见 #432 doc §2。"
   },
   "0x00479250": {
-   "name": "GDB_GetItemNum_9250",
+   "name": "GDB_GetItemNum",
    "source": "[函数归属 2026-10-17·余 8] PAL_GDB——②`GDB_GetItemNum(PAL_GDB *this)` 类名直证 ✓ + ①CCBCamControl/CCBRoleState ③return m_head.ComboNum ✓（**decompile 类名直证**（非 signature this ✗ 铁律）=decomp 产出的类限定 ✓）",
    "evidence_level": "unverified",
    "sig_model": {
@@ -844,7 +845,8 @@
     "params": [],
     "varargs": false,
     "pending": false
-   }
+   },
+   "name_note": "#432 正名：GDB_GetItemNum_9250→GDB_GetItemNum；地址 0x00479250，原语义已由函数体/调用点证据确认，去地址后缀。二进制证据见 #432 doc §2。"
   }
  },
  "source": " | [W1 查二 2026-11-25] 方法 disp 全普查 49 方法 max=0xC8CE4=101.0%(RefreshSkillNumbers)——尺寸 814524 真实(数据库容器: ctor 仅写头 0xA0, 方法走查全库)。捏造嫌疑撤。"

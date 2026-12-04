@@ -1,601 +1,602 @@
 {
- "name": "CEffMeteor",
- "binary_size": 4304,
- "known_members": {
-  "0x30": {
-   "name": "m_pGeomQuad",
-   "type": "gbGeomQuad *",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x34": {
-   "name": "m_pChain",
-   "type": "CMeteorChain *",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x38": {
-   "name": "m_pMeteor",
-   "type": "tagMeteor *",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x3c": {
-   "name": "m_pTexture",
-   "type": "gbTexture *",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x40": {
-   "name": "m_pTextureArray",
-   "type": "gbTextureArray *",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x44": {
-   "name": "m_bVisible",
-   "type": "unsigned char",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x45": {
-   "name": "m_bAdditiveBlend",
-   "type": "unsigned char",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x46": {
-   "name": "m_bNoZTest",
-   "type": "unsigned char",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x47": {
-   "name": "m_bHaveHead",
-   "type": "unsigned char",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x48": {
-   "name": "m_byMaxFrame",
-   "type": "unsigned char",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x4c": {
-   "name": "m_nRequireLoops",
-   "type": "int",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x50": {
-   "name": "m_nLoops",
-   "type": "int",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x54": {
-   "name": "m_fCurFrame",
-   "type": "float",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x58": {
-   "name": "m_dwStartColor",
-   "type": "unsigned int",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x5c": {
-   "name": "m_fAlpha",
-   "type": "float",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x60": {
-   "name": "m_fRed",
-   "type": "float",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x64": {
-   "name": "m_fGreen",
-   "type": "float",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x68": {
-   "name": "m_fBlue",
-   "type": "float",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x6c": {
-   "name": "m_fXSize",
-   "type": "float",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x70": {
-   "name": "m_fZSize",
-   "type": "float",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x74": {
-   "name": "m_nMaxChain",
-   "type": "int",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x78": {
-   "name": "m_fMeteorWidth",
-   "type": "float",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x7c": {
-   "name": "m_nMaxTrail",
-   "type": "int",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x80": {
-   "name": "m_fLumDecSpeed",
-   "type": "float",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x84": {
-   "name": "m_fWidthDecSpeed",
-   "type": "float",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x88": {
-   "name": "m_fMaxLum",
-   "type": "float",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x8c": {
-   "name": "m_fUpdateTimeFund",
-   "type": "float",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x90": {
-   "name": "m_fFramePerSec",
-   "type": "float",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x94": {
-   "name": "m_vecRot",
-   "type": "gbVec3D",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0xa0": {
-   "name": "m_vecPos",
-   "type": "gbVec3D",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0xac": {
-   "name": "m_vecOffsetPos",
-   "type": "gbVec3D",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0xb8": {
-   "name": "m_vecTarget",
-   "type": "gbVec3D",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0xc4": {
-   "name": "m_vecStartSpeed",
-   "type": "gbVec3D",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0xd0": {
-   "name": "m_DefaultUVSet",
-   "type": "tagUV[256]",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  }
- },
- "methods": {
-  "0x004cb480": {
-   "name": "AllocEffect",
-   "ordinal": 7,
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void*",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x0055434f",
-   "flags_evidence": "sig_model同名+同参数结构()+基槽0x0055434f(CEffObj) 2026-11-17 机械推导(sig退役后纯结构化判定)"
-  },
-  "0x004cb4c0": {
-   "name": "~CEffMeteor",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=~CEffMeteor(??1/??_G析构族); decomp文件=CEffMeteor_~CEffMeteorvoid_004cb4c0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
-   "name_note": " | cc修复20261120(batch2): fastcall→thiscall (C案: VC6律析构恒thiscall)"
-  },
-  "0x004cb5e0": {
-   "name": "ResetState",
-   "ordinal": 2,
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
+  "name": "CEffMeteor",
+  "binary_size": 4304,
+  "known_members": {
+    "0x30": {
+      "name": "m_pGeomQuad",
+      "type": "gbGeomQuad *",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x34": {
+      "name": "m_pChain",
+      "type": "CMeteorChain *",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x38": {
+      "name": "m_pMeteor",
+      "type": "tagMeteor *",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x3c": {
+      "name": "m_pTexture",
+      "type": "gbTexture *",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x40": {
+      "name": "m_pTextureArray",
+      "type": "gbTextureArray *",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x44": {
+      "name": "m_bVisible",
+      "type": "unsigned char",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x45": {
+      "name": "m_bAdditiveBlend",
+      "type": "unsigned char",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x46": {
+      "name": "m_bNoZTest",
+      "type": "unsigned char",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x47": {
+      "name": "m_bHaveHead",
+      "type": "unsigned char",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x48": {
+      "name": "m_byMaxFrame",
+      "type": "unsigned char",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x4c": {
+      "name": "m_nRequireLoops",
       "type": "int",
-      "name": null
-     },
-     {
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x50": {
+      "name": "m_nLoops",
       "type": "int",
-      "name": null
-     },
-     {
-      "type": "int",
-      "name": null
-     },
-     {
-      "type": "int",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x004c0610",
-   "flags_evidence": "同名+同归一签名(int,int,int,int)+基槽0x004c0610(CEffObj)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ResetState): in"
-  },
-  "0x004cb800": {
-   "name": "Create",
-   "ordinal": 1,
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "char",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "tagEffObjType *",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": " | C9sig链统一20261117→char __thiscall(tagEffObjType *): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→char __thiscall(tagEffObjType *): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→char __thiscall(tagEffObjType *): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 标签基锚20261117→char __thiscall(tagEffObjType *a2) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x004c0600",
-   "flags_evidence": "同名+同归一签名(tagEffObjType)+基槽0x004c0600(CEffObj)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x004cbfc0": {
-   "name": "UpdateFrame",
-   "ordinal": 5,
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x54": {
+      "name": "m_fCurFrame",
       "type": "float",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": " | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 标签基锚20261117→void __thiscall(int arg0) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x004af760",
-   "flags_evidence": "同名+同归一签名(float)+基槽0x004af760(CEffObj)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(UpdateFrame): i"
-  },
-  "0x004cc290": {
-   "name": "RenderEffectPass",
-   "ordinal": 12,
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x58": {
+      "name": "m_dwStartColor",
+      "type": "unsigned int",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x5c": {
+      "name": "m_fAlpha",
       "type": "float",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": " | C9sig基锚定20261117→void __thiscall(float)(基=CEffObj) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x004af760",
-   "flags_evidence": "同名+同归一签名(float)+基槽0x004af760(CEffObj)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(RenderEffectPas"
-  },
-  "0x004cbc50": {
-   "name": "Destroy",
-   "source": "vtable_migrated",
-   "ordinal": 6,
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x00401800",
-   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00401800(CEffObj) 2026-11-17 机械推导(sig退役后纯结构化判定)"
-  },
-  "0x004ccba0": {
-   "name": "GetEditorObjDescription",
-   "source": "vtable_migrated",
-   "ordinal": 10,
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "const char *",
-    "cc": "thiscall",
-    "params": [
-     {
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x60": {
+      "name": "m_fRed",
+      "type": "float",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x64": {
+      "name": "m_fGreen",
+      "type": "float",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x68": {
+      "name": "m_fBlue",
+      "type": "float",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x6c": {
+      "name": "m_fXSize",
+      "type": "float",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x70": {
+      "name": "m_fZSize",
+      "type": "float",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x74": {
+      "name": "m_nMaxChain",
       "type": "int",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x004c0510",
-   "flags_evidence": "同名+同归一签名(int)+基槽0x004c0510(CEffObj)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x004cca90": {
-   "name": "GetEditorTaskDescription",
-   "source": "vtable_migrated",
-   "ordinal": 14,
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "const char *",
-    "cc": "thiscall",
-    "params": [
-     {
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x78": {
+      "name": "m_fMeteorWidth",
+      "type": "float",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x7c": {
+      "name": "m_nMaxTrail",
       "type": "int",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x004c0510",
-   "flags_evidence": "同名+同归一签名(int)+基槽0x004c0510(CEffObj)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x004cb4a0": {
-   "name": "~CEffMeteor",
-   "source": "vtable_gap_fill_v1(IDB:_sdtor_37) | 签名缺参批量 2026-10-06：ret 4/4=1 参 vs 签名 0——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧） | [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=CEffMeteor（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56F978,0x56F96C）",
-   "evidence_level": "A",
-   "adjudication": "confirmed",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal1"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "dtor",
-    "deleting"
-   ],
-   "flags_evidence": "IDA名字形态=_scalar_dtor_B4A0(??1/??_G析构族); decomp文件=CEffMeteor_scalar_dtor_B4A0int_004cb4a0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。",
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(_scalar_dtor_B4"
-  },
-  "0x004cd9f0": {
-   "name": "UpdateFrame_4cbfc0",
-   "source": "[97 族注册 2026-10-17·裁决 A] adjustor thunk（sub ecx,imm8;jmp 0x004CBFC0）⇒ 目标名 CreateTask 继承+_adjthunk（零语义发明 ✓ 证据账目：体形 A 级+目标名注解面）",
-   "evidence_level": "A",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004cda00": {
-   "name": "dtor_thunk",
-   "source": "修复 2026-10-17: 待 idapro decompile 定真名 + declaration_only",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": " | 债清偿定谳20261121(第二批): probe24就地反编译——8B级adjustor thunk(this-0xC调整尾跳CEffMeteor_0(this-12))——CEff族-12嵌入模式(与CEffgbParticle/CEffExplosive同族); 编译器产物→decl_only; 旧名_todo_4CDA00=_todo占位(待decompile定真名任务清偿)"
-  },
-  "0x004cb3a0": {
-   "name": "CEffMeteor",
-   "flags": [
-    "ctor"
-   ],
-   "evidence_level": "verified",
-   "source": " | [ctor定谳 20261123] 工厂尾跳铁证: AllocEffect(虚工厂slot)原始汇编 new后 mov ecx,eax+jmp本址(=return new T 的VC6编译形); 本体mov e?,ecx(this=ecx)+域清零+vptr写(0x56f978)=ctor写表铁律; corpus sub_未型致工厂体 return int→void* C2440",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  }
- },
- "vtables": [
-  {
-   "addr": "0x0056f978",
-   "base": null,
-   "slots": [
-    {
-     "addr": "0x004cb4a0",
-     "name": "_scalar_dtor_B4A0"
+      "source": "annotation",
+      "evidence_level": "unverified"
     },
-    {
-     "addr": "0x004cb800",
-     "name": "Create"
+    "0x80": {
+      "name": "m_fLumDecSpeed",
+      "type": "float",
+      "source": "annotation",
+      "evidence_level": "unverified"
     },
-    {
-     "addr": "0x004cb5e0",
-     "name": "ResetState"
+    "0x84": {
+      "name": "m_fWidthDecSpeed",
+      "type": "float",
+      "source": "annotation",
+      "evidence_level": "unverified"
     },
-    {
-     "addr": "0x00408bd0",
-     "name": "DestroyEffect",
-     "name_note": "槽名链律对齐20261116: 承CEffObj slot3根槽名(每槽一名)"
+    "0x88": {
+      "name": "m_fMaxLum",
+      "type": "float",
+      "source": "annotation",
+      "evidence_level": "unverified"
     },
-    {
-     "addr": "0x00408bd0",
-     "name": "RenderScenePass",
-     "name_note": "槽名链律对齐20261116: 承CEffObj slot4根槽名(每槽一名)"
+    "0x8c": {
+      "name": "m_fUpdateTimeFund",
+      "type": "float",
+      "source": "annotation",
+      "evidence_level": "unverified"
     },
-    {
-     "addr": "0x004cbfc0",
-     "name": "UpdateFrame"
+    "0x90": {
+      "name": "m_fFramePerSec",
+      "type": "float",
+      "source": "annotation",
+      "evidence_level": "unverified"
     },
-    {
-     "addr": "0x004cbc50",
-     "name": "Destroy"
+    "0x94": {
+      "name": "m_vecRot",
+      "type": "gbVec3D",
+      "source": "annotation",
+      "evidence_level": "unverified"
     },
-    {
-     "addr": "0x004cb480",
-     "name": "AllocEffect"
+    "0xa0": {
+      "name": "m_vecPos",
+      "type": "gbVec3D",
+      "source": "annotation",
+      "evidence_level": "unverified"
     },
-    {
-     "addr": "0x004c0500",
-     "name": "OnTest"
+    "0xac": {
+      "name": "m_vecOffsetPos",
+      "type": "gbVec3D",
+      "source": "annotation",
+      "evidence_level": "unverified"
     },
-    {
-     "addr": "0x004af760",
-     "name": "Update",
-     "name_note": "槽名修正20261116: 复核P1-3回滚按址误植, 承CEffObj slot9根槽名"
+    "0xb8": {
+      "name": "m_vecTarget",
+      "type": "gbVec3D",
+      "source": "annotation",
+      "evidence_level": "unverified"
     },
-    {
-     "addr": "0x004ccba0",
-     "name": "GetEditorObjDescription"
+    "0xc4": {
+      "name": "m_vecStartSpeed",
+      "type": "gbVec3D",
+      "source": "annotation",
+      "evidence_level": "unverified"
     },
-    {
-     "addr": "0x004af760",
-     "name": "GetEffect",
-     "name_note": "槽名修正20261116: 复核P1-3回滚按址误植, 承CEffObj slot11根槽名"
-    },
-    {
-     "addr": "0x004cc290",
-     "name": "RenderEffectPass"
-    },
-    {
-     "addr": "0x004c15d0",
-     "name": "UpdateParticles"
-    },
-    {
-     "addr": "0x004cca90",
-     "name": "GetEditorTaskDescription"
+    "0xd0": {
+      "name": "m_DefaultUVSet",
+      "type": "tagUV[256]",
+      "source": "annotation",
+      "evidence_level": "unverified"
     }
-   ],
-   "source": "binary:vtable_walk 20261114 (ctor写表三元组裁决)",
-   "evidence_level": "binary_ctor_write"
   },
-  {
-   "addr": "0x0056f96c",
-   "slots": [
-    {
-     "addr": "0x004cd9f0",
-     "name": "UpdateFrame_4cbfc0"
+  "methods": {
+    "0x004cb480": {
+      "name": "AllocEffect",
+      "ordinal": 7,
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void*",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "flags": [
+        "override"
+      ],
+      "override_of": "0x0055434f",
+      "flags_evidence": "sig_model同名+同参数结构()+基槽0x0055434f(CEffObj) 2026-11-17 机械推导(sig退役后纯结构化判定)"
     },
-    {
-     "addr": "0x004c2850"
+    "0x004cb4c0": {
+      "name": "~CEffMeteor",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "flags": [
+        "dtor"
+      ],
+      "flags_evidence": "IDA名字形态=~CEffMeteor(??1/??_G析构族); decomp文件=CEffMeteor_~CEffMeteorvoid_004cb4c0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+      "name_note": " | cc修复20261120(batch2): fastcall→thiscall (C案: VC6律析构恒thiscall)"
     },
-    {
-     "addr": "0x004cda00",
-     "name": "_todo_4CDA00"
+    "0x004cb5e0": {
+      "name": "ResetState",
+      "ordinal": 2,
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": null
+          },
+          {
+            "type": "int",
+            "name": null
+          },
+          {
+            "type": "int",
+            "name": null
+          },
+          {
+            "type": "int",
+            "name": null
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "flags": [
+        "override"
+      ],
+      "override_of": "0x004c0610",
+      "flags_evidence": "同名+同归一签名(int,int,int,int)+基槽0x004c0610(CEffObj)注解签名匹配 2026-11-17 机械推导",
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ResetState): in"
+    },
+    "0x004cb800": {
+      "name": "Create",
+      "ordinal": 1,
+      "evidence_level": "chain_unified",
+      "sig_model": {
+        "return": "char",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "tagEffObjType *",
+            "name": null
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "name_note": " | C9sig链统一20261117→char __thiscall(tagEffObjType *): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→char __thiscall(tagEffObjType *): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→char __thiscall(tagEffObjType *): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 标签基锚20261117→char __thiscall(tagEffObjType *a2) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
+      "flags": [
+        "override"
+      ],
+      "override_of": "0x004c0600",
+      "flags_evidence": "同名+同归一签名(tagEffObjType)+基槽0x004c0600(CEffObj)注解签名匹配 2026-11-17 机械推导",
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+    },
+    "0x004cbfc0": {
+      "name": "UpdateFrame",
+      "ordinal": 5,
+      "evidence_level": "chain_unified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "float",
+            "name": null
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "name_note": " | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(float): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 标签基锚20261117→void __thiscall(int arg0) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
+      "flags": [
+        "override"
+      ],
+      "override_of": "0x004af760",
+      "flags_evidence": "同名+同归一签名(float)+基槽0x004af760(CEffObj)注解签名匹配 2026-11-17 机械推导",
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(UpdateFrame): i"
+    },
+    "0x004cc290": {
+      "name": "RenderEffectPass",
+      "ordinal": 12,
+      "evidence_level": "chain_unified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "float",
+            "name": null
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "name_note": " | C9sig基锚定20261117→void __thiscall(float)(基=CEffObj) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
+      "flags": [
+        "override"
+      ],
+      "override_of": "0x004af760",
+      "flags_evidence": "同名+同归一签名(float)+基槽0x004af760(CEffObj)注解签名匹配 2026-11-17 机械推导",
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(RenderEffectPas"
+    },
+    "0x004cbc50": {
+      "name": "Destroy",
+      "source": "vtable_migrated",
+      "ordinal": 6,
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "flags": [
+        "override"
+      ],
+      "override_of": "0x00401800",
+      "flags_evidence": "sig_model同名+同参数结构()+基槽0x00401800(CEffObj) 2026-11-17 机械推导(sig退役后纯结构化判定)"
+    },
+    "0x004ccba0": {
+      "name": "GetEditorObjDescription",
+      "source": "vtable_migrated",
+      "ordinal": 10,
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "const char *",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": null
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "flags": [
+        "override"
+      ],
+      "override_of": "0x004c0510",
+      "flags_evidence": "同名+同归一签名(int)+基槽0x004c0510(CEffObj)注解签名匹配 2026-11-17 机械推导",
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+    },
+    "0x004cca90": {
+      "name": "GetEditorTaskDescription",
+      "source": "vtable_migrated",
+      "ordinal": 14,
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "const char *",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": null
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "flags": [
+        "override"
+      ],
+      "override_of": "0x004c0510",
+      "flags_evidence": "同名+同归一签名(int)+基槽0x004c0510(CEffObj)注解签名匹配 2026-11-17 机械推导",
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+    },
+    "0x004cb4a0": {
+      "name": "~CEffMeteor",
+      "source": "vtable_gap_fill_v1(IDB:_sdtor_37) | 签名缺参批量 2026-10-06：ret 4/4=1 参 vs 签名 0——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧） | [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=CEffMeteor（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56F978,0x56F96C）",
+      "evidence_level": "A",
+      "adjudication": "confirmed",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "nVal1"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "flags": [
+        "dtor",
+        "deleting"
+      ],
+      "flags_evidence": "IDA名字形态=_scalar_dtor_B4A0(??1/??_G析构族); decomp文件=CEffMeteor_scalar_dtor_B4A0int_004cb4a0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。",
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(_scalar_dtor_B4"
+    },
+    "0x004cd9f0": {
+      "name": "UpdateFrameAdjustor",
+      "source": "[97 族注册 2026-10-17·裁决 A] adjustor thunk（sub ecx,imm8;jmp 0x004CBFC0）⇒ 目标名 CreateTask 继承+_adjthunk（零语义发明 ✓ 证据账目：体形 A 级+目标名注解面）",
+      "evidence_level": "A",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "name_note": "#432 正名：address 0x004cd9f0 是 adjustor thunk（0x4cd9f0/0x4d0c90：83 e9 0c sub ecx,0xc；e9 ... jmp 0x4cbfc0），目标为 CEffMeteor::UpdateFrame(float)，故保留调整器语义。"
+    },
+    "0x004cda00": {
+      "name": "dtor_thunk",
+      "source": "修复 2026-10-17: 待 idapro decompile 定真名 + declaration_only",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "name_note": " | 债清偿定谳20261121(第二批): probe24就地反编译——8B级adjustor thunk(this-0xC调整尾跳CEffMeteor_0(this-12))——CEff族-12嵌入模式(与CEffgbParticle/CEffExplosive同族); 编译器产物→decl_only; 旧名_todo_4CDA00=_todo占位(待decompile定真名任务清偿)"
+    },
+    "0x004cb3a0": {
+      "name": "CEffMeteor",
+      "flags": [
+        "ctor"
+      ],
+      "evidence_level": "verified",
+      "source": " | [ctor定谳 20261123] 工厂尾跳铁证: AllocEffect(虚工厂slot)原始汇编 new后 mov ecx,eax+jmp本址(=return new T 的VC6编译形); 本体mov e?,ecx(this=ecx)+域清零+vptr写(0x56f978)=ctor写表铁律; corpus sub_未型致工厂体 return int→void* C2440",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
     }
-   ],
-   "note": "MI次基类表(复核回滚20261116): ctor双写[+0xC]=本表; 前导=this调整thunk(sub ecx,off;jmp指纹); 槽名缺省待链律定谳; 推翻phantom_table_purge误判"
-  }
- ],
- "base_size": 16,
- "bases": [
-  {
-   "name": "CEffObj",
-   "offset": 0
   },
-  {
-   "name": "CTaskTpl_tagEffTaskParam_CEffMeteor",
-   "offset": 12
-  }
- ],
- "bases_source": "A: ctor `mov [reg+0Ch], offset <vtable>` (CEffModel sub_4CFC70 / CEffCylinder sub_4C3DD0)；PDB 全族 CTaskTpl 基 = 12；template_bases.json 记载 18 个 CEff* 共享该模板布局；二进制另有 58 处 `sub ecx,0Ch` 的 this 调整",
- "table_adjudication_pending": "registry ctor名=bisect误名(写表0), 需alloc-wrapper扫描定谳真表 — 组②挂起",
- "_phantom_tables_removed": [
-  {
-   "addr": "0x0056f96c",
-   "keep": "0056f978",
-   "date": "2026-11-16",
-   "evidence": "移位视图+ctor写后址(census)"
-  }
- ],
- "_purge_reverted": [
-  {
-   "addr": "0x0056f96c",
-   "date": "2026-11-16",
-   "reason": "对抗复核P0-1: 12字节移位视图=MI次基类表(adjustor thunk指纹+ctor双写), 原purge误判为普查伪影; 从二进制重建"
-  }
- ]
+  "vtables": [
+    {
+      "addr": "0x0056f978",
+      "base": null,
+      "slots": [
+        {
+          "addr": "0x004cb4a0",
+          "name": "_scalar_dtor_B4A0"
+        },
+        {
+          "addr": "0x004cb800",
+          "name": "Create"
+        },
+        {
+          "addr": "0x004cb5e0",
+          "name": "ResetState"
+        },
+        {
+          "addr": "0x00408bd0",
+          "name": "DestroyEffect",
+          "name_note": "槽名链律对齐20261116: 承CEffObj slot3根槽名(每槽一名)"
+        },
+        {
+          "addr": "0x00408bd0",
+          "name": "RenderScenePass",
+          "name_note": "槽名链律对齐20261116: 承CEffObj slot4根槽名(每槽一名)"
+        },
+        {
+          "addr": "0x004cbfc0",
+          "name": "UpdateFrame"
+        },
+        {
+          "addr": "0x004cbc50",
+          "name": "Destroy"
+        },
+        {
+          "addr": "0x004cb480",
+          "name": "AllocEffect"
+        },
+        {
+          "addr": "0x004c0500",
+          "name": "OnTest"
+        },
+        {
+          "addr": "0x004af760",
+          "name": "Update",
+          "name_note": "槽名修正20261116: 复核P1-3回滚按址误植, 承CEffObj slot9根槽名"
+        },
+        {
+          "addr": "0x004ccba0",
+          "name": "GetEditorObjDescription"
+        },
+        {
+          "addr": "0x004af760",
+          "name": "GetEffect",
+          "name_note": "槽名修正20261116: 复核P1-3回滚按址误植, 承CEffObj slot11根槽名"
+        },
+        {
+          "addr": "0x004cc290",
+          "name": "RenderEffectPass"
+        },
+        {
+          "addr": "0x004c15d0",
+          "name": "UpdateParticles"
+        },
+        {
+          "addr": "0x004cca90",
+          "name": "GetEditorTaskDescription"
+        }
+      ],
+      "source": "binary:vtable_walk 20261114 (ctor写表三元组裁决)",
+      "evidence_level": "binary_ctor_write"
+    },
+    {
+      "addr": "0x0056f96c",
+      "slots": [
+        {
+          "addr": "0x004cd9f0",
+          "name": "UpdateFrame"
+        },
+        {
+          "addr": "0x004c2850"
+        },
+        {
+          "addr": "0x004cda00",
+          "name": "_todo_4CDA00"
+        }
+      ],
+      "note": "MI次基类表(复核回滚20261116): ctor双写[+0xC]=本表; 前导=this调整thunk(sub ecx,off;jmp指纹); 槽名缺省待链律定谳; 推翻phantom_table_purge误判"
+    }
+  ],
+  "base_size": 16,
+  "bases": [
+    {
+      "name": "CEffObj",
+      "offset": 0
+    },
+    {
+      "name": "CTaskTpl_tagEffTaskParam_CEffMeteor",
+      "offset": 12
+    }
+  ],
+  "bases_source": "A: ctor `mov [reg+0Ch], offset <vtable>` (CEffModel sub_4CFC70 / CEffCylinder sub_4C3DD0)；PDB 全族 CTaskTpl 基 = 12；template_bases.json 记载 18 个 CEff* 共享该模板布局；二进制另有 58 处 `sub ecx,0Ch` 的 this 调整",
+  "table_adjudication_pending": "registry ctor名=bisect误名(写表0), 需alloc-wrapper扫描定谳真表 — 组②挂起",
+  "_phantom_tables_removed": [
+    {
+      "addr": "0x0056f96c",
+      "keep": "0056f978",
+      "date": "2026-11-16",
+      "evidence": "移位视图+ctor写后址(census)"
+    }
+  ],
+  "_purge_reverted": [
+    {
+      "addr": "0x0056f96c",
+      "date": "2026-11-16",
+      "reason": "对抗复核P0-1: 12字节移位视图=MI次基类表(adjustor thunk指纹+ctor双写), 原purge误判为普查伪影; 从二进制重建"
+    }
+  ]
 }

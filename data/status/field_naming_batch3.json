@@ -1,0 +1,287 @@
+{
+ "generated_at": "2026-12-05T01:38:00+08:00",
+ "source": "pipeline/check_annotations.py naming_rule_checks",
+ "counts": {
+  "start": 438,
+  "end": 413,
+  "renamed": 25
+ },
+ "entries": [
+  {
+   "class": "CCBLineupWindow",
+   "key": "0x0051d340",
+   "old": "OnMessage_d340",
+   "new": "OnMessage",
+   "evidence_level": "B",
+   "evidence_file": "asm/pal3/decomp/CCBLineupWindow_OnMessage_d340int_0051d340.json",
+   "decomp_name": "CCBLineupWindow::OnMessage_d340(int *)",
+   "evidence": "char __thiscall CCBLineupWindow::OnMessage_d340(CCBLineupWindow *this, int *msg) / { /   UIPushButton *v2; // eax"
+  },
+  {
+   "class": "CCBLineupWindow",
+   "key": "0x0051d3f0",
+   "old": "Update_d3f0",
+   "new": "Update",
+   "evidence_level": "B",
+   "evidence_file": "asm/pal3/decomp/CCBLineupWindow_Update_d3f0int_0051d3f0.json",
+   "decomp_name": "CCBLineupWindow::Update_d3f0(int *)",
+   "evidence": "char __thiscall CCBLineupWindow::Update_d3f0(CCBLineupWindow *this, int *deltatime) / { /   NameSys *Sys; // eax"
+  },
+  {
+   "class": "CCBRoleState",
+   "key": "0x004a3360",
+   "old": "Init_3360",
+   "new": "Init",
+   "evidence_level": "B",
+   "evidence_file": "asm/pal3/decomp/CCBRoleState_Init_3360char_int_int_004a3360.json",
+   "decomp_name": "CCBRoleState::Init_3360(char *,int,int *)",
+   "evidence": "int __thiscall CCBRoleState::Init_3360(CCBRoleState *this, CHAR *thisa, int a2, int *a3) / { /   char *v4; // edi"
+  },
+  {
+   "class": "CCBRoleState",
+   "key": "0x004f0a10",
+   "old": "CalcCombatDamage_0a10",
+   "new": "CalcCombatDamage",
+   "evidence_level": "B",
+   "evidence_file": "asm/pal3/decomp/CCBRoleState_CalcCombatDamage_0a10int_004f0a10.json",
+   "decomp_name": "CCBRoleState::CalcCombatDamage_0a10(int)",
+   "evidence": "char __thiscall CCBRoleState::CalcCombatDamage_0a10(CCBRoleState *this, int nVal) / { /   unsigned int v3; // ebx"
+  },
+  {
+   "class": "CCBRoleState",
+   "key": "0x004fa930",
+   "old": "UpdateRoleMP_a930",
+   "new": "UpdateRoleMP",
+   "evidence_level": "B",
+   "evidence_file": "asm/pal3/decomp/CCBRoleState_UpdateRoleMP_a930char_int_004fa930.json",
+   "decomp_name": "CCBRoleState::UpdateRoleMP_a930(char,int)",
+   "evidence": "char __thiscall CCBRoleState::UpdateRoleMP_a930(CCBRoleState *this, char arg0, int nVal) / { /   int v3; // ebx"
+  },
+  {
+   "class": "CCBStage",
+   "key": "0x004fc0a0",
+   "old": "Update_C0A0",
+   "new": "UpdateTaskSequence",
+   "evidence_level": "B",
+   "evidence_file": "asm/pal3/decomp/CCBStage_Update_C0A0void_004fc0a0.json",
+   "decomp_name": "CCBStage::Update_C0A0(void)",
+   "evidence": "void __thiscall CCBStage::Update_C0A0(CCBStage *this) / { /   void *v1; // esi"
+  },
+  {
+   "class": "CCBStage",
+   "key": "0x004fcc50",
+   "old": "GetTaskState_cc50",
+   "new": "GetTaskState",
+   "evidence_level": "B",
+   "evidence_file": "asm/pal3/decomp/CCBStage_GetTaskState_cc50int_int_004fcc50.json",
+   "decomp_name": "CCBStage::GetTaskState_cc50(int,int)",
+   "evidence": "char __thiscall CCBStage::GetTaskState_cc50(CCBStage *this, int nIndex, ECBStageTaskState State) / { /   int v3; // ebx"
+  },
+  {
+   "class": "CCBStage",
+   "key": "0x0050a8e0",
+   "old": "DelTask_a8e0",
+   "new": "DelTask",
+   "evidence_level": "B",
+   "evidence_file": "asm/pal3/decomp/CCBStage_DelTask_a8e0int_0050a8e0.json",
+   "decomp_name": "CCBStage::DelTask_a8e0(int)",
+   "evidence": "bool __thiscall CCBStage::DelTask_a8e0(CCBStage *this, int nIndex) / { /   LODWORD(this->m_aTask[2].SubTask[13].fTemp4) = nIndex;"
+  },
+  {
+   "class": "CCBStageCam",
+   "key": "0x004e95a0",
+   "old": "Update_95A0",
+   "new": "Update",
+   "evidence_level": "B",
+   "evidence_file": "asm/pal3/decomp/CCBStageCam_Update_95A0int_004e95a0.json",
+   "decomp_name": "CCBStageCam::Update_95A0(int)",
+   "evidence": "int __thiscall CCBStageCam::Update_95A0(CCBStageCam *this, HWND hDlg) / { /   int v4; // edi"
+  },
+  {
+   "class": "CCBSystem",
+   "key": "0x00515200",
+   "old": "PassCmdToThread_5200",
+   "new": "PassCmdToThread",
+   "evidence_level": "B",
+   "evidence_file": "asm/pal3/decomp/CCBSystem_PassCmdToThread_5200int_tagCmdData_00515200.json",
+   "decomp_name": "CCBSystem::PassCmdToThread_5200(int,tagCmdData *)",
+   "evidence": "int __thiscall CCBSystem::PassCmdToThread_5200(CCBSystem *this, int nThreadIndex, tagCmdData *pCmdData) / { /   int m_nThread; // eax"
+  },
+  {
+   "class": "CCBSystem",
+   "key": "0x00515e70",
+   "old": "Cleanup_5E70",
+   "new": "Cleanup",
+   "evidence_level": "B",
+   "evidence_file": "asm/pal3/decomp/CCBSystem_Cleanup_5E70void_00515e70.json",
+   "decomp_name": "CCBSystem::Cleanup_5E70(void)",
+   "evidence": "void __thiscall CCBSystem::Cleanup_5E70(CCBSystem *this) / { /   g_fCBCamParam = 12.0 + 12.0;"
+  },
+  {
+   "class": "CCBUICtrl",
+   "key": "0x004ea6d0",
+   "old": "DlgProcEffect_a6d0",
+   "new": "DlgProcEffect",
+   "evidence_level": "B",
+   "evidence_file": "asm/pal3/decomp/CCBUICtrl_DlgProcEffect_a6d0int_int_004ea6d0.json",
+   "decomp_name": "CCBUICtrl::DlgProcEffect_a6d0(int,int)",
+   "evidence": "char __thiscall CCBUICtrl::DlgProcEffect_a6d0(CCBUICtrl *this, HWND hDlg, int a3) / { /   _DWORD *v4; // ebx"
+  },
+  {
+   "class": "CCBUICtrl",
+   "key": "0x0051b8c0",
+   "old": "Update_B8C0",
+   "new": "Update",
+   "evidence_level": "B",
+   "evidence_file": "asm/pal3/decomp/CCBUICtrl_Update_B8C0void_0051b8c0.json",
+   "decomp_name": "CCBUICtrl::Update_B8C0(void)",
+   "evidence": "void __thiscall CCBUICtrl::Update_B8C0(CCBUICtrl *this) / { /   int v2; // [esp+8h] [ebp+4h]"
+  },
+  {
+   "class": "CCBUIPanel",
+   "key": "0x00454590",
+   "old": "OnMessage_4590",
+   "new": "OnMessage",
+   "evidence_level": "B",
+   "evidence_file": "asm/pal3/decomp/sub_454590_00454590.json",
+   "decomp_name": "sub_454590",
+   "evidence": "int __thiscall sub_454590(CCBUIPanel *this, int nVal, int nVal2, int nVal3) / { /   int v6; // ecx"
+  },
+  {
+   "class": "CEffMeteor",
+   "key": "0x004cd9f0",
+   "old": "UpdateFrame_4cbfc0",
+   "new": "UpdateFrameAdjustor",
+   "evidence_level": "B",
+   "evidence_file": "data/status/_disasm_cache.txt:261908",
+   "decomp_name": "CEffMeteor::UpdateFrameAdjustor",
+   "evidence": "83 e9 0c sub ecx,0xc / e9 c8 e5 ff ff jmp 0x4cbfc0 / target=CEffModel? CEffMeteor::UpdateFrame(float)"
+  },
+  {
+   "class": "CEffModel",
+   "key": "0x004d0c90",
+   "old": "_todo_004D0C90",
+   "new": "UpdateFrameAdjustor",
+   "evidence_level": "B",
+   "evidence_file": "data/status/_disasm_cache.txt:266576",
+   "decomp_name": "CEffModel::UpdateFrameAdjustor",
+   "evidence": "83 e9 0c sub ecx,0xc / e9 18 f3 ff ff jmp 0x4cffb0 / target=CEffModel::UpdateFrame(float)"
+  },
+  {
+   "class": "CEffectSystem",
+   "key": "0x004c6340",
+   "old": "CreateEffect_6340",
+   "new": "CreateEffect",
+   "evidence_level": "B",
+   "evidence_file": "asm/pal3/decomp/CEffectSystem_CreateEffect_6340void_004c6340.json",
+   "decomp_name": "CEffectSystem::CreateEffect_6340(void)",
+   "evidence": "int __thiscall CEffectSystem::CreateEffect_6340(CEffectSystem *this) / { /   int result; // eax"
+  },
+  {
+   "class": "Camera",
+   "key": "0x00439930",
+   "old": "UpdateCameraLookAt_9930",
+   "new": "UpdateCameraLookAt",
+   "evidence_level": "B",
+   "evidence_file": "asm/pal3/decomp/Camera_UpdateCameraLookAt_9930int_int_int_00439930.json",
+   "decomp_name": "Camera::UpdateCameraLookAt_9930(int,int,int)",
+   "evidence": "void __thiscall Camera::UpdateCameraLookAt_9930(Camera *this, int nScreenX, int nScreenY, int nOffsetY) / { /   gbCamera *m_pCamera; // ecx"
+  },
+  {
+   "class": "LineupUI",
+   "key": "0x00477bb0",
+   "old": "OnMessage_7bb0",
+   "new": "OnMessage",
+   "evidence_level": "B",
+   "evidence_file": "asm/pal3/decomp/LineupUI_OnMessage_7bb0int_int_int_00477bb0.json",
+   "decomp_name": "LineupUI::OnMessage_7bb0(int,int,int)",
+   "evidence": "int __thiscall LineupUI::OnMessage_7bb0(LineupUI *this, int msg, int wparam, int lparam) / { /   int v5; // eax"
+  },
+  {
+   "class": "PAL_GDB",
+   "key": "0x004790f0",
+   "old": "GDB_GetRoleNum_90F0",
+   "new": "GDB_GetRoleNum",
+   "evidence_level": "B",
+   "evidence_file": "asm/pal3/decomp/PAL_GDB_GDB_GetRoleNum_90F0void_004790f0.json",
+   "decomp_name": "PAL_GDB::GDB_GetRoleNum_90F0(void)",
+   "evidence": "int __thiscall PAL_GDB::GDB_GetRoleNum_90F0(PAL_GDB *this) / { /   return this->m_head.SkillNum;"
+  },
+  {
+   "class": "PAL_GDB",
+   "key": "0x00479250",
+   "old": "GDB_GetItemNum_9250",
+   "new": "GDB_GetItemNum",
+   "evidence_level": "B",
+   "evidence_file": "asm/pal3/decomp/PAL_GDB_GDB_GetItemNum_9250void_00479250.json",
+   "decomp_name": "PAL_GDB::GDB_GetItemNum_9250(void)",
+   "evidence": "int __thiscall PAL_GDB::GDB_GetItemNum_9250(PAL_GDB *this) / { /   return this->m_head.ComboNum;"
+  },
+  {
+   "class": "RoleSystem",
+   "key": "0x00412710",
+   "old": "UpdateTransform_2710",
+   "new": "UpdateTransform",
+   "evidence_level": "B",
+   "evidence_file": "asm/pal3/decomp/RoleSystem_UpdateTransform_2710void_00412710.json",
+   "decomp_name": "RoleSystem::UpdateTransform_2710(void)",
+   "evidence": "int __thiscall RoleSystem::UpdateTransform_2710(RoleSystem *this) / { /   __int64 m_nCoreState; // rax"
+  },
+  {
+   "class": "RoleSystem",
+   "key": "0x00414350",
+   "old": "UpdateMovement_4350",
+   "new": "UpdateMovement",
+   "evidence_level": "B",
+   "evidence_file": "asm/pal3/decomp/RoleSystem_UpdateMovement_4350double_gbVec3D_00414350.json",
+   "decomp_name": "RoleSystem::UpdateMovement_4350(double,gbVec3D *)",
+   "evidence": "double __thiscall RoleSystem::UpdateMovement_4350(RoleSystem *this, double result, gbVec3D *pB) / { /   RoleSystem *v4; // ebp"
+  },
+  {
+   "class": "UICursor",
+   "key": "0x00541cc0",
+   "old": "Update_1CC0",
+   "new": "Update",
+   "evidence_level": "B",
+   "evidence_file": "asm/pal3/decomp/UICursor_Update_1CC0void_00541cc0.json",
+   "decomp_name": "UICursor::Update_1CC0(void)",
+   "evidence": "void __thiscall UICursor::Update_1CC0(UICursor *this) / { /   gbUpdateCurTime();"
+  },
+  {
+   "class": "UIListBox",
+   "key": "0x00451aa0",
+   "old": "OnMessage_1AA0",
+   "new": "OnMessage",
+   "evidence_level": "B",
+   "evidence_file": "asm/pal3/decomp/UIListBox_OnMessage_1AA0int_int_int_00451aa0.json",
+   "decomp_name": "UIListBox::OnMessage_1AA0(int,int,int)",
+   "evidence": "int __thiscall UIListBox::OnMessage_1AA0(UIListBox *this, int a2, int a3, int a4) / { /   if ( a2 == 1007 )"
+  }
+ ],
+ "not_renamable": [
+  {
+   "pattern": "_tail_000",
+   "reason": "生成器合成的类尾占位，不是二进制字段"
+  },
+  {
+   "pattern": "m_nTodo_* 零访问",
+   "reason": "类内0次精确访问、无步长/取指证据"
+  },
+  {
+   "pattern": "_gap_*",
+   "reason": "布局空洞占位，无访问"
+  },
+  {
+   "pattern": "UIWnd 0x004d589c SetRect",
+   "reason": "该地址是 90 nop，decomp 为自由函数 SetRect0(tagRECT*)/JUMPOUT，非 UIWnd 成员入口；撤名"
+  },
+  {
+   "pattern": "UICaption 0x00450670 DestroyCaption",
+   "reason": "decomp 为 __cdecl UICaption_Destroy() 自由函数形，归属证据不足；撤名"
+  },
+  {
+   "pattern": "同名同签候选",
+   "reason": "去后缀与同类既有同名同签方法冲突 C8（Actor CopyConstruct、UIListBox Destroy/Render、UISceneMap Render、WeatherEffectNode GetBoundSphere/Update、CEffSParticle/CEffShock GetEditorTaskDescription、PAL3/RenderTarget2 Render、CCBSystem Initialize）"
+  }
+ ]
+}

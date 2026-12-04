@@ -1,299 +1,299 @@
 {
- "_phantom_tables_removed": [
-  {
-   "addr": "0x0056afa4",
-   "date": "2026-11-16",
-   "evidence": "后址=UIWnd七槽骨架(445e70/445b90/445d10)",
-   "keep": "0056afb0"
-  }
- ],
- "_purge_reverted": [
-  {
-   "addr": "0x0056afa4",
-   "date": "2026-11-16",
-   "reason": "对抗复核P0-1: 12字节移位视图=MI次基类表(adjustor thunk指纹+ctor双写), 原purge误判为普查伪影; 从二进制重建"
-  }
- ],
- "base_size": 76,
- "bases": [
-  {
-   "name": "UIWnd",
-   "offset": 0
-  },
-  {
-   "name": "PalScriptWaitObj",
-   "offset": 68
-  }
- ],
- "binary_size": 96,
- "known_members": {
-  "0x4c": {
-   "evidence_level": "unverified",
-   "name": "m_tex",
-   "source": "annotation",
-   "type": "gbTexture *"
-  },
-  "0x50": {
-   "evidence_level": "unverified",
-   "name": "m_numline",
-   "source": "annotation",
-   "type": "int"
-  },
-  "0x54": {
-   "evidence_level": "unverified",
-   "name": "m_lineheight",
-   "source": "annotation",
-   "type": "int"
-  },
-  "0x58": {
-   "evidence_level": "unverified",
-   "name": "m_curline",
-   "source": "annotation",
-   "type": "int"
-  },
-  "0x5c": {
-   "evidence_level": "unverified",
-   "name": "m_linetime",
-   "source": "annotation",
-   "type": "float"
-  }
- },
- "methods": {
-  "0x0043a7f0": {
-   "evidence_level": "chain_unified",
-   "flags": [
-    "dtor",
-    "deleting"
-   ],
-   "name": "~UICaption",
-   "name_note": "[#229 首批] 删除式析构伴生：体形 call <callee>; test al,1; je; operator delete; ret 4 与源函数 dtor 成对；callee UICaption::Destroy2 后 delete",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": null,
-      "type": "char"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   }
-  },
-  "0x0043a810": {
-   "evidence_level": "A",
-   "name": "~UICaption",
-   "name_note": "完整形析构源：删除式 0x0043a7f0 的 +0x3 call 目标，体写 vptr 后 Destroy+MoveWindow+UIWnd::~UIWnd；#384 A pilot：dtor flag + 合法类名",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "role": "complete_dtor",
-   "flags": [
-    "dtor"
-   ]
-  },
-  "0x0043a870": {
-   "adjudication": "rejected",
-   "evidence_level": "unverified",
-   "name": "CreateChildWidget",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": null,
+  "_phantom_tables_removed": [
+    {
+      "addr": "0x0056afa4",
+      "date": "2026-11-16",
+      "evidence": "后址=UIWnd七槽骨架(445e70/445b90/445d10)",
+      "keep": "0056afb0"
+    }
+  ],
+  "_purge_reverted": [
+    {
+      "addr": "0x0056afa4",
+      "date": "2026-11-16",
+      "reason": "对抗复核P0-1: 12字节移位视图=MI次基类表(adjustor thunk指纹+ctor双写), 原purge误判为普查伪影; 从二进制重建"
+    }
+  ],
+  "base_size": 76,
+  "bases": [
+    {
+      "name": "UIWnd",
+      "offset": 0
+    },
+    {
+      "name": "PalScriptWaitObj",
+      "offset": 68
+    }
+  ],
+  "binary_size": 96,
+  "known_members": {
+    "0x4c": {
+      "evidence_level": "unverified",
+      "name": "m_tex",
+      "source": "annotation",
+      "type": "gbTexture *"
+    },
+    "0x50": {
+      "evidence_level": "unverified",
+      "name": "m_numline",
+      "source": "annotation",
       "type": "int"
-     },
-     {
-      "name": "pRect",
-      "type": "void *"
-     },
-     {
-      "name": "parent",
-      "type": "UIWnd *"
-     },
-     {
-      "name": "pszName",
-      "type": "const char *"
-     },
-     {
-      "name": null,
-      "type": "char"
-     }
-    ],
-    "pending": false,
-    "return": "gbVFileSystem *",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只",
-   "source": "vtable_gap_fill_v1(from UICaption.json) | multiclaim 裁决 2026-11-03: 败于 UICaption（uniq=2）"
-  },
-  "0x0043ab00": {
-   "adjudication": "confirmed",
-   "evidence_level": "verified",
-   "name": "Destroy",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "source": "vtable_gap_fill_v1(from UICaption.json) | [重裁决 20261123] 撤销 rejected(gap-fill时代拒绝前提=槽证据缺失, 现已存在): ①UIScenePanel vtable 0x56b018 slot#3=0x43ab00 在册(五面卡:base(UICaption) ctor三写MI组装) ②hexrays this型=UICaption*(IDB类型互证) ③家族面=UICaption::Destroy2(0x43a810)调本址+DestroyPanel/DestroyAll兄弟; IDB名Destroy_27=UIScenePanel时代编号残留→apply改名后语料限定形渲染, UICaption.cpp C2065清偿"
-  },
-  "0x0043ab20": {
-   "adjudication": "rejected",
-   "evidence_level": "unverified",
-   "name": "Update2",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nVal",
+    },
+    "0x54": {
+      "evidence_level": "unverified",
+      "name": "m_lineheight",
+      "source": "annotation",
       "type": "int"
-     },
-     {
-      "name": "nVal2",
+    },
+    "0x58": {
+      "evidence_level": "unverified",
+      "name": "m_curline",
+      "source": "annotation",
       "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "BOOL",
-    "varargs": false
-   },
-   "source": "vtable_gap_fill_v1(from UICaption.json)"
+    },
+    "0x5c": {
+      "evidence_level": "unverified",
+      "name": "m_linetime",
+      "source": "annotation",
+      "type": "float"
+    }
   },
-  "0x004427c0": {
-   "evidence_level": "unverified",
-   "name": "SetEnable",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "szName",
-      "type": "int"
-     },
-     {
-      "name": "bEnable",
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetEnable): int"
+  "methods": {
+    "0x0043a7f0": {
+      "evidence_level": "chain_unified",
+      "flags": [
+        "dtor",
+        "deleting"
+      ],
+      "name": "~UICaption",
+      "name_note": "[#229 首批] 删除式析构伴生：体形 call <callee>; test al,1; je; operator delete; ret 4 与源函数 dtor 成对；callee UICaption::Destroy2 后 delete",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": null,
+            "type": "char"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      }
+    },
+    "0x0043a810": {
+      "evidence_level": "A",
+      "name": "~UICaption",
+      "name_note": "完整形析构源：删除式 0x0043a7f0 的 +0x3 call 目标，体写 vptr 后 Destroy+MoveWindow+UIWnd::~UIWnd；#384 A pilot：dtor flag + 合法类名",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "role": "complete_dtor",
+      "flags": [
+        "dtor"
+      ]
+    },
+    "0x0043a870": {
+      "adjudication": "rejected",
+      "evidence_level": "unverified",
+      "name": "CreateChildWidget",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": null,
+            "type": "int"
+          },
+          {
+            "name": "pRect",
+            "type": "void *"
+          },
+          {
+            "name": "parent",
+            "type": "UIWnd *"
+          },
+          {
+            "name": "pszName",
+            "type": "const char *"
+          },
+          {
+            "name": null,
+            "type": "char"
+          }
+        ],
+        "pending": false,
+        "return": "gbVFileSystem *",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只",
+      "source": "vtable_gap_fill_v1(from UICaption.json) | multiclaim 裁决 2026-11-03: 败于 UICaption（uniq=2）"
+    },
+    "0x0043ab00": {
+      "adjudication": "confirmed",
+      "evidence_level": "verified",
+      "name": "Destroy",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "source": "vtable_gap_fill_v1(from UICaption.json) | [重裁决 20261123] 撤销 rejected(gap-fill时代拒绝前提=槽证据缺失, 现已存在): ①UIScenePanel vtable 0x56b018 slot#3=0x43ab00 在册(五面卡:base(UICaption) ctor三写MI组装) ②hexrays this型=UICaption*(IDB类型互证) ③家族面=UICaption::Destroy2(0x43a810)调本址+DestroyPanel/DestroyAll兄弟; IDB名Destroy_27=UIScenePanel时代编号残留→apply改名后语料限定形渲染, UICaption.cpp C2065清偿"
+    },
+    "0x0043ab20": {
+      "adjudication": "rejected",
+      "evidence_level": "unverified",
+      "name": "Update2",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nVal",
+            "type": "int"
+          },
+          {
+            "name": "nVal2",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "BOOL",
+        "varargs": false
+      },
+      "source": "vtable_gap_fill_v1(from UICaption.json)"
+    },
+    "0x004427c0": {
+      "evidence_level": "unverified",
+      "name": "SetEnable",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "szName",
+            "type": "int"
+          },
+          {
+            "name": "bEnable",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetEnable): int"
+    },
+    "0x004461f0": {
+      "evidence_level": "unverified",
+      "name": "DestroyPanel",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      }
+    },
+    "0x00450320": {
+      "evidence_level": "unverified",
+      "name": "LayoutDefault",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      }
+    },
+    "0x004503c0": {
+      "name": "OnEvent",
+      "name_note": "空覆盖虚方法",
+      "name_source": "IDA语义分析 2026-10-31 批3-6",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "a2",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(OnEvent): int(v"
+    },
+    "0x00450440": {
+      "evidence_level": "unverified",
+      "name": "RenderContent",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "int",
+        "varargs": false
+      },
+      "source": "ida_xref:sub_fix_from_decomp_this_type"
+    },
+    "0x00450560": {
+      "evidence_level": "unverified",
+      "name": "IsOnScreen",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nVal",
+            "type": "int"
+          },
+          {
+            "name": "nVal2",
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "BOOL",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(IsOnScreen): int(int,int,int); 原注解无",
+      "source": "ida_xref:sub_fix_from_decomp_this_type"
+    },
+    "0x00450670": {
+      "evidence_level": "unverified",
+      "name": "_todo_0670",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "source": "| [method 27 余量批 2026-10-16 analyzer] 表 0x0056B0E0 认领连带注册"
+    }
   },
-  "0x004461f0": {
-   "evidence_level": "unverified",
-   "name": "DestroyPanel",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   }
+  "name": "UICaption",
+  "note": " | C8伴生治理20261121: 非vtable绑定~X伴生删除(1条)——编译器自唯一virtual ~UICaption()再生(deleting/adjustor/ICF形态均再生); 槽绑定0+完整形2留",
+  "size_evidence": "[IMPOSSIBLE 尺寸修正 2026-10-16] 96 → 344（A 级 new-ctor 三元组：new@0x4a7a05 push $0x158(344) → call 0x43a810（注解名 Destroy2=疑 ctor 误名族））· req=344 吻合 ✓ 原尺寸低估（IMPOSSIBLE 成因）",
+  "size_note": "尺寸矫正20261117: 344→96。双证=成员末端m_linetime@0x5c+4恰96 + UIGameFrm布局区间[0x104,0x164)=96(m_cap@0x104, 下一成员m_note@0x164); 原344=chimera",
+  "table_addr_authority": {
+    "date": "2026-11-15",
+    "note": "现注解3表址(0x56AC70/0x56B0E0/0x56B0D4)全错; 0x56B0D4的thunk sub=72与声明PSWO@68矛盾; V1误报除名样本",
+    "source": "_cleanup_vtable_class_reconcile.md:569 (完备性裁决书D节确认权威源)",
+    "true_tables": {
+      "primary": "0x56afb0",
+      "second_pswo": "0x56afa4"
+    }
   },
-  "0x00450320": {
-   "evidence_level": "unverified",
-   "name": "LayoutDefault",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   }
-  },
-  "0x004503c0": {
-   "name": "OnEvent",
-   "name_note": "空覆盖虚方法",
-   "name_source": "IDA语义分析 2026-10-31 批3-6",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "a2",
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(OnEvent): int(v"
-  },
-  "0x00450440": {
-   "evidence_level": "unverified",
-   "name": "RenderContent",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "int",
-    "varargs": false
-   },
-   "source": "ida_xref:sub_fix_from_decomp_this_type"
-  },
-  "0x00450560": {
-   "evidence_level": "unverified",
-   "name": "IsOnScreen",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": "nVal",
-      "type": "int"
-     },
-     {
-      "name": "nVal2",
-      "type": "int"
-     }
-    ],
-    "pending": false,
-    "return": "BOOL",
-    "varargs": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(IsOnScreen): int(int,int,int); 原注解无",
-   "source": "ida_xref:sub_fix_from_decomp_this_type"
-  },
-  "0x00450670": {
-   "evidence_level": "unverified",
-   "name": "_todo_0670",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "source": "| [method 27 余量批 2026-10-16 analyzer] 表 0x0056B0E0 认领连带注册"
-  }
- },
- "name": "UICaption",
- "note": " | C8伴生治理20261121: 非vtable绑定~X伴生删除(1条)——编译器自唯一virtual ~UICaption()再生(deleting/adjustor/ICF形态均再生); 槽绑定0+完整形2留",
- "size_evidence": "[IMPOSSIBLE 尺寸修正 2026-10-16] 96 → 344（A 级 new-ctor 三元组：new@0x4a7a05 push $0x158(344) → call 0x43a810（注解名 Destroy2=疑 ctor 误名族））· req=344 吻合 ✓ 原尺寸低估（IMPOSSIBLE 成因）",
- "size_note": "尺寸矫正20261117: 344→96。双证=成员末端m_linetime@0x5c+4恰96 + UIGameFrm布局区间[0x104,0x164)=96(m_cap@0x104, 下一成员m_note@0x164); 原344=chimera",
- "table_addr_authority": {
-  "date": "2026-11-15",
-  "note": "现注解3表址(0x56AC70/0x56B0E0/0x56B0D4)全错; 0x56B0D4的thunk sub=72与声明PSWO@68矛盾; V1误报除名样本",
-  "source": "_cleanup_vtable_class_reconcile.md:569 (完备性裁决书D节确认权威源)",
-  "true_tables": {
-   "primary": "0x56afb0",
-   "second_pswo": "0x56afa4"
-  }
- },
- "vtables": [
-  {
-   "addr": "0x0056afb0",
-   "base": null,
-   "evidence_level": "binary_reconcile",
-   "slots": [],
-   "source": "主表(reconcile:569权威源)"
-  }
- ]
+  "vtables": [
+    {
+      "addr": "0x0056afb0",
+      "base": null,
+      "evidence_level": "binary_reconcile",
+      "slots": [],
+      "source": "主表(reconcile:569权威源)"
+    }
+  ]
 }
