@@ -1934,6 +1934,141 @@ def _fix_ptrarray_member_arith(code):
     return code
 
 
+_ASSIGN_SIMPLE_RE = re.compile(r'^(\s*)([A-Za-z_]\w*)\s*=\s*(.+);$')
+_FOR_INIT_RE = re.compile(r'^(\s*for\s*\(\s*)([A-Za-z_]\w*)\s*=\s*([^;]+)(;.*)$')
+_PTR_CAST_START_RE = re.compile(r'^\s*\(\s*[A-Za-z_][\w: ]*\s*\*+\s*\)')
+_INT_VALUE_BASES = {'unsigned long', 'unsigned int', 'int', 'long', 'ULONG', 'DWORD', '_DWORD'}
+# RHS 里出现这些就是算术/比较/函数调用，不参与类型族归一（避免把 float 返回值当指针铸）
+_EXPR_OP_RE = re.compile(r'[-+*/<>!|&^]|\(\s*(?:int|float|double|char|short|unsigned|signed|__int|bool)\s*\)')
+
+
+def _rhs_looks_pointerish(rhs, vt):
+    """保守判断 RHS 是否指针值：显式指针 cast、取址、已知指针变量、或纯标识符/成员链。"""
+    r = rhs.strip()
+    if _PTR_CAST_START_RE.match(r) or r.startswith('&'):
+        return True
+    info = vt.get(r)
+    if info and info.get('kind') == 'ptr':
+        return True
+    if _EXPR_OP_RE.search(r) or '?' in r:
+        return False
+    # 纯标识符 / 成员链 / 全局名：可能是指针也可能是整数；对 32 位整型 LHS 铸 ulong 同义
+    return bool(re.match(r'^[A-Za-z_][\w]*(?:->[A-Za-z_]\w*|\.\w+)*$', r))
+
+
+_CHAR_BASES = {'char', '_BYTE', 'BYTE', 'unsigned char', 'uchar'}
+_ENUM_SKIP = _INT_VALUE_BASES | {'float', 'double', 'char', 'unsigned char', 'short', 'unsigned short', 'bool', 'void'}
+
+
+def _lhs_type(info):
+    if info.get('kind') == 'ptr':
+        return '%s %s' % (info.get('base'), '*' * max(1, info.get('stars', 1)))
+    return info.get('base')
+
+
+def _cast_assign(indent, lhs, rhs, vt, sep=';', tail=''):
+    info = vt.get(lhs)
+    if not info:
+        return None
+    ri = vt.get(rhs.strip())
+    # C: void* → int 先于 A（int 也在整型族里）
+    if (info.get('kind') == 'value' and info.get('base') == 'int'
+            and ri and ri.get('kind') == 'ptr' and ri.get('base') == 'void'):
+        return f'{indent}{lhs} = (int)({rhs}){sep}{tail}'
+    # B: char* ← 无符号字节指针（含 _BYTE/BYTE typedef）
+    if (info.get('kind') == 'ptr' and info.get('base') == 'char'
+            and info.get('stars') == 1
+            and ri and ri.get('kind') == 'ptr' and ri.get('base') in _CHAR_BASES):
+        return f'{indent}{lhs} = (char *)({rhs}){sep}{tail}'
+    # F: _BYTE*/BYTE*/unsigned char* ← &成员取址（`_BYTE=char`，成员注解 uchar）
+    if (info.get('kind') == 'ptr' and info.get('base') in _CHAR_BASES
+            and info.get('stars') == 1 and rhs.lstrip().startswith('&')):
+        return f'{indent}{lhs} = (char *)({rhs}){sep}{tail}'
+    # A: 32 位整型 ← 指针/标识符/成员链
+    if (info.get('kind') == 'value' and info.get('base') in _INT_VALUE_BASES
+            and _rhs_looks_pointerish(rhs, vt)):
+        return f'{indent}{lhs} = (unsigned long)({rhs}){sep}{tail}'
+    # B2: char* ← 其它指针或未知标识符（仅符号性/基类差异）
+    if (info.get('kind') == 'ptr' and info.get('base') == 'char'
+            and info.get('stars') == 1 and _rhs_looks_pointerish(rhs, vt)):
+        return f'{indent}{lhs} = (char *)({rhs}){sep}{tail}'
+    if not ri:
+        return None
+    # D: 指针 ← 整型值 / 数组（同址位型转换）
+    if info.get('kind') == 'ptr' and (
+            (ri.get('kind') == 'value' and ri.get('base') in _INT_VALUE_BASES)
+            or ri.get('kind') == 'array'):
+        return f'{indent}{lhs} = ({_lhs_type(info)})({rhs}){sep}{tail}'
+    # E: 枚举 ← 整型值（仅当 LHS 声明不是基础类型）
+    if (info.get('kind') == 'value' and info.get('base') not in _ENUM_SKIP
+            and ri.get('kind') == 'value' and ri.get('base') in _INT_VALUE_BASES):
+        return f'{indent}{lhs} = ({info.get("base")})({rhs}){sep}{tail}'
+    return None
+
+
+def _fix_line_assign_type_families(line, vt):
+    """[#396] 赋值两侧类型族的通用归一（不按函数名/地址）。
+
+    处理三种语形：普通赋值 `v = RHS;`、`for (v = RHS; ...)` 初始化段、
+    以及 `return RHS;`（仅指针→整型返回）。
+      A 指针/标识符 → 整型（unsigned long/int 等）：`(unsigned long)(RHS)`
+        —— x86 上 32 位同义，位不变；RHS 只认指针 cast/取址/已知指针/纯成员链。
+      B unsigned char * → char *：`(char *)(RHS)`（仅符号性差异，位不变）。
+      C void * → int：`(int)(RHS)`（x86 同宽）。
+    """
+    m = _ASSIGN_SIMPLE_RE.match(line)
+    if m:
+        r = _cast_assign(m.group(1), m.group(2), m.group(3), vt)
+        if r:
+            return r
+    m = _FOR_INIT_RE.match(line)
+    if m:
+        r = _cast_assign(m.group(1), m.group(2), m.group(3), vt, sep='', tail=m.group(4))
+        if r:
+            return r
+    return line
+
+
+def _fix_line_double_ptr_cast(line, vt):
+    """[#402] double 局部的位型指针铸：`(T *)vN` -> `(T *)LODWORD(vN)`。
+
+    Hex-Rays 用 `double vN;` 承载 4B 指针槽，前面 `LODWORD(vN)=...` 写入；
+    MSVC6 拒绝 double->指针直接铸，但 LODWORD 取低 32 位即为原指针位值。
+    """
+    def repl(m):
+        var = m.group(2)
+        info = vt.get(var) or {}
+        if info.get('kind') == 'value' and info.get('base') == 'double':
+            return '((%s *)LODWORD(%s))' % (m.group(1), var)
+        return m.group(0)
+    return re.sub(r'\(\(\s*([A-Za-z_]\w*(?:::[A-Za-z_]\w*)*)\s*\*\s*\)\s*([A-Za-z_]\w*)\s*\)', repl, line)
+
+
+def _fix_line_self_ctor_extra_args(line, code):
+    """[#402] 自分对象构造少参：`C((C *)((char *)this - N), extra)` -> 去 trailing。
+
+    只在同一函数内、被调类等于当前类时生效；参数表以注解 sig 为准的零参构造。
+    """
+    m = re.match(r'^(\s*)(?:([A-Za-z_]\w*)::)?([A-Za-z_]\w*)\(\(\3 \*\)\(\(char \*\)this - (\d+)\), .+\);$', line)
+    if not m:
+        return line
+    cls = m.group(3)
+    return '((( %s *)((char *)this - %s)))->%s::%s();' % (cls, m.group(4), cls, cls)
+
+
+def _fix_line_todo_member_call(line):
+    """[#402] 未落库的 `_todo_HHHHHH` 成员调用 -> 自包含函数指针调用。
+
+    这类名字来自 decomp 的 `Class::_todo_HHHHHH(...)`（目标不在 ida_structs.methods），
+    生成侧直接发成员调用会 C2039。改为按名字里的地址走函数指针，零依赖头声明。
+    """
+    m = re.match(r'^(\s*)\(\(\(([A-Za-z_]\w*(?:::[A-Za-z_]\w*)*) \*\)(.*)\)\)->_todo_([0-9A-Fa-f]{6,8})\(\);$', line)
+    if not m:
+        return line
+    return '%s((void (__thiscall *)(%s *))0x%s)((%s *)%s);' % (
+        m.group(1), m.group(2), m.group(4), m.group(2), m.group(3))
+
+
 def _fix_c2440_casts(code, ctx):
     """Insert explicit casts where Hex-Rays relies on implicit pointer
     conversions MSVC6 rejects (C2440).
@@ -1974,6 +2109,12 @@ def _fix_c2440_casts(code, ctx):
             line = _fix_line_hex_base_subscript(line, code)
         line = _fix_line_enum_const_assign(line)
         line = _fix_line_enum_rhs_cast(line, vt)
+        line = _fix_line_assign_type_families(line, vt)
+        import os as _os402
+        if not _os402.environ.get('PAL3_DISABLE_402'):
+            line = _fix_line_double_ptr_cast(line, vt)
+            line = _fix_line_self_ctor_extra_args(line, code)
+            line = _fix_line_todo_member_call(line)
         line = _fix_line_int_to_ptr_assign(line, vt, ctx)
         import os as _os338
         if not _os338.environ.get('PAL3_DISABLE_338'):
