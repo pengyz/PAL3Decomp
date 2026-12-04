@@ -2,9 +2,9 @@
  "_meta": {
   "rule": "v3 对齐感知+四修：成员间/尾部 pad（VC6 char1/short2/其余4/double8）扣除后仅溢出计洞；尾部对齐含 bases；Win32 定尺寸拼写表；未知类型 offset 闭合兜底（unresolved 记账）；多态确证类 vptr 槽 [0,4) 豁免；无名字豁免；overlay 孪生单列",
   "classes_with_holes": 190,
-  "total_hole_bytes": 196661,
-  "total_holes": 869,
-  "unresolved_type_members": 6,
+  "total_hole_bytes": 191481,
+  "total_holes": 866,
+  "unresolved_type_members": 5,
   "vptr_exempt_classes": 50,
   "overlay_twin_bytes": 919151,
   "overlay_twins": [
@@ -5275,725 +5275,6 @@
    "true_bytes": 8446
   },
   {
-   "cls": "RoleSystem",
-   "size": 8704,
-   "members": 151,
-   "bases": 1,
-   "holes": [
-    [
-     "0xc4",
-     "0xce",
-     10
-    ],
-    [
-     "0xcf",
-     "0xd0",
-     1
-    ],
-    [
-     "0xd4",
-     "0xd8",
-     4
-    ],
-    [
-     "0xf1",
-     "0xf4",
-     3
-    ],
-    [
-     "0xf5",
-     "0xf6",
-     1
-    ],
-    [
-     "0x101",
-     "0x104",
-     3
-    ],
-    [
-     "0x118",
-     "0x120",
-     8
-    ],
-    [
-     "0x124",
-     "0x12c",
-     8
-    ],
-    [
-     "0x144",
-     "0x148",
-     4
-    ],
-    [
-     "0x154",
-     "0x160",
-     12
-    ],
-    [
-     "0x174",
-     "0x17c",
-     8
-    ],
-    [
-     "0x184",
-     "0x190",
-     12
-    ],
-    [
-     "0x5e0",
-     "0x61c",
-     60
-    ],
-    [
-     "0x620",
-     "0x624",
-     4
-    ],
-    [
-     "0x668",
-     "0x68c",
-     36
-    ],
-    [
-     "0x694",
-     "0xb90",
-     1276
-    ],
-    [
-     "0xb94",
-     "0xb98",
-     4
-    ],
-    [
-     "0xb9c",
-     "0xbac",
-     16
-    ],
-    [
-     "0xbf0",
-     "0xc00",
-     16
-    ],
-    [
-     "0xf20",
-     "0xfbc",
-     156
-    ],
-    [
-     "0xfc0",
-     "0xfe4",
-     36
-    ],
-    [
-     "0xfe8",
-     "0xff8",
-     16
-    ],
-    [
-     "0xffc",
-     "0x1000",
-     4
-    ],
-    [
-     "0x1180",
-     "0x1184",
-     4
-    ],
-    [
-     "0x1304",
-     "0x1968",
-     1636
-    ],
-    [
-     "0x196c",
-     "0x21f4",
-     2184
-    ]
-   ],
-   "hole_bytes": 5522,
-   "total_holes": 26,
-   "holes_split": {
-    "arena": [],
-    "true": [
-     {
-      "start": "0xc4",
-      "end": "0xce",
-      "bytes": 10,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0xcf",
-      "end": "0xd0",
-      "bytes": 1,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0xd4",
-      "end": "0xd8",
-      "bytes": 4,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0xf1",
-      "end": "0xf4",
-      "bytes": 3,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0xf5",
-      "end": "0xf6",
-      "bytes": 1,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0x101",
-      "end": "0x104",
-      "bytes": 3,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0x118",
-      "end": "0x120",
-      "bytes": 8,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0x124",
-      "end": "0x12c",
-      "bytes": 8,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0x144",
-      "end": "0x148",
-      "bytes": 4,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0x154",
-      "end": "0x160",
-      "bytes": 12,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0x174",
-      "end": "0x17c",
-      "bytes": 8,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0x184",
-      "end": "0x190",
-      "bytes": 12,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0x5e0",
-      "end": "0x61c",
-      "bytes": 60,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0x620",
-      "end": "0x624",
-      "bytes": 4,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0x668",
-      "end": "0x68c",
-      "bytes": 36,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0x694",
-      "end": "0xb90",
-      "bytes": 1276,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0xb94",
-      "end": "0xb98",
-      "bytes": 4,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0xb9c",
-      "end": "0xbac",
-      "bytes": 16,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0xbf0",
-      "end": "0xc00",
-      "bytes": 16,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0xf20",
-      "end": "0xfbc",
-      "bytes": 156,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0xfc0",
-      "end": "0xfe4",
-      "bytes": 36,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0xfe8",
-      "end": "0xff8",
-      "bytes": 16,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0xffc",
-      "end": "0x1000",
-      "bytes": 4,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0x1180",
-      "end": "0x1184",
-      "bytes": 4,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0x1304",
-      "end": "0x1968",
-      "bytes": 1636,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     },
-     {
-      "start": "0x196c",
-      "end": "0x21f4",
-      "bytes": 2184,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
-       },
-       {
-        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
-       }
-      ]
-     }
-    ]
-   },
-   "arena_bytes": 0,
-   "true_bytes": 5522
-  },
-  {
    "cls": "UITitle_QCYM",
    "size": 17676,
    "members": 9,
@@ -9971,7 +9252,7 @@
        {
         "file": "NPC_Createint_0040eb90.json",
         "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum_9"
+        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
        }
       ]
      },
@@ -9985,7 +9266,7 @@
        {
         "file": "NPC_Createint_0040eb90.json",
         "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum_9"
+        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
        }
       ]
      },
@@ -9999,7 +9280,7 @@
        {
         "file": "NPC_Createint_0040eb90.json",
         "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum_9"
+        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
        }
       ]
      },
@@ -10013,7 +9294,7 @@
        {
         "file": "NPC_Createint_0040eb90.json",
         "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum_9"
+        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
        }
       ]
      },
@@ -10027,7 +9308,7 @@
        {
         "file": "NPC_Createint_0040eb90.json",
         "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum_9"
+        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
        }
       ]
      },
@@ -10041,7 +9322,7 @@
        {
         "file": "NPC_Createint_0040eb90.json",
         "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum_9"
+        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
        }
       ]
      },
@@ -10055,7 +9336,7 @@
        {
         "file": "NPC_Createint_0040eb90.json",
         "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum_9"
+        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
        }
       ]
      },
@@ -10069,7 +9350,7 @@
        {
         "file": "NPC_Createint_0040eb90.json",
         "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum_9"
+        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
        }
       ]
      },
@@ -10083,7 +9364,7 @@
        {
         "file": "NPC_Createint_0040eb90.json",
         "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum_9"
+        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
        }
       ]
      },
@@ -10097,7 +9378,7 @@
        {
         "file": "NPC_Createint_0040eb90.json",
         "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum_9"
+        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
        }
       ]
      },
@@ -10111,7 +9392,7 @@
        {
         "file": "NPC_Createint_0040eb90.json",
         "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum_9"
+        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
        }
       ]
      },
@@ -10125,7 +9406,7 @@
        {
         "file": "NPC_Createint_0040eb90.json",
         "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum_9"
+        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
        }
       ]
      },
@@ -10139,7 +9420,7 @@
        {
         "file": "NPC_Createint_0040eb90.json",
         "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum_9"
+        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
        }
       ]
      },
@@ -10153,7 +9434,7 @@
        {
         "file": "NPC_Createint_0040eb90.json",
         "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum_9"
+        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
        }
       ]
      },
@@ -10167,7 +9448,7 @@
        {
         "file": "NPC_Createint_0040eb90.json",
         "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum_9"
+        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
        }
       ]
      }
@@ -12637,6 +11918,644 @@
    "true_bytes": 359
   },
   {
+   "cls": "RoleSystem",
+   "size": 8704,
+   "members": 154,
+   "bases": 1,
+   "holes": [
+    [
+     "0xc4",
+     "0xce",
+     10
+    ],
+    [
+     "0xcf",
+     "0xd0",
+     1
+    ],
+    [
+     "0xd4",
+     "0xd8",
+     4
+    ],
+    [
+     "0xf1",
+     "0xf4",
+     3
+    ],
+    [
+     "0xf5",
+     "0xf6",
+     1
+    ],
+    [
+     "0x101",
+     "0x104",
+     3
+    ],
+    [
+     "0x118",
+     "0x120",
+     8
+    ],
+    [
+     "0x124",
+     "0x12c",
+     8
+    ],
+    [
+     "0x144",
+     "0x148",
+     4
+    ],
+    [
+     "0x154",
+     "0x160",
+     12
+    ],
+    [
+     "0x174",
+     "0x17c",
+     8
+    ],
+    [
+     "0x184",
+     "0x190",
+     12
+    ],
+    [
+     "0x5e0",
+     "0x61c",
+     60
+    ],
+    [
+     "0x620",
+     "0x624",
+     4
+    ],
+    [
+     "0x668",
+     "0x68c",
+     36
+    ],
+    [
+     "0xb94",
+     "0xb98",
+     4
+    ],
+    [
+     "0xb9c",
+     "0xbac",
+     16
+    ],
+    [
+     "0xbf0",
+     "0xc00",
+     16
+    ],
+    [
+     "0xf6c",
+     "0xfbc",
+     80
+    ],
+    [
+     "0xfc0",
+     "0xfe4",
+     36
+    ],
+    [
+     "0xfe8",
+     "0xff8",
+     16
+    ],
+    [
+     "0xffc",
+     "0x1000",
+     4
+    ],
+    [
+     "0x1180",
+     "0x1184",
+     4
+    ]
+   ],
+   "hole_bytes": 350,
+   "total_holes": 23,
+   "holes_split": {
+    "arena": [],
+    "true": [
+     {
+      "start": "0xc4",
+      "end": "0xce",
+      "bytes": 10,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
+       },
+       {
+        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
+       }
+      ]
+     },
+     {
+      "start": "0xcf",
+      "end": "0xd0",
+      "bytes": 1,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
+       },
+       {
+        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
+       }
+      ]
+     },
+     {
+      "start": "0xd4",
+      "end": "0xd8",
+      "bytes": 4,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
+       },
+       {
+        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
+       }
+      ]
+     },
+     {
+      "start": "0xf1",
+      "end": "0xf4",
+      "bytes": 3,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
+       },
+       {
+        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
+       }
+      ]
+     },
+     {
+      "start": "0xf5",
+      "end": "0xf6",
+      "bytes": 1,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
+       },
+       {
+        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
+       }
+      ]
+     },
+     {
+      "start": "0x101",
+      "end": "0x104",
+      "bytes": 3,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
+       },
+       {
+        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
+       }
+      ]
+     },
+     {
+      "start": "0x118",
+      "end": "0x120",
+      "bytes": 8,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
+       },
+       {
+        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
+       }
+      ]
+     },
+     {
+      "start": "0x124",
+      "end": "0x12c",
+      "bytes": 8,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
+       },
+       {
+        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
+       }
+      ]
+     },
+     {
+      "start": "0x144",
+      "end": "0x148",
+      "bytes": 4,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
+       },
+       {
+        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
+       }
+      ]
+     },
+     {
+      "start": "0x154",
+      "end": "0x160",
+      "bytes": 12,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
+       },
+       {
+        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
+       }
+      ]
+     },
+     {
+      "start": "0x174",
+      "end": "0x17c",
+      "bytes": 8,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
+       },
+       {
+        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
+       }
+      ]
+     },
+     {
+      "start": "0x184",
+      "end": "0x190",
+      "bytes": 12,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
+       },
+       {
+        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
+       }
+      ]
+     },
+     {
+      "start": "0x5e0",
+      "end": "0x61c",
+      "bytes": 60,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
+       },
+       {
+        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
+       }
+      ]
+     },
+     {
+      "start": "0x620",
+      "end": "0x624",
+      "bytes": 4,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
+       },
+       {
+        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
+       }
+      ]
+     },
+     {
+      "start": "0x668",
+      "end": "0x68c",
+      "bytes": 36,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
+       },
+       {
+        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
+       }
+      ]
+     },
+     {
+      "start": "0xb94",
+      "end": "0xb98",
+      "bytes": 4,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
+       },
+       {
+        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
+       }
+      ]
+     },
+     {
+      "start": "0xb9c",
+      "end": "0xbac",
+      "bytes": 16,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
+       },
+       {
+        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
+       }
+      ]
+     },
+     {
+      "start": "0xbf0",
+      "end": "0xc00",
+      "bytes": 16,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
+       },
+       {
+        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
+       }
+      ]
+     },
+     {
+      "start": "0xf6c",
+      "end": "0xfbc",
+      "bytes": 80,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
+       },
+       {
+        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
+       }
+      ]
+     },
+     {
+      "start": "0xfc0",
+      "end": "0xfe4",
+      "bytes": 36,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
+       },
+       {
+        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
+       }
+      ]
+     },
+     {
+      "start": "0xfe8",
+      "end": "0xff8",
+      "bytes": 16,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
+       },
+       {
+        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
+       }
+      ]
+     },
+     {
+      "start": "0xffc",
+      "end": "0x1000",
+      "bytes": 4,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
+       },
+       {
+        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
+       }
+      ]
+     },
+     {
+      "start": "0x1180",
+      "end": "0x1184",
+      "bytes": 4,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "RoleSystem_ExecScriptDataCvoid_0042ea30.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nCloneFlag1 + 2) = y;         v23 = v26;         *((float "
+       },
+       {
+        "file": "RoleSystem_IsTilePassablechar_int_int_int_00421150.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": "leType )     return nSceneIdxa;   v10 = (char *)this + 896 * Tile;   v11 = v10[468];   if ( v11 == 22 "
+       }
+      ]
+     }
+    ]
+   },
+   "arena_bytes": 0,
+   "true_bytes": 350
+  },
+  {
    "cls": "tagRoleSystemData",
    "size": 404,
    "members": 16,
@@ -13600,7 +13519,7 @@
   {
    "cls": "Actor",
    "size": 820,
-   "members": 118,
+   "members": 119,
    "bases": 0,
    "holes": [
     [
@@ -13684,9 +13603,9 @@
      12
     ],
     [
-     "0x2b0",
+     "0x2b4",
      "0x2d4",
-     36
+     32
     ],
     [
      "0x2d8",
@@ -13704,7 +13623,7 @@
      32
     ]
    ],
-   "hole_bytes": 253,
+   "hole_bytes": 249,
    "total_holes": 20,
    "holes_split": {
     "arena": [],
@@ -13934,9 +13853,9 @@
       ]
      },
      {
-      "start": "0x2b0",
+      "start": "0x2b4",
       "end": "0x2d4",
-      "bytes": 36,
+      "bytes": 32,
       "kind": "true",
       "reason": "class_has_stride_write(保守)",
       "evidence": [
@@ -13992,7 +13911,7 @@
     ]
    },
    "arena_bytes": 0,
-   "true_bytes": 253
+   "true_bytes": 249
   },
   {
    "cls": "st_Manager",
@@ -14831,7 +14750,7 @@
   {
    "cls": "ScreenEffectNode",
    "size": 220,
-   "members": 5,
+   "members": 6,
    "bases": 1,
    "holes": [
     [
@@ -14840,12 +14759,12 @@
      60
     ],
     [
-     "0xac",
+     "0xb0",
      "0xdc",
-     48
+     44
     ]
    ],
-   "hole_bytes": 108,
+   "hole_bytes": 104,
    "total_holes": 2,
    "vptr_slot_exempt": true,
    "holes_split": {
@@ -14859,16 +14778,16 @@
       "reason": "no_object_zero_fill"
      },
      {
-      "start": "0xac",
+      "start": "0xb0",
       "end": "0xdc",
-      "bytes": 48,
+      "bytes": 44,
       "kind": "true",
       "reason": "no_object_zero_fill"
      }
     ]
    },
    "arena_bytes": 0,
-   "true_bytes": 108
+   "true_bytes": 104
   },
   {
    "cls": "tagCombatTaskData",
@@ -15488,9 +15407,9 @@
       "reason": "variable_stride_write",
       "evidence": [
        {
-        "file": "LineupUI_CountVisibleItemsint_0047b0e0.json",
+        "file": "LineupUI_OnMessageint_int_int_00477bb0.json",
         "range": "class-level",
-        "snippet": "  UIListBox::SetChildParam((LineupUI *)((char *)this + 167232), v3, 0);     else       UIListB"
+        "snippet": "stFrame.UIFrameWnd + 18));         if ( *((_BYTE *)v19 + 613) == 5 )         {           CCBFiveNimbusW"
        },
        {
         "file": "LineupUI_RefreshListDatavoid_00472aa0.json",
@@ -15518,9 +15437,9 @@
       "reason": "class_has_stride_write(保守)",
       "evidence": [
        {
-        "file": "LineupUI_CountVisibleItemsint_0047b0e0.json",
+        "file": "LineupUI_OnMessageint_int_int_00477bb0.json",
         "range": "class-level",
-        "snippet": "  UIListBox::SetChildParam((LineupUI *)((char *)this + 167232), v3, 0);     else       UIListB"
+        "snippet": "stFrame.UIFrameWnd + 18));         if ( *((_BYTE *)v19 + 613) == 5 )         {           CCBFiveNimbusW"
        }
       ]
      }
@@ -16834,9 +16753,6 @@
    ],
    "hole_bytes": 20,
    "total_holes": 1,
-   "unresolved_types": [
-    "m_state@0x4c \"UIButton::UIBUTTON_STATE\""
-   ],
    "vptr_slot_exempt": true,
    "holes_split": {
     "arena": [],

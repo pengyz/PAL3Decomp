@@ -1,0 +1,801 @@
+{
+  "before_total": 178,
+  "after_total": 113,
+  "owners_before": {
+    "g_RoleSystemData": 1,
+    "g_EffMgrData": 1,
+    "g_effectLogger": 2,
+    "g_BaseVFileSystem": 12,
+    "g_ScreenMode": 19,
+    "g_PlayerAttBuffer2": 1,
+    "g_RoleSystemMain": 2,
+    "g_C10Data": 1,
+    "g_RoleSlotBuf": 2,
+    "g_ScriptSystemData": 5,
+    "g_17A7BData": 1,
+    "g_RoleSystemCombat": 101,
+    "g_CombatTaskData": 1,
+    "g_StageRoleData": 1,
+    "g_gamefrm": 2,
+    "g_palScript": 26
+  },
+  "owners_after": {
+    "g_RoleSystemData": 1,
+    "g_EffMgrData": 1,
+    "g_effectLogger": 2,
+    "g_BaseVFileSystem": 12,
+    "g_ScreenMode": 19,
+    "g_PlayerAttBuffer2": 1,
+    "g_RoleSystemMain": 2,
+    "g_C10Data": 1,
+    "g_RoleSlotBuf": 1,
+    "g_ScriptSystemData": 5,
+    "g_17A7BData": 1,
+    "g_RoleSystemCombat": 37,
+    "g_CombatTaskData": 1,
+    "g_StageRoleData": 1,
+    "g_gamefrm": 2,
+    "g_palScript": 26
+  },
+  "landings": [
+    {
+      "base": "0xc00",
+      "kind": "inline union combatRaw",
+      "aliases": 35,
+      "members": "m_teamSlotsB",
+      "evidence": "0x4e04d2 a0 24 99 7a 01 mov al,ds:0x17a9924 (g_bCCBDisplayInitialized, +0xe3c)",
+      "level": "A"
+    },
+    {
+      "base": "0x694",
+      "kind": "inline union aliases",
+      "aliases": 4,
+      "members": "m_unk_0x694",
+      "evidence": "0x4dbf78 d9 1d 80 91 7a 01 fstp ds:0x17a9180 (g_fCBTimer,+0x698)",
+      "level": "A"
+    },
+    {
+      "base": "0x1304",
+      "kind": "inline union aliases",
+      "aliases": 6,
+      "members": "m_unk_0x1304",
+      "evidence": "0x4f6154 bb 50 9e 7a 01 mov ebx,0x17a9e50 (g_AISelectHealItems,+0x1368)",
+      "level": "A"
+    },
+    {
+      "base": "0x196c",
+      "kind": "inline union aliases",
+      "aliases": 19,
+      "members": "m_unk_0x196c",
+      "evidence": "0x5030bb c7 05 70 a8 7a 01 00 mov ds:0x17aa870,0 (g_CCBStageState,+0x1d88)",
+      "level": "A"
+    }
+  ],
+  "binary_size": 8704,
+  "landings_detail": [
+    {
+      "base": "0xc00",
+      "aliases": [
+        {
+          "offset": 3620,
+          "abs_va": "0x017A990C",
+          "alias": "g_nCombatViewMode",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004DB526",
+            "bytes": "83 3d 0c 99 7a 01 01",
+            "asm": "cmp    DWORD PTR ds:0x17a990c,0x1"
+          }
+        },
+        {
+          "offset": 3624,
+          "abs_va": "0x017A9910",
+          "alias": "dwInitParam",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004E0564",
+            "bytes": "3b 05 10 99 7a 01",
+            "asm": "cmp    eax,DWORD PTR ds:0x17a9910"
+          }
+        },
+        {
+          "offset": 3628,
+          "abs_va": "0x017A9914",
+          "alias": "g_hCombatDlg1",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004E0571",
+            "bytes": "3b 05 14 99 7a 01",
+            "asm": "cmp    eax,DWORD PTR ds:0x17a9914"
+          }
+        },
+        {
+          "offset": 3632,
+          "abs_va": "0x017A9918",
+          "alias": "g_hCombatDlg2",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004E057E",
+            "bytes": "3b 05 18 99 7a 01",
+            "asm": "cmp    eax,DWORD PTR ds:0x17a9918"
+          }
+        },
+        {
+          "offset": 3636,
+          "abs_va": "0x017A991C",
+          "alias": "g_nActorRenderCount",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004E058B",
+            "bytes": "3b 05 1c 99 7a 01",
+            "asm": "cmp    eax,DWORD PTR ds:0x17a991c"
+          }
+        },
+        {
+          "offset": 3640,
+          "abs_va": "0x017A9920",
+          "alias": "g_hCBStageCamDlg",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004E0598",
+            "bytes": "3b 05 20 99 7a 01",
+            "asm": "cmp    eax,DWORD PTR ds:0x17a9920"
+          }
+        },
+        {
+          "offset": 3644,
+          "abs_va": "0x017A9924",
+          "alias": "g_bCCBDisplayInitialized",
+          "type": "BYTE",
+          "instruction": {
+            "addr": "0x004E04D2",
+            "bytes": "a0 24 99 7a 01",
+            "asm": "mov    al,ds:0x17a9924"
+          }
+        },
+        {
+          "offset": 3645,
+          "abs_va": "0x017A9925",
+          "alias": "byte_17A9925",
+          "type": "BYTE",
+          "instruction": {
+            "addr": "0x004E0740",
+            "bytes": "a0 25 99 7a 01",
+            "asm": "mov    al,ds:0x17a9925"
+          }
+        },
+        {
+          "offset": 3646,
+          "abs_va": "0x017A9926",
+          "alias": "g_bWPARAM_17A9926",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004E0464",
+            "bytes": "c6 05 26 99 7a 01 00",
+            "asm": "mov    BYTE PTR ds:0x17a9926,0x0"
+          }
+        },
+        {
+          "offset": 3647,
+          "abs_va": "0x017A9927",
+          "alias": "byte_17A9927",
+          "type": "BYTE",
+          "instruction": {
+            "addr": "0x004DFD20",
+            "bytes": "a0 27 99 7a 01",
+            "asm": "mov    al,ds:0x17a9927"
+          }
+        },
+        {
+          "offset": 3656,
+          "abs_va": "0x017A9930",
+          "alias": "byte_17A9930",
+          "type": "BYTE",
+          "instruction": {
+            "addr": "0x004E0690",
+            "bytes": "a0 30 99 7a 01",
+            "asm": "mov    al,ds:0x17a9930"
+          }
+        },
+        {
+          "offset": 3657,
+          "abs_va": "0x017A9931",
+          "alias": "byte_17A9931",
+          "type": "BYTE",
+          "instruction": {
+            "addr": "0x004E06E2",
+            "bytes": "38 1d 31 99 7a 01",
+            "asm": "cmp    BYTE PTR ds:0x17a9931,bl"
+          }
+        },
+        {
+          "offset": 3658,
+          "abs_va": "0x017A9932",
+          "alias": "byte_17A9932",
+          "type": "BYTE",
+          "instruction": {
+            "addr": "0x004E06D4",
+            "bytes": "38 1d 32 99 7a 01",
+            "asm": "cmp    BYTE PTR ds:0x17a9932,bl"
+          }
+        },
+        {
+          "offset": 3659,
+          "abs_va": "0x017A9933",
+          "alias": "byte_17A9933",
+          "type": "BYTE",
+          "instruction": {
+            "addr": "0x004E06F0",
+            "bytes": "38 1d 33 99 7a 01",
+            "asm": "cmp    BYTE PTR ds:0x17a9933,bl"
+          }
+        },
+        {
+          "offset": 3660,
+          "abs_va": "0x017A9934",
+          "alias": "byte_17A9934",
+          "type": "BYTE",
+          "instruction": {
+            "addr": "0x004E0820",
+            "bytes": "a0 34 99 7a 01",
+            "asm": "mov    al,ds:0x17a9934"
+          }
+        },
+        {
+          "offset": 3661,
+          "abs_va": "0x017A9935",
+          "alias": "byte_17A9935",
+          "type": "BYTE",
+          "instruction": {
+            "addr": "0x004E083A",
+            "bytes": "38 1d 35 99 7a 01",
+            "asm": "cmp    BYTE PTR ds:0x17a9935,bl"
+          }
+        },
+        {
+          "offset": 3662,
+          "abs_va": "0x017A9936",
+          "alias": "byte_17A9936",
+          "type": "BYTE",
+          "instruction": {
+            "addr": "0x004E084F",
+            "bytes": "38 1d 36 99 7a 01",
+            "asm": "cmp    BYTE PTR ds:0x17a9936,bl"
+          }
+        },
+        {
+          "offset": 3663,
+          "abs_va": "0x017A9937",
+          "alias": "byte_17A9937",
+          "type": "BYTE",
+          "instruction": {
+            "addr": "0x004E0879",
+            "bytes": "38 1d 37 99 7a 01",
+            "asm": "cmp    BYTE PTR ds:0x17a9937,bl"
+          }
+        },
+        {
+          "offset": 3664,
+          "abs_va": "0x017A9938",
+          "alias": "byte_17A9938",
+          "type": "BYTE",
+          "instruction": {
+            "addr": "0x004E0864",
+            "bytes": "38 1d 38 99 7a 01",
+            "asm": "cmp    BYTE PTR ds:0x17a9938,bl"
+          }
+        },
+        {
+          "offset": 3668,
+          "abs_va": "0x017A993C",
+          "alias": "g_nCCBUISelectedRole",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004E1FEB",
+            "bytes": "a3 3c 99 7a 01",
+            "asm": "mov    ds:0x17a993c,eax"
+          }
+        },
+        {
+          "offset": 3672,
+          "abs_va": "0x017A9940",
+          "alias": "g_nCCBUI_17A9940",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004E3A49",
+            "bytes": "89 0d 40 99 7a 01",
+            "asm": "mov    DWORD PTR ds:0x17a9940,ecx"
+          }
+        },
+        {
+          "offset": 3676,
+          "abs_va": "0x017A9944",
+          "alias": "byte_17A9944",
+          "type": "BYTE",
+          "instruction": {
+            "addr": "0x004E088E",
+            "bytes": "38 1d 44 99 7a 01",
+            "asm": "cmp    BYTE PTR ds:0x17a9944,bl"
+          }
+        },
+        {
+          "offset": 3677,
+          "abs_va": "0x017A9945",
+          "alias": "byte_17A9945",
+          "type": "BYTE",
+          "instruction": {
+            "addr": "0x004E08A3",
+            "bytes": "38 1d 45 99 7a 01",
+            "asm": "cmp    BYTE PTR ds:0x17a9945,bl"
+          }
+        },
+        {
+          "offset": 3678,
+          "abs_va": "0x017A9946",
+          "alias": "g_bCommandEdited",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004E08B8",
+            "bytes": "38 1d 46 99 7a 01",
+            "asm": "cmp    BYTE PTR ds:0x17a9946,bl"
+          }
+        },
+        {
+          "offset": 3679,
+          "abs_va": "0x017A9947",
+          "alias": "byte_17A9947",
+          "type": "BYTE",
+          "instruction": {
+            "addr": "0x004E08E2",
+            "bytes": "38 1d 47 99 7a 01",
+            "asm": "cmp    BYTE PTR ds:0x17a9947,bl"
+          }
+        },
+        {
+          "offset": 3680,
+          "abs_va": "0x017A9948",
+          "alias": "byte_17A9948",
+          "type": "BYTE",
+          "instruction": {
+            "addr": "0x004E08CD",
+            "bytes": "38 1d 48 99 7a 01",
+            "asm": "cmp    BYTE PTR ds:0x17a9948,bl"
+          }
+        },
+        {
+          "offset": 3681,
+          "abs_va": "0x017A9949",
+          "alias": "byte_17A9949",
+          "type": "BYTE",
+          "instruction": {
+            "addr": "0x004E090C",
+            "bytes": "38 1d 49 99 7a 01",
+            "asm": "cmp    BYTE PTR ds:0x17a9949,bl"
+          }
+        },
+        {
+          "offset": 3682,
+          "abs_va": "0x017A994A",
+          "alias": "byte_17A994A",
+          "type": "BYTE",
+          "instruction": {
+            "addr": "0x004E08F7",
+            "bytes": "38 1d 4a 99 7a 01",
+            "asm": "cmp    BYTE PTR ds:0x17a994a,bl"
+          }
+        },
+        {
+          "offset": 3683,
+          "abs_va": "0x017A994B",
+          "alias": "byte_17A994B",
+          "type": "BYTE",
+          "instruction": {
+            "addr": "0x004E0921",
+            "bytes": "38 1d 4b 99 7a 01",
+            "asm": "cmp    BYTE PTR ds:0x17a994b,bl"
+          }
+        },
+        {
+          "offset": 3684,
+          "abs_va": "0x017A994C",
+          "alias": "byte_17A994C",
+          "type": "BYTE",
+          "instruction": {
+            "addr": "0x004E0936",
+            "bytes": "38 1d 4c 99 7a 01",
+            "asm": "cmp    BYTE PTR ds:0x17a994c,bl"
+          }
+        },
+        {
+          "offset": 3685,
+          "abs_va": "0x017A994D",
+          "alias": "byte_17A994D",
+          "type": "BYTE",
+          "instruction": {
+            "addr": "0x004E094B",
+            "bytes": "38 1d 4d 99 7a 01",
+            "asm": "cmp    BYTE PTR ds:0x17a994d,bl"
+          }
+        },
+        {
+          "offset": 3686,
+          "abs_va": "0x017A994E",
+          "alias": "byte_17A994E",
+          "type": "BYTE",
+          "instruction": {
+            "addr": "0x004E0960",
+            "bytes": "38 1d 4e 99 7a 01",
+            "asm": "cmp    BYTE PTR ds:0x17a994e,bl"
+          }
+        },
+        {
+          "offset": 3687,
+          "abs_va": "0x017A994F",
+          "alias": "byte_17A994F",
+          "type": "BYTE",
+          "instruction": {
+            "addr": "0x004E0DD8",
+            "bytes": "c6 05 4f 99 7a 01 01",
+            "asm": "mov    BYTE PTR ds:0x17a994f,0x1"
+          }
+        },
+        {
+          "offset": 3688,
+          "abs_va": "0x017A9950",
+          "alias": "unk_17A9950",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004F96C7",
+            "bytes": "68 50 99 7a 01",
+            "asm": "push   0x17a9950"
+          }
+        },
+        {
+          "offset": 3944,
+          "abs_va": "0x017A9A50",
+          "alias": "unk_17A9A50",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004F9482",
+            "bytes": "68 50 9a 7a 01",
+            "asm": "push   0x17a9a50"
+          }
+        }
+      ]
+    },
+    {
+      "base": "0x694",
+      "aliases": [
+        {
+          "offset": 1688,
+          "abs_va": "0x017A9180",
+          "alias": "g_fCBTimer",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004DBF78",
+            "bytes": "d9 1d 80 91 7a 01",
+            "asm": "fstp   DWORD PTR ds:0x17a9180"
+          }
+        },
+        {
+          "offset": 2552,
+          "abs_va": "0x017A94E0",
+          "alias": "pfVal",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004E0321",
+            "bytes": "89 35 e0 94 7a 01",
+            "asm": "mov    DWORD PTR ds:0x17a94e0,esi"
+          }
+        },
+        {
+          "offset": 2556,
+          "abs_va": "0x017A94E4",
+          "alias": "g_CCBStageCamBuffer",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004E07D2",
+            "bytes": "68 e4 94 7a 01",
+            "asm": "push   0x17a94e4"
+          }
+        },
+        {
+          "offset": 2812,
+          "abs_va": "0x017A95E4",
+          "alias": "unk_17A95E4",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004E0625",
+            "bytes": "68 e4 95 7a 01",
+            "asm": "push   0x17a95e4"
+          }
+        }
+      ]
+    },
+    {
+      "base": "0x1304",
+      "aliases": [
+        {
+          "offset": 4968,
+          "abs_va": "0x017A9E50",
+          "alias": "g_AISelectHealItems",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004F608E",
+            "bytes": "c7 44 24 1c 50 9e 7a",
+            "asm": "mov    DWORD PTR [esp+0x1c],0x17a9e50"
+          }
+        },
+        {
+          "offset": 5224,
+          "abs_va": "0x017A9F50",
+          "alias": "dword_17A9F50",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004F5D97",
+            "bytes": "c7 44 24 60 50 9f 7a",
+            "asm": "mov    DWORD PTR [esp+0x60],0x17a9f50"
+          }
+        },
+        {
+          "offset": 5480,
+          "abs_va": "0x017AA050",
+          "alias": "dword_17AA050",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004F582E",
+            "bytes": "c7 44 24 18 50 a0 7a",
+            "asm": "mov    DWORD PTR [esp+0x18],0x17aa050"
+          }
+        },
+        {
+          "offset": 5736,
+          "abs_va": "0x017AA150",
+          "alias": "dword_17AA150",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004F565E",
+            "bytes": "c7 44 24 1c 50 a1 7a",
+            "asm": "mov    DWORD PTR [esp+0x1c],0x17aa150"
+          }
+        },
+        {
+          "offset": 5992,
+          "abs_va": "0x017AA250",
+          "alias": "dword_17AA250",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004F53C4",
+            "bytes": "bb 50 a2 7a 01",
+            "asm": "mov    ebx,0x17aa250"
+          }
+        },
+        {
+          "offset": 6248,
+          "abs_va": "0x017AA350",
+          "alias": "dword_17AA350",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004F5107",
+            "bytes": "c7 44 24 5c 50 a3 7a",
+            "asm": "mov    DWORD PTR [esp+0x5c],0x17aa350"
+          }
+        }
+      ]
+    },
+    {
+      "base": "0x196c",
+      "aliases": [
+        {
+          "offset": 6760,
+          "abs_va": "0x017AA550",
+          "alias": "g_afRoleDebuffTickFactor",
+          "type": "float",
+          "instruction": {
+            "addr": "0x004F49F1",
+            "bytes": "d9 1c b5 50 a5 7a 01",
+            "asm": "fstp   DWORD PTR [esi*4+0x17aa550]"
+          }
+        },
+        {
+          "offset": 7448,
+          "abs_va": "0x017AA800",
+          "alias": "flt_17AA800",
+          "type": "float",
+          "instruction": {
+            "addr": "0x004EC498",
+            "bytes": "d9 1d 00 a8 7a 01",
+            "asm": "fstp   DWORD PTR ds:0x17aa800"
+          }
+        },
+        {
+          "offset": 7456,
+          "abs_va": "0x017AA808",
+          "alias": "dword_17AA808",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004EC4C4",
+            "bytes": "a3 08 a8 7a 01",
+            "asm": "mov    ds:0x17aa808,eax"
+          }
+        },
+        {
+          "offset": 7472,
+          "abs_va": "0x017AA818",
+          "alias": "dword_17AA818",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004EC514",
+            "bytes": "a3 18 a8 7a 01",
+            "asm": "mov    ds:0x17aa818,eax"
+          }
+        },
+        {
+          "offset": 7488,
+          "abs_va": "0x017AA828",
+          "alias": "dword_17AA828",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004EC566",
+            "bytes": "a3 28 a8 7a 01",
+            "asm": "mov    ds:0x17aa828,eax"
+          }
+        },
+        {
+          "offset": 7504,
+          "abs_va": "0x017AA838",
+          "alias": "dword_17AA838",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004EC5B4",
+            "bytes": "a3 38 a8 7a 01",
+            "asm": "mov    ds:0x17aa838,eax"
+          }
+        },
+        {
+          "offset": 7520,
+          "abs_va": "0x017AA848",
+          "alias": "dword_17AA848",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004EC604",
+            "bytes": "a3 48 a8 7a 01",
+            "asm": "mov    ds:0x17aa848,eax"
+          }
+        },
+        {
+          "offset": 7536,
+          "abs_va": "0x017AA858",
+          "alias": "dword_17AA858",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004EC654",
+            "bytes": "a3 58 a8 7a 01",
+            "asm": "mov    ds:0x17aa858,eax"
+          }
+        },
+        {
+          "offset": 7560,
+          "abs_va": "0x017AA870",
+          "alias": "g_CCBStageState",
+          "type": "unsigned char",
+          "instruction": {
+            "addr": "0x005030BB",
+            "bytes": "c7 05 70 a8 7a 01 00",
+            "asm": "mov    DWORD PTR ds:0x17aa870,0x0"
+          }
+        },
+        {
+          "offset": 7576,
+          "abs_va": "0x017AA880",
+          "alias": "g_nCBStageFlags",
+          "type": "int[8]",
+          "instruction": {
+            "addr": "0x0050307C",
+            "bytes": "c7 05 80 a8 7a 01 00",
+            "asm": "mov    DWORD PTR ds:0x17aa880,0x0"
+          }
+        },
+        {
+          "offset": 7608,
+          "abs_va": "0x017AA8A0",
+          "alias": "g_nCBRoleAnimData",
+          "type": "int[24]",
+          "instruction": {
+            "addr": "0x00501D0A",
+            "bytes": "c7 05 a0 a8 7a 01 00",
+            "asm": "mov    DWORD PTR ds:0x17aa8a0,0x0"
+          }
+        },
+        {
+          "offset": 7724,
+          "abs_va": "0x017AA914",
+          "alias": "dword_17AA914",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004FED0C",
+            "bytes": "c7 05 14 a9 7a 01 00",
+            "asm": "mov    DWORD PTR ds:0x17aa914,0x0"
+          }
+        },
+        {
+          "offset": 7728,
+          "abs_va": "0x017AA918",
+          "alias": "dword_17AA918",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004FED16",
+            "bytes": "c7 05 18 a9 7a 01 00",
+            "asm": "mov    DWORD PTR ds:0x17aa918,0x0"
+          }
+        },
+        {
+          "offset": 7732,
+          "abs_va": "0x017AA91C",
+          "alias": "byte_17AA91C",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004FECE0",
+            "bytes": "a0 1c a9 7a 01",
+            "asm": "mov    al,ds:0x17aa91c"
+          }
+        },
+        {
+          "offset": 7736,
+          "abs_va": "0x017AA920",
+          "alias": "byte_17AA920",
+          "type": "char[256]",
+          "instruction": {
+            "addr": "0x004FDC4B",
+            "bytes": "68 20 a9 7a 01",
+            "asm": "push   0x17aa920"
+          }
+        },
+        {
+          "offset": 7992,
+          "abs_va": "0x017AAA20",
+          "alias": "dword_17AAA20",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004FD3EC",
+            "bytes": "c7 05 20 aa 7a 01 00",
+            "asm": "mov    DWORD PTR ds:0x17aaa20,0x0"
+          }
+        },
+        {
+          "offset": 7996,
+          "abs_va": "0x017AAA24",
+          "alias": "dword_17AAA24",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004FD3FC",
+            "bytes": "c7 05 24 aa 7a 01 00",
+            "asm": "mov    DWORD PTR ds:0x17aaa24,0x0"
+          }
+        },
+        {
+          "offset": 8000,
+          "abs_va": "0x017AAA28",
+          "alias": "dword_17AAA28",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004FD406",
+            "bytes": "c7 05 28 aa 7a 01 00",
+            "asm": "mov    DWORD PTR ds:0x17aaa28,0x0"
+          }
+        },
+        {
+          "offset": 8004,
+          "abs_va": "0x017AAA2C",
+          "alias": "byte_17AAA2C",
+          "type": "int",
+          "instruction": {
+            "addr": "0x004FD3D0",
+            "bytes": "a0 2c aa 7a 01",
+            "asm": "mov    al,ds:0x17aaa2c"
+          }
+        }
+      ]
+    }
+  ]
+}

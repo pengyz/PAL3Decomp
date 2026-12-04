@@ -1556,3 +1556,7 @@
 | `UIGameFrm::_init_44f8d0` | inline | `void` | 24 | non_class_hint | `(*(void (**)(void *, int, int, _DWORD))(*(_DWORD *)m_pUnknownScene + 24))( m_pUnknownScene, 1000, 1, 0)` |
 | `CEffMgr::ReleaseAllRefs` | inline | `gbRenderEffect` | 12 | self_arg_mismatch | `(*(void (**)(gbRenderEffect *))(*(_DWORD *)&(*v2)->gbRefObject + 12))(*v2)` |
 | `CCBStageScene::GetBattleFieldSubdueAttr` | inline | `void` | 16 | non_class_hint | `(*(void (**)(void *, _DWORD))(*(_DWORD *)m_pLights + 16))(m_pLights, 0)` |
+| `CameraCtrl::CreateCameraUI` | inline | `char` | 16 | non_class_hint | `(*(void (**)(char *, int, int *, CameraCtrl *))(*(_DWORD *)&this[12].m_aCameraPathRecords[712] + 16))( &this[12].m_aCameraPathRecords[712], 161, &v83, this)` |
+| `CameraCtrl::CreateCameraUI` | vftable_local | `char` | 16 | non_class_hint | `(*(void (**)(char *, int *, int *, CameraCtrl *))(v12 + 16))( &this[51].m_aCameraPathRecords[564], &unk_A00001, &v88, this)` |
+| `CameraCtrl::CreateCameraUI` | inline | `char` | 28 | non_class_hint | `(*(int (**)(char *, int *, int *, CameraCtrl *, _DWORD, _DWORD, int))(*(_DWORD *)&this[59].m_cameraTransitionState[104] + 28))( &this[59].m_cameraTransitionState[104], &byte_A00219` |
+| `PropUI::InitPlayerList` | vftable_local | `char` | 16 | non_class_hint | `(*(void (**)(char *, int, int *, PropUI *))(v24 + 16))(&this->m_aPropListRecords[1020], 161, &v54, this)` |
