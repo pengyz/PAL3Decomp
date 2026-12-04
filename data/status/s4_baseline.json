@@ -18,28 +18,28 @@
   "/Gd"
  ],
  "stats": {
-  "symbols": 1707,
-  "matched": 1573,
-  "unmatched": 318,
-  "match_L1": 260,
-  "match_L1_semantic": 14,
-  "partial": 1139,
+  "symbols": 1737,
+  "matched": 1602,
+  "unmatched": 324,
+  "match_L1": 266,
+  "match_L1_semantic": 13,
+  "partial": 1160,
   "oob": 1,
   "compile_skip": 1,
   "oob_text_end": 0,
   "oob_file_end": 1,
-  "unresolved_synth": 173,
-  "reloc_total": 13860,
-  "reloc_ok": 2998,
+  "unresolved_synth": 175,
+  "reloc_total": 14003,
+  "reloc_ok": 3054,
   "reloc_mismatch": 0,
-  "reloc_unresolved": 10862,
-  "rsite_total": 13860,
-  "rsite_unaligned": 13163,
-  "l1_bytes": 10717,
-  "l1_hidden_reloc_bytes": 1920,
-  "l1_reloc_covered_bytes": 2788,
-  "rsite_ok": 143,
-  "rsite_class_ok": 484,
+  "reloc_unresolved": 10949,
+  "rsite_total": 14003,
+  "rsite_unaligned": 13299,
+  "l1_bytes": 10883,
+  "l1_hidden_reloc_bytes": 1933,
+  "l1_reloc_covered_bytes": 2816,
+  "rsite_ok": 148,
+  "rsite_class_ok": 488,
   "rsite_unresolved": 26,
   "rsite_unresolved_samples": [
    {
@@ -155,11 +155,11 @@
     "sym": "??1MainEquipUI@@UAE@XZ"
    },
    {
-    "va": "0x00533da0",
+    "va": "0x00432980",
     "off": 2,
-    "tgt": "0x005708cc",
-    "exp": "sub_5708CC",
-    "sym": "??_7SceneObjParam@@6B@"
+    "tgt": "0x0056ab9c",
+    "exp": "sub_56AB9C",
+    "sym": "??_7PtrArray@@6B@"
    },
    {
     "va": "0x004b7ce0",
@@ -338,15 +338,26 @@
   ],
   "rsite_self_local": 24,
   "rsite_class_mismatch": 12,
-  "rsite_mismatch": 8,
-  "rsite_mismatch_samples": [
+  "rsite_ok_directname": 4,
+  "carrier_suspect_l1": [
    {
-    "va": "0x004c8950",
-    "off": 4,
-    "orig": "CEffgbParticle::Destroy__fastcall(void)",
-    "ours": "CEffgbParticle::~CEffgbParticle",
-    "sym": "??1CEffgbParticle@@UAE@XZ"
+    "symbol": "??_GEffCallBackNode@@UAEPAXI@Z",
+    "name": "EffCallBackNode::`scalar deleting destructor'(uint)",
+    "va": "0x004c34b0"
    },
+   {
+    "symbol": "??_GUIFrameWnd@@UAEPAXI@Z",
+    "name": "UIFrameWnd::`scalar deleting destructor'(uint)",
+    "va": "0x00442d20"
+   },
+   {
+    "symbol": "??_GUIScenePanel@@UAEPAXI@Z",
+    "name": "UIScenePanel::`scalar deleting destructor'(uint)",
+    "va": "0x0043b4b0"
+   }
+  ],
+  "rsite_mismatch": 6,
+  "rsite_mismatch_samples": [
    {
     "va": "0x004c34b0",
     "off": 4,
@@ -383,42 +394,17 @@
     "sym": "??1UIScenePanel@@UAE@XZ"
    },
    {
-    "va": "0x004c8950",
-    "off": 4,
-    "orig": "CEffgbParticle::Destroy__fastcall(void)",
-    "ours": "CEffgbParticle::~CEffgbParticle",
-    "sym": "??1CEffgbParticle@@UAE@XZ"
-   },
-   {
     "va": "0x004b6c80",
     "off": 4,
-    "orig": "RenderTarget3::OnEvent(void * *)",
+    "orig": "sub_4B6CA0",
     "ours": "RenderTarget3::~RenderTarget3",
     "sym": "??1RenderTarget3@@UAE@XZ"
    }
   ],
-  "rsite_ok_directname": 4,
-  "carrier_suspect_l1": [
-   {
-    "symbol": "??_GEffCallBackNode@@UAEPAXI@Z",
-    "name": "EffCallBackNode::`scalar deleting destructor'(uint)",
-    "va": "0x004c34b0"
-   },
-   {
-    "symbol": "??_GUIFrameWnd@@UAEPAXI@Z",
-    "name": "UIFrameWnd::`scalar deleting destructor'(uint)",
-    "va": "0x00442d20"
-   },
-   {
-    "symbol": "??_GUIScenePanel@@UAEPAXI@Z",
-    "name": "UIScenePanel::`scalar deleting destructor'(uint)",
-    "va": "0x0043b4b0"
-   }
-  ],
   "carrier": {
    "expected": 204,
-   "paired": 125,
-   "unpaired": 79,
+   "paired": 130,
+   "unpaired": 74,
    "unpaired_syms": [
     "??1Actor@@UAE@XZ",
     "??_GActor@@UAEPAXI@Z",
@@ -430,7 +416,6 @@
     "??_GCCBStageCam@@UAEPAXI@Z",
     "??1CCBUICtrl@@UAE@XZ",
     "??_GCCBUICtrl@@UAEPAXI@Z",
-    "??1CEffExplosive@@UAE@XZ",
     "??1CEffModel@@UAE@XZ",
     "??_GCEffModel@@UAEPAXI@Z",
     "??1CEffQuake@@UAE@XZ",
@@ -443,7 +428,8 @@
     "??1CameraCtrl@@UAE@XZ",
     "??1EffAudioNode@@UAE@XZ",
     "??_GEffAudioNode@@UAEPAXI@Z",
-    "??1EquipUI@@UAE@XZ"
+    "??1EquipUI@@UAE@XZ",
+    "??_GEquipUI@@UAEPAXI@Z"
    ]
   },
   "carrier_suspect_l1_n": 3
@@ -2692,6 +2678,15 @@
   },
   {
    "file": "pal3/src/Effect/CEffExplosive.cpp",
+   "symbol": "??1CEffExplosive@@UAE@XZ",
+   "name": "CEffExplosive::~CEffExplosive(void)",
+   "va": "0x004c6980",
+   "status": "partial",
+   "match_pct": 27.8,
+   "size": 237
+  },
+  {
+   "file": "pal3/src/Effect/CEffExplosive.cpp",
    "symbol": "??_GCEffExplosive@@UAEPAXI@Z",
    "name": "CEffExplosive::`scalar deleting destructor'(uint)",
    "va": "0x004c6960",
@@ -3655,24 +3650,6 @@
   },
   {
    "file": "pal3/src/Effect/CEffgbParticle.cpp",
-   "symbol": "??1CEffgbParticle@@UAE@XZ",
-   "name": "CEffgbParticle::~CEffgbParticle(void)",
-   "va": "0x004c6980",
-   "status": "partial",
-   "match_pct": 23.2,
-   "size": 237
-  },
-  {
-   "file": "pal3/src/Effect/CEffgbParticle.cpp",
-   "symbol": "??_GCEffgbParticle@@UAEPAXI@Z",
-   "name": "CEffgbParticle::`scalar deleting destructor'(uint)",
-   "va": "0x004c8950",
-   "status": "match_L1",
-   "match_pct": 100.0,
-   "size": 30
-  },
-  {
-   "file": "pal3/src/Effect/CEffgbParticle.cpp",
    "symbol": "?SetData@CEffgbParticle@@QAEXHHHPAHHH@Z",
    "name": "CEffgbParticle::SetData(int,int,int,int *,int,int)",
    "va": "0x004c8650",
@@ -3709,12 +3686,21 @@
   },
   {
    "file": "pal3/src/Effect/CEffgbParticle.cpp",
-   "symbol": "?Destroy__fastcall@CEffgbParticle@@QAEXXZ",
-   "name": "CEffgbParticle::Destroy__fastcall(void)",
+   "symbol": "??1CEffgbParticle@@UAE@XZ",
+   "name": "CEffgbParticle::~CEffgbParticle(void)",
    "va": "0x004c8970",
    "status": "partial",
-   "match_pct": 5.2,
+   "match_pct": 27.8,
    "size": 194
+  },
+  {
+   "file": "pal3/src/Effect/CEffgbParticle.cpp",
+   "symbol": "??_GCEffgbParticle@@UAEPAXI@Z",
+   "name": "CEffgbParticle::`scalar deleting destructor'(uint)",
+   "va": "0x004c8950",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 30
   },
   {
    "file": "pal3/src/Effect/CEffgbParticle.cpp",
@@ -5485,7 +5471,7 @@
    "name": "ChoseCompose::~ChoseCompose(void)",
    "va": "0x00454aa0",
    "status": "partial",
-   "match_pct": 27.9,
+   "match_pct": 24.3,
    "size": 247
   },
   {
@@ -5609,15 +5595,6 @@
    "file": "pal3/src/Misc/EffBinkNode.cpp",
    "symbol": "??1EffBinkNode@@QAE@XZ",
    "name": "EffBinkNode::~EffBinkNode(void)",
-   "va": "0x004c20b0",
-   "status": "partial",
-   "match_pct": 13.3,
-   "size": 30
-  },
-  {
-   "file": "pal3/src/Misc/EffBinkNode.cpp",
-   "symbol": "?Destroy@EffBinkNode@@QAEXXZ",
-   "name": "EffBinkNode::Destroy(void)",
    "va": "0x004c20d0",
    "status": "partial",
    "match_pct": 11.7,
@@ -5649,15 +5626,6 @@
    "status": "partial",
    "match_pct": 83.3,
    "size": 24
-  },
-  {
-   "file": "pal3/src/Misc/EffCallBackNode.cpp",
-   "symbol": "?DestroyEffCallBack@EffCallBackNode@@QAEHXZ",
-   "name": "EffCallBackNode::DestroyEffCallBack(void)",
-   "va": "0x004c34d0",
-   "status": "partial",
-   "match_pct": 9.0,
-   "size": 145
   },
   {
    "file": "pal3/src/Misc/EffCallBackNode.cpp",
@@ -5773,7 +5741,7 @@
    "name": "JusticeBookUI::~JusticeBookUI(void)",
    "va": "0x005284e0",
    "status": "partial",
-   "match_pct": 33.5,
+   "match_pct": 67.8,
    "size": 367
   },
   {
@@ -6426,15 +6394,6 @@
   },
   {
    "file": "pal3/src/Misc/ParticleEffect.cpp",
-   "symbol": "?GetManagedTexture@ParticleEffect@@QAEXH@Z",
-   "name": "ParticleEffect::GetManagedTexture(int)",
-   "va": "0x004bd870",
-   "status": "partial",
-   "match_pct": 36.4,
-   "size": 11
-  },
-  {
-   "file": "pal3/src/Misc/ParticleEffect.cpp",
    "symbol": "?LoadFromFile@ParticleEffect@@QAE_NPAD@Z",
    "name": "ParticleEffect::LoadFromFile(char *)",
    "va": "0x0053f960",
@@ -6477,6 +6436,258 @@
    "status": "partial",
    "match_pct": 63.6,
    "size": 44
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?ReleasePtrArray@PtrArray@@QAEPAXXZ",
+   "name": "PtrArray::ReleasePtrArray(void)",
+   "va": "0x004019b0",
+   "status": "partial",
+   "match_pct": 31.5,
+   "size": 54
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?GetSize@PtrArray@@QAEHXZ",
+   "name": "PtrArray::GetSize(void)",
+   "va": "0x0040d620",
+   "status": "partial",
+   "match_pct": 18.8,
+   "size": 32
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?GetAt@PtrArray@@QAEPAXPAXI@Z",
+   "name": "PtrArray::GetAt(void *,uint)",
+   "va": "0x0040d640",
+   "status": "partial",
+   "match_pct": 4.8,
+   "size": 105
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?Insert@PtrArray@@QAEPAXPAX@Z",
+   "name": "PtrArray::Insert(void *)",
+   "va": "0x0040d6b0",
+   "status": "partial",
+   "match_pct": 14.6,
+   "size": 1282
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?Find@PtrArray@@QAEHPAX0@Z",
+   "name": "PtrArray::Find(void *,void *)",
+   "va": "0x0040dbd0",
+   "status": "partial",
+   "match_pct": 8.6,
+   "size": 222
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?CompareValues@PtrArray@@SAHPAH0@Z",
+   "name": "PtrArray::CompareValues(int *,int *)",
+   "va": "0x0040dcd0",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 22
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?ParseStringPair@PtrArray@@SAIPAD00@Z",
+   "name": "PtrArray::ParseStringPair(void)",
+   "va": "0x00411290",
+   "status": "partial",
+   "match_pct": 10.8,
+   "size": 765
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?Reset@PtrArray@@QAEPAHXZ",
+   "name": "PtrArray::Reset(void)",
+   "va": "0x00431cb0",
+   "status": "partial",
+   "match_pct": 20.0,
+   "size": 25
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?IsArrayReady@PtrArray@@SAHXZ",
+   "name": "PtrArray::IsArrayReady(void)",
+   "va": "0x004325a0",
+   "status": "partial",
+   "match_pct": 27.1,
+   "size": 85
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?Clear@PtrArray@@QAEPAHXZ",
+   "name": "PtrArray::Clear(void)",
+   "va": "0x00432660",
+   "status": "partial",
+   "match_pct": 45.0,
+   "size": 20
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?SetAt@PtrArray@@QAEXHH@Z",
+   "name": "PtrArray::SetAt(int,int)",
+   "va": "0x00432770",
+   "status": "partial",
+   "match_pct": 30.8,
+   "size": 52
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?RemoveAt@PtrArray@@QAEHHH@Z",
+   "name": "PtrArray::RemoveAt(int,int)",
+   "va": "0x004327b0",
+   "status": "partial",
+   "match_pct": 11.9,
+   "size": 59
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?FindFirst@PtrArray@@QAEHPAX@Z",
+   "name": "PtrArray::FindFirst(void *)",
+   "va": "0x004327f0",
+   "status": "partial",
+   "match_pct": 13.6,
+   "size": 59
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "??1PtrArray@@UAE@XZ",
+   "name": "PtrArray::~PtrArray(void)",
+   "va": "0x00432980",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 11
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "??_GPtrArray@@UAEPAXI@Z",
+   "name": "PtrArray::`scalar deleting destructor'(uint)",
+   "va": "0x00432960",
+   "status": "partial",
+   "match_pct": 50.0,
+   "size": 30
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?ReadFromVFile@PtrArray@@SAXPAGPAVgbVFile@@@Z",
+   "name": "PtrArray::ReadFromVFile(void)",
+   "va": "0x00433c50",
+   "status": "partial",
+   "match_pct": 25.7,
+   "size": 113
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?CopyRange@PtrArray@@QAEPAHPAHHH@Z",
+   "name": "PtrArray::CopyRange(int *,int,int)",
+   "va": "0x00433dc0",
+   "status": "partial",
+   "match_pct": 7.4,
+   "size": 443
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?InitFromStream@PtrArray@@QAEXHHD@Z",
+   "name": "PtrArray::InitFromStream(int,int,char)",
+   "va": "0x00434130",
+   "status": "partial",
+   "match_pct": 15.8,
+   "size": 152
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?SetSize@PtrArray@@QAEXXZ",
+   "name": "PtrArray::SetSize(void)",
+   "va": "0x00434240",
+   "status": "partial",
+   "match_pct": 19.6,
+   "size": 363
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?SetAtGrow@PtrArray@@SAPADGPAH@Z",
+   "name": "PtrArray::SetAtGrow(ushort,int *)",
+   "va": "0x004343b0",
+   "status": "partial",
+   "match_pct": 49.1,
+   "size": 53
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?FindByName@PtrArray@@QAEXPBD@Z",
+   "name": "PtrArray::FindByName(char const *)",
+   "va": "0x004343f0",
+   "status": "partial",
+   "match_pct": 66.4,
+   "size": 113
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?Remove@PtrArray@@QAEXXZ",
+   "name": "PtrArray::Remove(void)",
+   "va": "0x00434490",
+   "status": "partial",
+   "match_pct": 14.5,
+   "size": 83
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?InsertAt@PtrArray@@QAEXPBD@Z",
+   "name": "PtrArray::InsertAt(char const *)",
+   "va": "0x004344f0",
+   "status": "partial",
+   "match_pct": 22.3,
+   "size": 382
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?DestroyAll@PtrArray@@QAEHXZ",
+   "name": "PtrArray::DestroyAll(void)",
+   "va": "0x00434670",
+   "status": "partial",
+   "match_pct": 24.8,
+   "size": 226
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?ReadFileSection@PtrArray@@QAEPAVgbVFile@@H@Z",
+   "name": "PtrArray::ReadFileSection(int)",
+   "va": "0x004348e0",
+   "status": "partial",
+   "match_pct": 21.1,
+   "size": 565
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "??0PtrArray@@QAE@XZ",
+   "name": "PtrArray::PtrArray(void)",
+   "va": "0x0044bd60",
+   "status": "partial",
+   "match_pct": 60.0,
+   "size": 20
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?ClearBoth@PtrArray@@QAEPAV1@XZ",
+   "name": "PtrArray::ClearBoth(void)",
+   "va": "0x0053d0b0",
+   "status": "partial",
+   "match_pct": 8.8,
+   "size": 68
+  },
+  {
+   "file": "pal3/src/Misc/PtrArray.cpp",
+   "symbol": "?SetResolution@PtrArray@@QAEXHH@Z",
+   "name": "PtrArray::SetResolution(int,int)",
+   "va": "0x0053d1a0",
+   "status": "partial",
+   "match_pct": 19.6,
+   "size": 46
   },
   {
    "file": "pal3/src/Misc/RenderTargetNode.cpp",
@@ -6718,7 +6929,7 @@
    "name": "RoleStatePanel::~RoleStatePanel(void)",
    "va": "0x004a2450",
    "status": "partial",
-   "match_pct": 33.7,
+   "match_pct": 44.9,
    "size": 630
   },
   {
@@ -6988,7 +7199,7 @@
    "name": "SceneObjParam::~SceneObjParam(void)",
    "va": "0x00533d80",
    "status": "partial",
-   "match_pct": 26.7,
+   "match_pct": 13.3,
    "size": 30
   },
   {
@@ -6996,8 +7207,8 @@
    "symbol": "??1SceneObjParam@@UAE@XZ",
    "name": "SceneObjParam::~SceneObjParam",
    "va": "0x00533da0",
-   "status": "match_L1",
-   "match_pct": 100.0,
+   "status": "partial",
+   "match_pct": 54.5,
    "size": 11
   },
   {
@@ -7006,7 +7217,7 @@
    "name": "SceneObjParam::`scalar deleting destructor'(uint)",
    "va": "0x00533d80",
    "status": "partial",
-   "match_pct": 50.0,
+   "match_pct": 26.7,
    "size": 30
   },
   {
@@ -7276,7 +7487,7 @@
    "name": "SkillUI::~SkillUI(void)",
    "va": "0x00525540",
    "status": "partial",
-   "match_pct": 19.3,
+   "match_pct": 18.7,
    "size": 611
   },
   {
@@ -7429,7 +7640,7 @@
    "name": "SwordUI::~SwordUI(void)",
    "va": "0x004a7690",
    "status": "partial",
-   "match_pct": 29.4,
+   "match_pct": 21.9,
    "size": 1441
   },
   {
@@ -7474,7 +7685,7 @@
    "name": "TaskBookUI::~TaskBookUI(void)",
    "va": "0x00454ba0",
    "status": "partial",
-   "match_pct": 32.2,
+   "match_pct": 31.0,
    "size": 242
   },
   {
@@ -7888,7 +8099,7 @@
    "name": "UIAnimateCtrlEX::~UIAnimateCtrlEX(void)",
    "va": "0x00452850",
    "status": "partial",
-   "match_pct": 41.8,
+   "match_pct": 41.1,
    "size": 146
   },
   {
@@ -7956,12 +8167,21 @@
   },
   {
    "file": "pal3/src/Misc/UICaption.cpp",
-   "symbol": "?Destroy2@UICaption@@QAEXXZ",
-   "name": "UICaption::Destroy2(void)",
+   "symbol": "??1UICaption@@UAE@XZ",
+   "name": "UICaption::~UICaption(void)",
    "va": "0x0043a810",
    "status": "partial",
-   "match_pct": 17.4,
+   "match_pct": 50.0,
    "size": 92
+  },
+  {
+   "file": "pal3/src/Misc/UICaption.cpp",
+   "symbol": "??_GUICaption@@UAEPAXI@Z",
+   "name": "UICaption::`scalar deleting destructor'(uint)",
+   "va": "0x0043a7f0",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 30
   },
   {
    "file": "pal3/src/Misc/UICaption.cpp",
@@ -8025,15 +8245,6 @@
    "status": "partial",
    "match_pct": 42.5,
    "size": 226
-  },
-  {
-   "file": "pal3/src/Misc/UICoverFrm.cpp",
-   "symbol": "?Destroy@UICoverFrm@@QAEXXZ",
-   "name": "UICoverFrm::Destroy(void)",
-   "va": "0x005279f0",
-   "status": "partial",
-   "match_pct": 7.6,
-   "size": 144
   },
   {
    "file": "pal3/src/Misc/UICoverFrm.cpp",
@@ -8126,6 +8337,87 @@
    "size": 1137
   },
   {
+   "file": "pal3/src/Misc/UIEmote.cpp",
+   "symbol": "?InitParticleSlots@UIEmote@@QAEHXZ",
+   "name": "UIEmote::InitParticleSlots(void)",
+   "va": "0x0044d0b0",
+   "status": "partial",
+   "match_pct": 18.1,
+   "size": 193
+  },
+  {
+   "file": "pal3/src/Misc/UIEmote.cpp",
+   "symbol": "??0UIEmote@@QAE@XZ",
+   "name": "UIEmote::UIEmote(void)",
+   "va": "0x0044e530",
+   "status": "partial",
+   "match_pct": 48.9,
+   "size": 133
+  },
+  {
+   "file": "pal3/src/Misc/UIEmote.cpp",
+   "symbol": "??_GUIEmote@@UAEPAXI@Z",
+   "name": "UIEmote::`scalar deleting destructor'(uint)",
+   "va": "0x0044e5c0",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 30
+  },
+  {
+   "file": "pal3/src/Misc/UIEmote.cpp",
+   "symbol": "??1UIEmote@@UAE@XZ",
+   "name": "UIEmote::~UIEmote(void)",
+   "va": "0x0044e5e0",
+   "status": "partial",
+   "match_pct": 40.8,
+   "size": 120
+  },
+  {
+   "file": "pal3/src/Misc/UIEmote.cpp",
+   "symbol": "?InitItems@UIEmote@@QAEHH@Z",
+   "name": "UIEmote::InitItems(int)",
+   "va": "0x0044e660",
+   "status": "partial",
+   "match_pct": 27.6,
+   "size": 586
+  },
+  {
+   "file": "pal3/src/Misc/UIEmote.cpp",
+   "symbol": "?HideUIBars@UIEmote@@QAEXHI@Z",
+   "name": "UIEmote::HideUIBars(int,uint)",
+   "va": "0x0044e8b0",
+   "status": "partial",
+   "match_pct": 21.7,
+   "size": 203
+  },
+  {
+   "file": "pal3/src/Misc/UIEmote.cpp",
+   "symbol": "?OnVisible@UIEmote@@UAEPAXH@Z",
+   "name": "UIEmote::OnVisible(int)",
+   "va": "0x0044e980",
+   "status": "partial",
+   "match_pct": 22.7,
+   "size": 97
+  },
+  {
+   "file": "pal3/src/Misc/UIEmote.cpp",
+   "symbol": "?Reset@UIEmote@@UAEXH@Z",
+   "name": "UIEmote::Reset(int)",
+   "va": "0x0044eb40",
+   "status": "partial",
+   "match_pct": 0.0,
+   "size": 8
+  },
+  {
+   "file": "pal3/src/Misc/UIEmote.cpp",
+   "symbol": "?Render@UIEmote@@UAEXXZ",
+   "name": "UIEmote::Render(void)",
+   "va": "0x00529870",
+   "status": "partial",
+   "match_pct": 20.7,
+   "size": 873
+  },
+  {
    "file": "pal3/src/Misc/UIFrameContainer.cpp",
    "symbol": "??1UIFrameContainer@@UAE@XZ",
    "name": "UIFrameContainer::~UIFrameContainer(void)",
@@ -8205,15 +8497,6 @@
    "status": "match_L1",
    "match_pct": 100.0,
    "size": 30
-  },
-  {
-   "file": "pal3/src/Misc/UIFrameWnd.cpp",
-   "symbol": "?BBB0@UIFrameWnd@@QAEXXZ",
-   "name": "UIFrameWnd::BBB0(void)",
-   "va": "0x0043bbb0",
-   "status": "partial",
-   "match_pct": 36.4,
-   "size": 11
   },
   {
    "file": "pal3/src/Misc/UIFrameWnd.cpp",
@@ -8995,7 +9278,7 @@
    "name": "UIRoleDialog::~UIRoleDialog(void)",
    "va": "0x004a1410",
    "status": "partial",
-   "match_pct": 38.1,
+   "match_pct": 32.7,
    "size": 168
   },
   {
@@ -9184,7 +9467,7 @@
    "name": "UISceneFrm::~UISceneFrm(void)",
    "va": "0x00459260",
    "status": "partial",
-   "match_pct": 27.0,
+   "match_pct": 26.2,
    "size": 252
   },
   {
@@ -9612,15 +9895,6 @@
   },
   {
    "file": "pal3/src/Misc/UIScenePanel.cpp",
-   "symbol": "?DestroyAll@UIScenePanel@@QAEXXZ",
-   "name": "UIScenePanel::DestroyAll(void)",
-   "va": "0x0044bda0",
-   "status": "partial",
-   "match_pct": 4.2,
-   "size": 95
-  },
-  {
-   "file": "pal3/src/Misc/UIScenePanel.cpp",
    "symbol": "?CreateSettingsUI@UIScenePanel@@QAEXXZ",
    "name": "UIScenePanel::CreateSettingsUI(void)",
    "va": "0x0044c120",
@@ -9787,7 +10061,7 @@
    "name": "UITitle_JDHY::~UITitle_JDHY(void)",
    "va": "0x004b0540",
    "status": "partial",
-   "match_pct": 31.6,
+   "match_pct": 33.8,
    "size": 722
   },
   {
@@ -10282,7 +10556,7 @@
    "name": "gbLightObj::~gbLightObj(void)",
    "va": "0x00423880",
    "status": "partial",
-   "match_pct": 21.9,
+   "match_pct": 22.6,
    "size": 319
   },
   {
@@ -10311,15 +10585,6 @@
    "status": "partial",
    "match_pct": 89.7,
    "size": 29
-  },
-  {
-   "file": "pal3/src/Misc/gbLightObj.cpp",
-   "symbol": "?GetCGEntry@gbLightObj@@QAEHD@Z",
-   "name": "gbLightObj::GetCGEntry(char)",
-   "va": "0x0042c8d0",
-   "status": "partial",
-   "match_pct": 0.0,
-   "size": 8
   },
   {
    "file": "pal3/src/Misc/gbMatrixStack.cpp",
@@ -10437,15 +10702,6 @@
    "status": "partial",
    "match_pct": 28.6,
    "size": 21
-  },
-  {
-   "file": "pal3/src/Render/RenderTarget.cpp",
-   "symbol": "?InitNPCPanel@RenderTarget@@QAEXXZ",
-   "name": "RenderTarget::InitNPCPanel(void)",
-   "va": "0x004870c0",
-   "status": "partial",
-   "match_pct": 16.7,
-   "size": 954
   },
   {
    "file": "pal3/src/Render/RenderTarget.cpp",
@@ -11106,33 +11362,6 @@
   },
   {
    "file": "pal3/src/Render/RenderTarget3.cpp",
-   "symbol": "??1RenderTarget3@@UAE@XZ",
-   "name": "RenderTarget3::~RenderTarget3(void)",
-   "va": "0x004b6c80",
-   "status": "partial",
-   "match_pct": 13.3,
-   "size": 30
-  },
-  {
-   "file": "pal3/src/Render/RenderTarget3.cpp",
-   "symbol": "??_GRenderTarget3@@UAEPAXI@Z",
-   "name": "RenderTarget3::`scalar deleting destructor'(uint)",
-   "va": "0x004b6c80",
-   "status": "partial",
-   "match_pct": 26.7,
-   "size": 30
-  },
-  {
-   "file": "pal3/src/Render/RenderTarget3.cpp",
-   "symbol": "?OnEvent@RenderTarget3@@QAEXPAPAX@Z",
-   "name": "RenderTarget3::OnEvent(void * *)",
-   "va": "0x004b6ca0",
-   "status": "partial",
-   "match_pct": 0.0,
-   "size": 7
-  },
-  {
-   "file": "pal3/src/Render/RenderTarget3.cpp",
    "symbol": "?Reset@RenderTarget3@@QAEPAHXZ",
    "name": "RenderTarget3::Reset(void)",
    "va": "0x004b6d20",
@@ -11187,24 +11416,6 @@
   },
   {
    "file": "pal3/src/Render/TextureLib.cpp",
-   "symbol": "??_GTextureLib@@UAEPAXI@Z",
-   "name": "TextureLib::_sdtor_20",
-   "va": "0x0053f4d0",
-   "status": "partial",
-   "match_pct": 33.3,
-   "size": 30
-  },
-  {
-   "file": "pal3/src/Render/TextureLib.cpp",
-   "symbol": "??_GTextureLib@@UAEPAXI@Z",
-   "name": "TextureLib::`scalar deleting destructor'(uint)",
-   "va": "0x0053f5c0",
-   "status": "partial",
-   "match_pct": 33.3,
-   "size": 30
-  },
-  {
-   "file": "pal3/src/Render/TextureLib.cpp",
    "symbol": "?ClearAndJump@TextureLib@@QAEXXZ",
    "name": "TextureLib::ClearAndJump(void)",
    "va": "0x0053f550",
@@ -11223,12 +11434,30 @@
   },
   {
    "file": "pal3/src/Render/TextureLib.cpp",
-   "symbol": "?FreeTexture@TextureLib@@QAEXXZ",
-   "name": "TextureLib::FreeTexture(void)",
+   "symbol": "??1TextureLib@@UAE@XZ",
+   "name": "TextureLib::~TextureLib(void)",
    "va": "0x0053f5e0",
    "status": "partial",
-   "match_pct": 25.5,
+   "match_pct": 29.8,
    "size": 47
+  },
+  {
+   "file": "pal3/src/Render/TextureLib.cpp",
+   "symbol": "??_GTextureLib@@UAEPAXI@Z",
+   "name": "TextureLib::_sdtor_20",
+   "va": "0x0053f4d0",
+   "status": "partial",
+   "match_pct": 40.0,
+   "size": 30
+  },
+  {
+   "file": "pal3/src/Render/TextureLib.cpp",
+   "symbol": "??_GTextureLib@@UAEPAXI@Z",
+   "name": "TextureLib::`scalar deleting destructor'(uint)",
+   "va": "0x0053f5c0",
+   "status": "partial",
+   "match_pct": 40.0,
+   "size": 30
   },
   {
    "file": "pal3/src/Render/TextureLib.cpp",
@@ -11812,7 +12041,7 @@
    "name": "Role::~Role(void)",
    "va": "0x00411ca0",
    "status": "partial",
-   "match_pct": 22.9,
+   "match_pct": 22.6,
    "size": 341
   },
   {
@@ -11874,18 +12103,18 @@
    "symbol": "??_GCamera@@UAEPAXI@Z",
    "name": "Camera::`scalar deleting destructor'(uint)",
    "va": "0x0041bfc0",
-   "status": "partial",
-   "match_pct": 50.0,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 30
   },
   {
    "file": "pal3/src/Scene/Camera.cpp",
    "symbol": "??1Camera@@UAE@XZ",
    "name": "Camera::~Camera(void)",
-   "va": "0x0041bfc0",
+   "va": "0x0041c090",
    "status": "partial",
-   "match_pct": 26.7,
-   "size": 30
+   "match_pct": 17.5,
+   "size": 217
   },
   {
    "file": "pal3/src/Scene/Camera.cpp",
@@ -12204,11 +12433,11 @@
   },
   {
    "file": "pal3/src/UI/UIListBox.cpp",
-   "symbol": "?ReleaseVtable@UIListBox@@QAEHXZ",
+   "symbol": "?ReleaseVtable@UIListBox@@QAEXXZ",
    "name": "UIListBox::ReleaseVtable(void)",
    "va": "0x00432680",
-   "status": "partial",
-   "match_pct": 92.3,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 26
   },
   {
@@ -12469,7 +12698,7 @@
    "name": "UIListBox::Update(int)",
    "va": "0x0043ebe0",
    "status": "partial",
-   "match_pct": 28.6,
+   "match_pct": 28.7,
    "size": 1176
   },
   {
@@ -12522,8 +12751,8 @@
    "symbol": "?GetLockedSel@UIListBox@@QAEHXZ",
    "name": "UIListBox::GetLockedSel(void)",
    "va": "0x0043f590",
-   "status": "partial",
-   "match_pct": 96.4,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 28
   },
   {
@@ -13616,6 +13845,11 @@
    5
   ],
   [
+   "Camera::`scalar deleting destructor'(uint)",
+   4308928,
+   30
+  ],
+  [
    "CameraCtrl::`scalar deleting destructor'(uint)",
    4311968,
    30
@@ -13736,6 +13970,16 @@
    31
   ],
   [
+   "PtrArray::CompareValues(int *,int *)",
+   4250832,
+   22
+  ],
+  [
+   "PtrArray::~PtrArray(void)",
+   4401536,
+   11
+  ],
+  [
    "RenderTarget2::GetTargetAddress(int)",
    4990400,
    49
@@ -13849,11 +14093,6 @@
    "SceneMapPlayer::ClearName(void)",
    4333808,
    20
-  ],
-  [
-   "SceneObjParam::~SceneObjParam",
-   5455264,
-   11
   ],
   [
    "SceneVisNode::Remove(int)",
@@ -13991,6 +14230,11 @@
    8
   ],
   [
+   "UICaption::`scalar deleting destructor'(uint)",
+   4433904,
+   30
+  ],
+  [
    "UICoverFrm::`scalar deleting destructor'(uint)",
    5405136,
    30
@@ -14009,6 +14253,11 @@
    "UIDialog::Show(int)",
    4523344,
    10
+  ],
+  [
+   "UIEmote::`scalar deleting destructor'(uint)",
+   4515264,
+   30
   ],
   [
    "UIFrameContainer::`scalar deleting destructor'(uint)",
@@ -14076,6 +14325,11 @@
    5
   ],
   [
+   "UIListBox::GetLockedSel(void)",
+   4453776,
+   28
+  ],
+  [
    "UIListBox::GetSubItemInfo(void)",
    4447952,
    18
@@ -14084,6 +14338,11 @@
    "UIListBox::ReinitScrollbar(void)",
    4528848,
    20
+  ],
+  [
+   "UIListBox::ReleaseVtable(void)",
+   4400768,
+   26
   ],
   [
    "UIListBox::SetColumnHead(int,int)",
