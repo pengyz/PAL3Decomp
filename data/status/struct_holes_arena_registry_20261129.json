@@ -6,85 +6,16 @@
    "structs": "data/annotations/structs/*.json",
    "decomp": "asm/pal3/decomp/*.json"
   },
-  "total_hole_bytes": 867961,
+  "total_hole_bytes": 196661,
   "arena_holes_bytes": 0,
-  "true_holes_bytes": 867961,
+  "true_holes_bytes": 196661,
   "arena_holes": 0,
-  "true_holes": 874,
+  "true_holes": 869,
   "arena_classes": [],
-  "classes_with_holes": 191,
+  "classes_with_holes": 190,
   "consistency": "true+arena==total"
  },
  "classes": [
-  {
-   "cls": "CCBStage",
-   "size": 672040,
-   "hole_bytes": 671880,
-   "arena_bytes": 0,
-   "true_bytes": 671880,
-   "holes": [
-    {
-     "start": "0x50",
-     "end": "0x58",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "CCBStage_ProcShowDamageuint_004ff3d0.json",
-       "range": "class-level",
-       "snippet": " }     v6 = v20;     v20[41] = 1;   }   *((_DWORD *)v6 + 4) = 4;   return 0; } "
-      },
-      {
-       "file": "CCBStage_GetRoleIndexint_void_const_char_004fc700.json",
-       "range": [
-        "0x0",
-        "0xa3dbc"
-       ],
-       "snippet": "v5 >= 256 )       return -1;   }   v8 = (char *)this + 2632 * v5;   *((_DWORD *)v8 + 43) = 2;   v8[2796"
-      },
-      {
-       "file": "CCBStage_LoadTaskToEditorint_int_int_00508930.json",
-       "range": [
-        "0x0",
-        "0x3bc8"
-       ],
-       "snippet": ">m_nRoleSlot + 15 * nVal + 570);   v6 = (char *)this + 60 * nVal;   if ( v5 != p_DWORD[1] )     v5 = "
-      }
-     ]
-    },
-    {
-     "start": "0xa8",
-     "end": "0xa4128",
-     "bytes": 671872,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "CCBStage_ProcShowDamageuint_004ff3d0.json",
-       "range": "class-level",
-       "snippet": " }     v6 = v20;     v20[41] = 1;   }   *((_DWORD *)v6 + 4) = 4;   return 0; } "
-      },
-      {
-       "file": "CCBStage_GetRoleIndexint_void_const_char_004fc700.json",
-       "range": [
-        "0x0",
-        "0xa3dbc"
-       ],
-       "snippet": "v5 >= 256 )       return -1;   }   v8 = (char *)this + 2632 * v5;   *((_DWORD *)v8 + 43) = 2;   v8[2796"
-      },
-      {
-       "file": "CCBStage_LoadTaskToEditorint_int_int_00508930.json",
-       "range": [
-        "0x0",
-        "0x3bc8"
-       ],
-       "snippet": ">m_nRoleSlot + 15 * nVal + 570);   v6 = (char *)this + 60 * nVal;   if ( v5 != p_DWORD[1] )     v5 = "
-      }
-     ]
-    }
-   ]
-  },
   {
    "cls": "MagicUI",
    "size": 267300,
@@ -7924,6 +7855,67 @@
    ]
   },
   {
+   "cls": "CCBStage",
+   "size": 672040,
+   "hole_bytes": 720,
+   "arena_bytes": 0,
+   "true_bytes": 720,
+   "holes": [
+    {
+     "start": "0x50",
+     "end": "0x58",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "CCBStage_ProcShowDamageuint_004ff3d0.json",
+       "range": "class-level",
+       "snippet": " }     v6 = v20;     v20[41] = 1;   }   *((_DWORD *)v6 + 4) = 4;   return 0; } "
+      },
+      {
+       "file": "CCBStage_GetRoleIndexint_void_const_char_004fc700.json",
+       "range": [
+        "0x0",
+        "0xa3dbc"
+       ],
+       "snippet": "v5 >= 256 )       return -1;   }   v8 = (char *)this + 2632 * v5;   *((_DWORD *)v8 + 43) = 2;   v8[2796"
+      },
+      {
+       "file": "CCBStage_LoadTaskToEditorint_int_int_00508930.json",
+       "range": [
+        "0x0",
+        "0x3bc8"
+       ],
+       "snippet": "].SubTask[28].dwID + 15 * nVal);   v6 = (char *)this + 60 * nVal;   if ( v5 != p_DWORD[1] )     v5 = "
+      }
+     ]
+    },
+    {
+     "start": "0xa3e60",
+     "end": "0xa4128",
+     "bytes": 712,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "CCBStage_ProcShowDamageuint_004ff3d0.json",
+       "range": "class-level",
+       "snippet": " }     v6 = v20;     v20[41] = 1;   }   *((_DWORD *)v6 + 4) = 4;   return 0; } "
+      },
+      {
+       "file": "CCBStage_OnMessageint_uint_int_0051f1b0.json",
+       "range": [
+        "0x0",
+        "0x1373f8c"
+       ],
+       "snippet": ");       }       break;     }     v12 = (char *)this + 79992 * LODWORD(f3) + 808 * v11;     if ( !v12[88"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "cls": "Comp_DonateUI",
    "size": 46840,
    "hole_bytes": 696,
@@ -10661,50 +10653,6 @@
     {
      "start": "0x1c24",
      "end": "0x1c48",
-     "bytes": 36,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    }
-   ]
-  },
-  {
-   "cls": "CCBTaskSlot208",
-   "size": 208,
-   "hole_bytes": 140,
-   "arena_bytes": 0,
-   "true_bytes": 140,
-   "holes": [
-    {
-     "start": "0x4",
-     "end": "0x14",
-     "bytes": 16,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x1c",
-     "end": "0x50",
-     "bytes": 52,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x54",
-     "end": "0x60",
-     "bytes": 12,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x78",
-     "end": "0x90",
-     "bytes": 24,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x94",
-     "end": "0xb8",
      "bytes": 36,
      "kind": "true",
      "reason": "no_decomp_entry"

@@ -1,11 +1,11 @@
 {
  "_meta": {
   "rule": "v3 对齐感知+四修：成员间/尾部 pad（VC6 char1/short2/其余4/double8）扣除后仅溢出计洞；尾部对齐含 bases；Win32 定尺寸拼写表；未知类型 offset 闭合兜底（unresolved 记账）；多态确证类 vptr 槽 [0,4) 豁免；无名字豁免；overlay 孪生单列",
-  "classes_with_holes": 191,
-  "total_hole_bytes": 867961,
-  "total_holes": 874,
+  "classes_with_holes": 190,
+  "total_hole_bytes": 196661,
+  "total_holes": 869,
   "unresolved_type_members": 6,
-  "vptr_exempt_classes": 51,
+  "vptr_exempt_classes": 50,
   "overlay_twin_bytes": 919151,
   "overlay_twins": [
    "tagCpkAudioOvl",
@@ -16,94 +16,6 @@
   ]
  },
  "classes": [
-  {
-   "cls": "CCBStage",
-   "size": 672040,
-   "members": 19,
-   "bases": 1,
-   "holes": [
-    [
-     "0x50",
-     "0x58",
-     8
-    ],
-    [
-     "0xa8",
-     "0xa4128",
-     671872
-    ]
-   ],
-   "hole_bytes": 671880,
-   "total_holes": 2,
-   "vptr_slot_exempt": true,
-   "holes_split": {
-    "arena": [],
-    "true": [
-     {
-      "start": "0x50",
-      "end": "0x58",
-      "bytes": 8,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "CCBStage_ProcShowDamageuint_004ff3d0.json",
-        "range": "class-level",
-        "snippet": " }     v6 = v20;     v20[41] = 1;   }   *((_DWORD *)v6 + 4) = 4;   return 0; } "
-       },
-       {
-        "file": "CCBStage_GetRoleIndexint_void_const_char_004fc700.json",
-        "range": [
-         "0x0",
-         "0xa3dbc"
-        ],
-        "snippet": "v5 >= 256 )       return -1;   }   v8 = (char *)this + 2632 * v5;   *((_DWORD *)v8 + 43) = 2;   v8[2796"
-       },
-       {
-        "file": "CCBStage_LoadTaskToEditorint_int_int_00508930.json",
-        "range": [
-         "0x0",
-         "0x3bc8"
-        ],
-        "snippet": ">m_nRoleSlot + 15 * nVal + 570);   v6 = (char *)this + 60 * nVal;   if ( v5 != p_DWORD[1] )     v5 = "
-       }
-      ]
-     },
-     {
-      "start": "0xa8",
-      "end": "0xa4128",
-      "bytes": 671872,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "CCBStage_ProcShowDamageuint_004ff3d0.json",
-        "range": "class-level",
-        "snippet": " }     v6 = v20;     v20[41] = 1;   }   *((_DWORD *)v6 + 4) = 4;   return 0; } "
-       },
-       {
-        "file": "CCBStage_GetRoleIndexint_void_const_char_004fc700.json",
-        "range": [
-         "0x0",
-         "0xa3dbc"
-        ],
-        "snippet": "v5 >= 256 )       return -1;   }   v8 = (char *)this + 2632 * v5;   *((_DWORD *)v8 + 43) = 2;   v8[2796"
-       },
-       {
-        "file": "CCBStage_LoadTaskToEditorint_int_int_00508930.json",
-        "range": [
-         "0x0",
-         "0x3bc8"
-        ],
-        "snippet": ">m_nRoleSlot + 15 * nVal + 570);   v6 = (char *)this + 60 * nVal;   if ( v5 != p_DWORD[1] )     v5 = "
-       }
-      ]
-     }
-    ]
-   },
-   "arena_bytes": 0,
-   "true_bytes": 671880
-  },
   {
    "cls": "MagicUI",
    "size": 267300,
@@ -5501,7 +5413,6 @@
    ],
    "hole_bytes": 5522,
    "total_holes": 26,
-   "vptr_slot_exempt": true,
    "holes_split": {
     "arena": [],
     "true": [
@@ -10473,6 +10384,86 @@
    "true_bytes": 736
   },
   {
+   "cls": "CCBStage",
+   "size": 672040,
+   "members": 20,
+   "bases": 1,
+   "holes": [
+    [
+     "0x50",
+     "0x58",
+     8
+    ],
+    [
+     "0xa3e60",
+     "0xa4128",
+     712
+    ]
+   ],
+   "hole_bytes": 720,
+   "total_holes": 2,
+   "vptr_slot_exempt": true,
+   "holes_split": {
+    "arena": [],
+    "true": [
+     {
+      "start": "0x50",
+      "end": "0x58",
+      "bytes": 8,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "CCBStage_ProcShowDamageuint_004ff3d0.json",
+        "range": "class-level",
+        "snippet": " }     v6 = v20;     v20[41] = 1;   }   *((_DWORD *)v6 + 4) = 4;   return 0; } "
+       },
+       {
+        "file": "CCBStage_GetRoleIndexint_void_const_char_004fc700.json",
+        "range": [
+         "0x0",
+         "0xa3dbc"
+        ],
+        "snippet": "v5 >= 256 )       return -1;   }   v8 = (char *)this + 2632 * v5;   *((_DWORD *)v8 + 43) = 2;   v8[2796"
+       },
+       {
+        "file": "CCBStage_LoadTaskToEditorint_int_int_00508930.json",
+        "range": [
+         "0x0",
+         "0x3bc8"
+        ],
+        "snippet": "].SubTask[28].dwID + 15 * nVal);   v6 = (char *)this + 60 * nVal;   if ( v5 != p_DWORD[1] )     v5 = "
+       }
+      ]
+     },
+     {
+      "start": "0xa3e60",
+      "end": "0xa4128",
+      "bytes": 712,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "CCBStage_ProcShowDamageuint_004ff3d0.json",
+        "range": "class-level",
+        "snippet": " }     v6 = v20;     v20[41] = 1;   }   *((_DWORD *)v6 + 4) = 4;   return 0; } "
+       },
+       {
+        "file": "CCBStage_OnMessageint_uint_int_0051f1b0.json",
+        "range": [
+         "0x0",
+         "0x1373f8c"
+        ],
+        "snippet": ");       }       break;     }     v12 = (char *)this + 79992 * LODWORD(f3) + 808 * v11;     if ( !v12[88"
+       }
+      ]
+     }
+    ]
+   },
+   "arena_bytes": 0,
+   "true_bytes": 720
+  },
+  {
    "cls": "Comp_DonateUI",
    "size": 46840,
    "members": 31,
@@ -14600,83 +14591,6 @@
    },
    "arena_bytes": 0,
    "true_bytes": 144
-  },
-  {
-   "cls": "CCBTaskSlot208",
-   "size": 208,
-   "members": 12,
-   "bases": 0,
-   "holes": [
-    [
-     "0x4",
-     "0x14",
-     16
-    ],
-    [
-     "0x1c",
-     "0x50",
-     52
-    ],
-    [
-     "0x54",
-     "0x60",
-     12
-    ],
-    [
-     "0x78",
-     "0x90",
-     24
-    ],
-    [
-     "0x94",
-     "0xb8",
-     36
-    ]
-   ],
-   "hole_bytes": 140,
-   "total_holes": 5,
-   "holes_split": {
-    "arena": [],
-    "true": [
-     {
-      "start": "0x4",
-      "end": "0x14",
-      "bytes": 16,
-      "kind": "true",
-      "reason": "no_decomp_entry"
-     },
-     {
-      "start": "0x1c",
-      "end": "0x50",
-      "bytes": 52,
-      "kind": "true",
-      "reason": "no_decomp_entry"
-     },
-     {
-      "start": "0x54",
-      "end": "0x60",
-      "bytes": 12,
-      "kind": "true",
-      "reason": "no_decomp_entry"
-     },
-     {
-      "start": "0x78",
-      "end": "0x90",
-      "bytes": 24,
-      "kind": "true",
-      "reason": "no_decomp_entry"
-     },
-     {
-      "start": "0x94",
-      "end": "0xb8",
-      "bytes": 36,
-      "kind": "true",
-      "reason": "no_decomp_entry"
-     }
-    ]
-   },
-   "arena_bytes": 0,
-   "true_bytes": 140
   },
   {
    "cls": "PalScriptDialogOverlay",

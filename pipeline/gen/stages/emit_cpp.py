@@ -1075,6 +1075,17 @@ def generate_class_cpp(cls_name, methods):
 
 def generate_free_funcs_cpp(funcs, atexit_aliases=None):
     """Generate .cpp for free functions."""
+    # [#411] 同名重复定义（同一 decomp 名对应多个地址，如 PAL3/PAL3A 残留）：
+    # 只保留名字唯一出现的函数；重名组整体跳过（头里仍有原型，避免“定义与原型冲突”）。
+    import os as _os411
+    if not _os411.environ.get('PAL3_DISABLE_411_DEDUP'):
+        from collections import Counter as _C411
+        _cnt = _C411(f.get('name') for f in funcs)
+        _dup = {n for n, c in _cnt.items() if c > 1}
+        if _dup:
+            _before = len(funcs)
+            funcs = [f for f in funcs if f.get('name') not in _dup]
+            print('  [#411] dropped duplicate free functions: %d -> %d' % (_before, len(funcs)))
     lines = []
     lines.append('#include "pal3/ida_defs.h"')
     lines.append('#include "globals.h"')

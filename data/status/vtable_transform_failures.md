@@ -1550,3 +1550,7 @@
 | `UIWnd::HideAll` | inline | `unsigned int` | 12 | non_class_hint | `(*(void (**)(unsigned int))(*(_DWORD *)v3 + 12))(v3)` |
 | `UIWnd::Update` | inline | `unsigned int` | 8 | non_class_hint | `(*(int (**)(unsigned int, int, int))(*(_DWORD *)v7 + 8))(v7, a2, v6)` |
 | `UICoverFrm::~UICoverFrm_2` | inline | `int` | 20 | non_class_hint | `(*(void (**)(int, int))(*(_DWORD *)v2 + 20))(v2, 1)` |
+| `MiniGame3::RenderWithTransform` | inline | `ArcSceneObject` | 16 | self_arg_mismatch | `(*(void (**)(ArcSceneObject *, _DWORD))(*(_DWORD *)&this->m_pArcScene->info.ObjectInfoBase + 16))( this->m_pArcScene, 0)` |
+| `MiniGame3::RenderWithTransform` | inline | `void` | 16 | non_class_hint | `(*(void (**)(void *, _DWORD))(*(_DWORD *)v4 + 16))(v4, 0)` |
+| `MiniGame3::RenderWithTransform` | inline | `ExternalStatistics` | 16 | no_vtables_declaration | `(*(void (**)(ExternalStatistics *, _DWORD))(*(_DWORD *)m_pStatistics + 16))(m_pStatistics, 0)` |
+| `UIGameFrm::_init_44f8d0` | inline | `void` | 24 | non_class_hint | `(*(void (**)(void *, int, int, _DWORD))(*(_DWORD *)m_pUnknownScene + 24))( m_pUnknownScene, 1000, 1, 0)` |
