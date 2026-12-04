@@ -1,15 +1,132 @@
 {
  "name": "MiniGame3",
- "pdb_size": 4,
  "known_members": {
   "0x0": {
-   "name": "_tail_000",
-   "type": "char[4]",
-   "interim": true,
-   "note": "IDA标准未名尾数组interim 2026-11-17: 本类数据成员语义未普查(零known_members), 语料_tail_000[N]按字节索引访问; 成员语义普查后按实拆分替换"
+   "name": "m_pArcScene",
+   "type": "ArcSceneObject *",
+   "evidence_level": "待证",
+   "source": "sub_535120 分配 sub_535A70 并 LoadModels(\"q17.pol\")；MiniGame3Update 以 (*this)->info.path.pt[] 访问（decomp 0353a0 L16-22）·类型待证",
+   "note": "类型/语义待证：仅有单条访问形或零访问，按 asm 访问宽度定名"
+  },
+  "0x4": {
+   "name": "m_pUnknownObject",
+   "type": "void *",
+   "evidence_level": "待证",
+   "source": "sub_535120: new(0xC94)+sub_535600；MiniGame3::Render asm 535320: mov edx,[esi+4]; mov ecx,[edx+0C90h] 取内嵌对象 ·待证",
+   "note": "类型/语义待证：仅有单条访问形或零访问，按 asm 访问宽度定名"
+  },
+  "0x8": {
+   "name": "m_pStatistics",
+   "type": "ExternalStatistics *",
+   "evidence_level": "B",
+   "source": "MiniGame3Update L? ExternalStatistics::UpdateFromRole((ExternalStatistics*)this[2],...)"
+  },
+  "0xc": {
+   "name": "m_pRoleAtt",
+   "type": "RoleAtt *",
+   "evidence_level": "B",
+   "source": "MiniGame3Update RoleAtt::SetPositionFromInts/UpdateDirectionalMotion/SetFightState；Render 将其 +4 当 gbCamera*（asm 533FD0 add ecx,4）"
+  },
+  "0x10": {
+   "name": "m_pBinkVideo",
+   "type": "gbBinkVideo *",
+   "evidence_level": "B",
+   "source": "MiniGame3Update gbBinkVideo::LoadScreenScene((gbBinkVideo*)this[4],...)；init new(0x90)+sub_532A40"
+  },
+  "0x14": {
+   "name": "m_pUnknownScene",
+   "type": "void *",
+   "evidence_level": "待证",
+   "source": "sub_535120: new(0xDA8)+sub_536260 后 sub_535E50 ·待证",
+   "note": "类型/语义待证：仅有单条访问形或零访问，按 asm 访问宽度定名"
+  },
+  "0x18": {
+   "name": "m_dwTickStart",
+   "type": "unsigned int",
+   "evidence_level": "A",
+   "source": "MiniGame3Update: v2[6]=(ArcSceneObject*)GetTickCount()，与0x1c成对；ctor 清零（asm 534F50 mov [esi+18h],eax）"
+  },
+  "0x1c": {
+   "name": "m_dwTickLast",
+   "type": "unsigned int",
+   "evidence_level": "A",
+   "source": "同 0x18，GetTickCount 差值>0x3E8 触发重置（ctor 清0）"
+  },
+  "0x20": {
+   "name": "m_bFlag20",
+   "type": "unsigned char",
+   "evidence_level": "A",
+   "source": "ctor mov [esi+20h],al=0；Update byte+32 置1/清0"
+  },
+  "0x24": {
+   "name": "m_bFlag24",
+   "type": "unsigned char",
+   "evidence_level": "A",
+   "source": "Update `*((_BYTE*)v2+36)` 置1；init set [esi+26h]? 该字节在 init 末尾 [esi+26h]=1 是 0x26"
+  },
+  "0x25": {
+   "name": "m_bFlag25",
+   "type": "unsigned char",
+   "evidence_level": "A",
+   "source": "Update `*((_BYTE*)v2+37)` 置1"
+  },
+  "0x26": {
+   "name": "m_bFlag26",
+   "type": "unsigned char",
+   "evidence_level": "A",
+   "source": "sub_535120 末尾 mov byte ptr [esi+26h],1"
+  },
+  "0x28": {
+   "name": "m_nPointCount",
+   "type": "int",
+   "evidence_level": "A",
+   "source": "sub_535120 mov dword ptr [esi+28h],24h；Update v2[10] 作计数"
+  },
+  "0x2c": {
+   "name": "m_pPointValues",
+   "type": "float *",
+   "evidence_level": "A",
+   "source": "sub_535120 按 [esi+28h]*4=0x90 分配并清零；Update v2[11] 作 float 数组基"
+  },
+  "0x30": {
+   "name": "m_fPointSum",
+   "type": "float",
+   "evidence_level": "A",
+   "source": "Update v2[12] 累加 float"
+  },
+  "0x34": {
+   "name": "m_nPointIndex",
+   "type": "int",
+   "evidence_level": "A",
+   "source": "sub_535120 mov [esi+34h],ebx=0；Update v2[13] 索引"
+  },
+  "0x38": {
+   "name": "m_unusedPad038",
+   "type": "unsigned int",
+   "evidence_level": "待证",
+   "source": "无访问点（保留占位，待证）",
+   "note": "类型/语义待证：仅有单条访问形或零访问，按 asm 访问宽度定名"
+  },
+  "0x3c": {
+   "name": "m_bFlag3C",
+   "type": "unsigned char",
+   "evidence_level": "A",
+   "source": "ctor mov [esi+3Ch],cl=1；Update byte+60"
+  },
+  "0x3d": {
+   "name": "m_bFlag3D",
+   "type": "unsigned char",
+   "evidence_level": "A",
+   "source": "ctor 置1、Update byte+61"
+  },
+  "0x3e": {
+   "name": "m_bFlag3E",
+   "type": "unsigned char",
+   "evidence_level": "A",
+   "source": "ctor 清0、Update byte+62"
   }
  },
- "binary_size": 4,
+ "binary_size": 64,
  "methods": {
   "0x00535320": {
    "name": "Render",
@@ -94,5 +211,5 @@
   }
  },
  "name_source_note": "[gap-fill 空壳治理 2026-10-16] ⚠️ **误挂待终审**：mangled 零命中（`@MiniGame3@@` 不在二进制）⇒ 非经修饰名证实的类名；空壳零员零法零表 ⇒ 疑 gap-fill 名噪声",
- "members_note": "零成员interim态: 全结构=未名尾部数组, 语义普查挂账"
+ "members_note": "2026-12-04 重建：4B 占位→0x40。分配点 asm loc_44FDF0 push 40h; operator new; ecx=eax; call sub_534F50（ctor）→ sub_535120（init 建成员）。成员 0x00..0x3e 由 ctor/init/Update/Render 三处 asm 原文定；0x38 无访问点标待证。"
 }
