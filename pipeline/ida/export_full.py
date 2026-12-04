@@ -5,6 +5,7 @@ Usage:
   idat.exe -A -S"pal3_export_only.py" original/PAL3.exe.i64
 """
 import ida_auto, ida_funcs, ida_hexrays, ida_name, ida_typeinf, idautils, idc
+from synth_globals import _synth_global_entries  # [N423] 合成全局纯函数
 import ida_segment as idaseg
 import json, os, sys, time, glob, re
 
@@ -1423,6 +1424,16 @@ def export_structs(log):
                             _globals[_globals_by_addr[_addr]]['skip_reason'] = _reason
                     elif _ann_name:
                         _globals[_a_s] = {'name': _ann_name, 'type': 'skip', 'skip_reason': _reason}
+            # [N423 2026-12-04] 合成全局：注解显式声明类型/长度、IDB 未给条目
+            #   （decomp 引用的 .rdata 字符串常量等）；按注解类型并入导出，
+            #   使 globals.h/.cpp 两侧拿到一致声明+定义。仅 type 由注解供给，
+            #   名字/地址/长度均为注解数据，不在此处编造。
+            for _a_s, _addr, _sname, _t in _synth_global_entries(_ann_data):
+                if _addr in _globals_by_addr:
+                    _globals[_globals_by_addr[_addr]]['type'] = _t
+                    _globals[_globals_by_addr[_addr]].pop('skip_reason', None)
+                    continue
+                _globals[_a_s] = {'name': _sname, 'type': _t}
         except:
             pass
 

@@ -378,7 +378,7 @@
  },
  "0x005707d0": {
   "name": "g_panelNameTable",
- "name_note": "decomp UIScenePanel_ActivatePanel：`(&g)[id]` 作 const char* 传面板虚函数（+16），为面板名/资源名表基址。",
+  "name_note": "decomp UIScenePanel_ActivatePanel：`(&g)[id]` 作 const char* 传面板虚函数（+16），为面板名/资源名表基址。",
   "reason": "rdata offset: codegen auto-substitutes",
   "type": "const char *",
   "category": "ptr_table",
@@ -1028,7 +1028,7 @@
  },
  "0x005b46b4": {
   "name": "g_pBgmPathSaleUI",
- "name_note": "decomp SaleUI_sub_46B4B0：作 char* 传 gbBinkVideo::AudioSetPosition，为商店界面 BGM 路径。",
+  "name_note": "decomp SaleUI_sub_46B4B0：作 char* 传 gbBinkVideo::AudioSetPosition，为商店界面 BGM 路径。",
   "source": "A+:decomp_calls_GetInstance_df70 | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "type": "const char *",
   "category": "const_data"
@@ -1129,21 +1129,21 @@
  },
  "0x005c3eac": {
   "name": "g_pBgmPathLineupUI",
- "name_note": "decomp LineupUI_OnMessage：作 const void* 传 AudioSetPosition，为阵容界面 BGM 路径。",
+  "name_note": "decomp LineupUI_OnMessage：作 const void* 传 AudioSetPosition，为阵容界面 BGM 路径。",
   "type": "int",
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "category": "ptr_table"
  },
  "0x005c3ed4": {
   "name": "g_pBgmPathLineupUI_B",
- "name_note": "decomp LineupUI_OnMessage：另一分支传 AudioSetPosition，为阵容界面 BGM 路径（分支 B）。",
+  "name_note": "decomp LineupUI_OnMessage：另一分支传 AudioSetPosition，为阵容界面 BGM 路径（分支 B）。",
   "type": "int",
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "category": "ptr_table"
  },
  "0x005c5ebc": {
   "name": "g_pBgmPathStateUI",
- "name_note": "decomp StateUI_OnMessage：作 char* 传 AudioSetPosition，为状态界面 BGM 路径。",
+  "name_note": "decomp StateUI_OnMessage：作 char* 传 AudioSetPosition，为状态界面 BGM 路径。",
   "type": "int",
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "category": "ptr_table"
@@ -1165,7 +1165,7 @@
  },
  "0x005c775c": {
   "name": "g_pBgmPathRenderTarget",
- "name_note": "decomp RenderTarget_OnRender：作 char* 传 AudioSetPosition，为渲染目标/场景 BGM 路径。",
+  "name_note": "decomp RenderTarget_OnRender：作 char* 传 AudioSetPosition，为渲染目标/场景 BGM 路径。",
   "type": "int",
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "category": "ptr_table"
@@ -1185,7 +1185,7 @@
  },
  "0x005c7768": {
   "name": "g_pBgmPathScriptEvent",
- "name_note": "decomp ScriptSystem_ProcessScriptEvent / RenderTarget_OnRender：两者均把本指针作 char* 传 AudioSetPosition，为脚本事件 BGM 路径。",
+  "name_note": "decomp ScriptSystem_ProcessScriptEvent / RenderTarget_OnRender：两者均把本指针作 char* 传 AudioSetPosition，为脚本事件 BGM 路径。",
   "source": "A+:decomp_cast_to_CScreenMode* | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "type": "const char *",
   "category": "const_data"
@@ -1217,7 +1217,7 @@
  },
  "0x005c936c": {
   "name": "g_pBgmPathMainPropUI",
- "name_note": "decomp MainPropUI_OnMessage：`(char*)off` 传 gbBinkVideo::AudioSetPosition，为主道具界面 BGM 路径。",
+  "name_note": "decomp MainPropUI_OnMessage：`(char*)off` 传 gbBinkVideo::AudioSetPosition，为主道具界面 BGM 路径。",
   "type": "int",
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "category": "ptr_table"
@@ -1232,7 +1232,7 @@
  },
  "0x005cadc4": {
   "name": "g_pBgmPathEquipUI",
- "name_note": "decomp EquipUI_OnMessage：`(const void*)off` 传 AudioSetPosition，为装备界面 BGM 路径。",
+  "name_note": "decomp EquipUI_OnMessage：`(const void*)off` 传 AudioSetPosition，为装备界面 BGM 路径。",
   "type": "int",
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "category": "ptr_table"
@@ -1257,7 +1257,7 @@
  },
  "0x005cc7ac": {
   "name": "g_pBgmPathRoleStatePanel",
- "name_note": "decomp RoleStatePanel_OnMessage：case 0xA00103/0xA00104 作 const void* 传 AudioSetPosition，为角色状态面板 BGM 路径。",
+  "name_note": "decomp RoleStatePanel_OnMessage：case 0xA00103/0xA00104 作 const void* 传 AudioSetPosition，为角色状态面板 BGM 路径。",
   "type": "int",
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "category": "ptr_table"
@@ -1270,14 +1270,14 @@
  },
  "0x005cefa9": {
   "name": "g_bRoleEquipDirty",
- "name_note": "decomp RoleStatePanel_SetEquipSlotData：置 1 后调 MainEquipUI::HandleMessage(7)，MainEquipUI 读取；装备槽脏标记。",
+  "name_note": "decomp RoleStatePanel_SetEquipSlotData：置 1 后调 MainEquipUI::HandleMessage(7)，MainEquipUI 读取；装备槽脏标记。",
   "source": "binary:8 decomp refs, 1-byte access; cls=RoleSystem, 6 funcs | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "type": "unsigned char",
   "category": "game_state"
  },
  "0x005cf1e8": {
   "name": "g_pBgmPathSwordUI_B",
- "name_note": "decomp SwordUI_OnMessage：与 0x5CF1F4 同函数互为分支，作 char* 传 AudioSetPosition(...,1)，为剑侠界面另一 BGM 路径。",
+  "name_note": "decomp SwordUI_OnMessage：与 0x5CF1F4 同函数互为分支，作 char* 传 AudioSetPosition(...,1)，为剑侠界面另一 BGM 路径。",
   "source": "A+:decomp_calls_GetInstance_df70 | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "type": "const char *",
   "category": "const_data"
@@ -1296,7 +1296,7 @@
  },
  "0x005cf1f4": {
   "name": "g_pBgmPathSwordUI_A",
- "name_note": "decomp SwordUI_OnMessage：本指针作 char* 实参传 gbBinkVideo::AudioSetPosition(...,1)，为剑侠界面 BGM/语音路径。",
+  "name_note": "decomp SwordUI_OnMessage：本指针作 char* 实参传 gbBinkVideo::AudioSetPosition(...,1)，为剑侠界面 BGM/语音路径。",
   "source": "A+:decomp_calls_GetInstance_df70 | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "type": "const char *",
   "category": "const_data"
@@ -1321,14 +1321,14 @@
  },
  "0x005d11b8": {
   "name": "g_pBgmPathUITitle_A",
- "name_note": "decomp UITitle_JDHY_OnMessage：作 const void* 传 AudioSetPosition，为标题界面 BGM 路径（分支 A）。",
+  "name_note": "decomp UITitle_JDHY_OnMessage：作 const void* 传 AudioSetPosition，为标题界面 BGM 路径（分支 A）。",
   "type": "int",
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "category": "ptr_table"
  },
  "0x005d11c0": {
   "name": "g_pBgmPathUITitle_B",
- "name_note": "decomp UITitle_JDHY_OnMessage：与 off_5D11B8 同函数不同分支，传 AudioSetPosition，为标题界面 BGM 路径（分支 B）。",
+  "name_note": "decomp UITitle_JDHY_OnMessage：与 off_5D11B8 同函数不同分支，传 AudioSetPosition，为标题界面 BGM 路径（分支 B）。",
   "type": "int",
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "category": "ptr_table"
@@ -1455,10 +1455,13 @@
  },
  "0x005d8824": {
   "name": "aPal3CombatSyst",
-  "reason": "CCBStageCam data area element",
-  "type": "skip",
+  "address": "0x005d8824",
+  "type": "char[24]",
+  "size": 24,
   "category": "string_literal",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入"
+  "source": "synth .rdata: content 'PAL3 COMBAT SYSTEM 1.03' @0x005d8824 (PE bytes, NUL-terminated)",
+  "evidence_level": "A",
+  "synthesize": true
  },
  "0x005d8848": {
   "name": "byte_5D8848",
@@ -1944,7 +1947,7 @@
  },
  "0x005dfdeb": {
   "name": "g_bDamageScaleTenthEnabled",
- "name_note": "decomp CCBRoleState_ApplyItemEffect/CalcCombatDamage：为真时伤害 `*0.1`，为战斗伤害缩放开关。",
+  "name_note": "decomp CCBRoleState_ApplyItemEffect/CalcCombatDamage：为真时伤害 `*0.1`，为战斗伤害缩放开关。",
   "type": "char[25]",
   "source": "C2065:skip_to_int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真 | [name_drift对齐 20261122] 注解名 'unk_5DFDEB' → IDB名 'byte_5DFDEB'(decomp引用真值, pipeline-data-flow-law) | 2026-11-24 Family B 类型修正: int→char[25] (下一符号间距+0x19, 编译器裁判 C2664 uchar*→char*)",
   "category": "game_state"
@@ -3192,14 +3195,14 @@
  },
  "0x00de8e08": {
   "name": "g_fRenderTarget2ColorR",
- "name_note": "decomp RenderTarget2_SceneRoleCallback：从 v8[0] 读取并赋本址，与 +0x0C/+0x10 三连（RGB）同组；类型 float，初值 0.0。",
+  "name_note": "decomp RenderTarget2_SceneRoleCallback：从 v8[0] 读取并赋本址，与 +0x0C/+0x10 三连（RGB）同组；类型 float，初值 0.0。",
   "type": "float",
   "source": "CRT init: converted from skip to int | global_retype: B 批填充重定向（W2 后归属改对）：ff86c62f 浮点证据 47 站点字节级 0 失配（x87 fadd/fstp/fld 族，0x4C0C00..0x4C1100 数学区）；该槽=RenderTarget2::SceneRoleCallback 函数内 static vec3 分量，float 定型证据充分 | categorize: G5 分类标注：static 块三元组命中（注册内入账）",
   "category": "function_static"
  },
  "0x00de8e10": {
   "name": "g_fRenderTarget2ColorB",
- "name_note": "同函数 v8[2] 拷贝；与 +0x08/+0x0C 三连 RGB，float，初值 0.0。",
+  "name_note": "同函数 v8[2] 拷贝；与 +0x08/+0x0C 三连 RGB，float，初值 0.0。",
   "type": "float",
   "source": "CRT init: converted from skip to int | global_retype: B 批填充重定向（W2 后归属改对）：ff86c62f 浮点证据 47 站点字节级 0 失配（x87 fadd/fstp/fld 族，0x4C0C00..0x4C1100 数学区）；该槽=RenderTarget2::SceneRoleCallback 函数内 static vec3 分量，float 定型证据充分 | categorize: G5 分类标注：static 块三元组命中（注册内入账）",
   "category": "function_static"
@@ -3224,14 +3227,14 @@
  },
  "0x00de8e24": {
   "name": "g_renderTarget2State",
- "name_note": "decomp RenderTarget2_SceneRoleCallback：bit0/bit1 一次性初始化守卫，set 后建 atexit 清理；0xDE8E24 在 .bss。",
+  "name_note": "decomp RenderTarget2_SceneRoleCallback：bit0/bit1 一次性初始化守卫，set 后建 atexit 清理；0xDE8E24 在 .bss。",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G5 分类标注：static 块三元组命中（注册内入账）",
   "category": "function_static"
  },
  "0x00de937c": {
   "name": "g_bEffCylinderStaticsInited",
- "name_note": "decomp CEffCylinder_Destroy：`(flag & 1)==0` 一次性守卫，置位后写 0xDE9370/74/78 并 atexit；static 初始化标志。",
+  "name_note": "decomp CEffCylinder_Destroy：`(flag & 1)==0` 一次性守卫，置位后写 0xDE9370/74/78 并 atexit；static 初始化标志。",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "category": "game_state"
@@ -4200,10 +4203,13 @@
  },
  "0x005dfe04": {
   "name": "aWt",
-  "type": "skip",
-  "reason": "address within g_EffMgr range, not an independent global",
+  "address": "0x005dfe04",
+  "type": "char[3]",
+  "size": 3,
   "category": "const_data",
-  "source": " | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）"
+  "source": "synth .rdata: content 'wt' @0x005dfe04 (PE bytes, NUL-terminated)",
+  "evidence_level": "A",
+  "synthesize": true
  },
  "0x005e2a38": {
   "name": "asc_5E2A38",
@@ -5852,7 +5858,7 @@
  },
  "0x00dc433c": {
   "name": "g_szAttrPercentSuffix",
- "name_note": "decomp RoleAtt_FormatAttributeText：`sprintf(\"%s%d%%\",(char*)&g,...)` 与 `\"%s%d\"` 分支，作为属性百分比后缀字符串的存储。",
+  "name_note": "decomp RoleAtt_FormatAttributeText：`sprintf(\"%s%d%%\",(char*)&g,...)` 与 `\"%s%d\"` 分支，作为属性百分比后缀字符串的存储。",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "category": "const_data"
@@ -7231,7 +7237,7 @@
  },
  "0x01895559": {
   "name": "g_bEffMgrShutdownRegistered",
- "name_note": "decomp CCBUICtrl_DlgProcInput：`(g & 1)==0` 一次性守卫，置位后 atexit(CEffMgr::Reset)，为效果管理器退出清理注册标志。",
+  "name_note": "decomp CCBUICtrl_DlgProcInput：`(g & 1)==0` 一次性守卫，置位后 atexit(CEffMgr::Reset)，为效果管理器退出清理注册标志。",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G5 分类标注：static 块三元组命中（注册内入账）",
   "category": "function_static"
@@ -7547,7 +7553,7 @@
  },
  "0x00de8e0c": {
   "name": "g_fRenderTarget2ColorG",
- "name_note": "同函数 v8[1] 拷贝；与 +0x08/+0x10 三连 RGB，float，初值 0.0。",
+  "name_note": "同函数 v8[1] 拷贝；与 +0x08/+0x10 三连 RGB，float，初值 0.0。",
   "type": "float",
   "source": "global_add: B 批填充重定向：同族补注册（邻槽 DE8E08/DE8E10 同名规约），float 证据同上（0x004C0E76 fadd/0x004C0E7C fstp/0x004C0FC7 fcomp/0x004C0FF7 fld）；name_evidence=家族地址后缀规约（既有债，W5 统一清理时正名） | categorize: G5 分类标注：static 块三元组命中（注册内入账）",
   "category": "function_static"
@@ -7751,7 +7757,7 @@
   "type": "BYTE",
   "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9924（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
   "name": "g_bCCBDisplayInitialized",
- "name_note": "decomp CCBUICtrl_UpdateDisplay：`if(!flag){flag=1;sprintf(g_CCBStageCamBuffer,...)}` 一次性初始化，为 CCB 显示初始化标志。"
+  "name_note": "decomp CCBUICtrl_UpdateDisplay：`if(!flag){flag=1;sprintf(g_CCBStageCamBuffer,...)}` 一次性初始化，为 CCB 显示初始化标志。"
  },
  "0x17a9925": {
   "address": "0x17a9925",
@@ -8081,7 +8087,7 @@
  },
  "0x005d550c": {
   "name": "g_effectLogger",
- "name_note": "type=Logger(6360B)；decomp CEffQuad_GetEditorTaskDescription 用 `.m_callbacks[2].szName[28]`、UIWnd_BringWindowToTop 用 `.m_callbacks[4].szDesc[40]` 作字符串源，为效果模块全局日志对象。",
+  "name_note": "type=Logger(6360B)；decomp CEffQuad_GetEditorTaskDescription 用 `.m_callbacks[2].szName[28]`、UIWnd_BringWindowToTop 用 `.m_callbacks[4].szDesc[40]` 作字符串源，为效果模块全局日志对象。",
   "type": "Logger",
   "category": "data",
   "source": "[钉回基线 2026-11-13] 恢复 IDB 既有 Logger 型+原名(char[6360] 实验已回退——字符串池区块 retyp 引发全树重渲净亏34错; 本条仅钉回实验前状态, 非新标注)",
@@ -14438,14 +14444,14 @@
  },
  "0x01894b78": {
   "name": "g_textureLibData",
- "name_note": "decomp UIPushButton_LoadResource：`(TextureLibDataBase*)&g` 传 CreateParentData、`(_Texture_Info*)&g` 传 CalculateUV，为纹理库全局数据块。",
+  "name_note": "decomp UIPushButton_LoadResource：`(TextureLibDataBase*)&g` 传 CreateParentData、`(_Texture_Info*)&g` 传 CalculateUV，为纹理库全局数据块。",
   "type": "int",
   "category": "game_state",
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
  "0x00c08160": {
   "name": "g_roleStateTable",
- "name_note": "decomp ScriptSystem_UpdateObjects：`*(&g+321)` 与 actor+1284 比较并回写，作角色状态表基址；324 槽量级。",
+  "name_note": "decomp ScriptSystem_UpdateObjects：`*(&g+321)` 与 actor+1284 比较并回写，作角色状态表基址；324 槽量级。",
   "type": "int",
   "category": "game_state",
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
@@ -15029,5 +15035,55 @@
   "name": "off_56B22C",
   "type": "skip",
   "skip_reason": "rdata:compiler_generated"
+ },
+ "0x005906fc": {
+  "name": "a4CCvd",
+  "address": "0x005906fc",
+  "type": "char[9]",
+  "size": 9,
+  "category": "string_literal",
+  "source": "synth .rdata: content '4\\\\_c.cvd' @0x005906fc (PE bytes, NUL-terminated)",
+  "evidence_level": "A",
+  "synthesize": true
+ },
+ "0x005906f0": {
+  "name": "a4C1Cvd",
+  "address": "0x005906f0",
+  "type": "char[10]",
+  "size": 10,
+  "category": "string_literal",
+  "source": "synth .rdata: content '4\\\\_c1.cvd' @0x005906f0 (PE bytes, NUL-terminated)",
+  "evidence_level": "A",
+  "synthesize": true
+ },
+ "0x005dbe60": {
+  "name": "aPause",
+  "address": "0x005dbe60",
+  "type": "char[6]",
+  "size": 6,
+  "category": "string_literal",
+  "source": "synth .data: content 'pause' @0x005dbe60 (PE bytes, NUL-terminated)",
+  "evidence_level": "A",
+  "synthesize": true
+ },
+ "0x005dbe50": {
+  "name": "aFlyup",
+  "address": "0x005dbe50",
+  "type": "char[6]",
+  "size": 6,
+  "category": "string_literal",
+  "source": "synth .data: content 'flyup' @0x005dbe50 (PE bytes, NUL-terminated)",
+  "evidence_level": "A",
+  "synthesize": true
+ },
+ "0x005dbe48": {
+  "name": "aFlydown",
+  "address": "0x005dbe48",
+  "type": "char[8]",
+  "size": 8,
+  "category": "string_literal",
+  "source": "synth .data: content 'flydown' @0x005dbe48 (PE bytes, NUL-terminated)",
+  "evidence_level": "A",
+  "synthesize": true
  }
 }
