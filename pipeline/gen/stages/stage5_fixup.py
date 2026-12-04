@@ -229,6 +229,10 @@ def _apply_text_substitutions(code, ctx):
             _out84.append(code[_pos:]); break
         _g1 = code[_k:_i1 + 1]
         _pm = re.search(r'\*\*\*\s*\)\s*\(([^()]*)\)', _g1)
+        if _pm is None:
+            # [#429] 带型 fnptr 调用 `(*(RET (**)(P1,P2))EXPR)(ARGS)`：声明形参在
+            # `(**)(P1,P2)` 里（无 `***`）。与 F84 同法逐实参按声明 cast。
+            _pm = re.search(r'\(\*\*\)\s*\(([^()]*)\)', _g1)
         _bare = _pm is None
         if _bare:
             _bm = re.match(r'^\(\*\*\s*(\w+)\s*\)$', _g1)
@@ -2199,6 +2203,74 @@ def _fix_stale_pointer_lvar(code):
     return code
 
 
+
+def _fix_typed_fnptr_args(code):
+    """[#429] 带型 fnptr 间接调用逐实参补 cast。
+
+    形如 `(*(RET (**)(P1,P2,…))(EXPR))(A1,A2,…)`：Hex-Rays 对无类型槽位渲染该
+    形态（间接调用=字节忠实，必须保留），实参隐式转形参类型被 MSVC6 拒（C2664）。
+    与 F84 同法：取声明文本逐字 cast，只包实参、不改调用形态。
+    开关 PAL3_DISABLE_429_FNPTR=1。
+    """
+    import os as _os
+    if _os.environ.get('PAL3_DISABLE_429_FNPTR') == '1':
+        return code
+    if '(**)' in code and '_BYTE *' in code:
+        import sys as _s; _dbg_before = code.count('(**)')
+    def _bal(text, i):
+        d = 0
+        while i < len(text):
+            if text[i] == '(':
+                d += 1
+            elif text[i] == ')':
+                d -= 1
+                if d == 0:
+                    return i
+            i += 1
+        return -1
+    out = []
+    pos = 0
+    while True:
+        k = code.find('(**', pos)
+        if k < 0:
+            out.append(code[pos:]); break
+        i = code.find(')', k)          # `(**` 的右括号
+        if i < 0 or i + 1 >= len(code) or code[i + 1] != '(':
+            out.append(code[pos:i + 1]); pos = i + 1; continue
+        pclose = _bal(code, i + 1)     # 形参表
+        if pclose < 0:
+            out.append(code[pos:]); break
+        params = code[i + 2:pclose]
+        nxt = pclose + 1
+        if nxt >= len(code) or code[nxt] != ')':
+            out.append(code[pos:pclose + 1]); pos = pclose + 1; continue
+        nxt += 1
+        if nxt >= len(code) or code[nxt] != '(':
+            out.append(code[pos:pclose + 1]); pos = pclose + 1; continue
+        eclose = _bal(code, nxt)          # EXPR 组
+        nxt = eclose + 1
+        if nxt >= len(code) or code[nxt] != ')':
+            out.append(code[pos:eclose + 1]); pos = eclose + 1; continue
+        nxt += 1
+        if nxt >= len(code) or code[nxt] != '(':
+            out.append(code[pos:eclose + 1]); pos = eclose + 1; continue
+        aclose = _bal(code, nxt)
+        if aclose < 0:
+            out.append(code[pos:]); break
+        args = code[nxt + 1:aclose]
+        plist = [x.strip() for x in _split_toplevel(params)]
+        alist = _split_toplevel(args)
+        if len(plist) == len(alist) and all(plist):
+            new_args = ', '.join('(%s)(%s)' % (plist[j], a.strip())
+                                 for j, a in enumerate(alist))
+            out.append(code[pos:nxt + 1]); out.append(new_args)
+            pos = aclose
+        else:
+            out.append(code[pos:aclose]); pos = aclose
+    if '(**)' in code and '_BYTE *' in code:
+        import sys as _s; print('[DBG429] in=%d out=%d' % (_dbg_before, ''.join(out).count('(**)' ) + 0), file=_s.stderr)
+    return ''.join(out)
+
 def _fix_c2440_casts(code, ctx):
     """Insert explicit casts where Hex-Rays relies on implicit pointer
     conversions MSVC6 rejects (C2440).
@@ -2255,6 +2327,7 @@ def _fix_c2440_casts(code, ctx):
         line = _fix_line_dword_signed_compare(line)
         line = _fix_line_qualified_call_receiver(line, vt, ctx)
         out.append(line)
+    code = _fix_typed_fnptr_args(code)
     return '\n'.join(out)
 
 _DWORD_SIGNED_CMP_RE = re.compile(
@@ -3593,4 +3666,8 @@ def call_route(name, cls, member_index=None, classless=None):
 
 
 def run(code, ctx):
-    return _run_inner(code, ctx)
+    import os as _os429
+    code = _run_inner(code, ctx)
+    if _os429.environ.get('PAL3_DISABLE_429_FNPTR') != '1':
+        code = _fix_typed_fnptr_args(code)
+    return code
