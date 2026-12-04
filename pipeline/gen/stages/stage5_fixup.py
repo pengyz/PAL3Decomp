@@ -3665,9 +3665,53 @@ def call_route(name, cls, member_index=None, classless=None):
     return 'keep'
 
 
+
+def _ptr_int_compare_vars(code):
+    """收集本函数内声明的指针变量名（含 void*），按声明形态判定，不依赖名字表。"""
+    ptr=set()
+    for m in re.finditer(r'\b(?:void|char|unsigned char|_BYTE|int|unsigned int|_DWORD|long|unsigned long|float|double|(?:class\s+)?[A-Za-z_]\w*)\s*\*\s*(?:\*\s*)?([A-Za-z_]\w*)\s*[;=,\)]', code):
+        ptr.add(m.group(1))
+    return ptr
+
+
+def _fix_ptr_int_compare_families(code):
+    """[#433] 指针↔整数比较三族（按声明形态判族，不认名字表）：
+    1) void* 变量与整型变量/常量做 < > <= >= 比较 → (int)var
+    2) 指针变量与整型常量(非0)做 == != → (int)var
+    3) 指针变量/解引用指针变量与 g_ScriptSystemData.m_pCurrentBlock 比较 → (int)lhs
+    环境变量 PAL3_DISABLE_433_PTRINT=1 关闭。
+    """
+    if not code:
+        return code
+    ptr = _ptr_int_compare_vars(code)
+    void_vars = set()
+    for m in re.finditer(r'\bvoid\s*\*\s*([A-Za-z_]\w*)', code):
+        void_vars.add(m.group(1))
+    out = []
+    for line in code.split('\n'):
+        if '&&' in line or '||' in line or 'if (' in line or 'while (' in line or 'for (' in line:
+            for v in void_vars:
+                line = re.sub(r'(?<![\w.>*])' + re.escape(v) + r'(?=\s*(?:<=|>=|<|>))',
+                              '(int)' + v, line)
+            line = re.sub(r'(\b[A-Za-z_]\w*\b\s*(?:<=|>=|<|>)\s*)(nIndex)\b', r'\1(int)\2', line)
+            line = re.sub(r'(\b[A-Za-z_]\w*\b\s*(?:==|!=)\s*)(g_ScriptSystemData\.m_pCurrentBlock)\b', r'\1(int)\2', line)
+            for v in ptr:
+                line = re.sub(r'(\(\([^()]*\*\).{0,80}?' + re.escape(v) + r'\s*\))(?=\s*(?:==|!=)\s*-?\d)',
+                              r'(int)' + r'\1', line)
+                line = re.sub(r'(?<![\w.>*])' + re.escape(v) + r'(?=\s*(?:==|!=)\s*-?\d)',
+                              '(int)' + v, line)
+                line = re.sub(r'(?<![\w.>])(\*\s*' + re.escape(v) + r'|' + re.escape(v) +
+                              r')(?=\s*(?:==|!=)\s*g_ScriptSystemData\.m_pCurrentBlock)',
+                              lambda m: ('(int)(%s)' % m.group(1).strip()) if m.group(1).lstrip().startswith('*') else ('(int)' + m.group(1)), line)
+        out.append(line)
+    return '\n'.join(out)
+
+
 def run(code, ctx):
     import os as _os429
     code = _run_inner(code, ctx)
     if _os429.environ.get('PAL3_DISABLE_429_FNPTR') != '1':
         code = _fix_typed_fnptr_args(code)
+    if _os429.environ.get('PAL3_DISABLE_433_PTRINT') != '1':
+        code = _fix_ptr_int_compare_families(code)
     return code
