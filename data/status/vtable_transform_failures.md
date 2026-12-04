@@ -1554,3 +1554,5 @@
 | `MiniGame3::RenderWithTransform` | inline | `void` | 16 | non_class_hint | `(*(void (**)(void *, _DWORD))(*(_DWORD *)v4 + 16))(v4, 0)` |
 | `MiniGame3::RenderWithTransform` | inline | `ExternalStatistics` | 16 | no_vtables_declaration | `(*(void (**)(ExternalStatistics *, _DWORD))(*(_DWORD *)m_pStatistics + 16))(m_pStatistics, 0)` |
 | `UIGameFrm::_init_44f8d0` | inline | `void` | 24 | non_class_hint | `(*(void (**)(void *, int, int, _DWORD))(*(_DWORD *)m_pUnknownScene + 24))( m_pUnknownScene, 1000, 1, 0)` |
+| `CEffMgr::ReleaseAllRefs` | inline | `gbRenderEffect` | 12 | self_arg_mismatch | `(*(void (**)(gbRenderEffect *))(*(_DWORD *)&(*v2)->gbRefObject + 12))(*v2)` |
+| `CCBStageScene::GetBattleFieldSubdueAttr` | inline | `void` | 16 | non_class_hint | `(*(void (**)(void *, _DWORD))(*(_DWORD *)m_pLights + 16))(m_pLights, 0)` |
