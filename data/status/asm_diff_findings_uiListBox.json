@@ -1,0 +1,220 @@
+{
+ "unit": "pal3/src/UI/UIListBox.cpp",
+ "generated_from": "/tmp/fas2/ulb2.asm",
+ "l1_list": "data/status/s4_l1_identity_cur.json",
+ "baseline": "data/status/s4_baseline.json",
+ "intersection_count": 10,
+ "items": [
+  {
+   "symbol": "??_GUIListBox@@UAEPAXI@Z",
+   "demangled": "UIListBox::`scalar deleting destructor'(uint)",
+   "va": "0x0043dcf0",
+   "size": 30,
+   "status": "DIFF",
+   "n_truth": 11,
+   "n_cg": 13,
+   "truth_first3": [
+    "push esi",
+    "mov esi,ecx",
+    "call @ADDR"
+   ],
+   "cg_first3": [
+    "push esi",
+    "mov esi, ecx",
+    "call @ADDR"
+   ],
+   "category": "source_diff",
+   "category_reason": "生成侧重定位/符号与真值体不同",
+   "verified": false
+  },
+  {
+   "symbol": "??1UIListBox@@UAE@XZ",
+   "demangled": "UIListBox::~UIListBox(void)",
+   "va": "0x0043dd10",
+   "size": 79,
+   "status": "DIFF",
+   "n_truth": 24,
+   "n_cg": 7,
+   "truth_first3": [
+    "push @ADDR",
+    "push @ADDR",
+    "mov eax,0"
+   ],
+   "cg_first3": [
+    "push esi",
+    "mov esi, ecx",
+    "call @ADDR"
+   ],
+   "category": "source_diff",
+   "category_reason": "生成析构展开与真值指令数24 vs7，语义不同",
+   "verified": false
+  },
+  {
+   "symbol": "?Destroy_thunk_3de90@UIListBox@@QAEXXZ",
+   "demangled": "UIListBox::Destroy_thunk_3de90(void)",
+   "va": "0x0043de90",
+   "size": 5,
+   "status": "SAME",
+   "n_truth": 1,
+   "n_cg": 1,
+   "truth_first3": [
+    "jmp @ADDR"
+   ],
+   "cg_first3": [
+    "jmp @ADDR"
+   ],
+   "category": "exact",
+   "category_reason": "单条 jmp，三档均 SAME",
+   "verified": false
+  },
+  {
+   "symbol": "?AddRow@UIListBox@@QAEXXZ",
+   "demangled": "UIListBox::AddRow(void)",
+   "va": "0x0043deb0",
+   "size": 5,
+   "status": "SAME",
+   "n_truth": 1,
+   "n_cg": 1,
+   "truth_first3": [
+    "jmp @ADDR"
+   ],
+   "cg_first3": [
+    "jmp @ADDR"
+   ],
+   "category": "exact",
+   "category_reason": "单条 jmp，三档均 SAME",
+   "verified": false
+  },
+  {
+   "symbol": "?GetSubItemInfo@UIListBox@@QAEPAV1@XZ",
+   "demangled": "UIListBox::GetSubItemInfo(void)",
+   "va": "0x0043ded0",
+   "size": 18,
+   "status": "RELOC",
+   "n_truth": 9,
+   "n_cg": 9,
+   "truth_first3": [
+    "mov edx,ecx",
+    "push edi",
+    "mov ecx,0x12"
+   ],
+   "cg_first3": [
+    "mov edx, ecx",
+    "push edi",
+    "mov ecx, 18"
+   ],
+   "category": "norm_gap",
+   "category_reason": "指令序列等价，差异为逗号空格/rep stosd 写法/ret 0",
+   "verified": false
+  },
+  {
+   "symbol": "?Destroy@UIListBox@@QAEXXZ",
+   "demangled": "UIListBox::Destroy(void)",
+   "va": "0x0043e520",
+   "size": 53,
+   "status": "DIFF",
+   "n_truth": 13,
+   "n_cg": 9,
+   "truth_first3": [
+    "push esi",
+    "mov esi,ecx",
+    "call @ADDR"
+   ],
+   "cg_first3": [
+    "push esi",
+    "mov esi, ecx",
+    "call @ADDR"
+   ],
+   "category": "source_diff",
+   "category_reason": "真值13 vs 生成9，生成缺清空/调用片段",
+   "verified": false
+  },
+  {
+   "symbol": "?SetColumnHead@UIListBox@@QAEHHH@Z",
+   "demangled": "UIListBox::SetColumnHead(int,int)",
+   "va": "0x0043e560",
+   "size": 90,
+   "status": "DIFF",
+   "n_truth": 24,
+   "n_cg": 16,
+   "truth_first3": [
+    "mov eax,dword ptr [esp+4]",
+    "push esi",
+    "mov esi,ecx"
+   ],
+   "cg_first3": [
+    "mov eax, dword ptr [esp+@ADDR]",
+    "push esi",
+    "mov esi, ecx"
+   ],
+   "category": "source_diff",
+   "category_reason": "真值24 vs 生成16，生成实现不同",
+   "verified": false
+  },
+  {
+   "symbol": "?SetLockSel@UIListBox@@QAEXH@Z",
+   "demangled": "UIListBox::SetLockSel(int)",
+   "va": "0x0043f640",
+   "size": 13,
+   "status": "DIFF",
+   "n_truth": 3,
+   "n_cg": 2,
+   "truth_first3": [
+    "mov eax,dword ptr [esp+4]",
+    "mov dword ptr [ecx+1108],eax",
+    "ret 4"
+   ],
+   "cg_first3": [
+    "mov eax, dword ptr [esp+@ADDR]",
+    "ret 4"
+   ],
+   "category": "source_diff",
+   "category_reason": "生成缺 mov [ecx+1108],eax 一次存储",
+   "verified": false
+  },
+  {
+   "symbol": "?SetItemOffset@UIListBox@@QAEHHH@Z",
+   "demangled": "UIListBox::SetItemOffset(int,int)",
+   "va": "0x0043f670",
+   "size": 23,
+   "status": "DIFF",
+   "n_truth": 5,
+   "n_cg": 3,
+   "truth_first3": [
+    "mov eax,dword ptr [esp+4]",
+    "mov edx,dword ptr [esp+8]",
+    "mov dword ptr [ecx+1180],eax"
+   ],
+   "cg_first3": [
+    "mov eax, dword ptr [esp+@ADDR]",
+    "mov edx, dword ptr [esp+@ADDR]",
+    "ret 8"
+   ],
+   "category": "source_diff",
+   "category_reason": "真值5 vs 生成3，生成少两次内存写",
+   "verified": false
+  },
+  {
+   "symbol": "?ReinitScrollbar@UIListBox@@QAEHXZ",
+   "demangled": "UIListBox::ReinitScrollbar(void)",
+   "va": "0x00451ad0",
+   "size": 20,
+   "status": "DIFF",
+   "n_truth": 7,
+   "n_cg": 6,
+   "truth_first3": [
+    "push esi",
+    "mov esi,ecx",
+    "lea ecx,[esi+88]"
+   ],
+   "cg_first3": [
+    "push esi",
+    "mov esi, ecx",
+    "lea ecx, dword ptr [esi+88]"
+   ],
+   "category": "source_diff",
+   "category_reason": "生成缺 mov [esi+84],@ADDR 一次写",
+   "verified": false
+  }
+ ]
+}
