@@ -883,6 +883,23 @@ def check(struct_dir=None):
                         f"INLINE-UNION-NAME: structs[{sname}] offset {off_str} "
                         f"type=object 外层缺 name（advisory；apply 侧会报可读错误）")
                 _check_type_object(mtype, sname, errors)
+                # [#441] union 变体里的类成员必须是 POD：带方法（ctor/dtor）的类
+                # 按值放进 union 会让生成头触发 MSVC6 `C2621 ... has copy constructor`
+                # 而且是一处就把全树 229 单元同时打红（2026-12-05 PalScript
+                # `m_pathFinder: AStarPathFinder` 实证，commit 0d2c28d42）。
+                for _variant in (mtype.get('union') or []):
+                    if not isinstance(_variant, dict):
+                        continue
+                    for _inner in (_variant.get('struct') or []):
+                        _t = _inner.get('type')
+                        if not isinstance(_t, str):
+                            continue
+                        _sd = structs.get(_t)
+                        if isinstance(_sd, dict) and _sd.get('methods'):
+                            warnings.append(
+                                f"UNION-NONPOD: structs[{sname}] offset {off_str} union 变体成员 "
+                                f"'{_inner.get('name')}' 类型 '{_t}' 有 {len(_sd['methods'])} 个方法（非 POD），"
+                                f"生成头会触发 C2621，应改为指针或字节视图")
 
             # Check member overlap (using known struct sizes) - structs only
             # Parse known_member keys as "base_offset[_variant]" where variant is optional
