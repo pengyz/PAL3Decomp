@@ -55,6 +55,9 @@ _ADDR_TOK_RE = re.compile(r'\bADDR_[0-9A-Fa-f]+\b', re.I)
 _HEX_ADDR_RE = re.compile(r'\b0x[0-9A-Fa-f]{6,}\b')
 _STACK_RE = re.compile(r'(?:[A-Za-z_]\w*\$)?\[esp(?:[+-]\d+)?\]')
 _IMM_RE = re.compile(r'^(0[xX][0-9A-Fa-f]+|-?\d+)$')
+# objdump 写成 `rep stosd`，VC6 清单写成 `rep stos dword ptr [edi],eax`
+_REP_FIXED = {'rep stos dword ptr [edi],eax': 'rep stosd',
+              'rep movs dword ptr [esi],eax': 'rep movsd'}
 
 
 def norm_operand(text: str, mnem: str) -> str:
@@ -65,7 +68,12 @@ def norm_operand(text: str, mnem: str) -> str:
     t = _HEX_ADDR_RE.sub('@ADDR', t)
     t = _STACK_RE.sub('[esp+@ADDR]', t)
     t = re.sub(r'\s+', ' ', t).strip()
+    t = t.replace(', ', ',')      # /FAc 输出 `mov edx, ecx`；真值 `mov edx,ecx`
+    if t in _REP_FIXED:
+        t = _REP_FIXED[t]
     if mnem in ('ret', 'retn'):
+        if t == '':
+            return '0'            # 真值 `ret` vs 清单 `ret 0`
         m = _IMM_RE.match(t)
         if m:
             try:
