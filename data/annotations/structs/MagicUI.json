@@ -589,6 +589,24 @@
    }
   }
  },
+ "0x25d8": {
+  "name": "m_reservedSkillPrefix",
+  "type": "unsigned char[816]",
+  "source": "无类型证据：0x25D8..0x2908 共816B；类内无访问；按0x2908指针之前的保留前缀落地。",
+  "evidence_level": "C"
+ },
+ "0x2908": {
+  "name": "m_pSkillPanelData",
+  "type": "void *",
+  "source": "0x48C188 mov eax,[ebp+0x2908]；0x48C1A9 lea ebx,[eax+0x2914]（dword装载后按指针解引用+0x2914）；0x48C259 mov edx,[ecx+0x2908]；0x48C2E6 mov eax,[ebp+0x2908]。只有指针读写证据，目标类型未知。",
+  "evidence_level": "C"
+ },
+ "0x290c": {
+  "name": "m_reservedSkillData",
+  "type": "unsigned char[31800]",
+  "source": "无类型证据：0x290C..0xA544 共31800B；类内无直接访问（0x2914是m_pSkillPanelData目标内偏移，不是本类字段）；按保留区落地。",
+  "evidence_level": "C"
+ },
  "methods": {
   "0x0055cce4": {
    "name": "NextRole",

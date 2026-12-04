@@ -1,0 +1,78 @@
+{
+ "generated_at": "2026-12-04T23:24:00+08:00",
+ "classes": [
+  {
+   "cls": "MagicUI",
+   "binary_size": 267300,
+   "hypothesis": "0x25D8..0xA544 是3个以上变步长面板/列表框数据，不是单一数组",
+   "evidence": [
+    "0x48B86C mov ecx,[edx+esi+0x2908]",
+    "0x48B8B9 lea eax,[eax+esi+0x2908]",
+    "0x48C188 mov eax,[ebp+0x2908]",
+    "0x48C1A9 lea ebx,[eax+0x2914]",
+    "0x48B8F0 v4=(char*)this+9536*v78"
+   ],
+   "decision": "拆为0x25D8前缀816B + 0x2908 void*指针 + 0x290C保留31800B；不按9536B拆块"
+  },
+  {
+   "cls": "CG_UI",
+   "binary_size": 39240,
+   "hypothesis": "0x55D4..0x9948 是类尾保留区，无类内访问",
+   "evidence": [
+    "类内精确访问0",
+    "无取址/步长证据"
+   ],
+   "decision": "不落成员：零访问/零步长，按返工口径不满足落地证据；保留待探针"
+  },
+  {
+   "cls": "DealData",
+   "binary_size": 833340,
+   "hypothesis": "0xC747C 起17个0x100字节解析缓冲，前后各有保留前缀/尾部",
+   "evidence": [
+    "0x4577B3 lea eax,[ebp+0xc747c]",
+    "0x4577C4 lea ecx,[ebp+0xc757c]",
+    "0x4577D6 lea edx,[ebp+0xc7e7c]"
+   ],
+   "decision": "0xC73D0 前缀172B + 0xC747C 17x256B + 0xC857C 尾部12736B"
+  }
+ ],
+ "landings": [
+  {
+   "cls": "MagicUI",
+   "offset": "0x25d8",
+   "name": "m_reservedSkillPrefix",
+   "type": "unsigned char[816]"
+  },
+  {
+   "cls": "MagicUI",
+   "offset": "0x2908",
+   "name": "m_pSkillPanelData",
+   "type": "void *"
+  },
+  {
+   "cls": "MagicUI",
+   "offset": "0x290c",
+   "name": "m_reservedSkillData",
+   "type": "unsigned char[31800]"
+  },
+  {
+   "cls": "DealData",
+   "offset": "0xc73d0",
+   "name": "m_reservedPrefix",
+   "type": "unsigned char[172]"
+  },
+  {
+   "cls": "DealData",
+   "offset": "0xc747c",
+   "name": "m_reservedRecords",
+   "type": "unsigned char[17][256]"
+  },
+  {
+   "cls": "DealData",
+   "offset": "0xc857c",
+   "name": "m_reservedTail",
+   "type": "unsigned char[12736]"
+  }
+ ],
+ "check_tail": "0 new errors + 17 frozen(advisory), 501 warnings — PASS"
+}

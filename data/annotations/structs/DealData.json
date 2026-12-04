@@ -54,6 +54,24 @@
    "evidence_level": "unverified"
   }
  },
+ "0xc73d0": {
+  "name": "m_reservedPrefix",
+  "type": "unsigned char[172]",
+  "source": "无类型证据：0xC73D0..0xC747C 共172B；类内无访问；按保留前缀落地。",
+  "evidence_level": "C"
+ },
+ "0xc747c": {
+  "name": "m_reservedRecords",
+  "type": "unsigned char[17][256]",
+  "source": "无类型证据：17个0x100等距点0xC747C..0xC837C；0x4577B3 lea eax,[ebp+0xc747c] 作为0x100字节缓冲传入 call edi（同函数0xC6A7C/0xC6B7C/0xC757C/0xC7E7C同形），证据只支持256字节步长缓冲，不支持元素语义。",
+  "evidence_level": "C"
+ },
+ "0xc857c": {
+  "name": "m_reservedTail",
+  "type": "unsigned char[12736]",
+  "source": "无类型证据：0xC857C..0xCB73C 共12736B；0xC8380/0xC89C4/0xC9004 簇之后至类尾，访问稀疏且无步长或元素类型证据；按尾部保留区落地。",
+  "evidence_level": "C"
+ },
  "methods": {
   "0x00457490": {
    "name": "LoadStoreConfig",
