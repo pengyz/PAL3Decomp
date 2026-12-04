@@ -321,6 +321,33 @@ def _check_type_object(tdef, sname, errors, path=""):
             _check_type_object(mtype, sname, errors, "%s.%s[%d].type" % (path, tkey, i))
 
 
+def _member_offset_map(sd):
+    """[#431] owner 成员偏移表：优先注解契约 known_members（dict），
+    data_members（导出形状 list）仅作兼容兜底。
+    offset 键做 int 归一：'0x354' / '852' / '0x0_1'（_N=同址第 N 视图）。"""
+    if not isinstance(sd, dict):
+        return {}
+    src = sd.get('known_members')
+    if isinstance(src, dict):
+        pairs = list(src.items())
+    else:
+        src = sd.get('data_members') or []
+        pairs = [(m.get('offset'), m) for m in src if isinstance(m, dict)]
+    out = {}
+    for k, m in pairs:
+        if not isinstance(m, dict) or k is None:
+            continue
+        ks = str(k).strip()
+        mm = re.fullmatch(r'(.+?)_(\d+)', ks)
+        if mm:
+            ks = mm.group(1)
+        try:
+            out[int(ks, 0)] = m
+        except ValueError:
+            continue
+    return out
+
+
 def _overlap_view_warn(alias, owner, off):
     """[#359] 重叠但 owner 该偏移无成员建模：视图待分解（WARN，不阻断）。"""
     return ('OVERLAP-VIEW: %s 落在 %s 范围内 +0x%x，但 owner 该偏移无成员建模'
@@ -606,8 +633,7 @@ def check(struct_dir=None):
                 continue  # skip self
             if rstart <= gaddr < rend:
                 off = gaddr - rstart
-                _members = {m.get('offset'): m for m in
-                            (all_structs.get(rtype, {}) or {}).get('data_members', []) or []}
+                _members = _member_offset_map(all_structs.get(rtype, {}))
                 _hit = _members.get(off)
                 if _hit and _hit.get('name'):
                     continue  # 可分解视图：Y ≡ gname._hit.name
