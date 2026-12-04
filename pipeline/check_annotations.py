@@ -334,6 +334,33 @@ def _member_offset_map(sd):
         src = sd.get('data_members') or []
         pairs = [(m.get('offset'), m) for m in src if isinstance(m, dict)]
     out = {}
+
+    def _emit(off, m):
+        if off is not None and off not in out:
+            out[off] = m
+
+    def _walk(typ, base):
+        """[#434] 递归 inline union/struct：内部成员的 offset 相对于所在
+        union/struct 起点（实测 PalScript 0x18c 变体成员从 1/36/52 起算），
+        故绝对偏移 = base + 内层 offset。"""
+        if not isinstance(typ, dict):
+            return
+        for key in ('union', 'struct'):
+            variants = typ.get(key)
+            if not isinstance(variants, list):
+                continue
+            for v in variants:
+                if not isinstance(v, dict):
+                    continue
+                vo = v.get('offset')
+                try:
+                    vo = int(str(vo), 0) if vo is not None else 0
+                except ValueError:
+                    vo = 0
+                abs_off = base + vo
+                _emit(abs_off, v)
+                _walk(v.get('type'), abs_off)
+
     for k, m in pairs:
         if not isinstance(m, dict) or k is None:
             continue
@@ -342,9 +369,11 @@ def _member_offset_map(sd):
         if mm:
             ks = mm.group(1)
         try:
-            out[int(ks, 0)] = m
+            off = int(ks, 0)
         except ValueError:
             continue
+        _emit(off, m)
+        _walk(m.get('type'), off)
     return out
 
 
