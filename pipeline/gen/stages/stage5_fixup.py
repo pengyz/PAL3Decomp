@@ -3801,6 +3801,10 @@ def _c2440_rhs_pointerish(rhs, ptrvars):
         return True
     if re.match(r'^\([^()]*\*\)', r):
         return True
+    if re.match(r'^\*\(', r):
+        return True
+    if re.match(r'^[A-Za-z_]\w*\s*\(', r):
+        return True
     if re.match(r'^[A-Za-z_]\w*$', r) and r in ptrvars:
         return True
     if r == 'this' or r.startswith('this->'):
@@ -3818,7 +3822,7 @@ def _fix_c2440_ptr_to_ulong(code):
     `->`、已知指针变量）。
     关闭：PAL3_DISABLE_436_PTR2UL=1。
     """
-    if os.environ.get('PAL3_DISABLE_436_PTR2UL') == '1':
+    if os.environ.get('PAL3_DISABLE_436_PTR2UL') == '1' or os.environ.get('PAL3_DISABLE_441_PTR2UL') == '1':
         return code
     ul_scalar = set(re.findall(r'(?m)^[ \t]*(?:unsigned long|_DWORD|ULONG)[ \t]+([A-Za-z_]\w*)[ \t]*(?:;|=|,)', code))
     ul_ptr = set(re.findall(r'(?m)^[ \t]*(?:unsigned long|_DWORD|ULONG)[ \t]*\*+[ \t]*([A-Za-z_]\w*)[ \t]*(?:;|=|,)', code))
@@ -3827,17 +3831,18 @@ def _fix_c2440_ptr_to_ulong(code):
     ptrvars = _c2440_ptr_vars(code)
     out = []
     for line in code.split('\n'):
-        if '"' in line:
-            out.append(line)
-            continue
-        m = re.match(r'^(\s*)(.*?)\s*=\s*(.+?);(\s*)$', line)
+        masked = re.sub(r'"[^"]*"', lambda mm: 'X' * len(mm.group(0)), line)
+        m = re.match(r'^(\s*)(.*?)\s*=\s*(.+?);(\s*)$', masked)
         if not m or line.lstrip().startswith(('if', 'while', 'for', 'return', '#')):
             out.append(line); continue
-        lhs, rhs = m.group(2).strip(), m.group(3).strip()
+        lhs = line[m.start(2):m.end(2)].strip()
+        rhs = line[m.start(3):m.end(3)].strip()
+        if lhs.endswith(('+', '-', '*', '/', '%', '|', '&', '^', '<', '>', '=', '!')):
+            out.append(line); continue
         if rhs.startswith('(unsigned long)'):
             out.append(line); continue
         lhs_ok = (lhs.startswith('LODWORD(')
-                  or re.match(r'^\*\(\s*\(\s*_DWORD\s*\*\s*\)', lhs)
+                  or re.match(r'^\*\(\s*\(?\s*_DWORD\s*\*\s*\)', lhs)
                   or (re.match(r'^([A-Za-z_]\w*)\s*\[', lhs) and re.match(r'^([A-Za-z_]\w*)\s*\[', lhs).group(1) in ul_ptr)
                   or (re.match(r'^[A-Za-z_]\w*$', lhs) and lhs in ul_scalar))
         if lhs_ok and _c2440_rhs_pointerish(rhs, ptrvars) and lhs.count('(') == lhs.count(')') and rhs.count('(') == rhs.count(')'):
@@ -3995,6 +4000,137 @@ def _fix_c2440_fnptr_pmf_address(code):
     return '\n'.join(out)
 
 
+
+
+# ---------------- [#441] C2440 生成端位型中转 ----------------
+_FNPTR_TYPE = r'\([^()]*\(\s*\*[^()]*\)[^()]*\)'
+
+
+def _fix_c2440_fnptr_member(code):
+    """[#441] G2a：`(fnptr-type)this->member` ⇒ `(fnptr-type)(unsigned long)&(this->member)`。
+
+    按字符扫描找 `this->X`，回看匹配 `)` 的开括号；cast 文本含 `*` 即视为
+    函数指针/类值位型中转（UIWnd 成员被当 fnptr 调用等）。
+    关闭：PAL3_DISABLE_441_BITCAST=1。
+    """
+    if os.environ.get('PAL3_DISABLE_441_BITCAST') == '1':
+        return code
+    out = []
+    for line in code.split('\n'):
+        if '"' in line:
+            out.append(line); continue
+        pos = 0
+        while True:
+            m = re.search(r'this->[A-Za-z_]\w*(?:\[[^\]]+\]|\.\w+|->\w+)*', line[pos:])
+            if not m:
+                break
+            i = pos + m.start()
+            j = i - 1
+            while j >= 0 and line[j] in ' \t':
+                j -= 1
+            if j < 0 or line[j] != ')':
+                pos = pos + m.end(); continue
+            depth = 0; k = j
+            while k >= 0:
+                if line[k] == ')':
+                    depth += 1
+                elif line[k] == '(':
+                    depth -= 1
+                    if depth == 0:
+                        break
+                k -= 1
+            if k < 0:
+                pos = pos + m.end(); continue
+            cast = line[k:j+1]
+            if '(*' not in cast.replace(' ', ''):
+                pos = pos + m.end(); continue
+            member = m.group(0)
+            tail = line[i+len(member):].lstrip()
+            if tail.startswith('::'):
+                pos = pos + m.end(); continue
+            rep = cast + '(unsigned long)&(' + member + ')'
+            line = line[:k] + rep + line[i+len(member):]
+            pos = k + len(rep)
+        out.append(line)
+    return '\n'.join(out)
+
+
+def _fix_c2440_scalar_from_ptr(code):
+    """[#441] G2b：标量（含标量数组元素）← 指针表达式 ⇒ `(标量)(unsigned long)(rhs)`。
+
+    只认「整行就是一条赋值」的简单形（含 `v[idx] = rhs;`），RHS 须为指针形态
+    （&、->、指针 cast、本函数指针变量）。带 env 开关。
+    """
+    if os.environ.get('PAL3_DISABLE_441_BITCAST') == '1':
+        return code
+    scal = {name: typ for typ, name in re.findall(r'(?m)^[ \t]*(int|long|char|short|unsigned int|unsigned long|unsigned char|float|double)[ \t]+([A-Za-z_]\w*)[ \t]*;', code)}
+    ptr = set(re.findall(r'\b[A-Za-z_]\w*(?:[ \t]+[A-Za-z_]\w*)*[ \t]*\*+[ \t]*([A-Za-z_]\w*)\b', code))
+    out = []
+    for line in code.split('\n'):
+        if '"' in line:
+            out.append(line); continue
+        m = re.match(r'^(\s*)([A-Za-z_]\w*)(\[[^\]]*\])?\s*=\s*(.+?);(\s*)$', line)
+        if m and m.group(2) in scal:
+            var, idx, rhs = m.group(2), m.group(3) or '', m.group(4).strip()
+            pointerish = (rhs.startswith('&') or '->' in rhs or
+                          (re.match(r'^[A-Za-z_]\w*$', rhs) and rhs in ptr) or
+                          (re.match(r'^[A-Za-z_]\w*\s*-\s*\d+$', rhs) and rhs.split()[0] in ptr) or
+                          re.search(r'\(\s*\*', rhs))
+            if pointerish and not rhs.startswith('(' + scal[var] + ')'):
+                line = '%s%s%s = (%s)(unsigned long)(%s);%s' % (m.group(1), var, idx, scal[var], rhs, m.group(5))
+        out.append(line)
+    return '\n'.join(out)
+
+
+def _fix_c2440_ptr_recast(code):
+    """[#441] G2c：指针变量 ← 异类指针表达式 ⇒ `(T *)` 包一层（C 风格重解释）。
+
+    覆盖 `v = (U *)expr`（U≠T）、`v = &this->ucharArr[..]`（元素指针类型不符）。
+    关闭：PAL3_DISABLE_441_BITCAST=1。
+    """
+    if os.environ.get('PAL3_DISABLE_441_BITCAST') == '1':
+        return code
+    ptype = {}
+    for t, v in re.findall(r'(?m)^[ \t]*([A-Za-z_]\w*(?:[ \t]+[A-Za-z_]\w*)*)[ \t]*\*+[ \t]*([A-Za-z_]\w*)[ \t]*(?:;|=|,)', code):
+        ptype[v] = t.strip() + ' *'
+    out = []
+    for line in code.split('\n'):
+        if '"' in line:
+            out.append(line); continue
+        m = re.match(r'^(\s*)([A-Za-z_]\w*)\s*=\s*(.+?);(\s*)$', line)
+        if m and m.group(2) in ptype:
+            rhs = m.group(3).strip()
+            t = ptype[m.group(2)]
+            mc = re.match(r'^\(([A-Za-z_]\w*(?:[ \t]+[A-Za-z_]\w*)*) \*\)', rhs)
+            mismatch = (mc and (mc.group(1).strip() + ' *') != t)
+            addr_arr = re.match(r'^&this->[A-Za-z_]\w*\[', rhs)
+            bare = bool(re.match(r'^[A-Za-z_]\w*\s*\(', rhs)) or bool(re.match(r'^[A-Za-z_]\w*$', rhs)) and not re.match(r'^-?\d', rhs)
+            if (mismatch or addr_arr or bare) and not rhs.startswith('(' + t):
+                line = '%s%s = (%s)(%s);%s' % (m.group(1), m.group(2), t, rhs, m.group(4))
+        out.append(line)
+    return '\n'.join(out)
+
+
+def _fix_c2440_charptr_elem(code):
+    """[#441] G2d：`char *Arr[N]`（或 `char *Arr[..]` 赋值）← `(char)<非指针>` ⇒ `(char *)`。
+
+    依据：UI3DModelNode `Format[5] = (char)v8` 目标元素是 char*，值型位型中转。
+    关闭：PAL3_DISABLE_441_BITCAST=1。
+    """
+    if os.environ.get('PAL3_DISABLE_441_BITCAST') == '1':
+        return code
+    arrs = set(re.findall(r'(?m)^[ \t]*char\s*\*+\s*([A-Za-z_]\w*)\s*\[', code))
+    out = []
+    for line in code.split('\n'):
+        if '"' in line:
+            out.append(line); continue
+        m = re.match(r'^(\s*)([A-Za-z_]\w*)\[([^\]]+)\]\s*=\s*\(char\)\s*(.+?);(\s*)$', line)
+        if m and m.group(2) in arrs:
+            line = '%s%s[%s] = (char *)(char)%s;%s' % (m.group(1), m.group(2), m.group(3), m.group(4), m.group(5))
+        out.append(line)
+    return '\n'.join(out)
+
+
 def run(code, ctx):
     import os as _os429
     code = _run_inner(code, ctx)
@@ -4013,4 +4149,9 @@ def run(code, ctx):
         code = _fix_c2440_cast_float_lvalue_ptr(code)
         code = _fix_c2440_int_cast_before_ptr(code)
         code = _fix_c2440_fnptr_pmf_address(code)
+    if _os429.environ.get('PAL3_DISABLE_441_BITCAST') != '1':
+        code = _fix_c2440_fnptr_member(code)
+        code = _fix_c2440_scalar_from_ptr(code)
+        code = _fix_c2440_ptr_recast(code)
+        code = _fix_c2440_charptr_elem(code)
     return code
