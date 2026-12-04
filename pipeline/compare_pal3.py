@@ -1017,6 +1017,24 @@ def main():
          'units': detail}, indent=1, ensure_ascii=False))
     print('diff detail -> %s (%d partial rows in %d units)'
           % (_detail_out, sum(len(v) for v in detail.values()), len(detail)))
+    # [V5 汇编差分 2026-12-04] 只读展示：tools/asm_v5_diff.py 的最近一次结果。
+    #   match 本身不重跑 V5（要编译+objdump，慢且只覆盖有真值的单元），
+    #   因此这里只把已有结果打一行；没有结果时打 NOT_AVAILABLE，不影响退出码。
+    try:
+        _v5 = OUT_JSON.parent / 'asm_diff_latest.json'
+        if _v5.exists():
+            import json as _json
+            _d = _json.loads(_v5.read_text(encoding='utf-8'))
+            _s = _d.get('stats', {})
+            print('[AsmDiff] unit=%s same=%s reloc_only=%s diff=%s missing=%s'
+                  % (_d.get('unit', '?'), _s.get('same', 0), _s.get('reloc_only', 0),
+                     _s.get('diff', 0), _s.get('missing', 0)))
+            print('[AsmDiff] 口径：V5 指令序列（含 reloc 归一），来源 %s；'
+                  '与 L1 同批次才可比' % _d.get('cod', '?'))
+        else:
+            print('[AsmDiff] NOT_AVAILABLE（先跑 python3 pipeline/cli.py asm-diff）')
+    except Exception as _e:  # noqa: BLE001 展示层，失败不改变 match 判据
+        print('[AsmDiff] NOT_AVAILABLE（%s）' % _e)
 
 
 if __name__ == '__main__':

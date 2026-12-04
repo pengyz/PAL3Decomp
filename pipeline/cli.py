@@ -1379,6 +1379,9 @@ def main():
         cmd_codegen(args[1:])
     elif command == 'match':
         cmd_match(args[1:])
+    elif command == 'asm-diff':
+        _v5 = os.path.join(os.path.dirname(_PIPELINE_DIR), 'tools', 'asm_v5_diff.py')
+        sys.exit(subprocess.run([sys.executable, _v5] + args[1:]).returncode)
     elif command == 'probe':
         cmd_probe(args[1:])
     elif command == 'status':
