@@ -244,6 +244,15 @@
    "size": 4,
    "name_note": "用途定型20261121: NewTexture结果受体, 随后LoadTexture(1)调用(probe体证据); 裸DWORD戳无类型→gbRenderEffect*转换错L85的姊妹位"
   },
+  "0xac": {
+   "name": "m_unk_0xac",
+   "type": "int",
+   "offset": 172,
+   "size": 4,
+   "source": "binary:disp32_class_scoped",
+   "name_note": "类内精确位移：0x4b7dcd mov [esi+0xac],edx；0x4b7c56 lea esi,[edi+0xac]；0x4b8155 lea eax,[esi+0xac]。均为 dword 起点，判 int（其余 0xB0..0xDB 未取证）。",
+   "evidence_level": "B"
+  },
   "0xa8": {
    "name": "m_pRenderEffect",
    "type": "gbRenderEffect *",
