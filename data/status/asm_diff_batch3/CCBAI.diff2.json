@@ -1,0 +1,712 @@
+{
+  "stats": {
+    "same": 0,
+    "reloc_only": 2,
+    "diff": 43,
+    "missing": 0
+  },
+  "rows": [
+    {
+      "function": "?GetTargetRole@CCBAI@@QAEPAXPAX@Z",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,dword ptr [esp+8]",
+        "mov ecx,dword ptr [ecx+4]",
+        "push esi"
+      ],
+      "cg": [
+        "mov eax,dword ptr [esp+@ADDR]",
+        "mov ecx,dword ptr [ecx+4]",
+        "lea eax,dword ptr [eax+eax*2]"
+      ],
+      "n_truth": 15,
+      "n_cg": 12
+    },
+    {
+      "function": "??0CCBAI@@QAE@XZ",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,@ADDR",
+        "mov ecx,dword ptr @ADDR",
+        "mov edx,dword ptr @ADDR"
+      ],
+      "cg": [
+        "mov eax,ecx",
+        "mov dword ptr @ADDR,121",
+        "mov dword ptr @ADDR,316"
+      ],
+      "n_truth": 13,
+      "n_cg": 6
+    },
+    {
+      "function": "?Reset@CCBAI@@QAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,@ADDR",
+        "mov ecx,dword ptr @ADDR",
+        "mov edx,dword ptr @ADDR"
+      ],
+      "cg": [
+        "mov eax,573",
+        "mov dword ptr @ADDR,eax",
+        "mov dword ptr @ADDR,eax"
+      ],
+      "n_truth": 13,
+      "n_cg": 6
+    },
+    {
+      "function": "?Create@CCBAI@@QAEHPAH@Z",
+      "status": "RELOC",
+      "n": 15
+    },
+    {
+      "function": "?Init@CCBAI@@QAE_NXZ",
+      "status": "DIFF",
+      "truth": [
+        "push esi",
+        "mov esi,ecx",
+        "push edi"
+      ],
+      "cg": [
+        "push ebx",
+        "push esi",
+        "mov esi,ecx"
+      ],
+      "n_truth": 21,
+      "n_cg": 44
+    },
+    {
+      "function": "?Update@CCBAI@@QAEHXZ",
+      "status": "DIFF",
+      "truth": [
+        "push esi",
+        "mov esi,ecx",
+        "call @ADDR"
+      ],
+      "cg": [
+        "push ecx",
+        "push esi",
+        "mov esi,ecx"
+      ],
+      "n_truth": 7,
+      "n_cg": 10
+    },
+    {
+      "function": "?Render@CCBAI@@QAEXH@Z",
+      "status": "DIFF",
+      "truth": [
+        "push ebx",
+        "push esi",
+        "push edi"
+      ],
+      "cg": [
+        "push esi",
+        "push edi",
+        "mov edi,dword ptr [esp+@ADDR]"
+      ],
+      "n_truth": 72,
+      "n_cg": 59
+    },
+    {
+      "function": "?HandleEnemyWell@CCBAI@@QAE_NH@Z",
+      "status": "DIFF",
+      "truth": [
+        "push ebp",
+        "mov ebp,esp",
+        "sub esp,64"
+      ],
+      "cg": [
+        "sub esp,16",
+        "push ebx",
+        "push ebp"
+      ],
+      "n_truth": 535,
+      "n_cg": 462
+    },
+    {
+      "function": "?HandleEnemyWeak@CCBAI@@QAE_NH@Z",
+      "status": "DIFF",
+      "truth": [
+        "push ebp",
+        "mov ebp,esp",
+        "sub esp,64"
+      ],
+      "cg": [
+        "sub esp,16",
+        "push ebx",
+        "push ebp"
+      ],
+      "n_truth": 514,
+      "n_cg": 441
+    },
+    {
+      "function": "?ChooseRandomAction@CCBAI@@QAEXH@Z",
+      "status": "DIFF",
+      "truth": [
+        "push ebx",
+        "push ebp",
+        "push esi"
+      ],
+      "cg": [
+        "push ebx",
+        "push ebp",
+        "push esi"
+      ],
+      "n_truth": 113,
+      "n_cg": 128
+    },
+    {
+      "function": "?HandleEnemyChaos@CCBAI@@QAE_NH@Z",
+      "status": "DIFF",
+      "truth": [
+        "push ebx",
+        "push esi",
+        "push edi"
+      ],
+      "cg": [
+        "push ebx",
+        "push esi",
+        "push edi"
+      ],
+      "n_truth": 50,
+      "n_cg": 50
+    },
+    {
+      "function": "?HandleFriendAction@CCBAI@@QAE_NH@Z",
+      "status": "DIFF",
+      "truth": [
+        "push ebp",
+        "mov ebp,esp",
+        "sub esp,12"
+      ],
+      "cg": [
+        "sub esp,12",
+        "push ebx",
+        "push ebp"
+      ],
+      "n_truth": 294,
+      "n_cg": 276
+    },
+    {
+      "function": "?HandleFriendNegative@CCBAI@@QAE_NH@Z",
+      "status": "DIFF",
+      "truth": [
+        "push ecx",
+        "push ebx",
+        "push ebp"
+      ],
+      "cg": [
+        "push ecx",
+        "push ebx",
+        "push ebp"
+      ],
+      "n_truth": 333,
+      "n_cg": 358
+    },
+    {
+      "function": "?HandleFriendAffirmative@CCBAI@@QAE_NHD@Z",
+      "status": "DIFF",
+      "truth": [
+        "push ebp",
+        "mov ebp,esp",
+        "sub esp,68"
+      ],
+      "cg": [
+        "sub esp,64",
+        "push ebx",
+        "push ebp"
+      ],
+      "n_truth": 173,
+      "n_cg": 165
+    },
+    {
+      "function": "?HandlePlayerNormalAttack@CCBAI@@QAE_NHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "push ebx",
+        "push esi",
+        "mov esi,dword ptr [esp+16]"
+      ],
+      "cg": [
+        "push ebx",
+        "push esi",
+        "mov esi,dword ptr [esp+@ADDR]"
+      ],
+      "n_truth": 172,
+      "n_cg": 230
+    },
+    {
+      "function": "?RepeatPlayerLastOperation@CCBAI@@QAEPAXXZ",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,@ADDR",
+        "mov dword ptr [ecx],eax",
+        "mov dword ptr [ecx+4],eax"
+      ],
+      "cg": [
+        "mov eax,offset flat:@ADDR",
+        "mov edx,eax",
+        "mov dword ptr [ecx],eax"
+      ],
+      "n_truth": 6,
+      "n_cg": 7
+    },
+    {
+      "function": "?SetNewRole@CCBAI@@QAEPAHXZ",
+      "status": "RELOC",
+      "n": 19
+    },
+    {
+      "function": "?FillAllDemandSatisfy@CCBAI@@QAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,8",
+        "push ebx",
+        "mov ebx,ecx"
+      ],
+      "cg": [
+        "sub esp,16",
+        "push ebx",
+        "push ebp"
+      ],
+      "n_truth": 81,
+      "n_cg": 87
+    },
+    {
+      "function": "?DemandThreadTracer@CCBAI@@QAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,8",
+        "push ebx",
+        "push ebp"
+      ],
+      "cg": [
+        "push ebx",
+        "push ebp",
+        "push esi"
+      ],
+      "n_truth": 187,
+      "n_cg": 99
+    },
+    {
+      "function": "?DemandChecker@CCBAI@@QAEXIHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "push ebp",
+        "mov ebp,esp",
+        "sub esp,44"
+      ],
+      "cg": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "n_truth": 158,
+      "n_cg": 128
+    },
+    {
+      "function": "?CastNormalAttack@CCBAI@@QAE_NHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "cg": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "n_truth": 108,
+      "n_cg": 128
+    },
+    {
+      "function": "?CastRecoverMagic@CCBAI@@QAE_NHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebp"
+      ],
+      "cg": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "n_truth": 110,
+      "n_cg": 85
+    },
+    {
+      "function": "?CastRecoverBigMagic@CCBAI@@QAE_NHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebp"
+      ],
+      "cg": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "n_truth": 108,
+      "n_cg": 139
+    },
+    {
+      "function": "?CastAttackMagic@CCBAI@@QAE_NHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,44",
+        "push ebx",
+        "push ebp"
+      ],
+      "cg": [
+        "sub esp,44",
+        "push ebx",
+        "mov ebx,dword ptr [esp+@ADDR]"
+      ],
+      "n_truth": 97,
+      "n_cg": 101
+    },
+    {
+      "function": "?CastAttackBigMagic@CCBAI@@QAE_NHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebp"
+      ],
+      "cg": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "n_truth": 96,
+      "n_cg": 128
+    },
+    {
+      "function": "?CastSpecifyMagic@CCBAI@@QAE_NHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "cg": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "n_truth": 108,
+      "n_cg": 128
+    },
+    {
+      "function": "?CastBFAMagic@CCBAI@@QAE_NHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebp"
+      ],
+      "cg": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "n_truth": 110,
+      "n_cg": 85
+    },
+    {
+      "function": "?CastBFAAttackMagic@CCBAI@@QAE_NHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebp"
+      ],
+      "cg": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "n_truth": 118,
+      "n_cg": 144
+    },
+    {
+      "function": "?CastRandEnemyMagic@CCBAI@@QAE_NHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebp"
+      ],
+      "cg": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "n_truth": 144,
+      "n_cg": 106
+    },
+    {
+      "function": "?CastRecoverSkill@CCBAI@@QAE_NHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "cg": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "n_truth": 108,
+      "n_cg": 128
+    },
+    {
+      "function": "?CastRecoverBigSkill@CCBAI@@QAE_NHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebp"
+      ],
+      "cg": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "n_truth": 110,
+      "n_cg": 85
+    },
+    {
+      "function": "?CastAttackSkill@CCBAI@@QAE_NHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebp"
+      ],
+      "cg": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "n_truth": 123,
+      "n_cg": 148
+    },
+    {
+      "function": "?CastAttackBigSkill@CCBAI@@QAE_NHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebp"
+      ],
+      "cg": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "n_truth": 113,
+      "n_cg": 88
+    },
+    {
+      "function": "?CastRecoverItem@CCBAI@@QAE_NHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebp"
+      ],
+      "cg": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "n_truth": 99,
+      "n_cg": 127
+    },
+    {
+      "function": "?CastRecoverBigItem@CCBAI@@QAE_NHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebp"
+      ],
+      "cg": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "n_truth": 99,
+      "n_cg": 127
+    },
+    {
+      "function": "?CastAttackItem@CCBAI@@QAE_NHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebp"
+      ],
+      "cg": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "n_truth": 99,
+      "n_cg": 127
+    },
+    {
+      "function": "?CastAttackBigItem@CCBAI@@QAE_NHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "cg": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "n_truth": 99,
+      "n_cg": 132
+    },
+    {
+      "function": "?CastBossPhysicalAttack@CCBAI@@QAE_NHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "cg": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "n_truth": 99,
+      "n_cg": 132
+    },
+    {
+      "function": "?CastReviveMagic@CCBAI@@QAE_NHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "cg": [
+        "sub esp,44",
+        "xor eax,eax",
+        "push ebx"
+      ],
+      "n_truth": 99,
+      "n_cg": 132
+    },
+    {
+      "function": "?CastReviveSkill@CCBAI@@QAE_NH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,44",
+        "push ebp",
+        "mov ebp,dword ptr [esp+52]"
+      ],
+      "cg": [
+        "sub esp,44",
+        "push ebx",
+        "mov ebx,dword ptr [esp+@ADDR]"
+      ],
+      "n_truth": 77,
+      "n_cg": 68
+    },
+    {
+      "function": "?CastCureSpecStateSkill@CCBAI@@QAE_NXZ",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,@ADDR",
+        "mov @ADDR,eax",
+        "ret 0"
+      ],
+      "cg": [
+        "mov dword ptr @ADDR,1094713344",
+        "xor al,al",
+        "ret 0"
+      ],
+      "n_truth": 3,
+      "n_cg": 3
+    },
+    {
+      "function": "?HasVeryPunyFiveMagicRole@CCBAI@@QAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "fld dword ptr @ADDR",
+        "fadd st(0),st",
+        "fstp dword ptr @ADDR"
+      ],
+      "cg": [
+        "mov dword ptr @ADDR,1103101952",
+        "ret 0"
+      ],
+      "n_truth": 4,
+      "n_cg": 2
+    },
+    {
+      "function": "?AddValueFunction@CCBAI@@QAE_NXZ",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,@ADDR",
+        "mov ecx,dword ptr @ADDR",
+        "mov edx,dword ptr @ADDR"
+      ],
+      "cg": [
+        "mov dword ptr @ADDR,1122893824",
+        "mov dword ptr @ADDR,314",
+        "mov dword ptr @ADDR,510"
+      ],
+      "n_truth": 13,
+      "n_cg": 6
+    },
+    {
+      "function": "?DestroyValueAutomation@CCBAI@@QAE_NXZ",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,@ADDR",
+        "mov ecx,dword ptr @ADDR",
+        "mov edx,dword ptr @ADDR"
+      ],
+      "cg": [
+        "mov eax,519",
+        "mov word ptr @ADDR,ax",
+        "mov dword ptr @ADDR,eax"
+      ],
+      "n_truth": 13,
+      "n_cg": 7
+    },
+    {
+      "function": "?SpecAI@CCBAI@@QAE_NXZ",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,@ADDR",
+        "mov ecx,dword ptr @ADDR",
+        "mov edx,dword ptr @ADDR"
+      ],
+      "cg": [
+        "mov dword ptr @ADDR,128",
+        "mov dword ptr @ADDR,323",
+        "mov dword ptr @ADDR,519"
+      ],
+      "n_truth": 13,
+      "n_cg": 6
+    }
+  ],
+  "unit": "pal3/src/Combat/CCBAI.cpp",
+  "cod": "/tmp/asm414/CCBAI.cod",
+  "truth_functions": 45,
+  "generated_functions": 55,
+  "skip_prologue": false
+}

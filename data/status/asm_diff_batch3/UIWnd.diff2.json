@@ -1,0 +1,216 @@
+{
+  "stats": {
+    "same": 2,
+    "reloc_only": 3,
+    "diff": 11,
+    "missing": 0
+  },
+  "rows": [
+    {
+      "function": "??1UIWnd@@UAE@XZ",
+      "status": "DIFF",
+      "truth": [
+        "push @ADDR",
+        "push @ADDR",
+        "mov eax,0"
+      ],
+      "cg": [
+        "push -1",
+        "push $l78871",
+        "mov eax,dword ptr fs:__except_list"
+      ],
+      "n_truth": 20,
+      "n_cg": 53
+    },
+    {
+      "function": "??_GUIWnd@@UAEPAXI@Z",
+      "status": "RELOC",
+      "n": 11
+    },
+    {
+      "function": "?Create@UIWnd@@UAEHHPAUtagRECT@@PAV1@@Z",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,dword ptr [esp+4]",
+        "push esi",
+        "mov esi,ecx"
+      ],
+      "cg": [
+        "mov eax,dword ptr [esp+@ADDR]",
+        "push esi",
+        "push edi"
+      ],
+      "n_truth": 32,
+      "n_cg": 49
+    },
+    {
+      "function": "?HideAll@UIWnd@@UAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "push esi",
+        "mov esi,ecx",
+        "push edi"
+      ],
+      "cg": [
+        "push esi",
+        "mov esi,ecx",
+        "push edi"
+      ],
+      "n_truth": 25,
+      "n_cg": 27
+    },
+    {
+      "function": "?Update@UIWnd@@UAEHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "push ebx",
+        "mov ebx,ecx",
+        "mov eax,dword ptr [ebx+56]"
+      ],
+      "cg": [
+        "mov eax,dword ptr [ecx+56]",
+        "push edi",
+        "test eax,eax"
+      ],
+      "n_truth": 49,
+      "n_cg": 46
+    },
+    {
+      "function": "?Render@UIWnd@@UAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "push esi",
+        "push edi",
+        "mov edi,ecx"
+      ],
+      "cg": [
+        "push esi",
+        "push edi",
+        "mov edi,ecx"
+      ],
+      "n_truth": 24,
+      "n_cg": 26
+    },
+    {
+      "function": "?OnMessage@UIWnd@@UAEHHIH@Z",
+      "status": "SAME",
+      "n": 2
+    },
+    {
+      "function": "?MoveToAbsolute@UIWnd@@QAEHXZ",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,dword ptr [esp+8]",
+        "mov edx,dword ptr [ecx+20]",
+        "sub eax,edx"
+      ],
+      "cg": [
+        "push ecx",
+        "mov eax,dword ptr [esp+@ADDR]",
+        "mov edx,dword ptr [ecx+20]"
+      ],
+      "n_truth": 10,
+      "n_cg": 12
+    },
+    {
+      "function": "?HitTest@UIWnd@@QAEHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "push ebx",
+        "mov ebx,dword ptr [esp+8]",
+        "push ebp"
+      ],
+      "cg": [
+        "push ebx",
+        "mov ebx,dword ptr [esp+@ADDR]",
+        "push ebp"
+      ],
+      "n_truth": 45,
+      "n_cg": 46
+    },
+    {
+      "function": "?OffsetRect@UIWnd@@QAEPAHPAUtagRECT@@@Z",
+      "status": "RELOC",
+      "n": 20
+    },
+    {
+      "function": "?ShowClipped@UIWnd@@UAEXH@Z",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,dword ptr [ecx+52]",
+        "test eax,eax",
+        "je @ADDR"
+      ],
+      "cg": [
+        "mov eax,dword ptr [ecx+52]",
+        "test eax,eax",
+        "je short $l76909"
+      ],
+      "n_truth": 14,
+      "n_cg": 14
+    },
+    {
+      "function": "?MoveWindow@UIWnd@@QAEHXZ",
+      "status": "RELOC",
+      "n": 26
+    },
+    {
+      "function": "?SetRect@UIWnd@@QAEHPAX@Z",
+      "status": "DIFF",
+      "truth": [
+        "mov edx,dword ptr [esp+4]",
+        "push esi",
+        "lea eax,[ecx+16]"
+      ],
+      "cg": [
+        "mov edx,dword ptr [esp+@ADDR]",
+        "push esi",
+        "lea eax,dword ptr [ecx+16]"
+      ],
+      "n_truth": 20,
+      "n_cg": 24
+    },
+    {
+      "function": "?GetState@UIWnd@@QAEHXZ",
+      "status": "SAME",
+      "n": 2
+    },
+    {
+      "function": "?CleanupScript@UIWnd@@QAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "push @ADDR",
+        "push @ADDR",
+        "mov eax,0"
+      ],
+      "cg": [
+        "push ecx",
+        "push esi",
+        "mov esi,ecx"
+      ],
+      "n_truth": 23,
+      "n_cg": 14
+    },
+    {
+      "function": "?BringWindowToTop@UIWnd@@QAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "mov edx,dword ptr [esp+4]",
+        "push ebx",
+        "push esi"
+      ],
+      "cg": [
+        "push ecx",
+        "mov edx,dword ptr [esp+@ADDR]",
+        "push ebx"
+      ],
+      "n_truth": 78,
+      "n_cg": 83
+    }
+  ],
+  "unit": "pal3/src/UI/UIWnd.cpp",
+  "cod": "/tmp/asm414/UIWnd.cod",
+  "truth_functions": 16,
+  "generated_functions": 21,
+  "skip_prologue": false
+}

@@ -1,0 +1,237 @@
+{
+  "stats": {
+    "same": 0,
+    "reloc_only": 6,
+    "diff": 12,
+    "missing": 0
+  },
+  "rows": [
+    {
+      "function": "?CreateScriptAndCamera@CCBFiveNimbusWindow@@QAEPAHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "push @ADDR",
+        "push @ADDR",
+        "mov eax,0"
+      ],
+      "cg": [
+        "push -1",
+        "push $l79631",
+        "mov eax,dword ptr fs:__except_list"
+      ],
+      "n_truth": 55,
+      "n_cg": 58
+    },
+    {
+      "function": "?SetFloatParam@CCBFiveNimbusWindow@@QAEHM@Z",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,dword ptr [esp+4]",
+        "fld dword ptr [esp+4]",
+        "mov dword ptr [ecx+232],eax"
+      ],
+      "cg": [
+        "mov eax,dword ptr [esp+@ADDR]",
+        "mov dword ptr [ecx+232],eax",
+        "mov ecx,dword ptr [ecx+292]"
+      ],
+      "n_truth": 7,
+      "n_cg": 7
+    },
+    {
+      "function": "?CalcHitAngle@CCBFiveNimbusWindow@@QAEHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,dword ptr [esp+4]",
+        "mov dword ptr [ecx+68],eax",
+        "sub eax,0"
+      ],
+      "cg": [
+        "mov edx,dword ptr [esp+@ADDR]",
+        "test edx,edx",
+        "mov eax,edx"
+      ],
+      "n_truth": 27,
+      "n_cg": 32
+    },
+    {
+      "function": "?UpdateDisplay@CCBFiveNimbusWindow@@QAEHXZ",
+      "status": "DIFF",
+      "truth": [
+        "push ecx",
+        "mov dl,byte ptr [ecx+140]",
+        "xor eax,eax"
+      ],
+      "cg": [
+        "mov dl,byte ptr [ecx+140]",
+        "sub esp,8",
+        "xor eax,eax"
+      ],
+      "n_truth": 63,
+      "n_cg": 57
+    },
+    {
+      "function": "?IsHitLeft@CCBFiveNimbusWindow@@QAE_NM@Z",
+      "status": "DIFF",
+      "truth": [
+        "fld dword ptr [esp+4]",
+        "fmul dword ptr [ecx+144]",
+        "mov eax,dword ptr [ecx+108]"
+      ],
+      "cg": [
+        "sub esp,8",
+        "mov eax,dword ptr [ecx+92]",
+        "mov edx,dword ptr [ecx+76]"
+      ],
+      "n_truth": 21,
+      "n_cg": 25
+    },
+    {
+      "function": "?IsAboveThreshold@CCBFiveNimbusWindow@@QAE_NM@Z",
+      "status": "DIFF",
+      "truth": [
+        "fld dword ptr [esp+4]",
+        "fmul dword ptr [ecx+144]",
+        "mov eax,dword ptr [ecx+112]"
+      ],
+      "cg": [
+        "fild dword ptr [ecx+76]",
+        "fld dword ptr [ecx+144]",
+        "fmul dword ptr [ecx+116]"
+      ],
+      "n_truth": 14,
+      "n_cg": 14
+    },
+    {
+      "function": "?IsHitRight@CCBFiveNimbusWindow@@QAE_NM@Z",
+      "status": "DIFF",
+      "truth": [
+        "fld dword ptr [esp+4]",
+        "fmul dword ptr [ecx+144]",
+        "mov eax,dword ptr [ecx+108]"
+      ],
+      "cg": [
+        "sub esp,8",
+        "mov eax,dword ptr [ecx+96]",
+        "mov edx,dword ptr [ecx+80]"
+      ],
+      "n_truth": 21,
+      "n_cg": 25
+    },
+    {
+      "function": "?IsHitBottom@CCBFiveNimbusWindow@@QAE_NM@Z",
+      "status": "DIFF",
+      "truth": [
+        "fld dword ptr [esp+4]",
+        "fmul dword ptr [ecx+144]",
+        "mov eax,dword ptr [ecx+112]"
+      ],
+      "cg": [
+        "fild dword ptr [ecx+80]",
+        "fld dword ptr [ecx+144]",
+        "fmul dword ptr [ecx+116]"
+      ],
+      "n_truth": 14,
+      "n_cg": 14
+    },
+    {
+      "function": "??1CCBFiveNimbusWindow@@UAE@XZ",
+      "status": "DIFF",
+      "truth": [
+        "push @ADDR",
+        "push @ADDR",
+        "mov eax,0"
+      ],
+      "cg": [
+        "push -1",
+        "push $l79666",
+        "mov eax,dword ptr fs:__except_list"
+      ],
+      "n_truth": 20,
+      "n_cg": 26
+    },
+    {
+      "function": "??_GCCBFiveNimbusWindow@@UAEPAXI@Z",
+      "status": "RELOC",
+      "n": 11
+    },
+    {
+      "function": "?HideAll@CCBFiveNimbusWindow@@UAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "push ebx",
+        "push ebp",
+        "push esi"
+      ],
+      "cg": [
+        "push ecx",
+        "push ebx",
+        "push ebp"
+      ],
+      "n_truth": 59,
+      "n_cg": 77
+    },
+    {
+      "function": "?OnMessage@CCBFiveNimbusWindow@@UAEHHIH@Z",
+      "status": "DIFF",
+      "truth": [
+        "push ebx",
+        "mov ebx,dword ptr [esp+16]",
+        "push ebp"
+      ],
+      "cg": [
+        "push ebx",
+        "mov ebx,dword ptr [esp+@ADDR]",
+        "push ebp"
+      ],
+      "n_truth": 63,
+      "n_cg": 96
+    },
+    {
+      "function": "?Update@CCBFiveNimbusWindow@@UAEHHH@Z",
+      "status": "RELOC",
+      "n": 29
+    },
+    {
+      "function": "?UpdateAnimation@CCBFiveNimbusWindow@@QAEDH@Z",
+      "status": "DIFF",
+      "truth": [
+        "push esi",
+        "mov esi,ecx",
+        "mov al,byte ptr [esi+152]"
+      ],
+      "cg": [
+        "push esi",
+        "mov esi,ecx",
+        "mov al,byte ptr [esi+152]"
+      ],
+      "n_truth": 163,
+      "n_cg": 188
+    },
+    {
+      "function": "?GetValue@CCBFiveNimbusWindow@@QAEHH@Z",
+      "status": "RELOC",
+      "n": 3
+    },
+    {
+      "function": "?GetSlotA@CCBFiveNimbusWindow@@QAEHH@Z",
+      "status": "RELOC",
+      "n": 5
+    },
+    {
+      "function": "?GetSlotB@CCBFiveNimbusWindow@@QAEHH@Z",
+      "status": "RELOC",
+      "n": 5
+    },
+    {
+      "function": "?ApplySelection@CCBFiveNimbusWindow@@QAEHH@Z",
+      "status": "RELOC",
+      "n": 7
+    }
+  ],
+  "unit": "pal3/src/Misc/CCBFiveNimbusWindow.cpp",
+  "cod": "/tmp/asm414/CCBFiveNimbusWindow.cod",
+  "truth_functions": 18,
+  "generated_functions": 20,
+  "skip_prologue": false
+}

@@ -1,0 +1,323 @@
+{
+  "stats": {
+    "same": 0,
+    "reloc_only": 4,
+    "diff": 18,
+    "missing": 0
+  },
+  "rows": [
+    {
+      "function": "??0CCBUIPanel@@QAE@XZ",
+      "status": "DIFF",
+      "truth": [
+        "push @ADDR",
+        "push @ADDR",
+        "mov eax,0"
+      ],
+      "cg": [
+        "push -1",
+        "push $l81931",
+        "mov eax,dword ptr fs:__except_list"
+      ],
+      "n_truth": 45,
+      "n_cg": 73
+    },
+    {
+      "function": "??_GCCBUIPanel@@UAEPAXI@Z",
+      "status": "RELOC",
+      "n": 11
+    },
+    {
+      "function": "??_GCCBPanelSlot@@UAEPAXI@Z",
+      "status": "RELOC",
+      "n": 11
+    },
+    {
+      "function": "??1CCBUIPanel@@UAE@XZ",
+      "status": "DIFF",
+      "truth": [
+        "push @ADDR",
+        "push @ADDR",
+        "mov eax,0"
+      ],
+      "cg": [
+        "push -1",
+        "push $l81965",
+        "mov eax,dword ptr fs:__except_list"
+      ],
+      "n_truth": 61,
+      "n_cg": 52
+    },
+    {
+      "function": "?InitPanel@CCBUIPanel@@QAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,20",
+        "push ebx",
+        "push ebp"
+      ],
+      "cg": [
+        "sub esp,8",
+        "push ebx",
+        "push ebp"
+      ],
+      "n_truth": 3086,
+      "n_cg": 2743
+    },
+    {
+      "function": "?SetUserData@CCBUIPanel@@QAEXH@Z",
+      "status": "RELOC",
+      "n": 3
+    },
+    {
+      "function": "?CenterSlot@CCBUIPanel@@QAEHI@Z",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,dword ptr [esp+4]",
+        "sub esp,8",
+        "cmp eax,38"
+      ],
+      "cg": [
+        "mov eax,dword ptr [esp+@ADDR]",
+        "sub esp,8",
+        "cmp eax,37"
+      ],
+      "n_truth": 63,
+      "n_cg": 62
+    },
+    {
+      "function": "?FocusCurrentRole@CCBUIPanel@@QAEDXZ",
+      "status": "RELOC",
+      "n": 30
+    },
+    {
+      "function": "?Render@CCBUIPanel@@UAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "push ebx",
+        "mov ebx,ecx",
+        "push esi"
+      ],
+      "cg": [
+        "push ebx",
+        "mov ebx,ecx",
+        "push esi"
+      ],
+      "n_truth": 18,
+      "n_cg": 19
+    },
+    {
+      "function": "?UpdateSlotClipping@CCBUIPanel@@QAEHXZ",
+      "status": "DIFF",
+      "truth": [
+        "push ecx",
+        "push ebp",
+        "push esi"
+      ],
+      "cg": [
+        "push ecx",
+        "push ebp",
+        "push esi"
+      ],
+      "n_truth": 58,
+      "n_cg": 60
+    },
+    {
+      "function": "?UpdateSlotPositions@CCBUIPanel@@QAEDH@Z",
+      "status": "DIFF",
+      "truth": [
+        "push ebx",
+        "push ebp",
+        "push esi"
+      ],
+      "cg": [
+        "sub esp,8",
+        "push ebx",
+        "push ebp"
+      ],
+      "n_truth": 91,
+      "n_cg": 97
+    },
+    {
+      "function": "?EnsureSize@CCBUIPanel@@QAEXHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "push ebx",
+        "mov ebx,dword ptr [esp+12]",
+        "push esi"
+      ],
+      "cg": [
+        "push ebx",
+        "mov ebx,dword ptr [esp+@ADDR]",
+        "push esi"
+      ],
+      "n_truth": 44,
+      "n_cg": 35
+    },
+    {
+      "function": "?SetAllSlotsVisible@CCBUIPanel@@QAEHE@Z",
+      "status": "DIFF",
+      "truth": [
+        "push ebx",
+        "push esi",
+        "push edi"
+      ],
+      "cg": [
+        "push esi",
+        "push edi",
+        "lea esi,dword ptr [ecx+608]"
+      ],
+      "n_truth": 17,
+      "n_cg": 13
+    },
+    {
+      "function": "?Update@CCBUIPanel@@UAEHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "push esi",
+        "mov esi,ecx",
+        "push edi"
+      ],
+      "cg": [
+        "push esi",
+        "mov esi,ecx",
+        "push edi"
+      ],
+      "n_truth": 92,
+      "n_cg": 105
+    },
+    {
+      "function": "?ActivateSlot@CCBUIPanel@@QAEXI@Z",
+      "status": "DIFF",
+      "truth": [
+        "push esi",
+        "mov esi,dword ptr [esp+8]",
+        "push edi"
+      ],
+      "cg": [
+        "mov eax,dword ptr [esp+@ADDR]",
+        "push esi",
+        "cmp eax,37"
+      ],
+      "n_truth": 26,
+      "n_cg": 20
+    },
+    {
+      "function": "?OnMessage@CCBUIPanel@@UAEHHIH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,512",
+        "push ebp",
+        "mov ebp,ecx"
+      ],
+      "cg": [
+        "mov eax,dword ptr [esp+@ADDR]",
+        "sub esp,516",
+        "cmp eax,1000"
+      ],
+      "n_truth": 137,
+      "n_cg": 137
+    },
+    {
+      "function": "?Init@CCBUIPanel@@QAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "push @ADDR",
+        "push @ADDR",
+        "mov eax,0"
+      ],
+      "cg": [
+        "push esi",
+        "mov esi,ecx",
+        "call @ADDR"
+      ],
+      "n_truth": 69,
+      "n_cg": 39
+    },
+    {
+      "function": "?UpdateButtonVisibility@CCBUIPanel@@QAEHXZ",
+      "status": "DIFF",
+      "truth": [
+        "mov al,@ADDR",
+        "push esi",
+        "test al,al"
+      ],
+      "cg": [
+        "push esi",
+        "mov esi,ecx",
+        "lea eax,dword ptr [esi+664]"
+      ],
+      "n_truth": 31,
+      "n_cg": 14
+    },
+    {
+      "function": "?RenderIfUnlocked@CCBUIPanel@@QAEHXZ",
+      "status": "DIFF",
+      "truth": [
+        "mov al,byte ptr [ecx+5308]",
+        "test al,al",
+        "jne @ADDR"
+      ],
+      "cg": [
+        "push ecx",
+        "mov al,byte ptr [ecx+5308]",
+        "test al,al"
+      ],
+      "n_truth": 5,
+      "n_cg": 9
+    },
+    {
+      "function": "?ProcessInputIfUnlocked@CCBUIPanel@@QAEHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "mov al,byte ptr [ecx+5308]",
+        "test al,al",
+        "je @ADDR"
+      ],
+      "cg": [
+        "mov al,byte ptr [ecx+5308]",
+        "test al,al",
+        "jne short $l82190"
+      ],
+      "n_truth": 11,
+      "n_cg": 13
+    },
+    {
+      "function": "?InitSlots@CCBUIPanel@@QAEHXZ",
+      "status": "DIFF",
+      "truth": [
+        "push ebp",
+        "mov ebp,esp",
+        "sub esp,16"
+      ],
+      "cg": [
+        "push esi",
+        "mov esi,ecx",
+        "push edi"
+      ],
+      "n_truth": 106,
+      "n_cg": 88
+    },
+    {
+      "function": "?InitScrollState@CCBUIPanel@@QAEHXZ",
+      "status": "DIFF",
+      "truth": [
+        "push ebp",
+        "mov ebp,esp",
+        "sub esp,16"
+      ],
+      "cg": [
+        "push esi",
+        "mov esi,ecx",
+        "push edi"
+      ],
+      "n_truth": 274,
+      "n_cg": 256
+    }
+  ],
+  "unit": "pal3/src/Misc/CCBUIPanel.cpp",
+  "cod": "/tmp/asm414/CCBUIPanel.cod",
+  "truth_functions": 22,
+  "generated_functions": 28,
+  "skip_prologue": false
+}
