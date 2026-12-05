@@ -40,7 +40,7 @@
       "name_note": "GetObjectByID 以 dword 读 0x18；相邻 0x1c 无独立成员，8B 按 int[2]。"
     },
     "0x20": {
-      "name": "m_nTodo_20",
+      "name": "m_pScriptReadCursor",
       "type": "int *",
       "source": "codegen_offset_infer | [批4 诚实化 2026-10-16] A偏移形：m_ptr_20⇒m_nTodo_20（地址后缀伪语义→诚实标记，后缀保留；零表达式/零布局改动）",
       "evidence_level": "unverified"
@@ -58,25 +58,25 @@
       "evidence_level": "unverified"
     },
     "0xa8": {
-      "name": "m_nTodo_0A8",
+      "name": "m_aScriptCommandArgs",
       "type": "int",
       "source": "binary_scan:1refs",
       "evidence_level": "unverified"
     },
     "0xdc": {
-      "name": "m_nTodo_0DC",
+      "name": "m_scriptOpParamB",
       "type": "int",
       "source": "binary_scan:2refs",
       "evidence_level": "unverified"
     },
     "0xe0": {
-      "name": "m_nTodo_0E0",
+      "name": "m_aScriptOpParams",
       "type": "void *",
       "source": "binary_scan:1refs;batch_fix:int_or_float_to_v*_LEA",
       "evidence_level": "unverified"
     },
     "0xf4": {
-      "name": "m_nTodo_0F4",
+      "name": "m_scriptCommandParams",
       "type": "unsigned char",
       "source": "A:cmp_byte_ptr_25h_confirms_byte|binary_scan:1refs",
       "evidence_level": "unverified"

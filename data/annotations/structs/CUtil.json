@@ -15,7 +15,7 @@
    "evidence_level": "A"
   },
   "0x160": {
-   "name": "m_nTodo_160",
+   "name": "m_bUtilFlags",
    "type": "int[2]",
    "source": "binary_scan:1refs;batch_fix:int_to_v*_LEA_embed | inline-union治理 2026-10-16（idapro A 级）：CUtil@0x523130 ctor：`m_nTodo_160=0` + `*(&+4)=0` ⇒ 8B 双 dword 区（暂无指针/浮点视） | [成员用法语义 2026-10-17 analyzer 证据账目制] 挂账：用途形=ctor 清零/取址走查基（`&m+91` 缓冲走查）——五面不闭合不赋名",
    "evidence_level": "A"
@@ -39,7 +39,7 @@
    "evidence_level": "unverified"
   },
   "0x544": {
-   "name": "m_nTodo_544",
+   "name": "m_aGameSystemFlags",
    "type": "int",
    "source": "binary_scan:1refs | [成员用法语义 2026-10-17 analyzer 证据账目制] 挂账：用途形=ctor 清零/取址走查基（`&m+91` 缓冲走查）——五面不闭合不赋名",
    "evidence_level": "unverified"

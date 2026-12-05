@@ -1,0 +1,3575 @@
+{
+ "generated_by": "#479+#480",
+ "command": "scan names matching _[0-9A-Fa-f]{3,}$; 499-54=445; A=20 renamed, B=332, C=93 tail",
+ "total_suffix": 499,
+ "addr_suffix_excluded": 54,
+ "total_pseudo_445": 445,
+ "buckets": {
+  "A": 40,
+  "B": 312,
+  "C": 93
+ },
+ "rows": [
+  {
+   "class": "CCBUICtrl",
+   "off": "0x4c",
+   "bucket": "A",
+   "old": "_todo_4C",
+   "new": "m_aGravityParams",
+   "reason": "≥3访问证据：CCBUICtrl_GravityDownuint_0051a2b0.json:12 `v4 = &this->m_aGravityParams[1];`; CCBUICtrl_GravityDownuint_0051a2b0.json:16 `v5 = this->m_aGravityParams[4];`; CCBUICtrl_GravityDownuint_0051a2b0.json:21 `v6 = this->m_aGravityParams[5];`"
+  },
+  {
+   "class": "CCBUICtrl",
+   "off": "0x48",
+   "bucket": "A",
+   "old": "_todo_48",
+   "new": "m_pGravityCaption",
+   "reason": "≥3访问证据：CCBUICtrl_GravityDownuint_0051a2b0.json:44 `UICaption::SetEnable((UICaption *)this->m_pGravityCaption, (int)&dword_C10D38, 0`; CCBUICtrl_UpdateCaptionsvoid_00527610.json:5 `UIWnd **p_m_pGravityCaption; // ebx`; CCBUICtrl_UpdateCaptionsvoid_00527610.json:33 `LOBYTE(this[129].m_pGravityCaption) = 1;`"
+  },
+  {
+   "class": "ScriptVM",
+   "off": "0xa8",
+   "bucket": "A",
+   "old": "m_nTodo_0A8",
+   "new": "m_aScriptCommandArgs",
+   "reason": "≥3访问证据：ScriptVM_ExecuteBlockvoid_00424c20.json:133 `v2 = *((_BYTE *)&this->m_aScriptCommandArgs + 6);`; ScriptVM_ExecuteBlockvoid_00424c20.json:193 `*((_DWORD *)&this->m_vCmdMovePos + 4) = *(&this->m_aScriptCommandArgs + 11);`; ScriptVM_ExecuteBlockvoid_00424c20.json:194 `*((_DWORD *)&this->m_vCmdMovePos + 5) = *(&this->m_aScriptCommandArgs + 12);`"
+  },
+  {
+   "class": "ScriptVM",
+   "off": "0xf4",
+   "bucket": "A",
+   "old": "m_nTodo_0F4",
+   "new": "m_scriptCommandParams",
+   "reason": "≥3访问证据：ScriptVM_ExecuteBlockvoid_00424c20.json:136 `switch ( this->m_scriptCommandParams )`; ScriptVM_ExecuteBlockvoid_00424c20.json:257 `*(&this->m_scriptCommandParams + 2));`; ScriptVM_ExecuteBlockvoid_00424c20.json:337 `if ( *((_DWORD *)&this->m_scriptCommandParams + 1) == 1 )`"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x28",
+   "bucket": "A",
+   "old": "m_nTodo_024",
+   "new": "m_pCurrentScriptRole",
+   "reason": "≥3访问证据：PalScriptMgr_UpdateScriptRolesdouble_int_int_0042b5b0.json:75 `p_DWORD = this->m_pCurrentScriptRole;`; PalScriptMgr_UpdateScriptRolesdouble_int_int_0042b5b0.json:83 `this->m_pCurrentScriptRole = p_DWORD;`; PalScriptMgr_UpdateScriptRolesdouble_int_int_0042b5b0.json:200 `this->m_pCurrentScriptRole = v29;`（后缀024≠偏移；实际0x28，0x24是m_pPopScript）"
+  },
+  {
+   "class": "UI3DModelNode",
+   "off": "0xf0",
+   "bucket": "A",
+   "old": "m_nTodo_0F0",
+   "new": "m_pModelInterface",
+   "reason": "≥3访问证据：UI3DModelNode_ResetMatrixint_004b7560.json:3 `int m_pModelInterface; // ecx`; UI3DModelNode_ResetMatrixint_004b7560.json:5 `m_pModelInterface = this->m_pModelInterface;`; UI3DModelNode_ResetMatrixint_004b7560.json:6 `if ( m_pModelInterface )`"
+  },
+  {
+   "class": "Scene",
+   "off": "0x78650",
+   "bucket": "A",
+   "old": "m_nTodo_78650",
+   "new": "m_pNoteMapVisNode",
+   "reason": "≥3访问证据：Scene_Resetvoid_0041f6f0.json:15 `this->m_pNoteMapVisNode = 0;`; Scene_ProcessNoteMapint_004200a0.json:4 `gbVisNode *m_pNoteMapVisNode; // ecx`; Scene_ProcessNoteMapint_004200a0.json:11 `m_pNoteMapVisNode = (gbVisNode *)this->m_pNoteMapVisNode;`"
+  },
+  {
+   "class": "ScriptVM",
+   "off": "0x20",
+   "bucket": "A",
+   "old": "m_nTodo_20",
+   "new": "m_pScriptReadCursor",
+   "reason": "≥3访问证据：ScriptVM_GetStringvoid_0042fb60.json:10 `int *m_pScriptReadCursor; // eax`; ScriptVM_GetStringvoid_0042fb60.json:33 `m_pScriptReadCursor = this->m_pScriptReadCursor;`; ScriptVM_GetStringvoid_0042fb60.json:34 `if ( (unsigned int)m_pScriptReadCursor >= *((_DWORD *)&this->m_pScriptReadCursor`"
+  },
+  {
+   "class": "RenderTarget",
+   "off": "0x28",
+   "bucket": "A",
+   "old": "m_nTodo_028",
+   "new": "m_aNpcParticles",
+   "reason": "≥3访问证据：RenderTarget_RenderWithEffectsvoid_0048eb40.json:4 `UIParticle *p_m_aNpcParticles; // esi`; RenderTarget_RenderWithEffectsvoid_0048eb40.json:29 `p_m_aNpcParticles = (UIParticle *)&this[1535].m_aNpcParticles;`; RenderTarget_RenderWithEffectsvoid_0048eb40.json:31 `v22 = (UIParticle *)&this[1535].m_aNpcParticles;`"
+  },
+  {
+   "class": "RenderTarget",
+   "off": "0x3c",
+   "bucket": "A",
+   "old": "m_nTodo_03C",
+   "new": "m_npcListBox",
+   "reason": "≥3访问证据：RenderTarget_InitNPCPanelvoid_004870c0.json:5 `sub_43E120((UIListBox *)&this[1235].m_npcListBox);`; RenderTarget_OnRenderint_0048f3a0.json:20 `int *p_m_npcListBox; // edi`; RenderTarget_OnRenderint_0048f3a0.json:337 `if ( v53 >= UIListBox::GetItemData((UIListBox *)&this[1235].m_npcListBox) )`"
+  },
+  {
+   "class": "RenderTarget",
+   "off": "0x2c",
+   "bucket": "A",
+   "old": "m_nTodo_02C",
+   "new": "m_npcDialogListBox",
+   "reason": "≥3访问证据：RenderTarget_InitNPCPanelvoid_004870c0.json:7 `sub_43E120((UIListBox *)&this[1223].m_npcDialogListBox);`; RenderTarget_InitNPCPanelvoid_004870c0.json:24 `UIFrameContainer::~UIFrameContainer((UIFrameContainer *)&this[275].m_npcDialogLi`; RenderTarget_InitNPCPanelvoid_004870c0.json:35 `UIFrameContainer::~UIFrameContainer((UIFrameContainer *)&this[258].m_npcDialogLi`"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x2c2c",
+   "bucket": "A",
+   "old": "m_nTodo_11308",
+   "new": "m_pLowerBigMapPanel",
+   "reason": "≥3访问证据：UIScenePanel_CreateSettingsUIvoid_0044c120.json:15 `unsigned int m_pLowerBigMapPanel; // eax`; UIScenePanel_CreateSettingsUIvoid_0044c120.json:144 `m_pLowerBigMapPanel = this->m_pLowerBigMapPanel;`; UIScenePanel_CreateSettingsUIvoid_0044c120.json:149 `(*(void (__thiscall **)(unsigned int *, _DWORD, int *, UIScenePanel *))(m_pLower`"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x2b6c",
+   "bucket": "A",
+   "old": "m_nTodo_11116",
+   "new": "m_pUpperBigMapPanel",
+   "reason": "≥3访问证据：UIScenePanel_CreateSettingsUIvoid_0044c120.json:13 `unsigned int m_pUpperBigMapPanel; // edx`; UIScenePanel_CreateSettingsUIvoid_0044c120.json:125 `m_pUpperBigMapPanel = this->m_pUpperBigMapPanel;`; UIScenePanel_CreateSettingsUIvoid_0044c120.json:130 `(*(void (__thiscall **)(unsigned int *, _DWORD, int *, UIScenePanel *))(m_pUpper`"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0xd4",
+   "bucket": "A",
+   "old": "m_pTodo_84",
+   "new": "m_pScriptRoleSource",
+   "reason": "≥3访问证据：PalScriptMgr_UpdateScriptRolesdouble_int_int_0042b5b0.json:101 `*(_DWORD *)&this->m_pScriptRoleSource = *(_DWORD *)(LODWORD(thisa) + 40);`; PalScriptMgr_UpdateScriptRolesdouble_int_int_0042b5b0.json:217 `this->m_pCurrentScriptRole = *(_DWORD *)&this->m_pScriptRoleSource;`; PalScriptMgr_UpdateScriptRolesdouble_int_int_0042b5b0.json:339 `this->m_pCurrentScriptRole = *(_DWORD *)&this->m_pScriptRoleSource;`"
+  },
+  {
+   "class": "UI3DModelNode",
+   "off": "0xf4",
+   "bucket": "A",
+   "old": "m_nTodo_0F4",
+   "new": "m_nModelRenderMode",
+   "reason": "≥3访问证据：UI3DModelNode_Rendervoid_004b7650.json:7 `int m_nModelRenderMode; // ecx`; UI3DModelNode_Rendervoid_004b7650.json:38 `m_nModelRenderMode = this->m_nModelRenderMode;`; UI3DModelNode_Rendervoid_004b7650.json:43 `switch ( m_nModelRenderMode )`"
+  },
+  {
+   "class": "UIRoleDialog",
+   "off": "0x1c8",
+   "bucket": "A",
+   "old": "_todo_1c8",
+   "new": "m_pRoleInfoContainer",
+   "reason": "≥3访问证据：UIRoleDialog_UIRoleDialogvoid_004a12f0.json:6 `ResetContainerState((UIWnd *)this->m_pRoleInfoContainer);`; UIRoleDialog_UIRoleDialogvoid_004a12f0.json:7 `*(_DWORD *)&this->m_pRoleInfoContainer[152] = 90;`; UIRoleDialog_UIRoleDialogvoid_004a12f0.json:8 `*(_DWORD *)&this->m_pRoleInfoContainer[156] = 26;`"
+  },
+  {
+   "class": "UIRoleDialog",
+   "off": "0x130",
+   "bucket": "A",
+   "old": "_todo_130",
+   "new": "m_pRoleInfoFrame",
+   "reason": "≥3访问证据：UIRoleDialog_UIRoleDialogvoid_004a12f0.json:5 `ResetContainerState((UIWnd *)this->m_pRoleInfoFrame);`; UIRoleDialog_Updateint_int_004a1aa0.json:37 `(**(void (__thiscall ***)(char *, int))this->m_pRoleInfoFrame)(this->m_pRoleInfo`; UIRoleDialog_Updateint_int_004a1aa0.json:51 `(**(void (__thiscall ***)(char *, int))this->m_pRoleInfoFrame)(this->m_pRoleInfo`"
+  },
+  {
+   "class": "UIRoleDialog",
+   "off": "0x3d0",
+   "bucket": "A",
+   "old": "_todo_3d0",
+   "new": "m_pRoleNameCaption",
+   "reason": "≥3访问证据：UIRoleDialog_OnMessageint_uint_int_004a1d10.json:42 `this->m_pRoleNameCaption[100] = 0;`; UIRoleDialog_Updateint_int_004a1aa0.json:53 `(**(void (__thiscall ***)(char *, int))this->m_pRoleNameCaption)(this->m_pRoleNa`; UIRoleDialog_Updateint_int_004a1aa0.json:55 `this->m_pRoleNameCaption[100] = 1;`"
+  },
+  {
+   "class": "Scene",
+   "off": "0x78658",
+   "bucket": "A",
+   "old": "m_nTodo_78658",
+   "new": "m_bNoteMapVisNodeAdded",
+   "reason": "≥3访问证据：Scene_Resetvoid_0041f6f0.json:16 `this->m_bNoteMapVisNodeAdded = 0;`; Scene_AddVisNodevoid_00421830.json:6 `if ( m_geomnode && !this->m_bNoteMapVisNodeAdded )`; Scene_AddVisNodevoid_00421830.json:8 `this->m_bNoteMapVisNodeAdded = 1;`"
+  },
+  {
+   "class": "UIScene",
+   "off": "0xb4",
+   "bucket": "A",
+   "old": "m_nFieldD0",
+   "new": "m_cameraOffsetTable",
+   "reason": "≥3访问证据：UIScene_Rendervoid_0043cdf0.json:133 `v25 = *(&this->m_cameraOffsetTable + this->m_nRectX);`; UIScene_ResetCameraOffsetvoid_00535ba0.json:9 `this->m_cameraOffsetTable = LODWORD(this->m_fAngle);`; UIScene_SetFirstShowint_00442060.json:15 `this->m_cameraOffsetTable = (int)v5;`"
+  },
+  {
+   "class": "CUtil",
+   "off": "0x160",
+   "bucket": "A",
+   "old": "m_nTodo_160",
+   "new": "m_bUtilFlags",
+   "reason": "B→A（类内访问+类型/布局）：CUtil_CUtilvoid_00523130.json:14; CUtil_CUtilvoid_00523130.json:15"
+  },
+  {
+   "class": "CUtil",
+   "off": "0x540",
+   "bucket": "B",
+   "old": "m_nTodo_540",
+   "new": "m_nTodo_540",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CUtil",
+   "off": "0x544",
+   "bucket": "A",
+   "old": "m_nTodo_544",
+   "new": "m_aGameSystemFlags",
+   "reason": "B→A（类内访问+类型/布局）：CUtil_InitGameSystemsvoid_005232b0.json:45; CUtil_InitGameSystemsvoid_005232b0.json:46"
+  },
+  {
+   "class": "CUtil",
+   "off": "0x005230f0",
+   "bucket": "B",
+   "old": "CUtil_005230f0",
+   "new": "CUtil_005230f0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CUtil",
+   "off": "0x00523b90",
+   "bucket": "B",
+   "old": "sub_523B90",
+   "new": "sub_523B90",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "OpenSceneFile",
+   "off": "0x00401f40",
+   "bucket": "B",
+   "old": "OpenSceneFile_00401f40",
+   "new": "OpenSceneFile_00401f40",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UICursor",
+   "off": "0x00541dd9",
+   "bucket": "B",
+   "old": "_todo_1DD9",
+   "new": "_todo_1DD9",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UICursor",
+   "off": "0x00541f13",
+   "bucket": "B",
+   "old": "_todo_541F13",
+   "new": "_todo_541F13",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "Actor",
+   "off": "0x0053b700",
+   "bucket": "B",
+   "old": "CopyConstruct_290",
+   "new": "CopyConstruct_290",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "Actor",
+   "off": "0x004b72c0",
+   "bucket": "B",
+   "old": "_todo_004B72C0",
+   "new": "_todo_004B72C0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "Actor",
+   "off": "0x0053db10",
+   "bucket": "B",
+   "old": "Method_DB10",
+   "new": "Method_DB10",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "Actor",
+   "off": "0x00532a20",
+   "bucket": "B",
+   "old": "_todo_00532A20",
+   "new": "_todo_00532A20",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "Actor",
+   "off": "0x0053d390",
+   "bucket": "B",
+   "old": "Method_D390",
+   "new": "Method_D390",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "Actor",
+   "off": "0x004b73e0",
+   "bucket": "B",
+   "old": "_todo_004B73E0",
+   "new": "_todo_004B73E0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PlayerAtts",
+   "off": "0xc0",
+   "bucket": "B",
+   "old": "m_nTodo_0C0",
+   "new": "m_nTodo_0C0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PlayerAtts",
+   "off": "0xc4",
+   "bucket": "B",
+   "old": "m_nTodo_0C4",
+   "new": "m_nTodo_0C4",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PlayerAtts",
+   "off": "0xcc",
+   "bucket": "B",
+   "old": "m_nTodo_0CC",
+   "new": "m_nTodo_0CC",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CEffSParticle",
+   "off": "0x004d58d0",
+   "bucket": "B",
+   "old": "GetEditorTaskDescription_58d0",
+   "new": "GetEditorTaskDescription_58d0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CEffSParticle",
+   "off": "0x004d5850",
+   "bucket": "B",
+   "old": "UpdateFrame_4d4fc0",
+   "new": "UpdateFrame_4d4fc0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystemData",
+   "off": "0x8d8",
+   "bucket": "B",
+   "old": "m_nTodo_8D8",
+   "new": "m_nTodo_8D8",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystemData",
+   "off": "0x8dc",
+   "bucket": "B",
+   "old": "m_nTodo_8DC",
+   "new": "m_nTodo_8DC",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystemData",
+   "off": "0x8e0",
+   "bucket": "B",
+   "old": "m_nTodo_8E0",
+   "new": "m_nTodo_8E0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystemData",
+   "off": "0x8e4",
+   "bucket": "B",
+   "old": "m_nTodo_8E4",
+   "new": "m_nTodo_8E4",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystemData",
+   "off": "0x8e8",
+   "bucket": "B",
+   "old": "m_nTodo_8E8",
+   "new": "m_nTodo_8E8",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystemData",
+   "off": "0x8ec",
+   "bucket": "B",
+   "old": "m_nTodo_8EC",
+   "new": "m_nTodo_8EC",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystemData",
+   "off": "0x8f0",
+   "bucket": "B",
+   "old": "m_nTodo_8F0",
+   "new": "m_nTodo_8F0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystemData",
+   "off": "0x8f4",
+   "bucket": "B",
+   "old": "m_nTodo_8F4",
+   "new": "m_nTodo_8F4",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystemData",
+   "off": "0x8f8",
+   "bucket": "B",
+   "old": "m_nTodo_8F8",
+   "new": "m_nTodo_8F8",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystemData",
+   "off": "0x8fc",
+   "bucket": "B",
+   "old": "m_nTodo_8FC",
+   "new": "m_nTodo_8FC",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystemData",
+   "off": "0x900",
+   "bucket": "B",
+   "old": "m_nTodo_900",
+   "new": "m_nTodo_900",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystemData",
+   "off": "0xbd4",
+   "bucket": "B",
+   "old": "m_nTodo_D8BEEC",
+   "new": "m_nTodo_D8BEEC",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystemData",
+   "off": "0xd68",
+   "bucket": "B",
+   "old": "m_nField_D68",
+   "new": "m_nField_D68",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystemData",
+   "off": "0xd88",
+   "bucket": "B",
+   "old": "m_nField_D88",
+   "new": "m_nField_D88",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystemData",
+   "off": "0xda8",
+   "bucket": "B",
+   "old": "m_nField_DA8",
+   "new": "m_nField_DA8",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystemData",
+   "off": "0xfb0",
+   "bucket": "B",
+   "old": "m_nTodo_FB0",
+   "new": "m_nTodo_FB0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystemData",
+   "off": "0x1004",
+   "bucket": "B",
+   "old": "m_nTodo_1004",
+   "new": "m_nTodo_1004",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystemData",
+   "off": "0x1008",
+   "bucket": "B",
+   "old": "m_nTodo_1008",
+   "new": "m_nTodo_1008",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "RoleCamera",
+   "off": "0x1f4",
+   "bucket": "B",
+   "old": "m_nTodo_1F4",
+   "new": "m_nTodo_1F4",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "RoleCamera",
+   "off": "0x1d4",
+   "bucket": "B",
+   "old": "m_nTodo_1D4",
+   "new": "m_nTodo_1D4",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "RoleCamera",
+   "off": "0x1e0",
+   "bucket": "B",
+   "old": "m_nTodo_1E0",
+   "new": "m_nTodo_1E0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "RoleCamera",
+   "off": "0x1e4",
+   "bucket": "B",
+   "old": "m_nTodo_1E4",
+   "new": "m_nTodo_1E4",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "RoleCamera",
+   "off": "0x1e8",
+   "bucket": "B",
+   "old": "m_nTodo_1E8",
+   "new": "m_nTodo_1E8",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x64",
+   "bucket": "B",
+   "old": "m_nTodo_060",
+   "new": "m_nTodo_060",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x68",
+   "bucket": "B",
+   "old": "m_nTodo_064",
+   "new": "m_nTodo_064",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x6c",
+   "bucket": "B",
+   "old": "m_nTodo_068",
+   "new": "m_nTodo_068",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x70",
+   "bucket": "B",
+   "old": "m_nTodo_06C",
+   "new": "m_nTodo_06C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x74",
+   "bucket": "B",
+   "old": "m_nTodo_070",
+   "new": "m_nTodo_070",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x78",
+   "bucket": "B",
+   "old": "m_nTodo_074",
+   "new": "m_nTodo_074",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x7c",
+   "bucket": "B",
+   "old": "m_nTodo_078",
+   "new": "m_nTodo_078",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x80",
+   "bucket": "B",
+   "old": "m_nTodo_07C",
+   "new": "m_nTodo_07C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0xcc",
+   "bucket": "B",
+   "old": "m_nTodo_0C8",
+   "new": "m_nTodo_0C8",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0xf9",
+   "bucket": "B",
+   "old": "m_nTodo_0F5",
+   "new": "m_nTodo_0F5",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0xfb",
+   "bucket": "B",
+   "old": "m_nTodo_0F7",
+   "new": "m_nTodo_0F7",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x11c",
+   "bucket": "B",
+   "old": "m_nField_0118",
+   "new": "m_nField_0118",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x11e",
+   "bucket": "B",
+   "old": "m_nTodo_11A",
+   "new": "m_nTodo_11A",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x120",
+   "bucket": "B",
+   "old": "m_nTodo_11C",
+   "new": "m_nTodo_11C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x16c",
+   "bucket": "B",
+   "old": "m_nField_0168",
+   "new": "m_nField_0168",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x1a8",
+   "bucket": "B",
+   "old": "m_nField_01A4",
+   "new": "m_nField_01A4",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x27c",
+   "bucket": "B",
+   "old": "m_nTodo_278",
+   "new": "m_nTodo_278",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x318",
+   "bucket": "B",
+   "old": "m_pTodo_318",
+   "new": "m_pTodo_318",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x370",
+   "bucket": "B",
+   "old": "m_pTodo_370",
+   "new": "m_pTodo_370",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x778",
+   "bucket": "B",
+   "old": "m_nTodo_774",
+   "new": "m_nTodo_774",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x7d4",
+   "bucket": "B",
+   "old": "m_nField_07D0",
+   "new": "m_nField_07D0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x940",
+   "bucket": "B",
+   "old": "m_nTodo_93C",
+   "new": "m_nTodo_93C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x970",
+   "bucket": "B",
+   "old": "m_nField_096C",
+   "new": "m_nField_096C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0xb40",
+   "bucket": "B",
+   "old": "m_nField_0B3C",
+   "new": "m_nField_0B3C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0xb78",
+   "bucket": "B",
+   "old": "m_nField_0B74",
+   "new": "m_nField_0B74",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0xc08",
+   "bucket": "B",
+   "old": "m_nField_0C04",
+   "new": "m_nField_0C04",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0xc68",
+   "bucket": "B",
+   "old": "m_nField_0C64",
+   "new": "m_nField_0C64",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0xc74",
+   "bucket": "B",
+   "old": "m_nField_0C70",
+   "new": "m_nField_0C70",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0xcd4",
+   "bucket": "B",
+   "old": "m_pTodo_CD4",
+   "new": "m_pTodo_CD4",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0xcd8",
+   "bucket": "B",
+   "old": "m_nField_CD4",
+   "new": "m_nField_CD4",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0xced",
+   "bucket": "B",
+   "old": "m_nTodo_CE9",
+   "new": "m_nTodo_CE9",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0xe74",
+   "bucket": "A",
+   "old": "m_nField_0E70",
+   "new": "m_scriptRecordBase",
+   "reason": "B→A（类内访问+类型/布局）：PalScriptMgr_ExecuteFramefloat_0042f460.json:177; PalScriptMgr_ExecuteOpcodevoid_0042ebe0.json:376"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x13b0",
+   "bucket": "B",
+   "old": "m_nField_13AC",
+   "new": "m_nField_13AC",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x146c",
+   "bucket": "B",
+   "old": "m_nField_1468",
+   "new": "m_nField_1468",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x1494",
+   "bucket": "B",
+   "old": "m_nField_1490",
+   "new": "m_nField_1490",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x1568",
+   "bucket": "B",
+   "old": "m_nField_1564",
+   "new": "m_nField_1564",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x1600",
+   "bucket": "B",
+   "old": "m_nField_15FC",
+   "new": "m_nField_15FC",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x162c",
+   "bucket": "B",
+   "old": "m_nField_1628",
+   "new": "m_nField_1628",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x1b14",
+   "bucket": "B",
+   "old": "m_nField_1B10",
+   "new": "m_nField_1B10",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x1b64",
+   "bucket": "B",
+   "old": "m_nField_1B60",
+   "new": "m_nField_1B60",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x1c10",
+   "bucket": "B",
+   "old": "m_nField_1C0C",
+   "new": "m_nField_1C0C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x1d98",
+   "bucket": "A",
+   "old": "m_nField_1D94",
+   "new": "m_aTileScriptRecords",
+   "reason": "B→A（类内访问+类型/布局）：PalScriptMgr_CheckTileScriptvoid_float_char_00420b40.json:11; PalScriptMgr_CheckTileScriptvoid_float_char_00420b40.json:12; PalScriptMgr_CheckTileScriptvoid_float_char_00420b40.json:14"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x250c",
+   "bucket": "B",
+   "old": "m_pTodo_250C",
+   "new": "m_pTodo_250C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptMgr",
+   "off": "0x2510",
+   "bucket": "B",
+   "old": "m_pTodo_2510",
+   "new": "m_pTodo_2510",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "Object",
+   "off": "0x00411bb0",
+   "bucket": "B",
+   "old": "slot_unk_1bb0",
+   "new": "slot_unk_1bb0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "Object",
+   "off": "0x00411b80",
+   "bucket": "B",
+   "old": "slot_unk_1b80",
+   "new": "slot_unk_1b80",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CEffGroupNode",
+   "off": "0x60",
+   "bucket": "B",
+   "old": "m_nTodo_060",
+   "new": "m_nTodo_060",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CEffGroupNode",
+   "off": "0x64",
+   "bucket": "B",
+   "old": "m_nTodo_064",
+   "new": "m_nTodo_064",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CEffGroupNode",
+   "off": "0x68",
+   "bucket": "B",
+   "old": "m_nTodo_068",
+   "new": "m_nTodo_068",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CEffGroupNode",
+   "off": "0x6c",
+   "bucket": "B",
+   "old": "m_nTodo_06C",
+   "new": "m_nTodo_06C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CEffGroupNode",
+   "off": "0x70",
+   "bucket": "B",
+   "old": "m_nTodo_070",
+   "new": "m_nTodo_070",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CEffgbParticle",
+   "off": "0x004c88b0",
+   "bucket": "B",
+   "old": "_todo_88B0",
+   "new": "_todo_88B0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CEffgbParticle",
+   "off": "0x004c9530",
+   "bucket": "B",
+   "old": "UpdateFrame_4c8bf0",
+   "new": "UpdateFrame_4c8bf0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CEffShock",
+   "off": "0x004d3280",
+   "bucket": "B",
+   "old": "GetEditorTaskDescription_3280",
+   "new": "GetEditorTaskDescription_3280",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "gbGfxManager",
+   "off": "0x00010000",
+   "bucket": "B",
+   "old": "_todo_010000",
+   "new": "_todo_010000",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UICaption",
+   "off": "0x00450670",
+   "bucket": "B",
+   "old": "_todo_0670",
+   "new": "_todo_0670",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "WeatherEffectNode",
+   "off": "0x005420b4",
+   "bucket": "B",
+   "old": "GetBoundSphere_5420b4",
+   "new": "GetBoundSphere_5420b4",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "WeatherEffectNode",
+   "off": "0x005420c6",
+   "bucket": "B",
+   "old": "Update_5420c6",
+   "new": "Update_5420c6",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CLoad3DS",
+   "off": "0x18",
+   "bucket": "B",
+   "old": "m_nTodo_018",
+   "new": "m_nTodo_018",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CLoad3DS",
+   "off": "0x1c",
+   "bucket": "B",
+   "old": "m_nTodo_01C",
+   "new": "m_nTodo_01C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CLoad3DS",
+   "off": "0x20",
+   "bucket": "B",
+   "old": "m_nTodo_020",
+   "new": "m_nTodo_020",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "NPC",
+   "off": "0x24",
+   "bucket": "A",
+   "old": "m_nTodo_024",
+   "new": "m_nNpcFlags",
+   "reason": "B→A（类内访问+类型/布局）：NPC_SaveToStreamint_0040f950.json:20; NPC_LoadFromStreamint_0040f9e0.json:81"
+  },
+  {
+   "class": "NPC",
+   "off": "0xe0",
+   "bucket": "B",
+   "old": "m_nTodo_0E0",
+   "new": "m_nTodo_0E0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CameraCtrl",
+   "off": "0x2bc",
+   "bucket": "B",
+   "old": "m_nTodo_2BC",
+   "new": "m_nTodo_2BC",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CameraCtrl",
+   "off": "0x1d0",
+   "bucket": "B",
+   "old": "m_nTodo_1D0",
+   "new": "m_nTodo_1D0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CameraCtrl",
+   "off": "0x0041cbc0",
+   "bucket": "B",
+   "old": "_nearby_41cbc0",
+   "new": "_nearby_41cbc0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CCBCamControl",
+   "off": "0x004eb720",
+   "bucket": "B",
+   "old": "GetData_B720",
+   "new": "GetData_B720",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CCBCamControl",
+   "off": "0x004eb8d0",
+   "bucket": "B",
+   "old": "GetData_B8D0",
+   "new": "GetData_B8D0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UITitle_BBTY",
+   "off": "0x00452570",
+   "bucket": "B",
+   "old": "_nearby_452570",
+   "new": "_nearby_452570",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystem",
+   "off": "0x14",
+   "bucket": "B",
+   "old": "m_nTodo_014",
+   "new": "m_nTodo_014",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystem",
+   "off": "0x18",
+   "bucket": "B",
+   "old": "m_nTodo_018",
+   "new": "m_nTodo_018",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystem",
+   "off": "0x1c",
+   "bucket": "B",
+   "old": "m_nTodo_01C",
+   "new": "m_nTodo_01C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystem",
+   "off": "0x20",
+   "bucket": "B",
+   "old": "m_nTodo_020",
+   "new": "m_nTodo_020",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystem",
+   "off": "0x5bc",
+   "bucket": "B",
+   "old": "m_nTodo_5BC",
+   "new": "m_nTodo_5BC",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystem",
+   "off": "0x5c0",
+   "bucket": "B",
+   "old": "m_nTodo_5C0",
+   "new": "m_nTodo_5C0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystem",
+   "off": "0x5c4",
+   "bucket": "B",
+   "old": "m_nTodo_5C4",
+   "new": "m_nTodo_5C4",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystem",
+   "off": "0xb0",
+   "bucket": "B",
+   "old": "m_nTodo_0B0",
+   "new": "m_nTodo_0B0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystem",
+   "off": "0xc8",
+   "bucket": "B",
+   "old": "m_nTodo_0C8",
+   "new": "m_nTodo_0C8",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystem",
+   "off": "0xd0",
+   "bucket": "B",
+   "old": "m_nTodo_0D0",
+   "new": "m_nTodo_0D0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystem",
+   "off": "0x10c",
+   "bucket": "B",
+   "old": "m_nTodo_10C",
+   "new": "m_nTodo_10C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystem",
+   "off": "0x1c0",
+   "bucket": "B",
+   "old": "m_nTodo_1C0",
+   "new": "m_nTodo_1C0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystem",
+   "off": "0x27c",
+   "bucket": "B",
+   "old": "m_nTodo_27C",
+   "new": "m_nTodo_27C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystem",
+   "off": "0x43c",
+   "bucket": "B",
+   "old": "m_nTodo_43C",
+   "new": "m_nTodo_43C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptSystem",
+   "off": "0x56c",
+   "bucket": "B",
+   "old": "m_nTodo_56C",
+   "new": "m_nTodo_56C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "Camera",
+   "off": "0x2c",
+   "bucket": "A",
+   "old": "m_nTodo_02C",
+   "new": "m_uiElementPosY",
+   "reason": "B→A（类内访问+类型/布局）：Camera_InitUIElementsvoid_0052beb0.json:28; Camera_InitUIElementsvoid_0052beb0.json:93; Camera_InitUIElementsvoid_0052beb0.json:171"
+  },
+  {
+   "class": "UIItem",
+   "off": "0x4c",
+   "bucket": "B",
+   "old": "m_nTodo_04C",
+   "new": "m_nTodo_04C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIItem",
+   "off": "0x50",
+   "bucket": "B",
+   "old": "m_nTodo_050",
+   "new": "m_nTodo_050",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIItem",
+   "off": "0x54",
+   "bucket": "B",
+   "old": "m_nTodo_054",
+   "new": "m_nTodo_054",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIItem",
+   "off": "0x58",
+   "bucket": "B",
+   "old": "m_nTodo_058",
+   "new": "m_nTodo_058",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIItem",
+   "off": "0x5c",
+   "bucket": "B",
+   "old": "m_nTodo_05C",
+   "new": "m_nTodo_05C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CCBAI",
+   "off": "0xe08",
+   "bucket": "B",
+   "old": "m_nTodo_E08",
+   "new": "m_nTodo_E08",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UISceneMap",
+   "off": "0x00529c80",
+   "bucket": "B",
+   "old": "Render_529c80",
+   "new": "Render_529c80",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "Logger",
+   "off": "0x12f8",
+   "bucket": "B",
+   "old": "m_nTodo_12F8",
+   "new": "m_nTodo_12F8",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptSlotStateOverlay",
+   "off": "0x1d0",
+   "bucket": "B",
+   "old": "_todo_35c",
+   "new": "_todo_35c",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptSlotStateOverlay",
+   "off": "0x1d4",
+   "bucket": "B",
+   "old": "_todo_360",
+   "new": "_todo_360",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptSlotStateOverlay",
+   "off": "0x1e0",
+   "bucket": "B",
+   "old": "_todo_36c",
+   "new": "_todo_36c",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScriptSlotStateOverlay",
+   "off": "0x35c",
+   "bucket": "B",
+   "old": "_todo_4e8",
+   "new": "_todo_4e8",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ARC_RoleAtt",
+   "off": "0x6",
+   "bucket": "B",
+   "old": "_todo_006",
+   "new": "_todo_006",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ARC_RoleAtt",
+   "off": "0x48",
+   "bucket": "B",
+   "old": "_todo_048",
+   "new": "_todo_048",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ARC_RoleAtt",
+   "off": "0x4c",
+   "bucket": "B",
+   "old": "_todo_04c",
+   "new": "_todo_04c",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ARC_RoleAtt",
+   "off": "0x50",
+   "bucket": "B",
+   "old": "_todo_050",
+   "new": "_todo_050",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ARC_RoleAtt",
+   "off": "0x54",
+   "bucket": "B",
+   "old": "_todo_054",
+   "new": "_todo_054",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ARC_RoleAtt",
+   "off": "0x58",
+   "bucket": "B",
+   "old": "_todo_058",
+   "new": "_todo_058",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ARC_RoleAtt",
+   "off": "0x5c",
+   "bucket": "B",
+   "old": "_todo_05c",
+   "new": "_todo_05c",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ARC_RoleAtt",
+   "off": "0x60",
+   "bucket": "B",
+   "old": "_todo_060",
+   "new": "_todo_060",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ARC_RoleAtt",
+   "off": "0x64",
+   "bucket": "B",
+   "old": "_todo_064",
+   "new": "_todo_064",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ARC_RoleAtt",
+   "off": "0x68",
+   "bucket": "B",
+   "old": "_todo_068",
+   "new": "_todo_068",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ARC_RoleAtt",
+   "off": "0x6c",
+   "bucket": "B",
+   "old": "_todo_06c",
+   "new": "_todo_06c",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ARC_RoleAtt",
+   "off": "0x70",
+   "bucket": "B",
+   "old": "_todo_070",
+   "new": "_todo_070",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ARC_RoleAtt",
+   "off": "0x74",
+   "bucket": "B",
+   "old": "_todo_074",
+   "new": "_todo_074",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ARC_RoleAtt",
+   "off": "0x130",
+   "bucket": "B",
+   "old": "_todo_130",
+   "new": "_todo_130",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ARC_RoleAtt",
+   "off": "0x1c8",
+   "bucket": "B",
+   "old": "_todo_1c8",
+   "new": "_todo_1c8",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ARC_RoleAtt",
+   "off": "0x224",
+   "bucket": "B",
+   "old": "_todo_224",
+   "new": "_todo_224",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CCBStage",
+   "off": "0x94",
+   "bucket": "B",
+   "old": "m_nTodo_094",
+   "new": "m_nTodo_094",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CCBStage",
+   "off": "0x004feef0",
+   "bucket": "B",
+   "old": "sub_4FEEF0",
+   "new": "sub_4FEEF0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagFormationSceneState",
+   "off": "0x1d0",
+   "bucket": "B",
+   "old": "_todo_35c",
+   "new": "_todo_35c",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagFormationSceneState",
+   "off": "0x1d4",
+   "bucket": "B",
+   "old": "_todo_360",
+   "new": "_todo_360",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagFormationSceneState",
+   "off": "0x1e0",
+   "bucket": "B",
+   "old": "_todo_36c",
+   "new": "_todo_36c",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagFormationSceneState",
+   "off": "0x35c",
+   "bucket": "B",
+   "old": "_todo_4e8",
+   "new": "_todo_4e8",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagPartyInitView",
+   "off": "0x0",
+   "bucket": "B",
+   "old": "_gap_50814",
+   "new": "_gap_50814",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CCBUICtrl",
+   "off": "0x004e3d90",
+   "bucket": "B",
+   "old": "InitUI_4E3D90",
+   "new": "InitUI_4E3D90",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "SceneObj",
+   "off": "0x004530c0",
+   "bucket": "B",
+   "old": "_init_4530c0",
+   "new": "_init_4530c0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "GeomNode",
+   "off": "0x100",
+   "bucket": "B",
+   "old": "m_nTodo_100",
+   "new": "m_nTodo_100",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "Scene",
+   "off": "0x8c",
+   "bucket": "B",
+   "old": "m_aabb",
+   "new": "m_aabb",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "Scene",
+   "off": "0x7865c",
+   "bucket": "B",
+   "old": "m_nTodo_7865c",
+   "new": "m_nTodo_7865c",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "Scene",
+   "off": "0x78660",
+   "bucket": "B",
+   "old": "m_nTodo_78660",
+   "new": "m_nTodo_78660",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "String",
+   "off": "0xc",
+   "bucket": "B",
+   "old": "_gap_000",
+   "new": "_gap_000",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "EffectInfo",
+   "off": "0xc",
+   "bucket": "B",
+   "old": "_bbb",
+   "new": "_bbb",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIRoleSelectDialog",
+   "off": "0x1b0",
+   "bucket": "B",
+   "old": "m_face",
+   "new": "m_face",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x15c",
+   "bucket": "B",
+   "old": "m_nTodo_15C",
+   "new": "m_nTodo_15C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x160",
+   "bucket": "B",
+   "old": "m_nTodo_160",
+   "new": "m_nTodo_160",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x168",
+   "bucket": "B",
+   "old": "m_Static_360",
+   "new": "m_Static_360",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x204",
+   "bucket": "B",
+   "old": "m_nTodo_204",
+   "new": "m_nTodo_204",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x13e0",
+   "bucket": "B",
+   "old": "m_nTodo_13E0",
+   "new": "m_nTodo_13E0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x20e0",
+   "bucket": "B",
+   "old": "m_nTodo_20E0",
+   "new": "m_nTodo_20E0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x2900",
+   "bucket": "B",
+   "old": "m_Static_10496",
+   "new": "m_Static_10496",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x2998",
+   "bucket": "B",
+   "old": "m_Static_10648",
+   "new": "m_Static_10648",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x2a30",
+   "bucket": "B",
+   "old": "m_Static_10800",
+   "new": "m_Static_10800",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x2ac8",
+   "bucket": "A",
+   "old": "m_Static_10952",
+   "new": "m_settingsBackButton",
+   "reason": "B→A（类内访问+类型/布局）：UIScenePanel_CreateSettingsUIvoid_0044c120.json:116; UIScenePanel_CreateSettingsUIvoid_0044c120.json:123; UIScenePanel_CreateSettingsUIvoid_0044c120.json:128"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x2b60",
+   "bucket": "A",
+   "old": "m_nTodo_2B60",
+   "new": "m_bAnimationStateDirty",
+   "reason": "B→A（类内访问+类型/布局）：UIScenePanel_CreateSettingsUIvoid_0044c120.json:309; UIScenePanel_UpdateAnimationfloat_0044c8a0.json:18"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x2b64",
+   "bucket": "B",
+   "old": "m_nTodo_2B64",
+   "new": "m_nTodo_2B64",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x2c08",
+   "bucket": "B",
+   "old": "m_nTodo_2C08",
+   "new": "m_nTodo_2C08",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x2c0c",
+   "bucket": "B",
+   "old": "m_nTodo_2C0C",
+   "new": "m_nTodo_2C0C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x2c10",
+   "bucket": "B",
+   "old": "m_nTodo_2C10",
+   "new": "m_nTodo_2C10",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x2c14",
+   "bucket": "B",
+   "old": "m_nTodo_2C14",
+   "new": "m_nTodo_2C14",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x2c18",
+   "bucket": "A",
+   "old": "m_nTodo_2C18",
+   "new": "m_bLowerMapInitialized",
+   "reason": "B→A（类内访问+类型/布局）：UIScenePanel_CreateSettingsUIvoid_0044c120.json:145; UIScenePanel_CreateSettingsUIvoid_0044c120.json:147"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x2c1c",
+   "bucket": "B",
+   "old": "m_nTodo_2C1C",
+   "new": "m_nTodo_2C1C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x2c20",
+   "bucket": "B",
+   "old": "m_nTodo_2C20",
+   "new": "m_nTodo_2C20",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x2cc8",
+   "bucket": "B",
+   "old": "m_nTodo_2CC8",
+   "new": "m_nTodo_2CC8",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x2ccc",
+   "bucket": "B",
+   "old": "m_nTodo_2CCC",
+   "new": "m_nTodo_2CCC",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x2cd0",
+   "bucket": "A",
+   "old": "m_nTodo_2CD0",
+   "new": "m_nLowerMapState",
+   "reason": "B→A（类内访问+类型/布局）：UIScenePanel_CreateSettingsUIvoid_0044c120.json:165"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x2cd4",
+   "bucket": "A",
+   "old": "m_nTodo_2CD4",
+   "new": "m_nUpperMapState",
+   "reason": "B→A（类内访问+类型/布局）：UIScenePanel_CreateSettingsUIvoid_0044c120.json:161"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x2cd8",
+   "bucket": "A",
+   "old": "m_nTodo_2CD8",
+   "new": "m_bUpperMapInitialized",
+   "reason": "B→A（类内访问+类型/布局）：UIScenePanel_CreateSettingsUIvoid_0044c120.json:164; UIScenePanel_CreateSettingsUIvoid_0044c120.json:166"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x2cdc",
+   "bucket": "B",
+   "old": "m_nTodo_2CDC",
+   "new": "m_nTodo_2CDC",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x2ce0",
+   "bucket": "B",
+   "old": "m_nTodo_2CE0",
+   "new": "m_nTodo_2CE0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x3608",
+   "bucket": "B",
+   "old": "m_nTodo_3608",
+   "new": "m_nTodo_3608",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x3609",
+   "bucket": "B",
+   "old": "m_nTodo_3609",
+   "new": "m_nTodo_3609",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x360c",
+   "bucket": "B",
+   "old": "m_nTodo_360C",
+   "new": "m_nTodo_360C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x3610",
+   "bucket": "B",
+   "old": "m_nTodo_3610",
+   "new": "m_nTodo_3610",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x3614",
+   "bucket": "B",
+   "old": "m_nTodo_3614",
+   "new": "m_nTodo_3614",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x3631",
+   "bucket": "B",
+   "old": "m_nTodo_3631",
+   "new": "m_nTodo_3631",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x3632",
+   "bucket": "B",
+   "old": "m_nTodo_3632",
+   "new": "m_nTodo_3632",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIScenePanel",
+   "off": "0x3650",
+   "bucket": "A",
+   "old": "m_Static_13904",
+   "new": "m_settingsExtraButton",
+   "reason": "B→A（类内访问+类型/布局）：UIScenePanel_ValidateIndexint_0046df10.json:3; UIScenePanel_UIScenePanelvoid_0044ba60.json:24"
+  },
+  {
+   "class": "RoleSystem",
+   "off": "0x74",
+   "bucket": "B",
+   "old": "m_nTodo_074",
+   "new": "m_nTodo_074",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "RoleSystem",
+   "off": "0x169",
+   "bucket": "B",
+   "old": "_gap_169",
+   "new": "_gap_169",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "RoleSystem",
+   "off": "0x170",
+   "bucket": "B",
+   "old": "m_nTodo_170",
+   "new": "m_nTodo_170",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "RoleSystem",
+   "off": "0x5ac",
+   "bucket": "B",
+   "old": "m_nTodo_5AC",
+   "new": "m_nTodo_5AC",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "RoleSystem",
+   "off": "0x61c",
+   "bucket": "B",
+   "old": "m_nTodo_61C",
+   "new": "m_nTodo_61C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "RoleSystem",
+   "off": "0xb90",
+   "bucket": "B",
+   "old": "m_nTodo_B90",
+   "new": "m_nTodo_B90",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "RoleSystem",
+   "off": "0xfe4",
+   "bucket": "B",
+   "old": "m_nField_FE4",
+   "new": "m_nField_FE4",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "RoleSystem",
+   "off": "0xff8",
+   "bucket": "B",
+   "old": "m_nTodo_FF8",
+   "new": "m_nTodo_FF8",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "RoleSystem",
+   "off": "0x1184",
+   "bucket": "B",
+   "old": "m_nTodo_1184",
+   "new": "m_nTodo_1184",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "RoleSystem",
+   "off": "0x1188",
+   "bucket": "B",
+   "old": "m_nTodo_1188",
+   "new": "m_nTodo_1188",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "RoleSystem",
+   "off": "0x68c",
+   "bucket": "B",
+   "old": "m_nTodo_68C",
+   "new": "m_nTodo_68C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "RoleSystem",
+   "off": "0x1968",
+   "bucket": "B",
+   "old": "dword_17AA450",
+   "new": "dword_17AA450",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIWnd",
+   "off": "0x004d589c",
+   "bucket": "B",
+   "old": "SetRect_589c",
+   "new": "SetRect_589c",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "SceneVisNode",
+   "off": "0x0052b9a0",
+   "bucket": "B",
+   "old": "_todo_52B9A0",
+   "new": "_todo_52B9A0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "SceneVisNode",
+   "off": "0x0052b9e0",
+   "bucket": "B",
+   "old": "_todo_52B9E0",
+   "new": "_todo_52B9E0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "SceneVisNode",
+   "off": "0x0052ba00",
+   "bucket": "B",
+   "old": "_todo_52BA00",
+   "new": "_todo_52BA00",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIParticle",
+   "off": "0x84",
+   "bucket": "B",
+   "old": "m_fFade",
+   "new": "m_fFade",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UI3DModelNode",
+   "off": "0x60",
+   "bucket": "A",
+   "old": "m_nTodo_060",
+   "new": "m_fRotationAccum",
+   "reason": "B→A（类内访问+类型/布局）：UI3DModelNode_UI3DModelNodevoid_004b74a0.json:8; UI3DModelNode_todo_7B60void_004b7b60.json:8; UI3DModelNode_todo_7B60void_004b7b60.json:9"
+  },
+  {
+   "class": "UI3DModelNode",
+   "off": "0x004b7b60",
+   "bucket": "B",
+   "old": "_todo_7B60",
+   "new": "_todo_7B60",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UI3DModelNode",
+   "off": "0x004b7ba0",
+   "bucket": "B",
+   "old": "_todo_7BA0",
+   "new": "_todo_7BA0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIListBox",
+   "off": "0x0043def0",
+   "bucket": "B",
+   "old": "Render_DEF0",
+   "new": "Render_DEF0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIListBox",
+   "off": "0x0043e8a0",
+   "bucket": "B",
+   "old": "Render_E8A0",
+   "new": "Render_E8A0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIListBox",
+   "off": "0x004518e0",
+   "bucket": "B",
+   "old": "~UIListBox_004518e0",
+   "new": "~UIListBox_004518e0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x6c",
+   "bucket": "B",
+   "old": "_todo_06C",
+   "new": "_todo_06C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x90",
+   "bucket": "B",
+   "old": "_todo_090",
+   "new": "_todo_090",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0xf4",
+   "bucket": "B",
+   "old": "_todo_0F4",
+   "new": "_todo_0F4",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x10c",
+   "bucket": "B",
+   "old": "_todo_10C",
+   "new": "_todo_10C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x110",
+   "bucket": "B",
+   "old": "_todo_110",
+   "new": "_todo_110",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x114",
+   "bucket": "B",
+   "old": "_todo_114",
+   "new": "_todo_114",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x118",
+   "bucket": "B",
+   "old": "_todo_118",
+   "new": "_todo_118",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x11c",
+   "bucket": "B",
+   "old": "_todo_11C",
+   "new": "_todo_11C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x120",
+   "bucket": "B",
+   "old": "_todo_120",
+   "new": "_todo_120",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x124",
+   "bucket": "B",
+   "old": "_todo_124",
+   "new": "_todo_124",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x128",
+   "bucket": "B",
+   "old": "_todo_128",
+   "new": "_todo_128",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x12c",
+   "bucket": "B",
+   "old": "_todo_12C",
+   "new": "_todo_12C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x130",
+   "bucket": "B",
+   "old": "_todo_130",
+   "new": "_todo_130",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x134",
+   "bucket": "B",
+   "old": "_todo_134",
+   "new": "_todo_134",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x138",
+   "bucket": "B",
+   "old": "_todo_138",
+   "new": "_todo_138",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x150",
+   "bucket": "B",
+   "old": "_todo_150",
+   "new": "_todo_150",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x154",
+   "bucket": "B",
+   "old": "_todo_154",
+   "new": "_todo_154",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x158",
+   "bucket": "B",
+   "old": "_todo_158",
+   "new": "_todo_158",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x15c",
+   "bucket": "B",
+   "old": "_todo_15C",
+   "new": "_todo_15C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x164",
+   "bucket": "B",
+   "old": "_todo_164",
+   "new": "_todo_164",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x168",
+   "bucket": "B",
+   "old": "_todo_168",
+   "new": "_todo_168",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x16c",
+   "bucket": "B",
+   "old": "_todo_16C",
+   "new": "_todo_16C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x170",
+   "bucket": "B",
+   "old": "_todo_170",
+   "new": "_todo_170",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x174",
+   "bucket": "B",
+   "old": "_todo_174",
+   "new": "_todo_174",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x178",
+   "bucket": "B",
+   "old": "_todo_178",
+   "new": "_todo_178",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagCombatTaskData",
+   "off": "0x17c",
+   "bucket": "B",
+   "old": "_todo_17C",
+   "new": "_todo_17C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptVM",
+   "off": "0xa0",
+   "bucket": "B",
+   "old": "m_nTodo_0A0",
+   "new": "m_nTodo_0A0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptVM",
+   "off": "0xa4",
+   "bucket": "B",
+   "old": "m_nTodo_0A4",
+   "new": "m_nTodo_0A4",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScriptVM",
+   "off": "0xdc",
+   "bucket": "A",
+   "old": "m_nTodo_0DC",
+   "new": "m_scriptOpParamB",
+   "reason": "B→A（类内访问+类型/布局）：ScriptVM_ExecuteBlockvoid_00424c20.json:195; ScriptVM_ExecuteBlockvoid_00424c20.json:254; ScriptVM_ExecuteBlockvoid_00424c20.json:319"
+  },
+  {
+   "class": "ScriptVM",
+   "off": "0xe0",
+   "bucket": "A",
+   "old": "m_nTodo_0E0",
+   "new": "m_aScriptOpParams",
+   "reason": "B→A（类内访问+类型/布局）：ScriptVM_ExecuteBlockvoid_00424c20.json:1794; ScriptVM_ExecuteBlockvoid_00424c20.json:1797; ScriptVM_ExecuteBlockvoid_00424c20.json:1799"
+  },
+  {
+   "class": "PalScriptIdleObj",
+   "off": "0x8",
+   "bucket": "A",
+   "old": "m_nTodo_008",
+   "new": "m_dwWaitValue",
+   "reason": "B→A（类内访问+类型/布局）：PalScriptIdleObj_LoadScriptTextureint_int_0044a970.json:22; PalScriptIdleObj_UpdateWaitvoid_const_uint_00453c00.json:24; PalScriptIdleObj_UpdateWaitvoid_const_uint_00453c00.json:47"
+  },
+  {
+   "class": "_CLOUD",
+   "off": "0xb8",
+   "bucket": "B",
+   "old": "_fade",
+   "new": "_fade",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagStageRoleData",
+   "off": "0x6c",
+   "bucket": "B",
+   "old": "_todo_06C",
+   "new": "_todo_06C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagStageRoleData",
+   "off": "0x74",
+   "bucket": "B",
+   "old": "_todo_074",
+   "new": "_todo_074",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "TaskMgr_SceneObjParam_SceneObj",
+   "off": "0x0",
+   "bucket": "B",
+   "old": "m_nTodo_000",
+   "new": "m_nTodo_000",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIGameFrm",
+   "off": "0x280",
+   "bucket": "B",
+   "old": "m_nTodo_280",
+   "new": "m_nTodo_280",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIGameFrm",
+   "off": "0x281",
+   "bucket": "B",
+   "old": "m_nTodo_281",
+   "new": "m_nTodo_281",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIGameFrm",
+   "off": "0x282",
+   "bucket": "B",
+   "old": "m_nTodo_282",
+   "new": "m_nTodo_282",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIGameFrm",
+   "off": "0x44",
+   "bucket": "B",
+   "old": "m_nField_044",
+   "new": "m_nField_044",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIGameFrm",
+   "off": "0x0044f8d0",
+   "bucket": "B",
+   "old": "_init_44f8d0",
+   "new": "_init_44f8d0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UICamera",
+   "off": "0x278",
+   "bucket": "B",
+   "old": "m_nTodo_278",
+   "new": "m_nTodo_278",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CEffGrid",
+   "off": "0x004cb340",
+   "bucket": "B",
+   "old": "UpdateFrame_4c9ed0",
+   "new": "UpdateFrame_4c9ed0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UISceneFrm",
+   "off": "0x43c",
+   "bucket": "B",
+   "old": "m_face",
+   "new": "m_face",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScreenEffectNode",
+   "off": "0x004b7f60",
+   "bucket": "B",
+   "old": "_todo_7F60",
+   "new": "_todo_7F60",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ScreenEffectNode",
+   "off": "0x004b81a0",
+   "bucket": "B",
+   "old": "_todo_81A0",
+   "new": "_todo_81A0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScript",
+   "off": "0x4c",
+   "bucket": "A",
+   "old": "m_nTodo_04C",
+   "new": "m_pRoleEmoteWnd",
+   "reason": "B→A（类内访问+类型/布局）：PalScript_HideAllvoid_0043a250.json:3; PalScript_Op_RoleEmotevoid_004377f0.json:35; PalScript_Op_RoleEmotevoid_004377f0.json:39"
+  },
+  {
+   "class": "PalScript",
+   "off": "0xd8",
+   "bucket": "B",
+   "old": "m_nTodo_0D8",
+   "new": "m_nTodo_0D8",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScript",
+   "off": "0x138",
+   "bucket": "B",
+   "old": "m_nTodo_138",
+   "new": "m_nTodo_138",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScript",
+   "off": "0x510",
+   "bucket": "B",
+   "old": "m_nTodo_510",
+   "new": "m_nTodo_510",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScript",
+   "off": "0x728",
+   "bucket": "B",
+   "old": "_todo_730",
+   "new": "_todo_730",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScript",
+   "off": "0x764",
+   "bucket": "B",
+   "old": "_todo_764",
+   "new": "_todo_764",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PalScript",
+   "off": "0x768",
+   "bucket": "A",
+   "old": "_todo_768",
+   "new": "m_roleEmoteState",
+   "reason": "B→A（类内访问+类型/布局）：PalScript_InitMainUIScriptsvoid_00487b60.json:20; PalScript_InitMainUIScriptsvoid_00487b60.json:23"
+  },
+  {
+   "class": "CScreenMode",
+   "off": "0x27c",
+   "bucket": "B",
+   "old": "_embed_UIFrameWnd_816",
+   "new": "_embed_UIFrameWnd_816",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CScreenMode",
+   "off": "0x2d8",
+   "bucket": "B",
+   "old": "_embed_UIFrameWnd_968",
+   "new": "_embed_UIFrameWnd_968",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CScreenMode",
+   "off": "0x330",
+   "bucket": "B",
+   "old": "m_Static_816",
+   "new": "m_Static_816",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PAL3VisNode",
+   "off": "0x004b7030",
+   "bucket": "B",
+   "old": "_todo_4b7030",
+   "new": "_todo_4b7030",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIRoleDialog",
+   "off": "0x50",
+   "bucket": "B",
+   "old": "_todo_050",
+   "new": "_todo_050",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIRoleDialog",
+   "off": "0x551",
+   "bucket": "B",
+   "old": "_gap_551",
+   "new": "_gap_551",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIRoleDialog",
+   "off": "0x555",
+   "bucket": "A",
+   "old": "_todo_555",
+   "new": "m_roleDialogState",
+   "reason": "B→A（类内访问+类型/布局）：UIRoleDialog_OnMessageint_uint_int_004a1d10.json:5; UIRoleDialog_OnMessageint_uint_int_004a1d10.json:14; UIRoleDialog_OnMessageint_uint_int_004a1d10.json:16"
+  },
+  {
+   "class": "UIRoleDialog",
+   "off": "0x556",
+   "bucket": "B",
+   "old": "m_nTodo_556",
+   "new": "m_nTodo_556",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagRoleSystemData",
+   "off": "0x64",
+   "bucket": "B",
+   "old": "_todo_064",
+   "new": "_todo_064",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagRoleSystemData",
+   "off": "0x104",
+   "bucket": "B",
+   "old": "_todo_104",
+   "new": "_todo_104",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagRoleSystemData",
+   "off": "0x118",
+   "bucket": "B",
+   "old": "_todo_118",
+   "new": "_todo_118",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagRoleSystemData",
+   "off": "0x154",
+   "bucket": "B",
+   "old": "_todo_154",
+   "new": "_todo_154",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagRoleSystemData",
+   "off": "0x168",
+   "bucket": "B",
+   "old": "_todo_168",
+   "new": "_todo_168",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagRoleSystemData",
+   "off": "0x17c",
+   "bucket": "B",
+   "old": "_todo_17C",
+   "new": "_todo_17C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagRoleSystemData",
+   "off": "0x190",
+   "bucket": "B",
+   "old": "_todo_190",
+   "new": "_todo_190",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagRoleActionState",
+   "off": "0x1",
+   "bucket": "B",
+   "old": "_todo_18D",
+   "new": "_todo_18D",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagRoleActionState",
+   "off": "0x24",
+   "bucket": "B",
+   "old": "_todo_1B0",
+   "new": "_todo_1B0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagRoleActionState",
+   "off": "0x4c",
+   "bucket": "B",
+   "old": "_todo_1B8",
+   "new": "_todo_1B8",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagRoleActionState",
+   "off": "0x54",
+   "bucket": "B",
+   "old": "_todo_01E0",
+   "new": "_todo_01E0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagRoleActionState",
+   "off": "0x58",
+   "bucket": "B",
+   "old": "_todo_1C4",
+   "new": "_todo_1C4",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagRoleActionState",
+   "off": "0x5c",
+   "bucket": "B",
+   "old": "_todo_1C8",
+   "new": "_todo_1C8",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagRoleActionState",
+   "off": "0x60",
+   "bucket": "B",
+   "old": "_todo_1CC",
+   "new": "_todo_1CC",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagRoleActionState",
+   "off": "0x64",
+   "bucket": "B",
+   "old": "_todo_1D0",
+   "new": "_todo_1D0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagRoleActionState",
+   "off": "0x68",
+   "bucket": "B",
+   "old": "_todo_1F4",
+   "new": "_todo_1F4",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagRoleActionState",
+   "off": "0x6c",
+   "bucket": "B",
+   "old": "_todo_1F8",
+   "new": "_todo_1F8",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagRoleActionState",
+   "off": "0x70",
+   "bucket": "B",
+   "old": "_todo_1FC",
+   "new": "_todo_1FC",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagRoleActionState",
+   "off": "0x2dc",
+   "bucket": "B",
+   "old": "_todo_468",
+   "new": "_todo_468",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagRoleActionState",
+   "off": "0x374",
+   "bucket": "B",
+   "old": "_todo_500",
+   "new": "_todo_500",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "tagRoleActionState",
+   "off": "0x37c",
+   "bucket": "B",
+   "old": "_todo_508",
+   "new": "_todo_508",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CCBStageScene",
+   "off": "0x0050fd00",
+   "bucket": "B",
+   "old": "CCBStageScene_FD00",
+   "new": "CCBStageScene_FD00",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UISceneFace",
+   "off": "0x22c",
+   "bucket": "B",
+   "old": "m_face",
+   "new": "m_face",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "CEffect",
+   "off": "0x4",
+   "bucket": "B",
+   "old": "_field_004",
+   "new": "_field_004",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIManager",
+   "off": "0x4",
+   "bucket": "B",
+   "old": "_gap_004",
+   "new": "_gap_004",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "ObjectCamera",
+   "off": "0x0047c580",
+   "bucket": "B",
+   "old": "InitGlobal_DE4A00",
+   "new": "InitGlobal_DE4A00",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PropUI",
+   "off": "0x1118",
+   "bucket": "B",
+   "old": "m_nTodo_1118",
+   "new": "m_nTodo_1118",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PropUI",
+   "off": "0x178",
+   "bucket": "B",
+   "old": "m_nTodo_178",
+   "new": "m_nTodo_178",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PropUI",
+   "off": "0x190",
+   "bucket": "B",
+   "old": "m_nTodo_190",
+   "new": "m_nTodo_190",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PropUI",
+   "off": "0x1f4",
+   "bucket": "B",
+   "old": "m_nTodo_1F4",
+   "new": "m_nTodo_1F4",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PropUI",
+   "off": "0x1f8",
+   "bucket": "B",
+   "old": "m_nTodo_1F8",
+   "new": "m_nTodo_1F8",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PropUI",
+   "off": "0x22c",
+   "bucket": "B",
+   "old": "m_nTodo_22C",
+   "new": "m_nTodo_22C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PropUI",
+   "off": "0x258",
+   "bucket": "B",
+   "old": "m_nTodo_258",
+   "new": "m_nTodo_258",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PropUI",
+   "off": "0x260",
+   "bucket": "B",
+   "old": "m_nTodo_260",
+   "new": "m_nTodo_260",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PropUI",
+   "off": "0x2d0",
+   "bucket": "B",
+   "old": "m_nTodo_2D0",
+   "new": "m_nTodo_2D0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PropUI",
+   "off": "0x2d4",
+   "bucket": "B",
+   "old": "m_nTodo_2D4",
+   "new": "m_nTodo_2D4",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PropUI",
+   "off": "0x2d8",
+   "bucket": "B",
+   "old": "m_nTodo_2D8",
+   "new": "m_nTodo_2D8",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PropUI",
+   "off": "0x2dc",
+   "bucket": "B",
+   "old": "m_nTodo_2DC",
+   "new": "m_nTodo_2DC",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PropUI",
+   "off": "0x2e0",
+   "bucket": "B",
+   "old": "m_nTodo_2E0",
+   "new": "m_nTodo_2E0",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PropUI",
+   "off": "0x320",
+   "bucket": "B",
+   "old": "m_nTodo_320",
+   "new": "m_nTodo_320",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PropUI",
+   "off": "0x3648",
+   "bucket": "B",
+   "old": "m_nTodo_3648",
+   "new": "m_nTodo_3648",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PropUI",
+   "off": "0x3650",
+   "bucket": "B",
+   "old": "m_nTodo_3650",
+   "new": "m_nTodo_3650",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PropUI",
+   "off": "0x3c90",
+   "bucket": "B",
+   "old": "m_nTodo_3C90",
+   "new": "m_nTodo_3C90",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "PropUI",
+   "off": "0x486c",
+   "bucket": "B",
+   "old": "m_nTodo_486C",
+   "new": "m_nTodo_486C",
+   "reason": "零/低访问或去后缀撞C8，不造名"
+  },
+  {
+   "class": "UIButton_UIBUTTON_STATE",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "UIInventory",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "gbMeshData",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "OpenSceneFile",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "CameraSystem",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "std",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "UIParabolaCtrl",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "CFadeOutAlphaPolicy",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "elelife_emitter_graph",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "Parent_Data",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "direction_emitter_graph",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "Role_SPECIAL_ACTION",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "MvcController",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "EffMultiPassNode",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "SoundContext",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "SaleUI_SortData",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "UIStaticFlex_State",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "C3DSpark_tagSpark",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "tagEffMgrData",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "CParticleSystem_ParticleUnit",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "Math",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "UIQuadManager",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "RenderTargetNode",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "WeatherEffectNode",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "CSimplePosPolicy",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "UIRenderObj",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "CParticleSystem_ParticleAttribute",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "SceneObj_SubObj",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "rotation_particle_graph",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "ScriptObj",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "VideoPlayer",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "CCentripetalPolicy",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "CEffectSimple",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "gbVolumeModifier",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "ScriptHelper",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "gbSceneNode",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "RenderTarget4",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "EffCallBackNode",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "Iostream_init",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "_Console__ConCmd",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "sizemulti_emitter_graph",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "SceneVisNode",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "UIObj",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "CEffectBubble",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "rgbcolor_particle_graph",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "CFadeInAlphaPolicy",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "UIListView",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "UISceneObj",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "TextureLib_Data",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "MatrixStack",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "Combat",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "TileMap",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "elerandvec_emitter_graph",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "MiniGame2Scene",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "InputSystem",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "filebuf",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "CG_Scene_ArrayErase",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "ParabolaCalculator_PRBL_STATE",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "VertPoolMgr",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "collision",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "UISlider",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "CSimpleDirPolicy",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "UIBase",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "vertexalpha_particle_graph",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "CRenderTarget2",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "CRenderTarget",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "CDamplyCentripetalPolicy",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "EffBinkNode",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "emissionrate_emitter_graph",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "rotmulti_emitter_graph",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "EffAudioNode",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "UIAnimCtrl",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "ParticleVisNode",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "SPECIAL_ACTION",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "gbFileStream",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "ExternalStatistics",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "ECBRoleSpecState",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "MvcViewport",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "UIScrollBar_SB_AREA",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "SoundSystem",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "tagEffClass",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "MeshFxCreator",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "gbRenderEffect_D3D",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "MiniGame1",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "SceneObj_Common_State",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "CRandomColorPolicy",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "UISelectDialog",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "CAccelCentripetalPolicy",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "DPINFO___unnamed",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "size_particle_graph",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "NameSys_NAMEFLAG",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "RenderTarget2",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  },
+  {
+   "class": "UIBigDialog",
+   "off": "0x0",
+   "bucket": "C",
+   "old": "_tail_000",
+   "new": "_tail_000",
+   "reason": "_tail_ 地址后缀；排除口径，只台账"
+  }
+ ],
+ "note480": "B档20条升A并改名；C档93只台账"
+}
