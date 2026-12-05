@@ -1,0 +1,1183 @@
+{
+ "generated_at": "2026-12-05T19:43:30+08:00",
+ "source": "/tmp/overlap464d.json (114 rows)",
+ "counts": {
+  "landed": 27,
+  "not_landed": 8,
+  "not_in_batch": 79
+ },
+ "rows": [
+  {
+   "owner": "tagRoleSystemData",
+   "offset": "0x12c",
+   "alias": "g_nRoleSystem_58B38C",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0x12C",
+   "type": "int",
+   "evidence": "0x004128dd",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 g_nRoleSystem_58B38C; 访问 0x004128dd"
+  },
+  {
+   "owner": "tagEffMgrData",
+   "offset": "0x48",
+   "alias": "g_EffEditorState",
+   "plan_disp": "补成员",
+   "status": "not_landed",
+   "reason": "inline union 编译崩塌",
+   "detail": "包 _tail_000 为union后 `_tail_000` 取址形在全库报C2228；缺“原始区+视图”双名生成支持",
+   "evidence": "0x004c12cc"
+  },
+  {
+   "owner": "Logger",
+   "offset": "0x80",
+   "alias": "FileName",
+   "plan_disp": "补成员",
+   "status": "not_landed",
+   "reason": "inline union 编译崩塌",
+   "detail": "包 m_callbacks 为union后生成 `m_callbacks[i]` 类型变union，55单元编译失败、ok174；缺“按元素偏移重解释数组”的生成器支持",
+   "evidence": "0x004ce2ac"
+  },
+  {
+   "owner": "Logger",
+   "offset": "0xadc",
+   "alias": "g_nTargetSlot",
+   "plan_disp": "补成员",
+   "status": "not_landed",
+   "reason": "inline union 编译崩塌",
+   "detail": "同上，与0x80同属 m_callbacks 数组",
+   "evidence": "0x004ddedf"
+  },
+  {
+   "owner": "gbVFileSystem",
+   "offset": "0xb7348",
+   "alias": "g_nSaveDataSize",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004ce317"
+  },
+  {
+   "owner": "gbBinkVideo",
+   "offset": "0x66328",
+   "alias": "g_PlayerAttBuffer",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x00449847"
+  },
+  {
+   "owner": "gbBinkVideo",
+   "offset": "0x7171e",
+   "alias": "g_PalScriptTemplate",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x0044adf4"
+  },
+  {
+   "owner": "gbBinkVideo",
+   "offset": "0x82528",
+   "alias": "g_PlayerAttBuffer2",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x00454eb7"
+  },
+  {
+   "owner": "gbBinkVideo",
+   "offset": "0x82828",
+   "alias": "g_PlayerAttTemplate",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x0044afb6"
+  },
+  {
+   "owner": "ARC_PlayerAtt",
+   "offset": "0x300",
+   "alias": "g_PlayerAttTemplate",
+   "plan_disp": "补成员",
+   "status": "not_landed",
+   "reason": "C10 基类子对象区",
+   "detail": "补顶层成员落入ARC_RoleAtt基类[0,852)，CANON:C10；同样缺基类内视图能力",
+   "evidence": "0x0044afb6"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x278",
+   "alias": "g_nRoleMoveParam",
+   "plan_disp": "并进已有成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x0040921c"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x21f0",
+   "alias": "g_fScriptTimeAccum",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "reason": "未落地",
+   "detail": "union 变体落地",
+   "evidence": "0x0040e772",
+   "member": "m_fScriptTimeAccum",
+   "type": "float",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 g_fScriptTimeAccum; RoleSystem 0x196c union 变体 +0x884; 访问 0x0040e772"
+  },
+  {
+   "owner": "tagC10Data",
+   "offset": "0x8",
+   "alias": "g_nPtrArray_C04300",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0x8",
+   "type": "int",
+   "evidence": "0x00408c78",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 g_nPtrArray_C04300; 访问 0x00408c78"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x1bc0",
+   "alias": "g_pRoleSystems",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x0040700c"
+  },
+  {
+   "owner": "ScriptSystemData",
+   "offset": "0x908",
+   "alias": "g_vRotateAxis",
+   "plan_disp": "补成员",
+   "status": "not_landed",
+   "member": "m_unk_0x908",
+   "type": "gbVec3D",
+   "evidence": "0x004245cb",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 g_vRotateAxis; 访问 0x004245cb",
+   "reason": "C2065 g_vRotateAxis 全局别名被抑制",
+   "detail": "补成员后 UIBigMap.cpp:898 报 g_vRotateAxis undeclared；已删成员并回退，属 codegen 别名吸收缺陷"
+  },
+  {
+   "owner": "ScriptSystemData",
+   "offset": "0xe94",
+   "alias": "g_iniReadBuf",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x0042fdf6"
+  },
+  {
+   "owner": "tag17A7BData",
+   "offset": "0x20",
+   "alias": "g_EffTableEnd",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0x20",
+   "type": "int",
+   "evidence": "0x004ce021",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 g_EffTableEnd; 访问 0x004ce021"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x40c",
+   "alias": "g_pCCBRoleStateArrayEnd",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004dd6fe"
+  },
+  {
+   "owner": "tagCombatTaskData",
+   "offset": "0x8",
+   "alias": "g_fCombatHalfParam",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0x8",
+   "type": "int",
+   "evidence": "0x00505aac",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 g_fCombatHalfParam; 访问 0x00505aac"
+  },
+  {
+   "owner": "tagStageRoleData",
+   "offset": "0x7c",
+   "alias": "g_fCombatTimer",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0x7C",
+   "type": "int",
+   "evidence": "0x0050d680",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 g_fCombatTimer; 访问 0x0050d680"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x1168",
+   "alias": "g_AISelectItems",
+   "plan_disp": "并进已有成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004f671d"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x1268",
+   "alias": "g_AISelectSkills",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004f640e"
+  },
+  {
+   "owner": "gbVFileSystem",
+   "offset": "0x33e88",
+   "alias": "dword_800000",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x005421ba"
+  },
+  {
+   "owner": "gbBinkVideo",
+   "offset": "0x7142c",
+   "alias": "dword_AABC04",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x00532190"
+  },
+  {
+   "owner": "UIGameFrm",
+   "offset": "0x148",
+   "alias": "dword_DBA118",
+   "plan_disp": "补成员",
+   "status": "not_landed",
+   "reason": "inline union 编译崩塌",
+   "detail": "包 m_CaptionBytes 为union后该成员索引/取址形不再成立；缺数组元素的 union 投影支持",
+   "evidence": "0x00437b70"
+  },
+  {
+   "owner": "gbVFileSystem",
+   "offset": "0x3e9a1",
+   "alias": "byte_80AB19",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x00529b4e"
+  },
+  {
+   "owner": "gbVFileSystem",
+   "offset": "0x3e9a8",
+   "alias": "byte_80AB20",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x00529a96"
+  },
+  {
+   "owner": "gbVFileSystem",
+   "offset": "0x3e9a9",
+   "alias": "byte_80AB21",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x005299b7"
+  },
+  {
+   "owner": "gbVFileSystem",
+   "offset": "0x3ea89",
+   "alias": "byte_80AC01",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x0052c1c5"
+  },
+  {
+   "owner": "gbVFileSystem",
+   "offset": "0x3ea8a",
+   "alias": "byte_80AC02",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x0052c259"
+  },
+  {
+   "owner": "gbVFileSystem",
+   "offset": "0x3ea8b",
+   "alias": "byte_80AC03",
+   "plan_disp": "不可建模",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": ""
+  },
+  {
+   "owner": "gbVFileSystem",
+   "offset": "0x3ea8c",
+   "alias": "byte_80AC04",
+   "plan_disp": "不可建模",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": ""
+  },
+  {
+   "owner": "gbVFileSystem",
+   "offset": "0x3ea8d",
+   "alias": "byte_80AC05",
+   "plan_disp": "不可建模",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": ""
+  },
+  {
+   "owner": "gbVFileSystem",
+   "offset": "0x3ea8e",
+   "alias": "byte_80AC06",
+   "plan_disp": "不可建模",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": ""
+  },
+  {
+   "owner": "gbVFileSystem",
+   "offset": "0x3ea8f",
+   "alias": "byte_80AC07",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x0052bf0a"
+  },
+  {
+   "owner": "gbBinkVideo",
+   "offset": "0x7142b",
+   "alias": "dword_AABC03",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x00532130"
+  },
+  {
+   "owner": "gbBinkVideo",
+   "offset": "0x7171f",
+   "alias": "dword_AABEF7",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x0044aee1"
+  },
+  {
+   "owner": "gbBinkVideo",
+   "offset": "0x71720",
+   "alias": "byte_AABEF8",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x0044af20"
+  },
+  {
+   "owner": "gbBinkVideo",
+   "offset": "0x71721",
+   "alias": "byte_AABEF9",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x0044af5f"
+  },
+  {
+   "owner": "gbBinkVideo",
+   "offset": "0x80331",
+   "alias": "byte_ABAB09",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x0049eb21"
+  },
+  {
+   "owner": "gbBinkVideo",
+   "offset": "0x81828",
+   "alias": "byte_ABC000",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x0048e4e0"
+  },
+  {
+   "owner": "gbBinkVideo",
+   "offset": "0x81829",
+   "alias": "byte_ABC001",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x0048e539"
+  },
+  {
+   "owner": "gbBinkVideo",
+   "offset": "0x8182a",
+   "alias": "word_ABC002",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x0048e586"
+  },
+  {
+   "owner": "gbBinkVideo",
+   "offset": "0x81833",
+   "alias": "dword_ABC00B",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004b14a8"
+  },
+  {
+   "owner": "gbBinkVideo",
+   "offset": "0x81834",
+   "alias": "byte_ABC00C",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x0052617f"
+  },
+  {
+   "owner": "gbBinkVideo",
+   "offset": "0x81835",
+   "alias": "byte_ABC00D",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x005320e2"
+  },
+  {
+   "owner": "gbBinkVideo",
+   "offset": "0x81836",
+   "alias": "word_ABC00E",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x005321c7"
+  },
+  {
+   "owner": "gbBinkVideo",
+   "offset": "0x83828",
+   "alias": "byte_ABE000",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x0047dfdf"
+  },
+  {
+   "owner": "gbBinkVideo",
+   "offset": "0x83833",
+   "alias": "byte_ABE00B",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x005260e4"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0x488",
+   "alias": "g_pathFinder",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004117a0"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0x4",
+   "alias": "dword_C1096C",
+   "plan_disp": "补成员",
+   "status": "not_landed",
+   "reason": "C10 基类子对象区",
+   "detail": "补顶层成员落入UIWnd基类[0,68)，check CANON:C10；缺“基类子对象内建视图”的能力",
+   "evidence": "0x004057a7"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0x88",
+   "alias": "dword_C109F0",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x0041f465"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0xa6",
+   "alias": "byte_C10A0E",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004091c4"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x40d",
+   "alias": "byte_17A8EF5",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004dd6ea"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x40e",
+   "alias": "byte_17A8EF6",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004dd6d5"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x40f",
+   "alias": "byte_17A8EF7",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004dd6c0"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x410",
+   "alias": "byte_17A8EF8",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004dd6ac"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x384",
+   "alias": "dword_17A8E6C",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db285"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x394",
+   "alias": "dword_17A8E7C",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db2ed"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x3a0",
+   "alias": "dword_17A8E88",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db337"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x3a4",
+   "alias": "dword_17A8E8C",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db33d"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x3ac",
+   "alias": "dword_17A8E94",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db376"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x3b0",
+   "alias": "dword_17A8E98",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db389"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x3b4",
+   "alias": "dword_17A8E9C",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db38f"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x3b8",
+   "alias": "dword_17A8EA0",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db395"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x3bc",
+   "alias": "dword_17A8EA4",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db3c4"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x3c8",
+   "alias": "dword_17A8EB0",
+   "plan_disp": "并进已有成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db3e3"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x3cc",
+   "alias": "dword_17A8EB4",
+   "plan_disp": "并进已有成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db414"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x3d0",
+   "alias": "dword_17A8EB8",
+   "plan_disp": "并进已有成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db427"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x3d4",
+   "alias": "dword_17A8EBC",
+   "plan_disp": "并进已有成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db42d"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x3d8",
+   "alias": "dword_17A8EC0",
+   "plan_disp": "并进已有成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db433"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x3dc",
+   "alias": "dword_17A8EC4",
+   "plan_disp": "并进已有成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db464"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x3e0",
+   "alias": "dword_17A8EC8",
+   "plan_disp": "并进已有成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db477"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x3e4",
+   "alias": "dword_17A8ECC",
+   "plan_disp": "并进已有成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db47d"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x3e8",
+   "alias": "dword_17A8ED0",
+   "plan_disp": "并进已有成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db483"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x3f4",
+   "alias": "dword_17A8EDC",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004de4b3"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x380",
+   "alias": "flt_17A8E68",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db2a8"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x3f8",
+   "alias": "g_MagicUseTimeByRole",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004ddcd8"
+  },
+  {
+   "owner": "ScriptSystemData",
+   "offset": "0xfa0",
+   "alias": "g_ScriptMgrStringBuffer",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x00431f15"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x38c",
+   "alias": "dword_17A8E74",
+   "plan_disp": "并进已有成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db2d4"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x390",
+   "alias": "dword_17A8E78",
+   "plan_disp": "并进已有成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db2e7"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x398",
+   "alias": "dword_17A8E80",
+   "plan_disp": "并进已有成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db2f3"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x39c",
+   "alias": "dword_17A8E84",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db324"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x3a8",
+   "alias": "dword_17A8E90",
+   "plan_disp": "并进已有成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db343"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x3c0",
+   "alias": "dword_17A8EA8",
+   "plan_disp": "并进已有成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db3d7"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x3c4",
+   "alias": "dword_17A8EAC",
+   "plan_disp": "并进已有成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004db3dd"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x3f0",
+   "alias": "dword_17A8ED8",
+   "plan_disp": "补成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x004de4a8"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0xb4",
+   "alias": "dword_C10A1C",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0xB4",
+   "type": "unsigned int",
+   "evidence": "0x0040bb2d",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 dword_C10A1C; 访问 0x0040bb2d"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0xb8",
+   "alias": "dword_C10A20",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0xB8",
+   "type": "unsigned int",
+   "evidence": "0x0040bb39",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 dword_C10A20; 访问 0x0040bb39"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0xc0",
+   "alias": "dword_C10A28",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0xC0",
+   "type": "unsigned int",
+   "evidence": "0x0040bb4d",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 dword_C10A28; 访问 0x0040bb4d"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0xd0",
+   "alias": "dword_C10A38",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0xD0",
+   "type": "unsigned int",
+   "evidence": "0x0040bb63",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 dword_C10A38; 访问 0x0040bb63"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0xe0",
+   "alias": "dword_C10A48",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0xE0",
+   "type": "unsigned int",
+   "evidence": "0x0040bb81",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 dword_C10A48; 访问 0x0040bb81"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0xe4",
+   "alias": "dword_C10A4C",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0xE4",
+   "type": "unsigned int",
+   "evidence": "0x0040bb77",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 dword_C10A4C; 访问 0x0040bb77"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0xe8",
+   "alias": "dword_C10A50",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0xE8",
+   "type": "unsigned int",
+   "evidence": "0x0040bb87",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 dword_C10A50; 访问 0x0040bb87"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0x108",
+   "alias": "dword_C10A70",
+   "plan_disp": "并进已有成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x0040bbb2"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0x110",
+   "alias": "dword_C10A78",
+   "plan_disp": "并进已有成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x0040bbc2"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0x120",
+   "alias": "dword_C10A88",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0x120",
+   "type": "unsigned int",
+   "evidence": "0x0040bbdc",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 dword_C10A88; 访问 0x0040bbdc"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0x130",
+   "alias": "dword_C10A98",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0x130",
+   "type": "unsigned int",
+   "evidence": "0x0040bbfa",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 dword_C10A98; 访问 0x0040bbfa"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0x134",
+   "alias": "dword_C10A9C",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0x134",
+   "type": "unsigned int",
+   "evidence": "0x0040bbf0",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 dword_C10A9C; 访问 0x0040bbf0"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0x140",
+   "alias": "dword_C10AA8",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0x140",
+   "type": "unsigned int",
+   "evidence": "0x0040bc20",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 dword_C10AA8; 访问 0x0040bc20"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0x144",
+   "alias": "dword_C10AAC",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0x144",
+   "type": "unsigned int",
+   "evidence": "0x0040bc1a",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 dword_C10AAC; 访问 0x0040bc1a"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0x148",
+   "alias": "dword_C10AB0",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0x148",
+   "type": "unsigned int",
+   "evidence": "0x0040bc26",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 dword_C10AB0; 访问 0x0040bc26"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0x150",
+   "alias": "dword_C10AB8",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0x150",
+   "type": "unsigned int",
+   "evidence": "0x0040bc36",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 dword_C10AB8; 访问 0x0040bc36"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0x154",
+   "alias": "dword_C10ABC",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0x154",
+   "type": "unsigned int",
+   "evidence": "0x0040bc30",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 dword_C10ABC; 访问 0x0040bc30"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0x158",
+   "alias": "dword_C10AC0",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0x158",
+   "type": "unsigned int",
+   "evidence": "0x0040bc3c",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 dword_C10AC0; 访问 0x0040bc3c"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0x164",
+   "alias": "dword_C10ACC",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0x164",
+   "type": "unsigned int",
+   "evidence": "0x0040bc46",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 dword_C10ACC; 访问 0x0040bc46"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0x168",
+   "alias": "dword_C10AD0",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0x168",
+   "type": "unsigned int",
+   "evidence": "0x0040bc56",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 dword_C10AD0; 访问 0x0040bc56"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0x180",
+   "alias": "dword_C10AE8",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0x180",
+   "type": "unsigned int",
+   "evidence": "0x0040bc88",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 dword_C10AE8; 访问 0x0040bc88"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0x184",
+   "alias": "dword_C10AEC",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0x184",
+   "type": "unsigned int",
+   "evidence": "0x0040bc7e",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 dword_C10AEC; 访问 0x0040bc7e"
+  },
+  {
+   "owner": "PalScript",
+   "offset": "0x188",
+   "alias": "dword_C10AF0",
+   "plan_disp": "补成员",
+   "status": "landed",
+   "member": "m_unk_0x188",
+   "type": "unsigned int",
+   "evidence": "0x0040bc8e",
+   "name_source": "#466 OVERLAP-VIEW补成员: 原全局 dword_C10AF0; 访问 0x0040bc8e"
+  },
+  {
+   "owner": "UIGameFrm",
+   "offset": "0x2e0",
+   "alias": "dword_DBA2B0",
+   "plan_disp": "补成员",
+   "status": "not_landed",
+   "reason": "inline union 编译崩塌",
+   "detail": "包 m_ListBoxDialogBytes 为union后同上",
+   "evidence": "0x00428f10"
+  },
+  {
+   "owner": "ScriptSystemData",
+   "offset": "0x1014",
+   "alias": "g_nSceneScriptCount",
+   "plan_disp": "并进已有成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": "0x00432237"
+  },
+  {
+   "owner": "RoleSystem",
+   "offset": "0x1068",
+   "alias": "unk_17A9B50",
+   "plan_disp": "并进已有成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": ""
+  },
+  {
+   "owner": "ScriptSystemData",
+   "offset": "0x188",
+   "alias": "unk_D8B4A0",
+   "plan_disp": "并进已有成员",
+   "status": "not_in_batch",
+   "reason": "未落地",
+   "detail": "未选入本批；见方案表",
+   "evidence": ""
+  }
+ ]
+}
