@@ -271,6 +271,59 @@ class PlanStore:
         return out
 
 
+def _globals_addr_key(k):
+    try:
+        return '0x%08x' % int(str(k), 16)
+    except (TypeError, ValueError):
+        return str(k)
+
+
+def merge_globals(export_globs, ann_globs, referenced_names=None):
+    """合并导出 globals 与注解 globals 的单一消费视图。
+
+    优先级（可执行判据）：
+      1. 同址两者都有 ⇒ 导出优先（name/type 以导出为准，注解仅提供 name/evidence）；
+      2. 注解独有 ⇒ 仅当 (a) 类型不是 skip/exclude、(b) 有 evidence_level、
+         (c) 名字被 decomp 引用（referenced_names）三者同时成立才进入视图；
+      3. 注解独有条目在视图中标记 `_src='annotation'`，供发射层区分。
+    返回 {addr_str: info}，info 带 `_src` 与可选 `_ann_evidence`。
+    """
+    referenced = set(referenced_names or ())
+    ann_by_addr = {}
+    for k, a in (ann_globs or {}).items():
+        if isinstance(a, dict):
+            ann_by_addr[_globals_addr_key(k)] = a
+    out = {}
+    for k, v in (export_globs or {}).items():
+        if not isinstance(v, dict):
+            continue
+        ak = _globals_addr_key(k)
+        e = dict(v)
+        e['_src'] = 'export'
+        ann = ann_by_addr.get(ak)
+        if ann and ann.get('type') not in ('skip', 'exclude'):
+            ev = ann.get('evidence_level') or ann.get('evidence')
+            if ev:
+                e['_ann_evidence'] = ev
+                e['_src'] = 'export+ann'
+            if ann.get('name'):
+                e['name'] = ann['name']
+        out[ak] = e
+    for ak, a in ann_by_addr.items():
+        if ak in out:
+            continue
+        if a.get('type') in ('skip', 'exclude'):
+            continue
+        ev = a.get('evidence_level') or a.get('evidence')
+        if not ev:
+            continue
+        nm = a.get('name')
+        if referenced and nm not in referenced:
+            continue
+        out[ak] = {'name': nm, 'type': a.get('type'), '_src': 'annotation', '_ann_evidence': ev}
+    return out
+
+
 class DataStore:
     """All annotation + binary resources needed by codegen transforms."""
 

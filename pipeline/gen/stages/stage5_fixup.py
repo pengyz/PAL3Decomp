@@ -4230,6 +4230,14 @@ def _fix_c2440_charptr_elem(code):
     return '\n'.join(out)
 
 
+
+
+def _fix_c2059_noarg_call(code):
+    """C2059-A2：无参函数指针调用被发成 `((void)())`（decomp 原文是无参）。
+    `(*(void (**)(void))(x))((void)())` -> `(*(void (**)(void))(x))()`。"""
+    import re as _re455
+    return _re455.sub(r'\(\(void\)\(\)\)', '()', code)
+
 def run(code, ctx):
     import os as _os429
     code = _run_inner(code, ctx)
@@ -4254,4 +4262,7 @@ def run(code, ctx):
         code = _fix_c2440_scalar_from_ptr(code)
         code = _fix_c2440_ptr_recast(code)
         code = _fix_c2440_charptr_elem(code)
+    import os as _os455
+    if _os455.environ.get('PAL3_DISABLE_455_NOARG') != '1':
+        code = _fix_c2059_noarg_call(code)
     return code

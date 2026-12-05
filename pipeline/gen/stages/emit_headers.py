@@ -5059,9 +5059,26 @@ def generate_globals():
     import struct as _st
 
     _is_data = _get_ida_structs()
-    globs = _is_data.get('_globals', {})
-    if not globs:
+    _export_globs = _is_data.get('_globals', {})
+    if not _export_globs:
         return
+    if os.environ.get('PAL3_DISABLE_457_GLOBALS'):
+        globs = _export_globs
+        if not globs:
+            return
+        _skip_merge = True
+    else:
+        _skip_merge = False
+    # [#457] globals 双源合并：导出 ∪ 注解（导出优先，注解独有按 evidence 分级）
+    import json as _json_g
+    from pipeline.gen.data import merge_globals as _merge_globals
+    _ann_gp = _annview.annotation_json_path('globals.json')
+    _ann_globs = _json_g.loads(open(_ann_gp, encoding='utf-8').read()) if os.path.exists(_ann_gp) else {}
+    try:
+        _ref_names = set(load_header_facts().get('forced_global_names') or ())
+    except Exception:
+        _ref_names = set()
+    globs = _export_globs if _skip_merge else _merge_globals(_export_globs, _ann_globs, _ref_names)
 
     exe_path = PROJECT_ROOT / "original" / "PAL3.exe"
     exe_data = open(exe_path, 'rb').read() if exe_path.exists() else None
@@ -5130,6 +5147,10 @@ def generate_globals():
         for _pfx in ('dword', 'byte', 'word', 'flt', 'off', 'stru', 'unk', 'asc', 'qword'):
             _ida_default_names.add('%s_%X' % (_pfx, _addr))
         if _ginfo.get('name') in _phantom_forced or (_ida_default_names & _phantom_forced):
+            _filtered.append((_addr_s, _ginfo))
+            continue
+        # [#457] 注解带证据的条目是刻意的独立全局，不按结构体内部幻影过滤
+        if _ginfo.get('_ann_evidence'):
             _filtered.append((_addr_s, _ginfo))
             continue
         _phantom = False
@@ -5359,7 +5380,9 @@ def generate_globals():
             continue
 
         # [#357] 分解视图不在头里重复声明（引用侧已改写成 owner.member）
-        if int(addr_str, 16) in _decomposed_global_addrs():
+        # [#457] 但注解带证据的独立全局若引用侧未完成改写，仍需 extern；
+        # 它是同址别名符号，不新增存储（g_apSceneScriptPtrs 实证）。
+        if int(addr_str, 16) in _decomposed_global_addrs() and not g.get('_ann_evidence'):
             continue
         if typ in ('skip', 'exclude'):
             # export-layer skip — resurrect when the decompiler references
