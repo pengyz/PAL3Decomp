@@ -377,6 +377,74 @@ def _member_offset_map(sd):
     return out
 
 
+def _member_at_or_nested(structs, cls, off, depth=0):
+    """[#473] owner 的 offset 是否可由成员或**基类子对象**成员解释（单源 bases/offset）。
+
+    - 直接成员命中 → True；
+    - 嵌套成员（结构体/数组元素）递归 → True；
+    - 基类子对象区间（含 offset=0 基类）内，按基类成员递归 → True；
+    - 区间内但无成员（padding/未建模）→ False（照报）。
+    """
+    if depth > 5 or not isinstance(structs, dict):
+        return False
+    sd = structs.get(cls)
+    if not isinstance(sd, dict):
+        return False
+    mm = _member_offset_map(sd)
+    if off in mm and isinstance(mm[off], dict) and mm[off].get('name'):
+        return True
+    # 嵌套成员（struct/数组元素）
+    for moff in sorted(mm, reverse=True):
+        m = mm[moff]
+        if not isinstance(m, dict) or moff > off:
+            continue
+        typ = m.get('type')
+        if not isinstance(typ, str):
+            continue
+        typ = typ.strip()
+        arr = re.match(r'^([\w\s\*]+?)\[(\d+)\]$', typ)
+        base = typ.rstrip('*').strip()
+        if arr:
+            base = arr.group(1).strip()
+            cnt = int(arr.group(2))
+            bsz = (structs.get(base) or {}).get('binary_size') or 0
+            if bsz and moff <= off < moff + cnt * bsz:
+                rel = off - moff
+                idx, sub = divmod(rel, bsz)
+                if sub == 0:
+                    return True
+                if _member_at_or_nested(structs, base, sub, depth + 1):
+                    return True
+            continue
+        bsz = (structs.get(base) or {}).get('binary_size') or 0
+        if bsz and moff <= off < moff + bsz:
+            if _member_at_or_nested(structs, base, off - moff, depth + 1):
+                return True
+    # 基类子对象（含 offset=0 基类）；唯一来源 annotation_view.base_entries
+    if depth <= 4:
+        try:
+            from annotation_view import base_entries
+        except Exception:
+            try:
+                import sys as _sys
+                _gen = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gen')
+                if _gen not in _sys.path:
+                    _sys.path.insert(0, _gen)
+                from annotation_view import base_entries
+            except Exception:
+                base_entries = None
+        if base_entries is not None:
+            for b in base_entries(sd):
+                bn = b.get('name')
+                bo = b.get('offset') or 0
+                bi = structs.get(bn) or {}
+                bsz = bi.get('binary_size') or bi.get('pdb_size') or 0
+                if bsz and bo <= off < bo + bsz:
+                    if _member_at_or_nested(structs, bn, off - bo, depth + 1):
+                        return True
+    return False
+
+
 def _overlap_view_warn(alias, owner, off):
     """[#359] 重叠但 owner 该偏移无成员建模：视图待分解（WARN，不阻断）。"""
     return ('OVERLAP-VIEW: %s 落在 %s 范围内 +0x%x，但 owner 该偏移无成员建模'
@@ -662,10 +730,8 @@ def check(struct_dir=None):
                 continue  # skip self
             if rstart <= gaddr < rend:
                 off = gaddr - rstart
-                _members = _member_offset_map(all_structs.get(rtype, {}))
-                _hit = _members.get(off)
-                if _hit and _hit.get('name'):
-                    continue  # 可分解视图：Y ≡ gname._hit.name
+                if _member_at_or_nested(all_structs, rtype, off):
+                    continue  # 可分解视图（成员/嵌套成员/基类子对象成员）
                 # 未命中成员：重叠本身成立（地址范围，二进制证据），但无分解路径
                 # ⇒ 「视图待分解」WARN，不阻断（历史 overlaps_with 白名单退役）。
                 warnings.append(_overlap_view_warn(gname, rname, off))
@@ -2547,6 +2613,24 @@ def _literal_pool_covers(addr, ranges):
     """[#469] 纯函数: addr 是否落在任一 literal_pool 覆盖区间内。"""
     return any(lo <= addr < hi for lo, hi in ranges)
 
+def _literal_pool_entry_addrs(root=None):
+    """[#467] literal_pool 条目的**精确地址**集合（存在性判据用，不做区间放大）。"""
+    root = root or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    lp_path = os.path.join(root, 'data', 'annotations', 'literal_pool.json')
+    if not os.path.exists(lp_path):
+        return set()
+    try:
+        entries = (json.load(open(lp_path, encoding='utf-8')) or {}).get('entries') or {}
+    except Exception:
+        return set()
+    out = set()
+    for k in entries:
+        try:
+            out.add(int(k, 16))
+        except (TypeError, ValueError):
+            continue
+    return out
+
 
 def check_name_drift():
     """[L-CHK 2026-11-11] 名字漂移检查——decomp 引用标识符 vs 注解名/IDB 名对照。
@@ -2594,6 +2678,7 @@ def check_name_drift():
 
     # 3. 注解 globals 对照
     ann = load_annotations().get('globals', {})
+    _lp_entry_addrs = _literal_pool_entry_addrs(root)  # [#467] 池条目精确地址（存在性集合）
     addr_re = _re.compile(r'^(?:byte|word|dword|qword|off|flt|dbl|stru|unk)_([0-9A-Fa-f]{6,8})$')
     for k, e in ann.items():
         if not isinstance(e, dict):
@@ -2627,18 +2712,14 @@ def check_name_drift():
         if t in idb_names or t in ann_names:
             continue
         m2 = addr_re.match(t)
-        if m2 and (('0x%08X' % int(m2.group(1), 16)).lower()) not in ann:
-            orphan.append(t)
-    # [#469] 池覆盖: 落在 literal_pool 条目区间内的标识符不算池余部病
-    _lp_ranges = _literal_pool_coverage_ranges(root)
-    if _lp_ranges:
-        _kept = []
-        for t in orphan:
-            _m = addr_re.match(t)
-            if _m and _literal_pool_covers(int(_m.group(1), 16), _lp_ranges):
+        if m2:
+            _addr = int(m2.group(1), 16)
+            # [#467] 存在性判据: globals 键 ∪ literal_pool 条目的精确地址；池条目不是"无主全局"
+            if _addr in _lp_entry_addrs:
                 continue
-            _kept.append(t)
-        orphan = _kept
+            if (('0x%08X' % _addr).lower()) not in ann:
+                orphan.append(t)
+        continue
     if orphan:
         warnings.append(
             "name_drift: %d 个 decomp 引用的地址后缀标识符无 ida/注解条目(池余部病) — "

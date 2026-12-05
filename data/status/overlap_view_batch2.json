@@ -1,801 +1,802 @@
 {
-  "before_total": 178,
-  "after_total": 113,
-  "owners_before": {
-    "g_RoleSystemData": 1,
-    "g_EffMgrData": 1,
-    "g_effectLogger": 2,
-    "g_BaseVFileSystem": 12,
-    "g_ScreenMode": 19,
-    "g_PlayerAttBuffer2": 1,
-    "g_RoleSystemMain": 2,
-    "g_C10Data": 1,
-    "g_RoleSlotBuf": 2,
-    "g_ScriptSystemData": 5,
-    "g_17A7BData": 1,
-    "g_RoleSystemCombat": 101,
-    "g_CombatTaskData": 1,
-    "g_StageRoleData": 1,
-    "g_gamefrm": 2,
-    "g_palScript": 26
+ "generated_at": "2026-12-05T21:15:00+08:00",
+ "source": "data/status/overlap_view_landing.json",
+ "total": 79,
+ "counts": {
+  "embedded_subobject": 66,
+  "overlap_existing": 11,
+  "free_landed": 2
+ },
+ "rows": [
+  {
+   "alias": "g_nSaveDataSize",
+   "owner": "gbVFileSystem",
+   "offset": "0xb7348",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbVFileSystem.m_cpk(CPK) 内，外层补成员会 C10；内层 union 变体不落 data_members",
+   "evidence": "0x004ce317"
   },
-  "owners_after": {
-    "g_RoleSystemData": 1,
-    "g_EffMgrData": 1,
-    "g_effectLogger": 2,
-    "g_BaseVFileSystem": 12,
-    "g_ScreenMode": 19,
-    "g_PlayerAttBuffer2": 1,
-    "g_RoleSystemMain": 2,
-    "g_C10Data": 1,
-    "g_RoleSlotBuf": 1,
-    "g_ScriptSystemData": 5,
-    "g_17A7BData": 1,
-    "g_RoleSystemCombat": 37,
-    "g_CombatTaskData": 1,
-    "g_StageRoleData": 1,
-    "g_gamefrm": 2,
-    "g_palScript": 26
+  {
+   "alias": "g_PlayerAttBuffer",
+   "owner": "gbBinkVideo",
+   "offset": "0x66328",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbBinkVideo CPK 成员 m_Cpk/m_Cpk2 内，外层补成员会 C10；内层 union 变体不落 ida_structs.data_members",
+   "evidence": "0x00449847"
   },
-  "landings": [
-    {
-      "base": "0xc00",
-      "kind": "inline union combatRaw",
-      "aliases": 35,
-      "members": "m_teamSlotsB",
-      "evidence": "0x4e04d2 a0 24 99 7a 01 mov al,ds:0x17a9924 (g_bCCBDisplayInitialized, +0xe3c)",
-      "level": "A"
-    },
-    {
-      "base": "0x694",
-      "kind": "inline union aliases",
-      "aliases": 4,
-      "members": "m_unk_0x694",
-      "evidence": "0x4dbf78 d9 1d 80 91 7a 01 fstp ds:0x17a9180 (g_fCBTimer,+0x698)",
-      "level": "A"
-    },
-    {
-      "base": "0x1304",
-      "kind": "inline union aliases",
-      "aliases": 6,
-      "members": "m_unk_0x1304",
-      "evidence": "0x4f6154 bb 50 9e 7a 01 mov ebx,0x17a9e50 (g_AISelectHealItems,+0x1368)",
-      "level": "A"
-    },
-    {
-      "base": "0x196c",
-      "kind": "inline union aliases",
-      "aliases": 19,
-      "members": "m_unk_0x196c",
-      "evidence": "0x5030bb c7 05 70 a8 7a 01 00 mov ds:0x17aa870,0 (g_CCBStageState,+0x1d88)",
-      "level": "A"
-    }
-  ],
-  "binary_size": 8704,
-  "landings_detail": [
-    {
-      "base": "0xc00",
-      "aliases": [
-        {
-          "offset": 3620,
-          "abs_va": "0x017A990C",
-          "alias": "g_nCombatViewMode",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004DB526",
-            "bytes": "83 3d 0c 99 7a 01 01",
-            "asm": "cmp    DWORD PTR ds:0x17a990c,0x1"
-          }
-        },
-        {
-          "offset": 3624,
-          "abs_va": "0x017A9910",
-          "alias": "dwInitParam",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004E0564",
-            "bytes": "3b 05 10 99 7a 01",
-            "asm": "cmp    eax,DWORD PTR ds:0x17a9910"
-          }
-        },
-        {
-          "offset": 3628,
-          "abs_va": "0x017A9914",
-          "alias": "g_hCombatDlg1",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004E0571",
-            "bytes": "3b 05 14 99 7a 01",
-            "asm": "cmp    eax,DWORD PTR ds:0x17a9914"
-          }
-        },
-        {
-          "offset": 3632,
-          "abs_va": "0x017A9918",
-          "alias": "g_hCombatDlg2",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004E057E",
-            "bytes": "3b 05 18 99 7a 01",
-            "asm": "cmp    eax,DWORD PTR ds:0x17a9918"
-          }
-        },
-        {
-          "offset": 3636,
-          "abs_va": "0x017A991C",
-          "alias": "g_nActorRenderCount",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004E058B",
-            "bytes": "3b 05 1c 99 7a 01",
-            "asm": "cmp    eax,DWORD PTR ds:0x17a991c"
-          }
-        },
-        {
-          "offset": 3640,
-          "abs_va": "0x017A9920",
-          "alias": "g_hCBStageCamDlg",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004E0598",
-            "bytes": "3b 05 20 99 7a 01",
-            "asm": "cmp    eax,DWORD PTR ds:0x17a9920"
-          }
-        },
-        {
-          "offset": 3644,
-          "abs_va": "0x017A9924",
-          "alias": "g_bCCBDisplayInitialized",
-          "type": "BYTE",
-          "instruction": {
-            "addr": "0x004E04D2",
-            "bytes": "a0 24 99 7a 01",
-            "asm": "mov    al,ds:0x17a9924"
-          }
-        },
-        {
-          "offset": 3645,
-          "abs_va": "0x017A9925",
-          "alias": "byte_17A9925",
-          "type": "BYTE",
-          "instruction": {
-            "addr": "0x004E0740",
-            "bytes": "a0 25 99 7a 01",
-            "asm": "mov    al,ds:0x17a9925"
-          }
-        },
-        {
-          "offset": 3646,
-          "abs_va": "0x017A9926",
-          "alias": "g_bWPARAM_17A9926",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004E0464",
-            "bytes": "c6 05 26 99 7a 01 00",
-            "asm": "mov    BYTE PTR ds:0x17a9926,0x0"
-          }
-        },
-        {
-          "offset": 3647,
-          "abs_va": "0x017A9927",
-          "alias": "byte_17A9927",
-          "type": "BYTE",
-          "instruction": {
-            "addr": "0x004DFD20",
-            "bytes": "a0 27 99 7a 01",
-            "asm": "mov    al,ds:0x17a9927"
-          }
-        },
-        {
-          "offset": 3656,
-          "abs_va": "0x017A9930",
-          "alias": "byte_17A9930",
-          "type": "BYTE",
-          "instruction": {
-            "addr": "0x004E0690",
-            "bytes": "a0 30 99 7a 01",
-            "asm": "mov    al,ds:0x17a9930"
-          }
-        },
-        {
-          "offset": 3657,
-          "abs_va": "0x017A9931",
-          "alias": "byte_17A9931",
-          "type": "BYTE",
-          "instruction": {
-            "addr": "0x004E06E2",
-            "bytes": "38 1d 31 99 7a 01",
-            "asm": "cmp    BYTE PTR ds:0x17a9931,bl"
-          }
-        },
-        {
-          "offset": 3658,
-          "abs_va": "0x017A9932",
-          "alias": "byte_17A9932",
-          "type": "BYTE",
-          "instruction": {
-            "addr": "0x004E06D4",
-            "bytes": "38 1d 32 99 7a 01",
-            "asm": "cmp    BYTE PTR ds:0x17a9932,bl"
-          }
-        },
-        {
-          "offset": 3659,
-          "abs_va": "0x017A9933",
-          "alias": "byte_17A9933",
-          "type": "BYTE",
-          "instruction": {
-            "addr": "0x004E06F0",
-            "bytes": "38 1d 33 99 7a 01",
-            "asm": "cmp    BYTE PTR ds:0x17a9933,bl"
-          }
-        },
-        {
-          "offset": 3660,
-          "abs_va": "0x017A9934",
-          "alias": "byte_17A9934",
-          "type": "BYTE",
-          "instruction": {
-            "addr": "0x004E0820",
-            "bytes": "a0 34 99 7a 01",
-            "asm": "mov    al,ds:0x17a9934"
-          }
-        },
-        {
-          "offset": 3661,
-          "abs_va": "0x017A9935",
-          "alias": "byte_17A9935",
-          "type": "BYTE",
-          "instruction": {
-            "addr": "0x004E083A",
-            "bytes": "38 1d 35 99 7a 01",
-            "asm": "cmp    BYTE PTR ds:0x17a9935,bl"
-          }
-        },
-        {
-          "offset": 3662,
-          "abs_va": "0x017A9936",
-          "alias": "byte_17A9936",
-          "type": "BYTE",
-          "instruction": {
-            "addr": "0x004E084F",
-            "bytes": "38 1d 36 99 7a 01",
-            "asm": "cmp    BYTE PTR ds:0x17a9936,bl"
-          }
-        },
-        {
-          "offset": 3663,
-          "abs_va": "0x017A9937",
-          "alias": "byte_17A9937",
-          "type": "BYTE",
-          "instruction": {
-            "addr": "0x004E0879",
-            "bytes": "38 1d 37 99 7a 01",
-            "asm": "cmp    BYTE PTR ds:0x17a9937,bl"
-          }
-        },
-        {
-          "offset": 3664,
-          "abs_va": "0x017A9938",
-          "alias": "byte_17A9938",
-          "type": "BYTE",
-          "instruction": {
-            "addr": "0x004E0864",
-            "bytes": "38 1d 38 99 7a 01",
-            "asm": "cmp    BYTE PTR ds:0x17a9938,bl"
-          }
-        },
-        {
-          "offset": 3668,
-          "abs_va": "0x017A993C",
-          "alias": "g_nCCBUISelectedRole",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004E1FEB",
-            "bytes": "a3 3c 99 7a 01",
-            "asm": "mov    ds:0x17a993c,eax"
-          }
-        },
-        {
-          "offset": 3672,
-          "abs_va": "0x017A9940",
-          "alias": "g_nCCBUI_17A9940",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004E3A49",
-            "bytes": "89 0d 40 99 7a 01",
-            "asm": "mov    DWORD PTR ds:0x17a9940,ecx"
-          }
-        },
-        {
-          "offset": 3676,
-          "abs_va": "0x017A9944",
-          "alias": "byte_17A9944",
-          "type": "BYTE",
-          "instruction": {
-            "addr": "0x004E088E",
-            "bytes": "38 1d 44 99 7a 01",
-            "asm": "cmp    BYTE PTR ds:0x17a9944,bl"
-          }
-        },
-        {
-          "offset": 3677,
-          "abs_va": "0x017A9945",
-          "alias": "byte_17A9945",
-          "type": "BYTE",
-          "instruction": {
-            "addr": "0x004E08A3",
-            "bytes": "38 1d 45 99 7a 01",
-            "asm": "cmp    BYTE PTR ds:0x17a9945,bl"
-          }
-        },
-        {
-          "offset": 3678,
-          "abs_va": "0x017A9946",
-          "alias": "g_bCommandEdited",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004E08B8",
-            "bytes": "38 1d 46 99 7a 01",
-            "asm": "cmp    BYTE PTR ds:0x17a9946,bl"
-          }
-        },
-        {
-          "offset": 3679,
-          "abs_va": "0x017A9947",
-          "alias": "byte_17A9947",
-          "type": "BYTE",
-          "instruction": {
-            "addr": "0x004E08E2",
-            "bytes": "38 1d 47 99 7a 01",
-            "asm": "cmp    BYTE PTR ds:0x17a9947,bl"
-          }
-        },
-        {
-          "offset": 3680,
-          "abs_va": "0x017A9948",
-          "alias": "byte_17A9948",
-          "type": "BYTE",
-          "instruction": {
-            "addr": "0x004E08CD",
-            "bytes": "38 1d 48 99 7a 01",
-            "asm": "cmp    BYTE PTR ds:0x17a9948,bl"
-          }
-        },
-        {
-          "offset": 3681,
-          "abs_va": "0x017A9949",
-          "alias": "byte_17A9949",
-          "type": "BYTE",
-          "instruction": {
-            "addr": "0x004E090C",
-            "bytes": "38 1d 49 99 7a 01",
-            "asm": "cmp    BYTE PTR ds:0x17a9949,bl"
-          }
-        },
-        {
-          "offset": 3682,
-          "abs_va": "0x017A994A",
-          "alias": "byte_17A994A",
-          "type": "BYTE",
-          "instruction": {
-            "addr": "0x004E08F7",
-            "bytes": "38 1d 4a 99 7a 01",
-            "asm": "cmp    BYTE PTR ds:0x17a994a,bl"
-          }
-        },
-        {
-          "offset": 3683,
-          "abs_va": "0x017A994B",
-          "alias": "byte_17A994B",
-          "type": "BYTE",
-          "instruction": {
-            "addr": "0x004E0921",
-            "bytes": "38 1d 4b 99 7a 01",
-            "asm": "cmp    BYTE PTR ds:0x17a994b,bl"
-          }
-        },
-        {
-          "offset": 3684,
-          "abs_va": "0x017A994C",
-          "alias": "byte_17A994C",
-          "type": "BYTE",
-          "instruction": {
-            "addr": "0x004E0936",
-            "bytes": "38 1d 4c 99 7a 01",
-            "asm": "cmp    BYTE PTR ds:0x17a994c,bl"
-          }
-        },
-        {
-          "offset": 3685,
-          "abs_va": "0x017A994D",
-          "alias": "byte_17A994D",
-          "type": "BYTE",
-          "instruction": {
-            "addr": "0x004E094B",
-            "bytes": "38 1d 4d 99 7a 01",
-            "asm": "cmp    BYTE PTR ds:0x17a994d,bl"
-          }
-        },
-        {
-          "offset": 3686,
-          "abs_va": "0x017A994E",
-          "alias": "byte_17A994E",
-          "type": "BYTE",
-          "instruction": {
-            "addr": "0x004E0960",
-            "bytes": "38 1d 4e 99 7a 01",
-            "asm": "cmp    BYTE PTR ds:0x17a994e,bl"
-          }
-        },
-        {
-          "offset": 3687,
-          "abs_va": "0x017A994F",
-          "alias": "byte_17A994F",
-          "type": "BYTE",
-          "instruction": {
-            "addr": "0x004E0DD8",
-            "bytes": "c6 05 4f 99 7a 01 01",
-            "asm": "mov    BYTE PTR ds:0x17a994f,0x1"
-          }
-        },
-        {
-          "offset": 3688,
-          "abs_va": "0x017A9950",
-          "alias": "unk_17A9950",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004F96C7",
-            "bytes": "68 50 99 7a 01",
-            "asm": "push   0x17a9950"
-          }
-        },
-        {
-          "offset": 3944,
-          "abs_va": "0x017A9A50",
-          "alias": "unk_17A9A50",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004F9482",
-            "bytes": "68 50 9a 7a 01",
-            "asm": "push   0x17a9a50"
-          }
-        }
-      ]
-    },
-    {
-      "base": "0x694",
-      "aliases": [
-        {
-          "offset": 1688,
-          "abs_va": "0x017A9180",
-          "alias": "g_fCBTimer",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004DBF78",
-            "bytes": "d9 1d 80 91 7a 01",
-            "asm": "fstp   DWORD PTR ds:0x17a9180"
-          }
-        },
-        {
-          "offset": 2552,
-          "abs_va": "0x017A94E0",
-          "alias": "pfVal",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004E0321",
-            "bytes": "89 35 e0 94 7a 01",
-            "asm": "mov    DWORD PTR ds:0x17a94e0,esi"
-          }
-        },
-        {
-          "offset": 2556,
-          "abs_va": "0x017A94E4",
-          "alias": "g_CCBStageCamBuffer",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004E07D2",
-            "bytes": "68 e4 94 7a 01",
-            "asm": "push   0x17a94e4"
-          }
-        },
-        {
-          "offset": 2812,
-          "abs_va": "0x017A95E4",
-          "alias": "unk_17A95E4",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004E0625",
-            "bytes": "68 e4 95 7a 01",
-            "asm": "push   0x17a95e4"
-          }
-        }
-      ]
-    },
-    {
-      "base": "0x1304",
-      "aliases": [
-        {
-          "offset": 4968,
-          "abs_va": "0x017A9E50",
-          "alias": "g_AISelectHealItems",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004F608E",
-            "bytes": "c7 44 24 1c 50 9e 7a",
-            "asm": "mov    DWORD PTR [esp+0x1c],0x17a9e50"
-          }
-        },
-        {
-          "offset": 5224,
-          "abs_va": "0x017A9F50",
-          "alias": "dword_17A9F50",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004F5D97",
-            "bytes": "c7 44 24 60 50 9f 7a",
-            "asm": "mov    DWORD PTR [esp+0x60],0x17a9f50"
-          }
-        },
-        {
-          "offset": 5480,
-          "abs_va": "0x017AA050",
-          "alias": "dword_17AA050",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004F582E",
-            "bytes": "c7 44 24 18 50 a0 7a",
-            "asm": "mov    DWORD PTR [esp+0x18],0x17aa050"
-          }
-        },
-        {
-          "offset": 5736,
-          "abs_va": "0x017AA150",
-          "alias": "dword_17AA150",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004F565E",
-            "bytes": "c7 44 24 1c 50 a1 7a",
-            "asm": "mov    DWORD PTR [esp+0x1c],0x17aa150"
-          }
-        },
-        {
-          "offset": 5992,
-          "abs_va": "0x017AA250",
-          "alias": "dword_17AA250",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004F53C4",
-            "bytes": "bb 50 a2 7a 01",
-            "asm": "mov    ebx,0x17aa250"
-          }
-        },
-        {
-          "offset": 6248,
-          "abs_va": "0x017AA350",
-          "alias": "dword_17AA350",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004F5107",
-            "bytes": "c7 44 24 5c 50 a3 7a",
-            "asm": "mov    DWORD PTR [esp+0x5c],0x17aa350"
-          }
-        }
-      ]
-    },
-    {
-      "base": "0x196c",
-      "aliases": [
-        {
-          "offset": 6760,
-          "abs_va": "0x017AA550",
-          "alias": "g_afRoleDebuffTickFactor",
-          "type": "float",
-          "instruction": {
-            "addr": "0x004F49F1",
-            "bytes": "d9 1c b5 50 a5 7a 01",
-            "asm": "fstp   DWORD PTR [esi*4+0x17aa550]"
-          }
-        },
-        {
-          "offset": 7448,
-          "abs_va": "0x017AA800",
-          "alias": "flt_17AA800",
-          "type": "float",
-          "instruction": {
-            "addr": "0x004EC498",
-            "bytes": "d9 1d 00 a8 7a 01",
-            "asm": "fstp   DWORD PTR ds:0x17aa800"
-          }
-        },
-        {
-          "offset": 7456,
-          "abs_va": "0x017AA808",
-          "alias": "dword_17AA808",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004EC4C4",
-            "bytes": "a3 08 a8 7a 01",
-            "asm": "mov    ds:0x17aa808,eax"
-          }
-        },
-        {
-          "offset": 7472,
-          "abs_va": "0x017AA818",
-          "alias": "dword_17AA818",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004EC514",
-            "bytes": "a3 18 a8 7a 01",
-            "asm": "mov    ds:0x17aa818,eax"
-          }
-        },
-        {
-          "offset": 7488,
-          "abs_va": "0x017AA828",
-          "alias": "dword_17AA828",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004EC566",
-            "bytes": "a3 28 a8 7a 01",
-            "asm": "mov    ds:0x17aa828,eax"
-          }
-        },
-        {
-          "offset": 7504,
-          "abs_va": "0x017AA838",
-          "alias": "dword_17AA838",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004EC5B4",
-            "bytes": "a3 38 a8 7a 01",
-            "asm": "mov    ds:0x17aa838,eax"
-          }
-        },
-        {
-          "offset": 7520,
-          "abs_va": "0x017AA848",
-          "alias": "dword_17AA848",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004EC604",
-            "bytes": "a3 48 a8 7a 01",
-            "asm": "mov    ds:0x17aa848,eax"
-          }
-        },
-        {
-          "offset": 7536,
-          "abs_va": "0x017AA858",
-          "alias": "dword_17AA858",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004EC654",
-            "bytes": "a3 58 a8 7a 01",
-            "asm": "mov    ds:0x17aa858,eax"
-          }
-        },
-        {
-          "offset": 7560,
-          "abs_va": "0x017AA870",
-          "alias": "g_CCBStageState",
-          "type": "unsigned char",
-          "instruction": {
-            "addr": "0x005030BB",
-            "bytes": "c7 05 70 a8 7a 01 00",
-            "asm": "mov    DWORD PTR ds:0x17aa870,0x0"
-          }
-        },
-        {
-          "offset": 7576,
-          "abs_va": "0x017AA880",
-          "alias": "g_nCBStageFlags",
-          "type": "int[8]",
-          "instruction": {
-            "addr": "0x0050307C",
-            "bytes": "c7 05 80 a8 7a 01 00",
-            "asm": "mov    DWORD PTR ds:0x17aa880,0x0"
-          }
-        },
-        {
-          "offset": 7608,
-          "abs_va": "0x017AA8A0",
-          "alias": "g_nCBRoleAnimData",
-          "type": "int[24]",
-          "instruction": {
-            "addr": "0x00501D0A",
-            "bytes": "c7 05 a0 a8 7a 01 00",
-            "asm": "mov    DWORD PTR ds:0x17aa8a0,0x0"
-          }
-        },
-        {
-          "offset": 7724,
-          "abs_va": "0x017AA914",
-          "alias": "dword_17AA914",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004FED0C",
-            "bytes": "c7 05 14 a9 7a 01 00",
-            "asm": "mov    DWORD PTR ds:0x17aa914,0x0"
-          }
-        },
-        {
-          "offset": 7728,
-          "abs_va": "0x017AA918",
-          "alias": "dword_17AA918",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004FED16",
-            "bytes": "c7 05 18 a9 7a 01 00",
-            "asm": "mov    DWORD PTR ds:0x17aa918,0x0"
-          }
-        },
-        {
-          "offset": 7732,
-          "abs_va": "0x017AA91C",
-          "alias": "byte_17AA91C",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004FECE0",
-            "bytes": "a0 1c a9 7a 01",
-            "asm": "mov    al,ds:0x17aa91c"
-          }
-        },
-        {
-          "offset": 7736,
-          "abs_va": "0x017AA920",
-          "alias": "byte_17AA920",
-          "type": "char[256]",
-          "instruction": {
-            "addr": "0x004FDC4B",
-            "bytes": "68 20 a9 7a 01",
-            "asm": "push   0x17aa920"
-          }
-        },
-        {
-          "offset": 7992,
-          "abs_va": "0x017AAA20",
-          "alias": "dword_17AAA20",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004FD3EC",
-            "bytes": "c7 05 20 aa 7a 01 00",
-            "asm": "mov    DWORD PTR ds:0x17aaa20,0x0"
-          }
-        },
-        {
-          "offset": 7996,
-          "abs_va": "0x017AAA24",
-          "alias": "dword_17AAA24",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004FD3FC",
-            "bytes": "c7 05 24 aa 7a 01 00",
-            "asm": "mov    DWORD PTR ds:0x17aaa24,0x0"
-          }
-        },
-        {
-          "offset": 8000,
-          "abs_va": "0x017AAA28",
-          "alias": "dword_17AAA28",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004FD406",
-            "bytes": "c7 05 28 aa 7a 01 00",
-            "asm": "mov    DWORD PTR ds:0x17aaa28,0x0"
-          }
-        },
-        {
-          "offset": 8004,
-          "abs_va": "0x017AAA2C",
-          "alias": "byte_17AAA2C",
-          "type": "int",
-          "instruction": {
-            "addr": "0x004FD3D0",
-            "bytes": "a0 2c aa 7a 01",
-            "asm": "mov    al,ds:0x17aaa2c"
-          }
-        }
-      ]
-    }
-  ]
+  {
+   "alias": "g_PalScriptTemplate",
+   "owner": "gbBinkVideo",
+   "offset": "0x7171e",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbBinkVideo CPK 成员 m_Cpk/m_Cpk2 内，外层补成员会 C10；内层 union 变体不落 ida_structs.data_members",
+   "evidence": "0x0044adf4"
+  },
+  {
+   "alias": "g_PlayerAttBuffer2",
+   "owner": "gbBinkVideo",
+   "offset": "0x82528",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbBinkVideo CPK 成员 m_Cpk/m_Cpk2 内，外层补成员会 C10；内层 union 变体不落 ida_structs.data_members",
+   "evidence": "0x00454eb7"
+  },
+  {
+   "alias": "g_PlayerAttTemplate",
+   "owner": "gbBinkVideo",
+   "offset": "0x82828",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbBinkVideo CPK 成员 m_Cpk/m_Cpk2 内，外层补成员会 C10；内层 union 变体不落 ida_structs.data_members",
+   "evidence": "0x0044afb6"
+  },
+  {
+   "alias": "g_nRoleMoveParam",
+   "owner": "RoleSystem",
+   "offset": "0x278",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x0040921c"
+  },
+  {
+   "alias": "g_pRoleSystems",
+   "owner": "RoleSystem",
+   "offset": "0x1bc0",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "overlap_existing",
+   "reason": "落在既有成员 m_configData int[96](0x1000..0x1180) 或 m_partyUI3 内部，属别名视图，不是空位",
+   "evidence": "0x0040700c"
+  },
+  {
+   "alias": "g_iniReadBuf",
+   "owner": "ScriptSystemData",
+   "offset": "0xe94",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "free_landed",
+   "reason": "已补视图成员（ScriptSystemData 0xe94/0xfa0）",
+   "evidence": "0x0042fdf6"
+  },
+  {
+   "alias": "g_pCCBRoleStateArrayEnd",
+   "owner": "RoleSystem",
+   "offset": "0x40c",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004dd6fe"
+  },
+  {
+   "alias": "g_AISelectItems",
+   "owner": "RoleSystem",
+   "offset": "0x1168",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "overlap_existing",
+   "reason": "落在既有成员 m_configData int[96](0x1000..0x1180) 或 m_partyUI3 内部，属别名视图，不是空位",
+   "evidence": "0x004f671d"
+  },
+  {
+   "alias": "g_AISelectSkills",
+   "owner": "RoleSystem",
+   "offset": "0x1268",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "overlap_existing",
+   "reason": "落在既有成员 m_configData int[96](0x1000..0x1180) 或 m_partyUI3 内部，属别名视图，不是空位",
+   "evidence": "0x004f640e"
+  },
+  {
+   "alias": "dword_800000",
+   "owner": "gbVFileSystem",
+   "offset": "0x33e88",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbVFileSystem.m_cpk(CPK) 内，外层补成员会 C10；内层 union 变体不落 data_members",
+   "evidence": "0x005421ba"
+  },
+  {
+   "alias": "dword_AABC04",
+   "owner": "gbBinkVideo",
+   "offset": "0x7142c",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbBinkVideo CPK 成员 m_Cpk/m_Cpk2 内，外层补成员会 C10；内层 union 变体不落 ida_structs.data_members",
+   "evidence": "0x00532190"
+  },
+  {
+   "alias": "byte_80AB19",
+   "owner": "gbVFileSystem",
+   "offset": "0x3e9a1",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbVFileSystem.m_cpk(CPK) 内，外层补成员会 C10；内层 union 变体不落 data_members",
+   "evidence": "0x00529b4e"
+  },
+  {
+   "alias": "byte_80AB20",
+   "owner": "gbVFileSystem",
+   "offset": "0x3e9a8",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbVFileSystem.m_cpk(CPK) 内，外层补成员会 C10；内层 union 变体不落 data_members",
+   "evidence": "0x00529a96"
+  },
+  {
+   "alias": "byte_80AB21",
+   "owner": "gbVFileSystem",
+   "offset": "0x3e9a9",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbVFileSystem.m_cpk(CPK) 内，外层补成员会 C10；内层 union 变体不落 data_members",
+   "evidence": "0x005299b7"
+  },
+  {
+   "alias": "byte_80AC01",
+   "owner": "gbVFileSystem",
+   "offset": "0x3ea89",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbVFileSystem.m_cpk(CPK) 内，外层补成员会 C10；内层 union 变体不落 data_members",
+   "evidence": "0x0052c1c5"
+  },
+  {
+   "alias": "byte_80AC02",
+   "owner": "gbVFileSystem",
+   "offset": "0x3ea8a",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbVFileSystem.m_cpk(CPK) 内，外层补成员会 C10；内层 union 变体不落 data_members",
+   "evidence": "0x0052c259"
+  },
+  {
+   "alias": "byte_80AC03",
+   "owner": "gbVFileSystem",
+   "offset": "0x3ea8b",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbVFileSystem.m_cpk(CPK) 内，外层补成员会 C10；内层 union 变体不落 data_members",
+   "evidence": ""
+  },
+  {
+   "alias": "byte_80AC04",
+   "owner": "gbVFileSystem",
+   "offset": "0x3ea8c",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbVFileSystem.m_cpk(CPK) 内，外层补成员会 C10；内层 union 变体不落 data_members",
+   "evidence": ""
+  },
+  {
+   "alias": "byte_80AC05",
+   "owner": "gbVFileSystem",
+   "offset": "0x3ea8d",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbVFileSystem.m_cpk(CPK) 内，外层补成员会 C10；内层 union 变体不落 data_members",
+   "evidence": ""
+  },
+  {
+   "alias": "byte_80AC06",
+   "owner": "gbVFileSystem",
+   "offset": "0x3ea8e",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbVFileSystem.m_cpk(CPK) 内，外层补成员会 C10；内层 union 变体不落 data_members",
+   "evidence": ""
+  },
+  {
+   "alias": "byte_80AC07",
+   "owner": "gbVFileSystem",
+   "offset": "0x3ea8f",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbVFileSystem.m_cpk(CPK) 内，外层补成员会 C10；内层 union 变体不落 data_members",
+   "evidence": "0x0052bf0a"
+  },
+  {
+   "alias": "dword_AABC03",
+   "owner": "gbBinkVideo",
+   "offset": "0x7142b",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbBinkVideo CPK 成员 m_Cpk/m_Cpk2 内，外层补成员会 C10；内层 union 变体不落 ida_structs.data_members",
+   "evidence": "0x00532130"
+  },
+  {
+   "alias": "dword_AABEF7",
+   "owner": "gbBinkVideo",
+   "offset": "0x7171f",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbBinkVideo CPK 成员 m_Cpk/m_Cpk2 内，外层补成员会 C10；内层 union 变体不落 ida_structs.data_members",
+   "evidence": "0x0044aee1"
+  },
+  {
+   "alias": "byte_AABEF8",
+   "owner": "gbBinkVideo",
+   "offset": "0x71720",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbBinkVideo CPK 成员 m_Cpk/m_Cpk2 内，外层补成员会 C10；内层 union 变体不落 ida_structs.data_members",
+   "evidence": "0x0044af20"
+  },
+  {
+   "alias": "byte_AABEF9",
+   "owner": "gbBinkVideo",
+   "offset": "0x71721",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbBinkVideo CPK 成员 m_Cpk/m_Cpk2 内，外层补成员会 C10；内层 union 变体不落 ida_structs.data_members",
+   "evidence": "0x0044af5f"
+  },
+  {
+   "alias": "byte_ABAB09",
+   "owner": "gbBinkVideo",
+   "offset": "0x80331",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbBinkVideo CPK 成员 m_Cpk/m_Cpk2 内，外层补成员会 C10；内层 union 变体不落 ida_structs.data_members",
+   "evidence": "0x0049eb21"
+  },
+  {
+   "alias": "byte_ABC000",
+   "owner": "gbBinkVideo",
+   "offset": "0x81828",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbBinkVideo CPK 成员 m_Cpk/m_Cpk2 内，外层补成员会 C10；内层 union 变体不落 ida_structs.data_members",
+   "evidence": "0x0048e4e0"
+  },
+  {
+   "alias": "byte_ABC001",
+   "owner": "gbBinkVideo",
+   "offset": "0x81829",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbBinkVideo CPK 成员 m_Cpk/m_Cpk2 内，外层补成员会 C10；内层 union 变体不落 ida_structs.data_members",
+   "evidence": "0x0048e539"
+  },
+  {
+   "alias": "word_ABC002",
+   "owner": "gbBinkVideo",
+   "offset": "0x8182a",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbBinkVideo CPK 成员 m_Cpk/m_Cpk2 内，外层补成员会 C10；内层 union 变体不落 ida_structs.data_members",
+   "evidence": "0x0048e586"
+  },
+  {
+   "alias": "dword_ABC00B",
+   "owner": "gbBinkVideo",
+   "offset": "0x81833",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbBinkVideo CPK 成员 m_Cpk/m_Cpk2 内，外层补成员会 C10；内层 union 变体不落 ida_structs.data_members",
+   "evidence": "0x004b14a8"
+  },
+  {
+   "alias": "byte_ABC00C",
+   "owner": "gbBinkVideo",
+   "offset": "0x81834",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbBinkVideo CPK 成员 m_Cpk/m_Cpk2 内，外层补成员会 C10；内层 union 变体不落 ida_structs.data_members",
+   "evidence": "0x0052617f"
+  },
+  {
+   "alias": "byte_ABC00D",
+   "owner": "gbBinkVideo",
+   "offset": "0x81835",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbBinkVideo CPK 成员 m_Cpk/m_Cpk2 内，外层补成员会 C10；内层 union 变体不落 ida_structs.data_members",
+   "evidence": "0x005320e2"
+  },
+  {
+   "alias": "word_ABC00E",
+   "owner": "gbBinkVideo",
+   "offset": "0x81836",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbBinkVideo CPK 成员 m_Cpk/m_Cpk2 内，外层补成员会 C10；内层 union 变体不落 ida_structs.data_members",
+   "evidence": "0x005321c7"
+  },
+  {
+   "alias": "byte_ABE000",
+   "owner": "gbBinkVideo",
+   "offset": "0x83828",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbBinkVideo CPK 成员 m_Cpk/m_Cpk2 内，外层补成员会 C10；内层 union 变体不落 ida_structs.data_members",
+   "evidence": "0x0047dfdf"
+  },
+  {
+   "alias": "byte_ABE00B",
+   "owner": "gbBinkVideo",
+   "offset": "0x83833",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 gbBinkVideo CPK 成员 m_Cpk/m_Cpk2 内，外层补成员会 C10；内层 union 变体不落 ida_structs.data_members",
+   "evidence": "0x005260e4"
+  },
+  {
+   "alias": "g_pathFinder",
+   "owner": "PalScript",
+   "offset": "0x488",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "overlap_existing",
+   "reason": "落在既有成员/union 内部（PalScript 0x88 in m_nTodo_04C、0xa6 in m_nSnowParticles、0x108/0x110 in m_WaitObjList、0x488 in m_RoleSlotArray；ScriptSystemData 0x1014 in m_CmdObjArray0、0x188 in m_mapPlayer）",
+   "evidence": "0x004117a0"
+  },
+  {
+   "alias": "dword_C109F0",
+   "owner": "PalScript",
+   "offset": "0x88",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "overlap_existing",
+   "reason": "落在既有成员/union 内部（PalScript 0x88 in m_nTodo_04C、0xa6 in m_nSnowParticles、0x108/0x110 in m_WaitObjList、0x488 in m_RoleSlotArray；ScriptSystemData 0x1014 in m_CmdObjArray0、0x188 in m_mapPlayer）",
+   "evidence": "0x0041f465"
+  },
+  {
+   "alias": "byte_C10A0E",
+   "owner": "PalScript",
+   "offset": "0xa6",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "overlap_existing",
+   "reason": "落在既有成员/union 内部（PalScript 0x88 in m_nTodo_04C、0xa6 in m_nSnowParticles、0x108/0x110 in m_WaitObjList、0x488 in m_RoleSlotArray；ScriptSystemData 0x1014 in m_CmdObjArray0、0x188 in m_mapPlayer）",
+   "evidence": "0x004091c4"
+  },
+  {
+   "alias": "byte_17A8EF5",
+   "owner": "RoleSystem",
+   "offset": "0x40d",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004dd6ea"
+  },
+  {
+   "alias": "byte_17A8EF6",
+   "owner": "RoleSystem",
+   "offset": "0x40e",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004dd6d5"
+  },
+  {
+   "alias": "byte_17A8EF7",
+   "owner": "RoleSystem",
+   "offset": "0x40f",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004dd6c0"
+  },
+  {
+   "alias": "byte_17A8EF8",
+   "owner": "RoleSystem",
+   "offset": "0x410",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004dd6ac"
+  },
+  {
+   "alias": "dword_17A8E6C",
+   "owner": "RoleSystem",
+   "offset": "0x384",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db285"
+  },
+  {
+   "alias": "dword_17A8E7C",
+   "owner": "RoleSystem",
+   "offset": "0x394",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db2ed"
+  },
+  {
+   "alias": "dword_17A8E88",
+   "owner": "RoleSystem",
+   "offset": "0x3a0",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db337"
+  },
+  {
+   "alias": "dword_17A8E8C",
+   "owner": "RoleSystem",
+   "offset": "0x3a4",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db33d"
+  },
+  {
+   "alias": "dword_17A8E94",
+   "owner": "RoleSystem",
+   "offset": "0x3ac",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db376"
+  },
+  {
+   "alias": "dword_17A8E98",
+   "owner": "RoleSystem",
+   "offset": "0x3b0",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db389"
+  },
+  {
+   "alias": "dword_17A8E9C",
+   "owner": "RoleSystem",
+   "offset": "0x3b4",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db38f"
+  },
+  {
+   "alias": "dword_17A8EA0",
+   "owner": "RoleSystem",
+   "offset": "0x3b8",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db395"
+  },
+  {
+   "alias": "dword_17A8EA4",
+   "owner": "RoleSystem",
+   "offset": "0x3bc",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db3c4"
+  },
+  {
+   "alias": "dword_17A8EB0",
+   "owner": "RoleSystem",
+   "offset": "0x3c8",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db3e3"
+  },
+  {
+   "alias": "dword_17A8EB4",
+   "owner": "RoleSystem",
+   "offset": "0x3cc",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db414"
+  },
+  {
+   "alias": "dword_17A8EB8",
+   "owner": "RoleSystem",
+   "offset": "0x3d0",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db427"
+  },
+  {
+   "alias": "dword_17A8EBC",
+   "owner": "RoleSystem",
+   "offset": "0x3d4",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db42d"
+  },
+  {
+   "alias": "dword_17A8EC0",
+   "owner": "RoleSystem",
+   "offset": "0x3d8",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db433"
+  },
+  {
+   "alias": "dword_17A8EC4",
+   "owner": "RoleSystem",
+   "offset": "0x3dc",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db464"
+  },
+  {
+   "alias": "dword_17A8EC8",
+   "owner": "RoleSystem",
+   "offset": "0x3e0",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db477"
+  },
+  {
+   "alias": "dword_17A8ECC",
+   "owner": "RoleSystem",
+   "offset": "0x3e4",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db47d"
+  },
+  {
+   "alias": "dword_17A8ED0",
+   "owner": "RoleSystem",
+   "offset": "0x3e8",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db483"
+  },
+  {
+   "alias": "dword_17A8EDC",
+   "owner": "RoleSystem",
+   "offset": "0x3f4",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004de4b3"
+  },
+  {
+   "alias": "flt_17A8E68",
+   "owner": "RoleSystem",
+   "offset": "0x380",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db2a8"
+  },
+  {
+   "alias": "g_MagicUseTimeByRole",
+   "owner": "RoleSystem",
+   "offset": "0x3f8",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004ddcd8"
+  },
+  {
+   "alias": "g_ScriptMgrStringBuffer",
+   "owner": "ScriptSystemData",
+   "offset": "0xfa0",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "free_landed",
+   "reason": "已补视图成员（ScriptSystemData 0xe94/0xfa0）",
+   "evidence": "0x00431f15"
+  },
+  {
+   "alias": "dword_17A8E74",
+   "owner": "RoleSystem",
+   "offset": "0x38c",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db2d4"
+  },
+  {
+   "alias": "dword_17A8E78",
+   "owner": "RoleSystem",
+   "offset": "0x390",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db2e7"
+  },
+  {
+   "alias": "dword_17A8E80",
+   "owner": "RoleSystem",
+   "offset": "0x398",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db2f3"
+  },
+  {
+   "alias": "dword_17A8E84",
+   "owner": "RoleSystem",
+   "offset": "0x39c",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db324"
+  },
+  {
+   "alias": "dword_17A8E90",
+   "owner": "RoleSystem",
+   "offset": "0x3a8",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db343"
+  },
+  {
+   "alias": "dword_17A8EA8",
+   "owner": "RoleSystem",
+   "offset": "0x3c0",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db3d7"
+  },
+  {
+   "alias": "dword_17A8EAC",
+   "owner": "RoleSystem",
+   "offset": "0x3c4",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004db3dd"
+  },
+  {
+   "alias": "dword_17A8ED8",
+   "owner": "RoleSystem",
+   "offset": "0x3f0",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "embedded_subobject",
+   "reason": "位于 RoleSystem.m_partyActor(Actor, size820, 0x1a8..0x4dc) 内，外层直接补成员会与 m_partyActor 重叠(C10)",
+   "evidence": "0x004de4a8"
+  },
+  {
+   "alias": "dword_C10A70",
+   "owner": "PalScript",
+   "offset": "0x108",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "overlap_existing",
+   "reason": "落在既有成员/union 内部（PalScript 0x88 in m_nTodo_04C、0xa6 in m_nSnowParticles、0x108/0x110 in m_WaitObjList、0x488 in m_RoleSlotArray；ScriptSystemData 0x1014 in m_CmdObjArray0、0x188 in m_mapPlayer）",
+   "evidence": "0x0040bbb2"
+  },
+  {
+   "alias": "dword_C10A78",
+   "owner": "PalScript",
+   "offset": "0x110",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "overlap_existing",
+   "reason": "落在既有成员/union 内部（PalScript 0x88 in m_nTodo_04C、0xa6 in m_nSnowParticles、0x108/0x110 in m_WaitObjList、0x488 in m_RoleSlotArray；ScriptSystemData 0x1014 in m_CmdObjArray0、0x188 in m_mapPlayer）",
+   "evidence": "0x0040bbc2"
+  },
+  {
+   "alias": "g_nSceneScriptCount",
+   "owner": "ScriptSystemData",
+   "offset": "0x1014",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "overlap_existing",
+   "reason": "落在既有成员/union 内部（PalScript 0x88 in m_nTodo_04C、0xa6 in m_nSnowParticles、0x108/0x110 in m_WaitObjList、0x488 in m_RoleSlotArray；ScriptSystemData 0x1014 in m_CmdObjArray0、0x188 in m_mapPlayer）",
+   "evidence": "0x00432237"
+  },
+  {
+   "alias": "unk_17A9B50",
+   "owner": "RoleSystem",
+   "offset": "0x1068",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "overlap_existing",
+   "reason": "落在既有成员 m_configData int[96](0x1000..0x1180) 或 m_partyUI3 内部，属别名视图，不是空位",
+   "evidence": ""
+  },
+  {
+   "alias": "unk_D8B4A0",
+   "owner": "ScriptSystemData",
+   "offset": "0x188",
+   "bytes": 4,
+   "current": "未建模",
+   "classification": "overlap_existing",
+   "reason": "落在既有成员/union 内部（PalScript 0x88 in m_nTodo_04C、0xa6 in m_nSnowParticles、0x108/0x110 in m_WaitObjList、0x488 in m_RoleSlotArray；ScriptSystemData 0x1014 in m_CmdObjArray0、0x188 in m_mapPlayer）",
+   "evidence": ""
+  }
+ ]
 }
