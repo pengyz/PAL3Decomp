@@ -2124,11 +2124,14 @@ def _fix_ptr_int_compare(code, ctx):
             if n not in line:
                 continue
             # name OP rhs(int)
-            line = re.sub(r'(?<![\w>])' + re.escape(n) + r'\s*(<=|>=|==|!=|<|>)\s*(\d+|[A-Za-z_]\w*)',
+            # [#476] 成员访问 `obj.m_nSize < 0` 不能把 cast 插到点号后
+            # （`this[40].(int)m_nSize` 再叠一次就是 C2059）。点号/箭头同属
+            # 成员链，必须在 lookbehind 里排除。
+            line = re.sub(r'(?<![\w>.])' + re.escape(n) + r'\s*(<=|>=|==|!=|<|>)\s*(\d+|[A-Za-z_]\w*)',
                           lambda m: '(int)%s %s %s' % (n, m.group(1), m.group(2))
                           if (m.group(2).isdigit() or m.group(2) in intvars) else m.group(0), line)
             # lhs(int) OP name
-            line = re.sub(r'(\d+|[A-Za-z_]\w*)\s*(<=|>=|==|!=|<|>)\s*(?<![\w>])' + re.escape(n) + r'\b',
+            line = re.sub(r'(\d+|[A-Za-z_]\w*)\s*(<=|>=|==|!=|<|>)\s*(?<![\w>.])' + re.escape(n) + r'\b',
                           lambda m: '%s %s (int)%s' % (m.group(1), m.group(2), n)
                           if (m.group(1).isdigit() or m.group(1) in intvars) else m.group(0), line)
         out.append(line)
