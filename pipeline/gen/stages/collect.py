@@ -142,6 +142,96 @@ def _is_synthetic_product(method, entry):
         and not method.startswith('~')
 
 
+
+# ---------------------------------------------------------------------------
+# [#450] export 面事实消费：vptr 首写补写 + .rdata 常量读还原
+#   数据来源：asm/pal3/vtables.json 与 decomp JSON 的 data_refs（#448 导出）。
+#   不读 exe 反汇编；两族各带独立 env 开关。
+# ---------------------------------------------------------------------------
+_EXPORT_VTABLES = None
+
+
+def _export_vtable_addrs():
+    global _EXPORT_VTABLES
+    if _EXPORT_VTABLES is None:
+        s = set()
+        try:
+            import json as _json
+            from pathlib import Path as _Path
+            p = _Path(__file__).resolve().parents[3] / 'asm' / 'pal3' / 'vtables.json'
+            if p.is_file():
+                d = _json.loads(p.read_text(encoding='utf-8'))
+                for v in (d.get('vtables') or []):
+                    a = str(v.get('addr') or '')
+                    if a:
+                        s.add(int(a, 16))
+        except Exception:
+            s = set()
+        _EXPORT_VTABLES = s
+    return _EXPORT_VTABLES
+
+
+def _apply_export_surface_facts(code, d):
+    """[#450] 用 data_refs + vtables 补两处字节差；缺字段时原样返回（降级）。"""
+    import os as _os
+    if not code:
+        return code
+    refs = []
+    for a in (d.get('data_refs') or []):
+        try:
+            refs.append(int(str(a), 16))
+        except Exception:
+            pass
+    if not refs:
+        return code
+    vt = _export_vtable_addrs()
+    vt_refs = [a for a in refs if a in vt]
+    other_refs = [a for a in refs if a not in vt]
+    lines = code.split('\n')
+    changed = False
+    # --- 1) vptr 首写：仅「无现成 vptr 行 + 恰好一个 vtable 引用 + 有基类 ctor 调用」 ---
+    if (len(vt_refs) == 1 and _os.environ.get('PAL3_DISABLE_450_VPTR', '0') != '1'
+            and not any(('off_' in ln or '__vftable' in ln) for ln in lines)):
+        # 析构函数不写 vptr（构建期 vtable 已由编译器/基类 dtor 处理；#450 首跑
+        # UITitle_ArcSave 析构被注入导致 `_this` 未声明 + 5 条错）
+        if not any('::~' in ln for ln in lines[:6]):
+            ctor_idx = None
+            for i, ln in enumerate(lines):
+                if 'this' in ln and re.match(r'^\s*[A-Za-z_]\w*::\w+\(', ln):
+                    ctor_idx = i
+                    break
+            alias = None
+            for ln in lines[:12]:
+                m_alias = re.search(r'\b(\w+)\s*=\s*this\s*;', ln)
+                if m_alias:
+                    alias = m_alias.group(1)
+                    break
+            if ctor_idx is not None and alias is not None:
+                lines.insert(ctor_idx + 1,
+                             '  *(unsigned long *)%s = 0x%XUL; // [#450] vptr from vtables.json'
+                             % (alias, vt_refs[0]))
+                changed = True
+    # --- 2) .rdata 常量读：唯一非 vtable 引用 + 唯一直赋浮点字面量 ---
+    if (len(other_refs) == 1 and _os.environ.get('PAL3_DISABLE_450_RDATA', '0') != '1'):
+        rx = re.compile(r'^(\s*)([A-Za-z_]\w*)\s*=\s*(-?\d+\.\d+(?:[eE][+-]?\d+)?)\s*;\s*$')
+        hits = [(i, m) for i, ln in enumerate(lines) for m in [rx.match(ln)] if m]
+        if len(hits) == 1:
+            i, m = hits[0]
+            indent, lhs, lit = m.group(1), m.group(2), m.group(3)
+            sym = 'g_rdata_%x' % other_refs[0]
+            # 声明插在函数体开头（禁止插在 if 语句体内——无括号 if 会被拆成
+            # 「声明当 body、赋值悬空」两条语句，见 #450 首跑 3 单元 C2065）
+            body = next((j for j, ln in enumerate(lines) if ln.strip() == '{'), None)
+            if body is not None:
+                lines.insert(body + 1,
+                             '  static double %s = %s; // [#450] .rdata const from data_refs'
+                             % (sym, lit))
+                i += 1
+                lines[i] = '%s%s = *(float *)&%s;' % (indent, lhs, sym)
+                changed = True
+    return '\n'.join(lines) if changed else code
+
+
 def collect_functions(decomp_dir=None):
     """Collect all functions from decomp, grouped by class and free functions.
 
@@ -175,7 +265,7 @@ def collect_functions(decomp_dir=None):
             continue
 
         name = d.get('name', '')
-        code = d.get('decompiled_c', '')
+        code = _apply_export_surface_facts(d.get('decompiled_c', ''), d)
         addr = d.get('address', '')
         sig = d.get('signature', '')
 
