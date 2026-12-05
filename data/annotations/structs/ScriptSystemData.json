@@ -764,11 +764,23 @@
    "source": "CRT:PtrArray::Clear_confirmed",
    "evidence_level": "unverified"
   },
+  "0xe94": {
+   "name": "m_iniReadBufHead",
+   "type": "unsigned char[96]",
+   "source": "OVERLAP-VIEW #472：全局 g_iniReadBuf(0xD8C1AC, CHAR[260]) 的头部视图；owner 内 0xe94..0xef4 空闲(前一成员 m_fScriptTileSize2@0xe64 结束0xe68，后一成员 m_nCmdParamCount@0xef4)，故只建模可容纳的96B头段，完整260B属独立全局缓冲",
+   "evidence_level": "B"
+  },
   "0x678": {
    "name": "m_nArrData",
    "type": "int[20]",
    "source": "[伪语义批 1 折叠 2026-10-16] 17 散名 m_nArrData_58..A4 → int[20]@1656（跨 80B 含 3 空槽 0x688/0x698/0x6A8）。证据等级（诚实标注）：**数组语义=命名来历推断**（同前缀 m_nArrData + 步距 4 连跑 + 空槽形=gap-fill 导入拆散原数组）；**无索引访问证据**（全图 9607 disp 谱 0 命中 `[reg+N*i+M]` 形）⇒ 字节等价性靠**常量下标折叠**（arr[i]≡[base+4i] ✓ 四道门①布局等价成立）。lead 裁决 A（2026-10-16）：命名来历+布局等价为据。",
    "evidence_level": "unverified"
+  },
+  "0xfa0": {
+   "name": "m_scriptMgrStringBufferHead",
+   "type": "unsigned char[4]",
+   "source": "OVERLAP-VIEW #472：全局 g_ScriptMgrStringBuffer(0xD8C2B8, char[16]) 的首4B视图；owner 0xfa0..0xfa4 为空闲(m_pCurrentBlock@0xf98 ends0xfa0、m_nScriptState@0xfa4)，成员定长4B避免与下一成员重叠；完整16B属独立全局缓冲",
+   "evidence_level": "B"
   }
  },
  "methods": {},

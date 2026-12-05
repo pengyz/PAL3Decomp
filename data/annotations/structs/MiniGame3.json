@@ -53,25 +53,25 @@
    "source": "同 0x18，GetTickCount 差值>0x3E8 触发重置（ctor 清0）"
   },
   "0x20": {
-   "name": "m_bFlag20",
+   "name": "m_bHasModel",
    "type": "unsigned char",
    "evidence_level": "A",
    "source": "ctor mov [esi+20h],al=0；Update byte+32 置1/清0"
   },
   "0x24": {
-   "name": "m_bFlag24",
+   "name": "m_bLoadPending",
    "type": "unsigned char",
    "evidence_level": "A",
    "source": "Update `*((_BYTE*)v2+36)` 置1；init set [esi+26h]? 该字节在 init 末尾 [esi+26h]=1 是 0x26"
   },
   "0x25": {
-   "name": "m_bFlag25",
+   "name": "m_bRetryLoad",
    "type": "unsigned char",
    "evidence_level": "A",
    "source": "Update `*((_BYTE*)v2+37)` 置1"
   },
   "0x26": {
-   "name": "m_bFlag26",
+   "name": "m_bModelVisible",
    "type": "unsigned char",
    "evidence_level": "A",
    "source": "sub_535120 末尾 mov byte ptr [esi+26h],1"
@@ -108,19 +108,19 @@
    "note": "类型/语义待证：仅有单条访问形或零访问，按 asm 访问宽度定名"
   },
   "0x3c": {
-   "name": "m_bFlag3C",
+   "name": "m_bInitialised",
    "type": "unsigned char",
    "evidence_level": "A",
    "source": "ctor mov [esi+3Ch],cl=1；Update byte+60"
   },
   "0x3d": {
-   "name": "m_bFlag3D",
+   "name": "m_bActive",
    "type": "unsigned char",
    "evidence_level": "A",
    "source": "ctor 置1、Update byte+61"
   },
   "0x3e": {
-   "name": "m_bFlag3E",
+   "name": "m_bPaused",
    "type": "unsigned char",
    "evidence_level": "A",
    "source": "ctor 清0、Update byte+62"
