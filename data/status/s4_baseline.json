@@ -21,26 +21,26 @@
   "symbols": 2108,
   "matched": 1950,
   "unmatched": 359,
-  "match_L1": 314,
-  "match_L1_semantic": 24,
-  "partial": 1448,
+  "match_L1": 316,
+  "match_L1_semantic": 23,
+  "partial": 1446,
   "oob": 1,
   "compile_skip": 1,
   "oob_text_end": 0,
   "oob_file_end": 1,
   "unresolved_synth": 187,
-  "reloc_total": 18395,
-  "reloc_ok": 3683,
+  "reloc_total": 18401,
+  "reloc_ok": 3666,
   "reloc_mismatch": 0,
-  "reloc_unresolved": 14712,
-  "rsite_total": 18395,
-  "rsite_unaligned": 17634,
-  "l1_bytes": 12876,
-  "l1_hidden_reloc_bytes": 2115,
-  "l1_reloc_covered_bytes": 3044,
-  "rsite_ok": 169,
-  "rsite_class_ok": 520,
-  "rsite_unresolved": 27,
+  "reloc_unresolved": 14735,
+  "rsite_total": 18401,
+  "rsite_unaligned": 17631,
+  "l1_bytes": 13007,
+  "l1_hidden_reloc_bytes": 2132,
+  "l1_reloc_covered_bytes": 3080,
+  "rsite_ok": 172,
+  "rsite_class_ok": 521,
+  "rsite_unresolved": 28,
   "rsite_unresolved_samples": [
    {
     "va": "0x0051b160",
@@ -167,6 +167,34 @@
     "tgt": "0x0056ab9c",
     "exp": "sub_56AB9C",
     "sym": "??_7PtrArray@@6B@"
+   },
+   {
+    "va": "0x004b7ce0",
+    "off": 9,
+    "tgt": "0x00000000",
+    "exp": "sub_0",
+    "sym": "__except_list"
+   },
+   {
+    "va": "0x004b7ce0",
+    "off": 17,
+    "tgt": "0x00000000",
+    "exp": "sub_0",
+    "sym": "__except_list"
+   },
+   {
+    "va": "0x004b7ce0",
+    "off": 31,
+    "tgt": "0x0056f450",
+    "exp": "sub_56F450",
+    "sym": "??_7ScreenEffectNode@@6B@"
+   },
+   {
+    "va": "0x004b7ce0",
+    "off": 71,
+    "tgt": "0x00000000",
+    "exp": "sub_0",
+    "sym": "__except_list"
    },
    {
     "va": "0x0043d880",
@@ -342,9 +370,9 @@
     "orig": null
    }
   ],
-  "rsite_self_local": 28,
+  "rsite_self_local": 29,
   "rsite_ok_directname": 5,
-  "rsite_class_mismatch": 11,
+  "rsite_class_mismatch": 14,
   "carrier_suspect_l1": [
    {
     "symbol": "??_GEffCallBackNode@@UAEPAXI@Z",
@@ -924,7 +952,7 @@
    "name": "CCBLineupWindow::OnMessage(int *)",
    "va": "0x0051d340",
    "status": "partial",
-   "match_pct": 53.4,
+   "match_pct": 54.0,
    "size": 176
   },
   {
@@ -1203,7 +1231,7 @@
    "name": "CCBRoleState::CCBRoleState(void)",
    "va": "0x00456ab0",
    "status": "partial",
-   "match_pct": 42.0,
+   "match_pct": 43.2,
    "size": 169
   },
   {
@@ -2508,7 +2536,7 @@
    "name": "CCBRoleState::AISelectSkill(uint,int,char)",
    "va": "0x004f6370",
    "status": "partial",
-   "match_pct": 10.5,
+   "match_pct": 11.4,
    "size": 789
   },
   {
@@ -3219,7 +3247,7 @@
    "name": "CCBUI::CCBUI(int)",
    "va": "0x005160a0",
    "status": "partial",
-   "match_pct": 69.4,
+   "match_pct": 74.1,
    "size": 85
   },
   {
@@ -3498,7 +3526,7 @@
    "name": "CUtil::CUtil(void)",
    "va": "0x00523130",
    "status": "partial",
-   "match_pct": 32.1,
+   "match_pct": 31.4,
    "size": 159
   },
   {
@@ -5504,7 +5532,7 @@
    "name": "AStarPathFinder::`scalar deleting destructor'(uint)",
    "va": "0x00401030",
    "status": "partial",
-   "match_pct": 40.0,
+   "match_pct": 33.3,
    "size": 30
   },
   {
@@ -6080,7 +6108,7 @@
    "name": "CCBUIPanel::CCBUIPanel(void)",
    "va": "0x004460d0",
    "status": "partial",
-   "match_pct": 43.2,
+   "match_pct": 40.4,
    "size": 213
   },
   {
@@ -6233,7 +6261,7 @@
    "name": "CCBUIPanel::OnMessage(int,uint,int)",
    "va": "0x0044a540",
    "status": "partial",
-   "match_pct": 22.1,
+   "match_pct": 22.3,
    "size": 480
   },
   {
@@ -6242,7 +6270,7 @@
    "name": "CCBUIPanel::Init(void)",
    "va": "0x00453d10",
    "status": "partial",
-   "match_pct": 18.2,
+   "match_pct": 19.8,
    "size": 313
   },
   {
@@ -6701,7 +6729,7 @@
    "name": "CPK::Init(void)",
    "va": "0x0053db90",
    "status": "partial",
-   "match_pct": 10.1,
+   "match_pct": 9.5,
    "size": 158
   },
   {
@@ -7016,7 +7044,7 @@
    "name": "GeomNode::InitFromFile(gbGeomNode const *,int)",
    "va": "0x00429af0",
    "status": "partial",
-   "match_pct": 32.1,
+   "match_pct": 31.6,
    "size": 424
   },
   {
@@ -7025,7 +7053,7 @@
    "name": "GeomNode::LoadFromNode(gbGeomNode const *)",
    "va": "0x004d0950",
    "status": "partial",
-   "match_pct": 29.5,
+   "match_pct": 35.1,
    "size": 268
   },
   {
@@ -7070,7 +7098,7 @@
    "name": "JusticeBookUI::~JusticeBookUI(void)",
    "va": "0x005284e0",
    "status": "partial",
-   "match_pct": 36.0,
+   "match_pct": 67.6,
    "size": 367
   },
   {
@@ -7088,7 +7116,7 @@
    "name": "JusticeBookUI::Render(void)",
    "va": "0x00528ed0",
    "status": "partial",
-   "match_pct": 63.2,
+   "match_pct": 64.0,
    "size": 125
   },
   {
@@ -8024,7 +8052,7 @@
    "name": "RenderTargetNode::RenderTargetNode(void)",
    "va": "0x004bd830",
    "status": "partial",
-   "match_pct": 52.0,
+   "match_pct": 84.0,
    "size": 25
   },
   {
@@ -8132,7 +8160,7 @@
    "name": "RoleCameraCtrl::~RoleCameraCtrl(void)",
    "va": "0x00450ad0",
    "status": "partial",
-   "match_pct": 58.5,
+   "match_pct": 63.4,
    "size": 82
   },
   {
@@ -8249,7 +8277,7 @@
    "name": "RoleStatePanel::InitUI(void)",
    "va": "0x004a1e40",
    "status": "partial",
-   "match_pct": 14.8,
+   "match_pct": 15.4,
    "size": 784
   },
   {
@@ -8258,7 +8286,7 @@
    "name": "RoleStatePanel::~RoleStatePanel(void)",
    "va": "0x004a2450",
    "status": "partial",
-   "match_pct": 26.3,
+   "match_pct": 44.9,
    "size": 630
   },
   {
@@ -8843,7 +8871,7 @@
    "name": "ScreenEffectNode::ScreenEffectNode(void)",
    "va": "0x004b7c30",
    "status": "partial",
-   "match_pct": 31.1,
+   "match_pct": 31.8,
    "size": 132
   },
   {
@@ -8860,8 +8888,8 @@
    "symbol": "??1ScreenEffectNode@@UAE@XZ",
    "name": "ScreenEffectNode::~ScreenEffectNode(void)",
    "va": "0x004b7ce0",
-   "status": "partial",
-   "match_pct": 74.7,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 79
   },
   {
@@ -8870,7 +8898,7 @@
    "name": "ScreenEffectNode::LoadTexture(int)",
    "va": "0x004b7d30",
    "status": "partial",
-   "match_pct": 33.8,
+   "match_pct": 34.4,
    "size": 459
   },
   {
@@ -8933,7 +8961,7 @@
    "name": "ScreenEffectRingNode::ScreenEffectRingNode(void)",
    "va": "0x004bee60",
    "status": "partial",
-   "match_pct": 43.5,
+   "match_pct": 42.5,
    "size": 193
   },
   {
@@ -9059,7 +9087,7 @@
    "name": "SkillUI::SkillUI(void)",
    "va": "0x00525120",
    "status": "partial",
-   "match_pct": 31.2,
+   "match_pct": 32.0,
    "size": 927
   },
   {
@@ -9095,7 +9123,7 @@
    "name": "SkillUI::Render(void)",
    "va": "0x00526660",
    "status": "partial",
-   "match_pct": 43.9,
+   "match_pct": 45.3,
    "size": 223
   },
   {
@@ -9104,7 +9132,7 @@
    "name": "SkillUI::Update(int,int)",
    "va": "0x00526740",
    "status": "partial",
-   "match_pct": 27.7,
+   "match_pct": 29.2,
    "size": 610
   },
   {
@@ -9122,7 +9150,7 @@
    "name": "SkillUI::UpdateClouds(int,int)",
    "va": "0x00527230",
    "status": "partial",
-   "match_pct": 19.8,
+   "match_pct": 20.1,
    "size": 308
   },
   {
@@ -9131,7 +9159,7 @@
    "name": "SkillUI::ResetStarFrames(int)",
    "va": "0x00527370",
    "status": "partial",
-   "match_pct": 32.1,
+   "match_pct": 34.6,
    "size": 81
   },
   {
@@ -9140,7 +9168,7 @@
    "name": "SkillUI::AdvanceToNextSlot(void)",
    "va": "0x00527510",
    "status": "partial",
-   "match_pct": 21.1,
+   "match_pct": 21.5,
    "size": 256
   },
   {
@@ -9212,7 +9240,7 @@
    "name": "SwordUI::SwordUI(void)",
    "va": "0x004a6f10",
    "status": "partial",
-   "match_pct": 33.5,
+   "match_pct": 33.6,
    "size": 1873
   },
   {
@@ -9230,7 +9258,7 @@
    "name": "SwordUI::~SwordUI(void)",
    "va": "0x004a7690",
    "status": "partial",
-   "match_pct": 22.6,
+   "match_pct": 21.9,
    "size": 1441
   },
   {
@@ -9896,7 +9924,7 @@
    "name": "UICaption::~UICaption(void)",
    "va": "0x0043a810",
    "status": "partial",
-   "match_pct": 48.9,
+   "match_pct": 50.0,
    "size": 92
   },
   {
@@ -9941,7 +9969,7 @@
    "name": "UICaption::LayoutDefault(void)",
    "va": "0x00450320",
    "status": "partial",
-   "match_pct": 17.6,
+   "match_pct": 19.1,
    "size": 68
   },
   {
@@ -9995,7 +10023,7 @@
    "name": "UICoverFrm::~UICoverFrm(void)",
    "va": "0x0052bd50",
    "status": "partial",
-   "match_pct": 39.3,
+   "match_pct": 41.4,
    "size": 239
   },
   {
@@ -10517,7 +10545,7 @@
    "name": "UIMap::Init(void)",
    "va": "0x004410f0",
    "status": "partial",
-   "match_pct": 19.5,
+   "match_pct": 17.3,
    "size": 185
   },
   {
@@ -10526,7 +10554,7 @@
    "name": "UIMap::~UIMap(void)",
    "va": "0x004411d0",
    "status": "partial",
-   "match_pct": 63.9,
+   "match_pct": 50.0,
    "size": 108
   },
   {
@@ -10841,7 +10869,7 @@
    "name": "UIPushButton::CreateWithTextures(int,void *,UIWnd *,char const *,char)",
    "va": "0x00440810",
    "status": "partial",
-   "match_pct": 45.4,
+   "match_pct": 45.7,
    "size": 326
   },
   {
@@ -10850,7 +10878,7 @@
    "name": "UIPushButton::FormatText(char const *,char)",
    "va": "0x00440960",
    "status": "partial",
-   "match_pct": 60.4,
+   "match_pct": 61.0,
    "size": 187
   },
   {
@@ -10859,7 +10887,7 @@
    "name": "UIPushButton::LoadResource(int,char)",
    "va": "0x00440a20",
    "status": "partial",
-   "match_pct": 54.5,
+   "match_pct": 55.1,
    "size": 187
   },
   {
@@ -10868,7 +10896,7 @@
    "name": "UIPushButton::LoadTexture(char const *,char)",
    "va": "0x00440ae0",
    "status": "partial",
-   "match_pct": 60.4,
+   "match_pct": 61.0,
    "size": 187
   },
   {
@@ -10876,8 +10904,8 @@
    "symbol": "?HideAll@UIPushButton@@UAEXXZ",
    "name": "UIPushButton::HideAll(void)",
    "va": "0x00440ba0",
-   "status": "partial",
-   "match_pct": 98.1,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 52
   },
   {
@@ -10913,7 +10941,7 @@
    "name": "UIPushButton::LoadTextureByName(void *,char)",
    "va": "0x00442480",
    "status": "partial",
-   "match_pct": 23.2,
+   "match_pct": 24.7,
    "size": 190
   },
   {
@@ -10985,7 +11013,7 @@
    "name": "UIRoleDialog::UIRoleDialog(void)",
    "va": "0x004a12f0",
    "status": "partial",
-   "match_pct": 36.7,
+   "match_pct": 34.5,
    "size": 229
   },
   {
@@ -11003,7 +11031,7 @@
    "name": "UIRoleDialog::~UIRoleDialog(void)",
    "va": "0x004a1410",
    "status": "partial",
-   "match_pct": 33.9,
+   "match_pct": 32.7,
    "size": 168
   },
   {
@@ -11192,7 +11220,7 @@
    "name": "UISceneFrm::~UISceneFrm(void)",
    "va": "0x00459260",
    "status": "partial",
-   "match_pct": 33.7,
+   "match_pct": 28.2,
    "size": 252
   },
   {
@@ -11444,7 +11472,7 @@
    "name": "UISceneMap::Init(void)",
    "va": "0x00450dc0",
    "status": "partial",
-   "match_pct": 16.2,
+   "match_pct": 16.8,
    "size": 197
   },
   {
@@ -11606,7 +11634,7 @@
    "name": "UIScenePanel::UIScenePanel(void)",
    "va": "0x0044ba60",
    "status": "partial",
-   "match_pct": 29.8,
+   "match_pct": 29.2,
    "size": 759
   },
   {
@@ -11678,7 +11706,7 @@
    "name": "UIScenePanel::ActivatePanel(int)",
    "va": "0x0052caf0",
    "status": "partial",
-   "match_pct": 10.2,
+   "match_pct": 8.7,
    "size": 587
   },
   {
@@ -11759,7 +11787,7 @@
    "name": "UITitle::UITitle(void)",
    "va": "0x0044ab90",
    "status": "partial",
-   "match_pct": 37.6,
+   "match_pct": 37.2,
    "size": 298
   },
   {
@@ -11903,7 +11931,7 @@
    "name": "UITitle_JDHY::DestroyPages(void)",
    "va": "0x004b01d0",
    "status": "partial",
-   "match_pct": 16.8,
+   "match_pct": 16.4,
    "size": 839
   },
   {
@@ -11912,7 +11940,7 @@
    "name": "UITitle_JDHY::~UITitle_JDHY(void)",
    "va": "0x004b0540",
    "status": "partial",
-   "match_pct": 33.8,
+   "match_pct": 34.6,
    "size": 722
   },
   {
@@ -11957,7 +11985,7 @@
    "name": "UITitle_JDHY::ResetNoteState(void)",
    "va": "0x004b1c00",
    "status": "partial",
-   "match_pct": 16.0,
+   "match_pct": 17.3,
    "size": 75
   },
   {
@@ -11975,7 +12003,7 @@
    "name": "UITitle_JDHY::ScrollDown(int)",
    "va": "0x004b1ea0",
    "status": "partial",
-   "match_pct": 39.7,
+   "match_pct": 41.9,
    "size": 267
   },
   {
@@ -11984,7 +12012,7 @@
    "name": "UITitle_JDHY::ScrollUp(int)",
    "va": "0x004b1fb0",
    "status": "partial",
-   "match_pct": 25.1,
+   "match_pct": 26.6,
    "size": 263
   },
   {
@@ -11993,7 +12021,7 @@
    "name": "UITitle_JDHY::HandleInput(void)",
    "va": "0x004b20c0",
    "status": "partial",
-   "match_pct": 17.7,
+   "match_pct": 17.9,
    "size": 939
   },
   {
@@ -12029,7 +12057,7 @@
    "name": "UITitle_JDHY::HandleNavigation(void)",
    "va": "0x004b2d20",
    "status": "partial",
-   "match_pct": 25.8,
+   "match_pct": 25.9,
    "size": 919
   },
   {
@@ -12056,7 +12084,7 @@
    "name": "UITitle_JDHY::UpdateTextPosition(void)",
    "va": "0x004b3270",
    "status": "partial",
-   "match_pct": 26.2,
+   "match_pct": 28.0,
    "size": 503
   },
   {
@@ -12227,7 +12255,7 @@
    "name": "UITitle_YXXX::Create(void)",
    "va": "0x0047dca0",
    "status": "partial",
-   "match_pct": 6.9,
+   "match_pct": 7.9,
    "size": 189
   },
   {
@@ -12407,7 +12435,7 @@
    "name": "gbLightObj::~gbLightObj(void)",
    "va": "0x00423880",
    "status": "partial",
-   "match_pct": 20.4,
+   "match_pct": 22.6,
    "size": 319
   },
   {
@@ -14288,7 +14316,7 @@
    "name": "Object3D::Load(char const *,int)",
    "va": "0x0047cb90",
    "status": "partial",
-   "match_pct": 23.5,
+   "match_pct": 22.4,
    "size": 477
   },
   {
@@ -14297,7 +14325,7 @@
    "name": "Object3D::LoadObject(char const *,int)",
    "va": "0x0047cd70",
    "status": "partial",
-   "match_pct": 24.9,
+   "match_pct": 24.7,
    "size": 361
   },
   {
@@ -14612,7 +14640,7 @@
    "name": "Role::~Role(void)",
    "va": "0x00411ca0",
    "status": "partial",
-   "match_pct": 22.0,
+   "match_pct": 22.6,
    "size": 341
   },
   {
@@ -15098,7 +15126,7 @@
    "name": "EquipUI::~EquipUI",
    "va": "0x00499030",
    "status": "partial",
-   "match_pct": 26.3,
+   "match_pct": 26.6,
    "size": 925
   },
   {
@@ -15143,7 +15171,7 @@
    "name": "EquipUI::UpdateDisplay(int,int)",
    "va": "0x0049fbe0",
    "status": "partial",
-   "match_pct": 20.7,
+   "match_pct": 20.5,
    "size": 532
   },
   {
@@ -15863,7 +15891,7 @@
    "name": "UIListBox::UIListBox_Init(void)",
    "va": "0x00451850",
    "status": "partial",
-   "match_pct": 11.7,
+   "match_pct": 10.2,
    "size": 137
   },
   {
@@ -15944,7 +15972,7 @@
    "name": "UIListBox::InitWithPalScript(int,int)",
    "va": "0x00470a60",
    "status": "partial",
-   "match_pct": 14.0,
+   "match_pct": 15.9,
    "size": 1204
   },
   {
@@ -17355,6 +17383,11 @@
    30
   ],
   [
+   "ScreenEffectNode::~ScreenEffectNode(void)",
+   4947168,
+   79
+  ],
+  [
    "ScreenEffectRingNode::CleanupTextures(void)",
    4977008,
    65
@@ -17668,6 +17701,11 @@
    "UIProgressBar::`scalar deleting destructor'(uint)",
    4428048,
    30
+  ],
+  [
+   "UIPushButton::HideAll(void)",
+   4459424,
+   52
   ],
   [
    "UIPushButton::IsHidden(void)",

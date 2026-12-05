@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-12-06T02:15:00+08:00",
+  "unit": "pal3/src/Role/RoleSystem.cpp",
+  "census": {"generated_at": "2026-12-06T01:02:30", "total": 229, "ok": 193, "fail_own": 36, "sum": 167},
+  "target": "C2109 7 + C2106 5",
+  "rows": [
+    {"line": 2040, "codes": ["C2109", "C2106"], "src": "reg_EDI[2] = _ET1;", "decl": "unsigned long reg_EDI @1652", "layer": "generator"},
+    {"line": 2089, "codes": ["C2109", "C2106"], "src": "reg_EAX[1] = _ET1;", "decl": "unsigned long reg_EAX @1650", "layer": "generator"},
+    {"line": 2095, "codes": ["C2109", "C2106"], "src": "reg_EAX[2] = _ET1;", "decl": "unsigned long reg_EAX @1650", "layer": "generator"},
+    {"line": 2110, "codes": ["C2109", "C2106"], "src": "reg_EAX[1] = _ET1;", "decl": "unsigned long reg_EAX @1650", "layer": "generator"},
+    {"line": 2117, "codes": ["C2109", "C2106"], "src": "reg_EAX[2] = _ET1;", "decl": "unsigned long reg_EAX @1650", "layer": "generator"},
+    {"line": 6267, "codes": ["C2109"], "src": "v6 = 0x3[v2] - 1;", "decl": "literal 0x3 as base", "layer": "generator"},
+    {"line": 6268, "codes": ["C2109"], "src": "if ( 0x3[v2] == 1 )", "decl": "literal 0x3 as base", "layer": "generator"}
+  ],
+  "annotation_fixable": 0,
+  "mechanism_test": {"before": ["C2109","C2106","C2109","C2106","C2109"], "after": [], "dir": "/tmp/t482x"},
+  "fix": {"file": "pipeline/gen/stages/stage5_fixup.py", "rules": ["reg_write_subscript", "literal_base_subscript"], "status": "needs_write_scope"},
+  "boundary": "RoleSystem.json unchanged; other 5 errors in same unit out of this card's 12"
+}
