@@ -206,11 +206,22 @@ def _apply_export_surface_facts(code, d):
                 if m_alias:
                     alias = m_alias.group(1)
                     break
-            if ctor_idx is not None and alias is not None:
-                lines.insert(ctor_idx + 1,
-                             '  *(unsigned long *)%s = 0x%XUL; // [#450] vptr from vtables.json'
-                             % (alias, vt_refs[0]))
-                changed = True
+            if ctor_idx is not None:
+                if alias is None:
+                    # [#471] 无 `x = this;` 别名行的 ctor 体（RenderTarget::Reset*）：
+                    # 用签名里的类名强转 this，等价于同一 vptr 首写。
+                    _nm = str(d.get('name') or '')
+                    _cls = _nm.split('::')[0]
+                    # 仅 Reset* 族走无别名回退；其它 ctor 体沿用旧条件（avoid 全局注入）
+                    if _cls and '::Reset' in _nm:
+                        alias = '((%s *)this)' % _cls
+                if alias is not None:
+                    # 多个候选 vtable 时取地址最大者（派生类表在基类表之后；
+                    # RenderTarget 0x56F564 vs ScreenEffect 0x56F510，实测前者）
+                    lines.insert(ctor_idx + 1,
+                                 '  *(unsigned long *)%s = 0x%XUL; // [#450] vptr from vtables.json'
+                                 % (alias, vt_refs[0]))
+                    changed = True
     # --- 2) .rdata 常量读：唯一非 vtable 引用 + 唯一直赋浮点字面量 ---
     if (len(other_refs) == 1 and _os.environ.get('PAL3_DISABLE_450_RDATA', '0') != '1'):
         rx = re.compile(r'^(\s*)([A-Za-z_]\w*)\s*=\s*(-?\d+\.\d+(?:[eE][+-]?\d+)?)\s*;\s*$')

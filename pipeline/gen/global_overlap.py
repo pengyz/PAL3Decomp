@@ -13,7 +13,7 @@
 """
 import re
 
-__all__ = ['build_overlap_table', 'resolve_named_global', 'member_at_offset', 'types_compatible']
+__all__ = ['union_member_path', 'build_overlap_table', 'resolve_named_global', 'member_at_offset', 'types_compatible']
 
 _INT_FAMILY = {'int', 'unsigned int', 'dword', '__int32', 'long', 'unsigned long'}
 
@@ -189,3 +189,67 @@ def rewrite_global_member_access(code, table):
                          lambda _m, p=row['owner'] + row['path']: p, seg)
         parts[i] = seg
     return '"'.join(parts)
+
+
+_INLINE_UNION_CACHE = {}
+
+
+def _inline_union_variants(store):
+    """注解 inline union 的合成名 → 变体表（#477，只读，不改写路径）。"""
+    if _INLINE_UNION_CACHE:
+        return _INLINE_UNION_CACHE
+    ann_dir = getattr(store, 'annotations_dir', None)
+    if ann_dir is None:
+        return _INLINE_UNION_CACHE
+    import json
+    from pathlib import Path
+    for p in Path(ann_dir, 'structs').glob('*.json'):
+        try:
+            d = json.loads(p.read_text(encoding='utf-8'))
+        except Exception:
+            continue
+        if not isinstance(d, dict):
+            continue
+        cname = d.get('name') or p.stem
+        for rec in (d.get('known_members') or {}).values():
+            if not isinstance(rec, dict):
+                continue
+            t = rec.get('type')
+            if isinstance(t, dict) and isinstance(t.get('union'), list):
+                _INLINE_UNION_CACHE['_inline_%s_%s' % (cname, rec.get('name'))] = t['union']
+    return _INLINE_UNION_CACHE
+
+
+def union_member_path(store, owner_type, member, offset, variant=None):
+    """[#477] 具名/合成 union 成员折算（只读查询，不做全局改写）。
+
+    返回 (path, type) 或 None；path 形如 `.m_CPKTable[26794].dwPackedSize`，
+    调用方负责前缀到 owner 实例（如 `gbVFileSystem.m_cpk.m_tableU`）。
+    """
+    union = _inline_union_variants(store).get(member) or []
+    for v in union:
+        if not isinstance(v, dict):
+            continue
+        if variant and v.get('name') != variant:
+            continue
+        vt = str(v.get('type') or '').strip()
+        m = re.match(r'^([\w\s\*]+?)\[(\d+)\]$', vt)
+        if m:
+            base = m.group(1).strip()
+            count = int(m.group(2))
+            esz = store.struct_sizes.get(base, 0)
+            if not esz or offset >= count * esz:
+                continue
+            idx, sub_rel = divmod(offset, esz)
+            if sub_rel == 0:
+                return '.%s[%d]' % (v.get('name'), idx), base
+            sub = member_at_offset(store, base, sub_rel)
+            if sub:
+                return '.%s[%d]%s' % (v.get('name'), idx, sub[0]), sub[1]
+            continue
+        if offset == 0:
+            return '.%s' % v.get('name'), vt
+        sub = member_at_offset(store, vt, offset)
+        if sub:
+            return '.%s%s' % (v.get('name'), sub[0]), sub[1]
+    return None

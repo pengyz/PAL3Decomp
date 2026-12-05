@@ -4549,6 +4549,10 @@ def main():
     for cls_name in sorted(all_classes):
         if should_skip_class(cls_name):
             continue
+        # [#477] SDK 手写头已定义同名 union（CPKTableU 实证）⇒ 不再发孤立伪类单元；
+        # 注解 inline union 的变体由 global_overlap.union_member_path 折算。
+        if _sdk_defines_union(cls_name):
+            continue
         # :: names are nested types — emitted inside parent via scope tree
         if '::' in cls_name:
             continue
@@ -6161,6 +6165,25 @@ def generate_globals_cpp():
             _ae = _reg_g.aliases[_an]
             _f.write('typedef %s %s;\n' % (_ae.get('base', 'int'), _an))
     print("  Scalar typedefs: %d (type_aliases.json 显式别名唯一通道)" % len(_reg_g.aliases))
+
+
+_SDK_UNION_DEF_TEXT = None
+
+
+def _sdk_defines_union(type_name):
+    """include/ 下 SDK 手写头是否已定义同名 union（#477）。"""
+    global _SDK_UNION_DEF_TEXT
+    if not type_name:
+        return False
+    if _SDK_UNION_DEF_TEXT is None:
+        parts = []
+        for p in (PROJECT_ROOT / 'include').rglob('*.h'):
+            try:
+                parts.append(p.read_text(encoding='utf-8', errors='ignore'))
+            except Exception:
+                continue
+        _SDK_UNION_DEF_TEXT = '\n'.join(parts)
+    return re.search(r'\bunion\s+%s\b' % re.escape(type_name), _SDK_UNION_DEF_TEXT) is not None
 
 
 def run_header_generation():

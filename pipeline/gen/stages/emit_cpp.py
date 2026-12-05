@@ -284,6 +284,16 @@ def generate_forward_decls(all_code):
         for s in sorted(subs):
             if _skip_free_funcs and s in store.free_func_sigs:
                 continue
+            # [#476] PascalCase 启发式会把**类名**当函数名（类名后缀命中
+            # Update/Save/Cleanup/... 词表，如 UITitle_ArcSave）→ 发出
+            # `int UITitle_ArcSave(...);`。类名当函数名会让 MSVC6 后续
+            # 同类名用法解析失败（C2227/C2653/C2059 级联，实证 6 条）。
+            # 只发真正的自由函数：类/结构体/别名名一律跳过。
+            if not os.environ.get('PAL3_DISABLE_476_FWDCLS'):
+                if s in store.game_classes or s in store.struct_members:
+                    continue
+                if s in getattr(store, 'struct_base_names', {}):
+                    continue
             # Skip if the function has a definition in this file (::sub_XXXX)
             if re.search(r'(?:\w+::)?\b' + re.escape(s) + r'\s*\(', all_code):
                 if re.search(r'::' + re.escape(s) + r'\s*\(', all_code):
