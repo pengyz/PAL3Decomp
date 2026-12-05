@@ -62,15 +62,16 @@ def gen_probe_tu(cls, hdr_path, members):
 
 
 def compile_tu(cpp, obj):
-    out, err = pc.run_cl([os.path.abspath(cpp), '/Iinclude', '/Ipal3/src',
+    _rel = os.path.relpath(os.path.abspath(cpp), ROOT).replace(os.sep, '/')
+    out, err = pc.run_cl([_rel, '/Iinclude', '/Ipal3/src',
                           '/Itools/compilers/msvc6.0/Include', '/Itools/vc6/Include',
                           '/Fopipeline/_logs/%s' % os.path.basename(obj)])
     return os.path.exists(obj), (out or '') + (err or '')
 
 
 def parse_dumpbin(obj):
-    r = subprocess.run([os.path.abspath('tools/vc6/Bin/DUMPBIN.EXE'), '/disasm',
-                        os.path.abspath(obj)], capture_output=True, text=True,
+    _o = os.path.relpath(os.path.abspath(obj), ROOT).replace(os.sep, '/')
+    r = subprocess.run(['wine', 'tools/vc6/Bin/DUMPBIN.EXE', '/disasm', _o], capture_output=True, text=True,
                        errors='replace', timeout=120)
     cur, real, sizes = None, {}, {}
     for line in r.stdout.split('\n'):

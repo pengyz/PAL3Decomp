@@ -1079,7 +1079,64 @@ def _is_known_enum(t):
     t = (t or '').strip()
     if '::' in t:
         t = t.rsplit('::', 1)[-1].strip()
-    return t in _get_annotation_enums() or t in _GBENGINE_ENUMS
+    return (t in _get_annotation_enums() or t in _GBENGINE_ENUMS
+            or t in _get_nested_enum_index()[0])
+
+# [R462 2026-12-05] 嵌套枚举（structs/<Cls>.json#nested_types.kind=enum）与壳类：
+#   `UIPUSHBUTTON_STATE` 这类枚举只登记在类注解里，旧 `_is_known_enum` 不认 ⇒
+#   `_estimate_member_size` 落到 ida_structs 的 size=1 记录，按 1B 计并插 `_gap_0XX[3]`。
+#   同源壳类（`<Cls>_<Enum>`，binary_size=4、无成员）是导出展平的伪类，按 enum 别名处理，
+#   不单独发 class 头；多类同名壳=数据冲突，生成期直接报错（不静默）。
+_NESTED_ENUM_NAMES = None
+_NESTED_ENUM_SHELLS = None
+_NESTED_ENUM_CONFLICTS = None
+
+
+def _build_nested_enum_index(structs):
+    """structs: {cls: ann_dict} → (enum_names set, shells {shell: cls}, conflicts {shell: [cls]})"""
+    names, shells, conflicts = set(), {}, {}
+    seen = {}  # short -> (owner, sorted(values))
+    for cls, d in (structs or {}).items():
+        nt = (d or {}).get('nested_types') or {}
+        for nname, nv in nt.items():
+            if not isinstance(nv, dict) or nv.get('kind') != 'enum':
+                continue
+            short = nname.rsplit('::', 1)[-1]
+            names.add(short)
+            names.add('%s::%s' % (cls, short))
+            shells['%s_%s' % (cls, short)] = cls
+            vals = tuple(sorted((nv.get('values') or {}).items()))
+            if short in seen and seen[short] != (cls, vals):
+                if seen[short][1] != vals:
+                    conflicts.setdefault(short, sorted({seen[short][0], cls}))
+            else:
+                seen[short] = (cls, vals)
+    return names, shells, conflicts
+
+
+def _get_nested_enum_index():
+    global _NESTED_ENUM_NAMES, _NESTED_ENUM_SHELLS, _NESTED_ENUM_CONFLICTS
+    if _NESTED_ENUM_NAMES is None:
+        structs = {}
+        try:
+            import annotation_view as _annview
+        except ImportError:
+            from pipeline.gen import annotation_view as _annview
+        try:
+            for _p, _d in _annview.iter_structs(None):
+                _cls = _p.rsplit('/', 1)[-1][:-5] if _p.endswith('.json') else _p
+                structs[_cls] = _d
+        except Exception:
+            structs = {}
+        _NESTED_ENUM_NAMES, _NESTED_ENUM_SHELLS, _NESTED_ENUM_CONFLICTS = _build_nested_enum_index(structs)
+        if _NESTED_ENUM_CONFLICTS:
+            raise RuntimeError('nested-enum shell conflict: %s' % sorted(_NESTED_ENUM_CONFLICTS))
+    return _NESTED_ENUM_NAMES, _NESTED_ENUM_SHELLS
+
+
+def _is_nested_enum_shell(name):
+    _names, shells = _get_nested_enum_index()
+    return (name or '') in shells
 
 
 def _packed_inline_size(data, _depth=0):
@@ -4319,6 +4376,7 @@ def main():
     # containing IDB type information after annotations have been applied.
     ida_classes = {}
     ida_enums = {}
+    _skipped_enum_shells = []
     if IDA_STRUCTS_FILE.exists():
         ida_data = json.load(open(IDA_STRUCTS_FILE, encoding='utf-8'))
 
@@ -4335,6 +4393,9 @@ def main():
                     continue
                 # [S6 判据切换 2026-11-24·用户批准③] '_' 一刀切+白名单退役——
                 #   should_skip_class 数据驱动(系统库∧伪影), 注解真类自动放行。
+                if _is_nested_enum_shell(sname):
+                    _skipped_enum_shells.append(sname)
+                    continue
                 if should_skip_class(sname):
                     continue
                 if size <= 0 or size == 0xFFFFFFFFFFFFFFFF:
@@ -4347,6 +4408,9 @@ def main():
                     continue
                 ida_classes[sname] = s
 
+    if _skipped_enum_shells:
+        print('[ENUM-SHELL] skipped %d nested-enum shell classes: %s'
+              % (len(_skipped_enum_shells), ', '.join(sorted(_skipped_enum_shells)[:8])))
     # Generate headers
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -4379,6 +4443,8 @@ def main():
     all_classes = {c for c in all_classes
                    if '::' not in c          # nested types handled by scope tree
                    or scope_tree.find(c) is None}  # safety: not in tree? let it pass
+    # [R462] 嵌套枚举壳类（<Cls>_<Enum>）不单独发头：枚举已随 owner 类一体发射
+    all_classes = {c for c in all_classes if not _is_nested_enum_shell(c)}
 
     # Counters
     generated = 0
