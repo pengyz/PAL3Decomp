@@ -53,6 +53,69 @@ OUTPUT_DIR = os.path.join(PROJECT_ROOT, "asm", "pal3", "decomp")
 from pipeline.gen.annotation_view import iter_struct_files, iter_structs, load_struct
 
 
+def _build_rdata_xref_map():
+    """[#448] IDB 事实：.rdata 地址 -> 引用它的代码地址集合（只读 XrefsTo，不读 exe）。"""
+    m = {}
+    for ea in range(RDATA_START, RDATA_END, 4):
+        try:
+            for x in idautils.XrefsTo(ea):
+                if TEXT_START <= x.frm < TEXT_END:
+                    m.setdefault(x.frm, set()).add(ea)
+        except Exception:
+            pass
+    return m
+
+
+def _data_refs_for(ea, size, xref_map):
+    """[#448] 取本函数地址范围内的全部 .rdata 数据引用（升序 hex）。"""
+    out = set()
+    for frm, addrs in xref_map.items():
+        if ea <= frm < ea + max(size, 1):
+            out.update(addrs)
+    return ['0x%08x' % a for a in sorted(out)]
+
+
+def _collect_vtables(addr_to_class=None):
+    """[#448] 从 IDB 字节收集 vtable：.rdata 内连续代码指针数组（≥2 槽）。
+
+    只读 IDB（idc.get_wide_dword / idc.get_name），不读 exe 反汇编。
+    重叠窗口按最长段合并（推进 p = ea + 4*len(slots)）。
+    """
+    vt = []
+    p = RDATA_START
+    while p < RDATA_END:
+        slots = []
+        q = p
+        while q < RDATA_END:
+            try:
+                v = idc.get_wide_dword(q)
+            except Exception:
+                break
+            if TEXT_START <= v < TEXT_END:
+                slots.append(v)
+                q += 4
+            else:
+                break
+        if len(slots) >= 2:
+            try:
+                name = idc.get_name(p) or ''
+            except Exception:
+                name = ''
+            owner = None
+            if addr_to_class:
+                owner = addr_to_class.get(slots[0]) or addr_to_class.get(slots[-1])
+            vt.append({
+                'addr': '0x%08x' % p,
+                'name': name,
+                'slots': ['0x%08x' % x for x in slots],
+                'owner_class': owner,
+            })
+            p += 4 * len(slots)
+        else:
+            p += 4
+    return vt
+
+
 def _strict_struct_entries(directory):
     for path in iter_struct_files(directory):
         struct_data = load_struct(path)
@@ -684,6 +747,9 @@ def main():
         log("[*] Targets: %d (named: %d, sub_: %d)" % (len(targets), named, len(targets)-named))
 
         _T_DECOMP = _t.time()
+        # [#448] 数据引用映射：IDB XrefsTo(.rdata) → frm，供每函数 data_refs 使用
+        _XREF_MAP = _build_rdata_xref_map() if os.environ.get('PAL3_EXPORT_DATA_REFS', '1') != '0' else {}
+        log("[#448] rdata xref map: %d source instructions" % len(_XREF_MAP))
         log('[S1-DIAG] decompile loop start: %.1fs (非函数产物+准备耗时)' % (_T_DECOMP-_T0))
         exported = 0
         t0 = time.time()
@@ -838,6 +904,9 @@ def main():
                 data = {'name': display_name, 'address': '0x%08x' % ea,
                         'size_bytes': size, 'signature': sig,
                         'decompiled_c': code}
+                _refs = _data_refs_for(ea, size, _XREF_MAP)
+                if _refs:
+                    data['data_refs'] = _refs
                 if lvar_info:
                     data['local_vars'] = lvar_info
 
@@ -854,6 +923,17 @@ def main():
 
         # Export struct definitions from IDB (authoritative source for gen_headers)
         export_structs(log)
+
+        # [#448] vtable 地址表（IDB 符号 + 槽字节；owner_class 为能定名的部分）
+        try:
+            _vts = _collect_vtables(locals().get('_addr_to_class'))
+            _vp = os.path.join(PROJECT_ROOT, 'asm', 'pal3', 'vtables.json')
+            with open(_vp, 'w', encoding='utf-8') as _f:
+                json.dump({'schema_version': 1, 'source': 'IDA symbols + IDB bytes; no exe asm',
+                           'count': len(_vts), 'vtables': _vts}, _f, indent=1, ensure_ascii=False)
+            log("[#448] vtables exported: %d -> %s" % (len(_vts), _vp))
+        except Exception as _ve:
+            log("[#448] vtable export failed: %s" % _ve)
 
         # Report orphan ordinal stats
         if _orphan_stats:
