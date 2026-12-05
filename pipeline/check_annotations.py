@@ -2510,6 +2510,44 @@ def check_canonical_contract():
     return errors, warnings
 
 
+def _literal_pool_coverage_ranges(root=None):
+    """[#469] literal_pool 覆盖区间: [(addr, addr+size)]。
+
+    池条目按自身 type 给出宽度(char[N]/int/double...); 落在区间内的
+    `dword_/flt_` 等标识符视为「池内覆盖」，不再计入 name_drift 池余部病。
+    """
+    import re as _re
+    root = root or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    lp_path = os.path.join(root, 'data', 'annotations', 'literal_pool.json')
+    if not os.path.exists(lp_path):
+        return []
+    try:
+        entries = (json.load(open(lp_path, encoding='utf-8')) or {}).get('entries') or {}
+    except Exception:
+        return []
+    out = []
+    for k, v in entries.items():
+        try:
+            a = int(k, 16)
+        except (TypeError, ValueError):
+            continue
+        t = str(v.get('type', '')) if isinstance(v, dict) else ''
+        m = _re.match(r'\w+\[(\d+)\]', t)
+        if m:
+            size = int(m.group(1))
+        elif 'double' in t or 'qword' in t or 'long long' in t:
+            size = 8
+        else:
+            size = 4
+        out.append((a, a + max(1, size)))
+    return out
+
+
+def _literal_pool_covers(addr, ranges):
+    """[#469] 纯函数: addr 是否落在任一 literal_pool 覆盖区间内。"""
+    return any(lo <= addr < hi for lo, hi in ranges)
+
+
 def check_name_drift():
     """[L-CHK 2026-11-11] 名字漂移检查——decomp 引用标识符 vs 注解名/IDB 名对照。
 
@@ -2591,6 +2629,16 @@ def check_name_drift():
         m2 = addr_re.match(t)
         if m2 and (('0x%08X' % int(m2.group(1), 16)).lower()) not in ann:
             orphan.append(t)
+    # [#469] 池覆盖: 落在 literal_pool 条目区间内的标识符不算池余部病
+    _lp_ranges = _literal_pool_coverage_ranges(root)
+    if _lp_ranges:
+        _kept = []
+        for t in orphan:
+            _m = addr_re.match(t)
+            if _m and _literal_pool_covers(int(_m.group(1), 16), _lp_ranges):
+                continue
+            _kept.append(t)
+        orphan = _kept
     if orphan:
         warnings.append(
             "name_drift: %d 个 decomp 引用的地址后缀标识符无 ida/注解条目(池余部病) — "
