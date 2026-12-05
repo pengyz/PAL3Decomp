@@ -18,29 +18,29 @@
   "/Gd"
  ],
  "stats": {
-  "symbols": 1768,
-  "matched": 1623,
-  "unmatched": 338,
-  "match_L1": 277,
-  "match_L1_semantic": 12,
-  "partial": 1166,
+  "symbols": 2108,
+  "matched": 1950,
+  "unmatched": 359,
+  "match_L1": 314,
+  "match_L1_semantic": 24,
+  "partial": 1448,
   "oob": 1,
   "compile_skip": 1,
   "oob_text_end": 0,
   "oob_file_end": 1,
-  "unresolved_synth": 179,
-  "reloc_total": 14553,
-  "reloc_ok": 3173,
+  "unresolved_synth": 187,
+  "reloc_total": 18395,
+  "reloc_ok": 3683,
   "reloc_mismatch": 0,
-  "reloc_unresolved": 11380,
-  "rsite_total": 14553,
-  "rsite_unaligned": 13831,
-  "l1_bytes": 11511,
-  "l1_hidden_reloc_bytes": 1991,
-  "l1_reloc_covered_bytes": 2888,
-  "rsite_ok": 149,
-  "rsite_class_ok": 503,
-  "rsite_unresolved": 28,
+  "reloc_unresolved": 14712,
+  "rsite_total": 18395,
+  "rsite_unaligned": 17634,
+  "l1_bytes": 12876,
+  "l1_hidden_reloc_bytes": 2115,
+  "l1_reloc_covered_bytes": 3044,
+  "rsite_ok": 169,
+  "rsite_class_ok": 520,
+  "rsite_unresolved": 27,
   "rsite_unresolved_samples": [
    {
     "va": "0x0051b160",
@@ -148,6 +148,13 @@
     "sym": "??1CScreenModeNode@@UAE@XZ"
    },
    {
+    "va": "0x0043a740",
+    "off": 1,
+    "tgt": "0x0056ac6c",
+    "exp": "sub_56AC6C",
+    "sym": "_?g_rdata_56ac6c@?1??Reset@Comp_Donate@@QAEXXZ@4NA"
+   },
+   {
     "va": "0x00479660",
     "off": 4,
     "tgt": "0x00479680",
@@ -160,34 +167,6 @@
     "tgt": "0x0056ab9c",
     "exp": "sub_56AB9C",
     "sym": "??_7PtrArray@@6B@"
-   },
-   {
-    "va": "0x004b7ce0",
-    "off": 9,
-    "tgt": "0x00000000",
-    "exp": "sub_0",
-    "sym": "__except_list"
-   },
-   {
-    "va": "0x004b7ce0",
-    "off": 17,
-    "tgt": "0x00000000",
-    "exp": "sub_0",
-    "sym": "__except_list"
-   },
-   {
-    "va": "0x004b7ce0",
-    "off": 31,
-    "tgt": "0x0056f450",
-    "exp": "sub_56F450",
-    "sym": "??_7ScreenEffectNode@@6B@"
-   },
-   {
-    "va": "0x004b7ce0",
-    "off": 71,
-    "tgt": "0x00000000",
-    "exp": "sub_0",
-    "sym": "__except_list"
    },
    {
     "va": "0x0043d880",
@@ -309,6 +288,13 @@
     "sym": "__except_list"
    },
    {
+    "va": "0x0043dea0",
+    "off": 1,
+    "tgt": "0x0056ad3c",
+    "exp": "sub_56AD3C",
+    "sym": "_?g_rdata_56ad3c@?1??AddColumn@UIListBox@@QAEXXZ@4NA"
+   },
+   {
     "va": "0x0041cba0",
     "off": 4,
     "tgt": "0x0041cbc0",
@@ -323,7 +309,7 @@
     "sym": "??1UIGameFrm@@UAE@XZ"
    }
   ],
-  "tail_jump_downgrades": 4,
+  "tail_jump_downgrades": 5,
   "tail_jump_downgrade_samples": [
    {
     "va": "0x0051d6d0",
@@ -348,11 +334,17 @@
     "name": "NavFaceLayer::GetVertexNum(void)",
     "our": null,
     "orig": null
+   },
+   {
+    "va": "0x00532a20",
+    "name": "Actor::_todo_00532A20(void)",
+    "our": null,
+    "orig": null
    }
   ],
-  "rsite_self_local": 24,
-  "rsite_class_mismatch": 12,
-  "rsite_ok_directname": 4,
+  "rsite_self_local": 28,
+  "rsite_ok_directname": 5,
+  "rsite_class_mismatch": 11,
   "carrier_suspect_l1": [
    {
     "symbol": "??_GEffCallBackNode@@UAEPAXI@Z",
@@ -417,13 +409,11 @@
   ],
   "carrier": {
    "expected": 204,
-   "paired": 138,
-   "unpaired": 66,
+   "paired": 144,
+   "unpaired": 60,
    "unpaired_syms": [
     "??1Actor@@UAE@XZ",
     "??_GActor@@UAEPAXI@Z",
-    "??1CCBRoleState@@UAE@XZ",
-    "??_GCCBRoleState@@UAEPAXI@Z",
     "??1CCBStage@@UAE@XZ",
     "??_GCCBStage@@UAEPAXI@Z",
     "??1CCBStageCam@@UAE@XZ",
@@ -443,7 +433,9 @@
     "??1EffAudioNode@@UAE@XZ",
     "??_GEffAudioNode@@UAEPAXI@Z",
     "??1GRPinput@@UAE@XZ",
-    "??_GGRPinput@@UAEPAXI@Z"
+    "??_GGRPinput@@UAEPAXI@Z",
+    "??1LineupUI@@UAE@XZ",
+    "??_GLineupUI@@UAEPAXI@Z"
    ]
   },
   "carrier_suspect_l1_n": 3
@@ -1179,6 +1171,1815 @@
    "size": 48
   },
   {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?HandleInput@CCBRoleState@@QAEDPAXIH@Z",
+   "name": "CCBRoleState::HandleInput(void *,uint,int)",
+   "va": "0x004499a0",
+   "status": "partial",
+   "match_pct": 15.1,
+   "size": 271
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CalcSpringForce@CCBRoleState@@QAE_JHH@Z",
+   "name": "CCBRoleState::CalcSpringForce(int,int)",
+   "va": "0x00449f00",
+   "status": "partial",
+   "match_pct": 14.1,
+   "size": 99
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?UpdateSpringAnim@CCBRoleState@@QAEHM@Z",
+   "name": "CCBRoleState::UpdateSpringAnim(float)",
+   "va": "0x00449fe0",
+   "status": "partial",
+   "match_pct": 10.4,
+   "size": 413
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "??0CCBRoleState@@QAE@XZ",
+   "name": "CCBRoleState::CCBRoleState(void)",
+   "va": "0x00456ab0",
+   "status": "partial",
+   "match_pct": 42.0,
+   "size": 169
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "??_GCCBRoleState@@UAEPAXI@Z",
+   "name": "CCBRoleState::`scalar deleting destructor'(uint)",
+   "va": "0x00456b60",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 30
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "??1CCBRoleState@@UAE@XZ",
+   "name": "CCBRoleState::~CCBRoleState(void)",
+   "va": "0x00456b80",
+   "status": "partial",
+   "match_pct": 58.9,
+   "size": 146
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?Update@CCBRoleState@@UAEHHH@Z",
+   "name": "CCBRoleState::Update(int,int)",
+   "va": "0x00457020",
+   "status": "partial",
+   "match_pct": 57.6,
+   "size": 66
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?LayoutSlotPanelA@CCBRoleState@@QAEHE@Z",
+   "name": "CCBRoleState::LayoutSlotPanelA(uchar)",
+   "va": "0x0046d770",
+   "status": "partial",
+   "match_pct": 10.5,
+   "size": 277
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?LayoutSlotPanelB@CCBRoleState@@QAEHE@Z",
+   "name": "CCBRoleState::LayoutSlotPanelB(uchar)",
+   "va": "0x0046d890",
+   "status": "partial",
+   "match_pct": 10.5,
+   "size": 277
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?LayoutSlotPanelC@CCBRoleState@@QAEHE@Z",
+   "name": "CCBRoleState::LayoutSlotPanelC(uchar)",
+   "va": "0x0046d9b0",
+   "status": "partial",
+   "match_pct": 10.5,
+   "size": 277
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?LayoutSlotPanelD@CCBRoleState@@QAEHE@Z",
+   "name": "CCBRoleState::LayoutSlotPanelD(uchar)",
+   "va": "0x0046dad0",
+   "status": "partial",
+   "match_pct": 10.5,
+   "size": 277
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?LayoutSlotPanelE@CCBRoleState@@QAEHE@Z",
+   "name": "CCBRoleState::LayoutSlotPanelE(uchar)",
+   "va": "0x0046dbf0",
+   "status": "partial",
+   "match_pct": 10.5,
+   "size": 277
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?UpdatePanel@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::UpdatePanel(int)",
+   "va": "0x004dc250",
+   "status": "partial",
+   "match_pct": 14.6,
+   "size": 403
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?IsRoleShelved@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::IsRoleShelved(int)",
+   "va": "0x004dc720",
+   "status": "partial",
+   "match_pct": 12.3,
+   "size": 57
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetCombatDialogPos@CCBRoleState@@QAEDPAH00@Z",
+   "name": "CCBRoleState::GetCombatDialogPos(int *,int *,int *)",
+   "va": "0x004dc760",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 60
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?InitCombatDialog@CCBRoleState@@QAEXXZ",
+   "name": "CCBRoleState::InitCombatDialog(void)",
+   "va": "0x004dc7a0",
+   "status": "partial",
+   "match_pct": 14.3,
+   "size": 1318
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?HandleItemMenu@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::HandleItemMenu(int)",
+   "va": "0x004dcd00",
+   "status": "partial",
+   "match_pct": 13.2,
+   "size": 636
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?HandleMagicMenu@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::HandleMagicMenu(int)",
+   "va": "0x004dcf80",
+   "status": "partial",
+   "match_pct": 12.6,
+   "size": 889
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?HandleTargetMenu@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::HandleTargetMenu(int)",
+   "va": "0x004dd300",
+   "status": "partial",
+   "match_pct": 14.8,
+   "size": 840
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?StartLineupPhase@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::StartLineupPhase(int)",
+   "va": "0x004dd650",
+   "status": "partial",
+   "match_pct": 17.0,
+   "size": 1568
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?EndRoundTasks@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::EndRoundTasks(int)",
+   "va": "0x004ddc90",
+   "status": "partial",
+   "match_pct": 17.1,
+   "size": 3118
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?InitSelectionUI@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::InitSelectionUI(int)",
+   "va": "0x004de8c0",
+   "status": "partial",
+   "match_pct": 10.7,
+   "size": 1461
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?DispatchCombatAction@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::DispatchCombatAction(int)",
+   "va": "0x004dee80",
+   "status": "partial",
+   "match_pct": 18.3,
+   "size": 1112
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?ExecuteCombatCommand@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::ExecuteCombatCommand(int)",
+   "va": "0x004df2f0",
+   "status": "partial",
+   "match_pct": 22.8,
+   "size": 123
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetActionPriority@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::GetActionPriority(int)",
+   "va": "0x004df370",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 65
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CheckSelfMP@CCBRoleState@@QAEDXZ",
+   "name": "CCBRoleState::CheckSelfMP(void)",
+   "va": "0x004df3d0",
+   "status": "partial",
+   "match_pct": 0.8,
+   "size": 133
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?ResetDialogSlots@CCBRoleState@@QAEHXZ",
+   "name": "CCBRoleState::ResetDialogSlots(void)",
+   "va": "0x004df6d0",
+   "status": "partial",
+   "match_pct": 35.7,
+   "size": 42
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CombatDialogProc@CCBRoleState@@QAEHHPAUHWND__@@IHH@Z",
+   "name": "CCBRoleState::CombatDialogProc(int,int,uint,int,int)",
+   "va": "0x004e1a40",
+   "status": "partial",
+   "match_pct": 29.9,
+   "size": 1101
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?UpdateDebugTreeView@CCBRoleState@@QAEJXZ",
+   "name": "CCBRoleState::UpdateDebugTreeView(void)",
+   "va": "0x004e28f0",
+   "status": "partial",
+   "match_pct": 19.4,
+   "size": 475
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?HandleDlgMessage@CCBRoleState@@QAEJXZ",
+   "name": "CCBRoleState::HandleDlgMessage(void)",
+   "va": "0x004e2c10",
+   "status": "partial",
+   "match_pct": 39.3,
+   "size": 61
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?SyncRoleUIData@CCBRoleState@@QAEEXZ",
+   "name": "CCBRoleState::SyncRoleUIData(void)",
+   "va": "0x004e30e0",
+   "status": "partial",
+   "match_pct": 37.2,
+   "size": 1695
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?UpdateDebugDialog@CCBRoleState@@QAEJXZ",
+   "name": "CCBRoleState::UpdateDebugDialog(void)",
+   "va": "0x004e40b0",
+   "status": "partial",
+   "match_pct": 46.7,
+   "size": 1209
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?ApplyDebugEdits@CCBRoleState@@QAEDXZ",
+   "name": "CCBRoleState::ApplyDebugEdits(void)",
+   "va": "0x004e4570",
+   "status": "partial",
+   "match_pct": 58.9,
+   "size": 1291
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetTargetCommand@CCBRoleState@@SAHXZ",
+   "name": "CCBRoleState::GetTargetCommand(void)",
+   "va": "0x004e5110",
+   "status": "partial",
+   "match_pct": 27.3,
+   "size": 88
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?ClearAndSetGP@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::ClearAndSetGP(int)",
+   "va": "0x004ec680",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 39
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?ClearRoleMemory@CCBRoleState@@QAEHXZ",
+   "name": "CCBRoleState::ClearRoleMemory(void)",
+   "va": "0x004ec6b0",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 73
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?IterateMagicSlots@CCBRoleState@@QAEDXZ",
+   "name": "CCBRoleState::IterateMagicSlots(void)",
+   "va": "0x004ec7d0",
+   "status": "partial",
+   "match_pct": 37.1,
+   "size": 89
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?SetupCombatLayout@CCBRoleState@@QAEHXZ",
+   "name": "CCBRoleState::SetupCombatLayout(void)",
+   "va": "0x004ec910",
+   "status": "partial",
+   "match_pct": 6.6,
+   "size": 472
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?ProcessState@CCBRoleState@@QAEHXZ",
+   "name": "CCBRoleState::ProcessState(void)",
+   "va": "0x004ecb00",
+   "status": "partial",
+   "match_pct": 66.7,
+   "size": 24
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?ProcessCombatAction@CCBRoleState@@QAEDH@Z",
+   "name": "CCBRoleState::ProcessCombatAction(int)",
+   "va": "0x004ecb20",
+   "status": "partial",
+   "match_pct": 16.7,
+   "size": 1260
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?IsRoleAlive@CCBRoleState@@QAEDH@Z",
+   "name": "CCBRoleState::IsRoleAlive(int)",
+   "va": "0x004ed010",
+   "status": "partial",
+   "match_pct": 73.9,
+   "size": 46
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?IsActive@CCBRoleState@@QAEDH@Z",
+   "name": "CCBRoleState::IsActive(int)",
+   "va": "0x004ed040",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 28
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetRoleType@CCBRoleState@@QAEDH@Z",
+   "name": "CCBRoleState::GetRoleType(int)",
+   "va": "0x004ed060",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 60
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?ApplyHitEffect@CCBRoleState@@QAEDD@Z",
+   "name": "CCBRoleState::ApplyHitEffect(char)",
+   "va": "0x004ed0a0",
+   "status": "partial",
+   "match_pct": 31.8,
+   "size": 85
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetForce@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::GetForce(int)",
+   "va": "0x004ed100",
+   "status": "partial",
+   "match_pct": 53.8,
+   "size": 106
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?ShuffleSlots@CCBRoleState@@QAEDXZ",
+   "name": "CCBRoleState::ShuffleSlots(void)",
+   "va": "0x004ed170",
+   "status": "partial",
+   "match_pct": 37.4,
+   "size": 211
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?LoadPartyData@CCBRoleState@@QAEHXZ",
+   "name": "CCBRoleState::LoadPartyData(void)",
+   "va": "0x004ed250",
+   "status": "partial",
+   "match_pct": 17.6,
+   "size": 1069
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?SavePartyData@CCBRoleState@@QAEDXZ",
+   "name": "CCBRoleState::SavePartyData(void)",
+   "va": "0x004ed680",
+   "status": "partial",
+   "match_pct": 12.4,
+   "size": 380
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?UpdateDefenceStats@CCBRoleState@@QAEPADXZ",
+   "name": "CCBRoleState::UpdateDefenceStats(void)",
+   "va": "0x004ed800",
+   "status": "partial",
+   "match_pct": 14.3,
+   "size": 98
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?SyncSkillCent@CCBRoleState@@QAEDXZ",
+   "name": "CCBRoleState::SyncSkillCent(void)",
+   "va": "0x004ed870",
+   "status": "partial",
+   "match_pct": 19.5,
+   "size": 77
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?RollInitiative@CCBRoleState@@QAEHXZ",
+   "name": "CCBRoleState::RollInitiative(void)",
+   "va": "0x004edc60",
+   "status": "partial",
+   "match_pct": 15.0,
+   "size": 253
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?InitSelfAtt@CCBRoleState@@QAEXXZ",
+   "name": "CCBRoleState::InitSelfAtt(void)",
+   "va": "0x004edd60",
+   "status": "partial",
+   "match_pct": 10.2,
+   "size": 431
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?UpdateRolePositions@CCBRoleState@@QAEDXZ",
+   "name": "CCBRoleState::UpdateRolePositions(void)",
+   "va": "0x004edf10",
+   "status": "partial",
+   "match_pct": 57.2,
+   "size": 1301
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?Reset@CCBRoleState@@QAEPADHPAD@Z",
+   "name": "CCBRoleState::Reset(int,char *)",
+   "va": "0x004ee430",
+   "status": "partial",
+   "match_pct": 14.6,
+   "size": 246
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?Create@CCBRoleState@@QAE_NXZ",
+   "name": "CCBRoleState::Create(void)",
+   "va": "0x004ee540",
+   "status": "partial",
+   "match_pct": 24.6,
+   "size": 529
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?Destroy@CCBRoleState@@QAE_NXZ",
+   "name": "CCBRoleState::Destroy(void)",
+   "va": "0x004ee760",
+   "status": "partial",
+   "match_pct": 37.9,
+   "size": 87
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?Init@CCBRoleState@@QAE_NHD@Z",
+   "name": "CCBRoleState::Init(int,char)",
+   "va": "0x004ee7c0",
+   "status": "partial",
+   "match_pct": 21.6,
+   "size": 162
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?InitUI@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::InitUI(int)",
+   "va": "0x004ee870",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 28
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?UpdateRoleMP@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::UpdateRoleMP(int)",
+   "va": "0x004ee890",
+   "status": "partial",
+   "match_pct": 2.4,
+   "size": 126
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CheckRoleMP@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::CheckRoleMP(int)",
+   "va": "0x004ee910",
+   "status": "partial",
+   "match_pct": 1.7,
+   "size": 121
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?VarianceRoundCounter@CCBRoleState@@QAE_NPAH@Z",
+   "name": "CCBRoleState::VarianceRoundCounter(int *)",
+   "va": "0x004ee990",
+   "status": "partial",
+   "match_pct": 18.2,
+   "size": 209
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CheckVarianceRound@CCBRoleState@@QAEXHHPAH@Z",
+   "name": "CCBRoleState::CheckVarianceRound(int,int,int *)",
+   "va": "0x004eea70",
+   "status": "partial",
+   "match_pct": 14.8,
+   "size": 512
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CancelVariance@CCBRoleState@@QAEXPAHI@Z",
+   "name": "CCBRoleState::CancelVariance(int *,uint)",
+   "va": "0x004eecb0",
+   "status": "partial",
+   "match_pct": 7.3,
+   "size": 164
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?ForceRoleTaskByCond@CCBRoleState@@QAEDH@Z",
+   "name": "CCBRoleState::ForceRoleTaskByCond(int)",
+   "va": "0x004eed60",
+   "status": "partial",
+   "match_pct": 7.4,
+   "size": 243
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?IsAlive@CCBRoleState@@QAEDHH@Z",
+   "name": "CCBRoleState::IsAlive(int,int)",
+   "va": "0x004eee60",
+   "status": "partial",
+   "match_pct": 16.8,
+   "size": 185
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CalcCombatDamage@CCBRoleState@@QAEHPBXI@Z",
+   "name": "CCBRoleState::CalcCombatDamage(void const *,uint)",
+   "va": "0x004eef20",
+   "status": "partial",
+   "match_pct": 17.2,
+   "size": 1341
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?IsBoss@CCBRoleState@@QAEXPAHI@Z",
+   "name": "CCBRoleState::IsBoss(int *,uint)",
+   "va": "0x004ef4a0",
+   "status": "partial",
+   "match_pct": 37.6,
+   "size": 484
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?IsAllWeDead@CCBRoleState@@QAE_NH@Z",
+   "name": "CCBRoleState::IsAllWeDead(int)",
+   "va": "0x004ef6a0",
+   "status": "partial",
+   "match_pct": 28.6,
+   "size": 28
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?IsAllEnemyDead@CCBRoleState@@QAEPAHHPAH0@Z",
+   "name": "CCBRoleState::IsAllEnemyDead(int,int *,int *)",
+   "va": "0x004ef6c0",
+   "status": "partial",
+   "match_pct": 71.8,
+   "size": 78
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CanAction@CCBRoleState@@QAE_NHHH@Z",
+   "name": "CCBRoleState::CanAction(int,int,int)",
+   "va": "0x004ef710",
+   "status": "partial",
+   "match_pct": 8.3,
+   "size": 193
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?SetCanAction@CCBRoleState@@QAEXIHH@Z",
+   "name": "CCBRoleState::SetCanAction(uint,int,int)",
+   "va": "0x004ef7e0",
+   "status": "partial",
+   "match_pct": 18.5,
+   "size": 205
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?RandSetEnemyPos@CCBRoleState@@QAEXPBX@Z",
+   "name": "CCBRoleState::RandSetEnemyPos(void const *)",
+   "va": "0x004ef8b0",
+   "status": "partial",
+   "match_pct": 23.7,
+   "size": 156
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CalcHealAmount@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::CalcHealAmount(int)",
+   "va": "0x004ef980",
+   "status": "partial",
+   "match_pct": 2.6,
+   "size": 342
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?WriteBackRoleData@CCBRoleState@@QAEXHPAH0@Z",
+   "name": "CCBRoleState::WriteBackRoleData(int,int *,int *)",
+   "va": "0x004efaf0",
+   "status": "partial",
+   "match_pct": 4.6,
+   "size": 637
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?IsRoleReady@CCBRoleState@@QAE_NH@Z",
+   "name": "CCBRoleState::IsRoleReady(int)",
+   "va": "0x004effc0",
+   "status": "partial",
+   "match_pct": 16.3,
+   "size": 86
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?SetEnemyBeImbibeNimbus@CCBRoleState@@QAEXDD@Z",
+   "name": "CCBRoleState::SetEnemyBeImbibeNimbus(char,char)",
+   "va": "0x004f0020",
+   "status": "partial",
+   "match_pct": 5.8,
+   "size": 485
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CalSneakAttack@CCBRoleState@@QAE_NHI@Z",
+   "name": "CCBRoleState::CalSneakAttack(int,uint)",
+   "va": "0x004f0210",
+   "status": "partial",
+   "match_pct": 5.7,
+   "size": 332
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?InitRoleFiveMagic@CCBRoleState@@QAEIH@Z",
+   "name": "CCBRoleState::InitRoleFiveMagic(int)",
+   "va": "0x004f0360",
+   "status": "partial",
+   "match_pct": 5.6,
+   "size": 553
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?IsAllyTargetCmd@CCBRoleState@@QAEDPAH@Z",
+   "name": "CCBRoleState::IsAllyTargetCmd(int *)",
+   "va": "0x004f05a0",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 125
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?InitRoleSpecEquipAttrib@CCBRoleState@@QAEXH@Z",
+   "name": "CCBRoleState::InitRoleSpecEquipAttrib(int)",
+   "va": "0x004f0640",
+   "status": "partial",
+   "match_pct": 5.2,
+   "size": 116
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?UnloadWeaponModel@CCBRoleState@@QAEXH@Z",
+   "name": "CCBRoleState::UnloadWeaponModel(int)",
+   "va": "0x004f0700",
+   "status": "partial",
+   "match_pct": 12.2,
+   "size": 74
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?SetVisible@CCBRoleState@@QAE_NXZ",
+   "name": "CCBRoleState::SetVisible(void)",
+   "va": "0x004f0750",
+   "status": "partial",
+   "match_pct": 13.0,
+   "size": 123
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?IsRoleIndexEqual@CCBRoleState@@QAEDHH@Z",
+   "name": "CCBRoleState::IsRoleIndexEqual(int,int)",
+   "va": "0x004f07d0",
+   "status": "partial",
+   "match_pct": 10.6,
+   "size": 94
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetRoleNum@CCBRoleState@@QAEEPAH@Z",
+   "name": "CCBRoleState::GetRoleNum(int *)",
+   "va": "0x004f0830",
+   "status": "partial",
+   "match_pct": 8.6,
+   "size": 466
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CalcCombatDamage@CCBRoleState@@QAEDH@Z",
+   "name": "CCBRoleState::CalcCombatDamage(int)",
+   "va": "0x004f0a10",
+   "status": "partial",
+   "match_pct": 16.8,
+   "size": 1627
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetAliveRoleNumInForce@CCBRoleState@@QAEDPAVtagCmdData@@@Z",
+   "name": "CCBRoleState::GetAliveRoleNumInForce(tagCmdData *)",
+   "va": "0x004f1070",
+   "status": "partial",
+   "match_pct": 18.7,
+   "size": 930
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetDeadRoleNumInForce@CCBRoleState@@QAEDPAH@Z",
+   "name": "CCBRoleState::GetDeadRoleNumInForce(int *)",
+   "va": "0x004f1420",
+   "status": "partial",
+   "match_pct": 15.7,
+   "size": 921
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetFirstAliveRoleInForce@CCBRoleState@@QAEDHH@Z",
+   "name": "CCBRoleState::GetFirstAliveRoleInForce(int,int)",
+   "va": "0x004f17c0",
+   "status": "partial",
+   "match_pct": 17.0,
+   "size": 619
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetCastFightSkillSuccess@CCBRoleState@@QAE_NH@Z",
+   "name": "CCBRoleState::GetCastFightSkillSuccess(int)",
+   "va": "0x004f1a30",
+   "status": "partial",
+   "match_pct": 19.7,
+   "size": 234
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?SetCoAttack@CCBRoleState@@QAEXI@Z",
+   "name": "CCBRoleState::SetCoAttack(uint)",
+   "va": "0x004f1b20",
+   "status": "partial",
+   "match_pct": 18.5,
+   "size": 286
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CanBeImbibeNimbus@CCBRoleState@@QAE_NHI@Z",
+   "name": "CCBRoleState::CanBeImbibeNimbus(int,uint)",
+   "va": "0x004f1cc0",
+   "status": "partial",
+   "match_pct": 23.1,
+   "size": 614
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CheckRoleValid@CCBRoleState@@QAE_NHIH@Z",
+   "name": "CCBRoleState::CheckRoleValid(int,uint,int)",
+   "va": "0x004f1fa0",
+   "status": "partial",
+   "match_pct": 15.9,
+   "size": 803
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CheckRoleNimbus@CCBRoleState@@QAEDHI@Z",
+   "name": "CCBRoleState::CheckRoleNimbus(int,uint)",
+   "va": "0x004f2310",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 52
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CanBeSelect@CCBRoleState@@QAE_NPAVtagCmdData@@I@Z",
+   "name": "CCBRoleState::CanBeSelect(tagCmdData *,uint)",
+   "va": "0x004f2350",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 52
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CheckRoundComplete@CCBRoleState@@QAEDXZ",
+   "name": "CCBRoleState::CheckRoundComplete(void)",
+   "va": "0x004f2390",
+   "status": "partial",
+   "match_pct": 10.7,
+   "size": 449
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?ValidateSlotIndex@CCBRoleState@@QAEDII@Z",
+   "name": "CCBRoleState::ValidateSlotIndex(uint,uint)",
+   "va": "0x004f2560",
+   "status": "partial",
+   "match_pct": 14.1,
+   "size": 256
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CheckTargetCombo@CCBRoleState@@QAEHPAVtagCmdData@@I@Z",
+   "name": "CCBRoleState::CheckTargetCombo(tagCmdData *,uint)",
+   "va": "0x004f2660",
+   "status": "partial",
+   "match_pct": 22.7,
+   "size": 44
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CheckBoss@CCBRoleState@@QAEHPAHH@Z",
+   "name": "CCBRoleState::CheckBoss(int *,int)",
+   "va": "0x004f2690",
+   "status": "partial",
+   "match_pct": 13.4,
+   "size": 186
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetV4@CCBRoleState@@QAEHPAHI@Z",
+   "name": "CCBRoleState::GetV4(int *,uint)",
+   "va": "0x004f27b0",
+   "status": "partial",
+   "match_pct": 24.4,
+   "size": 41
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CalcComboDirect@CCBRoleState@@QAEHPBXI@Z",
+   "name": "CCBRoleState::CalcComboDirect(void const *,uint)",
+   "va": "0x004f27e0",
+   "status": "partial",
+   "match_pct": 44.4,
+   "size": 18
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?ApplyItemEffect@CCBRoleState@@QAEHHH@Z",
+   "name": "CCBRoleState::ApplyItemEffect(int,int)",
+   "va": "0x004f2800",
+   "status": "partial",
+   "match_pct": 17.7,
+   "size": 260
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?SetRoleHP@CCBRoleState@@QAEHHH@Z",
+   "name": "CCBRoleState::SetRoleHP(int,int)",
+   "va": "0x004f2910",
+   "status": "partial",
+   "match_pct": 20.0,
+   "size": 604
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?SetRoleField@CCBRoleState@@QAEHHH@Z",
+   "name": "CCBRoleState::SetRoleField(int,int)",
+   "va": "0x004f2bb0",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 53
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetRoleGPBak@CCBRoleState@@QAEHHD@Z",
+   "name": "CCBRoleState::GetRoleGPBak(int,char)",
+   "va": "0x004f2bf0",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 53
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetRole@CCBRoleState@@QAEPAXH@Z",
+   "name": "CCBRoleState::GetRole(int)",
+   "va": "0x004f2c30",
+   "status": "partial",
+   "match_pct": 94.3,
+   "size": 53
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?AddCommand@CCBRoleState@@QAEHHHH@Z",
+   "name": "CCBRoleState::AddCommand(int,int,int)",
+   "va": "0x004f2c70",
+   "status": "partial",
+   "match_pct": 18.7,
+   "size": 936
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CalcAttackPower@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::CalcAttackPower(int)",
+   "va": "0x004f3020",
+   "status": "partial",
+   "match_pct": 8.9,
+   "size": 405
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CalcDefensePower@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::CalcDefensePower(int)",
+   "va": "0x004f31c0",
+   "status": "partial",
+   "match_pct": 10.3,
+   "size": 436
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetMaxHP@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::GetMaxHP(int)",
+   "va": "0x004f3380",
+   "status": "partial",
+   "match_pct": 16.2,
+   "size": 80
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetMaxMP@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::GetMaxMP(int)",
+   "va": "0x004f33d0",
+   "status": "partial",
+   "match_pct": 16.2,
+   "size": 80
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetTotalRounds@CCBRoleState@@QAEHXZ",
+   "name": "CCBRoleState::GetTotalRounds(void)",
+   "va": "0x004f3420",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 7
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CheckBuff@CCBRoleState@@QAEDH@Z",
+   "name": "CCBRoleState::CheckBuff(int)",
+   "va": "0x004f3430",
+   "status": "partial",
+   "match_pct": 21.5,
+   "size": 172
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CanUseSkill@CCBRoleState@@QAEDH@Z",
+   "name": "CCBRoleState::CanUseSkill(int)",
+   "va": "0x004f34e0",
+   "status": "partial",
+   "match_pct": 33.1,
+   "size": 133
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CalcMagicAttack@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::CalcMagicAttack(int)",
+   "va": "0x004f3570",
+   "status": "partial",
+   "match_pct": 0.0,
+   "size": 176
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CalcMPRegen@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::CalcMPRegen(int)",
+   "va": "0x004f3620",
+   "status": "partial",
+   "match_pct": 0.0,
+   "size": 176
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CalcMagicDefense@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::CalcMagicDefense(int)",
+   "va": "0x004f36d0",
+   "status": "partial",
+   "match_pct": 1.5,
+   "size": 204
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetAttackBonus@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::GetAttackBonus(int)",
+   "va": "0x004f37a0",
+   "status": "partial",
+   "match_pct": 17.4,
+   "size": 121
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetDefenseBonus@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::GetDefenseBonus(int)",
+   "va": "0x004f3820",
+   "status": "partial",
+   "match_pct": 17.4,
+   "size": 121
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetRoleState@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::GetRoleState(int)",
+   "va": "0x004f38a0",
+   "status": "partial",
+   "match_pct": 17.4,
+   "size": 121
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetSpeedBonus@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::GetSpeedBonus(int)",
+   "va": "0x004f3920",
+   "status": "partial",
+   "match_pct": 17.4,
+   "size": 121
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetRoleLevel@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::GetRoleLevel(int)",
+   "va": "0x004f39a0",
+   "status": "partial",
+   "match_pct": 97.3,
+   "size": 74
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetRoleExp@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::GetRoleExp(int)",
+   "va": "0x004f39f0",
+   "status": "partial",
+   "match_pct": 96.4,
+   "size": 56
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?SetRoleFlag@CCBRoleState@@QAEDHD@Z",
+   "name": "CCBRoleState::SetRoleFlag(int,char)",
+   "va": "0x004f3a30",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 32
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetRoleAttr@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::GetRoleAttr(int)",
+   "va": "0x004f3a50",
+   "status": "partial",
+   "match_pct": 3.4,
+   "size": 118
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CalcMPCost@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::CalcMPCost(int)",
+   "va": "0x004f3ad0",
+   "status": "partial",
+   "match_pct": 1.1,
+   "size": 190
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetRoleMP@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::GetRoleMP(int)",
+   "va": "0x004f3b90",
+   "status": "partial",
+   "match_pct": 20.8,
+   "size": 48
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetRoleHP@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::GetRoleHP(int)",
+   "va": "0x004f3bc0",
+   "status": "partial",
+   "match_pct": 66.0,
+   "size": 50
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?IsForce1@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::IsForce1(int)",
+   "va": "0x004f3c00",
+   "status": "partial",
+   "match_pct": 12.9,
+   "size": 31
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?IsPlayerTeam@CCBRoleState@@QAEDH@Z",
+   "name": "CCBRoleState::IsPlayerTeam(int)",
+   "va": "0x004f3c20",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 34
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetRoleForce@CCBRoleState@@QAEDH@Z",
+   "name": "CCBRoleState::GetRoleForce(int)",
+   "va": "0x004f3c70",
+   "status": "partial",
+   "match_pct": 16.0,
+   "size": 75
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?IsRoleInForce@CCBRoleState@@QAE_NH@Z",
+   "name": "CCBRoleState::IsRoleInForce(int)",
+   "va": "0x004f3cc0",
+   "status": "partial",
+   "match_pct": 77.6,
+   "size": 67
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CanRoleAct@CCBRoleState@@QAEDH@Z",
+   "name": "CCBRoleState::CanRoleAct(int)",
+   "va": "0x004f3d10",
+   "status": "partial",
+   "match_pct": 13.1,
+   "size": 122
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetRoleField@CCBRoleState@@QAEDHH@Z",
+   "name": "CCBRoleState::GetRoleField(int,int)",
+   "va": "0x004f3d90",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 35
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?FindFirstEnemySlot@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::FindFirstEnemySlot(int)",
+   "va": "0x004f3dc0",
+   "status": "partial",
+   "match_pct": 16.5,
+   "size": 85
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?ProcessRound@CCBRoleState@@QAEPADIHHH@Z",
+   "name": "CCBRoleState::ProcessRound(uint,int,int,int)",
+   "va": "0x004f3e20",
+   "status": "partial",
+   "match_pct": 13.4,
+   "size": 2400
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?TickDebuffs@CCBRoleState@@QAEXH@Z",
+   "name": "CCBRoleState::TickDebuffs(int)",
+   "va": "0x004f48c0",
+   "status": "partial",
+   "match_pct": 17.8,
+   "size": 450
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CalcSpellDamage@CCBRoleState@@QAEIHH@Z",
+   "name": "CCBRoleState::CalcSpellDamage(int,int)",
+   "va": "0x004f4b90",
+   "status": "partial",
+   "match_pct": 21.9,
+   "size": 228
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CalcSkillDamage@CCBRoleState@@QAEIHH@Z",
+   "name": "CCBRoleState::CalcSkillDamage(int,int)",
+   "va": "0x004f4c80",
+   "status": "partial",
+   "match_pct": 18.2,
+   "size": 275
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?ProcessAttackResult@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::ProcessAttackResult(int)",
+   "va": "0x004f4da0",
+   "status": "partial",
+   "match_pct": 9.3,
+   "size": 719
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?ProcessMagicResult@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::ProcessMagicResult(int)",
+   "va": "0x004f5070",
+   "status": "partial",
+   "match_pct": 9.5,
+   "size": 703
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?AISelectItem@CCBRoleState@@QAEHHD@Z",
+   "name": "CCBRoleState::AISelectItem(int,char)",
+   "va": "0x004f5330",
+   "status": "partial",
+   "match_pct": 12.6,
+   "size": 665
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CalcPhysicalDamage@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::CalcPhysicalDamage(int)",
+   "va": "0x004f55d0",
+   "status": "partial",
+   "match_pct": 10.7,
+   "size": 460
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CalcMagicDamage@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::CalcMagicDamage(int)",
+   "va": "0x004f57a0",
+   "status": "partial",
+   "match_pct": 8.1,
+   "size": 457
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?ProcessSkillEffect@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::ProcessSkillEffect(int)",
+   "va": "0x004f5970",
+   "status": "partial",
+   "match_pct": 18.0,
+   "size": 510
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?ProcessItemEffect@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::ProcessItemEffect(int)",
+   "va": "0x004f5b70",
+   "status": "partial",
+   "match_pct": 15.1,
+   "size": 392
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?AISelectMagic@CCBRoleState@@QAEHIDH@Z",
+   "name": "CCBRoleState::AISelectMagic(uint,char,int)",
+   "va": "0x004f5d00",
+   "status": "partial",
+   "match_pct": 12.2,
+   "size": 760
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?AISelectHealItem@CCBRoleState@@QAEHIDH@Z",
+   "name": "CCBRoleState::AISelectHealItem(uint,char,int)",
+   "va": "0x004f6000",
+   "status": "partial",
+   "match_pct": 10.1,
+   "size": 456
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?AISelectTarget@CCBRoleState@@QAEHIDH@Z",
+   "name": "CCBRoleState::AISelectTarget(uint,char,int)",
+   "va": "0x004f61d0",
+   "status": "partial",
+   "match_pct": 16.1,
+   "size": 403
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?AISelectSkill@CCBRoleState@@QAEHIHD@Z",
+   "name": "CCBRoleState::AISelectSkill(uint,int,char)",
+   "va": "0x004f6370",
+   "status": "partial",
+   "match_pct": 10.5,
+   "size": 789
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?AISelectItemForSkill@CCBRoleState@@QAEHIHD@Z",
+   "name": "CCBRoleState::AISelectItemForSkill(uint,int,char)",
+   "va": "0x004f6690",
+   "status": "partial",
+   "match_pct": 10.1,
+   "size": 454
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?AISelectSkillTarget@CCBRoleState@@QAEHIHD@Z",
+   "name": "CCBRoleState::AISelectSkillTarget(uint,int,char)",
+   "va": "0x004f6860",
+   "status": "partial",
+   "match_pct": 23.3,
+   "size": 395
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?ValidateCommandTarget@CCBRoleState@@QAEDPAH@Z",
+   "name": "CCBRoleState::ValidateCommandTarget(int *)",
+   "va": "0x004f6da0",
+   "status": "partial",
+   "match_pct": 7.1,
+   "size": 212
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CheckEventCondition@CCBRoleState@@QAEDH@Z",
+   "name": "CCBRoleState::CheckEventCondition(int)",
+   "va": "0x004f7200",
+   "status": "partial",
+   "match_pct": 24.8,
+   "size": 553
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CheckMagicCost@CCBRoleState@@QAEDPAH@Z",
+   "name": "CCBRoleState::CheckMagicCost(int *)",
+   "va": "0x004f7480",
+   "status": "partial",
+   "match_pct": 29.2,
+   "size": 120
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetRoleAI@CCBRoleState@@QAEDPAX@Z",
+   "name": "CCBRoleState::GetRoleAI(void *)",
+   "va": "0x004f7500",
+   "status": "partial",
+   "match_pct": 17.5,
+   "size": 440
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetSkillCostLevel@CCBRoleState@@QAEHIH@Z",
+   "name": "CCBRoleState::GetSkillCostLevel(uint,int)",
+   "va": "0x004f76c0",
+   "status": "partial",
+   "match_pct": 5.2,
+   "size": 344
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?SumGPCost@CCBRoleState@@QAEDH@Z",
+   "name": "CCBRoleState::SumGPCost(int)",
+   "va": "0x004f7820",
+   "status": "partial",
+   "match_pct": 8.0,
+   "size": 88
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CheckStatus@CCBRoleState@@QAEIXZ",
+   "name": "CCBRoleState::CheckStatus(void)",
+   "va": "0x004f7880",
+   "status": "partial",
+   "match_pct": 4.4,
+   "size": 136
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?ProcessCombatDialog@CCBRoleState@@QAEXI@Z",
+   "name": "CCBRoleState::ProcessCombatDialog(uint)",
+   "va": "0x004f7fc0",
+   "status": "partial",
+   "match_pct": 12.3,
+   "size": 1210
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?ProcessControlInput@CCBRoleState@@QAEXXZ",
+   "name": "CCBRoleState::ProcessControlInput(void)",
+   "va": "0x004f8af0",
+   "status": "partial",
+   "match_pct": 21.4,
+   "size": 182
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?InitSlot@CCBRoleState@@QAEHHH@Z",
+   "name": "CCBRoleState::InitSlot(int,int)",
+   "va": "0x004f8bb0",
+   "status": "partial",
+   "match_pct": 17.3,
+   "size": 1008
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?LoadRoleModel@CCBRoleState@@QAEDH@Z",
+   "name": "CCBRoleState::LoadRoleModel(int)",
+   "va": "0x004f8fa0",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 41
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?SpawnRandomEnemies@CCBRoleState@@QAEDHH@Z",
+   "name": "CCBRoleState::SpawnRandomEnemies(int,int)",
+   "va": "0x004f8fd0",
+   "status": "partial",
+   "match_pct": 0.4,
+   "size": 284
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CheckRoleCanAct@CCBRoleState@@QAEPADH@Z",
+   "name": "CCBRoleState::CheckRoleCanAct(int)",
+   "va": "0x004f90f0",
+   "status": "partial",
+   "match_pct": 10.0,
+   "size": 180
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?PopulateItemList@CCBRoleState@@QAEPADH@Z",
+   "name": "CCBRoleState::PopulateItemList(int)",
+   "va": "0x004f91b0",
+   "status": "partial",
+   "match_pct": 35.8,
+   "size": 397
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetDialogSlot@CCBRoleState@@QAEHHH@Z",
+   "name": "CCBRoleState::GetDialogSlot(int,int)",
+   "va": "0x004f9340",
+   "status": "partial",
+   "match_pct": 9.6,
+   "size": 73
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?PopulateMagicList@CCBRoleState@@QAEIH@Z",
+   "name": "CCBRoleState::PopulateMagicList(int)",
+   "va": "0x004f9390",
+   "status": "partial",
+   "match_pct": 26.2,
+   "size": 500
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetMagicSlotData@CCBRoleState@@QAEHHHH@Z",
+   "name": "CCBRoleState::GetMagicSlotData(int,int,int)",
+   "va": "0x004f9590",
+   "status": "partial",
+   "match_pct": 25.0,
+   "size": 92
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?PopulateTargetList@CCBRoleState@@QAEHHH@Z",
+   "name": "CCBRoleState::PopulateTargetList(int,int)",
+   "va": "0x004f95f0",
+   "status": "partial",
+   "match_pct": 35.1,
+   "size": 405
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?UpdateCommandButtons@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::UpdateCommandButtons(int)",
+   "va": "0x004f9790",
+   "status": "partial",
+   "match_pct": 7.0,
+   "size": 286
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?ApplyDamage@CCBRoleState@@QAEHHH@Z",
+   "name": "CCBRoleState::ApplyDamage(int,int)",
+   "va": "0x004f98b0",
+   "status": "partial",
+   "match_pct": 13.8,
+   "size": 2369
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetSlotState@CCBRoleState@@QAEHHH@Z",
+   "name": "CCBRoleState::GetSlotState(int,int)",
+   "va": "0x004fa210",
+   "status": "partial",
+   "match_pct": 13.0,
+   "size": 92
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CalcSpeedByLevel@CCBRoleState@@QAEHHH@Z",
+   "name": "CCBRoleState::CalcSpeedByLevel(int,int)",
+   "va": "0x004fa280",
+   "status": "partial",
+   "match_pct": 40.6,
+   "size": 143
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetActionTypeBySlot@CCBRoleState@@QAEHHH@Z",
+   "name": "CCBRoleState::GetActionTypeBySlot(int,int)",
+   "va": "0x004fa330",
+   "status": "partial",
+   "match_pct": 13.1,
+   "size": 84
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CalcDefenseByLevel@CCBRoleState@@QAEHHH@Z",
+   "name": "CCBRoleState::CalcDefenseByLevel(int,int)",
+   "va": "0x004fa3a0",
+   "status": "partial",
+   "match_pct": 45.1,
+   "size": 133
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CalcDamage@CCBRoleState@@QAEHHH@Z",
+   "name": "CCBRoleState::CalcDamage(int,int)",
+   "va": "0x004fa440",
+   "status": "partial",
+   "match_pct": 45.1,
+   "size": 133
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?FindSlotByHP@CCBRoleState@@QAEHII@Z",
+   "name": "CCBRoleState::FindSlotByHP(uint,uint)",
+   "va": "0x004fa4e0",
+   "status": "partial",
+   "match_pct": 12.1,
+   "size": 33
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetRoleCount@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::GetRoleCount(int)",
+   "va": "0x004fa510",
+   "status": "partial",
+   "match_pct": 22.7,
+   "size": 44
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CheckRoleStatus@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::CheckRoleStatus(int)",
+   "va": "0x004fa540",
+   "status": "partial",
+   "match_pct": 85.2,
+   "size": 27
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetSlotActionType@CCBRoleState@@QAEHHD@Z",
+   "name": "CCBRoleState::GetSlotActionType(int,char)",
+   "va": "0x004fa560",
+   "status": "partial",
+   "match_pct": 46.3,
+   "size": 121
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?FindRoleByID@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::FindRoleByID(int)",
+   "va": "0x004fa5f0",
+   "status": "partial",
+   "match_pct": 55.8,
+   "size": 43
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CountValidSlots@CCBRoleState@@QAEHHHPAH0@Z",
+   "name": "CCBRoleState::CountValidSlots(int,int,int *,int *)",
+   "va": "0x004fa620",
+   "status": "partial",
+   "match_pct": 5.3,
+   "size": 113
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CheckDeath@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::CheckDeath(int)",
+   "va": "0x004fa6a0",
+   "status": "partial",
+   "match_pct": 93.5,
+   "size": 62
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetSlotType@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::GetSlotType(int)",
+   "va": "0x004fa700",
+   "status": "partial",
+   "match_pct": 91.9,
+   "size": 62
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?Revive@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::Revive(int)",
+   "va": "0x004fa8b0",
+   "status": "partial",
+   "match_pct": 1.7,
+   "size": 116
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?UpdateRoleMP@CCBRoleState@@QAEDDH@Z",
+   "name": "CCBRoleState::UpdateRoleMP(char,int)",
+   "va": "0x004fa930",
+   "status": "partial",
+   "match_pct": 27.0,
+   "size": 2617
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CheckMPRequirement@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::CheckMPRequirement(int)",
+   "va": "0x004fb370",
+   "status": "partial",
+   "match_pct": 0.0,
+   "size": 824
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?RandomizeSpecialSkill@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::RandomizeSpecialSkill(int)",
+   "va": "0x004fb6b0",
+   "status": "partial",
+   "match_pct": 47.3,
+   "size": 131
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CCBRoleState_Func@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::CCBRoleState_Func(int)",
+   "va": "0x00502000",
+   "status": "partial",
+   "match_pct": 17.9,
+   "size": 195
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CalcTurnDelay@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::CalcTurnDelay(int)",
+   "va": "0x005020d0",
+   "status": "partial",
+   "match_pct": 17.8,
+   "size": 225
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?FadeMusicIn@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::FadeMusicIn(int)",
+   "va": "0x005021c0",
+   "status": "partial",
+   "match_pct": 16.1,
+   "size": 316
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?FadeMusicOut@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::FadeMusicOut(int)",
+   "va": "0x00502300",
+   "status": "partial",
+   "match_pct": 21.2,
+   "size": 293
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetCombatDialogEntry@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::GetCombatDialogEntry(int)",
+   "va": "0x00502430",
+   "status": "partial",
+   "match_pct": 16.1,
+   "size": 149
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?FormatSkillResultText@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::FormatSkillResultText(int)",
+   "va": "0x005025c0",
+   "status": "partial",
+   "match_pct": 39.6,
+   "size": 523
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?FormatAttackResultText@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::FormatAttackResultText(int)",
+   "va": "0x005027e0",
+   "status": "partial",
+   "match_pct": 28.5,
+   "size": 354
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?FormatItemResultText@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::FormatItemResultText(int)",
+   "va": "0x00502950",
+   "status": "partial",
+   "match_pct": 25.2,
+   "size": 809
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?FormatMagicResultText@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::FormatMagicResultText(int)",
+   "va": "0x00502cc0",
+   "status": "partial",
+   "match_pct": 30.8,
+   "size": 783
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetRoleMPValue@CCBRoleState@@QAEHHHH@Z",
+   "name": "CCBRoleState::GetRoleMPValue(int,int,int)",
+   "va": "0x00503ae0",
+   "status": "partial",
+   "match_pct": 3.0,
+   "size": 526
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?Destructor@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::Destructor(int)",
+   "va": "0x005362f0",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 30
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CleanupInternal@CCBRoleState@@QAEHXZ",
+   "name": "CCBRoleState::CleanupInternal(void)",
+   "va": "0x005363c0",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 31
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?HandleEvent@CCBRoleState@@QAEHHH@Z",
+   "name": "CCBRoleState::HandleEvent(int,int)",
+   "va": "0x005368a0",
+   "status": "partial",
+   "match_pct": 15.1,
+   "size": 357
+  },
+  {
    "file": "pal3/src/Combat/CCBSkillWindow.cpp",
    "symbol": "?OnMessage@CCBSkillWindow@@UAEHHIH@Z",
    "name": "CCBSkillWindow::OnMessage(int,uint,int)",
@@ -1418,7 +3219,7 @@
    "name": "CCBUI::CCBUI(int)",
    "va": "0x005160a0",
    "status": "partial",
-   "match_pct": 74.1,
+   "match_pct": 69.4,
    "size": 85
   },
   {
@@ -1616,7 +3417,7 @@
    "name": "CCBUI::ShowBattleFieldAttr(int)",
    "va": "0x00518fe0",
    "status": "partial",
-   "match_pct": 17.8,
+   "match_pct": 15.8,
    "size": 152
   },
   {
@@ -1625,7 +3426,7 @@
    "name": "CCBUI::ShowControlWindow(int)",
    "va": "0x00519080",
    "status": "partial",
-   "match_pct": 26.1,
+   "match_pct": 22.8,
    "size": 241
   },
   {
@@ -1697,7 +3498,7 @@
    "name": "CUtil::CUtil(void)",
    "va": "0x00523130",
    "status": "partial",
-   "match_pct": 31.4,
+   "match_pct": 32.1,
    "size": 159
   },
   {
@@ -1724,7 +3525,7 @@
    "name": "CUtil::RectIntersection(void)",
    "va": "0x00523560",
    "status": "partial",
-   "match_pct": 40.3,
+   "match_pct": 36.5,
    "size": 159
   },
   {
@@ -2048,7 +3849,7 @@
    "name": "CEffCylinder::Destroy(void)",
    "va": "0x004c4370",
    "status": "partial",
-   "match_pct": 29.5,
+   "match_pct": 30.1,
    "size": 512
   },
   {
@@ -2057,7 +3858,7 @@
    "name": "CEffCylinder::UpdateFrame(float)",
    "va": "0x004c45a0",
    "status": "partial",
-   "match_pct": 13.6,
+   "match_pct": 14.1,
    "size": 809
   },
   {
@@ -2120,7 +3921,7 @@
    "name": "CEffCylinder::ProcCommonTask(void)",
    "va": "0x004c7680",
    "status": "partial",
-   "match_pct": 28.4,
+   "match_pct": 27.0,
    "size": 994
   },
   {
@@ -2129,7 +3930,7 @@
    "name": "CEffCylinder::UpdateGeometry(int)",
    "va": "0x004ca450",
    "status": "partial",
-   "match_pct": 28.7,
+   "match_pct": 30.5,
    "size": 1354
   },
   {
@@ -2183,7 +3984,7 @@
    "name": "CEffExplosive::Destroy(void)",
    "va": "0x004c6f20",
    "status": "partial",
-   "match_pct": 28.1,
+   "match_pct": 30.6,
    "size": 506
   },
   {
@@ -2192,7 +3993,7 @@
    "name": "CEffExplosive::UpdateFrame(float)",
    "va": "0x004c7150",
    "status": "partial",
-   "match_pct": 11.8,
+   "match_pct": 10.4,
    "size": 761
   },
   {
@@ -2246,7 +4047,7 @@
    "name": "CEffExplosive::CreateGeom(void)",
    "va": "0x004c7d40",
    "status": "partial",
-   "match_pct": 34.8,
+   "match_pct": 9.4,
    "size": 276
   },
   {
@@ -2309,7 +4110,7 @@
    "name": "CEffGrid::Create(tagEffObjType *)",
    "va": "0x004c98f0",
    "status": "partial",
-   "match_pct": 14.8,
+   "match_pct": 15.9,
    "size": 942
   },
   {
@@ -2318,7 +4119,7 @@
    "name": "CEffGrid::Destroy(void)",
    "va": "0x004c9ca0",
    "status": "partial",
-   "match_pct": 28.1,
+   "match_pct": 30.6,
    "size": 506
   },
   {
@@ -2327,7 +4128,7 @@
    "name": "CEffGrid::UpdateFrame(float)",
    "va": "0x004c9ed0",
    "status": "partial",
-   "match_pct": 12.1,
+   "match_pct": 10.9,
    "size": 759
   },
   {
@@ -2417,7 +4218,7 @@
    "name": "CEffMeteor::Destroy(void)",
    "va": "0x004cbc50",
    "status": "partial",
-   "match_pct": 18.8,
+   "match_pct": 18.3,
    "size": 820
   },
   {
@@ -2426,7 +4227,7 @@
    "name": "CEffMeteor::UpdateFrame(float)",
    "va": "0x004cbfc0",
    "status": "partial",
-   "match_pct": 11.6,
+   "match_pct": 10.0,
    "size": 717
   },
   {
@@ -2525,7 +4326,7 @@
    "name": "CEffQuad::SetQuad(int)",
    "va": "0x004d1ca0",
    "status": "partial",
-   "match_pct": 98.1,
+   "match_pct": 7.7,
    "size": 428
   },
   {
@@ -2561,7 +4362,7 @@
    "name": "CEffQuad::ProcessDestroyPass(int)",
    "va": "0x004d2e10",
    "status": "partial",
-   "match_pct": 73.9,
+   "match_pct": 9.6,
    "size": 188
   },
   {
@@ -2606,7 +4407,7 @@
    "name": "CEffSParticle::UpdateDelta(void)",
    "va": "0x004c2600",
    "status": "partial",
-   "match_pct": 0.0,
+   "match_pct": 20.0,
    "size": 20
   },
   {
@@ -2669,7 +4470,7 @@
    "name": "CEffSParticle::Attach(int)",
    "va": "0x004d53e0",
    "status": "partial",
-   "match_pct": 29.3,
+   "match_pct": 30.4,
    "size": 570
   },
   {
@@ -2885,7 +4686,7 @@
    "name": "CEffect::~CEffect(void)",
    "va": "0x004d3950",
    "status": "partial",
-   "match_pct": 12.4,
+   "match_pct": 14.1,
    "size": 249
   },
   {
@@ -2966,7 +4767,7 @@
    "name": "CEffectSystem::UpdateEffectState(int)",
    "va": "0x004c6030",
    "status": "partial",
-   "match_pct": 10.3,
+   "match_pct": 14.9,
    "size": 174
   },
   {
@@ -3083,7 +4884,7 @@
    "name": "CEffectSystem::Update(void)",
    "va": "0x004c6670",
    "status": "partial",
-   "match_pct": 21.9,
+   "match_pct": 22.3,
    "size": 448
   },
   {
@@ -3182,7 +4983,7 @@
    "name": "CEffgbParticle::UpdateFrame(float)",
    "va": "0x004c8bf0",
    "status": "partial",
-   "match_pct": 14.1,
+   "match_pct": 9.2,
    "size": 533
   },
   {
@@ -3191,7 +4992,7 @@
    "name": "CEffgbParticle::Destroy(void)",
    "va": "0x004c8e10",
    "status": "partial",
-   "match_pct": 38.2,
+   "match_pct": 14.7,
    "size": 102
   },
   {
@@ -3254,7 +5055,7 @@
    "name": "CMeteorChain::Update(int,int,int,int *,int,int)",
    "va": "0x004cd7e0",
    "status": "partial",
-   "match_pct": 7.0,
+   "match_pct": 10.8,
    "size": 213
   },
   {
@@ -3281,7 +5082,7 @@
    "name": "ScreenEffectMgr::AdvanceAge(float)",
    "va": "0x004bdf30",
    "status": "partial",
-   "match_pct": 38.9,
+   "match_pct": 27.8,
    "size": 36
   },
   {
@@ -3380,7 +5181,7 @@
    "name": "ScreenEffectMgr::AllocEffectBlock(void)",
    "va": "0x004be6b0",
    "status": "partial",
-   "match_pct": 15.7,
+   "match_pct": 12.8,
    "size": 345
   },
   {
@@ -3407,7 +5208,7 @@
    "name": "ScreenEffectMgr::ToggleFade(float)",
    "va": "0x004be9c0",
    "status": "partial",
-   "match_pct": 10.0,
+   "match_pct": 0.0,
    "size": 30
   },
   {
@@ -3677,7 +5478,7 @@
    "name": "ARC_PlayerAtt::Create(void)",
    "va": "0x004a16c0",
    "status": "partial",
-   "match_pct": 13.9,
+   "match_pct": 14.3,
    "size": 956
   },
   {
@@ -3703,7 +5504,7 @@
    "name": "AStarPathFinder::`scalar deleting destructor'(uint)",
    "va": "0x00401030",
    "status": "partial",
-   "match_pct": 33.3,
+   "match_pct": 40.0,
    "size": 30
   },
   {
@@ -3721,7 +5522,7 @@
    "name": "AStarPathFinder::TryExpand(AStarPathFinder::NODE *,int,int,int,int)",
    "va": "0x004012a0",
    "status": "partial",
-   "match_pct": 6.3,
+   "match_pct": 8.0,
    "size": 523
   },
   {
@@ -3784,7 +5585,7 @@
    "name": "AStarPathFinder::UpdateNeighbors(AStarPathFinder::NODE *)",
    "va": "0x004015b0",
    "status": "partial",
-   "match_pct": 9.5,
+   "match_pct": 7.0,
    "size": 401
   },
   {
@@ -3847,7 +5648,7 @@
    "name": "ArcLocaleRole::CalcPosition(int *)",
    "va": "0x004afb60",
    "status": "partial",
-   "match_pct": 6.4,
+   "match_pct": 6.6,
    "size": 487
   },
   {
@@ -3874,7 +5675,7 @@
    "name": "ArcLocaleRole::Destroy(void)",
    "va": "0x00535030",
    "status": "partial",
-   "match_pct": 28.8,
+   "match_pct": 26.5,
    "size": 132
   },
   {
@@ -3883,7 +5684,7 @@
    "name": "ArcLocaleRole::GetScreenLeft(double)",
    "va": "0x005350c0",
    "status": "partial",
-   "match_pct": 26.5,
+   "match_pct": 18.1,
    "size": 83
   },
   {
@@ -3991,7 +5792,7 @@
    "name": "ArcSceneObject::ResetEquipControls(void)",
    "va": "0x0049aaf0",
    "status": "partial",
-   "match_pct": 47.2,
+   "match_pct": 33.9,
    "size": 369
   },
   {
@@ -4036,7 +5837,7 @@
    "name": "BINK::Destroy(void)",
    "va": "0x004243e0",
    "status": "partial",
-   "match_pct": 19.5,
+   "match_pct": 15.4,
    "size": 389
   },
   {
@@ -4063,7 +5864,7 @@
    "name": "CCBEditor::InvokeItemMethod(void)",
    "va": "0x0044b690",
    "status": "partial",
-   "match_pct": 14.4,
+   "match_pct": 16.8,
    "size": 125
   },
   {
@@ -4162,7 +5963,7 @@
    "name": "CCBFiveNimbusWindow::HideAll(void)",
    "va": "0x00519f50",
    "status": "partial",
-   "match_pct": 9.8,
+   "match_pct": 8.3,
    "size": 132
   },
   {
@@ -4189,7 +5990,7 @@
    "name": "CCBFiveNimbusWindow::UpdateAnimation(int)",
    "va": "0x0052e2f0",
    "status": "partial",
-   "match_pct": 9.3,
+   "match_pct": 9.7,
    "size": 517
   },
   {
@@ -4243,7 +6044,7 @@
    "name": "CCBPanelSlot::Update(int,int)",
    "va": "0x00442ff0",
    "status": "partial",
-   "match_pct": 22.0,
+   "match_pct": 18.3,
    "size": 404
   },
   {
@@ -4270,7 +6071,7 @@
    "name": "CCBPanelSlot::Render(void)",
    "va": "0x00443200",
    "status": "partial",
-   "match_pct": 27.8,
+   "match_pct": 23.0,
    "size": 378
   },
   {
@@ -4279,7 +6080,7 @@
    "name": "CCBUIPanel::CCBUIPanel(void)",
    "va": "0x004460d0",
    "status": "partial",
-   "match_pct": 40.4,
+   "match_pct": 43.2,
    "size": 213
   },
   {
@@ -4387,7 +6188,7 @@
    "name": "CCBUIPanel::UpdateSlotPositions(int)",
    "va": "0x00449cf0",
    "status": "partial",
-   "match_pct": 26.9,
+   "match_pct": 25.2,
    "size": 361
   },
   {
@@ -4432,7 +6233,7 @@
    "name": "CCBUIPanel::OnMessage(int,uint,int)",
    "va": "0x0044a540",
    "status": "partial",
-   "match_pct": 22.3,
+   "match_pct": 22.1,
    "size": 480
   },
   {
@@ -4441,7 +6242,7 @@
    "name": "CCBUIPanel::Init(void)",
    "va": "0x00453d10",
    "status": "partial",
-   "match_pct": 19.8,
+   "match_pct": 18.2,
    "size": 313
   },
   {
@@ -4900,7 +6701,7 @@
    "name": "CPK::Init(void)",
    "va": "0x0053db90",
    "status": "partial",
-   "match_pct": 9.5,
+   "match_pct": 10.1,
    "size": 158
   },
   {
@@ -5016,8 +6817,8 @@
    "symbol": "?Reset@Comp_Donate@@QAEXXZ",
    "name": "Comp_Donate::Reset(void)",
    "va": "0x0043a740",
-   "status": "partial",
-   "match_pct": 45.5,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 11
   },
   {
@@ -5044,7 +6845,7 @@
    "name": "ComposeUI::ProcessFrame(int)",
    "va": "0x0047e190",
    "status": "partial",
-   "match_pct": 45.1,
+   "match_pct": 46.1,
    "size": 490
   },
   {
@@ -5215,7 +7016,7 @@
    "name": "GeomNode::InitFromFile(gbGeomNode const *,int)",
    "va": "0x00429af0",
    "status": "partial",
-   "match_pct": 31.6,
+   "match_pct": 32.1,
    "size": 424
   },
   {
@@ -5224,7 +7025,7 @@
    "name": "GeomNode::LoadFromNode(gbGeomNode const *)",
    "va": "0x004d0950",
    "status": "partial",
-   "match_pct": 35.1,
+   "match_pct": 29.5,
    "size": 268
   },
   {
@@ -5260,7 +7061,7 @@
    "name": "JusticeBookUI::UpdateFadeAnim(float)",
    "va": "0x0044da30",
    "status": "partial",
-   "match_pct": 17.3,
+   "match_pct": 15.1,
    "size": 139
   },
   {
@@ -5269,7 +7070,7 @@
    "name": "JusticeBookUI::~JusticeBookUI(void)",
    "va": "0x005284e0",
    "status": "partial",
-   "match_pct": 67.8,
+   "match_pct": 36.0,
    "size": 367
   },
   {
@@ -5323,7 +7124,7 @@
    "name": "LineupComp::SetVisible(uchar)",
    "va": "0x004543c0",
    "status": "partial",
-   "match_pct": 32.6,
+   "match_pct": 31.6,
    "size": 95
   },
   {
@@ -5341,7 +7142,7 @@
    "name": "MUIDialog::InvokeCallback(void)",
    "va": "0x004a1620",
    "status": "partial",
-   "match_pct": 12.6,
+   "match_pct": 15.7,
    "size": 159
   },
   {
@@ -5404,7 +7205,7 @@
    "name": "MainEquipUI::InitMainEquipUI(int)",
    "va": "0x00479890",
    "status": "partial",
-   "match_pct": 15.1,
+   "match_pct": 15.9,
    "size": 2918
   },
   {
@@ -5413,7 +7214,7 @@
    "name": "MainEquipUI::ValidateRoles(void)",
    "va": "0x0047a580",
    "status": "partial",
-   "match_pct": 20.7,
+   "match_pct": 20.3,
    "size": 1320
   },
   {
@@ -5458,7 +7259,7 @@
    "name": "MainEquipUI::Update(int,int)",
    "va": "0x0047b3b0",
    "status": "partial",
-   "match_pct": 23.2,
+   "match_pct": 22.1,
    "size": 770
   },
   {
@@ -5467,7 +7268,7 @@
    "name": "MainEquipUI::OnMessage(int,uint,int)",
    "va": "0x0047b6c0",
    "status": "partial",
-   "match_pct": 32.5,
+   "match_pct": 33.5,
    "size": 1164
   },
   {
@@ -5503,7 +7304,7 @@
    "name": "MainEquipUI::ShowWithCursor(int)",
    "va": "0x0049aea0",
    "status": "partial",
-   "match_pct": 22.6,
+   "match_pct": 22.9,
    "size": 1062
   },
   {
@@ -5539,7 +7340,7 @@
    "name": "MainEquipUI::CreateFromData(int *)",
    "va": "0x0049e8e0",
    "status": "partial",
-   "match_pct": 28.6,
+   "match_pct": 27.9,
    "size": 2548
   },
   {
@@ -5710,7 +7511,7 @@
    "name": "PalScriptAnimTimer::~PalScriptAnimTimer(void)",
    "va": "0x00438eb0",
    "status": "partial",
-   "match_pct": 15.2,
+   "match_pct": 29.3,
    "size": 92
   },
   {
@@ -5773,7 +7574,7 @@
    "name": "PalScriptProgressTimer::UpdateWaitTimer(void)",
    "va": "0x00438110",
    "status": "partial",
-   "match_pct": 26.8,
+   "match_pct": 31.5,
    "size": 127
   },
   {
@@ -5809,7 +7610,7 @@
    "name": "PalScriptWaitTimer::UpdateIdleTimer(void)",
    "va": "0x004382a0",
    "status": "partial",
-   "match_pct": 34.9,
+   "match_pct": 29.4,
    "size": 109
   },
   {
@@ -5899,7 +7700,7 @@
    "name": "ParticleEffect::UpdateParticles(float,int,int,int)",
    "va": "0x004bc7f0",
    "status": "partial",
-   "match_pct": 10.1,
+   "match_pct": 13.1,
    "size": 168
   },
   {
@@ -5944,7 +7745,7 @@
    "name": "PathObj::CalcLength(void)",
    "va": "0x00407dc0",
    "status": "partial",
-   "match_pct": 14.7,
+   "match_pct": 19.5,
    "size": 251
   },
   {
@@ -5953,7 +7754,7 @@
    "name": "PathObj::GetPosition(float,float *,int *)",
    "va": "0x0041f120",
    "status": "partial",
-   "match_pct": 6.0,
+   "match_pct": 8.7,
    "size": 299
   },
   {
@@ -6223,7 +8024,7 @@
    "name": "RenderTargetNode::RenderTargetNode(void)",
    "va": "0x004bd830",
    "status": "partial",
-   "match_pct": 84.0,
+   "match_pct": 52.0,
    "size": 25
   },
   {
@@ -6277,7 +8078,7 @@
    "name": "RoleCamera::PushState(void)",
    "va": "0x0041d410",
    "status": "partial",
-   "match_pct": 14.1,
+   "match_pct": 17.0,
    "size": 376
   },
   {
@@ -6331,7 +8132,7 @@
    "name": "RoleCameraCtrl::~RoleCameraCtrl(void)",
    "va": "0x00450ad0",
    "status": "partial",
-   "match_pct": 63.4,
+   "match_pct": 58.5,
    "size": 82
   },
   {
@@ -6385,7 +8186,7 @@
    "name": "RoleCameraCtrl::SetViewPosition(int,int,int,char)",
    "va": "0x0052dff0",
    "status": "partial",
-   "match_pct": 28.8,
+   "match_pct": 20.1,
    "size": 139
   },
   {
@@ -6394,7 +8195,7 @@
    "name": "RoleCameraCtrl::ComputeViewVector(int,int,int)",
    "va": "0x0052e080",
    "status": "partial",
-   "match_pct": 28.2,
+   "match_pct": 30.0,
    "size": 110
   },
   {
@@ -6412,7 +8213,7 @@
    "name": "RoleShadow::InitFromTemplate(int)",
    "va": "0x00453fa0",
    "status": "partial",
-   "match_pct": 22.7,
+   "match_pct": 23.4,
    "size": 1047
   },
   {
@@ -6448,7 +8249,7 @@
    "name": "RoleStatePanel::InitUI(void)",
    "va": "0x004a1e40",
    "status": "partial",
-   "match_pct": 15.4,
+   "match_pct": 14.8,
    "size": 784
   },
   {
@@ -6457,7 +8258,7 @@
    "name": "RoleStatePanel::~RoleStatePanel(void)",
    "va": "0x004a2450",
    "status": "partial",
-   "match_pct": 44.9,
+   "match_pct": 26.3,
    "size": 630
   },
   {
@@ -6484,7 +8285,7 @@
    "name": "RoleStatePanel::HandleDeviceLostB(void)",
    "va": "0x004a4780",
    "status": "partial",
-   "match_pct": 39.6,
+   "match_pct": 35.8,
    "size": 159
   },
   {
@@ -6605,6 +8406,267 @@
    "size": 186
   },
   {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "??0SaleUI@@QAE@XZ",
+   "name": "SaleUI::SaleUI(void)",
+   "va": "0x0045a7b0",
+   "status": "partial",
+   "match_pct": 26.3,
+   "size": 1555
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "??_GSaleUI@@UAEPAXI@Z",
+   "name": "SaleUI::`scalar deleting destructor'(uint)",
+   "va": "0x0045ae40",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 30
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "??_GUIProgressBar@@UAEPAXI@Z",
+   "name": "UIProgressBar::`scalar deleting destructor'(uint)",
+   "va": "0x00439110",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 30
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "??1SaleUI@@UAE@XZ",
+   "name": "SaleUI::~SaleUI(void)",
+   "va": "0x0045ae60",
+   "status": "partial",
+   "match_pct": 19.5,
+   "size": 928
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?LoadState@SaleUI@@QAEEPBX@Z",
+   "name": "SaleUI::LoadState(void const *)",
+   "va": "0x0045b7a0",
+   "status": "partial",
+   "match_pct": 21.7,
+   "size": 483
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?InitCombatUI@SaleUI@@QAEHH@Z",
+   "name": "SaleUI::InitCombatUI(int)",
+   "va": "0x0045b990",
+   "status": "partial",
+   "match_pct": 12.7,
+   "size": 12384
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?UpdateSkillPanel@SaleUI@@QAEHXZ",
+   "name": "SaleUI::UpdateSkillPanel(void)",
+   "va": "0x00460a90",
+   "status": "partial",
+   "match_pct": 19.6,
+   "size": 2839
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?DestroySubFrames@SaleUI@@QAEHXZ",
+   "name": "SaleUI::DestroySubFrames(void)",
+   "va": "0x004615f0",
+   "status": "partial",
+   "match_pct": 13.1,
+   "size": 1529
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?InitMode@SaleUI@@QAEXH@Z",
+   "name": "SaleUI::InitMode(int)",
+   "va": "0x00461c50",
+   "status": "partial",
+   "match_pct": 19.6,
+   "size": 845
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?SetValue@SaleUI@@QAEHE@Z",
+   "name": "SaleUI::SetValue(uchar)",
+   "va": "0x00461fd0",
+   "status": "partial",
+   "match_pct": 17.0,
+   "size": 94
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?SetRange@SaleUI@@QAEHE@Z",
+   "name": "SaleUI::SetRange(uchar)",
+   "va": "0x00462080",
+   "status": "partial",
+   "match_pct": 25.3,
+   "size": 87
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?SendInputToRole@SaleUI@@QAEHE@Z",
+   "name": "SaleUI::SendInputToRole(uchar)",
+   "va": "0x004620e0",
+   "status": "partial",
+   "match_pct": 36.7,
+   "size": 49
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?SetSelectionFlags@SaleUI@@QAEHH@Z",
+   "name": "SaleUI::SetSelectionFlags(int)",
+   "va": "0x00462120",
+   "status": "partial",
+   "match_pct": 45.3,
+   "size": 232
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?GetValue@SaleUI@@QAEHE@Z",
+   "name": "SaleUI::GetValue(uchar)",
+   "va": "0x00462220",
+   "status": "partial",
+   "match_pct": 67.7,
+   "size": 93
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?CreatePanelElements@SaleUI@@QAEHPAVCCBUIPanel@@@Z",
+   "name": "SaleUI::CreatePanelElements(CCBUIPanel *)",
+   "va": "0x004623a0",
+   "status": "partial",
+   "match_pct": 7.4,
+   "size": 31052
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?AddItem@SaleUI@@QAEHXZ",
+   "name": "SaleUI::AddItem(void)",
+   "va": "0x00469d50",
+   "status": "partial",
+   "match_pct": 34.4,
+   "size": 64
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?SetupPlayerDisplay@SaleUI@@QAEXH@Z",
+   "name": "SaleUI::SetupPlayerDisplay(int)",
+   "va": "0x00469d90",
+   "status": "partial",
+   "match_pct": 40.9,
+   "size": 257
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?HandleInput@SaleUI@@QAEHHHH@Z",
+   "name": "SaleUI::HandleInput(int,int,int)",
+   "va": "0x00469eb0",
+   "status": "partial",
+   "match_pct": 13.4,
+   "size": 2524
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?Update@SaleUI@@UAEHH@Z",
+   "name": "SaleUI::Update(int)",
+   "va": "0x0046a8b0",
+   "status": "partial",
+   "match_pct": 13.4,
+   "size": 1024
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?ConsumeItems@SaleUI@@QAEHXZ",
+   "name": "SaleUI::ConsumeItems(void)",
+   "va": "0x0046acd0",
+   "status": "partial",
+   "match_pct": 9.5,
+   "size": 274
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?GetCellStateByte@SaleUI@@QAEDXZ",
+   "name": "SaleUI::GetCellStateByte(void)",
+   "va": "0x0046adf0",
+   "status": "partial",
+   "match_pct": 37.3,
+   "size": 169
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?Update@SaleUI@@UAEHHH@Z",
+   "name": "SaleUI::Update(int,int)",
+   "va": "0x0046b040",
+   "status": "partial",
+   "match_pct": 7.4,
+   "size": 1135
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?ToggleSlot0@SaleUI@@QAEDE@Z",
+   "name": "SaleUI::ToggleSlot0(uchar)",
+   "va": "0x00471220",
+   "status": "partial",
+   "match_pct": 4.9,
+   "size": 162
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?ToggleSlot1@SaleUI@@QAEDE@Z",
+   "name": "SaleUI::ToggleSlot1(uchar)",
+   "va": "0x004712d0",
+   "status": "partial",
+   "match_pct": 5.5,
+   "size": 164
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?ToggleSlot2@SaleUI@@QAEDE@Z",
+   "name": "SaleUI::ToggleSlot2(uchar)",
+   "va": "0x00471380",
+   "status": "partial",
+   "match_pct": 11.6,
+   "size": 164
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?ToggleSlot3@SaleUI@@QAEDE@Z",
+   "name": "SaleUI::ToggleSlot3(uchar)",
+   "va": "0x00471430",
+   "status": "partial",
+   "match_pct": 4.9,
+   "size": 164
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?ToggleSlot4@SaleUI@@QAEDE@Z",
+   "name": "SaleUI::ToggleSlot4(uchar)",
+   "va": "0x004714e0",
+   "status": "partial",
+   "match_pct": 4.9,
+   "size": 164
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?InitColumnWidths@SaleUI@@QAEHXZ",
+   "name": "SaleUI::InitColumnWidths(void)",
+   "va": "0x004ab5e0",
+   "status": "partial",
+   "match_pct": 96.6,
+   "size": 208
+  },
+  {
+   "file": "pal3/src/Misc/SaleUI.cpp",
+   "symbol": "?ResetGridState@SaleUI@@QAEHXZ",
+   "name": "SaleUI::ResetGridState(void)",
+   "va": "0x005263c0",
+   "status": "partial",
+   "match_pct": 29.2,
+   "size": 661
+  },
+  {
    "file": "pal3/src/Misc/SceneInfo.cpp",
    "symbol": "?ProcessCollision@SceneInfo@@QAEDHH@Z",
    "name": "SceneInfo::ProcessCollision(int,int)",
@@ -6664,7 +8726,7 @@
    "name": "SceneInfo::CheckBoundsHorizontal(float)",
    "va": "0x00444520",
    "status": "partial",
-   "match_pct": 22.4,
+   "match_pct": 11.0,
    "size": 308
   },
   {
@@ -6673,7 +8735,7 @@
    "name": "SceneInfo::CheckBoundsLeftCombo(float)",
    "va": "0x00444660",
    "status": "partial",
-   "match_pct": 22.3,
+   "match_pct": 11.0,
    "size": 310
   },
   {
@@ -6682,7 +8744,7 @@
    "name": "SceneInfo::CheckBoundsRightCombo(float)",
    "va": "0x004447a0",
    "status": "partial",
-   "match_pct": 24.7,
+   "match_pct": 13.0,
    "size": 308
   },
   {
@@ -6691,7 +8753,7 @@
    "name": "SceneInfo::CheckBoundsBottomCombo(float)",
    "va": "0x004448e0",
    "status": "partial",
-   "match_pct": 24.5,
+   "match_pct": 13.1,
    "size": 306
   },
   {
@@ -6754,7 +8816,7 @@
    "name": "SceneProp::CalculateWorldPos(float)",
    "va": "0x005330f0",
    "status": "partial",
-   "match_pct": 10.2,
+   "match_pct": 15.5,
    "size": 343
   },
   {
@@ -6781,7 +8843,7 @@
    "name": "ScreenEffectNode::ScreenEffectNode(void)",
    "va": "0x004b7c30",
    "status": "partial",
-   "match_pct": 31.8,
+   "match_pct": 31.1,
    "size": 132
   },
   {
@@ -6798,8 +8860,8 @@
    "symbol": "??1ScreenEffectNode@@UAE@XZ",
    "name": "ScreenEffectNode::~ScreenEffectNode(void)",
    "va": "0x004b7ce0",
-   "status": "match_L1",
-   "match_pct": 100.0,
+   "status": "partial",
+   "match_pct": 74.7,
    "size": 79
   },
   {
@@ -6808,7 +8870,7 @@
    "name": "ScreenEffectNode::LoadTexture(int)",
    "va": "0x004b7d30",
    "status": "partial",
-   "match_pct": 34.4,
+   "match_pct": 33.8,
    "size": 459
   },
   {
@@ -6835,7 +8897,7 @@
    "name": "ScreenEffectNode::RenderTransformed(int)",
    "va": "0x004b7f80",
    "status": "partial",
-   "match_pct": 45.3,
+   "match_pct": 42.4,
    "size": 172
   },
   {
@@ -6853,7 +8915,7 @@
    "name": "ScreenEffectNode::RenderActorTransform(void)",
    "va": "0x004b80c0",
    "status": "partial",
-   "match_pct": 33.2,
+   "match_pct": 30.9,
    "size": 223
   },
   {
@@ -6871,7 +8933,7 @@
    "name": "ScreenEffectRingNode::ScreenEffectRingNode(void)",
    "va": "0x004bee60",
    "status": "partial",
-   "match_pct": 42.5,
+   "match_pct": 43.5,
    "size": 193
   },
   {
@@ -6925,7 +8987,7 @@
    "name": "ScreenEffectRingNode::Render(int)",
    "va": "0x004bf260",
    "status": "partial",
-   "match_pct": 24.4,
+   "match_pct": 25.3,
    "size": 652
   },
   {
@@ -6934,7 +8996,7 @@
    "name": "ScreenEffectRingNode::UpdateAnimation(float)",
    "va": "0x004bf4f0",
    "status": "partial",
-   "match_pct": 41.3,
+   "match_pct": 32.0,
    "size": 397
   },
   {
@@ -6997,7 +9059,7 @@
    "name": "SkillUI::SkillUI(void)",
    "va": "0x00525120",
    "status": "partial",
-   "match_pct": 32.0,
+   "match_pct": 31.2,
    "size": 927
   },
   {
@@ -7150,7 +9212,7 @@
    "name": "SwordUI::SwordUI(void)",
    "va": "0x004a6f10",
    "status": "partial",
-   "match_pct": 33.6,
+   "match_pct": 33.5,
    "size": 1873
   },
   {
@@ -7168,7 +9230,7 @@
    "name": "SwordUI::~SwordUI(void)",
    "va": "0x004a7690",
    "status": "partial",
-   "match_pct": 21.9,
+   "match_pct": 22.6,
    "size": 1441
   },
   {
@@ -7195,7 +9257,7 @@
    "name": "SwordUI::Update(int,int)",
    "va": "0x004ad540",
    "status": "partial",
-   "match_pct": 19.8,
+   "match_pct": 20.0,
    "size": 1770
   },
   {
@@ -7231,7 +9293,7 @@
    "name": "TaskBookUI::CreateEntry(int,int,int,int)",
    "va": "0x00454ca0",
    "status": "partial",
-   "match_pct": 18.8,
+   "match_pct": 18.9,
    "size": 1262
   },
   {
@@ -7528,7 +9590,7 @@
    "name": "UI3DCtrl::UpdateRotation(void)",
    "va": "0x0052e8c0",
    "status": "partial",
-   "match_pct": 34.7,
+   "match_pct": 17.4,
    "size": 121
   },
   {
@@ -7537,7 +9599,7 @@
    "name": "UI3DCtrl::UpdateOscillation(void)",
    "va": "0x0052e940",
    "status": "partial",
-   "match_pct": 34.7,
+   "match_pct": 17.4,
    "size": 121
   },
   {
@@ -7546,7 +9608,7 @@
    "name": "UI3DCtrl::UpdateOscillationX(void)",
    "va": "0x0052e9c0",
    "status": "partial",
-   "match_pct": 34.7,
+   "match_pct": 17.4,
    "size": 121
   },
   {
@@ -7555,7 +9617,7 @@
    "name": "UI3DCtrl::UpdateOscillationY(void)",
    "va": "0x0052ea40",
    "status": "partial",
-   "match_pct": 34.7,
+   "match_pct": 18.2,
    "size": 121
   },
   {
@@ -7564,8 +9626,80 @@
    "name": "UI3DCtrl::UpdateTransform(int)",
    "va": "0x0052eac0",
    "status": "partial",
-   "match_pct": 13.5,
+   "match_pct": 20.8,
    "size": 288
+  },
+  {
+   "file": "pal3/src/Misc/UI3DModelNode.cpp",
+   "symbol": "??0UI3DModelNode@@QAE@XZ",
+   "name": "UI3DModelNode::UI3DModelNode(void)",
+   "va": "0x004b74a0",
+   "status": "partial",
+   "match_pct": 37.3,
+   "size": 67
+  },
+  {
+   "file": "pal3/src/Misc/UI3DModelNode.cpp",
+   "symbol": "??_GUI3DModelNode@@UAEPAXI@Z",
+   "name": "UI3DModelNode::`scalar deleting destructor'(uint)",
+   "va": "0x004b74f0",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 30
+  },
+  {
+   "file": "pal3/src/Misc/UI3DModelNode.cpp",
+   "symbol": "??1UI3DModelNode@@UAE@XZ",
+   "name": "UI3DModelNode::~UI3DModelNode(void)",
+   "va": "0x004b7510",
+   "status": "partial",
+   "match_pct": 64.6,
+   "size": 79
+  },
+  {
+   "file": "pal3/src/Misc/UI3DModelNode.cpp",
+   "symbol": "?ResetMatrix@UI3DModelNode@@UAEHH@Z",
+   "name": "UI3DModelNode::ResetMatrix(int)",
+   "va": "0x004b7560",
+   "status": "partial",
+   "match_pct": 39.5,
+   "size": 38
+  },
+  {
+   "file": "pal3/src/Misc/UI3DModelNode.cpp",
+   "symbol": "?RenderActorTransform2@UI3DModelNode@@UAEHXZ",
+   "name": "UI3DModelNode::RenderActorTransform2(void)",
+   "va": "0x004b7590",
+   "status": "partial",
+   "match_pct": 19.7,
+   "size": 178
+  },
+  {
+   "file": "pal3/src/Misc/UI3DModelNode.cpp",
+   "symbol": "?Render@UI3DModelNode@@UAEXXZ",
+   "name": "UI3DModelNode::Render(void)",
+   "va": "0x004b7650",
+   "status": "partial",
+   "match_pct": 17.0,
+   "size": 787
+  },
+  {
+   "file": "pal3/src/Misc/UI3DModelNode.cpp",
+   "symbol": "?LoadActorVisual@UI3DModelNode@@UAEPAVgbParticleEffect@@H@Z",
+   "name": "UI3DModelNode::LoadActorVisual(int)",
+   "va": "0x004b7980",
+   "status": "partial",
+   "match_pct": 22.0,
+   "size": 363
+  },
+  {
+   "file": "pal3/src/Misc/UI3DModelNode.cpp",
+   "symbol": "?_todo_7B60@UI3DModelNode@@UAEXXZ",
+   "name": "UI3DModelNode::_todo_7B60(void)",
+   "va": "0x004b7b60",
+   "status": "partial",
+   "match_pct": 14.5,
+   "size": 55
   },
   {
    "file": "pal3/src/Misc/UIAnimateCtrl.cpp",
@@ -7645,7 +9779,7 @@
    "name": "UIAnimateCtrlEX::Update(int,int)",
    "va": "0x00452d30",
    "status": "partial",
-   "match_pct": 73.6,
+   "match_pct": 14.2,
    "size": 106
   },
   {
@@ -7690,7 +9824,7 @@
    "name": "UIAnimateCtrlEX::NormalizeVector(int,int,int,int)",
    "va": "0x00535e70",
    "status": "partial",
-   "match_pct": 31.0,
+   "match_pct": 18.7,
    "size": 155
   },
   {
@@ -7744,7 +9878,7 @@
    "name": "UIButton::Render(void)",
    "va": "0x0043ff70",
    "status": "partial",
-   "match_pct": 13.6,
+   "match_pct": 14.8,
    "size": 1505
   },
   {
@@ -7753,7 +9887,7 @@
    "name": "UIButton::Update(int,int)",
    "va": "0x00440560",
    "status": "partial",
-   "match_pct": 14.9,
+   "match_pct": 15.7,
    "size": 362
   },
   {
@@ -7762,7 +9896,7 @@
    "name": "UICaption::~UICaption(void)",
    "va": "0x0043a810",
    "status": "partial",
-   "match_pct": 50.0,
+   "match_pct": 48.9,
    "size": 92
   },
   {
@@ -7807,7 +9941,7 @@
    "name": "UICaption::LayoutDefault(void)",
    "va": "0x00450320",
    "status": "partial",
-   "match_pct": 19.1,
+   "match_pct": 17.6,
    "size": 68
   },
   {
@@ -7861,7 +9995,7 @@
    "name": "UICoverFrm::~UICoverFrm(void)",
    "va": "0x0052bd50",
    "status": "partial",
-   "match_pct": 41.4,
+   "match_pct": 39.3,
    "size": 239
   },
   {
@@ -7897,7 +10031,7 @@
    "name": "UICoverFrm::Update(int,int)",
    "va": "0x0052c480",
    "status": "partial",
-   "match_pct": 26.0,
+   "match_pct": 21.0,
    "size": 1043
   },
   {
@@ -7924,7 +10058,7 @@
    "name": "UICoverFrm::LoadFromFile(char *)",
    "va": "0x0052d7c0",
    "status": "partial",
-   "match_pct": 21.3,
+   "match_pct": 14.6,
    "size": 1137
   },
   {
@@ -8005,7 +10139,7 @@
    "name": "UIEmote::Render(void)",
    "va": "0x00529870",
    "status": "partial",
-   "match_pct": 20.7,
+   "match_pct": 20.4,
    "size": 873
   },
   {
@@ -8266,7 +10400,7 @@
    "name": "UIGameOver::SetupDisplay(int)",
    "va": "0x0052e500",
    "status": "partial",
-   "match_pct": 19.0,
+   "match_pct": 14.7,
    "size": 788
   },
   {
@@ -8374,7 +10508,7 @@
    "name": "UILoadingFrm::CheckProgress(int)",
    "va": "0x0052e820",
    "status": "partial",
-   "match_pct": 26.6,
+   "match_pct": 22.2,
    "size": 158
   },
   {
@@ -8383,7 +10517,7 @@
    "name": "UIMap::Init(void)",
    "va": "0x004410f0",
    "status": "partial",
-   "match_pct": 17.3,
+   "match_pct": 19.5,
    "size": 185
   },
   {
@@ -8392,7 +10526,7 @@
    "name": "UIMap::~UIMap(void)",
    "va": "0x004411d0",
    "status": "partial",
-   "match_pct": 50.0,
+   "match_pct": 63.9,
    "size": 108
   },
   {
@@ -8410,7 +10544,7 @@
    "name": "UIMap::Create(int,void *,int,char *,int,char)",
    "va": "0x004412c0",
    "status": "partial",
-   "match_pct": 53.6,
+   "match_pct": 82.7,
    "size": 179
   },
   {
@@ -8464,7 +10598,7 @@
    "name": "UIParticle::Apply(int)",
    "va": "0x004b4dc0",
    "status": "partial",
-   "match_pct": 23.4,
+   "match_pct": 21.8,
    "size": 491
   },
   {
@@ -8473,7 +10607,7 @@
    "name": "UIParticle::AutoScrollParticles(char *,int,TextureLibDataBase *,int)",
    "va": "0x004b4fe0",
    "status": "partial",
-   "match_pct": 13.6,
+   "match_pct": 14.1,
    "size": 441
   },
   {
@@ -8500,7 +10634,7 @@
    "name": "UIParticle::UpdateOrbitalMotion(char *,int,TextureLibDataBase *,int)",
    "va": "0x004b5450",
    "status": "partial",
-   "match_pct": 10.2,
+   "match_pct": 18.7,
    "size": 284
   },
   {
@@ -8509,7 +10643,7 @@
    "name": "UIParticle::Update(int,int,TextureLibDataBase *,int)",
    "va": "0x004b5570",
    "status": "partial",
-   "match_pct": 12.7,
+   "match_pct": 14.2,
    "size": 473
   },
   {
@@ -8518,7 +10652,7 @@
    "name": "UIParticle::UpdateLinearMotion(char *,int,TextureLibDataBase *,int)",
    "va": "0x004b5750",
    "status": "partial",
-   "match_pct": 15.5,
+   "match_pct": 23.0,
    "size": 213
   },
   {
@@ -8527,7 +10661,7 @@
    "name": "UIParticle::Update2(int,int,TextureLibDataBase *,int)",
    "va": "0x004b5830",
    "status": "partial",
-   "match_pct": 13.8,
+   "match_pct": 17.2,
    "size": 383
   },
   {
@@ -8536,7 +10670,7 @@
    "name": "UIParticle::Update3(char *,int,TextureLibDataBase *,int)",
    "va": "0x004b59b0",
    "status": "partial",
-   "match_pct": 16.4,
+   "match_pct": 17.4,
    "size": 501
   },
   {
@@ -8545,7 +10679,7 @@
    "name": "UIParticle::Update4(int,int,TextureLibDataBase *,int)",
    "va": "0x004b5bb0",
    "status": "partial",
-   "match_pct": 10.6,
+   "match_pct": 15.6,
    "size": 360
   },
   {
@@ -8554,7 +10688,7 @@
    "name": "UIParticle::RenderFrame(int,int,int,int)",
    "va": "0x004b5d20",
    "status": "partial",
-   "match_pct": 9.5,
+   "match_pct": 12.8,
    "size": 444
   },
   {
@@ -8662,7 +10796,7 @@
    "name": "UIProgressBar::FindChildByName(float)",
    "va": "0x0043fdf0",
    "status": "partial",
-   "match_pct": 25.2,
+   "match_pct": 15.1,
    "size": 159
   },
   {
@@ -8671,7 +10805,7 @@
    "name": "UIPushButton::RenderQuadSlice(int *,int)",
    "va": "0x0043dab0",
    "status": "partial",
-   "match_pct": 17.2,
+   "match_pct": 12.8,
    "size": 400
   },
   {
@@ -8824,7 +10958,7 @@
    "name": "UIPushButton::RenderTile(int,char)",
    "va": "0x0044aa20",
    "status": "partial",
-   "match_pct": 17.8,
+   "match_pct": 16.4,
    "size": 214
   },
   {
@@ -8851,7 +10985,7 @@
    "name": "UIRoleDialog::UIRoleDialog(void)",
    "va": "0x004a12f0",
    "status": "partial",
-   "match_pct": 34.5,
+   "match_pct": 36.7,
    "size": 229
   },
   {
@@ -8869,7 +11003,7 @@
    "name": "UIRoleDialog::~UIRoleDialog(void)",
    "va": "0x004a1410",
    "status": "partial",
-   "match_pct": 32.7,
+   "match_pct": 33.9,
    "size": 168
   },
   {
@@ -8914,7 +11048,7 @@
    "name": "UIRoleSelect::SetByte(char)",
    "va": "0x004a1530",
    "status": "partial",
-   "match_pct": 21.8,
+   "match_pct": 18.8,
    "size": 239
   },
   {
@@ -8977,7 +11111,7 @@
    "name": "UIRoleSelectDialog::Update(int,int)",
    "va": "0x00529e40",
    "status": "partial",
-   "match_pct": 16.0,
+   "match_pct": 12.5,
    "size": 3081
   },
   {
@@ -9058,7 +11192,7 @@
    "name": "UISceneFrm::~UISceneFrm(void)",
    "va": "0x00459260",
    "status": "partial",
-   "match_pct": 26.2,
+   "match_pct": 33.7,
    "size": 252
   },
   {
@@ -9085,7 +11219,7 @@
    "name": "UISceneFrm::InitGameUI(void)",
    "va": "0x004593c0",
    "status": "partial",
-   "match_pct": 20.9,
+   "match_pct": 20.4,
    "size": 1169
   },
   {
@@ -9130,7 +11264,7 @@
    "name": "UISceneFrm::InitGraph_Base(void)",
    "va": "0x004bb330",
    "status": "partial",
-   "match_pct": 62.2,
+   "match_pct": 57.9,
    "size": 423
   },
   {
@@ -9139,7 +11273,7 @@
    "name": "UISceneFrm::InitGraph_Rotation(void)",
    "va": "0x004bb4e0",
    "status": "partial",
-   "match_pct": 56.2,
+   "match_pct": 50.1,
    "size": 429
   },
   {
@@ -9148,7 +11282,7 @@
    "name": "UISceneFrm::InitGraph_VertexAlpha(void)",
    "va": "0x004bb690",
    "status": "partial",
-   "match_pct": 57.1,
+   "match_pct": 50.2,
    "size": 410
   },
   {
@@ -9157,7 +11291,7 @@
    "name": "UISceneFrm::InitGraph_RGBColor(void)",
    "va": "0x004bb830",
    "status": "partial",
-   "match_pct": 67.8,
+   "match_pct": 60.8,
    "size": 544
   },
   {
@@ -9166,7 +11300,7 @@
    "name": "UISceneFrm::InitGraph_Direction(void)",
    "va": "0x004bba50",
    "status": "partial",
-   "match_pct": 53.6,
+   "match_pct": 48.5,
    "size": 584
   },
   {
@@ -9175,7 +11309,7 @@
    "name": "UISceneFrm::InitGraph_RandomVelocity(void)",
    "va": "0x004bbca0",
    "status": "partial",
-   "match_pct": 55.8,
+   "match_pct": 50.2,
    "size": 514
   },
   {
@@ -9184,7 +11318,7 @@
    "name": "UISceneFrm::InitGraph_EmissionRate(void)",
    "va": "0x004bbeb0",
    "status": "partial",
-   "match_pct": 55.8,
+   "match_pct": 50.2,
    "size": 514
   },
   {
@@ -9193,7 +11327,7 @@
    "name": "UISceneFrm::InitGraph_Lifetime(void)",
    "va": "0x004bc0c0",
    "status": "partial",
-   "match_pct": 55.8,
+   "match_pct": 50.2,
    "size": 514
   },
   {
@@ -9202,7 +11336,7 @@
    "name": "UISceneFrm::InitGraph_SizeMultiplier(void)",
    "va": "0x004bc2d0",
    "status": "partial",
-   "match_pct": 56.2,
+   "match_pct": 50.6,
    "size": 518
   },
   {
@@ -9211,7 +11345,7 @@
    "name": "UISceneFrm::InitGraph_RotationMultiplier(void)",
    "va": "0x004bc4e0",
    "status": "partial",
-   "match_pct": 56.2,
+   "match_pct": 50.6,
    "size": 518
   },
   {
@@ -9301,7 +11435,7 @@
    "name": "UISceneMap::Render(void)",
    "va": "0x00450230",
    "status": "partial",
-   "match_pct": 33.3,
+   "match_pct": 40.4,
    "size": 114
   },
   {
@@ -9310,7 +11444,7 @@
    "name": "UISceneMap::Init(void)",
    "va": "0x00450dc0",
    "status": "partial",
-   "match_pct": 16.8,
+   "match_pct": 16.2,
    "size": 197
   },
   {
@@ -9319,7 +11453,7 @@
    "name": "UISceneMap::LoadCompass(char const *,int)",
    "va": "0x00451200",
    "status": "partial",
-   "match_pct": 53.3,
+   "match_pct": 48.5,
    "size": 229
   },
   {
@@ -9400,7 +11534,7 @@
    "name": "UIScenePanel::Render(void)",
    "va": "0x0043ad40",
    "status": "partial",
-   "match_pct": 8.6,
+   "match_pct": 9.8,
    "size": 593
   },
   {
@@ -9472,7 +11606,7 @@
    "name": "UIScenePanel::UIScenePanel(void)",
    "va": "0x0044ba60",
    "status": "partial",
-   "match_pct": 29.2,
+   "match_pct": 29.8,
    "size": 759
   },
   {
@@ -9508,7 +11642,7 @@
    "name": "UIScenePanel::UpdateAnimation(float)",
    "va": "0x0044c8a0",
    "status": "partial",
-   "match_pct": 67.0,
+   "match_pct": 13.4,
    "size": 112
   },
   {
@@ -9580,7 +11714,7 @@
    "name": "UITextArea::Update(int,int)",
    "va": "0x00445170",
    "status": "partial",
-   "match_pct": 15.2,
+   "match_pct": 15.6,
    "size": 900
   },
   {
@@ -9625,7 +11759,7 @@
    "name": "UITitle::UITitle(void)",
    "va": "0x0044ab90",
    "status": "partial",
-   "match_pct": 37.2,
+   "match_pct": 37.6,
    "size": 298
   },
   {
@@ -9724,7 +11858,7 @@
    "name": "UITitle_BBTY::Update(int,int)",
    "va": "0x004520a0",
    "status": "partial",
-   "match_pct": 23.8,
+   "match_pct": 24.2,
    "size": 861
   },
   {
@@ -9733,7 +11867,7 @@
    "name": "UITitle_BBTY::OnMessage(int,uint,int)",
    "va": "0x00452420",
    "status": "partial",
-   "match_pct": 26.6,
+   "match_pct": 41.0,
    "size": 139
   },
   {
@@ -9760,7 +11894,7 @@
    "name": "UITitle_JDHY::HandleDeviceLostA(void)",
    "va": "0x0047c1c0",
    "status": "partial",
-   "match_pct": 39.6,
+   "match_pct": 36.5,
    "size": 159
   },
   {
@@ -9769,7 +11903,7 @@
    "name": "UITitle_JDHY::DestroyPages(void)",
    "va": "0x004b01d0",
    "status": "partial",
-   "match_pct": 16.4,
+   "match_pct": 16.8,
    "size": 839
   },
   {
@@ -9796,7 +11930,7 @@
    "name": "UITitle_JDHY::PopulateContent(void)",
    "va": "0x004b0820",
    "status": "partial",
-   "match_pct": 16.4,
+   "match_pct": 16.9,
    "size": 3412
   },
   {
@@ -9931,7 +12065,7 @@
    "name": "UITitle_JDHY::OnMessage(int,uint,int)",
    "va": "0x004b3470",
    "status": "partial",
-   "match_pct": 20.7,
+   "match_pct": 20.3,
    "size": 2161
   },
   {
@@ -9949,7 +12083,7 @@
    "name": "UITitle_QCYM::HandleDeviceLostC(void)",
    "va": "0x00529be0",
    "status": "partial",
-   "match_pct": 38.4,
+   "match_pct": 36.5,
    "size": 159
   },
   {
@@ -10084,7 +12218,7 @@
    "name": "UITitle_YXXX::LayoutWidgets(void)",
    "va": "0x00459970",
    "status": "partial",
-   "match_pct": 12.0,
+   "match_pct": 11.8,
    "size": 1451
   },
   {
@@ -10093,7 +12227,7 @@
    "name": "UITitle_YXXX::Create(void)",
    "va": "0x0047dca0",
    "status": "partial",
-   "match_pct": 7.9,
+   "match_pct": 6.9,
    "size": 189
   },
   {
@@ -10273,7 +12407,7 @@
    "name": "gbLightObj::~gbLightObj(void)",
    "va": "0x00423880",
    "status": "partial",
-   "match_pct": 22.6,
+   "match_pct": 20.4,
    "size": 319
   },
   {
@@ -10381,7 +12515,7 @@
    "name": "sg_emission_control::Update(int,int)",
    "va": "0x004b8890",
    "status": "partial",
-   "match_pct": 5.6,
+   "match_pct": 6.3,
    "size": 2377
   },
   {
@@ -10390,7 +12524,7 @@
    "name": "sg_emission_control::Emit(int,int,int,int)",
    "va": "0x004ba800",
    "status": "partial",
-   "match_pct": 10.0,
+   "match_pct": 15.5,
    "size": 957
   },
   {
@@ -10534,7 +12668,7 @@
    "name": "RenderTarget::CalcRenderDimensions(int,int)",
    "va": "0x004b4b10",
    "status": "partial",
-   "match_pct": 13.0,
+   "match_pct": 16.1,
    "size": 322
   },
   {
@@ -10588,7 +12722,7 @@
    "name": "RenderTarget::ApplyScale(float)",
    "va": "0x004bb0f0",
    "status": "partial",
-   "match_pct": 5.7,
+   "match_pct": 10.6,
    "size": 141
   },
   {
@@ -10624,7 +12758,7 @@
    "name": "RenderTarget::RenderToTexture(void)",
    "va": "0x004bc8a0",
    "status": "partial",
-   "match_pct": 17.8,
+   "match_pct": 17.3,
    "size": 3199
   },
   {
@@ -10669,7 +12803,7 @@
    "name": "RenderTarget::Create(void)",
    "va": "0x004bdb60",
    "status": "partial",
-   "match_pct": 26.7,
+   "match_pct": 25.6,
    "size": 172
   },
   {
@@ -10713,8 +12847,8 @@
    "symbol": "?ResetHorizontal@RenderTarget@@QAEHXZ",
    "name": "RenderTarget::ResetHorizontal(void)",
    "va": "0x004be8d0",
-   "status": "partial",
-   "match_pct": 28.1,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 32
   },
   {
@@ -10722,8 +12856,8 @@
    "symbol": "?ResetVertical@RenderTarget@@QAEPAV1@XZ",
    "name": "RenderTarget::ResetVertical(void)",
    "va": "0x004bea60",
-   "status": "partial",
-   "match_pct": 31.0,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 29
   },
   {
@@ -10731,8 +12865,8 @@
    "symbol": "?ResetVertical2@RenderTarget@@QAEPAV1@XZ",
    "name": "RenderTarget::ResetVertical2(void)",
    "va": "0x004bebb0",
-   "status": "partial",
-   "match_pct": 31.0,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 29
   },
   {
@@ -10740,8 +12874,8 @@
    "symbol": "?ResetBase@RenderTarget@@QAEPAV1@XZ",
    "name": "RenderTarget::ResetBase(void)",
    "va": "0x004bed00",
-   "status": "partial",
-   "match_pct": 36.0,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 25
   },
   {
@@ -10795,7 +12929,7 @@
    "name": "RenderTarget2::SceneRoleCallback(int)",
    "va": "0x004c0c10",
    "status": "partial",
-   "match_pct": 33.3,
+   "match_pct": 31.6,
    "size": 1564
   },
   {
@@ -10984,7 +13118,7 @@
    "name": "RenderTarget2::CameraInterpCallback(int)",
    "va": "0x004d05e0",
    "status": "partial",
-   "match_pct": 13.9,
+   "match_pct": 15.9,
    "size": 624
   },
   {
@@ -11119,7 +13253,7 @@
    "name": "TextureLib::CreateFromFile(int)",
    "va": "0x004a6960",
    "status": "partial",
-   "match_pct": 8.9,
+   "match_pct": 8.2,
    "size": 773
   },
   {
@@ -11202,6 +13336,735 @@
    "status": "partial",
    "match_pct": 41.3,
    "size": 63
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "??1Actor@@QAE@XZ",
+   "name": "Actor::~Actor(void)",
+   "va": "0x004083d0",
+   "status": "partial",
+   "match_pct": 0.0,
+   "size": 11
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?CheckSceneCollision@Actor@@QAEHPAHH@Z",
+   "name": "Actor::CheckSceneCollision(int *,int)",
+   "va": "0x004083e0",
+   "status": "partial",
+   "match_pct": 24.2,
+   "size": 33
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?GetCellStateByte@Actor@@QAEHHH@Z",
+   "name": "Actor::GetCellStateByte(int,int)",
+   "va": "0x00408410",
+   "status": "partial",
+   "match_pct": 3.0,
+   "size": 67
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?UpdatePhysics@Actor@@QAEXM@Z",
+   "name": "Actor::UpdatePhysics(float)",
+   "va": "0x00419690",
+   "status": "partial",
+   "match_pct": 15.8,
+   "size": 247
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?GetInnerAnimDuration@Actor@@QAEIH@Z",
+   "name": "Actor::GetInnerAnimDuration(int)",
+   "va": "0x0041b9f0",
+   "status": "partial",
+   "match_pct": 63.2,
+   "size": 19
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?ExecuteAction@Actor@@QAEHPAVtagActionCommand@@@Z",
+   "name": "Actor::ExecuteAction(tagActionCommand *)",
+   "va": "0x0041bca0",
+   "status": "partial",
+   "match_pct": 52.7,
+   "size": 146
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?SortAnimData@Actor@@QAEXH@Z",
+   "name": "Actor::SortAnimData(int)",
+   "va": "0x0041f2d0",
+   "status": "partial",
+   "match_pct": 15.1,
+   "size": 106
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?OnEvent@Actor@@QAEXHH@Z",
+   "name": "Actor::OnEvent(int,int)",
+   "va": "0x0041f360",
+   "status": "partial",
+   "match_pct": 0.0,
+   "size": 7
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?ApplyStateArray@Actor@@QAEHXZ",
+   "name": "Actor::ApplyStateArray(void)",
+   "va": "0x00456ee0",
+   "status": "partial",
+   "match_pct": 53.2,
+   "size": 47
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?SaveState@Actor@@QAEPADXZ",
+   "name": "Actor::SaveState(void)",
+   "va": "0x00456f10",
+   "status": "partial",
+   "match_pct": 30.4,
+   "size": 161
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?CleanupStatic@Actor@@QAEXH@Z",
+   "name": "Actor::CleanupStatic(int)",
+   "va": "0x004b7260",
+   "status": "partial",
+   "match_pct": 80.0,
+   "size": 10
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?_todo_004B72C0@Actor@@QAEXXZ",
+   "name": "Actor::_todo_004B72C0(void)",
+   "va": "0x004b72c0",
+   "status": "partial",
+   "match_pct": 60.0,
+   "size": 5
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?SetDefaultSpeed@Actor@@QAEXH@Z",
+   "name": "Actor::SetDefaultSpeed(int)",
+   "va": "0x004b72d0",
+   "status": "partial",
+   "match_pct": 33.3,
+   "size": 15
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?_todo_004B73E0@Actor@@QAEXH@Z",
+   "name": "Actor::_todo_004B73E0(int)",
+   "va": "0x004b73e0",
+   "status": "partial",
+   "match_pct": 12.5,
+   "size": 8
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?SetDefaultRange@Actor@@QAEXH@Z",
+   "name": "Actor::SetDefaultRange(int)",
+   "va": "0x004b7490",
+   "status": "partial",
+   "match_pct": 33.3,
+   "size": 15
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?Remove@Actor@@QAEXH@Z",
+   "name": "Actor::Remove(int)",
+   "va": "0x004d3160",
+   "status": "partial",
+   "match_pct": 13.2,
+   "size": 129
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?GetAnimDurationByIndex@Actor@@QAEIH@Z",
+   "name": "Actor::GetAnimDurationByIndex(int)",
+   "va": "0x0050acf0",
+   "status": "partial",
+   "match_pct": 84.0,
+   "size": 50
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?BlendAnimation@Actor@@QAEXM@Z",
+   "name": "Actor::BlendAnimation(float)",
+   "va": "0x00530f70",
+   "status": "partial",
+   "match_pct": 19.1,
+   "size": 157
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?UpdateFrame@Actor@@QAEXM@Z",
+   "name": "Actor::UpdateFrame(float)",
+   "va": "0x00531260",
+   "status": "partial",
+   "match_pct": 21.6,
+   "size": 2594
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?_todo_00532A20@Actor@@QAEXXZ",
+   "name": "Actor::_todo_00532A20(void)",
+   "va": "0x00532a20",
+   "status": "partial",
+   "match_pct": 100.0,
+   "size": 5
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?SetParam@Actor@@QAEHHH@Z",
+   "name": "Actor::SetParam(int,int)",
+   "va": "0x00536160",
+   "status": "partial",
+   "match_pct": 53.5,
+   "size": 144
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?GetDefaultFOV_thunk@Actor@@QAEHXZ",
+   "name": "Actor::GetDefaultFOV_thunk(void)",
+   "va": "0x00536220",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 5
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?SetDefaultFOV@Actor@@QAEHXZ",
+   "name": "Actor::SetDefaultFOV(void)",
+   "va": "0x00536230",
+   "status": "partial",
+   "match_pct": 54.5,
+   "size": 11
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?GetDefaultDist_thunk@Actor@@QAEHXZ",
+   "name": "Actor::GetDefaultDist_thunk(void)",
+   "va": "0x00536240",
+   "status": "partial",
+   "match_pct": 40.0,
+   "size": 5
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?SetDefaultDist@Actor@@QAEXXZ",
+   "name": "Actor::SetDefaultDist(void)",
+   "va": "0x00536250",
+   "status": "partial",
+   "match_pct": 33.3,
+   "size": 15
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?DestroyInternalData@Actor@@QAEXXZ",
+   "name": "Actor::DestroyInternalData(void)",
+   "va": "0x00536310",
+   "status": "partial",
+   "match_pct": 18.8,
+   "size": 133
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?SetActorAction@Actor@@QAEXH@Z",
+   "name": "Actor::SetActorAction(int)",
+   "va": "0x005363e0",
+   "status": "partial",
+   "match_pct": 51.2,
+   "size": 203
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?InitActorComponents@Actor@@QAEHXZ",
+   "name": "Actor::InitActorComponents(void)",
+   "va": "0x005364b0",
+   "status": "partial",
+   "match_pct": 22.0,
+   "size": 168
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?ProcessActorFrame@Actor@@QAEDXZ",
+   "name": "Actor::ProcessActorFrame(void)",
+   "va": "0x00536560",
+   "status": "partial",
+   "match_pct": 15.2,
+   "size": 825
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?GetDefaultFOV2_thunk@Actor@@QAEHXZ",
+   "name": "Actor::GetDefaultFOV2_thunk(void)",
+   "va": "0x00536a40",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 5
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?SetDefaultFOV2@Actor@@QAEHXZ",
+   "name": "Actor::SetDefaultFOV2(void)",
+   "va": "0x00536a50",
+   "status": "partial",
+   "match_pct": 54.5,
+   "size": 11
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?GetDefaultDist2_thunk@Actor@@QAEHXZ",
+   "name": "Actor::GetDefaultDist2_thunk(void)",
+   "va": "0x00536a60",
+   "status": "partial",
+   "match_pct": 40.0,
+   "size": 5
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?SetDefaultDist2@Actor@@QAEXXZ",
+   "name": "Actor::SetDefaultDist2(void)",
+   "va": "0x00536a70",
+   "status": "partial",
+   "match_pct": 33.3,
+   "size": 15
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?SetMaterialName@Actor@@QAEHPAXH@Z",
+   "name": "Actor::SetMaterialName(void *,int)",
+   "va": "0x00536ac0",
+   "status": "partial",
+   "match_pct": 7.2,
+   "size": 389
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?CompareActionName@Actor@@QAEHHH@Z",
+   "name": "Actor::CompareActionName(int,int)",
+   "va": "0x00536c50",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 106
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?GetAnimDuration@Actor@@QAEIH@Z",
+   "name": "Actor::GetAnimDuration(int)",
+   "va": "0x00536cc0",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 17
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?EnableTransition@Actor@@QAEXHH@Z",
+   "name": "Actor::EnableTransition(int,int)",
+   "va": "0x00536ce0",
+   "status": "partial",
+   "match_pct": 59.1,
+   "size": 22
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?SetTimeScale@Actor@@QAEXM@Z",
+   "name": "Actor::SetTimeScale(float)",
+   "va": "0x00536d00",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 17
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?LoadActionSequences@Actor@@QAEXPBDH@Z",
+   "name": "Actor::LoadActionSequences(char const *,int)",
+   "va": "0x00536d20",
+   "status": "partial",
+   "match_pct": 20.2,
+   "size": 645
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?QueryState@Actor@@QAEHH@Z",
+   "name": "Actor::QueryState(int)",
+   "va": "0x00536fb0",
+   "status": "partial",
+   "match_pct": 37.5,
+   "size": 8
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?DispatchAction@Actor@@QAEHH@Z",
+   "name": "Actor::DispatchAction(int)",
+   "va": "0x00536fc0",
+   "status": "partial",
+   "match_pct": 43.8,
+   "size": 16
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?PlayAction@Actor@@QAEHH@Z",
+   "name": "Actor::PlayAction(int)",
+   "va": "0x00536fd0",
+   "status": "partial",
+   "match_pct": 60.0,
+   "size": 20
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?ValidateInput@Actor@@QAEHHH@Z",
+   "name": "Actor::ValidateInput(int,int)",
+   "va": "0x005370e0",
+   "status": "partial",
+   "match_pct": 14.5,
+   "size": 55
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?SetTextureName@Actor@@QAEXPBD@Z",
+   "name": "Actor::SetTextureName(char const *)",
+   "va": "0x00537120",
+   "status": "partial",
+   "match_pct": 7.0,
+   "size": 142
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?GetArrayCount@Actor@@QAEHXZ",
+   "name": "Actor::GetArrayCount(void)",
+   "va": "0x005372b0",
+   "status": "partial",
+   "match_pct": 31.6,
+   "size": 19
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?StoreParam@Actor@@QAEHHH@Z",
+   "name": "Actor::StoreParam(int,int)",
+   "va": "0x00537510",
+   "status": "partial",
+   "match_pct": 91.9,
+   "size": 37
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?ClearArrayEntry@Actor@@QAEHXZ",
+   "name": "Actor::ClearArrayEntry(void)",
+   "va": "0x005375b0",
+   "status": "partial",
+   "match_pct": 7.4,
+   "size": 54
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?LoadSaveData@Actor@@QAEHPAD@Z",
+   "name": "Actor::LoadSaveData(char *)",
+   "va": "0x005376e0",
+   "status": "partial",
+   "match_pct": 31.3,
+   "size": 131
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?LoadActions@Actor@@QAEHU_iobuf@@PAH@Z",
+   "name": "Actor::LoadActions(int,int *)",
+   "va": "0x00537770",
+   "status": "partial",
+   "match_pct": 16.0,
+   "size": 702
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?DoSceneTransition@Actor@@QAEPAU_iobuf@@NH@Z",
+   "name": "Actor::DoSceneTransition(double,int)",
+   "va": "0x00537a90",
+   "status": "partial",
+   "match_pct": 24.8,
+   "size": 1853
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?EnsureDirectory@Actor@@QAEHXZ",
+   "name": "Actor::EnsureDirectory(void)",
+   "va": "0x00538320",
+   "status": "partial",
+   "match_pct": 77.8,
+   "size": 36
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?LoadActorModel@Actor@@QAEHH@Z",
+   "name": "Actor::LoadActorModel(int)",
+   "va": "0x00538500",
+   "status": "partial",
+   "match_pct": 19.3,
+   "size": 2013
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?CompareModelName@Actor@@QAEHDD@Z",
+   "name": "Actor::CompareModelName(char,char)",
+   "va": "0x00538d20",
+   "status": "partial",
+   "match_pct": 17.5,
+   "size": 57
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?BuildCollisionMesh@Actor@@QAEXPAH@Z",
+   "name": "Actor::BuildCollisionMesh(int *)",
+   "va": "0x00538fa0",
+   "status": "partial",
+   "match_pct": 17.1,
+   "size": 800
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?ActionEntry_Assign@Actor@@QAEPADH@Z",
+   "name": "Actor::ActionEntry_Assign(int)",
+   "va": "0x005392c0",
+   "status": "partial",
+   "match_pct": 23.7,
+   "size": 524
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?AddActionByName@Actor@@QAEHPBD0H@Z",
+   "name": "Actor::AddActionByName(char const *,char const *,int)",
+   "va": "0x00539540",
+   "status": "partial",
+   "match_pct": 11.4,
+   "size": 448
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?IterateActiveActors@Actor@@QAEXXZ",
+   "name": "Actor::IterateActiveActors(void)",
+   "va": "0x005399e0",
+   "status": "partial",
+   "match_pct": 7.4,
+   "size": 175
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?SearchAnimByIndex@Actor@@QAEDDPAD@Z",
+   "name": "Actor::SearchAnimByIndex(char,char *)",
+   "va": "0x00539a90",
+   "status": "partial",
+   "match_pct": 46.9,
+   "size": 96
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?RegisterAnim@Actor@@QAEXPAD0@Z",
+   "name": "Actor::RegisterAnim(char *,char *)",
+   "va": "0x00539af0",
+   "status": "partial",
+   "match_pct": 11.3,
+   "size": 621
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?InsertAnimFrame@Actor@@QAEPADM@Z",
+   "name": "Actor::InsertAnimFrame(float)",
+   "va": "0x00539e70",
+   "status": "partial",
+   "match_pct": 8.4,
+   "size": 427
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?IterateAllocBuffer@Actor@@QAEDH@Z",
+   "name": "Actor::IterateAllocBuffer(int)",
+   "va": "0x0053a020",
+   "status": "partial",
+   "match_pct": 3.8,
+   "size": 52
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?GetActionArrayEnd@Actor@@QAEHDPAF@Z",
+   "name": "Actor::GetActionArrayEnd(char,short *)",
+   "va": "0x0053a080",
+   "status": "partial",
+   "match_pct": 7.7,
+   "size": 52
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?GetActionCount@Actor@@QAEHXZ",
+   "name": "Actor::GetActionCount(void)",
+   "va": "0x0053a2e0",
+   "status": "partial",
+   "match_pct": 15.2,
+   "size": 33
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?DestroyActionRange@Actor@@QAEXHH@Z",
+   "name": "Actor::DestroyActionRange(int,int)",
+   "va": "0x0053a310",
+   "status": "partial",
+   "match_pct": 11.1,
+   "size": 36
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?CopyActionData@Actor@@QAEPAHH@Z",
+   "name": "Actor::CopyActionData(int)",
+   "va": "0x0053a670",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 67
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?FindMatchingEntry@Actor@@QAEHHHH@Z",
+   "name": "Actor::FindMatchingEntry(int,int,int)",
+   "va": "0x0053af30",
+   "status": "partial",
+   "match_pct": 41.9,
+   "size": 62
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?SetVideoRegions@Actor@@QAEXHHH@Z",
+   "name": "Actor::SetVideoRegions(int,int,int)",
+   "va": "0x0053af70",
+   "status": "partial",
+   "match_pct": 97.7,
+   "size": 44
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?CopyBufferBlocks@Actor@@QAEPADPAD00@Z",
+   "name": "Actor::CopyBufferBlocks(char *,char *,char *)",
+   "va": "0x0053afa0",
+   "status": "partial",
+   "match_pct": 27.6,
+   "size": 58
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?CopyIfValid@Actor@@QAEPADPAD0PBX@Z",
+   "name": "Actor::CopyIfValid(char *,char *,void const *)",
+   "va": "0x0053afe0",
+   "status": "partial",
+   "match_pct": 97.9,
+   "size": 48
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?GetCount@Actor@@QAEHXZ",
+   "name": "Actor::GetCount(void)",
+   "va": "0x0053b230",
+   "status": "partial",
+   "match_pct": 15.2,
+   "size": 33
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?CompareBuffers@Actor@@QAEPADPAD00@Z",
+   "name": "Actor::CompareBuffers(char *,char *,char *)",
+   "va": "0x0053b260",
+   "status": "partial",
+   "match_pct": 33.3,
+   "size": 63
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?SelectPointer@Actor@@SAPAHPAH00@Z",
+   "name": "Actor::SelectPointer(int *,int *,int *)",
+   "va": "0x0053b2a0",
+   "status": "partial",
+   "match_pct": 52.6,
+   "size": 38
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?CopyConstruct_1C@Actor@@SAXPAXPBX@Z",
+   "name": "Actor::CopyConstruct_1C(void)",
+   "va": "0x0053b6e0",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 24
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?CopyConstruct_290@Actor@@SAXPAXPBX@Z",
+   "name": "Actor::CopyConstruct_290(void)",
+   "va": "0x0053b700",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 24
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?CopyConstruct@Actor@@SAXPAXPBX@Z",
+   "name": "Actor::CopyConstruct(void)",
+   "va": "0x0053b870",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 24
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?SetCurrentAction@Actor@@QAEPADH@Z",
+   "name": "Actor::SetCurrentAction(int)",
+   "va": "0x0053b890",
+   "status": "partial",
+   "match_pct": 6.8,
+   "size": 592
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?ActArray_Assign@Actor@@QAEPAHPAH@Z",
+   "name": "Actor::ActArray_Assign(int *)",
+   "va": "0x0053bae0",
+   "status": "partial",
+   "match_pct": 7.8,
+   "size": 588
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?BoneIndexVec_Assign@Actor@@QAEPAHPAH@Z",
+   "name": "Actor::BoneIndexVec_Assign(int *)",
+   "va": "0x0053bd30",
+   "status": "partial",
+   "match_pct": 18.3,
+   "size": 382
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?GetActionCountEx@Actor@@QAEHXZ",
+   "name": "Actor::GetActionCountEx(void)",
+   "va": "0x0053beb0",
+   "status": "partial",
+   "match_pct": 15.2,
+   "size": 33
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?Method_D390@Actor@@QAEXH@Z",
+   "name": "Actor::Method_D390(int)",
+   "va": "0x0053d390",
+   "status": "partial",
+   "match_pct": 33.3,
+   "size": 15
+  },
+  {
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?Method_DB10@Actor@@QAEXH@Z",
+   "name": "Actor::Method_DB10(int)",
+   "va": "0x0053db10",
+   "status": "partial",
+   "match_pct": 90.0,
+   "size": 10
   },
   {
    "file": "pal3/src/Role/NPC.cpp",
@@ -11425,7 +14288,7 @@
    "name": "Object3D::Load(char const *,int)",
    "va": "0x0047cb90",
    "status": "partial",
-   "match_pct": 22.4,
+   "match_pct": 23.5,
    "size": 477
   },
   {
@@ -11434,7 +14297,7 @@
    "name": "Object3D::LoadObject(char const *,int)",
    "va": "0x0047cd70",
    "status": "partial",
-   "match_pct": 24.7,
+   "match_pct": 24.9,
    "size": 361
   },
   {
@@ -11470,7 +14333,7 @@
    "name": "Object3D::VecAngle(float,float,float)",
    "va": "0x0047d030",
    "status": "partial",
-   "match_pct": 12.0,
+   "match_pct": 18.7,
    "size": 241
   },
   {
@@ -11479,7 +14342,7 @@
    "name": "Object3D::SetObjectPosition(float,float,float)",
    "va": "0x0047d130",
    "status": "partial",
-   "match_pct": 11.6,
+   "match_pct": 19.5,
    "size": 241
   },
   {
@@ -11488,7 +14351,7 @@
    "name": "Object3D::SetCentrePos(void)",
    "va": "0x0047d230",
    "status": "partial",
-   "match_pct": 15.7,
+   "match_pct": 24.5,
    "size": 229
   },
   {
@@ -11497,7 +14360,7 @@
    "name": "Object3D::GetScreenDegree(void)",
    "va": "0x0047d320",
    "status": "partial",
-   "match_pct": 15.0,
+   "match_pct": 23.0,
    "size": 274
   },
   {
@@ -11506,7 +14369,7 @@
    "name": "Object3D::RenderObjectScene(int,gbMatrixStack *)",
    "va": "0x0047d440",
    "status": "partial",
-   "match_pct": 17.5,
+   "match_pct": 20.5,
    "size": 589
   },
   {
@@ -11515,7 +14378,7 @@
    "name": "Object3D::CaculateRelative(float)",
    "va": "0x0047d690",
    "status": "partial",
-   "match_pct": 15.7,
+   "match_pct": 16.0,
    "size": 829
   },
   {
@@ -11632,7 +14495,7 @@
    "name": "ObjectCamera::SetCameraAtPosition(int,char)",
    "va": "0x0047c6e0",
    "status": "partial",
-   "match_pct": 10.9,
+   "match_pct": 15.3,
    "size": 137
   },
   {
@@ -11641,7 +14504,7 @@
    "name": "ObjectCamera::SetCameraRotate(float,float,float)",
    "va": "0x0047c770",
    "status": "partial",
-   "match_pct": 14.5,
+   "match_pct": 22.7,
    "size": 110
   },
   {
@@ -11668,7 +14531,7 @@
    "name": "ObjectCamera::ComputeInfo(int)",
    "va": "0x0047c830",
    "status": "partial",
-   "match_pct": 17.9,
+   "match_pct": 21.1,
    "size": 375
   },
   {
@@ -11677,7 +14540,7 @@
    "name": "ObjectCamera::SetStepRotate(void)",
    "va": "0x0047c9b0",
    "status": "partial",
-   "match_pct": 12.6,
+   "match_pct": 9.4,
    "size": 278
   },
   {
@@ -11740,8 +14603,17 @@
    "name": "Role::Role(void)",
    "va": "0x00411900",
    "status": "partial",
-   "match_pct": 13.0,
+   "match_pct": 12.9,
    "size": 622
+  },
+  {
+   "file": "pal3/src/Role/Role.cpp",
+   "symbol": "??1Role@@UAE@XZ",
+   "name": "Role::~Role(void)",
+   "va": "0x00411ca0",
+   "status": "partial",
+   "match_pct": 22.0,
+   "size": 341
   },
   {
    "file": "pal3/src/Role/Role.cpp",
@@ -11751,15 +14623,6 @@
    "status": "match_L1",
    "match_pct": 100.0,
    "size": 30
-  },
-  {
-   "file": "pal3/src/Role/Role.cpp",
-   "symbol": "??1Role@@UAE@XZ",
-   "name": "Role::~Role(void)",
-   "va": "0x00411ca0",
-   "status": "partial",
-   "match_pct": 22.6,
-   "size": 341
   },
   {
    "file": "pal3/src/Role/Role.cpp",
@@ -11839,7 +14702,7 @@
    "name": "Camera::CheckCollision1(float *,void *,float *)",
    "va": "0x0041e7d0",
    "status": "partial",
-   "match_pct": 18.0,
+   "match_pct": 24.1,
    "size": 555
   },
   {
@@ -11848,7 +14711,7 @@
    "name": "Camera::CheckCollision2(float *,int,void *)",
    "va": "0x0041ea00",
    "status": "partial",
-   "match_pct": 21.8,
+   "match_pct": 22.4,
    "size": 331
   },
   {
@@ -11866,7 +14729,7 @@
    "name": "Camera::UpdateCameraLookAt(int,int)",
    "va": "0x00439850",
    "status": "partial",
-   "match_pct": 22.3,
+   "match_pct": 24.1,
    "size": 224
   },
   {
@@ -11875,7 +14738,7 @@
    "name": "Camera::UpdateCameraLookAt(int,int,int)",
    "va": "0x00439930",
    "status": "partial",
-   "match_pct": 24.1,
+   "match_pct": 22.0,
    "size": 232
   },
   {
@@ -12397,7 +15260,7 @@
    "name": "MagicUI::InitUILayout(int)",
    "va": "0x0048a390",
    "status": "partial",
-   "match_pct": 22.4,
+   "match_pct": 22.3,
    "size": 4026
   },
   {
@@ -12469,7 +15332,7 @@
    "name": "UICamera::IsPointVisible(float *,char)",
    "va": "0x0041a070",
    "status": "partial",
-   "match_pct": 13.3,
+   "match_pct": 19.0,
    "size": 210
   },
   {
@@ -12478,7 +15341,7 @@
    "name": "UICamera::FindNearest(int)",
    "va": "0x00420cd0",
    "status": "partial",
-   "match_pct": 12.3,
+   "match_pct": 11.8,
    "size": 374
   },
   {
@@ -12487,7 +15350,7 @@
    "name": "UICamera::FindVisible(float *)",
    "va": "0x00420e50",
    "status": "partial",
-   "match_pct": 12.6,
+   "match_pct": 19.1,
    "size": 215
   },
   {
@@ -12496,7 +15359,7 @@
    "name": "UICamera::FindNearestTarget(void)",
    "va": "0x004230d0",
    "status": "partial",
-   "match_pct": 14.8,
+   "match_pct": 19.1,
    "size": 508
   },
   {
@@ -12684,8 +15547,8 @@
    "symbol": "?AddColumn@UIListBox@@QAEXXZ",
    "name": "UIListBox::AddColumn(void)",
    "va": "0x0043dea0",
-   "status": "partial",
-   "match_pct": 45.5,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 11
   },
   {
@@ -13000,7 +15863,7 @@
    "name": "UIListBox::UIListBox_Init(void)",
    "va": "0x00451850",
    "status": "partial",
-   "match_pct": 10.2,
+   "match_pct": 11.7,
    "size": 137
   },
   {
@@ -13081,7 +15944,7 @@
    "name": "UIListBox::InitWithPalScript(int,int)",
    "va": "0x00470a60",
    "status": "partial",
-   "match_pct": 15.9,
+   "match_pct": 14.0,
    "size": 1204
   },
   {
@@ -13487,6 +16350,51 @@
    40
   ],
   [
+   "Actor::CompareActionName(int,int)",
+   5467216,
+   106
+  ],
+  [
+   "Actor::CopyActionData(int)",
+   5482096,
+   67
+  ],
+  [
+   "Actor::CopyConstruct(void)",
+   5486704,
+   24
+  ],
+  [
+   "Actor::CopyConstruct_1C(void)",
+   5486304,
+   24
+  ],
+  [
+   "Actor::CopyConstruct_290(void)",
+   5486336,
+   24
+  ],
+  [
+   "Actor::GetAnimDuration(int)",
+   5467328,
+   17
+  ],
+  [
+   "Actor::GetDefaultFOV2_thunk(void)",
+   5466688,
+   5
+  ],
+  [
+   "Actor::GetDefaultFOV_thunk(void)",
+   5464608,
+   5
+  ],
+  [
+   "Actor::SetTimeScale(float)",
+   5467392,
+   17
+  ],
+  [
    "ArcSceneObject::InitFromConfig(void)",
    5395648,
    87
@@ -13640,6 +16548,106 @@
    "CCBResultWindow::~CCBResultWindow(void)",
    4475584,
    11
+  ],
+  [
+   "CCBRoleState::CanBeSelect(tagCmdData *,uint)",
+   5186384,
+   52
+  ],
+  [
+   "CCBRoleState::CheckRoleNimbus(int,uint)",
+   5186320,
+   52
+  ],
+  [
+   "CCBRoleState::CleanupInternal(void)",
+   5465024,
+   31
+  ],
+  [
+   "CCBRoleState::ClearAndSetGP(int)",
+   5162624,
+   39
+  ],
+  [
+   "CCBRoleState::ClearRoleMemory(void)",
+   5162672,
+   73
+  ],
+  [
+   "CCBRoleState::Destructor(int)",
+   5464816,
+   30
+  ],
+  [
+   "CCBRoleState::GetActionPriority(int)",
+   5108592,
+   65
+  ],
+  [
+   "CCBRoleState::GetCombatDialogPos(int *,int *,int *)",
+   5097312,
+   60
+  ],
+  [
+   "CCBRoleState::GetRoleField(int,int)",
+   5193104,
+   35
+  ],
+  [
+   "CCBRoleState::GetRoleGPBak(int,char)",
+   5188592,
+   53
+  ],
+  [
+   "CCBRoleState::GetRoleType(int)",
+   5165152,
+   60
+  ],
+  [
+   "CCBRoleState::GetTotalRounds(void)",
+   5190688,
+   7
+  ],
+  [
+   "CCBRoleState::InitUI(int)",
+   5171312,
+   28
+  ],
+  [
+   "CCBRoleState::IsActive(int)",
+   5165120,
+   28
+  ],
+  [
+   "CCBRoleState::IsAllyTargetCmd(int *)",
+   5178784,
+   125
+  ],
+  [
+   "CCBRoleState::IsPlayerTeam(int)",
+   5192736,
+   34
+  ],
+  [
+   "CCBRoleState::LoadRoleModel(int)",
+   5214112,
+   41
+  ],
+  [
+   "CCBRoleState::SetRoleField(int,int)",
+   5188528,
+   53
+  ],
+  [
+   "CCBRoleState::SetRoleFlag(int,char)",
+   5192240,
+   32
+  ],
+  [
+   "CCBRoleState::`scalar deleting destructor'(uint)",
+   4549472,
+   30
   ],
   [
    "CCBSkillWindow::Reset(void)",
@@ -13997,6 +17005,11 @@
    8
   ],
   [
+   "Comp_Donate::Reset(void)",
+   4433728,
+   11
+  ],
+  [
    "Config::ResetField7(void)",
    4390576,
    10
@@ -14167,6 +17180,26 @@
    211
   ],
   [
+   "RenderTarget::ResetBase(void)",
+   4975872,
+   25
+  ],
+  [
+   "RenderTarget::ResetHorizontal(void)",
+   4974800,
+   32
+  ],
+  [
+   "RenderTarget::ResetVertical(void)",
+   4975200,
+   29
+  ],
+  [
+   "RenderTarget::ResetVertical2(void)",
+   4975536,
+   29
+  ],
+  [
    "RenderTarget::SetAlpha(uchar)",
    4933808,
    44
@@ -14239,6 +17272,11 @@
   [
    "RoleStatePanel::`scalar deleting destructor'(uint)",
    4858192,
+   30
+  ],
+  [
+   "SaleUI::`scalar deleting destructor'(uint)",
+   4566592,
    30
   ],
   [
@@ -14315,11 +17353,6 @@
    "ScreenEffectNode::`scalar deleting destructor'(uint)",
    4947136,
    30
-  ],
-  [
-   "ScreenEffectNode::~ScreenEffectNode(void)",
-   4947168,
-   79
   ],
   [
    "ScreenEffectRingNode::CleanupTextures(void)",
@@ -14405,6 +17438,11 @@
    "UI3DCtrl::~UI3DCtrl(void)",
    4446336,
    11
+  ],
+  [
+   "UI3DModelNode::`scalar deleting destructor'(uint)",
+   4945136,
+   30
   ],
   [
    "UIAnimateCtrlEX::SetTextBottom(int)",
@@ -14510,6 +17548,11 @@
    "UILBColumn::SetPosition(int,int)",
    4447296,
    17
+  ],
+  [
+   "UIListBox::AddColumn(void)",
+   4447904,
+   11
   ],
   [
    "UIListBox::AddRow(void)",
