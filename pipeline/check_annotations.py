@@ -399,6 +399,39 @@ def _member_at_or_nested(structs, cls, off, depth=0):
         if not isinstance(m, dict) or moff > off:
             continue
         typ = m.get('type')
+        if isinstance(typ, dict):
+            # [#477] 注解 inline union/struct 变体下钻：同一偏移的多个视图
+            # 不被 _member_offset_map 的去重丢弃，按变体相对 offset 递归解析。
+            # 实测：CPK.m_tableU@0x88 → m_CPKTable[26794].dwPackedSize。
+            for _key in ('union', 'struct'):
+                for _v in (typ.get(_key) or []):
+                    if not isinstance(_v, dict):
+                        continue
+                    try:
+                        _vo = int(str(_v.get('offset')), 0) if _v.get('offset') is not None else 0
+                    except ValueError:
+                        _vo = 0
+                    _bo = moff + _vo
+                    if _bo > off:
+                        continue
+                    _vt = _v.get('type')
+                    if not isinstance(_vt, str):
+                        continue
+                    _vt = _vt.strip()
+                    _arr = re.match(r'^([\w\s\*]+?)\[(\d+)\]$', _vt)
+                    _base = _arr.group(1).strip() if _arr else _vt.rstrip('*').strip()
+                    _bsz = (structs.get(_base) or {}).get('binary_size') or 0
+                    if _arr and _bsz and _bo <= off < _bo + int(_arr.group(2)) * _bsz:
+                        _rel = off - _bo
+                        _idx, _sub = divmod(_rel, _bsz)
+                        if _bsz == 1 or _sub == 0:
+                            return True
+                        if _member_at_or_nested(structs, _base, _sub, depth + 1):
+                            return True
+                    elif _bsz and _bo <= off < _bo + _bsz:
+                        if _member_at_or_nested(structs, _base, off - _bo, depth + 1):
+                            return True
+            continue
         if not isinstance(typ, str):
             continue
         typ = typ.strip()
