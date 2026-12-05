@@ -3323,6 +3323,7 @@ def _run_inner(code, ctx):
     code = forward_addr_reg_uses(code)
     code = fix_reg_deref_forms(code)
     code = fix_reg_subscript_reads(code)
+    code = fix_reg_write_and_literal_subscripts(code)
     # [C2660 修 2026-10-20] 自由函数被当前类成员遮蔽 ⇒ 加 `::` 解除遮蔽
     # （实测 I3 命中的 19 站全部是这一类；详见 qualify_shadowed_free_calls docstring）
     _cls_nm = getattr(ctx, 'cls_name', None) if ctx is not None else None
@@ -3512,6 +3513,32 @@ _RE_REG_DEREF_ET = re.compile(
 
 _RE_REG_PTR_INDEX_READ = re.compile(
     r'\b(reg_[A-Z]\w*)\[([^\]]+)\](?![ \t]*=(?!=))')
+
+# [482] reg_X 伪名标量按指针**写**下标 / 地址字面量作数组基。
+# 命中：`reg_EDI[2] =`、`reg_EAX[1]=`、`0x3[v2]`。
+# 不该匹配：`x->reg_EAX[1]`（成员链，lookbehind 排除 `.`/`>`）、读形（#419 已处理）、
+#   非字面量基（如 `v6[v2]`，那是真数组/指针，必须走注解）。
+_RE_REG_PTR_INDEX_WRITE = re.compile(
+    r'(?<![\w>.])reg_([A-Z]\w*)\[([^\[\]]+)\]\s*(=(?!=))')
+_RE_LITERAL_BASE_INDEX = re.compile(
+    r'(?<![\w>])(0x[0-9A-Fa-f]+)\[([^\[\]]+)\]')
+
+
+def fix_reg_write_and_literal_subscripts(code):
+    """[#482] `reg_X[i] = ...` ⇒ `((_DWORD *)reg_X)[i] = ...`；
+    `0xN[i]` ⇒ `((_DWORD *)0xN)[i]`。p[i] ≡ ((T*)p)[i] 位等价（32-bit）。
+    两条规则各自 env 独立开关，默认开：
+      PAL3_DISABLE_482_REG_WRITE_SUB / PAL3_DISABLE_482_LITERAL_BASE_SUB
+    """
+    if not code:
+        return code
+    if 'reg_' in code and os.environ.get('PAL3_DISABLE_482_REG_WRITE_SUB') != '1':
+        code = _RE_REG_PTR_INDEX_WRITE.sub(
+            r'((_DWORD *)reg_\1)[\2] \3', code)
+    if '0x' in code and os.environ.get('PAL3_DISABLE_482_LITERAL_BASE_SUB') != '1':
+        code = _RE_LITERAL_BASE_INDEX.sub(r'((_DWORD *)\1)[\2]', code)
+    return code
+
 
 
 def fix_reg_subscript_reads(code):
