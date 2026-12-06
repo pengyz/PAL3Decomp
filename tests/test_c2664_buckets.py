@@ -41,3 +41,8 @@ def test_legacy_switch_restores_old_behavior(monkeypatch):
     monkeypatch.setenv('PAL3_DISABLE_504_C2664', '1')
     src = 'LoadAudioFromFile(a, (int)v7, b);'
     assert '(FILE *)' not in _fix_c2664_named_calls(src)
+
+
+def test_definition_line_is_not_rewritten():
+    src = 'int PalScriptMgr::CmdUpdateRolePath(float *pfVal, float *pfVal2)'
+    assert _fix_c2664_named_calls(src) == src

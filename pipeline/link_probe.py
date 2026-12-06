@@ -50,6 +50,12 @@ LIB_DIRS = [
 # Platform libs the game imports (kernel/user/gdi/winmm...); CRT comes from
 # the vc6 Lib dir via the linker's default lookup.
 PLATFORM_LIBS = ['kernel32.lib', 'user32.lib', 'gdi32.lib', 'winmm.lib']
+# [2026-12-06 #506] 游戏链接的 gbengine.dll 导入库。原版 PAL3.exe 的
+# `call ds:__imp_...` 全部由它提供；不链接它，导入面一律误报 unresolved。
+GBENGINE_LIBS = [
+    REPO / 'build' / 'gbengine' / 'gbengine.lib',
+    REPO / 'thirdparty' / 'pal3-redivivus' / 'thirdparty' / 'gbengine.lib',
+]
 
 LNK_RE = re.compile(r'^(?P<where>.+?)\s*:\s*(?P<fatal>fatal )?error (?P<code>LNK\d+):\s*(?P<msg>.*)$')
 
@@ -66,6 +72,11 @@ def run_link(obj_paths, out_exe):
             '/MACHINE:I386', '/OPT:ICF', '/OPT:NOREF']
     for lib in PLATFORM_LIBS:
         args.append('/DEFAULTLIB:' + lib)
+    if not os.environ.get('PAL3_LINK_NO_GBENGINE'):
+        for cand in GBENGINE_LIBS:
+            if cand.exists():
+                args.append(pc.wpath(str(cand)))
+                break
     for d in LIB_DIRS:
         args.append('/LIBPATH:' + pc.wpath(str(d)))
     args += [pc.wpath(p) for p in obj_paths]
@@ -77,15 +88,27 @@ def run_link(obj_paths, out_exe):
         return 'link spawn failed: %s' % e
 
 
+def _norm_sym(sym):
+    """symbol 统一成 mangled 名：LNK 消息常为 `"void f(void)" (?f@@YAXXZ)`。"""
+    m = re.search(r'\((\?[^()]*)\)\s*$', sym)
+    return m.group(1) if m else sym
+
+
 def parse_link_output(text):
-    """Return (by_code, unresolved_symbols, duplicates).
+    """Return (by_code, unresolved_symbols, duplicates, lib_overrides).
 
     unresolved_symbols: symbol -> set of 'where' strings that reference it
     duplicates:         symbol -> list of 'where' strings that define it
+    lib_overrides:      symbol -> [lib_where, local_where] for import-lib vs
+                        local definitions.  These are NOT tree-internal ODR
+                        violations: the import lib exports a symbol the tree
+                        also defines; report them separately so the duplicate
+                        ratchet keeps measuring only same-tree collisions.
     """
     by_code = Counter()
     unresolved = defaultdict(set)
     duplicates = defaultdict(list)
+    lib_overrides = defaultdict(list)
     for line in text.splitlines():
         m = LNK_RE.match(line.strip())
         if not m:
@@ -96,14 +119,17 @@ def parse_link_output(text):
             sm = re.search(r'"?(?P<sym>[^"]+)"?(?: referenced in function "?(?P<fn>[^"]+)"?)?$',
                            msg)
             sym = sm.group('sym').strip() if sm else msg.strip()
+            sym = _norm_sym(sym)
             unresolved[sym].add(where)
         elif code == 'LNK2005':
             dm = re.search(r'"?(?P<sym>[^"]+)"? already defined in (?P<other>.+)', msg)
-            if dm:
-                duplicates[dm.group('sym').strip()].append(dm.group('other').strip())
+            sym = _norm_sym(dm.group('sym').strip() if dm else msg.strip())
+            other = dm.group('other').strip() if dm else ''
+            if '.lib(' in where or '.lib(' in other:
+                lib_overrides[sym].append(where or other)
             else:
-                duplicates[msg.strip()].append(where)
-    return by_code, unresolved, duplicates
+                duplicates[sym].append(other)
+    return by_code, unresolved, duplicates, lib_overrides
 
 
 def diff_census(prev, cur):
@@ -180,7 +206,7 @@ def main():
     print('linking %d objs ...' % len(obj_paths))
     text = run_link(obj_paths, out_exe)
 
-    by_code, unresolved, duplicates = parse_link_output(text)
+    by_code, unresolved, duplicates, lib_overrides = parse_link_output(text)
 
     print('\n=== link census ===')
     print('linker errors by code:', dict(by_code.most_common()))
@@ -189,6 +215,9 @@ def main():
     for sym, wheres in sorted(unresolved.items(), key=lambda kv: -len(kv[1]))[:15]:
         print('  %3dx  %s' % (len(wheres), sym[:70]))
     print('duplicate definitions: %d symbols' % len(duplicates))
+    print('import-lib overrides (gbengine.dll, not ODR): %d symbols' % len(lib_overrides))
+    for sym in list(lib_overrides)[:5]:
+        print('  [lib] %s' % sym[:70])
     for sym, defs in sorted(duplicates.items(), key=lambda kv: -len(kv[1]))[:10]:
         print('  %s (%d defs)' % (sym[:60], len(defs) + 1))
         for _w in defs[:3]:
@@ -207,6 +236,8 @@ def main():
                        sorted(unresolved.items(), key=lambda kv: -len(kv[1]))},
         'duplicates': {s: sorted(set(d)) for s, d in
                        sorted(duplicates.items(), key=lambda kv: -len(kv[1]))},
+        'lib_overrides': {s: sorted(set(d)) for s, d in
+                          sorted(lib_overrides.items(), key=lambda kv: -len(kv[1]))},
     }
     if args.rebaseline:
         summary['rebaseline_reason'] = args.rebaseline
