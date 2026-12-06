@@ -1560,3 +1560,4 @@
 | `CameraCtrl::CreateCameraUI` | vftable_local | `char` | 16 | non_class_hint | `(*(void (**)(char *, int *, int *, CameraCtrl *))(v12 + 16))( &this[51].m_aCameraPathRecords[564], &unk_A00001, &v88, this)` |
 | `CameraCtrl::CreateCameraUI` | inline | `char` | 28 | non_class_hint | `(*(int (**)(char *, int *, int *, CameraCtrl *, _DWORD, _DWORD, int))(*(_DWORD *)&this[59].m_cameraTransitionState[104] + 28))( &this[59].m_cameraTransitionState[104], &byte_A00219` |
 | `PropUI::InitPlayerList` | vftable_local | `char` | 16 | non_class_hint | `(*(void (**)(char *, int, int *, PropUI *))(v24 + 16))(&this->m_aPropListRecords[1020], 161, &v54, this)` |
+| `ScreenEffectNode::RenderTransformed` | inline | `_DWORD` | 16 | non_class_hint | `(*(void (**)(_DWORD, _DWORD))(*(_DWORD *)LODWORD(this[4].m_afEffectParams[0]) + 16))( LODWORD(this[4].m_afEffectParams[0]), 0)` |
