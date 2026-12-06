@@ -1874,7 +1874,13 @@
    "name_note": "#496 三个连续字节标志；0x530b86 写0x300，0x530c24 写0x301，0x530b09/0x530c59 写0x302",
    "evidence_level": "B"
   }
- },
+ ,
+    "0x254": {
+      "name": "m_aRuntimeSlotValues",
+      "type": "unsigned int[8]",
+      "source": "A级 hole: 18 hits at 0x254..0x273; 0x5309CC mov [esi+0x254],edx, 0x5309DE mov [esi+0x258],ecx; 8 dwords record",
+      "evidence_level": "B"
+    }},
  "methods": {
   "0x00536160": {
    "name": "SetParam",

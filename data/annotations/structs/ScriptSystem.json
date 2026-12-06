@@ -3,6 +3,7 @@
  "binary_size": 8704,
  "note": "NOT a class. Global array at dword_C05F60, stride=8704. Cdecl functions. Each slot mirrors RoleSystem state.",
  "known_members": {
+  "0x241": {"name": "m_bScriptStateFlag", "type": "unsigned char", "source": "B类洞#507: 0x48910E mov al,[edx+0x241]（ScriptSystem 函数区间内）", "evidence_level": "B"},
   "0x0": {
    "name": "m_nSlotID",
    "type": "int",
@@ -352,7 +353,13 @@
    "source": "binary_scan:1refs",
    "evidence_level": "unverified"
   }
- },
+ ,
+    "0x2ac": {
+      "name": "m_aScriptSystemState",
+      "type": "unsigned char[193]",
+      "source": "A级 hole: 193B unmodeled record; access hits within [reg+0x2ac, +193); record-level state, field-level unproven",
+      "evidence_level": "B"
+    }},
  "methods": {
   "0x0040c630": {
    "name": "Render",

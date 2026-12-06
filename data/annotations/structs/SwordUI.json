@@ -734,7 +734,13 @@
    "name_note": "类内访问：0x4adb31/0x4adb77/0x4adbd2 多处 dword 读写 [esi+0x2bd0c/10/14]；0x4adb43/0x4adb91 mov bx,WORD [esi+0x2bd2c/2e]；0x4adb29/0x4adc84 cmp/mov DWORD [esi+0x2bd30]。",
    "evidence_level": "B"
   }
- },
+ ,
+    "0x5d628": {
+      "name": "m_aSwordRuntimeState",
+      "type": "unsigned char[240]",
+      "source": "A级 hole: 240B unmodeled record; access hits within [reg+0x5d628, +240); record-level state, field-level unproven",
+      "evidence_level": "B"
+    }},
  "methods": {
   "0x004aad90": {
    "name": "RenderSword",

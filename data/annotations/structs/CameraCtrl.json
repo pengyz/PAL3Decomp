@@ -608,7 +608,13 @@
    "name_note": "类内访问：0x48c5d8/0x48c748/0x48cb2b 对 WORD [reg+0x272] 比较/搬运（short）；0x41de8b 起 0x274 多处 dword 比较/读写（int）。",
    "evidence_level": "B"
   }
- },
+ ,
+    "0x800": {
+      "name": "m_aCameraRuntimeState",
+      "type": "unsigned char[1288]",
+      "source": "A级 hole: 1288B unmodeled record; access hits within [reg+0x800, +1288); record-level state, field-level unproven",
+      "evidence_level": "B"
+    }},
  "binary_size": 4088,
  "methods": {
   "0x0041c1b0": {

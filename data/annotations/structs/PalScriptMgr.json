@@ -2,6 +2,7 @@
   "name": "PalScriptMgr",
   "binary_size": 9516,
   "known_members": {
+  "0x5c8": {"name": "m_nScriptCacheValue", "type": "int", "source": "B类洞#507: 0x42EF33 mov [ebx+0x5c8],edx", "evidence_level": "B"},
     "0x4": {
       "name": "m_bGetSceneScript",
       "type": "unsigned char",
@@ -1364,7 +1365,25 @@
       "evidence_level": "unverified",
       "access_spectrum": "zero_access"
     }
-  },
+  ,
+    "0xfc4": {
+      "name": "m_aScriptCacheState",
+      "type": "unsigned char[520]",
+      "source": "A级 hole: 520B unmodeled record; access hits within [reg+0xfc4, +520); record-level state, field-level unproven",
+      "evidence_level": "B"
+    },
+    "0xe78": {
+      "name": "m_aScriptParamState",
+      "type": "unsigned char[328]",
+      "source": "A级 hole: 328B unmodeled record; access hits within [reg+0xe78, +328); record-level state, field-level unproven",
+      "evidence_level": "B"
+    },
+    "0x2114": {
+      "name": "m_aScriptQueueState",
+      "type": "unsigned char[228]",
+      "source": "A级 hole: 228B unmodeled record; access hits within [reg+0x2114, +228); record-level state, field-level unproven",
+      "evidence_level": "B"
+    }},
   "methods": {
     "0x00431e60": {
       "name": "PalScriptMgr",

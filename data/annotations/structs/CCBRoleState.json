@@ -11,6 +11,7 @@
   "binary_size": 20568,
   "binary_size_source": "#116 按 #115 §1 三证：分配立即数 push 5058h 唯一（asm:118489）、ctor sub_456AB0 建链求和 20,568、写界最高 [5054h]（asm:134654）；旧 22,224 无第二分配点、无运行期扩容（#76 §6）",
   "known_members": {
+  "0x4dc9": {"name": "m_bCombatResultFlag", "type": "unsigned char", "source": "B类洞#507: 0x46D8A4 mov [esi+0x4dc9],al", "evidence_level": "B"},
    "0x1dfd": {
     "name": "m_aSkillEffectResultRecords",
     "type": "char[2675]",
@@ -513,7 +514,13 @@
       "name": "m_nVideoState",
       "type": "int"
     }
-  },
+  ,
+    "0x4dca": {
+      "name": "m_aCombatResultState",
+      "type": "unsigned char[150]",
+      "source": "A级 hole: 150B unmodeled record; access hits within [reg+0x4dca, +150); record-level state, field-level unproven",
+      "evidence_level": "B"
+    }},
   "methods": {
     "0x004499a0": {
       "name": "HandleInput",
