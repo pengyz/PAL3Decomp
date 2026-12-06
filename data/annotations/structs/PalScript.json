@@ -1581,23 +1581,19 @@
     "cc": "thiscall",
     "params": [
      {
-      "name": "thisa",
-      "type": "_BYTE *"
+      "name": "pDst",
+      "type": "void *"
      },
      {
-      "name": "a2",
-      "type": "_DWORD *"
-     },
-     {
-      "name": "a3",
-      "type": "_BYTE *"
+      "name": "pSrc",
+      "type": "void *"
      }
     ],
     "pending": false,
     "return": "PalScript *",
     "varargs": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, 2026-12-04 A级改返回：0x430c10 `8b c1 mov eax,ecx`、`c2 08 00 ret 8` 返回 this(PalScript*)，调用点 Cxxx.cpp:656 将返回值赋 PalScript* 字段"
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, 2026-12-04 A级改返回：0x430c10 `8b c1 mov eax,ecx`、`c2 08 00 ret 8` 返回 this(PalScript*)，调用点 Cxxx.cpp:656 将返回值赋 PalScript* 字段。2026-12-06 #489 按反汇编 `430c12 8b 4c 24 04 mov ecx,[esp+4]`、`430c16 8b 11 mov edx,[ecx]`、`430c18 8b 4c 24 08 mov ecx,[esp+8]`、`430c1e 8a 11 mov dl,[ecx]`、`430c23 c2 08 00 ret 8` 修正：仅 2 个栈参数（读写指针/字节源），删除多余 a3"
   },
   "0x00431040": {
    "evidence_level": "unverified",

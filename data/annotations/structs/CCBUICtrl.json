@@ -433,7 +433,8 @@
   },
   "0x004e1160": {
    "evidence_level": "unverified",
-   "name": "DlgProcEffect",
+   "name": "DlgProcEffectDialog",
+   "name_note": "#486 正名：DlgProcEffectDialog。证据：0x004e1160 体直接 CreateEffectChain 调用（decomp `CCBUICtrl_DlgProcEffect_004e1160.json`），5 参 DLGPROC 形；与 0x004ea6d0 的编辑器 2 参过程区分。",
    "sig_model": {
     "cc": "thiscall",
     "params": [
@@ -975,7 +976,7 @@
     "ctor"
    ],
    "flags_evidence": "IDA名字形态=CCBUI(??0构造); decomp文件=CCBUI_CCBUIvoid_00519310 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
-   "name": "CCBUI",
+   "name": "CCBUICtrl",
    "reason": "compiler-generated ctor/dtor/thunk, not game logic",
    "sig_model": {
     "cc": "thiscall",
@@ -985,7 +986,8 @@
     "varargs": false
    },
    "source": "| [ctor 名形核对 2026-10-16] 名 ctor/ctor_addr ⇒ CCBUI（ctor 名形=类名）：A 级 refs ??0UIListBox + ClearAttackSequence@CCBUI（自类普通方法，非 ctor 调用）；idapro decompile session b1a7a222 零多余参 __thiscall | [签名层正交治理 2026-10-16] A返回型int*：int *__thiscall() ⇒ void __thiscall()（ctor 无返回型；emit_headers:2565 is_ctor 丢返回型=生成物零影响·假参除外）A级：分类refs ??0UIListBox",
-   "type": "exclude"
+   "type": "exclude",
+   "name_note": "#490 正名：0x00519310 是 CCBUICtrl 构造器（与类同名、ctor flag），原名 CCBUI 会使类成员名遮蔽全局类 CCBUI，致 CCBUICtrl 成员函数内 (CCBUI*) 解析失败（5 处 C2059）。"
   },
   "0x00519360": {
    "evidence_level": "chain_unified",

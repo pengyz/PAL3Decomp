@@ -266,6 +266,13 @@
    "source": "binary:disp32_class_scoped",
    "name_note": "类内访问：0x4b7c60 mov [edi+0xa0],eax；0x4b7d7b mov [esi+0xa0],1；0x4b7f53 mov [esi+0xa0],edi；均 dword，判 int。",
    "evidence_level": "B"
+  },
+  "0xb0": {
+   "name": "m_afEffectParams",
+   "type": "float[11]",
+   "source": "B:disasm 0x4b7dd3 mov [esi+0xb0],ecx; 0x4b7dd9 mov [esi+0xb4],edx; 0x4b7e14 mov [esi+0xd8],edx（连续 11 个 dword，0xb0..0xd8）",
+   "name_note": "#496 LoadTexture 用常量位型连续写 0xB0..0xD8 共 11 个 float（0x40000000=2.0、1065353216=1.0、1106247680=40.0、-1041235968=-0.1），判效果参数浮点数组 B 级。",
+   "evidence_level": "B"
   }
  },
  "members_note": "尾部数组回退20261117: 有基类(@+0与基区重叠=C++非法); 基区访问待基类成员普查"

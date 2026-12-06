@@ -1838,6 +1838,41 @@
    "source": "NOT A REAL FIELD. Actor::SetActionByName calls ((RoleSystem*)this)->NotifySceneChange() which writes this->m_partyActor.m_nState @ +0x1A8++0xCC=0x274. Actor has no vtable; RoleSystem methods are non-virtual. This is a C-style cast hack, not inheritance or composition. | normalize_key: 0x274 -> 628 | 零访问分型20261120: Actor 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
    "evidence_level": "unverified",
    "access_spectrum": "zero_access"
+  },
+  "0x2e4": {
+   "name": "m_dwMaterialBlinkInterval",
+   "type": "unsigned int",
+   "source": "B:disasm 0x530ba5 mov [esi+0x2e4],edx; 0x531789 mov edi,[ebp+0x2e4]; 0x531ec mov [ebp+0x2e4],edx",
+   "name_note": "#496 材质闪烁计时器：UpdateFrame 每帧把 interval(0x2e4)与 last tick(0x2ec)比较后写 start tick(0x2e8)、置 timer started(0x2f0)；三处 dword 读写",
+   "evidence_level": "B"
+  },
+  "0x2e8": {
+   "name": "m_dwMaterialBlinkStartTick",
+   "type": "unsigned int",
+   "source": "B:disasm 0x53179f mov [ebp+0x2e8],eax; 0x5317c2 mov [ebp+0x2e8],eax",
+   "name_note": "#496 材质闪烁本轮起始 tick，0x2ec 的 last tick 同步更新",
+   "evidence_level": "B"
+  },
+  "0x2ec": {
+   "name": "m_dwMaterialBlinkLastTick",
+   "type": "unsigned int",
+   "source": "B:disasm 0x5317a5 mov [ebp+0x2ec],eax; 0x5317b8 mov ecx,[ebp+0x2ec]; 0x5317cc mov [ebp+0x2ec],eax",
+   "name_note": "#496 材质闪烁上次 tick",
+   "evidence_level": "B"
+  },
+  "0x2f0": {
+   "name": "m_bMaterialBlinkTimerStarted",
+   "type": "unsigned char",
+   "source": "B:disasm 0x5317ab mov BYTE [ebp+0x2f0],1; 0x5317d2 mov BYTE [ebp+0x2f0],0",
+   "name_note": "#496 材质闪烁计时器启动标志（字节写 1/0）",
+   "evidence_level": "B"
+  },
+  "0x300": {
+   "name": "m_aMaterialBlinkFlags",
+   "type": "unsigned char[3]",
+   "source": "B:disasm 0x530b09 mov BYTE [esi+0x300],bl; 0x530b9f mov BYTE [esi+0x301],bl; 0x530c59 mov BYTE [esi+0x302],al",
+   "name_note": "#496 三个连续字节标志；0x530b86 写0x300，0x530c24 写0x301，0x530b09/0x530c59 写0x302",
+   "evidence_level": "B"
   }
  },
  "methods": {
