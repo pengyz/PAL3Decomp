@@ -1433,7 +1433,7 @@
   "note": "alias of CEffMgr.m_nTargetSlot (same bytes; member authoritative)"
  },
  "0x005d87f0": {
-  "name": "byte_5D87F0",
+  "name": "g_bUIWndLastVisibleState",
   "reason": "CCBStageCam data area element",
   "type": "int",
   "category": "game_state",
@@ -2571,7 +2571,7 @@
   "category": "game_state"
  },
  "0x00bfdbac": {
-  "name": "g_nActor_BFDBAC",
+  "name": "g_dSceneTransitionTimer",
   "source": "binary:5 decomp refs, 4-byte access; cls=Actor, 3 funcs | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "type": "int",
   "category": "game_state"
@@ -3122,7 +3122,7 @@
   "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真"
  },
  "0x00de5f9c": {
-  "name": "g_nActor_DE5F9C",
+  "name": "g_nSwordTransitionMode",
   "source": "binary:5 decomp refs, 4-byte access; cls=Actor, 6 funcs | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "type": "int",
   "category": "game_state"
@@ -3176,7 +3176,7 @@
   "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：锚"
  },
  "0x00de8df8": {
-  "name": "g_nRenderTarget2_DE8DF8",
+  "name": "g_fSceneRoleTransitionProgress",
   "type": "float",
   "source": "CRT init: converted from skip to int | global_retype: B 批填充重定向（W2 后归属改对）：ff86c62f 浮点证据 47 站点字节级 0 失配（x87 fadd/fstp/fld 族，0x4C0C00..0x4C1100 数学区）；该槽=RenderTarget2::SceneRoleCallback 函数内 static vec3 分量，float 定型证据充分 | categorize: G5 分类标注：static 块三元组命中（注册内入账）",
   "category": "function_static"
@@ -3626,7 +3626,7 @@
   "category": "game_state"
  },
  "0x01895050": {
-  "name": "g_pRenderEffect_1895050",
+  "name": "g_pUINotRenderEffect",
   "source": "binary:4 decomp refs, 4-byte access; cls=TextureLibDataBase, 3 funcs | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "type": "gbRenderEffect *",
   "category": "game_state"
@@ -3644,13 +3644,13 @@
   "category": "game_state"
  },
  "0x0189505c": {
-  "name": "g_pRenderEffect_189505C",
+  "name": "g_pUIParticleRenderEffect",
   "source": "binary:4 decomp refs, 4-byte access; cls=TextureLibDataBase, 3 funcs | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "type": "gbRenderEffect *",
   "category": "game_state"
  },
  "0x01895060": {
-  "name": "g_pRenderEffect_1895060",
+  "name": "g_pUIAlphaRenderEffect",
   "source": "binary:4 decomp refs, 4-byte access; cls=UIRenderQuadEX(tagRECT const &,gbTextureArray &,gbColorQuad,_PlugInfo *), 3 funcs | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "type": "gbRenderEffect *",
   "category": "game_state"
@@ -3674,7 +3674,7 @@
   "category": "game_state"
  },
  "0x01895070": {
-  "name": "dbl_1895070",
+  "name": "g_dLastFrameTime",
   "type": "double",
   "category": "game_state",
   "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真"
@@ -7559,11 +7559,10 @@
   "category": "function_static"
  },
  "0x00bfdb84": {
-  "type": "skip",
-  "deleted": "归属对象 ctor-anchor@0xBFDB80 承接（渲染走对象成员面/forced 兜底）",
-  "category": "object_interior",
-  "source": " | tombstone(无名): G6 对象内部 已删条目复归墓碑（C2 硬条件：删除须留 skip 抑制载体，否",
-  "orig_type": "void *"
+  "type": "int",
+  "category": "global",
+  "source": "binary: 0x00bfdb84 由 NPCAnimUpdate/UI 循环按 int 读写（generated C2440 void*→int）",
+  "name": "nIndex"
  },
  "0x00c04920": {
   "type": "skip",
@@ -7763,7 +7762,7 @@
   "address": "0x17a9925",
   "type": "BYTE",
   "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9925（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "name": "byte_17A9925"
+  "name": "g_bEditorMainDialogActive"
  },
  "0x17a9927": {
   "address": "0x17a9927",
@@ -7775,7 +7774,7 @@
   "address": "0x17a9930",
   "type": "BYTE",
   "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9930（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 2 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "name": "byte_17A9930"
+  "name": "g_bEffectChainActive"
  },
  "0x17a9931": {
   "address": "0x17a9931",
@@ -7799,7 +7798,7 @@
   "address": "0x17a9934",
   "type": "BYTE",
   "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9934（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 2 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "name": "byte_17A9934"
+  "name": "g_bCombatDialogActive"
  },
  "0x17a9935": {
   "address": "0x17a9935",
@@ -7817,7 +7816,7 @@
   "address": "0x17a9937",
   "type": "BYTE",
   "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9937（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "name": "byte_17A9937"
+  "name": "g_bSettingsDialogActive"
  },
  "0x17a9938": {
   "address": "0x17a9938",
@@ -7883,7 +7882,7 @@
   "address": "0x17a994e",
   "type": "BYTE",
   "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A994E（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 2 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "name": "byte_17A994E"
+  "name": "g_bPartySetupDialogActive"
  },
  "0x17a994f": {
   "address": "0x17a994f",
@@ -8374,7 +8373,7 @@
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_C10DA4; BSS 零初始化域"
  },
  "0x00c11748": {
-  "name": "byte_C11748",
+  "name": "g_bViewFadeActive",
   "type": "char",
   "category": "game_state",
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_C11748; BSS 零初始化域"
@@ -10968,7 +10967,7 @@
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10CD4; BSS 零初始化域"
  },
  "0x00c10d40": {
-  "name": "dword_C10D40",
+  "name": "g_nRoleFollowDelayFrames",
   "type": "unsigned int",
   "category": "game_state",
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10D40; BSS 零初始化域"
@@ -11151,7 +11150,7 @@
   "evidence_level": "B"
  },
  "0x00d8c17c": {
-  "name": "dword_D8C17C",
+  "name": "g_fRoleRotationStepDivisor",
   "type": "unsigned int",
   "category": "game_state",
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8C17C; BSS 零初始化域"
@@ -12387,7 +12386,7 @@
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 flt_17B41E0; BSS 零初始化域"
  },
  "0x00c10d44": {
-  "name": "flt_C10D44",
+  "name": "g_fRoleMoveSubModeThreshold",
   "type": "float",
   "category": "game_state",
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 flt_C10D44; BSS 零初始化域"
@@ -13862,7 +13861,7 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
  "0x005db9b8": {
-  "name": "dword_5DB9B8",
+  "name": "g_szIniLineBuffer",
   "type": "unsigned int",
   "category": "game_state",
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
@@ -13914,7 +13913,7 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
  "0x00c11720": {
-  "name": "dword_C11720",
+  "name": "g_szFoundFileName",
   "type": "unsigned int",
   "category": "game_state",
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
@@ -13979,7 +13978,7 @@
   "evidence_level": "B"
  },
  "0x00d8c348": {
-  "name": "dword_D8C348",
+  "name": "g_scriptInstanceArray",
   "type": "unsigned int",
   "category": "game_state",
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
