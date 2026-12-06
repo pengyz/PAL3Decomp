@@ -2163,7 +2163,6 @@ def run(code, ctx):
 
 # Functions whose parameters are references (non-const &) in gbengine.
 # Key = method name, Value = set of 0-based param indices (excluding this).
-from pipeline.gen.tables import _GB_REF_PARAM_FUNCS
 from pipeline.gen.ref_params import _fix_ref_params  # [TOS C3] 唯一实现体  # [R99 阶段 3] 共享表
 
 

@@ -12,9 +12,9 @@ os.environ.setdefault('PROJECT_ROOT', os.path.dirname(os.path.dirname(_GEN)))
 class TestRefParamTableB(unittest.TestCase):
     def test_arity_dual_overload_positions(self):
         # ①双载选位：2 元 ref@1 / 1 元 ref@0（gbMatrixStack::Rotate）
-        from stage5_fixup import _GB_REF_PARAM_FUNCS as F
-        self.assertEqual(F['gbMatrixStack::Rotate'][2], {1})
-        self.assertEqual(F['gbMatrixStack::Rotate'][1], {0})
+        from ref_params import _GB_REF_PARAM_FUNCS as F
+        self.assertEqual(F['gbMatrixStack::Rotate'][2], {1: 'struct gbVec3D'})
+        self.assertEqual(F['gbMatrixStack::Rotate'][1], {0: 'struct gbQuaternion'})
 
     def test_qualified_key_matching(self):
         # ②限定键命中（Cls::fn 形）——71 站点实效面
@@ -51,7 +51,8 @@ class TestRefParamTableB(unittest.TestCase):
         # ⑤GetAABBox 跨类形参形态相反（B 修补条 2026-10-14）：
         #   gbengine.def mangled 名 A 级：gbOBBox=AAU 引用形留表；
         #   gbVisNode/gbGeomNode=PAU 指针形出表（裸键曾误解引用实参 ⇒ ScreenEffectMgr C2664）。
-        from stage5_fixup import _GB_REF_PARAM_FUNCS as F, _fix_ref_params
+        from ref_params import _GB_REF_PARAM_FUNCS as F
+        from stage5_fixup import _fix_ref_params
         self.assertNotIn('GetAABBox', F)              # 裸键出表（指针形不再被解引用）
         self.assertIn('gbOBBox::GetAABBox', F)        # 引用形限定键留表
         # PAU 形（gbVisNode）不动：实参 p0 保持指针形

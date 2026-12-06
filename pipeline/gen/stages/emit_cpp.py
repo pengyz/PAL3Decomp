@@ -1104,8 +1104,13 @@ def generate_free_funcs_cpp(funcs, atexit_aliases=None):
     # Scan all function bodies for ClassName:: and (ClassName *) references, add includes
     import re
     all_code_text = '\n'.join(f.get('code', '') for f in funcs)
-    referenced_classes = set(re.findall(r'\b([A-Z][A-Za-z0-9_]+)::', all_code_text))
-    referenced_classes |= set(re.findall(r'\b(_[A-Z][A-Za-z0-9_]*)::', all_code_text))
+    import os as _os494i
+    if _os494i.environ.get('PAL3_DISABLE_494_INC') == '1':
+        referenced_classes = set(re.findall(r'\b([A-Z][A-Za-z0-9_]+)::', all_code_text))
+        referenced_classes |= set(re.findall(r'\b(_[A-Z][A-Za-z0-9_]*)::', all_code_text))
+    else:
+        # [#494] 有头文件的类无论大小写：`X::` 引用即 include（无头文件者跳过，见下方 hpath.exists）
+        referenced_classes = set(re.findall(r'\b([A-Za-z_]\w*)::', all_code_text))
     # Also detect (ClassName *) casts — casting to a class pointer requires full definition
     def _is_class_name(c):
         # [R92 2026-10-24] 允许下划线前缀类（_Console/_Texture_Info——此前
@@ -1135,6 +1140,33 @@ def generate_free_funcs_cpp(funcs, atexit_aliases=None):
                 lines.append('#include "%s/%s.h"' % (_subdir, cls))
             else:
                 lines.append('#include "%s.h"' % cls)
+    # [#494] 幻影类占位：`X::M` 引用但全库无 X.h 且非已发射类 ⇒ 发最小占位 class
+    # （仅自由函数单元；不改其它单元）。名字/成员均由语料推导，无符号名特判。
+    import os as _os494p
+    if _os494p.environ.get('PAL3_ENABLE_494_PHANTOM') == '1':  # 默认关：幻影头 shim 缺 canonical，占位会与 SDK 类重定义
+        _hd = store.header_dir
+        _known = {f.stem for f in _hd.rglob('*.h')}
+        _used = set(re.findall(r'\b([A-Za-z_]\w*)::([A-Za-z_]\w*)', all_code_text))
+        _phantom = {}
+        for _c, _m in _used:
+            if _c in _known or _c == 'std':
+                continue
+            _phantom.setdefault(_c, set()).add(_m)
+        for _c in sorted(_phantom):
+            # 定义形先抓返回型（int/void/…）：`int X::M(args)`
+            _decls = []
+            for _m in sorted(_phantom[_c]):
+                _dm = re.search(r'\b(int|void|unsigned long|char|long|float|double)\s+%s::%s\s*\(([^)]*)\)' % (re.escape(_c), re.escape(_m)), all_code_text)
+                if _dm:
+                    _decls.append('  %s %s(%s);' % (_dm.group(1), _m, _dm.group(2)))
+                else:
+                    _decls.append('  void %s(...);' % _m)
+            lines.append('class %s {' % _c)
+            lines.append('public:')
+            lines.extend(_decls)
+            lines.append('};')
+            lines.append('')
+            print('  [#494] phantom class placeholder: %s (%d methods)' % (_c, len(_phantom[_c])))
     lines.append("")
     lines.append("// Free functions (not belonging to any class)")
     lines.append("")

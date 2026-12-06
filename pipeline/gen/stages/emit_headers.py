@@ -27,6 +27,7 @@ from pathlib import Path
 
 from pipeline.gen.stages.scope_tree import ScopeTree
 from pipeline.gen.type_registry import TypeRegistry
+from pipeline.gen.registry import method_signature as _reg_method_signature
 from pipeline.gen.stages.collect import get_class_dir
 from tools.format_non_slot_decl import format_non_slot_decl as _format_non_slot_decl  # G1b 格式函数(20用例钉死)
 
@@ -1497,10 +1498,27 @@ def _skip_addr_set():
                if _is_synthesized_member((_r or {}).get('name', ''))}
     return _SK
 
+def _norm_addr_key(a):
+    try:
+        return '0x%08x' % int(str(a), 16)
+    except (ValueError, TypeError):
+        return str(a).lower()
+
+
 def collect_methods():
     """Collect all class methods from decomp JSONs."""
     classes = defaultdict(list)
     seen_addrs = set()
+    # [#501 2026-12-06] 类成员方法签名唯一推导点：本函数内所有来源都走 registry.method_signature
+    _ann_method_map = {}
+    try:
+        for _jf_am, _ad_am in _annview.iter_structs(directory=_annview.structs_dir()):
+            _c_am = _ad_am.get('name', '')
+            for _a_am, _m_am in (_ad_am.get('methods') or {}).items():
+                if isinstance(_m_am, dict):
+                    _ann_method_map[(_c_am, _norm_addr_key(_a_am))] = _m_am
+    except Exception as _e_am:
+        print('[REG501-ERR] annotation method map: %s' % str(_e_am)[:100])
     try:
         from data import store as _st_cm_va
         _va_names_cm, _va_addrs_cm, _va_pairs_cm = _annview.varargs_index(store=_st_cm_va)
@@ -1521,7 +1539,6 @@ def collect_methods():
             continue
 
         name = d.get('name', '')
-        sig = d.get('signature', '')
         addr = d.get('address', '')
 
 
@@ -1559,6 +1576,8 @@ def collect_methods():
                 cls, method = _r91
         if not cls or not method:
             continue
+        sig = _reg_method_signature(cls, method, addr, source='decomp', decomp_entry=d,
+                                    ann_entry=_ann_method_map.get((cls, _norm_addr_key(addr))))
         if str(addr).lower().replace('0x', '') in _va_addrs_cm and sig and '...' not in sig:
             sig = _add_varargs(sig)
         # P-A5h (2026-11-09): structs annotation methods[addr].name 覆盖 decomp 错名。
@@ -1628,7 +1647,7 @@ def collect_methods():
             _method = _minfo.get('name', '')
             if '::' in _method:
                 _method = _method.rsplit('::', 1)[-1]
-            _sig = sm_text(_minfo)   # [sig 退役收尾 20261123]
+            _sig = _reg_method_signature(_sname, _method, _addr_str, source='annotation', ann_entry=_minfo)
             if _is_synthesized_member(_method) or _addr_str in _skip_addr_set():
                 continue   # [T4·修法D] supplement 闸：合成物声明禁复活
             # Skip vtable-only (destructor-style) placeholders
@@ -1668,7 +1687,7 @@ def collect_methods():
                 if not isinstance(_minfo, dict):
                     continue
                 _method = _minfo.get('name', '')
-                _sig = sm_text(_minfo)   # [sig 退役收尾 20261123]
+                _sig = _reg_method_signature(_ann_cls, _method, _minfo.get('address', ''), source='annotation', ann_entry=_minfo)
                 _addr = _minfo.get('address', '')
                 if not _method or not _addr:
                     continue

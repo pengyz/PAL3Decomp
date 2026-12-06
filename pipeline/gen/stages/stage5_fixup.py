@@ -748,7 +748,6 @@ def _fix_register_this_alias(code):
 # Reference parameter restoration (gbengine &param fix)
 # ============================================================
 
-from pipeline.gen.tables import _GB_REF_PARAM_FUNCS  # [R99 阶段 3] 共享表
 from pipeline.gen.ref_params import (  # [TOS·C2] 瘦身(E6, 复核定稿 3 件)
     _GB_REF_PARAM_TYPES, _build_var_types, _fix_single_ref_arg, _fix_ref_params)
 
@@ -2292,18 +2291,19 @@ _C2664_RULES = {
     'PalScript::CopyFrom': (0, 'charptr'),
     'ComparePointers': (2, 'intptr'),
     'AddSoundEntry': (1, 'charptr'),
-    'LoadAudioFromFile': (1, 'int'),
+    'LoadAudioFromFile': (1, 'fileptr'),
+    'gbRay::IsColTriangle': [(1, 'refexpr'), (2, 'refexpr')],
     'SetMoveTarget': (0, 'floatptr'),
     'Vec3Cross': (2, 'gbvecptr'),
     'NormalizeDirection': (0, 'floatptr'),
-    'CmdUpdateRolePath': (1, 'floatptr'),
+    'CmdUpdateRolePath': (0, 'floatptr'),
     'CCBSystem::CreateUIObj': (0, 'ccbuiptr'),
     'UIPushButton::CreateFromTemplate': (1, 'int'),
 }
 
 def _c2664_cast(kind, arg):
     a = arg.strip()
-    if a.startswith('('):  # 已有 cast 不再叠
+    if a.startswith('(') and kind != 'fileptr':  # 已有 cast 不再叠（fileptr 需替换旧标量 cast）
         return arg
     if kind == 'int':
         return '(int)(unsigned long)(%s)' % a
@@ -2325,6 +2325,19 @@ def _c2664_cast(kind, arg):
         return '(gbVec3D *)(%s)' % a
     if kind == 'ccbuiptr':
         return '(CCBUI **)(%s)' % a
+    if kind == 'fileptr':
+        m = re.match(r'^\((?:int|unsigned int|long|unsigned long|_DWORD)\s*\)\s*(.+)$', a)
+        if m:
+            return '(FILE *)(%s)' % m.group(1).strip()
+        if a.startswith('(FILE'):
+            return arg
+        return '(FILE *)(%s)' % a
+    if kind == 'refexpr':
+        if a.startswith('*') or a.startswith('&') or a.startswith('('):
+            return arg
+        if re.search(r'[+\-]', a) and not re.match(r'^-?\d', a):
+            return '*(%s)' % a
+        return arg
     return arg
 
 _C2664_CALL = re.compile(r'(?P<callee>(?:[A-Za-z_]\w*::)?[A-Za-z_]\w*)\s*\(')
@@ -2344,12 +2357,40 @@ def _split_args(s):
 def _fix_c2664_named_calls(code):
     if os.environ.get('PAL3_DISABLE_444_C2664'):
         return code
-    lines = code.split('\n')
+    # [#504] 多行调用先合并成一行：表格规则原先只处理单行，BinkOpen 的
+    # 第二处在换行后带实参，规则从未命中。合并只作用于「已知表格规则且括号未闭合」的行。
+    _legacy = bool(os.environ.get('PAL3_DISABLE_504_C2664'))
+    _known = set(_C2664_RULES)
+    _merged, _buf = [], None
+    for _ln in code.split('\n'):
+        if _buf is not None:
+            _buf += ' ' + _ln.strip()
+            if _buf.count('(') <= _buf.count(')'):
+                _merged.append(_buf); _buf = None
+            continue
+        if (not _legacy) and _ln.count('(') > _ln.count(')') and re.search(r'\bBinkOpen\s*\(', _ln):
+            _buf = _ln
+            continue
+        _merged.append(_ln)
+    if _buf is not None:
+        _merged.append(_buf)
+    lines = _merged
     for i, ln in enumerate(lines):
         for m in _C2664_CALL.finditer(ln):
             callee = m.group('callee')
             rule = _C2664_RULES.get(callee) or _C2664_RULES.get(callee.split('::')[-1])
-            if not rule or ';' not in ln[m.end():]:
+            if _legacy:
+                _tail = callee.split('::')[-1]
+                if _tail == 'CmdUpdateRolePath':
+                    rule = (1, 'floatptr')
+                elif _tail == 'LoadAudioFromFile':
+                    rule = (1, 'int')
+                elif _tail == 'IsColTriangle':
+                    rule = None
+            if not rule:
+                continue
+            _no_semi_ok = ('IsColTriangle' in callee) or ('CmdUpdateRolePath' in callee)
+            if ';' not in ln[m.end():] and not _no_semi_ok:
                 continue
             # 取到与本调用匹配的右括号
             depth, j = 1, m.end()
@@ -2361,12 +2402,15 @@ def _fix_c2664_named_calls(code):
                 continue
             inner = ln[m.end():j-1]
             args = _split_args(inner)
-            idx, kind = rule
-            if len(args) <= idx:
-                continue
-            old = args[idx]
-            args[idx] = _c2664_cast(kind, old)
-            if args[idx] == old:
+            _rules = rule if isinstance(rule, list) else [rule]
+            changed = False
+            for idx, kind in _rules:
+                if len(args) <= idx:
+                    continue
+                old = args[idx]
+                args[idx] = _c2664_cast(kind, old)
+                changed = changed or args[idx] != old
+            if not changed:
                 continue
             lines[i] = ln[:m.end()] + ','.join(args) + ln[j-1:]
             ln = lines[i]
@@ -3324,6 +3368,9 @@ def _run_inner(code, ctx):
     code = fix_reg_deref_forms(code)
     code = fix_reg_subscript_reads(code)
     code = fix_reg_write_and_literal_subscripts(code)
+    code = fix_pal3_unit_families(code)
+    code = fix_bool_eq_ptr_cast(code)
+    code = fix_directinput_int_ptr_args(code)
     # [C2660 修 2026-10-20] 自由函数被当前类成员遮蔽 ⇒ 加 `::` 解除遮蔽
     # （实测 I3 命中的 19 站全部是这一类；详见 qualify_shadowed_free_calls docstring）
     _cls_nm = getattr(ctx, 'cls_name', None) if ctx is not None else None
@@ -3522,6 +3569,85 @@ _RE_REG_PTR_INDEX_WRITE = re.compile(
     r'(?<![\w>.])reg_([A-Z]\w*)\[([^\[\]]+)\]\s*(=(?!=))')
 _RE_LITERAL_BASE_INDEX = re.compile(
     r'(?<![\w>])(0x[0-9A-Fa-f]+)\[([^\[\]]+)\]')
+
+
+# [483] `(bool)X == (T *)Y`：Y 是整型（decomp 把 int 全局强转成 T*），
+# 与 (bool)X 比较应按整型。命中 ScriptSystem 5 处（10 条 C2446/C2040）。
+# 不该匹配：`(bool)X == (T *)pRealPtr`（真指针）。文本层无法定类型，故用
+# `g_n[A-Z]`（int 全局命名约定）限定 RHS；非该形不动。
+_RE_BOOL_EQ_PTRCAST = re.compile(
+    r'\(bool\)(\w+)\s*==\s*\(\w+\s*\*\)(g_n[A-Z]\w*)\b')
+
+
+def fix_bool_eq_ptr_cast(code):
+    """[#483] `(bool)x == (T *)y` ⇒ `(bool)x == y`（y 为整型全局）。
+
+    env 开关（默认开）：`PAL3_DISABLE_483_BOOL_PTRCAST=1`。
+    """
+    if not code or 'bool)' not in code:
+        return code
+    if os.environ.get('PAL3_DISABLE_483_BOOL_PTRCAST') == '1':
+        return code
+    return _RE_BOOL_EQ_PTRCAST.sub(r'(bool)\1 == \2', code)
+
+
+_RE_DINPUT_INT_PTR_CALL = re.compile(
+    r'(\(\*\s*\([^)]*__stdcall\s*\*\*\)\s*\([^;]*?)'
+    r'(?<!\w)dword_([0-9A-Fa-f]+)')
+
+
+def fix_directinput_int_ptr_args(code):
+    """[#485] DirectInput 函数指针签名含 `int *` 形参，decomp 直传全局 int
+    （`dword_573810` 等第一个实参）⇒ `(int *)dword_...`。
+    只改「签名 cast 的调用实参表内第一个 dword_ 实参」；普通读/赋值不动。
+    开关：PAL3_DISABLE_485_DINPUT_INTPTR=1（默认开）。
+    """
+    if not code or os.environ.get('PAL3_DISABLE_485_DINPUT_INTPTR') == '1':
+        return code
+    return _RE_DINPUT_INT_PTR_CALL.sub(
+        lambda m: m.group(1) + '(int *)dword_' + m.group(2), code)
+
+
+def fix_pal3_unit_families(code):
+    """#488 PAL3.cpp C2440/C2297 族（独立 env，默认开）。
+
+    只处理生成文本的四类窄形态：
+    - COERCE_VOID_THISCALL_DWORD_DWORD_(<float expr>)：宏内 (void*)(float) 非法，
+      先经 unsigned long 中转；
+    - `.lpfnWndProc = fn;`：补 (WNDPROC)（WinProc 生成返回 int，LRESULT 不同）；
+    - `hgfxwnd = (unsigned int)expr;`：补 (HWND)；
+    - `N * charptr`：整型乘 char* 非法，对 char* 变量加 (int)。
+    """
+    if os.environ.get('PAL3_DISABLE_488_PAL3FAM'):
+        return code
+
+    def _coerce(m):
+        inner, args = m.group(1), m.group(2)
+        if inner.lstrip().startswith('('):
+            return m.group(0)
+        # 宏展开 (void*)(float) 既不能转也不能调用；按该宏的 __thiscall 语义
+        # 直接用函数指针类型调用（本宏名即 DWORD,DWORD 两参形态）。
+        return ('((void (__thiscall *)(void *, int))(unsigned long)(%s))(%s)'
+                % (inner, args))
+    code = re.sub(
+        r'COERCE_VOID_THISCALL_DWORD_DWORD_\(([^()]*(?:\([^()]*\)[^()]*)*)\)\(([^()]*)\)',
+        _coerce, code)
+
+    code = re.sub(
+        r'(\b\w+\.lpfnWndProc\s*=\s*)(\w+)(\s*;)',
+        lambda m: m.group(1) + ('(WNDPROC)' + m.group(2) if not m.group(2).startswith('(') else m.group(2)) + m.group(3),
+        code)
+
+    code = re.sub(
+        r'(\bhgfxwnd\s*=\s*)\(unsigned int\)\s*([A-Za-z_]\w*)\s*;',
+        r'\1(HWND)\2;', code)
+
+    char_vars = set(re.findall(r'\bchar\s*\*\s*(\w+)', code))
+    if char_vars:
+        rx = re.compile(r'\b(\d+)\s*\*\s*(%s)\b' % '|'.join(map(re.escape, char_vars)))
+        code = rx.sub(lambda m: '%s * (int)%s' % (m.group(1), m.group(2)), code)
+
+    return code
 
 
 def fix_reg_write_and_literal_subscripts(code):
@@ -4262,6 +4388,33 @@ def _fix_c2440_charptr_elem(code):
 
 
 
+def _fix_c494_addr_of_ptr_cast(code):
+    """C2102（#494）：`&(T *)NAME` 取的是 cast 临时量，改为 `&NAME`（外层 cast 决定类型）。
+    只改 `&(` + 类型 `*` + 裸名 + `)`，不碰 `&(*p)`、`&a[i]`。"""
+    import re as _re494
+    pat = _re494.compile(r'&\s*\(\s*((?:const\s+|unsigned\s+|signed\s+|struct\s+)*[A-Za-z_]\w*)\s*\*\s*\)\s*([A-Za-z_]\w*)')
+    return pat.sub(lambda m: '&' + m.group(2), code)
+
+
+def _fix_c494_voidpp_assign(code):
+    """C2440（#494）：函数内声明 `void **NAME;` 时，`NAME = (void *)EXPR;` 的 cast 改为 `(void **)`。"""
+    import re as _re494b
+    names = set(_re494b.findall(r'void\s*\*\*\s*([A-Za-z_]\w*)\s*;', code))
+    # 声明表可能被 lvar-override 后置（stage5 看不到局部声明）；按用法补：`*NAME` 视作二级指针
+    names |= set(_re494b.findall(r'\*\s*([A-Za-z_]\w*)\b', code))
+    if not names:
+        return code
+    out = []
+    for line in code.split('\n'):
+        st = line.strip()
+        m = _re494b.match(r'^([A-Za-z_]\w*)\s*=\s*\(void\s*\*\)', st)
+        if m and m.group(1) in names:
+            st = st.replace('(void *)', '(void **)', 1)
+            line = line[:len(line) - len(line.lstrip())] + st
+        out.append(line)
+    return '\n'.join(out)
+
+
 def _fix_c2059_noarg_call(code):
     """C2059-A2：无参函数指针调用被发成 `((void)())`（decomp 原文是无参）。
     `(*(void (**)(void))(x))((void)())` -> `(*(void (**)(void))(x))()`。"""
@@ -4279,6 +4432,10 @@ def run(code, ctx):
         code = _fix_c2440_ptr_from_int(code)
         code = _fix_ptr_int_compare_families(code)
     code = _fix_c2664_named_calls(code)
+    import os as _os494
+    if _os494.environ.get('PAL3_DISABLE_494_FAM') != '1':
+        code = _fix_c494_addr_of_ptr_cast(code)
+        code = _fix_c494_voidpp_assign(code)
     if _os429.environ.get('PAL3_DISABLE_436_C2440') != '1':
         code = _fix_c2440_ptr_to_ulong(code)
         code = _fix_c2440_numeric_to_ptr(code)
