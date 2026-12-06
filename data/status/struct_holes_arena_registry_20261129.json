@@ -6,303 +6,241 @@
    "structs": "data/annotations/structs/*.json",
    "decomp": "asm/pal3/decomp/*.json"
   },
-  "total_hole_bytes": 191481,
+  "total_hole_bytes": 118604,
   "arena_holes_bytes": 0,
-  "true_holes_bytes": 191481,
+  "true_holes_bytes": 118604,
   "arena_holes": 0,
-  "true_holes": 866,
+  "true_holes": 846,
   "arena_classes": [],
-  "classes_with_holes": 190,
+  "classes_with_holes": 187,
   "consistency": "true+arena==total"
  },
  "classes": [
   {
-   "cls": "MagicUI",
-   "size": 267300,
-   "hole_bytes": 44652,
+   "cls": "CG_UI",
+   "size": 39240,
+   "hole_bytes": 18296,
    "arena_bytes": 0,
-   "true_bytes": 44652,
+   "true_bytes": 18296,
    "holes": [
     {
-     "start": "0x25d8",
-     "end": "0xa544",
-     "bytes": 32620,
+     "start": "0x204",
+     "end": "0x20c",
+     "bytes": 8,
      "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
-       "range": [
-        "0x0",
-        "0x251ac4"
-       ],
-       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
-      }
-     ]
+     "reason": "no_decomp_entry"
     },
     {
-     "start": "0xbe6c",
-     "end": "0xbecc",
+     "start": "0x2a4",
+     "end": "0x2ac",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    },
+    {
+     "start": "0x344",
+     "end": "0x34c",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    },
+    {
+     "start": "0x3e4",
+     "end": "0x3ec",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    },
+    {
+     "start": "0x484",
+     "end": "0x48c",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    },
+    {
+     "start": "0x524",
+     "end": "0x52c",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    },
+    {
+     "start": "0x5c4",
+     "end": "0x5cc",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    },
+    {
+     "start": "0x127c",
+     "end": "0x1284",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    },
+    {
+     "start": "0x131c",
+     "end": "0x1324",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    },
+    {
+     "start": "0x13bc",
+     "end": "0x13c4",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    },
+    {
+     "start": "0x145c",
+     "end": "0x1464",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    },
+    {
+     "start": "0x17ac",
+     "end": "0x17b4",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    },
+    {
+     "start": "0x2164",
+     "end": "0x218c",
+     "bytes": 40,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    },
+    {
+     "start": "0x2190",
+     "end": "0x222c",
+     "bytes": 156,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    },
+    {
+     "start": "0x24ac",
+     "end": "0x24b4",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    },
+    {
+     "start": "0x254c",
+     "end": "0x2554",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    },
+    {
+     "start": "0x25ec",
+     "end": "0x25f4",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    },
+    {
+     "start": "0x26a8",
+     "end": "0x26b0",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    },
+    {
+     "start": "0x2764",
+     "end": "0x276c",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    },
+    {
+     "start": "0x2820",
+     "end": "0x2828",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    },
+    {
+     "start": "0x28c0",
+     "end": "0x28c8",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    },
+    {
+     "start": "0x2dd0",
+     "end": "0x2e30",
      "bytes": 96,
      "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
-       "range": [
-        "0x0",
-        "0x251ac4"
-       ],
-       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
-      }
-     ]
+     "reason": "no_decomp_entry"
     },
     {
-     "start": "0x1be4c",
-     "end": "0x1c1cc",
-     "bytes": 896,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
-       "range": [
-        "0x0",
-        "0x251ac4"
-       ],
-       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
-      }
-     ]
-    },
-    {
-     "start": "0x2c14c",
-     "end": "0x2c4cc",
-     "bytes": 896,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
-       "range": [
-        "0x0",
-        "0x251ac4"
-       ],
-       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
-      }
-     ]
-    },
-    {
-     "start": "0x2ca58",
-     "end": "0x2cab8",
+     "start": "0x3338",
+     "end": "0x3398",
      "bytes": 96,
      "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
-       "range": [
-        "0x0",
-        "0x251ac4"
-       ],
-       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
-      }
-     ]
+     "reason": "no_decomp_entry"
     },
     {
-     "start": "0x2cfc0",
-     "end": "0x2d020",
+     "start": "0x38a0",
+     "end": "0x3900",
      "bytes": 96,
      "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
-       "range": [
-        "0x0",
-        "0x251ac4"
-       ],
-       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
-      }
-     ]
+     "reason": "no_decomp_entry"
     },
     {
-     "start": "0x329e4",
-     "end": "0x32d04",
-     "bytes": 800,
+     "start": "0x3e08",
+     "end": "0x3e68",
+     "bytes": 96,
      "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
-       "range": [
-        "0x0",
-        "0x251ac4"
-       ],
-       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
-      }
-     ]
+     "reason": "no_decomp_entry"
     },
     {
-     "start": "0x336b4",
-     "end": "0x33b74",
-     "bytes": 1216,
+     "start": "0x4370",
+     "end": "0x43d0",
+     "bytes": 96,
      "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
-       "range": [
-        "0x0",
-        "0x251ac4"
-       ],
-       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
-      }
-     ]
+     "reason": "no_decomp_entry"
     },
     {
-     "start": "0x33bbc",
-     "end": "0x3407c",
-     "bytes": 1216,
+     "start": "0x48d8",
+     "end": "0x4938",
+     "bytes": 96,
      "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
-       "range": [
-        "0x0",
-        "0x251ac4"
-       ],
-       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
-      }
-     ]
+     "reason": "no_decomp_entry"
     },
     {
-     "start": "0x340c4",
-     "end": "0x34584",
-     "bytes": 1216,
+     "start": "0x4e40",
+     "end": "0x4ea0",
+     "bytes": 96,
      "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
-       "range": [
-        "0x0",
-        "0x251ac4"
-       ],
-       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
-      }
-     ]
+     "reason": "no_decomp_entry"
     },
     {
-     "start": "0x345cc",
-     "end": "0x34a8c",
-     "bytes": 1216,
+     "start": "0x55b0",
+     "end": "0x55b8",
+     "bytes": 8,
      "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
-       "range": [
-        "0x0",
-        "0x251ac4"
-       ],
-       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
-      }
-     ]
+     "reason": "no_decomp_entry"
     },
     {
-     "start": "0x34ad4",
-     "end": "0x34f94",
-     "bytes": 1216,
+     "start": "0x55d4",
+     "end": "0x9948",
+     "bytes": 17268,
      "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
-       "range": [
-        "0x0",
-        "0x251ac4"
-       ],
-       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
-      }
-     ]
-    },
-    {
-     "start": "0x34fdc",
-     "end": "0x3549c",
-     "bytes": 1216,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
-       "range": [
-        "0x0",
-        "0x251ac4"
-       ],
-       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
-      }
-     ]
-    },
-    {
-     "start": "0x354e4",
-     "end": "0x359a4",
-     "bytes": 1216,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
-       "range": [
-        "0x0",
-        "0x251ac4"
-       ],
-       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
-      }
-     ]
-    },
-    {
-     "start": "0x3b614",
-     "end": "0x3b754",
-     "bytes": 320,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
-       "range": [
-        "0x0",
-        "0x251ac4"
-       ],
-       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
-      }
-     ]
-    },
-    {
-     "start": "0x41294",
-     "end": "0x413d4",
-     "bytes": 320,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
-       "range": [
-        "0x0",
-        "0x251ac4"
-       ],
-       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
-      }
-     ]
+     "reason": "no_decomp_entry"
     }
    ]
   },
   {
    "cls": "PropUI",
    "size": 29056,
-   "hole_bytes": 18652,
+   "hole_bytes": 17480,
    "arena_bytes": 0,
-   "true_bytes": 18652,
+   "true_bytes": 17480,
    "holes": [
     {
      "start": "0x14c",
@@ -823,20 +761,6 @@
      ]
     },
     {
-     "start": "0x64bc",
-     "end": "0x6950",
-     "bytes": 1172,
-     "kind": "true",
-     "reason": "class_has_stride_write(保守)",
-     "evidence": [
-      {
-       "file": "PropUI_OnMessageint_uint_int_0046f650.json",
-       "range": "class-level",
-       "snippet": "istBase + this->m_SelNum);         if ( *((_BYTE *)v60 + 613) == 5 )         {           CCBFiveNimbusW"
-      }
-     ]
-    },
-    {
      "start": "0x6954",
      "end": "0x697c",
      "bytes": 40,
@@ -937,1436 +861,264 @@
    ]
   },
   {
-   "cls": "CG_UI",
-   "size": 39240,
-   "hole_bytes": 18296,
+   "cls": "MagicUI",
+   "size": 267300,
+   "hole_bytes": 12032,
    "arena_bytes": 0,
-   "true_bytes": 18296,
+   "true_bytes": 12032,
    "holes": [
     {
-     "start": "0x204",
-     "end": "0x20c",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x2a4",
-     "end": "0x2ac",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x344",
-     "end": "0x34c",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x3e4",
-     "end": "0x3ec",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x484",
-     "end": "0x48c",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x524",
-     "end": "0x52c",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x5c4",
-     "end": "0x5cc",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x127c",
-     "end": "0x1284",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x131c",
-     "end": "0x1324",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x13bc",
-     "end": "0x13c4",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x145c",
-     "end": "0x1464",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x17ac",
-     "end": "0x17b4",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x2164",
-     "end": "0x218c",
-     "bytes": 40,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x2190",
-     "end": "0x222c",
-     "bytes": 156,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x24ac",
-     "end": "0x24b4",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x254c",
-     "end": "0x2554",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x25ec",
-     "end": "0x25f4",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x26a8",
-     "end": "0x26b0",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x2764",
-     "end": "0x276c",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x2820",
-     "end": "0x2828",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x28c0",
-     "end": "0x28c8",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x2dd0",
-     "end": "0x2e30",
-     "bytes": 96,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x3338",
-     "end": "0x3398",
-     "bytes": 96,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x38a0",
-     "end": "0x3900",
-     "bytes": 96,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x3e08",
-     "end": "0x3e68",
-     "bytes": 96,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x4370",
-     "end": "0x43d0",
-     "bytes": 96,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x48d8",
-     "end": "0x4938",
-     "bytes": 96,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x4e40",
-     "end": "0x4ea0",
-     "bytes": 96,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x55b0",
-     "end": "0x55b8",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x55d4",
-     "end": "0x9948",
-     "bytes": 17268,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    }
-   ]
-  },
-  {
-   "cls": "DealData",
-   "size": 833340,
-   "hole_bytes": 17260,
-   "arena_bytes": 0,
-   "true_bytes": 17260,
-   "holes": [
-    {
-     "start": "0xc73d0",
-     "end": "0xcb73c",
-     "bytes": 17260,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
-    }
-   ]
-  },
-  {
-   "cls": "MainEquipUI",
-   "size": 209008,
-   "hole_bytes": 10148,
-   "arena_bytes": 0,
-   "true_bytes": 10148,
-   "holes": [
-    {
-     "start": "0x218",
-     "end": "0x220",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x2b8",
-     "end": "0x2c0",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x358",
-     "end": "0x360",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x3f8",
-     "end": "0x400",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x498",
-     "end": "0x4a0",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x538",
-     "end": "0x540",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x5d8",
-     "end": "0x5e0",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x678",
-     "end": "0x680",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x718",
-     "end": "0x720",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x7b8",
-     "end": "0x7c0",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x8ac",
-     "end": "0x8b4",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x140c",
-     "end": "0x1414",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x14bc",
-     "end": "0x14c4",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x155c",
-     "end": "0x1564",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x1a6c",
-     "end": "0x1acc",
+     "start": "0xbe6c",
+     "end": "0xbecc",
      "bytes": 96,
      "kind": "true",
      "reason": "variable_stride_write",
      "evidence": [
       {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
        "range": [
         "0x0",
-        "0x318e8"
+        "0x251ac4"
        ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
       }
      ]
     },
     {
-     "start": "0x11a4c",
-     "end": "0x11dcc",
+     "start": "0x1be4c",
+     "end": "0x1c1cc",
      "bytes": 896,
      "kind": "true",
      "reason": "variable_stride_write",
      "evidence": [
       {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
        "range": [
         "0x0",
-        "0x318e8"
+        "0x251ac4"
        ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
       }
      ]
     },
     {
-     "start": "0x21d4c",
-     "end": "0x220cc",
+     "start": "0x2c14c",
+     "end": "0x2c4cc",
      "bytes": 896,
      "kind": "true",
      "reason": "variable_stride_write",
      "evidence": [
       {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
        "range": [
         "0x0",
-        "0x318e8"
+        "0x251ac4"
        ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
       }
      ]
     },
     {
-     "start": "0x2d854",
-     "end": "0x2debc",
-     "bytes": 1640,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x2df54",
-     "end": "0x2df5c",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x2dff4",
-     "end": "0x2dffc",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x2e094",
-     "end": "0x2e09c",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x2e134",
-     "end": "0x2e13c",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x2e1d4",
-     "end": "0x2e1dc",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x2e274",
-     "end": "0x2e27c",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x2e314",
-     "end": "0x2e31c",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x2e3b4",
-     "end": "0x2e3bc",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x2e454",
-     "end": "0x2e45c",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x2e4f4",
-     "end": "0x2e4fc",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x2fab8",
-     "end": "0x2fb18",
+     "start": "0x2ca58",
+     "end": "0x2cab8",
      "bytes": 96,
      "kind": "true",
      "reason": "variable_stride_write",
      "evidence": [
       {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
        "range": [
         "0x0",
-        "0x318e8"
+        "0x251ac4"
        ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
       }
      ]
     },
     {
-     "start": "0x30268",
-     "end": "0x30270",
-     "bytes": 8,
+     "start": "0x2cfc0",
+     "end": "0x2d020",
+     "bytes": 96,
      "kind": "true",
      "reason": "variable_stride_write",
      "evidence": [
       {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
        "range": [
         "0x0",
-        "0x318e8"
+        "0x251ac4"
        ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
       }
      ]
     },
     {
-     "start": "0x30308",
-     "end": "0x30310",
-     "bytes": 8,
+     "start": "0x329e4",
+     "end": "0x32d04",
+     "bytes": 800,
      "kind": "true",
      "reason": "variable_stride_write",
      "evidence": [
       {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
        "range": [
         "0x0",
-        "0x318e8"
+        "0x251ac4"
        ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
       }
      ]
     },
     {
-     "start": "0x303a8",
-     "end": "0x303b0",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x30448",
-     "end": "0x30450",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x304e8",
-     "end": "0x304f0",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x30588",
-     "end": "0x30590",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x30d48",
-     "end": "0x30d50",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x315a0",
-     "end": "0x31610",
-     "bytes": 112,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x316a8",
-     "end": "0x316b0",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
-       "range": [
-        "0x0",
-        "0x318e8"
-       ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
-      }
-     ]
-    },
-    {
-     "start": "0x316f8",
-     "end": "0x31bb8",
+     "start": "0x336b4",
+     "end": "0x33b74",
      "bytes": 1216,
      "kind": "true",
      "reason": "variable_stride_write",
      "evidence": [
       {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
        "range": [
         "0x0",
-        "0x318e8"
+        "0x251ac4"
        ],
-       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
       }
      ]
     },
     {
-     "start": "0x31d24",
-     "end": "0x33070",
-     "bytes": 4940,
+     "start": "0x33bbc",
+     "end": "0x3407c",
+     "bytes": 1216,
      "kind": "true",
      "reason": "variable_stride_write",
      "evidence": [
       {
-       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
-       "range": "class-level",
-       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
-      },
-      {
-       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
        "range": [
         "0x0",
-        "0x26d508"
+        "0x251ac4"
        ],
-       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
+      }
+     ]
+    },
+    {
+     "start": "0x340c4",
+     "end": "0x34584",
+     "bytes": 1216,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
+       "range": [
+        "0x0",
+        "0x251ac4"
+       ],
+       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
+      }
+     ]
+    },
+    {
+     "start": "0x345cc",
+     "end": "0x34a8c",
+     "bytes": 1216,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
+       "range": [
+        "0x0",
+        "0x251ac4"
+       ],
+       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
+      }
+     ]
+    },
+    {
+     "start": "0x34ad4",
+     "end": "0x34f94",
+     "bytes": 1216,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
+       "range": [
+        "0x0",
+        "0x251ac4"
+       ],
+       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
+      }
+     ]
+    },
+    {
+     "start": "0x34fdc",
+     "end": "0x3549c",
+     "bytes": 1216,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
+       "range": [
+        "0x0",
+        "0x251ac4"
+       ],
+       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
+      }
+     ]
+    },
+    {
+     "start": "0x354e4",
+     "end": "0x359a4",
+     "bytes": 1216,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
+       "range": [
+        "0x0",
+        "0x251ac4"
+       ],
+       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
+      }
+     ]
+    },
+    {
+     "start": "0x3b614",
+     "end": "0x3b754",
+     "bytes": 320,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
+       "range": [
+        "0x0",
+        "0x251ac4"
+       ],
+       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
+      }
+     ]
+    },
+    {
+     "start": "0x41294",
+     "end": "0x413d4",
+     "bytes": 320,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
+       "range": [
+        "0x0",
+        "0x251ac4"
+       ],
+       "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
       }
      ]
     }
@@ -2375,9 +1127,9 @@
   {
    "cls": "PalScriptMgr",
    "size": 9516,
-   "hole_bytes": 8729,
+   "hole_bytes": 8725,
    "arena_bytes": 0,
-   "true_bytes": 8729,
+   "true_bytes": 8725,
    "holes": [
     {
      "start": "0x6e",
@@ -3071,8 +1823,8 @@
     },
     {
      "start": "0x52c",
-     "end": "0x5cc",
-     "bytes": 160,
+     "end": "0x5c8",
+     "bytes": 156,
      "kind": "true",
      "reason": "variable_stride_write",
      "evidence": [
@@ -4034,9 +2786,9 @@
   {
    "cls": "ScriptSystem",
    "size": 8704,
-   "hole_bytes": 8446,
+   "hole_bytes": 8443,
    "arena_bytes": 0,
-   "true_bytes": 8446,
+   "true_bytes": 8443,
    "holes": [
     {
      "start": "0x10",
@@ -4089,8 +2841,15 @@
     },
     {
      "start": "0x1c4",
+     "end": "0x241",
+     "bytes": 125,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    },
+    {
+     "start": "0x244",
      "end": "0x274",
-     "bytes": 176,
+     "bytes": 48,
      "kind": "true",
      "reason": "no_object_zero_fill"
     },
@@ -4239,11 +2998,1160 @@
    ]
   },
   {
+   "cls": "MainEquipUI",
+   "size": 209008,
+   "hole_bytes": 3568,
+   "arena_bytes": 0,
+   "true_bytes": 3568,
+   "holes": [
+    {
+     "start": "0x218",
+     "end": "0x220",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x2b8",
+     "end": "0x2c0",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x358",
+     "end": "0x360",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x3f8",
+     "end": "0x400",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x498",
+     "end": "0x4a0",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x538",
+     "end": "0x540",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x5d8",
+     "end": "0x5e0",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x678",
+     "end": "0x680",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x718",
+     "end": "0x720",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x7b8",
+     "end": "0x7c0",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x8ac",
+     "end": "0x8b4",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x140c",
+     "end": "0x1414",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x14bc",
+     "end": "0x14c4",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x155c",
+     "end": "0x1564",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x1a6c",
+     "end": "0x1acc",
+     "bytes": 96,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x11a4c",
+     "end": "0x11dcc",
+     "bytes": 896,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x21d4c",
+     "end": "0x220cc",
+     "bytes": 896,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x2df54",
+     "end": "0x2df5c",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x2dff4",
+     "end": "0x2dffc",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x2e094",
+     "end": "0x2e09c",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x2e134",
+     "end": "0x2e13c",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x2e1d4",
+     "end": "0x2e1dc",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x2e274",
+     "end": "0x2e27c",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x2e314",
+     "end": "0x2e31c",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x2e3b4",
+     "end": "0x2e3bc",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x2e454",
+     "end": "0x2e45c",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x2e4f4",
+     "end": "0x2e4fc",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x2fab8",
+     "end": "0x2fb18",
+     "bytes": 96,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x30268",
+     "end": "0x30270",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x30308",
+     "end": "0x30310",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x303a8",
+     "end": "0x303b0",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x30448",
+     "end": "0x30450",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x304e8",
+     "end": "0x304f0",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x30588",
+     "end": "0x30590",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x30d48",
+     "end": "0x30d50",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x315a0",
+     "end": "0x31610",
+     "bytes": 112,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x316a8",
+     "end": "0x316b0",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    },
+    {
+     "start": "0x316f8",
+     "end": "0x31bb8",
+     "bytes": 1216,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+       "range": "class-level",
+       "snippet": "(_DWORD *)v63 = v60;     v64 = v77;     *((_DWORD *)v63 + 1) = v59;     *((_DWORD *)v63 + 2) = v64;   "
+      },
+      {
+       "file": "MainEquipUI_UpdateCompareLayoutvoid_0047adf0.json",
+       "range": [
+        "0x0",
+        "0x318e8"
+       ],
+       "snippet": " 0;       v9 = 0;       v2 = (_DWORD *)((char *)this + 796 * v12);       ++v2[1472];       ++v2[1471];"
+      },
+      {
+       "file": "MainEquipUI_UpdateTooltipint_004930e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "   else     v10 = &dword_C10D38;   v5 = (char *)this + 9980 * nVal;   UIScene::SetTooltipText((UIScene "
+      }
+     ]
+    }
+   ]
+  },
+  {
    "cls": "PAL3",
    "size": 4936,
-   "hole_bytes": 4540,
+   "hole_bytes": 3300,
    "arena_bytes": 0,
-   "true_bytes": 4540,
+   "true_bytes": 3300,
    "holes": [
     {
      "start": "0x10",
@@ -4277,20 +4185,6 @@
      "start": "0x160",
      "end": "0x19c",
      "bytes": 60,
-     "kind": "true",
-     "reason": "class_has_stride_write(保守)",
-     "evidence": [
-      {
-       "file": "PAL3_CreateRenderEffectsvoid_004c58c0.json",
-       "range": "class-level",
-       "snippet": "criptAddit, 0);   v3 = *(_DWORD *)v1;   *((_DWORD *)v1 + 2) = v2;   result = (int)gbEffectMgr::NewRen"
-      }
-     ]
-    },
-    {
-     "start": "0x1c8",
-     "end": "0x6a0",
-     "bytes": 1240,
      "kind": "true",
      "reason": "class_has_stride_write(保守)",
      "evidence": [
@@ -4444,500 +4338,27 @@
    ]
   },
   {
-   "cls": "CCBRoleState",
-   "size": 20568,
-   "hole_bytes": 4434,
+   "cls": "PathObj",
+   "size": 7208,
+   "hole_bytes": 3048,
    "arena_bytes": 0,
-   "true_bytes": 4434,
+   "true_bytes": 3048,
    "holes": [
     {
-     "start": "0x98",
-     "end": "0x9c",
-     "bytes": 4,
+     "start": "0x1020",
+     "end": "0x1c08",
+     "bytes": 3048,
      "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
-       "range": "class-level",
-       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
-      },
-      {
-       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
-      },
-      {
-       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
-      }
-     ]
-    },
-    {
-     "start": "0x110",
-     "end": "0x118",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
-       "range": "class-level",
-       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
-      },
-      {
-       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
-      },
-      {
-       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
-      }
-     ]
-    },
-    {
-     "start": "0x11c",
-     "end": "0x120",
-     "bytes": 4,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
-       "range": "class-level",
-       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
-      },
-      {
-       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
-      },
-      {
-       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
-      }
-     ]
-    },
-    {
-     "start": "0x1bf0",
-     "end": "0x1dfc",
-     "bytes": 524,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
-       "range": "class-level",
-       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
-      },
-      {
-       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
-      },
-      {
-       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
-      }
-     ]
-    },
-    {
-     "start": "0x1dfd",
-     "end": "0x2870",
-     "bytes": 2675,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
-       "range": "class-level",
-       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
-      },
-      {
-       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
-      },
-      {
-       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
-      }
-     ]
-    },
-    {
-     "start": "0x2871",
-     "end": "0x287c",
-     "bytes": 11,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
-       "range": "class-level",
-       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
-      },
-      {
-       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
-      },
-      {
-       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
-      }
-     ]
-    },
-    {
-     "start": "0x48a0",
-     "end": "0x48a8",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
-       "range": "class-level",
-       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
-      },
-      {
-       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
-      },
-      {
-       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
-      }
-     ]
-    },
-    {
-     "start": "0x48fc",
-     "end": "0x490c",
-     "bytes": 16,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
-       "range": "class-level",
-       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
-      },
-      {
-       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
-      },
-      {
-       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
-      }
-     ]
-    },
-    {
-     "start": "0x4924",
-     "end": "0x492c",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
-       "range": "class-level",
-       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
-      },
-      {
-       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
-      },
-      {
-       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
-      }
-     ]
-    },
-    {
-     "start": "0x4930",
-     "end": "0x4939",
-     "bytes": 9,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
-       "range": "class-level",
-       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
-      },
-      {
-       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
-      },
-      {
-       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
-      }
-     ]
-    },
-    {
-     "start": "0x4940",
-     "end": "0x495c",
-     "bytes": 28,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
-       "range": "class-level",
-       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
-      },
-      {
-       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
-      },
-      {
-       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
-      }
-     ]
-    },
-    {
-     "start": "0x4990",
-     "end": "0x4a70",
-     "bytes": 224,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
-       "range": "class-level",
-       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
-      },
-      {
-       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
-      },
-      {
-       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
-      }
-     ]
-    },
-    {
-     "start": "0x4ab4",
-     "end": "0x4cd0",
-     "bytes": 540,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
-       "range": "class-level",
-       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
-      },
-      {
-       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
-      },
-      {
-       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
-      }
-     ]
-    },
-    {
-     "start": "0x4cd4",
-     "end": "0x4d74",
-     "bytes": 160,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
-       "range": "class-level",
-       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
-      },
-      {
-       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
-      },
-      {
-       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
-      }
-     ]
-    },
-    {
-     "start": "0x4d78",
-     "end": "0x4db8",
-     "bytes": 64,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
-       "range": "class-level",
-       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
-      },
-      {
-       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
-      },
-      {
-       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
-      }
-     ]
-    },
-    {
-     "start": "0x4dc9",
-     "end": "0x4e60",
-     "bytes": 151,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
-       "range": "class-level",
-       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
-      },
-      {
-       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
-      },
-      {
-       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
-       "range": [
-        "0x0",
-        "0x37888"
-       ],
-       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
-      }
-     ]
+     "reason": "no_object_zero_fill"
     }
    ]
   },
   {
    "cls": "CameraCtrl",
    "size": 4088,
-   "hole_bytes": 3463,
+   "hole_bytes": 2431,
    "arena_bytes": 0,
-   "true_bytes": 3463,
+   "true_bytes": 2431,
    "holes": [
     {
      "start": "0x170",
@@ -5435,75 +4856,9 @@
      ]
     },
     {
-     "start": "0x3a4",
-     "end": "0x4a4",
-     "bytes": 256,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
-       "range": [
-        "0x0",
-        "0xbf8"
-       ],
-       "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
-      },
-      {
-       "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-       "range": [
-        "0x0",
-        "0x12ad8"
-       ],
-       "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
-      },
-      {
-       "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-       "range": [
-        "0x0",
-        "0x12ad8"
-       ],
-       "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
-      }
-     ]
-    },
-    {
      "start": "0x4b4",
      "end": "0x4f0",
      "bytes": 60,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
-       "range": [
-        "0x0",
-        "0xbf8"
-       ],
-       "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
-      },
-      {
-       "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-       "range": [
-        "0x0",
-        "0x12ad8"
-       ],
-       "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
-      },
-      {
-       "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-       "range": [
-        "0x0",
-        "0x12ad8"
-       ],
-       "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
-      }
-     ]
-    },
-    {
-     "start": "0x4f4",
-     "end": "0x7fc",
-     "bytes": 776,
      "kind": "true",
      "reason": "variable_stride_write",
      "evidence": [
@@ -5590,22 +4945,6 @@
        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
       }
      ]
-    }
-   ]
-  },
-  {
-   "cls": "PathObj",
-   "size": 7208,
-   "hole_bytes": 3048,
-   "arena_bytes": 0,
-   "true_bytes": 3048,
-   "holes": [
-    {
-     "start": "0x1020",
-     "end": "0x1c08",
-     "bytes": 3048,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
     }
    ]
   },
@@ -5812,88 +5151,11 @@
    ]
   },
   {
-   "cls": "ComposeUI",
-   "size": 3896,
-   "hole_bytes": 2020,
-   "arena_bytes": 0,
-   "true_bytes": 2020,
-   "holes": [
-    {
-     "start": "0xe8",
-     "end": "0xf0",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "ComposeUI_ProcessChildItemint_int_004a3730.json",
-       "range": [
-        "0x0",
-        "0xebd38"
-       ],
-       "snippet": "= arg0;   if ( arg0 <= 5 )   {     v4 = (char *)this + 3788 * arg0;     UIWnd::SetRect((UIWnd *)(v4 + 1"
-      }
-     ]
-    },
-    {
-     "start": "0x188",
-     "end": "0x190",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "ComposeUI_ProcessChildItemint_int_004a3730.json",
-       "range": [
-        "0x0",
-        "0xebd38"
-       ],
-       "snippet": "= arg0;   if ( arg0 <= 5 )   {     v4 = (char *)this + 3788 * arg0;     UIWnd::SetRect((UIWnd *)(v4 + 1"
-      }
-     ]
-    },
-    {
-     "start": "0x358",
-     "end": "0x370",
-     "bytes": 24,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "ComposeUI_ProcessChildItemint_int_004a3730.json",
-       "range": [
-        "0x0",
-        "0xebd38"
-       ],
-       "snippet": "= arg0;   if ( arg0 <= 5 )   {     v4 = (char *)this + 3788 * arg0;     UIWnd::SetRect((UIWnd *)(v4 + 1"
-      }
-     ]
-    },
-    {
-     "start": "0x77c",
-     "end": "0xf38",
-     "bytes": 1980,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "ComposeUI_ProcessChildItemint_int_004a3730.json",
-       "range": [
-        "0x0",
-        "0xebd38"
-       ],
-       "snippet": "= arg0;   if ( arg0 <= 5 )   {     v4 = (char *)this + 3788 * arg0;     UIWnd::SetRect((UIWnd *)(v4 + 1"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "cls": "ScriptSystemData",
    "size": 4128,
-   "hole_bytes": 2008,
+   "hole_bytes": 1908,
    "arena_bytes": 0,
-   "true_bytes": 2008,
+   "true_bytes": 1908,
    "holes": [
     {
      "start": "0x630",
@@ -6044,8 +5306,8 @@
     },
     {
      "start": "0xe68",
-     "end": "0xef4",
-     "bytes": 140,
+     "end": "0xe94",
+     "bytes": 44,
      "kind": "true",
      "reason": "no_decomp_entry"
     },
@@ -6114,8 +5376,8 @@
     },
     {
      "start": "0xf9c",
-     "end": "0xfa4",
-     "bytes": 8,
+     "end": "0xfa0",
+     "bytes": 4,
      "kind": "true",
      "reason": "no_decomp_entry"
     },
@@ -6139,81 +5401,6 @@
      "bytes": 8,
      "kind": "true",
      "reason": "no_decomp_entry"
-    }
-   ]
-  },
-  {
-   "cls": "UIBigMap",
-   "size": 10248,
-   "hole_bytes": 1936,
-   "arena_bytes": 0,
-   "true_bytes": 1936,
-   "holes": [
-    {
-     "start": "0x200",
-     "end": "0x208",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "UIBigMap_SetEntryVisibleint_uchar_00492e10.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "ndex;   if ( nIndex <= 5 )   {     v4 = (char *)this + 9980 * nIndex;     (**((void (__thiscall ***)(in"
-      },
-      {
-       "file": "UIBigMap_ProcessChildItemint_int_004929e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "= arg0;   if ( arg0 <= 5 )   {     v4 = (char *)this + 9980 * arg0;     UIWnd::SetRect((UIWnd *)(v4 + 1"
-      },
-      {
-       "file": "UIBigMap_UpdateNPCAnimationsint_int_00497450.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "v3; // esi   int result; // eax    v3 = (char *)this + 9980 * nVal;   NPC::UpdateAnim((NPC *)(v3 + 1546"
-      }
-     ]
-    },
-    {
-     "start": "0x2080",
-     "end": "0x2808",
-     "bytes": 1928,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "UIBigMap_SetEntryVisibleint_uchar_00492e10.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "ndex;   if ( nIndex <= 5 )   {     v4 = (char *)this + 9980 * nIndex;     (**((void (__thiscall ***)(in"
-      },
-      {
-       "file": "UIBigMap_ProcessChildItemint_int_004929e0.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "= arg0;   if ( arg0 <= 5 )   {     v4 = (char *)this + 9980 * arg0;     UIWnd::SetRect((UIWnd *)(v4 + 1"
-      },
-      {
-       "file": "UIBigMap_UpdateNPCAnimationsint_int_00497450.json",
-       "range": [
-        "0x0",
-        "0x26d508"
-       ],
-       "snippet": "v3; // esi   int result; // eax    v3 = (char *)this + 9980 * nVal;   NPC::UpdateAnim((NPC *)(v3 + 1546"
-      }
-     ]
     }
    ]
   },
@@ -6655,110 +5842,429 @@
    ]
   },
   {
-   "cls": "UIRoleSelectDialog",
-   "size": 2292,
-   "hole_bytes": 1420,
+   "cls": "CCBRoleState",
+   "size": 20568,
+   "hole_bytes": 1218,
    "arena_bytes": 0,
-   "true_bytes": 1420,
+   "true_bytes": 1218,
    "holes": [
     {
-     "start": "0x24c",
-     "end": "0x254",
-     "bytes": 8,
+     "start": "0x98",
+     "end": "0x9c",
+     "bytes": 4,
      "kind": "true",
-     "reason": "class_has_stride_write(保守)",
+     "reason": "variable_stride_write",
      "evidence": [
       {
-       "file": "UIRoleSelectDialog_Updateint_int_00529e40.json",
+       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
        "range": "class-level",
-       "snippet": "+ 180.0;         v27[40] = v38;         *((_BYTE *)v27 + 172) = 0;         *((_BYTE *)&this->m_list + v"
+       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
+      },
+      {
+       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
+      },
+      {
+       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
       }
      ]
     },
     {
-     "start": "0x360",
-     "end": "0x820",
-     "bytes": 1216,
-     "kind": "true",
-     "reason": "class_has_stride_write(保守)",
-     "evidence": [
-      {
-       "file": "UIRoleSelectDialog_Updateint_int_00529e40.json",
-       "range": "class-level",
-       "snippet": "+ 180.0;         v27[40] = v38;         *((_BYTE *)v27 + 172) = 0;         *((_BYTE *)&this->m_list + v"
-      }
-     ]
-    },
-    {
-     "start": "0x830",
-     "end": "0x8f4",
-     "bytes": 196,
-     "kind": "true",
-     "reason": "class_has_stride_write(保守)",
-     "evidence": [
-      {
-       "file": "UIRoleSelectDialog_Updateint_int_00529e40.json",
-       "range": "class-level",
-       "snippet": "+ 180.0;         v27[40] = v38;         *((_BYTE *)v27 + 172) = 0;         *((_BYTE *)&this->m_list + v"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "cls": "ChoseCompose",
-   "size": 3770,
-   "hole_bytes": 1314,
-   "arena_bytes": 0,
-   "true_bytes": 1314,
-   "holes": [
-    {
-     "start": "0x2e0",
-     "end": "0x2e8",
+     "start": "0x110",
+     "end": "0x118",
      "bytes": 8,
      "kind": "true",
      "reason": "variable_stride_write",
      "evidence": [
       {
-       "file": "ChoseCompose_LayoutItemsint_int_int_int_int_00455570.json",
-       "range": [
-        "0x0",
-        "0xdda1c"
-       ],
-       "snippet": "]; // [esp+5Ch] [ebp-10h] BYREF    v6 = (char *)this + 3560 * arg0;   UIWnd::SetRect((UIWnd *)(v6 + 908"
+       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
+       "range": "class-level",
+       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
       },
       {
-       "file": "ChoseCompose_LayoutItemint_int_int_int_int_004b19e0.json",
+       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
        "range": [
         "0x0",
-        "0xdda1c"
+        "0x37888"
        ],
-       "snippet": "]; // [esp+5Ch] [ebp-10h] BYREF    v6 = (char *)this + 3560 * arg0;   UIWnd::SetRect((UIWnd *)(v6 + 156"
+       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
+      },
+      {
+       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
       }
      ]
     },
     {
-     "start": "0x9a0",
-     "end": "0xeba",
-     "bytes": 1306,
+     "start": "0x11c",
+     "end": "0x120",
+     "bytes": 4,
      "kind": "true",
      "reason": "variable_stride_write",
      "evidence": [
       {
-       "file": "ChoseCompose_LayoutItemsint_int_int_int_int_00455570.json",
-       "range": [
-        "0x0",
-        "0xdda1c"
-       ],
-       "snippet": "]; // [esp+5Ch] [ebp-10h] BYREF    v6 = (char *)this + 3560 * arg0;   UIWnd::SetRect((UIWnd *)(v6 + 908"
+       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
+       "range": "class-level",
+       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
       },
       {
-       "file": "ChoseCompose_LayoutItemint_int_int_int_int_004b19e0.json",
+       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
        "range": [
         "0x0",
-        "0xdda1c"
+        "0x37888"
        ],
-       "snippet": "]; // [esp+5Ch] [ebp-10h] BYREF    v6 = (char *)this + 3560 * arg0;   UIWnd::SetRect((UIWnd *)(v6 + 156"
+       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
+      },
+      {
+       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
+      }
+     ]
+    },
+    {
+     "start": "0x1bf0",
+     "end": "0x1dfc",
+     "bytes": 524,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
+       "range": "class-level",
+       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
+      },
+      {
+       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
+      },
+      {
+       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
+      }
+     ]
+    },
+    {
+     "start": "0x2871",
+     "end": "0x287c",
+     "bytes": 11,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
+       "range": "class-level",
+       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
+      },
+      {
+       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
+      },
+      {
+       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
+      }
+     ]
+    },
+    {
+     "start": "0x48a0",
+     "end": "0x48a8",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
+       "range": "class-level",
+       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
+      },
+      {
+       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
+      },
+      {
+       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
+      }
+     ]
+    },
+    {
+     "start": "0x48fc",
+     "end": "0x490c",
+     "bytes": 16,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
+       "range": "class-level",
+       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
+      },
+      {
+       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
+      },
+      {
+       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
+      }
+     ]
+    },
+    {
+     "start": "0x4924",
+     "end": "0x492c",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
+       "range": "class-level",
+       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
+      },
+      {
+       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
+      },
+      {
+       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
+      }
+     ]
+    },
+    {
+     "start": "0x4930",
+     "end": "0x4939",
+     "bytes": 9,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
+       "range": "class-level",
+       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
+      },
+      {
+       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
+      },
+      {
+       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
+      }
+     ]
+    },
+    {
+     "start": "0x4940",
+     "end": "0x495c",
+     "bytes": 28,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
+       "range": "class-level",
+       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
+      },
+      {
+       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
+      },
+      {
+       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
+      }
+     ]
+    },
+    {
+     "start": "0x4990",
+     "end": "0x4a70",
+     "bytes": 224,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
+       "range": "class-level",
+       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
+      },
+      {
+       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
+      },
+      {
+       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
+      }
+     ]
+    },
+    {
+     "start": "0x4cd4",
+     "end": "0x4d74",
+     "bytes": 160,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
+       "range": "class-level",
+       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
+      },
+      {
+       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
+      },
+      {
+       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
+      }
+     ]
+    },
+    {
+     "start": "0x4d78",
+     "end": "0x4db8",
+     "bytes": 64,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
+       "range": "class-level",
+       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
+      },
+      {
+       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
+      },
+      {
+       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
+      }
+     ]
+    },
+    {
+     "start": "0x4dca",
+     "end": "0x4e60",
+     "bytes": 150,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
+       "range": "class-level",
+       "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
+      },
+      {
+       "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
+      },
+      {
+       "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
+       "range": [
+        "0x0",
+        "0x37888"
+       ],
+       "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
       }
      ]
     }
@@ -6803,66 +6309,6 @@
      "start": "0x6dc",
      "end": "0x6ec",
      "bytes": 16,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
-    }
-   ]
-  },
-  {
-   "cls": "UIRoleSelect",
-   "size": 1488,
-   "hole_bytes": 1208,
-   "arena_bytes": 0,
-   "true_bytes": 1208,
-   "holes": [
-    {
-     "start": "0x0",
-     "end": "0x48",
-     "bytes": 72,
-     "kind": "true",
-     "reason": "class_has_stride_write(保守)",
-     "evidence": [
-      {
-       "file": "UIRoleSelect_SetBytechar_004a1530.json",
-       "range": "class-level",
-       "snippet": "+ 644) = 0;   }   ++g_nUILayoutFlags;   *((_DWORD *)this + 17) = 1;   LOBYTE(this->m_bk.m_currect.left) "
-      }
-     ]
-    },
-    {
-     "start": "0xa0",
-     "end": "0x510",
-     "bytes": 1136,
-     "kind": "true",
-     "reason": "class_has_stride_write(保守)",
-     "evidence": [
-      {
-       "file": "UIRoleSelect_SetBytechar_004a1530.json",
-       "range": "class-level",
-       "snippet": "+ 644) = 0;   }   ++g_nUILayoutFlags;   *((_DWORD *)this + 17) = 1;   LOBYTE(this->m_bk.m_currect.left) "
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "cls": "UICoverFrm",
-   "size": 12956,
-   "hole_bytes": 1048,
-   "arena_bytes": 0,
-   "true_bytes": 1048,
-   "holes": [
-    {
-     "start": "0x58",
-     "end": "0x46c",
-     "bytes": 1044,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
-    },
-    {
-     "start": "0x5d4",
-     "end": "0x5d8",
-     "bytes": 4,
      "kind": "true",
      "reason": "no_object_zero_fill"
     }
@@ -7986,239 +7432,6 @@
    ]
   },
   {
-   "cls": "PalScript",
-   "size": 2176,
-   "hole_bytes": 551,
-   "arena_bytes": 0,
-   "true_bytes": 551,
-   "holes": [
-    {
-     "start": "0xb4",
-     "end": "0xc4",
-     "bytes": 16,
-     "kind": "true",
-     "reason": "class_has_stride_write(保守)",
-     "evidence": [
-      {
-       "file": "PalScript_Op_Quakevoid_00436e10.json",
-       "range": "class-level",
-       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
-      }
-     ]
-    },
-    {
-     "start": "0xcc",
-     "end": "0xd4",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "class_has_stride_write(保守)",
-     "evidence": [
-      {
-       "file": "PalScript_Op_Quakevoid_00436e10.json",
-       "range": "class-level",
-       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
-      }
-     ]
-    },
-    {
-     "start": "0xe0",
-     "end": "0xec",
-     "bytes": 12,
-     "kind": "true",
-     "reason": "class_has_stride_write(保守)",
-     "evidence": [
-      {
-       "file": "PalScript_Op_Quakevoid_00436e10.json",
-       "range": "class-level",
-       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
-      }
-     ]
-    },
-    {
-     "start": "0xf1",
-     "end": "0xf4",
-     "bytes": 3,
-     "kind": "true",
-     "reason": "class_has_stride_write(保守)",
-     "evidence": [
-      {
-       "file": "PalScript_Op_Quakevoid_00436e10.json",
-       "range": "class-level",
-       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
-      }
-     ]
-    },
-    {
-     "start": "0x120",
-     "end": "0x124",
-     "bytes": 4,
-     "kind": "true",
-     "reason": "class_has_stride_write(保守)",
-     "evidence": [
-      {
-       "file": "PalScript_Op_Quakevoid_00436e10.json",
-       "range": "class-level",
-       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
-      }
-     ]
-    },
-    {
-     "start": "0x12c",
-     "end": "0x138",
-     "bytes": 12,
-     "kind": "true",
-     "reason": "class_has_stride_write(保守)",
-     "evidence": [
-      {
-       "file": "PalScript_Op_Quakevoid_00436e10.json",
-       "range": "class-level",
-       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
-      }
-     ]
-    },
-    {
-     "start": "0x13c",
-     "end": "0x14c",
-     "bytes": 16,
-     "kind": "true",
-     "reason": "class_has_stride_write(保守)",
-     "evidence": [
-      {
-       "file": "PalScript_Op_Quakevoid_00436e10.json",
-       "range": "class-level",
-       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
-      }
-     ]
-    },
-    {
-     "start": "0x150",
-     "end": "0x160",
-     "bytes": 16,
-     "kind": "true",
-     "reason": "class_has_stride_write(保守)",
-     "evidence": [
-      {
-       "file": "PalScript_Op_Quakevoid_00436e10.json",
-       "range": "class-level",
-       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
-      }
-     ]
-    },
-    {
-     "start": "0x164",
-     "end": "0x170",
-     "bytes": 12,
-     "kind": "true",
-     "reason": "class_has_stride_write(保守)",
-     "evidence": [
-      {
-       "file": "PalScript_Op_Quakevoid_00436e10.json",
-       "range": "class-level",
-       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
-      }
-     ]
-    },
-    {
-     "start": "0x180",
-     "end": "0x18c",
-     "bytes": 12,
-     "kind": "true",
-     "reason": "class_has_stride_write(保守)",
-     "evidence": [
-      {
-       "file": "PalScript_Op_Quakevoid_00436e10.json",
-       "range": "class-level",
-       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
-      }
-     ]
-    },
-    {
-     "start": "0x50c",
-     "end": "0x510",
-     "bytes": 4,
-     "kind": "true",
-     "reason": "class_has_stride_write(保守)",
-     "evidence": [
-      {
-       "file": "PalScript_Op_Quakevoid_00436e10.json",
-       "range": "class-level",
-       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
-      }
-     ]
-    },
-    {
-     "start": "0x5b8",
-     "end": "0x614",
-     "bytes": 92,
-     "kind": "true",
-     "reason": "class_has_stride_write(保守)",
-     "evidence": [
-      {
-       "file": "PalScript_Op_Quakevoid_00436e10.json",
-       "range": "class-level",
-       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
-      }
-     ]
-    },
-    {
-     "start": "0x718",
-     "end": "0x728",
-     "bytes": 16,
-     "kind": "true",
-     "reason": "class_has_stride_write(保守)",
-     "evidence": [
-      {
-       "file": "PalScript_Op_Quakevoid_00436e10.json",
-       "range": "class-level",
-       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
-      }
-     ]
-    },
-    {
-     "start": "0x72c",
-     "end": "0x734",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "class_has_stride_write(保守)",
-     "evidence": [
-      {
-       "file": "PalScript_Op_Quakevoid_00436e10.json",
-       "range": "class-level",
-       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
-      }
-     ]
-    },
-    {
-     "start": "0x738",
-     "end": "0x764",
-     "bytes": 44,
-     "kind": "true",
-     "reason": "class_has_stride_write(保守)",
-     "evidence": [
-      {
-       "file": "PalScript_Op_Quakevoid_00436e10.json",
-       "range": "class-level",
-       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
-      }
-     ]
-    },
-    {
-     "start": "0x76c",
-     "end": "0x880",
-     "bytes": 276,
-     "kind": "true",
-     "reason": "class_has_stride_write(保守)",
-     "evidence": [
-      {
-       "file": "PalScript_Op_Quakevoid_00436e10.json",
-       "range": "class-level",
-       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "cls": "UICamera",
    "size": 636,
    "hole_bytes": 508,
@@ -8392,26 +7605,191 @@
    ]
   },
   {
-   "cls": "UISceneFrm",
-   "size": 3288,
-   "hole_bytes": 424,
+   "cls": "PalScript",
+   "size": 2176,
+   "hole_bytes": 467,
    "arena_bytes": 0,
-   "true_bytes": 424,
+   "true_bytes": 467,
    "holes": [
     {
-     "start": "0xb30",
-     "end": "0xcd8",
-     "bytes": 424,
+     "start": "0xbc",
+     "end": "0xc0",
+     "bytes": 4,
      "kind": "true",
-     "reason": "variable_stride_write",
+     "reason": "class_has_stride_write(保守)",
      "evidence": [
       {
-       "file": "UISceneFrm_LoadOverlayTexturevoid_00535930.json",
-       "range": [
-        "0x0",
-        "0x1fe04"
-       ],
-       "snippet": " [ebp+4h]    if ( v6 < 6 )   {     v2 = (char *)this + 512 * v6;     HIDWORD(v3) = v2 + 268;     LODWO"
+       "file": "PalScript_Op_Quakevoid_00436e10.json",
+       "range": "class-level",
+       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
+      }
+     ]
+    },
+    {
+     "start": "0xcc",
+     "end": "0xd0",
+     "bytes": 4,
+     "kind": "true",
+     "reason": "class_has_stride_write(保守)",
+     "evidence": [
+      {
+       "file": "PalScript_Op_Quakevoid_00436e10.json",
+       "range": "class-level",
+       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
+      }
+     ]
+    },
+    {
+     "start": "0xf1",
+     "end": "0xf4",
+     "bytes": 3,
+     "kind": "true",
+     "reason": "class_has_stride_write(保守)",
+     "evidence": [
+      {
+       "file": "PalScript_Op_Quakevoid_00436e10.json",
+       "range": "class-level",
+       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
+      }
+     ]
+    },
+    {
+     "start": "0x12c",
+     "end": "0x130",
+     "bytes": 4,
+     "kind": "true",
+     "reason": "class_has_stride_write(保守)",
+     "evidence": [
+      {
+       "file": "PalScript_Op_Quakevoid_00436e10.json",
+       "range": "class-level",
+       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
+      }
+     ]
+    },
+    {
+     "start": "0x13c",
+     "end": "0x140",
+     "bytes": 4,
+     "kind": "true",
+     "reason": "class_has_stride_write(保守)",
+     "evidence": [
+      {
+       "file": "PalScript_Op_Quakevoid_00436e10.json",
+       "range": "class-level",
+       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
+      }
+     ]
+    },
+    {
+     "start": "0x15c",
+     "end": "0x160",
+     "bytes": 4,
+     "kind": "true",
+     "reason": "class_has_stride_write(保守)",
+     "evidence": [
+      {
+       "file": "PalScript_Op_Quakevoid_00436e10.json",
+       "range": "class-level",
+       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
+      }
+     ]
+    },
+    {
+     "start": "0x16c",
+     "end": "0x170",
+     "bytes": 4,
+     "kind": "true",
+     "reason": "class_has_stride_write(保守)",
+     "evidence": [
+      {
+       "file": "PalScript_Op_Quakevoid_00436e10.json",
+       "range": "class-level",
+       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
+      }
+     ]
+    },
+    {
+     "start": "0x50c",
+     "end": "0x510",
+     "bytes": 4,
+     "kind": "true",
+     "reason": "class_has_stride_write(保守)",
+     "evidence": [
+      {
+       "file": "PalScript_Op_Quakevoid_00436e10.json",
+       "range": "class-level",
+       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
+      }
+     ]
+    },
+    {
+     "start": "0x5b8",
+     "end": "0x614",
+     "bytes": 92,
+     "kind": "true",
+     "reason": "class_has_stride_write(保守)",
+     "evidence": [
+      {
+       "file": "PalScript_Op_Quakevoid_00436e10.json",
+       "range": "class-level",
+       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
+      }
+     ]
+    },
+    {
+     "start": "0x718",
+     "end": "0x728",
+     "bytes": 16,
+     "kind": "true",
+     "reason": "class_has_stride_write(保守)",
+     "evidence": [
+      {
+       "file": "PalScript_Op_Quakevoid_00436e10.json",
+       "range": "class-level",
+       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
+      }
+     ]
+    },
+    {
+     "start": "0x72c",
+     "end": "0x734",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "class_has_stride_write(保守)",
+     "evidence": [
+      {
+       "file": "PalScript_Op_Quakevoid_00436e10.json",
+       "range": "class-level",
+       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
+      }
+     ]
+    },
+    {
+     "start": "0x738",
+     "end": "0x764",
+     "bytes": 44,
+     "kind": "true",
+     "reason": "class_has_stride_write(保守)",
+     "evidence": [
+      {
+       "file": "PalScript_Op_Quakevoid_00436e10.json",
+       "range": "class-level",
+       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
+      }
+     ]
+    },
+    {
+     "start": "0x76c",
+     "end": "0x880",
+     "bytes": 276,
+     "kind": "true",
+     "reason": "class_has_stride_write(保守)",
+     "evidence": [
+      {
+       "file": "PalScript_Op_Quakevoid_00436e10.json",
+       "range": "class-level",
+       "snippet": "     {         if ( v5 == 1 )           *((_DWORD *)String + 1) = 2;       }       else       {         *"
       }
      ]
     }
@@ -9341,9 +8719,9 @@
   {
    "cls": "tagRoleSystemData",
    "size": 404,
-   "hole_bytes": 340,
+   "hole_bytes": 336,
    "arena_bytes": 0,
-   "true_bytes": 340,
+   "true_bytes": 336,
    "holes": [
     {
      "start": "0x4",
@@ -9424,8 +8802,15 @@
     },
     {
      "start": "0x11c",
+     "end": "0x12c",
+     "bytes": 16,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    },
+    {
+     "start": "0x130",
      "end": "0x154",
-     "bytes": 56,
+     "bytes": 36,
      "kind": "true",
      "reason": "no_decomp_entry"
     },
@@ -9453,11 +8838,132 @@
    ]
   },
   {
+   "cls": "TextureLib",
+   "size": 532,
+   "hole_bytes": 334,
+   "arena_bytes": 0,
+   "true_bytes": 334,
+   "holes": [
+    {
+     "start": "0x4",
+     "end": "0xc",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    },
+    {
+     "start": "0x10",
+     "end": "0x20",
+     "bytes": 16,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    },
+    {
+     "start": "0x28",
+     "end": "0x30",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    },
+    {
+     "start": "0x38",
+     "end": "0x3c",
+     "bytes": 4,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    },
+    {
+     "start": "0x51",
+     "end": "0x7f",
+     "bytes": 46,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    },
+    {
+     "start": "0xa0",
+     "end": "0xb8",
+     "bytes": 24,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    },
+    {
+     "start": "0xc0",
+     "end": "0xcc",
+     "bytes": 12,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    },
+    {
+     "start": "0x104",
+     "end": "0x130",
+     "bytes": 44,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    },
+    {
+     "start": "0x134",
+     "end": "0x14c",
+     "bytes": 24,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    },
+    {
+     "start": "0x154",
+     "end": "0x158",
+     "bytes": 4,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    },
+    {
+     "start": "0x15c",
+     "end": "0x180",
+     "bytes": 36,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    },
+    {
+     "start": "0x188",
+     "end": "0x198",
+     "bytes": 16,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    },
+    {
+     "start": "0x1a4",
+     "end": "0x1a8",
+     "bytes": 4,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    },
+    {
+     "start": "0x1ac",
+     "end": "0x1cc",
+     "bytes": 32,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    },
+    {
+     "start": "0x1d0",
+     "end": "0x1e8",
+     "bytes": 24,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    },
+    {
+     "start": "0x1ec",
+     "end": "0x20c",
+     "bytes": 32,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    }
+   ]
+  },
+  {
    "cls": "Camera",
    "size": 544,
-   "hole_bytes": 336,
+   "hole_bytes": 332,
    "arena_bytes": 0,
-   "true_bytes": 336,
+   "true_bytes": 332,
    "holes": [
     {
      "start": "0x50",
@@ -9643,8 +9149,8 @@
     },
     {
      "start": "0x198",
-     "end": "0x220",
-     "bytes": 136,
+     "end": "0x1a4",
+     "bytes": 12,
      "kind": "true",
      "reason": "class_has_stride_write(保守)",
      "evidence": [
@@ -9654,178 +9160,20 @@
        "snippet": "= 1;       *(float *)pBounds = x;       *((float *)pBounds + 1) = y;       *((float *)pBounds + 2) = z;  "
       }
      ]
-    }
-   ]
-  },
-  {
-   "cls": "TextureLib",
-   "size": 532,
-   "hole_bytes": 334,
-   "arena_bytes": 0,
-   "true_bytes": 334,
-   "holes": [
-    {
-     "start": "0x4",
-     "end": "0xc",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
     },
     {
-     "start": "0x10",
-     "end": "0x20",
-     "bytes": 16,
+     "start": "0x1a8",
+     "end": "0x220",
+     "bytes": 120,
      "kind": "true",
-     "reason": "no_object_zero_fill"
-    },
-    {
-     "start": "0x28",
-     "end": "0x30",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
-    },
-    {
-     "start": "0x38",
-     "end": "0x3c",
-     "bytes": 4,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
-    },
-    {
-     "start": "0x51",
-     "end": "0x7f",
-     "bytes": 46,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
-    },
-    {
-     "start": "0xa0",
-     "end": "0xb8",
-     "bytes": 24,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
-    },
-    {
-     "start": "0xc0",
-     "end": "0xcc",
-     "bytes": 12,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
-    },
-    {
-     "start": "0x104",
-     "end": "0x130",
-     "bytes": 44,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
-    },
-    {
-     "start": "0x134",
-     "end": "0x14c",
-     "bytes": 24,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
-    },
-    {
-     "start": "0x154",
-     "end": "0x158",
-     "bytes": 4,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
-    },
-    {
-     "start": "0x15c",
-     "end": "0x180",
-     "bytes": 36,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
-    },
-    {
-     "start": "0x188",
-     "end": "0x198",
-     "bytes": 16,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
-    },
-    {
-     "start": "0x1a4",
-     "end": "0x1a8",
-     "bytes": 4,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
-    },
-    {
-     "start": "0x1ac",
-     "end": "0x1cc",
-     "bytes": 32,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
-    },
-    {
-     "start": "0x1d0",
-     "end": "0x1e8",
-     "bytes": 24,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
-    },
-    {
-     "start": "0x1ec",
-     "end": "0x20c",
-     "bytes": 32,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
-    }
-   ]
-  },
-  {
-   "cls": "ArcSceneMonster",
-   "size": 352,
-   "hole_bytes": 308,
-   "arena_bytes": 0,
-   "true_bytes": 308,
-   "holes": [
-    {
-     "start": "0x8",
-     "end": "0xa4",
-     "bytes": 156,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
-    },
-    {
-     "start": "0xac",
-     "end": "0xb4",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
-    },
-    {
-     "start": "0xb8",
-     "end": "0xec",
-     "bytes": 52,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
-    },
-    {
-     "start": "0xf0",
-     "end": "0x130",
-     "bytes": 64,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
-    },
-    {
-     "start": "0x134",
-     "end": "0x13c",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
-    },
-    {
-     "start": "0x148",
-     "end": "0x15c",
-     "bytes": 20,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
+     "reason": "class_has_stride_write(保守)",
+     "evidence": [
+      {
+       "file": "Camera_CheckCollision1float_void_float_0041e7d0.json",
+       "range": "class-level",
+       "snippet": "= 1;       *(float *)pBounds = x;       *((float *)pBounds + 1) = y;       *((float *)pBounds + 2) = z;  "
+      }
+     ]
     }
    ]
   },
@@ -9842,81 +9190,6 @@
      "bytes": 290,
      "kind": "true",
      "reason": "no_decomp_entry"
-    }
-   ]
-  },
-  {
-   "cls": "CCBUIPanel",
-   "size": 22112,
-   "hole_bytes": 284,
-   "arena_bytes": 0,
-   "true_bytes": 284,
-   "holes": [
-    {
-     "start": "0x58",
-     "end": "0x168",
-     "bytes": 272,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "CCBUIPanel_InitScrollStatevoid_004a3ec0.json",
-       "range": [
-        "0x0",
-        "0xebd38"
-       ],
-       "snippet": "    UIListBox::GetCurSel((CCBUIPanel *)((char *)this + 3788 * v2 + 155748));       UIListBox::GetCurSel"
-      },
-      {
-       "file": "CCBUIPanel_InitScrollStatevoid_004a3ec0.json",
-       "range": [
-        "0x0",
-        "0xebd38"
-       ],
-       "snippet": "    UIListBox::GetCurSel((CCBUIPanel *)((char *)this + 3788 * this->m_rcPanel[6] + 156844));       UILi"
-      },
-      {
-       "file": "CCBUIPanel_InitScrollStatevoid_004a3ec0.json",
-       "range": [
-        "0x0",
-        "0xebd38"
-       ],
-       "snippet": "    UIListBox::GetCurSel((CCBUIPanel *)((char *)this + 3788 * this->m_rcPanel[6] + 156296));       spri"
-      }
-     ]
-    },
-    {
-     "start": "0x5654",
-     "end": "0x5660",
-     "bytes": 12,
-     "kind": "true",
-     "reason": "variable_stride_write",
-     "evidence": [
-      {
-       "file": "CCBUIPanel_InitScrollStatevoid_004a3ec0.json",
-       "range": [
-        "0x0",
-        "0xebd38"
-       ],
-       "snippet": "    UIListBox::GetCurSel((CCBUIPanel *)((char *)this + 3788 * v2 + 155748));       UIListBox::GetCurSel"
-      },
-      {
-       "file": "CCBUIPanel_InitScrollStatevoid_004a3ec0.json",
-       "range": [
-        "0x0",
-        "0xebd38"
-       ],
-       "snippet": "    UIListBox::GetCurSel((CCBUIPanel *)((char *)this + 3788 * this->m_rcPanel[6] + 156844));       UILi"
-      },
-      {
-       "file": "CCBUIPanel_InitScrollStatevoid_004a3ec0.json",
-       "range": [
-        "0x0",
-        "0xebd38"
-       ],
-       "snippet": "    UIListBox::GetCurSel((CCBUIPanel *)((char *)this + 3788 * this->m_rcPanel[6] + 156296));       spri"
-      }
-     ]
     }
    ]
   },
@@ -9953,11 +9226,27 @@
    ]
   },
   {
+   "cls": "st_Manager",
+   "size": 244,
+   "hole_bytes": 242,
+   "arena_bytes": 0,
+   "true_bytes": 242,
+   "holes": [
+    {
+     "start": "0x2",
+     "end": "0xf4",
+     "bytes": 242,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    }
+   ]
+  },
+  {
    "cls": "Actor",
    "size": 820,
-   "hole_bytes": 249,
+   "hole_bytes": 233,
    "arena_bytes": 0,
-   "true_bytes": 249,
+   "true_bytes": 233,
    "holes": [
     {
      "start": "0x68",
@@ -10199,8 +9488,36 @@
     },
     {
      "start": "0x2d8",
+     "end": "0x2e4",
+     "bytes": 12,
+     "kind": "true",
+     "reason": "class_has_stride_write(保守)",
+     "evidence": [
+      {
+       "file": "Actor_ProcessActorFramevoid_00536560.json",
+       "range": "class-level",
+       "snippet": "operator new(0xCu);   if ( v2 )   {     *((_BYTE *)v2 + 8) = 0;     v2[1] = 0;     *v2 = 0;   }   el"
+      }
+     ]
+    },
+    {
+     "start": "0x2f1",
+     "end": "0x300",
+     "bytes": 15,
+     "kind": "true",
+     "reason": "class_has_stride_write(保守)",
+     "evidence": [
+      {
+       "file": "Actor_ProcessActorFramevoid_00536560.json",
+       "range": "class-level",
+       "snippet": "operator new(0xCu);   if ( v2 )   {     *((_BYTE *)v2 + 8) = 0;     v2[1] = 0;     *v2 = 0;   }   el"
+      }
+     ]
+    },
+    {
+     "start": "0x303",
      "end": "0x305",
-     "bytes": 45,
+     "bytes": 2,
      "kind": "true",
      "reason": "class_has_stride_write(保守)",
      "evidence": [
@@ -10242,22 +9559,6 @@
    ]
   },
   {
-   "cls": "st_Manager",
-   "size": 244,
-   "hole_bytes": 242,
-   "arena_bytes": 0,
-   "true_bytes": 242,
-   "holes": [
-    {
-     "start": "0x2",
-     "end": "0xf4",
-     "bytes": 242,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    }
-   ]
-  },
-  {
    "cls": "RoleAtt",
    "size": 852,
    "hole_bytes": 214,
@@ -10270,6 +9571,43 @@
      "bytes": 214,
      "kind": "true",
      "reason": "no_object_zero_fill"
+    }
+   ]
+  },
+  {
+   "cls": "UIRoleSelectDialog",
+   "size": 2292,
+   "hole_bytes": 204,
+   "arena_bytes": 0,
+   "true_bytes": 204,
+   "holes": [
+    {
+     "start": "0x24c",
+     "end": "0x254",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "class_has_stride_write(保守)",
+     "evidence": [
+      {
+       "file": "UIRoleSelectDialog_Updateint_int_00529e40.json",
+       "range": "class-level",
+       "snippet": "+ 180.0;         v27[40] = v38;         *((_BYTE *)v27 + 172) = 0;         this->m_aRoleSelectSlotRecor"
+      }
+     ]
+    },
+    {
+     "start": "0x830",
+     "end": "0x8f4",
+     "bytes": 196,
+     "kind": "true",
+     "reason": "class_has_stride_write(保守)",
+     "evidence": [
+      {
+       "file": "UIRoleSelectDialog_Updateint_int_00529e40.json",
+       "range": "class-level",
+       "snippet": "+ 180.0;         v27[40] = v38;         *((_BYTE *)v27 + 172) = 0;         this->m_aRoleSelectSlotRecor"
+      }
+     ]
     }
    ]
   },
@@ -10462,6 +9800,50 @@
    ]
   },
   {
+   "cls": "ArcSceneMonster",
+   "size": 352,
+   "hole_bytes": 152,
+   "arena_bytes": 0,
+   "true_bytes": 152,
+   "holes": [
+    {
+     "start": "0xac",
+     "end": "0xb4",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    },
+    {
+     "start": "0xb8",
+     "end": "0xec",
+     "bytes": 52,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    },
+    {
+     "start": "0xf0",
+     "end": "0x130",
+     "bytes": 64,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    },
+    {
+     "start": "0x134",
+     "end": "0x13c",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    },
+    {
+     "start": "0x148",
+     "end": "0x15c",
+     "bytes": 20,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    }
+   ]
+  },
+  {
    "cls": "tagScriptPtrQuad",
    "size": 164,
    "hole_bytes": 148,
@@ -10628,9 +10010,9 @@
   {
    "cls": "UIScene",
    "size": 344,
-   "hole_bytes": 134,
+   "hole_bytes": 130,
    "arena_bytes": 0,
-   "true_bytes": 134,
+   "true_bytes": 130,
    "holes": [
     {
      "start": "0xca",
@@ -10648,8 +10030,22 @@
     },
     {
      "start": "0xd4",
+     "end": "0xdc",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "class_has_stride_write(保守)",
+     "evidence": [
+      {
+       "file": "UIScene_InitScriptSceneint_00524230.json",
+       "range": "class-level",
+       "snippet": "  this);   UIScene::SetShow((UIScene *)((char *)this + 1120), 0);   AllocObject(&this[3].m_nSc"
+      }
+     ]
+    },
+    {
+     "start": "0xe0",
      "end": "0x158",
-     "bytes": 132,
+     "bytes": 120,
      "kind": "true",
      "reason": "class_has_stride_write(保守)",
      "evidence": [
@@ -10744,42 +10140,12 @@
    ]
   },
   {
-   "cls": "ScreenEffectNode",
-   "size": 220,
-   "hole_bytes": 104,
-   "arena_bytes": 0,
-   "true_bytes": 104,
-   "holes": [
-    {
-     "start": "0x64",
-     "end": "0xa0",
-     "bytes": 60,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
-    },
-    {
-     "start": "0xb0",
-     "end": "0xdc",
-     "bytes": 44,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
-    }
-   ]
-  },
-  {
    "cls": "tagCombatTaskData",
    "size": 384,
-   "hole_bytes": 104,
+   "hole_bytes": 100,
    "arena_bytes": 0,
-   "true_bytes": 104,
+   "true_bytes": 100,
    "holes": [
-    {
-     "start": "0x8",
-     "end": "0xc",
-     "bytes": 4,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
     {
      "start": "0x2c",
      "end": "0x40",
@@ -10941,22 +10307,6 @@
      "bytes": 16,
      "kind": "true",
      "reason": "no_decomp_entry"
-    }
-   ]
-  },
-  {
-   "cls": "CCBItemWindow",
-   "size": 188,
-   "hole_bytes": 72,
-   "arena_bytes": 0,
-   "true_bytes": 72,
-   "holes": [
-    {
-     "start": "0x74",
-     "end": "0xbc",
-     "bytes": 72,
-     "kind": "true",
-     "reason": "no_object_zero_fill"
     }
    ]
   },
@@ -11131,6 +10481,22 @@
    ]
   },
   {
+   "cls": "UIRoleSelect",
+   "size": 1488,
+   "hole_bytes": 68,
+   "arena_bytes": 0,
+   "true_bytes": 68,
+   "holes": [
+    {
+     "start": "0x0",
+     "end": "0x44",
+     "bytes": 68,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    }
+   ]
+  },
+  {
    "cls": "LineupUI",
    "size": 162772,
    "hole_bytes": 66,
@@ -11201,6 +10567,22 @@
      "start": "0xac",
      "end": "0xb0",
      "bytes": 4,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    }
+   ]
+  },
+  {
+   "cls": "CCBItemWindow",
+   "size": 188,
+   "hole_bytes": 60,
+   "arena_bytes": 0,
+   "true_bytes": 60,
+   "holes": [
+    {
+     "start": "0x80",
+     "end": "0xbc",
+     "bytes": 60,
      "kind": "true",
      "reason": "no_object_zero_fill"
     }
@@ -11282,6 +10664,22 @@
    ]
   },
   {
+   "cls": "ScreenEffectNode",
+   "size": 220,
+   "hole_bytes": 60,
+   "arena_bytes": 0,
+   "true_bytes": 60,
+   "holes": [
+    {
+     "start": "0x64",
+     "end": "0xa0",
+     "bytes": 60,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    }
+   ]
+  },
+  {
    "cls": "gbActorDef",
    "size": 92,
    "hole_bytes": 56,
@@ -11292,43 +10690,6 @@
      "start": "0x20",
      "end": "0x58",
      "bytes": 56,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    }
-   ]
-  },
-  {
-   "cls": "tagStageRoleData",
-   "size": 160,
-   "hole_bytes": 56,
-   "arena_bytes": 0,
-   "true_bytes": 56,
-   "holes": [
-    {
-     "start": "0x8",
-     "end": "0x1c",
-     "bytes": 20,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x5c",
-     "end": "0x6c",
-     "bytes": 16,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x7c",
-     "end": "0x84",
-     "bytes": 8,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x90",
-     "end": "0x9c",
-     "bytes": 12,
      "kind": "true",
      "reason": "no_decomp_entry"
     }
@@ -11458,6 +10819,43 @@
    ]
   },
   {
+   "cls": "tagStageRoleData",
+   "size": 160,
+   "hole_bytes": 52,
+   "arena_bytes": 0,
+   "true_bytes": 52,
+   "holes": [
+    {
+     "start": "0x8",
+     "end": "0x1c",
+     "bytes": 20,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    },
+    {
+     "start": "0x5c",
+     "end": "0x6c",
+     "bytes": 16,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    },
+    {
+     "start": "0x80",
+     "end": "0x84",
+     "bytes": 4,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    },
+    {
+     "start": "0x90",
+     "end": "0x9c",
+     "bytes": 12,
+     "kind": "true",
+     "reason": "no_decomp_entry"
+    }
+   ]
+  },
+  {
    "cls": "CCBTaskGroup",
    "size": 2632,
    "hole_bytes": 48,
@@ -11544,6 +10942,66 @@
      "bytes": 44,
      "kind": "true",
      "reason": "no_object_zero_fill"
+    }
+   ]
+  },
+  {
+   "cls": "ComposeUI",
+   "size": 3896,
+   "hole_bytes": 40,
+   "arena_bytes": 0,
+   "true_bytes": 40,
+   "holes": [
+    {
+     "start": "0xe8",
+     "end": "0xf0",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "ComposeUI_ProcessChildItemint_int_004a3730.json",
+       "range": [
+        "0x0",
+        "0xebd38"
+       ],
+       "snippet": "= arg0;   if ( arg0 <= 5 )   {     v4 = (char *)this + 3788 * arg0;     UIWnd::SetRect((UIWnd *)(v4 + 1"
+      }
+     ]
+    },
+    {
+     "start": "0x188",
+     "end": "0x190",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "ComposeUI_ProcessChildItemint_int_004a3730.json",
+       "range": [
+        "0x0",
+        "0xebd38"
+       ],
+       "snippet": "= arg0;   if ( arg0 <= 5 )   {     v4 = (char *)this + 3788 * arg0;     UIWnd::SetRect((UIWnd *)(v4 + 1"
+      }
+     ]
+    },
+    {
+     "start": "0x358",
+     "end": "0x370",
+     "bytes": 24,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "ComposeUI_ProcessChildItemint_int_004a3730.json",
+       "range": [
+        "0x0",
+        "0xebd38"
+       ],
+       "snippet": "= arg0;   if ( arg0 <= 5 )   {     v4 = (char *)this + 3788 * arg0;     UIWnd::SetRect((UIWnd *)(v4 + 1"
+      }
+     ]
     }
    ]
   },
@@ -12416,6 +11874,40 @@
    ]
   },
   {
+   "cls": "CCBUIPanel",
+   "size": 22112,
+   "hole_bytes": 12,
+   "arena_bytes": 0,
+   "true_bytes": 12,
+   "holes": [
+    {
+     "start": "0x5654",
+     "end": "0x5660",
+     "bytes": 12,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "CCBUIPanel_InitScrollStatevoid_004a3ec0.json",
+       "range": [
+        "0x0",
+        "0xebd38"
+       ],
+       "snippet": "    UIListBox::GetCurSel((CCBUIPanel *)((char *)this + 3788 * v2 + 155748));       UIListBox::GetCurSel"
+      },
+      {
+       "file": "CCBUIPanel_InitSlotsvoid_0048a170.json",
+       "range": [
+        "0x0",
+        "0x1308e8"
+       ],
+       "snippet": "    UIListBox::GetCurSel((CCBUIPanel *)((char *)this + 4892 * v2 + 213400));       UIListBox::GetCurSel"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "cls": "PalScriptFadeInTimer",
    "size": 20,
    "hole_bytes": 12,
@@ -12558,6 +12050,40 @@
    ]
   },
   {
+   "cls": "ChoseCompose",
+   "size": 3770,
+   "hole_bytes": 8,
+   "arena_bytes": 0,
+   "true_bytes": 8,
+   "holes": [
+    {
+     "start": "0x2e0",
+     "end": "0x2e8",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "ChoseCompose_LayoutItemsint_int_int_int_int_00455570.json",
+       "range": [
+        "0x0",
+        "0xdda1c"
+       ],
+       "snippet": "]; // [esp+5Ch] [ebp-10h] BYREF    v6 = (char *)this + 3560 * arg0;   UIWnd::SetRect((UIWnd *)(v6 + 908"
+      },
+      {
+       "file": "ChoseCompose_LayoutItemint_int_int_int_int_004b19e0.json",
+       "range": [
+        "0x0",
+        "0xdda1c"
+       ],
+       "snippet": "]; // [esp+5Ch] [ebp-10h] BYREF    v6 = (char *)this + 3560 * arg0;   UIWnd::SetRect((UIWnd *)(v6 + 156"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "cls": "PARTICLEVERTEX",
    "size": 24,
    "hole_bytes": 8,
@@ -12638,6 +12164,48 @@
    ]
   },
   {
+   "cls": "UIBigMap",
+   "size": 10248,
+   "hole_bytes": 8,
+   "arena_bytes": 0,
+   "true_bytes": 8,
+   "holes": [
+    {
+     "start": "0x200",
+     "end": "0x208",
+     "bytes": 8,
+     "kind": "true",
+     "reason": "variable_stride_write",
+     "evidence": [
+      {
+       "file": "UIBigMap_SetEntryVisibleint_uchar_00492e10.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "ndex;   if ( nIndex <= 5 )   {     v4 = (char *)this + 9980 * nIndex;     (**((void (__thiscall ***)(in"
+      },
+      {
+       "file": "UIBigMap_ProcessChildItemint_int_004929e0.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "= arg0;   if ( arg0 <= 5 )   {     v4 = (char *)this + 9980 * arg0;     UIWnd::SetRect((UIWnd *)(v4 + 1"
+      },
+      {
+       "file": "UIBigMap_UpdateNPCAnimationsint_int_00497450.json",
+       "range": [
+        "0x0",
+        "0x26d508"
+       ],
+       "snippet": "v3; // esi   int result; // eax    v3 = (char *)this + 9980 * nVal;   NPC::UpdateAnim((NPC *)(v3 + 1546"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "cls": "gbCamControler",
    "size": 32,
    "hole_bytes": 8,
@@ -12664,29 +12232,6 @@
      "start": "0x0",
      "end": "0x8",
      "bytes": 8,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    }
-   ]
-  },
-  {
-   "cls": "tag17A7BData",
-   "size": 48,
-   "hole_bytes": 8,
-   "arena_bytes": 0,
-   "true_bytes": 8,
-   "holes": [
-    {
-     "start": "0x10",
-     "end": "0x14",
-     "bytes": 4,
-     "kind": "true",
-     "reason": "no_decomp_entry"
-    },
-    {
-     "start": "0x20",
-     "end": "0x24",
-     "bytes": 4,
      "kind": "true",
      "reason": "no_decomp_entry"
     }
@@ -13352,6 +12897,22 @@
    ]
   },
   {
+   "cls": "UICoverFrm",
+   "size": 12956,
+   "hole_bytes": 4,
+   "arena_bytes": 0,
+   "true_bytes": 4,
+   "holes": [
+    {
+     "start": "0x5d4",
+     "end": "0x5d8",
+     "bytes": 4,
+     "kind": "true",
+     "reason": "no_object_zero_fill"
+    }
+   ]
+  },
+  {
    "cls": "_ThrowInfo",
    "size": 16,
    "hole_bytes": 4,
@@ -13512,8 +13073,8 @@
    ]
   },
   {
-   "cls": "tagActionCommand",
-   "size": 28,
+   "cls": "tag17A7BData",
+   "size": 48,
    "hole_bytes": 4,
    "arena_bytes": 0,
    "true_bytes": 4,
@@ -13528,15 +13089,15 @@
    ]
   },
   {
-   "cls": "tagC10Data",
-   "size": 60,
+   "cls": "tagActionCommand",
+   "size": 28,
    "hole_bytes": 4,
    "arena_bytes": 0,
    "true_bytes": 4,
    "holes": [
     {
-     "start": "0x8",
-     "end": "0xc",
+     "start": "0x10",
+     "end": "0x14",
      "bytes": 4,
      "kind": "true",
      "reason": "no_decomp_entry"

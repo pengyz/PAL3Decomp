@@ -1,0 +1,2056 @@
+{
+ "generated_by": "manual analysis #512",
+ "command": "python3 - <<PY (expected_symbols - s4_baseline.rows; join probe_census/pdb/annotations)",
+ "count": 60,
+ "buckets": {
+  "unit_ok_no_virtual_dtor": 20,
+  "unit_compile_fail": 28,
+  "counterpart_paired_missing_side": 4,
+  "unit_missing": 8
+ },
+ "rows": [
+  {
+   "class_": "Actor",
+   "symbol": "??1Actor@@UAE@XZ",
+   "va": "0x004083d0",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??_GActor@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Role/Actor.cpp",
+   "unit_status": "ok",
+   "first_error": null,
+   "annotation_dtors": [
+    {
+     "addr": "0x004083d0",
+     "name": "~Actor",
+     "flags": [
+      "dtor"
+     ],
+     "role": "complete_dtor"
+    },
+    {
+     "addr": "0x0041f340",
+     "name": "~Actor",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": "scalar_deleting_dtor"
+    },
+    {
+     "addr": "0x004083b0",
+     "name": "~Actor",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    }
+   ],
+   "bucket": "unit_ok_no_virtual_dtor"
+  },
+  {
+   "class_": "Actor",
+   "symbol": "??_GActor@@UAEPAXI@Z",
+   "va": "0x0041f340",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??1Actor@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Role/Actor.cpp",
+   "unit_status": "ok",
+   "first_error": null,
+   "annotation_dtors": [
+    {
+     "addr": "0x004083d0",
+     "name": "~Actor",
+     "flags": [
+      "dtor"
+     ],
+     "role": "complete_dtor"
+    },
+    {
+     "addr": "0x0041f340",
+     "name": "~Actor",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": "scalar_deleting_dtor"
+    },
+    {
+     "addr": "0x004083b0",
+     "name": "~Actor",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    }
+   ],
+   "bucket": "unit_ok_no_virtual_dtor"
+  },
+  {
+   "class_": "CCBStage",
+   "symbol": "??1CCBStage@@UAE@XZ",
+   "va": "0x0051dda0",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??_GCCBStage@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Combat/CCBStage.cpp",
+   "unit_status": "fail",
+   "first_error": "C2100",
+   "annotation_dtors": [
+    {
+     "addr": "0x0051dd80",
+     "name": "~CCBStage",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": "scalar_deleting_dtor"
+    },
+    {
+     "addr": "0x0051dda0",
+     "name": "~CCBStage",
+     "flags": [
+      "dtor"
+     ],
+     "role": "complete_dtor"
+    },
+    {
+     "addr": "0x0051dd80",
+     "name": "~CCBStage",
+     "vtable": "0x005705d0",
+     "slot": true
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "CCBStage",
+   "symbol": "??_GCCBStage@@UAEPAXI@Z",
+   "va": "0x0051dd80",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??1CCBStage@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Combat/CCBStage.cpp",
+   "unit_status": "fail",
+   "first_error": "C2100",
+   "annotation_dtors": [
+    {
+     "addr": "0x0051dd80",
+     "name": "~CCBStage",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": "scalar_deleting_dtor"
+    },
+    {
+     "addr": "0x0051dda0",
+     "name": "~CCBStage",
+     "flags": [
+      "dtor"
+     ],
+     "role": "complete_dtor"
+    },
+    {
+     "addr": "0x0051dd80",
+     "name": "~CCBStage",
+     "vtable": "0x005705d0",
+     "slot": true
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "CCBStageCam",
+   "symbol": "??1CCBStageCam@@UAE@XZ",
+   "va": "0x00695181",
+   "pdb_name": "CCBStageCam::~CCBStageCam",
+   "pdb_source": "D:\\PAL3A\\PAL3\\Combat\\CBStageCam.cpp",
+   "expected_counterpart": "??_GCCBStageCam@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Combat/CCBStageCam.cpp",
+   "unit_status": "fail",
+   "first_error": "C2512",
+   "annotation_dtors": [
+    {
+     "addr": "0x00504060",
+     "name": "~CCBStageCam",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": "scalar_deleting_dtor"
+    },
+    {
+     "addr": "0x00504080",
+     "name": "~CCBStageCam",
+     "flags": [
+      "dtor"
+     ],
+     "role": "complete_dtor"
+    },
+    {
+     "addr": "0x00504060",
+     "name": "~CCBStageCam",
+     "vtable": "0x0056fd78",
+     "slot": true
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "CCBStageCam",
+   "symbol": "??_GCCBStageCam@@UAEPAXI@Z",
+   "va": "0x0069D0A0",
+   "pdb_name": "destructor'",
+   "pdb_source": "",
+   "expected_counterpart": "??1CCBStageCam@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Combat/CCBStageCam.cpp",
+   "unit_status": "fail",
+   "first_error": "C2512",
+   "annotation_dtors": [
+    {
+     "addr": "0x00504060",
+     "name": "~CCBStageCam",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": "scalar_deleting_dtor"
+    },
+    {
+     "addr": "0x00504080",
+     "name": "~CCBStageCam",
+     "flags": [
+      "dtor"
+     ],
+     "role": "complete_dtor"
+    },
+    {
+     "addr": "0x00504060",
+     "name": "~CCBStageCam",
+     "vtable": "0x0056fd78",
+     "slot": true
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "CCBUICtrl",
+   "symbol": "??1CCBUICtrl@@UAE@XZ",
+   "va": "0x00519380",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??_GCCBUICtrl@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/CCBUICtrl.cpp",
+   "unit_status": "fail",
+   "first_error": "C2065",
+   "annotation_dtors": [
+    {
+     "addr": "0x00519360",
+     "name": "~CCBUICtrl",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": "scalar_deleting_dtor"
+    },
+    {
+     "addr": "0x00519380",
+     "name": "~CCBUICtrl",
+     "flags": [
+      "dtor"
+     ],
+     "role": "complete_dtor"
+    },
+    {
+     "addr": "0x00519360",
+     "name": "~CCBUICtrl",
+     "vtable": "0x005704c8",
+     "slot": true
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "CCBUICtrl",
+   "symbol": "??_GCCBUICtrl@@UAEPAXI@Z",
+   "va": "0x00519360",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??1CCBUICtrl@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/CCBUICtrl.cpp",
+   "unit_status": "fail",
+   "first_error": "C2065",
+   "annotation_dtors": [
+    {
+     "addr": "0x00519360",
+     "name": "~CCBUICtrl",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": "scalar_deleting_dtor"
+    },
+    {
+     "addr": "0x00519380",
+     "name": "~CCBUICtrl",
+     "flags": [
+      "dtor"
+     ],
+     "role": "complete_dtor"
+    },
+    {
+     "addr": "0x00519360",
+     "name": "~CCBUICtrl",
+     "vtable": "0x005704c8",
+     "slot": true
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "CEffModel",
+   "symbol": "??1CEffModel@@UAE@XZ",
+   "va": "0x005F839C",
+   "pdb_name": "CEffModel::~CEffModel",
+   "pdb_source": "D:\\PAL3A\\PAL3\\combat\\EffModel.cpp",
+   "expected_counterpart": "??_GCEffModel@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Effect/CEffModel.cpp",
+   "unit_status": "fail",
+   "first_error": "C2440",
+   "annotation_dtors": [
+    {
+     "addr": "0x004cfd20",
+     "name": "~CEffModel",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x004cfd40",
+     "name": "~CEffModel",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x004d0ca0",
+     "name": "~CEffModel",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x004d3220",
+     "name": "~CEffModel",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x004cfd20",
+     "name": "~CEffModel",
+     "vtable": "0x0056f9dc",
+     "slot": true
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "CEffModel",
+   "symbol": "??_GCEffModel@@UAEPAXI@Z",
+   "va": "0x005F93D0",
+   "pdb_name": "destructor'",
+   "pdb_source": "",
+   "expected_counterpart": "??1CEffModel@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Effect/CEffModel.cpp",
+   "unit_status": "fail",
+   "first_error": "C2440",
+   "annotation_dtors": [
+    {
+     "addr": "0x004cfd20",
+     "name": "~CEffModel",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x004cfd40",
+     "name": "~CEffModel",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x004d0ca0",
+     "name": "~CEffModel",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x004d3220",
+     "name": "~CEffModel",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x004cfd20",
+     "name": "~CEffModel",
+     "vtable": "0x0056f9dc",
+     "slot": true
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "CEffQuake",
+   "symbol": "??1CEffQuake@@UAE@XZ",
+   "va": "0x00600295",
+   "pdb_name": "CEffQuake::~CEffQuake",
+   "pdb_source": "D:\\PAL3A\\PAL3\\combat\\EffQuake.cpp",
+   "expected_counterpart": "??_GCEffQuake@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Effect/CEffQuake.cpp",
+   "unit_status": "ok",
+   "first_error": null,
+   "annotation_dtors": [
+    {
+     "addr": "0x004d3300",
+     "name": "~CEffQuake",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x004d3860",
+     "name": "~CEffQuake",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x004d32e0",
+     "name": "~CEffQuake",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x004d32e0",
+     "name": "~CEffQuake",
+     "vtable": "0x0056fa88",
+     "slot": true
+    }
+   ],
+   "bucket": "unit_ok_no_virtual_dtor"
+  },
+  {
+   "class_": "CEffQuake",
+   "symbol": "??_GCEffQuake@@UAEPAXI@Z",
+   "va": "0x004d3860",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??1CEffQuake@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Effect/CEffQuake.cpp",
+   "unit_status": "ok",
+   "first_error": null,
+   "annotation_dtors": [
+    {
+     "addr": "0x004d3300",
+     "name": "~CEffQuake",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x004d3860",
+     "name": "~CEffQuake",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x004d32e0",
+     "name": "~CEffQuake",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x004d32e0",
+     "name": "~CEffQuake",
+     "vtable": "0x0056fa88",
+     "slot": true
+    }
+   ],
+   "bucket": "unit_ok_no_virtual_dtor"
+  },
+  {
+   "class_": "CEffShock",
+   "symbol": "??1CEffShock@@UAE@XZ",
+   "va": "0x0060223E",
+   "pdb_name": "CEffShock::~CEffShock",
+   "pdb_source": "D:\\PAL3A\\PAL3\\combat\\EffShock.cpp",
+   "expected_counterpart": "??_GCEffShock@@UAEPAXI@Z",
+   "counterpart_paired": true,
+   "counterpart_va": "0x004d3930",
+   "unit": "pal3/src/Effect/CEffShock.cpp",
+   "unit_status": "ok",
+   "first_error": null,
+   "annotation_dtors": [
+    {
+     "addr": "0x004d3930",
+     "name": "~CEffShock",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": "scalar_deleting_dtor"
+    },
+    {
+     "addr": "0x004d3930",
+     "name": "~CEffShock",
+     "vtable": "0x0056fadc",
+     "slot": true
+    }
+   ],
+   "bucket": "counterpart_paired_missing_side"
+  },
+  {
+   "class_": "CEffectSystem",
+   "symbol": "??1CEffectSystem@@UAE@XZ",
+   "va": "0x004c5d70",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??_GCEffectSystem@@UAEPAXI@Z",
+   "counterpart_paired": true,
+   "counterpart_va": "0x004c5d50",
+   "unit": "pal3/src/Effect/CEffectSystem.cpp",
+   "unit_status": "ok",
+   "first_error": null,
+   "annotation_dtors": [
+    {
+     "addr": "0x004c5d50",
+     "name": "~CEffectSystem",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x004c5d70",
+     "name": "~CEffectSystem",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    }
+   ],
+   "bucket": "counterpart_paired_missing_side"
+  },
+  {
+   "class_": "CScreenMode",
+   "symbol": "??1CScreenMode@@UAE@XZ",
+   "va": null,
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??_GCScreenMode@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Render/CScreenMode.cpp",
+   "unit_status": "missing",
+   "first_error": null,
+   "annotation_dtors": [],
+   "bucket": "unit_missing"
+  },
+  {
+   "class_": "CScreenMode",
+   "symbol": "??_GCScreenMode@@UAEPAXI@Z",
+   "va": null,
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??1CScreenMode@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Render/CScreenMode.cpp",
+   "unit_status": "missing",
+   "first_error": null,
+   "annotation_dtors": [],
+   "bucket": "unit_missing"
+  },
+  {
+   "class_": "CScreenModeNode",
+   "symbol": "??1CScreenModeNode@@UAE@XZ",
+   "va": "0x0053d3f0",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??_GCScreenModeNode@@UAEPAXI@Z",
+   "counterpart_paired": true,
+   "counterpart_va": "0x0053d3d0",
+   "unit": "pal3/src/Misc/CScreenModeNode.cpp",
+   "unit_status": "ok",
+   "first_error": null,
+   "annotation_dtors": [
+    {
+     "addr": "0x0053d3d0",
+     "name": "~CScreenModeNode",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x0053d3f0",
+     "name": "~CScreenModeNode",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x0053d3d0",
+     "name": "~CScreenModeNode",
+     "vtable": "0x00570a24",
+     "slot": true
+    }
+   ],
+   "bucket": "counterpart_paired_missing_side"
+  },
+  {
+   "class_": "CameraCtrl",
+   "symbol": "??1CameraCtrl@@UAE@XZ",
+   "va": "0x0041cba0",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??_GCameraCtrl@@UAEPAXI@Z",
+   "counterpart_paired": true,
+   "counterpart_va": "0x0041cba0",
+   "unit": "pal3/src/Scene/CameraCtrl.cpp",
+   "unit_status": "fail",
+   "first_error": "C2440",
+   "annotation_dtors": [
+    {
+     "addr": "0x0041cba0",
+     "name": "~CameraCtrl",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x0041cba0",
+     "name": "~GameObject",
+     "vtable": "0x0056aa90",
+     "slot": true
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "EffAudioNode",
+   "symbol": "??1EffAudioNode@@UAE@XZ",
+   "va": "0x004c1640",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??_GEffAudioNode@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/EffAudioNode.cpp",
+   "unit_status": "missing",
+   "first_error": null,
+   "annotation_dtors": [
+    {
+     "addr": "0x004c1640",
+     "name": "~EffAudioNode",
+     "vtable": "0x0056f674",
+     "slot": true
+    }
+   ],
+   "bucket": "unit_missing"
+  },
+  {
+   "class_": "EffAudioNode",
+   "symbol": "??_GEffAudioNode@@UAEPAXI@Z",
+   "va": null,
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??1EffAudioNode@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/EffAudioNode.cpp",
+   "unit_status": "missing",
+   "first_error": null,
+   "annotation_dtors": [
+    {
+     "addr": "0x004c1640",
+     "name": "~EffAudioNode",
+     "vtable": "0x0056f674",
+     "slot": true
+    }
+   ],
+   "bucket": "unit_missing"
+  },
+  {
+   "class_": "GRPinput",
+   "symbol": "??1GRPinput@@UAE@XZ",
+   "va": "0x00402bf0",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??_GGRPinput@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/GameBase/GRPinput.cpp",
+   "unit_status": "fail",
+   "first_error": "C2259",
+   "annotation_dtors": [
+    {
+     "addr": "0x00402bf0",
+     "name": "~GRPinput",
+     "flags": [
+      "dtor"
+     ],
+     "role": "complete_dtor"
+    },
+    {
+     "addr": "0x00402bd0",
+     "name": "~GRPinput",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": "scalar_deleting_dtor"
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "GRPinput",
+   "symbol": "??_GGRPinput@@UAEPAXI@Z",
+   "va": "0x00402bd0",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??1GRPinput@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/GameBase/GRPinput.cpp",
+   "unit_status": "fail",
+   "first_error": "C2259",
+   "annotation_dtors": [
+    {
+     "addr": "0x00402bf0",
+     "name": "~GRPinput",
+     "flags": [
+      "dtor"
+     ],
+     "role": "complete_dtor"
+    },
+    {
+     "addr": "0x00402bd0",
+     "name": "~GRPinput",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": "scalar_deleting_dtor"
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "LineupUI",
+   "symbol": "??1LineupUI@@UAE@XZ",
+   "va": "0x00548ED9",
+   "pdb_name": "LineupUI::~LineupUI",
+   "pdb_source": "D:\\PAL3A\\PAL3\\GameMainUI\\LineupUI.cpp",
+   "expected_counterpart": "??_GLineupUI@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/LineupUI.cpp",
+   "unit_status": "fail",
+   "first_error": "C2065",
+   "annotation_dtors": [
+    {
+     "addr": "0x00470f40",
+     "name": "~LineupUI",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x0047e8f0",
+     "name": "~LineupUI",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x0047e910",
+     "name": "~LineupUI",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x00470f20",
+     "name": "~LineupUI",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "LineupUI",
+   "symbol": "??_GLineupUI@@UAEPAXI@Z",
+   "va": "0x0047e8f0",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??1LineupUI@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/LineupUI.cpp",
+   "unit_status": "fail",
+   "first_error": "C2065",
+   "annotation_dtors": [
+    {
+     "addr": "0x00470f40",
+     "name": "~LineupUI",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x0047e8f0",
+     "name": "~LineupUI",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x0047e910",
+     "name": "~LineupUI",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x00470f20",
+     "name": "~LineupUI",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "MainPropUI",
+   "symbol": "??1MainPropUI@@UAE@XZ",
+   "va": "0x00572FA5",
+   "pdb_name": "MainPropUI::~MainPropUI",
+   "pdb_source": "D:\\PAL3A\\PAL3\\GameMainUI\\MainPropUI.cpp",
+   "expected_counterpart": "??_GMainPropUI@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/MainPropUI.cpp",
+   "unit_status": "fail",
+   "first_error": "C2065",
+   "annotation_dtors": [
+    {
+     "addr": "0x00490e70",
+     "name": "~MainPropUI",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x004912d0",
+     "name": "~MainPropUI",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "MainPropUI",
+   "symbol": "??_GMainPropUI@@UAEPAXI@Z",
+   "va": "0x00584590",
+   "pdb_name": "destructor'",
+   "pdb_source": "",
+   "expected_counterpart": "??1MainPropUI@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/MainPropUI.cpp",
+   "unit_status": "fail",
+   "first_error": "C2065",
+   "annotation_dtors": [
+    {
+     "addr": "0x00490e70",
+     "name": "~MainPropUI",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x004912d0",
+     "name": "~MainPropUI",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "PalScript",
+   "symbol": "??1PalScript@@UAE@XZ",
+   "va": "0x0043a1f0",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??_GPalScript@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Script/PalScript.cpp",
+   "unit_status": "fail",
+   "first_error": "C2446",
+   "annotation_dtors": [
+    {
+     "addr": "0x00431760",
+     "name": "~PalScript",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x0043a1d0",
+     "name": "~PalScript",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x0043a1f0",
+     "name": "~PalScript",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "PalScript",
+   "symbol": "??_GPalScript@@UAEPAXI@Z",
+   "va": "0x00431760",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??1PalScript@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Script/PalScript.cpp",
+   "unit_status": "fail",
+   "first_error": "C2446",
+   "annotation_dtors": [
+    {
+     "addr": "0x00431760",
+     "name": "~PalScript",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x0043a1d0",
+     "name": "~PalScript",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x0043a1f0",
+     "name": "~PalScript",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "PalScriptBlendTimer",
+   "symbol": "??1PalScriptBlendTimer@@UAE@XZ",
+   "va": "0x00411ba0",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??_GPalScriptBlendTimer@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/PalScriptBlendTimer.cpp",
+   "unit_status": "ok",
+   "first_error": null,
+   "annotation_dtors": [
+    {
+     "addr": "0x00434d50",
+     "name": "~PalScriptBlendTimer",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": "scalar_deleting_dtor"
+    },
+    {
+     "addr": "0x00411ba0",
+     "name": "~PalScriptBlendTimer",
+     "flags": [
+      "dtor"
+     ],
+     "role": "complete_dtor"
+    },
+    {
+     "addr": "0x00434d50",
+     "name": "~PalScriptBlendTimer",
+     "vtable": "0x0056abc4",
+     "slot": true
+    }
+   ],
+   "bucket": "unit_ok_no_virtual_dtor"
+  },
+  {
+   "class_": "PalScriptBlendTimer",
+   "symbol": "??_GPalScriptBlendTimer@@UAEPAXI@Z",
+   "va": "0x00434d50",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??1PalScriptBlendTimer@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/PalScriptBlendTimer.cpp",
+   "unit_status": "ok",
+   "first_error": null,
+   "annotation_dtors": [
+    {
+     "addr": "0x00434d50",
+     "name": "~PalScriptBlendTimer",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": "scalar_deleting_dtor"
+    },
+    {
+     "addr": "0x00411ba0",
+     "name": "~PalScriptBlendTimer",
+     "flags": [
+      "dtor"
+     ],
+     "role": "complete_dtor"
+    },
+    {
+     "addr": "0x00434d50",
+     "name": "~PalScriptBlendTimer",
+     "vtable": "0x0056abc4",
+     "slot": true
+    }
+   ],
+   "bucket": "unit_ok_no_virtual_dtor"
+  },
+  {
+   "class_": "PalScriptFadeInTimer",
+   "symbol": "??1PalScriptFadeInTimer@@UAE@XZ",
+   "va": "0x00434d50",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??_GPalScriptFadeInTimer@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/PalScriptFadeInTimer.cpp",
+   "unit_status": "ok",
+   "first_error": null,
+   "annotation_dtors": [
+    {
+     "addr": "0x00434d50",
+     "name": "~PalScriptFadeInTimer",
+     "vtable": "0x0056abf8",
+     "slot": true
+    }
+   ],
+   "bucket": "unit_ok_no_virtual_dtor"
+  },
+  {
+   "class_": "PalScriptFadeInTimer",
+   "symbol": "??_GPalScriptFadeInTimer@@UAEPAXI@Z",
+   "va": null,
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??1PalScriptFadeInTimer@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/PalScriptFadeInTimer.cpp",
+   "unit_status": "ok",
+   "first_error": null,
+   "annotation_dtors": [
+    {
+     "addr": "0x00434d50",
+     "name": "~PalScriptFadeInTimer",
+     "vtable": "0x0056abf8",
+     "slot": true
+    }
+   ],
+   "bucket": "unit_ok_no_virtual_dtor"
+  },
+  {
+   "class_": "PalScriptFadeOutTimer",
+   "symbol": "??1PalScriptFadeOutTimer@@UAE@XZ",
+   "va": "0x00434d50",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??_GPalScriptFadeOutTimer@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/PalScriptFadeOutTimer.cpp",
+   "unit_status": "ok",
+   "first_error": null,
+   "annotation_dtors": [
+    {
+     "addr": "0x00434d50",
+     "name": "~PalScriptFadeOutTimer",
+     "vtable": "0x0056abec",
+     "slot": true
+    },
+    {
+     "addr": "0x00434d50",
+     "name": "~PalScriptFadeOutTimer",
+     "vtable": "0x0056abec",
+     "slot": true
+    }
+   ],
+   "bucket": "unit_ok_no_virtual_dtor"
+  },
+  {
+   "class_": "PalScriptFadeOutTimer",
+   "symbol": "??_GPalScriptFadeOutTimer@@UAEPAXI@Z",
+   "va": null,
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??1PalScriptFadeOutTimer@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/PalScriptFadeOutTimer.cpp",
+   "unit_status": "ok",
+   "first_error": null,
+   "annotation_dtors": [
+    {
+     "addr": "0x00434d50",
+     "name": "~PalScriptFadeOutTimer",
+     "vtable": "0x0056abec",
+     "slot": true
+    },
+    {
+     "addr": "0x00434d50",
+     "name": "~PalScriptFadeOutTimer",
+     "vtable": "0x0056abec",
+     "slot": true
+    }
+   ],
+   "bucket": "unit_ok_no_virtual_dtor"
+  },
+  {
+   "class_": "PalScriptWaitTimer",
+   "symbol": "??1PalScriptWaitTimer@@UAE@XZ",
+   "va": null,
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??_GPalScriptWaitTimer@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/PalScriptWaitTimer.cpp",
+   "unit_status": "ok",
+   "first_error": null,
+   "annotation_dtors": [],
+   "bucket": "unit_ok_no_virtual_dtor"
+  },
+  {
+   "class_": "PalScriptWaitTimer",
+   "symbol": "??_GPalScriptWaitTimer@@UAEPAXI@Z",
+   "va": null,
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??1PalScriptWaitTimer@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/PalScriptWaitTimer.cpp",
+   "unit_status": "ok",
+   "first_error": null,
+   "annotation_dtors": [],
+   "bucket": "unit_ok_no_virtual_dtor"
+  },
+  {
+   "class_": "PropUI",
+   "symbol": "??1PropUI@@UAE@XZ",
+   "va": "0x005240D6",
+   "pdb_name": "PropUI::~PropUI",
+   "pdb_source": "D:\\PAL3A\\PAL3\\Assistant System\\Deal\\PropUI.cpp",
+   "expected_counterpart": "??_GPropUI@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/UI/PropUI.cpp",
+   "unit_status": "fail",
+   "first_error": "C2440",
+   "annotation_dtors": [
+    {
+     "addr": "0x0046d4c0",
+     "name": "~PropUI",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x0046d4e0",
+     "name": "~PropUI",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "PropUI",
+   "symbol": "??_GPropUI@@UAEPAXI@Z",
+   "va": "0x0052B6A0",
+   "pdb_name": "destructor'",
+   "pdb_source": "",
+   "expected_counterpart": "??1PropUI@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/UI/PropUI.cpp",
+   "unit_status": "fail",
+   "first_error": "C2440",
+   "annotation_dtors": [
+    {
+     "addr": "0x0046d4c0",
+     "name": "~PropUI",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x0046d4e0",
+     "name": "~PropUI",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "RenderTarget3",
+   "symbol": "??1RenderTarget3@@UAE@XZ",
+   "va": "0x004b6ca0",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??_GRenderTarget3@@UAEPAXI@Z",
+   "counterpart_paired": true,
+   "counterpart_va": "0x004b6c80",
+   "unit": "pal3/src/Render/RenderTarget3.cpp",
+   "unit_status": "ok",
+   "first_error": null,
+   "annotation_dtors": [
+    {
+     "addr": "0x004b6c80",
+     "name": "~RenderTarget3",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x004b6ca0",
+     "name": "~RenderTarget3",
+     "flags": [
+      "dtor"
+     ],
+     "role": "complete_dtor"
+    }
+   ],
+   "bucket": "counterpart_paired_missing_side"
+  },
+  {
+   "class_": "RenderTargetNode",
+   "symbol": "??1RenderTargetNode@@UAE@XZ",
+   "va": null,
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??_GRenderTargetNode@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/RenderTargetNode.cpp",
+   "unit_status": "ok",
+   "first_error": null,
+   "annotation_dtors": [],
+   "bucket": "unit_ok_no_virtual_dtor"
+  },
+  {
+   "class_": "RenderTargetNode",
+   "symbol": "??_GRenderTargetNode@@UAEPAXI@Z",
+   "va": null,
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??1RenderTargetNode@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/RenderTargetNode.cpp",
+   "unit_status": "ok",
+   "first_error": null,
+   "annotation_dtors": [],
+   "bucket": "unit_ok_no_virtual_dtor"
+  },
+  {
+   "class_": "RoleAtt",
+   "symbol": "??1RoleAtt@@UAE@XZ",
+   "va": "0x00450eb0",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??_GRoleAtt@@UAEPAXI@Z",
+   "counterpart_paired": true,
+   "counterpart_va": "0x00450e90",
+   "unit": "pal3/src/Misc/RoleAtt.cpp",
+   "unit_status": "fail",
+   "first_error": "C2440",
+   "annotation_dtors": [
+    {
+     "addr": "0x00450e90",
+     "name": "~RoleAtt",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x00450eb0",
+     "name": "~RoleAtt",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "RoleSystem",
+   "symbol": "??1RoleSystem@@UAE@XZ",
+   "va": "0x00420450",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??_GRoleSystem@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Role/RoleSystem.cpp",
+   "unit_status": "fail",
+   "first_error": "C2679",
+   "annotation_dtors": [
+    {
+     "addr": "0x00420450",
+     "name": "~RoleSystem",
+     "flags": [
+      "dtor"
+     ],
+     "role": "complete_dtor"
+    },
+    {
+     "addr": "0x00420930",
+     "name": "InitInternal",
+     "flags": null,
+     "role": "complete_dtor"
+    },
+    {
+     "addr": "0x00420910",
+     "name": "~RoleSystem",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x00420430",
+     "name": "~RoleSystem",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x00420270",
+     "name": "~RoleSystem",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "RoleSystem",
+   "symbol": "??_GRoleSystem@@UAEPAXI@Z",
+   "va": "0x00420910",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??1RoleSystem@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Role/RoleSystem.cpp",
+   "unit_status": "fail",
+   "first_error": "C2679",
+   "annotation_dtors": [
+    {
+     "addr": "0x00420450",
+     "name": "~RoleSystem",
+     "flags": [
+      "dtor"
+     ],
+     "role": "complete_dtor"
+    },
+    {
+     "addr": "0x00420930",
+     "name": "InitInternal",
+     "flags": null,
+     "role": "complete_dtor"
+    },
+    {
+     "addr": "0x00420910",
+     "name": "~RoleSystem",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x00420430",
+     "name": "~RoleSystem",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x00420270",
+     "name": "~RoleSystem",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "SceneObj",
+   "symbol": "??1SceneObj@@UAE@XZ",
+   "va": "0x004674B3",
+   "pdb_name": "SceneObj::~SceneObj",
+   "pdb_source": "D:\\PAL3A\\PAL3\\gamebase\\SceneObj.cpp",
+   "expected_counterpart": "??_GSceneObj@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Scene/SceneObj.cpp",
+   "unit_status": "fail",
+   "first_error": "C2446",
+   "annotation_dtors": [
+    {
+     "addr": "0x00453010",
+     "name": "~SceneObj",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x00453030",
+     "name": "~SceneObj",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "SceneObj",
+   "symbol": "??_GSceneObj@@UAEPAXI@Z",
+   "va": "0x00484910",
+   "pdb_name": "destructor'",
+   "pdb_source": "",
+   "expected_counterpart": "??1SceneObj@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Scene/SceneObj.cpp",
+   "unit_status": "fail",
+   "first_error": "C2446",
+   "annotation_dtors": [
+    {
+     "addr": "0x00453010",
+     "name": "~SceneObj",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x00453030",
+     "name": "~SceneObj",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "ScreenEffect",
+   "symbol": "??1ScreenEffect@@UAE@XZ",
+   "va": "0x005C4244",
+   "pdb_name": "ScreenEffect::~ScreenEffect",
+   "pdb_source": "D:\\PAL3A\\PAL3\\Effect\\ScreenEffect.cpp",
+   "expected_counterpart": "??_GScreenEffect@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Effect/ScreenEffect.cpp",
+   "unit_status": "ok",
+   "first_error": null,
+   "annotation_dtors": [],
+   "bucket": "unit_ok_no_virtual_dtor"
+  },
+  {
+   "class_": "ScreenEffect",
+   "symbol": "??_GScreenEffect@@UAEPAXI@Z",
+   "va": "0x005C4340",
+   "pdb_name": "destructor'",
+   "pdb_source": "",
+   "expected_counterpart": "??1ScreenEffect@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Effect/ScreenEffect.cpp",
+   "unit_status": "ok",
+   "first_error": null,
+   "annotation_dtors": [],
+   "bucket": "unit_ok_no_virtual_dtor"
+  },
+  {
+   "class_": "StateUI",
+   "symbol": "??1StateUI@@UAE@XZ",
+   "va": "0x00586919",
+   "pdb_name": "StateUI::~StateUI",
+   "pdb_source": "D:\\PAL3A\\PAL3\\GameMainUI\\StateUI.cpp",
+   "expected_counterpart": "??_GStateUI@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/UI/StateUI.cpp",
+   "unit_status": "fail",
+   "first_error": "C2660",
+   "annotation_dtors": [
+    {
+     "addr": "0x00483260",
+     "name": "~StateUI",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x00483380",
+     "name": "~StateUI",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x00483260",
+     "name": "~StateUI",
+     "vtable": "0x0056ba30",
+     "slot": true
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "StateUI",
+   "symbol": "??_GStateUI@@UAEPAXI@Z",
+   "va": "0x0058F660",
+   "pdb_name": "destructor'",
+   "pdb_source": "",
+   "expected_counterpart": "??1StateUI@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/UI/StateUI.cpp",
+   "unit_status": "fail",
+   "first_error": "C2660",
+   "annotation_dtors": [
+    {
+     "addr": "0x00483260",
+     "name": "~StateUI",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x00483380",
+     "name": "~StateUI",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x00483260",
+     "name": "~StateUI",
+     "vtable": "0x0056ba30",
+     "slot": true
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "SystemUI",
+   "symbol": "??1SystemUI@@UAE@XZ",
+   "va": "0x005A24D9",
+   "pdb_name": "SystemUI::~SystemUI",
+   "pdb_source": "D:\\PAL3A\\PAL3\\gamemainui\\SystemUI.cpp",
+   "expected_counterpart": "??_GSystemUI@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/SystemUI.cpp",
+   "unit_status": "missing",
+   "first_error": null,
+   "annotation_dtors": [],
+   "bucket": "unit_missing"
+  },
+  {
+   "class_": "SystemUI",
+   "symbol": "??_GSystemUI@@UAEPAXI@Z",
+   "va": "0x005ABAE0",
+   "pdb_name": "destructor'",
+   "pdb_source": "",
+   "expected_counterpart": "??1SystemUI@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/SystemUI.cpp",
+   "unit_status": "missing",
+   "first_error": null,
+   "annotation_dtors": [],
+   "bucket": "unit_missing"
+  },
+  {
+   "class_": "UIGameFrm",
+   "symbol": "??1UIGameFrm@@UAE@XZ",
+   "va": "0x004E6C92",
+   "pdb_name": "UIGameFrm::~UIGameFrm",
+   "pdb_source": "D:\\PAL3A\\PAL3\\GameUI\\UIGameFrm.cpp",
+   "expected_counterpart": "??_GUIGameFrm@@UAEPAXI@Z",
+   "counterpart_paired": true,
+   "counterpart_va": "0x0044f030",
+   "unit": "pal3/src/Misc/UIGameFrm.cpp",
+   "unit_status": "fail",
+   "first_error": "C2065",
+   "annotation_dtors": [
+    {
+     "addr": "0x0044f030",
+     "name": "~UIGameFrm",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x0044f050",
+     "name": "~UIGameFrm",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "UIScene",
+   "symbol": "??1UIScene@@UAE@XZ",
+   "va": "0x0043be30",
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??_GUIScene@@UAEPAXI@Z",
+   "counterpart_paired": true,
+   "counterpart_va": "0x0043be10",
+   "unit": "pal3/src/UI/UIScene.cpp",
+   "unit_status": "fail",
+   "first_error": "C2660",
+   "annotation_dtors": [
+    {
+     "addr": "0x0043be10",
+     "name": "~UIScene",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x0043be30",
+     "name": "~UIScene",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x00445e70",
+     "name": "~UIWnd",
+     "vtable": "0x0056acd8",
+     "slot": true
+    },
+    {
+     "addr": "0x0043be10",
+     "name": "~UIScene",
+     "vtable": "0x0056acd8",
+     "slot": true
+    }
+   ],
+   "bucket": "unit_compile_fail"
+  },
+  {
+   "class_": "UITextArea",
+   "symbol": "??1UITextArea@@UAE@XZ",
+   "va": "0x004EF38B",
+   "pdb_name": "UITextArea::~UITextArea",
+   "pdb_source": "D:\\PAL3A\\PAL3\\gameui\\UITextArea.cpp",
+   "expected_counterpart": "??_GUITextArea@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/UITextArea.cpp",
+   "unit_status": "ok",
+   "first_error": null,
+   "annotation_dtors": [
+    {
+     "addr": "0x00444ff0",
+     "name": "~UITextArea",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    }
+   ],
+   "bucket": "unit_ok_no_virtual_dtor"
+  },
+  {
+   "class_": "UITextArea",
+   "symbol": "??_GUITextArea@@UAEPAXI@Z",
+   "va": "0x004F0220",
+   "pdb_name": "destructor'",
+   "pdb_source": "",
+   "expected_counterpart": "??1UITextArea@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/UITextArea.cpp",
+   "unit_status": "ok",
+   "first_error": null,
+   "annotation_dtors": [
+    {
+     "addr": "0x00444ff0",
+     "name": "~UITextArea",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    }
+   ],
+   "bucket": "unit_ok_no_virtual_dtor"
+  },
+  {
+   "class_": "UITitle_ArcSave",
+   "symbol": "??1UITitle_ArcSave@@UAE@XZ",
+   "va": "0x004F06CC",
+   "pdb_name": "UITitle_ArcSave::~UITitle_ArcSave",
+   "pdb_source": "D:\\PAL3A\\PAL3\\GAMEUI\\UITitle_ArcSave.cpp",
+   "expected_counterpart": "??_GUITitle_ArcSave@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/UITitle_ArcSave.cpp",
+   "unit_status": "ok",
+   "first_error": null,
+   "annotation_dtors": [
+    {
+     "addr": "0x0047bd00",
+     "name": "~UITitle_ArcSave",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x0047bd20",
+     "name": "~UITitle_ArcSave",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    }
+   ],
+   "bucket": "unit_ok_no_virtual_dtor"
+  },
+  {
+   "class_": "UITitle_ArcSave",
+   "symbol": "??_GUITitle_ArcSave@@UAEPAXI@Z",
+   "va": "0x004F13C0",
+   "pdb_name": "destructor'",
+   "pdb_source": "",
+   "expected_counterpart": "??1UITitle_ArcSave@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/UITitle_ArcSave.cpp",
+   "unit_status": "ok",
+   "first_error": null,
+   "annotation_dtors": [
+    {
+     "addr": "0x0047bd00",
+     "name": "~UITitle_ArcSave",
+     "flags": [
+      "dtor",
+      "deleting"
+     ],
+     "role": null
+    },
+    {
+     "addr": "0x0047bd20",
+     "name": "~UITitle_ArcSave",
+     "flags": [
+      "dtor"
+     ],
+     "role": null
+    }
+   ],
+   "bucket": "unit_ok_no_virtual_dtor"
+  },
+  {
+   "class_": "scScriptInstance",
+   "symbol": "??1scScriptInstance@@UAE@XZ",
+   "va": null,
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??_GscScriptInstance@@UAEPAXI@Z",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/scScriptInstance.cpp",
+   "unit_status": "missing",
+   "first_error": null,
+   "annotation_dtors": [],
+   "bucket": "unit_missing"
+  },
+  {
+   "class_": "scScriptInstance",
+   "symbol": "??_GscScriptInstance@@UAEPAXI@Z",
+   "va": null,
+   "pdb_name": null,
+   "pdb_source": null,
+   "expected_counterpart": "??1scScriptInstance@@UAE@XZ",
+   "counterpart_paired": false,
+   "counterpart_va": null,
+   "unit": "pal3/src/Misc/scScriptInstance.cpp",
+   "unit_status": "missing",
+   "first_error": null,
+   "annotation_dtors": [],
+   "bucket": "unit_missing"
+  }
+ ],
+ "rsite_mismatch": [
+  {
+   "va": "0x004c34b0",
+   "off": 4,
+   "orig": "EffCallBackNode::DestroyEffCallBack(void)",
+   "ours": "EffCallBackNode::~EffCallBackNode",
+   "sym": "??1EffCallBackNode@@UAE@XZ",
+   "verdict": "corpus_legacy",
+   "evidence": "标准删除式 `push esi;mov esi,ecx;call 0x4c34d0;test [esp+8],1;call 0x541d10;ret 4`；我们的 ~EffCallBackNode 正确，语料 orig DestroyEffCallBack 是旧 IDB 名；但 vtable 0x56F758 slot2 指 complete 0x4c3340，另列 suspect"
+  },
+  {
+   "va": "0x005279d0",
+   "off": 4,
+   "orig": "UICoverFrm::Destroy(void)",
+   "ours": "UICoverFrm::~UICoverFrm",
+   "sym": "??1UICoverFrm@@UAE@XZ",
+   "verdict": "corpus_legacy",
+   "evidence": "标准删除式，call complete 0x5279f0；我们的 ~UICoverFrm 正确，语料 Destroy 是旧名"
+  },
+  {
+   "va": "0x0043bb90",
+   "off": 4,
+   "orig": "UIFrameWnd::BBB0(void)",
+   "ours": "UIFrameWnd::~UIFrameWnd",
+   "sym": "??1UIFrameWnd@@UAE@XZ",
+   "verdict": "corpus_legacy",
+   "evidence": "标准删除式，call 0x43bbb0，vtable 0x56ACB8 slot5 正是本地址；ours 正确，语料 BBB0 旧名"
+  },
+  {
+   "va": "0x00442d20",
+   "off": 4,
+   "orig": "UIFrameWnd::_UIFrameWnd_ovl_00442d40(int)",
+   "ours": "UIFrameWnd::~UIFrameWnd",
+   "sym": "??1UIFrameWnd@@UAE@XZ",
+   "verdict": "ours_wrong_class",
+   "evidence": "标准删除式，call 0x442d40；但 0x442d20 属 vtable 0x56ADF0 的156B未命名类，不是 UIFrameWnd：形式对、类归属错；语料 `_UIFrameWnd_ovl` 也旧"
+  },
+  {
+   "va": "0x0044be00",
+   "off": 4,
+   "orig": "UIScenePanel::DestroyAll(void)",
+   "ours": "UIScenePanel::~UIScenePanel",
+   "sym": "??1UIScenePanel@@UAE@XZ",
+   "verdict": "corpus_legacy",
+   "evidence": "标准删除式，call complete 0x44bda0，vtable 0x56B018 slot5 正是本地址；ours 正确，语料 DestroyAll 旧名"
+  },
+  {
+   "va": "0x004b6c80",
+   "off": 4,
+   "orig": "sub_4B6CA0",
+   "ours": "RenderTarget3::~RenderTarget3",
+   "sym": "??1RenderTarget3@@UAE@XZ",
+   "verdict": "corpus_legacy",
+   "evidence": "标准删除式，call 0x4b6ca0，vtable 0x56F36C slot2 正是本地址；ours 正确，语料 sub_4B6CA0 是旧名"
+  }
+ ],
+ "carrier_suspect_l1": [
+  {
+   "symbol": "??_GEffCallBackNode@@UAEPAXI@Z",
+   "name": "EffCallBackNode::`scalar deleting destructor'(uint)",
+   "va": "0x004c34b0",
+   "verdict": "valid_suspect",
+   "evidence": "表 0x56F758 slot2 = 0x4C3340（complete），删除式 0x4C34B0 不在表中；要么表该指删除式，要么该类 dtor 非虚，需处理"
+  },
+  {
+   "symbol": "??_GUIFrameWnd@@UAEPAXI@Z",
+   "name": "UIFrameWnd::`scalar deleting destructor'(uint)",
+   "va": "0x00442d20",
+   "verdict": "valid_suspect",
+   "evidence": "0x442D20 在自由表 0x56ADF0 slot5（156B未命名类），却被登记为 ~UIFrameWnd；类归属错"
+  },
+  {
+   "symbol": "??_GUIScenePanel@@UAEPAXI@Z",
+   "name": "UIScenePanel::`scalar deleting destructor'(uint)",
+   "va": "0x0043b4b0",
+   "verdict": "valid_suspect",
+   "evidence": "0x43B4B0 属表 0x56AC90 的类；UIScenePanel 表 0x56B018 slot5 是 0x44BE00；符号误归 UIScenePanel"
+  }
+ ]
+}
