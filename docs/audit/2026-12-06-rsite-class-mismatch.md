@@ -42,18 +42,30 @@ MATCH_SCOPED=513 python3 /tmp/run513.py   # 包一层 class_agree_bucket 采样�
 - 5 条都是 5 字节 `jmp <target>` 的尾调 thunk（目标均为 `va+0x10`），不是缺失函数。
 - 只有 `0x00449990` 的目标 `0x43DE40=UIListBox::HideAll` 已有身份；其余 4 个目标没有可辨识语义/反编译，不能为了“补名”造名字。
 
-## §3 落地结论与责任线
+## §3 落地结论与责任线（B 裁决后）
 
-1. **本卡写域内落地 0 条**：
-   - FS:0 的 12 条需要检查器排除；
-   - 2 条局部静态数据需要数据目标排除；
-   - 5 条尾跳无需改名，原名是有效 wrapper。
-2. 建议另开 pipeline 卡：
-   - `class_agree_bucket` 对 `tgt==0`/`__except_list` 直接算 self-local/ok；
-   - 对目标落在 `.rdata` 且符号形如 `_?g_...@4NA` 的，按数据重定位跳过；
-   - 预期 `rsite_class_mismatch 14→0`。
-3. 尾跳 5 条保持现状；`0x449990` 可在后续身份卡里标 target=UIListBox::HideAll。
+1. 本卡注解落地仍为 **0**：14 条都不是“我们名字错”。
+2. 判据修正已落 `pipeline/compare_pal3.py:764-777`：在 `class_agree_bucket` 前排除
+   - `tgt is None`；
+   - `tgt == 0` / `sym_name == '__except_list'`（SEH FS:0 链）；
+   - `sym_name.startswith('_?g_rdata_')` 且目标不在 `.text` 范围（函数内部静态数据）。
+   排除项计 `rsite_ok_except_or_data` 并保留样本（`rsite_ok_except_or_data_samples`），不改二进制、不改注解。
+3. 尾跳 5 条保持现状；`0x449990` 的 target 可另卡标 `UIListBox::HideAll`。
+
+### §3.1 双报（同一棵树）
+
+| 判据 | `rsite_class_mismatch` | `rsite_ok_except_or_data` | `match_L1` | rsite_total |
+|---|---:|---:|---:|---:|
+| 旧（HEAD `pipeline/compare_pal3.py`） | 14 | — | 321 | 18778 |
+| 新（本卡补丁） | 0 | 14 | 321 | 18778 |
+
+复跑：`MATCH_SCOPED=513old2`（HEAD 副本）与 `MATCH_SCOPED=513new2`（本卡补丁），O2 flags 同上。差值 14→0 全部来自以下被排除目标（逐条）：
+
+- `__except_list` / tgt=0（12 条）：`0x51BC00+9/17/71`、`0x4B7CE0+9/17/71`、`0x450790+9/17/74`、`0x43DD10+9/17/71`；
+- 函数内部静态数据（2 条）：`0x56AC6C`、`0x56AD3C`，符号 `_?g_rdata_...@?1??Reset@Comp_Donate...`。
+
+排除后 `check` 仍为 `0 new errors + 17 frozen(advisory), 44 warnings — PASS`；`structs/*.json` 本卡零改动。
 
 ## §4 只读证据
 
-本卡未改任何注解/导出产物；`git status --porcelain data/annotations` 仅 `ARC_RoleAtt.json` 为 #510 外部改动。`binary_size`/offset 本卡零变化。
+本卡未改任何注解/导出产物；`git status --porcelain data/annotations` 仅 `ARC_RoleAtt.json` 为 #510 外部改动。本卡新增改动为 `pipeline/compare_pal3.py` 判据补丁与本文档。`binary_size`/offset 本卡零变化。

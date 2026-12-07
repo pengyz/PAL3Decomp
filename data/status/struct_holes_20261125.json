@@ -1,11 +1,11 @@
 {
  "_meta": {
   "rule": "v3 对齐感知+四修：成员间/尾部 pad（VC6 char1/short2/其余4/double8）扣除后仅溢出计洞；尾部对齐含 bases；Win32 定尺寸拼写表；未知类型 offset 闭合兜底（unresolved 记账）；多态确证类 vptr 槽 [0,4) 豁免；无名字豁免；overlay 孪生单列",
-  "classes_with_holes": 187,
-  "total_hole_bytes": 118604,
-  "total_holes": 846,
+  "classes_with_holes": 186,
+  "total_hole_bytes": 113463,
+  "total_holes": 831,
   "unresolved_type_members": 5,
-  "vptr_exempt_classes": 49,
+  "vptr_exempt_classes": 48,
   "overlay_twin_bytes": 919151,
   "overlay_twins": [
    "tagCpkAudioOvl",
@@ -1250,7 +1250,7 @@
   {
    "cls": "MagicUI",
    "size": 267300,
-   "members": 77,
+   "members": 78,
    "bases": 1,
    "holes": [
     [
@@ -1319,18 +1319,13 @@
      1216
     ],
     [
-     "0x3b614",
-     "0x3b754",
-     320
-    ],
-    [
      "0x41294",
      "0x413d4",
      320
     ]
    ],
-   "hole_bytes": 12032,
-   "total_holes": 15,
+   "hole_bytes": 11712,
+   "total_holes": 14,
    "holes_split": {
     "arena": [],
     "true": [
@@ -1556,23 +1551,6 @@
       ]
      },
      {
-      "start": "0x3b614",
-      "end": "0x3b754",
-      "bytes": 320,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "MagicUI_UpdateViewListItemsvoid_0048b8f0.json",
-        "range": [
-         "0x0",
-         "0x251ac4"
-        ],
-        "snippet": "ainbow[6][4].m_xflag);   v3 = 0;   v4 = (char *)this + 9536 * v78;   v75 = v4;   if ( *((int *)v4 + 838"
-       }
-      ]
-     },
-     {
       "start": "0x41294",
       "end": "0x413d4",
       "bytes": 320,
@@ -1592,12 +1570,269 @@
     ]
    },
    "arena_bytes": 0,
-   "true_bytes": 12032
+   "true_bytes": 11712
+  },
+  {
+   "cls": "ScriptSystem",
+   "size": 8704,
+   "members": 60,
+   "bases": 0,
+   "holes": [
+    [
+     "0x10",
+     "0x14",
+     4
+    ],
+    [
+     "0x2c",
+     "0x68",
+     60
+    ],
+    [
+     "0xac",
+     "0xb0",
+     4
+    ],
+    [
+     "0xb4",
+     "0xc8",
+     20
+    ],
+    [
+     "0xcc",
+     "0xd0",
+     4
+    ],
+    [
+     "0xd4",
+     "0x10c",
+     56
+    ],
+    [
+     "0x110",
+     "0x1c0",
+     176
+    ],
+    [
+     "0x1c4",
+     "0x241",
+     125
+    ],
+    [
+     "0x244",
+     "0x274",
+     48
+    ],
+    [
+     "0x280",
+     "0x2a8",
+     40
+    ],
+    [
+     "0x370",
+     "0x384",
+     20
+    ],
+    [
+     "0x38c",
+     "0x38d",
+     1
+    ],
+    [
+     "0x390",
+     "0x43c",
+     172
+    ],
+    [
+     "0x440",
+     "0x4f0",
+     176
+    ],
+    [
+     "0x4f8",
+     "0x504",
+     12
+    ],
+    [
+     "0x508",
+     "0x510",
+     8
+    ],
+    [
+     "0x534",
+     "0x540",
+     12
+    ],
+    [
+     "0x54c",
+     "0x56c",
+     32
+    ],
+    [
+     "0x570",
+     "0x5bc",
+     76
+    ],
+    [
+     "0x5cc",
+     "0x21f0",
+     7204
+    ]
+   ],
+   "hole_bytes": 8250,
+   "total_holes": 20,
+   "holes_split": {
+    "arena": [],
+    "true": [
+     {
+      "start": "0x10",
+      "end": "0x14",
+      "bytes": 4,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0x2c",
+      "end": "0x68",
+      "bytes": 60,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0xac",
+      "end": "0xb0",
+      "bytes": 4,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0xb4",
+      "end": "0xc8",
+      "bytes": 20,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0xcc",
+      "end": "0xd0",
+      "bytes": 4,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0xd4",
+      "end": "0x10c",
+      "bytes": 56,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0x110",
+      "end": "0x1c0",
+      "bytes": 176,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0x1c4",
+      "end": "0x241",
+      "bytes": 125,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0x244",
+      "end": "0x274",
+      "bytes": 48,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0x280",
+      "end": "0x2a8",
+      "bytes": 40,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0x370",
+      "end": "0x384",
+      "bytes": 20,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0x38c",
+      "end": "0x38d",
+      "bytes": 1,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0x390",
+      "end": "0x43c",
+      "bytes": 172,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0x440",
+      "end": "0x4f0",
+      "bytes": 176,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0x4f8",
+      "end": "0x504",
+      "bytes": 12,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0x508",
+      "end": "0x510",
+      "bytes": 8,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0x534",
+      "end": "0x540",
+      "bytes": 12,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0x54c",
+      "end": "0x56c",
+      "bytes": 32,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0x570",
+      "end": "0x5bc",
+      "bytes": 76,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0x5cc",
+      "end": "0x21f0",
+      "bytes": 7204,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     }
+    ]
+   },
+   "arena_bytes": 0,
+   "true_bytes": 8250
   },
   {
    "cls": "PalScriptMgr",
    "size": 9516,
-   "members": 205,
+   "members": 208,
    "bases": 0,
    "holes": [
     [
@@ -1796,16 +2031,6 @@
      388
     ],
     [
-     "0xe78",
-     "0xfc0",
-     328
-    ],
-    [
-     "0xfc4",
-     "0x11cc",
-     520
-    ],
-    [
      "0x11d4",
      "0x13b0",
      476
@@ -1866,18 +2091,13 @@
      4
     ],
     [
-     "0x2114",
-     "0x21f8",
-     228
-    ],
-    [
      "0x2204",
      "0x250c",
      776
     ]
    ],
-   "hole_bytes": 8725,
-   "total_holes": 55,
+   "hole_bytes": 7649,
+   "total_holes": 52,
    "vptr_slot_exempt": true,
    "holes_split": {
     "arena": [],
@@ -3053,66 +3273,6 @@
       ]
      },
      {
-      "start": "0xe78",
-      "end": "0xfc0",
-      "bytes": 328,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "PalScriptMgr_CmdPushCmd04int_uchar_0042cf60.json",
-        "range": "class-level",
-        "snippet": "WORD(v27.x);         z = v27.z;         *((float *)p_m_nSavedPosX + 2) = y;         v25 = v28;         *((float "
-       },
-       {
-        "file": "PalScriptMgr_CheckTileScriptvoid_float_char_00420b40.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "!= 0xFF )       {         LODWORD(v4) = (char *)this + 896 * Tile;         if ( *(_BYTE *)(v4 + 397) )"
-       },
-       {
-        "file": "PalScriptMgr_CheckTileScriptvoid_float_char_00420b40.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "!= 0xFF )       {         LODWORD(v4) = (char *)this + 896 * Tile;         if ( *(_BYTE *)(v4 + 397) )"
-       }
-      ]
-     },
-     {
-      "start": "0xfc4",
-      "end": "0x11cc",
-      "bytes": 520,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "PalScriptMgr_CmdPushCmd04int_uchar_0042cf60.json",
-        "range": "class-level",
-        "snippet": "WORD(v27.x);         z = v27.z;         *((float *)p_m_nSavedPosX + 2) = y;         v25 = v28;         *((float "
-       },
-       {
-        "file": "PalScriptMgr_CheckTileScriptvoid_float_char_00420b40.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "!= 0xFF )       {         LODWORD(v4) = (char *)this + 896 * Tile;         if ( *(_BYTE *)(v4 + 397) )"
-       },
-       {
-        "file": "PalScriptMgr_CheckTileScriptvoid_float_char_00420b40.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "!= 0xFF )       {         LODWORD(v4) = (char *)this + 896 * Tile;         if ( *(_BYTE *)(v4 + 397) )"
-       }
-      ]
-     },
-     {
       "start": "0x11d4",
       "end": "0x13b0",
       "bytes": 476,
@@ -3473,36 +3633,6 @@
       ]
      },
      {
-      "start": "0x2114",
-      "end": "0x21f8",
-      "bytes": 228,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "PalScriptMgr_CmdPushCmd04int_uchar_0042cf60.json",
-        "range": "class-level",
-        "snippet": "WORD(v27.x);         z = v27.z;         *((float *)p_m_nSavedPosX + 2) = y;         v25 = v28;         *((float "
-       },
-       {
-        "file": "PalScriptMgr_CheckTileScriptvoid_float_char_00420b40.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "!= 0xFF )       {         LODWORD(v4) = (char *)this + 896 * Tile;         if ( *(_BYTE *)(v4 + 397) )"
-       },
-       {
-        "file": "PalScriptMgr_CheckTileScriptvoid_float_char_00420b40.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "!= 0xFF )       {         LODWORD(v4) = (char *)this + 896 * Tile;         if ( *(_BYTE *)(v4 + 397) )"
-       }
-      ]
-     },
-     {
       "start": "0x2204",
       "end": "0x250c",
       "bytes": 776,
@@ -3535,276 +3665,7 @@
     ]
    },
    "arena_bytes": 0,
-   "true_bytes": 8725
-  },
-  {
-   "cls": "ScriptSystem",
-   "size": 8704,
-   "members": 59,
-   "bases": 0,
-   "holes": [
-    [
-     "0x10",
-     "0x14",
-     4
-    ],
-    [
-     "0x2c",
-     "0x68",
-     60
-    ],
-    [
-     "0xac",
-     "0xb0",
-     4
-    ],
-    [
-     "0xb4",
-     "0xc8",
-     20
-    ],
-    [
-     "0xcc",
-     "0xd0",
-     4
-    ],
-    [
-     "0xd4",
-     "0x10c",
-     56
-    ],
-    [
-     "0x110",
-     "0x1c0",
-     176
-    ],
-    [
-     "0x1c4",
-     "0x241",
-     125
-    ],
-    [
-     "0x244",
-     "0x274",
-     48
-    ],
-    [
-     "0x280",
-     "0x2a8",
-     40
-    ],
-    [
-     "0x2ac",
-     "0x36d",
-     193
-    ],
-    [
-     "0x370",
-     "0x384",
-     20
-    ],
-    [
-     "0x38c",
-     "0x38d",
-     1
-    ],
-    [
-     "0x390",
-     "0x43c",
-     172
-    ],
-    [
-     "0x440",
-     "0x4f0",
-     176
-    ],
-    [
-     "0x4f8",
-     "0x504",
-     12
-    ],
-    [
-     "0x508",
-     "0x510",
-     8
-    ],
-    [
-     "0x534",
-     "0x540",
-     12
-    ],
-    [
-     "0x54c",
-     "0x56c",
-     32
-    ],
-    [
-     "0x570",
-     "0x5bc",
-     76
-    ],
-    [
-     "0x5cc",
-     "0x21f0",
-     7204
-    ]
-   ],
-   "hole_bytes": 8443,
-   "total_holes": 21,
-   "holes_split": {
-    "arena": [],
-    "true": [
-     {
-      "start": "0x10",
-      "end": "0x14",
-      "bytes": 4,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0x2c",
-      "end": "0x68",
-      "bytes": 60,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0xac",
-      "end": "0xb0",
-      "bytes": 4,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0xb4",
-      "end": "0xc8",
-      "bytes": 20,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0xcc",
-      "end": "0xd0",
-      "bytes": 4,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0xd4",
-      "end": "0x10c",
-      "bytes": 56,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0x110",
-      "end": "0x1c0",
-      "bytes": 176,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0x1c4",
-      "end": "0x241",
-      "bytes": 125,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0x244",
-      "end": "0x274",
-      "bytes": 48,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0x280",
-      "end": "0x2a8",
-      "bytes": 40,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0x2ac",
-      "end": "0x36d",
-      "bytes": 193,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0x370",
-      "end": "0x384",
-      "bytes": 20,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0x38c",
-      "end": "0x38d",
-      "bytes": 1,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0x390",
-      "end": "0x43c",
-      "bytes": 172,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0x440",
-      "end": "0x4f0",
-      "bytes": 176,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0x4f8",
-      "end": "0x504",
-      "bytes": 12,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0x508",
-      "end": "0x510",
-      "bytes": 8,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0x534",
-      "end": "0x540",
-      "bytes": 12,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0x54c",
-      "end": "0x56c",
-      "bytes": 32,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0x570",
-      "end": "0x5bc",
-      "bytes": 76,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0x5cc",
-      "end": "0x21f0",
-      "bytes": 7204,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     }
-    ]
-   },
-   "arena_bytes": 0,
-   "true_bytes": 8443
+   "true_bytes": 7649
   },
   {
    "cls": "UITitle_QCYM",
@@ -5256,9 +5117,38 @@
    "true_bytes": 3568
   },
   {
+   "cls": "PathObj",
+   "size": 7208,
+   "members": 14,
+   "bases": 0,
+   "holes": [
+    [
+     "0x1020",
+     "0x1c08",
+     3048
+    ]
+   ],
+   "hole_bytes": 3048,
+   "total_holes": 1,
+   "holes_split": {
+    "arena": [],
+    "true": [
+     {
+      "start": "0x1020",
+      "end": "0x1c08",
+      "bytes": 3048,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     }
+    ]
+   },
+   "arena_bytes": 0,
+   "true_bytes": 3048
+  },
+  {
    "cls": "PAL3",
    "size": 4936,
-   "members": 44,
+   "members": 45,
    "bases": 0,
    "holes": [
     [
@@ -5292,11 +5182,6 @@
      4
     ],
     [
-     "0x6dc",
-     "0x864",
-     392
-    ],
-    [
      "0x870",
      "0x88c",
      28
@@ -5327,8 +5212,8 @@
      936
     ]
    ],
-   "hole_bytes": 3300,
-   "total_holes": 13,
+   "hole_bytes": 2908,
+   "total_holes": 12,
    "holes_split": {
     "arena": [],
     "true": [
@@ -5406,20 +5291,6 @@
       "start": "0x6cc",
       "end": "0x6d0",
       "bytes": 4,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "PAL3_CreateRenderEffectsvoid_004c58c0.json",
-        "range": "class-level",
-        "snippet": "criptAddit, 0);   v3 = *(_DWORD *)v1;   *((_DWORD *)v1 + 2) = v2;   result = (int)gbEffectMgr::NewRen"
-       }
-      ]
-     },
-     {
-      "start": "0x6dc",
-      "end": "0x864",
-      "bytes": 392,
       "kind": "true",
       "reason": "class_has_stride_write(保守)",
       "evidence": [
@@ -5517,730 +5388,7 @@
     ]
    },
    "arena_bytes": 0,
-   "true_bytes": 3300
-  },
-  {
-   "cls": "PathObj",
-   "size": 7208,
-   "members": 14,
-   "bases": 0,
-   "holes": [
-    [
-     "0x1020",
-     "0x1c08",
-     3048
-    ]
-   ],
-   "hole_bytes": 3048,
-   "total_holes": 1,
-   "holes_split": {
-    "arena": [],
-    "true": [
-     {
-      "start": "0x1020",
-      "end": "0x1c08",
-      "bytes": 3048,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     }
-    ]
-   },
-   "arena_bytes": 0,
-   "true_bytes": 3048
-  },
-  {
-   "cls": "CameraCtrl",
-   "size": 4088,
-   "members": 92,
-   "bases": 0,
-   "holes": [
-    [
-     "0x170",
-     "0x17c",
-     12
-    ],
-    [
-     "0x1b4",
-     "0x1bc",
-     8
-    ],
-    [
-     "0x1c0",
-     "0x1c4",
-     4
-    ],
-    [
-     "0x1e4",
-     "0x1ec",
-     8
-    ],
-    [
-     "0x1f8",
-     "0x204",
-     12
-    ],
-    [
-     "0x210",
-     "0x22c",
-     28
-    ],
-    [
-     "0x230",
-     "0x234",
-     4
-    ],
-    [
-     "0x24c",
-     "0x250",
-     4
-    ],
-    [
-     "0x254",
-     "0x268",
-     20
-    ],
-    [
-     "0x26e",
-     "0x270",
-     2
-    ],
-    [
-     "0x278",
-     "0x2b0",
-     56
-    ],
-    [
-     "0x2c0",
-     "0x36d",
-     173
-    ],
-    [
-     "0x36e",
-     "0x378",
-     10
-    ],
-    [
-     "0x388",
-     "0x38e",
-     6
-    ],
-    [
-     "0x398",
-     "0x39c",
-     4
-    ],
-    [
-     "0x4b4",
-     "0x4f0",
-     60
-    ],
-    [
-     "0x800",
-     "0xd08",
-     1288
-    ],
-    [
-     "0xd1c",
-     "0xff8",
-     732
-    ]
-   ],
-   "hole_bytes": 2431,
-   "total_holes": 18,
-   "vptr_slot_exempt": true,
-   "holes_split": {
-    "arena": [],
-    "true": [
-     {
-      "start": "0x170",
-      "end": "0x17c",
-      "bytes": 12,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
-        "range": [
-         "0x0",
-         "0xbf8"
-        ],
-        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
-       }
-      ]
-     },
-     {
-      "start": "0x1b4",
-      "end": "0x1bc",
-      "bytes": 8,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
-        "range": [
-         "0x0",
-         "0xbf8"
-        ],
-        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
-       }
-      ]
-     },
-     {
-      "start": "0x1c0",
-      "end": "0x1c4",
-      "bytes": 4,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
-        "range": [
-         "0x0",
-         "0xbf8"
-        ],
-        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
-       }
-      ]
-     },
-     {
-      "start": "0x1e4",
-      "end": "0x1ec",
-      "bytes": 8,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
-        "range": [
-         "0x0",
-         "0xbf8"
-        ],
-        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
-       }
-      ]
-     },
-     {
-      "start": "0x1f8",
-      "end": "0x204",
-      "bytes": 12,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
-        "range": [
-         "0x0",
-         "0xbf8"
-        ],
-        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
-       }
-      ]
-     },
-     {
-      "start": "0x210",
-      "end": "0x22c",
-      "bytes": 28,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
-        "range": [
-         "0x0",
-         "0xbf8"
-        ],
-        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
-       }
-      ]
-     },
-     {
-      "start": "0x230",
-      "end": "0x234",
-      "bytes": 4,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
-        "range": [
-         "0x0",
-         "0xbf8"
-        ],
-        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
-       }
-      ]
-     },
-     {
-      "start": "0x24c",
-      "end": "0x250",
-      "bytes": 4,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
-        "range": [
-         "0x0",
-         "0xbf8"
-        ],
-        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
-       }
-      ]
-     },
-     {
-      "start": "0x254",
-      "end": "0x268",
-      "bytes": 20,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
-        "range": [
-         "0x0",
-         "0xbf8"
-        ],
-        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
-       }
-      ]
-     },
-     {
-      "start": "0x26e",
-      "end": "0x270",
-      "bytes": 2,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
-        "range": [
-         "0x0",
-         "0xbf8"
-        ],
-        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
-       }
-      ]
-     },
-     {
-      "start": "0x278",
-      "end": "0x2b0",
-      "bytes": 56,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
-        "range": [
-         "0x0",
-         "0xbf8"
-        ],
-        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
-       }
-      ]
-     },
-     {
-      "start": "0x2c0",
-      "end": "0x36d",
-      "bytes": 173,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
-        "range": [
-         "0x0",
-         "0xbf8"
-        ],
-        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
-       }
-      ]
-     },
-     {
-      "start": "0x36e",
-      "end": "0x378",
-      "bytes": 10,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
-        "range": [
-         "0x0",
-         "0xbf8"
-        ],
-        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
-       }
-      ]
-     },
-     {
-      "start": "0x388",
-      "end": "0x38e",
-      "bytes": 6,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
-        "range": [
-         "0x0",
-         "0xbf8"
-        ],
-        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
-       }
-      ]
-     },
-     {
-      "start": "0x398",
-      "end": "0x39c",
-      "bytes": 4,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
-        "range": [
-         "0x0",
-         "0xbf8"
-        ],
-        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
-       }
-      ]
-     },
-     {
-      "start": "0x4b4",
-      "end": "0x4f0",
-      "bytes": 60,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
-        "range": [
-         "0x0",
-         "0xbf8"
-        ],
-        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
-       }
-      ]
-     },
-     {
-      "start": "0x800",
-      "end": "0xd08",
-      "bytes": 1288,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
-        "range": [
-         "0x0",
-         "0xbf8"
-        ],
-        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
-       }
-      ]
-     },
-     {
-      "start": "0xd1c",
-      "end": "0xff8",
-      "bytes": 732,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
-       },
-       {
-        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
-        "range": [
-         "0x0",
-         "0x12ad8"
-        ],
-        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
-       }
-      ]
-     }
-    ]
-   },
-   "arena_bytes": 0,
-   "true_bytes": 2431
+   "true_bytes": 2908
   },
   {
    "cls": "CEffMgr",
@@ -7773,9 +6921,743 @@
    "true_bytes": 1497
   },
   {
+   "cls": "CUtil",
+   "size": 1772,
+   "members": 18,
+   "bases": 0,
+   "holes": [
+    [
+     "0x2",
+     "0x4",
+     2
+    ],
+    [
+     "0x11c",
+     "0x160",
+     68
+    ],
+    [
+     "0x258",
+     "0x540",
+     744
+    ],
+    [
+     "0x548",
+     "0x6c8",
+     384
+    ],
+    [
+     "0x6dc",
+     "0x6ec",
+     16
+    ]
+   ],
+   "hole_bytes": 1214,
+   "total_holes": 5,
+   "vptr_slot_exempt": true,
+   "holes_split": {
+    "arena": [],
+    "true": [
+     {
+      "start": "0x2",
+      "end": "0x4",
+      "bytes": 2,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0x11c",
+      "end": "0x160",
+      "bytes": 68,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0x258",
+      "end": "0x540",
+      "bytes": 744,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0x548",
+      "end": "0x6c8",
+      "bytes": 384,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0x6dc",
+      "end": "0x6ec",
+      "bytes": 16,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     }
+    ]
+   },
+   "arena_bytes": 0,
+   "true_bytes": 1214
+  },
+  {
+   "cls": "CameraCtrl",
+   "size": 4088,
+   "members": 93,
+   "bases": 0,
+   "holes": [
+    [
+     "0x170",
+     "0x17c",
+     12
+    ],
+    [
+     "0x1b4",
+     "0x1bc",
+     8
+    ],
+    [
+     "0x1c0",
+     "0x1c4",
+     4
+    ],
+    [
+     "0x1e4",
+     "0x1ec",
+     8
+    ],
+    [
+     "0x1f8",
+     "0x204",
+     12
+    ],
+    [
+     "0x210",
+     "0x22c",
+     28
+    ],
+    [
+     "0x230",
+     "0x234",
+     4
+    ],
+    [
+     "0x24c",
+     "0x250",
+     4
+    ],
+    [
+     "0x254",
+     "0x268",
+     20
+    ],
+    [
+     "0x26e",
+     "0x270",
+     2
+    ],
+    [
+     "0x278",
+     "0x2b0",
+     56
+    ],
+    [
+     "0x2c0",
+     "0x36d",
+     173
+    ],
+    [
+     "0x36e",
+     "0x378",
+     10
+    ],
+    [
+     "0x388",
+     "0x38e",
+     6
+    ],
+    [
+     "0x398",
+     "0x39c",
+     4
+    ],
+    [
+     "0x4b4",
+     "0x4f0",
+     60
+    ],
+    [
+     "0xd1c",
+     "0xff8",
+     732
+    ]
+   ],
+   "hole_bytes": 1143,
+   "total_holes": 17,
+   "vptr_slot_exempt": true,
+   "holes_split": {
+    "arena": [],
+    "true": [
+     {
+      "start": "0x170",
+      "end": "0x17c",
+      "bytes": 12,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
+        "range": [
+         "0x0",
+         "0xbf8"
+        ],
+        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
+       }
+      ]
+     },
+     {
+      "start": "0x1b4",
+      "end": "0x1bc",
+      "bytes": 8,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
+        "range": [
+         "0x0",
+         "0xbf8"
+        ],
+        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
+       }
+      ]
+     },
+     {
+      "start": "0x1c0",
+      "end": "0x1c4",
+      "bytes": 4,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
+        "range": [
+         "0x0",
+         "0xbf8"
+        ],
+        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
+       }
+      ]
+     },
+     {
+      "start": "0x1e4",
+      "end": "0x1ec",
+      "bytes": 8,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
+        "range": [
+         "0x0",
+         "0xbf8"
+        ],
+        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
+       }
+      ]
+     },
+     {
+      "start": "0x1f8",
+      "end": "0x204",
+      "bytes": 12,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
+        "range": [
+         "0x0",
+         "0xbf8"
+        ],
+        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
+       }
+      ]
+     },
+     {
+      "start": "0x210",
+      "end": "0x22c",
+      "bytes": 28,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
+        "range": [
+         "0x0",
+         "0xbf8"
+        ],
+        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
+       }
+      ]
+     },
+     {
+      "start": "0x230",
+      "end": "0x234",
+      "bytes": 4,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
+        "range": [
+         "0x0",
+         "0xbf8"
+        ],
+        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
+       }
+      ]
+     },
+     {
+      "start": "0x24c",
+      "end": "0x250",
+      "bytes": 4,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
+        "range": [
+         "0x0",
+         "0xbf8"
+        ],
+        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
+       }
+      ]
+     },
+     {
+      "start": "0x254",
+      "end": "0x268",
+      "bytes": 20,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
+        "range": [
+         "0x0",
+         "0xbf8"
+        ],
+        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
+       }
+      ]
+     },
+     {
+      "start": "0x26e",
+      "end": "0x270",
+      "bytes": 2,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
+        "range": [
+         "0x0",
+         "0xbf8"
+        ],
+        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
+       }
+      ]
+     },
+     {
+      "start": "0x278",
+      "end": "0x2b0",
+      "bytes": 56,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
+        "range": [
+         "0x0",
+         "0xbf8"
+        ],
+        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
+       }
+      ]
+     },
+     {
+      "start": "0x2c0",
+      "end": "0x36d",
+      "bytes": 173,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
+        "range": [
+         "0x0",
+         "0xbf8"
+        ],
+        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
+       }
+      ]
+     },
+     {
+      "start": "0x36e",
+      "end": "0x378",
+      "bytes": 10,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
+        "range": [
+         "0x0",
+         "0xbf8"
+        ],
+        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
+       }
+      ]
+     },
+     {
+      "start": "0x388",
+      "end": "0x38e",
+      "bytes": 6,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
+        "range": [
+         "0x0",
+         "0xbf8"
+        ],
+        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
+       }
+      ]
+     },
+     {
+      "start": "0x398",
+      "end": "0x39c",
+      "bytes": 4,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
+        "range": [
+         "0x0",
+         "0xbf8"
+        ],
+        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
+       }
+      ]
+     },
+     {
+      "start": "0x4b4",
+      "end": "0x4f0",
+      "bytes": 60,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "CameraCtrl_BuildRenderListsvoid_0048b370.json",
+        "range": [
+         "0x0",
+         "0xbf8"
+        ],
+        "snippet": "_46:               v38 = (CameraCtrl *)((char *)this + 12 * v36 + v35 + 4548);               v38->m_p"
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
+       }
+      ]
+     },
+     {
+      "start": "0xd1c",
+      "end": "0xff8",
+      "bytes": 732,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "word_17AA450 + 138) > 0 )   {     v10 = (char *)this + 300 * v6;     do     {       TargetRole = (int "
+       },
+       {
+        "file": "CameraCtrl_InitBlendStateint_int_0048cce0.json",
+        "range": [
+         "0x0",
+         "0x12ad8"
+        ],
+        "snippet": "8) );     v4 = v19;   }   v14 = (int *)((char *)this + 300 * v6);   if ( v14[297] == v14[298] )     th"
+       }
+      ]
+     }
+    ]
+   },
+   "arena_bytes": 0,
+   "true_bytes": 1143
+  },
+  {
    "cls": "CCBRoleState",
    "size": 20568,
-   "members": 78,
+   "members": 79,
    "bases": 1,
    "holes": [
     [
@@ -7842,15 +7724,10 @@
      "0x4d78",
      "0x4db8",
      64
-    ],
-    [
-     "0x4dca",
-     "0x4e60",
-     150
     ]
    ],
-   "hole_bytes": 1218,
-   "total_holes": 14,
+   "hole_bytes": 1068,
+   "total_holes": 13,
    "vptr_slot_exempt": true,
    "holes_split": {
     "arena": [],
@@ -8244,119 +8121,11 @@
         "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
        }
       ]
-     },
-     {
-      "start": "0x4dca",
-      "end": "0x4e60",
-      "bytes": 150,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
-        "range": "class-level",
-        "snippet": "gbBinkVideo *)Instance, aWa014, 1);     *((_BYTE *)v5 + 41) = 1;     return 0;   } } "
-       },
-       {
-        "file": "CCBRoleState_GetFirstAliveRoleInForceint_int_004f17c0.json",
-        "range": [
-         "0x0",
-         "0x37888"
-        ],
-        "snippet": "OBYTE(pData[10]) = 1;   v6 = (_DWORD *)((char *)this + 892 * arg4);   pData[0] = 260;   pData[1] = 0; "
-       },
-       {
-        "file": "CCBRoleState_CheckVarianceRoundint_int_int_004eea70.json",
-        "range": [
-         "0x0",
-         "0x37888"
-        ],
-        "snippet": "t:           break;       }       v12 = (char *)this + 892 * v11;       if ( !v12[577] )         v6 = "
-       }
-      ]
      }
     ]
    },
    "arena_bytes": 0,
-   "true_bytes": 1218
-  },
-  {
-   "cls": "CUtil",
-   "size": 1772,
-   "members": 18,
-   "bases": 0,
-   "holes": [
-    [
-     "0x2",
-     "0x4",
-     2
-    ],
-    [
-     "0x11c",
-     "0x160",
-     68
-    ],
-    [
-     "0x258",
-     "0x540",
-     744
-    ],
-    [
-     "0x548",
-     "0x6c8",
-     384
-    ],
-    [
-     "0x6dc",
-     "0x6ec",
-     16
-    ]
-   ],
-   "hole_bytes": 1214,
-   "total_holes": 5,
-   "vptr_slot_exempt": true,
-   "holes_split": {
-    "arena": [],
-    "true": [
-     {
-      "start": "0x2",
-      "end": "0x4",
-      "bytes": 2,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0x11c",
-      "end": "0x160",
-      "bytes": 68,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0x258",
-      "end": "0x540",
-      "bytes": 744,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0x548",
-      "end": "0x6c8",
-      "bytes": 384,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0x6dc",
-      "end": "0x6ec",
-      "bytes": 16,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     }
-    ]
-   },
-   "arena_bytes": 0,
-   "true_bytes": 1214
+   "true_bytes": 1068
   },
   {
    "cls": "tagCombatTimerState",
@@ -8424,515 +8193,6 @@
    "true_bytes": 836
   },
   {
-   "cls": "NPC",
-   "size": 1152,
-   "members": 19,
-   "bases": 0,
-   "holes": [
-    [
-     "0x0",
-     "0x4",
-     4
-    ],
-    [
-     "0x10",
-     "0x24",
-     20
-    ],
-    [
-     "0x28",
-     "0x30",
-     8
-    ],
-    [
-     "0x34",
-     "0x38",
-     4
-    ],
-    [
-     "0x40",
-     "0x44",
-     4
-    ],
-    [
-     "0x88",
-     "0xe0",
-     88
-    ],
-    [
-     "0xe4",
-     "0x124",
-     64
-    ],
-    [
-     "0x128",
-     "0x138",
-     16
-    ],
-    [
-     "0x17c",
-     "0x218",
-     156
-    ],
-    [
-     "0x21c",
-     "0x22c",
-     16
-    ],
-    [
-     "0x270",
-     "0x2b0",
-     64
-    ],
-    [
-     "0x2b4",
-     "0x2c4",
-     16
-    ],
-    [
-     "0x308",
-     "0x348",
-     64
-    ],
-    [
-     "0x34c",
-     "0x35c",
-     16
-    ],
-    [
-     "0x3a0",
-     "0x478",
-     216
-    ]
-   ],
-   "hole_bytes": 756,
-   "total_holes": 15,
-   "holes_split": {
-    "arena": [],
-    "true": [
-     {
-      "start": "0x0",
-      "end": "0x4",
-      "bytes": 4,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "NPC_Createint_0040eb90.json",
-        "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
-       }
-      ]
-     },
-     {
-      "start": "0x10",
-      "end": "0x24",
-      "bytes": 20,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "NPC_Createint_0040eb90.json",
-        "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
-       }
-      ]
-     },
-     {
-      "start": "0x28",
-      "end": "0x30",
-      "bytes": 8,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "NPC_Createint_0040eb90.json",
-        "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
-       }
-      ]
-     },
-     {
-      "start": "0x34",
-      "end": "0x38",
-      "bytes": 4,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "NPC_Createint_0040eb90.json",
-        "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
-       }
-      ]
-     },
-     {
-      "start": "0x40",
-      "end": "0x44",
-      "bytes": 4,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "NPC_Createint_0040eb90.json",
-        "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
-       }
-      ]
-     },
-     {
-      "start": "0x88",
-      "end": "0xe0",
-      "bytes": 88,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "NPC_Createint_0040eb90.json",
-        "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
-       }
-      ]
-     },
-     {
-      "start": "0xe4",
-      "end": "0x124",
-      "bytes": 64,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "NPC_Createint_0040eb90.json",
-        "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
-       }
-      ]
-     },
-     {
-      "start": "0x128",
-      "end": "0x138",
-      "bytes": 16,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "NPC_Createint_0040eb90.json",
-        "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
-       }
-      ]
-     },
-     {
-      "start": "0x17c",
-      "end": "0x218",
-      "bytes": 156,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "NPC_Createint_0040eb90.json",
-        "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
-       }
-      ]
-     },
-     {
-      "start": "0x21c",
-      "end": "0x22c",
-      "bytes": 16,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "NPC_Createint_0040eb90.json",
-        "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
-       }
-      ]
-     },
-     {
-      "start": "0x270",
-      "end": "0x2b0",
-      "bytes": 64,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "NPC_Createint_0040eb90.json",
-        "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
-       }
-      ]
-     },
-     {
-      "start": "0x2b4",
-      "end": "0x2c4",
-      "bytes": 16,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "NPC_Createint_0040eb90.json",
-        "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
-       }
-      ]
-     },
-     {
-      "start": "0x308",
-      "end": "0x348",
-      "bytes": 64,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "NPC_Createint_0040eb90.json",
-        "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
-       }
-      ]
-     },
-     {
-      "start": "0x34c",
-      "end": "0x35c",
-      "bytes": 16,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "NPC_Createint_0040eb90.json",
-        "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
-       }
-      ]
-     },
-     {
-      "start": "0x3a0",
-      "end": "0x478",
-      "bytes": 216,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "NPC_Createint_0040eb90.json",
-        "range": "class-level",
-        "snippet": " index + 23], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
-       }
-      ]
-     }
-    ]
-   },
-   "arena_bytes": 0,
-   "true_bytes": 756
-  },
-  {
-   "cls": "ScriptVM",
-   "size": 888,
-   "members": 33,
-   "bases": 0,
-   "holes": [
-    [
-     "0x0",
-     "0x4",
-     4
-    ],
-    [
-     "0x24",
-     "0x28",
-     4
-    ],
-    [
-     "0x34",
-     "0x44",
-     16
-    ],
-    [
-     "0x60",
-     "0xa0",
-     64
-    ],
-    [
-     "0xac",
-     "0xdc",
-     48
-    ],
-    [
-     "0xe4",
-     "0xf4",
-     16
-    ],
-    [
-     "0xf8",
-     "0x100",
-     8
-    ],
-    [
-     "0x104",
-     "0x31c",
-     536
-    ],
-    [
-     "0x320",
-     "0x33c",
-     28
-    ],
-    [
-     "0x36c",
-     "0x378",
-     12
-    ]
-   ],
-   "hole_bytes": 736,
-   "total_holes": 10,
-   "holes_split": {
-    "arena": [],
-    "true": [
-     {
-      "start": "0x0",
-      "end": "0x4",
-      "bytes": 4,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "ScriptVM_SetRolePositionuchar_0042d4b0.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nPathMode + 2) = y;         v23 = v26;         *((float "
-       }
-      ]
-     },
-     {
-      "start": "0x24",
-      "end": "0x28",
-      "bytes": 4,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "ScriptVM_SetRolePositionuchar_0042d4b0.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nPathMode + 2) = y;         v23 = v26;         *((float "
-       }
-      ]
-     },
-     {
-      "start": "0x34",
-      "end": "0x44",
-      "bytes": 16,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "ScriptVM_SetRolePositionuchar_0042d4b0.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nPathMode + 2) = y;         v23 = v26;         *((float "
-       }
-      ]
-     },
-     {
-      "start": "0x60",
-      "end": "0xa0",
-      "bytes": 64,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "ScriptVM_SetRolePositionuchar_0042d4b0.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nPathMode + 2) = y;         v23 = v26;         *((float "
-       }
-      ]
-     },
-     {
-      "start": "0xac",
-      "end": "0xdc",
-      "bytes": 48,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "ScriptVM_SetRolePositionuchar_0042d4b0.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nPathMode + 2) = y;         v23 = v26;         *((float "
-       }
-      ]
-     },
-     {
-      "start": "0xe4",
-      "end": "0xf4",
-      "bytes": 16,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "ScriptVM_SetRolePositionuchar_0042d4b0.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nPathMode + 2) = y;         v23 = v26;         *((float "
-       }
-      ]
-     },
-     {
-      "start": "0xf8",
-      "end": "0x100",
-      "bytes": 8,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "ScriptVM_SetRolePositionuchar_0042d4b0.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nPathMode + 2) = y;         v23 = v26;         *((float "
-       }
-      ]
-     },
-     {
-      "start": "0x104",
-      "end": "0x31c",
-      "bytes": 536,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "ScriptVM_SetRolePositionuchar_0042d4b0.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nPathMode + 2) = y;         v23 = v26;         *((float "
-       }
-      ]
-     },
-     {
-      "start": "0x320",
-      "end": "0x33c",
-      "bytes": 28,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "ScriptVM_SetRolePositionuchar_0042d4b0.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nPathMode + 2) = y;         v23 = v26;         *((float "
-       }
-      ]
-     },
-     {
-      "start": "0x36c",
-      "end": "0x378",
-      "bytes": 12,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "ScriptVM_SetRolePositionuchar_0042d4b0.json",
-        "range": "class-level",
-        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nPathMode + 2) = y;         v23 = v26;         *((float "
-       }
-      ]
-     }
-    ]
-   },
-   "arena_bytes": 0,
-   "true_bytes": 736
-  },
-  {
    "cls": "CCBStage",
    "size": 672040,
    "members": 20,
@@ -8963,9 +8223,9 @@
       "reason": "variable_stride_write",
       "evidence": [
        {
-        "file": "CCBStage_ProcShowDamageuint_004ff3d0.json",
+        "file": "CCBStage_ProcessStageTaskvoid_004feef0.json",
         "range": "class-level",
-        "snippet": " }     v6 = v20;     v20[41] = 1;   }   *((_DWORD *)v6 + 4) = 4;   return 0; } "
+        "snippet": ",         3);     }     v5[41] = 1;     *((_DWORD *)v5 + 4) = 4;   }   if ( v5[43] == 1 )     *((_DWO"
        },
        {
         "file": "CCBStage_GetRoleIndexint_void_const_char_004fc700.json",
@@ -8993,9 +8253,9 @@
       "reason": "variable_stride_write",
       "evidence": [
        {
-        "file": "CCBStage_ProcShowDamageuint_004ff3d0.json",
+        "file": "CCBStage_ProcessStageTaskvoid_004feef0.json",
         "range": "class-level",
-        "snippet": " }     v6 = v20;     v20[41] = 1;   }   *((_DWORD *)v6 + 4) = 4;   return 0; } "
+        "snippet": ",         3);     }     v5[41] = 1;     *((_DWORD *)v5 + 4) = 4;   }   if ( v5[43] == 1 )     *((_DWO"
        },
        {
         "file": "CCBStage_OnMessageint_uint_int_0051f1b0.json",
@@ -10020,6 +9280,289 @@
    "true_bytes": 556
   },
   {
+   "cls": "NPC",
+   "size": 1152,
+   "members": 20,
+   "bases": 0,
+   "holes": [
+    [
+     "0x0",
+     "0x4",
+     4
+    ],
+    [
+     "0x10",
+     "0x24",
+     20
+    ],
+    [
+     "0x28",
+     "0x30",
+     8
+    ],
+    [
+     "0x34",
+     "0x38",
+     4
+    ],
+    [
+     "0x40",
+     "0x44",
+     4
+    ],
+    [
+     "0x88",
+     "0xe0",
+     88
+    ],
+    [
+     "0xe4",
+     "0x124",
+     64
+    ],
+    [
+     "0x128",
+     "0x138",
+     16
+    ],
+    [
+     "0x17c",
+     "0x218",
+     156
+    ],
+    [
+     "0x21c",
+     "0x22c",
+     16
+    ],
+    [
+     "0x270",
+     "0x2b0",
+     64
+    ],
+    [
+     "0x2b4",
+     "0x2c4",
+     16
+    ],
+    [
+     "0x308",
+     "0x348",
+     64
+    ],
+    [
+     "0x34c",
+     "0x35c",
+     16
+    ]
+   ],
+   "hole_bytes": 540,
+   "total_holes": 14,
+   "holes_split": {
+    "arena": [],
+    "true": [
+     {
+      "start": "0x0",
+      "end": "0x4",
+      "bytes": 4,
+      "kind": "true",
+      "reason": "class_has_stride_write(保守)",
+      "evidence": [
+       {
+        "file": "NPC_Createint_0040eb90.json",
+        "range": "class-level",
+        "snippet": "* index + 3], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
+       }
+      ]
+     },
+     {
+      "start": "0x10",
+      "end": "0x24",
+      "bytes": 20,
+      "kind": "true",
+      "reason": "class_has_stride_write(保守)",
+      "evidence": [
+       {
+        "file": "NPC_Createint_0040eb90.json",
+        "range": "class-level",
+        "snippet": "* index + 3], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
+       }
+      ]
+     },
+     {
+      "start": "0x28",
+      "end": "0x30",
+      "bytes": 8,
+      "kind": "true",
+      "reason": "class_has_stride_write(保守)",
+      "evidence": [
+       {
+        "file": "NPC_Createint_0040eb90.json",
+        "range": "class-level",
+        "snippet": "* index + 3], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
+       }
+      ]
+     },
+     {
+      "start": "0x34",
+      "end": "0x38",
+      "bytes": 4,
+      "kind": "true",
+      "reason": "class_has_stride_write(保守)",
+      "evidence": [
+       {
+        "file": "NPC_Createint_0040eb90.json",
+        "range": "class-level",
+        "snippet": "* index + 3], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
+       }
+      ]
+     },
+     {
+      "start": "0x40",
+      "end": "0x44",
+      "bytes": 4,
+      "kind": "true",
+      "reason": "class_has_stride_write(保守)",
+      "evidence": [
+       {
+        "file": "NPC_Createint_0040eb90.json",
+        "range": "class-level",
+        "snippet": "* index + 3], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
+       }
+      ]
+     },
+     {
+      "start": "0x88",
+      "end": "0xe0",
+      "bytes": 88,
+      "kind": "true",
+      "reason": "class_has_stride_write(保守)",
+      "evidence": [
+       {
+        "file": "NPC_Createint_0040eb90.json",
+        "range": "class-level",
+        "snippet": "* index + 3], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
+       }
+      ]
+     },
+     {
+      "start": "0xe4",
+      "end": "0x124",
+      "bytes": 64,
+      "kind": "true",
+      "reason": "class_has_stride_write(保守)",
+      "evidence": [
+       {
+        "file": "NPC_Createint_0040eb90.json",
+        "range": "class-level",
+        "snippet": "* index + 3], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
+       }
+      ]
+     },
+     {
+      "start": "0x128",
+      "end": "0x138",
+      "bytes": 16,
+      "kind": "true",
+      "reason": "class_has_stride_write(保守)",
+      "evidence": [
+       {
+        "file": "NPC_Createint_0040eb90.json",
+        "range": "class-level",
+        "snippet": "* index + 3], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
+       }
+      ]
+     },
+     {
+      "start": "0x17c",
+      "end": "0x218",
+      "bytes": 156,
+      "kind": "true",
+      "reason": "class_has_stride_write(保守)",
+      "evidence": [
+       {
+        "file": "NPC_Createint_0040eb90.json",
+        "range": "class-level",
+        "snippet": "* index + 3], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
+       }
+      ]
+     },
+     {
+      "start": "0x21c",
+      "end": "0x22c",
+      "bytes": 16,
+      "kind": "true",
+      "reason": "class_has_stride_write(保守)",
+      "evidence": [
+       {
+        "file": "NPC_Createint_0040eb90.json",
+        "range": "class-level",
+        "snippet": "* index + 3], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
+       }
+      ]
+     },
+     {
+      "start": "0x270",
+      "end": "0x2b0",
+      "bytes": 64,
+      "kind": "true",
+      "reason": "class_has_stride_write(保守)",
+      "evidence": [
+       {
+        "file": "NPC_Createint_0040eb90.json",
+        "range": "class-level",
+        "snippet": "* index + 3], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
+       }
+      ]
+     },
+     {
+      "start": "0x2b4",
+      "end": "0x2c4",
+      "bytes": 16,
+      "kind": "true",
+      "reason": "class_has_stride_write(保守)",
+      "evidence": [
+       {
+        "file": "NPC_Createint_0040eb90.json",
+        "range": "class-level",
+        "snippet": "* index + 3], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
+       }
+      ]
+     },
+     {
+      "start": "0x308",
+      "end": "0x348",
+      "bytes": 64,
+      "kind": "true",
+      "reason": "class_has_stride_write(保守)",
+      "evidence": [
+       {
+        "file": "NPC_Createint_0040eb90.json",
+        "range": "class-level",
+        "snippet": "* index + 3], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
+       }
+      ]
+     },
+     {
+      "start": "0x34c",
+      "end": "0x35c",
+      "bytes": 16,
+      "kind": "true",
+      "reason": "class_has_stride_write(保守)",
+      "evidence": [
+       {
+        "file": "NPC_Createint_0040eb90.json",
+        "range": "class-level",
+        "snippet": "* index + 3], 0, 0x18u);   *v3 = 0.0;   *((_WORD *)v3 + 2) = 0;   result = PAL_GDB::GDB_GetRoleNum(("
+       }
+      ]
+     }
+    ]
+   },
+   "arena_bytes": 0,
+   "true_bytes": 540
+  },
+  {
    "cls": "UICamera",
    "size": 636,
    "members": 15,
@@ -10131,128 +9674,6 @@
    },
    "arena_bytes": 0,
    "true_bytes": 508
-  },
-  {
-   "cls": "SwordUI",
-   "size": 402824,
-   "members": 117,
-   "bases": 1,
-   "holes": [
-    [
-     "0x4c",
-     "0x58",
-     12
-    ],
-    [
-     "0xa8",
-     "0x168",
-     192
-    ],
-    [
-     "0x2bcfc",
-     "0x2bd0c",
-     16
-    ],
-    [
-     "0x2bd18",
-     "0x2bd2c",
-     20
-    ],
-    [
-     "0x2d38d",
-     "0x2d390",
-     3
-    ],
-    [
-     "0x45428",
-     "0x45438",
-     16
-    ],
-    [
-     "0x5d628",
-     "0x5d718",
-     240
-    ]
-   ],
-   "hole_bytes": 499,
-   "total_holes": 7,
-   "vptr_slot_exempt": true,
-   "holes_split": {
-    "arena": [],
-    "true": [
-     {
-      "start": "0x4c",
-      "end": "0x58",
-      "bytes": 12,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "SwordUI_RenderSwordvoid_004aad90.json",
-        "range": [
-         "0x0",
-         "0xff4"
-        ],
-        "snippet": "atedStats(&g_RoleSlotBuf, 0);     v19 = (char *)this + 16 * g_nFiveNimbusCount;     if ( this->m_unk_"
-       }
-      ]
-     },
-     {
-      "start": "0xa8",
-      "end": "0x168",
-      "bytes": 192,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "SwordUI_RenderSwordvoid_004aad90.json",
-        "range": [
-         "0x0",
-         "0xff4"
-        ],
-        "snippet": "atedStats(&g_RoleSlotBuf, 0);     v19 = (char *)this + 16 * g_nFiveNimbusCount;     if ( this->m_unk_"
-       }
-      ]
-     },
-     {
-      "start": "0x2bcfc",
-      "end": "0x2bd0c",
-      "bytes": 16,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0x2bd18",
-      "end": "0x2bd2c",
-      "bytes": 20,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0x2d38d",
-      "end": "0x2d390",
-      "bytes": 3,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0x45428",
-      "end": "0x45438",
-      "bytes": 16,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     },
-     {
-      "start": "0x5d628",
-      "end": "0x5d718",
-      "bytes": 240,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     }
-    ]
-   },
-   "arena_bytes": 0,
-   "true_bytes": 499
   },
   {
    "cls": "ProtectPanel",
@@ -10571,73 +9992,6 @@
    },
    "arena_bytes": 0,
    "true_bytes": 467
-  },
-  {
-   "cls": "Scene",
-   "size": 493156,
-   "members": 18,
-   "bases": 0,
-   "holes": [
-    [
-     "0x0",
-     "0x4",
-     4
-    ],
-    [
-     "0x784e4",
-     "0x78650",
-     364
-    ]
-   ],
-   "hole_bytes": 368,
-   "total_holes": 2,
-   "holes_split": {
-    "arena": [],
-    "true": [
-     {
-      "start": "0x0",
-      "end": "0x4",
-      "bytes": 4,
-      "kind": "true",
-      "reason": "variable_stride_write",
-      "evidence": [
-       {
-        "file": "Scene_GetTileHeightint_int_int_int_00421230.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": ");     if ( nSceneIdxa == 0xFF || (v9 = (char *)this + 896 * nSceneIdxa, !v9[397]) )     { LABEL_22:  "
-       },
-       {
-        "file": "Scene_InitSlotEffectsint_004acc10.json",
-        "range": [
-         "0x0",
-         "0xff4"
-        ],
-        "snippet": ".m_path_region[nVal + 5076] = 1;   v4 = (char *)this + 16 * nVal;   v5 = (int *)(v4 + 177288);   v6 ="
-       },
-       {
-        "file": "Scene_CheckCollisionint_int_00421020.json",
-        "range": [
-         "0x0",
-         "0x37c84"
-        ],
-        "snippet": "xFF )     return (BOOL)pResulta;   v7 = (char *)this + 896 * nFlaga;   if ( !v7[397] )     return (BOO"
-       }
-      ]
-     },
-     {
-      "start": "0x784e4",
-      "end": "0x78650",
-      "bytes": 364,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     }
-    ]
-   },
-   "arena_bytes": 0,
-   "true_bytes": 368
   },
   {
    "cls": "UIScenePanel",
@@ -12146,9 +11500,235 @@
    "true_bytes": 334
   },
   {
+   "cls": "tagSkillCountBlock",
+   "size": 298,
+   "members": 2,
+   "bases": 0,
+   "holes": [
+    [
+     "0x0",
+     "0x122",
+     290
+    ]
+   ],
+   "hole_bytes": 290,
+   "total_holes": 1,
+   "holes_split": {
+    "arena": [],
+    "true": [
+     {
+      "start": "0x0",
+      "end": "0x122",
+      "bytes": 290,
+      "kind": "true",
+      "reason": "no_decomp_entry"
+     }
+    ]
+   },
+   "arena_bytes": 0,
+   "true_bytes": 290
+  },
+  {
+   "cls": "SwordUI",
+   "size": 402824,
+   "members": 118,
+   "bases": 1,
+   "holes": [
+    [
+     "0x4c",
+     "0x58",
+     12
+    ],
+    [
+     "0xa8",
+     "0x168",
+     192
+    ],
+    [
+     "0x2bcfc",
+     "0x2bd0c",
+     16
+    ],
+    [
+     "0x2bd18",
+     "0x2bd2c",
+     20
+    ],
+    [
+     "0x2d38d",
+     "0x2d390",
+     3
+    ],
+    [
+     "0x45428",
+     "0x45438",
+     16
+    ]
+   ],
+   "hole_bytes": 259,
+   "total_holes": 6,
+   "vptr_slot_exempt": true,
+   "holes_split": {
+    "arena": [],
+    "true": [
+     {
+      "start": "0x4c",
+      "end": "0x58",
+      "bytes": 12,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "SwordUI_RenderSwordvoid_004aad90.json",
+        "range": [
+         "0x0",
+         "0xff4"
+        ],
+        "snippet": "atedStats(&g_RoleSlotBuf, 0);     v19 = (char *)this + 16 * g_nFiveNimbusCount;     if ( this->m_unk_"
+       }
+      ]
+     },
+     {
+      "start": "0xa8",
+      "end": "0x168",
+      "bytes": 192,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "SwordUI_RenderSwordvoid_004aad90.json",
+        "range": [
+         "0x0",
+         "0xff4"
+        ],
+        "snippet": "atedStats(&g_RoleSlotBuf, 0);     v19 = (char *)this + 16 * g_nFiveNimbusCount;     if ( this->m_unk_"
+       }
+      ]
+     },
+     {
+      "start": "0x2bcfc",
+      "end": "0x2bd0c",
+      "bytes": 16,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0x2bd18",
+      "end": "0x2bd2c",
+      "bytes": 20,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0x2d38d",
+      "end": "0x2d390",
+      "bytes": 3,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     },
+     {
+      "start": "0x45428",
+      "end": "0x45438",
+      "bytes": 16,
+      "kind": "true",
+      "reason": "no_object_zero_fill"
+     }
+    ]
+   },
+   "arena_bytes": 0,
+   "true_bytes": 259
+  },
+  {
+   "cls": "ConfigFile",
+   "size": 260,
+   "members": 1,
+   "bases": 0,
+   "holes": [
+    [
+     "0x4",
+     "0x104",
+     256
+    ]
+   ],
+   "hole_bytes": 256,
+   "total_holes": 1,
+   "holes_split": {
+    "arena": [],
+    "true": [
+     {
+      "start": "0x4",
+      "end": "0x104",
+      "bytes": 256,
+      "kind": "true",
+      "reason": "no_decomp_entry"
+     }
+    ]
+   },
+   "arena_bytes": 0,
+   "true_bytes": 256
+  },
+  {
+   "cls": "gbRain",
+   "size": 344,
+   "members": 0,
+   "bases": 1,
+   "holes": [
+    [
+     "0x58",
+     "0x158",
+     256
+    ]
+   ],
+   "hole_bytes": 256,
+   "total_holes": 1,
+   "holes_split": {
+    "arena": [],
+    "true": [
+     {
+      "start": "0x58",
+      "end": "0x158",
+      "bytes": 256,
+      "kind": "true",
+      "reason": "no_decomp_entry"
+     }
+    ]
+   },
+   "arena_bytes": 0,
+   "true_bytes": 256
+  },
+  {
+   "cls": "st_Manager",
+   "size": 244,
+   "members": 2,
+   "bases": 0,
+   "holes": [
+    [
+     "0x2",
+     "0xf4",
+     242
+    ]
+   ],
+   "hole_bytes": 242,
+   "total_holes": 1,
+   "holes_split": {
+    "arena": [],
+    "true": [
+     {
+      "start": "0x2",
+      "end": "0xf4",
+      "bytes": 242,
+      "kind": "true",
+      "reason": "no_decomp_entry"
+     }
+    ]
+   },
+   "arena_bytes": 0,
+   "true_bytes": 242
+  },
+  {
    "cls": "Camera",
    "size": 544,
-   "members": 51,
+   "members": 52,
    "bases": 0,
    "holes": [
     [
@@ -12220,15 +11800,10 @@
      "0x198",
      "0x1a4",
      12
-    ],
-    [
-     "0x1a8",
-     "0x220",
-     120
     ]
    ],
-   "hole_bytes": 332,
-   "total_holes": 15,
+   "hole_bytes": 212,
+   "total_holes": 14,
    "vptr_slot_exempt": true,
    "holes_split": {
     "arena": [],
@@ -12428,146 +12003,72 @@
         "snippet": "= 1;       *(float *)pBounds = x;       *((float *)pBounds + 1) = y;       *((float *)pBounds + 2) = z;  "
        }
       ]
-     },
+     }
+    ]
+   },
+   "arena_bytes": 0,
+   "true_bytes": 212
+  },
+  {
+   "cls": "UIRoleSelectDialog",
+   "size": 2292,
+   "members": 12,
+   "bases": 1,
+   "holes": [
+    [
+     "0x24c",
+     "0x254",
+     8
+    ],
+    [
+     "0x830",
+     "0x8f4",
+     196
+    ]
+   ],
+   "hole_bytes": 204,
+   "total_holes": 2,
+   "vptr_slot_exempt": true,
+   "holes_split": {
+    "arena": [],
+    "true": [
      {
-      "start": "0x1a8",
-      "end": "0x220",
-      "bytes": 120,
+      "start": "0x24c",
+      "end": "0x254",
+      "bytes": 8,
       "kind": "true",
       "reason": "class_has_stride_write(保守)",
       "evidence": [
        {
-        "file": "Camera_CheckCollision1float_void_float_0041e7d0.json",
+        "file": "UIRoleSelectDialog_Updateint_int_00529e40.json",
         "range": "class-level",
-        "snippet": "= 1;       *(float *)pBounds = x;       *((float *)pBounds + 1) = y;       *((float *)pBounds + 2) = z;  "
+        "snippet": "+ 180.0;         v27[40] = v38;         *((_BYTE *)v27 + 172) = 0;         this->m_aRoleSelectSlotRecor"
+       }
+      ]
+     },
+     {
+      "start": "0x830",
+      "end": "0x8f4",
+      "bytes": 196,
+      "kind": "true",
+      "reason": "class_has_stride_write(保守)",
+      "evidence": [
+       {
+        "file": "UIRoleSelectDialog_Updateint_int_00529e40.json",
+        "range": "class-level",
+        "snippet": "+ 180.0;         v27[40] = v38;         *((_BYTE *)v27 + 172) = 0;         this->m_aRoleSelectSlotRecor"
        }
       ]
      }
     ]
    },
    "arena_bytes": 0,
-   "true_bytes": 332
-  },
-  {
-   "cls": "tagSkillCountBlock",
-   "size": 298,
-   "members": 2,
-   "bases": 0,
-   "holes": [
-    [
-     "0x0",
-     "0x122",
-     290
-    ]
-   ],
-   "hole_bytes": 290,
-   "total_holes": 1,
-   "holes_split": {
-    "arena": [],
-    "true": [
-     {
-      "start": "0x0",
-      "end": "0x122",
-      "bytes": 290,
-      "kind": "true",
-      "reason": "no_decomp_entry"
-     }
-    ]
-   },
-   "arena_bytes": 0,
-   "true_bytes": 290
-  },
-  {
-   "cls": "ConfigFile",
-   "size": 260,
-   "members": 1,
-   "bases": 0,
-   "holes": [
-    [
-     "0x4",
-     "0x104",
-     256
-    ]
-   ],
-   "hole_bytes": 256,
-   "total_holes": 1,
-   "holes_split": {
-    "arena": [],
-    "true": [
-     {
-      "start": "0x4",
-      "end": "0x104",
-      "bytes": 256,
-      "kind": "true",
-      "reason": "no_decomp_entry"
-     }
-    ]
-   },
-   "arena_bytes": 0,
-   "true_bytes": 256
-  },
-  {
-   "cls": "gbRain",
-   "size": 344,
-   "members": 0,
-   "bases": 1,
-   "holes": [
-    [
-     "0x58",
-     "0x158",
-     256
-    ]
-   ],
-   "hole_bytes": 256,
-   "total_holes": 1,
-   "holes_split": {
-    "arena": [],
-    "true": [
-     {
-      "start": "0x58",
-      "end": "0x158",
-      "bytes": 256,
-      "kind": "true",
-      "reason": "no_decomp_entry"
-     }
-    ]
-   },
-   "arena_bytes": 0,
-   "true_bytes": 256
-  },
-  {
-   "cls": "st_Manager",
-   "size": 244,
-   "members": 2,
-   "bases": 0,
-   "holes": [
-    [
-     "0x2",
-     "0xf4",
-     242
-    ]
-   ],
-   "hole_bytes": 242,
-   "total_holes": 1,
-   "holes_split": {
-    "arena": [],
-    "true": [
-     {
-      "start": "0x2",
-      "end": "0xf4",
-      "bytes": 242,
-      "kind": "true",
-      "reason": "no_decomp_entry"
-     }
-    ]
-   },
-   "arena_bytes": 0,
-   "true_bytes": 242
+   "true_bytes": 204
   },
   {
    "cls": "Actor",
    "size": 820,
-   "members": 124,
+   "members": 125,
    "bases": 0,
    "holes": [
     [
@@ -12641,11 +12142,6 @@
      20
     ],
     [
-     "0x254",
-     "0x274",
-     32
-    ],
-    [
      "0x298",
      "0x2a4",
      12
@@ -12681,8 +12177,8 @@
      32
     ]
    ],
-   "hole_bytes": 233,
-   "total_holes": 22,
+   "hole_bytes": 201,
+   "total_holes": 21,
    "holes_split": {
     "arena": [],
     "true": [
@@ -12883,20 +12379,6 @@
       ]
      },
      {
-      "start": "0x254",
-      "end": "0x274",
-      "bytes": 32,
-      "kind": "true",
-      "reason": "class_has_stride_write(保守)",
-      "evidence": [
-       {
-        "file": "Actor_ProcessActorFramevoid_00536560.json",
-        "range": "class-level",
-        "snippet": "operator new(0xCu);   if ( v2 )   {     *((_BYTE *)v2 + 8) = 0;     v2[1] = 0;     *v2 = 0;   }   el"
-       }
-      ]
-     },
-     {
       "start": "0x298",
       "end": "0x2a4",
       "bytes": 12,
@@ -12997,93 +12479,195 @@
     ]
    },
    "arena_bytes": 0,
-   "true_bytes": 233
+   "true_bytes": 201
   },
   {
-   "cls": "RoleAtt",
-   "size": 852,
-   "members": 35,
+   "cls": "ScriptVM",
+   "size": 888,
+   "members": 34,
    "bases": 0,
    "holes": [
     [
-     "0x130",
-     "0x206",
-     214
-    ]
-   ],
-   "hole_bytes": 214,
-   "total_holes": 1,
-   "vptr_slot_exempt": true,
-   "holes_split": {
-    "arena": [],
-    "true": [
-     {
-      "start": "0x130",
-      "end": "0x206",
-      "bytes": 214,
-      "kind": "true",
-      "reason": "no_object_zero_fill"
-     }
-    ]
-   },
-   "arena_bytes": 0,
-   "true_bytes": 214
-  },
-  {
-   "cls": "UIRoleSelectDialog",
-   "size": 2292,
-   "members": 12,
-   "bases": 1,
-   "holes": [
+     "0x0",
+     "0x4",
+     4
+    ],
     [
-     "0x24c",
-     "0x254",
+     "0x24",
+     "0x28",
+     4
+    ],
+    [
+     "0x34",
+     "0x44",
+     16
+    ],
+    [
+     "0x60",
+     "0xa0",
+     64
+    ],
+    [
+     "0xac",
+     "0xdc",
+     48
+    ],
+    [
+     "0xe4",
+     "0xf4",
+     16
+    ],
+    [
+     "0xf8",
+     "0x100",
      8
     ],
     [
-     "0x830",
-     "0x8f4",
-     196
+     "0x320",
+     "0x33c",
+     28
+    ],
+    [
+     "0x36c",
+     "0x378",
+     12
     ]
    ],
-   "hole_bytes": 204,
-   "total_holes": 2,
-   "vptr_slot_exempt": true,
+   "hole_bytes": 200,
+   "total_holes": 9,
    "holes_split": {
     "arena": [],
     "true": [
      {
-      "start": "0x24c",
-      "end": "0x254",
+      "start": "0x0",
+      "end": "0x4",
+      "bytes": 4,
+      "kind": "true",
+      "reason": "class_has_stride_write(保守)",
+      "evidence": [
+       {
+        "file": "ScriptVM_SetRolePositionuchar_0042d4b0.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nPathMode + 2) = y;         v23 = v26;         *((float "
+       }
+      ]
+     },
+     {
+      "start": "0x24",
+      "end": "0x28",
+      "bytes": 4,
+      "kind": "true",
+      "reason": "class_has_stride_write(保守)",
+      "evidence": [
+       {
+        "file": "ScriptVM_SetRolePositionuchar_0042d4b0.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nPathMode + 2) = y;         v23 = v26;         *((float "
+       }
+      ]
+     },
+     {
+      "start": "0x34",
+      "end": "0x44",
+      "bytes": 16,
+      "kind": "true",
+      "reason": "class_has_stride_write(保守)",
+      "evidence": [
+       {
+        "file": "ScriptVM_SetRolePositionuchar_0042d4b0.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nPathMode + 2) = y;         v23 = v26;         *((float "
+       }
+      ]
+     },
+     {
+      "start": "0x60",
+      "end": "0xa0",
+      "bytes": 64,
+      "kind": "true",
+      "reason": "class_has_stride_write(保守)",
+      "evidence": [
+       {
+        "file": "ScriptVM_SetRolePositionuchar_0042d4b0.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nPathMode + 2) = y;         v23 = v26;         *((float "
+       }
+      ]
+     },
+     {
+      "start": "0xac",
+      "end": "0xdc",
+      "bytes": 48,
+      "kind": "true",
+      "reason": "class_has_stride_write(保守)",
+      "evidence": [
+       {
+        "file": "ScriptVM_SetRolePositionuchar_0042d4b0.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nPathMode + 2) = y;         v23 = v26;         *((float "
+       }
+      ]
+     },
+     {
+      "start": "0xe4",
+      "end": "0xf4",
+      "bytes": 16,
+      "kind": "true",
+      "reason": "class_has_stride_write(保守)",
+      "evidence": [
+       {
+        "file": "ScriptVM_SetRolePositionuchar_0042d4b0.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nPathMode + 2) = y;         v23 = v26;         *((float "
+       }
+      ]
+     },
+     {
+      "start": "0xf8",
+      "end": "0x100",
       "bytes": 8,
       "kind": "true",
       "reason": "class_has_stride_write(保守)",
       "evidence": [
        {
-        "file": "UIRoleSelectDialog_Updateint_int_00529e40.json",
+        "file": "ScriptVM_SetRolePositionuchar_0042d4b0.json",
         "range": "class-level",
-        "snippet": "+ 180.0;         v27[40] = v38;         *((_BYTE *)v27 + 172) = 0;         this->m_aRoleSelectSlotRecor"
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nPathMode + 2) = y;         v23 = v26;         *((float "
        }
       ]
      },
      {
-      "start": "0x830",
-      "end": "0x8f4",
-      "bytes": 196,
+      "start": "0x320",
+      "end": "0x33c",
+      "bytes": 28,
       "kind": "true",
       "reason": "class_has_stride_write(保守)",
       "evidence": [
        {
-        "file": "UIRoleSelectDialog_Updateint_int_00529e40.json",
+        "file": "ScriptVM_SetRolePositionuchar_0042d4b0.json",
         "range": "class-level",
-        "snippet": "+ 180.0;         v27[40] = v38;         *((_BYTE *)v27 + 172) = 0;         this->m_aRoleSelectSlotRecor"
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nPathMode + 2) = y;         v23 = v26;         *((float "
+       }
+      ]
+     },
+     {
+      "start": "0x36c",
+      "end": "0x378",
+      "bytes": 12,
+      "kind": "true",
+      "reason": "class_has_stride_write(保守)",
+      "evidence": [
+       {
+        "file": "ScriptVM_SetRolePositionuchar_0042d4b0.json",
+        "range": "class-level",
+        "snippet": "WORD(v25.x);         z = v25.z;         *((float *)p_m_nPathMode + 2) = y;         v23 = v26;         *((float "
        }
       ]
      }
     ]
    },
    "arena_bytes": 0,
-   "true_bytes": 204
+   "true_bytes": 200
   },
   {
    "cls": "PlayerAtts",
@@ -18259,6 +17843,61 @@
       "bytes": 4,
       "kind": "true",
       "reason": "no_decomp_entry"
+     }
+    ]
+   },
+   "arena_bytes": 0,
+   "true_bytes": 4
+  },
+  {
+   "cls": "Scene",
+   "size": 493156,
+   "members": 19,
+   "bases": 0,
+   "holes": [
+    [
+     "0x0",
+     "0x4",
+     4
+    ]
+   ],
+   "hole_bytes": 4,
+   "total_holes": 1,
+   "holes_split": {
+    "arena": [],
+    "true": [
+     {
+      "start": "0x0",
+      "end": "0x4",
+      "bytes": 4,
+      "kind": "true",
+      "reason": "variable_stride_write",
+      "evidence": [
+       {
+        "file": "Scene_GetTileHeightint_int_int_int_00421230.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": ");     if ( nSceneIdxa == 0xFF || (v9 = (char *)this + 896 * nSceneIdxa, !v9[397]) )     { LABEL_22:  "
+       },
+       {
+        "file": "Scene_InitSlotEffectsint_004acc10.json",
+        "range": [
+         "0x0",
+         "0xff4"
+        ],
+        "snippet": ".m_path_region[nVal + 5076] = 1;   v4 = (char *)this + 16 * nVal;   v5 = (int *)(v4 + 177288);   v6 ="
+       },
+       {
+        "file": "Scene_CheckCollisionint_int_00421020.json",
+        "range": [
+         "0x0",
+         "0x37c84"
+        ],
+        "snippet": "xFF )     return (BOOL)pResulta;   v7 = (char *)this + 896 * nFlaga;   if ( !v7[397] )     return (BOO"
+       }
+      ]
      }
     ]
    },
