@@ -106,10 +106,9 @@
   },
   "0x0054210e": {
    "name": "GetBoundSphere",
-   "name_note": "旧名后缀 54210e 即地址 0x0054210E，decomp 入口 0x0054210e；按函数语义去地址后缀正名。",
+   "name_note": "槽链传播: 同址语义名(SceneVisNode_adjthunk_210E)沿override链正名",
    "source": "C7_backfill 20261115: 自有槽缺条目(定义路由断链), 名签=槽位契约",
    "evidence_level": "binary_vtable_slot",
-   "name_note": "槽链传播: 同址语义名(SceneVisNode_adjthunk_210E)沿override链正名",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
@@ -201,9 +200,19 @@
  "known_members": {
   "0x0": {
    "name": "_tail_000",
-   "type": "char[96]",
+   "type": "char[88]",
    "interim": true,
-   "note": "IDA标准未名尾数组interim 2026-11-17: 本类数据成员语义未普查(零known_members), 语料_tail_000[N]按字节索引访问; 成员语义普查后按实拆分替换"
+   "note": "尾块前缀未普查；2026-12-07 只拆出0x58/0x5C有访问字段。"
+  },
+  "0x58": {
+   "name": "m_nParticleGroupIndex",
+   "type": "int",
+   "source": "decomp UpdateParticleEffect 0x4bd903 `v3=tail[88]; if(!v3)...; result=v3-1; ... tail[88]=-1`；disasm 0x4bd903 `mov eax,[esi+0x58]`"
+  },
+  "0x5c": {
+   "name": "m_pParticleEffect",
+   "type": "gbParticleEffect *",
+   "source": "decomp UpdateParticleEffect 0x4bd90e `ecx=tail[92]; call [eax+0x14]`；decomp ReleaseDefault 0x4bd9?? `v2=tail[92]; (**v2)(v2,1); tail[92]=0`；ctor 0x4bd83e 清零"
   }
  },
  "members_note": "零成员interim态: 全结构=未名尾部数组, 语义普查挂账"

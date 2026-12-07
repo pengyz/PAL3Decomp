@@ -4,9 +4,34 @@
  "known_members": {
   "0x0": {
    "name": "_tail_000",
-   "type": "char[32]",
+   "type": "char[12]",
    "interim": true,
-   "note": "IDA标准未名尾数组interim 2026-11-17: 本类数据成员语义未普查(零known_members), 语料_tail_000[N]按字节索引访问; 成员语义普查后按实拆分替换"
+   "note": "尾块前缀未普查；2026-12-07 只拆出0xC起有访问字段，余12B保留。"
+  },
+  "0xc": {
+   "name": "m_nTextureFrameIndex",
+   "type": "int",
+   "source": "decomp UIRenderObj::UIRenderObj 0x5416a8 `mov ecx,[esi+0xc]`；0x5416b8 以该值作索引 `[4*v2+16]` 取纹理ID"
+  },
+  "0x10": {
+   "name": "m_aTextureFrameIDs",
+   "type": "int[3]",
+   "source": "decomp 0x5416b0 `v3 = *(_DWORD*)&tail[4*v2+16]`；disasm 0x5416c? 取 [esi+0x10] 基址 + nIndex*4；长度由下一已知字段0x1C界定"
+  },
+  "0x1c": {
+   "name": "m_bDrawCursor",
+   "type": "char",
+   "source": "disasm 0x541666 `mov al,[esi+0x1c]; test al,al; je`；仅当0x1D也为真才画光标"
+  },
+  "0x1d": {
+   "name": "m_bRenderEnabled",
+   "type": "char",
+   "source": "disasm 0x54165b `mov al,[esi+0x1d]; test al,al; je`；外层渲染开关"
+  },
+  "0x1e": {
+   "name": "m_reservedTail",
+   "type": "char[2]",
+   "note": "0x1E-0x1F未访问填充，保留不拆。"
   }
  },
  "binary_size": 32,

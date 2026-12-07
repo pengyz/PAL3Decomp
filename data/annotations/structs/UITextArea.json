@@ -57,10 +57,11 @@
    "evidence_level": "unverified"
   },
   "0x68": {
-   "name": "m_todo_68",
+   "name": "m_frameStorage",
    "type": "char[68]",
    "source": "binary:disasm@0x444F9B (lea 0x68(%esi)->call 0x445EA0 ⇒ 取址传参的子对象；内部布局未知 ⇒ 占位)",
-   "evidence_level": "unverified"
+   "evidence_level": "unverified",
+   "name_note": "N27正名(2026-12-07)：0x444F9B/0x445033/0x4450F9/0x445780 四处 lea reg,[this+0x68] 后 call 0x445EA0(ZeroInitSelf68, memset(this,0,0x44))，HideAll 又把首 dword 当 UIWnd* 传给 MoveWindow；故 0x68 是 0x44 字节内嵌窗口/帧存储，命名 m_frameStorage（A级，内部布局待建）。"
   },
   "0xac": {
    "name": "m_nRenderMode",

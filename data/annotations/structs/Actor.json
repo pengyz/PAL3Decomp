@@ -1873,14 +1873,14 @@
    "source": "B:disasm 0x530b09 mov BYTE [esi+0x300],bl; 0x530b9f mov BYTE [esi+0x301],bl; 0x530c59 mov BYTE [esi+0x302],al",
    "name_note": "#496 三个连续字节标志；0x530b86 写0x300，0x530c24 写0x301，0x530b09/0x530c59 写0x302",
    "evidence_level": "B"
+  },
+  "0x254": {
+   "name": "m_aRuntimeSlotValues",
+   "type": "unsigned int[8]",
+   "source": "A级 hole: 18 hits at 0x254..0x273; 0x5309CC mov [esi+0x254],edx, 0x5309DE mov [esi+0x258],ecx; 8 dwords record",
+   "evidence_level": "B"
   }
- ,
-    "0x254": {
-      "name": "m_aRuntimeSlotValues",
-      "type": "unsigned int[8]",
-      "source": "A级 hole: 18 hits at 0x254..0x273; 0x5309CC mov [esi+0x254],edx, 0x5309DE mov [esi+0x258],ecx; 8 dwords record",
-      "evidence_level": "B"
-    }},
+ },
  "methods": {
   "0x00536160": {
    "name": "SetParam",
@@ -3330,7 +3330,7 @@
    "flags": [
     "static"
    ],
-   "name_note": "[static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变"
+   "name_note": "[static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变; N28待证: 后缀0x290与偏移/VA尚未坐实"
   },
   "0x0053b870": {
    "name": "CopyConstruct",
@@ -3420,7 +3420,7 @@
    }
   },
   "0x004b72c0": {
-   "name": "_todo_004B72C0",
+   "name": "SetDefaultSpeedThunk",
    "source": "挂账④ 放量批4 2026-10-06：thiscall 序言+偏移[0,92,96,100,104,108,112] Actor 多偏移簇证（七偏移簇） | D 案契约正名 2026-10-06：thunk jmp->retn=0 栈参契约（A 级）",
    "evidence_level": "A",
    "sig_model": {
@@ -3429,7 +3429,8 @@
     "params": [],
     "varargs": false,
     "pending": false
-   }
+   },
+   "name_note": "N27正名(2026-12-07)：0x4B72C0 e9 0b000000 jmp 0x4B72D0；0x4B72D0 即 Actor::SetDefaultSpeed 真体入口，本址仅为无栈调整的转发桩，故命名 *Thunk（非装配名，A级）。"
   },
   "0x004b72d0": {
    "name": "SetDefaultSpeed",
@@ -3524,7 +3525,7 @@
   "0x0053db10": {
    "name": "Method_DB10",
    "name_source": "IDA语义分析 2026-11-01 批16",
-   "name_note": "从 decomp 推断",
+   "name_note": "地址后缀依据：本条键 0x0053db10；旧名后缀 `_DB10` 是该偏移/VA 的十六进制低段，仅作地址消歧、无独立语义；保留原名。",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
@@ -3538,18 +3539,6 @@
     "pending": false
    },
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(Method_DB10): i"
-  },
-  "0x00532a20": {
-   "name": "_todo_00532A20",
-   "source": "挂账④ 放量批7 2026-10-06：thiscall 序言+深窗偏移[12,16,20,24,28,32] Actor 六连簇证 | D 案契约正名 2026-10-06：thunk jmp->retn=0 栈参契约（A 级）",
-   "evidence_level": "A",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
   },
   "0x004d3160": {
    "name": "Remove",
@@ -3589,7 +3578,7 @@
   "0x0053d390": {
    "name": "Method_D390",
    "name_source": "IDA语义分析 2026-11-01 批16",
-   "name_note": "从 decomp 推断",
+   "name_note": "地址后缀依据：本条键 0x0053d390；旧名后缀 `_D390` 是该偏移/VA 的十六进制低段，仅作地址消歧、无独立语义；保留原名。",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
@@ -3624,7 +3613,7 @@
    "evidence_level": "A"
   },
   "0x004b73e0": {
-   "name": "_todo_004B73E0",
+   "name": "IsAlwaysVisible",
    "source": "深证批1 2026-10-06：A 级 vtable 槽（0x56f404 Actor 簇）+偏移[92,96,100,104,108] Actor 多偏移证（ctor 装配实证表）",
    "evidence_level": "A",
    "sig_model": {

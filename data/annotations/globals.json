@@ -273,10 +273,11 @@
  },
  "0x0057014c": {
   "comment": "property IDs: {241-245, 273-278}",
-  "name": "g_nPropIDs_241",
+  "name": "g_nWindowPropIDs",
   "type": "int[11]",
   "category": "const_data",
-  "source": " | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）"
+  "source": " | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
+  "name_note": "CCBParabolaWindow::CCBParabolaWindow: `g_nPropIDs_241[i]`；CCBMagicWindow::CreateButton: `g_nPropIDs_241[8]` / `[9]` / `[10]`；annot comment `{241-245,273-278}` 11 个控件属性 ID"
  },
  "0x00570178": {
   "comment": "duplicate combat state panel left positions",
@@ -1671,10 +1672,11 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
  "0x005d8a58": {
-  "name": "dword_5D8A58",
+  "name": "g_cameraConfigBuffer",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "CCBUICtrl::DlgProcCameraConfig: `lParam[3] = (LPARAM)&dword_5D8A58`；CCBStageCam::UpdateEditorState: `v58[3] = (LPARAM)&dword_5D8A58`（相机配置对话框参数缓冲）"
  },
  "0x005d8a5c": {
   "name": "dword_5D8A5C",
@@ -2372,16 +2374,18 @@
   "source": " | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）"
  },
  "0x00bfda4c": {
-  "name": "g_todo_BFDA4C",
+  "name": "g_hMainWindow",
   "type": "int",
   "source": "CRT init: converted from skip to int | global_rename: b -> g_todo_BFDA4C (G8-a 坏名纠正：原名 b 局部变量式短名冒充全局语义（违'禁伪语义命名'）；) | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "category": "game_state"
+  "category": "game_state",
+  "name_note": "CCBUICtrl::LoadSceneByIndex: `MessageBoxA((HWND)g_todo_BFDA4C, &byte_5D88FC, 0, 0)`；CCBUICtrl::DlgProcCameraConfig: `MessageBoxA((HWND)g_todo_BFDA4C, byte_5D8B14, byte_5D8B3C, 1u)`；CCBStageCam::LerpToTarget 同用"
  },
  "0x00bfda50": {
-  "name": "g_todo_BFDA50",
+  "name": "g_hCCBStageDialog",
   "type": "HWND",
   "source": " | global_rename: hDlg -> g_todo_BFDA50 (G8-a 坏名纠正：原名 hDlg 局部变量式短名冒充全局语义（违'禁伪语义命名) | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "category": "game_state"
+  "category": "game_state",
+  "name_note": "CCBStage::DestroyDialog: `if ( g_todo_BFDA50 )` / `DestroyWindow(g_todo_BFDA50)` / `g_todo_BFDA50 = 0`；CCBStage::ResetAndSetSystem: `g_todo_BFDA50 = 0`"
  },
  "0x00bfda54": {
   "name": "g_hMainWnd",
@@ -2565,10 +2569,11 @@
   "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真"
  },
  "0x00bfdba8": {
-  "name": "g_nActor_BFDBA8",
+  "name": "g_fActorAnimSpeed",
   "source": "binary:7 decomp refs, 4-byte access; cls=Actor, 3 funcs | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "type": "int",
-  "category": "game_state"
+  "category": "game_state",
+  "name_note": "Actor::DoSceneTransition: `g_nActor_BFDBA8 = v55`；ScriptUpdate: `*(float *)&g_nActor_BFDBA8 = *(float *)&g_nActor_BFDBA8 * 1.5` / `PalScriptMgr::RunScript((__int64)*(float *)&g_nActor_BFDBA8, 0, 1)`（按 float 位型读写）"
  },
  "0x00bfdbac": {
   "name": "g_dSceneTransitionTimer",
@@ -2839,22 +2844,25 @@
   "category": "game_state"
  },
  "0x00c12b28": {
-  "name": "g_fPalScript_C12B28",
+  "name": "g_fIdleRotateX",
   "source": "binary:8 decomp refs, 4-byte access; cls=PalScript, 9 funcs | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "type": "float",
-  "category": "game_state"
+  "category": "game_state",
+  "name_note": "PalScriptWaitTimer::UpdateIdleTimer: `g_fPalScript_C12B28 = *(float *)&this[1] * v2`；PAL3::Render: `gbMatrixStack::Rotate(v9, g_fPalScript_C12B28, &v43)`；ResetGlobalPos/Op_Trigger 置0"
  },
  "0x00c12b2c": {
-  "name": "g_fPalScript_C12B2C",
+  "name": "g_fIdleRotateY",
   "source": "binary:8 decomp refs, 4-byte access; cls=PalScript, 9 funcs | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "type": "float",
-  "category": "game_state"
+  "category": "game_state",
+  "name_note": "PalScriptWaitTimer::UpdateIdleTimer: `g_fPalScript_C12B2C = *((float *)&this[1] + 1) * v2`；PAL3::Render: `gbMatrixStack::Rotate(v9, g_fPalScript_C12B2C, &v44)`；ResetGlobalPos/Op_Trigger 置0"
  },
  "0x00c12b30": {
-  "name": "g_fPalScript_C12B30",
+  "name": "g_fIdleRotateZ",
   "source": "binary:8 decomp refs, 4-byte access; cls=PalScript, 9 funcs | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "type": "float",
-  "category": "game_state"
+  "category": "game_state",
+  "name_note": "PalScriptWaitTimer::UpdateIdleTimer: `g_fPalScript_C12B30 = this[1].m_fElapsed * v2`；PAL3::Render: `gbMatrixStack::Rotate(v9, g_fPalScript_C12B30, &v45)`；ResetGlobalPos/Op_Trigger 置0"
  },
  "0x00c12b38": {
   "name": "g_nunknown_libname_331_C12B38",
@@ -2869,10 +2877,11 @@
   "category": "game_state"
  },
  "0x00c12b40": {
-  "name": "g_nunknown_libname_331_C12B40",
+  "name": "g_effectUpdateNode",
   "source": "binary:8 decomp refs, 4-byte access; cls=unknown_libname_331, 3 funcs | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "type": "int",
-  "category": "game_state"
+  "category": "game_state",
+  "name_note": "EffectUpdate: `v2 = g_nunknown_libname_331_C12B40` / `if ( *(_DWORD *)(g_nunknown_libname_331_C12B40 + 88) == 3 )` / `gbVisNode::SetTimeScale(*(gbVisNode **)(g_nunknown_libname_331_C12B40 + 92), 0.0)`"
  },
  "0x00c12b48": {
   "name": "g_RoleSystemInstance",
@@ -2906,10 +2915,11 @@
   "category": "game_state"
  },
  "0x00d8e46c": {
-  "name": "g_nPtrArray_D8E46C",
+  "name": "g_nPtrArrayCount",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "category": "game_state"
+  "category": "game_state",
+  "name_note": "PtrArray::SetSize: `g_nPtrArray_D8E46C = 0`；PtrArray::FindByName: `if ( g_nPtrArray_D8E46C > 0 )` / `while ( v2 < g_nPtrArray_D8E46C )`；LoadAudioFromFile: `Buffer = g_nPtrArray_D8E46C`"
  },
  "0x00d8e470": {
   "name": "Block",
@@ -3002,10 +3012,11 @@
   "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：待 | 窗口切片定谳20261120: 该地址=g_gamefrm(UIGameFrm)内部子对象窗口(布局锚点表精确互证: +0x1394=UITitle段(CCBEditor型=另一切片误型))——IDA切片锚名, 非独立分配"
  },
  "0x00dc10fc": {
-  "name": "g_nsub_41FA90_DC10FC",
+  "name": "g_loadingProgressUI",
   "source": "binary:7 decomp refs, 4-byte access; cls=sub_41FA90, 3 funcs | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "type": "int",
-  "category": "game_state"
+  "category": "game_state",
+  "name_note": "PAL3::LoadingTimerCallback: `if ( g_nsub_41FA90_DC10FC )` / `UIScrollBar::SetRange((UIScrollBar *)(g_nsub_41FA90_DC10FC + 72), 1.0)` / `UIProgressBar::FindChildByName((UIProgressBar *)(g_nsub_41FA90_DC10FC + 72), ...)`"
  },
  "0x00dc1100": {
   "name": "g_nMiniGameState",
@@ -3614,16 +3625,18 @@
   "source": " | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）"
  },
  "0x01895048": {
-  "name": "g_pRenderEffect_1895048",
+  "name": "g_pUIAnimateRenderEffect",
   "source": "binary:6 decomp refs, 4-byte access; cls=TextureLibDataBase, 7 funcs | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "type": "gbRenderEffect *",
-  "category": "game_state"
+  "category": "game_state",
+  "name_note": "UIAnimateCtrlEX::Render: `gbDynVertBuf::RenderUIQuad(DynVertBuf, &v18, 1, g_pRenderEffect_1895048, &v21)`；TextureLibDataBase::_CheckItem/_GetItemNum/SetLibFolder 均 `v = g_pRenderEffect_1895048`"
  },
  "0x0189504c": {
-  "name": "g_pRenderEffect_189504C",
+  "name": "g_pUITileRenderEffect",
   "source": "binary:8 decomp refs, 4-byte access; cls=UIWnd, 9 funcs | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "type": "gbRenderEffect *",
-  "category": "game_state"
+  "category": "game_state",
+  "name_note": "UIPushButton::RenderTile: `gbDynVertBuf::RenderUIQuad(DynVertBuf, &v11, 1, g_pRenderEffect_189504C, &v12)`；UITextArea::UpdateChildLayout 同；TextureLibDataBase::_CheckItem: `v7 = g_pRenderEffect_189504C`"
  },
  "0x01895050": {
   "name": "g_pUINotRenderEffect",
@@ -6256,10 +6269,11 @@
   "category": "pending"
  },
  "0x00a00001": {
-  "name": "unk_A00001",
+  "name": "g_cameraUICreateParam",
   "type": "int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "CameraCtrl::CreateCameraUI 连续 `&unk_A00001` 作为控件创建参数；PE 数据段 +1 偏移，非 4 字节对齐全局"
  },
  "0x00a00102": {
   "name": "byte_A00102",
@@ -8397,10 +8411,11 @@
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_C11752; BSS 零初始化域"
  },
  "0x00d8bc2c": {
-  "name": "byte_D8BC2C",
+  "name": "g_uiBigMapRenderFlags",
   "type": "char",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8BC2C; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8BC2C; BSS 零初始化域",
+  "name_note": "UIBigMap::RenderRole: `if ( (byte_D8BC2C[0] & 1) == 0 )` / `byte_D8BC2C[0] |= 1u` / `if ( (byte_D8BC2C[0] & 2) == 0 )` / `byte_D8BC2C[0] |= 2u`"
  },
  "0x00d8c324": {
   "name": "byte_D8C324",
@@ -10955,10 +10970,11 @@
   "evidence_level": "B"
  },
  "0x00c10cd0": {
-  "name": "dword_C10CD0",
+  "name": "g_fScriptTimeScale",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10CD0; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10CD0; BSS 零初始化域",
+  "name_note": "ScriptUpdate: `v6 = *(float *)&dword_C10CD0 + *(float *)&dt`；Actor::DoSceneTransition: `dword_C10CD0 = v58`；PAL3::FullInit/NPC::SetSceneFlag 置0（按 float 位型使用）"
  },
  "0x00c10cd4": {
   "name": "dword_C10CD4",
@@ -12298,10 +12314,11 @@
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_DE8DF0; BSS 零初始化域"
  },
  "0x00de9384": {
-  "name": "dword_DE9384",
+  "name": "g_effectInstancePool",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_DE9384; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_DE9384; BSS 零初始化域",
+  "name_note": "CEffectSystem::CEffectSystem: `...(**(_DWORD **)dword_DE9384 + 8))(...)`；`*(_DWORD *)dword_DE9384`；CEffectSystem::UpdateEffectStatistics: `*(_DWORD *)(dword_DE9384 + 4) = gbVertPoolMgr::GetDynVertBuf(...)`；ResetEffectPool 置0"
  },
  "0x00de997c": {
   "name": "dword_DE997C",
@@ -14480,10 +14497,11 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
  "0x00c10d38": {
-  "name": "dword_C10D38",
+  "name": "g_nUICaptionSaveFlag",
   "type": "int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "StateUI::SaveData: `UICaption::SetEnable((UICaption *)(v12 + 1072), (int)&dword_C10D38, 1)`；同函数另两处 `SetEnable(..., (int)&dword_C10D38, 0)`（213 处引用集中在存档 UI 显隐）"
  },
  "0x00d8b4a0": {
   "name": "dword_D8B4A0",
@@ -14522,10 +14540,11 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
  "0x00dba134": {
-  "name": "dword_DBA134",
+  "name": "g_textBoxManager",
   "type": "int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "ScriptVM::ExecuteBlock: `PalScriptMgr::ShowTextBox((PalScriptMgr *)&dword_DBA134, v84)`；RoleSystem::TryMoveToTarget / StartPathMove 同形调用"
  },
  "0x00dc343c": {
   "name": "dword_DC343C",
@@ -14534,10 +14553,11 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
  "0x00dc3f3c": {
-  "name": "dword_DC3F3C",
+  "name": "g_szAttributeLabel",
   "type": "int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "name_note": "RoleAtt::FormatAttributeText: `sprintf(&String2[60], \"%s \", (const char *)&dword_DC3F3C)`；MainPropUI::DisplayCaption: `sprintf(&this->m_unk_0x64[4], \"%s %d\", (const char *)&dword_DC3F3C, ...)`；SwordUI::OnMessage: `lstrcpyA(String1, (LPCSTR)&dword_DC3F3C)`（属性名前缀缓冲）"
  },
  "0x00dc403c": {
   "name": "dword_DC403C",

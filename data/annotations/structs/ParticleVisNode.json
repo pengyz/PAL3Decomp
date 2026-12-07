@@ -28,45 +28,6 @@
    },
    "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 m"
   },
-  "0x0052b9a0": {
-   "name": "_todo_52B9A0",
-   "source": "修复 2026-10-17: 待 idapro decompile 定真名 + declaration_only",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": " | 债清偿定谳20261121: debt_ready——真体洁净: 静态初始化守卫(g_bStaticInitFlags) (probe23函数头验证+probe24就地反编译) | 债清偿20261121: probe24体洁净(静态初始化守卫)→摘declaration_only; IDB mangle=ParticleVisNode真主, SceneVisNode同址=孪生声明(保留decl_only)"
-  },
-  "0x0052b9e0": {
-   "name": "_todo_52B9E0",
-   "source": "修复 2026-10-17: 待 idapro decompile 定真名 + declaration_only",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": " | 债清偿定谳20261121: compiler_regen——浮点×2编译器桩(fld/fadd/fstp/retn, 同0x51d700族) (probe23函数头验证+probe24就地反编译)"
-  },
-  "0x0052ba00": {
-   "name": "_todo_52BA00",
-   "source": "修复 2026-10-17: 待 idapro decompile 定真名 + declaration_only",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": " | 债清偿定谳20261121: compiler_regen——浮点×2编译器桩 (probe23函数头验证+probe24就地反编译)"
-  },
   "0x00542108": {
    "name": "Render",
    "name_note": "旧名后缀 542108 即地址 0x00542108，decomp 入口 0x00542108；按函数语义去地址后缀正名。",
@@ -166,10 +127,9 @@
   },
   "0x005420fc": {
    "name": "AttachSelf",
-   "name_note": "旧名后缀 5420fc 即地址 0x005420FC，decomp 入口 0x005420fc；按函数语义去地址后缀正名。",
+   "name_note": "槽链传播: 同址语义名(ParticleVisNode_adjthunk_20FC)沿override链正名",
    "source": "C7_backfill 20261115: 自有槽缺条目(定义路由断链), 名签=槽位契约",
    "evidence_level": "binary_vtable_slot",
-   "name_note": "槽链传播: 同址语义名(ParticleVisNode_adjthunk_20FC)沿override链正名",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",

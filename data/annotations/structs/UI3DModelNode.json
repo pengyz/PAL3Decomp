@@ -131,7 +131,8 @@
    "name_note": "删除式析构（??_G 形）：4b74f0: 56 8b f1 e8 18 00 00 00 call 0x4b7510; test [esp+8],1; call 0x541d10; ret 4"
   },
   "0x004b7b60": {
-   "name": "_todo_7B60",
+   "name": "AddRotationAngle",
+   "name_note": "B级：`0x004B7B60` 与 ScreenEffectNode 同形（fld [esp+4]/fadd [ecx+0x5c]/fstp [ecx+0x5c]）⇒ 角度累加；成员 +0x5c 同 #395。",
    "source": "| [vtable 合并批 2026-10-16 analyzer] 槽注册 A 级本体=other:d9 44 24 04；表 0x0056F404 认领（ctor UI3DModelNode@0x4B74A0+27 + ~UI3DMo）连带 | 消双注 2026-10-17 verifier：skip_functions 同址=体排除面，本条=声明收编形 ⇒ declaration_only",
    "evidence_level": "A",
    "sig_model": {
@@ -144,7 +145,7 @@
    "name_note": " | 债清偿定谳20261121: debt_ready——真体洁净: 浮点累加+计数器16回绕(动画相位驱动) (probe23函数头验证+probe24就地反编译) | 债清偿20261121: probe24就地反编译体洁净→摘declaration_only恢复体发射; skip孪生同步摘除"
   },
   "0x004b7ba0": {
-   "name": "_todo_7BA0",
+   "name": "ClearBoneMatrices",
    "source": "| [vtable 合并批 2026-10-16 analyzer] 槽注册 A 级本体=real-method；表 0x0056F404 认领（ctor UI3DModelNode@0x4B74A0+27 + ~UI3DMo）连带",
    "evidence_level": "A",
    "sig_model": {
@@ -279,7 +280,7 @@
     },
     {
      "addr": "0x004b7b60",
-     "name": "_todo_7B60"
+     "name": "AddRotationAngle"
     },
     {
      "addr": "0x004b7f70"

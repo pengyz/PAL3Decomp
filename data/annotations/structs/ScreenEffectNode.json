@@ -55,7 +55,8 @@
    "name_note": "删除式析构（??_G 形）：4b7cc0: 56 8b f1 e8 18 00 00 00 call 0x4b7ce0; test [esp+8],1; call 0x541d10; ret 4"
   },
   "0x004b7f60": {
-   "name": "_todo_7F60",
+   "name": "AddRotationAngle",
+   "name_note": "B级：`0x004B7F60 d9 44 24 04` fld [esp+4]；`0x004B7F64 d8 41 5c` fadd [ecx+0x5c]；`0x004B7F67 d9 59 5c` fstp [ecx+0x5c] ⇒ 对 m_fRotationAngle(+0x5c) 累加参数（#395 已定名该成员）。",
    "source": "| [vtable 合并批 2026-10-16 analyzer] 槽注册 A 级本体=other:d9 44 24 04；表 0x0056F450 认领（ctor ScreenEffectNode@0x4B7C30+110 + dto）连带 | 消双注 2026-10-17 verifier：skip_functions 同址=体排除面，本条=声明收编形 ⇒ declaration_only",
    "evidence_level": "A",
    "sig_model": {
@@ -68,7 +69,7 @@
    "name_note": " | 债清偿定谳20261121: debt_ready——真体洁净: 浮点累加(+23偏移计时漂移) (probe23函数头验证+probe24就地反编译) | 债清偿20261121: probe24就地反编译体洁净→摘declaration_only恢复体发射; skip孪生同步摘除"
   },
   "0x004b81a0": {
-   "name": "_todo_81A0",
+   "name": "SetEffectSize",
    "source": "| [vtable 合并批 2026-10-16 analyzer] 槽注册 A 级本体=real-method；表 0x0056F450 认领（ctor ScreenEffectNode@0x4B7C30+110 + dto）连带 | 消双注 2026-10-17 verifier：skip_functions 同址=体排除面，本条=声明收编形 ⇒ declaration_only",
    "evidence_level": "A",
    "sig_model": {
@@ -203,7 +204,7 @@
     },
     {
      "addr": "0x004b7f60",
-     "name": "_todo_7F60"
+     "name": "AddRotationAngle"
     },
     {
      "addr": "0x004b7f70"

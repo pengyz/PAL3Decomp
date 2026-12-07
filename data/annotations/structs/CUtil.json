@@ -34,6 +34,7 @@
   },
   "0x540": {
    "name": "m_nTodo_540",
+    "name_note": "地址后缀依据：本条键 0x540；旧名后缀 `_540` 是该偏移/VA 的十六进制低段，仅作地址消歧、无独立语义；保留原名。",
    "type": "int",
    "source": "binary_scan:1refs | [成员用法语义 2026-10-17 analyzer 证据账目制] 挂账：用途形=ctor 清零/取址走查基（`&m+91` 缓冲走查）——五面不闭合不赋名",
    "evidence_level": "unverified"
@@ -298,7 +299,8 @@
    "sig_note": "2026-11-18 mangle硬真值全量定谳(DispatchCommand): int(int,int *); 原注解2026-11-18 mangle硬真值定谳(HPAH): int(int *)"
   },
   "0x00523b90": {
-   "name": "sub_523B90",
+   "name": "OnMessage",
+   "name_note": "B级：`0x00523B95 3D E8 03 00 00` cmp eax,0x3e8；`0x523BAB E8 60 21 F2 FF` call 0x445D10（UIWnd::OnMessage）；`0x523BB1 C2 0C 00` ret0xc ⇒ OnMessage 覆写。",
    "source": "vtable_gap_fill_v1(IDB:?sub_523B90@CUtil@@QAEHXZ) | vtable_sig_arity_fill(ret-N=12) | vtable_sig_arity_fill(ret-N=12) | multiclaim 裁决 2026-11-03: 败于 CUtil（uniq=6）",
    "evidence_level": "unverified",
    "adjudication": "rejected",

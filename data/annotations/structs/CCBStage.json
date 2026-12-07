@@ -61,7 +61,8 @@
       "name": "m_nTodo_094",
       "type": "int",
       "source": "B:naming_m_n+FPU_misattrib",
-      "evidence_level": "unverified"
+      "evidence_level": "unverified",
+     "name_note": "N28待证: 后缀0x094与偏移/VA尚未坐实"
     },
     "0x98": {
       "name": "m_nStageStatus",
@@ -4120,7 +4121,8 @@
       "sig_note": "2026-11-18 mangle硬真值全量定谳(ShowSlotPage4): int(char,int,int); 原注解2026-11-18 mangle硬真值定谳(DHH): char(int,in"
     },
     "0x004feef0": {
-      "name": "sub_4FEEF0",
+      "name": "ProcessStageTask",
+      "name_note": "B级：`0x004FEEF6 8B 86 A0 00 00 00` mov eax,[esi+0xa0] 取任务计数；`0x4FEF82 C6 47 29 01` 置任务+0x29 标志；`0x4FEF9F C2 04 00` ret4 ⇒ 遍历/推进 tagStageTask。",
       "source": "[函数归属判定 2026-10-17·主攻点 2 续] IDB 类限定名 CCBStage::sub_4FEEF0（A 级归属证=decomp 限定名形 ✓ 非 signature this）⇒ 迁入 CCBStage 方法面",
       "evidence_level": "A",
       "name_source": "IDA语义分析 2026-11-01 批15",
