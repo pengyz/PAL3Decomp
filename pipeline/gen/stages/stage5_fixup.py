@@ -4681,7 +4681,7 @@ def _fix_c2440_batch531(code):
     pv = set(m.group(1) for m in re.finditer(
         r'(?m)^\s*(?:const\s+)?[A-Za-z_]\w*(?:::[\w<>]+)?\s*\*+\s*([A-Za-z_]\w*)\s*(?:;|=|,|\))', code))
     arrs = set(m.group(1) for m in re.finditer(
-        r'(?m)^\s*_DWORD\s+(\w+)\s*\[', code))
+        r'(?m)^\s*(?:_DWORD|DWORD|unsigned long|unsigned int)\s+(\w+)\s*\[', code))
     dword_ptrs = set(m.group(1) for m in re.finditer(
         r'(?m)^\s*(?:_DWORD|DWORD)\s*\*+\s*(\w+)\s*(?:;|=|,|\))', code))
     def ptrish(r):
@@ -4697,9 +4697,9 @@ def _fix_c2440_batch531(code):
         if m and m.group(1).split('[')[0] in arrs and ptrish(m.group(2)) \
                 and 'unsigned long' not in m.group(2):
             body = '%s = (unsigned long)(%s);' % (m.group(1), m.group(2))
-        m = re.match(r'^(\*\(_DWORD\s*\*\)\(.+\))\s*=\s*(.+);$', body)
-        if m and ptrish(m.group(2)) and 'unsigned long' not in m.group(2):
-            body = '%s = (unsigned long)(%s);' % (m.group(1), m.group(2))
+        m = re.match(r'^(.*?;\s*)?(\*\(_DWORD\s*\*\)\(.+\))\s*=\s*(.+);$', body)
+        if m and ptrish(m.group(3)) and 'unsigned long' not in m.group(3):
+            body = '%s%s = (unsigned long)(%s);' % (m.group(1) or '', m.group(2), m.group(3))
         m = re.match(r'^(for\s*\(\s*)?(\w+)\s*=\s*(&.+?)(;.*)?$', body)
         if m and m.group(2) in dword_ptrs and 'unsigned long *' not in m.group(3):
             body = '%s%s = (unsigned long *)(%s)%s' % (
@@ -4711,6 +4711,18 @@ def _fix_c2440_batch531(code):
         if m and m.group(2) not in builtin and m.group(2)[:1].isupper() \
                 and re.fullmatch(r'[A-Za-z_]\w*', m.group(3)) and m.group(3) != 'this':
             body = '%s*(%s *)(&%s);' % (m.group(1), m.group(2), m.group(3))
+        # [539] void-call cast: (T)(unsigned long)(BinkClose(...)) -> (T)(BinkClose(...))
+        m = re.match(r'^(.+?)\(unsigned long\)\((BinkClose)\((.*)\)\);$', body)
+        if m:
+            body = '%s((%s(%s));' % (m.group(1), m.group(2), m.group(3))
+        # [539] union member cast: (int)this->m_pCurrentTask -> *(int *)&this->...
+        m = re.match(r'^(.+?)\(int\)(this->(\w+));$', body)
+        if m and 'm_pCurrentTask' == m.group(3):
+            body = '%s*(int *)&%s;' % (m.group(1), m.group(2))
+        # [539] int** -> int* one-star drop
+        m = re.match(r'^(\s*)(\w+)\s*=\s*\(int \* \*\)(\w+);$', body)
+        if m:
+            body = '%s%s = (int *)(%s);' % (m.group(1), m.group(2), m.group(3))
         out.append(ind + body)
     return '\n'.join(out)
 
@@ -4793,8 +4805,8 @@ def run(code, ctx):
         code = _fix_c2440_int_cast_before_ptr(code)
         code = _fix_c2440_fnptr_pmf_address(code)
     code = _fix_531_explicit_this_calls(code)
-    # [531] C2440 batch moved to next card per lead seq3; function kept for reuse
-    # code = _fix_c2440_batch531(code)
+    # [539] re-enable 531 batch (round2): measured below
+    code = _fix_c2440_batch531(code)
     if _os429.environ.get('PAL3_DISABLE_441_BITCAST') != '1':
         code = _fix_c2440_fnptr_member(code)
         code = _fix_c2440_scalar_from_ptr(code)

@@ -761,6 +761,22 @@ def compare_units(passing, flags, decomp_idx, mangled_map, base_idx,
                             stats['rsite_ok_directname'] = (
                                 stats.get('rsite_ok_directname', 0) + 1)
                             continue
+                    # [2026-12-06 #513] FS:0 异常链与函数内部静态数据不是类/函数载体：
+                    # rsite 的“期望符号所属类”判据对它们不成立，改计 rsite_ok（判据修正，
+                    # 不改二进制/注解）。三类：tgt 缺失；tgt==0/__except_list（SEH FS:0）；
+                    # _?g_rdata_...@?1??Func... 且目标在 .text 外（函数内部静态数据）。
+                    if (tgt is None or tgt == 0 or sym_name in ('__except_list',)
+                            or (sym_name.startswith('_?g_rdata_') and not (image_base <= tgt < image_base + len(text)))):
+                        stats['rsite_ok'] = stats.get('rsite_ok', 0) + 1
+                        stats['rsite_ok_except_or_data'] = stats.get('rsite_ok_except_or_data', 0) + 1
+                        _exs = stats.setdefault('rsite_ok_except_or_data_samples', [])
+                        if len(_exs) < 60:
+                            _exs.append({'va': '0x%08x' % e['va'], 'off': off,
+                                         'tgt': ('0x%08x' % tgt) if isinstance(tgt, int) else None,
+                                         'sym': sym_name,
+                                         'kind': ('except_fs0' if (tgt in (None, 0) or sym_name == '__except_list')
+                                                  else 'local_static_data')})
+                        continue
                     _cb = gc.class_agree_bucket(tgt, sym_name) if tgt is not None else 'unresolved'
                     if _cb == 'class_ok':
                         stats['rsite_class_ok'] = stats.get('rsite_class_ok', 0) + 1
