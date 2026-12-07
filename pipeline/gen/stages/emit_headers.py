@@ -4575,6 +4575,11 @@ def main():
         # :: names are nested types — emitted inside parent via scope tree
         if '::' in cls_name:
             continue
+        # [#555] `_inline_*`/`::$hash` 合成类型由 _ns_udts.h 提升发射（union/struct 成员形），
+        # 不能再发独立 `class _inline_X {…}` 头：与 union 定义同名 ⇒ C2011/C2027
+        # （_inline_PalScript_m_RoleSlotArray 实证）。判据只看合成名形态，无类名特例。
+        if is_synthetic_inline_type(cls_name):
+            continue
         # [2026-12-02 嵌套枚举不独立成类单元] 类属枚举只在 owner 类内发射；
         #   IDB 导出把它当顶层 UDT 时，不再生成 class + char _tail_000[1] 伪类
         #   （UIPUSHBUTTON_STATE.h 实证；C2065 的真正修法在 stage4 值限定）。
@@ -5052,6 +5057,20 @@ def _ann_global_type(addr):
     return _ANN_GLOBAL_TYPE_CACHE.get(addr)
 
 
+def _merge_forced_refs(cached, glb_names, refs, disabled=False):
+    """[#551] 头决策缓存 ∪ 当前 decomp 引用（只增不减）。
+
+    缓存 (_decomp_derived_header_facts.json) 是某次全量 export 的快照；之后
+    重导出会改 decomp 名字（如 dword_DBA134 → g_textBoxManager），缓存不随之
+    刷新 ⇒ 新名不进 forced ⇒ C2065。这里只把「当前 decomp 里出现且存在于
+    _globs 的名字」并入，集合不会收缩；env 关时退回纯缓存。
+    """
+    out = set(cached)
+    if not disabled:
+        out |= (set(refs) & set(glb_names))
+    return out
+
+
 def _forced_global_entries():
     """Decomp-referenced globals that current skip filters would silence.
 
@@ -5070,6 +5089,13 @@ def _forced_global_entries():
     # 原 `ref = _referenced_identifiers()` 是全量 decomp body 标识符扫描，
     # 射程 export 下集合漂移 => forced 集合漂移 => 全局被错误静默。
     ref = load_header_facts()['forced_global_names']
+    # [#551] 缓存(11-22)与当前全量 decomp 漂移：并集当前 decomp 中确实存在
+    # 于 _globs 的标识符。只增不减，兜住 re-export 改名后的 C2065（如 g_textBoxManager）。
+    import os as _os551
+    ref = _merge_forced_refs(
+        ref, {g.get('name') for g in _glbs.values()},
+        _referenced_identifiers(),
+        disabled=_os551.environ.get('PAL3_DISABLE_551_FORCED_UNION') == '1')
     forced = set()
     extra = []
     for nm in ref:
@@ -6209,6 +6235,15 @@ def generate_globals_cpp():
 
 
 _SDK_UNION_DEF_TEXT = None
+
+
+def is_synthetic_inline_type(cls_name):
+    """[#555] 合成内联类型：`_inline_*` 基名或 `Cls::$hash` 变体。
+
+    这类类型不是独立编译单元，声明统一进 `_ns_udts.h`（提升发射）。
+    """
+    return bool(cls_name) and (
+        cls_name.startswith('_inline_') or '::$' in cls_name)
 
 
 def _sdk_defines_union(type_name):

@@ -6,6 +6,7 @@ Usage:
 """
 import ida_auto, ida_funcs, ida_hexrays, ida_name, ida_typeinf, idautils, idc
 from synth_globals import _synth_global_entries  # [N423] 合成全局纯函数
+from export_data_decls import infer_decl_type  # [#553] 被引用数据符号按引用宽度导出
 import ida_segment as idaseg
 import json, os, sys, time, glob, re
 
@@ -133,6 +134,7 @@ TEXT_END = 0x005695D0
 
 RDATA_START = 0x0056A000
 RDATA_END = 0x0057F178
+_XREF_MAP_G = {}  # [#553] 跨作用域共享 rdata xref map（frm -> set(addrs)）
 
 # ---------------------------------------------------------------------------
 # [t4-DECLARED-EXCEPTION] export 读 data/annotations/ —— 有意取舍，本轮不迁移
@@ -749,6 +751,7 @@ def main():
         _T_DECOMP = _t.time()
         # [#448] 数据引用映射：IDB XrefsTo(.rdata) → frm，供每函数 data_refs 使用
         _XREF_MAP = _build_rdata_xref_map() if os.environ.get('PAL3_EXPORT_DATA_REFS', '1') != '0' else {}
+        _XREF_MAP_G.clear(); _XREF_MAP_G.update(_XREF_MAP)
         log("[#448] rdata xref map: %d source instructions" % len(_XREF_MAP))
         log('[S1-DIAG] decompile loop start: %.1fs (非函数产物+准备耗时)' % (_T_DECOMP-_T0))
         exported = 0
@@ -1403,6 +1406,7 @@ def export_structs(log):
 
     # Export globals from the IDB (names and types set by apply_annotations.py)
     _globals = {}
+    _decl_candidates = {}
     for _seg in range(idaseg.get_segm_qty()):
         _s = idaseg.getnseg(_seg)
         if not _s:
@@ -1425,6 +1429,8 @@ def export_structs(log):
                     _globals[hex(_ea)] = {'name': _name, 'type': _type}
                     _ea += idc.get_item_size(_ea)
                     continue
+                # [#553] 无类型的具名数据：先记候选，稍后按「有代码 xref」补声明
+                _decl_candidates[hex(_ea)] = _name
             _ea += 1
     if _globals:
         result['_globals'] = _globals
@@ -1471,6 +1477,64 @@ def export_structs(log):
                 else:
                     _info['type'] = 'skip'
                     _info['skip_reason'] = 'rdata:compiler_generated'
+
+    # [#553] 有代码 xref 的数据符号 ⇒ 按引用宽度导出声明（通用判据：只看 xref+字节/宽度）
+    # 默认关：实测 264 条 string 声明会让 include/pal3/gen/_ns_udts.h 的嵌套 union 自引用（C2027），
+    # 需先修 UDT 发射顺序，再打开；env 开关保留证据可复现。
+    try:
+        if os.environ.get('PAL3_EXPORT_DECL_XREF', '0') != '1':
+            raise RuntimeError('disabled')
+        _ref_targets = set()
+        for _frm, _addrs in (_XREF_MAP_G or {}).items():
+            _ref_targets.update(_addrs)
+        _n553 = 0
+        for _a_s, _name in _decl_candidates.items():
+            _addr = int(_a_s, 16)
+            if _addr not in _ref_targets:
+                continue
+            _w = 0
+            try:
+                _w = int(idc.get_item_size(_addr) or 0)
+            except Exception:
+                _w = 0
+            if _w <= 0:
+                _w = 4
+            try:
+                _data = idc.get_bytes(_addr, min(_w, 64))
+            except Exception:
+                _data = None
+            _t = infer_decl_type(_name, _data, _w, strings_only=True)
+            if _t:
+                _globals[_a_s] = {'name': _name, 'type': _t}
+                _n553 += 1
+        # 已被 .rdata 标 skip 的引用符号：同一判据翻回声明
+        for _a_s in list(_globals.keys()):
+            _info = _globals[_a_s]
+            if _info.get('type') not in ('skip', 'exclude'):
+                continue
+            _addr = int(_a_s, 16)
+            if _addr not in _ref_targets:
+                continue
+            _name = _info.get('name') or _decl_candidates.get(_a_s) or ''
+            _w = 0
+            try:
+                _w = int(idc.get_item_size(_addr) or 0)
+            except Exception:
+                _w = 0
+            if _w <= 0:
+                _w = 4
+            try:
+                _data = idc.get_bytes(_addr, min(_w, 64))
+            except Exception:
+                _data = None
+            _t = infer_decl_type(_name, _data, _w, strings_only=True)
+            if _t:
+                _info['type'] = _t
+                _info.pop('skip_reason', None)
+                _n553 += 1
+        log('[#553] xref data decls: %d (targets=%d, candidates=%d)' % (_n553, len(_ref_targets), len(_decl_candidates)))
+    except Exception as _e:
+        log('[#553] xref data decl failed: %s' % _e)
 
     # Merge annotation-skipped globals into export (closing the annotation→export→codegen gap)
     # Two cases:
