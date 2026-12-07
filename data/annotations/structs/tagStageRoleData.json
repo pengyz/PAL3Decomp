@@ -111,9 +111,9 @@
    "evidence_level": "A"
   },
     "0x7c": {
-      "name": "m_unk_0x7C",
-      "type": "int",
-      "source": "#466 OVERLAP-VIEW补成员: 原全局 g_fCombatTimer; 访问 0x0050d680",
+      "name": "m_fCombatTimer",
+      "type": "float",
+      "source": "#554 A档改名+型订正: 原全局 g_fCombatTimer@0x17abcdc = 宿主+0x7c; disasm 0x50d680 `fstp DWORD PTR ds:0x17abcdc` / 0x50d69f `fsub DWORD PTR ds:0x17abcdc`（float 写/减，2处）",
       "evidence_level": "B"
     }
   }

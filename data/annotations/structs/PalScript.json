@@ -478,34 +478,40 @@
          "type": "PalScript *"
         },
         {
-         "name": "m_bFormationReady",
+         "name": "m_bPartyFormationFlag",
          "offset": 460,
-         "type": "unsigned char"
+         "type": "unsigned char",
+         "source": "#554 B档: 原全局 g_bPartyFormationFlag@0xc10cc0 = 宿主+0x1cc; disasm 0x40c591 `cmp BYTE PTR ds:0xc10cc0,bl` / 0x40c5de `mov BYTE PTR ds:0xc10cc0,bl`（2处）"
         },
         {
-         "name": "m_nSceneTransitionParam",
+         "name": "m_bNpcSceneEventFlag",
          "offset": 461,
-         "type": "unsigned char"
+         "type": "unsigned char",
+         "source": "#554 B档: 原全局 g_bNpcSceneEventFlag@0xc10cc1 = 宿主+0x1cd; disasm 0x4075b1 `mov al,ds:0xc10cc1` / 0x409125 `mov BYTE PTR ds:0xc10cc1,bl`（2处）"
         },
         {
-         "name": "_todo_35c",
+         "name": "m_nPrevActiveRoleIndex",
          "offset": 464,
-         "type": "int"
+         "type": "int",
+         "source": "#554 B档: 原全局 g_nPrevActiveRoleIndex@0xc10cc4 = 宿主+0x1d0; disasm 0x4078d6 `mov DWORD PTR ds:0xc10cc4,ebx` / 0x4aaa22 `mov eax,ds:0xc10cc4`（2处）"
         },
         {
-         "name": "_todo_360",
+         "name": "m_nActiveRoleIndex",
          "offset": 468,
-         "type": "int"
+         "type": "int",
+         "source": "#554 B档: 原全局 g_nActiveRoleIndex@0xc10cc8 = 宿主+0x1d4; disasm 0x4092ca `mov DWORD PTR ds:0xc10cc8,ebx` / 0x40c33c `mov eax,ds:0xc10cc8`（2处）"
         },
         {
-         "name": "m_fFadeTimer",
+         "name": "m_fScriptTimeScale",
          "offset": 476,
-         "type": "float"
+         "type": "float",
+         "source": "#554 B档: 原全局 g_fScriptTimeScale@0xc10cd0 = 宿主+0x1dc; disasm 0x409141 `mov ds:0xc10cd0,eax` / 0x40c541 `fld DWORD PTR ds:0xc10cd0`（float，2处）"
         },
         {
-         "name": "_todo_36c",
+         "name": "m_nMagicWaitCounter",
          "offset": 480,
-         "type": "int"
+         "type": "int",
+         "source": "#554 B档: 原全局 g_nMagicWaitCounter@0xc10cd4 = 宿主+0x1e0; disasm 0x409089 `mov DWORD PTR ds:0xc10cd4,ebx` / 0x512f78 `mov eax,ds:0xc10cd4`（2处）"
         },
         {
          "name": "m_szSceneUIText",
@@ -992,7 +998,8 @@
         {
          "offset": 460,
          "name": "m_bPartyFormationFlag",
-         "type": "unsigned char"
+         "type": "unsigned char",
+         "source": "#554 B档: 原全局 g_bPartyFormationFlag@0xc10cc0 = 宿主+0x1cc; disasm 0x40c591 `cmp BYTE PTR ds:0xc10cc0,bl` / 0x40c5de `mov BYTE PTR ds:0xc10cc0,bl`（2处）"
         },
         {
          "offset": 461,
