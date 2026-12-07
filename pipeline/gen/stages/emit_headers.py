@@ -5622,6 +5622,17 @@ def generate_globals():
                 h_lines.append('extern %s %s; // %s' % (_typ2, name, addr_str))
         else:
             h_lines.append('extern %s %s; // %s' % (typ, name, addr_str))
+        # [531] 同址双名 alias（merge 归一键碰撞时保留旧名 extern，防 C2065）
+        for _al in (g.get('_aliases') or ()):
+            _an = _al.get('name'); _at = _al.get('type') or 'int'
+            if not _an:
+                continue
+            import re as _re_al
+            _am = _re_al.match(r'^(.*?)\[\s*([0-9]*)\s*\]$', _at)
+            if _am:
+                h_lines.append('extern %s %s[%s]; // %s alias' % (_am.group(1).strip(), _an, _am.group(2), addr_str))
+            else:
+                h_lines.append('extern %s %s; // %s alias' % (_at, _an, addr_str))
 
     # NOTE: Globals from annotations globals.json that are not in _globals
     # (because they overlap with larger struct instances like g_SceneMgr)

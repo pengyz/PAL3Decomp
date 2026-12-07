@@ -45,5 +45,36 @@
       "to": "UIWnd",
       "reason": "同上的 Hex-Rays 伪类型（iostream 基类名被误挂到 UIWnd 参数上）；产物两态 tree_sha 相同。"
     }
+  ],
+  "bitcast_rules": [
+    {
+      "rule": "pmf_compare_int",
+      "enabled": true,
+      "reason": "VC6 成员函数指针与整数比较被视为不兼容类型（C2446/C2040）；按位面语义统一为 unsigned long 比较，不解释虚/非虚。",
+      "evidence": [
+        "pal3/src/Combat/CCBSystem.cpp:3008/3009 编译报 C2446/C2276",
+        "docs/audit/2026-12-07-pmf-bits-compare.md"
+      ]
+    },
+    {
+      "rule": "this_compare_int",
+      "enabled": true,
+      "reason": "_this 指针与 unsigned long 比较（C2040）；指针侧按 unsigned long 位面比较。",
+      "evidence": [
+        "pal3/src/Script/PalScript.cpp:928/964 编译报 C2040",
+        "docs/audit/2026-12-07-pmf-bits-compare.md"
+      ]
+    }
+  ],
+  "text_passes": [
+    {
+      "rule": "leaked_nval_local",
+      "enabled": true,
+      "reason": "Hex-Rays 体引用 nValN 但 local_vars 缺条目(IDA decomp 缺陷), C++ 解析到 globals.h `extern void * nVal3`(0x005dc3dc); 在函数体首补 `int nValN;` 局部声明, 只对无任何声明且非成员访问的体引用生效。",
+      "evidence": [
+        "asm/pal3/decomp/CCBSystem_CheckBattleEndvoid_00513840.json: local_vars 无 nVal3, 体 8 处引用(行72/81/90/135/140/142/153+); globals.h:192 `extern void * nVal3; // 0x005dc3dc`",
+        "docs/audit/2026-12-07-ccbsystem-39-attribution.md §2/§4 两态读数"
+      ]
+    }
   ]
 }

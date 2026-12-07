@@ -28,3 +28,19 @@ def pmf_cast_rule():
         if e.get('rule') == 'pmf_address_to_int_param':
             return e
     return None
+
+
+def bitcast_rule(name):
+    """按名取位面转换规则（#519）。缺条目或 enabled=false ⇒ None。"""
+    for e in load().get('bitcast_rules', []):
+        if e.get('rule') == name and e.get('enabled', True):
+            return e
+    return None
+
+
+def text_pass(name):
+    """按名取文本变换开关（#528）。缺条目或 enabled=false ⇒ None。"""
+    for e in load().get('text_passes', []):
+        if e.get('rule') == name and e.get('enabled', True):
+            return e
+    return None

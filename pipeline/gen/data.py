@@ -307,10 +307,19 @@ def merge_globals(export_globs, ann_globs, referenced_names=None):
                 e['_ann_evidence'] = ev
                 e['_src'] = 'export+ann'
             if ann.get('name'):
+                if e.get('name') and e.get('name') != ann['name']:
+                    e.setdefault('_aliases', []).append({'name': e['name'], 'type': e.get('type')})
                 e['name'] = ann['name']
-        out[ak] = e
+        if ak in out:
+            _prev = out[ak]
+            if e.get('name') and e.get('name') != _prev.get('name'):
+                _prev.setdefault('_aliases', []).append({'name': e.get('name'), 'type': e.get('type')})
+        else:
+            out[ak] = e
     for ak, a in ann_by_addr.items():
         if ak in out:
+            if a.get('name') and a.get('name') != out[ak].get('name'):
+                out[ak].setdefault('_aliases', []).append({'name': a.get('name'), 'type': a.get('type')})
             continue
         if a.get('type') in ('skip', 'exclude'):
             continue

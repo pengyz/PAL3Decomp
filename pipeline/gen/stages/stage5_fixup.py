@@ -21,6 +21,7 @@ import re
 import struct as _struct
 
 from data import store
+import hardcode_policies
 
 
 # ============================================================
@@ -1697,6 +1698,80 @@ def _fix_line_addr_of_member_call(line):
     return line2
 
 
+# ------------------------------------------------------------
+# [#519] PMF 与整数比较 / _this 与整数比较：按位面统一
+# 只在「比较」表达式里触发；不做赋值、不碰实参、不按函数名/地址特例。
+# 开关：hardcode_policies.json → bitcast_rules（默认 enabled）。
+# ------------------------------------------------------------
+def _pmf_ref_is_method(expr, ctx):
+    """`Cls::Member` 是否为本工程已知成员方法（store.method_sigs 键）。"""
+    store = getattr(ctx, 'store', None)
+    if store is None:
+        return False
+    e = expr.strip()
+    m = re.match(r'^([A-Za-z_]\w*)::(~?[A-Za-z_]\w*)$', e)
+    if not m:
+        return False
+    key = '%s::%s' % (m.group(1), m.group(2).lstrip('~'))
+    return key in getattr(store, 'method_sigs', {})
+
+
+def _fix_line_pmf_compare_bits(line, ctx):
+    """[#519] `X == Cls::Method` / `Cls::Method != X` / `!Cls::Method`
+    ⇒ 两侧按 unsigned long 位面比较：`(unsigned long)(X) == _PmfToInt(&Cls::Method)`、
+    `!_PmfToInt(&Cls::Method)`。只认「PMF 与简单整数表达式」这一比较形。"""
+    if (hardcode_policies.bitcast_rule('pmf_compare_int') is None
+            or os.environ.get('PAL3_DISABLE_519_PMFCMP') == '1'):
+        return line
+    changed = False
+
+    def _pmf_arg(m):
+        nonlocal changed
+        rhs = m.group('rhs')
+        if not _pmf_ref_is_method(rhs, ctx):
+            return m.group(0)
+        lhs = m.group('lhs').strip()
+        if '::' in lhs or lhs.endswith(')'):
+            # LHS 已是函数指针 cast/PMF 表达式时不在这里改，留给其它规则
+            return m.group(0)
+        changed = True
+        return '%s(unsigned long)(%s) %s _PmfToInt(&%s)' % (
+            m.group('ind'), lhs, m.group('op'), rhs)
+
+    _CMP_RE = re.compile(
+        r'^(?P<ind>\s*(?:if|while)\s*\(\s*)(?P<lhs>[^()=!<>]+?)\s*'
+        r'(?P<op>==|!=)\s*(?P<rhs>[A-Za-z_]\w*::~?[A-Za-z_]\w*)(?!\w)(?!\s*\()')
+    line = _CMP_RE.sub(_pmf_arg, line)
+
+    def _bang(m):
+        nonlocal changed
+        if not _pmf_ref_is_method(m.group(1), ctx):
+            return m.group(0)
+        changed = True
+        return '!_PmfToInt(&%s)' % m.group(1)
+
+    line = re.sub(r'(?<![!=\w])!([A-Za-z_]\w*::~?[A-Za-z_]\w*)(?!\w)(?!\s*\()',
+                  _bang, line)
+    return line
+
+
+def _fix_line_this_compare_bits(line, ctx):
+    """[#519] `(int **)v1[1][1] != (unsigned long)v1` /
+    `*(int **)(...) != (unsigned long)x` ⇒ 指针侧按 `unsigned long` 位面比较。"""
+    if (hardcode_policies.bitcast_rule('this_compare_int') is None
+            or os.environ.get('PAL3_DISABLE_519_THISCMP') == '1'):
+        return line
+    out = line
+    # 形1：`(int **)EXPR <op> (unsigned long)Y` → `(unsigned long)EXPR <op> (unsigned long)Y`
+    out = re.sub(r'\(int \*\*\)\s*([A-Za-z_]\w*(?:\[\d+\])*(?:\[\d+\])*)\s*(==|!=)\s*(\(unsigned long\))',
+                 r'(unsigned long)\1 \2 \3', out)
+    # 形2：`*(int **)(EXPR) <op> (unsigned long)Y` → `(unsigned long)(*(int **)(EXPR)) <op> (unsigned long)Y`
+    out = re.sub(r'(?P<ind>\s*(?:if|while)\s*\(\s*)(?P<lhs>\*\(\s*int \*\*\s*\)\s*\([^()]*(?:\([^()]*\)[^()]*)*\))\s*(?P<op>==|!=)\s*(?P<rhs>\(unsigned long\)[^)\s]+)',
+                 lambda m: '%s(unsigned long)(%s) %s %s' % (m.group('ind'), m.group('lhs'), m.group('op'), m.group('rhs')),
+                 out)
+    return out
+
+
 def _fix_line_pmf_int_cast(line, vt, ctx, pmf_vars=None, int_vars=None):
     """[C2440 pmf->int] MSVC6 不允许成员函数指针直接转整数（C2440 'type cast'）。
     合法形=经 union 取位（_PmfToInt<T>，定义在 globals.h）。只按「表达式是
@@ -1761,6 +1836,8 @@ def _fix_line_pmf_int_cast(line, vt, ctx, pmf_vars=None, int_vars=None):
     if m_eq:
         line2 = line2[:m_eq.start(2)] + '(unsigned long)(' + m_eq.group(2) + ')' + line2[m_eq.end(2):]
         changed = True
+    line2 = _fix_line_pmf_compare_bits(line2, ctx)
+    line2 = _fix_line_this_compare_bits(line2, ctx)
     return line2
 
 def _normalize_int16_spelling(code):
@@ -2389,6 +2466,9 @@ def _fix_c2664_named_calls(code):
                     rule = None
             if not rule:
                 continue
+            # 顶层的「返回型 + Cls::Name(」是函数定义/声明行，不是调用，不能改实参
+            if re.match(r'^[A-Za-z_]\w*[\w\s\*&:<>,]*\s+[A-Za-z_]\w*::[A-Za-z_]\w*\s*\(', ln):
+                continue
             _no_semi_ok = ('IsColTriangle' in callee) or ('CmdUpdateRolePath' in callee)
             if ';' not in ln[m.end():] and not _no_semi_ok:
                 continue
@@ -2415,6 +2495,80 @@ def _fix_c2664_named_calls(code):
             lines[i] = ln[:m.end()] + ','.join(args) + ln[j-1:]
             ln = lines[i]
     return '\n'.join(lines)
+
+
+def _fix_typed_fnptr_calls(code):
+    """[#504] 通过函数指针类型的调用：把实参按声明的形参类型补 cast。
+
+    两类形态（都是生成树里实测的 C2664）：
+      1. 内联 cast 调用：`(*(void (__thiscall **)(int *, _DWORD))EXPR)(&f, 0)`
+      2. 先赋值过的函数指针变量：`v7 = (void (__stdcall *)(HWND,...))SendMessageA;` 后 `v7(voidptr, ...)`
+    只对形参是「指针/句柄」且实参没有 cast 的位置补；整数形参、已有 cast 一律不动。
+    """
+    if os.environ.get('PAL3_DISABLE_504_FNPTR'):
+        return code
+    _T = r'(?:void|int|char|float|double|long|unsigned|short|bool|HWND|UINT|WPARAM|LPARAM|LPCSTR|LPSTR|FILE|[A-Z]\w*)'
+    _FN = r'\(\s*' + _T + r'\s*(\(\s*__\w+\s*\*\s*\*?\s*\))\s*\(([^()]*)\)\s*\)'
+    # 2) 变量赋值里的函数指针类型
+    decl = {}
+    for m in re.finditer(r'(\w+)\s*=\s*' + _FN + r'\s*[A-Za-z_]\w*\s*;', code):
+        decl[m.group(1)] = [x.strip() for x in m.group(3).split(',') if x.strip()]
+    def _cast_arg(ptype, arg):
+        a = arg.strip()
+        if not a or a.startswith('('):
+            return arg
+        if not (ptype.endswith('*') or ptype in ('HWND', 'HANDLE', 'HMENU', 'HDC')):
+            return arg
+        return '(%s)(%s)' % (ptype, a)
+    # 内联 cast 调用的实参常换行；先按括号平衡合并（只合并以 `(*(` 开头的调用行）
+    _lines, _buf = [], None
+    for _ln in code.split('\n'):
+        if _buf is not None:
+            _buf += ' ' + _ln.strip()
+            if _buf.count('(') <= _buf.count(')'):
+                _lines.append(_buf); _buf = None
+            continue
+        if '(*(*' not in _ln.replace(' ', '') and _ln.replace(' ', '').find('(*(*') == -1 and '(*(*' not in _ln:
+            pass
+        if _ln.lstrip().startswith('(*(*') or ('(*(*' in _ln.replace(' ', '')) or (re.match(r'\s*\(\s*\*\s*\(', _ln) and _ln.count('(') > _ln.count(')')):
+            _buf = _ln
+            continue
+        _lines.append(_ln)
+    if _buf is not None:
+        _lines.append(_buf)
+    out = []
+    for line in _lines:
+        # 1) 内联 cast 调用
+        m = re.search(r'\(\s*\*\s*' + _FN + r'\s*([^()]*?)\)\s*\(', line)
+        if m:
+            pts = [x.strip() for x in m.group(2).split(',') if x.strip()]
+            depth, j = 1, m.end()
+            while j < len(line) and depth:
+                if line[j] == '(': depth += 1
+                elif line[j] == ')': depth -= 1
+                j += 1
+            if not depth:
+                inner = line[m.end():j-1]
+                args = _split_args(inner)
+                args = [_cast_arg(pts[i], a) if i < len(pts) else a for i, a in enumerate(args)]
+                line = line[:m.end()] + ','.join(args) + line[j-1:]
+        # 2) 已声明函数指针变量的调用
+        for name, pts in decl.items():
+            for cm in re.finditer(r'(?<![\w>.])' + re.escape(name) + r'\s*\(', line):
+                depth, j = 1, cm.end()
+                while j < len(line) and depth:
+                    if line[j] == '(': depth += 1
+                    elif line[j] == ')': depth -= 1
+                    j += 1
+                if depth:
+                    continue
+                inner = line[cm.end():j-1]
+                args = _split_args(inner)
+                args = [_cast_arg(pts[i], a) if i < len(pts) else a for i, a in enumerate(args)]
+                line = line[:cm.end()] + ','.join(args) + line[j-1:]
+                break
+        out.append(line)
+    return '\n'.join(out)
 
 
 def _fix_c2440_casts(code, ctx):
@@ -2706,8 +2860,52 @@ def _resolve_stru_overlap(code):
 # Main entry
 # ============================================================
 
+
+def _declare_leaked_nval_locals(code):
+    """#528: Hex-Rays 体引用但 local_vars 缺声明的 nValN → 函数体首补 int 声明。
+
+    只处理「体引用、无任何声明、非成员访问、非形参」的 nValN；已声明（含
+    globals.h 的 extern void * nValN）不碰，由策略表 leaked_nval_local 控制。
+    """
+    if (hardcode_policies.text_pass('leaked_nval_local')
+            and not os.environ.get('PAL3_DISABLE_528_NVAL_LOCAL')):
+        _leaked_nv = set(re.findall(r'(?<![.>\w])nVal\d+\b', code))
+        if _leaked_nv:
+            _decl_nv = set()
+            for _nv in list(_leaked_nv):
+                # 声明形判定不依赖类型名白名单（gbVec3D/_DWORD/unsigned long 都算）：
+                # 同一行「至少一个类型 token + 名字 + ;/[/=」。行首到 ;{}() 之间，
+                # 避免把 `nVal1 = x;` 这种赋值误判成声明。
+                if re.search(r'(?m)^[^;{}()]*\b[A-Za-z_]\w*\s+\**\s*'
+                             + _nv + r'\s*(?:;|\[|=)', code):
+                    _decl_nv.add(_nv)
+            # 形参名不算泄漏（nVal1 作为形参时不得再补局部声明，否则 C2082）
+            _hdr_nv = code[:code.find('{')] if '{' in code else ''
+            _need_nv = sorted(n for n in (_leaked_nv - _decl_nv) if n not in _hdr_nv)
+            if _need_nv:
+                _lines_n = code.split('\n')
+                _inject = None
+                for _ni, _nl in enumerate(_lines_n):
+                    _s = _nl.strip()
+                    _is_def = (_s.endswith(')') or _s.endswith('{')) and '(' in _s and \
+                        not _s.startswith(('if', 'for', 'while', 'switch', 'else',
+                                           'return', '//'))
+                    _next_open = _ni + 1 < len(_lines_n) and _lines_n[_ni + 1].strip().startswith('{')
+                    if _is_def and (_s.endswith('{') or _next_open):
+                        _inject = _ni + 2 if _next_open else _ni + 1
+                        break
+                if _inject is not None:
+                    _decl_lines = ['    int %s; /* P-A5: Hex-Rays leaked synthetic local '
+                                   '(missing in local_vars; see #528) */' % n for n in _need_nv]
+                    _lines_n[_inject:_inject] = _decl_lines
+                    code = '\n'.join(_lines_n)
+    return code
+
+
 def _run_inner(code, ctx):
     """Stage 5: compiler compatibility fixups (text-level, no AST)."""
+    code = _declare_leaked_nval_locals(code)
+
     # [#364] IDA 内建名 → 标准 C 拼写的唯一映射点（type_names），幂等。
     try:
         from type_names import normalize_ida_int_types as _norm_tn
@@ -3112,6 +3310,7 @@ def _run_inner(code, ctx):
                 _lines_b.insert(_ins, '    char Buffer[260]; /* P-A4: Hex-Rays leaked undeclared path buffer */')
                 code = '\n'.join(_lines_b)
                 break
+
 
     # P-A2 (2026-11-09) 数据成员的基类限定剥除: obj.Class::dataField → obj.dataField
     #   (Hex-Rays 基类限定泄漏到数据访问;方法限定 Class::Method( 不受影响——
@@ -4029,7 +4228,11 @@ def _fix_ptr_int_compare_families(code):
             line = re.sub(r'(\b[A-Za-z_]\w*\b\s*(?:<=|>=|<|>)\s*)(nIndex)\b', r'\1(int)\2', line)
             line = re.sub(r'(\b[A-Za-z_]\w*\b\s*(?:==|!=)\s*)(g_ScriptSystemData\.m_pCurrentBlock)\b', r'\1(int)\2', line)
             for v in ptr:
-                line = re.sub(r'(\(\([^()]*\*\).{0,80}?' + re.escape(v) + r'\s*\))(?=\s*(?:==|!=)\s*-?\d)',
+                # 只包「((T *)v)」这种单操作数 cast，禁止跨逗号匹配整个实参列表
+                # （#529 实测：`GetCmdType((CCBSystem *)x, (int)v5) == 1` 被旧
+                # `.{0,80}?` 命中，生成出 `(int)((T *)x)->` 的非法形态）。
+                line = re.sub(r'(\(\s*\(\s*[A-Za-z_]\w*(?:\s*\*+)+\s*\)\s*'
+                              + re.escape(v) + r'(?:\s*\[[^\]]*\])*\s*\))(?=\s*(?:==|!=)\s*-?\d)',
                               r'(int)' + r'\1', line)
                 line = re.sub(r'(?<![\w.>*])' + re.escape(v) + r'(?=\s*(?:==|!=)\s*-?\d)',
                               '(int)' + v, line)
@@ -4415,11 +4618,155 @@ def _fix_c494_voidpp_assign(code):
     return '\n'.join(out)
 
 
+def _fix_early_return_inversion(code):
+    """511：`if (COND) return A; else return B;` -> `if (!COND) return B; return A;`
+
+    Hex-Rays/生成端把「早返回」写成 if/else 后，MSVC6 会把两条返回的块序反过来，
+    与原程序「提前 return」的布局不一致。只处理两行、无嵌套的 return 对。
+    """
+    import re as _re511
+    def inv(cond):
+        c = cond.strip()
+        # 只在顶层比较符处取反；跳过 `->`/`::`/`<<`/`>>`/指针成员访问里的 `- >`
+        for m in _re511.finditer(r'(?<![-<>=!])(<=|>=|==|!=|<(?![<=])|>(?![>=]))', c):
+            op = m.group(1)
+            if op == '>' and m.start() > 0 and c[m.start()-1] == '-':
+                continue
+            swap = {'<=': '>', '>=': '<', '==': '!=', '!=': '==', '<': '>=', '>': '<='}
+            a = c[:m.start()].rstrip()
+            b = c[m.end():].lstrip()
+            return f'{a} {swap[op]} {b}'
+        return '!(' + c + ')'
+
+    pat = _re511.compile(
+        r'(?m)^(?P<i>[ \t]*)if \( (?P<c>[^\n]+?) \)\n'
+        r'(?P=i)[ \t]*(?P<ra>return [^\n]+;)\n'
+        r'(?P=i)else\n'
+        r'(?P=i)[ \t]*(?P<rb>return [^\n]+;)\n')
+    def repl(m):
+        i = m.group('i')
+        c0 = m.group('c').strip()
+        ra, rb = m.group('ra').strip(), m.group('rb').strip()
+        # 只处理「> 0 判空/判零后早返回」这一种稳定形态：
+        # 原程序写成 `if (x <= 0) return 0; return y;`，Hex-Rays 渲染成 if/else。
+        if rb != 'return 0;' or not _re511.search(r'>\s*0\s*$', c0):
+            return m.group(0)
+        c = inv(c0)
+        return (f'{i}if ( {c} )\n'
+                f'{i}  {rb}\n'
+                f'{i}{ra}\n')
+    return pat.sub(repl, code)
+
 def _fix_c2059_noarg_call(code):
     """C2059-A2：无参函数指针调用被发成 `((void)())`（decomp 原文是无参）。
     `(*(void (**)(void))(x))((void)())` -> `(*(void (**)(void))(x))()`。"""
     import re as _re455
     return _re455.sub(r'\(\(void\)\(\)\)', '()', code)
+
+
+def _fix_c2440_batch531(code):
+    """[531] C2440/C2660 两族第一批：窄规则，只碰证据给过的语句形态。
+
+    - _DWORD arr[i] / *(_DWORD*)(...) = 指针表达式 → (unsigned long)(...)
+    - _DWORD *p = &... → (unsigned long *)(&...)
+    - return p->Cls::Cls(); → return p;
+    - ClassValue = (Cls)ptrVar（Cls 非内建、大写开头）→ *(Cls *)(&ptrVar)
+    开关：PAL3_DISABLE_531_BATCH=1
+    """
+    import os as _os531
+    if _os531.environ.get('PAL3_DISABLE_531_BATCH') == '1':
+        return code
+    builtin = {'int','unsigned','long','short','char','float','double','void',
+               '_DWORD','_BYTE','_WORD','DWORD','BYTE','WORD','BOOL','bool'}
+    pv = set(m.group(1) for m in re.finditer(
+        r'(?m)^\s*(?:const\s+)?[A-Za-z_]\w*(?:::[\w<>]+)?\s*\*+\s*([A-Za-z_]\w*)\s*(?:;|=|,|\))', code))
+    arrs = set(m.group(1) for m in re.finditer(
+        r'(?m)^\s*_DWORD\s+(\w+)\s*\[', code))
+    dword_ptrs = set(m.group(1) for m in re.finditer(
+        r'(?m)^\s*(?:_DWORD|DWORD)\s*\*+\s*(\w+)\s*(?:;|=|,|\))', code))
+    def ptrish(r):
+        r = r.strip()
+        if '->' in r or r.startswith('&'):
+            return True
+        return bool(re.fullmatch(r'[A-Za-z_]\w*', r)) and r in pv
+    out = []
+    for line in code.split('\n'):
+        ind = re.match(r'^(\s*)', line).group(1)
+        body = line[len(ind):]
+        m = re.match(r'^(\w+\[[^\]]+\])\s*=\s*(.+);$', body)
+        if m and m.group(1).split('[')[0] in arrs and ptrish(m.group(2)) \
+                and 'unsigned long' not in m.group(2):
+            body = '%s = (unsigned long)(%s);' % (m.group(1), m.group(2))
+        m = re.match(r'^(\*\(_DWORD\s*\*\)\(.+\))\s*=\s*(.+);$', body)
+        if m and ptrish(m.group(2)) and 'unsigned long' not in m.group(2):
+            body = '%s = (unsigned long)(%s);' % (m.group(1), m.group(2))
+        m = re.match(r'^(for\s*\(\s*)?(\w+)\s*=\s*(&.+?)(;.*)?$', body)
+        if m and m.group(2) in dword_ptrs and 'unsigned long *' not in m.group(3):
+            body = '%s%s = (unsigned long *)(%s)%s' % (
+                m.group(1) or '', m.group(2), m.group(3), m.group(4) or '')
+        m = re.match(r'^return\s+([A-Za-z_]\w*)->([A-Za-z_]\w*)::\2\(\);$', body)
+        if m:
+            body = 'return %s;' % m.group(1)
+        m = re.match(r'^(.+?=\s*)\((\w+)\)\s*([A-Za-z_]\w*)\s*;$', body)
+        if m and m.group(2) not in builtin and m.group(2)[:1].isupper() \
+                and re.fullmatch(r'[A-Za-z_]\w*', m.group(3)) and m.group(3) != 'this':
+            body = '%s*(%s *)(&%s);' % (m.group(1), m.group(2), m.group(3))
+        out.append(ind + body)
+    return '\n'.join(out)
+
+
+def _fix_531_explicit_this_calls(code):
+    """[531] 文本级修复：含 __asm 的函数 tree-sitter 解析失败，AST 转换到不了。
+    把 `Cls::M(指针表达式, rest)` 改 `((Cls *)(EXPR))->Cls::M(rest)`。
+    只接四种首参：&x、*p 及 (T*)x、已知成员签名 Cls::M 的标识符。
+    开关：PAL3_DISABLE_531_THISARG=1
+    """
+    import os as _os
+    if _os.environ.get('PAL3_DISABLE_531_THISARG') == '1':
+        return code
+    try:
+        from data import store as _store
+        _sigs = getattr(_store, 'method_sigs', {}) or {}
+        _static = getattr(_store, 'static_methods', set()) or set()
+    except Exception:
+        _sigs, _static = {}, set()
+    out = []
+    _ml = re.compile(r'(?m)^(\s*)([A-Za-z_]\w*)::([A-Za-z_]\w*)\(\s*\n\s*([A-Za-z_]\w*)\s*,\s*')
+    def _ml_repl(mm):
+        cls, meth, var = mm.group(2), mm.group(3), mm.group(4)
+        q = '%s::%s' % (cls, meth)
+        if q in _sigs and q not in _static:
+            return '%s((%s *)(%s))->%s::%s(' % (mm.group(1), cls, var, cls, meth)
+        return mm.group(0)
+    code = _ml.sub(_ml_repl, code)
+    pat = re.compile(r'^(\s*)([A-Za-z_]\w*)::([A-Za-z_]\w*)\((.+)\);$')
+    for line in code.split('\n'):
+        m = pat.match(line)
+        if not m:
+            out.append(line)
+            continue
+        ind, cls, meth, args = m.groups()
+        qualified = '%s::%s' % (cls, meth)
+        if qualified in _static or meth == cls:
+            out.append(line)
+            continue
+        # split top-level first arg (no nested comma in first token forms we accept)
+        first, rest = args, ''
+        mm = re.match(r'^(&[A-Za-z_]\w*|\*\([^,]*?\)[^,]*|\(\s*[A-Za-z_]\w*\s*\*\s*\)[^,]*)\s*(?:,\s*(.*))?$', args)
+        if mm:
+            first, rest = mm.group(1), (mm.group(2) or '')
+        elif re.fullmatch(r'[A-Za-z_]\w*', args.split(',')[0].strip()):
+            if qualified not in _sigs:
+                out.append(line)
+                continue
+            first = args.split(',')[0].strip()
+            rest = ','.join(args.split(',')[1:]).strip()
+        else:
+            out.append(line)
+            continue
+        out.append('%s((%s *)(%s))->%s::%s(%s);' % (
+            ind, cls, first, cls, meth, rest))
+    return '\n'.join(out)
 
 def run(code, ctx):
     import os as _os429
@@ -4432,6 +4779,7 @@ def run(code, ctx):
         code = _fix_c2440_ptr_from_int(code)
         code = _fix_ptr_int_compare_families(code)
     code = _fix_c2664_named_calls(code)
+    code = _fix_typed_fnptr_calls(code)
     import os as _os494
     if _os494.environ.get('PAL3_DISABLE_494_FAM') != '1':
         code = _fix_c494_addr_of_ptr_cast(code)
@@ -4444,6 +4792,9 @@ def run(code, ctx):
         code = _fix_c2440_cast_float_lvalue_ptr(code)
         code = _fix_c2440_int_cast_before_ptr(code)
         code = _fix_c2440_fnptr_pmf_address(code)
+    code = _fix_531_explicit_this_calls(code)
+    # [531] C2440 batch moved to next card per lead seq3; function kept for reuse
+    # code = _fix_c2440_batch531(code)
     if _os429.environ.get('PAL3_DISABLE_441_BITCAST') != '1':
         code = _fix_c2440_fnptr_member(code)
         code = _fix_c2440_scalar_from_ptr(code)
@@ -4452,4 +4803,7 @@ def run(code, ctx):
     import os as _os455
     if _os455.environ.get('PAL3_DISABLE_455_NOARG') != '1':
         code = _fix_c2059_noarg_call(code)
+    import os as _os511
+    if _os511.environ.get('PAL3_DISABLE_511_EARLYRET') != '1':
+        code = _fix_early_return_inversion(code)
     return code

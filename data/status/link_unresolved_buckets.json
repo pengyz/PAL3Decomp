@@ -2,17 +2,17 @@
   "meta": {
     "census": {
       "census_source": "history commit 73f84f7f3278 (999)",
-      "generated_at": "2026-12-07T14:21:27",
-      "unique": 970,
+      "generated_at": "2026-12-07T15:24:48",
+      "unique": 917,
       "fallback_history_999": "73f84f7f3278438df67c68b8ff7302c31a004967",
-      "live_unique": 970
+      "live_unique": 917
     },
     "total": 999,
     "counts": {
       "crt_boundary": 3,
-      "unit_not_linked": 288,
+      "unit_not_linked": 351,
       "declared_undefined": 449,
-      "signature_mismatch": 90,
+      "signature_mismatch": 27,
       "engine_sdk_boundary": 169
     },
     "sum": 999,
@@ -368,6 +368,42 @@
         "evidence_file_line": "pal3/src/Role/RoleSystem.cpp:198"
       },
       {
+        "symbol": "?PlayAction@Actor@@QAEHH@Z",
+        "raw_symbol": "(?PlayAction@Actor@@QAEHH@Z)",
+        "class": "Actor",
+        "method": "PlayAction",
+        "ref_sites": 4,
+        "census_ref": "link_census:1064",
+        "definition": "pal3/src/Role/Actor.cpp:1469",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Role/Actor.cpp:1469"
+      },
+      {
+        "symbol": "?SetRoleField@CCBRoleState@@QAEHHH@Z",
+        "raw_symbol": "(?SetRoleField@CCBRoleState@@QAEHHH@Z)",
+        "class": "CCBRoleState",
+        "method": "SetRoleField",
+        "ref_sites": 3,
+        "census_ref": "link_census:1070",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:6581",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:6581"
+      },
+      {
+        "symbol": "?InitUI@CCBRoleState@@QAEHH@Z",
+        "raw_symbol": "(?InitUI@CCBRoleState@@QAEHH@Z)",
+        "class": "CCBRoleState",
+        "method": "InitUI",
+        "ref_sites": 3,
+        "census_ref": "link_census:1075",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:4098",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:4098"
+      },
+      {
         "symbol": "?GDB_GetRoleNum@PAL_GDB@@QAEHH@Z",
         "raw_symbol": "(?GDB_GetRoleNum@PAL_GDB@@QAEHH@Z)",
         "class": "PAL_GDB",
@@ -584,6 +620,42 @@
         "evidence_file_line": "pal3/src/UI/UIScene.cpp:1133"
       },
       {
+        "symbol": "?LoadActionSequences@Actor@@QAEXPBDH@Z",
+        "raw_symbol": "(?LoadActionSequences@Actor@@QAEXPBDH@Z)",
+        "class": "Actor",
+        "method": "LoadActionSequences",
+        "ref_sites": 3,
+        "census_ref": "link_census:1330",
+        "definition": "pal3/src/Role/Actor.cpp:1358",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Role/Actor.cpp:1358"
+      },
+      {
+        "symbol": "?GetRoleField@CCBRoleState@@QAEDHH@Z",
+        "raw_symbol": "(?GetRoleField@CCBRoleState@@QAEDHH@Z)",
+        "class": "CCBRoleState",
+        "method": "GetRoleField",
+        "ref_sites": 2,
+        "census_ref": "link_census:1340",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:7296",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:7296"
+      },
+      {
+        "symbol": "?IsRoleAlive@CCBRoleState@@QAEDH@Z",
+        "raw_symbol": "(?IsRoleAlive@CCBRoleState@@QAEDH@Z)",
+        "class": "CCBRoleState",
+        "method": "IsRoleAlive",
+        "ref_sites": 2,
+        "census_ref": "link_census:1344",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:3176",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:3176"
+      },
+      {
         "symbol": "?EditBoxSetReadOnly@@YAJPAUHWND__@@H@Z",
         "raw_symbol": "(?EditBoxSetReadOnly@@YAJPAUHWND__@@H@Z)",
         "class": null,
@@ -776,6 +848,30 @@
         "evidence_file_line": "pal3/src/GameBase/GRPinput.cpp:136"
       },
       {
+        "symbol": "?GetAt@PtrArray@@QAEPAXPAXI@Z",
+        "raw_symbol": "(?GetAt@PtrArray@@QAEPAXPAXI@Z)",
+        "class": "PtrArray",
+        "method": "GetAt",
+        "ref_sites": 2,
+        "census_ref": "link_census:1548",
+        "definition": "pal3/src/Misc/PtrArray.cpp:55",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Misc/PtrArray.cpp:55"
+      },
+      {
+        "symbol": "?GetSize@PtrArray@@QAEHXZ",
+        "raw_symbol": "(?GetSize@PtrArray@@QAEHXZ)",
+        "class": "PtrArray",
+        "method": "GetSize",
+        "ref_sites": 2,
+        "census_ref": "link_census:1552",
+        "definition": "pal3/src/Misc/PtrArray.cpp:44",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Misc/PtrArray.cpp:44"
+      },
+      {
         "symbol": "?CheckValid@CCBStage@@QAEHH@Z",
         "raw_symbol": "(?CheckValid@CCBStage@@QAEHH@Z)",
         "class": "CCBStage",
@@ -810,6 +906,18 @@
         "bucket": "unit_not_linked",
         "reason": "定义存在但所属单元 S2 fail/未链接",
         "evidence_file_line": "pal3/src/Misc/UITabCtrl.cpp:14"
+      },
+      {
+        "symbol": "?Insert@PtrArray@@QAEPAXPAX@Z",
+        "raw_symbol": "(?Insert@PtrArray@@QAEPAXPAX@Z)",
+        "class": "PtrArray",
+        "method": "Insert",
+        "ref_sites": 2,
+        "census_ref": "link_census:1572",
+        "definition": "pal3/src/Misc/PtrArray.cpp:82",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Misc/PtrArray.cpp:82"
       },
       {
         "symbol": "?DispatchSlotMethod@StateUI@@QAEHHI@Z",
@@ -944,6 +1052,18 @@
         "evidence_file_line": "pal3/src/GameBase/GRPinput.cpp:87"
       },
       {
+        "symbol": "?LoadSaveData@Actor@@QAEHPAD@Z",
+        "raw_symbol": "(?LoadSaveData@Actor@@QAEHPAD@Z)",
+        "class": "Actor",
+        "method": "LoadSaveData",
+        "ref_sites": 2,
+        "census_ref": "link_census:1648",
+        "definition": "pal3/src/Role/Actor.cpp:1622",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Role/Actor.cpp:1622"
+      },
+      {
         "symbol": "?SetMode@UIGameFrm@@QAEHH@Z",
         "raw_symbol": "(?SetMode@UIGameFrm@@QAEHH@Z)",
         "class": "UIGameFrm",
@@ -966,6 +1086,30 @@
         "bucket": "unit_not_linked",
         "reason": "定义存在但所属单元 S2 fail/未链接",
         "evidence_file_line": "pal3/src/Misc/CCBUICtrl.cpp:106"
+      },
+      {
+        "symbol": "?DispatchAction@Actor@@QAEHH@Z",
+        "raw_symbol": "(?DispatchAction@Actor@@QAEHH@Z)",
+        "class": "Actor",
+        "method": "DispatchAction",
+        "ref_sites": 2,
+        "census_ref": "link_census:1672",
+        "definition": "pal3/src/Role/Actor.cpp:1463",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Role/Actor.cpp:1463"
+      },
+      {
+        "symbol": "?QueryState@Actor@@QAEHH@Z",
+        "raw_symbol": "(?QueryState@Actor@@QAEHH@Z)",
+        "class": "Actor",
+        "method": "QueryState",
+        "ref_sites": 2,
+        "census_ref": "link_census:1676",
+        "definition": "pal3/src/Role/Actor.cpp:1457",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Role/Actor.cpp:1457"
       },
       {
         "symbol": "?LoadUISceneTexture@@YAHHH@Z",
@@ -1040,6 +1184,18 @@
         "evidence_file_line": "pal3/src/Scene/CameraCtrl.cpp:1694"
       },
       {
+        "symbol": "?FastInit@Actor@@QAEXXZ",
+        "raw_symbol": "(?FastInit@Actor@@QAEXXZ)",
+        "class": "Actor",
+        "method": "FastInit",
+        "ref_sites": 2,
+        "census_ref": "link_census:1728",
+        "definition": "pal3/src/Role/Actor.cpp:1250",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Role/Actor.cpp:1250"
+      },
+      {
         "symbol": "?DestroyScript@PalScript@@QAEHXZ",
         "raw_symbol": "(?DestroyScript@PalScript@@QAEHXZ)",
         "class": "PalScript",
@@ -1050,6 +1206,42 @@
         "bucket": "unit_not_linked",
         "reason": "定义存在但所属单元 S2 fail/未链接",
         "evidence_file_line": "pal3/src/Script/PalScript.cpp:129"
+      },
+      {
+        "symbol": "?SetAt@PtrArray@@QAEXHH@Z",
+        "raw_symbol": "(?SetAt@PtrArray@@QAEXHH@Z)",
+        "class": "PtrArray",
+        "method": "SetAt",
+        "ref_sites": 2,
+        "census_ref": "link_census:1744",
+        "definition": "pal3/src/Misc/PtrArray.cpp:673",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Misc/PtrArray.cpp:673"
+      },
+      {
+        "symbol": "?GetRoleAttr@CCBRoleState@@QAEHH@Z",
+        "raw_symbol": "(?GetRoleAttr@CCBRoleState@@QAEHH@Z)",
+        "class": "CCBRoleState",
+        "method": "GetRoleAttr",
+        "ref_sites": 1,
+        "census_ref": "link_census:1748",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:7161",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:7161"
+      },
+      {
+        "symbol": "?GetRoleType@CCBRoleState@@QAEDH@Z",
+        "raw_symbol": "(?GetRoleType@CCBRoleState@@QAEDH@Z)",
+        "class": "CCBRoleState",
+        "method": "GetRoleType",
+        "ref_sites": 1,
+        "census_ref": "link_census:1754",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:3191",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:3191"
       },
       {
         "symbol": "?CreateProtectedObj@CCBSystem@@QAEHHHHHPBX@Z",
@@ -1124,6 +1316,18 @@
         "evidence_file_line": "pal3/src/Combat/CCBSystem.cpp:2573"
       },
       {
+        "symbol": "?GetRoleNum@CCBRoleState@@QAE_EPAH@Z",
+        "raw_symbol": "(?GetRoleNum@CCBRoleState@@QAE_EPAH@Z)",
+        "class": "CCBRoleState",
+        "method": "GetRoleNum",
+        "ref_sites": 1,
+        "census_ref": "link_census:1778",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:5338",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:5338"
+      },
+      {
         "symbol": "?IsRoleAlive2@PAL_GDB@@QAE_NH@Z",
         "raw_symbol": "(?IsRoleAlive2@PAL_GDB@@QAE_NH@Z)",
         "class": "PAL_GDB",
@@ -1148,6 +1352,102 @@
         "evidence_file_line": "pal3/src/Combat/CCBSystem.cpp:2217"
       },
       {
+        "symbol": "?CalcHealAmount@CCBRoleState@@QAEHH@Z",
+        "raw_symbol": "(?CalcHealAmount@CCBRoleState@@QAEHH@Z)",
+        "class": "CCBRoleState",
+        "method": "CalcHealAmount",
+        "ref_sites": 1,
+        "census_ref": "link_census:1787",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:4903",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:4903"
+      },
+      {
+        "symbol": "?CalcMPCost@CCBRoleState@@QAEHH@Z",
+        "raw_symbol": "(?CalcMPCost@CCBRoleState@@QAEHH@Z)",
+        "class": "CCBRoleState",
+        "method": "CalcMPCost",
+        "ref_sites": 1,
+        "census_ref": "link_census:1790",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:7178",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:7178"
+      },
+      {
+        "symbol": "?InitRoleSpecEquipAttrib@CCBRoleState@@QAEXH@Z",
+        "raw_symbol": "(?InitRoleSpecEquipAttrib@CCBRoleState@@QAEXH@Z)",
+        "class": "CCBRoleState",
+        "method": "InitRoleSpecEquipAttrib",
+        "ref_sites": 1,
+        "census_ref": "link_census:1793",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:5254",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:5254"
+      },
+      {
+        "symbol": "?GetRoleAI@CCBRoleState@@QAEDPAX@Z",
+        "raw_symbol": "(?GetRoleAI@CCBRoleState@@QAEDPAX@Z)",
+        "class": "CCBRoleState",
+        "method": "GetRoleAI",
+        "ref_sites": 1,
+        "census_ref": "link_census:1796",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:9492",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:9492"
+      },
+      {
+        "symbol": "?GetRoleMP@CCBRoleState@@QAEHH@Z",
+        "raw_symbol": "(?GetRoleMP@CCBRoleState@@QAEHH@Z)",
+        "class": "CCBRoleState",
+        "method": "GetRoleMP",
+        "ref_sites": 1,
+        "census_ref": "link_census:1799",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:7185",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:7185"
+      },
+      {
+        "symbol": "?FindFirstEnemySlot@CCBRoleState@@QAEHH@Z",
+        "raw_symbol": "(?FindFirstEnemySlot@CCBRoleState@@QAEHH@Z)",
+        "class": "CCBRoleState",
+        "method": "FindFirstEnemySlot",
+        "ref_sites": 1,
+        "census_ref": "link_census:1802",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:7302",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:7302"
+      },
+      {
+        "symbol": "?GetRoleForce@CCBRoleState@@QAEDH@Z",
+        "raw_symbol": "(?GetRoleForce@CCBRoleState@@QAEDH@Z)",
+        "class": "CCBRoleState",
+        "method": "GetRoleForce",
+        "ref_sites": 1,
+        "census_ref": "link_census:1805",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:7253",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:7253"
+      },
+      {
+        "symbol": "?CalSneakAttack@CCBRoleState@@QAE_NHI@Z",
+        "raw_symbol": "(?CalSneakAttack@CCBRoleState@@QAE_NHI@Z)",
+        "class": "CCBRoleState",
+        "method": "CalSneakAttack",
+        "ref_sites": 1,
+        "census_ref": "link_census:1808",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:5106",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:5106"
+      },
+      {
         "symbol": "?ForceEndTaskByPFN@CCBStage@@QAE_NXZ",
         "raw_symbol": "(?ForceEndTaskByPFN@CCBStage@@QAE_NXZ)",
         "class": "CCBStage",
@@ -1158,6 +1458,234 @@
         "bucket": "unit_not_linked",
         "reason": "定义存在但所属单元 S2 fail/未链接",
         "evidence_file_line": "pal3/src/Combat/CCBStage.cpp:7757"
+      },
+      {
+        "symbol": "?ProcessAttackResult@CCBRoleState@@QAEHH@Z",
+        "raw_symbol": "(?ProcessAttackResult@CCBRoleState@@QAEHH@Z)",
+        "class": "CCBRoleState",
+        "method": "ProcessAttackResult",
+        "ref_sites": 1,
+        "census_ref": "link_census:1814",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:7839",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:7839"
+      },
+      {
+        "symbol": "?CalcMagicDefense@CCBRoleState@@QAEHH@Z",
+        "raw_symbol": "(?CalcMagicDefense@CCBRoleState@@QAEHH@Z)",
+        "class": "CCBRoleState",
+        "method": "CalcMagicDefense",
+        "ref_sites": 1,
+        "census_ref": "link_census:1817",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:6995",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:6995"
+      },
+      {
+        "symbol": "?GetRoleHP@CCBRoleState@@QAEHH@Z",
+        "raw_symbol": "(?GetRoleHP@CCBRoleState@@QAEHH@Z)",
+        "class": "CCBRoleState",
+        "method": "GetRoleHP",
+        "ref_sites": 1,
+        "census_ref": "link_census:1820",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:7208",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:7208"
+      },
+      {
+        "symbol": "?RandomizeSpecialSkill@CCBRoleState@@QAEHH@Z",
+        "raw_symbol": "(?RandomizeSpecialSkill@CCBRoleState@@QAEHH@Z)",
+        "class": "CCBRoleState",
+        "method": "RandomizeSpecialSkill",
+        "ref_sites": 1,
+        "census_ref": "link_census:1823",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:11416",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:11416"
+      },
+      {
+        "symbol": "?ProcessMagicResult@CCBRoleState@@QAEHH@Z",
+        "raw_symbol": "(?ProcessMagicResult@CCBRoleState@@QAEHH@Z)",
+        "class": "CCBRoleState",
+        "method": "ProcessMagicResult",
+        "ref_sites": 1,
+        "census_ref": "link_census:1826",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:8004",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:8004"
+      },
+      {
+        "symbol": "?CalcMagicAttack@CCBRoleState@@QAEHH@Z",
+        "raw_symbol": "(?CalcMagicAttack@CCBRoleState@@QAEHH@Z)",
+        "class": "CCBRoleState",
+        "method": "CalcMagicAttack",
+        "ref_sites": 1,
+        "census_ref": "link_census:1829",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:6981",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:6981"
+      },
+      {
+        "symbol": "?IsForce1@CCBRoleState@@QAEHH@Z",
+        "raw_symbol": "(?IsForce1@CCBRoleState@@QAEHH@Z)",
+        "class": "CCBRoleState",
+        "method": "IsForce1",
+        "ref_sites": 1,
+        "census_ref": "link_census:1832",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:7217",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:7217"
+      },
+      {
+        "symbol": "?AISelectItem@CCBRoleState@@QAEHHD@Z",
+        "raw_symbol": "(?AISelectItem@CCBRoleState@@QAEHHD@Z)",
+        "class": "CCBRoleState",
+        "method": "AISelectItem",
+        "ref_sites": 1,
+        "census_ref": "link_census:1835",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:8173",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:8173"
+      },
+      {
+        "symbol": "?CalcPhysicalDamage@CCBRoleState@@QAEHH@Z",
+        "raw_symbol": "(?CalcPhysicalDamage@CCBRoleState@@QAEHH@Z)",
+        "class": "CCBRoleState",
+        "method": "CalcPhysicalDamage",
+        "ref_sites": 1,
+        "census_ref": "link_census:1838",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:8310",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:8310"
+      },
+      {
+        "symbol": "?CalcMagicDamage@CCBRoleState@@QAEHH@Z",
+        "raw_symbol": "(?CalcMagicDamage@CCBRoleState@@QAEHH@Z)",
+        "class": "CCBRoleState",
+        "method": "CalcMagicDamage",
+        "ref_sites": 1,
+        "census_ref": "link_census:1841",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:8409",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:8409"
+      },
+      {
+        "symbol": "?CalcMPRegen@CCBRoleState@@QAEHH@Z",
+        "raw_symbol": "(?CalcMPRegen@CCBRoleState@@QAEHH@Z)",
+        "class": "CCBRoleState",
+        "method": "CalcMPRegen",
+        "ref_sites": 1,
+        "census_ref": "link_census:1844",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:6988",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:6988"
+      },
+      {
+        "symbol": "?ProcessSkillEffect@CCBRoleState@@QAEHH@Z",
+        "raw_symbol": "(?ProcessSkillEffect@CCBRoleState@@QAEHH@Z)",
+        "class": "CCBRoleState",
+        "method": "ProcessSkillEffect",
+        "ref_sites": 1,
+        "census_ref": "link_census:1847",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:8514",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:8514"
+      },
+      {
+        "symbol": "?ProcessItemEffect@CCBRoleState@@QAEHH@Z",
+        "raw_symbol": "(?ProcessItemEffect@CCBRoleState@@QAEHH@Z)",
+        "class": "CCBRoleState",
+        "method": "ProcessItemEffect",
+        "ref_sites": 1,
+        "census_ref": "link_census:1850",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:8598",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:8598"
+      },
+      {
+        "symbol": "?AISelectMagic@CCBRoleState@@QAEHIDH@Z",
+        "raw_symbol": "(?AISelectMagic@CCBRoleState@@QAEHIDH@Z)",
+        "class": "CCBRoleState",
+        "method": "AISelectMagic",
+        "ref_sites": 1,
+        "census_ref": "link_census:1853",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:8665",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:8665"
+      },
+      {
+        "symbol": "?AISelectHealItem@CCBRoleState@@QAEHIDH@Z",
+        "raw_symbol": "(?AISelectHealItem@CCBRoleState@@QAEHIDH@Z)",
+        "class": "CCBRoleState",
+        "method": "AISelectHealItem",
+        "ref_sites": 1,
+        "census_ref": "link_census:1856",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:8827",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:8827"
+      },
+      {
+        "symbol": "?AISelectTarget@CCBRoleState@@QAEHIDH@Z",
+        "raw_symbol": "(?AISelectTarget@CCBRoleState@@QAEHIDH@Z)",
+        "class": "CCBRoleState",
+        "method": "AISelectTarget",
+        "ref_sites": 1,
+        "census_ref": "link_census:1859",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:8929",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:8929"
+      },
+      {
+        "symbol": "?AISelectSkill@CCBRoleState@@QAEHIHD@Z",
+        "raw_symbol": "(?AISelectSkill@CCBRoleState@@QAEHIHD@Z)",
+        "class": "CCBRoleState",
+        "method": "AISelectSkill",
+        "ref_sites": 1,
+        "census_ref": "link_census:1862",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:8993",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:8993"
+      },
+      {
+        "symbol": "?AISelectItemForSkill@CCBRoleState@@QAEHIHD@Z",
+        "raw_symbol": "(?AISelectItemForSkill@CCBRoleState@@QAEHIHD@Z)",
+        "class": "CCBRoleState",
+        "method": "AISelectItemForSkill",
+        "ref_sites": 1,
+        "census_ref": "link_census:1865",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:9155",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:9155"
+      },
+      {
+        "symbol": "?AISelectSkillTarget@CCBRoleState@@QAEHIHD@Z",
+        "raw_symbol": "(?AISelectSkillTarget@CCBRoleState@@QAEHIHD@Z)",
+        "class": "CCBRoleState",
+        "method": "AISelectSkillTarget",
+        "ref_sites": 1,
+        "census_ref": "link_census:1868",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:9255",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:9255"
       },
       {
         "symbol": "?Init@CEffMgr@@QAE_NHHHHH@Z",
@@ -1172,6 +1700,18 @@
         "evidence_file_line": "pal3/src/Effect/CEffMgr.cpp:1000"
       },
       {
+        "symbol": "?GetRole@CCBRoleState@@QAEPAXH@Z",
+        "raw_symbol": "(?GetRole@CCBRoleState@@QAEPAXH@Z)",
+        "class": "CCBRoleState",
+        "method": "GetRole",
+        "ref_sites": 1,
+        "census_ref": "link_census:1874",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:6599",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:6599"
+      },
+      {
         "symbol": "?ChangeNumTxt@CCBUICtrl@@QAEIXZ",
         "raw_symbol": "(?ChangeNumTxt@CCBUICtrl@@QAEIXZ)",
         "class": "CCBUICtrl",
@@ -1182,6 +1722,30 @@
         "bucket": "unit_not_linked",
         "reason": "定义存在但所属单元 S2 fail/未链接",
         "evidence_file_line": "pal3/src/Misc/CCBUICtrl.cpp:3321"
+      },
+      {
+        "symbol": "?GetSpeedBonus@CCBRoleState@@QAEHH@Z",
+        "raw_symbol": "(?GetSpeedBonus@CCBRoleState@@QAEHH@Z)",
+        "class": "CCBRoleState",
+        "method": "GetSpeedBonus",
+        "ref_sites": 1,
+        "census_ref": "link_census:1883",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:7092",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:7092"
+      },
+      {
+        "symbol": "?IsActive@CCBRoleState@@QAEDH@Z",
+        "raw_symbol": "(?IsActive@CCBRoleState@@QAEDH@Z)",
+        "class": "CCBRoleState",
+        "method": "IsActive",
+        "ref_sites": 1,
+        "census_ref": "link_census:1886",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:3185",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:3185"
       },
       {
         "symbol": "?FindEffSlot@CEffMgr@@QAEHH@Z",
@@ -1422,6 +1986,18 @@
         "bucket": "unit_not_linked",
         "reason": "定义存在但所属单元 S2 fail/未链接",
         "evidence_file_line": "pal3/src/Misc/CCBUICtrl.cpp:3329"
+      },
+      {
+        "symbol": "?GetRoleExp@CCBRoleState@@QAEHH@Z",
+        "raw_symbol": "(?GetRoleExp@CCBRoleState@@QAEHH@Z)",
+        "class": "CCBRoleState",
+        "method": "GetRoleExp",
+        "ref_sites": 1,
+        "census_ref": "link_census:2090",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:7138",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:7138"
       },
       {
         "symbol": "?ProcProtect@CCBSystem@@QAEIXZ",
@@ -1820,6 +2396,18 @@
         "evidence_file_line": "pal3/src/Misc/UITabCtrl.cpp:83"
       },
       {
+        "symbol": "?InitActorComponents@Actor@@QAEHXZ",
+        "raw_symbol": "(?InitActorComponents@Actor@@QAEHXZ)",
+        "class": "Actor",
+        "method": "InitActorComponents",
+        "ref_sites": 1,
+        "census_ref": "link_census:2525",
+        "definition": "pal3/src/Role/Actor.cpp:1079",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Role/Actor.cpp:1079"
+      },
+      {
         "symbol": "?UpdateScrollValues@StateUI@@QAEHXZ",
         "raw_symbol": "(?UpdateScrollValues@StateUI@@QAEHXZ)",
         "class": "StateUI",
@@ -1902,6 +2490,30 @@
         "bucket": "unit_not_linked",
         "reason": "定义存在但所属单元 S2 fail/未链接",
         "evidence_file_line": "pal3/src/Role/RoleSystem.cpp:9102"
+      },
+      {
+        "symbol": "?UpdateSpringAnim@CCBRoleState@@QAEHM@Z",
+        "raw_symbol": "(?UpdateSpringAnim@CCBRoleState@@QAEHM@Z)",
+        "class": "CCBRoleState",
+        "method": "UpdateSpringAnim",
+        "ref_sites": 1,
+        "census_ref": "link_census:2570",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:141",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:141"
+      },
+      {
+        "symbol": "?GetAnimDurationByIndex@Actor@@QAEIH@Z",
+        "raw_symbol": "(?GetAnimDurationByIndex@Actor@@QAEIH@Z)",
+        "class": "Actor",
+        "method": "GetAnimDurationByIndex",
+        "ref_sites": 1,
+        "census_ref": "link_census:2603",
+        "definition": "pal3/src/Role/Actor.cpp:413",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Role/Actor.cpp:413"
       },
       {
         "symbol": "?UpdateNPCAnimations@UIBigMap@@QAEHHH@Z",
@@ -2660,6 +3272,18 @@
         "evidence_file_line": "pal3/src/Script/PalScript.cpp:6669"
       },
       {
+        "symbol": "?CalcSpringForce@CCBRoleState@@QAE_JHH@Z",
+        "raw_symbol": "(?CalcSpringForce@CCBRoleState@@QAE_JHH@Z)",
+        "class": "CCBRoleState",
+        "method": "CalcSpringForce",
+        "ref_sites": 1,
+        "census_ref": "link_census:3314",
+        "definition": "pal3/src/Combat/CCBRoleState.cpp:120",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:120"
+      },
+      {
         "symbol": "?UpdateCaptions@PropUI@@QAEHXZ",
         "raw_symbol": "(?UpdateCaptions@PropUI@@QAEHXZ)",
         "class": "PropUI",
@@ -2708,6 +3332,18 @@
         "evidence_file_line": "pal3/src/Misc/UIBigMap.cpp:1177"
       },
       {
+        "symbol": "?InitParticles@Actor@@QAEHXZ",
+        "raw_symbol": "(?InitParticles@Actor@@QAEHXZ)",
+        "class": "Actor",
+        "method": "InitParticles",
+        "ref_sites": 1,
+        "census_ref": "link_census:3374",
+        "definition": "pal3/src/Role/Actor.cpp:216",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Role/Actor.cpp:216"
+      },
+      {
         "symbol": "?InitUICtrlArray@RoleSystem@@QAEHXZ",
         "raw_symbol": "(?InitUICtrlArray@RoleSystem@@QAEHXZ)",
         "class": "RoleSystem",
@@ -2718,6 +3354,18 @@
         "bucket": "unit_not_linked",
         "reason": "定义存在但所属单元 S2 fail/未链接",
         "evidence_file_line": "pal3/src/Role/RoleSystem.cpp:8772"
+      },
+      {
+        "symbol": "?FindByName@PtrArray@@QAEXPBD@Z",
+        "raw_symbol": "(?FindByName@PtrArray@@QAEXPBD@Z)",
+        "class": "PtrArray",
+        "method": "FindByName",
+        "ref_sites": 1,
+        "census_ref": "link_census:3392",
+        "definition": "pal3/src/Misc/PtrArray.cpp:994",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Misc/PtrArray.cpp:994"
       },
       {
         "symbol": "?ClearAllScript@PalScriptMgr@@SAXXZ",
@@ -2778,6 +3426,30 @@
         "bucket": "unit_not_linked",
         "reason": "定义存在但所属单元 S2 fail/未链接",
         "evidence_file_line": "pal3/src/GameBase/PAL3.cpp:3860"
+      },
+      {
+        "symbol": "?DoSceneTransition@Actor@@QAEPAU_iobuf@@NH@Z",
+        "raw_symbol": "(?DoSceneTransition@Actor@@QAEPAU_iobuf@@NH@Z)",
+        "class": "Actor",
+        "method": "DoSceneTransition",
+        "ref_sites": 1,
+        "census_ref": "link_census:3422",
+        "definition": "pal3/src/Role/Actor.cpp:1758",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Role/Actor.cpp:1758"
+      },
+      {
+        "symbol": "?LoadActorModel@Actor@@QAEHH@Z",
+        "raw_symbol": "(?LoadActorModel@Actor@@QAEHH@Z)",
+        "class": "Actor",
+        "method": "LoadActorModel",
+        "ref_sites": 1,
+        "census_ref": "link_census:3428",
+        "definition": "pal3/src/Role/Actor.cpp:2137",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Role/Actor.cpp:2137"
       },
       {
         "symbol": "?SaveData@StateUI@@QAEHXZ",
@@ -3080,6 +3752,18 @@
         "evidence_file_line": "pal3/src/Misc/Array.cpp:1367"
       },
       {
+        "symbol": "?StoreParam@Actor@@QAEHHH@Z",
+        "raw_symbol": "(?StoreParam@Actor@@QAEHHH@Z)",
+        "class": "Actor",
+        "method": "StoreParam",
+        "ref_sites": 1,
+        "census_ref": "link_census:3686",
+        "definition": "pal3/src/Role/Actor.cpp:1547",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Role/Actor.cpp:1547"
+      },
+      {
         "symbol": "?Vec3CopyStruct@@YGPAUgbVec3D@@PAU1@00@Z",
         "raw_symbol": "(?Vec3CopyStruct@@YGPAUgbVec3D@@PAU1@00@Z)",
         "class": null,
@@ -3102,6 +3786,18 @@
         "bucket": "unit_not_linked",
         "reason": "定义存在但所属单元 S2 fail/未链接",
         "evidence_file_line": "pal3/src/Role/RoleSystem.cpp:5381"
+      },
+      {
+        "symbol": "?GetArrayCount@Actor@@QAEHXZ",
+        "raw_symbol": "(?GetArrayCount@Actor@@QAEHXZ)",
+        "class": "Actor",
+        "method": "GetArrayCount",
+        "ref_sites": 1,
+        "census_ref": "link_census:3695",
+        "definition": "pal3/src/Role/Actor.cpp:1535",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Role/Actor.cpp:1535"
       },
       {
         "symbol": "?Size@Array@@QAEHXZ",
@@ -3174,6 +3870,18 @@
         "bucket": "unit_not_linked",
         "reason": "定义存在但所属单元 S2 fail/未链接",
         "evidence_file_line": "pal3/src/Script/PalScriptMgr.cpp:224"
+      },
+      {
+        "symbol": "?CompareActionName@Actor@@QAEHHH@Z",
+        "raw_symbol": "(?CompareActionName@Actor@@QAEHHH@Z)",
+        "class": "Actor",
+        "method": "CompareActionName",
+        "ref_sites": 1,
+        "census_ref": "link_census:3728",
+        "definition": "pal3/src/Role/Actor.cpp:1331",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Role/Actor.cpp:1331"
       },
       {
         "symbol": "?InitDefaultState@RoleSystem@@QAEHXZ",
@@ -3332,6 +4040,18 @@
         "evidence_file_line": "pal3/src/Role/RoleSystem.cpp:5329"
       },
       {
+        "symbol": "?ProcessActorFrame@Actor@@QAEDXZ",
+        "raw_symbol": "(?ProcessActorFrame@Actor@@QAEDXZ)",
+        "class": "Actor",
+        "method": "ProcessActorFrame",
+        "ref_sites": 1,
+        "census_ref": "link_census:3800",
+        "definition": "pal3/src/Role/Actor.cpp:1104",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Role/Actor.cpp:1104"
+      },
+      {
         "symbol": "?InitDefaultView@CameraCtrl@@QAEDXZ",
         "raw_symbol": "(?InitDefaultView@CameraCtrl@@QAEDXZ)",
         "class": "CameraCtrl",
@@ -3380,6 +4100,18 @@
         "evidence_file_line": "pal3/src/Script/PalScript.cpp:1437"
       },
       {
+        "symbol": "?Clear@PtrArray@@QAEPAHXZ",
+        "raw_symbol": "(?Clear@PtrArray@@QAEPAHXZ)",
+        "class": "PtrArray",
+        "method": "Clear",
+        "ref_sites": 1,
+        "census_ref": "link_census:3827",
+        "definition": "pal3/src/Misc/PtrArray.cpp:660",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Misc/PtrArray.cpp:660"
+      },
+      {
         "symbol": "?SetFirstShow@UIScene@@QAEXH@Z",
         "raw_symbol": "(?SetFirstShow@UIScene@@QAEXH@Z)",
         "class": "UIScene",
@@ -3402,6 +4134,18 @@
         "bucket": "unit_not_linked",
         "reason": "定义存在但所属单元 S2 fail/未链接",
         "evidence_file_line": "pal3/src/Misc/UIBigMap.cpp:1147"
+      },
+      {
+        "symbol": "?RemoveAt@PtrArray@@QAEHHH@Z",
+        "raw_symbol": "(?RemoveAt@PtrArray@@QAEHHH@Z)",
+        "class": "PtrArray",
+        "method": "RemoveAt",
+        "ref_sites": 1,
+        "census_ref": "link_census:3842",
+        "definition": "pal3/src/Misc/PtrArray.cpp:681",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Misc/PtrArray.cpp:681"
       },
       {
         "symbol": "?SetState@UIScene@@QAEXH@Z",
@@ -3450,6 +4194,18 @@
         "bucket": "unit_not_linked",
         "reason": "定义存在但所属单元 S2 fail/未链接",
         "evidence_file_line": "pal3/src/free_functions.cpp:9222"
+      },
+      {
+        "symbol": "?FindFirst@PtrArray@@QAEHPAX@Z",
+        "raw_symbol": "(?FindFirst@PtrArray@@QAEHPAX@Z)",
+        "class": "PtrArray",
+        "method": "FindFirst",
+        "ref_sites": 1,
+        "census_ref": "link_census:3863",
+        "definition": "pal3/src/Misc/PtrArray.cpp:695",
+        "bucket": "unit_not_linked",
+        "reason": "定义存在但所属单元 S2 fail/未链接",
+        "evidence_file_line": "pal3/src/Misc/PtrArray.cpp:695"
       },
       {
         "symbol": "?UpdateTransition@CameraCtrl@@UAEHM@Z",
@@ -9883,42 +10639,6 @@
         "evidence_file_line": "pal3/src/Misc/UIButton.cpp:14"
       },
       {
-        "symbol": "?PlayAction@Actor@@QAEHH@Z",
-        "raw_symbol": "(?PlayAction@Actor@@QAEHH@Z)",
-        "class": "Actor",
-        "method": "PlayAction",
-        "ref_sites": 4,
-        "census_ref": "link_census:1064",
-        "definition": "pal3/src/Role/Actor.cpp:1469",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Role/Actor.cpp:1469"
-      },
-      {
-        "symbol": "?SetRoleField@CCBRoleState@@QAEHHH@Z",
-        "raw_symbol": "(?SetRoleField@CCBRoleState@@QAEHHH@Z)",
-        "class": "CCBRoleState",
-        "method": "SetRoleField",
-        "ref_sites": 3,
-        "census_ref": "link_census:1070",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:6581",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:6581"
-      },
-      {
-        "symbol": "?InitUI@CCBRoleState@@QAEHH@Z",
-        "raw_symbol": "(?InitUI@CCBRoleState@@QAEHH@Z)",
-        "class": "CCBRoleState",
-        "method": "InitUI",
-        "ref_sites": 3,
-        "census_ref": "link_census:1075",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:4098",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:4098"
-      },
-      {
         "symbol": "?Render@UIFrameWnd@@UAEXXZ",
         "raw_symbol": "(?Render@UIFrameWnd@@UAEXXZ)",
         "class": "UIFrameWnd",
@@ -9929,114 +10649,6 @@
         "bucket": "signature_mismatch",
         "reason": "定义在 ok 单元，mangled 仍不匹配",
         "evidence_file_line": "pal3/src/Misc/UIFrameWnd.cpp:353"
-      },
-      {
-        "symbol": "?LoadActionSequences@Actor@@QAEXPBDH@Z",
-        "raw_symbol": "(?LoadActionSequences@Actor@@QAEXPBDH@Z)",
-        "class": "Actor",
-        "method": "LoadActionSequences",
-        "ref_sites": 3,
-        "census_ref": "link_census:1330",
-        "definition": "pal3/src/Role/Actor.cpp:1358",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Role/Actor.cpp:1358"
-      },
-      {
-        "symbol": "?GetRoleField@CCBRoleState@@QAEDHH@Z",
-        "raw_symbol": "(?GetRoleField@CCBRoleState@@QAEDHH@Z)",
-        "class": "CCBRoleState",
-        "method": "GetRoleField",
-        "ref_sites": 2,
-        "census_ref": "link_census:1340",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:7296",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:7296"
-      },
-      {
-        "symbol": "?IsRoleAlive@CCBRoleState@@QAEDH@Z",
-        "raw_symbol": "(?IsRoleAlive@CCBRoleState@@QAEDH@Z)",
-        "class": "CCBRoleState",
-        "method": "IsRoleAlive",
-        "ref_sites": 2,
-        "census_ref": "link_census:1344",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:3176",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:3176"
-      },
-      {
-        "symbol": "?GetAt@PtrArray@@QAEPAXPAXI@Z",
-        "raw_symbol": "(?GetAt@PtrArray@@QAEPAXPAXI@Z)",
-        "class": "PtrArray",
-        "method": "GetAt",
-        "ref_sites": 2,
-        "census_ref": "link_census:1548",
-        "definition": "pal3/src/Misc/PtrArray.cpp:55",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Misc/PtrArray.cpp:55"
-      },
-      {
-        "symbol": "?GetSize@PtrArray@@QAEHXZ",
-        "raw_symbol": "(?GetSize@PtrArray@@QAEHXZ)",
-        "class": "PtrArray",
-        "method": "GetSize",
-        "ref_sites": 2,
-        "census_ref": "link_census:1552",
-        "definition": "pal3/src/Misc/PtrArray.cpp:44",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Misc/PtrArray.cpp:44"
-      },
-      {
-        "symbol": "?Insert@PtrArray@@QAEPAXPAX@Z",
-        "raw_symbol": "(?Insert@PtrArray@@QAEPAXPAX@Z)",
-        "class": "PtrArray",
-        "method": "Insert",
-        "ref_sites": 2,
-        "census_ref": "link_census:1572",
-        "definition": "pal3/src/Misc/PtrArray.cpp:82",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Misc/PtrArray.cpp:82"
-      },
-      {
-        "symbol": "?LoadSaveData@Actor@@QAEHPAD@Z",
-        "raw_symbol": "(?LoadSaveData@Actor@@QAEHPAD@Z)",
-        "class": "Actor",
-        "method": "LoadSaveData",
-        "ref_sites": 2,
-        "census_ref": "link_census:1648",
-        "definition": "pal3/src/Role/Actor.cpp:1622",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Role/Actor.cpp:1622"
-      },
-      {
-        "symbol": "?DispatchAction@Actor@@QAEHH@Z",
-        "raw_symbol": "(?DispatchAction@Actor@@QAEHH@Z)",
-        "class": "Actor",
-        "method": "DispatchAction",
-        "ref_sites": 2,
-        "census_ref": "link_census:1672",
-        "definition": "pal3/src/Role/Actor.cpp:1463",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Role/Actor.cpp:1463"
-      },
-      {
-        "symbol": "?QueryState@Actor@@QAEHH@Z",
-        "raw_symbol": "(?QueryState@Actor@@QAEHH@Z)",
-        "class": "Actor",
-        "method": "QueryState",
-        "ref_sites": 2,
-        "census_ref": "link_census:1676",
-        "definition": "pal3/src/Role/Actor.cpp:1457",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Role/Actor.cpp:1457"
       },
       {
         "symbol": "?RunEvent@ScriptSystem@@QAEHHH@Z",
@@ -10051,42 +10663,6 @@
         "evidence_file_line": "pal3/src/Script/ScriptSystem.cpp:269"
       },
       {
-        "symbol": "?FastInit@Actor@@QAEXXZ",
-        "raw_symbol": "(?FastInit@Actor@@QAEXXZ)",
-        "class": "Actor",
-        "method": "FastInit",
-        "ref_sites": 2,
-        "census_ref": "link_census:1728",
-        "definition": "pal3/src/Role/Actor.cpp:1250",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Role/Actor.cpp:1250"
-      },
-      {
-        "symbol": "?SetAt@PtrArray@@QAEXHH@Z",
-        "raw_symbol": "(?SetAt@PtrArray@@QAEXHH@Z)",
-        "class": "PtrArray",
-        "method": "SetAt",
-        "ref_sites": 2,
-        "census_ref": "link_census:1744",
-        "definition": "pal3/src/Misc/PtrArray.cpp:673",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Misc/PtrArray.cpp:673"
-      },
-      {
-        "symbol": "?GetRoleAttr@CCBRoleState@@QAEHH@Z",
-        "raw_symbol": "(?GetRoleAttr@CCBRoleState@@QAEHH@Z)",
-        "class": "CCBRoleState",
-        "method": "GetRoleAttr",
-        "ref_sites": 1,
-        "census_ref": "link_census:1748",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:7161",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:7161"
-      },
-      {
         "symbol": "?GetHeuristicIdx@AStarPathFinder@@UAEEHH@Z",
         "raw_symbol": "(?GetHeuristicIdx@AStarPathFinder@@UAEEHH@Z)",
         "class": "AStarPathFinder",
@@ -10099,402 +10675,6 @@
         "evidence_file_line": "pal3/src/Misc/AStarPathFinder.cpp:140"
       },
       {
-        "symbol": "?GetRoleType@CCBRoleState@@QAEDH@Z",
-        "raw_symbol": "(?GetRoleType@CCBRoleState@@QAEDH@Z)",
-        "class": "CCBRoleState",
-        "method": "GetRoleType",
-        "ref_sites": 1,
-        "census_ref": "link_census:1754",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:3191",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:3191"
-      },
-      {
-        "symbol": "?GetRoleNum@CCBRoleState@@QAE_EPAH@Z",
-        "raw_symbol": "(?GetRoleNum@CCBRoleState@@QAE_EPAH@Z)",
-        "class": "CCBRoleState",
-        "method": "GetRoleNum",
-        "ref_sites": 1,
-        "census_ref": "link_census:1778",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:5338",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:5338"
-      },
-      {
-        "symbol": "?CalcHealAmount@CCBRoleState@@QAEHH@Z",
-        "raw_symbol": "(?CalcHealAmount@CCBRoleState@@QAEHH@Z)",
-        "class": "CCBRoleState",
-        "method": "CalcHealAmount",
-        "ref_sites": 1,
-        "census_ref": "link_census:1787",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:4903",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:4903"
-      },
-      {
-        "symbol": "?CalcMPCost@CCBRoleState@@QAEHH@Z",
-        "raw_symbol": "(?CalcMPCost@CCBRoleState@@QAEHH@Z)",
-        "class": "CCBRoleState",
-        "method": "CalcMPCost",
-        "ref_sites": 1,
-        "census_ref": "link_census:1790",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:7178",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:7178"
-      },
-      {
-        "symbol": "?InitRoleSpecEquipAttrib@CCBRoleState@@QAEXH@Z",
-        "raw_symbol": "(?InitRoleSpecEquipAttrib@CCBRoleState@@QAEXH@Z)",
-        "class": "CCBRoleState",
-        "method": "InitRoleSpecEquipAttrib",
-        "ref_sites": 1,
-        "census_ref": "link_census:1793",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:5254",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:5254"
-      },
-      {
-        "symbol": "?GetRoleAI@CCBRoleState@@QAEDPAX@Z",
-        "raw_symbol": "(?GetRoleAI@CCBRoleState@@QAEDPAX@Z)",
-        "class": "CCBRoleState",
-        "method": "GetRoleAI",
-        "ref_sites": 1,
-        "census_ref": "link_census:1796",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:9492",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:9492"
-      },
-      {
-        "symbol": "?GetRoleMP@CCBRoleState@@QAEHH@Z",
-        "raw_symbol": "(?GetRoleMP@CCBRoleState@@QAEHH@Z)",
-        "class": "CCBRoleState",
-        "method": "GetRoleMP",
-        "ref_sites": 1,
-        "census_ref": "link_census:1799",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:7185",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:7185"
-      },
-      {
-        "symbol": "?FindFirstEnemySlot@CCBRoleState@@QAEHH@Z",
-        "raw_symbol": "(?FindFirstEnemySlot@CCBRoleState@@QAEHH@Z)",
-        "class": "CCBRoleState",
-        "method": "FindFirstEnemySlot",
-        "ref_sites": 1,
-        "census_ref": "link_census:1802",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:7302",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:7302"
-      },
-      {
-        "symbol": "?GetRoleForce@CCBRoleState@@QAEDH@Z",
-        "raw_symbol": "(?GetRoleForce@CCBRoleState@@QAEDH@Z)",
-        "class": "CCBRoleState",
-        "method": "GetRoleForce",
-        "ref_sites": 1,
-        "census_ref": "link_census:1805",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:7253",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:7253"
-      },
-      {
-        "symbol": "?CalSneakAttack@CCBRoleState@@QAE_NHI@Z",
-        "raw_symbol": "(?CalSneakAttack@CCBRoleState@@QAE_NHI@Z)",
-        "class": "CCBRoleState",
-        "method": "CalSneakAttack",
-        "ref_sites": 1,
-        "census_ref": "link_census:1808",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:5106",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:5106"
-      },
-      {
-        "symbol": "?ProcessAttackResult@CCBRoleState@@QAEHH@Z",
-        "raw_symbol": "(?ProcessAttackResult@CCBRoleState@@QAEHH@Z)",
-        "class": "CCBRoleState",
-        "method": "ProcessAttackResult",
-        "ref_sites": 1,
-        "census_ref": "link_census:1814",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:7839",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:7839"
-      },
-      {
-        "symbol": "?CalcMagicDefense@CCBRoleState@@QAEHH@Z",
-        "raw_symbol": "(?CalcMagicDefense@CCBRoleState@@QAEHH@Z)",
-        "class": "CCBRoleState",
-        "method": "CalcMagicDefense",
-        "ref_sites": 1,
-        "census_ref": "link_census:1817",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:6995",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:6995"
-      },
-      {
-        "symbol": "?GetRoleHP@CCBRoleState@@QAEHH@Z",
-        "raw_symbol": "(?GetRoleHP@CCBRoleState@@QAEHH@Z)",
-        "class": "CCBRoleState",
-        "method": "GetRoleHP",
-        "ref_sites": 1,
-        "census_ref": "link_census:1820",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:7208",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:7208"
-      },
-      {
-        "symbol": "?RandomizeSpecialSkill@CCBRoleState@@QAEHH@Z",
-        "raw_symbol": "(?RandomizeSpecialSkill@CCBRoleState@@QAEHH@Z)",
-        "class": "CCBRoleState",
-        "method": "RandomizeSpecialSkill",
-        "ref_sites": 1,
-        "census_ref": "link_census:1823",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:11416",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:11416"
-      },
-      {
-        "symbol": "?ProcessMagicResult@CCBRoleState@@QAEHH@Z",
-        "raw_symbol": "(?ProcessMagicResult@CCBRoleState@@QAEHH@Z)",
-        "class": "CCBRoleState",
-        "method": "ProcessMagicResult",
-        "ref_sites": 1,
-        "census_ref": "link_census:1826",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:8004",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:8004"
-      },
-      {
-        "symbol": "?CalcMagicAttack@CCBRoleState@@QAEHH@Z",
-        "raw_symbol": "(?CalcMagicAttack@CCBRoleState@@QAEHH@Z)",
-        "class": "CCBRoleState",
-        "method": "CalcMagicAttack",
-        "ref_sites": 1,
-        "census_ref": "link_census:1829",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:6981",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:6981"
-      },
-      {
-        "symbol": "?IsForce1@CCBRoleState@@QAEHH@Z",
-        "raw_symbol": "(?IsForce1@CCBRoleState@@QAEHH@Z)",
-        "class": "CCBRoleState",
-        "method": "IsForce1",
-        "ref_sites": 1,
-        "census_ref": "link_census:1832",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:7217",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:7217"
-      },
-      {
-        "symbol": "?AISelectItem@CCBRoleState@@QAEHHD@Z",
-        "raw_symbol": "(?AISelectItem@CCBRoleState@@QAEHHD@Z)",
-        "class": "CCBRoleState",
-        "method": "AISelectItem",
-        "ref_sites": 1,
-        "census_ref": "link_census:1835",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:8173",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:8173"
-      },
-      {
-        "symbol": "?CalcPhysicalDamage@CCBRoleState@@QAEHH@Z",
-        "raw_symbol": "(?CalcPhysicalDamage@CCBRoleState@@QAEHH@Z)",
-        "class": "CCBRoleState",
-        "method": "CalcPhysicalDamage",
-        "ref_sites": 1,
-        "census_ref": "link_census:1838",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:8310",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:8310"
-      },
-      {
-        "symbol": "?CalcMagicDamage@CCBRoleState@@QAEHH@Z",
-        "raw_symbol": "(?CalcMagicDamage@CCBRoleState@@QAEHH@Z)",
-        "class": "CCBRoleState",
-        "method": "CalcMagicDamage",
-        "ref_sites": 1,
-        "census_ref": "link_census:1841",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:8409",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:8409"
-      },
-      {
-        "symbol": "?CalcMPRegen@CCBRoleState@@QAEHH@Z",
-        "raw_symbol": "(?CalcMPRegen@CCBRoleState@@QAEHH@Z)",
-        "class": "CCBRoleState",
-        "method": "CalcMPRegen",
-        "ref_sites": 1,
-        "census_ref": "link_census:1844",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:6988",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:6988"
-      },
-      {
-        "symbol": "?ProcessSkillEffect@CCBRoleState@@QAEHH@Z",
-        "raw_symbol": "(?ProcessSkillEffect@CCBRoleState@@QAEHH@Z)",
-        "class": "CCBRoleState",
-        "method": "ProcessSkillEffect",
-        "ref_sites": 1,
-        "census_ref": "link_census:1847",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:8514",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:8514"
-      },
-      {
-        "symbol": "?ProcessItemEffect@CCBRoleState@@QAEHH@Z",
-        "raw_symbol": "(?ProcessItemEffect@CCBRoleState@@QAEHH@Z)",
-        "class": "CCBRoleState",
-        "method": "ProcessItemEffect",
-        "ref_sites": 1,
-        "census_ref": "link_census:1850",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:8598",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:8598"
-      },
-      {
-        "symbol": "?AISelectMagic@CCBRoleState@@QAEHIDH@Z",
-        "raw_symbol": "(?AISelectMagic@CCBRoleState@@QAEHIDH@Z)",
-        "class": "CCBRoleState",
-        "method": "AISelectMagic",
-        "ref_sites": 1,
-        "census_ref": "link_census:1853",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:8665",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:8665"
-      },
-      {
-        "symbol": "?AISelectHealItem@CCBRoleState@@QAEHIDH@Z",
-        "raw_symbol": "(?AISelectHealItem@CCBRoleState@@QAEHIDH@Z)",
-        "class": "CCBRoleState",
-        "method": "AISelectHealItem",
-        "ref_sites": 1,
-        "census_ref": "link_census:1856",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:8827",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:8827"
-      },
-      {
-        "symbol": "?AISelectTarget@CCBRoleState@@QAEHIDH@Z",
-        "raw_symbol": "(?AISelectTarget@CCBRoleState@@QAEHIDH@Z)",
-        "class": "CCBRoleState",
-        "method": "AISelectTarget",
-        "ref_sites": 1,
-        "census_ref": "link_census:1859",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:8929",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:8929"
-      },
-      {
-        "symbol": "?AISelectSkill@CCBRoleState@@QAEHIHD@Z",
-        "raw_symbol": "(?AISelectSkill@CCBRoleState@@QAEHIHD@Z)",
-        "class": "CCBRoleState",
-        "method": "AISelectSkill",
-        "ref_sites": 1,
-        "census_ref": "link_census:1862",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:8993",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:8993"
-      },
-      {
-        "symbol": "?AISelectItemForSkill@CCBRoleState@@QAEHIHD@Z",
-        "raw_symbol": "(?AISelectItemForSkill@CCBRoleState@@QAEHIHD@Z)",
-        "class": "CCBRoleState",
-        "method": "AISelectItemForSkill",
-        "ref_sites": 1,
-        "census_ref": "link_census:1865",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:9155",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:9155"
-      },
-      {
-        "symbol": "?AISelectSkillTarget@CCBRoleState@@QAEHIHD@Z",
-        "raw_symbol": "(?AISelectSkillTarget@CCBRoleState@@QAEHIHD@Z)",
-        "class": "CCBRoleState",
-        "method": "AISelectSkillTarget",
-        "ref_sites": 1,
-        "census_ref": "link_census:1868",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:9255",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:9255"
-      },
-      {
-        "symbol": "?GetRole@CCBRoleState@@QAEPAXH@Z",
-        "raw_symbol": "(?GetRole@CCBRoleState@@QAEPAXH@Z)",
-        "class": "CCBRoleState",
-        "method": "GetRole",
-        "ref_sites": 1,
-        "census_ref": "link_census:1874",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:6599",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:6599"
-      },
-      {
-        "symbol": "?GetSpeedBonus@CCBRoleState@@QAEHH@Z",
-        "raw_symbol": "(?GetSpeedBonus@CCBRoleState@@QAEHH@Z)",
-        "class": "CCBRoleState",
-        "method": "GetSpeedBonus",
-        "ref_sites": 1,
-        "census_ref": "link_census:1883",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:7092",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:7092"
-      },
-      {
-        "symbol": "?IsActive@CCBRoleState@@QAEDH@Z",
-        "raw_symbol": "(?IsActive@CCBRoleState@@QAEDH@Z)",
-        "class": "CCBRoleState",
-        "method": "IsActive",
-        "ref_sites": 1,
-        "census_ref": "link_census:1886",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:3185",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:3185"
-      },
-      {
-        "symbol": "?GetRoleExp@CCBRoleState@@QAEHH@Z",
-        "raw_symbol": "(?GetRoleExp@CCBRoleState@@QAEHH@Z)",
-        "class": "CCBRoleState",
-        "method": "GetRoleExp",
-        "ref_sites": 1,
-        "census_ref": "link_census:2090",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:7138",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:7138"
-      },
-      {
         "symbol": "?UpdateAutoDelete@SceneObj@@QAEDI@Z",
         "raw_symbol": "(?UpdateAutoDelete@SceneObj@@QAEDI@Z)",
         "class": "SceneObj",
@@ -10505,42 +10685,6 @@
         "bucket": "signature_mismatch",
         "reason": "定义在 ok 单元，mangled 仍不匹配",
         "evidence_file_line": "pal3/src/Scene/SceneObj.cpp:33"
-      },
-      {
-        "symbol": "?InitActorComponents@Actor@@QAEHXZ",
-        "raw_symbol": "(?InitActorComponents@Actor@@QAEHXZ)",
-        "class": "Actor",
-        "method": "InitActorComponents",
-        "ref_sites": 1,
-        "census_ref": "link_census:2525",
-        "definition": "pal3/src/Role/Actor.cpp:1079",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Role/Actor.cpp:1079"
-      },
-      {
-        "symbol": "?UpdateSpringAnim@CCBRoleState@@QAEHM@Z",
-        "raw_symbol": "(?UpdateSpringAnim@CCBRoleState@@QAEHM@Z)",
-        "class": "CCBRoleState",
-        "method": "UpdateSpringAnim",
-        "ref_sites": 1,
-        "census_ref": "link_census:2570",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:141",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:141"
-      },
-      {
-        "symbol": "?GetAnimDurationByIndex@Actor@@QAEIH@Z",
-        "raw_symbol": "(?GetAnimDurationByIndex@Actor@@QAEIH@Z)",
-        "class": "Actor",
-        "method": "GetAnimDurationByIndex",
-        "ref_sites": 1,
-        "census_ref": "link_census:2603",
-        "definition": "pal3/src/Role/Actor.cpp:413",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Role/Actor.cpp:413"
       },
       {
         "symbol": "?ProcessFrame@InputSystem@@QAEXPAD@Z",
@@ -10675,18 +10819,6 @@
         "evidence_file_line": "pal3/src/Misc/SaleUI.cpp:305"
       },
       {
-        "symbol": "?CalcSpringForce@CCBRoleState@@QAE_JHH@Z",
-        "raw_symbol": "(?CalcSpringForce@CCBRoleState@@QAE_JHH@Z)",
-        "class": "CCBRoleState",
-        "method": "CalcSpringForce",
-        "ref_sites": 1,
-        "census_ref": "link_census:3314",
-        "definition": "pal3/src/Combat/CCBRoleState.cpp:120",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Combat/CCBRoleState.cpp:120"
-      },
-      {
         "symbol": "?LoadData@SceneObj@@QAEDXZ",
         "raw_symbol": "(?LoadData@SceneObj@@QAEDXZ)",
         "class": "SceneObj",
@@ -10697,54 +10829,6 @@
         "bucket": "signature_mismatch",
         "reason": "定义在 ok 单元，mangled 仍不匹配",
         "evidence_file_line": "pal3/src/Scene/SceneObj.cpp:301"
-      },
-      {
-        "symbol": "?InitParticles@Actor@@QAEHXZ",
-        "raw_symbol": "(?InitParticles@Actor@@QAEHXZ)",
-        "class": "Actor",
-        "method": "InitParticles",
-        "ref_sites": 1,
-        "census_ref": "link_census:3374",
-        "definition": "pal3/src/Role/Actor.cpp:216",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Role/Actor.cpp:216"
-      },
-      {
-        "symbol": "?FindByName@PtrArray@@QAEXPBD@Z",
-        "raw_symbol": "(?FindByName@PtrArray@@QAEXPBD@Z)",
-        "class": "PtrArray",
-        "method": "FindByName",
-        "ref_sites": 1,
-        "census_ref": "link_census:3392",
-        "definition": "pal3/src/Misc/PtrArray.cpp:994",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Misc/PtrArray.cpp:994"
-      },
-      {
-        "symbol": "?DoSceneTransition@Actor@@QAEPAU_iobuf@@NH@Z",
-        "raw_symbol": "(?DoSceneTransition@Actor@@QAEPAU_iobuf@@NH@Z)",
-        "class": "Actor",
-        "method": "DoSceneTransition",
-        "ref_sites": 1,
-        "census_ref": "link_census:3422",
-        "definition": "pal3/src/Role/Actor.cpp:1758",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Role/Actor.cpp:1758"
-      },
-      {
-        "symbol": "?LoadActorModel@Actor@@QAEHH@Z",
-        "raw_symbol": "(?LoadActorModel@Actor@@QAEHH@Z)",
-        "class": "Actor",
-        "method": "LoadActorModel",
-        "ref_sites": 1,
-        "census_ref": "link_census:3428",
-        "definition": "pal3/src/Role/Actor.cpp:2137",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Role/Actor.cpp:2137"
       },
       {
         "symbol": "?SetRemarkTextures@UITitle_BBTY@@QAEXH@Z",
@@ -10793,42 +10877,6 @@
         "bucket": "signature_mismatch",
         "reason": "定义在 ok 单元，mangled 仍不匹配",
         "evidence_file_line": "pal3/src/Scene/SceneObj.cpp:888"
-      },
-      {
-        "symbol": "?StoreParam@Actor@@QAEHHH@Z",
-        "raw_symbol": "(?StoreParam@Actor@@QAEHHH@Z)",
-        "class": "Actor",
-        "method": "StoreParam",
-        "ref_sites": 1,
-        "census_ref": "link_census:3686",
-        "definition": "pal3/src/Role/Actor.cpp:1547",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Role/Actor.cpp:1547"
-      },
-      {
-        "symbol": "?GetArrayCount@Actor@@QAEHXZ",
-        "raw_symbol": "(?GetArrayCount@Actor@@QAEHXZ)",
-        "class": "Actor",
-        "method": "GetArrayCount",
-        "ref_sites": 1,
-        "census_ref": "link_census:3695",
-        "definition": "pal3/src/Role/Actor.cpp:1535",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Role/Actor.cpp:1535"
-      },
-      {
-        "symbol": "?CompareActionName@Actor@@QAEHHH@Z",
-        "raw_symbol": "(?CompareActionName@Actor@@QAEHHH@Z)",
-        "class": "Actor",
-        "method": "CompareActionName",
-        "ref_sites": 1,
-        "census_ref": "link_census:3728",
-        "definition": "pal3/src/Role/Actor.cpp:1331",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Role/Actor.cpp:1331"
       },
       {
         "symbol": "?GetMapNodePtr@Scene@@QAEPADH@Z",
@@ -10891,18 +10939,6 @@
         "evidence_file_line": "pal3/src/UI/UICamera.cpp:148"
       },
       {
-        "symbol": "?ProcessActorFrame@Actor@@QAEDXZ",
-        "raw_symbol": "(?ProcessActorFrame@Actor@@QAEDXZ)",
-        "class": "Actor",
-        "method": "ProcessActorFrame",
-        "ref_sites": 1,
-        "census_ref": "link_census:3800",
-        "definition": "pal3/src/Role/Actor.cpp:1104",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Role/Actor.cpp:1104"
-      },
-      {
         "symbol": "?CreateUI@SceneObj@@QAEHXZ",
         "raw_symbol": "(?CreateUI@SceneObj@@QAEHXZ)",
         "class": "SceneObj",
@@ -10913,42 +10949,6 @@
         "bucket": "signature_mismatch",
         "reason": "定义在 ok 单元，mangled 仍不匹配",
         "evidence_file_line": "pal3/src/Scene/SceneObj.cpp:649"
-      },
-      {
-        "symbol": "?Clear@PtrArray@@QAEPAHXZ",
-        "raw_symbol": "(?Clear@PtrArray@@QAEPAHXZ)",
-        "class": "PtrArray",
-        "method": "Clear",
-        "ref_sites": 1,
-        "census_ref": "link_census:3827",
-        "definition": "pal3/src/Misc/PtrArray.cpp:660",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Misc/PtrArray.cpp:660"
-      },
-      {
-        "symbol": "?RemoveAt@PtrArray@@QAEHHH@Z",
-        "raw_symbol": "(?RemoveAt@PtrArray@@QAEHHH@Z)",
-        "class": "PtrArray",
-        "method": "RemoveAt",
-        "ref_sites": 1,
-        "census_ref": "link_census:3842",
-        "definition": "pal3/src/Misc/PtrArray.cpp:681",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Misc/PtrArray.cpp:681"
-      },
-      {
-        "symbol": "?FindFirst@PtrArray@@QAEHPAX@Z",
-        "raw_symbol": "(?FindFirst@PtrArray@@QAEHPAX@Z)",
-        "class": "PtrArray",
-        "method": "FindFirst",
-        "ref_sites": 1,
-        "census_ref": "link_census:3863",
-        "definition": "pal3/src/Misc/PtrArray.cpp:695",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/Misc/PtrArray.cpp:695"
       }
     ],
     "engine_sdk_boundary": [

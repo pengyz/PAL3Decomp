@@ -1,0 +1,201 @@
+{
+  "stats": {
+    "same": 0,
+    "reloc_only": 4,
+    "diff": 10,
+    "missing": 2
+  },
+  "rows": [
+    {
+      "function": "??1CCBLineupWindow@@UAE@XZ",
+      "status": "DIFF",
+      "truth": [
+        "push @ADDR",
+        "push @ADDR",
+        "mov eax,0"
+      ],
+      "cg": [
+        "mov dword ptr [ecx],offset flat:@ADDR",
+        "jmp @ADDR"
+      ],
+      "n_truth": 20,
+      "n_cg": 2
+    },
+    {
+      "function": "??_GCCBLineupWindow@@UAEPAXI@Z",
+      "status": "DIFF",
+      "truth": [
+        "push esi",
+        "mov esi,ecx",
+        "call @ADDR"
+      ],
+      "cg": [
+        "push esi",
+        "mov esi,ecx",
+        "mov dword ptr [esi],offset flat:@ADDR"
+      ],
+      "n_truth": 11,
+      "n_cg": 12
+    },
+    {
+      "function": "?HideAll@CCBLineupWindow@@UAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "push ebx",
+        "push esi",
+        "push edi"
+      ],
+      "cg": [
+        "push ebx",
+        "push esi",
+        "push edi"
+      ],
+      "n_truth": 78,
+      "n_cg": 96
+    },
+    {
+      "function": "?Update@CCBLineupWindow@@UAEHHH@Z",
+      "status": "RELOC",
+      "n": 28
+    },
+    {
+      "function": "?OnMessage@CCBLineupWindow@@UAEHHIH@Z",
+      "status": "RELOC",
+      "n": 27
+    },
+    {
+      "function": "??0CCBLineupWindow@@QAE@PAPAVCCBControlWindow@@@Z",
+      "status": "DIFF",
+      "truth": [
+        "push @ADDR",
+        "push @ADDR",
+        "mov eax,0"
+      ],
+      "cg": [
+        "sub esp,1028",
+        "push ebx",
+        "mov ebx,ecx"
+      ],
+      "n_truth": 44,
+      "n_cg": 41
+    },
+    {
+      "function": "?UpdateItems@CCBLineupWindow@@QAEXPAPAVCCBItemWindow@@@Z",
+      "status": "DIFF",
+      "truth": [
+        "push @ADDR",
+        "push @ADDR",
+        "mov eax,0"
+      ],
+      "cg": [
+        "sub esp,1028",
+        "push 124",
+        "call @ADDR"
+      ],
+      "n_truth": 44,
+      "n_cg": 31
+    },
+    {
+      "function": "?Reset@CCBLineupWindow@@QAEXPAPAVCCBMagicWindow@@@Z",
+      "status": "DIFF",
+      "truth": [
+        "push @ADDR",
+        "push @ADDR",
+        "mov eax,0"
+      ],
+      "cg": [
+        "sub esp,1028",
+        "push 104",
+        "call @ADDR"
+      ],
+      "n_truth": 44,
+      "n_cg": 31
+    },
+    {
+      "function": "?Create@CCBLineupWindow@@QAE_NPAUtagRECT@@PAVUIWnd@@@Z",
+      "status": "DIFF",
+      "truth": [
+        "push @ADDR",
+        "push @ADDR",
+        "mov eax,0"
+      ],
+      "cg": [
+        "sub esp,1028",
+        "push 180",
+        "call @ADDR"
+      ],
+      "n_truth": 44,
+      "n_cg": 35
+    },
+    {
+      "function": "?DestroyUI@CCBLineupWindow@@QAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "push @ADDR",
+        "push @ADDR",
+        "mov eax,0"
+      ],
+      "cg": [
+        "sub esp,1028",
+        "push 152",
+        "call @ADDR"
+      ],
+      "n_truth": 44,
+      "n_cg": 33
+    },
+    {
+      "function": "?OnMessage_d340@CCBLineupWindow@@QAEDPAH@Z",
+      "status": "MISSING"
+    },
+    {
+      "function": "?Update_d3f0@CCBLineupWindow@@QAEDPAH@Z",
+      "status": "MISSING"
+    },
+    {
+      "function": "?Update_51d590@CCBLineupWindow@@QAEHXZ",
+      "status": "RELOC",
+      "n": 3
+    },
+    {
+      "function": "?Initialize@CCBLineupWindow@@QAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "fld dword ptr @ADDR",
+        "fadd st(0),st",
+        "fstp dword ptr @ADDR"
+      ],
+      "cg": [
+        "mov dword ptr @ADDR,1103101952",
+        "ret 0"
+      ],
+      "n_truth": 4,
+      "n_cg": 2
+    },
+    {
+      "function": "?IsFaceOnInitPos@CCBLineupWindow@@QAEDXZ",
+      "status": "RELOC",
+      "n": 5
+    },
+    {
+      "function": "?SetFaceLineup@CCBLineupWindow@@QAEDHHHHHHHHPAH@Z",
+      "status": "DIFF",
+      "truth": [
+        "mov edx,dword ptr [esp+4]",
+        "push ebx",
+        "mov ebx,dword ptr [esp+32]"
+      ],
+      "cg": [
+        "mov edx,dword ptr [esp+@ADDR]",
+        "push ebx",
+        "mov ebx,dword ptr [esp+@ADDR]"
+      ],
+      "n_truth": 60,
+      "n_cg": 60
+    }
+  ],
+  "unit": "pal3/src/Combat/CCBLineupWindow.cpp",
+  "cod": "CCBLineupWindow.cod",
+  "truth_functions": 16,
+  "generated_functions": 21,
+  "skip_prologue": false
+}

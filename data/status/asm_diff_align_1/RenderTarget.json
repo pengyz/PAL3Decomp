@@ -1,0 +1,455 @@
+{
+  "stats": {
+    "same": 1,
+    "reloc_only": 14,
+    "diff": 23,
+    "missing": 0
+  },
+  "rows": [
+    {
+      "function": "?InitParticleRenders@RenderTarget@@QAEHXZ",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,12",
+        "push ebx",
+        "push ebp"
+      ],
+      "cg": [
+        "sub esp,40",
+        "push ebx",
+        "mov ebx,ecx"
+      ],
+      "n_truth": 123,
+      "n_cg": 148
+    },
+    {
+      "function": "?Init@RenderTarget@@QAEPAHXZ",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,ecx",
+        "mov edx,eax",
+        "xor ecx,ecx"
+      ],
+      "cg": [
+        "xor eax,eax",
+        "mov dword ptr [ecx+4],eax",
+        "mov dword ptr [ecx+8],eax"
+      ],
+      "n_truth": 8,
+      "n_cg": 6
+    },
+    {
+      "function": "?RenderWithEffects@RenderTarget@@UAEHXZ",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,12",
+        "push ebx",
+        "push ebp"
+      ],
+      "cg": [
+        "sub esp,36",
+        "push ebx",
+        "push ebp"
+      ],
+      "n_truth": 211,
+      "n_cg": 231
+    },
+    {
+      "function": "?ValidateDevice@RenderTarget@@UAEHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "push ebp",
+        "mov ebp,esp",
+        "sub esp,24"
+      ],
+      "cg": [
+        "sub esp,12",
+        "fld dword ptr @ADDR",
+        "push ebx"
+      ],
+      "n_truth": 292,
+      "n_cg": 258
+    },
+    {
+      "function": "?OnRender@RenderTarget@@UAEHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,264",
+        "push ebx",
+        "push ebp"
+      ],
+      "cg": [
+        "sub esp,8",
+        "push ebx",
+        "push ebp"
+      ],
+      "n_truth": 1492,
+      "n_cg": 1552
+    },
+    {
+      "function": "?SetVisible@RenderTarget@@QAEXH@Z",
+      "status": "RELOC",
+      "n": 3
+    },
+    {
+      "function": "?IsVisible@RenderTarget@@QAEDXZ",
+      "status": "SAME",
+      "n": 2
+    },
+    {
+      "function": "?SetField084@RenderTarget@@QAEXH@Z",
+      "status": "RELOC",
+      "n": 3
+    },
+    {
+      "function": "?SetColor@RenderTarget@@QAEXEEE@Z",
+      "status": "DIFF",
+      "truth": [
+        "mov al,byte ptr [esp+4]",
+        "mov dl,byte ptr [esp+12]",
+        "push esi"
+      ],
+      "cg": [
+        "mov al,byte ptr [esp+@ADDR]",
+        "mov dl,byte ptr [esp+@ADDR]",
+        "push esi"
+      ],
+      "n_truth": 27,
+      "n_cg": 27
+    },
+    {
+      "function": "?SetAlpha@RenderTarget@@QAEXE@Z",
+      "status": "RELOC",
+      "n": 14
+    },
+    {
+      "function": "?SetSize@RenderTarget@@QAEXH@Z",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,dword ptr [esp+4]",
+        "push esi",
+        "mov esi,dword ptr [esp+12]"
+      ],
+      "cg": [
+        "mov eax,dword ptr [esp+@ADDR]",
+        "mov edx,dword ptr [esp+@ADDR]",
+        "mov dword ptr [ecx+572],eax"
+      ],
+      "n_truth": 16,
+      "n_cg": 12
+    },
+    {
+      "function": "?SetState@RenderTarget@@QAEXH@Z",
+      "status": "RELOC",
+      "n": 3
+    },
+    {
+      "function": "?LoadTexture@RenderTarget@@QAEPAVgbVFileSystem@@PBD@Z",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,0",
+        "push @ADDR",
+        "push @ADDR"
+      ],
+      "cg": [
+        "mov eax,dword ptr [esp+@ADDR]",
+        "push ebx",
+        "push esi"
+      ],
+      "n_truth": 42,
+      "n_cg": 38
+    },
+    {
+      "function": "?UpdateTransform@RenderTarget@@QAEXMM@Z",
+      "status": "DIFF",
+      "truth": [
+        "push ecx",
+        "mov eax,dword ptr [esp+8]",
+        "push ebx"
+      ],
+      "cg": [
+        "push ecx",
+        "mov eax,dword ptr [esp+@ADDR]",
+        "push ebx"
+      ],
+      "n_truth": 110,
+      "n_cg": 120
+    },
+    {
+      "function": "?CalcRenderDimensions@RenderTarget@@QAEXHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,dword ptr [esp+4]",
+        "push ebx",
+        "push esi"
+      ],
+      "cg": [
+        "sub esp,16",
+        "mov eax,dword ptr [esp+@ADDR]",
+        "push ebx"
+      ],
+      "n_truth": 108,
+      "n_cg": 125
+    },
+    {
+      "function": "?Render@RenderTarget@@QAEXHHH@Z",
+      "status": "DIFF",
+      "truth": [
+        "push ecx",
+        "push ebx",
+        "mov ebx,dword ptr [esp+12]"
+      ],
+      "cg": [
+        "push ebx",
+        "mov ebx,dword ptr [esp+@ADDR]",
+        "mov edx,dword ptr [esp+@ADDR]"
+      ],
+      "n_truth": 102,
+      "n_cg": 114
+    },
+    {
+      "function": "?SetOffset@RenderTarget@@QAEXMM@Z",
+      "status": "RELOC",
+      "n": 5
+    },
+    {
+      "function": "?SetScale@RenderTarget@@QAEXHH@Z",
+      "status": "RELOC",
+      "n": 5
+    },
+    {
+      "function": "?ReadVFile@RenderTarget@@QAEXPAVgbVFile@@@Z",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,@ADDR",
+        "push ebx",
+        "mov ebx,dword ptr @ADDR"
+      ],
+      "cg": [
+        "push ebx",
+        "mov ebx,dword ptr __imp_@ADDR",
+        "push esi"
+      ],
+      "n_truth": 37,
+      "n_cg": 33
+    },
+    {
+      "function": "?ClearTexture@RenderTarget@@QAEHXZ",
+      "status": "RELOC",
+      "n": 22
+    },
+    {
+      "function": "?ApplyScale@RenderTarget@@QAEHM@Z",
+      "status": "DIFF",
+      "truth": [
+        "fld dword ptr [ecx+176]",
+        "fdivr dword ptr @ADDR",
+        "mov eax,dword ptr [esp+4]"
+      ],
+      "cg": [
+        "sub esp,8",
+        "push esi",
+        "mov esi,ecx"
+      ],
+      "n_truth": 41,
+      "n_cg": 38
+    },
+    {
+      "function": "?SetRenderState@RenderTarget@@QAEHH@Z",
+      "status": "RELOC",
+      "n": 3
+    },
+    {
+      "function": "?LoadFromFile@RenderTarget@@QAEXPAVgbVFile@@@Z",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,@ADDR",
+        "push ebx",
+        "mov ebx,dword ptr @ADDR"
+      ],
+      "cg": [
+        "push ebx",
+        "mov ebx,dword ptr __imp_@ADDR",
+        "push esi"
+      ],
+      "n_truth": 72,
+      "n_cg": 63
+    },
+    {
+      "function": "?UpdateTimeStep@RenderTarget@@QAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "test ecx,ecx",
+        "mov dword ptr [ecx],@ADDR",
+        "je @ADDR"
+      ],
+      "cg": [
+        "ret 0"
+      ],
+      "n_truth": 13,
+      "n_cg": 1
+    },
+    {
+      "function": "?RenderToTexture@RenderTarget@@QAEHXZ",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,528",
+        "push ebx",
+        "push ebp"
+      ],
+      "cg": [
+        "push ebp",
+        "mov ebp,esp",
+        "and esp,-8"
+      ],
+      "n_truth": 772,
+      "n_cg": 727
+    },
+    {
+      "function": "?LoadParticleTextures@RenderTarget@@QAEDPBD@Z",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,520",
+        "push ebx",
+        "push esi"
+      ],
+      "cg": [
+        "sub esp,520",
+        "push ebx",
+        "push esi"
+      ],
+      "n_truth": 84,
+      "n_cg": 84
+    },
+    {
+      "function": "?SetDefaultParams@RenderTarget@@QAEHH@Z",
+      "status": "RELOC",
+      "n": 11
+    },
+    {
+      "function": "??1RenderTarget@@UAE@XZ",
+      "status": "DIFF",
+      "truth": [
+        "push @ADDR",
+        "push @ADDR",
+        "mov eax,0"
+      ],
+      "cg": [
+        "mov dword ptr [ecx],offset flat:@ADDR",
+        "ret 0"
+      ],
+      "n_truth": 23,
+      "n_cg": 2
+    },
+    {
+      "function": "??_GRenderTarget@@UAEPAXI@Z",
+      "status": "DIFF",
+      "truth": [
+        "push esi",
+        "mov esi,ecx",
+        "call @ADDR"
+      ],
+      "cg": [
+        "mov al,byte ptr [esp+@ADDR]",
+        "push esi",
+        "mov esi,ecx"
+      ],
+      "n_truth": 11,
+      "n_cg": 12
+    },
+    {
+      "function": "?Create@RenderTarget@@QAEXXZ",
+      "status": "DIFF",
+      "truth": [
+        "sub esp,2068",
+        "lea edx,[esp+0]",
+        "push esi"
+      ],
+      "cg": [
+        "mov eax,dword ptr @ADDR",
+        "sub esp,1032",
+        "lea edx,dword ptr [esp+@ADDR]"
+      ],
+      "n_truth": 50,
+      "n_cg": 58
+    },
+    {
+      "function": "?OnDeviceLost@RenderTarget@@QAEXH@Z",
+      "status": "RELOC",
+      "n": 13
+    },
+    {
+      "function": "?OnResetDevice@RenderTarget@@QAE_NH@Z",
+      "status": "DIFF",
+      "truth": [
+        "push @ADDR",
+        "push @ADDR",
+        "mov eax,0"
+      ],
+      "cg": [
+        "push ecx",
+        "mov edx,dword ptr [ecx+196]",
+        "mov eax,1"
+      ],
+      "n_truth": 95,
+      "n_cg": 79
+    },
+    {
+      "function": "?RenderToScreen@RenderTarget@@QAEHXZ",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,@ADDR",
+        "mov edx,dword ptr @ADDR",
+        "sub esp,72"
+      ],
+      "cg": [
+        "mov eax,dword ptr @ADDR",
+        "mov edx,dword ptr @ADDR",
+        "sub esp,68"
+      ],
+      "n_truth": 91,
+      "n_cg": 96
+    },
+    {
+      "function": "?GetActiveTexture@RenderTarget@@QAEPAVgbTexture@@XZ",
+      "status": "DIFF",
+      "truth": [
+        "mov eax,dword ptr [ecx]",
+        "sub eax,0",
+        "je @ADDR"
+      ],
+      "cg": [
+        "mov eax,dword ptr @ADDR",
+        "test eax,eax",
+        "je short $l81433"
+      ],
+      "n_truth": 13,
+      "n_cg": 13
+    },
+    {
+      "function": "?ResetHorizontal@RenderTarget@@QAEHXZ",
+      "status": "RELOC",
+      "n": 9
+    },
+    {
+      "function": "?ResetVertical@RenderTarget@@QAEPAV1@XZ",
+      "status": "RELOC",
+      "n": 9
+    },
+    {
+      "function": "?ResetVertical2@RenderTarget@@QAEPAV1@XZ",
+      "status": "RELOC",
+      "n": 9
+    },
+    {
+      "function": "?ResetBase@RenderTarget@@QAEPAV1@XZ",
+      "status": "RELOC",
+      "n": 8
+    }
+  ],
+  "unit": "pal3/src/Render/RenderTarget.cpp",
+  "cod": "RenderTarget.cod",
+  "truth_functions": 38,
+  "generated_functions": 40,
+  "skip_prologue": false
+}
