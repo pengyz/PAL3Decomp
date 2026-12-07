@@ -4122,11 +4122,10 @@
     },
     "0x004feef0": {
       "name": "ProcessStageTask",
-      "name_note": "B级：`0x004FEEF6 8B 86 A0 00 00 00` mov eax,[esi+0xa0] 取任务计数；`0x4FEF82 C6 47 29 01` 置任务+0x29 标志；`0x4FEF9F C2 04 00` ret4 ⇒ 遍历/推进 tagStageTask。",
       "source": "[函数归属判定 2026-10-17·主攻点 2 续] IDB 类限定名 CCBStage::sub_4FEEF0（A 级归属证=decomp 限定名形 ✓ 非 signature this）⇒ 迁入 CCBStage 方法面",
       "evidence_level": "A",
       "name_source": "IDA语义分析 2026-11-01 批15",
-      "name_note": "从 decomp 推断",
+      "name_note": "从 decomp 推断 | 原注：B级：`0x004FEEF6 8B 86 A0 00 00 00` mov eax,[esi+0xa0] 取任务计数；`0x4FEF82 C6 47 29 01` 置任务+0x29 标志；`0x4FEF9F C2 04 00` ret4 ⇒ 遍历/推进 tagStageTask。",
       "sig_model": {
         "return": "int",
         "cc": "thiscall",

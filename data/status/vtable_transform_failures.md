@@ -1567,3 +1567,5 @@
 | `CameraCtrl::CreateCameraUI` | inline | `_BYTE` | 28 | non_class_hint | `(*(int (**)(_BYTE *, int *, int *, CameraCtrl *, _DWORD, _DWORD, int))(*(_DWORD *)&this[59].m_aCameraRuntimeState[196] + 28))( &this[59].m_aCameraRuntimeState[196], &byte_A00220, &` |
 | `PAL_GDB::InitSkillDisplay` | vftable_local | `_BYTE` | 16 | non_class_hint | `(*(void (**)(_BYTE *, ARC_PlayerAtt *, int *, PAL_GDB *))(v4 + 16))( &this->m_RoleData[1].m_aRoleAttRuntimeState[140], &g_PlayerAttBuffer, &v33, this)` |
 | `RoleAtt::Destroy` | inline | `_BYTE` | 12 | non_class_hint | `(*(void (**)(_BYTE *))(*(_DWORD *)&this->m_aRoleAttRuntimeState[132] + 12))(&this->m_aRoleAttRuntimeState[132])` |
+| `RenderTargetNode::UpdateParticleEffect` | inline | `gbParticleEffect` | 20 | self_arg_mismatch | `(*(int (**)(gbParticleEffect *))(*(_DWORD *)&this->m_pParticleEffect->gbChain1DNode + 20))(this->m_pParticleEffect)` |
+| `RenderTargetNode::Stop` | inline | `gbParticleEffect` | 16 | self_arg_mismatch | `(*(void (**)(gbParticleEffect *, _DWORD))(*(_DWORD *)&this->m_pParticleEffect->gbChain1DNode + 16))( this->m_pParticleEffect, 0)` |

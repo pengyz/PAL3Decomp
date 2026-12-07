@@ -2,6 +2,42 @@
   "name": "ScriptVM",
   "pdb_size": 4,
   "known_members": {
+    "0xac": {
+     "name": "m_unk_0xac",
+     "type": "char[2]",
+     "source": "B: gap prefix 0xac-0xae, no access in class interval",
+     "evidence_level": "B"
+    },
+    "0xae": {
+     "name": "m_unk_0xae",
+     "type": "unsigned char",
+     "source": "B: 0x00424C2C 8a 86 ae 00 00 00 mov al,BYTE PTR [esi+0xae]; 0x00425096 88 86 ae 00 00 00 mov BYTE PTR [esi+0xae],al",
+     "evidence_level": "B"
+    },
+    "0xaf": {
+     "name": "m_unk_0xaf",
+     "type": "unsigned char",
+     "source": "B: 0x00424FFB 8a 86 af 00 00 00 mov al,BYTE PTR [esi+0xaf]",
+     "evidence_level": "B"
+    },
+    "0xb0": {
+     "name": "m_unk_0xb0",
+     "type": "char[36]",
+     "source": "B: gap 0xb0-0xd4, no access in class interval",
+     "evidence_level": "B"
+    },
+    "0xd4": {
+     "name": "m_nVmScratchD4",
+     "type": "unsigned int",
+     "source": "B: 0x00424D61 8b 86 d4 00 00 00 mov eax,DWORD PTR [esi+0xd4]; repeated 0x00424E01/0x00424EEA",
+     "evidence_level": "B"
+    },
+    "0xd8": {
+     "name": "m_nVmScratchD8",
+     "type": "unsigned int",
+     "source": "B: 0x00424D6A 8b 8e d8 00 00 00 mov ecx,DWORD PTR [esi+0xd8]; repeated 0x00424E0A/0x00424EF3",
+     "evidence_level": "B"
+    },
     "0x4": {
       "name": "m_bufHead",
       "type": "int",

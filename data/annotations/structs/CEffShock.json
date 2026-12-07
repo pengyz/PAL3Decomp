@@ -379,7 +379,6 @@
   },
   "0x004d4de0": {
    "name": "UpdateTasks",
-   "name_note": "旧名后缀 4D3DC0 即地址 0x004D4DE0，decomp 入口 0x004d4de0；按函数语义去地址后缀正名。",
    "source": "[批次3尾巴 2026-12-01] adjustor（this-0x0C）跳 0x4d3dc0（CEffShock 任务推进）；companion=无。",
    "evidence_level": "A",
    "sig_model": {
@@ -389,7 +388,7 @@
     "varargs": false,
     "pending": false
    },
-   "name_note": "this-0xC 调整 thunk：体 `4d4de0: 83 e9 0c (sub ecx,0xc); e9 .. jmp 0x4d3dc0`；目标 decomp `void __thiscall sub_4D3DC0(CEffShock*, float)`，体内 `m_fDeltaTime = nVal - m_fCurTime` 并按 m_pTask 推进帧/阈值 ⇒ UpdateTasks；机制词只留 source/name_note。"
+   "name_note": "this-0xC 调整 thunk：体 `4d4de0: 83 e9 0c (sub ecx,0xc); e9 .. jmp 0x4d3dc0`；目标 decomp `void __thiscall sub_4D3DC0(CEffShock*, float)`，体内 `m_fDeltaTime = nVal - m_fCurTime` 并按 m_pTask 推进帧/阈值 ⇒ UpdateTasks；机制词只留 source/name_note。 | 原注：旧名后缀 4D3DC0 即地址 0x004D4DE0，decomp 入口 0x004d4de0；按函数语义去地址后缀正名。"
   },
   "0x004d4df0": {
    "name": "dtor_thunk",

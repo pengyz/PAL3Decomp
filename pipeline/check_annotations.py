@@ -483,6 +483,288 @@ def _overlap_view_warn(alias, owner, off):
     return ('OVERLAP-VIEW: %s 落在 %s 范围内 +0x%x，但 owner 该偏移无成员建模'
             '（视图待分解；见 global_overlap.build_overlap_table）') % (alias, owner, off)
 
+class _ObjectPairs(list):
+    """[N29] json 解析中间形态：保留 (键,值) 序列 + dict 语义，用于检测重复键。"""
+
+    def __init__(self, pairs):
+        super().__init__(pairs)
+        self._dict = dict(pairs)
+
+    def keys(self):
+        return self._dict.keys()
+
+    def values(self):
+        return self._dict.values()
+
+    def items(self):
+        return self._dict.items()
+
+    def get(self, key, default=None):
+        return self._dict.get(key, default)
+
+    def __getitem__(self, key):
+        if isinstance(key, int) and not isinstance(key, bool):
+            return list.__getitem__(self, key)
+        return self._dict[key]
+
+    def __contains__(self, key):
+        return key in self._dict
+
+
+def _walk_duplicate_keys(node, ctx, out):
+    """深度遍历 _ObjectPairs，收集同一对象内重复出现的键：out.append((路径, 键))。"""
+    if isinstance(node, _ObjectPairs):
+        seen = set()
+        for key, val in node:
+            if key in seen:
+                out.append((ctx, key))
+            else:
+                seen.add(key)
+            _walk_duplicate_keys(val, (ctx + '/' + key) if ctx else key, out)
+    elif isinstance(node, list):
+        for i, val in enumerate(node):
+            _walk_duplicate_keys(val, '%s[%d]' % (ctx, i), out)
+
+
+def n29_dup_key_checks(root, known=None):
+    """[N29·Human 要求 2026-12-07] 注解 JSON 重复键=硬错（check 退出非 0，git hook 经 cli.py check 自动执行）。
+
+    json.load 对同一对象内的重复键静默只保留最后一个——前者被覆盖且无告警，
+    曾让 `functions.json` 的新判定与 `name_note` 被旧值吃掉（#538/#541 实证）。
+    本函数返回错误字符串列表；`known` 为显式豁免集合（仅用于清理期登记，默认空=零豁免）。
+    """
+    import glob as _gl
+    known = set(known or ())
+    out = []
+    pat = os.path.join(root, 'data', 'annotations', '**', '*.json')
+    for path in sorted(_gl.glob(pat, recursive=True)):
+        try:
+            with open(path, encoding='utf-8') as f:
+                text = f.read()
+        except OSError:
+            continue
+        if '"' not in text:
+            continue
+        try:
+            data = json.loads(text, object_pairs_hook=_ObjectPairs)
+        except ValueError:
+            continue  # 语法错误由其他检查/工具暴露，这里只查语义重复
+        dups = []
+        _walk_duplicate_keys(data, '', dups)
+        rel = os.path.relpath(path, root)
+        for ctx, key in dups:
+            if ('%s:%s' % (rel, ctx)) in known:
+                continue
+            out.append(
+                "N29注解冲突：%s 条目‘%s’中键 '%s' 重复出现"
+                "（json.load 只保留最后一个，前者被静默覆盖；硬错不可豁免）"
+                % (rel, ctx or '/', key))
+    return out
+
+
+# ---- N30 全局重叠检查（Human 2026-12-07 要求：双定义硬错 / 无定义警告）------------
+_N30_SCALAR_SIZES = {
+    'char': 1, 'signed char': 1, 'unsigned char': 1, 'bool': 1, 'byte': 1,
+    'short': 2, 'unsigned short': 2, 'word': 2, '__int16': 2,
+    'int': 4, 'unsigned int': 4, 'dword': 4, 'long': 4, 'unsigned long': 4,
+    'float': 4, '__int32': 4, 'unsigned __int32': 4,
+    'double': 8, '__int64': 8, 'unsigned __int64': 8,
+}
+_N30_PLACEHOLDER_RE = re.compile(r'^(byte|word|dword|qword|asc|off|stru|unk|flt|ptr)_[0-9a-fA-F]+$')
+_N30_EXAMPLES = 5
+
+
+def _n30_type_size(type_text, struct_sizes):
+    """返回 (字节数, 类别)。类别 ∈ scalar / struct / array / unknown。
+
+    分支：
+    - `T[N]` 数组：N × T 的尺寸；T 尺寸不可证 ⇒ unknown（`char[]` 无界同此）。
+    - `T *` 指针：4 字节（VC6 32 位）。
+    - 标量别名表 `_N30_SCALAR_SIZES`。
+    - struct 名：用 `structs.json` 的 `binary_size`（**不用成员末端**：成员不全时末端会低估，
+      `binary_size` 是编译器产物、整块尺寸不会漏判，代价是块内 padding 也算进声明区间）。
+    """
+    t = (type_text or '').strip()
+    if not t:
+        return 0, 'unknown'
+    m = re.match(r'^(.+?)\s*\[\s*(\d*)\s*\]$', t)
+    if m:
+        n_text = m.group(2)
+        if not n_text:
+            return 0, 'unknown'
+        base_size, base_kind = _n30_type_size(m.group(1), struct_sizes)
+        if base_kind == 'unknown':
+            return 0, 'unknown'
+        return base_size * int(n_text), 'array'
+    t = t.replace('const ', '').strip()
+    if t.endswith('*'):
+        return 4, 'scalar'
+    if t in _N30_SCALAR_SIZES:
+        return _N30_SCALAR_SIZES[t], 'scalar'
+    if t in struct_sizes:
+        return struct_sizes[t], 'struct'
+    return 0, 'unknown'
+
+
+def _n30_struct_sizes(root):
+    out = {}
+    struct_dir = os.path.join(root, 'data', 'annotations', 'structs')
+    try:
+        names = sorted(os.listdir(struct_dir))
+    except OSError:
+        return out
+    for name in names:
+        if not name.endswith('.json'):
+            continue
+        try:
+            with open(os.path.join(struct_dir, name), encoding='utf-8') as f:
+                data = json.load(f)
+        except (OSError, ValueError):
+            continue
+        try:
+            size = int(data.get('binary_size') or 0)
+        except (TypeError, ValueError):
+            size = 0
+        if size > 0:
+            out[name[:-5]] = size
+    return out
+
+
+def _n30_element_size(type_text, struct_sizes):
+    """数组/标量对象的「元素尺寸」：`T[N]` 取 T 的尺寸，其余取对象自身尺寸。"""
+    t = (type_text or '').strip()
+    m = re.match(r'^(.+?)\s*\[\s*\d*\s*\]$', t)
+    if m:
+        size, kind = _n30_type_size(m.group(1), struct_sizes)
+        if kind == 'unknown':
+            return 0
+        return size
+    size, _kind = _n30_type_size(t, struct_sizes)
+    return size
+
+
+def _n30_fmt_bytes(n):
+    return '%d 字节' % n
+
+
+def n30_global_overlap_checks(root):
+    """[N30·Human 要求 2026-12-07] 全局重叠两档判定，返回 (errors, warnings)。
+
+    判据（按顺序匹配，先命中先落档）：
+    1. 起址相同 ⇒ 合法 union / 同址 extern 视图，不报。
+    2. 任一侧有 `declaration_only` 或尺寸不可证（type 缺省、类型未知、`char[]`无界）⇒ 警告（无定义重叠）。
+    3. 任一侧是 struct 容器（另一全局落在其 `binary_size` 块内）⇒ 警告（成员欠建模视图）。
+    4. 地址式占位伪对象（`byte_xxxx` 名 + `int` 型等）⇒ 警告（未正名/未定尺寸）。
+    5. 双方尺寸都可证且区间相交：任一侧是 `T[N]` 数组 ⇒ 硬错（数组越界）；
+       否则 ⇒ 硬错（双定义）。
+    警告按类别聚合（每类至多 `_N30_EXAMPLES` 个样例），避免数百条刷屏。
+    """
+    globals_path = os.path.join(root, 'data', 'annotations', 'globals.json')
+    try:
+        with open(globals_path, encoding='utf-8') as f:
+            globals_data = json.load(f)
+    except (OSError, ValueError):
+        return [], []
+    struct_sizes = _n30_struct_sizes(root)
+    entries = []
+    for key, value in globals_data.items():
+        if not isinstance(value, dict):
+            continue
+        try:
+            addr = int(key, 16)
+        except (TypeError, ValueError):
+            continue
+        size, kind = _n30_type_size(value.get('type'), struct_sizes)
+        entries.append({
+            'addr': addr,
+            'size': size,
+            'kind': kind,
+            'name': value.get('name') or key,
+            'type': value.get('type') or '',
+            'decl_only': bool(value.get('declaration_only')),
+        })
+    entries.sort(key=lambda e: e['addr'])
+
+    errors = []
+    groups = {}
+    for i, left in enumerate(entries):
+        if left['size'] <= 0:
+            continue
+        left_end = left['addr'] + left['size']
+        for right in entries[i + 1:]:
+            if right['addr'] >= left_end:
+                break
+            if right['addr'] == left['addr']:
+                continue
+            overlap = min(left_end, right['addr'] + right['size'] if right['size'] else left_end) - right['addr']
+            if overlap <= 0:
+                continue
+            if (left['decl_only'] or right['decl_only']
+                    or left['size'] <= 0 or right['size'] <= 0):
+                key = '无定义'
+            elif left['kind'] == 'struct' or right['kind'] == 'struct':
+                key = '容器视图'
+            elif (_N30_PLACEHOLDER_RE.match(left['name']) or _N30_PLACEHOLDER_RE.match(right['name'])):
+                key = '占位伪对象'
+            elif left['kind'] == 'array' or right['kind'] == 'array':
+                # 数组分支再分两档：内层对象起址落在外层数组元素边界内 ⇒ 视图（警告）；
+                # 落点相对内层元素尺寸错位 ⇒ 声明区间真的越界（硬错）。
+                inner = right if left['kind'] == 'array' else left
+                outer = left if inner is right else right
+                elem = _n30_element_size(inner['type'], struct_sizes)
+                if elem and (inner['addr'] - outer['addr']) % elem == 0:
+                    key = '元素视图'
+                else:
+                    key = '数组越界'
+            else:
+                key = '双定义'
+            desc = '%s 的 %s(%s,%s) 与 %s 的 %s(%s,%s) 重叠 %s' % (
+                '0x%08x' % left['addr'], left['name'], left['type'] or '?', _n30_fmt_bytes(left['size']),
+                '0x%08x' % right['addr'], right['name'], right['type'] or '?', _n30_fmt_bytes(right['size']),
+                _n30_fmt_bytes(overlap))
+            if key in ('双定义', '数组越界'):
+                if key == '数组越界':
+                    errors.append('N30全局数组越界：' + desc + '（数组声明尺寸把相邻对象圈进来）')
+                else:
+                    errors.append('N30全局双定义重叠：' + desc + '（同一存储被声明成两个完整对象）')
+            else:
+                groups.setdefault(key, []).append(desc)
+    warnings = []
+    for key in ('无定义', '容器视图', '占位伪对象', '元素视图'):
+        rows = groups.get(key) or []
+        if not rows:
+            continue
+        warned_key = {
+            '无定义': 'N30全局重叠警告（一侧无定义/尺寸不可证）：%d 对，如 ' % len(rows),
+            '容器视图': 'N30全局重叠警告（结构体容器内视图，成员欠建模）：%d 对，如 ' % len(rows),
+            '占位伪对象': 'N30全局重叠警告（地址式占位伪对象互叠，待正名/定尺寸）：%d 对，如 ' % len(rows),
+            '元素视图': 'N30全局重叠警告（数组元素内的独立全局视图）：%d 对，如 ' % len(rows),
+        }[key]
+        warnings.append(warned_key + '；'.join(rows[:_N30_EXAMPLES]))
+    return errors, warnings
+
+
+def _run_n30_global_overlap_gate(errors, warnings):
+    """[N30] 双定义/数组越界=硬错；无定义/容器视图/占位伪对象=聚合警告。
+
+    默认开启（2026-12-07 23:05 起）：存量 8 条硬错已在本卡清理（5 个位标志
+    `int→char`、`g_bDamageScaleTenthEnabled` `char[25]→char[1]`、删 3 个 0 引用
+    `g_DefaultColorR/G/B`），现网 `0 new errors`。临时排查可用 `PAL3_CHECK_N30=0` 关。
+    """
+    if os.environ.get('PAL3_CHECK_N30', '1') != '1':
+        return
+    _errs, _warns = n30_global_overlap_checks(_PROJECT_ROOT)
+    errors.extend(_errs)
+    warnings.extend(_warns)
+
+
+def _run_n29_dup_key_gate(errors, warnings):
+    """[N29] 重复键=硬错（Human 裁定 2026-12-07：直接报错，git hook 自动执行）。"""
+    if os.environ.get('PAL3_CHECK_N29', '1') == '0':
+        return
+    errors.extend(n29_dup_key_checks(_PROJECT_ROOT))
+
+
 def check(struct_dir=None):
     _PLAN_DECL = _plan_decl_addrs(_PROJECT_ROOT)
     """契约修 2026-10-07（复核）：struct_dir 可注入（测试契约——7 红修复）。
@@ -1222,6 +1504,8 @@ def check(struct_dir=None):
     _run_keycase_gate(errors, warnings)
     _run_pool_global_mutex_gate(errors, warnings)
     _run_type_resolve_gate(errors, warnings)
+    _run_n29_dup_key_gate(errors, warnings)
+    _run_n30_global_overlap_gate(errors, warnings)
     return errors, warnings
 
 

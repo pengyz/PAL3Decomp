@@ -392,7 +392,6 @@
   },
   "0x004c88b0": {
    "name": "CEffExplosive_UpdateFrameAdjustorThunk",
-   "name_note": "A级：`0x004C88B0 83 E9 0C` sub ecx,0xc；`0x4C88B3 E9 98 E8 FF FF` jmp 0x4C7150（CEffExplosive::UpdateFrame，761B）⇒ UpdateFrame 调整 thunk；条目归属 CEffgbParticle 待迁。",
    "source": "| [vtable 合并批 2026-10-16 analyzer] 槽注册 A 级本体=adjustor；表 0x0056F86C 认领（ctor 域 CEffectSystem::FillDefaultUVSet@0）连带",
    "evidence_level": "A",
    "sig_model": {
@@ -402,7 +401,7 @@
     "varargs": false,
     "pending": false
    },
-   "name_note": " | 分类修正20261121(债第二批): 本形=adjustor thunk编译器产物(体=CEffExplosive::UpdateFrame(this-12,v1)转发)——账本分类compiler_regen(注记关键词补齐)"
+   "name_note": " | 分类修正20261121(债第二批): 本形=adjustor thunk编译器产物(体=CEffExplosive::UpdateFrame(this-12,v1)转发)——账本分类compiler_regen(注记关键词补齐) | 原注：A级：`0x004C88B0 83 E9 0C` sub ecx,0xc；`0x4C88B3 E9 98 E8 FF FF` jmp 0x4C7150（CEffExplosive::UpdateFrame，761B）⇒ UpdateFrame 调整 thunk；条目归属 CEffgbParticle 待迁。"
   },
   "0x004c9530": {
    "name": "UpdateFrame_4c8bf0",

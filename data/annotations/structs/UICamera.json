@@ -2,6 +2,30 @@
  "name": "UICamera",
  "pdb_size": 4,
  "known_members": {
+  "0x44": {
+   "name": "m_unk_0x44",
+   "type": "char[57]",
+   "source": "B: gap prefix 0x44-0x7d, no access in class interval",
+   "evidence_level": "B"
+  },
+  "0x7d": {
+   "name": "m_bUICameraFlagA",
+   "type": "unsigned char",
+   "source": "B: 0x00420D18 8a 46 7d mov al,BYTE PTR [esi+0x7d]; 0x00420E78 same",
+   "evidence_level": "B"
+  },
+  "0x7e": {
+   "name": "m_bUICameraFlagB",
+   "type": "unsigned char",
+   "source": "B: 0x00420D30 8a 46 7e mov al,BYTE PTR [esi+0x7e]; 0x00420E88 same",
+   "evidence_level": "B"
+  },
+  "0x7f": {
+   "name": "m_unk_0x7f",
+   "type": "char[1]",
+   "source": "B: gap 0x7f-0x80, no access in class interval",
+   "evidence_level": "B"
+  },
   "0x80": {
    "name": "m_nCamState",
    "type": "int",

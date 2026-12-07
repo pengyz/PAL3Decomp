@@ -5345,6 +5345,12 @@ def generate_globals():
         _seen_names.add(_nm)
         _dedup.append((_addr_s, _ginfo))
     sorted_globs = _dedup
+    # [#542] 字面量全局统一跳过：声明面/定义面共用单点判定
+    from pipeline.gen.data import store as _store_lit
+    from pipeline.gen.literal_globals import is_literal_only_global as _is_lit_only
+    sorted_globs = [(a, g) for (a, g) in sorted_globs
+                    if not _is_lit_only(g.get('name'), _store_lit.literals,
+                                        info=g)]
     # N2（fcce0c24）：类别图回退**在 _extra_entries 合成之后**——否则合成条目永远拿不到类别
     # （UNCLASSIFIED 364 事故根因）；顺序=注解 category → 合成合并 → 类别图回退 → 分区。
     _catmap_path = os.path.join(os.path.dirname(_ann_path), '..', 'status', 'global_categories.json')
@@ -6007,6 +6013,11 @@ def generate_globals_cpp():
         # 非源实体——判据**优先于** _forced_names(语料 bare 引用会被 stage5
         # 改写成成员调用消化; 类头已声明成员, 定义缺位合法)
         if addr in _imported_slot_addrs():
+            return True
+        # [#542] 字面量全局统一跳过（与声明面同一判定点）
+        from pipeline.gen.data import store as _store_lit_c
+        from pipeline.gen.literal_globals import is_literal_only_global as _is_lit_only_c
+        if _is_lit_only_c(name, _store_lit_c.literals, info=info):
             return True
         if name in _forced_names:
             return False  # referenced by decomp bodies: must be defined

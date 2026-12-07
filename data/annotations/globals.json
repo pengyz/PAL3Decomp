@@ -731,6 +731,7 @@
  },
  "0x0059dc84": {
   "name": "off_59DC84",
+    "name_note": "N28判定：语义候选 g_pUISoundPath（sub_44DFC0/Bink AudioSetPosition 两处），但 type=skip 不进 globals_map 改名链，改名会触发 name_drift；先保留原名，待类型修正后改名",
   "type": "skip",
   "reason": "used as AudioSetPosition param; .rdata constant",
   "source": "fix:_SPropValue_type_undefined_in_codebase | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
@@ -1950,8 +1951,8 @@
  "0x005dfdeb": {
   "name": "g_bDamageScaleTenthEnabled",
   "name_note": "decomp CCBRoleState_ApplyItemEffect/CalcCombatDamage：为真时伤害 `*0.1`，为战斗伤害缩放开关。",
-  "type": "char[25]",
-  "source": "C2065:skip_to_int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真 | [name_drift对齐 20261122] 注解名 'unk_5DFDEB' → IDB名 'byte_5DFDEB'(decomp引用真值, pipeline-data-flow-law) | 2026-11-24 Family B 类型修正: int→char[25] (下一符号间距+0x19, 编译器裁判 C2664 uchar*→char*)",
+  "type": "char[1]",
+  "source": "C2065:skip_to_int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真 | [name_drift对齐 20261122] 注解名 'unk_5DFDEB' → IDB名 'byte_5DFDEB'(decomp引用真值, pipeline-data-flow-law) | 2026-11-24 Family B 类型修正: int→char[25] (下一符号间距+0x19, 编译器裁判 C2664 uchar*→char*) | N30: 位标志宽度按 LOBYTE/&1 实证收窄",
   "category": "game_state"
  },
  "0x005dfdec": {
@@ -3302,7 +3303,8 @@
   "category": "const_data"
  },
  "0x017a7b84": {
-  "name": "g_bgbMatrixStackFlag_17A7B84",
+  "name": "g_bRenderPassMatrixStackFlags",
+    "name_note": "CEffModel::RenderScenePass 三处位测试 (g_bgbMatrixStackFlag & 1/2/4)==0 后 |=1/2/4：渲染通道矩阵栈三态标志，按位记录 0/1/2 组入栈状态",
   "source": "binary:6 decomp refs, 1-byte access; cls=gbMatrixStack, 1 funcs | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "type": "unsigned char",
   "category": "game_state"
@@ -4508,7 +4510,8 @@
   "category": "const_data"
  },
  "0x00dcdd3c": {
-  "name": "dword_DCDD3C",
+  "name": "g_szTooltipTextBuffer",
+    "name_note": "CCBUICtrl::SetTooltip(...,(const char*)&dword_DCDD3C) 两处：控件提示文本",
   "type": "int",
   "source": "phantom_auto | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "category": "const_data"
@@ -4738,7 +4741,8 @@
   "category": "const_data"
  },
  "0x00dd4b3c": {
-  "name": "dword_DD4B3C",
+  "name": "g_szItemPageTextBuffer",
+    "name_note": "Array::HandleItemPage 两处 (const char*)&dword_DD4B3C：物品分页文本",
   "type": "int",
   "source": "phantom_auto | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "category": "const_data"
@@ -4787,19 +4791,22 @@
   "category": "const_data"
  },
  "0x00dd533c": {
-  "name": "dword_DD533C",
+  "name": "g_szAttrSuffixPrimary",
+    "name_note": "ArcSceneObject::FormatDescription sprintf(String2,\"%s%s \",&dword_DC413C,&dword_DD533C) / [20]行：主属性后缀文本",
   "type": "int",
   "source": "phantom_auto | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "category": "const_data"
  },
  "0x00dd543c": {
-  "name": "dword_DD543C",
+  "name": "g_szAttrSuffixSecondary",
+    "name_note": "ArcSceneObject::FormatDescription 两处 sprintf \"%s%s \" 分别以 dword_DD543C 作后缀：次属性后缀文本",
   "type": "int",
   "source": "phantom_auto | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "category": "const_data"
  },
  "0x00dd443c": {
-  "name": "dword_DD443C",
+  "name": "g_szItemPageHintBuffer",
+    "name_note": "Array::HandleItemPage 两处 (const char*)&dword_DD443C：物品分页提示",
   "type": "int",
   "source": "phantom_auto | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "category": "const_data"
@@ -5687,7 +5694,8 @@
   "category": "const_data"
  },
  "0x00dcb13c": {
-  "name": "dword_DCB13C",
+  "name": "g_szSkillElementPrefix",
+    "name_note": "MagicUI::InitUILayout sprintf(\"%s%s\",&dword_DCB13C,&dword_DC6B3C) 两处：技能元素名前缀",
   "type": "int",
   "source": "phantom_auto | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "category": "const_data"
@@ -5844,13 +5852,15 @@
   "category": "game_state"
  },
  "0x00dc353c": {
-  "name": "dword_DC353C",
+  "name": "g_szCombatSlotNameBuffer",
+    "name_note": "SaleUI::InitCombatUI 与 PropUI::InitPlayerList 均取 (const char*)&dword_DC353C：战斗槽名称缓冲",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "category": "const_data"
  },
  "0x00dc363c": {
-  "name": "dword_DC363C",
+  "name": "g_szCombatSlotLabelBuffer",
+    "name_note": "SaleUI::InitCombatUI 与 PropUI::InitPlayerList 均取 (const char*)&dword_DC363C：战斗槽标签缓冲",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "category": "const_data"
@@ -5864,13 +5874,15 @@
   "evidence_level": "B"
  },
  "0x00dc413c": {
-  "name": "dword_DC413C",
+  "name": "g_szAttrValuePrimaryFormat",
+    "name_note": "RoleAtt::FormatAttributeText sprintf(v46,\"%s%d%% \",(const char*)&dword_DC413C,...) / sprintf(v46,\"%s%d \",&dword_DC413C,...)：属性主数值格式缓冲",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "category": "const_data"
  },
  "0x00dc423c": {
-  "name": "dword_DC423C",
+  "name": "g_szAttrValueSecondaryFormat",
+    "name_note": "RoleAtt::FormatAttributeText sprintf(&v46[20],\"%s%d%% \",(const char*)&dword_DC423C,...) / \"%s%d \"：属性次数值格式缓冲",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "category": "const_data"
@@ -5896,7 +5908,8 @@
   "name_note": "存档区段标签 B：StateUI::SaveData@0x004b2470 第49行、TaskBookUI::SaveData@0x00455f20 第49行与 UITitle_JDHY::LoadData@0x004b2920 第56行以 \"%s %d\" 读取本地址。"
  },
  "0x00dc643c": {
-  "name": "dword_DC643C",
+  "name": "g_szPlayTimeFormat",
+    "name_note": "StateUI::SaveData sprintf(Buffer,\"%s %02d:%02d:%02d\",&dword_DC643C,...) / \"%s %03d:%02d:%02d\"：存档时长格式",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "category": "const_data"
@@ -5908,7 +5921,8 @@
   "category": "const_data"
  },
  "0x00dc6b3c": {
-  "name": "dword_DC6B3C",
+  "name": "g_szSkillElementSuffix",
+    "name_note": "MagicUI::InitUILayout 同一 sprintf 的第二实参 dword_DC6B3C：技能元素名后缀",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "category": "const_data"
@@ -5956,13 +5970,15 @@
   "category": "const_data"
  },
  "0x00dcaf3c": {
-  "name": "dword_DCAF3C",
+  "name": "g_szSkillNamePrefix",
+    "name_note": "MagicUI::InitUILayout sprintf(&m_ComSkill[32],\"%s%s\",&dword_DCAF3C,&dword_DC423C) / 与 g_szAttrPercentSuffix：技能名前缀",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "category": "const_data"
  },
  "0x00dcb03c": {
-  "name": "dword_DCB03C",
+  "name": "g_szSkillDescriptionFormat",
+    "name_note": "MagicUI::InitUILayout sprintf(&m_ComSkill[32],\"%s\",&dword_DCB03C) 两处：技能描述格式",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "category": "const_data"
@@ -7087,15 +7103,15 @@
  },
  "0x00bfda40": {
   "name": "g_bRoleFadeInFlag",
-  "type": "int",
-  "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
+  "type": "char",
+  "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真 | N30: 位标志宽度按 LOBYTE/&1 实证收窄",
   "category": "game_state",
   "name_note": "[B档] byte 宽度：PalScript::Op_RoleFadeIn 写脚本参数、Actor::DoSceneTransition 从 v61[19] 灌入；PAL3::Render 在 g_pDropGroup 时读。"
  },
  "0x00bfda41": {
   "name": "g_bSwitch2MenuFlag",
-  "type": "int",
-  "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
+  "type": "char",
+  "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真 | N30: 位标志宽度按 LOBYTE/&1 实证收窄",
   "category": "game_state",
   "name_note": "[B档] byte 宽度：PalScript::Op_Switch2Menu 写脚本参数、Actor::DoSceneTransition 从 v61[18] 灌入；PAL3::Render 读。"
  },
@@ -7115,8 +7131,8 @@
  },
  "0x00d92785": {
   "name": "g_bUICoverPending",
-  "type": "int",
-  "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
+  "type": "char",
+  "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真 | N30: 位标志宽度按 LOBYTE/&1 实证收窄",
   "category": "game_state",
   "name_note": "[B档] byte 宽度（decomp LOBYTE 读写）：Actor::DoSceneTransition@0x004…183 从场景缓冲 v92 写入；UIGameFrm::Load@…16 读它决定是否跳过读档、UICoverFrm::OnMessageEx@…12 置1。"
  },
@@ -7258,16 +7274,16 @@
  },
  "0x01895558": {
   "name": "g_bStageParamInited",
-  "type": "int",
-  "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
+  "type": "char",
+  "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真 | N30: 位标志宽度按 LOBYTE/&1 实证收窄",
   "category": "game_state",
   "name_note": "[B档] byte 延迟初始化标志：CCBStage::SetParam (byte&1)==0 守卫并置位。"
  },
  "0x01895559": {
   "name": "g_bEffMgrShutdownRegistered",
   "name_note": "decomp CCBUICtrl_DlgProcInput：`(g & 1)==0` 一次性守卫，置位后 atexit(CEffMgr::Reset)，为效果管理器退出清理注册标志。",
-  "type": "int",
-  "source": "CRT init: converted from skip to int | categorize: G5 分类标注：static 块三元组命中（注册内入账）",
+  "type": "char",
+  "source": "CRT init: converted from skip to int | categorize: G5 分类标注：static 块三元组命中（注册内入账） | N30: 位标志宽度按 LOBYTE/&1 实证收窄",
   "category": "function_static"
  },
  "0x0189598c": {
@@ -7388,13 +7404,15 @@
   "evidence_level": "use_site_majority"
  },
  "0x005b1e74": {
-  "name": "asc_5B1E74",
+  "name": "g_szConfigEndToken",
+    "name_note": "PalScript::LoadSceneConfig lstrcmpA((LPCSTR)this+4,asc_5B1E74) 两处：场景配置结束标记",
   "type": "char",
   "category": "game_state",
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
  "0x005b74b4": {
-  "name": "asc_5B74B4",
+  "name": "g_szPlayerInfoFormat",
+    "name_note": "SaleUI::SetupPlayerDisplay sprintf/fmt 取 asc_5B74B4 两处：角色信息格式串",
   "type": "char",
   "category": "game_state",
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
@@ -7457,24 +7475,6 @@
   "source": "| L-VAR 2026-11-11g CCBStageCam对话框池余部 exe字节GBK直读(ida _globals 无此条, 新导出引用); 内容='此战斗技能有奇怪的消耗值' | [name_drift对齐 20261122] 注解名 'unk_5D8F0C' → IDB名 'byte_5D8F0C'(decomp引用真值, pipeline-data-flow-law)",
   "name": "byte_5D8F0C",
   "evidence_level": "A"
- },
- "0x00d91781": {
-  "name": "g_DefaultColorR",
-  "type": "char",
-  "category": "game_state",
-  "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真"
- },
- "0x00d91782": {
-  "name": "g_DefaultColorG",
-  "type": "char",
-  "category": "game_state",
-  "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真"
- },
- "0x00d91783": {
-  "name": "g_DefaultColorB",
-  "type": "char",
-  "category": "game_state",
-  "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真"
  },
  "0x00d902f4": {
   "name": "g_fDefaultColumnWidth",
@@ -14492,7 +14492,8 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
  "0x017a95e4": {
-  "name": "dword_17A95E4",
+  "name": "g_szPreviewSpeedText",
+    "name_note": "CCBStage::CreatePreview sprintf(\"Speed%1.2f\",&dword_17A95E4,...) 两处：预览速度文本",
   "type": "int",
   "category": "game_state",
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
@@ -14682,7 +14683,8 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
  "0x00dc6a3c": {
-  "name": "dword_DC6A3C",
+  "name": "g_szRoleCaptionBuffer",
+    "name_note": "角色说明 lstrcatA(m_szCaptionBuffer,&dword_DC6A3C) 两处：角色说明缓冲",
   "type": "int",
   "category": "game_state",
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
@@ -14724,7 +14726,8 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
  "0x00dcd13c": {
-  "name": "dword_DCD13C",
+  "name": "g_szBlendWeightTextBuffer",
+    "name_note": "MainEquipUI::Update 取 &dword_DCD13C / CameraCtrl::UpdateBlendWeight lstrcatA(m_szText,&dword_DCD13C)：混合权重文本",
   "type": "int",
   "category": "game_state",
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"

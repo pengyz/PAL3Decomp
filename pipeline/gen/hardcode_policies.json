@@ -75,6 +75,17 @@
         "asm/pal3/decomp/CCBSystem_CheckBattleEndvoid_00513840.json: local_vars 无 nVal3, 体 8 处引用(行72/81/90/135/140/142/153+); globals.h:192 `extern void * nVal3; // 0x005dc3dc`",
         "docs/audit/2026-12-07-ccbsystem-39-attribution.md §2/§4 两态读数"
       ]
+    },
+    {
+      "rule": "c2440_mfp_void_cast_546",
+      "enabled": true,
+      "reason": "C2440 生成端四形态：成员函数指针直转 cdecl / void 调用 cast / 数组槽 psz 指针 / _DWORD 槽指针成员；均为生成器对齐错，注解层不可表达。",
+      "env": "PAL3_DISABLE_546_MFP",
+      "evidence": [
+        "CCBStage.cpp:7903/UIBigMap.cpp:282 (mfp→cdecl)",
+        "gbBinkVideo.cpp:1420 (BinkClose 返回 void)",
+        "CCBStageScene.cpp:1684/PropUI.cpp:1424 (指针写整型槽)"
+      ]
     }
   ]
 }

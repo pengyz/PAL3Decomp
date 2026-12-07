@@ -333,7 +333,8 @@
   }
  },
  "0x00452580": {
-  "name": "_todo_ctor",
+  "name": "ctor",
+    "name_note": "N28批次判定：改名 _todo_ctor→ctor。source+disasm：0x452580 SEH 序言，组装 UIListBox@0、UIAnimateCtrlEX@0x48、UITitle_BBTY@0x43C 三子对象并写自表 vtable，是 NavFaceLayer 复合体构造函数。",
   "source": " | 错位修正 2026-10-16（verifier A 级）：真身=0x56B1BC 三子对象复合体的 **ctor**（disasm 0x452580 SEH 序言 + 三子对象组装 UIListBox@0/UIAnimateCtrlEX@0x48/UITitle_BBTY@0x43C + 末位写自表 vtable 实证）；现名 GetFaceNum 为错位（返回 this 的 ctor 挂了 getter 名）；签名 `int __cdecl()` 亦错——真身 __thiscall（ecx=this 实证） 返回 this（mov eax,esi）⇒ 改 `void *__thiscall()`；真名待语义考（复合体挂账中），占位名 _todo_ 非伪语义（无地址后缀） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "sig_model": {
    "return": "void *",
@@ -2829,7 +2830,6 @@
  "0x0051dfd0": {
   "name": "Update",
   "name_source": "IDA语义分析 2026-11-01 批16",
-  "name_note": "从 decomp 推断",
   "sig_model": {
    "return": "void",
    "cc": "thiscall",
@@ -3092,6 +3092,7 @@
  },
  "0x004c5b50": {
   "name": "_todo_004C5B50",
+    "name_note": "N28批次判定：保留 _todo_004C5B50。source 仅记 signature 退役回填；体形/调用点尚未取证，补 name_note 记待证据，不造语义名。",
   "source_note": "[五面证据] ①调用者=sub_4C5940+9（该调用者未反编译；位于 CEffectSystem / CEffect 版块 0x4C58C0(PAL3::CreateRenderEffects) .. 0x4C5B90 之间）②被调用者=无 ③成员访问=m_pActor(+0x114=276，用作数组计数)、m_szTexture(+0x118=280，用作指针数组基)（2 命中 0 未解析）④类归属=**存疑**：函数体按 4B 步长线性扫描 `*(ptr+8) == nKey`，而 m_szTexture 在 Actor 表是 `char[28]` ⇒ 型别冲突；所在版块是 CEffectSystem 族（邻居 PAL3::CreateRenderEffects / CEffectSystem::Create）⑤交互模式=无字面量，纯线性查找（找到即 break）。返回值=**bool**（A 级 asm：未命中 `xor al,al` / 命中 `mov al,1`，两路均 `retn 4` ⇒ 1 个栈参）。⚠️ 原签名标 void 有误，已改 bool；原名 `_todo_004C5B50`。语义（按 id 在元素数组中查是否存在）可信，但类归属存疑 ⇒ 按铁律冻结（conf<60，不伪语义命名）。",
   "sig_model": {
    "return": "bool",
@@ -3420,8 +3421,8 @@
  },
  "0x004ab560": {
   "name": "Method_B560",
+    "name_note": "N28批次判定：保留 Method_B560。source：this 为栈上配置描述符（lea ecx,[esp+0x18]），按 mode 0/1/2 比较 0x260/0x270 排序键，自由比较器。；原注：从 decomp 推断（sub_4AB560）",
   "name_source": "IDA语义分析 2026-11-01 批14",
-  "name_note": "从 decomp 推断（sub_4AB560）",
   "free_helper_confirmed": true,
   "source": " | [free_helper 确认 20261123] 模式化比较器: [this]=mode(0/1/2) 分发比较 a2/a3 的域(0x260/0x270 排序键); this=调用者栈上配置描述符(lea ecx,[esp+0x18] 实证, 非业务对象); 多类共享调用(ArcLocaleRole×5+CCBUICtrl×2)=自由比较器; 调用者内联排序循环(ArcLocaleRole 0x4AFD80 实证) | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "sig_model": {
@@ -3498,8 +3499,8 @@
  },
  "0x004d0c90": {
   "name": "Method_0C90",
+    "name_note": "N28批次判定：保留 Method_0C90。source 仅 signature 回填；体为 sub ecx,0xc; jmp 0x4cffb0（CEffModel::UpdateFrame），是 +0xC adjustor thunk 候选，暂不造独立方法名。；原注：从 decomp 推断",
   "name_source": "IDA语义分析 2026-11-01 批15",
-  "name_note": "从 decomp 推断",
   "sig_model": {
    "return": "void __userpurge",
    "cc": null,
@@ -3524,8 +3525,8 @@
  },
  "0x0051cc20": {
   "name": "Method_CC20",
+    "name_note": "N28批次判定：保留 Method_CC20。source 仅 signature 回填；缺体形/调用点证据，补 note 标待证据。；原注：从 decomp 推断",
   "name_source": "IDA语义分析 2026-11-01 批16",
-  "name_note": "从 decomp 推断",
   "sig_model": {
    "return": "char",
    "cc": "stdcall",
@@ -3542,8 +3543,8 @@
  },
  "0x005306a0": {
   "name": "Initialize_06A0",
+    "name_note": "N28批次判定：保留 Initialize_06A0。source 仅 signature 回填；缺体形/调用点证据，补 note 标待证据。；原注：从 decomp 推断",
   "name_source": "IDA语义分析 2026-11-01 批16",
-  "name_note": "从 decomp 推断",
   "sig_model": {
    "return": "void",
    "cc": "thiscall",
@@ -3562,8 +3563,8 @@
  },
  "0x0053edd0": {
   "name": "Method_EDD0",
+    "name_note": "N28批次判定：保留 Method_EDD0。体 `mov eax,[esp+4]; dec eax; ret 4` 只做参数减一，gbBinkVideo 方法但语义仅偏移递减，不造业务名。；原注：从 decomp 推断",
   "name_source": "IDA语义分析 2026-11-01 批16",
-  "name_note": "从 decomp 推断",
   "sig_model": {
    "return": "int",
    "cc": "stdcall",
@@ -3580,9 +3581,9 @@
  },
  "0x00445fe0": {
   "name": "sub_445FE0",
+    "name_note": "N28批次判定：保留 sub_ 名。source 记 21 调用站（CalScrollBarRange/ProcessHitTest/LoadCompass），读 +0x10，跨类滚动/命中/罗盘共享工具。；原注：字段拷贝（v1+16→a2） | 曾用名/别名 alt_name=CopyFields(20261123 字段退役, 信息转 name_note) | pending_adjudication=layer1-merge-conflict(2026-11-02 恢复)(20261123 字段退役, 信息转 name_note)",
   "source": "[主攻点2 2026-10-17] 五面 4/5 挂账：①调用者=UIListBox::CalScrollBarRange+UIMap::ProcessHitTest+UISceneMap::LoadCompass 等 21 站 ②被调=待全读 ③成员=+16 域访问 ④**类归属=跨类 ✗** ⑤交互=滚动/命中测试/罗盘多域；功能定性=共享工具（raw-offset 族） | [主攻点2续2 2026-10-17] 五面补面：④类归属补面 ✓=自由函数；③+16 域语义未定 ⇒ 仍挂账 | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "name_source": "P2 类型修 2026-11-02（调用方实证：解引用+数组访问=unsigned long*）",
-  "name_note": "字段拷贝（v1+16→a2） | 曾用名/别名 alt_name=CopyFields(20261123 字段退役, 信息转 name_note) | pending_adjudication=layer1-merge-conflict(2026-11-02 恢复)(20261123 字段退役, 信息转 name_note)",
   "alt_signature": "unsigned long * __cdecl(void *a2)",
   "sig_model": {
    "return": "void *",
@@ -3599,9 +3600,9 @@
  },
  "0x0043fec0": {
   "name": "sub_43FEC0",
+    "name_note": "N28批次判定：保留 sub_ 名。source 记 23 调用站（CJ_FindFile::Create、UITitle_BBTY/XJTM::LayoutGetRects），跨类文件/布局共享工具；无单一类归属，暂不造语义名。；原注：字段拷贝（this+76/+16 ← a2） | 曾用名/别名 alt_name=CopyFieldsFrom(20261123 字段退役, 信息转 name_note) | pending_adjudication=layer1-merge-conflict(2026-11-02 恢复)(20261123 字段退役, 信息转 name_note)",
   "source": "[主攻点2 2026-10-17] 五面 4/5 挂账：①调用者=CJ_FindFile::Create+UITitle_BBTY/UITitle_XJTM::LayoutGetRects 等 23 站 ②被调=待全读 ③成员=+76 域访问 ④**类归属=跨类 ✗** ⑤交互=文件/布局多域；功能定性=共享工具（raw-offset 族） | [主攻点2续2 2026-10-17] 五面补面：④类归属补面 ✓=自由函数；③+76 域语义未定 ⇒ 仍挂账 | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "name_source": "IDA语义分析 2026-11-01 批6",
-  "name_note": "字段拷贝（this+76/+16 ← a2） | 曾用名/别名 alt_name=CopyFieldsFrom(20261123 字段退役, 信息转 name_note) | pending_adjudication=layer1-merge-conflict(2026-11-02 恢复)(20261123 字段退役, 信息转 name_note)",
   "sig_model": {
    "return": "int",
    "cc": "cdecl",
@@ -3617,9 +3618,9 @@
  },
  "0x00445db0": {
   "name": "sub_445DB0",
+    "name_note": "N28批次判定：保留 sub_ 名。source 记 PalScript::Op_WaterMagic、ShowTextBox、UIListBox_ResizeToContent 等调用；体头 mov eax,[esp+4] 取 a2 尺寸结构，后续用 EBX/EBP 做宽高运算，跨类尺寸/布局函数。；原注：尺寸计算（width/height） | 曾用名/别名 alt_name=CalcSize(20261123 字段退役, 信息转 name_note) | pending_adjudication=layer1-merge-conflict(2026-11-02 恢复)(20261123 字段退役, 信息转 name_note)",
   "source": "[主攻点2 2026-10-17] 五面 4/5 挂账：①调用者=PalScript::Op_WaterMagic+ShowTextBox+UIListBox_ResizeToContent ×2 ②被调=待全读 ③成员=width/height 寄存维度算 ④**类归属=跨类 ✗** ⑤交互=布局/尺寸域；A 级体头（width/height regs）；功能定性=尺寸/布局计算 | [主攻点2续2 2026-10-17] 五面补面：④类归属补面 ✓=自由函数；③布局域语义未定 ⇒ 仍挂账 | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "name_source": "IDA语义分析 2026-11-01 批6",
-  "name_note": "尺寸计算（width/height） | 曾用名/别名 alt_name=CalcSize(20261123 字段退役, 信息转 name_note) | pending_adjudication=layer1-merge-conflict(2026-11-02 恢复)(20261123 字段退役, 信息转 name_note)",
   "sig_model": {
    "return": "int",
    "cc": "cdecl",
@@ -3635,9 +3636,9 @@
  },
  "0x00445e50": {
   "name": "sub_445E50",
+    "name_note": "N28批次判定：保留 sub_ 名。source 记直接 call 357 处、73 个调用者，读 this+0x52 后分支，属 CCBUIPanel 槽/按钮可见性谓词；成员旗标语义未定。；原注：偏移 52 读取（矩形右边界） | 曾用名/别名 alt_name=GetRectRight(20261123 字段退役, 信息转 name_note) | pending_adjudication=layer1-merge-conflict(2026-11-02 恢复)(20261123 字段退役, 信息转 name_note)",
   "source": "[主攻点2 2026-10-17] 五面 4/5 挂账：①调用者=CCBUIPanel_SetAllSlotsVisible/UpdateButtonVisibility **100 站**（热谓词）②被调=待全读 ③成员=+52 读取后分支 ④类归属=CCBUIPanel 可见性域 ✓ ⑤交互=槽/按钮可见性判定；**成员语义面弱**（+52 旗标语义未定）⇒ 挂账；功能定性=状态判定谓词 | [主攻点2续2 2026-10-17] 五面补面：④类归属补面 ✓=自由函数（调用形 sub(v2) 实证）；③+52 旗标语义未定（CCBUIPanel +52 未注解）⇒ 仍挂账 | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "name_source": "IDA语义分析 2026-11-01 批11",
-  "name_note": "偏移 52 读取（矩形右边界） | 曾用名/别名 alt_name=GetRectRight(20261123 字段退役, 信息转 name_note) | pending_adjudication=layer1-merge-conflict(2026-11-02 恢复)(20261123 字段退役, 信息转 name_note)",
   "sig_model": {
    "return": "int",
    "cc": "thiscall",
@@ -3653,8 +3654,8 @@
  },
  "0x00521eb0": {
   "name": "CCBStageRole_DispatchUpdate_1eb0",
+    "name_note": "N28批次判定：保留 CCBStageRole_DispatchUpdate_1eb0。source 仅 signature 回填；名中已含分发表语义，但未证调度表归属，保留并标待证据。；原注：从 decomp 推断 | 曾用名/别名 alt_name=Update_1EB0(20261123 字段退役, 信息转 name_note) | pending_adjudication=layer1-merge-conflict(2026-11-02 恢复)(20261123 字段退役, 信息转 name_note)",
   "name_source": "IDA语义分析 2026-11-01 批16",
-  "name_note": "从 decomp 推断 | 曾用名/别名 alt_name=Update_1EB0(20261123 字段退役, 信息转 name_note) | pending_adjudication=layer1-merge-conflict(2026-11-02 恢复)(20261123 字段退役, 信息转 name_note)",
   "alt_signature": "int __cdecl(unsigned __int8 nFlag)",
   "sig_model": {
    "return": "int",
@@ -3672,8 +3673,8 @@
  },
  "0x00521ef0": {
   "name": "CCBStageRole_DispatchUpdate_1ef0",
+    "name_note": "N28批次判定：保留 CCBStageRole_DispatchUpdate_1ef0。source 仅 signature 回填；待调度表证据。；原注：从 decomp 推断 | 曾用名/别名 alt_name=Update_1EF0(20261123 字段退役, 信息转 name_note) | pending_adjudication=layer1-merge-conflict(2026-11-02 恢复)(20261123 字段退役, 信息转 name_note)",
   "name_source": "IDA语义分析 2026-11-01 批16",
-  "name_note": "从 decomp 推断 | 曾用名/别名 alt_name=Update_1EF0(20261123 字段退役, 信息转 name_note) | pending_adjudication=layer1-merge-conflict(2026-11-02 恢复)(20261123 字段退役, 信息转 name_note)",
   "alt_signature": "int __cdecl(unsigned __int8 nFlag)",
   "sig_model": {
    "return": "int",
@@ -3691,8 +3692,8 @@
  },
  "0x00521f70": {
   "name": "CCBStageRole_DispatchUpdate_1f70",
+    "name_note": "N28批次判定：保留 CCBStageRole_DispatchUpdate_1f70。source 仅 signature 回填；待调度表证据。；原注：从 decomp 推断 | 曾用名/别名 alt_name=Update_1F70(20261123 字段退役, 信息转 name_note) | pending_adjudication=layer1-merge-conflict(2026-11-02 恢复)(20261123 字段退役, 信息转 name_note)",
   "name_source": "IDA语义分析 2026-11-01 批16",
-  "name_note": "从 decomp 推断 | 曾用名/别名 alt_name=Update_1F70(20261123 字段退役, 信息转 name_note) | pending_adjudication=layer1-merge-conflict(2026-11-02 恢复)(20261123 字段退役, 信息转 name_note)",
   "alt_signature": "int __cdecl(unsigned __int8 nFlag)",
   "sig_model": {
    "return": "int",
@@ -3766,6 +3767,7 @@
  },
  "0x004c9540": {
   "name": "sub_4C9540",
+    "name_note": "N28批次判定：保留 sub_4C9540。source：8B 体 sub ecx,0Ch; jmp 0x4c8950（~CEffgbParticle 删除式）——+0C adjustor thunk，属编译器产物。",
   "source": "C2661根因定谳20261121: 8B体=sub ecx,0Ch; jmp 0x4c8950(~CEffgbParticle删除式)——删除式dtor的adjustor thunk(编译器产物); 历史反编译单元以文件名前缀兜底进CEffgbParticle.cpp发射假名定义→C2661; decl_only后单元出域。注: thunk为CEffgbParticle成员性, functions.json登记=排除通道(生成器无置名需求) | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "sig_model": {
    "return": "void",
@@ -3782,6 +3784,7 @@
  },
  "0x00523cb0": {
   "name": "Method_3CB0",
+    "name_note": "N28批次判定：保留 Method_3CB0。source：CUtil ctor 证继承 UIListBox；m_nTodo_160 仅 ctor 清零，本函数非零恒 0，调用者 cmp eax,5 恒走 B 分支；无真语义。",
   "source": "[考证反转 20261122] 迁移尝试回滚: CUtil ctor 证明继承 UIListBox(bases 缺失待补)+m_nTodo_160@0x160 写入面=仅 ctor 清零(5B) ⇒ Method_3CB0 非零计数恒 0 ⇒ 调用者 cmp eax,5 恒走 B 分支(A 分支死逻辑)。无真语义可命名(N12 拦占位/编名=新伪语义)——保持自由条目, 警告=诚实现调查清单",
   "sig_model": {
    "return": "int",
@@ -3922,6 +3925,7 @@
  },
  "0x004d70b0": {
   "name": "Method_4D70B0",
+    "name_note": "N28批次判定：保留 Method_4D70B0。source：3B 体 b001c3（mov al,1;ret），ICF 与 codecvt_base::do_always_noconv 同形；12 个游戏调用者当常量谓词用，无唯一语义。",
   "free_helper_confirmed": true,
   "sig_model": {
    "return": "bool",
@@ -3939,6 +3943,7 @@
  },
  "0x00504e20": {
   "name": "j_Method_4D70B0",
+    "name_note": "N28批次判定：保留 j_Method_4D70B0。source：5B 增量链接 jmp thunk→0x4d70b0；声明收编供 j_ 前缀调用站，不另造语义名。",
   "sig_model": {
    "return": "bool",
    "cc": "thiscall",
@@ -4059,6 +4064,7 @@
  },
  "0x00519bb0": {
   "name": "sub_519BB0",
+    "name_note": "N28批次判定：保留 sub_519BB0。source 记 CCBFiveNimbusWindow/RoleStatePanel/UIListBox 以 this 调用，void* 泛参解锁；类归属未定。",
   "sig_model": {
    "return": "void",
    "cc": "thiscall",
@@ -4075,6 +4081,7 @@
  },
  "0x004a4820": {
   "name": "sub_4A4820",
+    "name_note": "N28批次判定：保留 sub_ 名。source 记 CCBFiveNimbusWindow/RoleStatePanel/UIListBox 以 this 调用，当前 void* 泛参解锁 C2664；窗口基类归属未定。",
   "sig_model": {
    "return": "void",
    "cc": "thiscall",

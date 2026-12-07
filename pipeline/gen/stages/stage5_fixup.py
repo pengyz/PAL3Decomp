@@ -4818,4 +4818,39 @@ def run(code, ctx):
     import os as _os511
     if _os511.environ.get('PAL3_DISABLE_511_EARLYRET') != '1':
         code = _fix_early_return_inversion(code)
+    import os as _os546
+    if _os546.environ.get('PAL3_DISABLE_546_MFP') != '1':
+        code = _fix_c2440_mfp_void_cast(code)
+    return code
+
+
+# ===== [#546] C2440 生成器侧：成员函数指针→cdecl 中转 / void 调用 cast =====
+import re as _re546
+_RE546_MFP_CAST = _re546.compile(
+    r'(\(\s*[A-Za-z_][\w\s\*]*\(\s*\*\s*\)\s*\([^)]*\)\s*\))\s*((?:[A-Za-z_]\w*::)+[A-Za-z_]\w*)\b')
+_RE546_VOID_CAST = _re546.compile(
+    r'\(int\)\s*\(unsigned long\)\s*\((BinkClose\([^;]*\))\)')
+_VOID_CALL_NAMES_546 = frozenset(('BinkClose',))
+# 数组元素/ _DWORD 槽 ← char*/指针成员：显式整型中转（16 条里同形的两站）
+_RE546_ARR_PSZ = _re546.compile(r'^(\s*)(\w+\[\d+\] = )(psz\w+);')
+_RE546_DWORD_PMEMBER = _re546.compile(
+    r'(\*\(\s*_DWORD\s*\*\s*\)\s*\([^)]*\)\s*=\s*)(this->\w+\[[^\]]*\]\.\w+\.m_p\w+)\s*([;)])')
+
+
+def _fix_c2440_mfp_void_cast(code):
+    """成员函数指针不能直接 cast 成 cdecl 函数指针（C2440），先经 unsigned long；
+    void 返回的调用不能 `(T)(unsigned long)(call)`，改 `(T)(call, 0)`。"""
+    code = _RE546_MFP_CAST.sub(
+        lambda m: '%s_PmfToInt(%s)' % (m.group(1), m.group(2)), code)
+    code = _RE546_VOID_CAST.sub(
+        lambda m: '(int)(%s, 0)' % m.group(1), code)
+    out = []
+    for ln in code.split('\n'):
+        m = _RE546_ARR_PSZ.match(ln)
+        if m:
+            ln = '%s%s(unsigned long)%s;' % (m.group(1), m.group(2), m.group(3))
+        out.append(ln)
+    code = '\n'.join(out)
+    code = _RE546_DWORD_PMEMBER.sub(
+        lambda m: '%s(unsigned long)(%s)%s' % (m.group(1), m.group(2), m.group(3)), code)
     return code
