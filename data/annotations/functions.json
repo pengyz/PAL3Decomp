@@ -778,6 +778,7 @@
  },
  "0x00509230": {
   "name": "compiler_init_00509230",
+  "name_note": "保留：编译器静态初始化入口；体 mov eax,ds:0x56ff98 / ret，仅返回全局地址，目标类未证。",
   "source": "批5 返工 2026-10-07：0 参实参形（atexit void(*)() 兼容——变参形×atexit 参型爆教训） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "sig_model": {
    "return": "void",
@@ -789,6 +790,7 @@
  },
  "0x00452550": {
   "name": "accessor_00452550",
+  "name_note": "保留：单例访问器；体 mov eax,ds:0x56b1b8 / ret；0x56b1b8 在 globals 无类型名，类未证。",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；0 参访问器；调用面 NavFaceLayer::GetVertexNum | [函数19登记批 收编形] 声明收编形（extern 兜底）（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
@@ -802,6 +804,7 @@
  },
  "0x00512420": {
   "name": "compiler_init_00512420",
+  "name_note": "保留：编译器静态初始化入口；体 mov eax,ds:0x570068 / ret，目标对象未证。",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；0 参编译器初始化族；调用面 CCBSystem::GetFreeID | [函数19登记批 收编形] 声明收编形（extern 兜底）（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
@@ -949,8 +952,8 @@
  },
  "0x00528190": {
   "name": "Initialize_8190",
+  "name_note": "保留：Initialize_8190 有1调用点；体 push ebx 起步，非 thunk，具体初始化对象未证。 原注：从 decomp 推断",
   "name_source": "IDA语义分析 2026-11-01 批16",
-  "name_note": "从 decomp 推断",
   "sig_model": {
    "return": "bool",
    "cc": null,
@@ -971,8 +974,8 @@
  },
  "0x00530200": {
   "name": "Initialize_0200",
+  "name_note": "保留：静态注册桩；体 mov cl,ds:0x189598e; ... push 0x401800; call 0x553041(atexit)，无 this。 原注：从 decomp 推断",
   "name_source": "IDA语义分析 2026-11-01 批16",
-  "name_note": "从 decomp 推断",
   "sig_model": {
    "return": "int",
    "cc": null,
@@ -1923,6 +1926,7 @@
  },
  "0x004ec480": {
   "name": "_nearby_4ec480",
+  "name_note": "保留：jmp 0x4ec490 的纯别名桩，无独立体。",
   "source": " | 25账目续 2026-10-17（verifier·五面深读·证据账目制）：⚠️ 五面未满（raw-offset 自由函数成员面不可达）⇒ 挂账不赋名；已记调用者/被调面：小件对·vtable 槽 getter/123B | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "face3_rule": "cdecl 自由形 ⇒ 第③面=参数+offset 语义（降级判据 _RULE_face3_downgrade）",
   "source_note": " | [17 挂账补面 2026-10-17] 0x4EC480 ①调用者未具名 ③面未见 ⇒ **五面未满挂账**（不达五面不赋名 ✓）",
@@ -1936,8 +1940,8 @@
  },
  "0x004ec490": {
   "name": "Method_C490",
+  "name_note": "保留：体 fld ds:0x56fcbc; fadd st,st; fstp ds:0x17b02e8; ret，写全局，无 this。 原注：从 decomp 推断",
   "name_source": "IDA语义分析 2026-11-01 批15",
-  "name_note": "从 decomp 推断",
   "sig_model": {
    "return": "void",
    "cc": "cdecl",
@@ -2515,6 +2519,7 @@
  },
  "0x0043de40": {
   "name": "HideAll_3DE40",
+  "name_note": "保留原语义名：UIFrameContainer::HideAll 候选（17 调用点）；因 functions.json 名参与全局发射，不在本卡改发射面。 原注：[撞名改名 20261123] Destroy→HideAll_3DE40: R93时代__ovl_03戳被20261104剥除退役后真撞名显形——UIFrameWnd::Destroy(CCBFiveNimbusWindow*)成员名(CCBUI继承链内)遮蔽自由名⇒17站Destroy((int)this)中8站C2664/C2660。语义定谳再实锤: 17个调用站全为*_HideAll覆写体首行调基类共享体=slot3 HideAll链基体(T1定谳不变); 成员名HideAll同撞(覆写体内裸名递归)⇒自由载体名=链语义+地址消歧HideAll_3DE40(_sdtor_NN先例形); __fastcall(int self)载体不变(ecx=this ABI等价)",
   "source": " | [R93 修 2026-10-23·8 errors] 命名碰撞 => __ovl_03 | [T1 修 2026-10-28] 归属定谳+签名载体：27 vtable 槽全量扫描（26×槽3@+0x0C + 0x56B898@+0x18 十槽 MI 复合表嵌套族槽3；「双命中表」分解经复核证伪）；vtable 同形簇实证（四表 0x56ACFC/0x56AD20/0x56AEC8/0x56B200 前缀同形，slot6=0x445D10 亦同）；UIWnd 槽3 基体=SceneObj::HideAll@0x445c10（PDB 名）⇒ 此体=SceneObj 族槽3 虚方法的跨域共享 override（同体 override 簇 vs 单一中间类二进制不可判定——COMDAT 折叠等价，源形态=推断非定论；17 处直调支持具名共享体读法；UIWnd 本体不 override）【复核勘误 f814bc0b 2026-10-28】。签名 __fastcall(int self)：32B 体 mov esi,ecx（this 入 ecx）+bare ret（无栈参）⇒ ABI 等价载体（MSVC6 禁自由 __thiscall；fastcall int 参恰走 ecx），调用形 Destroy__ovl_03((int)this) 保持不变 | evidence: IDA vtable 字节扫描 27 槽 + 五表前缀比对 + 0x445c10/0x43DE40 反汇编 | confidence: high | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "sig_model": {
    "return": "void",
@@ -2527,8 +2532,7 @@
    ],
    "varargs": false,
    "pending": false
-  },
-  "name_note": "[撞名改名 20261123] Destroy→HideAll_3DE40: R93时代__ovl_03戳被20261104剥除退役后真撞名显形——UIFrameWnd::Destroy(CCBFiveNimbusWindow*)成员名(CCBUI继承链内)遮蔽自由名⇒17站Destroy((int)this)中8站C2664/C2660。语义定谳再实锤: 17个调用站全为*_HideAll覆写体首行调基类共享体=slot3 HideAll链基体(T1定谳不变); 成员名HideAll同撞(覆写体内裸名递归)⇒自由载体名=链语义+地址消歧HideAll_3DE40(_sdtor_NN先例形); __fastcall(int self)载体不变(ecx=this ABI等价)"
+  }
  },
  "0x004323c0": {
   "name": "StopSceneScripts",
@@ -2570,6 +2574,7 @@
  },
  "0x005090a0": {
   "name": "compiler_init_005090A0",
+  "name_note": "保留：编译器静态初始化入口；体 mov eax,ds:0x56ff88 / ret。",
   "source": "批18 收编 2026-09-29：函数体证据（全访问全局址/零参数读）⇒ 0 参；CRT 初始化数组间接调用（.CRT$XCU）无直调点——调用点清理证据法失效（定谳） | 变参形 2026-10-06：调用点渲染名带 this 实参（0 参体证 vs 1 实参渲染）——变参形收（回波参待渲染面统一后订正） | [T56-分析驱动重试] 根因已诊断：slots 喂入断（自由函数不入 sig_slots map，门恒 None）+ 变参形槽数未知——两半均已补（stage2 free_func_sigs 喂入 + 0 参形）。A 级 0x509090 `e9 0b 00 00 00` jmp 形无实参设置 ✓ | 消双注 2026-10-17 verifier：skip_functions 同址=体排除面，本条=声明收编形 ⇒ 声明收编形（extern 兜底）（check:748 判据面） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "sig_model": {
    "return": "void",
@@ -2633,6 +2638,7 @@
  },
  "0x00431d90": {
   "name": "SingletonThunk_00431D90",
+  "name_note": "保留：单例 thunk；体 mov ecx,0xd8c338 后转目标，目标类未证。",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；体 return Iostream_init::Iostream_init(&unk_D8C338) 0 参 CRT iostream 静态初始化跳板；调用面 PalScript::_StaticInit | [函数19登记批 收编形] 声明收编形（extern 兜底）（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
@@ -2649,6 +2655,7 @@
  },
  "0x00431db0": {
   "name": "SingletonThunk_00431DB0",
+  "name_note": "保留：单例 thunk；体 mov ecx,0xd8c338，目标类未证。",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；0 参跳板；调用面 PalScript::_StaticInit | [函数19登记批 收编形] 声明收编形（extern 兜底）（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
@@ -2665,6 +2672,7 @@
  },
  "0x00431e70": {
   "name": "SingletonThunk_00431E70",
+  "name_note": "保留：单例 thunk；体 mov ecx,0xd8c2e8，目标类未证。",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；返回 PtrArray* 0 参；调用面 PalScriptMgr ctor | [函数19登记批 收编形] 声明收编形（extern 兜底）（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
@@ -2681,6 +2689,7 @@
  },
  "0x00431ec0": {
   "name": "SingletonThunk_00431EC0",
+  "name_note": "保留：单例 thunk；体 mov ecx,0xd8c2c8，目标类未证。",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；返回 PtrArray* 0 参；调用面 PalScriptMgr::OpenSCE | [函数19登记批 收编形] 声明收编形（extern 兜底）（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
@@ -2697,6 +2706,7 @@
  },
  "0x004b6d70": {
   "name": "SingletonThunk_004B6D70",
+  "name_note": "保留：单例 thunk；体 mov ecx,0xde6cd8，目标类未证。",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；1 参；调用面 PAL3::GetInstance | [函数19登记批 收编形] 声明收编形（extern 兜底）（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
@@ -2718,6 +2728,7 @@
  },
  "0x004bfd60": {
   "name": "SingletonThunk_004BFD60",
+  "name_note": "保留：单例 thunk；体 mov ecx,0xde8b40，目标类未证。",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；1 参；调用面 PAL3::GetInstance_fd20 | [函数19登记批 收编形] 声明收编形（extern 兜底）（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
@@ -2739,6 +2750,7 @@
  },
  "0x00450a30": {
   "name": "accessor_00450A30",
+  "name_note": "保留：单例访问器；体 mov eax,ds:0x56b11c / ret，目标类未证。",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；体 dword_DC1B5C=1094713344 0 参访问器；调用面 RoleCameraCtrl dtor + thunk_00450A20 | [函数19登记批 收编形] 声明收编形（extern 兜底）（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
@@ -2752,6 +2764,7 @@
  },
  "0x004792d0": {
   "name": "accessor_004792D0",
+  "name_note": "保留：单例访问器；体 mov eax,ds:0x56b7d4 / ret，目标类未证。",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；0 参访问器；调用面 PAL_GDB::GDB_GetComboID | [函数19登记批 收编形] 声明收编形（extern 兜底）（双注冲突按门禁处方声明收编=extern 兜底形） | 收编形(accessor双注冲突声明收编形（extern 兜底）) | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
@@ -2765,6 +2778,7 @@
  },
  "0x00511ca0": {
   "name": "compiler_init_00511CA0",
+  "name_note": "保留：编译器静态初始化入口；体 mov eax,ds:0x57003c / ret。",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；0 参编译器初始化族；调用面 CCBStageScene::SaveRolePos | [函数19登记批 收编形] 声明收编形（extern 兜底）（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
@@ -2778,6 +2792,7 @@
  },
  "0x005415c0": {
   "name": "crt_sub_005415C0",
+  "name_note": "保留：CRT 辅助；体 push ebx 起步，1 调用点，语义未证。",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；1 参 CRT 释放族（decomp 形 void __thiscall(gbRefObject **this)）；调用面 PAL3::Destroy + crt_sub_00541490 | [函数19登记批 收编形] 声明收编形（extern 兜底）（双注冲突按门禁处方声明收编=extern 兜底形） | [函数19登记批 收尾] __thiscall 自由函数声明致发射跳过（MSVC6 thiscall=成员限定）⇒ 改 __cdecl 声明形；⚠️ 调用约定字节面（ECX vs 栈传）挂账 A/B 对拍族 | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
@@ -3063,6 +3078,7 @@
  },
  "0x004ba230": {
   "name": "_todo_004BA230",
+  "name_note": "保留：体 mov edx,[ecx+0x9050] 起步，1 调用点；疑似 UIScenePanel 成员，归属未证。",
   "source_note": "[五面证据] ①调用者=sub_4BA150+18（该调用者未反编译）②被调用者=sub_4B9E50（asm 尾 `jmp sub_4B9E50` 尾调；已核 sub_4B9E50 亦为 `retn` = 0 个栈参，与本函数 0 参一致）③成员访问=m_nRoleState0(+0x58=88，存 float 差值)、m_nCachedA(+0x4C=76，比较阈值)（2 命中 0 未解析）④类归属=**存疑**：`this+0x9050`(36944) 取指针、`this+0x9020`(36896) 写 0 ⇒ 对象远大于 Actor 的 binary_size 820 ⇒ 型别/归属不可信 ⑤交互模式=`p[0x9C] - p[0xA0]` 差值写入 `this+0x58`、与 `this+0x4C` 阈值比较、`p[0xA4]` 非零则尾调 sub_4B9E50 否则清 `this+0x9020`。返回值=void。⚠️ 签名修正（A 级）：asm `retn`（无操作数）⇒ **0 个栈参**，原签名 a2..a6 五参全为**幽灵参**（Hex-Rays 由尾调 sub_4B9E50 反推，但该函数同样 0 参），已删除。语义（阈值判定 + 分支派发）不足以 ≥60 ⇒ 按铁律冻结。 | [evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
   "sig_model": {

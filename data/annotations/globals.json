@@ -2928,13 +2928,15 @@
   "category": "game_state"
  },
  "0x00d8e478": {
-  "name": "g_nPalScript_D8E478",
+  "name": "g_nScriptFogParamA",
+  "name_note": "PalScript::Op_Snow: g_nPalScript_D8E478 = SceneObject[40]; Op_FogH: CEffMgr::Init(..., g_nPalScript_D8E478, g_nPalScript_D8E47C, ...)",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "category": "game_state"
  },
  "0x00d8e47c": {
-  "name": "g_nPalScript_D8E47C",
+  "name": "g_nScriptFogParamB",
+  "name_note": "PalScript::Op_Enable_SwordSkill: g_nPalScript_D8E47C = *(_DWORD *)(v3[1] + 4); Op_FogH: CEffMgr::Init(..., g_nPalScript_D8E478, g_nPalScript_D8E47C, ...)",
   "type": "int",
   "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "category": "game_state"
@@ -3157,7 +3159,8 @@
   "category": "game_state"
  },
  "0x00de625a": {
-  "name": "g_bUIWnd_DE625A",
+  "name": "g_bSceneTransitionUIWndFlag",
+  "name_note": "Actor::DoSceneTransition: g_bUIWnd_DE625A = v81; SetUIWndFlag: g_bUIWnd_DE625A = a1",
   "source": "binary:6 decomp refs, 1-byte access; cls=UIWnd, 7 funcs | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "type": "unsigned char",
   "category": "game_state"
@@ -3645,7 +3648,8 @@
   "category": "game_state"
  },
  "0x01895054": {
-  "name": "g_pRenderEffect_1895054",
+  "name": "g_pUITexRenderEffect",
+  "name_note": "Parent_Data::NewEffect: g_pRenderEffect_1895054 = NewRenderEffect(pEffectMgr, aGfxscriptUiTex, 0); TextureLibDataBase::GetTextureInfo: RenderUIQuad(..., g_pRenderEffect_1895054, v15)",
   "source": "binary:4 decomp refs, 4-byte access; cls=TextureLibDataBase, 4 funcs | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "type": "gbRenderEffect *",
   "category": "game_state"
@@ -3669,7 +3673,8 @@
   "category": "game_state"
  },
  "0x01895064": {
-  "name": "g_pRenderEffect_1895064",
+  "name": "g_pUIAddRenderEffect",
+  "name_note": "Parent_Data::NewEffect: g_pRenderEffect_1895064 = NewRenderEffect(pEffectMgr, aGfxscriptUiAdd, 0); ScreenEffectMgr::RenderFadeWhiteOut: RenderUIQuad(..., g_pRenderEffect_1895064, 0)",
   "source": "binary:6 decomp refs, 4-byte access; cls=VertPoolMgr, 4 funcs | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "type": "gbRenderEffect *",
   "category": "game_state"
@@ -4726,7 +4731,8 @@
   "category": "const_data"
  },
  "0x00dc9f3c": {
-  "name": "dword_DC9F3C",
+  "name": "g_szCaptionIndentBuffer",
+  "name_note": "sprintf(v4 + 108, \"\\n      %s\", (const char *)&dword_DC9F3C); sprintf(&this->m_head.str[108], \"\\n      %s\", &dword_DC9F3C)",
   "type": "int",
   "source": "phantom_auto | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "category": "const_data"
@@ -6276,49 +6282,57 @@
   "name_note": "CameraCtrl::CreateCameraUI 连续 `&unk_A00001` 作为控件创建参数；PE 数据段 +1 偏移，非 4 字节对齐全局"
  },
  "0x00a00102": {
-  "name": "byte_A00102",
+  "name": "g_pageStateParam",
+  "name_note": "LineupUI::RebuildFontPage: &this->stp_State[160], &byte_A00102; RebuildExitPage: stp_State[168] 同序",
   "type": "char",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账） | 2026-11-24 Family B 类型修正: int→char (下一符号间距+0x1, 编译器裁判 C2664 uchar*→char*)",
   "category": "const_data"
  },
  "0x00a00103": {
-  "name": "byte_A00103",
+  "name": "g_pageMagicParam",
+  "name_note": "LineupUI::RebuildFontPage: &this->stp_Magic[160], &byte_A00103; RebuildExitPage: stp_Magic[168] 同序",
   "type": "char",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账） | 2026-11-24 Family B 类型修正: int→char (下一符号间距+0x1, 编译器裁判 C2664 uchar*→char*)",
   "category": "const_data"
  },
  "0x00a00104": {
-  "name": "byte_A00104",
+  "name": "g_pageEquipParam",
+  "name_note": "LineupUI::RebuildFontPage: &this->stp_Equip[160], &byte_A00104; RebuildExitPage: stp_Equip[168] 同序",
   "type": "char",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账） | 2026-11-24 Family B 类型修正: int→char (下一符号间距+0x1, 编译器裁判 C2664 uchar*→char*)",
   "category": "const_data"
  },
  "0x00a00105": {
-  "name": "byte_A00105",
+  "name": "g_pagePropParam",
+  "name_note": "LineupUI::RebuildFontPage: &this->stp_Prop[160], &byte_A00105; RebuildExitPage: stp_Prop[168] 同序",
   "type": "char",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账） | 2026-11-24 Family B 类型修正: int→char (下一符号间距+0x1, 编译器裁判 C2664 uchar*→char*)",
   "category": "const_data"
  },
  "0x00a00106": {
-  "name": "byte_A00106",
+  "name": "g_pageSwordParam",
+  "name_note": "LineupUI::RebuildFontPage: &this->stp_Sword[160], &byte_A00106; RebuildExitPage: stp_Sword[168] 同序",
   "type": "char",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账） | 2026-11-24 Family B 类型修正: int→char (下一符号间距+0x1, 编译器裁判 C2664 uchar*→char*)",
   "category": "const_data"
  },
  "0x00a00107": {
-  "name": "byte_A00107",
+  "name": "g_pageJusticeParam",
+  "name_note": "LineupUI::RebuildFontPage: &this->stp_Justice[160], &byte_A00107; RebuildExitPage: stp_Justice[168] 同序",
   "type": "char",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账） | 2026-11-24 Family B 类型修正: int→char (下一符号间距+0x1, 编译器裁判 C2664 uchar*→char*)",
   "category": "const_data"
  },
  "0x00a00108": {
-  "name": "byte_A00108",
+  "name": "g_pageBattleArrayParam",
+  "name_note": "LineupUI::RebuildFontPage: &this->stp_BattleArray[160], &byte_A00108; RebuildExitPage: stp_BattleArray[168] 同序",
   "type": "char",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账） | 2026-11-24 Family B 类型修正: int→char (下一符号间距+0x1, 编译器裁判 C2664 uchar*→char*)",
   "category": "const_data"
  },
  "0x00a00109": {
-  "name": "byte_A00109",
+  "name": "g_pageTimeMoneyParam",
+  "name_note": "LineupUI::RebuildFontPage: &this->m_TimeMoney[160], byte_A00109, &this->m_exitButton[144]; RebuildExitPage 同序以 m_TimeMoney[168] 传入",
   "type": "char[7]",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账） | 2026-11-24 Family B 类型修正: int→char[7] (下一符号间距+0x7, 编译器裁判 C2664 uchar*→char*)",
   "category": "const_data"
@@ -8337,7 +8351,8 @@
   "name_note": "[B档] 对象宽度：PalScriptMgr::Update 把该地址当 String 对象（String::_Tidy(byte_D8C2B8,1)、[+4]/[+8]/[+12] 取指针/计数）；注：注解类型 GRPinput 与此用法不符，另案处理。"
  },
  "0x005b74b8": {
-  "name": "asc_5B74B8",
+  "name": "g_szMoneyPriceFormat",
+  "name_note": "SaleUI: ProcessString(..., (int)asc_5B74B8, this->remarkbuf) 作为价格格式; 同址池含 \"%s:%d\" 与 \"Item\\%s\\%s.tga\"",
   "type": "char",
   "category": "const_data",
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 asc_5B74B8; 文件背书[.data] 字节=2400000025733a25"
@@ -8369,7 +8384,8 @@
   "evidence_level": "B"
  },
  "0x00c10cc1": {
-  "name": "byte_C10CC1",
+  "name": "g_bNpcSceneEventFlag",
+  "name_note": "NPC::SetSceneFlag: if(v1==31) byte_C10CC1[0]=1; PAL3::StartCombatFromNPC: if(byte_C10CC1[0]) LOBYTE(v14[32])=6",
   "type": "char",
   "category": "game_state",
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_C10CC1; BSS 零初始化域"
@@ -8393,7 +8409,8 @@
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_C11748; BSS 零初始化域"
  },
  "0x00c11750": {
-  "name": "byte_C11750",
+  "name": "g_bDialogFadeActive",
+  "name_note": "PalScript::Op_DlgFace/Op_DlgPos: byte_C11750 = 1; PAL3::CheckViewCollision/PAL3::Update: g_bViewFadeActive=0; byte_C11750=0",
   "type": "char",
   "category": "game_state",
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_C11750; BSS 零初始化域"
@@ -10977,7 +10994,8 @@
   "name_note": "ScriptUpdate: `v6 = *(float *)&dword_C10CD0 + *(float *)&dt`；Actor::DoSceneTransition: `dword_C10CD0 = v58`；PAL3::FullInit/NPC::SetSceneFlag 置0（按 float 位型使用）"
  },
  "0x00c10cd4": {
-  "name": "dword_C10CD4",
+  "name": "g_nMagicWaitCounter",
+  "name_note": "CCBSystem::ProcMagicWait: ++dword_C10CD4; Actor::DoSceneTransition: dword_C10CD4 = v93 并拷入保存区",
   "type": "unsigned int",
   "category": "game_state",
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10CD4; BSS 零初始化域"
@@ -13872,7 +13890,8 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
  "0x005db9b4": {
-  "name": "dword_5DB9B4",
+  "name": "g_szIniLineBufferZ",
+  "name_note": "CIniFile::ReadLine(&v4, (const char *)&dword_5DB9B4, p_m_bRead + 1); CCBStageScene::ShowAxis: ReadLine(..., &this->m_fCurAxisZ)",
   "type": "unsigned int",
   "category": "game_state",
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
@@ -14560,7 +14579,8 @@
   "name_note": "RoleAtt::FormatAttributeText: `sprintf(&String2[60], \"%s \", (const char *)&dword_DC3F3C)`；MainPropUI::DisplayCaption: `sprintf(&this->m_unk_0x64[4], \"%s %d\", (const char *)&dword_DC3F3C, ...)`；SwordUI::OnMessage: `lstrcpyA(String1, (LPCSTR)&dword_DC3F3C)`（属性名前缀缓冲）"
  },
  "0x00dc403c": {
-  "name": "dword_DC403C",
+  "name": "g_szAttributeNameBuffer",
+  "name_note": "RoleAtt::FormatAttributeText: sprintf(&String2[80], \"%s \", (const char *)&dword_DC403C); StateUI::DisplayCaption: sprintf(..., \"%s %d\", (const char *)&dword_DC403C, ...)",
   "type": "int",
   "category": "game_state",
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
