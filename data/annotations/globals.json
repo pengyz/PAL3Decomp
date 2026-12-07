@@ -2986,12 +2986,6 @@
   "type": "UIGameFrm",
   "category": "anchor_object"
  },
- "0x00dba0ac": {
-  "name": "g_pSceneTransitionEnd",
-  "source": "binary: Actor_DoSceneTransition/LoadActorModel: while(v < g_pSceneTransitionEnd) | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "unsigned char *",
-  "category": "const_data"
- },
  "0x00dba260": {
   "binary_size": 1208,
   "name": "g_UIListBoxDlg",
@@ -7623,14 +7617,6 @@
   "category": "game_state",
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
- "0x00c1109c": {
-  "name": "g_fTileWidth",
-  "type": "unsigned int",
-  "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "name_note": "RoleSystem_CalcTileDistance 0x4163b0 与 MoveToTile 0x412a90 用它除世界坐标得格子索引",
-  "evidence_level": "B"
- },
  "0x00c110cc": {
   "name": "dword_C110CC",
   "type": "unsigned int",
@@ -8426,13 +8412,6 @@
   "type": "char",
   "category": "game_state",
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_C11752; BSS 零初始化域"
- },
- "0x00d8bc2c": {
-  "name": "g_uiBigMapRenderFlags",
-  "type": "char",
-  "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8BC2C; BSS 零初始化域",
-  "name_note": "UIBigMap::RenderRole: `if ( (byte_D8BC2C[0] & 1) == 0 )` / `byte_D8BC2C[0] |= 1u` / `if ( (byte_D8BC2C[0] & 2) == 0 )` / `byte_D8BC2C[0] |= 2u`"
  },
  "0x00d8c324": {
   "name": "byte_D8C324",
@@ -11055,28 +11034,6 @@
   "category": "game_state",
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C1174C; BSS 零初始化域"
  },
- "0x00d8bbec": {
-  "name": "g_nSceneLoadMode",
-  "type": "unsigned int",
-  "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BBEC; BSS 零初始化域",
-  "name_note": "LoadScene 0x422950 保存、PAL3_ResetForNewScene 0x569110 按 1/2 分支",
-  "evidence_level": "B"
- },
- "0x00d8bbf4": {
-  "name": "g_vBigMapRoleAxisY",
-  "type": "unsigned int",
-  "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BBF4; BSS 零初始化域",
-  "name_note": "[A档] 同上向量 y 分量：UIBigMap::RenderRole 置0；VA= g_ScriptSystemData+0x8dc，成员 m_nTodo_8DC(float)。"
- },
- "0x00d8bbf8": {
-  "name": "g_vBigMapRoleAxisZ",
-  "type": "unsigned int",
-  "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BBF8; BSS 零初始化域",
-  "name_note": "[A档] 同上向量 z 分量：UIBigMap::RenderRole 置1.0(0x3f800000)；VA= g_ScriptSystemData+0x8e0，成员 m_nTodo_8E0(float)。"
- },
  "0x00d8bc04": {
   "name": "dword_D8BC04",
   "type": "unsigned int",
@@ -11100,48 +11057,6 @@
   "type": "unsigned int",
   "category": "game_state",
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BC18; BSS 零初始化域"
- },
- "0x00d8bc30": {
-  "name": "g_nSceneTransitionParamA",
-  "type": "unsigned int",
-  "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BC30; BSS 零初始化域",
-  "name_note": "场景切换参数 A：ResetSceneFlags@0x004236b0 第6行清零；Actor::DoSceneTransition@0x00537a90 第159行写入；Actor::LoadActorModel@0x00538500 第214行读入 Buffer_1512。"
- },
- "0x00d8bc34": {
-  "name": "g_nSceneTransitionParamB",
-  "type": "unsigned int",
-  "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BC34; BSS 零初始化域",
-  "name_note": "场景切换参数 B：ResetSceneFlags@0x004236b0 第7行清零；Actor::DoSceneTransition@0x00537a90 第155行写入；Actor::LoadActorModel@0x00538500 第215行读入 Buffer_1516。"
- },
- "0x00d8bc38": {
-  "name": "g_bScriptPauseState",
-  "type": "unsigned int",
-  "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BC38; BSS 零初始化域",
-  "name_note": "ScriptVM_UpdatePauseState 0x42c810 与 PalScript_Op_CameraYaw 0x438f50 读写暂停状态",
-  "evidence_level": "B"
- },
- "0x00d8c17c": {
-  "name": "g_fRoleRotationStepDivisor",
-  "type": "unsigned int",
-  "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8C17C; BSS 零初始化域"
- },
- "0x00d8c31c": {
-  "name": "g_nScriptEventCount",
-  "type": "unsigned int",
-  "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8C31C; BSS 零初始化域",
-  "name_note": "脚本事件数组计数（低16位有效）：PtrArray::IsArrayReady@0x004325a0 第8/12行用 (_WORD)0x00d8c31c 做 0 判断与自增上界，FindScriptEventByID@0x00432600 同用。"
- },
- "0x00d8c320": {
-  "name": "g_pScriptEventArray",
-  "type": "unsigned int",
-  "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8C320; BSS 零初始化域",
-  "name_note": "脚本事件数组基址：PtrArray::IsArrayReady@0x004325a0 第10/15行以 0x00d8c320 为基址按72字节步进取字符串/指针，FindScriptEventByID@0x00432600 第9行按18 DWORD步进查事件ID。"
  },
  "0x00d8c478": {
   "name": "dword_D8C478",
@@ -12181,27 +12096,6 @@
   "category": "game_state",
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D92780; BSS 零初始化域",
   "name_note": "小游戏参数备份：UIGameFrm::_init_44f8d0@0x0044f8d0 第180行与 g_nMiniGameParam 比较；gbBinkVideo::LoadScreenScene@0x00533250 第94行用它恢复 g_nMiniGameParam；PalScript::Op_GetHS_UnHock_type 第25行写回。"
- },
- "0x00dba240": {
-  "name": "g_nArcSaveMoney",
-  "type": "unsigned int",
-  "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_DBA240; BSS 零初始化域",
-  "name_note": "[A档] UITitle_ArcSave::OnMessage case0x403 以 dword_DBA240 作存档金额判据；同一性 VA 0x00dba240 = g_gamefrm(0x00db9fd0)+0x270，成员 m_nPlayerMoney(int)；PalScript::Op_CEft_Pos 写入脚本参数。"
- },
- "0x00dba244": {
-  "name": "g_nArcSaveMoneyAdd",
-  "type": "unsigned int",
-  "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_DBA244; BSS 零初始化域",
-  "name_note": "[A档] PalScript::Op_FadeNormal 写入脚本参数；VA= g_gamefrm+0x274，成员 m_nMoneyAdd(int)。"
- },
- "0x00dba248": {
-  "name": "g_nArcSaveMoneySub",
-  "type": "unsigned int",
-  "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_DBA248; BSS 零初始化域",
-  "name_note": "[A档] PalScript::Op_SwitchRS 写入脚本参数；VA= g_gamefrm+0x278，成员 m_nMoneySub(int)。"
  },
  "0x00dba250": {
   "name": "g_pScenePanelConfig",
@@ -13894,33 +13788,11 @@
   "category": "game_state",
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
  },
- "0x00d8bbf0": {
-  "name": "g_vBigMapRoleAxisX",
-  "type": "unsigned int",
-  "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "name_note": "[A档] UIBigMap::RenderRole 置0 后作 gbVec3D.x 参与 SetTwoVector/Rotate；VA= g_ScriptSystemData+0x8d8，成员 m_nTodo_8D8(float)。"
- },
  "0x00d8bc00": {
   "name": "dword_D8BC00",
   "type": "unsigned int",
   "category": "game_state",
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
- },
- "0x00d8bc10": {
-  "name": "g_vecBigMapRoleRotation",
-  "type": "unsigned int",
-  "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "name_note": "大地图角色旋转向量：UIBigMap::RenderRole@0x00424570 第43行写 1065353216(1.0f)，第144/228行把 &0x00d8bc10 强转为 gbVec3D* 传给 gbMatrixStack::Rotate。"
- },
- "0x00d8bec4": {
-  "name": "g_fTileHeight",
-  "type": "unsigned int",
-  "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "name_note": "RoleSystem_ProcessAction 0x42a010 用它除坐标得格子索引，是格子高度",
-  "evidence_level": "B"
  },
  "0x00d8beec": {
   "name": "g_pBigMapRoleSystem",
@@ -13983,27 +13855,6 @@
   "type": "unsigned int",
   "category": "game_state",
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
- },
- "0x00dba014": {
-  "name": "g_anScriptHSPeriodTable",
-  "type": "unsigned int",
-  "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "name_note": "按索引的 HS 周期表：PalScript::Op_GetHS_Period_type@0x00436bd0 第17行写 *(&0x00dba014+idx)=v4；Actor::DoSceneTransition 第171行与 LoadActorModel 第231行取本地址作数组基。"
- },
- "0x00dba24c": {
-  "name": "g_nArcSaveStorePriceMod",
-  "type": "unsigned int",
-  "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "name_note": "[A档] gbBinkVideo::LoadScreenScene 用它做 PalScriptMgr 销毁参数（类型被误读）；VA= g_gamefrm+0x27c，成员 m_nStorePriceMod(int)。"
- },
- "0x00dba254": {
-  "name": "g_nArcSaveReputation",
-  "type": "unsigned int",
-  "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "name_note": "[A档] PalScript::Op_SetBigMapElement 写入脚本参数、MiniGame2Update 作 PalScriptMgr 销毁参数；VA= g_gamefrm+0x284，成员 m_nReputation(int)。"
  },
  "0x00dc0de8": {
   "name": "dword_DC0DE8",
