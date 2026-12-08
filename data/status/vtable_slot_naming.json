@@ -1,0 +1,3697 @@
+{
+ "schema": "vtable-slot-naming/v1",
+ "generated_at": "2026-12-08T19:50:43",
+ "generated_by": "python snapshot of asm/pal3/ida_structs.json + data/status/_disasm_cache.txt",
+ "source": "asm/pal3/ida_structs.json: 134 vtables / 921 slots; name-empty = 218",
+ "grades": {
+  "A": "same class or ancestor has named method at slot addr",
+  "B": "slot addr named only outside ancestry (shared/ICF/thunk)",
+  "C": "no named method at addr"
+ },
+ "counts": {
+  "A": 123,
+  "B": 74,
+  "C": 21
+ },
+ "total": 218,
+ "classes": 76,
+ "missing": {
+  "this_adjust_entry": 1,
+  "crt_error_stub": 11,
+  "iat_import_jump": 9
+ },
+ "rows": [
+  {
+   "class": "CCBControlWindow",
+   "vtable_addr": "0x0057051c",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0057051c slot=0"
+  },
+  {
+   "class": "CCBControlWindow",
+   "vtable_addr": "0x0057051c",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0057051c slot=4"
+  },
+  {
+   "class": "CCBFiveNimbusWindow",
+   "vtable_addr": "0x005704e4",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x005704e4 slot=0"
+  },
+  {
+   "class": "CCBFiveNimbusWindow",
+   "vtable_addr": "0x005704e4",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x005704e4 slot=4"
+  },
+  {
+   "class": "CCBFiveNimbusWindow",
+   "vtable_addr": "0x005704e4",
+   "vtable_index": 0,
+   "slot": 7,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x005704e4 slot=7"
+  },
+  {
+   "class": "CCBItemWindow",
+   "vtable_addr": "0x00570500",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x00570500 slot=0"
+  },
+  {
+   "class": "CCBItemWindow",
+   "vtable_addr": "0x00570500",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x00570500 slot=4"
+  },
+  {
+   "class": "CCBItemWindow",
+   "vtable_addr": "0x00570500",
+   "vtable_index": 0,
+   "slot": 7,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x00570500 slot=7"
+  },
+  {
+   "class": "CCBLineupWindow",
+   "vtable_addr": "0x00570538",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x00570538 slot=4"
+  },
+  {
+   "class": "CCBPanelSlot",
+   "vtable_addr": "0x0056ae2c",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056ae2c slot=4"
+  },
+  {
+   "class": "CCBPanelSlot",
+   "vtable_addr": "0x0056ae2c",
+   "vtable_index": 0,
+   "slot": 6,
+   "slot_addr": "0x00445d10",
+   "name": "OnMessage",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "OnMessage"
+   ],
+   "instruction": "xor    eax,eax",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445d10].name=OnMessage; table=0x0056ae2c slot=6"
+  },
+  {
+   "class": "CCBParabolaWindow",
+   "vtable_addr": "0x0057058c",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0057058c slot=4"
+  },
+  {
+   "class": "CCBResultWindow",
+   "vtable_addr": "0x0056ae84",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056ae84 slot=0"
+  },
+  {
+   "class": "CCBResultWindow",
+   "vtable_addr": "0x0056ae84",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056ae84 slot=4"
+  },
+  {
+   "class": "CCBResultWindow",
+   "vtable_addr": "0x0056ae84",
+   "vtable_index": 0,
+   "slot": 6,
+   "slot_addr": "0x00445d10",
+   "name": "OnMessage",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "OnMessage"
+   ],
+   "instruction": "xor    eax,eax",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445d10].name=OnMessage; table=0x0056ae84 slot=6"
+  },
+  {
+   "class": "CCBRoleState",
+   "vtable_addr": "0x0056b364",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056b364 slot=0"
+  },
+  {
+   "class": "CCBRoleState",
+   "vtable_addr": "0x0056b364",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056b364 slot=4"
+  },
+  {
+   "class": "CCBSkillWindow",
+   "vtable_addr": "0x00570570",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x00570570 slot=0"
+  },
+  {
+   "class": "CCBSkillWindow",
+   "vtable_addr": "0x00570570",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x00570570 slot=4"
+  },
+  {
+   "class": "CCBStage",
+   "vtable_addr": "0x005705d0",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x005705d0 slot=0"
+  },
+  {
+   "class": "CCBStage",
+   "vtable_addr": "0x005705d0",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x005705d0 slot=4"
+  },
+  {
+   "class": "CCBUI",
+   "vtable_addr": "0x005704a8",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x005704a8 slot=0"
+  },
+  {
+   "class": "CCBUI",
+   "vtable_addr": "0x005704a8",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x005704a8 slot=4"
+  },
+  {
+   "class": "CCBUIPanel",
+   "vtable_addr": "0x0056af80",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056af80 slot=0"
+  },
+  {
+   "class": "CCBUIPanel",
+   "vtable_addr": "0x0056af80",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056af80 slot=4"
+  },
+  {
+   "class": "CEffAction",
+   "vtable_addr": "0x0056f5d8",
+   "vtable_index": 1,
+   "slot": 0,
+   "slot_addr": "0x004c1550",
+   "name": "UpdateFrame",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "RenderTarget2",
+   "alternatives": [
+    "UpdateFrame"
+   ],
+   "instruction": "sub    ecx,0xc",
+   "missing": null,
+   "evidence": "RenderTarget2.methods[0x004c1550].name=UpdateFrame; table=0x0056f5d8 slot=0"
+  },
+  {
+   "class": "CEffAction",
+   "vtable_addr": "0x0056f5d8",
+   "vtable_index": 1,
+   "slot": 1,
+   "slot_addr": "0x004c2850",
+   "name": "ForwardToCallee",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CEffSParticle",
+   "alternatives": [
+    "ForwardToCallee"
+   ],
+   "instruction": "mov    edx,DWORD PTR [esp+0x8]",
+   "missing": null,
+   "evidence": "CEffSParticle.methods[0x004c2850].name=ForwardToCallee; table=0x0056f5d8 slot=1"
+  },
+  {
+   "class": "CEffAction",
+   "vtable_addr": "0x0056f5d8",
+   "vtable_index": 1,
+   "slot": 2,
+   "slot_addr": "0x004c1560",
+   "name": "vfunc",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "RenderTarget2",
+   "alternatives": [
+    "vfunc"
+   ],
+   "instruction": "sub    ecx,0xc",
+   "missing": null,
+   "evidence": "RenderTarget2.methods[0x004c1560].name=vfunc; table=0x0056f5d8 slot=2"
+  },
+  {
+   "class": "CEffBink",
+   "vtable_addr": "0x0056f668",
+   "vtable_index": 1,
+   "slot": 0,
+   "slot_addr": "0x004c2030",
+   "name": "_adjustor_c",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "EffMultiPassNode",
+   "alternatives": [
+    "_adjustor_c"
+   ],
+   "instruction": "sub    ecx,0xc",
+   "missing": null,
+   "evidence": "EffMultiPassNode.methods[0x004c2030].name=_adjustor_c; table=0x0056f668 slot=0"
+  },
+  {
+   "class": "CEffBink",
+   "vtable_addr": "0x0056f668",
+   "vtable_index": 1,
+   "slot": 1,
+   "slot_addr": "0x004c2850",
+   "name": "ForwardToCallee",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CEffSParticle",
+   "alternatives": [
+    "ForwardToCallee"
+   ],
+   "instruction": "mov    edx,DWORD PTR [esp+0x8]",
+   "missing": null,
+   "evidence": "CEffSParticle.methods[0x004c2850].name=ForwardToCallee; table=0x0056f668 slot=1"
+  },
+  {
+   "class": "CEffBink",
+   "vtable_addr": "0x0056f668",
+   "vtable_index": 1,
+   "slot": 2,
+   "slot_addr": "0x004c2040",
+   "name": "~EffTargetPool",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "EffTargetPool",
+   "alternatives": [
+    "~EffTargetPool"
+   ],
+   "instruction": "sub    ecx,0xc",
+   "missing": null,
+   "evidence": "EffTargetPool.methods[0x004c2040].name=~EffTargetPool; table=0x0056f668 slot=2"
+  },
+  {
+   "class": "CEffCallBack",
+   "vtable_addr": "0x0056f710",
+   "vtable_index": 1,
+   "slot": 0,
+   "slot_addr": "0x004c2030",
+   "name": "_adjustor_c",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "EffMultiPassNode",
+   "alternatives": [
+    "_adjustor_c"
+   ],
+   "instruction": "sub    ecx,0xc",
+   "missing": null,
+   "evidence": "EffMultiPassNode.methods[0x004c2030].name=_adjustor_c; table=0x0056f710 slot=0"
+  },
+  {
+   "class": "CEffCallBack",
+   "vtable_addr": "0x0056f710",
+   "vtable_index": 1,
+   "slot": 1,
+   "slot_addr": "0x004c2850",
+   "name": "ForwardToCallee",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CEffSParticle",
+   "alternatives": [
+    "ForwardToCallee"
+   ],
+   "instruction": "mov    edx,DWORD PTR [esp+0x8]",
+   "missing": null,
+   "evidence": "CEffSParticle.methods[0x004c2850].name=ForwardToCallee; table=0x0056f710 slot=1"
+  },
+  {
+   "class": "CEffCallBack",
+   "vtable_addr": "0x0056f710",
+   "vtable_index": 1,
+   "slot": 2,
+   "slot_addr": "0x004c3400",
+   "name": "BeginMultiPassRender",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "EffMultiPassNode",
+   "alternatives": [
+    "BeginMultiPassRender"
+   ],
+   "instruction": "sub    ecx,0xc",
+   "missing": null,
+   "evidence": "EffMultiPassNode.methods[0x004c3400].name=BeginMultiPassRender; table=0x0056f710 slot=2"
+  },
+  {
+   "class": "CEffCylinder",
+   "vtable_addr": "0x0056f7bc",
+   "vtable_index": 1,
+   "slot": 1,
+   "slot_addr": "0x004c2850",
+   "name": "ForwardToCallee",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CEffSParticle",
+   "alternatives": [
+    "ForwardToCallee"
+   ],
+   "instruction": "mov    edx,DWORD PTR [esp+0x8]",
+   "missing": null,
+   "evidence": "CEffSParticle.methods[0x004c2850].name=ForwardToCallee; table=0x0056f7bc slot=1"
+  },
+  {
+   "class": "CEffExplosive",
+   "vtable_addr": "0x0056f86c",
+   "vtable_index": 1,
+   "slot": 0,
+   "slot_addr": "0x004c88b0",
+   "name": "UpdateFrame",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CEffect",
+   "alternatives": [
+    "CEffExplosive_UpdateFrameAdjustorThunk",
+    "UpdateFrame"
+   ],
+   "instruction": "sub    ecx,0xc",
+   "missing": null,
+   "evidence": "CEffect.methods[0x004c88b0].name=UpdateFrame; table=0x0056f86c slot=0"
+  },
+  {
+   "class": "CEffExplosive",
+   "vtable_addr": "0x0056f86c",
+   "vtable_index": 1,
+   "slot": 1,
+   "slot_addr": "0x004c2850",
+   "name": "ForwardToCallee",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CEffSParticle",
+   "alternatives": [
+    "ForwardToCallee"
+   ],
+   "instruction": "mov    edx,DWORD PTR [esp+0x8]",
+   "missing": null,
+   "evidence": "CEffSParticle.methods[0x004c2850].name=ForwardToCallee; table=0x0056f86c slot=1"
+  },
+  {
+   "class": "CEffExplosive",
+   "vtable_addr": "0x0056f86c",
+   "vtable_index": 1,
+   "slot": 2,
+   "slot_addr": "0x004c88c0",
+   "name": "Attach",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CEffgbParticle",
+   "alternatives": [
+    "Attach"
+   ],
+   "instruction": "sub    ecx,0xc",
+   "missing": null,
+   "evidence": "CEffgbParticle.methods[0x004c88c0].name=Attach; table=0x0056f86c slot=2"
+  },
+  {
+   "class": "CEffGrid",
+   "vtable_addr": "0x0056f914",
+   "vtable_index": 1,
+   "slot": 0,
+   "slot_addr": "0x004cb340",
+   "name": "UpdateFrame_4c9ed0",
+   "grade": "A",
+   "basis": "same_class",
+   "source_class": "CEffGrid",
+   "alternatives": [
+    "UpdateFrame_4c9ed0"
+   ],
+   "instruction": "sub    ecx,0xc",
+   "missing": null,
+   "evidence": "CEffGrid.methods[0x004cb340].name=UpdateFrame_4c9ed0; table=0x0056f914 slot=0"
+  },
+  {
+   "class": "CEffGrid",
+   "vtable_addr": "0x0056f914",
+   "vtable_index": 1,
+   "slot": 1,
+   "slot_addr": "0x004c2850",
+   "name": "ForwardToCallee",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CEffSParticle",
+   "alternatives": [
+    "ForwardToCallee"
+   ],
+   "instruction": "mov    edx,DWORD PTR [esp+0x8]",
+   "missing": null,
+   "evidence": "CEffSParticle.methods[0x004c2850].name=ForwardToCallee; table=0x0056f914 slot=1"
+  },
+  {
+   "class": "CEffMeteor",
+   "vtable_addr": "0x0056f96c",
+   "vtable_index": 1,
+   "slot": 1,
+   "slot_addr": "0x004c2850",
+   "name": "ForwardToCallee",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CEffSParticle",
+   "alternatives": [
+    "ForwardToCallee"
+   ],
+   "instruction": "mov    edx,DWORD PTR [esp+0x8]",
+   "missing": null,
+   "evidence": "CEffSParticle.methods[0x004c2850].name=ForwardToCallee; table=0x0056f96c slot=1"
+  },
+  {
+   "class": "CEffModel",
+   "vtable_addr": "0x0056f9d0",
+   "vtable_index": 1,
+   "slot": 1,
+   "slot_addr": "0x004c2850",
+   "name": "ForwardToCallee",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CEffSParticle",
+   "alternatives": [
+    "ForwardToCallee"
+   ],
+   "instruction": "mov    edx,DWORD PTR [esp+0x8]",
+   "missing": null,
+   "evidence": "CEffSParticle.methods[0x004c2850].name=ForwardToCallee; table=0x0056f9d0 slot=1"
+  },
+  {
+   "class": "CEffQuad",
+   "vtable_addr": "0x0056fa24",
+   "vtable_index": 1,
+   "slot": 1,
+   "slot_addr": "0x004c2850",
+   "name": "ForwardToCallee",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CEffSParticle",
+   "alternatives": [
+    "ForwardToCallee"
+   ],
+   "instruction": "mov    edx,DWORD PTR [esp+0x8]",
+   "missing": null,
+   "evidence": "CEffSParticle.methods[0x004c2850].name=ForwardToCallee; table=0x0056fa24 slot=1"
+  },
+  {
+   "class": "CEffQuad",
+   "vtable_addr": "0x0056fa24",
+   "vtable_index": 1,
+   "slot": 2,
+   "slot_addr": "0x004d3230",
+   "name": null,
+   "grade": "C",
+   "basis": "no_named_method_at_addr",
+   "source_class": null,
+   "alternatives": [],
+   "instruction": "sub    ecx,0xc",
+   "missing": "this_adjust_entry",
+   "evidence": "0x004d3230: sub ecx,0xc (this-adjust entry); decomp CEffQuad_sdtor_39 8B"
+  },
+  {
+   "class": "CEffQuake",
+   "vtable_addr": "0x0056fa7c",
+   "vtable_index": 1,
+   "slot": 0,
+   "slot_addr": "0x004c2030",
+   "name": "_adjustor_c",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "EffMultiPassNode",
+   "alternatives": [
+    "_adjustor_c"
+   ],
+   "instruction": "sub    ecx,0xc",
+   "missing": null,
+   "evidence": "EffMultiPassNode.methods[0x004c2030].name=_adjustor_c; table=0x0056fa7c slot=0"
+  },
+  {
+   "class": "CEffQuake",
+   "vtable_addr": "0x0056fa7c",
+   "vtable_index": 1,
+   "slot": 1,
+   "slot_addr": "0x004c2850",
+   "name": "ForwardToCallee",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CEffSParticle",
+   "alternatives": [
+    "ForwardToCallee"
+   ],
+   "instruction": "mov    edx,DWORD PTR [esp+0x8]",
+   "missing": null,
+   "evidence": "CEffSParticle.methods[0x004c2850].name=ForwardToCallee; table=0x0056fa7c slot=1"
+  },
+  {
+   "class": "CEffShock",
+   "vtable_addr": "0x0056fad0",
+   "vtable_index": 1,
+   "slot": 1,
+   "slot_addr": "0x004c2850",
+   "name": "ForwardToCallee",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CEffSParticle",
+   "alternatives": [
+    "ForwardToCallee"
+   ],
+   "instruction": "mov    edx,DWORD PTR [esp+0x8]",
+   "missing": null,
+   "evidence": "CEffSParticle.methods[0x004c2850].name=ForwardToCallee; table=0x0056fad0 slot=1"
+  },
+  {
+   "class": "CEffectSystem",
+   "vtable_addr": "0x0056f824",
+   "vtable_index": 0,
+   "slot": 1,
+   "slot_addr": "0x004c5d80",
+   "name": "ResetEffectPool",
+   "grade": "A",
+   "basis": "same_class",
+   "source_class": "CEffectSystem",
+   "alternatives": [
+    "ResetEffectPool"
+   ],
+   "instruction": "mov    edx,ecx",
+   "missing": null,
+   "evidence": "CEffectSystem.methods[0x004c5d80].name=ResetEffectPool; table=0x0056f824 slot=1"
+  },
+  {
+   "class": "CEffectSystem",
+   "vtable_addr": "0x0056f824",
+   "vtable_index": 0,
+   "slot": 6,
+   "slot_addr": "0x004c5e20",
+   "name": "UpdateEffectStatistics",
+   "grade": "A",
+   "basis": "same_class",
+   "source_class": "CEffectSystem",
+   "alternatives": [
+    "UpdateEffectStatistics"
+   ],
+   "instruction": "mov    eax,ds:0xde9384",
+   "missing": null,
+   "evidence": "CEffectSystem.methods[0x004c5e20].name=UpdateEffectStatistics; table=0x0056f824 slot=6"
+  },
+  {
+   "class": "CEffgbParticle",
+   "vtable_addr": "0x0056f8c0",
+   "vtable_index": 1,
+   "slot": 1,
+   "slot_addr": "0x004c2850",
+   "name": "ForwardToCallee",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CEffSParticle",
+   "alternatives": [
+    "ForwardToCallee"
+   ],
+   "instruction": "mov    edx,DWORD PTR [esp+0x8]",
+   "missing": null,
+   "evidence": "CEffSParticle.methods[0x004c2850].name=ForwardToCallee; table=0x0056f8c0 slot=1"
+  },
+  {
+   "class": "EffAudioNode",
+   "vtable_addr": "0x0056f674",
+   "vtable_index": 0,
+   "slot": 3,
+   "slot_addr": "0x00408bd0",
+   "name": "~CCBSystem",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CCBSystem",
+   "alternatives": [
+    "~CCBSystem"
+   ],
+   "instruction": "ret",
+   "missing": null,
+   "evidence": "CCBSystem.methods[0x00408bd0].name=~CCBSystem; table=0x0056f674 slot=3"
+  },
+  {
+   "class": "EffAudioNode",
+   "vtable_addr": "0x0056f674",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00408bd0",
+   "name": "~CCBSystem",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CCBSystem",
+   "alternatives": [
+    "~CCBSystem"
+   ],
+   "instruction": "ret",
+   "missing": null,
+   "evidence": "CCBSystem.methods[0x00408bd0].name=~CCBSystem; table=0x0056f674 slot=4"
+  },
+  {
+   "class": "EffAudioNode",
+   "vtable_addr": "0x0056f674",
+   "vtable_index": 0,
+   "slot": 6,
+   "slot_addr": "0x00408bd0",
+   "name": "~CCBSystem",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CCBSystem",
+   "alternatives": [
+    "~CCBSystem"
+   ],
+   "instruction": "ret",
+   "missing": null,
+   "evidence": "CCBSystem.methods[0x00408bd0].name=~CCBSystem; table=0x0056f674 slot=6"
+  },
+  {
+   "class": "EquipUI",
+   "vtable_addr": "0x0056e170",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056e170 slot=0"
+  },
+  {
+   "class": "EquipUI",
+   "vtable_addr": "0x0056e170",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056e170 slot=4"
+  },
+  {
+   "class": "JusticeBookUI",
+   "vtable_addr": "0x00570728",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x00570728 slot=0"
+  },
+  {
+   "class": "JusticeBookUI",
+   "vtable_addr": "0x00570728",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x00570728 slot=4"
+  },
+  {
+   "class": "LineupUI",
+   "vtable_addr": "0x0056b90c",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056b90c slot=0"
+  },
+  {
+   "class": "LineupUI",
+   "vtable_addr": "0x0056b90c",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056b90c slot=4"
+  },
+  {
+   "class": "MainEquipUI",
+   "vtable_addr": "0x0056b820",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056b820 slot=0"
+  },
+  {
+   "class": "MainEquipUI",
+   "vtable_addr": "0x0056b820",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056b820 slot=4"
+  },
+  {
+   "class": "MainPropUI",
+   "vtable_addr": "0x0056d618",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056d618 slot=0"
+  },
+  {
+   "class": "MainPropUI",
+   "vtable_addr": "0x0056d618",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056d618 slot=4"
+  },
+  {
+   "class": "PAL3VisNode",
+   "vtable_addr": "0x0056f37c",
+   "vtable_index": 0,
+   "slot": 1,
+   "slot_addr": "0x0055434f",
+   "name": null,
+   "grade": "C",
+   "basis": "no_named_method_at_addr",
+   "source_class": null,
+   "alternatives": [],
+   "instruction": "push   0x19",
+   "missing": "crt_error_stub",
+   "evidence": "0x55434f: push 0x19; call 0x555172; pop ecx; ret; 0x555172: cmp ds:0x1895320,1 / call 0x55acd4 / push 0xff / call ds:0x60aca0 (CRT error path)"
+  },
+  {
+   "class": "PAL3VisNode",
+   "vtable_addr": "0x0056f37c",
+   "vtable_index": 0,
+   "slot": 2,
+   "slot_addr": "0x00542102",
+   "name": null,
+   "grade": "C",
+   "basis": "no_named_method_at_addr",
+   "source_class": null,
+   "alternatives": [],
+   "instruction": "jmp    DWORD PTR ds:0x56a288",
+   "missing": "iat_import_jump",
+   "evidence": "0x00542102: jmp DWORD PTR ds:0x56a288 (IAT import jump)"
+  },
+  {
+   "class": "PAL3VisNode",
+   "vtable_addr": "0x0056f37c",
+   "vtable_index": 0,
+   "slot": 3,
+   "slot_addr": "0x0055434f",
+   "name": null,
+   "grade": "C",
+   "basis": "no_named_method_at_addr",
+   "source_class": null,
+   "alternatives": [],
+   "instruction": "push   0x19",
+   "missing": "crt_error_stub",
+   "evidence": "0x55434f: push 0x19; call 0x555172; pop ecx; ret; 0x555172: cmp ds:0x1895320,1 / call 0x55acd4 / push 0xff / call ds:0x60aca0 (CRT error path)"
+  },
+  {
+   "class": "PAL3VisNode",
+   "vtable_addr": "0x0056f37c",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x0055434f",
+   "name": null,
+   "grade": "C",
+   "basis": "no_named_method_at_addr",
+   "source_class": null,
+   "alternatives": [],
+   "instruction": "push   0x19",
+   "missing": "crt_error_stub",
+   "evidence": "0x55434f: push 0x19; call 0x555172; pop ecx; ret; 0x555172: cmp ds:0x1895320,1 / call 0x55acd4 / push 0xff / call ds:0x60aca0 (CRT error path)"
+  },
+  {
+   "class": "PAL3VisNode",
+   "vtable_addr": "0x0056f37c",
+   "vtable_index": 0,
+   "slot": 5,
+   "slot_addr": "0x0054211a",
+   "name": "VisUpdate",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "RenderTargetNode",
+   "alternatives": [
+    "VisUpdate"
+   ],
+   "instruction": "jmp    DWORD PTR ds:0x56a3ac",
+   "missing": null,
+   "evidence": "RenderTargetNode.methods[0x0054211a].name=VisUpdate; table=0x0056f37c slot=5"
+  },
+  {
+   "class": "PAL3VisNode",
+   "vtable_addr": "0x0056f37c",
+   "vtable_index": 0,
+   "slot": 6,
+   "slot_addr": "0x00542114",
+   "name": null,
+   "grade": "C",
+   "basis": "no_named_method_at_addr",
+   "source_class": null,
+   "alternatives": [],
+   "instruction": "jmp    DWORD PTR ds:0x56a3a8",
+   "missing": "iat_import_jump",
+   "evidence": "0x00542114: jmp DWORD PTR ds:0x56a3a8 (IAT import jump)"
+  },
+  {
+   "class": "PAL3VisNode",
+   "vtable_addr": "0x0056f37c",
+   "vtable_index": 0,
+   "slot": 7,
+   "slot_addr": "0x0054210e",
+   "name": "GetBoundSphere",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "RenderTargetNode",
+   "alternatives": [
+    "GetBoundSphere"
+   ],
+   "instruction": "jmp    DWORD PTR ds:0x56a3a4",
+   "missing": null,
+   "evidence": "RenderTargetNode.methods[0x0054210e].name=GetBoundSphere; table=0x0056f37c slot=7"
+  },
+  {
+   "class": "PAL3VisNode",
+   "vtable_addr": "0x0056f37c",
+   "vtable_index": 0,
+   "slot": 8,
+   "slot_addr": "0x005420de",
+   "name": "GetAABBox",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CScreenModeNode",
+   "alternatives": [
+    "GetAABBox"
+   ],
+   "instruction": "jmp    DWORD PTR ds:0x56a270",
+   "missing": null,
+   "evidence": "CScreenModeNode.methods[0x005420de].name=GetAABBox; table=0x0056f37c slot=8"
+  },
+  {
+   "class": "PAL3VisNode",
+   "vtable_addr": "0x0056f37c",
+   "vtable_index": 0,
+   "slot": 9,
+   "slot_addr": "0x005420d8",
+   "name": "EnableShadow",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CScreenModeNode",
+   "alternatives": [
+    "EnableShadow"
+   ],
+   "instruction": "jmp    DWORD PTR ds:0x56a26c",
+   "missing": null,
+   "evidence": "CScreenModeNode.methods[0x005420d8].name=EnableShadow; table=0x0056f37c slot=9"
+  },
+  {
+   "class": "PAL3VisNode",
+   "vtable_addr": "0x0056f37c",
+   "vtable_index": 0,
+   "slot": 10,
+   "slot_addr": "0x0055434f",
+   "name": null,
+   "grade": "C",
+   "basis": "no_named_method_at_addr",
+   "source_class": null,
+   "alternatives": [],
+   "instruction": "push   0x19",
+   "missing": "crt_error_stub",
+   "evidence": "0x55434f: push 0x19; call 0x555172; pop ecx; ret; 0x555172: cmp ds:0x1895320,1 / call 0x55acd4 / push 0xff / call ds:0x60aca0 (CRT error path)"
+  },
+  {
+   "class": "PAL3VisNode",
+   "vtable_addr": "0x0056f37c",
+   "vtable_index": 0,
+   "slot": 11,
+   "slot_addr": "0x0055434f",
+   "name": null,
+   "grade": "C",
+   "basis": "no_named_method_at_addr",
+   "source_class": null,
+   "alternatives": [],
+   "instruction": "push   0x19",
+   "missing": "crt_error_stub",
+   "evidence": "0x55434f: push 0x19; call 0x555172; pop ecx; ret; 0x555172: cmp ds:0x1895320,1 / call 0x55acd4 / push 0xff / call ds:0x60aca0 (CRT error path)"
+  },
+  {
+   "class": "PalScript",
+   "vtable_addr": "0x0056ac4c",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056ac4c slot=0"
+  },
+  {
+   "class": "PalScript",
+   "vtable_addr": "0x0056ac4c",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056ac4c slot=4"
+  },
+  {
+   "class": "PalScript",
+   "vtable_addr": "0x0056ac4c",
+   "vtable_index": 0,
+   "slot": 6,
+   "slot_addr": "0x00445d10",
+   "name": "OnMessage",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "OnMessage"
+   ],
+   "instruction": "xor    eax,eax",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445d10].name=OnMessage; table=0x0056ac4c slot=6"
+  },
+  {
+   "class": "PropUI",
+   "vtable_addr": "0x0056b688",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056b688 slot=0"
+  },
+  {
+   "class": "PropUI",
+   "vtable_addr": "0x0056b688",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056b688 slot=4"
+  },
+  {
+   "class": "RenderTarget",
+   "vtable_addr": "0x0056c590",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056c590 slot=0"
+  },
+  {
+   "class": "RenderTarget",
+   "vtable_addr": "0x0056c590",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056c590 slot=4"
+  },
+  {
+   "class": "RenderTarget3",
+   "vtable_addr": "0x0056f36c",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x0055434f",
+   "name": null,
+   "grade": "C",
+   "basis": "no_named_method_at_addr",
+   "source_class": null,
+   "alternatives": [],
+   "instruction": "push   0x19",
+   "missing": "crt_error_stub",
+   "evidence": "0x55434f: push 0x19; call 0x555172; pop ecx; ret; 0x555172: cmp ds:0x1895320,1 / call 0x55acd4 / push 0xff / call ds:0x60aca0 (CRT error path)"
+  },
+  {
+   "class": "RenderTarget3",
+   "vtable_addr": "0x0056f36c",
+   "vtable_index": 0,
+   "slot": 1,
+   "slot_addr": "0x0055434f",
+   "name": null,
+   "grade": "C",
+   "basis": "no_named_method_at_addr",
+   "source_class": null,
+   "alternatives": [],
+   "instruction": "push   0x19",
+   "missing": "crt_error_stub",
+   "evidence": "0x55434f: push 0x19; call 0x555172; pop ecx; ret; 0x555172: cmp ds:0x1895320,1 / call 0x55acd4 / push 0xff / call ds:0x60aca0 (CRT error path)"
+  },
+  {
+   "class": "RenderTargetNode",
+   "vtable_addr": "0x0056f4b0",
+   "vtable_index": 0,
+   "slot": 1,
+   "slot_addr": "0x004b7f70",
+   "name": "nullsub",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CEffGroupNode",
+   "alternatives": [
+    "nullsub"
+   ],
+   "instruction": "ret    0x4",
+   "missing": null,
+   "evidence": "CEffGroupNode.methods[0x004b7f70].name=nullsub; table=0x0056f4b0 slot=1"
+  },
+  {
+   "class": "RenderTargetNode",
+   "vtable_addr": "0x0056f4b0",
+   "vtable_index": 0,
+   "slot": 2,
+   "slot_addr": "0x00542102",
+   "name": null,
+   "grade": "C",
+   "basis": "no_named_method_at_addr",
+   "source_class": null,
+   "alternatives": [],
+   "instruction": "jmp    DWORD PTR ds:0x56a288",
+   "missing": "iat_import_jump",
+   "evidence": "0x00542102: jmp DWORD PTR ds:0x56a288 (IAT import jump)"
+  },
+  {
+   "class": "RenderTargetNode",
+   "vtable_addr": "0x0056f4b0",
+   "vtable_index": 0,
+   "slot": 3,
+   "slot_addr": "0x004b7f70",
+   "name": "nullsub",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CEffGroupNode",
+   "alternatives": [
+    "nullsub"
+   ],
+   "instruction": "ret    0x4",
+   "missing": null,
+   "evidence": "CEffGroupNode.methods[0x004b7f70].name=nullsub; table=0x0056f4b0 slot=3"
+  },
+  {
+   "class": "RenderTargetNode",
+   "vtable_addr": "0x0056f4b0",
+   "vtable_index": 0,
+   "slot": 8,
+   "slot_addr": "0x005420de",
+   "name": "GetAABBox",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CScreenModeNode",
+   "alternatives": [
+    "GetAABBox"
+   ],
+   "instruction": "jmp    DWORD PTR ds:0x56a270",
+   "missing": null,
+   "evidence": "CScreenModeNode.methods[0x005420de].name=GetAABBox; table=0x0056f4b0 slot=8"
+  },
+  {
+   "class": "RenderTargetNode",
+   "vtable_addr": "0x0056f4b0",
+   "vtable_index": 0,
+   "slot": 9,
+   "slot_addr": "0x005420d8",
+   "name": "EnableShadow",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CScreenModeNode",
+   "alternatives": [
+    "EnableShadow"
+   ],
+   "instruction": "jmp    DWORD PTR ds:0x56a26c",
+   "missing": null,
+   "evidence": "CScreenModeNode.methods[0x005420d8].name=EnableShadow; table=0x0056f4b0 slot=9"
+  },
+  {
+   "class": "Role",
+   "vtable_addr": "0x0056a9bc",
+   "vtable_index": 1,
+   "slot": 0,
+   "slot_addr": "0x00411bd0",
+   "name": "~Role",
+   "grade": "A",
+   "basis": "same_class",
+   "source_class": "Role",
+   "alternatives": [
+    "~Role"
+   ],
+   "instruction": "push   esi",
+   "missing": null,
+   "evidence": "Role.methods[0x00411bd0].name=~Role; table=0x0056a9bc slot=0"
+  },
+  {
+   "class": "Role",
+   "vtable_addr": "0x0056a9bc",
+   "vtable_index": 1,
+   "slot": 1,
+   "slot_addr": "0x00411bb0",
+   "name": "~Role",
+   "grade": "A",
+   "basis": "same_class",
+   "source_class": "Role",
+   "alternatives": [
+    "slot_unk_1bb0",
+    "~Role"
+   ],
+   "instruction": "mov    al,BYTE PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "Role.methods[0x00411bb0].name=~Role; table=0x0056a9bc slot=1"
+  },
+  {
+   "class": "Role",
+   "vtable_addr": "0x0056a9bc",
+   "vtable_index": 1,
+   "slot": 2,
+   "slot_addr": "0x0055434f",
+   "name": null,
+   "grade": "C",
+   "basis": "no_named_method_at_addr",
+   "source_class": null,
+   "alternatives": [],
+   "instruction": "push   0x19",
+   "missing": "crt_error_stub",
+   "evidence": "0x55434f: push 0x19; call 0x555172; pop ecx; ret; 0x555172: cmp ds:0x1895320,1 / call 0x55acd4 / push 0xff / call ds:0x60aca0 (CRT error path)"
+  },
+  {
+   "class": "Role",
+   "vtable_addr": "0x0056a9bc",
+   "vtable_index": 1,
+   "slot": 4,
+   "slot_addr": "0x00411b80",
+   "name": "~Role",
+   "grade": "A",
+   "basis": "same_class",
+   "source_class": "Role",
+   "alternatives": [
+    "slot_unk_1b80",
+    "~Role"
+   ],
+   "instruction": "mov    al,BYTE PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "Role.methods[0x00411b80].name=~Role; table=0x0056a9bc slot=4"
+  },
+  {
+   "class": "Role",
+   "vtable_addr": "0x0056a9c0",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00411bb0",
+   "name": "~Role",
+   "grade": "A",
+   "basis": "same_class",
+   "source_class": "Role",
+   "alternatives": [
+    "slot_unk_1bb0",
+    "~Role"
+   ],
+   "instruction": "mov    al,BYTE PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "Role.methods[0x00411bb0].name=~Role; table=0x0056a9c0 slot=0"
+  },
+  {
+   "class": "Role",
+   "vtable_addr": "0x0056a9c0",
+   "vtable_index": 0,
+   "slot": 1,
+   "slot_addr": "0x0055434f",
+   "name": null,
+   "grade": "C",
+   "basis": "no_named_method_at_addr",
+   "source_class": null,
+   "alternatives": [],
+   "instruction": "push   0x19",
+   "missing": "crt_error_stub",
+   "evidence": "0x55434f: push 0x19; call 0x555172; pop ecx; ret; 0x555172: cmp ds:0x1895320,1 / call 0x55acd4 / push 0xff / call ds:0x60aca0 (CRT error path)"
+  },
+  {
+   "class": "Role",
+   "vtable_addr": "0x0056a9c0",
+   "vtable_index": 0,
+   "slot": 3,
+   "slot_addr": "0x00411b80",
+   "name": "~Role",
+   "grade": "A",
+   "basis": "same_class",
+   "source_class": "Role",
+   "alternatives": [
+    "slot_unk_1b80",
+    "~Role"
+   ],
+   "instruction": "mov    al,BYTE PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "Role.methods[0x00411b80].name=~Role; table=0x0056a9c0 slot=3"
+  },
+  {
+   "class": "Role",
+   "vtable_addr": "0x0056a9cc",
+   "vtable_index": 2,
+   "slot": 0,
+   "slot_addr": "0x00411b80",
+   "name": "~Role",
+   "grade": "A",
+   "basis": "same_class",
+   "source_class": "Role",
+   "alternatives": [
+    "slot_unk_1b80",
+    "~Role"
+   ],
+   "instruction": "mov    al,BYTE PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "Role.methods[0x00411b80].name=~Role; table=0x0056a9cc slot=0"
+  },
+  {
+   "class": "RoleAtt",
+   "vtable_addr": "0x0056b140",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00451800",
+   "name": "dtor_thunk",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "UISceneMap",
+   "alternatives": [
+    "dtor_thunk"
+   ],
+   "instruction": "sub    ecx,0x48",
+   "missing": null,
+   "evidence": "UISceneMap.methods[0x00451800].name=dtor_thunk; table=0x0056b140 slot=0"
+  },
+  {
+   "class": "RoleCameraCtrl",
+   "vtable_addr": "0x0056b120",
+   "vtable_index": 0,
+   "slot": 1,
+   "slot_addr": "0x00445cd0",
+   "name": "Render",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Render"
+   ],
+   "instruction": "push   esi",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445cd0].name=Render; table=0x0056b120 slot=1"
+  },
+  {
+   "class": "RoleCameraCtrl",
+   "vtable_addr": "0x0056b120",
+   "vtable_index": 0,
+   "slot": 3,
+   "slot_addr": "0x00445c10",
+   "name": "HideAll",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "HideAll"
+   ],
+   "instruction": "push   esi",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445c10].name=HideAll; table=0x0056b120 slot=3"
+  },
+  {
+   "class": "RoleCameraCtrl",
+   "vtable_addr": "0x0056b120",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056b120 slot=4"
+  },
+  {
+   "class": "SaleUI",
+   "vtable_addr": "0x0056b5cc",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056b5cc slot=0"
+  },
+  {
+   "class": "SaleUI",
+   "vtable_addr": "0x0056b5cc",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056b5cc slot=4"
+  },
+  {
+   "class": "SceneObj",
+   "vtable_addr": "0x0056b200",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056b200 slot=0"
+  },
+  {
+   "class": "SceneObj",
+   "vtable_addr": "0x0056b200",
+   "vtable_index": 0,
+   "slot": 2,
+   "slot_addr": "0x00445c60",
+   "name": "Update",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Update"
+   ],
+   "instruction": "push   ebx",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445c60].name=Update; table=0x0056b200 slot=2"
+  },
+  {
+   "class": "SceneObj",
+   "vtable_addr": "0x0056b200",
+   "vtable_index": 0,
+   "slot": 3,
+   "slot_addr": "0x00445c10",
+   "name": "HideAll",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "HideAll"
+   ],
+   "instruction": "push   esi",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445c10].name=HideAll; table=0x0056b200 slot=3"
+  },
+  {
+   "class": "SceneObj",
+   "vtable_addr": "0x0056b200",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056b200 slot=4"
+  },
+  {
+   "class": "SceneObj",
+   "vtable_addr": "0x0056b200",
+   "vtable_index": 0,
+   "slot": 6,
+   "slot_addr": "0x00445d10",
+   "name": "OnMessage",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "OnMessage"
+   ],
+   "instruction": "xor    eax,eax",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445d10].name=OnMessage; table=0x0056b200 slot=6"
+  },
+  {
+   "class": "SceneVisNode",
+   "vtable_addr": "0x00570794",
+   "vtable_index": 0,
+   "slot": 2,
+   "slot_addr": "0x00542102",
+   "name": null,
+   "grade": "C",
+   "basis": "no_named_method_at_addr",
+   "source_class": null,
+   "alternatives": [],
+   "instruction": "jmp    DWORD PTR ds:0x56a288",
+   "missing": "iat_import_jump",
+   "evidence": "0x00542102: jmp DWORD PTR ds:0x56a288 (IAT import jump)"
+  },
+  {
+   "class": "SceneVisNode",
+   "vtable_addr": "0x00570794",
+   "vtable_index": 0,
+   "slot": 3,
+   "slot_addr": "0x005420fc",
+   "name": "AttachSelf",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "ParticleVisNode",
+   "alternatives": [
+    "AttachSelf"
+   ],
+   "instruction": "jmp    DWORD PTR ds:0x56a284",
+   "missing": null,
+   "evidence": "ParticleVisNode.methods[0x005420fc].name=AttachSelf; table=0x00570794 slot=3"
+  },
+  {
+   "class": "SceneVisNode",
+   "vtable_addr": "0x00570794",
+   "vtable_index": 0,
+   "slot": 5,
+   "slot_addr": "0x0054211a",
+   "name": "VisUpdate",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "RenderTargetNode",
+   "alternatives": [
+    "VisUpdate"
+   ],
+   "instruction": "jmp    DWORD PTR ds:0x56a3ac",
+   "missing": null,
+   "evidence": "RenderTargetNode.methods[0x0054211a].name=VisUpdate; table=0x00570794 slot=5"
+  },
+  {
+   "class": "SceneVisNode",
+   "vtable_addr": "0x00570794",
+   "vtable_index": 0,
+   "slot": 6,
+   "slot_addr": "0x00542114",
+   "name": null,
+   "grade": "C",
+   "basis": "no_named_method_at_addr",
+   "source_class": null,
+   "alternatives": [],
+   "instruction": "jmp    DWORD PTR ds:0x56a3a8",
+   "missing": "iat_import_jump",
+   "evidence": "0x00542114: jmp DWORD PTR ds:0x56a3a8 (IAT import jump)"
+  },
+  {
+   "class": "SceneVisNode",
+   "vtable_addr": "0x00570794",
+   "vtable_index": 0,
+   "slot": 7,
+   "slot_addr": "0x0054210e",
+   "name": "GetBoundSphere",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "RenderTargetNode",
+   "alternatives": [
+    "GetBoundSphere"
+   ],
+   "instruction": "jmp    DWORD PTR ds:0x56a3a4",
+   "missing": null,
+   "evidence": "RenderTargetNode.methods[0x0054210e].name=GetBoundSphere; table=0x00570794 slot=7"
+  },
+  {
+   "class": "ScreenEffectNode",
+   "vtable_addr": "0x0056f450",
+   "vtable_index": 0,
+   "slot": 2,
+   "slot_addr": "0x00542102",
+   "name": null,
+   "grade": "C",
+   "basis": "no_named_method_at_addr",
+   "source_class": null,
+   "alternatives": [],
+   "instruction": "jmp    DWORD PTR ds:0x56a288",
+   "missing": "iat_import_jump",
+   "evidence": "0x00542102: jmp DWORD PTR ds:0x56a288 (IAT import jump)"
+  },
+  {
+   "class": "ScreenEffectNode",
+   "vtable_addr": "0x0056f450",
+   "vtable_index": 0,
+   "slot": 5,
+   "slot_addr": "0x0054211a",
+   "name": "VisUpdate",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "RenderTargetNode",
+   "alternatives": [
+    "VisUpdate"
+   ],
+   "instruction": "jmp    DWORD PTR ds:0x56a3ac",
+   "missing": null,
+   "evidence": "RenderTargetNode.methods[0x0054211a].name=VisUpdate; table=0x0056f450 slot=5"
+  },
+  {
+   "class": "ScreenEffectNode",
+   "vtable_addr": "0x0056f450",
+   "vtable_index": 0,
+   "slot": 6,
+   "slot_addr": "0x00542114",
+   "name": null,
+   "grade": "C",
+   "basis": "no_named_method_at_addr",
+   "source_class": null,
+   "alternatives": [],
+   "instruction": "jmp    DWORD PTR ds:0x56a3a8",
+   "missing": "iat_import_jump",
+   "evidence": "0x00542114: jmp DWORD PTR ds:0x56a3a8 (IAT import jump)"
+  },
+  {
+   "class": "ScreenEffectNode",
+   "vtable_addr": "0x0056f450",
+   "vtable_index": 0,
+   "slot": 7,
+   "slot_addr": "0x0054210e",
+   "name": "GetBoundSphere",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "RenderTargetNode",
+   "alternatives": [
+    "GetBoundSphere"
+   ],
+   "instruction": "jmp    DWORD PTR ds:0x56a3a4",
+   "missing": null,
+   "evidence": "RenderTargetNode.methods[0x0054210e].name=GetBoundSphere; table=0x0056f450 slot=7"
+  },
+  {
+   "class": "ScreenEffectNode",
+   "vtable_addr": "0x0056f450",
+   "vtable_index": 0,
+   "slot": 8,
+   "slot_addr": "0x005420de",
+   "name": "GetAABBox",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CScreenModeNode",
+   "alternatives": [
+    "GetAABBox"
+   ],
+   "instruction": "jmp    DWORD PTR ds:0x56a270",
+   "missing": null,
+   "evidence": "CScreenModeNode.methods[0x005420de].name=GetAABBox; table=0x0056f450 slot=8"
+  },
+  {
+   "class": "ScreenEffectNode",
+   "vtable_addr": "0x0056f450",
+   "vtable_index": 0,
+   "slot": 9,
+   "slot_addr": "0x005420d8",
+   "name": "EnableShadow",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CScreenModeNode",
+   "alternatives": [
+    "EnableShadow"
+   ],
+   "instruction": "jmp    DWORD PTR ds:0x56a26c",
+   "missing": null,
+   "evidence": "CScreenModeNode.methods[0x005420d8].name=EnableShadow; table=0x0056f450 slot=9"
+  },
+  {
+   "class": "ScreenEffectNode",
+   "vtable_addr": "0x0056f450",
+   "vtable_index": 0,
+   "slot": 13,
+   "slot_addr": "0x004b7f70",
+   "name": "nullsub",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CEffGroupNode",
+   "alternatives": [
+    "nullsub"
+   ],
+   "instruction": "ret    0x4",
+   "missing": null,
+   "evidence": "CEffGroupNode.methods[0x004b7f70].name=nullsub; table=0x0056f450 slot=13"
+  },
+  {
+   "class": "ScriptObj",
+   "vtable_addr": "0x0056a9bc",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00411bd0",
+   "name": "~Role",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "Role",
+   "alternatives": [
+    "~Role"
+   ],
+   "instruction": "push   esi",
+   "missing": null,
+   "evidence": "Role.methods[0x00411bd0].name=~Role; table=0x0056a9bc slot=0"
+  },
+  {
+   "class": "ScriptObj",
+   "vtable_addr": "0x0056a9bc",
+   "vtable_index": 0,
+   "slot": 1,
+   "slot_addr": "0x00411bb0",
+   "name": "slot_unk_1bb0",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "Object",
+   "alternatives": [
+    "slot_unk_1bb0",
+    "~Role"
+   ],
+   "instruction": "mov    al,BYTE PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "Object.methods[0x00411bb0].name=slot_unk_1bb0; table=0x0056a9bc slot=1"
+  },
+  {
+   "class": "ScriptObj",
+   "vtable_addr": "0x0056a9bc",
+   "vtable_index": 0,
+   "slot": 2,
+   "slot_addr": "0x0055434f",
+   "name": null,
+   "grade": "C",
+   "basis": "no_named_method_at_addr",
+   "source_class": null,
+   "alternatives": [],
+   "instruction": "push   0x19",
+   "missing": "crt_error_stub",
+   "evidence": "0x55434f: push 0x19; call 0x555172; pop ecx; ret; 0x555172: cmp ds:0x1895320,1 / call 0x55acd4 / push 0xff / call ds:0x60aca0 (CRT error path)"
+  },
+  {
+   "class": "ScriptObj",
+   "vtable_addr": "0x0056a9bc",
+   "vtable_index": 0,
+   "slot": 3,
+   "slot_addr": "0x004af760",
+   "name": "UpdateFrame",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "PalScriptWaitObj",
+   "alternatives": [
+    "UpdateFrame"
+   ],
+   "instruction": "ret    0x4",
+   "missing": null,
+   "evidence": "PalScriptWaitObj.methods[0x004af760].name=UpdateFrame; table=0x0056a9bc slot=3"
+  },
+  {
+   "class": "ScriptObj",
+   "vtable_addr": "0x0056a9bc",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00411b80",
+   "name": "slot_unk_1b80",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "Object",
+   "alternatives": [
+    "slot_unk_1b80",
+    "~Role"
+   ],
+   "instruction": "mov    al,BYTE PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "Object.methods[0x00411b80].name=slot_unk_1b80; table=0x0056a9bc slot=4"
+  },
+  {
+   "class": "StateUI",
+   "vtable_addr": "0x0056ba30",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056ba30 slot=0"
+  },
+  {
+   "class": "StateUI",
+   "vtable_addr": "0x0056ba30",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056ba30 slot=4"
+  },
+  {
+   "class": "TaskBookUI",
+   "vtable_addr": "0x0056b274",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056b274 slot=0"
+  },
+  {
+   "class": "TaskBookUI",
+   "vtable_addr": "0x0056b274",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056b274 slot=4"
+  },
+  {
+   "class": "TextureLib",
+   "vtable_addr": "0x00570a58",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x0055434f",
+   "name": null,
+   "grade": "C",
+   "basis": "no_named_method_at_addr",
+   "source_class": null,
+   "alternatives": [],
+   "instruction": "push   0x19",
+   "missing": "crt_error_stub",
+   "evidence": "0x55434f: push 0x19; call 0x555172; pop ecx; ret; 0x555172: cmp ds:0x1895320,1 / call 0x55acd4 / push 0xff / call ds:0x60aca0 (CRT error path)"
+  },
+  {
+   "class": "UI3DCtrl",
+   "vtable_addr": "0x0056acfc",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056acfc slot=0"
+  },
+  {
+   "class": "UI3DCtrl",
+   "vtable_addr": "0x0056acfc",
+   "vtable_index": 0,
+   "slot": 2,
+   "slot_addr": "0x00445c60",
+   "name": "Update",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Update"
+   ],
+   "instruction": "push   ebx",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445c60].name=Update; table=0x0056acfc slot=2"
+  },
+  {
+   "class": "UI3DCtrl",
+   "vtable_addr": "0x0056acfc",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056acfc slot=4"
+  },
+  {
+   "class": "UI3DCtrl",
+   "vtable_addr": "0x0056acfc",
+   "vtable_index": 0,
+   "slot": 6,
+   "slot_addr": "0x00445d10",
+   "name": "OnMessage",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "OnMessage"
+   ],
+   "instruction": "xor    eax,eax",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445d10].name=OnMessage; table=0x0056acfc slot=6"
+  },
+  {
+   "class": "UI3DModelNode",
+   "vtable_addr": "0x0056f404",
+   "vtable_index": 0,
+   "slot": 2,
+   "slot_addr": "0x00542102",
+   "name": null,
+   "grade": "C",
+   "basis": "no_named_method_at_addr",
+   "source_class": null,
+   "alternatives": [],
+   "instruction": "jmp    DWORD PTR ds:0x56a288",
+   "missing": "iat_import_jump",
+   "evidence": "0x00542102: jmp DWORD PTR ds:0x56a288 (IAT import jump)"
+  },
+  {
+   "class": "UI3DModelNode",
+   "vtable_addr": "0x0056f404",
+   "vtable_index": 0,
+   "slot": 5,
+   "slot_addr": "0x0054211a",
+   "name": "VisUpdate",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "RenderTargetNode",
+   "alternatives": [
+    "VisUpdate"
+   ],
+   "instruction": "jmp    DWORD PTR ds:0x56a3ac",
+   "missing": null,
+   "evidence": "RenderTargetNode.methods[0x0054211a].name=VisUpdate; table=0x0056f404 slot=5"
+  },
+  {
+   "class": "UI3DModelNode",
+   "vtable_addr": "0x0056f404",
+   "vtable_index": 0,
+   "slot": 6,
+   "slot_addr": "0x00542114",
+   "name": null,
+   "grade": "C",
+   "basis": "no_named_method_at_addr",
+   "source_class": null,
+   "alternatives": [],
+   "instruction": "jmp    DWORD PTR ds:0x56a3a8",
+   "missing": "iat_import_jump",
+   "evidence": "0x00542114: jmp DWORD PTR ds:0x56a3a8 (IAT import jump)"
+  },
+  {
+   "class": "UI3DModelNode",
+   "vtable_addr": "0x0056f404",
+   "vtable_index": 0,
+   "slot": 7,
+   "slot_addr": "0x0054210e",
+   "name": "GetBoundSphere",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "RenderTargetNode",
+   "alternatives": [
+    "GetBoundSphere"
+   ],
+   "instruction": "jmp    DWORD PTR ds:0x56a3a4",
+   "missing": null,
+   "evidence": "RenderTargetNode.methods[0x0054210e].name=GetBoundSphere; table=0x0056f404 slot=7"
+  },
+  {
+   "class": "UI3DModelNode",
+   "vtable_addr": "0x0056f404",
+   "vtable_index": 0,
+   "slot": 8,
+   "slot_addr": "0x005420de",
+   "name": "GetAABBox",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CScreenModeNode",
+   "alternatives": [
+    "GetAABBox"
+   ],
+   "instruction": "jmp    DWORD PTR ds:0x56a270",
+   "missing": null,
+   "evidence": "CScreenModeNode.methods[0x005420de].name=GetAABBox; table=0x0056f404 slot=8"
+  },
+  {
+   "class": "UI3DModelNode",
+   "vtable_addr": "0x0056f404",
+   "vtable_index": 0,
+   "slot": 9,
+   "slot_addr": "0x005420d8",
+   "name": "EnableShadow",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CScreenModeNode",
+   "alternatives": [
+    "EnableShadow"
+   ],
+   "instruction": "jmp    DWORD PTR ds:0x56a26c",
+   "missing": null,
+   "evidence": "CScreenModeNode.methods[0x005420d8].name=EnableShadow; table=0x0056f404 slot=9"
+  },
+  {
+   "class": "UI3DModelNode",
+   "vtable_addr": "0x0056f404",
+   "vtable_index": 0,
+   "slot": 13,
+   "slot_addr": "0x004b7f70",
+   "name": "nullsub",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CEffGroupNode",
+   "alternatives": [
+    "nullsub"
+   ],
+   "instruction": "ret    0x4",
+   "missing": null,
+   "evidence": "CEffGroupNode.methods[0x004b7f70].name=nullsub; table=0x0056f404 slot=13"
+  },
+  {
+   "class": "UIAnimateCtrlEX",
+   "vtable_addr": "0x0056b1dc",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056b1dc slot=0"
+  },
+  {
+   "class": "UIAnimateCtrlEX",
+   "vtable_addr": "0x0056b1dc",
+   "vtable_index": 0,
+   "slot": 3,
+   "slot_addr": "0x00445c10",
+   "name": "HideAll",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "HideAll"
+   ],
+   "instruction": "push   esi",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445c10].name=HideAll; table=0x0056b1dc slot=3"
+  },
+  {
+   "class": "UIAnimateCtrlEX",
+   "vtable_addr": "0x0056b1dc",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056b1dc slot=4"
+  },
+  {
+   "class": "UIButton",
+   "vtable_addr": "0x0056ad64",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056ad64 slot=0"
+  },
+  {
+   "class": "UIButton",
+   "vtable_addr": "0x0056ad64",
+   "vtable_index": 0,
+   "slot": 6,
+   "slot_addr": "0x00445d10",
+   "name": "OnMessage",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "OnMessage"
+   ],
+   "instruction": "xor    eax,eax",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445d10].name=OnMessage; table=0x0056ad64 slot=6"
+  },
+  {
+   "class": "UICoverFrm",
+   "vtable_addr": "0x005706ec",
+   "vtable_index": 1,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x005706ec slot=0"
+  },
+  {
+   "class": "UICoverFrm",
+   "vtable_addr": "0x005706ec",
+   "vtable_index": 1,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x005706ec slot=4"
+  },
+  {
+   "class": "UICoverFrm",
+   "vtable_addr": "0x00570830",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x00570830 slot=0"
+  },
+  {
+   "class": "UICoverFrm",
+   "vtable_addr": "0x00570830",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x00570830 slot=4"
+  },
+  {
+   "class": "UIEmote",
+   "vtable_addr": "0x0056b044",
+   "vtable_index": 0,
+   "slot": 3,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056b044 slot=3"
+  },
+  {
+   "class": "UIEmote",
+   "vtable_addr": "0x0056b044",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445cd0",
+   "name": "Render",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Render"
+   ],
+   "instruction": "push   esi",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445cd0].name=Render; table=0x0056b044 slot=4"
+  },
+  {
+   "class": "UIEmote",
+   "vtable_addr": "0x0056b044",
+   "vtable_index": 0,
+   "slot": 6,
+   "slot_addr": "0x00445c10",
+   "name": "HideAll",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "HideAll"
+   ],
+   "instruction": "push   esi",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445c10].name=HideAll; table=0x0056b044 slot=6"
+  },
+  {
+   "class": "UIEmote",
+   "vtable_addr": "0x0056b044",
+   "vtable_index": 0,
+   "slot": 7,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056b044 slot=7"
+  },
+  {
+   "class": "UIEmote",
+   "vtable_addr": "0x0056b044",
+   "vtable_index": 0,
+   "slot": 9,
+   "slot_addr": "0x00445d10",
+   "name": "OnMessage",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "OnMessage"
+   ],
+   "instruction": "xor    eax,eax",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445d10].name=OnMessage; table=0x0056b044 slot=9"
+  },
+  {
+   "class": "UIFrameContainer",
+   "vtable_addr": "0x0056add0",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056add0 slot=0"
+  },
+  {
+   "class": "UIFrameContainer",
+   "vtable_addr": "0x0056add0",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056add0 slot=4"
+  },
+  {
+   "class": "UIFrameContainer",
+   "vtable_addr": "0x0056add0",
+   "vtable_index": 0,
+   "slot": 6,
+   "slot_addr": "0x00445d10",
+   "name": "OnMessage",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "OnMessage"
+   ],
+   "instruction": "xor    eax,eax",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445d10].name=OnMessage; table=0x0056add0 slot=6"
+  },
+  {
+   "class": "UIFrameWnd",
+   "vtable_addr": "0x0056acb8",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056acb8 slot=0"
+  },
+  {
+   "class": "UIFrameWnd",
+   "vtable_addr": "0x0056acb8",
+   "vtable_index": 0,
+   "slot": 1,
+   "slot_addr": "0x00445cd0",
+   "name": "Render",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Render"
+   ],
+   "instruction": "push   esi",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445cd0].name=Render; table=0x0056acb8 slot=1"
+  },
+  {
+   "class": "UIFrameWnd",
+   "vtable_addr": "0x0056acb8",
+   "vtable_index": 0,
+   "slot": 3,
+   "slot_addr": "0x00445c10",
+   "name": "HideAll",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "HideAll"
+   ],
+   "instruction": "push   esi",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445c10].name=HideAll; table=0x0056acb8 slot=3"
+  },
+  {
+   "class": "UIFrameWnd",
+   "vtable_addr": "0x0056acb8",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056acb8 slot=4"
+  },
+  {
+   "class": "UIFrameWnd",
+   "vtable_addr": "0x0056acb8",
+   "vtable_index": 0,
+   "slot": 6,
+   "slot_addr": "0x00445d10",
+   "name": "OnMessage",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "OnMessage"
+   ],
+   "instruction": "xor    eax,eax",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445d10].name=OnMessage; table=0x0056acb8 slot=6"
+  },
+  {
+   "class": "UIListBox",
+   "vtable_addr": "0x0056ad20",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056ad20 slot=0"
+  },
+  {
+   "class": "UIListBox",
+   "vtable_addr": "0x0056ad20",
+   "vtable_index": 0,
+   "slot": 2,
+   "slot_addr": "0x00445c60",
+   "name": "Update",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Update"
+   ],
+   "instruction": "push   ebx",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445c60].name=Update; table=0x0056ad20 slot=2"
+  },
+  {
+   "class": "UIListBox",
+   "vtable_addr": "0x0056ad20",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056ad20 slot=4"
+  },
+  {
+   "class": "UIListBox",
+   "vtable_addr": "0x0056ad20",
+   "vtable_index": 0,
+   "slot": 6,
+   "slot_addr": "0x00445d10",
+   "name": "OnMessage",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "OnMessage"
+   ],
+   "instruction": "xor    eax,eax",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445d10].name=OnMessage; table=0x0056ad20 slot=6"
+  },
+  {
+   "class": "UILoadingFrm",
+   "vtable_addr": "0x0056b100",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056b100 slot=0"
+  },
+  {
+   "class": "UILoadingFrm",
+   "vtable_addr": "0x0056b100",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056b100 slot=4"
+  },
+  {
+   "class": "UIMap",
+   "vtable_addr": "0x0056adac",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056adac slot=0"
+  },
+  {
+   "class": "UIMap",
+   "vtable_addr": "0x0056adac",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056adac slot=4"
+  },
+  {
+   "class": "UIProgressBar",
+   "vtable_addr": "0x0056ac20",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056ac20 slot=0"
+  },
+  {
+   "class": "UIProgressBar",
+   "vtable_addr": "0x0056ac20",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056ac20 slot=4"
+  },
+  {
+   "class": "UIProgressBar",
+   "vtable_addr": "0x0056ac20",
+   "vtable_index": 0,
+   "slot": 6,
+   "slot_addr": "0x00445d10",
+   "name": "OnMessage",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "OnMessage"
+   ],
+   "instruction": "xor    eax,eax",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445d10].name=OnMessage; table=0x0056ac20 slot=6"
+  },
+  {
+   "class": "UIPushButton",
+   "vtable_addr": "0x0056ad88",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056ad88 slot=0"
+  },
+  {
+   "class": "UIPushButton",
+   "vtable_addr": "0x0056ad88",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056ad88 slot=4"
+  },
+  {
+   "class": "UIPushButton",
+   "vtable_addr": "0x0056ad88",
+   "vtable_index": 0,
+   "slot": 6,
+   "slot_addr": "0x00445d10",
+   "name": "OnMessage",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "OnMessage"
+   ],
+   "instruction": "xor    eax,eax",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445d10].name=OnMessage; table=0x0056ad88 slot=6"
+  },
+  {
+   "class": "UIRoleDialog",
+   "vtable_addr": "0x0056e190",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056e190 slot=0"
+  },
+  {
+   "class": "UIRoleDialog",
+   "vtable_addr": "0x0056e190",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056e190 slot=4"
+  },
+  {
+   "class": "UIRoleSelectDialog",
+   "vtable_addr": "0x0057076c",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0057076c slot=0"
+  },
+  {
+   "class": "UIRoleSelectDialog",
+   "vtable_addr": "0x0057076c",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0057076c slot=4"
+  },
+  {
+   "class": "UIScene",
+   "vtable_addr": "0x0056acb8",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056acb8 slot=0"
+  },
+  {
+   "class": "UIScene",
+   "vtable_addr": "0x0056acb8",
+   "vtable_index": 0,
+   "slot": 1,
+   "slot_addr": "0x00445cd0",
+   "name": "Render",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Render"
+   ],
+   "instruction": "push   esi",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445cd0].name=Render; table=0x0056acb8 slot=1"
+  },
+  {
+   "class": "UIScene",
+   "vtable_addr": "0x0056acb8",
+   "vtable_index": 0,
+   "slot": 3,
+   "slot_addr": "0x00445c10",
+   "name": "HideAll",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "HideAll"
+   ],
+   "instruction": "push   esi",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445c10].name=HideAll; table=0x0056acb8 slot=3"
+  },
+  {
+   "class": "UIScene",
+   "vtable_addr": "0x0056acb8",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056acb8 slot=4"
+  },
+  {
+   "class": "UIScene",
+   "vtable_addr": "0x0056acb8",
+   "vtable_index": 0,
+   "slot": 6,
+   "slot_addr": "0x00445d10",
+   "name": "OnMessage",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "OnMessage"
+   ],
+   "instruction": "xor    eax,eax",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445d10].name=OnMessage; table=0x0056acb8 slot=6"
+  },
+  {
+   "class": "UISceneFrm",
+   "vtable_addr": "0x0056b394",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056b394 slot=0"
+  },
+  {
+   "class": "UISceneFrm",
+   "vtable_addr": "0x0056b394",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056b394 slot=4"
+  },
+  {
+   "class": "UISceneMap",
+   "vtable_addr": "0x0056b0b4",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056b0b4 slot=0"
+  },
+  {
+   "class": "UISceneMap",
+   "vtable_addr": "0x0056b0b4",
+   "vtable_index": 0,
+   "slot": 3,
+   "slot_addr": "0x00408bd0",
+   "name": "~CCBSystem",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "CCBSystem",
+   "alternatives": [
+    "~CCBSystem"
+   ],
+   "instruction": "ret",
+   "missing": null,
+   "evidence": "CCBSystem.methods[0x00408bd0].name=~CCBSystem; table=0x0056b0b4 slot=3"
+  },
+  {
+   "class": "UISceneMap",
+   "vtable_addr": "0x0056b0b4",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056b0b4 slot=4"
+  },
+  {
+   "class": "UISceneMap",
+   "vtable_addr": "0x0056b0b4",
+   "vtable_index": 0,
+   "slot": 6,
+   "slot_addr": "0x00445d10",
+   "name": "OnMessage",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "OnMessage"
+   ],
+   "instruction": "xor    eax,eax",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445d10].name=OnMessage; table=0x0056b0b4 slot=6"
+  },
+  {
+   "class": "UIScenePanel",
+   "vtable_addr": "0x0056b018",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056b018 slot=0"
+  },
+  {
+   "class": "UIScenePanel",
+   "vtable_addr": "0x0056b018",
+   "vtable_index": 0,
+   "slot": 3,
+   "slot_addr": "0x0043ab00",
+   "name": "Destroy",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "UICaption",
+   "alternatives": [
+    "Destroy"
+   ],
+   "instruction": "push   esi",
+   "missing": null,
+   "evidence": "UICaption.methods[0x0043ab00].name=Destroy; table=0x0056b018 slot=3"
+  },
+  {
+   "class": "UIScenePanel",
+   "vtable_addr": "0x0056b018",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056b018 slot=4"
+  },
+  {
+   "class": "UITextArea",
+   "vtable_addr": "0x0056aea4",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056aea4 slot=4"
+  },
+  {
+   "class": "UITextArea",
+   "vtable_addr": "0x0056aea4",
+   "vtable_index": 0,
+   "slot": 6,
+   "slot_addr": "0x00445d10",
+   "name": "OnMessage",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "OnMessage"
+   ],
+   "instruction": "xor    eax,eax",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445d10].name=OnMessage; table=0x0056aea4 slot=6"
+  },
+  {
+   "class": "UITitle",
+   "vtable_addr": "0x0056afd4",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056afd4 slot=0"
+  },
+  {
+   "class": "UITitle",
+   "vtable_addr": "0x0056afd4",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056afd4 slot=4"
+  },
+  {
+   "class": "UITitle_ArcSave",
+   "vtable_addr": "0x0056b850",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056b850 slot=0"
+  },
+  {
+   "class": "UITitle_ArcSave",
+   "vtable_addr": "0x0056b850",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056b850 slot=4"
+  },
+  {
+   "class": "UITitle_BBTY",
+   "vtable_addr": "0x0056b19c",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056b19c slot=0"
+  },
+  {
+   "class": "UITitle_BBTY",
+   "vtable_addr": "0x0056b19c",
+   "vtable_index": 0,
+   "slot": 1,
+   "slot_addr": "0x00445cd0",
+   "name": "Render",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Render"
+   ],
+   "instruction": "push   esi",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445cd0].name=Render; table=0x0056b19c slot=1"
+  },
+  {
+   "class": "UITitle_BBTY",
+   "vtable_addr": "0x0056b19c",
+   "vtable_index": 0,
+   "slot": 3,
+   "slot_addr": "0x00445c10",
+   "name": "HideAll",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "HideAll"
+   ],
+   "instruction": "push   esi",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445c10].name=HideAll; table=0x0056b19c slot=3"
+  },
+  {
+   "class": "UITitle_BBTY",
+   "vtable_addr": "0x0056b19c",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056b19c slot=4"
+  },
+  {
+   "class": "UITitle_JDHY",
+   "vtable_addr": "0x0056f33c",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056f33c slot=0"
+  },
+  {
+   "class": "UITitle_JDHY",
+   "vtable_addr": "0x0056f33c",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056f33c slot=4"
+  },
+  {
+   "class": "UITitle_YXXX",
+   "vtable_addr": "0x0056b8a4",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056b8a4 slot=0"
+  },
+  {
+   "class": "UITitle_YXXX",
+   "vtable_addr": "0x0056b8a4",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "A",
+   "basis": "ancestor",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056b8a4 slot=4"
+  },
+  {
+   "class": "gbBinkVideo",
+   "vtable_addr": "0x00570630",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x00570630 slot=0"
+  },
+  {
+   "class": "gbBinkVideo",
+   "vtable_addr": "0x00570630",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x00570630 slot=4"
+  },
+  {
+   "class": "gbLightObj",
+   "vtable_addr": "0x0056ab28",
+   "vtable_index": 1,
+   "slot": 5,
+   "slot_addr": "0x004af760",
+   "name": "UpdateFrame",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "PalScriptWaitObj",
+   "alternatives": [
+    "UpdateFrame"
+   ],
+   "instruction": "ret    0x4",
+   "missing": null,
+   "evidence": "PalScriptWaitObj.methods[0x004af760].name=UpdateFrame; table=0x0056ab28 slot=5"
+  },
+  {
+   "class": "gbLightObj",
+   "vtable_addr": "0x0056ab34",
+   "vtable_index": 2,
+   "slot": 2,
+   "slot_addr": "0x004af760",
+   "name": "UpdateFrame",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "PalScriptWaitObj",
+   "alternatives": [
+    "UpdateFrame"
+   ],
+   "instruction": "ret    0x4",
+   "missing": null,
+   "evidence": "PalScriptWaitObj.methods[0x004af760].name=UpdateFrame; table=0x0056ab34 slot=2"
+  },
+  {
+   "class": "gbLightObj",
+   "vtable_addr": "external",
+   "vtable_index": 0,
+   "slot": 5,
+   "slot_addr": "0x004af760",
+   "name": "UpdateFrame",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "PalScriptWaitObj",
+   "alternatives": [
+    "UpdateFrame"
+   ],
+   "instruction": "ret    0x4",
+   "missing": null,
+   "evidence": "PalScriptWaitObj.methods[0x004af760].name=UpdateFrame; table=external slot=5"
+  },
+  {
+   "class": "scScriptInstance",
+   "vtable_addr": "0x0056b050",
+   "vtable_index": 0,
+   "slot": 0,
+   "slot_addr": "0x00445e70",
+   "name": "ShowClipped",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "ShowClipped"
+   ],
+   "instruction": "mov    eax,DWORD PTR [ecx+0x34]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445e70].name=ShowClipped; table=0x0056b050 slot=0"
+  },
+  {
+   "class": "scScriptInstance",
+   "vtable_addr": "0x0056b050",
+   "vtable_index": 0,
+   "slot": 1,
+   "slot_addr": "0x00445cd0",
+   "name": "Render",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Render"
+   ],
+   "instruction": "push   esi",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445cd0].name=Render; table=0x0056b050 slot=1"
+  },
+  {
+   "class": "scScriptInstance",
+   "vtable_addr": "0x0056b050",
+   "vtable_index": 0,
+   "slot": 3,
+   "slot_addr": "0x00445c10",
+   "name": "HideAll",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "HideAll"
+   ],
+   "instruction": "push   esi",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445c10].name=HideAll; table=0x0056b050 slot=3"
+  },
+  {
+   "class": "scScriptInstance",
+   "vtable_addr": "0x0056b050",
+   "vtable_index": 0,
+   "slot": 4,
+   "slot_addr": "0x00445b90",
+   "name": "Create",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "Create"
+   ],
+   "instruction": "mov    eax,DWORD PTR [esp+0x4]",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445b90].name=Create; table=0x0056b050 slot=4"
+  },
+  {
+   "class": "scScriptInstance",
+   "vtable_addr": "0x0056b050",
+   "vtable_index": 0,
+   "slot": 6,
+   "slot_addr": "0x00445d10",
+   "name": "OnMessage",
+   "grade": "B",
+   "basis": "cross_family_shared_addr",
+   "source_class": "UIWnd",
+   "alternatives": [
+    "OnMessage"
+   ],
+   "instruction": "xor    eax,eax",
+   "missing": null,
+   "evidence": "UIWnd.methods[0x00445d10].name=OnMessage; table=0x0056b050 slot=6"
+  }
+ ]
+}
