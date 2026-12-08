@@ -582,6 +582,7 @@ def _get_sdk_type_sizes():
     return out
 
 _header_errors = []
+_GLOB_ARRAY_FIX = {}
 # [S5 退役 2026-11-24] ORDINAL_MAP/_resolve_ordinal_type 退役——#ordinal 形引用全库=0
 #   (apply 程序化 tinfo/DAG 化后消亡), 死码删除(双重定义实锤)。
 
@@ -689,6 +690,31 @@ def _varargs_addr_set():
         except Exception:
             _VARARGS_ADDRS_CACHE = set()
     return _VARARGS_ADDRS_CACHE
+
+_DECOMP_SIG_BY_ADDR = None
+
+def _decomp_sig_by_addr():
+    """#571: decomp JSON 的 address→signature（仅签名，用于占位注解回落）。"""
+    global _DECOMP_SIG_BY_ADDR
+    if _DECOMP_SIG_BY_ADDR is not None:
+        return _DECOMP_SIG_BY_ADDR
+    m = {}
+    try:
+        for f in sorted(DECOMP_DIR.glob("*.json")):
+            try:
+                with open(f, 'r', encoding='utf-8') as fh:
+                    d = json.load(fh)
+            except Exception:
+                continue
+            a = str(d.get('address') or '').lower()
+            sig = d.get('signature') or ''
+            if a and sig.strip() and a not in m:
+                m[a] = sig
+    except Exception:
+        pass
+    _DECOMP_SIG_BY_ADDR = m
+    return m
+
 
 def _global_sig_by_addr():
     """[地址级签名统一 2026-11-17] sig退役裁定(2026-11-14"签名一致性走地址级统一")
@@ -1505,6 +1531,16 @@ def _norm_addr_key(a):
         return str(a).lower()
 
 
+def _phantom_ctor_should_skip(method, cls, addr, bodies_norm):
+    """[#566] 两判据：method==cls（ctor）且 addr 无真体（bodies_norm）。缺一不可。"""
+    if not method or method != cls:
+        return False
+    try:
+        return ('0x%x' % int(addr, 0)) not in bodies_norm
+    except (TypeError, ValueError):
+        return False
+
+
 def collect_methods():
     """Collect all class methods from decomp JSONs."""
     classes = defaultdict(list)
@@ -1632,6 +1668,11 @@ def collect_methods():
     # Supplement: add methods from ida_structs.json that lack decomp JSONs
     # (tiny helpers like PopStack whose Hex-Rays decomp is too small to export)
     _ida_s = _get_ida_structs()
+    # [#566] 幻影 ctor 抑制（默认关，PAL3_ENABLE_566_PHANTOM=1 开启）：
+    # 判据①注解/IDA 有 Cls::Cls；②该 VA 无 decomp 体（_decomp_real_body_addrs）。
+    # 缺一不可：只看地址会把真 ctor 误杀；只看名会把有体 ctor 误杀。
+    _phantom_566 = bool(os.environ.get('PAL3_ENABLE_566_PHANTOM'))
+    _bodies_566 = {str(a).lower() for a in _decomp_real_body_addrs()} if _phantom_566 else set()
     for _sname, _sinfo in _ida_s.items():
         if not isinstance(_sinfo, dict) or not _sinfo.get('methods'):
             continue
@@ -1652,6 +1693,8 @@ def collect_methods():
                 continue   # [T4·修法D] supplement 闸：合成物声明禁复活
             # Skip vtable-only (destructor-style) placeholders
             if not _method or '__vec_dtor' in _method:
+                continue
+            if _phantom_566 and _phantom_ctor_should_skip(_method, _sname, _addr_str, _bodies_566):
                 continue
             classes[_sname].append((_method, _sig, _addr_str))
             seen_addrs.add(_addr_str)
@@ -1693,6 +1736,8 @@ def collect_methods():
                     continue
                 if _is_synthesized_member(_method) or _addr in _skip_addr_set():
                     continue   # [T4·修法D] known_methods supplement 闸
+                if _phantom_566 and _phantom_ctor_should_skip(_method, _ann_cls, _addr, _bodies_566):
+                    continue
                 # Check if this method already exists in this class
                 _existing = [m for m, _, _ in classes.get(_ann_cls, []) if m == _method]
                 if _existing:
@@ -3626,6 +3671,16 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
                     _own_key = str(_slot_addr_hex).lower()
                 _own_e = (((_ann_s or {}).get('methods') or {}).get(_own_key) or {})
                 _own_sig = _annview.sm_text(_own_e) if isinstance(_own_e, dict) else ''
+                # [571] 注解占位签(sig_inferred)不得压过 decomp 真形：CEffModel::UpdateFrameAdjustor
+                # 注解 sig_model=void()（占位）但 decomp=void(int,CEffect*,float) ⇒ 头/定义 C2511。
+                # 占位条目直接放弃本类优先，落回族投票/全局 decomp 签。
+                if isinstance(_own_e, dict) and _own_e.get('sig_inferred'):
+                    _own_sig = ''
+                    import os as _os571
+                    if _os571.environ.get('PAL3_DISABLE_571_SIGMODEL') != '1':
+                        _dsig571 = _decomp_sig_by_addr().get(str(_slot_addr_hex).lower())
+                        if _dsig571:
+                            _own_sig = _dsig571
                 if _own_sig:
                     _sg = _own_sig
                 else:
@@ -5194,6 +5249,32 @@ def generate_globals():
     except Exception:
         _ref_names = set()
     globs = _export_globs if _skip_merge else _merge_globals(_export_globs, _ann_globs, _ref_names)
+    try:
+        # [574] 只对「decomp/树里有 sizeof(Name) 使用」的全局保留有界数组，避免 C2117 字符串字面量；env PAL3_ENABLE_574_ABS=1
+        if os.environ.get('PAL3_ENABLE_574_ABS') != '1':
+            raise RuntimeError('574 off')
+        _sizeof_names = set()
+        try:
+            for _sp in (PROJECT_ROOT / 'pal3' / 'src').rglob('*.cpp'):
+                _txt = _sp.read_text(encoding='utf-8', errors='ignore')
+                _sizeof_names.update(re.findall(r'sizeof\s*\(\s*([A-Za-z_]\w*)\s*\)', _txt))
+            import glob as _glob574
+            for _dp in _glob574.glob(str(PROJECT_ROOT / 'asm' / 'pal3' / 'decomp' / '*.json')):
+                try:
+                    _dt = open(_dp, encoding='utf-8', errors='ignore').read()
+                except Exception:
+                    continue
+                _sizeof_names.update(re.findall(r'sizeof\s*\(\s*([A-Za-z_]\w*)\s*\)', _dt))
+        except Exception:
+            _sizeof_names = set()
+        for _a, _e in (_ann_globs or {}).items():
+            _t = str((_e or {}).get('type') or '')
+            _m = re.search(r'\[(\d+)\]', _t)
+            _nm = (_e or {}).get('name')
+            if _m and _nm and _nm in _sizeof_names:
+                _GLOB_ARRAY_FIX[_nm] = _m.group(1)
+    except Exception:
+        pass
 
     exe_path = PROJECT_ROOT / "original" / "PAL3.exe"
     exe_data = open(exe_path, 'rb').read() if exe_path.exists() else None
@@ -5591,8 +5672,11 @@ def generate_globals():
         # extern 数组声明不分配存储,无界 [] 合法;sizeof 依赖全树零命中(已验证)。
         _marr = re.match(r'^(char\s*)\[[^\]]*\](.*)$', typ)
         if _marr:
-            typ = _marr.group(1) + '[]' + _marr.group(2)
-            g = dict(g, type=typ)
+            # [574] 非字符串字面量数组且有注解数值尺寸：保留有界声明（sizeof 需要，CEffMgr g_EffTable）
+            _n574 = None if re.match(r'^a[A-Z]', name) else _GLOB_ARRAY_FIX.get(name)
+            if not _n574:
+                typ = _marr.group(1) + '[]' + _marr.group(2)
+                g = dict(g, type=typ)
 
         arr_match = re.match(r'^([\w\s]+?)((?:\[[^\]]*\])+)$', typ)
         ptr_arr_match = re.match(r'^(.+\*)\s*(\[\d+\])$', typ)
@@ -5644,7 +5728,11 @@ def generate_globals():
             h_lines.append('extern %s %s%s; // %s' % (base, name, arr, addr_str))
         elif '[]' in typ:
             base = typ.replace('[]', '').strip()
-            h_lines.append('extern %s %s[]; // %s' % (base, name, addr_str))
+            _n574 = _GLOB_ARRAY_FIX.get(name)
+            if _n574:
+                h_lines.append('extern %s %s[%s]; // %s' % (base, name, _n574, addr_str))
+            else:
+                h_lines.append('extern %s %s[]; // %s' % (base, name, addr_str))
         elif '*' in typ:
             _typ2 = typ.replace('#NAME#', name)  # [fnptr名占位替换]
             if '#NAME#' in typ:

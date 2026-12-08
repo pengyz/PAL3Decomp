@@ -2431,6 +2431,19 @@ def _split_args(s):
     out.append(cur)
     return out
 
+# --- 561 R5: `&((_DWORD *)reg)[N].member + K` -> `((_DWORD *)reg)[N + K/4]` (C2228) ---
+_RE_561_DWORD_MEMBER_ADDR = re.compile(
+    r'\*\(\s*&\(\((_DWORD)\s*\*\)(\w+)\)\[(\d+)\]\.\w+\s*\+\s*(\d+)\)')
+
+def _fix_561_dword_member_addr(code):
+    def repl(m):
+        reg, n, k = m.group(2), int(m.group(3)), int(m.group(4))
+        if k % 4:
+            return m.group(0)
+        return '((_DWORD *)(%s))[%d]' % (reg, n + k // 4)
+    return _RE_561_DWORD_MEMBER_ADDR.sub(repl, code)
+
+
 def _fix_c2664_named_calls(code):
     if os.environ.get('PAL3_DISABLE_444_C2664'):
         return code
@@ -2899,6 +2912,20 @@ def _declare_leaked_nval_locals(code):
                                    '(missing in local_vars; see #528) */' % n for n in _need_nv]
                     _lines_n[_inject:_inject] = _decl_lines
                     code = '\n'.join(_lines_n)
+    return code
+
+
+_RE_574_MEMORY_STORE = re.compile(r'^(\s*)MEMORY\[([^\]]+)\]\s*=\s*(.+?);\s*$', re.M)
+_RE_574_ABS_CALL = re.compile(r'\b_E([0-9A-F]{2,})\(([^()]*)\);')
+
+
+def _fix_574_absolute_memory(code, ctx):
+    """[574] Hex-Rays 绝对地址伪名：MEMORY[addr]=v -> *(_DWORD *)(addr)=v；_E68(x) -> ((void (__cdecl *)(void *))0xE68)(x)。env PAL3_ENABLE_574_ABS=1（默认关）。"""
+    import os as _os
+    if _os.environ.get('PAL3_ENABLE_574_ABS') != '1':
+        return code
+    code = _RE_574_MEMORY_STORE.sub(lambda m: '%s*(_DWORD *)(%s) = %s;' % (m.group(1), m.group(2), m.group(3)), code)
+    code = _RE_574_ABS_CALL.sub(lambda m: '((void (__cdecl *)(void *))0xE%s)(%s);' % (m.group(1), m.group(2)), code)
     return code
 
 
@@ -3603,6 +3630,7 @@ def _run_inner(code, ctx):
     # [#375] 具名全局+成员 的重叠视图分解：g_X.m → owner.path.m（规则级，表来自注解 globals）
     code = decompose_global_member_refs(code)
 
+    code = _fix_574_absolute_memory(code, ctx)
     return code
 
 
@@ -4727,6 +4755,38 @@ def _fix_c2440_batch531(code):
     return '\n'.join(out)
 
 
+def _fix_572_overloaded_pmf(code, ctx=None):
+    """#572: `_PmfToInt(&Cls::M)` 当 M 是重载名时模板实参歧义(C2914) →
+    先显式 cast 再取位（默认关：见 #572 doc 负结果）。env PAL3_ENABLE_572_PMF=1。"""
+    import os as _os
+    if _os.environ.get('PAL3_ENABLE_572_PMF') != '1':
+        return code
+    if '_PmfToInt(&' not in code:
+        return code
+    try:
+        import annotation_view as _av
+        _st = getattr(ctx, 'store', None) if ctx is not None else None
+        _sd = list(_av.iter_structs(None, _st))
+    except Exception:
+        return code
+    _cnt = {}
+    for _p, _d in (_sd or []):
+        _c = (_d or {}).get('class') or (_d or {}).get('name') or ''
+        for _m in ((_d or {}).get('methods') or {}).values():
+            if isinstance(_m, dict):
+                _n = _m.get('name') or ''
+                if _c and _n:
+                    _k = (_c, _n)
+                    _cnt[_k] = _cnt.get(_k, 0) + 1
+    import re as _re
+    _rx = _re.compile(r'_PmfToInt\(&([A-Za-z_]\w*)::([A-Za-z_]\w*)\)')
+    def _sub(m):
+        if _cnt.get((m.group(1), m.group(2)), 0) > 1:
+            return '_PmfToInt((void (__thiscall *)(void *))&%s::%s)' % (m.group(1), m.group(2))
+        return m.group(0)
+    return _rx.sub(_sub, code)
+
+
 def _fix_531_explicit_this_calls(code):
     """[531] 文本级修复：含 __asm 的函数 tree-sitter 解析失败，AST 转换到不了。
     把 `Cls::M(指针表达式, rest)` 改 `((Cls *)(EXPR))->Cls::M(rest)`。
@@ -4780,9 +4840,146 @@ def _fix_531_explicit_this_calls(code):
             ind, cls, first, cls, meth, rest))
     return '\n'.join(out)
 
+_ENUM_NAMES_CACHE = None
+
+def _enum_type_names():
+    """[568] 枚举类型名集合（include/gbengine 与 include 下 enum 声明）。"""
+    global _ENUM_NAMES_CACHE
+    if _ENUM_NAMES_CACHE is not None:
+        return _ENUM_NAMES_CACHE
+    import glob, re as _re, os as _os
+    root = _os.environ.get('PROJECT_ROOT', '/home/peng/workspace/PAL3Decomp')
+    names = set()
+    for pat in ('include/gbengine/*.h', 'include/*.h'):
+        for f in glob.glob(_os.path.join(root, pat)):
+            try:
+                t = open(f, encoding='utf-8', errors='ignore').read()
+            except OSError:
+                continue
+            for m in _re.finditer(r'\benum\s+(\w+)|enum\s+\w*\s*\{\s*(\w+)\s*=', t):
+                if m.group(1):
+                    names.add(m.group(1))
+                else:
+                    # anonymous enum with values only -> no type name to cast with
+                    pass
+    _ENUM_NAMES_CACHE = frozenset(names)
+    return _ENUM_NAMES_CACHE
+
+
+def _fix_568_enum_incr(code):
+    """[568] 枚举变量 ++ 在 VC6 是 C2675（无 operator++）：
+    `++e` / `e++`（结果未被使用：for 第三段或独立语句）=> `e = (T)(e + 1)`。
+    仅处理本函数内声明为已知枚举类型的标量变量。"""
+    if os.environ.get('PAL3_DISABLE_568_ENUMINC'):
+        return code
+    enums = _enum_type_names()
+    if not enums:
+        return code
+    declared = {}
+    for m in re.finditer(r'^[ \t]*(?:enum\s+)?(\w+)\s+([A-Za-z_]\w*)\s*;', code, re.M):
+        t, v = m.group(1), m.group(2)
+        if t in enums:
+            declared[v] = t
+    if not declared:
+        return code
+    out = []
+    for line in code.split('\n'):
+        for v, t in declared.items():
+            # prefix ++v anywhere
+            line = re.sub(r'\+\+\s*%s\b' % re.escape(v), '%s = (%s)(%s + 1)' % (v, t, v), line)
+            # postfix v++ only in for-header third clause or standalone `v++;`
+            m = re.match(r'^(\s*)%s\s*\+\+\s*;\s*$' % re.escape(v), line)
+            if m:
+                line = '%s%s = (%s)(%s + 1);' % (m.group(1), v, t, v)
+                continue
+            m = re.match(r'^(\s*for\s*\(.*;\s*)([^;]*?)\b%s\s*\+\+\s*(\)\s*\{?.*)$' % re.escape(v), line)
+            if m:
+                line = m.group(1) + m.group(2) + '%s = (%s)(%s + 1)' % (v, t, v) + m.group(3)
+        out.append(line)
+    return '\n'.join(out)
+
+
+_RE_568_PTR_STORE = re.compile(r'^(\s*)\*(\s*\(\s*)(\w+)(\s*-\s*\d+\s*\))\s*=\s*([^;]+);', re.M)
+
+def _fix_568_ptr_store_to_char(code):
+    """VC6: `*(p - N) = ptr;` — char lvalue 存 4B 指针。转 `*((char **)(p - N)) = ptr;`
+    默认关：实测对全树有跨 TU 误伤（ok 210→203），需先按声明面收窄后另卡启用。"""
+    if not os.environ.get('PAL3_ENABLE_568_PTRSTORE'):
+        return code
+    ptr_vars = set(re.findall(r'^\s*(?:char|void|unsigned char|const char)\s*\*+\s*(\w+)\s*;', code, re.M))
+
+    def rep(m):
+        ind, lp, var, tail, rhs = m.groups()
+        rhs = rhs.strip()
+        if not rhs or rhs in ('0', 'NULL'):
+            return m.group(0)
+        def ptrish(t):
+            if t.startswith('&') or t.startswith('*'):
+                return True
+            if re.match(r'^\(\s*(?:[A-Za-z_]\w*\s*\*+|[^)]*\*)\s*\)', t):
+                return True
+            return t in ptr_vars
+        if not ptrish(rhs):
+            return m.group(0)
+        return f"{ind}*((char **)({var}{tail}) = {rhs};"
+    return _RE_568_PTR_STORE.sub(rep, code)
+
+def _dedupe_local_decls(code):
+    """#571: Hex-Rays 同一局部重复声明(如 char* / void* / int 三连)只留一条，
+    位置=最早声明行，类型=最后一条声明的类型(Hex-Rays 后写者更精)。"""
+    lines = code.splitlines()
+    decl = {}
+    parsed = {}
+    for i, ln in enumerate(lines):
+        _body = ln.split('//')[0].rstrip()
+        m = re.match(r'^(\s*)([A-Za-z_][\w:<> ,\*&]*?)\s*([A-Za-z_]\w*)\s*;\s*$', _body)
+        _kw = {'return', 'break', 'continue', 'if', 'else', 'case', 'goto',
+               'do', 'while', 'for', 'switch', 'default', 'delete', 'throw'}
+        if not m or m.group(3) in _kw:
+            continue
+        if m.group(2).strip('*& ').split(' ', 1)[0] in _kw:
+            continue
+        if '=' in _body or '(' in _body.split(';')[0]:
+            continue
+        decl.setdefault(m.group(3), []).append(i)
+        parsed[i] = (m.group(1), m.group(2).strip(), m.group(3))
+    drop = set()
+    repl = {}
+    for name, idxs in decl.items():
+        # 只合并**连续行**的重复声明（PAL3 FullInit 的 char*/void*/int 连写）；
+        # 分散在不同作用域的重复声明不并，避免把声明提走导致 use-before-decl。
+        if len(idxs) > 1 and all(idxs[i+1] - idxs[i] == 1 for i in range(len(idxs)-1)):
+            first = idxs[0]
+            _ind, _ty, _nm = parsed[idxs[-1]]
+            repl[first] = '%s%s %s; // [571 dedupe]' % (_ind, _ty, _nm)
+            drop.update(idxs[1:])
+    if not drop and not repl:
+        return code
+    out = []
+    for i, ln in enumerate(lines):
+        if i in drop:
+            continue
+        out.append(repl.get(i, ln))
+    return '\n'.join(out)
+
+
+def _fix_568_deref_array_elem(code):
+    """[568] `*(((T *)&EXPR)[N])` 是「取 &EXPR 偏移 N 个 T 后的 T 值」再多余地解引用
+    （C2100）。T 值左值可直接绑定 T&/按值传参 => 去掉前导 `*`。
+    仅当方括号内是纯十进制常量且 T 非空。"""
+    return re.sub(r'\*\(\s*(\(\(\w+\s*\*\)\s*&[^;()]*?\)\[\d+\])\s*\)', r'\1', code)
+
+
 def run(code, ctx):
     import os as _os429
     code = _run_inner(code, ctx)
+    code = _fix_561_buckets(code)
+    code = _fix_568_enum_incr(code)
+    code = _fix_568_deref_array_elem(code)
+    if os.environ.get('PAL3_DISABLE_571_DEDUPDECL') != '1':
+        code = _dedupe_local_decls(code)
+    code = _fix_568_ptr_store_to_char(code)
+    code = _fix_561_dword_member_addr(code)
     if _os429.environ.get('PAL3_DISABLE_429_FNPTR') != '1':
         code = _fix_typed_fnptr_args(code)
     if _os429.environ.get('PAL3_DISABLE_433_PTRINT') != '1':
@@ -4805,6 +5002,7 @@ def run(code, ctx):
         code = _fix_c2440_int_cast_before_ptr(code)
         code = _fix_c2440_fnptr_pmf_address(code)
     code = _fix_531_explicit_this_calls(code)
+    code = _fix_572_overloaded_pmf(code, ctx)
     # [539] re-enable 531 batch (round2): measured below
     code = _fix_c2440_batch531(code)
     if _os429.environ.get('PAL3_DISABLE_441_BITCAST') != '1':
@@ -4854,3 +5052,55 @@ def _fix_c2440_mfp_void_cast(code):
     code = _RE546_DWORD_PMEMBER.sub(
         lambda m: '%s(unsigned long)(%s)%s' % (m.group(1), m.group(2), m.group(3)), code)
     return code
+
+def _fix_561_buckets(code):
+    """C2109/C2297/C2675 family generic fixes (batch #561)."""
+    if os.environ.get('PAL3_DISABLE_561_BUCKETS') == '1':
+        return code
+    weak = os.environ.get('PAL3_DISABLE_561_WEAK') != '1'
+    enum_inc = os.environ.get('PAL3_ENABLE_561_ENUM') == '1'
+    lines = code.split('\n')
+    decls = {}
+    for ln in lines:
+        m = re.match(r'\s*(?:(?:unsigned|signed|const|struct|class)\s+)*([A-Za-z_]\w*)\s*\*\s*([A-Za-z_]\w*)\s*[;=,]', ln)
+        if m:
+            decls[m.group(2)] = ('ptr', None)
+    for ln in lines:
+        m = re.match(r'\s*(?:(?:unsigned|signed|const)\s+)*([A-Za-z_]\w*)\s+([A-Za-z_]\w*)\s*;\s*(?://.*)?$', ln)
+        if m and decls.get(m.group(2)) is None:
+            decls[m.group(2)] = ('val', m.group(1))
+    enum_names = set()
+    try:
+        import json as _json
+        with open('data/annotations/enums.json', encoding='utf-8') as f:
+            enum_names = set(_json.load(f).keys())
+    except Exception:
+        enum_names = set()
+    out = []
+    _r1_vars = set()
+    for ln in lines:
+        m = re.match(r'^(\s*)([A-Za-z_]\w*)\s*=\s*this\[(\d+)\];\s*$', ln)
+        if weak and m and re.search(r'\*\(_DWORD \*\)&this\[%s\]' % m.group(3), code):
+            ln = '%s%s = *(_DWORD *)&this[%s];' % (m.group(1), m.group(2), m.group(3))
+            _r1_vars.add(m.group(2))
+        m = re.match(r'^(\s*)(LOBYTE|LOWORD|HIBYTE|HIWORD)\(this\);?\s*$', ln)
+        if m:
+            ln = '%s%s(*this) =' % (m.group(1), m.group(2))
+        m = re.match(r'^(\s*)(LOBYTE|LOWORD|HIBYTE|HIWORD)\(this\)\s*=', ln)
+        if m:
+            ln = ln.replace('%s(this)' % m.group(2), '%s(*this)' % m.group(2), 1)
+        m = re.match(r'^(\s*)(\*.*?)\s*\+=\s*([A-Za-z_]\w*);\s*$', ln)
+        if m and '_DWORD' in m.group(2) and decls.get(m.group(3), ('', None))[0] == 'ptr':
+            ln = '%s%s += (unsigned long)%s;' % (m.group(1), m.group(2), m.group(3))
+        m = re.match(r'^(\s*)\+\+([A-Za-z_]\w*);\s*$', ln)
+        if enum_inc and m:
+            t = decls.get(m.group(2), ('', None))[1]
+            if t in enum_names:
+                ln = '%s%s = (%s)(%s + 1);' % (m.group(1), m.group(2), t, m.group(2))
+        out.append(ln)
+    if weak and _r1_vars:
+        for i, ln in enumerate(out):
+            m = re.match(r'^(\s*)([A-Z]\w*)\s+([A-Za-z_]\w*);(\s*//.*)?$', ln)
+            if m and m.group(3) in _r1_vars and not re.search(r'\b%s\s*[.\[>-]' % m.group(3), code):
+                out[i] = '%sunsigned long %s;%s' % (m.group(1), m.group(3), m.group(4) or '')
+    return '\n'.join(out)

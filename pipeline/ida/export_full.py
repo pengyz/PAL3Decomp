@@ -1479,10 +1479,10 @@ def export_structs(log):
                     _info['skip_reason'] = 'rdata:compiler_generated'
 
     # [#553] 有代码 xref 的数据符号 ⇒ 按引用宽度导出声明（通用判据：只看 xref+字节/宽度）
-    # 默认关：实测 264 条 string 声明会让 include/pal3/gen/_ns_udts.h 的嵌套 union 自引用（C2027），
-    # 需先修 UDT 发射顺序，再打开；env 开关保留证据可复现。
+    # [#559] 默认开：C2027 已由 #555 修；两态实测 ON 205/24/78+C2065 11 vs OFF 204/25/79+12，
+    # 264 条声明有净收益。env `PAL3_EXPORT_DECL_XREF=0` 可关闭复核。
     try:
-        if os.environ.get('PAL3_EXPORT_DECL_XREF', '0') != '1':
+        if os.environ.get('PAL3_EXPORT_DECL_XREF', '1') == '0':
             raise RuntimeError('disabled')
         _ref_targets = set()
         for _frm, _addrs in (_XREF_MAP_G or {}).items():

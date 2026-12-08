@@ -311,6 +311,14 @@ def _ast_cleanup(code, ctx):
                         # `~` 形且函数体含 operator delete ⇒ 保留（A 级：
                         # CCBSkillWindow::Destroy_12@0x0051BBE0 体含 dtor call +
                         # operator delete 两条真调用，误删即字节腐蚀）。
+                        # [568] `Cls::~Cls(receiver)`（receiver 作为实参传入）是
+                        # 对 buffer 内对象的真析构调用，不是 Hex-Rays 的 this 噪声；
+                        # 噪声形是 0 实的 `this->~Cls()`。有实参一律保留。
+                        _dtor_args = child.child_by_field_name('arguments')
+                        if (not os.environ.get('PAL3_DISABLE_568_DTOR')
+                                and method.startswith('~') and (('this' not in obj_text)
+                                or (_dtor_args is not None and _dtor_args.child_count > 2))):
+                            return
                         if (method.startswith('~')
                                 and (any('operator delete' in l for l in lines)
                                      # [T87] thunk 体内的 dtor 调用是**真调用**
@@ -1775,18 +1783,28 @@ _LVAR_DECL_RE = re.compile(
 
 
 def dedupe_lvar_decls(code):
-    """同名 lvar 声明归并（首条保留）；只认带 [esp..][ebp..] 注释的声明行。"""
-    seen = set()
-    out = []
-    dropped = 0
-    for line in code.split('\n'):
+    """同名 lvar 声明归并；只认带 [esp..][ebp..] 注释的声明行。"""
+    import os as _os
+    if _os.environ.get('PAL3_DISABLE_571_LVARDEDUPE') == '1':
+        return code
+    lines = code.split('\n')
+    occ = {}
+    for i, line in enumerate(lines):
         m = _LVAR_DECL_RE.match(line)
         if m:
-            name = m.group(1)
-            if name in seen:
-                dropped += 1
-                continue
-            seen.add(name)
+            occ.setdefault(m.group(1), []).append(i)
+    drop = set()
+    for name, idxs in occ.items():
+        if len(idxs) > 1:
+            # [571] 保留**最后**一条声明（Hex-Rays 后写者类型更精：PAL3 FullInit
+            # 的 pNewBuffer 首条 char* / 末条 int；首条保留=char* 槽存指针 C2440）。
+            drop.update(idxs[:-1])
+    out = []
+    dropped = 0
+    for i, line in enumerate(lines):
+        if i in drop:
+            dropped += 1
+            continue
         out.append(line)
     return '\n'.join(out) if not dropped else '\n'.join(out)
 

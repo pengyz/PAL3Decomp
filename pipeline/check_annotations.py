@@ -744,6 +744,20 @@ def n30_global_overlap_checks(root):
     return errors, warnings
 
 
+def n30_summary_line(errors, warnings):
+    """[#557] N30 计数行：double-defined=硬错条数，advisory=警告分类数与对数。
+
+    供 check 尾部固定输出，便于门禁/人工一眼核对（不是错误）。
+    """
+    pairs = 0
+    for w in warnings:
+        m = re.search(r'(\d+) 对', w)
+        if m:
+            pairs += int(m.group(1))
+    return 'N30: double-defined=%d / advisory=%d 类,%d 对' % (
+        len(errors), len(warnings), pairs)
+
+
 def _run_n30_global_overlap_gate(errors, warnings):
     """[N30] 双定义/数组越界=硬错；无定义/容器视图/占位伪对象=聚合警告。
 
@@ -756,6 +770,7 @@ def _run_n30_global_overlap_gate(errors, warnings):
     _errs, _warns = n30_global_overlap_checks(_PROJECT_ROOT)
     errors.extend(_errs)
     warnings.extend(_warns)
+    warnings.append(n30_summary_line(_errs, _warns))
 
 
 def _run_n29_dup_key_gate(errors, warnings):
