@@ -263,5 +263,19 @@
   "ctor_evidence": "ctor sub_47DCA0 首调 asm:186169 call sub_43DCD0（UIListBox ctor，体 asm:96584 mov [esi],offset off_56AD20），在写自表 asm:186196/186197 之前；类内写界到 [esi+0EF6h]，与 base_size 72 不冲突",
   "dtor_evidence": "自表 off_56B8A4 槽5 = 0x0047DD70 删除式 dtor（注解已登记 _scalar_dtor_DD70），slot3=0x0043DE40 与 UIListBox 槽3 同值",
   "verdict_by": "#198 卡面 item3 + #196 §4 段1/§6 建议"
+ },
+ "CCBSkillWindow": {
+  "bases": [
+   "UIListBox"
+  ],
+  "date": "2026-12-08",
+  "ctor_evidence": "ctor 0x51BB90：0x51BBAD call 0x43DCD0（UIListBox ctor；0x43DCD8 mov [esi],0x56AD20），随后 0x51BBBC mov [esi],0x570570 写本类表",
+  "dtor_evidence": "complete dtor 0x51BC00：0x51BC1D mov [esi],0x570570；0x51BC3A call 0x43DD10（UIListBox dtor）；deleting dtor 0x51BBE3 call 0x51BC00",
+  "vtable_evidence": "UIListBox 0x56AD20 vs CCBSkillWindow 0x570570 各7槽：槽0/1/4同址 0x445E70/0x43DDF0/0x445B90；槽2/3/5/6覆盖 0x51C1B0/0x51C110/0x51BBE0/0x51B860",
+  "out_of_base": "ctor 初始化 0x51BC50 写 [ecx+0x48]/[ecx+0x4c]/[ecx+0x58]/[ecx+0x64]，均在 UIListBox 72B 基类之后",
+  "derived_grep": "0 个类在 bases 中列 CCBSkillWindow；CCBParabolaWindow.json:244 是 vtables[].base，CCBUI.json:250 是指针类型",
+  "size_note": "binary_size 1208 的原 +0x488 证据是 [this+0x20]+0x488（0x51B88D mov eax,[esi+0x20]；0x51B894 mov ecx,[eax+0x488]），不是自身偏移；本卡不裁 size，建议另开尺寸卡复核",
+  "verdict": "(a) 有据：bases 应为 UIListBox；当前 UIFrameWnd 无据",
+  "verdict_by": "#562 只读裁决（pe_probe vtable dump + _disasm_cache ctor/dtor + bases grep）"
  }
 }

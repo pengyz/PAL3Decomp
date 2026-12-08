@@ -22,8 +22,8 @@
   "0x44": {
    "evidence_level": "unverified",
    "name": "m_selcolor",
-   "source": "annotation",
-   "type": "gbColorQuad"
+   "source": "annotation | #563: 0x43DDA0 mov [esi+0x44],eax 存纹理指针；0x43DE04 test/mov [esp+4],eax 按指针传参；非颜色四元组",
+   "type": "gbTexture_D3D *"
   }
  },
  "known_methods": {
@@ -259,7 +259,7 @@
     "cc": "thiscall",
     "params": [],
     "pending": false,
-    "return": "void",
+    "return": "UIListBox *",
     "varargs": false
    }
   },

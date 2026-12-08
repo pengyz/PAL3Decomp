@@ -297,16 +297,11 @@
       "sig_model": {
         "return": "void",
         "cc": "thiscall",
-        "params": [
-          {
-            "type": "float",
-            "name": "fVal"
-          }
-        ],
+        "params": [],
         "varargs": false,
         "pending": false
       },
-      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(EditorUpdate): "
+      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(EditorUpdate): ; 2026-12-08 #573 真值订正为0参: PDB ?EditorUpdate@CCBStage@@QAEXXZ(void); 0x513136 mov ecx,[esi+0x14] 后 0x513139 call 0x4fc3a0，call前无push；原float无使用点。"
     },
     "0x004fc700": {
       "name": "GetRoleIndex",

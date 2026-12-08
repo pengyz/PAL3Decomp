@@ -1,6 +1,6 @@
 {
  "name": "CCBStageEffect",
- "binary_size": 2700,
+ "binary_size": 25484,
  "known_members": {
   "0x0": {
    "name": "m_DeltaTime",
@@ -46,9 +46,10 @@
   },
   "0x98c": {
    "name": "m_Linker",
-   "type": "tagEffLinker[4]",
+   "type": "tagEffLinker[384]",
    "offset": 2444,
-   "evidence_level": "unverified"
+   "evidence_level": "A",
+   "source": "#560 A档落地: ctor 0x508ed0 add edi,0x98c / 0x508ed6 push 0x5a00 / 0x508edd push edi; 0x5A00/60=384 | 原 tagEffLinker[4] 仅240B"
   }
  },
  "methods": {

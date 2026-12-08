@@ -10,9 +10,9 @@
   },
   "0x4": {
    "name": "m_nEffParamBase4",
-   "type": "int",
-   "source": "cluster: tagStageRoleData | [伪语义批 2 overlap 标注 2026-10-16] 名字保持+overlap 标注（新经验，优先于 union 包裹）：参数区与型字段交插（P/T 交错族=共享 effect 参数布局）⇒ 散名保真、零表达式改动；访问证据=全图 disp 谱 本偏移命中 ✓",
-   "evidence_level": "unverified"
+   "type": "float",
+   "source": "cluster: tagStageRoleData | [伪语义批 2 overlap 标注 2026-10-16] 名字保持+overlap 标注（新经验，优先于 union 包裹）：参数区与型字段交插（P/T 交错族=共享 effect 参数布局）⇒ 散名保真、零表达式改动；访问证据=全图 disp 谱 本偏移命中 ✓ | #560 A档型订正: 0x509065 mov ds:0x17abc64,eax(float位型) / 0x509088 fstp ds:0x17abc60(+0 float); 0x17abc64=+4",
+   "evidence_level": "A"
   },
   "0x1c": {
    "name": "m_nLoadLinkerParams",
@@ -110,11 +110,11 @@
    "source": "cluster: tagStageRoleData | [伪语义批 2 overlap 标注 2026-10-16] 名字保持+overlap 标注（新经验，优先于 union 包裹）：参数区与型字段交插（P/T 交错族=共享 effect 参数布局）⇒ 散名保真、零表达式改动；访问证据=全图 disp 谱 本偏移命中 ✓ | [43待查补证 2026-10-16] overlap(region) 子类：P 族 buffer 域内（region 级真），弱形(有读写无多视图形)；objdump 绝对地址 0 命中=寄存器相对访问，待 IDA 复核",
    "evidence_level": "A"
   },
-    "0x7c": {
-      "name": "m_fCombatTimer",
-      "type": "float",
-      "source": "#554 A档改名+型订正: 原全局 g_fCombatTimer@0x17abcdc = 宿主+0x7c; disasm 0x50d680 `fstp DWORD PTR ds:0x17abcdc` / 0x50d69f `fsub DWORD PTR ds:0x17abcdc`（float 写/减，2处）",
-      "evidence_level": "B"
-    }
+  "0x7c": {
+   "name": "m_fCombatTimer",
+   "type": "float",
+   "source": "#554 A档改名+型订正: 原全局 g_fCombatTimer@0x17abcdc = 宿主+0x7c; disasm 0x50d680 `fstp DWORD PTR ds:0x17abcdc` / 0x50d69f `fsub DWORD PTR ds:0x17abcdc`（float 写/减，2处）",
+   "evidence_level": "B"
   }
+ }
 }
