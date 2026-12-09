@@ -888,6 +888,8 @@
    "source": "vtable_gap_fill_v1(from UIListBox.json)"
   },
   "0x00451c70": {
+   "adjudication": "rejected",
+   "adjudication_note": "N22 裸claim拒绝：本址sub ecx,0x48;jmp 0x4518e0为调整thunk，非完全析构体。",
    "evidence_level": "A",
    "flags": [
     "dtor"
@@ -1116,6 +1118,8 @@
    }
   },
   "0x004518e0": {
+   "adjudication": "rejected",
+   "adjudication_note": "N22 对偶拒绝：目标0x451900体写0x56b178并访问+0x510，属UIGameFrm+0x290的1488B子对象，非UIListBox(binary_size 72)。",
    "name": "~UIListBox_004518e0",
    "role": "scalar_deleting_dtor",
    "sig_model": {

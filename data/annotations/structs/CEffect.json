@@ -198,23 +198,6 @@
     "pending": false
    }
   },
-  "0x004d3950": {
-   "name": "~CEffect",
-   "source": "| [rsite 根治 2026-10-16] 归属迁移 CEffect⇒CEffShock + 名 DestroyCallback⇒~CEffShock：A级 idapro 2f27f612：删析构 vtable 槽 xref（0x4518E0@0x56B178 from=UILoadingFrm / 0x4D3930@0x56FADC from=CEffShock / 0x43E100@0x56AD40 from=None=UIListBox）+ call 完整dtor(this)+flags 条件 delete ABI 配对 ⇒ 目标=同类完整析构 | [退化修复 2026-10-16 回改+正名] A级：C2039 成员面反证（m_bActive/m_Partical=CEffect 成员，CEffShock 无）+ decompile 本体 CEffect *this + dtor 写自身表 0x56FADC@0x4d3973 + 删析构 0x4D3930 ABI 配对 ⇒ 0x4D3950=CEffect 完整析构；上轮 ~CEffShock 误迁回改",
-   "evidence_level": "A",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=~CEffect(??1/??_G析构族); decomp文件=CEffect_~CEffectvoid_004d3950 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
-   "name_note": " | cc修复20261120(batch2): fastcall→thiscall (C案: VC6律析构恒thiscall)"
-  },
   "0x004c88b0": {
    "name": "UpdateFrame",
    "name_note": "旧名后缀 4c7150 即地址 0x004C7150，decomp 入口 0x004c88b0 的 adjustor thunk 跳目标；按函数语义去地址后缀正名。",

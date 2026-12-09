@@ -311,9 +311,10 @@
   },
   "0x004d3930": {
    "name": "~CEffShock",
-   "source": "N22对偶闭环20261202: 对偶目标0x4d3950已被CEffect折叠认领(N17)⇒本条按折叠载体处理，不改归属",
+   "source": "N22对偶闭环20261210: 对偶目标0x4d3950已按vtable 0x56fadc归属CEffShock并补完全形，本条取消shared_impl折叠，按真删除式配对",
    "evidence_level": "A",
-   "adjudication": "shared_impl",
+   "adjudication": "confirmed",
+   "product_of": "0x004d3950",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
@@ -546,6 +547,24 @@
     "varargs": false,
     "pending": false
    }
+  },
+  "0x004d3950": {
+   "name": "~CEffShock",
+   "source": "N22对偶闭环20261210: 删除式0x4d3930 call@0x4d3933 REL32目标即本址; 目标体0x4d3973写vtable 0x56fadc, true_vtable_map 0x56fadc writer=CEffShock ctor 0x4d3870+0x63; 目标体访问[ebx+0x103c]/[+0x1040]均在CEffShock binary_size 4272内; CEffect 同址旧条目无表写证据 => 归属CEffShock",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "flags": [
+    "dtor"
+   ],
+   "flags_evidence": "vtable写0x56fadc@0x4d3973 + 删除式0x4d3930 call目标 + thiscall无参",
+   "role": "complete_dtor",
+   "name_note": "20261210 N22: CEffect.json同址条目已迁出; 本类删除式0x4d3930 product_of=本址"
   }
  },
  "base_size": 16,
