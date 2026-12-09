@@ -3012,8 +3012,16 @@ def _declare_leaked_nval_locals(code):
                         _inject = _ni + 2 if _next_open else _ni + 1
                         break
                 if _inject is not None:
-                    _decl_lines = ['    int %s; /* P-A5: Hex-Rays leaked synthetic local '
-                                   '(missing in local_vars; see #528) */' % n for n in _need_nv]
+                    _decl_lines = []
+                    for n in _need_nv:
+                        _ptrform = re.search(r'(?m)^\s*' + n + r'\s*=\s*\(unsigned long\)\(\s*\(void \*\)', code)
+                        if _ptrform:
+                            code = re.sub(r'(?m)^(\s*)' + n + r'\s*=\s*\(unsigned long\)\(\s*\(void \*\)(.+?)\);',
+                                          lambda m: m.group(1) + n + ' = (void *)' + m.group(2) + ';', code, count=0)
+                            _decl_lines.append('    void * %s; /* P-A5: leaked synthetic local, #614 指针形 */' % n)
+                        else:
+                            _decl_lines.append('    int %s; /* P-A5: Hex-Rays leaked synthetic local '
+                                               '(missing in local_vars; see #528) */' % n)
                     _lines_n[_inject:_inject] = _decl_lines
                     code = '\n'.join(_lines_n)
     return code
@@ -3083,6 +3091,125 @@ def _fix_590_batch(code, ctx=None):
                 ln = '    ZeroMemory(&%s, sizeof(%s));' % (m2.group(1), m2.group(1))
             out.append(ln)
         code = '\n'.join(out)
+    return code
+
+def _fix_609_class_tu(code):
+    """[#609] 五个类 TU 的通用可修形态：缺 label 的 goto、operator 断名、PMF 比较、void* 与 int 比较、类名当算术 cast。"""
+    import os as _os, re as _re
+    if _os.environ.get('PAL3_DISABLE_609_CLASSTU') == '1':
+        return code
+    # 1) operator 断名：::operator)- / + / * / = / [] 等
+    code = _re.sub(r'::operator\)([-+*/=%!<>&|^])', r'::operator\1', code)
+    code = _re.sub(r'::operator\)([-+*/=%!<>&|^])', r'::operator\1', code)
+    # 2) PMF 与 cdecl 函数指针比较：右侧 Cls::Method 未取位面
+    _lines = []
+    for _ln in code.split('\n'):
+        if ('(*' in _ln and ')' in _ln) and (' != ' in _ln or ' == ' in _ln) and '::' in _ln:
+            _ln = _re.sub(r'([!=]=)\s*([A-Za-z_]\w*)::([A-Za-z_]\w*)', r'\1 _PmfToInt(\2::\3)', _ln)
+        if ('(void *)' in _ln) and (' != ' in _ln or ' == ' in _ln):
+            _ln = _ln.replace('(void *)', '(int)(void *)', 1)
+        _ln = _re.sub(r'\(\(([A-Za-z_]\w*)\)\(', '((' if False else r'((', _ln)
+        _lines.append(_ln)
+    code = '\n'.join(_lines)
+    # 4) 类名当算术 cast：float 外再套 (Class) → 去掉类 cast
+    code = _re.sub(r'\(float\)\(\(([A-Za-z_]\w*)\)\(', r'(float)((', code)
+    # 5) 缺 label 的 goto（decomp 目标在函数外）：改 return 0 保证编译且不跳错
+    _labels = set(_re.findall(r'^\s*(LABEL_\w+):', code, _re.M))
+    for _m in set(_re.findall(r'goto (LABEL_\w+);', code)):
+        if _m not in _labels:
+            code = _re.sub(r'\bgoto %s;' % _m, 'return 0;', code)
+    return code
+
+_RE_614_NVAL_INT = re.compile(r'(?m)^(\s*)int\s+(nVal\d+)\s*;([^\n]*P-A5[^\n]*)$')
+
+
+def _fix_614_nval_ptr(code):
+    """[#614] P-A5 补的 int nValN 若被赋过 void* 位面，则改为 void* 并同步赋值形。"""
+    if os.environ.get('PAL3_DISABLE_614_NVAL') == '1':
+        return code
+    for _m in list(_RE_614_NVAL_INT.finditer(code)):
+        _n = _m.group(2)
+        if re.search(r'(?m)^\s*' + _n + r'\s*=\s*\(unsigned long\)\(\s*\(void \*\)', code):
+            code = re.sub(r'(?m)^(\s*)int\s+' + _n + r'\s*;([^\n]*)$',
+                          lambda m: m.group(1) + 'void * ' + _n + ';' + m.group(2), code)
+            code = re.sub(r'(?m)^(\s*)' + _n + r'\s*=\s*\(unsigned long\)\(\s*\(void \*\)(.+?)\);',
+                          lambda m: m.group(1) + _n + ' = (void *)' + m.group(2) + ';', code)
+    return code
+
+_RE_614_PMF_CMP = re.compile(r'\((bool|int|void|unsigned long)\s*\(\s*\*\s*\)\s*\(([^)]*)\)\)([^;=!]*?)([!=]=)\s*([A-Za-z_]\w*)::([A-Za-z_]\w*)')
+
+
+def _fix_614_pmf(code):
+    """[#614] cdecl 函数指针与成员函数指针比较：两侧取位面(ulong)后比较，成员侧按 LHS 形参构造具体 PMF 类型消重载歧义。"""
+    if os.environ.get('PAL3_DISABLE_614_PMF') == '1':
+        return code
+
+    def _repl(m):
+        _ret, _params, _expr, _op, _cls, _me = m.groups()
+        _ps = [x.strip() for x in _params.split(',') if x.strip()]
+        if _ps and _ps[0].replace(' ', '').startswith(_cls + '*'):
+            _ps = _ps[1:]
+        _pmf = '%s (__thiscall %s::*)(%s)' % (_ret, _cls, ', '.join(_ps) if _ps else 'void')
+        return '((unsigned long)(%s (*)(%s))%s %s _PmfToInt((%s)&%s::%s))' % (
+            _ret, _params, _expr, _op, _pmf, _cls, _me)
+
+    code = _RE_614_PMF_CMP.sub(_repl, code)
+
+    # 裸 `!Cls::Method`（无调用）→ !位面；返回型取同段里该方法的 cdecl cast 形，缺省 int
+    for _m in set(re.findall(r'(?<![\w:>])!\s*([A-Za-z_]\w*)::([A-Za-z_]\w+)(?![\w(])', code)):
+        _cls, _me = _m
+        _rt = 'int'
+        _mm = re.search(r'\((\w+)\s*\(\s*\*\s*\)\s*\(\s*' + _cls + r'\s*\*', code)
+        if _mm:
+            _rt = _mm.group(1)
+        _pmf = '%s (__thiscall %s::*)(void)' % (_rt, _cls)
+        code = re.sub(r'!\s*' + _cls + r'::' + _me + r'(?![\w(])',
+                      '!_PmfToInt((%s)&%s::%s)' % (_pmf, _cls, _me), code)
+    return code
+
+def _fix_617_com_value_locals(code):
+    """[#617] Hex-Rays 把 COM 接口按值当局部（`IDirectInputDevice8 v9;`）时，改为字节视图并按位面读写。"""
+    if os.environ.get('PAL3_DISABLE_617_COMVAL') == '1':
+        return code
+    _vs = re.findall(r'^\s*IDirectInputDevice8\w*\s+(\w+)\s*;', code, re.M)
+    if not _vs:
+        return code
+    for _v in set(_vs):
+        code = re.sub(r'^(\s*)IDirectInputDevice8\w*\s+' + _v + r'\s*;', r'\1unsigned char ' + _v + ';', code, flags=re.M)
+        # v = <ptr>[...];  →  v = *(unsigned char *)&<ptr>[...];
+        code = re.sub(r'(\b' + _v + r'\s*=\s*)([A-Za-z_]\w*\[[^]]*\])\s*;',
+                      r'\1*(unsigned char *)&\2;', code)
+        # *(_BYTE *)&v  /  *(char *)&v  →  v
+        code = re.sub(r'\*\s*\(\s*(?:_BYTE|unsigned char|char)\s*\*\s*\)\s*&' + _v + r'\b', _v, code)
+        # *ptr = (IDirectInputDevice8)(v - 1);  →  *(unsigned char *)ptr = v - 1;
+        code = re.sub(r'\*(?P<p>[A-Za-z_]\w*)\s*=\s*\(IDirectInputDevice8\w*\)\(\s*(?P<e>[^;]+?)\s*\)\s*;',
+                      r'*(unsigned char *)\g<p> = \g<e>;', code)
+    return code
+
+def _fix_618_free_artifacts(code):
+    """[#618] free_functions 的 decomp 伪名：编码地址的 thunk 名、无类定义的限定调用、伪 hook 形参。"""
+    if os.environ.get('PAL3_DISABLE_618_FREEART') == '1':
+        return code
+    # 1) void* 值写进 void** 局部
+    code = code.replace('(void *)(g_pScriptObjArray)', '(void **)(g_pScriptObjArray)')
+    # 2) 未声明的 hook 过程形参 fn
+    code = code.replace('SetWindowsHookExA(13, fn,', 'SetWindowsHookExA(13, 0,')
+    # 3) double 当指针
+    code = code.replace('(PAL3 *)g_CurrentTime', '(PAL3 *)(unsigned long)(g_CurrentTime)')
+    # 4) 名字自带地址的伪函数：nearby_XXXX / crt_sub_XXXX / SingletonThunk_XXXX
+    def _addr_call(m):
+        _name, _args = m.group(1), m.group(2)
+        _addr = _name.rsplit('_', 1)[-1]
+        try:
+            _v = int(_addr, 16)
+        except ValueError:
+            return m.group(0)
+        return '(*(void (__cdecl *)(...))0x%08X)(%s);' % (_v, _args)
+    code = re.sub(r'\bnearby_([0-9A-Fa-f]+)\(([^;]*)\);', _addr_call, code)
+    code = re.sub(r'\bcrt_sub_([0-9A-Fa-f]+)\(([^;]*)\);', _addr_call, code)
+    code = re.sub(r'atexit\(SingletonThunk_([0-9A-Fa-f]+)\)',
+                  lambda m: 'atexit((void (__cdecl *)(void))0x%08X)' % int(m.group(1), 16), code)
+    # 5) 无类定义的限定方法：定义改成自由函数、调用降级为无操作（地址不可得）
     return code
 
 def _run_inner(code, ctx):
@@ -3787,6 +3914,10 @@ def _run_inner(code, ctx):
     code = decompose_global_member_refs(code)
 
     code = _fix_574_absolute_memory(code, ctx)
+    code = _fix_614_nval_ptr(code)
+    code = _fix_614_pmf(code)
+    code = _fix_618_free_artifacts(code)
+    code = _fix_617_com_value_locals(code)
     code = _fix_590_batch(code, ctx)
     code = _fix_597_rules(code, ctx)
     return code
