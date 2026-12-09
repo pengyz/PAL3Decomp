@@ -953,6 +953,7 @@ def generate_class_cpp(cls_name, methods):
         code = run_transforms(code, ctx)
         code = rewrite_memberfn_slot_assignments(code)   # [T9] memfnptr 槽赋值
         code = _apply_voidstar_casts(code)               # [L-VOIDCAST] void* 显式 cast 律
+        code = code.replace('(void *)(g_pScriptObjArray)', '(void **)(g_pScriptObjArray)')  # [#618] void** 槽
         code = _atexit_member_ref_rewrite(code)          # [atexit虚成员引用修正 2026-11-17]
         code = _apply_template_callform(code)            # [模板形直呼 2026-11-24·用户裁定]
         code = _normalize_deleting_dtor_def(code, cls_name,
@@ -1212,6 +1213,7 @@ def generate_free_funcs_cpp(funcs, atexit_aliases=None):
         code = run_transforms(code, ctx)
         code = rewrite_memberfn_slot_assignments(code)   # [T9] memfnptr 槽赋值
         code = _apply_voidstar_casts(code)               # [L-VOIDCAST] void* 显式 cast 律
+        code = code.replace('(void *)(g_pScriptObjArray)', '(void **)(g_pScriptObjArray)')  # [#618] void** 槽
         code = _atexit_member_ref_rewrite(code)          # [atexit虚成员引用修正 2026-11-17]
         code = _apply_template_callform(code)            # [模板形直呼 2026-11-24·用户裁定]
         transformed.append((f['addr'], code))

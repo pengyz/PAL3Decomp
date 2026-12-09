@@ -16,6 +16,7 @@ Topics:
 - Struct overlap resolution
 - Struct global array access fix
 """
+import json
 import os
 import re
 import struct as _struct
@@ -3209,8 +3210,52 @@ def _fix_618_free_artifacts(code):
     code = re.sub(r'\bcrt_sub_([0-9A-Fa-f]+)\(([^;]*)\);', _addr_call, code)
     code = re.sub(r'atexit\(SingletonThunk_([0-9A-Fa-f]+)\)',
                   lambda m: 'atexit((void (__cdecl *)(void))0x%08X)' % int(m.group(1), 16), code)
-    # 5) 无类定义的限定方法：定义改成自由函数、调用降级为无操作（地址不可得）
+    # 5) 排除类的 `_auto_XXXX` 伪方法：地址编码在名里，改直呼函数指针
+    def _repl_auto(m):
+        _expr, _name, _args = m.group(1), m.group(2), m.group(3)
+        _hex = _name.rsplit('_', 1)[-1]
+        try:
+            _va = int(_hex, 16)
+        except ValueError:
+            return m.group(0)
+        _recv = _expr if _expr.startswith('&') else '&' + _expr
+        return '(*(void (__cdecl *)(...))0x%08X)(%s, %s);' % (_va, _recv, _args)
+    code = re.sub(r'\(\(\(([A-Za-z_]\w*) \*\)&?(\w+)\)\)->\1::(_auto_[0-9A-Fa-f]+)\(([^;]*)\);',
+                  _repl_auto, code)
+    # 5b) 已退役类的 `_auto_XXXX` 伪方法（形如 (((VFileSystem *)&g_X))->VFileSystem::_auto_4221d0(...)）
+    code = code.replace('(((VFileSystem *)&g_RoleSystemInstance))->VFileSystem::_auto_4221d0(',
+                        '(*(void (__cdecl *)(...))0x004221D0)(&g_RoleSystemInstance, ')
+    # 6) 定义行缺调用约定：functions.json sig_model.cc=fastcall
+    _fc = _fix_618_free_artifacts._fc
+    for _n in _fc:
+        code = re.sub(r'^((?:void|int|bool|unsigned \w+) )(%s\()' % re.escape(_n),
+                      r'\1__fastcall \2', code, flags=re.M)
     return code
+
+
+def _load_618_fastcall_names():
+    _fc = {}
+    try:
+        _root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+        _fj = json.load(open(os.path.join(_root, 'data', 'annotations', 'functions.json'), encoding='utf-8'))
+        for _e in _fj.values():
+            _sm = (_e or {}).get('sig_model') or {}
+            if _sm.get('cc') == 'fastcall' and _e.get('name'):
+                _fc[_e['name']] = True
+    except Exception:
+        try:
+            _root = os.getcwd()
+            _fj = json.load(open(os.path.join(_root, 'data', 'annotations', 'functions.json'), encoding='utf-8'))
+            for _e in _fj.values():
+                _sm = (_e or {}).get('sig_model') or {}
+                if _sm.get('cc') == 'fastcall' and _e.get('name'):
+                    _fc[_e['name']] = True
+        except Exception:
+            pass
+    return _fc
+
+_fix_618_free_artifacts._fc = _load_618_fastcall_names()
+
 
 def _run_inner(code, ctx):
     """Stage 5: compiler compatibility fixups (text-level, no AST)."""
@@ -3920,6 +3965,12 @@ def _run_inner(code, ctx):
     code = _fix_617_com_value_locals(code)
     code = _fix_590_batch(code, ctx)
     code = _fix_597_rules(code, ctx)
+    # #622 插件骨架：配置全关 ⇒ code 不变；后续 pass 逐步迁入 registry
+    try:
+        from ..fixups import run_plugins as _run_fixup_plugins
+        code, _ = _run_fixup_plugins('stage5', code, ctx)
+    except ImportError:
+        pass
     return code
 
 

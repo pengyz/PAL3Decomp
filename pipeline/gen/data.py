@@ -610,6 +610,15 @@ class DataStore:
                     _ttarget = _tinfo.get('target_name', '')
                     if not _tname or not _ttarget:
                         continue
+                    # [#618] 目标限定类的类名必须在已建模集合内：退役/排除类
+                    # （class_exclusions 的 pal3a_only）不能作为重命名目标，
+                    # 否则会把自由函数定义/调用改写成未知类的 `Cls::Method`
+                    if '::' in _ttarget:
+                        _tcls = _ttarget.split('::')[0]
+                        if (_tcls not in self.game_classes
+                                and _tcls not in (self.struct_members or {})
+                                and _tcls not in (getattr(self, 'struct_base_names', None) or set())):
+                            continue
                     self.thunks[_tname] = _ttarget
                     self.thunks[_tname.replace('~', '_')] = _ttarget.replace('~', '_')
                     if '::' in _tname:

@@ -478,6 +478,50 @@ def _member_at_or_nested(structs, cls, off, depth=0):
     return False
 
 
+def fold_advisory_warnings(warnings):
+    """[#620] 把 advisory 明细按类折叠成顶层信号行；明细保留（PAL3_CHECK_FULL_WARN=1 展开）。
+
+    返回 summary 列表；每行含条数与可展开提示，不丢计数。
+    """
+    groups = [
+        ('OVERLAP-VIEW', '重叠视图待分解'),
+        ('N32', '虚声明无定义'),
+        ('N30', '全局重叠'),
+        ('N20a', 'del 压制态 L1 载体'),
+        ('N22', 'dtor 对偶'),
+        ('N27', '占位名'),
+        ('N28', '地址后缀名'),
+    ]
+    buckets = {}
+    other = []
+    for w in warnings:
+        for key, label in groups:
+            if w.startswith(key):
+                buckets.setdefault(label, []).append(w)
+                break
+        else:
+            other.append(w)
+    out = []
+    for key, label in groups:
+        items = buckets.get(label)
+        if items:
+            out.append('ADVISORY[%s] %d 条（PAL3_CHECK_FULL_WARN=1 展开）：%s'
+                       % (label, len(items), items[0][:90]))
+    if other:
+        out.append('ADVISORY[其它] %d 条（PAL3_CHECK_FULL_WARN=1 展开）：%s'
+                   % (len(other), other[0][:90]))
+    return out
+
+
+def fold_overlap_view_warnings(items):
+    """[#625] 把 OVERLAP-VIEW 明细折叠成 1 行；全量候选见
+    data/status/overlap_view_candidates.json（owner/offset/建议成员/类型）。"""
+    if not items:
+        return []
+    return ['OVERLAP-VIEW 合计 %d 条（可分解清单 data/status/overlap_view_candidates.json）：%s'
+            % (len(items), items[0][:100])]
+
+
 def _overlap_view_warn(alias, owner, off):
     """[#359] 重叠但 owner 该偏移无成员建模：视图待分解（WARN，不阻断）。"""
     return ('OVERLAP-VIEW: %s 落在 %s 范围内 +0x%x，但 owner 该偏移无成员建模'
@@ -730,17 +774,23 @@ def n30_global_overlap_checks(root):
             else:
                 groups.setdefault(key, []).append(desc)
     warnings = []
-    for key in ('无定义', '容器视图', '占位伪对象', '元素视图'):
-        rows = groups.get(key) or []
-        if not rows:
-            continue
-        warned_key = {
-            '无定义': 'N30全局重叠警告（一侧无定义/尺寸不可证）：%d 对，如 ' % len(rows),
-            '容器视图': 'N30全局重叠警告（结构体容器内视图，成员欠建模）：%d 对，如 ' % len(rows),
-            '占位伪对象': 'N30全局重叠警告（地址式占位伪对象互叠，待正名/定尺寸）：%d 对，如 ' % len(rows),
-            '元素视图': 'N30全局重叠警告（数组元素内的独立全局视图）：%d 对，如 ' % len(rows),
-        }[key]
-        warnings.append(warned_key + '；'.join(rows[:_N30_EXAMPLES]))
+    if os.environ.get('PAL3_CHECK_FULL_WARN') == '1':
+        for key in ('无定义', '容器视图', '占位伪对象', '元素视图'):
+            rows = groups.get(key) or []
+            if not rows:
+                continue
+            warned_key = {
+                '无定义': 'N30全局重叠警告（一侧无定义/尺寸不可证）：%d 对，如 ' % len(rows),
+                '容器视图': 'N30全局重叠警告（结构体容器内视图，成员欠建模）：%d 对，如 ' % len(rows),
+                '占位伪对象': 'N30全局重叠警告（地址式占位伪对象互叠，待正名/定尺寸）：%d 对，如 ' % len(rows),
+                '元素视图': 'N30全局重叠警告（数组元素内的独立全局视图）：%d 对，如 ' % len(rows),
+            }[key]
+            warnings.append(warned_key + '；'.join(rows[:_N30_EXAMPLES]))
+    elif groups:
+        counts = ' / '.join('%s %d' % (k, len(groups[k])) for k in
+                            ('无定义', '容器视图', '占位伪对象', '元素视图') if groups.get(k))
+        warnings.append('N30全局重叠警告（4 类 %d 对，判据/样例见 data/status/n30_explained.json）：%s'
+                        % (sum(len(v) for v in groups.values()), counts))
     return errors, warnings
 
 
@@ -1113,6 +1163,7 @@ def check(struct_dir=None):
             continue
         global_ranges.append((gaddr, gaddr + int(gsize), gname, gtype))
 
+    _ovl_warns = []
     for addr_str, info in globs.items():
         if info.get('type') in ('skip', 'exclude'):
             continue
@@ -1136,7 +1187,10 @@ def check(struct_dir=None):
                     continue  # 可分解视图（成员/嵌套成员/基类子对象成员）
                 # 未命中成员：重叠本身成立（地址范围，二进制证据），但无分解路径
                 # ⇒ 「视图待分解」WARN，不阻断（历史 overlaps_with 白名单退役）。
-                warnings.append(_overlap_view_warn(gname, rname, off))
+                _ovl_warns.append(_overlap_view_warn(gname, rname, off))
+
+    if _ovl_warns:
+        warnings.extend(fold_overlap_view_warnings(_ovl_warns))
 
     # 3c. Annotation globals that are neither in export nor in struct_instance range
     # A global in globals.json with a type must be either:
@@ -3530,12 +3584,20 @@ if __name__ == '__main__':
         print(f"FROZEN: {e}")
     for e in _new_errors:
         print(f"ERROR: {e}")
+    if os.environ.get('PAL3_CHECK_DUMP_WARN') == '1':
+        for i, w in enumerate(warnings, 1):
+            print('WARNIDX %d %s' % (i, w[:160]))
 
+    _shown = warnings
+    if os.environ.get('PAL3_CHECK_FULL_WARN') != '1' and warnings:
+        _shown = fold_advisory_warnings(warnings)
+        print("  (advisory 明细 %d 条已折叠为 %d 类；PAL3_CHECK_FULL_WARN=1 看明细)"
+              % (len(warnings), len(_shown)))
     if _new_errors:
         print(f"\n{len(_new_errors)} new errors + {len(_frozen_errors)} frozen (advisory), "
-              f"{len(warnings)} warnings — FAIL (新增违规阻断; 存量冻结请修后从基线移除)")
+              f"{len(_shown)} warnings — FAIL (新增违规阻断; 存量冻结请修后从基线移除)")
         sys.exit(1)
     else:
         _fz = (' + %d frozen(advisory)' % len(_frozen_errors)) if _frozen_errors else ''
-        print(f"\n0 new errors{_fz}, {len(warnings)} warnings — PASS")
+        print(f"\n0 new errors{_fz}, {len(_shown)} warnings — PASS")
         sys.exit(0)
