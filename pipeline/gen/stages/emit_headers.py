@@ -4813,11 +4813,11 @@ def main():
                 _txt = _mp.read_text(encoding='utf-8', errors='ignore')
             except Exception:
                 _txt = ''
-            if 'C2143 shim' in _txt:
-                try:
-                    _mp.unlink(); _mirror_pruned += 1
-                except Exception:
-                    pass
+            # 旧全副本/悬空垫片一并裁剪：镜像目录唯一合法产物=本轮 shim。
+            try:
+                _mp.unlink(); _mirror_pruned += 1
+            except Exception:
+                pass
         if _mirror_pruned:
             print('  [603] pruned dangling shims: %d (kept %d)' % (_mirror_pruned, len(_shim_names)))
     except Exception:

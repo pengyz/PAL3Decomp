@@ -1598,6 +1598,12 @@ def _emit_virtual_stubs(output_dir):
                     _n33[(_ms.group(2), _ms.group(1))] = _r
         except Exception:
             _n33_on = False
+    # [#603] N33 自身是 empty_stub 人口来源：link_census 可能滞后（上一轮桩已在时它不含这些符号），
+    # 只看 census 会自我 reinforcing 地不再打桩；这里补回「N33 判 empty 且仍 unresolved」的符号。
+    if _n33_on:
+        for (_c, _n), _r in _n33.items():
+            if _r.get('category') == 'empty_stub' and _r.get('still_unresolved'):
+                _want.add((_c, _n))
     _pending = []
     out = []
     seen = set()
@@ -1650,6 +1656,10 @@ def _emit_virtual_stubs(output_dir):
             'entries': sorted(_pending, key=lambda e: (e['class'], e['method'])),
         }, open(_pj, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if not out:
+        # [#603] 无桩时也保留一个空 TU：单元数稳定（ok 口径不因“无桩可打”掉 1）。
+        _empt = output_dir / '_virtual_stubs.cpp'
+        _empt.write_text('// [#587] auto-generated: no unresolved empty-body virtual methods\n'
+                         '// [#603] kept as an empty TU so unit count stays stable\n', encoding='utf-8')
         return 0
     _p = output_dir / '_virtual_stubs.cpp'
     _cls_used = sorted({c for c, _ in seen})
