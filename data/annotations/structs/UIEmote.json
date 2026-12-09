@@ -41,21 +41,9 @@
  },
  "vtables": [
   {
-   "addr": "0x0056b044",
-   "base": null,
+   "addr": "0x0056b050",
+   "base": "scScriptInstance",
    "slots": [
-    {
-     "addr": "0x0044eb40",
-     "name": "Reset"
-    },
-    {
-     "addr": "0x0044ab00",
-     "name": "GetType"
-    },
-    {
-     "addr": "0x004af760",
-     "name": "UpdateFrame"
-    },
     {
      "addr": "0x00445e70"
     },
@@ -64,7 +52,7 @@
     },
     {
      "addr": "0x0044e980",
-     "name": "OnVisible"
+     "name": "Update"
     },
     {
      "addr": "0x00445c10"
@@ -80,7 +68,30 @@
      "addr": "0x00445d10"
     }
    ],
-   "source": "[100 表认领 2026-10-16 重落] UIEmote 主表 A 级：写入点 ctor+101 + 析构族+39 双自证；UIWnd 接口形 + 0x44E5C0 删除析构在槽 | 槽名债清毕 2026-10-16：0x55434F 双注册摘除（CRT amsg_exit(0x19) T145 族）/UNREG 槽天然 slot_<i>/共享名 verified"
+   "source": "[#619 2026-12-09] ctor 0x44e58f `mov [esi],0x56b050` 主表；与 scScriptInstance.json 的 0x56b050 同址，UIEmote 无自有覆盖，按继承表记录。"
+  },
+  {
+   "addr": "0x0056b044",
+   "base": "GameObject",
+   "slots": [
+    {
+     "addr": "0x0044eb40",
+     "name": "_sdtor_adj_thunk",
+     "flags": [
+      "dtor"
+     ],
+     "flags_evidence": "[#619/#627 2026-12-09] 体=sub ecx,0x44; jmp 0x44e5c0，GameObject +0x44 子对象到 UIEmote deleting dtor 的 adjustor thunk，编译器 dtor 产物；缺 flags 使 emit_headers 拒绝生成。"
+    },
+    {
+     "addr": "0x0044ab00",
+     "name": "GetType"
+    },
+    {
+     "addr": "0x004af760",
+     "name": "UpdateFrame"
+    }
+   ],
+   "source": "[#619 2026-12-09] ctor 0x44e595 `mov [esi+0x44],0x56b044`，GameObject 基址 +0x44 的 3 槽次级表；原 10 槽混表拆开。"
   }
  ],
  "methods": {
@@ -129,9 +140,9 @@
    }
   },
   "0x0044eb40": {
-   "name": "Reset",
+   "name": "_sdtor_adj_thunk",
    "name_source": "IDA语义分析 2026-10-31 批3-6",
-   "name_note": "空覆盖虚方法 | C9sig基锚定20261117→void __thiscall(int)(基=UIWnd) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 个数对齐census 20261117: decomp=0 census ABI=1 (RET字节=硬证据) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
+   "name_note": "空覆盖虚方法旧名错误 | [#619 2026-12-09] 体=sub ecx,0x44; jmp 0x44e5c0，是 GameObject +0x44 子对象到 UIEmote deleting dtor 的 adjustor thunk，不是空体 Reset；按其编译器产物语义改名为 _sdtor_adj_thunk | C9sig基锚定20261117→void __thiscall(int)(基=UIWnd) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 个数对齐census 20261117: decomp=0 census ABI=1 (RET字节=硬证据) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
@@ -176,9 +187,13 @@
    "name_source": "IDA语义分析 2026-11-01 批11",
    "name_note": "可见性处理（m_bvisible 检查+offset 19） | C9sig基锚定20261117→void * __thiscall(int nVal1)(基=UIWnd) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 标签基锚20261117→void * __thiscall(int) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | 标签基锚二遍20261117→void * __thiscall(int)",
    "sig_model": {
-    "return": "void *",
+    "return": "BOOL",
     "cc": "thiscall",
     "params": [
+     {
+      "type": "int",
+      "name": null
+     },
      {
       "type": "int",
       "name": null
@@ -188,7 +203,7 @@
     "pending": false
    },
    "evidence_level": "chain_unified",
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnVisible): int(void *,int); 原注解无 | [params清零 2026-11-19] 语料体 a2/a3 声明未消费(幻影参数); 基类 UIWnd 对应槽 0 参 → 清零对齐。C9 参数不一致消解。 | [R3-T5 回滚 2026-11-19] 恢复 params=[int]——复核 D4 ret 0x8 双参硬证 (尾转发 UIWnd::Update 消费 a2/a3)。v2 清零证伪。"
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnVisible): int(void *,int); 原注解无 | [params清零 2026-11-19] 语料体 a2/a3 声明未消费(幻影参数); 基类 UIWnd 对应槽 0 参 → 清零对齐。C9 参数不一致消解。 | [R3-T5 回滚 2026-11-19] 恢复 params=[int]——复核 D4 ret 0x8 双参硬证 (尾转发 UIWnd::Update 消费 a2/a3)。v2 清零证伪。 | [#619 2026-12-09] 0x44e980 `ret 0x8` 硬证 2 个栈参；同址 scScriptInstance::Update 为 BOOL __thiscall(int,int)，本表 UIEmote 槽同样2参，故 return BOOL/params 2，C9 签名一致。"
   },
   "0x0044ab00": {
    "name": "GetType",

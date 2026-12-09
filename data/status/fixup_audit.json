@@ -1,0 +1,797 @@
+{
+ "meta": {
+  "source": "pipeline/gen/stages/stage5_fixup.py",
+  "generated_at": "2026-12-09T19:2x",
+  "passes": 89,
+  "envs": 40,
+  "scope": "stage5_fixup.py 全量 89 + 其它 gen 文件 24",
+  "genwide_defs": 113,
+  "lead_ledger_defs": 111,
+  "env_stage5": 40,
+  "env_gen_lines": 108,
+  "doc_sha16": "32ffc17e0af49ee8"
+ },
+ "passes": [
+  {
+   "name": "_fix_asm_float_constants",
+   "line": 403,
+   "layer": "A_管线必需(decomp/ABI伪影)",
+   "envs": []
+  },
+  {
+   "name": "_fix_asm_data_labels",
+   "line": 438,
+   "layer": "A_管线必需(decomp/ABI伪影)",
+   "envs": []
+  },
+  {
+   "name": "_fix_asm_hex_ambiguity",
+   "line": 445,
+   "layer": "A_管线必需(decomp/ABI伪影)",
+   "envs": []
+  },
+  {
+   "name": "_fix_hex",
+   "line": 447,
+   "layer": "A_管线必需(decomp/ABI伪影)",
+   "envs": []
+  },
+  {
+   "name": "_fix_zero_param_calls",
+   "line": 488,
+   "layer": "A_管线必需(decomp/ABI伪影)",
+   "envs": []
+  },
+  {
+   "name": "_fix_static_method_calls",
+   "line": 507,
+   "layer": "C_待定",
+   "envs": []
+  },
+  {
+   "name": "_fix_explicit_this_calls",
+   "line": 668,
+   "layer": "C_待定",
+   "envs": []
+  },
+  {
+   "name": "_fix_register_this_alias",
+   "line": 728,
+   "layer": "C_待定",
+   "envs": []
+  },
+  {
+   "name": "_fix_line_dword_slots",
+   "line": 1060,
+   "layer": "C_待定",
+   "envs": []
+  },
+  {
+   "name": "_fix_line_dword_store_ptr",
+   "line": 1115,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": []
+  },
+  {
+   "name": "_fix_line_implicit_conv_assign",
+   "line": 1194,
+   "layer": "C_待定",
+   "envs": []
+  },
+  {
+   "name": "_fix_line_deref_slot_ptr_assign",
+   "line": 1262,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": []
+  },
+  {
+   "name": "_fix_line_hex_base_subscript",
+   "line": 1287,
+   "layer": "A_管线必需(decomp/ABI伪影)",
+   "envs": []
+  },
+  {
+   "name": "_fix_line_literal_subscript",
+   "line": 1303,
+   "layer": "C_待定",
+   "envs": []
+  },
+  {
+   "name": "_fix_line_int_to_ptr_assign",
+   "line": 1336,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": []
+  },
+  {
+   "name": "_fix_line_obj_to_int_cast",
+   "line": 1360,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": []
+  },
+  {
+   "name": "_fix_line_plain_var_assign",
+   "line": 1409,
+   "layer": "C_待定",
+   "envs": []
+  },
+  {
+   "name": "_fix_float_literal_form",
+   "line": 1594,
+   "layer": "C_待定",
+   "envs": []
+  },
+  {
+   "name": "_fix_singleton_byvalue_decls",
+   "line": 1655,
+   "layer": "C_待定",
+   "envs": []
+  },
+  {
+   "name": "_fix_line_addr_of_member_call",
+   "line": 1690,
+   "layer": "C_待定",
+   "envs": []
+  },
+  {
+   "name": "_fix_line_pmf_compare_bits",
+   "line": 1720,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": [
+    "PAL3_DISABLE_519_PMFCMP"
+   ]
+  },
+  {
+   "name": "_fix_line_this_compare_bits",
+   "line": 1759,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": [
+    "PAL3_DISABLE_519_THISCMP"
+   ]
+  },
+  {
+   "name": "_fix_line_pmf_int_cast",
+   "line": 1776,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": []
+  },
+  {
+   "name": "_fix_line_enum_const_assign",
+   "line": 1904,
+   "layer": "C_待定",
+   "envs": []
+  },
+  {
+   "name": "_fix_line_enum_rhs_cast",
+   "line": 1924,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": []
+  },
+  {
+   "name": "_fix_line_uint_minus_ptr",
+   "line": 1957,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": []
+  },
+  {
+   "name": "_fix_ptrarray_member_arith",
+   "line": 1990,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": []
+  },
+  {
+   "name": "_fix_line_assign_type_families",
+   "line": 2090,
+   "layer": "C_待定",
+   "envs": []
+  },
+  {
+   "name": "_fix_line_double_ptr_cast",
+   "line": 2113,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": []
+  },
+  {
+   "name": "_fix_line_self_ctor_extra_args",
+   "line": 2128,
+   "layer": "C_待定",
+   "envs": []
+  },
+  {
+   "name": "_fix_line_todo_member_call",
+   "line": 2140,
+   "layer": "C_待定",
+   "envs": []
+  },
+  {
+   "name": "_fix_ptr_misc_families",
+   "line": 2155,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": []
+  },
+  {
+   "name": "_fix_ptr_int_compare",
+   "line": 2182,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": []
+  },
+  {
+   "name": "_fix_uchar_arg_to_char",
+   "line": 2218,
+   "layer": "C_待定",
+   "envs": []
+  },
+  {
+   "name": "_fix_coerce_macro",
+   "line": 2238,
+   "layer": "C_待定",
+   "envs": []
+  },
+  {
+   "name": "_fix_597_rules",
+   "line": 2246,
+   "layer": "C_待定",
+   "envs": []
+  },
+  {
+   "name": "_fix_stale_pointer_lvar",
+   "line": 2350,
+   "layer": "C_待定",
+   "envs": []
+  },
+  {
+   "name": "_fix_typed_fnptr_args",
+   "line": 2391,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": [
+    "PAL3_DISABLE_429_FNPTR"
+   ]
+  },
+  {
+   "name": "_fix_561_dword_member_addr",
+   "line": 2543,
+   "layer": "C_待定",
+   "envs": []
+  },
+  {
+   "name": "_fix_c2664_named_calls",
+   "line": 2552,
+   "layer": "C_待定",
+   "envs": [
+    "PAL3_DISABLE_444_C2664",
+    "PAL3_DISABLE_504_C2664"
+   ]
+  },
+  {
+   "name": "_fix_typed_fnptr_calls",
+   "line": 2618,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": [
+    "PAL3_DISABLE_504_FNPTR"
+   ]
+  },
+  {
+   "name": "_fix_c2440_casts",
+   "line": 2692,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": []
+  },
+  {
+   "name": "_fix_line_qualified_call_receiver",
+   "line": 2771,
+   "layer": "C_待定",
+   "envs": []
+  },
+  {
+   "name": "_fix_line_dword_signed_compare",
+   "line": 2790,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": []
+  },
+  {
+   "name": "_fix_ulong_uint_cast",
+   "line": 2801,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": []
+  },
+  {
+   "name": "_fix_ptr_arith_precedence",
+   "line": 2861,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": []
+  },
+  {
+   "name": "_fix_operator_new_cast",
+   "line": 2866,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": []
+  },
+  {
+   "name": "_declare_leaked_nval_locals",
+   "line": 2982,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": [
+    "PAL3_DISABLE_528_NVAL_LOCAL"
+   ]
+  },
+  {
+   "name": "_fix_574_absolute_memory",
+   "line": 3035,
+   "layer": "C_待定",
+   "envs": [
+    "PAL3_DISABLE_574_ABS"
+   ]
+  },
+  {
+   "name": "_fix_590_batch",
+   "line": 3047,
+   "layer": "C_待定",
+   "envs": [
+    "PAL3_DISABLE_590_BATCH"
+   ]
+  },
+  {
+   "name": "_fix_609_class_tu",
+   "line": 3097,
+   "layer": "C_待定",
+   "envs": [
+    "PAL3_DISABLE_609_CLASSTU"
+   ]
+  },
+  {
+   "name": "_fix_614_nval_ptr",
+   "line": 3127,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": [
+    "PAL3_DISABLE_614_NVAL"
+   ]
+  },
+  {
+   "name": "_fix_614_pmf",
+   "line": 3143,
+   "layer": "A_管线必需(decomp/ABI伪影)",
+   "envs": [
+    "PAL3_DISABLE_614_PMF"
+   ]
+  },
+  {
+   "name": "_fix_617_com_value_locals",
+   "line": 3171,
+   "layer": "C_待定",
+   "envs": [
+    "PAL3_DISABLE_617_COMVAL"
+   ]
+  },
+  {
+   "name": "_fix_618_free_artifacts",
+   "line": 3190,
+   "layer": "C_待定",
+   "envs": [
+    "PAL3_DISABLE_618_FREEART",
+    "PAL3_NO_GMD"
+   ]
+  },
+  {
+   "name": "fix_bool_eq_ptr_cast",
+   "line": 4143,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": [
+    "PAL3_DISABLE_483_BOOL_PTRCAST"
+   ]
+  },
+  {
+   "name": "fix_directinput_int_ptr_args",
+   "line": 4160,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": [
+    "PAL3_DISABLE_485_DINPUT_INTPTR"
+   ]
+  },
+  {
+   "name": "fix_pal3_unit_families",
+   "line": 4172,
+   "layer": "C_待定",
+   "envs": [
+    "PAL3_DISABLE_488_PAL3FAM"
+   ]
+  },
+  {
+   "name": "fix_reg_write_and_literal_subscripts",
+   "line": 4214,
+   "layer": "A_管线必需(decomp/ABI伪影)",
+   "envs": [
+    "PAL3_DISABLE_482_REG_WRITE_SUB",
+    "PAL3_DISABLE_482_LITERAL_BASE_SUB"
+   ]
+  },
+  {
+   "name": "fix_reg_subscript_reads",
+   "line": 4231,
+   "layer": "A_管线必需(decomp/ABI伪影)",
+   "envs": []
+  },
+  {
+   "name": "fix_reg_deref_forms",
+   "line": 4244,
+   "layer": "A_管线必需(decomp/ABI伪影)",
+   "envs": []
+  },
+  {
+   "name": "_fix_raw_newline_in_strings",
+   "line": 4493,
+   "layer": "A_管线必需(decomp/ABI伪影)",
+   "envs": [
+    "PAL3_ENABLE_435_STRNL"
+   ]
+  },
+  {
+   "name": "_fix_c2440_ulong_slots",
+   "line": 4519,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": [
+    "PAL3_ENABLE_435_ULONGSLOT"
+   ]
+  },
+  {
+   "name": "_fix_c2440_ptr_from_int",
+   "line": 4547,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": [
+    "PAL3_ENABLE_435_PTRINT2"
+   ]
+  },
+  {
+   "name": "_fix_ptr_int_compare_families",
+   "line": 4571,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": []
+  },
+  {
+   "name": "_fix_c2440_ptr_to_ulong",
+   "line": 4637,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": [
+    "PAL3_DISABLE_436_PTR2UL",
+    "PAL3_DISABLE_441_PTR2UL"
+   ]
+  },
+  {
+   "name": "_fix_c2440_numeric_to_ptr",
+   "line": 4674,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": [
+    "PAL3_DISABLE_436_NUM2PTR"
+   ]
+  },
+  {
+   "name": "_fix_c2440_fnptr_name_cast",
+   "line": 4712,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": [
+    "PAL3_DISABLE_436_FNPTRADDR"
+   ]
+  },
+  {
+   "name": "_fix_c2440_deref_to_ptr",
+   "line": 4735,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": [
+    "PAL3_DISABLE_436_DEREFPTR"
+   ]
+  },
+  {
+   "name": "_fix_c2440_cast_float_lvalue_ptr",
+   "line": 4763,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": [
+    "PAL3_DISABLE_436_FLOATPTR"
+   ]
+  },
+  {
+   "name": "_fix_c2440_int_cast_before_ptr",
+   "line": 4782,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": [
+    "PAL3_DISABLE_436_INTPTR"
+   ]
+  },
+  {
+   "name": "_fix_c2440_fnptr_pmf_address",
+   "line": 4802,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": [
+    "PAL3_DISABLE_436_PMFADDR"
+   ]
+  },
+  {
+   "name": "_fix_c2440_fnptr_member",
+   "line": 4829,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": [
+    "PAL3_DISABLE_441_BITCAST"
+   ]
+  },
+  {
+   "name": "_fix_c2440_scalar_from_ptr",
+   "line": 4878,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": [
+    "PAL3_DISABLE_441_BITCAST"
+   ]
+  },
+  {
+   "name": "_fix_c2440_ptr_recast",
+   "line": 4905,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": [
+    "PAL3_DISABLE_441_BITCAST"
+   ]
+  },
+  {
+   "name": "_fix_c2440_charptr_elem",
+   "line": 4934,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": [
+    "PAL3_DISABLE_441_BITCAST"
+   ]
+  },
+  {
+   "name": "_fix_c494_addr_of_ptr_cast",
+   "line": 4956,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": []
+  },
+  {
+   "name": "_fix_c494_voidpp_assign",
+   "line": 4964,
+   "layer": "C_待定",
+   "envs": []
+  },
+  {
+   "name": "_fix_early_return_inversion",
+   "line": 4983,
+   "layer": "C_待定",
+   "envs": []
+  },
+  {
+   "name": "_fix_c2059_noarg_call",
+   "line": 5022,
+   "layer": "C_待定",
+   "envs": []
+  },
+  {
+   "name": "_fix_c2440_batch531",
+   "line": 5029,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": []
+  },
+  {
+   "name": "_fix_572_overloaded_pmf",
+   "line": 5092,
+   "layer": "A_管线必需(decomp/ABI伪影)",
+   "envs": [
+    "PAL3_ENABLE_572_PMF"
+   ]
+  },
+  {
+   "name": "_fix_531_explicit_this_calls",
+   "line": 5124,
+   "layer": "C_待定",
+   "envs": [
+    "PAL3_DISABLE_531_THISARG"
+   ]
+  },
+  {
+   "name": "_fix_568_enum_incr",
+   "line": 5203,
+   "layer": "C_待定",
+   "envs": [
+    "PAL3_DISABLE_568_ENUMINC"
+   ]
+  },
+  {
+   "name": "_fix_568_ptr_store_to_char",
+   "line": 5238,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": [
+    "PAL3_ENABLE_568_PTRSTORE"
+   ]
+  },
+  {
+   "name": "_fix_568_deref_array_elem",
+   "line": 5300,
+   "layer": "C_待定",
+   "envs": [
+    "PAL3_DISABLE_571_DEDUPDECL"
+   ]
+  },
+  {
+   "name": "_fix_581_overload_and_fnptr",
+   "line": 5360,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": []
+  },
+  {
+   "name": "_fix_c2440_mfp_void_cast",
+   "line": 5390,
+   "layer": "B_cast兜底(注解可能可表达)",
+   "envs": []
+  },
+  {
+   "name": "_fix_561_buckets",
+   "line": 5408,
+   "layer": "C_待定",
+   "envs": [
+    "PAL3_DISABLE_561_BUCKETS",
+    "PAL3_DISABLE_561_WEAK",
+    "PAL3_ENABLE_561_ENUM"
+   ]
+  }
+ ],
+ "other_files": [
+  "pipeline/gen/test_macro_safe.py",
+  "pipeline/gen/test_deref_cast_parens.py",
+  "pipeline/gen/sig_resolve.py",
+  "pipeline/gen/test_member_index.py",
+  "pipeline/gen/test_bare_expr_form.py",
+  "pipeline/gen/textutil.py",
+  "pipeline/gen/test_ref_arg_cast_guard.py",
+  "pipeline/gen/test_plain_call_decl.py",
+  "pipeline/gen/struct_holes.py",
+  "pipeline/gen/test_identity_resolver.py",
+  "pipeline/gen/tables.py",
+  "pipeline/gen/test_noreturn_strip.py",
+  "pipeline/gen/test_keyword_guard.py",
+  "pipeline/gen/type_names.py",
+  "pipeline/gen/registry.py",
+  "pipeline/gen/test_rdata_skip_override.py",
+  "pipeline/gen/ast_transform.py",
+  "pipeline/gen/test_dtor_intent.py",
+  "pipeline/gen/test_hook_order.py",
+  "pipeline/gen/test_ptr_receiver_form.py",
+  "pipeline/gen/test_base_offset_form.py",
+  "pipeline/gen/test_base_suffix_form.py",
+  "pipeline/gen/test_pmf_cast.py",
+  "pipeline/gen/test_type_names.py",
+  "pipeline/gen/test_arg_cast_family.py",
+  "pipeline/gen/test_bare_value_form.py",
+  "pipeline/gen/test_base_suffix_rewrite.py",
+  "pipeline/gen/test_d1_annotation_identity_routing.py",
+  "pipeline/gen/test_pa13d_receiver_ctor.py",
+  "pipeline/gen/test_mid_qualifier.py",
+  "pipeline/gen/annotation_view.py",
+  "pipeline/gen/test_fix_ref_arg_calls.py",
+  "pipeline/gen/__init__.py",
+  "pipeline/gen/test_call_route.py",
+  "pipeline/gen/test_lvar_dedupe.py",
+  "pipeline/gen/codegen.py",
+  "pipeline/gen/dtor_intent.py",
+  "pipeline/gen/test_c2440_implicit_assign.py",
+  "pipeline/gen/test_enum_rhs_cast.py",
+  "pipeline/gen/type_registry.py",
+  "pipeline/gen/ptr_int_compare.py",
+  "pipeline/gen/test_cast_reg_assignments.py",
+  "pipeline/gen/test_dtor_implicit_strip.py",
+  "pipeline/gen/test_globals_string_decl.py",
+  "pipeline/gen/test_struct_hole_check.py",
+  "pipeline/gen/test_hang3_nails.py",
+  "pipeline/gen/literal_globals.py",
+  "pipeline/gen/reattrib.py",
+  "pipeline/gen/global_overlap.py",
+  "pipeline/gen/test_fnptr_extend.py",
+  "pipeline/gen/test_c2440_c2109_batch4.py",
+  "pipeline/gen/test_stage5_cast_rules.py",
+  "pipeline/gen/inline_union_utils.py",
+  "pipeline/gen/ref_params.py",
+  "pipeline/gen/normalization.py",
+  "pipeline/gen/test_c2440_batch3.py",
+  "pipeline/gen/test_local_fnptr_cc_preserve.py",
+  "pipeline/gen/expected_symbols.py",
+  "pipeline/gen/data.py",
+  "pipeline/gen/test_pipeline.py",
+  "pipeline/gen/test_arg_type_cast.py",
+  "pipeline/gen/test_asm_stack_vars.py",
+  "pipeline/gen/hardcode_policies.py",
+  "pipeline/gen/test_r1_cprime_a.py",
+  "pipeline/gen/test_ref_param_table_b.py",
+  "pipeline/gen/test_lvar_ordinal.py",
+  "pipeline/gen/test_c2440_batch5.py",
+  "pipeline/gen/test_s2_family.py",
+  "pipeline/gen/test_struct_value_cast_fix.py",
+  "pipeline/gen/stages/stage4_substitution.py",
+  "pipeline/gen/stages/emit_cpp.py",
+  "pipeline/gen/stages/base_suffix_rewrite.py",
+  "pipeline/gen/stages/scope_tree.py",
+  "pipeline/gen/stages/stage2_semantic.py",
+  "pipeline/gen/stages/stage1_structural.py",
+  "pipeline/gen/stages/emit_headers.py",
+  "pipeline/gen/stages/__init__.py",
+  "pipeline/gen/stages/recover_extern_decls.py",
+  "pipeline/gen/stages/transform.py",
+  "pipeline/gen/stages/collect.py",
+  "pipeline/gen/stages/scoped_targets.py",
+  "pipeline/gen/stages/stage3_cleanup.py",
+  "pipeline/gen/stages/stage5_fixup.py"
+ ],
+ "b_deep_20": [
+  {
+   "pass": "_fix_line_dword_store_ptr",
+   "missing": "无 DWORD 槽存指针位面声明位"
+  },
+  {
+   "pass": "_fix_line_deref_slot_ptr_assign",
+   "missing": "无结构体槽指针赋值表达位"
+  },
+  {
+   "pass": "_fix_line_int_to_ptr_assign",
+   "missing": "无整型→指针同址位面位"
+  },
+  {
+   "pass": "_fix_line_obj_to_int_cast",
+   "missing": "无对象取址转 int cast 位"
+  },
+  {
+   "pass": "_fix_line_pmf_compare_bits",
+   "missing": "sig_model 无 pmf 形"
+  },
+  {
+   "pass": "_fix_line_this_compare_bits",
+   "missing": "无 this 修饰位"
+  },
+  {
+   "pass": "_fix_line_pmf_int_cast",
+   "missing": "无 PMF 强转表达位"
+  },
+  {
+   "pass": "_fix_line_enum_rhs_cast",
+   "missing": "enum 值有字段、int→enum cast 无位"
+  },
+  {
+   "pass": "_fix_line_uint_minus_ptr",
+   "missing": "无 uint-指针同址位面位"
+  },
+  {
+   "pass": "_fix_ptrarray_member_arith",
+   "missing": "无指针数组元素算术位"
+  },
+  {
+   "pass": "_fix_line_double_ptr_cast",
+   "missing": "无 cast_chain 字段"
+  },
+  {
+   "pass": "_fix_ptr_misc_families",
+   "missing": "无指针-整型族联合位"
+  },
+  {
+   "pass": "_fix_ptr_int_compare",
+   "missing": "无 union-compare 字段"
+  },
+  {
+   "pass": "_fix_typed_fnptr_args",
+   "missing": "params.type 无 fnptr 串"
+  },
+  {
+   "pass": "_fix_typed_fnptr_calls",
+   "missing": "无 fnptr 变量声明位"
+  },
+  {
+   "pass": "_fix_c2440_casts",
+   "missing": "无通用 cast 白名单位（不应有）"
+  },
+  {
+   "pass": "_fix_line_dword_signed_compare",
+   "missing": "无 signedness 修饰"
+  },
+  {
+   "pass": "_fix_ulong_uint_cast",
+   "missing": "别名表可改但面大"
+  },
+  {
+   "pass": "_fix_ptr_arith_precedence",
+   "missing": "无优先级注解位"
+  },
+  {
+   "pass": "_declare_leaked_nval_locals",
+   "missing": "无 local_vars 注入位"
+  }
+ ]
+}

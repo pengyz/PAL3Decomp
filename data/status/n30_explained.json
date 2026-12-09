@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "generated_at": "2026-12-09T20:2x",
+  "source": "data/annotations/globals.json",
+  "total_pairs": 545,
+  "double_defined": 0
+ },
+ "classes": [
+  {
+   "class": "无定义",
+   "count": 65,
+   "criteria": "任一侧 declaration_only 或尺寸不可证（type 缺省/char[] 无界）",
+   "examples": [
+    "0x0058618c g_pfnUpdateFuncs(void *[5]) × 0x00586190 g_szFormat105(char[]) overlap=16",
+    "0x00a00230 byte_A00230(int) × 0x00a00232 word_A00232(skip) overlap=2",
+    "0x00a00231 byte_A00231(int) × 0x00a00232 word_A00232(skip) overlap=3",
+    "0x00a3a7d8 g_ScreenMode(gbBinkVideo) × 0x00aabef6 g_PalScriptTemplate(unsigned char[]) overlap=1371242",
+    "0x00c04360 g_RoleTeamArray(Array) × 0x00c04364 arr(skip) overlap=12"
+   ]
+  },
+  {
+   "class": "容器视图",
+   "count": 302,
+   "criteria": "任一侧是 struct 容器且另一全局落在其 binary_size 内",
+   "examples": [
+    "0x0058b260 g_RoleSystemData(tagRoleSystemData) × 0x0058b38c g_nRoleSystem_58B38C(int) overlap=4",
+    "0x005d4dac g_EffMgrData(tagEffMgrData) × 0x005d4df4 g_EffEditorState(int) overlap=4",
+    "0x005d550c g_effectLogger(Logger) × 0x005d558c FileName(int) overlap=4",
+    "0x005d550c g_effectLogger(Logger) × 0x005d5fe8 g_nTargetSlot(int) overlap=4",
+    "0x007cc178 g_BaseVFileSystem(gbVFileSystem) × 0x00800000 dword_800000(int) overlap=4"
+   ]
+  },
+  {
+   "class": "占位伪对象",
+   "count": 173,
+   "criteria": "byte_/dword_ 名 + int 型等地址式占位",
+   "examples": [
+    "0x0080ab20 byte_80AB20(int) × 0x0080ab21 byte_80AB21(int) overlap=3",
+    "0x0080ac01 byte_80AC01(int) × 0x0080ac02 byte_80AC02(int) overlap=3",
+    "0x0080ac01 byte_80AC01(int) × 0x0080ac03 byte_80AC03(int) overlap=2",
+    "0x0080ac01 byte_80AC01(int) × 0x0080ac04 byte_80AC04(int) overlap=1",
+    "0x0080ac02 byte_80AC02(int) × 0x0080ac03 byte_80AC03(int) overlap=3"
+   ]
+  },
+  {
+   "class": "元素视图",
+   "count": 5,
+   "criteria": "双方尺寸可证、任一侧 T[N] 且内层起址按元素对齐",
+   "examples": [
+    "0x00580a88 Format(char[256]) × 0x00580afc aBasedataSystem(char[28]) overlap=28",
+    "0x0058618c g_pfnUpdateFuncs(void *[5]) × 0x00586194 g_pszSceneSlot2(char *) overlap=4",
+    "0x0058618c g_pfnUpdateFuncs(void *[5]) × 0x00586198 g_pszSceneSlot1(char *) overlap=4",
+    "0x0058618c g_pfnUpdateFuncs(void *[5]) × 0x0058619c pszRoleDir(char *) overlap=4",
+    "0x00c02050 g_ScriptCounters(ScriptCounter[10]) × 0x00c0205c KEEP_dword_0205C(int) overlap=4"
+   ]
+  }
+ ],
+ "sampling": {
+  "n": 20,
+  "explainable": 20,
+  "false_positive_rate": "0/20 = 0%",
+  "method": "固定种子随机抽 20 对，逐对查「一侧尺寸≤0/decl_only/占位名/struct 容器」"
+ }
+}

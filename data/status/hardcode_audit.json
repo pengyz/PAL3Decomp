@@ -1,0 +1,6132 @@
+{
+ "meta": {
+  "scan": "tokenize-based, excludes tests/__pycache__",
+  "files": 115,
+  "raw": 2181,
+  "dedup": 921,
+  "categories": {
+   "B_地址": 105,
+   "E_窗口阈值": 217,
+   "A_符号名": 130,
+   "D_ABI": 122,
+   "C_偏移尺寸": 33
+  },
+  "buckets": {
+   "必须": 179,
+   "应进配置": 347,
+   "应回注解": 58,
+   "待定": 23
+  },
+  "excluded_archive_rows": 314,
+  "live_rows": 607,
+  "experiments": [
+   {
+    "id": "E1",
+    "target": "check_annotations._KNOWN_DECL",
+    "status": "done_full",
+    "two_state": "删白名单 → check 输出逐字同（0 new + 12 frozen, 8 warnings PASS）",
+    "verdict": "应回注解：注解 declaration_only 已覆盖，可删"
+   },
+   {
+    "id": "E2",
+    "target": "reattrib.ROUTED_BATCH0_NAMES.ResetDefaultState",
+    "status": "done_full",
+    "two_state": "冻结输入（ida_structs sha 2e858d02…）删名整树 codegen，tree_sha 400847f0… == T0",
+    "verdict": "应回注解：注解路由已覆盖，名单项可删"
+   },
+   {
+    "id": "E3",
+    "target": "stage5._C2664_RULES.BinkSetVolume",
+    "status": "done_full",
+    "two_state": "冻结输入删规则，tree_sha eae3f379… != T0 400847f0…",
+    "verdict": "应进配置：decomp 调用点缺 cast，注解改不了实参形"
+   },
+   {
+    "id": "E4",
+    "target": "stage5._PTR_RETURN_FUNCS.malloc",
+    "status": "done_full",
+    "two_state": "冻结输入删名，tree_sha f3155aad… != T0",
+    "verdict": "必须：CRT 返回型补铸，注解 schema 不可表达"
+   },
+   {
+    "id": "E5",
+    "target": "stage4._ARRAY_INDEX_CONSTANTS[(_todo_694,89)]",
+    "status": "done_full",
+    "two_state": "冻结输入删映射，tree_sha 400847f0… == T0",
+    "verdict": "应回注解：映射已死，可删/回注解"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 49,
+   "func": "_exe_text_span",
+   "category": "B_地址",
+   "literal": "0x400000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 93,
+   "func": "naming_rule_checks",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 181,
+   "func": "needs_member_attr_warning",
+   "category": "A_符号名",
+   "literal": "Cls::Meth",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 181,
+   "func": "needs_member_attr_warning",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 457,
+   "func": "_member_at_or_nested",
+   "category": "E_窗口阈值",
+   "literal": "4",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 509,
+   "func": "fold_advisory_warnings",
+   "category": "C_偏移尺寸",
+   "literal": "90",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 522,
+   "func": "fold_overlap_view_warnings",
+   "category": "C_偏移尺寸",
+   "literal": "100",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 851,
+   "func": "_check_n31_slot_names",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 858,
+   "func": "_check_n32_virtual_no_def",
+   "category": "A_符号名",
+   "literal": "Class::name",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 892,
+   "func": "_check_n32_virtual_no_def",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 1007,
+   "func": "check",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 1084,
+   "func": "check",
+   "category": "E_窗口阈值",
+   "literal": "16",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 1482,
+   "func": "_base_off",
+   "category": "E_窗口阈值",
+   "literal": "4",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 1486,
+   "func": "_base_off",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 1609,
+   "func": "_base_off",
+   "category": "E_窗口阈值",
+   "literal": "16",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 1700,
+   "func": "_run_type_resolve_gate",
+   "category": "E_窗口阈值",
+   "literal": "14",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 1700,
+   "func": "_run_type_resolve_gate",
+   "category": "E_窗口阈值",
+   "literal": "50",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 1716,
+   "func": "_run_type_resolve_gate",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 1785,
+   "func": "_run_n17_addr_unique_gate",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 1813,
+   "func": "_run_n17_addr_unique_gate",
+   "category": "E_窗口阈值",
+   "literal": "6",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 1915,
+   "func": "_run_n16_schema_gate",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 2087,
+   "func": "_scan_root",
+   "category": "E_窗口阈值",
+   "literal": "40",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 2192,
+   "func": "check_canonical_contract",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 2253,
+   "func": "check_canonical_contract",
+   "category": "E_窗口阈值",
+   "literal": "16",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 2276,
+   "func": "_is_inherited_slot",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 2328,
+   "func": "_is_inherited_slot",
+   "category": "B_地址",
+   "literal": "0x55434f",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 2331,
+   "func": "_is_inherited_slot",
+   "category": "B_地址",
+   "literal": "0x542000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 2331,
+   "func": "_is_inherited_slot",
+   "category": "B_地址",
+   "literal": "0x542200",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 2366,
+   "func": "_is_inherited_slot",
+   "category": "E_窗口阈值",
+   "literal": "40",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 2555,
+   "func": "_anc_slot_chain",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 2599,
+   "func": "_anc_slot_chain",
+   "category": "E_窗口阈值",
+   "literal": "50",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 2612,
+   "func": "_anc_slot_chain",
+   "category": "E_窗口阈值",
+   "literal": "40",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 2715,
+   "func": "_tsize10",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 2897,
+   "func": "_chain_km",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 2916,
+   "func": "_chain_km",
+   "category": "E_窗口阈值",
+   "literal": "20",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 3122,
+   "func": "check_name_drift",
+   "category": "E_窗口阈值",
+   "literal": "16",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 3274,
+   "func": "_norm",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 3289,
+   "func": "_norm",
+   "category": "E_窗口阈值",
+   "literal": "4",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 3376,
+   "func": "check_dtor_carrier_gate",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 3450,
+   "func": "_holes_segment",
+   "category": "E_窗口阈值",
+   "literal": "10",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 3454,
+   "func": "_holes_segment",
+   "category": "E_窗口阈值",
+   "literal": "20",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/check_annotations.py",
+   "line": 3589,
+   "func": "_errkey",
+   "category": "C_偏移尺寸",
+   "literal": "160",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/link_probe.py",
+   "line": 216,
+   "func": "main",
+   "category": "C_偏移尺寸",
+   "literal": "70",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/link_probe.py",
+   "line": 219,
+   "func": "main",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/link_probe.py",
+   "line": 222,
+   "func": "main",
+   "category": "C_偏移尺寸",
+   "literal": "60",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/link_probe.py",
+   "line": 223,
+   "func": "main",
+   "category": "E_窗口阈值",
+   "literal": "3",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/compare_pal3.py",
+   "line": 124,
+   "func": "_split_mangled_name",
+   "category": "A_符号名",
+   "literal": "QAEHPAUAStarPathFinder::NODE",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/compare_pal3.py",
+   "line": 124,
+   "func": "_split_mangled_name",
+   "category": "A_符号名",
+   "literal": "Cls::meth",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/compare_pal3.py",
+   "line": 208,
+   "func": "_load_dtor_candidates",
+   "category": "A_符号名",
+   "literal": "Cls::Cls",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/compare_pal3.py",
+   "line": 277,
+   "func": "build_mangled_map",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/compare_pal3.py",
+   "line": 280,
+   "func": "build_mangled_map",
+   "category": "A_符号名",
+   "literal": "s::~",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/compare_pal3.py",
+   "line": 473,
+   "func": "_ctor_dtor_family",
+   "category": "A_符号名",
+   "literal": "X::~X",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/compare_pal3.py",
+   "line": 473,
+   "func": "_ctor_dtor_family",
+   "category": "A_符号名",
+   "literal": "X::_scalar_dtor",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/compare_pal3.py",
+   "line": 473,
+   "func": "_ctor_dtor_family",
+   "category": "A_符号名",
+   "literal": "X::_sdtor",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/compare_pal3.py",
+   "line": 473,
+   "func": "_ctor_dtor_family",
+   "category": "A_符号名",
+   "literal": "X::X",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/compare_pal3.py",
+   "line": 473,
+   "func": "_ctor_dtor_family",
+   "category": "A_符号名",
+   "literal": "X::ctor",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/compare_pal3.py",
+   "line": 563,
+   "func": "compare_units",
+   "category": "E_窗口阈值",
+   "literal": "8",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/compare_pal3.py",
+   "line": 638,
+   "func": "compare_units",
+   "category": "E_窗口阈值",
+   "literal": "0x14",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/compare_pal3.py",
+   "line": 667,
+   "func": "compare_units",
+   "category": "E_窗口阈值",
+   "literal": "4",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/compare_pal3.py",
+   "line": 731,
+   "func": "compare_units",
+   "category": "E_窗口阈值",
+   "literal": "60",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/compare_pal3.py",
+   "line": 773,
+   "func": "compare_units",
+   "category": "C_偏移尺寸",
+   "literal": "60",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/compare_pal3.py",
+   "line": 808,
+   "func": "compare_units",
+   "category": "E_窗口阈值",
+   "literal": "64",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/compare_pal3.py",
+   "line": 957,
+   "func": "main",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/compare_pal3.py",
+   "line": 990,
+   "func": "main",
+   "category": "E_窗口阈值",
+   "literal": "8",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/compare_pal3.py",
+   "line": 991,
+   "func": "main",
+   "category": "E_窗口阈值",
+   "literal": "34",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/compare_pal3.py",
+   "line": 991,
+   "func": "main",
+   "category": "E_窗口阈值",
+   "literal": "36",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/compare_pal3.py",
+   "line": 992,
+   "func": "main",
+   "category": "E_窗口阈值",
+   "literal": "12",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/compare_pal3.py",
+   "line": 995,
+   "func": "main",
+   "category": "E_窗口阈值",
+   "literal": "60",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/find_function_by_va.py",
+   "line": 16,
+   "func": "read_bytes",
+   "category": "B_地址",
+   "literal": "0x400000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/find_function_by_va.py",
+   "line": 38,
+   "func": "find_function_start",
+   "category": "B_地址",
+   "literal": "0x401000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/find_function_by_va.py",
+   "line": 44,
+   "func": "find_function_start",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/find_function_by_va.py",
+   "line": 103,
+   "func": "main",
+   "category": "B_地址",
+   "literal": "0x518827",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/find_function_by_va.py",
+   "line": 104,
+   "func": "main",
+   "category": "B_地址",
+   "literal": "0x441937",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/compare.py",
+   "line": 38,
+   "func": "<module>",
+   "category": "B_地址",
+   "literal": "0x00400000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/compare.py",
+   "line": 39,
+   "func": "<module>",
+   "category": "B_地址",
+   "literal": "0x00401000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/compare.py",
+   "line": 40,
+   "func": "<module>",
+   "category": "C_偏移尺寸",
+   "literal": "0x1000",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/compare.py",
+   "line": 41,
+   "func": "<module>",
+   "category": "B_地址",
+   "literal": "0x1685D0",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "待定",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/compare.py",
+   "line": 269,
+   "func": "compare_bytes",
+   "category": "E_窗口阈值",
+   "literal": "4",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/compare.py",
+   "line": 285,
+   "func": "compare_bytes",
+   "category": "C_偏移尺寸",
+   "literal": "100",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/compare.py",
+   "line": 307,
+   "func": "compare_bytes",
+   "category": "E_窗口阈值",
+   "literal": "10",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/probe_compile.py",
+   "line": 114,
+   "func": "probe_unit",
+   "category": "E_窗口阈值",
+   "literal": "10",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/probe_compile.py",
+   "line": 275,
+   "func": "main",
+   "category": "E_窗口阈值",
+   "literal": "15",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/decomp_quality.py",
+   "line": 76,
+   "func": "measure",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/extract_type_errors.py",
+   "line": 288,
+   "func": "main",
+   "category": "E_窗口阈值",
+   "literal": "10",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/extract_type_errors.py",
+   "line": 291,
+   "func": "main",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/extract_type_errors.py",
+   "line": 314,
+   "func": "main",
+   "category": "E_窗口阈值",
+   "literal": "20",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/callgraph.py",
+   "line": 34,
+   "func": "<module>",
+   "category": "B_地址",
+   "literal": "0x00401000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/callgraph.py",
+   "line": 35,
+   "func": "<module>",
+   "category": "B_地址",
+   "literal": "0x005695D0",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/callgraph.py",
+   "line": 82,
+   "func": "_free_names",
+   "category": "E_窗口阈值",
+   "literal": "16",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/callgraph.py",
+   "line": 90,
+   "func": "_display_name",
+   "category": "A_符号名",
+   "literal": "class::kind",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/callgraph.py",
+   "line": 314,
+   "func": "cmd_init",
+   "category": "B_地址",
+   "literal": "0x00541900",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/callgraph.py",
+   "line": 325,
+   "func": "cmd_init",
+   "category": "C_偏移尺寸",
+   "literal": "824",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/callgraph.py",
+   "line": 412,
+   "func": "cmd_init",
+   "category": "E_窗口阈值",
+   "literal": "10",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/callgraph.py",
+   "line": 465,
+   "func": "priority_key",
+   "category": "C_偏移尺寸",
+   "literal": "99999",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/callgraph.py",
+   "line": 623,
+   "func": "cmd_expand",
+   "category": "E_窗口阈值",
+   "literal": "10",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/callgraph.py",
+   "line": 741,
+   "func": "cmd_show",
+   "category": "E_窗口阈值",
+   "literal": "15",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/callgraph.py",
+   "line": 808,
+   "func": "cmd_validate",
+   "category": "E_窗口阈值",
+   "literal": "20",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/callgraph.py",
+   "line": 982,
+   "func": "main",
+   "category": "A_符号名",
+   "literal": "PAL3::CreateGfxWindow",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/cli.py",
+   "line": 656,
+   "func": "cmd_tool",
+   "category": "E_窗口阈值",
+   "literal": "3",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/cli.py",
+   "line": 665,
+   "func": "cmd_tool",
+   "category": "E_窗口阈值",
+   "literal": "50",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/cli.py",
+   "line": 879,
+   "func": "cmd_match",
+   "category": "E_窗口阈值",
+   "literal": "12",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/cli.py",
+   "line": 1033,
+   "func": "cmd_probe",
+   "category": "E_窗口阈值",
+   "literal": "10",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/cli.py",
+   "line": 1078,
+   "func": "cmd_probe",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/cli.py",
+   "line": 1201,
+   "func": "_loop_parse",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/cli.py",
+   "line": 1207,
+   "func": "_loop_parse",
+   "category": "E_窗口阈值",
+   "literal": "3",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/preflight.py",
+   "line": 200,
+   "func": "parse_expect",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/type_resolver.py",
+   "line": 186,
+   "func": "_add_nested",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/type_resolver.py",
+   "line": 346,
+   "func": "_base_token",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/type_resolver.py",
+   "line": 363,
+   "func": "iter_type_refs",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/type_resolver.py",
+   "line": 589,
+   "func": "run",
+   "category": "E_窗口阈值",
+   "literal": "40",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/type_resolver.py",
+   "line": 596,
+   "func": "run",
+   "category": "C_偏移尺寸",
+   "literal": "60",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/type_resolver.py",
+   "line": 597,
+   "func": "run",
+   "category": "E_窗口阈值",
+   "literal": "60",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/type_resolver.py",
+   "line": 598,
+   "func": "run",
+   "category": "E_窗口阈值",
+   "literal": "12",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/verify_offset.py",
+   "line": 14,
+   "func": "<module>",
+   "category": "B_地址",
+   "literal": "0x401000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/verify_offset.py",
+   "line": 15,
+   "func": "<module>",
+   "category": "B_地址",
+   "literal": "0x5695D0",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/verify_offset.py",
+   "line": 16,
+   "func": "<module>",
+   "category": "B_地址",
+   "literal": "0x400000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/verify_offset.py",
+   "line": 67,
+   "func": "decode_mem_instruction",
+   "category": "E_窗口阈值",
+   "literal": "3",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/verify_offset.py",
+   "line": 67,
+   "func": "decode_mem_instruction",
+   "category": "E_窗口阈值",
+   "literal": "7",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/verify_offset.py",
+   "line": 67,
+   "func": "decode_mem_instruction",
+   "category": "E_窗口阈值",
+   "literal": "0x05",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/verify_offset.py",
+   "line": 90,
+   "func": "decode_mem_instruction",
+   "category": "E_窗口阈值",
+   "literal": "0x3B",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/validate_mangler.py",
+   "line": 76,
+   "func": "normalize_ida_mangled",
+   "category": "E_窗口阈值",
+   "literal": "3",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/validate_mangler.py",
+   "line": 82,
+   "func": "normalize_ida_mangled",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/validate_mangler.py",
+   "line": 99,
+   "func": "parse_pretty",
+   "category": "A_符号名",
+   "literal": "A::B",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/validate_mangler.py",
+   "line": 99,
+   "func": "parse_pretty",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/validate_mangler.py",
+   "line": 178,
+   "func": "main",
+   "category": "E_窗口阈值",
+   "literal": "60",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/validate_mangler.py",
+   "line": 200,
+   "func": "main",
+   "category": "E_窗口阈值",
+   "literal": "3",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/scan_class_members.py",
+   "line": 19,
+   "func": "read_bytes",
+   "category": "B_地址",
+   "literal": "0x400000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/scan_class_members.py",
+   "line": 30,
+   "func": "parse_displacement",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/scan_class_members.py",
+   "line": 70,
+   "func": "scan_member_accesses",
+   "category": "C_偏移尺寸",
+   "literal": "0x1000",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/scan_class_members.py",
+   "line": 72,
+   "func": "scan_member_accesses",
+   "category": "C_偏移尺寸",
+   "literal": "0x2000",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/scan_class_members.py",
+   "line": 137,
+   "func": "scan_member_accesses",
+   "category": "C_偏移尺寸",
+   "literal": "0x0F",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/scan_class_members.py",
+   "line": 137,
+   "func": "scan_member_accesses",
+   "category": "C_偏移尺寸",
+   "literal": "0xB6",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/scan_class_members.py",
+   "line": 350,
+   "func": "scan_class_methods",
+   "category": "C_偏移尺寸",
+   "literal": "10000",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/snapshots/snapshot.py",
+   "line": 226,
+   "func": "compare",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/snapshots/snapshot.py",
+   "line": 269,
+   "func": "list_snapshots",
+   "category": "E_窗口阈值",
+   "literal": "40",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/sig_resolve.py",
+   "line": 13,
+   "func": "<module>",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/sig_resolve.py",
+   "line": 98,
+   "func": "rewrite_thiscall_fnptr_param",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/sig_resolve.py",
+   "line": 147,
+   "func": "try_struct_member_resolution",
+   "category": "B_地址",
+   "literal": "0x00401000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/gen/sig_resolve.py",
+   "line": 147,
+   "func": "try_struct_member_resolution",
+   "category": "B_地址",
+   "literal": "0x01800000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "待定",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/gen/textutil.py",
+   "line": 31,
+   "func": "rewrite_deleting_dtor_calls",
+   "category": "A_符号名",
+   "literal": "Cls::_sdtor_call_dtor",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/textutil.py",
+   "line": 47,
+   "func": "rewrite_sdtor_newform_calls",
+   "category": "A_符号名",
+   "literal": "Cls::~Cls",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/tables.py",
+   "line": 2,
+   "func": "<module>",
+   "category": "A_符号名",
+   "literal": "py::_build_ref_tables",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 70,
+   "func": "_parse_retn",
+   "category": "E_窗口阈值",
+   "literal": "16",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 122,
+   "func": "_ret_param_slots",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 164,
+   "func": "va2off",
+   "category": "B_地址",
+   "literal": "0x401000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 175,
+   "func": "ret_n_at",
+   "category": "C_偏移尺寸",
+   "literal": "0x1000",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 200,
+   "func": "ret_n_at",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 217,
+   "func": "ret_n_at",
+   "category": "E_窗口阈值",
+   "literal": "4",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 352,
+   "func": "_ensure_bases",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 469,
+   "func": "_load_va_by_method",
+   "category": "E_窗口阈值",
+   "literal": "16",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 480,
+   "func": "_is_this_expr",
+   "category": "C_偏移尺寸",
+   "literal": "400",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 708,
+   "func": "drop_redundant_mid_qualifier",
+   "category": "A_符号名",
+   "literal": "A::Base",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 708,
+   "func": "drop_redundant_mid_qualifier",
+   "category": "A_符号名",
+   "literal": "Base::m",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 721,
+   "func": "drop_redundant_mid_qualifier",
+   "category": "E_窗口阈值",
+   "literal": "3",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 951,
+   "func": "_scan_mrect_base",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 1034,
+   "func": "fix_winqapi_fnptr_casts",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 1037,
+   "func": "_sub",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 1390,
+   "func": "fix_struct_value_casts",
+   "category": "A_符号名",
+   "literal": "Base::m",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 1539,
+   "func": "_parse_sig_arity",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 1556,
+   "func": "rewrite_unqualified_member_call",
+   "category": "A_符号名",
+   "literal": "T::name",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 1578,
+   "func": "rewrite_unqualified_member_call",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 1624,
+   "func": "rewrite_routed_free_calls",
+   "category": "A_符号名",
+   "literal": "Cls::Name",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 1746,
+   "func": "transform_oop_calls",
+   "category": "A_符号名",
+   "literal": "Class::Method",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 1795,
+   "func": "process_node",
+   "category": "E_窗口阈值",
+   "literal": "8",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 1889,
+   "func": "process_node",
+   "category": "E_窗口阈值",
+   "literal": "20",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 1965,
+   "func": "process_node",
+   "category": "A_符号名",
+   "literal": "s::this",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 2278,
+   "func": "_class_method_index",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 2299,
+   "func": "_qualify_this_member_calls",
+   "category": "A_符号名",
+   "literal": "Cls::M",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 2459,
+   "func": "process_node",
+   "category": "A_符号名",
+   "literal": "CCBRoleState::Update",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 2459,
+   "func": "process_node",
+   "category": "A_符号名",
+   "literal": "CCBRoleState::CheckStatus",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 2459,
+   "func": "process_node",
+   "category": "A_符号名",
+   "literal": "CCBRoleState::ProcessActions",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 2459,
+   "func": "process_node",
+   "category": "A_符号名",
+   "literal": "CCBStage::Update",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 2459,
+   "func": "process_node",
+   "category": "A_符号名",
+   "literal": "CCBControl::Update",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 2459,
+   "func": "process_node",
+   "category": "A_符号名",
+   "literal": "CCBRoleState::UpdateEffects",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 2486,
+   "func": "process_node",
+   "category": "A_符号名",
+   "literal": "CCBControlWindow::_CCBControlWindow",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 2486,
+   "func": "process_node",
+   "category": "A_符号名",
+   "literal": "UIListBox::_UIListBox",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 2486,
+   "func": "process_node",
+   "category": "A_符号名",
+   "literal": "CCBControlWindow::CreateButton",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 2486,
+   "func": "process_node",
+   "category": "A_符号名",
+   "literal": "PalScript::Create",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 2486,
+   "func": "process_node",
+   "category": "A_符号名",
+   "literal": "UIWnd::Create",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 2540,
+   "func": "apply_mrect_allowlist",
+   "category": "E_窗口阈值",
+   "literal": "4",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/type_registry.py",
+   "line": 147,
+   "func": "build",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/ptr_int_compare.py",
+   "line": 50,
+   "func": "_load",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/reattrib.py",
+   "line": 2,
+   "func": "<module>",
+   "category": "A_符号名",
+   "literal": "ARC_PlayerAtt::Create__ovl_1",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/reattrib.py",
+   "line": 90,
+   "func": "build_attribution_index",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/reattrib.py",
+   "line": 128,
+   "func": "_name_matches_method",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/reattrib.py",
+   "line": 132,
+   "func": "_decomp_this_type",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/reattrib.py",
+   "line": 140,
+   "func": "_nonthis_param_count",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/reattrib.py",
+   "line": 166,
+   "func": "decide_routing",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/ref_params.py",
+   "line": 20,
+   "func": "_build_ref_tables",
+   "category": "A_符号名",
+   "literal": "Cls::meth",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/ref_params.py",
+   "line": 183,
+   "func": "_build_var_types",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/ref_params.py",
+   "line": 183,
+   "func": "_build_var_types",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/ref_params.py",
+   "line": 183,
+   "func": "_build_var_types",
+   "category": "D_ABI",
+   "literal": "__fastcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/ref_params.py",
+   "line": 185,
+   "func": "_build_var_types",
+   "category": "E_窗口阈值",
+   "literal": "3",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/data.py",
+   "line": 18,
+   "func": "<module>",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/data.py",
+   "line": 18,
+   "func": "<module>",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/data.py",
+   "line": 18,
+   "func": "<module>",
+   "category": "D_ABI",
+   "literal": "__fastcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/data.py",
+   "line": 24,
+   "func": "free_sig_decl",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/data.py",
+   "line": 24,
+   "func": "free_sig_decl",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/data.py",
+   "line": 24,
+   "func": "free_sig_decl",
+   "category": "D_ABI",
+   "literal": "__fastcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/data.py",
+   "line": 683,
+   "func": "_load_struct_bases",
+   "category": "A_符号名",
+   "literal": "A::B",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/data.py",
+   "line": 683,
+   "func": "_load_struct_bases",
+   "category": "A_符号名",
+   "literal": "Base::__vftable",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/data.py",
+   "line": 702,
+   "func": "_load_struct_bases",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/data.py",
+   "line": 819,
+   "func": "_load_annotated_globals",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/data.py",
+   "line": 820,
+   "func": "_load_annotated_globals",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/data.py",
+   "line": 948,
+   "func": "_load_annotated_globals",
+   "category": "E_窗口阈值",
+   "literal": "6",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/data.py",
+   "line": 998,
+   "func": "_load_binary",
+   "category": "B_地址",
+   "literal": "0x56A000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/data.py",
+   "line": 999,
+   "func": "_load_binary",
+   "category": "B_地址",
+   "literal": "0x571000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/gen/data.py",
+   "line": 1000,
+   "func": "_load_binary",
+   "category": "B_地址",
+   "literal": "0x400000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/data.py",
+   "line": 1000,
+   "func": "_load_binary",
+   "category": "E_窗口阈值",
+   "literal": "4",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/data.py",
+   "line": 1022,
+   "func": "try_read_rdata_string",
+   "category": "B_地址",
+   "literal": "0x400000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/data.py",
+   "line": 1042,
+   "func": "try_read_rdata_dword",
+   "category": "B_地址",
+   "literal": "0x400000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/data.py",
+   "line": 1045,
+   "func": "try_read_rdata_dword",
+   "category": "B_地址",
+   "literal": "0x16A000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "待定",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/gen/data.py",
+   "line": 1045,
+   "func": "try_read_rdata_dword",
+   "category": "B_地址",
+   "literal": "0x16000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "待定",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 112,
+   "func": "_try_literal_replacement",
+   "category": "B_地址",
+   "literal": "0x56A000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 112,
+   "func": "_try_literal_replacement",
+   "category": "B_地址",
+   "literal": "0x1897000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "待定",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 125,
+   "func": "_try_literal_replacement",
+   "category": "B_地址",
+   "literal": "0x401000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 130,
+   "func": "_try_literal_replacement",
+   "category": "B_地址",
+   "literal": "0x01010101",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "待定",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 130,
+   "func": "_try_literal_replacement",
+   "category": "B_地址",
+   "literal": "0x00FFFFFF",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "待定",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 130,
+   "func": "_try_literal_replacement",
+   "category": "B_地址",
+   "literal": "0x01234567",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "待定",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 192,
+   "func": "_try_global_name",
+   "category": "C_偏移尺寸",
+   "literal": "89",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "E5: 删 (todo_694,89) 整树 tree_sha 与 T0 相同 ⇒ 映射已死，可回注解/删"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 231,
+   "func": "_load_nested_enum_consts",
+   "category": "A_符号名",
+   "literal": "UIPushButton::PUSH_UP",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 1266,
+   "func": "_p0",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 1303,
+   "func": "_cast_repl",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 1303,
+   "func": "_cast_repl",
+   "category": "E_窗口阈值",
+   "literal": "3",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 1303,
+   "func": "_cast_repl",
+   "category": "E_窗口阈值",
+   "literal": "4",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 1563,
+   "func": "_expr_type",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 1699,
+   "func": "_method_return_index",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 1699,
+   "func": "_method_return_index",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 1699,
+   "func": "_method_return_index",
+   "category": "D_ABI",
+   "literal": "__fastcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 1762,
+   "func": "visit",
+   "category": "E_窗口阈值",
+   "literal": "4",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 1797,
+   "func": "visit",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 2418,
+   "func": "_callee_sig",
+   "category": "E_窗口阈值",
+   "literal": "4",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 2448,
+   "func": "_callee_sig",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 2761,
+   "func": "_fix_base_qualified_access",
+   "category": "A_符号名",
+   "literal": "X::Y",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 2761,
+   "func": "_fix_base_qualified_access",
+   "category": "A_符号名",
+   "literal": "Y::member",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 2761,
+   "func": "_fix_base_qualified_access",
+   "category": "A_符号名",
+   "literal": "SceneObj::GlowObj",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 2761,
+   "func": "_fix_base_qualified_access",
+   "category": "A_符号名",
+   "literal": "A::B",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 2782,
+   "func": "_fix_base_qualified_access",
+   "category": "E_窗口阈值",
+   "literal": "3",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_cpp.py",
+   "line": 137,
+   "func": "_atexit_member_ref_rewrite",
+   "category": "A_符号名",
+   "literal": "Cls::M",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_cpp.py",
+   "line": 137,
+   "func": "_atexit_member_ref_rewrite",
+   "category": "A_符号名",
+   "literal": "COther::DestroyEffect",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_cpp.py",
+   "line": 306,
+   "func": "generate_forward_decls",
+   "category": "B_地址",
+   "literal": "0x401000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_cpp.py",
+   "line": 349,
+   "func": "generate_forward_decls",
+   "category": "B_地址",
+   "literal": "0x580000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_cpp.py",
+   "line": 352,
+   "func": "generate_forward_decls",
+   "category": "B_地址",
+   "literal": "0x1897000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "待定",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_cpp.py",
+   "line": 355,
+   "func": "generate_forward_decls",
+   "category": "B_地址",
+   "literal": "0x01010101",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "待定",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_cpp.py",
+   "line": 355,
+   "func": "generate_forward_decls",
+   "category": "B_地址",
+   "literal": "0x00FFFFFF",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "待定",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_cpp.py",
+   "line": 355,
+   "func": "generate_forward_decls",
+   "category": "B_地址",
+   "literal": "0x01234567",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "待定",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_cpp.py",
+   "line": 457,
+   "func": "generate_forward_decls",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_cpp.py",
+   "line": 673,
+   "func": "_memberfn_pmf_type",
+   "category": "A_符号名",
+   "literal": "cls::method",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_cpp.py",
+   "line": 673,
+   "func": "_memberfn_pmf_type",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_cpp.py",
+   "line": 720,
+   "func": "rewrite_memberfn_slot_assignments",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_cpp.py",
+   "line": 765,
+   "func": "_repl_cast",
+   "category": "A_符号名",
+   "literal": "std::string",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_cpp.py",
+   "line": 790,
+   "func": "_apply_lvar_overrides",
+   "category": "E_窗口阈值",
+   "literal": "40",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_cpp.py",
+   "line": 871,
+   "func": "_apply_voidstar_casts",
+   "category": "A_符号名",
+   "literal": "Cls::Name",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_cpp.py",
+   "line": 993,
+   "func": "generate_class_cpp",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_cpp.py",
+   "line": 1428,
+   "func": "_normalize_deleting_dtor_def",
+   "category": "A_符号名",
+   "literal": "s::~",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_cpp.py",
+   "line": 1437,
+   "func": "_normalize_deleting_dtor_def",
+   "category": "C_偏移尺寸",
+   "literal": "200",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_cpp.py",
+   "line": 1481,
+   "func": "_flush_adjudication_queue",
+   "category": "E_窗口阈值",
+   "literal": "12",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_cpp.py",
+   "line": 1537,
+   "func": "_ida_flags_for",
+   "category": "E_窗口阈值",
+   "literal": "60",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_cpp.py",
+   "line": 1582,
+   "func": "_emit_virtual_stubs",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/base_suffix_rewrite.py",
+   "line": 2,
+   "func": "<module>",
+   "category": "A_符号名",
+   "literal": "Base::member",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/scope_tree.py",
+   "line": 41,
+   "func": "parent_key",
+   "category": "A_符号名",
+   "literal": "AStarPathFinder::NODE",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/scope_tree.py",
+   "line": 41,
+   "func": "parent_key",
+   "category": "A_符号名",
+   "literal": "A::B",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/scope_tree.py",
+   "line": 81,
+   "func": "build",
+   "category": "B_地址",
+   "literal": "0xFFFFFFFFFFFFFFFF",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/gen/stages/stage2_semantic.py",
+   "line": 1,
+   "func": "<module>",
+   "category": "A_符号名",
+   "literal": "Class::Method",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage2_semantic.py",
+   "line": 69,
+   "func": "run",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage1_structural.py",
+   "line": 142,
+   "func": "rename_this_identifier",
+   "category": "E_窗口阈值",
+   "literal": "4",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage1_structural.py",
+   "line": 149,
+   "func": "_ensure_stdcall_def",
+   "category": "A_符号名",
+   "literal": "CCBStageCam::DlgProc",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage1_structural.py",
+   "line": 149,
+   "func": "_ensure_stdcall_def",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage1_structural.py",
+   "line": 149,
+   "func": "_ensure_stdcall_def",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage1_structural.py",
+   "line": 230,
+   "func": "run",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage1_structural.py",
+   "line": 230,
+   "func": "run",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage1_structural.py",
+   "line": 230,
+   "func": "run",
+   "category": "D_ABI",
+   "literal": "__fastcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage1_structural.py",
+   "line": 269,
+   "func": "run",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage1_structural.py",
+   "line": 383,
+   "func": "_find_declarator",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage1_structural.py",
+   "line": 590,
+   "func": "_regex_fallback",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage1_structural.py",
+   "line": 592,
+   "func": "_regex_fallback",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage1_structural.py",
+   "line": 593,
+   "func": "_regex_fallback",
+   "category": "D_ABI",
+   "literal": "__fastcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 174,
+   "func": "_imported_slot_addrs",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 793,
+   "func": "_family_graph",
+   "category": "A_符号名",
+   "literal": "UIWnd::Update",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 793,
+   "func": "_family_graph",
+   "category": "A_符号名",
+   "literal": "CEffObj::Update",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 918,
+   "func": "_family_vote_sig",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 1016,
+   "func": "_template_callform_map",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 1200,
+   "func": "_get_nested_enum_index",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 1228,
+   "func": "_packed_inline_size",
+   "category": "E_窗口阈值",
+   "literal": "8",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 1373,
+   "func": "parse_signature",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 1421,
+   "func": "parse_signature",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 1421,
+   "func": "parse_signature",
+   "category": "D_ABI",
+   "literal": "__fastcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 1483,
+   "func": "_parse_mangled_class_qual",
+   "category": "A_符号名",
+   "literal": "AStarPathFinder::NODE",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 1500,
+   "func": "demangle_name",
+   "category": "A_符号名",
+   "literal": "Outer::Inner",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 1799,
+   "func": "simplify_stl_type",
+   "category": "A_符号名",
+   "literal": "std::vector",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 1799,
+   "func": "simplify_stl_type",
+   "category": "A_符号名",
+   "literal": "std::allocator",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 1799,
+   "func": "simplify_stl_type",
+   "category": "A_符号名",
+   "literal": "std::queue",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 1799,
+   "func": "simplify_stl_type",
+   "category": "A_符号名",
+   "literal": "std::deque",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 1799,
+   "func": "simplify_stl_type",
+   "category": "A_符号名",
+   "literal": "std::basic_string",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 1799,
+   "func": "simplify_stl_type",
+   "category": "A_符号名",
+   "literal": "std::char_traits",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 1806,
+   "func": "simplify_stl_type",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 1813,
+   "func": "simplify_stl_type",
+   "category": "A_符号名",
+   "literal": "std::string",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 1984,
+   "func": "_emit_nested_struct",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 2017,
+   "func": "_offset0_is_vptr_member",
+   "category": "A_符号名",
+   "literal": "SceneMgr::Create",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 2266,
+   "func": "generate_header",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 2266,
+   "func": "generate_header",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 2266,
+   "func": "generate_header",
+   "category": "D_ABI",
+   "literal": "__fastcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 2725,
+   "func": "_sanitize_template_base",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 2743,
+   "func": "_sanitize_template_base",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 3109,
+   "func": "_emit_member",
+   "category": "E_窗口阈值",
+   "literal": "60",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 3145,
+   "func": "_emit_member",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 3683,
+   "func": "_norm_addr",
+   "category": "E_窗口阈值",
+   "literal": "40",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 3747,
+   "func": "_norm_addr",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 3821,
+   "func": "_norm_addr",
+   "category": "E_窗口阈值",
+   "literal": "16",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 3901,
+   "func": "_method_sort_key",
+   "category": "E_窗口阈值",
+   "literal": "30",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 3906,
+   "func": "_method_sort_key",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 3978,
+   "func": "_fix_param",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 4074,
+   "func": "_safe_method_name",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 4527,
+   "func": "main",
+   "category": "B_地址",
+   "literal": "0xFFFFFFFFFFFFFFFF",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 4917,
+   "func": "_collect_deep",
+   "category": "E_窗口阈值",
+   "literal": "10",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 5039,
+   "func": "_block_byval_deps",
+   "category": "E_窗口阈值",
+   "literal": "40",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 5040,
+   "func": "_block_byval_deps",
+   "category": "C_偏移尺寸",
+   "literal": "40",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 5058,
+   "func": "_block_byval_deps",
+   "category": "E_窗口阈值",
+   "literal": "12",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 5164,
+   "func": "_ann_global_type_map",
+   "category": "E_窗口阈值",
+   "literal": "16",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 5251,
+   "func": "_forced_global_entries",
+   "category": "B_地址",
+   "literal": "0x401000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 5251,
+   "func": "_forced_global_entries",
+   "category": "B_地址",
+   "literal": "0x580000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 5251,
+   "func": "_forced_global_entries",
+   "category": "B_地址",
+   "literal": "0x900000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "待定",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 5279,
+   "func": "_read_c_string",
+   "category": "B_地址",
+   "literal": "0x400000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 5294,
+   "func": "_read_c_string",
+   "category": "E_窗口阈值",
+   "literal": "0x20",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 5357,
+   "func": "generate_globals",
+   "category": "B_地址",
+   "literal": "0x580000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 5358,
+   "func": "generate_globals",
+   "category": "B_地址",
+   "literal": "0x56A000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 5359,
+   "func": "generate_globals",
+   "category": "B_地址",
+   "literal": "0x57F178",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 5360,
+   "func": "generate_globals",
+   "category": "B_地址",
+   "literal": "0xBF0000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "待定",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 5366,
+   "func": "read_init_value",
+   "category": "B_地址",
+   "literal": "0x400000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 5388,
+   "func": "read_init_value",
+   "category": "B_地址",
+   "literal": "0x7FFFFFFF",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "待定",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 5699,
+   "func": "extract_base_type",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 5995,
+   "func": "_read_init_array",
+   "category": "B_地址",
+   "literal": "0x400000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 5996,
+   "func": "_read_init_array",
+   "category": "B_地址",
+   "literal": "0xBF0000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "待定",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 6022,
+   "func": "_read_init_array",
+   "category": "E_窗口阈值",
+   "literal": "8",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 6029,
+   "func": "_read_init_array",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 6032,
+   "func": "_read_init_array",
+   "category": "B_地址",
+   "literal": "0x7FFFFFFF",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "待定",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 6039,
+   "func": "_read_init_value",
+   "category": "B_地址",
+   "literal": "0x400000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 6040,
+   "func": "_read_init_value",
+   "category": "B_地址",
+   "literal": "0xBF0000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "待定",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 6071,
+   "func": "_read_init_value",
+   "category": "B_地址",
+   "literal": "0x7FFFFFFF",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "待定",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 6082,
+   "func": "_read_init_value",
+   "category": "E_窗口阈值",
+   "literal": "32",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 6139,
+   "func": "_read_crt_init_data",
+   "category": "E_窗口阈值",
+   "literal": "16",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 6188,
+   "func": "generate_globals_cpp",
+   "category": "B_地址",
+   "literal": "0x580000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 6189,
+   "func": "generate_globals_cpp",
+   "category": "B_地址",
+   "literal": "0x56A000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 6190,
+   "func": "generate_globals_cpp",
+   "category": "B_地址",
+   "literal": "0x57F178",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 6191,
+   "func": "generate_globals_cpp",
+   "category": "B_地址",
+   "literal": "0xBF0000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "待定",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 6277,
+   "func": "_should_skip_global",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/recover_extern_decls.py",
+   "line": 1,
+   "func": "<module>",
+   "category": "A_符号名",
+   "literal": "Class::Method",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/recover_extern_decls.py",
+   "line": 48,
+   "func": "_with_varargs",
+   "category": "E_窗口阈值",
+   "literal": "6",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/recover_extern_decls.py",
+   "line": 50,
+   "func": "_with_varargs",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/transform.py",
+   "line": 63,
+   "func": "make_context",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/transform.py",
+   "line": 154,
+   "func": "_thunk_keep_tailjump",
+   "category": "B_地址",
+   "literal": "0x401000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/stages/transform.py",
+   "line": 154,
+   "func": "_thunk_keep_tailjump",
+   "category": "B_地址",
+   "literal": "0x56A000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/stages/transform.py",
+   "line": 191,
+   "func": "run_transforms",
+   "category": "E_窗口阈值",
+   "literal": "4",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/collect.py",
+   "line": 97,
+   "func": "_get_skip_classes",
+   "category": "E_窗口阈值",
+   "literal": "60",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/collect.py",
+   "line": 197,
+   "func": "_apply_export_surface_facts",
+   "category": "E_窗口阈值",
+   "literal": "6",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/collect.py",
+   "line": 204,
+   "func": "_apply_export_surface_facts",
+   "category": "E_窗口阈值",
+   "literal": "12",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/collect.py",
+   "line": 315,
+   "func": "collect_functions",
+   "category": "A_符号名",
+   "literal": "s::_scalar_dtor",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 1,
+   "func": "<module>",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 133,
+   "func": "_parse_accessors",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 536,
+   "func": "_decode_vtbl_call",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 536,
+   "func": "_decode_vtbl_call",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 536,
+   "func": "_decode_vtbl_call",
+   "category": "D_ABI",
+   "literal": "__fastcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 645,
+   "func": "_resolve_vtbl_method",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 645,
+   "func": "_resolve_vtbl_method",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 645,
+   "func": "_resolve_vtbl_method",
+   "category": "D_ABI",
+   "literal": "__fastcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 665,
+   "func": "_vtbl_method_name",
+   "category": "A_符号名",
+   "literal": "Base::Method",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 715,
+   "func": "_load_vtbl_index",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 781,
+   "func": "_load_vtbl_index",
+   "category": "C_偏移尺寸",
+   "literal": "4096",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 1120,
+   "func": "_vtbl_stub_name",
+   "category": "E_窗口阈值",
+   "literal": "8",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 1418,
+   "func": "_base_names_of",
+   "category": "E_窗口阈值",
+   "literal": "12",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 1432,
+   "func": "_static_member_type",
+   "category": "E_窗口阈值",
+   "literal": "12",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 1467,
+   "func": "_qualified_vftable_offset",
+   "category": "A_符号名",
+   "literal": "A::B",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 1505,
+   "func": "_fold_vftable_mask",
+   "category": "A_符号名",
+   "literal": "Base::__vftable",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 1625,
+   "func": "_scan_close",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 1657,
+   "func": "_split_top",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 1745,
+   "func": "_expand_pair64_point",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 1841,
+   "func": "run",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 1874,
+   "func": "_fix_coerce",
+   "category": "B_地址",
+   "literal": "0xFFFFFFFF",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 1914,
+   "func": "_fix_coerce",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 1914,
+   "func": "_fix_coerce",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 1946,
+   "func": "_try_resolve_vtable",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 1946,
+   "func": "_try_resolve_vtable",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 1975,
+   "func": "_try_resolve_vtable3",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 1975,
+   "func": "_try_resolve_vtable3",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage3_cleanup.py",
+   "line": 2003,
+   "func": "_try_resolve_vtable2",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 105,
+   "func": "_apply_text_substitutions",
+   "category": "A_符号名",
+   "literal": "std::_String_iterator",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 105,
+   "func": "_apply_text_substitutions",
+   "category": "A_符号名",
+   "literal": "std::char_traits",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 105,
+   "func": "_apply_text_substitutions",
+   "category": "A_符号名",
+   "literal": "std::allocator",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 106,
+   "func": "_apply_text_substitutions",
+   "category": "A_符号名",
+   "literal": "std::string",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 107,
+   "func": "_apply_text_substitutions",
+   "category": "A_符号名",
+   "literal": "std::_String_const_iterator",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 161,
+   "func": "_apply_text_substitutions",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 508,
+   "func": "_fix_static_method_calls",
+   "category": "A_符号名",
+   "literal": "ClassName::Method",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 611,
+   "func": "_sig_arity",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 639,
+   "func": "rewrite_explicit_this_call",
+   "category": "A_符号名",
+   "literal": "Cls::M",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 639,
+   "func": "rewrite_explicit_this_call",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 669,
+   "func": "_fix_explicit_this_calls",
+   "category": "A_符号名",
+   "literal": "Cls::M",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 669,
+   "func": "_fix_explicit_this_calls",
+   "category": "A_符号名",
+   "literal": "Cls::CreateObj",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 837,
+   "func": "_fix_register_this_alias",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 837,
+   "func": "_fix_register_this_alias",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 862,
+   "func": "_sig_call_return_type",
+   "category": "A_符号名",
+   "literal": "Cls::Method",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 962,
+   "func": "_expr_is_pointer",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1162,
+   "func": "_globals_h_types",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1691,
+   "func": "_fix_line_addr_of_member_call",
+   "category": "A_符号名",
+   "literal": "Cls::GetInstance",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1691,
+   "func": "_fix_line_addr_of_member_call",
+   "category": "A_符号名",
+   "literal": "Cls::Call",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1708,
+   "func": "_pmf_ref_is_method",
+   "category": "A_符号名",
+   "literal": "Cls::Member",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1721,
+   "func": "_fix_line_pmf_compare_bits",
+   "category": "A_符号名",
+   "literal": "Cls::Method",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1838,
+   "func": "_sub_bare",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2141,
+   "func": "_fix_line_todo_member_call",
+   "category": "A_符号名",
+   "literal": "Class::_todo_HHHHHH",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2149,
+   "func": "_fix_line_todo_member_call",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2464,
+   "func": "_bal",
+   "category": "A_符号名",
+   "literal": "PtrArray::SetAt",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2465,
+   "func": "_bal",
+   "category": "A_符号名",
+   "literal": "RoleSystem::GetPosition",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2466,
+   "func": "_bal",
+   "category": "A_符号名",
+   "literal": "CCBUICtrl::SendWindowMessage",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2467,
+   "func": "_bal",
+   "category": "A_符号名",
+   "literal": "CCBUICtrl::FormatCombatBuffer",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2472,
+   "func": "_bal",
+   "category": "A_符号名",
+   "literal": "PtrArray::CopyRange",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2473,
+   "func": "_bal",
+   "category": "A_符号名",
+   "literal": "PalScript::CopyFrom",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2477,
+   "func": "_bal",
+   "category": "A_符号名",
+   "literal": "gbRay::IsColTriangle",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2482,
+   "func": "_bal",
+   "category": "A_符号名",
+   "literal": "CCBSystem::CreateUIObj",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2483,
+   "func": "_bal",
+   "category": "A_符号名",
+   "literal": "UIPushButton::CreateFromTemplate",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2619,
+   "func": "_fix_typed_fnptr_calls",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2619,
+   "func": "_fix_typed_fnptr_calls",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2633,
+   "func": "_fix_typed_fnptr_calls",
+   "category": "E_窗口阈值",
+   "literal": "3",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2772,
+   "func": "_fix_line_qualified_call_receiver",
+   "category": "A_符号名",
+   "literal": "Cls::Method",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2772,
+   "func": "_fix_line_qualified_call_receiver",
+   "category": "A_符号名",
+   "literal": "UIScenePanel::UIScenePanel",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2772,
+   "func": "_fix_line_qualified_call_receiver",
+   "category": "A_符号名",
+   "literal": "Cls::M",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2880,
+   "func": "_fix_operator_new_cast",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2923,
+   "func": "_rewrite_new_expression",
+   "category": "A_符号名",
+   "literal": "T::T",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 3052,
+   "func": "_fix_590_batch",
+   "category": "A_符号名",
+   "literal": "s::operator",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 3089,
+   "func": "_fix_590_batch",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 3153,
+   "func": "_repl",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 3226,
+   "func": "_repl_auto",
+   "category": "A_符号名",
+   "literal": "VFileSystem::_auto_4221d0",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 3232,
+   "func": "_repl_auto",
+   "category": "D_ABI",
+   "literal": "__fastcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 3376,
+   "func": "_pa2_rewrite",
+   "category": "A_符号名",
+   "literal": "CEffModel::CEffModel",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 3381,
+   "func": "_pa2_rewrite",
+   "category": "A_符号名",
+   "literal": "UITitle_BBTY::_nearby_452570",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 3440,
+   "func": "_pa2_rewrite",
+   "category": "A_符号名",
+   "literal": "std::_Xlen",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 3464,
+   "func": "_pa2_rewrite",
+   "category": "A_符号名",
+   "literal": "gbVFileSystem::Read",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 3471,
+   "func": "_pa2_rewrite",
+   "category": "A_符号名",
+   "literal": "gbVFileSystem::Init",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 3494,
+   "func": "_pa2_rewrite",
+   "category": "A_符号名",
+   "literal": "gbGeomNode::gbGeomNode",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 3547,
+   "func": "_pa2_rewrite",
+   "category": "A_符号名",
+   "literal": "gbVec3D::gbVec3D",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 3602,
+   "func": "_pa2_rewrite",
+   "category": "A_符号名",
+   "literal": "Object3D::RenderObjectScene",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 3629,
+   "func": "_pa2_rewrite",
+   "category": "A_符号名",
+   "literal": "j_j_codecvt_base::do_always_noconv",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 3633,
+   "func": "_pa2_rewrite",
+   "category": "A_符号名",
+   "literal": "std::codecvt_base",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 3681,
+   "func": "_pa2_rewrite",
+   "category": "A_符号名",
+   "literal": "UIScene::GetSys",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4162,
+   "func": "fix_bool_eq_ptr_cast",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4197,
+   "func": "_coerce",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4238,
+   "func": "fix_reg_subscript_reads",
+   "category": "A_符号名",
+   "literal": "ScriptVM::ExecuteBlock",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4362,
+   "func": "qualify_shadowed_free_calls",
+   "category": "A_符号名",
+   "literal": "Class::N",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4719,
+   "func": "_fix_c2440_fnptr_name_cast",
+   "category": "A_符号名",
+   "literal": "CCBStageCam::StoreCurrentView",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4719,
+   "func": "_fix_c2440_fnptr_name_cast",
+   "category": "A_符号名",
+   "literal": "Qualified::Name",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4719,
+   "func": "_fix_c2440_fnptr_name_cast",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4719,
+   "func": "_fix_c2440_fnptr_name_cast",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4809,
+   "func": "_fix_c2440_fnptr_pmf_address",
+   "category": "A_符号名",
+   "literal": "Cls::Method",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4809,
+   "func": "_fix_c2440_fnptr_pmf_address",
+   "category": "A_符号名",
+   "literal": "Cls::Name",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4955,
+   "func": "_fix_c2440_charptr_elem",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4955,
+   "func": "_fix_c2440_charptr_elem",
+   "category": "E_窗口阈值",
+   "literal": "3",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4955,
+   "func": "_fix_c2440_charptr_elem",
+   "category": "E_窗口阈值",
+   "literal": "4",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4955,
+   "func": "_fix_c2440_charptr_elem",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5036,
+   "func": "_fix_c2440_batch531",
+   "category": "A_符号名",
+   "literal": "Cls::Cls",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5079,
+   "func": "ptrish",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5099,
+   "func": "_fix_572_overloaded_pmf",
+   "category": "A_符号名",
+   "literal": "Cls::M",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5124,
+   "func": "_sub",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5125,
+   "func": "_sub",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5131,
+   "func": "_fix_531_explicit_this_calls",
+   "category": "A_符号名",
+   "literal": "Cls::M",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5285,
+   "func": "_dedupe_local_decls",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5285,
+   "func": "_dedupe_local_decls",
+   "category": "E_窗口阈值",
+   "literal": "3",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5369,
+   "func": "_fix_581_overload_and_fnptr",
+   "category": "A_符号名",
+   "literal": "CCBSystem::PassCmdToThread",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5371,
+   "func": "_fix_581_overload_and_fnptr",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5379,
+   "func": "_fix_581_overload_and_fnptr",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5425,
+   "func": "_fix_561_buckets",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5451,
+   "func": "_fix_561_buckets",
+   "category": "E_窗口阈值",
+   "literal": "3",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5463,
+   "func": "_fix_561_buckets",
+   "category": "E_窗口阈值",
+   "literal": "4",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/probe_thiscall_parse.py",
+   "line": 5,
+   "func": "<module>",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/probe_thiscall_parse.py",
+   "line": 8,
+   "func": "<module>",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/probe_thiscall_parse.py",
+   "line": 17,
+   "func": "<module>",
+   "category": "E_窗口阈值",
+   "literal": "60",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 287,
+   "func": "_usz",
+   "category": "B_地址",
+   "literal": "0xFFFFFFFFFFFFFFFF",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 407,
+   "func": "_make_vtable_method_type",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 414,
+   "func": "_make_vtable_method_type",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 556,
+   "func": "next_member_offset",
+   "category": "E_窗口阈值",
+   "literal": "4",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 703,
+   "func": "_has_pdb_definition",
+   "category": "B_地址",
+   "literal": "0xFFFFFFFFFFFFFFFF",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 727,
+   "func": "create_fixed_struct_diff",
+   "category": "E_窗口阈值",
+   "literal": "16",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 764,
+   "func": "create_fixed_struct_diff",
+   "category": "B_地址",
+   "literal": "0xFFFFFFFFFFFFFFFF",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 975,
+   "func": "_verify_named_udt",
+   "category": "B_地址",
+   "literal": "0xFFFFFFFFFFFFFFFF",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 1086,
+   "func": "create_fixed_struct",
+   "category": "B_地址",
+   "literal": "0xFFFFFFFFFFFFFFFF",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 1290,
+   "func": "create_fixed_struct",
+   "category": "C_偏移尺寸",
+   "literal": "10000",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 1550,
+   "func": "_get_addr_index",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 1619,
+   "func": "_slot_param_count",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 1635,
+   "func": "_split_demangled_member",
+   "category": "A_符号名",
+   "literal": "gbVec3D::operator",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 1635,
+   "func": "_split_demangled_member",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 1915,
+   "func": "_fix_gbengine_import_slots",
+   "category": "A_符号名",
+   "literal": "gbVFileSystem::Read",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 1915,
+   "func": "_fix_gbengine_import_slots",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 1941,
+   "func": "_cb",
+   "category": "E_窗口阈值",
+   "literal": "3",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 1976,
+   "func": "_cb",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 2189,
+   "func": "import_gbengine_types",
+   "category": "B_地址",
+   "literal": "0xFFFFFFFFFFFFFFFF",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 2272,
+   "func": "_set_import_type",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 2274,
+   "func": "_set_import_type",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 2314,
+   "func": "_set_import_type",
+   "category": "D_ABI",
+   "literal": "__fastcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 2372,
+   "func": "_try_apply_type_tinfo",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 2373,
+   "func": "_try_apply_type_tinfo",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 2373,
+   "func": "_try_apply_type_tinfo",
+   "category": "D_ABI",
+   "literal": "__fastcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 2484,
+   "func": "_build_method_tinfo_prog",
+   "category": "E_窗口阈值",
+   "literal": "60",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 2488,
+   "func": "_apply_func_type_parse",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 2564,
+   "func": "apply_annotations",
+   "category": "E_窗口阈值",
+   "literal": "20",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 2569,
+   "func": "apply_annotations",
+   "category": "B_地址",
+   "literal": "0x00401000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 2569,
+   "func": "apply_annotations",
+   "category": "B_地址",
+   "literal": "0x00560000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 2600,
+   "func": "apply_annotations",
+   "category": "B_地址",
+   "literal": "0x005695D0",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 2678,
+   "func": "apply_annotations",
+   "category": "E_窗口阈值",
+   "literal": "10",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 2679,
+   "func": "apply_annotations",
+   "category": "E_窗口阈值",
+   "literal": "40",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 2868,
+   "func": "_add_member",
+   "category": "E_窗口阈值",
+   "literal": "40",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 2895,
+   "func": "_read_idb_enum_values",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 2895,
+   "func": "_read_idb_enum_values",
+   "category": "E_窗口阈值",
+   "literal": "63",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 2897,
+   "func": "_read_idb_enum_values",
+   "category": "E_窗口阈值",
+   "literal": "31",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 3094,
+   "func": "get_deps",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 3118,
+   "func": "get_deps",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 3280,
+   "func": "_create_nested_recursive",
+   "category": "B_地址",
+   "literal": "0xFFFFFFFF",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 3372,
+   "func": "_create_nested_recursive",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 3411,
+   "func": "_create_nested_recursive",
+   "category": "E_窗口阈值",
+   "literal": "60",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 3504,
+   "func": "_sm_full_decl",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 3508,
+   "func": "_sm_full_decl",
+   "category": "A_符号名",
+   "literal": "std::string",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 3547,
+   "func": "_sm_full_decl",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 3547,
+   "func": "_sm_full_decl",
+   "category": "D_ABI",
+   "literal": "__fastcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 3638,
+   "func": "_sm_full_decl",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 3639,
+   "func": "_sm_full_decl",
+   "category": "E_窗口阈值",
+   "literal": "40",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 3639,
+   "func": "_sm_full_decl",
+   "category": "E_窗口阈值",
+   "literal": "60",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 3642,
+   "func": "_sm_full_decl",
+   "category": "E_窗口阈值",
+   "literal": "20",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 3672,
+   "func": "_sm_full_decl",
+   "category": "C_偏移尺寸",
+   "literal": "0xFF",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 3672,
+   "func": "_sm_full_decl",
+   "category": "C_偏移尺寸",
+   "literal": "0x25",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 3710,
+   "func": "_sm_full_decl",
+   "category": "E_窗口阈值",
+   "literal": "50",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 3747,
+   "func": "_sm_full_decl",
+   "category": "B_地址",
+   "literal": "0xFFFFFFFFFFFFFFFF",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 3872,
+   "func": "_sm_full_decl",
+   "category": "B_地址",
+   "literal": "0x00401000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/apply_annotations.py",
+   "line": 3872,
+   "func": "_sm_full_decl",
+   "category": "B_地址",
+   "literal": "0x00560000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/vc6_mangler.py",
+   "line": 13,
+   "func": "<module>",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/vc6_mangler.py",
+   "line": 13,
+   "func": "<module>",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/vc6_mangler.py",
+   "line": 13,
+   "func": "<module>",
+   "category": "D_ABI",
+   "literal": "__fastcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/vc6_mangler.py",
+   "line": 141,
+   "func": "_mangle_class_chain",
+   "category": "A_符号名",
+   "literal": "AStarPathFinder::NODE",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/ida/vc6_mangler.py",
+   "line": 151,
+   "func": "_self_ref_backref",
+   "category": "A_符号名",
+   "literal": "SceneMgr::ClearInactiveRoles",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/ida/vc6_mangler.py",
+   "line": 170,
+   "func": "mangle",
+   "category": "A_符号名",
+   "literal": "AStarPathFinder::NODE",
+   "annotation_gap": "methods[].name / sig_model / flags",
+   "bucket": "应进配置",
+   "note": "限定名匹配是特化判断；优先回注解，其次配置"
+  },
+  {
+   "file": "pipeline/ida/vc6_mangler.py",
+   "line": 170,
+   "func": "mangle",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/vc6_mangler.py",
+   "line": 218,
+   "func": "mangle",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/vc6_mangler.py",
+   "line": 218,
+   "func": "mangle",
+   "category": "D_ABI",
+   "literal": "__fastcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/vc6_mangler.py",
+   "line": 331,
+   "func": "parse_signature",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/vc6_mangler.py",
+   "line": 337,
+   "func": "parse_signature",
+   "category": "D_ABI",
+   "literal": "__stdcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/vc6_mangler.py",
+   "line": 337,
+   "func": "parse_signature",
+   "category": "D_ABI",
+   "literal": "__fastcall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/probe_iat_name.py",
+   "line": 2,
+   "func": "<module>",
+   "category": "B_地址",
+   "literal": "0x57C068",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/repro_ida_rename.py",
+   "line": 7,
+   "func": "<module>",
+   "category": "E_窗口阈值",
+   "literal": "4",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/fix_vtable_types.py",
+   "line": 233,
+   "func": "<module>",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/fix_vtable_types.py",
+   "line": 234,
+   "func": "<module>",
+   "category": "E_窗口阈值",
+   "literal": "30",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/export_full.py",
+   "line": 60,
+   "func": "_build_rdata_xref_map",
+   "category": "E_窗口阈值",
+   "literal": "4",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/export_full.py",
+   "line": 132,
+   "func": "_strict_struct_entries",
+   "category": "B_地址",
+   "literal": "0x00401000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/export_full.py",
+   "line": 133,
+   "func": "_strict_struct_entries",
+   "category": "B_地址",
+   "literal": "0x005695D0",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/export_full.py",
+   "line": 135,
+   "func": "_strict_struct_entries",
+   "category": "B_地址",
+   "literal": "0x0056A000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/export_full.py",
+   "line": 136,
+   "func": "_strict_struct_entries",
+   "category": "B_地址",
+   "literal": "0x0057F178",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/export_full.py",
+   "line": 455,
+   "func": "_ancestor_slot_addrs",
+   "category": "E_窗口阈值",
+   "literal": "16",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/export_full.py",
+   "line": 700,
+   "func": "_ida_size",
+   "category": "E_窗口阈值",
+   "literal": "10",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/export_full.py",
+   "line": 724,
+   "func": "_ida_size",
+   "category": "E_窗口阈值",
+   "literal": "16",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/export_full.py",
+   "line": 774,
+   "func": "_ida_size",
+   "category": "E_窗口阈值",
+   "literal": "50",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/export_full.py",
+   "line": 877,
+   "func": "_ida_size",
+   "category": "C_偏移尺寸",
+   "literal": "100",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/ida/export_full.py",
+   "line": 920,
+   "func": "_ida_size",
+   "category": "E_窗口阈值",
+   "literal": "40",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/export_full.py",
+   "line": 920,
+   "func": "_ida_size",
+   "category": "E_窗口阈值",
+   "literal": "60",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/export_full.py",
+   "line": 1049,
+   "func": "_idb_named_types",
+   "category": "C_偏移尺寸",
+   "literal": "200000",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/ida/export_full.py",
+   "line": 1194,
+   "func": "should_skip",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/export_full.py",
+   "line": 1194,
+   "func": "should_skip",
+   "category": "E_窗口阈值",
+   "literal": "63",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/export_full.py",
+   "line": 1196,
+   "func": "should_skip",
+   "category": "E_窗口阈值",
+   "literal": "31",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/export_full.py",
+   "line": 1223,
+   "func": "should_skip",
+   "category": "B_地址",
+   "literal": "0xFFFFFFFFFFFFFFFF",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/export_full.py",
+   "line": 1440,
+   "func": "_ann_int",
+   "category": "B_地址",
+   "literal": "0x56A000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/ida/export_full.py",
+   "line": 1441,
+   "func": "_ann_int",
+   "category": "B_地址",
+   "literal": "0x57F000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/probe_pmf_parse.py",
+   "line": 22,
+   "func": "<module>",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/ida/probe_pmf_parse.py",
+   "line": 23,
+   "func": "<module>",
+   "category": "E_窗口阈值",
+   "literal": "50",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/probe_17b41e8.py",
+   "line": 3,
+   "func": "<module>",
+   "category": "B_地址",
+   "literal": "0x17B41E8",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "待定",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/export_vftables.py",
+   "line": 63,
+   "func": "main",
+   "category": "C_偏移尺寸",
+   "literal": "128",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/ida/export_vftables.py",
+   "line": 65,
+   "func": "main",
+   "category": "E_窗口阈值",
+   "literal": "48",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/probe_a2pol.py",
+   "line": 4,
+   "func": "<module>",
+   "category": "B_地址",
+   "literal": "0x56A000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/ida/probe_a2pol.py",
+   "line": 4,
+   "func": "<module>",
+   "category": "B_地址",
+   "literal": "0x580000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/ida/probe_a2pol.py",
+   "line": 4,
+   "func": "<module>",
+   "category": "B_地址",
+   "literal": "0xBF0000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "待定",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/probe_a2pol.py",
+   "line": 6,
+   "func": "<module>",
+   "category": "B_地址",
+   "literal": "0xFFFFFFFF",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/probe_a2pol.py",
+   "line": 6,
+   "func": "<module>",
+   "category": "B_地址",
+   "literal": "0xBFF00000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/probe_uiscene_til.py",
+   "line": 20,
+   "func": "main",
+   "category": "E_窗口阈值",
+   "literal": "60",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/probe_lvar_persist.py",
+   "line": 6,
+   "func": "<module>",
+   "category": "B_地址",
+   "literal": "0x41CC50",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/function_identity.py",
+   "line": 55,
+   "func": "build_identity",
+   "category": "E_窗口阈值",
+   "literal": "5",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/export_func_bounds.py",
+   "line": 80,
+   "func": "<module>",
+   "category": "B_地址",
+   "literal": "0x56A000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/ida/export_func_bounds.py",
+   "line": 80,
+   "func": "<module>",
+   "category": "B_地址",
+   "literal": "0x580000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "PE 段边界/对齐（审计裁决：非注解可表达）"
+  },
+  {
+   "file": "pipeline/ida/master_pipeline.py",
+   "line": 52,
+   "func": "<module>",
+   "category": "B_地址",
+   "literal": "0x00401000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/master_pipeline.py",
+   "line": 53,
+   "func": "<module>",
+   "category": "B_地址",
+   "literal": "0x005695D0",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/master_pipeline.py",
+   "line": 54,
+   "func": "<module>",
+   "category": "B_地址",
+   "literal": "0x0056A000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/master_pipeline.py",
+   "line": 55,
+   "func": "<module>",
+   "category": "B_地址",
+   "literal": "0x0057F178",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/master_pipeline.py",
+   "line": 56,
+   "func": "<module>",
+   "category": "B_地址",
+   "literal": "0x00580000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "应回注解",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/master_pipeline.py",
+   "line": 57,
+   "func": "<module>",
+   "category": "B_地址",
+   "literal": "0x0060C000",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "待定",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/master_pipeline.py",
+   "line": 124,
+   "func": "_resolve_member_type",
+   "category": "B_地址",
+   "literal": "0xFFFFFFFFFFFFFFFF",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/validate_union_udt.py",
+   "line": 113,
+   "func": "build_union_type",
+   "category": "B_地址",
+   "literal": "0xFFFFFFFFFFFFFFFF",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/validate_union_udt.py",
+   "line": 154,
+   "func": "build_struct_type",
+   "category": "B_地址",
+   "literal": "0xFFFFFFFFFFFFFFFF",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/validate_union_udt.py",
+   "line": 203,
+   "func": "test_union_in_struct",
+   "category": "C_偏移尺寸",
+   "literal": "896",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/ida/validate_union_udt.py",
+   "line": 361,
+   "func": "test_nested_union",
+   "category": "C_偏移尺寸",
+   "literal": "140",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/ida/validate_union_udt.py",
+   "line": 373,
+   "func": "test_nested_union",
+   "category": "C_偏移尺寸",
+   "literal": "512",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/ida/import_gbengine_types.py",
+   "line": 410,
+   "func": "log",
+   "category": "C_偏移尺寸",
+   "literal": "80",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/ida/import_gbengine_types.py",
+   "line": 411,
+   "func": "log",
+   "category": "C_偏移尺寸",
+   "literal": "84",
+   "annotation_gap": "binary_size / known_members[].offset",
+   "bucket": "应回注解",
+   "note": "结构布局量应回注解"
+  },
+  {
+   "file": "pipeline/ida/import_gbengine_types.py",
+   "line": 415,
+   "func": "log",
+   "category": "B_地址",
+   "literal": "0xFFFFFFFF",
+   "annotation_gap": "functions[].address / globals[].address / sid",
+   "bucket": "必须",
+   "note": "游戏镜像地址应回注解；掩码必须"
+  },
+  {
+   "file": "pipeline/ida/import_gbengine_types.py",
+   "line": 433,
+   "func": "log",
+   "category": "E_窗口阈值",
+   "literal": "6",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/probe_func_ctor.py",
+   "line": 17,
+   "func": "<module>",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/probe_func_ctor.py",
+   "line": 34,
+   "func": "<module>",
+   "category": "E_窗口阈值",
+   "literal": "60",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/export_data_decls.py",
+   "line": 23,
+   "func": "_as_c_string",
+   "category": "E_窗口阈值",
+   "literal": "32",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/export_data_decls.py",
+   "line": 23,
+   "func": "_as_c_string",
+   "category": "E_窗口阈值",
+   "literal": "9",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/export_data_decls.py",
+   "line": 23,
+   "func": "_as_c_string",
+   "category": "E_窗口阈值",
+   "literal": "10",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/export_data_decls.py",
+   "line": 23,
+   "func": "_as_c_string",
+   "category": "E_窗口阈值",
+   "literal": "13",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/export_data_decls.py",
+   "line": 47,
+   "func": "infer_decl_type",
+   "category": "E_窗口阈值",
+   "literal": "2",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/ida/export_data_decls.py",
+   "line": 49,
+   "func": "infer_decl_type",
+   "category": "E_窗口阈值",
+   "literal": "4",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/tools/scan_externs.py",
+   "line": 159,
+   "func": "analyze_function",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/tools/scan_externs.py",
+   "line": 244,
+   "func": "print_report",
+   "category": "D_ABI",
+   "literal": "__thiscall",
+   "annotation_gap": "sig_model.cc",
+   "bucket": "必须",
+   "note": "MSVC 平台 ABI"
+  },
+  {
+   "file": "pipeline/tools/validate.py",
+   "line": 154,
+   "func": "main",
+   "category": "E_窗口阈值",
+   "literal": "10",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  },
+  {
+   "file": "pipeline/tools/scan_progress.py",
+   "line": 70,
+   "func": "format_brief",
+   "category": "E_窗口阈值",
+   "literal": "3",
+   "annotation_gap": "fixups.json policy (window/limit) ",
+   "bucket": "应进配置",
+   "note": "规则窗口/阈值应进配置"
+  }
+ ]
+}
