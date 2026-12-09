@@ -19,9 +19,9 @@
   "0x64": {
    "evidence_level": "A",
    "name": "m_aSlots",
+   "name_note": "UIFrameContainer::Render 使用 m_aSlots[3/4/5/7/8/9/10/11/12]（对应 0x70/0x74/0x78/0x80/0x84/0x88/0x8c/0x90/0x94），ctor 清零 0x7c/0x80/0x84/0x88，故数组长度13（0x64..0x97），覆盖 A 洞0x7c..0x97",
    "source": "disasm 0x442306-0x442348 零初始化 [esi+0x7c..0x88]；Render 访问 m_aSlots[7..12]",
-   "type": "int[13]",
-   "name_note": "UIFrameContainer::Render 使用 m_aSlots[3/4/5/7/8/9/10/11/12]（对应 0x70/0x74/0x78/0x80/0x84/0x88/0x8c/0x90/0x94），ctor 清零 0x7c/0x80/0x84/0x88，故数组长度13（0x64..0x97），覆盖 A 洞0x7c..0x97"
+   "type": "int[13]"
   }
  },
  "methods": {
@@ -74,6 +74,23 @@
     "varargs": false
    },
    "source": "[vtable 55 续 2026-10-17 analyzer 证据账目制] A 级 decompile：UIFrameWnd::Destroy 链 + m_rect.bottom 检查"
+  },
+  "0x00442420": {
+   "evidence_level": "A",
+   "flags": [
+    "override"
+   ],
+   "name": "HideAll",
+   "name_note": "A 级：本类表 0x56ADD0 slot3=0x442420，基 UIFrameWnd 表 0x56ACB8 slot3=0x445C10（UIWnd::HideAll 清 +0x34/+0x38/+0x3C）；体 0x442420 以 `push ebx; push esi; mov esi,ecx; xor ebx,ebx; push edi; mov edi,ds:0x56A58C` 开场，依次判空并 `call edi` 释放 +0x70/+0x80/+0x88/+0x78 四个引用槽、随后置 0，末尾 `mov dword [esi+0x94],0xFFFFFFFF; ret`。无参数、无返回值，是 UIFrameContainer 覆写的 HideAll（释放自有着色/纹理链并复位 +0x94），非 UIWnd 根体（UIWnd::HideAll 只清 +0x34/+0x38/+0x3C）。",
+   "override_of": "0x00445c10",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "source": "#635 A 级：表 0x56ADD0 slot3 值 + 0x442420 体（_disasm_cache 88475-88500）+ 基表 0x56ACB8 slot3=0x445C10 对照"
   },
   "0x00442890": {
    "evidence_level": "chain_unified",
