@@ -5333,6 +5333,96 @@ def _fix_568_deref_array_elem(code):
     return re.sub(r'\*\(\s*(\(\(\w+\s*\*\)\s*&[^;()]*?\)\[\d+\])\s*\)', r'\1', code)
 
 
+
+
+# ===== #637 fail_own 单元收敛族（env: PAL3_DISABLE_637_FAILUNITS=1 关闭）=====
+_RE_637_ASM_BLOCK = re.compile(r'__asm\s*\{[^{}]*\}')
+_RE_637_ASM_IDENT = re.compile(r'\b(arg_[A-Za-z0-9_]+|dword_[0-9A-Fa-f]{6,})\b')
+
+
+def _fix_637_asm_operand_decls(code):
+    """C2094：__asm 内未声明的操作数名（arg_C/dword_XXXXXX）→ 文件级 static 声明。"""
+    names = set()
+    for blk in _RE_637_ASM_BLOCK.findall(code):
+        names.update(_RE_637_ASM_IDENT.findall(blk))
+    if not names:
+        return code
+    decls = []
+    for n in sorted(names):
+        if re.search(r'(?m)^\s*(?:static\s+)?(?:int|unsigned(?:\s+int)?|float)\s+%s\b'
+                     % re.escape(n), code):
+            continue
+        if re.search(r'[\(,]\s*%s\s*(?:[,\)])' % re.escape(n), code):
+            continue
+        decls.append('static int %s;' % n)
+    if not decls:
+        return code
+    return '\n'.join(decls) + '\n' + code
+
+
+_RE_637_JUMPOUT_FN = re.compile(
+    r'(?m)^([^\n;{}]*?[\s\*])([A-Za-z_]\w*)\s*\(([^;{}]*)\)\s*\n\{\s*\n\s*JUMPOUT\(0x[0-9A-Fa-f]+\);\s*\n\}')
+
+
+def _fix_637_jumpout_return(code):
+    """C4716：非 void 函数体仅 JUMPOUT（空宏）→ 补 return 0（不可达路径）。"""
+    def rep(m):
+        ret = m.group(1).strip()
+        if ret in ('void', ''):
+            return m.group(0)
+        return '%s%s(%s)\n{\n  return 0; // C4716: JUMPOUT is empty macro\n}' % (
+            m.group(1), m.group(2), m.group(3))
+    return _RE_637_JUMPOUT_FN.sub(rep, code)
+
+
+_RE_637_UNKLIB = re.compile(r'\bunknown_libname_(\d+)\s*\(')
+
+
+def _fix_637_unknown_libname(code):
+    names = sorted(set(_RE_637_UNKLIB.findall(code)))
+    if not names:
+        return code
+    decl = ''.join('extern "C" void unknown_libname_%s(...);\n' % n for n in names)
+    return decl + code
+
+
+def _637_cls_member_decl(cls, member):
+    """生成头里 `cls` 的 `member` 声明类型与是否数组；不可知 (None, False)。"""
+    import pathlib
+    root = pathlib.Path(__file__).resolve().parents[3]
+    for h in root.glob('pal3/src/*/%s.h' % cls):
+        txt = h.read_text(encoding='utf-8', errors='replace')
+        m = re.search(r'\b([A-Za-z_][\w:]*(?:\s*\*)*)\s+%s\s*(\[[^\]]*\])?\s*;'
+                      % re.escape(member), txt)
+        if m:
+            return m.group(1).strip(), bool(m.group(2))
+    return None, False
+
+
+def _fix_637_member_zero_subscript(code):
+    """C2109：`g_glob.member[0]` 且 member 声明为标量（非数组/指针）→ 去 `[0]`。"""
+    import pathlib
+    gt = {}
+    root = pathlib.Path(__file__).resolve().parents[3]
+    gh = root / 'pal3/src/globals.h'
+    if gh.exists():
+        for line in gh.read_text(encoding='utf-8', errors='replace').splitlines():
+            m = re.match(r'extern\s+(.+?)\s+(g_\w+)\s*;', line)
+            if m:
+                gt[m.group(2)] = m.group(1).strip()
+
+    def rep(m):
+        glob, member = m.group(1), m.group(2)
+        cls = gt.get(glob)
+        if not cls:
+            return m.group(0)
+        ty, is_arr = _637_cls_member_decl(cls, member)
+        if not ty or is_arr or '*' in ty:
+            return m.group(0)
+        return '%s.%s' % (glob, member)
+    return re.sub(r'\b(g_\w+)\.([A-Za-z_]\w*)\[0\]', rep, code)
+
+
 def run(code, ctx):
     import os as _os429
     code = _run_inner(code, ctx)
@@ -5343,6 +5433,11 @@ def run(code, ctx):
         code = _dedupe_local_decls(code)
     code = _fix_568_ptr_store_to_char(code)
     code = _fix_561_dword_member_addr(code)
+    if _os429.environ.get('PAL3_DISABLE_637_FAILUNITS') != '1':
+        code = _fix_637_asm_operand_decls(code)
+        code = _fix_637_jumpout_return(code)
+        code = _fix_637_unknown_libname(code)
+        code = _fix_637_member_zero_subscript(code)
     if _os429.environ.get('PAL3_DISABLE_429_FNPTR') != '1':
         code = _fix_typed_fnptr_args(code)
     if _os429.environ.get('PAL3_DISABLE_433_PTRINT') != '1':
