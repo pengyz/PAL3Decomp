@@ -1672,6 +1672,54 @@ def _emit_virtual_stubs(output_dir):
     print('  [587] virtual stubs -> _virtual_stubs.cpp: %d' % len(out))
     return len(out)
 
+def _emit_round2_methods(output_dir, by_class):
+    """[#607] 类方法侧有体未发射：按名单把 decomp 真体写成独立 TU（不改类原 TU）。"""
+    import os as _os, json as _j
+    if _os.environ.get('PAL3_DISABLE_607_METHODS') == '1':
+        return 0
+    _lp = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'emit_round2_methods.json')
+    try:
+        _d = _j.load(open(_lp, encoding='utf-8'))
+    except Exception:
+        return 0
+    _want = {}
+    for _r in _d.get('methods') or []:
+        _c, _m = _r.get('cls'), _r.get('method')
+        if _c and _m:
+            _want.setdefault(_c, set()).add(_m)
+    if not _want:
+        return 0
+    _n = 0
+    _emitted = set()
+    for _cls, _mset in sorted(_want.items()):
+        _mets = []
+        for _m in by_class.get(_cls, []):
+            _nm = (_m.get('name') or '').split('::')[-1]
+            if _nm in _mset:
+                _mets.append(_m)
+        if not _mets:
+            continue
+        _out = output_dir / ('_link_emit2_%s.cpp' % _cls)
+        try:
+            _content = generate_class_cpp(_cls, _mets)
+        except Exception as _e:
+            print('  [607] skip %s: %s' % (_cls, _e))
+            continue
+        _out.write_text(_content, encoding='utf-8')
+        _emitted.add(_out.name)
+        _n += len(_mets)
+    # 裁剪：上轮名单里已去掉的类，旧 TU 一并删除（否则残留重复定义）。
+    for _old in output_dir.glob('_link_emit2_*.cpp'):
+        if _old.name not in _emitted:
+            try:
+                _old.unlink()
+            except Exception:
+                pass
+    if _n:
+        print('  [607] class-method real defs -> _link_emit2_*.cpp: %d' % _n)
+    return _n
+
+
 def run_cpp_generation(filter_classes=None):
     """Main entry point: generate .cpp files from decomp JSONs.
 
@@ -1731,6 +1779,9 @@ def run_cpp_generation(filter_classes=None):
             f.write(content)
         generated += 1
         total_funcs += len(methods)
+
+    if not filter_classes:
+        _emit_round2_methods(output_dir, by_class)
 
     # [580] force-emit 的 sub_ 自由函数单独成 TU：其体不依赖 free_functions.cpp
     # （该单元若仍编译失败，符号也能落地）。
