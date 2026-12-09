@@ -156,3 +156,21 @@ def _fix_617_com_value_locals(ctx, code):
 - `pipeline/gen/fixups/fixups.json`：唯一开关面（当前全关）。
 - `tests/test_fixup_plugin.py`：6 passed（未知 id、缺 evidence、skip 继续、fail_closed 抛出、hits 落盘、默认关不跑）。
 - 接线点：`stage5_fixup._run_inner` 末尾 `run_plugins('stage5', code, ctx)`；配置全关 ⇒ 生成树逐字节不变（两态 tree_sha 见 #622 提交证据）。
+
+## 11. 最小实现（#628）
+
+三条 stage5 特化已迁入插件，`hook_only=True`（只在原 pass 位置由 `run_one` 调用，不参与 `run_plugins` 的整 stage 遍历，避免二次执行）：
+
+| 插件 id | 迁移内容 | 数据面 |
+|---|---|---|
+| `c2664_named_calls` | `stage5_fixup._C2664_RULES` 规则表 + `_fix_c2664_named_calls_impl` | `fixups.json` `plugins.c2664_named_calls.data.rules` |
+| `dword_member_addr_561` | `stage5_fixup._fix_561_dword_member_addr_impl` | 无数据，纯 pass |
+| `ptr_return_funcs` | `stage5_fixup._PTR_RETURN_FUNCS` 名单 | `plugins.ptr_return_funcs.data.names` |
+
+加载器新增：`run_one(id, ctx, code)`（原位置执行 + `PAL3_FIXUP_DRY_RUN=1` 只统计不改写）、`plugin_data(id)`（配置唯一数据面）、`flush_hits()`（整单元一次写 `data/status/fixup_hits.json`，`PAL3_FIXUP_TRACE=1` 才记）。配置非法（未知 id/缺 evidence/非法 stage）仍硬错。
+
+**等价性（冻结输入）**：OFF（`PAL3_DISABLE_628_PLUGINS=1` 走旧路径）与 ON 各一次全量 `codegen all`，`tree_sha` 均 **`f43c0c15bc55e9dcb52a0711cbe6b15369fe1c88fb721c5435543bb5b15bab9f`**（925 文件、排除 `_manifest.json`）。`probe`：`230 / ok 220 / fail_own 10 / sum 25`；`check`：`0 new errors, 8 warnings — PASS`。
+
+`codegen rc=1` 归因：`compile_regression` 对 2026-11-27 旧基线（160/204）报 `UICursor.cpp` 1 个文件「回归」，`link_probe` 对旧基线报未解析增长；两者与本次迁移无关（OFF/ON 树逐字节相同），属既有陈旧基线噪声。
+
+**单测**：`tests/test_fixup_migration.py` 5 条（严格 schema、3 插件注册/启用、wrapper==impl、561 wrapper、dry-run 不改写）+ 既有 19 条（c2664/561/骨架），共 24 passed。

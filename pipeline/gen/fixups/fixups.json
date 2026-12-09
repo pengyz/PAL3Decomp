@@ -7,6 +7,122 @@
       "priority": 900,
       "layer": "C",
       "note": "骨架示例：默认关；接入后不改变任何生成结果"
+    },
+    "c2664_named_calls": {
+      "enabled": true,
+      "priority": 5330,
+      "layer": "C",
+      "note": "#628 从 stage5_fixup._C2664_RULES 迁入；规则表在这里，代码在 plugins.py",
+      "data": {
+        "rules": {
+          "PtrArray::SetAt": [
+            0,
+            "int"
+          ],
+          "RoleSystem::GetPosition": [
+            0,
+            "addr"
+          ],
+          "CCBUICtrl::SendWindowMessage": [
+            0,
+            "hwnd"
+          ],
+          "CCBUICtrl::FormatCombatBuffer": [
+            0,
+            "hwnd"
+          ],
+          "SendMessageA": [
+            0,
+            "hwnd"
+          ],
+          "BinkOpen": [
+            0,
+            "voidptr"
+          ],
+          "BinkCopyToBuffer": [
+            1,
+            "voidptr"
+          ],
+          "BinkSetVolume": [
+            0,
+            "int"
+          ],
+          "PtrArray::CopyRange": [
+            0,
+            "intptr"
+          ],
+          "PalScript::CopyFrom": [
+            0,
+            "charptr"
+          ],
+          "ComparePointers": [
+            2,
+            "intptr"
+          ],
+          "AddSoundEntry": [
+            1,
+            "charptr"
+          ],
+          "LoadAudioFromFile": [
+            1,
+            "fileptr"
+          ],
+          "gbRay::IsColTriangle": [
+            [
+              1,
+              "refexpr"
+            ],
+            [
+              2,
+              "refexpr"
+            ]
+          ],
+          "SetMoveTarget": [
+            0,
+            "floatptr"
+          ],
+          "Vec3Cross": [
+            2,
+            "gbvecptr"
+          ],
+          "NormalizeDirection": [
+            0,
+            "floatptr"
+          ],
+          "CmdUpdateRolePath": [
+            0,
+            "floatptr"
+          ],
+          "CCBSystem::CreateUIObj": [
+            0,
+            "ccbuiptr"
+          ],
+          "UIPushButton::CreateFromTemplate": [
+            1,
+            "int"
+          ]
+        }
+      }
+    },
+    "dword_member_addr_561": {
+      "enabled": true,
+      "priority": 5322,
+      "layer": "C",
+      "note": "#628 从 stage5_fixup._fix_561_dword_member_addr 迁入"
+    },
+    "ptr_return_funcs": {
+      "enabled": true,
+      "priority": 5320,
+      "layer": "C",
+      "note": "#628 从 stage5_fixup._PTR_RETURN_FUNCS 迁入；纯数据插件",
+      "data": {
+        "names": [
+          "operator new",
+          "GetDlgItem",
+          "malloc",
+          "calloc"
+        ]
+      }
     }
   }
 }

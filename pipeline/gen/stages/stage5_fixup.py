@@ -808,12 +808,19 @@ _DWORD_SLOT_BASES = frozenset((
 ))
 
 # Calls returning pointers that are not in decomp signatures (Win32/CRT).
-# 判据（#306，按“补偿形态是否仍存在”而非 tree_sha）：decomp 语料中 operator new 413、
-# GetDlgItem 543、malloc 22、calloc 3 处确有“返回值进指针位”形态；realloc/LocalAlloc/
-# GlobalAlloc/HeapAlloc/LoadIcon/LoadCursor/LoadBitmap/LoadMenu 在语料中 0 处，无补偿对象。
-_PTR_RETURN_FUNCS = frozenset((
-    'operator new', 'GetDlgItem', 'malloc', 'calloc',
-))
+# [#628] 名单迁到 fixups.json（ptr_return_funcs.data.names）；此处只负责读取。
+_PTR_RETURN_FUNCS = None
+
+
+def _ptr_return_names():
+    global _PTR_RETURN_FUNCS
+    if _PTR_RETURN_FUNCS is None:
+        try:
+            from ..fixups import plugin_data
+        except ImportError:
+            from fixups import plugin_data
+        _PTR_RETURN_FUNCS = frozenset((plugin_data('ptr_return_funcs', {}) or {}).get('names', ()))
+    return _PTR_RETURN_FUNCS
 
 # IDA auto-named globals whose bare reference yields a pointer (address):
 # byte_/off_/stru_/flt_/dbl_/asc_ name arrays/functions/data whose value in
@@ -963,7 +970,7 @@ def _expr_is_pointer(e, vt, ctx):
         return False
     if _CAST_PTR_RE.match(e):
         return True
-    m = re.match(r'^(%s)\b' % '|'.join(sorted(_PTR_RETURN_FUNCS)), e)
+    m = re.match(r'^(%s)\b' % '|'.join(sorted(_ptr_return_names())), e)
     if m:
         return True
     # qualified member call anywhere in the expression
@@ -975,7 +982,7 @@ def _expr_is_pointer(e, vt, ctx):
     m = re.match(r'([A-Za-z_]\w*)\s*\(', e)
     if m and '::' not in e:
         n = m.group(1)
-        if n in _PTR_RETURN_FUNCS:
+        if n in _ptr_return_names():
             return True
         ret = _sig_call_return_type(n)
         return bool(ret) and '*' in ret
@@ -2457,31 +2464,6 @@ def _fix_typed_fnptr_args(code):
 
 
 
-# ---- #444 C2664 具名调用实参对齐（每族一条显式条目，env 总开关）----
-# 键=被调方法名（`Cls::Name` 与 `Name` 都按尾名匹配；`->Name(`/`Name(` 同规则）
-# 值=(实参序号0基, 修形)；修形：int=指针值→int；ptr=整型/他指针→目标指针；hwnd=→HWND；addr=取地址
-_C2664_RULES = {
-    'PtrArray::SetAt': (0, 'int'),
-    'RoleSystem::GetPosition': (0, 'addr'),
-    'CCBUICtrl::SendWindowMessage': (0, 'hwnd'),
-    'CCBUICtrl::FormatCombatBuffer': (0, 'hwnd'),
-    'SendMessageA': (0, 'hwnd'),
-    'BinkOpen': (0, 'voidptr'),
-    'BinkCopyToBuffer': (1, 'voidptr'),
-    'BinkSetVolume': (0, 'int'),
-    'PtrArray::CopyRange': (0, 'intptr'),
-    'PalScript::CopyFrom': (0, 'charptr'),
-    'ComparePointers': (2, 'intptr'),
-    'AddSoundEntry': (1, 'charptr'),
-    'LoadAudioFromFile': (1, 'fileptr'),
-    'gbRay::IsColTriangle': [(1, 'refexpr'), (2, 'refexpr')],
-    'SetMoveTarget': (0, 'floatptr'),
-    'Vec3Cross': (2, 'gbvecptr'),
-    'NormalizeDirection': (0, 'floatptr'),
-    'CmdUpdateRolePath': (0, 'floatptr'),
-    'CCBSystem::CreateUIObj': (0, 'ccbuiptr'),
-    'UIPushButton::CreateFromTemplate': (1, 'int'),
-}
 
 def _c2664_cast(kind, arg):
     a = arg.strip()
@@ -2540,7 +2522,7 @@ def _split_args(s):
 _RE_561_DWORD_MEMBER_ADDR = re.compile(
     r'\*\(\s*&\(\((_DWORD)\s*\*\)(\w+)\)\[(\d+)\]\.\w+\s*\+\s*(\d+)\)')
 
-def _fix_561_dword_member_addr(code):
+def _fix_561_dword_member_addr_impl(code):
     def repl(m):
         reg, n, k = m.group(2), int(m.group(3)), int(m.group(4))
         if k % 4:
@@ -2549,13 +2531,12 @@ def _fix_561_dword_member_addr(code):
     return _RE_561_DWORD_MEMBER_ADDR.sub(repl, code)
 
 
-def _fix_c2664_named_calls(code):
+def _fix_c2664_named_calls_impl(code, rules):
     if os.environ.get('PAL3_DISABLE_444_C2664'):
         return code
     # [#504] 多行调用先合并成一行：表格规则原先只处理单行，BinkOpen 的
     # 第二处在换行后带实参，规则从未命中。合并只作用于「已知表格规则且括号未闭合」的行。
     _legacy = bool(os.environ.get('PAL3_DISABLE_504_C2664'))
-    _known = set(_C2664_RULES)
     _merged, _buf = [], None
     for _ln in code.split('\n'):
         if _buf is not None:
@@ -2573,7 +2554,7 @@ def _fix_c2664_named_calls(code):
     for i, ln in enumerate(lines):
         for m in _C2664_CALL.finditer(ln):
             callee = m.group('callee')
-            rule = _C2664_RULES.get(callee) or _C2664_RULES.get(callee.split('::')[-1])
+            rule = rules.get(callee) or rules.get(callee.split('::')[-1])
             if _legacy:
                 _tail = callee.split('::')[-1]
                 if _tail == 'CmdUpdateRolePath':
@@ -2613,6 +2594,43 @@ def _fix_c2664_named_calls(code):
             lines[i] = ln[:m.end()] + ','.join(args) + ln[j-1:]
             ln = lines[i]
     return '\n'.join(lines)
+
+
+def _fix_561_dword_member_addr(code):
+    """#628: 迁入 fixups/plugins.py（配置开关决定是否执行）。"""
+    if os.environ.get('PAL3_DISABLE_628_PLUGINS'):
+        return _fix_561_dword_member_addr_impl(code)
+    try:
+        from ..fixups import run_one
+    except ImportError:
+        from fixups import run_one
+    return run_one('dword_member_addr_561', None, code)
+
+
+def _c2664_rules_from_config():
+    try:
+        from ..fixups import plugin_data
+    except ImportError:
+        from fixups import plugin_data
+    raw = (plugin_data('c2664_named_calls', {}) or {}).get('rules') or {}
+    out = {}
+    for k, v in raw.items():
+        if isinstance(v, list) and v and isinstance(v[0], int):
+            out[k] = (v[0], v[1])
+        else:
+            out[k] = [(i, kind) for i, kind in v]
+    return out
+
+
+def _fix_c2664_named_calls(code):
+    """#628: 规则表在 fixups.json，pass 本体在 fixups/plugins.py。"""
+    if os.environ.get('PAL3_DISABLE_628_PLUGINS'):
+        return _fix_c2664_named_calls_impl(code, _c2664_rules_from_config())
+    try:
+        from ..fixups import run_one
+    except ImportError:
+        from fixups import run_one
+    return run_one('c2664_named_calls', None, code)
 
 
 def _fix_typed_fnptr_calls(code):
@@ -3970,6 +3988,11 @@ def _run_inner(code, ctx):
         from ..fixups import run_plugins as _run_fixup_plugins
         code, _ = _run_fixup_plugins('stage5', code, ctx)
     except ImportError:
+        pass
+    try:
+        from ..fixups import flush_hits as _flush_fixup_hits
+        _flush_fixup_hits()
+    except Exception:
         pass
     return code
 
