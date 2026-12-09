@@ -16765,13 +16765,16 @@
     "va": "0x005279d0"
   },
   {
-    "basis": "#288 N22落地：完全析构对偶体（删除式 0x5279D0 call 本址），定义源由 methods 条目承担",
-    "decision": "decompile",
+    "basis": "#629 N22a 对偶闭环 §6.3；C8 产物族豁免（complete 侧=编译器产物，无独立源定义）",
+    "decision": "exclude",
+    "evidence": "target 0x005279f0 body=6a ff 68 86 7f 56 00 64 (vptr->None); deleting 0x005279d0 slot0 call rel32 -> 0x005279f0; vtable writer=class ctor path",
     "evidence_level": "A",
-    "reason": "compiler_product",
+    "provenance": "n22_pair_closure.json#0x005279f0",
+    "reason": "declaration_only",
     "rule_fired": [
       "compiler_product"
     ],
+    "source": "#633 C8 产物族回迁",
     "va": "0x005279f0"
   },
   {
@@ -18884,5 +18887,122 @@
       "game_logic"
     ],
     "va": "0x005414a0"
+  },
+  {
+    "basis": "#629 N22a 对偶闭环 §6.3；C8 产物族豁免（complete 侧=编译器产物，无独立源定义）",
+    "decision": "exclude",
+    "evidence": "target 0x0041f360 body=c7 01 c4 aa 56 00 c3 90 (vptr->0x0056aac4); deleting 0x0041f340 slot0 call rel32 -> 0x0041f360; vtable writer = class ctor/array-construct path (see asm)",
+    "evidence_level": "A",
+    "provenance": "n22_pair_closure.json#0x0041f360",
+    "reason": "declaration_only",
+    "rule_fired": [
+      "compiler_product"
+    ],
+    "source": "#633 C8 产物族回迁",
+    "va": "0x0041f360"
+  },
+  {
+    "basis": "#629 N22a 对偶闭环 §6.3；C8 产物族豁免（complete 侧=编译器产物，无独立源定义）",
+    "decision": "exclude",
+    "evidence": "target 0x004c34d0 body=55 8b e9 56 8b f5 f7 de (vptr->None); deleting 0x004c34b0 slot0 call rel32 -> 0x004c34d0; vtable writer = class ctor/array-construct path (see asm)",
+    "evidence_level": "A",
+    "provenance": "n22_pair_closure.json#0x004c34d0",
+    "reason": "declaration_only",
+    "rule_fired": [
+      "compiler_product"
+    ],
+    "source": "#633 C8 产物族回迁",
+    "va": "0x004c34d0"
+  },
+  {
+    "basis": "#629 N22a 对偶闭环 §6.3；C8 产物族豁免（complete 侧=编译器产物，无独立源定义）",
+    "decision": "exclude",
+    "evidence": "target 0x004870c0 body=6a ff 68 32 3a 56 00 64 (vptr->None); deleting 0x00486d00 slot0 call rel32 -> 0x004870c0; vtable writer = class ctor/array-construct path (see asm)",
+    "evidence_level": "A",
+    "provenance": "n22_pair_closure.json#0x004870c0",
+    "reason": "declaration_only",
+    "rule_fired": [
+      "compiler_product"
+    ],
+    "source": "#633 C8 产物族回迁",
+    "va": "0x004870c0"
+  },
+  {
+    "basis": "#629 N22a 对偶闭环 §6.3；C8 产物族豁免（complete 侧=编译器产物，无独立源定义）",
+    "decision": "exclude",
+    "evidence": "target 0x00420930 body=c7 01 f0 aa 56 00 e9 55 (vptr->0x0056aaf0); deleting 0x00420910 slot0 call rel32 -> 0x00420930; vtable writer = class ctor/array-construct path (see asm)",
+    "evidence_level": "A",
+    "provenance": "n22_pair_closure.json#0x00420930",
+    "reason": "declaration_only",
+    "rule_fired": [
+      "compiler_product"
+    ],
+    "source": "#633 C8 产物族回迁",
+    "va": "0x00420930"
+  },
+  {
+    "basis": "#629 N22a 对偶闭环 §6.3；C8 产物族豁免（complete 侧=编译器产物，无独立源定义）",
+    "decision": "exclude",
+    "evidence": "target 0x00420290 body=c7 01 d8 aa 56 00 c3 90 (vptr->0x0056aad8); deleting 0x00420270 slot0 call rel32 -> 0x00420290; vtable writer = class ctor/array-construct path (see asm)",
+    "evidence_level": "A",
+    "provenance": "n22_pair_closure.json#0x00420290",
+    "reason": "declaration_only",
+    "rule_fired": [
+      "compiler_product"
+    ],
+    "source": "#633 C8 产物族回迁",
+    "va": "0x00420290"
+  },
+  {
+    "basis": "#629 N22a 对偶闭环 §6.3；C8 产物族豁免（complete 侧=编译器产物，无独立源定义）",
+    "decision": "exclude",
+    "evidence": "target 0x0053f4f0 body=c7 01 58 0a 57 00 c3 90 (vptr->0x00570a58); deleting 0x0053f4d0 slot0 call rel32 -> 0x0053f4f0; vtable writer = class ctor/array-construct path (see asm)",
+    "evidence_level": "A",
+    "provenance": "n22_pair_closure.json#0x0053f4f0",
+    "reason": "declaration_only",
+    "rule_fired": [
+      "compiler_product"
+    ],
+    "source": "#633 C8 产物族回迁",
+    "va": "0x0053f4f0"
+  },
+  {
+    "basis": "#629 N22a 对偶闭环 §6.3；C8 产物族豁免（complete 侧=编译器产物，无独立源定义）",
+    "decision": "exclude",
+    "evidence": "target 0x0043bbb0 body=c7 01 b8 ac 56 00 e9 85 (vptr->0x0056acb8); deleting 0x0043bb90 slot0 call rel32 -> 0x0043bbb0; vtable writer = class ctor/array-construct path (see asm)",
+    "evidence_level": "A",
+    "provenance": "n22_pair_closure.json#0x0043bbb0",
+    "reason": "declaration_only",
+    "rule_fired": [
+      "compiler_product"
+    ],
+    "source": "#633 C8 产物族回迁",
+    "va": "0x0043bbb0"
+  },
+  {
+    "basis": "#629 N22a 对偶闭环 §6.3；C8 产物族豁免（complete 侧=编译器产物，无独立源定义）",
+    "decision": "exclude",
+    "evidence": "target 0x00442d40 body=c7 01 f0 ad 56 00 e9 45 (vptr->0x0056adf0); deleting 0x00442d20 slot0 call rel32 -> 0x00442d40; vtable writer = class ctor/array-construct path (see asm)",
+    "evidence_level": "A",
+    "provenance": "n22_pair_closure.json#0x00442d40",
+    "reason": "declaration_only",
+    "rule_fired": [
+      "compiler_product"
+    ],
+    "source": "#633 C8 产物族回迁",
+    "va": "0x00442d40"
+  },
+  {
+    "basis": "#629 N22a 对偶闭环 §6.3；C8 产物族豁免（complete 侧=编译器产物，无独立源定义）",
+    "decision": "exclude",
+    "evidence": "target 0x0044bda0 body=6a ff 68 88 05 56 00 64 (vptr->None); deleting 0x0044be00 slot0 call rel32 -> 0x0044bda0; vtable writer = class ctor/array-construct path (see asm)",
+    "evidence_level": "A",
+    "provenance": "n22_pair_closure.json#0x0044bda0",
+    "reason": "declaration_only",
+    "rule_fired": [
+      "compiler_product"
+    ],
+    "source": "#633 C8 产物族回迁",
+    "va": "0x0044bda0"
   }
 ]
