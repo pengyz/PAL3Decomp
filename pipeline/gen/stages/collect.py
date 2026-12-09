@@ -245,26 +245,6 @@ def _apply_export_surface_facts(code, d):
 
 
 
-_FORCE_EMIT_FREE = None
-def _force_emit_free():
-    global _FORCE_EMIT_FREE
-    if _FORCE_EMIT_FREE is None:
-        import json as _json580, os as _os580
-        _p = _os580.path.join(_os580.path.dirname(_os580.path.abspath(__file__)),
-                              '..', '..', '..', 'data', 'annotations', 'decompile_plan', 'force_emit_free.json')
-        try:
-            _names = set()
-            for _fp in (_p, _os580.path.join(_os580.path.dirname(_os580.path.abspath(__file__)), 'emit_round2_free.json')):
-                try:
-                    _dd = _json580.load(open(_fp, encoding='utf-8'))
-                    _names |= {x.get('name') for x in _dd.get('functions') or [] if x.get('name')}
-                except Exception:
-                    pass
-            _FORCE_EMIT_FREE = _names
-        except Exception:
-            _FORCE_EMIT_FREE = set()
-    return _FORCE_EMIT_FREE
-
 def collect_functions(decomp_dir=None):
     """Collect all functions from decomp, grouped by class and free functions.
 
@@ -302,22 +282,12 @@ def collect_functions(decomp_dir=None):
         addr = d.get('address', '')
         sig = d.get('signature', '')
 
-        _force580 = False
         if not code or not name:
             _census['empty'] += 1
             continue
-        _fe601 = _force_emit_free()
         if name.startswith('sub_'):
-            if name not in _fe601:
-                _census['sub_'] += 1
-                continue
-            if 'this' in sig:
-                sig = sig.replace('__thiscall', '__cdecl').replace('this', '_this')
-            code = re.sub(r'\bthis\b', '_this', code)
-            code = code.replace('__thiscall', '__cdecl')
-            _force580 = True
-        elif name in _fe601:
-            _force580 = True
+            _census['sub_'] += 1
+            continue
 
 
         # Demangle MSVC names: ?Method@Class@@... -> Class::Method
@@ -607,8 +577,6 @@ def collect_functions(decomp_dir=None):
                     'addr': addr,
                     'sig': sig,
                 }
-                if _force580:
-                    _d580['_force580'] = True
                 free_funcs.append(_d580)
 
     if any(_census.values()):
