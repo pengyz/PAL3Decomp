@@ -277,5 +277,14 @@
   "size_note": "binary_size 1208 的原 +0x488 证据是 [this+0x20]+0x488（0x51B88D mov eax,[esi+0x20]；0x51B894 mov ecx,[eax+0x488]），不是自身偏移；本卡不裁 size，建议另开尺寸卡复核",
   "verdict": "(a) 有据：bases 应为 UIListBox；当前 UIFrameWnd 无据",
   "verdict_by": "#562 只读裁决（pe_probe vtable dump + _disasm_cache ctor/dtor + bases grep）"
+ },
+ "UIPanel": {
+  "bases": [
+   "UIFrameContainer"
+  ],
+  "date": "2026-12-10",
+  "ctor_evidence": "0x442E10 ctor 首调 0x4422E0(UIFrameContainer ctor)@0x442E13；本类表 0x56AE10 写于 0x442E48；base_size=0x98=152，成员从 +0x98 起",
+  "dtor_evidence": "0x442E80 complete 重置 0x56AE10 后 jmp 0x442390(UIFrameContainer complete dtor)；0x442E60 删除式调 0x442E80",
+  "verdict_by": "拆骨 #632 (tsk_01M9E4WCKW0CQR2JGAQB1S)"
  }
 }

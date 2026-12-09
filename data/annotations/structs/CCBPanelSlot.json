@@ -178,42 +178,6 @@
    },
    "name_note": "; C2555链对齐(结构化sweep): B: 返回漂移; 置信度中高(史前+基形式多数证据)"
   },
-  "0x00442ff0": {
-   "name": "Update",
-   "ordinal": 2,
-   "evidence_level": "unverified",
-   "name_note": "剥壳回退: 跨类同址名不一致(override链风险), 恢复链canonical消歧名 | 原注：旧名后缀 2ff0 即地址 0x00442FF0，decomp 入口 0x00442ff0；按函数语义去地址后缀正名。",
-   "sig_model": {
-    "return": "BOOL",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nVal"
-     },
-     {
-      "type": "int",
-      "name": "nVal2"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(Update_2ff0): int(int,int,int); 原注解无"
-  },
-  "0x00442420": {
-   "name": "HideAll",
-   "ordinal": 4,
-   "evidence_level": "verified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": "C9血统修复20261116: slot3位(UIWnd骨架) + RET 0(0参ABI=census) + 体=Release纹理引用(m_pFace[1]/[5]置空, 面板隐藏即释放) → 链律名HideAll; 原名Destroy_2420=体读数命名(N12地址后缀); 返回型void vs 根int漂移→L-TAILADDR队列"
-  },
   "0x004431b0": {
    "name": "~CCBPanelSlot",
    "ordinal": 5,
@@ -254,6 +218,21 @@
    "flags": [
     "dtor"
    ]
+  },
+  "0x00443190": {
+   "name": "CCBPanelSlot",
+   "flags": [
+    "ctor"
+   ],
+   "evidence_level": "verified",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "name_note": "A 级：0x443193 call 0x442E10（UIPanel ctor）→ 0x443198 `mov DWORD PTR [esi],0x56AE2C`（写本类表）→ 0x4431A1 `ret`（无栈参清）⇒ 0 参 thiscall 构造器。旧注解把 0x443190 误挂 CCBResultWindow/Create，本卡纠正。"
   }
  },
  "vtables": [

@@ -110,51 +110,6 @@
    },
    "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
   },
-  "0x00442e60": {
-   "adjudication": "rejected",
-   "adjudication_note": "N22 对偶拒绝：目标0x442e80是sub ecx,0x48;jmp 0x442390调整thunk，非独立完全析构体。",
-   "evidence_level": "chain_unified",
-   "flags": [
-    "dtor",
-    "deleting"
-   ],
-   "name": "~UIFrameContainer",
-   "name_note": "[#229 首批] 删除式析构伴生：体形 call <callee>; test al,1; je; operator delete; ret 4 与源函数 dtor 成对；callee 0x442E80（尾调 UIFrameContainer::~UIFrameContainer）后 delete",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": null,
-      "type": "char"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   }
-  },
-  "0x00442e80": {
-   "evidence_level": "chain_unified",
-   "flags": [
-    "dtor",
-    "deleting"
-   ],
-   "name": "~UIFrameContainer",
-   "name_note": "[#229 首批] 删除式析构伴生：体形 call <callee>; test al,1; je; operator delete; ret 4 与源函数 dtor 成对；尾调 UIFrameContainer::~UIFrameContainer 的完整形（vptr 0x56AE10）",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": null,
-      "type": "char"
-     }
-    ],
-    "pending": false,
-    "return": "void",
-    "varargs": false
-   },
-   "role": "complete_dtor"
-  },
   "0x0056add0": {
    "evidence_level": "binary_vtable_slot",
    "flags": [

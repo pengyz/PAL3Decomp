@@ -1,0 +1,200 @@
+{
+ "base_size": 152,
+ "bases": [
+  {
+   "name": "UIFrameContainer",
+   "offset": 0
+  }
+ ],
+ "bases_note": "2026-12-10 #632 三证据定界：①ctor 0x442E10 首调 0x4422E0（UIFrameContainer ctor，0x4422E0 写表 0x56ADD0）；②本类 vtable 0x56AE10 的 7 槽中 slot0/3/4/6 与 UIWnd/UIFrameContainer 同值（0x445E70/0x442420/0x445B90/0x445D10），slot1/2/5 覆写；③中间类新增区从 UIFrameContainer binary_size=0x98=152 起，ctor 写 +0x98..+0xB0，无字段重叠（max extent=0xB4=binary_size）。故 bases=[UIFrameContainer@0]，base_size=152。",
+ "binary_size": 180,
+ "known_members": {
+  "0x98": {
+   "offset": 152,
+   "name": "m_fRotAngle",
+   "type": "float",
+   "evidence_level": "verified",
+   "name_note": "A 级：Render 0x442E90 在 `if (*(DWORD*)(this+0x9C) <= 2u)` 内读 `*(float*)(this+0x98)` 并传 gbMatrixStack::Rotate（_disasm_cache 0x442F??: d9 86 98 00 00 00 fld [esi+0x98]）；ctor 0x442E24 `mov [esi+0x98],eax`（0）零初始化。旋转角语义直接来自 Rotate 实参。"
+  },
+  "0x9c": {
+   "offset": 156,
+   "name": "m_nRotMode",
+   "type": "int",
+   "evidence_level": "verified",
+   "name_note": "A 级：Render 0x442E90 `cmp DWORD PTR [esi+0x9C],2; ja`（无符号 <=2 才执行 Rotate）；ctor 0x442E2A `mov [esi+0x9C],eax`（0）。是三态旋转模式而非布尔。"
+  },
+  "0xa0": {
+   "offset": 160,
+   "name": "m_unk_A0",
+   "type": "int",
+   "evidence_level": "verified",
+   "name_note": "A 级零初始化：ctor 0x442E30 `mov DWORD PTR [esi+0xA0],eax`（eax=0）。当前扫描到的 Render/Update/HideAll 未读写该偏移，无语义证据，按命名铁律留白 m_unk_A0（非 _todo_、非地址后缀）。"
+  },
+  "0xa4": {
+   "offset": 164,
+   "name": "m_unk_A4",
+   "type": "float",
+   "evidence_level": "verified",
+   "name_note": "A 级：ctor 0x442E1A `mov DWORD PTR [esi+0xA4],0x3F000000`（=0.5f），紧邻 +0xA0/+0xA8 两个 0 初始化；当前可见方法未消费，语义不明，按浮点位型留白 m_unk_A4。"
+  },
+  "0xa8": {
+   "offset": 168,
+   "name": "m_unk_A8",
+   "type": "int",
+   "evidence_level": "verified",
+   "name_note": "A 级零初始化：ctor 0x442E36 `mov DWORD PTR [esi+0xA8],eax`（eax=0）。可见方法未消费，留白。"
+  },
+  "0xac": {
+   "offset": 172,
+   "name": "m_unk_AC",
+   "type": "unsigned char",
+   "evidence_level": "verified",
+   "name_note": "A 级字节初始化：ctor 0x442E3C `mov BYTE PTR [esi+0xAC],al`（al=0）；+0xAD..+0xAF 为对齐填充（下一字段 +0xB0 为 dword）。无消费点，留白。"
+  },
+  "0xb0": {
+   "offset": 176,
+   "name": "m_unk_B0",
+   "type": "int",
+   "evidence_level": "verified",
+   "name_note": "A 级零初始化：ctor 0x442E42 `mov DWORD PTR [esi+0xB0],eax`（eax=0）；该写是 ctor 最后一个成员写，+0xB4 为 binary_size（180）对齐尾。无消费点，留白。"
+  }
+ },
+ "methods": {
+  "0x00442e10": {
+   "name": "UIPanel",
+   "flags": [
+    "ctor"
+   ],
+   "evidence_level": "verified",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "name_note": "A 级：0x442E13 call 0x4422E0（UIFrameContainer ctor）；0x442E48 `mov DWORD PTR [esi],0x56AE10` 写本类表；尾 `ret`（无栈参清）⇒ 0 参 thiscall。调用点 0x443193（CCBPanelSlot ctor）、0x4527DD（UIAnimateCtrlEX ctor 内嵌成员）、0x52BAB5（UICoverFrm ctor 内嵌成员）均 `lea ecx,[obj+offset]; call 0x442E10`，证明独立可构造类而非某类的 ctor 片段。"
+  },
+  "0x00442e60": {
+   "name": "~UIPanel",
+   "flags": [
+    "dtor",
+    "deleting"
+   ],
+   "role": "scalar_deleting_dtor",
+   "evidence_level": "verified",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": null,
+      "type": "char"
+     }
+    ],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "name_note": "A 级删除式体：0x442E63 `call 0x442E80`（complete dtor）→ 0x442E68 `test BYTE PTR [esp+0x8],1` → 0x442E70 `call 0x541D10`（operator delete）→ 0x442E78 `mov eax,esi`；0x442E7B `ret 4`（char 参数）。与 complete 0x442E80 成编译器产物对。"
+  },
+  "0x00442e80": {
+   "name": "~UIPanel",
+   "flags": [
+    "dtor"
+   ],
+   "role": "complete_dtor",
+   "product_of": "0x00442e60",
+   "evidence_level": "verified",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "name_note": "A 级完全形：0x442E80 `mov DWORD PTR [ecx],0x56AE10`（重置本类 vptr）→ 0x442E86 `jmp 0x442390`（UIFrameContainer complete dtor）；无栈参清 ⇒ 0 参 thiscall。旧注解把此体误挂 UIFrameContainer 并称“sub ecx,0x48 调整thunk”，与 0x442E80 原始字节矛盾，本卡纠正。"
+  },
+  "0x00442e90": {
+   "name": "Render",
+   "flags": [
+    "override"
+   ],
+   "override_of": "0x00442890",
+   "evidence_level": "verified",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "name_note": "A 级：本类 vtable 0x56AE10 slot1=0x442E90，基 UIFrameContainer 表 0x56ADD0 slot1=0x442890，槽值不同=覆写。体 0x442E90 以 `sub esp,0x58` 开场，读 this+0x38 可见标志、this+0x10 rect、this+0x70 纹理指针并调 gbMatrixStack::Push/Translate/Scale/Rotate/Pop（decomp `sub_442E90_00442e90.json`），渲染语义明确。"
+  },
+  "0x00442ff0": {
+   "name": "Update",
+   "flags": [
+    "override"
+   ],
+   "override_of": "0x00442ad0",
+   "evidence_level": "verified",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nVal",
+      "type": "int"
+     },
+     {
+      "name": "nVal2",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "BOOL",
+    "varargs": false
+   },
+   "name_note": "A 级：本类 vtable 0x56AE10 slot2=0x442FF0，基 UIFrameContainer 表 slot2=0x442AD0，槽值不同=覆写；体（decomp `CCBPanelSlot_Updateint_int_00442ff0.json`）读 this+0x40/+0x48/+0x4C/+0x50/+0x54/+0x58 的基类状态并多次尾调 `UIFrameContainer::Update(this,nVal,nVal2)`，是逐帧状态更新语义；签名沿用同槽基形 BOOL thiscall(int,int)（census RET 与语料）。"
+  }
+ },
+ "vtables": [
+  {
+   "addr": "0x0056ae10",
+   "base": "UIFrameContainer",
+   "slots": [
+    {
+     "addr": "0x00445e70",
+     "name": "ShowClipped"
+    },
+    {
+     "addr": "0x00442e90",
+     "name": "Render"
+    },
+    {
+     "addr": "0x00442ff0",
+     "name": "Update"
+    },
+    {
+     "addr": "0x00442420",
+     "name": "HideAll"
+    },
+    {
+     "addr": "0x00445b90",
+     "name": "Create"
+    },
+    {
+     "addr": "0x00442e60",
+     "name": "~UIPanel"
+    },
+    {
+     "addr": "0x00445d10",
+     "name": "OnMessage"
+    }
+   ],
+   "note": "7 槽定界：0x56AE10..0x56AE2B（下一张表 0x56AE2C 是 CCBPanelSlot，首槽 0x445E70 与 0x443200 Render）。slot0/3/4/6 与 UIWnd/UIFrameContainer 同值=继承，slot1/2/5 为本类覆写。"
+  }
+ ],
+ "name": "UIPanel",
+ "name_note": "结构位名（非 PDB 证名）。三证据：①体语义：ctor 0x442E10 首调 0x4422E0（UIFrameContainer ctor，写表 0x56ADD0），0x442E48 写本类表 0x56AE10；complete 0x442E80 重置同表 vptr 后 jmp 0x442390；删除式 0x442E60 call 0x442E80/operator delete 0x541D10/ret 4。②PDB：180B 同名类只有 CCBResultWindow（表 0x56AE84/ctor 0x444A20），与本类表/ctor 均不同，不是本类。③派生 ctor 写表：CCBPanelSlot ctor 0x443190 在 0x443193 call 0x442E10、0x443198 写 0x56AE2C；UIAnimateCtrlEX ctor 0x452790 在 0x4527DD、UICoverFrm ctor 在 0x52BAB5 构造该子对象。原程序类名不可考，按命名铁律用结构位名 UIPanel。",
+ "size_evidence": "binary_size=180=0xB4：ctor 0x442E10 最后成员写 0x442E42 `mov DWORD PTR [esi+0xB0],eax`，+0xB4 为 dword 对齐尾；0x442E48 写 vptr 0x56AE10；0x442E58 ret。基类 UIFrameContainer=152=0x98 由 ack 语义（apply/export）给定；新增 0x98..0xB3 共 28B 全落在本类 ctor 写域内。",
+ "source": "2026-12-10 #632 中间类建档：表 0x56AE10 从 vtables.json 的 36 槽拼接条目按 0x1C 周期切出；ctor 0x442E10/complete 0x442E80/删除式 0x442E60 原始字节见 data/status/_disasm_cache.txt；调用点 0x443193/0x4527DD/0x52BAB5 见同文件。"
+}

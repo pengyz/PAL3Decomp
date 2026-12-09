@@ -592,7 +592,7 @@
    "addr": "0x00442420",
    "slot": "vt0.slot3",
    "evidence_state": "fold_carrier_entry_deleted",
-   "identity": "ICF同字节折叠载体: 唯一所有者=CCBPanelSlot(N17定谳0x00442420), 本类槽保留vtable契约",
+   "identity": "ICF同字节折叠载体: 唯一所有者=UIFrameContainer(表0x56ADD0 slot3, 体0x442420; methods未登记), 本类槽保留vtable契约",
    "archaeology": "载体身份案(见multi_claim_ledger 0x00442420); 槽名即契约, 条目路由归owner"
   },
   {
@@ -600,7 +600,7 @@
    "addr": "0x00442420",
    "slot": "vt0.slot3",
    "evidence_state": "fold_carrier_entry_deleted",
-   "identity": "ICF同字节折叠载体: 唯一所有者=CCBPanelSlot(N17定谳0x00442420), 本类槽保留vtable契约",
+   "identity": "ICF同字节折叠载体: 唯一所有者=UIFrameContainer(表0x56ADD0 slot3, 体0x442420; methods未登记), 本类槽保留vtable契约",
    "archaeology": "载体身份案(见multi_claim_ledger 0x00442420); 槽名即契约, 条目路由归owner"
   },
   {
@@ -986,6 +986,22 @@
    "evidence_state": "shared_slot_entry_deleted",
    "identity": "ICF同字节折叠载体: 唯一所有者=CCBRoleState(N17定谳0x00524970), 本类槽保留vtable契约",
    "archaeology": "[#629 2026-12-10] slot1 值=Render 转发桩 `jmp 0x43DDF0`(UIListBox::Render)；N17 定谳唯一所有者=CCBRoleState，体证据注明共享实现；C7 门禁按本类 methods 条目判定，槽值共享时条目路由归 owner，本类保留槽契约（dossier 官方挂账通道）。"
+  },
+  {
+   "class": "CCBPanelSlot",
+   "addr": "0x00442420",
+   "slot": "vt0.slot3",
+   "evidence_state": "shared_slot_entry_deleted",
+   "identity": "继承/共享槽: 唯一所有者=UIFrameContainer（表 0x56ADD0 slot3，体 0x442420；methods 未登记），本类槽保留 vtable 契约",
+   "archaeology": "[#632 2026-12-10] CCBPanelSlot bases 为空（基区[0,0xB4)暂存、中间类 UIPanel 已建档 0x56AE10），C7 按本类 methods 判定；0x442420 是 UIFrameContainer 表 0x56ADD0 slot3 的体（释放 +0x70/+0x80/+0x88），UIFrameContainer.json 只有表槽、methods 未登记；槽值共享时条目路由归 owner，本类保留槽契约（dossier 官方挂账通道）。"
+  },
+  {
+   "class": "CCBPanelSlot",
+   "addr": "0x00442ff0",
+   "slot": "vt0.slot2",
+   "evidence_state": "shared_slot_entry_deleted",
+   "identity": "继承/共享槽: 唯一所有者=UIPanel(UIPanel Update)，本类槽保留 vtable 契约",
+   "archaeology": "[#632 2026-12-10] CCBPanelSlot bases 为空（基区[0,0xB4)暂存、中间类 UIPanel 已建档 0x56AE10），C7 按本类 methods 判定；槽值共享时条目路由归 owner，本类保留槽契约（dossier 官方挂账通道）。"
   }
  ],
  "updated": "2026-12-10"
