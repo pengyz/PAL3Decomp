@@ -1538,6 +1538,130 @@ def _ida_flags_for(cls_name, addr):
     return _IDA_STRUCTS_FLAGS_CACHE.get((cls_name, str(addr).lower()), [])
 
 
+
+# [#587] 为 c 类「有声明无定义且进 unresolved」的虚函数生成空桩定义（独立 TU）
+def _emit_virtual_stubs(output_dir):
+    import json as _j, re as _re, os as _os
+    if _os.environ.get('PAL3_DISABLE_587_STUBS') == '1':
+        return 0
+    _root = store.project_root
+    try:
+        _un = _j.load(open(_root / 'data' / 'status' / 'link_census.json', encoding='utf-8')).get('unresolved') or []
+    except Exception:
+        return 0
+    # 现有定义集合
+    _defs = set()
+    for _dp, _, _fs in _os.walk(output_dir):
+        for _f in _fs:
+            if _f.endswith('.cpp'):
+                try:
+                    _t = open(_os.path.join(_dp, _f), encoding='utf-8', errors='ignore').read()
+                except Exception:
+                    continue
+                _defs.update((m.group(1), m.group(2)) for m in _re.finditer(r'\b(\w+)::(\w+)\s*\(', _t))
+    _want = set()
+    for _sym in _un:
+        m = _re.match(r'\?(\w+)@(\w+)@@', _sym)
+        if m:
+            _want.add((m.group(2), m.group(1)))
+    # 头文件声明
+    _decls = {}
+    _hdr_of = {}
+    for _dp, _, _fs in _os.walk(output_dir):
+        for _f in _fs:
+            if not _f.endswith('.h'):
+                continue
+            try:
+                _lines = open(_os.path.join(_dp, _f), encoding='utf-8', errors='ignore').read().splitlines()
+            except Exception:
+                continue
+            _cls = None
+            _rel = _os.path.relpath(_os.path.join(_dp, _f), output_dir)
+            _hdr_of.setdefault(_f[:-2], _rel)
+            for _ln in _lines:
+                mc = _re.match(r'\s*(?:class|struct)\s+(\w+)', _ln)
+                if mc:
+                    _cls = mc.group(1)
+                    continue
+                mv = _re.search(r'virtual\s+(.+?)\s+(\w+)\s*\(([^;()]*)\)\s*;', _ln)
+                if _cls and mv and (mv.group(2) not in ('operator',)):
+                    _decls.setdefault((_cls, mv.group(2)), (mv.group(1).strip(), mv.group(3).strip()))
+    # N33 gate (#599): only empty-body stubs get stubbed; has_body/shared/unknown -> pending list
+    _n33_on = _os.environ.get('PAL3_DISABLE_599_N33') != '1'
+    _n33 = {}
+    if _n33_on:
+        try:
+            _n33d = _j.load(open(_root / 'data' / 'status' / 'n33_reclassify_20261209.json', encoding='utf-8'))
+            for _r in _n33d.get('rows') or []:
+                _ms = _re.match(r'\?(\w+)@(\w+)@@', _r.get('symbol') or '')
+                if _ms:
+                    _n33[(_ms.group(2), _ms.group(1))] = _r
+        except Exception:
+            _n33_on = False
+    _pending = []
+    out = []
+    seen = set()
+    for _cls, _nm in sorted(_want):
+        if (_cls, _nm) in _defs or (_cls, _nm) in seen:
+            continue
+        d = _decls.get((_cls, _nm))
+        if not d:
+            continue
+        _row = _n33.get((_cls, _nm)) if _n33_on else None
+        if _n33_on and (not _row or _row.get('category') != 'empty_stub'):
+            _pending.append({
+                'class': _cls, 'method': _nm,
+                'category': (_row or {}).get('category') or 'not_in_population',
+                'va': (_row or {}).get('va'),
+                'reason': (_row or {}).get('reason'),
+                'symbol': (_row or {}).get('symbol'),
+            })
+            continue
+        _ret, _par = d
+        _par = _re.sub(r'\s*=\s*[^,]+', '', _par).strip()
+        _pars = ', '.join(_p.strip() for _p in _par.split(',') if _p.strip())
+        if _ret in ('void', ''):
+            _body = '{}'
+        elif '*' in _ret or '&' in _ret:
+            _body = '{ return 0; }'
+        elif _ret in ('int', 'long', 'unsigned int', 'unsigned long', 'unsigned char', 'char', 'short', 'float', 'double', 'BOOL'):
+            _body = '{ return 0; }'
+        else:
+            continue
+        _tag = ('// N33: empty body @0x%08X' % int(str(_row['va']), 0)) if (_row and _row.get('va')) else '// N33: empty body'
+        out.append('%s %s::%s(%s) %s  %s' % (_ret, _cls, _nm, _pars, _body, _tag))
+        seen.add((_cls, _nm))
+    if _n33_on:
+        _pj = _root / 'data' / 'status' / 'link_emit_pending.json'
+        _cats = {}
+        for _e in _pending:
+            _cats[_e['category']] = _cats.get(_e['category'], 0) + 1
+        try:
+            _old = _j.load(open(_pj, encoding='utf-8')) if _pj.exists() else {}
+        except Exception:
+            _old = {}
+        _j.dump({
+            'schema': 'link_emit_pending/1',
+            'generated_at': __import__('datetime').datetime.now().isoformat(timespec='seconds'),
+            'unresolved': len(_un),
+            'stub_count': len(out),
+            'pending_count': len(_pending),
+            'categories': _cats,
+            'entries': sorted(_pending, key=lambda e: (e['class'], e['method'])),
+        }, open(_pj, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    if not out:
+        return 0
+    _p = output_dir / '_virtual_stubs.cpp'
+    _cls_used = sorted({c for c, _ in seen})
+    _incs = sorted({_hdr_of[c] for c in _cls_used if c in _hdr_of})
+    with open(_p, 'w', encoding='utf-8') as f:
+        f.write('// [#587] auto-generated: empty stubs for unresolved virtual methods\n')
+        for _inc in _incs:
+            f.write('#include "%s"\n' % _inc.replace('\\', '/'))
+        f.write('\n'.join(out) + '\n')
+    print('  [587] virtual stubs -> _virtual_stubs.cpp: %d' % len(out))
+    return len(out)
+
 def run_cpp_generation(filter_classes=None):
     """Main entry point: generate .cpp files from decomp JSONs.
 
@@ -1598,6 +1722,15 @@ def run_cpp_generation(filter_classes=None):
         generated += 1
         total_funcs += len(methods)
 
+    # [580] force-emit 的 sub_ 自由函数单独成 TU：其体不依赖 free_functions.cpp
+    # （该单元若仍编译失败，符号也能落地）。
+    _forced580 = [f for f in free_funcs if f.get('_force580')]
+    if _forced580 and not filter_classes:
+        free_funcs = [f for f in free_funcs if not f.get('_force580')]
+        _lp580 = output_dir / "_link_emit.cpp"
+        with open(_lp580, 'w', encoding='utf-8') as f:
+            f.write(generate_free_funcs_cpp(_forced580, atexit_aliases=None))
+        print('  [580] forced free funcs -> _link_emit.cpp: %d' % len(_forced580))
     # Free functions
     if free_funcs and not filter_classes:
         out_path = output_dir / "free_functions.cpp"
@@ -1611,6 +1744,8 @@ def run_cpp_generation(filter_classes=None):
 
 
 
+    if not filter_classes:
+        _emit_virtual_stubs(output_dir)
     print("\nGenerated %d .cpp files (%d functions) in %s" % (
         generated, total_funcs, output_dir))
 

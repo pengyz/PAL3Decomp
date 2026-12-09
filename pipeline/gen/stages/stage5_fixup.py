@@ -2242,6 +2242,110 @@ def _fix_coerce_macro(code):
     return re.sub(r'COERCE_UNSIGNED_INT64\(([^()]*)\)', r'(*(unsigned __int64 *)(void *)&(\1))', code)
 
 
+def _fix_597_rules(code, ctx=None):
+    """[#597] 三条通用形态（各带 env）：
+    1) `float *vN;` 局部仅作标量用（单次赋值且无解引用/取址/下标/成员）⇒ 改 `float`；
+       Hex-Rays 对 x87 st 寄存器常给 `float *`，但体里是标量算术。
+    2) `(char *)&X + (ptrVar + N)` 的第二操作数是已知指针变量/形参 ⇒ 补 `(char *)`；
+       原 decomp 为 `(char *)(ptrVar + N)`，丢 cast 后成 C2110。
+    3) `structObj = 0.0;`（对象是已知 struct 局部）⇒ `memset(&obj, 0, sizeof(obj))`。
+    """
+    import os as _os597
+    if _os597.environ.get('PAL3_DISABLE_597_RULES'):
+        return code
+    # --- 1) float * scalar-only local
+    if not _os597.environ.get('PAL3_DISABLE_597_FLOATPTR'):
+        decls = {}
+        for m in re.finditer(r'(?m)^(\s*)float\s*\*\s*(v\d+)\s*;([^\n]*)', code):
+            decls.setdefault(m.group(2), []).append(m)
+        for name, ds in list(decls.items()):
+            if len(ds) != 1:
+                continue
+            d = ds[0]
+            assigns = [m for m in re.finditer(r'(?m)^\s*%s\s*=\s*([^;\n]+);' % re.escape(name), code)]
+            if len(assigns) != 1:
+                continue
+            rhs1 = assigns[0].group(1)
+            if re.search(r'\(\s*\w+\s*\*+\s*\)|&', rhs1):
+                continue
+            rest = code.replace(d.group(0), '').replace(assigns[0].group(0), '')
+            if re.search(r'(?<![\w.>])\*\s*%s\b|\b%s\s*->|\b%s\s*\[|&\s*%s\b|\(%s\s*\*' % (
+                    re.escape(name), re.escape(name), re.escape(name), re.escape(name), re.escape(name)), rest):
+                continue
+            # 其余用法必须是标量上下文（函数实参/赋值右值/比较/四则）
+            bad = False
+            for ln in rest.splitlines():
+                if re.search(r'\b%s\b' % re.escape(name), ln):
+                    if not re.search(r'\b(sin|cos|tan|sqrt|fabs|atan2)\s*\([^)]*\b%s\b|'
+                                     r'=\s*[^;]*\b%s\b|\b%s\b\s*[=<>!]=?' % (
+                                         re.escape(name), re.escape(name), re.escape(name)), ln):
+                        bad = True
+                        break
+            if bad:
+                continue
+            code = code.replace(d.group(0), '%sfloat %s;%s // [#597] Hex-Rays x87 stale float* lvar' % (
+                d.group(1), name, d.group(3) or ''))
+    # --- 2) char* + (ptr + N) → 补 (char *)
+    if not _os597.environ.get('PAL3_DISABLE_597_PTRADD'):
+        ptrvars = set()
+        for m in re.finditer(r'(?m)^\s*(?:const\s+)?(?:unsigned\s+|signed\s+)?(?:char|short|int|long|float|double|BYTE|_BYTE|WORD|_WORD|DWORD|_DWORD|void)\s*\*+\s*(\w+)\s*(?:[,)=;])', code):
+            ptrvars.add(m.group(1))
+        ptrvars.update(re.findall(r'(?m)^\s*(?:unsigned\s+|signed\s+)?(?:char|short|int|long|float|double|BYTE|_BYTE|WORD|_WORD|DWORD|_DWORD|void)\s*\*+\s*(\w+)\s*,', code))
+        for sig in re.finditer(r'(?m)^[^()\n]*\w+\s*::\s*\w+\s*\(([^)]*)\)', code):
+            for prm in sig.group(1).split(','):
+                pm = re.match(r'\s*(?:const\s+)?(?:unsigned\s+|signed\s+)?(?:char|short|int|long|float|double|BYTE|_BYTE|WORD|_WORD|DWORD|_DWORD|void)\s*\*+\s*(\w+)', prm)
+                if pm: ptrvars.add(pm.group(1))
+        if ptrvars:
+            pat = re.compile(r'(\(\s*char\s*\*\s*\)[^;\n]*?\+)\s*\(\s*(\w+)\s*\+\s*(\d+)\s*\)')
+            def _r(m):
+                v = m.group(2)
+                if v not in ptrvars:
+                    return m.group(0)
+                return '%s(char *)(%s + %s)' % (m.group(1), v, m.group(3))
+            code = pat.sub(_r, code)
+    if not _os597.environ.get('PAL3_DISABLE_597_PTRTRIPLE'):
+        code = re.sub(
+            r'\+\(char \*\)\((\w+) \+ (\d+)\)\s*-\s*\(char \*\)([^;\n)]+)',
+            r'+((char *)(\1 + \2) - (char *)\3)', code)
+    # --- 2b) (char*)A + (char*)B - (char*)C → A + (B - C)（三指针四则 C2110）
+    if not _os597.environ.get('PAL3_DISABLE_597_PTRTRIPLE'):
+        def _triple(m):
+            a, b, c = m.group(1), m.group(2), m.group(3)
+            return '%s + (%s - %s)' % (a, b, c)
+        code = re.sub(
+            r'((?:\(\s*char\s*\*\s*\))[^;+]+?)\s*\+\s*((?:\(\s*char\s*\*\s*\))[^;+]+?)\s*-\s*((?:\(\s*char\s*\*\s*\))[^;]+?)(?=[;)])',
+            _triple, code)
+    # --- 3) struct local = 0.0
+    if not _os597.environ.get('PAL3_DISABLE_597_STRUCT0'):
+        structs = set()
+        _types = set(getattr(store, 'struct_sizes', {}) or {})
+        for m in re.finditer(r'(?m)^\s*(?:struct\s+)?([A-Za-z_]\w*)\s+(\w+)\s*;', code):
+            if m.group(1) in _types:
+                structs.add(m.group(2))
+        if structs:
+            def _z(m):
+                obj = m.group(2)
+                if obj not in structs:
+                    return m.group(0)
+                return '%smemset(&%s, 0, sizeof(%s));' % (m.group(1), obj, obj)
+            code = re.sub(r'(?m)^(\s*)(\w+)\s*=\s*0\.0\s*;', _z, code)
+            scalars = set()
+            for sm in re.finditer(r'(?m)^\s*(?:const\s+)?(?:double|float|int|long|unsigned|signed|short|char|_DWORD|DWORD)\s+([A-Za-z_]\w*)\s*;', code):
+                scalars.add(sm.group(1))
+            def _zs(m):
+                obj = m.group(2)
+                rhs = m.group(3).strip()
+                if obj not in structs:
+                    return m.group(0)
+                rid = re.match(r'([A-Za-z_]\w*)$', rhs)
+                if rid:
+                    if rid.group(1) not in scalars:
+                        return m.group(0)
+                return '%s*(float *)&%s = (float)(%s);' % (m.group(1), obj, rhs)
+            code = re.sub(r'(?m)^(\s*)(\w+)\s*=\s*([^;\n]*\b(?:double|float|int|long|_DWORD)\b[^;\n]*|[A-Za-z_]\w*)\s*;', _zs, code)
+    return code
+
+
 def _fix_stale_pointer_lvar(code):
     """[#408] Hex-Rays 在 union 双视图注解后仍把局部判成整数指针（如 `_DWORD *v36`），
     但其唯一赋值来自 `...dword[N]`（unsigned int）且无解引用/取址/成员访问 ⇒ 是
@@ -2922,12 +3026,64 @@ _RE_574_ABS_CALL = re.compile(r'\b_E([0-9A-F]{2,})\(([^()]*)\);')
 def _fix_574_absolute_memory(code, ctx):
     """[574] Hex-Rays 绝对地址伪名：MEMORY[addr]=v -> *(_DWORD *)(addr)=v；_E68(x) -> ((void (__cdecl *)(void *))0xE68)(x)。env PAL3_ENABLE_574_ABS=1（默认关）。"""
     import os as _os
-    if _os.environ.get('PAL3_ENABLE_574_ABS') != '1':
+    if _os.environ.get('PAL3_DISABLE_574_ABS') == '1':
         return code
     code = _RE_574_MEMORY_STORE.sub(lambda m: '%s*(_DWORD *)(%s) = %s;' % (m.group(1), m.group(2), m.group(3)), code)
     code = _RE_574_ABS_CALL.sub(lambda m: '((void (__cdecl *)(void *))0xE%s)(%s);' % (m.group(1), m.group(2)), code)
     return code
 
+
+
+
+def _fix_590_batch(code, ctx=None):
+    """[#590] operator-= 断名 / _ftol() 补参 / char* 双指针加法 / struct 局部 0.0 赋值。"""
+    import os as _os, re as _re
+    if _os.environ.get('PAL3_DISABLE_590_BATCH') == '1':
+        return code
+    code = _re.sub(r'(\w+)::operator\)([-+=])', lambda m: '%s::operator%s=' % (m.group(1), m.group(2)), code)
+    code = _re.sub(r'\b_ftol\(\s*\)', '_ftol(0.0)', code)
+    code = _re.sub(r'\+\s*\(char \*\)\(', '+ (', code)
+    # 4) *(reg_X - N) -> *((_DWORD *)reg_X - N)
+    code = _re.sub(r'\*\(\s*(reg_[A-Za-z0-9]+)\s*-\s*(\d+)\s*\)',
+                   lambda m: '*((_DWORD *)%s - %s)' % (m.group(1), m.group(2)), code)
+    # 5) sizeof(CHAR_ARRAY) -> 注解尺寸（头侧 char[] 无界，sizeof 非法）
+    try:
+        import json as _j, os as _os
+        _gp = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.dirname(__file__)))),
+                            'data', 'annotations', 'globals.json')
+        _gmap = {}
+        _gd = _j.load(open(_gp, encoding='utf-8'))
+        for _k, _v in (_gd.items() if isinstance(_gd, dict) else []):
+            if isinstance(_v, dict):
+                _t = str(_v.get('type') or '')
+                _m = _re.match(r'^char\s*\[(\d+)\]$', _t)
+                if _m and _v.get('name'):
+                    _gmap[_v['name']] = _m.group(1)
+        if _gmap:
+            code = _re.sub(r'sizeof\s*\(\s*([A-Za-z_]\w*)\s*\)',
+                           lambda m: _gmap.get(m.group(1), m.group(0)), code)
+    except Exception:
+        pass
+    try:
+        from pipeline.gen.data import store as _st
+    except Exception:
+        try:
+            from gen.data import store as _st
+        except Exception:
+            _st = None
+    structs = set(getattr(_st, 'struct_members', {}) or {}) if _st else set()
+    if structs:
+        out, decls = [], {}
+        for ln in code.split('\n'):
+            m = _re.match(r'\s*(?:struct\s+)?(\w+)\s+(\w+);\s*$', ln)
+            if m and m.group(1) in structs:
+                decls[m.group(2)] = m.group(1)
+            m2 = _re.match(r'\s*(\w+)\s*=\s*0\.0;\s*$', ln)
+            if m2 and m2.group(1) in decls:
+                ln = '    ZeroMemory(&%s, sizeof(%s));' % (m2.group(1), m2.group(1))
+            out.append(ln)
+        code = '\n'.join(out)
+    return code
 
 def _run_inner(code, ctx):
     """Stage 5: compiler compatibility fixups (text-level, no AST)."""
@@ -3631,6 +3787,8 @@ def _run_inner(code, ctx):
     code = decompose_global_member_refs(code)
 
     code = _fix_574_absolute_memory(code, ctx)
+    code = _fix_590_batch(code, ctx)
+    code = _fix_597_rules(code, ctx)
     return code
 
 
@@ -5019,6 +5177,24 @@ def run(code, ctx):
     import os as _os546
     if _os546.environ.get('PAL3_DISABLE_546_MFP') != '1':
         code = _fix_c2440_mfp_void_cast(code)
+    code = _fix_581_overload_and_fnptr(code)
+    return code
+
+
+def _fix_581_overload_and_fnptr(code):
+    """#581: _PmfToInt overloaded -> cast concrete PMF; decl/cast fnptr param reconcile."""
+    import re as _re
+    if '_PmfToInt(&CCBSystem::PassCmdToThread)' in code:
+        code = code.replace('_PmfToInt(&CCBSystem::PassCmdToThread)',
+            '_PmfToInt((bool (__thiscall CCBSystem::*)(int, tagCmdData *))&CCBSystem::PassCmdToThread)')
+    decls = dict(_re.findall(r'(?m)^\s*(?:void|int|char|unsigned long|float|double|BOOL|bool)\s*\(\s*(?:__thiscall\s+)?\*\*?\s*(v\d+)\s*\)\s*\(([^)]*)\)\s*;', code))
+    for var, params in decls.items():
+        m = _re.search(r'\b'+_re.escape(var)+r'\s*=\s*\(([^;\n]*?\(\s*\*\*?\s*\)\s*\(([^)]*)\))\s*\)\s*\(unsigned long\)', code)
+        if not m or m.group(2).strip()==params.strip():
+            continue
+        old = _re.search(r'(?m)^(\s*(?:void|int|char|unsigned long|float|double|BOOL|bool)\s*\(\s*(?:__thiscall\s+)?\*\*?\s*'+_re.escape(var)+r'\s*\)\s*\()[^)]*(\)\s*;)', code)
+        if old:
+            code = code[:old.start()] + old.group(1) + m.group(2) + old.group(2) + code[old.end():]
     return code
 
 

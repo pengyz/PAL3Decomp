@@ -780,12 +780,84 @@ def _run_n29_dup_key_gate(errors, warnings):
     errors.extend(n29_dup_key_checks(_PROJECT_ROOT))
 
 
+def _check_n31_slot_names(warnings, root=None):
+    """[#585] N31: 生成头不得出现 slot_N 回退名（须走 #584 映射）。"""
+    import os, re as _re
+    root = root or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'pal3', 'src')
+    n = 0
+    if not os.path.isdir(root):
+        return 0
+    for dp, _, fs in os.walk(root):
+        for f in fs:
+            if not f.endswith('.h'):
+                continue
+            fp = os.path.join(dp, f)
+            try:
+                txt = open(fp, encoding='utf-8', errors='ignore').read()
+            except Exception:
+                continue
+            for m in _re.finditer(r'\bslot_(\d+)\b', txt):
+                n += 1
+                if n <= 5:
+                    warnings.append('N31 %s:%d slot_N 回退名 %s' % (os.path.relpath(fp, root).replace('\\','/'), txt.count('\n', 0, m.start())+1, m.group(0)))
+    if n:
+        warnings.append('N31 合计 %d 处 slot_N（应走 #584 映射）' % n)
+    return n
+
+def _check_n32_virtual_no_def(warnings, src_root=None):
+    """[#587] N32: 生成头里的 virtual 声明（非 =0）应在某个 cpp 有 Class::name 定义；缺=待补/待改纯虚。"""
+    import os, re as _re
+    root = src_root or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'pal3', 'src')
+    if not os.path.isdir(root):
+        return 0
+    decls = {}
+    for dp, _, fs in os.walk(root):
+        for f in fs:
+            if not f.endswith('.h'):
+                continue
+            cur = None
+            try:
+                for ln in open(os.path.join(dp, f), encoding='utf-8', errors='ignore'):
+                    mc = _re.match(r'\s*(?:class|struct)\s+(\w+)', ln)
+                    if mc:
+                        cur = mc.group(1); continue
+                    mv = _re.search(r'virtual\s+[^;()]+?\s(\w+)\s*\([^;]*\)\s*(?!=\s*0)',
+                                    ln)
+                    if cur and mv and '= 0' not in ln and '=0' not in ln:
+                        decls.setdefault((cur, mv.group(1)), 0)
+            except Exception:
+                pass
+    defs = set()
+    for dp, _, fs in os.walk(root):
+        for f in fs:
+            if not f.endswith('.cpp'):
+                continue
+            try:
+                txt = open(os.path.join(dp, f), encoding='utf-8', errors='ignore').read()
+            except Exception:
+                continue
+            for mc in _re.finditer(r'\b(\w+)::(\w+)\s*\(', txt):
+                defs.add((mc.group(1), mc.group(2)))
+    miss = [(c, n) for (c, n) in decls if (c, n) not in defs]
+    for c, n in miss[:5]:
+        warnings.append('N32 %s::%s 有声明无定义' % (c, n))
+    if miss:
+        warnings.append('N32 合计 %d 条虚声明无定义（b 类除外需补/改纯虚）' % len(miss))
+    return len(miss)
+
 def check(struct_dir=None):
     _PLAN_DECL = _plan_decl_addrs(_PROJECT_ROOT)
     """契约修 2026-10-07（复核）：struct_dir 可注入（测试契约——7 红修复）。
     一致性扩（基线权威单一化 2026-10-07）：三方基线一致检查。"""
     errors = []
     warnings = []
+    try:
+        if os.environ.get('PAL3_CHECK_N31', '1') != '0':
+            _n31 = _check_n31_slot_names(warnings)
+        if os.environ.get('PAL3_CHECK_N32', '1') != '0':
+            _n32 = _check_n32_virtual_no_def(warnings)
+    except Exception:
+        _n31 = 0
     _struct_dir = struct_dir  # 契约真修（P0-4）
     # 三方基线一致检查（基线权威单一化——latest.json=权威·派生只读）
     try:

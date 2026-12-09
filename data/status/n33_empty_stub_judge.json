@@ -1,0 +1,6385 @@
+{
+  "schema": "n33-empty-stub-judge-v2",
+  "generated_at": "2026-12-09T03:20:00+08:00",
+  "generated_by": "tools/n33_empty_stub_judge.py",
+  "source": {
+    "seed": "data/status/n33_empty_stub_judge.json",
+    "exe": "original/PAL3.exe",
+    "src_root": "pal3/src",
+    "seed_link_census": null,
+    "seed_unresolved_total": null
+  },
+  "source_lineage": {
+    "seed_link_census": null,
+    "seed_unresolved_total": null
+  },
+  "summary": {
+    "virtual_stubs_total": 280,
+    "by_class": {
+      "CCBControlWindow": 2,
+      "CCBFiveNimbusWindow": 3,
+      "CCBItemWindow": 2,
+      "CCBLineupWindow": 1,
+      "CCBPanelSlot": 3,
+      "CCBParabolaWindow": 1,
+      "CCBResultWindow": 3,
+      "CCBRoleState": 4,
+      "CCBSkillWindow": 2,
+      "CCBUI": 3,
+      "CCBUICtrl": 3,
+      "CCBUIPanel": 2,
+      "CEffAction": 5,
+      "CEffBink": 6,
+      "CEffCallBack": 8,
+      "CEffCylinder": 4,
+      "CEffExplosive": 5,
+      "CEffGrid": 7,
+      "CEffMeteor": 7,
+      "CEffModel": 5,
+      "CEffQuad": 7,
+      "CEffSParticle": 9,
+      "CEffShock": 7,
+      "CScreenModeNode": 6,
+      "EquipUI": 3,
+      "JusticeBookUI": 3,
+      "LineupUI": 3,
+      "MainEquipUI": 3,
+      "PAL3VisNode": 7,
+      "PalScript": 3,
+      "PalScriptProgressTimer": 1,
+      "PalScriptWaitObj": 2,
+      "PropUI": 4,
+      "RenderTarget": 2,
+      "RenderTargetNode": 7,
+      "RoleAtt": 3,
+      "RoleCameraCtrl": 3,
+      "RoleStatePanel": 1,
+      "SaleUI": 4,
+      "SceneObj": 5,
+      "ScreenEffectNode": 7,
+      "ScreenEffectRingNode": 6,
+      "SkillUI": 3,
+      "SwordUI": 3,
+      "TaskBookUI": 4,
+      "TextureLib": 1,
+      "UI3DCtrl": 4,
+      "UI3DModelNode": 7,
+      "UIAnimateCtrlEX": 3,
+      "UIButton": 2,
+      "UICoverFrm": 3,
+      "UIEmote": 6,
+      "UIFrameContainer": 4,
+      "UIFrameWnd": 4,
+      "UILoadingFrm": 4,
+      "UIMap": 1,
+      "UIProgressBar": 3,
+      "UIPushButton": 3,
+      "UIRoleDialog": 2,
+      "UIRoleSelectDialog": 3,
+      "UISceneFrm": 2,
+      "UISceneMap": 3,
+      "UIScenePanel": 2,
+      "UITextArea": 2,
+      "UITitle_ArcSave": 2,
+      "UITitle_BBTY": 4,
+      "UITitle_JDHY": 3,
+      "UITitle_YXXX": 3,
+      "WeatherEffectNode": 17,
+      "gbBinkVideo": 4,
+      "scScriptInstance": 6
+    },
+    "bodies_missing": 17
+  },
+  "counts": {
+    "pass": 17,
+    "violation": 118,
+    "unknown": 145
+  },
+  "rows": [
+    {
+      "class": "CCBControlWindow",
+      "slot": null,
+      "symbol": "?Render@CCBControlWindow@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CCBControlWindow",
+      "slot": null,
+      "symbol": "?ShowClipped@CCBControlWindow@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CCBFiveNimbusWindow",
+      "slot": null,
+      "symbol": "?Create@CCBFiveNimbusWindow@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CCBFiveNimbusWindow",
+      "slot": null,
+      "symbol": "?Render@CCBFiveNimbusWindow@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CCBFiveNimbusWindow",
+      "slot": null,
+      "symbol": "?ShowClipped@CCBFiveNimbusWindow@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 2,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CCBItemWindow",
+      "slot": null,
+      "symbol": "?Render@CCBItemWindow@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CCBItemWindow",
+      "slot": null,
+      "symbol": "?ShowClipped@CCBItemWindow@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 2,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CCBLineupWindow",
+      "slot": null,
+      "symbol": "?Render@CCBLineupWindow@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CCBPanelSlot",
+      "slot": 4,
+      "symbol": "CCBPanelSlot::Create",
+      "symbol_refs": 0,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CCBPanelSlot",
+      "slot": 6,
+      "symbol": "CCBPanelSlot::OnMessage",
+      "symbol_refs": 0,
+      "va": "0x445d10",
+      "body_window_hex": "33c0c20c009090909090909090909090",
+      "judge": "empty_stub",
+      "reason": "xor eax,eax; ret imm16；无非桩定义",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "empty_stub",
+      "checks": {
+        "address_exists": true,
+        "empty_window": true,
+        "no_other_impl": true
+      },
+      "missing": [],
+      "verdict": "pass"
+    },
+    {
+      "class": "CCBPanelSlot",
+      "slot": null,
+      "symbol": "?ShowClipped@CCBPanelSlot@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 2,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CCBParabolaWindow",
+      "slot": null,
+      "symbol": "?Create@CCBParabolaWindow@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CCBResultWindow",
+      "slot": null,
+      "symbol": "?HideAll@CCBResultWindow@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CCBResultWindow",
+      "slot": null,
+      "symbol": "?OnMessage@CCBResultWindow@@UAEHHIH@Z",
+      "symbol_refs": 1,
+      "va": "0x445d10",
+      "body_window_hex": "33c0c20c009090909090909090909090",
+      "judge": "empty_stub",
+      "reason": "xor eax,eax; ret imm16；无非桩定义",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "empty_stub",
+      "checks": {
+        "address_exists": true,
+        "empty_window": true,
+        "no_other_impl": true
+      },
+      "missing": [],
+      "verdict": "pass"
+    },
+    {
+      "class": "CCBResultWindow",
+      "slot": null,
+      "symbol": "?ShowClipped@CCBResultWindow@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CCBRoleState",
+      "slot": null,
+      "symbol": "?HideAll@CCBRoleState@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CCBRoleState",
+      "slot": null,
+      "symbol": "?OnMessage@CCBRoleState@@UAEHHIH@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CCBRoleState",
+      "slot": null,
+      "symbol": "?Render@CCBRoleState@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CCBRoleState",
+      "slot": null,
+      "symbol": "?ShowClipped@CCBRoleState@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CCBSkillWindow",
+      "slot": null,
+      "symbol": "?Render@CCBSkillWindow@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CCBSkillWindow",
+      "slot": null,
+      "symbol": "?ShowClipped@CCBSkillWindow@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CCBUI",
+      "slot": null,
+      "symbol": "?Create@CCBUI@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CCBUI",
+      "slot": null,
+      "symbol": "?Render@CCBUI@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CCBUI",
+      "slot": null,
+      "symbol": "?ShowClipped@CCBUI@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CCBUICtrl",
+      "slot": null,
+      "symbol": "?Create@CCBUICtrl@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CCBUICtrl",
+      "slot": null,
+      "symbol": "?Render@CCBUICtrl@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CCBUICtrl",
+      "slot": null,
+      "symbol": "?ShowClipped@CCBUICtrl@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CCBUIPanel",
+      "slot": null,
+      "symbol": "?Create@CCBUIPanel@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CCBUIPanel",
+      "slot": null,
+      "symbol": "?ShowClipped@CCBUIPanel@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CEffAction",
+      "slot": 1,
+      "symbol": "CEffAction::ForwardToCallee",
+      "symbol_refs": 0,
+      "va": "0x4c2850",
+      "body_window_hex": "8b5424088b44240c508d4c0af4ff5424",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CEffAction",
+      "slot": null,
+      "symbol": "?GetEditorObjDescription@CEffAction@@UAEPBDH@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffAction",
+      "slot": null,
+      "symbol": "?GetEffect@CEffAction@@UAEXM@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffAction",
+      "slot": null,
+      "symbol": "?OnTest@CEffAction@@UAEDXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffAction",
+      "slot": 2,
+      "symbol": "CEffAction::vfunc",
+      "symbol_refs": 0,
+      "va": "0x4c1560",
+      "body_window_hex": "83e90ce9d8efffffcccccccccccccccc",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CEffBink",
+      "slot": 1,
+      "symbol": "CEffBink::ForwardToCallee",
+      "symbol_refs": 0,
+      "va": "0x4c2850",
+      "body_window_hex": "8b5424088b44240c508d4c0af4ff5424",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CEffBink",
+      "slot": null,
+      "symbol": "?GetEditorObjDescription@CEffBink@@UAEPBDH@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffBink",
+      "slot": null,
+      "symbol": "?GetEffect@CEffBink@@UAEXM@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffBink",
+      "slot": null,
+      "symbol": "?OnTest@CEffBink@@UAEDXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffBink",
+      "slot": null,
+      "symbol": "?UpdateParticles@CEffBink@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffBink",
+      "slot": 0,
+      "symbol": "CEffBink::_adjustor_c",
+      "symbol_refs": 0,
+      "va": "0x4c2030",
+      "body_window_hex": "83e90ce968090000cccccccccccccccc",
+      "judge": "has_body",
+      "reason": "未命中空体模式",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CEffCallBack",
+      "slot": 2,
+      "symbol": "CEffCallBack::BeginMultiPassRender",
+      "symbol_refs": 0,
+      "va": "0x4c3400",
+      "body_window_hex": "83e90ce968f4ffffcccccccccccccccc",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CEffCallBack",
+      "slot": null,
+      "symbol": "?Create@CEffCallBack@@UAEDPAVtagEffObjType@@@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffCallBack",
+      "slot": 1,
+      "symbol": "CEffCallBack::ForwardToCallee",
+      "symbol_refs": 0,
+      "va": "0x4c2850",
+      "body_window_hex": "8b5424088b44240c508d4c0af4ff5424",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CEffCallBack",
+      "slot": null,
+      "symbol": "?GetEditorObjDescription@CEffCallBack@@UAEPBDH@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffCallBack",
+      "slot": null,
+      "symbol": "?GetEffect@CEffCallBack@@UAEXM@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffCallBack",
+      "slot": null,
+      "symbol": "?UpdateFrame@CEffCallBack@@UAEXM@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffCallBack",
+      "slot": null,
+      "symbol": "?UpdateParticles@CEffCallBack@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffCallBack",
+      "slot": 0,
+      "symbol": "CEffCallBack::_adjustor_c",
+      "symbol_refs": 0,
+      "va": "0x4c2030",
+      "body_window_hex": "83e90ce968090000cccccccccccccccc",
+      "judge": "has_body",
+      "reason": "未命中空体模式",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CEffCylinder",
+      "slot": 1,
+      "symbol": "CEffCylinder::ForwardToCallee",
+      "symbol_refs": 0,
+      "va": "0x4c2850",
+      "body_window_hex": "8b5424088b44240c508d4c0af4ff5424",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CEffCylinder",
+      "slot": null,
+      "symbol": "?OnTest@CEffCylinder@@UAEDXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffCylinder",
+      "slot": null,
+      "symbol": "?Update@CEffCylinder@@UAEHH@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffCylinder",
+      "slot": null,
+      "symbol": "?UpdateParticles@CEffCylinder@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffExplosive",
+      "slot": 2,
+      "symbol": "CEffExplosive::Attach",
+      "symbol_refs": 0,
+      "va": "0x4c88c0",
+      "body_window_hex": "83e90ce998e0ffffcccccccccccccccc",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CEffExplosive",
+      "slot": 1,
+      "symbol": "CEffExplosive::ForwardToCallee",
+      "symbol_refs": 0,
+      "va": "0x4c2850",
+      "body_window_hex": "8b5424088b44240c508d4c0af4ff5424",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CEffExplosive",
+      "slot": null,
+      "symbol": "?OnTest@CEffExplosive@@UAEDXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffExplosive",
+      "slot": null,
+      "symbol": "?Update@CEffExplosive@@UAEHH@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffExplosive",
+      "slot": null,
+      "symbol": "?UpdateParticles@CEffExplosive@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffGrid",
+      "slot": 1,
+      "symbol": "CEffGrid::ForwardToCallee",
+      "symbol_refs": 0,
+      "va": "0x4c2850",
+      "body_window_hex": "8b5424088b44240c508d4c0af4ff5424",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CEffGrid",
+      "slot": null,
+      "symbol": "?OnTest@CEffGrid@@UAEDXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffGrid",
+      "slot": null,
+      "symbol": "?Update@CEffGrid@@UAEHH@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffGrid",
+      "slot": null,
+      "symbol": "?UpdateFrame_4c9ed0@CEffGrid@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": "0x4cb340",
+      "body_window_hex": "83e90ce988ebffffcccccccccccccccc",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CEffGrid",
+      "slot": null,
+      "symbol": "?UpdateParticles@CEffGrid@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffGrid",
+      "slot": null,
+      "symbol": "?_todo_4CB350@CEffGrid@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffGrid",
+      "slot": null,
+      "symbol": "?dtor_thunk@CEffGrid@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffMeteor",
+      "slot": 1,
+      "symbol": "CEffMeteor::ForwardToCallee",
+      "symbol_refs": 0,
+      "va": "0x4c2850",
+      "body_window_hex": "8b5424088b44240c508d4c0af4ff5424",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CEffMeteor",
+      "slot": null,
+      "symbol": "?OnTest@CEffMeteor@@UAEDXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffMeteor",
+      "slot": null,
+      "symbol": "?Update@CEffMeteor@@UAEHH@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffMeteor",
+      "slot": null,
+      "symbol": "?UpdateFrameAdjustor@CEffMeteor@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffMeteor",
+      "slot": null,
+      "symbol": "?UpdateParticles@CEffMeteor@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffMeteor",
+      "slot": null,
+      "symbol": "?_todo_4CDA00@CEffMeteor@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffMeteor",
+      "slot": null,
+      "symbol": "?dtor_thunk@CEffMeteor@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffModel",
+      "slot": 1,
+      "symbol": "CEffModel::ForwardToCallee",
+      "symbol_refs": 0,
+      "va": "0x4c2850",
+      "body_window_hex": "8b5424088b44240c508d4c0af4ff5424",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CEffModel",
+      "slot": null,
+      "symbol": "?GetEditorObjDescription@CEffModel@@UAEPBDH@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffModel",
+      "slot": null,
+      "symbol": "?OnTest@CEffModel@@UAEDXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffModel",
+      "slot": null,
+      "symbol": "?Update@CEffModel@@UAEHH@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffModel",
+      "slot": null,
+      "symbol": "?UpdateParticles@CEffModel@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffQuad",
+      "slot": 1,
+      "symbol": "CEffQuad::ForwardToCallee",
+      "symbol_refs": 0,
+      "va": "0x4c2850",
+      "body_window_hex": "8b5424088b44240c508d4c0af4ff5424",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CEffQuad",
+      "slot": null,
+      "symbol": "?GetEditorObjDescription@CEffQuad@@UAEPBDH@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffQuad",
+      "slot": null,
+      "symbol": "?OnTest@CEffQuad@@UAEDXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffQuad",
+      "slot": null,
+      "symbol": "?Update@CEffQuad@@UAEHH@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffQuad",
+      "slot": null,
+      "symbol": "?UpdateFrame_4d17d0@CEffQuad@@UAEPAXD@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffQuad",
+      "slot": null,
+      "symbol": "?UpdateParticles@CEffQuad@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffQuad",
+      "slot": null,
+      "symbol": "CEffQuad::_adjustor_17",
+      "symbol_refs": 0,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 0,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffSParticle",
+      "slot": null,
+      "symbol": "?Create@CEffSParticle@@UAEDPAVtagEffObjType@@@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffSParticle",
+      "slot": null,
+      "symbol": "?CreateTask@CEffSParticle@@UAEPADD@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffSParticle",
+      "slot": null,
+      "symbol": "?GetEditorObjDescription@CEffSParticle@@UAEPBDH@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffSParticle",
+      "slot": null,
+      "symbol": "?OnTest@CEffSParticle@@UAEDXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffSParticle",
+      "slot": null,
+      "symbol": "?ResetState@CEffSParticle@@UAEXHHHH@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffSParticle",
+      "slot": null,
+      "symbol": "?Update@CEffSParticle@@UAEHH@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffSParticle",
+      "slot": null,
+      "symbol": "?UpdateFrame_4d4fc0@CEffSParticle@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffSParticle",
+      "slot": null,
+      "symbol": "?UpdateParticles@CEffSParticle@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffSParticle",
+      "slot": null,
+      "symbol": "?v2_slot_1@CEffSParticle@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffShock",
+      "slot": 1,
+      "symbol": "CEffShock::ForwardToCallee",
+      "symbol_refs": 0,
+      "va": "0x4c2850",
+      "body_window_hex": "8b5424088b44240c508d4c0af4ff5424",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "CEffShock",
+      "slot": null,
+      "symbol": "?OnTest@CEffShock@@UAEDXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffShock",
+      "slot": null,
+      "symbol": "?Update@CEffShock@@UAEHH@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffShock",
+      "slot": null,
+      "symbol": "?UpdateParticles@CEffShock@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffShock",
+      "slot": null,
+      "symbol": "?UpdateTasks@CEffShock@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffShock",
+      "slot": null,
+      "symbol": "?_todo_4D4DF0@CEffShock@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CEffShock",
+      "slot": null,
+      "symbol": "?dtor_thunk@CEffShock@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CScreenModeNode",
+      "slot": null,
+      "symbol": "?AttachSelf_5420FC@CScreenModeNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CScreenModeNode",
+      "slot": null,
+      "symbol": "?Attach_542120@CScreenModeNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CScreenModeNode",
+      "slot": null,
+      "symbol": "?GetBoundSphere_54210E@CScreenModeNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CScreenModeNode",
+      "slot": null,
+      "symbol": "?RenderShadowVolume_542102@CScreenModeNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CScreenModeNode",
+      "slot": null,
+      "symbol": "?Reset_542114@CScreenModeNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "CScreenModeNode",
+      "slot": null,
+      "symbol": "?VisUpdate@CScreenModeNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "EquipUI",
+      "slot": null,
+      "symbol": "?Create@EquipUI@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "EquipUI",
+      "slot": null,
+      "symbol": "?HideAll@EquipUI@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "EquipUI",
+      "slot": null,
+      "symbol": "?ShowClipped@EquipUI@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "JusticeBookUI",
+      "slot": null,
+      "symbol": "?Create@JusticeBookUI@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "JusticeBookUI",
+      "slot": null,
+      "symbol": "?HideAll@JusticeBookUI@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "JusticeBookUI",
+      "slot": null,
+      "symbol": "?ShowClipped@JusticeBookUI@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "LineupUI",
+      "slot": null,
+      "symbol": "?Create@LineupUI@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "LineupUI",
+      "slot": null,
+      "symbol": "?HideAll@LineupUI@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "LineupUI",
+      "slot": null,
+      "symbol": "?ShowClipped@LineupUI@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "MainEquipUI",
+      "slot": null,
+      "symbol": "?Create@MainEquipUI@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "MainEquipUI",
+      "slot": null,
+      "symbol": "?HideAll@MainEquipUI@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "MainEquipUI",
+      "slot": null,
+      "symbol": "?ShowClipped@MainEquipUI@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "PAL3VisNode",
+      "slot": 9,
+      "symbol": "PAL3VisNode::EnableShadow",
+      "symbol_refs": 0,
+      "va": "0x5420d8",
+      "body_window_hex": "ff256ca25600ff2570a25600ff2574a2",
+      "judge": "thunk",
+      "reason": "IAT jmp（FF25）",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "thunk",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": false
+      },
+      "missing": [
+        "empty_window",
+        "other_implementation"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "PAL3VisNode",
+      "slot": 8,
+      "symbol": "PAL3VisNode::GetAABBox",
+      "symbol_refs": 0,
+      "va": "0x5420de",
+      "body_window_hex": "ff2570a25600ff2574a25600ff2578a2",
+      "judge": "thunk",
+      "reason": "IAT jmp（FF25）",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "thunk",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": false
+      },
+      "missing": [
+        "empty_window",
+        "other_implementation"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "PAL3VisNode",
+      "slot": 7,
+      "symbol": "PAL3VisNode::GetBoundSphere",
+      "symbol_refs": 0,
+      "va": "0x54210e",
+      "body_window_hex": "ff25a4a35600ff25a8a35600ff25aca3",
+      "judge": "thunk",
+      "reason": "IAT jmp（FF25）",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "thunk",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": false
+      },
+      "missing": [
+        "empty_window",
+        "other_implementation"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "PAL3VisNode",
+      "slot": 5,
+      "symbol": "PAL3VisNode::VisUpdate",
+      "symbol_refs": 0,
+      "va": "0x54211a",
+      "body_window_hex": "ff25aca35600ff2580a45600ff2584a4",
+      "judge": "thunk",
+      "reason": "IAT jmp（FF25）",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "thunk",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": false
+      },
+      "missing": [
+        "empty_window",
+        "other_implementation"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "PAL3VisNode",
+      "slot": null,
+      "symbol": "PAL3VisNode::_import_2",
+      "symbol_refs": 0,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 0,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "PAL3VisNode",
+      "slot": null,
+      "symbol": "PAL3VisNode::_import_6",
+      "symbol_refs": 0,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 0,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "PAL3VisNode",
+      "slot": null,
+      "symbol": "PAL3VisNode::_purevi_1",
+      "symbol_refs": 0,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 0,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "PalScript",
+      "slot": 4,
+      "symbol": "PalScript::Create",
+      "symbol_refs": 0,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "PalScript",
+      "slot": 6,
+      "symbol": "PalScript::OnMessage",
+      "symbol_refs": 0,
+      "va": "0x445d10",
+      "body_window_hex": "33c0c20c009090909090909090909090",
+      "judge": "empty_stub",
+      "reason": "xor eax,eax; ret imm16；无非桩定义",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "empty_stub",
+      "checks": {
+        "address_exists": true,
+        "empty_window": true,
+        "no_other_impl": true
+      },
+      "missing": [],
+      "verdict": "pass"
+    },
+    {
+      "class": "PalScript",
+      "slot": 0,
+      "symbol": "PalScript::ShowClipped",
+      "symbol_refs": 0,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "PalScriptProgressTimer",
+      "slot": null,
+      "symbol": "?IsAnimDone@PalScriptProgressTimer@@UAEHXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "PalScriptWaitObj",
+      "slot": null,
+      "symbol": "?GetType@PalScriptWaitObj@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 5,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "PalScriptWaitObj",
+      "slot": null,
+      "symbol": "?UpdateFrame@PalScriptWaitObj@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 5,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "PropUI",
+      "slot": null,
+      "symbol": "?Create@PropUI@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "PropUI",
+      "slot": null,
+      "symbol": "?HideAll@PropUI@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "PropUI",
+      "slot": null,
+      "symbol": "?Render@PropUI@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "PropUI",
+      "slot": null,
+      "symbol": "?ShowClipped@PropUI@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "RenderTarget",
+      "slot": null,
+      "symbol": "?HideAll@RenderTarget@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "RenderTarget",
+      "slot": 0,
+      "symbol": "RenderTarget::ShowClipped",
+      "symbol_refs": 0,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "RenderTargetNode",
+      "slot": 9,
+      "symbol": "RenderTargetNode::EnableShadow",
+      "symbol_refs": 0,
+      "va": "0x5420d8",
+      "body_window_hex": "ff256ca25600ff2570a25600ff2574a2",
+      "judge": "thunk",
+      "reason": "IAT jmp（FF25）",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "thunk",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": false
+      },
+      "missing": [
+        "empty_window",
+        "other_implementation"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "RenderTargetNode",
+      "slot": 8,
+      "symbol": "RenderTargetNode::GetAABBox",
+      "symbol_refs": 0,
+      "va": "0x5420de",
+      "body_window_hex": "ff2570a25600ff2574a25600ff2578a2",
+      "judge": "thunk",
+      "reason": "IAT jmp（FF25）",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "thunk",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": false
+      },
+      "missing": [
+        "empty_window",
+        "other_implementation"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "RenderTargetNode",
+      "slot": null,
+      "symbol": "?GetBoundSphere@RenderTargetNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "RenderTargetNode",
+      "slot": null,
+      "symbol": "?Reset_542114@RenderTargetNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "RenderTargetNode",
+      "slot": null,
+      "symbol": "?VisUpdate@RenderTargetNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "RenderTargetNode",
+      "slot": null,
+      "symbol": "RenderTargetNode::_import_2",
+      "symbol_refs": 0,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 0,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "RenderTargetNode",
+      "slot": 1,
+      "symbol": "RenderTargetNode::nullsub",
+      "symbol_refs": 0,
+      "va": "0x4b7f70",
+      "body_window_hex": "c2040090909090909090909090909090",
+      "judge": "empty_stub",
+      "reason": "ret imm16；无非桩定义",
+      "slot_candidates": 2,
+      "unresolved_refs": 0,
+      "window_kind": "empty_stub",
+      "checks": {
+        "address_exists": true,
+        "empty_window": true,
+        "no_other_impl": true
+      },
+      "missing": [],
+      "verdict": "pass"
+    },
+    {
+      "class": "RoleAtt",
+      "slot": null,
+      "symbol": "?Create@RoleAtt@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 2,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "RoleAtt",
+      "slot": null,
+      "symbol": "?UpdateFrame@RoleAtt@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 2,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "RoleAtt",
+      "slot": 0,
+      "symbol": "RoleAtt::dtor_thunk",
+      "symbol_refs": 0,
+      "va": "0x451800",
+      "body_window_hex": "83e948e988f6ffffcccccccccccccccc",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "RoleCameraCtrl",
+      "slot": null,
+      "symbol": "?Create@RoleCameraCtrl@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "RoleCameraCtrl",
+      "slot": null,
+      "symbol": "?HideAll@RoleCameraCtrl@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": "0x445c10",
+      "body_window_hex": "568bf15733ffc7463400000000c74638",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "RoleCameraCtrl",
+      "slot": null,
+      "symbol": "?Render@RoleCameraCtrl@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": "0x445cd0",
+      "body_window_hex": "56578bf98b473885c074238b472833f6",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "RoleStatePanel",
+      "slot": null,
+      "symbol": "?ShowClipped@RoleStatePanel@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "SaleUI",
+      "slot": null,
+      "symbol": "?Create@SaleUI@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "SaleUI",
+      "slot": null,
+      "symbol": "?HideAll@SaleUI@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "SaleUI",
+      "slot": null,
+      "symbol": "?Render@SaleUI@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "SaleUI",
+      "slot": null,
+      "symbol": "?ShowClipped@SaleUI@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "SceneObj",
+      "slot": null,
+      "symbol": "?Create@SceneObj@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "SceneObj",
+      "slot": null,
+      "symbol": "?HideAll@SceneObj@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": "0x445c10",
+      "body_window_hex": "568bf15733ffc7463400000000c74638",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "SceneObj",
+      "slot": null,
+      "symbol": "?OnMessage@SceneObj@@UAEHHIH@Z",
+      "symbol_refs": 1,
+      "va": "0x445d10",
+      "body_window_hex": "33c0c20c009090909090909090909090",
+      "judge": "empty_stub",
+      "reason": "xor eax,eax; ret imm16；无非桩定义",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "empty_stub",
+      "checks": {
+        "address_exists": true,
+        "empty_window": true,
+        "no_other_impl": true
+      },
+      "missing": [],
+      "verdict": "pass"
+    },
+    {
+      "class": "SceneObj",
+      "slot": null,
+      "symbol": "?ShowClipped@SceneObj@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "SceneObj",
+      "slot": null,
+      "symbol": "?Update@SceneObj@@UAEHH@Z",
+      "symbol_refs": 1,
+      "va": "0x445c60",
+      "body_window_hex": "538bd98b433885c0750633c05bc20800",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "ScreenEffectNode",
+      "slot": 9,
+      "symbol": "ScreenEffectNode::EnableShadow",
+      "symbol_refs": 0,
+      "va": "0x5420d8",
+      "body_window_hex": "ff256ca25600ff2570a25600ff2574a2",
+      "judge": "thunk",
+      "reason": "IAT jmp（FF25）",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "thunk",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": false
+      },
+      "missing": [
+        "empty_window",
+        "other_implementation"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "ScreenEffectNode",
+      "slot": 8,
+      "symbol": "ScreenEffectNode::GetAABBox",
+      "symbol_refs": 0,
+      "va": "0x5420de",
+      "body_window_hex": "ff2570a25600ff2574a25600ff2578a2",
+      "judge": "thunk",
+      "reason": "IAT jmp（FF25）",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "thunk",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": false
+      },
+      "missing": [
+        "empty_window",
+        "other_implementation"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "ScreenEffectNode",
+      "slot": 7,
+      "symbol": "ScreenEffectNode::GetBoundSphere",
+      "symbol_refs": 0,
+      "va": "0x54210e",
+      "body_window_hex": "ff25a4a35600ff25a8a35600ff25aca3",
+      "judge": "thunk",
+      "reason": "IAT jmp（FF25）",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "thunk",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": false
+      },
+      "missing": [
+        "empty_window",
+        "other_implementation"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "ScreenEffectNode",
+      "slot": 5,
+      "symbol": "ScreenEffectNode::VisUpdate",
+      "symbol_refs": 0,
+      "va": "0x54211a",
+      "body_window_hex": "ff25aca35600ff2580a45600ff2584a4",
+      "judge": "thunk",
+      "reason": "IAT jmp（FF25）",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "thunk",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": false
+      },
+      "missing": [
+        "empty_window",
+        "other_implementation"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "ScreenEffectNode",
+      "slot": null,
+      "symbol": "ScreenEffectNode::_import_2",
+      "symbol_refs": 0,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 0,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "ScreenEffectNode",
+      "slot": null,
+      "symbol": "ScreenEffectNode::_import_6",
+      "symbol_refs": 0,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 0,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "ScreenEffectNode",
+      "slot": 13,
+      "symbol": "ScreenEffectNode::nullsub",
+      "symbol_refs": 0,
+      "va": "0x4b7f70",
+      "body_window_hex": "c2040090909090909090909090909090",
+      "judge": "empty_stub",
+      "reason": "ret imm16；无非桩定义",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "empty_stub",
+      "checks": {
+        "address_exists": true,
+        "empty_window": true,
+        "no_other_impl": true
+      },
+      "missing": [],
+      "verdict": "pass"
+    },
+    {
+      "class": "ScreenEffectRingNode",
+      "slot": null,
+      "symbol": "?EnableShadow@ScreenEffectRingNode@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "ScreenEffectRingNode",
+      "slot": null,
+      "symbol": "?GetAABBox@ScreenEffectRingNode@@UAEHID@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "ScreenEffectRingNode",
+      "slot": null,
+      "symbol": "?GetBoundSphere_54210e@ScreenEffectRingNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "ScreenEffectRingNode",
+      "slot": null,
+      "symbol": "?RenderShadowVolume_542102@ScreenEffectRingNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "ScreenEffectRingNode",
+      "slot": null,
+      "symbol": "?Reset_542114@ScreenEffectRingNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "ScreenEffectRingNode",
+      "slot": null,
+      "symbol": "?VisUpdate@ScreenEffectRingNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "SkillUI",
+      "slot": null,
+      "symbol": "?Create@SkillUI@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "SkillUI",
+      "slot": null,
+      "symbol": "?Destroy@SkillUI@@UAEHXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "SkillUI",
+      "slot": null,
+      "symbol": "?ShowClipped@SkillUI@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "SwordUI",
+      "slot": null,
+      "symbol": "?Create@SwordUI@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "SwordUI",
+      "slot": null,
+      "symbol": "?HideAll@SwordUI@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "SwordUI",
+      "slot": null,
+      "symbol": "?ShowClipped@SwordUI@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "TaskBookUI",
+      "slot": null,
+      "symbol": "?Create@TaskBookUI@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "TaskBookUI",
+      "slot": null,
+      "symbol": "?HideAll@TaskBookUI@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "TaskBookUI",
+      "slot": null,
+      "symbol": "?Render@TaskBookUI@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "TaskBookUI",
+      "slot": null,
+      "symbol": "?ShowClipped@TaskBookUI@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "TextureLib",
+      "slot": null,
+      "symbol": "TextureLib::_purevi_0",
+      "symbol_refs": 0,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 0,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "UI3DCtrl",
+      "slot": null,
+      "symbol": "?Create@UI3DCtrl@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UI3DCtrl",
+      "slot": null,
+      "symbol": "?OnMessage@UI3DCtrl@@UAEHHIH@Z",
+      "symbol_refs": 1,
+      "va": "0x445d10",
+      "body_window_hex": "33c0c20c009090909090909090909090",
+      "judge": "empty_stub",
+      "reason": "xor eax,eax; ret imm16；无非桩定义",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "empty_stub",
+      "checks": {
+        "address_exists": true,
+        "empty_window": true,
+        "no_other_impl": true
+      },
+      "missing": [],
+      "verdict": "pass"
+    },
+    {
+      "class": "UI3DCtrl",
+      "slot": null,
+      "symbol": "?ShowClipped@UI3DCtrl@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UI3DCtrl",
+      "slot": null,
+      "symbol": "?Update@UI3DCtrl@@UAEHH@Z",
+      "symbol_refs": 1,
+      "va": "0x445c60",
+      "body_window_hex": "538bd98b433885c0750633c05bc20800",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UI3DModelNode",
+      "slot": 9,
+      "symbol": "UI3DModelNode::EnableShadow",
+      "symbol_refs": 0,
+      "va": "0x5420d8",
+      "body_window_hex": "ff256ca25600ff2570a25600ff2574a2",
+      "judge": "thunk",
+      "reason": "IAT jmp（FF25）",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "thunk",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": false
+      },
+      "missing": [
+        "empty_window",
+        "other_implementation"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UI3DModelNode",
+      "slot": 8,
+      "symbol": "UI3DModelNode::GetAABBox",
+      "symbol_refs": 0,
+      "va": "0x5420de",
+      "body_window_hex": "ff2570a25600ff2574a25600ff2578a2",
+      "judge": "thunk",
+      "reason": "IAT jmp（FF25）",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "thunk",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": false
+      },
+      "missing": [
+        "empty_window",
+        "other_implementation"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UI3DModelNode",
+      "slot": 7,
+      "symbol": "UI3DModelNode::GetBoundSphere",
+      "symbol_refs": 0,
+      "va": "0x54210e",
+      "body_window_hex": "ff25a4a35600ff25a8a35600ff25aca3",
+      "judge": "thunk",
+      "reason": "IAT jmp（FF25）",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "thunk",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": false
+      },
+      "missing": [
+        "empty_window",
+        "other_implementation"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UI3DModelNode",
+      "slot": 5,
+      "symbol": "UI3DModelNode::VisUpdate",
+      "symbol_refs": 0,
+      "va": "0x54211a",
+      "body_window_hex": "ff25aca35600ff2580a45600ff2584a4",
+      "judge": "thunk",
+      "reason": "IAT jmp（FF25）",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "thunk",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": false
+      },
+      "missing": [
+        "empty_window",
+        "other_implementation"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UI3DModelNode",
+      "slot": null,
+      "symbol": "UI3DModelNode::_import_2",
+      "symbol_refs": 0,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 0,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "UI3DModelNode",
+      "slot": null,
+      "symbol": "UI3DModelNode::_import_6",
+      "symbol_refs": 0,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 0,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "UI3DModelNode",
+      "slot": 13,
+      "symbol": "UI3DModelNode::nullsub",
+      "symbol_refs": 0,
+      "va": "0x4b7f70",
+      "body_window_hex": "c2040090909090909090909090909090",
+      "judge": "empty_stub",
+      "reason": "ret imm16；无非桩定义",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "empty_stub",
+      "checks": {
+        "address_exists": true,
+        "empty_window": true,
+        "no_other_impl": true
+      },
+      "missing": [],
+      "verdict": "pass"
+    },
+    {
+      "class": "UIAnimateCtrlEX",
+      "slot": null,
+      "symbol": "?Create@UIAnimateCtrlEX@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UIAnimateCtrlEX",
+      "slot": null,
+      "symbol": "?HideAll@UIAnimateCtrlEX@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": "0x445c10",
+      "body_window_hex": "568bf15733ffc7463400000000c74638",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UIAnimateCtrlEX",
+      "slot": null,
+      "symbol": "?ShowClipped@UIAnimateCtrlEX@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UIButton",
+      "slot": null,
+      "symbol": "?OnMessage@UIButton@@UAEHHIH@Z",
+      "symbol_refs": 1,
+      "va": "0x445d10",
+      "body_window_hex": "33c0c20c009090909090909090909090",
+      "judge": "empty_stub",
+      "reason": "xor eax,eax; ret imm16；无非桩定义",
+      "slot_candidates": 1,
+      "unresolved_refs": 2,
+      "window_kind": "empty_stub",
+      "checks": {
+        "address_exists": true,
+        "empty_window": true,
+        "no_other_impl": true
+      },
+      "missing": [],
+      "verdict": "pass"
+    },
+    {
+      "class": "UIButton",
+      "slot": null,
+      "symbol": "?ShowClipped@UIButton@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 2,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UICoverFrm",
+      "slot": null,
+      "symbol": "?Create@UICoverFrm@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 2,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UICoverFrm",
+      "slot": null,
+      "symbol": "?HideAll@UICoverFrm@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "UICoverFrm",
+      "slot": null,
+      "symbol": "?ShowClipped@UICoverFrm@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 2,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UIEmote",
+      "slot": 7,
+      "symbol": "UIEmote::Create",
+      "symbol_refs": 0,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UIEmote",
+      "slot": null,
+      "symbol": "?GetType@UIEmote@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "UIEmote",
+      "slot": 6,
+      "symbol": "UIEmote::HideAll",
+      "symbol_refs": 0,
+      "va": "0x445c10",
+      "body_window_hex": "568bf15733ffc7463400000000c74638",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UIEmote",
+      "slot": 9,
+      "symbol": "UIEmote::OnMessage",
+      "symbol_refs": 0,
+      "va": "0x445d10",
+      "body_window_hex": "33c0c20c009090909090909090909090",
+      "judge": "empty_stub",
+      "reason": "xor eax,eax; ret imm16；无非桩定义",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "empty_stub",
+      "checks": {
+        "address_exists": true,
+        "empty_window": true,
+        "no_other_impl": true
+      },
+      "missing": [],
+      "verdict": "pass"
+    },
+    {
+      "class": "UIEmote",
+      "slot": 3,
+      "symbol": "UIEmote::ShowClipped",
+      "symbol_refs": 0,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UIEmote",
+      "slot": null,
+      "symbol": "?UpdateFrame@UIEmote@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "UIFrameContainer",
+      "slot": null,
+      "symbol": "?Create@UIFrameContainer@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UIFrameContainer",
+      "slot": null,
+      "symbol": "?HideAll@UIFrameContainer@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "UIFrameContainer",
+      "slot": null,
+      "symbol": "?OnMessage@UIFrameContainer@@UAEHHIH@Z",
+      "symbol_refs": 1,
+      "va": "0x445d10",
+      "body_window_hex": "33c0c20c009090909090909090909090",
+      "judge": "empty_stub",
+      "reason": "xor eax,eax; ret imm16；无非桩定义",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "empty_stub",
+      "checks": {
+        "address_exists": true,
+        "empty_window": true,
+        "no_other_impl": true
+      },
+      "missing": [],
+      "verdict": "pass"
+    },
+    {
+      "class": "UIFrameContainer",
+      "slot": null,
+      "symbol": "?ShowClipped@UIFrameContainer@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UIFrameWnd",
+      "slot": null,
+      "symbol": "?Create@UIFrameWnd@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 8,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UIFrameWnd",
+      "slot": null,
+      "symbol": "?HideAll@UIFrameWnd@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": "0x445c10",
+      "body_window_hex": "568bf15733ffc7463400000000c74638",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 3,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UIFrameWnd",
+      "slot": null,
+      "symbol": "?OnMessage@UIFrameWnd@@UAEHHIH@Z",
+      "symbol_refs": 1,
+      "va": "0x445d10",
+      "body_window_hex": "33c0c20c009090909090909090909090",
+      "judge": "empty_stub",
+      "reason": "xor eax,eax; ret imm16；无非桩定义",
+      "slot_candidates": 1,
+      "unresolved_refs": 4,
+      "window_kind": "empty_stub",
+      "checks": {
+        "address_exists": true,
+        "empty_window": true,
+        "no_other_impl": true
+      },
+      "missing": [],
+      "verdict": "pass"
+    },
+    {
+      "class": "UIFrameWnd",
+      "slot": null,
+      "symbol": "?ShowClipped@UIFrameWnd@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 4,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UILoadingFrm",
+      "slot": null,
+      "symbol": "?Create@UILoadingFrm@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UILoadingFrm",
+      "slot": null,
+      "symbol": "?HideAll@UILoadingFrm@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "UILoadingFrm",
+      "slot": null,
+      "symbol": "?Render@UILoadingFrm@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "UILoadingFrm",
+      "slot": null,
+      "symbol": "?ShowClipped@UILoadingFrm@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UIMap",
+      "slot": null,
+      "symbol": "?ShowClipped@UIMap@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UIProgressBar",
+      "slot": null,
+      "symbol": "?Create@UIProgressBar@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 3,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UIProgressBar",
+      "slot": null,
+      "symbol": "?OnMessage@UIProgressBar@@UAEHHIH@Z",
+      "symbol_refs": 1,
+      "va": "0x445d10",
+      "body_window_hex": "33c0c20c009090909090909090909090",
+      "judge": "empty_stub",
+      "reason": "xor eax,eax; ret imm16；无非桩定义",
+      "slot_candidates": 1,
+      "unresolved_refs": 3,
+      "window_kind": "empty_stub",
+      "checks": {
+        "address_exists": true,
+        "empty_window": true,
+        "no_other_impl": true
+      },
+      "missing": [],
+      "verdict": "pass"
+    },
+    {
+      "class": "UIProgressBar",
+      "slot": null,
+      "symbol": "?ShowClipped@UIProgressBar@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 3,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UIPushButton",
+      "slot": null,
+      "symbol": "?Create@UIPushButton@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UIPushButton",
+      "slot": null,
+      "symbol": "?OnMessage@UIPushButton@@UAEHHIH@Z",
+      "symbol_refs": 1,
+      "va": "0x445d10",
+      "body_window_hex": "33c0c20c009090909090909090909090",
+      "judge": "empty_stub",
+      "reason": "xor eax,eax; ret imm16；无非桩定义",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "empty_stub",
+      "checks": {
+        "address_exists": true,
+        "empty_window": true,
+        "no_other_impl": true
+      },
+      "missing": [],
+      "verdict": "pass"
+    },
+    {
+      "class": "UIPushButton",
+      "slot": null,
+      "symbol": "?ShowClipped@UIPushButton@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UIRoleDialog",
+      "slot": null,
+      "symbol": "?Create@UIRoleDialog@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UIRoleDialog",
+      "slot": null,
+      "symbol": "?ShowClipped@UIRoleDialog@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UIRoleSelectDialog",
+      "slot": null,
+      "symbol": "?Create@UIRoleSelectDialog@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UIRoleSelectDialog",
+      "slot": null,
+      "symbol": "?HideAll@UIRoleSelectDialog@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "UIRoleSelectDialog",
+      "slot": null,
+      "symbol": "?ShowClipped@UIRoleSelectDialog@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UISceneFrm",
+      "slot": null,
+      "symbol": "?Create@UISceneFrm@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UISceneFrm",
+      "slot": null,
+      "symbol": "?ShowClipped@UISceneFrm@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UISceneMap",
+      "slot": null,
+      "symbol": "?Create@UISceneMap@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UISceneMap",
+      "slot": null,
+      "symbol": "?OnMessage@UISceneMap@@UAEHHIH@Z",
+      "symbol_refs": 1,
+      "va": "0x445d10",
+      "body_window_hex": "33c0c20c009090909090909090909090",
+      "judge": "empty_stub",
+      "reason": "xor eax,eax; ret imm16；无非桩定义",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "empty_stub",
+      "checks": {
+        "address_exists": true,
+        "empty_window": true,
+        "no_other_impl": true
+      },
+      "missing": [],
+      "verdict": "pass"
+    },
+    {
+      "class": "UISceneMap",
+      "slot": null,
+      "symbol": "?ShowClipped@UISceneMap@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UIScenePanel",
+      "slot": null,
+      "symbol": "?Create@UIScenePanel@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UIScenePanel",
+      "slot": null,
+      "symbol": "?ShowClipped@UIScenePanel@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UITextArea",
+      "slot": null,
+      "symbol": "?Create@UITextArea@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 5,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UITextArea",
+      "slot": null,
+      "symbol": "?OnMessage@UITextArea@@UAEHHIH@Z",
+      "symbol_refs": 1,
+      "va": "0x445d10",
+      "body_window_hex": "33c0c20c009090909090909090909090",
+      "judge": "empty_stub",
+      "reason": "xor eax,eax; ret imm16；无非桩定义",
+      "slot_candidates": 1,
+      "unresolved_refs": 5,
+      "window_kind": "empty_stub",
+      "checks": {
+        "address_exists": true,
+        "empty_window": true,
+        "no_other_impl": true
+      },
+      "missing": [],
+      "verdict": "pass"
+    },
+    {
+      "class": "UITitle_ArcSave",
+      "slot": null,
+      "symbol": "?Create@UITitle_ArcSave@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UITitle_ArcSave",
+      "slot": null,
+      "symbol": "?ShowClipped@UITitle_ArcSave@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UITitle_BBTY",
+      "slot": null,
+      "symbol": "?Create@UITitle_BBTY@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UITitle_BBTY",
+      "slot": null,
+      "symbol": "?HideAll@UITitle_BBTY@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": "0x445c10",
+      "body_window_hex": "568bf15733ffc7463400000000c74638",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UITitle_BBTY",
+      "slot": null,
+      "symbol": "?Render@UITitle_BBTY@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": "0x445cd0",
+      "body_window_hex": "56578bf98b473885c074238b472833f6",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UITitle_BBTY",
+      "slot": null,
+      "symbol": "?ShowClipped@UITitle_BBTY@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UITitle_JDHY",
+      "slot": null,
+      "symbol": "?Create@UITitle_JDHY@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+      "symbol_refs": 1,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UITitle_JDHY",
+      "slot": null,
+      "symbol": "?HideAll@UITitle_JDHY@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "UITitle_JDHY",
+      "slot": null,
+      "symbol": "?ShowClipped@UITitle_JDHY@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "UITitle_YXXX",
+      "slot": null,
+      "symbol": "?HideAll@UITitle_YXXX@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "UITitle_YXXX",
+      "slot": null,
+      "symbol": "?Render@UITitle_YXXX@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "UITitle_YXXX",
+      "slot": null,
+      "symbol": "?ShowClipped@UITitle_YXXX@@UAEXH@Z",
+      "symbol_refs": 1,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 1,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "WeatherEffectNode",
+      "slot": null,
+      "symbol": "?Attach@WeatherEffectNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "WeatherEffectNode",
+      "slot": null,
+      "symbol": "?AttachSelf@WeatherEffectNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "WeatherEffectNode",
+      "slot": null,
+      "symbol": "?Compute@WeatherEffectNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "WeatherEffectNode",
+      "slot": null,
+      "symbol": "?Draw@WeatherEffectNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "WeatherEffectNode",
+      "slot": null,
+      "symbol": "?EnableShadow@WeatherEffectNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "WeatherEffectNode",
+      "slot": null,
+      "symbol": "?GetAABBox@WeatherEffectNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "WeatherEffectNode",
+      "slot": null,
+      "symbol": "?GetBoundSphere@WeatherEffectNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "WeatherEffectNode",
+      "slot": null,
+      "symbol": "?GetBoundSphere_5420b4@WeatherEffectNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "WeatherEffectNode",
+      "slot": null,
+      "symbol": "?GetEffectOnPoint@WeatherEffectNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "WeatherEffectNode",
+      "slot": null,
+      "symbol": "?GetType@WeatherEffectNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "WeatherEffectNode",
+      "slot": null,
+      "symbol": "?RainUpdate@WeatherEffectNode@@UAEXM@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "WeatherEffectNode",
+      "slot": null,
+      "symbol": "?Render@WeatherEffectNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "WeatherEffectNode",
+      "slot": null,
+      "symbol": "?RenderShadowVolume@WeatherEffectNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "WeatherEffectNode",
+      "slot": null,
+      "symbol": "?Reset@WeatherEffectNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "WeatherEffectNode",
+      "slot": null,
+      "symbol": "?SnowDraw@WeatherEffectNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "WeatherEffectNode",
+      "slot": null,
+      "symbol": "?Update@WeatherEffectNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "WeatherEffectNode",
+      "slot": null,
+      "symbol": "?Update_5420c6@WeatherEffectNode@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "gbBinkVideo",
+      "slot": 4,
+      "symbol": "gbBinkVideo::Create",
+      "symbol_refs": 0,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "gbBinkVideo",
+      "slot": null,
+      "symbol": "?HideAll@gbBinkVideo@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "gbBinkVideo",
+      "slot": null,
+      "symbol": "?Render@gbBinkVideo@@UAEXXZ",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "class": "gbBinkVideo",
+      "slot": 0,
+      "symbol": "gbBinkVideo::ShowClipped",
+      "symbol_refs": 0,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "scScriptInstance",
+      "slot": 4,
+      "symbol": "scScriptInstance::Create",
+      "symbol_refs": 0,
+      "va": "0x445b90",
+      "body_window_hex": "8b442404568bf1578b4c24108d7e1089",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "scScriptInstance",
+      "slot": 3,
+      "symbol": "scScriptInstance::HideAll",
+      "symbol_refs": 0,
+      "va": "0x445c10",
+      "body_window_hex": "568bf15733ffc7463400000000c74638",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "scScriptInstance",
+      "slot": 6,
+      "symbol": "scScriptInstance::OnMessage",
+      "symbol_refs": 0,
+      "va": "0x445d10",
+      "body_window_hex": "33c0c20c009090909090909090909090",
+      "judge": "empty_stub",
+      "reason": "xor eax,eax; ret imm16；无非桩定义",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "empty_stub",
+      "checks": {
+        "address_exists": true,
+        "empty_window": true,
+        "no_other_impl": true
+      },
+      "missing": [],
+      "verdict": "pass"
+    },
+    {
+      "class": "scScriptInstance",
+      "slot": 1,
+      "symbol": "scScriptInstance::Render",
+      "symbol_refs": 0,
+      "va": "0x445cd0",
+      "body_window_hex": "56578bf98b473885c074238b472833f6",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "scScriptInstance",
+      "slot": 0,
+      "symbol": "scScriptInstance::ShowClipped",
+      "symbol_refs": 0,
+      "va": "0x445e70",
+      "body_window_hex": "8b413485c0741b8b4424048b51383bd0",
+      "judge": "has_body",
+      "reason": "窗口内出现 call/jmp/内存访问",
+      "slot_candidates": 1,
+      "unresolved_refs": 0,
+      "window_kind": "has_body",
+      "checks": {
+        "address_exists": true,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "empty_window"
+      ],
+      "verdict": "violation"
+    },
+    {
+      "class": "scScriptInstance",
+      "slot": null,
+      "symbol": "?Update@scScriptInstance@@UAEHHH@Z",
+      "symbol_refs": 1,
+      "va": null,
+      "body_window_hex": "",
+      "judge": "unknown",
+      "reason": "无槽地址",
+      "slot_candidates": 0,
+      "unresolved_refs": 1,
+      "window_kind": "unknown",
+      "checks": {
+        "address_exists": false,
+        "empty_window": false,
+        "no_other_impl": true
+      },
+      "missing": [
+        "address",
+        "empty_window"
+      ],
+      "verdict": "unknown"
+    }
+  ]
+}

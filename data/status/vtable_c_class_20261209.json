@@ -1,0 +1,668 @@
+{
+  "schema": "vtable-c-class-repair/v1",
+  "generated_at": "2026-12-09T07:30:00+08:00",
+  "generated_by": "python snapshot of data/status/vtable_slot_naming.json grade=C + data/status/_disasm_cache.txt",
+  "population": 21,
+  "counts": {
+    "pure_virtual": 11,
+    "import": 9,
+    "shared": 1,
+    "unknown": 0
+  },
+  "nameable_count": 21,
+  "unnameable_count": 0,
+  "fake_table_count": 0,
+  "rows": [
+    {
+      "class": "CEffQuad",
+      "vtable": "0x0056fa24",
+      "slot": 2,
+      "slot_value": "0x004d3230",
+      "category": "shared",
+      "allowed_emission_name": "~CEffQuad",
+      "basis": "CEffQuad.json:512 槽值；0x4d3230 sub ecx,0xc; jmp 0x4d0d90；0x4d0d90 identity=CEffQuad deleting_dtor ??_GCEffQuad",
+      "window_hex": [
+        "83 e9 0c             ",
+        "e9 58 db ff ff       ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   "
+      ],
+      "window": [
+        "4d3230:\t83 e9 0c             \tsub    ecx,0xc",
+        "4d3233:\te9 58 db ff ff       \tjmp    0x4d0d90",
+        "4d3238:\tcc                   \tint3",
+        "4d3239:\tcc                   \tint3",
+        "4d323a:\tcc                   \tint3",
+        "4d323b:\tcc                   \tint3",
+        "4d323c:\tcc                   \tint3",
+        "4d323d:\tcc                   \tint3"
+      ],
+      "fake_table": false,
+      "fake_table_reason": "槽值全部可解析为 CRT 纯虚/导入跳板/析构 adjustor，无未知槽值"
+    },
+    {
+      "class": "PAL3VisNode",
+      "vtable": "0x0056f37c",
+      "slot": 1,
+      "slot_value": "0x0055434f",
+      "category": "pure_virtual",
+      "allowed_emission_name": "__purecall",
+      "basis": "编译器 CRT 纯虚调用错误路径：push 0x19; call 0x555172; pop ecx; ret；无业务方法名可发射",
+      "window_hex": [
+        "6a 19                ",
+        "e8 1c 0e 00 00       ",
+        "59                   ",
+        "c3                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   "
+      ],
+      "window": [
+        "55434f:\t6a 19                \tpush   0x19",
+        "554351:\te8 1c 0e 00 00       \tcall   0x555172",
+        "554356:\t59                   \tpop    ecx",
+        "554357:\tc3                   \tret",
+        "554358:\tcc                   \tint3",
+        "554359:\tcc                   \tint3",
+        "55435a:\tcc                   \tint3",
+        "55435b:\tcc                   \tint3"
+      ],
+      "fake_table": false,
+      "fake_table_reason": "槽值全部可解析为 CRT 纯虚/导入跳板/析构 adjustor，无未知槽值"
+    },
+    {
+      "class": "PAL3VisNode",
+      "vtable": "0x0056f37c",
+      "slot": 2,
+      "slot_value": "0x00542102",
+      "category": "import",
+      "allowed_emission_name": "RenderShadowVolume_542102",
+      "basis": "现存 CScreenModeNode 注解：data/annotations/structs/CScreenModeNode.json:132 槽值解析 gbVisNode::RenderShadowVolume",
+      "window_hex": [
+        "ff 25 88 a2 56 00    ",
+        "ff 25 8c a2 56 00    ",
+        "ff 25 a4 a3 56 00    ",
+        "ff 25 a8 a3 56 00    ",
+        "ff 25 ac a3 56 00    ",
+        "ff 25 80 a4 56 00    ",
+        "ff 25 84 a4 56 00    ",
+        "d9 44 24 04          "
+      ],
+      "window": [
+        "542102:\tff 25 88 a2 56 00    \tjmp    DWORD PTR ds:0x56a288",
+        "542108:\tff 25 8c a2 56 00    \tjmp    DWORD PTR ds:0x56a28c",
+        "54210e:\tff 25 a4 a3 56 00    \tjmp    DWORD PTR ds:0x56a3a4",
+        "542114:\tff 25 a8 a3 56 00    \tjmp    DWORD PTR ds:0x56a3a8",
+        "54211a:\tff 25 ac a3 56 00    \tjmp    DWORD PTR ds:0x56a3ac",
+        "542120:\tff 25 80 a4 56 00    \tjmp    DWORD PTR ds:0x56a480",
+        "542126:\tff 25 84 a4 56 00    \tjmp    DWORD PTR ds:0x56a484",
+        "54212c:\td9 44 24 04          \tfld    DWORD PTR [esp+0x4]"
+      ],
+      "fake_table": false,
+      "fake_table_reason": "槽值全部可解析为 CRT 纯虚/导入跳板/析构 adjustor，无未知槽值"
+    },
+    {
+      "class": "PAL3VisNode",
+      "vtable": "0x0056f37c",
+      "slot": 3,
+      "slot_value": "0x0055434f",
+      "category": "pure_virtual",
+      "allowed_emission_name": "__purecall",
+      "basis": "编译器 CRT 纯虚调用错误路径：push 0x19; call 0x555172; pop ecx; ret；无业务方法名可发射",
+      "window_hex": [
+        "6a 19                ",
+        "e8 1c 0e 00 00       ",
+        "59                   ",
+        "c3                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   "
+      ],
+      "window": [
+        "55434f:\t6a 19                \tpush   0x19",
+        "554351:\te8 1c 0e 00 00       \tcall   0x555172",
+        "554356:\t59                   \tpop    ecx",
+        "554357:\tc3                   \tret",
+        "554358:\tcc                   \tint3",
+        "554359:\tcc                   \tint3",
+        "55435a:\tcc                   \tint3",
+        "55435b:\tcc                   \tint3"
+      ],
+      "fake_table": false,
+      "fake_table_reason": "槽值全部可解析为 CRT 纯虚/导入跳板/析构 adjustor，无未知槽值"
+    },
+    {
+      "class": "PAL3VisNode",
+      "vtable": "0x0056f37c",
+      "slot": 4,
+      "slot_value": "0x0055434f",
+      "category": "pure_virtual",
+      "allowed_emission_name": "__purecall",
+      "basis": "编译器 CRT 纯虚调用错误路径：push 0x19; call 0x555172; pop ecx; ret；无业务方法名可发射",
+      "window_hex": [
+        "6a 19                ",
+        "e8 1c 0e 00 00       ",
+        "59                   ",
+        "c3                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   "
+      ],
+      "window": [
+        "55434f:\t6a 19                \tpush   0x19",
+        "554351:\te8 1c 0e 00 00       \tcall   0x555172",
+        "554356:\t59                   \tpop    ecx",
+        "554357:\tc3                   \tret",
+        "554358:\tcc                   \tint3",
+        "554359:\tcc                   \tint3",
+        "55435a:\tcc                   \tint3",
+        "55435b:\tcc                   \tint3"
+      ],
+      "fake_table": false,
+      "fake_table_reason": "槽值全部可解析为 CRT 纯虚/导入跳板/析构 adjustor，无未知槽值"
+    },
+    {
+      "class": "PAL3VisNode",
+      "vtable": "0x0056f37c",
+      "slot": 6,
+      "slot_value": "0x00542114",
+      "category": "import",
+      "allowed_emission_name": "Reset_542114",
+      "basis": "现存 CScreenModeNode 注解：data/annotations/structs/CScreenModeNode.json:151 槽值解析 gbVisNode::Reset",
+      "window_hex": [
+        "ff 25 a8 a3 56 00    ",
+        "ff 25 ac a3 56 00    ",
+        "ff 25 80 a4 56 00    ",
+        "ff 25 84 a4 56 00    ",
+        "d9 44 24 04          ",
+        "d8 64 24 08          ",
+        "d9 05 f4 2a 57 00    ",
+        "d8 d9                "
+      ],
+      "window": [
+        "542114:\tff 25 a8 a3 56 00    \tjmp    DWORD PTR ds:0x56a3a8",
+        "54211a:\tff 25 ac a3 56 00    \tjmp    DWORD PTR ds:0x56a3ac",
+        "542120:\tff 25 80 a4 56 00    \tjmp    DWORD PTR ds:0x56a480",
+        "542126:\tff 25 84 a4 56 00    \tjmp    DWORD PTR ds:0x56a484",
+        "54212c:\td9 44 24 04          \tfld    DWORD PTR [esp+0x4]",
+        "542130:\td8 64 24 08          \tfsub   DWORD PTR [esp+0x8]",
+        "542134:\td9 05 f4 2a 57 00    \tfld    DWORD PTR ds:0x572af4",
+        "54213a:\td8 d9                \tfcomp  st(1)"
+      ],
+      "fake_table": false,
+      "fake_table_reason": "槽值全部可解析为 CRT 纯虚/导入跳板/析构 adjustor，无未知槽值"
+    },
+    {
+      "class": "PAL3VisNode",
+      "vtable": "0x0056f37c",
+      "slot": 10,
+      "slot_value": "0x0055434f",
+      "category": "pure_virtual",
+      "allowed_emission_name": "__purecall",
+      "basis": "编译器 CRT 纯虚调用错误路径：push 0x19; call 0x555172; pop ecx; ret；无业务方法名可发射",
+      "window_hex": [
+        "6a 19                ",
+        "e8 1c 0e 00 00       ",
+        "59                   ",
+        "c3                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   "
+      ],
+      "window": [
+        "55434f:\t6a 19                \tpush   0x19",
+        "554351:\te8 1c 0e 00 00       \tcall   0x555172",
+        "554356:\t59                   \tpop    ecx",
+        "554357:\tc3                   \tret",
+        "554358:\tcc                   \tint3",
+        "554359:\tcc                   \tint3",
+        "55435a:\tcc                   \tint3",
+        "55435b:\tcc                   \tint3"
+      ],
+      "fake_table": false,
+      "fake_table_reason": "槽值全部可解析为 CRT 纯虚/导入跳板/析构 adjustor，无未知槽值"
+    },
+    {
+      "class": "PAL3VisNode",
+      "vtable": "0x0056f37c",
+      "slot": 11,
+      "slot_value": "0x0055434f",
+      "category": "pure_virtual",
+      "allowed_emission_name": "__purecall",
+      "basis": "编译器 CRT 纯虚调用错误路径：push 0x19; call 0x555172; pop ecx; ret；无业务方法名可发射",
+      "window_hex": [
+        "6a 19                ",
+        "e8 1c 0e 00 00       ",
+        "59                   ",
+        "c3                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   "
+      ],
+      "window": [
+        "55434f:\t6a 19                \tpush   0x19",
+        "554351:\te8 1c 0e 00 00       \tcall   0x555172",
+        "554356:\t59                   \tpop    ecx",
+        "554357:\tc3                   \tret",
+        "554358:\tcc                   \tint3",
+        "554359:\tcc                   \tint3",
+        "55435a:\tcc                   \tint3",
+        "55435b:\tcc                   \tint3"
+      ],
+      "fake_table": false,
+      "fake_table_reason": "槽值全部可解析为 CRT 纯虚/导入跳板/析构 adjustor，无未知槽值"
+    },
+    {
+      "class": "RenderTarget3",
+      "vtable": "0x0056f36c",
+      "slot": 0,
+      "slot_value": "0x0055434f",
+      "category": "pure_virtual",
+      "allowed_emission_name": "__purecall",
+      "basis": "编译器 CRT 纯虚调用错误路径：push 0x19; call 0x555172; pop ecx; ret；无业务方法名可发射",
+      "window_hex": [
+        "6a 19                ",
+        "e8 1c 0e 00 00       ",
+        "59                   ",
+        "c3                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   "
+      ],
+      "window": [
+        "55434f:\t6a 19                \tpush   0x19",
+        "554351:\te8 1c 0e 00 00       \tcall   0x555172",
+        "554356:\t59                   \tpop    ecx",
+        "554357:\tc3                   \tret",
+        "554358:\tcc                   \tint3",
+        "554359:\tcc                   \tint3",
+        "55435a:\tcc                   \tint3",
+        "55435b:\tcc                   \tint3"
+      ],
+      "fake_table": false,
+      "fake_table_reason": "槽值全部可解析为 CRT 纯虚/导入跳板/析构 adjustor，无未知槽值"
+    },
+    {
+      "class": "RenderTarget3",
+      "vtable": "0x0056f36c",
+      "slot": 1,
+      "slot_value": "0x0055434f",
+      "category": "pure_virtual",
+      "allowed_emission_name": "__purecall",
+      "basis": "编译器 CRT 纯虚调用错误路径：push 0x19; call 0x555172; pop ecx; ret；无业务方法名可发射",
+      "window_hex": [
+        "6a 19                ",
+        "e8 1c 0e 00 00       ",
+        "59                   ",
+        "c3                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   "
+      ],
+      "window": [
+        "55434f:\t6a 19                \tpush   0x19",
+        "554351:\te8 1c 0e 00 00       \tcall   0x555172",
+        "554356:\t59                   \tpop    ecx",
+        "554357:\tc3                   \tret",
+        "554358:\tcc                   \tint3",
+        "554359:\tcc                   \tint3",
+        "55435a:\tcc                   \tint3",
+        "55435b:\tcc                   \tint3"
+      ],
+      "fake_table": false,
+      "fake_table_reason": "槽值全部可解析为 CRT 纯虚/导入跳板/析构 adjustor，无未知槽值"
+    },
+    {
+      "class": "RenderTargetNode",
+      "vtable": "0x0056f4b0",
+      "slot": 2,
+      "slot_value": "0x00542102",
+      "category": "import",
+      "allowed_emission_name": "RenderShadowVolume_542102",
+      "basis": "现存 CScreenModeNode 注解：data/annotations/structs/CScreenModeNode.json:132 槽值解析 gbVisNode::RenderShadowVolume",
+      "window_hex": [
+        "ff 25 88 a2 56 00    ",
+        "ff 25 8c a2 56 00    ",
+        "ff 25 a4 a3 56 00    ",
+        "ff 25 a8 a3 56 00    ",
+        "ff 25 ac a3 56 00    ",
+        "ff 25 80 a4 56 00    ",
+        "ff 25 84 a4 56 00    ",
+        "d9 44 24 04          "
+      ],
+      "window": [
+        "542102:\tff 25 88 a2 56 00    \tjmp    DWORD PTR ds:0x56a288",
+        "542108:\tff 25 8c a2 56 00    \tjmp    DWORD PTR ds:0x56a28c",
+        "54210e:\tff 25 a4 a3 56 00    \tjmp    DWORD PTR ds:0x56a3a4",
+        "542114:\tff 25 a8 a3 56 00    \tjmp    DWORD PTR ds:0x56a3a8",
+        "54211a:\tff 25 ac a3 56 00    \tjmp    DWORD PTR ds:0x56a3ac",
+        "542120:\tff 25 80 a4 56 00    \tjmp    DWORD PTR ds:0x56a480",
+        "542126:\tff 25 84 a4 56 00    \tjmp    DWORD PTR ds:0x56a484",
+        "54212c:\td9 44 24 04          \tfld    DWORD PTR [esp+0x4]"
+      ],
+      "fake_table": false,
+      "fake_table_reason": "槽值全部可解析为 CRT 纯虚/导入跳板/析构 adjustor，无未知槽值"
+    },
+    {
+      "class": "Role",
+      "vtable": "0x0056a9bc",
+      "slot": 2,
+      "slot_value": "0x0055434f",
+      "category": "pure_virtual",
+      "allowed_emission_name": "__purecall",
+      "basis": "编译器 CRT 纯虚调用错误路径：push 0x19; call 0x555172; pop ecx; ret；无业务方法名可发射",
+      "window_hex": [
+        "6a 19                ",
+        "e8 1c 0e 00 00       ",
+        "59                   ",
+        "c3                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   "
+      ],
+      "window": [
+        "55434f:\t6a 19                \tpush   0x19",
+        "554351:\te8 1c 0e 00 00       \tcall   0x555172",
+        "554356:\t59                   \tpop    ecx",
+        "554357:\tc3                   \tret",
+        "554358:\tcc                   \tint3",
+        "554359:\tcc                   \tint3",
+        "55435a:\tcc                   \tint3",
+        "55435b:\tcc                   \tint3"
+      ],
+      "fake_table": false,
+      "fake_table_reason": "槽值全部可解析为 CRT 纯虚/导入跳板/析构 adjustor，无未知槽值"
+    },
+    {
+      "class": "Role",
+      "vtable": "0x0056a9c0",
+      "slot": 1,
+      "slot_value": "0x0055434f",
+      "category": "pure_virtual",
+      "allowed_emission_name": "__purecall",
+      "basis": "编译器 CRT 纯虚调用错误路径：push 0x19; call 0x555172; pop ecx; ret；无业务方法名可发射",
+      "window_hex": [
+        "6a 19                ",
+        "e8 1c 0e 00 00       ",
+        "59                   ",
+        "c3                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   "
+      ],
+      "window": [
+        "55434f:\t6a 19                \tpush   0x19",
+        "554351:\te8 1c 0e 00 00       \tcall   0x555172",
+        "554356:\t59                   \tpop    ecx",
+        "554357:\tc3                   \tret",
+        "554358:\tcc                   \tint3",
+        "554359:\tcc                   \tint3",
+        "55435a:\tcc                   \tint3",
+        "55435b:\tcc                   \tint3"
+      ],
+      "fake_table": false,
+      "fake_table_reason": "槽值全部可解析为 CRT 纯虚/导入跳板/析构 adjustor，无未知槽值"
+    },
+    {
+      "class": "SceneVisNode",
+      "vtable": "0x00570794",
+      "slot": 2,
+      "slot_value": "0x00542102",
+      "category": "import",
+      "allowed_emission_name": "RenderShadowVolume_542102",
+      "basis": "现存 CScreenModeNode 注解：data/annotations/structs/CScreenModeNode.json:132 槽值解析 gbVisNode::RenderShadowVolume",
+      "window_hex": [
+        "ff 25 88 a2 56 00    ",
+        "ff 25 8c a2 56 00    ",
+        "ff 25 a4 a3 56 00    ",
+        "ff 25 a8 a3 56 00    ",
+        "ff 25 ac a3 56 00    ",
+        "ff 25 80 a4 56 00    ",
+        "ff 25 84 a4 56 00    ",
+        "d9 44 24 04          "
+      ],
+      "window": [
+        "542102:\tff 25 88 a2 56 00    \tjmp    DWORD PTR ds:0x56a288",
+        "542108:\tff 25 8c a2 56 00    \tjmp    DWORD PTR ds:0x56a28c",
+        "54210e:\tff 25 a4 a3 56 00    \tjmp    DWORD PTR ds:0x56a3a4",
+        "542114:\tff 25 a8 a3 56 00    \tjmp    DWORD PTR ds:0x56a3a8",
+        "54211a:\tff 25 ac a3 56 00    \tjmp    DWORD PTR ds:0x56a3ac",
+        "542120:\tff 25 80 a4 56 00    \tjmp    DWORD PTR ds:0x56a480",
+        "542126:\tff 25 84 a4 56 00    \tjmp    DWORD PTR ds:0x56a484",
+        "54212c:\td9 44 24 04          \tfld    DWORD PTR [esp+0x4]"
+      ],
+      "fake_table": false,
+      "fake_table_reason": "槽值全部可解析为 CRT 纯虚/导入跳板/析构 adjustor，无未知槽值"
+    },
+    {
+      "class": "SceneVisNode",
+      "vtable": "0x00570794",
+      "slot": 6,
+      "slot_value": "0x00542114",
+      "category": "import",
+      "allowed_emission_name": "Reset_542114",
+      "basis": "现存 CScreenModeNode 注解：data/annotations/structs/CScreenModeNode.json:151 槽值解析 gbVisNode::Reset",
+      "window_hex": [
+        "ff 25 a8 a3 56 00    ",
+        "ff 25 ac a3 56 00    ",
+        "ff 25 80 a4 56 00    ",
+        "ff 25 84 a4 56 00    ",
+        "d9 44 24 04          ",
+        "d8 64 24 08          ",
+        "d9 05 f4 2a 57 00    ",
+        "d8 d9                "
+      ],
+      "window": [
+        "542114:\tff 25 a8 a3 56 00    \tjmp    DWORD PTR ds:0x56a3a8",
+        "54211a:\tff 25 ac a3 56 00    \tjmp    DWORD PTR ds:0x56a3ac",
+        "542120:\tff 25 80 a4 56 00    \tjmp    DWORD PTR ds:0x56a480",
+        "542126:\tff 25 84 a4 56 00    \tjmp    DWORD PTR ds:0x56a484",
+        "54212c:\td9 44 24 04          \tfld    DWORD PTR [esp+0x4]",
+        "542130:\td8 64 24 08          \tfsub   DWORD PTR [esp+0x8]",
+        "542134:\td9 05 f4 2a 57 00    \tfld    DWORD PTR ds:0x572af4",
+        "54213a:\td8 d9                \tfcomp  st(1)"
+      ],
+      "fake_table": false,
+      "fake_table_reason": "槽值全部可解析为 CRT 纯虚/导入跳板/析构 adjustor，无未知槽值"
+    },
+    {
+      "class": "ScreenEffectNode",
+      "vtable": "0x0056f450",
+      "slot": 2,
+      "slot_value": "0x00542102",
+      "category": "import",
+      "allowed_emission_name": "RenderShadowVolume_542102",
+      "basis": "现存 CScreenModeNode 注解：data/annotations/structs/CScreenModeNode.json:132 槽值解析 gbVisNode::RenderShadowVolume",
+      "window_hex": [
+        "ff 25 88 a2 56 00    ",
+        "ff 25 8c a2 56 00    ",
+        "ff 25 a4 a3 56 00    ",
+        "ff 25 a8 a3 56 00    ",
+        "ff 25 ac a3 56 00    ",
+        "ff 25 80 a4 56 00    ",
+        "ff 25 84 a4 56 00    ",
+        "d9 44 24 04          "
+      ],
+      "window": [
+        "542102:\tff 25 88 a2 56 00    \tjmp    DWORD PTR ds:0x56a288",
+        "542108:\tff 25 8c a2 56 00    \tjmp    DWORD PTR ds:0x56a28c",
+        "54210e:\tff 25 a4 a3 56 00    \tjmp    DWORD PTR ds:0x56a3a4",
+        "542114:\tff 25 a8 a3 56 00    \tjmp    DWORD PTR ds:0x56a3a8",
+        "54211a:\tff 25 ac a3 56 00    \tjmp    DWORD PTR ds:0x56a3ac",
+        "542120:\tff 25 80 a4 56 00    \tjmp    DWORD PTR ds:0x56a480",
+        "542126:\tff 25 84 a4 56 00    \tjmp    DWORD PTR ds:0x56a484",
+        "54212c:\td9 44 24 04          \tfld    DWORD PTR [esp+0x4]"
+      ],
+      "fake_table": false,
+      "fake_table_reason": "槽值全部可解析为 CRT 纯虚/导入跳板/析构 adjustor，无未知槽值"
+    },
+    {
+      "class": "ScreenEffectNode",
+      "vtable": "0x0056f450",
+      "slot": 6,
+      "slot_value": "0x00542114",
+      "category": "import",
+      "allowed_emission_name": "Reset_542114",
+      "basis": "现存 CScreenModeNode 注解：data/annotations/structs/CScreenModeNode.json:151 槽值解析 gbVisNode::Reset",
+      "window_hex": [
+        "ff 25 a8 a3 56 00    ",
+        "ff 25 ac a3 56 00    ",
+        "ff 25 80 a4 56 00    ",
+        "ff 25 84 a4 56 00    ",
+        "d9 44 24 04          ",
+        "d8 64 24 08          ",
+        "d9 05 f4 2a 57 00    ",
+        "d8 d9                "
+      ],
+      "window": [
+        "542114:\tff 25 a8 a3 56 00    \tjmp    DWORD PTR ds:0x56a3a8",
+        "54211a:\tff 25 ac a3 56 00    \tjmp    DWORD PTR ds:0x56a3ac",
+        "542120:\tff 25 80 a4 56 00    \tjmp    DWORD PTR ds:0x56a480",
+        "542126:\tff 25 84 a4 56 00    \tjmp    DWORD PTR ds:0x56a484",
+        "54212c:\td9 44 24 04          \tfld    DWORD PTR [esp+0x4]",
+        "542130:\td8 64 24 08          \tfsub   DWORD PTR [esp+0x8]",
+        "542134:\td9 05 f4 2a 57 00    \tfld    DWORD PTR ds:0x572af4",
+        "54213a:\td8 d9                \tfcomp  st(1)"
+      ],
+      "fake_table": false,
+      "fake_table_reason": "槽值全部可解析为 CRT 纯虚/导入跳板/析构 adjustor，无未知槽值"
+    },
+    {
+      "class": "ScriptObj",
+      "vtable": "0x0056a9bc",
+      "slot": 2,
+      "slot_value": "0x0055434f",
+      "category": "pure_virtual",
+      "allowed_emission_name": "__purecall",
+      "basis": "编译器 CRT 纯虚调用错误路径：push 0x19; call 0x555172; pop ecx; ret；无业务方法名可发射",
+      "window_hex": [
+        "6a 19                ",
+        "e8 1c 0e 00 00       ",
+        "59                   ",
+        "c3                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   "
+      ],
+      "window": [
+        "55434f:\t6a 19                \tpush   0x19",
+        "554351:\te8 1c 0e 00 00       \tcall   0x555172",
+        "554356:\t59                   \tpop    ecx",
+        "554357:\tc3                   \tret",
+        "554358:\tcc                   \tint3",
+        "554359:\tcc                   \tint3",
+        "55435a:\tcc                   \tint3",
+        "55435b:\tcc                   \tint3"
+      ],
+      "fake_table": false,
+      "fake_table_reason": "槽值全部可解析为 CRT 纯虚/导入跳板/析构 adjustor，无未知槽值"
+    },
+    {
+      "class": "TextureLib",
+      "vtable": "0x00570a58",
+      "slot": 0,
+      "slot_value": "0x0055434f",
+      "category": "pure_virtual",
+      "allowed_emission_name": "__purecall",
+      "basis": "编译器 CRT 纯虚调用错误路径：push 0x19; call 0x555172; pop ecx; ret；无业务方法名可发射",
+      "window_hex": [
+        "6a 19                ",
+        "e8 1c 0e 00 00       ",
+        "59                   ",
+        "c3                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   ",
+        "cc                   "
+      ],
+      "window": [
+        "55434f:\t6a 19                \tpush   0x19",
+        "554351:\te8 1c 0e 00 00       \tcall   0x555172",
+        "554356:\t59                   \tpop    ecx",
+        "554357:\tc3                   \tret",
+        "554358:\tcc                   \tint3",
+        "554359:\tcc                   \tint3",
+        "55435a:\tcc                   \tint3",
+        "55435b:\tcc                   \tint3"
+      ],
+      "fake_table": false,
+      "fake_table_reason": "槽值全部可解析为 CRT 纯虚/导入跳板/析构 adjustor，无未知槽值"
+    },
+    {
+      "class": "UI3DModelNode",
+      "vtable": "0x0056f404",
+      "slot": 2,
+      "slot_value": "0x00542102",
+      "category": "import",
+      "allowed_emission_name": "RenderShadowVolume_542102",
+      "basis": "现存 CScreenModeNode 注解：data/annotations/structs/CScreenModeNode.json:132 槽值解析 gbVisNode::RenderShadowVolume",
+      "window_hex": [
+        "ff 25 88 a2 56 00    ",
+        "ff 25 8c a2 56 00    ",
+        "ff 25 a4 a3 56 00    ",
+        "ff 25 a8 a3 56 00    ",
+        "ff 25 ac a3 56 00    ",
+        "ff 25 80 a4 56 00    ",
+        "ff 25 84 a4 56 00    ",
+        "d9 44 24 04          "
+      ],
+      "window": [
+        "542102:\tff 25 88 a2 56 00    \tjmp    DWORD PTR ds:0x56a288",
+        "542108:\tff 25 8c a2 56 00    \tjmp    DWORD PTR ds:0x56a28c",
+        "54210e:\tff 25 a4 a3 56 00    \tjmp    DWORD PTR ds:0x56a3a4",
+        "542114:\tff 25 a8 a3 56 00    \tjmp    DWORD PTR ds:0x56a3a8",
+        "54211a:\tff 25 ac a3 56 00    \tjmp    DWORD PTR ds:0x56a3ac",
+        "542120:\tff 25 80 a4 56 00    \tjmp    DWORD PTR ds:0x56a480",
+        "542126:\tff 25 84 a4 56 00    \tjmp    DWORD PTR ds:0x56a484",
+        "54212c:\td9 44 24 04          \tfld    DWORD PTR [esp+0x4]"
+      ],
+      "fake_table": false,
+      "fake_table_reason": "槽值全部可解析为 CRT 纯虚/导入跳板/析构 adjustor，无未知槽值"
+    },
+    {
+      "class": "UI3DModelNode",
+      "vtable": "0x0056f404",
+      "slot": 6,
+      "slot_value": "0x00542114",
+      "category": "import",
+      "allowed_emission_name": "Reset_542114",
+      "basis": "现存 CScreenModeNode 注解：data/annotations/structs/CScreenModeNode.json:151 槽值解析 gbVisNode::Reset",
+      "window_hex": [
+        "ff 25 a8 a3 56 00    ",
+        "ff 25 ac a3 56 00    ",
+        "ff 25 80 a4 56 00    ",
+        "ff 25 84 a4 56 00    ",
+        "d9 44 24 04          ",
+        "d8 64 24 08          ",
+        "d9 05 f4 2a 57 00    ",
+        "d8 d9                "
+      ],
+      "window": [
+        "542114:\tff 25 a8 a3 56 00    \tjmp    DWORD PTR ds:0x56a3a8",
+        "54211a:\tff 25 ac a3 56 00    \tjmp    DWORD PTR ds:0x56a3ac",
+        "542120:\tff 25 80 a4 56 00    \tjmp    DWORD PTR ds:0x56a480",
+        "542126:\tff 25 84 a4 56 00    \tjmp    DWORD PTR ds:0x56a484",
+        "54212c:\td9 44 24 04          \tfld    DWORD PTR [esp+0x4]",
+        "542130:\td8 64 24 08          \tfsub   DWORD PTR [esp+0x8]",
+        "542134:\td9 05 f4 2a 57 00    \tfld    DWORD PTR ds:0x572af4",
+        "54213a:\td8 d9                \tfcomp  st(1)"
+      ],
+      "fake_table": false,
+      "fake_table_reason": "槽值全部可解析为 CRT 纯虚/导入跳板/析构 adjustor，无未知槽值"
+    }
+  ]
+}

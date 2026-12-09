@@ -29,7 +29,53 @@ from pipeline.gen.stages.scope_tree import ScopeTree
 from pipeline.gen.type_registry import TypeRegistry
 from pipeline.gen.registry import method_signature as _reg_method_signature
 from pipeline.gen.stages.collect import get_class_dir
-from tools.format_non_slot_decl import format_non_slot_decl as _format_non_slot_decl  # G1b 格式函数(20用例钉死)
+from tools.format_non_slot_decl import format_non_slot_decl as _format_non_slot_decl
+
+# [#585] 槽名映射：A/B 取 #584 映射名；C 按 missing 给结构位名
+_SLOT_MAP_CACHE = None
+def _slot_name_map():
+    global _SLOT_MAP_CACHE
+    if _SLOT_MAP_CACHE is not None:
+        return _SLOT_MAP_CACHE
+    by_addr, by_cls = {}, {}
+    try:
+        import json as _j, os as _o
+        _root = _o.path.dirname(_o.path.dirname(_o.path.dirname(_o.path.dirname(__file__))))
+        _d = _j.load(open(_o.path.join(_root, 'data', 'status', 'vtable_slot_naming.json'), encoding='utf-8'))
+        for _r in _d.get('rows') or []:
+            _a = str(_r.get('slot_addr') or '').lower()
+            _c = str(_r.get('class') or '').lower()
+            if _a:
+                by_addr.setdefault(_a, _r)
+                by_cls.setdefault((_c, _a), _r)
+    except Exception:
+        pass
+    _SLOT_MAP_CACHE = (by_cls, by_addr)
+    return _SLOT_MAP_CACHE
+
+def _mapped_slot_row(cls_name, slot_addr):
+    _by_cls, _by_addr = _slot_name_map()
+    _a = str(slot_addr or '').lower()
+    return _by_cls.get((str(cls_name).lower(), _a)) or _by_addr.get(_a)
+
+def _mapped_slot_name(cls_name, slot_addr, slot_index):
+    _r = _mapped_slot_row(cls_name, slot_addr)
+    if not _r:
+        return None
+    if _r.get('grade') in ('A', 'B') and _r.get('name'):
+        return _r.get('name')
+    _miss = str(_r.get('missing') or 'c_grade')
+    _tag = {'crt_error_stub': '_purevi', 'iat_import_jump': '_import', 'this_adjust_entry': '_adjustor'}.get(_miss, '_unnamed')
+    return '%s_%d' % (_tag, int(slot_index))
+
+def _slot_key(addr):
+    """归一成方法循环使用的 '%08x' 键。"""
+    try:
+        return '%08x' % int(str(addr), 16)
+    except Exception:
+        return str(addr).lower()
+
+  # G1b 格式函数(20用例钉死)
 
 # [#366] _ns_udts.h 内联 union/struct 的「按值引用」判定——唯一实现。
 # 病灶: 旧内联正则只认 `Type name;`，漏掉 `Type name[2];`/`Type name[2][3];`
@@ -3612,8 +3658,11 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
                         if not _nb:
                             break
                         _cur_fb2 = _get_ida_structs().get(_nb) or {}
+            _mrow = _mapped_slot_row(cls_name, _slot_addr_hex)
+            if _mrow and str(_mrow.get('name') or '').startswith('~'):
+                continue
             if not _nm:
-                _nm = (_m0 or {}).get('name') or ('slot_%d' % _vi)
+                _nm = (_m0 or {}).get('name') or _mapped_slot_name(cls_name, _slot_addr_hex, _vi)
             # [dtor判定前置 2026-11-17 复核P0-C1] ~Cls/_scalar_dtor形必须先于合法标识符
             # 守卫处理——守卫把'~UIWnd'改写slot_5导致dtor分支死代码(C2555×56根因)。
             # dtor槽发射析构声明后continue, 永不进守卫/签名链。
@@ -3637,7 +3686,7 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
             if '::' in str(_nm):
                 _nm = str(_nm).split('::')[-1]
             if not re.match(r'^[A-Za-z_]\w*$', str(_nm)):
-                _nm = 'slot_%d' % _vi
+                _nm = _mapped_slot_name(cls_name, _slot_addr_hex, _vi) or ('_unnamed_%d' % _vi)
             # [D8 按名去重 20261121] 同名槽=同源方法(MI 双表指同一 override)——
             # 一名一声明(C2535 防护; RoleSystem::AllocSlotData 双声明实证同根因)。
             # dtor 槽已由上方 has_dtor_decl 所有权处理, 不入本集。
@@ -3645,7 +3694,7 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
             #   (含被 corpus/去重 continue 的槽)——方法循环守卫按 (址,名) 双键消费,
             #   漏登记=方法循环重声明(CEffgbParticle RenderEffectPass 实证)。
             _slot_names_by_addr.setdefault(
-                str(_slot_addr_hex).lower(), set()).add(_nm)
+                _slot_key(_slot_addr_hex), set()).add(_nm)
             if not _sg:
                 # [槽签正名优先 2026-11-16] 优先级链修正: 槽sig(槽位契约) → 注解裁决形
                 # (ida_structs methods.signature = 正名账 canonical render(sig_model))
@@ -4324,6 +4373,9 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
         if _k is None:
             continue
         if _k in _decl_keys:
+            # [#585] 槽位块已按映射名声明（注释含 // slot），方法循环的同签声明去重
+            if '// slot' in _decl_keys[_k]:
+                continue
             _dup_reports.append(
                 'generate_header(%s): (归一键=%r) 已发[%s] 再发[%s]'
                 % (cls_name, _k, _decl_keys[_k], _l.strip()))
@@ -4620,6 +4672,7 @@ def main():
     #   (运行间无顺序依赖, 清理不用启发式)。
     expected_outputs = set()
 
+    _shim_names = set()
     for cls_name in sorted(all_classes):
         if should_skip_class(cls_name):
             continue
@@ -4745,9 +4798,30 @@ def main():
                 f.write('#pragma once\n')
                 f.write('// C2143 shim: canonical = pal3/src (single-definition guard)\n')
                 f.write('#include "%s"\n' % _rel)
+            _shim_names.add(_mirror_path.name)
         except Exception:
             pass  # 垫片失败不阻主产物（pal3/src/ 权威 ✓）
         generated += 1
+
+    # [#603] 裁剪悬空垫片：只保留本轮写出的 shim（旧类头已不在，垫片即悬空）。
+    _mirror_pruned = 0
+    try:
+        for _mp in (_mirror_dir).glob('*.h'):
+            if _mp.name in _shim_names:
+                continue
+            try:
+                _txt = _mp.read_text(encoding='utf-8', errors='ignore')
+            except Exception:
+                _txt = ''
+            if 'C2143 shim' in _txt:
+                try:
+                    _mp.unlink(); _mirror_pruned += 1
+                except Exception:
+                    pass
+        if _mirror_pruned:
+            print('  [603] pruned dangling shims: %d (kept %d)' % (_mirror_pruned, len(_shim_names)))
+    except Exception:
+        pass
 
     # Generate enum headers — [P3a] registry(注解唯一真相)供源, 保号值直写。
     #   (旧源 ida_structs.json._enums + GAME_ENUMS_UNDERSCORE 白名单退役;
