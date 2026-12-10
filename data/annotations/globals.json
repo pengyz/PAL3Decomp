@@ -5955,8 +5955,11 @@
  "0x00c0205c": {
   "name": "KEEP_dword_0205C",
   "type": "int",
-  "source": "needs_struct_integration | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、",
-  "category": "const_data"
+  "source": "needs_struct_integration | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、 | [alias-merge 2026-12-10] 并入 ScriptCounter g_ScriptCounters 0xc g_ScriptCounters.nResourceID; 证据 RoleSystem_UpdateFollowerMovementfloat_0041a450.json:196 `LODWORD(pConfig.x) = *(&KEEP_dword_0205C + 4 * v22);`",
+  "category": "const_data",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_ScriptCounters.nResourceID"
  },
  "0x00bfdaac": {
   "name": "g_fRoleGridScale",
@@ -10344,7 +10347,10 @@
   "name": "dword_C10A18",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10A18; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10A18; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0xb0 g_palScript.m_RoleEmoteData; 证据 PAL3_FullInitvoid_00408fd0.json:1184 `dword_C10A18 = 45;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_RoleEmoteData"
  },
  "0x00c10a2c": {
   "name": "dword_C10A2C",
@@ -10362,13 +10368,19 @@
   "name": "dword_C10A3C",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10A3C; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10A3C; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0xd4 g_palScript.m_RoleEmoteSub; 证据 PAL3_FullInitvoid_00408fd0.json:1189 `dword_C10A3C = 5;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_RoleEmoteSub"
  },
  "0x00c10a40": {
   "name": "dword_C10A40",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10A40; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10A40; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0xd8 g_palScript.m_nTodo_0D8; 证据 PAL3_FullInitvoid_00408fd0.json:1191 `dword_C10A40 = 304;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_nTodo_0D8"
  },
  "0x00c10a58": {
   "name": "dword_C10A58",
@@ -10386,13 +10398,19 @@
   "name": "dword_C10A60",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10A60; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10A60; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0xf8 g_palScript.m_fCamScale; 证据 PAL3_FullInitvoid_00408fd0.json:1197 `dword_C10A60 = 321;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_fCamScale"
  },
  "0x00c10a68": {
   "name": "dword_C10A68",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10A68; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10A68; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0x100 g_palScript.m_nUpdateState; 证据 PAL3_FullInitvoid_00408fd0.json:1199 `dword_C10A68 = 45;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_nUpdateState"
  },
  "0x00c10a6c": {
   "name": "dword_C10A6C",
@@ -10416,121 +10434,181 @@
   "name": "dword_C10A7C",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10A7C; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10A7C; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0x114 g_palScript.m_fRenderScaleX; 证据 PAL3_FullInitvoid_00408fd0.json:1201 `dword_C10A7C = 5;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_fRenderScaleX"
  },
  "0x00c10a80": {
   "name": "dword_C10A80",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10A80; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10A80; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0x118 g_palScript.m_fScaleY; 证据 PAL3_FullInitvoid_00408fd0.json:1203 `dword_C10A80 = 323;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_fScaleY"
  },
  "0x00c10a8c": {
   "name": "dword_C10A8C",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10A8C; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10A8C; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0x124 g_palScript.m_fInterval; 证据 PAL3_FullInitvoid_00408fd0.json:1204 `dword_C10A8C = 14;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_fInterval"
  },
  "0x00c10a90": {
   "name": "dword_C10A90",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10A90; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10A90; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0x128 g_palScript.m_fElapsed; 证据 PAL3_FullInitvoid_00408fd0.json:1206 `dword_C10A90 = 324;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_fElapsed"
  },
  "0x00c10aa0": {
   "name": "dword_C10AA0",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AA0; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AA0; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0x138 g_palScript.m_nTodo_138; 证据 PAL3_FullInitvoid_00408fd0.json:1209 `dword_C10AA0 = 325;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_nTodo_138"
  },
  "0x00c10aa8": {
   "name": "dword_C10AA8",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AA8; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AA8; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0x140 g_palScript.m_unk_0x140; 证据 PAL3_FullInitvoid_00408fd0.json:1212 `dword_C10AA8 = 50;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_unk_0x140"
  },
  "0x00c10aac": {
   "name": "dword_C10AAC",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AAC; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AAC; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0x144 g_palScript.m_unk_0x144; 证据 PAL3_FullInitvoid_00408fd0.json:1211 `dword_C10AAC = 32;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_unk_0x144"
  },
  "0x00c10ab0": {
   "name": "dword_C10AB0",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AB0; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AB0; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0x148 g_palScript.m_unk_0x148; 证据 PAL3_FullInitvoid_00408fd0.json:1213 `dword_C10AB0 = 311;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_unk_0x148"
  },
  "0x00c10ab8": {
   "name": "dword_C10AB8",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AB8; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AB8; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0x150 g_palScript.m_unk_0x150; 证据 PAL3_FullInitvoid_00408fd0.json:1215 `dword_C10AB8 = 45;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_unk_0x150"
  },
  "0x00c10abc": {
   "name": "dword_C10ABC",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10ABC; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10ABC; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0x154 g_palScript.m_unk_0x154; 证据 PAL3_FullInitvoid_00408fd0.json:1214 `dword_C10ABC = 0;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_unk_0x154"
  },
  "0x00c10ac0": {
   "name": "dword_C10AC0",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AC0; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AC0; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0x158 g_palScript.m_unk_0x158; 证据 PAL3_FullInitvoid_00408fd0.json:1216 `dword_C10AC0 = 312;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_unk_0x158"
  },
  "0x00c10ac8": {
   "name": "dword_C10AC8",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AC8; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AC8; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0x160 g_palScript.m_EncampConfig; 证据 PAL3_FullInitvoid_00408fd0.json:1218 `dword_C10AC8 = 45;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_EncampConfig"
  },
  "0x00c10acc": {
   "name": "dword_C10ACC",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10ACC; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10ACC; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0x164 g_palScript.m_unk_0x164; 证据 PAL3_FullInitvoid_00408fd0.json:1217 `dword_C10ACC = 5;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_unk_0x164"
  },
  "0x00c10ad0": {
   "name": "dword_C10AD0",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AD0; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AD0; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0x168 g_palScript.m_unk_0x168; 证据 PAL3_FullInitvoid_00408fd0.json:1219 `dword_C10AD0 = 313;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_unk_0x168"
  },
  "0x00c10ad8": {
   "name": "dword_C10AD8",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AD8; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AD8; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0x170 g_palScript.m_nRepeatCount; 证据 PAL3_FullInitvoid_00408fd0.json:1221 `dword_C10AD8 = 15;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_nRepeatCount"
  },
  "0x00c10adc": {
   "name": "dword_C10ADC",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10ADC; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10ADC; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0x174 g_palScript.m_nMaxRepeats; 证据 PAL3_FullInitvoid_00408fd0.json:1220 `dword_C10ADC = 15;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_nMaxRepeats"
  },
  "0x00c10ae0": {
   "name": "dword_C10AE0",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AE0; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AE0; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0x178 g_palScript.m_nCycleCount; 证据 PAL3_FullInitvoid_00408fd0.json:1222 `dword_C10AE0 = 314;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_nCycleCount"
  },
  "0x00c10ae8": {
   "name": "dword_C10AE8",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AE8; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AE8; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0x180 g_palScript.m_unk_0x180; 证据 PAL3_FullInitvoid_00408fd0.json:1224 `dword_C10AE8 = 45;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_unk_0x180"
  },
  "0x00c10aec": {
   "name": "dword_C10AEC",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AEC; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AEC; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0x184 g_palScript.m_unk_0x184; 证据 PAL3_FullInitvoid_00408fd0.json:1223 `dword_C10AEC = 25;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_unk_0x184"
  },
  "0x00c10af0": {
   "name": "dword_C10AF0",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AF0; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_C10AF0; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 PalScript g_palScript 0x188 g_palScript.m_unk_0x188; 证据 PAL3_FullInitvoid_00408fd0.json:1225 `dword_C10AF0 = 315;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_palScript.m_unk_0x188"
  },
  "0x00c10af8": {
   "name": "dword_C10AF8",
@@ -11221,25 +11299,37 @@
   "name": "dword_D8BC04",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BC04; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BC04; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 ScriptSystemData g_ScriptSystemData 0x8ec g_ScriptSystemData.m_nTodo_8EC; 证据 UIBigMap_RenderRolegbMatrixStack_int_00424570.json:53 `dword_D8BC04 = 0;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_ScriptSystemData.m_nTodo_8EC"
  },
  "0x00d8bc08": {
   "name": "dword_D8BC08",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BC08; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BC08; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 ScriptSystemData g_ScriptSystemData 0x8f0 g_ScriptSystemData.m_nTodo_8F0; 证据 UIBigMap_RenderRolegbMatrixStack_int_00424570.json:54 `dword_D8BC08 = 1065353216;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_ScriptSystemData.m_nTodo_8F0"
  },
  "0x00d8bc14": {
   "name": "dword_D8BC14",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BC14; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BC14; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 ScriptSystemData g_ScriptSystemData 0x8fc g_ScriptSystemData.m_nTodo_8FC; 证据 UIBigMap_RenderRolegbMatrixStack_int_00424570.json:45 `dword_D8BC14 = 0;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_ScriptSystemData.m_nTodo_8FC"
  },
  "0x00d8bc18": {
   "name": "dword_D8BC18",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BC18; BSS 零初始化域"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D8BC18; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 ScriptSystemData g_ScriptSystemData 0x900 g_ScriptSystemData.m_nTodo_900; 证据 UIBigMap_RenderRolegbMatrixStack_int_00424570.json:46 `dword_D8BC18 = 0;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_ScriptSystemData.m_nTodo_900"
  },
  "0x00d8c478": {
   "name": "dword_D8C478",
@@ -12462,15 +12552,21 @@
   "name": "g_fRoleAnimFrameTime",
   "type": "float",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 flt_D8BBC0; BSS 零初始化域",
-  "name_note": "[B档] float 宽度：RoleSystem::SetAnimFrame 写 12.0+12.0=24.0。"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 flt_D8BBC0; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 ScriptSystemData g_ScriptSystemData 0x8a8 g_ScriptSystemData.m_fTimerA; 证据 RoleSystem_SetAnimFramevoid_00422540.json:3 `g_fRoleAnimFrameTime = 12.0 + 12.0;`",
+  "name_note": "[B档] float 宽度：RoleSystem::SetAnimFrame 写 12.0+12.0=24.0。",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_ScriptSystemData.m_fTimerA"
  },
  "0x00d8bef0": {
   "name": "g_fScriptTimerB",
   "type": "float",
   "category": "game_state",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 flt_D8BEF0; BSS 零初始化域",
-  "name_note": "[A档] PalScriptMgr::ExecuteOpcode 比较脚本相机边界；VA= g_ScriptSystemData(0x00d8b318)+0xbd8，成员 m_fTimerB(float)。旧名 flt_D8BEF0 且 skip 原因标注与存储不符。"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 flt_D8BEF0; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 ScriptSystemData g_ScriptSystemData 0xbd8 g_ScriptSystemData.m_fTimerB; 证据 PalScriptMgr_ExecuteOpcodevoid_0042ebe0.json:270 `if ( v62.x - v36 * 0.5 <= g_fScriptTimerB )`",
+  "name_note": "[A档] PalScriptMgr::ExecuteOpcode 比较脚本相机边界；VA= g_ScriptSystemData(0x00d8b318)+0xbd8，成员 m_fTimerB(float)。旧名 flt_D8BEF0 且 skip 原因标注与存储不符。",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_ScriptSystemData.m_fTimerB"
  },
  "0x00de71f8": {
   "name": "g_fActorSetDefaultSpeedState",
@@ -13996,7 +14092,10 @@
   "name": "dword_D8BC00",
   "type": "unsigned int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头) | [alias-merge 2026-12-10] 并入 ScriptSystemData g_ScriptSystemData 0x8e8 g_ScriptSystemData.m_nTodo_8E8; 证据 UIBigMap_RenderRolegbMatrixStack_int_00424570.json:51 `dword_D8BC00 = 0;`",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_ScriptSystemData.m_nTodo_8E8"
  },
  "0x00d8beec": {
   "name": "g_pBigMapRoleSystem",
@@ -14017,9 +14116,12 @@
   "name": "g_apSceneScriptPtrs",
   "type": "PtrArray",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头) | [alias-merge 2026-12-10] 并入 ScriptSystemData g_ScriptSystemData 0x1010 g_ScriptSystemData.m_CmdObjArray0; 证据 StopSceneScripts_004323c0.json:11 `m_nSize = g_apSceneScriptPtrs.m_nSize;`",
   "name_note": "StopSceneScripts 0x4323c0 以 本值+4*i 取脚本指针，是场景脚本数组首址",
-  "evidence_level": "B"
+  "evidence_level": "B",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_ScriptSystemData.m_CmdObjArray0"
  },
  "0x00d8c32c": {
   "name": "g_nSceneScriptCount",
@@ -14580,8 +14682,11 @@
   "name": "g_textBoxManager",
   "type": "int",
   "category": "game_state",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "name_note": "ScriptVM::ExecuteBlock: `PalScriptMgr::ShowTextBox((PalScriptMgr *)&dword_DBA134, v84)`；RoleSystem::TryMoveToTarget / StartPathMove 同形调用"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头) | [alias-merge 2026-12-10] 并入 UIGameFrm g_gamefrm 0x164 g_gamefrm.m_nSaveSlot; 证据 ScriptVM_ExecuteBlockvoid_00424c20.json:1580 `PalScriptMgr::ShowTextBox((PalScriptMgr *)&g_textBoxManager, v84);`",
+  "name_note": "ScriptVM::ExecuteBlock: `PalScriptMgr::ShowTextBox((PalScriptMgr *)&dword_DBA134, v84)`；RoleSystem::TryMoveToTarget / StartPathMove 同形调用",
+  "skip": true,
+  "deleted": true,
+  "merged_into": "g_gamefrm.m_nSaveSlot"
  },
  "0x00dc343c": {
   "name": "g_pszSaleUISaleUIText",
