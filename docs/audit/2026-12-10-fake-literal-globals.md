@@ -71,3 +71,40 @@ python3 -c "d=open('original/PAL3.exe','rb').read();va=0x5d8864;print(d[va-0x400
 
 1. 生成器侧：`read_init_value` 对 `.rdata` 常量表按「表基址 + 元素类型/长度」建模为 `const int[]`/`const float[]`，对串首按 `char[]`/`const char[]`，对串中段直接不发全局、引用处改 `((char*)0xADDR)+off`；
 2. decomp 侧：对这类引用做一次「串地址→父串+偏移」改写（可脚本化，需改 `asm/pal3/decomp` 或 stage4 转换）。
+
+## 8. 返工实验（2026-12-10 20:0x，按 #659 thread seq5 改判）
+
+lead seq5 订正判据：真实形态是**字符串起点被声明成数值标量**（非「串中段」）；`char[]`/`const char*` 是正确形态不在打击面。
+
+### 8.1 起点判据与分桶（可复跑）
+
+判据：`VA` 前一字节 = `0x00`，从 `VA` 起连续 GBK/ASCII 解码 ≥4 字节（`original/PAL3.exe`，VA−0x400000）。
+
+命中 157 条，按注解上类型分桶：`char[N]/char[]` 32+ 条=正确数组（不动）；`char` 68、`unsigned int` 13、`int` 5 ⇒ **86 条「串首被当数值标量」**（与 seq5 的 77 条同量级）。
+
+### 8.2 实验：批量 tombstone（已回滚，**不采用**）
+
+做法：86 条 `globals.json` 改 `type:"skip"` + `deleted`（父串承接）+ `fake_literal.dish="string_head"`。
+
+实测（`/tmp/cg659b.log`）：
+
+```
+S2 cpp: 230/231 ok | own-fail 1
+pal3/src/Combat/CCBStageCam.cpp:2019 C2664
+  'fopen' : cannot convert parameter 1 from 'int' to 'const char *'
+```
+
+根因：`skip` 删注解后，生成器对 forced 名从 IDA/复活路径合成 **`int` 形**（原为 `char` 标量），`fopen(byte_5Dxxxx)` 变成整型实参 ⇒ C2664。
+
+### 8.3 结论与回滚
+
+- 数据层批量 tombstone 在**无生成器支持**时会把 `char` 标量退化成 `int`，破坏编译（实测 231→230）⇒ 已**整批回滚**（`globals.json` 恢复 2409 条），保留本条作为「为什么不能只改数据」的证据。
+- 真正删除/下沉需 #662 的三件事：`skip` 对 forced 生效（不再合成复活定义）、`parent_ref`（引用处发声前串+偏移，而非独立标量）、`.rdata` 强制 const（`emit_headers.py:5407` 直读初值写 `int` 的旁路）。
+- 本卡交付保持：判据工具 + 11 条逐条定性（含订正）+ 7 条证据字段 + `.rdata` 3 条表；门禁回绿后重交。
+
+### 8.4 回滚后门禁（实测）
+
+- `apply→export`：`/tmp/ae659c.log` 末行 `export done`；
+- `codegen all`：`/tmp/cg659c.log:334` `S2 cpp: 231/231 ok | own-fail 0`（probe_census `generated_at 2026-12-10T20:59:39`）；
+- `check --no-write`：`/tmp/check659c.log:87` `0 new errors, 8 warnings — PASS`；
+- 回归门 exit 1 的既有两条基线漂移（`CPKTableU.h` 蒸发、`_ns_udts.h 18→27`）与 20:08 前一致，非本卡引入。
