@@ -2111,6 +2111,41 @@ def _amend_varargs_in_lines(lines, va_set=None):
         _out.append(_l)
     return _out
 
+
+def _needs_default_ctor_decl(cls_name, base_names):
+    """[#639] 无 ctor 注解的派生类若基类无默认 ctor（SDK 基类常见），隐式默认
+    ctor 被删 ⇒ 构造点 C2512。补一条默认 ctor 声明，让派生类的合成 ctor 可编译。"""
+    try:
+        ann = _annview.struct_by_class(cls_name) or {}
+
+        _short = cls_name.split('::')[-1]
+
+        def _has_default_ctor(entry, owner=None):
+            _own = (owner or cls_name).split('::')[-1]
+            for _m in (entry.get('methods') or {}).values():
+                if not isinstance(_m, dict) or not _m.get('name'):
+                    continue
+                _n = str(_m.get('name'))
+                if _n not in (_own, 'ctor', _own + '::' + _own):
+                    continue
+                _sm = _m.get('sig_model') or {}
+                _ps = _sm.get('params')
+                if not _ps and not _sm.get('varargs'):
+                    return True
+                if not _sm:
+                    return True
+            return False
+
+        if _has_default_ctor(ann) or not base_names:
+            return False
+        for _b in base_names:
+            _ba = _annview.struct_by_class(_b)
+            if _ba is None or not _has_default_ctor(_ba, _b):
+                return True
+        return False
+    except Exception:
+        return False
+
 def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_names=None,
                     colliding_enums=None, template_expr=None, template_param_count=0,
                     nested_types=None, nested_methods=None, scope_node=None):
@@ -2944,6 +2979,10 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
     #   类体内(紧随本行之后渲染), 前向冗余且是 C2011 风险源(UIPUSHBUTTON_STATE
     #   struct fwd + enum def 同 TU 实证 ×61)。
     lines.append("public:")
+    import os as _os639d
+    if (_os639d.environ.get('PAL3_DISABLE_639_CTORDECL') != '1'
+            and _needs_default_ctor_decl(cls_name, base_names)):
+        lines.append('    %s();' % cls_name)
 
     # Virtual methods from vtable (must be first, order matches vtable layout)
     vtable_method_names = set()  # track names declared via vtable (including inherited)

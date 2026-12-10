@@ -1791,7 +1791,8 @@ def _fix_line_pmf_int_cast(line, vt, ctx, pmf_vars=None, int_vars=None):
     # 会退成 `X::GetInstanc` 再命中，产出 `_PmfToInt(&X::GetInstanc)e()` —— C2039）；
     # (?!\s*\() 再挡「后面紧跟调用括号」的成员函数地址。
     _RX = re.compile(r'\((unsigned long|unsigned int|unsigned char|int|char|DWORD|WORD|BYTE)\)'
-                     r'\s*(?:\((?:[^()]|\([^()]*\))*\)\s*)?(&?)\s*([A-Za-z_]\w*::\w+)(?!\w)(?!\s*\()')
+                     r'\s*(?:\((?:[^()]|\([^()]*\))*\)\s*)?(&?)\s*'
+                     r'([A-Za-z_]\w*::(?:operator\s*[-+*/%=!<>&|^~]+|~?\w+))(?!\w)(?!\s*\()')
     line2 = _RX.sub(lambda m: '_PmfToInt(&%s)' % m.group(3), line)
     if line2 != line:
         changed = True
@@ -5423,6 +5424,79 @@ def _fix_637_member_zero_subscript(code):
     return re.sub(r'\b(g_\w+)\.([A-Za-z_]\w*)\[0\]', rep, code)
 
 
+_639_SKIP_CALLS = None
+
+
+def _639_skip_call_map():
+    """[#639] plan 里 type=skip 且不在 functions.json 的函数名 → VA。"""
+    global _639_SKIP_CALLS
+    if _639_SKIP_CALLS is not None:
+        return _639_SKIP_CALLS
+    _639_SKIP_CALLS = {}
+    try:
+        import json as _json
+        _here = os.path.dirname(os.path.abspath(__file__))
+        _root = os.path.dirname(os.path.dirname(os.path.dirname(_here)))
+        _plan = os.path.join(_root, 'data', 'annotations', 'decompile_plan', 'entity_decisions.json')
+        _funcs = os.path.join(_root, 'data', 'annotations', 'functions.json')
+        _entries = _json.load(open(_plan))
+        _known = set()
+        try:
+            _raw = _json.load(open(_funcs))
+            if isinstance(_raw, dict):
+                for _v in _raw.values():
+                    if isinstance(_v, dict) and _v.get('name'):
+                        _known.add(_v['name'])
+        except Exception:
+            pass
+        for _e in _entries:
+            if not isinstance(_e, dict) or _e.get('type') != 'skip':
+                continue
+            _n = str(_e.get('name') or '')
+            if not re.fullmatch(r'[A-Za-z_]\w*', _n) or _n in _known:
+                continue
+            try:
+                _va = int(_e.get('va'), 0)
+            except (TypeError, ValueError):
+                continue
+            _639_SKIP_CALLS[_n] = _va
+    except Exception:
+        _639_SKIP_CALLS = {}
+    return _639_SKIP_CALLS
+
+
+_639_LONG_PARAM_RX = re.compile(r'(\(__thiscall \*\*\)\([^;()]*?)LONG \*')
+_639_CLASS_CAST_RX = re.compile(r'\((float|double)\)\(\(([A-Za-z_]\w*)\)\(')
+_639_OPERATOR_SHAPE_RX = re.compile(r'_PmfToInt\(([A-Za-z_]\w*::operator)\)([-+*/%])')
+_639_FUNDAMENTAL = set(
+    'int char short long float double void unsigned signed DWORD WORD BYTE BOOL LONG'.split())
+
+
+def _fix_639_cleanup(code):
+    """[#639] 六单元收尾通用文本修（env PAL3_DISABLE_639_CLEANUP=1 关闭）。"""
+    import os as _os639
+    if _os639.environ.get('PAL3_DISABLE_639_CLEANUP') == '1':
+        return code
+    code = _639_LONG_PARAM_RX.sub(r'\1int *', code)
+    code = _639_OPERATOR_SHAPE_RX.sub(lambda m: '_PmfToInt(&%s%s)' % (m.group(1), m.group(2)), code)
+    code = _639_CLASS_CAST_RX.sub(
+        lambda m: m.group(0) if m.group(2) in _639_FUNDAMENTAL else '(%s)((' % m.group(1), code)
+    # `*(void (**)(int *, ...))E)( &this->LONG成员, ...)`：参数声明被归一成 int*，
+    # 实参仍是 LONG*（POINT 的 y 等）⇒ 逐行把该调用里的 &this-> 实参补 int* cast。
+    _out639 = []
+    for _ln in code.split('\n'):
+        if ('(int *,' in _ln and '&this->' in _ln
+                and _ln.lstrip().startswith('(*(void')):
+            _ln = re.sub(r'([(,]\s*)&this->', r'\1(int *)&this->', _ln)
+        _out639.append(_ln)
+    code = '\n'.join(_out639)
+    code = re.sub(r'(FogParam\s*(?:\.|->)\s*)type\b', r'\1mode', code)
+    for _name, _va in _639_skip_call_map().items():
+        code = re.sub(r'(?<![\w:>])%s\s*\(' % re.escape(_name),
+                      '((void (__cdecl *)(...))0x%08X)(' % _va, code)
+    return code
+
+
 def run(code, ctx):
     import os as _os429
     code = _run_inner(code, ctx)
@@ -5478,6 +5552,7 @@ def run(code, ctx):
     if _os546.environ.get('PAL3_DISABLE_546_MFP') != '1':
         code = _fix_c2440_mfp_void_cast(code)
     code = _fix_581_overload_and_fnptr(code)
+    code = _fix_639_cleanup(code)
     return code
 
 
