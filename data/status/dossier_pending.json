@@ -1008,8 +1008,8 @@
    "addr": "0x004867f0",
    "slot": "vtable:0x0056c590",
    "evidence_state": "zero-evidence",
-   "identity": "0x56C590 表主身份未定；RenderTarget 只是当前 IDB/注解暂定名，不能落 struct",
-   "archaeology": "[#638 2026-12-10] raw 0x56C590 实读 7 槽（0x445E70/0x48EB40/0x48EF80/0x43DE40/0x445B90/0x486D00/0x48F3A0），ctor 0x4867F0 在 0x486C6F、complete dtor 0x4870C0 在 0x4870DD 写表；deleting dtor 0x486D00 调 0x4870C0，三方一致。尺寸分配点上界 0x56630（0x4A45BB push 0x56630），最后一个 vector 尾 +0x565E0；卡面 +0xD1C 数组尾 0xC75C、+0xC75C+0x98 子对象尾 0xC7F4 都是内部边界，按 0xC75C 落会漏掉 +0x50AA0 的 vector。五源无独立证名：PDB RenderTarget 为另一 200B effect 类（0x5C39B4 等），RTTI 缺失，邻表无主，导出 mangled 仅同源注解回声。补证下一步：查 0x4867F0 调用者（EquipUI::Init 0x4A4220）和 0x48EB40/0x48EF80/0x48F3A0 体是否引类名字符串/type_info；若均无，按结构位名另卡建档。"
+   "identity": "0x56C590 表主身份未定；PDB RenderTarget 是另一个 200B union，不是本类；不落 struct",
+   "archaeology": "[#638 2026-12-10] raw 0x56C590 实读 7 槽（0x445E70/0x48EB40/0x48EF80/0x43DE40/0x445B90/0x486D00/0x48F3A0），ctor 0x4867F0 在 0x486C6F、complete dtor 0x4870C0 在 0x4870DD 写表；deleting dtor 0x486D00 调 0x4870C0，三方一致。尺寸分配点上界 0x56630（0x4A45BB push 0x56630），最后一个 vector 尾 +0x565E0；卡面 +0xD1C 数组尾 0xC75C、+0xC75C+0x98 子对象尾 0xC7F4 都是内部边界，按 0xC75C 落会漏掉 +0x50AA0 的 vector。五源无独立证名：PDB RenderTarget 为另一 200B effect union（0x5C39B4 等），RTTI 缺失，邻表无主，导出 mangled 仅同源注解回声。 [#640 2026-12-10] 0x4867F0 全量 xref 只有 0x4A45E4（EquipUI::Init 0x4A4220）；紧邻 0x4A45BB push 0x56630 + 0x4A45CA call 0x55353B(operator new)，指针 0x4A45E2 入 ecx、0x4A45F6 存 EquipUI+0x2AFBC；无第二调用/数据指针/表槽。0x48EB40/0x48EF80/0x48F3A0 体内 RTTI 命中 0，全二进制 ?AV 仅 CRT 6 个；0x56C590-4=0x00A00116 在 .data 非 .rdata COL。PDB RenderTarget 为 200B union（+0/+4/+100/+196）、无 vtable、方法在 0x5C39B4..0x5C3FFD，与 0x56C590 类 7 槽 vtable、0x56630 尺寸、UIListBox/UICaption 体语义全不符，定谳不同类。判 C：不落 struct，保留本条目；doc docs/audit/2026-12-10-rendertarget-56c590.md。"
   }
  ],
  "updated": "2026-12-10"
