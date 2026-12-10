@@ -958,6 +958,7 @@ def generate_class_cpp(cls_name, methods):
         code = _apply_template_callform(code)            # [模板形直呼 2026-11-24·用户裁定]
         code = _normalize_deleting_dtor_def(code, cls_name,
                                             _ida_flags_for(cls_name, m.get('addr', '')))
+        code = _inject_function_statics(code, m.get('addr', ''), cls_name)  # [#661] 函数内 static
         transformed.append((m['addr'], code))
         transformed_methods.append({'code': code, 'method': m['method']})
 
@@ -1216,6 +1217,7 @@ def generate_free_funcs_cpp(funcs, atexit_aliases=None):
         code = code.replace('(void *)(g_pScriptObjArray)', '(void **)(g_pScriptObjArray)')  # [#618] void** 槽
         code = _atexit_member_ref_rewrite(code)          # [atexit虚成员引用修正 2026-11-17]
         code = _apply_template_callform(code)            # [模板形直呼 2026-11-24·用户裁定]
+        code = _inject_function_statics(code, f['addr'])  # [#661] 函数内 static
         transformed.append((f['addr'], code))
 
     # Forward declarations
@@ -1513,6 +1515,79 @@ def _ann_flags_for(cls_name, addr):
         flags = []
     _ANN_FLAGS_CACHE[key] = flags
     return flags
+
+
+_FN_STATICS_CACHE = {}
+
+
+def _function_statics_for(addr, cls_name=None):
+    """注解显式声明的「函数内 static」列表（#661）。
+
+    成员函数：`structs/<Cls>.json` 的 `methods[addr].function_statics`
+    自由函数：`functions.json[addr].function_statics`
+    条目形：`{"name": "g_x", "type": "float", "init": "0.0f"}`（init 可省）。
+    数据损坏时返回空表，不抛异常（保持默认零影响）。
+    """
+    import os as _os
+    if _os.environ.get('PAL3_DISABLE_FN_STATICS') == '1':
+        return []
+    key = (cls_name or '', str(addr or '').lower())
+    if key in _FN_STATICS_CACHE:
+        return _FN_STATICS_CACHE[key]
+    out = []
+    try:
+        import annotation_view as _av
+        if cls_name:
+            _p = _os.path.join(_av.structs_dir(store), '%s.json' % cls_name)
+            _d = _av.load_struct(_p) or {}
+            _m = (_d.get('methods') or {}).get(str(addr))
+        else:
+            _d = _av.load_annotation_json('functions.json') or {}
+            _m = _d.get(str(addr))
+        if isinstance(_m, dict) and isinstance(_m.get('function_statics'), list):
+            for _s in _m['function_statics']:
+                if isinstance(_s, dict) and _s.get('name') and _s.get('type'):
+                    out.append(_s)
+    except Exception:
+        out = []
+    _FN_STATICS_CACHE[key] = out
+    return out
+
+
+def _function_static_decls(addr, cls_name=None):
+    """把注解条目渲染成 C++ 声明行（缩进两格，供体首注入）。"""
+    decls = []
+    for s in _function_statics_for(addr, cls_name):
+        if not (isinstance(s, dict) and s.get('name') and s.get('type')):
+            continue
+        _ty = str(s['type'])
+        import re as _re2
+        _am = _re2.match(r'^(.*?)\s*\[(\d+)\]$', _ty)
+        if _am:
+            line = 'static %s %s[%s]' % (_am.group(1).strip(), s['name'], _am.group(2))
+        else:
+            line = 'static %s %s' % (_ty, s['name'])
+        init = s.get('init')
+        if init not in (None, ''):
+            line += ' = %s' % init
+        decls.append('  %s;' % line)
+    return decls
+
+
+def _inject_function_statics(code, addr, cls_name=None):
+    """在函数定义体开头插入 `static <type> <name> = <init>;`（#661）。
+
+    只在「首行以 { 收尾」的函数体上生效；找不到体首则原样返回。
+    """
+    decls = _function_static_decls(addr, cls_name)
+    if not decls or not code:
+        return code
+    import re as _re
+    m = _re.search(r'^[^\n]*\{\s*$', code, _re.M)
+    if not m:
+        return code
+    pos = m.end()
+    return code[:pos] + '\n' + '\n'.join(decls) + '\n' + code[pos:]
 
 
 def _ida_flags_for(cls_name, addr):

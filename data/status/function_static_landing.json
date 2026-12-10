@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-11T01:26:22",
+  "mode": "function_statics",
+  "host": "RenderTarget2::SceneRoleCallback",
+  "host_addr": "0x004c0c10",
+  "class": "RenderTarget2",
+  "note": "初值均为 0.0f：VA 不在 PE 文件镜像内（文件仅 2,170,880 字节，0xde8df8 段内偏移无对应 raw），属未初始化段 .bss，加载即零。",
+  "landed": [
+    {"va": "0x00de8df8", "name": "g_fSceneRoleTransitionProgress", "type": "float", "init": "0.0f", "decomp_ref_files": 1},
+    {"va": "0x00de8dfc", "name": "g_nRenderTarget2_DE8DFC", "type": "float", "init": "0.0f", "decomp_ref_files": 1},
+    {"va": "0x00de8e00", "name": "g_nRenderTarget2_DE8E00", "type": "float", "init": "0.0f", "decomp_ref_files": 1},
+    {"va": "0x00de8e08", "name": "g_fRenderTarget2ColorR", "type": "float", "init": "0.0f", "decomp_ref_files": 1},
+    {"va": "0x00de8e10", "name": "g_fRenderTarget2ColorB", "type": "float", "init": "0.0f", "decomp_ref_files": 1},
+    {"va": "0x00de8e18", "name": "g_nRenderTarget2_DE8E18", "type": "float", "init": "0.0f", "decomp_ref_files": 1}
+  ],
+  "globals_entries_removed": ["0x00de8df8", "0x00de8dfc", "0x00de8e00", "0x00de8e08", "0x00de8e10", "0x00de8e18"],
+  "verification": {
+    "probe": "S2 cpp: 231/231 ok | own-fail 0 | imported-only 0 (2026-12-11T01:26:22, /tmp/cg661b.log:335)",
+    "check": "0 new errors, 8 warnings — PASS (/tmp/check661.log:87)",
+    "generated": "pal3/src/Render/RenderTarget2.cpp:575-580 六条 static float 声明，名前向引用均在本函数体内"
+  },
+  "deferred": [
+    {"va": "0x017aa870", "name": "g_CCBStageState", "host": "CCBStage::ResetAll", "reason": "forced 合成路径对 0x17aa870/0x17aa880 仍产 extern 名 dword_17AA870/880（globals.h:1473 `extern int dword_17AA880[8]`），与函数内既有 `static int dword_17AA880;` 冲突 C2040；需先让 forced 合成按注解抑制（另卡）。"},
+    {"va": "0x017aa880", "name": "g_nCBStageFlags", "host": "CCBStage::ResetAll", "reason": "同上；另本函数体内有 8+ 个同名同址 forced 局部 static，需一并抑制。"}
+  ],
+  "whitelist_rules": [
+    "跨 TU/多函数引用：不在函数内 static 化（需 extern 声明或文件级 static）",
+    "地址被取走存入表/传参：若接收方在本函数内且生命周期不越界可化，否则不做",
+    "初值不可静态初始化（运行期计算）：不做",
+    "同一 VA 同时被 forced 合成/既有局部 static 声明占用：先抑制旧通道，再化"
+  ]
+}
