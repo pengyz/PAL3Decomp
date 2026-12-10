@@ -1002,6 +1002,14 @@
    "evidence_state": "shared_slot_entry_deleted",
    "identity": "继承/共享槽: 唯一所有者=UIPanel(UIPanel Update)，本类槽保留 vtable 契约",
    "archaeology": "[#632 2026-12-10] CCBPanelSlot bases 为空（基区[0,0xB4)暂存、中间类 UIPanel 已建档 0x56AE10），C7 按本类 methods 判定；槽值共享时条目路由归 owner，本类保留槽契约（dossier 官方挂账通道）。"
+  },
+  {
+   "class": "RenderTarget",
+   "addr": "0x004867f0",
+   "slot": "vtable:0x0056c590",
+   "evidence_state": "zero-evidence",
+   "identity": "0x56C590 表主身份未定；RenderTarget 只是当前 IDB/注解暂定名，不能落 struct",
+   "archaeology": "[#638 2026-12-10] raw 0x56C590 实读 7 槽（0x445E70/0x48EB40/0x48EF80/0x43DE40/0x445B90/0x486D00/0x48F3A0），ctor 0x4867F0 在 0x486C6F、complete dtor 0x4870C0 在 0x4870DD 写表；deleting dtor 0x486D00 调 0x4870C0，三方一致。尺寸分配点上界 0x56630（0x4A45BB push 0x56630），最后一个 vector 尾 +0x565E0；卡面 +0xD1C 数组尾 0xC75C、+0xC75C+0x98 子对象尾 0xC7F4 都是内部边界，按 0xC75C 落会漏掉 +0x50AA0 的 vector。五源无独立证名：PDB RenderTarget 为另一 200B effect 类（0x5C39B4 等），RTTI 缺失，邻表无主，导出 mangled 仅同源注解回声。补证下一步：查 0x4867F0 调用者（EquipUI::Init 0x4A4220）和 0x48EB40/0x48EF80/0x48F3A0 体是否引类名字符串/type_info；若均无，按结构位名另卡建档。"
   }
  ],
  "updated": "2026-12-10"
