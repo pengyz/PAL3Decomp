@@ -9,7 +9,7 @@
 | 清单行数 | 94 | dword 38 / unk 20 / byte 12 / flt 12 / off 8 / word 3 / stru 1 |
 | **已注解** | **64** | `globals.json` 新增；B-export 硬类型 + C-prefix-only 保文本 |
 | 受阻（撤下注解） | 30 | 21 条 check 阻断（20 literal_pool 互斥 + 1 LCID 未解析）+ 9 条既有语义受阻 |
-| 文本漂移 | **0/94** | 第 4 轮 codegen 后逐名 diff（`/tmp/globals_before_666.cpp` 对照，仅新增无改写） |
+| 文本漂移 | **1/94**（仅类型拼写） | 第 4 轮 diff 为 0；第 5 轮（撤 21 条后）`byte_A01B00` 由 `unsigned char` 变 `unsigned __int8`——`apply` 把旧注解名/型写回 IDB，撤注解后导出层仍回读 `unsigned __int8`（IDB 回写卫生债，见 §5） |
 | probe | **231/231 ok** | `/tmp/cg666e.log:335`，census `2026-12-11T06:25:13` |
 | check | 第 4 轮 **21 new** → 已定位为注解与 literal_pool 互斥（见 §3），第 5 轮已撤 21 条、在跑 | — |
 
