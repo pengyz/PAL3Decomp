@@ -5239,6 +5239,57 @@ def _merge_forced_refs(cached, glb_names, refs, disabled=False):
     return out
 
 
+def _dump_synth_freeze(forced_names, extra_entries):
+    """#663 A-1：把本次 forced 合成面冻结到 data/status/synth_globals_freeze.json。
+
+    默认行为不变（只写旁路产物，不参与发射）。env PAL3_DISABLE_FREEZE_DUMP=1 关闭。
+    """
+    import json as _json
+    import os as _os
+    import re as _re
+    import time as _time
+    if _os.environ.get('PAL3_DISABLE_FREEZE_DUMP') == '1':
+        return
+    try:
+        from pipeline.config import PROJECT_ROOT as _PR
+        _out = _PR / 'data' / 'status' / 'synth_globals_freeze.json'
+        _decomp = _PR / 'asm' / 'pal3' / 'decomp'
+        _names = sorted(set(forced_names))
+        _pat = {n: _re.compile(r'(?<![A-Za-z0-9_])' + _re.escape(n) + r'(?![A-Za-z0-9_])')
+                for n in _names}
+        _refs = {n: [] for n in _names}
+        if _decomp.is_dir():
+            for _f in _decomp.glob('*.json'):
+                try:
+                    _txt = _f.read_text(encoding='utf-8', errors='replace')
+                except Exception:
+                    continue
+                for _n, _p in _pat.items():
+                    if _p.search(_txt):
+                        _refs[_n].append(_f.name)
+        _rows = []
+        _extra_map = {}
+        for _addr, _info in extra_entries:
+            _extra_map[_info.get('name')] = (('0x%08x' % int(_addr, 16)), _info.get('type'))
+        for _n in _names:
+            _va, _t = _extra_map.get(_n, ('', ''))
+            _rows.append({'name': _n, 'va': _va, 'type': _t,
+                          'synthesized': bool(_va),
+                          'referenced_by': _refs.get(_n, [])})
+        _payload = {
+            'generated_at': _time.strftime('%Y-%m-%dT%H:%M:%S+08:00'),
+            'git_head': _os.popen('git -C %s rev-parse HEAD' % _PR).read().strip(),
+            'criterion': 'forced_names = decomp 引用名 ∩ (IDA _globals ∪ IDA 形名)；extra = 不在 export 的合成定义',
+            'count': len(_rows),
+            'ref_count': sum(len(r['referenced_by']) for r in _rows),
+            'rows': _rows,
+        }
+        _out.write_text(_json.dumps(_payload, ensure_ascii=False, indent=1), encoding='utf-8')
+        print('  [Freeze] synth globals frozen: %d (%s)' % (len(_rows), _out))
+    except Exception as _e:
+        print('  [Freeze] skip (%s)' % _e)
+
+
 def _forced_global_entries():
     """Decomp-referenced globals that current skip filters would silence.
 
@@ -5251,7 +5302,13 @@ def _forced_global_entries():
 
     Returns (forced_names, extra_entries): extra_entries are synthesized
     (addr, info) pairs for IDA-pattern names absent from the export.
+
+    #663 A-2：env PAL3_NO_FORCED_GLOBALS=1 时不合成、不强制（缺声明即 C2065），
+    默认路径完全不变。只用于隔离树 dry-run 量化。
     """
+    import os as _os663
+    if _os663.environ.get('PAL3_NO_FORCED_GLOBALS') == '1':
+        return set(), []
     _glbs = _get_ida_structs().get('_globals', {})
     # S0（2026-10-09）：forced 名改读缓存（第 4 条决策点）——
     # 原 `ref = _referenced_identifiers()` 是全量 decomp body 标识符扫描，
@@ -5492,6 +5549,7 @@ def generate_globals():
     # Load annotations to filter type=skip entries — unless the decompiler
     # still references the name (skip governs renaming, not silencing)
     _forced_names, _extra_entries = _forced_global_entries()
+    _dump_synth_freeze(_forced_names, _extra_entries)
     # P1-5（第九批）：路径收敛到单一读点；**保留原语义**（此处无 try ⇒ 出错即抛）
     _ann_path = _annview.annotation_json_path('globals.json')
     if os.path.exists(_ann_path):
