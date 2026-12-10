@@ -2327,10 +2327,12 @@ def _fix_597_rules(code, ctx=None):
     # --- 3) struct local = 0.0
     if not _os597.environ.get('PAL3_DISABLE_597_STRUCT0'):
         structs = set()
+        struct_types = {}
         _types = set(getattr(store, 'struct_sizes', {}) or {})
         for m in re.finditer(r'(?m)^\s*(?:struct\s+)?([A-Za-z_]\w*)\s+(\w+)\s*;', code):
             if m.group(1) in _types:
                 structs.add(m.group(2))
+                struct_types[m.group(2)] = m.group(1)
         if structs:
             def _z(m):
                 obj = m.group(2)
@@ -2345,6 +2347,11 @@ def _fix_597_rules(code, ctx=None):
                 obj = m.group(2)
                 rhs = m.group(3).strip()
                 if obj not in structs:
+                    return m.group(0)
+                _objty = struct_types.get(obj)
+                # [641] RHS 是本类型指针解引用（整结构体赋值）时不是“首 4 字节标量写”，
+                # 不能降级成 `*(float *)&obj = (float)...`（会把 gbVec3D 转 float 报 C2440）。
+                if _objty and re.search(r'\(\s*%s\s*\*\)' % re.escape(_objty), rhs):
                     return m.group(0)
                 rid = re.match(r'([A-Za-z_]\w*)$', rhs)
                 if rid:
@@ -5497,6 +5504,84 @@ def _fix_639_cleanup(code):
     return code
 
 
+def _fix_641_cleanup(code):
+    """[#641] 三单元收尾：Hex-Rays 未定型产物的通用文本修（env PAL3_DISABLE_641_ART=1 关闭）。
+
+    判据（均为“反编译器未给出 C 类型”的位面/间接调用，不是业务语义）：
+    1. pmf 局部变量被当作整数中转（`v30 = v21;` / `(int)v30` / `x = (T)(unsigned long)&...`）；
+    2. `((int)this)->Name(a,b,...)`：thunk 名被成员调用降级，this 指针被截成 int（C2227）；
+    3. `(**f)((f)(f), (0)(0))`：Hex-Rays 把函数指针三间接的第一实参写成对 f 的调用（C2064）；
+    4. `_PmfToInt(&Cls::operator-)(...)` 的引用实参被多剥一层 `*`（形参已是 T*）。
+    """
+    import os as _os641
+    if _os641.environ.get('PAL3_DISABLE_641_ART') == '1':
+        return code
+    pmf = set()
+    for m in re.finditer(
+            r'(?m)^\s*[A-Za-z_][^\n;]*\(\s*(?:__thiscall\s+)?(?:\w+::)?\*(\w+)\s*\)\s*\([^;]*\)\s*;',
+            code):
+        pmf.add(m.group(1))
+    triple = {}
+    for m in re.finditer(
+            r'(?m)^\s*([^\n;]*?)\(\s*(__cdecl|__thiscall|__stdcall)?\s*\*+(\w+)\s*\)(\s*\([^;]*\))\s*;',
+            code):
+        pre, cc, name, post = m.groups()
+        # 必须以类型名开头（排除 `(**v7)(...)` 这类间接调用被误当成声明）
+        if not re.search(r'[A-Za-z_]', pre):
+            continue
+        triple[name] = '%s(%s ***)%s' % (pre.strip(), cc or '', post)
+    out = []
+    for ln in code.split('\n'):
+        s0 = ln
+        if pmf:
+            m = re.match(r'^(\s*)(\w+) = ([A-Za-z_]\w*);$', ln)
+            if m and m.group(2) in pmf and m.group(3) not in pmf:
+                ln = '%s*(void **)&%s = *(void **)&%s;' % (m.group(1), m.group(2), m.group(3))
+            m = re.match(r'^(\s*)(\w+) = .*\(unsigned long\)&\((.+)\);$', ln)
+            if m and m.group(2) in pmf:
+                ln = '%s*(void **)&%s = (void *)&(%s);' % (m.group(1), m.group(2), m.group(3))
+            for v in pmf:
+                ln = re.sub(r'\(int\)\s*\b%s\b' % re.escape(v), '*(int *)&%s' % v, ln)
+        m = re.match(r'^(\s*)\(\(\(int\)this\)\)->(\w+)\(([^;]*)\);$', ln)
+        if m:
+            args = [a for a in m.group(3).split(',') if a.strip()]
+            if len(args) == 6:
+                ln = ('%s((void (__cdecl *)(int, int, int, int, int, int, int))%s)'
+                      '((int)this, %s);' % (m.group(1), m.group(2), m.group(3)))
+        m = re.match(r'^(\s*)(\w+) = (\w+) \+ (\d+);$', ln)
+        if (m and m.group(2) in triple and m.group(3) in triple
+                and triple[m.group(2)] != triple[m.group(3)]):
+            ln = '%s%s = (%s)(%s + %s);' % (
+                m.group(1), m.group(2), triple[m.group(2)], m.group(3), m.group(4))
+        m = re.match(r'^(\s*)\(\*\*\((\w+) - (\d+)\)\)\(\2 - \3,', ln)
+        if m:
+            ln = re.sub(r'^(\s*)\(\*\*\((\w+) - (\d+)\)\)\(\2 - \3,',
+                        r'\1(**(\2 - \3))((unsigned long)(\2 - \3),', ln)
+        m = re.match(r'^(\s*)return \(\*\*(\w+)\)\(\(\2\)\(\2\), \(0\)\(0\)\);$', ln)
+        if m:
+            ln = '%sreturn (**%s)((_DWORD)(%s), 0);' % (m.group(1), m.group(2), m.group(2))
+        if '_PmfToInt(&' in ln:
+            k = ln.find('))((')
+            params = ln[k:] if k >= 0 else ''
+            def _strip(mm):
+                ty = mm.group(1)
+                if re.search(r'\(\s*%s\s*\*' % re.escape(ty), params):
+                    return '((%s *)&%s)' % (ty, mm.group(2))
+                return mm.group(0)
+            ln = re.sub(r'\*\(\((\w+) \*\)&([^()]*)\)', _strip, ln)
+        out.append(ln)
+    code = '\n'.join(out)
+    # 多行形态：`_PmfToInt(&Cls::op)(` 的参数跨行时，逐行规则看不到形参表，
+    # 用「同一调用片段内形参含 T*」整体判据再剥一次多余解引用。
+    def _pmf_arg_strip(mm):
+        if re.search(r'\(\s*%s\s*\*' % re.escape(mm.group(2)), mm.group(1)):
+            return mm.group(1) + '((%s *)&%s)' % (mm.group(2), mm.group(3))
+        return mm.group(0)
+    code = re.sub(r'(_PmfToInt\(&[^)]*\)\)\(\s*[^;]*?)\*\(\((\w+) \*\)&(\w+)\)',
+                  _pmf_arg_strip, code)
+    return code
+
+
 def run(code, ctx):
     import os as _os429
     code = _run_inner(code, ctx)
@@ -5553,6 +5638,7 @@ def run(code, ctx):
         code = _fix_c2440_mfp_void_cast(code)
     code = _fix_581_overload_and_fnptr(code)
     code = _fix_639_cleanup(code)
+    code = _fix_641_cleanup(code)
     return code
 
 
