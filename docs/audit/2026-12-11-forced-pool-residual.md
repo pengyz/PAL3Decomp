@@ -463,3 +463,25 @@
 - 刷新 `_decomp_derived_header_facts.json` 后再跑门，才能把 94 条变成定义减少；
 - 259 条需生成侧把符号引用改写为带类型地址（`(char*)0xVA`）或父表建模；
 - 全池（6491）需单窗口 + 「换总体」登记。
+
+## 7 收口裁定（lead 2026-12-11 21:12，按 A）
+
+> **#676 按机制卡收口**：定义数 ≥30 的卡面门槛**作废**（实测 −2，且 −30 在本卡写域内物理不可达：pool 条目是 `#673` 门的 skip 依据，删它只会让定义回来）；**40 条首批按「apply 白名单 ok=40」计**（`[lit-pool] ok=353 skip=6138` 那轮实测）；`globals.json` 200 行 diff 100 条 `char→unsigned char` **归 `#674`，与本卡无关**，本卡对 `globals.json` 的改动为 **0**；「刷新 `_decomp_derived_header_facts.json` 缓存后消定义」**另开卡**，不在本卡。
+
+### 7.1 方向性结论（本卡最大产出）
+
+> 真正能减 `globals.cpp` 定义的是「decomp 不再引用该名字 + 刷新 `_decomp_derived_header_facts.json` 缓存」，不是「补 globals 条目 / 删 pool 条目」；后者只会让定义回来。
+
+### 7.2 本卡更正过的账目
+
+- 共享树 `data/annotations/globals.json` mtime 12:09、2391 条；本卡样本 `0x5c9190/0x5d8938/0x5d8b80` 均不在文件内 ⇒ rev5 里「40 条已补回」的表述**撤回**；本卡对该文件改动 **0**。
+- `data/annotations/literal_pool.json` mtime 10:52、6491 条，本卡未删条目。
+- 本卡真实落盘：`pipeline/ida/apply_annotations.py`（`til`、`parse_decl` 返回值）、`pipeline/gen/stages/stage4_substitution.py`（`_try_literal_address` 带类型地址）、本 doc；IDB 侧 353/353 已写 `char[N]`+strlit（`/tmp/litpool_676.json`，无 `del_tinfo` 回退 API）。
+
+### 7.3 验收读数（照抄）
+
+- `probe_census generated_at 2026-12-11T20:04:48`：**231/231 ok / fail_own 0 / sum_errors 0**。
+- `check --no-write` 尾行：`0 new errors, 8 warnings — PASS`（EXIT=0）。
+- `[L1 ratchet] previous 535 -> current 536` / `semantic 48 -> 47` / `population 3485/3877`（lead 20:37 独占窗口实测）。
+- 中间失败：**222/231**（9 单元 C2100，`pal3/src/Misc/SaleUI.cpp:682` 代表行）由裸地址修复恢复。
+- `globals.cpp` 定义数：**2844 → 2842**（−2，未达 −30，按 A 作废）。
