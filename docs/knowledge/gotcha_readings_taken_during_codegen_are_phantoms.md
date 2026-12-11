@@ -47,3 +47,18 @@ python3 -c "import json;print(json.load(open('data/status/probe_census.json'))['
 另：`PROBE_ONLY=<unit>` 会**覆盖** `data/status/probe_census.json` 的对应层
 （s1 只含 1 单元）。用完后必须立刻全量重跑该层恢复，否则 `compile_regression`
 读到的是残缺台帐。（2026-12-11 本会话已发生一次，已恢复。）
+
+## 附：`asm/pal3/decomp` 计数先排除 purge 归档目录（2026-12-11 实证）
+
+`find asm/pal3/decomp -name '*.json' | wc -l` 会把 `_stale_purged_20261121/`
+里的历史归档一起算进去（实测 134 个）。我当时读到 3,717，据此在 #676 thread
+里报「人口 +135、跨轮 L1 不可比」，是错的；真实函数人口仍是 **3,582**。
+
+正确命令（排除归档子目录）：
+
+```bash
+find asm/pal3/decomp -maxdepth 1 -name '*.json' | wc -l
+```
+
+教训与正文同源：**任何「人口/基数」读数都要在命令里写清排除项**，否则会把
+历史归档当成新导出，进而误判「换总体」。
