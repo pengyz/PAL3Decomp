@@ -5048,6 +5048,7 @@ def main():
             #   union m_animStateU 落地日显形)。宏守卫跨路径幂等。
             _head = ['#ifndef PAL3_NS_UDTS_H_',
                      '#define PAL3_NS_UDTS_H_',
+                     '#include "pal3/ida_types.h"',
                      '// Auto-generated: shared ns-scope UDT declarations (C2011 dedup)']
             if _fwd_lines:
                 _head.append('// Forward declarations for types referenced by pointer below')
@@ -5289,6 +5290,40 @@ def _dump_synth_freeze(forced_names, extra_entries):
     except Exception as _e:
         print('  [Freeze] skip (%s)' % _e)
 
+
+
+_LITERAL_POOL_VAS_CACHE = None
+
+
+def _literal_pool_vas():
+    """#673：literal_pool 覆盖的 VA 集合（生成层关门：这些 VA 不再产生 globals 定义/extern）。
+
+    取舍：选生成层而非导出层——导出层同样单点，但会让 export 产物依赖
+    literal_pool.json 的内容；生成层只在 globals 消费点过滤，不污染 export。
+    env `PAL3_DISABLE_LITERAL_POOL_GATE=1` 回退（本函数返回空集）。
+    """
+    global _LITERAL_POOL_VAS_CACHE
+    import os as _os673
+    if _os673.environ.get('PAL3_DISABLE_LITERAL_POOL_GATE') == '1':
+        return set()
+    if _LITERAL_POOL_VAS_CACHE is not None:
+        return _LITERAL_POOL_VAS_CACHE
+    _s = set()
+    try:
+        _p = PROJECT_ROOT / 'data' / 'annotations' / 'literal_pool.json'
+        _d = json.loads(_p.read_text(encoding='utf-8'))
+        _entries = _d.get('entries', {})
+        _keys = _entries.keys() if isinstance(_entries, dict) else (
+            [_e.get('va') for _e in _entries] if isinstance(_entries, list) else [])
+        for _k in _keys:
+            if isinstance(_k, int):
+                _s.add(_k)
+            elif isinstance(_k, str):
+                _s.add(int(_k, 16))
+    except Exception:
+        _s = set()
+    _LITERAL_POOL_VAS_CACHE = _s
+    return _s
 
 def _forced_global_entries():
     """Decomp-referenced globals that current skip filters would silence.
@@ -5556,8 +5591,12 @@ def generate_globals():
         _ann_data = json.loads(open(_ann_path, encoding='utf-8').read())
         _ann_skipped = 0
         _ann_filtered = []
+        _pool_vas_h = _literal_pool_vas()
         for _addr_s, _ginfo in sorted_globs:
             _addr = int(_addr_s, 16)
+            if _addr in _pool_vas_h and _ginfo.get('name') not in _forced_names:
+                _ann_skipped += 1
+                continue
             _ann_key = ('0x%08X' % _addr).lower()  # [KEYCASE 20261123] 注解键规范小写, 查找侧归一(大写键查找=迁移前旧病, 41文件归一后全断链实录)
             _ann_entry = _ann_data.get(_ann_key, {})
             if _ann_entry.get('type') in ('skip', 'exclude') \
@@ -6292,6 +6331,8 @@ def generate_globals_cpp():
     # [#357] 全局≡成员视图：地址落 owner 范围且偏移命中成员 ⇒ 存储归成员，不建独立对象
     def _should_skip_global(addr, name, typ, ann_info):
         _a = addr if isinstance(addr, int) else int(str(addr), 16)
+        if _a in _literal_pool_vas() and name not in _forced_names:
+            return True
         if _a in _decomposed_global_addrs():
             return True
         # [导入引擎接口族 2026-11-19] IAT 槽=dllimport 成员调用的链接器产物,
