@@ -1,0 +1,956 @@
+{
+ "generated_at": "2026-12-11T09:11:39",
+ "task": "tsk_01M9H46GA3DP6YYA22617Z",
+ "on": {
+  "census_generated_at": "2026-12-11T08:12:21",
+  "s2": "231/231 ok",
+  "own_fail": 0,
+  "sum_errors": 0,
+  "check": "0 new errors, 8 warnings — PASS",
+  "check_log_line": "/tmp/check669.log:166",
+  "globals_counter": 3089,
+  "globals_json_entries": 2467
+ },
+ "off": {
+  "status": "done",
+  "tree": "/tmp/t663",
+  "env": "PAL3_NO_FORCED_GLOBALS=1",
+  "s2": "190/231 ok",
+  "own_fail": 0,
+  "imported_only": 41,
+  "log": "/tmp/t663_off669.log:336",
+  "asc_undeclared": 0,
+  "stru_undeclared": 0,
+  "c2065_total": 134,
+  "note": "OFF 下 134 条 C2065 全为其他 forced 全局（off_/dword_ 等）；本卡 76 asc_ 与 7 stru_ 均无未声明"
+ },
+ "asc": [
+  {
+   "name": "asc_5C9190",
+   "va": "0x5c9190",
+   "n": 5,
+   "text": "    ",
+   "use_count": 6,
+   "uses": [
+    "CameraCtrl.cpp:2246",
+    "CameraCtrl.cpp:2262",
+    "CameraCtrl.cpp:2315",
+    "CameraCtrl.cpp:2340",
+    "CameraCtrl.cpp:2363"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D41EC",
+   "va": "0x5d41ec",
+   "n": 2,
+   "text": "\\",
+   "use_count": 3,
+   "uses": [
+    "TextureLib.cpp:548",
+    "free_functions.cpp:9290",
+    "sg_emitter.cpp:40"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8938",
+   "va": "0x5d8938",
+   "n": 3,
+   "text": "MP",
+   "use_count": 2,
+   "uses": [
+    "CCBRoleState.cpp:2204",
+    "CCBUICtrl.cpp:1540"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D893C",
+   "va": "0x5d893c",
+   "n": 3,
+   "text": "GP",
+   "use_count": 2,
+   "uses": [
+    "CCBRoleState.cpp:2202",
+    "CCBUICtrl.cpp:1537"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8940",
+   "va": "0x5d8940",
+   "n": 3,
+   "text": "HP",
+   "use_count": 2,
+   "uses": [
+    "CCBRoleState.cpp:2200",
+    "CCBUICtrl.cpp:1534"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8944",
+   "va": "0x5d8944",
+   "n": 2,
+   "text": "V",
+   "use_count": 1,
+   "uses": [
+    "CCBRoleState.cpp:2197"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8948",
+   "va": "0x5d8948",
+   "n": 5,
+   "text": "ROLE",
+   "use_count": 1,
+   "uses": [
+    "CCBRoleState.cpp:2193"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D89F0",
+   "va": "0x5d89f0",
+   "n": 5,
+   "text": "Type",
+   "use_count": 1,
+   "uses": [
+    "free_functions.cpp:5752"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D89F8",
+   "va": "0x5d89f8",
+   "n": 5,
+   "text": "Boss",
+   "use_count": 2,
+   "uses": [
+    "free_functions.cpp:5748",
+    "free_functions.cpp:5762"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8B80",
+   "va": "0x5d8b80",
+   "n": 2,
+   "text": "x",
+   "use_count": 7,
+   "uses": [
+    "CCBStage.cpp:6203",
+    "CCBStageCam.cpp:1664",
+    "CCBStageScene.cpp:1378",
+    "CCBStageScene.cpp:1420",
+    "CCBStageScene.cpp:1434"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8E20",
+   "va": "0x5d8e20",
+   "n": 14,
+   "text": "??????/??????",
+   "use_count": 2,
+   "uses": [
+    "CCBRoleState.cpp:3447",
+    "CCBRoleState.cpp:9922"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8E30",
+   "va": "0x5d8e30",
+   "n": 12,
+   "text": "?????/?????",
+   "use_count": 2,
+   "uses": [
+    "CCBRoleState.cpp:3449",
+    "CCBRoleState.cpp:9924"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8E3C",
+   "va": "0x5d8e3c",
+   "n": 10,
+   "text": "????/????",
+   "use_count": 2,
+   "uses": [
+    "CCBRoleState.cpp:3453",
+    "CCBRoleState.cpp:9928"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8E48",
+   "va": "0x5d8e48",
+   "n": 8,
+   "text": "???/???",
+   "use_count": 2,
+   "uses": [
+    "CCBRoleState.cpp:3458",
+    "CCBRoleState.cpp:9933"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8EB0",
+   "va": "0x5d8eb0",
+   "n": 6,
+   "text": "wd018",
+   "use_count": 3,
+   "uses": [
+    "CCBRoleState.cpp:4773",
+    "CCBRoleState.cpp:4778",
+    "CCBRoleState.cpp:4783"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8EB8",
+   "va": "0x5d8eb8",
+   "n": 6,
+   "text": "wd017",
+   "use_count": 3,
+   "uses": [
+    "CCBRoleState.cpp:4758",
+    "CCBRoleState.cpp:4763",
+    "CCBRoleState.cpp:4768"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8EC0",
+   "va": "0x5d8ec0",
+   "n": 6,
+   "text": "wd019",
+   "use_count": 1,
+   "uses": [
+    "CCBRoleState.cpp:4754"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8F28",
+   "va": "0x5d8f28",
+   "n": 6,
+   "text": "wd020",
+   "use_count": 1,
+   "uses": [
+    "CCBRoleState.cpp:7639"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8F30",
+   "va": "0x5d8f30",
+   "n": 6,
+   "text": "wd004",
+   "use_count": 1,
+   "uses": [
+    "CCBRoleState.cpp:7682"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8F38",
+   "va": "0x5d8f38",
+   "n": 6,
+   "text": "wd015",
+   "use_count": 1,
+   "uses": [
+    "CCBRoleState.cpp:7576"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8F40",
+   "va": "0x5d8f40",
+   "n": 6,
+   "text": "wd014",
+   "use_count": 1,
+   "uses": [
+    "CCBRoleState.cpp:7558"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8F48",
+   "va": "0x5d8f48",
+   "n": 6,
+   "text": "wd013",
+   "use_count": 1,
+   "uses": [
+    "CCBRoleState.cpp:7551"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8F50",
+   "va": "0x5d8f50",
+   "n": 6,
+   "text": "wd016",
+   "use_count": 1,
+   "uses": [
+    "CCBRoleState.cpp:7544"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8F58",
+   "va": "0x5d8f58",
+   "n": 6,
+   "text": "wd011",
+   "use_count": 1,
+   "uses": [
+    "CCBRoleState.cpp:7534"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8F60",
+   "va": "0x5d8f60",
+   "n": 6,
+   "text": "wd012",
+   "use_count": 1,
+   "uses": [
+    "CCBRoleState.cpp:7526"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8F68",
+   "va": "0x5d8f68",
+   "n": 6,
+   "text": "wd010",
+   "use_count": 1,
+   "uses": [
+    "CCBRoleState.cpp:7517"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8F70",
+   "va": "0x5d8f70",
+   "n": 6,
+   "text": "wd009",
+   "use_count": 1,
+   "uses": [
+    "CCBRoleState.cpp:7506"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8F78",
+   "va": "0x5d8f78",
+   "n": 6,
+   "text": "wd008",
+   "use_count": 1,
+   "uses": [
+    "CCBRoleState.cpp:7499"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8F80",
+   "va": "0x5d8f80",
+   "n": 6,
+   "text": "wd007",
+   "use_count": 1,
+   "uses": [
+    "CCBRoleState.cpp:7492"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8F88",
+   "va": "0x5d8f88",
+   "n": 6,
+   "text": "wd022",
+   "use_count": 1,
+   "uses": [
+    "CCBRoleState.cpp:7484"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8F90",
+   "va": "0x5d8f90",
+   "n": 6,
+   "text": "wd021",
+   "use_count": 1,
+   "uses": [
+    "CCBRoleState.cpp:7472"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5D8F98",
+   "va": "0x5d8f98",
+   "n": 6,
+   "text": "wd005",
+   "use_count": 1,
+   "uses": [
+    "CCBRoleState.cpp:7424"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DBFB0",
+   "va": "0x5dbfb0",
+   "n": 30,
+   "text": "cbscene\\fivelineup_center.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBStageScene.cpp:395"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DBFD0",
+   "va": "0x5dbfd0",
+   "n": 23,
+   "text": "cbscene\\fivelineup.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBStageScene.cpp:380"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DC254",
+   "va": "0x5dc254",
+   "n": 11,
+   "text": "Shadow.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBStageShadow.cpp:56"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DEA3C",
+   "va": "0x5dea3c",
+   "n": 39,
+   "text": "ui\\combat\\state\\specstate\\immunity.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:933"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DEA64",
+   "va": "0x5dea64",
+   "n": 37,
+   "text": "ui\\combat\\state\\specstate\\hermit.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:918"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DEA8C",
+   "va": "0x5dea8c",
+   "n": 36,
+   "text": "ui\\combat\\state\\specstate\\bound.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:903"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DEAB0",
+   "va": "0x5deab0",
+   "n": 35,
+   "text": "ui\\combat\\state\\specstate\\wall.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:888"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DEAD4",
+   "va": "0x5dead4",
+   "n": 37,
+   "text": "ui\\combat\\state\\specstate\\mirror.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:873"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DEAFC",
+   "va": "0x5deafc",
+   "n": 34,
+   "text": "ui\\combat\\state\\specstate\\mad.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:858"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DEB20",
+   "va": "0x5deb20",
+   "n": 36,
+   "text": "ui\\combat\\state\\specstate\\chaos.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:856"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DEB44",
+   "va": "0x5deb44",
+   "n": 36,
+   "text": "ui\\combat\\state\\specstate\\sleep.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:854"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DEB68",
+   "va": "0x5deb68",
+   "n": 37,
+   "text": "ui\\combat\\state\\specstate\\forbid.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:852"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DEB90",
+   "va": "0x5deb90",
+   "n": 36,
+   "text": "ui\\combat\\state\\specstate\\blank.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:850"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DEBB4",
+   "va": "0x5debb4",
+   "n": 37,
+   "text": "ui\\combat\\state\\specstate\\stable.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:848"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DEBDC",
+   "va": "0x5debdc",
+   "n": 38,
+   "text": "ui\\combat\\state\\specstate\\luckdec.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:833"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DEC04",
+   "va": "0x5dec04",
+   "n": 38,
+   "text": "ui\\combat\\state\\specstate\\luckinc.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:831"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DEC2C",
+   "va": "0x5dec2c",
+   "n": 39,
+   "text": "ui\\combat\\state\\specstate\\speeddec.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:816"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DEC54",
+   "va": "0x5dec54",
+   "n": 39,
+   "text": "ui\\combat\\state\\specstate\\speedinc.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:814"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DEC7C",
+   "va": "0x5dec7c",
+   "n": 41,
+   "text": "ui\\combat\\state\\specstate\\defencedec.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:799"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DECA8",
+   "va": "0x5deca8",
+   "n": 41,
+   "text": "ui\\combat\\state\\specstate\\defenceinc.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:797"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DECD4",
+   "va": "0x5decd4",
+   "n": 40,
+   "text": "ui\\combat\\state\\specstate\\attackdec.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:782"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DECFC",
+   "va": "0x5decfc",
+   "n": 40,
+   "text": "ui\\combat\\state\\specstate\\attackinc.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:780"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DEF18",
+   "va": "0x5def18",
+   "n": 43,
+   "text": "ui\\combat\\control\\SkillList\\SkillPanel.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBControlWindow.cpp:246"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DEF44",
+   "va": "0x5def44",
+   "n": 43,
+   "text": "ui\\combat\\control\\MagicList\\MagicPanel.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUICtrl.cpp:3370"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DEF70",
+   "va": "0x5def70",
+   "n": 41,
+   "text": "ui\\combat\\control\\ItemList\\ItemPanel.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUICtrl.cpp:3162"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DF320",
+   "va": "0x5df320",
+   "n": 38,
+   "text": "ui\\combat\\result\\panel\\doublelvup.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:1276"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DF348",
+   "va": "0x5df348",
+   "n": 37,
+   "text": "ui\\combat\\result\\panel\\earthlvup.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:1262"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DF370",
+   "va": "0x5df370",
+   "n": 36,
+   "text": "ui\\combat\\result\\panel\\firelvup.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:1248"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DF394",
+   "va": "0x5df394",
+   "n": 37,
+   "text": "ui\\combat\\result\\panel\\waterlvup.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:1234"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DF3BC",
+   "va": "0x5df3bc",
+   "n": 39,
+   "text": "ui\\combat\\result\\panel\\thunderlvup.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:1220"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DF3E4",
+   "va": "0x5df3e4",
+   "n": 36,
+   "text": "ui\\combat\\result\\panel\\windlvup.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:1206"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DF408",
+   "va": "0x5df408",
+   "n": 35,
+   "text": "ui\\combat\\result\\panel\\getitem.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:1290"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DF42C",
+   "va": "0x5df42c",
+   "n": 35,
+   "text": "ui\\combat\\result\\panel\\levelup.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBUI.cpp:1192"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DF450",
+   "va": "0x5df450",
+   "n": 35,
+   "text": "ui\\combat\\result\\face\\HP-GP-MP.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBSkillWindow.cpp:246"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DF59C",
+   "va": "0x5df59c",
+   "n": 29,
+   "text": "ui\\combat\\control\\Protect\\ok",
+   "use_count": 1,
+   "uses": [
+    "CCBMagicWindow.cpp:283"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DF6AC",
+   "va": "0x5df6ac",
+   "n": 33,
+   "text": "ui\\combat\\control\\Protect\\zixuan",
+   "use_count": 1,
+   "uses": [
+    "CCBMagicWindow.cpp:273"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DF6D0",
+   "va": "0x5df6d0",
+   "n": 34,
+   "text": "ui\\combat\\control\\Protect\\longkui",
+   "use_count": 1,
+   "uses": [
+    "CCBMagicWindow.cpp:262"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DF6F4",
+   "va": "0x5df6f4",
+   "n": 34,
+   "text": "ui\\combat\\control\\Protect\\xuejian",
+   "use_count": 1,
+   "uses": [
+    "CCBMagicWindow.cpp:251"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DF718",
+   "va": "0x5df718",
+   "n": 35,
+   "text": "ui\\combat\\control\\Protect\\back.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBMagicWindow.cpp:166"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5DF73C",
+   "va": "0x5df73c",
+   "n": 34,
+   "text": "ui\\combat\\control\\lineup\\back.tga",
+   "use_count": 1,
+   "uses": [
+    "CCBParabolaWindow.cpp:91"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5E2A38",
+   "va": "0x5e2a38",
+   "n": 2,
+   "text": "*",
+   "use_count": 4,
+   "uses": [
+    "PalScript.cpp:6299",
+    "PalScript.cpp:6366",
+    "PalScript.cpp:6433",
+    "PalScript.cpp:6500"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5E2A3C",
+   "va": "0x5e2a3c",
+   "n": 2,
+   "text": "&",
+   "use_count": 4,
+   "uses": [
+    "PalScript.cpp:6122",
+    "PalScript.cpp:6165",
+    "PalScript.cpp:6208",
+    "PalScript.cpp:6251"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5E9090",
+   "va": "0x5e9090",
+   "n": 9,
+   "text": "        ",
+   "use_count": 1,
+   "uses": [
+    "CCBUICtrl.cpp:3627"
+   ],
+   "landing": "char[N]"
+  },
+  {
+   "name": "asc_5F9D04",
+   "va": "0x5f9d04",
+   "n": 8,
+   "text": "       ",
+   "use_count": 1,
+   "uses": [
+    "RoleSystem.cpp:9213"
+   ],
+   "landing": "char[N]"
+  }
+ ],
+ "stru": [
+  {
+   "name": "stru_C0A360",
+   "va": "0x00c0a360",
+   "old_type": "RoleSystem",
+   "landing": "unchanged",
+   "evidence": "9 处 stru_C0A360.m_animStateU..."
+  },
+  {
+   "name": "stru_17A7B90",
+   "va": "0x0017a7b90",
+   "old_type": "int",
+   "landing": "gbVec3D",
+   "evidence": "*(&stru_17A7B90+2)=1065353216; (gbVec3D*)&stru_17A7B90"
+  },
+  {
+   "name": "stru_17A7BA0",
+   "va": "0x0017a7ba0",
+   "old_type": "int",
+   "landing": "gbVec3D",
+   "evidence": "*(_QWORD*)&stru_17A7BA0=0x3F80000000000000LL"
+  },
+  {
+   "name": "stru_17A7BB0",
+   "va": "0x0017a7bb0",
+   "old_type": "int",
+   "landing": "gbVec3D",
+   "evidence": "*(_QWORD*)&stru_17A7BB0=1065353216"
+  },
+  {
+   "name": "stru_17AB828",
+   "va": "0x0017ab828",
+   "old_type": "int",
+   "landing": "gbMatrix4",
+   "evidence": "gbMatrix4::gbMatrix4((gbMatrix4*)&stru_17AB828)"
+  },
+  {
+   "name": "stru_17B3EB0",
+   "va": "0x0017b3eb0",
+   "old_type": "int",
+   "landing": "PtrArray",
+   "evidence": "Array::ClearBoth((PtrArray*)&stru_17B3EB0)"
+  },
+  {
+   "name": "stru_17B3ED8",
+   "va": "0x0017b3ed8",
+   "old_type": "int",
+   "landing": "CScreenModeNode",
+   "evidence": "CScreenModeNode((CScreenModeNode*)&stru_17B3ED8)"
+  },
+  {
+   "name": "(card 8th stru_)",
+   "va": null,
+   "old_type": null,
+   "landing": "unproven:not_found",
+   "evidence": "absent in globals.json and ida_structs._globals"
+  }
+ ],
+ "notes": [
+  "asc_ 76 全部为串首（VA 前一字节 NUL），无中段伪名",
+  "stu_ 实际 7 条，卡面第 8 条不存在",
+  "globals.cpp 定义数不下降：导出层 char[] 与 forced 合成驱动，删条目不影响；下沉需 literal_pool.json（写域外）"
+ ]
+}
