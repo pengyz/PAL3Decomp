@@ -665,60 +665,6 @@ def rewrite_explicit_this_call(cls, method, args_text, sig):
     return '((%s *)%s)->%s(%s)' % (cls, obj, method, rest)
 
 
-def _fix_explicit_this_calls(code, sig_lookup=None):
-    """扫描并改写显式 this 的类限定调用（`sig_lookup(Cls, M) -> sig|None`）。
-
-    ⚠️⚠️ **尚未接线（已实现 + 19 项单测，但不被 run() 调用）** —— 2026-09-21 实测：
-    安全闸所需的"形参数"若取自 `store.method_sigs`（**decomp 侧**签名），与
-    **生成头（注解侧）声明**会不一致 ⇒ 两类独立误伤（真实样本见 tests/）：
-
-    * ① `A->Cls::M(explicit_this, args)`：对象是**前缀**，首实参不是 this
-      ⇒ 改写后成双解引用链 `A->((Cls *)B)->M(...)`，`CCBSystem.cpp` 35→102 条错；
-    * ② **函数定义头** `BOOL Cls::CreateObj(3 参)`：decomp 侧记 2 参 ⇒ 被改写成
-      `BOOL ((Cls *)CCBUI **ppUI)->CreateObj(...)` ⇒ C2199/C2143/C2447。
-
-    ① 已由下方 `CHAIN` 守卫修掉；② 的根治前提是**元数取自注解声明**（编译器实际读的那份）
-    —— 正是"先验证消费者实际读哪份声明"这条纪律的又一实例。
-    实测净效应（带①的守卫）：C2660 **0**、总错误 2150→2152 ⇒ 发布门禁拦下，故不接线。
-    """
-    if sig_lookup is None:
-        def sig_lookup(c, m):
-            return store.method_sigs.get('%s::%s' % (c, m))
-    pat = re.compile(r'\b([A-Za-z_]\w*)::([A-Za-z_]\w*)\s*\(')
-    CHAIN = ('>', '.', ':')          # `->` / `.` / `::` 之后 ⇒ 对象是前缀，不改写
-    out, i = [], 0
-    while True:
-        m = pat.search(code, i)
-        if not m:
-            out.append(code[i:])
-            break
-        j = m.end()                                  # 位于 '(' 之后
-        depth, k = 1, j
-        while k < len(code) and depth:
-            if code[k] == '(':
-                depth += 1
-            elif code[k] == ')':
-                depth -= 1
-            k += 1
-        if depth:                                    # 括号不配平 ⇒ 不碰
-            out.append(code[i:])
-            break
-        prev = code[i:m.start()].rstrip()            # 只看本段内、紧邻的非空字符
-        if prev and prev[-1] in CHAIN:
-            out.append(code[i:m.end()])
-            i = m.end()
-            continue
-        args_text = code[j:k - 1]
-        repl = rewrite_explicit_this_call(m.group(1), m.group(2), args_text,
-                                          sig_lookup(m.group(1), m.group(2)))
-        if repl is None:
-            out.append(code[i:m.end()])
-            i = m.end()
-        else:
-            out.append(code[i:m.start()])
-            out.append(repl)
-            i = k
-    return ''.join(out)
 
 
 # ============================================================
@@ -2884,9 +2830,6 @@ def _p19_decl_aware_new_cast(code):
 _PTR_ARITH_RE = None  # 停用
 
 
-def _fix_ptr_arith_precedence(code):
-    """已停用（对抗审核 F1 BLOCKER：语义破坏器）。"""
-    return code
 
 
 def _fix_operator_new_cast(code):
@@ -3120,32 +3063,6 @@ def _fix_590_batch(code, ctx=None):
         code = '\n'.join(out)
     return code
 
-def _fix_609_class_tu(code):
-    """[#609] 五个类 TU 的通用可修形态：缺 label 的 goto、operator 断名、PMF 比较、void* 与 int 比较、类名当算术 cast。"""
-    import os as _os, re as _re
-    if _os.environ.get('PAL3_DISABLE_609_CLASSTU') == '1':
-        return code
-    # 1) operator 断名：::operator)- / + / * / = / [] 等
-    code = _re.sub(r'::operator\)([-+*/=%!<>&|^])', r'::operator\1', code)
-    code = _re.sub(r'::operator\)([-+*/=%!<>&|^])', r'::operator\1', code)
-    # 2) PMF 与 cdecl 函数指针比较：右侧 Cls::Method 未取位面
-    _lines = []
-    for _ln in code.split('\n'):
-        if ('(*' in _ln and ')' in _ln) and (' != ' in _ln or ' == ' in _ln) and '::' in _ln:
-            _ln = _re.sub(r'([!=]=)\s*([A-Za-z_]\w*)::([A-Za-z_]\w*)', r'\1 _PmfToInt(\2::\3)', _ln)
-        if ('(void *)' in _ln) and (' != ' in _ln or ' == ' in _ln):
-            _ln = _ln.replace('(void *)', '(int)(void *)', 1)
-        _ln = _re.sub(r'\(\(([A-Za-z_]\w*)\)\(', '((' if False else r'((', _ln)
-        _lines.append(_ln)
-    code = '\n'.join(_lines)
-    # 4) 类名当算术 cast：float 外再套 (Class) → 去掉类 cast
-    code = _re.sub(r'\(float\)\(\(([A-Za-z_]\w*)\)\(', r'(float)((', code)
-    # 5) 缺 label 的 goto（decomp 目标在函数外）：改 return 0 保证编译且不跳错
-    _labels = set(_re.findall(r'^\s*(LABEL_\w+):', code, _re.M))
-    for _m in set(_re.findall(r'goto (LABEL_\w+);', code)):
-        if _m not in _labels:
-            code = _re.sub(r'\bgoto %s;' % _m, 'return 0;', code)
-    return code
 
 _RE_614_NVAL_INT = re.compile(r'(?m)^(\s*)int\s+(nVal\d+)\s*;([^\n]*P-A5[^\n]*)$')
 
@@ -3733,11 +3650,7 @@ def _run_inner(code, ctx):
     code = _fix_static_method_calls(code)
     code = _fix_zero_param_calls(code)
 
-    # ⚠️ `_fix_explicit_this_calls` **已实现但故意不接线**（2026-09-21 实测后撤下）：
-    # 它的安全闸依赖"形参数"，而 `store.method_sigs` 是 **decomp 侧**签名，
-    # 与**生成头（注解侧）声明**实测**会不一致** ⇒ 两处独立误伤：
-    #   ① `A->Cls::M(explicit_this, args)`（对象是前缀）被当成"缺 this"
-    #      ⇒ 双解引用链，单文件 35→102 条错；
+    # `_fix_explicit_this_calls` 已于 2026-12-12 退役（#682：全仓零生产调用，删除）。
     #   ② **函数定义头** `BOOL Cls::CreateObj(3 参)` 因 decomp 侧记 2 参而被改写成
     #      `BOOL ((Cls *)CCBUI **ppUI)->CreateObj(...)` ⇒ C2199/C2143/C2447。
     # 链式守卫已修 ①；② 的根治前提是**元数取自注解声明**（编译器实际读的那份），
@@ -3763,8 +3676,7 @@ def _run_inner(code, ctx):
     # ulong* → uint* cast fix
     code = _fix_ulong_uint_cast(code)
 
-    # [指针算术优先级修 2026-11-01] 已停用（对抗审核 F1 BLOCKER）
-    # code = _fix_ptr_arith_precedence(code)
+    # [指针算术优先级修] 已于 2026-12-12 退役（#682：零生产调用，删除）
 
     # operator new return value cast (MSVC6 requires explicit void* → T*)
     code = _fix_operator_new_cast(code)

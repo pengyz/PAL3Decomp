@@ -1,0 +1,697 @@
+{
+ "generated_at": "2026-12-12T04:20:00",
+ "source": "data/status/fixup_full_audit.json",
+ "count": 115,
+ "rows": [
+  {
+   "rule": "fix_void_ptr_arith_cast",
+   "category": "hexrays_inherent",
+   "evidence": "pipeline/gen/ast_transform.py:824 calls=2 dead=False envs=- trigger=rule :: 是：refs=2",
+   "action": "keep"
+  },
+  {
+   "rule": "fix_macro_safe_decl",
+   "category": "unproven",
+   "evidence": "pipeline/gen/ast_transform.py:867 calls=0 dead=True envs=- trigger=rule :: 否：refs=0",
+   "action": "delete"
+  },
+  {
+   "rule": "fix_winqapi_fnptr_casts",
+   "category": "hexrays_inherent",
+   "evidence": "pipeline/gen/ast_transform.py:1033 calls=2 dead=False envs=- trigger=rule :: 是：refs=2",
+   "action": "keep"
+  },
+  {
+   "rule": "fix_fnptr_qualified_call",
+   "category": "hexrays_inherent",
+   "evidence": "pipeline/gen/ast_transform.py:1041 calls=2 dead=False envs=- trigger=rule :: 是：refs=2",
+   "action": "keep"
+  },
+  {
+   "rule": "fix_arg_type_casts",
+   "category": "hexrays_inherent",
+   "evidence": "pipeline/gen/ast_transform.py:1098 calls=2 dead=False envs=- trigger=rule :: 是：refs=2",
+   "action": "keep"
+  },
+  {
+   "rule": "fix_struct_value_casts",
+   "category": "hexrays_inherent",
+   "evidence": "pipeline/gen/ast_transform.py:1389 calls=2 dead=False envs=- trigger=rule :: 是：refs=2",
+   "action": "keep"
+  },
+  {
+   "rule": "fix_ref_arg_calls",
+   "category": "unproven",
+   "evidence": "pipeline/gen/ast_transform.py:1468 calls=0 dead=True envs=- trigger=rule :: 否：refs=0",
+   "action": "delete"
+  },
+  {
+   "rule": "_fix_single_ref_arg",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/ref_params.py:257 calls=2 dead=False envs=- trigger=rule :: 是：refs=2",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_ref_params",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/ref_params.py:387 calls=2 dead=False envs=- trigger=rule :: 是：refs=2",
+   "action": "keep"
+  },
+  {
+   "rule": "_merge_forced_refs",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/emit_headers.py:5228 calls=1 dead=False envs=- trigger=branch :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_setvariant_enum_or",
+   "category": "hexrays_inherent",
+   "evidence": "pipeline/gen/stages/stage4_substitution.py:554 calls=2 dead=False envs=- trigger=rule :: 是：refs=2",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_sdtor_calls",
+   "category": "platform_abi",
+   "evidence": "pipeline/gen/stages/stage4_substitution.py:563 calls=2 dead=False envs=- trigger=body :: 是：refs=2",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_lobyte_return",
+   "category": "hexrays_inherent",
+   "evidence": "pipeline/gen/stages/stage4_substitution.py:578 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_ptr_to_ulong_assigns",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage4_substitution.py:616 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_member_assign_forms",
+   "category": "plan_owner_gap",
+   "evidence": "pipeline/gen/stages/stage4_substitution.py:627 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "back_to_annotation"
+  },
+  {
+   "rule": "_fix_member_fn_callbacks",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage4_substitution.py:1251 calls=2 dead=False envs=- trigger=rule :: 是：refs=2",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_declared_arg_casts",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage4_substitution.py:2500 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_call_arg_casts",
+   "category": "idb_type_gap",
+   "evidence": "pipeline/gen/stages/stage4_substitution.py:2511 calls=1 dead=False envs=- trigger=rule :: decomp 实参类型与目标声明不符，按 allowlist 逐函数补 cast；触发行是 `_load_declared_arg_casts()` 的调用。",
+   "action": "back_to_idb"
+  },
+  {
+   "rule": "_fix_base_qualified_access",
+   "category": "plan_owner_gap",
+   "evidence": "pipeline/gen/stages/stage4_substitution.py:2760 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "back_to_annotation"
+  },
+  {
+   "rule": "_fix_asm_float_constants",
+   "category": "hexrays_inherent",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:403 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_asm_data_labels",
+   "category": "hexrays_inherent",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:438 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_asm_hex_ambiguity",
+   "category": "hexrays_inherent",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:445 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_zero_param_calls",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:488 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_static_method_calls",
+   "category": "platform_abi",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:507 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_explicit_this_calls",
+   "category": "unproven",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:668 calls=0 dead=True envs=- trigger=rule :: 否：refs=0",
+   "action": "delete"
+  },
+  {
+   "rule": "_fix_register_this_alias",
+   "category": "platform_abi",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:728 calls=2 dead=False envs=- trigger=rule :: 是：refs=2",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_line_dword_slots",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:1067 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_line_dword_store_ptr",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:1122 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_line_implicit_conv_assign",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:1201 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_line_deref_slot_ptr_assign",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:1269 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_line_hex_base_subscript",
+   "category": "hexrays_inherent",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:1294 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_line_literal_subscript",
+   "category": "hexrays_inherent",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:1310 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_line_int_to_ptr_assign",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:1343 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_line_obj_to_int_cast",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:1367 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_line_plain_var_assign",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:1416 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_float_literal_form",
+   "category": "hexrays_inherent",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:1601 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_singleton_byvalue_decls",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:1662 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_line_addr_of_member_call",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:1697 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_line_pmf_compare_bits",
+   "category": "hexrays_inherent",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:1727 calls=1 dead=False envs=PAL3_DISABLE_519_PMFCMP trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_line_this_compare_bits",
+   "category": "hexrays_inherent",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:1766 calls=1 dead=False envs=PAL3_DISABLE_519_THISCMP trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_line_pmf_int_cast",
+   "category": "platform_abi",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:1783 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_line_enum_const_assign",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:1912 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_line_enum_rhs_cast",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:1932 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_line_uint_minus_ptr",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:1965 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_ptrarray_member_arith",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:1998 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_line_assign_type_families",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:2098 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_line_double_ptr_cast",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:2121 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_line_self_ctor_extra_args",
+   "category": "platform_abi",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:2136 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_line_todo_member_call",
+   "category": "plan_owner_gap",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:2148 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "back_to_annotation"
+  },
+  {
+   "rule": "_fix_ptr_misc_families",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:2163 calls=1 dead=False envs=PAL3_DISABLE_411_MISC trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_ptr_int_compare",
+   "category": "hexrays_inherent",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:2190 calls=1 dead=False envs=PAL3_DISABLE_411_PTRCMP trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_uchar_arg_to_char",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:2226 calls=1 dead=False envs=PAL3_DISABLE_411_CHARARG trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_coerce_macro",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:2246 calls=1 dead=False envs=PAL3_DISABLE_411_COERCE trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_597_rules",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:2254 calls=1 dead=False envs=PAL3_DISABLE_597_FLOATPTR,PAL3_DISABLE_597_PTRADD,PAL3_DISABLE_597_PTRTRIPLE,PAL3_DISABLE_597_RULES,PAL3_DISABLE_597_STRUCT0 trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_stale_pointer_lvar",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:2365 calls=1 dead=False envs=PAL3_DISABLE_408_STALE_LVAR trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_typed_fnptr_args",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:2406 calls=2 dead=False envs=PAL3_DISABLE_429_FNPTR trigger=rule :: 是：refs=2",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_561_dword_member_addr_impl",
+   "category": "platform_abi",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:2533 calls=2 dead=False envs=- trigger=rule :: 是：refs=2",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_c2664_named_calls_impl",
+   "category": "platform_abi",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:2542 calls=2 dead=False envs=PAL3_DISABLE_444_C2664,PAL3_DISABLE_504_C2664 trigger=rule :: 是：refs=2",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_561_dword_member_addr",
+   "category": "platform_abi",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:2607 calls=1 dead=False envs=PAL3_DISABLE_628_PLUGINS trigger=branch :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_c2664_named_calls",
+   "category": "platform_abi",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:2633 calls=1 dead=False envs=PAL3_DISABLE_628_PLUGINS trigger=branch :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_typed_fnptr_calls",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:2644 calls=1 dead=False envs=PAL3_DISABLE_504_FNPTR trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_c2440_casts",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:2718 calls=1 dead=False envs=PAL3_DISABLE_324,PAL3_DISABLE_333,PAL3_DISABLE_338,PAL3_DISABLE_402,PAL3_ENABLE_INT16 trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_line_qualified_call_receiver",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:2797 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_line_dword_signed_compare",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:2816 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_ulong_uint_cast",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:2827 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_ptr_arith_precedence",
+   "category": "unproven",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:2887 calls=0 dead=True envs=- trigger=body :: 否：refs=0",
+   "action": "delete"
+  },
+  {
+   "rule": "_fix_operator_new_cast",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:2892 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_declare_leaked_nval_locals",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:3008 calls=1 dead=False envs=PAL3_DISABLE_528_NVAL_LOCAL trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_574_absolute_memory",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:3061 calls=1 dead=False envs=PAL3_DISABLE_574_ABS,PAL3_ENABLE_574_ABS trigger=rule :: 条件：默认关",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_590_batch",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:3073 calls=1 dead=False envs=PAL3_DISABLE_590_BATCH trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_609_class_tu",
+   "category": "unproven",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:3123 calls=0 dead=True envs=PAL3_DISABLE_609_CLASSTU trigger=rule :: 否：refs=0",
+   "action": "delete"
+  },
+  {
+   "rule": "_fix_614_nval_ptr",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:3153 calls=1 dead=False envs=PAL3_DISABLE_614_NVAL trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_614_pmf",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:3169 calls=1 dead=False envs=PAL3_DISABLE_614_PMF trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_617_com_value_locals",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:3197 calls=1 dead=False envs=PAL3_DISABLE_617_COMVAL trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_618_free_artifacts",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:3216 calls=1 dead=False envs=PAL3_DISABLE_618_FREEART trigger=rule :: free_functions 的地址编码 thunk 名/无类定义限定调用/伪 hook 形参是 Hex-Rays 文本产物，需按 VA 改成直接调用。",
+   "action": "keep"
+  },
+  {
+   "rule": "fix_bool_eq_ptr_cast",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:4180 calls=1 dead=False envs=PAL3_DISABLE_483_BOOL_PTRCAST trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "fix_directinput_int_ptr_args",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:4197 calls=1 dead=False envs=PAL3_DISABLE_485_DINPUT_INTPTR trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "fix_pal3_unit_families",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:4209 calls=1 dead=False envs=PAL3_DISABLE_488_PAL3FAM trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "fix_reg_write_and_literal_subscripts",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:4251 calls=1 dead=False envs=PAL3_DISABLE_482_LITERAL_BASE_SUB,PAL3_DISABLE_482_REG_WRITE_SUB trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "fix_reg_subscript_reads",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:4268 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "fix_reg_deref_forms",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:4281 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_raw_newline_in_strings",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:4530 calls=1 dead=False envs=PAL3_ENABLE_435_STRNL trigger=rule :: 条件：默认关",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_c2440_ulong_slots",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:4556 calls=1 dead=False envs=PAL3_ENABLE_435_ULONGSLOT trigger=rule :: 条件：默认关",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_c2440_ptr_from_int",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:4584 calls=1 dead=False envs=PAL3_ENABLE_435_PTRINT2 trigger=rule :: 条件：默认关",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_ptr_int_compare_families",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:4608 calls=1 dead=False envs=PAL3_DISABLE_433_PTRINT trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_c2440_ptr_to_ulong",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:4674 calls=1 dead=False envs=PAL3_DISABLE_436_PTR2UL,PAL3_DISABLE_441_PTR2UL trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_c2440_numeric_to_ptr",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:4711 calls=1 dead=False envs=PAL3_DISABLE_436_NUM2PTR trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_c2440_fnptr_name_cast",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:4749 calls=1 dead=False envs=PAL3_DISABLE_436_FNPTRADDR trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_c2440_deref_to_ptr",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:4772 calls=1 dead=False envs=PAL3_DISABLE_436_DEREFPTR trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_c2440_cast_float_lvalue_ptr",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:4800 calls=1 dead=False envs=PAL3_DISABLE_436_FLOATPTR trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_c2440_int_cast_before_ptr",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:4819 calls=1 dead=False envs=PAL3_DISABLE_436_INTPTR trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_c2440_fnptr_pmf_address",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:4839 calls=1 dead=False envs=PAL3_DISABLE_436_PMFADDR trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_c2440_fnptr_member",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:4866 calls=1 dead=False envs=PAL3_DISABLE_441_BITCAST trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_c2440_scalar_from_ptr",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:4915 calls=1 dead=False envs=PAL3_DISABLE_441_BITCAST trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_c2440_ptr_recast",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:4942 calls=1 dead=False envs=PAL3_DISABLE_441_BITCAST trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_c2440_charptr_elem",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:4971 calls=1 dead=False envs=PAL3_DISABLE_441_BITCAST trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_c494_addr_of_ptr_cast",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:4993 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_c494_voidpp_assign",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:5001 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_early_return_inversion",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:5020 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_c2059_noarg_call",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:5059 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_c2440_batch531",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:5066 calls=1 dead=False envs=PAL3_DISABLE_531_BATCH trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_572_overloaded_pmf",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:5129 calls=1 dead=False envs=PAL3_ENABLE_572_PMF trigger=rule :: 条件：默认关",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_531_explicit_this_calls",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:5161 calls=1 dead=False envs=PAL3_DISABLE_531_THISARG trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_568_enum_incr",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:5240 calls=1 dead=False envs=PAL3_DISABLE_568_ENUMINC trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_568_ptr_store_to_char",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:5275 calls=1 dead=False envs=PAL3_ENABLE_568_PTRSTORE trigger=rule :: 条件：默认关",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_568_deref_array_elem",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:5337 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_637_asm_operand_decls",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:5351 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_637_jumpout_return",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:5375 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_637_unknown_libname",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:5389 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_637_member_zero_subscript",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:5410 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_639_cleanup",
+   "category": "idb_type_gap",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:5482 calls=1 dead=False envs=PAL3_DISABLE_639_CLEANUP trigger=rule :: 六单元收尾的 LONG*→int*、operator 形 PMF、类 cast、FogParam.type→mode、skip 名→VA 映射。",
+   "action": "back_to_idb"
+  },
+  {
+   "rule": "_fix_641_cleanup",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:5507 calls=1 dead=False envs=PAL3_DISABLE_641_ART trigger=rule :: 三单元 Hex-Rays 未定型产物：pmf 局部按整数中转、((int)this)-> 成员调用、三间接 fnptr 实参、_PmfToInt 引用多剥 *。",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_581_overload_and_fnptr",
+   "category": "idb_type_gap",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:5645 calls=1 dead=False envs=- trigger=rule :: `_PmfToInt(&CCBSystem::PassCmdToThread)` 重载取址歧义，需套具体 PMF 类型并同步 fnptr 声明。",
+   "action": "back_to_idb"
+  },
+  {
+   "rule": "_fix_c2440_mfp_void_cast",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:5675 calls=1 dead=False envs=- trigger=rule :: 是：refs=1",
+   "action": "keep"
+  },
+  {
+   "rule": "_fix_561_buckets",
+   "category": "codegen_syntax",
+   "evidence": "pipeline/gen/stages/stage5_fixup.py:5693 calls=1 dead=False envs=PAL3_DISABLE_561_BUCKETS,PAL3_DISABLE_561_WEAK,PAL3_ENABLE_561_ENUM trigger=rule :: 是：refs=1",
+   "action": "keep"
+  }
+ ]
+}

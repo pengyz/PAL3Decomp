@@ -864,25 +864,6 @@ def is_valid_identifier(name):
     return name not in CPP_KEYWORDS
 
 
-def fix_macro_safe_decl(code):
-    """宏规避形修（TDD 3 测）：`int (Name)(...)` → `int Name_(...)`（宏安全后缀）。
-    Win32 宏（CreateDialog 型）规避形 `int (Name)(...)` 语法错（C2629）——后缀形替代。"""
-    try:
-        masked = _mask_strings_comments(code)
-    except Exception:
-        masked = code
-    pat = re.compile(r'\b(?:int|void|bool|char|float|double|[\w:]+\s*\*?)\s*\((\w+)\)\s*\(')
-    edits = []
-    for m in pat.finditer(masked):
-        name = code[m.start(1):m.end(1)]
-        if 'x' * 3 in masked[m.start():m.end()] and 'x' * 3 not in code[m.start():m.end()]:
-            continue
-        rep = m.group(0).replace('(%s)' % name, '%s_' % name)
-        edits.append((m.start(), m.end(), rep))
-    out = code
-    for s, e, rep in reversed(edits):
-        out = out[:s] + rep + out[e:]
-    return out
 
 
 # [F-CG#23 2026-10-15] Win32 import 族 fnptr cast 补 __stdcall：
@@ -1441,7 +1422,7 @@ def fix_struct_value_casts(code, struct_member_names, cls=None, base_map=None):
 
 
 def build_ref_arg_context(cls_member_names, var_types):
-    """批 16 构造器（复核四反例防线）：fix_ref_arg_calls 的 struct_value_exprs 构造。
+    """批 16 构造器（复核四反例防线）：ref 参数 struct_value_exprs 构造。
     集 = **成员名**（struct_value 成员）+ **裸 lvar 名**（kind=value 且 base 为类/结构体型）。
     四反例防线实证（复核 Q1）：`this`/指针变量/字面量/数组名 不入集。
     类型判别：标识符形 base（**含小写起首**——gbVec3D/gbTexture 真实类名形）排除标量表。"""
@@ -1465,74 +1446,6 @@ def build_ref_arg_context(cls_member_names, var_types):
     return exprs
 
 
-def fix_ref_arg_calls(code, sig_params, struct_value_exprs):
-    """批 15 返工（复核 B-1/B-2）：实参位丢 & 补全。
-    **纯插入式**（B-1：重建式回写泄掩码毁字符串注释）：掩码仅定位——`&` 以**偏移插入点**
-    落原文（天然不重叠 ⇒ B-2 嵌套拼接错位根治），逆序应用。
-    等价前提：签名形参 T&/T* 且实参为已知结构体值表达式（alts 全匹）⇒ 取址。
-    保守：已取址/值形形参/嵌套实参/数字字面量/**元数不符** 不动；解引用/铸解引用形为
-    显式非目标（val_pat 拒）。残余风险：同名多签名撞车（'Rotate' 4 真签名）——
-    ptr 位重合时侥幸、不重合时漏修（保守向）。"""
-    if not sig_params or not struct_value_exprs:
-        return code
-    try:
-        masked = _mask_strings_comments(code)
-    except Exception:
-        return code                     # 掩码不可用=不动（E-1 纪律——禁静默降级）
-    alts = '^(?:%s)$' % '|'.join(re.escape(x) for x in sorted(struct_value_exprs, key=len, reverse=True))
-    alts_re = re.compile(alts)
-    val_pat = re.compile(r'^(?:this|[\w\)\]]+)(?:\s*(?:->|\.)\s*\w+)*(?:\s*\[[^\]]*\])?$')
-    inserts = []                        # (offset) 纯插入——不重建
-    for fn, ptypes in sig_params.items():
-        # 【N1 修正（批 16 复核）】仅 **`T*` 指针参**补 &——`T&` 引用参 lvalue 直绑
-        # 不需 &（且 &-临时量非法）；C2664 `to 'T *'` 真相=临时量绑非 const 引用失败。
-        ptr_idx = {i for i, t in enumerate(ptypes)
-                   if isinstance(t, str) and t.rstrip().endswith('*')}
-        if not ptr_idx:
-            continue
-        call_pat = re.compile(r'(?<!\w)' + re.escape(fn) + r'\s*\(')
-        for m in call_pat.finditer(masked):
-            start = m.end()
-            depth, spans, cur_start, i = 1, [], start, start
-            while i < len(masked) and depth:
-                ch = masked[i]
-                if ch == '(':
-                    depth += 1
-                elif ch == ')':
-                    depth -= 1
-                    if depth == 0:
-                        break
-                elif ch == ',' and depth == 1:
-                    spans.append((cur_start, i))
-                    cur_start = i + 1
-                    i += 1
-                    continue
-                i += 1
-            if depth != 0:
-                continue
-            spans.append((cur_start, i))
-            if len(spans) != len(ptypes):
-                continue                # 元数门（复核修件3）
-            for k, (a, b) in enumerate(spans):
-                if k not in ptr_idx:
-                    continue
-                ast = masked[a:b].strip()
-                if not ast or ast.startswith('&'):
-                    continue
-                if re.match(r'^(?:0[xX][0-9a-fA-F]+|\d+(?:\.\d+)?)[uUlLfF]*$', ast):
-                    continue            # 数字字面量（&0.5f 非法——复核实证）
-                if not val_pat.match(ast):
-                    continue
-                # alts 全匹：全表达式（裸 lvar）或**末段**（成员链——`this->m_v` 的 m_v）
-                last = re.sub(r'\s*\[[^\]]*\]\s*$', '', ast.split('->')[-1].split('.')[-1]).strip()
-                if not (alts_re.match(ast) or alts_re.match(last)):
-                    continue
-                ins_off = a + (len(masked[a:b]) - len(masked[a:b].lstrip()))
-                inserts.append(ins_off)
-    out = code
-    for off in sorted(set(inserts), reverse=True):
-        out = out[:off] + '&' + out[off:]
-    return out
 
 
 def _parse_sig_arity(sig):
