@@ -5129,6 +5129,22 @@ def _keep_anonymous(m):
                                    (t.startswith('_inline_') or '::$' in t))
 
 
+def _strip_off_const_env(globs):
+    """[#677 2026-12-11] env 开关：PAL3_NO_OFF_CONST=1 时把 off_* 全局的
+    "const " 前缀剥掉（回退本批 const 化），其它类型不动。"""
+    if os.environ.get('PAL3_NO_OFF_CONST') != '1':
+        return
+    for _g in (globs or {}).values():
+        if not isinstance(_g, dict):
+            continue
+        if not str(_g.get('name', '')).startswith('off_'):
+            continue
+        for _k in ('type', 'orig_type'):
+            _t = _g.get(_k)
+            if isinstance(_t, str) and _t.startswith('const '):
+                _g[_k] = _t[len('const '):]
+
+
 def _prefix_type(name):
     """Type for IDA-convention data names (used when resurrecting silenced
     globals the decompiler still references)."""
@@ -5195,10 +5211,15 @@ def _ann_global_type_map(data):
     其次非 skip 的 `type`；skip 无 orig_type ⇒ 不入表（回退名字启发）。
     """
     out = {}
+    # [#677 2026-12-11] env 开关只影响全局 const 前缀（off_* 的 const 化回退），
+    # 不影响其它类型：PAL3_NO_OFF_CONST=1 时把 off_* 条目的 "const T" 剥成 "T"。
+    _no_off_const = os.environ.get('PAL3_NO_OFF_CONST') == '1'
     for _a, _e in (data or {}).items():
         if not isinstance(_e, dict):
             continue
         _t = _e.get('orig_type') or _e.get('type')
+        if _no_off_const and _t and _t.startswith('const ') and str(_e.get('name', '')).startswith('off_'):
+            _t = _t[len('const '):]
         if _t and _t not in ('skip', 'exclude'):
             try:
                 out[int(_a, 16)] = _t
@@ -5454,6 +5475,7 @@ def generate_globals():
     except Exception:
         _ref_names = set()
     globs = _export_globs if _skip_merge else _merge_globals(_export_globs, _ann_globs, _ref_names)
+    _strip_off_const_env(globs)
     try:
         # [574] 只对「decomp/树里有 sizeof(Name) 使用」的全局保留有界数组，避免 C2117 字符串字面量；env PAL3_ENABLE_574_ABS=1
         if os.environ.get('PAL3_ENABLE_574_ABS') != '1':
@@ -6299,6 +6321,7 @@ def generate_globals_cpp():
 
     _is_data = _get_ida_structs()
     _glbs = _is_data.get('_globals', {})
+    _strip_off_const_env(_glbs)
     if not _glbs:
         return
 
