@@ -63,7 +63,15 @@ def _try_literal_address(name):
     else:
         return None
     if any(sa == va for _sn, sa in store.skip_globals.items()):
-        return '0x%X' % va
+        # [#676] 返回带类型的地址常量，而不是裸整数：decomp 里
+        # `*(&dword_X + i)` 若替换成 `*(0xVA + i)` 是非法 C（C2100），
+        # 需要 `*((int *)0xVA + i)`。前缀→元素类型一一对应。
+        _ty = {
+            'dword_': 'int *', 'byte_': 'unsigned char *', 'word_': 'unsigned short *',
+            'off_': 'void **', 'flt_': 'float *', 'unk_': 'int *',
+            'stru_': 'void *', 'asc_': 'char *',
+        }.get(prefix, 'int *')
+        return '(%s)0x%X' % (_ty, va)
     return None
 
 

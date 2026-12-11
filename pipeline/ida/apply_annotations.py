@@ -4175,26 +4175,58 @@ def apply_annotations():
         _entries = _ann.get('entries') or {}
         if not _entries:
             return
+        _til = ida_typeinf.get_idati()
+        # [#676] 可选分批白名单：PAL3_LITPOOL_APPLY=0x5C9190,0x5D8EB0
+        # [#676] 默认不跑池 apply（保守）：PAL3_LITPOOL_APPLY 未设/空 = 全跳过；
+        #   PAL3_LITPOOL_APPLY=* = 全池；逗号分隔 VA = 白名单。
+        _only = set()
+        _only_raw = os.environ.get('PAL3_LITPOOL_APPLY', '').strip()
+        if _only_raw == '*':
+            _only = None
+        elif _only_raw:
+            try:
+                _only = set(int(_x, 16) for _x in _only_raw.split(',') if _x.strip())
+            except ValueError:
+                _only = set()
         _ok, _skip = 0, 0
         for _addr_s, _info in _entries.items():
             try:
                 _va = int(_addr_s, 16)
             except ValueError:
                 _skip += 1; continue
+            if _only is not None and _va not in _only:
+                _skip += 1; continue
             _typ = _info.get('type', 'char[4]')
             _tif = ida_typeinf.tinfo_t()
             _decl = _typ + ';'
             try:
-                if not ida_typeinf.parse_decl(_tif, til, _decl, ida_typeinf.PT_SIL):
+                # [#676] 本 IDA 构建 parse_decl 成功时返回 ''(falsy)，失败返回 None/0；
+                # 旧代码 `if not parse_decl(...)` 把成功也当失败 ⇒ 全量 skip。
+                ida_typeinf.parse_decl(_tif, _til, _decl, ida_typeinf.PT_SIL)
+                if _tif.empty():
                     _skip += 1; continue
             except Exception:
                 _skip += 1; continue
             ida_typeinf.apply_tinfo(_va, _tif, ida_typeinf.TINFO_DEFINITE)
             if _typ.startswith('char'):
                 import re as _re_sz
+                import ida_nalt as _ida_nalt
                 _m_sz = _re_sz.match(r'char\[(\d+)\]', _typ)
                 _sz = int(_m_sz.group(1)) if _m_sz else 4
-                ida_bytes.create_strlit(_va, _sz, ida_nalt.STRTYPE_C)
+                # [#676] 只有「可打印 NUL 结尾」的真字符串才 create_strlit；
+                # 二进制/表数据若标 strlit，Hex-Rays 会把符号渲染成裸地址 0xVA，
+                # 生成器得到 `*(0x56B3C8+v)` → C2100 illegal indirection（实测）。
+                _raw = ida_bytes.get_bytes(_va, _sz) or b''
+                _is_text = (len(_raw) == _sz and _raw[:1] and _raw.endswith(b'\x00')
+                            and all((0x20 <= _b < 0x7f) or _b in (9, 10, 13) for _b in _raw[:-1]))
+                if _is_text:
+                    ida_bytes.create_strlit(_va, _sz, _ida_nalt.STRTYPE_C)
+                else:
+                    try:
+                        if ida_bytes.is_strlit(ida_bytes.get_flags(_va)):
+                            ida_bytes.clr_flags(_va, ida_bytes.FF_STRLIT)
+                    except Exception:
+                        pass
             _ok += 1
         log("[lit-pool] literal pool types: ok=%d skip=%d (total=%d)" % (_ok, _skip, len(_entries)))
 
