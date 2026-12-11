@@ -1,0 +1,261 @@
+{
+ "meta": {
+  "generated_at": "2026-12-11T11:12:00+08:00",
+  "population": 21,
+  "source": "data/status/link_unresolved_attribution.json 的 never_emitted 48 条，排除 md_bucket=A_inherited_slot_redecl 27 条",
+  "landable": 0,
+  "blocked": 21,
+  "blocked_by_layer": {
+   "entry": 10,
+   "icf": 2,
+   "export": 1,
+   "signature": 4,
+   "plan": 3,
+   "codegen": 1
+  },
+  "landable_worklist": [],
+  "rerun": "python3 - <<PY ... filter never_emitted and md_bucket != A_inherited_slot_redecl ... print(len(rows))"
+ },
+ "rows": [
+  {
+   "va": "0x004D4A28",
+   "name": "??0UIWnd@@QAE@XZ",
+   "unit": "pal3/src/UI/UIWnd.cpp",
+   "bucket": "never_emitted",
+   "evidence": "function_identity：0x4D4A28 不是入口，是 CEffShock 0x4D49F0 +0x38（size 186）体内",
+   "verdict": "blocked",
+   "layer": "entry",
+   "owner": "导出/入口过滤（洞渊）",
+   "action": "不能补独立条目；若确需符号，先重导/重新定界到 CEffShock 入口"
+  },
+  {
+   "va": "0x00535120",
+   "name": "?Update@UICursor@@QAEXXZ",
+   "unit": "pal3/src/UI/UICursor.cpp",
+   "bucket": "never_emitted",
+   "evidence": "同址两个 link 符号；canonical Update 为 `?Update@UICursor@@QAEHN@Z`（double），decomp UICursor_Updatedouble_00535120",
+   "verdict": "blocked",
+   "layer": "icf",
+   "owner": "注解/别名（洞渊）",
+   "action": "保留 canonical，第二符号标 alias；不建第二个体"
+  },
+  {
+   "va": "0x0044DEF0",
+   "name": "??1PalScriptWaitObj@@UAE@XZ",
+   "unit": "pal3/src/Misc/PalScriptWaitObj.cpp",
+   "bucket": "never_emitted",
+   "evidence": "0x44DEF0 是 0x44DEEC `call ds:0x56A14C` 的第 4 个字节（0x56），非指令边界/非入口",
+   "verdict": "blocked",
+   "layer": "entry",
+   "owner": "导出/入口过滤（洞渊）",
+   "action": "不能补条目；重定位符号或重导到真实入口"
+  },
+  {
+   "va": "0x0043BBB0",
+   "name": "?BBB0@UIFrameWnd@@QAEXXZ",
+   "unit": "pal3/src/Misc/UIFrameWnd.cpp",
+   "bucket": "never_emitted",
+   "evidence": "入口有体形 `mov [ecx],0x56ACB8; jmp 0x445B40`；当前无 decomp 文件（triage=relocate 但实际导出缺），methods 0x43BBB0 已存在",
+   "verdict": "blocked",
+   "layer": "export",
+   "owner": "导出/反编译（洞渊）",
+   "action": "重导/恢复 0x43BBB0 的 decomp；否则不能改注解发射体"
+  },
+  {
+   "va": "0x004B74C4",
+   "name": "??0UIButton@@QAE@XZ",
+   "unit": "pal3/src/Misc/UIButton.cpp",
+   "bucket": "never_emitted",
+   "evidence": "位于 UI3DModelNode ctor 0x4B74A0 +0x24（size 67）体内",
+   "verdict": "blocked",
+   "layer": "entry",
+   "owner": "导出/入口过滤（洞渊）",
+   "action": "不能补条目；符号重定位到真实 ctor"
+  },
+  {
+   "va": "0x004ED894",
+   "name": "??0UISceneMap@@QAE@XZ",
+   "unit": "pal3/src/Misc/UISceneMap.cpp",
+   "bucket": "never_emitted",
+   "evidence": "位于 CCBRoleState 0x4ED870 +0x24（size 77）体内",
+   "verdict": "blocked",
+   "layer": "entry",
+   "owner": "导出/入口过滤（洞渊）",
+   "action": "不能补条目；符号重定位到真实 ctor"
+  },
+  {
+   "va": "0x004DD004",
+   "name": "??0UICoverFrm@@QAE@XZ",
+   "unit": "pal3/src/Misc/UICoverFrm.cpp",
+   "bucket": "never_emitted",
+   "evidence": "位于 CCBRoleState 0x4DCF80 +0x84（size 889）体内",
+   "verdict": "blocked",
+   "layer": "entry",
+   "owner": "导出/入口过滤（洞渊）",
+   "action": "不能补条目；符号重定位到真实 ctor"
+  },
+  {
+   "va": "0x004D0BD0",
+   "name": "?Update@CEffModel@@UAEHH@Z",
+   "unit": "pal3/src/Effect/CEffModel.cpp",
+   "bucket": "never_emitted",
+   "evidence": "有 decomp `CEffModel_UpdateDurationint_004d0bd0`，但 methods name=`UpdateDuration`、sig=`void(int)`；link 期望 `Update(int)` 返回 int",
+   "verdict": "blocked",
+   "layer": "signature",
+   "owner": "签名/注解（拆骨+洞渊）",
+   "action": "先证 vtable 槽与体签名；改 name=Update、sig_model.return=int 前不能直接落"
+  },
+  {
+   "va": "0x005407B4",
+   "name": "??0JusticeBookUI@@QAE@XZ",
+   "unit": "pal3/src/Misc/JusticeBookUI.cpp",
+   "bucket": "never_emitted",
+   "evidence": "位于 TextureLibDataBase 0x5407A0 +0x14（size 311）体内",
+   "verdict": "blocked",
+   "layer": "entry",
+   "owner": "导出/入口过滤（洞渊）",
+   "action": "不能补条目；符号重定位到真实 ctor"
+  },
+  {
+   "va": "0x0051B670",
+   "name": "?Create@CCBUICtrl@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+   "unit": "pal3/src/Misc/CCBUICtrl.cpp",
+   "bucket": "never_emitted",
+   "evidence": "有 decomp `CCBUICtrl_CreateButtonsint_0051b670`，methods name=`CreateButtons` 仅 1 个 int 参数；link 期望 `Create(int,tagRECT*,UIWnd*)`",
+   "verdict": "blocked",
+   "layer": "signature",
+   "owner": "签名/注解（拆骨+洞渊）",
+   "action": "先证重载/槽；改 name=Create + 三参签名前不能直接落"
+  },
+  {
+   "va": "0x00452570",
+   "name": "?_nearby_452570@UITitle_BBTY@@QAEXXZ",
+   "unit": "pal3/src/Misc/UITitle_BBTY.cpp",
+   "bucket": "never_emitted",
+   "evidence": "入口 0x452570 size 15：全局浮点初始化桩（fld 0x56B1B8/fadd/fstp 0xDC25B8/ret）；plan exclude/declaration_only/compiler_global_init_stub",
+   "verdict": "blocked",
+   "layer": "plan",
+   "owner": "plan（洞渊）",
+   "action": "改 plan decision 才可发射；当前语义名/归属未证，不能直接落"
+  },
+  {
+   "va": "0x004E99D4",
+   "name": "??0UILoadingFrm@@QAE@XZ",
+   "unit": "pal3/src/Misc/UILoadingFrm.cpp",
+   "bucket": "never_emitted",
+   "evidence": "位于 CCBStageCam 0x4E9950 +0x84（size 287）体内",
+   "verdict": "blocked",
+   "layer": "entry",
+   "owner": "导出/入口过滤（洞渊）",
+   "action": "不能补条目；符号重定位到真实 ctor"
+  },
+  {
+   "va": "0x00535120",
+   "name": "?Update@UICursor@@QAEHN@Z",
+   "unit": "pal3/src/UI/UICursor.cpp",
+   "bucket": "never_emitted",
+   "evidence": "同址两个 link 符号；canonical 已存在，decomp UICursor_Updatedouble_00535120",
+   "verdict": "blocked",
+   "layer": "icf",
+   "owner": "注解/别名（洞渊）",
+   "action": "保留 canonical，第二符号标 alias；不建第二个体"
+  },
+  {
+   "va": "0x004F0644",
+   "name": "??0UITitle_ArcSave@@QAE@XZ",
+   "unit": "pal3/src/Misc/UITitle_ArcSave.cpp",
+   "bucket": "never_emitted",
+   "evidence": "位于 CCBRoleState 0x4F0640 +0x4（size 116）体内",
+   "verdict": "blocked",
+   "layer": "entry",
+   "owner": "导出/入口过滤（洞渊）",
+   "action": "不能补条目；符号重定位到真实 ctor"
+  },
+  {
+   "va": "0x004ED514",
+   "name": "??0UISceneFrm@@QAE@XZ",
+   "unit": "pal3/src/Misc/UISceneFrm.cpp",
+   "bucket": "never_emitted",
+   "evidence": "位于 CCBRoleState 0x4ED250 +0x2C4（size 1069）体内",
+   "verdict": "blocked",
+   "layer": "entry",
+   "owner": "导出/入口过滤（洞渊）",
+   "action": "不能补条目；符号重定位到真实 ctor"
+  },
+  {
+   "va": "0x004426B0",
+   "name": "?Create@UIPushButton@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+   "unit": "pal3/src/Misc/UIPushButton.cpp",
+   "bucket": "never_emitted",
+   "evidence": "有 decomp `UIPushButton_CreateFromTemplatevoid_int_004426b0`，methods name=`CreateFromTemplate` 2 参；link 期望 `Create(int,tagRECT*,UIWnd*)`",
+   "verdict": "blocked",
+   "layer": "signature",
+   "owner": "签名/注解（拆骨+洞渊）",
+   "action": "先证槽/重载；改 name=Create + 三参签名前不能直接落"
+  },
+  {
+   "va": "0x004530C0",
+   "name": "?_init_4530c0@SceneObj@@QAEXPBD@Z",
+   "unit": "pal3/src/Scene/SceneObj.cpp",
+   "bucket": "never_emitted",
+   "evidence": "入口 0x4530C0 size 289；methods 已有 `_init_4530c0`；plan exclude/declaration_only/awaiting_signature",
+   "verdict": "blocked",
+   "layer": "plan",
+   "owner": "plan/签名（洞渊）",
+   "action": "改 plan 或补签名证据；当前不发射"
+  },
+  {
+   "va": "0x0053C440",
+   "name": "?Create@gbBinkVideo@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+   "unit": "pal3/src/Misc/gbBinkVideo.cpp",
+   "bucket": "never_emitted",
+   "evidence": "有 decomp `gbBinkVideo_CreateDeviceint_int_int_int_0053c440`，methods name=`CreateDevice` 4 个 int；link 期望 `Create(int,tagRECT*,UIWnd*)`",
+   "verdict": "blocked",
+   "layer": "signature",
+   "owner": "签名/注解（拆骨+洞渊）",
+   "action": "先证槽/重载；改 name=Create + 三参签名前不能直接落"
+  },
+  {
+   "va": "0x00507824",
+   "name": "??0EquipUI@@QAE@XZ",
+   "unit": "pal3/src/UI/EquipUI.cpp",
+   "bucket": "never_emitted",
+   "evidence": "0x507824 是 0x50781E `mov dword [esp+0x48],0` 的立即数字节（+6），非指令边界",
+   "verdict": "blocked",
+   "layer": "entry",
+   "owner": "导出/入口过滤（洞渊）",
+   "action": "不能补条目；符号重定位到真实 ctor"
+  },
+  {
+   "va": "0x004867F0",
+   "name": "?InitChildPanels@RenderTarget@@QAEHXZ",
+   "unit": "pal3/src/Render/RenderTarget.cpp",
+   "bucket": "never_emitted",
+   "evidence": "入口 0x4867F0 size 1262；体写 vtable 0x56C590、+0xC75C 子对象、+0xD1C 40×0x4A8 数组，远超 RenderTarget binary_size=200；plan exclude/COMPILER_PRODUCT",
+   "verdict": "blocked",
+   "layer": "plan",
+   "owner": "plan/归属（洞渊）",
+   "action": "先定 owner/size 再改 plan；不能按 RenderTarget 方法发射"
+  },
+  {
+   "va": "0x004B6C80",
+   "name": "??1RenderTarget3@@UAE@XZ",
+   "unit": "pal3/src/Render/RenderTarget3.cpp",
+   "bucket": "never_emitted",
+   "evidence": "入口 0x4B6C80 有 methods `~RenderTarget3` 与头声明，但 pal3/src/Render/RenderTarget3.cpp 无定义（当前 grep 0）",
+   "verdict": "blocked",
+   "layer": "codegen",
+   "owner": "生成器/注解（白砚+洞渊）",
+   "action": "定位 dtor 为何未发射；补定义前不能只改注解"
+  }
+ ],
+ "landable_worklist": [],
+ "blocked_summary": {
+  "entry": 10,
+  "icf": 2,
+  "export": 1,
+  "signature": 4,
+  "plan": 3,
+  "codegen": 1
+ }
+}

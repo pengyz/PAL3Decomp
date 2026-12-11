@@ -1,0 +1,719 @@
+{
+ "meta": {
+  "generated_at": "2026-12-10T19:20:54",
+  "source": "data/status/fixup_full_audit.json + docs/audit/2026-12-10-fixup-admissibility.md",
+  "status_values": [
+   "idb_gap_demo",
+   "annotation_demo",
+   "keep_unproven",
+   "unknown"
+  ],
+  "counts": {
+   "idb_gap_demo": 3,
+   "annotation_demo": 0,
+   "keep_unproven": 2,
+   "unknown": 110
+  },
+  "total": 115,
+  "note": "unknown 不阻断门禁；keep_unproven 必须带 unproven_reason+demo_ref"
+ },
+ "rows": [
+  {
+   "name": "fix_void_ptr_arith_cast",
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 824,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "fix_macro_safe_decl",
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 867,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "fix_winqapi_fnptr_casts",
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 1033,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "fix_fnptr_qualified_call",
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 1041,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "fix_arg_type_casts",
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 1098,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "fix_struct_value_casts",
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 1389,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "fix_ref_arg_calls",
+   "file": "pipeline/gen/ast_transform.py",
+   "line": 1468,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_single_ref_arg",
+   "file": "pipeline/gen/ref_params.py",
+   "line": 257,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_ref_params",
+   "file": "pipeline/gen/ref_params.py",
+   "line": 387,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_merge_forced_refs",
+   "file": "pipeline/gen/stages/emit_headers.py",
+   "line": 5228,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_setvariant_enum_or",
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 554,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_sdtor_calls",
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 563,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_lobyte_return",
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 578,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_ptr_to_ulong_assigns",
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 616,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_member_assign_forms",
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 627,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_member_fn_callbacks",
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 1251,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_declared_arg_casts",
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 2500,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_call_arg_casts",
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 2511,
+   "proof_status": "idb_gap_demo",
+   "demo_ref": "docs/audit/2026-12-10-fixup-admissibility.md §3 / fixup_full_audit.json _fix_call_arg_casts"
+  },
+  {
+   "name": "_fix_base_qualified_access",
+   "file": "pipeline/gen/stages/stage4_substitution.py",
+   "line": 2760,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_asm_float_constants",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 403,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_asm_data_labels",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 438,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_asm_hex_ambiguity",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 445,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_zero_param_calls",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 488,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_static_method_calls",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 507,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_explicit_this_calls",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 668,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_register_this_alias",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 728,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_line_dword_slots",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1067,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_line_dword_store_ptr",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1122,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_line_implicit_conv_assign",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1201,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_line_deref_slot_ptr_assign",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1269,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_line_hex_base_subscript",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1294,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_line_literal_subscript",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1310,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_line_int_to_ptr_assign",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1343,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_line_obj_to_int_cast",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1367,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_line_plain_var_assign",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1416,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_float_literal_form",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1601,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_singleton_byvalue_decls",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1662,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_line_addr_of_member_call",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1697,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_line_pmf_compare_bits",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1727,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_line_this_compare_bits",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1766,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_line_pmf_int_cast",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1783,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_line_enum_const_assign",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1912,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_line_enum_rhs_cast",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1932,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_line_uint_minus_ptr",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1965,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_ptrarray_member_arith",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 1998,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_line_assign_type_families",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2098,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_line_double_ptr_cast",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2121,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_line_self_ctor_extra_args",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2136,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_line_todo_member_call",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2148,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_ptr_misc_families",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2163,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_ptr_int_compare",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2190,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_uchar_arg_to_char",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2226,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_coerce_macro",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2246,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_597_rules",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2254,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_stale_pointer_lvar",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2365,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_typed_fnptr_args",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2406,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_561_dword_member_addr_impl",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2533,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_c2664_named_calls_impl",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2542,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_561_dword_member_addr",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2607,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_c2664_named_calls",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2633,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_typed_fnptr_calls",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2644,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_c2440_casts",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2718,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_line_qualified_call_receiver",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2797,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_line_dword_signed_compare",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2816,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_ulong_uint_cast",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2827,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_ptr_arith_precedence",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2887,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_operator_new_cast",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 2892,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_declare_leaked_nval_locals",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 3008,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_574_absolute_memory",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 3061,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_590_batch",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 3073,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_609_class_tu",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 3123,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_614_nval_ptr",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 3153,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_614_pmf",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 3169,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_617_com_value_locals",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 3197,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_618_free_artifacts",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 3216,
+   "unproven_reason": "VA 编码伪名/伪 hook 形参，注解层无对应载体；hexrays_inherent 的 IDA SDK 行号待补",
+   "demo_ref": "docs/audit/2026-12-10-fixup-necessity.md §1 行4",
+   "proof_status": "keep_unproven"
+  },
+  {
+   "name": "fix_bool_eq_ptr_cast",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4180,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "fix_directinput_int_ptr_args",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4197,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "fix_pal3_unit_families",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4209,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "fix_reg_write_and_literal_subscripts",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4251,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "fix_reg_subscript_reads",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4268,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "fix_reg_deref_forms",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4281,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_raw_newline_in_strings",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4530,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_c2440_ulong_slots",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4556,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_c2440_ptr_from_int",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4584,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_ptr_int_compare_families",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4608,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_c2440_ptr_to_ulong",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4674,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_c2440_numeric_to_ptr",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4711,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_c2440_fnptr_name_cast",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4749,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_c2440_deref_to_ptr",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4772,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_c2440_cast_float_lvalue_ptr",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4800,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_c2440_int_cast_before_ptr",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4819,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_c2440_fnptr_pmf_address",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4839,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_c2440_fnptr_member",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4866,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_c2440_scalar_from_ptr",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4915,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_c2440_ptr_recast",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4942,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_c2440_charptr_elem",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4971,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_c494_addr_of_ptr_cast",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 4993,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_c494_voidpp_assign",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5001,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_early_return_inversion",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5020,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_c2059_noarg_call",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5059,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_c2440_batch531",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5066,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_572_overloaded_pmf",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5129,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_531_explicit_this_calls",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5161,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_568_enum_incr",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5240,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_568_ptr_store_to_char",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5275,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_568_deref_array_elem",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5337,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_637_asm_operand_decls",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5351,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_637_jumpout_return",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5375,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_637_unknown_libname",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5389,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_637_member_zero_subscript",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5410,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_639_cleanup",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5482,
+   "proof_status": "idb_gap_demo",
+   "demo_ref": "docs/audit/2026-12-10-fixup-admissibility.md §3 / fixup_full_audit.json _fix_639_cleanup"
+  },
+  {
+   "name": "_fix_641_cleanup",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5507,
+   "unproven_reason": "逐行位面/间接调用文本修，只消 C 错，注解无法表达这些生成契约",
+   "demo_ref": "docs/audit/2026-12-10-fixup-necessity.md §1 行3",
+   "proof_status": "keep_unproven"
+  },
+  {
+   "name": "_fix_581_overload_and_fnptr",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5645,
+   "proof_status": "idb_gap_demo",
+   "demo_ref": "docs/audit/2026-12-10-fixup-admissibility.md §3 / fixup_full_audit.json _fix_581_overload_and_fnptr"
+  },
+  {
+   "name": "_fix_c2440_mfp_void_cast",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5675,
+   "proof_status": "unknown"
+  },
+  {
+   "name": "_fix_561_buckets",
+   "file": "pipeline/gen/stages/stage5_fixup.py",
+   "line": 5693,
+   "proof_status": "unknown"
+  }
+ ]
+}

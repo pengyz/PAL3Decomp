@@ -1,0 +1,140 @@
+{
+  "task": "tsk_01M9F7YAK3A6QE9K9JBSEM",
+  "task_number": 651,
+  "generated_at": "2026-12-10T15:55:00+08:00",
+  "scope": "N32 truly_missing / pure_or_abstract 的 A 级证据落地",
+  "baseline": {
+    "n32_total": 361,
+    "source": "data/status/n32_triage.json（#649）",
+    "kinds": {
+      "has_body_elsewhere": 252,
+      "truly_missing": 102,
+      "pure_or_abstract": 7
+    }
+  },
+  "after": {
+    "n32_total_observed": 347,
+    "direct_drop": 1,
+    "unattributed_drop": 13,
+    "attribution_note": "观察到的 361→347 共 −14；本卡只能归因 1 条（CEffMeteor::UpdateFrameAdjustor）。其中 10 条 UI*::OnMessage 是共享树并发 codegen 产物，另有 3 条未逐条归因，均不认领。"
+  },
+  "direct_entries": [
+    {
+      "class": "CEffMeteor",
+      "addr": "0x004cd9f0",
+      "name": "UpdateFrameAdjustor",
+      "action": "remove_method_declaration",
+      "reason": "this 调整 thunk，非源码虚函数；对应二级表槽没有同名 name，删除后该条声明消失",
+      "evidence": {
+        "disasm_file": "data/status/_disasm_cache.txt",
+        "disasm_line": 261908,
+        "bytes": "83 e9 0c e9 c8 e5 ff ff",
+        "body": "sub ecx,0xc; jmp 0x4cbfc0"
+      },
+      "n32_effect": "N32 -1（实测：当前 CEffMeteor.h 无 UpdateFrameAdjustor 声明）"
+    },
+    {
+      "class": "CEffGrid",
+      "addr": "0x004cb350",
+      "name": "dtor_thunk",
+      "action": "remove_method_declaration",
+      "reason": "this 调整 thunk；但 vtable 槽 0x56f914 slot2 仍带名 `_todo_4CB350`，声明由槽发射，删 methods 不减少 N32",
+      "evidence": {
+        "disasm_file": "data/status/_disasm_cache.txt",
+        "disasm_line": 258708,
+        "bytes": "83 e9 0c e9 d8 e2 ff ff",
+        "body": "sub ecx,0xc; jmp 0x4c9630",
+        "vtable": "0x56f914 slot2 name=_todo_4CB350"
+      },
+      "n32_effect": "0（当前 CEffGrid.h:71 仍声明 _todo_4CB350）"
+    },
+    {
+      "class": "CEffGrid",
+      "addr": "0x004cb340",
+      "name": "UpdateFrame_4c9ed0",
+      "action": "remove_method_declaration",
+      "reason": "this 调整 thunk；vtable 槽 0x56f914 slot0 仍按槽名发射",
+      "evidence": {
+        "disasm_file": "data/status/_disasm_cache.txt",
+        "disasm_line": 258698,
+        "bytes": "83 e9 0c e9 88 eb ff ff",
+        "body": "sub ecx,0xc; jmp 0x4c9ed0",
+        "vtable": "0x56f914 slot0"
+      },
+      "n32_effect": "0（当前 CEffGrid.h:69 仍声明 UpdateFrame_4c9ed0）"
+    },
+    {
+      "class": "CEffMeteor",
+      "addr": "0x004cda00",
+      "name": "dtor_thunk",
+      "action": "remove_method_declaration",
+      "reason": "this 调整 thunk；vtable 槽仍带名 `_todo_4CDA00`，声明由槽发射",
+      "evidence": {
+        "disasm_file": "data/status/_disasm_cache.txt",
+        "disasm_line": 261918,
+        "bytes": "83 e9 0c e9 98 da ff ff",
+        "body": "sub ecx,0xc; jmp 0x4cb4a0",
+        "vtable": "二级表槽2 name=_todo_4CDA00"
+      },
+      "n32_effect": "0（当前 CEffMeteor.h:72 仍声明 _todo_4CDA00）"
+    },
+    {
+      "class": "CEffShock",
+      "addr": "0x004d4df0",
+      "name": "dtor_thunk",
+      "action": "remove_method_declaration",
+      "reason": "this 调整 thunk；vtable 槽仍带名 `_todo_4D4DF0`，声明由槽发射",
+      "evidence": {
+        "disasm_file": "data/status/_disasm_cache.txt",
+        "disasm_line": 272024,
+        "bytes": "83 e9 0c e9 38 eb ff ff",
+        "body": "sub ecx,0xc; jmp 0x4d3930",
+        "vtable": "二级表槽2 name=_todo_4D4DF0"
+      },
+      "n32_effect": "0（当前 CEffShock.h:68 仍声明 _todo_4D4DF0）"
+    }
+  ],
+  "not_landed": [
+    {
+      "class": "WeatherEffectNode",
+      "count": 17,
+      "reason": "vtable 0x56a66c 的 17 个槽 0x5420a2..0x5420c0 全是 jmp DWORD PTR ds:IAT 导入转发，不是 C++ 方法体；不能补 methods 冒充定义，也不应删声明破坏接口"
+    },
+    {
+      "class": "ParticleVisNode",
+      "count": 7,
+      "reason": "同族 IAT 转发槽（0x542xxx），不是可发射 C++ 体"
+    },
+    {
+      "class": "CEffSParticle",
+      "method": "v2_slot_1",
+      "reason": "槽值 0x55434f _purecall，A 级纯虚；但 emit_headers 无 pure_virtual/=0 发射路径，只改注解不生效，未动生成器"
+    },
+    {
+      "class": "PAL3VisNode",
+      "method": "_purevi_1",
+      "reason": "槽值 0x55434f，同纯虚；生成器无 =0 发射路径"
+    }
+  ],
+  "verification": {
+    "check": "0 new errors, 8 warnings — PASS",
+    "n32_before": 361,
+    "n32_after_observed": 347,
+    "direct_n32_drop": 1,
+    "apply_export": "tools/run_apply_export_idalib.py RC=0, asm/pal3/ida_structs.json 2026-12-10T14:52:45",
+    "codegen": "最终 census 2026-12-10T15:12:26",
+    "probe_s2": {
+      "total": 231,
+      "ok": 231,
+      "fail_own": 0,
+      "fail_imported_only": 0
+    },
+    "affected_units": [
+      "pal3/src/Effect/CEffGrid.cpp ok",
+      "pal3/src/Effect/CEffMeteor.cpp ok",
+      "pal3/src/Effect/CEffShock.cpp ok"
+    ],
+    "d_check": "PASS",
+    "note": "共享树期间发生并发 codegen；当前盘 N32 读数不稳定。本卡只认 methods 删除直接造成的 1 条，其余 13 条不归因本卡。"
+  }
+}

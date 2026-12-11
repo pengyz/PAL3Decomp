@@ -1,0 +1,6707 @@
+{
+ "meta": {
+  "source": "data/status/pseudo_globals_evidence.json",
+  "task_population": 144,
+  "generated_at": "2026-12-11T03:30:00",
+  "note": "card input pseudo_global_classification.json absent; 144 table_base_ref rows from pseudo_globals_evidence.json",
+  "repro_scripts": {
+   "repro667c.py": "import json,re,collections\nD=json.load(open('data/status/pseudo_globals_evidence.json'))\nrows=[r for r in D['rows'] if r['kind']=='table_base_ref']\nlines=[]; idx={}\nfor l in open('data/status/_disasm_cache.txt',errors='ignore'):\n m=re.match(r'\\s*([0-9A-Fa-f]+):\\t([0-9A-Fa-f ]+)\\t(.*)',l)\n if not m: continue\n addr=int(m.group(1),16); txt=m.group(3).strip(); i=len(lines); lines.append((addr,txt))\n for h in set(re.findall(r'0x([0-9a-fA-F]+)',txt)): idx.setdefault(int(h,16),[]).append(i)\ndef fn_of(f):\n m=re.search(r'_([0-9a-fA-F]{6,8})\\.json$',f); return f'0x{int(m.group(1),16):08x}' if m else None\ndef score(t):\n tl=t.lower()\n if re.search(r'\\[[^\\]]*\\*\\s*[1248]\\s*\\+\\s*0x[0-9a-f]+',tl): return 3\n if re.match(r'(mov|lea)\\b',tl): return 2\n if re.match(r'cmp\\b',tl) and '[' in tl: return 2\n if re.match(r'cmp\\b',tl): return 1\n return 0\ndef choose(hits): return max(hits,key=lambda j:(score(lines[j][1]),-abs(lines[j][0])))\ndef scale_of(t):\n m=re.search(r'\\[[^\\]]*\\*\\s*([1248])\\s*\\+\\s*0x[0-9a-f]+',t.lower()); return int(m.group(1)) if m else None\ndef addr_reg(t):\n m=re.search(r'\\[([a-z]{2,3})\\s*(?:\\*\\s*[1248]\\s*)?\\+\\s*0x[0-9a-f]+\\]',t.lower()); return m.group(1) if m else None\ndef imm_reg(t):\n m=re.match(r'mov\\s+(\\w+),\\s*0x([0-9a-f]+)',t.lower()); return (m.group(1),int(m.group(2),16)) if m else (None,None)\ndef find_add(i,reg):\n for j in range(i,min(len(lines),i+100)):\n  t=lines[j][1].lower()\n  m=re.match(r'add\\s+'+re.escape(reg)+r',\\s*0x([0-9a-f]+)',t)\n  if m: return int(m.group(1),16),j\n  m=re.match(r'lea\\s+'+re.escape(reg)+r',\\s*\\['+re.escape(reg)+r'\\+\\s*0x([0-9a-f]+)\\]',t)\n  if m: return int(m.group(1),16),j\n return None,None\ndef find_bound(i,reg):\n for j in range(i,min(len(lines),i+130)):\n  t=lines[j][1].lower()\n  m=re.match(r'cmp\\s+'+re.escape(reg)+r',\\s*0x([0-9a-f]+)',t)\n  if m: return int(m.group(1),16),j\n return None,None\ndef all_scales(hits):\n s=set()\n for j in hits:\n  v=scale_of(lines[j][1]);\n  if v: s.add(v)\n return sorted(s)\ndef term_of(r):\n for x in r.get('refs',[]):\n  t=x['text']\n  if any(op in t for op in ('<','>','!=','==')) and ('while' in t or 'if' in t or 'for' in t or '[' in t):\n   return {'file':x['file'],'line':x['line'],'text':t}\n return None\nout=[]\nfor r in rows:\n va=int(r['va'],16); hits=idx.get(va,[])\n i=choose(hits) if hits else None; b=lines[i] if i is not None else None\n typ=r.get('type',''); ptr=('*' in typ) or r.get('table_note')=='ptr_table_annotated'\n role='base'; st=None; stidx=None; start=None; count=None\n if b:\n  t=b[1]; sc=scale_of(t)\n  if sc: st=sc; stidx=i\n  elif re.match(r'cmp\\b',t.lower()) and '[' not in t: role='bound_immediate'\n  elif (reg:=imm_reg(t)[0]):\n   basev=imm_reg(t)[1]; s,j=find_add(i,reg)\n   if s:\n    st=s; stidx=j; start=basev\n    n,k=find_bound(j,reg)\n    if n and n>basev: count=(n-basev)//s\n  elif (reg:=addr_reg(t)) and not sc:\n   s,j=find_add(i,reg)\n   if s:\n    st=s; stidx=j; start=None\n    n,k=find_bound(j,reg)\n    if n: count=n//s\n  if role=='bound_immediate':\n   m=re.match(r'cmp\\s+(\\w+),',t.lower()); reg=m.group(1)\n   for j in range(max(0,i-40),i):\n    m=re.match(r'mov\\s+'+re.escape(reg)+r',\\s*0x([0-9a-f]+)',lines[j][1].lower())\n    if m: start=int(m.group(1),16); break\n    if start and start<va and st: count=(va-start)//st\n scales=all_scales(hits)\n bd=[]\n if i is not None:\n  for j in range(max(0,i-25),min(len(lines),i+26)):\n   t=lines[j][1].lower()\n   if re.match(r'cmp\\b',t): bd.append({'addr':f'0x{lines[j][0]:08x}','instruction':lines[j][1]})\n   if len(bd)>=3: break\n term=term_of(r)\n missing=[]\n if not b: missing.append('base_instruction')\n if role=='bound_immediate': missing.append('table_start')\n if not st: missing.append('stride_machine')\n if not count: missing.append('element_count')\n if not term and not bd: missing.append('termination')\n maturity='A' if (b and st and count) else ('B' if (b and st) else 'C')\n out.append({'name':r['name'],'va':r['va'],'type':typ,'table_note':r.get('table_note'),'role':role,\n  'base_user':{'file':r['refs'][0]['file'] if r['refs'] else None,'line':r['refs'][0]['line'] if r['refs'] else None,'function':fn_of(r['refs'][0]['file']) if r['refs'] else None,'ref_text':r['refs'][0]['text'] if r['refs'] else None},\n  'base_evidence': {'addr':f'0x{b[0]:08x}','instruction':b[1]} if b else None,\n  'table_start':f'0x{start:08x}' if start else (r['va'] if role=='base' else None),\n  'stride_evidence': {'addr':f'0x{lines[stidx][0]:08x}','instruction':lines[stidx][1],'element_size':st} if (stidx is not None and st) else None,\n  'bound_evidence': bd,'element_count':count,'termination':term,\n  'maturity':maturity,'missing':missing,'multi_stride_scales':scales if len(scales)>1 else [],\n  'stride_proposed':st if st else (4 if ptr else (4 if any(k in r['name'] for k in ('dword','flt','off_')) else None)),\n  'stride_unproven':not bool(st),'access_refs':r['refs'][:3]})\njson.dump({'meta':{'source':'data/status/pseudo_globals_evidence.json','task_population':144,'generated_at':'2026-12-11T03:30:00','note':'card input pseudo_global_classification.json absent; 144 table_base_ref rows from pseudo_globals_evidence.json'},'rows':out},open('data/status/pseudo_table_stride_evidence.json','w'),ensure_ascii=False,indent=1)\nprint('rows',len(out),'maturity',collections.Counter(x['maturity'] for x in out),'role',collections.Counter(x['role'] for x in out),'stride',sum(1 for x in out if x['stride_evidence']),'count',sum(1 for x in out if x['element_count']))\nfor x in out:\n if x['element_count']: print('COUNT',x['name'],x['element_count'],x['stride_evidence'],x['bound_evidence'][:1])\n# ---- post-process: strict bound_found + proposed basis + missing markers ----\nimport json as _json, re as _re\n_p='data/status/pseudo_table_stride_evidence.json'; _d=_json.load(open(_p))\n_lines=[]; _a2i={}\nfor _l in open('data/status/_disasm_cache.txt',errors='ignore'):\n    _m=_re.match(r'\\s*([0-9A-Fa-f]+):\\t([0-9A-Fa-f ]+)\\t(.*)',_l)\n    if not _m: continue\n    _a=int(_m.group(1),16); _t=_m.group(3).strip(); _i=len(_lines); _lines.append((_a,_t)); _a2i[_a]=_i\ndef _sinfo(r):\n    st=r.get('stride_evidence')\n    if st:\n        m=_re.match(r'add\\s+(\\w+),',st['instruction'].lower())\n        if m: return m.group(1),st['element_size'],int(st['addr'],16)\n    b=(r.get('base_evidence') or {}).get('instruction','').lower()\n    m=_re.search(r'\\[([a-z]{2,3})\\s*\\*\\s*([1248])\\s*\\+\\s*0x[0-9a-f]+\\]',b)\n    if m: return m.group(1),int(m.group(2)),None\n    return None,None,None\nfor r in _d['rows']:\n    reg,s,start=_sinfo(r); found=None\n    if reg and s and start is not None:\n        i=_a2i.get(start)\n        if i is not None:\n            for j in range(i,min(len(_lines),i+150)):\n                m=_re.match(r'cmp\\s+'+_re.escape(reg)+r',\\s*0x([0-9a-f]+)',_lines[j][1].lower())\n                if not m: continue\n                imm=int(m.group(1),16)\n                if imm%s: continue\n                ok=False\n                for k in range(j+1,min(len(_lines),j+9)):\n                    mm=_re.search(r'\\bj\\w+\\s+0x([0-9a-f]+)',_lines[k][1].lower())\n                    if mm and int(mm.group(1),16)<_lines[j][0]: ok=True; break\n                if ok: found=(imm,j); break\n    if found:\n        imm,j=found\n        r['bound_evidence']=[{'addr':f'0x{_lines[j][0]:08x}','instruction':_lines[j][1]}]\n        r['element_count']=imm//s\n        r['termination']={'kind':'bound_found','text':'bound: '+_lines[j][1],'addr':f'0x{_lines[j][0]:08x}'}\n        r['missing']=[x for x in r['missing'] if x not in ('element_count','termination')]\n    else:\n        old=r.get('termination') or {}\n        r['bound_evidence']=[]; r['element_count']=None\n        if old.get('kind')=='decomp_compare': r['termination']=old\n        elif old.get('kind')=='bound_found': r['termination']={'kind':'none_found','text':'未找到同循环、同索引寄存器、常量边界的 cmp'}\n        elif old:\n            old['kind']='decomp_compare'; r['termination']=old\n        else: r['termination']={'kind':'none_found','text':'未找到同循环、同索引寄存器、常量边界的 cmp'}\n        for x in ('element_count','termination'):\n            if x not in r['missing']: r['missing'].append(x)\n    if r.get('stride_evidence'):\n        r.pop('stride_proposed',None); r.pop('stride_proposed_basis',None)\n    elif r.get('stride_proposed'):\n        r['stride_proposed_basis']=f'推测：类型 {r.get(\"type\",\"\")} 在 32 位 MSVC 下宽度/指针宽度为 {r[\"stride_proposed\"]}B；无机器码步长证据'\n    if not r.get('base_user') or not r['base_user'].get('file'):\n        r['base_user_missing']=True\n        if 'base_user_missing' not in r['missing']: r['missing'].append('base_user_missing')\n    if r['maturity']=='A': r['table_start_note']='表首=本行 VA（绝对地址直接出现在基址指令中）'\n_d['meta']['repro_scripts']={'repro667c.py':open(__file__).read()}\n_json.dump(_d,open(_p,'w'),ensure_ascii=False,indent=1)\n"
+  }
+ },
+ "rows": [
+  {
+   "name": "dword_56A898",
+   "va": "0x0056A898",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "RoleSystem_LoadWeaponModelchar_0041b420.json",
+    "line": 24,
+    "function": "0x0041b420",
+    "ref_text": "if ( (int)v5 >= (int)dword_56A898 )"
+   },
+   "base_evidence": {
+    "addr": "0x0041b4bd",
+    "instruction": "mov    eax,DWORD PTR [ebx*4+0x56a898]"
+   },
+   "table_start": "0x0056A898",
+   "stride_evidence": {
+    "addr": "0x0041b4bd",
+    "instruction": "mov    eax,DWORD PTR [ebx*4+0x56a898]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "RoleSystem_LoadWeaponModelchar_0041b420.json",
+    "line": 24,
+    "text": "if ( (int)v5 >= (int)dword_56A898 )",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "RoleSystem_LoadWeaponModelchar_0041b420.json",
+     "line": 24,
+     "text": "if ( (int)v5 >= (int)dword_56A898 )"
+    },
+    {
+     "file": "RoleSystem_LoadWeaponModelchar_0041b420.json",
+     "line": 44,
+     "text": "v6 = dword_56A898[v2] - 1;"
+    },
+    {
+     "file": "RoleSystem_LoadWeaponModelchar_0041b420.json",
+     "line": 45,
+     "text": "if ( dword_56A898[v2] == 1 )"
+    }
+   ]
+  },
+  {
+   "name": "off_56ABA4",
+   "va": "0x0056ABA4",
+   "type": "const char *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "PalScript_Op_CameraSetvoid_00437550.json",
+    "line": 26,
+    "function": "0x00437550",
+    "ref_text": "(char *)(&off_56ABA4)[*((_DWORD *)String + 1)]);"
+   },
+   "base_evidence": {
+    "addr": "0x00435255",
+    "instruction": "mov    edx,DWORD PTR [eax*4+0x56aba4]"
+   },
+   "table_start": "0x0056ABA4",
+   "stride_evidence": {
+    "addr": "0x00435255",
+    "instruction": "mov    edx,DWORD PTR [eax*4+0x56aba4]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "PalScript_Op_CameraSetvoid_00437550.json",
+     "line": 26,
+     "text": "(char *)(&off_56ABA4)[*((_DWORD *)String + 1)]);"
+    },
+    {
+     "file": "PalScript_Op_RoleActivevoid_004351a0.json",
+     "line": 48,
+     "text": "v10 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, (char *)(&off_56ABA4)[v7]);"
+    },
+    {
+     "file": "PalScript_Op_RoleActivevoid_004351a0.json",
+     "line": 53,
+     "text": "v10 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, (char *)(&off_56ABA4)[v7]);"
+    }
+   ]
+  },
+  {
+   "name": "off_56B24C",
+   "va": "0x0056B24C",
+   "type": "char **",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "TaskBookUI_SaveDatavoid_00455f20.json",
+    "line": 65,
+    "function": "0x00455f20",
+    "ref_text": "UIPushButton::CreateFromTemplate((UIPushButton *)v12, (&off_56B24C)[v11], v13);"
+   },
+   "base_evidence": {
+    "addr": "0x0045615e",
+    "instruction": "mov    edx,DWORD PTR [ebp*4+0x56b24c]"
+   },
+   "table_start": "0x0056B24C",
+   "stride_evidence": {
+    "addr": "0x0045615e",
+    "instruction": "mov    edx,DWORD PTR [ebp*4+0x56b24c]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "TaskBookUI_SaveDatavoid_00455f20.json",
+     "line": 65,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)v12, (&off_56B24C)[v11], v13);"
+    },
+    {
+     "file": "TaskBookUI_SaveDatavoid_00455f20.json",
+     "line": 95,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)(v4 + 760), (&off_56B24C)[i], v6);"
+    }
+   ]
+  },
+  {
+   "name": "dword_56B294",
+   "va": "0x0056B294",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "sub_456C20_00456c20.json",
+    "line": 48,
+    "function": "0x00456c20",
+    "ref_text": "dword_56B294[i],"
+   },
+   "base_evidence": {
+    "addr": "0x00456ce1",
+    "instruction": "mov    eax,DWORD PTR [ebx+0x56b294]"
+   },
+   "table_start": "0x0056B294",
+   "stride_evidence": {
+    "addr": "0x00456d66",
+    "instruction": "add    ebx,0x4",
+    "element_size": 4
+   },
+   "bound_evidence": [
+    {
+     "addr": "0x00456d6f",
+     "instruction": "cmp    ebx,0xd0"
+    }
+   ],
+   "element_count": 52,
+   "termination": {
+    "kind": "bound_found",
+    "text": "bound: cmp    ebx,0xd0",
+    "addr": "0x00456d6f"
+   },
+   "maturity": "A",
+   "missing": [],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "sub_456C20_00456c20.json",
+     "line": 48,
+     "text": "dword_56B294[i],"
+    }
+   ],
+   "table_start_note": "表首=本行 VA（绝对地址直接出现在基址指令中）"
+  },
+  {
+   "name": "dword_56B3C8",
+   "va": "0x0056B3C8",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "SaleUI_InitCombatUIint_0045b990.json",
+    "line": 455,
+    "function": "0x0045b990",
+    "ref_text": "dword_56B3C8[v36],"
+   },
+   "base_evidence": {
+    "addr": "0x0045c1e0",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b3c8]"
+   },
+   "table_start": "0x0056B3C8",
+   "stride_evidence": {
+    "addr": "0x0045c1e0",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b3c8]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "SaleUI_InitCombatUIint_0045b990.json",
+     "line": 455,
+     "text": "dword_56B3C8[v36],"
+    }
+   ]
+  },
+  {
+   "name": "dword_56B4DC",
+   "va": "0x0056B4DC",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "SaleUI_InitCombatUIint_0045b990.json",
+    "line": 476,
+    "function": "0x0045b990",
+    "ref_text": "dword_56B4DC[this->m_unk_0x150_view.dword[5]],"
+   },
+   "base_evidence": {
+    "addr": "0x0045c270",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b4dc]"
+   },
+   "table_start": "0x0056B4DC",
+   "stride_evidence": {
+    "addr": "0x0045c270",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b4dc]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "SaleUI_InitCombatUIint_0045b990.json",
+    "line": 476,
+    "text": "dword_56B4DC[this->m_unk_0x150_view.dword[5]],",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "SaleUI_InitCombatUIint_0045b990.json",
+     "line": 476,
+     "text": "dword_56B4DC[this->m_unk_0x150_view.dword[5]],"
+    },
+    {
+     "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+     "line": 812,
+     "text": "if ( a3 == dword_56B4DC[v65] )"
+    }
+   ]
+  },
+  {
+   "name": "dword_56B4F0",
+   "va": "0x0056B4F0",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "SaleUI_InitCombatUIint_0045b990.json",
+    "line": 571,
+    "function": "0x0045b990",
+    "ref_text": "dword_56B4F0[this->m_unk_0x150_view.dword[5]],"
+   },
+   "base_evidence": {
+    "addr": "0x0045c609",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b4f0]"
+   },
+   "table_start": "0x0056B4F0",
+   "stride_evidence": {
+    "addr": "0x0045c609",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b4f0]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "SaleUI_InitCombatUIint_0045b990.json",
+    "line": 571,
+    "text": "dword_56B4F0[this->m_unk_0x150_view.dword[5]],",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "SaleUI_InitCombatUIint_0045b990.json",
+     "line": 571,
+     "text": "dword_56B4F0[this->m_unk_0x150_view.dword[5]],"
+    },
+    {
+     "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+     "line": 816,
+     "text": "else if ( a3 == dword_56B4F0[v65] )"
+    }
+   ]
+  },
+  {
+   "name": "off_56B504",
+   "va": "0x0056B504",
+   "type": "const char *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "SaleUI_InitCombatUIint_0045b990.json",
+    "line": 603,
+    "function": "0x0045b990",
+    "ref_text": "(&off_56B504)[this->m_unk_0x150_view.dword[5]],"
+   },
+   "base_evidence": {
+    "addr": "0x0045c73c",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b504]"
+   },
+   "table_start": "0x0056B504",
+   "stride_evidence": {
+    "addr": "0x0045c73c",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b504]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "SaleUI_InitCombatUIint_0045b990.json",
+    "line": 603,
+    "text": "(&off_56B504)[this->m_unk_0x150_view.dword[5]],",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "SaleUI_InitCombatUIint_0045b990.json",
+     "line": 603,
+     "text": "(&off_56B504)[this->m_unk_0x150_view.dword[5]],"
+    },
+    {
+     "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+     "line": 820,
+     "text": "else if ( (const char *)a3 == (&off_56B504)[v65] )"
+    }
+   ]
+  },
+  {
+   "name": "off_56B518",
+   "va": "0x0056B518",
+   "type": "const char *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "SaleUI_InitCombatUIint_0045b990.json",
+    "line": 539,
+    "function": "0x0045b990",
+    "ref_text": "(&off_56B518)[this->m_unk_0x150_view.dword[5]],"
+   },
+   "base_evidence": {
+    "addr": "0x0045c4e9",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b518]"
+   },
+   "table_start": "0x0056B518",
+   "stride_evidence": {
+    "addr": "0x0045c4e9",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b518]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "SaleUI_InitCombatUIint_0045b990.json",
+    "line": 539,
+    "text": "(&off_56B518)[this->m_unk_0x150_view.dword[5]],",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "SaleUI_InitCombatUIint_0045b990.json",
+     "line": 539,
+     "text": "(&off_56B518)[this->m_unk_0x150_view.dword[5]],"
+    },
+    {
+     "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+     "line": 824,
+     "text": "else if ( (const char *)a3 == (&off_56B518)[v65] )"
+    }
+   ]
+  },
+  {
+   "name": "dword_56B540",
+   "va": "0x0056B540",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "SaleUI_InitCombatUIint_0045b990.json",
+    "line": 507,
+    "function": "0x0045b990",
+    "ref_text": "dword_56B540[this->m_unk_0x150_view.dword[5]],"
+   },
+   "base_evidence": {
+    "addr": "0x0045c3a3",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b540]"
+   },
+   "table_start": "0x0056B540",
+   "stride_evidence": {
+    "addr": "0x0045c3a3",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b540]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "SaleUI_InitCombatUIint_0045b990.json",
+    "line": 507,
+    "text": "dword_56B540[this->m_unk_0x150_view.dword[5]],",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "SaleUI_InitCombatUIint_0045b990.json",
+     "line": 507,
+     "text": "dword_56B540[this->m_unk_0x150_view.dword[5]],"
+    },
+    {
+     "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+     "line": 834,
+     "text": "if ( a3 != dword_56B540[v65] )"
+    }
+   ]
+  },
+  {
+   "name": "dword_56B554",
+   "va": "0x0056B554",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "SaleUI_InitCombatUIint_0045b990.json",
+    "line": 492,
+    "function": "0x0045b990",
+    "ref_text": "dword_56B554[this->m_unk_0x150_view.dword[5]],"
+   },
+   "base_evidence": {
+    "addr": "0x0045c321",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b554]"
+   },
+   "table_start": "0x0056B554",
+   "stride_evidence": {
+    "addr": "0x0045c321",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b554]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "SaleUI_InitCombatUIint_0045b990.json",
+    "line": 492,
+    "text": "dword_56B554[this->m_unk_0x150_view.dword[5]],",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "SaleUI_InitCombatUIint_0045b990.json",
+     "line": 492,
+     "text": "dword_56B554[this->m_unk_0x150_view.dword[5]],"
+    },
+    {
+     "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+     "line": 980,
+     "text": "if ( a3 == dword_56B554[v73]"
+    }
+   ]
+  },
+  {
+   "name": "dword_56B568",
+   "va": "0x0056B568",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "SaleUI_InitCombatUIint_0045b990.json",
+    "line": 587,
+    "function": "0x0045b990",
+    "ref_text": "dword_56B568[this->m_unk_0x150_view.dword[5]],"
+   },
+   "base_evidence": {
+    "addr": "0x0045c6ba",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b568]"
+   },
+   "table_start": "0x0056B568",
+   "stride_evidence": {
+    "addr": "0x0045c6ba",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b568]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "SaleUI_InitCombatUIint_0045b990.json",
+    "line": 587,
+    "text": "dword_56B568[this->m_unk_0x150_view.dword[5]],",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "SaleUI_InitCombatUIint_0045b990.json",
+     "line": 587,
+     "text": "dword_56B568[this->m_unk_0x150_view.dword[5]],"
+    },
+    {
+     "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+     "line": 981,
+     "text": "|| a3 == dword_56B568[v73]"
+    }
+   ]
+  },
+  {
+   "name": "dword_56B57C",
+   "va": "0x0056B57C",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "SaleUI_InitCombatUIint_0045b990.json",
+    "line": 619,
+    "function": "0x0045b990",
+    "ref_text": "dword_56B57C[this->m_unk_0x150_view.dword[5]],"
+   },
+   "base_evidence": {
+    "addr": "0x0045c7ed",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b57c]"
+   },
+   "table_start": "0x0056B57C",
+   "stride_evidence": {
+    "addr": "0x0045c7ed",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b57c]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "SaleUI_InitCombatUIint_0045b990.json",
+    "line": 619,
+    "text": "dword_56B57C[this->m_unk_0x150_view.dword[5]],",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "SaleUI_InitCombatUIint_0045b990.json",
+     "line": 619,
+     "text": "dword_56B57C[this->m_unk_0x150_view.dword[5]],"
+    },
+    {
+     "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+     "line": 982,
+     "text": "|| a3 == dword_56B57C[v73]"
+    }
+   ]
+  },
+  {
+   "name": "dword_56B590",
+   "va": "0x0056B590",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "SaleUI_InitCombatUIint_0045b990.json",
+    "line": 555,
+    "function": "0x0045b990",
+    "ref_text": "dword_56B590[this->m_unk_0x150_view.dword[5]],"
+   },
+   "base_evidence": {
+    "addr": "0x0045c587",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b590]"
+   },
+   "table_start": "0x0056B590",
+   "stride_evidence": {
+    "addr": "0x0045c587",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b590]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "SaleUI_InitCombatUIint_0045b990.json",
+    "line": 555,
+    "text": "dword_56B590[this->m_unk_0x150_view.dword[5]],",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "SaleUI_InitCombatUIint_0045b990.json",
+     "line": 555,
+     "text": "dword_56B590[this->m_unk_0x150_view.dword[5]],"
+    },
+    {
+     "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+     "line": 983,
+     "text": "|| a3 == dword_56B590[v73]"
+    }
+   ]
+  },
+  {
+   "name": "dword_56B5A4",
+   "va": "0x0056B5A4",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "SaleUI_InitCombatUIint_0045b990.json",
+    "line": 651,
+    "function": "0x0045b990",
+    "ref_text": "dword_56B5A4[this->m_unk_0x150_view.dword[5]],"
+   },
+   "base_evidence": {
+    "addr": "0x0045c920",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b5a4]"
+   },
+   "table_start": "0x0056B5A4",
+   "stride_evidence": {
+    "addr": "0x0045c920",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b5a4]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "SaleUI_InitCombatUIint_0045b990.json",
+    "line": 651,
+    "text": "dword_56B5A4[this->m_unk_0x150_view.dword[5]],",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "SaleUI_InitCombatUIint_0045b990.json",
+     "line": 651,
+     "text": "dword_56B5A4[this->m_unk_0x150_view.dword[5]],"
+    },
+    {
+     "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+     "line": 984,
+     "text": "|| a3 == dword_56B5A4[v73]"
+    }
+   ]
+  },
+  {
+   "name": "dword_56B5B8",
+   "va": "0x0056B5B8",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "SaleUI_InitCombatUIint_0045b990.json",
+    "line": 523,
+    "function": "0x0045b990",
+    "ref_text": "dword_56B5B8[this->m_unk_0x150_view.dword[5]],"
+   },
+   "base_evidence": {
+    "addr": "0x0045c454",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b5b8]"
+   },
+   "table_start": "0x0056B5B8",
+   "stride_evidence": {
+    "addr": "0x0045c454",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b5b8]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "SaleUI_InitCombatUIint_0045b990.json",
+    "line": 523,
+    "text": "dword_56B5B8[this->m_unk_0x150_view.dword[5]],",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "SaleUI_InitCombatUIint_0045b990.json",
+     "line": 523,
+     "text": "dword_56B5B8[this->m_unk_0x150_view.dword[5]],"
+    },
+    {
+     "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+     "line": 985,
+     "text": "|| a3 == dword_56B5B8[v73] )"
+    }
+   ]
+  },
+  {
+   "name": "dword_56B608",
+   "va": "0x0056B608",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "PropUI_InitPlayerListint_0046df40.json",
+    "line": 344,
+    "function": "0x0046df40",
+    "ref_text": "dword_56B608[this->i],"
+   },
+   "base_evidence": {
+    "addr": "0x0046e734",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b608]"
+   },
+   "table_start": "0x0056B608",
+   "stride_evidence": {
+    "addr": "0x0046e734",
+    "instruction": "mov    eax,DWORD PTR [eax*4+0x56b608]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "PropUI_InitPlayerListint_0046df40.json",
+    "line": 344,
+    "text": "dword_56B608[this->i],",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "PropUI_InitPlayerListint_0046df40.json",
+     "line": 344,
+     "text": "dword_56B608[this->i],"
+    }
+   ]
+  },
+  {
+   "name": "dword_56B6F0",
+   "va": "0x0056B6F0",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "LineupUI_InitListViewvoid_00471590.json",
+    "line": 189,
+    "function": "0x00471590",
+    "ref_text": "v14 = dword_56B6F0[v2];"
+   },
+   "base_evidence": {
+    "addr": "0x0047174a",
+    "instruction": "mov    ecx,DWORD PTR [ebp+0x56b6f0]"
+   },
+   "table_start": "0x0056B6F0",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "LineupUI_InitListViewvoid_00471590.json",
+     "line": 189,
+     "text": "v14 = dword_56B6F0[v2];"
+    },
+    {
+     "file": "LineupUI_InitListViewvoid_00471590.json",
+     "line": 201,
+     "text": "dword_56B6F0[v2],"
+    },
+    {
+     "file": "LineupUI_InitListViewvoid_00471590.json",
+     "line": 211,
+     "text": "dword_56B6F0[v2],"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "dword_56B77C",
+   "va": "0x0056B77C",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "LineupUI_GetUpdateFlagvoid_00474990.json",
+    "line": 32,
+    "function": "0x00474990",
+    "ref_text": "dword_56B77C[this->m_btnPar2[76]._element.m_wndcolor.Color],"
+   },
+   "base_evidence": {
+    "addr": "0x00474a71",
+    "instruction": "mov    edx,DWORD PTR [ecx*4+0x56b77c]"
+   },
+   "table_start": "0x0056B77C",
+   "stride_evidence": {
+    "addr": "0x00474a71",
+    "instruction": "mov    edx,DWORD PTR [ecx*4+0x56b77c]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "LineupUI_GetUpdateFlagvoid_00474990.json",
+    "line": 32,
+    "text": "dword_56B77C[this->m_btnPar2[76]._element.m_wndcolor.Color],",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "LineupUI_GetUpdateFlagvoid_00474990.json",
+     "line": 32,
+     "text": "dword_56B77C[this->m_btnPar2[76]._element.m_wndcolor.Color],"
+    },
+    {
+     "file": "LineupUI_GetUpdateFlagvoid_00474990.json",
+     "line": 44,
+     "text": "dword_56B77C[this->m_btnPar2[76]._element.m_wndcolor.Color],"
+    },
+    {
+     "file": "LineupUI_OnMessageint_int_int_00477bb0.json",
+     "line": 144,
+     "text": "v15 = dword_56B77C;"
+    }
+   ]
+  },
+  {
+   "name": "off_56B97C",
+   "va": "0x0056B97C",
+   "type": "const char *",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "StateUI_CreatePreviewSceneRoleStatePanel_00483650.json",
+    "line": 196,
+    "function": "0x00483650",
+    "ref_text": "(&off_56B97C)[v25],"
+   },
+   "base_evidence": {
+    "addr": "0x00486570",
+    "instruction": "cmp    ecx,DWORD PTR [eax*4+0x56b97c]"
+   },
+   "table_start": "0x0056B97C",
+   "stride_evidence": {
+    "addr": "0x00486570",
+    "instruction": "cmp    ecx,DWORD PTR [eax*4+0x56b97c]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "StateUI_OnMessageint_uint_int_00485df0.json",
+    "line": 374,
+    "text": "if ( (const char *)a3 == (&off_56B97C)[v41] )",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "StateUI_CreatePreviewSceneRoleStatePanel_00483650.json",
+     "line": 196,
+     "text": "(&off_56B97C)[v25],"
+    },
+    {
+     "file": "StateUI_OnMessageint_uint_int_00485df0.json",
+     "line": 173,
+     "text": "v29 = &off_56B97C;"
+    },
+    {
+     "file": "StateUI_OnMessageint_uint_int_00485df0.json",
+     "line": 374,
+     "text": "if ( (const char *)a3 == (&off_56B97C)[v41] )"
+    }
+   ]
+  },
+  {
+   "name": "off_56B990",
+   "va": "0x0056B990",
+   "type": "const char *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "StateUI_OnMessageint_uint_int_00485df0.json",
+    "line": 93,
+    "function": "0x00485df0",
+    "ref_text": "if ( (const char *)a3 == (&(&off_56B990)[6 * v9])[v10] )"
+   },
+   "base_evidence": {
+    "addr": "0x004840b1",
+    "instruction": "lea    ecx,[eax*8+0x56b990]"
+   },
+   "table_start": "0x0056B990",
+   "stride_evidence": {
+    "addr": "0x004840b1",
+    "instruction": "lea    ecx,[eax*8+0x56b990]",
+    "element_size": 8
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "StateUI_OnMessageint_uint_int_00485df0.json",
+    "line": 93,
+    "text": "if ( (const char *)a3 == (&(&off_56B990)[6 * v9])[v10] )",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [
+    4,
+    8
+   ],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "StateUI_OnMessageint_uint_int_00485df0.json",
+     "line": 93,
+     "text": "if ( (const char *)a3 == (&(&off_56B990)[6 * v9])[v10] )"
+    },
+    {
+     "file": "StateUI_OnMessageint_uint_int_00485df0.json",
+     "line": 178,
+     "text": "if ( (int)v29 >= (int)&off_56B990 )"
+    }
+   ]
+  },
+  {
+   "name": "off_56BA08",
+   "va": "0x0056BA08",
+   "type": "const char *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "StateUI_CreatePreviewSceneRoleStatePanel_00483650.json",
+    "line": 206,
+    "function": "0x00483650",
+    "ref_text": "(&off_56BA08)[v25],"
+   },
+   "base_evidence": {
+    "addr": "0x004863a2",
+    "instruction": "cmp    ecx,DWORD PTR [eax*4+0x56ba08]"
+   },
+   "table_start": "0x0056BA08",
+   "stride_evidence": {
+    "addr": "0x004863a2",
+    "instruction": "cmp    ecx,DWORD PTR [eax*4+0x56ba08]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "StateUI_OnMessageint_uint_int_00485df0.json",
+    "line": 296,
+    "text": "if ( (const char *)a3 == (&off_56BA08)[v40] )",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "StateUI_CreatePreviewSceneRoleStatePanel_00483650.json",
+     "line": 206,
+     "text": "(&off_56BA08)[v25],"
+    },
+    {
+     "file": "StateUI_OnMessageint_uint_int_00485df0.json",
+     "line": 296,
+     "text": "if ( (const char *)a3 == (&off_56BA08)[v40] )"
+    }
+   ]
+  },
+  {
+   "name": "off_56D5A0",
+   "va": "0x0056D5A0",
+   "type": "unsigned int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "CreateSceneEntities_00496190.json",
+    "line": 177,
+    "function": "0x00496190",
+    "ref_text": "while ( (int)v13 < (int)&off_56D5A0 );"
+   },
+   "base_evidence": {
+    "addr": "0x004965a4",
+    "instruction": "mov    edx,DWORD PTR ds:0x56d5a0"
+   },
+   "table_start": "0x0056D5A0",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "CreateSceneEntities_00496190.json",
+    "line": 177,
+    "text": "while ( (int)v13 < (int)&off_56D5A0 );",
+    "kind": "decomp_compare"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "CreateSceneEntities_00496190.json",
+     "line": 177,
+     "text": "while ( (int)v13 < (int)&off_56D5A0 );"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_56D5C4",
+   "va": "0x0056D5C4",
+   "type": "unsigned int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "CreateSceneEntities_00496190.json",
+    "line": 157,
+    "function": "0x00496190",
+    "ref_text": "v58 = &off_56D5C4;"
+   },
+   "base_evidence": {
+    "addr": "0x00496424",
+    "instruction": "mov    DWORD PTR [esp+0x10],0x56d5c4"
+   },
+   "table_start": "0x0056D5C4",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "CreateSceneEntities_00496190.json",
+     "line": 157,
+     "text": "v58 = &off_56D5C4;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "dword_56D5F0",
+   "va": "0x0056D5F0",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "MainPropUI_HandleKeyInputvoid_004970b0.json",
+    "line": 20,
+    "function": "0x004970b0",
+    "ref_text": "return (*(int (__thiscall **)(MainPropUI *, int, int, _DWORD))(v4 + 24))(this, 1001, dword_56D5F0[NextValid], 0);"
+   },
+   "base_evidence": {
+    "addr": "0x00491ecf",
+    "instruction": "mov    edx,DWORD PTR [ebx*4+0x56d5f0]"
+   },
+   "table_start": "0x0056D5F0",
+   "stride_evidence": {
+    "addr": "0x00491ecf",
+    "instruction": "mov    edx,DWORD PTR [ebx*4+0x56d5f0]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "MainPropUI_OnMessageint_uint_int_004974a0.json",
+    "line": 99,
+    "text": "if ( this->m_pageFlags[m_nSlotLoopIndex + 1] && a3 == dword_56D5F0[m_nSlotLoopIndex] )",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "MainPropUI_HandleKeyInputvoid_004970b0.json",
+     "line": 20,
+     "text": "return (*(int (__thiscall **)(MainPropUI *, int, int, _DWORD))(v4 + 24))(this, 1001, dword_56D5F0[NextValid], 0);"
+    },
+    {
+     "file": "MainPropUI_HandleKeyInputvoid_004970b0.json",
+     "line": 27,
+     "text": "return (*(int (__thiscall **)(MainPropUI *, int, int, _DWORD))(v6 + 24))(this, 1001, dword_56D5F0[v5], 0);"
+    },
+    {
+     "file": "MainPropUI_OnMessageint_uint_int_004974a0.json",
+     "line": 99,
+     "text": "if ( this->m_pageFlags[m_nSlotLoopIndex + 1] && a3 == dword_56D5F0[m_nSlotLoopIndex] )"
+    }
+   ]
+  },
+  {
+   "name": "off_56E130",
+   "va": "0x0056E130",
+   "type": "const char *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "EquipUI_NavigateSlotsvoid_0049ff90.json",
+    "line": 65,
+    "function": "0x0049ff90",
+    "ref_text": "(&off_56E130)[this->m_unk_0x27c[0]],"
+   },
+   "base_evidence": {
+    "addr": "0x004a0097",
+    "instruction": "mov    edx,DWORD PTR [ecx*4+0x56e130]"
+   },
+   "table_start": "0x0056E130",
+   "stride_evidence": {
+    "addr": "0x004a0097",
+    "instruction": "mov    edx,DWORD PTR [ecx*4+0x56e130]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "EquipUI_NavigateSlotsvoid_0049ff90.json",
+    "line": 65,
+    "text": "(&off_56E130)[this->m_unk_0x27c[0]],",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "EquipUI_NavigateSlotsvoid_0049ff90.json",
+     "line": 65,
+     "text": "(&off_56E130)[this->m_unk_0x27c[0]],"
+    },
+    {
+     "file": "EquipUI_OnMessageint_uint_int_004a0370.json",
+     "line": 118,
+     "text": "if ( (&off_56E130)[m_nCurPage] == (const char *)a3 )"
+    }
+   ]
+  },
+  {
+   "name": "dword_56E148",
+   "va": "0x0056E148",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "EquipUI_NavigateSlotsvoid_0049ff90.json",
+    "line": 23,
+    "function": "0x0049ff90",
+    "ref_text": "return (*(int (__thiscall **)(EquipUI *, int, int, _DWORD))(v5 + 24))(this, 1001, dword_56E148[PrevSlot], 0);"
+   },
+   "base_evidence": {
+    "addr": "0x00499c6f",
+    "instruction": "mov    edx,DWORD PTR [edi*4+0x56e148]"
+   },
+   "table_start": "0x0056E148",
+   "stride_evidence": {
+    "addr": "0x00499c6f",
+    "instruction": "mov    edx,DWORD PTR [edi*4+0x56e148]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "EquipUI_NavigateSlotsvoid_0049ff90.json",
+    "line": 40,
+    "text": "dword_56E148[*(_DWORD *)&this->m_unk_0x26c[8]],",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "EquipUI_NavigateSlotsvoid_0049ff90.json",
+     "line": 23,
+     "text": "return (*(int (__thiscall **)(EquipUI *, int, int, _DWORD))(v5 + 24))(this, 1001, dword_56E148[PrevSlot], 0);"
+    },
+    {
+     "file": "EquipUI_NavigateSlotsvoid_0049ff90.json",
+     "line": 40,
+     "text": "dword_56E148[*(_DWORD *)&this->m_unk_0x26c[8]],"
+    },
+    {
+     "file": "EquipUI_OnMessageint_uint_int_004a0370.json",
+     "line": 107,
+     "text": "v9 = dword_56E148;"
+    }
+   ]
+  },
+  {
+   "name": "off_56F1A4",
+   "va": "0x0056F1A4",
+   "type": "const char *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "SwordUI_OnMessageint_uint_int_004adc30.json",
+    "line": 548,
+    "function": "0x004adc30",
+    "ref_text": "if ( (const char *)a3 == (&off_56F1A4)[v44] && this->m_bHasWeapon )"
+   },
+   "base_evidence": {
+    "addr": "0x004aea6f",
+    "instruction": "cmp    ebx,DWORD PTR [eax*4+0x56f1a4]"
+   },
+   "table_start": "0x0056F1A4",
+   "stride_evidence": {
+    "addr": "0x004aea6f",
+    "instruction": "cmp    ebx,DWORD PTR [eax*4+0x56f1a4]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "SwordUI_OnMessageint_uint_int_004adc30.json",
+    "line": 548,
+    "text": "if ( (const char *)a3 == (&off_56F1A4)[v44] && this->m_bHasWeapon )",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "SwordUI_OnMessageint_uint_int_004adc30.json",
+     "line": 548,
+     "text": "if ( (const char *)a3 == (&off_56F1A4)[v44] && this->m_bHasWeapon )"
+    },
+    {
+     "file": "SwordUI_OnMessageint_uint_int_004adc30.json",
+     "line": 835,
+     "text": "&& !(&off_56F1A4)[v49]"
+    }
+   ]
+  },
+  {
+   "name": "off_56F1B8",
+   "va": "0x0056F1B8",
+   "type": "const char *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "SwordUI_OnMessageint_uint_int_004adc30.json",
+    "line": 556,
+    "function": "0x004adc30",
+    "ref_text": "if ( (const char *)a3 == (&off_56F1B8)[v44] && this->m_bHasWeapon )"
+   },
+   "base_evidence": {
+    "addr": "0x004aea82",
+    "instruction": "cmp    ebx,DWORD PTR [eax*4+0x56f1b8]"
+   },
+   "table_start": "0x0056F1B8",
+   "stride_evidence": {
+    "addr": "0x004aea82",
+    "instruction": "cmp    ebx,DWORD PTR [eax*4+0x56f1b8]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "SwordUI_OnMessageint_uint_int_004adc30.json",
+    "line": 556,
+    "text": "if ( (const char *)a3 == (&off_56F1B8)[v44] && this->m_bHasWeapon )",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "SwordUI_OnMessageint_uint_int_004adc30.json",
+     "line": 556,
+     "text": "if ( (const char *)a3 == (&off_56F1B8)[v44] && this->m_bHasWeapon )"
+    },
+    {
+     "file": "SwordUI_OnMessageint_uint_int_004adc30.json",
+     "line": 836,
+     "text": "&& !(&off_56F1B8)[v49]"
+    }
+   ]
+  },
+  {
+   "name": "off_56F1CC",
+   "va": "0x0056F1CC",
+   "type": "const char *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "SwordUI_OnMessageint_uint_int_004adc30.json",
+    "line": 218,
+    "function": "0x004adc30",
+    "ref_text": "while ( v13 != (&off_56F1CC)[v18] )"
+   },
+   "base_evidence": {
+    "addr": "0x004adf97",
+    "instruction": "cmp    ecx,DWORD PTR [eax*4+0x56f1cc]"
+   },
+   "table_start": "0x0056F1CC",
+   "stride_evidence": {
+    "addr": "0x004adf97",
+    "instruction": "cmp    ecx,DWORD PTR [eax*4+0x56f1cc]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "SwordUI_OnMessageint_uint_int_004adc30.json",
+    "line": 218,
+    "text": "while ( v13 != (&off_56F1CC)[v18] )",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "SwordUI_OnMessageint_uint_int_004adc30.json",
+     "line": 218,
+     "text": "while ( v13 != (&off_56F1CC)[v18] )"
+    },
+    {
+     "file": "SwordUI_OnMessageint_uint_int_004adc30.json",
+     "line": 534,
+     "text": "if ( (const char *)a3 == (&off_56F1CC)[v44] && this->m_bHasWeapon )"
+    },
+    {
+     "file": "SwordUI_OnMessageint_uint_int_004adc30.json",
+     "line": 833,
+     "text": "while ( (const char *)a3 != (&off_56F1CC)[v49]"
+    }
+   ]
+  },
+  {
+   "name": "off_56F1E0",
+   "va": "0x0056F1E0",
+   "type": "const char *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "SwordUI_OnMessageint_uint_int_004adc30.json",
+    "line": 220,
+    "function": "0x004adc30",
+    "ref_text": "if ( v13 == (&off_56F1E0)[v18] )"
+   },
+   "base_evidence": {
+    "addr": "0x004adfa0",
+    "instruction": "cmp    ecx,DWORD PTR [eax*4+0x56f1e0]"
+   },
+   "table_start": "0x0056F1E0",
+   "stride_evidence": {
+    "addr": "0x004adfa0",
+    "instruction": "cmp    ecx,DWORD PTR [eax*4+0x56f1e0]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "SwordUI_OnMessageint_uint_int_004adc30.json",
+    "line": 220,
+    "text": "if ( v13 == (&off_56F1E0)[v18] )",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "SwordUI_OnMessageint_uint_int_004adc30.json",
+     "line": 220,
+     "text": "if ( v13 == (&off_56F1E0)[v18] )"
+    },
+    {
+     "file": "SwordUI_OnMessageint_uint_int_004adc30.json",
+     "line": 542,
+     "text": "if ( (const char *)a3 == (&off_56F1E0)[v44] && this->m_bHasWeapon )"
+    },
+    {
+     "file": "SwordUI_OnMessageint_uint_int_004adc30.json",
+     "line": 834,
+     "text": "&& !(&off_56F1E0)[v49]"
+    }
+   ]
+  },
+  {
+   "name": "off_56F208",
+   "va": "0x0056F208",
+   "type": "const char *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "SwordUI_OnMessageint_uint_int_004adc30.json",
+    "line": 216,
+    "function": "0x004adc30",
+    "ref_text": "while ( (int)v14 < (int)&off_56F208 );"
+   },
+   "base_evidence": {
+    "addr": "0x004aea95",
+    "instruction": "cmp    ebx,DWORD PTR [eax*4+0x56f208]"
+   },
+   "table_start": "0x0056F208",
+   "stride_evidence": {
+    "addr": "0x004aea95",
+    "instruction": "cmp    ebx,DWORD PTR [eax*4+0x56f208]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "SwordUI_OnMessageint_uint_int_004adc30.json",
+    "line": 216,
+    "text": "while ( (int)v14 < (int)&off_56F208 );",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "SwordUI_OnMessageint_uint_int_004adc30.json",
+     "line": 216,
+     "text": "while ( (int)v14 < (int)&off_56F208 );"
+    },
+    {
+     "file": "SwordUI_OnMessageint_uint_int_004adc30.json",
+     "line": 564,
+     "text": "if ( (const char *)a3 != (&off_56F208)[v44] || !this->m_bHasWeapon )"
+    },
+    {
+     "file": "SwordUI_OnMessageint_uint_int_004adc30.json",
+     "line": 837,
+     "text": "&& !(&off_56F208)[v49] )"
+    }
+   ]
+  },
+  {
+   "name": "dword_56FE98",
+   "va": "0x0056FE98",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "CCBStage_RunActiveTaskgbMatrixStack_00509b90.json",
+    "line": 105,
+    "function": "0x00509b90",
+    "ref_text": "switch ( dword_56FE98[v11] )"
+   },
+   "base_evidence": {
+    "addr": "0x00509e77",
+    "instruction": "mov    eax,DWORD PTR [edx*4+0x56fe98]"
+   },
+   "table_start": "0x0056FE98",
+   "stride_evidence": {
+    "addr": "0x00509e77",
+    "instruction": "mov    eax,DWORD PTR [edx*4+0x56fe98]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "CCBStage_RunActiveTaskgbMatrixStack_00509b90.json",
+     "line": 105,
+     "text": "switch ( dword_56FE98[v11] )"
+    }
+   ]
+  },
+  {
+   "name": "off_57042C",
+   "va": "0x0057042C",
+   "type": "unsigned int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "CCBUI_SetupAIWindowvoid_00516a30.json",
+    "line": 127,
+    "function": "0x00516a30",
+    "ref_text": "UIPushButton::CreateFromTemplate(*v8, *(void **)((char *)&off_57042C + v7 * 4), 0);"
+   },
+   "base_evidence": {
+    "addr": "0x00516b4c",
+    "instruction": "mov    eax,DWORD PTR [edi+0x57042c]"
+   },
+   "table_start": "0x0057042C",
+   "stride_evidence": {
+    "addr": "0x00516bba",
+    "instruction": "add    edi,0x4",
+    "element_size": 4
+   },
+   "bound_evidence": [
+    {
+     "addr": "0x00516bc0",
+     "instruction": "cmp    edi,0x14"
+    }
+   ],
+   "element_count": 5,
+   "termination": {
+    "kind": "bound_found",
+    "text": "bound: cmp    edi,0x14",
+    "addr": "0x00516bc0"
+   },
+   "maturity": "A",
+   "missing": [],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "CCBUI_SetupAIWindowvoid_00516a30.json",
+     "line": 127,
+     "text": "UIPushButton::CreateFromTemplate(*v8, *(void **)((char *)&off_57042C + v7 * 4), 0);"
+    }
+   ],
+   "table_start_note": "表首=本行 VA（绝对地址直接出现在基址指令中）"
+  },
+  {
+   "name": "off_570440",
+   "va": "0x00570440",
+   "type": "unsigned int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "CCBUI_SetupAIWindowvoid_00516a30.json",
+    "line": 137,
+    "function": "0x00516a30",
+    "ref_text": "UIPushButton::CreateFromTemplate((UIPushButton *)*v6, *(void **)((char *)&off_570440 + v7 * 4), 0);"
+   },
+   "base_evidence": {
+    "addr": "0x00516ba2",
+    "instruction": "mov    eax,DWORD PTR [edi+0x570440]"
+   },
+   "table_start": "0x00570440",
+   "stride_evidence": {
+    "addr": "0x00516bba",
+    "instruction": "add    edi,0x4",
+    "element_size": 4
+   },
+   "bound_evidence": [
+    {
+     "addr": "0x00516bc0",
+     "instruction": "cmp    edi,0x14"
+    }
+   ],
+   "element_count": 5,
+   "termination": {
+    "kind": "bound_found",
+    "text": "bound: cmp    edi,0x14",
+    "addr": "0x00516bc0"
+   },
+   "maturity": "A",
+   "missing": [],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "CCBUI_SetupAIWindowvoid_00516a30.json",
+     "line": 137,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)*v6, *(void **)((char *)&off_570440 + v7 * 4), 0);"
+    }
+   ],
+   "table_start_note": "表首=本行 VA（绝对地址直接出现在基址指令中）"
+  },
+  {
+   "name": "off_570904",
+   "va": "0x00570904",
+   "type": "const char *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "Actor_CompareActionNameint_int_00536c50.json",
+    "line": 3,
+    "function": "0x00536c50",
+    "ref_text": "if ( !strcmp((&off_570904)[actionIdx], (const char *)this->m_dwMatMsg) )"
+   },
+   "base_evidence": {
+    "addr": "0x00536c57",
+    "instruction": "mov    ebp,DWORD PTR [eax*4+0x570904]"
+   },
+   "table_start": "0x00570904",
+   "stride_evidence": {
+    "addr": "0x00536c57",
+    "instruction": "mov    ebp,DWORD PTR [eax*4+0x570904]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "Actor_CompareActionNameint_int_00536c50.json",
+    "line": 3,
+    "text": "if ( !strcmp((&off_570904)[actionIdx], (const char *)this->m_dwMatMsg) )",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "Actor_CompareActionNameint_int_00536c50.json",
+     "line": 3,
+     "text": "if ( !strcmp((&off_570904)[actionIdx], (const char *)this->m_dwMatMsg) )"
+    },
+    {
+     "file": "Actor_CompareActionNameint_int_00536c50.json",
+     "line": 6,
+     "text": "return Actor::SetMaterialName(this, (void *)(&off_570904)[actionIdx], nVal);"
+    }
+   ]
+  },
+  {
+   "name": "off_5995A4",
+   "va": "0x005995A4",
+   "type": "const char *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "CCBUIPanel_EnsureSizeint_int_00449e60.json",
+    "line": 25,
+    "function": "0x00449e60",
+    "ref_text": "UIScene::LoadResource((UIScene *)this->m_unk_0x48b8, (void *)off_5995A4);"
+   },
+   "base_evidence": {
+    "addr": "0x00449ec1",
+    "instruction": "mov    edx,DWORD PTR ds:0x5995a4"
+   },
+   "table_start": "0x005995A4",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "CCBUIPanel_EnsureSizeint_int_00449e60.json",
+     "line": 25,
+     "text": "UIScene::LoadResource((UIScene *)this->m_unk_0x48b8, (void *)off_5995A4);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 const char * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5995A8",
+   "va": "0x005995A8",
+   "type": "const char *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "CCBUIPanel_EnsureSizeint_int_00449e60.json",
+    "line": 9,
+    "function": "0x00449e60",
+    "ref_text": "UIScene::LoadResource((UIScene *)this->m_unk_0x48b8, (void *)off_5995A8);"
+   },
+   "base_evidence": {
+    "addr": "0x00449e7f",
+    "instruction": "mov    eax,ds:0x5995a8"
+   },
+   "table_start": "0x005995A8",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "CCBUIPanel_EnsureSizeint_int_00449e60.json",
+     "line": 9,
+     "text": "UIScene::LoadResource((UIScene *)this->m_unk_0x48b8, (void *)off_5995A8);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 const char * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_59BA88",
+   "va": "0x0059BA88",
+   "type": "unsigned int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "UITitle_InitRolesint_0044ade0.json",
+    "line": 27,
+    "function": "0x0044ade0",
+    "ref_text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_roleContainer, (void *)off_59BA88, 1);"
+   },
+   "base_evidence": {
+    "addr": "0x0044ae40",
+    "instruction": "mov    eax,ds:0x59ba88"
+   },
+   "table_start": "0x0059BA88",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "UITitle_InitRolesint_0044ade0.json",
+     "line": 27,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_roleContainer, (void *)off_59BA88, 1);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_59BA8C",
+   "va": "0x0059BA8C",
+   "type": "unsigned int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "UITitle_InitRolesint_0044ade0.json",
+    "line": 51,
+    "function": "0x0044ade0",
+    "ref_text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_nInitRoles, (void *)off_59BA8C, 1);"
+   },
+   "base_evidence": {
+    "addr": "0x0044aeb2",
+    "instruction": "mov    ecx,DWORD PTR ds:0x59ba8c"
+   },
+   "table_start": "0x0059BA8C",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "UITitle_InitRolesint_0044ade0.json",
+     "line": 51,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_nInitRoles, (void *)off_59BA8C, 1);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_59BA90",
+   "va": "0x0059BA90",
+   "type": "unsigned int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "UITitle_InitRolesint_0044ade0.json",
+    "line": 39,
+    "function": "0x0044ade0",
+    "ref_text": "UIPushButton::CreateFromTemplate((UIPushButton *)m_subObjA, (void *)off_59BA90, 1);"
+   },
+   "base_evidence": {
+    "addr": "0x0044ae72",
+    "instruction": "mov    ecx,DWORD PTR ds:0x59ba90"
+   },
+   "table_start": "0x0059BA90",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "UITitle_InitRolesint_0044ade0.json",
+     "line": 39,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)m_subObjA, (void *)off_59BA90, 1);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_59BA94",
+   "va": "0x0059BA94",
+   "type": "int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "UITitle_InitRolesint_0044ade0.json",
+    "line": 58,
+    "function": "0x0044ade0",
+    "ref_text": "off_59BA94,"
+   },
+   "base_evidence": {
+    "addr": "0x0044aec9",
+    "instruction": "mov    ecx,DWORD PTR ds:0x59ba94"
+   },
+   "table_start": "0x0059BA94",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "UITitle_InitRolesint_0044ade0.json",
+     "line": 58,
+     "text": "off_59BA94,"
+    },
+    {
+     "file": "UITitle_InitRolesint_0044ade0.json",
+     "line": 70,
+     "text": "off_59BA94,"
+    },
+    {
+     "file": "UITitle_InitRolesint_0044ade0.json",
+     "line": 82,
+     "text": "off_59BA94,"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_59DC84",
+   "va": "0x0059DC84",
+   "type": "void *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "UIScenePanel_OnMessageint_uint_int_0044dfc0.json",
+    "line": 47,
+    "function": "0x0044dfc0",
+    "ref_text": "v17 = off_59DC84;"
+   },
+   "base_evidence": {
+    "addr": "0x0044e038",
+    "instruction": "mov    ecx,DWORD PTR ds:0x59dc84"
+   },
+   "table_start": "0x0059DC84",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "UIScenePanel_OnMessageint_uint_int_0044dfc0.json",
+     "line": 47,
+     "text": "v17 = off_59DC84;"
+    },
+    {
+     "file": "UIScenePanel_OnMessageint_uint_int_0044dfc0.json",
+     "line": 57,
+     "text": "v18 = off_59DC84;"
+    },
+    {
+     "file": "UIScenePanel_OnMessageint_uint_int_0044dfc0.json",
+     "line": 65,
+     "text": "v9 = off_59DC84;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 void * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_59DC90",
+   "va": "0x0059DC90",
+   "type": "int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "UIScenePanel_OnMessageint_uint_int_0044dfc0.json",
+    "line": 92,
+    "function": "0x0044dfc0",
+    "ref_text": "v19 = (const void *)off_59DC90;"
+   },
+   "base_evidence": {
+    "addr": "0x0044e18b",
+    "instruction": "mov    ecx,DWORD PTR ds:0x59dc90"
+   },
+   "table_start": "0x0059DC90",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "UIScenePanel_OnMessageint_uint_int_0044dfc0.json",
+     "line": 92,
+     "text": "v19 = (const void *)off_59DC90;"
+    },
+    {
+     "file": "UIScenePanel_OnMessageint_uint_int_0044dfc0.json",
+     "line": 104,
+     "text": "v9 = (void *)off_59DC90;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_59DD08",
+   "va": "0x0059DD08",
+   "type": "unsigned int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+    "line": 173,
+    "function": "0x0044c120",
+    "ref_text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_Static_10800, (void *)off_59DD08, v16);"
+   },
+   "base_evidence": {
+    "addr": "0x0044c44e",
+    "instruction": "mov    ecx,DWORD PTR ds:0x59dd08"
+   },
+   "table_start": "0x0059DD08",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+     "line": 173,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_Static_10800, (void *)off_59DD08, v16);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_59DD0C",
+   "va": "0x0059DD0C",
+   "type": "unsigned int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+    "line": 82,
+    "function": "0x0044c120",
+    "ref_text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_Static_360, (void *)off_59DD0C, v4);"
+   },
+   "base_evidence": {
+    "addr": "0x0044c1ad",
+    "instruction": "mov    edx,DWORD PTR ds:0x59dd0c"
+   },
+   "table_start": "0x0059DD0C",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+     "line": 82,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_Static_360, (void *)off_59DD0C, v4);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_59DD10",
+   "va": "0x0059DD10",
+   "type": "unsigned int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+    "line": 91,
+    "function": "0x0044c120",
+    "ref_text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_Static_10496, (void *)off_59DD10, v6);"
+   },
+   "base_evidence": {
+    "addr": "0x0044c201",
+    "instruction": "mov    eax,ds:0x59dd10"
+   },
+   "table_start": "0x0059DD10",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+     "line": 91,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_Static_10496, (void *)off_59DD10, v6);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_59DD14",
+   "va": "0x0059DD14",
+   "type": "unsigned int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+    "line": 100,
+    "function": "0x0044c120",
+    "ref_text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_Static_10648, (void *)off_59DD14, v8);"
+   },
+   "base_evidence": {
+    "addr": "0x0044c254",
+    "instruction": "mov    edx,DWORD PTR ds:0x59dd14"
+   },
+   "table_start": "0x0059DD14",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+     "line": 100,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_Static_10648, (void *)off_59DD14, v8);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_59DD18",
+   "va": "0x0059DD18",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "InitParticles_0044cb30.json",
+    "line": 26,
+    "function": "0x0044cb30",
+    "ref_text": "v2 = &off_59DD18;"
+   },
+   "base_evidence": {
+    "addr": "0x0044cb90",
+    "instruction": "mov    eax,DWORD PTR [edi*4+0x59dd18]"
+   },
+   "table_start": "0x0059DD18",
+   "stride_evidence": {
+    "addr": "0x0044cb90",
+    "instruction": "mov    eax,DWORD PTR [edi*4+0x59dd18]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "InitParticles_0044cb30.json",
+     "line": 26,
+     "text": "v2 = &off_59DD18;"
+    },
+    {
+     "file": "InitParticles_0044cb30.json",
+     "line": 46,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)p_m_pParticleData, (void *)*(&off_59DD18 + v5 % 0x12), v6);"
+    }
+   ]
+  },
+  {
+   "name": "off_59DD70",
+   "va": "0x0059DD70",
+   "type": "int",
+   "table_note": "ptr_table_annotated",
+   "role": "bound_immediate",
+   "base_user": {
+    "file": "InitParticles_0044cb30.json",
+    "line": 67,
+    "function": "0x0044cb30",
+    "ref_text": "while ( (int)v2 < (int)&off_59DD70 );"
+   },
+   "base_evidence": {
+    "addr": "0x0044cc1e",
+    "instruction": "cmp    ebp,0x59dd70"
+   },
+   "table_start": null,
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "InitParticles_0044cb30.json",
+    "line": 67,
+    "text": "while ( (int)v2 < (int)&off_59DD70 );",
+    "kind": "decomp_compare"
+   },
+   "maturity": "C",
+   "missing": [
+    "table_start",
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "InitParticles_0044cb30.json",
+     "line": 67,
+     "text": "while ( (int)v2 < (int)&off_59DD70 );"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_59DDB4",
+   "va": "0x0059DDB4",
+   "type": "int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+    "line": 185,
+    "function": "0x0044c120",
+    "ref_text": "off_59DDB4,"
+   },
+   "base_evidence": {
+    "addr": "0x0044c469",
+    "instruction": "mov    eax,ds:0x59ddb4"
+   },
+   "table_start": "0x0059DDB4",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+     "line": 185,
+     "text": "off_59DDB4,"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_59DDB8",
+   "va": "0x0059DDB8",
+   "type": "int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+    "line": 198,
+    "function": "0x0044c120",
+    "ref_text": "off_59DDB8,"
+   },
+   "base_evidence": {
+    "addr": "0x0044c4ab",
+    "instruction": "mov    eax,ds:0x59ddb8"
+   },
+   "table_start": "0x0059DDB8",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+     "line": 198,
+     "text": "off_59DDB8,"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_59DDBC",
+   "va": "0x0059DDBC",
+   "type": "int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+    "line": 211,
+    "function": "0x0044c120",
+    "ref_text": "off_59DDBC,"
+   },
+   "base_evidence": {
+    "addr": "0x0044c4f1",
+    "instruction": "mov    eax,ds:0x59ddbc"
+   },
+   "table_start": "0x0059DDBC",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+     "line": 211,
+     "text": "off_59DDBC,"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_59DDC0",
+   "va": "0x0059DDC0",
+   "type": "int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+    "line": 224,
+    "function": "0x0044c120",
+    "ref_text": "off_59DDC0,"
+   },
+   "base_evidence": {
+    "addr": "0x0044c545",
+    "instruction": "mov    eax,ds:0x59ddc0"
+   },
+   "table_start": "0x0059DDC0",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+     "line": 224,
+     "text": "off_59DDC0,"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_59DDC4",
+   "va": "0x0059DDC4",
+   "type": "int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+    "line": 237,
+    "function": "0x0044c120",
+    "ref_text": "off_59DDC4,"
+   },
+   "base_evidence": {
+    "addr": "0x0044c577",
+    "instruction": "mov    eax,ds:0x59ddc4"
+   },
+   "table_start": "0x0059DDC4",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+     "line": 237,
+     "text": "off_59DDC4,"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_59DDC8",
+   "va": "0x0059DDC8",
+   "type": "int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+    "line": 250,
+    "function": "0x0044c120",
+    "ref_text": "off_59DDC8,"
+   },
+   "base_evidence": {
+    "addr": "0x0044c5bd",
+    "instruction": "mov    eax,ds:0x59ddc8"
+   },
+   "table_start": "0x0059DDC8",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+     "line": 250,
+     "text": "off_59DDC8,"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_59DDCC",
+   "va": "0x0059DDCC",
+   "type": "unsigned int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+    "line": 140,
+    "function": "0x0044c120",
+    "ref_text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_pUpperBigMapPanel, (void *)off_59DDCC, v13);"
+   },
+   "base_evidence": {
+    "addr": "0x0044c361",
+    "instruction": "mov    edx,DWORD PTR ds:0x59ddcc"
+   },
+   "table_start": "0x0059DDCC",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+     "line": 140,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_pUpperBigMapPanel, (void *)off_59DDCC, v13);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_59DDD0",
+   "va": "0x0059DDD0",
+   "type": "unsigned int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+    "line": 159,
+    "function": "0x0044c120",
+    "ref_text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_pLowerBigMapPanel, (void *)off_59DDD0, v15);"
+   },
+   "base_evidence": {
+    "addr": "0x0044c3ec",
+    "instruction": "mov    eax,ds:0x59ddd0"
+   },
+   "table_start": "0x0059DDD0",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+     "line": 159,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_pLowerBigMapPanel, (void *)off_59DDD0, v15);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_59DDD4",
+   "va": "0x0059DDD4",
+   "type": "unsigned int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+    "line": 128,
+    "function": "0x0044c120",
+    "ref_text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_settingsBackButton, (void *)off_59DDD4, v11);"
+   },
+   "base_evidence": {
+    "addr": "0x0044c315",
+    "instruction": "mov    eax,ds:0x59ddd4"
+   },
+   "table_start": "0x0059DDD4",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+     "line": 128,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_settingsBackButton, (void *)off_59DDD4, v11);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_59DDDC",
+   "va": "0x0059DDDC",
+   "type": "unsigned int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+    "line": 114,
+    "function": "0x0044c120",
+    "ref_text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_settingsUI, (void *)off_59DDDC, 0);"
+   },
+   "base_evidence": {
+    "addr": "0x0044c2bc",
+    "instruction": "mov    eax,ds:0x59dddc"
+   },
+   "table_start": "0x0059DDDC",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+     "line": 114,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_settingsUI, (void *)off_59DDDC, 0);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5ABBE0",
+   "va": "0x005ABBE0",
+   "type": "int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "sub_454590_00454590.json",
+    "line": 33,
+    "function": "0x00454590",
+    "ref_text": "v15 = (const void *)off_5ABBE0;"
+   },
+   "base_evidence": {
+    "addr": "0x00454625",
+    "instruction": "mov    eax,ds:0x5abbe0"
+   },
+   "table_start": "0x005ABBE0",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "sub_454590_00454590.json",
+     "line": 33,
+     "text": "v15 = (const void *)off_5ABBE0;"
+    },
+    {
+     "file": "sub_454590_00454590.json",
+     "line": 54,
+     "text": "v16 = (const void *)off_5ABBE0;"
+    },
+    {
+     "file": "sub_454590_00454590.json",
+     "line": 66,
+     "text": "v16 = (const void *)off_5ABBE0;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5AC080",
+   "va": "0x005AC080",
+   "type": "unsigned int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "RoleShadow_InitFromTemplateint_00453fa0.json",
+    "line": 53,
+    "function": "0x00453fa0",
+    "ref_text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_quad[5], (void *)off_5AC080, v5);"
+   },
+   "base_evidence": {
+    "addr": "0x00453ff7",
+    "instruction": "mov    ecx,DWORD PTR ds:0x5ac080"
+   },
+   "table_start": "0x005AC080",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "RoleShadow_InitFromTemplateint_00453fa0.json",
+    "line": 53,
+    "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_quad[5], (void *)off_5AC080, v5);",
+    "kind": "decomp_compare"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "RoleShadow_InitFromTemplateint_00453fa0.json",
+     "line": 53,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_quad[5], (void *)off_5AC080, v5);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5AC084",
+   "va": "0x005AC084",
+   "type": "int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "RoleShadow_InitFromTemplateint_00453fa0.json",
+    "line": 83,
+    "function": "0x00453fa0",
+    "ref_text": "PalScript::OpenScript(p_z, (const char *)off_5AC084, g_bAudioEnabled);"
+   },
+   "base_evidence": {
+    "addr": "0x004540a8",
+    "instruction": "mov    eax,ds:0x5ac084"
+   },
+   "table_start": "0x005AC084",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "RoleShadow_InitFromTemplateint_00453fa0.json",
+     "line": 83,
+     "text": "PalScript::OpenScript(p_z, (const char *)off_5AC084, g_bAudioEnabled);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5AC088",
+   "va": "0x005AC088",
+   "type": "int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "RoleShadow_InitFromTemplateint_00453fa0.json",
+    "line": 80,
+    "function": "0x00453fa0",
+    "ref_text": "*(int *)((char *)&off_5AC088 + v9 * 4),"
+   },
+   "base_evidence": {
+    "addr": "0x00454080",
+    "instruction": "mov    ecx,DWORD PTR [ebx+0x5ac088]"
+   },
+   "table_start": "0x005AC088",
+   "stride_evidence": {
+    "addr": "0x004540ba",
+    "instruction": "add    ebx,0x4",
+    "element_size": 4
+   },
+   "bound_evidence": [
+    {
+     "addr": "0x004540d1",
+     "instruction": "cmp    ebx,0xc"
+    }
+   ],
+   "element_count": 3,
+   "termination": {
+    "kind": "bound_found",
+    "text": "bound: cmp    ebx,0xc",
+    "addr": "0x004540d1"
+   },
+   "maturity": "A",
+   "missing": [],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "RoleShadow_InitFromTemplateint_00453fa0.json",
+     "line": 80,
+     "text": "*(int *)((char *)&off_5AC088 + v9 * 4),"
+    }
+   ],
+   "table_start_note": "表首=本行 VA（绝对地址直接出现在基址指令中）"
+  },
+  {
+   "name": "off_5AC098",
+   "va": "0x005AC098",
+   "type": "void *[]",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "RoleShadow_CreateFromTemplateuchar_00454420.json",
+    "line": 18,
+    "function": "0x00454420",
+    "ref_text": "UIPushButton::CreateFromTemplate((UIPushButton *)p_z, off_5AC098[0], g_bAudioEnabled);"
+   },
+   "base_evidence": {
+    "addr": "0x0045446b",
+    "instruction": "mov    ecx,DWORD PTR ds:0x5ac098"
+   },
+   "table_start": "0x005AC098",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "RoleShadow_CreateFromTemplateuchar_00454420.json",
+     "line": 18,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)p_z, off_5AC098[0], g_bAudioEnabled);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 void *[] 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5AC09C",
+   "va": "0x005AC09C",
+   "type": "unsigned int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "RoleShadow_CreateFromTemplateuchar_00454420.json",
+    "line": 15,
+    "function": "0x00454420",
+    "ref_text": "UIPushButton::CreateFromTemplate((UIPushButton *)p_z, (void *)off_5AC09C, v4);"
+   },
+   "base_evidence": {
+    "addr": "0x0045447b",
+    "instruction": "mov    eax,ds:0x5ac09c"
+   },
+   "table_start": "0x005AC09C",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "RoleShadow_CreateFromTemplateuchar_00454420.json",
+     "line": 15,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)p_z, (void *)off_5AC09C, v4);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5AC0A0",
+   "va": "0x005AC0A0",
+   "type": "int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "RoleShadow_InitFromTemplateint_00453fa0.json",
+    "line": 175,
+    "function": "0x00453fa0",
+    "ref_text": "off_5AC0A0,"
+   },
+   "base_evidence": {
+    "addr": "0x0045427a",
+    "instruction": "mov    ecx,DWORD PTR ds:0x5ac0a0"
+   },
+   "table_start": "0x005AC0A0",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "RoleShadow_InitFromTemplateint_00453fa0.json",
+     "line": 175,
+     "text": "off_5AC0A0,"
+    },
+    {
+     "file": "RoleShadow_InitFromTemplateint_00453fa0.json",
+     "line": 191,
+     "text": "off_5AC0A0,"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5AE380",
+   "va": "0x005AE380",
+   "type": "void *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "TaskBookUI_HandleInputvoid_00455c40.json",
+    "line": 88,
+    "function": "0x00455c40",
+    "ref_text": "v13 = off_5AE380;"
+   },
+   "base_evidence": {
+    "addr": "0x00455e3d",
+    "instruction": "mov    ecx,DWORD PTR ds:0x5ae380"
+   },
+   "table_start": "0x005AE380",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "TaskBookUI_HandleInputvoid_00455c40.json",
+     "line": 88,
+     "text": "v13 = off_5AE380;"
+    },
+    {
+     "file": "TaskBookUI_sub_4568C0_004568c0.json",
+     "line": 25,
+     "text": "v12 = off_5AE380;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 void * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5AE38C",
+   "va": "0x005AE38C",
+   "type": "void *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "TaskBookUI_ScrollDownchar_00455b30.json",
+    "line": 51,
+    "function": "0x00455b30",
+    "ref_text": "v11 = off_5AE38C;"
+   },
+   "base_evidence": {
+    "addr": "0x00455a9a",
+    "instruction": "mov    ecx,DWORD PTR ds:0x5ae38c"
+   },
+   "table_start": "0x005AE38C",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "TaskBookUI_ScrollDownchar_00455b30.json",
+     "line": 51,
+     "text": "v11 = off_5AE38C;"
+    },
+    {
+     "file": "TaskBookUI_ScrollUpchar_00455a20.json",
+     "line": 49,
+     "text": "v10 = off_5AE38C;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 void * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5AE3A8",
+   "va": "0x005AE3A8",
+   "type": "void *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "TaskBookUI_ScrollDownchar_00455b30.json",
+    "line": 43,
+    "function": "0x00455b30",
+    "ref_text": "v12 = off_5AE3A8;"
+   },
+   "base_evidence": {
+    "addr": "0x00455b0f",
+    "instruction": "mov    eax,ds:0x5ae3a8"
+   },
+   "table_start": "0x005AE3A8",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "TaskBookUI_ScrollDownchar_00455b30.json",
+     "line": 43,
+     "text": "v12 = off_5AE3A8;"
+    },
+    {
+     "file": "TaskBookUI_ScrollUpchar_00455a20.json",
+     "line": 41,
+     "text": "v11 = off_5AE3A8;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 void * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5AE3C4",
+   "va": "0x005AE3C4",
+   "type": "void *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "TaskBookUI_sub_456500_00456500.json",
+    "line": 15,
+    "function": "0x00456500",
+    "ref_text": "v6 = off_5AE3C4;"
+   },
+   "base_evidence": {
+    "addr": "0x0045655d",
+    "instruction": "mov    ecx,DWORD PTR ds:0x5ae3c4"
+   },
+   "table_start": "0x005AE3C4",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "TaskBookUI_sub_456500_00456500.json",
+     "line": 15,
+     "text": "v6 = off_5AE3C4;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 void * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5B0DA4",
+   "va": "0x005B0DA4",
+   "type": "int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": null,
+    "line": null,
+    "function": null,
+    "ref_text": null
+   },
+   "base_evidence": {
+    "addr": "0x004570d9",
+    "instruction": "mov    eax,ds:0x5b0da4"
+   },
+   "table_start": "0x005B0DA4",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination",
+    "base_user_missing"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据",
+   "base_user_missing": true
+  },
+  {
+   "name": "off_5B0E28",
+   "va": "0x005B0E28",
+   "type": "unsigned int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "sub_456C20_00456c20.json",
+    "line": 34,
+    "function": "0x00456c20",
+    "ref_text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this[5], (void *)off_5B0E28, v5);"
+   },
+   "base_evidence": {
+    "addr": "0x00456c78",
+    "instruction": "mov    ecx,DWORD PTR ds:0x5b0e28"
+   },
+   "table_start": "0x005B0E28",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "sub_456C20_00456c20.json",
+     "line": 34,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this[5], (void *)off_5B0E28, v5);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5B1604",
+   "va": "0x005B1604",
+   "type": "int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "sub_456C20_00456c20.json",
+    "line": 93,
+    "function": "0x00456c20",
+    "ref_text": "off_5B1604,"
+   },
+   "base_evidence": {
+    "addr": "0x00456dd7",
+    "instruction": "mov    eax,ds:0x5b1604"
+   },
+   "table_start": "0x005B1604",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "sub_456C20_00456c20.json",
+     "line": 93,
+     "text": "off_5B1604,"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5B46C0",
+   "va": "0x005B46C0",
+   "type": "char *[]",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+    "line": 370,
+    "function": "0x0046b4b0",
+    "ref_text": "v85 = off_5B46C0[0];"
+   },
+   "base_evidence": {
+    "addr": "0x0046bd9f",
+    "instruction": "mov    edx,DWORD PTR ds:0x5b46c0"
+   },
+   "table_start": "0x005B46C0",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+     "line": 370,
+     "text": "v85 = off_5B46C0[0];"
+    },
+    {
+     "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+     "line": 441,
+     "text": "v86 = off_5B46C0[0];"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 char *[] 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5B46C4",
+   "va": "0x005B46C4",
+   "type": "int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+    "line": 359,
+    "function": "0x0046b4b0",
+    "ref_text": "v85 = (char *)off_5B46C4;"
+   },
+   "base_evidence": {
+    "addr": "0x0046bdc1",
+    "instruction": "mov    eax,ds:0x5b46c4"
+   },
+   "table_start": "0x005B46C4",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+     "line": 359,
+     "text": "v85 = (char *)off_5B46C4;"
+    },
+    {
+     "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+     "line": 431,
+     "text": "v86 = (char *)off_5B46C4;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5B7650",
+   "va": "0x005B7650",
+   "type": "int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "PropUI_OnMessageint_uint_int_0046f650.json",
+    "line": 241,
+    "function": "0x0046f650",
+    "ref_text": "v90 = (const void *)off_5B7650;"
+   },
+   "base_evidence": {
+    "addr": "0x0046fa2d",
+    "instruction": "mov    edx,DWORD PTR ds:0x5b7650"
+   },
+   "table_start": "0x005B7650",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "PropUI_OnMessageint_uint_int_0046f650.json",
+     "line": 241,
+     "text": "v90 = (const void *)off_5B7650;"
+    },
+    {
+     "file": "PropUI_OnMessageint_uint_int_0046f650.json",
+     "line": 343,
+     "text": "v91 = (const void *)off_5B7650;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5B765C",
+   "va": "0x005B765C",
+   "type": "char * *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "PropUI_OnMessageint_uint_int_0046f650.json",
+    "line": 374,
+    "function": "0x0046f650",
+    "ref_text": "v92 = off_5B765C[0];"
+   },
+   "base_evidence": {
+    "addr": "0x0046fe2a",
+    "instruction": "mov    eax,ds:0x5b765c"
+   },
+   "table_start": "0x005B765C",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "PropUI_OnMessageint_uint_int_0046f650.json",
+     "line": 374,
+     "text": "v92 = off_5B765C[0];"
+    },
+    {
+     "file": "PropUI_OnMessageint_uint_int_0046f650.json",
+     "line": 468,
+     "text": "v93 = off_5B765C[0];"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 char * * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5B7660",
+   "va": "0x005B7660",
+   "type": "int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "PropUI_OnMessageint_uint_int_0046f650.json",
+    "line": 361,
+    "function": "0x0046f650",
+    "ref_text": "v92 = (char *)off_5B7660;"
+   },
+   "base_evidence": {
+    "addr": "0x0046fe4e",
+    "instruction": "mov    ecx,DWORD PTR ds:0x5b7660"
+   },
+   "table_start": "0x005B7660",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "PropUI_OnMessageint_uint_int_0046f650.json",
+     "line": 361,
+     "text": "v92 = (char *)off_5B7660;"
+    },
+    {
+     "file": "PropUI_OnMessageint_uint_int_0046f650.json",
+     "line": 461,
+     "text": "v93 = (char *)off_5B7660;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5B9DF0",
+   "va": "0x005B9DF0",
+   "type": "char *[]",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "LineupUI_SetItemColorsvoid_00476ed0.json",
+    "line": 79,
+    "function": "0x00476ed0",
+    "ref_text": "v52 = off_5B9DF0[0];"
+   },
+   "base_evidence": {
+    "addr": "0x00476673",
+    "instruction": "mov    eax,ds:0x5b9df0"
+   },
+   "table_start": "0x005B9DF0",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "LineupUI_SetItemColorsvoid_00476ed0.json",
+     "line": 79,
+     "text": "v52 = off_5B9DF0[0];"
+    },
+    {
+     "file": "LineupUI_SetItemDisplayvoid_004765f0.json",
+     "line": 85,
+     "text": "v55 = off_5B9DF0[0];"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 char *[] 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5B9DF4",
+   "va": "0x005B9DF4",
+   "type": "void *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "LineupUI_SetItemColorsvoid_00476ed0.json",
+    "line": 72,
+    "function": "0x00476ed0",
+    "ref_text": "v52 = (char *)off_5B9DF4;"
+   },
+   "base_evidence": {
+    "addr": "0x00476697",
+    "instruction": "mov    ecx,DWORD PTR ds:0x5b9df4"
+   },
+   "table_start": "0x005B9DF4",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "LineupUI_SetItemColorsvoid_00476ed0.json",
+     "line": 72,
+     "text": "v52 = (char *)off_5B9DF4;"
+    },
+    {
+     "file": "LineupUI_SetItemDisplayvoid_004765f0.json",
+     "line": 78,
+     "text": "v55 = (char *)off_5B9DF4;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 void * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5BC914",
+   "va": "0x005BC914",
+   "type": "void *",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "MainEquipUI_OnMessageint_uint_int_0047b6c0.json",
+    "line": 105,
+    "function": "0x0047b6c0",
+    "ref_text": "v14 = off_5BC914;"
+   },
+   "base_evidence": {
+    "addr": "0x0047b901",
+    "instruction": "mov    edx,DWORD PTR ds:0x5bc914"
+   },
+   "table_start": "0x005BC914",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "MainEquipUI_OnMessageint_uint_int_0047b6c0.json",
+     "line": 105,
+     "text": "v14 = off_5BC914;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 void * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5BC940",
+   "va": "0x005BC940",
+   "type": "void *",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "MainEquipUI_OnMessageint_uint_int_0047b6c0.json",
+    "line": 164,
+    "function": "0x0047b6c0",
+    "ref_text": "v15 = off_5BC940;"
+   },
+   "base_evidence": {
+    "addr": "0x0047ba3d",
+    "instruction": "mov    ecx,DWORD PTR ds:0x5bc940"
+   },
+   "table_start": "0x005BC940",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "MainEquipUI_OnMessageint_uint_int_0047b6c0.json",
+     "line": 164,
+     "text": "v15 = off_5BC940;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 void * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5C5EC4",
+   "va": "0x005C5EC4",
+   "type": "char * *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "StateUI_OnMessageint_uint_int_00485df0.json",
+    "line": 191,
+    "function": "0x00485df0",
+    "ref_text": "v44 = off_5C5EC4[0];"
+   },
+   "base_evidence": {
+    "addr": "0x004860fe",
+    "instruction": "mov    ecx,DWORD PTR ds:0x5c5ec4"
+   },
+   "table_start": "0x005C5EC4",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "StateUI_OnMessageint_uint_int_00485df0.json",
+     "line": 191,
+     "text": "v44 = off_5C5EC4[0];"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 char * * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5C5EC8",
+   "va": "0x005C5EC8",
+   "type": "int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "StateUI_OnMessageint_uint_int_00485df0.json",
+    "line": 98,
+    "function": "0x00485df0",
+    "ref_text": "v42 = (const void *)off_5C5EC8;"
+   },
+   "base_evidence": {
+    "addr": "0x00485efb",
+    "instruction": "mov    eax,ds:0x5c5ec8"
+   },
+   "table_start": "0x005C5EC8",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "StateUI_OnMessageint_uint_int_00485df0.json",
+     "line": 98,
+     "text": "v42 = (const void *)off_5C5EC8;"
+    },
+    {
+     "file": "StateUI_OnMessageint_uint_int_00485df0.json",
+     "line": 273,
+     "text": "v51 = (const void *)off_5C5EC8;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5C641C",
+   "va": "0x005C641C",
+   "type": "unsigned int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "StateUI_CreatePreviewSceneRoleStatePanel_00483650.json",
+    "line": 137,
+    "function": "0x00483650",
+    "ref_text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_unk_0x25c48, (void *)off_5C641C, v13);"
+   },
+   "base_evidence": {
+    "addr": "0x004838eb",
+    "instruction": "mov    ecx,DWORD PTR ds:0x5c641c"
+   },
+   "table_start": "0x005C641C",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "StateUI_CreatePreviewSceneRoleStatePanel_00483650.json",
+     "line": 137,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_unk_0x25c48, (void *)off_5C641C, v13);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5C6420",
+   "va": "0x005C6420",
+   "type": "unsigned int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "StateUI_CreatePreviewSceneRoleStatePanel_00483650.json",
+    "line": 179,
+    "function": "0x00483650",
+    "ref_text": "UIPushButton::CreateFromTemplate((UIPushButton *)m_unk_0x263ac, (void *)off_5C6420, v23);"
+   },
+   "base_evidence": {
+    "addr": "0x004839e2",
+    "instruction": "mov    edx,DWORD PTR ds:0x5c6420"
+   },
+   "table_start": "0x005C6420",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "StateUI_CreatePreviewSceneRoleStatePanel_00483650.json",
+     "line": 179,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)m_unk_0x263ac, (void *)off_5C6420, v23);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5C7764",
+   "va": "0x005C7764",
+   "type": "void *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "CameraCtrl_HandleCameraEventint_int_0048c610.json",
+    "line": 58,
+    "function": "0x0048c610",
+    "ref_text": "v23 = off_5C7764;"
+   },
+   "base_evidence": {
+    "addr": "0x0048c6c7",
+    "instruction": "mov    edx,DWORD PTR ds:0x5c7764"
+   },
+   "table_start": "0x005C7764",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "CameraCtrl_HandleCameraEventint_int_0048c610.json",
+     "line": 58,
+     "text": "v23 = off_5C7764;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 void * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5C7770",
+   "va": "0x005C7770",
+   "type": "int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "RenderTarget_ValidateDeviceint_int_0048ef80.json",
+    "line": 138,
+    "function": "0x0048ef80",
+    "ref_text": "v22 = (const void *)off_5C7770;"
+   },
+   "base_evidence": {
+    "addr": "0x0048f2c9",
+    "instruction": "mov    eax,ds:0x5c7770"
+   },
+   "table_start": "0x005C7770",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "RenderTarget_ValidateDeviceint_int_0048ef80.json",
+     "line": 138,
+     "text": "v22 = (const void *)off_5C7770;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5C7774",
+   "va": "0x005C7774",
+   "type": "int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "RenderTarget_ValidateDeviceint_int_0048ef80.json",
+    "line": 145,
+    "function": "0x0048ef80",
+    "ref_text": "v22 = (const void *)off_5C7774;"
+   },
+   "base_evidence": {
+    "addr": "0x0048f300",
+    "instruction": "mov    ecx,DWORD PTR ds:0x5c7774"
+   },
+   "table_start": "0x005C7774",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "RenderTarget_ValidateDeviceint_int_0048ef80.json",
+     "line": 145,
+     "text": "v22 = (const void *)off_5C7774;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5C9378",
+   "va": "0x005C9378",
+   "type": "char *[]",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "MainPropUI_OnMessageint_uint_int_004974a0.json",
+    "line": 435,
+    "function": "0x004974a0",
+    "ref_text": "v24 = off_5C9378[0];"
+   },
+   "base_evidence": {
+    "addr": "0x00498653",
+    "instruction": "mov    eax,ds:0x5c9378"
+   },
+   "table_start": "0x005C9378",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "MainPropUI_OnMessageint_uint_int_004974a0.json",
+     "line": 435,
+     "text": "v24 = off_5C9378[0];"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 char *[] 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5D11C4",
+   "va": "0x005D11C4",
+   "type": "void *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "UITitle_JDHY_ScrollDownint_004b1ea0.json",
+    "line": 49,
+    "function": "0x004b1ea0",
+    "ref_text": "v10 = off_5D11C4;"
+   },
+   "base_evidence": {
+    "addr": "0x004b1f1a",
+    "instruction": "mov    ecx,DWORD PTR ds:0x5d11c4"
+   },
+   "table_start": "0x005D11C4",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "UITitle_JDHY_ScrollDownint_004b1ea0.json",
+     "line": 49,
+     "text": "v10 = off_5D11C4;"
+    },
+    {
+     "file": "UITitle_JDHY_ScrollUpint_004b1fb0.json",
+     "line": 51,
+     "text": "v11 = off_5D11C4;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 void * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "unk_5D3C6C",
+   "va": "0x005D3C6C",
+   "type": "float",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "RenderTarget_SetAlphauchar_004b48b0.json",
+    "line": 4,
+    "function": "0x004b48b0",
+    "ref_text": "HIBYTE(this->m_nColor) = (__int64)*(&unk_5D3C6C + 4 * (rand() % 12));"
+   },
+   "base_evidence": {
+    "addr": "0x004b48ca",
+    "instruction": "fld    DWORD PTR [edx+0x5d3c6c]"
+   },
+   "table_start": "0x005D3C6C",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": null,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "RenderTarget_SetAlphauchar_004b48b0.json",
+     "line": 4,
+     "text": "HIBYTE(this->m_nColor) = (__int64)*(&unk_5D3C6C + 4 * (rand() % 12));"
+    }
+   ]
+  },
+  {
+   "name": "dword_5D8DB8",
+   "va": "0x005D8DB8",
+   "type": "int[]",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "sub_4FA760_004fa760.json",
+    "line": 49,
+    "function": "0x004fa760",
+    "ref_text": "v10 = dword_5D8DB8[v6++];"
+   },
+   "base_evidence": {
+    "addr": "0x004fa7e0",
+    "instruction": "mov    edx,DWORD PTR [eax*4+0x5d8db8]"
+   },
+   "table_start": "0x005D8DB8",
+   "stride_evidence": {
+    "addr": "0x004fa7e0",
+    "instruction": "mov    edx,DWORD PTR [eax*4+0x5d8db8]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "sub_4FA760_004fa760.json",
+     "line": 49,
+     "text": "v10 = dword_5D8DB8[v6++];"
+    },
+    {
+     "file": "sub_4FA760_004fa760.json",
+     "line": 51,
+     "text": "this[1].m_bcreateok = dword_5D8DB8[v6];"
+    }
+   ]
+  },
+  {
+   "name": "dword_5D8DBC",
+   "va": "0x005D8DBC",
+   "type": "int[]",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "sub_4FA760_004fa760.json",
+    "line": 52,
+    "function": "0x004fa760",
+    "ref_text": "this[1].m_selcolor = (gbTexture_D3D *)dword_5D8DBC[v6];"
+   },
+   "base_evidence": {
+    "addr": "0x004fa7fb",
+    "instruction": "mov    edx,DWORD PTR [eax*4+0x5d8dbc]"
+   },
+   "table_start": "0x005D8DBC",
+   "stride_evidence": {
+    "addr": "0x004fa7fb",
+    "instruction": "mov    edx,DWORD PTR [eax*4+0x5d8dbc]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "sub_4FA760_004fa760.json",
+     "line": 52,
+     "text": "this[1].m_selcolor = (gbTexture_D3D *)dword_5D8DBC[v6];"
+    }
+   ]
+  },
+  {
+   "name": "dword_5D8DC0",
+   "va": "0x005D8DC0",
+   "type": "int[]",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "sub_4FA760_004fa760.json",
+    "line": 18,
+    "function": "0x004fa760",
+    "ref_text": "v2 = dword_5D8DC0[0];"
+   },
+   "base_evidence": {
+    "addr": "0x004fa78b",
+    "instruction": "mov    eax,DWORD PTR [edx*4+0x5d8dc0]"
+   },
+   "table_start": "0x005D8DC0",
+   "stride_evidence": {
+    "addr": "0x004fa78b",
+    "instruction": "mov    eax,DWORD PTR [edx*4+0x5d8dc0]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "sub_4FA760_004fa760.json",
+    "line": 21,
+    "text": "if ( nVal == dword_5D8DC0[0] )",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "sub_4FA760_004fa760.json",
+     "line": 18,
+     "text": "v2 = dword_5D8DC0[0];"
+    },
+    {
+     "file": "sub_4FA760_004fa760.json",
+     "line": 21,
+     "text": "if ( nVal == dword_5D8DC0[0] )"
+    },
+    {
+     "file": "sub_4FA760_004fa760.json",
+     "line": 28,
+     "text": "v5 = dword_5D8DC0;"
+    }
+   ]
+  },
+  {
+   "name": "dword_5D8DC4",
+   "va": "0x005D8DC4",
+   "type": "int[]",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "sub_4FA760_004fa760.json",
+    "line": 47,
+    "function": "0x004fa760",
+    "ref_text": "this[1].m_rect.bottom = dword_5D8DC4[v8];"
+   },
+   "base_evidence": {
+    "addr": "0x004fa7c9",
+    "instruction": "mov    edx,DWORD PTR [edx*4+0x5d8dc4]"
+   },
+   "table_start": "0x005D8DC4",
+   "stride_evidence": {
+    "addr": "0x004fa7c9",
+    "instruction": "mov    edx,DWORD PTR [edx*4+0x5d8dc4]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "sub_4FA760_004fa760.json",
+     "line": 47,
+     "text": "this[1].m_rect.bottom = dword_5D8DC4[v8];"
+    },
+    {
+     "file": "sub_4FA760_004fa760.json",
+     "line": 54,
+     "text": "this[1].m_bvisible = dword_5D8DC4[v6];"
+    }
+   ]
+  },
+  {
+   "name": "off_5DFF88",
+   "va": "0x005DFF88",
+   "type": "const char *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "CCBStage_OnMessageint_uint_int_0051f1b0.json",
+    "line": 670,
+    "function": "0x0051f1b0",
+    "ref_text": "v115 = off_5DFF88;"
+   },
+   "base_evidence": {
+    "addr": "0x0051f388",
+    "instruction": "mov    ecx,DWORD PTR ds:0x5dff88"
+   },
+   "table_start": "0x005DFF88",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "CCBStage_OnMessageint_uint_int_0051f1b0.json",
+     "line": 670,
+     "text": "v115 = off_5DFF88;"
+    },
+    {
+     "file": "CCBStage_OnMessageint_uint_int_0051f1b0.json",
+     "line": 920,
+     "text": "v121 = off_5DFF88;"
+    },
+    {
+     "file": "CCBStage_OnMessageint_uint_int_0051f1b0.json",
+     "line": 938,
+     "text": "v119 = off_5DFF88;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 const char * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5DFF90",
+   "va": "0x005DFF90",
+   "type": "const char *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "CCBStage_OnMessageint_uint_int_0051f1b0.json",
+    "line": 849,
+    "function": "0x0051f1b0",
+    "ref_text": "v117 = off_5DFF90;"
+   },
+   "base_evidence": {
+    "addr": "0x0051fb23",
+    "instruction": "mov    ecx,DWORD PTR ds:0x5dff90"
+   },
+   "table_start": "0x005DFF90",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "CCBStage_OnMessageint_uint_int_0051f1b0.json",
+     "line": 849,
+     "text": "v117 = off_5DFF90;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 const char * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5DFF94",
+   "va": "0x005DFF94",
+   "type": "const char *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "CCBStage_OnMessageint_uint_int_0051f1b0.json",
+    "line": 604,
+    "function": "0x0051f1b0",
+    "ref_text": "v115 = off_5DFF94;"
+   },
+   "base_evidence": {
+    "addr": "0x0051f211",
+    "instruction": "mov    edx,DWORD PTR ds:0x5dff94"
+   },
+   "table_start": "0x005DFF94",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "CCBStage_OnMessageint_uint_int_0051f1b0.json",
+     "line": 604,
+     "text": "v115 = off_5DFF94;"
+    },
+    {
+     "file": "CCBStage_OnMessageint_uint_int_0051f1b0.json",
+     "line": 929,
+     "text": "v118 = off_5DFF94;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 const char * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5E2BC4",
+   "va": "0x005E2BC4",
+   "type": "unsigned int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "sub_523B90_00523b90.json",
+    "line": 32,
+    "function": "0x00523b90",
+    "ref_text": "v11 = (const void *)off_5E2BC4;"
+   },
+   "base_evidence": {
+    "addr": "0x00523c3f",
+    "instruction": "mov    eax,ds:0x5e2bc4"
+   },
+   "table_start": "0x005E2BC4",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "sub_523B90_00523b90.json",
+     "line": 32,
+     "text": "v11 = (const void *)off_5E2BC4;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5E524C",
+   "va": "0x005E524C",
+   "type": "const char *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "gbBinkVideo_OnMessageint_uint_int_005249a0.json",
+    "line": 106,
+    "function": "0x005249a0",
+    "ref_text": "v23 = off_5E524C;"
+   },
+   "base_evidence": {
+    "addr": "0x00524ae8",
+    "instruction": "mov    ecx,DWORD PTR ds:0x5e524c"
+   },
+   "table_start": "0x005E524C",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "gbBinkVideo_OnMessageint_uint_int_005249a0.json",
+     "line": 106,
+     "text": "v23 = off_5E524C;"
+    },
+    {
+     "file": "gbBinkVideo_OnMessageint_uint_int_005249a0.json",
+     "line": 119,
+     "text": "v24 = off_5E524C;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 const char * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5E525C",
+   "va": "0x005E525C",
+   "type": "int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "gbBinkVideo_OnMessageint_uint_int_005249a0.json",
+    "line": 230,
+    "function": "0x005249a0",
+    "ref_text": "v22 = (const void *)off_5E525C;"
+   },
+   "base_evidence": {
+    "addr": "0x00524ab1",
+    "instruction": "mov    eax,ds:0x5e525c"
+   },
+   "table_start": "0x005E525C",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "gbBinkVideo_OnMessageint_uint_int_005249a0.json",
+     "line": 230,
+     "text": "v22 = (const void *)off_5E525C;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5E7ECC",
+   "va": "0x005E7ECC",
+   "type": "void *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "SkillUI_OnMessageint_uint_int_00526a40.json",
+    "line": 71,
+    "function": "0x00526a40",
+    "ref_text": "v29 = off_5E7ECC;"
+   },
+   "base_evidence": {
+    "addr": "0x00526b22",
+    "instruction": "mov    eax,ds:0x5e7ecc"
+   },
+   "table_start": "0x005E7ECC",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "SkillUI_OnMessageint_uint_int_00526a40.json",
+     "line": 71,
+     "text": "v29 = off_5E7ECC;"
+    },
+    {
+     "file": "SkillUI_OnMessageint_uint_int_00526a40.json",
+     "line": 143,
+     "text": "v30 = (char *)off_5E7ECC;"
+    },
+    {
+     "file": "SkillUI_OnMessageint_uint_int_00526a40.json",
+     "line": 188,
+     "text": "v30 = (char *)off_5E7ECC;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 void * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5E7ED8",
+   "va": "0x005E7ED8",
+   "type": "char * *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "SkillUI_OnMessageint_uint_int_00526a40.json",
+    "line": 176,
+    "function": "0x00526a40",
+    "ref_text": "v30 = off_5E7ED8[0];"
+   },
+   "base_evidence": {
+    "addr": "0x00526c23",
+    "instruction": "mov    edx,DWORD PTR ds:0x5e7ed8"
+   },
+   "table_start": "0x005E7ED8",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "SkillUI_OnMessageint_uint_int_00526a40.json",
+     "line": 176,
+     "text": "v30 = off_5E7ED8[0];"
+    },
+    {
+     "file": "SkillUI_OnMessageint_uint_int_00526a40.json",
+     "line": 180,
+     "text": "v30 = off_5E7ED8[0];"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 char * * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5E7F20",
+   "va": "0x005E7F20",
+   "type": "void *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "CCBUICtrl_PlayResultSoundvoid_005273d0.json",
+    "line": 39,
+    "function": "0x005273d0",
+    "ref_text": "v4 = off_5E7F20;"
+   },
+   "base_evidence": {
+    "addr": "0x005274ef",
+    "instruction": "mov    eax,ds:0x5e7f20"
+   },
+   "table_start": "0x005E7F20",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "CCBUICtrl_PlayResultSoundvoid_005273d0.json",
+     "line": 39,
+     "text": "v4 = off_5E7F20;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 void * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5E7F24",
+   "va": "0x005E7F24",
+   "type": "void *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "SkillUI_AdvanceToNextSlotvoid_00527510.json",
+    "line": 33,
+    "function": "0x00527510",
+    "ref_text": "v8 = off_5E7F24;"
+   },
+   "base_evidence": {
+    "addr": "0x005275e1",
+    "instruction": "mov    ecx,DWORD PTR ds:0x5e7f24"
+   },
+   "table_start": "0x005E7F24",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "SkillUI_AdvanceToNextSlotvoid_00527510.json",
+     "line": 33,
+     "text": "v8 = off_5E7F24;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 void * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5EFAB4",
+   "va": "0x005EFAB4",
+   "type": "void *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "CCBStageScene_CreateCameravoid_0052b3b0.json",
+    "line": 187,
+    "function": "0x0052b3b0",
+    "ref_text": "v19 = off_5EFAB4;"
+   },
+   "base_evidence": {
+    "addr": "0x0052b817",
+    "instruction": "mov    ecx,DWORD PTR ds:0x5efab4"
+   },
+   "table_start": "0x005EFAB4",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "CCBStageScene_CreateCameravoid_0052b3b0.json",
+     "line": 187,
+     "text": "v19 = off_5EFAB4;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 void * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5EFF90",
+   "va": "0x005EFF90",
+   "type": "int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "gbBinkVideo_InitPlayerDatavoid_0052d230.json",
+    "line": 144,
+    "function": "0x0052d230",
+    "ref_text": "v20 = (const void *)off_5EFF90;"
+   },
+   "base_evidence": {
+    "addr": "0x0052d492",
+    "instruction": "mov    edx,DWORD PTR ds:0x5eff90"
+   },
+   "table_start": "0x005EFF90",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "gbBinkVideo_InitPlayerDatavoid_0052d230.json",
+     "line": 144,
+     "text": "v20 = (const void *)off_5EFF90;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5EFF98",
+   "va": "0x005EFF98",
+   "type": "int",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "gbBinkVideo_InitPlayerDatavoid_0052d230.json",
+    "line": 42,
+    "function": "0x0052d230",
+    "ref_text": "v21 = (const void *)off_5EFF98;"
+   },
+   "base_evidence": {
+    "addr": "0x0052d282",
+    "instruction": "mov    ecx,DWORD PTR ds:0x5eff98"
+   },
+   "table_start": "0x005EFF98",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "gbBinkVideo_InitPlayerDatavoid_0052d230.json",
+     "line": 42,
+     "text": "v21 = (const void *)off_5EFF98;"
+    },
+    {
+     "file": "gbBinkVideo_InitPlayerDatavoid_0052d230.json",
+     "line": 57,
+     "text": "v22 = (const void *)off_5EFF98;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5F50BC",
+   "va": "0x005F50BC",
+   "type": "const char *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "Actor_UpdateFramefloat_00531260.json",
+    "line": 254,
+    "function": "0x00531260",
+    "ref_text": "Actor::SetMaterialName(*(Actor **)&this->m_actarray_type, (void *)off_5F50BC, 0);"
+   },
+   "base_evidence": {
+    "addr": "0x00530749",
+    "instruction": "mov    eax,ds:0x5f50bc"
+   },
+   "table_start": "0x005F50BC",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "Actor_UpdateFramefloat_00531260.json",
+     "line": 254,
+     "text": "Actor::SetMaterialName(*(Actor **)&this->m_actarray_type, (void *)off_5F50BC, 0);"
+    },
+    {
+     "file": "Initialize_06A0_005306a0.json",
+     "line": 35,
+     "text": "Actor::SetMaterialName(*(Actor **)pszRoleDir, (void *)off_5F50BC, 0);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 const char * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5F50C0",
+   "va": "0x005F50C0",
+   "type": "const char *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "Actor_UpdateFramefloat_00531260.json",
+    "line": 208,
+    "function": "0x00531260",
+    "ref_text": "Actor::SetMaterialName(*(Actor **)&this->m_actarray_type, (void *)off_5F50C0, 0);"
+   },
+   "base_evidence": {
+    "addr": "0x00530758",
+    "instruction": "mov    ecx,DWORD PTR ds:0x5f50c0"
+   },
+   "table_start": "0x005F50C0",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "Actor_UpdateFramefloat_00531260.json",
+     "line": 208,
+     "text": "Actor::SetMaterialName(*(Actor **)&this->m_actarray_type, (void *)off_5F50C0, 0);"
+    },
+    {
+     "file": "Initialize_06A0_005306a0.json",
+     "line": 36,
+     "text": "Actor::SetMaterialName(*(Actor **)pszRoleDir, (void *)off_5F50C0, 0);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 const char * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5F50C4",
+   "va": "0x005F50C4",
+   "type": "const char *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "Actor_UpdateFramefloat_00531260.json",
+    "line": 214,
+    "function": "0x00531260",
+    "ref_text": "Actor::SetMaterialName(*(Actor **)&this->m_actarray_type, (void *)off_5F50C4, 0);"
+   },
+   "base_evidence": {
+    "addr": "0x00530768",
+    "instruction": "mov    edx,DWORD PTR ds:0x5f50c4"
+   },
+   "table_start": "0x005F50C4",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "Actor_UpdateFramefloat_00531260.json",
+     "line": 214,
+     "text": "Actor::SetMaterialName(*(Actor **)&this->m_actarray_type, (void *)off_5F50C4, 0);"
+    },
+    {
+     "file": "Actor_UpdateFramefloat_00531260.json",
+     "line": 259,
+     "text": "v29 = (CHAR *)off_5F50C4;"
+    },
+    {
+     "file": "Initialize_06A0_005306a0.json",
+     "line": 37,
+     "text": "Actor::SetMaterialName(*(Actor **)pszRoleDir, (void *)off_5F50C4, 0);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 const char * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5F7790",
+   "va": "0x005F7790",
+   "type": "void *",
+   "table_note": "ptr_table_annotated",
+   "role": "base",
+   "base_user": {
+    "file": "RoleSystem_ApplyRotationAxisint_char_00532360.json",
+    "line": 20,
+    "function": "0x00532360",
+    "ref_text": "v10 = off_5F7790;"
+   },
+   "base_evidence": {
+    "addr": "0x005323ba",
+    "instruction": "mov    ecx,DWORD PTR ds:0x5f7790"
+   },
+   "table_start": "0x005F7790",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "RoleSystem_ApplyRotationAxisint_char_00532360.json",
+     "line": 20,
+     "text": "v10 = off_5F7790;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 void * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5F7820",
+   "va": "0x005F7820",
+   "type": "unsigned int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "RoleSystem_InitAllSystemsvoid_00531f50.json",
+    "line": 68,
+    "function": "0x00531f50",
+    "ref_text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_FrameA, (void *)off_5F7820, v8);"
+   },
+   "base_evidence": {
+    "addr": "0x00532044",
+    "instruction": "mov    eax,ds:0x5f7820"
+   },
+   "table_start": "0x005F7820",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "RoleSystem_InitAllSystemsvoid_00531f50.json",
+     "line": 68,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_FrameA, (void *)off_5F7820, v8);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5F7824",
+   "va": "0x005F7824",
+   "type": "unsigned int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "RoleSystem_InitAllSystemsvoid_00531f50.json",
+    "line": 117,
+    "function": "0x00531f50",
+    "ref_text": "UIPushButton::CreateFromTemplate((UIPushButton *)(&this->dword_17AA450 + 194), (void *)off_5F7824, v15);"
+   },
+   "base_evidence": {
+    "addr": "0x00532167",
+    "instruction": "mov    edx,DWORD PTR ds:0x5f7824"
+   },
+   "table_start": "0x005F7824",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "RoleSystem_InitAllSystemsvoid_00531f50.json",
+     "line": 117,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)(&this->dword_17AA450 + 194), (void *)off_5F7824, v15);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "off_5F7828",
+   "va": "0x005F7828",
+   "type": "unsigned int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "RoleSystem_InitAllSystemsvoid_00531f50.json",
+    "line": 125,
+    "function": "0x00531f50",
+    "ref_text": "UIPushButton::CreateFromTemplate((UIPushButton *)(&this->dword_17AA450 + 232), (void *)off_5F7828, v16);"
+   },
+   "base_evidence": {
+    "addr": "0x005321a0",
+    "instruction": "mov    edx,DWORD PTR ds:0x5f7828"
+   },
+   "table_start": "0x005F7828",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "RoleSystem_InitAllSystemsvoid_00531f50.json",
+     "line": 125,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)(&this->dword_17AA450 + 232), (void *)off_5F7828, v16);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "byte_A00321",
+   "va": "0x00A00321",
+   "type": "char[2]",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "CreateSceneEntities_00496190.json",
+    "line": 232,
+    "function": "0x00496190",
+    "ref_text": "byte_A00321,"
+   },
+   "base_evidence": {
+    "addr": "0x0049663a",
+    "instruction": "push   0xa00321"
+   },
+   "table_start": "0x00A00321",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": null,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "CreateSceneEntities_00496190.json",
+     "line": 232,
+     "text": "byte_A00321,"
+    },
+    {
+     "file": "CreateSceneEntities_00496190.json",
+     "line": 250,
+     "text": "&byte_A00321[1],"
+    }
+   ]
+  },
+  {
+   "name": "byte_A00324",
+   "va": "0x00A00324",
+   "type": "char[220]",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "CreateSceneEntities_00496190.json",
+    "line": 187,
+    "function": "0x00496190",
+    "ref_text": "(*(void (__thiscall **)(int, char *, int *, int))(v15 + 16))(v14 - 604, &byte_A00324[12], &v87, nSceneId);"
+   },
+   "base_evidence": {
+    "addr": "0x00496772",
+    "instruction": "push   0xa00324"
+   },
+   "table_start": "0x00A00324",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": null,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "CreateSceneEntities_00496190.json",
+     "line": 187,
+     "text": "(*(void (__thiscall **)(int, char *, int *, int))(v15 + 16))(v14 - 604, &byte_A00324[12], &v87, nSceneId);"
+    },
+    {
+     "file": "CreateSceneEntities_00496190.json",
+     "line": 286,
+     "text": "byte_A00324,"
+    },
+    {
+     "file": "CreateSceneEntities_00496190.json",
+     "line": 359,
+     "text": "(*(void (__thiscall **)(int, char *, int *, int))(v46 + 16))(nSceneId + 204576, &byte_A00324[2], &v68, nSceneId);"
+    }
+   ]
+  },
+  {
+   "name": "dword_A01B01",
+   "va": "0x00A01B01",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "Update_0051dfd0.json",
+    "line": 179,
+    "function": "0x0051dfd0",
+    "ref_text": "&dword_A01B01,"
+   },
+   "base_evidence": {
+    "addr": "0x0051e150",
+    "instruction": "push   0xa01b01"
+   },
+   "table_start": "0x00A01B01",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "Update_0051dfd0.json",
+     "line": 179,
+     "text": "&dword_A01B01,"
+    },
+    {
+     "file": "Update_0051dfd0.json",
+     "line": 207,
+     "text": "(char *)&dword_A01B01 + 1,"
+    },
+    {
+     "file": "Update_0051dfd0.json",
+     "line": 243,
+     "text": "(char *)&dword_A01B01 + 3,"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "dword_A01B05",
+   "va": "0x00A01B05",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "Update_0051dfd0.json",
+    "line": 271,
+    "function": "0x0051dfd0",
+    "ref_text": "&dword_A01B05,"
+   },
+   "base_evidence": {
+    "addr": "0x0051e3cf",
+    "instruction": "push   0xa01b05"
+   },
+   "table_start": "0x00A01B05",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "Update_0051dfd0.json",
+     "line": 271,
+     "text": "&dword_A01B05,"
+    },
+    {
+     "file": "Update_0051dfd0.json",
+     "line": 299,
+     "text": "(char *)&dword_A01B05 + 3,"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "dword_A01B10",
+   "va": "0x00A01B10",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "Update_0051dfd0.json",
+    "line": 389,
+    "function": "0x0051dfd0",
+    "ref_text": "&dword_A01B10,"
+   },
+   "base_evidence": {
+    "addr": "0x0051e71b",
+    "instruction": "push   0xa01b10"
+   },
+   "table_start": "0x00A01B10",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "Update_0051dfd0.json",
+     "line": 389,
+     "text": "&dword_A01B10,"
+    },
+    {
+     "file": "Update_0051dfd0.json",
+     "line": 417,
+     "text": "(char *)&dword_A01B10 + 1,"
+    },
+    {
+     "file": "Update_0051dfd0.json",
+     "line": 445,
+     "text": "(char *)&dword_A01B10 + 2,"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "dword_A01B14",
+   "va": "0x00A01B14",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "Update_0051dfd0.json",
+    "line": 488,
+    "function": "0x0051dfd0",
+    "ref_text": "&dword_A01B14,"
+   },
+   "base_evidence": {
+    "addr": "0x0051e96e",
+    "instruction": "push   0xa01b14"
+   },
+   "table_start": "0x00A01B14",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "Update_0051dfd0.json",
+     "line": 488,
+     "text": "&dword_A01B14,"
+    },
+    {
+     "file": "Update_0051dfd0.json",
+     "line": 510,
+     "text": "(char *)&dword_A01B14 + 1,"
+    },
+    {
+     "file": "Update_0051dfd0.json",
+     "line": 526,
+     "text": "(char *)&dword_A01B14 + 2,"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "dword_A01B18",
+   "va": "0x00A01B18",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "Update_0051dfd0.json",
+    "line": 566,
+    "function": "0x0051dfd0",
+    "ref_text": "&dword_A01B18,"
+   },
+   "base_evidence": {
+    "addr": "0x0051eb58",
+    "instruction": "push   0xa01b18"
+   },
+   "table_start": "0x00A01B18",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "Update_0051dfd0.json",
+     "line": 566,
+     "text": "&dword_A01B18,"
+    },
+    {
+     "file": "Update_0051dfd0.json",
+     "line": 582,
+     "text": "(char *)&dword_A01B18 + 1,"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "dword_A01B20",
+   "va": "0x00A01B20",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "Update_0051dfd0.json",
+    "line": 600,
+    "function": "0x0051dfd0",
+    "ref_text": "&dword_A01B20,"
+   },
+   "base_evidence": {
+    "addr": "0x0051ec3a",
+    "instruction": "push   0xa01b20"
+   },
+   "table_start": "0x00A01B20",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "Update_0051dfd0.json",
+     "line": 600,
+     "text": "&dword_A01B20,"
+    },
+    {
+     "file": "Update_0051dfd0.json",
+     "line": 621,
+     "text": "(char *)&dword_A01B20 + 1,"
+    },
+    {
+     "file": "Update_0051dfd0.json",
+     "line": 637,
+     "text": "(char *)&dword_A01B20 + 2,"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "dword_AABC03",
+   "va": "0x00AABC03",
+   "type": "unsigned int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "RoleSystem_InitAllSystemsvoid_00531f50.json",
+    "line": 113,
+    "function": "0x00531f50",
+    "ref_text": "&dword_AABC03,"
+   },
+   "base_evidence": {
+    "addr": "0x00532130",
+    "instruction": "push   0xaabc03"
+   },
+   "table_start": "0x00AABC03",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "RoleSystem_InitAllSystemsvoid_00531f50.json",
+     "line": 113,
+     "text": "&dword_AABC03,"
+    },
+    {
+     "file": "RoleSystem_InitAllSystemsvoid_00531f50.json",
+     "line": 121,
+     "text": "(char *)&dword_AABC03 + 1,"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "dword_ABC00B",
+   "va": "0x00ABC00B",
+   "type": "unsigned int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "RoleSystem_InitAllSystemsvoid_00531f50.json",
+    "line": 64,
+    "function": "0x00531f50",
+    "ref_text": "&dword_ABC00B,"
+   },
+   "base_evidence": {
+    "addr": "0x004b14a8",
+    "instruction": "push   0xabc00b"
+   },
+   "table_start": "0x00ABC00B",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "RoleSystem_InitAllSystemsvoid_00531f50.json",
+     "line": 64,
+     "text": "&dword_ABC00B,"
+    },
+    {
+     "file": "RoleSystem_InitAllSystemsvoid_00531f50.json",
+     "line": 78,
+     "text": "(char *)&dword_ABC00B + 1,"
+    },
+    {
+     "file": "RoleSystem_InitAllSystemsvoid_00531f50.json",
+     "line": 96,
+     "text": "(char *)&dword_ABC00B + 2,"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "dword_C08150",
+   "va": "0x00C08150",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "scAsmDecoder_Executeint_char_0040e5f0.json",
+    "line": 33,
+    "function": "0x0040e5f0",
+    "ref_text": "*(int *)((char *)&dword_C08150 + v4 * 4) = *(&v3->dword_17AA450 + 546);"
+   },
+   "base_evidence": {
+    "addr": "0x0040e6df",
+    "instruction": "mov    DWORD PTR [eax+0xc08150],edx"
+   },
+   "table_start": "0x00C08150",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "scAsmDecoder_Executeint_char_0040e5f0.json",
+     "line": 33,
+     "text": "*(int *)((char *)&dword_C08150 + v4 * 4) = *(&v3->dword_17AA450 + 546);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "dword_C08154",
+   "va": "0x00C08154",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "scAsmDecoder_Executeint_char_0040e5f0.json",
+    "line": 27,
+    "function": "0x0040e5f0",
+    "ref_text": "*(int *)((char *)&dword_C08154 + v4 * 4) = LODWORD(v3->m_vTargetRotation.x);"
+   },
+   "base_evidence": {
+    "addr": "0x0040e697",
+    "instruction": "mov    DWORD PTR [eax+0xc08154],edx"
+   },
+   "table_start": "0x00C08154",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "scAsmDecoder_Executeint_char_0040e5f0.json",
+     "line": 27,
+     "text": "*(int *)((char *)&dword_C08154 + v4 * 4) = LODWORD(v3->m_vTargetRotation.x);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "dword_C08158",
+   "va": "0x00C08158",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "scAsmDecoder_Executeint_char_0040e5f0.json",
+    "line": 28,
+    "function": "0x0040e5f0",
+    "ref_text": "*(int *)((char *)&dword_C08158 + v4 * 4) = LODWORD(v3->m_vTargetRotation.y);"
+   },
+   "base_evidence": {
+    "addr": "0x0040e6a3",
+    "instruction": "mov    DWORD PTR [eax+0xc08158],edx"
+   },
+   "table_start": "0x00C08158",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "scAsmDecoder_Executeint_char_0040e5f0.json",
+     "line": 28,
+     "text": "*(int *)((char *)&dword_C08158 + v4 * 4) = LODWORD(v3->m_vTargetRotation.y);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "dword_C0815C",
+   "va": "0x00C0815C",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "scAsmDecoder_Executeint_char_0040e5f0.json",
+    "line": 29,
+    "function": "0x0040e5f0",
+    "ref_text": "*(int *)((char *)&dword_C0815C + v4 * 4) = LODWORD(v3->m_vTargetRotation.z);"
+   },
+   "base_evidence": {
+    "addr": "0x0040e6af",
+    "instruction": "mov    DWORD PTR [eax+0xc0815c],edx"
+   },
+   "table_start": "0x00C0815C",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "scAsmDecoder_Executeint_char_0040e5f0.json",
+     "line": 29,
+     "text": "*(int *)((char *)&dword_C0815C + v4 * 4) = LODWORD(v3->m_vTargetRotation.z);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "dword_C9A63C",
+   "va": "0x00C9A63C",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "PAL3_ResetForNewScenevoid_00569110.json",
+    "line": 42,
+    "function": "0x00569110",
+    "ref_text": "if ( *(&dword_C9A63C + 123289 * (dword_D8BBEC == 1)) )"
+   },
+   "base_evidence": {
+    "addr": "0x005691f7",
+    "instruction": "mov    eax,DWORD PTR [ecx*4+0xc9a63c]"
+   },
+   "table_start": "0x00C9A63C",
+   "stride_evidence": {
+    "addr": "0x005691f7",
+    "instruction": "mov    eax,DWORD PTR [ecx*4+0xc9a63c]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "PAL3_ResetForNewScenevoid_00569110.json",
+    "line": 42,
+    "text": "if ( *(&dword_C9A63C + 123289 * (dword_D8BBEC == 1)) )",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "PAL3_ResetForNewScenevoid_00569110.json",
+     "line": 42,
+     "text": "if ( *(&dword_C9A63C + 123289 * (dword_D8BBEC == 1)) )"
+    }
+   ]
+  },
+  {
+   "name": "byte_D8BC2C",
+   "va": "0x00D8BC2C",
+   "type": "char[4]",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "UIBigMap_RenderRolegbMatrixStack_int_00424570.json",
+    "line": 33,
+    "function": "0x00424570",
+    "ref_text": "if ( (byte_D8BC2C[0] & 1) == 0 )"
+   },
+   "base_evidence": {
+    "addr": "0x004245b8",
+    "instruction": "mov    al,ds:0xd8bc2c"
+   },
+   "table_start": "0x00D8BC2C",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "UIBigMap_RenderRolegbMatrixStack_int_00424570.json",
+    "line": 33,
+    "text": "if ( (byte_D8BC2C[0] & 1) == 0 )",
+    "kind": "decomp_compare"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": null,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "UIBigMap_RenderRolegbMatrixStack_int_00424570.json",
+     "line": 33,
+     "text": "if ( (byte_D8BC2C[0] & 1) == 0 )"
+    },
+    {
+     "file": "UIBigMap_RenderRolegbMatrixStack_int_00424570.json",
+     "line": 36,
+     "text": "byte_D8BC2C[0] |= 1u;"
+    },
+    {
+     "file": "UIBigMap_RenderRolegbMatrixStack_int_00424570.json",
+     "line": 41,
+     "text": "if ( (byte_D8BC2C[0] & 2) == 0 )"
+    }
+   ]
+  },
+  {
+   "name": "dword_D8C17C",
+   "va": "0x00D8C17C",
+   "type": "unsigned int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "PalScriptMgr_ExecuteFramefloat_0042f460.json",
+    "line": 111,
+    "function": "0x0042f460",
+    "ref_text": "(__int64)((v11->m_vTargetRotation.x - *(float *)(RolePtr + 128)) / *(float *)&dword_D8C17C)) )"
+   },
+   "base_evidence": {
+    "addr": "0x0042c8f5",
+    "instruction": "mov    ds:0xd8c17c,eax"
+   },
+   "table_start": "0x00D8C17C",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "PalScriptMgr_ExecuteFramefloat_0042f460.json",
+     "line": 111,
+     "text": "(__int64)((v11->m_vTargetRotation.x - *(float *)(RolePtr + 128)) / *(float *)&dword_D8C17C)) )"
+    },
+    {
+     "file": "PalScriptMgr_ExecuteOpcodevoid_0042ebe0.json",
+     "line": 174,
+     "text": "/ *(float *)&dword_D8C17C);"
+    },
+    {
+     "file": "PalScriptMgr_ExecuteOpcodevoid_0042ebe0.json",
+     "line": 176,
+     "text": "v30 = (__int64)(v28 / *(float *)&dword_D8C17C);"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned int 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "dword_DBA014",
+   "va": "0x00DBA014",
+   "type": "unsigned int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "Actor_DoSceneTransitiondouble_int_00537a90.json",
+    "line": 171,
+    "function": "0x00537a90",
+    "ref_text": "v14 = &dword_DBA014;"
+   },
+   "base_evidence": {
+    "addr": "0x00436bed",
+    "instruction": "mov    DWORD PTR [ecx*4+0xdba014],eax"
+   },
+   "table_start": "0x00DBA014",
+   "stride_evidence": {
+    "addr": "0x00436bed",
+    "instruction": "mov    DWORD PTR [ecx*4+0xdba014],eax",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "Actor_DoSceneTransitiondouble_int_00537a90.json",
+     "line": 171,
+     "text": "v14 = &dword_DBA014;"
+    },
+    {
+     "file": "Actor_LoadActorModelint_00538500.json",
+     "line": 231,
+     "text": "v26 = &dword_DBA014;"
+    },
+    {
+     "file": "PalScript_Op_GetHS_Period_typevoid_00436bd0.json",
+     "line": 17,
+     "text": "*(&dword_DBA014 + v5) = v4;"
+    }
+   ]
+  },
+  {
+   "name": "byte_DBA0AC",
+   "va": "0x00DBA0AC",
+   "type": "unsigned __int8 *",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "Actor_DoSceneTransitiondouble_int_00537a90.json",
+    "line": 178,
+    "function": "0x00537a90",
+    "ref_text": "while ( (int)v14 < (int)&byte_DBA0AC );"
+   },
+   "base_evidence": {
+    "addr": "0x004078e6",
+    "instruction": "mov    ecx,0xdba0ac"
+   },
+   "table_start": "0x00DBA0AC",
+   "stride_evidence": null,
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "Actor_DoSceneTransitiondouble_int_00537a90.json",
+    "line": 178,
+    "text": "while ( (int)v14 < (int)&byte_DBA0AC );",
+    "kind": "decomp_compare"
+   },
+   "maturity": "C",
+   "missing": [
+    "stride_machine",
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_proposed": 4,
+   "stride_unproven": true,
+   "access_refs": [
+    {
+     "file": "Actor_DoSceneTransitiondouble_int_00537a90.json",
+     "line": 178,
+     "text": "while ( (int)v14 < (int)&byte_DBA0AC );"
+    },
+    {
+     "file": "Actor_LoadActorModelint_00538500.json",
+     "line": 237,
+     "text": "while ( (int)v26 < (int)&byte_DBA0AC );"
+    },
+    {
+     "file": "PalScript_Op_GetHS_Period_typevoid_00436bd0.json",
+     "line": 18,
+     "text": "*((_BYTE *)&byte_DBA0AC + v5) = v4 != 0;"
+    }
+   ],
+   "stride_proposed_basis": "推测：类型 unsigned __int8 * 在 32 位 MSVC 下宽度/指针宽度为 4B；无机器码步长证据"
+  },
+  {
+   "name": "dword_17AA808",
+   "va": "0x017AA808",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "sub_4F8480_004f8480.json",
+    "line": 106,
+    "function": "0x004f8480",
+    "ref_text": "CCBStage::AddTextLabel(m_selcolor, *(&dword_17AA808 + v4) + 22, *(&dword_17AA818 + v4) + 5);"
+   },
+   "base_evidence": {
+    "addr": "0x004f867e",
+    "instruction": "mov    eax,DWORD PTR [edi*4+0x17aa808]"
+   },
+   "table_start": "0x017AA808",
+   "stride_evidence": {
+    "addr": "0x004f867e",
+    "instruction": "mov    eax,DWORD PTR [edi*4+0x17aa808]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "sub_4F8480_004f8480.json",
+     "line": 106,
+     "text": "CCBStage::AddTextLabel(m_selcolor, *(&dword_17AA808 + v4) + 22, *(&dword_17AA818 + v4) + 5);"
+    }
+   ]
+  },
+  {
+   "name": "dword_17AA818",
+   "va": "0x017AA818",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "sub_4F8480_004f8480.json",
+    "line": 106,
+    "function": "0x004f8480",
+    "ref_text": "CCBStage::AddTextLabel(m_selcolor, *(&dword_17AA808 + v4) + 22, *(&dword_17AA818 + v4) + 5);"
+   },
+   "base_evidence": {
+    "addr": "0x004f8674",
+    "instruction": "mov    edx,DWORD PTR [edi*4+0x17aa818]"
+   },
+   "table_start": "0x017AA818",
+   "stride_evidence": {
+    "addr": "0x004f8674",
+    "instruction": "mov    edx,DWORD PTR [edi*4+0x17aa818]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "sub_4F8480_004f8480.json",
+     "line": 106,
+     "text": "CCBStage::AddTextLabel(m_selcolor, *(&dword_17AA808 + v4) + 22, *(&dword_17AA818 + v4) + 5);"
+    }
+   ]
+  },
+  {
+   "name": "dword_17AA828",
+   "va": "0x017AA828",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "sub_4F8480_004f8480.json",
+    "line": 107,
+    "function": "0x004f8480",
+    "ref_text": "CCBStage::AddTextLabel(m_selcolor, *(&dword_17AA828 + v4) + 31, *(&dword_17AA838 + v4) + 5);"
+   },
+   "base_evidence": {
+    "addr": "0x004f86c1",
+    "instruction": "mov    eax,DWORD PTR [edi*4+0x17aa828]"
+   },
+   "table_start": "0x017AA828",
+   "stride_evidence": {
+    "addr": "0x004f86c1",
+    "instruction": "mov    eax,DWORD PTR [edi*4+0x17aa828]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "sub_4F8480_004f8480.json",
+     "line": 107,
+     "text": "CCBStage::AddTextLabel(m_selcolor, *(&dword_17AA828 + v4) + 31, *(&dword_17AA838 + v4) + 5);"
+    }
+   ]
+  },
+  {
+   "name": "dword_17AA838",
+   "va": "0x017AA838",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "sub_4F8480_004f8480.json",
+    "line": 107,
+    "function": "0x004f8480",
+    "ref_text": "CCBStage::AddTextLabel(m_selcolor, *(&dword_17AA828 + v4) + 31, *(&dword_17AA838 + v4) + 5);"
+   },
+   "base_evidence": {
+    "addr": "0x004f86b7",
+    "instruction": "mov    edx,DWORD PTR [edi*4+0x17aa838]"
+   },
+   "table_start": "0x017AA838",
+   "stride_evidence": {
+    "addr": "0x004f86b7",
+    "instruction": "mov    edx,DWORD PTR [edi*4+0x17aa838]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "sub_4F8480_004f8480.json",
+     "line": 107,
+     "text": "CCBStage::AddTextLabel(m_selcolor, *(&dword_17AA828 + v4) + 31, *(&dword_17AA838 + v4) + 5);"
+    }
+   ]
+  },
+  {
+   "name": "dword_17AA848",
+   "va": "0x017AA848",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "sub_4F8480_004f8480.json",
+    "line": 108,
+    "function": "0x004f8480",
+    "ref_text": "CCBStage::AddTextLabel(m_selcolor, *(&dword_17AA848 + v4) + 23, *(&dword_17AA858 + v4) + 5);"
+   },
+   "base_evidence": {
+    "addr": "0x004f8704",
+    "instruction": "mov    eax,DWORD PTR [edi*4+0x17aa848]"
+   },
+   "table_start": "0x017AA848",
+   "stride_evidence": {
+    "addr": "0x004f8704",
+    "instruction": "mov    eax,DWORD PTR [edi*4+0x17aa848]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "sub_4F8480_004f8480.json",
+     "line": 108,
+     "text": "CCBStage::AddTextLabel(m_selcolor, *(&dword_17AA848 + v4) + 23, *(&dword_17AA858 + v4) + 5);"
+    }
+   ]
+  },
+  {
+   "name": "dword_17AA858",
+   "va": "0x017AA858",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "sub_4F8480_004f8480.json",
+    "line": 108,
+    "function": "0x004f8480",
+    "ref_text": "CCBStage::AddTextLabel(m_selcolor, *(&dword_17AA848 + v4) + 23, *(&dword_17AA858 + v4) + 5);"
+   },
+   "base_evidence": {
+    "addr": "0x004f86fa",
+    "instruction": "mov    edx,DWORD PTR [edi*4+0x17aa858]"
+   },
+   "table_start": "0x017AA858",
+   "stride_evidence": {
+    "addr": "0x004f86fa",
+    "instruction": "mov    edx,DWORD PTR [edi*4+0x17aa858]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "kind": "none_found",
+    "text": "未找到同循环、同索引寄存器、常量边界的 cmp"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "sub_4F8480_004f8480.json",
+     "line": 108,
+     "text": "CCBStage::AddTextLabel(m_selcolor, *(&dword_17AA848 + v4) + 23, *(&dword_17AA858 + v4) + 5);"
+    }
+   ]
+  },
+  {
+   "name": "dword_17AD5C8",
+   "va": "0x017AD5C8",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "CCBStage_OnMessageint_uint_int_0051f1b0.json",
+    "line": 295,
+    "function": "0x0051f1b0",
+    "ref_text": "if ( (int)v76 < *(int *)((char *)&dword_17AD5C8 + v129) )"
+   },
+   "base_evidence": {
+    "addr": "0x00521171",
+    "instruction": "inc    DWORD PTR [eax*4+0x17ad5c8]"
+   },
+   "table_start": "0x017AD5C8",
+   "stride_evidence": {
+    "addr": "0x00521171",
+    "instruction": "inc    DWORD PTR [eax*4+0x17ad5c8]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "CCBStage_OnMessageint_uint_int_0051f1b0.json",
+    "line": 295,
+    "text": "if ( (int)v76 < *(int *)((char *)&dword_17AD5C8 + v129) )",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "CCBStage_OnMessageint_uint_int_0051f1b0.json",
+     "line": 295,
+     "text": "if ( (int)v76 < *(int *)((char *)&dword_17AD5C8 + v129) )"
+    },
+    {
+     "file": "CCBStage_OnMessageint_uint_int_0051f1b0.json",
+     "line": 296,
+     "text": "*(int *)((char *)&dword_17AD5C8 + v129) = (int)v76;"
+    },
+    {
+     "file": "CCBStage_OnMessageint_uint_int_0051f1b0.json",
+     "line": 344,
+     "text": "if ( v90 >= *(int *)((char *)&dword_17AD5C8 + v91) )"
+    }
+   ]
+  },
+  {
+   "name": "dword_17AD5CC",
+   "va": "0x017AD5CC",
+   "type": "int",
+   "table_note": "stride_unproven",
+   "role": "base",
+   "base_user": {
+    "file": "CCBStage_OnMessageint_uint_int_0051f1b0.json",
+    "line": 410,
+    "function": "0x0051f1b0",
+    "ref_text": "if ( v97 < *(int *)((char *)&dword_17AD5CC + v129) )"
+   },
+   "base_evidence": {
+    "addr": "0x005211a2",
+    "instruction": "inc    DWORD PTR [eax*4+0x17ad5cc]"
+   },
+   "table_start": "0x017AD5CC",
+   "stride_evidence": {
+    "addr": "0x005211a2",
+    "instruction": "inc    DWORD PTR [eax*4+0x17ad5cc]",
+    "element_size": 4
+   },
+   "bound_evidence": [],
+   "element_count": null,
+   "termination": {
+    "file": "CCBStage_OnMessageint_uint_int_0051f1b0.json",
+    "line": 410,
+    "text": "if ( v97 < *(int *)((char *)&dword_17AD5CC + v129) )",
+    "kind": "decomp_compare"
+   },
+   "maturity": "B",
+   "missing": [
+    "element_count",
+    "termination"
+   ],
+   "multi_stride_scales": [],
+   "stride_unproven": false,
+   "access_refs": [
+    {
+     "file": "CCBStage_OnMessageint_uint_int_0051f1b0.json",
+     "line": 410,
+     "text": "if ( v97 < *(int *)((char *)&dword_17AD5CC + v129) )"
+    },
+    {
+     "file": "CCBStage_OnMessageint_uint_int_0051f1b0.json",
+     "line": 411,
+     "text": "*(int *)((char *)&dword_17AD5CC + v129) = v97;"
+    },
+    {
+     "file": "CCBStage_OnMessageint_uint_int_0051f1b0.json",
+     "line": 442,
+     "text": "if ( v109 >= *(int *)((char *)&dword_17AD5CC + v110) )"
+    }
+   ]
+  }
+ ]
+}

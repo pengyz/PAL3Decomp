@@ -1,0 +1,72 @@
+{
+ "meta": {
+  "task": "tsk_01M9F39J3FGPXJPBJJZCYS",
+  "date": "2026-12-10",
+  "timebox": "60min",
+  "conclusion_b_class": 0,
+  "a_class_measured": 6,
+  "note": "OFF 形态：1-3 整树 OFF（当天 census），4-6 单单元合成探针（不写共享树）；隔离树事故见 doc §3"
+ },
+ "rows": [
+  {
+   "rule": "_fix_637_fail_units",
+   "file": "pipeline/gen/stages/stage5_fixup.py:5351-5430",
+   "env": "PAL3_DISABLE_637_FAILUNITS",
+   "on": "231/225/6/20 @06:31:06",
+   "off": "231/221/10/25 @06:23:55",
+   "annotation_replace": "不能（aWd/aWe 字符串 extern 已有注解仍错；JUMPOUT/unknown_libname/标量[0] 无注解载体）",
+   "evidence_class": "idb_type_gap+data_model",
+   "decision": "keep"
+  },
+  {
+   "rule": "_fix_639_cleanup",
+   "file": "pipeline/gen/stages/stage5_fixup.py:5482",
+   "env": "PAL3_DISABLE_639_CLEANUP",
+   "on": "231/228/3/12 @09:26:12",
+   "off": "231/225/6/20 @09:15:43",
+   "annotation_replace": "部分（plan/owner 可修；OFF 仍错 ⇒ 注解=入口非替代）",
+   "evidence_class": "plan_owner_gap",
+   "decision": "keep"
+  },
+  {
+   "rule": "_fix_641_cleanup",
+   "file": "pipeline/gen/stages/stage5_fixup.py:5507",
+   "env": "PAL3_DISABLE_641_ART",
+   "on": "231/231/0 @11:57:01",
+   "off": "231/228/3 @11:37:18",
+   "annotation_replace": "不能（位面/间接调用/结构体赋值文本修）",
+   "evidence_class": "platform_abi",
+   "decision": "keep"
+  },
+  {
+   "rule": "_fix_618_free_artifacts",
+   "file": "pipeline/gen/stages/stage5_fixup.py:3216",
+   "env": "PAL3_DISABLE_618_FREEART",
+   "on": "单元 ok（probe_unit 无错）",
+   "off": "free_functions.cpp 合成 OFF：C2065 'fn' undeclared（L9284）",
+   "annotation_replace": "不能（VA 编码名）",
+   "evidence_class": "hexrays_inherent",
+   "decision": "keep"
+  },
+  {
+   "rule": "_fix_zero_param_calls",
+   "file": "pipeline/gen/stages/stage5_fixup.py:488",
+   "env": "无（常开）",
+   "on": "单元 ok",
+   "off": "Config.cpp 合成 OFF `std::_Xran(0)`：C2660 L230",
+   "annotation_replace": "不能（CRT 头零参声明，注解不控 CRT）",
+   "evidence_class": "hexrays_inherent",
+   "decision": "keep"
+  },
+  {
+   "rule": "_fix_581_overload_and_fnptr",
+   "file": "pipeline/gen/stages/stage5_fixup.py:5645",
+   "env": "无（常开）",
+   "on": "单元 ok",
+   "off": "CCBAI.cpp:1292 合成 OFF：C2914 重载歧义",
+   "annotation_replace": "能部分（重载签名可修；OFF 仍错 ⇒ 注解=恢复路径）",
+   "evidence_class": "idb_type_gap",
+   "decision": "keep"
+  }
+ ]
+}

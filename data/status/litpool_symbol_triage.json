@@ -1,0 +1,7671 @@
+{
+ "meta": {
+  "population": 274,
+  "candidate_353": 353,
+  "current_ref_79": 79,
+  "task_card_259": 259,
+  "population_note": "353 candidates from forced-pool-residual.md; current decomp (excluding _stale_purged) leaves 274 with >=1 identifier occurrence and 79 with none. The card 259 came from #676 un-conditional strlit intermediate state; after non-text strlit rollback the current true value is 274. Lead thread seq3 approved using 274 with this note.",
+  "source": "docs/audit/2026-12-11-forced-pool-residual.md + asm/pal3/decomp/*.json (current, _stale_purged excluded) + asm/pal3/ida_structs.json._globals",
+  "form_counts": {
+   "string_arg": 183,
+   "addr_arith": 48,
+   "cmp_or_cast": 39,
+   "other": 4
+  },
+  "addr_rewrite_counts": {
+   "能": 239,
+   "不能": 16,
+   "需实验": 19
+  },
+  "true_string_addr_arith": 21,
+  "known_non_string": 16,
+  "skip_unknown": 18,
+  "method": "word-boundary identifier scan; per-row up to 4 refs; form priority addr_arith > cmp_or_cast > string_arg > other"
+ },
+ "rows": [
+  {
+   "va": 5792192,
+   "decomp_name": "name",
+   "pool_name": "aLossallmoney",
+   "old_refs": 44030,
+   "old_files": 3582,
+   "name": "aLossallmoney",
+   "refs": [
+    {
+     "file": "AddMoney_0040fc90.json",
+     "line": 36,
+     "text": "strcpy(Buffer, PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aLossallmoney));"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[13]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5844472,
+   "decomp_name": "pszName",
+   "pool_name": "aInitSce",
+   "old_refs": 197,
+   "old_files": 33,
+   "name": "aInitSce",
+   "refs": [
+    {
+     "file": "PalScript_ReLoadScriptvoid_00431fb0.json",
+     "line": 14,
+     "text": "PtrArray::InsertAt((PtrArray *)&g_nConditionalCleanupState, aInitSce);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[9]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5854684,
+   "decomp_name": "String1",
+   "pool_name": "aPal3op",
+   "old_refs": 151,
+   "old_files": 22,
+   "name": "aPal3op",
+   "refs": [
+    {
+     "file": "FindOpcodeByName_00437d90.json",
+     "line": 7,
+     "text": "for ( i = aPal3op; ; i += 30 )"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "char[7]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "地址算术/表基址；可写 (char*)0xVA + 偏移，但必须保留索引/边界"
+  },
+  {
+   "va": 5993576,
+   "decomp_name": "aNone",
+   "pool_name": "aNone",
+   "old_refs": 49,
+   "old_files": 18,
+   "name": "aNone",
+   "refs": [
+    {
+     "file": "CameraCtrl_CreateCameraUIint_0048d5d0.json",
+     "line": 632,
+     "text": "sprintf(this->m_szCamPath, \"%s\", aNone);"
+    },
+    {
+     "file": "CreateSceneEntities_00496190.json",
+     "line": 413,
+     "text": "sprintf((char *const)(nSceneId + 104), \"%s\", aNone);"
+    },
+    {
+     "file": "EquipUI_HandleInputint_int_00494d70.json",
+     "line": 68,
+     "text": "sprintf(this->m_equipItemPathBuf, \"%s\", aNone);"
+    },
+    {
+     "file": "EquipUI_HandleInputint_int_00494d70.json",
+     "line": 104,
+     "text": "sprintf(this->m_equipItemPathBuf, \"%s\", aNone);"
+    }
+   ],
+   "ref_count": 49,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5813332,
+   "decomp_name": "filename",
+   "pool_name": "aDatascriptScen_0",
+   "old_refs": 43,
+   "old_files": 9,
+   "name": "aDatascriptScen_0",
+   "refs": [
+    {
+     "file": "ScriptSystem_Initvoid_0041efa0.json",
+     "line": 12,
+     "text": "PalScript::LoadFromFile((PalScript *)&String, aDatascriptScen_0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[21]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6098816,
+   "decomp_name": "aUiGamemainuiSw",
+   "pool_name": "aUiGamemainuiSw",
+   "old_refs": 42,
+   "old_files": 2,
+   "name": "aUiGamemainuiSw",
+   "refs": [
+    {
+     "file": "Scene_ReplaceTexturesvoid_004ac8b0.json",
+     "line": 136,
+     "text": "PalScriptWaitObj::ReleaseObject((PalScriptWaitObj *)&this->m_roles[37].m_path_region[1508], aUiGamemainuiSw);"
+    },
+    {
+     "file": "sub_4AB6B0_004ab6b0.json",
+     "line": 630,
+     "text": "PalScriptWaitObj::ReleaseObject((PalScriptWaitObj *)&this[1].m_par2[62]._texName[224], aUiGamemainuiSw);"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[37]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5781428,
+   "decomp_name": "msg",
+   "pool_name": "aCouldNotAlloca",
+   "old_refs": 41,
+   "old_files": 11,
+   "name": "aCouldNotAlloca",
+   "refs": [
+    {
+     "file": "PAL3_InitGameint_00404800.json",
+     "line": 141,
+     "text": "qmemcpy(pExceptionObject, Logger::FormatException((Logger *)ArgList, aCouldNotAlloca), sizeof(pExceptionObject));"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[45]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5993604,
+   "decomp_name": "aName",
+   "pool_name": "aName",
+   "old_refs": 34,
+   "old_files": 11,
+   "name": "aName",
+   "refs": [
+    {
+     "file": "CCBControlWindow_CreateControlsint_int_0051ad10.json",
+     "line": 108,
+     "text": "UIListBox::SetColumnHead((UIListBox *)*p_m_pButtonSkill, (int)aName, 150);"
+    },
+    {
+     "file": "CCBUICtrl_AddTasktagUITask_int_0051a430.json",
+     "line": 82,
+     "text": "UIListBox::SetColumnHead(*m_aGravityParams, (int)aName, 96);"
+    },
+    {
+     "file": "CCBUICtrl_CommandEditDialogProcint_int_int_int_int_004e24c0.json",
+     "line": 146,
+     "text": "lParam[3] = (LPARAM)aName;"
+    },
+    {
+     "file": "CCBUICtrl_CommandEditDialogProcint_int_int_int_int_004e24c0.json",
+     "line": 162,
+     "text": "lParam[3] = (LPARAM)aName;"
+    }
+   ],
+   "ref_count": 34,
+   "forms": [
+    "cmp_or_cast",
+    "other"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 6014752,
+   "decomp_name": "asc_5BC720",
+   "pool_name": "aUiAssistantCom_11",
+   "old_refs": 21,
+   "old_files": 4,
+   "name": "aUiAssistantCom_11",
+   "refs": [
+    {
+     "file": "CameraCtrl_CreateCameraUIint_0048d5d0.json",
+     "line": 234,
+     "text": "UIListBox::GetSel((UIListBox *)&this[58].m_aCameraRuntimeState[660], (int)aUiAssistantCom_11, v20);"
+    },
+    {
+     "file": "CameraCtrl_CreateCameraUIint_0048d5d0.json",
+     "line": 258,
+     "text": "UIListBox::GetSel((UIListBox *)(&this[58].m_CamBlocks + 141), (int)aUiAssistantCom_11, v22);"
+    },
+    {
+     "file": "CameraCtrl_CreateCameraUIint_0048d5d0.json",
+     "line": 282,
+     "text": "UIListBox::GetSel((UIListBox *)&this[59].m_cameraTransitionState[104], (int)aUiAssistantCom_11, v24);"
+    },
+    {
+     "file": "CameraCtrl_CreateCameraUIint_0048d5d0.json",
+     "line": 308,
+     "text": "UIListBox::GetSel((UIListBox *)&this[59].m_aCameraRuntimeState[196], (int)aUiAssistantCom_11, v26);"
+    }
+   ],
+   "ref_count": 21,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[40]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 5781920,
+   "decomp_name": "param_1",
+   "pool_name": "aConfigIni",
+   "old_refs": 21,
+   "old_files": 7,
+   "name": "aConfigIni",
+   "refs": [
+    {
+     "file": "PAL3_CheckSystemRequireint_00406310.json",
+     "line": 43,
+     "text": "Config::FormatSectionPath(&v13, aConfigIni, v8);"
+    },
+    {
+     "file": "PAL3_HasCommandLineParamvoid_004068c0.json",
+     "line": 19,
+     "text": "Config::FormatSectionPath(Buffer, aConfigIni, v3);"
+    },
+    {
+     "file": "PAL3_ParseCmdLinechar_const_004066f0.json",
+     "line": 28,
+     "text": "Config::FormatSectionPath(FileName, aConfigIni, v3);"
+    }
+   ],
+   "ref_count": 3,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[11]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5792096,
+   "decomp_name": "tex",
+   "pool_name": "aUiFlexNote_0",
+   "old_refs": 21,
+   "old_files": 6,
+   "name": "aUiFlexNote_0",
+   "refs": [
+    {
+     "file": "PAL3_InitSubsystemsvoid_00408be0.json",
+     "line": 14,
+     "text": "UINote::Create((UINote *)&g_pUITextArea, 1, (int)&v3, 0, aUiFlexNote_0);"
+    },
+    {
+     "file": "UIDialog_Initint_00450b30.json",
+     "line": 10,
+     "text": "UINote::Create((UINote *)&this[1], 1, (int)&a2, (int)this, aUiFlexNote_0);"
+    },
+    {
+     "file": "UIRoleSelectDialog_CreateDialogint_void_int_char_00451980.json",
+     "line": 11,
+     "text": "UINote::Create((UINote *)&this->m_aRoleSelectSlotRecords[432], 0, (int)pRect, (int)this, aUiFlexNote_0);"
+    }
+   ],
+   "ref_count": 3,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[13]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5966636,
+   "decomp_name": "aUiGamemainuiSy",
+   "pool_name": "aUiGamemainuiSy",
+   "old_refs": 20,
+   "old_files": 2,
+   "name": "aUiGamemainuiSy",
+   "refs": [
+    {
+     "file": "TaskBookUI_CreateEntryint_int_int_int_00454ca0.json",
+     "line": 75,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_btnPar2[14][0].m_helix_rx, aUiGamemainuiSy, v10);"
+    },
+    {
+     "file": "UITitle_JDHY_PopulateContentvoid_004b0820.json",
+     "line": 207,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_unk_0x25B7C, aUiGamemainuiSy, v12);"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[32]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5993596,
+   "decomp_name": "aPrice",
+   "pool_name": "aPrice",
+   "old_refs": 14,
+   "old_files": 4,
+   "name": "aPrice",
+   "refs": [
+    {
+     "file": "LineupUI_InitListViewvoid_00471590.json",
+     "line": 344,
+     "text": "UIListBox::SetColumnHead((UIListBox *)&this->m_btnPar2[58]._element.m_text[8], (int)aPrice, 52);"
+    },
+    {
+     "file": "LineupUI_InitListViewvoid_00471590.json",
+     "line": 382,
+     "text": "UIListBox::SetColumnHead((UIListBox *)&this->m_btnPar2[60]._element.m_nTextW, (int)aPrice, 52);"
+    },
+    {
+     "file": "LineupUI_InitListViewvoid_00471590.json",
+     "line": 423,
+     "text": "UIListBox::SetColumnHead((UIListBox *)&this->m_btnPar2[63].par_radiusY, (int)aPrice, 52);"
+    },
+    {
+     "file": "LineupUI_InitListViewvoid_00471590.json",
+     "line": 463,
+     "text": "UIListBox::SetColumnHead((LineupUI *)&this->m_btnPar2[65].m_posy, (int)aPrice, 52);"
+    }
+   ],
+   "ref_count": 14,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[6]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 6129656,
+   "decomp_name": "dword_5D87F8",
+   "pool_name": "None",
+   "old_refs": 12,
+   "old_files": 2,
+   "name": "dword_5D87F8",
+   "refs": [
+    {
+     "file": "CCBUICtrl_InitUIvoid_004e3a20.json",
+     "line": 27,
+     "text": "dword_5D87FC = dword_5D87F8;"
+    },
+    {
+     "file": "CCBUICtrl_InitUIvoid_004e3a20.json",
+     "line": 31,
+     "text": "v3 = *(_DWORD *)(CCBRoleState::InitUI((CCBRoleState *)this->m_fontcolor.Color, dword_5D87F8)"
+    },
+    {
+     "file": "CCBUICtrl_InitUIvoid_004e3a20.json",
+     "line": 33,
+     "text": "v16 = *(_BYTE *)(CCBRoleState::InitUI((CCBRoleState *)this->m_fontcolor.Color, dword_5D87F8)"
+    },
+    {
+     "file": "CCBUICtrl_InitUIvoid_004e3a20.json",
+     "line": 37,
+     "text": "v21 = *(unsigned __int8 *)(CCBRoleState::InitUI((CCBRoleState *)this->m_fontcolor.Color, dword_5D87F8)"
+    }
+   ],
+   "ref_count": 12,
+   "forms": [
+    "addr_arith",
+    "string_arg"
+   ],
+   "form": "addr_arith",
+   "idb_type": "DWORD",
+   "addr_rewrite": "不能",
+   "is_string": false,
+   "reason": "IDB 类型 DWORD 非 char[]，直接 (char*)0xVA 会丢元素类型；应按该类型的数组/标量注解"
+  },
+  {
+   "va": 6050836,
+   "decomp_name": "aUiGamemainuiJu",
+   "pool_name": "aUiGamemainuiJu",
+   "old_refs": 10,
+   "old_files": 2,
+   "name": "aUiGamemainuiJu",
+   "refs": [
+    {
+     "file": "LineupUI_OnMessageint_uint_int_00480600.json",
+     "line": 115,
+     "text": "PalScript::LoadModel((PalScript *)&this->m_exitPageRect[72], aUiGamemainuiJu, 0);"
+    },
+    {
+     "file": "ProcessTree_0047f590.json",
+     "line": 73,
+     "text": "PalScript::LoadModel((PalScript *)(parent + 154412), aUiGamemainuiJu, 0);"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[40]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6224848,
+   "decomp_name": "pszModelName",
+   "pool_name": "aEncampScene",
+   "old_refs": 10,
+   "old_files": 3,
+   "name": "aEncampScene",
+   "refs": [
+    {
+     "file": "CCBStageScene_CreateCameravoid_0052b3b0.json",
+     "line": 127,
+     "text": "UI3DCtrl::LoadModel((UI3DCtrl *)v7, aEncampScene);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[13]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5834292,
+   "decomp_name": "aM15",
+   "pool_name": "aM15",
+   "old_refs": 9,
+   "old_files": 2,
+   "name": "aM15",
+   "refs": [
+    {
+     "file": "PalScript_Op_HaveItemvoid_004378e0.json",
+     "line": 52,
+     "text": "if ( !UIScene::ProcessInput(v8, (char)aM15, aA)"
+    },
+    {
+     "file": "PalScript_Op_HaveItemvoid_004378e0.json",
+     "line": 53,
+     "text": "&& !UIScene::ProcessInput(v9, (char)aM15, aB)"
+    },
+    {
+     "file": "PalScript_Op_HaveItemvoid_004378e0.json",
+     "line": 54,
+     "text": "&& !UIScene::ProcessInput(v10, (char)aM15, aC_0)"
+    },
+    {
+     "file": "PalScript_Op_HaveItemvoid_004378e0.json",
+     "line": 55,
+     "text": "&& !UIScene::ProcessInput(v11, (char)aM15, aD)"
+    }
+   ],
+   "ref_count": 9,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[4]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 6129660,
+   "decomp_name": "dword_5D87FC",
+   "pool_name": "None",
+   "old_refs": 9,
+   "old_files": 2,
+   "name": "dword_5D87FC",
+   "refs": [
+    {
+     "file": "CCBUICtrl_InitUI_4E3D90void_004e3d90.json",
+     "line": 25,
+     "text": "nVal = *(_DWORD *)(CCBRoleState::InitUI((CCBRoleState *)v1->m_fontcolor.Color, dword_5D87FC)"
+    },
+    {
+     "file": "CCBUICtrl_InitUI_4E3D90void_004e3d90.json",
+     "line": 27,
+     "text": "CCBRoleState::InitUI((CCBRoleState *)v1->m_fontcolor.Color, dword_5D87FC);"
+    },
+    {
+     "file": "CCBUICtrl_InitUI_4E3D90void_004e3d90.json",
+     "line": 28,
+     "text": "CCBRoleState::InitUI((CCBRoleState *)v1->m_fontcolor.Color, dword_5D87FC);"
+    },
+    {
+     "file": "CCBUICtrl_InitUI_4E3D90void_004e3d90.json",
+     "line": 74,
+     "text": "*(_BYTE *)(CCBRoleState::InitUI((CCBRoleState *)this->m_fontcolor.Color, dword_5D87FC)"
+    }
+   ],
+   "ref_count": 9,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "DWORD",
+   "addr_rewrite": "不能",
+   "is_string": false,
+   "reason": "IDB 类型 DWORD 非 char[]，直接 (char*)0xVA 会丢元素类型；应按该类型的数组/标量注解"
+  },
+  {
+   "va": 5802428,
+   "decomp_name": "aOver",
+   "pool_name": "aOver",
+   "old_refs": 9,
+   "old_files": 8,
+   "name": "aOver",
+   "refs": [
+    {
+     "file": "CCBStage_GetOBBoxint_005092b0.json",
+     "line": 40,
+     "text": "LODWORD(this->m_aTask[2].SubTask[14].fTemp4) = gbCrc32Compute(aOver);"
+    },
+    {
+     "file": "CCBStage_SetDatavoid_004fb9f0.json",
+     "line": 21,
+     "text": "result = gbCrc32Compute(aOver);"
+    },
+    {
+     "file": "Object3D_CaculateRelativefloat_0047d690.json",
+     "line": 60,
+     "text": "v3 = gbCrc32Compute(aOver);"
+    },
+    {
+     "file": "Object3D_Destroyvoid_0047cf40.json",
+     "line": 12,
+     "text": "v2 = gbCrc32Compute(aOver);"
+    }
+   ],
+   "ref_count": 9,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5782056,
+   "decomp_name": "aSoftwareSoftst",
+   "pool_name": "aSoftwareSoftst",
+   "old_refs": 9,
+   "old_files": 5,
+   "name": "aSoftwareSoftst",
+   "refs": [
+    {
+     "file": "MiniGame2Update_0052f350.json",
+     "line": 31,
+     "text": "PAL3::WriteRegistryDwordEx(aSoftwareSoftst, (DWORD)aSGameC, 1);"
+    },
+    {
+     "file": "PAL3_SnapScreenvoid_00406ff0.json",
+     "line": 16,
+     "text": "PAL3::ReadRegistryValue(aSoftwareSoftst, (DWORD)aSGameA, 1);"
+    },
+    {
+     "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+     "line": 299,
+     "text": "ReadRegistryString(aSoftwareSoftst, aSGameA, (char *)Data);"
+    },
+    {
+     "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+     "line": 300,
+     "text": "ReadRegistryString(aSoftwareSoftst, aSGameB, (char *)v47);"
+    }
+   ],
+   "ref_count": 9,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[30]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 10492672,
+   "decomp_name": "byte_A01B00",
+   "pool_name": "None",
+   "old_refs": 9,
+   "old_files": 1,
+   "name": "byte_A01B00",
+   "refs": [
+    {
+     "file": "Update_0051dfd0.json",
+     "line": 148,
+     "text": "byte_A01B00,"
+    },
+    {
+     "file": "Update_0051dfd0.json",
+     "line": 160,
+     "text": "(*(void (__thiscall **)(int, char *, int *, int))(v5 + 16))(nPanelId + 512, byte_A01B00, &v120, nPanelId);"
+    },
+    {
+     "file": "Update_0051dfd0.json",
+     "line": 174,
+     "text": "(*(void (__thiscall **)(int, char *, int *, int))(v9 + 16))(nPanelId + 816, byte_A01B00, &v116, nPanelId);"
+    },
+    {
+     "file": "Update_0051dfd0.json",
+     "line": 201,
+     "text": "v15 = (*(int (__thiscall **)(int, char *, int *, int))(v14 + 16))(nPanelId + 968, byte_A01B00, &v116, nPanelId);"
+    }
+   ],
+   "ref_count": 9,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[4]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5802388,
+   "decomp_name": "pszOpt2",
+   "pool_name": "aHold",
+   "old_refs": 9,
+   "old_files": 4,
+   "name": "aHold",
+   "refs": [
+    {
+     "file": "RoleSystem_StopAndResetPathvoid_00417bc0.json",
+     "line": 13,
+     "text": "SetActionByName((const char *)&this->m_partyActor.m_Actor, 0, aHold);"
+    },
+    {
+     "file": "RoleSystem_UpdateActionStatefloat_004150c0.json",
+     "line": 81,
+     "text": "if ( Object3D::CheckMessage((Object3D *)&this->m_partyActor.m_Actor, aHold) )"
+    },
+    {
+     "file": "RoleSystem_UpdateActionStatefloat_004150c0.json",
+     "line": 94,
+     "text": "if ( Object3D::CheckMessage((Object3D *)&this->m_partyActor.m_Actor, aHold) )"
+    },
+    {
+     "file": "RoleSystem_UpdateActionStatefloat_004150c0.json",
+     "line": 154,
+     "text": "v35 = gbCrc32Compute(aHold);"
+    }
+   ],
+   "ref_count": 5,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5844596,
+   "decomp_name": "aLongkui",
+   "pool_name": "aLongkui",
+   "old_refs": 8,
+   "old_files": 8,
+   "name": "aLongkui",
+   "refs": [
+    {
+     "file": "CCBRoleState_FormatItemResultTextint_00502950.json",
+     "line": 88,
+     "text": "v12 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aLongkui);"
+    },
+    {
+     "file": "CCBRoleState_FormatMagicResultTextint_00502cc0.json",
+     "line": 53,
+     "text": "v12 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aLongkui);"
+    },
+    {
+     "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
+     "line": 55,
+     "text": "v12 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aLongkui);"
+    },
+    {
+     "file": "CCBRoleState_GetSlotActionTypeint_char_004fa560.json",
+     "line": 15,
+     "text": "result = sprintf((char *const)Buffer, aLongkui);"
+    }
+   ],
+   "ref_count": 8,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[8]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5857932,
+   "decomp_name": "pTemplate",
+   "pool_name": "aEffectscn104sT",
+   "old_refs": 8,
+   "old_files": 2,
+   "name": "aEffectscn104sT",
+   "refs": [
+    {
+     "file": "PalScript_Op_WaterMagicvoid_00438d20.json",
+     "line": 40,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)LODWORD(g_fGameSpeed), aEffectscn104sT, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[19]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5844576,
+   "decomp_name": "aChangqing",
+   "pool_name": "aChangqing",
+   "old_refs": 8,
+   "old_files": 8,
+   "name": "aChangqing",
+   "refs": [
+    {
+     "file": "CCBRoleState_FormatItemResultTextint_00502950.json",
+     "line": 99,
+     "text": "v8 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aChangqing);"
+    },
+    {
+     "file": "CCBRoleState_FormatMagicResultTextint_00502cc0.json",
+     "line": 68,
+     "text": "v8 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aChangqing);"
+    },
+    {
+     "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
+     "line": 68,
+     "text": "v6 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aChangqing);"
+    },
+    {
+     "file": "CCBRoleState_GetSlotActionTypeint_char_004fa560.json",
+     "line": 21,
+     "text": "result = sprintf((char *const)Buffer, aChangqing);"
+    }
+   ],
+   "ref_count": 8,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[10]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6213408,
+   "decomp_name": "aSubgameApprais",
+   "pool_name": "aSubgameApprais",
+   "old_refs": 8,
+   "old_files": 1,
+   "name": "aSubgameApprais",
+   "refs": [
+    {
+     "file": "PAL_GDB_InitSkillDisplayvoid_00528650.json",
+     "line": 54,
+     "text": "PalScript::LoadResource((PalScript *)this, aSubgameApprais);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[38]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6131136,
+   "decomp_name": "dword_5D8DC0",
+   "pool_name": "None",
+   "old_refs": 8,
+   "old_files": 1,
+   "name": "dword_5D8DC0",
+   "refs": [
+    {
+     "file": "sub_4FA760_004fa760.json",
+     "line": 18,
+     "text": "v2 = dword_5D8DC0;"
+    },
+    {
+     "file": "sub_4FA760_004fa760.json",
+     "line": 21,
+     "text": "if ( nVal == dword_5D8DC0 )"
+    },
+    {
+     "file": "sub_4FA760_004fa760.json",
+     "line": 28,
+     "text": "v5 = &dword_5D8DC0;"
+    },
+    {
+     "file": "sub_4FA760_004fa760.json",
+     "line": 38,
+     "text": "this[1].m_id = *(&dword_5D8DC0 + v3);"
+    }
+   ],
+   "ref_count": 8,
+   "forms": [
+    "addr_arith",
+    "string_arg"
+   ],
+   "form": "addr_arith",
+   "idb_type": "DWORD",
+   "addr_rewrite": "不能",
+   "is_string": false,
+   "reason": "IDB 类型 DWORD 非 char[]，直接 (char*)0xVA 会丢元素类型；应按该类型的数组/标量注解"
+  },
+  {
+   "va": 5844588,
+   "decomp_name": "aZixuan",
+   "pool_name": "aZixuan",
+   "old_refs": 8,
+   "old_files": 8,
+   "name": "aZixuan",
+   "refs": [
+    {
+     "file": "CCBRoleState_FormatItemResultTextint_00502950.json",
+     "line": 94,
+     "text": "v8 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aZixuan);"
+    },
+    {
+     "file": "CCBRoleState_FormatMagicResultTextint_00502cc0.json",
+     "line": 61,
+     "text": "v8 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aZixuan);"
+    },
+    {
+     "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
+     "line": 62,
+     "text": "v6 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aZixuan);"
+    },
+    {
+     "file": "CCBRoleState_GetSlotActionTypeint_char_004fa560.json",
+     "line": 18,
+     "text": "result = sprintf((char *const)Buffer, aZixuan);"
+    }
+   ],
+   "ref_count": 8,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[7]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5802344,
+   "decomp_name": "pszOpt1",
+   "pool_name": "aC08",
+   "old_refs": 8,
+   "old_files": 2,
+   "name": "aC08",
+   "refs": [
+    {
+     "file": "RoleSystem_GetCountvoid_0041bbe0.json",
+     "line": 13,
+     "text": "SetActionByName((const char *)&this->m_partyActor.m_Actor, aC08, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[4]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5844604,
+   "decomp_name": "aXuejian",
+   "pool_name": "aXuejian",
+   "old_refs": 8,
+   "old_files": 8,
+   "name": "aXuejian",
+   "refs": [
+    {
+     "file": "CCBRoleState_FormatItemResultTextint_00502950.json",
+     "line": 83,
+     "text": "v8 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aXuejian);"
+    },
+    {
+     "file": "CCBRoleState_FormatMagicResultTextint_00502cc0.json",
+     "line": 47,
+     "text": "v8 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aXuejian);"
+    },
+    {
+     "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
+     "line": 49,
+     "text": "v6 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aXuejian);"
+    },
+    {
+     "file": "CCBRoleState_GetSlotActionTypeint_char_004fa560.json",
+     "line": 12,
+     "text": "result = sprintf((char *const)Buffer, aXuejian);"
+    }
+   ],
+   "ref_count": 8,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[8]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5782100,
+   "decomp_name": "aWriteRegError",
+   "pool_name": "aWriteRegError",
+   "old_refs": 7,
+   "old_files": 7,
+   "name": "aWriteRegError",
+   "refs": [
+    {
+     "file": "Initialize_8190_00528190.json",
+     "line": 29,
+     "text": "result = ShowMessageBox(v7, aWriteRegError);"
+    },
+    {
+     "file": "PAL3_ReadRegistryValuevoid_004070a0.json",
+     "line": 30,
+     "text": "result = ShowMessageBox(v7, aWriteRegError);"
+    },
+    {
+     "file": "PAL3_WriteRegistryDwordExvoid_0052f570.json",
+     "line": 30,
+     "text": "result = ShowMessageBox(v7, aWriteRegError);"
+    },
+    {
+     "file": "PAL3_WriteRegistryDwordvoid_0044e2b0.json",
+     "line": 30,
+     "text": "result = ShowMessageBox(v7, aWriteRegError);"
+    }
+   ],
+   "ref_count": 7,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[16]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6130560,
+   "decomp_name": "byte_5D8B80",
+   "pool_name": "asc_5D8B80",
+   "old_refs": 7,
+   "old_files": 6,
+   "name": "asc_5D8B80",
+   "refs": [
+    {
+     "file": "CCBStageCam_UpdateFollowTargetint_004e9a70.json",
+     "line": 32,
+     "text": "sprintf((char *const)&g_CCBStageCamBuffer, asc_5D8B80);"
+    },
+    {
+     "file": "CCBStageScene_Rendervoid_00511790.json",
+     "line": 52,
+     "text": "CIniFile::ReadLine(&v15, asc_5D8B80, &v16);"
+    },
+    {
+     "file": "CCBStageScene_ShowAxisvoid_00511970.json",
+     "line": 13,
+     "text": "CIniFile::ReadLine(&v5, asc_5D8B80, &this->m_fInitAxisX);"
+    },
+    {
+     "file": "CCBStageScene_ShowAxisvoid_00511970.json",
+     "line": 27,
+     "text": "CIniFile::ReadLine(&v5, asc_5D8B80, &this->m_vecFiveLineupPos.z);"
+    }
+   ],
+   "ref_count": 7,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[2]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6111556,
+   "decomp_name": "aGfxscriptAddit",
+   "pool_name": "aGfxscriptAddit",
+   "old_refs": 7,
+   "old_files": 5,
+   "name": "aGfxscriptAddit",
+   "refs": [
+    {
+     "file": "C3DSpark_C3DSparkvoid_004d6670.json",
+     "line": 34,
+     "text": "this->m_pAdditiveBlend = gbEffectMgr::NewRenderEffect(gfxMgr->pEffectMgr, aGfxscriptAddit, 0);"
+    },
+    {
+     "file": "CEffMgr_Createint_int_int_004cda10.json",
+     "line": 22,
+     "text": "v6 = gbEffectMgr::NewRenderEffect(*(gbEffectMgr **)(v5 + 200), aGfxscriptAddit, 0);"
+    },
+    {
+     "file": "PAL3_CreateRenderEffectsvoid_004c58c0.json",
+     "line": 11,
+     "text": "v2 = gbEffectMgr::NewRenderEffect(*(gbEffectMgr **)(*(_DWORD *)v1 + 200), aGfxscriptAddit, 0);"
+    },
+    {
+     "file": "PAL3_CreateRenderEffectsvoid_004c58c0.json",
+     "line": 14,
+     "text": "result = (int)gbEffectMgr::NewRenderEffect(*(gbEffectMgr **)(v3 + 200), aGfxscriptAddit, 0);"
+    }
+   ],
+   "ref_count": 6,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[28]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5844612,
+   "decomp_name": "aJingtian",
+   "pool_name": "aJingtian",
+   "old_refs": 7,
+   "old_files": 7,
+   "name": "aJingtian",
+   "refs": [
+    {
+     "file": "CCBRoleState_FormatItemResultTextint_00502950.json",
+     "line": 78,
+     "text": "v8 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aJingtian);"
+    },
+    {
+     "file": "CCBRoleState_FormatMagicResultTextint_00502cc0.json",
+     "line": 40,
+     "text": "v8 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aJingtian);"
+    },
+    {
+     "file": "CCBRoleState_FormatSkillResultTextint_005025c0.json",
+     "line": 43,
+     "text": "v6 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aJingtian);"
+    },
+    {
+     "file": "CCBRoleState_GetSlotActionTypeint_char_004fa560.json",
+     "line": 9,
+     "text": "result = sprintf((char *const)Buffer, aJingtian);"
+    }
+   ],
+   "ref_count": 7,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[9]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6066628,
+   "decomp_name": "aLv",
+   "pool_name": "aLv",
+   "old_refs": 6,
+   "old_files": 1,
+   "name": "aLv",
+   "refs": [
+    {
+     "file": "CameraCtrl_CreateCameraUIint_0048d5d0.json",
+     "line": 268,
+     "text": "UIListBox::SetColumnHead((UIListBox *)(&this[58].m_CamBlocks + 141), (int)aLv, 38);"
+    },
+    {
+     "file": "CameraCtrl_CreateCameraUIint_0048d5d0.json",
+     "line": 292,
+     "text": "UIListBox::SetColumnHead((UIListBox *)&this[59].m_cameraTransitionState[104], (int)aLv, 38);"
+    },
+    {
+     "file": "CameraCtrl_CreateCameraUIint_0048d5d0.json",
+     "line": 318,
+     "text": "UIListBox::SetColumnHead((UIListBox *)&this[59].m_aCameraRuntimeState[196], (int)aLv, 38);"
+    },
+    {
+     "file": "CameraCtrl_CreateCameraUIint_0048d5d0.json",
+     "line": 344,
+     "text": "UIListBox::SetColumnHead((UIListBox *)(&this[59].m_CamBlocks + 25), (int)aLv, 38);"
+    }
+   ],
+   "ref_count": 6,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[3]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 6051348,
+   "decomp_name": "aUiGamemainuiJu_22",
+   "pool_name": "aUiGamemainuiJu_22",
+   "old_refs": 6,
+   "old_files": 2,
+   "name": "aUiGamemainuiJu_22",
+   "refs": [
+    {
+     "file": "LineupUI_OnMessageint_uint_int_00480600.json",
+     "line": 129,
+     "text": "PalScript::LoadModel((PalScript *)&this->m_exitPageRect[72], aUiGamemainuiJu_22, 0);"
+    },
+    {
+     "file": "LineupUI_OnMessageint_uint_int_00480600.json",
+     "line": 287,
+     "text": "PalScript::LoadModel((PalScript *)&this->m_exitPageRect[72], aUiGamemainuiJu_22, 0);"
+    },
+    {
+     "file": "LineupUI_OnMessageint_uint_int_00480600.json",
+     "line": 399,
+     "text": "PalScript::LoadModel((PalScript *)&this->m_exitPageRect[72], aUiGamemainuiJu_22, 0);"
+    },
+    {
+     "file": "LineupUI_OnMessageint_uint_int_00480600.json",
+     "line": 514,
+     "text": "PalScript::LoadModel((PalScript *)&this->m_exitPageRect[72], aUiGamemainuiJu_22, 0);"
+    }
+   ],
+   "ref_count": 6,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[39]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6197352,
+   "decomp_name": "pszTexBase",
+   "pool_name": "aSubgameApprais_18",
+   "old_refs": 6,
+   "old_files": 2,
+   "name": "aSubgameApprais_18",
+   "refs": [
+    {
+     "file": "SkillUI_Updateint_int_00526740.json",
+     "line": 68,
+     "text": "aSubgameApprais_18,"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[25]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6066616,
+   "decomp_name": "aUsetimes",
+   "pool_name": "aUsetimes",
+   "old_refs": 6,
+   "old_files": 1,
+   "name": "aUsetimes",
+   "refs": [
+    {
+     "file": "CameraCtrl_CreateCameraUIint_0048d5d0.json",
+     "line": 269,
+     "text": "UIListBox::SetColumnHead((UIListBox *)(&this[58].m_CamBlocks + 141), (int)aUsetimes, 72);"
+    },
+    {
+     "file": "CameraCtrl_CreateCameraUIint_0048d5d0.json",
+     "line": 293,
+     "text": "UIListBox::SetColumnHead((UIListBox *)&this[59].m_cameraTransitionState[104], (int)aUsetimes, 72);"
+    },
+    {
+     "file": "CameraCtrl_CreateCameraUIint_0048d5d0.json",
+     "line": 319,
+     "text": "UIListBox::SetColumnHead((UIListBox *)&this[59].m_aCameraRuntimeState[196], (int)aUsetimes, 72);"
+    },
+    {
+     "file": "CameraCtrl_CreateCameraUIint_0048d5d0.json",
+     "line": 345,
+     "text": "UIListBox::SetColumnHead((UIListBox *)(&this[59].m_CamBlocks + 25), (int)aUsetimes, 72);"
+    }
+   ],
+   "ref_count": 6,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[9]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 6066576,
+   "decomp_name": "byte_5C9190",
+   "pool_name": "asc_5C9190",
+   "old_refs": 6,
+   "old_files": 2,
+   "name": "asc_5C9190",
+   "refs": [
+    {
+     "file": "CameraCtrl_UpdateBlendWeightint_int_0048d040.json",
+     "line": 86,
+     "text": "lstrcatA((LPSTR)p_m_szText, asc_5C9190);"
+    },
+    {
+     "file": "CameraCtrl_UpdateBlendWeightint_int_0048d040.json",
+     "line": 102,
+     "text": "lstrcatA((LPSTR)p_m_szText, asc_5C9190);"
+    },
+    {
+     "file": "CameraCtrl_UpdateBlendWeightint_int_0048d040.json",
+     "line": 155,
+     "text": "lstrcatA((LPSTR)p_m_szText, asc_5C9190);"
+    },
+    {
+     "file": "CameraCtrl_UpdateBlendWeightint_int_0048d040.json",
+     "line": 180,
+     "text": "lstrcatA((LPSTR)p_m_szText, asc_5C9190);"
+    }
+   ],
+   "ref_count": 6,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5682928,
+   "decomp_name": "dword_56B6F0",
+   "pool_name": "None",
+   "old_refs": 6,
+   "old_files": 1,
+   "name": "dword_56B6F0",
+   "refs": [
+    {
+     "file": "LineupUI_InitListViewvoid_00471590.json",
+     "line": 189,
+     "text": "v14 = *(DWORD *)((char *)&dword_56B6F0 + v2);"
+    },
+    {
+     "file": "LineupUI_InitListViewvoid_00471590.json",
+     "line": 201,
+     "text": "*(DWORD *)((char *)&dword_56B6F0 + v2),"
+    },
+    {
+     "file": "LineupUI_InitListViewvoid_00471590.json",
+     "line": 211,
+     "text": "*(DWORD *)((char *)&dword_56B6F0 + v2),"
+    },
+    {
+     "file": "LineupUI_InitListViewvoid_00471590.json",
+     "line": 221,
+     "text": "*(DWORD *)((char *)&dword_56B6F0 + v2),"
+    }
+   ],
+   "ref_count": 6,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "skip",
+   "addr_rewrite": "需实验",
+   "is_string": null,
+   "reason": "IDB 类型 skip；需先在 IDB 确认类型/实测，不能直接判 char* 地址"
+  },
+  {
+   "va": 5693768,
+   "decomp_name": "dword_56E148",
+   "pool_name": "None",
+   "old_refs": 6,
+   "old_files": 3,
+   "name": "dword_56E148",
+   "refs": [
+    {
+     "file": "EquipUI_NavigateSlotsvoid_0049ff90.json",
+     "line": 26,
+     "text": "*(&dword_56E148 + PrevSlot),"
+    },
+    {
+     "file": "EquipUI_NavigateSlotsvoid_0049ff90.json",
+     "line": 44,
+     "text": "*(&dword_56E148 + *(_DWORD *)&this->m_unk_0x26c[8]),"
+    },
+    {
+     "file": "EquipUI_OnMessageint_uint_int_004a0370.json",
+     "line": 107,
+     "text": "v9 = &dword_56E148;"
+    },
+    {
+     "file": "EquipUI_OnMessageint_uint_int_004a0370.json",
+     "line": 326,
+     "text": "if ( a3 == *(&dword_56E148 + v36) )"
+    }
+   ],
+   "ref_count": 6,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "skip",
+   "addr_rewrite": "需实验",
+   "is_string": null,
+   "reason": "IDB 类型 skip；需先在 IDB 确认类型/实测，不能直接判 char* 地址"
+  },
+  {
+   "va": 5781904,
+   "decomp_name": "aDisplay",
+   "pool_name": "aDisplay",
+   "old_refs": 6,
+   "old_files": 2,
+   "name": "aDisplay",
+   "refs": [
+    {
+     "file": "PAL3_CheckSystemRequireint_00406310.json",
+     "line": 46,
+     "text": "Config::ReadSectionAsInt(&v13, aDisplay, param_2, (unsigned int *)&g_DrvInfo.width, 0x320u);"
+    },
+    {
+     "file": "PAL3_CheckSystemRequireint_00406310.json",
+     "line": 47,
+     "text": "Config::ReadSectionAsInt(&v13, aDisplay, aHeight, (unsigned int *)&g_DrvInfo.height, 0x258u);"
+    },
+    {
+     "file": "PAL3_CheckSystemRequireint_00406310.json",
+     "line": 48,
+     "text": "Config::ReadSectionAsInt(&v13, aDisplay, aColorbits, (unsigned int *)&g_DrvInfo.colorbits, 0x10u);"
+    },
+    {
+     "file": "PAL3_CheckSystemRequireint_00406310.json",
+     "line": 49,
+     "text": "Config::ReadSectionAsInt(&v13, aDisplay, aDepthbits, (unsigned int *)&g_DrvInfo.depthbits, 0x10u);"
+    }
+   ],
+   "ref_count": 6,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[8]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6327464,
+   "decomp_name": "aEndfile",
+   "pool_name": "aEndfile",
+   "old_refs": 6,
+   "old_files": 2,
+   "name": "aEndfile",
+   "refs": [
+    {
+     "file": "ParticleEffect_LoadFromFilechar_0053f960.json",
+     "line": 98,
+     "text": "if ( lstrcmpA(v13, aEndfile) )"
+    },
+    {
+     "file": "ParticleEffect_LoadFromFilechar_0053f960.json",
+     "line": 105,
+     "text": "while ( lstrcmpA(v14, aEndfile) );"
+    },
+    {
+     "file": "ParticleEffect_LoadFromFilechar_0053f960.json",
+     "line": 171,
+     "text": "if ( lstrcmpA(v24, aEndfile) )"
+    },
+    {
+     "file": "ParticleEffect_LoadFromFilechar_0053f960.json",
+     "line": 178,
+     "text": "while ( lstrcmpA(v25, aEndfile) );"
+    }
+   ],
+   "ref_count": 6,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[9]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6044912,
+   "decomp_name": "aSubgameHocksho_1",
+   "pool_name": "aSubgameHocksho_1",
+   "old_refs": 6,
+   "old_files": 2,
+   "name": "aSubgameHocksho_1",
+   "refs": [
+    {
+     "file": "UITitle_YXXX_Initvoid_0047de40.json",
+     "line": 50,
+     "text": "PalScript::OpenScript(m_unk_0x2e0, aSubgameHocksho_1, 1);"
+    },
+    {
+     "file": "Update_0051dfd0.json",
+     "line": 187,
+     "text": "aSubgameHocksho_1,"
+    },
+    {
+     "file": "Update_0051dfd0.json",
+     "line": 215,
+     "text": "aSubgameHocksho_1,"
+    },
+    {
+     "file": "Update_0051dfd0.json",
+     "line": 251,
+     "text": "aSubgameHocksho_1,"
+    }
+   ],
+   "ref_count": 6,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[38]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5888768,
+   "decomp_name": "aSec1",
+   "pool_name": "aSec1",
+   "old_refs": 6,
+   "old_files": 6,
+   "name": "aSec1",
+   "refs": [
+    {
+     "file": "DealData_LoadStoreConfigchar_00457490.json",
+     "line": 30,
+     "text": "PalScript::SetDirectory((PalScript *)&this->m_LoadTxt, aSec1);"
+    },
+    {
+     "file": "PAL_GDB_LoadLanguagechar_00457410.json",
+     "line": 9,
+     "text": "PalScript::SetDirectory((PalScript *)pScriptData, aSec1);"
+    },
+    {
+     "file": "PalScript_LoadEncampConfigvoid_0052be40.json",
+     "line": 8,
+     "text": "PalScript::SetDirectory((PalScript *)p_m_EncampConfig, aSec1);"
+    },
+    {
+     "file": "PalScript_LoadResourcechar_00529440.json",
+     "line": 9,
+     "text": "PalScript::SetDirectory(v3, aSec1);"
+    }
+   ],
+   "ref_count": 6,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6098664,
+   "decomp_name": "aGu",
+   "pool_name": "aGu",
+   "old_refs": 6,
+   "old_files": 1,
+   "name": "aGu",
+   "refs": [
+    {
+     "file": "sub_4A8770_004a8770.json",
+     "line": 189,
+     "text": "UIListBox::SetColumnHead((UIListBox *)&this->m_Pool[1911].fCircleCentreX, (int)aGu, 38);"
+    },
+    {
+     "file": "sub_4A8770_004a8770.json",
+     "line": 217,
+     "text": "UIListBox::SetColumnHead((UIListBox *)&this->m_Pool[1917].fAcceleration1, (int)aGu, 38);"
+    },
+    {
+     "file": "sub_4A8770_004a8770.json",
+     "line": 245,
+     "text": "UIListBox::SetColumnHead((UIListBox *)&this->m_Pool[1923].fStartSpeed, (int)aGu, 38);"
+    },
+    {
+     "file": "sub_4A8770_004a8770.json",
+     "line": 271,
+     "text": "UIListBox::SetColumnHead((UIListBox *)&this->m_Pool[1929].bLineMove, (int)aGu, 38);"
+    }
+   ],
+   "ref_count": 6,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[3]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 5802444,
+   "decomp_name": "aOutdist",
+   "pool_name": "aOutdist",
+   "old_refs": 5,
+   "old_files": 4,
+   "name": "aOutdist",
+   "refs": [
+    {
+     "file": "PalScriptMgr_ExecuteOpcodevoid_0042ebe0.json",
+     "line": 355,
+     "text": "v47 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aOutdist);"
+    },
+    {
+     "file": "RoleSystem_StartPathMovechar_int_char_int_float_int_004189c0.json",
+     "line": 127,
+     "text": "v29 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aOutdist);"
+    },
+    {
+     "file": "RoleSystem_TryMoveToTargetshort_int_00418dc0.json",
+     "line": 93,
+     "text": "v16 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aOutdist);"
+    },
+    {
+     "file": "ScriptVM_ExecuteBlockvoid_00424c20.json",
+     "line": 1277,
+     "text": "v84 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aOutdist);"
+    }
+   ],
+   "ref_count": 5,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[8]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5857876,
+   "decomp_name": "aEnd",
+   "pool_name": "aEnd",
+   "old_refs": 5,
+   "old_files": 3,
+   "name": "aEnd",
+   "refs": [
+    {
+     "file": "FindOpcodeByName_00437d90.json",
+     "line": 9,
+     "text": "if ( !_strcmpi(i, aEnd) )"
+    },
+    {
+     "file": "TextureLib_AddEntryFromConfigchar_char_0053f680.json",
+     "line": 64,
+     "text": "while ( lstrcmpA(lpString2, aEnd) );"
+    },
+    {
+     "file": "TextureLib_ParseConfigFilechar_0053f610.json",
+     "line": 14,
+     "text": "if ( !lstrcmpA(v4, aEnd) )"
+    }
+   ],
+   "ref_count": 3,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5966852,
+   "decomp_name": "aSoftwareSoftst_0",
+   "pool_name": "aSoftwareSoftst_0",
+   "old_refs": 5,
+   "old_files": 5,
+   "name": "aSoftwareSoftst_0",
+   "refs": [
+    {
+     "file": "TaskBookUI_ValidateEntriesvoid_004566c0.json",
+     "line": 20,
+     "text": "ReadRegistryString(aSoftwareSoftst_0, aSeek, (char *)Data);"
+    },
+    {
+     "file": "TaskBookUI_sub_456500_00456500.json",
+     "line": 13,
+     "text": "PAL3::WriteRegistryKey(aSoftwareSoftst_0, (DWORD)aSeek, *(_DWORD *)&this->m_btnPar2[14][2]._texName[32]);"
+    },
+    {
+     "file": "UITitle_JDHY_LoadDataint_004b2920.json",
+     "line": 99,
+     "text": "return PAL3::WriteRegistry(aSoftwareSoftst_0, (DWORD)aSeek, Data);"
+    },
+    {
+     "file": "UITitle_JDHY_SaveDatadouble_int_004b2750.json",
+     "line": 28,
+     "text": "PAL3::WriteRegistry(aSoftwareSoftst_0, (DWORD)aSeek, LODWORD(Data));"
+    }
+   ],
+   "ref_count": 5,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[28]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6109264,
+   "decomp_name": "aM05",
+   "pool_name": "aM05",
+   "old_refs": 5,
+   "old_files": 3,
+   "name": "aM05",
+   "refs": [
+    {
+     "file": "UISceneFrm_InitTemplateStringsvoid_00535650.json",
+     "line": 12,
+     "text": "lstrcpyA((LPSTR)&this->m_face.m_mp.m_pbk, aM05);"
+    },
+    {
+     "file": "UISceneFrm_InitTemplateStringsvoid_00535650.json",
+     "line": 14,
+     "text": "lstrcpyA((LPSTR)&this->m_face.m_face[2].m_pbkInfo, aM05);"
+    },
+    {
+     "file": "UISceneFrm_InitTemplateStringsvoid_00535650.json",
+     "line": 16,
+     "text": "lstrcpyA((LPSTR)&this->m_face.m_state[2].m_id, aM05);"
+    },
+    {
+     "file": "UITitle_JDHY_HandleInputvoid_004b20c0.json",
+     "line": 124,
+     "text": "if ( UIScene::ProcessInput(v15, (char)aM04, 0) || UIScene::ProcessInput(v18, (char)aM05, 0) )"
+    }
+   ],
+   "ref_count": 5,
+   "forms": [
+    "cmp_or_cast",
+    "string_arg"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[4]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 5966880,
+   "decomp_name": "aSeek",
+   "pool_name": "aSeek",
+   "old_refs": 5,
+   "old_files": 5,
+   "name": "aSeek",
+   "refs": [
+    {
+     "file": "TaskBookUI_ValidateEntriesvoid_004566c0.json",
+     "line": 20,
+     "text": "ReadRegistryString(aSoftwareSoftst_0, aSeek, (char *)Data);"
+    },
+    {
+     "file": "TaskBookUI_sub_456500_00456500.json",
+     "line": 13,
+     "text": "PAL3::WriteRegistryKey(aSoftwareSoftst_0, (DWORD)aSeek, *(_DWORD *)&this->m_btnPar2[14][2]._texName[32]);"
+    },
+    {
+     "file": "UITitle_JDHY_LoadDataint_004b2920.json",
+     "line": 99,
+     "text": "return PAL3::WriteRegistry(aSoftwareSoftst_0, (DWORD)aSeek, Data);"
+    },
+    {
+     "file": "UITitle_JDHY_SaveDatadouble_int_004b2750.json",
+     "line": 28,
+     "text": "PAL3::WriteRegistry(aSoftwareSoftst_0, (DWORD)aSeek, LODWORD(Data));"
+    }
+   ],
+   "ref_count": 5,
+   "forms": [
+    "cmp_or_cast",
+    "string_arg"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 5857884,
+   "decomp_name": "aMovieB",
+   "pool_name": "aMovieB",
+   "old_refs": 5,
+   "old_files": 5,
+   "name": "aMovieB",
+   "refs": [
+    {
+     "file": "Actor_SaveStatevoid_00456f10.json",
+     "line": 18,
+     "text": "result = (char *)ReadRegistryString(szSubKey, aMovieB, (char *)v8);"
+    },
+    {
+     "file": "LoadGameSwitches_00437f40.json",
+     "line": 18,
+     "text": "result = (char *)ReadRegistryString(szSubKey, aMovieB, (char *)v7);"
+    },
+    {
+     "file": "PAL3_LoadRoleByIndexint_0044e390.json",
+     "line": 31,
+     "text": "PAL3::WriteRegistryDword(szSubKey, (DWORD)aMovieB, v3);"
+    },
+    {
+     "file": "PAL3_LoadUnlockFlagsvoid_0044e410.json",
+     "line": 18,
+     "text": "result = (char *)ReadRegistryString(szSubKey, aMovieB, (char *)v8);"
+    }
+   ],
+   "ref_count": 5,
+   "forms": [
+    "cmp_or_cast",
+    "string_arg"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[8]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 5971172,
+   "decomp_name": "aAcptquantum",
+   "pool_name": "aAcptquantum",
+   "old_refs": 5,
+   "old_files": 1,
+   "name": "aAcptquantum",
+   "refs": [
+    {
+     "file": "DealData_LoadStoreConfigchar_00457490.json",
+     "line": 100,
+     "text": "switch ( DealData::CompareString(this, aAcptquantum, this->m_LoadTxt.m_token) )"
+    },
+    {
+     "file": "DealData_LoadStoreConfigchar_00457490.json",
+     "line": 164,
+     "text": "switch ( DealData::CompareString(this, aAcptquantum, this->m_LoadTxt.m_token) )"
+    },
+    {
+     "file": "DealData_LoadStoreConfigchar_00457490.json",
+     "line": 228,
+     "text": "switch ( DealData::CompareString(this, aAcptquantum, this->m_LoadTxt.m_token) )"
+    },
+    {
+     "file": "DealData_LoadStoreConfigchar_00457490.json",
+     "line": 292,
+     "text": "switch ( DealData::CompareString(this, aAcptquantum, this->m_LoadTxt.m_token) )"
+    }
+   ],
+   "ref_count": 5,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[12]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5813324,
+   "decomp_name": "dir",
+   "pool_name": "aRole",
+   "old_refs": 5,
+   "old_files": 2,
+   "name": "aRole",
+   "refs": [
+    {
+     "file": "ScriptSystem_Initvoid_0041efa0.json",
+     "line": 13,
+     "text": "PalScript::SetDirectory((PalScript *)&String, aRole);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6109268,
+   "decomp_name": "aM04",
+   "pool_name": "aM04",
+   "old_refs": 4,
+   "old_files": 3,
+   "name": "aM04",
+   "refs": [
+    {
+     "file": "UISceneFrm_InitTemplateStringsvoid_00535650.json",
+     "line": 8,
+     "text": "lstrcpyA(&this->m_map[452], aM04);"
+    },
+    {
+     "file": "UISceneFrm_InitTemplateStringsvoid_00535650.json",
+     "line": 10,
+     "text": "lstrcpyA(&this->m_map[964], aM04);"
+    },
+    {
+     "file": "UITitle_JDHY_HandleInputvoid_004b20c0.json",
+     "line": 124,
+     "text": "if ( UIScene::ProcessInput(v15, (char)aM04, 0) || UIScene::ProcessInput(v18, (char)aM05, 0) )"
+    },
+    {
+     "file": "UITitle_JDHY_HandleNavigationvoid_004b2d20.json",
+     "line": 113,
+     "text": "if ( UIScene::ProcessInput(v10, (char)aM04, 0) || UIScene::ProcessInput(v13, (char)aM05, 0) )"
+    }
+   ],
+   "ref_count": 4,
+   "forms": [
+    "cmp_or_cast",
+    "string_arg"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[4]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 6171192,
+   "decomp_name": "byte_5E2A38",
+   "pool_name": "asc_5E2A38",
+   "old_refs": 4,
+   "old_files": 1,
+   "name": "asc_5E2A38",
+   "refs": [
+    {
+     "file": "PalScript_LoadSceneConfigchar_00522130.json",
+     "line": 310,
+     "text": "while ( lstrcmpA((LPCSTR)this + 4, asc_5E2A38) )"
+    },
+    {
+     "file": "PalScript_LoadSceneConfigchar_00522130.json",
+     "line": 377,
+     "text": "while ( lstrcmpA((LPCSTR)this + 4, asc_5E2A38) )"
+    },
+    {
+     "file": "PalScript_LoadSceneConfigchar_00522130.json",
+     "line": 444,
+     "text": "while ( lstrcmpA((LPCSTR)this + 4, asc_5E2A38) )"
+    },
+    {
+     "file": "PalScript_LoadSceneConfigchar_00522130.json",
+     "line": 511,
+     "text": "while ( lstrcmpA((LPCSTR)this + 4, asc_5E2A38) )"
+    }
+   ],
+   "ref_count": 4,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[2]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6051092,
+   "decomp_name": "aUiGamemainuiJu_23",
+   "pool_name": "aUiGamemainuiJu_23",
+   "old_refs": 4,
+   "old_files": 2,
+   "name": "aUiGamemainuiJu_23",
+   "refs": [
+    {
+     "file": "LineupUI_OnMessageint_uint_int_00480600.json",
+     "line": 197,
+     "text": "PalScript::LoadModel((PalScript *)&this->m_exitPageRect[72], aUiGamemainuiJu_23, 0);"
+    },
+    {
+     "file": "LineupUI_OnMessageint_uint_int_00480600.json",
+     "line": 463,
+     "text": "PalScript::LoadModel((PalScript *)&this->m_exitPageRect[72], aUiGamemainuiJu_23, 0);"
+    },
+    {
+     "file": "LineupUI_OnMessageint_uint_int_00480600.json",
+     "line": 580,
+     "text": "PalScript::LoadModel((PalScript *)&this->m_exitPageRect[72], aUiGamemainuiJu_23, 0);"
+    },
+    {
+     "file": "LineupUI_ShowPanelsWithSoundint_int_00481eb0.json",
+     "line": 64,
+     "text": "PalScript::LoadModel((PalScript *)&this->m_exitPageRect[72], aUiGamemainuiJu_23, 0);"
+    }
+   ],
+   "ref_count": 4,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[39]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6170852,
+   "decomp_name": "aLoPeriodplus",
+   "pool_name": "aLoPeriodplus",
+   "old_refs": 4,
+   "old_files": 1,
+   "name": "aLoPeriodplus",
+   "refs": [
+    {
+     "file": "PalScript_LoadSceneConfigchar_00522130.json",
+     "line": 314,
+     "text": "for ( jj = aLoPeriodplus; lstrcmpA(jj, g_szSaveStateEndMarker); jj += 30 )"
+    },
+    {
+     "file": "PalScript_LoadSceneConfigchar_00522130.json",
+     "line": 381,
+     "text": "for ( kk = aLoPeriodplus; lstrcmpA(kk, g_szSaveStateEndMarker); kk += 30 )"
+    },
+    {
+     "file": "PalScript_LoadSceneConfigchar_00522130.json",
+     "line": 448,
+     "text": "for ( mm = aLoPeriodplus; lstrcmpA(mm, g_szSaveStateEndMarker); mm += 30 )"
+    },
+    {
+     "file": "PalScript_LoadSceneConfigchar_00522130.json",
+     "line": 515,
+     "text": "for ( nn = aLoPeriodplus; lstrcmpA(nn, g_szSaveStateEndMarker); nn += 30 )"
+    }
+   ],
+   "ref_count": 4,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "char[14]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "地址算术/表基址；可写 (char*)0xVA + 偏移，但必须保留索引/边界"
+  },
+  {
+   "va": 6044952,
+   "decomp_name": "aUiFlexNote",
+   "pool_name": "aUiFlexNote",
+   "old_refs": 4,
+   "old_files": 4,
+   "name": "aUiFlexNote",
+   "refs": [
+    {
+     "file": "ARC_PlayerAtt_Createvoid_004a16c0.json",
+     "line": 170,
+     "text": "UINote::Create((UINote *)&this->m_noteStorage, 655360, (int)this->m_nMainRectLeft, (int)this, aUiFlexNote);"
+    },
+    {
+     "file": "SkillUI_InitSkillUIint_005257b0.json",
+     "line": 434,
+     "text": "aUiFlexNote);"
+    },
+    {
+     "file": "UIEmote_Rendervoid_00529870.json",
+     "line": 105,
+     "text": "aUiFlexNote);"
+    },
+    {
+     "file": "UITitle_YXXX_Initvoid_0047de40.json",
+     "line": 22,
+     "text": "UINote::Create((UINote *)&this->m_prompt, -1430519792, (int)&this->m_unk_0x48[296], (int)this, aUiFlexNote);"
+    }
+   ],
+   "ref_count": 4,
+   "forms": [
+    "other",
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[13]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5688100,
+   "decomp_name": "aUiGamemainuiCo_4",
+   "pool_name": "aUiGamemainuiCo_4",
+   "old_refs": 4,
+   "old_files": 1,
+   "name": "aUiGamemainuiCo_4",
+   "refs": [
+    {
+     "file": "ArcSceneMonster_CreateMonsterUIint_int_int_int_int_00491f20.json",
+     "line": 119,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)(v8 + 157560), &aUiGamemainuiCo_4[256 * nVal], v20);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "char[41]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "地址算术/表基址；可写 (char*)0xVA + 偏移，但必须保留索引/边界"
+  },
+  {
+   "va": 6170732,
+   "decomp_name": "aResume",
+   "pool_name": "aResume",
+   "old_refs": 4,
+   "old_files": 1,
+   "name": "aResume",
+   "refs": [
+    {
+     "file": "PalScript_LoadSceneConfigchar_00522130.json",
+     "line": 137,
+     "text": "for ( k = aResume; ; k += 30 )"
+    },
+    {
+     "file": "PalScript_LoadSceneConfigchar_00522130.json",
+     "line": 180,
+     "text": "for ( m = aResume; ; m += 30 )"
+    },
+    {
+     "file": "PalScript_LoadSceneConfigchar_00522130.json",
+     "line": 223,
+     "text": "for ( n = aResume; ; n += 30 )"
+    },
+    {
+     "file": "PalScript_LoadSceneConfigchar_00522130.json",
+     "line": 266,
+     "text": "for ( ii = aResume; ; ii += 30 )"
+    }
+   ],
+   "ref_count": 4,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "char[7]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "地址算术/表基址；可写 (char*)0xVA + 偏移，但必须保留索引/边界"
+  },
+  {
+   "va": 6171196,
+   "decomp_name": "byte_5E2A3C",
+   "pool_name": "asc_5E2A3C",
+   "old_refs": 4,
+   "old_files": 1,
+   "name": "asc_5E2A3C",
+   "refs": [
+    {
+     "file": "PalScript_LoadSceneConfigchar_00522130.json",
+     "line": 133,
+     "text": "while ( lstrcmpA((LPCSTR)this + 4, asc_5E2A3C) )"
+    },
+    {
+     "file": "PalScript_LoadSceneConfigchar_00522130.json",
+     "line": 176,
+     "text": "while ( lstrcmpA((LPCSTR)this + 4, asc_5E2A3C) )"
+    },
+    {
+     "file": "PalScript_LoadSceneConfigchar_00522130.json",
+     "line": 219,
+     "text": "while ( lstrcmpA((LPCSTR)this + 4, asc_5E2A3C) )"
+    },
+    {
+     "file": "PalScript_LoadSceneConfigchar_00522130.json",
+     "line": 262,
+     "text": "while ( lstrcmpA((LPCSTR)this + 4, asc_5E2A3C) )"
+    }
+   ],
+   "ref_count": 4,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[2]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5690864,
+   "decomp_name": "dword_56D5F0",
+   "pool_name": "None",
+   "old_refs": 4,
+   "old_files": 3,
+   "name": "dword_56D5F0",
+   "refs": [
+    {
+     "file": "MainPropUI_HandleKeyInputvoid_004970b0.json",
+     "line": 23,
+     "text": "*(&dword_56D5F0 + NextValid),"
+    },
+    {
+     "file": "MainPropUI_HandleKeyInputvoid_004970b0.json",
+     "line": 31,
+     "text": "return (*(int (__thiscall **)(MainPropUI *, int, _DWORD, _DWORD))(v6 + 24))(this, 1001, *(&dword_56D5F0 + v5), 0);"
+    },
+    {
+     "file": "MainPropUI_OnMessageint_uint_int_004974a0.json",
+     "line": 99,
+     "text": "if ( this->m_pageFlags[m_nSlotLoopIndex + 1] && a3 == *(&dword_56D5F0 + m_nSlotLoopIndex) )"
+    },
+    {
+     "file": "UIBigMap_GetChildCountint_int_00491c30.json",
+     "line": 96,
+     "text": "*(&dword_56D5F0 + nVal),"
+    }
+   ],
+   "ref_count": 4,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "skip",
+   "addr_rewrite": "需实验",
+   "is_string": null,
+   "reason": "IDB 类型 skip；需先在 IDB 确认类型/实测，不能直接判 char* 地址"
+  },
+  {
+   "va": 6188420,
+   "decomp_name": "aSubgameHocksho",
+   "pool_name": "aSubgameHocksho",
+   "old_refs": 3,
+   "old_files": 1,
+   "name": "aSubgameHocksho",
+   "refs": [
+    {
+     "file": "UIScene_InitScriptSceneint_00524230.json",
+     "line": 261,
+     "text": "return PalScript::LoadSceneConfig((PalScript *)&this[6].m_fCameraOffset, aSubgameHocksho);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[40]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5792168,
+   "decomp_name": "aGetmoney",
+   "pool_name": "aGetmoney",
+   "old_refs": 3,
+   "old_files": 2,
+   "name": "aGetmoney",
+   "refs": [
+    {
+     "file": "AddMoney_0040fc90.json",
+     "line": 21,
+     "text": "v4 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aGetmoney);"
+    },
+    {
+     "file": "RoleSystem_UpdateFollowerMovementfloat_0041a450.json",
+     "line": 208,
+     "text": "v30 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aGetmoney);"
+    },
+    {
+     "file": "RoleSystem_UpdateFollowerMovementfloat_0041a450.json",
+     "line": 238,
+     "text": "v26 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aGetmoney);"
+    }
+   ],
+   "ref_count": 3,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[9]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5802476,
+   "decomp_name": "aGetitem",
+   "pool_name": "aGetitem",
+   "old_refs": 3,
+   "old_files": 3,
+   "name": "aGetitem",
+   "refs": [
+    {
+     "file": "PalScriptMgr_HandleGetItemint_0042bef0.json",
+     "line": 19,
+     "text": "v1 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aGetitem);"
+    },
+    {
+     "file": "PalScript_Op_CameraFocusPointvoid_00435830.json",
+     "line": 138,
+     "text": "pszEventName = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aGetitem);"
+    },
+    {
+     "file": "RoleSystem_UpdateFollowerMovementfloat_0041a450.json",
+     "line": 201,
+     "text": "v32 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aGetitem);"
+    }
+   ],
+   "ref_count": 3,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[8]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5834124,
+   "decomp_name": "aM09",
+   "pool_name": "aM09",
+   "old_refs": 3,
+   "old_files": 3,
+   "name": "aM09",
+   "refs": [
+    {
+     "file": "PalScriptMgr_UpdateScriptRolesdouble_int_int_0042b5b0.json",
+     "line": 333,
+     "text": "&& !_strcmpi(*(const char **)(this->m_nBlockHandle + 16), aM09) )"
+    },
+    {
+     "file": "PalScript_Op_RoleEmotevoid_004377f0.json",
+     "line": 32,
+     "text": "if ( v7->m_bSoundType == 31 && !_strcmpi(*(const char **)(v7->m_RoleSlotArray.overlay.m_nEmoteParam + 16), aM09) )"
+    },
+    {
+     "file": "RoleSystem_SetActionStateint_char_0042ad40.json",
+     "line": 95,
+     "text": "if ( !_strcmpi(*(const char **)(LODWORD(_ESI->m_partyActor.m_vecPos.z) + 16), aM09) )"
+    }
+   ],
+   "ref_count": 3,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[4]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5782088,
+   "decomp_name": "aSGameA",
+   "pool_name": "aSGameA",
+   "old_refs": 3,
+   "old_files": 3,
+   "name": "aSGameA",
+   "refs": [
+    {
+     "file": "PAL3_SnapScreenvoid_00406ff0.json",
+     "line": 16,
+     "text": "PAL3::ReadRegistryValue(aSoftwareSoftst, (DWORD)aSGameA, 1);"
+    },
+    {
+     "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+     "line": 299,
+     "text": "ReadRegistryString(aSoftwareSoftst, aSGameA, (char *)Data);"
+    },
+    {
+     "file": "UIScenePanel_OnMessageint_uint_int_0044dfc0.json",
+     "line": 72,
+     "text": "PAL3::WriteRegistryDword(aSoftwareSoftst, (DWORD)aSGameA, (unsigned __int8)g_pScenePanelConfig);"
+    }
+   ],
+   "ref_count": 3,
+   "forms": [
+    "cmp_or_cast",
+    "string_arg"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[9]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 5802408,
+   "decomp_name": "aTagWeapon1",
+   "pool_name": "aTagWeapon1",
+   "old_refs": 3,
+   "old_files": 3,
+   "name": "aTagWeapon1",
+   "refs": [
+    {
+     "file": "CCBStage_RunActiveTaskgbMatrixStack_00509b90.json",
+     "line": 188,
+     "text": "gbActor::GetTagNodeTM(*(gbActor **)(LODWORD(this->m_aTask[0].SubTask[1].fWaitTime) + 16), &v25, aTagWeapon1);"
+    },
+    {
+     "file": "MatrixStack_BeginSceneWithRotationvoid_00530c70.json",
+     "line": 89,
+     "text": "gbActor::GetTagNodeTM(*(gbActor **)(*(_DWORD *)this + 16), &v14, aTagWeapon1);"
+    },
+    {
+     "file": "RoleSystem_RenderRolegbMatrixStack_int_00412400.json",
+     "line": 32,
+     "text": "gbActor::GetTagNodeTM(this->m_partyActor.m_pActor, &v4, aTagWeapon1);"
+    }
+   ],
+   "ref_count": 3,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[12]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5813412,
+   "decomp_name": "aGfxscriptShado",
+   "pool_name": "aGfxscriptShado",
+   "old_refs": 3,
+   "old_files": 2,
+   "name": "aGfxscriptShado",
+   "refs": [
+    {
+     "file": "CCBStageShadow_CCBStageShadowvoid_00511ee0.json",
+     "line": 14,
+     "text": "this->m_pEffect = gbEffectMgr::NewRenderEffect(gfxMgr->pEffectMgr, aGfxscriptShado, 0);"
+    },
+    {
+     "file": "UIManager_LoadShadowTexturevoid_0041f5e0.json",
+     "line": 15,
+     "text": "*(_DWORD *)&this->_gap_004[4] = gbEffectMgr::NewRenderEffect(gfxMgr->pEffectMgr, aGfxscriptShado, 0);"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[21]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5683068,
+   "decomp_name": "dword_56B77C",
+   "pool_name": "None",
+   "old_refs": 3,
+   "old_files": 2,
+   "name": "dword_56B77C",
+   "refs": [
+    {
+     "file": "LineupUI_GetUpdateFlagvoid_00474990.json",
+     "line": 32,
+     "text": "*(&dword_56B77C + this->m_btnPar2[76]._element.m_wndcolor.Color),"
+    },
+    {
+     "file": "LineupUI_GetUpdateFlagvoid_00474990.json",
+     "line": 44,
+     "text": "*(&dword_56B77C + this->m_btnPar2[76]._element.m_wndcolor.Color),"
+    },
+    {
+     "file": "LineupUI_OnMessageint_int_int_00477bb0.json",
+     "line": 144,
+     "text": "v15 = &dword_56B77C;"
+    }
+   ],
+   "ref_count": 3,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "skip",
+   "addr_rewrite": "需实验",
+   "is_string": null,
+   "reason": "IDB 类型 skip；需先在 IDB 确认类型/实测，不能直接判 char* 地址"
+  },
+  {
+   "va": 6052472,
+   "decomp_name": "aUiGamemainuiJu_4",
+   "pool_name": "aUiGamemainuiJu_4",
+   "old_refs": 3,
+   "old_files": 3,
+   "name": "aUiGamemainuiJu_4",
+   "refs": [
+    {
+     "file": "LoadFromFile_LineupUI_QAEPAVOpenNULLFile_PAV3_H_Z_004819a0.json",
+     "line": 36,
+     "text": "CCBParabolaWindow::LoadResourceEx((CCBParabolaWindow *)&this->m_unk_0x26b84, aUiGamemainuiJu_4, g_bDebugMode);"
+    },
+    {
+     "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+     "line": 134,
+     "text": "aUiGamemainuiJu_4,"
+    },
+    {
+     "file": "Object3D_LoadActorModelint_0047fd90.json",
+     "line": 32,
+     "text": "result = CCBParabolaWindow::LoadResourceEx(p_m_rotx, aUiGamemainuiJu_4, g_bDebugMode);"
+    }
+   ],
+   "ref_count": 3,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[31]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5679256,
+   "decomp_name": "dword_56A898",
+   "pool_name": "None",
+   "old_refs": 3,
+   "old_files": 1,
+   "name": "dword_56A898",
+   "refs": [
+    {
+     "file": "RoleSystem_LoadWeaponModelchar_0041b420.json",
+     "line": 24,
+     "text": "if ( (int)v5 >= (int)&dword_56A898 )"
+    },
+    {
+     "file": "RoleSystem_LoadWeaponModelchar_0041b420.json",
+     "line": 44,
+     "text": "v6 = *(&dword_56A898 + v2) - 1;"
+    },
+    {
+     "file": "RoleSystem_LoadWeaponModelchar_0041b420.json",
+     "line": 45,
+     "text": "if ( *(&dword_56A898 + v2) == 1 )"
+    }
+   ],
+   "ref_count": 3,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "skip",
+   "addr_rewrite": "需实验",
+   "is_string": null,
+   "reason": "IDB 类型 skip；需先在 IDB 确认类型/实测，不能直接判 char* 地址"
+  },
+  {
+   "va": 5834284,
+   "decomp_name": "aM22",
+   "pool_name": "aM22",
+   "old_refs": 3,
+   "old_files": 3,
+   "name": "aM22",
+   "refs": [
+    {
+     "file": "PAL_GDB_IsValidItemint_int_0049ca70.json",
+     "line": 40,
+     "text": "result = UIScene::ProcessInput(*(UIScene **)nItemID, (char)aM22, 0);"
+    },
+    {
+     "file": "PAL_GDB_LoadByTypeuint_char_0049c2c0.json",
+     "line": 99,
+     "text": "if ( UIScene::ProcessInput((UIScene *)0x191B, (char)aM22, 0) )"
+    },
+    {
+     "file": "RoleSystem_ProcessActionvoid_0042a010.json",
+     "line": 217,
+     "text": "if ( this->m_nRoleAction == 22 && UIScene::ProcessInput((UIScene *)LODWORD(y), (char)aM22, a3) )"
+    }
+   ],
+   "ref_count": 3,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[4]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 5901684,
+   "decomp_name": "aSGameB",
+   "pool_name": "aSGameB",
+   "old_refs": 3,
+   "old_files": 3,
+   "name": "aSGameB",
+   "refs": [
+    {
+     "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+     "line": 300,
+     "text": "ReadRegistryString(aSoftwareSoftst, aSGameB, (char *)v47);"
+    },
+    {
+     "file": "UIScenePanel_OnMessageint_uint_int_0044dfc0.json",
+     "line": 73,
+     "text": "PAL3::WriteRegistryDword(aSoftwareSoftst, (DWORD)aSGameB, v10);"
+    },
+    {
+     "file": "gbBinkVideo_InitSceneAudioint_00527f50.json",
+     "line": 90,
+     "text": "Initialize_8190(aSoftwareSoftst, (DWORD)aSGameB);"
+    }
+   ],
+   "ref_count": 3,
+   "forms": [
+    "cmp_or_cast",
+    "string_arg"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[9]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 5877900,
+   "decomp_name": "aDatascriptScen",
+   "pool_name": "aDatascriptScen",
+   "old_refs": 3,
+   "old_files": 3,
+   "name": "aDatascriptScen",
+   "refs": [
+    {
+     "file": "Actor_LoadActorModelint_00538500.json",
+     "line": 88,
+     "text": "PalScript::LoadFromFile((PalScript *)&Buffer_728, aDatascriptScen);"
+    },
+    {
+     "file": "CCBUIPanel_InitPanelvoid_004462c0.json",
+     "line": 1929,
+     "text": "PalScript::LoadFromFile((PalScript *)this->m_unk_0x5448, aDatascriptScen);"
+    },
+    {
+     "file": "PalScript_LoadVisNodedouble_char_char_00535710.json",
+     "line": 52,
+     "text": "PalScript::LoadFromFile((PalScript *)&v17, aDatascriptScen);"
+    }
+   ],
+   "ref_count": 3,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[25]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6111724,
+   "decomp_name": "byte_5D41EC",
+   "pool_name": "asc_5D41EC",
+   "old_refs": 3,
+   "old_files": 3,
+   "name": "asc_5D41EC",
+   "refs": [
+    {
+     "file": "TextureLib_SetPathchar_0053f920.json",
+     "line": 11,
+     "text": "return lstrcatA((LPSTR)&this->m_szPathBuf, asc_5D41EC);"
+    },
+    {
+     "file": "WinMain_00541900.json",
+     "line": 44,
+     "text": "strcat((char *)&Data, asc_5D41EC);"
+    },
+    {
+     "file": "sg_emitter_RendergbVFile_004bae60.json",
+     "line": 29,
+     "text": "strcat(v3, asc_5D41EC);"
+    }
+   ],
+   "ref_count": 3,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[2]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5792240,
+   "decomp_name": "aWe015",
+   "pool_name": "aWe015",
+   "old_refs": 3,
+   "old_files": 3,
+   "name": "aWe015",
+   "refs": [
+    {
+     "file": "CCBStage_ProcessSlotActionint_0050eb00.json",
+     "line": 46,
+     "text": "v9 = aWe015;"
+    },
+    {
+     "file": "PalScriptMgr_RunScriptint_int_int_004100a0.json",
+     "line": 60,
+     "text": "pData[0] = aWe015;"
+    },
+    {
+     "file": "ScriptSystem_RunWithDelayfloat_int_int_004101f0.json",
+     "line": 54,
+     "text": "pData[0] = aWe015;"
+    }
+   ],
+   "ref_count": 3,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "char[6]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "地址算术/表基址；可写 (char*)0xVA + 偏移，但必须保留索引/边界"
+  },
+  {
+   "va": 5901672,
+   "decomp_name": "aSGameC",
+   "pool_name": "aSGameC",
+   "old_refs": 3,
+   "old_files": 3,
+   "name": "aSGameC",
+   "refs": [
+    {
+     "file": "MiniGame2Update_0052f350.json",
+     "line": 31,
+     "text": "PAL3::WriteRegistryDwordEx(aSoftwareSoftst, (DWORD)aSGameC, 1);"
+    },
+    {
+     "file": "UIScenePanel_CreateSettingsUIvoid_0044c120.json",
+     "line": 301,
+     "text": "ReadRegistryString(aSoftwareSoftst, aSGameC, (char *)v48);"
+    },
+    {
+     "file": "UIScenePanel_OnMessageint_uint_int_0044dfc0.json",
+     "line": 74,
+     "text": "PAL3::WriteRegistryDword(aSoftwareSoftst, (DWORD)aSGameC, v11);"
+    }
+   ],
+   "ref_count": 3,
+   "forms": [
+    "cmp_or_cast",
+    "string_arg"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[9]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 5966728,
+   "decomp_name": "aUiGamemainuiSy_16",
+   "pool_name": "aUiGamemainuiSy_16",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "aUiGamemainuiSy_16",
+   "refs": [
+    {
+     "file": "LineupUI_UpdateProtectPanelint_004b1920.json",
+     "line": 25,
+     "text": "UIPushButton::CreateFromTemplate(v6, aUiGamemainuiSy_16, v8);"
+    },
+    {
+     "file": "TaskBookUI_AdvancePagevoid_004554d0.json",
+     "line": 21,
+     "text": "UIPushButton::CreateFromTemplate(v5, aUiGamemainuiSy_16, v6);"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[28]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6340040,
+   "decomp_name": "stru_60BDC8",
+   "pool_name": "None",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "stru_60BDC8",
+   "refs": [
+    {
+     "file": "FileSysInitvoid_00401c70.json",
+     "line": 30,
+     "text": "return v0((gbVFileSystem *)&stru_60BDC8, 0);"
+    },
+    {
+     "file": "OpenBaseFile_~OpenBaseFilevoid_00401f70.json",
+     "line": 5,
+     "text": "g_pVFileSys = (gbVFileSystem *)&stru_60BDC8;"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "DWORD",
+   "addr_rewrite": "不能",
+   "is_string": false,
+   "reason": "IDB 类型 DWORD 非 char[]，直接 (char*)0xVA 会丢元素类型；应按该类型的数组/标量注解"
+  },
+  {
+   "va": 6131232,
+   "decomp_name": "byte_5D8E20",
+   "pool_name": "asc_5D8E20",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "asc_5D8E20",
+   "refs": [
+    {
+     "file": "CCBRoleState_InitSlotint_int_004f8bb0.json",
+     "line": 75,
+     "text": "*((_DWORD *)v4 + 360) = asc_5D8E20;"
+    },
+    {
+     "file": "CCBRoleState_LoadPartyDatavoid_004ed250.json",
+     "line": 128,
+     "text": "*((_DWORD *)p_fMPIncPerRound + 189) = asc_5D8E20;"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "char[14]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "地址算术/表基址；可写 (char*)0xVA + 偏移，但必须保留索引/边界"
+  },
+  {
+   "va": 6053128,
+   "decomp_name": "aUiGamemainuiJu_10",
+   "pool_name": "aUiGamemainuiJu_10",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "aUiGamemainuiJu_10",
+   "refs": [
+    {
+     "file": "LoadFromFile_LineupUI_QAEPAVOpenNULLFile_PAV3_H_Z_004819a0.json",
+     "line": 41,
+     "text": "UIPushButton::LoadResource(&this->m_unk_0x26b84, (signed __int16)aUiGamemainuiJu_10, g_bDebugMode);"
+    },
+    {
+     "file": "Object3D_LoadActorModelint_0047fd90.json",
+     "line": 36,
+     "text": "UIPushButton::LoadResource((UIPushButton *)&this[1043].m_rotx, (signed __int16)aUiGamemainuiJu_10, g_bDebugMode);"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[40]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 5857952,
+   "decomp_name": "aM16",
+   "pool_name": "aM16",
+   "old_refs": 2,
+   "old_files": 1,
+   "name": "aM16",
+   "refs": [
+    {
+     "file": "PalScript_Op_CameraYawvoid_00438f50.json",
+     "line": 10,
+     "text": "if ( UIScene::ProcessInput((UIScene *)this, (char)aM16, pszName2) )"
+    },
+    {
+     "file": "PalScript_Op_CameraYawvoid_00438f50.json",
+     "line": 19,
+     "text": "v3 = Actor::AddActionByName(SaveDataManager, aM16, pszName2, 22);"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "cmp_or_cast",
+    "string_arg"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[4]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 5966668,
+   "decomp_name": "aUiGamemainuiSy_5",
+   "pool_name": "aUiGamemainuiSy_5",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "aUiGamemainuiSy_5",
+   "refs": [
+    {
+     "file": "TaskBookUI_RefreshTaskListvoid_004551a0.json",
+     "line": 33,
+     "text": "PalScript::OpenScript((PalScript *)(v5 - 86), aUiGamemainuiSy_5, g_bEffectEnabled);"
+    },
+    {
+     "file": "UITitle_JDHY_InitNoteItemsvoid_004b15f0.json",
+     "line": 33,
+     "text": "PalScript::OpenScript((PalScript *)&p_m_NoteID[-3].m_pbk, aUiGamemainuiSy_5, g_bDebugMode);"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[31]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5686820,
+   "decomp_name": "aUiGamemainuiCo_3",
+   "pool_name": "aUiGamemainuiCo_3",
+   "old_refs": 2,
+   "old_files": 1,
+   "name": "aUiGamemainuiCo_3",
+   "refs": [
+    {
+     "file": "UIBigMap_GetChildCountint_int_00491c30.json",
+     "line": 99,
+     "text": "&aUiGamemainuiCo_3[256 * nVal],"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "char[33]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "地址算术/表基址；可写 (char*)0xVA + 偏移，但必须保留索引/边界"
+  },
+  {
+   "va": 6116456,
+   "decomp_name": "aGfxscriptAlpha",
+   "pool_name": "aGfxscriptAlpha",
+   "old_refs": 2,
+   "old_files": 1,
+   "name": "aGfxscriptAlpha",
+   "refs": [
+    {
+     "file": "CEffMgr_Createint_int_int_004cda10.json",
+     "line": 25,
+     "text": "v8 = gbEffectMgr::NewRenderEffect(*(gbEffectMgr **)(v7 + 200), aGfxscriptAlpha, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[25]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5971564,
+   "decomp_name": "aItemId",
+   "pool_name": "aItemId",
+   "old_refs": 2,
+   "old_files": 1,
+   "name": "aItemId",
+   "refs": [
+    {
+     "file": "DealData_LoadStoreConfigchar_00457490.json",
+     "line": 422,
+     "text": "if ( !lstrcmpA(this->m_LoadTxt.m_token, aItemId) )"
+    },
+    {
+     "file": "DealData_LoadStoreConfigchar_00457490.json",
+     "line": 435,
+     "text": "if ( !lstrcmpA(this->m_LoadTxt.m_token, aItemId) )"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[8]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5682536,
+   "decomp_name": "dword_56B568",
+   "pool_name": "None",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "dword_56B568",
+   "refs": [
+    {
+     "file": "SaleUI_InitCombatUIint_0045b990.json",
+     "line": 588,
+     "text": "*(&dword_56B568 + this->m_unk_0x150_view.dword[5]),"
+    },
+    {
+     "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+     "line": 981,
+     "text": "|| a3 == *(&dword_56B568 + v73)"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "skip",
+   "addr_rewrite": "需实验",
+   "is_string": null,
+   "reason": "IDB 类型 skip；需先在 IDB 确认类型/实测，不能直接判 char* 地址"
+  },
+  {
+   "va": 5802396,
+   "decomp_name": "aTagWeapon2",
+   "pool_name": "aTagWeapon2",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "aTagWeapon2",
+   "refs": [
+    {
+     "file": "CCBStage_RunActiveTaskgbMatrixStack_00509b90.json",
+     "line": 144,
+     "text": "gbActor::GetTagNodeTM(*(gbActor **)(LODWORD(this->m_aTask[0].SubTask[1].fWaitTime) + 16), &v25, aTagWeapon2);"
+    },
+    {
+     "file": "RoleSystem_RenderRolegbMatrixStack_int_00412400.json",
+     "line": 42,
+     "text": "gbActor::GetTagNodeTM(this->m_partyActor.m_pActor, &v4, aTagWeapon2);"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[12]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6053092,
+   "decomp_name": "aUiGamemainuiJu_11",
+   "pool_name": "aUiGamemainuiJu_11",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "aUiGamemainuiJu_11",
+   "refs": [
+    {
+     "file": "LoadFromFile_LineupUI_QAEPAVOpenNULLFile_PAV3_H_Z_004819a0.json",
+     "line": 42,
+     "text": "UIPushButton::LoadTexture(&this->m_unk_0x26b84, aUiGamemainuiJu_11, g_bDebugMode);"
+    },
+    {
+     "file": "Object3D_LoadActorModelint_0047fd90.json",
+     "line": 37,
+     "text": "UIPushButton::LoadTexture((UIPushButton *)&this[1043].m_rotx, aUiGamemainuiJu_11, g_bDebugMode);"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[36]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6131140,
+   "decomp_name": "dword_5D8DC4",
+   "pool_name": "None",
+   "old_refs": 2,
+   "old_files": 1,
+   "name": "dword_5D8DC4",
+   "refs": [
+    {
+     "file": "sub_4FA760_004fa760.json",
+     "line": 47,
+     "text": "this[1].m_rect.bottom = *(&dword_5D8DC4 + v8);"
+    },
+    {
+     "file": "sub_4FA760_004fa760.json",
+     "line": 54,
+     "text": "this[1].m_bvisible = *(&dword_5D8DC4 + v6);"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "DWORD",
+   "addr_rewrite": "不能",
+   "is_string": false,
+   "reason": "IDB 类型 DWORD 非 char[]，直接 (char*)0xVA 会丢元素类型；应按该类型的数组/标量注解"
+  },
+  {
+   "va": 5966804,
+   "decomp_name": "aSD",
+   "pool_name": "aSD",
+   "old_refs": 2,
+   "old_files": 1,
+   "name": "aSD",
+   "refs": [
+    {
+     "file": "StateUI_UpdateAttributeDisplayint_char_float_00493420.json",
+     "line": 243,
+     "text": "sprintf(&Buffer[180], aSD, &g_bSlotFlag[256], v19);"
+    },
+    {
+     "file": "StateUI_UpdateAttributeDisplayint_char_float_00493420.json",
+     "line": 278,
+     "text": "sprintf(&Buffer[240], aSD, &g_bSlotFlag[512], v21);"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[6]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5682496,
+   "decomp_name": "dword_56B540",
+   "pool_name": "None",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "dword_56B540",
+   "refs": [
+    {
+     "file": "SaleUI_InitCombatUIint_0045b990.json",
+     "line": 508,
+     "text": "*(&dword_56B540 + this->m_unk_0x150_view.dword[5]),"
+    },
+    {
+     "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+     "line": 834,
+     "text": "if ( a3 != *(&dword_56B540 + v65) )"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "skip",
+   "addr_rewrite": "需实验",
+   "is_string": null,
+   "reason": "IDB 类型 skip；需先在 IDB 确认类型/实测，不能直接判 char* 地址"
+  },
+  {
+   "va": 6052308,
+   "decomp_name": "aUiGamemainuiJu_9",
+   "pool_name": "aUiGamemainuiJu_9",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "aUiGamemainuiJu_9",
+   "refs": [
+    {
+     "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+     "line": 279,
+     "text": "aUiGamemainuiJu_9,"
+    },
+    {
+     "file": "Object3D_LoadActorModelint_0047fd90.json",
+     "line": 103,
+     "text": "result = CCBParabolaWindow::LoadResourceEx(p_m_pCamera, aUiGamemainuiJu_9, g_bDebugMode);"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[32]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5682556,
+   "decomp_name": "dword_56B57C",
+   "pool_name": "None",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "dword_56B57C",
+   "refs": [
+    {
+     "file": "SaleUI_InitCombatUIint_0045b990.json",
+     "line": 620,
+     "text": "*(&dword_56B57C + this->m_unk_0x150_view.dword[5]),"
+    },
+    {
+     "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+     "line": 982,
+     "text": "|| a3 == *(&dword_56B57C + v73)"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "skip",
+   "addr_rewrite": "需实验",
+   "is_string": null,
+   "reason": "IDB 类型 skip；需先在 IDB 确认类型/实测，不能直接判 char* 地址"
+  },
+  {
+   "va": 6131260,
+   "decomp_name": "byte_5D8E3C",
+   "pool_name": "asc_5D8E3C",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "asc_5D8E3C",
+   "refs": [
+    {
+     "file": "CCBRoleState_InitSlotint_int_004f8bb0.json",
+     "line": 81,
+     "text": "*((_DWORD *)v4 + 360) = asc_5D8E3C;"
+    },
+    {
+     "file": "CCBRoleState_LoadPartyDatavoid_004ed250.json",
+     "line": 134,
+     "text": "*((_DWORD *)p_fMPIncPerRound + 189) = asc_5D8E3C;"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "char[10]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "地址算术/表基址；可写 (char*)0xVA + 偏移，但必须保留索引/边界"
+  },
+  {
+   "va": 5966472,
+   "decomp_name": "aUiGamemainuiSy_3",
+   "pool_name": "aUiGamemainuiSy_3",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "aUiGamemainuiSy_3",
+   "refs": [
+    {
+     "file": "TaskBookUI_CreateEntryint_int_int_int_00454ca0.json",
+     "line": 144,
+     "text": "UIScene::SetTexture((UIScene *)&this->m_btnPar2[14][1]._element.m_benable, aUiGamemainuiSy_3, 0);"
+    },
+    {
+     "file": "UITitle_JDHY_PopulateContentvoid_004b0820.json",
+     "line": 301,
+     "text": "UIScene::SetTexture((UIScene *)this->m_unk_0x45A28, aUiGamemainuiSy_3, 0);"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[29]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6059164,
+   "decomp_name": "aUiGamemainuiLi_2",
+   "pool_name": "aUiGamemainuiLi_2",
+   "old_refs": 2,
+   "old_files": 1,
+   "name": "aUiGamemainuiLi_2",
+   "refs": [
+    {
+     "file": "StateUI_CreatePreviewSceneRoleStatePanel_00483650.json",
+     "line": 273,
+     "text": "Object3D::LoadObject((Object3D *)(v35 - 21), aUiGamemainuiLi_2, 0);"
+    },
+    {
+     "file": "StateUI_CreatePreviewSceneRoleStatePanel_00483650.json",
+     "line": 310,
+     "text": "Object3D::Load(m_unk_0x27360, aUiGamemainuiLi_2, 0);"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[33]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5857796,
+   "decomp_name": "aAddskill",
+   "pool_name": "aAddskill",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "aAddskill",
+   "refs": [
+    {
+     "file": "ComposeUI_ProcessFrameint_0047e190.json",
+     "line": 114,
+     "text": "v11 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aAddskill);"
+    },
+    {
+     "file": "PalScript_Op_CameraSetvoid_00437550.json",
+     "line": 27,
+     "text": "v6 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aAddskill);"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[9]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6116328,
+   "decomp_name": "aCouldNotMalloc",
+   "pool_name": "aCouldNotMalloc",
+   "old_refs": 2,
+   "old_files": 1,
+   "name": "aCouldNotMalloc",
+   "refs": [
+    {
+     "file": "LogCreateFailureReport_004cd0d0.json",
+     "line": 60,
+     "text": "qmemcpy(pExceptionObject, Logger::FormatException((Logger *)v24, aCouldNotMalloc), sizeof(pExceptionObject));"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[37]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5682616,
+   "decomp_name": "dword_56B5B8",
+   "pool_name": "None",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "dword_56B5B8",
+   "refs": [
+    {
+     "file": "SaleUI_InitCombatUIint_0045b990.json",
+     "line": 524,
+     "text": "*(&dword_56B5B8 + this->m_unk_0x150_view.dword[5]),"
+    },
+    {
+     "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+     "line": 985,
+     "text": "|| a3 == *(&dword_56B5B8 + v73) )"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "skip",
+   "addr_rewrite": "需实验",
+   "is_string": null,
+   "reason": "IDB 类型 skip；需先在 IDB 确认类型/实测，不能直接判 char* 地址"
+  },
+  {
+   "va": 5682396,
+   "decomp_name": "dword_56B4DC",
+   "pool_name": "None",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "dword_56B4DC",
+   "refs": [
+    {
+     "file": "SaleUI_InitCombatUIint_0045b990.json",
+     "line": 477,
+     "text": "*(&dword_56B4DC + this->m_unk_0x150_view.dword[5]),"
+    },
+    {
+     "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+     "line": 812,
+     "text": "if ( a3 == *(&dword_56B4DC + v65) )"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "skip",
+   "addr_rewrite": "需实验",
+   "is_string": null,
+   "reason": "IDB 类型 skip；需先在 IDB 确认类型/实测，不能直接判 char* 地址"
+  },
+  {
+   "va": 5802492,
+   "decomp_name": "aGetexp",
+   "pool_name": "aGetexp",
+   "old_refs": 2,
+   "old_files": 1,
+   "name": "aGetexp",
+   "refs": [
+    {
+     "file": "RoleSystem_UpdateFollowerMovementfloat_0041a450.json",
+     "line": 216,
+     "text": "v29 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aGetexp);"
+    },
+    {
+     "file": "RoleSystem_UpdateFollowerMovementfloat_0041a450.json",
+     "line": 231,
+     "text": "v27 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aGetexp);"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[7]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5682416,
+   "decomp_name": "dword_56B4F0",
+   "pool_name": "None",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "dword_56B4F0",
+   "refs": [
+    {
+     "file": "SaleUI_InitCombatUIint_0045b990.json",
+     "line": 572,
+     "text": "*(&dword_56B4F0 + this->m_unk_0x150_view.dword[5]),"
+    },
+    {
+     "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+     "line": 816,
+     "text": "else if ( a3 == *(&dword_56B4F0 + v65) )"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "skip",
+   "addr_rewrite": "需实验",
+   "is_string": null,
+   "reason": "IDB 类型 skip；需先在 IDB 确认类型/实测，不能直接判 char* 地址"
+  },
+  {
+   "va": 6245276,
+   "decomp_name": "flt_5F4B9C",
+   "pool_name": "None",
+   "old_refs": 2,
+   "old_files": 1,
+   "name": "flt_5F4B9C",
+   "refs": [
+    {
+     "file": "MiniGame2Update_0052f350.json",
+     "line": 101,
+     "text": "fVala = flt_5F4B9C * v11;"
+    },
+    {
+     "file": "MiniGame2Update_0052f350.json",
+     "line": 105,
+     "text": "v19 = flt_5F4B9C * v11;"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "other"
+   ],
+   "form": "other",
+   "idb_type": "float",
+   "addr_rewrite": "不能",
+   "is_string": false,
+   "reason": "IDB 类型 float 非 char[]，直接 (char*)0xVA 会丢元素类型；应按该类型的数组/标量注解"
+  },
+  {
+   "va": 6131248,
+   "decomp_name": "byte_5D8E30",
+   "pool_name": "asc_5D8E30",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "asc_5D8E30",
+   "refs": [
+    {
+     "file": "CCBRoleState_InitSlotint_int_004f8bb0.json",
+     "line": 77,
+     "text": "*((_DWORD *)v4 + 360) = asc_5D8E30;"
+    },
+    {
+     "file": "CCBRoleState_LoadPartyDatavoid_004ed250.json",
+     "line": 130,
+     "text": "*((_DWORD *)p_fMPIncPerRound + 189) = asc_5D8E30;"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "char[12]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "地址算术/表基址；可写 (char*)0xVA + 偏移，但必须保留索引/边界"
+  },
+  {
+   "va": 6131128,
+   "decomp_name": "dword_5D8DB8",
+   "pool_name": "None",
+   "old_refs": 2,
+   "old_files": 1,
+   "name": "dword_5D8DB8",
+   "refs": [
+    {
+     "file": "sub_4FA760_004fa760.json",
+     "line": 49,
+     "text": "v10 = *(&dword_5D8DB8 + v6++);"
+    },
+    {
+     "file": "sub_4FA760_004fa760.json",
+     "line": 51,
+     "text": "this[1].m_bcreateok = *(&dword_5D8DB8 + v6);"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "DWORD",
+   "addr_rewrite": "不能",
+   "is_string": false,
+   "reason": "IDB 类型 DWORD 非 char[]，直接 (char*)0xVA 会丢元素类型；应按该类型的数组/标量注解"
+  },
+  {
+   "va": 5857780,
+   "decomp_name": "aLoseitem",
+   "pool_name": "aLoseitem",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "aLoseitem",
+   "refs": [
+    {
+     "file": "PalScript_Op_AverageLvvoid_00438a30.json",
+     "line": 35,
+     "text": "v6 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aLoseitem);"
+    },
+    {
+     "file": "PalScript_Op_LoseItemvoid_00435bf0.json",
+     "line": 275,
+     "text": "v27 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aLoseitem);"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[9]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5682516,
+   "decomp_name": "dword_56B554",
+   "pool_name": "None",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "dword_56B554",
+   "refs": [
+    {
+     "file": "SaleUI_InitCombatUIint_0045b990.json",
+     "line": 493,
+     "text": "*(&dword_56B554 + this->m_unk_0x150_view.dword[5]),"
+    },
+    {
+     "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+     "line": 980,
+     "text": "if ( a3 == *(&dword_56B554 + v73)"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "skip",
+   "addr_rewrite": "需实验",
+   "is_string": null,
+   "reason": "IDB 类型 skip；需先在 IDB 确认类型/实测，不能直接判 char* 地址"
+  },
+  {
+   "va": 6328124,
+   "decomp_name": "aGfxscriptUiNot",
+   "pool_name": "aGfxscriptUiNot",
+   "old_refs": 2,
+   "old_files": 1,
+   "name": "aGfxscriptUiNot",
+   "refs": [
+    {
+     "file": "Parent_Data_NewEffectvoid_0053fec0.json",
+     "line": 11,
+     "text": "g_pUINotRenderEffect = gbEffectMgr::NewRenderEffect(pEffectMgr, aGfxscriptUiNot, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[26]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6328072,
+   "decomp_name": "aGfxscriptUiTex",
+   "pool_name": "aGfxscriptUiTex",
+   "old_refs": 2,
+   "old_files": 1,
+   "name": "aGfxscriptUiTex",
+   "refs": [
+    {
+     "file": "Parent_Data_NewEffectvoid_0053fec0.json",
+     "line": 13,
+     "text": "g_pUITexRenderEffect = gbEffectMgr::NewRenderEffect(pEffectMgr, aGfxscriptUiTex, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[28]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5824104,
+   "decomp_name": "aM02",
+   "pool_name": "aM02",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "aM02",
+   "refs": [
+    {
+     "file": "LoadScene_00422950.json",
+     "line": 162,
+     "text": "if ( UIScene::ProcessInput(v24, (char)aM02, 0) )"
+    },
+    {
+     "file": "PalScriptMgr_UpdateScriptRolesdouble_int_int_0042b5b0.json",
+     "line": 52,
+     "text": "if ( m_nExecRangeD != 11 || !this->m_nScriptCount && (v6 = UISceneUpdate(), _strcmpi((const char *)v6, aM02)) )"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "cmp_or_cast",
+    "string_arg"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[4]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 6326620,
+   "decomp_name": "aExceptionS",
+   "pool_name": "aExceptionS",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "aExceptionS",
+   "refs": [
+    {
+     "file": "Logger_FormatExceptionchar_0053cef0.json",
+     "line": 8,
+     "text": "LogMessage(aExceptionS);"
+    },
+    {
+     "file": "TextureInfoFormatException_0053cf30.json",
+     "line": 5,
+     "text": "LogMessage(aExceptionS);"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[17]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5682596,
+   "decomp_name": "dword_56B5A4",
+   "pool_name": "None",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "dword_56B5A4",
+   "refs": [
+    {
+     "file": "SaleUI_InitCombatUIint_0045b990.json",
+     "line": 652,
+     "text": "*(&dword_56B5A4 + this->m_unk_0x150_view.dword[5]),"
+    },
+    {
+     "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+     "line": 984,
+     "text": "|| a3 == *(&dword_56B5A4 + v73)"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "skip",
+   "addr_rewrite": "需实验",
+   "is_string": null,
+   "reason": "IDB 类型 skip；需先在 IDB 确认类型/实测，不能直接判 char* 地址"
+  },
+  {
+   "va": 5682576,
+   "decomp_name": "dword_56B590",
+   "pool_name": "None",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "dword_56B590",
+   "refs": [
+    {
+     "file": "SaleUI_InitCombatUIint_0045b990.json",
+     "line": 556,
+     "text": "*(&dword_56B590 + this->m_unk_0x150_view.dword[5]),"
+    },
+    {
+     "file": "SaleUI_sub_46B4B0_0046b4b0.json",
+     "line": 983,
+     "text": "|| a3 == *(&dword_56B590 + v73)"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "skip",
+   "addr_rewrite": "需实验",
+   "is_string": null,
+   "reason": "IDB 类型 skip；需先在 IDB 确认类型/实测，不能直接判 char* 地址"
+  },
+  {
+   "va": 5868564,
+   "decomp_name": "aQ07",
+   "pool_name": "aQ07",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "aQ07",
+   "refs": [
+    {
+     "file": "CCBUIPanel_FocusCurrentRolevoid_00449b90.json",
+     "line": 8,
+     "text": "v3 = aQ07;"
+    },
+    {
+     "file": "CCBUIPanel_OnMessageint_uint_int_0044a540.json",
+     "line": 40,
+     "text": "PalScript::SetDirectory((PalScript *)this->m_unk_0x5448, &aQ07[64 * v7]);"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "char[4]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "地址算术/表基址；可写 (char*)0xVA + 偏移，但必须保留索引/边界"
+  },
+  {
+   "va": 5966600,
+   "decomp_name": "aUiGamemainuiSy_0",
+   "pool_name": "aUiGamemainuiSy_0",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "aUiGamemainuiSy_0",
+   "refs": [
+    {
+     "file": "TaskBookUI_CreateEntryint_int_int_int_00454ca0.json",
+     "line": 87,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_btnPar2[14][0]._texName[48], aUiGamemainuiSy_0, v12);"
+    },
+    {
+     "file": "UITitle_JDHY_PopulateContentvoid_004b0820.json",
+     "line": 219,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_unk_0x25C14, aUiGamemainuiSy_0, v14);"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[35]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6131272,
+   "decomp_name": "byte_5D8E48",
+   "pool_name": "asc_5D8E48",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "asc_5D8E48",
+   "refs": [
+    {
+     "file": "CCBRoleState_InitSlotint_int_004f8bb0.json",
+     "line": 86,
+     "text": "*((_DWORD *)v4 + 360) = asc_5D8E48;"
+    },
+    {
+     "file": "CCBRoleState_LoadPartyDatavoid_004ed250.json",
+     "line": 139,
+     "text": "*((_DWORD *)p_fMPIncPerRound + 189) = asc_5D8E48;"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "char[8]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "地址算术/表基址；可写 (char*)0xVA + 偏移，但必须保留索引/边界"
+  },
+  {
+   "va": 5993588,
+   "decomp_name": "aNum1",
+   "pool_name": "aNum1",
+   "old_refs": 2,
+   "old_files": 2,
+   "name": "aNum1",
+   "refs": [
+    {
+     "file": "PropUI_InitPlayerListint_0046df40.json",
+     "line": 192,
+     "text": "UIListBox::SetColumnHead((UIListBox *)&this->m_ListGrid[12].m_pfather, (int)aNum1, 38);"
+    },
+    {
+     "file": "SaleUI_InitCombatUIint_0045b990.json",
+     "line": 299,
+     "text": "UIListBox::SetColumnHead(this->m_ListBoxes, (int)aNum1, 38);"
+    }
+   ],
+   "ref_count": 2,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 6052840,
+   "decomp_name": "aUiGamemainuiJu_17",
+   "pool_name": "aUiGamemainuiJu_17",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiJu_17",
+   "refs": [
+    {
+     "file": "Object3D_LoadActorModelint_0047fd90.json",
+     "line": 79,
+     "text": "UIPushButton::LoadTexture((UIPushButton *)&this[1048].RelativePos, aUiGamemainuiJu_17, g_bDebugMode);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[37]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6052572,
+   "decomp_name": "aUiGamemainuiJu_1",
+   "pool_name": "aUiGamemainuiJu_1",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiJu_1",
+   "refs": [
+    {
+     "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+     "line": 100,
+     "text": "PalScript::OpenScript((PalScript *)&this->me_Role[1].m_EquipAdorn1.m_caption[68], aUiGamemainuiJu_1, g_bDebugMode);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[35]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6245760,
+   "decomp_name": "aObstruct",
+   "pool_name": "aObstruct",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aObstruct",
+   "refs": [
+    {
+     "file": "SceneObj_LoadObstructionvoid_0052fb70.json",
+     "line": 3,
+     "text": "SceneObj::LoadGeomFromFile(this, aObstruct);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[9]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5683888,
+   "decomp_name": "aUiGamemainuiCo_1",
+   "pool_name": "aUiGamemainuiCo_1",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiCo_1",
+   "refs": [
+    {
+     "file": "UITitle_XJTM_UpdateMonsterEntryint_int_00487c40.json",
+     "line": 100,
+     "text": "&aUiGamemainuiCo_1[256 * nVal],"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "char[33]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "地址算术/表基址；可写 (char*)0xVA + 偏移，但必须保留索引/边界"
+  },
+  {
+   "va": 5857832,
+   "decomp_name": "aC_0",
+   "pool_name": "aC_0",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aC_0",
+   "refs": [
+    {
+     "file": "PalScript_Op_HaveItemvoid_004378e0.json",
+     "line": 54,
+     "text": "&& !UIScene::ProcessInput(v10, (char)aM15, aC_0)"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[2]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5844392,
+   "decomp_name": "asc_592DA8",
+   "pool_name": "aBigmapScriptLo",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aBigmapScriptLo",
+   "refs": [
+    {
+     "file": "PalScript_ReLoadScriptvoid_00431fb0.json",
+     "line": 23,
+     "text": "qmemcpy(pExceptionObject, Logger::FormatException((Logger *)ArgList, aBigmapScriptLo), sizeof(pExceptionObject));"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[27]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6328012,
+   "decomp_name": "aGfxscriptUiPar",
+   "pool_name": "aGfxscriptUiPar",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aGfxscriptUiPar",
+   "refs": [
+    {
+     "file": "Parent_Data_NewEffectvoid_0053fec0.json",
+     "line": 15,
+     "text": "g_pUIParticleRenderEffect = gbEffectMgr::NewRenderEffect(pEffectMgr, aGfxscriptUiPar, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[31]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6015296,
+   "decomp_name": "off_5BC940",
+   "pool_name": "None",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "off_5BC940",
+   "refs": [
+    {
+     "file": "MainEquipUI_OnMessageint_uint_int_0047b6c0.json",
+     "line": 164,
+     "text": "v15 = (const void *)off_5BC940;"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "DWORD",
+   "addr_rewrite": "不能",
+   "is_string": false,
+   "reason": "IDB 类型 DWORD 非 char[]，直接 (char*)0xVA 会丢元素类型；应按该类型的数组/标量注解"
+  },
+  {
+   "va": 6110876,
+   "decomp_name": "aGfxscriptGeomG",
+   "pool_name": "aGfxscriptGeomG",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aGfxscriptGeomG",
+   "refs": [
+    {
+     "file": "RenderTarget3_Initvoid_004b65f0.json",
+     "line": 7,
+     "text": "this->m_ptr_4 = gbEffectMgr::NewRenderEffect(pEffectMgr, aGfxscriptGeomG, 1u);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[24]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6170100,
+   "decomp_name": "aSale",
+   "pool_name": "aSale",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aSale",
+   "refs": [
+    {
+     "file": "PalScript_LoadSceneConfigchar_00522130.json",
+     "line": 65,
+     "text": "for ( j = aSale; v4(j, g_szSaveStateEndMarker); j += 30 )"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "地址算术/表基址；可写 (char*)0xVA + 偏移，但必须保留索引/边界"
+  },
+  {
+   "va": 5781896,
+   "decomp_name": "aHeight",
+   "pool_name": "aHeight",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aHeight",
+   "refs": [
+    {
+     "file": "PAL3_CheckSystemRequireint_00406310.json",
+     "line": 47,
+     "text": "Config::ReadSectionAsInt(&v13, aDisplay, aHeight, (unsigned int *)&g_DrvInfo.height, 0x258u);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[7]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5912396,
+   "decomp_name": "aUiDlgSelbkTga",
+   "pool_name": "aUiDlgSelbkTga",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiDlgSelbkTga",
+   "refs": [
+    {
+     "file": "UIGameFrm_InitUIComponentsvoid_0044f130.json",
+     "line": 101,
+     "text": "UIRoleSelectDialog::CreateDialog((UIRoleSelectDialog *)&this->m_bAnimLoop, 1011, &pRect, (int)this, aUiDlgSelbkTga);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[17]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6053008,
+   "decomp_name": "aUiGamemainuiJu_13",
+   "pool_name": "aUiGamemainuiJu_13",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiJu_13",
+   "refs": [
+    {
+     "file": "Object3D_LoadActorModelint_0047fd90.json",
+     "line": 50,
+     "text": "UIPushButton::LoadTexture((UIPushButton *)&this[1045].m_type, aUiGamemainuiJu_13, g_bDebugMode);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[40]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6109116,
+   "decomp_name": "aUiGamemainuiSy_9",
+   "pool_name": "aUiGamemainuiSy_9",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiSy_9",
+   "refs": [
+    {
+     "file": "UITitle_JDHY_PopulateContentvoid_004b0820.json",
+     "line": 246,
+     "text": "UIPushButton::FormatText(&this->m_unk_0x25DA4, aUiGamemainuiSy_9, g_bDebugMode);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[32]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5782020,
+   "decomp_name": "aSoftcursor",
+   "pool_name": "aSoftcursor",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aSoftcursor",
+   "refs": [
+    {
+     "file": "PAL3_CreateGfxWindowvoid_004065f0.json",
+     "line": 26,
+     "text": "if ( v3 || (PAL3::ParseCmdLine(this, aSoftcursor), v4) )"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[11]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6327068,
+   "decomp_name": "aScene",
+   "pool_name": "aScene",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aScene",
+   "refs": [
+    {
+     "file": "gbBinkVideo_PlaySceneMusicchar_char_const_int_0053e510.json",
+     "line": 12,
+     "text": "PalScript::SetDirectory((PalScript *)&this->m_Cpk.m_tableU.m_audioOvl._pad_tableprefix[132], aScene);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[6]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6327928,
+   "decomp_name": "aGfxscriptGeomN",
+   "pool_name": "aGfxscriptGeomN",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aGfxscriptGeomN",
+   "refs": [
+    {
+     "file": "Parent_Data_NewEffectvoid_0053fec0.json",
+     "line": 18,
+     "text": "result = gbEffectMgr::NewRenderEffect(pEffectMgr, aGfxscriptGeomN, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[30]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6256100,
+   "decomp_name": "aSubgameSkeeWea",
+   "pool_name": "aSubgameSkeeWea",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aSubgameSkeeWea",
+   "refs": [
+    {
+     "file": "Initialize_06A0_005306a0.json",
+     "line": 53,
+     "text": "gbGeomNode::LoadFromFile(v6, aSubgameSkeeWea, 0, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[28]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6111764,
+   "decomp_name": "aNotSupportedFi",
+   "pool_name": "aNotSupportedFi",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aNotSupportedFi",
+   "refs": [
+    {
+     "file": "ParticleEffect_LoadSceneFilechar_const_char_const_004ba510.json",
+     "line": 75,
+     "text": "result = MessageBoxA(0, aNotSupportedFi, aInfo, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[27]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6328336,
+   "decomp_name": "aSoftwareSoftst_1",
+   "pool_name": "aSoftwareSoftst_1",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aSoftwareSoftst_1",
+   "refs": [
+    {
+     "file": "WinMain_00541900.json",
+     "line": 41,
+     "text": "if ( !(unsigned __int8)PAL3_ReadRegistryStr(aSoftwareSoftst_1, aCdriver, (char *)&Data) )"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[23]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6059264,
+   "decomp_name": "aUiGamemainuiLi_3",
+   "pool_name": "aUiGamemainuiLi_3",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiLi_3",
+   "refs": [
+    {
+     "file": "StateUI_ShowByIdint_00483fa0.json",
+     "line": 25,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)(v4 + 161520), aUiGamemainuiLi_3, v6);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[33]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6111792,
+   "decomp_name": "aInfo",
+   "pool_name": "aInfo",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aInfo",
+   "refs": [
+    {
+     "file": "ParticleEffect_LoadSceneFilechar_const_char_const_004ba510.json",
+     "line": 75,
+     "text": "result = MessageBoxA(0, aNotSupportedFi, aInfo, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6098856,
+   "decomp_name": "aUiGamemainuiPa_0",
+   "pool_name": "aUiGamemainuiPa_0",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiPa_0",
+   "refs": [
+    {
+     "file": "SwordUI_Rendervoid_004ad140.json",
+     "line": 53,
+     "text": "aUiGamemainuiPa_0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "other"
+   ],
+   "form": "other",
+   "idb_type": "char[34]",
+   "addr_rewrite": "需实验",
+   "is_string": true,
+   "reason": "IDB 类型 char[34]；需先在 IDB 确认类型/实测，不能直接判 char* 地址"
+  },
+  {
+   "va": 5925048,
+   "decomp_name": "aSeldlg",
+   "pool_name": "aSeldlg",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aSeldlg",
+   "refs": [
+    {
+     "file": "UIRoleSelectDialog_CreateDialogint_void_int_char_00451980.json",
+     "line": 27,
+     "text": "UIListBox::SetColumnHead((UIListBox *)&this->m_bk.m_id, (int)aSeldlg, v10 - v9[0]);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[8]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 5781864,
+   "decomp_name": "aRate",
+   "pool_name": "aRate",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aRate",
+   "refs": [
+    {
+     "file": "PAL3_CheckSystemRequireint_00406310.json",
+     "line": 50,
+     "text": "Config::ReadSectionAsInt(&v13, aDisplay, aRate, (unsigned int *)&g_DrvInfo.refreshrate, 0x3Cu);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5970512,
+   "decomp_name": "aSt_0",
+   "pool_name": "aSt_0",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aSt_0",
+   "refs": [
+    {
+     "file": "DealData_LoadStoreConfigchar_00457490.json",
+     "line": 35,
+     "text": "switch ( DealData::CompareString(this, aSt_0, this->m_LoadTxt.m_token) )"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[3]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6223468,
+   "decomp_name": "aSD_7",
+   "pool_name": "aSD_7",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aSD_7",
+   "refs": [
+    {
+     "file": "UIEmote_Rendervoid_00529870.json",
+     "line": 85,
+     "text": "sprintf((char *const)&this->m_ani[0].m_rect, aSD_7, &g_nUIEmoteRenderFormat, this->m_ani[7].m_rect.top);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[6]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6224672,
+   "decomp_name": "aSubgameEncampm_3",
+   "pool_name": "aSubgameEncampm_3",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aSubgameEncampm_3",
+   "refs": [
+    {
+     "file": "CCBStageScene_CreateCameravoid_0052b3b0.json",
+     "line": 140,
+     "text": "v18 = aSubgameEncampm_3;"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "char[44]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "地址算术/表基址；可写 (char*)0xVA + 偏移，但必须保留索引/边界"
+  },
+  {
+   "va": 6052712,
+   "decomp_name": "aUiGamemainuiJu_20",
+   "pool_name": "aUiGamemainuiJu_20",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiJu_20",
+   "refs": [
+    {
+     "file": "Object3D_LoadActorModelint_0047fd90.json",
+     "line": 109,
+     "text": "(signed __int16)aUiGamemainuiJu_20,"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[41]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 5834100,
+   "decomp_name": "aLessweight",
+   "pool_name": "aLessweight",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aLessweight",
+   "refs": [
+    {
+     "file": "ScriptVM_ExecuteBlockvoid_00424c20.json",
+     "line": 1578,
+     "text": "v84 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aLessweight);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[11]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5792180,
+   "decomp_name": "aLossmoney",
+   "pool_name": "aLossmoney",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aLossmoney",
+   "refs": [
+    {
+     "file": "AddMoney_0040fc90.json",
+     "line": 29,
+     "text": "v2 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aLossmoney);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[10]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6052880,
+   "decomp_name": "aUiGamemainuiJu_16",
+   "pool_name": "aUiGamemainuiJu_16",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiJu_16",
+   "refs": [
+    {
+     "file": "Object3D_LoadActorModelint_0047fd90.json",
+     "line": 77,
+     "text": "(signed __int16)aUiGamemainuiJu_16,"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[41]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 5781872,
+   "decomp_name": "aDepthbits",
+   "pool_name": "aDepthbits",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aDepthbits",
+   "refs": [
+    {
+     "file": "PAL3_CheckSystemRequireint_00406310.json",
+     "line": 49,
+     "text": "Config::ReadSectionAsInt(&v13, aDisplay, aDepthbits, (unsigned int *)&g_DrvInfo.depthbits, 0x10u);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[10]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6266116,
+   "decomp_name": "byte_5F9D04",
+   "pool_name": "asc_5F9D04",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "asc_5F9D04",
+   "refs": [
+    {
+     "file": "RoleSystem_ShowHideUIchar_00532410.json",
+     "line": 73,
+     "text": "lstrcatA((LPSTR)&this->m_fDirZ, asc_5F9D04);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[8]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5834268,
+   "decomp_name": "aPol",
+   "pool_name": "aPol",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aPol",
+   "refs": [
+    {
+     "file": "GeomNode_InitFromFilegbGeomNode_const_int_00429af0.json",
+     "line": 25,
+     "text": "if ( !_strcmpi(v5, aPol) )"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6141636,
+   "decomp_name": "dword_5DB6C4",
+   "pool_name": "None",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "dword_5DB6C4",
+   "refs": [
+    {
+     "file": "CCBStage_GetRoleIndexint_void_const_char_004fc700.json",
+     "line": 8,
+     "text": "CCBSystem::CreateUIObj(*(CCBSystem **)&this->UIWnd, (CCBUI **)&dword_5DB6C4, 0, 0x30u);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "DWORD",
+   "addr_rewrite": "不能",
+   "is_string": false,
+   "reason": "IDB 类型 DWORD 非 char[]，直接 (char*)0xVA 会丢元素类型；应按该类型的数组/标量注解"
+  },
+  {
+   "va": 5834276,
+   "decomp_name": "aCvd",
+   "pool_name": "aCvd",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aCvd",
+   "refs": [
+    {
+     "file": "GeomNode_InitFromFilegbGeomNode_const_int_00429af0.json",
+     "line": 23,
+     "text": "if ( _strcmpi(v5, aCvd) )"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6327028,
+   "decomp_name": "aDatascriptMusi",
+   "pool_name": "aDatascriptMusi",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aDatascriptMusi",
+   "refs": [
+    {
+     "file": "gbBinkVideo_SetModeint_0053dd70.json",
+     "line": 52,
+     "text": "PalScript::LoadFromFile((PalScript *)&this->m_Cpk.m_tableU.m_audioOvl._pad_tableprefix[132], aDatascriptMusi);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[21]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5781388,
+   "decomp_name": "aCouldNotAlloca_0",
+   "pool_name": "aCouldNotAlloca_0",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aCouldNotAlloca_0",
+   "refs": [
+    {
+     "file": "PAL3_InitGameint_00404800.json",
+     "line": 119,
+     "text": "qmemcpy(pExceptionObject, Logger::FormatException((Logger *)ArgList, aCouldNotAlloca_0), sizeof(pExceptionObject));"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[38]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5857824,
+   "decomp_name": "aA1",
+   "pool_name": "aA1",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aA1",
+   "refs": [
+    {
+     "file": "PalScript_Op_HaveItemvoid_004378e0.json",
+     "line": 56,
+     "text": "&& !UIScene::ProcessInput(v12, (char)aM15, aA1)"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[3]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5834320,
+   "decomp_name": "aM22_0",
+   "pool_name": "aM22_0",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aM22_0",
+   "refs": [
+    {
+     "file": "PalScriptMgr_IsInputBlockedvoid_0042c3a0.json",
+     "line": 10,
+     "text": "result = UIScene::ProcessInput((UIScene *)this, (char)aM22_0, pszName2);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[4]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 6328360,
+   "decomp_name": "ValueName",
+   "pool_name": "aCdriver",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aCdriver",
+   "refs": [
+    {
+     "file": "WinMain_00541900.json",
+     "line": 41,
+     "text": "if ( !(unsigned __int8)PAL3_ReadRegistryStr(aSoftwareSoftst_1, aCdriver, (char *)&Data) )"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[8]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6327076,
+   "decomp_name": "aCombat",
+   "pool_name": "aCombat",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aCombat",
+   "refs": [
+    {
+     "file": "gbBinkVideo_PlayCombatMusicchar_0053e680.json",
+     "line": 9,
+     "text": "PalScript::SetDirectory((PalScript *)&this->m_Cpk.m_tableU.m_audioOvl._pad_tableprefix[132], aCombat);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[7]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5824144,
+   "decomp_name": "aM19_0",
+   "pool_name": "aM19_0",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aM19_0",
+   "refs": [
+    {
+     "file": "CombatEnter_00423540.json",
+     "line": 10,
+     "text": "|| (result = (gbGfxManager *)UIScene::ProcessInput(v1, (char)aM19_0, 0), (_BYTE)result)"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[4]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 5945540,
+   "decomp_name": "aUiFlexMap",
+   "pool_name": "aUiFlexMap",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiFlexMap",
+   "refs": [
+    {
+     "file": "UIBigMap_InitUIint_int_004528f0.json",
+     "line": 17,
+     "text": "UINote::Create((UINote *)&this->m_Element[0].m_btn.m_caption[24], 10, (int)&a2, 0, aUiFlexMap);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[12]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6053048,
+   "decomp_name": "aUiGamemainuiJu_12",
+   "pool_name": "aUiGamemainuiJu_12",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiJu_12",
+   "refs": [
+    {
+     "file": "Object3D_LoadActorModelint_0047fd90.json",
+     "line": 49,
+     "text": "UIPushButton::LoadResource((UIPushButton *)&this[1045].m_type, (signed __int16)aUiGamemainuiJu_12, g_bDebugMode);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[44]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 5922336,
+   "decomp_name": "aUiGameoverDiTg",
+   "pool_name": "aUiGameoverDiTg",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGameoverDiTg",
+   "refs": [
+    {
+     "file": "UIGameOver_Createvoid_004500f0.json",
+     "line": 20,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_Blood, aUiGameoverDiTg, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[19]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6052756,
+   "decomp_name": "aUiGamemainuiJu_19",
+   "pool_name": "aUiGamemainuiJu_19",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiJu_19",
+   "refs": [
+    {
+     "file": "Object3D_LoadActorModelint_0047fd90.json",
+     "line": 95,
+     "text": "UIPushButton::LoadTexture((UIPushButton *)&this[1049].m_rotDstDir, aUiGamemainuiJu_19, g_bDebugMode);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[37]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6066600,
+   "decomp_name": "aCom2",
+   "pool_name": "aCom2",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aCom2",
+   "refs": [
+    {
+     "file": "CameraCtrl_CreateCameraUIint_0048d5d0.json",
+     "line": 412,
+     "text": "UIListBox::SetColumnHead((UIListBox *)&this[60].m_aCameraRuntimeState[940], (int)aCom2, 98);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 6116424,
+   "decomp_name": "aGfxscriptAddit_0",
+   "pool_name": "aGfxscriptAddit_0",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aGfxscriptAddit_0",
+   "refs": [
+    {
+     "file": "CEffMgr_Createint_int_int_004cda10.json",
+     "line": 28,
+     "text": "*((_DWORD *)this + 2) = gbEffectMgr::NewRenderEffect(*(gbEffectMgr **)(v9 + 200), aGfxscriptAddit_0, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[31]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5888740,
+   "decomp_name": "aGStory",
+   "pool_name": "aGStory",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aGStory",
+   "refs": [
+    {
+     "file": "UITitle_Updateint_int_0044b0f0.json",
+     "line": 109,
+     "text": "PtrArray::FindByName(*((PtrArray **)&g_RoleSlotBuf.dword_17AA450 + 147), aGStory);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[8]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6328100,
+   "decomp_name": "aGfxscriptUiNot_0",
+   "pool_name": "aGfxscriptUiNot_0",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aGfxscriptUiNot_0",
+   "refs": [
+    {
+     "file": "Parent_Data_NewEffectvoid_0053fec0.json",
+     "line": 12,
+     "text": "g_pRenderEffect_1895068 = gbEffectMgr::NewRenderEffect(pEffectMgr, aGfxscriptUiNot_0, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[23]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6116288,
+   "decomp_name": "aCouldNotMalloc_0",
+   "pool_name": "aCouldNotMalloc_0",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aCouldNotMalloc_0",
+   "refs": [
+    {
+     "file": "LogCreateFailureReport_004cd0d0.json",
+     "line": 85,
+     "text": "qmemcpy(pExceptionObject, Logger::FormatException((Logger *)v24, aCouldNotMalloc_0), sizeof(pExceptionObject));"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[37]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6111388,
+   "decomp_name": "aEffectscnLampL",
+   "pool_name": "aEffectscnLampL",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aEffectscnLampL",
+   "refs": [
+    {
+     "file": "UI3DModelNode_LoadActorVisualint_004b7980.json",
+     "line": 60,
+     "text": "gbGeomNode::LoadFromFile(v10, aEffectscnLampL, 0, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[24]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5813312,
+   "decomp_name": "dword_58B440",
+   "pool_name": "None",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "dword_58B440",
+   "refs": [
+    {
+     "file": "ScriptSystem_Initvoid_0041efa0.json",
+     "line": 32,
+     "text": "PalScript::SetDirectory((PalScript *)&String, (char *)&dword_58B440);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "DWORD",
+   "addr_rewrite": "不能",
+   "is_string": false,
+   "reason": "IDB 类型 DWORD 非 char[]，直接 (char*)0xVA 会丢元素类型；应按该类型的数组/标量注解"
+  },
+  {
+   "va": 6245708,
+   "decomp_name": "aSubgameSkeeSke",
+   "pool_name": "aSubgameSkeeSke",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aSubgameSkeeSke",
+   "refs": [
+    {
+     "file": "s_RoleState_LoadSkeletonModelvoid_0052fa50.json",
+     "line": 9,
+     "text": "gbGeomNode::LoadFromFile((gbGeomNode *)&this->m_WuLing[3].m_rect.top, aSubgameSkeeSke, 0, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[37]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5844484,
+   "decomp_name": "aScriptSysInitF",
+   "pool_name": "aScriptSysInitF",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aScriptSysInitF",
+   "refs": [
+    {
+     "file": "PalScript_ReLoadScriptvoid_00431fb0.json",
+     "line": 11,
+     "text": "qmemcpy(pExceptionObject, Logger::FormatException((Logger *)ArgList, aScriptSysInitF), sizeof(pExceptionObject));"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[24]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5781816,
+   "decomp_name": "aEffectSnowTga",
+   "pool_name": "aEffectSnowTga",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aEffectSnowTga",
+   "refs": [
+    {
+     "file": "PAL3_CreateEffectSystemvoid_00405330.json",
+     "line": 41,
+     "text": "gbSnow::gbSnow(v1, 500, &v10, aEffectSnowTga, 2.0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[16]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5924504,
+   "decomp_name": "aUiFlexDlg",
+   "pool_name": "aUiFlexDlg",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiFlexDlg",
+   "refs": [
+    {
+     "file": "CJ_FindFile_Createint_void_int_char_00450f90.json",
+     "line": 21,
+     "text": "UINote::Create((UINote *)&this->m_strRoot[80], 0, (int)pRect, 0, aUiFlexDlg);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[12]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5844420,
+   "decomp_name": "aUiBigmapBigmap",
+   "pool_name": "aUiBigmapBigmap",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiBigmapBigmap",
+   "refs": [
+    {
+     "file": "PalScript_ReLoadScriptvoid_00431fb0.json",
+     "line": 20,
+     "text": "PtrArray::InsertAt((PtrArray *)&g_nFindScriptState, aUiBigmapBigmap);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[21]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5693948,
+   "decomp_name": "aUiGamemainuiCo_0",
+   "pool_name": "aUiGamemainuiCo_0",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiCo_0",
+   "refs": [
+    {
+     "file": "StateUI_GetChildPtrint_004a2bd0.json",
+     "line": 103,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)(v5 + 155292), &aUiGamemainuiCo_0[256 * index], v7);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "char[38]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "地址算术/表基址；可写 (char*)0xVA + 偏移，但必须保留索引/边界"
+  },
+  {
+   "va": 6108928,
+   "decomp_name": "aUiGamemainuiSy_14",
+   "pool_name": "aUiGamemainuiSy_14",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiSy_14",
+   "refs": [
+    {
+     "file": "UITitle_JDHY_PopulateContentvoid_004b0820.json",
+     "line": 498,
+     "text": "UIScene::SetTexture((UIScene *)this->m_unk_0x45C50, aUiGamemainuiSy_14, g_bDebugMode);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[37]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5682696,
+   "decomp_name": "dword_56B608",
+   "pool_name": "None",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "dword_56B608",
+   "refs": [
+    {
+     "file": "PropUI_InitPlayerListint_0046df40.json",
+     "line": 344,
+     "text": "*(&dword_56B608 + this->i),"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "skip",
+   "addr_rewrite": "需实验",
+   "is_string": null,
+   "reason": "IDB 类型 skip；需先在 IDB 确认类型/实测，不能直接判 char* 地址"
+  },
+  {
+   "va": 6129664,
+   "decomp_name": "dword_5D8800",
+   "pool_name": "None",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "dword_5D8800",
+   "refs": [
+    {
+     "file": "CCBUICtrl_CommandEditDialogProcint_int_int_int_int_004e24c0.json",
+     "line": 46,
+     "text": "dword_5D8800 = *(_DWORD *)(nVal3 + 12);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "other"
+   ],
+   "form": "other",
+   "idb_type": "DWORD",
+   "addr_rewrite": "不能",
+   "is_string": false,
+   "reason": "IDB 类型 DWORD 非 char[]，直接 (char*)0xVA 会丢元素类型；应按该类型的数组/标量注解"
+  },
+  {
+   "va": 5691048,
+   "decomp_name": "aUiGamemainuiCo_5",
+   "pool_name": "aUiGamemainuiCo_5",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiCo_5",
+   "refs": [
+    {
+     "file": "UITitle_XJTM_UpdateMonsterEntry2int_int_004999d0.json",
+     "line": 99,
+     "text": "&aUiGamemainuiCo_5[256 * nVal],"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "char[33]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "地址算术/表基址；可写 (char*)0xVA + 偏移，但必须保留索引/边界"
+  },
+  {
+   "va": 6112560,
+   "decomp_name": "aLockBackBuffer",
+   "pool_name": "aLockBackBuffer",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aLockBackBuffer",
+   "refs": [
+    {
+     "file": "RenderTarget_Createvoid_004bdb60.json",
+     "line": 10,
+     "text": "qmemcpy(pExceptionObject, Logger::FormatException((Logger *)&ArgList, aLockBackBuffer), sizeof(pExceptionObject));"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[25]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6098952,
+   "decomp_name": "aQ14",
+   "pool_name": "aQ14",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aQ14",
+   "refs": [
+    {
+     "file": "SwordUI_OnMessageint_uint_int_004adc30.json",
+     "line": 346,
+     "text": "if ( UIScene::ProcessInput((UIScene *)v13, (char)aQ14, 0) )"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[4]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 5912416,
+   "decomp_name": "aUiDlgHeadbkTga",
+   "pool_name": "aUiDlgHeadbkTga",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiDlgHeadbkTga",
+   "refs": [
+    {
+     "file": "UIGameFrm_InitUIComponentsvoid_0044f130.json",
+     "line": 90,
+     "text": "UIDialog::Create(m_aDialogItems, 1002, 180, 50, (int)this, aUiDlgHeadbkTga);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[18]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5681812,
+   "decomp_name": "dword_56B294",
+   "pool_name": "None",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "dword_56B294",
+   "refs": [
+    {
+     "file": "sub_456C20_00456c20.json",
+     "line": 49,
+     "text": "*(DWORD *)((char *)&dword_56B294 + i * 4),"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "skip",
+   "addr_rewrite": "需实验",
+   "is_string": null,
+   "reason": "IDB 类型 skip；需先在 IDB 确认类型/实测，不能直接判 char* 地址"
+  },
+  {
+   "va": 6109236,
+   "decomp_name": "aUiGamemainuiSy_19",
+   "pool_name": "aUiGamemainuiSy_19",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiSy_19",
+   "refs": [
+    {
+     "file": "LineupUI_UpdateProtectPanelint_004b1920.json",
+     "line": 31,
+     "text": "UIPushButton::CreateFromTemplate(v6, aUiGamemainuiSy_19, v7);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[28]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6110900,
+   "decomp_name": "aGfxscriptGlowG",
+   "pool_name": "aGfxscriptGlowG",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aGfxscriptGlowG",
+   "refs": [
+    {
+     "file": "RenderTarget3_Initvoid_004b65f0.json",
+     "line": 6,
+     "text": "*(_DWORD *)this = gbEffectMgr::NewRenderEffect(pEffectMgr, aGfxscriptGlowG, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[19]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5782012,
+   "decomp_name": "aXsnd",
+   "pool_name": "aXsnd",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aXsnd",
+   "refs": [
+    {
+     "file": "PAL3_CreateGfxWindowvoid_004065f0.json",
+     "line": 28,
+     "text": "PAL3::ParseCmdLine(this, aXsnd);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5782004,
+   "decomp_name": "aXmusic",
+   "pool_name": "aXmusic",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aXmusic",
+   "refs": [
+    {
+     "file": "PAL3_CreateGfxWindowvoid_004065f0.json",
+     "line": 35,
+     "text": "PAL3::ParseCmdLine(this, aXmusic);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[7]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6111660,
+   "decomp_name": "dword_5D41AC",
+   "pool_name": "None",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "dword_5D41AC",
+   "refs": [
+    {
+     "file": "ParticleEffect_LoadSceneFilechar_const_char_const_004ba510.json",
+     "line": 22,
+     "text": "if ( g_nFileVersion == dword_5D41AC )"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "DWORD",
+   "addr_rewrite": "不能",
+   "is_string": false,
+   "reason": "IDB 类型 DWORD 非 char[]，直接 (char*)0xVA 会丢元素类型；应按该类型的数组/标量注解"
+  },
+  {
+   "va": 5701272,
+   "decomp_name": "dword_56FE98",
+   "pool_name": "None",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "dword_56FE98",
+   "refs": [
+    {
+     "file": "CCBStage_RunActiveTaskgbMatrixStack_00509b90.json",
+     "line": 105,
+     "text": "switch ( *(&dword_56FE98 + v11) )"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "skip",
+   "addr_rewrite": "需实验",
+   "is_string": null,
+   "reason": "IDB 类型 skip；需先在 IDB 确认类型/实测，不能直接判 char* 地址"
+  },
+  {
+   "va": 6181056,
+   "decomp_name": "aHockshopGut",
+   "pool_name": "aHockshopGut",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aHockshopGut",
+   "refs": [
+    {
+     "file": "sub_523B90_00523b90.json",
+     "line": 14,
+     "text": "PtrArray::FindByName((PtrArray *)this, aHockshopGut);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[13]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6066608,
+   "decomp_name": "aCom1",
+   "pool_name": "aCom1",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aCom1",
+   "refs": [
+    {
+     "file": "CameraCtrl_CreateCameraUIint_0048d5d0.json",
+     "line": 411,
+     "text": "UIListBox::SetColumnHead((UIListBox *)&this[60].m_aCameraRuntimeState[940], (int)aCom1, 98);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 5857812,
+   "decomp_name": "aD1",
+   "pool_name": "aD1",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aD1",
+   "refs": [
+    {
+     "file": "PalScript_Op_HaveItemvoid_004378e0.json",
+     "line": 59,
+     "text": "&& !UIScene::ProcessInput(v15, (char)aM15, aD1)"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[3]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6116396,
+   "decomp_name": "aGfxscriptAlpha_0",
+   "pool_name": "aGfxscriptAlpha_0",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aGfxscriptAlpha_0",
+   "refs": [
+    {
+     "file": "CEffMgr_Createint_int_int_004cda10.json",
+     "line": 29,
+     "text": "*((_DWORD *)this + 3) = gbEffectMgr::NewRenderEffect(*(gbEffectMgr **)(*(_DWORD *)this + 200), aGfxscriptAlpha_0, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[28]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5781976,
+   "decomp_name": "aScursor",
+   "pool_name": "aScursor",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aScursor",
+   "refs": [
+    {
+     "file": "PAL3_CreateGfxWindowvoid_004065f0.json",
+     "line": 57,
+     "text": "PAL3::ParseCmdLine(this, aScursor);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[8]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5685168,
+   "decomp_name": "aUiGamemainuiCo_2",
+   "pool_name": "aUiGamemainuiCo_2",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiCo_2",
+   "refs": [
+    {
+     "file": "ArcSceneMonster_CreateInfoPanelint_int_int_int_int_00487f80.json",
+     "line": 118,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)(v8 + 215652), &aUiGamemainuiCo_2[256 * nVal], v19);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "char[41]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "地址算术/表基址；可写 (char*)0xVA + 偏移，但必须保留索引/边界"
+  },
+  {
+   "va": 6328152,
+   "decomp_name": "aGfxscriptUiTlG",
+   "pool_name": "aGfxscriptUiTlG",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aGfxscriptUiTlG",
+   "refs": [
+    {
+     "file": "Parent_Data_NewEffectvoid_0053fec0.json",
+     "line": 10,
+     "text": "g_pUITileRenderEffect = gbEffectMgr::NewRenderEffect(pEffectMgr, aGfxscriptUiTlG, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[20]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6266068,
+   "decomp_name": "aN_0",
+   "pool_name": "aN_0",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aN_0",
+   "refs": [
+    {
+     "file": "RoleSystem_ShowHideUIchar_00532410.json",
+     "line": 88,
+     "text": "lstrcatA((LPSTR)&this->m_fDirZ, aN_0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[10]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5781932,
+   "decomp_name": "aRegisterclassF",
+   "pool_name": "aRegisterclassF",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aRegisterclassF",
+   "refs": [
+    {
+     "file": "PAL3_CheckSystemRequireint_00406310.json",
+     "line": 38,
+     "text": "qmemcpy(pExceptionObject, Logger::FormatException((Logger *)&v16, aRegisterclassF), sizeof(pExceptionObject));"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[22]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6024748,
+   "decomp_name": "aSmelt",
+   "pool_name": "aSmelt",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aSmelt",
+   "refs": [
+    {
+     "file": "MainEquipUI_InitMainEquipUIint_00479890.json",
+     "line": 364,
+     "text": "UIListBox::SetColumnHead((UIListBox *)&this->me_Role[2].m_EquipAdorn1.m_caption[20], (int)aSmelt, 111);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[6]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 5880472,
+   "decomp_name": "aMId",
+   "pool_name": "aMId",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aMId",
+   "refs": [
+    {
+     "file": "PalScript_SetDialogTemplatechar_char_0044b8a0.json",
+     "line": 23,
+     "text": "switch ( DealData::CompareString((DealData *)this, aMId, (LPCSTR)this) )"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6169920,
+   "decomp_name": "aHlE",
+   "pool_name": "aHlE",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aHlE",
+   "refs": [
+    {
+     "file": "PalScript_LoadSceneConfigchar_00522130.json",
+     "line": 44,
+     "text": "for ( i = aHlE; ; i += 30 )"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "地址算术/表基址；可写 (char*)0xVA + 偏移，但必须保留索引/边界"
+  },
+  {
+   "va": 6116368,
+   "decomp_name": "aFewOfNodeInMet",
+   "pool_name": "aFewOfNodeInMet",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aFewOfNodeInMet",
+   "refs": [
+    {
+     "file": "LogCreateFailureReport_004cd0d0.json",
+     "line": 41,
+     "text": "qmemcpy(pExceptionObject, Logger::FormatException((Logger *)v24, aFewOfNodeInMet), sizeof(pExceptionObject));"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[28]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5857816,
+   "decomp_name": "aC1",
+   "pool_name": "aC1",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aC1",
+   "refs": [
+    {
+     "file": "PalScript_Op_HaveItemvoid_004378e0.json",
+     "line": 58,
+     "text": "&& !UIScene::ProcessInput(v14, (char)aM15, aC1)"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[3]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6276008,
+   "decomp_name": "flt_5FC3A8",
+   "pool_name": "None",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "flt_5FC3A8",
+   "refs": [
+    {
+     "file": "gbBinkVideo_LoadScreenScenedouble_float_00533250.json",
+     "line": 62,
+     "text": "resulta = flt_5FC3A8 * *(float *)&result;"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "other"
+   ],
+   "form": "other",
+   "idb_type": "float",
+   "addr_rewrite": "不能",
+   "is_string": false,
+   "reason": "IDB 类型 float 非 char[]，直接 (char*)0xVA 会丢元素类型；应按该类型的数组/标量注解"
+  },
+  {
+   "va": 6066592,
+   "decomp_name": "aCom3",
+   "pool_name": "aCom3",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aCom3",
+   "refs": [
+    {
+     "file": "CameraCtrl_CreateCameraUIint_0048d5d0.json",
+     "line": 413,
+     "text": "UIListBox::SetColumnHead((UIListBox *)&this[60].m_aCameraRuntimeState[940], (int)aCom3, 98);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 5857760,
+   "decomp_name": "aRemoveteam",
+   "pool_name": "aRemoveteam",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aRemoveteam",
+   "refs": [
+    {
+     "file": "PalScript_Op_RoleActivevoid_004351a0.json",
+     "line": 54,
+     "text": "v9 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aRemoveteam);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[11]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5814232,
+   "decomp_name": "aXmouse",
+   "pool_name": "aXmouse",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aXmouse",
+   "refs": [
+    {
+     "file": "Scene_ResetTransitionvoid_00421ea0.json",
+     "line": 14,
+     "text": "v4 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aXmouse);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[7]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5682120,
+   "decomp_name": "dword_56B3C8",
+   "pool_name": "None",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "dword_56B3C8",
+   "refs": [
+    {
+     "file": "SaleUI_InitCombatUIint_0045b990.json",
+     "line": 456,
+     "text": "*(&dword_56B3C8 + v36),"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "skip",
+   "addr_rewrite": "需实验",
+   "is_string": null,
+   "reason": "IDB 类型 skip；需先在 IDB 确认类型/实测，不能直接判 char* 地址"
+  },
+  {
+   "va": 5696280,
+   "decomp_name": "aUiGamemainuiSt_0",
+   "pool_name": "aUiGamemainuiSt_0",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiSt_0",
+   "refs": [
+    {
+     "file": "StateUI_FindChildint_004a2f90.json",
+     "line": 30,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)(v4 + 157392), &aUiGamemainuiSt_0[256 * id], v6);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "char[34]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "地址算术/表基址；可写 (char*)0xVA + 偏移，但必须保留索引/边界"
+  },
+  {
+   "va": 6098892,
+   "decomp_name": "aUiGamemainuiPa_1",
+   "pool_name": "aUiGamemainuiPa_1",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiPa_1",
+   "refs": [
+    {
+     "file": "LoadMainUITexture_00528d50.json",
+     "line": 27,
+     "text": "RenderTarget::LoadTexture((RenderTarget *)v4, aUiGamemainuiPa_1);"
+    },
+    {
+     "file": "SaleUI_ResetGridStatevoid_005263c0.json",
+     "line": 30,
+     "text": "RenderTarget::LoadTexture((RenderTarget *)v3, aUiGamemainuiPa_1);"
+    },
+    {
+     "file": "SaleUI_ResetGridStatevoid_005263c0.json",
+     "line": 52,
+     "text": "RenderTarget::LoadTexture((RenderTarget *)(v3 + 42048), aUiGamemainuiPa_1);"
+    }
+   ],
+   "ref_count": 3,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[35]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6235172,
+   "decomp_name": "aSubgameEncampm_5",
+   "pool_name": "aSubgameEncampm_5",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aSubgameEncampm_5",
+   "refs": [
+    {
+     "file": "PalScript_LoadEncampConfigvoid_0052be40.json",
+     "line": 7,
+     "text": "PalScript::LoadFromFile((PalScript *)&this->m_EncampConfig, aSubgameEncampm_5);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[30]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6066584,
+   "decomp_name": "aPercent",
+   "pool_name": "aPercent",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aPercent",
+   "refs": [
+    {
+     "file": "CameraCtrl_CreateCameraUIint_0048d5d0.json",
+     "line": 414,
+     "text": "UIListBox::SetColumnHead((UIListBox *)&this[60].m_aCameraRuntimeState[940], (int)aPercent, 36);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[8]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 5782036,
+   "decomp_name": "aMisc",
+   "pool_name": "aMisc",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aMisc",
+   "refs": [
+    {
+     "file": "PAL3_ParseCmdLinechar_const_004066f0.json",
+     "line": 30,
+     "text": "Config::ReadSectionAsInt(FileName, aMisc, (char *)lpCmdLine, &param_3, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6328044,
+   "decomp_name": "aGfxscriptUiTex_0",
+   "pool_name": "aGfxscriptUiTex_0",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aGfxscriptUiTex_0",
+   "refs": [
+    {
+     "file": "Parent_Data_NewEffectvoid_0053fec0.json",
+     "line": 14,
+     "text": "g_pTexColorEffect = (int)gbEffectMgr::NewRenderEffect(pEffectMgr, aGfxscriptUiTex_0, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[27]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6024756,
+   "decomp_name": "aBone",
+   "pool_name": "aBone",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aBone",
+   "refs": [
+    {
+     "file": "MainEquipUI_InitMainEquipUIint_00479890.json",
+     "line": 362,
+     "text": "UIListBox::SetColumnHead((UIListBox *)&this->me_Role[2].m_EquipAdorn1.m_caption[20], (int)aBone, 111);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 6197392,
+   "decomp_name": "byte_5E9090",
+   "pool_name": "asc_5E9090",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "asc_5E9090",
+   "refs": [
+    {
+     "file": "CCBUICtrl_UpdateCaptionsvoid_00527610.json",
+     "line": 117,
+     "text": "lstrcatA((LPSTR)&this->m_aGravityParams[5], asc_5E9090);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[9]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5781884,
+   "decomp_name": "aColorbits",
+   "pool_name": "aColorbits",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aColorbits",
+   "refs": [
+    {
+     "file": "PAL3_CheckSystemRequireint_00406310.json",
+     "line": 48,
+     "text": "Config::ReadSectionAsInt(&v13, aDisplay, aColorbits, (unsigned int *)&g_DrvInfo.colorbits, 0x10u);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[10]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6109004,
+   "decomp_name": "aUiGamemainuiSy_12",
+   "pool_name": "aUiGamemainuiSy_12",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiSy_12",
+   "refs": [
+    {
+     "file": "UITitle_JDHY_PopulateContentvoid_004b0820.json",
+     "line": 399,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_unk_0x45DF8, aUiGamemainuiSy_12, v54);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[41]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5945488,
+   "decomp_name": "aUiSceneMapComp",
+   "pool_name": "aUiSceneMapComp",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiSceneMapComp",
+   "refs": [
+    {
+     "file": "UIBigMap_InitUIint_int_004528f0.json",
+     "line": 43,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_Element[0].m_btn.m_pfather, aUiSceneMapComp, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[25]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6116244,
+   "decomp_name": "asc_5D5394",
+   "pool_name": "aCouldNotMalloc_1",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aCouldNotMalloc_1",
+   "refs": [
+    {
+     "file": "LogCreateFailureReport_004cd0d0.json",
+     "line": 127,
+     "text": "qmemcpy(v25, Logger::FormatException((Logger *)&v26, aCouldNotMalloc_1), sizeof(v25));"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[42]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6326572,
+   "decomp_name": "aFv",
+   "pool_name": "aFv",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aFv",
+   "refs": [
+    {
+     "file": "Logger_RegisterCallbacksvoid_0053ce90.json",
+     "line": 7,
+     "text": "aFv,"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[3]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5857772,
+   "decomp_name": "aAddteam",
+   "pool_name": "aAddteam",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aAddteam",
+   "refs": [
+    {
+     "file": "PalScript_Op_RoleActivevoid_004351a0.json",
+     "line": 49,
+     "text": "v9 = PalScript::SetAppName((PalScript *)g_PAL3_Instance.m_nTodo_140, aAddteam);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[8]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5824124,
+   "decomp_name": "aQ08f",
+   "pool_name": "aQ08f",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aQ08f",
+   "refs": [
+    {
+     "file": "LoadScene_00422950.json",
+     "line": 71,
+     "text": "|| UIScene::ProcessInput(v11, (char)pszBuf, aQ08f)"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5844356,
+   "decomp_name": "aPal3lang",
+   "pool_name": "aPal3lang",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aPal3lang",
+   "refs": [
+    {
+     "file": "PalScript_LoadScriptint_00430290.json",
+     "line": 24,
+     "text": "PalScript::SetDirectory((PalScript *)(&v16.m_ptr_4 + 5), aPal3lang);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[9]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5834300,
+   "decomp_name": "aG01Cvd",
+   "pool_name": "aG01Cvd",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aG01Cvd",
+   "refs": [
+    {
+     "file": "RoleSystem_ProcessActionvoid_0042a010.json",
+     "line": 122,
+     "text": "if ( _strcmpi((const char *)&this->m_szModelName, aG01Cvd)"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[8]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6052504,
+   "decomp_name": "aUiGamemainuiJu_3",
+   "pool_name": "aUiGamemainuiJu_3",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiJu_3",
+   "refs": [
+    {
+     "file": "MainEquipUI_CreateUIvoid_0047ecb0.json",
+     "line": 117,
+     "text": "PalScript::OpenScript((PalScript *)&this->me_Role[1].m_EquipAdorn2.m_caption[68], aUiGamemainuiJu_3, g_bDebugMode);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[35]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6059228,
+   "decomp_name": "aUiGamemainuiLi_4",
+   "pool_name": "aUiGamemainuiLi_4",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiLi_4",
+   "refs": [
+    {
+     "file": "StateUI_ShowByIdint_00483fa0.json",
+     "line": 32,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)(v4 + 161824), aUiGamemainuiLi_4, v7);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[33]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6327104,
+   "decomp_name": "aTName",
+   "pool_name": "aTName",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aTName",
+   "refs": [
+    {
+     "file": "TextureLib_AddEntryFromConfigchar_char_0053f680.json",
+     "line": 17,
+     "text": "v5 = TextureLib::CheckEndKey(this, aTName, lpString2);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[7]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6327456,
+   "decomp_name": "aEndKey",
+   "pool_name": "aEndKey",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aEndKey",
+   "refs": [
+    {
+     "file": "CheckEndKey_TextureLib_QAEHPBPB_Z_0053f500.json",
+     "line": 7,
+     "text": "if ( !lstrcmpA(lpString1, aEndKey) )"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[8]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5813380,
+   "decomp_name": "aViewm",
+   "pool_name": "aViewm",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aViewm",
+   "refs": [
+    {
+     "file": "UIManager_Rendervoid_0041f370.json",
+     "line": 108,
+     "text": "gbRenderEffect::SetVariant(*(gbRenderEffect **)&this->_gap_004[8], aViewm, &v21);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[6]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6131132,
+   "decomp_name": "dword_5D8DBC",
+   "pool_name": "None",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "dword_5D8DBC",
+   "refs": [
+    {
+     "file": "sub_4FA760_004fa760.json",
+     "line": 52,
+     "text": "this[1].m_selcolor = (gbTexture_D3D *)*(&dword_5D8DBC + v6);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "DWORD",
+   "addr_rewrite": "不能",
+   "is_string": false,
+   "reason": "IDB 类型 DWORD 非 char[]，直接 (char*)0xVA 会丢元素类型；应按该类型的数组/标量注解"
+  },
+  {
+   "va": 5813388,
+   "decomp_name": "aGfxscriptShado_0",
+   "pool_name": "aGfxscriptShado_0",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aGfxscriptShado_0",
+   "refs": [
+    {
+     "file": "UIManager_LoadShadowTexturevoid_0041f5e0.json",
+     "line": 16,
+     "text": "*(_DWORD *)&this->_gap_004[8] = gbEffectMgr::NewRenderEffect(gfxMgr->pEffectMgr, aGfxscriptShado_0, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[24]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5781372,
+   "decomp_name": "aObjectG02Cvd",
+   "pool_name": "aObjectG02Cvd",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aObjectG02Cvd",
+   "refs": [
+    {
+     "file": "PAL3_InitGameint_00404800.json",
+     "line": 197,
+     "text": "gbGeomNode::LoadFromFile(v41, aObjectG02Cvd, 0, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[15]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5824136,
+   "decomp_name": "aM25",
+   "pool_name": "aM25",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aM25",
+   "refs": [
+    {
+     "file": "CombatEnter_00423540.json",
+     "line": 12,
+     "text": "|| (result = (gbGfxManager *)UIScene::ProcessInput(v3, (char)aM25, 0), (_BYTE)result) )"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[4]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 6108968,
+   "decomp_name": "aUiGamemainuiSy_13",
+   "pool_name": "aUiGamemainuiSy_13",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiSy_13",
+   "refs": [
+    {
+     "file": "UITitle_JDHY_PopulateContentvoid_004b0820.json",
+     "line": 412,
+     "text": "UIScene::SetTexture((UIScene *)this->m_unk_0x45B40, aUiGamemainuiSy_13, g_bDebugMode);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[34]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6059200,
+   "decomp_name": "aUiGamemainuiLi_1",
+   "pool_name": "aUiGamemainuiLi_1",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiLi_1",
+   "refs": [
+    {
+     "file": "StateUI_CreatePreviewSceneRoleStatePanel_00483650.json",
+     "line": 247,
+     "text": "Object3D::Load((Object3D *)this->m_unk_0x26fb0, aUiGamemainuiLi_1, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[28]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5945516,
+   "decomp_name": "aUiSceneMapBase",
+   "pool_name": "aUiSceneMapBase",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiSceneMapBase",
+   "refs": [
+    {
+     "file": "UIBigMap_InitUIint_int_004528f0.json",
+     "line": 32,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->ms_BigMap.m_bcreateok, aUiSceneMapBase, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[22]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6112148,
+   "decomp_name": "aEffectGbpartic_0",
+   "pool_name": "aEffectGbpartic_0",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aEffectGbpartic_0",
+   "refs": [
+    {
+     "file": "RenderTargetNode_CreateParticleEffectint_004bd880.json",
+     "line": 17,
+     "text": "gbParticleEffect::LoadFromFile(v5, aEffectGbpartic_0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[32]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5792252,
+   "decomp_name": "aEffectGbpartic",
+   "pool_name": "aEffectGbpartic",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aEffectGbpartic",
+   "refs": [
+    {
+     "file": "PalScript_InitParticleSlhtPalScript_00410840.json",
+     "line": 23,
+     "text": "gbParticleEffect::LoadFromFile(v5, aEffectGbpartic);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[27]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6052796,
+   "decomp_name": "aUiGamemainuiJu_18",
+   "pool_name": "aUiGamemainuiJu_18",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiJu_18",
+   "refs": [
+    {
+     "file": "Object3D_LoadActorModelint_0047fd90.json",
+     "line": 93,
+     "text": "(signed __int16)aUiGamemainuiJu_18,"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[41]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 6015252,
+   "decomp_name": "off_5BC914",
+   "pool_name": "None",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "off_5BC914",
+   "refs": [
+    {
+     "file": "MainEquipUI_OnMessageint_uint_int_0047b6c0.json",
+     "line": 105,
+     "text": "v14 = (const void *)off_5BC914;"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "DWORD",
+   "addr_rewrite": "不能",
+   "is_string": false,
+   "reason": "IDB 类型 DWORD 非 char[]，直接 (char*)0xVA 会丢元素类型；应按该类型的数组/标量注解"
+  },
+  {
+   "va": 6327960,
+   "decomp_name": "aGfxscriptUiAdd",
+   "pool_name": "aGfxscriptUiAdd",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aGfxscriptUiAdd",
+   "refs": [
+    {
+     "file": "Parent_Data_NewEffectvoid_0053fec0.json",
+     "line": 17,
+     "text": "g_pUIAddRenderEffect = gbEffectMgr::NewRenderEffect(pEffectMgr, aGfxscriptUiAdd, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[26]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5824116,
+   "decomp_name": "aQ08p",
+   "pool_name": "aQ08p",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aQ08p",
+   "refs": [
+    {
+     "file": "LoadScene_00422950.json",
+     "line": 72,
+     "text": "|| UIScene::ProcessInput(v12, (char)pszBuf, aQ08p) )"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5781356,
+   "decomp_name": "aObjectG03Cvd",
+   "pool_name": "aObjectG03Cvd",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aObjectG03Cvd",
+   "refs": [
+    {
+     "file": "PAL3_InitGameint_00404800.json",
+     "line": 213,
+     "text": "gbGeomNode::LoadFromFile(v44, aObjectG03Cvd, 0, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[15]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6014688,
+   "decomp_name": "asc_5BC6E0",
+   "pool_name": "aCombatDataCoul",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aCombatDataCoul",
+   "refs": [
+    {
+     "file": "PAL_GDB_PAL_GDBvoid_00478e00.json",
+     "line": 16,
+     "text": "qmemcpy(pExceptionObject, Logger::FormatException((Logger *)&ArgList, aCombatDataCoul), sizeof(pExceptionObject));"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[27]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6326592,
+   "decomp_name": "dword_608940",
+   "pool_name": "None",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "dword_608940",
+   "refs": [
+    {
+     "file": "Logger_RegisterCallbacksvoid_0053ce90.json",
+     "line": 3,
+     "text": "Logger::RegisterCallback(this, (int *)ClearInactiveRoles, (char *)&dword_608940, desc);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "DWORD",
+   "addr_rewrite": "不能",
+   "is_string": false,
+   "reason": "IDB 类型 DWORD 非 char[]，直接 (char*)0xVA 会丢元素类型；应按该类型的数组/标量注解"
+  },
+  {
+   "va": 6328284,
+   "decomp_name": "aPal3",
+   "pool_name": "aPal3",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aPal3",
+   "refs": [
+    {
+     "file": "WinMain_00541900.json",
+     "line": 49,
+     "text": "if ( MessageBoxA(0, Text, aPal3, 0x41u) == 2 )"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[5]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6052964,
+   "decomp_name": "aUiGamemainuiJu_14",
+   "pool_name": "aUiGamemainuiJu_14",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiJu_14",
+   "refs": [
+    {
+     "file": "Object3D_LoadActorModelint_0047fd90.json",
+     "line": 62,
+     "text": "UIPushButton::LoadResource((UIPushButton *)&this[1046].m_dist, (signed __int16)aUiGamemainuiJu_14, g_bDebugMode);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[41]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 5935048,
+   "decomp_name": "aUiSceneFaceBkT",
+   "pool_name": "aUiSceneFaceBkT",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiSceneFaceBkT",
+   "refs": [
+    {
+     "file": "UITitle_BBTY_CreateFromScriptvoid_00451e50.json",
+     "line": 32,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)(&this->m_btn[0].m_benable_snd + 12), aUiSceneFaceBkT, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[21]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6327988,
+   "decomp_name": "aGfxscriptUiAlp",
+   "pool_name": "aGfxscriptUiAlp",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aGfxscriptUiAlp",
+   "refs": [
+    {
+     "file": "Parent_Data_NewEffectvoid_0053fec0.json",
+     "line": 16,
+     "text": "g_pUIAlphaRenderEffect = gbEffectMgr::NewRenderEffect(pEffectMgr, aGfxscriptUiAlp, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[23]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6109176,
+   "decomp_name": "aUiGamemainuiSy_7",
+   "pool_name": "aUiGamemainuiSy_7",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiSy_7",
+   "refs": [
+    {
+     "file": "UITitle_JDHY_PopulateContentvoid_004b0820.json",
+     "line": 233,
+     "text": "UIPushButton::FormatText(&this->m_unk_0x25CAC, aUiGamemainuiSy_7, g_bDebugMode);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[32]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6052924,
+   "decomp_name": "aUiGamemainuiJu_15",
+   "pool_name": "aUiGamemainuiJu_15",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiJu_15",
+   "refs": [
+    {
+     "file": "Object3D_LoadActorModelint_0047fd90.json",
+     "line": 63,
+     "text": "UIPushButton::LoadTexture((UIPushButton *)&this[1046].m_dist, aUiGamemainuiJu_15, g_bDebugMode);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[37]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6326720,
+   "decomp_name": "aAt",
+   "pool_name": "aAt",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aAt",
+   "refs": [
+    {
+     "file": "LogMessage_0053d030.json",
+     "line": 8,
+     "text": "result = fopen(\"Pal3Log.txt\", aAt);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[3]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5857808,
+   "decomp_name": "aM08",
+   "pool_name": "aM08",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aM08",
+   "refs": [
+    {
+     "file": "PalScript_Op_HaveItemvoid_004378e0.json",
+     "line": 60,
+     "text": "&& !UIScene::ProcessInput(v16, (char)aM08, a3) )"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[4]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 5924464,
+   "decomp_name": "aUiSceneTimeclo",
+   "pool_name": "aUiSceneTimeclo",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiSceneTimeclo",
+   "refs": [
+    {
+     "file": "CJ_FindFile_Createint_void_int_char_00450f90.json",
+     "line": 56,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_strbuf[36], aUiSceneTimeclo, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[23]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5781840,
+   "decomp_name": "aWindowCreateFa",
+   "pool_name": "aWindowCreateFa",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aWindowCreateFa",
+   "refs": [
+    {
+     "file": "PAL3_CheckSystemRequireint_00406310.json",
+     "line": 76,
+     "text": "qmemcpy(v14, Logger::FormatException((Logger *)&v17, aWindowCreateFa), sizeof(v14));"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[21]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5857820,
+   "decomp_name": "aB1",
+   "pool_name": "aB1",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aB1",
+   "refs": [
+    {
+     "file": "PalScript_Op_HaveItemvoid_004378e0.json",
+     "line": 57,
+     "text": "&& !UIScene::ProcessInput(v13, (char)aM15, aB1)"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[3]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6109048,
+   "decomp_name": "aUiGamemainuiSy_11",
+   "pool_name": "aUiGamemainuiSy_11",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiSy_11",
+   "refs": [
+    {
+     "file": "UITitle_JDHY_PopulateContentvoid_004b0820.json",
+     "line": 387,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)&this->m_unk_0x45D60, aUiGamemainuiSy_11, v52);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[35]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5844380,
+   "decomp_name": "aBegin",
+   "pool_name": "aBegin",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aBegin",
+   "refs": [
+    {
+     "file": "PalScript_SetDirectorychar_004319f0.json",
+     "line": 22,
+     "text": "v3 = _strcmpi((const char *)this, aBegin) == 0;"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[6]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5844444,
+   "decomp_name": "aSystemScriptLo",
+   "pool_name": "aSystemScriptLo",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aSystemScriptLo",
+   "refs": [
+    {
+     "file": "PalScript_ReLoadScriptvoid_00431fb0.json",
+     "line": 17,
+     "text": "qmemcpy(pExceptionObject, Logger::FormatException((Logger *)ArgList, aSystemScriptLo), sizeof(pExceptionObject));"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[27]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6111608,
+   "decomp_name": "aEffectStonePol",
+   "pool_name": "aEffectStonePol",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aEffectStonePol",
+   "refs": [
+    {
+     "file": "ScreenEffectNode_LoadTextureint_004b7d30.json",
+     "line": 61,
+     "text": "gbGeomNode::LoadFromFile(v7, aEffectStonePol, 0, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[17]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5781984,
+   "decomp_name": "aMotionblur",
+   "pool_name": "aMotionblur",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aMotionblur",
+   "refs": [
+    {
+     "file": "PAL3_CreateGfxWindowvoid_004065f0.json",
+     "line": 49,
+     "text": "PAL3::ParseCmdLine(this, aMotionblur);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[11]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6114192,
+   "decomp_name": "aGfxscriptGeomF",
+   "pool_name": "aGfxscriptGeomF",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aGfxscriptGeomF",
+   "refs": [
+    {
+     "file": "ScreenEffectRingNode_LoadResourcesint_004befb0.json",
+     "line": 46,
+     "text": "this->m_pGeomRenderEffect = gbEffectMgr::NewRenderEffect(gfxMgr->pEffectMgr, aGfxscriptGeomF, 0);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[22]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 6326704,
+   "decomp_name": "aEnginelogTxt",
+   "pool_name": "aEnginelogTxt",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aEnginelogTxt",
+   "refs": [
+    {
+     "file": "InitLogFiles_0053cf80.json",
+     "line": 9,
+     "text": "result = fopen(aEnginelogTxt, aWt);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[14]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5692328,
+   "decomp_name": "aUiGamemainuiCo_6",
+   "pool_name": "aUiGamemainuiCo_6",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiCo_6",
+   "refs": [
+    {
+     "file": "ArcSceneMonster_CreateStatusPanelint_int_int_int_int_00499cc0.json",
+     "line": 118,
+     "text": "UIPushButton::CreateFromTemplate((UIPushButton *)(v8 + 159204), &aUiGamemainuiCo_6[256 * nVal], v19);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "char[41]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "地址算术/表基址；可写 (char*)0xVA + 偏移，但必须保留索引/边界"
+  },
+  {
+   "va": 6052672,
+   "decomp_name": "aUiGamemainuiJu_21",
+   "pool_name": "aUiGamemainuiJu_21",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aUiGamemainuiJu_21",
+   "refs": [
+    {
+     "file": "Object3D_LoadActorModelint_0047fd90.json",
+     "line": 111,
+     "text": "UIPushButton::LoadTexture((UIPushButton *)&this[1051].m_pCamera, aUiGamemainuiJu_21, g_bDebugMode);"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "string_arg"
+   ],
+   "form": "string_arg",
+   "idb_type": "char[37]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "纯字符串实参，可写 (char*)0xVA"
+  },
+  {
+   "va": 5824140,
+   "decomp_name": "aM20_0",
+   "pool_name": "aM20_0",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aM20_0",
+   "refs": [
+    {
+     "file": "CombatEnter_00423540.json",
+     "line": 11,
+     "text": "|| (result = (gbGfxManager *)UIScene::ProcessInput(v2, (char)aM20_0, 0), (_BYTE)result)"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "cmp_or_cast"
+   ],
+   "form": "cmp_or_cast",
+   "idb_type": "char[4]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "比较/强制转型；可写 (char*)0xVA，但需保留比较/类型转换语义"
+  },
+  {
+   "va": 5781100,
+   "decomp_name": "aWd003",
+   "pool_name": "aWd003",
+   "old_refs": 1,
+   "old_files": 1,
+   "name": "aWd003",
+   "refs": [
+    {
+     "file": "CCBRoleState_CalcCombatDamagevoid_const_uint_004eef20.json",
+     "line": 247,
+     "text": "v18 = aWd003;"
+    }
+   ],
+   "ref_count": 1,
+   "forms": [
+    "addr_arith"
+   ],
+   "form": "addr_arith",
+   "idb_type": "char[6]",
+   "addr_rewrite": "能",
+   "is_string": true,
+   "reason": "地址算术/表基址；可写 (char*)0xVA + 偏移，但必须保留索引/边界"
+  }
+ ]
+}
