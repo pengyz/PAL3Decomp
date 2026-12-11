@@ -5379,6 +5379,12 @@ def _forced_global_entries():
         disabled=_os551.environ.get('PAL3_DISABLE_551_FORCED_UNION') == '1')
     forced = set()
     extra = []
+    # [#684] 池优先：literal_pool 覆盖的 VA 不再合成为 forced 全局（除非当前 decomp
+    # 仍整词引用该名——那说明池 apply 没内联成功，强删会 C2065）。
+    _pool684 = _literal_pool_vas()
+    _live684 = _referenced_identifiers() if _pool684 else set()
+    def _pool_edge684(_addr, _nm):
+        return _pool684 and _addr in _pool684 and _nm not in _live684
     for nm in ref:
         if nm in {g.get('name') for g in _glbs.values()}:
             # 2026-09-27 全局退役机制：stage4 能解析成成员路径的名字，
@@ -5388,6 +5394,8 @@ def _forced_global_entries():
                 if _gi.get('name') == nm:
                     _ga = int(_as_, 16)
                     break
+            if _ga is not None and _pool_edge684(_ga, nm):
+                continue
             if _ga is not None and _interior_member_resolvable(_ga, nm):
                 continue
             forced.add(nm)
@@ -5395,6 +5403,8 @@ def _forced_global_entries():
         m = _IDA_NAME_ADDR_RE.match(nm)
         if m:
             addr = int(m.group(1), 16)
+            if _pool_edge684(addr, nm):
+                continue
             if _interior_member_resolvable(addr, nm):
                 continue
             # [F-TAB 2026-10-15] 注解显式型优先于名字启发（off_*→void* 吞数组形
