@@ -103,11 +103,15 @@ def main(argv=None):
                     off[nm]['write_in'].append(fn)
     print('[off-const] 扫描体=%d' % scanned)
 
-    cand, blocked, unref = [], [], []
+    cand, blocked, unref, pool = [], [], [], []
     for nm in names:
         v = off[nm]
         row = {'address': v['address'], 'name': nm, 'type': v['type']}
         if v['const']:
+            continue
+        if str(v['type']).strip() == 'skip':
+            # skip=字面量池条目（不产生定义），const 化无意义；单列统计
+            v and pool.append(nm)
             continue
         if v['reads'] == 0 and v['writes'] == 0:
             unref.append(row)
@@ -129,6 +133,7 @@ def main(argv=None):
         'candidates': sorted(cand, key=lambda r: r['name']),
         'blocked_write': sorted(blocked, key=lambda r: r['name']),
         'unreferenced': sorted(unref, key=lambda r: r['name']),
+        'literal_pool_entries': len(pool),
     }
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, 'w', encoding='utf-8') as f:
