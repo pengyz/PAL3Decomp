@@ -266,6 +266,7 @@ def collect_functions(decomp_dir=None):
     # [D2 计数可见 20261121] 静默丢弃改显式计数(5a7a3b86 静默吞教训同族)
     _census = {'empty': 0, 'sub_': 0, 'dtor_reject_no_identity': 0,
                'dtor_emit': 0, 'dtor_reject_intent': 0, 'synthetic_skip': 0}
+    _recs = {}  # [#679] addr -> decomp 记录（供 B1 free 补发按 VA 取体）
 
     for f in sorted(decomp_dir.glob("*.json")):
         try:
@@ -281,6 +282,8 @@ def collect_functions(decomp_dir=None):
         code = _apply_export_surface_facts(d.get('decompiled_c', ''), d)
         addr = d.get('address', '')
         sig = d.get('signature', '')
+        if addr:
+            _recs[addr.lower()] = d
 
         if not code or not name:
             _census['empty'] += 1
@@ -578,6 +581,43 @@ def collect_functions(decomp_dir=None):
                     'sig': sig,
                 }
                 free_funcs.append(_d580)
+
+    # [#679] B1 桶「有体未发射」：按 VA 白名单把 functions.json 的 free 条目补发为自由函数体。
+    # 默认关（env 未设=旧行为逐字不变）；仅补 decomp 体已是 free 形、且该名尚未在 free_funcs 的条目。
+    import os as _os_b1
+    _b1_spec = _os_b1.environ.get('PAL3_B1_FREE_MERGE', '').strip()
+    if _b1_spec:
+        try:
+            import annotation_view as _av_b1
+        except Exception:
+            try:
+                from pipeline.gen import annotation_view as _av_b1
+            except Exception:
+                _av_b1 = None
+        if _av_b1 is not None:
+            _fns_b1 = _av_b1.load_annotation_json('functions.json') or {}
+            _have = {x.get('name') for x in free_funcs}
+            _merged = 0
+            for _va in [a.strip().lower() for a in _b1_spec.split(',') if a.strip()]:
+                _entry = _fns_b1.get(_va) or _fns_b1.get(_va.replace('0x00', '0x'))
+                _rec = _recs.get(_va)
+                if not _entry or not _rec:
+                    continue
+                _nm = _entry.get('name')
+                if not _nm or _nm in _have:
+                    continue
+                if _nm.startswith('sub_') and _os_b1.environ.get('PAL3_ALLOW_SUB_MERGE') != '1':
+                    continue  # 命名铁律：sub_ 伪名不得写入源码（lead 2026-12-12 裁定）
+                _code = _apply_export_surface_facts(_rec.get('decompiled_c', ''), _rec)
+                if not _code:
+                    continue
+                _sig = (_rec.get('signature') or '')
+                if _sig.lstrip().startswith('virtual '):
+                    _sig = _sig.lstrip()[len('virtual '):]
+                free_funcs.append({'name': _nm, 'code': _code, 'addr': _va,
+                                   'sig': _sig, '_b1_merge': True})
+                _have.add(_nm); _merged += 1
+            print('  [#679] B1 free merge: %d' % _merged)
 
     if any(_census.values()):
         print('  [collect-census] 空/无名=%d sub_=%d | dtor形: 发射=%d 拒发(意图)=%d '
