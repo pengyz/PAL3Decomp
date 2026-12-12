@@ -1,0 +1,296 @@
+{
+ "schema": "pal3.size_correction_worklist.v1",
+ "generated": "2026-12-12T09:09:36",
+ "source": {
+  "task": "#685",
+  "parent": "#681",
+  "inputs": [
+   "data/status/hole_top_classify.json",
+   "data/pdb/pdb_export.json",
+   "data/status/_disasm_cache.txt"
+  ]
+ },
+ "method": "只读取证：上界=访问到 size 及以上的指令；下界=访问末字节正好落在 size 内的指令；洞计数只作线索，不作尺寸证据。",
+ "work_orders": [
+  {
+   "id": "W1",
+   "class": "UIStatic",
+   "current_size": 152,
+   "proposed_size": 160,
+   "grade": "A",
+   "conclusion": "改 160（工单；落库另卡）",
+   "upper_instruction": {
+    "addr": "0x004CC562",
+    "bytes": "d8 86 98 00 00 00",
+    "text": "fadd DWORD PTR [esi+0x98]",
+    "function": "UIStatic::Render",
+    "why": "末字节 0xa0 > 当前 0x98"
+   },
+   "upper_instructions": [
+    {
+     "addr": "0x004CC562",
+     "bytes": "d8 86 98 00 00 00",
+     "text": "fadd DWORD PTR [esi+0x98]"
+    },
+    {
+     "addr": "0x004CC568",
+     "bytes": "d9 9e 98 00 00 00",
+     "text": "fstp DWORD PTR [esi+0x98]"
+    },
+    {
+     "addr": "0x004CC575",
+     "bytes": "d8 86 9c 00 00 00",
+     "text": "fadd DWORD PTR [esi+0x9c]"
+    },
+    {
+     "addr": "0x004CC57B",
+     "bytes": "d9 9e 9c 00 00 00",
+     "text": "fstp DWORD PTR [esi+0x9c]"
+    },
+    {
+     "addr": "0x004CC588",
+     "bytes": "d8 86 a0 00 00 00",
+     "text": "fadd DWORD PTR [esi+0xa0]"
+    },
+    {
+     "addr": "0x004CC58E",
+     "bytes": "d9 9e a0 00 00 00",
+     "text": "fstp DWORD PTR [esi+0xa0]"
+    },
+    {
+     "addr": "0x004CC59B",
+     "bytes": "d8 86 a4 00 00 00",
+     "text": "fadd DWORD PTR [esi+0xa4]"
+    },
+    {
+     "addr": "0x004CC5A1",
+     "bytes": "d9 9e a4 00 00 00",
+     "text": "fstp DWORD PTR [esi+0xa4]"
+    }
+   ],
+   "lower_instruction": {
+    "addr": "0x004CC54F",
+    "bytes": "d8 86 94 00 00 00",
+    "text": "fadd DWORD PTR [esi+0x94]",
+    "function": "UIStatic::Render",
+    "why": "末字节 0x98，正好是当前 152 边界"
+   },
+   "additional_upper_note": "同一函数继续访问 `0x4CC588/58E [esi+0xa0]`、`0x4CC59B/5A1 [esi+0xa4]`；PDB 中 `+0xa0/+0xa4` 属 UIStaticEX(192)/UIStaticRM(188)/UIStaticFlip(164)/UIStaticCB(164) 的派生字段。本卡按 lead seq3 仍只判 UIStatic=160，这两对是 #686 布局重建卡的边界证据，不能漏掉 0xa4。",
+   "affected_inheritance_classes": [
+    "UIStaticEX",
+    "UIStaticFlip",
+    "UIStaticRM",
+    "UIStaticCB"
+   ],
+   "embedder_classes_count": 48,
+   "impact": "4 个继承类 + 48 个直接嵌入类（值/数组36）；改 binary_size 前必须同时重建 0x54..0xA0 成员布局，否则 check 会报成员越界/尾部未覆盖。",
+   "next_card": "UIStatic 布局重建：0x54..0xA0 按 PDB 成员与指令重建 + check 两态",
+   "check_two_states": {
+    "current": "0 new errors, 8 warnings PASS；S2 231/231、sum0",
+    "after": "待实测（本卡只读；另卡落 size+布局）"
+   },
+   "evidence_paths": [
+    "data/pdb/pdb_export.json#UIStatic",
+    "data/status/_disasm_cache.txt#0x004CC54F",
+    "data/status/_disasm_cache.txt#0x004CC562",
+    "data/status/_disasm_cache.txt#0x004CC588",
+    "data/status/_disasm_cache.txt#0x004CC59B"
+   ]
+  },
+  {
+   "id": "W2",
+   "class": "UIListBox",
+   "current_size": 72,
+   "proposed_size": 1288,
+   "grade": "A",
+   "conclusion": "暂不改（上界已到 ≥0x26c；1288 缺成对下界/步长）",
+   "upper_instruction": {
+    "addr": "0x0048B2F4",
+    "bytes": "8b 96 48 3d 03 00",
+    "text": "mov edx,DWORD PTR [esi+0x33d48]",
+    "function": "MagicUI::?",
+    "why": "0x33d48 = ml_FengList(0x33b74)+0x1d4；元素内访问已到 +0x1d8=472"
+   },
+   "lower_instruction": null,
+   "missing_evidence": "元素内上界已到 `0x33de0+4=0x26c`（≥620）；仍缺同一 UIListBox 对象的成对下界/数组步长，证明整对象 1288。PDB 1288 仍只作 B 级线索。",
+   "shape": "72B 类型改名 UIListBoxBase；新建 UIListBox(1288) 只给 A 级步长；19 个当前继承类 base 不动。MagicUI/CameraCtrl/RenderTarget 里的 0x33c18/0x33cb0/0x33d48/0x33de0 是元素内部访问，只按 A 级步长，不给整对象 1288。",
+   "forbidden": "直接改 UIListBox.binary_size=1288（会让 19 个继承类集体错位；且 1288 缺成对下界/步长）",
+   "subclasses_current": [
+    "SaleUI",
+    "EquipUI",
+    "LineupUI",
+    "CCBStage",
+    "SkillUI",
+    "CCBUICtrl",
+    "MainPropUI",
+    "StateUI",
+    "UIScenePanel",
+    "MainEquipUI",
+    "UICoverFrm",
+    "RoleStatePanel",
+    "CScreenMode",
+    "CCBUIPanel",
+    "CCBRoleState",
+    "CCBUI",
+    "UITitle_ArcSave",
+    "UITitle_YXXX",
+    "SwordUI"
+   ],
+   "subclasses_count": 19,
+   "ml_lists": [
+    {
+     "name": "ml_SpeList",
+     "offset": "0x3366c",
+     "stride": "0x508"
+    },
+    {
+     "name": "ml_FengList",
+     "offset": "0x33b74",
+     "stride": "0x508"
+    },
+    {
+     "name": "ml_LeiList",
+     "offset": "0x3407c",
+     "stride": "0x508"
+    },
+    {
+     "name": "ml_ShuiList",
+     "offset": "0x34584",
+     "stride": "0x508"
+    },
+    {
+     "name": "ml_HuoList",
+     "offset": "0x34a8c",
+     "stride": "0x508"
+    },
+    {
+     "name": "ml_TuList",
+     "offset": "0x34f94",
+     "stride": "0x508"
+    },
+    {
+     "name": "ml_SuangList",
+     "offset": "0x3549c",
+     "stride": "0x508"
+    }
+   ],
+   "check_two_states": {
+    "current": "0 new errors, 8 warnings PASS；S2 231/231、sum0",
+    "after": "待实测（Base 拆分形态；不直接改 binary_size）"
+   },
+   "evidence_paths": [
+    "data/pdb/pdb_export.json#UIListBox",
+    "data/annotations/structs/MagicUI.json#ml_*List",
+    "data/status/_disasm_cache.txt#0x0048B2F4",
+    "data/status/_disasm_cache.txt#0x0048E233",
+    "data/status/_disasm_cache.txt#0x0056332F"
+   ],
+   "upper_instructions": [
+    {
+     "addr": "0x00486B15",
+     "bytes": "8d 8e 48 3d 03 00",
+     "text": "lea ecx,[esi+0x33d48]",
+     "owner": "RenderTarget"
+    },
+    {
+     "addr": "0x00487217",
+     "bytes": "8d 8e 48 3d 03 00",
+     "text": "lea ecx,[esi+0x33d48]",
+     "owner": "RenderTarget"
+    },
+    {
+     "addr": "0x0048B2F4",
+     "bytes": "8b 96 48 3d 03 00",
+     "text": "mov edx,DWORD PTR [esi+0x33d48]",
+     "owner": "MagicUI"
+    },
+    {
+     "addr": "0x0048B2FA",
+     "bytes": "8d 8e 48 3d 03 00",
+     "text": "lea ecx,[esi+0x33d48]",
+     "owner": "MagicUI"
+    },
+    {
+     "addr": "0x0048B311",
+     "bytes": "8d 8e 18 3c 03 00",
+     "text": "lea ecx,[esi+0x33c18]",
+     "owner": "MagicUI"
+    },
+    {
+     "addr": "0x0048B323",
+     "bytes": "8d 8e b0 3c 03 00",
+     "text": "lea ecx,[esi+0x33cb0]",
+     "owner": "MagicUI"
+    },
+    {
+     "addr": "0x0048B335",
+     "bytes": "8d 8e e0 3d 03 00",
+     "text": "lea ecx,[esi+0x33de0]",
+     "owner": "MagicUI"
+    },
+    {
+     "addr": "0x0048E233",
+     "bytes": "8b 96 48 3d 03 00",
+     "text": "mov edx,DWORD PTR [esi+0x33d48]",
+     "owner": "CameraCtrl"
+    },
+    {
+     "addr": "0x0048E239",
+     "bytes": "8d be 48 3d 03 00",
+     "text": "lea edi,[esi+0x33d48]",
+     "owner": "CameraCtrl"
+    },
+    {
+     "addr": "0x0056332F",
+     "bytes": "81 c1 48 3d 03 00",
+     "text": "add ecx,0x33d48",
+     "owner": "未归因函数（附近无 function_identity 行）"
+    },
+    {
+     "addr": "0x0056392F",
+     "bytes": "81 c1 48 3d 03 00",
+     "text": "add ecx,0x33d48",
+     "owner": "未归因函数（附近无 function_identity 行）"
+    }
+   ],
+   "stride_classes": [
+    "MagicUI",
+    "CameraCtrl",
+    "RenderTarget"
+   ]
+  },
+  {
+   "id": "W3",
+   "class": "MUIDialog",
+   "current_size": 1288,
+   "proposed_size": 1384,
+   "grade": "B",
+   "conclusion": "暂不改",
+   "upper_instruction": null,
+   "lower_instruction": null,
+   "missing_evidence": "MUIDialog 方法内未找到访问 0x500..0x568 的指令（0 命中）；PDB 1384 与 7 个 96B 尾洞只作 B 级线索，不能证明 1384。",
+   "subclasses_current": [],
+   "subclasses_count": 0,
+   "affected_member_slots": 22,
+   "affected_member_classes": [
+    "UIBigMap",
+    "MagicUI",
+    "Comp_DonateUI",
+    "MainEquipUI",
+    "CG_UI",
+    "UIChatRest",
+    "TaskBookUI",
+    "PropUI"
+   ],
+   "check_two_states": {
+    "current": "0 new errors, 8 warnings PASS；S2 231/231、sum0",
+    "after": "待实测（未改）"
+   },
+   "evidence_paths": [
+    "data/pdb/pdb_export.json#MUIDialog",
+    "data/status/hole_top_classify.json#W3"
+   ]
+  }
+ ],
+ "method_note": "MUIDialog 例：7 个 96B 尾洞只能说明候选区域，不能反推 1384；UIListBox 例：0x33d48 等元素内访问只能把上界推到 ≥620，不能反推整对象 1288。"
+}

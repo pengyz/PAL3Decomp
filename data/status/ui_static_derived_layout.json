@@ -1,0 +1,172 @@
+{
+ "schema_version": 2,
+ "task": "#687 归属重审（只读）",
+ "generated_at": "2026-12-12T13:24:47",
+ "read_only": true,
+ "conclusion": {
+  "ui_static_152_or_160": "未定；不能由 0x56ADD0/0x56ADF0/0x56AE10 三条 ctor 推出。0x56ADD0 在 structs/identity 都是 UIFrameContainer，不是 UIStatic；因此上一版“倾向152”撤回。",
+  "ui_static_current_evidence": "PDB UIStatic kind=union size=160；无 UIStatic 类归属的 ctor/字段访问证据。",
+  "do_not_edit_ui_static_json": "在找到真实 UIStatic ctor/vtable 前，#686 不应据本卡改 UIStatic.json。"
+ },
+ "name_adjudication": [
+  {
+   "addr": "0x4422E0",
+   "identity_class": "UIFrameContainer",
+   "identity_method": "ResetContainerState",
+   "vtable": "0x56ADD0",
+   "structs_owner": "UIFrameContainer",
+   "call": "0x4422E4 call 0x445AA0 (UIWnd ctor)；不是 0x43BB70 (UIFrameWnd ctor)",
+   "meaning": "vtable 0x56ADD0 类直承 UIWnd；structs 里 bases=[UIFrameWnd] 与调用链矛盾，属注解错误。"
+  },
+  {
+   "addr": "0x442D00",
+   "identity_class": "UIPushButton",
+   "identity_method": "CtorWithFlag",
+   "vtable": "0x56ADF0",
+   "structs_owner": "UIPushButton",
+   "call": "0x442D03 call 0x4422E0 (UIFrameContainer ctor)；0x442D08 mov [esi],0x56ADF0",
+   "meaning": "0x56ADF0 无 structs owner；identity 标 UIPushButton，但 only vtable 写入不能单独证明，待证。"
+  },
+  {
+   "addr": "0x442E10",
+   "identity_class": "UIPanel",
+   "identity_method": "UIPanel",
+   "vtable": "0x56AE10",
+   "structs_owner": "UIPanel",
+   "call": "0x442E13 call 0x4422E0 (UIFrameContainer ctor)；0x442E48 mov [esi],0x56AE10",
+   "meaning": "UIPanel 注解 ctor 正确；0x98..0xb0 字段写点属 UIPanel，不是 UIStaticEX。"
+  }
+ ],
+ "field_ownership": [
+  {
+   "offset": "0x98",
+   "writer": "0x442D0E mov [esi+0x98],1",
+   "owner": "0x56ADF0 类（identity 标 UIPushButton，待证）",
+   "not": "不是 UIStatic 基类字段；与 UIStaticEX 的 PDB 名字无直接绑定"
+  },
+  {
+   "offset": "0x9c",
+   "writer": "0x442E2A mov [esi+0x9c],eax",
+   "owner": "UIPanel（0x56AE10）",
+   "not": "不是 UIStatic 基类字段；上一版误判 UIStaticEX"
+  },
+  {
+   "offset": "0xa0",
+   "writer": "0x442E30 mov [esi+0xa0],eax",
+   "owner": "UIPanel（0x56AE10）",
+   "not": "不是 UIStaticEX；上一版归属错误"
+  },
+  {
+   "offset": "0xa4",
+   "writer": "0x442E1A mov [esi+0xa4],0x3f000000",
+   "owner": "UIPanel（0x56AE10）",
+   "not": "不是 UIStaticEX；上一版归属错误"
+  }
+ ],
+ "ui_static_layout": {
+  "pdb": "UIStatic kind=union, size=160, bases=[UIWnd@0]",
+  "annotation_size": 152,
+  "a_level_access": [],
+  "status": "未定；缺 UIStatic 类归属的 ctor/vtable/字段访问。0x56ADD0 不是 UIStatic。"
+ },
+ "classes": [
+  {
+   "class": "UIStaticEX",
+   "pdb_size": 192,
+   "annotation_size": 184,
+   "size_evidence": "PDB union size only；无类归属的 operator new/ctor 尾写证据",
+   "access_evidence": "无；不把 UIFrameContainer/UIPanel/UIPushButton 的指令冒充 UIStatic 派生类",
+   "unmodeled_advisory": [
+    [
+     "0x8d",
+     "0x90"
+    ],
+    [
+     "0xad",
+     "0xb0"
+    ],
+    [
+     "0xb8",
+     "0xc0"
+    ]
+   ],
+   "status": "未证 / PDB only"
+  },
+  {
+   "class": "UIStaticRM",
+   "pdb_size": 188,
+   "annotation_size": 180,
+   "size_evidence": "PDB union size only；无类归属的 operator new/ctor 尾写证据",
+   "access_evidence": "无；不把 UIFrameContainer/UIPanel/UIPushButton 的指令冒充 UIStatic 派生类",
+   "unmodeled_advisory": [
+    [
+     "0x8d",
+     "0x90"
+    ],
+    [
+     "0xaf",
+     "0xb0"
+    ],
+    [
+     "0xb4",
+     "0xbc"
+    ]
+   ],
+   "status": "未证 / PDB only"
+  },
+  {
+   "class": "UIStaticFlip",
+   "pdb_size": 164,
+   "annotation_size": 156,
+   "size_evidence": "PDB union size only；无类归属的 operator new/ctor 尾写证据",
+   "access_evidence": "无；不把 UIFrameContainer/UIPanel/UIPushButton 的指令冒充 UIStatic 派生类",
+   "unmodeled_advisory": [
+    [
+     "0x8d",
+     "0x90"
+    ],
+    [
+     "0x9c",
+     "0xa4"
+    ]
+   ],
+   "status": "未证 / PDB only"
+  },
+  {
+   "class": "UIStaticCB",
+   "pdb_size": 164,
+   "annotation_size": 156,
+   "size_evidence": "PDB union size only；无类归属的 operator new/ctor 尾写证据",
+   "access_evidence": "无；不把 UIFrameContainer/UIPanel/UIPushButton 的指令冒充 UIStatic 派生类",
+   "unmodeled_advisory": [
+    [
+     "0x8d",
+     "0x90"
+    ],
+    [
+     "0x9c",
+     "0xa4"
+    ]
+   ],
+   "status": "未证 / PDB only"
+  }
+ ],
+ "rejected": [
+  {
+   "what": "上一版 UIStatic=152（基类 ctor 0x4422E0 写域止 0x94）",
+   "why": "0x4422E0 identity/structs 都是 UIFrameContainer；不是 UIStatic。0x98/0x9c 不是 UIStatic 字段。"
+  },
+  {
+   "what": "上一版 0xa0/0xa4 归 UIStaticEX",
+   "why": "写点 0x442E30/0x442E1A 在 UIPanel ctor（0x442E10，vtable0x56AE10）。"
+  },
+  {
+   "what": "上一版 0x4D156B 当 UIStaticFlip A 级",
+   "why": "identity 无宿主、无 dtor 起点/写表；撤回，标未证。"
+  },
+  {
+   "what": "UIMap size=152 当 UIStatic 证据",
+   "why": "UIMap 是另一个类（vtable0x56ADAC、bases UIWnd），不构成证据。"
+  }
+ ]
+}

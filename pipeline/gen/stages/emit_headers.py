@@ -500,6 +500,56 @@ def load_header_facts(path=None):
 
 _ida_structs_cache = None  # ida_structs.json (export output, primary source)
 
+
+def _annotation_global_map():
+    """[#689] globals 唯一来源=注解：地址键 → {name,type}（skip/exclude 除外）。
+
+    合成机制退役后，globals.h / globals.cpp 只从 data/annotations/globals.json 出发；
+    导出的 _globals 不再直接定义全局。init 仍按地址从 PE/CRT 读取。
+    """
+    import json as _json689
+    path = PROJECT_ROOT / 'data' / 'annotations' / 'globals.json'
+    out = {}
+    if not path.exists():
+        return out
+    try:
+        raw = _json689.loads(path.read_text(encoding='utf-8'))
+    except Exception:
+        return out
+    for k, v in raw.items():
+        if not isinstance(v, dict):
+            continue
+        typ = v.get('type') or v.get('orig_type')
+        nm = v.get('name')
+        if not typ or typ in ('skip', 'exclude') or not nm:
+            continue
+        try:
+            ak = '0x%08x' % int(k, 16)
+        except Exception:
+            continue
+        out[ak] = {'name': nm, 'type': typ,
+                   'orig_type': v.get('orig_type') or ''}
+    # [#689] 注解定「哪些全局存在」，类型优先沿用导出层（与合成退役前文本同型），
+    # 导出层缺型/为 skip 时回落到注解型。
+    try:
+        _exp = _get_ida_structs().get('_globals', {}) or {}
+    except Exception:
+        _exp = {}
+    for _k, _v in _exp.items():
+        if not isinstance(_v, dict):
+            continue
+        _t = str(_v.get('type') or '')
+        _ak = '0x%08x' % int(_k, 16)
+        if _ak not in out:
+            continue
+        if _t and _t not in ('skip', 'exclude'):
+            out[_ak]['type'] = _t
+        else:
+            _ot = out[_ak].pop('orig_type', '') or ''
+            if _ot:
+                out[_ak]['type'] = _ot
+    return out
+
 def _get_ida_structs():
     global _ida_structs_cache
     if _ida_structs_cache is not None:
@@ -5346,94 +5396,6 @@ def _literal_pool_vas():
     _LITERAL_POOL_VAS_CACHE = _s
     return _s
 
-def _forced_global_entries():
-    """Decomp-referenced globals that current skip filters would silence.
-
-    Policy: skip governs *renaming* and annotation semantics, not
-    *silencing* — if Hex-Rays emitted a name into a function body, the
-    generated TU references it and needs an extern + definition (observed
-    C2065 cascades: aDProjectPal3Co_7 annotation-skipped as 'within
-    g_EffMgr', dword_573810 export-skipped as 'compiler_generated', both
-    referenced by live code).
-
-    Returns (forced_names, extra_entries): extra_entries are synthesized
-    (addr, info) pairs for IDA-pattern names absent from the export.
-
-    #663 A-2：env PAL3_NO_FORCED_GLOBALS=1 时不合成、不强制（缺声明即 C2065），
-    默认路径完全不变。只用于隔离树 dry-run 量化。
-    """
-    import os as _os663
-    if _os663.environ.get('PAL3_NO_FORCED_GLOBALS') == '1':
-        return set(), []
-    _glbs = _get_ida_structs().get('_globals', {})
-    # S0（2026-10-09）：forced 名改读缓存（第 4 条决策点）——
-    # 原 `ref = _referenced_identifiers()` 是全量 decomp body 标识符扫描，
-    # 射程 export 下集合漂移 => forced 集合漂移 => 全局被错误静默。
-    ref = load_header_facts()['forced_global_names']
-    # [#551] 缓存(11-22)与当前全量 decomp 漂移：并集当前 decomp 中确实存在
-    # 于 _globs 的标识符。只增不减，兜住 re-export 改名后的 C2065（如 g_textBoxManager）。
-    import os as _os551
-    ref = _merge_forced_refs(
-        ref, {g.get('name') for g in _glbs.values()},
-        _referenced_identifiers(),
-        disabled=_os551.environ.get('PAL3_DISABLE_551_FORCED_UNION') == '1')
-    forced = set()
-    extra = []
-    # [#684] 池优先：literal_pool 覆盖的 VA 不再合成为 forced 全局（除非当前 decomp
-    # 仍整词引用该名——那说明池 apply 没内联成功，强删会 C2065）。
-    _pool684 = _literal_pool_vas()
-    _live684 = _referenced_identifiers() if _pool684 else set()
-    def _pool_edge684(_addr, _nm):
-        return _pool684 and _addr in _pool684 and _nm not in _live684
-    for nm in ref:
-        if nm in {g.get('name') for g in _glbs.values()}:
-            # 2026-09-27 全局退役机制：stage4 能解析成成员路径的名字，
-            # 改写后裸名不再被引用 ⇒ 放行幻影过滤退役（extern 数棘轮递减）。
-            _ga = None
-            for _as_, _gi in _glbs.items():
-                if _gi.get('name') == nm:
-                    _ga = int(_as_, 16)
-                    break
-            if _ga is not None and _pool_edge684(_ga, nm):
-                continue
-            if _ga is not None and _interior_member_resolvable(_ga, nm):
-                continue
-            forced.add(nm)
-            continue
-        m = _IDA_NAME_ADDR_RE.match(nm)
-        if m:
-            addr = int(m.group(1), 16)
-            if _pool_edge684(addr, nm):
-                continue
-            if _interior_member_resolvable(addr, nm):
-                continue
-            # [F-TAB 2026-10-15] 注解显式型优先于名字启发（off_*→void* 吞数组形
-            # ⇒ C2372/C2036/C2664 实测 3 错；W3 类型源律的合成路径扩展）
-            t = _ann_global_type(addr) or _prefix_type(nm)
-            if t and 0x401000 <= addr < 0x580000 + 0x900000:
-                forced.add(nm)
-                extra.append(('0x%08X' % addr,
-                              {'name': nm, 'type': t, '_synthesized': True}))
-    # ------------------------------------------------------------------
-    # S-1 生成确定性修复（等价变换：只改顺序，不改内容）
-    # ------------------------------------------------------------------
-    # 病灶：`for nm in ref` 遍历 `ref = _referenced_identifiers()` 这个 **set**，
-    # 其迭代序由 PYTHONHASHSEED 决定 ⇒ `extra` 逐进程漂移。
-    # 下游 generate_globals_cpp() 的消费点是
-    #   `sorted(_glbs.items(), ...) + _extra_entries`
-    # —— `_extra_entries` **未排序**追加 ⇒ globals.cpp 尾块行序逐进程漂移。
-    # 同态双跑实证（2026-10-09）：两次尾块重排、排序后多重集全同、均 2889 行
-    # ⇒ 内容无误，只有顺序漂移。
-    #
-    # 修法：**在源头排序**（而非两处消费点各排一次），使两个消费者自动一致。
-    # 等价性前提（由 tests/codegen/test_codegen_determinism.py::
-    # test_extra_entries_are_pod_only 断言）：extra 全是 POD 标量
-    # ⇒ globals.cpp 定义序 = CRT/静态初始化序（见 generate_globals() 注释）
-    # ⇒ 排序不改变构造序，只改变文本行序 = 等价变换。
-    extra.sort(key=lambda e: int(e[0], 16))
-    return forced, extra
-
-
 def _read_c_string(exe_data, addr):
     """NUL-terminated string at VA (image base 0x400000, identity mapping)."""
     if exe_data is None:
@@ -5465,7 +5427,7 @@ def generate_globals():
     import struct as _st
 
     _is_data = _get_ida_structs()
-    _export_globs = _is_data.get('_globals', {})
+    _export_globs = _annotation_global_map()  # [#689] 只从注解
     if not _export_globs:
         return
     if os.environ.get('PAL3_DISABLE_457_GLOBALS'):
@@ -5568,7 +5530,7 @@ def generate_globals():
         if _sz > 0:
             _dms = _stinfo.get('data_members', [])
             _instances.append((int(_addr_s, 16), int(_addr_s, 16) + _sz, _ginfo.get('name', ''), _gtype, _dms))
-    _phantom_forced, _phantom_extra = _forced_global_entries()
+    _phantom_forced, _phantom_extra = set(), []  # [#689] 合成退役
     _filtered = []
     for _addr_s, _ginfo in sorted_globs:
         _addr = int(_addr_s, 16)
@@ -5615,7 +5577,7 @@ def generate_globals():
 
     # Load annotations to filter type=skip entries — unless the decompiler
     # still references the name (skip governs renaming, not silencing)
-    _forced_names, _extra_entries = _forced_global_entries()
+    _forced_names, _extra_entries = set(), []  # [#689] 合成退役
     _dump_synth_freeze(_forced_names, _extra_entries)
     # P1-5（第九批）：路径收敛到单一读点；**保留原语义**（此处无 try ⇒ 出错即抛）
     _ann_path = _annview.annotation_json_path('globals.json')
@@ -5626,11 +5588,13 @@ def generate_globals():
         _pool_vas_h = _literal_pool_vas()
         for _addr_s, _ginfo in sorted_globs:
             _addr = int(_addr_s, 16)
-            if _addr in _pool_vas_h and _ginfo.get('name') not in _forced_names:
-                _ann_skipped += 1
-                continue
             _ann_key = ('0x%08X' % _addr).lower()  # [KEYCASE 20261123] 注解键规范小写, 查找侧归一(大写键查找=迁移前旧病, 41文件归一后全断链实录)
             _ann_entry = _ann_data.get(_ann_key, {})
+            # [#689] 注解显式非 skip ⇒ 必发，不被 literal_pool 池门静默
+            _ann_explicit = bool(_ann_entry.get('name')) and                 _ann_entry.get('type') not in ('skip', 'exclude')
+            if _addr in _pool_vas_h and not _ann_explicit and _ginfo.get('name') not in _forced_names:
+                _ann_skipped += 1
+                continue
             if _ann_entry.get('type') in ('skip', 'exclude') \
                     and _ginfo.get('name') not in _forced_names:
                 _ann_skipped += 1
@@ -6330,7 +6294,7 @@ def generate_globals_cpp():
     import struct as _st
 
     _is_data = _get_ida_structs()
-    _glbs = _is_data.get('_globals', {})
+    _glbs = _annotation_global_map()  # [#689] 只从注解
     _strip_off_const_env(_glbs)
     if not _glbs:
         return
@@ -6359,11 +6323,14 @@ def generate_globals_cpp():
     RDATA_END = 0x57F178
     BSS_START = 0xBF0000
 
-    _forced_names, _extra_entries = _forced_global_entries()
+    _forced_names, _extra_entries = set(), []  # [#689] 合成退役
 
     # [#357] 全局≡成员视图：地址落 owner 范围且偏移命中成员 ⇒ 存储归成员，不建独立对象
     def _should_skip_global(addr, name, typ, ann_info):
         _a = addr if isinstance(addr, int) else int(str(addr), 16)
+        # [#689] 注解显式非 skip ⇒ 必发定义（合成退役后注解即唯一来源）
+        if ann_info.get('type') not in (None, 'skip', 'exclude'):
+            return False
         if _a in _literal_pool_vas() and name not in _forced_names:
             return True
         if _a in _decomposed_global_addrs():
