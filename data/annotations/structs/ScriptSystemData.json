@@ -106,9 +106,9 @@
   },
   "0x914": {
    "name": "m_bMapRenderFlags",
-   "type": "unsigned char[1]",
-   "source": "auto:overlap_g_ScriptSystemData_at_+0x914 | #419: decomp 恒见 `byte_D8BC2C[0]`（UIBigMap_RenderRolegbMatrixStack_int_00424570.json），按 1 字节初值守卫视图建模；布局不变",
-   "evidence_level": "B"
+   "type": "unsigned char",
+   "source": "#697: 二进制 BYTE 标量（非数组）——original/PAL3.exe.asm:55221 mov al,byte_D8BC2C / :55228 mov byte_D8BC2C,dl（写宽 1 字节）、:55388 mov dl,byte_D8BC2C 读；无任何 [0] 索引访问。原 unsigned char[1] 来自 #419 的 byte_D8BC2C[0] 视图，现 decomp 已是标量形 byte_D8BC2C & 1。",
+   "evidence_level": "A"
   },
   "0x918": {
    "name": "m_nScriptCounter0",
