@@ -1174,8 +1174,8 @@
   "category": "ptr_table",
   "name": "off_59DD70",
   "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": " | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
-  "type": "int"
+  "source": " | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#707] addr-ref-only x1, no direct mem read/write",
+  "type": "const int"
  },
  "0x0059dd80": {
   "category": "pending",
@@ -1318,26 +1318,26 @@
  "0x005a6234": {
   "evidence_level": "B-export",
   "name": "off_5A6234",
-  "source": "binary:.data @0x5a6234 bytes=4cb7580030b75800 refs=1 | IDA export type=LPCSTR",
-  "type": "LPCSTR"
+  "source": "binary:.data @0x5a6234 bytes=4cb7580030b75800 refs=1 | IDA export type=LPCSTR; [#707] reads=1 writes=0; sample 450855: 8b 15 34 62 5a 00     mov    edx,DWORD PTR ds:0x5a62",
+  "type": "const LPCSTR"
  },
  "0x005a6238": {
   "evidence_level": "B-export",
   "name": "off_5A6238",
-  "source": "binary:.data @0x5a6238 bytes=30b7580014b75800 refs=1 | IDA export type=LPCSTR",
-  "type": "LPCSTR"
+  "source": "binary:.data @0x5a6238 bytes=30b7580014b75800 refs=1 | IDA export type=LPCSTR; [#707] reads=1 writes=0; sample 450865: a1 38 62 5a 00        mov    eax,ds:0x5a6238",
+  "type": "const LPCSTR"
  },
  "0x005a623c": {
   "evidence_level": "B-export",
   "name": "off_5A623C",
-  "source": "binary:.data @0x5a623c bytes=14b75800f8b65800 refs=1 | IDA export type=LPCSTR",
-  "type": "LPCSTR"
+  "source": "binary:.data @0x5a623c bytes=14b75800f8b65800 refs=1 | IDA export type=LPCSTR; [#707] reads=2 writes=0; sample 450874: 8b 0d 3c 62 5a 00     mov    ecx,DWORD PTR ds:0x5a62",
+  "type": "const LPCSTR"
  },
  "0x005a6244": {
   "evidence_level": "B-export",
   "name": "off_5A6244",
-  "source": "binary:.data @0x5a6244 bytes=dcb6580050414c33 refs=1 | IDA export type=LPCSTR",
-  "type": "LPCSTR"
+  "source": "binary:.data @0x5a6244 bytes=dcb6580050414c33 refs=1 | IDA export type=LPCSTR; [#707] reads=1 writes=0; sample 450941: 8b 0d 44 62 5a 00     mov    ecx,DWORD PTR ds:0x5a62",
+  "type": "const LPCSTR"
  },
  "0x005a6a3c": {
   "category": "ptr_table",
@@ -1373,8 +1373,8 @@
  "0x005ac088": {
   "category": "ptr_table",
   "name": "off_5AC088",
-  "source": "C2065:skip_to_int | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、",
-  "type": "int"
+  "source": "C2065:skip_to_int | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、; [#707] addr-ref-only x1, no direct mem read/write",
+  "type": "const int"
  },
  "0x005ac094": {
   "category": "game_state",
@@ -2209,20 +2209,20 @@
  "0x005d88c8": {
   "category": "game_state",
   "name": "dword_5D88C8",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#707] addr-ref-only x2, no direct mem read/write",
+  "type": "const unsigned int"
  },
  "0x005d88d4": {
   "category": "game_state",
   "name": "dword_5D88D4",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#707] addr-ref-only x2, no direct mem read/write",
+  "type": "const unsigned int"
  },
  "0x005d88e0": {
   "category": "game_state",
   "name": "dword_5D88E0",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#707] addr-ref-only x2, no direct mem read/write",
+  "type": "const unsigned int"
  },
  "0x005d88ec": {
   "category": "game_state",
@@ -2253,38 +2253,38 @@
  "0x005d8950": {
   "category": "game_state",
   "name": "dword_5D8950",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#707] addr-ref-only x1, no direct mem read/write",
+  "type": "const unsigned int"
  },
  "0x005d8954": {
   "category": "game_state",
   "name": "dword_5D8954",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#707] addr-ref-only x1, no direct mem read/write",
+  "type": "const unsigned int"
  },
  "0x005d8958": {
   "category": "game_state",
   "name": "dword_5D8958",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#707] addr-ref-only x1, no direct mem read/write",
+  "type": "const unsigned int"
  },
  "0x005d895c": {
   "category": "game_state",
   "name": "dword_5D895C",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#707] addr-ref-only x1, no direct mem read/write",
+  "type": "const unsigned int"
  },
  "0x005d8960": {
   "category": "game_state",
   "name": "dword_5D8960",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#707] addr-ref-only x1, no direct mem read/write",
+  "type": "const unsigned int"
  },
  "0x005d8964": {
   "category": "game_state",
   "name": "dword_5D8964",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#707] addr-ref-only x1, no direct mem read/write",
+  "type": "const unsigned int"
  },
  "0x005d8968": {
   "category": "string_literal",
@@ -2484,20 +2484,20 @@
  "0x005d8a40": {
   "category": "game_state",
   "name": "dword_5D8A40",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#707] addr-ref-only x1, no direct mem read/write",
+  "type": "const unsigned int"
  },
  "0x005d8a48": {
   "category": "game_state",
   "name": "dword_5D8A48",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#707] addr-ref-only x1, no direct mem read/write",
+  "type": "const unsigned int"
  },
  "0x005d8a50": {
   "category": "game_state",
   "name": "dword_5D8A50",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#707] addr-ref-only x1, no direct mem read/write",
+  "type": "const unsigned int"
  },
  "0x005d8a58": {
   "category": "game_state",
@@ -2509,8 +2509,8 @@
  "0x005d8a5c": {
   "category": "game_state",
   "name": "dword_5D8A5C",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#707] addr-ref-only x1, no direct mem read/write",
+  "type": "const unsigned int"
  },
  "0x005d8a64": {
   "category": "game_state",
@@ -3272,26 +3272,26 @@
  "0x005f7790": {
   "category": "forced_migration",
   "name": "off_5F7790",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）",
-  "type": "void *"
+  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#707] reads=1 writes=0; sample 5323ba: 8b 0d 90 77 5f 00     mov    ecx,DWORD PTR ds:0x5f77",
+  "type": "void * const"
  },
  "0x005f7820": {
   "category": "game_state",
   "name": "off_5F7820",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#707] reads=1 writes=0; sample 532044: a1 20 78 5f 00        mov    eax,ds:0x5f7820",
+  "type": "const unsigned int"
  },
  "0x005f7824": {
   "category": "game_state",
   "name": "off_5F7824",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#707] reads=1 writes=0; sample 532167: 8b 15 24 78 5f 00     mov    edx,DWORD PTR ds:0x5f78",
+  "type": "const unsigned int"
  },
  "0x005f7828": {
   "category": "game_state",
   "name": "off_5F7828",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#707] reads=1 writes=0; sample 5321a0: 8b 15 28 78 5f 00     mov    edx,DWORD PTR ds:0x5f78",
+  "type": "const unsigned int"
  },
  "0x0060113c": {
   "category": "ptr_table",
@@ -3329,8 +3329,8 @@
  "0x0060acd0": {
   "evidence_level": "B-export",
   "name": "off_60ACD0",
-  "source": "binary:.data @0x60acd0 bytes=04335700f4325700 refs=1 | IDA export type=char *",
-  "type": "char *"
+  "source": "binary:.data @0x60acd0 bytes=04335700f4325700 refs=1 | IDA export type=char *; [#707] reads=2 writes=0; sample 556f56: a1 d0 ac 60 00        mov    eax,ds:0x60acd0",
+  "type": "char * const"
  },
  "0x0060ad00": {
   "category": "const_data",
@@ -5279,14 +5279,14 @@
  "0x00c083d4": {
   "evidence_level": "C-prefix-only",
   "name": "dword_C083D4",
-  "source": "binary:.data @0xc083d4 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint)",
-  "type": "int"
+  "source": "binary:.data @0xc083d4 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint); [#707] reads=1 writes=0; sample 434de5: 8b 0d d4 83 c0 00     mov    ecx,DWORD PTR ds:0xc083",
+  "type": "const int"
  },
  "0x00c083d8": {
   "evidence_level": "C-prefix-only",
   "name": "dword_C083D8",
-  "source": "binary:.data @0xc083d8 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint)",
-  "type": "int"
+  "source": "binary:.data @0xc083d8 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint); [#707] reads=3 writes=0; sample 40c28a: 39 1d d8 83 c0 00     cmp    DWORD PTR ds:0xc083d8,e",
+  "type": "const int"
  },
  "0x00c08664": {
   "category": "const_data",
@@ -6660,8 +6660,8 @@
  "0x00c11760": {
   "evidence_level": "C-prefix-only",
   "name": "dword_C11760",
-  "source": "binary:.data @0xc11760 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint)",
-  "type": "int"
+  "source": "binary:.data @0xc11760 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint); [#707] reads=2 writes=0; sample 4b6e6a: a1 60 17 c1 00        mov    eax,ds:0xc11760",
+  "type": "const int"
  },
  "0x00c12b14": {
   "category": "game_state",
@@ -6956,14 +6956,14 @@
  "0x00d8c31c": {
   "evidence_level": "B-export",
   "name": "dword_D8C31C",
-  "source": "binary:.data @0xd8c31c bytes=bss(no-file-bytes) refs=1 | IDA export type=unsigned int",
-  "type": "unsigned int"
+  "source": "binary:.data @0xd8c31c bytes=bss(no-file-bytes) refs=1 | IDA export type=unsigned int; [#707] reads=3 writes=0; sample 4325a5: 66 39 35 1c c3 d8 00  cmp    WORD PTR ds:0xd8c31c,si",
+  "type": "const unsigned int"
  },
  "0x00d8c320": {
   "evidence_level": "B-export",
   "name": "dword_D8C320",
-  "source": "binary:.data @0xd8c320 bytes=bss(no-file-bytes) refs=1 | IDA export type=unsigned int",
-  "type": "unsigned int"
+  "source": "binary:.data @0xd8c320 bytes=bss(no-file-bytes) refs=1 | IDA export type=unsigned int; [#707] reads=3 writes=0; sample 4325b4: a1 20 c3 d8 00        mov    eax,ds:0xd8c320",
+  "type": "const unsigned int"
  },
  "0x00d8c324": {
   "category": "game_state",
@@ -7082,7 +7082,7 @@
  "0x00d8c47c": {
   "category": "game_state",
   "name": "byte_D8C47C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C47C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x004329e1 `mov    BYTE PTR ds:0xd8c47c,cl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C47C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x004329e1 `mov    BYTE PTR ds:0xd8c47c,cl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c47c,cl @0x004329E1 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c484": {
@@ -7100,7 +7100,7 @@
  "0x00d8c48c": {
   "category": "game_state",
   "name": "byte_D8C48C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C48C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x004329f7 `mov    ds:0xd8c48c,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C48C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x004329f7 `mov    ds:0xd8c48c,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c48c,al @0x004329F7 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c494": {
@@ -7118,7 +7118,7 @@
  "0x00d8c49c": {
   "category": "game_state",
   "name": "byte_D8C49C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C49C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432a0c `mov    BYTE PTR ds:0xd8c49c,bl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C49C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432a0c `mov    BYTE PTR ds:0xd8c49c,bl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c49c,bl @0x00432A0C (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c4a4": {
@@ -7148,7 +7148,7 @@
  "0x00d8c4bc": {
   "category": "game_state",
   "name": "byte_D8C4BC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C4BC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432a44 `mov    ds:0xd8c4bc,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C4BC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432a44 `mov    ds:0xd8c4bc,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c4bc,al @0x00432A44 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c4c4": {
@@ -7166,13 +7166,13 @@
  "0x00d8c4cc": {
   "category": "game_state",
   "name": "byte_D8C4CC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C4CC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432a59 `mov    ds:0xd8c4cc,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C4CC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432a59 `mov    ds:0xd8c4cc,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c4cc,al @0x00432A59 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c4cd": {
   "category": "game_state",
   "name": "byte_D8C4CD",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C4CD; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432a5e `mov    ds:0xd8c4cd,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C4CD; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432a5e `mov    ds:0xd8c4cd,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c4cd,al @0x00432A5E (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c4d4": {
@@ -7190,13 +7190,13 @@
  "0x00d8c4dc": {
   "category": "game_state",
   "name": "byte_D8C4DC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C4DC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432a74 `mov    ds:0xd8c4dc,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C4DC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432a74 `mov    ds:0xd8c4dc,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c4dc,al @0x00432A74 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c4dd": {
   "category": "game_state",
   "name": "byte_D8C4DD",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C4DD; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432a79 `mov    ds:0xd8c4dd,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C4DD; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432a79 `mov    ds:0xd8c4dd,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c4dd,al @0x00432A79 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c4e4": {
@@ -7214,13 +7214,13 @@
  "0x00d8c4ec": {
   "category": "game_state",
   "name": "byte_D8C4EC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C4EC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432a8f `mov    ds:0xd8c4ec,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C4EC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432a8f `mov    ds:0xd8c4ec,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c4ec,al @0x00432A8F (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c4ed": {
   "category": "game_state",
   "name": "byte_D8C4ED",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C4ED; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432a94 `mov    ds:0xd8c4ed,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C4ED; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432a94 `mov    ds:0xd8c4ed,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c4ed,al @0x00432A94 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c4f4": {
@@ -7238,13 +7238,13 @@
  "0x00d8c4fc": {
   "category": "game_state",
   "name": "byte_D8C4FC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C4FC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432aaa `mov    ds:0xd8c4fc,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C4FC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432aaa `mov    ds:0xd8c4fc,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c4fc,al @0x00432AAA (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c4fd": {
   "category": "game_state",
   "name": "byte_D8C4FD",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C4FD; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432aaf `mov    ds:0xd8c4fd,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C4FD; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432aaf `mov    ds:0xd8c4fd,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c4fd,al @0x00432AAF (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c504": {
@@ -7262,13 +7262,13 @@
  "0x00d8c50c": {
   "category": "game_state",
   "name": "byte_D8C50C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C50C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432ac5 `mov    ds:0xd8c50c,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C50C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432ac5 `mov    ds:0xd8c50c,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c50c,al @0x00432AC5 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c50d": {
   "category": "game_state",
   "name": "byte_D8C50D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C50D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432aca `mov    ds:0xd8c50d,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C50D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432aca `mov    ds:0xd8c50d,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c50d,al @0x00432ACA (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c514": {
@@ -7286,13 +7286,13 @@
  "0x00d8c51c": {
   "category": "game_state",
   "name": "byte_D8C51C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C51C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432ae0 `mov    ds:0xd8c51c,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C51C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432ae0 `mov    ds:0xd8c51c,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c51c,al @0x00432AE0 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c51d": {
   "category": "game_state",
   "name": "byte_D8C51D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C51D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432ae5 `mov    ds:0xd8c51d,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C51D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432ae5 `mov    ds:0xd8c51d,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c51d,al @0x00432AE5 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c524": {
@@ -7310,7 +7310,7 @@
  "0x00d8c52c": {
   "category": "game_state",
   "name": "byte_D8C52C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C52C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432afb `mov    BYTE PTR ds:0xd8c52c,bl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C52C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432afb `mov    BYTE PTR ds:0xd8c52c,bl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c52c,bl @0x00432AFB (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c534": {
@@ -7328,13 +7328,13 @@
  "0x00d8c53c": {
   "category": "game_state",
   "name": "byte_D8C53C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C53C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432b11 `mov    ds:0xd8c53c,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C53C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432b11 `mov    ds:0xd8c53c,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c53c,al @0x00432B11 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c53d": {
   "category": "game_state",
   "name": "byte_D8C53D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C53D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432b16 `mov    ds:0xd8c53d,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C53D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432b16 `mov    ds:0xd8c53d,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c53d,al @0x00432B16 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c544": {
@@ -7352,13 +7352,13 @@
  "0x00d8c54c": {
   "category": "game_state",
   "name": "byte_D8C54C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C54C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432b2c `mov    ds:0xd8c54c,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C54C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432b2c `mov    ds:0xd8c54c,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c54c,al @0x00432B2C (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c54d": {
   "category": "game_state",
   "name": "byte_D8C54D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C54D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432b31 `mov    ds:0xd8c54d,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C54D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432b31 `mov    ds:0xd8c54d,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c54d,al @0x00432B31 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c554": {
@@ -7376,13 +7376,13 @@
  "0x00d8c55c": {
   "category": "game_state",
   "name": "byte_D8C55C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C55C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432b47 `mov    ds:0xd8c55c,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C55C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432b47 `mov    ds:0xd8c55c,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c55c,al @0x00432B47 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c55d": {
   "category": "game_state",
   "name": "byte_D8C55D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C55D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432b4c `mov    ds:0xd8c55d,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C55D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432b4c `mov    ds:0xd8c55d,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c55d,al @0x00432B4C (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c564": {
@@ -7400,7 +7400,7 @@
  "0x00d8c56c": {
   "category": "game_state",
   "name": "byte_D8C56C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C56C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432b62 `mov    ds:0xd8c56c,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C56C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432b62 `mov    ds:0xd8c56c,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c56c,al @0x00432B62 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c574": {
@@ -7418,13 +7418,13 @@
  "0x00d8c57c": {
   "category": "game_state",
   "name": "byte_D8C57C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C57C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432b77 `mov    ds:0xd8c57c,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C57C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432b77 `mov    ds:0xd8c57c,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c57c,al @0x00432B77 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c57d": {
   "category": "game_state",
   "name": "byte_D8C57D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C57D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432b7c `mov    ds:0xd8c57d,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C57D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432b7c `mov    ds:0xd8c57d,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c57d,al @0x00432B7C (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c584": {
@@ -7455,19 +7455,19 @@
  "0x00d8c59c": {
   "category": "game_state",
   "name": "byte_D8C59C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C59C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432b92 `mov    ds:0xd8c59c,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C59C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432b92 `mov    ds:0xd8c59c,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c59c,al @0x00432B92 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c59d": {
   "category": "game_state",
   "name": "byte_D8C59D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C59D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432b97 `mov    ds:0xd8c59d,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C59D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432b97 `mov    ds:0xd8c59d,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c59d,al @0x00432B97 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c59e": {
   "category": "game_state",
   "name": "byte_D8C59E",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C59E; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432b9c `mov    ds:0xd8c59e,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C59E; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432b9c `mov    ds:0xd8c59e,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c59e,al @0x00432B9C (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c5a4": {
@@ -7485,25 +7485,25 @@
  "0x00d8c5ac": {
   "category": "game_state",
   "name": "byte_D8C5AC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5AC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432bb2 `mov    ds:0xd8c5ac,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5AC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432bb2 `mov    ds:0xd8c5ac,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c5ac,al @0x00432BB2 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c5ad": {
   "category": "game_state",
   "name": "byte_D8C5AD",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5AD; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432bb7 `mov    ds:0xd8c5ad,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5AD; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432bb7 `mov    ds:0xd8c5ad,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c5ad,al @0x00432BB7 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c5ae": {
   "category": "game_state",
   "name": "byte_D8C5AE",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5AE; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432bbc `mov    ds:0xd8c5ae,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5AE; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432bbc `mov    ds:0xd8c5ae,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c5ae,al @0x00432BBC (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c5af": {
   "category": "game_state",
   "name": "byte_D8C5AF",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5AF; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432bc1 `mov    ds:0xd8c5af,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5AF; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432bc1 `mov    ds:0xd8c5af,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c5af,al @0x00432BC1 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c5b4": {
@@ -7521,19 +7521,19 @@
  "0x00d8c5bc": {
   "category": "game_state",
   "name": "byte_D8C5BC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5BC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432bfc `mov    ds:0xd8c5bc,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5BC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432bfc `mov    ds:0xd8c5bc,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c5bc,al @0x00432BFC (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c5bd": {
   "category": "game_state",
   "name": "byte_D8C5BD",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5BD; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432c01 `mov    ds:0xd8c5bd,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5BD; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432c01 `mov    ds:0xd8c5bd,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c5bd,al @0x00432C01 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c5be": {
   "category": "game_state",
   "name": "byte_D8C5BE",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5BE; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432c06 `mov    ds:0xd8c5be,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5BE; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432c06 `mov    ds:0xd8c5be,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c5be,al @0x00432C06 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c5c4": {
@@ -7551,19 +7551,19 @@
  "0x00d8c5cc": {
   "category": "game_state",
   "name": "byte_D8C5CC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5CC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432c1c `mov    ds:0xd8c5cc,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5CC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432c1c `mov    ds:0xd8c5cc,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c5cc,al @0x00432C1C (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c5cd": {
   "category": "game_state",
   "name": "byte_D8C5CD",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5CD; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432c21 `mov    BYTE PTR ds:0xd8c5cd,dl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5CD; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432c21 `mov    BYTE PTR ds:0xd8c5cd,dl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c5cd,dl @0x00432C21 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c5ce": {
   "category": "game_state",
   "name": "byte_D8C5CE",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5CE; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432c27 `mov    ds:0xd8c5ce,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5CE; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432c27 `mov    ds:0xd8c5ce,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c5ce,al @0x00432C27 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c5d4": {
@@ -7581,13 +7581,13 @@
  "0x00d8c5dc": {
   "category": "game_state",
   "name": "byte_D8C5DC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5DC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432c52 `mov    ds:0xd8c5dc,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5DC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432c52 `mov    ds:0xd8c5dc,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c5dc,al @0x00432C52 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c5dd": {
   "category": "game_state",
   "name": "byte_D8C5DD",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5DD; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432c57 `mov    ds:0xd8c5dd,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5DD; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432c57 `mov    ds:0xd8c5dd,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c5dd,al @0x00432C57 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c5e4": {
@@ -7605,13 +7605,13 @@
  "0x00d8c5ec": {
   "category": "game_state",
   "name": "byte_D8C5EC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5EC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432c6d `mov    ds:0xd8c5ec,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5EC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432c6d `mov    ds:0xd8c5ec,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c5ec,al @0x00432C6D (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c5ed": {
   "category": "game_state",
   "name": "byte_D8C5ED",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5ED; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432c72 `mov    ds:0xd8c5ed,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C5ED; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432c72 `mov    ds:0xd8c5ed,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c5ed,al @0x00432C72 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c5f4": {
@@ -7653,7 +7653,7 @@
  "0x00d8c61c": {
   "category": "game_state",
   "name": "byte_D8C61C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C61C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432caa `mov    ds:0xd8c61c,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C61C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432caa `mov    ds:0xd8c61c,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c61c,al @0x00432CAA (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c624": {
@@ -7671,13 +7671,13 @@
  "0x00d8c62c": {
   "category": "game_state",
   "name": "byte_D8C62C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C62C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432cbf `mov    ds:0xd8c62c,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C62C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432cbf `mov    ds:0xd8c62c,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c62c,al @0x00432CBF (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c62d": {
   "category": "game_state",
   "name": "byte_D8C62D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C62D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432cc4 `mov    ds:0xd8c62d,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C62D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432cc4 `mov    ds:0xd8c62d,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c62d,al @0x00432CC4 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c634": {
@@ -7695,13 +7695,13 @@
  "0x00d8c63c": {
   "category": "game_state",
   "name": "byte_D8C63C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C63C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432cda `mov    ds:0xd8c63c,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C63C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432cda `mov    ds:0xd8c63c,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c63c,al @0x00432CDA (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c63d": {
   "category": "game_state",
   "name": "byte_D8C63D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C63D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432cdf `mov    ds:0xd8c63d,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C63D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432cdf `mov    ds:0xd8c63d,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c63d,al @0x00432CDF (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c644": {
@@ -7719,7 +7719,7 @@
  "0x00d8c64c": {
   "category": "game_state",
   "name": "byte_D8C64C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C64C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432e58 `mov    ds:0xd8c64c,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C64C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432e58 `mov    ds:0xd8c64c,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c64c,al @0x00432E58 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c654": {
@@ -7737,19 +7737,19 @@
  "0x00d8c65c": {
   "category": "game_state",
   "name": "byte_D8C65C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C65C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432e6d `mov    BYTE PTR ds:0xd8c65c,cl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C65C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432e6d `mov    BYTE PTR ds:0xd8c65c,cl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c65c,cl @0x00432E6D (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c65d": {
   "category": "game_state",
   "name": "byte_D8C65D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C65D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432e73 `mov    BYTE PTR ds:0xd8c65d,cl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C65D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432e73 `mov    BYTE PTR ds:0xd8c65d,cl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c65d,cl @0x00432E73 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c65e": {
   "category": "game_state",
   "name": "byte_D8C65E",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C65E; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432e79 `mov    BYTE PTR ds:0xd8c65e,cl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C65E; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432e79 `mov    BYTE PTR ds:0xd8c65e,cl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c65e,cl @0x00432E79 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c664": {
@@ -7767,19 +7767,19 @@
  "0x00d8c66c": {
   "category": "game_state",
   "name": "byte_D8C66C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C66C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432e90 `mov    BYTE PTR ds:0xd8c66c,cl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C66C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432e90 `mov    BYTE PTR ds:0xd8c66c,cl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c66c,cl @0x00432E90 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c66d": {
   "category": "game_state",
   "name": "byte_D8C66D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C66D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432e96 `mov    BYTE PTR ds:0xd8c66d,cl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C66D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432e96 `mov    BYTE PTR ds:0xd8c66d,cl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c66d,cl @0x00432E96 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c66e": {
   "category": "game_state",
   "name": "byte_D8C66E",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C66E; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432e9c `mov    ds:0xd8c66e,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C66E; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432e9c `mov    ds:0xd8c66e,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c66e,al @0x00432E9C (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c674": {
@@ -7797,25 +7797,25 @@
  "0x00d8c67c": {
   "category": "game_state",
   "name": "byte_D8C67C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C67C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432eb2 `mov    BYTE PTR ds:0xd8c67c,cl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C67C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432eb2 `mov    BYTE PTR ds:0xd8c67c,cl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c67c,cl @0x00432EB2 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c67d": {
   "category": "game_state",
   "name": "byte_D8C67D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C67D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432eb8 `mov    BYTE PTR ds:0xd8c67d,cl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C67D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432eb8 `mov    BYTE PTR ds:0xd8c67d,cl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c67d,cl @0x00432EB8 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c67e": {
   "category": "game_state",
   "name": "byte_D8C67E",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C67E; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432ebe `mov    BYTE PTR ds:0xd8c67e,cl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C67E; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432ebe `mov    BYTE PTR ds:0xd8c67e,cl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c67e,cl @0x00432EBE (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c67f": {
   "category": "game_state",
   "name": "byte_D8C67F",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C67F; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432ec4 `mov    ds:0xd8c67f,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C67F; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432ec4 `mov    ds:0xd8c67f,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c67f,al @0x00432EC4 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c684": {
@@ -7833,31 +7833,31 @@
  "0x00d8c68c": {
   "category": "game_state",
   "name": "byte_D8C68C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C68C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432eda `mov    BYTE PTR ds:0xd8c68c,cl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C68C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432eda `mov    BYTE PTR ds:0xd8c68c,cl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c68c,cl @0x00432EDA (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c68d": {
   "category": "game_state",
   "name": "byte_D8C68D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C68D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432ee0 `mov    BYTE PTR ds:0xd8c68d,cl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C68D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432ee0 `mov    BYTE PTR ds:0xd8c68d,cl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c68d,cl @0x00432EE0 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c68e": {
   "category": "game_state",
   "name": "byte_D8C68E",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C68E; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432ee6 `mov    BYTE PTR ds:0xd8c68e,cl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C68E; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432ee6 `mov    BYTE PTR ds:0xd8c68e,cl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c68e,cl @0x00432EE6 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c68f": {
   "category": "game_state",
   "name": "byte_D8C68F",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C68F; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432eec `mov    BYTE PTR ds:0xd8c68f,cl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C68F; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432eec `mov    BYTE PTR ds:0xd8c68f,cl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c68f,cl @0x00432EEC (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c690": {
   "category": "game_state",
   "name": "byte_D8C690",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C690; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432ef2 `mov    ds:0xd8c690,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C690; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432ef2 `mov    ds:0xd8c690,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c690,al @0x00432EF2 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c694": {
@@ -7875,25 +7875,25 @@
  "0x00d8c69c": {
   "category": "game_state",
   "name": "byte_D8C69C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C69C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432f0a `mov    BYTE PTR ds:0xd8c69c,cl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C69C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432f0a `mov    BYTE PTR ds:0xd8c69c,cl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c69c,cl @0x00432F0A (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c69d": {
   "category": "game_state",
   "name": "byte_D8C69D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C69D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432f10 `mov    BYTE PTR ds:0xd8c69d,cl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C69D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432f10 `mov    BYTE PTR ds:0xd8c69d,cl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c69d,cl @0x00432F10 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c69e": {
   "category": "game_state",
   "name": "byte_D8C69E",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C69E; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432f16 `mov    BYTE PTR ds:0xd8c69e,cl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C69E; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432f16 `mov    BYTE PTR ds:0xd8c69e,cl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c69e,cl @0x00432F16 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c69f": {
   "category": "game_state",
   "name": "byte_D8C69F",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C69F; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432f1c `mov    ds:0xd8c69f,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C69F; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432f1c `mov    ds:0xd8c69f,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c69f,al @0x00432F1C (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c6a4": {
@@ -7911,37 +7911,37 @@
  "0x00d8c6ac": {
   "category": "game_state",
   "name": "byte_D8C6AC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6AC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432f32 `mov    BYTE PTR ds:0xd8c6ac,cl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6AC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432f32 `mov    BYTE PTR ds:0xd8c6ac,cl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c6ac,cl @0x00432F32 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c6ad": {
   "category": "game_state",
   "name": "byte_D8C6AD",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6AD; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432f38 `mov    BYTE PTR ds:0xd8c6ad,cl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6AD; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432f38 `mov    BYTE PTR ds:0xd8c6ad,cl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c6ad,cl @0x00432F38 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c6ae": {
   "category": "game_state",
   "name": "byte_D8C6AE",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6AE; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432f3e `mov    BYTE PTR ds:0xd8c6ae,cl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6AE; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432f3e `mov    BYTE PTR ds:0xd8c6ae,cl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c6ae,cl @0x00432F3E (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c6af": {
   "category": "game_state",
   "name": "byte_D8C6AF",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6AF; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432f44 `mov    BYTE PTR ds:0xd8c6af,cl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6AF; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432f44 `mov    BYTE PTR ds:0xd8c6af,cl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c6af,cl @0x00432F44 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c6b0": {
   "category": "game_state",
   "name": "byte_D8C6B0",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6B0; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432f4a `mov    BYTE PTR ds:0xd8c6b0,cl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6B0; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432f4a `mov    BYTE PTR ds:0xd8c6b0,cl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c6b0,cl @0x00432F4A (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c6b1": {
   "category": "game_state",
   "name": "byte_D8C6B1",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6B1; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432f50 `mov    BYTE PTR ds:0xd8c6b1,cl`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6B1; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432f50 `mov    BYTE PTR ds:0xd8c6b1,cl`；语义名无 owner 证据，保留原名; [#707] mov    BYTE PTR ds:0xd8c6b1,cl @0x00432F50 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c6b4": {
@@ -7959,7 +7959,7 @@
  "0x00d8c6bc": {
   "category": "game_state",
   "name": "byte_D8C6BC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6BC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432fa4 `mov    ds:0xd8c6bc,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6BC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00432fa4 `mov    ds:0xd8c6bc,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c6bc,al @0x00432FA4 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c6c4": {
@@ -8001,19 +8001,19 @@
  "0x00d8c6ec": {
   "category": "game_state",
   "name": "byte_D8C6EC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6EC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00433005 `mov    ds:0xd8c6ec,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6EC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00433005 `mov    ds:0xd8c6ec,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c6ec,al @0x00433005 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c6ed": {
   "category": "game_state",
   "name": "byte_D8C6ED",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6ED; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x0043300a `mov    ds:0xd8c6ed,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6ED; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x0043300a `mov    ds:0xd8c6ed,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c6ed,al @0x0043300A (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c6ee": {
   "category": "game_state",
   "name": "byte_D8C6EE",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6EE; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x0043300f `mov    ds:0xd8c6ee,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6EE; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x0043300f `mov    ds:0xd8c6ee,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c6ee,al @0x0043300F (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c6f4": {
@@ -8031,19 +8031,19 @@
  "0x00d8c6fc": {
   "category": "game_state",
   "name": "byte_D8C6FC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6FC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00433025 `mov    ds:0xd8c6fc,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6FC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00433025 `mov    ds:0xd8c6fc,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c6fc,al @0x00433025 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c6fd": {
   "category": "game_state",
   "name": "byte_D8C6FD",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6FD; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x0043302a `mov    ds:0xd8c6fd,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6FD; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x0043302a `mov    ds:0xd8c6fd,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c6fd,al @0x0043302A (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c6fe": {
   "category": "game_state",
   "name": "byte_D8C6FE",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6FE; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x0043302f `mov    ds:0xd8c6fe,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C6FE; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x0043302f `mov    ds:0xd8c6fe,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c6fe,al @0x0043302F (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c704": {
@@ -8061,7 +8061,7 @@
  "0x00d8c70c": {
   "category": "game_state",
   "name": "byte_D8C70C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C70C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00433045 `mov    ds:0xd8c70c,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C70C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00433045 `mov    ds:0xd8c70c,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c70c,al @0x00433045 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c714": {
@@ -8079,13 +8079,13 @@
  "0x00d8c71c": {
   "category": "game_state",
   "name": "byte_D8C71C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C71C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x0043305a `mov    ds:0xd8c71c,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C71C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x0043305a `mov    ds:0xd8c71c,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c71c,al @0x0043305A (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c71d": {
   "category": "game_state",
   "name": "byte_D8C71D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C71D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x0043305f `mov    ds:0xd8c71d,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C71D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x0043305f `mov    ds:0xd8c71d,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c71d,al @0x0043305F (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c724": {
@@ -8103,13 +8103,13 @@
  "0x00d8c72c": {
   "category": "game_state",
   "name": "byte_D8C72C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C72C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00433075 `mov    ds:0xd8c72c,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C72C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00433075 `mov    ds:0xd8c72c,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c72c,al @0x00433075 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c72d": {
   "category": "game_state",
   "name": "byte_D8C72D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C72D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x0043307a `mov    ds:0xd8c72d,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C72D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x0043307a `mov    ds:0xd8c72d,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c72d,al @0x0043307A (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c734": {
@@ -8127,19 +8127,19 @@
  "0x00d8c73c": {
   "category": "game_state",
   "name": "byte_D8C73C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C73C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00433090 `mov    ds:0xd8c73c,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C73C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00433090 `mov    ds:0xd8c73c,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c73c,al @0x00433090 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c73d": {
   "category": "game_state",
   "name": "byte_D8C73D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C73D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00433095 `mov    ds:0xd8c73d,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C73D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00433095 `mov    ds:0xd8c73d,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c73d,al @0x00433095 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c73e": {
   "category": "game_state",
   "name": "byte_D8C73E",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C73E; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x0043309a `mov    ds:0xd8c73e,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C73E; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x0043309a `mov    ds:0xd8c73e,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c73e,al @0x0043309A (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c744": {
@@ -8157,13 +8157,13 @@
  "0x00d8c74c": {
   "category": "game_state",
   "name": "byte_D8C74C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C74C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x004330b0 `mov    ds:0xd8c74c,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C74C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x004330b0 `mov    ds:0xd8c74c,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c74c,al @0x004330B0 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c74d": {
   "category": "game_state",
   "name": "byte_D8C74D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C74D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x004330b5 `mov    ds:0xd8c74d,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C74D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x004330b5 `mov    ds:0xd8c74d,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c74d,al @0x004330B5 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c754": {
@@ -8181,7 +8181,7 @@
  "0x00d8c75c": {
   "category": "game_state",
   "name": "byte_D8C75C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C75C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x004330cb `mov    ds:0xd8c75c,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C75C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x004330cb `mov    ds:0xd8c75c,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c75c,al @0x004330CB (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c764": {
@@ -8199,7 +8199,7 @@
  "0x00d8c76c": {
   "category": "game_state",
   "name": "byte_D8C76C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C76C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x004330e0 `mov    ds:0xd8c76c,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C76C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x004330e0 `mov    ds:0xd8c76c,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c76c,al @0x004330E0 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c774": {
@@ -8217,7 +8217,7 @@
  "0x00d8c77c": {
   "category": "game_state",
   "name": "byte_D8C77C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C77C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x004330f5 `mov    ds:0xd8c77c,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C77C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x004330f5 `mov    ds:0xd8c77c,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c77c,al @0x004330F5 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c784": {
@@ -8235,13 +8235,13 @@
  "0x00d8c78c": {
   "category": "game_state",
   "name": "byte_D8C78C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C78C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x0043310a `mov    ds:0xd8c78c,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C78C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x0043310a `mov    ds:0xd8c78c,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c78c,al @0x0043310A (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c78d": {
   "category": "game_state",
   "name": "byte_D8C78D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C78D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x0043310f `mov    ds:0xd8c78d,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C78D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x0043310f `mov    ds:0xd8c78d,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c78d,al @0x0043310F (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c794": {
@@ -8259,13 +8259,13 @@
  "0x00d8c79c": {
   "category": "game_state",
   "name": "byte_D8C79C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C79C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00433125 `mov    ds:0xd8c79c,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C79C; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00433125 `mov    ds:0xd8c79c,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c79c,al @0x00433125 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c79d": {
   "category": "game_state",
   "name": "byte_D8C79D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C79D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x0043312a `mov    ds:0xd8c79d,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C79D; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x0043312a `mov    ds:0xd8c79d,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c79d,al @0x0043312A (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c7a4": {
@@ -8283,7 +8283,7 @@
  "0x00d8c7ac": {
   "category": "game_state",
   "name": "byte_D8C7AC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C7AC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00433140 `mov    ds:0xd8c7ac,al`；语义名无 owner 证据，保留原名",
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C7AC; BSS 零初始化域 | [#674 2026-12-11] 类型定谳: char→unsigned char；证据=0x00433140 `mov    ds:0xd8c7ac,al`；语义名无 owner 证据，保留原名; [#707] mov    ds:0xd8c7ac,al @0x00433140 (InitSceOpcodeTable)",
   "type": "unsigned char"
  },
  "0x00d8c7b4": {
@@ -8301,8 +8301,8 @@
  "0x00d8c7bc": {
   "category": "game_state",
   "name": "byte_D8C7BC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C7BC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C7BC; BSS 零初始化域; [#707] mov    ds:0xd8c7bc,al @0x00433155 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c7c4": {
   "category": "game_state",
@@ -8319,14 +8319,14 @@
  "0x00d8c7cc": {
   "category": "game_state",
   "name": "byte_D8C7CC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C7CC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C7CC; BSS 零初始化域; [#707] mov    ds:0xd8c7cc,al @0x0043316A (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c7cd": {
   "category": "game_state",
   "name": "byte_D8C7CD",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C7CD; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C7CD; BSS 零初始化域; [#707] mov    ds:0xd8c7cd,al @0x0043316F (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c7d4": {
   "category": "game_state",
@@ -8343,14 +8343,14 @@
  "0x00d8c82c": {
   "category": "game_state",
   "name": "byte_D8C82C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C82C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C82C; BSS 零初始化域; [#707] mov    ds:0xd8c82c,al @0x00433185 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c82d": {
   "category": "game_state",
   "name": "byte_D8C82D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C82D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C82D; BSS 零初始化域; [#707] mov    ds:0xd8c82d,al @0x0043318A (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c834": {
   "category": "game_state",
@@ -8367,8 +8367,8 @@
  "0x00d8c83c": {
   "category": "game_state",
   "name": "byte_D8C83C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C83C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C83C; BSS 零初始化域; [#707] mov    ds:0xd8c83c,al @0x004331A0 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c844": {
   "category": "game_state",
@@ -8385,8 +8385,8 @@
  "0x00d8c84c": {
   "category": "game_state",
   "name": "byte_D8C84C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C84C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C84C; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8c84c,dl @0x004331B5 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c854": {
   "category": "game_state",
@@ -8403,14 +8403,14 @@
  "0x00d8c85c": {
   "category": "game_state",
   "name": "byte_D8C85C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C85C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C85C; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8c85c,dl @0x004331CB (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c85d": {
   "category": "game_state",
   "name": "byte_D8C85D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C85D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C85D; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8c85d,dl @0x004331D1 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c864": {
   "category": "game_state",
@@ -8427,14 +8427,14 @@
  "0x00d8c86c": {
   "category": "game_state",
   "name": "byte_D8C86C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C86C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C86C; BSS 零初始化域; [#707] mov    ds:0xd8c86c,al @0x004331E8 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c86d": {
   "category": "game_state",
   "name": "byte_D8C86D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C86D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C86D; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8c86d,dl @0x004331ED (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c874": {
   "category": "game_state",
@@ -8451,8 +8451,8 @@
  "0x00d8c87c": {
   "category": "game_state",
   "name": "byte_D8C87C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C87C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C87C; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8c87c,0xfa @0x00433204 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c884": {
   "category": "game_state",
@@ -8469,8 +8469,8 @@
  "0x00d8c88c": {
   "category": "game_state",
   "name": "byte_D8C88C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C88C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C88C; BSS 零初始化域; [#707] mov    ds:0xd8c88c,al @0x0043321B (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c894": {
   "category": "game_state",
@@ -8487,20 +8487,20 @@
  "0x00d8c89c": {
   "category": "game_state",
   "name": "byte_D8C89C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C89C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C89C; BSS 零初始化域; [#707] mov    ds:0xd8c89c,al @0x00433230 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c89d": {
   "category": "game_state",
   "name": "byte_D8C89D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C89D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C89D; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8c89d,dl @0x00433235 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c89e": {
   "category": "game_state",
   "name": "byte_D8C89E",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C89E; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C89E; BSS 零初始化域; [#707] mov    ds:0xd8c89e,al @0x0043323B (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c8a4": {
   "category": "game_state",
@@ -8517,8 +8517,8 @@
  "0x00d8c8ac": {
   "category": "game_state",
   "name": "byte_D8C8AC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C8AC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C8AC; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8c8ac,dl @0x00433251 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c8b4": {
   "category": "game_state",
@@ -8559,8 +8559,8 @@
  "0x00d8c8dc": {
   "category": "game_state",
   "name": "byte_D8C8DC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C8DC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C8DC; BSS 零初始化域; [#707] mov    ds:0xd8c8dc,al @0x00433289 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c8e4": {
   "category": "game_state",
@@ -8577,14 +8577,14 @@
  "0x00d8c8ec": {
   "category": "game_state",
   "name": "byte_D8C8EC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C8EC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C8EC; BSS 零初始化域; [#707] mov    ds:0xd8c8ec,al @0x0043329E (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c8ed": {
   "category": "game_state",
   "name": "byte_D8C8ED",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C8ED; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C8ED; BSS 零初始化域; [#707] mov    ds:0xd8c8ed,al @0x004332A3 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c8f4": {
   "category": "game_state",
@@ -8601,26 +8601,26 @@
  "0x00d8c8fc": {
   "category": "game_state",
   "name": "byte_D8C8FC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C8FC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C8FC; BSS 零初始化域; [#707] mov    ds:0xd8c8fc,al @0x004332B9 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c8fd": {
   "category": "game_state",
   "name": "byte_D8C8FD",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C8FD; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C8FD; BSS 零初始化域; [#707] mov    ds:0xd8c8fd,al @0x004332BE (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c8fe": {
   "category": "game_state",
   "name": "byte_D8C8FE",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C8FE; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C8FE; BSS 零初始化域; [#707] mov    ds:0xd8c8fe,al @0x004332C3 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c8ff": {
   "category": "game_state",
   "name": "byte_D8C8FF",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C8FF; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C8FF; BSS 零初始化域; [#707] mov    ds:0xd8c8ff,al @0x004332C8 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c904": {
   "category": "game_state",
@@ -8637,14 +8637,14 @@
  "0x00d8c90c": {
   "category": "game_state",
   "name": "byte_D8C90C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C90C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C90C; BSS 零初始化域; [#707] mov    ds:0xd8c90c,al @0x004332DE (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c90d": {
   "category": "game_state",
   "name": "byte_D8C90D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C90D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C90D; BSS 零初始化域; [#707] mov    ds:0xd8c90d,al @0x004332E3 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c914": {
   "category": "game_state",
@@ -8661,8 +8661,8 @@
  "0x00d8c92c": {
   "category": "game_state",
   "name": "byte_D8C92C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C92C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C92C; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8c92c,dl @0x004332F9 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c934": {
   "category": "game_state",
@@ -8679,8 +8679,8 @@
  "0x00d8c93c": {
   "category": "game_state",
   "name": "byte_D8C93C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C93C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C93C; BSS 零初始化域; [#707] mov    ds:0xd8c93c,al @0x0043330F (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c944": {
   "category": "game_state",
@@ -8697,8 +8697,8 @@
  "0x00d8c94c": {
   "category": "game_state",
   "name": "byte_D8C94C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C94C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C94C; BSS 零初始化域; [#707] mov    ds:0xd8c94c,al @0x00433324 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c954": {
   "category": "game_state",
@@ -8715,14 +8715,14 @@
  "0x00d8c95c": {
   "category": "game_state",
   "name": "byte_D8C95C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C95C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C95C; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8c95c,dl @0x00433339 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c95d": {
   "category": "game_state",
   "name": "byte_D8C95D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C95D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C95D; BSS 零初始化域; [#707] mov    ds:0xd8c95d,al @0x0043333F (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c964": {
   "category": "game_state",
@@ -8739,38 +8739,38 @@
  "0x00d8c96c": {
   "category": "game_state",
   "name": "byte_D8C96C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C96C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C96C; BSS 零初始化域; [#707] mov    ds:0xd8c96c,al @0x00433355 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c96d": {
   "category": "game_state",
   "name": "byte_D8C96D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C96D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C96D; BSS 零初始化域; [#707] mov    ds:0xd8c96d,al @0x0043335A (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c96e": {
   "category": "game_state",
   "name": "byte_D8C96E",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C96E; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C96E; BSS 零初始化域; [#707] mov    ds:0xd8c96e,al @0x0043335F (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c96f": {
   "category": "game_state",
   "name": "byte_D8C96F",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C96F; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C96F; BSS 零初始化域; [#707] mov    ds:0xd8c96f,al @0x00433364 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c970": {
   "category": "game_state",
   "name": "byte_D8C970",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C970; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C970; BSS 零初始化域; [#707] mov    ds:0xd8c970,al @0x00433369 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c971": {
   "category": "game_state",
   "name": "byte_D8C971",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C971; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C971; BSS 零初始化域; [#707] mov    ds:0xd8c971,al @0x0043336E (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c974": {
   "category": "game_state",
@@ -8799,8 +8799,8 @@
  "0x00d8c98c": {
   "category": "game_state",
   "name": "byte_D8C98C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C98C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C98C; BSS 零初始化域; [#707] mov    ds:0xd8c98c,al @0x00433395 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c994": {
   "category": "game_state",
@@ -8829,8 +8829,8 @@
  "0x00d8c9ac": {
   "category": "game_state",
   "name": "byte_D8C9AC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C9AC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C9AC; BSS 零初始化域; [#707] mov    ds:0xd8c9ac,al @0x004333BB (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c9b4": {
   "category": "game_state",
@@ -8847,14 +8847,14 @@
  "0x00d8c9bc": {
   "category": "game_state",
   "name": "byte_D8C9BC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C9BC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C9BC; BSS 零初始化域; [#707] mov    ds:0xd8c9bc,al @0x004333D0 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c9bd": {
   "category": "game_state",
   "name": "byte_D8C9BD",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C9BD; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C9BD; BSS 零初始化域; [#707] mov    ds:0xd8c9bd,al @0x004333D5 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c9c4": {
   "category": "game_state",
@@ -8871,14 +8871,14 @@
  "0x00d8c9cc": {
   "category": "game_state",
   "name": "byte_D8C9CC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C9CC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C9CC; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8c9cc,dl @0x004333EB (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c9cd": {
   "category": "game_state",
   "name": "byte_D8C9CD",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C9CD; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C9CD; BSS 零初始化域; [#707] mov    ds:0xd8c9cd,al @0x004333F1 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c9d4": {
   "category": "game_state",
@@ -8895,8 +8895,8 @@
  "0x00d8c9dc": {
   "category": "game_state",
   "name": "byte_D8C9DC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C9DC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C9DC; BSS 零初始化域; [#707] mov    ds:0xd8c9dc,al @0x00433407 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c9e4": {
   "category": "game_state",
@@ -8913,8 +8913,8 @@
  "0x00d8c9ec": {
   "category": "game_state",
   "name": "byte_D8C9EC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C9EC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C9EC; BSS 零初始化域; [#707] mov    ds:0xd8c9ec,al @0x0043341C (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c9f4": {
   "category": "game_state",
@@ -8931,20 +8931,20 @@
  "0x00d8c9fc": {
   "category": "game_state",
   "name": "byte_D8C9FC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C9FC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C9FC; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8c9fc,cl @0x00433431 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c9fd": {
   "category": "game_state",
   "name": "byte_D8C9FD",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C9FD; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C9FD; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8c9fd,cl @0x00433437 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8c9fe": {
   "category": "game_state",
   "name": "byte_D8C9FE",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C9FE; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8C9FE; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8c9fe,cl @0x0043343D (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8ca04": {
   "category": "game_state",
@@ -8961,32 +8961,32 @@
  "0x00d8ca0c": {
   "category": "game_state",
   "name": "byte_D8CA0C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CA0C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CA0C; BSS 零初始化域; [#707] mov    ds:0xd8ca0c,al @0x00433454 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8ca0d": {
   "category": "game_state",
   "name": "byte_D8CA0D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CA0D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CA0D; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8ca0d,cl @0x00433459 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8ca0e": {
   "category": "game_state",
   "name": "byte_D8CA0E",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CA0E; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CA0E; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8ca0e,cl @0x0043345F (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8ca0f": {
   "category": "game_state",
   "name": "byte_D8CA0F",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CA0F; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CA0F; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8ca0f,cl @0x00433465 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8ca10": {
   "category": "game_state",
   "name": "byte_D8CA10",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CA10; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CA10; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8ca10,cl @0x0043346B (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8ca14": {
   "category": "game_state",
@@ -9015,8 +9015,8 @@
  "0x00d8caac": {
   "category": "game_state",
   "name": "byte_D8CAAC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CAAC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CAAC; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8caac,dl @0x00433495 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cab4": {
   "category": "game_state",
@@ -9033,8 +9033,8 @@
  "0x00d8cabc": {
   "category": "game_state",
   "name": "byte_D8CABC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CABC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CABC; BSS 零初始化域; [#707] mov    ds:0xd8cabc,al @0x004334AB (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cac4": {
   "category": "game_state",
@@ -9051,8 +9051,8 @@
  "0x00d8cacc": {
   "category": "game_state",
   "name": "byte_D8CACC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CACC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CACC; BSS 零初始化域; [#707] mov    ds:0xd8cacc,al @0x004334C0 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cad4": {
   "category": "game_state",
@@ -9069,8 +9069,8 @@
  "0x00d8cadc": {
   "category": "game_state",
   "name": "byte_D8CADC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CADC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CADC; BSS 零初始化域; [#707] mov    ds:0xd8cadc,al @0x004334D5 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cae4": {
   "category": "game_state",
@@ -9111,8 +9111,8 @@
  "0x00d8cb0c": {
   "category": "game_state",
   "name": "byte_D8CB0C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CB0C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CB0C; BSS 零初始化域; [#707] mov    ds:0xd8cb0c,al @0x0043350C (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cb14": {
   "category": "game_state",
@@ -9129,8 +9129,8 @@
  "0x00d8cb1c": {
   "category": "game_state",
   "name": "byte_D8CB1C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CB1C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CB1C; BSS 零初始化域; [#707] mov    ds:0xd8cb1c,al @0x00433521 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cb24": {
   "category": "game_state",
@@ -9147,8 +9147,8 @@
  "0x00d8cb2c": {
   "category": "game_state",
   "name": "byte_D8CB2C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CB2C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CB2C; BSS 零初始化域; [#707] mov    ds:0xd8cb2c,al @0x00433536 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cb34": {
   "category": "game_state",
@@ -9165,8 +9165,8 @@
  "0x00d8cb3c": {
   "category": "game_state",
   "name": "byte_D8CB3C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CB3C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CB3C; BSS 零初始化域; [#707] mov    ds:0xd8cb3c,al @0x0043354B (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cb44": {
   "category": "game_state",
@@ -9183,8 +9183,8 @@
  "0x00d8cb4c": {
   "category": "game_state",
   "name": "byte_D8CB4C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CB4C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CB4C; BSS 零初始化域; [#707] mov    ds:0xd8cb4c,al @0x00433560 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cb54": {
   "category": "game_state",
@@ -9201,8 +9201,8 @@
  "0x00d8cb5c": {
   "category": "game_state",
   "name": "byte_D8CB5C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CB5C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CB5C; BSS 零初始化域; [#707] mov    ds:0xd8cb5c,al @0x00433575 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cb64": {
   "category": "game_state",
@@ -9255,8 +9255,8 @@
  "0x00d8cb9c": {
   "category": "game_state",
   "name": "byte_D8CB9C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CB9C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CB9C; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8cb9c,dl @0x004335BD (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cba4": {
   "category": "game_state",
@@ -9273,14 +9273,14 @@
  "0x00d8cbac": {
   "category": "game_state",
   "name": "byte_D8CBAC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBAC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBAC; BSS 零初始化域; [#707] mov    ds:0xd8cbac,al @0x004335D3 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cbad": {
   "category": "game_state",
   "name": "byte_D8CBAD",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBAD; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBAD; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8cbad,dl @0x004335D8 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cbb4": {
   "category": "game_state",
@@ -9297,20 +9297,20 @@
  "0x00d8cbbc": {
   "category": "game_state",
   "name": "byte_D8CBBC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBBC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBBC; BSS 零初始化域; [#707] mov    ds:0xd8cbbc,al @0x004335EF (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cbbd": {
   "category": "game_state",
   "name": "byte_D8CBBD",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBBD; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBBD; BSS 零初始化域; [#707] mov    ds:0xd8cbbd,al @0x004335F4 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cbbe": {
   "category": "game_state",
   "name": "byte_D8CBBE",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBBE; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBBE; BSS 零初始化域; [#707] mov    ds:0xd8cbbe,al @0x004335F9 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cbc4": {
   "category": "game_state",
@@ -9327,14 +9327,14 @@
  "0x00d8cbcc": {
   "category": "game_state",
   "name": "byte_D8CBCC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBCC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBCC; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8cbcc,cl @0x0043360F (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cbcd": {
   "category": "game_state",
   "name": "byte_D8CBCD",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBCD; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBCD; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8cbcd,cl @0x00433615 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cbd4": {
   "category": "game_state",
@@ -9351,26 +9351,26 @@
  "0x00d8cbdc": {
   "category": "game_state",
   "name": "byte_D8CBDC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBDC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBDC; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8cbdc,dl @0x0043362C (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cbdd": {
   "category": "game_state",
   "name": "byte_D8CBDD",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBDD; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBDD; BSS 零初始化域; [#707] mov    ds:0xd8cbdd,al @0x00433632 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cbde": {
   "category": "game_state",
   "name": "byte_D8CBDE",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBDE; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBDE; BSS 零初始化域; [#707] mov    ds:0xd8cbde,al @0x00433637 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cbdf": {
   "category": "game_state",
   "name": "byte_D8CBDF",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBDF; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBDF; BSS 零初始化域; [#707] mov    ds:0xd8cbdf,al @0x0043363C (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cbe4": {
   "category": "game_state",
@@ -9387,8 +9387,8 @@
  "0x00d8cbec": {
   "category": "game_state",
   "name": "byte_D8CBEC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBEC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBEC; BSS 零初始化域; [#707] mov    ds:0xd8cbec,al @0x00433652 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cbf4": {
   "category": "game_state",
@@ -9405,8 +9405,8 @@
  "0x00d8cbfc": {
   "category": "game_state",
   "name": "byte_D8CBFC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBFC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CBFC; BSS 零初始化域; [#707] mov    ds:0xd8cbfc,al @0x00433667 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cc04": {
   "category": "game_state",
@@ -9423,8 +9423,8 @@
  "0x00d8cc0c": {
   "category": "game_state",
   "name": "byte_D8CC0C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC0C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC0C; BSS 零初始化域; [#707] mov    ds:0xd8cc0c,al @0x0043367C (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cc14": {
   "category": "game_state",
@@ -9441,8 +9441,8 @@
  "0x00d8cc1c": {
   "category": "game_state",
   "name": "byte_D8CC1C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC1C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC1C; BSS 零初始化域; [#707] mov    ds:0xd8cc1c,al @0x00433691 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cc24": {
   "category": "game_state",
@@ -9459,8 +9459,8 @@
  "0x00d8cc2c": {
   "category": "game_state",
   "name": "byte_D8CC2C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC2C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC2C; BSS 零初始化域; [#707] mov    ds:0xd8cc2c,al @0x004336A6 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cc34": {
   "category": "game_state",
@@ -9477,14 +9477,14 @@
  "0x00d8cc3c": {
   "category": "game_state",
   "name": "byte_D8CC3C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC3C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC3C; BSS 零初始化域; [#707] mov    ds:0xd8cc3c,al @0x004336BB (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cc3d": {
   "category": "game_state",
   "name": "byte_D8CC3D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC3D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC3D; BSS 零初始化域; [#707] mov    ds:0xd8cc3d,al @0x004336C0 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cc44": {
   "category": "game_state",
@@ -9501,20 +9501,20 @@
  "0x00d8cc4c": {
   "category": "game_state",
   "name": "byte_D8CC4C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC4C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC4C; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8cc4c,dl @0x004336D6 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cc4d": {
   "category": "game_state",
   "name": "byte_D8CC4D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC4D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC4D; BSS 零初始化域; [#707] mov    ds:0xd8cc4d,al @0x004336DC (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cc4e": {
   "category": "game_state",
   "name": "byte_D8CC4E",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC4E; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC4E; BSS 零初始化域; [#707] mov    ds:0xd8cc4e,al @0x004336E1 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cc54": {
   "category": "game_state",
@@ -9531,14 +9531,14 @@
  "0x00d8cc5c": {
   "category": "game_state",
   "name": "byte_D8CC5C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC5C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC5C; BSS 零初始化域; [#707] mov    ds:0xd8cc5c,al @0x004336F7 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cc5d": {
   "category": "game_state",
   "name": "byte_D8CC5D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC5D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC5D; BSS 零初始化域; [#707] mov    ds:0xd8cc5d,al @0x004336FC (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cc64": {
   "category": "game_state",
@@ -9555,20 +9555,20 @@
  "0x00d8cc6c": {
   "category": "game_state",
   "name": "byte_D8CC6C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC6C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC6C; BSS 零初始化域; [#707] mov    ds:0xd8cc6c,al @0x00433712 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cc6d": {
   "category": "game_state",
   "name": "byte_D8CC6D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC6D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC6D; BSS 零初始化域; [#707] mov    ds:0xd8cc6d,al @0x00433717 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cc6e": {
   "category": "game_state",
   "name": "byte_D8CC6E",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC6E; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC6E; BSS 零初始化域; [#707] mov    ds:0xd8cc6e,al @0x0043371C (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cc74": {
   "category": "game_state",
@@ -9585,8 +9585,8 @@
  "0x00d8cc7c": {
   "category": "game_state",
   "name": "byte_D8CC7C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC7C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC7C; BSS 零初始化域; [#707] mov    ds:0xd8cc7c,al @0x00433732 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cc84": {
   "category": "game_state",
@@ -9603,14 +9603,14 @@
  "0x00d8cc8c": {
   "category": "game_state",
   "name": "byte_D8CC8C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC8C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC8C; BSS 零初始化域; [#707] mov    ds:0xd8cc8c,al @0x00433747 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cc8d": {
   "category": "game_state",
   "name": "byte_D8CC8D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC8D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CC8D; BSS 零初始化域; [#707] mov    ds:0xd8cc8d,al @0x0043374C (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cc94": {
   "category": "game_state",
@@ -9639,8 +9639,8 @@
  "0x00d8ccac": {
   "category": "game_state",
   "name": "byte_D8CCAC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CCAC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CCAC; BSS 零初始化域; [#707] mov    ds:0xd8ccac,al @0x00433773 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8ccb4": {
   "category": "game_state",
@@ -9657,14 +9657,14 @@
  "0x00d8ccbc": {
   "category": "game_state",
   "name": "byte_D8CCBC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CCBC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CCBC; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8ccbc,dl @0x00433788 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8ccbd": {
   "category": "game_state",
   "name": "byte_D8CCBD",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CCBD; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CCBD; BSS 零初始化域; [#707] mov    ds:0xd8ccbd,al @0x0043378E (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8ccc4": {
   "category": "game_state",
@@ -9693,8 +9693,8 @@
  "0x00d8ccdc": {
   "category": "game_state",
   "name": "byte_D8CCDC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CCDC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CCDC; BSS 零初始化域; [#707] mov    ds:0xd8ccdc,al @0x004337B5 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cce4": {
   "category": "game_state",
@@ -9711,8 +9711,8 @@
  "0x00d8ccec": {
   "category": "game_state",
   "name": "byte_D8CCEC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CCEC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CCEC; BSS 零初始化域; [#707] mov    ds:0xd8ccec,al @0x004337CA (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8ccf4": {
   "category": "game_state",
@@ -9729,8 +9729,8 @@
  "0x00d8ccfc": {
   "category": "game_state",
   "name": "byte_D8CCFC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CCFC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CCFC; BSS 零初始化域; [#707] mov    ds:0xd8ccfc,al @0x004337DF (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cd04": {
   "category": "game_state",
@@ -9747,8 +9747,8 @@
  "0x00d8cd0c": {
   "category": "game_state",
   "name": "byte_D8CD0C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD0C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD0C; BSS 零初始化域; [#707] mov    ds:0xd8cd0c,al @0x004337F4 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cd14": {
   "category": "game_state",
@@ -9765,26 +9765,26 @@
  "0x00d8cd1c": {
   "category": "game_state",
   "name": "byte_D8CD1C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD1C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD1C; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8cd1c,cl @0x00433809 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cd1d": {
   "category": "game_state",
   "name": "byte_D8CD1D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD1D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD1D; BSS 零初始化域; [#707] mov    ds:0xd8cd1d,al @0x0043380F (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cd1e": {
   "category": "game_state",
   "name": "byte_D8CD1E",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD1E; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD1E; BSS 零初始化域; [#707] mov    ds:0xd8cd1e,al @0x00433814 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cd1f": {
   "category": "game_state",
   "name": "byte_D8CD1F",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD1F; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD1F; BSS 零初始化域; [#707] mov    ds:0xd8cd1f,al @0x00433819 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cd24": {
   "category": "game_state",
@@ -9801,8 +9801,8 @@
  "0x00d8cd2c": {
   "category": "game_state",
   "name": "byte_D8CD2C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD2C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD2C; BSS 零初始化域; [#707] mov    ds:0xd8cd2c,al @0x0043382F (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cd34": {
   "category": "game_state",
@@ -9819,8 +9819,8 @@
  "0x00d8cd3c": {
   "category": "game_state",
   "name": "byte_D8CD3C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD3C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD3C; BSS 零初始化域; [#707] mov    ds:0xd8cd3c,al @0x00433844 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cd44": {
   "category": "game_state",
@@ -9837,20 +9837,20 @@
  "0x00d8cd4c": {
   "category": "game_state",
   "name": "byte_D8CD4C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD4C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD4C; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8cd4c,cl @0x00433859 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cd4d": {
   "category": "game_state",
   "name": "byte_D8CD4D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD4D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD4D; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8cd4d,cl @0x0043385F (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cd4e": {
   "category": "game_state",
   "name": "byte_D8CD4E",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD4E; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD4E; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8cd4e,cl @0x00433865 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cd54": {
   "category": "game_state",
@@ -9867,8 +9867,8 @@
  "0x00d8cd5c": {
   "category": "game_state",
   "name": "byte_D8CD5C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD5C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD5C; BSS 零初始化域; [#707] mov    ds:0xd8cd5c,al @0x0043387C (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cd64": {
   "category": "game_state",
@@ -9885,8 +9885,8 @@
  "0x00d8cd6c": {
   "category": "game_state",
   "name": "byte_D8CD6C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD6C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD6C; BSS 零初始化域; [#707] mov    ds:0xd8cd6c,al @0x00433891 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cd74": {
   "category": "game_state",
@@ -9903,14 +9903,14 @@
  "0x00d8cd7c": {
   "category": "game_state",
   "name": "byte_D8CD7C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD7C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD7C; BSS 零初始化域; [#707] mov    ds:0xd8cd7c,al @0x004338A6 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cd7d": {
   "category": "game_state",
   "name": "byte_D8CD7D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD7D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD7D; BSS 零初始化域; [#707] mov    ds:0xd8cd7d,al @0x004338AB (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cd84": {
   "category": "game_state",
@@ -9927,8 +9927,8 @@
  "0x00d8cd8c": {
   "category": "game_state",
   "name": "byte_D8CD8C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD8C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CD8C; BSS 零初始化域; [#707] mov    ds:0xd8cd8c,al @0x004338C1 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cd94": {
   "category": "game_state",
@@ -9957,8 +9957,8 @@
  "0x00d8cdac": {
   "category": "game_state",
   "name": "byte_D8CDAC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CDAC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CDAC; BSS 零初始化域; [#707] mov    ds:0xd8cdac,al @0x004338FE (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cdb4": {
   "category": "game_state",
@@ -9975,8 +9975,8 @@
  "0x00d8cdbc": {
   "category": "game_state",
   "name": "byte_D8CDBC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CDBC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CDBC; BSS 零初始化域; [#707] mov    ds:0xd8cdbc,al @0x00433913 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cdc4": {
   "category": "game_state",
@@ -9993,14 +9993,14 @@
  "0x00d8cdcc": {
   "category": "game_state",
   "name": "byte_D8CDCC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CDCC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CDCC; BSS 零初始化域; [#707] mov    ds:0xd8cdcc,al @0x00433928 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cdcd": {
   "category": "game_state",
   "name": "byte_D8CDCD",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CDCD; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CDCD; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8cdcd,dl @0x0043392D (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cdd4": {
   "category": "game_state",
@@ -10017,8 +10017,8 @@
  "0x00d8cddc": {
   "category": "game_state",
   "name": "byte_D8CDDC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CDDC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CDDC; BSS 零初始化域; [#707] mov    ds:0xd8cddc,al @0x00433944 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cde4": {
   "category": "game_state",
@@ -10035,8 +10035,8 @@
  "0x00d8cdec": {
   "category": "game_state",
   "name": "byte_D8CDEC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CDEC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CDEC; BSS 零初始化域; [#707] mov    ds:0xd8cdec,al @0x00433959 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8cdf4": {
   "category": "game_state",
@@ -10065,20 +10065,20 @@
  "0x00d8ce0c": {
   "category": "game_state",
   "name": "byte_D8CE0C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CE0C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CE0C; BSS 零初始化域; [#707] mov    ds:0xd8ce0c,al @0x00433978 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8ce0d": {
   "category": "game_state",
   "name": "byte_D8CE0D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CE0D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CE0D; BSS 零初始化域; [#707] mov    ds:0xd8ce0d,al @0x0043397D (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8ce0e": {
   "category": "game_state",
   "name": "byte_D8CE0E",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CE0E; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CE0E; BSS 零初始化域; [#707] mov    ds:0xd8ce0e,al @0x00433982 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8ce14": {
   "category": "game_state",
@@ -10095,8 +10095,8 @@
  "0x00d8ce1c": {
   "category": "game_state",
   "name": "byte_D8CE1C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CE1C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CE1C; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8ce1c,cl @0x00433998 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8ce24": {
   "category": "game_state",
@@ -10125,8 +10125,8 @@
  "0x00d8ce3c": {
   "category": "game_state",
   "name": "byte_D8CE3C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CE3C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CE3C; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8ce3c,dl @0x004339B8 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8ce44": {
   "category": "game_state",
@@ -10143,8 +10143,8 @@
  "0x00d8ce4c": {
   "category": "game_state",
   "name": "byte_D8CE4C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CE4C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8CE4C; BSS 零初始化域; [#707] mov    ds:0xd8ce4c,al @0x004339CE (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8ce54": {
   "category": "game_state",
@@ -10173,26 +10173,26 @@
  "0x00d8d0fc": {
   "category": "game_state",
   "name": "byte_D8D0FC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D0FC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D0FC; BSS 零初始化域; [#707] mov    ds:0xd8d0fc,al @0x00432BD7 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d0fd": {
   "category": "game_state",
   "name": "byte_D8D0FD",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D0FD; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D0FD; BSS 零初始化域; [#707] mov    ds:0xd8d0fd,al @0x00432BDC (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d0fe": {
   "category": "game_state",
   "name": "byte_D8D0FE",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D0FE; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D0FE; BSS 零初始化域; [#707] mov    ds:0xd8d0fe,al @0x00432BE1 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d0ff": {
   "category": "game_state",
   "name": "byte_D8D0FF",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D0FF; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D0FF; BSS 零初始化域; [#707] mov    ds:0xd8d0ff,al @0x00432BE6 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d104": {
   "category": "game_state",
@@ -10209,14 +10209,14 @@
  "0x00d8d10c": {
   "category": "game_state",
   "name": "byte_D8D10C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D10C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D10C; BSS 零初始化域; [#707] mov    ds:0xd8d10c,al @0x00432CF5 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d10d": {
   "category": "game_state",
   "name": "byte_D8D10D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D10D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D10D; BSS 零初始化域; [#707] mov    ds:0xd8d10d,al @0x00432CFA (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d114": {
   "category": "game_state",
@@ -10233,14 +10233,14 @@
  "0x00d8d11c": {
   "category": "game_state",
   "name": "byte_D8D11C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D11C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D11C; BSS 零初始化域; [#707] mov    ds:0xd8d11c,al @0x00432D10 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d11d": {
   "category": "game_state",
   "name": "byte_D8D11D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D11D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D11D; BSS 零初始化域; [#707] mov    ds:0xd8d11d,al @0x00432D15 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d124": {
   "category": "game_state",
@@ -10257,8 +10257,8 @@
  "0x00d8d12c": {
   "category": "game_state",
   "name": "byte_D8D12C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D12C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D12C; BSS 零初始化域; [#707] mov    ds:0xd8d12c,al @0x00432D2B (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d134": {
   "category": "game_state",
@@ -10275,14 +10275,14 @@
  "0x00d8d13c": {
   "category": "game_state",
   "name": "byte_D8D13C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D13C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D13C; BSS 零初始化域; [#707] mov    ds:0xd8d13c,al @0x00432D40 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d13d": {
   "category": "game_state",
   "name": "byte_D8D13D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D13D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D13D; BSS 零初始化域; [#707] mov    ds:0xd8d13d,al @0x00432D45 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d144": {
   "category": "game_state",
@@ -10299,14 +10299,14 @@
  "0x00d8d14c": {
   "category": "game_state",
   "name": "byte_D8D14C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D14C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D14C; BSS 零初始化域; [#707] mov    ds:0xd8d14c,al @0x00432D5B (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d14d": {
   "category": "game_state",
   "name": "byte_D8D14D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D14D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D14D; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8d14d,cl @0x00432D60 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d154": {
   "category": "game_state",
@@ -10323,14 +10323,14 @@
  "0x00d8d15c": {
   "category": "game_state",
   "name": "byte_D8D15C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D15C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D15C; BSS 零初始化域; [#707] mov    ds:0xd8d15c,al @0x00432D77 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d15d": {
   "category": "game_state",
   "name": "byte_D8D15D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D15D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D15D; BSS 零初始化域; [#707] mov    ds:0xd8d15d,al @0x00432D7C (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d164": {
   "category": "game_state",
@@ -10347,14 +10347,14 @@
  "0x00d8d16c": {
   "category": "game_state",
   "name": "byte_D8D16C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D16C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D16C; BSS 零初始化域; [#707] mov    ds:0xd8d16c,al @0x00432D92 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d16d": {
   "category": "game_state",
   "name": "byte_D8D16D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D16D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D16D; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8d16d,cl @0x00432D97 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d174": {
   "category": "game_state",
@@ -10371,14 +10371,14 @@
  "0x00d8d17c": {
   "category": "game_state",
   "name": "byte_D8D17C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D17C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D17C; BSS 零初始化域; [#707] mov    ds:0xd8d17c,al @0x00432DAE (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d17d": {
   "category": "game_state",
   "name": "byte_D8D17D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D17D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D17D; BSS 零初始化域; [#707] mov    ds:0xd8d17d,al @0x00432DB3 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d184": {
   "category": "game_state",
@@ -10395,14 +10395,14 @@
  "0x00d8d18c": {
   "category": "game_state",
   "name": "byte_D8D18C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D18C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D18C; BSS 零初始化域; [#707] mov    ds:0xd8d18c,al @0x00432DC9 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d18d": {
   "category": "game_state",
   "name": "byte_D8D18D",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D18D; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D18D; BSS 零初始化域; [#707] mov    ds:0xd8d18d,al @0x00432DCE (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d194": {
   "category": "game_state",
@@ -10443,26 +10443,26 @@
  "0x00d8d1bc": {
   "category": "game_state",
   "name": "byte_D8D1BC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D1BC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D1BC; BSS 零初始化域; [#707] mov    ds:0xd8d1bc,al @0x00432E0B (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d1bd": {
   "category": "game_state",
   "name": "byte_D8D1BD",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D1BD; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D1BD; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8d1bd,cl @0x00432E10 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d1be": {
   "category": "game_state",
   "name": "byte_D8D1BE",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D1BE; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D1BE; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8d1be,cl @0x00432E16 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d1bf": {
   "category": "game_state",
   "name": "byte_D8D1BF",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D1BF; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D1BF; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8d1bf,cl @0x00432E1C (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d1c4": {
   "category": "game_state",
@@ -10479,26 +10479,26 @@
  "0x00d8d1cc": {
   "category": "game_state",
   "name": "byte_D8D1CC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D1CC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D1CC; BSS 零初始化域; [#707] mov    ds:0xd8d1cc,al @0x00432E33 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d1cd": {
   "category": "game_state",
   "name": "byte_D8D1CD",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D1CD; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D1CD; BSS 零初始化域; [#707] mov    ds:0xd8d1cd,al @0x00432E38 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d1ce": {
   "category": "game_state",
   "name": "byte_D8D1CE",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D1CE; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D1CE; BSS 零初始化域; [#707] mov    ds:0xd8d1ce,al @0x00432E3D (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d1cf": {
   "category": "game_state",
   "name": "byte_D8D1CF",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D1CF; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D1CF; BSS 零初始化域; [#707] mov    ds:0xd8d1cf,al @0x00432E42 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d1d4": {
   "category": "game_state",
@@ -10515,8 +10515,8 @@
  "0x00d8d23c": {
   "category": "game_state",
   "name": "byte_D8D23C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D23C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D23C; BSS 零初始化域; [#707] mov    ds:0xd8d23c,al @0x00432C3D (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d244": {
   "category": "game_state",
@@ -10533,8 +10533,8 @@
  "0x00d8d40c": {
   "category": "game_state",
   "name": "byte_D8D40C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D40C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D40C; BSS 零初始化域; [#707] mov    ds:0xd8d40c,al @0x00432FDB (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d414": {
   "category": "game_state",
@@ -10551,8 +10551,8 @@
  "0x00d8d41c": {
   "category": "game_state",
   "name": "byte_D8D41C",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D41C; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8D41C; BSS 零初始化域; [#707] mov    ds:0xd8d41c,al @0x00432FF0 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8d424": {
   "category": "game_state",
@@ -10569,44 +10569,44 @@
  "0x00d8daec": {
   "category": "game_state",
   "name": "byte_D8DAEC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8DAEC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8DAEC; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8daec,cl @0x00432F67 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8daed": {
   "category": "game_state",
   "name": "byte_D8DAED",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8DAED; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8DAED; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8daed,cl @0x00432F6D (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8daee": {
   "category": "game_state",
   "name": "byte_D8DAEE",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8DAEE; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8DAEE; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8daee,cl @0x00432F73 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8daef": {
   "category": "game_state",
   "name": "byte_D8DAEF",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8DAEF; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8DAEF; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8daef,cl @0x00432F79 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8daf0": {
   "category": "game_state",
   "name": "byte_D8DAF0",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8DAF0; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8DAF0; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8daf0,cl @0x00432F7F (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8daf1": {
   "category": "game_state",
   "name": "byte_D8DAF1",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8DAF1; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8DAF1; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8daf1,cl @0x00432F85 (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8daf2": {
   "category": "game_state",
   "name": "byte_D8DAF2",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8DAF2; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_D8DAF2; BSS 零初始化域; [#707] mov    BYTE PTR ds:0xd8daf2,cl @0x00432F8B (InitSceOpcodeTable)",
+  "type": "unsigned char"
  },
  "0x00d8daf4": {
   "category": "game_state",
@@ -13109,8 +13109,8 @@
  "0x00de93a8": {
   "category": "game_state",
   "name": "byte_DE93A8",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_DE93A8; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_DE93A8; BSS 零初始化域; [#707] mov    ds:0xde93a8,al @0x004C6713 (CEffectSystem::Update(void))",
+  "type": "unsigned char"
  },
  "0x00de93a9": {
   "category": "game_state",
@@ -13480,8 +13480,8 @@
  "0x017a7bbc": {
   "category": "game_state",
   "name": "byte_17A7BBC",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_17A7BBC; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_17A7BBC; BSS 零初始化域; [#707] mov    BYTE PTR ds:0x17a7bbc,dl @0x004D15AB (CEffQuad::sub_4D1300)",
+  "type": "unsigned char"
  },
  "0x017a7bc0": {
   "category": "game_state",
@@ -13525,8 +13525,8 @@
  "0x017a7e84": {
   "category": "game_state",
   "name": "byte_17A7E84",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_17A7E84; BSS 零初始化域",
-  "type": "char"
+  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_17A7E84; BSS 零初始化域; [#707] mov    BYTE PTR ds:0x17a7e84,dl @0x004D4135 (CEffShock::sub_4D4110)",
+  "type": "unsigned char"
  },
  "0x017a7e88": {
   "category": "game_state",
@@ -13918,8 +13918,8 @@
  "0x017aa91c": {
   "category": "function_static",
   "name": "byte_17AA91C",
-  "source": "CRT init: converted from skip to int | categorize: G5 分类标注：static 块三元组命中（注册内入账）",
-  "type": "int"
+  "source": "CRT init: converted from skip to int | categorize: G5 分类标注：static 块三元组命中（注册内入账）; [#707] mov    BYTE PTR ds:0x17aa91c,dl @0x004FED06 (CCBStage::HandleKeyCtrl(int))",
+  "type": "unsigned char"
  },
  "0x017aa920": {
   "category": "const_data",
@@ -13949,8 +13949,8 @@
  "0x017aaa2c": {
   "category": "function_static",
   "name": "byte_17AAA2C",
-  "source": "CRT init: converted from skip to int | categorize: G5 分类标注：static 块三元组命中（注册内入账）",
-  "type": "int"
+  "source": "CRT init: converted from skip to int | categorize: G5 分类标注：static 块三元组命中（注册内入账）; [#707] mov    BYTE PTR ds:0x17aaa2c,dl @0x004FD3F6 (CCBStage::HasNormalAttackRole(int))",
+  "type": "unsigned char"
  },
  "0x017aad48": {
   "category": "game_state",
@@ -14087,20 +14087,20 @@
  "0x017ab9c4": {
   "category": "function_static",
   "name": "byte_17AB9C4",
-  "source": "CRT init: converted from skip to int | categorize: G5 分类标注：static 块三元组命中（注册内入账）",
-  "type": "int"
+  "source": "CRT init: converted from skip to int | categorize: G5 分类标注：static 块三元组命中（注册内入账）; [#707] mov    BYTE PTR ds:0x17ab9c4,dl @0x00509BB6 (CCBStage::RunActiveTask(gbMatrixStack *))",
+  "type": "unsigned char"
  },
  "0x017ab9c8": {
   "category": "const_data",
   "name": "dword_17AB9C8",
-  "source": "phantom_auto | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "int"
+  "source": "phantom_auto | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）; [#707] reads=1 writes=0; sample 509b07: 83 3d c8 b9 7a 01 01  cmp    DWORD PTR ds:0x17ab9c8,",
+  "type": "const int"
  },
  "0x017ab9cc": {
   "category": "const_data",
   "name": "dword_17AB9CC",
-  "source": "phantom_auto | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "int"
+  "source": "phantom_auto | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）; [#707] reads=1 writes=0; sample 509b10: 8b 15 cc b9 7a 01     mov    edx,DWORD PTR ds:0x17ab",
+  "type": "const int"
  },
  "0x017ab9d8": {
   "category": "game_state",
@@ -14372,8 +14372,8 @@
  "0x017afb04": {
   "category": "function_static",
   "name": "byte_17AFB04",
-  "source": "CRT init: converted from skip to int | categorize: G5 分类标注：static 块三元组命中（注册内入账）",
-  "type": "int"
+  "source": "CRT init: converted from skip to int | categorize: G5 分类标注：static 块三元组命中（注册内入账）; [#707] mov    BYTE PTR ds:0x17afb04,dl @0x005314F2 (Actor::UpdateFrame(float))",
+  "type": "unsigned char"
  },
  "0x017b02ec": {
   "category": "game_state",
@@ -14604,8 +14604,8 @@
  "0x01895328": {
   "evidence_level": "B-export",
   "name": "dword_1895328",
-  "source": "binary:.data @0x1895328 bytes=bss(no-file-bytes) refs=1 | IDA export type=int",
-  "type": "int"
+  "source": "binary:.data @0x1895328 bytes=bss(no-file-bytes) refs=1 | IDA export type=int; [#707] reads=3 writes=0; sample 552f29: 83 3d 28 53 89 01 00  cmp    DWORD PTR ds:0x1895328,",
+  "type": "const int"
  },
  "0x0189533c": {
   "category": "const_data",
@@ -14622,8 +14622,8 @@
  "0x018953b8": {
   "evidence_level": "B-export",
   "name": "dword_18953B8",
-  "source": "binary:.data @0x18953b8 bytes=bss(no-file-bytes) refs=1 | IDA export type=UINT",
-  "type": "UINT"
+  "source": "binary:.data @0x18953b8 bytes=bss(no-file-bytes) refs=1 | IDA export type=UINT; [#707] reads=6 writes=0; sample 5585a0: a1 b8 53 89 01        mov    eax,ds:0x18953b8",
+  "type": "const UINT"
  },
  "0x01895558": {
   "category": "game_state",
@@ -14642,7 +14642,7 @@
  "0x0189555c": {
   "category": "function_static",
   "name": "dword_189555C",
-  "source": "CRT init: converted from skip to int | categorize: G5 分类标注：static 块三元组命中（注册内入账）",
+  "source": "CRT init: converted from skip to int | categorize: G5 分类标注：static 块三元组命中（注册内入账）; [#707] reverted: C2166 at CEffectSystem.cpp:184 (indirect write missed by disasm scan); reads=2 writes=0; sample 4c5ebe: db 1d 5c 55 89 01     fistp  DWORD PTR ds:0x189555c",
   "type": "int"
  },
  "0x01895560": {
@@ -14684,8 +14684,8 @@
  "0x0189598c": {
   "category": "function_static",
   "name": "byte_189598C",
-  "source": "CRT init: converted from skip to int | categorize: G5 分类标注：static 块三元组命中（注册内入账）",
-  "type": "int"
+  "source": "CRT init: converted from skip to int | categorize: G5 分类标注：static 块三元组命中（注册内入账）; [#707] mov    BYTE PTR ds:0x189598c,dl @0x004A5A96 (RoleStatePanel::LayoutHandleNav(void))",
+  "type": "unsigned char"
  },
  "0x0189598d": {
   "category": "function_static",
@@ -14858,26 +14858,26 @@
  "0x17a8ef5": {
   "address": "0x17a8ef5",
   "name": "byte_17A8EF5",
-  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A8EF5（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "type": "BYTE"
+  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A8EF5（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）; [#707] mov    ds:0x17a8ef5,al @0x004DD6EA (CCBRoleState::StartLineupPhase(int))",
+  "type": "unsigned char"
  },
  "0x17a8ef6": {
   "address": "0x17a8ef6",
   "name": "byte_17A8EF6",
-  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A8EF6（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "type": "BYTE"
+  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A8EF6（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）; [#707] mov    BYTE PTR ds:0x17a8ef6,dl @0x004DD6D5 (CCBRoleState::StartLineupPhase(int))",
+  "type": "unsigned char"
  },
  "0x17a8ef7": {
   "address": "0x17a8ef7",
   "name": "byte_17A8EF7",
-  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A8EF7（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "type": "BYTE"
+  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A8EF7（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）; [#707] mov    BYTE PTR ds:0x17a8ef7,cl @0x004DD6C0 (CCBRoleState::StartLineupPhase(int))",
+  "type": "unsigned char"
  },
  "0x17a8ef8": {
   "address": "0x17a8ef8",
   "name": "byte_17A8EF8",
-  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A8EF8（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "type": "BYTE"
+  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A8EF8（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）; [#707] mov    ds:0x17a8ef8,al @0x004DD6AC (CCBRoleState::StartLineupPhase(int))",
+  "type": "unsigned char"
  },
  "0x17a9924": {
   "address": "0x17a9924",
@@ -14895,8 +14895,8 @@
  "0x17a9927": {
   "address": "0x17a9927",
   "name": "byte_17A9927",
-  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9927（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 3 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "type": "BYTE"
+  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9927（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 3 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）; [#707] mov    ds:0x17a9927,al @0x004E10AE (CCBUICtrl::DlgProcEditorMain(void))",
+  "type": "unsigned char"
  },
  "0x17a9930": {
   "address": "0x17a9930",
@@ -14907,20 +14907,20 @@
  "0x17a9931": {
   "address": "0x17a9931",
   "name": "byte_17A9931",
-  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9931（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "type": "BYTE"
+  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9931（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）; [#707] mov    BYTE PTR ds:0x17a9931,bl @0x004E06EA (CCBUICtrl::ResetAllSlots(void))",
+  "type": "unsigned char"
  },
  "0x17a9932": {
   "address": "0x17a9932",
   "name": "byte_17A9932",
-  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9932（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 2 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "type": "BYTE"
+  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9932（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 2 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）; [#707] mov    BYTE PTR ds:0x17a9932,bl @0x004E06DC (CCBUICtrl::ResetAllSlots(void))",
+  "type": "unsigned char"
  },
  "0x17a9933": {
   "address": "0x17a9933",
   "name": "byte_17A9933",
-  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9933（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 2 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "type": "BYTE"
+  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9933（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 2 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）; [#707] mov    BYTE PTR ds:0x17a9933,bl @0x004E0727 (CCBUICtrl::ResetAllSlots(void))",
+  "type": "unsigned char"
  },
  "0x17a9934": {
   "address": "0x17a9934",
@@ -14931,14 +14931,14 @@
  "0x17a9935": {
   "address": "0x17a9935",
   "name": "byte_17A9935",
-  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9935（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 2 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "type": "BYTE"
+  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9935（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 2 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）; [#707] mov    BYTE PTR ds:0x17a9935,bl @0x004E0844 (CCBUICtrl::UpdateAnimation(void))",
+  "type": "unsigned char"
  },
  "0x17a9936": {
   "address": "0x17a9936",
   "name": "byte_17A9936",
-  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9936（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 2 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "type": "BYTE"
+  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9936（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 2 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）; [#707] mov    BYTE PTR ds:0x17a9936,bl @0x004E0859 (CCBUICtrl::UpdateAnimation(void))",
+  "type": "unsigned char"
  },
  "0x17a9937": {
   "address": "0x17a9937",
@@ -14949,62 +14949,62 @@
  "0x17a9938": {
   "address": "0x17a9938",
   "name": "byte_17A9938",
-  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9938（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "type": "BYTE"
+  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9938（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）; [#707] mov    BYTE PTR ds:0x17a9938,bl @0x004E086E (CCBUICtrl::UpdateAnimation(void))",
+  "type": "unsigned char"
  },
  "0x17a9944": {
   "address": "0x17a9944",
   "name": "byte_17A9944",
-  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9944（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "type": "BYTE"
+  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9944（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）; [#707] mov    BYTE PTR ds:0x17a9944,bl @0x004E0898 (CCBUICtrl::UpdateAnimation(void))",
+  "type": "unsigned char"
  },
  "0x17a9945": {
   "address": "0x17a9945",
   "name": "byte_17A9945",
-  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9945（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "type": "BYTE"
+  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9945（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）; [#707] mov    BYTE PTR ds:0x17a9945,bl @0x004E08AD (CCBUICtrl::UpdateAnimation(void))",
+  "type": "unsigned char"
  },
  "0x17a9947": {
   "address": "0x17a9947",
   "name": "byte_17A9947",
-  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9947（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "type": "BYTE"
+  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9947（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）; [#707] mov    BYTE PTR ds:0x17a9947,bl @0x004E08EC (CCBUICtrl::UpdateAnimation(void))",
+  "type": "unsigned char"
  },
  "0x17a9948": {
   "address": "0x17a9948",
   "name": "byte_17A9948",
-  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9948（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "type": "BYTE"
+  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9948（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）; [#707] mov    BYTE PTR ds:0x17a9948,bl @0x004E08D7 (CCBUICtrl::UpdateAnimation(void))",
+  "type": "unsigned char"
  },
  "0x17a9949": {
   "address": "0x17a9949",
   "name": "byte_17A9949",
-  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9949（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "type": "BYTE"
+  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A9949（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）; [#707] mov    BYTE PTR ds:0x17a9949,bl @0x004E0916 (CCBUICtrl::UpdateAnimation(void))",
+  "type": "unsigned char"
  },
  "0x17a994a": {
   "address": "0x17a994a",
   "name": "byte_17A994A",
-  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A994A（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "type": "BYTE"
+  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A994A（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）; [#707] mov    BYTE PTR ds:0x17a994a,bl @0x004E0901 (CCBUICtrl::UpdateAnimation(void))",
+  "type": "unsigned char"
  },
  "0x17a994b": {
   "address": "0x17a994b",
   "name": "byte_17A994B",
-  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A994B（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "type": "BYTE"
+  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A994B（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）; [#707] mov    BYTE PTR ds:0x17a994b,bl @0x004E092B (CCBUICtrl::UpdateAnimation(void))",
+  "type": "unsigned char"
  },
  "0x17a994c": {
   "address": "0x17a994c",
   "name": "byte_17A994C",
-  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A994C（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "type": "BYTE"
+  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A994C（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）; [#707] mov    BYTE PTR ds:0x17a994c,bl @0x004E0940 (CCBUICtrl::UpdateAnimation(void))",
+  "type": "unsigned char"
  },
  "0x17a994d": {
   "address": "0x17a994d",
   "name": "byte_17A994D",
-  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A994D（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 2 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "type": "BYTE"
+  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A994D（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 2 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）; [#707] mov    BYTE PTR ds:0x17a994d,bl @0x004E0955 (CCBUICtrl::UpdateAnimation(void))",
+  "type": "unsigned char"
  },
  "0x17a994e": {
   "address": "0x17a994e",
@@ -15015,8 +15015,8 @@
  "0x17a994f": {
   "address": "0x17a994f",
   "name": "byte_17A994F",
-  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A994F（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "type": "BYTE"
+  "source": "[全局符号登记 2026-10-16] IDA 地址名 byte_17A994F（A 级：绝对地址+IDB 尺寸名 ⇒ BYTE）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）; [#707] mov    BYTE PTR ds:0x17a994f,0x1 @0x004E0DD8 (CCBUICtrl::DlgProcEditorMain(void))",
+  "type": "unsigned char"
  },
  "0x5d8e50": {
   "evidence_level": "A",
@@ -15417,8 +15417,8 @@
  },
  "0x0056aee8": {
   "name": "dword_56AEE8",
-  "type": "int",
-  "source": "[#689] pool-conflict migration (referenced global)"
+  "type": "const int",
+  "source": "[#689] pool-conflict migration (referenced global); [#707] reads=1 writes=0; sample 447ba5: a1 e8 ae 56 00        mov    eax,ds:0x56aee8"
  },
  "0x0056af80": {
   "name": "stru_56AF80",
@@ -15497,8 +15497,8 @@
  },
  "0x0056b77c": {
   "name": "dword_56B77C",
-  "type": "int",
-  "source": "[#689] pool-conflict migration (referenced global)"
+  "type": "const int",
+  "source": "[#689] pool-conflict migration (referenced global); [#707] reads=1 writes=0; sample 4722a4: 8b 0d 7c b7 56 00     mov    ecx,DWORD PTR ds:0x56b7"
  },
  "0x0056b884": {
   "name": "dword_56B884",
@@ -15617,18 +15617,18 @@
  },
  "0x005bc914": {
   "name": "off_5BC914",
-  "type": "DWORD",
-  "source": "[#689] pool-conflict migration (referenced global)"
+  "type": "const DWORD",
+  "source": "[#689] pool-conflict migration (referenced global); [#707] reads=1 writes=0; sample 47b901: 8b 15 14 c9 5b 00     mov    edx,DWORD PTR ds:0x5bc9"
  },
  "0x005bc940": {
   "name": "off_5BC940",
-  "type": "DWORD",
-  "source": "[#689] pool-conflict migration (referenced global)"
+  "type": "const DWORD",
+  "source": "[#689] pool-conflict migration (referenced global); [#707] reads=1 writes=0; sample 47ba3d: 8b 0d 40 c9 5b 00     mov    ecx,DWORD PTR ds:0x5bc9"
  },
  "0x005d41ac": {
   "name": "dword_5D41AC",
-  "type": "DWORD",
-  "source": "[#689] pool-conflict migration (referenced global)"
+  "type": "const DWORD",
+  "source": "[#689] pool-conflict migration (referenced global); [#707] reads=1 writes=0; sample 4ba5f2: a1 ac 41 5d 00        mov    eax,ds:0x5d41ac"
  },
  "0x005d87f8": {
   "name": "dword_5D87F8",
@@ -15677,8 +15677,8 @@
  },
  "0x005d8dc0": {
   "name": "dword_5D8DC0",
-  "type": "DWORD",
-  "source": "[#689] pool-conflict migration (referenced global)"
+  "type": "const DWORD",
+  "source": "[#689] pool-conflict migration (referenced global); [#707] reads=1 writes=0; sample 4fa760: a1 c0 8d 5d 00        mov    eax,ds:0x5d8dc0"
  },
  "0x005d8dc4": {
   "name": "dword_5D8DC4",
