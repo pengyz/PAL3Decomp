@@ -1123,8 +1123,8 @@
   "name": "off_59DC84",
   "name_note": "N28判定：语义候选 g_pUISoundPath（sub_44DFC0/Bink AudioSetPosition 两处），但 type=skip 不进 globals_map 改名链，改名会触发 name_drift；先保留原名，待类型修正后改名",
   "reason": "used as AudioSetPosition param; .rdata constant",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）",
-  "type": "void *"
+  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=6 writes=0; sample 44e038: 8b 0d 84 dc 59 00     mov    ecx,DWORD PTR ds:0x59dc",
+  "type": "void * const"
  },
  "0x0059dc90": {
   "category": "ptr_table",
@@ -1147,14 +1147,14 @@
  "0x0059dd10": {
   "category": "game_state",
   "name": "off_59DD10",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#705] reads=1 writes=0; sample 44c201: a1 10 dd 59 00        mov    eax,ds:0x59dd10",
+  "type": "const unsigned int"
  },
  "0x0059dd14": {
   "category": "game_state",
   "name": "off_59DD14",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#705] reads=1 writes=0; sample 44c254: 8b 15 14 dd 59 00     mov    edx,DWORD PTR ds:0x59dd",
+  "type": "const unsigned int"
  },
  "0x0059dd18": {
   "category": "pending",
@@ -1203,62 +1203,62 @@
  "0x0059ddb4": {
   "category": "ptr_table",
   "name": "off_59DDB4",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
-  "type": "int"
+  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 44c469: a1 b4 dd 59 00        mov    eax,ds:0x59ddb4",
+  "type": "const int"
  },
  "0x0059ddb8": {
   "category": "ptr_table",
   "name": "off_59DDB8",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
-  "type": "int"
+  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 44c4ab: a1 b8 dd 59 00        mov    eax,ds:0x59ddb8",
+  "type": "const int"
  },
  "0x0059ddbc": {
   "category": "ptr_table",
   "name": "off_59DDBC",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
-  "type": "int"
+  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 44c4f1: a1 bc dd 59 00        mov    eax,ds:0x59ddbc",
+  "type": "const int"
  },
  "0x0059ddc0": {
   "category": "ptr_table",
   "name": "off_59DDC0",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
-  "type": "int"
+  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 44c545: a1 c0 dd 59 00        mov    eax,ds:0x59ddc0",
+  "type": "const int"
  },
  "0x0059ddc4": {
   "category": "ptr_table",
   "name": "off_59DDC4",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
-  "type": "int"
+  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 44c577: a1 c4 dd 59 00        mov    eax,ds:0x59ddc4",
+  "type": "const int"
  },
  "0x0059ddc8": {
   "category": "ptr_table",
   "name": "off_59DDC8",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
-  "type": "int"
+  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 44c5bd: a1 c8 dd 59 00        mov    eax,ds:0x59ddc8",
+  "type": "const int"
  },
  "0x0059ddcc": {
   "category": "game_state",
   "name": "off_59DDCC",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#705] reads=1 writes=0; sample 44c361: 8b 15 cc dd 59 00     mov    edx,DWORD PTR ds:0x59dd",
+  "type": "const unsigned int"
  },
  "0x0059ddd0": {
   "category": "game_state",
   "name": "off_59DDD0",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#705] reads=1 writes=0; sample 44c3ec: a1 d0 dd 59 00        mov    eax,ds:0x59ddd0",
+  "type": "const unsigned int"
  },
  "0x0059ddd4": {
   "category": "game_state",
   "name": "off_59DDD4",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#705] reads=1 writes=0; sample 44c315: a1 d4 dd 59 00        mov    eax,ds:0x59ddd4",
+  "type": "const unsigned int"
  },
  "0x0059dddc": {
   "category": "game_state",
   "name": "off_59DDDC",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#705] reads=1 writes=0; sample 44c2bc: a1 dc dd 59 00        mov    eax,ds:0x59dddc",
+  "type": "const unsigned int"
  },
  "0x005a06b0": {
   "category": "string_literal",
@@ -1361,14 +1361,14 @@
  "0x005ac080": {
   "category": "game_state",
   "name": "off_5AC080",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#705] reads=1 writes=0; sample 453ff7: 8b 0d 80 c0 5a 00     mov    ecx,DWORD PTR ds:0x5ac0",
+  "type": "const unsigned int"
  },
  "0x005ac084": {
   "category": "ptr_table",
   "name": "off_5AC084",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
-  "type": "int"
+  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 4540a8: a1 84 c0 5a 00        mov    eax,ds:0x5ac084",
+  "type": "const int"
  },
  "0x005ac088": {
   "category": "ptr_table",
@@ -1393,8 +1393,8 @@
  "0x005ac09c": {
   "category": "game_state",
   "name": "off_5AC09C",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#705] reads=1 writes=0; sample 45447b: a1 9c c0 5a 00        mov    eax,ds:0x5ac09c",
+  "type": "const unsigned int"
  },
  "0x005ac0a0": {
   "category": "ptr_table",
@@ -1440,8 +1440,8 @@
   "category": "forced_migration",
   "name": "off_5AE380",
   "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）",
-  "type": "void *"
+  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=2 writes=0; sample 455e3d: 8b 0d 80 e3 5a 00     mov    ecx,DWORD PTR ds:0x5ae3",
+  "type": "void * const"
  },
  "0x005ae388": {
   "category": "ptr_table",
@@ -1453,21 +1453,21 @@
  "0x005ae38c": {
   "category": "forced_migration",
   "name": "off_5AE38C",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）",
-  "type": "void *"
+  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=2 writes=0; sample 455a9a: 8b 0d 8c e3 5a 00     mov    ecx,DWORD PTR ds:0x5ae3",
+  "type": "void * const"
  },
  "0x005ae3a8": {
   "category": "forced_migration",
   "name": "off_5AE3A8",
   "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）",
-  "type": "void *"
+  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=2 writes=0; sample 455b0f: a1 a8 e3 5a 00        mov    eax,ds:0x5ae3a8",
+  "type": "void * const"
  },
  "0x005ae3c4": {
   "category": "forced_migration",
   "name": "off_5AE3C4",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）",
-  "type": "void *"
+  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=1 writes=0; sample 45655d: 8b 0d c4 e3 5a 00     mov    ecx,DWORD PTR ds:0x5ae3",
+  "type": "void * const"
  },
  "0x005b087c": {
   "category": "game_state",
@@ -1500,14 +1500,14 @@
  "0x005b0da4": {
   "category": "ptr_table",
   "name": "off_5B0DA4",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
-  "type": "int"
+  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 4570d9: a1 a4 0d 5b 00        mov    eax,ds:0x5b0da4",
+  "type": "const int"
  },
  "0x005b0e28": {
   "category": "game_state",
   "name": "off_5B0E28",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#705] reads=1 writes=0; sample 456c78: 8b 0d 28 0e 5b 00     mov    ecx,DWORD PTR ds:0x5b0e",
+  "type": "const unsigned int"
  },
  "0x005b0e2c": {
   "category": "ptr_table",
@@ -1549,8 +1549,8 @@
  "0x005b1604": {
   "category": "ptr_table",
   "name": "off_5B1604",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
-  "type": "int"
+  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 456dd7: a1 04 16 5b 00        mov    eax,ds:0x5b1604",
+  "type": "const int"
  },
  "0x005b1a26": {
   "category": "const_data",
@@ -1584,8 +1584,8 @@
   "name": "off_5B46C0",
   "orig_type": "char *[]",
   "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）",
-  "type": "void *"
+  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=2 writes=0; sample 46bd9f: 8b 15 c0 46 5b 00     mov    edx,DWORD PTR ds:0x5b46",
+  "type": "void * const"
  },
  "0x005b46c4": {
   "category": "ptr_table",
@@ -1619,8 +1619,8 @@
   "name_note": "[ptr_table复活 20261123] 语料直接索引渲染 off_X[0](指针读, 单消费单元PropUI)+原type=skip(G4零写点=未定型非非表)——orig_type=char * *复活(W3路径): [0]=读首指针=表语义ABI真值; category=ptr_table开类型覆盖门(R93)",
   "orig_type": "char * *",
   "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）",
-  "type": "void *"
+  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=2 writes=0; sample 46fe2a: a1 5c 76 5b 00        mov    eax,ds:0x5b765c",
+  "type": "void * const"
  },
  "0x005b7660": {
   "category": "ptr_table",
@@ -1640,15 +1640,15 @@
   "name": "off_5B9DF0",
   "orig_type": "char *[]",
   "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）",
-  "type": "void *"
+  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=2 writes=0; sample 476673: a1 f0 9d 5b 00        mov    eax,ds:0x5b9df0",
+  "type": "void * const"
  },
  "0x005b9df4": {
   "category": "forced_migration",
   "name": "off_5B9DF4",
   "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）",
-  "type": "void *"
+  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=2 writes=0; sample 476697: 8b 0d f4 9d 5b 00     mov    ecx,DWORD PTR ds:0x5b9d",
+  "type": "void * const"
  },
  "0x005bc4a4": {
   "category": "ptr_table",
@@ -1718,8 +1718,8 @@
   "name_note": "[ptr_table复活 20261123] 语料直接索引渲染 off_X[0](指针读, 单消费单元StateUI)+原type=skip(G4零写点=未定型非非表)——orig_type=char * *复活(W3路径): [0]=读首指针=表语义ABI真值; category=ptr_table开类型覆盖门(R93)",
   "orig_type": "char * *",
   "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）",
-  "type": "void *"
+  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=1 writes=0; sample 4860fe: 8b 0d c4 5e 5c 00     mov    ecx,DWORD PTR ds:0x5c5e",
+  "type": "void * const"
  },
  "0x005c5ec8": {
   "category": "ptr_table",
@@ -1730,14 +1730,14 @@
  "0x005c641c": {
   "category": "game_state",
   "name": "off_5C641C",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#705] reads=1 writes=0; sample 4838eb: 8b 0d 1c 64 5c 00     mov    ecx,DWORD PTR ds:0x5c64",
+  "type": "const unsigned int"
  },
  "0x005c6420": {
   "category": "game_state",
   "name": "off_5C6420",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#705] reads=1 writes=0; sample 4839e2: 8b 15 20 64 5c 00     mov    edx,DWORD PTR ds:0x5c64",
+  "type": "const unsigned int"
  },
  "0x005c775c": {
   "category": "ptr_table",
@@ -1757,8 +1757,8 @@
   "category": "forced_migration",
   "name": "off_5C7764",
   "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）",
-  "type": "void *"
+  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=1 writes=0; sample 48c6c7: 8b 15 64 77 5c 00     mov    edx,DWORD PTR ds:0x5c77",
+  "type": "void * const"
  },
  "0x005c7768": {
   "category": "const_data",
@@ -1770,14 +1770,14 @@
  "0x005c7770": {
   "category": "ptr_table",
   "name": "off_5C7770",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
-  "type": "int"
+  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 48f2c9: a1 70 77 5c 00        mov    eax,ds:0x5c7770",
+  "type": "const int"
  },
  "0x005c7774": {
   "category": "ptr_table",
   "name": "off_5C7774",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
-  "type": "int"
+  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 48f300: 8b 0d 74 77 5c 00     mov    ecx,DWORD PTR ds:0x5c77",
+  "type": "const int"
  },
  "0x005c778c": {
   "category": "ptr_table",
@@ -1804,16 +1804,16 @@
  "0x005c9370": {
   "evidence_level": "B-export",
   "name": "off_5C9370",
-  "source": "binary:.data @0x5c9370 bytes=443758003c375800 refs=1 | IDA export type=void *",
-  "type": "void *"
+  "source": "binary:.data @0x5c9370 bytes=443758003c375800 refs=1 | IDA export type=void *; [#705] reads=1 writes=0; sample 4948aa: a1 70 93 5c 00        mov    eax,ds:0x5c9370",
+  "type": "void * const"
  },
  "0x005c9378": {
   "category": "forced_migration",
   "name": "off_5C9378",
   "orig_type": "char *[]",
   "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）",
-  "type": "void *"
+  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=1 writes=0; sample 498653: a1 78 93 5c 00        mov    eax,ds:0x5c9378",
+  "type": "void * const"
  },
  "0x005cadc4": {
   "category": "ptr_table",
@@ -1933,8 +1933,8 @@
  "0x005d11c4": {
   "category": "forced_migration",
   "name": "off_5D11C4",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）",
-  "type": "void *"
+  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=2 writes=0; sample 4b1f1a: 8b 0d c4 11 5d 00     mov    ecx,DWORD PTR ds:0x5d11",
+  "type": "void * const"
  },
  "0x005d11e0": {
   "category": "ptr_table",
@@ -3100,8 +3100,8 @@
  "0x005e2bc4": {
   "category": "game_state",
   "name": "off_5E2BC4",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
+  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#705] reads=1 writes=0; sample 523c3f: a1 c4 2b 5e 00        mov    eax,ds:0x5e2bc4",
+  "type": "const unsigned int"
  },
  "0x005e524c": {
   "category": "ptr_table",
@@ -3112,15 +3112,15 @@
  "0x005e525c": {
   "category": "ptr_table",
   "name": "off_5E525C",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
-  "type": "int"
+  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 524ab1: a1 5c 52 5e 00        mov    eax,ds:0x5e525c",
+  "type": "const int"
  },
  "0x005e7ecc": {
   "category": "forced_migration",
   "name": "off_5E7ECC",
   "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）",
-  "type": "void *"
+  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=4 writes=0; sample 526b22: a1 cc 7e 5e 00        mov    eax,ds:0x5e7ecc",
+  "type": "void * const"
  },
  "0x005e7ed8": {
   "category": "forced_migration",
@@ -3128,21 +3128,21 @@
   "name_note": "[ptr_table复活 20261123] 语料直接索引渲染 off_X[0](指针读, 单消费单元SkillUI_OnMessage)+原type=skip(G4零写点=未定型非非表)——orig_type=char * *复活(W3路径): [0]=读首指针=表语义ABI真值; category=ptr_table开类型覆盖门(R93)",
   "orig_type": "char * *",
   "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）",
-  "type": "void *"
+  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=2 writes=0; sample 526c23: 8b 15 d8 7e 5e 00     mov    edx,DWORD PTR ds:0x5e7e",
+  "type": "void * const"
  },
  "0x005e7f20": {
   "category": "forced_migration",
   "name": "off_5E7F20",
   "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）",
-  "type": "void *"
+  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=1 writes=0; sample 5274ef: a1 20 7f 5e 00        mov    eax,ds:0x5e7f20",
+  "type": "void * const"
  },
  "0x005e7f24": {
   "category": "forced_migration",
   "name": "off_5E7F24",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）",
-  "type": "void *"
+  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=1 writes=0; sample 5275e1: 8b 0d 24 7f 5e 00     mov    ecx,DWORD PTR ds:0x5e7f",
+  "type": "void * const"
  },
  "0x005e92a0": {
   "category": "ptr_table",
@@ -3175,8 +3175,8 @@
  "0x005efab4": {
   "category": "forced_migration",
   "name": "off_5EFAB4",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）",
-  "type": "void *"
+  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=1 writes=0; sample 52b817: 8b 0d b4 fa 5e 00     mov    ecx,DWORD PTR ds:0x5efa",
+  "type": "void * const"
  },
  "0x005eff48": {
   "category": "ptr_table",
@@ -3195,8 +3195,8 @@
  "0x005eff90": {
   "category": "ptr_table",
   "name": "off_5EFF90",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
-  "type": "int"
+  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 52d492: 8b 15 90 ff 5e 00     mov    edx,DWORD PTR ds:0x5eff",
+  "type": "const int"
  },
  "0x005eff98": {
   "category": "ptr_table",
