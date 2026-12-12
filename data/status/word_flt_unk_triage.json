@@ -2,52 +2,54 @@
  "_meta": {
   "population": 257,
   "counts": {
-   "scalar_real": 214,
+   "scalar_write_only": 165,
+   "scalar_read_only": 49,
    "string_or_pad": 40,
    "member_view": 3
   },
   "command": "grep -oE '\\b(?:word|flt|unk)_[A-Za-z0-9_]+' pal3/src/globals.h | sort -u | wc -l",
   "scan": "_disasm_cache direct absolute operands; scalar_real requires >=1 read + >=1 write; no pair -> string_or_pad (explicitly unproven); parent from annotations type arrays",
-  "note": "read-only"
+  "note": "read-only",
+  "decision": "lead #692 thread seq4: split scalar_read_only/scalar_write_only"
  },
  "rows": [
   {
    "name": "flt_17A8E68",
    "va": "0x017A8E68",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
-    "reads": 1,
-    "writes": 0,
-    "read_site": "0x004DB2A8",
-    "read_bytes": "d9 1d 68 8e 7a 01",
-    "read_instruction": "fstp   DWORD PTR ds:0x17a8e68",
-    "write_site": null,
-    "write_bytes": null,
-    "write_instruction": null
+    "reads": 0,
+    "writes": 1,
+    "read_site": null,
+    "read_bytes": null,
+    "read_instruction": null,
+    "write_site": "0x004DB2A8",
+    "write_bytes": "d9 1d 68 8e 7a 01",
+    "write_instruction": "fstp   DWORD PTR ds:0x17a8e68"
    }
   },
   {
    "name": "flt_17AD598",
    "va": "0x017AD598",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
-    "reads": 1,
-    "writes": 0,
-    "read_site": "0x0051D708",
-    "read_bytes": "d9 1d 98 d5 7a 01",
-    "read_instruction": "fstp   DWORD PTR ds:0x17ad598",
-    "write_site": null,
-    "write_bytes": null,
-    "write_instruction": null
+    "reads": 0,
+    "writes": 1,
+    "read_site": null,
+    "read_bytes": null,
+    "read_instruction": null,
+    "write_site": "0x0051D708",
+    "write_bytes": "d9 1d 98 d5 7a 01",
+    "write_instruction": "fstp   DWORD PTR ds:0x17ad598"
    }
   },
   {
    "name": "flt_56A610",
    "va": "0x0056A610",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 226,
     "writes": 0,
@@ -63,7 +65,7 @@
    "name": "flt_56A63C",
    "va": "0x0056A63C",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 279,
     "writes": 0,
@@ -79,7 +81,7 @@
    "name": "flt_56A644",
    "va": "0x0056A644",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 390,
     "writes": 0,
@@ -95,7 +97,7 @@
    "name": "flt_56A648",
    "va": "0x0056A648",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 13,
     "writes": 0,
@@ -111,7 +113,7 @@
    "name": "flt_56A64C",
    "va": "0x0056A64C",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 20,
     "writes": 0,
@@ -127,7 +129,7 @@
    "name": "flt_56A658",
    "va": "0x0056A658",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 20,
     "writes": 0,
@@ -143,7 +145,7 @@
    "name": "flt_56A65C",
    "va": "0x0056A65C",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 3,
     "writes": 0,
@@ -159,7 +161,7 @@
    "name": "flt_56A668",
    "va": "0x0056A668",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 2,
     "writes": 0,
@@ -175,7 +177,7 @@
    "name": "flt_56A6C0",
    "va": "0x0056A6C0",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 13,
     "writes": 0,
@@ -191,7 +193,7 @@
    "name": "flt_56A6C8",
    "va": "0x0056A6C8",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 21,
     "writes": 0,
@@ -207,7 +209,7 @@
    "name": "flt_56A744",
    "va": "0x0056A744",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 20,
     "writes": 0,
@@ -223,7 +225,7 @@
    "name": "flt_56A768",
    "va": "0x0056A768",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 16,
     "writes": 0,
@@ -239,7 +241,7 @@
    "name": "flt_56A774",
    "va": "0x0056A774",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 23,
     "writes": 0,
@@ -255,7 +257,7 @@
    "name": "flt_56A77C",
    "va": "0x0056A77C",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 15,
     "writes": 0,
@@ -271,7 +273,7 @@
    "name": "flt_56A984",
    "va": "0x0056A984",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 31,
     "writes": 0,
@@ -287,7 +289,7 @@
    "name": "flt_56A99C",
    "va": "0x0056A99C",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 9,
     "writes": 0,
@@ -303,7 +305,7 @@
    "name": "flt_56A9D0",
    "va": "0x0056A9D0",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 1,
     "writes": 0,
@@ -319,7 +321,7 @@
    "name": "flt_56A9D4",
    "va": "0x0056A9D4",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 3,
     "writes": 0,
@@ -335,7 +337,7 @@
    "name": "flt_56A9F0",
    "va": "0x0056A9F0",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 27,
     "writes": 0,
@@ -351,7 +353,7 @@
    "name": "flt_56A9F4",
    "va": "0x0056A9F4",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 7,
     "writes": 0,
@@ -367,7 +369,7 @@
    "name": "flt_56A9F8",
    "va": "0x0056A9F8",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 7,
     "writes": 0,
@@ -383,7 +385,7 @@
    "name": "flt_56A9FC",
    "va": "0x0056A9FC",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 5,
     "writes": 0,
@@ -399,7 +401,7 @@
    "name": "flt_56AA00",
    "va": "0x0056AA00",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 1,
     "writes": 0,
@@ -415,7 +417,7 @@
    "name": "flt_56AA04",
    "va": "0x0056AA04",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 3,
     "writes": 0,
@@ -431,7 +433,7 @@
    "name": "flt_56AA08",
    "va": "0x0056AA08",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 10,
     "writes": 0,
@@ -447,7 +449,7 @@
    "name": "flt_56AA24",
    "va": "0x0056AA24",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 5,
     "writes": 0,
@@ -463,7 +465,7 @@
    "name": "flt_56AA3C",
    "va": "0x0056AA3C",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 19,
     "writes": 0,
@@ -479,7 +481,7 @@
    "name": "flt_56AA54",
    "va": "0x0056AA54",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 14,
     "writes": 0,
@@ -495,7 +497,7 @@
    "name": "flt_56AA5C",
    "va": "0x0056AA5C",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 28,
     "writes": 0,
@@ -511,7 +513,7 @@
    "name": "flt_56AB10",
    "va": "0x0056AB10",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 14,
     "writes": 0,
@@ -527,7 +529,7 @@
    "name": "flt_56AB20",
    "va": "0x0056AB20",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 4,
     "writes": 0,
@@ -543,7 +545,7 @@
    "name": "flt_56AB24",
    "va": "0x0056AB24",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 6,
     "writes": 0,
@@ -559,7 +561,7 @@
    "name": "flt_56AB40",
    "va": "0x0056AB40",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 10,
     "writes": 0,
@@ -575,7 +577,7 @@
    "name": "flt_56AB44",
    "va": "0x0056AB44",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 5,
     "writes": 0,
@@ -591,7 +593,7 @@
    "name": "flt_56AB48",
    "va": "0x0056AB48",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 1,
     "writes": 0,
@@ -607,7 +609,7 @@
    "name": "flt_56AB4C",
    "va": "0x0056AB4C",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 3,
     "writes": 0,
@@ -623,7 +625,7 @@
    "name": "flt_56B5E8",
    "va": "0x0056B5E8",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 15,
     "writes": 0,
@@ -639,7 +641,7 @@
    "name": "flt_5F4B9C",
    "va": "0x005F4B9C",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 2,
     "writes": 0,
@@ -655,7 +657,7 @@
    "name": "flt_5FC3A8",
    "va": "0x005FC3A8",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 1,
     "writes": 0,
@@ -671,7 +673,7 @@
    "name": "flt_C08164",
    "va": "0x00C08164",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 1,
     "writes": 0,
@@ -687,7 +689,7 @@
    "name": "flt_C08168",
    "va": "0x00C08168",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 1,
     "writes": 0,
@@ -703,7 +705,7 @@
    "name": "flt_C0816C",
    "va": "0x00C0816C",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 1,
     "writes": 0,
@@ -719,7 +721,7 @@
    "name": "flt_C08174",
    "va": "0x00C08174",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 2,
     "writes": 0,
@@ -735,7 +737,7 @@
    "name": "flt_C08178",
    "va": "0x00C08178",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 2,
     "writes": 0,
@@ -751,7 +753,7 @@
    "name": "flt_C0817C",
    "va": "0x00C0817C",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 2,
     "writes": 0,
@@ -767,7 +769,7 @@
    "name": "flt_C08180",
    "va": "0x00C08180",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 1,
     "writes": 0,
@@ -783,7 +785,7 @@
    "name": "flt_C08184",
    "va": "0x00C08184",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 1,
     "writes": 0,
@@ -799,7 +801,7 @@
    "name": "flt_C08188",
    "va": "0x00C08188",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 1,
     "writes": 0,
@@ -815,7 +817,7 @@
    "name": "flt_C08204",
    "va": "0x00C08204",
    "prefix": "flt",
-   "class": "scalar_real",
+   "class": "scalar_read_only",
    "evidence": {
     "reads": 1,
     "writes": 0,
@@ -1356,7 +1358,7 @@
    "name": "word_D8C484",
    "va": "0x00D8C484",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1372,7 +1374,7 @@
    "name": "word_D8C494",
    "va": "0x00D8C494",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1388,7 +1390,7 @@
    "name": "word_D8C4A4",
    "va": "0x00D8C4A4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1404,7 +1406,7 @@
    "name": "word_D8C4B4",
    "va": "0x00D8C4B4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1420,7 +1422,7 @@
    "name": "word_D8C4C4",
    "va": "0x00D8C4C4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1436,7 +1438,7 @@
    "name": "word_D8C4D4",
    "va": "0x00D8C4D4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1452,7 +1454,7 @@
    "name": "word_D8C4E4",
    "va": "0x00D8C4E4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1468,7 +1470,7 @@
    "name": "word_D8C4F4",
    "va": "0x00D8C4F4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1484,7 +1486,7 @@
    "name": "word_D8C504",
    "va": "0x00D8C504",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1500,7 +1502,7 @@
    "name": "word_D8C514",
    "va": "0x00D8C514",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1516,7 +1518,7 @@
    "name": "word_D8C524",
    "va": "0x00D8C524",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1532,7 +1534,7 @@
    "name": "word_D8C534",
    "va": "0x00D8C534",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1548,7 +1550,7 @@
    "name": "word_D8C544",
    "va": "0x00D8C544",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1564,7 +1566,7 @@
    "name": "word_D8C554",
    "va": "0x00D8C554",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1580,7 +1582,7 @@
    "name": "word_D8C564",
    "va": "0x00D8C564",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1596,7 +1598,7 @@
    "name": "word_D8C574",
    "va": "0x00D8C574",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1612,7 +1614,7 @@
    "name": "word_D8C584",
    "va": "0x00D8C584",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1628,7 +1630,7 @@
    "name": "word_D8C594",
    "va": "0x00D8C594",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1644,7 +1646,7 @@
    "name": "word_D8C5A4",
    "va": "0x00D8C5A4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1660,7 +1662,7 @@
    "name": "word_D8C5B4",
    "va": "0x00D8C5B4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1676,7 +1678,7 @@
    "name": "word_D8C5C4",
    "va": "0x00D8C5C4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1692,7 +1694,7 @@
    "name": "word_D8C5D4",
    "va": "0x00D8C5D4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1708,7 +1710,7 @@
    "name": "word_D8C5E4",
    "va": "0x00D8C5E4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1724,7 +1726,7 @@
    "name": "word_D8C5F4",
    "va": "0x00D8C5F4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1740,7 +1742,7 @@
    "name": "word_D8C604",
    "va": "0x00D8C604",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1756,7 +1758,7 @@
    "name": "word_D8C614",
    "va": "0x00D8C614",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1772,7 +1774,7 @@
    "name": "word_D8C624",
    "va": "0x00D8C624",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1788,7 +1790,7 @@
    "name": "word_D8C634",
    "va": "0x00D8C634",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1804,7 +1806,7 @@
    "name": "word_D8C644",
    "va": "0x00D8C644",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1820,7 +1822,7 @@
    "name": "word_D8C654",
    "va": "0x00D8C654",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1836,7 +1838,7 @@
    "name": "word_D8C664",
    "va": "0x00D8C664",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1852,7 +1854,7 @@
    "name": "word_D8C674",
    "va": "0x00D8C674",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1868,7 +1870,7 @@
    "name": "word_D8C684",
    "va": "0x00D8C684",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1884,7 +1886,7 @@
    "name": "word_D8C694",
    "va": "0x00D8C694",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1900,7 +1902,7 @@
    "name": "word_D8C6A4",
    "va": "0x00D8C6A4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1916,7 +1918,7 @@
    "name": "word_D8C6B4",
    "va": "0x00D8C6B4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1932,7 +1934,7 @@
    "name": "word_D8C6C4",
    "va": "0x00D8C6C4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1948,7 +1950,7 @@
    "name": "word_D8C6D4",
    "va": "0x00D8C6D4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1964,7 +1966,7 @@
    "name": "word_D8C6E4",
    "va": "0x00D8C6E4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1980,7 +1982,7 @@
    "name": "word_D8C6F4",
    "va": "0x00D8C6F4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -1996,7 +1998,7 @@
    "name": "word_D8C704",
    "va": "0x00D8C704",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2012,7 +2014,7 @@
    "name": "word_D8C714",
    "va": "0x00D8C714",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2028,7 +2030,7 @@
    "name": "word_D8C724",
    "va": "0x00D8C724",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2044,7 +2046,7 @@
    "name": "word_D8C734",
    "va": "0x00D8C734",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2060,7 +2062,7 @@
    "name": "word_D8C744",
    "va": "0x00D8C744",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2076,7 +2078,7 @@
    "name": "word_D8C754",
    "va": "0x00D8C754",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2092,7 +2094,7 @@
    "name": "word_D8C764",
    "va": "0x00D8C764",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2108,7 +2110,7 @@
    "name": "word_D8C774",
    "va": "0x00D8C774",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2124,7 +2126,7 @@
    "name": "word_D8C784",
    "va": "0x00D8C784",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2140,7 +2142,7 @@
    "name": "word_D8C794",
    "va": "0x00D8C794",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2156,7 +2158,7 @@
    "name": "word_D8C7A4",
    "va": "0x00D8C7A4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2172,7 +2174,7 @@
    "name": "word_D8C7B4",
    "va": "0x00D8C7B4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2188,7 +2190,7 @@
    "name": "word_D8C7C4",
    "va": "0x00D8C7C4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2204,7 +2206,7 @@
    "name": "word_D8C7D4",
    "va": "0x00D8C7D4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2220,7 +2222,7 @@
    "name": "word_D8C834",
    "va": "0x00D8C834",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2236,7 +2238,7 @@
    "name": "word_D8C844",
    "va": "0x00D8C844",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2252,7 +2254,7 @@
    "name": "word_D8C854",
    "va": "0x00D8C854",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2268,7 +2270,7 @@
    "name": "word_D8C864",
    "va": "0x00D8C864",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2284,7 +2286,7 @@
    "name": "word_D8C874",
    "va": "0x00D8C874",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2300,7 +2302,7 @@
    "name": "word_D8C884",
    "va": "0x00D8C884",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2316,7 +2318,7 @@
    "name": "word_D8C894",
    "va": "0x00D8C894",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2332,7 +2334,7 @@
    "name": "word_D8C8A4",
    "va": "0x00D8C8A4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2348,7 +2350,7 @@
    "name": "word_D8C8B4",
    "va": "0x00D8C8B4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2364,7 +2366,7 @@
    "name": "word_D8C8C4",
    "va": "0x00D8C8C4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2380,7 +2382,7 @@
    "name": "word_D8C8D4",
    "va": "0x00D8C8D4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2396,7 +2398,7 @@
    "name": "word_D8C8E4",
    "va": "0x00D8C8E4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2412,7 +2414,7 @@
    "name": "word_D8C8F4",
    "va": "0x00D8C8F4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2428,7 +2430,7 @@
    "name": "word_D8C904",
    "va": "0x00D8C904",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2444,7 +2446,7 @@
    "name": "word_D8C914",
    "va": "0x00D8C914",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2460,7 +2462,7 @@
    "name": "word_D8C934",
    "va": "0x00D8C934",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2476,7 +2478,7 @@
    "name": "word_D8C944",
    "va": "0x00D8C944",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2492,7 +2494,7 @@
    "name": "word_D8C954",
    "va": "0x00D8C954",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2508,7 +2510,7 @@
    "name": "word_D8C964",
    "va": "0x00D8C964",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2524,7 +2526,7 @@
    "name": "word_D8C974",
    "va": "0x00D8C974",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2540,7 +2542,7 @@
    "name": "word_D8C984",
    "va": "0x00D8C984",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2556,7 +2558,7 @@
    "name": "word_D8C994",
    "va": "0x00D8C994",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2572,7 +2574,7 @@
    "name": "word_D8C9A4",
    "va": "0x00D8C9A4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2588,7 +2590,7 @@
    "name": "word_D8C9B4",
    "va": "0x00D8C9B4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2604,7 +2606,7 @@
    "name": "word_D8C9C4",
    "va": "0x00D8C9C4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2620,7 +2622,7 @@
    "name": "word_D8C9D4",
    "va": "0x00D8C9D4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2636,7 +2638,7 @@
    "name": "word_D8C9E4",
    "va": "0x00D8C9E4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2652,7 +2654,7 @@
    "name": "word_D8C9F4",
    "va": "0x00D8C9F4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2668,7 +2670,7 @@
    "name": "word_D8CA04",
    "va": "0x00D8CA04",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2684,7 +2686,7 @@
    "name": "word_D8CA14",
    "va": "0x00D8CA14",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2700,7 +2702,7 @@
    "name": "word_D8CA24",
    "va": "0x00D8CA24",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2716,7 +2718,7 @@
    "name": "word_D8CAB4",
    "va": "0x00D8CAB4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2732,7 +2734,7 @@
    "name": "word_D8CAC4",
    "va": "0x00D8CAC4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2748,7 +2750,7 @@
    "name": "word_D8CAD4",
    "va": "0x00D8CAD4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2764,7 +2766,7 @@
    "name": "word_D8CAE4",
    "va": "0x00D8CAE4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2780,7 +2782,7 @@
    "name": "word_D8CAF4",
    "va": "0x00D8CAF4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2796,7 +2798,7 @@
    "name": "word_D8CB04",
    "va": "0x00D8CB04",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2812,7 +2814,7 @@
    "name": "word_D8CB14",
    "va": "0x00D8CB14",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2828,7 +2830,7 @@
    "name": "word_D8CB24",
    "va": "0x00D8CB24",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2844,7 +2846,7 @@
    "name": "word_D8CB34",
    "va": "0x00D8CB34",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2860,7 +2862,7 @@
    "name": "word_D8CB44",
    "va": "0x00D8CB44",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2876,7 +2878,7 @@
    "name": "word_D8CB54",
    "va": "0x00D8CB54",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2892,7 +2894,7 @@
    "name": "word_D8CB64",
    "va": "0x00D8CB64",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2908,7 +2910,7 @@
    "name": "word_D8CB74",
    "va": "0x00D8CB74",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2924,7 +2926,7 @@
    "name": "word_D8CB84",
    "va": "0x00D8CB84",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2940,7 +2942,7 @@
    "name": "word_D8CB94",
    "va": "0x00D8CB94",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2956,7 +2958,7 @@
    "name": "word_D8CBA4",
    "va": "0x00D8CBA4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2972,7 +2974,7 @@
    "name": "word_D8CBB4",
    "va": "0x00D8CBB4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -2988,7 +2990,7 @@
    "name": "word_D8CBC4",
    "va": "0x00D8CBC4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3004,7 +3006,7 @@
    "name": "word_D8CBD4",
    "va": "0x00D8CBD4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3020,7 +3022,7 @@
    "name": "word_D8CBE4",
    "va": "0x00D8CBE4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3036,7 +3038,7 @@
    "name": "word_D8CBF4",
    "va": "0x00D8CBF4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3052,7 +3054,7 @@
    "name": "word_D8CC04",
    "va": "0x00D8CC04",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3068,7 +3070,7 @@
    "name": "word_D8CC14",
    "va": "0x00D8CC14",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3084,7 +3086,7 @@
    "name": "word_D8CC24",
    "va": "0x00D8CC24",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3100,7 +3102,7 @@
    "name": "word_D8CC34",
    "va": "0x00D8CC34",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3116,7 +3118,7 @@
    "name": "word_D8CC44",
    "va": "0x00D8CC44",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3132,7 +3134,7 @@
    "name": "word_D8CC54",
    "va": "0x00D8CC54",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3148,7 +3150,7 @@
    "name": "word_D8CC64",
    "va": "0x00D8CC64",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3164,7 +3166,7 @@
    "name": "word_D8CC74",
    "va": "0x00D8CC74",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3180,7 +3182,7 @@
    "name": "word_D8CC84",
    "va": "0x00D8CC84",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3196,7 +3198,7 @@
    "name": "word_D8CC94",
    "va": "0x00D8CC94",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3212,7 +3214,7 @@
    "name": "word_D8CCA4",
    "va": "0x00D8CCA4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3228,7 +3230,7 @@
    "name": "word_D8CCB4",
    "va": "0x00D8CCB4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3244,7 +3246,7 @@
    "name": "word_D8CCC4",
    "va": "0x00D8CCC4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3260,7 +3262,7 @@
    "name": "word_D8CCD4",
    "va": "0x00D8CCD4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3276,7 +3278,7 @@
    "name": "word_D8CCE4",
    "va": "0x00D8CCE4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3292,7 +3294,7 @@
    "name": "word_D8CCF4",
    "va": "0x00D8CCF4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3308,7 +3310,7 @@
    "name": "word_D8CD04",
    "va": "0x00D8CD04",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3324,7 +3326,7 @@
    "name": "word_D8CD14",
    "va": "0x00D8CD14",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3340,7 +3342,7 @@
    "name": "word_D8CD24",
    "va": "0x00D8CD24",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3356,7 +3358,7 @@
    "name": "word_D8CD34",
    "va": "0x00D8CD34",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3372,7 +3374,7 @@
    "name": "word_D8CD44",
    "va": "0x00D8CD44",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3388,7 +3390,7 @@
    "name": "word_D8CD54",
    "va": "0x00D8CD54",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3404,7 +3406,7 @@
    "name": "word_D8CD64",
    "va": "0x00D8CD64",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3420,7 +3422,7 @@
    "name": "word_D8CD74",
    "va": "0x00D8CD74",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3436,7 +3438,7 @@
    "name": "word_D8CD84",
    "va": "0x00D8CD84",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3452,7 +3454,7 @@
    "name": "word_D8CD94",
    "va": "0x00D8CD94",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3468,7 +3470,7 @@
    "name": "word_D8CDA4",
    "va": "0x00D8CDA4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3484,7 +3486,7 @@
    "name": "word_D8CDB4",
    "va": "0x00D8CDB4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3500,7 +3502,7 @@
    "name": "word_D8CDC4",
    "va": "0x00D8CDC4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3516,7 +3518,7 @@
    "name": "word_D8CDD4",
    "va": "0x00D8CDD4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3532,7 +3534,7 @@
    "name": "word_D8CDE4",
    "va": "0x00D8CDE4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3548,7 +3550,7 @@
    "name": "word_D8CDF4",
    "va": "0x00D8CDF4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3564,7 +3566,7 @@
    "name": "word_D8CE04",
    "va": "0x00D8CE04",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3580,7 +3582,7 @@
    "name": "word_D8CE14",
    "va": "0x00D8CE14",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3596,7 +3598,7 @@
    "name": "word_D8CE24",
    "va": "0x00D8CE24",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3612,7 +3614,7 @@
    "name": "word_D8CE34",
    "va": "0x00D8CE34",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3628,7 +3630,7 @@
    "name": "word_D8CE44",
    "va": "0x00D8CE44",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3644,7 +3646,7 @@
    "name": "word_D8CE54",
    "va": "0x00D8CE54",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3660,7 +3662,7 @@
    "name": "word_D8CE64",
    "va": "0x00D8CE64",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3676,7 +3678,7 @@
    "name": "word_D8D104",
    "va": "0x00D8D104",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3692,7 +3694,7 @@
    "name": "word_D8D114",
    "va": "0x00D8D114",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3708,7 +3710,7 @@
    "name": "word_D8D124",
    "va": "0x00D8D124",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3724,7 +3726,7 @@
    "name": "word_D8D134",
    "va": "0x00D8D134",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3740,7 +3742,7 @@
    "name": "word_D8D144",
    "va": "0x00D8D144",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3756,7 +3758,7 @@
    "name": "word_D8D154",
    "va": "0x00D8D154",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3772,7 +3774,7 @@
    "name": "word_D8D164",
    "va": "0x00D8D164",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3788,7 +3790,7 @@
    "name": "word_D8D174",
    "va": "0x00D8D174",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3804,7 +3806,7 @@
    "name": "word_D8D184",
    "va": "0x00D8D184",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3820,7 +3822,7 @@
    "name": "word_D8D194",
    "va": "0x00D8D194",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3836,7 +3838,7 @@
    "name": "word_D8D1A4",
    "va": "0x00D8D1A4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3852,7 +3854,7 @@
    "name": "word_D8D1B4",
    "va": "0x00D8D1B4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3868,7 +3870,7 @@
    "name": "word_D8D1C4",
    "va": "0x00D8D1C4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3884,7 +3886,7 @@
    "name": "word_D8D1D4",
    "va": "0x00D8D1D4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3900,7 +3902,7 @@
    "name": "word_D8D244",
    "va": "0x00D8D244",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3916,7 +3918,7 @@
    "name": "word_D8D414",
    "va": "0x00D8D414",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3932,7 +3934,7 @@
    "name": "word_D8D424",
    "va": "0x00D8D424",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,
@@ -3948,7 +3950,7 @@
    "name": "word_D8DAF4",
    "va": "0x00D8DAF4",
    "prefix": "word",
-   "class": "scalar_real",
+   "class": "scalar_write_only",
    "evidence": {
     "reads": 0,
     "writes": 1,

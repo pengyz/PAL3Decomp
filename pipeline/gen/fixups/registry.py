@@ -95,6 +95,18 @@ def load_config(path: Optional[str] = None) -> Dict[str, bool]:
             raise FixupConfigError('fixup %s 缺 evidence' % pid)
         if plugin.stage not in _STAGES:
             raise FixupConfigError('unknown stage for fixup %s' % pid)
+        # #650：proof_status 四值校验（keep_unproven 必须带 unproven_reason + demo_ref）。
+        _ps = entry.get('proof_status')
+        if _ps is None:
+            raise FixupConfigError('fixup %s 缺 proof_status（事实标准要求每条规则显式声明）' % pid)
+        try:
+            from .proof_status import validate_entry as _validate_proof
+        except ImportError:
+            from proof_status import validate_entry as _validate_proof
+        try:
+            _validate_proof(pid, entry)
+        except Exception as exc:
+            raise FixupConfigError(str(exc))
         enabled[pid] = bool(entry.get('enabled', plugin.default_enabled))
     return enabled
 

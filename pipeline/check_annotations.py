@@ -1695,7 +1695,28 @@ def _run_type_resolve_gate(errors, warnings):
         return
     for _w in _warns:
         warnings.append('REF:%s' % _w)
+    # [2026-12-12 #693] SDK 平台 typedef 白名单：types from <unknwn.h>/<guiddef.h>
+    #   (_GUID/IID/CLSID...) 由 Windows SDK 提供，不在 include/pal3 声明域
+    #   (grep -rn "IID" include/pal3/*.h = 0 命中)，type_resolver 只扫 pal3 头
+    #   ⇒ 这类 "未resolve" 是 SDK 边界假阳性，降级为 advisory、不阻断。
+    _SDK_PLATFORM_TYPEDEFS = {
+        'IID', 'CLSID', 'FMTID', 'REFIID', 'REFCLSID', 'REFFMTID',
+        'GUID', '_GUID', 'LPGUID', 'LPIID', 'REFGUID', 'LPCLSID',
+    }
+
+    def _strip_sdk_type(_t):
+        _x = re.sub(r'\b(const|volatile|struct|class|union)\b', ' ', str(_t))
+        for _c in '*&[]':
+            _x = _x.replace(_c, ' ')
+        return _x.strip()
+
     for _src, _own, _fld, _ts, _base, _why in _failures:
+        _norm = _strip_sdk_type(_ts)
+        if _norm in _SDK_PLATFORM_TYPEDEFS:
+            warnings.append(
+                'REF:sdk-platform-typedef %s:%s:%s type=%r —— SDK 平台 typedef'
+                '（include/pal3 无定义，白名单 #693）' % (_src, str(_own)[:14], _fld, str(_ts)[:50]))
+            continue
         errors.append('REF:%s:%s:%s type=%r 未resolve(%s)'
                       % (_src, str(_own)[:14], _fld, str(_ts)[:50], _why))
     # [依赖图导出 2026-11-24 用户裁定] resolve 归 check(最大检出)+图导出给 apply
@@ -3588,6 +3609,18 @@ if __name__ == '__main__':
         for i, w in enumerate(warnings, 1):
             print('WARNIDX %d %s' % (i, w[:160]))
 
+    # #650：fixup 事实标准可见化（advisory，不改退出码）。
+    if os.environ.get('PAL3_DISABLE_PROOF_ADVISORY') != '1':
+        try:
+            _fixups_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gen', 'fixups')
+            if _fixups_dir not in sys.path:
+                sys.path.insert(0, _fixups_dir)
+            import proof_status as _proof
+            _rows = _proof.build_rows()
+            print('')
+            print(_proof.format_advisory(_rows, limit=20))
+        except Exception as _exc:  # 清单缺失/格式异常不阻断 annotation 门禁
+            print('[FixupProof] advisory 跳过：%s' % (_exc,))
     _shown = warnings
     if os.environ.get('PAL3_CHECK_FULL_WARN') != '1' and warnings:
         _shown = fold_advisory_warnings(warnings)

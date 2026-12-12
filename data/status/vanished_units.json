@@ -1,0 +1,56 @@
+{
+ "generated_at": "2026-12-12T19:50:40",
+ "source_baseline": {
+  "file": "data/status/compile_baseline.json",
+  "timestamp": "2026-11-27T21:43:18.569916"
+ },
+ "source_census": {
+  "file": "data/status/probe_census.json",
+  "generated_at": "2026-12-12T18:06:35"
+ },
+ "definition": "vanished = 基线编译单元集合中存在、当前 census 中不再出现的单元（登记「为何不再是编译单元」，不删基线历史）",
+ "items": [
+  {
+   "unit": "pal3/src/Misc/CPKTableU.h",
+   "status": "vanished",
+   "why_not_tu": "IDA 结构体 CPKTableU 仍在 ida_structs.json（:174247），但生成树中无任何代码引用（grep -rn CPKTableU pal3/src = 0 命中）；生成器只发被引用类 ⇒ 不再是编译单元，编译基线的失败行随之消失。",
+   "evidence": [
+    "grep -rn CPKTableU pal3/src --include=*.h --include=*.cpp  # 0 命中",
+    "python3 -c \"import json;d=json.load(open('asm/pal3/ida_structs.json'));print('CPKTableU' in d)\"  # True"
+   ]
+  },
+  {
+   "unit": "pal3/src/Misc/UIButton_UIBUTTON_STATE.h",
+   "status": "vanished",
+   "why_not_tu": "枚举 UIBUTTON_STATE 现在是 UIButton 的类内嵌套枚举，直接写在 UIButton.h 类体里；.h 独立单元不再生成（嵌套枚举独立成类的旧行为已被 #650 的 emit_headers 跳过逻辑移除）。",
+   "evidence": [
+    "grep -rn UIBUTTON_STATE pal3/src --include=*.h  # pal3/src/Misc/UIButton.h:18 enum UIBUTTON_STATE {"
+   ]
+  },
+  {
+   "unit": "pal3/src/Misc/UIPUSHBUTTON_STATE.h",
+   "status": "vanished",
+   "why_not_tu": "枚举 UIPUSHBUTTON_STATE 现在是 UIPushButton 的类内嵌套枚举（UIPushButton.h:22），且被成员 m_state 使用（UIPushButton.h:33）；独立 .h 不再生成。",
+   "evidence": [
+    "grep -rn UIPUSHBUTTON_STATE pal3/src --include=*.h  # pal3/src/Misc/UIPushButton.h:22 enum UIPUSHBUTTON_STATE {"
+   ]
+  },
+  {
+   "unit": "pal3/src/Misc/UIStaticFlex_State.h",
+   "status": "vanished",
+   "why_not_tu": "UIStaticFlex.h 仍在（class UIStaticFlex : public UIWnd），但 _State 后缀的独立单元不再生成：该类状态为普通枚举/成员，无独立类型单元；grep UIStaticFlex_State 在生成树 0 命中。",
+   "evidence": [
+    "grep -rn UIStaticFlex_State pal3/src  # 0 命中",
+    "ls pal3/src/Misc/UIStaticFlex.h  # 存在（类本体）"
+   ]
+  }
+ ],
+ "new_units_note": {
+  "units": [
+   "pal3/src/Misc/UIPanel.h",
+   "pal3/src/Misc/tagCPKGlobalViews.h",
+   "pal3/src/Misc/tagCpkAudioView.h"
+  ],
+  "note": "反向新增：UIPanel.h/tagCPKGlobalViews.h/tagCpkAudioView.h 为本次结构体登记/嵌套化后新出现的编译单元；由 #687/#688 归属定谳与 emit 规则共同产生，非本卡引入。"
+ }
+}
