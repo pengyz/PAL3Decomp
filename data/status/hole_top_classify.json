@@ -1,0 +1,2257 @@
+{
+ "schema": "hole-top-classify/v1",
+ "generated": "2026-12-12T06:57:39",
+ "source": "data/status/hole_triage_top5.json (#683); struct_holes_20261125 + 四专项 + PalScriptMgr 指令扫描",
+ "scope": {
+  "classes": [
+   "PropUI",
+   "MagicUI",
+   "CG_UI",
+   "ScriptSystem",
+   "PalScriptMgr"
+  ],
+  "write_scopes": [
+   "data/annotations/structs/PropUI.json",
+   "data/annotations/structs/MagicUI.json",
+   "data/annotations/structs/CG_UI.json",
+   "data/annotations/structs/ScriptSystem.json",
+   "data/annotations/structs/PalScriptMgr.json",
+   "data/status/hole_top_classify.json",
+   "docs/audit/2026-12-11-hole-batch2.md"
+  ]
+ },
+ "summary": {
+  "PropUI": {
+   "holes": 44,
+   "bytes": 17480,
+   "real_padding": {
+    "holes": 21,
+    "bytes": 360
+   },
+   "array_body": {
+    "holes": 4,
+    "bytes": 1744
+   },
+   "accessed_unidentified": {
+    "holes": 19,
+    "bytes": 15376
+   }
+  },
+  "MagicUI": {
+   "holes": 14,
+   "bytes": 11712,
+   "real_padding": {
+    "holes": 3,
+    "bytes": 288
+   },
+   "array_body": {
+    "holes": 10,
+    "bytes": 10624
+   },
+   "accessed_unidentified": {
+    "holes": 1,
+    "bytes": 800
+   }
+  },
+  "CG_UI": {
+   "holes": 30,
+   "bytes": 18296,
+   "real_padding": {
+    "holes": 27,
+    "bytes": 832
+   },
+   "array_body": {
+    "holes": 1,
+    "bytes": 40
+   },
+   "accessed_unidentified": {
+    "holes": 2,
+    "bytes": 17424
+   }
+  },
+  "ScriptSystem": {
+   "holes": 20,
+   "bytes": 8250,
+   "real_padding": {
+    "holes": 1,
+    "bytes": 4
+   },
+   "array_body": {
+    "holes": 1,
+    "bytes": 7204
+   },
+   "accessed_unidentified": {
+    "holes": 18,
+    "bytes": 1042
+   }
+  },
+  "PalScriptMgr": {
+   "holes": 52,
+   "bytes": 7649,
+   "real_padding": {
+    "holes": 36,
+    "bytes": 7305
+   },
+   "array_body": {
+    "holes": 0,
+    "bytes": 0
+   },
+   "accessed_unidentified": {
+    "holes": 16,
+    "bytes": 344
+   }
+  }
+ },
+ "total": {
+  "holes": 160,
+  "bytes": 63387,
+  "candidates": 37
+ },
+ "classes": {
+  "PropUI": [
+   {
+    "start": "0x14c",
+    "end": "0x164",
+    "bytes": 24,
+    "prev": "m_PropData@0x58",
+    "next": "m_nListCount@0x164",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "bulk copy/zero covers 0x58..0x44b8，成员类型未知（0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ ）"
+   },
+   {
+    "start": "0x16c",
+    "end": "0x178",
+    "bytes": 12,
+    "prev": "m_nListSub@0x168",
+    "next": "m_nTodo_178@0x178",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "bulk copy/zero covers 0x58..0x44b8，成员类型未知（0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ ）"
+   },
+   {
+    "start": "0x17c",
+    "end": "0x190",
+    "bytes": 20,
+    "prev": "m_nTodo_178@0x178",
+    "next": "m_nTodo_190@0x190",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "bulk copy/zero covers 0x58..0x44b8，成员类型未知（0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ ）"
+   },
+   {
+    "start": "0x194",
+    "end": "0x1f4",
+    "bytes": 96,
+    "prev": "m_nTodo_190@0x190",
+    "next": "m_nTodo_1F4@0x1f4",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "bulk copy/zero covers 0x58..0x44b8，成员类型未知（0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ ）"
+   },
+   {
+    "start": "0x1fc",
+    "end": "0x22c",
+    "bytes": 48,
+    "prev": "m_nTodo_1F8@0x1f8",
+    "next": "m_nTodo_22C@0x22c",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "bulk copy/zero covers 0x58..0x44b8，成员类型未知（0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ ）"
+   },
+   {
+    "start": "0x230",
+    "end": "0x258",
+    "bytes": 40,
+    "prev": "m_nTodo_22C@0x22c",
+    "next": "m_nTodo_258@0x258",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "bulk copy/zero covers 0x58..0x44b8，成员类型未知（0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ ）"
+   },
+   {
+    "start": "0x25c",
+    "end": "0x260",
+    "bytes": 4,
+    "prev": "m_nTodo_258@0x258",
+    "next": "m_nTodo_260@0x260",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "bulk copy/zero covers 0x58..0x44b8，成员类型未知（0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ ）"
+   },
+   {
+    "start": "0x2a4",
+    "end": "0x2d0",
+    "bytes": 44,
+    "prev": "m_szItemTextA@0x264",
+    "next": "m_nTodo_2D0@0x2d0",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "bulk copy/zero covers 0x58..0x44b8，成员类型未知（0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ ）"
+   },
+   {
+    "start": "0x2e4",
+    "end": "0x320",
+    "bytes": 60,
+    "prev": "m_nTodo_2E0@0x2e0",
+    "next": "m_nTodo_320@0x320",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "bulk copy/zero covers 0x58..0x44b8，成员类型未知（0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ ）"
+   },
+   {
+    "start": "0x324",
+    "end": "0x43c",
+    "bytes": 280,
+    "prev": "m_nTodo_320@0x320",
+    "next": "m_SubTitleBBTY@0x43c",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "bulk copy/zero covers 0x58..0x44b8，成员类型未知（0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ ）"
+   },
+   {
+    "start": "0x440",
+    "end": "0x48c",
+    "bytes": 76,
+    "prev": "m_SubTitleBBTY@0x43c",
+    "next": "m_nTodo_48C@0x48c",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "bulk copy/zero covers 0x58..0x44b8，成员类型未知（0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ ）"
+   },
+   {
+    "start": "0x494",
+    "end": "0x564",
+    "bytes": 208,
+    "prev": "m_nTodo_490@0x490",
+    "next": "m_szItemTextB@0x564",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "bulk copy/zero covers 0x58..0x44b8，成员类型未知（0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ ）"
+   },
+   {
+    "start": "0x5a4",
+    "end": "0x864",
+    "bytes": 704,
+    "prev": "m_szItemTextB@0x564",
+    "next": "m_szItemTextC@0x864",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "bulk copy/zero covers 0x58..0x44b8，成员类型未知（0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ ）"
+   },
+   {
+    "start": "0x8a4",
+    "end": "0x1118",
+    "bytes": 2164,
+    "prev": "m_szItemTextC@0x864",
+    "next": "m_nTodo_1118@0x1118",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "bulk copy/zero covers 0x58..0x44b8，成员类型未知（0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ ）"
+   },
+   {
+    "start": "0x111c",
+    "end": "0x3648",
+    "bytes": 9516,
+    "prev": "m_nTodo_1118@0x1118",
+    "next": "m_nTodo_3648@0x3648",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "bulk copy/zero covers 0x58..0x44b8，成员类型未知（0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ ）"
+   },
+   {
+    "start": "0x364c",
+    "end": "0x3650",
+    "bytes": 4,
+    "prev": "m_nTodo_3648@0x3648",
+    "next": "m_nTodo_3650@0x3650",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "bulk copy/zero covers 0x58..0x44b8，成员类型未知（0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ ）"
+   },
+   {
+    "start": "0x3654",
+    "end": "0x36a4",
+    "bytes": 80,
+    "prev": "m_nTodo_3650@0x3650",
+    "next": "m_nBuyListCap@0x36a4",
+    "tri_state": "array_body",
+    "accessed": true,
+    "evidence": "rep stos 400 dword @0x3650（0x46d1a3/0x46d1a8），0x3650..0x3c90 是1600B数组体"
+   },
+   {
+    "start": "0x36a8",
+    "end": "0x3c90",
+    "bytes": 1512,
+    "prev": "m_nBuyListCap@0x36a4",
+    "next": "m_nTodo_3C90@0x3c90",
+    "tri_state": "array_body",
+    "accessed": true,
+    "evidence": "rep stos 400 dword @0x3650（0x46d1a3/0x46d1a8），0x3650..0x3c90 是1600B数组体"
+   },
+   {
+    "start": "0x3c94",
+    "end": "0x4008",
+    "bytes": 884,
+    "prev": "m_nTodo_3C90@0x3c90",
+    "next": "m_pBuyListBase@0x4008",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "bulk copy/zero covers 0x58..0x44b8，成员类型未知（0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ ）"
+   },
+   {
+    "start": "0x400c",
+    "end": "0x42d0",
+    "bytes": 708,
+    "prev": "m_pBuyListBase@0x4008",
+    "next": "m_bSelFlags@0x42d0",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "bulk copy/zero covers 0x58..0x44b8，成员类型未知（0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ ）"
+   },
+   {
+    "start": "0x42d4",
+    "end": "0x44b8",
+    "bytes": 484,
+    "prev": "m_bSelFlags@0x42d0",
+    "next": "p_DealData@0x44b8",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "bulk copy/zero covers 0x58..0x44b8，成员类型未知（0x46dd19 mov ecx,0x1118; 0x46dd25 rep stos dword [ebp+0x58]; 0x46dd3a/0x46dd41 rep movs ⇒ ）"
+   },
+   {
+    "start": "0x477c",
+    "end": "0x4780",
+    "bytes": 4,
+    "prev": "m_EmbedUI3DCtrl@0x4778",
+    "next": "m_FrameBar@0x4780",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "align-pad：无类内成员访问，属对象/对齐尾填充"
+   },
+   {
+    "start": "0x490c",
+    "end": "0x4914",
+    "bytes": 8,
+    "prev": "m_OutFrameT@0x4874",
+    "next": "m_OutFrameR@0x4914",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "uistatic-stride：无类内成员访问，属对象/对齐尾填充"
+   },
+   {
+    "start": "0x49ac",
+    "end": "0x49b4",
+    "bytes": 8,
+    "prev": "m_OutFrameR@0x4914",
+    "next": "m_OutFrameL@0x49b4",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "uistatic-stride：无类内成员访问，属对象/对齐尾填充"
+   },
+   {
+    "start": "0x4a4c",
+    "end": "0x4a54",
+    "bytes": 8,
+    "prev": "m_OutFrameL@0x49b4",
+    "next": "m_OutFrameB@0x4a54",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "uistatic-stride：无类内成员访问，属对象/对齐尾填充"
+   },
+   {
+    "start": "0x4aec",
+    "end": "0x4af4",
+    "bytes": 8,
+    "prev": "m_OutFrameB@0x4a54",
+    "next": "mb_ExitRc@0x4af4",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "uistatic-stride：无类内成员访问，属对象/对齐尾填充"
+   },
+   {
+    "start": "0x4ff8",
+    "end": "0x5020",
+    "bytes": 40,
+    "prev": "m_Role@0x4d00",
+    "next": "m_RoleRc@0x5020",
+    "tri_state": "array_body",
+    "accessed": true,
+    "evidence": "UIStatic 数组元素 152→160，UIStatic[5] m_Role：5×152=0x2F8 ⇒ 0x4FF8；实际 5×160=0x320 ⇒ 0x5020"
+   },
+   {
+    "start": "0x5590",
+    "end": "0x559c",
+    "bytes": 12,
+    "prev": "m_Msg@0x5088",
+    "next": "m_EmbedSubPanel@0x559c",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "muidialog-tail：无类内成员访问，属对象/对齐尾填充",
+    "action": "_ret"
+   },
+   {
+    "start": "0x55a0",
+    "end": "0x55f0",
+    "bytes": 80,
+    "prev": "m_EmbedSubPanel@0x559c",
+    "next": "m_3DObj@0x55f0",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "无独立写点/访问，保守归填充（相邻成员之间未注解区间，无独立写点证据（§3 逐条说明缺口））"
+   },
+   {
+    "start": "0x57bc",
+    "end": "0x57c4",
+    "bytes": 8,
+    "prev": "m_Dlg@0x5724",
+    "next": "m_DlgRc@0x57c4",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "uistatic-stride：无类内成员访问，属对象/对齐尾填充"
+   },
+   {
+    "start": "0x586c",
+    "end": "0x5874",
+    "bytes": 8,
+    "prev": "m_TalkFrame@0x57d4",
+    "next": "m_Ready@0x5874",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "uistatic-stride：无类内成员访问，属对象/对齐尾填充"
+   },
+   {
+    "start": "0x590c",
+    "end": "0x5914",
+    "bytes": 8,
+    "prev": "m_Ready@0x5874",
+    "next": "m_ReadyRc@0x5914",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "uistatic-stride：无类内成员访问，属对象/对齐尾填充"
+   },
+   {
+    "start": "0x59bc",
+    "end": "0x59c4",
+    "bytes": 8,
+    "prev": "m_ListFrame@0x5924",
+    "next": "m_ListGrid@0x59c4",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "uistatic-stride：无类内成员访问，属对象/对齐尾填充"
+   },
+   {
+    "start": "0x6214",
+    "end": "0x6284",
+    "bytes": 112,
+    "prev": "m_ListGrid@0x59c4",
+    "next": "m_ScrollHB@0x6284",
+    "tri_state": "array_body",
+    "accessed": true,
+    "evidence": "UIStatic 数组元素 152→160，UIStatic[14] m_ListGrid：14×152=0x854 ⇒ 0x6214；实际 14×160=0x8C0 ⇒ 0x6284"
+   },
+   {
+    "start": "0x631c",
+    "end": "0x6324",
+    "bytes": 8,
+    "prev": "m_ScrollHB@0x6284",
+    "next": "m_EquipFlag@0x6324",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "uistatic-stride：无类内成员访问，属对象/对齐尾填充"
+   },
+   {
+    "start": "0x63bc",
+    "end": "0x63c4",
+    "bytes": 8,
+    "prev": "m_EquipFlag@0x6324",
+    "next": "m_ListPropTitle@0x63c4",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "uistatic-stride：无类内成员访问，属对象/对齐尾填充"
+   },
+   {
+    "start": "0x645c",
+    "end": "0x6464",
+    "bytes": 8,
+    "prev": "m_ListPropTitle@0x63c4",
+    "next": "m_ListPropTitleRc@0x6464",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "uistatic-stride：无类内成员访问，属对象/对齐尾填充"
+   },
+   {
+    "start": "0x6954",
+    "end": "0x697c",
+    "bytes": 40,
+    "prev": "m_nCaptionOverlay@0x6950",
+    "next": "ml_ListPropRc@0x697c",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "无独立写点/访问，保守归填充（相邻成员之间未注解区间，无独立写点证据（§3 逐条说明缺口））"
+   },
+   {
+    "start": "0x6d10",
+    "end": "0x6d18",
+    "bytes": 8,
+    "prev": "m_PropRemarkBk@0x6c78",
+    "next": "m_PropRemark@0x6d18",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "uistatic-stride：无类内成员访问，属对象/对齐尾填充"
+   },
+   {
+    "start": "0x6db0",
+    "end": "0x6db8",
+    "bytes": 8,
+    "prev": "m_PropRemark@0x6d18",
+    "next": "m_PropAtt@0x6db8",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "uistatic-stride：无类内成员访问，属对象/对齐尾填充"
+   },
+   {
+    "start": "0x6e50",
+    "end": "0x6e58",
+    "bytes": 8,
+    "prev": "m_PropAtt@0x6db8",
+    "next": "m_MoneyRemark@0x6e58",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "uistatic-stride：无类内成员访问，属对象/对齐尾填充"
+   },
+   {
+    "start": "0x6ef0",
+    "end": "0x6ef8",
+    "bytes": 8,
+    "prev": "m_MoneyRemark@0x6e58",
+    "next": "m_MoneyRc@0x6ef8",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "uistatic-stride：无类内成员访问，属对象/对齐尾填充"
+   },
+   {
+    "start": "0x6fa0",
+    "end": "0x6fa8",
+    "bytes": 8,
+    "prev": "m_SumProp@0x6f08",
+    "next": "m_SumRc@0x6fa8",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "uistatic-stride：无类内成员访问，属对象/对齐尾填充"
+   },
+   {
+    "start": "0x7120",
+    "end": "0x7180",
+    "bytes": 96,
+    "prev": "mb_OKRc@0x7110",
+    "next": "EndOfClass",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "class-tail：无类内成员访问，属对象/对齐尾填充"
+   }
+  ],
+  "MagicUI": [
+   {
+    "start": "0xbe6c",
+    "end": "0xbecc",
+    "bytes": 96,
+    "prev": "m_DlgEx@0xb964",
+    "next": "m_btnPar@0xbecc",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "MUIDialog 单对象96B尾，无类内访问"
+   },
+   {
+    "start": "0x1be4c",
+    "end": "0x1c1cc",
+    "bytes": 896,
+    "prev": "m_btnPar@0xbecc",
+    "next": "m_btnPar2@0x1c1cc",
+    "tri_state": "array_body",
+    "accessed": true,
+    "evidence": "UIParticle 数组按344B步长使用，与注解间距冲突：类内 `MagicUI_InitUILayoutint_0048a390.json`: `v6=8; do { sub_445E50((int)v5); v5 += 344; --v6; }` ⇒ 3"
+   },
+   {
+    "start": "0x2c14c",
+    "end": "0x2c4cc",
+    "bytes": 896,
+    "prev": "m_btnPar2@0x1c1cc",
+    "next": "m_btnParRc@0x2c4cc",
+    "tri_state": "array_body",
+    "accessed": true,
+    "evidence": "UIParticle 数组按344B步长使用，与注解间距冲突：同 H02（同一 344B 粒子循环）"
+   },
+   {
+    "start": "0x2ca58",
+    "end": "0x2cab8",
+    "bytes": 96,
+    "prev": "m_Dlg@0x2c550",
+    "next": "m_Msg@0x2cab8",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "MUIDialog 单对象96B尾，无类内访问"
+   },
+   {
+    "start": "0x2cfc0",
+    "end": "0x2d020",
+    "bytes": 96,
+    "prev": "m_Msg@0x2cab8",
+    "next": "m_DlgMsg@0x2d020",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "MUIDialog 单对象96B尾，无类内访问"
+   },
+   {
+    "start": "0x329e4",
+    "end": "0x32d04",
+    "bytes": 800,
+    "prev": "m_Role@0x2d930",
+    "next": "m_Ctrlbtn@0x32d04",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "有读写，但类型/元素数无直证：类内 `0x48a141 mov DWORD PTR [esi+0x323d8],edi` = m_Role[4].m_F.m_mouseoff；按 4132 步长闭合（0x2d930+4×4132+"
+   },
+   {
+    "start": "0x336b4",
+    "end": "0x33b74",
+    "bytes": 1216,
+    "prev": "ml_SpeList@0x3366c",
+    "next": "ml_FengList@0x33b74",
+    "tri_state": "array_body",
+    "accessed": true,
+    "evidence": "同型成员连续排布/对象体（类内 `0x48b2f4 mov edx,[esi+0x33d48]`、`0x48b2fa/0x48b311/0x48b323/0x48b335 lea ecx,[esi+0x33d48/0x33c1）"
+   },
+   {
+    "start": "0x33bbc",
+    "end": "0x3407c",
+    "bytes": 1216,
+    "prev": "ml_FengList@0x33b74",
+    "next": "ml_LeiList@0x3407c",
+    "tri_state": "array_body",
+    "accessed": true,
+    "evidence": "同型成员连续排布/对象体（同 H07（0x508 连续排布 + 上述类内位移覆盖 ml_LeiList 段））"
+   },
+   {
+    "start": "0x340c4",
+    "end": "0x34584",
+    "bytes": 1216,
+    "prev": "ml_LeiList@0x3407c",
+    "next": "ml_ShuiList@0x34584",
+    "tri_state": "array_body",
+    "accessed": true,
+    "evidence": "同型成员连续排布/对象体（同 H07）"
+   },
+   {
+    "start": "0x345cc",
+    "end": "0x34a8c",
+    "bytes": 1216,
+    "prev": "ml_ShuiList@0x34584",
+    "next": "ml_HuoList@0x34a8c",
+    "tri_state": "array_body",
+    "accessed": true,
+    "evidence": "同型成员连续排布/对象体（同 H07）"
+   },
+   {
+    "start": "0x34ad4",
+    "end": "0x34f94",
+    "bytes": 1216,
+    "prev": "ml_HuoList@0x34a8c",
+    "next": "ml_TuList@0x34f94",
+    "tri_state": "array_body",
+    "accessed": true,
+    "evidence": "同型成员连续排布/对象体（同 H07）"
+   },
+   {
+    "start": "0x34fdc",
+    "end": "0x3549c",
+    "bytes": 1216,
+    "prev": "ml_TuList@0x34f94",
+    "next": "ml_SuangList@0x3549c",
+    "tri_state": "array_body",
+    "accessed": true,
+    "evidence": "同型成员连续排布/对象体（同 H07）"
+   },
+   {
+    "start": "0x354e4",
+    "end": "0x359a4",
+    "bytes": 1216,
+    "prev": "ml_SuangList@0x3549c",
+    "next": "m_TopFrame@0x359a4",
+    "tri_state": "array_body",
+    "accessed": true,
+    "evidence": "同型成员连续排布/对象体（同 H07）"
+   },
+   {
+    "start": "0x41294",
+    "end": "0x413d4",
+    "bytes": 320,
+    "prev": "m_parRise@0x3b754",
+    "next": "m_parRc@0x413d4",
+    "tri_state": "array_body",
+    "accessed": true,
+    "evidence": "UIParticle 数组按344B步长使用，与注解间距冲突：同 H14"
+   }
+  ],
+  "CG_UI": [
+   {
+    "start": "0x204",
+    "end": "0x20c",
+    "bytes": 8,
+    "prev": "m_OutFrameT@0x16c",
+    "next": "m_OutFrameR@0x20c",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：UIStatic 152→160（每个对象的 8B 尾区）"
+   },
+   {
+    "start": "0x2a4",
+    "end": "0x2ac",
+    "bytes": 8,
+    "prev": "m_OutFrameR@0x20c",
+    "next": "m_OutFrameL@0x2ac",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：UIStatic 152→160（每个对象的 8B 尾区）"
+   },
+   {
+    "start": "0x344",
+    "end": "0x34c",
+    "bytes": 8,
+    "prev": "m_OutFrameL@0x2ac",
+    "next": "m_OutFrameB@0x34c",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：UIStatic 152→160（每个对象的 8B 尾区）"
+   },
+   {
+    "start": "0x3e4",
+    "end": "0x3ec",
+    "bytes": 8,
+    "prev": "m_OutFrameB@0x34c",
+    "next": "m_pTime@0x3ec",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：UIStatic 152→160（每个对象的 8B 尾区）"
+   },
+   {
+    "start": "0x484",
+    "end": "0x48c",
+    "bytes": 8,
+    "prev": "m_pTime@0x3ec",
+    "next": "m_pMoney@0x48c",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：UIStatic 152→160（每个对象的 8B 尾区）"
+   },
+   {
+    "start": "0x524",
+    "end": "0x52c",
+    "bytes": 8,
+    "prev": "m_pMoney@0x48c",
+    "next": "m_pTools@0x52c",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：UIStatic 152→160（每个对象的 8B 尾区）"
+   },
+   {
+    "start": "0x5c4",
+    "end": "0x5cc",
+    "bytes": 8,
+    "prev": "m_pTools@0x52c",
+    "next": "m_pItems@0x5cc",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：UIStatic 152→160（每个对象的 8B 尾区）"
+   },
+   {
+    "start": "0x127c",
+    "end": "0x1284",
+    "bytes": 8,
+    "prev": "m_pName@0x11e4",
+    "next": "m_pPrice@0x1284",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：UIStatic 152→160（每个对象的 8B 尾区）"
+   },
+   {
+    "start": "0x131c",
+    "end": "0x1324",
+    "bytes": 8,
+    "prev": "m_pPrice@0x1284",
+    "next": "m_pHurt@0x1324",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：UIStatic 152→160（每个对象的 8B 尾区）"
+   },
+   {
+    "start": "0x13bc",
+    "end": "0x13c4",
+    "bytes": 8,
+    "prev": "m_pHurt@0x1324",
+    "next": "m_pInfo@0x13c4",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：UIStatic 152→160（每个对象的 8B 尾区）"
+   },
+   {
+    "start": "0x145c",
+    "end": "0x1464",
+    "bytes": 8,
+    "prev": "m_pInfo@0x13c4",
+    "next": "m_pBuy@0x1464",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：UIStatic 152→160（每个对象的 8B 尾区）"
+   },
+   {
+    "start": "0x17ac",
+    "end": "0x17b4",
+    "bytes": 8,
+    "prev": "m_pProp@0x1714",
+    "next": "m_pProps@0x17b4",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：UIStatic 152→160（每个对象的 8B 尾区）"
+   },
+   {
+    "start": "0x2164",
+    "end": "0x218c",
+    "bytes": 40,
+    "prev": "m_pPropsNum@0x1e6c",
+    "next": "m_pHP@0x218c",
+    "tri_state": "array_body",
+    "accessed": true,
+    "evidence": "UIStatic[5] 5×8B 尾区，UIStatic[5] 5×8B 尾区（1e6c..218c 内 5 个元素各差 8）"
+   },
+   {
+    "start": "0x2190",
+    "end": "0x222c",
+    "bytes": 156,
+    "prev": "m_pHP@0x218c",
+    "next": "m_pBossHP@0x222c",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "m_pHP 由指针改值成员 UIStatic，156=160-4"
+   },
+   {
+    "start": "0x24ac",
+    "end": "0x24b4",
+    "bytes": 8,
+    "prev": "m_pRoleFace@0x2414",
+    "next": "m_pBossFace@0x24b4",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：UIStatic 152→160（每个对象的 8B 尾区）"
+   },
+   {
+    "start": "0x254c",
+    "end": "0x2554",
+    "bytes": 8,
+    "prev": "m_pBossFace@0x24b4",
+    "next": "m_pTimeBackground@0x2554",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：UIStatic 152→160（每个对象的 8B 尾区）"
+   },
+   {
+    "start": "0x25ec",
+    "end": "0x25f4",
+    "bytes": 8,
+    "prev": "m_pTimeBackground@0x2554",
+    "next": "m_pTimeHunDigit@0x25f4",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：UIStatic 152→160（每个对象的 8B 尾区）"
+   },
+   {
+    "start": "0x26a8",
+    "end": "0x26b0",
+    "bytes": 8,
+    "prev": "m_pTimeHunDigit@0x25f4",
+    "next": "m_pTimeTenDigit@0x26b0",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：UIStatic 152→160（每个对象的 8B 尾区）"
+   },
+   {
+    "start": "0x2764",
+    "end": "0x276c",
+    "bytes": 8,
+    "prev": "m_pTimeTenDigit@0x26b0",
+    "next": "m_pTimeSinDigit@0x276c",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：UIStatic 152→160（每个对象的 8B 尾区）"
+   },
+   {
+    "start": "0x2820",
+    "end": "0x2828",
+    "bytes": 8,
+    "prev": "m_pTimeSinDigit@0x276c",
+    "next": "m_pResult@0x2828",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：UIStatic 152→160（每个对象的 8B 尾区）"
+   },
+   {
+    "start": "0x28c0",
+    "end": "0x28c8",
+    "bytes": 8,
+    "prev": "m_pResult@0x2828",
+    "next": "m_pWinAnswer@0x28c8",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：UIStatic 152→160（每个对象的 8B 尾区）"
+   },
+   {
+    "start": "0x2dd0",
+    "end": "0x2e30",
+    "bytes": 96,
+    "prev": "m_pWinAnswer@0x28c8",
+    "next": "m_pLoseAnswer@0x2e30",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：MUIDialog 1288→1384（96B 尾区）"
+   },
+   {
+    "start": "0x3338",
+    "end": "0x3398",
+    "bytes": 96,
+    "prev": "m_pLoseAnswer@0x2e30",
+    "next": "m_pNoMoneyMsg@0x3398",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：MUIDialog 1288→1384（96B 尾区）"
+   },
+   {
+    "start": "0x38a0",
+    "end": "0x3900",
+    "bytes": 96,
+    "prev": "m_pNoMoneyMsg@0x3398",
+    "next": "m_pSurpassMsg@0x3900",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：MUIDialog 1288→1384（96B 尾区）"
+   },
+   {
+    "start": "0x3e08",
+    "end": "0x3e68",
+    "bytes": 96,
+    "prev": "m_pSurpassMsg@0x3900",
+    "next": "m_pAccountMsg@0x3e68",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：MUIDialog 1288→1384（96B 尾区）"
+   },
+   {
+    "start": "0x4370",
+    "end": "0x43d0",
+    "bytes": 96,
+    "prev": "m_pAccountMsg@0x3e68",
+    "next": "m_pOverGameMsg@0x43d0",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：MUIDialog 1288→1384（96B 尾区）"
+   },
+   {
+    "start": "0x48d8",
+    "end": "0x4938",
+    "bytes": 96,
+    "prev": "m_pOverGameMsg@0x43d0",
+    "next": "m_pExitDlg@0x4938",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：MUIDialog 1288→1384（96B 尾区）"
+   },
+   {
+    "start": "0x4e40",
+    "end": "0x4ea0",
+    "bytes": 96,
+    "prev": "m_pExitDlg@0x4938",
+    "next": "m_ComboBuffer@0x4ea0",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：MUIDialog 1288→1384（96B 尾区）"
+   },
+   {
+    "start": "0x55b0",
+    "end": "0x55b8",
+    "bytes": 8,
+    "prev": "m_pCombo@0x5518",
+    "next": "m_mouseon@0x55b8",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "对象/对齐尾填充，无 hole 级访问：UIStatic 152→160（每个对象的 8B 尾区）"
+   },
+   {
+    "start": "0x55d4",
+    "end": "0x9948",
+    "bytes": 17268,
+    "prev": "m_bRenderBuyUI@0x55d0",
+    "next": "EndOfClass",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "缺 st_Manager m_PropData@0x55d4，PDB 17504B",
+    "decision": "not_hole_missing_member",
+    "action": "do_not_land"
+   }
+  ],
+  "ScriptSystem": [
+   {
+    "start": "0x10",
+    "end": "0x14",
+    "bytes": 4,
+    "prev": "m_vPos_z@0xc",
+    "next": "m_nTodo_014@0x14",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "有成员访问，类型未知：有非栈访问，具体类型需逐站点定"
+   },
+   {
+    "start": "0x2c",
+    "end": "0x68",
+    "bytes": 60,
+    "prev": "m_nTodo_28@0x28",
+    "next": "m_szFmtBuf@0x68",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "有成员访问，类型未知：有非栈访问，具体类型需逐站点定"
+   },
+   {
+    "start": "0xac",
+    "end": "0xb0",
+    "bytes": 4,
+    "prev": "m_vDir_z@0xa8",
+    "next": "m_nTodo_0B0@0xb0",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "有成员访问，类型未知：有非栈访问，具体类型需逐站点定"
+   },
+   {
+    "start": "0xb4",
+    "end": "0xc8",
+    "bytes": 20,
+    "prev": "m_nTodo_0B0@0xb0",
+    "next": "m_nTodo_0C8@0xc8",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "有成员访问，类型未知：有非栈访问，具体类型需逐站点定"
+   },
+   {
+    "start": "0xcc",
+    "end": "0xd0",
+    "bytes": 4,
+    "prev": "m_nTodo_0C8@0xc8",
+    "next": "m_nTodo_0D0@0xd0",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "脚本系统自身代码 0 条非栈访问，类型/语义无证据"
+   },
+   {
+    "start": "0xd4",
+    "end": "0x10c",
+    "bytes": 56,
+    "prev": "m_nTodo_0D0@0xd0",
+    "next": "m_nTodo_10C@0x10c",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "有成员访问，类型未知：有非栈访问，具体类型需逐站点定"
+   },
+   {
+    "start": "0x110",
+    "end": "0x1c0",
+    "bytes": 176,
+    "prev": "m_nTodo_10C@0x10c",
+    "next": "m_nTodo_1C0@0x1c0",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "有成员访问，类型未知：0x130 计数字、0x134 数组源、0x11c8 计数副本"
+   },
+   {
+    "start": "0x1c4",
+    "end": "0x241",
+    "bytes": 125,
+    "prev": "m_nTodo_1C0@0x1c0",
+    "next": "m_bScriptStateFlag@0x241",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "有成员访问，类型未知：有非栈访问，具体类型需逐站点定"
+   },
+   {
+    "start": "0x244",
+    "end": "0x274",
+    "bytes": 48,
+    "prev": "m_unk_0x244@0x244",
+    "next": "m_nActionID@0x274",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "0x4895a0 cmp WORD PTR [edx+0x26a],2 / 0x4895df [edx+0x26c] / 0x48961e [edx+0x272]，48B 内 2B 字段被比较"
+   },
+   {
+    "start": "0x280",
+    "end": "0x2a8",
+    "bytes": 40,
+    "prev": "m_nTodo_27C@0x27c",
+    "next": "m_Object3D@0x2a8",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "有成员访问，类型未知：有非栈访问，具体类型需逐站点定"
+   },
+   {
+    "start": "0x370",
+    "end": "0x384",
+    "bytes": 20,
+    "prev": "m_scriptEventFlags@0x36d",
+    "next": "m_pScriptEvent@0x384",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "有成员访问，类型未知：有非栈访问，具体类型需逐站点定"
+   },
+   {
+    "start": "0x38c",
+    "end": "0x38d",
+    "bytes": 1,
+    "prev": "m_nEventParam@0x388",
+    "next": "m_bOpcodeFlag@0x38d",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "有成员访问，类型未知：有非栈访问，具体类型需逐站点定"
+   },
+   {
+    "start": "0x390",
+    "end": "0x43c",
+    "bytes": 172,
+    "prev": "m_bBlockFlag@0x38f",
+    "next": "m_nTodo_43C@0x43c",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "有成员访问，类型未知：有非栈访问，具体类型需逐站点定"
+   },
+   {
+    "start": "0x440",
+    "end": "0x4f0",
+    "bytes": 176,
+    "prev": "m_nTodo_43C@0x43c",
+    "next": "m_nActionState@0x4f0",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "有成员访问，类型未知：0x4d8/0x4dc/0x4e0 连续 dword 清零"
+   },
+   {
+    "start": "0x4f8",
+    "end": "0x504",
+    "bytes": 12,
+    "prev": "m_nMoveMode@0x4f4",
+    "next": "m_nSceneState@0x504",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "有成员访问，类型未知：有非栈访问，具体类型需逐站点定"
+   },
+   {
+    "start": "0x508",
+    "end": "0x510",
+    "bytes": 8,
+    "prev": "m_nSceneState@0x504",
+    "next": "m_vSavePos1_x@0x510",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "有成员访问，类型未知：有非栈访问，具体类型需逐站点定"
+   },
+   {
+    "start": "0x534",
+    "end": "0x540",
+    "bytes": 12,
+    "prev": "m_vMoveDir_z@0x530",
+    "next": "m_vTargetPos@0x540",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "有成员访问，类型未知：有非栈访问，具体类型需逐站点定"
+   },
+   {
+    "start": "0x54c",
+    "end": "0x56c",
+    "bytes": 32,
+    "prev": "m_fTargetDir@0x548",
+    "next": "m_nTodo_56C@0x56c",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "有成员访问，类型未知：有非栈访问，具体类型需逐站点定"
+   },
+   {
+    "start": "0x570",
+    "end": "0x5bc",
+    "bytes": 76,
+    "prev": "m_nTodo_56C@0x56c",
+    "next": "m_nTodo_5BC@0x5bc",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "有成员访问，类型未知：有非栈访问，具体类型需逐站点定"
+   },
+   {
+    "start": "0x5cc",
+    "end": "0x21f0",
+    "bytes": 7204,
+    "prev": "m_nSubObjBase@0x5c8",
+    "next": "m_nSaveRot_x@0x21f0",
+    "tri_state": "array_body",
+    "accessed": true,
+    "evidence": "12B步进数组，0x4172f8/0x41730b，元素数无直证"
+   }
+  ],
+  "PalScriptMgr": [
+   {
+    "start": "0x6e",
+    "end": "0x70",
+    "bytes": 2,
+    "prev": "m_nTodo_068@0x6c",
+    "next": "m_nTodo_06C@0x70",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "类内指令有 this+disp 落洞，类型/步长未定"
+   },
+   {
+    "start": "0x90",
+    "end": "0x98",
+    "bytes": 8,
+    "prev": "m_fDefaultFOV@0x8c",
+    "next": "m_nScriptIdx@0x98",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "类内指令有 this+disp 落洞，类型/步长未定"
+   },
+   {
+    "start": "0xb8",
+    "end": "0xbc",
+    "bytes": 4,
+    "prev": "m_RoleAnimData@0xb4",
+    "next": "m_bRunning@0xbc",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "类内指令有 this+disp 落洞，类型/步长未定"
+   },
+   {
+    "start": "0xc8",
+    "end": "0xcc",
+    "bytes": 4,
+    "prev": "m_bBlockFlag@0xc4",
+    "next": "m_nTodo_0C8@0xcc",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x102",
+    "end": "0x104",
+    "bytes": 2,
+    "prev": "m_nCmdParam0@0x100",
+    "next": "m_nCmdParam1@0x104",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x124",
+    "end": "0x128",
+    "bytes": 4,
+    "prev": "m_nTodo_11C@0x120",
+    "next": "m_aRoleScriptAux@0x128",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x150",
+    "end": "0x16c",
+    "bytes": 28,
+    "prev": "m_fAnimSpeed@0x14c",
+    "next": "m_nField_0168@0x16c",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "类内指令有 this+disp 落洞，类型/步长未定"
+   },
+   {
+    "start": "0x174",
+    "end": "0x17c",
+    "bytes": 8,
+    "prev": "m_RolePos@0x170",
+    "next": "m_RoleDir@0x17c",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "类内指令有 this+disp 落洞，类型/步长未定"
+   },
+   {
+    "start": "0x180",
+    "end": "0x188",
+    "bytes": 8,
+    "prev": "m_RoleDir@0x17c",
+    "next": "m_nRoleState@0x188",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "类内指令有 this+disp 落洞，类型/步长未定"
+   },
+   {
+    "start": "0x190",
+    "end": "0x194",
+    "bytes": 4,
+    "prev": "m_RoleSubData@0x18c",
+    "next": "m_nRoleParam1@0x194",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "类内指令有 this+disp 落洞，类型/步长未定"
+   },
+   {
+    "start": "0x1a4",
+    "end": "0x1a8",
+    "bytes": 4,
+    "prev": "m_pRoleScript@0x1a0",
+    "next": "m_nField_01A4@0x1a8",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x1ac",
+    "end": "0x1c4",
+    "bytes": 24,
+    "prev": "m_nField_01A4@0x1a8",
+    "next": "m_pOpResult@0x1c4",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "类内指令有 this+disp 落洞，类型/步长未定"
+   },
+   {
+    "start": "0x1c8",
+    "end": "0x1d8",
+    "bytes": 16,
+    "prev": "m_pOpResult@0x1c4",
+    "next": "m_bTileType@0x1d8",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "类内指令有 this+disp 落洞，类型/步长未定"
+   },
+   {
+    "start": "0x1dc",
+    "end": "0x1f0",
+    "bytes": 20,
+    "prev": "m_bTileType@0x1d8",
+    "next": "m_fSpeed1@0x1f0",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "类内指令有 this+disp 落洞，类型/步长未定"
+   },
+   {
+    "start": "0x1fa",
+    "end": "0x212",
+    "bytes": 24,
+    "prev": "m_nScriptID@0x1f8",
+    "next": "m_nRoleIndex@0x212",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x218",
+    "end": "0x21a",
+    "bytes": 2,
+    "prev": "m_ScriptRoleState@0x214",
+    "next": "m_bScriptByte@0x21a",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "类内指令有 this+disp 落洞，类型/步长未定"
+   },
+   {
+    "start": "0x24c",
+    "end": "0x278",
+    "bytes": 44,
+    "prev": "m_bRoleLock@0x248",
+    "next": "m_pCaseTable@0x278",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "类内指令有 this+disp 落洞，类型/步长未定"
+   },
+   {
+    "start": "0x280",
+    "end": "0x318",
+    "bytes": 152,
+    "prev": "m_nTodo_278@0x27c",
+    "next": "m_pTodo_318@0x318",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x380",
+    "end": "0x3bc",
+    "bytes": 60,
+    "prev": "m_nExecHandle@0x37c",
+    "next": "m_nState@0x3bc",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x3c0",
+    "end": "0x420",
+    "bytes": 96,
+    "prev": "m_nState@0x3bc",
+    "next": "m_bDirty@0x420",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x424",
+    "end": "0x47c",
+    "bytes": 88,
+    "prev": "m_bDirty@0x420",
+    "next": "m_nFrameState@0x47c",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x480",
+    "end": "0x4f8",
+    "bytes": 120,
+    "prev": "m_nFrameState@0x47c",
+    "next": "m_nOpType@0x4f8",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "类内指令有 this+disp 落洞，类型/步长未定"
+   },
+   {
+    "start": "0x4fc",
+    "end": "0x508",
+    "bytes": 12,
+    "prev": "m_nOpType@0x4f8",
+    "next": "m_nCmdData@0x508",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "类内指令有 this+disp 落洞，类型/步长未定"
+   },
+   {
+    "start": "0x52c",
+    "end": "0x5c8",
+    "bytes": 156,
+    "prev": "m_nFrameParam@0x528",
+    "next": "m_nScriptCacheValue@0x5c8",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x5d8",
+    "end": "0x5e0",
+    "bytes": 8,
+    "prev": "m_OpData@0x5d4",
+    "next": "m_OpBuffer@0x5e0",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "类内指令有 this+disp 落洞，类型/步长未定"
+   },
+   {
+    "start": "0x5e4",
+    "end": "0x778",
+    "bytes": 404,
+    "prev": "m_OpBuffer@0x5e0",
+    "next": "m_nTodo_774@0x778",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x77c",
+    "end": "0x780",
+    "bytes": 4,
+    "prev": "m_nTodo_774@0x778",
+    "next": "m_ctrlParabola@0x780",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x784",
+    "end": "0x7d4",
+    "bytes": 80,
+    "prev": "m_ctrlParabola@0x780",
+    "next": "m_nField_07D0@0x7d4",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x7d8",
+    "end": "0x940",
+    "bytes": 360,
+    "prev": "m_nField_07D0@0x7d4",
+    "next": "m_nTodo_93C@0x940",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x944",
+    "end": "0x948",
+    "bytes": 4,
+    "prev": "m_nTodo_93C@0x940",
+    "next": "m_wndTextDisplay@0x948",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x94c",
+    "end": "0x970",
+    "bytes": 36,
+    "prev": "m_wndTextDisplay@0x948",
+    "next": "m_nField_096C@0x970",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x974",
+    "end": "0xb40",
+    "bytes": 460,
+    "prev": "m_nField_096C@0x970",
+    "next": "m_nField_0B3C@0xb40",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0xb44",
+    "end": "0xb78",
+    "bytes": 52,
+    "prev": "m_nField_0B3C@0xb40",
+    "next": "m_nField_0B74@0xb78",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0xb7c",
+    "end": "0xc08",
+    "bytes": 140,
+    "prev": "m_nField_0B74@0xb78",
+    "next": "m_nField_0C04@0xc08",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0xc0c",
+    "end": "0xc68",
+    "bytes": 92,
+    "prev": "m_nField_0C04@0xc08",
+    "next": "m_nField_0C64@0xc68",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0xc6c",
+    "end": "0xc74",
+    "bytes": 8,
+    "prev": "m_nField_0C64@0xc68",
+    "next": "m_nField_0C70@0xc74",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0xc78",
+    "end": "0xcd0",
+    "bytes": 88,
+    "prev": "m_nField_0C70@0xc74",
+    "next": "m_bDeviceResetFlag@0xcd0",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0xce9",
+    "end": "0xcec",
+    "bytes": 3,
+    "prev": "m_bEffectInit@0xce8",
+    "next": "m_bEffectActive@0xcec",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0xcf0",
+    "end": "0xe74",
+    "bytes": 388,
+    "prev": "m_nTodo_CE9@0xced",
+    "next": "m_scriptRecordBase@0xe74",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x11d4",
+    "end": "0x13b0",
+    "bytes": 476,
+    "prev": "m_fTileHeight@0x11d0",
+    "next": "m_nField_13AC@0x13b0",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x13b4",
+    "end": "0x146c",
+    "bytes": 184,
+    "prev": "m_nField_13AC@0x13b0",
+    "next": "m_nField_1468@0x146c",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x1470",
+    "end": "0x1494",
+    "bytes": 36,
+    "prev": "m_nField_1468@0x146c",
+    "next": "m_nField_1490@0x1494",
+    "tri_state": "accessed_unidentified",
+    "accessed": true,
+    "evidence": "类内指令有 this+disp 落洞，类型/步长未定"
+   },
+   {
+    "start": "0x1498",
+    "end": "0x1568",
+    "bytes": 208,
+    "prev": "m_nField_1490@0x1494",
+    "next": "m_nField_1564@0x1568",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x156c",
+    "end": "0x1600",
+    "bytes": 148,
+    "prev": "m_nField_1564@0x1568",
+    "next": "m_nField_15FC@0x1600",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x1604",
+    "end": "0x162c",
+    "bytes": 40,
+    "prev": "m_nField_15FC@0x1600",
+    "next": "m_nField_1628@0x162c",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x1630",
+    "end": "0x1b14",
+    "bytes": 1252,
+    "prev": "m_nField_1628@0x162c",
+    "next": "m_nField_1B10@0x1b14",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x1b18",
+    "end": "0x1b64",
+    "bytes": 76,
+    "prev": "m_nField_1B10@0x1b14",
+    "next": "m_nField_1B60@0x1b64",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x1b68",
+    "end": "0x1c10",
+    "bytes": 168,
+    "prev": "m_nField_1B60@0x1b64",
+    "next": "m_nField_1C0C@0x1c10",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x1c14",
+    "end": "0x1d98",
+    "bytes": 388,
+    "prev": "m_nField_1C0C@0x1c10",
+    "next": "m_aTileScriptRecords@0x1d98",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x1d9c",
+    "end": "0x2108",
+    "bytes": 876,
+    "prev": "m_aTileScriptRecords@0x1d98",
+    "next": "m_nCost@0x2108",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x210c",
+    "end": "0x2110",
+    "bytes": 4,
+    "prev": "m_nCost@0x2108",
+    "next": "m_nCapacity@0x2110",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   },
+   {
+    "start": "0x2204",
+    "end": "0x250c",
+    "bytes": 776,
+    "prev": "m_fFrameTotal@0x2200",
+    "next": "m_pTodo_250C@0x250c",
+    "tri_state": "real_padding",
+    "accessed": false,
+    "evidence": "全类方法无 this+disp 落洞；按对齐/保留尾填充"
+   }
+  ]
+ },
+ "candidates": [
+  {
+   "class": "CG_UI",
+   "offset": "0x204",
+   "type": "UIStatic（size 160，不是152）",
+   "evidence": "PDB UIStatic=160；类型级锚点 0x46ea84 mov [esi+0x486c],ecx / 0x46ea90 mov [esi+0x4870],eax；8B=160-152 尾区",
+   "a_level": true,
+   "note": "单对象8B尾区"
+  },
+  {
+   "class": "CG_UI",
+   "offset": "0x2a4",
+   "type": "UIStatic（size 160，不是152）",
+   "evidence": "PDB UIStatic=160；类型级锚点 0x46ea84 mov [esi+0x486c],ecx / 0x46ea90 mov [esi+0x4870],eax；8B=160-152 尾区",
+   "a_level": true,
+   "note": "单对象8B尾区"
+  },
+  {
+   "class": "CG_UI",
+   "offset": "0x344",
+   "type": "UIStatic（size 160，不是152）",
+   "evidence": "PDB UIStatic=160；类型级锚点 0x46ea84 mov [esi+0x486c],ecx / 0x46ea90 mov [esi+0x4870],eax；8B=160-152 尾区",
+   "a_level": true,
+   "note": "单对象8B尾区"
+  },
+  {
+   "class": "CG_UI",
+   "offset": "0x3e4",
+   "type": "UIStatic（size 160，不是152）",
+   "evidence": "PDB UIStatic=160；类型级锚点 0x46ea84 mov [esi+0x486c],ecx / 0x46ea90 mov [esi+0x4870],eax；8B=160-152 尾区",
+   "a_level": true,
+   "note": "单对象8B尾区"
+  },
+  {
+   "class": "CG_UI",
+   "offset": "0x484",
+   "type": "UIStatic（size 160，不是152）",
+   "evidence": "PDB UIStatic=160；类型级锚点 0x46ea84 mov [esi+0x486c],ecx / 0x46ea90 mov [esi+0x4870],eax；8B=160-152 尾区",
+   "a_level": true,
+   "note": "单对象8B尾区"
+  },
+  {
+   "class": "CG_UI",
+   "offset": "0x524",
+   "type": "UIStatic（size 160，不是152）",
+   "evidence": "PDB UIStatic=160；类型级锚点 0x46ea84 mov [esi+0x486c],ecx / 0x46ea90 mov [esi+0x4870],eax；8B=160-152 尾区",
+   "a_level": true,
+   "note": "单对象8B尾区"
+  },
+  {
+   "class": "CG_UI",
+   "offset": "0x5c4",
+   "type": "UIStatic（size 160，不是152）",
+   "evidence": "PDB UIStatic=160；类型级锚点 0x46ea84 mov [esi+0x486c],ecx / 0x46ea90 mov [esi+0x4870],eax；8B=160-152 尾区",
+   "a_level": true,
+   "note": "单对象8B尾区"
+  },
+  {
+   "class": "CG_UI",
+   "offset": "0x127c",
+   "type": "UIStatic（size 160，不是152）",
+   "evidence": "PDB UIStatic=160；类型级锚点 0x46ea84 mov [esi+0x486c],ecx / 0x46ea90 mov [esi+0x4870],eax；8B=160-152 尾区",
+   "a_level": true,
+   "note": "单对象8B尾区"
+  },
+  {
+   "class": "CG_UI",
+   "offset": "0x131c",
+   "type": "UIStatic（size 160，不是152）",
+   "evidence": "PDB UIStatic=160；类型级锚点 0x46ea84 mov [esi+0x486c],ecx / 0x46ea90 mov [esi+0x4870],eax；8B=160-152 尾区",
+   "a_level": true,
+   "note": "单对象8B尾区"
+  },
+  {
+   "class": "CG_UI",
+   "offset": "0x13bc",
+   "type": "UIStatic（size 160，不是152）",
+   "evidence": "PDB UIStatic=160；类型级锚点 0x46ea84 mov [esi+0x486c],ecx / 0x46ea90 mov [esi+0x4870],eax；8B=160-152 尾区",
+   "a_level": true,
+   "note": "单对象8B尾区"
+  },
+  {
+   "class": "CG_UI",
+   "offset": "0x145c",
+   "type": "UIStatic（size 160，不是152）",
+   "evidence": "PDB UIStatic=160；类型级锚点 0x46ea84 mov [esi+0x486c],ecx / 0x46ea90 mov [esi+0x4870],eax；8B=160-152 尾区",
+   "a_level": true,
+   "note": "单对象8B尾区"
+  },
+  {
+   "class": "CG_UI",
+   "offset": "0x17ac",
+   "type": "UIStatic（size 160，不是152）",
+   "evidence": "PDB UIStatic=160；类型级锚点 0x46ea84 mov [esi+0x486c],ecx / 0x46ea90 mov [esi+0x4870],eax；8B=160-152 尾区",
+   "a_level": true,
+   "note": "单对象8B尾区"
+  },
+  {
+   "class": "CG_UI",
+   "offset": "0x2164",
+   "type": "UIStatic[5]",
+   "evidence": "5 个 UIStatic 元素，每个8B尾区；累计40B",
+   "a_level": true,
+   "note": "数组体"
+  },
+  {
+   "class": "CG_UI",
+   "offset": "0x2190",
+   "type": "UIStatic（值成员，非指针）",
+   "evidence": "PDB CG_UI m_pHP@0x218c type UIStatic；下一成员 m_pBossHP@0x222c，156=160-4",
+   "a_level": true,
+   "note": "m_pHP 指针→值"
+  },
+  {
+   "class": "CG_UI",
+   "offset": "0x2dd0",
+   "type": "MUIDialog（size 1384）",
+   "evidence": "PDB MUIDialog=1384；MagicUI×3/Comp_DonateUI×3/MainEquipUI×2 相邻间距均 1384；96=1384-1288 尾区",
+   "a_level": true,
+   "note": "对象尾区"
+  },
+  {
+   "class": "CG_UI",
+   "offset": "0x3338",
+   "type": "MUIDialog（size 1384）",
+   "evidence": "PDB MUIDialog=1384；MagicUI×3/Comp_DonateUI×3/MainEquipUI×2 相邻间距均 1384；96=1384-1288 尾区",
+   "a_level": true,
+   "note": "对象尾区"
+  },
+  {
+   "class": "CG_UI",
+   "offset": "0x38a0",
+   "type": "MUIDialog（size 1384）",
+   "evidence": "PDB MUIDialog=1384；MagicUI×3/Comp_DonateUI×3/MainEquipUI×2 相邻间距均 1384；96=1384-1288 尾区",
+   "a_level": true,
+   "note": "对象尾区"
+  },
+  {
+   "class": "CG_UI",
+   "offset": "0x3e08",
+   "type": "MUIDialog（size 1384）",
+   "evidence": "PDB MUIDialog=1384；MagicUI×3/Comp_DonateUI×3/MainEquipUI×2 相邻间距均 1384；96=1384-1288 尾区",
+   "a_level": true,
+   "note": "对象尾区"
+  },
+  {
+   "class": "CG_UI",
+   "offset": "0x4370",
+   "type": "MUIDialog（size 1384）",
+   "evidence": "PDB MUIDialog=1384；MagicUI×3/Comp_DonateUI×3/MainEquipUI×2 相邻间距均 1384；96=1384-1288 尾区",
+   "a_level": true,
+   "note": "对象尾区"
+  },
+  {
+   "class": "CG_UI",
+   "offset": "0x48d8",
+   "type": "MUIDialog（size 1384）",
+   "evidence": "PDB MUIDialog=1384；MagicUI×3/Comp_DonateUI×3/MainEquipUI×2 相邻间距均 1384；96=1384-1288 尾区",
+   "a_level": true,
+   "note": "对象尾区"
+  },
+  {
+   "class": "CG_UI",
+   "offset": "0x4e40",
+   "type": "MUIDialog（size 1384）",
+   "evidence": "PDB MUIDialog=1384；MagicUI×3/Comp_DonateUI×3/MainEquipUI×2 相邻间距均 1384；96=1384-1288 尾区",
+   "a_level": true,
+   "note": "对象尾区"
+  },
+  {
+   "class": "CG_UI",
+   "offset": "0x55d4",
+   "type": "st_Manager m_PropData（size 17504）",
+   "evidence": "PDB CG_UI m_PropData st_Manager@21972；DealData.json m_ManagerData 闭合17504；17268B 为缺成员",
+   "a_level": true,
+   "note": "缺成员，不是 padding 洞；不按 land 处理",
+   "decision": "not_land_missing_member"
+  },
+  {
+   "class": "MagicUI",
+   "offset": "0x336b4",
+   "type": "UIListBox（size 1288）",
+   "evidence": "PDB UIListBox=1288；ml_*List 成员间距 1288；类内 0x48b2f4/0x48b2fa 等访问 +0x1D4/+0x26C，均<1288",
+   "a_level": true,
+   "note": "ml_*List 尾区"
+  },
+  {
+   "class": "MagicUI",
+   "offset": "0x33bbc",
+   "type": "UIListBox（size 1288）",
+   "evidence": "PDB UIListBox=1288；ml_*List 成员间距 1288；类内 0x48b2f4/0x48b2fa 等访问 +0x1D4/+0x26C，均<1288",
+   "a_level": true,
+   "note": "ml_*List 尾区"
+  },
+  {
+   "class": "MagicUI",
+   "offset": "0x340c4",
+   "type": "UIListBox（size 1288）",
+   "evidence": "PDB UIListBox=1288；ml_*List 成员间距 1288；类内 0x48b2f4/0x48b2fa 等访问 +0x1D4/+0x26C，均<1288",
+   "a_level": true,
+   "note": "ml_*List 尾区"
+  },
+  {
+   "class": "MagicUI",
+   "offset": "0x345cc",
+   "type": "UIListBox（size 1288）",
+   "evidence": "PDB UIListBox=1288；ml_*List 成员间距 1288；类内 0x48b2f4/0x48b2fa 等访问 +0x1D4/+0x26C，均<1288",
+   "a_level": true,
+   "note": "ml_*List 尾区"
+  },
+  {
+   "class": "MagicUI",
+   "offset": "0x34ad4",
+   "type": "UIListBox（size 1288）",
+   "evidence": "PDB UIListBox=1288；ml_*List 成员间距 1288；类内 0x48b2f4/0x48b2fa 等访问 +0x1D4/+0x26C，均<1288",
+   "a_level": true,
+   "note": "ml_*List 尾区"
+  },
+  {
+   "class": "MagicUI",
+   "offset": "0x34fdc",
+   "type": "UIListBox（size 1288）",
+   "evidence": "PDB UIListBox=1288；ml_*List 成员间距 1288；类内 0x48b2f4/0x48b2fa 等访问 +0x1D4/+0x26C，均<1288",
+   "a_level": true,
+   "note": "ml_*List 尾区"
+  },
+  {
+   "class": "MagicUI",
+   "offset": "0x354e4",
+   "type": "UIListBox（size 1288）",
+   "evidence": "PDB UIListBox=1288；ml_*List 成员间距 1288；类内 0x48b2f4/0x48b2fa 等访问 +0x1D4/+0x26C，均<1288",
+   "a_level": true,
+   "note": "ml_*List 尾区"
+  },
+  {
+   "class": "MagicUI",
+   "offset": "0xbe6c",
+   "type": "MUIDialog（size 1384）",
+   "evidence": "PDB MUIDialog=1384；MagicUI×3/Comp_DonateUI×3/MainEquipUI×2 相邻间距均 1384；96=1384-1288 尾区",
+   "a_level": true,
+   "note": "对象尾区"
+  },
+  {
+   "class": "MagicUI",
+   "offset": "0x2ca58",
+   "type": "MUIDialog（size 1384）",
+   "evidence": "PDB MUIDialog=1384；MagicUI×3/Comp_DonateUI×3/MainEquipUI×2 相邻间距均 1384；96=1384-1288 尾区",
+   "a_level": true,
+   "note": "对象尾区"
+  },
+  {
+   "class": "MagicUI",
+   "offset": "0x2cfc0",
+   "type": "MUIDialog（size 1384）",
+   "evidence": "PDB MUIDialog=1384；MagicUI×3/Comp_DonateUI×3/MainEquipUI×2 相邻间距均 1384；96=1384-1288 尾区",
+   "a_level": true,
+   "note": "对象尾区"
+  },
+  {
+   "class": "PropUI",
+   "offset": "0x3654",
+   "type": "unsigned int[400]",
+   "evidence": "0x46d1a3 mov ecx,0x190; 0x46d1a8 rep stos dword [ebp+0x3650] ⇒ 400 dword=1600B",
+   "a_level": true,
+   "note": "整块数组"
+  },
+  {
+   "class": "PropUI",
+   "offset": "0x4ff8",
+   "type": "UIStatic[5]",
+   "evidence": "UIStatic 152→160；5×160=0x320，实际 0x4ff8..0x5020",
+   "a_level": true,
+   "note": "数组体"
+  },
+  {
+   "class": "PropUI",
+   "offset": "0x6214",
+   "type": "UIStatic[14]",
+   "evidence": "UIStatic 152→160；14×160=0x8C0，实际 0x6214..0x6284",
+   "a_level": true,
+   "note": "数组体"
+  },
+  {
+   "class": "ScriptSystem",
+   "offset": "0x110",
+   "type": "char[176]（内部计数/数组待定）",
+   "evidence": "0x130 计数字、0x134 数组源、0x11c8 计数副本；成员边界未全证",
+   "a_level": false,
+   "note": "accessed_unidentified"
+  },
+  {
+   "class": "ScriptSystem",
+   "offset": "0x5cc",
+   "type": "ScriptData[?]（12B stride）",
+   "evidence": "0x4172f8 base=this+0x5cc、0x41730b add ecx,0xc ⇒ 12B 步进；元素数无直证",
+   "a_level": true,
+   "note": "数组体/身份未裁"
+  }
+ ],
+ "landing": {
+  "status": "blocked_by_write_scope",
+  "landed": [],
+  "reason": "37 个候选是 UIStatic/UIListBox/MUIDialog 三个共享子对象的尺寸修正点，不在本卡五类写域；B 口径只交分类+工单，成员落地另开 #685。",
+  "requested_decision": "A 扩写域到三个子类 JSON；B 本卡改为分类+尺寸修正工单；C 只交分类",
+  "work_order": "#685"
+ },
+ "decision": "B: 本卡 = 五类分类 + 尺寸修正工单；成员落地另开 #685",
+ "work_order": [
+  {
+   "id": "W1",
+   "subject": "UIStatic 152 vs 160",
+   "evidence_conflict": {
+    "for_160": "#683 候选以 CG_UI 27 个 8B 洞 + `0x46ea84 mov [esi+0x486c],ecx` 为类型级锚点",
+    "for_152": "lead：`0x46ea84` 属 PropUI::InitPlayerList，不是 UIStatic 的类型锚点；UIStatic 当前注解 152",
+    "status": "unresolved；洞计数不能反推尺寸，标 B 级"
+   },
+   "needed": "同一地址的 UIStatic 成员访问对（ctor/成员函数中 `this+disp` 落 0x98 边界 vs 160 顶）+ 继承类/数组步长影响面；不得直接改 binary_size",
+   "affected_inheritance_classes": [
+    "UIStaticEX",
+    "UIStaticFlip",
+    "UIStaticRM",
+    "UIStaticCB"
+   ],
+   "embedder_classes_count": 48,
+   "embedder_classes": [
+    "CCBAIWindow",
+    "CCBParabolaWindow",
+    "me_RoleState",
+    "Note_Item",
+    "m_RoleState",
+    "UITitle_XJTM",
+    "p_RoleState",
+    "CCBRoleStatePanel",
+    "CCBResultWindow",
+    "CCBControlWindow",
+    "CCBSkillWindow",
+    "LineupPlank",
+    "UIBigMap",
+    "UITitle_BBTY",
+    "UISceneMap",
+    "ProtectPanel",
+    "UIAnimateCtrlEX",
+    "DealUI",
+    "MagicUI",
+    "CCBMagicWindow",
+    "JusticeBookUI",
+    "Comp_DonateUI",
+    "UIScenePanel",
+    "MainEquipUI",
+    "UIParticle",
+    "CCBRoleStatePanelM",
+    "_CLOUD",
+    "CCBItemWindow",
+    "tagImbibeNimbus",
+    "CG_UI",
+    "UIChatRest",
+    "CCBRoleStatePanelS",
+    "UITitle_QCYM",
+    "CScreenMode",
+    "s_RoleState",
+    "CCBUIPanel",
+    "UIGameOver",
+    "UISceneFace",
+    "CCBProtectWindow",
+    "MUIDialog",
+    "ChoseCompose",
+    "TaskBookUI",
+    "PropUI",
+    "tagAttackSequen",
+    "CCBUI",
+    "_Item_List_Info",
+    "ComposeUI",
+    "CCBLineupWindow"
+   ],
+   "check_two_states": {
+    "current": "0 new errors, 8 warnings PASS; S2 231/231 ok, sum 0",
+    "after": "待实测（本卡只读，不落尺寸）"
+   },
+   "access_pair": "未找到同一地址的成对 A 级访问指令；0x46ea84 原文属 PropUI::InitPlayerList，不是 UIStatic 锚点。needed 保留。",
+   "embedder_value_or_array_classes": [
+    "me_RoleState",
+    "Note_Item",
+    "m_RoleState",
+    "UITitle_XJTM",
+    "p_RoleState",
+    "CCBRoleStatePanel",
+    "LineupPlank",
+    "UIBigMap",
+    "UITitle_BBTY",
+    "UISceneMap",
+    "ProtectPanel",
+    "UIAnimateCtrlEX",
+    "DealUI",
+    "MagicUI",
+    "JusticeBookUI",
+    "Comp_DonateUI",
+    "UIScenePanel",
+    "MainEquipUI",
+    "UIParticle",
+    "CCBRoleStatePanelM",
+    "_CLOUD",
+    "CG_UI",
+    "UIChatRest",
+    "CCBRoleStatePanelS",
+    "UITitle_QCYM",
+    "CScreenMode",
+    "s_RoleState",
+    "CCBUIPanel",
+    "UIGameOver",
+    "UISceneFace",
+    "MUIDialog",
+    "ChoseCompose",
+    "TaskBookUI",
+    "PropUI",
+    "_Item_List_Info",
+    "ComposeUI"
+   ],
+   "embedder_value_or_array_count": 36,
+   "embedder_note": "直接成员类型含 UIStatic 的类；指针成员也列在 embedder_classes。seq9 的 60 是含 UIStaticFlex/EX/嵌套/重复的宽匹配，精确直接成员为 48（值/数组 36）。"
+  },
+  {
+   "id": "W2",
+   "subject": "UIListBox 72→1288（Base 拆分形态）",
+   "evidence": {
+    "current": "UIListBox.json binary_size=72，21 个继承类依赖",
+    "true_size": "PDB/数组步长/相邻对象间距 1288",
+    "shape": "72B 类型改名 UIListBoxBase；新建 UIListBox 1288 只给 A 级步长，不动 21 个继承类的 base",
+    "forbidden": "直接改 UIListBox.binary_size=1288（会集体错位）"
+   },
+   "needed": "21 个继承类的布局影响面 + 7 个 ml_*List 步长证据 + check 两态",
+   "subclasses_current": [
+    "SaleUI",
+    "EquipUI",
+    "LineupUI",
+    "CCBStage",
+    "SkillUI",
+    "CCBUICtrl",
+    "MainPropUI",
+    "StateUI",
+    "UIScenePanel",
+    "MainEquipUI",
+    "UICoverFrm",
+    "RoleStatePanel",
+    "CScreenMode",
+    "CCBUIPanel",
+    "CCBRoleState",
+    "CCBUI",
+    "UITitle_ArcSave",
+    "UITitle_YXXX",
+    "SwordUI"
+   ],
+   "subclasses_count": 19,
+   "subclasses_historical_note": "卡面历史口径 21（含 2 个已解除 bases 的类）；当前树 bases=UIListBox 为 19，lead seq10 裁定不考古、不凑 21。",
+   "ml_lists": [
+    {
+     "name": "ml_SpeList",
+     "offset": "0x3366c",
+     "stride": 1288,
+     "source": "MagicUI known_members; #683 MagicUI 洞表相邻项"
+    },
+    {
+     "name": "ml_FengList",
+     "offset": "0x33b74",
+     "stride": 1288,
+     "source": "MagicUI known_members; #683 MagicUI 洞表相邻项"
+    },
+    {
+     "name": "ml_LeiList",
+     "offset": "0x3407c",
+     "stride": 1288,
+     "source": "MagicUI known_members; #683 MagicUI 洞表相邻项"
+    },
+    {
+     "name": "ml_ShuiList",
+     "offset": "0x34584",
+     "stride": 1288,
+     "source": "MagicUI known_members; #683 MagicUI 洞表相邻项"
+    },
+    {
+     "name": "ml_HuoList",
+     "offset": "0x34a8c",
+     "stride": 1288,
+     "source": "MagicUI known_members; #683 MagicUI 洞表相邻项"
+    },
+    {
+     "name": "ml_TuList",
+     "offset": "0x34f94",
+     "stride": 1288,
+     "source": "MagicUI known_members; #683 MagicUI 洞表相邻项"
+    },
+    {
+     "name": "ml_SuangList",
+     "offset": "0x3549c",
+     "stride": 1288,
+     "source": "MagicUI known_members; #683 MagicUI 洞表相邻项"
+    }
+   ],
+   "check_two_states": {
+    "current": "0 new errors, 8 warnings PASS; S2 231/231 ok, sum 0",
+    "after": "待实测（未直接改 72→1288）"
+   },
+   "ml_lists_note": "MagicUI 7 个 ml_*List（0x3366c..0x3549c，步长 0x508）；另有 MainEquipUI ml_Equiplist@0x316b0、PropUI ml_ListProp@0x6474，单列不混。"
+  },
+  {
+   "id": "W3",
+   "subject": "MUIDialog 1288→1384",
+   "evidence": {
+    "current": "MUIDialog.json binary_size=1288",
+    "true_size": "PDB 1384；CG_UI 7 个/MagicUI 7 个 96B 尾洞",
+    "impact": "所有 MUIDialog 值成员/数组的步长"
+   },
+   "needed": "同址访问对 + 继承/数组影响面 + check 两态",
+   "subclasses_current": [],
+   "subclasses_count": 0,
+   "affected_member_count": 46,
+   "check_two_states": {
+    "current": "0 new errors, 8 warnings PASS; S2 231/231 ok, sum 0",
+    "after": "待实测"
+   },
+   "affected_member_slots": 22,
+   "affected_member_classes": [
+    "UIBigMap",
+    "MagicUI",
+    "Comp_DonateUI",
+    "MainEquipUI",
+    "CG_UI",
+    "UIChatRest",
+    "TaskBookUI",
+    "PropUI"
+   ]
+  }
+ ]
+}
