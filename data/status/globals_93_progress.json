@@ -1,0 +1,424 @@
+{
+ "task": "tsk_01M9RB67EYG2YFD54V980H",
+ "generated_at": "2026-12-14T02:50:00+08:00",
+ "source_orders": "data/status/unresolved_386_orders.json",
+ "group": "data.string",
+ "priority": "P1",
+ "total": 93,
+ "batches": [
+  {
+   "n": 30,
+   "range": "rows[0:30]",
+   "apply_export": "ok (AE_RC=0, FATAL 0)",
+   "file": "/tmp/b735_b1.json"
+  },
+  {
+   "n": 30,
+   "range": "rows[30:60]",
+   "apply_export": "ok (AE_RC=0, FATAL 0)",
+   "file": "/tmp/b735_b2.json"
+  },
+  {
+   "n": 33,
+   "range": "rows[60:93]",
+   "apply_export": "ok (AE_RC=0, FATAL 0)",
+   "file": "/tmp/b735_b3.json"
+  }
+ ],
+ "globals_before": 2535,
+ "globals_after": 2618,
+ "pool_before": 6372,
+ "pool_after": 6308,
+ "unresolved_before": 386,
+ "unresolved_after": 294,
+ "note": "93 条全部落 globals（type=char[N]，N 取 #734 工单长度）；其中池内 64 条按同 VA 移除池条目以避 POOL-GLOBAL-MUTEX；10 条原为 skip 改为实型。",
+ "l1": "537->536; LOST UIFrameWnd::~UIFrameWnd @4438960 (=0x43BBB0, .text, no decomp ref); already lost in match729d/match731k before #735; external",
+ "check": "0 new errors, 8 warnings PASS",
+ "pool_removed": [
+  {
+   "va": "0x005d0fa8",
+   "globals_key": "0x005d0fa8",
+   "name": "aUiGamemainuiPa",
+   "type": "char[34]"
+  },
+  {
+   "va": "0x005e59f4",
+   "globals_key": "0x005e59f4",
+   "name": "aMiss",
+   "type": "char[37]"
+  },
+  {
+   "va": "0x005e62f4",
+   "globals_key": "0x005e62f4",
+   "name": "aDatascriptCbca",
+   "type": "char[29]"
+  },
+  {
+   "va": "0x005d8948",
+   "globals_key": "0x005d8948",
+   "name": "aRole_0",
+   "type": "char[5]"
+  },
+  {
+   "va": "0x005d89f0",
+   "globals_key": "0x005d89f0",
+   "name": "aType",
+   "type": "char[5]"
+  },
+  {
+   "va": "0x005d89f8",
+   "globals_key": "0x005d89f8",
+   "name": "aBoss",
+   "type": "char[5]"
+  },
+  {
+   "va": "0x005d8eb0",
+   "globals_key": "0x005d8eb0",
+   "name": "aWd018",
+   "type": "char[6]"
+  },
+  {
+   "va": "0x005d8eb8",
+   "globals_key": "0x005d8eb8",
+   "name": "aWd017",
+   "type": "char[6]"
+  },
+  {
+   "va": "0x005d8ec0",
+   "globals_key": "0x005d8ec0",
+   "name": "aWd019",
+   "type": "char[6]"
+  },
+  {
+   "va": "0x005d8f28",
+   "globals_key": "0x005d8f28",
+   "name": "aWd020",
+   "type": "char[6]"
+  },
+  {
+   "va": "0x005d8f30",
+   "globals_key": "0x005d8f30",
+   "name": "aWd004",
+   "type": "char[6]"
+  },
+  {
+   "va": "0x005d8f38",
+   "globals_key": "0x005d8f38",
+   "name": "aWd015",
+   "type": "char[6]"
+  },
+  {
+   "va": "0x005d8f40",
+   "globals_key": "0x005d8f40",
+   "name": "aWd014",
+   "type": "char[6]"
+  },
+  {
+   "va": "0x005d8f48",
+   "globals_key": "0x005d8f48",
+   "name": "aWd013",
+   "type": "char[6]"
+  },
+  {
+   "va": "0x005d8f50",
+   "globals_key": "0x005d8f50",
+   "name": "aWd016",
+   "type": "char[6]"
+  },
+  {
+   "va": "0x005d8f58",
+   "globals_key": "0x005d8f58",
+   "name": "aWd011",
+   "type": "char[6]"
+  },
+  {
+   "va": "0x005d8f60",
+   "globals_key": "0x005d8f60",
+   "name": "aWd012",
+   "type": "char[6]"
+  },
+  {
+   "va": "0x005d8f68",
+   "globals_key": "0x005d8f68",
+   "name": "aWd010",
+   "type": "char[6]"
+  },
+  {
+   "va": "0x005d8f70",
+   "globals_key": "0x005d8f70",
+   "name": "aWd009",
+   "type": "char[6]"
+  },
+  {
+   "va": "0x005d8f78",
+   "globals_key": "0x005d8f78",
+   "name": "aWd008",
+   "type": "char[6]"
+  },
+  {
+   "va": "0x005d8f80",
+   "globals_key": "0x005d8f80",
+   "name": "aWd007",
+   "type": "char[6]"
+  },
+  {
+   "va": "0x005d8f88",
+   "globals_key": "0x005d8f88",
+   "name": "aWd022",
+   "type": "char[6]"
+  },
+  {
+   "va": "0x005d8f90",
+   "globals_key": "0x005d8f90",
+   "name": "aWd021",
+   "type": "char[6]"
+  },
+  {
+   "va": "0x005d8f98",
+   "globals_key": "0x005d8f98",
+   "name": "aWd005",
+   "type": "char[6]"
+  },
+  {
+   "va": "0x005dbfb0",
+   "globals_key": "0x005dbfb0",
+   "name": "aCbsceneFivelin",
+   "type": "char[30]"
+  },
+  {
+   "va": "0x005dbfd0",
+   "globals_key": "0x005dbfd0",
+   "name": "aCbsceneFivelin_0",
+   "type": "char[23]"
+  },
+  {
+   "va": "0x005dc254",
+   "globals_key": "0x005dc254",
+   "name": "aShadowTga_0",
+   "type": "char[11]"
+  },
+  {
+   "va": "0x005dea3c",
+   "globals_key": "0x005dea3c",
+   "name": "aUiCombatStateS_5",
+   "type": "char[39]"
+  },
+  {
+   "va": "0x005dea64",
+   "globals_key": "0x005dea64",
+   "name": "aUiCombatStateS_3",
+   "type": "char[37]"
+  },
+  {
+   "va": "0x005dea8c",
+   "globals_key": "0x005dea8c",
+   "name": "aUiCombatStateS_6",
+   "type": "char[36]"
+  },
+  {
+   "va": "0x005deab0",
+   "globals_key": "0x005deab0",
+   "name": "aUiCombatStateS_7",
+   "type": "char[35]"
+  },
+  {
+   "va": "0x005dead4",
+   "globals_key": "0x005dead4",
+   "name": "aUiCombatStateS_8",
+   "type": "char[37]"
+  },
+  {
+   "va": "0x005deafc",
+   "globals_key": "0x005deafc",
+   "name": "aUiCombatStateS_9",
+   "type": "char[34]"
+  },
+  {
+   "va": "0x005deb20",
+   "globals_key": "0x005deb20",
+   "name": "aUiCombatStateS_10",
+   "type": "char[36]"
+  },
+  {
+   "va": "0x005deb44",
+   "globals_key": "0x005deb44",
+   "name": "aUiCombatStateS_11",
+   "type": "char[36]"
+  },
+  {
+   "va": "0x005deb68",
+   "globals_key": "0x005deb68",
+   "name": "aUiCombatStateS_12",
+   "type": "char[37]"
+  },
+  {
+   "va": "0x005deb90",
+   "globals_key": "0x005deb90",
+   "name": "aUiCombatStateS_13",
+   "type": "char[36]"
+  },
+  {
+   "va": "0x005debb4",
+   "globals_key": "0x005debb4",
+   "name": "aUiCombatStateS_14",
+   "type": "char[37]"
+  },
+  {
+   "va": "0x005debdc",
+   "globals_key": "0x005debdc",
+   "name": "aUiCombatStateS_4",
+   "type": "char[38]"
+  },
+  {
+   "va": "0x005dec04",
+   "globals_key": "0x005dec04",
+   "name": "aUiCombatStateS_15",
+   "type": "char[38]"
+  },
+  {
+   "va": "0x005dec2c",
+   "globals_key": "0x005dec2c",
+   "name": "aUiCombatStateS_16",
+   "type": "char[39]"
+  },
+  {
+   "va": "0x005dec54",
+   "globals_key": "0x005dec54",
+   "name": "aUiCombatStateS_17",
+   "type": "char[39]"
+  },
+  {
+   "va": "0x005dec7c",
+   "globals_key": "0x005dec7c",
+   "name": "aUiCombatStateS_18",
+   "type": "char[41]"
+  },
+  {
+   "va": "0x005deca8",
+   "globals_key": "0x005deca8",
+   "name": "aUiCombatStateS_19",
+   "type": "char[41]"
+  },
+  {
+   "va": "0x005decd4",
+   "globals_key": "0x005decd4",
+   "name": "aUiCombatStateS_20",
+   "type": "char[40]"
+  },
+  {
+   "va": "0x005decfc",
+   "globals_key": "0x005decfc",
+   "name": "aUiCombatStateS_21",
+   "type": "char[40]"
+  },
+  {
+   "va": "0x005def18",
+   "globals_key": "0x005def18",
+   "name": "aUiCombatContro_22",
+   "type": "char[43]"
+  },
+  {
+   "va": "0x005def44",
+   "globals_key": "0x005def44",
+   "name": "aUiCombatContro_23",
+   "type": "char[43]"
+  },
+  {
+   "va": "0x005def70",
+   "globals_key": "0x005def70",
+   "name": "aUiCombatContro_24",
+   "type": "char[41]"
+  },
+  {
+   "va": "0x005df320",
+   "globals_key": "0x005df320",
+   "name": "aUiCombatResult_7",
+   "type": "char[38]"
+  },
+  {
+   "va": "0x005df348",
+   "globals_key": "0x005df348",
+   "name": "aUiCombatResult_8",
+   "type": "char[37]"
+  },
+  {
+   "va": "0x005df370",
+   "globals_key": "0x005df370",
+   "name": "aUiCombatResult_5",
+   "type": "char[36]"
+  },
+  {
+   "va": "0x005df394",
+   "globals_key": "0x005df394",
+   "name": "aUiCombatResult_9",
+   "type": "char[37]"
+  },
+  {
+   "va": "0x005df3bc",
+   "globals_key": "0x005df3bc",
+   "name": "aUiCombatResult_6",
+   "type": "char[39]"
+  },
+  {
+   "va": "0x005df3e4",
+   "globals_key": "0x005df3e4",
+   "name": "aUiCombatResult_10",
+   "type": "char[36]"
+  },
+  {
+   "va": "0x005df408",
+   "globals_key": "0x005df408",
+   "name": "aUiCombatResult_11",
+   "type": "char[35]"
+  },
+  {
+   "va": "0x005df42c",
+   "globals_key": "0x005df42c",
+   "name": "aUiCombatResult_12",
+   "type": "char[35]"
+  },
+  {
+   "va": "0x005df450",
+   "globals_key": "0x005df450",
+   "name": "aUiCombatResult_13",
+   "type": "char[35]"
+  },
+  {
+   "va": "0x005df59c",
+   "globals_key": "0x005df59c",
+   "name": "aUiCombatContro_25",
+   "type": "char[29]"
+  },
+  {
+   "va": "0x005df6ac",
+   "globals_key": "0x005df6ac",
+   "name": "aUiCombatContro_32",
+   "type": "char[33]"
+  },
+  {
+   "va": "0x005df6d0",
+   "globals_key": "0x005df6d0",
+   "name": "aUiCombatContro_35",
+   "type": "char[34]"
+  },
+  {
+   "va": "0x005df6f4",
+   "globals_key": "0x005df6f4",
+   "name": "aUiCombatContro_37",
+   "type": "char[34]"
+  },
+  {
+   "va": "0x005df718",
+   "globals_key": "0x005df718",
+   "name": "aUiCombatContro_21",
+   "type": "char[35]"
+  },
+  {
+   "va": "0x005df73c",
+   "globals_key": "0x005df73c",
+   "name": "aUiCombatContro_39",
+   "type": "char[34]"
+  }
+ ],
+ "pool_removed_note": "64 条：VA 在 literal_pool 且同 VA 已落 globals char[N]；lead seq3 已扩写域；每条的 globals 键/类型见 pool_removed"
+}
