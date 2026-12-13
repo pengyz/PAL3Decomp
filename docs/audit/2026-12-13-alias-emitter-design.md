@@ -44,3 +44,11 @@ for p in ('ShowClipped','HideAll','ForwardToCallee','UpdateParticles','Create'):
     print(p, sum(1 for k in u if p in k))
 PY
 ```
+
+## 7. 返工尝试与负结果（2026-12-13 15:4x–16:2x）
+
+- 按 #716 定谳实现「继承修」第一版：`emit_headers._mapped_slot_row()` 去掉同 VA 兜底（派生槽 name=null 不再回填基类名），单测 3 passed；`PAL3_DISABLE_SLOT_INHERIT_FIX=1` 回退。
+- **实测反而恶化**：`S2 231/231 ok` 但 `link_probe --check` 的 unresolved **665 → 788（+123）**、`L1 536→536`。原因：不少**基类自身**的槽名也依赖同 VA 兜底，一刀切后基类头失去虚声明，调用方改按「未声明/未定义」形态出符号，反而新增。
+- 已回退该改动（`git checkout` 语义恢复原函数、删除测试），`codegen` 重建中；本卡不改共享生成器默认行为。
+- 别名候选量化（按祖先链 + 「canonical 方法在生成树里确有定义」双筛）：665 个 unresolved 中，祖先链可映射 **68** 个，其中 canonical 方法**已定义**的只有 **2** 个（`RoleCameraCtrl::Render`、`UITitle_BBTY::Render` → `UIFrameWnd::Render`）。其余基类方法（如 `UIFrameWnd::ShowClipped/HideAll/Create`）在生成树里没有定义体。
+- 结论（不变）：`/alternatename` 别名发射最多消 2 条，够不到「≥30」；缺的不是别名，而是**基类方法定义体**（annotation 面，非本卡写域）。建议：本卡作废，另开「继承族基类方法定义」卡（给 decomp 体/归属证据）。
