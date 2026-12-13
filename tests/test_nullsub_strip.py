@@ -38,3 +38,19 @@ def test_env_reverts():
         assert 'nullsub_2(' in emit_cpp._strip_nullsub_calls('nullsub_2(a);')
     finally:
         os.environ.pop('PAL3_DISABLE_NULLSUB_STRIP', None)
+
+
+def test_atexit_nullsub_becomes_noop():
+    assert emit_cpp._strip_nullsub_calls('atexit(nullsub_15);').strip() == '((void)0);'
+
+
+def test_atexit_other_handler_kept():
+    assert 'atexit(MyHandler)' in emit_cpp._strip_nullsub_calls('atexit(MyHandler);')
+
+
+def test_atexit_env_reverts():
+    os.environ['PAL3_DISABLE_NULLSUB_STRIP'] = '1'
+    try:
+        assert 'atexit(nullsub_15)' in emit_cpp._strip_nullsub_calls('atexit(nullsub_15);')
+    finally:
+        os.environ.pop('PAL3_DISABLE_NULLSUB_STRIP', None)

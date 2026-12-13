@@ -18,6 +18,7 @@ from stages.collect import collect_functions, get_class_dir, CLASS_DIRS
 # 保留实参求值（副作用），不产生任何调用符号；默认开，env 可回退。
 _NULLSUB_CALL_RE = re.compile(
     r'(?:\b[A-Za-z_]\w*\s*(?:->|\.|::)\s*)?\bnullsub(?:_\d+)?\s*\(')
+_ATEXIT_NULLSUB_RE = re.compile(r'\batexit\s*\(\s*(?:nullsub(?:_\d+)?)\s*\)')
 _NULLSUB_STRIP_ENV = 'PAL3_DISABLE_NULLSUB_STRIP'
 
 def _rewind_receiver(code, arrow_pos):
@@ -68,6 +69,8 @@ def _strip_nullsub_calls(code):
     """把 nullsub[/_N] 调用替换为「(void)实参…」逗号表达式（#722）。"""
     if not code or os.environ.get(_NULLSUB_STRIP_ENV) == '1':
         return code
+    # #724：atexit(nullsub_N) = 注册空处理器，语义 no-op，直接去掉调用符
+    code = _ATEXIT_NULLSUB_RE.sub('((void)0)', code)
     out, i = [], 0
     while True:
         m = _NULLSUB_CALL_RE.search(code, i)
