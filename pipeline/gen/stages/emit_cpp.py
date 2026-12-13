@@ -11,6 +11,123 @@ from data import store
 from stages.transform import run_transforms, make_context
 from stages.collect import collect_functions, get_class_dir, CLASS_DIRS
 
+
+# [#722] 空体/nullsub「少发符号」机制：IDA 的 nullsub_N 是编译器空折叠体，
+# 调用它没有语义作用；但按普通函数发射会生成 `?nullsub_N@@YAXZZ` 引用，
+# 链接期必然未解析。这里把调用整体化成「求值实参的逗号表达式」：
+# 保留实参求值（副作用），不产生任何调用符号；默认开，env 可回退。
+_NULLSUB_CALL_RE = re.compile(
+    r'(?:\b[A-Za-z_]\w*\s*(?:->|\.|::)\s*)?\bnullsub(?:_\d+)?\s*\(')
+_NULLSUB_STRIP_ENV = 'PAL3_DISABLE_NULLSUB_STRIP'
+
+def _rewind_receiver(code, arrow_pos):
+    """从 `->` 位置向左回退到接收者表达式起点。"""
+    k = arrow_pos - 1
+    while k >= 0 and code[k] in ' \t':
+        k -= 1
+    if k < 0:
+        return arrow_pos
+    if code[k] == ')':
+        depth = 0
+        while k >= 0:
+            if code[k] == ')':
+                depth += 1
+            elif code[k] == '(':
+                depth -= 1
+                if depth == 0:
+                    return k
+            k -= 1
+        return arrow_pos
+    while k >= 0 and (code[k].isalnum() or code[k] in '_.'):
+        k -= 1
+    return k + 1
+
+
+
+
+def _split_top_level_args(text):
+    """按顶层逗号切实参（括号/字符串感知）。"""
+    parts, depth, cur, i, n = [], 0, [], 0, len(text)
+    while i < n:
+        c = text[i]
+        if c in '([{':
+            depth += 1
+        elif c in ')]}':
+            depth -= 1
+        if c == ',' and depth == 0:
+            parts.append(''.join(cur).strip()); cur = []
+        else:
+            cur.append(c)
+        i += 1
+    if ''.join(cur).strip():
+        parts.append(''.join(cur).strip())
+    return parts
+
+
+def _strip_nullsub_calls(code):
+    """把 nullsub[/_N] 调用替换为「(void)实参…」逗号表达式（#722）。"""
+    if not code or os.environ.get(_NULLSUB_STRIP_ENV) == '1':
+        return code
+    out, i = [], 0
+    while True:
+        m = _NULLSUB_CALL_RE.search(code, i)
+        if not m:
+            out.append(code[i:]); break
+        head = m.group(0)
+        _ns_at = head.rfind('nullsub')
+        _arrow = max(head.rfind('->', 0, _ns_at), head.rfind('.', 0, _ns_at),
+                     head.rfind('::', 0, _ns_at))
+        j, depth = m.end(), 1
+        while j < len(code) and depth:
+            if code[j] == '(':
+                depth += 1
+            elif code[j] == ')':
+                depth -= 1
+            j += 1
+        _pre_arrow = -1
+        if _arrow < 0:
+            _k = m.start() - 1
+            while _k >= 0 and code[_k] in ' \t\r\n':
+                _k -= 1
+            if _k >= 1 and code[_k] == '>' and code[_k - 1] == '-':
+                _pre_arrow = _k - 1
+            elif _k >= 0 and code[_k] == '.':
+                _pre_arrow = _k
+        _ls = code.rfind('\n', 0, m.start()) + 1
+        _prefix = code[_ls:m.start()]
+        _is_decl = bool(_prefix.strip()) and re.match(
+            r'^[\sA-Za-z_][\w:\s\*&<>,\[\]]*$', _prefix) is not None
+        _k = j
+        while _k < len(code) and code[_k] in ' \t\r\n':
+            _k += 1
+        _is_def = _k < len(code) and code[_k] == '{'
+        if _is_decl or _is_def:
+            out.append(code[i:j]); i = j
+            continue
+        if _arrow >= 0 or _pre_arrow >= 0:
+            _rstart = _rewind_receiver(code, m.start() + _arrow if _arrow >= 0 else _pre_arrow)
+            # `recv->Cls::nullsub()`：再吃掉接收者与 `->`
+            _q = _rstart - 1
+            while _q >= 0 and code[_q] in ' \t\r\n':
+                _q -= 1
+            if _q >= 1 and code[_q] == '>' and code[_q - 1] == '-':
+                # `recv->Cls::nullsub()`：保留 recv 求值，只删 `->Cls::nullsub()`
+                out.append(code[i:_q - 1]); out.append(';')
+                _repl_done = True
+            else:
+                _repl_done = False
+            if not _repl_done:
+                out.append(code[i:_rstart]); out.append('((void)0)')
+        else:
+            args = _split_top_level_args(code[m.end():j - 1])
+            out.append(code[i:m.start()])
+            if args:
+                out.append('((void)(' + '), (void)('.join(args) + '), (void)0)')
+            else:
+                out.append('((void)0)')
+        i = j
+    return ''.join(out)
+
 # nullsub functions that are referenced in code but skipped from codegen.
 # These need empty function bodies generated in free_functions.cpp.
 _nullsub_stubs = set()
@@ -951,6 +1068,7 @@ def generate_class_cpp(cls_name, methods):
                            flags=_mflags)
         code = _apply_lvar_overrides(m['code'].strip(), m['addr'])
         code = run_transforms(code, ctx)
+        code = _strip_nullsub_calls(code)  # [#722] 空体不发射调用符号
         code = rewrite_memberfn_slot_assignments(code)   # [T9] memfnptr 槽赋值
         code = _apply_voidstar_casts(code)               # [L-VOIDCAST] void* 显式 cast 律
         code = code.replace('(void *)(g_pScriptObjArray)', '(void **)(g_pScriptObjArray)')  # [#618] void** 槽
@@ -1212,6 +1330,7 @@ def generate_free_funcs_cpp(funcs, atexit_aliases=None):
                            stub_registry=_stub_reg)
         code = _apply_lvar_overrides(f['code'].strip(), f['addr'])
         code = run_transforms(code, ctx)
+        code = _strip_nullsub_calls(code)  # [#722] 空体不发射调用符号
         code = rewrite_memberfn_slot_assignments(code)   # [T9] memfnptr 槽赋值
         code = _apply_voidstar_casts(code)               # [L-VOIDCAST] void* 显式 cast 律
         code = code.replace('(void *)(g_pScriptObjArray)', '(void **)(g_pScriptObjArray)')  # [#618] void** 槽

@@ -1,0 +1,40 @@
+"""#722：空体 nullsub 调用不再发射调用符号（机制判据）。"""
+from __future__ import annotations
+
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+for p in (ROOT / 'pipeline', ROOT / 'pipeline/gen', ROOT / 'pipeline/gen/stages'):
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
+import emit_cpp  # noqa: E402
+
+
+def setup_function(_fn):
+    os.environ.pop('PAL3_DISABLE_NULLSUB_STRIP', None)
+
+
+def test_void_stub_call_becomes_arg_evaluation():
+    out = emit_cpp._strip_nullsub_calls('nullsub_2(a, (int)b);')
+    assert 'nullsub_2' not in out
+    assert '(void)(a)' in out and '(void)((int)b)' in out
+
+
+def test_zero_arg_stub_removed():
+    assert emit_cpp._strip_nullsub_calls('nullsub_10();').strip() == '((void)0);'
+
+
+def test_member_stub_keeps_receiver_text():
+    out = emit_cpp._strip_nullsub_calls('(((CEffGroupNode *)&g))->CEffGroupNode::nullsub();')
+    assert 'nullsub' not in out
+    assert '(CEffGroupNode *)&g' in out
+
+
+def test_env_reverts():
+    os.environ['PAL3_DISABLE_NULLSUB_STRIP'] = '1'
+    try:
+        assert 'nullsub_2(' in emit_cpp._strip_nullsub_calls('nullsub_2(a);')
+    finally:
+        os.environ.pop('PAL3_DISABLE_NULLSUB_STRIP', None)
