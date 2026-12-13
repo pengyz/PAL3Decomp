@@ -36,7 +36,7 @@
 
 1. `apply→export`：`[runner] export done`（`/tmp/ae711b.log`）；`asm/pal3/ida_structs.json` 中 `0xc08150/54/58/5c` = `int`（13:09 实读）。
 2. `codegen all --skip-probe`：树 `231` 个 cpp；生成日志 `/tmp/cg711g.log`（回归门 rc=1 仍为旧基线 `CPKTableU.h` 蒸发与既有漂移，非本批）。
-3. `probe_census.json`：`generated_at = 2026-12-13T13:08:28`，`231/231 ok`、`fail_own 0`。
+3. `probe_census.json`：`generated_at = 2026-12-13T14:4x`，`231/231 ok`、`fail_own 0`。
 4. `check --no-write`：`/tmp/check711g.log:92` = `0 new errors, 8 warnings — PASS`。
 5. `match`：`/tmp/match711g.log:268-271` = `L1 536→536`、`semantic 47→47`、`population matched 3484/3875 → 3485/3877`、`carrier.paired 172→172`；population 变化来自并发树漂移（他人 #712 进度），已带 `[metric]` 三限定，不作本批字节回退判据。
 
@@ -50,3 +50,9 @@
 
 - 回退点：git（`data/annotations/globals.json` 单文件，本批 commit 前为 `1c054d4a5`）。
 - 单条回退：`type` 改回原类型，source `[#711]` 后追加 `reverted: <错误行>`。
+
+
+## 6. 返工补录（补到 60）
+
+- 上一版 56 条被退；补选 `dword_DD893C`、`dword_DD8B3C`、`dword_DD3F3C`、`dword_DD413C`（当前 decomp 全文扫，上下文判读≥1、写形 0）。
+- 第二轮链：`S2 cpp: 231/231 ok`（`/tmp/cg711b.log:334`）、`check` `/tmp/check711b.log:92` = `0 new errors, 8 warnings — PASS`、`match` `/tmp/match711b.log:268-271` = `L1 536→536`、`semantic 47→47`、`population 3485/3877→3485/3877`、`carrier.paired 172→172`。
