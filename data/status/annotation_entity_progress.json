@@ -1,0 +1,35 @@
+{
+ "generated_at": "2026-12-13T21:12:00+08:00",
+ "orders_total": 280,
+ "batch1_target": 60,
+ "globals_done": [
+  {
+   "order": "AE-003",
+   "va": "0x005d8b80",
+   "name": "byte_5D8B80",
+   "type": "char[2]"
+  },
+  {
+   "order": "AE-006",
+   "va": "0x5db9a0",
+   "name": "aRoll",
+   "type": "char[5]"
+  }
+ ],
+ "globals_done_count": 30,
+ "plan_blocked_count": 30,
+ "plan_blocked_reason": "pipeline/gen/stages/collect.py:292 对 name.startswith('sub_') 硬跳过；entity_decisions 只消费 exclude/declaration_only（pipeline/gen/data.py:81、pipeline/ida/export_full.py:516）⇒ 补 plan 行不产生定义/不降 unresolved；机制不存在，不是写域问题（lead thread seq2 定）",
+ "baseline": {
+  "unresolved": 416,
+  "note": "#724 后"
+ },
+ "status": "batch1_partial",
+ "measure": {
+  "unresolved_before": 416,
+  "unresolved_after": 386,
+  "S2": "231/231",
+  "check": "0 new errors, 8 warnings — PASS",
+  "L1": "536→536",
+  "census_generated_at": "2026-12-13T21:2x"
+ }
+}
