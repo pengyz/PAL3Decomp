@@ -122,6 +122,15 @@ extern "C" void __cdecl _amsg_exit(int);
 #define COERCE_INT(x) (*(int*)&(x))
 #define __PAIR64__(high, low) (((unsigned __int64)(high) << 32) | (unsigned int)(low))
 
+// [F-CG#731 2026-12-14] Hex-Rays 对相邻字节比较会产出 __PAIR16__(hi,lo) .
+// （hi 在高 16 位、lo 在低 16 位）。MSVC6 无该 intrinsics；用 __inline 函数 .
+// 而不是宏，避免实参双求值（实参可能带 ++/函数调用）。 .
+// 真实调用样例：asm/pal3/decomp/PAL3_GetCommandLineParamvoid_00406980.json .
+//   __PAIR16__(g_RoleSlotBuf.m_unk_0x196c.raw[590], 0) == (unsigned __int8)...raw[591] .
+static __inline unsigned int __PAIR16__(unsigned int hi, unsigned int lo) {
+  return ((hi & 0xFFFFu) << 16) | (lo & 0xFFFFu);
+}
+
 // 【2026-09-15 加】上面三个宏内部对实参取地址（`&(x)`）⇒ **实参必须是 lvalue**。 
 // 而 Hex-Rays 会产出 `COERCE_FLOAT(GetTickCount())` 这类**对 rvalue 取地址**的形态 
 // ⇒ MSVC6 报 `C2102: '&' requires l-value`（实测 pal3/src/Misc/UI3DCtrl.cpp:384/389）。 

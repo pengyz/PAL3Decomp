@@ -295,6 +295,8 @@ def _build_udt(members, til, is_union):
         udt.taudt_bits = 1024
 
     cursor = 0
+    _off_members = [m.get("offset") for m in members if isinstance(m.get("offset"), int)]
+    _needs_opaque = is_union and any(o not in (0, None) for o in _off_members)
     for m in members:
         mname = m.get("name", "")
         mtype = m.get("type", "int")
@@ -340,9 +342,30 @@ def _build_udt(members, til, is_union):
 
     result = ida_typeinf.tinfo_t()
     flag = ida_typeinf.BTF_UNION if is_union else ida_typeinf.BTF_STRUCT
-    if not result.create_udt(udt, flag):
-        log("[!] _build_udt: create_udt failed")
-        return None
+    ok = (not _needs_opaque) and result.create_udt(udt, flag)
+    if (not ok) or result.get_size() in (0, 0xFFFFFFFFFFFFFFFF):
+        # IDA 语义非法：union 成员非零 offset / struct 前置空洞无法表达时，
+        # 回落成「单成员 raw 字节视图」的合法 UDT（保留 size/偏移，#731）。
+        log("[!] _build_udt: fallback to opaque raw (%s, n=%d)" % (
+            "union" if is_union else "struct", len(members)))
+        _sz = 0
+        for _m in members:
+            _sz = max(_sz, (_m.get("offset") or 0) + _usz(_m.get("type", "int"), til))
+        _sz = max(_sz, 1)
+        _raw_t = _resolve_member_type("unsigned char[%d]" % _sz, til)
+        if _raw_t is None:
+            return None
+        _ru = ida_typeinf.udt_type_data_t()
+        _ru.is_union = bool(is_union)
+        _rm = ida_typeinf.udt_member_t()
+        _rm.name = "raw"
+        _rm.offset = 0
+        _rm.size = _raw_t.get_size() * 8
+        _rm.type = _raw_t
+        _ru.push_back(_rm)
+        _ru.total_size = _raw_t.get_size()
+        if not result.create_udt(_ru, flag):
+            return None
     return result
 
 
