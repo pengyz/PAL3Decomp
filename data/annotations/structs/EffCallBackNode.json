@@ -81,7 +81,7 @@
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。"
   },
   "0x004c34d0": {
-   "name": "DestroyEffCallBack",
+   "name": "~EffCallBackNode",
    "evidence_level": "unverified",
    "sig_model": {
     "return": "int",
@@ -90,7 +90,11 @@
     "varargs": false,
     "pending": false
    },
-   "role": "complete_dtor"
+   "role": "complete_dtor",
+   "flags": [
+    "dtor"
+   ],
+   "name_note": "#729 order 11：??1 目标 0x4c34d0 补 dtor 身份（role=complete_dtor 已有）"
   }
  },
  "vtables": [

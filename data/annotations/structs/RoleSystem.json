@@ -3050,7 +3050,10 @@
       "flags_evidence": "IDA名字形态=RoleSystem(??0构造); decomp文件=RoleSystem_RoleSystemvoid_00420290 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
     },
     "0x00420930": {
-      "name": "InitInternal",
+   "flags": [
+    "dtor"
+   ],
+      "name": "~RoleSystem",
       "source": "| 签名缺参批量 2026-10-06：ret 8/4=2 参 vs 签名 0——补 2 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）",
       "evidence_level": "unverified",
       "sig_model": {
