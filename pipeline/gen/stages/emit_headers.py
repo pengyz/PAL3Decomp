@@ -75,6 +75,28 @@ def _slot_key(addr):
     except Exception:
         return str(addr).lower()
 
+
+def _should_skip_inherited_slot(has_methods, slot_addr, method_addrs):
+    """[#717] 继承槽判定：本类 methods 非空且该槽地址不在其中 ⇒ 不发 virtual 声明。
+
+    - 本类 methods 为空（注解未建模）⇒ 保留兜底命名（现状），不跳；
+    - 本类 methods 含该地址 ⇒ 本类真覆写/自有，发声明；
+    - 本类 methods 非空但不含该地址 ⇒ 继承槽，靠基类声明，跳过。
+    """
+    if not has_methods:
+        return False
+    try:
+        a = int(str(slot_addr), 16)
+    except (ValueError, TypeError):
+        return False
+    for k in method_addrs or ():
+        try:
+            if int(str(k), 16) == a:
+                return False
+        except (ValueError, TypeError):
+            continue
+    return True
+
   # G1b 格式函数(20用例钉死)
 
 # [#366] _ns_udts.h 内联 union/struct 的「按值引用」判定——唯一实现。
@@ -3752,6 +3774,11 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
                 continue
             if not _nm:
                 _nm = (_m0 or {}).get('name') or _mapped_slot_name(cls_name, _slot_addr_hex, _vi)
+            # [#717] 继承槽：本类 methods 非空但无该地址 ⇒ 不发声明，靠基类（env 回退）
+            if os.environ.get('PAL3_DISABLE_INHERIT_SLOT_SKIP') != '1' and _should_skip_inherited_slot(
+                    bool(_methods_by_addr), _slot_addr_hex, list(_methods_by_addr.keys())):
+                _slot_names_by_addr.setdefault(_slot_key(_slot_addr_hex), set()).add(_nm)
+                continue
             # [dtor判定前置 2026-11-17 复核P0-C1] ~Cls/_scalar_dtor形必须先于合法标识符
             # 守卫处理——守卫把'~UIWnd'改写slot_5导致dtor分支死代码(C2555×56根因)。
             # dtor槽发射析构声明后continue, 永不进守卫/签名链。
