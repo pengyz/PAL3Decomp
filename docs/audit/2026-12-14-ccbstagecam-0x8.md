@@ -40,3 +40,16 @@
 - 保留理由：布局回到 IDB、`LerpToTarget` 5→3、S2/check/L1 全绿（L1 551 持平），且 `#752` 的 `base_size` 守卫已让 `PalScript` 等恢复。
 - 代价：删除式 dtor 符号消失（funcs −1、population −1）、vtable 槽 0 变为非虚（ABI 侧需要另卡恢复）。
 - 回退：`git checkout data/annotations/structs/CCBStageCam.json` 并重跑 apply→export→codegen 即恢复。
+
+## 7. 决定性算术（一条式子同时定 (a)(b) 与 sizeof）
+
+- decomp 原文（`asm/pal3/decomp/CCBStageCam_LerpToTargetvoid_004e7b50.json`）：`if ( this[1].m_Task[13].fp[1] == (char *)-1 || this[1].m_Task[13].fp[2] == (char *)-1 )`
+- 二进制原文：`0x004e7b50 mov edx,[ecx+0x1f74]`、`0x004e7b55 cmp [ecx+0x1f78],eax`。
+- `0x1F74 = sizeof(CCBStageCam) 0x1880 + m_Task 0x2E0 + 13*0x50 + fp[1] 4`；`0x1F78` 为 `+fp[2] 8`。
+- 同一式子证明：`sizeof(CCBStageCam)=0x1880`（IDB 6272 正确）、`tagCamTask` stride=`0x50=80`、`fp` 是 4 个指针（`bValid@+0x14` 由 `0x004e9f70 cmp [ebx+0x1f84],...` 再证）。
+- 由此「+0x8」是误读：LerpToTarget 的 `this` 是**两个 CCBStageCam 的数组**（`this[1]`），不是单对象后移。
+
+## 8. CCBStageCam 其它函数（checklist4 回退清单）
+
+当前 `data/status/s4_diff_detail.json`（同一棵树，两态相同）：`UpdateEditorState 3369`、`UpdateStageCamera 3234`、`ClampViewAngle 664`、`ApplyShake 416`、`CalculateFOV 386`、`UpdateFollowTarget 366`、`UpdateOrbit 227`、`PopulateCameraListView 256`、`LoadEditorCam 162`、`UpdateSmooth 150`、`CCBStageCam 139`、`Reset 100`、`Create 100`、`InterpolateAngle 107`、`AddCurCamToEditor 103`、`SaveEditorCam 78`、`UpdateTransition 47`、`IsEditorCamValid 27`、`~CCBStageCam 12`、`DelEditorCam 10`、`Destroy 10`、`SetBlendWeight 8`、`ResetViewport 7`、`LerpToTarget 3`、`Update 2`。删除 vtables 前后逐项相同（no-op），无一回退。
+
