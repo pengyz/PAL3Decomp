@@ -134,7 +134,7 @@ public:
     int LightEnable[8];                        // +0x578 (0x20)
     gbFogParam FogParam;                       // +0x598 (0x34)
     gbTexture* m_pCurTexture[8];               // +0x5CC (0x20)
-    char _pad5EC[4];                           // +0x5EC
+    // [2026-12-14 #760] 删除 _pad5EC[4]：m_pCurTexture[8] 结束于 0x5EC，4 字节对齐 sizeof=0x5F0=1520（IDB size） 
     // total sizeof = 0x5F0
 
     gbGfxManager();

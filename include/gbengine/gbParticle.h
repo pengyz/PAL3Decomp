@@ -248,6 +248,7 @@ public:
     char _effectData2[0x5C];               // +0xBC: remaining data (offsets 188-279)
     float SpaceScale;                      // +0x118: space scale factor (T145: 与注解 gbParticleEffect.json:126 同 offset 280 对齐命名)
     gbMatrix4 worldTransform;              // +0x11C: world transform matrix
+    char _pad15C[4];                       // +0x15C: #760 二进制 new(0x160)=352，IDB size=352
 
     gbParticleEffect(void);
     gbParticleEffect(const gbParticleEffect& other);
@@ -301,6 +302,7 @@ struct gbDropUnit {
 };
 
 /* ======== gbDropGroup ======== */
+#pragma pack(push,4)  // #760: 二进制 new(0x50)=80 证明原工程 4 字节对齐（含 double 的类） 
 
 // sizeof = 0x50 = 80 bytes (verified from IDA constructor)
 // Layout: vtable + 19 DWORDs
@@ -356,6 +358,7 @@ private:
 class GBAPI gbSnow : public gbDropGroup {
 public:
     float swayAmplitude;         // +0x50 (IDA: this[20])
+    char _pad54[4];              // +0x54: #760 二进制 new(0x58)=88，IDB size=88（尾部 4B 未建模）
 
     gbSnow(int maxDrops, const gbDropDesc* dropDesc, const char* texName, float amplitude);
     gbSnow(const gbSnow& other);
@@ -367,3 +370,5 @@ private:
     virtual void Update(float deltaTime);
     virtual void Draw(void);
 };
+#pragma pack(pop)  // #760
+
