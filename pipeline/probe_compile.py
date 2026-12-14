@@ -274,9 +274,19 @@ def keep_build(report, generated_at):
     objs = sorted(fn for fn in os.listdir(OBJ_DIR) if fn.endswith('.obj'))
     sizes = {fn: os.path.getsize(os.path.join(OBJ_DIR, fn)) for fn in objs}
     if sum(sizes.values()) > KEEP_LIMIT_BYTES:
+        # checklist3：超阈值只留「被 diff 引用」的单元 + env 显式名单
+        import re as _re
         only = {x.strip() for x in os.environ.get('PAL3_KEEP_OBJS_ONLY', '').split(',') if x.strip()}
-        if only:
-            objs = [fn for fn in objs if fn in only]
+        keys = set()
+        try:
+            _det = (Path(REPO) / 'data' / 'status' / 's4_diff_detail.json')
+            _du = json.loads(_det.read_text(encoding='utf-8')).get('units') or {}
+            for _u in _du:
+                keys.add(hashlib.md5(_u.encode('utf-8')).hexdigest()[:10])
+        except (OSError, ValueError, json.JSONDecodeError):
+            pass
+        objs = [fn for fn in objs
+                if fn in only or any(k in fn for k in keys)]
     for fn in objs:
         shutil.copy2(os.path.join(OBJ_DIR, fn), os.path.join(dest, fn))
     report_units = []
