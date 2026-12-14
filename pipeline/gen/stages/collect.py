@@ -290,6 +290,13 @@ def collect_functions(decomp_dir=None):
             continue
         if name.startswith('sub_'):
             _census['sub_'] += 1
+            # [#767] env 开关：ON 时把 sub_ 自由函数按 decomp 体发射（默认关，命名铁律）。
+            # 这是根因验证实验，不是默认路径；结论见 docs/audit/2026-12-15-emit-sub-funcs.md。
+            import os as _os_767
+            if _os_767.environ.get('PAL3_EMIT_SUB_FUNCS') == '1':
+                free_funcs.append({'name': name, 'code': code, 'addr': addr,
+                                   'sig': sig, '_sub_767': True})
+                _census['sub_emit'] = _census.get('sub_emit', 0) + 1
             continue
 
 
