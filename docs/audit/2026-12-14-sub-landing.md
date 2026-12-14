@@ -140,8 +140,39 @@
 - 注：`data/status/link_census.json` 的 unresolved（292）是更早一次 census 的陈旧快照，与本次 `link_probe` 的 408 不同口径，doc 以 `link_probe` 实时输出为准。
 - 本卡只交负结果与教训，不再动 `pipeline/gen/`、不再动 IDB。
 
+
+### 4.1 函数隶属表不等于 UDT 成员向量（本轮补充）
+
+- `0x434760` 的 IDB 原名是 `?sub_434760@PtrArray@@QAEHXZ`（成员）；`PtrArray` 的 UDT `methods=0`，`set_methods([])` 删不到它；`idc.SetType(ea, 'int __cdecl sub_434760()')` + `ida_name.set_name(ea, 'sub_434760', SN_FORCE)` 后 `get_func_name` 才变 `sub_434760`。⇒ 「删成员」要同时改类型与函数名，UDT 向量只是其中一面。
+
+### 4.2 `__asm` 全局兜底不能「跳过声明」（C2094）
+
+- 先按「已注册名不发 `static int`」修 C2373，结果 `ScriptVM.cpp:2053 C2094 label 'dword_D8BEC4' was undefined` —— `__asm` 操作数没有声明时被当标签。
+- 正确形态：注册表内有该名 ⇒ 发 `extern <注册表 type> <name>;`（`dword_D8BEC4` 为 `int`）；未注册 ⇒ 仍 `static int`。env `PAL3_DISABLE_637_ASM_GLOBAL_EXTERN=1` 回退；单测 `pipeline/gen/tests/test_637_asm_global_fallback.py` 4 passed（const/非 const/未注册/env）。
+
+## 5. 复位后终值（时间盒内实测，2026-12-15 02:3x）
+
+| 项目 | 基线（#762 后） | 试点 20 条 | SetType 复位 | presurgery + 删隶属（最终） |
+|---|---|---|---|---|
+| S2 | 231/231 | 229/231 | 229/231 | **231/231** |
+| units_linked | 231 | 229 | 229 | **231** |
+| unresolved | 292 | 423 | 408 | **293**（+1，差集见 §5.1） |
+| L1 | 552 | 未跑 | 443 | **554** |
+
+- `probe_census generated_at 2026-12-15T02:18:49`；`check --no-write` 尾行 `0 new errors, 8 warnings — PASS`；`match` population `matched=3490/3862`、`semantic 37`。
+- 生成器修：`pipeline/gen/stages/stage5_fixup.py:_fix_637_asm_operand_decls` 注册名发 extern、其余 static；IDB 修：`0x434760` 去 PtrArray 成员身份。
+- 树已回 12-14 基线形态；`data/status/link_census.json` 已用本次 `link_probe` 重写（`generated_at` 见文件）。
+
+### 5.1 与 12-14 17:56 census 的差集（extra 1 / fixed 0）
+
+```
++ ?UpdateCamera@CCBStage@@QAEXH@Z
+```
+
+- 该符号不在 #764 试点清单（83 条 sub_ 里没有它），来自 12-14 17:56 之后其它卡的导出面变化；本卡未改 `CCBStage` 注解/头，按「不硬凑」原则不改，交 owner 判是否归 #767 或新卡。
+
 ## 6. 下一批判据
 
 1. 仅 `this_offset` 有值（且与调用点 ecx 一致）或 `methods_key` 命中已存在方法时，才允许按 `class_member` 落地；`call_site_this` 只作候选。
-2. 自由 `YAH/YAX` 符号须先由生成器支持 `sub_` 自由函数发射（另卡）再谈签名。
+2. 自由 `YAH/YAX` 符号须先由生成器支持 `sub_` 自由函数发射（另卡 #767）再谈签名；本轮只修了 `__asm` 操作数的全局 extern 形态。
 3. 任何 methods 试点先备份 IDB；回退按 §2.3 复位函数，不能只 `git checkout`。

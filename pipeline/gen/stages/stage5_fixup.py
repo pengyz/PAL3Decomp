@@ -4064,6 +4064,10 @@ def forward_addr_reg_uses(code):
 #      ⇒ 字节不匹配。故降为注释：零代码产出、信息不丢、可回溯。
 _RE_REG_DEREF_READ = re.compile(
     r'(\.\s*[xyzw][xyzw]?\s*=\s*)\*\s*(reg_[A-Z]\w*)\s*;')
+# #764：`.Color = *reg_X;`（uint 成员读，非 .x/.y/.z 形）——原规则漏配导致
+# `*reg_EDI` 对 `unsigned long` 声明 C2100。Color 为 unsigned int，按 4 字节读位等价。
+_RE_REG_DEREF_COLOR_READ = re.compile(
+    r'(\.\s*(?:Color|color)\s*=\s*)\*\s*(reg_[A-Z]\w*)\s*;')
 _RE_REG_DEREF_ET = re.compile(
     r'^([ \t]*)\*\s*(reg_[A-Z]\w*)\s*=\s*(_ET\d+)\s*;[ \t]*$', re.M)
 
@@ -4197,6 +4201,8 @@ def fix_reg_deref_forms(code):
         if not code or 'reg_' not in code:
             return code
     out = _RE_REG_DEREF_READ.sub(r'\1*(float *)\2;', code)
+    if os.environ.get('PAL3_DISABLE_REG_COLOR_DEREF') != '1':
+        out = _RE_REG_DEREF_COLOR_READ.sub(r'\1*(unsigned int *)\2;', out)
     out = _RE_REG_DEREF_ET.sub(
         r'\1// [I1] \3 占位宏右值（_ETn 只读约定·无可表达语义）——'
         r'原 `*\2 = \3;` 已由上方 asm 存储覆盖\n', out)
@@ -5260,19 +5266,55 @@ _RE_637_ASM_BLOCK = re.compile(r'__asm\s*\{[^{}]*\}')
 _RE_637_ASM_IDENT = re.compile(r'\b(arg_[A-Za-z0-9_]+|dword_[0-9A-Fa-f]{6,})\b')
 
 
+_REGISTERED_GLOBALS_CACHE = {}
+
+
+def _registered_global_types():
+    """globals.json 里已注册全局的 name→type 映射（#764：__asm 兜底发 extern <type>）。"""
+    import json as _json
+    import os as _os
+    try:
+        st = _os.stat('data/annotations/globals.json')
+    except OSError:
+        return set()
+    key = (st.st_mtime, st.st_size)
+    if _REGISTERED_GLOBALS_CACHE.get('key') != key:
+        try:
+            data = _json.load(open('data/annotations/globals.json', encoding='utf-8'))
+            m = {}
+            for v in data.values():
+                if not isinstance(v, dict) or not v.get('name'):
+                    continue
+                m[v['name']] = str(v.get('type') or 'int')
+            _REGISTERED_GLOBALS_CACHE['set'] = m
+        except Exception:
+            _REGISTERED_GLOBALS_CACHE['set'] = {}
+        _REGISTERED_GLOBALS_CACHE['key'] = key
+    return _REGISTERED_GLOBALS_CACHE['set']
+
+
 def _fix_637_asm_operand_decls(code):
-    """C2094：__asm 内未声明的操作数名（arg_C/dword_XXXXXX）→ 文件级 static 声明。"""
+    """C2094：__asm 内未声明的操作数名（arg_C/dword_XXXXXX）→ 文件级 static 声明。
+
+    #764：若该名字已在 globals.json 注册（globals.h 已 extern 声明），不再发 static——
+    否则 `static int dword_C1109C` 与 `extern const unsigned int` 冲突（C2373）。
+    """
     names = set()
     for blk in _RE_637_ASM_BLOCK.findall(code):
         names.update(_RE_637_ASM_IDENT.findall(blk))
     if not names:
         return code
+    import os as _os637
+    registered = {} if _os637.environ.get('PAL3_DISABLE_637_ASM_GLOBAL_EXTERN') == '1' else _registered_global_types()
     decls = []
     for n in sorted(names):
         if re.search(r'(?m)^\s*(?:static\s+)?(?:int|unsigned(?:\s+int)?|float)\s+%s\b'
                      % re.escape(n), code):
             continue
         if re.search(r'[\(,]\s*%s\s*(?:[,\)])' % re.escape(n), code):
+            continue
+        if n in registered:
+            decls.append('extern %s %s;' % (registered[n], n))
             continue
         decls.append('static int %s;' % n)
     if not decls:
