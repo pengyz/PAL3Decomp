@@ -799,13 +799,18 @@ def compare_units(passing, flags, decomp_idx, mangled_map, base_idx,
                          'va': '0x%08x' % e['va'], 'status': status,
                          'match_pct': round(res['match_pct'], 1), 'size': size})
             if not res['perfect']:
+                _okb = text[idx0:idx0 + size]
                 detail.setdefault(unit, []).append({
                     'symbol': sym[:80], 'name': e['name'], 'va': '0x%08x' % e['va'],
                     'size': size, 'obj': obj, 'compiled_len': res['compiled_size'],
                     'n_diff': len(res['diffs']), 'first_diff': res['first_diff'],
                     'sem_reg': res.get('sem_reg',0), 'sem_real': res.get('sem_real',0),
                     'semantic_match': res.get('semantic_match',False),
-                    'reloc_skipped': res['reloc_diffs'], 'diffs': res['diffs'][:64]})
+                    'reloc_skipped': res['reloc_diffs'], 'diffs': res['diffs'][:64],
+                    # [747] 纯离线布局分类输入：原始/编译字节（截 256B）。
+                    # 不写反汇编串（orig_ins/comp_ins 留空）——分类器只用字节形态。
+                    'orig_hex': _okb[:256].hex(), 'comp_hex': compiled[:256].hex(),
+                    'orig_ins': '', 'comp_ins': ''})
         stats['match_L1'] += p1
         stats['partial'] += pp
         print('  [%3d] %-45s funcs=%3d matched=%3d L1=%2d partial=%2d'
@@ -898,6 +903,10 @@ def main():
     ap.add_argument('--limit', type=int, default=0)
     ap.add_argument('--flags', default=None,
                     help='override CL flags, e.g. --flags "/TP /c /O2 /Gy"')
+    ap.add_argument('--no-layout', action='store_true',
+                    default=os.environ.get('PAL3_NO_LAYOUT') == '1',
+                    help='skip the offline layout-diff classification line (#747); '
+                         'also enabled by env PAL3_NO_LAYOUT=1 (cli.py match path)')
     ap.add_argument('--flags-matrix', action='store_true',
                     help='compile+compare a unit sample under probe defaults, '
                          'the hypothesis set, and leave-one-out perturbations; '
@@ -1033,6 +1042,13 @@ def main():
          'units': detail}, indent=1, ensure_ascii=False))
     print('diff detail -> %s (%d partial rows in %d units)'
           % (_detail_out, sum(len(v) for v in detail.values()), len(detail)))
+    if not getattr(args, 'no_layout', False) and detail:
+        try:
+            from tools.layout_diff_classify import classify_units, fmt_stats
+            _ld = classify_units(detail)
+            print(fmt_stats(_ld['stats'], _ld['items']))
+        except Exception as _le:  # 分类失败不得影响 match 判据/退出码
+            print('[LayoutDiff] skipped: %s' % str(_le)[:120])
     # [V5 汇编差分 2026-12-04] 只读展示：tools/asm_v5_diff.py 的最近一次结果。
     #   match 本身不重跑 V5（要编译+objdump，慢且只覆盖有真值的单元），
     #   因此这里只把已有结果打一行；没有结果时打 NOT_AVAILABLE，不影响退出码。
