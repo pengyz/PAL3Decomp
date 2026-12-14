@@ -69,3 +69,13 @@ PY
 
 - v1 判据只按注释名计数，删 240 条后：`S2 228/231`（`CCBUIPanel.cpp:2031 stru_56AF80`、`SkillUI.cpp:336 stru_5706CC` C2065；`free_functions.cpp:145 Init` C2660）、`unresolved 294→429`、`L1 537→532`。
 - 根因：同 VA 的导出/兜底名仍被引用（别名引用未计入）。已 `git checkout data/annotations/globals.json` 全量恢复，改 VA 级别名判据后重算为 238 条。
+
+## 9. 不可落地项（lead 2026-12-14 11:3x 裁定：只记账，不改数据）
+
+1. **台账 `row_count` 与人口口径**：`data/status/ghost_globals.json` 头字段 `population=2440`、`classification_sum=2440`，但 `row_count=72`——台账只落 72 条 host 别名样本（生成器 `/tmp/build_ghost.py` 已不在仓库，逐条 2440 行落盘不在本卡写域）。本卡人口按 `population=2440` 计，逐条清单以 `data/status/globals_artifact_progress.json.removed.rows`（218 行）为准。
+2. **`function_static 41` 未下沉**：下沉需要 `functions.json`/`structs` 的 `function_statics` 注解（#661 机制），本卡写域不含；single 列 `not_done.function_static_41`，未做任何“假下沉”。
+3. **`standalone 1597` 未批量改**：按卡面只抽样 50 条给判据（`sample_50`），单点引用 25 / 多引用 19 / host 别名 6。
+
+## 10. 扩写域修（lead 11:3x 裁定 2）
+
+- `data/annotations/structs/UIFrameWnd.json` 的 `0x0043BBB0`（name `BBB0`、`role: complete_dtor`）补 `flags: ["dtor"]`，使 `UIFrameWnd::~UIFrameWnd` 恢复身份；重跑 apply→export→codegen→link→check→match，L1 以 match 输出为准（目标 537 不回退）。
