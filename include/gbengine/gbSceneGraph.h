@@ -9,6 +9,8 @@
 
 // Forward declarations (defined after this header or circular deps)
 class gbVisNode;
+class gbOctreeNode;
+class gbOctree;
 class gbVolModNode;
 class gbDynVertBuf;
 struct gbTextureArray;
@@ -140,23 +142,36 @@ public:
 //   +19244  bSceneActive (byte flag)
 class GBAPI gbSceneGraph {
 public:
-    void* renderObjPool;                      // +0x0000 [0]: malloc(0x70000) = 4096 gbRenderInfoObj
-    int numRenderObjs;                        // +0x0004 [1]: current render obj count
-    void* volModNodePool;                     // +0x0008 [2]: spatial structure
-    gbVisNode* rootNode;                      // +0x000C [3]: root scene node
-    gbRenderInfoObj shadowInfoPool[16];       // +0x0010: shadow volume render info slots (16×112=1792)
-    int numShadowVolumes;                     // +0x0710 [452]: shadow volume count
-    gbVolModNode* volModNodes[256];           // +0x0714 [453..]: volume modifier node pointers
-    gbMatrix4 matrixPool[256];                // +0x0B14: 256 matrices (16384 bytes)
-    int numVolModNodes;                       // +0x4B14 [4805]: volume modifier count
-    gbGfxManager* pGfxManager;                // +0x4B18 [4806]
-    gbVisNode* skyBoxNode;                    // +0x4B1C [4807]
-    gbRenderEffect* shadowQuadEffect;         // +0x4B20 [4808]
-    gbCamera* activeCamera;                   // +0x4B24 [4809]
-    gbBladeMgr* bladeMgr;                     // +0x4B28 [4810]
-    unsigned char bSceneActive;               // +0x4B2C: scene rendering flag
-    char _pad[3];
-    unsigned char pnodebuf[2048];    // buffer for scene node data
+    /* [2026-12-14 #758] 以二进制为准统一到 IDB/注解布局 (size 0x106B8 = 67256)。 
+       二进制旁证: 0x46ddc0 lea edi,[ebp+0x4008]; 0x46f031 lea eax,[esi+edx*4+0x4008];
+       0x46f932 lea ebx,[esi+0x4008] —— 全部按 pnodebuf@0x4008 的 *4 索引； 
+       SDK 旧布局的 pnodebuf char[2048]@0x4B30 与之冲突（无任何 [reg+0x4b30] 访问）。 
+       旧名映射: renderObjPool→pAllRObj, volModNodes→pAllVolMod, matrixPool→VolModXform,
+       numVolModNodes→nVolModNode, pGfxManager→pGfxMgr, skyBoxNode→pSkyBox,
+       shadowQuadEffect→pShadowQuadEffect, activeCamera→pCamera, bladeMgr→pBladeMgr. */
+    gbRenderInfoObj* pAllRObj;               // +0x0000: malloc(0x70000) 4096 个 render obj
+    int index[4096];                         // +0x0004: render obj 索引表 
+    int CurRObjPos;                          // +0x4004
+    gbOctreeNode* pnodebuf[4096];            // +0x4008: 场景节点缓冲（IDB 类型） 
+    gbOctree* pOctree;                       // +0x8008
+    gbVisNode* pSceneRoot;                   // +0x800C
+    gbRenderInfoObj pAllShadowObj[16];       // +0x8010
+    int nShadowObj;                          // +0x8610
+    gbVolModNode* pAllVolMod[256];           // +0x8614
+    gbMatrix4 VolModXform[256];              // +0x8B14
+    int nVolModNode;                         // +0xCB14
+    gbGfxManager* pGfxMgr;                   // +0xCB18
+    gbVisNode* pSkyBox;                      // +0xCB1C
+    gbRenderEffect* pShadowQuadEffect;       // +0xCB20
+    gbCamera* pCamera;                       // +0xCB24
+    gbBladeMgr* pBladeMgr;                   // +0xCB28
+    gbRenderInfoObj m_WaterNode[128];        // +0xCB2C
+    int m_nWaterNode;                        // +0x1031C
+    gbRenderInfoObj m_CVDNode[8];            // +0x10320
+    int m_nCVDNode;                          // +0x10690
+    unsigned char m_renderOctree;            // +0x10694
+    unsigned char m_renderWater;             // +0x10695
+    unsigned char m_bAttachSceneWater;       // +0x10696
 
     gbSceneGraph(gbGfxManager* gfxMgr, const gbVec3D& param2, float param3);
     ~gbSceneGraph(void);
@@ -172,3 +187,4 @@ public:
     void SetBladeTimeScale(float scale);
     void ResetBladeMgr(void);
 };
+typedef char gbSceneGraph_size_check[(sizeof(gbSceneGraph) == 0x106B8) ? 1 : -1];
