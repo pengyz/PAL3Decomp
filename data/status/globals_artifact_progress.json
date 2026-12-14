@@ -12165,5 +12165,53 @@
  "standalone_criteria": "standalone 抽样判据：refs=当前 decomp 整词引用数；ref_files=引用它的 decomp 文件数；host=VA 落在 ghost_globals.host_intervals 内则判 host_interior 别名；refs>=2 判真实全局（keep），refs==1 判单点引用（待 host/函数内 static 复核，不批量删）",
  "criterion": "删除判据 v3：VA 的注解名+导出名+IDA 兜底名形（前缀+8位/去前导零两种 hex）在当前 decomp 全为 0 引用；v1/v2 漏了无前导零名（byte_56AF80 等），已回退重算",
  "v1_incident": "v1 删 240 条后 S2 228/231（CCBUIPanel/ SkillUI C2065、free_functions C2660）、unresolved 294→429、L1 537→532；根因=别名引用漏判；已 git checkout 恢复并改 v2 判据",
- "per_row_evidence": "每条 removed.rows 带 evidence：PE 段名/文件偏移/首4字节/checked 名集合/decomp 引用数（全 0）"
+ "per_row_evidence": "每条 removed.rows 带 evidence：PE 段名/文件偏移/首4字节/checked 名集合/decomp 引用数（全 0）",
+ "batch2": {
+  "task": "#742",
+  "generated_at": "2026-12-14T13:3x",
+  "asm_rescan": {
+   "rows_checked": 218,
+   "cpp_files_total": null,
+   "cpp_files_with_asm": 7,
+   "hits": 0,
+   "criterion": "218 条已删项逐条在 pal3/src/**/*.cpp 的 __asm 块内整词匹配（注解名/导出名/9 前缀×8位与无前导零 hex，共 12 名形）",
+   "sample_note": "card 样本 g_fScriptTileSize/0x00d8c17c 不在 218 条已删名单内；globals.json 仍保留 g_fScriptTileSize2（float 位形读取在 decomp 而非 __asm）"
+  },
+  "off_ptr": {
+   "remaining": 36,
+   "all_referenced": true,
+   "evidence": "36 条 off_ 条目在 asm/pal3/decomp 整词引用均 ≥1（grep -wF）"
+  },
+  "function_static": {
+   "total_in_ledger": 46,
+   "status": "not_done",
+   "reason": "需扩写域到 data/annotations/functions.json；本卡写域不含"
+  },
+  "removed": {
+   "count": 2,
+   "rows": [
+    {
+     "va": "0x00dba118",
+     "name": "dword_DBA118",
+     "type": "int",
+     "evidence": "decomp 全库 0 引用（名字与 0x00DBA118 裸地址）；IDA 导出无此条目；零写点 phantom"
+    },
+    {
+     "va": "0x00dd553c",
+     "name": "dword_DD553C",
+     "type": "int",
+     "evidence": "decomp 全库 0 引用（名字与 0x00DD553C 裸地址）；IDA 导出无此条目；零写点 phantom"
+    }
+   ]
+  },
+  "before_count": 2400,
+  "after_count": 2398,
+  "gates": {
+   "s2": "231/231",
+   "unresolved": 293,
+   "check": "0 new PASS",
+   "l1": "537->537",
+   "generated_at": "2026-12-14T13:5x"
+  }
+ }
 }
