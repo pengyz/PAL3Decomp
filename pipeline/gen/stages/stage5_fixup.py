@@ -1720,7 +1720,7 @@ def _fix_line_this_compare_bits(line, ctx):
     out = re.sub(r'\(int \*\*\)\s*([A-Za-z_]\w*(?:\[\d+\])*(?:\[\d+\])*)\s*(==|!=)\s*(\(unsigned long\))',
                  r'(unsigned long)\1 \2 \3', out)
     # 形2：`*(int **)(EXPR) <op> (unsigned long)Y` → `(unsigned long)(*(int **)(EXPR)) <op> (unsigned long)Y`
-    out = re.sub(r'(?P<ind>\s*(?:if|while)\s*\(\s*)(?P<lhs>\*\(\s*int \*\*\s*\)\s*\([^()]*(?:\([^()]*\)[^()]*)*\))\s*(?P<op>==|!=)\s*(?P<rhs>\(unsigned long\)[^)\s]+)',
+    out = re.sub(r'(?P<ind>\s*(?:if|while)\s*\(\s*)(?P<lhs>\*\(\s*int \*\*\s*\)\s*\((?:[^()]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))*\))\s*(?P<op>==|!=)\s*(?P<rhs>\(unsigned long\)[^)\s]+)',
                  lambda m: '%s(unsigned long)(%s) %s %s' % (m.group('ind'), m.group('lhs'), m.group('op'), m.group('rhs')),
                  out)
     return out

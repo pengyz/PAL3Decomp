@@ -501,6 +501,45 @@ def _make_vtable_method_type(ann_sig, vm_short, til, cls_name=None):
     return mtif
 
 
+
+def _derive_base_size(base_class, all_structs):
+    """[#752] 有 bases 无 base_size 时，从注解登记推导基类尺寸；缺证据返回 0。
+
+    `build_struct_decl` 的旧守卫在缺 `base_size` 时静默丢弃 `base_class`，
+    导致「注解有 bases、导出 bases=[]」的类被拍平（PalScript 等 7 类）。
+    这里只读注解自身的 binary_size/pdb_size；仍无证据时由调用方 WARN 降级。
+    """
+    if not base_class or not isinstance(all_structs, dict):
+        return 0
+    info = all_structs.get(base_class)
+    if not isinstance(info, dict):
+        return 0
+    for key in ('binary_size', 'pdb_size'):
+        try:
+            v = int(info.get(key) or 0)
+        except (TypeError, ValueError):
+            v = 0
+        if v > 0:
+            return v
+    return 0
+
+
+def _guard_base_class(base_class, base_size, all_structs):
+    """[#752] bases 有值但缺 base_size 时的三选一守卫结果。
+
+    返回 (base_class, base_size, derived)：
+    - 能推导（基类注解二进制尺寸已知）⇒ 保留继承，derived=True；
+    - 无证据 ⇒ 降级为无基类（derived=False），调用方必须 WARN，不得静默。
+    """
+    if not base_class or base_size:
+        return base_class, base_size, False
+    if os.environ.get('PAL3_NO_BASE_SIZE_DERIVE') == '1':
+        return None, 0, False
+    size = _derive_base_size(base_class, all_structs)
+    if size:
+        return base_class, size, True
+    return None, 0, False
+
 def _ann_member_name(minfo, off, cls_name):
     """[#366] 缺 name 的成员注解 → 可读错误（文件由调用方日志补），禁止裸 KeyError。"""
     if not isinstance(minfo, dict):
@@ -533,7 +572,13 @@ def build_struct_decl(name, struct_info, all_structs=None, vtables=None):
     # UIWnd/SceneObj writes without base_size cost 9 S2 units). Configured
     # chains (UIFrameWnd:UIWnd base_size=68 etc.) are unaffected.
     if base_class and not base_size:
-        base_class = None
+        base_class, base_size, _derived = _guard_base_class(base_class, base_size, all_structs)
+        if _derived:
+            print('[base-class] %s: base_size=%d derived from annotation "%s"'
+                  % (name, base_size, base_class))
+        else:
+            print('[base-class] WARN %s: bases present but no base_size evidence; '
+                  'base dropped (would flatten layout)' % name)
     # Handle multiple inheritance: only use first base (IDA's struct model limitation)
     if isinstance(base_class, list):
         base_class = base_class[0] if base_class else None
@@ -1043,6 +1088,24 @@ def create_fixed_struct(name, struct_info, all_structs, vtables, til):
         base_size = struct_info.get("base_size", 0)
         # Filter out template expression names (with <>) that won't resolve in TIL
         _concrete_bases = [bc for bc in base_classes if '<' not in bc and '>' not in bc]
+        # [#752] 有 bases 无 base_size：先从 IDB 基类 UDT 尺寸推导，避免静默拍平
+        # （PalScript 等 7 类：注解有 bases、导出 bases=[]，根因即 base_size=0 跳过整个基类循环）。
+        if _concrete_bases and base_size <= 0 \
+                and os.environ.get('PAL3_NO_BASE_SIZE_DERIVE') != '1':
+            for _bc in _concrete_bases:
+                _t = ida_typeinf.tinfo_t()
+                if not _t.get_named_type(til, _bc):
+                    continue
+                _sz = _t.get_size()
+                if _sz not in (0, 0xFFFFFFFFFFFFFFFF):
+                    base_size = _sz
+                    print('[base-class] %s: base_size=%d derived from IDB UDT "%s"'
+                          % (struct_info.get('name', '?'), _sz, _bc))
+                    break
+            if base_size <= 0:
+                print('[base-class] WARN %s: bases=%s but no IDB/annotation size; '
+                      'base dropped (would flatten layout)'
+                      % (struct_info.get('name', '?'), _concrete_bases))
         # For multiple inheritance, compute total base size by looking up each base
         if len(base_classes) > 1:
             total_base = 0
