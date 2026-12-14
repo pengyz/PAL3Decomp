@@ -7,7 +7,9 @@
   "total_keys": 2618
  },
  "after": {
-  "total_keys": 2400
+  "total_keys": 2398,
+  "batch1": 2400,
+  "batch2": 2398
  },
  "removed": {
   "count": 218,
@@ -11533,7 +11535,12 @@
      "rule": "all names 0 refs in asm/pal3/decomp/*.json (whole-token)"
     }
    }
-  ]
+  ],
+  "total": 220,
+  "by_batch": {
+   "batch1": 218,
+   "batch2": 2
+  }
  },
  "not_done": {
   "literal_258": "ghost ledger literal=258 at 2026-12-07; 87 条仍以 globals 条目存在且 0 引用，本批已删；其余已在 #659/#689/#735 迁移/删除或仍被 decomp 引用（保留）",
@@ -12212,6 +12219,16 @@
    "check": "0 new PASS",
    "l1": "537->537",
    "generated_at": "2026-12-14T13:5x"
+  }
+ },
+ "restored": 0,
+ "kept": {
+  "count": 22,
+  "definition": "零引用但按墓碑（无名 skip）、G7「零引用≠可删（表片段）」、const_data 表/状态类判据保留的注解条目",
+  "categories": {
+   "unnamed_skip_tombstone": 6,
+   "G7_table_fragment": 5,
+   "const_data_table_or_state": 11
   }
  }
 }

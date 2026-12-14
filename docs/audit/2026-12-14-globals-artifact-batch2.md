@@ -65,13 +65,14 @@
 
 | 类别 | 计数 |
 |---|---|
-| 删除 | 2 |
+| 删除（batch1 218 + batch2 2） | **220** |
 | 保留（off_ptr 仍引用） | 36 |
+| 保留（零引用但按墓碑/G7/表状态裁决不删） | 22 |
 | 恢复（asm 命中） | 0 |
-| not_done（function_static） | 46 |
-| `globals.json` 条数 | 2400 → **2398** |
+| not_done（function_static，需 functions.json 写域） | 46 |
+| `globals.json` 条数 | 2400 → **2398**（batch1=2400 / batch2=2398） |
 
-`data/status/globals_artifact_progress.json` 新增 `batch2` 键，含 `asm_rescan`/`off_ptr`/`function_static`/`removed.rows`/`before_count`/`after_count`。
+`data/status/globals_artifact_progress.json` 的对账字段：`after.total_keys=2398`、`after.batch1=2400`、`after.batch2=2398`、`removed.total=220`（`by_batch` 218+2）、`restored=0`、`kept.count=22`（含定义与三类构成）；`batch2` 子键含 `asm_rescan`/`off_ptr`/`function_static`/`removed.rows`/`before_count`/`after_count`。
 
 ## §7 门禁读数
 
