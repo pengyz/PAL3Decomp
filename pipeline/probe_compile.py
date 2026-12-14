@@ -221,11 +221,250 @@ def summarize_s2(s2):
     }
 
 
+
+# ---------------------------------------------------------------------------
+# [#772] obj 留存 + build manifest（默认开；PAL3_KEEP_OBJS=0 回退旧行为）
+# ---------------------------------------------------------------------------
+KEEP_ROOT = os.path.join(REPO, 'data', 'status', 'match_objs')
+KEEP_INDEX = os.path.join(KEEP_ROOT, 'index.json')
+KEEP_LIMIT_BYTES = int(float(os.environ.get('PAL3_KEEP_OBJS_MAX_GB', '1.5')) * (1 << 30))
+
+
+def _sha256_file(path):
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for chunk in iter(lambda: f.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _tree_sha256(root):
+    import hashlib
+    h = hashlib.sha256()
+    for dirpath, _, files in os.walk(root):
+        for fn in sorted(files):
+            fp = os.path.join(dirpath, fn)
+            rel = os.path.relpath(fp, root).replace(os.sep, '/')
+            h.update(rel.encode('utf-8') + b'\0' + _sha256_file(fp).encode('ascii') + b'\n')
+    return h.hexdigest()
+
+
+def keep_build(report, generated_at):
+    if os.environ.get('PAL3_KEEP_OBJS', '1') == '0':
+        return None
+    if not os.path.isdir(OBJ_DIR):
+        return None
+    import hashlib, json as _json
+    idb = os.path.join(REPO, 'original', 'PAL3.exe.i64')
+    try:
+        idb_sha = _sha256_file(idb) if os.path.exists(idb) else ''
+    except OSError:
+        idb_sha = ''
+    tree_sha = _sha256_tree_or_empty()
+    try:
+        head = subprocess.check_output(['git', '-C', REPO, 'rev-parse', '--short', 'HEAD'],
+                                       text=True, stderr=subprocess.DEVNULL).strip()
+    except Exception:
+        head = ''
+    build_id = hashlib.sha256(('%s|%s|%s' % (generated_at, tree_sha, idb_sha)).encode()).hexdigest()[:16]
+    dest = os.path.join(KEEP_ROOT, build_id)
+    os.makedirs(dest, exist_ok=True)
+    units = []
+    objs = sorted(fn for fn in os.listdir(OBJ_DIR) if fn.endswith('.obj'))
+    sizes = {fn: os.path.getsize(os.path.join(OBJ_DIR, fn)) for fn in objs}
+    if sum(sizes.values()) > KEEP_LIMIT_BYTES:
+        only = {x.strip() for x in os.environ.get('PAL3_KEEP_OBJS_ONLY', '').split(',') if x.strip()}
+        if only:
+            objs = [fn for fn in objs if fn in only]
+    for fn in objs:
+        shutil.copy2(os.path.join(OBJ_DIR, fn), os.path.join(dest, fn))
+    report_units = []
+    for key in ('s2', 's1'):
+        for r in (report.get(key) or {}).get('results') or []:
+            if r.get('status') == 'ok':
+                report_units.append(r['unit'])
+    for unit in report_units:
+        key = hashlib.md5(unit.encode('utf-8')).hexdigest()[:10]
+        fn = None
+        for cand in ('s2_%s.obj' % key, 's1_%s.obj' % key):
+            if os.path.exists(os.path.join(dest, cand)):
+                fn = cand
+                break
+        if not fn:
+            continue
+        units.append({'unit': unit, 'obj': fn,
+                      'obj_sha256': _sha256_file(os.path.join(dest, fn)),
+                      'obj_mtime': int(os.path.getmtime(os.path.join(dest, fn))),
+                      'comp_hex_sha256': None})
+    manifest = {'build_id': build_id, 'generated_at': generated_at, 'git_head': head,
+                'tree_sha256': tree_sha, 'idb_sha256': idb_sha,
+                'flags': [wpath(d) for d in INCLUDE_DIRS], 'obj_dir': dest,
+                'units': units}
+    mpath = os.path.join(dest, 'manifest.json')
+    with open(mpath, 'w', encoding='utf-8') as f:
+        _json.dump(manifest, f, indent=1, ensure_ascii=False)
+    _update_index(build_id, mpath, generated_at, dest)
+    print('[#772] obj kept -> %s (%d units)' % (mpath, len(units)))
+    return mpath
+
+
+def _sha256_tree_or_empty():
+    try:
+        return _tree_sha256(SRC)
+    except OSError:
+        return ''
+
+
+def _update_index(build_id, manifest, generated_at, obj_dir):
+    import json as _json
+    os.makedirs(KEEP_ROOT, exist_ok=True)
+    try:
+        idx = _json.loads(open(KEEP_INDEX, encoding='utf-8').read())
+    except Exception:
+        idx = {'builds': []}
+    builds = [b for b in idx.get('builds', []) if b.get('build_id') != build_id]
+    builds.append({'build_id': build_id, 'manifest': manifest,
+                   'generated_at': generated_at, 'obj_dir': obj_dir})
+    builds = builds[-5:]
+    keep = {b['obj_dir'] for b in builds}
+    if os.path.isdir(KEEP_ROOT):
+        for d in os.listdir(KEEP_ROOT):
+            p = os.path.join(KEEP_ROOT, d)
+            if os.path.isdir(p) and p not in keep:
+                shutil.rmtree(p, ignore_errors=True)
+                print('[#772] match_objs LRU 删除 %s' % d)
+    with open(KEEP_INDEX, 'w', encoding='utf-8') as f:
+        _json.dump({'builds': builds, 'latest': builds[-1] if builds else None}, f,
+                   indent=1, ensure_ascii=False)
+
+
+def verify_manifest(path):
+    import json as _json
+    errs = []
+    try:
+        m = _json.loads(open(path, encoding='utf-8').read())
+    except Exception as e:
+        return False, ['manifest 读取失败: %s' % e]
+    base = os.path.dirname(os.path.abspath(path))
+    for u in m.get('units') or []:
+        p = os.path.join(base, u.get('obj') or '')
+        if not os.path.exists(p):
+            errs.append('obj 缺失: %s' % u.get('unit'))
+            continue
+        if _sha256_file(p) != u.get('obj_sha256'):
+            errs.append('obj sha 不符: %s' % u.get('unit'))
+    return not errs, errs
+
+
+
+
+def keep_build_for_units(units, flags, generated_at=None, tag='s4'):
+    """[#772] match 编译产物（hypothesis flags）留存 + manifest。
+
+    `units`: repo-relative 单元列表；obj 名 `s4_<md5(unit)[:8]>.obj` 在 OBJ_DIR。
+    """
+    if os.environ.get('PAL3_KEEP_OBJS', '1') == '0':
+        return None
+    if not os.path.isdir(OBJ_DIR):
+        return None
+    import hashlib, json as _json
+    from datetime import datetime as _dt
+    generated_at = generated_at or _dt.now().isoformat(timespec='seconds')
+    idb = os.path.join(REPO, 'original', 'PAL3.exe.i64')
+    try:
+        idb_sha = _sha256_file(idb) if os.path.exists(idb) else ''
+    except OSError:
+        idb_sha = ''
+    tree_sha = _sha256_tree_or_empty()
+    try:
+        head = subprocess.check_output(['git', '-C', REPO, 'rev-parse', '--short', 'HEAD'],
+                                       text=True, stderr=subprocess.DEVNULL).strip()
+    except Exception:
+        head = ''
+    build_id = hashlib.sha256(('%s|%s|%s|%s' % (generated_at, tree_sha, idb_sha,
+                                                ' '.join(flags))).encode()).hexdigest()[:16]
+    dest = os.path.join(KEEP_ROOT, build_id)
+    os.makedirs(dest, exist_ok=True)
+    rows = []
+    for unit in units:
+        key = hashlib.md5(unit.encode('utf-8')).hexdigest()[:8]
+        fn = '%s_%s.obj' % (tag, key)
+        src = os.path.join(OBJ_DIR, fn)
+        if not os.path.exists(src):
+            continue
+        shutil.copy2(src, os.path.join(dest, fn))
+        rows.append({'unit': unit, 'obj': fn,
+                     'obj_sha256': _sha256_file(os.path.join(dest, fn)),
+                     'obj_mtime': int(os.path.getmtime(os.path.join(dest, fn))),
+                     'comp_hex_sha256': None})
+    manifest = {'build_id': build_id, 'generated_at': generated_at, 'git_head': head,
+                'tree_sha256': tree_sha, 'idb_sha256': idb_sha,
+                'flags': list(flags), 'obj_dir': dest, 'units': rows}
+    mpath = os.path.join(dest, 'manifest.json')
+    with open(mpath, 'w', encoding='utf-8') as f:
+        _json.dump(manifest, f, indent=1, ensure_ascii=False)
+    _update_index(build_id, mpath, generated_at, dest)
+    print('[#772] match objs kept -> %s (%d units)' % (mpath, len(rows)))
+    return mpath
+
+
+def verify_detail_comp_hex(n=5):
+    """[#772] 用留存 obj 复算 s4_diff_detail 的 comp_hex（抽 n 条）。"""
+    import json as _json, random
+    det = _json.loads(open(os.path.join(REPO, 'data', 'status', 's4_diff_detail.json'), encoding='utf-8').read())
+    mpath = det.get('manifest_path')
+    if not mpath or not os.path.exists(mpath):
+        print('[#772] detail 无 manifest_path'); return 1
+    man = _json.loads(open(mpath, encoding='utf-8').read())
+    u2u = {u['unit']: u for u in (man.get('units') or [])}
+    if REPO not in sys.path:
+        sys.path.insert(0, REPO)
+    import tools.gbengine_compare as gc
+    picks = []
+    for unit, rows in (det.get('units') or {}).items():
+        if unit not in u2u:
+            continue
+        for r in rows:
+            if r.get('comp_hex'):
+                picks.append((unit, r))
+    if not picks:
+        print('[#772] 无 partial 可抽'); return 1
+    random.Random(772).shuffle(picks)
+    ok = 0
+    for unit, r in picks[:n]:
+        obj = os.path.join(os.path.dirname(mpath), u2u[unit]['obj'])
+        funcs = gc.parse_coff_obj(obj)
+        info = funcs.get(r['symbol']) or funcs.get(r['name'])
+        if not info:
+            print('  MISS %s %s (obj 无该符号)' % (unit, r['symbol'][:30])); continue
+        info_bytes = info.get('bytes') or b''
+        size = min(r.get('size') or len(info_bytes), len(info_bytes))
+        if size <= 0:
+            print('  MISS %s %s (bytes 空)' % (unit, r['symbol'][:30])); continue
+        hex_ = info_bytes[:size].hex()
+        hit = hex_[:len(r['comp_hex'])] == r['comp_hex']
+        if hit:
+            ok += 1
+        print('  %s %s %s' % ('HIT ' if hit else 'MISS', unit, r['symbol'][:36]))
+    print('[#772] 抽 %d 条复算命中 %d/%d' % (min(n, len(picks)), ok, min(n, len(picks))))
+    return 0 if ok == min(n, len(picks)) else 1
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('layer', nargs='?', default='all', choices=['s1', 's2', 'all'])
     ap.add_argument('--out', default=os.path.join(REPO, 'data', 'status', 'probe_census.json'))
+    ap.add_argument('--check-manifest', default=None, help='校验 build manifest')
+    ap.add_argument('--verify-detail', type=int, default=0, help='抽 N 条 partial 复算 comp_hex')
     args = ap.parse_args()
+    if args.verify_detail:
+        raise SystemExit(verify_detail_comp_hex(args.verify_detail))
+    if args.check_manifest:
+        ok, errs = verify_manifest(args.check_manifest)
+        print('manifest %s: %s' % (args.check_manifest, 'OK' if ok else 'FAIL'))
+        for e in errs[:30]:
+            print('  ' + e)
+        raise SystemExit(0 if ok else 1)
 
     os.makedirs(OBJ_DIR, exist_ok=True)
     # Merge into any existing report so single-layer runs don't clobber
@@ -276,9 +515,14 @@ def main():
             print('  %-45s blocks %3d cpp' % (h, len(blocked)))
 
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
+    report['generated_at'] = datetime.now().isoformat()
     with open(args.out, 'w', encoding='utf-8') as f:
         json.dump(report, f, indent=1, ensure_ascii=False)
     print('report -> %s' % args.out)
+    try:
+        keep_build(report, report['generated_at'])
+    except Exception as _e772:
+        print('[#772] keep_build 失败（不改变 probe 结果）: %s' % _e772)
     shutil.rmtree(OBJ_DIR, ignore_errors=True)
 
 

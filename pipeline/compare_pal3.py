@@ -970,6 +970,11 @@ def main():
     flags = args.flags.split() if args.flags else PROBE_FLAGS
     stats, rows, detail = compare_units(passing, flags, decomp_idx, mangled_map,
                                         base_idx, image_base, text, text_rva, text_raw_size)
+    try:
+        import pipeline.probe_compile as _pc772
+        _pc772.keep_build_for_units(passing, flags)
+    except Exception as _e772:
+        print('[#772] match objs 留存失败（不改变判据）: %s' % str(_e772)[:120])
 
     total = stats['match_L1'] + stats['partial']
     if total:
@@ -1035,11 +1040,34 @@ def main():
         (OUT_JSON.parent / 's4_l1_identity_cur.json').write_text(
             json.dumps(sorted(_L1_IDS), ensure_ascii=False, indent=0),
             encoding='utf-8')
+    # [#772] 把当次 obj 留存 manifest 回填到 diff detail：partial 可反查 obj 复算 comp_hex。
+    _man_hdr = {}
+    try:
+        if os.environ.get('PAL3_KEEP_OBJS', '1') == '0':
+            raise OSError('PAL3_KEEP_OBJS=0：不附 manifest（HEAD 等价）')
+        _idx = json.loads((OUT_JSON.parent / 'match_objs' / 'index.json').read_text(encoding='utf-8'))
+        _latest = _idx.get('latest') or {}
+        if _latest.get('manifest') and os.path.exists(_latest['manifest']):
+            _mp = json.loads(open(_latest['manifest'], encoding='utf-8').read())
+            _u2sha = {u.get('unit'): u.get('obj_sha256') for u in (_mp.get('units') or [])}
+            for _unit, _rows in detail.items():
+                for _r in _rows:
+                    _r['obj_sha256'] = _u2sha.get(_unit)
+                    try:
+                        _r['comp_hex_sha256'] = hashlib.sha256(
+                            bytes.fromhex(_r.get('comp_hex') or '')).hexdigest()
+                    except ValueError:
+                        _r['comp_hex_sha256'] = None
+            _man_hdr = {'build_id': _mp.get('build_id'),
+                         'manifest_path': _latest['manifest'],
+                         'obj_dir': _mp.get('obj_dir')}
+    except (OSError, ValueError, json.JSONDecodeError) as _e772:
+        print('[#772] manifest 未回填（不改变判据）: %s' % str(_e772)[:120])
     _detail_out = _det_p
     _detail_out.write_text(json.dumps(
         {'generated_by': 'pipeline/compare_pal3.py (ROI-1 byte-diff detail)',
          'flags': flags, 'l1': stats['match_L1'], 'partial': stats['partial'],
-         'units': detail}, indent=1, ensure_ascii=False))
+         **_man_hdr, 'units': detail}, indent=1, ensure_ascii=False))
     print('diff detail -> %s (%d partial rows in %d units)'
           % (_detail_out, sum(len(v) for v in detail.values()), len(detail)))
     if not getattr(args, 'no_layout', False) and detail:
