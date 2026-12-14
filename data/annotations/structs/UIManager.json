@@ -9,9 +9,9 @@
     },
     "0x4": {
       "name": "_gap_004",
-      "type": "char[12]",
+      "type": "char[4]",
       "interim": true,
-      "note": "ctor 三 dword 清零([+4][+8][+C]), 语义未普查"
+      "note": "ctor 三 dword 清零([+4][+8][+C])，0x4..0x7 保留 gap；0x8 拆出 m_pUIQuadRenderEffect，0xC..0xF 另立 _gap_00C"
     },
     "0x10": {
       "name": "m_aAnimBlocks",
@@ -20,6 +20,18 @@
       "note": "ctor 槽循环: ArraySort(base=this+0x10, count=12, elemSize=4, compareFunc=gbVec3D ctor closure) ×55 槽, 步距 0x44 (每槽 0x30=48B gbVec3D 组初始化+0x14 尾); esi 终值 0x10+55×0x44=0xEAC=对象终点(编译器写满证据)。槽语义未普查——Render(走查 ≤0xC8)/LoadShadowTexture(≤0xC8) 只触首槽区",
       "name_note": "A: Actor::SortAnimData 0x41f2d0 slots=g_UIManager._slots_010; 循环55次 ArraySort(base,12,4,...); slots+=68 ⇒ 55×68B 动画数据块数组",
       "evidence_level": "A"
+    },
+    "0x8": {
+      "name": "m_pUIQuadRenderEffect",
+      "type": "gbRenderEffect *",
+      "source": "binary A: 0x4B6E6A mov eax,ds:0xC11760; 0x4B6EEF mov edx,DWORD PTR ds:0xC11760; RenderTarget3::Resolve 将其作为 gbRenderEffect* 传给 gbDynVertBuf::RenderUIQuad（0x4B6F..），用于 UI quad 渲染效果",
+      "name_note": "RenderTarget3::Resolve 0x4B6E20 读取 g_UIManager+8，并作为第4参 gbRenderEffect* 传入 RenderUIQuad；按调用形命名"
+    },
+    "0xc": {
+      "name": "_gap_00C",
+      "type": "char[4]",
+      "interim": true,
+      "note": "ctor 三 dword 清零的第三 dword；0x8 拆出指针后保留 0xC..0xF gap"
     }
   },
   "binary_size": 3756,

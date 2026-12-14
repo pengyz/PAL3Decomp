@@ -438,32 +438,6 @@
       "flags_evidence": "IDA名字形态=_scalar_dtor_B4A0(??1/??_G析构族); decomp文件=CEffMeteor_scalar_dtor_B4A0int_004cb4a0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。",
       "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(_scalar_dtor_B4"
     },
-    "0x004cd9f0": {
-      "name": "UpdateFrameAdjustor",
-      "source": "[97 族注册 2026-10-17·裁决 A] adjustor thunk（sub ecx,imm8;jmp 0x004CBFC0）⇒ 目标名 CreateTask 继承+_adjthunk（零语义发明 ✓ 证据账目：体形 A 级+目标名注解面）",
-      "evidence_level": "A",
-      "sig_model": {
-        "return": "void",
-        "cc": "thiscall",
-        "params": [],
-        "varargs": false,
-        "pending": false
-      },
-      "name_note": "#432 正名：address 0x004cd9f0 是 adjustor thunk（0x4cd9f0/0x4d0c90：83 e9 0c sub ecx,0xc；e9 ... jmp 0x4cbfc0），目标为 CEffMeteor::UpdateFrame(float)，故保留调整器语义。"
-    },
-    "0x004cda00": {
-      "name": "dtor_thunk",
-      "source": "修复 2026-10-17: 待 idapro decompile 定真名 + declaration_only",
-      "evidence_level": "unverified",
-      "sig_model": {
-        "return": "void",
-        "cc": "thiscall",
-        "params": [],
-        "varargs": false,
-        "pending": false
-      },
-      "name_note": " | 债清偿定谳20261121(第二批): probe24就地反编译——8B级adjustor thunk(this-0xC调整尾跳CEffMeteor_0(this-12))——CEff族-12嵌入模式(与CEffgbParticle/CEffExplosive同族); 编译器产物→decl_only; 旧名_todo_4CDA00=_todo占位(待decompile定真名任务清偿)"
-    },
     "0x004cb3a0": {
       "name": "CEffMeteor",
       "flags": [

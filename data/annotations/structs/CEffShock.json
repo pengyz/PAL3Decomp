@@ -391,19 +391,6 @@
    },
    "name_note": "this-0xC 调整 thunk：体 `4d4de0: 83 e9 0c (sub ecx,0xc); e9 .. jmp 0x4d3dc0`；目标 decomp `void __thiscall sub_4D3DC0(CEffShock*, float)`，体内 `m_fDeltaTime = nVal - m_fCurTime` 并按 m_pTask 推进帧/阈值 ⇒ UpdateTasks；机制词只留 source/name_note。 | 原注：旧名后缀 4D3DC0 即地址 0x004D4DE0，decomp 入口 0x004d4de0；按函数语义去地址后缀正名。"
   },
-  "0x004d4df0": {
-   "name": "dtor_thunk",
-   "source": "修复 2026-10-17: 待 idapro decompile 定真名 + declaration_only",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": " | 债清偿定谳20261121(第二批): probe24就地反编译——8B级adjustor thunk(this-0xC调整尾跳CEffShock(this-12))——CEff族-12嵌入模式(与CEffgbParticle/CEffExplosive同族); 编译器产物→decl_only; 旧名_todo_4D4DF0=_todo占位(待decompile定真名任务清偿)"
-  },
   "0x004d3ad0": {
    "name": "Create",
    "source": "own_slot_backfill 20261115: 槽声明存在但实现条目缺(converge迁移/历史缺口); 名签=槽位契约/registry",
