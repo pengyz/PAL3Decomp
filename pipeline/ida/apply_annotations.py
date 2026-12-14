@@ -50,6 +50,17 @@ def _plan_rows():
     return rows
 
 LOG_DIR = os.path.join(SCRIPT_DIR, "_logs")
+# [#756] apply 漂移可见信号：所有分支计数，结束时统一打印 [drifts]。
+#   base_size_missing : 注解带 bases 但 base_size<=0（依赖推导/守卫）
+#   bases_dropped     : 守卫无证据而主动丢弃的基类数（_guard_base_class）
+#   binary_mismatch   : create 失败里含 binary_size/out-of-bounds 的类数
+#   incomplete_udt_retried : INCOMPLETE UDT 经「先 del 再 create」重试的次数
+_DRIFT_COUNTS = {
+    'base_size_missing': 0,
+    'bases_dropped': 0,
+    'binary_mismatch': 0,
+    'incomplete_udt_retried': 0,
+}
 LOG_FILE = os.path.join(LOG_DIR, "apply_annotations_log.txt")
 PDB_EXPORT = os.path.join(PROJECT_ROOT, "data", "pdb", "pdb_export.json")
 
@@ -534,7 +545,8 @@ def _guard_base_class(base_class, base_size, all_structs):
     if not base_class or base_size:
         return base_class, base_size, False
     if os.environ.get('PAL3_NO_BASE_SIZE_DERIVE') == '1':
-        return None, 0, False
+        _DRIFT_COUNTS['bases_dropped'] += 1
+    return None, 0, False
     size = _derive_base_size(base_class, all_structs)
     if size:
         return base_class, size, True
@@ -3329,11 +3341,32 @@ def apply_annotations():
     log("  Nested type forward decls: pre-created (recursive)")
 
     # 导入所有 struct（严格模式：任何失败直接终止）
+    # [#756] 预统计 base_size_missing（带 bases 但未声明显式尺寸）
+    for _sn, _si in ordered:
+        _bs = [b for b in (_si.get("bases") or []) if isinstance(b, dict) and b.get("name")]
+        if _bs and not _si.get("base_size"):
+            _DRIFT_COUNTS['base_size_missing'] += 1
+
     for sname, sinfo in ordered:
         ok, err = create_fixed_struct(sname, sinfo, structs, {}, til)
+        if not ok and 'incomplete' in str(err).lower():
+            # [#756] INCOMPLETE UDT：旧壳（get_udt_details() 不可读）会挡住重建，
+            #   先删同名类型再 full create；仍失败则按原路径记 fail。
+            try:
+                ida_typeimpl = ida_typeinf
+                ida_typeimpl.del_named_type(til, sname, ida_typeinf.NTF_TYPE)
+            except Exception as _de:
+                log("[TAUDT_RETRY] %s del_named_type failed: %s" % (sname, _de))
+            _DRIFT_COUNTS['incomplete_udt_retried'] += 1
+            log("[TAUDT_RETRY] %s: INCOMPLETE UDT shell deleted, retrying full create" % sname)
+            ok, err = create_fixed_struct(sname, sinfo, structs, {}, til)
+            if ok:
+                log("[TAUDT_RETRY] %s: retry OK" % sname)
         if ok:
             s_ok += 1
         else:
+            if 'binary' in str(err).lower() or 'out of bounds' in str(err).lower():
+                _DRIFT_COUNTS['binary_mismatch'] += 1
             log("[FATAL] Struct import failed: %s → %s" % (sname, err))
             s_fail.append((sname, err))
             continue  # skip nested if parent failed
@@ -3383,6 +3416,18 @@ def apply_annotations():
         for _sn, _se in s_fail:
             log("  [WARN] %s: %s" % (_sn, _se))
     log("[3] Structs: %d/%d imported successfully (fail=%d)" % (s_ok, len(structs), len(s_fail)))
+    _strict_drift = (os.environ.get('PAL3_STRICT_DRIFT') == '1'
+                     or '--strict-drift' in sys.argv)
+    log("[drifts] base_size_missing=%d bases_dropped=%d binary_mismatch=%d "
+        "incomplete_udt_retried=%d strict=%s"
+        % (_DRIFT_COUNTS['base_size_missing'], _DRIFT_COUNTS['bases_dropped'],
+           _DRIFT_COUNTS['binary_mismatch'], _DRIFT_COUNTS['incomplete_udt_retried'],
+           'on' if _strict_drift else 'off'))
+    if _strict_drift and any(_DRIFT_COUNTS.values()):
+        log("[drifts][STRICT] drift counters non-zero → abort (PAL3_STRICT_DRIFT/--strict-drift)")
+        with open(LOG_FILE, 'w', encoding='utf-8') as f:
+            f.write('\n'.join(log_lines))
+        idc.qexit(3)
 
     # (Enums already applied in step 3b, before structs)
 
