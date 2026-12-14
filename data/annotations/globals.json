@@ -23,13 +23,6 @@
   "source": " | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "type": "const char[]"
  },
- "0x0056a9c0": {
-  "category": "game_state",
-  "name": "g_vtbl_UITitle_YXXX",
-  "reason": "vtable struct reference, not a real global",
-  "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "skip"
- },
  "0x0056aba4": {
   "category": "ptr_table",
   "name": "off_56ABA4",
@@ -369,13 +362,6 @@
   "source": " | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、",
   "type": "int[4]"
  },
- "0x0056fcd8": {
-  "category": "const_data",
-  "comment": "combat state panel top positions",
-  "name": "g_nStatePanelT",
-  "source": " | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、",
-  "type": "int[4]"
- },
  "0x0056fdac": {
   "category": "const_data",
   "name": "bVisible",
@@ -599,82 +585,6 @@
   "source": " | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、",
   "type": "const char *"
  },
- "0x00572b3c": {
-  "category": "string_literal",
-  "name": "SubKey",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "const CHAR[]"
- },
- "0x00573268": {
-  "category": "string_literal",
-  "name": "ProcName",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "const CHAR[]"
- },
- "0x00573388": {
-  "category": "string_literal",
-  "name": "SrcStr",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "const WCHAR"
- },
- "0x00575098": {
-  "category": "const_data",
-  "name": "ValueName_0",
-  "source": " | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、",
-  "type": "char[256]"
- },
- "0x0057c068": {
-  "category": "ptr_table",
-  "evidence_level": "A",
-  "name": "gbVec3D_ctor",
-  "orig_type": "void (__cdecl *)(void *, float, float, float)",
-  "source": " | L-VAR 2026-11-12: gbengine.dll ??0gbVec3D@@QAE@MMM@Z 的 IAT 槽(导入表 hint/name 0x56A3C8, registry 0x10001F20 铁证); IDB 无类型 => Hex-Rays 把 this 槽当首参渲染 4 参形态(全树 C2661 链头) | 修 2026-11-12: 上一版 type 少一层指针致发射非法声明(C2062 x215 全树); IAT 槽是\"指向函数指针的槽\", 正确型 = fn-ptr 的指针 | 再修: IAT槽extern发射器只吃(__cdecl*)形态(P-A18 v3判据); 槽本体的真约定(__thiscall)由 apply 的 IAT 白名单在 IDB 侧承载(19/19 set), 头侧只需合法 fn-ptr-ptr 变量声明 | 通用修复 2026-11-12: 函数值槽的注解家是 functions.json(真签名已落)+apply IAT 白名单(IDB 真型已 19/19); globals 数据条目 系我的架构错误(函数值不当数据型)——skip+orig_type=W3 通用墓碑律: 未引用不发射(decomp 引用的是 ctor 伪名, P-A13d 已改写, 槽名零残留), 复活时 orig_type 经 P-A18 既有归一为合法 fn-ptr extern",
-  "type": "skip"
- },
- "0x0057c1ec": {
-  "category": "ptr_table",
-  "evidence_level": "A",
-  "name": "gbVec3D_Normalize",
-  "orig_type": "void (__cdecl *)(gbVec3D *)",
-  "source": " | L-VAR 2026-11-12 通用墓碑律(与 0x57C068 ctor 同族): 函数值槽(gbengine.dll 0x100250A0 Normalize, IAT 0x57C1EC 导入表取证)——真签名住 functions.json+IAT 白名单(IDB 已 set), globals 数据 extern 不需要(decomp 引用 gbVec3D::Normalize 伪名, P-A13d 族已改写, 槽名零引用); skip+orig_type=W3 律: 未引用不发射, 复活走 P-A18 归一",
-  "type": "skip"
- },
- "0x00580000": {
-  "category": "const_data",
-  "name": "crt_initterm",
-  "source": " | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、",
-  "type": "skip"
- },
- "0x005809e8": {
-  "category": "const_data",
-  "name": "crt_initterm_0",
-  "source": "| categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、 | [name_drift对齐 20261122] 注解名 'crt_initterm' → IDB名 'crt_initterm_0'(decomp引用真值, pipeline-data-flow-law)",
-  "type": "skip"
- },
- "0x00580a04": {
-  "category": "const_data",
-  "name": "crt_initterm_1",
-  "source": "| categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、 | [name_drift对齐 20261122] 注解名 'crt_initterm' → IDB名 'crt_initterm_1'(decomp引用真值, pipeline-data-flow-law)",
-  "type": "skip"
- },
- "0x00580a0c": {
-  "category": "const_data",
-  "name": "crt_initterm_2",
-  "source": "| categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、 | [name_drift对齐 20261122] 注解名 'crt_initterm' → IDB名 'crt_initterm_2'(decomp引用真值, pipeline-data-flow-law)",
-  "type": "skip"
- },
- "0x00580a10": {
-  "category": "const_data",
-  "name": "crt_initterm_3",
-  "source": "| categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、 | [name_drift对齐 20261122] 注解名 'crt_initterm' → IDB名 'crt_initterm_3'(decomp引用真值, pipeline-data-flow-law)",
-  "type": "skip"
- },
- "0x00580a18": {
-  "category": "string_literal",
-  "name": "crt_initterm_4",
-  "source": "| categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入 | [name_drift对齐 20261122] 注解名 'crt_initterm' → IDB名 'crt_initterm_4'(decomp引用真值, pipeline-data-flow-law)",
-  "type": "skip"
- },
  "0x00580a88": {
   "category": "string_literal",
   "name": "Format",
@@ -747,12 +657,6 @@
   "name": "g_szGamePath",
   "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "type": "char[256]"
- },
- "0x00583814": {
-  "category": "string_literal",
-  "name": "a163941",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "char[]"
  },
  "0x00583820": {
   "category": "string_literal",
@@ -880,12 +784,6 @@
   "source": "phantom_parent: tagRoleSystemData | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
   "type": "tagRoleSystemData"
  },
- "0x0058b38c": {
-  "category": "string_literal",
-  "name": "g_nRoleSystem_58B38C",
-  "source": "CRT init: converted from skip to int | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "int"
- },
  "0x0058b444": {
   "category": "ptr_table",
   "name": "g_pszScriptSystemInitGfxscriptShadowF2Gbf",
@@ -900,31 +798,11 @@
   "source": " | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "type": "char[3]"
  },
- "0x0058b770": {
-  "category": "pending",
-  "evidence_level": "use_site_majority",
-  "name": "g_szGBinhua",
-  "name_note": "A: 指令 41fde8:\t68 70 b7 58 00       \tpush   0x58b770；消费点 ；旧名 nIndex_0",
-  "source": "| L-VAR 2026-11-11: 类型定谳 int——全树使用点全 int 语境(循环上界/追加式 SetAt 首参/-1 算术), 与 g_pScriptObjArray 配对=count | [name_drift对齐 20261122] 注解名 'nIndex' → IDB名 'nIndex_0'(decomp引用真值, pipeline-data-flow-law)",
-  "type": "int"
- },
- "0x0058b784": {
-  "category": "string_literal",
-  "name": "a1n07a",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "char[]"
- },
  "0x0058de64": {
   "category": "string_literal",
   "name": "g_fEffectTimer",
   "source": "binary:13 hits, D9 05=fld; accumulates += dt, reset to 10.0 | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
   "type": "float"
- },
- "0x005905ac": {
-  "category": "const_data",
-  "name": "a368",
-  "source": "CRT init: converted from skip to int | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、",
-  "type": "int"
  },
  "0x00590648": {
   "evidence_level": "A",
@@ -978,36 +856,6 @@
   "name_note": "A: 指令 43453d:\tbf 5c 2e 59 00       \tmov    edi,0x592e5c；消费点 PtrArray::InsertAt(char const *)；旧名 dword_592E5C",
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
   "type": "unsigned int"
- },
- "0x00595960": {
-  "category": "string_literal",
-  "name": "a13i2",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "char[]"
- },
- "0x005959d8": {
-  "category": "string_literal",
-  "name": "a14i1",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "char[]"
- },
- "0x00595a50": {
-  "category": "string_literal",
-  "name": "a15b1",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "char[]"
- },
- "0x00595a8c": {
-  "category": "string_literal",
-  "name": "a15c1",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "char[]"
- },
- "0x00595b04": {
-  "category": "string_literal",
-  "name": "a15h1",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "char[]"
  },
  "0x00596200": {
   "category": "pending",
@@ -1094,68 +942,6 @@
   "source": "A+:decomp_off_59B5E8->GetInstance_df70()_37refs | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "type": "const char *"
  },
- "0x0059ba88": {
-  "category": "game_state",
-  "name": "off_59BA88",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头) | [#677 2026-12-11] const 化：decomp 只读（1 处），首段 .data，BSS 零初始化；读取原文见 doc §2",
-  "type": "const unsigned int"
- },
- "0x0059ba8c": {
-  "category": "game_state",
-  "name": "off_59BA8C",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头) | [#677 2026-12-11] const 化：decomp 只读（1 处），首段 .data，BSS 零初始化；读取原文见 doc §2",
-  "type": "const unsigned int"
- },
- "0x0059ba90": {
-  "category": "game_state",
-  "name": "off_59BA90",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头) | [#677 2026-12-11] const 化：decomp 只读（1 处），首段 .data，BSS 零初始化；读取原文见 doc §2",
-  "type": "const unsigned int"
- },
- "0x0059ba94": {
-  "category": "ptr_table",
-  "name": "off_59BA94",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账） | [#677 2026-12-11] const 化：decomp 只读（3 处），首段 .data，BSS 零初始化；读取原文见 doc §2",
-  "type": "const int"
- },
- "0x0059dc84": {
-  "category": "forced_migration",
-  "name": "off_59DC84",
-  "name_note": "N28判定：语义候选 g_pUISoundPath（sub_44DFC0/Bink AudioSetPosition 两处），但 type=skip 不进 globals_map 改名链，改名会触发 name_drift；先保留原名，待类型修正后改名",
-  "reason": "used as AudioSetPosition param; .rdata constant",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=6 writes=0; sample 44e038: 8b 0d 84 dc 59 00     mov    ecx,DWORD PTR ds:0x59dc",
-  "type": "void * const"
- },
- "0x0059dc90": {
-  "category": "ptr_table",
-  "name": "off_59DC90",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账） | [#677 2026-12-11] const 化：decomp 只读（2 处），首段 .data，BSS 零初始化；读取原文见 doc §2",
-  "type": "const int"
- },
- "0x0059dd08": {
-  "category": "game_state",
-  "name": "off_59DD08",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头) | [#677 2026-12-11] const 化：decomp 只读（1 处），首段 .data，BSS 零初始化；读取原文见 doc §2",
-  "type": "const unsigned int"
- },
- "0x0059dd0c": {
-  "category": "game_state",
-  "name": "off_59DD0C",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头) | [#677 2026-12-11] const 化：decomp 只读（1 处），首段 .data，BSS 零初始化；读取原文见 doc §2",
-  "type": "const unsigned int"
- },
- "0x0059dd10": {
-  "category": "game_state",
-  "name": "off_59DD10",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#705] reads=1 writes=0; sample 44c201: a1 10 dd 59 00        mov    eax,ds:0x59dd10",
-  "type": "const unsigned int"
- },
- "0x0059dd14": {
-  "category": "game_state",
-  "name": "off_59DD14",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#705] reads=1 writes=0; sample 44c254: 8b 15 14 dd 59 00     mov    edx,DWORD PTR ds:0x59dd",
-  "type": "const unsigned int"
- },
  "0x0059dd18": {
   "category": "pending",
   "name": "off_59DD18",
@@ -1200,96 +986,6 @@
   "source": " | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "type": "int"
  },
- "0x0059ddb4": {
-  "category": "ptr_table",
-  "name": "off_59DDB4",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 44c469: a1 b4 dd 59 00        mov    eax,ds:0x59ddb4",
-  "type": "const int"
- },
- "0x0059ddb8": {
-  "category": "ptr_table",
-  "name": "off_59DDB8",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 44c4ab: a1 b8 dd 59 00        mov    eax,ds:0x59ddb8",
-  "type": "const int"
- },
- "0x0059ddbc": {
-  "category": "ptr_table",
-  "name": "off_59DDBC",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 44c4f1: a1 bc dd 59 00        mov    eax,ds:0x59ddbc",
-  "type": "const int"
- },
- "0x0059ddc0": {
-  "category": "ptr_table",
-  "name": "off_59DDC0",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 44c545: a1 c0 dd 59 00        mov    eax,ds:0x59ddc0",
-  "type": "const int"
- },
- "0x0059ddc4": {
-  "category": "ptr_table",
-  "name": "off_59DDC4",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 44c577: a1 c4 dd 59 00        mov    eax,ds:0x59ddc4",
-  "type": "const int"
- },
- "0x0059ddc8": {
-  "category": "ptr_table",
-  "name": "off_59DDC8",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 44c5bd: a1 c8 dd 59 00        mov    eax,ds:0x59ddc8",
-  "type": "const int"
- },
- "0x0059ddcc": {
-  "category": "game_state",
-  "name": "off_59DDCC",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#705] reads=1 writes=0; sample 44c361: 8b 15 cc dd 59 00     mov    edx,DWORD PTR ds:0x59dd",
-  "type": "const unsigned int"
- },
- "0x0059ddd0": {
-  "category": "game_state",
-  "name": "off_59DDD0",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#705] reads=1 writes=0; sample 44c3ec: a1 d0 dd 59 00        mov    eax,ds:0x59ddd0",
-  "type": "const unsigned int"
- },
- "0x0059ddd4": {
-  "category": "game_state",
-  "name": "off_59DDD4",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#705] reads=1 writes=0; sample 44c315: a1 d4 dd 59 00        mov    eax,ds:0x59ddd4",
-  "type": "const unsigned int"
- },
- "0x0059dddc": {
-  "category": "game_state",
-  "name": "off_59DDDC",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#705] reads=1 writes=0; sample 44c2bc: a1 dc dd 59 00        mov    eax,ds:0x59dddc",
-  "type": "const unsigned int"
- },
- "0x005a06b0": {
-  "category": "string_literal",
-  "name": "a13i2_0",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "char[]"
- },
- "0x005a0728": {
-  "category": "string_literal",
-  "name": "a14i1_0",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "char[]"
- },
- "0x005a07a0": {
-  "category": "string_literal",
-  "name": "a15b1_0",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "char[]"
- },
- "0x005a07dc": {
-  "category": "string_literal",
-  "name": "a15c1_0",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "char[]"
- },
- "0x005a0854": {
-  "category": "string_literal",
-  "name": "a15h1_0",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "char[]"
- },
  "0x005a0998": {
   "category": "const_data",
   "name": "g_bSceneLoaded",
@@ -1315,60 +1011,12 @@
   "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
   "type": "char[256]"
  },
- "0x005a6234": {
-  "evidence_level": "B-export",
-  "name": "off_5A6234",
-  "source": "binary:.data @0x5a6234 bytes=4cb7580030b75800 refs=1 | IDA export type=LPCSTR; [#707] reads=1 writes=0; sample 450855: 8b 15 34 62 5a 00     mov    edx,DWORD PTR ds:0x5a62",
-  "type": "const LPCSTR"
- },
- "0x005a6238": {
-  "evidence_level": "B-export",
-  "name": "off_5A6238",
-  "source": "binary:.data @0x5a6238 bytes=30b7580014b75800 refs=1 | IDA export type=LPCSTR; [#707] reads=1 writes=0; sample 450865: a1 38 62 5a 00        mov    eax,ds:0x5a6238",
-  "type": "const LPCSTR"
- },
- "0x005a623c": {
-  "evidence_level": "B-export",
-  "name": "off_5A623C",
-  "source": "binary:.data @0x5a623c bytes=14b75800f8b65800 refs=1 | IDA export type=LPCSTR; [#707] reads=2 writes=0; sample 450874: 8b 0d 3c 62 5a 00     mov    ecx,DWORD PTR ds:0x5a62",
-  "type": "const LPCSTR"
- },
- "0x005a6244": {
-  "evidence_level": "B-export",
-  "name": "off_5A6244",
-  "source": "binary:.data @0x5a6244 bytes=dcb6580050414c33 refs=1 | IDA export type=LPCSTR; [#707] reads=1 writes=0; sample 450941: 8b 0d 44 62 5a 00     mov    ecx,DWORD PTR ds:0x5a62",
-  "type": "const LPCSTR"
- },
  "0x005a6a3c": {
   "category": "ptr_table",
   "name": "g_pszUITitleBBTYOnMessageEndKey",
   "name_note": "A: 指令 452450:\ta1 3c 6a 5a 00       \tmov    eax,ds:0x5a6a3c；消费点 UITitle_BBTY::OnMessage(int,uint,int)；旧名 off_5A6A3C",
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "type": "int"
- },
- "0x005aba60": {
-  "category": "const_data",
-  "name": "aP",
-  "source": " | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、",
-  "type": "char[]"
- },
- "0x005abbe0": {
-  "category": "ptr_table",
-  "name": "off_5ABBE0",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账） | [#677 2026-12-11] const 化：decomp 只读（3 处），首段 .data，BSS 零初始化；读取原文见 doc §2",
-  "type": "const int"
- },
- "0x005ac080": {
-  "category": "game_state",
-  "name": "off_5AC080",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#705] reads=1 writes=0; sample 453ff7: 8b 0d 80 c0 5a 00     mov    ecx,DWORD PTR ds:0x5ac0",
-  "type": "const unsigned int"
- },
- "0x005ac084": {
-  "category": "ptr_table",
-  "name": "off_5AC084",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 4540a8: a1 84 c0 5a 00        mov    eax,ds:0x5ac084",
-  "type": "const int"
  },
  "0x005ac088": {
   "category": "ptr_table",
@@ -1389,18 +1037,6 @@
   "orig_type": "void *[]",
   "source": "[F-TAB 2026-10-15] A 级 hexdump 0x5AC080 起=递减指针表（94 0a 5a 00/80 0a 5a 00…=0x5A0A94/0x5A0A80…），0x5AC098=f4 09 5a 00 表元素；RoleShadow.cpp:25 就地 extern void* off_5AC098[]（数组形正确）vs globals.h 启发 void* 标量 ⇒ C2372 重定义 + L284 下标 C2036/C2664",
   "type": "void *[]"
- },
- "0x005ac09c": {
-  "category": "game_state",
-  "name": "off_5AC09C",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#705] reads=1 writes=0; sample 45447b: a1 9c c0 5a 00        mov    eax,ds:0x5ac09c",
-  "type": "const unsigned int"
- },
- "0x005ac0a0": {
-  "category": "ptr_table",
-  "name": "off_5AC0A0",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账） | [#677 2026-12-11] const 化：decomp 只读（2 处），首段 .data，BSS 零初始化；读取原文见 doc §2",
-  "type": "const int"
  },
  "0x005ac0a4": {
   "category": "game_state",
@@ -1436,38 +1072,12 @@
   "source": " | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "type": "unsigned char"
  },
- "0x005ae380": {
-  "category": "forced_migration",
-  "name": "off_5AE380",
-  "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=2 writes=0; sample 455e3d: 8b 0d 80 e3 5a 00     mov    ecx,DWORD PTR ds:0x5ae3",
-  "type": "void * const"
- },
  "0x005ae388": {
   "category": "ptr_table",
   "name": "g_pszTaskBookUIHandleInputEndKey",
   "name_note": "A: 指令 455ea1:\ta1 88 e3 5a 00       \tmov    eax,ds:0x5ae388；消费点 TaskBookUI::HandleInput(void)；旧名 off_5AE388",
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "type": "int"
- },
- "0x005ae38c": {
-  "category": "forced_migration",
-  "name": "off_5AE38C",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=2 writes=0; sample 455a9a: 8b 0d 8c e3 5a 00     mov    ecx,DWORD PTR ds:0x5ae3",
-  "type": "void * const"
- },
- "0x005ae3a8": {
-  "category": "forced_migration",
-  "name": "off_5AE3A8",
-  "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=2 writes=0; sample 455b0f: a1 a8 e3 5a 00        mov    eax,ds:0x5ae3a8",
-  "type": "void * const"
- },
- "0x005ae3c4": {
-  "category": "forced_migration",
-  "name": "off_5AE3C4",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=1 writes=0; sample 45655d: 8b 0d c4 e3 5a 00     mov    ecx,DWORD PTR ds:0x5ae3",
-  "type": "void * const"
  },
  "0x005b087c": {
   "category": "game_state",
@@ -1497,60 +1107,12 @@
   "source": " | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "type": "unsigned char"
  },
- "0x005b0da4": {
-  "category": "ptr_table",
-  "name": "off_5B0DA4",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 4570d9: a1 a4 0d 5b 00        mov    eax,ds:0x5b0da4",
-  "type": "const int"
- },
- "0x005b0e28": {
-  "category": "game_state",
-  "name": "off_5B0E28",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#705] reads=1 writes=0; sample 456c78: 8b 0d 28 0e 5b 00     mov    ecx,DWORD PTR ds:0x5b0e",
-  "type": "const unsigned int"
- },
  "0x005b0e2c": {
   "category": "ptr_table",
   "name": "off_5B0E2C",
   "reason": ".data string pointer used in string comparison; runtime-initialized",
   "source": " | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、",
   "type": "const char *"
- },
- "0x005b1280": {
-  "category": "string_literal",
-  "name": "a13i2_1",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "char[]"
- },
- "0x005b12f8": {
-  "category": "string_literal",
-  "name": "a14i1_1",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "char[]"
- },
- "0x005b1370": {
-  "category": "string_literal",
-  "name": "a15b1_1",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "char[]"
- },
- "0x005b13ac": {
-  "category": "string_literal",
-  "name": "a15c1_1",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "char[]"
- },
- "0x005b1424": {
-  "category": "string_literal",
-  "name": "a15h1_1",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "char[]"
- },
- "0x005b1604": {
-  "category": "ptr_table",
-  "name": "off_5B1604",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 456dd7: a1 04 16 5b 00        mov    eax,ds:0x5b1604",
-  "type": "const int"
  },
  "0x005b1a26": {
   "category": "const_data",
@@ -1579,20 +1141,6 @@
   "source": "A+:decomp_calls_GetInstance_df70 | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "type": "const char *"
  },
- "0x005b46c0": {
-  "category": "forced_migration",
-  "name": "off_5B46C0",
-  "orig_type": "char *[]",
-  "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=2 writes=0; sample 46bd9f: 8b 15 c0 46 5b 00     mov    edx,DWORD PTR ds:0x5b46",
-  "type": "void * const"
- },
- "0x005b46c4": {
-  "category": "ptr_table",
-  "name": "off_5B46C4",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账） | [#677 2026-12-11] const 化：decomp 只读（2 处），首段 .data，BSS 零初始化；读取原文见 doc §2",
-  "type": "const int"
- },
  "0x005b74b4": {
   "category": "game_state",
   "name": "g_szPlayerInfoFormat",
@@ -1607,48 +1155,12 @@
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 asc_5B74B8; 文件背书[.data] 字节=2400000025733a25",
   "type": "char"
  },
- "0x005b7650": {
-  "category": "ptr_table",
-  "name": "off_5B7650",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账） | [#677 2026-12-11] const 化：decomp 只读（2 处），首段 .data，BSS 零初始化；读取原文见 doc §2",
-  "type": "const int"
- },
- "0x005b765c": {
-  "category": "forced_migration",
-  "name": "off_5B765C",
-  "name_note": "[ptr_table复活 20261123] 语料直接索引渲染 off_X[0](指针读, 单消费单元PropUI)+原type=skip(G4零写点=未定型非非表)——orig_type=char * *复活(W3路径): [0]=读首指针=表语义ABI真值; category=ptr_table开类型覆盖门(R93)",
-  "orig_type": "char * *",
-  "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=2 writes=0; sample 46fe2a: a1 5c 76 5b 00        mov    eax,ds:0x5b765c",
-  "type": "void * const"
- },
- "0x005b7660": {
-  "category": "ptr_table",
-  "name": "off_5B7660",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账） | [#677 2026-12-11] const 化：decomp 只读（2 处），首段 .data，BSS 零初始化；读取原文见 doc §2",
-  "type": "const int"
- },
  "0x005b9de4": {
   "category": "ptr_table",
   "name": "g_pszLineupUIOnMessageEndKey",
   "name_note": "A: 指令 477e6f:\t8b 0d e4 9d 5b 00    \tmov    ecx,DWORD PTR ds:0x5b9de4；消费点 LineupUI::OnMessage(int,int,int)；旧名 off_5B9DE4",
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "type": "int"
- },
- "0x005b9df0": {
-  "category": "forced_migration",
-  "name": "off_5B9DF0",
-  "orig_type": "char *[]",
-  "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=2 writes=0; sample 476673: a1 f0 9d 5b 00        mov    eax,ds:0x5b9df0",
-  "type": "void * const"
- },
- "0x005b9df4": {
-  "category": "forced_migration",
-  "name": "off_5B9DF4",
-  "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=2 writes=0; sample 476697: 8b 0d f4 9d 5b 00     mov    ecx,DWORD PTR ds:0x5b9d",
-  "type": "void * const"
  },
  "0x005bc4a4": {
   "category": "ptr_table",
@@ -1712,33 +1224,6 @@
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "type": "int"
  },
- "0x005c5ec4": {
-  "category": "forced_migration",
-  "name": "off_5C5EC4",
-  "name_note": "[ptr_table复活 20261123] 语料直接索引渲染 off_X[0](指针读, 单消费单元StateUI)+原type=skip(G4零写点=未定型非非表)——orig_type=char * *复活(W3路径): [0]=读首指针=表语义ABI真值; category=ptr_table开类型覆盖门(R93)",
-  "orig_type": "char * *",
-  "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=1 writes=0; sample 4860fe: 8b 0d c4 5e 5c 00     mov    ecx,DWORD PTR ds:0x5c5e",
-  "type": "void * const"
- },
- "0x005c5ec8": {
-  "category": "ptr_table",
-  "name": "off_5C5EC8",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账） | [#677 2026-12-11] const 化：decomp 只读（2 处），首段 .data，BSS 零初始化；读取原文见 doc §2",
-  "type": "const int"
- },
- "0x005c641c": {
-  "category": "game_state",
-  "name": "off_5C641C",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#705] reads=1 writes=0; sample 4838eb: 8b 0d 1c 64 5c 00     mov    ecx,DWORD PTR ds:0x5c64",
-  "type": "const unsigned int"
- },
- "0x005c6420": {
-  "category": "game_state",
-  "name": "off_5C6420",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#705] reads=1 writes=0; sample 4839e2: 8b 15 20 64 5c 00     mov    edx,DWORD PTR ds:0x5c64",
-  "type": "const unsigned int"
- },
  "0x005c775c": {
   "category": "ptr_table",
   "name": "g_pBgmPathRenderTarget",
@@ -1753,31 +1238,12 @@
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "type": "int"
  },
- "0x005c7764": {
-  "category": "forced_migration",
-  "name": "off_5C7764",
-  "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=1 writes=0; sample 48c6c7: 8b 15 64 77 5c 00     mov    edx,DWORD PTR ds:0x5c77",
-  "type": "void * const"
- },
  "0x005c7768": {
   "category": "const_data",
   "name": "g_pBgmPathScriptEvent",
   "name_note": "decomp ScriptSystem_ProcessScriptEvent / RenderTarget_OnRender：两者均把本指针作 char* 传 AudioSetPosition，为脚本事件 BGM 路径。",
   "source": "A+:decomp_cast_to_CScreenMode* | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "type": "const char *"
- },
- "0x005c7770": {
-  "category": "ptr_table",
-  "name": "off_5C7770",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 48f2c9: a1 70 77 5c 00        mov    eax,ds:0x5c7770",
-  "type": "const int"
- },
- "0x005c7774": {
-  "category": "ptr_table",
-  "name": "off_5C7774",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 48f300: 8b 0d 74 77 5c 00     mov    ecx,DWORD PTR ds:0x5c77",
-  "type": "const int"
  },
  "0x005c778c": {
   "category": "ptr_table",
@@ -1800,20 +1266,6 @@
   "name_note": "decomp MainPropUI_OnMessage：`(char*)off` 传 gbBinkVideo::AudioSetPosition，为主道具界面 BGM 路径。",
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "type": "int"
- },
- "0x005c9370": {
-  "evidence_level": "B-export",
-  "name": "off_5C9370",
-  "source": "binary:.data @0x5c9370 bytes=443758003c375800 refs=1 | IDA export type=void *; [#705] reads=1 writes=0; sample 4948aa: a1 70 93 5c 00        mov    eax,ds:0x5c9370",
-  "type": "void * const"
- },
- "0x005c9378": {
-  "category": "forced_migration",
-  "name": "off_5C9378",
-  "orig_type": "char *[]",
-  "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=1 writes=0; sample 498653: a1 78 93 5c 00        mov    eax,ds:0x5c9378",
-  "type": "void * const"
  },
  "0x005cadc4": {
   "category": "ptr_table",
@@ -1930,12 +1382,6 @@
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "type": "int"
  },
- "0x005d11c4": {
-  "category": "forced_migration",
-  "name": "off_5D11C4",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=2 writes=0; sample 4b1f1a: 8b 0d c4 11 5d 00     mov    ecx,DWORD PTR ds:0x5d11",
-  "type": "void * const"
- },
  "0x005d11e0": {
   "category": "ptr_table",
   "name": "g_pszUITitleJDHYScrollUpEndKey",
@@ -2006,68 +1452,6 @@
   "source": "phantom_parent: tagEffMgrData | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
   "type": "tagEffMgrData"
  },
- "0x005d4df4": {
-  "category": "string_literal",
-  "name": "g_EffEditorState",
-  "source": "CRT init: converted from skip to int | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "int"
- },
- "0x005d5484": {
-  "category": "const_data",
-  "decomp_name": "pEffMgr",
-  "name": "g_EffMgr",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入 | [F-STR 2026-10-15] int→char[]：A 级 hexdump 0x5d5484=\"quake\"（字符串，原 typed CEffMgr ⇒ decomp 渲染成员访问）",
-  "type": "char[]"
- },
- "0x005d548c": {
-  "category": "const_data",
-  "name": "aBink",
-  "source": " | [F-STR 2026-10-15] int→char[]：A 级 hexdump 0x5d548c=\"bink\"（字符串，原 typed RenderTarget2 ⇒ decomp 渲染成员访问）",
-  "type": "char[]"
- },
- "0x005d5494": {
-  "category": "const_data",
-  "name": "aShock",
-  "source": " | [F-STR 2026-10-15] int→char[]：A 级 hexdump 0x5d5494=\"shock\"（字符串，原 typed CEffMgr ⇒ decomp 渲染成员访问）",
-  "type": "char[]"
- },
- "0x005d54a4": {
-  "category": "const_data",
-  "name": "aMeteor",
-  "source": " | [F-STR 2026-10-15] int→char[]：A 级 hexdump 0x5d54a4=\"meteor\"（字符串，原 typed CEffMgr ⇒ decomp 渲染成员访问）",
-  "type": "char[]"
- },
- "0x005d54ac": {
-  "category": "const_data",
-  "name": "aExplosive",
-  "source": " | [F-STR 2026-10-15] int→char[]：A 级 hexdump 0x5d54ac=\"explosive\"（字符串，原 typed CEffectSystem ⇒ decomp 渲染成员访问）",
-  "type": "char[]"
- },
- "0x005d54b8": {
-  "category": "const_data",
-  "name": "aGrid",
-  "source": " | [F-STR 2026-10-15] int→char[]：A 级 hexdump 0x5d54b8=\"grid\"（字符串，原 typed CEffMgr ⇒ decomp 渲染成员访问）",
-  "type": "char[]"
- },
- "0x005d54c0": {
-  "category": "const_data",
-  "name": "aCallback",
-  "source": " | [F-STR 2026-10-15] int→char[]：A 级 hexdump 0x5d54c0=\"callback\"（字符串，原 typed RenderTarget2 ⇒ decomp 渲染成员访问）",
-  "type": "char[]"
- },
- "0x005d54cc": {
-  "category": "const_data",
-  "name": "aModel",
-  "source": " | [F-STR 2026-10-15] int→char[]：A 级 hexdump 0x5d54cc=\"model\"（字符串，原 typed CEffMgr ⇒ decomp 渲染成员访问）",
-  "type": "char[]"
- },
- "0x005d54e0": {
-  "category": "const_data",
-  "name": "byte_5D54E0",
-  "reason": "效果名字符串池(time/camera/action/quad...)——IDB 孤儿符号 pEffMgr(CEffMgr) = PDB/旧 apply 残留误型, CEffMgr 0xA930 跨度罩住整个池(0x5D5484..0x5D8Bxx) → hexrays 对池内全部引用渲染 pEffMgr.m_spSlots[N] 成员走查 → C2664×77 站 (Family A)。字节证据: 首 dword=\"time\" 文本非 vtable 指针(CEffMgr 实例全是 堆分配 push 0xA930+operator new, InitGame 工厂证据)。char[] 不完整形置换 (0x5D5484 g_EffMgr 同款先例), 独立字面量条目照常渲染。",
-  "source": "| 2026-11-24 Family A 归因(用户质疑 hexrays 推导能力→真根因=IDB 孤儿全局, 非 lvar 层): exe 字节直读+算术闭合(0x5D54E0+0x35F4=0x5D8AD4 精确命中 m_spSlots[574])",
-  "type": "char[]"
- },
  "0x005d54f8": {
   "category": "const_data",
   "name": "aQuad",
@@ -2085,20 +1469,6 @@
   "name_note": "type=Logger(6360B)；decomp CEffQuad_GetEditorTaskDescription 用 `.m_callbacks[2].szName[28]`、UIWnd_BringWindowToTop 用 `.m_callbacks[4].szDesc[40]` 作字符串源，为效果模块全局日志对象。",
   "source": "[钉回基线 2026-11-13] 恢复 IDB 既有 Logger 型+原名(char[6360] 实验已回退——字符串池区块 retyp 引发全树重渲净亏34错; 本条仅钉回实验前状态, 非新标注)",
   "type": "Logger"
- },
- "0x005d558c": {
-  "category": "string_literal",
-  "name": "string_5D558C",
-  "reason": "duplicate name FileName; not referenced as global",
-  "source": "CRT init: converted from skip to int | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "skip"
- },
- "0x005d5fe8": {
-  "category": "string_literal",
-  "name": "g_nTargetSlot",
-  "note": "alias of CEffMgr.m_nTargetSlot (same bytes; member authoritative)",
-  "source": "CRT init: converted from skip to int | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入 | alias:2026-10-15 同址符号别名=类成员 CEffMgr.m_nTargetSlot(+0xB64) 的全局视图,同字节双声明;治理=成员名权威,本条仅别名标注(非union场景,无字段级复用)",
-  "type": "int"
  },
  "0x005d87f0": {
   "category": "game_state",
@@ -2143,13 +1513,6 @@
   "synthesize": true,
   "type": "char[24]"
  },
- "0x005d883c": {
-  "category": "string_literal",
-  "name": "aSpeed12f",
-  "reason": "address within g_EffMgr range, not an independent global",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "skip"
- },
  "0x005d8848": {
   "category": "forced_migration",
   "fake_literal": {
@@ -2185,20 +1548,6 @@
   "name": "aStopped",
   "source": "[#689] probe-missing migration",
   "type": "char[8]"
- },
- "0x005d8898": {
-  "category": "string_literal",
-  "name": "a03d03d",
-  "reason": "address within g_EffMgr range, not an independent global",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "skip"
- },
- "0x005d88a4": {
-  "category": "string_literal",
-  "name": "aSBuildSSReleas",
-  "reason": "address within g_EffMgr range, not an independent global",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "skip"
  },
  "0x005d88bc": {
   "category": "string_literal",
@@ -2286,12 +1635,6 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#707] addr-ref-only x1, no direct mem read/write",
   "type": "const unsigned int"
  },
- "0x005d8968": {
-  "category": "string_literal",
-  "name": "a03dS",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "char[]"
- },
  "0x005d8970": {
   "category": "const_data",
   "name": "aY",
@@ -2356,12 +1699,6 @@
   "source": "[#689] decomp 引用名迁移（原 forced 合成）",
   "type": "unsigned char"
  },
- "0x005d89b4": {
-  "category": "string_literal",
-  "name": "a15f",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "char[]"
- },
  "0x005d89bc": {
   "category": "ptr_table",
   "name": "g_pszCCBUICtrlFormatCombatBufNewItem",
@@ -2369,34 +1706,6 @@
   "reason": "inferred from decomp usage",
   "source": "| categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账） | [name_drift对齐 20261122] 注解名 'off_5D89BC' → IDB名 'byte_5D89BC'(decomp引用真值, pipeline-data-flow-law)",
   "type": "char[3]"
- },
- "0x005d89c0": {
-  "category": "string_literal",
-  "name": "aSmp",
-  "reason": "address within g_EffMgr range, not an independent global",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "skip"
- },
- "0x005d89c8": {
-  "category": "string_literal",
-  "name": "aSgp",
-  "reason": "address within g_EffMgr range, not an independent global",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "skip"
- },
- "0x005d89d0": {
-  "category": "string_literal",
-  "name": "aShp",
-  "reason": "address within g_EffMgr range, not an independent global",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "skip"
- },
- "0x005d89d8": {
-  "category": "string_literal",
-  "name": "aSid",
-  "reason": "address within g_EffMgr range, not an independent global",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "skip"
  },
  "0x005d89e0": {
   "category": "string_literal",
@@ -2416,13 +1725,6 @@
   "reason": "CCBStageCam data area element",
   "source": "[#689] decomp 引用名迁移（原 forced 合成）",
   "type": "unsigned char"
- },
- "0x005d8a10": {
-  "category": "string_literal",
-  "name": "aDS",
-  "reason": "address within g_EffMgr range, not an independent global",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "skip"
  },
  "0x005d8a18": {
   "category": "const_data",
@@ -2560,12 +1862,6 @@
   "source": "[#689] decomp 引用名迁移（原 forced 合成）",
   "type": "unsigned char"
  },
- "0x005d8acc": {
-  "category": "string_literal",
-  "name": "a12f",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "char[]"
- },
  "0x005d8ad4": {
   "category": "string_literal",
   "evidence_level": "A",
@@ -2644,12 +1940,6 @@
   "source": "[#689] probe-missing migration",
   "type": "char[6]"
  },
- "0x005d8b78": {
-  "category": "string_literal",
-  "name": "a02f",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "char[]"
- },
  "0x005d8b84": {
   "category": "const_data",
   "name": "aO",
@@ -2706,13 +1996,6 @@
   "source": "[#689] probe-missing migration",
   "type": "char[29]"
  },
- "0x005d8e70": {
-  "category": "string_literal",
-  "name": "aDProjectPal3Co",
-  "reason": "address within g_EffMgr range, not an independent global",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "skip"
- },
  "0x005d8e98": {
   "category": "string_literal",
   "evidence_level": "A",
@@ -2766,13 +2049,6 @@
   "source": "[#689] probe-missing migration",
   "type": "char[39]"
  },
- "0x005db6a0": {
-  "category": "string_literal",
-  "name": "aDProjectPal3Co_0",
-  "reason": "address within g_EffMgr range, not an independent global",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "skip"
- },
  "0x005db708": {
   "category": "string_literal",
   "name": "aEnemysneakatta",
@@ -2783,13 +2059,6 @@
  "0x005db71c": {
   "category": "string_literal",
   "name": "aWesneakattacke",
-  "reason": "address within g_EffMgr range, not an independent global",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "skip"
- },
- "0x005db730": {
-  "category": "string_literal",
-  "name": "aSD_6",
   "reason": "address within g_EffMgr range, not an independent global",
   "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
   "type": "skip"
@@ -2880,62 +2149,6 @@
   "source": "binary: 0x50EC3B `push offset 0x5DBF30`（sub_50EB00+13B），asm 行 `aWe db 'we',0`；Hex-Rays 以裸名 aWe 引用",
   "type": "char[3]"
  },
- "0x005de8fc": {
-  "category": "string_literal",
-  "name": "aDProjectPal3Co_6",
-  "reason": "address within g_EffMgr range, not an independent global",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "skip"
- },
- "0x005de920": {
-  "category": "string_literal",
-  "name": "aRoleDXFZFRotF",
-  "reason": "address within g_EffMgr range, not an independent global",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "skip"
- },
- "0x005de93c": {
-  "category": "string_literal",
-  "name": "aEffectTimerF",
-  "reason": "address within g_EffMgr range, not an independent global",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "skip"
- },
- "0x005de94c": {
-  "category": "string_literal",
-  "name": "aEffectObjectsD",
-  "reason": "address within g_EffMgr range, not an independent global",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "skip"
- },
- "0x005de960": {
-  "category": "string_literal",
-  "name": "aDeltatimeF",
-  "reason": "address within g_EffMgr range, not an independent global",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "skip"
- },
- "0x005de970": {
-  "category": "string_literal",
-  "name": "aTimefundF",
-  "reason": "address within g_EffMgr range, not an independent global",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "skip"
- },
- "0x005de97c": {
-  "category": "string_literal",
-  "name": "aTimesOfCombatD",
-  "reason": "address within g_EffMgr range, not an independent global",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "skip"
- },
- "0x005de990": {
-  "category": "string_literal",
-  "name": "aThreadDStageta",
-  "reason": "address within g_EffMgr range, not an independent global",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "skip"
- },
  "0x005de9a8": {
   "name": "aS_2_0",
   "source": "[#689] probe-missing migration",
@@ -3013,13 +2226,6 @@
   "source": "[#735] #734 data.string order: symbol ?aUiCombatContro_8_0@@3PADA size=30; unresolved refs=1",
   "type": "char[30]"
  },
- "0x005dfd6c": {
-  "category": "string_literal",
-  "name": "aDProjectPal3Co_7",
-  "reason": "address within g_EffMgr range, not an independent global",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "skip"
- },
  "0x005dfdb4": {
   "name": "g_strColHeadQuantity",
   "source": "[#689] probe-missing migration",
@@ -3088,52 +2294,11 @@
   "source": " | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "type": "const char *"
  },
- "0x005e2bc4": {
-  "category": "game_state",
-  "name": "off_5E2BC4",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#705] reads=1 writes=0; sample 523c3f: a1 c4 2b 5e 00        mov    eax,ds:0x5e2bc4",
-  "type": "const unsigned int"
- },
  "0x005e524c": {
   "category": "ptr_table",
   "name": "off_5E524C",
   "source": " | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "type": "const char *"
- },
- "0x005e525c": {
-  "category": "ptr_table",
-  "name": "off_5E525C",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 524ab1: a1 5c 52 5e 00        mov    eax,ds:0x5e525c",
-  "type": "const int"
- },
- "0x005e7ecc": {
-  "category": "forced_migration",
-  "name": "off_5E7ECC",
-  "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=4 writes=0; sample 526b22: a1 cc 7e 5e 00        mov    eax,ds:0x5e7ecc",
-  "type": "void * const"
- },
- "0x005e7ed8": {
-  "category": "forced_migration",
-  "name": "off_5E7ED8",
-  "name_note": "[ptr_table复活 20261123] 语料直接索引渲染 off_X[0](指针读, 单消费单元SkillUI_OnMessage)+原type=skip(G4零写点=未定型非非表)——orig_type=char * *复活(W3路径): [0]=读首指针=表语义ABI真值; category=ptr_table开类型覆盖门(R93)",
-  "orig_type": "char * *",
-  "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=2 writes=0; sample 526c23: 8b 15 d8 7e 5e 00     mov    edx,DWORD PTR ds:0x5e7e",
-  "type": "void * const"
- },
- "0x005e7f20": {
-  "category": "forced_migration",
-  "name": "off_5E7F20",
-  "reason": "function/vtable pointer table in .data section; runtime-initialized",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=1 writes=0; sample 5274ef: a1 20 7f 5e 00        mov    eax,ds:0x5e7f20",
-  "type": "void * const"
- },
- "0x005e7f24": {
-  "category": "forced_migration",
-  "name": "off_5E7F24",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=1 writes=0; sample 5275e1: 8b 0d 24 7f 5e 00     mov    ecx,DWORD PTR ds:0x5e7f",
-  "type": "void * const"
  },
  "0x005e92a0": {
   "category": "ptr_table",
@@ -3163,12 +2328,6 @@
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "type": "int"
  },
- "0x005efab4": {
-  "category": "forced_migration",
-  "name": "off_5EFAB4",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#705] reads=1 writes=0; sample 52b817: 8b 0d b4 fa 5e 00     mov    ecx,DWORD PTR ds:0x5efa",
-  "type": "void * const"
- },
  "0x005eff48": {
   "category": "ptr_table",
   "name": "g_pszGbBinkVideoInitPlayerDatEndKey",
@@ -3182,18 +2341,6 @@
   "name_note": "A: 指令 52c530:\ta1 78 ff 5e 00       \tmov    eax,ds:0x5eff78；消费点 UICoverFrm::Update(int,int)；旧名 off_5EFF78",
   "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "type": "int"
- },
- "0x005eff90": {
-  "category": "ptr_table",
-  "name": "off_5EFF90",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）; [#705] reads=1 writes=0; sample 52d492: 8b 15 90 ff 5e 00     mov    edx,DWORD PTR ds:0x5eff",
-  "type": "const int"
- },
- "0x005eff98": {
-  "category": "ptr_table",
-  "name": "off_5EFF98",
-  "source": "C2065:skip_to_int | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账） | [#677 2026-12-11] const 化：decomp 只读（2 处），首段 .data，BSS 零初始化；读取原文见 doc §2",
-  "type": "const int"
  },
  "0x005f2488": {
   "category": "ptr_table",
@@ -3260,30 +2407,6 @@
   "source": " | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "type": "const char *"
  },
- "0x005f7790": {
-  "category": "forced_migration",
-  "name": "off_5F7790",
-  "source": "[#689] decomp 引用名迁移（原 forced 合成）; [#707] reads=1 writes=0; sample 5323ba: 8b 0d 90 77 5f 00     mov    ecx,DWORD PTR ds:0x5f77",
-  "type": "void * const"
- },
- "0x005f7820": {
-  "category": "game_state",
-  "name": "off_5F7820",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#707] reads=1 writes=0; sample 532044: a1 20 78 5f 00        mov    eax,ds:0x5f7820",
-  "type": "const unsigned int"
- },
- "0x005f7824": {
-  "category": "game_state",
-  "name": "off_5F7824",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#707] reads=1 writes=0; sample 532167: 8b 15 24 78 5f 00     mov    edx,DWORD PTR ds:0x5f78",
-  "type": "const unsigned int"
- },
- "0x005f7828": {
-  "category": "game_state",
-  "name": "off_5F7828",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#707] reads=1 writes=0; sample 5321a0: 8b 15 28 78 5f 00     mov    edx,DWORD PTR ds:0x5f78",
-  "type": "const unsigned int"
- },
  "0x0060113c": {
   "category": "ptr_table",
   "name": "g_pszMiniGame3LoadModelsPAL3TimeNoteFileNote",
@@ -3291,12 +2414,6 @@
   "reason": "inferred from decomp usage",
   "source": " | categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账）",
   "type": "const char *"
- },
- "0x00601528": {
-  "category": "const_data",
-  "name": "PathName_0",
-  "source": " | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、",
-  "type": "char[256]"
  },
  "0x00608930": {
   "category": "string_literal",
@@ -3317,24 +2434,6 @@
   "source": " | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "type": "char[256]"
  },
- "0x0060acd0": {
-  "evidence_level": "B-export",
-  "name": "off_60ACD0",
-  "source": "binary:.data @0x60acd0 bytes=04335700f4325700 refs=1 | IDA export type=char *; [#707] reads=2 writes=0; sample 556f56: a1 d0 ac 60 00        mov    eax,ds:0x60acd0",
-  "type": "char * const"
- },
- "0x0060ad00": {
-  "category": "const_data",
-  "name": "g_TileData",
-  "source": " | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、",
-  "type": "int[]"
- },
- "0x0060b76e": {
-  "category": "const_data",
-  "name": "jpt_55C6DD",
-  "source": " | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、",
-  "type": "void *"
- },
  "0x006ebfa0": {
   "category": "game_state",
   "name": "g_VFileSystem",
@@ -3346,78 +2445,6 @@
   "name": "g_BaseVFileSystem",
   "source": "RC2-member-type 修复 2026-11-25: 指针→对象，同 g_VFileSystem 证据链: FileSysInit(0x401c70) gbVFileSystem::Init((gbVFileSystem *)&g_BaseVFileSystem, v2) 成员调用 + g_pVFileSys=&g_BaseVFileSystem 指针赋值; OpenSceneFile::~OpenSceneFile g_pVFileSys=&g_BaseVFileSystem",
   "type": "gbVFileSystem"
- },
- "0x00800000": {
-  "category": "const_data",
-  "name": "dword_800000",
-  "source": "phantom_auto | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "int"
- },
- "0x0080ab19": {
-  "category": "const_data",
-  "name": "byte_80AB19",
-  "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "int"
- },
- "0x0080ab20": {
-  "category": "const_data",
-  "name": "byte_80AB20",
-  "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "int"
- },
- "0x0080ab21": {
-  "category": "const_data",
-  "name": "byte_80AB21",
-  "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "int"
- },
- "0x0080ac01": {
-  "category": "const_data",
-  "name": "byte_80AC01",
-  "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "int"
- },
- "0x0080ac02": {
-  "category": "const_data",
-  "name": "byte_80AC02",
-  "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "int"
- },
- "0x0080ac03": {
-  "category": "const_data",
-  "name": "byte_80AC03",
-  "source": "CRT init: converted from skip to int | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、",
-  "type": "int"
- },
- "0x0080ac04": {
-  "category": "const_data",
-  "name": "byte_80AC04",
-  "source": "CRT init: converted from skip to int | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、",
-  "type": "int"
- },
- "0x0080ac05": {
-  "category": "const_data",
-  "name": "byte_80AC05",
-  "source": "CRT init: converted from skip to int | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、",
-  "type": "int"
- },
- "0x0080ac06": {
-  "category": "const_data",
-  "name": "byte_80AC06",
-  "source": "CRT init: converted from skip to int | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、",
-  "type": "int"
- },
- "0x0080ac07": {
-  "category": "const_data",
-  "name": "byte_80AC07",
-  "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "int"
- },
- "0x008834c0": {
-  "category": "const_data",
-  "name": "g_nSaveDataSize",
-  "source": " | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "int"
  },
  "0x008ac5d8": {
   "category": "pending",
@@ -3449,12 +2476,6 @@
   "name": "g_pGDB",
   "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：锚",
   "type": "PAL_GDB *"
- },
- "0x00a00000": {
-  "category": "const_data",
-  "name": "g_UITemplateData",
-  "source": "binary: BSS buffer; byte_A00001/A00102 etc. are template name strings passed to UIStatic::CreateFromTemplate; span 0xA00001-0xA00B08 | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、",
-  "type": "unsigned char[]"
  },
  "0x00a00001": {
   "category": "game_state",
@@ -3588,12 +2609,6 @@
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "type": "int"
  },
- "0x00a00225": {
-  "category": "const_data",
-  "name": "byte_A00225",
-  "source": "CRT init: converted from skip to int | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、",
-  "type": "int"
- },
  "0x00a00226": {
   "category": "const_data",
   "name": "byte_A00226",
@@ -3654,13 +2669,6 @@
   "source": "| 2026-11-24 Family B 逐地址定谳(用户质询字面量/全局存储规则后 PE 节表+间距双证)",
   "type": "char[2]"
  },
- "0x00a00322": {
-  "category": "game_state",
-  "name": "byte_A00322",
-  "reason": "BSS 零初始化工作全局(Family B 签名族): &%s 传 fnptr char* 形参(UI 文本/路径槽, 编译器裁判 C2664 uchar*→char*)。间距证据: 下一符号 +0x%X → %s。PE 节表: .data raw 背书止于 0x60C000, 本址在 BSS 段(加载器零初始化, 无文件静态内容=非字面量)。",
-  "source": "| 2026-11-24 Family B 逐地址定谳(用户质询字面量/全局存储规则后 PE 节表+间距双证)",
-  "type": "char"
- },
  "0x00a00323": {
   "category": "const_data",
   "name": "byte_A00323",
@@ -3672,12 +2680,6 @@
   "name": "byte_A00324",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账） | 2026-11-24 Family B 类型修正: int→char[220] (下一符号间距+0xDC, 编译器裁判 C2664 uchar*→char*)",
   "type": "char[220]"
- },
- "0x00a00336": {
-  "evidence_level": "C-prefix-only",
-  "name": "word_A00336",
-  "source": "binary:.data @0xa00336 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint)",
-  "type": "unsigned short"
  },
  "0x00a00400": {
   "category": "const_data",
@@ -4025,12 +3027,6 @@
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账） | 2026-11-24 Family B 类型修正: int→char (下一符号间距+0x1, 编译器裁判 C2664 uchar*→char*)",
   "type": "char"
  },
- "0x00a00559": {
-  "category": "const_data",
-  "name": "byte_A00559",
-  "source": "CRT init: converted from skip to int | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、 | 2026-11-24 Family B 类型修正: int→char[7] (下一符号间距+0x7, 编译器裁判 C2664 uchar*→char*)",
-  "type": "char[7]"
- },
  "0x00a00560": {
   "category": "const_data",
   "name": "byte_A00560",
@@ -4124,13 +3120,6 @@
   "name_note": "A: 指令 47f0ba:\t68 02 06 a0 00       \tpush   0xa00602；消费点 MainEquipUI::CreateUI(void)；旧名 byte_A00602",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账） | 2026-11-24 Family B 类型修正: int→char[2] (下一符号间距+0x2, 编译器裁判 C2664 uchar*→char*)",
   "type": "char[2]"
- },
- "0x00a00603": {
-  "category": "game_state",
-  "name": "byte_A00603",
-  "reason": "BSS 零初始化工作全局(Family B 签名族): &%s 传 fnptr char* 形参(UI 文本/路径槽, 编译器裁判 C2664 uchar*→char*)。间距证据: 下一符号 +0x%X → %s。PE 节表: .data raw 背书止于 0x60C000, 本址在 BSS 段(加载器零初始化, 无文件静态内容=非字面量)。",
-  "source": "| 2026-11-24 Family B 逐地址定谳(用户质询字面量/全局存储规则后 PE 节表+间距双证)",
-  "type": "char"
  },
  "0x00a00604": {
   "category": "const_data",
@@ -4300,24 +3289,6 @@
   "source": "phantom_auto | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）; [#711] current-decomp reads>=1 writes=0 (addr-arith checked)",
   "type": "const int"
  },
- "0x00a01b01": {
-  "category": "game_state",
-  "name": "dword_A01B01",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "int"
- },
- "0x00a01b05": {
-  "category": "game_state",
-  "name": "dword_A01B05",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 unk_A01B05; BSS 零初始化域",
-  "type": "int"
- },
- "0x00a01b09": {
-  "category": "game_state",
-  "name": "dword_A01B09",
-  "source": " | [Wave0 池余部 2026-11-25] decomp 引用 unk_A01B09; BSS 零初始化域",
-  "type": "int"
- },
  "0x00a01b10": {
   "category": "game_state",
   "name": "dword_A01B10",
@@ -4349,12 +3320,6 @@
   "reason": "BSS 零初始化工作全局(Family B 签名族): &%s 传 fnptr char* 形参(UI 文本/路径槽, 编译器裁判 C2664 uchar*→char*)。间距证据: 下一符号 +0x%X → %s。PE 节表: .data raw 背书止于 0x60C000, 本址在 BSS 段(加载器零初始化, 无文件静态内容=非字面量)。",
   "source": "| 2026-11-24 Family B 逐地址定谳(用户质询字面量/全局存储规则后 PE 节表+间距双证)",
   "type": "char[232392]"
- },
- "0x00a01b25": {
-  "evidence_level": "C-prefix-only",
-  "name": "byte_A01B25",
-  "source": "binary:.data @0xa01b25 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint)",
-  "type": "unsigned char"
  },
  "0x00a3a6ec": {
   "category": "game_state",
@@ -4407,12 +3372,6 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#711] current-decomp reads>=1 writes=0 (addr-arith checked)",
   "type": "const unsigned int"
  },
- "0x00aabc04": {
-  "category": "const_data",
-  "name": "dword_AABC04",
-  "source": "phantom_auto | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "int"
- },
  "0x00aabef6": {
   "category": "const_data",
   "name": "g_PalScriptTemplate",
@@ -4426,41 +3385,11 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
   "type": "unsigned int"
  },
- "0x00aabef8": {
-  "category": "const_data",
-  "name": "byte_AABEF8",
-  "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "int"
- },
- "0x00aabef9": {
-  "category": "const_data",
-  "name": "byte_AABEF9",
-  "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "int"
- },
  "0x00abab09": {
   "category": "const_data",
   "name": "byte_ABAB09",
   "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账） | 2026-11-24 Family B 类型修正: int→char[5367] (下一符号间距+0x14F7, 编译器裁判 C2664 uchar*→char*)",
   "type": "char[5367]"
- },
- "0x00abc000": {
-  "category": "const_data",
-  "name": "byte_ABC000",
-  "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "int"
- },
- "0x00abc001": {
-  "category": "const_data",
-  "name": "byte_ABC001",
-  "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "int"
- },
- "0x00abc002": {
-  "category": "const_data",
-  "name": "word_ABC002",
-  "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "int"
  },
  "0x00abc00b": {
   "category": "game_state",
@@ -4468,47 +3397,11 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头); [#709] current-decomp reads=3 writes=0",
   "type": "const unsigned int"
  },
- "0x00abc00c": {
-  "category": "const_data",
-  "name": "byte_ABC00C",
-  "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "int"
- },
- "0x00abc00d": {
-  "category": "const_data",
-  "name": "byte_ABC00D",
-  "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "int"
- },
- "0x00abc00e": {
-  "category": "const_data",
-  "name": "word_ABC00E",
-  "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "int"
- },
  "0x00abcd00": {
   "category": "const_data",
   "name": "g_PlayerAttBuffer2",
   "source": "binary: CUtil_InitGameSystems: ARC_PlayerAtt::Create(&g_PlayerAttBuffer2, nVal) | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "type": "ARC_PlayerAtt"
- },
- "0x00abd000": {
-  "category": "const_data",
-  "name": "g_PlayerAttTemplate",
-  "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "int"
- },
- "0x00abe000": {
-  "category": "const_data",
-  "name": "byte_ABE000",
-  "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "int"
- },
- "0x00abe00b": {
-  "category": "const_data",
-  "name": "byte_ABE00B",
-  "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "int"
  },
  "0x00bfab60": {
   "category": "anchor_object",
@@ -4932,30 +3825,11 @@
   "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：锚",
   "type": "RoleSystem"
  },
- "0x00c02370": {
-  "category": "game_state",
-  "name": "g_nRoleMoveParam",
-  "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "int"
- },
- "0x00c042e8": {
-  "category": "game_state",
-  "name": "g_fScriptTimeAccum",
-  "reason": "script system frame time accumulator (fDeltaTime)",
-  "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "float"
- },
  "0x00c042f8": {
   "category": "game_state",
   "name": "g_C10Data",
   "source": "phantom_parent: tagC10Data | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "type": "tagC10Data"
- },
- "0x00c04300": {
-  "category": "game_state",
-  "name": "g_nPtrArray_C04300",
-  "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "int"
  },
  "0x00c04334": {
   "category": "pending",
@@ -4989,23 +3863,11 @@
   "source": " | tombstone(无名): G8-a Array 内部 已删条目复归墓碑（C2 硬条件：删除须留 skip ",
   "type": "skip"
  },
- "0x00c0436c": {
-  "category": "game_state",
-  "name": "g_pRoleTeam1_Capacity",
-  "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "int"
- },
  "0x00c04370": {
   "category": "pending",
   "name": "g_nSceneFlags",
   "source": "|FullInit:used as (Array *)&xxx, actual embedded Array instance | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：待",
   "type": "Array"
- },
- "0x00c04374": {
-  "category": "game_state",
-  "name": "g_nSceneMode",
-  "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "int"
  },
  "0x00c04378": {
   "category": "object_interior",
@@ -5013,36 +3875,11 @@
   "source": " | tombstone(无名): G8-a Array 内部 已删条目复归墓碑（C2 硬条件：删除须留 skip ",
   "type": "skip"
  },
- "0x00c0437c": {
-  "category": "game_state",
-  "name": "g_nPAL3_C0437C",
-  "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "int"
- },
  "0x00c04380": {
   "category": "pending",
   "name": "g_SceneArray",
   "source": "binary:99 decomp refs, mov reg(addr load), near g_SceneMgr|FullInit:used as (Array *)&xxx, actual embedded Array instance | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：待",
   "type": "Array"
- },
- "0x00c04384": {
-  "category": "game_state",
-  "name": "g_nSceneState_0",
-  "note": "renamed from g_nSceneState_0: duplicate of 0xBFDA6C(57 xrefs); this one has 20 xrefs — Hex-Rays never emitted the _0 form so 33 files bound to one definition",
-  "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "int"
- },
- "0x00c04388": {
-  "category": "game_state",
-  "name": "g_nSceneType",
-  "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "int"
- },
- "0x00c0438c": {
-  "category": "game_state",
-  "name": "g_pSceneArrayEnd",
-  "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "int"
  },
  "0x00c04390": {
   "category": "pending",
@@ -5066,12 +3903,6 @@
   "source": " | tombstone(无名): G8-a Array 内部 已删条目复归墓碑（C2 硬条件：删除须留 skip ",
   "type": "skip"
  },
- "0x00c0439c": {
-  "category": "game_state",
-  "name": "g_pSceneArrayEnd2",
-  "source": "binary: PAL3_FullInit: (g_pSceneArrayEnd2 - pEnd)/12; scene array end | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "int *"
- },
  "0x00c043a0": {
   "category": "anchor_object",
   "name": "g_RoleSlotBuf",
@@ -5091,78 +3922,6 @@
   "orig_type": "int[5]",
   "source": " | tombstone(无名): G6 对象内部 已删条目复归墓碑（C2 硬条件：删除须留 skip 抑制载体，否",
   "type": "skip"
- },
- "0x00c05f60": {
-  "category": "pending",
-  "name": "g_pRoleSystems",
-  "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：仅",
-  "type": "int"
- },
- "0x00c061cf": {
-  "evidence_level": "C-prefix-only",
-  "name": "byte_C061CF",
-  "source": "binary:.data @0xc061cf bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint)",
-  "type": "unsigned char"
- },
- "0x00c061d4": {
-  "evidence_level": "C-prefix-only",
-  "name": "dword_C061D4",
-  "source": "binary:.data @0xc061d4 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint)",
-  "type": "int"
- },
- "0x00c061d8": {
-  "category": "pending",
-  "name": "g_nUnk61D8",
-  "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：待",
-  "type": "int"
- },
- "0x00c06274": {
-  "evidence_level": "C-prefix-only",
-  "name": "dword_C06274",
-  "source": "binary:.data @0xc06274 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint)",
-  "type": "int"
- },
- "0x00c062a0": {
-  "evidence_level": "C-prefix-only",
-  "name": "dword_C062A0",
-  "source": "binary:.data @0xc062a0 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint)",
-  "type": "int"
- },
- "0x00c062b8": {
-  "evidence_level": "C-prefix-only",
-  "name": "dword_C062B8",
-  "source": "binary:.data @0xc062b8 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint)",
-  "type": "int"
- },
- "0x00c062bc": {
-  "evidence_level": "C-prefix-only",
-  "name": "word_C062BC",
-  "source": "binary:.data @0xc062bc bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint)",
-  "type": "unsigned short"
- },
- "0x00c062c4": {
-  "evidence_level": "C-prefix-only",
-  "name": "word_C062C4",
-  "source": "binary:.data @0xc062c4 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint)",
-  "type": "unsigned short"
- },
- "0x00c062ec": {
-  "evidence_level": "C-prefix-only",
-  "name": "dword_C062EC",
-  "source": "binary:.data @0xc062ec bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint)",
-  "type": "int"
- },
- "0x00c06499": {
-  "evidence_level": "C-prefix-only",
-  "name": "byte_C06499",
-  "source": "binary:.data @0xc06499 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint)",
-  "type": "unsigned char"
- },
- "0x00c0649e": {
-  "evidence_level": "C-prefix-only",
-  "name": "byte_C0649E",
-  "source": "binary:.data @0xc0649e bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint)",
-  "type": "unsigned char"
  },
  "0x00c08150": {
   "category": "const_data",
@@ -5193,84 +3952,6 @@
   "name": "g_roleStateTable",
   "name_note": "decomp ScriptSystem_UpdateObjects：`*(&g+321)` 与 actor+1284 比较并回写，作角色状态表基址；324 槽量级。",
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "int"
- },
- "0x00c08164": {
-  "evidence_level": "C-prefix-only",
-  "name": "flt_C08164",
-  "source": "binary:.data @0xc08164 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint) | [#700] read-only → const float (triage: reads>0 writes=0; asm 无写站点)",
-  "type": "const float"
- },
- "0x00c08168": {
-  "evidence_level": "C-prefix-only",
-  "name": "flt_C08168",
-  "source": "binary:.data @0xc08168 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint) | [#700] read-only → const float (triage: reads>0 writes=0; asm 无写站点)",
-  "type": "const float"
- },
- "0x00c0816c": {
-  "evidence_level": "C-prefix-only",
-  "name": "flt_C0816C",
-  "source": "binary:.data @0xc0816c bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint) | [#700] read-only → const float (triage: reads>0 writes=0; asm 无写站点)",
-  "type": "const float"
- },
- "0x00c08174": {
-  "evidence_level": "C-prefix-only",
-  "name": "flt_C08174",
-  "source": "binary:.data @0xc08174 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint) | [#700] read-only → const float (triage: reads>0 writes=0; asm 无写站点)",
-  "type": "const float"
- },
- "0x00c08178": {
-  "evidence_level": "C-prefix-only",
-  "name": "flt_C08178",
-  "source": "binary:.data @0xc08178 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint) | [#700] read-only → const float (triage: reads>0 writes=0; asm 无写站点)",
-  "type": "const float"
- },
- "0x00c0817c": {
-  "evidence_level": "C-prefix-only",
-  "name": "flt_C0817C",
-  "source": "binary:.data @0xc0817c bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint) | [#700] read-only → const float (triage: reads>0 writes=0; asm 无写站点)",
-  "type": "const float"
- },
- "0x00c08180": {
-  "evidence_level": "C-prefix-only",
-  "name": "flt_C08180",
-  "source": "binary:.data @0xc08180 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint) | [#700] read-only → const float (triage: reads>0 writes=0; asm 无写站点)",
-  "type": "const float"
- },
- "0x00c08184": {
-  "evidence_level": "C-prefix-only",
-  "name": "flt_C08184",
-  "source": "binary:.data @0xc08184 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint) | [#700] read-only → const float (triage: reads>0 writes=0; asm 无写站点)",
-  "type": "const float"
- },
- "0x00c08188": {
-  "evidence_level": "C-prefix-only",
-  "name": "flt_C08188",
-  "source": "binary:.data @0xc08188 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint) | [#700] read-only → const float (triage: reads>0 writes=0; asm 无写站点)",
-  "type": "const float"
- },
- "0x00c08204": {
-  "evidence_level": "C-prefix-only",
-  "name": "flt_C08204",
-  "source": "binary:.data @0xc08204 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint) | [#700] read-only → const float (triage: reads>0 writes=0; asm 无写站点)",
-  "type": "const float"
- },
- "0x00c083d4": {
-  "evidence_level": "C-prefix-only",
-  "name": "dword_C083D4",
-  "source": "binary:.data @0xc083d4 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint); [#707] reads=1 writes=0; sample 434de5: 8b 0d d4 83 c0 00     mov    ecx,DWORD PTR ds:0xc083",
-  "type": "const int"
- },
- "0x00c083d8": {
-  "evidence_level": "C-prefix-only",
-  "name": "dword_C083D8",
-  "source": "binary:.data @0xc083d8 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint); [#707] reads=3 writes=0; sample 40c28a: 39 1d d8 83 c0 00     cmp    DWORD PTR ds:0xc083d8,e",
-  "type": "const int"
- },
- "0x00c08664": {
-  "category": "const_data",
-  "name": "g_nScriptObjectCount",
-  "source": "CRT init: converted from skip to int | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "type": "int"
  },
  "0x00c0a360": {
@@ -6509,12 +5190,6 @@
   "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "type": "int"
  },
- "0x00c11438": {
-  "category": "anchor_object",
-  "name": "dword_C11438",
-  "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：锚 | [name_drift对齐 20261122] 注解名 'unk_C11438' → IDB名 'dword_C11438'(decomp引用真值, pipeline-data-flow-law)",
-  "type": "int"
- },
  "0x00c116c4": {
   "category": "game_state",
   "name": "g_fTileSize",
@@ -6635,12 +5310,6 @@
   "name": "g_UIManager",
   "source": "global_add: W2-SceneMgr 处置闭合（84fd2ef7 Q1-4）：ctor thunk 0x41F2D0→0x41F300（55×0x44B 槽循环初始化+vtable 0x56AAC4）+dtor+push@0x41F2E0；2 处 this 物化（UIManager::LoadShadowTexture 0x41F5E0/UIManager::Render）；span≥0x95C | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：锚 | 批0 单源清 2026-10-06：嵌入实例重叠标注（check 指引重叠视图）",
   "type": "UIManager"
- },
- "0x00c11760": {
-  "evidence_level": "C-prefix-only",
-  "name": "dword_C11760",
-  "source": "binary:.data @0xc11760 bytes=bss(no-file-bytes) refs=1 | no export entry; emitter prefix type (byte-identical constraint); [#707] reads=2 writes=0; sample 4b6e6a: a1 60 17 c1 00        mov    eax,ds:0xc11760",
-  "type": "const int"
  },
  "0x00c12b14": {
   "category": "game_state",
@@ -6961,14 +5630,6 @@
   "skip": true,
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头) | [alias-merge 2026-12-10] 并入 ScriptSystemData g_ScriptSystemData 0x1010 g_ScriptSystemData.m_CmdObjArray0; 证据 StopSceneScripts_004323c0.json:11 `m_nSize = g_apSceneScriptPtrs.m_nSize;`",
   "type": "PtrArray"
- },
- "0x00d8c32c": {
-  "category": "game_state",
-  "evidence_level": "B",
-  "name": "g_nSceneScriptCount",
-  "name_note": "StopSceneScripts 0x4323c0 / PalScriptMgr_ClearAllScript 0x4324b0 作循环上界",
-  "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
-  "type": "unsigned int"
  },
  "0x00d8c338": {
   "evidence_level": "B-export",
@@ -15595,21 +14256,6 @@
   "source": "[#689] pool-conflict migration (referenced global)",
   "type": "char[19]"
  },
- "0x005bc914": {
-  "name": "off_5BC914",
-  "source": "[#689] pool-conflict migration (referenced global); [#707] reads=1 writes=0; sample 47b901: 8b 15 14 c9 5b 00     mov    edx,DWORD PTR ds:0x5bc9",
-  "type": "const DWORD"
- },
- "0x005bc940": {
-  "name": "off_5BC940",
-  "source": "[#689] pool-conflict migration (referenced global); [#707] reads=1 writes=0; sample 47ba3d: 8b 0d 40 c9 5b 00     mov    ecx,DWORD PTR ds:0x5bc9",
-  "type": "const DWORD"
- },
- "0x005d41ac": {
-  "name": "dword_5D41AC",
-  "source": "[#689] pool-conflict migration (referenced global); [#707] reads=1 writes=0; sample 4ba5f2: a1 ac 41 5d 00        mov    eax,ds:0x5d41ac",
-  "type": "const DWORD"
- },
  "0x005d87f8": {
   "name": "dword_5D87F8",
   "source": "[#689] pool-conflict migration (referenced global)",
@@ -15679,16 +14325,6 @@
   "name": "pszModelName",
   "source": "[#689] pool-conflict migration (referenced global)",
   "type": "char[13]"
- },
- "0x005f4b9c": {
-  "name": "flt_5F4B9C",
-  "source": "[#689] pool-conflict migration (referenced global) | [#700] read-only → const float (triage: reads>0 writes=0; asm 无写站点)",
-  "type": "const float"
- },
- "0x005fc3a8": {
-  "name": "flt_5FC3A8",
-  "source": "[#689] pool-conflict migration (referenced global) | [#700] read-only → const float (triage: reads>0 writes=0; asm 无写站点)",
-  "type": "const float"
  },
  "0x00608940": {
   "name": "dword_608940",
