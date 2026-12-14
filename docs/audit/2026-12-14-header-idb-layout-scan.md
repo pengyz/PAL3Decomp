@@ -23,6 +23,8 @@ python3 tools/check_header_vs_idb_layout.py
 
 ## 3. Top 15（修后 header vs IDB，IDB size>4）
 
+> 已知已修、不在上表：**gbSceneGraph**（#758 已按二进制统一到 IDB 侧：size `0x106B8`、`pnodebuf gbOctreeNode*[4096]@0x4008`；本次扫描复核 size/成员一致）。
+
 | 类 | header sizeof | IDB size | Δ | first_mismatch | 处置 |
 |---|---:|---:|---:|---|---|
 | tagCpkAudioOvl | 0x294 | 0xE0000 | 916844 | - | IDB 疑似聚合体，待核 |
