@@ -1,6 +1,7 @@
 # #700 `word_/flt_/unk_` 伪名处置（窄写域版）
 
 - 卡号：`tsk_01M9NG92ZBA2FZC1VZC7V3`（#700，接替因写域冲突无法 claim 的 #699）
+- 状态说明：#699 已由 lead 书面作废并由 #700 接替；平台无取消能力，2026-12-13 02:18 我按平台流程 claim #699 并以**同一交付**提交关闭（无新增改动），避免僵尸卡占位。
 - 写域：`data/annotations/globals.json` + 本文档 + `data/status/`；**未改** `data/annotations/structs/`（3 条 `member_view` 留证，见 §4）
 - 回退点：`/tmp/globals_before_700.json`（改动前 2562 条的副本）
 

@@ -1,0 +1,269 @@
+{
+  "meta": {
+    "task": "#753 6 个 bases 被清空类 base_size 定界",
+    "generated_at": "2026-12-14T17:38:37+08:00",
+    "after_752": "apply_annotations.py:527-537 _guard_base_class() 自动派生 base_size；17:47/17:48 codegen 已生效",
+    "post_codegen_verified_at": "2026-12-14T17:52:00+08:00",
+    "verification": {
+      "UICamera": "layout_probe ann_size=636 drift=0 OK",
+      "scScriptInstance": "layout_probe no annotated-offset members parsed",
+      "UICamera_first_member": 68
+    },
+    "counts": {
+      "auto_derived_verified": 2,
+      "evidence_insufficient": 4,
+      "manual_required": 0
+    }
+  },
+  "rows": [
+    {
+      "cls": "scScriptInstance",
+      "json_path": "data/annotations/structs/scScriptInstance.json",
+      "json_line": 3,
+      "binary_size": 68,
+      "idb_size": 68,
+      "pdb_size": 84,
+      "bases": "UIWnd(68)",
+      "base_size_now": null,
+      "base_size_candidate": 68,
+      "conclusion": "已自动修复（#752 自动派生 base_size=68；17:47 codegen 后已生效）",
+      "layer": "#752 `_guard_base_class()` 已从 UIWnd 注解尺寸派生 68；当前 IDB bases=[UIWnd] 非空，继承已保留；`emit_headers.py:3122-3139` 再从 IDB bases+基类 size 算 base_size。人工 base_size 不再必要。",
+      "evidence": [
+        "data/annotations/structs/scScriptInstance.json:3 binary_size=68",
+        "data/annotations/structs/scScriptInstance.json size_evidence「84→68(=UIWnd基尺寸，无自有数据成员)」",
+        "pal3/src/Misc/scScriptInstance.h:14 _tail_000[68]（rev3 时 17:2x 旧头快照）",
+        "tools/layout_probe.py scScriptInstance（rev3 旧头）→ 首个分歧 _tail_000 0→68",
+        "**17:47 codegen 后**：pal3/src/Misc/scScriptInstance.h:13 class scScriptInstance : public UIWnd；无 _tail_000[68]；layout_probe → no annotated-offset members parsed（派生已生效）",
+        "data/annotations/structs/UIWnd.json binary_size=68",
+        "UIWnd ctor 0x00445AA0: 0x00445ad4 mov DWORD PTR [esi+0x40],eax（类尺寸 68=0x44）",
+        "asm/pal3/ida_structs.json:scScriptInstance (17:41:55) bases=[UIWnd]/size=68",
+        "pipeline/ida/apply_annotations.py:527-537 _guard_base_class() 自动派生 base_size",
+        "pipeline/gen/stages/emit_headers.py:3122-3139 从 IDB bases[]+基类 size 计算 base_size",
+        "UIEmote ctor 0x0044E530（133B）[esi+0x44]=0x56B044 是 UIEmote 自成员；本类为 UIEmote 基子对象，非 scScript ctor"
+      ],
+      "patch_line": "无：不改 annotation；重跑 codegen 验证自动派生结果",
+      "expected": "IDB bases=[UIWnd]+UIWnd.size=68 ⇒ base_size=68；17:47 codegen 后 scScriptInstance.h 无 _tail_000[68]，实际 total size 0x44；无需人工",
+      "impacts": [
+        "scScriptInstance::force2end @0x004B2BF0 (PDB PAL3A 参考，PAL3 无同名代码)/33B",
+        "scScriptInstance::jmpto @0x004B2E60 (PDB PAL3A 参考)/83B"
+      ],
+      "risk": "低（17:47 codegen 已生效）；后续回归即可，不再人工加 base_size",
+      "pdb": "PDB PAL3A size=84，与 PAL3 binary_size=68 不一致；DSH 铁律 PDB 只作参考，不据此改",
+      "idb_bases": "[{\"name\":\"UIWnd\",\"offset\":0}]",
+      "manual_required": false,
+      "first_member_current": "N/A（无自有成员）",
+      "first_member_expected": "N/A",
+      "impact_symbols_at_least_2": [
+        "scScriptInstance::force2end @0x004B2BF0（PDB 参考）",
+        "scScriptInstance::jmpto @0x004B2E60（PDB 参考）"
+      ]
+    },
+    {
+      "cls": "UICamera",
+      "json_path": "data/annotations/structs/UICamera.json",
+      "json_line": 120,
+      "binary_size": 636,
+      "idb_size": 636,
+      "pdb_size": 4,
+      "bases": "UIWnd(68)",
+      "base_size_now": null,
+      "base_size_candidate": 68,
+      "conclusion": "已自动修复（#752 自动派生 base_size=68；17:48 codegen 后已生效）",
+      "layer": "#752 自动派生；当前 IDB bases=[UIWnd] 非空，`emit_headers` 从 IDB bases+UIWnd.size=68 计算 base_size。人工 base_size 不再必要。",
+      "evidence": [
+        "data/annotations/structs/UICamera.json:120 binary_size=636",
+        "data/annotations/structs/UICamera.json:194 bases=[UIWnd@0]",
+        "pal3/src/UI/UICamera.h:8 char _gap_000[68] // +0x0（rev3 时 17:2x 旧头快照）",
+        "pal3/src/UI/UICamera.h:9 char m_unk_0x44[57] // +0x44（旧头快照）",
+        "tools/layout_probe.py UICamera（rev3 旧头）→ 首个分歧 _gap_000 0→68",
+        "**17:48 codegen 后**：pal3/src/UI/UICamera.h:7 class UICamera : public UIWnd；无 _gap_000[68]；首个自有成员 m_unk_0x44 在 0x44；layout_probe UICamera ann_size=636 drift=0 OK",
+        "data/annotations/structs/UIWnd.json binary_size=68",
+        "UIWnd ctor 0x00445AA0: 0x00445ad4 mov DWORD PTR [esi+0x40],eax",
+        "asm/pal3/ida_structs.json:UICamera (17:41:55) bases=[UIWnd]/size=636",
+        "pipeline/ida/apply_annotations.py:527-537 自动派生 + emit_headers.py:3122-3139 从 IDB bases[] 计算",
+        "UICamera 首个自有成员访问：0x420d18 mov al,[esi+0x7d]、0x420d23 test BYTE PTR [esi+0xa0],0x2"
+      ],
+      "patch_line": "无：不改 annotation；重跑 codegen 验证自动派生结果",
+      "expected": "IDB bases=[UIWnd]+UIWnd.size=68 ⇒ base_size=68；17:48 实测首个自有成员 m_unk_0x44 在 0x44、layout_probe drift=0；其余成员已 -0x44",
+      "impacts": [
+        "UICamera::IsPointVisible(float,char*) @0x0041A070/210B",
+        "UICamera::FindNearest(int) @0x00420CD0/374B",
+        "UICamera::FindVisible(float) @0x00420E50/215B",
+        "UICamera::FindNearestTarget(void*) @0x004230D0/508B"
+      ],
+      "risk": "低（17:48 codegen 已生效、layout_probe drift=0）；后续回归 4 个 UICamera 方法",
+      "pdb": "PDB PAL3A pdb_size=4 与 PAL3 binary_size=636 差异大，仅参考；bases 证据以生成头/基类尺寸为准",
+      "idb_bases": "[{\"name\":\"UIWnd\",\"offset\":0}]",
+      "manual_required": false,
+      "first_member_current": "0x44（17:48 codegen 后 m_unk_0x44）",
+      "first_member_expected": "0x44（drift=0）",
+      "impact_symbols_at_least_2": [
+        "UICamera::IsPointVisible(float,char*) @0x0041A070/210B",
+        "UICamera::FindNearest(int) @0x00420CD0/374B",
+        "UICamera::FindVisible(float) @0x00420E50/215B",
+        "UICamera::FindNearestTarget(void*) @0x004230D0/508B"
+      ]
+    },
+    {
+      "cls": "GameObject",
+      "json_path": "data/annotations/structs/GameObject.json",
+      "json_line": 3,
+      "binary_size": 4,
+      "idb_size": 4,
+      "pdb_size": null,
+      "bases": "Object(56)",
+      "base_size_now": null,
+      "base_size_candidate": 56,
+      "conclusion": "证据不足（候选56；不当落地）",
+      "layer": "bases=Object56(slot指纹) 但 binary_size=4；IDB 当前无 GameObject 记录(bases=null)；Object 无 ctor 成员写指令，GameObject ctor 0x56A9C0 是 .rdata 写表不是代码 ⇒ 缺“基类子对象实际尺寸”的二进制直证",
+      "evidence": [
+        "data/annotations/structs/GameObject.json:3 binary_size=4",
+        "data/annotations/structs/GameObject.json:25 bases=[Object@0]；bases_note=slot2=0x4af760=Object slot2 指纹",
+        "pal3/src/Misc/GameObject.h:6 class GameObject : public Object",
+        "pal3/src/Misc/GameObject.h:8 _tail_000[4]; // +0x0",
+        "tools/layout_probe.py GameObject → 首个分歧 _tail_000 0→56（=Object 尺寸）",
+        "data/annotations/structs/Object.json binary_size=56",
+        "PDB 无 GameObject 记录（不能作证）",
+        "Object ctor 0x00411BA0 仅写 vptr，无成员初始化指令；GameObject ctor 0x0056A9C0 是 .rdata/写表地址，identity size=null（无代码体）",
+        "#752 后 `ida_structs.json` 当前 **无 GameObject 条目**（size/bases=null），自动派生未覆盖",
+        "`Object` 类无 ctor 成员写指令；`GameObject` 0x0056A9C0 是写表地址、identity size=null"
+      ],
+      "patch_line": "无：证据不足，不硬给 base_size；另卡取证后才可落地",
+      "expected": "若按 bases/生成头可推 56，但 binary_size=4、IDB 无记录、无 ctor 三者冲突；本卡不给落地",
+      "impacts": [
+        "GameObject::GameObject @0x0056A9C0（注解 ctor，地址在 .rdata/写表，不是可执行体）",
+        "Object 的方法 @0x00411B80/32B、@0x00411BB0/32B（identity：Object/Role）"
+      ],
+      "risk": "高：证据不足；不能把 PDB/生成头当唯一证据",
+      "pdb": "PDB 无 GameObject；Object=56、UIWnd=68 仅作基类参考",
+      "idb_bases": "null",
+      "manual_required": true,
+      "first_member_current": "N/A（当前仅 _tail_000[4]/scalar wrapper）",
+      "first_member_expected": "不落地",
+      "impact_symbols_at_least_2": [
+        "GameObject::GameObject @0x0056A9C0（注解 ctor，地址在 .rdata/写表，不是可执行体）",
+        "Object 的方法 @0x00411B80/32B、@0x00411BB0/32B（identity：Object/Role）"
+      ]
+    },
+    {
+      "cls": "CEffTime",
+      "json_path": "data/annotations/structs/CEffTime.json",
+      "json_line": 5,
+      "binary_size": 4,
+      "idb_size": 4,
+      "pdb_size": 48,
+      "bases": "CTaskTpl_tagEffTaskParam_CEffTime(36)",
+      "base_size_now": null,
+      "base_size_candidate": null,
+      "conclusion": "证据不足（候选36；不当落地）",
+      "layer": "基类标注36 > 本类 binary_size=4（note=estimated for IDB compat）；IDB 当前无该类记录；生成头 scalar wrapper4、无 base；基类 CTaskTpl ctor 写表/派生首成员均无二进制证据",
+      "evidence": [
+        "data/annotations/structs/CEffTime.json:5 binary_size=4（note=estimated for IDB compat）",
+        "data/annotations/structs/CEffTime.json:8 bases=[CTaskTpl...@0]",
+        "pal3/src/Misc/CEffTime.h:6 _tail_000[4]（无 base 声明，scalar wrapper4）",
+        "tools/layout_probe.py CEffTime → 4/4 drift0",
+        "PDB PAL3A CEffTime size=48，bases=CEffObj+CTaskTpl（与注解 base 不同）",
+        "#752 后 `ida_structs.json` 当前无该类条目（size/bases=null），自动派生未覆盖",
+        "无基类 ctor 写表、无派生类首成员写入指令；只能判「证据不足（缺 ctor/基类尺寸直证）」"
+      ],
+      "patch_line": "无：证据不足，不硬给 base_size；另卡取证后才可落地",
+      "expected": "本卡不改；若强行加 base_size36 会得 class36，与 binary_size4/scalar wrapper 冲突",
+      "impacts": [
+        "PDB 参考: CEffTime::Init @0x00609DFA/20B",
+        "PDB 参考: CEffTime::Render @0x00609E8B/11B",
+        "PDB 参考: CEffTemplate::Init @0x00607DC6/20B",
+        "PDB 参考: CEffCamera::Render @0x005D58F0/11B"
+      ],
+      "risk": "高：证据不足；PDB48/bases 与注解不同，不能单独作证",
+      "pdb": "PDB PAL3A 48B/bases=CEffObj+CTaskTpl 与本树 4B/CTaskTpl 不同；不能单独作证",
+      "idb_bases": "null",
+      "manual_required": true,
+      "first_member_current": "N/A（当前仅 _tail_000[4]/scalar wrapper）",
+      "first_member_expected": "不落地",
+      "impact_symbols_at_least_2": [
+        "PDB 参考: CEffTime::Init @0x00609DFA/20B",
+        "PDB 参考: CEffTime::Render @0x00609E8B/11B"
+      ]
+    },
+    {
+      "cls": "CEffTemplate",
+      "json_path": "data/annotations/structs/CEffTemplate.json",
+      "json_line": 5,
+      "binary_size": 4,
+      "idb_size": 4,
+      "pdb_size": 48,
+      "bases": "CTaskTpl_tagEffTaskParam_CEffTemplate(36)",
+      "base_size_now": null,
+      "base_size_candidate": null,
+      "conclusion": "证据不足（候选36；不当落地）",
+      "layer": "基类标注36 > 本类 binary_size=4（note=estimated for IDB compat）；IDB 当前无该类记录；生成头 scalar wrapper4、无 base；基类 CTaskTpl ctor 写表/派生首成员均无二进制证据",
+      "evidence": [
+        "data/annotations/structs/CEffTemplate.json:5 binary_size=4（note=estimated for IDB compat）",
+        "data/annotations/structs/CEffTemplate.json:8 bases=[CTaskTpl...@0]",
+        "pal3/src/Misc/CEffTemplate.h:6 _tail_000[4]（无 base 声明，scalar wrapper4）",
+        "tools/layout_probe.py CEffTemplate → 4/4 drift0",
+        "PDB PAL3A CEffTemplate size=48，bases=CEffObj+CTaskTpl（与注解 base 不同）",
+        "#752 后 `ida_structs.json` 当前无该类条目（size/bases=null），自动派生未覆盖",
+        "无基类 ctor 写表、无派生类首成员写入指令；只能判「证据不足（缺 ctor/基类尺寸直证）」"
+      ],
+      "patch_line": "无：证据不足，不硬给 base_size；另卡取证后才可落地",
+      "expected": "本卡不改；若强行加 base_size36 会得 class36，与 binary_size4/scalar wrapper 冲突",
+      "impacts": [
+        "PDB 参考: CEffTime::Init @0x00609DFA/20B",
+        "PDB 参考: CEffTime::Render @0x00609E8B/11B",
+        "PDB 参考: CEffTemplate::Init @0x00607DC6/20B",
+        "PDB 参考: CEffCamera::Render @0x005D58F0/11B"
+      ],
+      "risk": "高：证据不足；PDB48/bases 与注解不同，不能单独作证",
+      "pdb": "PDB PAL3A 48B/bases=CEffObj+CTaskTpl 与本树 4B/CTaskTpl 不同；不能单独作证",
+      "idb_bases": "null",
+      "manual_required": true,
+      "first_member_current": "N/A（当前仅 _tail_000[4]/scalar wrapper）",
+      "first_member_expected": "不落地",
+      "impact_symbols_at_least_2": [
+        "PDB 参考: CEffTime::Init @0x00609DFA/20B",
+        "PDB 参考: CEffTime::Render @0x00609E8B/11B"
+      ]
+    },
+    {
+      "cls": "CEffCamera",
+      "json_path": "data/annotations/structs/CEffCamera.json",
+      "json_line": 5,
+      "binary_size": 4,
+      "idb_size": 4,
+      "pdb_size": 48,
+      "bases": "CTaskTpl_tagEffTaskParam_CEffCamera(36)",
+      "base_size_now": null,
+      "base_size_candidate": null,
+      "conclusion": "证据不足（候选36；不当落地）",
+      "layer": "基类标注36 > 本类 binary_size=4（note=estimated for IDB compat）；IDB 当前无该类记录；生成头 scalar wrapper4、无 base；基类 CTaskTpl ctor 写表/派生首成员均无二进制证据",
+      "evidence": [
+        "data/annotations/structs/CEffCamera.json:5 binary_size=4（note=estimated for IDB compat）",
+        "data/annotations/structs/CEffCamera.json:8 bases=[CTaskTpl...@0]",
+        "pal3/src/Misc/CEffCamera.h:6 _tail_000[4]（无 base 声明，scalar wrapper4）",
+        "tools/layout_probe.py CEffCamera → 4/4 drift0",
+        "PDB PAL3A CEffCamera size=48，bases=CEffObj+CTaskTpl（与注解 base 不同）",
+        "#752 后 `ida_structs.json` 当前无该类条目（size/bases=null），自动派生未覆盖",
+        "无基类 ctor 写表、无派生类首成员写入指令；只能判「证据不足（缺 ctor/基类尺寸直证）」"
+      ],
+      "patch_line": "无：证据不足，不硬给 base_size；另卡取证后才可落地",
+      "expected": "本卡不改；若强行加 base_size36 会得 class36，与 binary_size4/scalar wrapper 冲突",
+      "impacts": [
+        "PDB 参考: CEffTime::Init @0x00609DFA/20B",
+        "PDB 参考: CEffTime::Render @0x00609E8B/11B",
+        "PDB 参考: CEffTemplate::Init @0x00607DC6/20B",
+        "PDB 参考: CEffCamera::Render @0x005D58F0/11B"
+      ],
+      "risk": "高：证据不足；PDB48/bases 与注解不同，不能单独作证",
+      "pdb": "PDB PAL3A 48B/bases=CEffObj+CTaskTpl 与本树 4B/CTaskTpl 不同；不能单独作证",
+      "idb_bases": "null",
+      "manual_required": true,
+      "first_member_current": "N/A（当前仅 _tail_000[4]/scalar wrapper）",
+      "first_member_expected": "不落地",
+      "impact_symbols_at_least_2": [
+        "PDB 参考: CEffTime::Init @0x00609DFA/20B",
+        "PDB 参考: CEffTime::Render @0x00609E8B/11B"
+      ]
+    }
+  ]
+}

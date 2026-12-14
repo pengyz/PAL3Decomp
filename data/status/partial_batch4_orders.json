@@ -1,0 +1,2275 @@
+{
+  "task": "#740",
+  "generated_at": "2026-12-14T10:30:00+08:00",
+  "source": "data/status/s4_diff_detail.json mtime 2026-12-14T10:18:23",
+  "population": 2712,
+  "previous_batches": 120,
+  "selected": 40,
+  "selection": "与 #728/#730/#732 前120按(symbol,va)去重；剩余按(n_diff,symbol)升序取 n_diff=5余5 + n_diff=6全23 + n_diff=7前12 =40；重叠0",
+  "rows": [
+    {
+      "i": 1,
+      "file": "pal3/src/Role/Actor.cpp",
+      "symbol": "?SetDefaultFOV2@Actor@@QAEHXZ",
+      "name": "Actor::SetDefaultFOV2(void)",
+      "va": "0x00536a50",
+      "size": 11,
+      "compiled_len": 11,
+      "n_diff": 5,
+      "diffs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "diff_items": [
+        {
+          "offset": 0,
+          "orig_hex": "a1 f0 09 57 00 a3",
+          "comp_hex": "b8 00 00 40 41 a3",
+          "orig_ins": "mov eax, dword ptr [0x5709f0]",
+          "comp_ins": "mov eax, 0x41400000"
+        },
+        {
+          "offset": 1,
+          "orig_hex": "f0 09 57 00 a3 4c",
+          "comp_hex": "00 00 40 41 a3 00",
+          "orig_ins": "mov eax, dword ptr [0x5709f0]",
+          "comp_ins": "mov eax, 0x41400000"
+        },
+        {
+          "offset": 2,
+          "orig_hex": "09 57 00 a3 4c 15",
+          "comp_hex": "00 40 41 a3 00 00",
+          "orig_ins": "mov eax, dword ptr [0x5709f0]",
+          "comp_ins": "mov eax, 0x41400000"
+        },
+        {
+          "offset": 3,
+          "orig_hex": "57 00 a3 4c 15 7b",
+          "comp_hex": "40 41 a3 00 00 00",
+          "orig_ins": "mov eax, dword ptr [0x5709f0]",
+          "comp_ins": "mov eax, 0x41400000"
+        }
+      ],
+      "diff_type": "全局/立即数",
+      "fix_layer": "annotation/globals",
+      "fix_detail": "原 mov eax,[0x5709f0] vs 编 mov eax,0x41400000；0x5709f0 无 globals 注解，需补 const float(12.0) 并让源码按符号引用；当前无名字，标 blocked",
+      "status": "partial"
+    },
+    {
+      "i": 2,
+      "file": "pal3/src/Role/Actor.cpp",
+      "symbol": "?SetDefaultFOV@Actor@@QAEHXZ",
+      "name": "Actor::SetDefaultFOV(void)",
+      "va": "0x00536230",
+      "size": 11,
+      "compiled_len": 11,
+      "n_diff": 5,
+      "diffs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "diff_items": [
+        {
+          "offset": 0,
+          "orig_hex": "a1 e4 08 57 00 a3",
+          "comp_hex": "b8 00 00 40 41 a3",
+          "orig_ins": "mov eax, dword ptr [0x5708e4]",
+          "comp_ins": "mov eax, 0x41400000"
+        },
+        {
+          "offset": 1,
+          "orig_hex": "e4 08 57 00 a3 9c",
+          "comp_hex": "00 00 40 41 a3 00",
+          "orig_ins": "mov eax, dword ptr [0x5708e4]",
+          "comp_ins": "mov eax, 0x41400000"
+        },
+        {
+          "offset": 2,
+          "orig_hex": "08 57 00 a3 9c 12",
+          "comp_hex": "00 40 41 a3 00 00",
+          "orig_ins": "mov eax, dword ptr [0x5708e4]",
+          "comp_ins": "mov eax, 0x41400000"
+        },
+        {
+          "offset": 3,
+          "orig_hex": "57 00 a3 9c 12 7b",
+          "comp_hex": "40 41 a3 00 00 00",
+          "orig_ins": "mov eax, dword ptr [0x5708e4]",
+          "comp_ins": "mov eax, 0x41400000"
+        }
+      ],
+      "diff_type": "全局/立即数",
+      "fix_layer": "annotation/globals",
+      "fix_detail": "原 [0x5708e4] vs 编立即数 0x41400000；同 #1，缺 globals 条目",
+      "status": "partial"
+    },
+    {
+      "i": 3,
+      "file": "pal3/src/UI/UIListBox.cpp",
+      "symbol": "?SetItemData@UIListBox@@QAEHH@Z",
+      "name": "UIListBox::SetItemData(int)",
+      "va": "0x0043f690",
+      "size": 13,
+      "compiled_len": 13,
+      "n_diff": 5,
+      "diffs": [
+        4,
+        9,
+        10,
+        11,
+        12
+      ],
+      "diff_items": [
+        {
+          "offset": 4,
+          "orig_hex": "89 81 a4 04 00 00",
+          "comp_hex": "a3 00 00 00 00 c2",
+          "orig_ins": "mov dword ptr [ecx + 0x4a4], eax",
+          "comp_ins": "mov dword ptr [0], eax"
+        },
+        {
+          "offset": 9,
+          "orig_hex": "00 c2 04 00 90 90",
+          "comp_hex": "c2 04 00 90 90 90",
+          "orig_ins": "mov dword ptr [ecx + 0x4a4], eax",
+          "comp_ins": "ret 4"
+        },
+        {
+          "offset": 10,
+          "orig_hex": "c2 04 00 90 90 90",
+          "comp_hex": "04 00 90 90 90 90",
+          "orig_ins": "ret 4",
+          "comp_ins": "ret 4"
+        },
+        {
+          "offset": 11,
+          "orig_hex": "04 00 90 90 90 56",
+          "comp_hex": "00 90 90 90 90",
+          "orig_ins": "ret 4",
+          "comp_ins": "ret 4"
+        }
+      ],
+      "diff_type": "偏移",
+      "fix_layer": "annotation/structs",
+      "fix_detail": "原 [ecx+0x4a4] vs 编 [0]；UIListBox 成员偏移未渲染，需先查 0x4a4 之前父对象布局",
+      "status": "partial"
+    },
+    {
+      "i": 4,
+      "file": "pal3/src/Combat/CCBLineupWindow.cpp",
+      "symbol": "?Update_51d590@CCBLineupWindow@@QAEHXZ",
+      "name": "CCBLineupWindow::Update_51d590(void)",
+      "va": "0x0051d590",
+      "size": 11,
+      "compiled_len": 11,
+      "n_diff": 5,
+      "diffs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "diff_items": [
+        {
+          "offset": 0,
+          "orig_hex": "a1 a8 05 57 00 a3",
+          "comp_hex": "b8 00 00 40 41 a3",
+          "orig_ins": "mov eax, dword ptr [0x5705a8]",
+          "comp_ins": "mov eax, 0x41400000"
+        },
+        {
+          "offset": 1,
+          "orig_hex": "a8 05 57 00 a3 0c",
+          "comp_hex": "00 00 40 41 a3 8c",
+          "orig_ins": "mov eax, dword ptr [0x5705a8]",
+          "comp_ins": "mov eax, 0x41400000"
+        },
+        {
+          "offset": 2,
+          "orig_hex": "05 57 00 a3 0c d3",
+          "comp_hex": "00 40 41 a3 8c 03",
+          "orig_ins": "mov eax, dword ptr [0x5705a8]",
+          "comp_ins": "mov eax, 0x41400000"
+        },
+        {
+          "offset": 3,
+          "orig_hex": "57 00 a3 0c d3 7a",
+          "comp_hex": "40 41 a3 8c 03 00",
+          "orig_ins": "mov eax, dword ptr [0x5705a8]",
+          "comp_ins": "mov eax, 0x41400000"
+        }
+      ],
+      "diff_type": "全局/立即数",
+      "fix_layer": "annotation/globals",
+      "fix_detail": "原 [0x5705a8] vs 编 0x41400000；缺 globals 注解",
+      "status": "partial"
+    },
+    {
+      "i": 5,
+      "file": "pal3/src/Misc/Parent_Data.cpp",
+      "symbol": "?_CheckStr@Parent_Data@@QAEHXZ",
+      "name": "Parent_Data::_CheckStr(void)",
+      "va": "0x0053fe90",
+      "size": 11,
+      "compiled_len": 11,
+      "n_diff": 5,
+      "diffs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "diff_items": [
+        {
+          "offset": 0,
+          "orig_hex": "a1 68 0a 57 00 a3",
+          "comp_hex": "b8 00 00 40 41 a3",
+          "orig_ins": "mov eax, dword ptr [0x570a68]",
+          "comp_ins": "mov eax, 0x41400000"
+        },
+        {
+          "offset": 1,
+          "orig_hex": "68 0a 57 00 a3 3c",
+          "comp_hex": "00 00 40 41 a3 00",
+          "orig_ins": "mov eax, dword ptr [0x570a68]",
+          "comp_ins": "mov eax, 0x41400000"
+        },
+        {
+          "offset": 2,
+          "orig_hex": "0a 57 00 a3 3c 50",
+          "comp_hex": "00 40 41 a3 00 00",
+          "orig_ins": "mov eax, dword ptr [0x570a68]",
+          "comp_ins": "mov eax, 0x41400000"
+        },
+        {
+          "offset": 3,
+          "orig_hex": "57 00 a3 3c 50 89",
+          "comp_hex": "40 41 a3 00 00 00",
+          "orig_ins": "mov eax, dword ptr [0x570a68]",
+          "comp_ins": "mov eax, 0x41400000"
+        }
+      ],
+      "diff_type": "全局/立即数",
+      "fix_layer": "annotation/globals",
+      "fix_detail": "原 [0x570a68] vs 编 0x41400000；缺 globals 注解",
+      "status": "partial"
+    },
+    {
+      "i": 6,
+      "file": "pal3/src/Misc/PalScriptBlendTimer.cpp",
+      "symbol": "?AccumulateTime@PalScriptBlendTimer@@UAEHHH@Z",
+      "name": "PalScriptBlendTimer::AccumulateTime(int,int)",
+      "va": "0x00434d40",
+      "size": 13,
+      "compiled_len": 13,
+      "n_diff": 6,
+      "diffs": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "diff_items": [
+        {
+          "offset": 7,
+          "orig_hex": "d9 59 0c c2 04 00",
+          "comp_hex": "8b 44 24 04 d9 59",
+          "orig_ins": "fstp dword ptr [ecx + 0xc]",
+          "comp_ins": "mov eax, dword ptr [esp + 4]"
+        },
+        {
+          "offset": 8,
+          "orig_hex": "59 0c c2 04 00 90",
+          "comp_hex": "44 24 04 d9 59 0c",
+          "orig_ins": "fstp dword ptr [ecx + 0xc]",
+          "comp_ins": "mov eax, dword ptr [esp + 4]"
+        },
+        {
+          "offset": 9,
+          "orig_hex": "0c c2 04 00 90 90",
+          "comp_hex": "24 04 d9 59 0c c2",
+          "orig_ins": "fstp dword ptr [ecx + 0xc]",
+          "comp_ins": "mov eax, dword ptr [esp + 4]"
+        },
+        {
+          "offset": 10,
+          "orig_hex": "c2 04 00 90 90 90",
+          "comp_hex": "04 d9 59 0c c2 08",
+          "orig_ins": "ret 4",
+          "comp_ins": "mov eax, dword ptr [esp + 4]"
+        }
+      ],
+      "diff_type": "调用形",
+      "fix_layer": "annotation/signature",
+      "fix_detail": "原 fstp [ecx+0xc] vs 编 mov eax,[esp+4]；栈参/返回形不同，先核 AccumulateTime 的 sig_model 参数个数",
+      "status": "partial"
+    },
+    {
+      "i": 7,
+      "file": "pal3/src/Script/PalScript.cpp",
+      "symbol": "?AddWaitObj@PalScript@@QAEXXZ",
+      "name": "PalScript::AddWaitObj(void)",
+      "va": "0x00431f00",
+      "size": 10,
+      "compiled_len": 10,
+      "n_diff": 6,
+      "diffs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "diff_items": [
+        {
+          "offset": 0,
+          "orig_hex": "e8 0b 00 00 00 e9",
+          "comp_hex": "c1 e9 18 33 c0 68",
+          "orig_ins": "call 0x431f10",
+          "comp_ins": "shr ecx, 0x18"
+        },
+        {
+          "offset": 1,
+          "orig_hex": "0b 00 00 00 e9 26",
+          "comp_hex": "e9 18 33 c0 68 00",
+          "orig_ins": "call 0x431f10",
+          "comp_ins": "shr ecx, 0x18"
+        },
+        {
+          "offset": 2,
+          "orig_hex": "00 00 00 e9 26 00",
+          "comp_hex": "18 33 c0 68 00 00",
+          "orig_ins": "call 0x431f10",
+          "comp_ins": "shr ecx, 0x18"
+        },
+        {
+          "offset": 3,
+          "orig_hex": "00 00 e9 26 00 00",
+          "comp_hex": "33 c0 68 00 00 00",
+          "orig_ins": "call 0x431f10",
+          "comp_ins": "xor eax, eax"
+        }
+      ],
+      "diff_type": "结构差异",
+      "fix_layer": "generator",
+      "fix_detail": "原 call 0x431f10 vs 编 shr ecx,0x18；体被换/内联，归类生成器",
+      "status": "partial"
+    },
+    {
+      "i": 8,
+      "file": "pal3/src/Effect/CEffModel.cpp",
+      "symbol": "?AllocEffect@CEffModel@@UAEPAXXZ",
+      "name": "CEffModel::AllocEffect(void)",
+      "va": "0x004cfd00",
+      "size": 24,
+      "compiled_len": 16,
+      "n_diff": 6,
+      "diffs": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "diff_items": [
+        {
+          "offset": 10,
+          "orig_hex": "85 c0 74 07 8b c8",
+          "comp_hex": "c3 90 90 90 90 90",
+          "orig_ins": "test eax, eax",
+          "comp_ins": "ret"
+        },
+        {
+          "offset": 11,
+          "orig_hex": "c0 74 07 8b c8 e9",
+          "comp_hex": "90 90 90 90 90",
+          "orig_ins": "test eax, eax",
+          "comp_ins": "nop"
+        },
+        {
+          "offset": 12,
+          "orig_hex": "74 07 8b c8 e9 5b",
+          "comp_hex": "90 90 90 90",
+          "orig_ins": "je 0x4cfd15",
+          "comp_ins": "nop"
+        },
+        {
+          "offset": 13,
+          "orig_hex": "07 8b c8 e9 5b ff",
+          "comp_hex": "90 90 90",
+          "orig_ins": "je 0x4cfd15",
+          "comp_ins": "nop"
+        }
+      ],
+      "diff_type": "尾形",
+      "fix_layer": "generator",
+      "fix_detail": "原 test/je 保留 24B，编 16B 提前 ret；生成器提前返回/空体",
+      "status": "partial"
+    },
+    {
+      "i": 9,
+      "file": "pal3/src/Effect/CEffSParticle.cpp",
+      "symbol": "?AllocEffect@CEffSParticle@@UAEPAXXZ",
+      "name": "CEffSParticle::AllocEffect(void)",
+      "va": "0x004d4ee0",
+      "size": 24,
+      "compiled_len": 24,
+      "n_diff": 6,
+      "diffs": [
+        13,
+        14,
+        15,
+        20,
+        21,
+        22
+      ],
+      "diff_items": [
+        {
+          "offset": 13,
+          "orig_hex": "07 8b c8 e9 ab ff",
+          "comp_hex": "0a 50 e8 00 00 00",
+          "orig_ins": "je 0x4d4ef5",
+          "comp_ins": "je 0x18"
+        },
+        {
+          "offset": 14,
+          "orig_hex": "8b c8 e9 ab ff ff",
+          "comp_hex": "50 e8 00 00 00 00",
+          "orig_ins": "mov ecx, eax",
+          "comp_ins": "push eax"
+        },
+        {
+          "offset": 15,
+          "orig_hex": "c8 e9 ab ff ff ff",
+          "comp_hex": "e8 00 00 00 00 83",
+          "orig_ins": "mov ecx, eax",
+          "comp_ins": "call 0x14"
+        },
+        {
+          "offset": 20,
+          "orig_hex": "ff 33 c0 c3 90 90",
+          "comp_hex": "83 c4 04 c3 33 c0",
+          "orig_ins": "jmp 0x4d4ea0",
+          "comp_ins": "add esp, 4"
+        }
+      ],
+      "diff_type": "结构差异",
+      "fix_layer": "generator",
+      "fix_detail": "原 24B 的控制流/调用 vs 编短体，生成器体差异",
+      "status": "partial"
+    },
+    {
+      "i": 10,
+      "file": "pal3/src/Misc/UISceneMap.cpp",
+      "symbol": "?CheckCompassDir@UISceneMap@@QAEXXZ",
+      "name": "UISceneMap::CheckCompassDir(void)",
+      "va": "0x00527cd0",
+      "size": 105,
+      "compiled_len": 16,
+      "n_diff": 6,
+      "diffs": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        15
+      ],
+      "diff_items": [
+        {
+          "offset": 6,
+          "orig_hex": "83 ec 48 85 c0 74",
+          "comp_hex": "85 c0 74 05 e9 00",
+          "orig_ins": "sub esp, 0x48",
+          "comp_ins": "test eax, eax"
+        },
+        {
+          "offset": 7,
+          "orig_hex": "ec 48 85 c0 74 58",
+          "comp_hex": "c0 74 05 e9 00 00",
+          "orig_ins": "sub esp, 0x48",
+          "comp_ins": "test eax, eax"
+        },
+        {
+          "offset": 8,
+          "orig_hex": "48 85 c0 74 58 89",
+          "comp_hex": "74 05 e9 00 00 00",
+          "orig_ins": "sub esp, 0x48",
+          "comp_ins": "je 0xf"
+        },
+        {
+          "offset": 9,
+          "orig_hex": "85 c0 74 58 89 44",
+          "comp_hex": "05 e9 00 00 00 00",
+          "orig_ins": "test eax, eax",
+          "comp_ins": "je 0xf"
+        }
+      ],
+      "diff_type": "结构差异",
+      "fix_layer": "generator",
+      "fix_detail": "原 105B，编 16B（仅 test/je）；生成器丢体",
+      "status": "partial"
+    },
+    {
+      "i": 11,
+      "file": "pal3/src/Misc/CScreenModeNode.cpp",
+      "symbol": "?EnableShadow@CScreenModeNode@@UAEXH@Z",
+      "name": "CScreenModeNode::EnableShadow(int)",
+      "va": "0x005420d8",
+      "size": 6,
+      "compiled_len": 6,
+      "n_diff": 6,
+      "diffs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "diff_items": [
+        {
+          "offset": 0,
+          "orig_hex": "ff 25 6c a2 56 00",
+          "comp_hex": "8b 44 24 04 50 ff",
+          "orig_ins": "jmp dword ptr [0x56a26c]",
+          "comp_ins": "mov eax, dword ptr [esp + 4]"
+        },
+        {
+          "offset": 1,
+          "orig_hex": "25 6c a2 56 00 ff",
+          "comp_hex": "44 24 04 50 ff 15",
+          "orig_ins": "jmp dword ptr [0x56a26c]",
+          "comp_ins": "mov eax, dword ptr [esp + 4]"
+        },
+        {
+          "offset": 2,
+          "orig_hex": "6c a2 56 00 ff 25",
+          "comp_hex": "24 04 50 ff 15 00",
+          "orig_ins": "jmp dword ptr [0x56a26c]",
+          "comp_ins": "mov eax, dword ptr [esp + 4]"
+        },
+        {
+          "offset": 3,
+          "orig_hex": "a2 56 00 ff 25 70",
+          "comp_hex": "04 50 ff 15 00 00",
+          "orig_ins": "jmp dword ptr [0x56a26c]",
+          "comp_ins": "mov eax, dword ptr [esp + 4]"
+        }
+      ],
+      "diff_type": "结构差异",
+      "fix_layer": "generator",
+      "fix_detail": "原 jmp IAT thunk，编 prologue；IAT thunk 体不可由 C 源匹配",
+      "status": "partial"
+    },
+    {
+      "i": 12,
+      "file": "pal3/src/GameBase/PAL3.cpp",
+      "symbol": "?EndHideFight@PAL3@@QAEXXZ",
+      "name": "PAL3::EndHideFight(void)",
+      "va": "0x00407300",
+      "size": 31,
+      "compiled_len": 31,
+      "n_diff": 6,
+      "diffs": [
+        23,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "diff_items": [
+        {
+          "offset": 23,
+          "orig_hex": "10 6a 01 8b c8 ff",
+          "comp_hex": "08 6a 01 50 ff 11",
+          "orig_ins": "mov edx, dword ptr [eax]",
+          "comp_ins": "mov ecx, dword ptr [eax]"
+        },
+        {
+          "offset": 26,
+          "orig_hex": "8b c8 ff 12 c3 90",
+          "comp_hex": "50 ff 11 83 c4 08",
+          "orig_ins": "mov ecx, eax",
+          "comp_ins": "push eax"
+        },
+        {
+          "offset": 27,
+          "orig_hex": "c8 ff 12 c3 90 55",
+          "comp_hex": "ff 11 83 c4 08 c3",
+          "orig_ins": "mov ecx, eax",
+          "comp_ins": "call dword ptr [ecx]"
+        },
+        {
+          "offset": 28,
+          "orig_hex": "ff 12 c3 90 55 8b",
+          "comp_hex": "11 83 c4 08 c3 90",
+          "orig_ins": "call dword ptr [edx]",
+          "comp_ins": "call dword ptr [ecx]"
+        }
+      ],
+      "diff_type": "寄存器序",
+      "fix_layer": "generator",
+      "fix_detail": "原 edx/ecx 选择 vs 编 ecx/eax；纯寄存器分配差",
+      "status": "partial"
+    },
+    {
+      "i": 13,
+      "file": "pal3/src/Combat/CCBStage.cpp",
+      "symbol": "?ForceDelTaskByPFN@CCBStage@@QAE_NXZ",
+      "name": "CCBStage::ForceDelTaskByPFN(void)",
+      "va": "0x0050a6f0",
+      "size": 12,
+      "compiled_len": 12,
+      "n_diff": 6,
+      "diffs": [
+        1,
+        6,
+        8,
+        9,
+        10,
+        11
+      ],
+      "diff_items": [
+        {
+          "offset": 1,
+          "orig_hex": "81 88 01 00 00 85",
+          "comp_hex": "91 88 01 00 00 33",
+          "orig_ins": "mov eax, dword ptr [ecx + 0x188]",
+          "comp_ins": "mov edx, dword ptr [ecx + 0x188]"
+        },
+        {
+          "offset": 6,
+          "orig_hex": "85 c0 0f 94 c0 c3",
+          "comp_hex": "33 c0 85 d2 0f 94",
+          "orig_ins": "test eax, eax",
+          "comp_ins": "xor eax, eax"
+        },
+        {
+          "offset": 8,
+          "orig_hex": "0f 94 c0 c3 90 90",
+          "comp_hex": "85 d2 0f 94 c0 c3",
+          "orig_ins": "sete al",
+          "comp_ins": "test edx, edx"
+        },
+        {
+          "offset": 9,
+          "orig_hex": "94 c0 c3 90 90 90",
+          "comp_hex": "d2 0f 94 c0 c3 90",
+          "orig_ins": "sete al",
+          "comp_ins": "test edx, edx"
+        }
+      ],
+      "diff_type": "寄存器序",
+      "fix_layer": "generator",
+      "fix_detail": "原 eax/test/sete vs 编 edx/xor/test；布尔归约寄存器序",
+      "status": "partial"
+    },
+    {
+      "i": 14,
+      "file": "pal3/src/Misc/CScreenModeNode.cpp",
+      "symbol": "?GetAABBox@CScreenModeNode@@UAEHID@Z",
+      "name": "CScreenModeNode::GetAABBox(uint,char)",
+      "va": "0x005420de",
+      "size": 6,
+      "compiled_len": 6,
+      "n_diff": 6,
+      "diffs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "diff_items": [
+        {
+          "offset": 0,
+          "orig_hex": "ff 25 70 a2 56 00",
+          "comp_hex": "8b 44 24 04 50 ff",
+          "orig_ins": "jmp dword ptr [0x56a270]",
+          "comp_ins": "mov eax, dword ptr [esp + 4]"
+        },
+        {
+          "offset": 1,
+          "orig_hex": "25 70 a2 56 00 ff",
+          "comp_hex": "44 24 04 50 ff 15",
+          "orig_ins": "jmp dword ptr [0x56a270]",
+          "comp_ins": "mov eax, dword ptr [esp + 4]"
+        },
+        {
+          "offset": 2,
+          "orig_hex": "70 a2 56 00 ff 25",
+          "comp_hex": "24 04 50 ff 15 00",
+          "orig_ins": "jmp dword ptr [0x56a270]",
+          "comp_ins": "mov eax, dword ptr [esp + 4]"
+        },
+        {
+          "offset": 3,
+          "orig_hex": "a2 56 00 ff 25 74",
+          "comp_hex": "04 50 ff 15 00 00",
+          "orig_ins": "jmp dword ptr [0x56a270]",
+          "comp_ins": "mov eax, dword ptr [esp + 4]"
+        }
+      ],
+      "diff_type": "结构差异",
+      "fix_layer": "generator",
+      "fix_detail": "原 jmp IAT thunk，编 prologue；IAT thunk",
+      "status": "partial"
+    },
+    {
+      "i": 15,
+      "file": "pal3/src/Combat/CCBUI.cpp",
+      "symbol": "?GetMainStateFlag@CCBUI@@QAE_NXZ",
+      "name": "CCBUI::GetMainStateFlag(void)",
+      "va": "0x00518b20",
+      "size": 13,
+      "compiled_len": 13,
+      "n_diff": 6,
+      "diffs": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        12
+      ],
+      "diff_items": [
+        {
+          "offset": 6,
+          "orig_hex": "8a 80 b0 00 00 00",
+          "comp_hex": "33 c9 8a 90 b0 00",
+          "orig_ins": "mov al, byte ptr [eax + 0xb0]",
+          "comp_ins": "xor ecx, ecx"
+        },
+        {
+          "offset": 7,
+          "orig_hex": "80 b0 00 00 00 c3",
+          "comp_hex": "c9 8a 90 b0 00 00",
+          "orig_ins": "mov al, byte ptr [eax + 0xb0]",
+          "comp_ins": "xor ecx, ecx"
+        },
+        {
+          "offset": 8,
+          "orig_hex": "b0 00 00 00 c3 90",
+          "comp_hex": "8a 90 b0 00 00 00",
+          "orig_ins": "mov al, byte ptr [eax + 0xb0]",
+          "comp_ins": "mov dl, byte ptr [eax + 0xb0]"
+        },
+        {
+          "offset": 9,
+          "orig_hex": "00 00 00 c3 90 90",
+          "comp_hex": "90 b0 00 00 00 84",
+          "orig_ins": "mov al, byte ptr [eax + 0xb0]",
+          "comp_ins": "mov dl, byte ptr [eax + 0xb0]"
+        }
+      ],
+      "diff_type": "寄存器序",
+      "fix_layer": "generator",
+      "fix_detail": "原 al vs 编 dl/xor ecx；布尔返回寄存器序",
+      "status": "partial"
+    },
+    {
+      "i": 16,
+      "file": "pal3/src/Misc/gbBinkVideo.cpp",
+      "symbol": "?GetWidth@gbBinkVideo@@QAEHXZ",
+      "name": "gbBinkVideo::GetWidth(void)",
+      "va": "0x0053c710",
+      "size": 11,
+      "compiled_len": 11,
+      "n_diff": 6,
+      "diffs": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "diff_items": [
+        {
+          "offset": 5,
+          "orig_hex": "75 01 c3 8b 00 c3",
+          "comp_hex": "74 03 8b 00 c3 33",
+          "orig_ins": "jne 0x53c718",
+          "comp_ins": "je 0xa"
+        },
+        {
+          "offset": 6,
+          "orig_hex": "01 c3 8b 00 c3 90",
+          "comp_hex": "03 8b 00 c3 33 c0",
+          "orig_ins": "jne 0x53c718",
+          "comp_ins": "je 0xa"
+        },
+        {
+          "offset": 7,
+          "orig_hex": "c3 8b 00 c3 90 90",
+          "comp_hex": "8b 00 c3 33 c0 c3",
+          "orig_ins": "ret",
+          "comp_ins": "mov eax, dword ptr [eax]"
+        },
+        {
+          "offset": 8,
+          "orig_hex": "8b 00 c3 90 90 90",
+          "comp_hex": "00 c3 33 c0 c3 90",
+          "orig_ins": "mov eax, dword ptr [eax]",
+          "comp_ins": "mov eax, dword ptr [eax]"
+        }
+      ],
+      "diff_type": "寄存器序",
+      "fix_layer": "generator",
+      "fix_detail": "原 jne/ret 位置 vs 编 je/短跳；分支布局/寄存器序",
+      "status": "partial"
+    },
+    {
+      "i": 17,
+      "file": "pal3/src/Effect/ScreenEffectMgr.cpp",
+      "symbol": "?IsFadeWhiteHolding@ScreenEffectMgr@@QAE_NXZ",
+      "name": "ScreenEffectMgr::IsFadeWhiteHolding(void)",
+      "va": "0x004be5e0",
+      "size": 12,
+      "compiled_len": 12,
+      "n_diff": 6,
+      "diffs": [
+        1,
+        6,
+        8,
+        9,
+        10,
+        11
+      ],
+      "diff_items": [
+        {
+          "offset": 1,
+          "orig_hex": "81 94 00 00 00 85",
+          "comp_hex": "91 94 00 00 00 33",
+          "orig_ins": "mov eax, dword ptr [ecx + 0x94]",
+          "comp_ins": "mov edx, dword ptr [ecx + 0x94]"
+        },
+        {
+          "offset": 6,
+          "orig_hex": "85 c0 0f 95 c0 c3",
+          "comp_hex": "33 c0 85 d2 0f 95",
+          "orig_ins": "test eax, eax",
+          "comp_ins": "xor eax, eax"
+        },
+        {
+          "offset": 8,
+          "orig_hex": "0f 95 c0 c3 90 90",
+          "comp_hex": "85 d2 0f 95 c0 c3",
+          "orig_ins": "setne al",
+          "comp_ins": "test edx, edx"
+        },
+        {
+          "offset": 9,
+          "orig_hex": "95 c0 c3 90 90 90",
+          "comp_hex": "d2 0f 95 c0 c3 90",
+          "orig_ins": "setne al",
+          "comp_ins": "test edx, edx"
+        }
+      ],
+      "diff_type": "寄存器序",
+      "fix_layer": "generator",
+      "fix_detail": "原 eax/test/setne vs 编 edx/xor/test；布尔归约寄存器序",
+      "status": "partial"
+    },
+    {
+      "i": 18,
+      "file": "pal3/src/Combat/CCBStage.cpp",
+      "symbol": "?LoadAction@CCBStage@@QAE_NUgbRay@@@Z",
+      "name": "CCBStage::LoadAction(int)",
+      "va": "0x0050a500",
+      "size": 25,
+      "compiled_len": 25,
+      "n_diff": 6,
+      "diffs": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "diff_items": [
+        {
+          "offset": 16,
+          "orig_hex": "83 f8 01 0f 94 c0",
+          "comp_hex": "48 f7 d8 1b c0 40",
+          "orig_ins": "cmp eax, 1",
+          "comp_ins": "dec eax"
+        },
+        {
+          "offset": 17,
+          "orig_hex": "f8 01 0f 94 c0 c2",
+          "comp_hex": "f7 d8 1b c0 40 c2",
+          "orig_ins": "cmp eax, 1",
+          "comp_ins": "neg eax"
+        },
+        {
+          "offset": 18,
+          "orig_hex": "01 0f 94 c0 c2 18",
+          "comp_hex": "d8 1b c0 40 c2 18",
+          "orig_ins": "cmp eax, 1",
+          "comp_ins": "neg eax"
+        },
+        {
+          "offset": 19,
+          "orig_hex": "0f 94 c0 c2 18 00",
+          "comp_hex": "1b c0 40 c2 18 00",
+          "orig_ins": "sete al",
+          "comp_ins": "sbb eax, eax"
+        }
+      ],
+      "diff_type": "寄存器序",
+      "fix_layer": "generator",
+      "fix_detail": "原 cmp/sete vs 编 dec/neg/sbb；布尔归约序列",
+      "status": "partial"
+    },
+    {
+      "i": 19,
+      "file": "pal3/src/Combat/CCBStage.cpp",
+      "symbol": "?Procced@CCBStage@@QAEXH@Z",
+      "name": "CCBStage::Procced(int)",
+      "va": "0x004fc8b0",
+      "size": 57,
+      "compiled_len": 57,
+      "n_diff": 6,
+      "diffs": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "diff_items": [
+        {
+          "offset": 51,
+          "orig_hex": "b0 01 5b c2 04 00",
+          "comp_hex": "5b c2 04 00 90 90",
+          "orig_ins": "mov al, 1",
+          "comp_ins": "pop ebx"
+        },
+        {
+          "offset": 52,
+          "orig_hex": "01 5b c2 04 00 90",
+          "comp_hex": "c2 04 00 90 90 90",
+          "orig_ins": "mov al, 1",
+          "comp_ins": "ret 4"
+        },
+        {
+          "offset": 53,
+          "orig_hex": "5b c2 04 00 90 90",
+          "comp_hex": "04 00 90 90 90 90",
+          "orig_ins": "pop ebx",
+          "comp_ins": "ret 4"
+        },
+        {
+          "offset": 54,
+          "orig_hex": "c2 04 00 90 90 90",
+          "comp_hex": "00 90 90 90 90 90",
+          "orig_ins": "ret 4",
+          "comp_ins": "ret 4"
+        }
+      ],
+      "diff_type": "尾形",
+      "fix_layer": "generator",
+      "fix_detail": "原 mov al,1/pop/ret vs 编 pop/ret；尾返回/寄存器序",
+      "status": "partial"
+    },
+    {
+      "i": 20,
+      "file": "pal3/src/Combat/CCBStageShadow.cpp",
+      "symbol": "?Render@CCBStageShadow@@QAEXXZ",
+      "name": "CCBStageShadow::Render(void)",
+      "va": "0x005122f0",
+      "size": 11,
+      "compiled_len": 11,
+      "n_diff": 6,
+      "diffs": [
+        0,
+        1,
+        6,
+        7,
+        8,
+        9
+      ],
+      "diff_items": [
+        {
+          "offset": 0,
+          "orig_hex": "a1 4c 00 57 00 a3",
+          "comp_hex": "c7 05 00 00 00 00",
+          "orig_ins": "mov eax, dword ptr [0x57004c]",
+          "comp_ins": "mov dword ptr [0], 0x41400000"
+        },
+        {
+          "offset": 1,
+          "orig_hex": "4c 00 57 00 a3 7c",
+          "comp_hex": "05 00 00 00 00 00",
+          "orig_ins": "mov eax, dword ptr [0x57004c]",
+          "comp_ins": "mov dword ptr [0], 0x41400000"
+        },
+        {
+          "offset": 6,
+          "orig_hex": "7c ca 7a 01 c3 90",
+          "comp_hex": "00 00 40 41 c3 90",
+          "orig_ins": "mov dword ptr [0x17aca7c], eax",
+          "comp_ins": "mov dword ptr [0], 0x41400000"
+        },
+        {
+          "offset": 7,
+          "orig_hex": "ca 7a 01 c3 90 90",
+          "comp_hex": "00 40 41 c3 90 90",
+          "orig_ins": "mov dword ptr [0x17aca7c], eax",
+          "comp_ins": "mov dword ptr [0], 0x41400000"
+        }
+      ],
+      "diff_type": "全局/立即数",
+      "fix_layer": "annotation/globals",
+      "fix_detail": "原 [0x57004c]→[0x17aca7c] vs 编 [0]←0x41400000；缺 globals 注解",
+      "status": "partial"
+    },
+    {
+      "i": 21,
+      "file": "pal3/src/GameBase/PAL3.cpp",
+      "symbol": "?Render_47c260@PAL3@@QAEXXZ",
+      "name": "PAL3::Render_47c260(void)",
+      "va": "0x0047c260",
+      "size": 105,
+      "compiled_len": 16,
+      "n_diff": 6,
+      "diffs": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        15
+      ],
+      "diff_items": [
+        {
+          "offset": 6,
+          "orig_hex": "83 ec 48 85 c0 74",
+          "comp_hex": "85 c0 74 05 e9 00",
+          "orig_ins": "sub esp, 0x48",
+          "comp_ins": "test eax, eax"
+        },
+        {
+          "offset": 7,
+          "orig_hex": "ec 48 85 c0 74 58",
+          "comp_hex": "c0 74 05 e9 00 00",
+          "orig_ins": "sub esp, 0x48",
+          "comp_ins": "test eax, eax"
+        },
+        {
+          "offset": 8,
+          "orig_hex": "48 85 c0 74 58 89",
+          "comp_hex": "74 05 e9 00 00 00",
+          "orig_ins": "sub esp, 0x48",
+          "comp_ins": "je 0xf"
+        },
+        {
+          "offset": 9,
+          "orig_hex": "85 c0 74 58 89 44",
+          "comp_hex": "05 e9 00 00 00 00",
+          "orig_ins": "test eax, eax",
+          "comp_ins": "je 0xf"
+        }
+      ],
+      "diff_type": "结构差异",
+      "fix_layer": "generator",
+      "fix_detail": "原 105B，编 16B；生成器丢体",
+      "status": "partial"
+    },
+    {
+      "i": 22,
+      "file": "pal3/src/Misc/UISceneMap.cpp",
+      "symbol": "?Render_529c80@UISceneMap@@QAEXXZ",
+      "name": "UISceneMap::Render_529c80(void)",
+      "va": "0x00529c80",
+      "size": 103,
+      "compiled_len": 16,
+      "n_diff": 6,
+      "diffs": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        15
+      ],
+      "diff_items": [
+        {
+          "offset": 6,
+          "orig_hex": "83 ec 48 85 c0 74",
+          "comp_hex": "85 c0 74 05 e9 00",
+          "orig_ins": "sub esp, 0x48",
+          "comp_ins": "test eax, eax"
+        },
+        {
+          "offset": 7,
+          "orig_hex": "ec 48 85 c0 74 56",
+          "comp_hex": "c0 74 05 e9 00 00",
+          "orig_ins": "sub esp, 0x48",
+          "comp_ins": "test eax, eax"
+        },
+        {
+          "offset": 8,
+          "orig_hex": "48 85 c0 74 56 89",
+          "comp_hex": "74 05 e9 00 00 00",
+          "orig_ins": "sub esp, 0x48",
+          "comp_ins": "je 0xf"
+        },
+        {
+          "offset": 9,
+          "orig_hex": "85 c0 74 56 89 44",
+          "comp_hex": "05 e9 00 00 00 00",
+          "orig_ins": "test eax, eax",
+          "comp_ins": "je 0xf"
+        }
+      ],
+      "diff_type": "结构差异",
+      "fix_layer": "generator",
+      "fix_detail": "原 103B，编 16B；生成器丢体",
+      "status": "partial"
+    },
+    {
+      "i": 23,
+      "file": "pal3/src/Effect/CEffectSystem.cpp",
+      "symbol": "?ResetEffectPool@CEffectSystem@@UAEHXZ",
+      "name": "CEffectSystem::ResetEffectPool(void)",
+      "va": "0x004c5d80",
+      "size": 37,
+      "compiled_len": 37,
+      "n_diff": 6,
+      "diffs": [
+        17,
+        20,
+        23,
+        26,
+        29,
+        30
+      ],
+      "diff_items": [
+        {
+          "offset": 17,
+          "orig_hex": "1c 88 42 0c 88 42",
+          "comp_hex": "20 88 42 10 88 42",
+          "orig_ins": "lea edi, [edx + 0x1c]",
+          "comp_ins": "lea edi, [edx + 0x20]"
+        },
+        {
+          "offset": 20,
+          "orig_hex": "0c 88 42 0d 89 42",
+          "comp_hex": "10 88 42 11 89 42",
+          "orig_ins": "mov byte ptr [edx + 0xc], al",
+          "comp_ins": "mov byte ptr [edx + 0x10], al"
+        },
+        {
+          "offset": 23,
+          "orig_hex": "0d 89 42 18 89 82",
+          "comp_hex": "11 89 42 1c 89 82",
+          "orig_ins": "mov byte ptr [edx + 0xd], al",
+          "comp_ins": "mov byte ptr [edx + 0x11], al"
+        },
+        {
+          "offset": 26,
+          "orig_hex": "18 89 82 1c 80 01",
+          "comp_hex": "1c 89 82 a8 88 01",
+          "orig_ins": "mov dword ptr [edx + 0x18], eax",
+          "comp_ins": "mov dword ptr [edx + 0x1c], eax"
+        }
+      ],
+      "diff_type": "偏移",
+      "fix_layer": "annotation/structs",
+      "fix_detail": "原元素 +0x1c/0xc/0x18 vs 编 +0x20/0x10/0x1c；CEffectSystem 元素布局差 4B",
+      "status": "partial"
+    },
+    {
+      "i": 24,
+      "file": "pal3/src/Role/RoleSystem.cpp",
+      "symbol": "?ResetState@RoleSystem@@QAEHHIH@Z",
+      "name": "RoleSystem::ResetState(int,uint,int)",
+      "va": "0x004209e0",
+      "size": 12,
+      "compiled_len": 12,
+      "n_diff": 6,
+      "diffs": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        8
+      ],
+      "diff_items": [
+        {
+          "offset": 0,
+          "orig_hex": "c7 41 10 00 00 00",
+          "comp_hex": "51 c7 41 10 00 00",
+          "orig_ins": "mov dword ptr [ecx + 0x10], 0",
+          "comp_ins": "push ecx"
+        },
+        {
+          "offset": 1,
+          "orig_hex": "41 10 00 00 00 00",
+          "comp_hex": "c7 41 10 00 00 00",
+          "orig_ins": "mov dword ptr [ecx + 0x10], 0",
+          "comp_ins": "mov dword ptr [ecx + 0x10], 0"
+        },
+        {
+          "offset": 2,
+          "orig_hex": "10 00 00 00 00 e9",
+          "comp_hex": "41 10 00 00 00 00",
+          "orig_ins": "mov dword ptr [ecx + 0x10], 0",
+          "comp_ins": "mov dword ptr [ecx + 0x10], 0"
+        },
+        {
+          "offset": 3,
+          "orig_hex": "00 00 00 00 e9 04",
+          "comp_hex": "10 00 00 00 00 e8",
+          "orig_ins": "mov dword ptr [ecx + 0x10], 0",
+          "comp_ins": "mov dword ptr [ecx + 0x10], 0"
+        }
+      ],
+      "diff_type": "结构差异",
+      "fix_layer": "generator",
+      "fix_detail": "原直接 `[ecx+0x10]=0` vs 编 `push ecx` 后再写；prologue/体差异",
+      "status": "partial"
+    },
+    {
+      "i": 25,
+      "file": "pal3/src/Misc/gbBinkVideo.cpp",
+      "symbol": "?Restore@gbBinkVideo@@QAEXXZ",
+      "name": "gbBinkVideo::Restore(void)",
+      "va": "0x0053def0",
+      "size": 49,
+      "compiled_len": 49,
+      "n_diff": 6,
+      "diffs": [
+        3,
+        10,
+        16,
+        20,
+        27,
+        37
+      ],
+      "diff_items": [
+        {
+          "offset": 3,
+          "orig_hex": "f9 e8 97 09 00 00",
+          "comp_hex": "f1 e8 00 00 00 00",
+          "orig_ins": "mov edi, ecx",
+          "comp_ins": "mov esi, ecx"
+        },
+        {
+          "offset": 10,
+          "orig_hex": "b7 28 03 00 00 85",
+          "comp_hex": "be 28 03 00 00 85",
+          "orig_ins": "mov esi, dword ptr [edi + 0x328]",
+          "comp_ins": "mov edi, dword ptr [esi + 0x328]"
+        },
+        {
+          "offset": 16,
+          "orig_hex": "f6 74 1b 8b ce ff",
+          "comp_hex": "ff 74 1b 8b cf ff",
+          "orig_ins": "test esi, esi",
+          "comp_ins": "test edi, edi"
+        },
+        {
+          "offset": 20,
+          "orig_hex": "ce ff 15 c8 a4 56",
+          "comp_hex": "cf ff 15 00 00 00",
+          "orig_ins": "mov ecx, esi",
+          "comp_ins": "mov ecx, edi"
+        }
+      ],
+      "diff_type": "寄存器序",
+      "fix_layer": "generator",
+      "fix_detail": "原 edi/esi 选择 vs 编 esi/edi；纯寄存器分配",
+      "status": "partial"
+    },
+    {
+      "i": 26,
+      "file": "pal3/src/Misc/UITabCtrl.cpp",
+      "symbol": "?SetItemParam@UITabCtrl@@QAEHH@Z",
+      "name": "UITabCtrl::SetItemParam(int)",
+      "va": "0x0046d0a0",
+      "size": 47,
+      "compiled_len": 47,
+      "n_diff": 6,
+      "diffs": [
+        25,
+        33,
+        38,
+        42,
+        44,
+        45
+      ],
+      "diff_items": [
+        {
+          "offset": 25,
+          "orig_hex": "08 8b 04 81 89 50",
+          "comp_hex": "04 8b 04 81 89 50",
+          "orig_ins": "mov edx, dword ptr [esp + 8]",
+          "comp_ins": "mov edx, dword ptr [esp + 4]"
+        },
+        {
+          "offset": 33,
+          "orig_hex": "08 00 8b 4c 24 08",
+          "comp_hex": "04 00 8b 4c 24 04",
+          "orig_ins": "ret 8",
+          "comp_ins": "ret 4"
+        },
+        {
+          "offset": 38,
+          "orig_hex": "08 33 c0 89 48 44",
+          "comp_hex": "04 33 c0 89 0d 44",
+          "orig_ins": "mov ecx, dword ptr [esp + 8]",
+          "comp_ins": "mov ecx, dword ptr [esp + 4]"
+        },
+        {
+          "offset": 42,
+          "orig_hex": "48 44 c2 08 00 90",
+          "comp_hex": "0d 44 00 00 00 c2",
+          "orig_ins": "mov dword ptr [eax + 0x44], ecx",
+          "comp_ins": "mov dword ptr [0x44], ecx"
+        }
+      ],
+      "diff_type": "调用形",
+      "fix_layer": "annotation/signature",
+      "fix_detail": "原 `[esp+8]`/ret8 vs 编 `[esp+4]`/ret4；少1参，查 SetItemParam 的 sig_model",
+      "status": "partial"
+    },
+    {
+      "i": 27,
+      "file": "pal3/src/Misc/CCBUICtrl.cpp",
+      "symbol": "?ShowEffect@CCBUICtrl@@QAEHHHH@Z",
+      "name": "CCBUICtrl::ShowEffect(int,int,int)",
+      "va": "0x00441380",
+      "size": 54,
+      "compiled_len": 54,
+      "n_diff": 6,
+      "diffs": [
+        10,
+        18,
+        22,
+        26,
+        30,
+        52
+      ],
+      "diff_items": [
+        {
+          "offset": 10,
+          "orig_hex": "18 89 44 24 04 8b",
+          "comp_hex": "1c 89 44 24 04 8b",
+          "orig_ins": "mov edx, dword ptr [esp + 0x18]",
+          "comp_ins": "mov edx, dword ptr [esp + 0x1c]"
+        },
+        {
+          "offset": 18,
+          "orig_hex": "1c 89 44 24 08 89",
+          "comp_hex": "18 89 44 24 00 89",
+          "orig_ins": "mov eax, dword ptr [esp + 0x1c]",
+          "comp_ins": "mov eax, dword ptr [esp + 0x18]"
+        },
+        {
+          "offset": 22,
+          "orig_hex": "08 89 54 24 00 8b",
+          "comp_hex": "00 89 54 24 08 8b",
+          "orig_ins": "mov dword ptr [esp + 8], eax",
+          "comp_ins": "mov dword ptr [esp], eax"
+        },
+        {
+          "offset": 26,
+          "orig_hex": "00 8b 54 24 20 8d",
+          "comp_hex": "08 8b 54 24 14 8d",
+          "orig_ins": "mov dword ptr [esp], edx",
+          "comp_ins": "mov dword ptr [esp + 8], edx"
+        }
+      ],
+      "diff_type": "调用形",
+      "fix_layer": "annotation/signature",
+      "fix_detail": "原 [esp+0x18/0x1c] 顺序 vs 编交换；实参顺序/sig_model 需核",
+      "status": "partial"
+    },
+    {
+      "i": 28,
+      "file": "pal3/src/GameBase/PAL3.cpp",
+      "symbol": "?StartHideFight@PAL3@@QAEXXZ",
+      "name": "PAL3::StartHideFight(void)",
+      "va": "0x004072d0",
+      "size": 41,
+      "compiled_len": 41,
+      "n_diff": 6,
+      "diffs": [
+        33,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "diff_items": [
+        {
+          "offset": 33,
+          "orig_hex": "10 6a 00 8b c8 ff",
+          "comp_hex": "08 6a 00 50 ff 11",
+          "orig_ins": "mov edx, dword ptr [eax]",
+          "comp_ins": "mov ecx, dword ptr [eax]"
+        },
+        {
+          "offset": 36,
+          "orig_hex": "8b c8 ff 12 c3 90",
+          "comp_hex": "50 ff 11 83 c4 08",
+          "orig_ins": "mov ecx, eax",
+          "comp_ins": "push eax"
+        },
+        {
+          "offset": 37,
+          "orig_hex": "c8 ff 12 c3 90 90",
+          "comp_hex": "ff 11 83 c4 08 c3",
+          "orig_ins": "mov ecx, eax",
+          "comp_ins": "call dword ptr [ecx]"
+        },
+        {
+          "offset": 38,
+          "orig_hex": "ff 12 c3 90 90 90",
+          "comp_hex": "11 83 c4 08 c3 90",
+          "orig_ins": "call dword ptr [edx]",
+          "comp_ins": "call dword ptr [ecx]"
+        }
+      ],
+      "diff_type": "寄存器序",
+      "fix_layer": "generator",
+      "fix_detail": "原 edx/ecx vs 编 ecx/eax；纯寄存器分配",
+      "status": "partial"
+    },
+    {
+      "i": 29,
+      "file": "pal3/src/Combat/CCBAI.cpp",
+      "symbol": "?CastCureSpecStateSkill@CCBAI@@QAE_NXZ",
+      "name": "CCBAI::CastCureSpecStateSkill(void)",
+      "va": "0x004db280",
+      "size": 11,
+      "compiled_len": 11,
+      "n_diff": 7,
+      "diffs": [
+        0,
+        1,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "diff_items": [
+        {
+          "offset": 0,
+          "orig_hex": "a1 b0 fb 56 00 a3",
+          "comp_hex": "c7 05 00 00 00 00",
+          "orig_ins": "mov eax, dword ptr [0x56fbb0]",
+          "comp_ins": "mov dword ptr [0], 0x41400000"
+        },
+        {
+          "offset": 1,
+          "orig_hex": "b0 fb 56 00 a3 6c",
+          "comp_hex": "05 00 00 00 00 00",
+          "orig_ins": "mov eax, dword ptr [0x56fbb0]",
+          "comp_ins": "mov dword ptr [0], 0x41400000"
+        },
+        {
+          "offset": 6,
+          "orig_hex": "6c 8e 7a 01 c3 90",
+          "comp_hex": "00 00 40 41 32 c0",
+          "orig_ins": "mov dword ptr [0x17a8e6c], eax",
+          "comp_ins": "mov dword ptr [0], 0x41400000"
+        },
+        {
+          "offset": 7,
+          "orig_hex": "8e 7a 01 c3 90 90",
+          "comp_hex": "00 40 41 32 c0 c3",
+          "orig_ins": "mov dword ptr [0x17a8e6c], eax",
+          "comp_ins": "mov dword ptr [0], 0x41400000"
+        }
+      ],
+      "diff_type": "全局/立即数",
+      "fix_layer": "annotation/globals",
+      "fix_detail": "原 [0x56fbb0]→[0x17a8e6c] vs 编 [0]←0x41400000；缺 globals 注解",
+      "status": "partial"
+    },
+    {
+      "i": 30,
+      "file": "pal3/src/Role/Object3D.cpp",
+      "symbol": "?CheckMousePressed@Object3D@@QAE_NXZ",
+      "name": "Object3D::CheckMousePressed(void)",
+      "va": "0x0047dc70",
+      "size": 11,
+      "compiled_len": 11,
+      "n_diff": 7,
+      "diffs": [
+        0,
+        1,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "diff_items": [
+        {
+          "offset": 0,
+          "orig_hex": "a1 80 b8 56 00 a3",
+          "comp_hex": "c7 05 00 00 00 00",
+          "orig_ins": "mov eax, dword ptr [0x56b880]",
+          "comp_ins": "mov dword ptr [0], 0x41400000"
+        },
+        {
+          "offset": 1,
+          "orig_hex": "80 b8 56 00 a3 94",
+          "comp_hex": "05 00 00 00 00 00",
+          "orig_ins": "mov eax, dword ptr [0x56b880]",
+          "comp_ins": "mov dword ptr [0], 0x41400000"
+        },
+        {
+          "offset": 6,
+          "orig_hex": "94 4c de 00 c3 90",
+          "comp_hex": "00 00 40 41 32 c0",
+          "orig_ins": "mov dword ptr [0xde4c94], eax",
+          "comp_ins": "mov dword ptr [0], 0x41400000"
+        },
+        {
+          "offset": 7,
+          "orig_hex": "4c de 00 c3 90 90",
+          "comp_hex": "00 40 41 32 c0 c3",
+          "orig_ins": "mov dword ptr [0xde4c94], eax",
+          "comp_ins": "mov dword ptr [0], 0x41400000"
+        }
+      ],
+      "diff_type": "全局/立即数",
+      "fix_layer": "annotation/globals",
+      "fix_detail": "原 [0x56b880]→[0xde4c94] vs 编 [0]←0x41400000；缺 globals 注解",
+      "status": "partial"
+    },
+    {
+      "i": 31,
+      "file": "pal3/src/Combat/CUtil.cpp",
+      "symbol": "?Create@CUtil@@QAE_NXZ",
+      "name": "CUtil::Create(void)",
+      "va": "0x00523100",
+      "size": 11,
+      "compiled_len": 11,
+      "n_diff": 7,
+      "diffs": [
+        0,
+        1,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "diff_items": [
+        {
+          "offset": 0,
+          "orig_hex": "a1 f0 05 57 00 a3",
+          "comp_hex": "c7 05 00 00 00 00",
+          "orig_ins": "mov eax, dword ptr [0x5705f0]",
+          "comp_ins": "mov dword ptr [0], 0x41400000"
+        },
+        {
+          "offset": 1,
+          "orig_hex": "f0 05 57 00 a3 04",
+          "comp_hex": "05 00 00 00 00 00",
+          "orig_ins": "mov eax, dword ptr [0x5705f0]",
+          "comp_ins": "mov dword ptr [0], 0x41400000"
+        },
+        {
+          "offset": 6,
+          "orig_hex": "04 db 7a 01 c3 90",
+          "comp_hex": "00 00 40 41 32 c0",
+          "orig_ins": "mov dword ptr [0x17adb04], eax",
+          "comp_ins": "mov dword ptr [0], 0x41400000"
+        },
+        {
+          "offset": 7,
+          "orig_hex": "db 7a 01 c3 90 90",
+          "comp_hex": "00 40 41 32 c0 c3",
+          "orig_ins": "mov dword ptr [0x17adb04], eax",
+          "comp_ins": "mov dword ptr [0], 0x41400000"
+        }
+      ],
+      "diff_type": "全局/立即数",
+      "fix_layer": "annotation/globals",
+      "fix_detail": "原 [0x5705f0]→[0x17adb04] vs 编 [0]←0x41400000；缺 globals 注解",
+      "status": "partial"
+    },
+    {
+      "i": 32,
+      "file": "pal3/src/Data/PAL_GDB.cpp",
+      "symbol": "?DlgProcCamera@PAL_GDB@@QAEHPAUHWND__@@IIJ@Z",
+      "name": "PAL_GDB::DlgProcCamera(int,uint,int,int)",
+      "va": "0x004e5ff0",
+      "size": 35,
+      "compiled_len": 16,
+      "n_diff": 7,
+      "diffs": [
+        1,
+        6,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "diff_items": [
+        {
+          "offset": 1,
+          "orig_hex": "44 24 10 8b 4c 24",
+          "comp_hex": "0d 00 00 00 00 e8",
+          "orig_ins": "mov eax, dword ptr [esp + 0x10]",
+          "comp_ins": "mov ecx, dword ptr [0]"
+        },
+        {
+          "offset": 6,
+          "orig_hex": "24 0c 8b 54 24 08",
+          "comp_hex": "e8 00 00 00 00 c2",
+          "orig_ins": "mov ecx, dword ptr [esp + 0xc]",
+          "comp_ins": "call 0xb"
+        },
+        {
+          "offset": 11,
+          "orig_hex": "08 50 8b 44 24 08",
+          "comp_hex": "c2 10 00 90 90",
+          "orig_ins": "mov edx, dword ptr [esp + 8]",
+          "comp_ins": "ret 0x10"
+        },
+        {
+          "offset": 12,
+          "orig_hex": "50 8b 44 24 08 51",
+          "comp_hex": "10 00 90 90",
+          "orig_ins": "push eax",
+          "comp_ins": "ret 0x10"
+        }
+      ],
+      "diff_type": "调用形",
+      "fix_layer": "annotation/signature",
+      "fix_detail": "原 [esp+0x10/0xc/8] vs 编 [0]/call/ret；栈参序/返回形差，需核 sig_model",
+      "status": "partial"
+    },
+    {
+      "i": 33,
+      "file": "pal3/src/Misc/gbBinkVideo.cpp",
+      "symbol": "?GetHeight@gbBinkVideo@@QAEHXZ",
+      "name": "gbBinkVideo::GetHeight(void)",
+      "va": "0x0053c720",
+      "size": 12,
+      "compiled_len": 12,
+      "n_diff": 7,
+      "diffs": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "diff_items": [
+        {
+          "offset": 5,
+          "orig_hex": "75 01 c3 8b 40 04",
+          "comp_hex": "74 04 8b 40 04 c3",
+          "orig_ins": "jne 0x53c728",
+          "comp_ins": "je 0xb"
+        },
+        {
+          "offset": 6,
+          "orig_hex": "01 c3 8b 40 04 c3",
+          "comp_hex": "04 8b 40 04 c3 33",
+          "orig_ins": "jne 0x53c728",
+          "comp_ins": "je 0xb"
+        },
+        {
+          "offset": 7,
+          "orig_hex": "c3 8b 40 04 c3 90",
+          "comp_hex": "8b 40 04 c3 33 c0",
+          "orig_ins": "ret",
+          "comp_ins": "mov eax, dword ptr [eax + 4]"
+        },
+        {
+          "offset": 8,
+          "orig_hex": "8b 40 04 c3 90 90",
+          "comp_hex": "40 04 c3 33 c0 c3",
+          "orig_ins": "mov eax, dword ptr [eax + 4]",
+          "comp_ins": "mov eax, dword ptr [eax + 4]"
+        }
+      ],
+      "diff_type": "寄存器序",
+      "fix_layer": "generator",
+      "fix_detail": "原 jne/ret 位置 vs 编 je/短跳；分支布局",
+      "status": "partial"
+    },
+    {
+      "i": 34,
+      "file": "pal3/src/Role/Actor.cpp",
+      "symbol": "?GetInnerAnimDuration@Actor@@QAEIH@Z",
+      "name": "Actor::GetInnerAnimDuration(int)",
+      "va": "0x0041b9f0",
+      "size": 19,
+      "compiled_len": 19,
+      "n_diff": 7,
+      "diffs": [
+        4,
+        5,
+        6,
+        11,
+        12,
+        17,
+        18
+      ],
+      "diff_items": [
+        {
+          "offset": 4,
+          "orig_hex": "81 c1 a8 02 00 00",
+          "comp_hex": "8b 89 b8 02 00 00",
+          "orig_ins": "add ecx, 0x2a8",
+          "comp_ins": "mov ecx, dword ptr [ecx + 0x2b8]"
+        },
+        {
+          "offset": 5,
+          "orig_hex": "c1 a8 02 00 00 50",
+          "comp_hex": "89 b8 02 00 00 50",
+          "orig_ins": "add ecx, 0x2a8",
+          "comp_ins": "mov ecx, dword ptr [ecx + 0x2b8]"
+        },
+        {
+          "offset": 6,
+          "orig_hex": "a8 02 00 00 50 e8",
+          "comp_hex": "b8 02 00 00 50 ff",
+          "orig_ins": "add ecx, 0x2a8",
+          "comp_ins": "mov ecx, dword ptr [ecx + 0x2b8]"
+        },
+        {
+          "offset": 11,
+          "orig_hex": "e8 c0 b2 11 00 c2",
+          "comp_hex": "ff 15 00 00 00 00",
+          "orig_ins": "call 0x536cc0",
+          "comp_ins": "call dword ptr [0]"
+        }
+      ],
+      "diff_type": "偏移",
+      "fix_layer": "annotation/structs",
+      "fix_detail": "原 `add ecx,0x2a8` vs 编 `[ecx+0x2b8]`；成员偏移差 0x10，查 Actor 前置布局",
+      "status": "partial"
+    },
+    {
+      "i": 35,
+      "file": "pal3/src/Combat/CCBSystem.cpp",
+      "symbol": "?HandleMagicCommand@CCBSystem@@QAEDH@Z",
+      "name": "CCBSystem::HandleMagicCommand(int)",
+      "va": "0x004f70a0",
+      "size": 127,
+      "compiled_len": 127,
+      "n_diff": 7,
+      "diffs": [
+        31,
+        45,
+        59,
+        73,
+        87,
+        101,
+        115
+      ],
+      "diff_items": [
+        {
+          "offset": 31,
+          "orig_hex": "76 59 b0 01 c2 04",
+          "comp_hex": "74 59 b0 01 c2 04",
+          "orig_ins": "jbe 0x4f711a",
+          "comp_ins": "je 0x7a"
+        },
+        {
+          "offset": 45,
+          "orig_hex": "76 4b b0 01 c2 04",
+          "comp_hex": "74 4b b0 01 c2 04",
+          "orig_ins": "jbe 0x4f711a",
+          "comp_ins": "je 0x7a"
+        },
+        {
+          "offset": 59,
+          "orig_hex": "76 3d b0 01 c2 04",
+          "comp_hex": "74 3d b0 01 c2 04",
+          "orig_ins": "jbe 0x4f711a",
+          "comp_ins": "je 0x7a"
+        },
+        {
+          "offset": 73,
+          "orig_hex": "76 2f b0 01 c2 04",
+          "comp_hex": "74 2f b0 01 c2 04",
+          "orig_ins": "jbe 0x4f711a",
+          "comp_ins": "je 0x7a"
+        }
+      ],
+      "diff_type": "比较符",
+      "fix_layer": "annotation/signature",
+      "fix_detail": "原 jbe（无符号）vs 编 je；比较符/类型 signedness",
+      "status": "partial"
+    },
+    {
+      "i": 36,
+      "file": "pal3/src/Misc/SaleUI.cpp",
+      "symbol": "?InitColumnWidths@SaleUI@@QAEHXZ",
+      "name": "SaleUI::InitColumnWidths(void)",
+      "va": "0x004ab5e0",
+      "size": 208,
+      "compiled_len": 208,
+      "n_diff": 7,
+      "diffs": [
+        0,
+        5,
+        6,
+        11,
+        17,
+        22,
+        23
+      ],
+      "diff_items": [
+        {
+          "offset": 0,
+          "orig_hex": "ba 46 00 00 00 b8",
+          "comp_hex": "b8 46 00 00 00 ba",
+          "orig_ins": "mov edx, 0x46",
+          "comp_ins": "mov eax, 0x46"
+        },
+        {
+          "offset": 5,
+          "orig_hex": "b8 5a 00 00 00 89",
+          "comp_hex": "ba 78 00 00 00 89",
+          "orig_ins": "mov eax, 0x5a",
+          "comp_ins": "mov edx, 0x78"
+        },
+        {
+          "offset": 6,
+          "orig_hex": "5a 00 00 00 89 91",
+          "comp_hex": "78 00 00 00 89 81",
+          "orig_ins": "mov eax, 0x5a",
+          "comp_ins": "mov edx, 0x78"
+        },
+        {
+          "offset": 11,
+          "orig_hex": "91 f0 d8 05 00 89",
+          "comp_hex": "81 f0 d8 05 00 89",
+          "orig_ins": "mov dword ptr [ecx + 0x5d8f0], edx",
+          "comp_ins": "mov dword ptr [ecx + 0x5d8f0], eax"
+        }
+      ],
+      "diff_type": "寄存器序",
+      "fix_layer": "generator",
+      "fix_detail": "原 edx/eax 常量顺序 vs 编 eax/edx；寄存器/常量序",
+      "status": "partial"
+    },
+    {
+      "i": 37,
+      "file": "pal3/src/Role/Actor.cpp",
+      "symbol": "?IsAlwaysVisible@Actor@@QAEXH@Z",
+      "name": "Actor::IsAlwaysVisible(int)",
+      "va": "0x004b73e0",
+      "size": 8,
+      "compiled_len": 8,
+      "n_diff": 7,
+      "diffs": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "diff_items": [
+        {
+          "offset": 0,
+          "orig_hex": "b8 01 00 00 00 c2",
+          "comp_hex": "c2 04 00 90 90 90",
+          "orig_ins": "mov eax, 1",
+          "comp_ins": "ret 4"
+        },
+        {
+          "offset": 1,
+          "orig_hex": "01 00 00 00 c2 04",
+          "comp_hex": "04 00 90 90 90 90",
+          "orig_ins": "mov eax, 1",
+          "comp_ins": "ret 4"
+        },
+        {
+          "offset": 3,
+          "orig_hex": "00 00 c2 04 00 90",
+          "comp_hex": "90 90 90 90 90 90",
+          "orig_ins": "mov eax, 1",
+          "comp_ins": "nop"
+        },
+        {
+          "offset": 4,
+          "orig_hex": "00 c2 04 00 90 90",
+          "comp_hex": "90 90 90 90 90 90",
+          "orig_ins": "mov eax, 1",
+          "comp_ins": "nop"
+        }
+      ],
+      "diff_type": "调用形",
+      "fix_layer": "annotation/signature",
+      "fix_detail": "原 mov eax,1 后返 vs 编 ret4；返回类型/ABI 差，查 sig_model",
+      "status": "partial"
+    },
+    {
+      "i": 38,
+      "file": "pal3/src/Combat/CCBStageScene.cpp",
+      "symbol": "?IsFiveLineupUnderMouse@CCBStageScene@@QAE_NXZ",
+      "name": "CCBStageScene::IsFiveLineupUnderMouse(void)",
+      "va": "0x00511c10",
+      "size": 11,
+      "compiled_len": 11,
+      "n_diff": 7,
+      "diffs": [
+        0,
+        1,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "diff_items": [
+        {
+          "offset": 0,
+          "orig_hex": "a1 28 00 57 00 a3",
+          "comp_hex": "c7 05 6c 06 00 00",
+          "orig_ins": "mov eax, dword ptr [0x570028]",
+          "comp_ins": "mov dword ptr [0x66c], 0x41400000"
+        },
+        {
+          "offset": 1,
+          "orig_hex": "28 00 57 00 a3 6c",
+          "comp_hex": "05 6c 06 00 00 00",
+          "orig_ins": "mov eax, dword ptr [0x570028]",
+          "comp_ins": "mov dword ptr [0x66c], 0x41400000"
+        },
+        {
+          "offset": 6,
+          "orig_hex": "6c c5 7a 01 c3 90",
+          "comp_hex": "00 00 40 41 32 c0",
+          "orig_ins": "mov dword ptr [0x17ac56c], eax",
+          "comp_ins": "mov dword ptr [0x66c], 0x41400000"
+        },
+        {
+          "offset": 7,
+          "orig_hex": "c5 7a 01 c3 90 90",
+          "comp_hex": "00 40 41 32 c0 c3",
+          "orig_ins": "mov dword ptr [0x17ac56c], eax",
+          "comp_ins": "mov dword ptr [0x66c], 0x41400000"
+        }
+      ],
+      "diff_type": "全局/立即数",
+      "fix_layer": "annotation/globals",
+      "fix_detail": "原 [0x570028]→[0x17ac56c] vs 编 [0x66c]←0x41400000；缺 globals/成员归属",
+      "status": "partial"
+    },
+    {
+      "i": 39,
+      "file": "pal3/src/Scene/CameraCtrl.cpp",
+      "symbol": "?LoadRoleParams@CameraCtrl@@QAEPAHXZ",
+      "name": "CameraCtrl::LoadRoleParams(void)",
+      "va": "0x00487610",
+      "size": 49,
+      "compiled_len": 49,
+      "n_diff": 7,
+      "diffs": [
+        8,
+        14,
+        15,
+        21,
+        26,
+        30,
+        34
+      ],
+      "diff_items": [
+        {
+          "offset": 8,
+          "orig_hex": "b1 b0 04 00 00 8b",
+          "comp_hex": "b9 b0 04 00 00 8b",
+          "orig_ins": "lea esi, [ecx + 0x4b0]",
+          "comp_ins": "lea edi, [ecx + 0x4b0]"
+        },
+        {
+          "offset": 14,
+          "orig_hex": "ce ba 05 00 00 00",
+          "comp_hex": "cf be 05 00 00 00",
+          "orig_ins": "mov ecx, esi",
+          "comp_ins": "mov ecx, edi"
+        },
+        {
+          "offset": 15,
+          "orig_hex": "ba 05 00 00 00 8b",
+          "comp_hex": "be 05 00 00 00 8b",
+          "orig_ins": "mov edx, 5",
+          "comp_ins": "mov esi, 5"
+        },
+        {
+          "offset": 21,
+          "orig_hex": "38 83 c0 04 89 39",
+          "comp_hex": "10 83 c0 04 89 11",
+          "orig_ins": "mov edi, dword ptr [eax]",
+          "comp_ins": "mov edx, dword ptr [eax]"
+        }
+      ],
+      "diff_type": "寄存器序",
+      "fix_layer": "generator",
+      "fix_detail": "原 esi/edi/edx 选择 vs 编 edi/esi；纯寄存器分配",
+      "status": "partial"
+    },
+    {
+      "i": 40,
+      "file": "pal3/src/Misc/gbBinkVideo.cpp",
+      "symbol": "?Method@gbBinkVideo@@QAEPAV1@PAK@Z",
+      "name": "gbBinkVideo::Method(_DWORD *)",
+      "va": "0x0053f4c0",
+      "size": 9,
+      "compiled_len": 9,
+      "n_diff": 7,
+      "diffs": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "diff_items": [
+        {
+          "offset": 2,
+          "orig_hex": "c7 00 58 0a 57 00",
+          "comp_hex": "c2 04 00 90 90 90",
+          "orig_ins": "mov dword ptr [eax], 0x570a58",
+          "comp_ins": "ret 4"
+        },
+        {
+          "offset": 3,
+          "orig_hex": "00 58 0a 57 00 c3",
+          "comp_hex": "04 00 90 90 90 90",
+          "orig_ins": "mov dword ptr [eax], 0x570a58",
+          "comp_ins": "ret 4"
+        },
+        {
+          "offset": 4,
+          "orig_hex": "58 0a 57 00 c3 90",
+          "comp_hex": "00 90 90 90 90 90",
+          "orig_ins": "mov dword ptr [eax], 0x570a58",
+          "comp_ins": "ret 4"
+        },
+        {
+          "offset": 5,
+          "orig_hex": "0a 57 00 c3 90 90",
+          "comp_hex": "90 90 90 90 90 90",
+          "orig_ins": "mov dword ptr [eax], 0x570a58",
+          "comp_ins": "nop"
+        }
+      ],
+      "diff_type": "调用形",
+      "fix_layer": "annotation/signature",
+      "fix_detail": "原写 [eax] 全局 0x570a58 后返 vs 编直接 ret4；返回/体差，查 sig_model",
+      "status": "partial"
+    }
+  ],
+  "counts": {
+    "diff_type": {
+      "全局/立即数": 9,
+      "偏移": 3,
+      "调用形": 6,
+      "结构差异": 8,
+      "尾形": 2,
+      "寄存器序": 11,
+      "比较符": 1
+    },
+    "fix_layer": {
+      "annotation/globals": 9,
+      "annotation/structs": 3,
+      "annotation/signature": 7,
+      "generator": 21
+    }
+  },
+  "annotation_merge": [
+    {
+      "class": "Array",
+      "symbol": "?Copy@Array@@SAPAXPAX@Z",
+      "va": "0x00411240",
+      "json": "data/annotations/structs/Array.json",
+      "field": "sig_model.params",
+      "current": "1 个参数（dst）",
+      "suggested": "补第2个 void* 参数（让编译器读 [esp+8]）",
+      "evidence": "#728/#725 双侧 RET/栈读；原 cdecl int(void*,void*)",
+      "ready": true,
+      "status": "ready"
+    },
+    {
+      "class": "RoleSystem",
+      "symbol": "?GetActionByIndex@RoleSystem@@QAEHH@Z",
+      "va": "0x00414e30",
+      "json": "data/annotations/structs/RoleSystem.json",
+      "field": "sig_model.params",
+      "current": "1 个参数（nParam）",
+      "suggested": "补第2个 int 参数（ret 8）",
+      "evidence": "#728；原 ret 8，编译 ret 4",
+      "ready": true,
+      "status": "ready"
+    },
+    {
+      "class": "UIGameFrm",
+      "symbol": "?GetMode@UIGameFrm@@QAEHXZ",
+      "va": "0x0044ff60",
+      "json": "data/annotations/structs/UIGameFrm.json",
+      "field": "known_members 布局",
+      "current": "0x38cc 前置成员未定位",
+      "suggested": "先查 0x38cc 前 0x40 位移来源，不直接改 0x38cc/0x390c",
+      "evidence": "#728；0x390c 落在 m_aItemData 6×2272 内",
+      "ready": false,
+      "status": "blocked_layout"
+    },
+    {
+      "class": "CCBRoleState",
+      "symbol": "?GetRoleLevel@CCBRoleState@@QAEHH@Z",
+      "va": "0x004f39a0",
+      "json": "data/annotations/structs/CCBRoleState.json",
+      "field": "sig_model.params",
+      "current": "1 个参数（roleIdx）",
+      "suggested": "补第2个 int 参数（ret 8）",
+      "evidence": "#728；原 ret 8",
+      "ready": true,
+      "status": "ready"
+    },
+    {
+      "class": "PalScript",
+      "symbol": "?GetScriptBufferAddr@PalScript@@QAEHXZ",
+      "va": "0x00523e70",
+      "json": "data/annotations/structs/PalScript.json",
+      "field": "known_members 布局",
+      "current": "0x6cc 前置成员未定位；0x706 键不存在",
+      "suggested": "先查 0x6cc 前 0x40，不写 0x706",
+      "evidence": "#728；两侧差 0x40",
+      "ready": false,
+      "status": "blocked_layout"
+    },
+    {
+      "class": "PalScript",
+      "symbol": "?SaveLoadState@PalScript@@QAEHXZ",
+      "va": "0x00431c00",
+      "json": "data/annotations/structs/PalScript.json",
+      "field": "known_members[\"0x204\"/\"0x208\"]",
+      "current": "两键缺失",
+      "suggested": "先查 0x204/0x208 前 0x40 的成员布局，再决定建键",
+      "evidence": "#730；原/编差 0x40：0x204→0x244、0x208→0x248",
+      "ready": false,
+      "status": "blocked_layout"
+    },
+    {
+      "class": "RoleStatePanel",
+      "symbol": "?SetEquipSlotData@RoleStatePanel@@QAEHXZ",
+      "va": "0x004a4fc0",
+      "json": "data/annotations/structs/RoleStatePanel.json",
+      "field": "known_members[\"0x4b2c\"]",
+      "current": "0x4b2c 键缺失",
+      "suggested": "先查 0x4b2c→0x4df9 差 0x2CD 的前置布局，不直接改",
+      "evidence": "#730；原/编差 0x2CD",
+      "ready": false,
+      "status": "blocked_layout"
+    },
+    {
+      "class": "CCBRoleState",
+      "symbol": "?GetRole@CCBRoleState@@QAEPAXH@Z",
+      "va": "0x004f2c30",
+      "json": "data/annotations/structs/CCBRoleState.json",
+      "field": "sig_model.params",
+      "current": "1 个参数（index）",
+      "suggested": "补第2个 int 参数（ret 8）",
+      "evidence": "#730；原 ret 8",
+      "ready": true,
+      "status": "ready"
+    },
+    {
+      "class": "PalScript",
+      "symbol": "?StopSound3D@PalScript@@QAEXXZ",
+      "va": "0x0042c700",
+      "json": "data/annotations/structs/PalScript.json",
+      "field": "known_members[\"0xf4\"/\"0x36c\"]",
+      "current": "0x36c 键缺失",
+      "suggested": "先查 0xf4→0x134 与 0x36c→0x3aa 的前置布局",
+      "evidence": "#730；0x40/0x3E 两段差",
+      "ready": false,
+      "status": "blocked_layout"
+    },
+    {
+      "class": "Actor",
+      "symbol": "?StoreParam@Actor@@QAEHHH@Z",
+      "va": "0x00537510",
+      "json": "data/annotations/structs/Actor.json",
+      "field": "sig_model.params",
+      "current": "2 个参数（nVal,nVal2）",
+      "suggested": "补第3个 int 参数（ret 0xc）",
+      "evidence": "#730；原 ret 0xc",
+      "ready": true,
+      "status": "ready"
+    },
+    {
+      "class": "CCBRoleState",
+      "symbol": "?CheckRoleStatus@CCBRoleState@@QAEHH@Z",
+      "va": "0x004fa540",
+      "json": "data/annotations/structs/CCBRoleState.json",
+      "field": "sig_model.params",
+      "current": "1 个参数（roleIdx）",
+      "suggested": "补3个 int 参数（ret 0x10=4参）",
+      "evidence": "#732；原 RET c2 10 00",
+      "ready": true,
+      "status": "ready"
+    },
+    {
+      "class": "CCBSystem",
+      "symbol": "?GetCmdData@CCBSystem@@QAEPADH@Z",
+      "va": "0x004db750",
+      "json": "data/annotations/structs/CCBSystem.json",
+      "field": "sig_model.params",
+      "current": "1 个参数（idx）",
+      "suggested": "补3个 int 参数（ret 0x10=4参）",
+      "evidence": "#732；原 RET c2 10 00",
+      "ready": true,
+      "status": "ready"
+    },
+    {
+      "class": "CCBStageCam",
+      "symbol": "?LerpToTarget@CCBStageCam@@QAEDXZ",
+      "va": "0x004e7b50",
+      "json": "data/annotations/structs/CCBStageCam.json",
+      "field": "m_Task[13].fp[1]/fp[2]",
+      "current": "0x1f74 键不存在",
+      "suggested": "用真实成员路径；编译整体 +8",
+      "evidence": "#732；无 0x1f74 键",
+      "ready": false,
+      "status": "blocked_layout"
+    }
+  ],
+  "annotation_ready": 7,
+  "annotation_blocked_layout": 6
+}

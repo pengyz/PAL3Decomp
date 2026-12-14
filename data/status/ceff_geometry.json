@@ -1,0 +1,167 @@
+{
+  "generated_at": "2026-12-14T21:20:00+08:00",
+  "source": "data/annotations/structs",
+  "rows": [
+    {
+      "name": "GameObject",
+      "ann_size": 4,
+      "bases": "Object@0",
+      "base_size": null,
+      "idb_size": null,
+      "pdb_size": null,
+      "candidate_size": 60,
+      "candidate_boundary": "Object 0x0..0x38 (56B) / own 0x38..0x3C (4B)",
+      "conclusion": "C 证据不足",
+      "evidence": [
+        "data/annotations/structs/GameObject.json:3 binary_size=4（_size_note=“几何最小界/根 vptr 位”，不是完整对象尺寸）",
+        "data/annotations/structs/GameObject.json:25 bases=[Object@0]（仅 vtable slot2=0x4af760 指纹；_vtables_removed 明确 0x56A9C0=Role 主表，GameObject 原生表被唯一派生 override 合并）",
+        "当前树无 pal3/src/Misc/GameObject.h；全仓 grep “class GameObject” 0 命中（仅 data/pal3/GameObject 无头）",
+        "Role ctor 0x00411900：0x00411965 mov [esi],0x56a9cc（Role vtable）、0x00411972 mov [esi+0x38],0x56a9c0：0x56A9C0 是 Role 主表，Role ctor 在 +0x38 写它 ⇒ +0x38 是承载该主表的次基/子对象，具体类待 UDT 读回；PalScriptWaitObj 的 vtable 是 0x56AFA4；0x56a9c0 不是 GameObject ctor 体",
+        "GameObject 注解 ctor 0x0056A9C0 是 .rdata vtable/写表地址，不是代码入口",
+        "PDB 无 GameObject；Object PDB size=56（参考）",
+        "全二进制未找到 GameObject 的 operator new 立即数（0x3c/60）或派生 ctor 写 [this+0x38..0x3b] 的指令"
+      ],
+      "missing": [
+        "GameObject 的 operator new(60) 调用点，或派生 ctor 对 [this+0x38..0x3b] 的写指令",
+        "Object 基类子对象真实尺寸的二进制直证（当前仅 PDB=56）"
+      ],
+      "expected": [
+        "GameObject::GameObject 0x0056A9C0（注解 ctor，地址为 .rdata/表）",
+        "Object 方法 0x00411B80/0x00411BB0（identity）"
+      ],
+      "probe_checks": [
+        {
+          "instruction": "0x00411972 mov DWORD PTR [esi+0x38],0x56a9c0",
+          "pointer_type": "this+0x38 vptr write（承载 Role 主表 0x56A9C0 的次基/子对象，具体类待 UDT 读回）",
+          "first_disp": "0x38",
+          "first_val": "0x56a9c0",
+          "source": "Role ctor 0x00411900",
+          "result": "miss（目标不是 GameObject；0x56A9C0=Role 主表被合并，GameObject 4B vptr-only 根基类）"
+        },
+        {
+          "instruction": "0x00411965 mov DWORD PTR [esi],0x56a9cc",
+          "pointer_type": "this+0 vptr write（Role 自身）",
+          "first_disp": "0x0",
+          "first_val": "0x56a9cc",
+          "source": "Role ctor 0x00411900",
+          "result": "miss（非 GameObject）"
+        }
+      ]
+    },
+    {
+      "name": "CEffTime",
+      "ann_size": 4,
+      "bases": "CTaskTpl_tagEffTaskParam_CEffTime@0",
+      "base_size": null,
+      "idb_size": null,
+      "pdb_size": 48,
+      "candidate_size": 48,
+      "candidate_boundary": "PDB: CEffObj 0x0..0xC (12B) / CTaskTpl 0xC..0x30 (36B)",
+      "conclusion": "C 证据不足",
+      "evidence": [
+        "data/annotations/structs/CEffTime.json:5 binary_size=4（note=estimated for IDB compat；name_source_note 明确 mangled @CEffTime@@ 零命中，疑 gap-fill 名噪声）",
+        "pal3/src/Misc/CTaskTpl_tagEffTaskParam_CEffTime.h:7 仅 class CEffTime 前向声明；当前树无 pal3/src/Misc/CEffTime.h",
+        "PDB PAL3A CEffTime union size=48，bases CEffObj@0/12B + CTaskTpl@12/36B",
+        "IDA PAL3 无该类条目；全解压/raw 未见该类 ctor/operator new",
+        "PDB CEffTime::CEffTime 在 PAL3A 地址域，PAL3 镜像无对应入口"
+      ],
+      "missing": [
+        "PAL3 镜像内该类 ctor 入口或 operator new(48) 调用点",
+        "CEffObj@0 与 CTaskTpl@12 基类子对象边界的写/取址指令"
+      ],
+      "expected": [
+        "PDB 参考 CEffTime::Init 0x00609DFA",
+        "PDB 参考 CEffTime::Render 0x00609E8B"
+      ],
+      "probe_checks": [
+        {
+          "instruction": "N/A",
+          "pointer_type": "无命中（全量 decomp/raw 未发现该类操作数写）",
+          "first_disp": "N/A",
+          "first_val": "N/A",
+          "source": "全量 decomp + _disasm_cache 扫描",
+          "result": "miss（CEffTime 无 ctor/基类写指令；仅 PDB 参考）"
+        }
+      ]
+    },
+    {
+      "name": "CEffTemplate",
+      "ann_size": 4,
+      "bases": "CTaskTpl_tagEffTaskParam_CEffTemplate@0",
+      "base_size": null,
+      "idb_size": null,
+      "pdb_size": 48,
+      "candidate_size": 48,
+      "candidate_boundary": "PDB: CEffObj 0x0..0xC (12B) / CTaskTpl 0xC..0x30 (36B)",
+      "conclusion": "C 证据不足",
+      "evidence": [
+        "data/annotations/structs/CEffTemplate.json:5 binary_size=4（note=estimated for IDB compat；name_source_note 明确 mangled @CEffTemplate@@ 零命中，疑 gap-fill 名噪声）",
+        "pal3/src/Misc/CTaskTpl_tagEffTaskParam_CEffTemplate.h:7 仅 class CEffTemplate 前向声明；当前树无 pal3/src/Misc/CEffTemplate.h",
+        "PDB PAL3A CEffTemplate union size=48，bases CEffObj@0/12B + CTaskTpl@12/36B",
+        "IDA PAL3 无该类条目；全解压/raw 未见该类 ctor/operator new",
+        "PDB CEffTemplate::CEffTemplate 在 PAL3A 地址域，PAL3 镜像无对应入口"
+      ],
+      "missing": [
+        "PAL3 镜像内该类 ctor 入口或 operator new(48) 调用点",
+        "CEffObj@0 与 CTaskTpl@12 基类子对象边界的写/取址指令"
+      ],
+      "expected": [
+        "PDB 参考 CEffTemplate::Init 0x00607DC6",
+        "PDB 参考 CEffTemplate::Render 0x00607E6C"
+      ],
+      "probe_checks": [
+        {
+          "instruction": "N/A",
+          "pointer_type": "无命中（全量 decomp/raw 未发现该类操作数写）",
+          "first_disp": "N/A",
+          "first_val": "N/A",
+          "source": "全量 decomp + _disasm_cache 扫描",
+          "result": "miss（CEffTemplate 无 ctor/基类写指令；仅 PDB 参考）"
+        }
+      ]
+    },
+    {
+      "name": "CEffCamera",
+      "ann_size": 4,
+      "bases": "CTaskTpl_tagEffTaskParam_CEffCamera@0",
+      "base_size": null,
+      "idb_size": null,
+      "pdb_size": 48,
+      "candidate_size": 48,
+      "candidate_boundary": "PDB: CEffObj 0x0..0xC (12B) / CTaskTpl 0xC..0x30 (36B)",
+      "conclusion": "C 证据不足",
+      "evidence": [
+        "data/annotations/structs/CEffCamera.json:5 binary_size=4（note=estimated for IDB compat；name_source_note 明确 mangled @CEffCamera@@ 零命中，疑 gap-fill 名噪声）",
+        "pal3/src/Misc/CTaskTpl_tagEffTaskParam_CEffCamera.h:7 仅 class CEffCamera 前向声明；当前树无 pal3/src/Misc/CEffCamera.h",
+        "PDB PAL3A CEffCamera union size=48，bases CEffObj@0/12B + CTaskTpl@12/36B",
+        "IDA PAL3 无该类条目；全解压/raw 未见该类 ctor/operator new",
+        "PDB CEffCamera::CEffCamera 在 PAL3A 地址域，PAL3 镜像无对应入口"
+      ],
+      "missing": [
+        "PAL3 镜像内该类 ctor 入口或 operator new(48) 调用点",
+        "CEffObj@0 与 CTaskTpl@12 基类子对象边界的写/取址指令"
+      ],
+      "expected": [
+        "PDB 参考 CEffCamera::Init 0x005D585A",
+        "PDB 参考 CEffCamera::Render 0x005D58F0"
+      ],
+      "probe_checks": [
+        {
+          "instruction": "N/A",
+          "pointer_type": "无命中（全量 decomp/raw 未发现该类操作数写）",
+          "first_disp": "N/A",
+          "first_val": "N/A",
+          "source": "全量 decomp + _disasm_cache 扫描",
+          "result": "miss（CEffCamera 无 ctor/基类写指令；仅 PDB 参考）"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "population": 4,
+    "conclusion_A": 0,
+    "conclusion_B": 0,
+    "conclusion_C": 4,
+    "note": "4 类均无可执行的 operator new/ctor 直属二进制证据；CEff* 仅有 PDB PAL3A 参考，GameObject 仅有注解/PDB 参考/表指纹"
+  }
+}

@@ -1,0 +1,1240 @@
+{
+ "generated_at": "2026-12-13T14:13:18.542591+00:00",
+ "source": "data/status/s4_diff_detail.json units（mtime 2026-12-13 21:26:07）；排序 = n_diff 升序，符号同序",
+ "baseline": "data/status/s4_baseline.json partial=2715，diff_detail=2708；7 条 partial 未进 detail，原因未核，按 detail 人口 2708 报",
+ "population": 2708,
+ "selected": 40,
+ "selection": "all n_diff=1 (23) + first 17 n_diff=2；不挑函数",
+ "rows": [
+  {
+   "i": 1,
+   "file": "pal3/src/Misc/gbBinkVideo.cpp",
+   "symbol": "?AudioFadeOut@gbBinkVideo@@QAEXXZ",
+   "name": "gbBinkVideo::AudioFadeOut(void)",
+   "va": "0x0053ea60",
+   "size": 30,
+   "compiled_len": 30,
+   "n_diff": 1,
+   "diffs": [
+    5
+   ],
+   "diff_items": [
+    {
+     "offset": 5,
+     "orig_hex": "76 16 8b 41",
+     "comp_hex": "74 16 8b 41",
+     "orig_ins": "jbe 0x53ea7d",
+     "comp_ins": "je 0x1d"
+    }
+   ],
+   "diff_type": "比较符",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "signed_jcc",
+   "status": "partial"
+  },
+  {
+   "i": 2,
+   "file": "pal3/src/Combat/CCBSystem.cpp",
+   "symbol": "?Cleanup@CCBSystem@@QAEHPAXD@Z",
+   "name": "CCBSystem::Cleanup(void *,char)",
+   "va": "0x00515df0",
+   "size": 30,
+   "compiled_len": 30,
+   "n_diff": 1,
+   "diffs": [
+    28
+   ],
+   "diff_items": [
+    {
+     "offset": 28,
+     "orig_hex": "04 00 90 90",
+     "comp_hex": "<缺>",
+     "orig_ins": "ret 4",
+     "comp_ins": "(缺)"
+    }
+   ],
+   "diff_type": "结构差异",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "codegen_tail_or_ret",
+   "status": "partial"
+  },
+  {
+   "i": 3,
+   "file": "pal3/src/Misc/Array.cpp",
+   "symbol": "?Copy@Array@@SAPAXPAX@Z",
+   "name": "Array::Copy(void *)",
+   "va": "0x00411240",
+   "size": 29,
+   "compiled_len": 29,
+   "n_diff": 1,
+   "diffs": [
+    11
+   ],
+   "diff_items": [
+    {
+     "offset": 11,
+     "orig_hex": "08 8b 11 89",
+     "comp_hex": "04 8b 11 89",
+     "orig_ins": "mov ecx, dword ptr [esp + 8]",
+     "comp_ins": "mov ecx, dword ptr [esp + 4]"
+    }
+   ],
+   "diff_type": "调用形",
+   "type_note": "",
+   "fix_layer": "annotation",
+   "fix_detail": "structs/Array.json methods[\"0x00411240\"].sig_model.params（补第二参，让编译器读 [esp+8]，不要改成 [esp+4]）",
+   "status": "partial"
+  },
+  {
+   "i": 4,
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?CopyIfValid@Actor@@QAEPADPAD0PBX@Z",
+   "name": "Actor::CopyIfValid(char *,char *,void const *)",
+   "va": "0x0053afe0",
+   "size": 48,
+   "compiled_len": 48,
+   "n_diff": 1,
+   "diffs": [
+    6
+   ],
+   "diff_items": [
+    {
+     "offset": 6,
+     "orig_hex": "76 25 53 8b",
+     "comp_hex": "74 25 53 8b",
+     "orig_ins": "jbe 0x53b00d",
+     "comp_ins": "je 0x2d"
+    }
+   ],
+   "diff_type": "比较符",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "signed_jcc",
+   "status": "partial"
+  },
+  {
+   "i": 5,
+   "file": "pal3/src/Combat/CCBStage.cpp",
+   "symbol": "?CreatePreview@CCBStage@@SAXM@Z",
+   "name": "CCBStage::CreatePreview(float)",
+   "va": "0x004e05b0",
+   "size": 145,
+   "compiled_len": 145,
+   "n_diff": 1,
+   "diffs": [
+    70
+   ],
+   "diff_items": [
+    {
+     "offset": 70,
+     "orig_hex": "d8 0d f8 95",
+     "comp_hex": "dc 0d",
+     "orig_ins": "fmul dword ptr [0x17a95f8]",
+     "comp_ins": "(未反汇编)"
+    }
+   ],
+   "diff_type": "其它",
+   "type_note": "FPU 操作码 fmul vs fsub",
+   "fix_layer": "generator",
+   "fix_detail": "fpu_opcode",
+   "status": "partial"
+  },
+  {
+   "i": 6,
+   "file": "pal3/src/Effect/C2DSpark.cpp",
+   "symbol": "?CreateTrack@C2DSpark@@QAEXHH@Z",
+   "name": "C2DSpark::CreateTrack(int,int)",
+   "va": "0x004d5f20",
+   "size": 23,
+   "compiled_len": 23,
+   "n_diff": 1,
+   "diffs": [
+    21
+   ],
+   "diff_items": [
+    {
+     "offset": 21,
+     "orig_hex": "04 00 90 90",
+     "comp_hex": "08 00",
+     "orig_ins": "ret 4",
+     "comp_ins": "ret 8"
+    }
+   ],
+   "diff_type": "结构差异",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "codegen_tail_or_ret",
+   "status": "partial"
+  },
+  {
+   "i": 7,
+   "file": "pal3/src/GameBase/Config.cpp",
+   "symbol": "?FormatSectionPath@Config@@QAEXPAD0@Z",
+   "name": "Config::FormatSectionPath(char *,char *)",
+   "va": "0x0042fdc0",
+   "size": 27,
+   "compiled_len": 27,
+   "n_diff": 1,
+   "diffs": [
+    25
+   ],
+   "diff_items": [
+    {
+     "offset": 25,
+     "orig_hex": "04 00 90 90",
+     "comp_hex": "08 00",
+     "orig_ins": "ret 4",
+     "comp_ins": "ret 8"
+    }
+   ],
+   "diff_type": "结构差异",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "codegen_tail_or_ret",
+   "status": "partial"
+  },
+  {
+   "i": 8,
+   "file": "pal3/src/Combat/CCBStage.cpp",
+   "symbol": "?GetActiveTaskCount@CCBStage@@QAEHXZ",
+   "name": "CCBStage::GetActiveTaskCount(void)",
+   "va": "0x004d1ef0",
+   "size": 52,
+   "compiled_len": 52,
+   "n_diff": 1,
+   "diffs": [
+    24
+   ],
+   "diff_items": [
+    {
+     "offset": 24,
+     "orig_hex": "32 04 8b 71",
+     "comp_hex": "16 04 8b 71",
+     "orig_ins": "mov byte ptr [edx + esi + 4], bl",
+     "comp_ins": "mov byte ptr [esi + edx + 4], bl"
+    }
+   ],
+   "diff_type": "立即数",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "immediate_operand",
+   "status": "partial"
+  },
+  {
+   "i": 9,
+   "file": "pal3/src/Role/RoleSystem.cpp",
+   "symbol": "?GetFontColor@RoleSystem@@QAEIU_iobuf@@@Z",
+   "name": "RoleSystem::GetFontColor(int)",
+   "va": "0x00421f20",
+   "size": 67,
+   "compiled_len": 67,
+   "n_diff": 1,
+   "diffs": [
+    65
+   ],
+   "diff_items": [
+    {
+     "offset": 65,
+     "orig_hex": "04 00 90 90",
+     "comp_hex": "<缺>",
+     "orig_ins": "ret 4",
+     "comp_ins": "(缺)"
+    }
+   ],
+   "diff_type": "结构差异",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "codegen_tail_or_ret",
+   "status": "partial"
+  },
+  {
+   "i": 10,
+   "file": "pal3/src/Misc/RoleStatePanel.cpp",
+   "symbol": "?GetSelected@RoleStatePanel@@QAEHXZ",
+   "name": "RoleStatePanel::GetSelected(void)",
+   "va": "0x004a4890",
+   "size": 32,
+   "compiled_len": 32,
+   "n_diff": 1,
+   "diffs": [
+    11
+   ],
+   "diff_items": [
+    {
+     "offset": 11,
+     "orig_hex": "0a 69 01 00",
+     "comp_hex": "11 69 01 00",
+     "orig_ins": "mov bl, byte ptr [edx + ecx + 0x169]",
+     "comp_ins": "mov bl, byte ptr [ecx + edx + 0x169]"
+    }
+   ],
+   "diff_type": "寄存器序",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "sib_base_index_swap",
+   "status": "partial"
+  },
+  {
+   "i": 11,
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?Method_DB10@Actor@@QAEXH@Z",
+   "name": "Actor::Method_DB10(int)",
+   "va": "0x0053db10",
+   "size": 10,
+   "compiled_len": 10,
+   "n_diff": 1,
+   "diffs": [
+    5
+   ],
+   "diff_items": [
+    {
+     "offset": 5,
+     "orig_hex": "e9 d6 f8 ff",
+     "comp_hex": "e8 00 00 00",
+     "orig_ins": "jmp 0x53d3f0",
+     "comp_ins": "call 0xa"
+    }
+   ],
+   "diff_type": "调用形",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "tail_call_or_import",
+   "status": "partial"
+  },
+  {
+   "i": 12,
+   "file": "pal3/src/Misc/RoleCameraCtrl.cpp",
+   "symbol": "?OnMessage@RoleCameraCtrl@@UAEHHIH@Z",
+   "name": "RoleCameraCtrl::OnMessage(int,uint,int)",
+   "va": "0x00450c60",
+   "size": 40,
+   "compiled_len": 40,
+   "n_diff": 1,
+   "diffs": [
+    12
+   ],
+   "diff_items": [
+    {
+     "offset": 12,
+     "orig_hex": "81 08 01 00",
+     "comp_hex": "05 00 00 00",
+     "orig_ins": "mov dword ptr [ecx + 0x108], 0",
+     "comp_ins": "mov dword ptr [0], 0"
+    }
+   ],
+   "diff_type": "结构差异",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "codegen_tail_or_ret",
+   "status": "partial"
+  },
+  {
+   "i": 13,
+   "file": "pal3/src/Script/PalScriptMgr.cpp",
+   "symbol": "?OpenSCE@PalScriptMgr@@QAEXXZ",
+   "name": "PalScriptMgr::OpenSCE(void)",
+   "va": "0x00431eb0",
+   "size": 10,
+   "compiled_len": 10,
+   "n_diff": 1,
+   "diffs": [
+    5
+   ],
+   "diff_items": [
+    {
+     "offset": 5,
+     "orig_hex": "e9 16 00 00",
+     "comp_hex": "68 00 00 00",
+     "orig_ins": "jmp 0x431ed0",
+     "comp_ins": "push 0"
+    }
+   ],
+   "diff_type": "调用形",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "tail_call_or_import",
+   "status": "partial"
+  },
+  {
+   "i": 14,
+   "file": "pal3/src/Script/ScriptSystem.cpp",
+   "symbol": "?PassThrough@ScriptSystem@@QAEHGHH@Z",
+   "name": "ScriptSystem::PassThrough(ushort,int,int)",
+   "va": "0x0040cbd0",
+   "size": 36,
+   "compiled_len": 36,
+   "n_diff": 1,
+   "diffs": [
+    35
+   ],
+   "diff_items": [
+    {
+     "offset": 35,
+     "orig_hex": "c3 90 90 90",
+     "comp_hex": "c2",
+     "orig_ins": "ret",
+     "comp_ins": "(未反汇编)"
+    }
+   ],
+   "diff_type": "结构差异",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "codegen_tail_or_ret",
+   "status": "partial"
+  },
+  {
+   "i": 15,
+   "file": "pal3/src/Combat/CCBSystem.cpp",
+   "symbol": "?ProcAI@CCBSystem@@QAEXM@Z",
+   "name": "CCBSystem::ProcAI(float)",
+   "va": "0x00513600",
+   "size": 154,
+   "compiled_len": 154,
+   "n_diff": 1,
+   "diffs": [
+    20
+   ],
+   "diff_items": [
+    {
+     "offset": 20,
+     "orig_hex": "4c 01 00 00",
+     "comp_hex": "50 01 00 00",
+     "orig_ins": "mov dword ptr [ecx + 0x14c], edx",
+     "comp_ins": "mov dword ptr [ecx + 0x150], edx"
+    }
+   ],
+   "diff_type": "偏移",
+   "type_note": "",
+   "fix_layer": "unfixable",
+   "fix_detail": "0x14c 属 [CCBSystem+0x20] 所指对象，不在 CCBSystem；目标类未定，不能按 CCBSystem 字段修",
+   "status": "partial"
+  },
+  {
+   "i": 16,
+   "file": "pal3/src/Combat/CCBSystem.cpp",
+   "symbol": "?ProcCoAttack@CCBSystem@@QAEHPAXD@Z",
+   "name": "CCBSystem::ProcCoAttack(void *,char)",
+   "va": "0x00512d40",
+   "size": 30,
+   "compiled_len": 30,
+   "n_diff": 1,
+   "diffs": [
+    28
+   ],
+   "diff_items": [
+    {
+     "offset": 28,
+     "orig_hex": "04 00 90 90",
+     "comp_hex": "<缺>",
+     "orig_ins": "ret 4",
+     "comp_ins": "(缺)"
+    }
+   ],
+   "diff_type": "结构差异",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "codegen_tail_or_ret",
+   "status": "partial"
+  },
+  {
+   "i": 17,
+   "file": "pal3/src/GameBase/Config.cpp",
+   "symbol": "?ReadINIInt@Config@@QAEHPAD0@Z",
+   "name": "Config::ReadINIInt(char *,char *)",
+   "va": "0x0042fda0",
+   "size": 18,
+   "compiled_len": 18,
+   "n_diff": 1,
+   "diffs": [
+    17
+   ],
+   "diff_items": [
+    {
+     "offset": 17,
+     "orig_hex": "c3 90 90 90",
+     "comp_hex": "c2",
+     "orig_ins": "ret",
+     "comp_ins": "(未反汇编)"
+    }
+   ],
+   "diff_type": "结构差异",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "codegen_tail_or_ret",
+   "status": "partial"
+  },
+  {
+   "i": 18,
+   "file": "pal3/src/Combat/CCBStageScene.cpp",
+   "symbol": "?SaveRolePos@CCBStageScene@@QAE_NXZ",
+   "name": "CCBStageScene::SaveRolePos(void)",
+   "va": "0x00511c90",
+   "size": 5,
+   "compiled_len": 5,
+   "n_diff": 1,
+   "diffs": [
+    0
+   ],
+   "diff_items": [
+    {
+     "offset": 0,
+     "orig_hex": "e9 0b 00 00",
+     "comp_hex": "e8 00 00 00",
+     "orig_ins": "jmp 0x511ca0",
+     "comp_ins": "call 5"
+    }
+   ],
+   "diff_type": "调用形",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "tail_call_or_import",
+   "status": "partial"
+  },
+  {
+   "i": 19,
+   "file": "pal3/src/Role/RoleSystem.cpp",
+   "symbol": "?ScaleValue@RoleSystem@@QAEHHPAH0@Z",
+   "name": "RoleSystem::ScaleValue(int,int *,int *)",
+   "va": "0x00532960",
+   "size": 49,
+   "compiled_len": 49,
+   "n_diff": 1,
+   "diffs": [
+    48
+   ],
+   "diff_items": [
+    {
+     "offset": 48,
+     "orig_hex": "c3 90 90 90",
+     "comp_hex": "<缺>",
+     "orig_ins": "ret",
+     "comp_ins": "(缺)"
+    }
+   ],
+   "diff_type": "结构差异",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "codegen_tail_or_ret",
+   "status": "partial"
+  },
+  {
+   "i": 20,
+   "file": "pal3/src/Combat/CCBStage.cpp",
+   "symbol": "?SetAlive@CCBStage@@QAEX_N@Z",
+   "name": "CCBStage::SetAlive(bool)",
+   "va": "0x00509130",
+   "size": 5,
+   "compiled_len": 5,
+   "n_diff": 1,
+   "diffs": [
+    0
+   ],
+   "diff_items": [
+    {
+     "offset": 0,
+     "orig_hex": "e9 0b 00 00",
+     "comp_hex": "e8 00 00 00",
+     "orig_ins": "jmp 0x509140",
+     "comp_ins": "call 5"
+    }
+   ],
+   "diff_type": "调用形",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "tail_call_or_import",
+   "status": "partial"
+  },
+  {
+   "i": 21,
+   "file": "pal3/src/Effect/CEffect.cpp",
+   "symbol": "?SetRenderParam@CEffect@@QAEHH@Z",
+   "name": "CEffect::SetRenderParam(int)",
+   "va": "0x004bb190",
+   "size": 103,
+   "compiled_len": 103,
+   "n_diff": 1,
+   "diffs": [
+    51
+   ],
+   "diff_items": [
+    {
+     "offset": 51,
+     "orig_hex": "7c e7 8b 86",
+     "comp_hex": "72 e7 8b 86",
+     "orig_ins": "jl 0x4bb1ac",
+     "comp_ins": "jb 0x1c"
+    }
+   ],
+   "diff_type": "比较符",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "signed_jcc",
+   "status": "partial"
+  },
+  {
+   "i": 22,
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?SetVideoRegions@Actor@@QAEXHIH@Z",
+   "name": "Actor::SetVideoRegions(int,uint,int)",
+   "va": "0x0053af70",
+   "size": 44,
+   "compiled_len": 44,
+   "n_diff": 1,
+   "diffs": [
+    7
+   ],
+   "diff_items": [
+    {
+     "offset": 7,
+     "orig_hex": "76 1f 53 8b",
+     "comp_hex": "74 1f 53 8b",
+     "orig_ins": "jbe 0x53af98",
+     "comp_ins": "je 0x28"
+    }
+   ],
+   "diff_type": "比较符",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "signed_jcc",
+   "status": "partial"
+  },
+  {
+   "i": 23,
+   "file": "pal3/src/Misc/PalScriptIdleObj.cpp",
+   "symbol": "?UpdateWait@PalScriptIdleObj@@QAEHPBXI@Z",
+   "name": "PalScriptIdleObj::UpdateWait(void const *,uint)",
+   "va": "0x00453c00",
+   "size": 156,
+   "compiled_len": 156,
+   "n_diff": 1,
+   "diffs": [
+    149
+   ],
+   "diff_items": [
+    {
+     "offset": 149,
+     "orig_hex": "0b 00 5d 5b",
+     "comp_hex": "19 00 5d 5b",
+     "orig_ins": "mov byte ptr [ebx + ecx], 0",
+     "comp_ins": "mov byte ptr [ecx + ebx], 0"
+    }
+   ],
+   "diff_type": "寄存器序",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "sib_base_index_swap",
+   "status": "partial"
+  },
+  {
+   "i": 24,
+   "file": "pal3/src/Role/Object3D.cpp",
+   "symbol": "??0Object3D@@QAE@XZ",
+   "name": "Object3D::Object3D(void)",
+   "va": "0x0047cb70",
+   "size": 17,
+   "compiled_len": 17,
+   "n_diff": 2,
+   "diffs": [
+    15,
+    16
+   ],
+   "diff_items": [
+    {
+     "offset": 15,
+     "orig_hex": "5e c3 90 90",
+     "comp_hex": "8b c6",
+     "orig_ins": "pop esi",
+     "comp_ins": "mov eax, esi"
+    },
+    {
+     "offset": 16,
+     "orig_hex": "c3 90 90 90",
+     "comp_hex": "c6",
+     "orig_ins": "ret",
+     "comp_ins": "mov eax, esi"
+    }
+   ],
+   "diff_type": "结构差异",
+   "type_note": "",
+   "fix_layer": "unfixable",
+   "fix_detail": "原函数 pop esi; ret 返回 esi；编译体 mov eax,esi；返回值/调用方约定，非字段可修",
+   "status": "partial"
+  },
+  {
+   "i": 25,
+   "file": "pal3/src/UI/UILBColumn.cpp",
+   "symbol": "??1UILBColumn@@QAE@XZ",
+   "name": "UILBColumn::~UILBColumn(void)",
+   "va": "0x0043dcb0",
+   "size": 5,
+   "compiled_len": 5,
+   "n_diff": 2,
+   "diffs": [
+    0,
+    1
+   ],
+   "diff_items": [
+    {
+     "offset": 0,
+     "orig_hex": "e9 0b 00 00",
+     "comp_hex": "c7 05 00 00",
+     "orig_ins": "jmp 0x43dcc0",
+     "comp_ins": "(未反汇编)"
+    },
+    {
+     "offset": 1,
+     "orig_hex": "0b 00 00 00",
+     "comp_hex": "05 00 00 00",
+     "orig_ins": "jmp 0x43dcc0",
+     "comp_ins": "(未反汇编)"
+    }
+   ],
+   "diff_type": "结构差异",
+   "type_note": "",
+   "fix_layer": "unfixable",
+   "fix_detail": "原 jmp 0x43dcc0；编译体 mov ds:0,0x41c00000；目标/体不匹配，ICF/错误折叠",
+   "status": "partial"
+  },
+  {
+   "i": 26,
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?CleanupStatic@Actor@@QAEXH@Z",
+   "name": "Actor::CleanupStatic(int)",
+   "va": "0x004b7260",
+   "size": 10,
+   "compiled_len": 10,
+   "n_diff": 2,
+   "diffs": [
+    0,
+    5
+   ],
+   "diff_items": [
+    {
+     "offset": 0,
+     "orig_hex": "b9 70 6f de",
+     "comp_hex": "68 00 00 00",
+     "orig_ins": "mov ecx, 0xde6f70",
+     "comp_ins": "push 0"
+    },
+    {
+     "offset": 5,
+     "orig_hex": "e9 46 fe ff",
+     "comp_hex": "e8 00 00 00",
+     "orig_ins": "jmp 0x4b70b0",
+     "comp_ins": "call 0xa"
+    }
+   ],
+   "diff_type": "结构差异",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "codegen_tail_or_ret",
+   "status": "partial"
+  },
+  {
+   "i": 27,
+   "file": "pal3/src/Script/PalScript.cpp",
+   "symbol": "?ClearFloatParams@PalScript@@QAEXXZ",
+   "name": "PalScript::ClearFloatParams(void)",
+   "va": "0x004381b0",
+   "size": 37,
+   "compiled_len": 32,
+   "n_diff": 2,
+   "diffs": [
+    30,
+    31
+   ],
+   "diff_items": [
+    {
+     "offset": 30,
+     "orig_hex": "c7 01 c0 a9",
+     "comp_hex": "c3 90",
+     "orig_ins": "mov dword ptr [ecx], 0x56a9c0",
+     "comp_ins": "ret"
+    },
+    {
+     "offset": 31,
+     "orig_hex": "01 c0 a9 56",
+     "comp_hex": "90",
+     "orig_ins": "mov dword ptr [ecx], 0x56a9c0",
+     "comp_ins": "nop"
+    }
+   ],
+   "diff_type": "结构差异",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "codegen_tail_or_ret",
+   "status": "partial"
+  },
+  {
+   "i": 28,
+   "file": "pal3/src/Misc/UIParticle.cpp",
+   "symbol": "?CountActiveParticles@UIParticle@@QAEPAHPAH@Z",
+   "name": "UIParticle::CountActiveParticles(int *)",
+   "va": "0x00529400",
+   "size": 62,
+   "compiled_len": 62,
+   "n_diff": 2,
+   "diffs": [
+    57,
+    61
+   ],
+   "diff_items": [
+    {
+     "offset": 57,
+     "orig_hex": "7c df 5f 5e",
+     "comp_hex": "<缺>",
+     "orig_ins": "jl 0x52941a",
+     "comp_ins": "(缺)"
+    },
+    {
+     "offset": 61,
+     "orig_hex": "c3 90 90 8b",
+     "comp_hex": "<缺>",
+     "orig_ins": "ret",
+     "comp_ins": "(缺)"
+    }
+   ],
+   "diff_type": "结构差异",
+   "type_note": "",
+   "fix_layer": "unfixable",
+   "fix_detail": "原 jl/ret 尾部；编译体缺尾（compiled_len<size）；输出短于原函数",
+   "status": "partial"
+  },
+  {
+   "i": 29,
+   "file": "pal3/src/Effect/CEffMgr.cpp",
+   "symbol": "?Create@CEffMgr@@QAEPAV1@HHH@Z",
+   "name": "CEffMgr::Create(int,int,int)",
+   "va": "0x004cda10",
+   "size": 196,
+   "compiled_len": 196,
+   "n_diff": 2,
+   "diffs": [
+    134,
+    145
+   ],
+   "diff_items": [
+    {
+     "offset": 134,
+     "orig_hex": "16 89 46 14",
+     "comp_hex": "0e 89 46 14",
+     "orig_ins": "mov edx, dword ptr [esi]",
+     "comp_ins": "mov ecx, dword ptr [esi]"
+    },
+    {
+     "offset": 145,
+     "orig_hex": "8a c8 00 00",
+     "comp_hex": "89 c8 00 00",
+     "orig_ins": "mov ecx, dword ptr [edx + 0xc8]",
+     "comp_ins": "mov ecx, dword ptr [ecx + 0xc8]"
+    }
+   ],
+   "diff_type": "寄存器序",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "reg_alloc_order",
+   "status": "partial"
+  },
+  {
+   "i": 30,
+   "file": "pal3/src/Effect/CEffectSystem.cpp",
+   "symbol": "?DestroyEffects@CEffectSystem@@QAEXXZ",
+   "name": "CEffectSystem::DestroyEffects(void)",
+   "va": "0x004c5840",
+   "size": 5,
+   "compiled_len": 5,
+   "n_diff": 2,
+   "diffs": [
+    0,
+    1
+   ],
+   "diff_items": [
+    {
+     "offset": 0,
+     "orig_hex": "e9 cb 00 00",
+     "comp_hex": "51 e8 00 00",
+     "orig_ins": "jmp 0x4c5910",
+     "comp_ins": "push ecx"
+    },
+    {
+     "offset": 1,
+     "orig_hex": "cb 00 00 00",
+     "comp_hex": "e8 00 00 00",
+     "orig_ins": "jmp 0x4c5910",
+     "comp_ins": "(未反汇编)"
+    }
+   ],
+   "diff_type": "调用形",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "tail_call_or_import",
+   "status": "partial"
+  },
+  {
+   "i": 31,
+   "file": "pal3/src/Render/RenderTarget3.cpp",
+   "symbol": "?EndSceneGraph@RenderTarget3@@QAEXXZ",
+   "name": "RenderTarget3::EndSceneGraph(void)",
+   "va": "0x004b67b0",
+   "size": 47,
+   "compiled_len": 47,
+   "n_diff": 2,
+   "diffs": [
+    41,
+    46
+   ],
+   "diff_items": [
+    {
+     "offset": 41,
+     "orig_hex": "ff 25 88 a5",
+     "comp_hex": "e9 00 00 00",
+     "orig_ins": "jmp dword ptr [0x56a588]",
+     "comp_ins": "jmp 0x2e"
+    },
+    {
+     "offset": 46,
+     "orig_hex": "00 90 51 8b",
+     "comp_hex": "90",
+     "orig_ins": "jmp dword ptr [0x56a588]",
+     "comp_ins": "nop"
+    }
+   ],
+   "diff_type": "调用形",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "tail_call_or_import",
+   "status": "partial"
+  },
+  {
+   "i": 32,
+   "file": "pal3/src/Data/PAL_GDB.cpp",
+   "symbol": "?GDB_LoadFile@PAL_GDB@@QAE_NXZ",
+   "name": "PAL_GDB::GDB_LoadFile(void)",
+   "va": "0x00479040",
+   "size": 7,
+   "compiled_len": 7,
+   "n_diff": 2,
+   "diffs": [
+    1,
+    6
+   ],
+   "diff_items": [
+    {
+     "offset": 1,
+     "orig_hex": "81 84 00 00",
+     "comp_hex": "91 84 00 00",
+     "orig_ins": "mov eax, dword ptr [ecx + 0x84]",
+     "comp_ins": "mov edx, dword ptr [ecx + 0x84]"
+    },
+    {
+     "offset": 6,
+     "orig_hex": "c3 90 90 90",
+     "comp_hex": "33",
+     "orig_ins": "ret",
+     "comp_ins": "(未反汇编)"
+    }
+   ],
+   "diff_type": "其它",
+   "type_note": "操作码/返回都不同",
+   "fix_layer": "unfixable",
+   "fix_detail": "原 81 84…+ret；编译 91 84…+xor eax,eax；操作码/返回均不同",
+   "status": "partial"
+  },
+  {
+   "i": 33,
+   "file": "pal3/src/Role/RoleSystem.cpp",
+   "symbol": "?GetActionByIndex@RoleSystem@@QAEHH@Z",
+   "name": "RoleSystem::GetActionByIndex(int)",
+   "va": "0x00414e30",
+   "size": 25,
+   "compiled_len": 25,
+   "n_diff": 2,
+   "diffs": [
+    3,
+    23
+   ],
+   "diff_items": [
+    {
+     "offset": 3,
+     "orig_hex": "08 8b 54 24",
+     "comp_hex": "04 8b 54 24",
+     "orig_ins": "mov eax, dword ptr [esp + 8]",
+     "comp_ins": "mov eax, dword ptr [esp + 4]"
+    },
+    {
+     "offset": 23,
+     "orig_hex": "08 00 90 90",
+     "comp_hex": "04 00",
+     "orig_ins": "ret 8",
+     "comp_ins": "ret 4"
+    }
+   ],
+   "diff_type": "偏移",
+   "type_note": "",
+   "fix_layer": "annotation",
+   "fix_detail": "structs/RoleSystem.json methods[\"0x00414e30\"].sig_model.params（补第2个参数，让编译器读 [esp+8] 并 ret 8；不是把 1 参减成 0 参）",
+   "status": "partial"
+  },
+  {
+   "i": 34,
+   "file": "pal3/src/Misc/UIGameFrm.cpp",
+   "symbol": "?GetMode@UIGameFrm@@QAEHXZ",
+   "name": "UIGameFrm::GetMode(void)",
+   "va": "0x0044ff60",
+   "size": 7,
+   "compiled_len": 7,
+   "n_diff": 2,
+   "diffs": [
+    2,
+    3
+   ],
+   "diff_items": [
+    {
+     "offset": 2,
+     "orig_hex": "cc 38 00 00",
+     "comp_hex": "0c 39 00 00",
+     "orig_ins": "mov eax, dword ptr [ecx + 0x38cc]",
+     "comp_ins": "mov eax, dword ptr [ecx + 0x390c]"
+    },
+    {
+     "offset": 3,
+     "orig_hex": "38 00 00 c3",
+     "comp_hex": "39 00 00 c3",
+     "orig_ins": "mov eax, dword ptr [ecx + 0x38cc]",
+     "comp_ins": "mov eax, dword ptr [ecx + 0x390c]"
+    }
+   ],
+   "diff_type": "偏移",
+   "type_note": "",
+   "fix_layer": "annotation",
+   "fix_detail": "structs/UIGameFrm.json 检查 0x38cc 之前的成员布局差 0x40；不要改 0x38cc，也不要改成 0x390c；若调整 binary_size/偏移，按四道门回归",
+   "status": "partial"
+  },
+  {
+   "i": 35,
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetRoleExp@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::GetRoleExp(int)",
+   "va": "0x004f39f0",
+   "size": 56,
+   "compiled_len": 56,
+   "n_diff": 2,
+   "diffs": [
+    27,
+    54
+   ],
+   "diff_items": [
+    {
+     "offset": 27,
+     "orig_hex": "10 8d 0c b9",
+     "comp_hex": "<缺>",
+     "orig_ins": "mov esi, dword ptr [esp + 0x10]",
+     "comp_ins": "(缺)"
+    },
+    {
+     "offset": 54,
+     "orig_hex": "08 00 90 90",
+     "comp_hex": "<缺>",
+     "orig_ins": "ret 8",
+     "comp_ins": "(缺)"
+    }
+   ],
+   "diff_type": "结构差异",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "codegen_tail_or_ret",
+   "status": "partial"
+  },
+  {
+   "i": 36,
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetRoleLevel@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::GetRoleLevel(int)",
+   "va": "0x004f39a0",
+   "size": 74,
+   "compiled_len": 74,
+   "n_diff": 2,
+   "diffs": [
+    8,
+    72
+   ],
+   "diff_items": [
+    {
+     "offset": 8,
+     "orig_hex": "0c 57 8d 14",
+     "comp_hex": "08 57 8d 14",
+     "orig_ins": "mov esi, dword ptr [esp + 0xc]",
+     "comp_ins": "mov esi, dword ptr [esp + 8]"
+    },
+    {
+     "offset": 72,
+     "orig_hex": "08 00 90 90",
+     "comp_hex": "<缺>",
+     "orig_ins": "ret 8",
+     "comp_ins": "(缺)"
+    }
+   ],
+   "diff_type": "偏移",
+   "type_note": "",
+   "fix_layer": "annotation",
+   "fix_detail": "structs/CCBRoleState.json methods[\"0x004f39a0\"].sig_model.params（补第2个参数，让编译器读 [esp+0xc] 并 ret 8；不是把 1 参减成 0 参）",
+   "status": "partial"
+  },
+  {
+   "i": 37,
+   "file": "pal3/src/Script/PalScript.cpp",
+   "symbol": "?GetScriptBufferAddr@PalScript@@QAEHXZ",
+   "name": "PalScript::GetScriptBufferAddr(void)",
+   "va": "0x00523e70",
+   "size": 12,
+   "compiled_len": 12,
+   "n_diff": 2,
+   "diffs": [
+    2,
+    3
+   ],
+   "diff_items": [
+    {
+     "offset": 2,
+     "orig_hex": "cc 06 00 00",
+     "comp_hex": "0c 07 00 00",
+     "orig_ins": "mov eax, dword ptr [ecx + 0x6cc]",
+     "comp_ins": "mov eax, dword ptr [ecx + 0x70c]"
+    },
+    {
+     "offset": 3,
+     "orig_hex": "06 00 00 05",
+     "comp_hex": "07 00 00 05",
+     "orig_ins": "mov eax, dword ptr [ecx + 0x6cc]",
+     "comp_ins": "mov eax, dword ptr [ecx + 0x70c]"
+    }
+   ],
+   "diff_type": "偏移",
+   "type_note": "",
+   "fix_layer": "annotation",
+   "fix_detail": "structs/PalScript.json 检查 0x6cc 之前的成员布局差 0x40；0x706 不存在，删",
+   "status": "partial"
+  },
+  {
+   "i": 38,
+   "file": "pal3/src/Misc/NavFaceLayer.cpp",
+   "symbol": "?GetVertexBuf@NavFaceLayer@@QAEPAUgbVec3D@@XZ",
+   "name": "NavFaceLayer::GetVertexBuf(void)",
+   "va": "0x00452560",
+   "size": 5,
+   "compiled_len": 5,
+   "n_diff": 2,
+   "diffs": [
+    0,
+    1
+   ],
+   "diff_items": [
+    {
+     "offset": 0,
+     "orig_hex": "e9 0b 00 00",
+     "comp_hex": "51 e8 00 00",
+     "orig_ins": "jmp 0x452570",
+     "comp_ins": "push ecx"
+    },
+    {
+     "offset": 1,
+     "orig_hex": "0b 00 00 00",
+     "comp_hex": "e8 00 00 00",
+     "orig_ins": "jmp 0x452570",
+     "comp_ins": "(未反汇编)"
+    }
+   ],
+   "diff_type": "调用形",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "tail_call_or_import",
+   "status": "partial"
+  },
+  {
+   "i": 39,
+   "file": "pal3/src/Script/PalScriptMgr.cpp",
+   "symbol": "?Get_result@PalScriptMgr@@QAEPAHXZ",
+   "name": "PalScriptMgr::Get_result(void)",
+   "va": "0x0041bde0",
+   "size": 16,
+   "compiled_len": 16,
+   "n_diff": 2,
+   "diffs": [
+    10,
+    15
+   ],
+   "diff_items": [
+    {
+     "offset": 10,
+     "orig_hex": "48 08 89 48",
+     "comp_hex": "0d 00 00 00",
+     "orig_ins": "mov dword ptr [eax + 8], ecx",
+     "comp_ins": "mov dword ptr [0], ecx"
+    },
+    {
+     "offset": 15,
+     "orig_hex": "c3 8a 0d 8e",
+     "comp_hex": "89",
+     "orig_ins": "ret",
+     "comp_ins": "(未反汇编)"
+    }
+   ],
+   "diff_type": "结构差异",
+   "type_note": "",
+   "fix_layer": "unfixable",
+   "fix_detail": "原 48 08…+ret；编译 0d 00…+mov [eax+0xc],ecx；目标/体不匹配",
+   "status": "partial"
+  },
+  {
+   "i": 40,
+   "file": "pal3/src/Combat/Combat.cpp",
+   "symbol": "?HandleControlCmd@Combat@@QAEEH@Z",
+   "name": "Combat::HandleControlCmd(int)",
+   "va": "0x004f4820",
+   "size": 155,
+   "compiled_len": 155,
+   "n_diff": 2,
+   "diffs": [
+    122,
+    123
+   ],
+   "diff_items": [
+    {
+     "offset": 122,
+     "orig_hex": "84 c0 75 17",
+     "comp_hex": "3a c3 75 17",
+     "orig_ins": "test al, al",
+     "comp_ins": "cmp al, bl"
+    },
+    {
+     "offset": 123,
+     "orig_hex": "c0 75 17 38",
+     "comp_hex": "c3 75 17 38",
+     "orig_ins": "test al, al",
+     "comp_ins": "cmp al, bl"
+    }
+   ],
+   "diff_type": "比较符",
+   "type_note": "",
+   "fix_layer": "generator",
+   "fix_detail": "signed_jcc",
+   "status": "partial"
+  }
+ ],
+ "fix_layer_counts": {
+  "generator": 29,
+  "annotation": 5,
+  "unfixable": 6
+ },
+ "diff_type_counts": {
+  "比较符": 5,
+  "结构差异": 16,
+  "调用形": 8,
+  "其它": 2,
+  "立即数": 1,
+  "寄存器序": 3,
+  "偏移": 5
+ }
+}

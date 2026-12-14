@@ -1,0 +1,134 @@
+{
+ "task": "tsk_01M9T240B3F57ZBSEA65XW",
+ "generated_at": "2026-12-14T19:07:12",
+ "object": {
+  "function": "RoleStatePanel::SetEquipSlotData",
+  "va": "0x004a4fc0",
+  "size": 68,
+  "pdb": "?SetEquipSlotData@RoleStatePanel@@QAEHXZ"
+ },
+ "conclusion": "semantic_type_layer_two_gbscenegraph_layouts",
+ "conclusion_detail": "The differing store is in gbSceneGraph, not RoleStatePanel. The target [ecx+0x4b2c] is bSceneActive under the include/gbengine/gbSceneGraph.h layout; the generated source compiles to [ecx+0x4df9] because it indexes the same pnodebuf char[2048]@0x4b30. IDB/annotation has a different gbSceneGraph (size 0x106b8, pnodebuf gbOctreeNode*[4096]@0x4008), under which 0x4008+713*4=0x4b2c, so the Hex-Rays pnodebuf[713] rendering is faithful to IDB. Root cause is two layout definitions, not a single-struct member typo.",
+ "this_owner": {
+  "class": "RoleStatePanel",
+  "correct": true,
+  "ctor": "0x004a1e40",
+  "vptr_store": "0x4a210c mov dword ptr [esi],0x56f040",
+  "vtable": "0x0056f040",
+  "call_sites": [
+   {
+    "site": "0x0042999e",
+    "source": "g_gamefrm (0x00db9fd0) .m_nMode via UIGameFrm::GetMode-like 0x0044f8a0",
+    "ecx_source": "0x42999c mov ecx,eax; eax from 0x44f8a0 return m_nMode",
+    "note": "only direct call in _disasm_cache; no vtable/data pointer hit"
+   }
+  ],
+  "duplicate_semantic_expression": "RoleStatePanel.cpp:707 (Update) same pnodebuf[713] expression; not a second call to 0x4a4fc0"
+ },
+ "field_map": {
+  "differing_instruction": {
+   "orig": "0x4a4fda mov byte ptr [ecx+0x4b2c],0",
+   "comp": "0x4a4fda mov byte ptr [ecx+0x4df9],0",
+   "delta": "0x2cd"
+  },
+  "ecx_before_store": {
+   "orig": "0x4a4fcf mov eax,ds:0xbfda60; 0x4a4fd4 mov ecx,[eax+0x1c0]",
+   "meaning": "gbSceneGraph* gfxMgr->pSceneGraph",
+   "gfx_mgr_global": "0x00bfda60",
+   "p_scene_graph_offset": "0x1c0",
+   "not_this": true
+  },
+  "target_field": {
+   "class": "gbSceneGraph",
+   "member": "bSceneActive",
+   "offset": "0x4b2c",
+   "size": 1,
+   "header": "include/gbengine/gbSceneGraph.h:157"
+  },
+  "compiled_field": {
+   "class": "gbSceneGraph",
+   "member": "pnodebuf[713]",
+   "pnodebuf_offset": "0x4b30",
+   "offset": "0x4df9",
+   "arithmetic": "0x4b30 + 713 = 0x4df9",
+   "type": "unsigned char[2048]",
+   "header": "include/gbengine/gbSceneGraph.h:159"
+  },
+  "idb_layout": {
+   "class": "gbSceneGraph",
+   "size": "0x106b8",
+   "pnodebuf": "gbOctreeNode*[4096]",
+   "pnodebuf_offset": "0x4008",
+   "target_expression": "pnodebuf[713] at 0x4008+713*4=0x4b2c"
+  },
+  "compiled_layout": {
+   "class": "gbSceneGraph",
+   "header": "include/gbengine/gbSceneGraph.h",
+   "bSceneActive_offset": "0x4b2c",
+   "pnodebuf": "unsigned char[2048]",
+   "pnodebuf_offset": "0x4b30",
+   "compiled_expression": "pnodebuf[713] at 0x4b30+713=0x4df9"
+  }
+ },
+ "role_state_panel": {
+  "binary_size": 176256,
+  "binary_size_hex": "0x2b080",
+  "m_par": {
+   "offset": "0x12f8",
+   "type": "UIParticle[128]",
+   "stride": 584
+  },
+  "m_par2": {
+   "offset": "0x136f8",
+   "type": "UIParticle[128]",
+   "stride": 584
+  },
+  "diff_in_m_par_or_m_par2": false,
+  "note": "0x4b2c would be 0x3834 past m_par, not a stride multiple; but ecx is gbSceneGraph, so this arithmetic is not applicable."
+ },
+ "options": {
+  "attribution_wrong": false,
+  "role_state_panel_layout_wrong": false,
+  "semantic_or_type_layout_mismatch": true
+ },
+ "evidence": [
+  "data/status/_disasm_cache.txt 42999e call 0x4a4fc0; 42999c mov ecx,eax; 429997 call 0x44f8a0",
+  "data/status/_disasm_cache.txt 4a210c mov dword ptr [esi],0x56f040",
+  "UIGameFrm.json 0x6e14 m_nMode type RoleStatePanel*",
+  "s4_diff_detail units RoleStatePanel.cpp n_diff=2 diffs=[28,29]",
+  "include/gbengine/gbSceneGraph.h:157 bSceneActive +0x4B2C; :159 pnodebuf +0x4B30"
+ ],
+ "root_cause": {
+  "kind": "two_gbSceneGraph_layout_definitions",
+  "idb_annotation": {
+   "size": "0x106b8",
+   "pnodebuf": "gbOctreeNode*[4096]",
+   "pnodebuf_offset": "0x4008",
+   "0x4008_plus_713_times_4": "0x4b2c",
+   "hexrays_rendering": "pnodebuf[713] is faithful"
+  },
+  "compiled_header": {
+   "file": "include/gbengine/gbSceneGraph.h",
+   "bSceneActive_offset": "0x4b2c",
+   "pnodebuf": "unsigned char[2048]",
+   "pnodebuf_offset": "0x4b30",
+   "0x4b30_plus_713": "0x4df9"
+  },
+  "binary_side_evidence": [
+   "0x46ddc0 lea edi,[ebp+0x4008]",
+   "0x46f031 lea eax,[esi+edx*4+0x4008]",
+   "0x46f932 lea ebx,[esi+0x4008]"
+  ],
+  "delta_arithmetic": "0x2cd = (0x4b30 - 0x4b2c) + 713"
+ },
+ "durable_patch": {
+  "not_a_source_patch": "RoleStatePanel.cpp is codegen output (/tmp/t677_ON/Misc/RoleStatePanel.cpp:454); editing it will be overwritten next codegen.",
+  "required_layer": "unify gbSceneGraph layout definitions (IDB/annotation vs include/gbengine/gbSceneGraph.h) using binary evidence; then align the name at 0x4b2c.",
+  "binary_evidence": [
+   "0x46ddc0 lea edi,[ebp+0x4008]",
+   "0x46f031 lea eax,[esi+edx*4+0x4008]",
+   "0x46f932 lea ebx,[esi+0x4008]"
+  ],
+  "in_write_scope": false
+ }
+}

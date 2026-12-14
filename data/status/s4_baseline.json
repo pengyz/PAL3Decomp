@@ -18,28 +18,28 @@
   "/Gd"
  ],
  "stats": {
-  "symbols": 3861,
-  "matched": 3489,
+  "symbols": 3862,
+  "matched": 3490,
   "unmatched": 627,
-  "match_L1": 551,
-  "match_L1_semantic": 38,
+  "match_L1": 552,
+  "match_L1_semantic": 37,
   "partial": 2704,
   "oob": 1,
   "compile_skip": 2,
   "oob_text_end": 0,
   "oob_file_end": 1,
   "unresolved_synth": 233,
-  "reloc_total": 38270,
-  "reloc_ok": 6958,
+  "reloc_total": 38276,
+  "reloc_ok": 6961,
   "reloc_mismatch": 0,
-  "reloc_unresolved": 31312,
-  "rsite_total": 38270,
-  "rsite_unaligned": 37148,
-  "l1_bytes": 21901,
-  "l1_hidden_reloc_bytes": 3177,
-  "l1_reloc_covered_bytes": 4488,
-  "rsite_ok": 311,
-  "rsite_class_ok": 739,
+  "reloc_unresolved": 31315,
+  "rsite_total": 38276,
+  "rsite_unaligned": 37150,
+  "l1_bytes": 21969,
+  "l1_hidden_reloc_bytes": 3187,
+  "l1_reloc_covered_bytes": 4504,
+  "rsite_ok": 312,
+  "rsite_class_ok": 742,
   "rsite_unresolved": 40,
   "rsite_unresolved_samples": [
    {
@@ -515,13 +515,11 @@
   ],
   "carrier": {
    "expected": 204,
-   "paired": 170,
-   "unpaired": 34,
+   "paired": 172,
+   "unpaired": 32,
    "unpaired_syms": [
     "??1Actor@@UAE@XZ",
     "??_GActor@@UAEPAXI@Z",
-    "??1CCBStageCam@@UAE@XZ",
-    "??_GCCBStageCam@@UAEPAXI@Z",
     "??1CEffQuake@@UAE@XZ",
     "??_GCEffQuake@@UAEPAXI@Z",
     "??1CScreenMode@@UAE@XZ",
@@ -541,7 +539,9 @@
     "??_GPalScriptProgressTimer@@UAEPAXI@Z",
     "??1PalScriptWaitTimer@@UAE@XZ",
     "??_GPalScriptWaitTimer@@UAEPAXI@Z",
-    "??1RenderTarget3@@UAE@XZ"
+    "??1RenderTarget3@@UAE@XZ",
+    "??1RenderTargetNode@@UAE@XZ",
+    "??_GRenderTargetNode@@UAEPAXI@Z"
    ]
   },
   "carrier_suspect_l1_n": 6
@@ -5728,7 +5728,7 @@
    "name": "CCBStageCam::UpdateEditorState(void)",
    "va": "0x004e6020",
    "status": "partial",
-   "match_pct": 14.7,
+   "match_pct": 13.9,
    "size": 3949
   },
   {
@@ -5737,7 +5737,7 @@
    "name": "CCBStageCam::ApplyShake(int)",
    "va": "0x004e7060",
    "status": "partial",
-   "match_pct": 23.4,
+   "match_pct": 22.7,
    "size": 543
   },
   {
@@ -5746,7 +5746,7 @@
    "name": "CCBStageCam::UpdateSmooth(void)",
    "va": "0x004e7280",
    "status": "partial",
-   "match_pct": 22.7,
+   "match_pct": 22.2,
    "size": 194
   },
   {
@@ -5755,7 +5755,7 @@
    "name": "CCBStageCam::PopulateCameraListView(void)",
    "va": "0x004e7350",
    "status": "partial",
-   "match_pct": 35.8,
+   "match_pct": 35.3,
    "size": 399
   },
   {
@@ -5764,7 +5764,7 @@
    "name": "CCBStageCam::UpdateOrbit(void)",
    "va": "0x004e74e0",
    "status": "partial",
-   "match_pct": 11.3,
+   "match_pct": 10.9,
    "size": 256
   },
   {
@@ -5773,7 +5773,7 @@
    "name": "CCBStageCam::ClampViewAngle(void)",
    "va": "0x004e75e0",
    "status": "partial",
-   "match_pct": 52.0,
+   "match_pct": 50.4,
    "size": 1382
   },
   {
@@ -5782,7 +5782,7 @@
    "name": "CCBStageCam::LerpToTarget(void)",
    "va": "0x004e7b50",
    "status": "partial",
-   "match_pct": 99.4,
+   "match_pct": 99.1,
    "size": 530
   },
   {
@@ -5818,7 +5818,7 @@
    "name": "CCBStageCam::InterpolateAngle(int)",
    "va": "0x004e9950",
    "status": "partial",
-   "match_pct": 62.7,
+   "match_pct": 62.4,
    "size": 287
   },
   {
@@ -5836,7 +5836,7 @@
    "name": "CCBStageCam::SetViewDistance(int)",
    "va": "0x004e9c50",
    "status": "partial",
-   "match_pct": 67.6,
+   "match_pct": 67.3,
    "size": 788
   },
   {
@@ -5845,7 +5845,7 @@
    "name": "CCBStageCam::CalculateFOV(int)",
    "va": "0x004e9f70",
    "status": "partial",
-   "match_pct": 55.9,
+   "match_pct": 55.5,
    "size": 875
   },
   {
@@ -5854,7 +5854,7 @@
    "name": "CCBStageCam::UpdateTransition(int)",
    "va": "0x004ea2e0",
    "status": "partial",
-   "match_pct": 89.5,
+   "match_pct": 81.7,
    "size": 447
   },
   {
@@ -5868,12 +5868,21 @@
   },
   {
    "file": "pal3/src/Combat/CCBStageCam.cpp",
-   "symbol": "??1CCBStageCam@@QAE@XZ",
+   "symbol": "??1CCBStageCam@@UAE@XZ",
    "name": "CCBStageCam::~CCBStageCam(void)",
    "va": "0x00504080",
    "status": "partial",
-   "match_pct": 5.1,
+   "match_pct": 10.1,
    "size": 79
+  },
+  {
+   "file": "pal3/src/Combat/CCBStageCam.cpp",
+   "symbol": "??_GCCBStageCam@@UAEPAXI@Z",
+   "name": "CCBStageCam::`scalar deleting destructor'(uint)",
+   "va": "0x00504060",
+   "status": "partial",
+   "match_pct": 50.0,
+   "size": 30
   },
   {
    "file": "pal3/src/Combat/CCBStageCam.cpp",
@@ -5881,7 +5890,7 @@
    "name": "CCBStageCam::ResetViewport(void)",
    "va": "0x00504dd0",
    "status": "partial",
-   "match_pct": 90.5,
+   "match_pct": 89.2,
    "size": 74
   },
   {
@@ -5899,7 +5908,7 @@
    "name": "CCBStageCam::CCBStageCam(void)",
    "va": "0x00504e70",
    "status": "partial",
-   "match_pct": 31.2,
+   "match_pct": 32.7,
    "size": 202
   },
   {
@@ -5908,7 +5917,7 @@
    "name": "CCBStageCam::Reset(int,void const *)",
    "va": "0x00505060",
    "status": "partial",
-   "match_pct": 5.7,
+   "match_pct": 4.7,
    "size": 106
   },
   {
@@ -5917,7 +5926,7 @@
    "name": "CCBStageCam::LoadEditorCam(int,int,void const *)",
    "va": "0x005050d0",
    "status": "partial",
-   "match_pct": 4.1,
+   "match_pct": 8.9,
    "size": 169
   },
   {
@@ -5926,7 +5935,7 @@
    "name": "CCBStageCam::SaveEditorCam(int,int,int)",
    "va": "0x00505180",
    "status": "partial",
-   "match_pct": 4.9,
+   "match_pct": 2.4,
    "size": 82
   },
   {
@@ -5935,7 +5944,7 @@
    "name": "CCBStageCam::AddCurCamToEditor(int,int)",
    "va": "0x005051e0",
    "status": "partial",
-   "match_pct": 6.4,
+   "match_pct": 1.8,
    "size": 110
   },
   {
@@ -5944,7 +5953,7 @@
    "name": "CCBStageCam::DelEditorCam(int)",
    "va": "0x00505250",
    "status": "partial",
-   "match_pct": 80.8,
+   "match_pct": 55.8,
    "size": 52
   },
   {
@@ -5953,7 +5962,7 @@
    "name": "CCBStageCam::IsEditorCamValid(int)",
    "va": "0x00505290",
    "status": "partial",
-   "match_pct": 34.1,
+   "match_pct": 17.1,
    "size": 41
   },
   {
@@ -5962,7 +5971,7 @@
    "name": "CCBStageCam::Create(void)",
    "va": "0x00505410",
    "status": "partial",
-   "match_pct": 20.0,
+   "match_pct": 16.8,
    "size": 125
   },
   {
@@ -14214,7 +14223,7 @@
    "name": "MatrixStack::BeginScene(void)",
    "va": "0x0052fc60",
    "status": "partial",
-   "match_pct": 37.5,
+   "match_pct": 37.9,
    "size": 459
   },
   {
@@ -14223,7 +14232,7 @@
    "name": "MatrixStack::RenderScenePass(void)",
    "va": "0x00530350",
    "status": "partial",
-   "match_pct": 78.6,
+   "match_pct": 80.6,
    "size": 98
   },
   {
@@ -15464,8 +15473,8 @@
    "symbol": "?SetEquipSlotData@RoleStatePanel@@QAEHXZ",
    "name": "RoleStatePanel::SetEquipSlotData(void)",
    "va": "0x004a4fc0",
-   "status": "partial",
-   "match_pct": 97.1,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 68
   },
   {
@@ -20172,7 +20181,7 @@
    "name": "gbBinkVideo::PlayVideo(int)",
    "va": "0x0053c5a0",
    "status": "partial",
-   "match_pct": 31.7,
+   "match_pct": 32.0,
    "size": 322
   },
   {
@@ -21027,7 +21036,7 @@
    "name": "RenderTarget2::Resolve(void)",
    "va": "0x004bfdd0",
    "status": "partial",
-   "match_pct": 13.3,
+   "match_pct": 13.4,
    "size": 1058
   },
   {
@@ -31661,6 +31670,11 @@
    "RoleCameraCtrl::`scalar deleting destructor'(uint)",
    4524720,
    30
+  ],
+  [
+   "RoleStatePanel::SetEquipSlotData(void)",
+   4870080,
+   68
   ],
   [
    "RoleStatePanel::`scalar deleting destructor'(uint)",

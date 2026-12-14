@@ -1,0 +1,152 @@
+{
+  "task": "tsk_01M9S7ACJPFPPRQSTTVZ1B",
+  "revision": "rev5",
+  "generated_at": "2026-12-14T13:15:00+08:00",
+  "population": {
+    "direct_evidence_landed": 5,
+    "candidate_pool": 12,
+    "gap_total": 21,
+    "target_note": "Lead seq5/8/11：有直接证据全交+缺口账；原≥30不硬凑"
+  },
+  "landed": [
+    {
+      "va": "0x00d8bc2c",
+      "old": "byte_D8BC2C",
+      "new": "g_bMapRenderFlags",
+      "type": "unsigned char",
+      "evidence_type": "历史语义名恢复（43a8ad063/037af554f）+ 调用点 0x00424570 的 &1/&2/&4/&8 位读",
+      "source": "byte_D8BC2C→g_bMapRenderFlags；历史名恢复；调用点行为；非 PDB（本仓 PDB 无 global）"
+    },
+    {
+      "va": "0x00d8c17c",
+      "old": "dword_D8C17C",
+      "new": "g_fScriptTileSize2",
+      "type": "const unsigned int",
+      "evidence_type": "历史语义名恢复（43a8ad063/037af554f）+ 调用点 0x0042f460 的 *(float*)& 读",
+      "source": "dword_D8C17C→g_fScriptTileSize2；历史名恢复；调用点行为；类型未改；非 PDB"
+    },
+    {
+      "va": "0x00dba014",
+      "old": "dword_DBA014",
+      "new": "g_sceneTransitionBlockBegin",
+      "type": "const unsigned int",
+      "evidence_type": "历史语义名恢复（43a8ad063/037af554f）+ 调用点 0x00537a90 的 0x98 字节块基址",
+      "source": "dword_DBA014→g_sceneTransitionBlockBegin；历史名恢复；调用点 0x00537a90 以 &Begin 作 0x98B 块基址；不改成指针类型"
+    },
+    {
+      "va": "0x00dba0ac",
+      "old": "byte_DBA0AC",
+      "new": "g_sceneTransitionBlockEnd",
+      "type": "unsigned __int8 *",
+      "evidence_type": "历史语义名恢复（43a8ad063/037af554f）+ 调用点 0x00537a90 的 0x98 字节块上界",
+      "source": "byte_DBA0AC→g_sceneTransitionBlockEnd；历史名恢复；调用点 0x00537a90 以 &End 作 0x98B 块上界；非指针变量"
+    },
+    {
+      "va": "0x005dba0c",
+      "old": "byte_5DBA0C",
+      "new": "aCouldnTOpenCbC",
+      "type": "char[2]",
+      "evidence_type": "历史语义名恢复（43a8ad063/037af554f）+ 字符串内容",
+      "source": "byte_5DBA0C→aCouldnTOpenCbC；历史名恢复；字符串 Couldn't open cb cct cam data file"
+    }
+  ],
+  "candidate_pool": [
+    {
+      "va": "0x00c10d50",
+      "old": "dword_C10D50",
+      "proposed": "pfVal",
+      "status": "candidate_blocked",
+      "reason": "名已存在/asm 旧 static 冲突或类型不一致，先不落"
+    },
+    {
+      "va": "0x00d8bec4",
+      "old": "dword_D8BEC4",
+      "proposed": "g_fScriptTileSize",
+      "status": "candidate_blocked",
+      "reason": "名已存在/asm 旧 static 冲突或类型不一致，先不落"
+    },
+    {
+      "va": "0x004c9530",
+      "cls": "CEffgbParticle",
+      "proposed": "~CEffgbParticle",
+      "status": "candidate",
+      "reason": "naming_debt.next_batch 方向；缺对端入口/调用点，未落"
+    },
+    {
+      "va": "0x004d5850",
+      "cls": "CEffSParticle",
+      "proposed": "~CEffSParticle",
+      "status": "candidate",
+      "reason": "naming_debt.next_batch 方向；缺对端入口/调用点，未落"
+    },
+    {
+      "va": "0x004b7310",
+      "cls": "CEffGroupNode",
+      "proposed": "~CEffGroupNode",
+      "status": "candidate",
+      "reason": "naming_debt.next_batch 方向；缺对端入口/调用点，未落"
+    },
+    {
+      "va": "0x004c2870",
+      "cls": "CEffCallBack",
+      "proposed": "~CEffCallBack",
+      "status": "candidate",
+      "reason": "naming_debt.next_batch 方向；缺对端入口/调用点，未落"
+    },
+    {
+      "va": "0x00439110",
+      "cls": "UIProgressBar",
+      "proposed": "~UIProgressBar",
+      "status": "candidate",
+      "reason": "naming_debt.next_batch 方向；缺对端入口/调用点，未落"
+    },
+    {
+      "va": "0x00438190",
+      "cls": "PalScriptProgressTimer",
+      "proposed": "~PalScriptProgressTimer",
+      "status": "candidate",
+      "reason": "naming_debt.next_batch 方向；缺对端入口/调用点，未落"
+    },
+    {
+      "va": "0x004cd0a0",
+      "cls": "CMeteorChain",
+      "proposed": "~CMeteorChain",
+      "status": "candidate",
+      "reason": "naming_debt.next_batch 方向；缺对端入口/调用点，未落"
+    },
+    {
+      "va": "0x005230f0",
+      "cls": "CUtil",
+      "proposed": "~CUtil",
+      "status": "candidate",
+      "reason": "naming_debt.next_batch 方向；缺对端入口/调用点，未落"
+    },
+    {
+      "va": "0x00401f40",
+      "cls": "OpenSceneFile",
+      "proposed": "OpenSceneFile",
+      "status": "candidate",
+      "reason": "naming_debt.next_batch 方向；缺对端入口/调用点，未落"
+    },
+    {
+      "va": "0x004d6960",
+      "cls": "C3DSpark",
+      "proposed": "~C3DSpark",
+      "status": "candidate",
+      "reason": "naming_debt.next_batch 方向；缺对端入口/调用点，未落"
+    }
+  ],
+  "gap_account": {
+    "missing_counterpart": 9,
+    "missing_object_attribution": 11,
+    "binary_evidence_needed": 1,
+    "structural_only": 0,
+    "note": "9=next_batch dtor 缺对端入口；11=20 packets 中缺对象归属；1=OpenSceneFile 缺 callee；0=不按结构位硬凑"
+  },
+  "qa_fixes": {
+    "evidence_source": "历史提交43a8ad063/037af554f + 调用点行为；删除global_reality_report/PDB作为独立来源的说法",
+    "decomp_evidence": "decomp 文件生成于改名后，仅作行为证据，不作命名来源",
+    "mtime": "globals.json 13:04:26 < ida_structs.json 13:07:36 < globals.cpp 13:08:25",
+    "transition_names": "g_pSceneTransitionBegin/End 改为 g_sceneTransitionBlockBegin/End，类型不变，块长0x98"
+  }
+}

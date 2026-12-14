@@ -1,0 +1,98 @@
+{
+  "task": "#737",
+  "generated_at": "2026-12-14T03:30:00+08:00",
+  "source": [
+    "data/status/s4_diff_detail.json（mtime 2026-12-14T03:01:34；2712 行，无 return_note 字段）",
+    "data/status/signature_tail_orders.json（#736 的 5 条）"
+  ],
+  "population": 5,
+  "population_note": "当前 s4_diff_detail 无 return_note 字段（has_return_note=0）；按 #736 已逐条取证的 5 条 return-tail 记录作为人口，其中 4 条 return 类型/物化，1 条尾截断。",
+  "rows": [
+    {
+      "i": 1,
+      "symbol": "?Op_RoleFaceRoleEx@PalScript@@QAEDXZ",
+      "va": "0x004365c0",
+      "n_diff": 2,
+      "orig_tail": "59 c3  (pop ecx; ret)",
+      "orig_ret": "eax（来自 call 0x40e110 的 char 返回值，ret 前未覆写）",
+      "comp_tail": "83 c4 04 c3  (add esp,4; ret)",
+      "comp_ret": "eax（add esp,4 不改 eax）",
+      "current_return": "char",
+      "conclusion": "返回物化差异（属 codegen）",
+      "suggested_return": "保持 char（清栈指令差异，不改 return）",
+      "evidence": "0x4365c0 尾 `59 c3`；`59` 只清 `push 1` 的栈，eax 保留 `call 0x40e110` 的 char 返回值；编尾 `83 c4 04` 同样保留 eax，差异是清栈指令 `pop ecx` vs `add esp,4`。decomp 原文即 `char ... { return ...; }`；编译实际 11B 被截到 9。",
+      "priority": "P2 codegen"
+    },
+    {
+      "i": 2,
+      "symbol": "?Op_RoleTurnFaceAEx@PalScript@@QAEDXZ",
+      "va": "0x004365d0",
+      "n_diff": 2,
+      "orig_tail": "59 c3  (pop ecx; ret)",
+      "orig_ret": "eax（来自 call 0x40e3c0 的 char 返回值，ret 前未覆写）",
+      "comp_tail": "83 c4 04 c3  (add esp,4; ret)",
+      "comp_ret": "eax（add esp,4 不改 eax）",
+      "current_return": "char",
+      "conclusion": "返回物化差异（属 codegen）",
+      "suggested_return": "保持 char（清栈指令差异，不改 return）",
+      "evidence": "0x4365d0 尾 `59 c3`；`59` 只清 `push 1` 的栈，eax 保留 `call 0x40e3c0` 的 char 返回值；编尾 `83 c4 04` 同样保留 eax，差异是清栈指令 `pop ecx` vs `add esp,4`。decomp 原文即 `char ... { return ...; }`；编译实际 11B 被截到 9。",
+      "priority": "P2 codegen"
+    },
+    {
+      "i": 3,
+      "symbol": "?ResetAllData@CCBStage@@QAEHXZ",
+      "va": "0x00504e30",
+      "n_diff": 2,
+      "orig_tail": "5f c3  (pop edi; ret)",
+      "orig_ret": "eax（原体 offset36–38 已写 or eax,-1）",
+      "comp_tail": "83 c8 ff 5f c3  (or eax,-1; pop edi; ret)",
+      "comp_ret": "eax（尾部再追加一份 or eax,-1）",
+      "current_return": "int",
+      "conclusion": "返回物化差异（属 codegen）",
+      "suggested_return": "保持 int（重复返回物化，不改 return）",
+      "evidence": "0x504e30 原体偏移 36–38 已有 `83 c8 ff (or eax,-1)`；编译体在原体后再追加一份尾部 `83 c8 ff 5f c3`（实际 48B，被截到 45）⇒ 重复返回物化，不是类型错；CCBStage.json 0x00504e30 return=int。",
+      "priority": "P2 codegen"
+    },
+    {
+      "i": 4,
+      "symbol": "?Update@CCBStageCam@@QAEHXZ",
+      "va": "0x005054e0",
+      "n_diff": 2,
+      "orig_tail": "b0 01 c3  (mov al,1; ret)",
+      "orig_ret": "al（mov al,1）",
+      "comp_tail": "b8 01 00 00 00 c3  (mov eax,1; ret)",
+      "comp_ret": "eax（mov eax,1）",
+      "current_return": "BOOL",
+      "conclusion": "返回物化差异（属 codegen）",
+      "suggested_return": "保持 BOOL（mangled H，int ABI）",
+      "evidence": "0x5054e0 原 `b0 01 c3`、编 `b8 01 00 00 00 c3`；1 字节写入 vs 4 字节写入；mangled `...QAEH...` 的返回是 int，只写 al 仍满足返回寄存器约定，不改签名",
+      "priority": "P2 codegen"
+    },
+    {
+      "i": 40,
+      "symbol": "?CheckCurRV@PlayerAtt@@QAEXXZ",
+      "va": "0x0043a690",
+      "n_diff": 4,
+      "orig_tail": "59 c3  (pop ecx; ret)",
+      "orig_ret": "none（ret 前未写 eax/al/ax）",
+      "comp_tail": "59 c3（compiled_len=32 < size=44，尾 12B 缺失）",
+      "comp_ret": "none（编译体短，尾部未生成）",
+      "current_return": "void",
+      "conclusion": "尾截断（属 generator）",
+      "suggested_return": "保持 void",
+      "evidence": "0x43a690 size44/compiled_len32；PE 尾 `59 c3`；原尾前 `push 0x401800; call 0x553041; pop ecx; ret` 未生成；PlayerAtt.json 0x0043a690 return=void",
+      "priority": "P3 generator"
+    }
+  ],
+  "by_conclusion": {
+    "return 类型错": 0,
+    "返回物化差异（属 codegen）": 4,
+    "尾截断（属 generator）": 1
+  },
+  "priority": {
+    "P1 annotation": 0,
+    "P2 codegen": 4,
+    "P3 generator": 1
+  },
+  "note": "4 条返回物化（#1/#2 清栈指令、#3 重复物化、#4 al/eax 宽度）归 codegen；1 条尾截断归 generator；0 条 return 类型错。"
+}

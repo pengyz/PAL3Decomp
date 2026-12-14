@@ -1,0 +1,3415 @@
+{
+ "meta": {
+  "generated_at": "2026-12-14T14:47:35",
+  "source": "data/status/s4_diff_detail.json",
+  "source_mtime": "2026-12-14T13:53:56",
+  "population": 2712,
+  "sample_size": 120,
+  "unique_symbols": 119,
+  "sort": "n_diff asc, symbol asc, va asc",
+  "n_diff_hist": {
+   "1": 23,
+   "2": 27,
+   "3": 20,
+   "4": 35,
+   "5": 15
+  },
+  "counts": {
+   "L5": 34,
+   "L3": 58,
+   "L4": 10,
+   "L1": 18
+  },
+  "class_names": {
+   "L1": "L1 整体位移",
+   "L2": "L2 数组元素/容量",
+   "L3": "L3 栈帧与参数",
+   "L4": "L4 常量/rodata 位移",
+   "L5": "L5 非布局"
+  }
+ },
+ "rows": [
+  {
+   "i": 1,
+   "symbol": "?AudioFadeOut@gbBinkVideo@@QAEXXZ",
+   "name": "gbBinkVideo::AudioFadeOut(void)",
+   "va": "0x0053ea60",
+   "size": 30,
+   "n_diff": 1,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 5,
+     "orig_ins": "jbe 0x53ea7d",
+     "comp_ins": null,
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 2,
+   "symbol": "?Cleanup@CCBSystem@@QAEHPAXD@Z",
+   "name": "CCBSystem::Cleanup(void *,char)",
+   "va": "0x00515df0",
+   "size": 30,
+   "n_diff": 1,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 28,
+     "orig_ins": "ret 4",
+     "comp_ins": null,
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 3,
+   "symbol": "?Copy@Array@@SAPAXPAX@Z",
+   "name": "Array::Copy(void *)",
+   "va": "0x00411240",
+   "size": 29,
+   "n_diff": 1,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 11,
+     "orig_ins": "mov ecx, dword ptr [esp + 8]",
+     "comp_ins": null,
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 4,
+   "symbol": "?CopyIfValid@Actor@@QAEPADPAD0PBX@Z",
+   "name": "Actor::CopyIfValid(char *,char *,void const *)",
+   "va": "0x0053afe0",
+   "size": 48,
+   "n_diff": 1,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 6,
+     "orig_ins": "jbe 0x53b00d",
+     "comp_ins": null,
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 5,
+   "symbol": "?CreatePreview@CCBStage@@SAXM@Z",
+   "name": "CCBStage::CreatePreview(float)",
+   "va": "0x004e05b0",
+   "size": 145,
+   "n_diff": 1,
+   "main": "L4",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 70,
+     "orig_ins": "fmul dword ptr [0x17a95f8]",
+     "comp_ins": null,
+     "class": "L4"
+    }
+   ],
+   "fix_layer": "globals/table",
+   "fix": "查常量表/globals @0x17a95f8；无可写条目则归 UDT"
+  },
+  {
+   "i": 6,
+   "symbol": "?CreateTrack@C2DSpark@@QAEXHH@Z",
+   "name": "C2DSpark::CreateTrack(int,int)",
+   "va": "0x004d5f20",
+   "size": 23,
+   "n_diff": 1,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 21,
+     "orig_ins": "ret 4",
+     "comp_ins": null,
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 7,
+   "symbol": "?FormatSectionPath@Config@@QAEXPAD0@Z",
+   "name": "Config::FormatSectionPath(char *,char *)",
+   "va": "0x0042fdc0",
+   "size": 27,
+   "n_diff": 1,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 25,
+     "orig_ins": "ret 4",
+     "comp_ins": null,
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 8,
+   "symbol": "?GetActiveTaskCount@CCBStage@@QAEHXZ",
+   "name": "CCBStage::GetActiveTaskCount(void)",
+   "va": "0x004d1ef0",
+   "size": 52,
+   "n_diff": 1,
+   "main": "L1",
+   "secondary": null,
+   "mode": "single_site",
+   "evidence": [
+    {
+     "offset": 24,
+     "orig_ins": "mov byte ptr [edx + esi + 4], bl",
+     "comp_ins": null,
+     "class": "L1"
+    }
+   ],
+   "fix_layer": "annotation/UDT",
+   "fix": "查该函数 this 的成员偏移"
+  },
+  {
+   "i": 9,
+   "symbol": "?GetFontColor@RoleSystem@@QAEIU_iobuf@@@Z",
+   "name": "RoleSystem::GetFontColor(int)",
+   "va": "0x00421f20",
+   "size": 67,
+   "n_diff": 1,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 65,
+     "orig_ins": "ret 4",
+     "comp_ins": null,
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 10,
+   "symbol": "?GetSelected@RoleStatePanel@@QAEHXZ",
+   "name": "RoleStatePanel::GetSelected(void)",
+   "va": "0x004a4890",
+   "size": 32,
+   "n_diff": 1,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 11,
+     "orig_ins": "mov bl, byte ptr [edx + ecx + 0x169]",
+     "comp_ins": "mov bl, byte ptr [ecx + edx + 0x169]",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "SIB base/index 交换（[edx+ecx+0x169] vs [ecx+edx+0x169]），地址相同，非布局；删数组处方"
+  },
+  {
+   "i": 11,
+   "symbol": "?Method_DB10@Actor@@QAEXH@Z",
+   "name": "Actor::Method_DB10(int)",
+   "va": "0x0053db10",
+   "size": 10,
+   "n_diff": 1,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 5,
+     "orig_ins": "jmp 0x53d3f0",
+     "comp_ins": null,
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 12,
+   "symbol": "?OnMessage@RoleCameraCtrl@@UAEHHIH@Z",
+   "name": "RoleCameraCtrl::OnMessage(int,uint,int)",
+   "va": "0x00450c60",
+   "size": 40,
+   "n_diff": 1,
+   "main": "L1",
+   "secondary": null,
+   "mode": "single_site",
+   "evidence": [
+    {
+     "offset": 12,
+     "orig_ins": "mov dword ptr [ecx + 0x108], 0",
+     "comp_ins": null,
+     "class": "L1"
+    }
+   ],
+   "fix_layer": "annotation",
+   "fix": "RoleCameraCtrl.0x108（以 ecx 为基址）；先核 known_members/UDT，再改偏移"
+  },
+  {
+   "i": 13,
+   "symbol": "?OpenSCE@PalScriptMgr@@QAEXXZ",
+   "name": "PalScriptMgr::OpenSCE(void)",
+   "va": "0x00431eb0",
+   "size": 10,
+   "n_diff": 1,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 5,
+     "orig_ins": "jmp 0x431ed0",
+     "comp_ins": null,
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 14,
+   "symbol": "?PassThrough@ScriptSystem@@QAEHGHH@Z",
+   "name": "ScriptSystem::PassThrough(ushort,int,int)",
+   "va": "0x0040cbd0",
+   "size": 36,
+   "n_diff": 1,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 35,
+     "orig_ins": "ret ",
+     "comp_ins": null,
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 15,
+   "symbol": "?ProcAI@CCBSystem@@QAEXM@Z",
+   "name": "CCBSystem::ProcAI(float)",
+   "va": "0x00513600",
+   "size": 154,
+   "n_diff": 1,
+   "main": "L1",
+   "secondary": null,
+   "mode": "single_site",
+   "evidence": [
+    {
+     "offset": 20,
+     "orig_ins": "mov dword ptr [ecx + 0x14c], edx",
+     "comp_ins": null,
+     "class": "L1"
+    }
+   ],
+   "fix_layer": "annotation",
+   "fix": "CCBSystem.0x14c（以 ecx 为基址）；先核 known_members/UDT，再改偏移"
+  },
+  {
+   "i": 16,
+   "symbol": "?ProcCoAttack@CCBSystem@@QAEHPAXD@Z",
+   "name": "CCBSystem::ProcCoAttack(void *,char)",
+   "va": "0x00512d40",
+   "size": 30,
+   "n_diff": 1,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 28,
+     "orig_ins": "ret 4",
+     "comp_ins": null,
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 17,
+   "symbol": "?ReadINIInt@Config@@QAEHPAD0@Z",
+   "name": "Config::ReadINIInt(char *,char *)",
+   "va": "0x0042fda0",
+   "size": 18,
+   "n_diff": 1,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 17,
+     "orig_ins": "ret ",
+     "comp_ins": null,
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 18,
+   "symbol": "?SaveRolePos@CCBStageScene@@QAE_NXZ",
+   "name": "CCBStageScene::SaveRolePos(void)",
+   "va": "0x00511c90",
+   "size": 5,
+   "n_diff": 1,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "jmp 0x511ca0",
+     "comp_ins": null,
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 19,
+   "symbol": "?ScaleValue@RoleSystem@@QAEHHPAH0@Z",
+   "name": "RoleSystem::ScaleValue(int,int *,int *)",
+   "va": "0x00532960",
+   "size": 49,
+   "n_diff": 1,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 48,
+     "orig_ins": "ret ",
+     "comp_ins": null,
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 20,
+   "symbol": "?SetAlive@CCBStage@@QAEX_N@Z",
+   "name": "CCBStage::SetAlive(bool)",
+   "va": "0x00509130",
+   "size": 5,
+   "n_diff": 1,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "jmp 0x509140",
+     "comp_ins": null,
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 21,
+   "symbol": "?SetRenderParam@CEffect@@QAEHH@Z",
+   "name": "CEffect::SetRenderParam(int)",
+   "va": "0x004bb190",
+   "size": 103,
+   "n_diff": 1,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 51,
+     "orig_ins": "jl 0x4bb1ac",
+     "comp_ins": null,
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 22,
+   "symbol": "?SetVideoRegions@Actor@@QAEXHIH@Z",
+   "name": "Actor::SetVideoRegions(int,uint,int)",
+   "va": "0x0053af70",
+   "size": 44,
+   "n_diff": 1,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 7,
+     "orig_ins": "jbe 0x53af98",
+     "comp_ins": null,
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 23,
+   "symbol": "?UpdateWait@PalScriptIdleObj@@QAEHPBXI@Z",
+   "name": "PalScriptIdleObj::UpdateWait(void const *,uint)",
+   "va": "0x00453c00",
+   "size": 156,
+   "n_diff": 1,
+   "main": "L1",
+   "secondary": null,
+   "mode": "single_site",
+   "evidence": [
+    {
+     "offset": 149,
+     "orig_ins": "mov byte ptr [ebx + ecx], 0",
+     "comp_ins": null,
+     "class": "L1"
+    }
+   ],
+   "fix_layer": "annotation/UDT",
+   "fix": "查该函数 this 的成员偏移"
+  },
+  {
+   "i": 24,
+   "symbol": "??0Object3D@@QAE@XZ",
+   "name": "Object3D::Object3D(void)",
+   "va": "0x0047cb70",
+   "size": 17,
+   "n_diff": 2,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 15,
+     "orig_ins": "pop esi",
+     "comp_ins": null,
+     "class": "L3"
+    },
+    {
+     "offset": 16,
+     "orig_ins": "ret ",
+     "comp_ins": null,
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 25,
+   "symbol": "??1UILBColumn@@QAE@XZ",
+   "name": "UILBColumn::~UILBColumn(void)",
+   "va": "0x0043dcb0",
+   "size": 5,
+   "n_diff": 2,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "jmp 0x43dcc0",
+     "comp_ins": null,
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 26,
+   "symbol": "?CleanupStatic@Actor@@QAEXH@Z",
+   "name": "Actor::CleanupStatic(int)",
+   "va": "0x004b7260",
+   "size": 10,
+   "n_diff": 2,
+   "main": "L4",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "mov ecx, 0xde6f70",
+     "comp_ins": null,
+     "class": "L4"
+    },
+    {
+     "offset": 5,
+     "orig_ins": "jmp 0x4b70b0",
+     "comp_ins": null,
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "globals/table",
+   "fix": "查常量表/globals @0xde6f70；无可写条目则归 UDT"
+  },
+  {
+   "i": 27,
+   "symbol": "?ClearFloatParams@PalScript@@QAEXXZ",
+   "name": "PalScript::ClearFloatParams(void)",
+   "va": "0x004381b0",
+   "size": 37,
+   "n_diff": 2,
+   "main": "L4",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 30,
+     "orig_ins": "mov dword ptr [ecx], 0x56a9c0",
+     "comp_ins": null,
+     "class": "L4"
+    }
+   ],
+   "fix_layer": "globals/table",
+   "fix": "查常量表/globals @0x56a9c0；无可写条目则归 UDT"
+  },
+  {
+   "i": 28,
+   "symbol": "?CountActiveParticles@UIParticle@@QAEPAHPAH@Z",
+   "name": "UIParticle::CountActiveParticles(int *)",
+   "va": "0x00529400",
+   "size": 62,
+   "n_diff": 2,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 57,
+     "orig_ins": "jl 0x52941a",
+     "comp_ins": null,
+     "class": "L5"
+    },
+    {
+     "offset": 61,
+     "orig_ins": "ret ",
+     "comp_ins": null,
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 29,
+   "symbol": "?Create@CEffMgr@@QAEPAV1@HHH@Z",
+   "name": "CEffMgr::Create(int,int,int)",
+   "va": "0x004cda10",
+   "size": 196,
+   "n_diff": 2,
+   "main": "L1",
+   "secondary": null,
+   "mode": "multi_site",
+   "evidence": [
+    {
+     "offset": 134,
+     "orig_ins": "mov edx, dword ptr [esi]",
+     "comp_ins": null,
+     "class": "L1"
+    },
+    {
+     "offset": 145,
+     "orig_ins": "mov ecx, dword ptr [edx + 0xc8]",
+     "comp_ins": null,
+     "class": "L1"
+    }
+   ],
+   "fix_layer": "annotation",
+   "fix": "CEffMgr.0xc8（以 edx 为基址）；先核 known_members/UDT，再改偏移"
+  },
+  {
+   "i": 30,
+   "symbol": "?DestroyEffects@CEffectSystem@@QAEXXZ",
+   "name": "CEffectSystem::DestroyEffects(void)",
+   "va": "0x004c5840",
+   "size": 5,
+   "n_diff": 2,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "jmp 0x4c5910",
+     "comp_ins": null,
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 31,
+   "symbol": "?EndSceneGraph@RenderTarget3@@QAEXXZ",
+   "name": "RenderTarget3::EndSceneGraph(void)",
+   "va": "0x004b67b0",
+   "size": 47,
+   "n_diff": 2,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 41,
+     "orig_ins": "jmp dword ptr [0x56a588]",
+     "comp_ins": null,
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 32,
+   "symbol": "?GDB_LoadFile@PAL_GDB@@QAE_NXZ",
+   "name": "PAL_GDB::GDB_LoadFile(void)",
+   "va": "0x00479040",
+   "size": 7,
+   "n_diff": 2,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 1,
+     "orig_ins": "mov eax, dword ptr [ecx + 0x84]",
+     "comp_ins": null,
+     "class": "L1"
+    },
+    {
+     "offset": 6,
+     "orig_ins": "ret ",
+     "comp_ins": null,
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 33,
+   "symbol": "?GetActionByIndex@RoleSystem@@QAEHH@Z",
+   "name": "RoleSystem::GetActionByIndex(int)",
+   "va": "0x00414e30",
+   "size": 25,
+   "n_diff": 2,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 3,
+     "orig_ins": "mov eax, dword ptr [esp + 8]",
+     "comp_ins": null,
+     "class": "L3"
+    },
+    {
+     "offset": 23,
+     "orig_ins": "ret 8",
+     "comp_ins": null,
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 34,
+   "symbol": "?GetMode@UIGameFrm@@QAEHXZ",
+   "name": "UIGameFrm::GetMode(void)",
+   "va": "0x0044ff60",
+   "size": 7,
+   "n_diff": 2,
+   "main": "L1",
+   "secondary": "L1b",
+   "mode": "multi_site",
+   "evidence": [
+    {
+     "offset": 2,
+     "orig_ins": "mov eax, dword ptr [ecx + 0x38cc]",
+     "comp_ins": null,
+     "class": "L1b"
+    }
+   ],
+   "fix_layer": "annotation",
+   "fix": "compiled 0x390c 落 UIGameFrm.m_aEmotesBytes 容器；original 0x38cc 是 m_nSceneTransition；按 L1b 容器内位移记，查+0x40前置布局，不改成0x390c",
+   "subclass": "L1b"
+  },
+  {
+   "i": 35,
+   "symbol": "?GetRoleExp@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::GetRoleExp(int)",
+   "va": "0x004f39f0",
+   "size": 56,
+   "n_diff": 2,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 27,
+     "orig_ins": "mov esi, dword ptr [esp + 0x10]",
+     "comp_ins": null,
+     "class": "L3"
+    },
+    {
+     "offset": 54,
+     "orig_ins": "ret 8",
+     "comp_ins": null,
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 36,
+   "symbol": "?GetRoleLevel@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::GetRoleLevel(int)",
+   "va": "0x004f39a0",
+   "size": 74,
+   "n_diff": 2,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 8,
+     "orig_ins": "mov esi, dword ptr [esp + 0xc]",
+     "comp_ins": null,
+     "class": "L3"
+    },
+    {
+     "offset": 72,
+     "orig_ins": "ret 8",
+     "comp_ins": null,
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 37,
+   "symbol": "?GetScriptBufferAddr@PalScript@@QAEHXZ",
+   "name": "PalScript::GetScriptBufferAddr(void)",
+   "va": "0x00523e70",
+   "size": 12,
+   "n_diff": 2,
+   "main": "L1",
+   "secondary": "L1b",
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 2,
+     "orig_ins": "mov eax, dword ptr [ecx + 0x6cc]",
+     "comp_ins": null,
+     "class": "L1b"
+    }
+   ],
+   "fix_layer": "annotation",
+   "fix": "PalScript::m_szDialog2；0x6cc/0x70c在字符串数组内",
+   "subclass": "L1b"
+  },
+  {
+   "i": 38,
+   "symbol": "?GetVertexBuf@NavFaceLayer@@QAEPAUgbVec3D@@XZ",
+   "name": "NavFaceLayer::GetVertexBuf(void)",
+   "va": "0x00452560",
+   "size": 5,
+   "n_diff": 2,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "jmp 0x452570",
+     "comp_ins": null,
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 39,
+   "symbol": "?Get_result@PalScriptMgr@@QAEPAHXZ",
+   "name": "PalScriptMgr::Get_result(void)",
+   "va": "0x0041bde0",
+   "size": 16,
+   "n_diff": 2,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 10,
+     "orig_ins": "mov dword ptr [eax + 8], ecx",
+     "comp_ins": null,
+     "class": "L1"
+    },
+    {
+     "offset": 15,
+     "orig_ins": "ret ",
+     "comp_ins": null,
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 40,
+   "symbol": "?HandleControlCmd@Combat@@QAEEH@Z",
+   "name": "Combat::HandleControlCmd(int)",
+   "va": "0x004f4820",
+   "size": 155,
+   "n_diff": 2,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 122,
+     "orig_ins": "test al, al",
+     "comp_ins": null,
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 41,
+   "symbol": "?OnDeviceLost@RenderTarget@@QAEXH@Z",
+   "name": "RenderTarget::OnDeviceLost(int)",
+   "va": "0x004bdc10",
+   "size": 40,
+   "n_diff": 2,
+   "main": "L1",
+   "secondary": null,
+   "mode": "single_site",
+   "evidence": [
+    {
+     "offset": 8,
+     "orig_ins": "je 0x4bdc35",
+     "comp_ins": "je 0x28",
+     "class": "L5"
+    },
+    {
+     "offset": 35,
+     "orig_ins": "mov dword ptr [ecx], eax",
+     "comp_ins": "mov dword ptr [0], eax",
+     "class": "L1"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 42,
+   "symbol": "?Op_RoleFaceRoleEx@PalScript@@QAEDXZ",
+   "name": "PalScript::Op_RoleFaceRoleEx(void)",
+   "va": "0x004365c0",
+   "size": 9,
+   "n_diff": 2,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 7,
+     "orig_ins": "pop ecx",
+     "comp_ins": "add esp, 4",
+     "class": "L3"
+    },
+    {
+     "offset": 8,
+     "orig_ins": "ret",
+     "comp_ins": "add esp, 4",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 43,
+   "symbol": "?Op_RoleTurnFaceAEx@PalScript@@QAEDXZ",
+   "name": "PalScript::Op_RoleTurnFaceAEx(void)",
+   "va": "0x004365d0",
+   "size": 9,
+   "n_diff": 2,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 7,
+     "orig_ins": "pop ecx",
+     "comp_ins": "add esp, 4",
+     "class": "L3"
+    },
+    {
+     "offset": 8,
+     "orig_ins": "ret",
+     "comp_ins": "add esp, 4",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 44,
+   "symbol": "?ResetAllData@CCBStage@@QAEHXZ",
+   "name": "CCBStage::ResetAllData(void)",
+   "va": "0x00504e30",
+   "size": 45,
+   "n_diff": 2,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 43,
+     "orig_ins": "pop edi",
+     "comp_ins": "or eax, 0xffffffff",
+     "class": "L3"
+    },
+    {
+     "offset": 44,
+     "orig_ins": "ret",
+     "comp_ins": "or eax, 0xffffffff",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 45,
+   "symbol": "?RunValueAutomation@CCBAI@@QAEHXZ",
+   "name": "CCBAI::RunValueAutomation(void)",
+   "va": "0x004db350",
+   "size": 5,
+   "n_diff": 2,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "jmp 0x4db360",
+     "comp_ins": "mov dword ptr [0], 0x80",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 46,
+   "symbol": "?SaveLoadState@PalScript@@QAEHXZ",
+   "name": "PalScript::SaveLoadState(void)",
+   "va": "0x00431c00",
+   "size": 13,
+   "n_diff": 2,
+   "main": "L1",
+   "secondary": "L1b",
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 2,
+     "orig_ins": "mov eax, dword ptr [ecx + 0x204]",
+     "comp_ins": "mov eax, dword ptr [ecx + 0x244]",
+     "class": "L1b"
+    },
+    {
+     "offset": 8,
+     "orig_ins": "mov dword ptr [ecx + 0x208], eax",
+     "comp_ins": "mov dword ptr [ecx + 0x248], eax",
+     "class": "L1b"
+    }
+   ],
+   "fix_layer": "annotation",
+   "fix": "PalScript::m_RoleSlotArray；0x204/0x208在role-slot union内",
+   "subclass": "L1b"
+  },
+  {
+   "i": 47,
+   "symbol": "?SetDefaultSpeedThunk@Actor@@QAEXXZ",
+   "name": "Actor::SetDefaultSpeedThunk(void)",
+   "va": "0x004b72c0",
+   "size": 5,
+   "n_diff": 2,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "jmp 0x4b72d0",
+     "comp_ins": "mov dword ptr [0], 0x41c00000",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 48,
+   "symbol": "?SetEquipSlotData@RoleStatePanel@@QAEHXZ",
+   "name": "RoleStatePanel::SetEquipSlotData(void)",
+   "va": "0x004a4fc0",
+   "size": 68,
+   "n_diff": 2,
+   "main": "L1",
+   "secondary": "L1b",
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 28,
+     "orig_ins": "mov byte ptr [ecx + 0x4b2c], 0",
+     "comp_ins": "mov byte ptr [ecx + 0x4df9], 0",
+     "class": "L1b"
+    }
+   ],
+   "fix_layer": "annotation",
+   "fix": "RoleStatePanel::m_par；0x4b2c/0x4df9在m_par[128]内",
+   "subclass": "L1b"
+  },
+  {
+   "i": 49,
+   "symbol": "?SetFOVIfValid@CameraCtrl@@QAEHH@Z",
+   "name": "CameraCtrl::SetFOVIfValid(int)",
+   "va": "0x00534dc0",
+   "size": 13,
+   "n_diff": 2,
+   "main": "L1",
+   "secondary": null,
+   "mode": "single_site",
+   "evidence": [
+    {
+     "offset": 7,
+     "orig_ins": "je 0x534dca",
+     "comp_ins": "je 0xd",
+     "class": "L5"
+    },
+    {
+     "offset": 8,
+     "orig_ins": "mov dword ptr [ecx], eax",
+     "comp_ins": "mov dword ptr [0], eax",
+     "class": "L1"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 50,
+   "symbol": "?Update@CCBStageCam@@QAEHXZ",
+   "name": "CCBStageCam::Update(void)",
+   "va": "0x005054e0",
+   "size": 8,
+   "n_diff": 2,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 5,
+     "orig_ins": "mov al, 1",
+     "comp_ins": "mov eax, 1",
+     "class": "L5"
+    },
+    {
+     "offset": 7,
+     "orig_ins": "ret",
+     "comp_ins": "mov eax, 1",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 51,
+   "symbol": "??0CCBPanelSlot@@QAE@XZ",
+   "name": "CCBPanelSlot::CCBPanelSlot(void)",
+   "va": "0x00443190",
+   "size": 18,
+   "n_diff": 3,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 3,
+     "orig_ins": "call 0x442e10",
+     "comp_ins": "mov dword ptr [esi], 0",
+     "class": "L5"
+    },
+    {
+     "offset": 9,
+     "orig_ins": "mov dword ptr [esi], 0x56ae2c",
+     "comp_ins": "call 0xe",
+     "class": "L4"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 52,
+   "symbol": "??1CEffCylinder@@UAE@XZ",
+   "name": "CEffCylinder::~CEffCylinder",
+   "va": "0x004c3eb0",
+   "size": 7,
+   "n_diff": 3,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "mov dword ptr [ecx], 0x56f62c",
+     "comp_ins": "push -1",
+     "class": "L3"
+    },
+    {
+     "offset": 2,
+     "orig_ins": "mov dword ptr [ecx], 0x56f62c",
+     "comp_ins": "push 0",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 53,
+   "symbol": "?BeginMultiPassRender@EffMultiPassNode@@UAEXD@Z",
+   "name": "EffMultiPassNode::BeginMultiPassRender(char)",
+   "va": "0x004c3400",
+   "size": 8,
+   "n_diff": 3,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 1,
+     "orig_ins": "sub ecx, 0xc",
+     "comp_ins": "add ecx, -0xc",
+     "class": "L5"
+    },
+    {
+     "offset": 3,
+     "orig_ins": "jmp 0x4c2870",
+     "comp_ins": "call 8",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 54,
+   "symbol": "?Destroy@CCBStageEffect@@QAE_NXZ",
+   "name": "CCBStageEffect::Destroy(void)",
+   "va": "0x00509060",
+   "size": 11,
+   "n_diff": 3,
+   "main": "L4",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 5,
+     "orig_ins": "mov dword ptr [0x17abc64], eax",
+     "comp_ins": "test al, al",
+     "class": "L4"
+    },
+    {
+     "offset": 7,
+     "orig_ins": "mov dword ptr [0x17abc64], eax",
+     "comp_ins": "mov dword ptr [4], eax",
+     "class": "L4"
+    }
+   ],
+   "fix_layer": "globals/table",
+   "fix": "L4 依据：orig `mov [0x17abc64],eax` 指向常量池/全局，且同函数有 L1 位移；comp 侧已丢（test al/al），先核 comp 丢全局访问，再查 globals @0x17abc64，否则记需 UDT"
+  },
+  {
+   "i": 55,
+   "symbol": "?GetActiveAttackCount@CCBControl@@QAEHXZ",
+   "name": "CCBControl::GetActiveAttackCount(void)",
+   "va": "0x004dc240",
+   "size": 13,
+   "n_diff": 3,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 6,
+     "orig_ins": "je 0x4dc24c",
+     "comp_ins": "je 0xf",
+     "class": "L5"
+    },
+    {
+     "offset": 7,
+     "orig_ins": "jmp 0x4dc610",
+     "comp_ins": "call 0xc",
+     "class": "L5"
+    },
+    {
+     "offset": 12,
+     "orig_ins": "ret",
+     "comp_ins": "movsx eax, al",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 56,
+   "symbol": "?GetDefaultDist2_thunk@Actor@@QAEHXZ",
+   "name": "Actor::GetDefaultDist2_thunk(void)",
+   "va": "0x00536a60",
+   "size": 5,
+   "n_diff": 3,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "jmp 0x536a70",
+     "comp_ins": "push ecx",
+     "class": "L3"
+    },
+    {
+     "offset": 1,
+     "orig_ins": "jmp 0x536a70",
+     "comp_ins": "mov dword ptr [0], 0x41c00000",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 57,
+   "symbol": "?GetDefaultDist_thunk@Actor@@QAEHXZ",
+   "name": "Actor::GetDefaultDist_thunk(void)",
+   "va": "0x00536240",
+   "size": 5,
+   "n_diff": 3,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "jmp 0x536250",
+     "comp_ins": "push ecx",
+     "class": "L3"
+    },
+    {
+     "offset": 1,
+     "orig_ins": "jmp 0x536250",
+     "comp_ins": "mov dword ptr [0], 0x41c00000",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 58,
+   "symbol": "?GetEffect@CEffectSystem@@QAEHXZ",
+   "name": "CEffectSystem::GetEffect(void)",
+   "va": "0x004c6350",
+   "size": 5,
+   "n_diff": 3,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "jmp 0x4c6360",
+     "comp_ins": "push ecx",
+     "class": "L3"
+    },
+    {
+     "offset": 1,
+     "orig_ins": "jmp 0x4c6360",
+     "comp_ins": "mov dword ptr [0], 0x41c00000",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 59,
+   "symbol": "?GetGfxManager@gbLightObj@@QAEPAVgbGfxManager@@H@Z",
+   "name": "gbLightObj::GetGfxManager(int)",
+   "va": "0x0042c6e0",
+   "size": 29,
+   "n_diff": 3,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 26,
+     "orig_ins": "ret 4",
+     "comp_ins": "mov eax, dword ptr [esp + 4]",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 60,
+   "symbol": "?GetRole@CCBRoleState@@QAEPAXH@Z",
+   "name": "CCBRoleState::GetRole(int)",
+   "va": "0x004f2c30",
+   "size": 53,
+   "n_diff": 3,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 3,
+     "orig_ins": "mov al, byte ptr [esp + 8]",
+     "comp_ins": "mov al, byte ptr [esp + 4]",
+     "class": "L3"
+    },
+    {
+     "offset": 34,
+     "orig_ins": "ret 8",
+     "comp_ins": "ret 4",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 61,
+   "symbol": "?GetSceneInfo@UISceneMap@@QAEHXZ",
+   "name": "UISceneMap::GetSceneInfo(void)",
+   "va": "0x00523e60",
+   "size": 12,
+   "n_diff": 3,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 7,
+     "orig_ins": "add eax, 0x7be2c",
+     "comp_ins": "add eax, 0xbcc4c",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 62,
+   "symbol": "?InvalidateSnapH@PAL3@@QAEXXZ",
+   "name": "PAL3::InvalidateSnapH(void)",
+   "va": "0x004bded0",
+   "size": 7,
+   "n_diff": 3,
+   "main": "L1",
+   "secondary": null,
+   "mode": "single_site",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "mov dword ptr [ecx], 0xffffffff",
+     "comp_ins": "mov eax, dword ptr [0]",
+     "class": "L4"
+    },
+    {
+     "offset": 5,
+     "orig_ins": "mov dword ptr [ecx], 0xffffffff",
+     "comp_ins": "mov dword ptr [ecx], eax",
+     "class": "L4"
+    },
+    {
+     "offset": 6,
+     "orig_ins": "ret",
+     "comp_ins": "mov dword ptr [ecx], eax",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "globals/table",
+   "fix": "查常量表/globals @0xffffffff；无可写条目则归 UDT"
+  },
+  {
+   "i": 63,
+   "symbol": "?IsAddMode@CCBUICtrl@@QAEEXZ",
+   "name": "CCBUICtrl::IsAddMode(void)",
+   "va": "0x00469d40",
+   "size": 7,
+   "n_diff": 3,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "mov al, byte ptr [ecx + 0xcd4]",
+     "comp_ins": "mov al, byte ptr [0]",
+     "class": "L1"
+    },
+    {
+     "offset": 5,
+     "orig_ins": "mov al, byte ptr [ecx + 0xcd4]",
+     "comp_ins": "ret",
+     "class": "L3"
+    },
+    {
+     "offset": 6,
+     "orig_ins": "ret",
+     "comp_ins": "nop",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 64,
+   "symbol": "?IsBusy@CCBSystem@@QAE_NH@Z",
+   "name": "CCBSystem::IsBusy(int)",
+   "va": "0x004db6a0",
+   "size": 21,
+   "n_diff": 3,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 15,
+     "orig_ins": "setge al",
+     "comp_ins": "sbb eax, eax",
+     "class": "L5"
+    },
+    {
+     "offset": 17,
+     "orig_ins": "setge al",
+     "comp_ins": "inc eax",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 65,
+   "symbol": "?ProcessInstance@ScreenEffectRingNode@@QAEHXZ",
+   "name": "ScreenEffectRingNode::ProcessInstance(void)",
+   "va": "0x0052f310",
+   "size": 22,
+   "n_diff": 3,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 3,
+     "orig_ins": "push 1",
+     "comp_ins": "call 8",
+     "class": "L3"
+    },
+    {
+     "offset": 8,
+     "orig_ins": "call 0x4be590",
+     "comp_ins": "push 1",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 66,
+   "symbol": "?Render@UICoverFrm@@UAEXXZ",
+   "name": "UICoverFrm::Render(void)",
+   "va": "0x0052c450",
+   "size": 42,
+   "n_diff": 3,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 13,
+     "orig_ins": "push 2",
+     "comp_ins": "call 0x12",
+     "class": "L3"
+    },
+    {
+     "offset": 18,
+     "orig_ins": "call 0x4be590",
+     "comp_ins": "push 2",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 67,
+   "symbol": "?StopSound3D@PalScript@@QAEXXZ",
+   "name": "PalScript::StopSound3D(void)",
+   "va": "0x0042c700",
+   "size": 35,
+   "n_diff": 3,
+   "main": "L1",
+   "secondary": "L1b",
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 2,
+     "orig_ins": "cmp byte ptr [ecx + 0xf4], 0x2b",
+     "comp_ins": "cmp byte ptr [ecx + 0x134], 0x2b",
+     "class": "L1b"
+    },
+    {
+     "offset": 11,
+     "orig_ins": "mov ecx, dword ptr [ecx + 0x36c]",
+     "comp_ins": "mov ecx, dword ptr [ecx + 0x3aa]",
+     "class": "L1b"
+    }
+   ],
+   "fix_layer": "annotation",
+   "fix": "0x36c 落 PalScript.m_RoleSlotArray 容器内（L1b）；0xf4 落 m_bSoundType +0x40（L1）；不是 m_bSlotFlags（#10 的 0x169）",
+   "subclass": "L1b"
+  },
+  {
+   "i": 68,
+   "symbol": "?StoreParam@Actor@@QAEHHH@Z",
+   "name": "Actor::StoreParam(int,int)",
+   "va": "0x00537510",
+   "size": 37,
+   "n_diff": 3,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 6,
+     "orig_ins": "jbe 0x537532",
+     "comp_ins": "je 0x22",
+     "class": "L5"
+    },
+    {
+     "offset": 11,
+     "orig_ins": "mov edx, dword ptr [esp + 0xc]",
+     "comp_ins": "mov edx, dword ptr [esp + 8]",
+     "class": "L3"
+    },
+    {
+     "offset": 35,
+     "orig_ins": "ret 0xc",
+     "comp_ins": "ret 8",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 69,
+   "symbol": "?Update@CCBStageShadow@@QAEHXZ",
+   "name": "CCBStageShadow::Update(void)",
+   "va": "0x005122e0",
+   "size": 5,
+   "n_diff": 3,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "jmp 0x5122f0",
+     "comp_ins": "push ecx",
+     "class": "L3"
+    },
+    {
+     "offset": 1,
+     "orig_ins": "jmp 0x5122f0",
+     "comp_ins": "mov dword ptr [0], 0x41400000",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 70,
+   "symbol": "?nullsub@CEffectSystem@@UAEHHH@Z",
+   "name": "CEffectSystem::nullsub(int,int)",
+   "va": "0x004c5e70",
+   "size": 3,
+   "n_diff": 3,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "ret 8",
+     "comp_ins": "push ecx",
+     "class": "L3"
+    },
+    {
+     "offset": 1,
+     "orig_ins": "ret 8",
+     "comp_ins": "mov eax, dword ptr [esp]",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 71,
+   "symbol": "??0OpenNULLFile@@QAE@XZ",
+   "name": "OpenNULLFile::OpenNULLFile(void)",
+   "va": "0x00401f90",
+   "size": 11,
+   "n_diff": 4,
+   "main": "L4",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 1,
+     "orig_ins": "mov eax, dword ptr [ecx]",
+     "comp_ins": "mov eax, ecx",
+     "class": "L1"
+    },
+    {
+     "offset": 3,
+     "orig_ins": "mov ecx, dword ptr [0x56a598]",
+     "comp_ins": "mov ecx, dword ptr [eax]",
+     "class": "L4"
+    },
+    {
+     "offset": 4,
+     "orig_ins": "mov ecx, dword ptr [0x56a598]",
+     "comp_ins": "mov dword ptr [0], ecx",
+     "class": "L4"
+    }
+   ],
+   "fix_layer": "globals/table",
+   "fix": "L4 依据：orig `mov ecx,[0x56a598]` 指向常量池/全局，且同函数有 L1 位移；comp 侧已丢（[eax]），先核 comp 丢全局访问，再查 globals @0x56a598，否则记需 UDT"
+  },
+  {
+   "i": 72,
+   "symbol": "??0RenderTargetNode@@QAE@XZ",
+   "name": "RenderTargetNode::RenderTargetNode(void)",
+   "va": "0x004bd830",
+   "size": 25,
+   "n_diff": 4,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 3,
+     "orig_ins": "call 0x4b6f70",
+     "comp_ins": "mov dword ptr [esi], 0",
+     "class": "L5"
+    },
+    {
+     "offset": 9,
+     "orig_ins": "mov dword ptr [esi], 0x56f4b0",
+     "comp_ins": "call 0xe",
+     "class": "L4"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 73,
+   "symbol": "??1CCBStageShadow@@QAE@XZ",
+   "name": "CCBStageShadow::~CCBStageShadow(void)",
+   "va": "0x00511f90",
+   "size": 48,
+   "n_diff": 4,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 44,
+     "orig_ins": "mov al, 1",
+     "comp_ins": "pop esi",
+     "class": "L3"
+    },
+    {
+     "offset": 45,
+     "orig_ins": "mov al, 1",
+     "comp_ins": "ret",
+     "class": "L3"
+    },
+    {
+     "offset": 46,
+     "orig_ins": "pop esi",
+     "comp_ins": "nop",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 74,
+   "symbol": "??1CEffectSystem@@UAE@XZ",
+   "name": "CEffectSystem::~CEffectSystem(void)",
+   "va": "0x004c5d70",
+   "size": 11,
+   "n_diff": 4,
+   "main": "L4",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "mov dword ptr [ecx], 0x56f824",
+     "comp_ins": "push ecx",
+     "class": "L3"
+    },
+    {
+     "offset": 1,
+     "orig_ins": "mov dword ptr [ecx], 0x56f824",
+     "comp_ins": "mov dword ptr [ecx], 0",
+     "class": "L4"
+    }
+   ],
+   "fix_layer": "globals/table",
+   "fix": "查常量表/globals @0x56f824；无可写条目则归 UDT"
+  },
+  {
+   "i": 75,
+   "symbol": "??1UITitle_YXXX@@UAE@XZ",
+   "name": "UITitle_YXXX::~UITitle_YXXX",
+   "va": "0x0047e570",
+   "size": 8,
+   "n_diff": 4,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "sub ecx, 0x48",
+     "comp_ins": "push -1",
+     "class": "L3"
+    },
+    {
+     "offset": 2,
+     "orig_ins": "sub ecx, 0x48",
+     "comp_ins": "push 0",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 76,
+   "symbol": "??_GCEffCylinder@@UAEPAXI@Z",
+   "name": "CEffCylinder::`scalar deleting destructor'(uint)",
+   "va": "0x004c5810",
+   "size": 8,
+   "n_diff": 4,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "sub ecx, 0xc",
+     "comp_ins": "push esi",
+     "class": "L3"
+    },
+    {
+     "offset": 1,
+     "orig_ins": "sub ecx, 0xc",
+     "comp_ins": "mov esi, ecx",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 77,
+   "symbol": "??_GCEffModel@@UAEPAXI@Z",
+   "name": "CEffModel::`scalar deleting destructor'(uint)",
+   "va": "0x004d0ca0",
+   "size": 8,
+   "n_diff": 4,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "sub ecx, 0xc",
+     "comp_ins": "push esi",
+     "class": "L3"
+    },
+    {
+     "offset": 1,
+     "orig_ins": "sub ecx, 0xc",
+     "comp_ins": "mov esi, ecx",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 78,
+   "symbol": "??_GCEffModel@@UAEPAXI@Z",
+   "name": "CEffModel::`scalar deleting destructor'(uint)",
+   "va": "0x004d3220",
+   "size": 8,
+   "n_diff": 4,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "sub ecx, 0xc",
+     "comp_ins": "push esi",
+     "class": "L3"
+    },
+    {
+     "offset": 1,
+     "orig_ins": "sub ecx, 0xc",
+     "comp_ins": "mov esi, ecx",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 79,
+   "symbol": "??_GCEffQuad@@UAEPAXI@Z",
+   "name": "CEffQuad::_sdtor_39",
+   "va": "0x004d3230",
+   "size": 8,
+   "n_diff": 4,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "sub ecx, 0xc",
+     "comp_ins": "push esi",
+     "class": "L3"
+    },
+    {
+     "offset": 1,
+     "orig_ins": "sub ecx, 0xc",
+     "comp_ins": "mov esi, ecx",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 80,
+   "symbol": "?CheckCurRV@PlayerAtt@@QAEXXZ",
+   "name": "PlayerAtt::CheckCurRV(void)",
+   "va": "0x0043a690",
+   "size": 44,
+   "n_diff": 4,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 20,
+     "orig_ins": "jmp 0x43a6b0",
+     "comp_ins": "push 0",
+     "class": "L3"
+    },
+    {
+     "offset": 25,
+     "orig_ins": "nop",
+     "comp_ins": "call 0x1e",
+     "class": "L5"
+    },
+    {
+     "offset": 30,
+     "orig_ins": "nop",
+     "comp_ins": "pop ecx",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 81,
+   "symbol": "?CheckDeath@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::CheckDeath(int)",
+   "va": "0x004fa6a0",
+   "size": 62,
+   "n_diff": 4,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 18,
+     "orig_ins": "mov eax, 3",
+     "comp_ins": "mov eax, 5",
+     "class": "L5"
+    },
+    {
+     "offset": 26,
+     "orig_ins": "mov eax, 5",
+     "comp_ins": "mov eax, 1",
+     "class": "L5"
+    },
+    {
+     "offset": 34,
+     "orig_ins": "mov eax, 1",
+     "comp_ins": "mov eax, 4",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 82,
+   "symbol": "?CheckRoleStatus@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::CheckRoleStatus(int)",
+   "va": "0x004fa540",
+   "size": 27,
+   "n_diff": 4,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 7,
+     "orig_ins": "mov ecx, dword ptr [esp + 8]",
+     "comp_ins": "mov ecx, dword ptr [esp + 4]",
+     "class": "L3"
+    },
+    {
+     "offset": 11,
+     "orig_ins": "mov edx, dword ptr [esp + 0xc]",
+     "comp_ins": "mov edx, dword ptr [esp + 4]",
+     "class": "L3"
+    },
+    {
+     "offset": 17,
+     "orig_ins": "mov ecx, dword ptr [esp + 0x10]",
+     "comp_ins": "mov ecx, dword ptr [esp + 4]",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 83,
+   "symbol": "?CreateEffBink@EffBinkNode@@QAEXPAX@Z",
+   "name": "EffBinkNode::CreateEffBink(void *)",
+   "va": "0x004c2090",
+   "size": 27,
+   "n_diff": 4,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 19,
+     "orig_ins": "jmp 0x4c2050",
+     "comp_ins": "call 0x18",
+     "class": "L5"
+    },
+    {
+     "offset": 24,
+     "orig_ins": "xor eax, eax",
+     "comp_ins": "ret 4",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 84,
+   "symbol": "?CreateEffCallBack@EffCallBackNode@@QAEXPAX@Z",
+   "name": "EffCallBackNode::CreateEffCallBack(void *)",
+   "va": "0x004c3490",
+   "size": 24,
+   "n_diff": 4,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 16,
+     "orig_ins": "jmp 0x4c3450",
+     "comp_ins": "call 0x15",
+     "class": "L5"
+    },
+    {
+     "offset": 21,
+     "orig_ins": "xor eax, eax",
+     "comp_ins": "ret 4",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 85,
+   "symbol": "?DestroyObj@CCBSystem@@QAEHXZ",
+   "name": "CCBSystem::DestroyObj(void)",
+   "va": "0x00515e50",
+   "size": 11,
+   "n_diff": 4,
+   "main": "L4",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "mov eax, dword ptr [0x57007c]",
+     "comp_ins": "mov eax, 0x41400000",
+     "class": "L4"
+    }
+   ],
+   "fix_layer": "globals/table",
+   "fix": "查常量表/globals @0x57007c；无可写条目则归 UDT"
+  },
+  {
+   "i": 86,
+   "symbol": "?FreeLoadBuffer@PalScript@@QAEXXZ",
+   "name": "PalScript::FreeLoadBuffer(void)",
+   "va": "0x004319c0",
+   "size": 46,
+   "n_diff": 4,
+   "main": "L1",
+   "secondary": null,
+   "mode": "multi_site",
+   "evidence": [
+    {
+     "offset": 8,
+     "orig_ins": "mov eax, dword ptr [esi + 0x200]",
+     "comp_ins": "mov eax, dword ptr [esi + 0x240]",
+     "class": "L1"
+    },
+    {
+     "offset": 27,
+     "orig_ins": "mov dword ptr [esi + 0x200], edi",
+     "comp_ins": "mov dword ptr [esi + 0x240], edi",
+     "class": "L1"
+    },
+    {
+     "offset": 33,
+     "orig_ins": "mov dword ptr [esi + 0x204], edi",
+     "comp_ins": "mov dword ptr [esi + 0x244], edi",
+     "class": "L1"
+    }
+   ],
+   "fix_layer": "annotation",
+   "fix": "PalScript.0x200（以 esi 为基址）；先核 known_members/UDT，再改偏移"
+  },
+  {
+   "i": 87,
+   "symbol": "?GetCmdData@CCBSystem@@QAEPADH@Z",
+   "name": "CCBSystem::GetCmdData(int)",
+   "va": "0x004db750",
+   "size": 34,
+   "n_diff": 4,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 7,
+     "orig_ins": "mov edx, dword ptr [esp + 0xc]",
+     "comp_ins": "mov edx, dword ptr [esp + 4]",
+     "class": "L3"
+    },
+    {
+     "offset": 17,
+     "orig_ins": "mov ecx, dword ptr [esp + 8]",
+     "comp_ins": "mov ecx, dword ptr [esp + 4]",
+     "class": "L3"
+    },
+    {
+     "offset": 24,
+     "orig_ins": "mov cl, byte ptr [esp + 0x10]",
+     "comp_ins": "mov cl, byte ptr [esp + 4]",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 88,
+   "symbol": "?GetInstance@CPK@@QAEPAV1@XZ",
+   "name": "CPK::GetInstance(void)",
+   "va": "0x004ce0d0",
+   "size": 11,
+   "n_diff": 4,
+   "main": "L4",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "mov ecx, 0xde9cb0",
+     "comp_ins": "push ecx",
+     "class": "L3"
+    },
+    {
+     "offset": 1,
+     "orig_ins": "mov ecx, 0xde9cb0",
+     "comp_ins": "mov ecx, 0",
+     "class": "L4"
+    },
+    {
+     "offset": 6,
+     "orig_ins": "jmp dword ptr [0x56a428]",
+     "comp_ins": "call dword ptr [0]",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "globals/table",
+   "fix": "查常量表/globals @0xde9cb0；无可写条目则归 UDT"
+  },
+  {
+   "i": 89,
+   "symbol": "?GetStageRoleByIdx@CCBStage@@QAEDH@Z",
+   "name": "CCBStage::GetStageRoleByIdx(int)",
+   "va": "0x004fc940",
+   "size": 49,
+   "n_diff": 4,
+   "main": "L5",
+   "secondary": null,
+   "mode": "multi_site",
+   "evidence": [
+    {
+     "offset": 35,
+     "orig_ins": "fld dword ptr [ecx + 0x50]",
+     "comp_ins": "mov edx, dword ptr [ecx + 0x50]",
+     "class": "L1"
+    },
+    {
+     "offset": 38,
+     "orig_ins": "fstp dword ptr [eax + 0xd0]",
+     "comp_ins": "mov dword ptr [eax + 0xd0], edx",
+     "class": "L1"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 90,
+   "symbol": "?GetTaskID@CCBStage@@QAEDHH@Z",
+   "name": "CCBStage::GetTaskID(int,int)",
+   "va": "0x004fcbd0",
+   "size": 58,
+   "n_diff": 4,
+   "main": "L5",
+   "secondary": null,
+   "mode": "multi_site",
+   "evidence": [
+    {
+     "offset": 44,
+     "orig_ins": "fld dword ptr [ecx + 0x50]",
+     "comp_ins": "mov edx, dword ptr [ecx + 0x50]",
+     "class": "L1"
+    },
+    {
+     "offset": 47,
+     "orig_ins": "fstp dword ptr [eax + 0xd0]",
+     "comp_ins": "mov dword ptr [eax + 0xd0], edx",
+     "class": "L1"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 91,
+   "symbol": "?HasTurnChanged@CCBStage@@QAE_NPAM@Z",
+   "name": "CCBStage::HasTurnChanged(float *)",
+   "va": "0x00504460",
+   "size": 89,
+   "n_diff": 4,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 79,
+     "orig_ins": "xor al, al",
+     "comp_ins": "xor eax, eax",
+     "class": "L5"
+    },
+    {
+     "offset": 84,
+     "orig_ins": "mov al, 1",
+     "comp_ins": "mov eax, 1",
+     "class": "L5"
+    },
+    {
+     "offset": 86,
+     "orig_ins": "ret 4",
+     "comp_ins": "mov eax, 1",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 92,
+   "symbol": "?Init@CEffgbParticle@@QAEHH@Z",
+   "name": "CEffgbParticle::Init(int)",
+   "va": "0x004c8830",
+   "size": 80,
+   "n_diff": 4,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 42,
+     "orig_ins": "inc edx",
+     "comp_ins": "add esi, 0x48",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 93,
+   "symbol": "?InitPathState@CameraCtrl@@SAHXZ",
+   "name": "CameraCtrl::InitPathState(void)",
+   "va": "0x0041ef30",
+   "size": 103,
+   "n_diff": 4,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 60,
+     "orig_ins": "rep movsb byte ptr es:[edi], byte ptr [esi]",
+     "comp_ins": "mov dword ptr [0], eax",
+     "class": "L1"
+    },
+    {
+     "offset": 65,
+     "orig_ins": "mov dword ptr [0xc11740], eax",
+     "comp_ins": "rep movsb byte ptr es:[edi], byte ptr [esi]",
+     "class": "L4"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 94,
+   "symbol": "?IsItemConsumable@PAL_GDB@@QAE_NH@Z",
+   "name": "PAL_GDB::IsItemConsumable(int)",
+   "va": "0x004f69f0",
+   "size": 40,
+   "n_diff": 4,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 30,
+     "orig_ins": "xor al, al",
+     "comp_ins": "xor eax, eax",
+     "class": "L5"
+    },
+    {
+     "offset": 35,
+     "orig_ins": "mov al, 1",
+     "comp_ins": "mov eax, 1",
+     "class": "L5"
+    },
+    {
+     "offset": 37,
+     "orig_ins": "ret 4",
+     "comp_ins": "mov eax, 1",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 95,
+   "symbol": "?IsMagicSlotMsg@CCBSystem@@QAE_NH@Z",
+   "name": "CCBSystem::IsMagicSlotMsg(int)",
+   "va": "0x004f7050",
+   "size": 66,
+   "n_diff": 4,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 56,
+     "orig_ins": "xor al, al",
+     "comp_ins": "xor eax, eax",
+     "class": "L5"
+    },
+    {
+     "offset": 61,
+     "orig_ins": "mov al, 1",
+     "comp_ins": "mov eax, 1",
+     "class": "L5"
+    },
+    {
+     "offset": 63,
+     "orig_ins": "ret 4",
+     "comp_ins": "mov eax, 1",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 96,
+   "symbol": "?KeyPressed@CCBControlWindow@@QAEXXZ",
+   "name": "CCBControlWindow::KeyPressed(void)",
+   "va": "0x0051ac30",
+   "size": 4,
+   "n_diff": 4,
+   "main": "L3",
+   "secondary": null,
+   "mode": "multi_site",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "mov eax, dword ptr [ecx + 0x7c]",
+     "comp_ins": "ret",
+     "class": "L3"
+    },
+    {
+     "offset": 1,
+     "orig_ins": "mov eax, dword ptr [ecx + 0x7c]",
+     "comp_ins": "nop",
+     "class": "L1"
+    }
+   ],
+   "fix_layer": "annotation",
+   "fix": "CCBControlWindow.0x7c（以 ecx 为基址）；先核 known_members/UDT，再改偏移"
+  },
+  {
+   "i": 97,
+   "symbol": "?LayoutHandleNav@RoleStatePanel@@QAEHXZ",
+   "name": "RoleStatePanel::LayoutHandleNav(void)",
+   "va": "0x004a5a80",
+   "size": 170,
+   "n_diff": 4,
+   "main": "L1",
+   "secondary": null,
+   "mode": "single_site",
+   "evidence": [
+    {
+     "offset": 155,
+     "orig_ins": "mov ecx, dword ptr [esi + 0x2afd4]",
+     "comp_ins": "mov eax, dword ptr [esi + 0x2afd4]",
+     "class": "L4"
+    },
+    {
+     "offset": 160,
+     "orig_ins": "push ecx",
+     "comp_ins": "mov ecx, esi",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "globals/table",
+   "fix": "查常量表/globals @0x2afd4；无可写条目则归 UDT"
+  },
+  {
+   "i": 98,
+   "symbol": "?NextRole@MagicUI@@QAEHPAH@Z",
+   "name": "MagicUI::NextRole(int *)",
+   "va": "0x0055cce4",
+   "size": 4,
+   "n_diff": 4,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "pop eax",
+     "comp_ins": "push ecx",
+     "class": "L3"
+    },
+    {
+     "offset": 1,
+     "orig_ins": "ret 4",
+     "comp_ins": "mov eax, dword ptr [esp]",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 99,
+   "symbol": "?OnEvent@UICaption@@QAEXH@Z",
+   "name": "UICaption::OnEvent(int)",
+   "va": "0x004503c0",
+   "size": 4,
+   "n_diff": 4,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "mov eax, dword ptr [ecx - 0x10]",
+     "comp_ins": "ret 4",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 100,
+   "symbol": "?OnMessage@CCBSkillWindow@@UAEHHIH@Z",
+   "name": "CCBSkillWindow::OnMessage(int,uint,int)",
+   "va": "0x0051b860",
+   "size": 83,
+   "n_diff": 4,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 26,
+     "orig_ins": "push 1",
+     "comp_ins": "call 0x1f",
+     "class": "L3"
+    },
+    {
+     "offset": 31,
+     "orig_ins": "push 0x58374c",
+     "comp_ins": "push 1",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 101,
+   "symbol": "?OpenSceneFile_00401f40@OpenSceneFile@@QAEXXZ",
+   "name": "OpenSceneFile::OpenSceneFile_00401f40(void)",
+   "va": "0x00401f40",
+   "size": 12,
+   "n_diff": 4,
+   "main": "L4",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "mov eax, dword ptr [0x56a598]",
+     "comp_ins": "mov dword ptr [0], 0",
+     "class": "L4"
+    },
+    {
+     "offset": 10,
+     "orig_ins": "mov dword ptr [eax], 0x7cc178",
+     "comp_ins": "ret",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "globals/table",
+   "fix": "查常量表/globals @0x56a598；无可写条目则归 UDT"
+  },
+  {
+   "i": 102,
+   "symbol": "?ScriptPoolPage_Manage@ScriptPoolPage@@QAEHH@Z",
+   "name": "ScriptPoolPage::ScriptPoolPage_Manage(int)",
+   "va": "0x0041d100",
+   "size": 268,
+   "n_diff": 4,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 264,
+     "orig_ins": "pop esi",
+     "comp_ins": "mov eax, dword ptr [esp + 8]",
+     "class": "L3"
+    },
+    {
+     "offset": 265,
+     "orig_ins": "ret 4",
+     "comp_ins": "mov eax, dword ptr [esp + 8]",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 103,
+   "symbol": "?SetNewRole@CCBAI@@QAEPAHXZ",
+   "name": "CCBAI::SetNewRole(void)",
+   "va": "0x004d9380",
+   "size": 67,
+   "n_diff": 4,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "push esi",
+     "comp_ins": "push edi",
+     "class": "L3"
+    },
+    {
+     "offset": 7,
+     "orig_ins": "mov esi, 0xb",
+     "comp_ins": "mov edi, 0xb",
+     "class": "L5"
+    },
+    {
+     "offset": 29,
+     "orig_ins": "dec esi",
+     "comp_ins": "dec edi",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 104,
+   "symbol": "?ShowAIWindow@CCBUI@@QAEXH@Z",
+   "name": "CCBUI::ShowAIWindow(int)",
+   "va": "0x00519230",
+   "size": 33,
+   "n_diff": 4,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 28,
+     "orig_ins": "mov al, 1",
+     "comp_ins": "ret 4",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 105,
+   "symbol": "?UpdateCamera@CCBStage@@QAEXH@Z",
+   "name": "CCBStage::UpdateCamera(int)",
+   "va": "0x005044f0",
+   "size": 23,
+   "n_diff": 4,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 15,
+     "orig_ins": "call 0x5044c0",
+     "comp_ins": "push ecx",
+     "class": "L3"
+    },
+    {
+     "offset": 16,
+     "orig_ins": "call 0x5044c0",
+     "comp_ins": "call 0x15",
+     "class": "L5"
+    },
+    {
+     "offset": 21,
+     "orig_ins": "ret 4",
+     "comp_ins": "add esp, 8",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 106,
+   "symbol": "??0PalScriptMgr@@QAE@XZ",
+   "name": "PalScriptMgr::PalScriptMgr(void)",
+   "va": "0x00431e60",
+   "size": 10,
+   "n_diff": 5,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "call 0x431e70",
+     "comp_ins": "push -1",
+     "class": "L3"
+    },
+    {
+     "offset": 2,
+     "orig_ins": "call 0x431e70",
+     "comp_ins": "push 0",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 107,
+   "symbol": "??0ScreenEffect@@QAE@XZ",
+   "name": "ScreenEffect::ScreenEffect(void)",
+   "va": "0x004bdf10",
+   "size": 30,
+   "n_diff": 5,
+   "main": "L1",
+   "secondary": null,
+   "mode": "single_site",
+   "evidence": [
+    {
+     "offset": 4,
+     "orig_ins": "mov dword ptr [eax + 4], ecx",
+     "comp_ins": "mov dword ptr [eax], 0",
+     "class": "L1"
+    },
+    {
+     "offset": 10,
+     "orig_ins": "mov dword ptr [eax], 0x56f4f0",
+     "comp_ins": "mov dword ptr [eax + 4], ecx",
+     "class": "L4"
+    }
+   ],
+   "fix_layer": "annotation/UDT",
+   "fix": "查该函数 this 的成员偏移"
+  },
+  {
+   "i": 108,
+   "symbol": "??1CCBPanelSlot@@UAE@XZ",
+   "name": "CCBPanelSlot::~CCBPanelSlot(void)",
+   "va": "0x004431d0",
+   "size": 11,
+   "n_diff": 5,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 6,
+     "orig_ins": "jmp 0x442e80",
+     "comp_ins": "ret",
+     "class": "L3"
+    },
+    {
+     "offset": 7,
+     "orig_ins": "jmp 0x442e80",
+     "comp_ins": "nop",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 109,
+   "symbol": "??1RoleSystem@@UAE@XZ",
+   "name": "RoleSystem::~RoleSystem",
+   "va": "0x00420930",
+   "size": 11,
+   "n_diff": 5,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "mov dword ptr [ecx], 0x56aaf0",
+     "comp_ins": "push -1",
+     "class": "L3"
+    },
+    {
+     "offset": 2,
+     "orig_ins": "mov dword ptr [ecx], 0x56aaf0",
+     "comp_ins": "push 0",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 110,
+   "symbol": "??1SceneObjParam@@UAE@XZ",
+   "name": "SceneObjParam::~SceneObjParam",
+   "va": "0x00533da0",
+   "size": 11,
+   "n_diff": 5,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 6,
+     "orig_ins": "jmp 0x41c090",
+     "comp_ins": "ret",
+     "class": "L3"
+    },
+    {
+     "offset": 7,
+     "orig_ins": "jmp 0x41c090",
+     "comp_ins": "nop",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 111,
+   "symbol": "?ClearColors@RoleSystem@@QAEPAHPAD@Z",
+   "name": "RoleSystem::ClearColors(_BYTE *)",
+   "va": "0x0041bd40",
+   "size": 48,
+   "n_diff": 5,
+   "main": "L1",
+   "secondary": null,
+   "mode": "multi_site",
+   "evidence": [
+    {
+     "offset": 37,
+     "orig_ins": "mov dword ptr [eax + 0x24], ecx",
+     "comp_ins": "mov dword ptr [0], ecx",
+     "class": "L1"
+    },
+    {
+     "offset": 44,
+     "orig_ins": "mov dword ptr [eax + 0x2c], ecx",
+     "comp_ins": "mov dword ptr [eax + 0x28], ecx",
+     "class": "L1"
+    },
+    {
+     "offset": 45,
+     "orig_ins": "ret 4",
+     "comp_ins": "mov dword ptr [eax + 0x2c], ecx",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "annotation",
+   "fix": "RoleSystem.0x24（以 eax 为基址）；先核 known_members/UDT，再改偏移"
+  },
+  {
+   "i": 112,
+   "symbol": "?CreateEffect@CEffectSystem@@QAEHXZ",
+   "name": "CEffectSystem::CreateEffect(void)",
+   "va": "0x004c6340",
+   "size": 11,
+   "n_diff": 5,
+   "main": "L4",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "mov eax, dword ptr [0x56f864]",
+     "comp_ins": "mov eax, 0x41400000",
+     "class": "L4"
+    }
+   ],
+   "fix_layer": "globals/table",
+   "fix": "L4 依据：orig `mov eax,[0x56f864]` 指向常量池/全局，且同函数有 L1 位移；comp 侧已丢（imm 0x41400000），先核 comp 丢全局访问，再查 globals @0x56f864，否则记需 UDT"
+  },
+  {
+   "i": 113,
+   "symbol": "?GetSlotType@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::GetSlotType(int)",
+   "va": "0x004fa700",
+   "size": 62,
+   "n_diff": 5,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 18,
+     "orig_ins": "mov eax, 5",
+     "comp_ins": "mov eax, 2",
+     "class": "L5"
+    },
+    {
+     "offset": 26,
+     "orig_ins": "mov eax, 1",
+     "comp_ins": "mov eax, 4",
+     "class": "L5"
+    },
+    {
+     "offset": 34,
+     "orig_ins": "mov eax, 2",
+     "comp_ins": "mov eax, 5",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 114,
+   "symbol": "?GetStatus@CCBStage@@QAEHH@Z",
+   "name": "CCBStage::GetStatus(int)",
+   "va": "0x0050a520",
+   "size": 52,
+   "n_diff": 5,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 27,
+     "orig_ins": "fld dword ptr [esi + 0x170]",
+     "comp_ins": "pop esi",
+     "class": "L3"
+    },
+    {
+     "offset": 28,
+     "orig_ins": "fld dword ptr [esi + 0x170]",
+     "comp_ins": "ret 4",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 115,
+   "symbol": "?Init@CEffectSystem@@QAE_NXZ",
+   "name": "CEffectSystem::Init(void)",
+   "va": "0x004c6280",
+   "size": 5,
+   "n_diff": 5,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "jmp 0x4c5d70",
+     "comp_ins": "push ecx",
+     "class": "L3"
+    },
+    {
+     "offset": 1,
+     "orig_ins": "jmp 0x4c5d70",
+     "comp_ins": "mov eax, dword ptr [ecx]",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 116,
+   "symbol": "?LerpToTarget@CCBStageCam@@QAEDXZ",
+   "name": "CCBStageCam::LerpToTarget(void)",
+   "va": "0x004e7b50",
+   "size": 530,
+   "n_diff": 5,
+   "main": "L1",
+   "secondary": null,
+   "mode": "multi_site",
+   "evidence": [
+    {
+     "offset": 2,
+     "orig_ins": "mov edx, dword ptr [ecx + 0x1f74]",
+     "comp_ins": "mov edx, dword ptr [ecx + 0x1f7c]",
+     "class": "L1"
+    },
+    {
+     "offset": 21,
+     "orig_ins": "cmp dword ptr [ecx + 0x1f78], eax",
+     "comp_ins": "cmp dword ptr [ecx + 0x1f80], eax",
+     "class": "L1"
+    },
+    {
+     "offset": 464,
+     "orig_ins": "test al, al",
+     "comp_ins": "test eax, eax",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "annotation",
+   "fix": "CCBStageCam.0x1f74（以 ecx 为基址）；先核 known_members/UDT，再改偏移"
+  },
+  {
+   "i": 117,
+   "symbol": "?LoadScene@CCBStageScene@@QAE_NXZ",
+   "name": "CCBStageScene::LoadScene(void)",
+   "va": "0x00511c40",
+   "size": 5,
+   "n_diff": 5,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "jmp 0x511c50",
+     "comp_ins": "push ecx",
+     "class": "L3"
+    },
+    {
+     "offset": 1,
+     "orig_ins": "jmp 0x511c50",
+     "comp_ins": "mov al, byte ptr [esp + 3]",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 118,
+   "symbol": "?Op_Get_Appr@PalScript@@QAEXXZ",
+   "name": "PalScript::Op_Get_Appr(void)",
+   "va": "0x00437c20",
+   "size": 9,
+   "n_diff": 5,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 0,
+     "orig_ins": "push 0",
+     "comp_ins": "jmp 5",
+     "class": "L3"
+    },
+    {
+     "offset": 5,
+     "orig_ins": "call 0x406ff0",
+     "comp_ins": "nop",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  },
+  {
+   "i": 119,
+   "symbol": "?QueryState@Actor@@QAEHH@Z",
+   "name": "Actor::QueryState(int)",
+   "va": "0x00536fb0",
+   "size": 8,
+   "n_diff": 5,
+   "main": "L3",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 1,
+     "orig_ins": "mov ecx, dword ptr [ecx + 0x10]",
+     "comp_ins": "mov eax, dword ptr [ecx + 0x10]",
+     "class": "L1"
+    },
+    {
+     "offset": 4,
+     "orig_ins": "mov eax, dword ptr [ecx]",
+     "comp_ins": "mov edx, dword ptr [esp + 4]",
+     "class": "L3"
+    },
+    {
+     "offset": 5,
+     "orig_ins": "jmp dword ptr [eax + 0x14]",
+     "comp_ins": "mov edx, dword ptr [esp + 4]",
+     "class": "L3"
+    }
+   ],
+   "fix_layer": "sig_model/binary_size",
+   "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+  },
+  {
+   "i": 120,
+   "symbol": "?SetColor@RenderTarget@@QAEXEEE@Z",
+   "name": "RenderTarget::SetColor(uchar,uchar,uchar)",
+   "va": "0x004b4850",
+   "size": 90,
+   "n_diff": 5,
+   "main": "L5",
+   "secondary": null,
+   "mode": "",
+   "evidence": [
+    {
+     "offset": 38,
+     "orig_ins": "shl edx, 4",
+     "comp_ins": "mov edi, edx",
+     "class": "L5"
+    },
+    {
+     "offset": 40,
+     "orig_ins": "shl edx, 4",
+     "comp_ins": "shl edi, 4",
+     "class": "L5"
+    }
+   ],
+   "fix_layer": "generator",
+   "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+  }
+ ],
+ "representatives": {
+  "L1": [
+   {
+    "i": 86,
+    "symbol": "?FreeLoadBuffer@PalScript@@QAEXXZ",
+    "name": "PalScript::FreeLoadBuffer(void)",
+    "va": "0x004319c0",
+    "size": 46,
+    "n_diff": 4,
+    "main": "L1",
+    "secondary": null,
+    "mode": "multi_site",
+    "evidence": [
+     {
+      "offset": 8,
+      "orig_ins": "mov eax, dword ptr [esi + 0x200]",
+      "comp_ins": "mov eax, dword ptr [esi + 0x240]",
+      "class": "L1"
+     },
+     {
+      "offset": 27,
+      "orig_ins": "mov dword ptr [esi + 0x200], edi",
+      "comp_ins": "mov dword ptr [esi + 0x240], edi",
+      "class": "L1"
+     },
+     {
+      "offset": 33,
+      "orig_ins": "mov dword ptr [esi + 0x204], edi",
+      "comp_ins": "mov dword ptr [esi + 0x244], edi",
+      "class": "L1"
+     }
+    ],
+    "fix_layer": "annotation",
+    "fix": "PalScript.0x200（以 esi 为基址）；先核 known_members/UDT，再改偏移"
+   },
+   {
+    "i": 116,
+    "symbol": "?LerpToTarget@CCBStageCam@@QAEDXZ",
+    "name": "CCBStageCam::LerpToTarget(void)",
+    "va": "0x004e7b50",
+    "size": 530,
+    "n_diff": 5,
+    "main": "L1",
+    "secondary": null,
+    "mode": "multi_site",
+    "evidence": [
+     {
+      "offset": 2,
+      "orig_ins": "mov edx, dword ptr [ecx + 0x1f74]",
+      "comp_ins": "mov edx, dword ptr [ecx + 0x1f7c]",
+      "class": "L1"
+     },
+     {
+      "offset": 21,
+      "orig_ins": "cmp dword ptr [ecx + 0x1f78], eax",
+      "comp_ins": "cmp dword ptr [ecx + 0x1f80], eax",
+      "class": "L1"
+     },
+     {
+      "offset": 464,
+      "orig_ins": "test al, al",
+      "comp_ins": "test eax, eax",
+      "class": "L5"
+     }
+    ],
+    "fix_layer": "annotation",
+    "fix": "CCBStageCam.0x1f74（以 ecx 为基址）；先核 known_members/UDT，再改偏移"
+   }
+  ],
+  "L2": [],
+  "L3": [
+   {
+    "i": 87,
+    "symbol": "?GetCmdData@CCBSystem@@QAEPADH@Z",
+    "name": "CCBSystem::GetCmdData(int)",
+    "va": "0x004db750",
+    "size": 34,
+    "n_diff": 4,
+    "main": "L3",
+    "secondary": null,
+    "mode": "",
+    "evidence": [
+     {
+      "offset": 7,
+      "orig_ins": "mov edx, dword ptr [esp + 0xc]",
+      "comp_ins": "mov edx, dword ptr [esp + 4]",
+      "class": "L3"
+     },
+     {
+      "offset": 17,
+      "orig_ins": "mov ecx, dword ptr [esp + 8]",
+      "comp_ins": "mov ecx, dword ptr [esp + 4]",
+      "class": "L3"
+     },
+     {
+      "offset": 24,
+      "orig_ins": "mov cl, byte ptr [esp + 0x10]",
+      "comp_ins": "mov cl, byte ptr [esp + 4]",
+      "class": "L3"
+     }
+    ],
+    "fix_layer": "sig_model/binary_size",
+    "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+   },
+   {
+    "i": 82,
+    "symbol": "?CheckRoleStatus@CCBRoleState@@QAEHH@Z",
+    "name": "CCBRoleState::CheckRoleStatus(int)",
+    "va": "0x004fa540",
+    "size": 27,
+    "n_diff": 4,
+    "main": "L3",
+    "secondary": null,
+    "mode": "",
+    "evidence": [
+     {
+      "offset": 7,
+      "orig_ins": "mov ecx, dword ptr [esp + 8]",
+      "comp_ins": "mov ecx, dword ptr [esp + 4]",
+      "class": "L3"
+     },
+     {
+      "offset": 11,
+      "orig_ins": "mov edx, dword ptr [esp + 0xc]",
+      "comp_ins": "mov edx, dword ptr [esp + 4]",
+      "class": "L3"
+     },
+     {
+      "offset": 17,
+      "orig_ins": "mov ecx, dword ptr [esp + 0x10]",
+      "comp_ins": "mov ecx, dword ptr [esp + 4]",
+      "class": "L3"
+     }
+    ],
+    "fix_layer": "sig_model/binary_size",
+    "fix": "对照 ret N 与 esp 参数位置，改 sig_model.params 或类 binary_size"
+   }
+  ],
+  "L4": [
+   {
+    "i": 71,
+    "symbol": "??0OpenNULLFile@@QAE@XZ",
+    "name": "OpenNULLFile::OpenNULLFile(void)",
+    "va": "0x00401f90",
+    "size": 11,
+    "n_diff": 4,
+    "main": "L4",
+    "secondary": null,
+    "mode": "",
+    "evidence": [
+     {
+      "offset": 1,
+      "orig_ins": "mov eax, dword ptr [ecx]",
+      "comp_ins": "mov eax, ecx",
+      "class": "L1"
+     },
+     {
+      "offset": 3,
+      "orig_ins": "mov ecx, dword ptr [0x56a598]",
+      "comp_ins": "mov ecx, dword ptr [eax]",
+      "class": "L4"
+     },
+     {
+      "offset": 4,
+      "orig_ins": "mov ecx, dword ptr [0x56a598]",
+      "comp_ins": "mov dword ptr [0], ecx",
+      "class": "L4"
+     }
+    ],
+    "fix_layer": "globals/table",
+    "fix": "查常量表/globals @0x56a598；无可写条目则归 UDT"
+   },
+   {
+    "i": 54,
+    "symbol": "?Destroy@CCBStageEffect@@QAE_NXZ",
+    "name": "CCBStageEffect::Destroy(void)",
+    "va": "0x00509060",
+    "size": 11,
+    "n_diff": 3,
+    "main": "L4",
+    "secondary": null,
+    "mode": "",
+    "evidence": [
+     {
+      "offset": 5,
+      "orig_ins": "mov dword ptr [0x17abc64], eax",
+      "comp_ins": "test al, al",
+      "class": "L4"
+     },
+     {
+      "offset": 7,
+      "orig_ins": "mov dword ptr [0x17abc64], eax",
+      "comp_ins": "mov dword ptr [4], eax",
+      "class": "L4"
+     }
+    ],
+    "fix_layer": "globals/table",
+    "fix": "查常量表/globals @0x17abc64；无可写条目则归 UDT"
+   }
+  ],
+  "L5": [
+   {
+    "i": 51,
+    "symbol": "??0CCBPanelSlot@@QAE@XZ",
+    "name": "CCBPanelSlot::CCBPanelSlot(void)",
+    "va": "0x00443190",
+    "size": 18,
+    "n_diff": 3,
+    "main": "L5",
+    "secondary": null,
+    "mode": "",
+    "evidence": [
+     {
+      "offset": 3,
+      "orig_ins": "call 0x442e10",
+      "comp_ins": "mov dword ptr [esi], 0",
+      "class": "L5"
+     },
+     {
+      "offset": 9,
+      "orig_ins": "mov dword ptr [esi], 0x56ae2c",
+      "comp_ins": "call 0xe",
+      "class": "L4"
+     }
+    ],
+    "fix_layer": "generator",
+    "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+   },
+   {
+    "i": 53,
+    "symbol": "?BeginMultiPassRender@EffMultiPassNode@@UAEXD@Z",
+    "name": "EffMultiPassNode::BeginMultiPassRender(char)",
+    "va": "0x004c3400",
+    "size": 8,
+    "n_diff": 3,
+    "main": "L5",
+    "secondary": null,
+    "mode": "",
+    "evidence": [
+     {
+      "offset": 1,
+      "orig_ins": "sub ecx, 0xc",
+      "comp_ins": "add ecx, -0xc",
+      "class": "L5"
+     },
+     {
+      "offset": 3,
+      "orig_ins": "jmp 0x4c2870",
+      "comp_ins": "call 8",
+      "class": "L5"
+     }
+    ],
+    "fix_layer": "generator",
+    "fix": "非布局：opcode/分支/寄存器分配，转生成器卡"
+   }
+  ]
+ }
+}

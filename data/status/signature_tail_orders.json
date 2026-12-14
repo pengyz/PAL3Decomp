@@ -1,0 +1,94 @@
+{
+  "task": "#736",
+  "generated_at": "2026-12-14T02:45:00+08:00",
+  "source": [
+    "docs/audit/2026-12-14-generator-sib-reg.md §1",
+    "data/status/partial_batch2_orders.json（tail_return_mismatch 行）"
+  ],
+  "population": 5,
+  "family": "tail_return_mismatch",
+  "rows": [
+    {
+      "i": 1,
+      "symbol": "?Op_RoleFaceRoleEx@PalScript@@QAEDXZ",
+      "va": "0x004365c0",
+      "n_diff": 2,
+      "orig_tail": "59 c3  (pop ecx; ret)",
+      "comp_tail": "83 c4 04 c3  (add esp,4; ret)",
+      "ret": "c3（ret，无 imm）",
+      "calls": "0 条直接 call；仅在 0x432ddf 写入函数指针，间接调用；可见栈实参 0",
+      "params": 0,
+      "conclusion": "签名正确属 codegen",
+      "return_note": "原体丢弃被调函数返回值（void 语义），现 sig_model.return=char；返回类型是 annotation 层另一问题，本卡参数数=0 不改。",
+      "evidence": "0x4365c0 首 9B：6a 01 e8 ... 59 c3；diff offset7/8 见 partial_batch2_orders#2；0x432ddf `mov ds:0xd8d198,0x4365c0`；structs/PalScript.json 0x004365c0 sig_model.params=[]"
+    },
+    {
+      "i": 2,
+      "symbol": "?Op_RoleTurnFaceAEx@PalScript@@QAEDXZ",
+      "va": "0x004365d0",
+      "n_diff": 2,
+      "orig_tail": "59 c3  (pop ecx; ret)",
+      "comp_tail": "83 c4 04 c3  (add esp,4; ret)",
+      "ret": "c3（ret，无 imm）",
+      "calls": "0 条直接 call；仅在 0x432df0 写入函数指针，间接调用；可见栈实参 0",
+      "params": 0,
+      "conclusion": "签名正确属 codegen",
+      "return_note": "同 #1：原体丢弃返回值，现 sig_model.return=char；返回类型另判，param 维正确。",
+      "evidence": "0x4365d0 首 9B；diff offset7/8 见 partial_batch2_orders#3；0x432df0 `mov ds:0xd8d1a8,0x4365d0`；structs/PalScript.json 0x004365d0 params=[]"
+    },
+    {
+      "i": 3,
+      "symbol": "?ResetAllData@CCBStage@@QAEHXZ",
+      "va": "0x00504e30",
+      "n_diff": 2,
+      "orig_tail": "5f c3  (pop edi; ret)",
+      "comp_tail": "83 c8 ff 5f c3  (or eax,-1; pop edi; ret)",
+      "ret": "c3（ret，无 imm）",
+      "calls": "1 条直接 call：0x504e0a  `mov ecx,esi; call 0x504e30`；栈实参 0",
+      "params": 0,
+      "conclusion": "签名正确属 codegen",
+      "return_note": "原尾不写 eax（void 语义），现 sig_model.return=int 且编出 `or eax,-1`；返回类型/返回值语义另判；参数=0 正确。",
+      "evidence": "0x504e30 size45, diff offset43/44；call 0x504e0a；structs/CCBStage.json 0x00504e30 sig_model.params=[]，return=int"
+    },
+    {
+      "i": 4,
+      "symbol": "?Update@CCBStageCam@@QAEHXZ",
+      "va": "0x005054e0",
+      "n_diff": 2,
+      "orig_tail": "b0 01 c3  (mov al,1; ret)",
+      "comp_tail": "b8 01 00 00 00 c3  (mov eax,1; ret)",
+      "ret": "c3（ret，无 imm）",
+      "calls": "1 条直接 call：0x4fc02e  `mov ecx,[ebp+0x10]; call 0x5054e0`；栈实参 0",
+      "params": 0,
+      "conclusion": "签名正确属 codegen",
+      "return_note": "原体只写 al（1 字节返回），现写 eax（4 字节）；返回宽度属 annotation/return 层另判；参数=0 正确。",
+      "evidence": "0x5054e0 size8, diff offset5/7；call 0x4fc02e；structs/CCBStageCam.json 0x005054e0 sig_model.params=[]，return=BOOL"
+    },
+    {
+      "i": 40,
+      "symbol": "?CheckCurRV@PlayerAtt@@QAEXXZ",
+      "va": "0x0043a690",
+      "n_diff": 4,
+      "orig_tail": "59 c3  (pop ecx; ret)",
+      "comp_tail": "59 c3（编译仅 32B，尾部缺失 12B；原尾前的 push/call 未生成）",
+      "ret": "c3（ret，无 imm）",
+      "calls": "0 条直接 call（全库未见直接调用/取址；间接或未调用）；可见栈实参 0",
+      "params": 0,
+      "subfamily": "tail_truncated",
+      "conclusion": "签名正确属 codegen",
+      "return_note": "原体尾为 push 0x401800; call 0x553041; pop ecx; ret，编短 12B，尾调用未生成；返回类型/尾调用属 codegen+annotation 另判；参数=0 正确。",
+      "evidence": "0x43a690 size44/compiled_len32，PE 尾 59 c3；diff [20,25,30,31] 见 partial_batch2_orders#40；structs/PlayerAtt.json 0x0043a690 sig_model.params=[]"
+    }
+  ],
+  "by_family": {
+    "tail_return_mismatch": 4,
+    "tail_truncated": 1
+  },
+  "by_conclusion": {
+    "签名正确属 codegen": 5
+  },
+  "by_param_change": {
+    "none": 5
+  },
+  "note": "四条为参数维正确、RET 均为 c3 无 imm；第5条为 tail_truncated（compiled_len32<size44），单列 subfamily，仍计入全族5；返回类型问题单列 return_note，不纳入补/减参。"
+}

@@ -1,0 +1,235 @@
+{
+ "meta": {
+  "generated_at": "2026-12-14T16:09:02+08:00",
+  "source": "data/status/layout_diff_census.json + disasm/decomp + pdb_export",
+  "population_current": 6,
+  "strict_rule": "main=L1 且该函数所有 L1 evidence 的 comp_disp-orig_disp 为同一非零常数",
+  "layers": {
+   "class_members": 4,
+   "base_size": 0,
+   "class_size": 1,
+   "unresolved_attribution": 1
+  },
+  "strict6_note": "#34 原 class_size 改为 class_members（探针 sizeof 只差+0x40，前移在0x38c4前）；#48 改 base_size 且标 this 未定；#116 改 class_size（+4类尺寸 +4 fp[1]）。",
+  "pdb_size_source": "data/pdb/pdb_export.json#classes[name=UIGameFrm].size=31364",
+  "strict_evidence": "六条均由 data/status/s4_diff_detail.json 的 orig_hex/comp_hex capstone 解出，raw_ins 为 原/编成对指令"
+ },
+ "rows": [
+  {
+   "i": 34,
+   "symbol": "?GetMode@UIGameFrm@@QAEHXZ",
+   "va": "0x0044ff60",
+   "n_diff": 2,
+   "delta": "+0x40",
+   "evidence_offsets": [
+    2
+   ],
+   "target": "this->m_nSceneTransition",
+   "annotation_member": "0x38cc m_nSceneTransition",
+   "adjacent": "0x38c8 m_nPrevSceneState / 0x38d0 m_aItemData",
+   "gap": "4/4",
+   "layer": "class_members",
+   "confidence": "high",
+   "layer_evidence": "同款 MSVC 标志探针：sizeof(UIGameFrm)=28332=28268+0x40；m_aItemData 0x3910 vs 注解0x38d0、m_aEmotesBytes 0x3914 vs 0x38d4，整段 +0x40，说明 0x38c4 前缺 0x40，不是 PDB 31364 的尾部差。",
+   "patch_file": "data/annotations/structs/UIGameFrm.json",
+   "patch_line": 12,
+   "patch_key": "0x38c4..0x38cc 的 gap（m_pSceneObjRef→m_nSceneTransition）",
+   "patch_old": "0x38c4 8B、0x38cc m_nSceneTransition",
+   "patch_new": "先补 0x40 缺失成员/gap，再重排 0x38c4..0x3910",
+   "patch_note": "不能改 binary_size；binary_size 不改变 C++ 布局。",
+   "single": false,
+   "risk": "改整类尺寸/成员会牵动 UIGameFrm 全部 0x38cc 之后访问；单独改 m_nSceneTransition 到 0x390c 只让本函数过、其它访问错。",
+   "alternative": "按 PDB UIGameFrm members 重建 0x3800..0x3910；先补 PDB 缺失成员，再复测 GetMode。",
+   "raw_ins": [
+    [
+     "mov eax, dword ptr [ecx + 0x38cc]",
+     "mov eax, dword ptr [ecx + 0x390c]"
+    ]
+   ]
+  },
+  {
+   "i": 37,
+   "symbol": "?GetScriptBufferAddr@PalScript@@QAEHXZ",
+   "va": "0x00523e70",
+   "n_diff": 2,
+   "delta": "+0x40",
+   "evidence_offsets": [
+    2
+   ],
+   "target": "this->m_szDialog2[184]",
+   "annotation_member": "0x614 m_szDialog2 char[256]",
+   "adjacent": "0x514 m_szDialog1 / 0x614 m_szDialog2",
+   "gap": "0xF4",
+   "layer": "class_members",
+   "confidence": "medium",
+   "layer_evidence": "decomp 展开 `m_szDialog2[184]`；原 0x6cc=0x614+0xb8，编 0x70c=0x654+0xb8。即 `m_szDialog2` 之前多/少 0x40；decomp 同时显示 PalScript 的 `m_szDialog2` 起点前是 0x514 m_szDialog1 与 0x5b8 gap。",
+   "patch_file": "data/annotations/structs/PalScript.json",
+   "patch_line": 1213,
+   "patch_key": "m_szDialog2.offset",
+   "patch_old": "0x614",
+   "patch_new": "0x5d4（候选，危险）",
+   "patch_note": "直接减 0x40 会与 0x5b8 的 gap 重叠，说明并非单一 `m_szDialog2` 行错，而是 0x18c..0x614 间某个成员表尺寸错。不建议只改这一行。",
+   "single": false,
+   "risk": "影响 PalScript 全部 script-state/角色槽访问；会与 0x5b8 gap 冲突。",
+   "alternative": "先重建 PalScript 0x18c..0x614 成员表（重点 m_RoleSlotArray/m_szDialog1），再重跑本函数。",
+   "raw_ins": [
+    [
+     "mov eax, dword ptr [ecx + 0x6cc]",
+     "mov eax, dword ptr [ecx + 0x70c]"
+    ]
+   ]
+  },
+  {
+   "i": 46,
+   "symbol": "?SaveLoadState@PalScript@@QAEHXZ",
+   "va": "0x00431c00",
+   "n_diff": 2,
+   "delta": "+0x40",
+   "evidence_offsets": [
+    2,
+    8
+   ],
+   "target": "this->m_RoleSlotArray.overlay.m_nLoadState / m_nNext",
+   "annotation_member": "0x18c m_RoleSlotArray union (overlay +0x78/+0x7c)",
+   "adjacent": "0x188 m_unk_0x188 / 0x18c m_RoleSlotArray",
+   "gap": "4",
+   "layer": "class_members",
+   "confidence": "high",
+   "layer_evidence": "两条 L1b 都是 +0x40：`m_nLoadState` 原0x204→编0x244、`m_nNext` 原0x208→编0x248；decomp 明确是 `m_RoleSlotArray.overlay` 两字段；union 起点 0x18c 未变、union 内部字段整体 +0x40，说明 `m_RoleSlotArray` 之前的成员表少/多 0x40。",
+   "patch_file": "data/annotations/structs/PalScript.json",
+   "patch_line": 264,
+   "patch_key": "m_RoleSlotArray.offset",
+   "patch_old": "0x18c",
+   "patch_new": "0x14c（候选，危险）",
+   "patch_note": "降低 union 起点会与0x188成员重叠；不能只改 union offset。",
+   "single": false,
+   "risk": "牵动 PalScript 全部 overlay/script_state 访问。",
+   "alternative": "用 PDB/ctor 重建 0x44..0x18c 的成员表；本函数仅作为复测点。",
+   "raw_ins": [
+    [
+     "mov eax, dword ptr [ecx + 0x204]",
+     "mov eax, dword ptr [ecx + 0x244]"
+    ],
+    [
+     "mov dword ptr [ecx + 0x208], eax",
+     "mov dword ptr [ecx + 0x248], eax"
+    ]
+   ]
+  },
+  {
+   "i": 48,
+   "symbol": "?SetEquipSlotData@RoleStatePanel@@QAEHXZ",
+   "va": "0x004a4fc0",
+   "n_diff": 2,
+   "delta": "+0x2cd",
+   "evidence_offsets": [
+    28
+   ],
+   "target": "目标0x4b2c的this归属未定；不是已证的 m_par 成员",
+   "annotation_member": "0x12f8 m_par UIParticle[128] stride0x248",
+   "adjacent": "0x12f8 m_par / 0x136f8 m_par2",
+   "gap": "0x12400",
+   "layer": "归属/语义待查（不可单点）",
+   "confidence": "low",
+   "layer_evidence": "RoleStatePanel bases=[UIListBox@0]（注解72），探针 m_par=0x12f8、m_par2=0x136f8 与注解一致，本树基类尺寸按72生效；若基类应为PDB1288（差0x4C0），派生偏移应+0x4C0，与观测+0x2CD不符。0x4b2c 的 this 来自 [eax+0x1c0] 子对象，decomp 是 gfxMgr->pSceneGraph->pnodebuf[713]，target/层均未证；不填 base_size。",
+   "patch_file": "",
+   "patch_line": 0,
+   "patch_key": "（无）",
+   "patch_old": "",
+   "patch_new": "先证 [eax+0x1c0] 子对象类型/尺寸，再给 0x2CD 逐项算术",
+   "patch_note": "不满足三选一，标“归属/语义待查（不可单点）”。",
+   "single": false,
+   "risk": "RoleStatePanel 176256B，m_par 覆盖 0x12f8..0x136f8；错改会牵动大量 UIParticle。",
+   "alternative": "补 IDB 对 0x4a4fc0 的 this 归属/decomp；确认是 UIParticle 元素还是 SceneGraph 全局。",
+   "raw_ins": [
+    [
+     "mov byte ptr [ecx + 0x4b2c], 0",
+     "mov byte ptr [ecx + 0x4df9], 0"
+    ]
+   ]
+  },
+  {
+   "i": 86,
+   "symbol": "?FreeLoadBuffer@PalScript@@QAEXXZ",
+   "va": "0x004319c0",
+   "n_diff": 4,
+   "delta": "+0x40",
+   "evidence_offsets": [
+    8,
+    27,
+    33
+   ],
+   "target": "m_RoleSlotArray.overlay.m_nLoadFromFile/m_nLoadState/m_nNext",
+   "annotation_member": "0x18c m_RoleSlotArray union (overlay +0x74/+0x78/+0x7c)",
+   "adjacent": "0x188 m_unk_0x188 / 0x18c m_RoleSlotArray",
+   "gap": "4",
+   "layer": "class_members",
+   "confidence": "high",
+   "layer_evidence": "三条 L1 全是 +0x40（0x200→0x240、0x200→0x240、0x204→0x244）；decomp 是同一个 `m_RoleSlotArray.overlay` 三字段；与 #46 同根，union 起点/内部布局前移。",
+   "patch_file": "data/annotations/structs/PalScript.json",
+   "patch_line": 264,
+   "patch_key": "m_RoleSlotArray.offset",
+   "patch_old": "0x18c",
+   "patch_new": "0x14c（候选，危险）",
+   "patch_note": "与 #46 同一补丁点；不能单点。",
+   "single": false,
+   "risk": "与 #46 相同，牵动所有 overlay 访问。",
+   "alternative": "与 #46 一起做 PalScript 0x44..0x18c 成员表重建。",
+   "raw_ins": [
+    [
+     "mov eax, dword ptr [esi + 0x200]",
+     "mov eax, dword ptr [esi + 0x240]"
+    ],
+    [
+     "mov dword ptr [esi + 0x200], edi",
+     "mov dword ptr [esi + 0x240], edi"
+    ],
+    [
+     "mov dword ptr [esi + 0x204], edi",
+     "mov dword ptr [esi + 0x244], edi"
+    ],
+    [
+     "mov dword ptr [esi + 0x208], edi",
+     "mov dword ptr [esi + 0x248], edi"
+    ]
+   ]
+  },
+  {
+   "i": 116,
+   "symbol": "?LerpToTarget@CCBStageCam@@QAEDXZ",
+   "va": "0x004e7b50",
+   "n_diff": 5,
+   "delta": "+0x8",
+   "evidence_offsets": [
+    2,
+    21
+   ],
+   "target": "this[1].m_Task[13].fp[1]/fp[2]",
+   "annotation_member": "0x2e0 m_Task tagCamTask[50]; tagCamTask.fp char*[4] @0x0",
+   "adjacent": "0x2d8 m_nTask / 0x2dc m_nCurTask / 0x2e0 m_Task",
+   "gap": "0/4",
+   "layer": "class_size",
+   "confidence": "high",
+   "layer_evidence": "sizeof(CCBStageCam)=0x1884 = 注解 0x1880 + 4；且 m_Task[13].fp[1] 相对 tagCamTask 再 +4，总差 +8；不是单层 fp[1] 偏移。",
+   "patch_file": "data/annotations/structs/CCBStageCam.json",
+   "patch_line": 3,
+   "patch_key": "binary_size",
+   "patch_old": "0x1880",
+   "patch_new": "0x1884（候选）",
+   "patch_note": "先修类尺寸+4，再修 tagCamTask.fp[1] 的 +4；两条一起才对齐。",
+   "single": false,
+   "risk": "CCBStageCam 双实例/数组 50 个任务；牵动任务调度/相机。",
+   "alternative": "补 IDB 对 tagCamTask 的 sizeof/对齐与 m_Task[13] 布局；确认 fp 数组是否被注释成 4 个指针但实际有 6 个。",
+   "raw_ins": [
+    [
+     "mov edx, dword ptr [ecx + 0x1f74]",
+     "mov edx, dword ptr [ecx + 0x1f7c]"
+    ],
+    [
+     "cmp dword ptr [ecx + 0x1f78], eax",
+     "cmp dword ptr [ecx + 0x1f80], eax"
+    ]
+   ]
+  }
+ ]
+}

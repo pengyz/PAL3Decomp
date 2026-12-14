@@ -1,0 +1,1608 @@
+{
+ "generated_at": "2026-12-14T21:10:00+08:00",
+ "source": "data/status/s4_diff_detail.json",
+ "source_mtime": "2026-12-14T20:01:18+08:00",
+ "population": {
+  "total": 2697,
+  "excluded": 51,
+  "remaining": 2655,
+  "partial": 2704
+ },
+ "method": {
+  "disasm": "capstone x86-32; pair by mnemonic+operand types; require same base/index/scale; ignore esp/ebp/eip and absolute addresses (target 0)",
+  "strict": "same function, >=2 mem-disp pairs with same nonzero delta"
+ },
+ "selected_60": {
+  "source": "data/status/s4_diff_detail.json",
+  "mtime": "2026-12-14T20:01:18+08:00",
+  "total": 2697,
+  "excluded": 51,
+  "remaining": 2655,
+  "selected_n": 60,
+  "n_diff_min": 1,
+  "n_diff_max": 4,
+  "loose_strict_functions": 0,
+  "clusters": [],
+  "loose_matcher_functions": 3,
+  "loose_matcher_clusters": 4,
+  "high_confidence_strict": 0,
+  "loose_diagnostic": [
+   {
+    "function": "CCBStage::CreatePreview(float)",
+    "va": "0x004e05b0",
+    "delta": -24811000,
+    "count": 4,
+    "evidence": {
+     "orig_ins": "0x4e05b0: fld dword ptr [0x17a95f8]",
+     "comp_ins": "0x4e05b0: fld dword ptr [0]",
+     "orig_disp": 24811000,
+     "comp_disp": 0,
+     "delta": -24811000,
+     "base": null,
+     "index": null,
+     "scale": 1,
+     "addr_o": 5113264,
+     "addr_c": 5113264
+    },
+    "reason": "absolute_reloc_zero_or_base_mismatch"
+   },
+   {
+    "function": "CCBStage::CreatePreview(float)",
+    "va": "0x004e05b0",
+    "delta": -12573264,
+    "count": 2,
+    "evidence": {
+     "orig_ins": "0x4e05c1: mov ecx, dword ptr [0xbfda50]",
+     "comp_ins": "0x4e05c1: mov ecx, dword ptr [0]",
+     "orig_disp": 12573264,
+     "comp_disp": 0,
+     "delta": -12573264,
+     "base": null,
+     "index": null,
+     "scale": 1,
+     "addr_o": 5113281,
+     "addr_c": 5113281
+    },
+    "reason": "absolute_reloc_zero_or_base_mismatch"
+   },
+   {
+    "function": "RenderTarget3::EndSceneGraph(void)",
+    "va": "0x004b67b0",
+    "delta": -12573280,
+    "count": 2,
+    "evidence": {
+     "orig_ins": "0x4b67b0: mov eax, dword ptr [0xbfda60]",
+     "comp_ins": "0x4b67b0: mov eax, dword ptr [0]",
+     "orig_disp": 12573280,
+     "comp_disp": 0,
+     "delta": -12573280,
+     "base": null,
+     "index": null,
+     "scale": 1,
+     "addr_o": 4941744,
+     "addr_c": 4941744
+    },
+    "reason": "absolute_reloc_zero_or_base_mismatch"
+   },
+   {
+    "function": "PalScript::ResetAll(void)",
+    "va": "0x00535010",
+    "delta": -36,
+    "count": 2,
+    "evidence": {
+     "orig_ins": "0x535023: mov byte ptr [ecx + 0x26], al",
+     "comp_ins": "0x535023: mov byte ptr [2], al",
+     "orig_disp": 38,
+     "comp_disp": 2,
+     "delta": -36,
+     "base": "ecx",
+     "index": null,
+     "scale": 1,
+     "addr_o": 5460003,
+     "addr_c": 5460003
+    },
+    "reason": "absolute_reloc_zero_or_base_mismatch"
+   }
+  ],
+  "source_sha256": "dbffe22792e4a63ddd98f3df8e6a9d9127c2a057b49adf9bec4c0649f1ba2cf0"
+ },
+ "full_population": {
+  "strict_functions": 268,
+  "strict_clusters": 121,
+  "singleton_clusters": 80,
+  "covered_by_top20": 207,
+  "delta_top": [
+   {
+    "delta": 4,
+    "delta_hex": "0x4",
+    "functions": 77
+   },
+   {
+    "delta": -4,
+    "delta_hex": "-0x4",
+    "functions": 22
+   },
+   {
+    "delta": 8,
+    "delta_hex": "0x8",
+    "functions": 20
+   },
+   {
+    "delta": -8,
+    "delta_hex": "-0x8",
+    "functions": 17
+   },
+   {
+    "delta": 152,
+    "delta_hex": "0x98",
+    "functions": 13
+   },
+   {
+    "delta": -12600224,
+    "delta_hex": "-0xc043a0",
+    "functions": 11
+   },
+   {
+    "delta": 184,
+    "delta_hex": "0xb8",
+    "functions": 11
+   },
+   {
+    "delta": 28,
+    "delta_hex": "0x1c",
+    "functions": 11
+   },
+   {
+    "delta": -152,
+    "delta_hex": "-0x98",
+    "functions": 10
+   },
+   {
+    "delta": 344,
+    "delta_hex": "0x158",
+    "functions": 10
+   }
+  ],
+  "coverage": {
+   "top20_sum_functions": 246,
+   "top20_unique_functions": 207,
+   "remaining": 2655
+  }
+ },
+ "top20": [
+  {
+   "rank": 1,
+   "delta": 4,
+   "delta_hex": "0x4",
+   "functions": 77,
+   "pairs": 364,
+   "classes": {
+    "CEffectSystem": 5,
+    "PalScript": 1,
+    "RenderTargetNode": 2,
+    "s_RoleState": 1,
+    "RenderTarget2": 17,
+    "CUtil": 7,
+    "SaleUI": 7,
+    "RoleSystem": 5,
+    "UIFrameWnd": 2,
+    "UILoadingFrm": 1,
+    "EffCallBackNode": 3,
+    "SceneObj": 1,
+    "PtrArray": 1,
+    "EffMultiPassNode": 1,
+    "CEffMeteor": 1,
+    "Scene": 1,
+    "Object3D": 3,
+    "SceneObjParam": 1,
+    "gbBinkVideo": 1,
+    "UICamera": 2,
+    "UITabCtrl": 1,
+    "PathObj": 1,
+    "UIListBox": 1,
+    "Config": 1,
+    "SoundContext": 1,
+    "CCBStageCam": 1,
+    "CCBParabolaWindow": 1,
+    "CCBStage": 1,
+    "NPC": 1,
+    "CCBRoleState": 1,
+    "CCBFiveNimbusWindow": 1,
+    "ScriptSystem": 1,
+    "MiniGame2Scene": 1,
+    "MainEquipUI": 1
+   },
+   "representative": "CEffectSystem::ResetEffectPool(void)",
+   "representative_va": "0x004c5d80",
+   "evidence": [
+    {
+     "orig_ins": "0x4c5d8f: lea edi, [edx + 0x1c]",
+     "comp_ins": "0x4c5d8f: lea edi, [edx + 0x20]",
+     "orig_disp": 28,
+     "comp_disp": 32,
+     "delta": 4,
+     "base": "edx",
+     "base_c": "edx",
+     "index": null,
+     "scale": 1,
+     "addr_o": 5004687,
+     "addr_c": 5004687
+    },
+    {
+     "orig_ins": "0x4c5d92: mov byte ptr [edx + 0xc], al",
+     "comp_ins": "0x4c5d92: mov byte ptr [edx + 0x10], al",
+     "orig_disp": 12,
+     "comp_disp": 16,
+     "delta": 4,
+     "base": "edx",
+     "base_c": "edx",
+     "index": null,
+     "scale": 1,
+     "addr_o": 5004690,
+     "addr_c": 5004690
+    }
+   ],
+   "other_functions": [
+    "PalScript::ReleaseFrame(void)",
+    "RenderTargetNode::Stop(int)",
+    "s_RoleState::CopyRoleData(int,char)",
+    "RenderTarget2::ClearTarget(void)",
+    "RenderTarget2::Reset(void)",
+    "RenderTarget2::ResetSurface(void)"
+   ],
+   "root_candidate": "member_table_shift",
+   "hypothesis": "跨类共同基类/公共前缀 +4；按 UDT 读回各 base_size，统一共同基类后全簇应同时消",
+   "confidence": "medium",
+   "members_all": [
+    "CEffectSystem::ResetEffectPool(void)",
+    "PalScript::ReleaseFrame(void)",
+    "RenderTargetNode::Stop(int)",
+    "s_RoleState::CopyRoleData(int,char)",
+    "RenderTarget2::ClearTarget(void)",
+    "RenderTarget2::Reset(void)",
+    "RenderTarget2::ResetSurface(void)",
+    "RenderTarget2::ResetTargetSlot(void)",
+    "CUtil::DispatchCommand(int *)",
+    "RenderTarget2::Deactivate(void)",
+    "SaleUI::AddItem(void)",
+    "CEffectSystem::Reset(void)",
+    "RoleSystem::AddVec3ToTarget(int,int)",
+    "RoleSystem::NotifyMoveComplete(void)",
+    "RenderTargetNode::UpdateParticleEffect(int)",
+    "UIFrameWnd::InitSharedPanel(void)",
+    "UILoadingFrm::ResetState(void)",
+    "EffCallBackNode::~EffCallBackNode(void)",
+    "SceneObj::~SceneObj(void)",
+    "PtrArray::GetAt(void *,uint)",
+    "CEffectSystem::HandleViewMove(float)",
+    "CUtil::RectIntersection(void)",
+    "EffMultiPassNode::BeginNextPass(void *,char)",
+    "CEffMeteor::CEffMeteor(void)",
+    "CUtil::CUtil(void)",
+    "CEffectSystem::FillDefaultUVSet(void)",
+    "EffCallBackNode::~EffCallBackNode",
+    "Scene::Reset(void)",
+    "RenderTarget2::Render_5740(void)",
+    "CUtil::~CUtil(void)",
+    "CUtil::RenderFrameY(int,int)",
+    "RenderTarget2::ProcessCameraPass(int)",
+    "SaleUI::ToggleSlot2(uchar)",
+    "Object3D::SetCentrePos(void)",
+    "SceneObjParam::UpdateCameraAndRole(gbGfxManager *)",
+    "SaleUI::ToggleSlot0(uchar)",
+    "SaleUI::ToggleSlot1(uchar)",
+    "SaleUI::ToggleSlot3(uchar)",
+    "SaleUI::ToggleSlot4(uchar)",
+    "gbBinkVideo::InitDisplayState(void)",
+    "UICamera::FindVisible(float *)",
+    "RenderTarget2::RenderFinal(int,int,int,int *,int,int)",
+    "RenderTarget2::RenderOverlay(int,int,int,int *,int,int)",
+    "RenderTarget2::RenderPostProcess(int,int,int,int *,int,int)",
+    "RenderTarget2::RenderScene(int,int,int,int *,int,int)",
+    "RenderTarget2::ProcessVideoPass(int)",
+    "UITabCtrl::Render(void)",
+    "Object3D::SetObjectPosition(float,float,float)",
+    "Object3D::VecAngle(float,float,float)",
+    "PathObj::CalcLength(void)",
+    "UIListBox::Reset(void)",
+    "RoleSystem::ProcessMoveCommand(int *)",
+    "Config::ParseSection(int)",
+    "SoundContext::CreateSubPanels(int)",
+    "CCBStageCam::PopulateCameraListView(void)",
+    "CCBParabolaWindow::HideAll(void)",
+    "CCBStage::MoveToAbsolute(int,int)",
+    "CEffectSystem::Update(void)",
+    "NPC::ShiftBufferData(int)",
+    "CCBRoleState::InitSelfAtt(void)",
+    "RoleSystem::ExecScriptDataCmd(int *)",
+    "RenderTarget2::Update(float)",
+    "RoleSystem::AllocPathPage(int,int)",
+    "UICamera::FindNearestTarget(void)",
+    "CUtil::InitGameSystems(void)",
+    "EffCallBackNode::UpdatePost(float)",
+    "RenderTarget2::ProcessSoundPass(int)",
+    "CCBFiveNimbusWindow::UpdateAnimation(int)",
+    "UIFrameWnd::OnPaintUpdate(void)",
+    "RenderTarget2::CameraInterpCallback(int)",
+    "ScriptSystem::SmoothTrackTarget(float,float,float,float)",
+    "MiniGame2Scene::UpdateMiniGame2(float)",
+    "CUtil::Update(float)",
+    "RenderTarget2::Resolve(void)",
+    "RenderTarget2::Init(void)",
+    "SaleUI::DestroySubFrames(void)",
+    "MainEquipUI::HandleMessage(int)"
+   ]
+  },
+  {
+   "rank": 2,
+   "delta": -4,
+   "delta_hex": "-0x4",
+   "functions": 22,
+   "pairs": 58,
+   "classes": {
+    "RoleSystem": 2,
+    "CCBStageShadow": 1,
+    "CEffCallBack": 1,
+    "CCBSystem": 1,
+    "ArcSceneObject": 1,
+    "RoleCameraCtrl": 1,
+    "UIAnimateCtrlEX": 1,
+    "UIScene": 1,
+    "UITabCtrl": 1,
+    "UI3DCtrl": 1,
+    "C3DSpark": 1,
+    "ScriptSystem": 1,
+    "SoundContext": 1,
+    "StateUI": 1,
+    "PathObj": 1,
+    "CEffMgr": 1,
+    "UITextArea": 1,
+    "PropUI": 1,
+    "MainEquipUI": 1,
+    "UIFrameWnd": 1,
+    "LineupUI": 1
+   },
+   "representative": "RoleSystem::AddVec3ToTarget(int,int)",
+   "representative_va": "0x00418970",
+   "evidence": [
+    {
+     "orig_ins": "0x418983: fld dword ptr [eax + 4]",
+     "comp_ins": "0x418984: fld dword ptr [eax]",
+     "orig_disp": 4,
+     "comp_disp": 0,
+     "delta": -4,
+     "base": "eax",
+     "base_c": "eax",
+     "index": null,
+     "scale": 1,
+     "addr_o": 4295043,
+     "addr_c": 4295044
+    },
+    {
+     "orig_ins": "0x418986: fadd dword ptr [ecx + 4]",
+     "comp_ins": "0x418986: fadd dword ptr [ecx]",
+     "orig_disp": 4,
+     "comp_disp": 0,
+     "delta": -4,
+     "base": "ecx",
+     "base_c": "ecx",
+     "index": null,
+     "scale": 1,
+     "addr_o": 4295046,
+     "addr_c": 4295046
+    }
+   ],
+   "other_functions": [
+    "CCBStageShadow::Destroy(void)",
+    "CEffCallBack::ResetState(int,int,int,int)",
+    "CCBSystem::SetCameraTransition(int,int,int,int,int,int,int)",
+    "ArcSceneObject::UpdateOscillation(float)",
+    "RoleCameraCtrl::SetViewPosition(int,int,int,char)",
+    "UIAnimateCtrlEX::NormalizeVector(int,int,int,int)"
+   ],
+   "root_candidate": "member_table_shift",
+   "hypothesis": "跨类共同基类/公共前缀 -4；按 UDT 读回各 base_size，统一共同基类后全簇应同时消",
+   "confidence": "medium",
+   "members_all": [
+    "RoleSystem::AddVec3ToTarget(int,int)",
+    "CCBStageShadow::Destroy(void)",
+    "CEffCallBack::ResetState(int,int,int,int)",
+    "CCBSystem::SetCameraTransition(int,int,int,int,int,int,int)",
+    "ArcSceneObject::UpdateOscillation(float)",
+    "RoleCameraCtrl::SetViewPosition(int,int,int,char)",
+    "UIAnimateCtrlEX::NormalizeVector(int,int,int,int)",
+    "UIScene::ClearColors(void)",
+    "UITabCtrl::Render(void)",
+    "UI3DCtrl::Render(void)",
+    "C3DSpark::Update(float)",
+    "ScriptSystem::UpdatePositions(void)",
+    "SoundContext::CreateSubPanels(int)",
+    "StateUI::UpdateScrollBars(void)",
+    "PathObj::GetPosition(float,float *,int *)",
+    "RoleSystem::ApplyMoveStep(double,int,float,char)",
+    "CEffMgr::UpdateEffect(float,int)",
+    "UITextArea::Render(void)",
+    "PropUI::InitUI(void)",
+    "MainEquipUI::UpdateCompareLayout(void)",
+    "UIFrameWnd::ProcessTimer(int,int,int,int)",
+    "LineupUI::InitItemList(void)"
+   ]
+  },
+  {
+   "rank": 3,
+   "delta": 8,
+   "delta_hex": "0x8",
+   "functions": 20,
+   "pairs": 61,
+   "classes": {
+    "Camera": 1,
+    "CEffModel": 1,
+    "EffCallBackNode": 1,
+    "EffMultiPassNode": 1,
+    "CEffMgr": 1,
+    "PalScriptMgr": 1,
+    "CEffShock": 1,
+    "CEffCylinder": 1,
+    "RoleSystem": 2,
+    "CCBStageCam": 4,
+    "PathObj": 1,
+    "Role": 1,
+    "CUtil": 2,
+    "RenderTarget2": 1,
+    "UIFrameWnd": 1
+   },
+   "representative": "Camera::IsTransitioning(void)",
+   "representative_va": "0x0041ee60",
+   "evidence": [
+    {
+     "orig_ins": "0x41ee83: fld dword ptr [edi + 4]",
+     "comp_ins": "0x41ee83: fld dword ptr [edi + 0xc]",
+     "orig_disp": 4,
+     "comp_disp": 12,
+     "delta": 8,
+     "base": "edi",
+     "base_c": "edi",
+     "index": null,
+     "scale": 1,
+     "addr_o": 4320899,
+     "addr_c": 4320899
+    },
+    {
+     "orig_ins": "0x41ee86: fsub dword ptr [esi + 0x80]",
+     "comp_ins": "0x41ee86: fsub dword ptr [esi + 0x88]",
+     "orig_disp": 128,
+     "comp_disp": 136,
+     "delta": 8,
+     "base": "esi",
+     "base_c": "esi",
+     "index": null,
+     "scale": 1,
+     "addr_o": 4320902,
+     "addr_c": 4320902
+    }
+   ],
+   "other_functions": [
+    "CEffModel::CEffModel(void)",
+    "EffCallBackNode::~EffCallBackNode(void)",
+    "EffMultiPassNode::BeginNextPass(void *,char)",
+    "CEffMgr::ReleaseCompletedEffects(void)",
+    "PalScriptMgr::CmdUpdateRolePath(float *,float *)",
+    "CEffShock::CEffShock(void)"
+   ],
+   "root_candidate": "member_table_shift",
+   "hypothesis": "跨类共同基类/公共前缀 +8；按 UDT 读回各 base_size，统一共同基类后全簇应同时消",
+   "confidence": "medium",
+   "members_all": [
+    "Camera::IsTransitioning(void)",
+    "CEffModel::CEffModel(void)",
+    "EffCallBackNode::~EffCallBackNode(void)",
+    "EffMultiPassNode::BeginNextPass(void *,char)",
+    "CEffMgr::ReleaseCompletedEffects(void)",
+    "PalScriptMgr::CmdUpdateRolePath(float *,float *)",
+    "CEffShock::CEffShock(void)",
+    "CEffCylinder::Init(void)",
+    "RoleSystem::InitDefaultState(void)",
+    "RoleSystem::ResetPathState(int)",
+    "CCBStageCam::PopulateCameraListView(void)",
+    "CCBStageCam::SetViewDistance(int)",
+    "PathObj::GetPosition(float,float *,int *)",
+    "Role::Role(void)",
+    "CCBStageCam::UpdateFollowTarget(int)",
+    "CCBStageCam::CalculateFOV(int)",
+    "CUtil::InitGameSystems(void)",
+    "RenderTarget2::CameraInterpCallback(int)",
+    "UIFrameWnd::ProcessTimer(int,int,int,int)",
+    "CUtil::Update(float)"
+   ]
+  },
+  {
+   "rank": 4,
+   "delta": -8,
+   "delta_hex": "-0x8",
+   "functions": 17,
+   "pairs": 39,
+   "classes": {
+    "Camera": 1,
+    "CameraCtrl": 1,
+    "PalScriptMgr": 1,
+    "UIAnimateCtrlEX": 1,
+    "UIScene": 2,
+    "Object3D": 3,
+    "UICamera": 1,
+    "UITabCtrl": 1,
+    "PathObj": 1,
+    "RoleSystem": 4,
+    "ScriptSystem": 1
+   },
+   "representative": "Camera::IsTransitioning(void)",
+   "representative_va": "0x0041ee60",
+   "evidence": [
+    {
+     "orig_ins": "0x41ee97: fld dword ptr [edi + 0xc]",
+     "comp_ins": "0x41ee97: fld dword ptr [edi + 4]",
+     "orig_disp": 12,
+     "comp_disp": 4,
+     "delta": -8,
+     "base": "edi",
+     "base_c": "edi",
+     "index": null,
+     "scale": 1,
+     "addr_o": 4320919,
+     "addr_c": 4320919
+    },
+    {
+     "orig_ins": "0x41ee9a: fsub dword ptr [esi + 0x88]",
+     "comp_ins": "0x41ee9a: fsub dword ptr [esi + 0x80]",
+     "orig_disp": 136,
+     "comp_disp": 128,
+     "delta": -8,
+     "base": "esi",
+     "base_c": "esi",
+     "index": null,
+     "scale": 1,
+     "addr_o": 4320922,
+     "addr_c": 4320922
+    }
+   ],
+   "other_functions": [
+    "CameraCtrl::SmoothTransition(int,int,int,int,int *,int)",
+    "PalScriptMgr::CmdUpdateRolePath(float *,float *)",
+    "UIAnimateCtrlEX::NormalizeVector(int,int,int,int)",
+    "UIScene::ClearColors(void)",
+    "Object3D::SetCentrePos(void)",
+    "UICamera::IsPointVisible(float *,char)"
+   ],
+   "root_candidate": "member_table_shift",
+   "hypothesis": "跨类共同基类/公共前缀 -8；按 UDT 读回各 base_size，统一共同基类后全簇应同时消",
+   "confidence": "medium",
+   "members_all": [
+    "Camera::IsTransitioning(void)",
+    "CameraCtrl::SmoothTransition(int,int,int,int,int *,int)",
+    "PalScriptMgr::CmdUpdateRolePath(float *,float *)",
+    "UIAnimateCtrlEX::NormalizeVector(int,int,int,int)",
+    "UIScene::ClearColors(void)",
+    "Object3D::SetCentrePos(void)",
+    "UICamera::IsPointVisible(float *,char)",
+    "UITabCtrl::Render(void)",
+    "Object3D::SetObjectPosition(float,float,float)",
+    "Object3D::VecAngle(float,float,float)",
+    "PathObj::CalcLength(void)",
+    "RoleSystem::ResetPathState(int)",
+    "RoleSystem::AdvancePathStep(float *)",
+    "RoleSystem::UpdateTransform(void)",
+    "RoleSystem::MoveRole(float *,int,int,int)",
+    "UIScene::ResizeContentAlt(int)",
+    "ScriptSystem::SmoothTrackTarget(float,float,float,float)"
+   ]
+  },
+  {
+   "rank": 5,
+   "delta": 152,
+   "delta_hex": "0x98",
+   "functions": 13,
+   "pairs": 47,
+   "classes": {
+    "StateUI": 3,
+    "UIRoleSelectDialog": 1,
+    "RoleShadow": 1,
+    "CCBSystem": 3,
+    "UIScenePanel": 1,
+    "UITitle_ArcSave": 1,
+    "MainPropUI": 2,
+    "TaskBookUI": 1
+   },
+   "representative": "StateUI::CallSlotMethod(int,uint)",
+   "representative_va": "0x00484140",
+   "evidence": [
+    {
+     "orig_ins": "0x48417b: mov edx, dword ptr [edi + 0x27788]",
+     "comp_ins": "0x48416d: mov edx, dword ptr [edi + 0x27820]",
+     "orig_disp": 161672,
+     "comp_disp": 161824,
+     "delta": 152,
+     "base": "edi",
+     "base_c": "edi",
+     "index": null,
+     "scale": 1,
+     "addr_o": 4735355,
+     "addr_c": 4735341
+    },
+    {
+     "orig_ins": "0x484181: lea ecx, [edi + 0x27788]",
+     "comp_ins": "0x484173: lea eax, [edi + 0x27820]",
+     "orig_disp": 161672,
+     "comp_disp": 161824,
+     "delta": 152,
+     "base": "edi",
+     "base_c": "edi",
+     "index": null,
+     "scale": 1,
+     "addr_o": 4735361,
+     "addr_c": 4735347
+    }
+   ],
+   "other_functions": [
+    "UIRoleSelectDialog::DestroyStatics(void)",
+    "RoleShadow::CreateFromTemplate(uchar)",
+    "CCBSystem::CreateProtectedObj(int,int,int,int,void const *)",
+    "StateUI::UpdateRoleTooltip(int)",
+    "UIScenePanel::UIScenePanel(void)",
+    "CCBSystem::PassCmdToThread(int)"
+   ],
+   "root_candidate": "member_table_shift",
+   "hypothesis": "类内/跨类成员表 +152；需 UDT 读回确认共同基类或数组成员后再修",
+   "confidence": "low",
+   "members_all": [
+    "StateUI::CallSlotMethod(int,uint)",
+    "UIRoleSelectDialog::DestroyStatics(void)",
+    "RoleShadow::CreateFromTemplate(uchar)",
+    "CCBSystem::CreateProtectedObj(int,int,int,int,void const *)",
+    "StateUI::UpdateRoleTooltip(int)",
+    "UIScenePanel::UIScenePanel(void)",
+    "CCBSystem::PassCmdToThread(int)",
+    "CCBSystem::GetSameThreadNum(int)",
+    "UITitle_ArcSave::InitEquipScreen(void)",
+    "MainPropUI::DisplayCaption(int)",
+    "StateUI::DisplayCaption(int)",
+    "MainPropUI::MainPropUI(void)",
+    "TaskBookUI::CreateEntry(int,int,int,int)"
+   ]
+  },
+  {
+   "rank": 6,
+   "delta": -12600224,
+   "delta_hex": "-0xc043a0",
+   "functions": 11,
+   "pairs": 56,
+   "classes": {
+    "RoleSystem": 1,
+    "NPC": 1,
+    "ScriptSystem": 1,
+    "Comp_DonateUI": 1,
+    "PalScript": 1,
+    "scAsmDecoder": 1,
+    "StateUI": 1,
+    "LineupUI": 1,
+    "PAL_GDB": 1,
+    "s_RoleState": 1,
+    "RoleStatePanel": 1
+   },
+   "representative": "RoleSystem::ForceStopRole(int)",
+   "representative_va": "0x0040c9a0",
+   "evidence": [
+    {
+     "orig_ins": "0x40c9b1: lea edi, [esi + 0xc05f60]",
+     "comp_ins": "0x40c9b7: lea edi, [esi + 0x1bc0]",
+     "orig_disp": 12607328,
+     "comp_disp": 7104,
+     "delta": -12600224,
+     "base": "esi",
+     "base_c": "esi",
+     "index": null,
+     "scale": 1,
+     "addr_o": 4245937,
+     "addr_c": 4245943
+    },
+    {
+     "orig_ins": "0x40c9cd: mov dword ptr [esi + 0xc061d8], 1",
+     "comp_ins": "0x40c9d6: mov dword ptr [esi + 0x1e38], 1",
+     "orig_disp": 12607960,
+     "comp_disp": 7736,
+     "delta": -12600224,
+     "base": "esi",
+     "base_c": "esi",
+     "index": null,
+     "scale": 1,
+     "addr_o": 4245965,
+     "addr_c": 4245974
+    }
+   ],
+   "other_functions": [
+    "NPC::InitAll(void)",
+    "ScriptSystem::RunEvent(int,int)",
+    "Comp_DonateUI::ProcessInput(int)",
+    "PalScript::Op_RoleActive(void)",
+    "scAsmDecoder::Execute(int,char)",
+    "StateUI::UpdateScrollValues(void)"
+   ],
+   "root_candidate": "const_pool_associated",
+   "hypothesis": "不修成员表；先查全局基址/池口径",
+   "confidence": "high",
+   "members_all": [
+    "RoleSystem::ForceStopRole(int)",
+    "NPC::InitAll(void)",
+    "ScriptSystem::RunEvent(int,int)",
+    "Comp_DonateUI::ProcessInput(int)",
+    "PalScript::Op_RoleActive(void)",
+    "scAsmDecoder::Execute(int,char)",
+    "StateUI::UpdateScrollValues(void)",
+    "LineupUI::LoadRoleData(void)",
+    "PAL_GDB::LoadSkillData(void)",
+    "s_RoleState::LoadAndSetupRole(void)",
+    "RoleStatePanel::Update(int,int)"
+   ]
+  },
+  {
+   "rank": 7,
+   "delta": 184,
+   "delta_hex": "0xb8",
+   "functions": 11,
+   "pairs": 46,
+   "classes": {
+    "CCBStage": 11
+   },
+   "representative": "CCBStage::StartSubTask(int)",
+   "representative_va": "0x004fce00",
+   "evidence": [
+    {
+     "orig_ins": "0x4fce3c: cmp byte ptr [esi + 0x2b], 1",
+     "comp_ins": "0x4fce2e: cmp byte ptr [esi + 0xe3], 1",
+     "orig_disp": 43,
+     "comp_disp": 227,
+     "delta": 184,
+     "base": "esi",
+     "base_c": "esi",
+     "index": null,
+     "scale": 1,
+     "addr_o": 5230140,
+     "addr_c": 5230126
+    },
+    {
+     "orig_ins": "0x4fce47: fsub dword ptr [esi + 0x18]",
+     "comp_ins": "0x4fce3c: fsub dword ptr [esi + 0xd0]",
+     "orig_disp": 24,
+     "comp_disp": 208,
+     "delta": 184,
+     "base": "esi",
+     "base_c": "esi",
+     "index": null,
+     "scale": 1,
+     "addr_o": 5230151,
+     "addr_c": 5230140
+    }
+   ],
+   "other_functions": [
+    "CCBStage::ProcessStageTask(void *)",
+    "CCBStage::TaskShowLevelUp(int)",
+    "CCBStage::TaskShowSkillLearned(int)",
+    "CCBStage::TaskBlendToEnd(int)",
+    "CCBStage::TaskBlendToReady(int)",
+    "CCBStage::IsTaskValid(int)"
+   ],
+   "root_candidate": "class_size",
+   "hypothesis": "若 CCBStage.binary_size/数组步长错，先统一 CCBStage 尺寸；否则查 known_members 缺项",
+   "confidence": "low",
+   "members_all": [
+    "CCBStage::StartSubTask(int)",
+    "CCBStage::ProcessStageTask(void *)",
+    "CCBStage::TaskShowLevelUp(int)",
+    "CCBStage::TaskShowSkillLearned(int)",
+    "CCBStage::TaskBlendToEnd(int)",
+    "CCBStage::TaskBlendToReady(int)",
+    "CCBStage::IsTaskValid(int)",
+    "CCBStage::IsSubTaskValid(int,int)",
+    "CCBStage::IsAllSubTaskFinished(int)",
+    "CCBStage::IsSubTaskFinished(int,int)",
+    "CCBStage::ProcShowFiveLineup(int)"
+   ]
+  },
+  {
+   "rank": 8,
+   "delta": 28,
+   "delta_hex": "0x1c",
+   "functions": 11,
+   "pairs": 40,
+   "classes": {
+    "RenderTarget2": 4,
+    "CEffCylinder": 1,
+    "CEffgbParticle": 1,
+    "CEffShock": 1,
+    "CEffSParticle": 1,
+    "GeomNode": 1,
+    "SceneInfo": 2
+   },
+   "representative": "RenderTarget2::RenderFinal(int,int,int,int *,int,int)",
+   "representative_va": "0x004c3ad0",
+   "evidence": [
+    {
+     "orig_ins": "0x4c3b7b: mov dword ptr [edx], ecx",
+     "comp_ins": "0x4c3b80: mov dword ptr [edx + 0x1c], ecx",
+     "orig_disp": 0,
+     "comp_disp": 28,
+     "delta": 28,
+     "base": "edx",
+     "base_c": "edx",
+     "index": null,
+     "scale": 1,
+     "addr_o": 4995963,
+     "addr_c": 4995968
+    },
+    {
+     "orig_ins": "0x4c3b80: mov dword ptr [edx + 4], ecx",
+     "comp_ins": "0x4c3b86: mov dword ptr [edx + 0x20], ecx",
+     "orig_disp": 4,
+     "comp_disp": 32,
+     "delta": 28,
+     "base": "edx",
+     "base_c": "edx",
+     "index": null,
+     "scale": 1,
+     "addr_o": 4995968,
+     "addr_c": 4995974
+    }
+   ],
+   "other_functions": [
+    "RenderTarget2::RenderOverlay(int,int,int,int *,int,int)",
+    "RenderTarget2::RenderPostProcess(int,int,int,int *,int,int)",
+    "RenderTarget2::RenderScene(int,int,int,int *,int,int)",
+    "CEffCylinder::ProcessData(void)",
+    "CEffgbParticle::SetData(int,int,int,int *,int,int)",
+    "CEffShock::LoadTexture(int,int,int,int *,int,int)"
+   ],
+   "root_candidate": "member_table_shift",
+   "hypothesis": "类内/跨类成员表 +28；需 UDT 读回确认共同基类或数组成员后再修",
+   "confidence": "low",
+   "members_all": [
+    "RenderTarget2::RenderFinal(int,int,int,int *,int,int)",
+    "RenderTarget2::RenderOverlay(int,int,int,int *,int,int)",
+    "RenderTarget2::RenderPostProcess(int,int,int,int *,int,int)",
+    "RenderTarget2::RenderScene(int,int,int,int *,int,int)",
+    "CEffCylinder::ProcessData(void)",
+    "CEffgbParticle::SetData(int,int,int,int *,int,int)",
+    "CEffShock::LoadTexture(int,int,int,int *,int,int)",
+    "CEffSParticle::Render(int,int,int,int *,int,int)",
+    "GeomNode::DestroyChildren(int)",
+    "SceneInfo::CheckBoundsBottomCombo(float)",
+    "SceneInfo::CheckBoundsRightCombo(float)"
+   ]
+  },
+  {
+   "rank": 9,
+   "delta": 344,
+   "delta_hex": "0x158",
+   "functions": 10,
+   "pairs": 26,
+   "classes": {
+    "Scene": 1,
+    "CCBEditor": 1,
+    "PalScript": 1,
+    "UISceneMap": 1,
+    "MainPropUI": 2,
+    "StateUI": 1,
+    "TaskBookUI": 1,
+    "UITitle_JDHY": 2
+   },
+   "representative": "Scene::ShowPage(void)",
+   "representative_va": "0x004a8150",
+   "evidence": [
+    {
+     "orig_ins": "0x4a81cf: lea ecx, [esi + 0x5e98]",
+     "comp_ins": "0x4a81c1: lea edx, [esi + 0x5ff0]",
+     "orig_disp": 24216,
+     "comp_disp": 24560,
+     "delta": 344,
+     "base": "esi",
+     "base_c": "esi",
+     "index": null,
+     "scale": 1,
+     "addr_o": 4882895,
+     "addr_c": 4882881
+    },
+    {
+     "orig_ins": "0x4a81dc: lea ecx, [esi + 0x5ff0]",
+     "comp_ins": "0x4a81cd: lea eax, [esi + 0x6148]",
+     "orig_disp": 24560,
+     "comp_disp": 24904,
+     "delta": 344,
+     "base": "esi",
+     "base_c": "esi",
+     "index": null,
+     "scale": 1,
+     "addr_o": 4882908,
+     "addr_c": 4882893
+    }
+   ],
+   "other_functions": [
+    "CCBEditor::InvokeItemMethod(void)",
+    "PalScript::InitMainUIScripts(void)",
+    "UISceneMap::ShowPage(void)",
+    "MainPropUI::ShowPage(void)",
+    "StateUI::ShowPage(void)",
+    "MainPropUI::~MainPropUI(void)"
+   ],
+   "root_candidate": "member_table_shift",
+   "hypothesis": "类内/跨类成员表 +344；需 UDT 读回确认共同基类或数组成员后再修",
+   "confidence": "low",
+   "members_all": [
+    "Scene::ShowPage(void)",
+    "CCBEditor::InvokeItemMethod(void)",
+    "PalScript::InitMainUIScripts(void)",
+    "UISceneMap::ShowPage(void)",
+    "MainPropUI::ShowPage(void)",
+    "StateUI::ShowPage(void)",
+    "MainPropUI::~MainPropUI(void)",
+    "TaskBookUI::RefreshTaskList(void)",
+    "UITitle_JDHY::UpdateButtonStates(void)",
+    "UITitle_JDHY::InitNoteItems(void)"
+   ]
+  },
+  {
+   "rank": 10,
+   "delta": -152,
+   "delta_hex": "-0x98",
+   "functions": 10,
+   "pairs": 24,
+   "classes": {
+    "UILoadingFrm": 1,
+    "UISceneFrm": 1,
+    "CCBUIPanel": 1,
+    "RoleShadow": 1,
+    "LineupUI": 1,
+    "RoleStatePanel": 1,
+    "UIRoleDialog": 1,
+    "MainPropUI": 1,
+    "StateUI": 1,
+    "Scene": 1
+   },
+   "representative": "UILoadingFrm::DestroyFrames(void)",
+   "representative_va": "0x00483300",
+   "evidence": [
+    {
+     "orig_ins": "0x483324: lea eax, [esi + 0x1c8]",
+     "comp_ins": "0x483303: lea ecx, [esi + 0x130]",
+     "orig_disp": 456,
+     "comp_disp": 304,
+     "delta": -152,
+     "base": "esi",
+     "base_c": "esi",
+     "index": null,
+     "scale": 1,
+     "addr_o": 4731684,
+     "addr_c": 4731651
+    },
+    {
+     "orig_ins": "0x48333d: lea ecx, [esi + 0x130]",
+     "comp_ins": "0x48330e: lea ecx, [esi + 0x98]",
+     "orig_disp": 304,
+     "comp_disp": 152,
+     "delta": -152,
+     "base": "esi",
+     "base_c": "esi",
+     "index": null,
+     "scale": 1,
+     "addr_o": 4731709,
+     "addr_c": 4731662
+    }
+   ],
+   "other_functions": [
+    "UISceneFrm::CallFaceMethod(int,uchar)",
+    "CCBUIPanel::~CCBUIPanel",
+    "RoleShadow::CreateFromTemplate(uchar)",
+    "LineupUI::SetAdornVisible(uchar)",
+    "RoleStatePanel::SetItemData(int,uint)",
+    "UIRoleDialog::Update(int,int)"
+   ],
+   "root_candidate": "member_table_shift",
+   "hypothesis": "类内/跨类成员表 -152；需 UDT 读回确认共同基类或数组成员后再修",
+   "confidence": "low",
+   "members_all": [
+    "UILoadingFrm::DestroyFrames(void)",
+    "UISceneFrm::CallFaceMethod(int,uchar)",
+    "CCBUIPanel::~CCBUIPanel",
+    "RoleShadow::CreateFromTemplate(uchar)",
+    "LineupUI::SetAdornVisible(uchar)",
+    "RoleStatePanel::SetItemData(int,uint)",
+    "UIRoleDialog::Update(int,int)",
+    "MainPropUI::DisplayCaption(int)",
+    "StateUI::DisplayCaption(int)",
+    "Scene::CreateNoteEntry(int,int,int,char,int,int,uchar)"
+   ]
+  },
+  {
+   "rank": 11,
+   "delta": 16,
+   "delta_hex": "0x10",
+   "functions": 7,
+   "pairs": 17,
+   "classes": {
+    "CEffCylinder": 1,
+    "CEffExplosive": 1,
+    "CEffShock": 1,
+    "ScreenEffectNode": 1,
+    "PalScriptMgr": 3
+   },
+   "representative": "CEffCylinder::InitDefaultUVSet(int,int)",
+   "representative_va": "0x004c5210",
+   "evidence": [
+    {
+     "orig_ins": "0x4c528a: fst dword ptr [eax - 0x18]",
+     "comp_ins": "0x4c529d: fst dword ptr [eax - 8]",
+     "orig_disp": -24,
+     "comp_disp": -8,
+     "delta": 16,
+     "base": "eax",
+     "base_c": "eax",
+     "index": null,
+     "scale": 1,
+     "addr_o": 5001866,
+     "addr_c": 5001885
+    },
+    {
+     "orig_ins": "0x4c5291: fstp dword ptr [eax - 0x10]",
+     "comp_ins": "0x4c52a6: fstp dword ptr [eax]",
+     "orig_disp": -16,
+     "comp_disp": 0,
+     "delta": 16,
+     "base": "eax",
+     "base_c": "eax",
+     "index": null,
+     "scale": 1,
+     "addr_o": 5001873,
+     "addr_c": 5001894
+    }
+   ],
+   "other_functions": [
+    "CEffExplosive::InitDefaultUVSet(int,int)",
+    "CEffShock::CreateGeom(int,int)",
+    "ScreenEffectNode::LoadTexture(int)",
+    "PalScriptMgr::CmdRoleMoveSmooth(int,uchar)",
+    "PalScriptMgr::CmdPushCmd04(int,uchar)",
+    "PalScriptMgr::CmdPushCmd14(int,uchar)"
+   ],
+   "root_candidate": "member_table_shift",
+   "hypothesis": "类内/跨类成员表 +16；需 UDT 读回确认共同基类或数组成员后再修",
+   "confidence": "low",
+   "members_all": [
+    "CEffCylinder::InitDefaultUVSet(int,int)",
+    "CEffExplosive::InitDefaultUVSet(int,int)",
+    "CEffShock::CreateGeom(int,int)",
+    "ScreenEffectNode::LoadTexture(int)",
+    "PalScriptMgr::CmdRoleMoveSmooth(int,uchar)",
+    "PalScriptMgr::CmdPushCmd04(int,uchar)",
+    "PalScriptMgr::CmdPushCmd14(int,uchar)"
+   ]
+  },
+  {
+   "rank": 12,
+   "delta": 20,
+   "delta_hex": "0x14",
+   "functions": 6,
+   "pairs": 22,
+   "classes": {
+    "CCBUICtrl": 1,
+    "CameraCtrl": 1,
+    "CEffectSystem": 2,
+    "RoleSystem": 1,
+    "C3DSpark": 1
+   },
+   "representative": "CCBUICtrl::SetItemData(int,int,int,int)",
+   "representative_va": "0x00469d00",
+   "evidence": [
+    {
+     "orig_ins": "0x469d1e: mov dword ptr [ecx - 4], edx",
+     "comp_ins": "0x469d19: mov dword ptr [ecx + 0x10], edx",
+     "orig_disp": -4,
+     "comp_disp": 16,
+     "delta": 20,
+     "base": "ecx",
+     "base_c": "ecx",
+     "index": null,
+     "scale": 1,
+     "addr_o": 4627742,
+     "addr_c": 4627737
+    },
+    {
+     "orig_ins": "0x469d23: mov dword ptr [ecx], edx",
+     "comp_ins": "0x469d1f: mov dword ptr [ecx + 0x14], eax",
+     "orig_disp": 0,
+     "comp_disp": 20,
+     "delta": 20,
+     "base": "ecx",
+     "base_c": "ecx",
+     "index": null,
+     "scale": 1,
+     "addr_o": 4627747,
+     "addr_c": 4627743
+    }
+   ],
+   "other_functions": [
+    "CameraCtrl::SmoothTransition(int,int,int,int,int *,int)",
+    "CEffectSystem::FillDefaultUVSet(void)",
+    "RoleSystem::UpdatePosition(void)",
+    "C3DSpark::Update(float)",
+    "CEffectSystem::IsVisible(void)"
+   ],
+   "root_candidate": "member_table_shift",
+   "hypothesis": "类内/跨类成员表 +20；需 UDT 读回确认共同基类或数组成员后再修",
+   "confidence": "low",
+   "members_all": [
+    "CCBUICtrl::SetItemData(int,int,int,int)",
+    "CameraCtrl::SmoothTransition(int,int,int,int,int *,int)",
+    "CEffectSystem::FillDefaultUVSet(void)",
+    "RoleSystem::UpdatePosition(void)",
+    "C3DSpark::Update(float)",
+    "CEffectSystem::IsVisible(void)"
+   ]
+  },
+  {
+   "rank": 13,
+   "delta": -16,
+   "delta_hex": "-0x10",
+   "functions": 5,
+   "pairs": 18,
+   "classes": {
+    "Actor": 1,
+    "RoleSystem": 1,
+    "gbBinkVideo": 1,
+    "CCBRoleState": 1,
+    "UIGameOver": 1
+   },
+   "representative": "Actor::ClearArrayEntry(void)",
+   "representative_va": "0x005375b0",
+   "evidence": [
+    {
+     "orig_ins": "0x5375cf: mov dword ptr [eax + 0x14], ecx",
+     "comp_ins": "0x5375b9: mov dword ptr [eax + 4], edx",
+     "orig_disp": 20,
+     "comp_disp": 4,
+     "delta": -16,
+     "base": "eax",
+     "base_c": "eax",
+     "index": null,
+     "scale": 1,
+     "addr_o": 5469647,
+     "addr_c": 5469625
+    },
+    {
+     "orig_ins": "0x5375d2: mov dword ptr [eax + 0x18], ecx",
+     "comp_ins": "0x5375bc: mov dword ptr [eax + 8], edx",
+     "orig_disp": 24,
+     "comp_disp": 8,
+     "delta": -16,
+     "base": "eax",
+     "base_c": "eax",
+     "index": null,
+     "scale": 1,
+     "addr_o": 5469650,
+     "addr_c": 5469628
+    }
+   ],
+   "other_functions": [
+    "RoleSystem::InitDefaultState(void)",
+    "gbBinkVideo::SetAudioParam(void)",
+    "CCBRoleState::UpdatePanel(int)",
+    "UIGameOver::SetupDisplay(int)"
+   ],
+   "root_candidate": "member_table_shift",
+   "hypothesis": "类内/跨类成员表 -16；需 UDT 读回确认共同基类或数组成员后再修",
+   "confidence": "low",
+   "members_all": [
+    "Actor::ClearArrayEntry(void)",
+    "RoleSystem::InitDefaultState(void)",
+    "gbBinkVideo::SetAudioParam(void)",
+    "CCBRoleState::UpdatePanel(int)",
+    "UIGameOver::SetupDisplay(int)"
+   ]
+  },
+  {
+   "rank": 14,
+   "delta": 12,
+   "delta_hex": "0xc",
+   "functions": 4,
+   "pairs": 13,
+   "classes": {
+    "CCBStageShadow": 1,
+    "CCBStageScene": 1,
+    "MUIDialog": 1,
+    "RoleSystem": 1
+   },
+   "representative": "CCBStageShadow::Destroy(void)",
+   "representative_va": "0x00512240",
+   "evidence": [
+    {
+     "orig_ins": "0x512267: mov dword ptr [eax - 4], ecx",
+     "comp_ins": "0x512272: mov dword ptr [eax + 8], ecx",
+     "orig_disp": -4,
+     "comp_disp": 8,
+     "delta": 12,
+     "base": "eax",
+     "base_c": "eax",
+     "index": null,
+     "scale": 1,
+     "addr_o": 5317223,
+     "addr_c": 5317234
+    },
+    {
+     "orig_ins": "0x512271: mov dword ptr [eax + 8], ecx",
+     "comp_ins": "0x512275: mov dword ptr [eax + 0x14], ecx",
+     "orig_disp": 8,
+     "comp_disp": 20,
+     "delta": 12,
+     "base": "eax",
+     "base_c": "eax",
+     "index": null,
+     "scale": 1,
+     "addr_o": 5317233,
+     "addr_c": 5317237
+    }
+   ],
+   "other_functions": [
+    "CCBStageScene::InitCameraPositions(void)",
+    "MUIDialog::SetSlotCaption(int)",
+    "RoleSystem::UpdateMovement(float,int)"
+   ],
+   "root_candidate": "member_table_shift",
+   "hypothesis": "类内/跨类成员表 +12；需 UDT 读回确认共同基类或数组成员后再修",
+   "confidence": "low",
+   "members_all": [
+    "CCBStageShadow::Destroy(void)",
+    "CCBStageScene::InitCameraPositions(void)",
+    "MUIDialog::SetSlotCaption(int)",
+    "RoleSystem::UpdateMovement(float,int)"
+   ]
+  },
+  {
+   "rank": 15,
+   "delta": -1,
+   "delta_hex": "-0x1",
+   "functions": 4,
+   "pairs": 13,
+   "classes": {
+    "UICaption": 1,
+    "CCBStageRole": 1,
+    "gbBinkVideo": 1,
+    "CEffectSystem": 1
+   },
+   "representative": "UICaption::RenderContent(void)",
+   "representative_va": "0x00450440",
+   "evidence": [
+    {
+     "orig_ins": "0x4504e4: mov cl, byte ptr [esi + 5]",
+     "comp_ins": "0x45046b: mov dl, byte ptr [esi + 4]",
+     "orig_disp": 5,
+     "comp_disp": 4,
+     "delta": -1,
+     "base": "esi",
+     "base_c": "esi",
+     "index": null,
+     "scale": 1,
+     "addr_o": 4523236,
+     "addr_c": 4523115
+    },
+    {
+     "orig_ins": "0x4504ea: mov dl, byte ptr [esi + 6]",
+     "comp_ins": "0x45046e: mov al, byte ptr [esi + 5]",
+     "orig_disp": 6,
+     "comp_disp": 5,
+     "delta": -1,
+     "base": "esi",
+     "base_c": "esi",
+     "index": null,
+     "scale": 1,
+     "addr_o": 4523242,
+     "addr_c": 4523118
+    }
+   ],
+   "other_functions": [
+    "CCBStageRole::CCBStageRole(void)",
+    "gbBinkVideo::InitDisplayState(void)",
+    "CEffectSystem::Update(void)"
+   ],
+   "root_candidate": "member_table_shift",
+   "hypothesis": "类内/跨类成员表 -1；需 UDT 读回确认共同基类或数组成员后再修",
+   "confidence": "low",
+   "members_all": [
+    "UICaption::RenderContent(void)",
+    "CCBStageRole::CCBStageRole(void)",
+    "gbBinkVideo::InitDisplayState(void)",
+    "CEffectSystem::Update(void)"
+   ]
+  },
+  {
+   "rank": 16,
+   "delta": 2760,
+   "delta_hex": "0xac8",
+   "functions": 4,
+   "pairs": 11,
+   "classes": {
+    "CCBSystem": 1,
+    "CCBStage": 3
+   },
+   "representative": "CCBSystem::EndBattle(int)",
+   "representative_va": "0x00500170",
+   "evidence": [
+    {
+     "orig_ins": "0x5001c1: mov ecx, dword ptr [edi]",
+     "comp_ins": "0x5001bf: mov eax, dword ptr [edi + esi + 0xac8]",
+     "orig_disp": 0,
+     "comp_disp": 2760,
+     "delta": 2760,
+     "base": "edi",
+     "base_c": "edi",
+     "index": null,
+     "scale": 1,
+     "addr_o": 5243329,
+     "addr_c": 5243327
+    },
+    {
+     "orig_ins": "0x5001d0: mov edx, dword ptr [edi]",
+     "comp_ins": "0x5001d3: mov ecx, dword ptr [edi + esi + 0xac8]",
+     "orig_disp": 0,
+     "comp_disp": 2760,
+     "delta": 2760,
+     "base": "edi",
+     "base_c": "edi",
+     "index": null,
+     "scale": 1,
+     "addr_o": 5243344,
+     "addr_c": 5243347
+    }
+   ],
+   "other_functions": [
+    "CCBStage::TaskMoveToStart(int)",
+    "CCBStage::TaskReturnToIdle(int)",
+    "CCBStage::ProcShowName(uint)"
+   ],
+   "root_candidate": "member_table_shift",
+   "hypothesis": "类内/跨类成员表 +2760；需 UDT 读回确认共同基类或数组成员后再修",
+   "confidence": "low",
+   "members_all": [
+    "CCBSystem::EndBattle(int)",
+    "CCBStage::TaskMoveToStart(int)",
+    "CCBStage::TaskReturnToIdle(int)",
+    "CCBStage::ProcShowName(uint)"
+   ]
+  },
+  {
+   "rank": 17,
+   "delta": 548,
+   "delta_hex": "0x224",
+   "functions": 4,
+   "pairs": 10,
+   "classes": {
+    "ChoseCompose": 1,
+    "UITitle_XJTM": 2,
+    "StateUI": 1
+   },
+   "representative": "ChoseCompose::InitCompose(void)",
+   "representative_va": "0x004a2170",
+   "evidence": [
+    {
+     "orig_ins": "0x4a2205: lea ecx, [esi + 0x578]",
+     "comp_ins": "0x4a21f7: lea ecx, [esi + 0x79c]",
+     "orig_disp": 1400,
+     "comp_disp": 1948,
+     "delta": 548,
+     "base": "esi",
+     "base_c": "esi",
+     "index": null,
+     "scale": 1,
+     "addr_o": 4858373,
+     "addr_c": 4858359
+    },
+    {
+     "orig_ins": "0x4a2215: lea ecx, [esi + 0x610]",
+     "comp_ins": "0x4a2203: lea edx, [esi + 0x834]",
+     "orig_disp": 1552,
+     "comp_disp": 2100,
+     "delta": 548,
+     "base": "esi",
+     "base_c": "esi",
+     "index": null,
+     "scale": 1,
+     "addr_o": 4858389,
+     "addr_c": 4858371
+    }
+   ],
+   "other_functions": [
+    "UITitle_XJTM::DestroyStatics(void)",
+    "UITitle_XJTM::DestroyStaticsEx(void)",
+    "StateUI::UpdateScrollBars(void)"
+   ],
+   "root_candidate": "member_table_shift",
+   "hypothesis": "类内/跨类成员表 +548；需 UDT 读回确认共同基类或数组成员后再修",
+   "confidence": "low",
+   "members_all": [
+    "ChoseCompose::InitCompose(void)",
+    "UITitle_XJTM::DestroyStatics(void)",
+    "UITitle_XJTM::DestroyStaticsEx(void)",
+    "StateUI::UpdateScrollBars(void)"
+   ]
+  },
+  {
+   "rank": 18,
+   "delta": -36,
+   "delta_hex": "-0x24",
+   "functions": 4,
+   "pairs": 10,
+   "classes": {
+    "ObjectCamera": 1,
+    "SceneInfo": 3
+   },
+   "representative": "ObjectCamera::Create(void)",
+   "representative_va": "0x0047c590",
+   "evidence": [
+    {
+     "orig_ins": "0x47c5b4: mov dword ptr [eax + 0x28], ecx",
+     "comp_ins": "0x47c5b6: mov dword ptr [eax + 4], ecx",
+     "orig_disp": 40,
+     "comp_disp": 4,
+     "delta": -36,
+     "base": "eax",
+     "base_c": "eax",
+     "index": null,
+     "scale": 1,
+     "addr_o": 4703668,
+     "addr_c": 4703670
+    },
+    {
+     "orig_ins": "0x47c5b7: mov dword ptr [eax + 0x2c], ecx",
+     "comp_ins": "0x47c5b9: mov dword ptr [eax + 8], ecx",
+     "orig_disp": 44,
+     "comp_disp": 8,
+     "delta": -36,
+     "base": "eax",
+     "base_c": "eax",
+     "index": null,
+     "scale": 1,
+     "addr_o": 4703671,
+     "addr_c": 4703673
+    }
+   ],
+   "other_functions": [
+    "SceneInfo::UpdateScaling(float)",
+    "SceneInfo::CheckHitLeft(float)",
+    "SceneInfo::ProcessCollision(int,int)"
+   ],
+   "root_candidate": "member_table_shift",
+   "hypothesis": "类内/跨类成员表 -36；需 UDT 读回确认共同基类或数组成员后再修",
+   "confidence": "low",
+   "members_all": [
+    "ObjectCamera::Create(void)",
+    "SceneInfo::UpdateScaling(float)",
+    "SceneInfo::CheckHitLeft(float)",
+    "SceneInfo::ProcessCollision(int,int)"
+   ]
+  },
+  {
+   "rank": 19,
+   "delta": -548,
+   "delta_hex": "-0x224",
+   "functions": 3,
+   "pairs": 10,
+   "classes": {
+    "UISceneFace": 1,
+    "UIBigMap": 1,
+    "RoleStatePanel": 1
+   },
+   "representative": "UISceneFace::UpdateFacePosition(void)",
+   "representative_va": "0x0052d0f0",
+   "evidence": [
+    {
+     "orig_ins": "0x52d183: mov dword ptr [esi + 0x70], 0x3f800000",
+     "comp_ins": "0x52d18c: mov dword ptr [esi - 0x1b4], 0x3f800000",
+     "orig_disp": 112,
+     "comp_disp": -436,
+     "delta": -548,
+     "base": "esi",
+     "base_c": "esi",
+     "index": null,
+     "scale": 1,
+     "addr_o": 5427587,
+     "addr_c": 5427596
+    },
+    {
+     "orig_ins": "0x52d19e: mov dword ptr [esi + 0x294], 0x3f800000",
+     "comp_ins": "0x52d1a9: mov dword ptr [esi + 0x70], 0x3f800000",
+     "orig_disp": 660,
+     "comp_disp": 112,
+     "delta": -548,
+     "base": "esi",
+     "base_c": "esi",
+     "index": null,
+     "scale": 1,
+     "addr_o": 5427614,
+     "addr_c": 5427625
+    }
+   ],
+   "other_functions": [
+    "UIBigMap::UIBigMap(void)",
+    "RoleStatePanel::SetItemData(int,uint)"
+   ],
+   "root_candidate": "member_table_shift",
+   "hypothesis": "类内/跨类成员表 -548；需 UDT 读回确认共同基类或数组成员后再修",
+   "confidence": "low",
+   "members_all": [
+    "UISceneFace::UpdateFacePosition(void)",
+    "UIBigMap::UIBigMap(void)",
+    "RoleStatePanel::SetItemData(int,uint)"
+   ]
+  },
+  {
+   "rank": 20,
+   "delta": -40,
+   "delta_hex": "-0x28",
+   "functions": 3,
+   "pairs": 8,
+   "classes": {
+    "SceneInfo": 2,
+    "UISceneFace": 1
+   },
+   "representative": "SceneInfo::CheckHitBottom(float)",
+   "representative_va": "0x00444450",
+   "evidence": [
+    {
+     "orig_ins": "0x444497: lea eax, [edi + ecx + 0x28]",
+     "comp_ins": "0x444496: lea eax, [edi + ecx]",
+     "orig_disp": 40,
+     "comp_disp": 0,
+     "delta": -40,
+     "base": "edi",
+     "base_c": "edi",
+     "index": "ecx",
+     "scale": 1,
+     "addr_o": 4474007,
+     "addr_c": 4474006
+    },
+    {
+     "orig_ins": "0x4444a2: fld dword ptr [edi + edx + 0x28]",
+     "comp_ins": "0x4444a0: fld dword ptr [edi + ebp]",
+     "orig_disp": 40,
+     "comp_disp": 0,
+     "delta": -40,
+     "base": "edi",
+     "base_c": "edi",
+     "index": "edx",
+     "scale": 1,
+     "addr_o": 4474018,
+     "addr_c": 4474016
+    }
+   ],
+   "other_functions": [
+    "SceneInfo::CheckHitRight(float)",
+    "UISceneFace::UpdateFacePosition(void)"
+   ],
+   "root_candidate": "member_table_shift",
+   "hypothesis": "类内/跨类成员表 -40；需 UDT 读回确认共同基类或数组成员后再修",
+   "confidence": "low",
+   "members_all": [
+    "SceneInfo::CheckHitBottom(float)",
+    "SceneInfo::CheckHitRight(float)",
+    "UISceneFace::UpdateFacePosition(void)"
+   ]
+  }
+ ],
+ "source_sha256": "dbffe22792e4a63ddd98f3df8e6a9d9127c2a057b49adf9bec4c0649f1ba2cf0",
+ "matcher": {
+  "align": "capstone x86-32 detail=True; signature=(insn.mnemonic, tuple((op.type, op.size) for op in insn.operands))",
+  "mem_pair": "only instruction pairs whose signature SequenceMatcher matches; require exactly one mem operand on each side; require same base/index/scale; drop base in {esp,ebp,eip} and drop absolute (base==index==\"\")",
+  "strict": "within one function, group mem-disp differences by delta; keep delta where count>=2 and delta!=0",
+  "sign": "comp_disp - orig_disp",
+  "exclusions": "VAs in partial_batch5_orders.json (40) + 0x515df0/0x4d5f20/0x42fdc0/0x512d40/0x4f39f0 (5) + l1_strict6_patch_plan.json (6)",
+  "strict_functions": 268,
+  "clusters": 121,
+  "singleton": 80,
+  "script": "#!/usr/bin/env python3\nimport json, os, difflib, collections, re\nfrom pathlib import Path\nfrom capstone import Cs, CS_ARCH_X86, CS_MODE_32\nfrom capstone.x86 import X86_OP_MEM\nROOT=Path('/home/peng/workspace/PAL3Decomp')\nP=ROOT/'data/status/s4_diff_detail.json'\nd=json.load(open(P)); units=d['units']\nitems=[]\nfor unit, arr in units.items():\n    for it in arr:\n        it=dict(it); it['_unit']=unit; items.append(it)\nprint('total',len(items),'units',len(units),'mtime',os.path.getmtime(P))\n\ndef va_int(x):\n    return int(x,16) if isinstance(x,str) else int(x or 0)\n# exclusions\nex=set()\ndef add(path, key='rows', field='va'):\n    try:\n        x=json.load(open(ROOT/path))\n        for r in x.get(key,[]):\n            if r.get(field): ex.add(va_int(r[field]))\n    except Exception as e: print('exclude fail',path,e)\nadd('data/status/partial_batch5_orders.json')\nfor v in [0x515df0,0x4d5f20,0x42fdc0,0x512d40,0x4f39f0]: ex.add(v)\nadd('data/status/l1_strict6_patch_plan.json')\nprint('excluded VAs',len(ex))\nrem=[it for it in items if va_int(it['va']) not in ex]\nprint('remaining',len(rem))\nsel=sorted(rem,key=lambda it:(it.get('n_diff',0),it.get('symbol','')))\nprint('selected',len(sel),'n_diff range',sel[0].get('n_diff'),sel[-1].get('n_diff'))\nmd=Cs(CS_ARCH_X86,CS_MODE_32); md.detail=True\n\ndef dis(hexs, base):\n    b=bytes.fromhex(hexs or '')\n    return list(md.disasm(b,base))\n\ndef sig(ins):\n    # mnemonic + operand types; keep memory/imm distinction\n    return (ins.mnemonic, tuple((op.type,op.size) for op in ins.operands))\ndef memops(ins):\n    out=[]\n    for i,op in enumerate(ins.operands):\n        if op.type==X86_OP_MEM:\n            out.append({'i':i,'base':ins.reg_name(op.mem.base),'index':ins.reg_name(op.mem.index),'scale':op.mem.scale,'disp':op.mem.disp})\n    return out\n\ndef pairs(orig,comp):\n    so=[sig(i) for i in orig]; sc=[sig(i) for i in comp]\n    sm=difflib.SequenceMatcher(None,so,sc,autojunk=False)\n    out=[]\n    for a,b,n in sm.get_matching_blocks():\n        for j in range(n):\n            oi=orig[a+j]; ci=comp[b+j]\n            om=memops(oi); cm=memops(ci)\n            if om and cm:\n                # pair by operand index where possible; if one mem each, pair them\n                if len(om)==1 and len(cm)==1:\n                    o, c = om[0], cm[0]\n                    out.append({'orig_ins':f'{oi.address:#x}: {oi.mnemonic} {oi.op_str}'.strip(), 'comp_ins':f'{ci.address:#x}: {ci.mnemonic} {ci.op_str}'.strip(), 'orig_disp':o['disp'],'comp_disp':c['disp'],'delta':c['disp']-o['disp'],'base':o['base'],'base_c':c['base'],'index':o['index'],'scale':o['scale'],'addr_o':oi.address,'addr_c':ci.address})\n    return out\n\nfuncs=[]; allclusters=collections.defaultdict(list)\nfor it in sel:\n    va=va_int(it['va']); orig=dis(it.get('orig_hex'),va); comp=dis(it.get('comp_hex'),va)\n    ps=pairs(orig,comp)\n    bydelta=collections.defaultdict(list)\n    for p in ps:\n        if p['delta']!=0  and p['base']==p['base_c'] and p['base'] not in ('esp','ebp','eip') and not (not p['base'] and not p['index']):\n            bydelta[p['delta']].append(p)\n    fcl=[]\n    for delta, evs in bydelta.items():\n        if len(evs)>=2:\n            fcl.append({'delta':delta,'count':len(evs),'evidence':evs})\n            allclusters[delta].append({'item':it,'evidence':evs})\n    if fcl:\n        funcs.append({'item':it,'clusters':fcl,'all_pairs':len(ps)})\nprint('strict functions',len(funcs),'of',len(sel))\n# summary top clusters by function count then pair count\nrows=[]\nfor delta, fs in allclusters.items():\n    names=[f['item'].get('name') for f in fs]\n    classes=[]\n    for f in fs:\n        n=f['item'].get('name') or ''\n        classes.append(n.split('::')[0])\n    paircnt=sum(len(f['evidence']) for f in fs)\n    rows.append({'delta':delta,'functions':len(fs),'pairs':paircnt,'classes':dict(collections.Counter(classes)),'members':names[:8],'evidence':[e for f in fs[:2] for e in f['evidence'][:2]]})\nrows.sort(key=lambda r:(-r['functions'],-r['pairs'],-abs(r['delta'])))\nprint('clusters',len(rows))\nfor r in rows[:25]:\n    print(hex(r['delta']),r['functions'],'f',r['pairs'],'p',r['classes'])\n    for e in r['evidence'][:2]: print('  ',e['orig_ins'],'|',e['comp_ins'],'Δ',e['delta'])\njson.dump({'generated_from':str(P),'mtime':os.path.getmtime(P),'total':len(items),'excluded':len(ex),'remaining':len(rem),'selected':sel,'functions':funcs,'clusters':rows},open('/tmp/clusters759_sizes.json','w'),ensure_ascii=False,indent=1)\nprint('wrote /tmp/clusters759_sizes.json')\n",
+  "invocation": "python3 <save .matcher.script to /tmp/cluster759_sizes.py>; python3 /tmp/cluster759_sizes.py"
+ }
+}

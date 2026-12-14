@@ -1,0 +1,2079 @@
+{
+ "generated_at": "2026-12-13T15:52:04.436331+00:00",
+ "source": "data/status/s4_diff_detail.json（mtime 2026-12-13T23:19:49）",
+ "population": 2712,
+ "selected": 40,
+ "selection": "与 #728/#730 前80按(symbol,va)去重后，n_diff=4 剩余25条+n_diff=5 前15条；重叠0",
+ "rows": [
+  {
+   "i": 1,
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CheckDeath@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::CheckDeath(int)",
+   "va": "0x004fa6a0",
+   "size": 62,
+   "compiled_len": 62,
+   "n_diff": 4,
+   "diffs": [
+    18,
+    26,
+    34,
+    50
+   ],
+   "diff_items": [
+    {
+     "offset": 18,
+     "orig_hex": "03 00 00 00 c2 04",
+     "comp_hex": "05 00 00 00 c2 04",
+     "orig_ins": "mov eax, 3",
+     "comp_ins": "mov eax, 5"
+    },
+    {
+     "offset": 26,
+     "orig_hex": "05 00 00 00 c2 04",
+     "comp_hex": "01 00 00 00 c2 04",
+     "orig_ins": "mov eax, 5",
+     "comp_ins": "mov eax, 1"
+    },
+    {
+     "offset": 34,
+     "orig_hex": "01 00 00 00 c2 04",
+     "comp_hex": "04 00 00 00 c2 04",
+     "orig_ins": "mov eax, 1",
+     "comp_ins": "mov eax, 4"
+    }
+   ],
+   "diff_type": "立即数",
+   "fix_layer": "generator",
+   "fix_detail": "switch_case_value_order",
+   "status": "partial"
+  },
+  {
+   "i": 2,
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?CheckRoleStatus@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::CheckRoleStatus(int)",
+   "va": "0x004fa540",
+   "size": 27,
+   "compiled_len": 27,
+   "n_diff": 4,
+   "diffs": [
+    7,
+    11,
+    17,
+    25
+   ],
+   "diff_items": [
+    {
+     "offset": 7,
+     "orig_hex": "08 8b 54 24 0c 89",
+     "comp_hex": "04 8b 54 24 04 89",
+     "orig_ins": "mov ecx, dword ptr [esp + 8]",
+     "comp_ins": "mov ecx, dword ptr [esp + 4]"
+    },
+    {
+     "offset": 11,
+     "orig_hex": "0c 89 08 8b 4c 24",
+     "comp_hex": "04 89 08 8b 4c 24",
+     "orig_ins": "mov edx, dword ptr [esp + 0xc]",
+     "comp_ins": "mov edx, dword ptr [esp + 4]"
+    },
+    {
+     "offset": 17,
+     "orig_hex": "10 89 50 04 89 48",
+     "comp_hex": "04 89 50 04 89 48",
+     "orig_ins": "mov ecx, dword ptr [esp + 0x10]",
+     "comp_ins": "mov ecx, dword ptr [esp + 4]"
+    }
+   ],
+   "diff_type": "调用形",
+   "fix_layer": "annotation",
+   "fix_detail": "structs/CCBRoleState.json methods[\"0x004fa540\"].sig_model.params（现1参 roleIdx；原 RET `c2 10 00`=4参 ⇒ 补3参，编译现 ret4）",
+   "status": "partial"
+  },
+  {
+   "i": 3,
+   "file": "pal3/src/Misc/EffBinkNode.cpp",
+   "symbol": "?CreateEffBink@EffBinkNode@@QAEXPAX@Z",
+   "name": "EffBinkNode::CreateEffBink(void *)",
+   "va": "0x004c2090",
+   "size": 27,
+   "compiled_len": 27,
+   "n_diff": 4,
+   "diffs": [
+    19,
+    24,
+    25,
+    26
+   ],
+   "diff_items": [
+    {
+     "offset": 19,
+     "orig_hex": "e9 a8 ff ff ff 33",
+     "comp_hex": "e8 00 00 00 00 c2",
+     "orig_ins": "jmp 0x4c2050",
+     "comp_ins": "call 0x18"
+    },
+    {
+     "offset": 24,
+     "orig_hex": "33 c0 c3 90 90 90",
+     "comp_hex": "c2 04 00 90 90 90",
+     "orig_ins": "xor eax, eax",
+     "comp_ins": "ret 4"
+    },
+    {
+     "offset": 25,
+     "orig_hex": "c0 c3 90 90 90 90",
+     "comp_hex": "04 00 90 90 90 90",
+     "orig_ins": "xor eax, eax",
+     "comp_ins": "ret 4"
+    }
+   ],
+   "diff_type": "调用形",
+   "fix_layer": "generator",
+   "fix_detail": "tail_call_vs_jmp",
+   "status": "partial"
+  },
+  {
+   "i": 4,
+   "file": "pal3/src/Misc/EffCallBackNode.cpp",
+   "symbol": "?CreateEffCallBack@EffCallBackNode@@QAEXPAX@Z",
+   "name": "EffCallBackNode::CreateEffCallBack(void *)",
+   "va": "0x004c3490",
+   "size": 24,
+   "compiled_len": 24,
+   "n_diff": 4,
+   "diffs": [
+    16,
+    21,
+    22,
+    23
+   ],
+   "diff_items": [
+    {
+     "offset": 16,
+     "orig_hex": "e9 ab ff ff ff 33",
+     "comp_hex": "e8 00 00 00 00 c2",
+     "orig_ins": "jmp 0x4c3450",
+     "comp_ins": "call 0x15"
+    },
+    {
+     "offset": 21,
+     "orig_hex": "33 c0 c3 90 90 90",
+     "comp_hex": "c2 04 00 90 90 90",
+     "orig_ins": "xor eax, eax",
+     "comp_ins": "ret 4"
+    },
+    {
+     "offset": 22,
+     "orig_hex": "c0 c3 90 90 90 90",
+     "comp_hex": "04 00 90 90 90 90",
+     "orig_ins": "xor eax, eax",
+     "comp_ins": "ret 4"
+    }
+   ],
+   "diff_type": "调用形",
+   "fix_layer": "generator",
+   "fix_detail": "tail_call_vs_jmp",
+   "status": "partial"
+  },
+  {
+   "i": 5,
+   "file": "pal3/src/Combat/CCBSystem.cpp",
+   "symbol": "?DestroyObj@CCBSystem@@QAEHXZ",
+   "name": "CCBSystem::DestroyObj(void)",
+   "va": "0x00515e50",
+   "size": 11,
+   "compiled_len": 11,
+   "n_diff": 4,
+   "diffs": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "diff_items": [
+    {
+     "offset": 0,
+     "orig_hex": "a1 7c 00 57 00 a3",
+     "comp_hex": "b8 00 00 40 41 a3",
+     "orig_ins": "mov eax, dword ptr [0x57007c]",
+     "comp_ins": "mov eax, 0x41400000"
+    },
+    {
+     "offset": 1,
+     "orig_hex": "7c 00 57 00 a3 14",
+     "comp_hex": "00 00 40 41 a3 00",
+     "orig_ins": "mov eax, dword ptr [0x57007c]",
+     "comp_ins": "mov eax, 0x41400000"
+    },
+    {
+     "offset": 3,
+     "orig_hex": "57 00 a3 14 ce 7a",
+     "comp_hex": "40 41 a3 00 00 00",
+     "orig_ins": "mov eax, dword ptr [0x57007c]",
+     "comp_ins": "mov eax, 0x41400000"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "generator",
+   "fix_detail": "global_addr_vs_const",
+   "status": "partial"
+  },
+  {
+   "i": 6,
+   "file": "pal3/src/Script/PalScript.cpp",
+   "symbol": "?FreeLoadBuffer@PalScript@@QAEXXZ",
+   "name": "PalScript::FreeLoadBuffer(void)",
+   "va": "0x004319c0",
+   "size": 46,
+   "compiled_len": 46,
+   "n_diff": 4,
+   "diffs": [
+    8,
+    27,
+    33,
+    39
+   ],
+   "diff_items": [
+    {
+     "offset": 8,
+     "orig_hex": "00 02 00 00 3b c7",
+     "comp_hex": "40 02 00 00 3b c7",
+     "orig_ins": "mov eax, dword ptr [esi + 0x200]",
+     "comp_ins": "mov eax, dword ptr [esi + 0x240]"
+    },
+    {
+     "offset": 27,
+     "orig_hex": "00 02 00 00 89 be",
+     "comp_hex": "40 02 00 00 89 be",
+     "orig_ins": "mov dword ptr [esi + 0x200], edi",
+     "comp_ins": "mov dword ptr [esi + 0x240], edi"
+    },
+    {
+     "offset": 33,
+     "orig_hex": "04 02 00 00 89 be",
+     "comp_hex": "44 02 00 00 89 be",
+     "orig_ins": "mov dword ptr [esi + 0x204], edi",
+     "comp_ins": "mov dword ptr [esi + 0x244], edi"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "generator",
+   "fix_detail": "roleslot_union_base_shift",
+   "status": "partial"
+  },
+  {
+   "i": 7,
+   "file": "pal3/src/Combat/CCBSystem.cpp",
+   "symbol": "?GetCmdData@CCBSystem@@QAEPADH@Z",
+   "name": "CCBSystem::GetCmdData(int)",
+   "va": "0x004db750",
+   "size": 34,
+   "compiled_len": 34,
+   "n_diff": 4,
+   "diffs": [
+    7,
+    17,
+    24,
+    32
+   ],
+   "diff_items": [
+    {
+     "offset": 7,
+     "orig_hex": "0c 8d 04 80 8d 04",
+     "comp_hex": "04 8d 04 80 8d 04",
+     "orig_ins": "mov edx, dword ptr [esp + 0xc]",
+     "comp_ins": "mov edx, dword ptr [esp + 4]"
+    },
+    {
+     "offset": 17,
+     "orig_hex": "08 89 48 20 8a 4c",
+     "comp_hex": "04 89 48 20 8a 4c",
+     "orig_ins": "mov ecx, dword ptr [esp + 8]",
+     "comp_ins": "mov ecx, dword ptr [esp + 4]"
+    },
+    {
+     "offset": 24,
+     "orig_hex": "10 89 50 24 88 48",
+     "comp_hex": "04 89 50 24 88 48",
+     "orig_ins": "mov cl, byte ptr [esp + 0x10]",
+     "comp_ins": "mov cl, byte ptr [esp + 4]"
+    }
+   ],
+   "diff_type": "调用形",
+   "fix_layer": "annotation",
+   "fix_detail": "structs/CCBSystem.json methods[\"0x004db750\"].sig_model.params（现1参 idx；原 RET `c2 10 00`=4参 ⇒ 补3参，编译现 ret4）",
+   "status": "partial"
+  },
+  {
+   "i": 8,
+   "file": "pal3/src/Misc/CPK.cpp",
+   "symbol": "?GetInstance@CPK@@QAEPAV1@XZ",
+   "name": "CPK::GetInstance(void)",
+   "va": "0x004ce0d0",
+   "size": 11,
+   "compiled_len": 11,
+   "n_diff": 4,
+   "diffs": [
+    0,
+    1,
+    6,
+    7
+   ],
+   "diff_items": [
+    {
+     "offset": 0,
+     "orig_hex": "b9 b0 9c de 00 ff",
+     "comp_hex": "51 b9 00 00 00 00",
+     "orig_ins": "mov ecx, 0xde9cb0",
+     "comp_ins": "push ecx"
+    },
+    {
+     "offset": 1,
+     "orig_hex": "b0 9c de 00 ff 25",
+     "comp_hex": "b9 00 00 00 00 ff",
+     "orig_ins": "mov ecx, 0xde9cb0",
+     "comp_ins": "mov ecx, 0"
+    },
+    {
+     "offset": 6,
+     "orig_hex": "25 28 a4 56 00 90",
+     "comp_hex": "ff 15 00 00 00 00",
+     "orig_ins": "jmp dword ptr [0x56a428]",
+     "comp_ins": "call dword ptr [0]"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "generator",
+   "fix_detail": "import_singleton_shape",
+   "status": "partial"
+  },
+  {
+   "i": 9,
+   "file": "pal3/src/Combat/CCBStage.cpp",
+   "symbol": "?GetStageRoleByIdx@CCBStage@@QAEDH@Z",
+   "name": "CCBStage::GetStageRoleByIdx(int)",
+   "va": "0x004fc940",
+   "size": 49,
+   "compiled_len": 49,
+   "n_diff": 4,
+   "diffs": [
+    35,
+    36,
+    38,
+    39
+   ],
+   "diff_items": [
+    {
+     "offset": 35,
+     "orig_hex": "d9 41 50 d9 98 d0",
+     "comp_hex": "8b 51 50 89 90 d0",
+     "orig_ins": "fld dword ptr [ecx + 0x50]",
+     "comp_ins": "mov edx, dword ptr [ecx + 0x50]"
+    },
+    {
+     "offset": 36,
+     "orig_hex": "41 50 d9 98 d0 00",
+     "comp_hex": "51 50 89 90 d0 00",
+     "orig_ins": "fld dword ptr [ecx + 0x50]",
+     "comp_ins": "mov edx, dword ptr [ecx + 0x50]"
+    },
+    {
+     "offset": 38,
+     "orig_hex": "d9 98 d0 00 00 00",
+     "comp_hex": "89 90 d0 00 00 00",
+     "orig_ins": "fstp dword ptr [eax + 0xd0]",
+     "comp_ins": "mov dword ptr [eax + 0xd0], edx"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "generator",
+   "fix_detail": "fpu_copy_elided",
+   "status": "partial"
+  },
+  {
+   "i": 10,
+   "file": "pal3/src/Combat/CCBStage.cpp",
+   "symbol": "?GetTaskID@CCBStage@@QAEDHH@Z",
+   "name": "CCBStage::GetTaskID(int,int)",
+   "va": "0x004fcbd0",
+   "size": 58,
+   "compiled_len": 58,
+   "n_diff": 4,
+   "diffs": [
+    44,
+    45,
+    47,
+    48
+   ],
+   "diff_items": [
+    {
+     "offset": 44,
+     "orig_hex": "d9 41 50 d9 98 d0",
+     "comp_hex": "8b 51 50 89 90 d0",
+     "orig_ins": "fld dword ptr [ecx + 0x50]",
+     "comp_ins": "mov edx, dword ptr [ecx + 0x50]"
+    },
+    {
+     "offset": 45,
+     "orig_hex": "41 50 d9 98 d0 00",
+     "comp_hex": "51 50 89 90 d0 00",
+     "orig_ins": "fld dword ptr [ecx + 0x50]",
+     "comp_ins": "mov edx, dword ptr [ecx + 0x50]"
+    },
+    {
+     "offset": 47,
+     "orig_hex": "d9 98 d0 00 00 00",
+     "comp_hex": "89 90 d0 00 00 00",
+     "orig_ins": "fstp dword ptr [eax + 0xd0]",
+     "comp_ins": "mov dword ptr [eax + 0xd0], edx"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "generator",
+   "fix_detail": "fpu_copy_elided",
+   "status": "partial"
+  },
+  {
+   "i": 11,
+   "file": "pal3/src/Combat/CCBStage.cpp",
+   "symbol": "?HasTurnChanged@CCBStage@@QAE_NPAM@Z",
+   "name": "CCBStage::HasTurnChanged(float *)",
+   "va": "0x00504460",
+   "size": 89,
+   "compiled_len": 89,
+   "n_diff": 4,
+   "diffs": [
+    79,
+    84,
+    86,
+    87
+   ],
+   "diff_items": [
+    {
+     "offset": 79,
+     "orig_hex": "32 c0 c2 04 00 b0",
+     "comp_hex": "33 c0 c2 04 00 b8",
+     "orig_ins": "xor al, al",
+     "comp_ins": "xor eax, eax"
+    },
+    {
+     "offset": 84,
+     "orig_hex": "b0 01 c2 04 00 90",
+     "comp_hex": "b8 01 00 00 00 c2",
+     "orig_ins": "mov al, 1",
+     "comp_ins": "mov eax, 1"
+    },
+    {
+     "offset": 86,
+     "orig_hex": "c2 04 00 90 90 90",
+     "comp_hex": "00 00 00 c2 04 00",
+     "orig_ins": "ret 4",
+     "comp_ins": "mov eax, 1"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "generator",
+   "fix_detail": "bool_return_width",
+   "status": "partial"
+  },
+  {
+   "i": 12,
+   "file": "pal3/src/Effect/CEffgbParticle.cpp",
+   "symbol": "?Init@CEffgbParticle@@QAEHH@Z",
+   "name": "CEffgbParticle::Init(int)",
+   "va": "0x004c8830",
+   "size": 80,
+   "compiled_len": 80,
+   "n_diff": 4,
+   "diffs": [
+    42,
+    43,
+    44,
+    45
+   ],
+   "diff_items": [
+    {
+     "offset": 42,
+     "orig_hex": "42 83 c6 48 8b 3c",
+     "comp_hex": "83 c6 48 42 8b 3c",
+     "orig_ins": "inc edx",
+     "comp_ins": "add esi, 0x48"
+    },
+    {
+     "offset": 43,
+     "orig_hex": "83 c6 48 8b 3c 07",
+     "comp_hex": "c6 48 42 8b 3c 07",
+     "orig_ins": "add esi, 0x48",
+     "comp_ins": "add esi, 0x48"
+    },
+    {
+     "offset": 44,
+     "orig_hex": "c6 48 8b 3c 07 88",
+     "comp_hex": "48 42 8b 3c 07 88",
+     "orig_ins": "add esi, 0x48",
+     "comp_ins": "add esi, 0x48"
+    }
+   ],
+   "diff_type": "寄存器序",
+   "fix_layer": "generator",
+   "fix_detail": "loop_reg_order",
+   "status": "partial"
+  },
+  {
+   "i": 13,
+   "file": "pal3/src/Scene/CameraCtrl.cpp",
+   "symbol": "?InitPathState@CameraCtrl@@SAHXZ",
+   "name": "CameraCtrl::InitPathState(void)",
+   "va": "0x0041ef30",
+   "size": 103,
+   "compiled_len": 103,
+   "n_diff": 4,
+   "diffs": [
+    60,
+    65,
+    66,
+    67
+   ],
+   "diff_items": [
+    {
+     "offset": 60,
+     "orig_hex": "f3 a4 5f a3 40 17",
+     "comp_hex": "a3 00 00 00 00 f3",
+     "orig_ins": "rep movsb byte ptr es:[edi], byte ptr [esi]",
+     "comp_ins": "mov dword ptr [0], eax"
+    },
+    {
+     "offset": 65,
+     "orig_hex": "17 c1 00 c7 05 4c",
+     "comp_hex": "f3 a4 5f c7 05 00",
+     "orig_ins": "mov dword ptr [0xc11740], eax",
+     "comp_ins": "rep movsb byte ptr es:[edi], byte ptr [esi]"
+    },
+    {
+     "offset": 66,
+     "orig_hex": "c1 00 c7 05 4c 17",
+     "comp_hex": "a4 5f c7 05 00 00",
+     "orig_ins": "mov dword ptr [0xc11740], eax",
+     "comp_ins": "rep movsb byte ptr es:[edi], byte ptr [esi]"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "generator",
+   "fix_detail": "memcpy_placement",
+   "status": "partial"
+  },
+  {
+   "i": 14,
+   "file": "pal3/src/Data/PAL_GDB.cpp",
+   "symbol": "?IsItemConsumable@PAL_GDB@@QAE_NH@Z",
+   "name": "PAL_GDB::IsItemConsumable(int)",
+   "va": "0x004f69f0",
+   "size": 40,
+   "compiled_len": 40,
+   "n_diff": 4,
+   "diffs": [
+    30,
+    35,
+    37,
+    38
+   ],
+   "diff_items": [
+    {
+     "offset": 30,
+     "orig_hex": "32 c0 c2 04 00 b0",
+     "comp_hex": "33 c0 c2 04 00 b8",
+     "orig_ins": "xor al, al",
+     "comp_ins": "xor eax, eax"
+    },
+    {
+     "offset": 35,
+     "orig_hex": "b0 01 c2 04 00 90",
+     "comp_hex": "b8 01 00 00 00 c2",
+     "orig_ins": "mov al, 1",
+     "comp_ins": "mov eax, 1"
+    },
+    {
+     "offset": 37,
+     "orig_hex": "c2 04 00 90 90 90",
+     "comp_hex": "00 00 00 c2 04 00",
+     "orig_ins": "ret 4",
+     "comp_ins": "mov eax, 1"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "generator",
+   "fix_detail": "bool_return_width",
+   "status": "partial"
+  },
+  {
+   "i": 15,
+   "file": "pal3/src/Combat/CCBSystem.cpp",
+   "symbol": "?IsMagicSlotMsg@CCBSystem@@QAE_NH@Z",
+   "name": "CCBSystem::IsMagicSlotMsg(int)",
+   "va": "0x004f7050",
+   "size": 66,
+   "compiled_len": 66,
+   "n_diff": 4,
+   "diffs": [
+    56,
+    61,
+    63,
+    64
+   ],
+   "diff_items": [
+    {
+     "offset": 56,
+     "orig_hex": "32 c0 c2 04 00 b0",
+     "comp_hex": "33 c0 c2 04 00 b8",
+     "orig_ins": "xor al, al",
+     "comp_ins": "xor eax, eax"
+    },
+    {
+     "offset": 61,
+     "orig_hex": "b0 01 c2 04 00 90",
+     "comp_hex": "b8 01 00 00 00 c2",
+     "orig_ins": "mov al, 1",
+     "comp_ins": "mov eax, 1"
+    },
+    {
+     "offset": 63,
+     "orig_hex": "c2 04 00 90 90 90",
+     "comp_hex": "00 00 00 c2 04 00",
+     "orig_ins": "ret 4",
+     "comp_ins": "mov eax, 1"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "generator",
+   "fix_detail": "bool_return_width",
+   "status": "partial"
+  },
+  {
+   "i": 16,
+   "file": "pal3/src/Combat/CCBControlWindow.cpp",
+   "symbol": "?KeyPressed@CCBControlWindow@@QAEXXZ",
+   "name": "CCBControlWindow::KeyPressed(void)",
+   "va": "0x0051ac30",
+   "size": 4,
+   "compiled_len": 4,
+   "n_diff": 4,
+   "diffs": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "diff_items": [
+    {
+     "offset": 0,
+     "orig_hex": "8b 41 7c c3 90 90",
+     "comp_hex": "c3 90 90 90 90 90",
+     "orig_ins": "mov eax, dword ptr [ecx + 0x7c]",
+     "comp_ins": "ret"
+    },
+    {
+     "offset": 1,
+     "orig_hex": "41 7c c3 90 90 90",
+     "comp_hex": "90 90 90 90 90 90",
+     "orig_ins": "mov eax, dword ptr [ecx + 0x7c]",
+     "comp_ins": "nop"
+    },
+    {
+     "offset": 2,
+     "orig_hex": "7c c3 90 90 90 90",
+     "comp_hex": "90 90 90 90 90 90",
+     "orig_ins": "mov eax, dword ptr [ecx + 0x7c]",
+     "comp_ins": "nop"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "unfixable",
+   "fix_detail": "原体 4B 读 [ecx+0x7c] 后 ret；编译体只有 ret/nop，体缺失",
+   "status": "partial"
+  },
+  {
+   "i": 17,
+   "file": "pal3/src/Misc/RoleStatePanel.cpp",
+   "symbol": "?LayoutHandleNav@RoleStatePanel@@QAEHXZ",
+   "name": "RoleStatePanel::LayoutHandleNav(void)",
+   "va": "0x004a5a80",
+   "size": 170,
+   "compiled_len": 170,
+   "n_diff": 4,
+   "diffs": [
+    155,
+    160,
+    161,
+    162
+   ],
+   "diff_items": [
+    {
+     "offset": 155,
+     "orig_hex": "8e d4 af 02 00 51",
+     "comp_hex": "86 d4 af 02 00 8b",
+     "orig_ins": "mov ecx, dword ptr [esi + 0x2afd4]",
+     "comp_ins": "mov eax, dword ptr [esi + 0x2afd4]"
+    },
+    {
+     "offset": 160,
+     "orig_hex": "51 8b ce e8 e8 f4",
+     "comp_hex": "8b ce 50 e8 00 00",
+     "orig_ins": "push ecx",
+     "comp_ins": "mov ecx, esi"
+    },
+    {
+     "offset": 161,
+     "orig_hex": "8b ce e8 e8 f4 ff",
+     "comp_hex": "ce 50 e8 00 00 00",
+     "orig_ins": "mov ecx, esi",
+     "comp_ins": "mov ecx, esi"
+    }
+   ],
+   "diff_type": "调用形",
+   "fix_layer": "generator",
+   "fix_detail": "arg_eval_order",
+   "status": "partial"
+  },
+  {
+   "i": 18,
+   "file": "pal3/src/UI/MagicUI.cpp",
+   "symbol": "?NextRole@MagicUI@@QAEHPAH@Z",
+   "name": "MagicUI::NextRole(int *)",
+   "va": "0x0055cce4",
+   "size": 4,
+   "compiled_len": 4,
+   "n_diff": 4,
+   "diffs": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "diff_items": [
+    {
+     "offset": 0,
+     "orig_hex": "58 c2 04 00 50 8b",
+     "comp_hex": "51 8b 44 24 00 59",
+     "orig_ins": "pop eax",
+     "comp_ins": "push ecx"
+    },
+    {
+     "offset": 1,
+     "orig_hex": "c2 04 00 50 8b 44",
+     "comp_hex": "8b 44 24 00 59 c2",
+     "orig_ins": "ret 4",
+     "comp_ins": "mov eax, dword ptr [esp]"
+    },
+    {
+     "offset": 2,
+     "orig_hex": "04 00 50 8b 44 24",
+     "comp_hex": "44 24 00 59 c2 04",
+     "orig_ins": "ret 4",
+     "comp_ins": "mov eax, dword ptr [esp]"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "generator",
+   "fix_detail": "stack_accessor_shape",
+   "status": "partial"
+  },
+  {
+   "i": 19,
+   "file": "pal3/src/Misc/UICaption.cpp",
+   "symbol": "?OnEvent@UICaption@@QAEXH@Z",
+   "name": "UICaption::OnEvent(int)",
+   "va": "0x004503c0",
+   "size": 4,
+   "compiled_len": 4,
+   "n_diff": 4,
+   "diffs": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "diff_items": [
+    {
+     "offset": 0,
+     "orig_hex": "8b 41 f0 c3 90 90",
+     "comp_hex": "c2 04 00 90 90 90",
+     "orig_ins": "mov eax, dword ptr [ecx - 0x10]",
+     "comp_ins": "ret 4"
+    },
+    {
+     "offset": 1,
+     "orig_hex": "41 f0 c3 90 90 90",
+     "comp_hex": "04 00 90 90 90 90",
+     "orig_ins": "mov eax, dword ptr [ecx - 0x10]",
+     "comp_ins": "ret 4"
+    },
+    {
+     "offset": 2,
+     "orig_hex": "f0 c3 90 90 90 90",
+     "comp_hex": "00 90 90 90 90 90",
+     "orig_ins": "mov eax, dword ptr [ecx - 0x10]",
+     "comp_ins": "ret 4"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "generator",
+   "fix_detail": "this_offset_load_missing",
+   "status": "partial"
+  },
+  {
+   "i": 20,
+   "file": "pal3/src/Combat/CCBSkillWindow.cpp",
+   "symbol": "?OnMessage@CCBSkillWindow@@UAEHHIH@Z",
+   "name": "CCBSkillWindow::OnMessage(int,uint,int)",
+   "va": "0x0051b860",
+   "size": 83,
+   "compiled_len": 83,
+   "n_diff": 4,
+   "diffs": [
+    26,
+    31,
+    32,
+    33
+   ],
+   "diff_items": [
+    {
+     "offset": 26,
+     "orig_hex": "6a 01 68 4c 37 58",
+     "comp_hex": "e8 00 00 00 00 6a",
+     "orig_ins": "push 1",
+     "comp_ins": "call 0x1f"
+    },
+    {
+     "offset": 31,
+     "orig_hex": "58 00 e8 ea 26 02",
+     "comp_hex": "6a 01 68 00 00 00",
+     "orig_ins": "push 0x58374c",
+     "comp_ins": "push 1"
+    },
+    {
+     "offset": 32,
+     "orig_hex": "00 e8 ea 26 02 00",
+     "comp_hex": "01 68 00 00 00 00",
+     "orig_ins": "push 0x58374c",
+     "comp_ins": "push 1"
+    }
+   ],
+   "diff_type": "调用形",
+   "fix_layer": "generator",
+   "fix_detail": "arg_eval_order",
+   "status": "partial"
+  },
+  {
+   "i": 21,
+   "file": "pal3/src/Misc/OpenSceneFile.cpp",
+   "symbol": "?OpenSceneFile_00401f40@OpenSceneFile@@QAEXXZ",
+   "name": "OpenSceneFile::OpenSceneFile_00401f40(void)",
+   "va": "0x00401f40",
+   "size": 12,
+   "compiled_len": 12,
+   "n_diff": 4,
+   "diffs": [
+    0,
+    1,
+    10,
+    11
+   ],
+   "diff_items": [
+    {
+     "offset": 0,
+     "orig_hex": "a1 98 a5 56 00 c7",
+     "comp_hex": "c7 05 00 00 00 00",
+     "orig_ins": "mov eax, dword ptr [0x56a598]",
+     "comp_ins": "mov dword ptr [0], 0"
+    },
+    {
+     "offset": 1,
+     "orig_hex": "98 a5 56 00 c7 00",
+     "comp_hex": "05 00 00 00 00 00",
+     "orig_ins": "mov eax, dword ptr [0x56a598]",
+     "comp_ins": "mov dword ptr [0], 0"
+    },
+    {
+     "offset": 10,
+     "orig_hex": "00 c3 90 90 90 90",
+     "comp_hex": "c3 90 90 90 90 90",
+     "orig_ins": "mov dword ptr [eax], 0x7cc178",
+     "comp_ins": "ret"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "generator",
+   "fix_detail": "global_init_elided",
+   "status": "partial"
+  },
+  {
+   "i": 22,
+   "file": "pal3/src/Misc/ScriptPoolPage.cpp",
+   "symbol": "?ScriptPoolPage_Manage@ScriptPoolPage@@QAEHH@Z",
+   "name": "ScriptPoolPage::ScriptPoolPage_Manage(int)",
+   "va": "0x0041d100",
+   "size": 268,
+   "compiled_len": 268,
+   "n_diff": 4,
+   "diffs": [
+    264,
+    265,
+    266,
+    267
+   ],
+   "diff_items": [
+    {
+     "offset": 264,
+     "orig_hex": "5e c2 04 00 19 d1",
+     "comp_hex": "8b 44 24 08 5e c2",
+     "orig_ins": "pop esi",
+     "comp_ins": "mov eax, dword ptr [esp + 8]"
+    },
+    {
+     "offset": 265,
+     "orig_hex": "c2 04 00 19 d1 41",
+     "comp_hex": "44 24 08 5e c2 04",
+     "orig_ins": "ret 4",
+     "comp_ins": "mov eax, dword ptr [esp + 8]"
+    },
+    {
+     "offset": 266,
+     "orig_hex": "04 00 19 d1 41 00",
+     "comp_hex": "24 08 5e c2 04 00",
+     "orig_ins": "ret 4",
+     "comp_ins": "mov eax, dword ptr [esp + 8]"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "unfixable",
+   "fix_detail": "原 RET `c2 04 00`=1参；编译尾部 `mov eax,[esp+8]` 后直接落到函数尾（无 ret），签名/控制流不匹配，不按注解加参",
+   "status": "partial"
+  },
+  {
+   "i": 23,
+   "file": "pal3/src/Combat/CCBAI.cpp",
+   "symbol": "?SetNewRole@CCBAI@@QAEPAHXZ",
+   "name": "CCBAI::SetNewRole(void)",
+   "va": "0x004d9380",
+   "size": 67,
+   "compiled_len": 67,
+   "n_diff": 4,
+   "diffs": [
+    0,
+    7,
+    29,
+    43
+   ],
+   "diff_items": [
+    {
+     "offset": 0,
+     "orig_hex": "56 8d 81 30 06 00",
+     "comp_hex": "57 8d 81 30 06 00",
+     "orig_ins": "push esi",
+     "comp_ins": "push edi"
+    },
+    {
+     "offset": 7,
+     "orig_hex": "be 0b 00 00 00 ba",
+     "comp_hex": "bf 0b 00 00 00 ba",
+     "orig_ins": "mov esi, 0xb",
+     "comp_ins": "mov edi, 0xb"
+    },
+    {
+     "offset": 29,
+     "orig_hex": "4e 75 ec 8d 81 b0",
+     "comp_hex": "4f 75 ec 8d 81 b0",
+     "orig_ins": "dec esi",
+     "comp_ins": "dec edi"
+    }
+   ],
+   "diff_type": "寄存器序",
+   "fix_layer": "generator",
+   "fix_detail": "reg_alloc_order",
+   "status": "partial"
+  },
+  {
+   "i": 24,
+   "file": "pal3/src/Combat/CCBUI.cpp",
+   "symbol": "?ShowAIWindow@CCBUI@@QAEXH@Z",
+   "name": "CCBUI::ShowAIWindow(int)",
+   "va": "0x00519230",
+   "size": 33,
+   "compiled_len": 32,
+   "n_diff": 4,
+   "diffs": [
+    28,
+    29,
+    30,
+    31
+   ],
+   "diff_items": [
+    {
+     "offset": 28,
+     "orig_hex": "b0 01 c2 04 00 90",
+     "comp_hex": "c2 04 00 90",
+     "orig_ins": "mov al, 1",
+     "comp_ins": "ret 4"
+    },
+    {
+     "offset": 29,
+     "orig_hex": "01 c2 04 00 90 90",
+     "comp_hex": "04 00 90",
+     "orig_ins": "mov al, 1",
+     "comp_ins": "ret 4"
+    },
+    {
+     "offset": 30,
+     "orig_hex": "c2 04 00 90 90 90",
+     "comp_hex": "00 90",
+     "orig_ins": "ret 4",
+     "comp_ins": "ret 4"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "unfixable",
+   "fix_detail": "compiled_len 33 > size 32，多编出 ret4；输出更长，体不匹配",
+   "status": "partial"
+  },
+  {
+   "i": 25,
+   "file": "pal3/src/Combat/CCBStage.cpp",
+   "symbol": "?UpdateCamera@CCBStage@@QAEXH@Z",
+   "name": "CCBStage::UpdateCamera(int)",
+   "va": "0x005044f0",
+   "size": 23,
+   "compiled_len": 23,
+   "n_diff": 4,
+   "diffs": [
+    15,
+    16,
+    21,
+    22
+   ],
+   "diff_items": [
+    {
+     "offset": 15,
+     "orig_hex": "e8 bc ff ff ff c2",
+     "comp_hex": "51 e8 00 00 00 00",
+     "orig_ins": "call 0x5044c0",
+     "comp_ins": "push ecx"
+    },
+    {
+     "offset": 16,
+     "orig_hex": "bc ff ff ff c2 04",
+     "comp_hex": "e8 00 00 00 00 83",
+     "orig_ins": "call 0x5044c0",
+     "comp_ins": "call 0x15"
+    },
+    {
+     "offset": 21,
+     "orig_hex": "04 00 90 90 90 90",
+     "comp_hex": "83 c4 08 c2 04 00",
+     "orig_ins": "ret 4",
+     "comp_ins": "add esp, 8"
+    }
+   ],
+   "diff_type": "调用形",
+   "fix_layer": "generator",
+   "fix_detail": "call_arg_shape",
+   "status": "partial"
+  },
+  {
+   "i": 26,
+   "file": "pal3/src/Script/PalScriptMgr.cpp",
+   "symbol": "??0PalScriptMgr@@QAE@XZ",
+   "name": "PalScriptMgr::PalScriptMgr(void)",
+   "va": "0x00431e60",
+   "size": 10,
+   "compiled_len": 10,
+   "n_diff": 5,
+   "diffs": [
+    0,
+    1,
+    2,
+    7,
+    8
+   ],
+   "diff_items": [
+    {
+     "offset": 0,
+     "orig_hex": "e8 0b 00 00 00 e9",
+     "comp_hex": "6a ff 68 00 00 00",
+     "orig_ins": "call 0x431e70",
+     "comp_ins": "push -1"
+    },
+    {
+     "offset": 1,
+     "orig_hex": "0b 00 00 00 e9 16",
+     "comp_hex": "ff 68 00 00 00 00",
+     "orig_ins": "call 0x431e70",
+     "comp_ins": "push -1"
+    },
+    {
+     "offset": 2,
+     "orig_hex": "00 00 00 e9 16 00",
+     "comp_hex": "68 00 00 00 00 64",
+     "orig_ins": "call 0x431e70",
+     "comp_ins": "push 0"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "generator",
+   "fix_detail": "ctor_exception_frame",
+   "status": "partial"
+  },
+  {
+   "i": 27,
+   "file": "pal3/src/Effect/ScreenEffect.cpp",
+   "symbol": "??0ScreenEffect@@QAE@XZ",
+   "name": "ScreenEffect::ScreenEffect(void)",
+   "va": "0x004bdf10",
+   "size": 30,
+   "compiled_len": 30,
+   "n_diff": 5,
+   "diffs": [
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "diff_items": [
+    {
+     "offset": 4,
+     "orig_hex": "89 48 04 c7 00 f0",
+     "comp_hex": "c7 00 00 00 00 00",
+     "orig_ins": "mov dword ptr [eax + 4], ecx",
+     "comp_ins": "mov dword ptr [eax], 0"
+    },
+    {
+     "offset": 5,
+     "orig_hex": "48 04 c7 00 f0 f4",
+     "comp_hex": "00 00 00 00 00 89",
+     "orig_ins": "mov dword ptr [eax + 4], ecx",
+     "comp_ins": "mov dword ptr [eax], 0"
+    },
+    {
+     "offset": 10,
+     "orig_hex": "f4 56 00 c7 40 08",
+     "comp_hex": "89 48 04 c7 40 08",
+     "orig_ins": "mov dword ptr [eax], 0x56f4f0",
+     "comp_ins": "mov dword ptr [eax + 4], ecx"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "generator",
+   "fix_detail": "ctor_vtable_order",
+   "status": "partial"
+  },
+  {
+   "i": 28,
+   "file": "pal3/src/Misc/CCBPanelSlot.cpp",
+   "symbol": "??1CCBPanelSlot@@UAE@XZ",
+   "name": "CCBPanelSlot::~CCBPanelSlot(void)",
+   "va": "0x004431d0",
+   "size": 11,
+   "compiled_len": 11,
+   "n_diff": 5,
+   "diffs": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "diff_items": [
+    {
+     "offset": 6,
+     "orig_hex": "e9 a5 fc ff ff 90",
+     "comp_hex": "c3 90 90 90 90 90",
+     "orig_ins": "jmp 0x442e80",
+     "comp_ins": "ret"
+    },
+    {
+     "offset": 7,
+     "orig_hex": "a5 fc ff ff 90 90",
+     "comp_hex": "90 90 90 90 90 90",
+     "orig_ins": "jmp 0x442e80",
+     "comp_ins": "nop"
+    },
+    {
+     "offset": 8,
+     "orig_hex": "fc ff ff 90 90 90",
+     "comp_hex": "90 90 90 90 90 90",
+     "orig_ins": "jmp 0x442e80",
+     "comp_ins": "nop"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "generator",
+   "fix_detail": "dtor_tail_shape",
+   "status": "partial"
+  },
+  {
+   "i": 29,
+   "file": "pal3/src/Role/RoleSystem.cpp",
+   "symbol": "??1RoleSystem@@UAE@XZ",
+   "name": "RoleSystem::~RoleSystem",
+   "va": "0x00420930",
+   "size": 11,
+   "compiled_len": 11,
+   "n_diff": 5,
+   "diffs": [
+    0,
+    1,
+    2,
+    7,
+    8
+   ],
+   "diff_items": [
+    {
+     "offset": 0,
+     "orig_hex": "c7 01 f0 aa 56 00",
+     "comp_hex": "6a ff 68 00 00 00",
+     "orig_ins": "mov dword ptr [ecx], 0x56aaf0",
+     "comp_ins": "push -1"
+    },
+    {
+     "offset": 1,
+     "orig_hex": "01 f0 aa 56 00 e9",
+     "comp_hex": "ff 68 00 00 00 00",
+     "orig_ins": "mov dword ptr [ecx], 0x56aaf0",
+     "comp_ins": "push -1"
+    },
+    {
+     "offset": 2,
+     "orig_hex": "f0 aa 56 00 e9 55",
+     "comp_hex": "68 00 00 00 00 64",
+     "orig_ins": "mov dword ptr [ecx], 0x56aaf0",
+     "comp_ins": "push 0"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "generator",
+   "fix_detail": "dtor_exception_frame",
+   "status": "partial"
+  },
+  {
+   "i": 30,
+   "file": "pal3/src/Misc/SceneObjParam.cpp",
+   "symbol": "??1SceneObjParam@@UAE@XZ",
+   "name": "SceneObjParam::~SceneObjParam",
+   "va": "0x00533da0",
+   "size": 11,
+   "compiled_len": 11,
+   "n_diff": 5,
+   "diffs": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "diff_items": [
+    {
+     "offset": 6,
+     "orig_hex": "e9 e5 82 ee ff 90",
+     "comp_hex": "c3 90 90 90 90 90",
+     "orig_ins": "jmp 0x41c090",
+     "comp_ins": "ret"
+    },
+    {
+     "offset": 7,
+     "orig_hex": "e5 82 ee ff 90 90",
+     "comp_hex": "90 90 90 90 90 90",
+     "orig_ins": "jmp 0x41c090",
+     "comp_ins": "nop"
+    },
+    {
+     "offset": 8,
+     "orig_hex": "82 ee ff 90 90 90",
+     "comp_hex": "90 90 90 90 90 90",
+     "orig_ins": "jmp 0x41c090",
+     "comp_ins": "nop"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "generator",
+   "fix_detail": "dtor_tail_shape",
+   "status": "partial"
+  },
+  {
+   "i": 31,
+   "file": "pal3/src/Role/RoleSystem.cpp",
+   "symbol": "?ClearColors@RoleSystem@@QAEPAHPAD@Z",
+   "name": "RoleSystem::ClearColors(_BYTE *)",
+   "va": "0x0041bd40",
+   "size": 48,
+   "compiled_len": 48,
+   "n_diff": 5,
+   "diffs": [
+    37,
+    44,
+    45,
+    46,
+    47
+   ],
+   "diff_items": [
+    {
+     "offset": 37,
+     "orig_hex": "48 24 89 48 28 89",
+     "comp_hex": "0d 00 00 00 00 89",
+     "orig_ins": "mov dword ptr [eax + 0x24], ecx",
+     "comp_ins": "mov dword ptr [0], ecx"
+    },
+    {
+     "offset": 44,
+     "orig_hex": "2c c2 04 00 53 55",
+     "comp_hex": "28 89 48 2c c2 04",
+     "orig_ins": "mov dword ptr [eax + 0x2c], ecx",
+     "comp_ins": "mov dword ptr [eax + 0x28], ecx"
+    },
+    {
+     "offset": 45,
+     "orig_hex": "c2 04 00 53 55 8b",
+     "comp_hex": "89 48 2c c2 04 00",
+     "orig_ins": "ret 4",
+     "comp_ins": "mov dword ptr [eax + 0x2c], ecx"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "generator",
+   "fix_detail": "lost_base_global_store",
+   "status": "partial"
+  },
+  {
+   "i": 32,
+   "file": "pal3/src/Effect/CEffectSystem.cpp",
+   "symbol": "?CreateEffect@CEffectSystem@@QAEHXZ",
+   "name": "CEffectSystem::CreateEffect(void)",
+   "va": "0x004c6340",
+   "size": 11,
+   "compiled_len": 11,
+   "n_diff": 5,
+   "diffs": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "diff_items": [
+    {
+     "offset": 0,
+     "orig_hex": "a1 64 f8 56 00 a3",
+     "comp_hex": "b8 00 00 40 41 a3",
+     "orig_ins": "mov eax, dword ptr [0x56f864]",
+     "comp_ins": "mov eax, 0x41400000"
+    },
+    {
+     "offset": 1,
+     "orig_hex": "64 f8 56 00 a3 7c",
+     "comp_hex": "00 00 40 41 a3 00",
+     "orig_ins": "mov eax, dword ptr [0x56f864]",
+     "comp_ins": "mov eax, 0x41400000"
+    },
+    {
+     "offset": 2,
+     "orig_hex": "f8 56 00 a3 7c 99",
+     "comp_hex": "00 40 41 a3 00 00",
+     "orig_ins": "mov eax, dword ptr [0x56f864]",
+     "comp_ins": "mov eax, 0x41400000"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "generator",
+   "fix_detail": "global_addr_vs_const",
+   "status": "partial"
+  },
+  {
+   "i": 33,
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?GetSlotType@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::GetSlotType(int)",
+   "va": "0x004fa700",
+   "size": 62,
+   "compiled_len": 62,
+   "n_diff": 5,
+   "diffs": [
+    18,
+    26,
+    34,
+    42,
+    50
+   ],
+   "diff_items": [
+    {
+     "offset": 18,
+     "orig_hex": "05 00 00 00 c2 04",
+     "comp_hex": "02 00 00 00 c2 04",
+     "orig_ins": "mov eax, 5",
+     "comp_ins": "mov eax, 2"
+    },
+    {
+     "offset": 26,
+     "orig_hex": "01 00 00 00 c2 04",
+     "comp_hex": "04 00 00 00 c2 04",
+     "orig_ins": "mov eax, 1",
+     "comp_ins": "mov eax, 4"
+    },
+    {
+     "offset": 34,
+     "orig_hex": "02 00 00 00 c2 04",
+     "comp_hex": "05 00 00 00 c2 04",
+     "orig_ins": "mov eax, 2",
+     "comp_ins": "mov eax, 5"
+    }
+   ],
+   "diff_type": "立即数",
+   "fix_layer": "generator",
+   "fix_detail": "switch_case_value_order",
+   "status": "partial"
+  },
+  {
+   "i": 34,
+   "file": "pal3/src/Combat/CCBStage.cpp",
+   "symbol": "?GetStatus@CCBStage@@QAEHH@Z",
+   "name": "CCBStage::GetStatus(int)",
+   "va": "0x0050a520",
+   "size": 52,
+   "compiled_len": 32,
+   "n_diff": 5,
+   "diffs": [
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "diff_items": [
+    {
+     "offset": 27,
+     "orig_hex": "d9 86 70 01 00 00",
+     "comp_hex": "5e c2 04 00 90",
+     "orig_ins": "fld dword ptr [esi + 0x170]",
+     "comp_ins": "pop esi"
+    },
+    {
+     "offset": 28,
+     "orig_hex": "86 70 01 00 00 d8",
+     "comp_hex": "c2 04 00 90",
+     "orig_ins": "fld dword ptr [esi + 0x170]",
+     "comp_ins": "ret 4"
+    },
+    {
+     "offset": 29,
+     "orig_hex": "70 01 00 00 d8 0d",
+     "comp_hex": "04 00 90",
+     "orig_ins": "fld dword ptr [esi + 0x170]",
+     "comp_ins": "ret 4"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "unfixable",
+   "fix_detail": "compiled_len 52 > size 32，原体被截短；输出更长，体不匹配",
+   "status": "partial"
+  },
+  {
+   "i": 35,
+   "file": "pal3/src/Effect/CEffectSystem.cpp",
+   "symbol": "?Init@CEffectSystem@@QAE_NXZ",
+   "name": "CEffectSystem::Init(void)",
+   "va": "0x004c6280",
+   "size": 5,
+   "compiled_len": 5,
+   "n_diff": 5,
+   "diffs": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "diff_items": [
+    {
+     "offset": 0,
+     "orig_hex": "e9 eb fa ff ff 90",
+     "comp_hex": "51 8b 01 6a 00 ff",
+     "orig_ins": "jmp 0x4c5d70",
+     "comp_ins": "push ecx"
+    },
+    {
+     "offset": 1,
+     "orig_hex": "eb fa ff ff 90 90",
+     "comp_hex": "8b 01 6a 00 ff 10",
+     "orig_ins": "jmp 0x4c5d70",
+     "comp_ins": "mov eax, dword ptr [ecx]"
+    },
+    {
+     "offset": 2,
+     "orig_hex": "fa ff ff 90 90 90",
+     "comp_hex": "01 6a 00 ff 10 8a",
+     "orig_ins": "jmp 0x4c5d70",
+     "comp_ins": "mov eax, dword ptr [ecx]"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "generator",
+   "fix_detail": "ctor_tail_shape",
+   "status": "partial"
+  },
+  {
+   "i": 36,
+   "file": "pal3/src/Combat/CCBStageCam.cpp",
+   "symbol": "?LerpToTarget@CCBStageCam@@QAEDXZ",
+   "name": "CCBStageCam::LerpToTarget(void)",
+   "va": "0x004e7b50",
+   "size": 530,
+   "compiled_len": 530,
+   "n_diff": 5,
+   "diffs": [
+    2,
+    21,
+    464,
+    479,
+    492
+   ],
+   "diff_items": [
+    {
+     "offset": 2,
+     "orig_hex": "74 1f 00 00 83 c8",
+     "comp_hex": "7c 1f 00 00 83 c8",
+     "orig_ins": "mov edx, dword ptr [ecx + 0x1f74]",
+     "comp_ins": "mov edx, dword ptr [ecx + 0x1f7c]"
+    },
+    {
+     "offset": 21,
+     "orig_hex": "78 1f 00 00 0f 84",
+     "comp_hex": "80 1f 00 00 0f 84",
+     "orig_ins": "cmp dword ptr [ecx + 0x1f78], eax",
+     "comp_ins": "cmp dword ptr [ecx + 0x1f80], eax"
+    },
+    {
+     "offset": 464,
+     "orig_hex": "84 c0 5f 5e 75 37",
+     "comp_hex": "85 c0 5f 5e 75 37",
+     "orig_ins": "test al, al",
+     "comp_ins": "test eax, eax"
+    }
+   ],
+   "diff_type": "偏移",
+   "fix_layer": "annotation",
+   "fix_detail": "structs/CCBStageCam.json m_Task[13].fp[1]/fp[2]（无 0x1f74 键；用真实成员路径；编译整体 +8）",
+   "status": "partial"
+  },
+  {
+   "i": 37,
+   "file": "pal3/src/Combat/CCBStageScene.cpp",
+   "symbol": "?LoadScene@CCBStageScene@@QAE_NXZ",
+   "name": "CCBStageScene::LoadScene(void)",
+   "va": "0x00511c40",
+   "size": 5,
+   "compiled_len": 5,
+   "n_diff": 5,
+   "diffs": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "diff_items": [
+    {
+     "offset": 0,
+     "orig_hex": "e9 0b 00 00 00 90",
+     "comp_hex": "51 8a 44 24 03 c7",
+     "orig_ins": "jmp 0x511c50",
+     "comp_ins": "push ecx"
+    },
+    {
+     "offset": 1,
+     "orig_hex": "0b 00 00 00 90 90",
+     "comp_hex": "8a 44 24 03 c7 05",
+     "orig_ins": "jmp 0x511c50",
+     "comp_ins": "mov al, byte ptr [esp + 3]"
+    },
+    {
+     "offset": 2,
+     "orig_hex": "00 00 00 90 90 90",
+     "comp_hex": "44 24 03 c7 05 74",
+     "orig_ins": "jmp 0x511c50",
+     "comp_ins": "mov al, byte ptr [esp + 3]"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "unfixable",
+   "fix_detail": "原 jmp 0x511c50 尾调；编译 push ecx/mov al,[esp+3]/... 错误体，不是 whitelist 形",
+   "status": "partial"
+  },
+  {
+   "i": 38,
+   "file": "pal3/src/Script/PalScript.cpp",
+   "symbol": "?Op_Get_Appr@PalScript@@QAEXXZ",
+   "name": "PalScript::Op_Get_Appr(void)",
+   "va": "0x00437c20",
+   "size": 9,
+   "compiled_len": 9,
+   "n_diff": 5,
+   "diffs": [
+    0,
+    5,
+    6,
+    7,
+    8
+   ],
+   "diff_items": [
+    {
+     "offset": 0,
+     "orig_hex": "6a 00 e8 c9 f3 fc",
+     "comp_hex": "e9 00 00 00 00 90",
+     "orig_ins": "push 0",
+     "comp_ins": "jmp 5"
+    },
+    {
+     "offset": 5,
+     "orig_hex": "fc ff 59 c3 90 90",
+     "comp_hex": "90 90 90 90 90 90",
+     "orig_ins": "call 0x406ff0",
+     "comp_ins": "nop"
+    },
+    {
+     "offset": 6,
+     "orig_hex": "ff 59 c3 90 90 90",
+     "comp_hex": "90 90 90 90 90 90",
+     "orig_ins": "call 0x406ff0",
+     "comp_ins": "nop"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "generator",
+   "fix_detail": "placeholder_call",
+   "status": "partial"
+  },
+  {
+   "i": 39,
+   "file": "pal3/src/Role/Actor.cpp",
+   "symbol": "?QueryState@Actor@@QAEHH@Z",
+   "name": "Actor::QueryState(int)",
+   "va": "0x00536fb0",
+   "size": 8,
+   "compiled_len": 8,
+   "n_diff": 5,
+   "diffs": [
+    1,
+    4,
+    5,
+    6,
+    7
+   ],
+   "diff_items": [
+    {
+     "offset": 1,
+     "orig_hex": "49 10 8b 01 ff 60",
+     "comp_hex": "41 10 8b 54 24 04",
+     "orig_ins": "mov ecx, dword ptr [ecx + 0x10]",
+     "comp_ins": "mov eax, dword ptr [ecx + 0x10]"
+    },
+    {
+     "offset": 4,
+     "orig_hex": "01 ff 60 14 90 90",
+     "comp_hex": "54 24 04 52 50 8b",
+     "orig_ins": "mov eax, dword ptr [ecx]",
+     "comp_ins": "mov edx, dword ptr [esp + 4]"
+    },
+    {
+     "offset": 5,
+     "orig_hex": "ff 60 14 90 90 90",
+     "comp_hex": "24 04 52 50 8b 08",
+     "orig_ins": "jmp dword ptr [eax + 0x14]",
+     "comp_ins": "mov edx, dword ptr [esp + 4]"
+    }
+   ],
+   "diff_type": "结构差异",
+   "fix_layer": "generator",
+   "fix_detail": "virtual_call_elided",
+   "status": "partial"
+  },
+  {
+   "i": 40,
+   "file": "pal3/src/Render/RenderTarget.cpp",
+   "symbol": "?SetColor@RenderTarget@@QAEXEEE@Z",
+   "name": "RenderTarget::SetColor(uchar,uchar,uchar)",
+   "va": "0x004b4850",
+   "size": 90,
+   "compiled_len": 90,
+   "n_diff": 5,
+   "diffs": [
+    38,
+    39,
+    40,
+    41,
+    42
+   ],
+   "diff_items": [
+    {
+     "offset": 38,
+     "orig_hex": "c1 e2 04 8b fa d9",
+     "comp_hex": "8b fa c1 e7 04 d9",
+     "orig_ins": "shl edx, 4",
+     "comp_ins": "mov edi, edx"
+    },
+    {
+     "offset": 39,
+     "orig_hex": "e2 04 8b fa d9 87",
+     "comp_hex": "fa c1 e7 04 d9 87",
+     "orig_ins": "shl edx, 4",
+     "comp_ins": "mov edi, edx"
+    },
+    {
+     "offset": 40,
+     "orig_hex": "04 8b fa d9 87 68",
+     "comp_hex": "c1 e7 04 d9 87 00",
+     "orig_ins": "shl edx, 4",
+     "comp_ins": "shl edi, 4"
+    }
+   ],
+   "diff_type": "寄存器序",
+   "fix_layer": "generator",
+   "fix_detail": "shl_reg_order",
+   "status": "partial"
+  }
+ ],
+ "fix_layer_counts": {
+  "generator": 32,
+  "annotation": 3,
+  "unfixable": 5
+ },
+ "diff_type_counts": {
+  "立即数": 2,
+  "调用形": 7,
+  "结构差异": 27,
+  "寄存器序": 3,
+  "偏移": 1
+ },
+ "previous_80": [
+  {
+   "symbol": "?AudioFadeOut@gbBinkVideo@@QAEXXZ",
+   "va": "0x0053ea60"
+  },
+  {
+   "symbol": "?Cleanup@CCBSystem@@QAEHPAXD@Z",
+   "va": "0x00515df0"
+  },
+  {
+   "symbol": "?Copy@Array@@SAPAXPAX@Z",
+   "va": "0x00411240"
+  },
+  {
+   "symbol": "?CopyIfValid@Actor@@QAEPADPAD0PBX@Z",
+   "va": "0x0053afe0"
+  },
+  {
+   "symbol": "?CreatePreview@CCBStage@@SAXM@Z",
+   "va": "0x004e05b0"
+  },
+  {
+   "symbol": "?CreateTrack@C2DSpark@@QAEXHH@Z",
+   "va": "0x004d5f20"
+  },
+  {
+   "symbol": "?FormatSectionPath@Config@@QAEXPAD0@Z",
+   "va": "0x0042fdc0"
+  },
+  {
+   "symbol": "?GetActiveTaskCount@CCBStage@@QAEHXZ",
+   "va": "0x004d1ef0"
+  },
+  {
+   "symbol": "?GetFontColor@RoleSystem@@QAEIU_iobuf@@@Z",
+   "va": "0x00421f20"
+  },
+  {
+   "symbol": "?GetSelected@RoleStatePanel@@QAEHXZ",
+   "va": "0x004a4890"
+  },
+  {
+   "symbol": "?Method_DB10@Actor@@QAEXH@Z",
+   "va": "0x0053db10"
+  },
+  {
+   "symbol": "?OnMessage@RoleCameraCtrl@@UAEHHIH@Z",
+   "va": "0x00450c60"
+  },
+  {
+   "symbol": "?OpenSCE@PalScriptMgr@@QAEXXZ",
+   "va": "0x00431eb0"
+  },
+  {
+   "symbol": "?PassThrough@ScriptSystem@@QAEHGHH@Z",
+   "va": "0x0040cbd0"
+  },
+  {
+   "symbol": "?ProcAI@CCBSystem@@QAEXM@Z",
+   "va": "0x00513600"
+  },
+  {
+   "symbol": "?ProcCoAttack@CCBSystem@@QAEHPAXD@Z",
+   "va": "0x00512d40"
+  },
+  {
+   "symbol": "?ReadINIInt@Config@@QAEHPAD0@Z",
+   "va": "0x0042fda0"
+  },
+  {
+   "symbol": "?SaveRolePos@CCBStageScene@@QAE_NXZ",
+   "va": "0x00511c90"
+  },
+  {
+   "symbol": "?ScaleValue@RoleSystem@@QAEHHPAH0@Z",
+   "va": "0x00532960"
+  },
+  {
+   "symbol": "?SetAlive@CCBStage@@QAEX_N@Z",
+   "va": "0x00509130"
+  },
+  {
+   "symbol": "?SetRenderParam@CEffect@@QAEHH@Z",
+   "va": "0x004bb190"
+  },
+  {
+   "symbol": "?SetVideoRegions@Actor@@QAEXHIH@Z",
+   "va": "0x0053af70"
+  },
+  {
+   "symbol": "?UpdateWait@PalScriptIdleObj@@QAEHPBXI@Z",
+   "va": "0x00453c00"
+  },
+  {
+   "symbol": "??0Object3D@@QAE@XZ",
+   "va": "0x0047cb70"
+  },
+  {
+   "symbol": "??1UILBColumn@@QAE@XZ",
+   "va": "0x0043dcb0"
+  },
+  {
+   "symbol": "?CleanupStatic@Actor@@QAEXH@Z",
+   "va": "0x004b7260"
+  },
+  {
+   "symbol": "?ClearFloatParams@PalScript@@QAEXXZ",
+   "va": "0x004381b0"
+  },
+  {
+   "symbol": "?CountActiveParticles@UIParticle@@QAEPAHPAH@Z",
+   "va": "0x00529400"
+  },
+  {
+   "symbol": "?Create@CEffMgr@@QAEPAV1@HHH@Z",
+   "va": "0x004cda10"
+  },
+  {
+   "symbol": "?DestroyEffects@CEffectSystem@@QAEXXZ",
+   "va": "0x004c5840"
+  },
+  {
+   "symbol": "?EndSceneGraph@RenderTarget3@@QAEXXZ",
+   "va": "0x004b67b0"
+  },
+  {
+   "symbol": "?GDB_LoadFile@PAL_GDB@@QAE_NXZ",
+   "va": "0x00479040"
+  },
+  {
+   "symbol": "?GetActionByIndex@RoleSystem@@QAEHH@Z",
+   "va": "0x00414e30"
+  },
+  {
+   "symbol": "?GetMode@UIGameFrm@@QAEHXZ",
+   "va": "0x0044ff60"
+  },
+  {
+   "symbol": "?GetRoleExp@CCBRoleState@@QAEHH@Z",
+   "va": "0x004f39f0"
+  },
+  {
+   "symbol": "?GetRoleLevel@CCBRoleState@@QAEHH@Z",
+   "va": "0x004f39a0"
+  },
+  {
+   "symbol": "?GetScriptBufferAddr@PalScript@@QAEHXZ",
+   "va": "0x00523e70"
+  },
+  {
+   "symbol": "?GetVertexBuf@NavFaceLayer@@QAEPAUgbVec3D@@XZ",
+   "va": "0x00452560"
+  },
+  {
+   "symbol": "?Get_result@PalScriptMgr@@QAEPAHXZ",
+   "va": "0x0041bde0"
+  },
+  {
+   "symbol": "?HandleControlCmd@Combat@@QAEEH@Z",
+   "va": "0x004f4820"
+  },
+  {
+   "symbol": "?OnDeviceLost@RenderTarget@@QAEXH@Z",
+   "va": "0x004bdc10"
+  },
+  {
+   "symbol": "?Op_RoleFaceRoleEx@PalScript@@QAEDXZ",
+   "va": "0x004365c0"
+  },
+  {
+   "symbol": "?Op_RoleTurnFaceAEx@PalScript@@QAEDXZ",
+   "va": "0x004365d0"
+  },
+  {
+   "symbol": "?ResetAllData@CCBStage@@QAEHXZ",
+   "va": "0x00504e30"
+  },
+  {
+   "symbol": "?RunValueAutomation@CCBAI@@QAEHXZ",
+   "va": "0x004db350"
+  },
+  {
+   "symbol": "?SaveLoadState@PalScript@@QAEHXZ",
+   "va": "0x00431c00"
+  },
+  {
+   "symbol": "?SetDefaultSpeedThunk@Actor@@QAEXXZ",
+   "va": "0x004b72c0"
+  },
+  {
+   "symbol": "?SetEquipSlotData@RoleStatePanel@@QAEHXZ",
+   "va": "0x004a4fc0"
+  },
+  {
+   "symbol": "?SetFOVIfValid@CameraCtrl@@QAEHH@Z",
+   "va": "0x00534dc0"
+  },
+  {
+   "symbol": "?Update@CCBStageCam@@QAEHXZ",
+   "va": "0x005054e0"
+  },
+  {
+   "symbol": "??0CCBPanelSlot@@QAE@XZ",
+   "va": "0x00443190"
+  },
+  {
+   "symbol": "??1CEffCylinder@@UAE@XZ",
+   "va": "0x004c3eb0"
+  },
+  {
+   "symbol": "?BeginMultiPassRender@EffMultiPassNode@@UAEXD@Z",
+   "va": "0x004c3400"
+  },
+  {
+   "symbol": "?Destroy@CCBStageEffect@@QAE_NXZ",
+   "va": "0x00509060"
+  },
+  {
+   "symbol": "?GetActiveAttackCount@CCBControl@@QAEHXZ",
+   "va": "0x004dc240"
+  },
+  {
+   "symbol": "?GetDefaultDist2_thunk@Actor@@QAEHXZ",
+   "va": "0x00536a60"
+  },
+  {
+   "symbol": "?GetDefaultDist_thunk@Actor@@QAEHXZ",
+   "va": "0x00536240"
+  },
+  {
+   "symbol": "?GetEffect@CEffectSystem@@QAEHXZ",
+   "va": "0x004c6350"
+  },
+  {
+   "symbol": "?GetGfxManager@gbLightObj@@QAEPAVgbGfxManager@@H@Z",
+   "va": "0x0042c6e0"
+  },
+  {
+   "symbol": "?GetRole@CCBRoleState@@QAEPAXH@Z",
+   "va": "0x004f2c30"
+  },
+  {
+   "symbol": "?GetSceneInfo@UISceneMap@@QAEHXZ",
+   "va": "0x00523e60"
+  },
+  {
+   "symbol": "?InvalidateSnapH@PAL3@@QAEXXZ",
+   "va": "0x004bded0"
+  },
+  {
+   "symbol": "?IsAddMode@CCBUICtrl@@QAEEXZ",
+   "va": "0x00469d40"
+  },
+  {
+   "symbol": "?IsBusy@CCBSystem@@QAE_NH@Z",
+   "va": "0x004db6a0"
+  },
+  {
+   "symbol": "?ProcessInstance@ScreenEffectRingNode@@QAEHXZ",
+   "va": "0x0052f310"
+  },
+  {
+   "symbol": "?Render@UICoverFrm@@UAEXXZ",
+   "va": "0x0052c450"
+  },
+  {
+   "symbol": "?StopSound3D@PalScript@@QAEXXZ",
+   "va": "0x0042c700"
+  },
+  {
+   "symbol": "?StoreParam@Actor@@QAEHHH@Z",
+   "va": "0x00537510"
+  },
+  {
+   "symbol": "?Update@CCBStageShadow@@QAEHXZ",
+   "va": "0x005122e0"
+  },
+  {
+   "symbol": "?nullsub@CEffectSystem@@UAEHHH@Z",
+   "va": "0x004c5e70"
+  },
+  {
+   "symbol": "??0OpenNULLFile@@QAE@XZ",
+   "va": "0x00401f90"
+  },
+  {
+   "symbol": "??0RenderTargetNode@@QAE@XZ",
+   "va": "0x004bd830"
+  },
+  {
+   "symbol": "??1CCBStageShadow@@QAE@XZ",
+   "va": "0x00511f90"
+  },
+  {
+   "symbol": "??1CEffectSystem@@UAE@XZ",
+   "va": "0x004c5d70"
+  },
+  {
+   "symbol": "??1UITitle_YXXX@@UAE@XZ",
+   "va": "0x0047e570"
+  },
+  {
+   "symbol": "??_GCEffCylinder@@UAEPAXI@Z",
+   "va": "0x004c5810"
+  },
+  {
+   "symbol": "??_GCEffModel@@UAEPAXI@Z",
+   "va": "0x004d0ca0"
+  },
+  {
+   "symbol": "??_GCEffModel@@UAEPAXI@Z",
+   "va": "0x004d3220"
+  },
+  {
+   "symbol": "??_GCEffQuad@@UAEPAXI@Z",
+   "va": "0x004d3230"
+  },
+  {
+   "symbol": "?CheckCurRV@PlayerAtt@@QAEXXZ",
+   "va": "0x0043a690"
+  }
+ ],
+ "overlap_with_previous": 0
+}

@@ -1,0 +1,754 @@
+{
+  "generated_at": "2026-12-14T16:56:52+08:00",
+  "task": {
+    "id": "tsk_01M9STW496W1J5GNN6TG6B",
+    "number": 747,
+    "title": "#750 PalScript 0x44..0x614 成员表定界：0x40 整体位移根因 + 行级补丁清单"
+  },
+  "root_cause": {
+    "base_size_missing": true,
+    "uiwnd_size": 68,
+    "ida_bases": [],
+    "gap_bytes": 64,
+    "members_shift": 64,
+    "mechanism": "PalScript.json has bases[UIWnd] but no base_size; apply_annotations requires base_size (guard drops base_class); IDA export bases=[]; emit_headers computes base_size=0 and inserts _gap_004[64], so every field after UIWnd is +0x40."
+  },
+  "gap_5b8": {
+    "classification": "m_szDialog1_union_tail",
+    "evidence": "m_szDialog1@0x514, m_szDialog2@0x614 ⇒ union size 0x100; overlay last field pScriptPtrC@0x5B4+4=0x5B8; 0x5B8..0x613 is union opaque tail, not independent member/padding"
+  },
+  "members": [
+    {
+      "offset": "0x44",
+      "name": "m_fTimerLimit",
+      "type": "float",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "ctor 0x43A1AA `c7 46 44 00 00 20 41  mov [esi+0x44],0x41200000`",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x48",
+      "name": "m_fTimerAccum",
+      "type": "float",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "ctor 0x43A19B `89 7e 48  mov [esi+0x48],edi` (edi=0)",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x4C",
+      "name": "m_pRoleEmoteWnd",
+      "type": "_BYTE[68]",
+      "size": 68,
+      "size_hex": "0x44",
+      "evidence": "ctor 0x43A185 `8d 4e 4c  lea ecx,[esi+0x4c]` → `call 0x445ea0` (68B ZeroInit)",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x90",
+      "name": "m_pCurrentTask",
+      "type": "union",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "ctor 0x43A195 `89 be 90 00 00 00  mov [esi+0x90],edi` (edi=0)",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x94",
+      "name": "m_pTaskPtr",
+      "type": "void*",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "ctor 0x43A19E `89 be 94 00 00 00  mov [esi+0x94],edi`",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x98",
+      "name": "m_nTimerCount",
+      "type": "int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "decomp `PalScript_Updateint_int_0043a3e0.json:29` `m_nTimerCount = this->m_nTimerCount;`",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x9C",
+      "name": "m_nWaitTimer",
+      "type": "int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "ctor 0x43A1B1 `c7 86 9c 00 00 00 ff ff ff ff  mov [esi+0x9c],-1`",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0xA0",
+      "name": "m_nAnimState",
+      "type": "int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "decomp `PalScript_Rendervoid_0043a270.json:19` `m_nAnimState = this->m_nAnimState;`",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0xA4",
+      "name": "m_nSnowParticles",
+      "type": "int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0xA8",
+      "name": "m_nItemCheck",
+      "type": "int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0xAC",
+      "name": "m_bEmoteFlags",
+      "type": "unsigned char[4]",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0xB0",
+      "name": "m_RoleEmoteData",
+      "type": "int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0xB4",
+      "name": "m_unk_0xB4",
+      "type": "unsigned int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0xB8",
+      "name": "m_unk_0xB8",
+      "type": "unsigned int",
+      "size": 8,
+      "size_hex": "0x8",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0xC0",
+      "name": "m_unk_0xC0",
+      "type": "unsigned int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0xC4",
+      "name": "m_pTexture",
+      "type": "gbTexture *",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "decomp `PalScript_OpenScriptchar_const_char_0043aa00.json:15` `m_pTexture = this->m_pTexture;`",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0xC8",
+      "name": "m_pTextureInfo",
+      "type": "_PlugInfo *",
+      "size": 8,
+      "size_hex": "0x8",
+      "evidence": "decomp `PalScript_OpenScriptchar_const_char_0043aa00.json:23` `this->m_pTextureInfo = (_PlugInfo *)TextureLibDataBase::CreateParentData(`",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0xD0",
+      "name": "m_unk_0xD0",
+      "type": "unsigned int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0xD4",
+      "name": "m_RoleEmoteSub",
+      "type": "int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0xD8",
+      "name": "m_nTodo_0D8",
+      "type": "int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0xDC",
+      "name": "m_nRoleCount",
+      "type": "int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "decomp `PalScript_BindRolesToStagevoid_00421ca0.json:11` `if ( this->m_nRoleCount > 0 )`",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0xE0",
+      "name": "m_unk_0xE0",
+      "type": "unsigned int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0xE4",
+      "name": "m_unk_0xE4",
+      "type": "unsigned int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0xE8",
+      "name": "m_unk_0xE8",
+      "type": "unsigned int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0xEC",
+      "name": "m_nScriptState",
+      "type": "int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0xF0",
+      "name": "m_bCamActive",
+      "type": "unsigned char",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0xF4",
+      "name": "m_bSoundType",
+      "type": "unsigned char",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "decomp `PalScript_StopSound3Dvoid_0042c700.json:5` `if ( this->m_bSoundType == 43 )`",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0xF8",
+      "name": "m_fCamScale",
+      "type": "float",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0xFC",
+      "name": "m_fScaleX",
+      "type": "float",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x100",
+      "name": "m_nUpdateState",
+      "type": "int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x104",
+      "name": "m_WaitObjList",
+      "type": "PtrArray",
+      "size": 16,
+      "size_hex": "0x10",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x114",
+      "name": "m_fRenderScaleX",
+      "type": "float",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x118",
+      "name": "m_fScaleY",
+      "type": "float",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x11C",
+      "name": "m_fScaleZ",
+      "type": "float",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x120",
+      "name": "m_unk_0x120",
+      "type": "unsigned int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x124",
+      "name": "m_fInterval",
+      "type": "float",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "decomp `PalScript_GetRayToScreenvoid_int_00439fe0.json:11` `gbCamera::GetRayToScreen((gbCamera *)LODWORD(this->m_fInterval), v4, v5, &v6);`",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x128",
+      "name": "m_fElapsed",
+      "type": "float",
+      "size": 8,
+      "size_hex": "0x8",
+      "evidence": "decomp `PalScriptWaitTimer_UpdateIdleTimervoid_004382a0.json:7` `v1 = v3 + this->m_fElapsed;`",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x130",
+      "name": "m_unk_0x130",
+      "type": "unsigned int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x134",
+      "name": "m_unk_0x134",
+      "type": "unsigned int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x138",
+      "name": "m_nTodo_138",
+      "type": "int",
+      "size": 8,
+      "size_hex": "0x8",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x140",
+      "name": "m_unk_0x140",
+      "type": "unsigned int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x144",
+      "name": "m_unk_0x144",
+      "type": "unsigned int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x148",
+      "name": "m_unk_0x148",
+      "type": "unsigned int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x14C",
+      "name": "m_nScriptCount",
+      "type": "int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "decomp `PalScriptMgr_UpdateScriptRolesdouble_int_int_0042b5b0.json:52` `if ( m_nExecRangeD != 11 || !this->m_nScriptCount && (v6 = UISceneUpdate(), _strcmpi((const char *)v6, aM02)) )`",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x150",
+      "name": "m_unk_0x150",
+      "type": "unsigned int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x154",
+      "name": "m_unk_0x154",
+      "type": "unsigned int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x158",
+      "name": "m_unk_0x158",
+      "type": "unsigned int",
+      "size": 8,
+      "size_hex": "0x8",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x160",
+      "name": "m_EncampConfig",
+      "type": "int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "decomp `PalScript_LoadEncampConfigvoid_0052be40.json:6` `p_m_EncampConfig = &this->m_EncampConfig;`",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x164",
+      "name": "m_unk_0x164",
+      "type": "unsigned int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x168",
+      "name": "m_unk_0x168",
+      "type": "unsigned int",
+      "size": 8,
+      "size_hex": "0x8",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x170",
+      "name": "m_nRepeatCount",
+      "type": "int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x174",
+      "name": "m_nMaxRepeats",
+      "type": "int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x178",
+      "name": "m_nCycleCount",
+      "type": "int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x17C",
+      "name": "m_nMaxCycles",
+      "type": "int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x180",
+      "name": "m_unk_0x180",
+      "type": "unsigned int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x184",
+      "name": "m_unk_0x184",
+      "type": "unsigned int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x188",
+      "name": "m_unk_0x188",
+      "type": "unsigned int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x18C",
+      "name": "m_RoleSlotArray",
+      "type": "union",
+      "size": 900,
+      "size_hex": "0x384",
+      "evidence": "`0x421560` SetAction `8d 91 8c 01 00 00  lea edx,[ecx+0x18c]`；`0x421ca0` `8d b7 d4 01 00 00  lea esi,[edi+0x1d4]` + `add esi,0x380`（元素步长0x380=896）",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x510",
+      "name": "m_nTodo_510",
+      "type": "int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "m_szDialog1@0x514 前4B；`m_RoleSlotArray` 0x18C+0x380=0x50C，余4B",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x514",
+      "name": "m_szDialog1",
+      "type": "union",
+      "size": 256,
+      "size_hex": "0x100",
+      "evidence": "m_szDialog2@0x614 − 0x514 = 0x100；overlay pScriptPtrC@相对0xA0，末4B至0xA4；0xA4..0x100 为尚未标注尾部",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": true
+    },
+    {
+      "offset": "0x614",
+      "name": "m_szDialog2",
+      "type": "char[256]",
+      "size": 256,
+      "size_hex": "0x100",
+      "evidence": "`0x523E70 GetScriptBufferAddr` 原 `8b 81 cc 06 00 00  mov eax,[ecx+0x6cc]` −0xB8=0x614",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": false
+    },
+    {
+      "offset": "0x714",
+      "name": "m_DialogSub",
+      "type": "unsigned char",
+      "size": 20,
+      "size_hex": "0x14",
+      "evidence": "decomp `PalScript_SetDialogTemplatechar_char_0044b8a0.json:18` `this->m_DialogSub = 0;`",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": false
+    },
+    {
+      "offset": "0x728",
+      "name": "_todo_730",
+      "type": "float",
+      "size": 12,
+      "size_hex": "0xC",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": false
+    },
+    {
+      "offset": "0x734",
+      "name": "m_fSceneTileSize",
+      "type": "float",
+      "size": 48,
+      "size_hex": "0x30",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": false
+    },
+    {
+      "offset": "0x764",
+      "name": "_todo_764",
+      "type": "int",
+      "size": 4,
+      "size_hex": "0x4",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": false
+    },
+    {
+      "offset": "0x768",
+      "name": "m_roleEmoteState",
+      "type": "int",
+      "size": 280,
+      "size_hex": "0x118",
+      "evidence": "边界=下一成员起始；该类无直接写点",
+      "size_note": "跨度（至下一成员，含后置 padding）",
+      "in_scope": false
+    }
+  ],
+  "patches": [
+    {
+      "file": "data/annotations/structs/PalScript.json",
+      "line": "top-level after `binary_size`",
+      "old": "<absent>",
+      "new": "\"base_size\": 68",
+      "why": "UIWnd binary_size=68；apply_annotations:528/535 无 base_size 会把 base_class 丢弃，IDA 导出 bases=[]；codegen emit_headers:3128-3139 由此算 base_size=0，在首成员0x44前插 _gap_004[64]"
+    },
+    {
+      "file": "data/annotations/structs/PalScript.json",
+      "line": "m_szDialog1.type.union[0].overlay.struct 末尾",
+      "old": "overlay 末尾 0x5B4 pScriptPtrC",
+      "new": "追加 {\"name\":\"_tail_5B8\",\"offset\":164,\"type\":\"char[92]\"}",
+      "why": "m_szDialog2@0x614 - m_szDialog1@0x514 = 0x100；overlay 最后字段0x5B4+4=0x5B8，尾部92B属该 union 的 0x100 分配；补 tail 让 union size=0x100，消掉顶层 gap92"
+    }
+  ],
+  "expected_after": [
+    {
+      "function": "0x00523e70 GetScriptBufferAddr",
+      "compiled_disp_before": "0x70c",
+      "expected_after": "0x6cc"
+    },
+    {
+      "function": "0x00431c00 SaveLoadState",
+      "before": "0x244/0x248",
+      "after": "0x204/0x208"
+    },
+    {
+      "function": "0x004319c0 FreeLoadBuffer",
+      "before": "0x240/0x244/0x248",
+      "after": "0x200/0x204/0x208"
+    }
+  ],
+  "patch_members_note": "所有 66 个成员 old_offset==new_offset；仅顶层元数据 base_size 与 m_szDialog1 overlay 尾部新增两项补丁。",
+  "derived_classes": [],
+  "dependencies": [
+    {
+      "caller": "PalScript::Cleanup",
+      "va": "0x004318a0",
+      "file": "pal3/src/Script/PalScript.cpp",
+      "line": 1174,
+      "callee": "FreeLoadBuffer"
+    },
+    {
+      "caller": "PalScript::LoadFromFile",
+      "va": "0x004318b0",
+      "file": "pal3/src/Script/PalScript.cpp",
+      "line": 1190,
+      "callee": "FreeLoadBuffer"
+    },
+    {
+      "caller": "PalScript::FindSaveStateString",
+      "va": "0x00431c10",
+      "file": "pal3/src/Script/PalScript.cpp",
+      "line": 1403,
+      "callee": "SaveLoadState"
+    },
+    {
+      "caller": "PalScript::Op_HY_FLY",
+      "va": "0x00436cb0",
+      "file": "pal3/src/Script/PalScript.cpp",
+      "line": 3640,
+      "callee": "GetScriptBufferAddr"
+    },
+    {
+      "caller": "PalScript::FreeScriptBuffers",
+      "va": "0x004573a0",
+      "file": "pal3/src/Script/PalScript.cpp",
+      "line": 5956,
+      "callee": "FreeLoadBuffer"
+    }
+  ]
+}
