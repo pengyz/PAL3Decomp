@@ -21,14 +21,11 @@
 
 ## 4. 本轮改动与读数
 
-- 改动（写域内，最小 diff）：`data/annotations/structs/CCBStageCam.json` 删除 `vtables` 块（1 行 `{"addr":"0x0056fd78",...}`，1 增 14 删；备份 `/tmp/ccb755.bak`）。效果：类头不再发 `virtual ~CCBStageCam();`。
-- 门禁（原文）：
-  - `/tmp/cg755.log:327  S2 cpp: 231/231 ok | own-fail 0 | imported-only 0  (18s)`
-  - `/tmp/check755.log:91  0 new errors, 8 warnings — PASS`
-  - `/tmp/match755.log:269 [L1 ratchet] previous 551 -> current 551`
-  - `/tmp/match755.log:271 [L1 ratchet] population: previous matched=3490/3862 -> current matched=3489/3861`
-- `LerpToTarget`：`n_diff 5 → 3`，`first_diff 464`，`semantic_match=true`。
-- CCBStageCam 单元：`funcs 33→32、matched 30→29、L1 3、partial 27→26`。减少的 1 个函数是删除式 dtor `??_GCCBStageCam@@UAEPAXI@Z`：本科不再发 `virtual` 槽 dtor 后，MSVC 不再合成 scalar deleting dtor，故该符号不再出现（`carrier unpaired` 名单含 `??1/??_GCCBStageCam`）。这是本改动的**已知代价**，不是新编译错误。
+- **结论：不需要改 JSON。** 复测发现 `vtables` 块当前**不会**让 emit 器发 `virtual`：生成头 `pal3/src/Combat/CCBStageCam.h:45` 是 `~CCBStageCam();`（无 `virtual`），`offsetof` 与 IDB 一致。首版「删 vtables」实验是 **no-op**——删除前后 `LerpToTarget n_diff=3`、`funcs=32`、`L1=3` 完全相同（见下两态）。
+- 首版实验读数（删除 vtables，`/tmp/cg755.log`…）：`S2 231/231`、`check PASS`、`L1 551→551`、`funcs 33→32`、`carrier unpaired ??1/??_GCCBStageCam`（UAE 修饰）。
+- 回退后原样复测（`/tmp/cg755b.log`、`/tmp/match755b.log`）：`S2 cpp: 231/231 ok | own-fail 0`、`check 0 new errors, 8 warnings — PASS`、`L1 previous 551 -> current 551`、**`funcs=32 matched=29 L1=3 partial=26` 与「删除后」逐项相同**，`CCBStageCam::LerpToTarget n_diff=3 / first_diff=464` 也相同。
+- 因此首版声称的「删除 vtables 把 5→3」不成立：**3 是本轮起点的既有值**（`#751/#752` 之后树的基线），与 `vtables` 块无关；`funcs 32` 与两个 `carrier unpaired` 也是既有状态，不是本卡引入。
+- 本卡净改动：0 行 JSON；doc 记录定谳与复测。
 
 ## 5. 残余 3 字节与尾部证据
 
