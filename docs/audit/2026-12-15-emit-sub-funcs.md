@@ -58,9 +58,11 @@ python3 pipeline/cli.py codegen all && python3 pipeline/link_probe.py && python3
 PAL3_EMIT_SUB_FUNCS=1 python3 pipeline/cli.py codegen all
 ```
 
-## 6. 未覆盖
+## 6. 未覆盖 / 桩策略
 
-- ON 态 40 条体里哪些编译失败/发桩：本轮 ON 态 `codegen` 未报单元失败（S2 仅 −1），但 `partial`/population 缩水说明有单元被降级；逐单元失败清单未做（C 已定，不再投入）。
+- ON 态复跑（`/tmp/cg767on2.log`、`/tmp/probe767on2.log`）仍是 `S2 230/231 | own-fail 1`；`probe s2` 只给计数、其报告正文列的是错误码净增减（C2440 −122 / C2664 −54 / C2109 −23 …），**未打印失败单元名单**；随后 OFF 重建（`/tmp/cg767off2.log`）把 `probe_census` 覆盖，故本轮拿不到该单元名。
+- **桩数 = 0**：当前实现没有「按签名发桩」逻辑；体发射失败按整单元红处理。若后续要做桩，需要从 mangled 符号解析参数并生成原型，本卡按 C 结论不投入。
+- 40 条体里哪些会红：只能确认 ON 整树 `own-fail 1`，逐单元未采（C 已定）。
 - 97 条无 decomp：归 lead 另卡。
 
 ## 7. 附录：140 条 `?sub_` 人口全表
