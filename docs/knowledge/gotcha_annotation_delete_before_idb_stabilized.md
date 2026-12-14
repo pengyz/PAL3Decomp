@@ -19,3 +19,13 @@
 5. 若必须 apply，则重复 1–3 直到稳定。
 
 **何时使用**：任何「按 0 引用删除 annotation 实体」的卡（globals / functions / structs methods），以及任何「改名后引用数变化」的异常排查。
+
+## 第三个盲区：`__asm` 操作数不算 C 层引用
+
+删 218 条「0 引用」globals 后，`ScriptVM.cpp:2053` 报 `C2094: label 'g_fScriptTileSize' was undefined`。
+
+- 该全局只被 `__asm { fdiv g_fScriptTileSize }` 引用（`ScriptVM.cpp:297/307`），C 层标识符计数天然看不到；
+- 注解删掉后 `globals.h` 不再发 `extern`，VC6 就把 asm 操作数当 label；
+- 判据必须加第四种名字取样面：`pal3/src/**/*.cpp` 中 `__asm` 块内 `\b(g_|m_)[A-Za-z0-9_]+\b` 整词匹配，命中即不删。
+
+**何时使用**：任何按「0 引用」删全局的批量任务——四种名字面（注解名 / 导出名 / IDB 兜底名 / asm 操作数）缺一不可。
