@@ -78,4 +78,5 @@ PY
 
 ## 10. 扩写域修（lead 11:3x 裁定 2）
 
-- `data/annotations/structs/UIFrameWnd.json` 的 `0x0043BBB0`（name `BBB0`、`role: complete_dtor`）补 `flags: ["dtor"]`，使 `UIFrameWnd::~UIFrameWnd` 恢复身份；重跑 apply→export→codegen→link→check→match，L1 以 match 输出为准（目标 537 不回退）。
+- `data/annotations/structs/UIFrameWnd.json` 的 `0x0043BBB0`：name `BBB0 → ~UIFrameWnd`、补 `flags: ["dtor"]`（`role: complete_dtor` 保留）。首轮只加 flag 触发 `N18`（dtor flag 但名非 ~X 形），改名后消除。
+- 复跑读数：`/tmp/cg739f.log:324` `S2 cpp: 231/231 ok`；`/tmp/lp739f.log:7` `unresolved external symbols: 293 (referenced by 562 sites)`；`/tmp/check739f.log:91` `0 new errors, 8 warnings — PASS`；`/tmp/match739f.log` `L1 ratchet previous 537 -> current 537`、`semantic 47`、`population 3490/3866` 均持平。
