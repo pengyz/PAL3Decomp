@@ -1916,9 +1916,16 @@ def _fix_line_uint_minus_ptr(line, ctx):
     `(char *)`」的减法生效。
     """
     m = re.match(r'^(\s*[\w\[\].\->]+\s*=\s*)\((?:unsigned int|int|unsigned long)\)\s*(.+?)\s*-\s*\((char|unsigned char)\s*\*\)\s*(.+?);\s*$', line)
+    if m:
+        return '%s(unsigned int)((char *)%s - (char *)%s);' % (m.group(1), m.group(2).strip(), m.group(4).strip())
+    # 形态 2：`(int)(char *)A - B`（左操作数被 Hex-Rays 先转 (int)，右操作数是裸指针）
+    # 组号：1=lhs，2=cast 基类型（char/unsigned char），3=A，4=B —— A 取 group(3)；
+    # 误用 group(2) 会把 A 渲染成 `(char *)char`（gbBinkVideo 修完后 Scene.cpp:723 唯一剩余失败，
+    # C2062 type 'char' unexpected）。2026-12-15 实测：全语料仅此 1 站点命中形态 2。
+    m = re.match(r'^(\s*[\w\[\].\->]+\s*=\s*)\((?:unsigned int|int|unsigned long)\)\s*\((char|unsigned char)\s*\*\)\s*(.+?)\s*-\s*(.+?);\s*$', line)
     if not m:
         return line
-    return '%s(unsigned int)((char *)%s - (char *)%s);' % (m.group(1), m.group(2).strip(), m.group(4).strip())
+    return '%s(unsigned int)((char *)%s - (char *)%s);' % (m.group(1), m.group(3).strip(), m.group(4).strip())
 
 
 _PTRARRAY_MEMBERS_CACHE = None

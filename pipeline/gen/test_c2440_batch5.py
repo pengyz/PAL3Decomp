@@ -45,6 +45,12 @@ class TestUintMinusPtr(unittest.TestCase):
         out = _fix('  v6 = (unsigned int)v5 - (char *)this->me_Role[3].m_texty;\n')
         self.assertIn('v6 = (unsigned int)((char *)v5 - (char *)this->me_Role[3].m_texty);', out)
 
+    def test_int_cast_char_ptr_lhs(self):
+        # 形态 2：A 在 group(3)，group(2) 只是 cast 基类型 char（错用会渲染成 (char *)char）
+        out = _fix('    v9 = (int)(char *)nFlag - pszBuf;\n')
+        self.assertIn('v9 = (unsigned int)((char *)nFlag - (char *)pszBuf);', out)
+        self.assertNotIn('(char *)char', out)
+
     def test_plain_int_subtraction_unchanged(self):
         src = '  v6 = v5 - 3;\n'
         self.assertEqual(_fix(src), src)
