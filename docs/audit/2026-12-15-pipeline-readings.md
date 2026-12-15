@@ -13,7 +13,7 @@
 | matched | 3492/3887 | `loop_match.log` |
 | partial | 2693 | `loop_match.log` |
 | oob | 1 | `loop_match.log` |
-| unmatched | 654 | `loop_match.log` |
+| unmatched | 655 | `loop_match.log` |
 | compile-skip | 2 | `loop_match.log` |
 | unresolved-synth | 241 | `loop_match.log` |
 | carrier.paired | 173 | `loop_match.log` |
@@ -23,11 +23,12 @@
 
 1. 编译产物截断到原函数长度再比较（尾部不可见）；
 2. 截断后两侧长度必须相等；
-3. 重定位覆盖的 4 字节 = don't care（约 27.65% 字节被覆盖，其中约 19.24% 有隐藏差异）。
+3. 重定位覆盖的 4 字节 = don't care（本轮 L1=557/22291 字节：重定位覆盖 4592/22291≈20.6%，其中隐藏差异 3223/22291≈14.5%）。
 
 ## L1 ratchet 说明
 
-`previous 557 -> current 557`（未降）。
+父提交 `a21b2544d` 的 s4_baseline 是 **match_L1=555 / partial 2695 / unmatched 654**；当前 **557 / 2693 / 655**。
+真实变化：**L1 555→557（+2）**、partial 2695→2693（−2）、unmatched 654→655（+1）。
 population `3886 -> 3887`（+1：PushMatrixStacks 导出后新符号）。
 ⚠️ 可比总体已变化，两次 L1 不可直接比较——L1 计数相同（557），分母+1，可接受。
 
@@ -38,7 +39,7 @@ population `3886 -> 3887`（+1：PushMatrixStacks 导出后新符号）。
   - PushMatrixStacks（ev_0108）9 refs
   - FileSysInit（ev_0109）1 ref
   - Initialize_8190（ev_0110）1 ref
-- sub_515C90 仍 unresolved（1 ref，挂账归 B2）。
+- sub_515C90 仍 unresolved（1 ref）——真签名 `int __thiscall(CCBSystem*, int,int,int,int)`，无 decomp/注解，需补 decompile + 语义命名（后续工作，非 B2 已完成项）。
 
 ## 日志路径
 

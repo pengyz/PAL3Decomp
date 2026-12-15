@@ -47,11 +47,13 @@
 
 ```json
 {
-  "blockers": [
-    {"name": "...", "reason": "...", "evidence": "...", "owner": "..."}
+  "entries": [
+    {"symbol": "?Mangled@@YIXPAX@Z", "definition": "pal3/src/xxx.cpp:123", "reason": "...", "evidence": "..."}
   ]
 }
 ```
+
+⚠️ 代码 `pipeline/link_check.py:77` 读 `d.get('entries')`，不是 `blockers`——schema 键名错误会导致全部豁免静默失效。
 - name 全等匹配；evidence 必填；缺 evidence 不生效。
 - 已修复条目移除；剩余条目保留 evidence。
 
