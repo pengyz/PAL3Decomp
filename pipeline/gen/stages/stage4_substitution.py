@@ -17,7 +17,8 @@ field_identifier, number_literal). No blind text replace.
 """
 from annotation_view import (base_names as _base_names, base_entries as _base_entries,
                                base_offset_map as _base_offset_map,
-                               ancestor_names as _ancestor_names)
+                               ancestor_names as _ancestor_names,
+                               sm_text as _sm_text)
 import re
 import struct as _struct
 
@@ -1477,6 +1478,14 @@ def _declared_local_types(tree, code_bytes):
                             if dd.type == 'identifier':
                                 out[dd.text.decode('utf-8')] = ttext
                                 break
+        elif node.type == 'parameter_declaration':
+            ttext = type_text_of(node)
+            if ttext:
+                for d in node.children:
+                    if d.type == 'pointer_declarator':
+                        d = d.children[-1] if d.children else d
+                    if d.type == 'identifier':
+                        out[d.text.decode('utf-8')] = ttext
         for ch in node.children:
             walk(ch)
 
@@ -1553,6 +1562,14 @@ def _expr_type(node, locals_, ctx, depth=0):
         # 成员函数的 this 永远是指针（类型未知也不影响"是指针"这一事实）
         return ('pointer', (ctx.cls_name + ' *') if (ctx and ctx.cls_name) else 'void *',
                 ctx.cls_name if ctx else None)
+    if nt == 'call_expression':
+        # 调用表达式的类型 = 被调函数返回类型（供 C2440 指针↔整数 cast 判据用）。
+        # 此前缺此分支 ⇒ `x = BinkOpen(...)` 右值判不出 void* ⇒ 不补 cast（gbBinkVideo
+        # 2026-12-15 实测）。解析不出返回 '' 时仍返回 None（与原行为一致）。
+        _crt = _node_call_return_type(node)
+        if _crt:
+            return _classify_type_text(_crt)
+        return (None, '', None)
     if nt == 'field_expression':
         field = node.child_by_field_name('field')
         arg = node.child_by_field_name('argument')
@@ -1578,6 +1595,9 @@ def _expr_type(node, locals_, ctx, depth=0):
             deref = True
         if base_struct:
             m = _member_index().get(base_struct, {}).get(mname)
+            if not m:
+                # [T38-F3] 基类成员回落：BFS 沿 struct_bases 上溯
+                m = _lookup_member_with_bases(base_struct, mname)
             if m:
                 return _classify_type_text(m)
         return (None, '', None)
@@ -1719,6 +1739,20 @@ def _is_class_pointer_type(t):
     return kind == 'pointer' and bool(cls)
 
 
+_EXTERNAL_FUNC_RET = {
+    # include/pal3/ida_defs.h 外部声明函数 → 返回类型（codegen 用）
+    'BinkOpen': 'void *',
+    'BinkDoFrame': 'int',
+    'BinkWait': 'int',
+    'BinkCopyToBuffer': 'int',
+    'BinkOpenMiles': 'void *',
+    'BinkOpenDirectSound': 'void *',
+    'BinkSetSoundSystem': 'int',
+    'gbLoadLightFile': 'void *',
+    'UIRenderQuad': 'int',
+}
+
+
 def _node_call_return_type(node):
     """call_expression → 返回类型文本（只认注解方法签名；解析不出返回 ''）。"""
     func = node.child_by_field_name('function')
@@ -1732,7 +1766,10 @@ def _node_call_return_type(node):
         name = func.text.decode('utf-8')
     if not name:
         return ''
-    return _method_return_index().get(name, '')
+    ret = _method_return_index().get(name, '')
+    if not ret:
+        ret = _EXTERNAL_FUNC_RET.get(name, '')
+    return ret
 
 
 def _stride4_bumped_vars(tree):

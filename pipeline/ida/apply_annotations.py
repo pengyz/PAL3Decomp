@@ -66,6 +66,7 @@ PDB_EXPORT = os.path.join(PROJECT_ROOT, "data", "pdb", "pdb_export.json")
 
 from pipeline.gen.annotation_view import iter_struct_files, iter_structs, load_struct
 import vc6_mangler as _vm6_mod
+import blocked_ledger as _blocked_ledger
 
 
 def _strict_struct_entries(directory):
@@ -1124,7 +1125,15 @@ def create_fixed_struct(name, struct_info, all_structs, vtables, til):
             for bc in _concrete_bases:
                 bc_tinfo = ida_typeinf.tinfo_t()
                 if bc_tinfo.get_named_type(til, bc):
-                    total_base += bc_tinfo.get_size()
+                    _bc_sz = bc_tinfo.get_size()
+                    # 基类 UDT 可能是 INCOMPLETE 空壳（size=0xFFFF...）——
+                    # 这种 size 不是字节数，加进 total_base 会把 base_size 顶成天文数字，
+                    # 进而让下方 `offset < base_size` 过滤把**全部** known_members 丢掉。
+                    # 实证：UIEmote(bases=[scScriptInstance, GameObject]) 因 GameObject
+                    # 是 #761 的 INCOMPLETE UDT，6 个成员全被过滤 ⇒ export 0 members。
+                    if _bc_sz in (0, 0xFFFFFFFFFFFFFFFF):
+                        continue
+                    total_base += _bc_sz
             if total_base > 0:
                 base_size = total_base
 
@@ -2611,12 +2620,14 @@ def _apply_func_type_parse(addr, decl, til):
 
 
 def apply_annotations():
-    ida_auto.auto_wait()
-
-    # Disable auto-analysis during bulk modifications.
-    # IDA's type propagation can override user-set names with mangled names
-    # when SetType matches a TIL method declaration. Freezing prevents this.
+    # Disable auto-analysis BEFORE waiting, not after.
+    # 2026-12-15 实证：DB 打开时若 auto-analysis 处于 pending，`auto_wait()` 会先等它
+    # 跑完——期间 IDA 的类型传播会把 apply 刚落的类型覆盖回 IDA 推断形
+    # （LoadAudioFromFile 实测从 `FILE *Stream` 退化为 `int Stream`，且不可逆）。
+    # 库模式 runner 用 `run_auto_analysis=False` 从不触发，所以 idalib 路径一直正常；
+    # idat 路径靠 `-A` 不能保证，必须显式先冻结再 wait。
     ida_auto.set_auto_state(False)
+    ida_auto.auto_wait()
 
     # --- Import gbengine types FIRST (structs depend on gb* types) ---
     import_gbengine_types()
@@ -3550,6 +3561,11 @@ def apply_annotations():
         # 后重跑即续。
         log("[5b] FAIL-LOUD: %d 个方法类型应用失败 — 数据病信号, 终止 apply。" % _sm_fail)
         log("       修复 data/annotations/structs 对应条目后重跑 (逐项清单见上方 [5b-fail] 行)。")
+        # [A1 2026-12-15 / 对抗复核 R11] 该 fail-loud 出口原先直接 qexit(1)，
+        # 会跳过 user lvar settings 的 flush（qexit 不保证 flush）。先补 flush 再退出。
+        import ida_loader
+        ida_loader.save_database(None, 0)
+        log("[save] database flushed (user lvar settings 持久化)")
         # [落盘 2026-11-20] qexit 前冲 log_lines——fail-loud 出口不走正常落盘点,
         # 否则逐项清单随进程湮灭, 下轮读到上一正常轮的陈旧 log (b3 案: 误判读旧数据)
         with open(LOG_FILE, 'w', encoding='utf-8') as _lf:
@@ -4379,12 +4395,43 @@ def apply_annotations():
     # 退出码取 **4**（避开 IDA 自身语义：`qexit(1)` 用于顶层异常，`2`/`3` 留给 IDA 内部）。
     # 注意 `cli.py:cmd_apply` 已检查本脚本的 returncode 并以之退出（t5 修复），
     # 故此处非零即可让 `&&` 链停下。
+    #
+    # --- A1（2026-12-15）：已知阻塞账本 + fall-through 收尾 ---
+    # 4 类 UDT（CEffCamera/CEffTemplate/CEffTime/GameObject）每轮都 INCOMPLETE
+    # 失败，使 loop 永远停在 apply。#761 已判其**当前无二进制证据**，按纪律不能
+    # 猜 base_size。故登记为已知阻塞，**严格匹配**才放行：
+    #   - 本轮失败集合 == data/status/apply_blocked_structs.json 期望集合 ⇒ exit 0
+    #   - 任何新增/换原因失败 ⇒ unexpected ⇒ exit 4
+    #   - 缺账本 = 无已知阻塞 ⇒ 任何失败都 exit 4（fail-closed）
+    # 且**必须 fall-through 到下面的 lvar flush**：旧实现把 `idc.qexit(4)` 放在
+    # `ida_loader.save_database(None, 0)` 之前，qexit 不保证 flush user lvar settings
+    # （见下方 [L-VAR] 注）⇒ 失败轮次的 lvar 设置实际丢失，这也是 apply 日志长期
+    # 缺 `[save] database flushed` 行的原因。现在失败轮次也走完整收尾。
+    exit_code = 0
+    _ledger_path = os.path.join(PROJECT_ROOT, _blocked_ledger.LEDGER_REL)
+    _ledger = _blocked_ledger.load_ledger(_ledger_path)
+    _bl = _blocked_ledger.classify(s_fail, _ledger)
     if s_fail:
-        log("[FATAL] %d struct(s) failed to import — exiting non-zero so the "
-            "`apply && export && codegen` chain stops here." % len(s_fail))
-        with open(LOG_FILE, 'w', encoding='utf-8') as f:
-            f.write('\n'.join(log_lines))
-        idc.qexit(4)
+        if _bl['unexpected']:
+            exit_code = 4
+            log("[FATAL] %d struct(s) failed to import (%d unexpected) — exiting "
+                "non-zero so the `apply && export && codegen` chain stops here."
+                % (len(s_fail), len(_bl['unexpected'])))
+            for _u in _bl['unexpected']:
+                log("[FATAL-UNEXPECTED] %s (%s): %s"
+                    % (_u['struct'], _u['reason'], _u['error']))
+        else:
+            log("[BLOCKED] %d struct(s) failed to import, all known-blocked — "
+                "see data/status/apply_blocked_structs.json" % len(s_fail))
+        # [账本写权限] 只在出现 unexpected 时才回写账本（把证据落盘）：
+        # 正常轮次不回写 ⇒ 账本字节不变，git diff 为空即证明 entries 未被改动，
+        # 不会被 last_seen/generated_at 的每轮噪声淹没（对抗复核 R12）。
+        if _bl['unexpected']:
+            try:
+                _blocked_ledger.write_ledger(
+                    _ledger_path, _blocked_ledger.record_run(_ledger, _bl))
+            except OSError as _e:
+                log("[WARN] failed to update %s: %s" % (_ledger_path, _e))
 
     # [L-VAR 修 2026-11-11] 显式保存数据库——hexrays user lvar settings 的
     #   存储节点与 SetType 的自动保存路径不同, qexit 不保证 flush
@@ -4394,7 +4441,11 @@ def apply_annotations():
     ida_loader.save_database(None, 0)
     log("[save] database flushed (user lvar settings 持久化)")
 
-    idc.qexit(0)
+    # 收尾写 LOG_FILE（含 [save] 行），失败轮次同样保留完整日志
+    with open(LOG_FILE, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(log_lines))
+
+    idc.qexit(exit_code)
 
 
 if __name__ == "__main__":

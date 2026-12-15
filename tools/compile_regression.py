@@ -107,7 +107,8 @@ def main():
     print(f"Compile Regression Report")
     print(f"{'='*50}")
     print(f"Baseline: {baseline.get('timestamp', 'unknown')}")
-    print(f"Baseline S2: {len(baseline.get('ok_files', []))}/204")
+    print(f"Baseline S2: {len(baseline.get('ok_files', []))}/"
+          f"{(baseline.get('s2') or {}).get('total', '?')}")
     print(f"Current S2: {current['s2']['ok']}/{current['s2']['total']}")
     print()
 

@@ -1,0 +1,63 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-15T12:30:45",
+ "entries": [
+  {
+   "struct": "CEffCamera",
+   "reason": "incomplete_udt",
+   "first_seen": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "note": "#761 C 级：无二进制证据（无 ctor / 无 operator new），暂不可修",
+   "evidence": "docs/audit/2026-12-14-ceff-gameobject-size.md"
+  },
+  {
+   "struct": "CEffTemplate",
+   "reason": "incomplete_udt",
+   "first_seen": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "note": "#761 C 级：无二进制证据（无 ctor / 无 operator new），暂不可修",
+   "evidence": "docs/audit/2026-12-14-ceff-gameobject-size.md"
+  },
+  {
+   "struct": "CEffTime",
+   "reason": "incomplete_udt",
+   "first_seen": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "note": "#761 C 级：无二进制证据（无 ctor / 无 operator new），暂不可修",
+   "evidence": "docs/audit/2026-12-14-ceff-gameobject-size.md"
+  },
+  {
+   "struct": "GameObject",
+   "reason": "incomplete_udt",
+   "first_seen": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "note": "#761 C 级：无二进制证据（无 ctor / 无 operator new），暂不可修",
+   "evidence": "docs/audit/2026-12-14-ceff-gameobject-size.md"
+  }
+ ],
+ "last_run": {
+  "matched": [
+   {
+    "struct": "CEffCamera",
+    "reason": "incomplete_udt",
+    "error": "TAUDT_FIXED incomplete for CEffCamera (get_udt_details()==False (incomplete UDT shell); layout unreadable (get_udt_details() failed) — no geometric bounds available; this is the empty-shell form)"
+   },
+   {
+    "struct": "CEffTemplate",
+    "reason": "incomplete_udt",
+    "error": "TAUDT_FIXED incomplete for CEffTemplate (get_udt_details()==False (incomplete UDT shell); layout unreadable (get_udt_details() failed) — no geometric bounds available; this is the empty-shell form)"
+   },
+   {
+    "struct": "CEffTime",
+    "reason": "incomplete_udt",
+    "error": "TAUDT_FIXED incomplete for CEffTime (get_udt_details()==False (incomplete UDT shell); layout unreadable (get_udt_details() failed) — no geometric bounds available; this is the empty-shell form)"
+   },
+   {
+    "struct": "GameObject",
+    "reason": "incomplete_udt",
+    "error": "TAUDT_FIXED incomplete for GameObject (get_udt_details()==False (incomplete UDT shell); layout unreadable (get_udt_details() failed) — no geometric bounds available; this is the empty-shell form)"
+   }
+  ],
+  "unexpected": []
+ }
+}

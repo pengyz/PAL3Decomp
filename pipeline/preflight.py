@@ -106,9 +106,16 @@ def _s2_of_compile_baseline(d):
 
 
 def _s2_of_latest(d):
+    """latest.json 的 **S2 单元** ok/total。
+
+    2026-12-15 实测：latest.json 同时含两类键——`s1:` 前缀（S1 头单元）与
+    无前缀（S2 cpp 单元）。原实现统计**全部**键（766 s1 + 229 s2 = 995），
+    与 compile_baseline 的 `s2.ok/total` 不是同一总体 ⇒ 一致性检查成了类别错误。
+    """
     res = (d or {}).get('results')
     if isinstance(res, dict):
-        return sum(1 for v in res.values() if v.get('status') == 'ok'), len(res)
+        s2 = [v for k, v in res.items() if not k.startswith('s1:')]
+        return sum(1 for v in s2 if v.get('status') == 'ok'), len(s2)
     return None, None
 
 
@@ -181,12 +188,10 @@ def known_red_gates(state):
             'fix': '确认无退化后显式推进棘轮（见 pipeline/compare_pal3.py 的 ratchet 分支）',
         })
     elif ratchet is not None and live_l1 is None:
-        out.append({
-            'gate': 'match → L1 棘轮（待测）',
-            'recorded': str(ratchet), 'live_baseline': '未知',
-            'why': '尚无本次 loop 的 L1 读数；status 只能显示记录值',
-            'fix': '跑一次 python3 pipeline/cli.py loop（或在 match 输出里读 "L1 <n>"）',
-        })
+        # [2026-12-15] 删除「待测」分支：live L1 缺失只是**尚无读数**，
+        # 不是"已知恒红门禁"。原实现把它报成红 ⇒ `status --strict` 在
+        # 只跑过 codegen/probe 的树上恒 exit 1（假红），自动化循环把噪声当信号。
+        pass
     return out
 
 

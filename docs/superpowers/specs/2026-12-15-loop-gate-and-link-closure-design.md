@@ -1,7 +1,7 @@
-# 恢复 loop 唯一门禁 + 链接层四值工作单推进 — 设计（rev3）
+# 恢复 loop 唯一门禁 + 链接层四值工作单推进 — 设计（rev4）
 
-日期：2026-12-15　基线：master 63e5d05d5　前版：rev1（83c1efc88）→ rev2（b9045732a）
-状态：rev3，吸收 round-2（R1–R9）与 round-3（E1）复核结论
+日期：2026-12-15　基线：master 63e5d05d5　前版：rev1（83c1efc88）→ rev2（b9045732a）→ rev3（3eb303623）
+状态：rev4，按 round-3 对抗复核（R1–R15）+ 实施实测改写，与落地代码一致
 
 ## 1. 背景
 
@@ -26,62 +26,78 @@
 
 ### A1 apply 已知阻塞账本 + fall-through 收尾
 
-**病灶**（只读实测，非推断）：
+**病灶**（只读实测）：
 - `apply_annotations.py:4382-4392`：`s_fail` 非空 → `log("[FATAL] ...")` → `idc.qexit(4)`。
 - AST 顺序：`idc.save_database`(:4365) → `s_fail` 分支 `qexit(4)`(:4387) → `ida_loader.save_database(None,0)`(:4394) → `qexit(0)`(:4397)。
-  `qexit(4)` 在 lvar flush 之前 ⇒ 日志无 `[save] database flushed`，6 万条 lvar 修改未落库。
+  `qexit(4)` 在 lvar flush 之前 ⇒ 日志无 `[save] database flushed`，lvar 修改未落库。
   **修法是 fall-through，不是把 4 改成 0**（round-1 V1）。
-- `s_fail` 唯一收集点 `:3371`，`err` 是自由文本；无异常路径（顶层异常走 `:4401` `qexit(1)`）。
-- 4 类均为 `TAUDT_FIXED incomplete`（`get_udt_details()==False`），两轮重试无效。
+- 同型缺陷：[5b] struct-method fail-loud 出口（`:3551-3557`）也 `qexit(1)` 跳过 flush。
+- `s_fail` 唯一收集点 `:3371`，`err` 是自由文本；4 类均为 `TAUDT_FIXED incomplete`。
 
-**改动**：
-1. 新增 `data/status/apply_blocked_structs.json`，每条记录：
-   `{"struct":"CEffCamera","reason_code":"incomplete_udt_shell","err":"TAUDT_FIXED incomplete ...","evidence":"docs/audit/2026-12-14-ceff-gameobject-size.md","first_seen":"2026-12-14","annotation_sha256":"..."}`。
-   `reason_code` 由 err 前缀映射（`TAUDT_FIXED incomplete` → `incomplete_udt_shell`），**不解析自由文本做匹配**。
-2. 收尾段重写（顺序固定）：
+**改动**（模块 `pipeline/ida/blocked_ledger.py`，无 IDA 依赖、可单测）：
+1. 账本 `data/status/apply_blocked_structs.json`：
+   `{"schema":1,"entries":[{"struct","reason","evidence","first_seen","last_seen","note"}]}`。
+   匹配键 = `(struct, reason_class)`；`reason_class` 由自由文本映射到有限枚举
+   （`incomplete` → `incomplete_udt`；`binary`/`out of bounds` → `binary_mismatch`；其余 `other`）。
+   只有 `reason_class ∈ REASON_KINDS` 且键命中账本才算 known。
+2. 收尾段顺序固定：
    ```
-   idc.save_database(...)                    # 4365 原样
-   known, unexpected = classify(s_fail)       # 新增
-   if unexpected: exit_code = 4
-   else: exit_code = 0; log("[BLOCKED] %d known struct(s) blocked, all accounted" % len(known))
-   # 收尾：lvar flush + save_database + 二次写 LOG_FILE
-   ida_loader.save_database(None, 0); log("[save] database flushed")
-   写 LOG_FILE
-   if strict_drift: idc.qexit(3)              # 保持 fail-loud 语义，但移到 flush 之后
+   idc.save_database(...)                      # 4365 原样
+   exit_code = 0
+   _bl = classify(s_fail, load_ledger(...))
+   if s_fail:
+       unexpected 非空 → exit_code = 4 + [FATAL] + 逐条 [FATAL-UNEXPECTED]
+       否则            → [BLOCKED] N struct(s) ... all known-blocked
+   ida_loader.save_database(None, 0)           # lvar flush，失败轮次也执行
+   log("[save] database flushed (user lvar settings 持久化)")
+   写 LOG_FILE（含 [save] 行）
    idc.qexit(exit_code)
    ```
-   匹配键 = `(struct, reason_code, err)` 三元全等；任一不等即 `unexpected`。
-3. 单测 `tests/test_apply_known_blockers.py`：
-   - 全匹配 → rc=0，日志含 `[BLOCKED]` 与 `[save] database flushed`；
-   - 新增同名不同 err → rc=4；
-   - 新增 struct → rc=4；
-   - 账本文件缺失 → rc=4（fail-closed）。
+3. **账本写权限**：只有出现 `unexpected` 时才回写账本（把证据落盘）；
+   正常轮次不回写 ⇒ 账本字节不变，`git diff` 为空即证明 `entries` 未被改动。
+   `unexpected` 永不并入 `entries`（否则下一轮被静默放行）。
+   **账本缺失 = 无已知阻塞 = 任何失败都 exit 4**（fail-closed）。
+4. **账本条目消失不判红**：某条已不再阻塞（修好了或不再出现），留在账本里是无害的
+   陈旧条目；删除属人工清理，不自动判红（避免「修好了反而红」）。
+5. [5b] fail-loud 出口同样先 `ida_loader.save_database(None, 0)` 再 `qexit(1)`。
+6. 单测 `tests/test_blocked_ledger.py`（9 例）+ `tests/test_preflight_red_gates.py`。
 
-**效果判据**：apply 日志同时出现 `[BLOCKED] 4 known` 与 `[save] database flushed`；rc=0。
+**效果判据**：apply 日志同时出现 `[BLOCKED] 4 struct(s) ... all known-blocked` 与
+`[save] database flushed`；`python3 pipeline/cli.py apply` rc=0。
 
 ### A2 link 门禁 fail-closed + 已知阻塞账本（**不播种基线**）
 
 **病灶**：
-- `pipeline/link_check.py:48-58`：分类器 OSError / 非零 / buckets 非 dict 均 `ok=True`（`classifier_oserror`/`classifier_exit_%d`/`buckets_unreadable`）——**fail-open**。
-- `pipeline/cli.py:945-947`：reason 非空且 counts 空时返回 0。
-- `tests/test_link_check.py:59-62` 固化了 fail-open（`test_missing_classifier_is_advisory`）。
-- `data/status/link_buckets_baseline.json` 只有 12-03 的五桶计数，**无 `sig_count`**。
+- `pipeline/link_check.py:evaluate()`：分类器 OSError/非零、`buckets` 非 dict 都返回
+  `ok=True`（fail-open）；`pipeline/cli.py:_link_section` 对「reason 非空且 counts 空」
+  直接 `return 0`，把上面的 fail-closed 也绕过。
+- `sig` 非空即判红，失败文案固定写「真缺口 N → M（增长）」——真实原因是签名不匹配时文案是错的。
+- `link_buckets_baseline.json` 无 `sig_count` 字段，且它只在通过时刷新。
 
-**round-2 R1（成立，rev3 采纳）**：4 条 signature_mismatch 在 12-03T23:43:11 快照（`fc2139120`，unresolved 831）中**全部 ABSENT**；12-09 `d4463f59e` 退役 `_link_emit` 强发射收容层（249 条回落）后才浮现。
-⇒ **不得播种 `sig_count=4`**（那会把 12-03 时不存在的新浮现项固化成棘轮上界）。
+**改动**（`pipeline/link_check.py` + `pipeline/cli.py`）：
+1. 新增 `data/status/link_known_blockers.json`：
+   `{"schema":1,"entries":[{"symbol","definition","reason","evidence","first_seen","note"}]}`。
+   匹配键 = `(mangled symbol, 定义文件路径)`（行号不参与，避免行位移假红）。
+   `evidence` 必须非空；若形如相对路径，文件必须在项目根下存在。
+2. `evaluate()` 流程：
+   ```
+   无 link_census.json        → ok=True, reason='no_link_census'（advisory，没有可判对象）
+   分类器 OSError / 非零 / buckets 非 dict → ok=False（fail-closed，门禁跑不起来不算通过）
+   sig_new = [e for e in sig if _sig_key(e) not in known_keys]
+   sig_known = 其余
+   gap_growth 判定不变（declared_undefined vs 基线）
+   sig_new 非空 → ok=False, reason='signature_mismatch:%d(new:%d)'
+   ```
+3. **基线只记 `buckets` 计数，不记 `sig_count`**：签名不匹配的权威口径是账本
+   （逐条具名 + evidence）；往基线塞数字会被误读成「允许 N 条」的棘轮。
+4. **账本条目消失不判红**：条目陈旧（该符号已修好）无害；删除属人工清理。
+5. `_link_section()`：`reason` 分派文案——`signature_mismatch` → 「新增签名不匹配 N 条（账本外）」
+   并列出符号；`gap_growth` → 原「真缺口 N → M（增长）」；其它 → 「门禁跑不起来」返回 1。
+   已知豁免单独打印「其中 N 条为已知阻塞（账本豁免）」。
+6. 单测 `tests/test_link_check.py`（12 例，含 4 个 fail-closed、4 个账本语义）。
 
-**round-3 E1（成立，rev3 采纳）**：`pipeline/link_unresolved_classify.py:59` `if re.search(r'\?(\d+)@', s): n=int(m.group(1)); return f'{n:x}' if n>=16 else None`；`link_buckets.json:666` 的顶层键 `"0"` 是 **n<16 调整 thunk 的兜底桶**，不是 RTTI VA。rev2 里“0=RTTI”的推断作废。
-
-**改动**：
-1. `link_check.py` fail-closed：分类器任何失败 → `ok=False`，reason 保留；删除 fail-open 分支。
-2. **不修改 `link_buckets_baseline.json`**（不播种）。
-3. 新增 `data/status/link_known_blockers.json`（与 A1 同构），4 条，每条必须含：
-   `mangled`、`reason`（`signature_mismatch`）、`definition`（我方定义处的 mangled）、`evidence`（文件:行，逐条给定义体与调用点差异）、`first_seen`（2026-12-15）、`owner`。
-   匹配键 = `(mangled, reason)` 全等；**任一新增/消失 → fail**（fail-closed）。
-4. `evaluate()` 计算：`sig_new = sig - known_blocker_keys`；`if sig_new: ok=False, reason='signature_mismatch_new:%d'`。
-5. `tests/test_link_check.py`：改 `test_missing_classifier_is_advisory` → `test_missing_classifier_is_fail_closed`；新增 4 条：账本 4 条全匹配 → ok；新增第 5 条 → fail；账本条目无 evidence 字段 → fail（拒绝无证据豁免）；分类器失败 → fail。
-
-**为什么这不是播种**：基线仍是 12-03 的 2；账本只豁免**逐条具名、带证据指针**的已知项，且账本变更需人工 review。任何新增 signature_mismatch 仍立即 fail。
+**效果判据**：`link_check.evaluate('.')` → `ok=True`、`sig_new=[]`、`sig_known=4`；
+往 `signature_mismatch` 桶注入第 5 条 → `ok=False`、`sig_new` 非空。
 
 ### A3 probe vanished 单元单键重锚
 
@@ -124,7 +140,9 @@ python3 pipeline/cli.py loop --expect-s2 231/231 --expect-errors 0 --expect-l1 5
 - `report['tolerated'] == []` 且 `known_red_gates(collect_state()) == []`；
 - S2 231/231、unresolved 290、L1 554；
 - link 段：`signature_mismatch` 4 条被账本精确豁免，**无新增**；
-- `match` 段 `[metric]` 行含 `L1 554` 与 `reloc_mismatch=0`（**字段名写死**，避免 rsite_mismatch=1 混用，round-2 R4）；
+- `match` 段：`matched` 行含 `matched 3489/3865 symbols | L1 554`；`[metric]` 行含 `mismatch=0`
+  （**字段名以实测日志为准**：`reloc_mismatch=0` 与 `rsite_mismatch=1` 是两个不同字段，
+  前者是重定位目标核对、后者是站点值核对，round-2 R4）；
 - apply 段 rc=0 只表示「无 unexpected known-blocker」，不代表 4 个 UDT 已解决（round-2 R7 加注）。
 
 ## 4. Phase B：链接层四值工作单
@@ -145,7 +163,22 @@ python3 pipeline/cli.py loop --expect-s2 231/231 --expect-errors 0 --expect-l1 5
 ### B3 固化
 `docs/audit/2026-12-15-*.md` 登记每步读数；证据台账 `tools/evidence_ledger.py add`；CLAUDE.md 基线刷新；`data/status/` 产物提交。
 
-## 5. 对抗复核（Adversarial Review）
+## 5. Phase C：固化
+
+### C1 判据入账
+把「四值判据」「账本 schema」「fail-closed 原则」「回滚必须清 export 残留」
+写入 `docs/knowledge/`（跨会话共享），单字段证据仍归 `data/annotations/CHANGE_LOG.md`。
+
+### C2 基线与文档刷新
+- CLAUDE.md 的检查点表基线数字刷新到实测值（S2 / 总错误 / L1）；
+- `docs/audit/2026-12-15-*.md` 登记每步读数；
+- `tools/evidence_ledger.py add` 登记所有被后续引用的结论（ev id 进 commit message）。
+
+### C3 产物提交
+`data/status/` 下的账本、基线、provenance 产物入库；未跟踪的审计文档与工具脚本一并提交，
+避免「复核不可复现」（round-3 R10：工具与 manifest 未跟踪 ⇒ 读数不可复现）。
+
+## 6. 对抗复核（Adversarial Review）
 
 每阶段完成后，由**未参与实现的独立 subagent** 复核：
 1. 只给任务描述与产物路径，**不给结论**；
@@ -155,11 +188,11 @@ python3 pipeline/cli.py loop --expect-s2 231/231 --expect-errors 0 --expect-l1 5
 
 **轮次纪律**：同阶段复核最多 2 轮；第 3 轮不过 ⇒ 停止执行，回到架构层重新审视设计（而不是继续打补丁）。
 
-## 6. 效果确认硬判据
+## 7. 效果确认硬判据
 
 从四值工作单选 1 条，完整走完：判定 → 导出 → 全链验证 → 登记 ev id → 独立复核确认「可复现、无伪造读数」。
 
-## 7. 风险与回滚
+## 8. 风险与回滚
 
 | 风险 | 缓解 |
 |---|---|

@@ -943,8 +943,12 @@ def _link_section(top=10, skip_link=False):
         print('\n[Link] SKIPPED (--skip-link)：本次跳过链接层符号分类')
         return 0
     if r['reason'] and not r['counts']:
-        print('[Link] WARN: %s —— 跳过五桶摘要' % r['reason'])
-        return 0
+        if r['ok']:
+            # advisory：没有 census 可判（或显式跳过）——不判红
+            print('[Link] WARN: %s —— 跳过五桶摘要' % r['reason'])
+            return 0
+        print('[Link] REGRESSION: %s（门禁跑不起来，基线不刷新）' % r['reason'])
+        return 1
     counts = r['counts']
     gaps = r['gaps']
     sig = r['sig']
@@ -962,10 +966,23 @@ def _link_section(top=10, skip_link=False):
                      e.get('ref_sites'), e.get('suggestion') or '',
                      ('  [%s]' % loc) if loc else ''))
     if sig:
+        known = r.get('sig_known') or []
         print('[Link] 签名不匹配 %d 条（真问题，需对照 sig_model）' % len(sig))
+        if known:
+            print('[Link] 其中 %d 条为已知阻塞（账本豁免，见 '
+                  'data/status/link_known_blockers.json）' % len(known))
     if not r['ok']:
-        print('[Link] REGRESSION: 真缺口 %s → %d（增长，基线不刷新）'
-              % (r.get('prev_gaps'), len(gaps)))
+        reason = r.get('reason') or ''
+        if reason.startswith('signature_mismatch'):
+            new = r.get('sig_new') or []
+            print('[Link] REGRESSION: 新增签名不匹配 %d 条（账本外，基线不刷新）' % len(new))
+            for e in new[:top]:
+                print('        %s  %s' % (e.get('symbol'), e.get('definition')))
+        elif reason.startswith('gap_growth'):
+            print('[Link] REGRESSION: 真缺口 %s → %d（增长，基线不刷新）'
+                  % (r.get('prev_gaps'), len(gaps)))
+        else:
+            print('[Link] REGRESSION: %s（基线不刷新）' % reason)
         return 1
     if r.get('baseline_written'):
         print('[Link] 基线已更新: data/status/link_buckets_baseline.json（真缺口 %d）' % len(gaps))
