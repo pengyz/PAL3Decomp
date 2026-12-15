@@ -1,0 +1,60 @@
+{
+  "generated_at": "2026-12-15T00:47:30+08:00",
+  "task": "#766",
+  "title": "partial call/jmp target different families: not reproducible",
+  "population": {
+    "source": "data/status/s4_diff_detail.json",
+    "generated_at": "2026-12-14T23:33:18+08:00",
+    "partial": 2704,
+    "detail_rows": 2697,
+    "missing_detail": 7
+  },
+  "alignment": {
+    "old_asm613_objs": 2075,
+    "current_build_objs": 0,
+    "total": 2697,
+    "probe_s2_rc": 1,
+    "link_probe_units_linked": 23,
+    "link_probe_units_total": 231,
+    "link_probe_unresolved_before": 292,
+    "link_probe_unresolved_after": 679,
+    "current_build_obj_count": 148,
+    "retained_link_obj_count": 23
+  },
+  "top1_withdrawn": {
+    "reloc_symbol": "?SetAtGrow@PtrArray@@SAPADGPAH@Z",
+    "orig_target_va": "0x00434c00",
+    "orig_target_name": "PalScript::GetString",
+    "old_stat_functions": 65,
+    "old_stat_pairs": 76,
+    "source_set_at_grow_calls": 3,
+    "source_get_string_calls": 244,
+    "decomp_get_string_calls": 245,
+    "verdict": "false_positive_index_pair",
+    "admissible": false
+  },
+  "stale_observation": {
+    "stale_obj": true,
+    "admissible": false,
+    "source": "/tmp/asm613",
+    "same_target_pairs": 1703,
+    "unresolved_symbol_pairs": 650,
+    "unparsed_pairs": 1072,
+    "wrong_symbol_pairs": 997,
+    "wrong_symbol_functions": 441,
+    "wrong_symbol_families": 578,
+    "top20_covered_functions": 145,
+    "top20_covered_pairs": 220
+  },
+  "admissible_metrics": {
+    "wrong_symbol_functions": null,
+    "wrong_symbol_pairs": null,
+    "wrong_symbol_families": null
+  },
+  "conclusion": "partial call target differences currently have no reproducible measurement; old obj statistics are marked stale_obj=true/admissible=false and must not be used for landing.",
+  "next": [
+    "restore full-tree compile/link (231/231, unresolved back to 292)",
+    "retain obj or (comp_hex, reloc table) with match/probe outputs",
+    "then recompute with function-level multiset comparison in a separate task"
+  ]
+}

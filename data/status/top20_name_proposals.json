@@ -1,0 +1,469 @@
+{
+ "generated_at": "2026-12-15T06:05:00+08:00",
+ "source": "data/status/between_std_methods_classification.json summary.top20",
+ "counts": {
+  "population": 20,
+  "proposed": 14,
+  "insufficient": 6,
+  "A": 0,
+  "B": 14
+ },
+ "rows": [
+  {
+   "va": "0x4d4ea0",
+   "origname": "sub_4D4EA0",
+   "class": null,
+   "caller_classes": [
+    "CEffMgr"
+   ],
+   "name": "InitSParticleEffect",
+   "confidence": "B",
+   "evidence": [
+    {
+     "kind": "caller",
+     "va": "0x4cf09c",
+     "text": "CEffMgr",
+     "instr": "4cf09c:\te8 ff 5d 00 00       \tcall   0x4d4ea0"
+    },
+    {
+     "va": "0x4d4ec5",
+     "bytes": "c7 40 0c 70 fb 56 00",
+     "instr": "mov    DWORD PTR [eax+0xc],0x56fb70",
+     "kind": "offset/magic",
+     "text": "命中 +0x0"
+    }
+   ],
+   "status": "proposed",
+   "bytes_hex": "8b c1 83 ca ff 33 c9 89 48 04 88 48 08 89 48 10"
+  },
+  {
+   "va": "0x51a400",
+   "origname": "sub_51A400",
+   "class": "CCBUICtrl",
+   "caller_classes": [
+    "CCBUICtrl"
+   ],
+   "name": "ClearNumberTextState",
+   "confidence": "B",
+   "evidence": [
+    {
+     "kind": "caller",
+     "va": "0x51a372",
+     "text": "CCBUICtrl",
+     "instr": "51a372:\te8 89 00 00 00       \tcall   0x51a400"
+    },
+    {
+     "va": "0x51a415",
+     "bytes": "89 42 6c",
+     "instr": "mov    DWORD PTR [edx+0x6c],eax",
+     "kind": "offset/magic",
+     "text": "命中 +0x48"
+    }
+   ],
+   "status": "proposed",
+   "bytes_hex": "8b d1 57 b9 06 00 00 00 33 c0 8d 7a 4c f3 ab 89 42 64"
+  },
+  {
+   "va": "0x51b6e0",
+   "origname": "sub_51B6E0",
+   "class": "CCBItemWindow",
+   "caller_classes": [
+    "CCBItemWindow"
+   ],
+   "name": "ResetItemListState",
+   "confidence": "B",
+   "evidence": [
+    {
+     "kind": "caller",
+     "va": "0x51b652",
+     "text": "CCBItemWindow",
+     "instr": "51b652:\te8 89 00 00 00       \tcall   0x51b6e0"
+    },
+    {
+     "va": "0x51b6e0",
+     "bytes": "8d 51 60",
+     "instr": "lea    edx,[ecx+0x60]",
+     "kind": "offset/magic",
+     "text": "命中 +0x48"
+    }
+   ],
+   "status": "proposed",
+   "bytes_hex": "8d 51 60 33 c0 83 c1 48 89 02 89 42 04 89 42 08"
+  },
+  {
+   "va": "0x4cab30",
+   "origname": "sub_4CAB30",
+   "class": "CEffGrid",
+   "caller_classes": [
+    "CEffGrid"
+   ],
+   "name": "BuildGridGeometry",
+   "confidence": "B",
+   "evidence": [
+    {
+     "kind": "caller",
+     "va": "0x4c9a9c",
+     "text": "CEffGrid",
+     "instr": "4c9a9c:\te8 8f 10 00 00       \tcall   0x4cab30"
+    },
+    {
+     "va": "0x4cab52",
+     "bytes": "8d b9 c0 00 00 00",
+     "instr": "lea    edi,[ecx+0xc0]",
+     "kind": "offset/magic",
+     "text": "命中 +0xc0"
+    }
+   ],
+   "status": "proposed",
+   "bytes_hex": "83 ec 08 53 55 8b 6c 24 18 33 db 85 ed 89 5c 24 08"
+  },
+  {
+   "va": "0x4cad10",
+   "origname": "sub_4CAD10",
+   "class": null,
+   "caller_classes": [
+    "CEffCylinder"
+   ],
+   "name": "BuildCylinderGeometry",
+   "confidence": "B",
+   "evidence": [
+    {
+     "kind": "caller",
+     "va": "0x4ca942",
+     "text": "CEffCylinder",
+     "instr": "4ca942:\te8 c9 03 00 00       \tcall   0x4cad10"
+    },
+    {
+     "va": "0x4cad13",
+     "bytes": "8b 41 74",
+     "instr": "mov    eax,DWORD PTR [ecx+0x74]",
+     "kind": "offset/magic",
+     "text": "命中 +0x74"
+    }
+   ],
+   "status": "proposed",
+   "bytes_hex": "83 ec 08 8b 41 74 53 55 56 57 33 ff 3b c7 89 7c 24 14"
+  },
+  {
+   "va": "0x4947e0",
+   "origname": "sub_4947E0",
+   "class": "MainPropUI",
+   "caller_classes": [
+    "MainPropUI"
+   ],
+   "name": null,
+   "confidence": null,
+   "evidence": [],
+   "status": "insufficient_evidence",
+   "reason": "除调用者外无第二类可机检证据（无字符串/无已命名 callee/无稳定结构偏移），按命名铁律不硬命名",
+   "bytes_hex": "8b 44 24 04 83 ec 18 56 8b f1 3b 86 fc 55 03 00"
+  },
+  {
+   "va": "0x494880",
+   "origname": "sub_494880",
+   "class": "MainPropUI",
+   "caller_classes": [
+    "MainPropUI"
+   ],
+   "name": "UpdateEquipmentItem",
+   "confidence": "B",
+   "evidence": [
+    {
+     "kind": "caller",
+     "va": "0x49863c",
+     "text": "MainPropUI",
+     "instr": "49863c:\te8 3f c2 ff ff       \tcall   0x494880"
+    },
+    {
+     "va": "0x4948c2",
+     "bytes": "8b 8f fc 55 03 00",
+     "instr": "mov    ecx,DWORD PTR [edi+0x355fc]",
+     "kind": "offset/magic",
+     "text": "命中 +0x355fc"
+    }
+   ],
+   "status": "proposed",
+   "bytes_hex": "83 ec 64 53 55 56 8b 74 24 74 57 8b f9 83 fe 05"
+  },
+  {
+   "va": "0x4cd340",
+   "origname": "sub_4CD340",
+   "class": "CEffMgr",
+   "caller_classes": [],
+   "name": null,
+   "confidence": null,
+   "evidence": [],
+   "status": "insufficient_evidence",
+   "reason": "除调用者外无第二类可机检证据（无字符串/无已命名 callee/无稳定结构偏移），按命名铁律不硬命名",
+   "bytes_hex": "8b 41 18 56 8b 50 1c 89 51 18 8b 70 1c 33 d2 89 56 20"
+  },
+  {
+   "va": "0x4cd3a0",
+   "origname": "sub_4CD3A0",
+   "class": null,
+   "caller_classes": [],
+   "name": null,
+   "confidence": null,
+   "evidence": [],
+   "status": "insufficient_evidence",
+   "reason": "除调用者外无第二类可机检证据（无字符串/无已命名 callee/无稳定结构偏移），按命名铁律不硬命名",
+   "bytes_hex": "8b 41 14 33 c9 3b c1 74 1b 88 48 18 89 48 0c 89 48 14"
+  },
+  {
+   "va": "0x4cd3d0",
+   "origname": "sub_4CD3D0",
+   "class": "CEffMeteor",
+   "caller_classes": [
+    "CEffMeteor"
+   ],
+   "name": "UpdateMeteorTrail",
+   "confidence": "B",
+   "evidence": [
+    {
+     "kind": "caller",
+     "va": "0x4cc1af",
+     "text": "CEffMeteor",
+     "instr": "4cc1af:\te8 1c 12 00 00       \tcall   0x4cd3d0"
+    },
+    {
+     "va": "0x4cd3d7",
+     "bytes": "8b 41 1c",
+     "instr": "mov    eax,DWORD PTR [ecx+0x1c]",
+     "kind": "offset/magic",
+     "text": "命中 +0x14"
+    }
+   ],
+   "status": "proposed",
+   "bytes_hex": "83 ec 08 8b 54 24 0c 8b 41 1c 56 89 51 1c 8b 51 14"
+  },
+  {
+   "va": "0x4cb000",
+   "origname": "sub_4CB000",
+   "class": null,
+   "caller_classes": [
+    "CEffCylinder"
+   ],
+   "name": "UpdateCylinderVertices",
+   "confidence": "B",
+   "evidence": [
+    {
+     "kind": "caller",
+     "va": "0x4ca934",
+     "text": "CEffCylinder",
+     "instr": "4ca934:\te8 c7 06 00 00       \tcall   0x4cb000"
+    },
+    {
+     "va": "0x4cb003",
+     "bytes": "8b 41 74",
+     "instr": "mov    eax,DWORD PTR [ecx+0x74]",
+     "kind": "offset/magic",
+     "text": "命中 +0x74"
+    }
+   ],
+   "status": "proposed",
+   "bytes_hex": "83 ec 08 8b 41 74 53 57 33 ff 33 db 40 85 c0 89 5c 24 0c"
+  },
+  {
+   "va": "0x516170",
+   "origname": "sub_516170",
+   "class": "CCBUI",
+   "caller_classes": [
+    "CCBUI"
+   ],
+   "name": "InitCombatUI",
+   "confidence": "B",
+   "evidence": [
+    {
+     "kind": "caller",
+     "va": "0x5160d2",
+     "text": "CCBUI",
+     "instr": "5160d2:\te8 99 00 00 00       \tcall   0x516170"
+    },
+    {
+     "va": "0x51618a",
+     "bytes": "89 b2 88 04 00 00",
+     "instr": "mov    DWORD PTR [edx+0x488],esi",
+     "kind": "offset/magic",
+     "text": "命中 +0x488"
+    }
+   ],
+   "status": "proposed",
+   "bytes_hex": "8b d1 53 56 57 33 f6 b9 68 01 00 00 33 c0 8d ba 90 04 00 00"
+  },
+  {
+   "va": "0x4cb0c0",
+   "origname": "sub_4CB0C0",
+   "class": null,
+   "caller_classes": [
+    "CEffCylinder"
+   ],
+   "name": "UpdateCylinderNormals",
+   "confidence": "B",
+   "evidence": [
+    {
+     "kind": "caller",
+     "va": "0x4ca93b",
+     "text": "CEffCylinder",
+     "instr": "4ca93b:\te8 80 07 00 00       \tcall   0x4cb0c0"
+    },
+    {
+     "va": "0x4cb0c1",
+     "bytes": "8b 41 74",
+     "instr": "mov    eax,DWORD PTR [ecx+0x74]",
+     "kind": "offset/magic",
+     "text": "命中 +0x68"
+    }
+   ],
+   "status": "proposed",
+   "bytes_hex": "51 8b 41 74 53 57 33 ff 33 db 40 85 c0 7e 52 56"
+  },
+  {
+   "va": "0x4080f0",
+   "origname": "sub_4080F0",
+   "class": "RoleSystem",
+   "caller_classes": [
+    "RoleSystem"
+   ],
+   "name": "AdvanceRoleAlongPath",
+   "confidence": "B",
+   "evidence": [
+    {
+     "kind": "caller",
+     "va": "0x4135ba",
+     "text": "RoleSystem",
+     "instr": "4135ba:\te8 31 4b ff ff       \tcall   0x4080f0"
+    },
+    {
+     "va": "0x4080fe",
+     "bytes": "8b b9 00 0c 00 00",
+     "instr": "mov    edi,DWORD PTR [ecx+0xc00]",
+     "kind": "offset/magic",
+     "text": "命中 +0xc00"
+    }
+   ],
+   "status": "proposed",
+   "bytes_hex": "83 ec 0c ba 01 00 00 00 d9 44 24 10 56 57 8b b9 00 0c 00 00"
+  },
+  {
+   "va": "0x4ccc60",
+   "origname": "sub_4CCC60",
+   "class": "CEffMeteor",
+   "caller_classes": [
+    "CEffMeteor"
+   ],
+   "name": null,
+   "confidence": null,
+   "evidence": [],
+   "status": "insufficient_evidence",
+   "reason": "除调用者外无第二类可机检证据（无字符串/无已命名 callee/无稳定结构偏移），按命名铁律不硬命名",
+   "bytes_hex": "83 ec 08 53 55 8b 6c 24 18 33 db 85 ed 89 5c 24 08"
+  },
+  {
+   "va": "0x4ce7f0",
+   "origname": "sub_4CE7F0",
+   "class": "CCBStageCam",
+   "caller_classes": [
+    "CCBStageCam"
+   ],
+   "name": "GetStageCameraTarget",
+   "confidence": "B",
+   "evidence": [
+    {
+     "kind": "caller",
+     "va": "0x4e88da",
+     "text": "CCBStageCam",
+     "instr": "4e88da:\te8 11 5f fe ff       \tcall   0x4ce7f0"
+    },
+    {
+     "va": "0x4ce7f0",
+     "bytes": "8b 44 24 04",
+     "instr": "mov    eax,DWORD PTR [esp+0x4]",
+     "kind": "offset/magic",
+     "text": "命中 +0x2c"
+    }
+   ],
+   "status": "proposed",
+   "bytes_hex": "8b 44 24 04 55 8b c8 c1 e1 05 2b c8 8d 2c c8 8b 4c 24 0c"
+  },
+  {
+   "va": "0x4cb130",
+   "origname": "sub_4CB130",
+   "class": "CEffGrid",
+   "caller_classes": [
+    "CEffGrid"
+   ],
+   "name": "BuildGridRenderData",
+   "confidence": "B",
+   "evidence": [
+    {
+     "kind": "caller",
+     "va": "0x4ca3d1",
+     "text": "CEffGrid",
+     "instr": "4ca3d1:\te8 5a 0d 00 00       \tcall   0x4cb130"
+    },
+    {
+     "va": "0x4cb135",
+     "bytes": "8b 4b 20",
+     "instr": "mov    ecx,DWORD PTR [ebx+0x20]",
+     "kind": "offset/magic",
+     "text": "命中 +0x20"
+    }
+   ],
+   "status": "proposed",
+   "bytes_hex": "53 8b d9 55 56 8b 4b 20 33 f6 85 c9 7e 23 8b 44 24 10"
+  },
+  {
+   "va": "0x4c5940",
+   "origname": "sub_4C5940",
+   "class": "CEffectSystem",
+   "caller_classes": [],
+   "name": null,
+   "confidence": null,
+   "evidence": [],
+   "status": "insufficient_evidence",
+   "reason": "除调用者外无第二类可机检证据（无字符串/无已命名 callee/无稳定结构偏移），按命名铁律不硬命名",
+   "bytes_hex": "56 57 8b 7c 24 0c 8b f1 57 e8 02 02 00 00 84 c0"
+  },
+  {
+   "va": "0x4c9320",
+   "origname": "sub_4C9320",
+   "class": "CEffgbParticle",
+   "caller_classes": [
+    "CEffgbParticle"
+   ],
+   "name": null,
+   "confidence": null,
+   "evidence": [],
+   "status": "insufficient_evidence",
+   "reason": "0x4c9320 首16字节全0且无 disasm cache 条目，无法解码/无函数体；按 insufficient 单列",
+   "bytes_hex": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 "
+  },
+  {
+   "va": "0x4ce8a0",
+   "origname": "sub_4CE8A0",
+   "class": "CCBStageCam",
+   "caller_classes": [
+    "CCBStageCam"
+   ],
+   "name": "GetStageCameraPosition",
+   "confidence": "B",
+   "evidence": [
+    {
+     "kind": "caller",
+     "va": "0x4e89bb",
+     "text": "CCBStageCam",
+     "instr": "4e89bb:\te8 e0 5e fe ff       \tcall   0x4ce8a0"
+    },
+    {
+     "va": "0x4ce8a0",
+     "bytes": "8b 44 24 04",
+     "instr": "mov    eax,DWORD PTR [esp+0x4]",
+     "kind": "offset/magic",
+     "text": "命中 +0x2c"
+    }
+   ],
+   "status": "proposed",
+   "bytes_hex": "8b 44 24 04 57 8b c8 c1 e1 05 2b c8 8d 14 c8 c1 e2 04"
+  }
+ ]
+}

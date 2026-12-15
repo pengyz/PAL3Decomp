@@ -1587,3 +1587,13 @@
 | `PalScript::SetIndex` | inline | `unsigned int` | 16 | non_class_hint | `(*(void (**)(unsigned int, int))(*(_DWORD *)this->m_fontcolor.Color + 16))( this->m_fontcolor.Color, nVal)` |
 | `SkillUI::InitSkillUI` | inline | `PalScript` | 28 | self_arg_mismatch | `(*(void (**)(PalScript *, const char *, int *, SkillUI *, char *, _DWORD, int))(*(_DWORD *)&m_aZoomButton->UIWnd + 28))( m_aZoomButton, *v20, &v54, this, aSubgameApprais_5, 0, v19)` |
 | `UITitle_YXXX::Init` | inline | `PalScript` | 28 | self_arg_mismatch | `(*(void (**)(PalScript *, const int, _DWORD *, UITitle_YXXX *, char *, _DWORD, int))(*(_DWORD *)&m_unk_0x2e0->UIWnd + 28))( m_unk_0x2e0, *v6, v8, this, aSubgameHocksho_0, 0, 1)` |
+| `::sub_43AB20` | inline | `UIWnd` | 24 | no_idb_vtbl_struct | `(*(void (**)(UIWnd *, int, unsigned int, int))(*(_DWORD *)m_pfather + 24))( m_pfather, 1021, _this->m_id, 1)` |
+| `::sub_44A870` | inline | `ArraySlots` | 12 | no_vtables_declaration | `(*(void (**)(ArraySlots *))(*(_DWORD *)_this + 12))(_this)` |
+| `::sub_44DAC0` | inline | `int` | 4 | non_class_hint | `(*(void (**)(int, UIScenePanel *))(*(_DWORD *)m_hSettingsUI + 4))(m_hSettingsUI, _this)` |
+| `::sub_44DB70` | inline | `int` | 8 | non_class_hint | `(*(void (**)(int, _DWORD, int))(*(_DWORD *)v29 + 8))(v29, LODWORD(fFade), nFlags)` |
+| `::sub_4A8770` | inline | `_BYTE` | 28 | non_class_hint | `(*(int (**)(_BYTE *, char *, int *, CCCTData *, _DWORD, int, int))(*(_DWORD *)&_this->m_Pool[1929].bLineMove + 28))( &_this->m_Pool[1929].bLineMove, &byte_A00532, &p_DWORD, _this, ` |
+| `::sub_4A8770` | inline | `float` | 16 | non_class_hint | `(*(void (**)(float *, __int16 *, int *, CCCTData *))(*(_DWORD *)p_fSwingFre + 16))( p_fSwingFre, &word_A00552, &v77, _this)` |
+| `::sub_4A8770` | vftable_local | `_BYTE` | 28 | non_class_hint | `(*(void (**)(_BYTE *, char *, _DWORD *, CCCTData *, char *, _DWORD, int))(v24 + 28))( &_this->m_Pool[1881].bStartCamValid, &byte_A00560, v67, _this, aUiGamemainuiEq_1, 0, v25)` |
+| `::sub_517650` | inline | `UIPushButton` | 16 | self_arg_mismatch | `(*(void (**)(UIPushButton *, int, int *, UIPushButton **))(*(_DWORD *)&v3->UIWnd + 16))(v3, 1, &v9, _this)` |
+| `::sub_51B810` | inline | `int` | 20 | non_class_hint | `(*(void (**)(int, int))(*(_DWORD *)v2 + 20))(v2, 1)` |
+| `::sub_51B810` | inline | `_DWORD` | 20 | non_class_hint | `(*(void (**)(_DWORD, int))(*(_DWORD *)*v3 + 20))(*v3, 1)` |

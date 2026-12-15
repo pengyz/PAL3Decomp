@@ -1,0 +1,3402 @@
+{
+ "generated_at": "2026-12-15T05:05:00+08:00",
+ "source": "data/status/sub_no_decomp_triage.json",
+ "population": 87,
+ "criteria": {
+  "class": "game_logic/compiler_glue/unknown",
+  "risk": "L/M/H"
+ },
+ "summary": {
+  "generated_at": "2026-12-15T05:05:00+08:00",
+  "population": 87,
+  "population_source": "data/status/sub_no_decomp_triage.json plan.reason==between_std_methods",
+  "classes": {
+   "game_logic": 82,
+   "compiler_glue": 5
+  },
+  "risk": {
+   "M": 41,
+   "H": 5,
+   "L": 41
+  },
+  "this_shape": 26,
+  "pure_trampoline": 0,
+  "duplicate": 0,
+  "top20": [
+   "sub_4D4EA0",
+   "sub_51A400",
+   "sub_51B6E0",
+   "sub_4CAB30",
+   "sub_4CAD10",
+   "sub_4947E0",
+   "sub_494880",
+   "sub_4CD340",
+   "sub_4CD3A0",
+   "sub_4CD3D0",
+   "sub_4CB000",
+   "sub_516170",
+   "sub_4CB0C0",
+   "sub_4080F0",
+   "sub_4CCC60",
+   "sub_4CE7F0",
+   "sub_4CB130",
+   "sub_4C5940",
+   "sub_4C9320",
+   "sub_4CE8A0"
+  ],
+  "top20_count": 20
+ },
+ "rows": [
+  {
+   "name": "sub_4CE5C0",
+   "va": "0x4ce5c0",
+   "ref_count": 3,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 48,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "56 57 8d b1 2c 09 00 00 bf 00 08 00 00 8a 46 fc",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [
+    {
+     "site": "0x4ce5d8",
+     "target": null,
+     "kind": "indirect"
+    }
+   ],
+   "indirect_calls": 1,
+   "body_call_count": 1,
+   "callee_not_in_identity": [],
+   "first5": "push esi; push edi; lea esi, [ecx + 0x92c]; mov edi, 0x800; mov al, byte ptr [esi - 4]",
+   "body_hash": "782c567d0a96",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4B70B0",
+   "va": "0x4b70b0",
+   "ref_count": 2,
+   "class_": "compiler_glue",
+   "glue_kind": "vtable_setter_only",
+   "size_estimate": 432,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": true,
+   "body_hex16": "c7 01 b8 f3 56 00 c3 90 90 90 90 90 90 90 90 90",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "mov dword ptr [ecx], 0x56f3b8; ret ",
+   "body_hash": "428ced81779d",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "H",
+   "risk_reason": "胶水/调用壳/静态 guard",
+   "top20_export": false,
+   "class": "compiler_glue"
+  },
+  {
+   "name": "sub_4D4EA0",
+   "va": "0x4d4ea0",
+   "ref_count": 2,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 64,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "8b c1 83 ca ff 33 c9 89 48 04 88 48 08 89 48 10",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "mov eax, ecx; or edx, 0xffffffff; xor ecx, ecx; mov dword ptr [eax + 4], ecx; mov byte ptr [eax + 8], cl",
+   "body_hash": "b3b40026d41d",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": true,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_511630",
+   "va": "0x511630",
+   "ref_count": 2,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 352,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "56 8b f1 8b 8e 5c 02 00 00 85 c9 74 10 8b 01 6a",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [
+    {
+     "site": "0x511641",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x51165b",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x511675",
+     "target": null,
+     "kind": "indirect"
+    }
+   ],
+   "indirect_calls": 3,
+   "body_call_count": 3,
+   "callee_not_in_identity": [],
+   "first5": "push esi; mov esi, ecx; mov ecx, dword ptr [esi + 0x25c]; test ecx, ecx; je 0x51164d",
+   "body_hash": "8145c9ee8688",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_51A400",
+   "va": "0x51a400",
+   "ref_count": 2,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 48,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "8b d1 57 b9 06 00 00 00 33 c0 8d 7a 4c f3 ab 89",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "mov edx, ecx; push edi; mov ecx, 6; xor eax, eax; lea edi, [edx + 0x4c]",
+   "body_hash": "c840573334ac",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": true,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_51B6E0",
+   "va": "0x51b6e0",
+   "ref_count": 2,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 48,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "8d 51 60 33 c0 83 c1 48 89 02 89 42 04 89 42 08",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "lea edx, [ecx + 0x60]; xor eax, eax; add ecx, 0x48; mov dword ptr [edx], eax; mov dword ptr [edx + 4], eax",
+   "body_hash": "188f75cf445d",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": true,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_408010",
+   "va": "0x408010",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 928,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "83 ec 0c 55 56 8b f1 bd 01 00 00 00 c7 44 24 10",
+   "body_direct_calls": 1,
+   "call_targets": [
+    "0x408190"
+   ],
+   "call_sites": [
+    {
+     "site": "0x408087",
+     "target": "0x408190",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 1,
+   "callee_not_in_identity": [
+    "0x408190"
+   ],
+   "first5": "sub esp, 0xc; push ebp; push esi; mov esi, ecx; mov ebp, 1",
+   "body_hash": "1ffef698cb8d",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4080F0",
+   "va": "0x4080f0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 704,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "83 ec 0c ba 01 00 00 00 d9 44 24 10 56 57 8b b9",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "sub esp, 0xc; mov edx, 1; fld dword ptr [esp + 0x10]; push esi; push edi",
+   "body_hash": "22bffb440f23",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": true,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_41F8C0",
+   "va": "0x41f8c0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 304,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "55 56 8b f1 33 ed 8b 8e 84 00 00 00 89 ae 60 86",
+   "body_direct_calls": 5,
+   "call_targets": [
+    "0x4018a0",
+    "0x403560",
+    "0x412680",
+    "0x4243e0",
+    "0x541d10"
+   ],
+   "call_sites": [
+    {
+     "site": "0x41f8e1",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x41f8f7",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x41f915",
+     "target": "0x412680",
+     "kind": "direct"
+    },
+    {
+     "site": "0x41f945",
+     "target": "0x4243e0",
+     "kind": "direct"
+    },
+    {
+     "site": "0x41f96a",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x41f978",
+     "target": "0x403560",
+     "kind": "direct"
+    },
+    {
+     "site": "0x41f9a4",
+     "target": "0x4018a0",
+     "kind": "direct"
+    },
+    {
+     "site": "0x41f9aa",
+     "target": "0x541d10",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 3,
+   "body_call_count": 8,
+   "callee_not_in_identity": [
+    "0x4018a0",
+    "0x541d10"
+   ],
+   "first5": "push ebp; push esi; mov esi, ecx; xor ebp, ebp; mov ecx, dword ptr [esi + 0x84]",
+   "body_hash": "a8e740856333",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_41FA90",
+   "va": "0x41fa90",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 1552,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "6a ff 68 9b f5 55 00 64 a1 00 00 00 00 50 64 89",
+   "body_direct_calls": 7,
+   "call_targets": [
+    "0x401880",
+    "0x41f8c0",
+    "0x41f9f0",
+    "0x41fe30",
+    "0x423a70",
+    "0x43fca0",
+    "0x55353b"
+   ],
+   "call_sites": [
+    {
+     "site": "0x41facf",
+     "target": "0x43fca0",
+     "kind": "direct"
+    },
+    {
+     "site": "0x41faef",
+     "target": "0x41f8c0",
+     "kind": "direct"
+    },
+    {
+     "site": "0x41fafb",
+     "target": "0x41fe30",
+     "kind": "direct"
+    },
+    {
+     "site": "0x41fb0a",
+     "target": "0x41f9f0",
+     "kind": "direct"
+    },
+    {
+     "site": "0x41fb42",
+     "target": "0x423a70",
+     "kind": "direct"
+    },
+    {
+     "site": "0x41fb5f",
+     "target": "0x55353b",
+     "kind": "direct"
+    },
+    {
+     "site": "0x41fb77",
+     "target": "0x401880",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 7,
+   "callee_not_in_identity": [
+    "0x41f8c0",
+    "0x41fe30",
+    "0x55353b",
+    "0x401880"
+   ],
+   "first5": "push -1; push 0x55f59b; mov eax, dword ptr fs:[0]; push eax; mov dword ptr fs:[0], esp",
+   "body_hash": "481361f8d402",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_420200",
+   "va": "0x420200",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 112,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "53 56 8b b1 e0 e0 00 00 33 c0 85 f6 57 7e 1f 66",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "push ebx; push esi; mov esi, dword ptr [ecx + 0xe0e0]; xor eax, eax; test esi, esi",
+   "body_hash": "499c55684a67",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_420250",
+   "va": "0x420250",
+   "ref_count": 1,
+   "class_": "compiler_glue",
+   "glue_kind": "vtable_setter_plus_zero_ctor",
+   "size_estimate": 32,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "8b c1 33 c9 c7 00 d8 aa 56 00 89 48 0c 89 48 08",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "mov eax, ecx; xor ecx, ecx; mov dword ptr [eax], 0x56aad8; mov dword ptr [eax + 0xc], ecx; mov dword ptr [eax + 8], ecx",
+   "body_hash": "1d61b6f16f5a",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "H",
+   "risk_reason": "胶水/调用壳/静态 guard",
+   "top20_export": false,
+   "class": "compiler_glue"
+  },
+  {
+   "name": "sub_420380",
+   "va": "0x420380",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 64,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "8b 44 24 04 83 38 00 7d 06 c7 00 00 00 00 00 8b",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "mov eax, dword ptr [esp + 4]; cmp dword ptr [eax], 0; jge 0x42038f; mov dword ptr [eax], 0; mov edx, dword ptr [eax + 4]",
+   "body_hash": "1c3f655ea059",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4204B0",
+   "va": "0x4204b0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 800,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "8a 44 24 14 83 ec 3c 84 c0 53 55 56 57 8b f9 75",
+   "body_direct_calls": 5,
+   "call_targets": [
+    "0x420320",
+    "0x553514"
+   ],
+   "call_sites": [
+    {
+     "site": "0x4204c8",
+     "target": "0x420320",
+     "kind": "direct"
+    },
+    {
+     "site": "0x420541",
+     "target": "0x553514",
+     "kind": "direct"
+    },
+    {
+     "site": "0x42055c",
+     "target": "0x553514",
+     "kind": "direct"
+    },
+    {
+     "site": "0x42057c",
+     "target": "0x553514",
+     "kind": "direct"
+    },
+    {
+     "site": "0x420591",
+     "target": "0x553514",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 5,
+   "callee_not_in_identity": [
+    "0x553514",
+    "0x553514",
+    "0x553514",
+    "0x553514"
+   ],
+   "first5": "mov al, byte ptr [esp + 0x14]; sub esp, 0x3c; test al, al; push ebx; push ebp",
+   "body_hash": "3204b02b90a7",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4206F0",
+   "va": "0x4206f0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 224,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "53 56 33 d2 57 52 8b f1 83 ec 10 33 c9 8b 86 00",
+   "body_direct_calls": 1,
+   "call_targets": [
+    "0x4204b0"
+   ],
+   "call_sites": [
+    {
+     "site": "0x42071e",
+     "target": "0x4204b0",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 1,
+   "callee_not_in_identity": [
+    "0x4204b0"
+   ],
+   "first5": "push ebx; push esi; xor edx, edx; push edi; push edx",
+   "body_hash": "94e4899e2365",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_420730",
+   "va": "0x420730",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 160,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "53 8b 1d ec 16 c1 00 55 56 85 db 57 8b f1 74 7d",
+   "body_direct_calls": 3,
+   "call_targets": [
+    "0x4204b0",
+    "0x553514"
+   ],
+   "call_sites": [
+    {
+     "site": "0x420755",
+     "target": "0x553514",
+     "kind": "direct"
+    },
+    {
+     "site": "0x42076b",
+     "target": "0x553514",
+     "kind": "direct"
+    },
+    {
+     "site": "0x4207b8",
+     "target": "0x4204b0",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 3,
+   "callee_not_in_identity": [
+    "0x553514",
+    "0x553514",
+    "0x4204b0"
+   ],
+   "first5": "push ebx; mov ebx, dword ptr [0xc116ec]; push ebp; push esi; test ebx, ebx",
+   "body_hash": "a45906d656fb",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_426EB0",
+   "va": "0x426eb0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 11328,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "64 a1 00 00 00 00 6a ff 68 89 f7 55 00 50 64 89",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [
+    {
+     "site": "0x426f17",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x426f58",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x426f64",
+     "target": null,
+     "kind": "indirect"
+    }
+   ],
+   "indirect_calls": 3,
+   "body_call_count": 3,
+   "callee_not_in_identity": [],
+   "first5": "mov eax, dword ptr fs:[0]; push -1; push 0x55f789; push eax; mov dword ptr fs:[0], esp",
+   "body_hash": "4622fbaac279",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_429A90",
+   "va": "0x429a90",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 96,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "83 ec 4c 56 8b f1 8a 86 f4 00 00 00 3c 14 74 30",
+   "body_direct_calls": 1,
+   "call_targets": [
+    "0x429ee0"
+   ],
+   "call_sites": [
+    {
+     "site": "0x429aa8",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x429ab5",
+     "target": "0x429ee0",
+     "kind": "direct"
+    },
+    {
+     "site": "0x429ac3",
+     "target": null,
+     "kind": "indirect"
+    }
+   ],
+   "indirect_calls": 2,
+   "body_call_count": 3,
+   "callee_not_in_identity": [],
+   "first5": "sub esp, 0x4c; push esi; mov esi, ecx; mov al, byte ptr [esi + 0xf4]; cmp al, 0x14",
+   "body_hash": "53b1c54e7857",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_434760",
+   "va": "0x434760",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 384,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "51 53 56 8b f1 57 8b 4c 24 14 33 db 8b 46 08 85",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "push ecx; push ebx; push esi; mov esi, ecx; push edi",
+   "body_hash": "6928b76bebeb",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4947E0",
+   "va": "0x4947e0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 1424,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "8b 44 24 04 83 ec 18 56 8b f1 3b 86 fc 55 03 00",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "mov eax, dword ptr [esp + 4]; sub esp, 0x18; push esi; mov esi, ecx; cmp eax, dword ptr [esi + 0x355fc]",
+   "body_hash": "ef2240456bd7",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": true,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_494880",
+   "va": "0x494880",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 1264,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "83 ec 64 53 55 56 8b 74 24 74 57 8b f9 83 fe 05",
+   "body_direct_calls": 2,
+   "call_targets": [
+    "0x53df70",
+    "0x53e2e0"
+   ],
+   "call_sites": [
+    {
+     "site": "0x4948b6",
+     "target": "0x53df70",
+     "kind": "direct"
+    },
+    {
+     "site": "0x4948bd",
+     "target": "0x53e2e0",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 2,
+   "callee_not_in_identity": [],
+   "first5": "sub esp, 0x64; push ebx; push ebp; push esi; mov esi, dword ptr [esp + 0x74]",
+   "body_hash": "c05775103e6f",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": true,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_495CA0",
+   "va": "0x495ca0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 4864,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "83 ec 74 53 55 8b ac 24 80 00 00 00 56 8b f1 8b",
+   "body_direct_calls": 3,
+   "call_targets": [
+    "0x43aa00",
+    "0x445e50"
+   ],
+   "call_sites": [
+    {
+     "site": "0x495cf9",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x495d0b",
+     "target": "0x43aa00",
+     "kind": "direct"
+    },
+    {
+     "site": "0x495d14",
+     "target": "0x445e50",
+     "kind": "direct"
+    },
+    {
+     "site": "0x495d52",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x495d64",
+     "target": "0x43aa00",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 2,
+   "body_call_count": 5,
+   "callee_not_in_identity": [
+    "0x445e50"
+   ],
+   "first5": "sub esp, 0x74; push ebx; push ebp; mov ebp, dword ptr [esp + 0x80]; push esi",
+   "body_hash": "48a67ff27138",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4B7020",
+   "va": "0x4b7020",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 16,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "8b 41 58 c3 90 90 90 90 90 90 90 90 90 90 90 90",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "mov eax, dword ptr [ecx + 0x58]; ret ",
+   "body_hash": "cdec714cb572",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4B70C0",
+   "va": "0x4b70c0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 416,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "64 a1 00 00 00 00 8b 4c 24 04 6a ff 68 87 63 56",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "mov eax, dword ptr fs:[0]; mov ecx, dword ptr [esp + 4]; push -1; push 0x566387; push eax",
+   "body_hash": "60a072d9d9c9",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4B7220",
+   "va": "0x4b7220",
+   "ref_count": 1,
+   "class_": "compiler_glue",
+   "glue_kind": "static_guard",
+   "size_estimate": 64,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "8a 0d 74 6f de 00 b0 01 84 c8 75 21 8a d1 b9 70",
+   "body_direct_calls": 2,
+   "call_targets": [
+    "0x4b7080",
+    "0x553041"
+   ],
+   "call_sites": [
+    {
+     "site": "0x4b723b",
+     "target": "0x4b7080",
+     "kind": "direct"
+    },
+    {
+     "site": "0x4b7245",
+     "target": "0x553041",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 2,
+   "callee_not_in_identity": [
+    "0x4b7080",
+    "0x553041"
+   ],
+   "first5": "mov cl, byte ptr [0xde6f74]; mov al, 1; test al, cl; jne 0x4b724d; mov dl, cl",
+   "body_hash": "bfb57e119564",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "H",
+   "risk_reason": "胶水/调用壳/静态 guard",
+   "top20_export": false,
+   "class": "compiler_glue"
+  },
+  {
+   "name": "sub_4B8290",
+   "va": "0x4b8290",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 1536,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "e8 63 bf 09 00 25 01 00 00 80 79 05 48 83 c8 fe",
+   "body_direct_calls": 1,
+   "call_targets": [
+    "0x5541f8"
+   ],
+   "call_sites": [
+    {
+     "site": "0x4b8290",
+     "target": "0x5541f8",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 1,
+   "callee_not_in_identity": [
+    "0x5541f8"
+   ],
+   "first5": "call 0x5541f8; and eax, 0x80000001; jns 0x4b82a1; dec eax; or eax, 0xfffffffe",
+   "body_hash": "a14f1c87a9db",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4B8300",
+   "va": "0x4b8300",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 1424,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "6a ff 68 48 64 56 00 64 a1 00 00 00 00 50 64 89",
+   "body_direct_calls": 2,
+   "call_targets": [
+    "0x401f50",
+    "0x401f90"
+   ],
+   "call_sites": [
+    {
+     "site": "0x4b8321",
+     "target": "0x401f50",
+     "kind": "direct"
+    },
+    {
+     "site": "0x4b8345",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x4b835d",
+     "target": "0x401f90",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 1,
+   "body_call_count": 3,
+   "callee_not_in_identity": [],
+   "first5": "push -1; push 0x566448; mov eax, dword ptr fs:[0]; push eax; mov dword ptr fs:[0], esp",
+   "body_hash": "3cc49861ff33",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4B8570",
+   "va": "0x4b8570",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 800,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "83 ec 10 56 57 8b f9 8b 77 08 4e e8 78 bc 09 00",
+   "body_direct_calls": 2,
+   "call_targets": [
+    "0x542e39",
+    "0x5541f8"
+   ],
+   "call_sites": [
+    {
+     "site": "0x4b857b",
+     "target": "0x5541f8",
+     "kind": "direct"
+    },
+    {
+     "site": "0x4b85cc",
+     "target": "0x542e39",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 2,
+   "callee_not_in_identity": [
+    "0x5541f8",
+    "0x542e39"
+   ],
+   "first5": "sub esp, 0x10; push esi; push edi; mov edi, ecx; mov esi, dword ptr [edi + 8]",
+   "body_hash": "e5d13566080b",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4B9E50",
+   "va": "0x4b9e50",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 992,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "83 ec 0c 8d 54 24 00 33 c0 52 50 c7 44 24 08 00",
+   "body_direct_calls": 1,
+   "call_targets": [
+    "0x4ba150"
+   ],
+   "call_sites": [
+    {
+     "site": "0x4b9e89",
+     "target": "0x4ba150",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 1,
+   "callee_not_in_identity": [
+    "0x4ba150"
+   ],
+   "first5": "sub esp, 0xc; lea edx, [esp]; xor eax, eax; push edx; push eax",
+   "body_hash": "021da7252c4f",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4BA150",
+   "va": "0x4ba150",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 224,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "51 d9 44 24 08 53 55 56 8b 44 24 14 57 8b f9 d8",
+   "body_direct_calls": 3,
+   "call_targets": [
+    "0x4b8890",
+    "0x4ba230",
+    "0x4babc0"
+   ],
+   "call_sites": [
+    {
+     "site": "0x4ba168",
+     "target": "0x4ba230",
+     "kind": "direct"
+    },
+    {
+     "site": "0x4ba16f",
+     "target": "0x4b8890",
+     "kind": "direct"
+    },
+    {
+     "site": "0x4ba196",
+     "target": "0x4babc0",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 3,
+   "callee_not_in_identity": [
+    "0x4babc0"
+   ],
+   "first5": "push ecx; fld dword ptr [esp + 8]; push ebx; push ebp; push esi",
+   "body_hash": "8e6661f7a7f8",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4BA270",
+   "va": "0x4ba270",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 672,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "53 56 8b f1 57 bb 04 00 00 00 8d be 18 01 00 00",
+   "body_direct_calls": 3,
+   "call_targets": [
+    "0x4b85f0",
+    "0x4b8820",
+    "0x553627"
+   ],
+   "call_sites": [
+    {
+     "site": "0x4ba282",
+     "target": "0x4b8820",
+     "kind": "direct"
+    },
+    {
+     "site": "0x4ba29d",
+     "target": "0x4b85f0",
+     "kind": "direct"
+    },
+    {
+     "site": "0x4ba2c3",
+     "target": "0x553627",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 3,
+   "callee_not_in_identity": [
+    "0x4b8820",
+    "0x4b85f0",
+    "0x553627"
+   ],
+   "first5": "push ebx; push esi; mov esi, ecx; push edi; mov ebx, 4",
+   "body_hash": "b2859ee45ffb",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4BA3D0",
+   "va": "0x4ba3d0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 320,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "53 56 8b f1 57 b9 10 00 00 00 33 c0 8b fe bb 04",
+   "body_direct_calls": 1,
+   "call_targets": [
+    "0x4b8830"
+   ],
+   "call_sites": [
+    {
+     "site": "0x4ba40e",
+     "target": "0x4b8830",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 1,
+   "callee_not_in_identity": [
+    "0x4b8830"
+   ],
+   "first5": "push ebx; push esi; mov esi, ecx; push edi; mov ecx, 0x10",
+   "body_hash": "1e84600ca4f5",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4BA770",
+   "va": "0x4ba770",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 144,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "83 ec 0c 8b 44 24 10 56 8b f1 c7 44 24 04 00 00",
+   "body_direct_calls": 2,
+   "call_targets": [
+    "0x4b9e50",
+    "0x4ba150"
+   ],
+   "call_sites": [
+    {
+     "site": "0x4ba7da",
+     "target": "0x4b9e50",
+     "kind": "direct"
+    },
+    {
+     "site": "0x4ba7e8",
+     "target": "0x4ba150",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 2,
+   "callee_not_in_identity": [
+    "0x4b9e50",
+    "0x4ba150"
+   ],
+   "first5": "sub esp, 0xc; mov eax, dword ptr [esp + 0x10]; push esi; mov esi, ecx; mov dword ptr [esp + 4], 0",
+   "body_hash": "6e366931661b",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4BACA0",
+   "va": "0x4baca0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 448,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "a1 98 a5 56 00 53 8b 1d 40 a5 56 00 56 57 8b 7c",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [
+    {
+     "site": "0x4bacba",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x4baccb",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x4bacdc",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x4bacec",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x4bacfd",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x4bad0e",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x4bad1e",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x4bad32",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x4bad46",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x4bad59",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x4bad6d",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x4bad81",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x4bad94",
+     "target": null,
+     "kind": "indirect"
+    }
+   ],
+   "indirect_calls": 13,
+   "body_call_count": 13,
+   "callee_not_in_identity": [],
+   "first5": "mov eax, dword ptr [0x56a598]; push ebx; mov ebx, dword ptr [0x56a540]; push esi; push edi",
+   "body_hash": "735d9e41fbfc",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4C55F0",
+   "va": "0x4c55f0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 336,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "53 8b d9 55 56 8b 4b 20 33 f6 85 c9 7e 23 8b 44",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "push ebx; mov ebx, ecx; push ebp; push esi; mov ecx, dword ptr [ebx + 0x20]",
+   "body_hash": "1414a777e7aa",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4C5910",
+   "va": "0x4c5910",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 576,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "56 57 8b f9 33 f6 8b 87 14 01 00 00 85 c0 7e 13",
+   "body_direct_calls": 2,
+   "call_targets": [
+    "0x4c5850",
+    "0x4c5b30"
+   ],
+   "call_sites": [
+    {
+     "site": "0x4c5923",
+     "target": "0x4c5b30",
+     "kind": "direct"
+    },
+    {
+     "site": "0x4c5935",
+     "target": "0x4c5850",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 2,
+   "callee_not_in_identity": [
+    "0x4c5b30"
+   ],
+   "first5": "push esi; push edi; mov edi, ecx; xor esi, esi; mov eax, dword ptr [edi + 0x114]",
+   "body_hash": "22d61de940bf",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4C5940",
+   "va": "0x4c5940",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 528,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "56 57 8b 7c 24 0c 8b f1 57 e8 02 02 00 00 84 c0",
+   "body_direct_calls": 1,
+   "call_targets": [
+    "0x4c5b50"
+   ],
+   "call_sites": [
+    {
+     "site": "0x4c5949",
+     "target": "0x4c5b50",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 1,
+   "callee_not_in_identity": [],
+   "first5": "push esi; push edi; mov edi, dword ptr [esp + 0xc]; mov esi, ecx; push edi",
+   "body_hash": "340632ade22e",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": true,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4C5980",
+   "va": "0x4c5980",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 464,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "64 a1 00 00 00 00 6a ff 68 ab 66 56 00 50 64 89",
+   "body_direct_calls": 2,
+   "call_targets": [
+    "0x4c6240",
+    "0x55353b"
+   ],
+   "call_sites": [
+    {
+     "site": "0x4c59b8",
+     "target": "0x55353b",
+     "kind": "direct"
+    },
+    {
+     "site": "0x4c59d3",
+     "target": "0x4c6240",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 2,
+   "callee_not_in_identity": [
+    "0x55353b"
+   ],
+   "first5": "mov eax, dword ptr fs:[0]; push -1; push 0x5666ab; push eax; mov dword ptr fs:[0], esp",
+   "body_hash": "47c06c70d8ba",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4C5CD0",
+   "va": "0x4c5cd0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 128,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "53 8b d9 56 57 33 f6 8d 7b 10 6a 40 56 57 8b cb",
+   "body_direct_calls": 1,
+   "call_targets": [
+    "0x4c5c60"
+   ],
+   "call_sites": [
+    {
+     "site": "0x4c5ce0",
+     "target": "0x4c5c60",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 1,
+   "callee_not_in_identity": [
+    "0x4c5c60"
+   ],
+   "first5": "push ebx; mov ebx, ecx; push esi; push edi; xor esi, esi",
+   "body_hash": "9883c38506e2",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4C5D00",
+   "va": "0x4c5d00",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 80,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "53 8b d9 56 57 8d b3 20 80 01 00 bf 00 08 00 00",
+   "body_direct_calls": 2,
+   "call_targets": [
+    "0x401810",
+    "0x4c5d80"
+   ],
+   "call_sites": [
+    {
+     "site": "0x4c5d1b",
+     "target": "0x401810",
+     "kind": "direct"
+    },
+    {
+     "site": "0x4c5d39",
+     "target": "0x4c5d80",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 2,
+   "callee_not_in_identity": [
+    "0x401810"
+   ],
+   "first5": "push ebx; mov ebx, ecx; push esi; push edi; lea esi, [ebx + 0x18020]",
+   "body_hash": "0318d081261d",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4C5FA0",
+   "va": "0x4c5fa0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 144,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "8b d1 53 81 ba 1c 80 01 00 ff 07 00 00 7d 15 33",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "mov edx, ecx; push ebx; cmp dword ptr [edx + 0x1801c], 0x7ff; jge 0x4c5fc4; xor eax, eax",
+   "body_hash": "a4ffacf37ea8",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4C60E0",
+   "va": "0x4c60e0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 144,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "53 55 8b 6c 24 0c 8b c1 56 8b 90 1c 80 01 00 8d",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "push ebx; push ebp; mov ebp, dword ptr [esp + 0xc]; mov eax, ecx; push esi",
+   "body_hash": "9485c43f8663",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4C90C0",
+   "va": "0x4c90c0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 416,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "83 ec 64 55 56 8b f1 57 8b 46 1c 8d 0c c0 8d 14",
+   "body_direct_calls": 2,
+   "call_targets": [
+    "0x4bd7a0",
+    "0x4bd7c0"
+   ],
+   "call_sites": [
+    {
+     "site": "0x4c90ef",
+     "target": "0x4bd7a0",
+     "kind": "direct"
+    },
+    {
+     "site": "0x4c912f",
+     "target": "0x4bd7c0",
+     "kind": "direct"
+    },
+    {
+     "site": "0x4c915c",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x4c91ae",
+     "target": null,
+     "kind": "indirect"
+    }
+   ],
+   "indirect_calls": 2,
+   "body_call_count": 4,
+   "callee_not_in_identity": [],
+   "first5": "sub esp, 0x64; push ebp; push esi; mov esi, ecx; push edi",
+   "body_hash": "e59ba4d38506",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4C9320",
+   "va": "0x4c9320",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 528,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "53 8b d9 55 56 8b 4b 20 33 f6 85 c9 7e 23 8b 44",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "push ebx; mov ebx, ecx; push ebp; push esi; mov ecx, dword ptr [ebx + 0x20]",
+   "body_hash": "d25ea6ade04d",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": true,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4CAB30",
+   "va": "0x4cab30",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 2160,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "83 ec 08 53 55 8b 6c 24 18 33 db 85 ed 89 5c 24",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "sub esp, 8; push ebx; push ebp; mov ebp, dword ptr [esp + 0x18]; xor ebx, ebx",
+   "body_hash": "c944edde614b",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": true,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4CABE0",
+   "va": "0x4cabe0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 1984,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "81 ec 00 08 00 00 56 8b f1 8b 46 04 8b 08 8b 84",
+   "body_direct_calls": 1,
+   "call_targets": [
+    "0x55353b"
+   ],
+   "call_sites": [
+    {
+     "site": "0x4cabf8",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x4cac02",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x4cac0a",
+     "target": "0x55353b",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 2,
+   "body_call_count": 3,
+   "callee_not_in_identity": [
+    "0x55353b"
+   ],
+   "first5": "sub esp, 0x800; push esi; mov esi, ecx; mov eax, dword ptr [esi + 4]; mov ecx, dword ptr [eax]",
+   "body_hash": "eaa819fcc025",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4CAC70",
+   "va": "0x4cac70",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 1840,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "83 ec 08 8b 41 70 8b 51 74 89 44 24 00 53 db 44",
+   "body_direct_calls": 1,
+   "call_targets": [
+    "0x4cad10"
+   ],
+   "call_sites": [
+    {
+     "site": "0x4cad00",
+     "target": "0x4cad10",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 1,
+   "callee_not_in_identity": [
+    "0x4cad10"
+   ],
+   "first5": "sub esp, 8; mov eax, dword ptr [ecx + 0x70]; mov edx, dword ptr [ecx + 0x74]; mov dword ptr [esp], eax; push ebx",
+   "body_hash": "d577d852a0bd",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4CAD10",
+   "va": "0x4cad10",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 1680,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "83 ec 08 8b 41 74 53 55 56 57 33 ff 3b c7 89 7c",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "sub esp, 8; mov eax, dword ptr [ecx + 0x74]; push ebx; push ebp; push esi",
+   "body_hash": "e53f0230b78f",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": true,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4CB000",
+   "va": "0x4cb000",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 928,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "83 ec 08 8b 41 74 53 57 33 ff 33 db 40 85 c0 89",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "sub esp, 8; mov eax, dword ptr [ecx + 0x74]; push ebx; push edi; xor edi, edi",
+   "body_hash": "c1346733ccba",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": true,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4CB0C0",
+   "va": "0x4cb0c0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 736,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "51 8b 41 74 53 57 33 ff 33 db 40 85 c0 7e 52 56",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "push ecx; mov eax, dword ptr [ecx + 0x74]; push ebx; push edi; xor edi, edi",
+   "body_hash": "1a183a61dcac",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": true,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4CB130",
+   "va": "0x4cb130",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 624,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "53 8b d9 55 56 8b 4b 20 33 f6 85 c9 7e 23 8b 44",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "push ebx; mov ebx, ecx; push ebp; push esi; mov ecx, dword ptr [ebx + 0x20]",
+   "body_hash": "0363c9345e08",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": true,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4CCC60",
+   "va": "0x4ccc60",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 656,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "83 ec 08 53 55 8b 6c 24 18 33 db 85 ed 89 5c 24",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "sub esp, 8; push ebx; push ebp; mov ebp, dword ptr [esp + 0x18]; xor ebx, ebx",
+   "body_hash": "764868b5bbef",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": true,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4CCD10",
+   "va": "0x4ccd10",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 480,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "81 ec 00 08 00 00 56 8b f1 8b 46 04 8b 08 8b 84",
+   "body_direct_calls": 1,
+   "call_targets": [
+    "0x55353b"
+   ],
+   "call_sites": [
+    {
+     "site": "0x4ccd28",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x4ccd32",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x4ccd3a",
+     "target": "0x55353b",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 2,
+   "body_call_count": 3,
+   "callee_not_in_identity": [
+    "0x55353b"
+   ],
+   "first5": "sub esp, 0x800; push esi; mov esi, ecx; mov eax, dword ptr [esi + 4]; mov ecx, dword ptr [eax]",
+   "body_hash": "c2608aff932f",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4CCDA0",
+   "va": "0x4ccda0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 336,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "83 ec 10 53 56 8b f1 33 db 89 5c 24 08 8b 46 74",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [
+    {
+     "site": "0x4cce81",
+     "target": null,
+     "kind": "indirect"
+    }
+   ],
+   "indirect_calls": 1,
+   "body_call_count": 1,
+   "callee_not_in_identity": [],
+   "first5": "sub esp, 0x10; push ebx; push esi; mov esi, ecx; xor ebx, ebx",
+   "body_hash": "8ce7c6924f15",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4CD340",
+   "va": "0x4cd340",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 1184,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "8b 41 18 56 8b 50 1c 89 51 18 8b 70 1c 33 d2 89",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "mov eax, dword ptr [ecx + 0x18]; push esi; mov edx, dword ptr [eax + 0x1c]; mov dword ptr [ecx + 0x18], edx; mov esi, dword ptr [eax + 0x1c]",
+   "body_hash": "d0f8228800ac",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": true,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4CD3A0",
+   "va": "0x4cd3a0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 1088,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "8b 41 14 33 c9 3b c1 74 1b 88 48 18 89 48 0c 89",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "mov eax, dword ptr [ecx + 0x14]; xor ecx, ecx; cmp eax, ecx; je 0x4cd3c4; mov byte ptr [eax + 0x18], cl",
+   "body_hash": "b9776de04b76",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": true,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4CD3D0",
+   "va": "0x4cd3d0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 1040,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "83 ec 08 8b 54 24 0c 8b 41 1c 56 89 51 1c 8b 51",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "sub esp, 8; mov edx, dword ptr [esp + 0xc]; mov eax, dword ptr [ecx + 0x1c]; push esi; mov dword ptr [ecx + 0x1c], edx",
+   "body_hash": "8ea5894e4886",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": true,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4CD500",
+   "va": "0x4cd500",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 736,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "83 ec 78 55 56 57 8b f9 6a 15 8b 07 8b 08 8b 89",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [
+    {
+     "site": "0x4cd514",
+     "target": null,
+     "kind": "indirect"
+    }
+   ],
+   "indirect_calls": 1,
+   "body_call_count": 1,
+   "callee_not_in_identity": [],
+   "first5": "sub esp, 0x78; push ebp; push esi; push edi; mov edi, ecx",
+   "body_hash": "1d784e9800ec",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4CE030",
+   "va": "0x4ce030",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 160,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "56 8b 74 24 08 8b 06 50 e8 93 ff ff ff 83 f8 ff",
+   "body_direct_calls": 1,
+   "call_targets": [
+    "0x4cdfd0"
+   ],
+   "call_sites": [
+    {
+     "site": "0x4ce038",
+     "target": "0x4cdfd0",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 1,
+   "callee_not_in_identity": [],
+   "first5": "push esi; mov esi, dword ptr [esp + 8]; mov eax, dword ptr [esi]; push eax; call 0x4cdfd0",
+   "body_hash": "503a60aea0f3",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4CE7F0",
+   "va": "0x4ce7f0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 656,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "8b 44 24 04 55 8b c8 c1 e1 05 2b c8 8d 2c c8 8b",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "mov eax, dword ptr [esp + 4]; push ebp; mov ecx, eax; shl ecx, 5; sub ecx, eax",
+   "body_hash": "f37f8be9fdda",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": true,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4CE8A0",
+   "va": "0x4ce8a0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 480,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "8b 44 24 04 57 8b c8 c1 e1 05 2b c8 8d 14 c8 c1",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "mov eax, dword ptr [esp + 4]; push edi; mov ecx, eax; shl ecx, 5; sub ecx, eax",
+   "body_hash": "9c42f93f71a3",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": true,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4CE970",
+   "va": "0x4ce970",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 272,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "8b 4c 24 04 81 ec e0 03 00 00 8b c1 c1 e0 05 2b",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "mov ecx, dword ptr [esp + 4]; sub esp, 0x3e0; mov eax, ecx; shl eax, 5; sub eax, ecx",
+   "body_hash": "b27d1a91e570",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4CEA40",
+   "va": "0x4cea40",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 64,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "8b 54 24 0c 56 8b 74 24 0c 57 b9 1f 00 00 00 33",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "mov edx, dword ptr [esp + 0xc]; push esi; mov esi, dword ptr [esp + 0xc]; push edi; mov ecx, 0x1f",
+   "body_hash": "019ec1c11862",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4D1FD0",
+   "va": "0x4d1fd0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 176,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "83 ec 08 53 55 8b 6c 24 18 33 db 85 ed 89 5c 24",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "sub esp, 8; push ebx; push ebp; mov ebp, dword ptr [esp + 0x18]; xor ebx, ebx",
+   "body_hash": "6ba1f4643f19",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4D3010",
+   "va": "0x4d3010",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 336,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "53 8b d9 55 56 8b 4b 20 33 f6 85 c9 7e 23 8b 44",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "push ebx; mov ebx, ecx; push ebp; push esi; mov ecx, dword ptr [ebx + 0x20]",
+   "body_hash": "04e026beea62",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4D35E0",
+   "va": "0x4d35e0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 128,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "8b 41 1c 56 8d 14 c0 8d 04 50 8b 51 18 8b 34 c2",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "mov eax, dword ptr [ecx + 0x1c]; push esi; lea edx, [eax + eax*8]; lea eax, [eax + edx*2]; mov edx, dword ptr [ecx + 0x18]",
+   "body_hash": "b6f85c638504",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4D36C0",
+   "va": "0x4d36c0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 416,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "53 8b d9 55 56 8b 4b 20 33 f6 85 c9 7e 23 8b 44",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "push ebx; mov ebx, ecx; push ebp; push esi; mov ecx, dword ptr [ebx + 0x20]",
+   "body_hash": "15dec7fe3acc",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4D48B0",
+   "va": "0x4d48b0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 320,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "83 ec 10 d9 81 a0 10 00 00 d8 0d 0c aa 56 00 8b",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "sub esp, 0x10; fld dword ptr [ecx + 0x10a0]; fmul dword ptr [0x56aa0c]; mov eax, dword ptr [ecx + 0x1098]; push ebx",
+   "body_hash": "03619d825326",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4D4AB0",
+   "va": "0x4d4ab0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 160,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "81 ec 00 08 00 00 56 8b f1 8b 46 04 8b 08 8b 84",
+   "body_direct_calls": 1,
+   "call_targets": [
+    "0x55353b"
+   ],
+   "call_sites": [
+    {
+     "site": "0x4d4ac8",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x4d4ad5",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x4d4add",
+     "target": "0x55353b",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 2,
+   "body_call_count": 3,
+   "callee_not_in_identity": [
+    "0x55353b"
+   ],
+   "first5": "sub esp, 0x800; push esi; mov esi, ecx; mov eax, dword ptr [esi + 4]; mov ecx, dword ptr [eax]",
+   "body_hash": "f2dca5e603d0",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_4D5A00",
+   "va": "0x4d5a00",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 176,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "56 33 d2 8b c2 be 08 00 00 00 c1 e0 18 a9 00 00",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "push esi; xor edx, edx; mov eax, edx; mov esi, 8; shl eax, 0x18",
+   "body_hash": "70819871c16f",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_5057B0",
+   "va": "0x5057b0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 80,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "53 56 57 8b 7c 24 10 8b f1 57 e8 d1 fa ff ff 8b",
+   "body_direct_calls": 1,
+   "call_targets": [
+    "0x505290"
+   ],
+   "call_sites": [
+    {
+     "site": "0x5057ba",
+     "target": "0x505290",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 1,
+   "callee_not_in_identity": [],
+   "first5": "push ebx; push esi; push edi; mov edi, dword ptr [esp + 0x10]; mov esi, ecx",
+   "body_hash": "350bd565f44a",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_508460",
+   "va": "0x508460",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 544,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "6a ff 68 fc 6d 56 00 64 a1 00 00 00 00 50 64 89",
+   "body_direct_calls": 1,
+   "call_targets": [
+    "0x553549"
+   ],
+   "call_sites": [
+    {
+     "site": "0x50849b",
+     "target": "0x553549",
+     "kind": "direct"
+    },
+    {
+     "site": "0x5084ab",
+     "target": null,
+     "kind": "indirect"
+    }
+   ],
+   "indirect_calls": 1,
+   "body_call_count": 2,
+   "callee_not_in_identity": [
+    "0x553549"
+   ],
+   "first5": "push -1; push 0x566dfc; mov eax, dword ptr fs:[0]; push eax; mov dword ptr fs:[0], esp",
+   "body_hash": "458f03ff2a27",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_511E20",
+   "va": "0x511e20",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 96,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "53 8b d9 56 57 8d 73 10 bf 0b 00 00 00 a1 6c a5",
+   "body_direct_calls": 2,
+   "call_targets": [
+    "0x401810"
+   ],
+   "call_sites": [
+    {
+     "site": "0x511e38",
+     "target": "0x401810",
+     "kind": "direct"
+    },
+    {
+     "site": "0x511e5a",
+     "target": "0x401810",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 2,
+   "callee_not_in_identity": [
+    "0x401810",
+    "0x401810"
+   ],
+   "first5": "push ebx; mov ebx, ecx; push esi; push edi; lea esi, [ebx + 0x10]",
+   "body_hash": "3732b22986e1",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_515C90",
+   "va": "0x515c90",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 80,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "8b 54 24 04 53 8b 5c 24 0c 55 8b 6c 24 14 56 57",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "mov edx, dword ptr [esp + 4]; push ebx; mov ebx, dword ptr [esp + 0xc]; push ebp; mov ebp, dword ptr [esp + 0x14]",
+   "body_hash": "b9343ff23df4",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_516170",
+   "va": "0x516170",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 864,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "8b d1 53 56 57 33 f6 b9 68 01 00 00 33 c0 8d ba",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "mov edx, ecx; push ebx; push esi; push edi; xor esi, esi",
+   "body_hash": "d092e92db4ed",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": true,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_5163D0",
+   "va": "0x5163d0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 256,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "53 56 8b f1 57 33 c9 33 c0 51 ba 20 03 00 00 83",
+   "body_direct_calls": 2,
+   "call_targets": [
+    "0x43dd60",
+    "0x516940"
+   ],
+   "call_sites": [
+    {
+     "site": "0x5163fb",
+     "target": "0x43dd60",
+     "kind": "direct"
+    },
+    {
+     "site": "0x516402",
+     "target": "0x516940",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 2,
+   "callee_not_in_identity": [],
+   "first5": "push ebx; push esi; mov esi, ecx; push edi; xor ecx, ecx",
+   "body_hash": "8aa9b659e534",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_519180",
+   "va": "0x519180",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 128,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "53 55 56 8b f1 33 c0 33 c9 8d ae 30 0a 00 00 33",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [
+    {
+     "site": "0x5191e7",
+     "target": null,
+     "kind": "indirect"
+    }
+   ],
+   "indirect_calls": 1,
+   "body_call_count": 1,
+   "callee_not_in_identity": [],
+   "first5": "push ebx; push ebp; push esi; mov esi, ecx; xor eax, eax",
+   "body_hash": "3bdce08b388b",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_51D5C0",
+   "va": "0x51d5c0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 48,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "a1 ac 05 57 00 56 50 68 74 4a 89 01 68 60 05 59",
+   "body_direct_calls": 1,
+   "call_targets": [
+    "0x553082"
+   ],
+   "call_sites": [
+    {
+     "site": "0x51d5d8",
+     "target": "0x553082",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 1,
+   "callee_not_in_identity": [
+    "0x553082"
+   ],
+   "first5": "mov eax, dword ptr [0x5705ac]; push esi; push eax; push 0x1894a74; push 0x590560",
+   "body_hash": "dc45032c8c73",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_523CD0",
+   "va": "0x523cd0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 400,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "56 8b f1 e8 d8 ff ff ff 83 f8 05 7c 1e 8b 8e d4",
+   "body_direct_calls": 3,
+   "call_targets": [
+    "0x46d770",
+    "0x471220",
+    "0x523cb0"
+   ],
+   "call_sites": [
+    {
+     "site": "0x523cd3",
+     "target": "0x523cb0",
+     "kind": "direct"
+    },
+    {
+     "site": "0x523ce5",
+     "target": "0x46d770",
+     "kind": "direct"
+    },
+    {
+     "site": "0x523cf2",
+     "target": "0x471220",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 3,
+   "callee_not_in_identity": [
+    "0x523cb0"
+   ],
+   "first5": "push esi; mov esi, ecx; call 0x523cb0; cmp eax, 5; jl 0x523cfb",
+   "body_hash": "a22b70212a61",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_523D20",
+   "va": "0x523d20",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 320,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "56 8b f1 e8 88 ff ff ff 83 f8 05 7c 1e 8b 8e d4",
+   "body_direct_calls": 3,
+   "call_targets": [
+    "0x46d890",
+    "0x4712d0",
+    "0x523cb0"
+   ],
+   "call_sites": [
+    {
+     "site": "0x523d23",
+     "target": "0x523cb0",
+     "kind": "direct"
+    },
+    {
+     "site": "0x523d35",
+     "target": "0x46d890",
+     "kind": "direct"
+    },
+    {
+     "site": "0x523d42",
+     "target": "0x4712d0",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 3,
+   "callee_not_in_identity": [
+    "0x523cb0"
+   ],
+   "first5": "push esi; mov esi, ecx; call 0x523cb0; cmp eax, 5; jl 0x523d4b",
+   "body_hash": "2bb7cbcbed87",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_523D70",
+   "va": "0x523d70",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 240,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "56 8b f1 e8 38 ff ff ff 83 f8 05 7c 1e 8b 8e d4",
+   "body_direct_calls": 3,
+   "call_targets": [
+    "0x46d9b0",
+    "0x471380",
+    "0x523cb0"
+   ],
+   "call_sites": [
+    {
+     "site": "0x523d73",
+     "target": "0x523cb0",
+     "kind": "direct"
+    },
+    {
+     "site": "0x523d85",
+     "target": "0x46d9b0",
+     "kind": "direct"
+    },
+    {
+     "site": "0x523d92",
+     "target": "0x471380",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 3,
+   "callee_not_in_identity": [
+    "0x523cb0"
+   ],
+   "first5": "push esi; mov esi, ecx; call 0x523cb0; cmp eax, 5; jl 0x523d9b",
+   "body_hash": "acf3a3f5a3f9",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_523DC0",
+   "va": "0x523dc0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 160,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "56 8b f1 e8 e8 fe ff ff 83 f8 05 7c 1e 8b 8e d4",
+   "body_direct_calls": 3,
+   "call_targets": [
+    "0x46dad0",
+    "0x471430",
+    "0x523cb0"
+   ],
+   "call_sites": [
+    {
+     "site": "0x523dc3",
+     "target": "0x523cb0",
+     "kind": "direct"
+    },
+    {
+     "site": "0x523dd5",
+     "target": "0x46dad0",
+     "kind": "direct"
+    },
+    {
+     "site": "0x523de2",
+     "target": "0x471430",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 3,
+   "callee_not_in_identity": [
+    "0x523cb0"
+   ],
+   "first5": "push esi; mov esi, ecx; call 0x523cb0; cmp eax, 5; jl 0x523deb",
+   "body_hash": "e52b1c636baf",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_523E10",
+   "va": "0x523e10",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 80,
+   "size_source": "next_identity_start",
+   "this_shape": true,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "56 8b f1 e8 98 fe ff ff 83 f8 05 7c 1e 8b 8e d4",
+   "body_direct_calls": 3,
+   "call_targets": [
+    "0x46dbf0",
+    "0x4714e0",
+    "0x523cb0"
+   ],
+   "call_sites": [
+    {
+     "site": "0x523e13",
+     "target": "0x523cb0",
+     "kind": "direct"
+    },
+    {
+     "site": "0x523e25",
+     "target": "0x46dbf0",
+     "kind": "direct"
+    },
+    {
+     "site": "0x523e32",
+     "target": "0x4714e0",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 3,
+   "callee_not_in_identity": [
+    "0x523cb0"
+   ],
+   "first5": "push esi; mov esi, ecx; call 0x523cb0; cmp eax, 5; jl 0x523e3b",
+   "body_hash": "4d9d2d784293",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_53D1D0",
+   "va": "0x53d1d0",
+   "ref_count": 1,
+   "class_": "compiler_glue",
+   "glue_kind": "call_only_wrapper",
+   "size_estimate": 16,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "6a ff 6a 00 e8 c7 54 ef ff c3 90 90 90 90 90 90",
+   "body_direct_calls": 1,
+   "call_targets": [
+    "0x4326a0"
+   ],
+   "call_sites": [
+    {
+     "site": "0x53d1d4",
+     "target": "0x4326a0",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 1,
+   "callee_not_in_identity": [],
+   "first5": "push -1; push 0; call 0x4326a0; ret ",
+   "body_hash": "5410582b1af5",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "H",
+   "risk_reason": "胶水/调用壳/静态 guard",
+   "top20_export": false,
+   "class": "compiler_glue"
+  },
+  {
+   "name": "sub_53D2F0",
+   "va": "0x53d2f0",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 160,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "56 8b 71 14 33 c0 57 85 f6 7e 20 8b 7c 24 0c 85",
+   "body_direct_calls": 0,
+   "call_targets": [],
+   "call_sites": [],
+   "indirect_calls": 0,
+   "body_call_count": 0,
+   "callee_not_in_identity": [],
+   "first5": "push esi; mov esi, dword ptr [ecx + 0x14]; xor eax, eax; push edi; test esi, esi",
+   "body_hash": "eec4859653c7",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "L",
+   "risk_reason": "唯一非平凡体、无未知 callee、无胶水形态，低风险",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_53D460",
+   "va": "0x53d460",
+   "ref_count": 1,
+   "class_": "game_logic",
+   "glue_kind": "",
+   "size_estimate": 288,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "6a ff 68 cb 8d 56 00 64 a1 00 00 00 00 50 64 89",
+   "body_direct_calls": 4,
+   "call_targets": [
+    "0x401f50",
+    "0x401f90",
+    "0x53d580",
+    "0x553082"
+   ],
+   "call_sites": [
+    {
+     "site": "0x53d485",
+     "target": "0x53d580",
+     "kind": "direct"
+    },
+    {
+     "site": "0x53d48e",
+     "target": "0x401f50",
+     "kind": "direct"
+    },
+    {
+     "site": "0x53d4eb",
+     "target": "0x553082",
+     "kind": "direct"
+    },
+    {
+     "site": "0x53d500",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x53d509",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x53d53d",
+     "target": null,
+     "kind": "indirect"
+    },
+    {
+     "site": "0x53d555",
+     "target": "0x401f90",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 3,
+   "body_call_count": 7,
+   "callee_not_in_identity": [
+    "0x553082"
+   ],
+   "first5": "push -1; push 0x568dcb; mov eax, dword ptr fs:[0]; push eax; mov dword ptr fs:[0], esp",
+   "body_hash": "54cae0fab664",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "M",
+   "risk_reason": "体内有未知 callee 或直接 call≥4，导出前需核目标",
+   "top20_export": false,
+   "class": "game_logic"
+  },
+  {
+   "name": "sub_53DAD0",
+   "va": "0x53dad0",
+   "ref_count": 1,
+   "class_": "compiler_glue",
+   "glue_kind": "static_guard",
+   "size_estimate": 64,
+   "size_source": "next_identity_start",
+   "this_shape": false,
+   "pure_trampoline": false,
+   "ret_only": false,
+   "vtable_setter": false,
+   "body_hex16": "8a 0d 58 3f 7b 01 b0 01 84 c8 75 21 8a d1 b9 d8",
+   "body_direct_calls": 2,
+   "call_targets": [
+    "0x53d3a0",
+    "0x553041"
+   ],
+   "call_sites": [
+    {
+     "site": "0x53daeb",
+     "target": "0x53d3a0",
+     "kind": "direct"
+    },
+    {
+     "site": "0x53daf5",
+     "target": "0x553041",
+     "kind": "direct"
+    }
+   ],
+   "indirect_calls": 0,
+   "body_call_count": 2,
+   "callee_not_in_identity": [
+    "0x553041"
+   ],
+   "first5": "mov cl, byte ptr [0x17b3f58]; mov al, 1; test al, cl; jne 0x53dafd; mov dl, cl",
+   "body_hash": "9d88575f397f",
+   "duplicate_body": false,
+   "duplicate_group": [],
+   "risk": "H",
+   "risk_reason": "胶水/调用壳/静态 guard",
+   "top20_export": false,
+   "class": "compiler_glue"
+  }
+ ]
+}

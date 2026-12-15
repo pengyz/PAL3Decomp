@@ -1,0 +1,2736 @@
+{
+ "summary": {
+  "generated_at": "2026-12-15",
+  "population_source": "data/status/sub_unresolved_triage.json（#763，population140）",
+  "population": 140,
+  "no_decomp": 97,
+  "classifications": {
+   "plan_excluded": 96,
+   "not_in_identity": 1
+  },
+  "plan_reasons": {
+   "between_std_methods": 87,
+   "crt_init": 6,
+   "crt_runtime": 3
+  },
+  "top5_clusters": [
+   {
+    "cluster": "0x004c5000",
+    "count": 7
+   },
+   {
+    "cluster": "0x004ce000",
+    "count": 6
+   },
+   {
+    "cluster": "0x00420000",
+    "count": 6
+   },
+   {
+    "cluster": "0x004ba000",
+    "count": 5
+   },
+   {
+    "cluster": "0x00523000",
+    "count": 5
+   }
+  ],
+  "immediately_removable": 0,
+  "potential_after_fix": 87,
+  "current_link_census": {
+   "generated_at": "2026-12-15T03:14:24",
+   "unresolved": 293,
+   "sub": 140,
+   "sub_no_decomp": 100
+  }
+ },
+ "rows": [
+  {
+   "symbol": "?sub_4CE5C0@@YAHZZ",
+   "name": "sub_4CE5C0",
+   "va": "0x4ce5c0",
+   "ref_count": 3,
+   "class_votes": {
+    "CCBStageCam": 1,
+    "CCBUICtrl": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004ce5c0",
+    "provenance": "skip_functions.json#0x004ce5c0"
+   },
+   "decomp_present": false,
+   "body_bytes": "56 57 8d b1 2c 09 00 00",
+   "first_insn": "push   esi; push   edi",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4B70B0@@YAHZZ",
+   "name": "sub_4B70B0",
+   "va": "0x4b70b0",
+   "ref_count": 2,
+   "class_votes": {
+    "gbChain1DNode": 1
+   },
+   "attribution": "static_member_candidate",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004b70b0",
+    "provenance": "skip_functions.json#0x004b70b0"
+   },
+   "decomp_present": false,
+   "body_bytes": "c7 01 b8 f3 56 00 c3 90",
+   "first_insn": "mov    DWORD PTR [ecx],0x56f3b8; ret",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4D4EA0@@YAHZZ",
+   "name": "sub_4D4EA0",
+   "va": "0x4d4ea0",
+   "ref_count": 2,
+   "class_votes": {
+    "CEffMgr": 1
+   },
+   "attribution": "global_function",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004d4ea0",
+    "provenance": "skip_functions.json#0x004d4ea0"
+   },
+   "decomp_present": false,
+   "body_bytes": "8b c1 83 ca ff 33 c9 89",
+   "first_insn": "mov    eax,ecx; or     edx,0xffffffff",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_511630@@YAHZZ",
+   "name": "sub_511630",
+   "va": "0x511630",
+   "ref_count": 2,
+   "class_votes": {
+    "CCBUICtrl": 1,
+    "CCBStageScene": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x00511630",
+    "provenance": "skip_functions.json#0x00511630"
+   },
+   "decomp_present": false,
+   "body_bytes": "56 8b f1 8b 8e 5c 02 00",
+   "first_insn": "push   esi; mov    esi,ecx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_51A400@@YAHZZ",
+   "name": "sub_51A400",
+   "va": "0x51a400",
+   "ref_count": 2,
+   "class_votes": {
+    "CCBUICtrl": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x0051a400",
+    "provenance": "skip_functions.json#0x0051a400"
+   },
+   "decomp_present": false,
+   "body_bytes": "8b d1 57 b9 06 00 00 00",
+   "first_insn": "mov    edx,ecx; push   edi",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_51B6E0@@YAHZZ",
+   "name": "sub_51B6E0",
+   "va": "0x51b6e0",
+   "ref_count": 2,
+   "class_votes": {
+    "CCBItemWindow": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x0051b6e0",
+    "provenance": "skip_functions.json#0x0051b6e0"
+   },
+   "decomp_present": false,
+   "body_bytes": "8d 51 60 33 c0 83 c1 48",
+   "first_insn": "lea    edx,[ecx+0x60]; xor    eax,eax",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_401070@@YAHZZ",
+   "name": "sub_401070",
+   "va": "0x401070",
+   "ref_count": 1,
+   "class_votes": {
+    "RoleSystem": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "external_exclusions.json",
+    "decision": "exclude",
+    "reason": "crt_init",
+    "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
+    "provenance": "skip_functions.json#0x00401070"
+   },
+   "decomp_present": false,
+   "body_bytes": "83 ec 08 53 55 56 33 ed",
+   "first_insn": "sub    esp,0x8; push   ebx",
+   "classification": "plan_excluded",
+   "root_reason": "crt_init",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 0,
+   "impact_note": "不导出/保持外部，预期 0"
+  },
+  {
+   "symbol": "?sub_4019F0@@YAHZZ",
+   "name": "sub_4019F0",
+   "va": "0x4019f0",
+   "ref_count": 1,
+   "class_votes": {
+    "UIScene": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "external_exclusions.json",
+    "decision": "exclude",
+    "reason": "crt_init",
+    "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
+    "provenance": "skip_functions.json#0x004019f0"
+   },
+   "decomp_present": false,
+   "body_bytes": "83 ec 54 53 56 57 8b f9",
+   "first_insn": "sub    esp,0x54; push   ebx",
+   "classification": "plan_excluded",
+   "root_reason": "crt_init",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 0,
+   "impact_note": "不导出/保持外部，预期 0"
+  },
+  {
+   "symbol": "?sub_404350@@YAHZZ",
+   "name": "sub_404350",
+   "va": "0x404350",
+   "ref_count": 1,
+   "class_votes": {
+    "GRPinput": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "external_exclusions.json",
+    "decision": "exclude",
+    "reason": "crt_init",
+    "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
+    "provenance": "skip_functions.json#0x00404350"
+   },
+   "decomp_present": false,
+   "body_bytes": "8b 44 24 08 85 c0 76 25",
+   "first_insn": "mov    eax,DWORD PTR [esp+0x8]; test   eax,eax",
+   "classification": "plan_excluded",
+   "root_reason": "crt_init",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 0,
+   "impact_note": "不导出/保持外部，预期 0"
+  },
+  {
+   "symbol": "?sub_404380@@YAHZZ",
+   "name": "sub_404380",
+   "va": "0x404380",
+   "ref_count": 1,
+   "class_votes": {
+    "GRPinput": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "external_exclusions.json",
+    "decision": "exclude",
+    "reason": "crt_init",
+    "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
+    "provenance": "skip_functions.json#0x00404380"
+   },
+   "decomp_present": false,
+   "body_bytes": "8b 44 24 08 57 8b 7c 24",
+   "first_insn": "mov    eax,DWORD PTR [esp+0x8]; push   edi",
+   "classification": "plan_excluded",
+   "root_reason": "crt_init",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 0,
+   "impact_note": "不导出/保持外部，预期 0"
+  },
+  {
+   "symbol": "?sub_407790@@YAHZZ",
+   "name": "sub_407790",
+   "va": "0x407790",
+   "ref_count": 1,
+   "class_votes": {
+    "Actor": 1
+   },
+   "attribution": "static_member_candidate",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "external_exclusions.json",
+    "decision": "exclude",
+    "reason": "crt_init",
+    "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
+    "provenance": "skip_functions.json#0x00407790"
+   },
+   "decomp_present": false,
+   "body_bytes": "83 ec 58 53 55 56 57 e8",
+   "first_insn": "sub    esp,0x58; push   ebx",
+   "classification": "plan_excluded",
+   "root_reason": "crt_init",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 0,
+   "impact_note": "不导出/保持外部，预期 0"
+  },
+  {
+   "symbol": "?sub_407EC0@@YAHZZ",
+   "name": "sub_407EC0",
+   "va": "0x407ec0",
+   "ref_count": 1,
+   "class_votes": {
+    "RoleSystem": 2
+   },
+   "attribution": "static_member_candidate",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "external_exclusions.json",
+    "decision": "exclude",
+    "reason": "crt_init",
+    "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
+    "provenance": "skip_functions.json#0x00407ec0"
+   },
+   "decomp_present": false,
+   "body_bytes": "83 ec 1c 53 56 8b f1 bb",
+   "first_insn": "sub    esp,0x1c; push   ebx",
+   "classification": "plan_excluded",
+   "root_reason": "crt_init",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 0,
+   "impact_note": "不导出/保持外部，预期 0"
+  },
+  {
+   "symbol": "?sub_408010@@YAHZZ",
+   "name": "sub_408010",
+   "va": "0x408010",
+   "ref_count": 1,
+   "class_votes": {
+    "RoleSystem": 3
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x00408010",
+    "provenance": "skip_functions.json#0x00408010"
+   },
+   "decomp_present": false,
+   "body_bytes": "83 ec 0c 55 56 8b f1 bd",
+   "first_insn": "sub    esp,0xc; push   ebp",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4080F0@@YAHZZ",
+   "name": "sub_4080F0",
+   "va": "0x4080f0",
+   "ref_count": 1,
+   "class_votes": {
+    "RoleSystem": 4
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004080f0",
+    "provenance": "skip_functions.json#0x004080f0"
+   },
+   "decomp_present": false,
+   "body_bytes": "83 ec 0c ba 01 00 00 00",
+   "first_insn": "sub    esp,0xc; mov    edx,0x1",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_41F8C0@@YAHZZ",
+   "name": "sub_41F8C0",
+   "va": "0x41f8c0",
+   "ref_count": 1,
+   "class_votes": {
+    "Scene": 2
+   },
+   "attribution": "global_function",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x0041f8c0",
+    "provenance": "skip_functions.json#0x0041f8c0"
+   },
+   "decomp_present": false,
+   "body_bytes": "55 56 8b f1 33 ed 8b 8e",
+   "first_insn": "push   ebp; push   esi",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_41FA90@@YAHZZ",
+   "name": "sub_41FA90",
+   "va": "0x41fa90",
+   "ref_count": 1,
+   "class_votes": {},
+   "attribution": "global_function",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x0041fa90",
+    "provenance": "skip_functions.json#0x0041fa90"
+   },
+   "decomp_present": false,
+   "body_bytes": "6a ff 68 9b f5 55 00 64",
+   "first_insn": "push   0xffffffff; push   0x55f59b",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_420200@@YAHZZ",
+   "name": "sub_420200",
+   "va": "0x420200",
+   "ref_count": 1,
+   "class_votes": {},
+   "attribution": "global_function",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x00420200",
+    "provenance": "skip_functions.json#0x00420200"
+   },
+   "decomp_present": false,
+   "body_bytes": "53 56 8b b1 e0 e0 00 00",
+   "first_insn": "push   ebx; push   esi",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_420250@@YAHZZ",
+   "name": "sub_420250",
+   "va": "0x420250",
+   "ref_count": 1,
+   "class_votes": {
+    "SceneMapPlayer": 1
+   },
+   "attribution": "static_member_candidate",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x00420250",
+    "provenance": "skip_functions.json#0x00420250"
+   },
+   "decomp_present": false,
+   "body_bytes": "8b c1 33 c9 c7 00 d8 aa",
+   "first_insn": "mov    eax,ecx; xor    ecx,ecx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_420380@@YAHZZ",
+   "name": "sub_420380",
+   "va": "0x420380",
+   "ref_count": 1,
+   "class_votes": {
+    "RoleSystem": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x00420380",
+    "provenance": "skip_functions.json#0x00420380"
+   },
+   "decomp_present": false,
+   "body_bytes": "8b 44 24 04 83 38 00 7d",
+   "first_insn": "mov    eax,DWORD PTR [esp+0x4]; cmp    DWORD PTR [eax],0x0",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4204B0@@YAHZZ",
+   "name": "sub_4204B0",
+   "va": "0x4204b0",
+   "ref_count": 1,
+   "class_votes": {
+    "RoleSystem": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004204b0",
+    "provenance": "skip_functions.json#0x004204b0"
+   },
+   "decomp_present": false,
+   "body_bytes": "8a 44 24 14 83 ec 3c 84",
+   "first_insn": "mov    al,BYTE PTR [esp+0x14]; sub    esp,0x3c",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4206F0@@YAHZZ",
+   "name": "sub_4206F0",
+   "va": "0x4206f0",
+   "ref_count": 1,
+   "class_votes": {},
+   "attribution": "global_function",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004206f0",
+    "provenance": "skip_functions.json#0x004206f0"
+   },
+   "decomp_present": false,
+   "body_bytes": "53 56 33 d2 57 52 8b f1",
+   "first_insn": "push   ebx; push   esi",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_420730@@YAHZZ",
+   "name": "sub_420730",
+   "va": "0x420730",
+   "ref_count": 1,
+   "class_votes": {},
+   "attribution": "global_function",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x00420730",
+    "provenance": "skip_functions.json#0x00420730"
+   },
+   "decomp_present": false,
+   "body_bytes": "53 8b 1d ec 16 c1 00 55",
+   "first_insn": "push   ebx; mov    ebx,DWORD PTR ds:0xc116ec",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_426EB0@@YAHZZ",
+   "name": "sub_426EB0",
+   "va": "0x426eb0",
+   "ref_count": 1,
+   "class_votes": {
+    "Scene": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x00426eb0",
+    "provenance": "skip_functions.json#0x00426eb0"
+   },
+   "decomp_present": false,
+   "body_bytes": "64 a1 00 00 00 00 6a ff",
+   "first_insn": "mov    eax,fs:0x0; push   0xffffffff",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_429A90@@YAHZZ",
+   "name": "sub_429A90",
+   "va": "0x429a90",
+   "ref_count": 1,
+   "class_votes": {
+    "UICamera": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x00429a90",
+    "provenance": "skip_functions.json#0x00429a90"
+   },
+   "decomp_present": false,
+   "body_bytes": "83 ec 4c 56 8b f1 8a 86",
+   "first_insn": "",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_434760@@YAHZZ",
+   "name": "sub_434760",
+   "va": "0x434760",
+   "ref_count": 1,
+   "class_votes": {
+    "PtrArray": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x00434760",
+    "provenance": "skip_functions.json#0x00434760"
+   },
+   "decomp_present": false,
+   "body_bytes": "51 53 56 8b f1 57 8b 4c",
+   "first_insn": "push   ecx; push   ebx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4947E0@@YAHZZ",
+   "name": "sub_4947E0",
+   "va": "0x4947e0",
+   "ref_count": 1,
+   "class_votes": {
+    "MainPropUI": 2
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004947e0",
+    "provenance": "skip_functions.json#0x004947e0"
+   },
+   "decomp_present": false,
+   "body_bytes": "8b 44 24 04 83 ec 18 56",
+   "first_insn": "mov    eax,DWORD PTR [esp+0x4]; sub    esp,0x18",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_494880@@YAHZZ",
+   "name": "sub_494880",
+   "va": "0x494880",
+   "ref_count": 1,
+   "class_votes": {
+    "MainPropUI": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x00494880",
+    "provenance": "skip_functions.json#0x00494880"
+   },
+   "decomp_present": false,
+   "body_bytes": "83 ec 64 53 55 56 8b 74",
+   "first_insn": "sub    esp,0x64; push   ebx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_495CA0@@YAHZZ",
+   "name": "sub_495CA0",
+   "va": "0x495ca0",
+   "ref_count": 1,
+   "class_votes": {},
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x00495ca0",
+    "provenance": "skip_functions.json#0x00495ca0"
+   },
+   "decomp_present": false,
+   "body_bytes": "83 ec 74 53 55 8b ac 24",
+   "first_insn": "sub    esp,0x74; push   ebx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4B7020@@YAHZZ",
+   "name": "sub_4B7020",
+   "va": "0x4b7020",
+   "ref_count": 1,
+   "class_votes": {
+    "Object3D": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004b7020",
+    "provenance": "skip_functions.json#0x004b7020"
+   },
+   "decomp_present": false,
+   "body_bytes": "8b 41 58 c3 90 90 90 90",
+   "first_insn": "mov    eax,DWORD PTR [ecx+0x58]; ret",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4B70C0@@YAHZZ",
+   "name": "sub_4B70C0",
+   "va": "0x4b70c0",
+   "ref_count": 1,
+   "class_votes": {
+    "GeomNode": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004b70c0",
+    "provenance": "skip_functions.json#0x004b70c0"
+   },
+   "decomp_present": false,
+   "body_bytes": "64 a1 00 00 00 00 8b 4c",
+   "first_insn": "mov    eax,fs:0x0; mov    ecx,DWORD PTR [esp+0x4]",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4B7220@@YAHZZ",
+   "name": "sub_4B7220",
+   "va": "0x4b7220",
+   "ref_count": 1,
+   "class_votes": {
+    "GeomNode": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004b7220",
+    "provenance": "skip_functions.json#0x004b7220"
+   },
+   "decomp_present": false,
+   "body_bytes": "8a 0d 74 6f de 00 b0 01",
+   "first_insn": "",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4B8290@@YAHZZ",
+   "name": "sub_4B8290",
+   "va": "0x4b8290",
+   "ref_count": 1,
+   "class_votes": {
+    "sg_emission_control": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004b8290",
+    "provenance": "skip_functions.json#0x004b8290"
+   },
+   "decomp_present": false,
+   "body_bytes": "e8 63 bf 09 00 25 01 00",
+   "first_insn": "call   0x5541f8; and    eax,0x80000001",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4B8300@@YAHZZ",
+   "name": "sub_4B8300",
+   "va": "0x4b8300",
+   "ref_count": 1,
+   "class_votes": {
+    "sg_emitter": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004b8300",
+    "provenance": "skip_functions.json#0x004b8300"
+   },
+   "decomp_present": false,
+   "body_bytes": "6a ff 68 48 64 56 00 64",
+   "first_insn": "push   0xffffffff; push   0x566448",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4B8570@@YAHZZ",
+   "name": "sub_4B8570",
+   "va": "0x4b8570",
+   "ref_count": 1,
+   "class_votes": {
+    "sg_emission_control": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004b8570",
+    "provenance": "skip_functions.json#0x004b8570"
+   },
+   "decomp_present": false,
+   "body_bytes": "83 ec 10 56 57 8b f9 8b",
+   "first_insn": "sub    esp,0x10; push   esi",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4B9E50@@YAHZZ",
+   "name": "sub_4B9E50",
+   "va": "0x4b9e50",
+   "ref_count": 1,
+   "class_votes": {},
+   "attribution": "global_function",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004b9e50",
+    "provenance": "skip_functions.json#0x004b9e50"
+   },
+   "decomp_present": false,
+   "body_bytes": "83 ec 0c 8d 54 24 00 33",
+   "first_insn": "sub    esp,0xc; lea    edx,[esp+0x0]",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4BA150@@YAHZZ",
+   "name": "sub_4BA150",
+   "va": "0x4ba150",
+   "ref_count": 1,
+   "class_votes": {
+    "ParticleEffect": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004ba150",
+    "provenance": "skip_functions.json#0x004ba150"
+   },
+   "decomp_present": false,
+   "body_bytes": "51 d9 44 24 08 53 55 56",
+   "first_insn": "push   ecx; fld    DWORD PTR [esp+0x8]",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4BA270@@YAHZZ",
+   "name": "sub_4BA270",
+   "va": "0x4ba270",
+   "ref_count": 1,
+   "class_votes": {
+    "ParticleEffect": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004ba270",
+    "provenance": "skip_functions.json#0x004ba270"
+   },
+   "decomp_present": false,
+   "body_bytes": "53 56 8b f1 57 bb 04 00",
+   "first_insn": "push   ebx; push   esi",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4BA3D0@@YAHZZ",
+   "name": "sub_4BA3D0",
+   "va": "0x4ba3d0",
+   "ref_count": 1,
+   "class_votes": {
+    "ParticleEffect": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004ba3d0",
+    "provenance": "skip_functions.json#0x004ba3d0"
+   },
+   "decomp_present": false,
+   "body_bytes": "53 56 8b f1 57 b9 10 00",
+   "first_insn": "push   ebx; push   esi",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4BA770@@YAHZZ",
+   "name": "sub_4BA770",
+   "va": "0x4ba770",
+   "ref_count": 1,
+   "class_votes": {
+    "ParticleEffect": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004ba770",
+    "provenance": "skip_functions.json#0x004ba770"
+   },
+   "decomp_present": false,
+   "body_bytes": "83 ec 0c 8b 44 24 10 56",
+   "first_insn": "sub    esp,0xc; mov    eax,DWORD PTR [esp+0x10]",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4BACA0@@YAHZZ",
+   "name": "sub_4BACA0",
+   "va": "0x4baca0",
+   "ref_count": 1,
+   "class_votes": {
+    "ParticleEffect": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004baca0",
+    "provenance": "skip_functions.json#0x004baca0"
+   },
+   "decomp_present": false,
+   "body_bytes": "a1 98 a5 56 00 53 8b 1d",
+   "first_insn": "mov    eax,ds:0x56a598; push   ebx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4C55F0@@YAHZZ",
+   "name": "sub_4C55F0",
+   "va": "0x4c55f0",
+   "ref_count": 1,
+   "class_votes": {
+    "CEffCylinder": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004c55f0",
+    "provenance": "skip_functions.json#0x004c55f0"
+   },
+   "decomp_present": false,
+   "body_bytes": "53 8b d9 55 56 8b 4b 20",
+   "first_insn": "push   ebx; mov    ebx,ecx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4C5910@@YAHZZ",
+   "name": "sub_4C5910",
+   "va": "0x4c5910",
+   "ref_count": 1,
+   "class_votes": {},
+   "attribution": "global_function",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004c5910",
+    "provenance": "skip_functions.json#0x004c5910"
+   },
+   "decomp_present": false,
+   "body_bytes": "56 57 8b f9 33 f6 8b 87",
+   "first_insn": "push   esi; push   edi",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4C5940@@YAHZZ",
+   "name": "sub_4C5940",
+   "va": "0x4c5940",
+   "ref_count": 1,
+   "class_votes": {
+    "CEffectSystem": 1
+   },
+   "attribution": "static_member_candidate",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004c5940",
+    "provenance": "skip_functions.json#0x004c5940"
+   },
+   "decomp_present": false,
+   "body_bytes": "56 57 8b 7c 24 0c 8b f1",
+   "first_insn": "push   esi; push   edi",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4C5980@@YAHZZ",
+   "name": "sub_4C5980",
+   "va": "0x4c5980",
+   "ref_count": 1,
+   "class_votes": {
+    "CCBSystem": 1
+   },
+   "attribution": "global_function",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004c5980",
+    "provenance": "skip_functions.json#0x004c5980"
+   },
+   "decomp_present": false,
+   "body_bytes": "64 a1 00 00 00 00 6a ff",
+   "first_insn": "mov    eax,fs:0x0; push   0xffffffff",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4C5CD0@@YAHZZ",
+   "name": "sub_4C5CD0",
+   "va": "0x4c5cd0",
+   "ref_count": 1,
+   "class_votes": {
+    "PAL3": 1
+   },
+   "attribution": "static_member_candidate",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004c5cd0",
+    "provenance": "skip_functions.json#0x004c5cd0"
+   },
+   "decomp_present": false,
+   "body_bytes": "53 8b d9 56 57 33 f6 8d",
+   "first_insn": "push   ebx; mov    ebx,ecx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4C5D00@@YAHZZ",
+   "name": "sub_4C5D00",
+   "va": "0x4c5d00",
+   "ref_count": 1,
+   "class_votes": {
+    "CEffectSystem": 1
+   },
+   "attribution": "static_member_candidate",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004c5d00",
+    "provenance": "skip_functions.json#0x004c5d00"
+   },
+   "decomp_present": false,
+   "body_bytes": "53 8b d9 56 57 8d b3 20",
+   "first_insn": "push   ebx; mov    ebx,ecx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4C5FA0@@YAHZZ",
+   "name": "sub_4C5FA0",
+   "va": "0x4c5fa0",
+   "ref_count": 1,
+   "class_votes": {
+    "CEffectSystem": 1
+   },
+   "attribution": "static_member_candidate",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004c5fa0",
+    "provenance": "skip_functions.json#0x004c5fa0"
+   },
+   "decomp_present": false,
+   "body_bytes": "8b d1 53 81 ba 1c 80 01",
+   "first_insn": "mov    edx,ecx; push   ebx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4C60E0@@YAHZZ",
+   "name": "sub_4C60E0",
+   "va": "0x4c60e0",
+   "ref_count": 1,
+   "class_votes": {},
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004c60e0",
+    "provenance": "skip_functions.json#0x004c60e0"
+   },
+   "decomp_present": false,
+   "body_bytes": "53 55 8b 6c 24 0c 8b c1",
+   "first_insn": "push   ebx; push   ebp",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4C90C0@@YAHZZ",
+   "name": "sub_4C90C0",
+   "va": "0x4c90c0",
+   "ref_count": 1,
+   "class_votes": {},
+   "attribution": "global_function",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004c90c0",
+    "provenance": "skip_functions.json#0x004c90c0"
+   },
+   "decomp_present": false,
+   "body_bytes": "83 ec 64 55 56 8b f1 57",
+   "first_insn": "sub    esp,0x64; push   ebp",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4C9320@@YAHZZ",
+   "name": "sub_4C9320",
+   "va": "0x4c9320",
+   "ref_count": 1,
+   "class_votes": {
+    "CEffgbParticle": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004c9320",
+    "provenance": "skip_functions.json#0x004c9320"
+   },
+   "decomp_present": false,
+   "body_bytes": "53 8b d9 55 56 8b 4b 20",
+   "first_insn": "",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4CAB30@@YAHZZ",
+   "name": "sub_4CAB30",
+   "va": "0x4cab30",
+   "ref_count": 1,
+   "class_votes": {
+    "CEffGrid": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004cab30",
+    "provenance": "skip_functions.json#0x004cab30"
+   },
+   "decomp_present": false,
+   "body_bytes": "83 ec 08 53 55 8b 6c 24",
+   "first_insn": "sub    esp,0x8; push   ebx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4CABE0@@YAHZZ",
+   "name": "sub_4CABE0",
+   "va": "0x4cabe0",
+   "ref_count": 1,
+   "class_votes": {
+    "CEffGrid": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004cabe0",
+    "provenance": "skip_functions.json#0x004cabe0"
+   },
+   "decomp_present": false,
+   "body_bytes": "81 ec 00 08 00 00 56 8b",
+   "first_insn": "sub    esp,0x800; push   esi",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4CAC70@@YAHZZ",
+   "name": "sub_4CAC70",
+   "va": "0x4cac70",
+   "ref_count": 1,
+   "class_votes": {
+    "CEffGrid": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004cac70",
+    "provenance": "skip_functions.json#0x004cac70"
+   },
+   "decomp_present": false,
+   "body_bytes": "83 ec 08 8b 41 70 8b 51",
+   "first_insn": "sub    esp,0x8; mov    eax,DWORD PTR [ecx+0x70]",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4CAD10@@YAHZZ",
+   "name": "sub_4CAD10",
+   "va": "0x4cad10",
+   "ref_count": 1,
+   "class_votes": {
+    "CEffCylinder": 1
+   },
+   "attribution": "global_function",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004cad10",
+    "provenance": "skip_functions.json#0x004cad10"
+   },
+   "decomp_present": false,
+   "body_bytes": "83 ec 08 8b 41 74 53 55",
+   "first_insn": "sub    esp,0x8; mov    eax,DWORD PTR [ecx+0x74]",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4CB000@@YAHZZ",
+   "name": "sub_4CB000",
+   "va": "0x4cb000",
+   "ref_count": 1,
+   "class_votes": {
+    "CEffCylinder": 1
+   },
+   "attribution": "global_function",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004cb000",
+    "provenance": "skip_functions.json#0x004cb000"
+   },
+   "decomp_present": false,
+   "body_bytes": "83 ec 08 8b 41 74 53 57",
+   "first_insn": "sub    esp,0x8; mov    eax,DWORD PTR [ecx+0x74]",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4CB0C0@@YAHZZ",
+   "name": "sub_4CB0C0",
+   "va": "0x4cb0c0",
+   "ref_count": 1,
+   "class_votes": {
+    "CEffCylinder": 1
+   },
+   "attribution": "global_function",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004cb0c0",
+    "provenance": "skip_functions.json#0x004cb0c0"
+   },
+   "decomp_present": false,
+   "body_bytes": "51 8b 41 74 53 57 33 ff",
+   "first_insn": "push   ecx; mov    eax,DWORD PTR [ecx+0x74]",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4CB130@@YAHZZ",
+   "name": "sub_4CB130",
+   "va": "0x4cb130",
+   "ref_count": 1,
+   "class_votes": {
+    "CEffGrid": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004cb130",
+    "provenance": "skip_functions.json#0x004cb130"
+   },
+   "decomp_present": false,
+   "body_bytes": "53 8b d9 55 56 8b 4b 20",
+   "first_insn": "push   ebx; mov    ebx,ecx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4CCC60@@YAHZZ",
+   "name": "sub_4CCC60",
+   "va": "0x4ccc60",
+   "ref_count": 1,
+   "class_votes": {
+    "CEffMeteor": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004ccc60",
+    "provenance": "skip_functions.json#0x004ccc60"
+   },
+   "decomp_present": false,
+   "body_bytes": "83 ec 08 53 55 8b 6c 24",
+   "first_insn": "sub    esp,0x8; push   ebx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4CCD10@@YAHZZ",
+   "name": "sub_4CCD10",
+   "va": "0x4ccd10",
+   "ref_count": 1,
+   "class_votes": {
+    "CEffMeteor": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004ccd10",
+    "provenance": "skip_functions.json#0x004ccd10"
+   },
+   "decomp_present": false,
+   "body_bytes": "81 ec 00 08 00 00 56 8b",
+   "first_insn": "sub    esp,0x800; push   esi",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4CCDA0@@YAHZZ",
+   "name": "sub_4CCDA0",
+   "va": "0x4ccda0",
+   "ref_count": 1,
+   "class_votes": {},
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004ccda0",
+    "provenance": "skip_functions.json#0x004ccda0"
+   },
+   "decomp_present": false,
+   "body_bytes": "83 ec 10 53 56 8b f1 33",
+   "first_insn": "sub    esp,0x10; push   ebx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4CD340@@YAHZZ",
+   "name": "sub_4CD340",
+   "va": "0x4cd340",
+   "ref_count": 1,
+   "class_votes": {
+    "CEffMgr": 1
+   },
+   "attribution": "static_member_candidate",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004cd340",
+    "provenance": "skip_functions.json#0x004cd340"
+   },
+   "decomp_present": false,
+   "body_bytes": "8b 41 18 56 8b 50 1c 89",
+   "first_insn": "mov    eax,DWORD PTR [ecx+0x18]; push   esi",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4CD3A0@@YAHZZ",
+   "name": "sub_4CD3A0",
+   "va": "0x4cd3a0",
+   "ref_count": 1,
+   "class_votes": {},
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004cd3a0",
+    "provenance": "skip_functions.json#0x004cd3a0"
+   },
+   "decomp_present": false,
+   "body_bytes": "8b 41 14 33 c9 3b c1 74",
+   "first_insn": "mov    eax,DWORD PTR [ecx+0x14]; xor    ecx,ecx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4CD3D0@@YAHZZ",
+   "name": "sub_4CD3D0",
+   "va": "0x4cd3d0",
+   "ref_count": 1,
+   "class_votes": {
+    "CEffMeteor": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004cd3d0",
+    "provenance": "skip_functions.json#0x004cd3d0"
+   },
+   "decomp_present": false,
+   "body_bytes": "83 ec 08 8b 54 24 0c 8b",
+   "first_insn": "sub    esp,0x8; mov    edx,DWORD PTR [esp+0xc]",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4CD500@@YAHZZ",
+   "name": "sub_4CD500",
+   "va": "0x4cd500",
+   "ref_count": 1,
+   "class_votes": {
+    "CEffMeteor": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004cd500",
+    "provenance": "skip_functions.json#0x004cd500"
+   },
+   "decomp_present": false,
+   "body_bytes": "83 ec 78 55 56 57 8b f9",
+   "first_insn": "sub    esp,0x78; push   ebp",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4CE030@@YAHZZ",
+   "name": "sub_4CE030",
+   "va": "0x4ce030",
+   "ref_count": 1,
+   "class_votes": {
+    "CCBUICtrl": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004ce030",
+    "provenance": "skip_functions.json#0x004ce030"
+   },
+   "decomp_present": false,
+   "body_bytes": "56 8b 74 24 08 8b 06 50",
+   "first_insn": "push   esi; mov    esi,DWORD PTR [esp+0x8]",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4CE7F0@@YAHZZ",
+   "name": "sub_4CE7F0",
+   "va": "0x4ce7f0",
+   "ref_count": 1,
+   "class_votes": {
+    "CCBStageCam": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004ce7f0",
+    "provenance": "skip_functions.json#0x004ce7f0"
+   },
+   "decomp_present": false,
+   "body_bytes": "8b 44 24 04 55 8b c8 c1",
+   "first_insn": "mov    eax,DWORD PTR [esp+0x4]; push   ebp",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4CE8A0@@YAHZZ",
+   "name": "sub_4CE8A0",
+   "va": "0x4ce8a0",
+   "ref_count": 1,
+   "class_votes": {
+    "CCBStageCam": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004ce8a0",
+    "provenance": "skip_functions.json#0x004ce8a0"
+   },
+   "decomp_present": false,
+   "body_bytes": "8b 44 24 04 57 8b c8 c1",
+   "first_insn": "mov    eax,DWORD PTR [esp+0x4]; push   edi",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4CE970@@YAHZZ",
+   "name": "sub_4CE970",
+   "va": "0x4ce970",
+   "ref_count": 1,
+   "class_votes": {
+    "CCBStageCam": 2
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004ce970",
+    "provenance": "skip_functions.json#0x004ce970"
+   },
+   "decomp_present": false,
+   "body_bytes": "8b 4c 24 04 81 ec e0 03",
+   "first_insn": "mov    ecx,DWORD PTR [esp+0x4]; sub    esp,0x3e0",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4CEA40@@YAHZZ",
+   "name": "sub_4CEA40",
+   "va": "0x4cea40",
+   "ref_count": 1,
+   "class_votes": {
+    "CCBStageCam": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004cea40",
+    "provenance": "skip_functions.json#0x004cea40"
+   },
+   "decomp_present": false,
+   "body_bytes": "8b 54 24 0c 56 8b 74 24",
+   "first_insn": "mov    edx,DWORD PTR [esp+0xc]; push   esi",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4D1FD0@@YAHZZ",
+   "name": "sub_4D1FD0",
+   "va": "0x4d1fd0",
+   "ref_count": 1,
+   "class_votes": {
+    "CEffQuad": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004d1fd0",
+    "provenance": "skip_functions.json#0x004d1fd0"
+   },
+   "decomp_present": false,
+   "body_bytes": "83 ec 08 53 55 8b 6c 24",
+   "first_insn": "sub    esp,0x8; push   ebx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4D3010@@YAHZZ",
+   "name": "sub_4D3010",
+   "va": "0x4d3010",
+   "ref_count": 1,
+   "class_votes": {
+    "CEffQuad": 2
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004d3010",
+    "provenance": "skip_functions.json#0x004d3010"
+   },
+   "decomp_present": false,
+   "body_bytes": "53 8b d9 55 56 8b 4b 20",
+   "first_insn": "",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4D35E0@@YAHZZ",
+   "name": "sub_4D35E0",
+   "va": "0x4d35e0",
+   "ref_count": 1,
+   "class_votes": {},
+   "attribution": "global_function",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004d35e0",
+    "provenance": "skip_functions.json#0x004d35e0"
+   },
+   "decomp_present": false,
+   "body_bytes": "8b 41 1c 56 8d 14 c0 8d",
+   "first_insn": "mov    eax,DWORD PTR [ecx+0x1c]; push   esi",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4D36C0@@YAHZZ",
+   "name": "sub_4D36C0",
+   "va": "0x4d36c0",
+   "ref_count": 1,
+   "class_votes": {
+    "CEffQuake": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004d36c0",
+    "provenance": "skip_functions.json#0x004d36c0"
+   },
+   "decomp_present": false,
+   "body_bytes": "53 8b d9 55 56 8b 4b 20",
+   "first_insn": "",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4D48B0@@YAHZZ",
+   "name": "sub_4D48B0",
+   "va": "0x4d48b0",
+   "ref_count": 1,
+   "class_votes": {
+    "CEffShock": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004d48b0",
+    "provenance": "skip_functions.json#0x004d48b0"
+   },
+   "decomp_present": false,
+   "body_bytes": "83 ec 10 d9 81 a0 10 00",
+   "first_insn": "sub    esp,0x10; fld    DWORD PTR [ecx+0x10a0]",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4D4AB0@@YAHZZ",
+   "name": "sub_4D4AB0",
+   "va": "0x4d4ab0",
+   "ref_count": 1,
+   "class_votes": {
+    "CEffShock": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004d4ab0",
+    "provenance": "skip_functions.json#0x004d4ab0"
+   },
+   "decomp_present": false,
+   "body_bytes": "81 ec 00 08 00 00 56 8b",
+   "first_insn": "sub    esp,0x800; push   esi",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_4D5A00@@YAHZZ",
+   "name": "sub_4D5A00",
+   "va": "0x4d5a00",
+   "ref_count": 1,
+   "class_votes": {
+    "CEffMgr": 1
+   },
+   "attribution": "static_member_candidate",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x004d5a00",
+    "provenance": "skip_functions.json#0x004d5a00"
+   },
+   "decomp_present": false,
+   "body_bytes": "56 33 d2 8b c2 be 08 00",
+   "first_insn": "push   esi; xor    edx,edx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_5057B0@@YAHZZ",
+   "name": "sub_5057B0",
+   "va": "0x5057b0",
+   "ref_count": 1,
+   "class_votes": {
+    "CCBStageCam": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x005057b0",
+    "provenance": "skip_functions.json#0x005057b0"
+   },
+   "decomp_present": false,
+   "body_bytes": "53 56 57 8b 7c 24 10 8b",
+   "first_insn": "push   ebx; push   esi",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_508460@@YAHZZ",
+   "name": "sub_508460",
+   "va": "0x508460",
+   "ref_count": 1,
+   "class_votes": {
+    "CCBStage": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x00508460",
+    "provenance": "skip_functions.json#0x00508460"
+   },
+   "decomp_present": false,
+   "body_bytes": "6a ff 68 fc 6d 56 00 64",
+   "first_insn": "push   0xffffffff; push   0x566dfc",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_511E20@@YAHZZ",
+   "name": "sub_511E20",
+   "va": "0x511e20",
+   "ref_count": 1,
+   "class_votes": {
+    "CCBStageScene": 1
+   },
+   "attribution": "global_function",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x00511e20",
+    "provenance": "skip_functions.json#0x00511e20"
+   },
+   "decomp_present": false,
+   "body_bytes": "53 8b d9 56 57 8d 73 10",
+   "first_insn": "push   ebx; mov    ebx,ecx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_515C90@@YAHZZ",
+   "name": "sub_515C90",
+   "va": "0x515c90",
+   "ref_count": 1,
+   "class_votes": {
+    "CCBSystem": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x00515c90",
+    "provenance": "skip_functions.json#0x00515c90"
+   },
+   "decomp_present": false,
+   "body_bytes": "8b 54 24 04 53 8b 5c 24",
+   "first_insn": "mov    edx,DWORD PTR [esp+0x4]; push   ebx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_516170@@YAHZZ",
+   "name": "sub_516170",
+   "va": "0x516170",
+   "ref_count": 1,
+   "class_votes": {
+    "CCBUI": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x00516170",
+    "provenance": "skip_functions.json#0x00516170"
+   },
+   "decomp_present": false,
+   "body_bytes": "8b d1 53 56 57 33 f6 b9",
+   "first_insn": "mov    edx,ecx; push   ebx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_5163D0@@YAHZZ",
+   "name": "sub_5163D0",
+   "va": "0x5163d0",
+   "ref_count": 1,
+   "class_votes": {
+    "CCBSystem": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x005163d0",
+    "provenance": "skip_functions.json#0x005163d0"
+   },
+   "decomp_present": false,
+   "body_bytes": "53 56 8b f1 57 33 c9 33",
+   "first_insn": "push   ebx; push   esi",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_519180@@YAHZZ",
+   "name": "sub_519180",
+   "va": "0x519180",
+   "ref_count": 1,
+   "class_votes": {
+    "CCBUI": 1
+   },
+   "attribution": "static_member_candidate",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x00519180",
+    "provenance": "skip_functions.json#0x00519180"
+   },
+   "decomp_present": false,
+   "body_bytes": "53 55 56 8b f1 33 c0 33",
+   "first_insn": "push   ebx; push   ebp",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_51D5C0@@YAHZZ",
+   "name": "sub_51D5C0",
+   "va": "0x51d5c0",
+   "ref_count": 1,
+   "class_votes": {
+    "CCBSystem": 1
+   },
+   "attribution": "global_function",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x0051d5c0",
+    "provenance": "skip_functions.json#0x0051d5c0"
+   },
+   "decomp_present": false,
+   "body_bytes": "a1 ac 05 57 00 56 50 68",
+   "first_insn": "mov    eax,ds:0x5705ac; push   esi",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_523CD0@@YAHZZ",
+   "name": "sub_523CD0",
+   "va": "0x523cd0",
+   "ref_count": 1,
+   "class_votes": {
+    "UIGameFrm": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x00523cd0",
+    "provenance": "skip_functions.json#0x00523cd0"
+   },
+   "decomp_present": false,
+   "body_bytes": "56 8b f1 e8 d8 ff ff ff",
+   "first_insn": "push   esi; mov    esi,ecx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_523D20@@YAHZZ",
+   "name": "sub_523D20",
+   "va": "0x523d20",
+   "ref_count": 1,
+   "class_votes": {
+    "UIGameFrm": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x00523d20",
+    "provenance": "skip_functions.json#0x00523d20"
+   },
+   "decomp_present": false,
+   "body_bytes": "56 8b f1 e8 88 ff ff ff",
+   "first_insn": "push   esi; mov    esi,ecx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_523D70@@YAHZZ",
+   "name": "sub_523D70",
+   "va": "0x523d70",
+   "ref_count": 1,
+   "class_votes": {
+    "UIGameFrm": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x00523d70",
+    "provenance": "skip_functions.json#0x00523d70"
+   },
+   "decomp_present": false,
+   "body_bytes": "56 8b f1 e8 38 ff ff ff",
+   "first_insn": "push   esi; mov    esi,ecx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_523DC0@@YAHZZ",
+   "name": "sub_523DC0",
+   "va": "0x523dc0",
+   "ref_count": 1,
+   "class_votes": {
+    "UIGameFrm": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x00523dc0",
+    "provenance": "skip_functions.json#0x00523dc0"
+   },
+   "decomp_present": false,
+   "body_bytes": "56 8b f1 e8 e8 fe ff ff",
+   "first_insn": "push   esi; mov    esi,ecx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_523E10@@YAHZZ",
+   "name": "sub_523E10",
+   "va": "0x523e10",
+   "ref_count": 1,
+   "class_votes": {
+    "UIGameFrm": 1
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x00523e10",
+    "provenance": "skip_functions.json#0x00523e10"
+   },
+   "decomp_present": false,
+   "body_bytes": "56 8b f1 e8 98 fe ff ff",
+   "first_insn": "push   esi; mov    esi,ecx",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_53D1D0@@YAHZZ",
+   "name": "sub_53D1D0",
+   "va": "0x53d1d0",
+   "ref_count": 1,
+   "class_votes": {
+    "PAL3": 1
+   },
+   "attribution": "global_function",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x0053d1d0",
+    "provenance": "skip_functions.json#0x0053d1d0"
+   },
+   "decomp_present": false,
+   "body_bytes": "6a ff 6a 00 e8 c7 54 ef",
+   "first_insn": "push   0xffffffff; push   0x0",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_53D2F0@@YAHZZ",
+   "name": "sub_53D2F0",
+   "va": "0x53d2f0",
+   "ref_count": 1,
+   "class_votes": {
+    "PalScript": 1
+   },
+   "attribution": "global_function",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x0053d2f0",
+    "provenance": "skip_functions.json#0x0053d2f0"
+   },
+   "decomp_present": false,
+   "body_bytes": "56 8b 71 14 33 c0 57 85",
+   "first_insn": "push   esi; mov    esi,DWORD PTR [ecx+0x14]",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_53D460@@YAHZZ",
+   "name": "sub_53D460",
+   "va": "0x53d460",
+   "ref_count": 1,
+   "class_votes": {},
+   "attribution": "global_function",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x0053d460",
+    "provenance": "skip_functions.json#0x0053d460"
+   },
+   "decomp_present": false,
+   "body_bytes": "6a ff 68 cb 8d 56 00 64",
+   "first_insn": "push   0xffffffff; push   0x568dcb",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_53DAD0@@YAHZZ",
+   "name": "sub_53DAD0",
+   "va": "0x53dad0",
+   "ref_count": 1,
+   "class_votes": {},
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "entity_decisions.json",
+    "decision": "exclude",
+    "reason": "between_std_methods",
+    "basis": "skip_functions.json#0x0053dad0",
+    "provenance": "skip_functions.json#0x0053dad0"
+   },
+   "decomp_present": false,
+   "body_bytes": "8a 0d 58 3f 7b 01 b0 01",
+   "first_insn": "mov    cl,BYTE PTR ds:0x17b3f58; mov    al,0x1",
+   "classification": "plan_excluded",
+   "root_reason": "between_std_methods",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 1,
+   "impact_note": "若导出并生成符号可消 1 条 unresolved"
+  },
+  {
+   "symbol": "?sub_53F570@@YAHZZ",
+   "name": "sub_53F570",
+   "va": "0x53f570",
+   "ref_count": 1,
+   "class_votes": {},
+   "attribution": "global_function",
+   "identity_exact": null,
+   "identity_interval": {
+    "va": "0x0053f560",
+    "size": 89,
+    "class": "TextureLib",
+    "kind": "method"
+   },
+   "plan": null,
+   "decomp_present": false,
+   "body_bytes": "68 80 f5 53 00 e8 c7 3a",
+   "first_insn": "push   0x53f580; call   0x553041",
+   "classification": "not_in_identity",
+   "root_reason": "not_in_identity",
+   "export_gate": "export_full.py:646-654 仅 idautils.Functions 的 func_t",
+   "fix": "不应作为独立函数导出：位于 0x53F560(TextureLib method,size89) 内；核对调用方 .obj reloc，改指向真实函数入口 0x53F560 或标为 handler，单独建 func_t 后才可导出",
+   "impact": 0,
+   "impact_note": "不导出/保持外部，预期 0"
+  },
+  {
+   "symbol": "?sub_541470@@YAHZZ",
+   "name": "sub_541470",
+   "va": "0x541470",
+   "ref_count": 1,
+   "class_votes": {
+    "UIQuadManager": 1
+   },
+   "attribution": "global_function",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "external_exclusions.json",
+    "decision": "exclude",
+    "reason": "crt_runtime",
+    "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
+    "provenance": "skip_functions.json#0x00541470"
+   },
+   "decomp_present": false,
+   "body_bytes": "8b c1 33 c9 8d 50 10 c7",
+   "first_insn": "mov    eax,ecx; xor    ecx,ecx",
+   "classification": "plan_excluded",
+   "root_reason": "crt_runtime",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 0,
+   "impact_note": "不导出/保持外部，预期 0"
+  },
+  {
+   "symbol": "?sub_5427A5@@YAHZZ",
+   "name": "sub_5427A5",
+   "va": "0x5427a5",
+   "ref_count": 1,
+   "class_votes": {
+    "RenderTarget": 2
+   },
+   "attribution": "class_member",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "external_exclusions.json",
+    "decision": "exclude",
+    "reason": "crt_runtime",
+    "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
+    "provenance": "skip_functions.json#0x005427a5"
+   },
+   "decomp_present": false,
+   "body_bytes": "ff 25 ac 90 60 00 55 8b",
+   "first_insn": "jmp    DWORD PTR ds:0x6090ac; push   ebp",
+   "classification": "plan_excluded",
+   "root_reason": "crt_runtime",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 0,
+   "impact_note": "不导出/保持外部，预期 0"
+  },
+  {
+   "symbol": "?sub_543C42@@YAHZZ",
+   "name": "sub_543C42",
+   "va": "0x543c42",
+   "ref_count": 1,
+   "class_votes": {
+    "RenderTarget": 1
+   },
+   "attribution": "static_member_candidate",
+   "identity_exact": null,
+   "identity_interval": null,
+   "plan": {
+    "file": "external_exclusions.json",
+    "decision": "exclude",
+    "reason": "crt_runtime",
+    "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
+    "provenance": "skip_functions.json#0x00543c42"
+   },
+   "decomp_present": false,
+   "body_bytes": "ff 25 50 91 60 00 55 8b",
+   "first_insn": "jmp    DWORD PTR ds:0x609150; push   ebp",
+   "classification": "plan_excluded",
+   "root_reason": "crt_runtime",
+   "export_gate": "export_full.py:649 if ea in skip_addrs: continue",
+   "fix": "如确为游戏逻辑：补 functions/identity 条目并把 skip_functions 决策从 exclude 改为 include，重跑 export；否则保持非导出（不消耗链接符号）",
+   "impact": 0,
+   "impact_note": "不导出/保持外部，预期 0"
+  }
+ ]
+}

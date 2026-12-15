@@ -1,0 +1,67 @@
+{
+  "task": "#768",
+  "generated_at": "2026-12-15T00:57:00+08:00",
+  "conclusion": "comp_hex is reproducible only while the ephemeral /tmp/pal3_probe objects survive; probe_compile deletes the whole directory at exit, and s4_diff_detail carries no build manifest.",
+  "producer_chain": [
+    {"file": "pipeline/cli.py", "line": 755, "fact": "match invokes pipeline/compare_pal3.py"},
+    {"file": "pipeline/compare_pal3.py", "line": 538, "fact": "compare creates pc.OBJ_DIR"},
+    {"file": "pipeline/compare_pal3.py", "line": 563, "fact": "unit obj is pc.OBJ_DIR/s4_<md5(unit)[:8]>.obj"},
+    {"file": "pipeline/compare_pal3.py", "line": 805, "fact": "partial row stores obj path"},
+    {"file": "pipeline/compare_pal3.py", "line": 812, "fact": "comp_hex = compiled[:256].hex()"},
+    {"file": "pipeline/compare_pal3.py", "line": 1040, "fact": "s4_diff_detail header has generated_by/flags/l1/partial only; no build_id/idb_sha/tree_sha/obj_sha"},
+    {"file": "pipeline/probe_compile.py", "line": 40, "fact": "OBJ_DIR = /tmp/pal3_probe on Linux"},
+    {"file": "pipeline/probe_compile.py", "line": 115, "fact": "probe obj path = OBJ_DIR/<tag>_<md5(unit)[:10]>.obj"},
+    {"file": "pipeline/probe_compile.py", "line": 282, "fact": "probe_compile.main() runs shutil.rmtree(OBJ_DIR, ignore_errors=True) unconditionally"},
+    {"file": "pipeline/compare_pal3.py", "line": 894, "fact": "no cleanup of OBJ_DIR in compare; objects survive until next probe or /tmp cleanup"}
+  ],
+  "measurement": {
+    "s4_diff_detail": "data/status/s4_diff_detail.json",
+    "s4_diff_detail_mtime": "2026-12-15T00:52:41+08:00",
+    "partial_rows": 2697,
+    "obj_dir": "/tmp/pal3_probe",
+    "obj_dir_mtime": "2026-12-15T00:52:40+08:00",
+    "obj_count": 214,
+    "obj_bytes": 3029090,
+    "build_cmake": {
+      "glob": "build/pal3/CMakeFiles/PAL3.dir/src/*.obj",
+      "obj_count": 255,
+      "sample_rows": 200,
+      "sample_obj_present": 63,
+      "sample_obj_absent": 137,
+      "sample_hit": 0,
+      "sample_miss": 63,
+      "note": "CMake full build is not the match probe build; a stored obj from another build does not make comp_hex reproducible"
+    },
+    "sample_rows": 200,
+    "sample_hit": 200,
+    "sample_miss": 0,
+    "sample_nofile": 0,
+    "note": "200/200 because s4 and /tmp/pal3_probe belong to the same latest match; next probe removes them"
+  },
+  "root_causes": [
+    "ephemeral_obj_dir: /tmp/pal3_probe is outside the repo and not versioned",
+    "probe_cleanup: probe_compile.py:282 rmtree deletes the shared OBJ_DIR after every probe",
+    "missing_manifest: s4_diff_detail records obj path + comp_hex but no obj_sha256/build_id/idb_sha/tree_sha",
+    "overwrite: same s4_<hash>.obj path is overwritten by a later match, breaking old comp_hex correspondence"
+  ],
+  "retention_design": {
+    "obj_dir": "data/status/match_objs/<build_id>/",
+    "manifest": "data/status/match_objs/<build_id>/manifest.json",
+    "build_id": "sha256(sorted(unit -> obj_sha256))[:16] or sha256(HEAD_tree + IDB_sha + flags + generated_at)[:16]",
+    "manifest_fields": ["build_id", "generated_at", "git_head", "tree_sha256", "idb_sha256", "flags", "obj_dir", "units"],
+    "units_fields": ["unit", "obj", "obj_sha256", "obj_mtime", "comp_hex_sha256"],
+    "s4_detail_header_add": ["build_id", "manifest_path", "obj_dir"],
+    "s4_detail_row_add": ["obj_sha256", "comp_hex_sha256"],
+    "probe_policy": "probe cleans only /tmp/pal3_probe; match cache is never deleted by probe",
+    "retention": "keep last 5 builds, LRU by generated_at, log deletions",
+    "no_code_change": true
+  },
+  "storage_estimate": {
+    "measured_avg_obj_bytes": 14155,
+    "measured_214_objs_bytes": 3029090,
+    "estimated_231_objs_bytes": 3270000,
+    "estimated_231_objs_mib": 3.12,
+    "keep_5_builds_mib": 15.6,
+    "manifest_mib": 0.2
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "generated_at": "2026-12-15T02:02:11+08:00",
+  "repo_head": "ba22e7da3",
+  "task": "tsk_01M9TTWY6XW3JM1N7SE9RX",
+  "scope": "pipeline/ida/apply_annotations.py + pipeline/ida/export_full.py 的 IDB 写操作；只读源码审计，未运行 apply/export，未改 IDB",
+  "verified_baseline": {
+    "idb_path": "original/PAL3.exe.i64",
+    "idb_mtime": "2026-12-15T01:37:55+08:00",
+    "current_metrics": {
+      "s2_ok_total": "231/231",
+      "link_unresolved": 292,
+      "match_l1": 552
+    },
+    "old_ref": {
+      "path": "original/PAL3.exe.i64.old-ref.i64",
+      "mtime": "2026-11-25T23:21:12+08:00"
+    }
+  },
+  "summary": {
+    "write_sites": 12,
+    "reversibility_counts": {
+      "targeted_with_snapshot": 9,
+      "targeted_if_new": 2,
+      "targeted_with_composite_rollback": 1,
+      "irreversible_without_any_snapshot": 0
+    },
+    "highest_risk": [
+      "W01 clear_stale_function_names 全量扫描",
+      "W11 export_mangler_prepass 名为 export 实为写名",
+      "W04/W10 整型替换/raw item 快照不全即不可逆"
+    ]
+  },
+  "writes": [
+    {
+      "id": "W01",
+      "file": "pipeline/ida/apply_annotations.py",
+      "function": "apply_annotations [0]/[10]",
+      "lines": "2672, 4250, 4281",
+      "api": "ida_name.set_name(ea, \"\", SN_NOWARN)",
+      "object": "函数名（全表扫描 0x401000..0x560000，凡不在 annotations/plan 中的非 sub_ 函数）",
+      "reversible": "targeted_with_snapshot",
+      "rollback": "对每个被清地址用事前快照 old_name 执行 ida_name.set_name(ea, old_name, SN_NOWARN|SN_FORCE)。不能只重跑 apply：apply 以当前注解为唯一真值，旧名字不在注解中就会永久丢失。",
+      "verify": "ida_name.get_name(ea) 与事前快照逐地址比较",
+      "risk": "high：全量扫描会清掉 11-25..12-14 期间新命名但尚未进注解的地址；本卡严禁在无备份 IDB 上执行"
+    },
+    {
+      "id": "W02",
+      "file": "pipeline/ida/apply_annotations.py",
+      "function": "apply_annotations [1]/plan skip",
+      "lines": "2686, 2694, 2765",
+      "api": "ida_funcs.add_func(ea[, end])",
+      "object": "函数边界（缺失函数时创建）",
+      "reversible": "targeted_if_new",
+      "rollback": "仅对本次新增的地址执行 ida_funcs.del_func(ea)；若该地址原本已有函数，不要 del（会丢边界/注释/lvar 关联）。",
+      "verify": "ida_funcs.get_func(ea) 存在性 + 原 start/end",
+      "risk": "medium：对原本不存在的地址补边界通常无害；对已有函数重加会改边界"
+    },
+    {
+      "id": "W03",
+      "file": "pipeline/ida/apply_annotations.py",
+      "function": "apply_annotations [1]/[11]/skip names",
+      "lines": "2707, 2728, 2738, 2766, 3571, 3991, 4282",
+      "api": "ida_name.set_name(..., SN_NOWARN|SN_FORCE)",
+      "object": "函数/数据项名字（VC6 mangled 或可读名）",
+      "reversible": "targeted_with_snapshot",
+      "rollback": "快照 old_name；set_name(ea, old_name, SN_NOWARN|SN_FORCE)。mangled 名可直接还原；若 old_name 为空，不得再用空名覆盖，应保留当前名并标记 unresolved。",
+      "verify": "get_name(ea) 与快照一致",
+      "risk": "low：单点可逆，但依赖快照"
+    },
+    {
+      "id": "W04",
+      "file": "pipeline/ida/apply_annotations.py",
+      "function": "create_fixed_struct/_create_nested_recursive",
+      "lines": "893, 1219, 1350, 1407, 2306, 2852, 2897, 3246, 3253, 3287",
+      "api": "tinfo_t.set_named_type(til, name, NTF_REPLACE)",
+      "object": "TIL 中的 UDT/枚举定义（结构体成员、基类、大小、方法表）；UDT 成员增删也走整型替换，无逐成员 API",
+      "reversible": "targeted_with_snapshot",
+      "rollback": "事前 tinfo_t.get_named_type(til,name) 保存 old_tif；回退时 old_tif.set_named_type(til,name,NTF_REPLACE)；若名字原本不存在，ida_typeinf.del_named_type(til,name,NTF_TYPE)。逐成员增删没有独立 API，只能整型替换。",
+      "verify": "tinfo_t.get_named_type + get_size + get_udt_nmembers + get_methods 与快照一致",
+      "risk": "high：NTF_REPLACE 是覆盖写，旧定义无版本号；删类型可能使引用它的函数/数据类型悬空"
+    },
+    {
+      "id": "W05",
+      "file": "pipeline/ida/apply_annotations.py",
+      "function": "create_fixed_struct",
+      "lines": "1415",
+      "api": "tinfo_t.set_methods(method_udms)",
+      "object": "UDT 方法表（仅 TIL 元数据），不写函数名、不写 func_t 边界",
+      "reversible": "targeted_with_composite_rollback",
+      "rollback": "保存 old_methods；回退 tif.set_methods(old_methods); set_named_type(NTF_REPLACE)；再按 W03 把函数名回旧名；若 Hex-Rays 仍缓存成员帧，按 W02 del_func/add_func。单独 set_methods([]) 不是成员撤销。",
+      "verify": "get_methods() 长度/地址/签名逐项比较；同时用 get_func_name 核函数名",
+      "risk": "high：只调 set_methods([]) 不会去成员/改函数名，见 pitfall A"
+    },
+    {
+      "id": "W06",
+      "file": "pipeline/ida/apply_annotations.py",
+      "function": "apply_annotations [5] vtable",
+      "lines": "3441",
+      "api": "idc.SetType(vt_addr, \"vtbl_<addr> x;\")",
+      "object": "vtable 数据地址的类型/尺寸",
+      "reversible": "targeted_with_snapshot",
+      "rollback": "快照 idc.get_type(ea)；回退 idc.SetType(ea, old_type)；若原无 item，需先 del_items 再恢复旧 type，不能只 SetType。",
+      "verify": "idc.get_type(ea) + ida_bytes.get_item_size(ea)",
+      "risk": "medium：数据型 SetType 会创建/调整 item，旧 item 未必自动恢复"
+    },
+    {
+      "id": "W07",
+      "file": "pipeline/ida/apply_annotations.py",
+      "function": "apply_annotations [2]/[6]/[9]",
+      "lines": "3578, 3886, 3889, 3893, 4039, 4043",
+      "api": "idc.SetType(addr, type_str)",
+      "object": "全局数据/函数签名之外的 item 类型（含数组/结构体/指针）",
+      "reversible": "targeted_with_snapshot",
+      "rollback": "快照 idc.get_type(addr) 与 item size/flags；回退 SetType 旧串；若新 SetType 创建了 item 而原地址为空，使用 ida_bytes.del_items(addr, DELIT_SIMPLE, size) 后再恢复。",
+      "verify": "get_type + item head/size + xrefs",
+      "risk": "high：数据型 SetType 带创建语义，不只是元数据"
+    },
+    {
+      "id": "W08",
+      "file": "pipeline/ida/apply_annotations.py",
+      "function": "apply enums",
+      "lines": "2925, 2932, 3290, 3401",
+      "api": "idc.add_enum / idc.add_enum_member / tinfo_t.create_enum",
+      "object": "枚举类型与成员",
+      "reversible": "targeted_with_snapshot",
+      "rollback": "快照 enum id 与全部 (name,value)；回退用 idc.del_enum(eid) 后按旧值重建，或 tinfo 旧定义 set_named_type。",
+      "verify": "idc.get_enum(name) + get_enum_size + 逐成员值",
+      "risk": "medium：删除枚举不会自动修复已引用它的数据"
+    },
+    {
+      "id": "W09",
+      "file": "pipeline/ida/apply_annotations.py",
+      "function": "apply lvars / save",
+      "lines": "4140, 4238, 4365, 4394",
+      "api": "ida_hexrays.restore_user_lvar_settings(lvinf,ea); ida_hexrays.save_user_lvar_settings(ea,lvinf); idc.save_database; ida_loader.save_database(None,0)",
+      "object": "Hex-Rays 用户局部变量类型设置（可按函数快照/回写，非整库专用）",
+      "reversible": "targeted_with_snapshot",
+      "rollback": "快照 lvinf: `lvinf=ida_hexrays.lvar_uservec_t(); ida_hexrays.restore_user_lvar_settings(lvinf,ea)`；回退 `ida_hexrays.save_user_lvar_settings(ea,lvinf)` 后 `ida_loader.save_database(None,0)`。注意 API 顺序：restore(lvinf,ea)、save(ea,lvinf)。",
+      "verify": "重新 decompile 同函数核对局部变量类型；lvar_uservec_t 逐项比较",
+      "risk": "medium：需按函数快照；save_database 只是持久化，不是回退手段"
+    },
+    {
+      "id": "W10",
+      "file": "pipeline/ida/apply_annotations.py",
+      "function": "_apply_literal_pool_types",
+      "lines": "4341, 4354, 4358",
+      "api": "ida_typeinf.apply_tinfo; ida_bytes.create_strlit; ida_bytes.clr_flags(FF_STRLIT)",
+      "object": "literal_pool 的字符串字面量 item 与类型",
+      "reversible": "targeted_with_snapshot",
+      "rollback": "快照原字节/原 item flags/size；回退 create_strlit 时需 ida_bytes.del_items(ea, DELIT_SIMPLE, size) 后恢复 raw bytes；类型用旧 tinfo/SetType。",
+      "verify": "get_bytes + get_item_size + get_type + 字符串内容",
+      "risk": "high：create_strlit 改 item 形态，误删会丢原字节"
+    },
+    {
+      "id": "W11",
+      "file": "pipeline/ida/export_full.py",
+      "function": "export_all pre-pass",
+      "lines": "608-612",
+      "api": "ida_name.set_name(ea, \"\", SN_NOWARN); ida_name.set_name(ea, mangled, SN_NOWARN|SN_FORCE)",
+      "object": "函数名（类方法 mangled）",
+      "reversible": "targeted_with_snapshot",
+      "rollback": "快照所有目标地址 old_name 后再跑；回退逐地址 set_name(SN_FORCE)。",
+      "verify": "function_identity/ get_name 逐地址比较；不能以 export 输出反推旧名",
+      "risk": "high：文件头自述“no modifications to IDB”与实际不符；export-only 不是只读"
+    },
+    {
+      "id": "W12",
+      "file": "pipeline/ida/export_full.py",
+      "function": "export recovery",
+      "lines": "677, 679, 686",
+      "api": "ida_ua.create_insn(ea); ida_funcs.add_func(ea[,end])",
+      "object": "函数边界（缺失函数时创建）",
+      "reversible": "targeted_if_new",
+      "rollback": "仅删除本次新增地址的函数：ida_funcs.del_func(ea)；不要对原有函数调用 del",
+      "verify": "get_func(ea) 存在性 + start/end",
+      "risk": "medium：export 阶段也会写 IDB；恢复旧 IDB 不等于恢复注解"
+    }
+  ],
+  "two_pitfalls": [
+    {
+      "id": "A",
+      "name": "set_methods 不是成员隶属开关",
+      "claim": "set_methods(空) 后 0x434760 的 get_func_name 仍是 Class::sub_434760；必须同时 set_name(..., SN_FORCE)，必要时 del_func/add_func 清 Hex-Rays 缓存。",
+      "mechanism": "apply_annotations.py:1415 只改 TIL UDT 的 method vector；函数名由 2728/2738 的 ida_name.set_name 写；func_t 边界由 add_func 写。三者是不同持久层。",
+      "evidence": [
+        "docs/audit/2026-12-14-sub-landing.md:124-126",
+        "docs/audit/2026-12-14-sub-landing.md:139",
+        "pipeline/ida/apply_annotations.py:1415"
+      ],
+      "consequence": "只改 set_methods 会让导出/反编译仍显示成员名，生成器继续把它当成员，形成“注解已删但 IDB 仍成员”的假回退。"
+    },
+    {
+      "id": "B",
+      "name": "整库回滚到 old-ref 会丢 11-25 之后新增的类型",
+      "claim": "用 original/PAL3.exe.i64.old-ref.i64（11-25）回滚后，CEffCamera/CEffMisc 等报 incomplete UDT shell，S2 216/231、unresolved 779、L1 443；当前为 231/292/552。",
+      "mechanism": "11-25 备份之后新增/重命名的 UDT、globals、函数类型没有版本迁移；旧 IDB 与当前 annotations/export 层不兼容。",
+      "evidence": [
+        "docs/audit/2026-12-14-sub-landing.md:125",
+        "docs/audit/2026-12-14-sub-landing.md:139",
+        "stat original/PAL3.exe.i64.old-ref.i64 = 2026-11-25T23:21:12+08:00"
+      ],
+      "consequence": "整库回滚只能作为最后手段，且必须同时回退 annotations 到同一版本；不能把它当“单点撤销”。"
+    }
+  ],
+  "minimal_rollback": [
+    {
+      "order": 0,
+      "step": "冻结并快照",
+      "command": "pgrep -af 'idat64|apply_annotations|export_full'; cp original/PAL3.exe.i64 /tmp/pal3_presurgery_$(date +%Y%m%d_%H%M%S).i64; sha256sum /tmp/pal3_presurgery_*.i64"
+    },
+    {
+      "order": 1,
+      "step": "目标快照",
+      "detail": "用 IDAPython 记录：get_name、get_func(start/end)、get_type、get_named_type、get_methods、enum 成员、lvar 设置；写入 /tmp/idb_snapshot_<task>.json"
+    },
+    {
+      "order": 2,
+      "step": "先撤销函数隶属",
+      "detail": "W03 set_name 回旧名 → W05 set_methods 回旧表 → 如 Hex-Rays 仍显示成员，W02 del_func/add_func 重建边界 → ida_hexrays.clear_cached_cfuncs()"
+    },
+    {
+      "order": 3,
+      "step": "再撤销类型",
+      "detail": "W04 旧 tinfo.set_named_type(NTF_REPLACE)；若新类型原本不存在则 del_named_type；W06/W07 回旧 SetType；W08 重建枚举；W10 恢复 raw bytes/item"
+    },
+    {
+      "order": 4,
+      "step": "最后整库",
+      "detail": "仅当目标级撤销失败，关闭 IDA，恢复 presurgery 备份；不要回滚 11-25 old-ref；不要只 git checkout annotations。W09 已可按函数 restore/save，无需整库。"
+    },
+    {
+      "order": 5,
+      "step": "验证",
+      "command": "python pipeline/cli.py check; probe_census S2; link_probe --check; match L1; 逐地址 get_func_name/get_type 对快照"
+    }
+  ],
+  "pre_surgery_checklist": [
+    "确认无并发 idat/apply/export/codegen（pgrep）",
+    "复制 IDB + sidecar（.i64/.id0/.id1/.nam/.til）并记录 sha256",
+    "快照：函数名、func 边界、UDT tinfo/methods、数据 item type/bytes、枚举成员、lvar 设置",
+    "先写注解再 apply；禁止先改注解后 checkout 当回退",
+    "每类写操作一次事务，逐次复核 get_func_name/get_type",
+    "回退顺序：名字 → methods → func 边界 → UDT/数据 → 整库；整库只作最后手段",
+    "回退后必须重新 apply/export，再跑 check/probe/link/match"
+  ],
+  "conclusion": [
+    "apply/export 是 IDB 写者；export-only 不是只读。",
+    "set_methods 只改 UDT 方法表，不撤销函数隶属/名字；必须 set_name/ del_func+add_func 配合。",
+    "整库回滚到 11-25 会丢 11-25 后的类型与名字，不能作为最小回退。",
+    "最小回退 = 事前 IDB 备份 + 目标级快照（name/tinfo/methods/type/lvar）；单点失败先目标级撤销，整库仅兜底。"
+  ],
+  "class_membership_model": {
+    "summary": "apply 没有独立的“class membership”写 API；函数隶属由名字（ida_name）、UDT methods（TIL）、func_t 边界（ida_funcs）三层共同呈现，必须复合回退。",
+    "layers": [
+      {
+        "layer": "function name",
+        "api": "ida_name.set_name",
+        "membership_effect": "显示“Class::X”/mangled 名，导出与生成器据此判归属",
+        "rollback": "W03 快照旧名"
+      },
+      {
+        "layer": "UDT method vector",
+        "api": "tinfo_t.set_methods",
+        "membership_effect": "给类型加/减方法条目；不改变函数名",
+        "rollback": "W05 快照旧 methods"
+      },
+      {
+        "layer": "function boundary",
+        "api": "ida_funcs.add_func/del_func",
+        "membership_effect": "提供/移除 func_t，Hex-Rays 才能反编译成员帧",
+        "rollback": "W02 仅删本次新增"
+      }
+    ],
+    "no_single_api": "没有 set_class_membership；set_methods([]) 只清 TIL 条目，不能清函数名/边界。"
+  }
+}

@@ -1,0 +1,1100 @@
+{
+ "task": "#766/#769",
+ "generated_at": "2026-12-15T01:25:00+08:00",
+ "population": "data/status/sub_unresolved_triage.json top20 (landing attribution=class_member first 20)",
+ "criteria": {
+  "member": "body reads ECX before overwrite AND call site sets ECX immediately before call",
+  "free": "body has no ECX read in first 40B; call site does not consume ECX as this",
+  "inconclusive": "only one side or conflicting/local ECX"
+ },
+ "counts": {
+  "total": 20,
+  "member_evidenced": 15,
+  "free_evidenced": 1,
+  "inconclusive": 4
+ },
+ "rows": [
+  {
+   "idx": 1,
+   "va": "0x4b6ca0",
+   "name": "sub_4B6CA0",
+   "class_current": "RenderTarget3",
+   "call_sites_total": 3,
+   "body_snippet": [
+    {
+     "addr": "0x004b6ca0",
+     "insn": "mov    DWORD PTR [ecx],0x56f36c",
+     "bytes": "c7 01 6c f3 56 00"
+    },
+    {
+     "addr": "0x004b6ca6",
+     "insn": "ret",
+     "bytes": "c3"
+    }
+   ],
+   "calls": [
+    {
+     "site": "0x411dcb",
+     "caller_class": "Role",
+     "ecx": "411dbb:\t8b ce                \tmov    ecx,esi",
+     "call": "411dcb:\te8 d0 4e 0a 00       \tcall   0x4b6ca0"
+    },
+    {
+     "site": "0x4239a4",
+     "caller_class": "gbLightObj",
+     "ecx": "423994:\t8b ce                \tmov    ecx,esi",
+     "call": "4239a4:\te8 f7 32 09 00       \tcall   0x4b6ca0"
+    }
+   ],
+   "verdict": "member_evidenced",
+   "confidence": "A",
+   "reason": "body [ecx] 立即写 vtable；2 个调用点都在 call 前 mov ecx,esi/ebx"
+  },
+  {
+   "idx": 2,
+   "va": "0x4202a0",
+   "name": "sub_4202A0",
+   "class_current": "RoleSystem",
+   "call_sites_total": 2,
+   "body_snippet": [
+    {
+     "addr": "0x004202a0",
+     "insn": "push   ebx",
+     "bytes": "53"
+    },
+    {
+     "addr": "0x004202a1",
+     "insn": "push   esi",
+     "bytes": "56"
+    },
+    {
+     "addr": "0x004202a2",
+     "insn": "mov    esi,ecx",
+     "bytes": "8b f1"
+    },
+    {
+     "addr": "0x004202a4",
+     "insn": "push   edi",
+     "bytes": "57"
+    },
+    {
+     "addr": "0x004202a5",
+     "insn": "mov    eax,DWORD PTR [esi]",
+     "bytes": "8b 06"
+    },
+    {
+     "addr": "0x004202a7",
+     "insn": "call   DWORD PTR [eax]",
+     "bytes": "ff 10"
+    }
+   ],
+   "calls": [
+    {
+     "site": "0x4207e1",
+     "caller_class": "RoleSystem",
+     "ecx": "4207de:\t8b ce                \tmov    ecx,esi",
+     "call": "4207e1:\te8 ba fa ff ff       \tcall   0x4202a0"
+    },
+    {
+     "site": "0x420959",
+     "caller_class": "RoleSystem",
+     "ecx": "42094f:\t8b cb                \tmov    ecx,ebx",
+     "call": "420959:\te8 42 f9 ff ff       \tcall   0x4202a0"
+    }
+   ],
+   "verdict": "member_evidenced",
+   "confidence": "A",
+   "reason": "body mov esi,ecx；2 个调用点 mov ecx,esi/ebx"
+  },
+  {
+   "idx": 3,
+   "va": "0x4202f0",
+   "name": "sub_4202F0",
+   "class_current": "RoleSystem",
+   "call_sites_total": 1,
+   "body_snippet": [
+    {
+     "addr": "0x004202f0",
+     "insn": "push   esi",
+     "bytes": "56"
+    },
+    {
+     "addr": "0x004202f1",
+     "insn": "mov    esi,ecx",
+     "bytes": "8b f1"
+    },
+    {
+     "addr": "0x004202f3",
+     "insn": "push   edi",
+     "bytes": "57"
+    },
+    {
+     "addr": "0x004202f4",
+     "insn": "xor    edi,edi",
+     "bytes": "33 ff"
+    },
+    {
+     "addr": "0x004202f6",
+     "insn": "mov    eax,DWORD PTR [esi+0xc]",
+     "bytes": "8b 46 0c"
+    },
+    {
+     "addr": "0x004202f9",
+     "insn": "cmp    eax,edi",
+     "bytes": "3b c7"
+    }
+   ],
+   "calls": [
+    {
+     "site": "0x4208c3",
+     "caller_class": "RoleSystem",
+     "ecx": "4208a4:\t8b 4e 34             \tmov    ecx,DWORD PTR [esi+0x34]",
+     "call": "4208c3:\te8 28 fa ff ff       \tcall   0x4202f0"
+    }
+   ],
+   "verdict": "member_evidenced",
+   "confidence": "B",
+   "reason": "body mov esi,ecx；仅 1 个直接调用点，call 前 mov ecx,[esi+0x34]"
+  },
+  {
+   "idx": 4,
+   "va": "0x44f4c0",
+   "name": "sub_44F4C0",
+   "class_current": "UIGameFrm",
+   "call_sites_total": 1,
+   "body_snippet": [
+    {
+     "addr": "0x0044f4c0",
+     "insn": "push   ebx",
+     "bytes": "53"
+    },
+    {
+     "addr": "0x0044f4c1",
+     "insn": "push   ebp",
+     "bytes": "55"
+    },
+    {
+     "addr": "0x0044f4c2",
+     "insn": "push   esi",
+     "bytes": "56"
+    },
+    {
+     "addr": "0x0044f4c3",
+     "insn": "mov    esi,ecx",
+     "bytes": "8b f1"
+    },
+    {
+     "addr": "0x0044f4c5",
+     "insn": "push   edi",
+     "bytes": "57"
+    },
+    {
+     "addr": "0x0044f4c6",
+     "insn": "mov    al,BYTE PTR [esi+0x28d]",
+     "bytes": "8a 86 8d 02 00 00"
+    }
+   ],
+   "calls": [
+    {
+     "site": "0x40564e",
+     "caller_class": "PAL3",
+     "ecx": "405649:\tb9 d0 9f db 00       \tmov    ecx,0xdb9fd0",
+     "call": "40564e:\te8 6d 9e 04 00       \tcall   0x44f4c0"
+    }
+   ],
+   "verdict": "member_evidenced",
+   "confidence": "B",
+   "reason": "body mov esi,ecx；仅 1 个直接调用点，call 前 mov ecx,0xdb9fd0（全局 UIGameFrm）"
+  },
+  {
+   "idx": 5,
+   "va": "0x4b7af0",
+   "name": "sub_4B7AF0",
+   "class_current": "UI3DModelNode",
+   "call_sites_total": 1,
+   "body_snippet": [
+    {
+     "addr": "0x004b7af0",
+     "insn": "push   ebx",
+     "bytes": "53"
+    },
+    {
+     "addr": "0x004b7af1",
+     "insn": "push   ebp",
+     "bytes": "55"
+    },
+    {
+     "addr": "0x004b7af2",
+     "insn": "push   esi",
+     "bytes": "56"
+    },
+    {
+     "addr": "0x004b7af3",
+     "insn": "mov    ebx,DWORD PTR ds:0x56a58c",
+     "bytes": "8b 1d 8c a5 56 00"
+    },
+    {
+     "addr": "0x004b7af9",
+     "insn": "push   edi",
+     "bytes": "57"
+    },
+    {
+     "addr": "0x004b7afa",
+     "insn": "mov    edi,ecx",
+     "bytes": "8b f9"
+    }
+   ],
+   "calls": [
+    {
+     "site": "0x004b753b",
+     "caller_class": "unknown",
+     "ecx": "(inherited; caller prologue 0x4b7527 mov esi,ecx)",
+     "call": "4b753b:\te8 b0 05 00 00       \tcall   0x4b7af0"
+    }
+   ],
+   "verdict": "inconclusive",
+   "confidence": "B",
+   "reason": "body mov edi,ecx；仅 1 个 call，ECX 来自 caller prologue（0x4b7527 mov esi,ecx，隔20B），不满足 call 前 mov ecx"
+  },
+  {
+   "idx": 6,
+   "va": "0x4ce2a0",
+   "name": "sub_4CE2A0",
+   "class_current": "CEffMgr",
+   "call_sites_total": 1,
+   "body_snippet": [
+    {
+     "addr": "0x004ce2a0",
+     "insn": "sub    esp,0x800",
+     "bytes": "81 ec 00 08 00 00"
+    },
+    {
+     "addr": "0x004ce2a6",
+     "insn": "push   esi",
+     "bytes": "56"
+    },
+    {
+     "addr": "0x004ce2a7",
+     "insn": "push   0x580d00",
+     "bytes": "68 00 0d 58 00"
+    },
+    {
+     "addr": "0x004ce2ac",
+     "insn": "push   0x5d558c",
+     "bytes": "68 8c 55 5d 00"
+    },
+    {
+     "addr": "0x004ce2b1",
+     "insn": "call   0x553a81",
+     "bytes": "e8 cb 57 08 00"
+    },
+    {
+     "addr": "0x004ce2b6",
+     "insn": "mov    esi,eax",
+     "bytes": "8b f0"
+    }
+   ],
+   "calls": [
+    {
+     "site": "0x4e8d4e",
+     "caller_class": "CCBStageCam",
+     "ecx": "4e8d45:\t8b 4c 24 68          \tmov    ecx,DWORD PTR [esp+0x68]",
+     "call": "4e8d4e:\te8 4d 55 fe ff       \tcall   0x4ce2a0"
+    }
+   ],
+   "verdict": "inconclusive",
+   "confidence": "B",
+   "reason": "body 首 40B 不读 ECX；唯一 call 前 mov ecx,[esp+0x68]，call 侧设了 ECX 但 callee 不消费，无法判 this"
+  },
+  {
+   "idx": 7,
+   "va": "0x4a9870",
+   "name": "sub_4A9870",
+   "class_current": "CCBCamControl",
+   "call_sites_total": 10,
+   "body_snippet": [
+    {
+     "addr": "0x004a9870",
+     "insn": "sub    esp,0x4c",
+     "bytes": "83 ec 4c"
+    },
+    {
+     "addr": "0x004a9873",
+     "insn": "mov    eax,DWORD PTR [esp+0x50]",
+     "bytes": "8b 44 24 50"
+    },
+    {
+     "addr": "0x004a9877",
+     "insn": "push   ebx",
+     "bytes": "53"
+    },
+    {
+     "addr": "0x004a9878",
+     "insn": "push   ebp",
+     "bytes": "55"
+    },
+    {
+     "addr": "0x004a9879",
+     "insn": "xor    ebp,ebp",
+     "bytes": "33 ed"
+    },
+    {
+     "addr": "0x004a987b",
+     "insn": "push   esi",
+     "bytes": "56"
+    }
+   ],
+   "calls": [
+    {
+     "site": "0x4a9f27",
+     "caller_class": "CCBCamControl",
+     "ecx": "4a9f04:\t8d 0c 43             \tlea    ecx,[ebx+eax*2]",
+     "call": "4a9f27:\te8 44 f9 ff ff       \tcall   0x4a9870"
+    },
+    {
+     "site": "0x4a9f98",
+     "caller_class": "CCBCamControl",
+     "ecx": "4a9f85:\t8b cf                \tmov    ecx,edi",
+     "call": "4a9f98:\te8 d3 f8 ff ff       \tcall   0x4a9870"
+    },
+    {
+     "site": "0x4aa01e",
+     "caller_class": "CCBCamControl",
+     "ecx": "4aa00b:\t8b cf                \tmov    ecx,edi",
+     "call": "4aa01e:\te8 4d f8 ff ff       \tcall   0x4a9870"
+    },
+    {
+     "site": "0x4aa0c0",
+     "caller_class": "CCBCamControl",
+     "ecx": "4aa0ad:\t8b cf                \tmov    ecx,edi",
+     "call": "4aa0c0:\te8 ab f7 ff ff       \tcall   0x4a9870"
+    }
+   ],
+   "verdict": "member_evidenced",
+   "confidence": "B",
+   "reason": "body mov esi,ecx；多个 call 前 mov ecx,edi；行内 6 个直接 call"
+  },
+  {
+   "idx": 8,
+   "va": "0x4ce5c0",
+   "name": "sub_4CE5C0",
+   "class_current": "CCBStageCam",
+   "call_sites_total": 3,
+   "body_snippet": [
+    {
+     "addr": "0x004ce5c0",
+     "insn": "push   esi",
+     "bytes": "56"
+    },
+    {
+     "addr": "0x004ce5c1",
+     "insn": "push   edi",
+     "bytes": "57"
+    },
+    {
+     "addr": "0x004ce5c2",
+     "insn": "lea    esi,[ecx+0x92c]",
+     "bytes": "8d b1 2c 09 00 00"
+    },
+    {
+     "addr": "0x004ce5c8",
+     "insn": "mov    edi,0x800",
+     "bytes": "bf 00 08 00 00"
+    },
+    {
+     "addr": "0x004ce5cd",
+     "insn": "mov    al,BYTE PTR [esi-0x4]",
+     "bytes": "8a 46 fc"
+    },
+    {
+     "addr": "0x004ce5d0",
+     "insn": "test   al,al",
+     "bytes": "84 c0"
+    }
+   ],
+   "calls": [
+    {
+     "site": "0x4e8d28",
+     "caller_class": "CCBStageCam",
+     "ecx": "4e8d25:\t8b 48 2c             \tmov    ecx,DWORD PTR [eax+0x2c]",
+     "call": "4e8d28:\te8 93 58 fe ff       \tcall   0x4ce5c0"
+    },
+    {
+     "site": "0x4eb355",
+     "caller_class": "CCBUICtrl",
+     "ecx": "4eb341:\t8b 48 2c             \tmov    ecx,DWORD PTR [eax+0x2c]",
+     "call": "4eb355:\te8 66 32 fe ff       \tcall   0x4ce5c0"
+    },
+    {
+     "site": "0x569145",
+     "caller_class": "PAL3",
+     "ecx": "569124:\tb9 a0 b4 d8 00       \tmov    ecx,0xd8b4a0",
+     "call": "569145:\te8 76 54 f6 ff       \tcall   0x4ce5c0"
+    }
+   ],
+   "verdict": "member_evidenced",
+   "confidence": "B",
+   "reason": "body lea esi,[ecx+0x92c] 直接读 this；3 个 call 前 mov ecx,[eax+0x2c]"
+  },
+  {
+   "idx": 9,
+   "va": "0x5044c0",
+   "name": "sub_5044C0",
+   "class_current": "CCBStageCam",
+   "call_sites_total": 10,
+   "body_snippet": [
+    {
+     "addr": "0x005044c0",
+     "insn": "mov    eax,DWORD PTR [esp+0x4]",
+     "bytes": "8b 44 24 04"
+    },
+    {
+     "addr": "0x005044c4",
+     "insn": "mov    edx,DWORD PTR [eax+0x8]",
+     "bytes": "8b 50 08"
+    },
+    {
+     "addr": "0x005044c7",
+     "insn": "push   edx",
+     "bytes": "52"
+    },
+    {
+     "addr": "0x005044c8",
+     "insn": "mov    edx,DWORD PTR [eax+0x4]",
+     "bytes": "8b 50 04"
+    },
+    {
+     "addr": "0x005044cb",
+     "insn": "push   edx",
+     "bytes": "52"
+    },
+    {
+     "addr": "0x005044cc",
+     "insn": "mov    edx,DWORD PTR [eax]",
+     "bytes": "8b 10"
+    }
+   ],
+   "calls": [
+    {
+     "site": "0x4e6bd7",
+     "caller_class": "CCBStageCam",
+     "ecx": "4e6bc5:\t8b cf                \tmov    ecx,edi",
+     "call": "4e6bd7:\te8 e4 d8 01 00       \tcall   0x5044c0"
+    },
+    {
+     "site": "0x4e6c60",
+     "caller_class": "CCBStageCam",
+     "ecx": "4e6c4e:\t8b cf                \tmov    ecx,edi",
+     "call": "4e6c60:\te8 5b d8 01 00       \tcall   0x5044c0"
+    },
+    {
+     "site": "0x504d42",
+     "caller_class": "CCBStage",
+     "ecx": "504d40:\t8b cf                \tmov    ecx,edi",
+     "call": "504d42:\te8 79 f7 ff ff       \tcall   0x5044c0"
+    },
+    {
+     "site": "0x506938",
+     "caller_class": null,
+     "ecx": "506931:\t8b 8b b4 8f 06 00    \tmov    ecx,DWORD PTR [ebx+0x68fb4]",
+     "call": "506938:\te8 83 db ff ff       \tcall   0x5044c0"
+    }
+   ],
+   "verdict": "inconclusive",
+   "confidence": "B",
+   "reason": "body 从 [esp+4] 取参、无 ECX；但 epilogue ret 0x4 + call 前 mov ecx 属 thiscall，this 未用，两侧冲突"
+  },
+  {
+   "idx": 10,
+   "va": "0x511630",
+   "name": "sub_511630",
+   "class_current": "CCBUICtrl",
+   "call_sites_total": 3,
+   "body_snippet": [
+    {
+     "addr": "0x00511630",
+     "insn": "push   esi",
+     "bytes": "56"
+    },
+    {
+     "addr": "0x00511631",
+     "insn": "mov    esi,ecx",
+     "bytes": "8b f1"
+    },
+    {
+     "addr": "0x00511633",
+     "insn": "mov    ecx,DWORD PTR [esi+0x25c]",
+     "bytes": "8b 8e 5c 02 00 00"
+    },
+    {
+     "addr": "0x00511639",
+     "insn": "test   ecx,ecx",
+     "bytes": "85 c9"
+    },
+    {
+     "addr": "0x0051163b",
+     "insn": "je     0x51164d",
+     "bytes": "74 10"
+    },
+    {
+     "addr": "0x0051163d",
+     "insn": "mov    eax,DWORD PTR [ecx]",
+     "bytes": "8b 01"
+    }
+   ],
+   "calls": [
+    {
+     "site": "0x4e19a1",
+     "caller_class": "CCBUICtrl",
+     "ecx": "4e199f:\t8b cf                \tmov    ecx,edi",
+     "call": "4e19a1:\te8 8a fc 02 00       \tcall   0x511630"
+    },
+    {
+     "site": "0x5113b6",
+     "caller_class": "CCBStageScene",
+     "ecx": "5113b4:\t8b cb                \tmov    ecx,ebx",
+     "call": "5113b6:\te8 75 02 00 00       \tcall   0x511630"
+    }
+   ],
+   "verdict": "member_evidenced",
+   "confidence": "B",
+   "reason": "body mov esi,ecx；2 个 call 前 mov ecx,edi/ebx"
+  },
+  {
+   "idx": 11,
+   "va": "0x519bb0",
+   "name": "sub_519BB0",
+   "class_current": "UIListBox",
+   "call_sites_total": 2,
+   "body_snippet": [
+    {
+     "addr": "0x00519bb0",
+     "insn": "lea    edx,[ecx+0x50]",
+     "bytes": "8d 51 50"
+    },
+    {
+     "addr": "0x00519bb3",
+     "insn": "xor    eax,eax",
+     "bytes": "33 c0"
+    },
+    {
+     "addr": "0x00519bb5",
+     "insn": "mov    DWORD PTR [edx],eax",
+     "bytes": "89 02"
+    },
+    {
+     "addr": "0x00519bb7",
+     "insn": "mov    DWORD PTR [edx+0x4],eax",
+     "bytes": "89 42 04"
+    },
+    {
+     "addr": "0x00519bba",
+     "insn": "mov    DWORD PTR [edx+0x8],eax",
+     "bytes": "89 42 08"
+    },
+    {
+     "addr": "0x00519bbd",
+     "insn": "mov    DWORD PTR [ecx+0x48],eax",
+     "bytes": "89 41 48"
+    }
+   ],
+   "calls": [
+    {
+     "site": "0x519b22",
+     "caller_class": "UIListBox",
+     "ecx": "519b12:\t8b ce                \tmov    ecx,esi",
+     "call": "519b22:\te8 89 00 00 00       \tcall   0x519bb0"
+    }
+   ],
+   "verdict": "member_evidenced",
+   "confidence": "B",
+   "reason": "body lea edx,[ecx+0x50]；仅 1 个 call 前 mov ecx,esi"
+  },
+  {
+   "idx": 12,
+   "va": "0x51a400",
+   "name": "sub_51A400",
+   "class_current": "CCBUICtrl",
+   "call_sites_total": 2,
+   "body_snippet": [
+    {
+     "addr": "0x0051a400",
+     "insn": "mov    edx,ecx",
+     "bytes": "8b d1"
+    },
+    {
+     "addr": "0x0051a402",
+     "insn": "push   edi",
+     "bytes": "57"
+    },
+    {
+     "addr": "0x0051a403",
+     "insn": "mov    ecx,0x6",
+     "bytes": "b9 06 00 00 00"
+    },
+    {
+     "addr": "0x0051a408",
+     "insn": "xor    eax,eax",
+     "bytes": "33 c0"
+    },
+    {
+     "addr": "0x0051a40a",
+     "insn": "lea    edi,[edx+0x4c]",
+     "bytes": "8d 7a 4c"
+    },
+    {
+     "addr": "0x0051a40d",
+     "insn": "rep stos DWORD PTR es:[edi],eax",
+     "bytes": "f3 ab"
+    }
+   ],
+   "calls": [
+    {
+     "site": "0x51a372",
+     "caller_class": "CCBUICtrl",
+     "ecx": "51a362:\t8b ce                \tmov    ecx,esi",
+     "call": "51a372:\te8 89 00 00 00       \tcall   0x51a400"
+    }
+   ],
+   "verdict": "member_evidenced",
+   "confidence": "B",
+   "reason": "body mov edx,ecx；仅 1 个 call 前 mov ecx,esi"
+  },
+  {
+   "idx": 13,
+   "va": "0x51b6e0",
+   "name": "sub_51B6E0",
+   "class_current": "CCBItemWindow",
+   "call_sites_total": 2,
+   "body_snippet": [
+    {
+     "addr": "0x0051b6e0",
+     "insn": "lea    edx,[ecx+0x60]",
+     "bytes": "8d 51 60"
+    },
+    {
+     "addr": "0x0051b6e3",
+     "insn": "xor    eax,eax",
+     "bytes": "33 c0"
+    },
+    {
+     "addr": "0x0051b6e5",
+     "insn": "add    ecx,0x48",
+     "bytes": "83 c1 48"
+    },
+    {
+     "addr": "0x0051b6e8",
+     "insn": "mov    DWORD PTR [edx],eax",
+     "bytes": "89 02"
+    },
+    {
+     "addr": "0x0051b6ea",
+     "insn": "mov    DWORD PTR [edx+0x4],eax",
+     "bytes": "89 42 04"
+    },
+    {
+     "addr": "0x0051b6ed",
+     "insn": "mov    DWORD PTR [edx+0x8],eax",
+     "bytes": "89 42 08"
+    }
+   ],
+   "calls": [
+    {
+     "site": "0x51b652",
+     "caller_class": "CCBItemWindow",
+     "ecx": "51b642:\t8b ce                \tmov    ecx,esi",
+     "call": "51b652:\te8 89 00 00 00       \tcall   0x51b6e0"
+    }
+   ],
+   "verdict": "member_evidenced",
+   "confidence": "B",
+   "reason": "body lea edx,[ecx+0x60]；仅 1 个 call 前 mov ecx,esi"
+  },
+  {
+   "idx": 14,
+   "va": "0x401070",
+   "name": "sub_401070",
+   "class_current": "RoleSystem",
+   "call_sites_total": 1,
+   "body_snippet": [
+    {
+     "addr": "0x00401070",
+     "insn": "sub    esp,0x8",
+     "bytes": "83 ec 08"
+    },
+    {
+     "addr": "0x00401073",
+     "insn": "push   ebx",
+     "bytes": "53"
+    },
+    {
+     "addr": "0x00401074",
+     "insn": "push   ebp",
+     "bytes": "55"
+    },
+    {
+     "addr": "0x00401075",
+     "insn": "push   esi",
+     "bytes": "56"
+    },
+    {
+     "addr": "0x00401076",
+     "insn": "xor    ebp,ebp",
+     "bytes": "33 ed"
+    },
+    {
+     "addr": "0x00401078",
+     "insn": "push   edi",
+     "bytes": "57"
+    }
+   ],
+   "calls": [
+    {
+     "site": "0x408572",
+     "caller_class": "RoleSystem",
+     "ecx": "408560:\t8b 4c 24 1c          \tmov    ecx,DWORD PTR [esp+0x1c]",
+     "call": "408572:\te8 f9 8a ff ff       \tcall   0x401070"
+    }
+   ],
+   "verdict": "member_evidenced",
+   "confidence": "B",
+   "reason": "body mov esi,ecx；仅 1 个 call 前 mov ecx,[esp+0x1c]"
+  },
+  {
+   "idx": 15,
+   "va": "0x4019f0",
+   "name": "sub_4019F0",
+   "class_current": "UIScene",
+   "call_sites_total": 1,
+   "body_snippet": [
+    {
+     "addr": "0x004019f0",
+     "insn": "sub    esp,0x54",
+     "bytes": "83 ec 54"
+    },
+    {
+     "addr": "0x004019f3",
+     "insn": "push   ebx",
+     "bytes": "53"
+    },
+    {
+     "addr": "0x004019f4",
+     "insn": "push   esi",
+     "bytes": "56"
+    },
+    {
+     "addr": "0x004019f5",
+     "insn": "push   edi",
+     "bytes": "57"
+    },
+    {
+     "addr": "0x004019f6",
+     "insn": "mov    edi,ecx",
+     "bytes": "8b f9"
+    },
+    {
+     "addr": "0x004019f8",
+     "insn": "lea    esi,[esp+0x1c]",
+     "bytes": "8d 74 24 1c"
+    }
+   ],
+   "calls": [
+    {
+     "site": "0x421a29",
+     "caller_class": "UIScene",
+     "ecx": "421a26:\t8b 0c b0             \tmov    ecx,DWORD PTR [eax+esi*4]",
+     "call": "421a29:\te8 c2 ff fd ff       \tcall   0x4019f0"
+    }
+   ],
+   "verdict": "member_evidenced",
+   "confidence": "B",
+   "reason": "body mov edi,ecx；仅 1 个 call 前 mov ecx,[eax+esi*4]"
+  },
+  {
+   "idx": 16,
+   "va": "0x404350",
+   "name": "sub_404350",
+   "class_current": "GRPinput",
+   "call_sites_total": 2,
+   "body_snippet": [
+    {
+     "addr": "0x00404350",
+     "insn": "mov    eax,DWORD PTR [esp+0x8]",
+     "bytes": "8b 44 24 08"
+    },
+    {
+     "addr": "0x00404354",
+     "insn": "test   eax,eax",
+     "bytes": "85 c0"
+    },
+    {
+     "addr": "0x00404356",
+     "insn": "jbe    0x40437d",
+     "bytes": "76 25"
+    },
+    {
+     "addr": "0x00404358",
+     "insn": "push   ebx",
+     "bytes": "53"
+    },
+    {
+     "addr": "0x00404359",
+     "insn": "mov    ebx,DWORD PTR [esp+0x10]",
+     "bytes": "8b 5c 24 10"
+    },
+    {
+     "addr": "0x0040435d",
+     "insn": "push   esi",
+     "bytes": "56"
+    }
+   ],
+   "calls": [
+    {
+     "site": "0x403e81",
+     "caller_class": "GRPinput",
+     "ecx": "403e73:\t8b 4c 24 68          \tmov    ecx,DWORD PTR [esp+0x68]",
+     "call": "403e81:\te8 ca 04 00 00       \tcall   0x404350"
+    },
+    {
+     "site": "0x403f30",
+     "caller_class": "GRPinput",
+     "ecx": "403f1e:\t8b ca                \tmov    ecx,edx",
+     "call": "403f30:\te8 1b 04 00 00       \tcall   0x404350"
+    }
+   ],
+   "verdict": "inconclusive",
+   "confidence": "B",
+   "reason": "body 从 [esp+8] 取参、无 ECX；但 epilogue ret 0xc + call 前 mov ecx 属 thiscall，this 未用，两侧冲突"
+  },
+  {
+   "idx": 17,
+   "va": "0x404380",
+   "name": "sub_404380",
+   "class_current": "GRPinput",
+   "call_sites_total": 2,
+   "body_snippet": [
+    {
+     "addr": "0x00404380",
+     "insn": "mov    eax,DWORD PTR [esp+0x8]",
+     "bytes": "8b 44 24 08"
+    },
+    {
+     "addr": "0x00404384",
+     "insn": "push   edi",
+     "bytes": "57"
+    },
+    {
+     "addr": "0x00404385",
+     "insn": "mov    edi,DWORD PTR [esp+0x8]",
+     "bytes": "8b 7c 24 08"
+    },
+    {
+     "addr": "0x00404389",
+     "insn": "cmp    edi,eax",
+     "bytes": "3b f8"
+    },
+    {
+     "addr": "0x0040438b",
+     "insn": "je     0x4043cc",
+     "bytes": "74 3f"
+    },
+    {
+     "addr": "0x0040438d",
+     "insn": "push   ebx",
+     "bytes": "53"
+    }
+   ],
+   "calls": [
+    {
+     "site": "0x403f3f",
+     "caller_class": "GRPinput",
+     "ecx": "403f35:\t8b 4c 24 68          \tmov    ecx,DWORD PTR [esp+0x68]",
+     "call": "403f3f:\te8 3c 04 00 00       \tcall   0x404380"
+    }
+   ],
+   "verdict": "free_evidenced",
+   "confidence": "B",
+   "reason": "body 从 [esp+8] 取参、无 ECX；epilogue 为 ret，caller 0x403f46 add esp,0xc 自清栈，ECX=esi 是残留"
+  },
+  {
+   "idx": 18,
+   "va": "0x408010",
+   "name": "sub_408010",
+   "class_current": "RoleSystem",
+   "call_sites_total": 3,
+   "body_snippet": [
+    {
+     "addr": "0x00408010",
+     "insn": "sub    esp,0xc",
+     "bytes": "83 ec 0c"
+    },
+    {
+     "addr": "0x00408013",
+     "insn": "push   ebp",
+     "bytes": "55"
+    },
+    {
+     "addr": "0x00408014",
+     "insn": "push   esi",
+     "bytes": "56"
+    },
+    {
+     "addr": "0x00408015",
+     "insn": "mov    esi,ecx",
+     "bytes": "8b f1"
+    },
+    {
+     "addr": "0x00408017",
+     "insn": "mov    ebp,0x1",
+     "bytes": "bd 01 00 00 00"
+    },
+    {
+     "addr": "0x0040801c",
+     "insn": "mov    DWORD PTR [esp+0x10],0x7f7ffffd",
+     "bytes": "c7 44 24 10 fd ff 7f"
+    }
+   ],
+   "calls": [
+    {
+     "site": "0x413579",
+     "caller_class": "RoleSystem",
+     "ecx": "41355f:\t8b cb                \tmov    ecx,ebx",
+     "call": "413579:\te8 92 4a ff ff       \tcall   0x408010"
+    },
+    {
+     "site": "0x4139e5",
+     "caller_class": "RoleSystem",
+     "ecx": "4139cb:\t8b cb                \tmov    ecx,ebx",
+     "call": "4139e5:\te8 26 46 ff ff       \tcall   0x408010"
+    },
+    {
+     "site": "0x41441c",
+     "caller_class": "RoleSystem",
+     "ecx": "414415:\t8d 8e c8 05 00 00    \tlea    ecx,[esi+0x5c8]",
+     "call": "41441c:\te8 ef 3b ff ff       \tcall   0x408010"
+    }
+   ],
+   "verdict": "member_evidenced",
+   "confidence": "B",
+   "reason": "body mov esi,ecx；3 个 call 前 mov ecx,ebx / lea [esi+0x5c8]"
+  },
+  {
+   "idx": 19,
+   "va": "0x4080f0",
+   "name": "sub_4080F0",
+   "class_current": "RoleSystem",
+   "call_sites_total": 4,
+   "body_snippet": [
+    {
+     "addr": "0x004080f0",
+     "insn": "sub    esp,0xc",
+     "bytes": "83 ec 0c"
+    },
+    {
+     "addr": "0x004080f3",
+     "insn": "mov    edx,0x1",
+     "bytes": "ba 01 00 00 00"
+    },
+    {
+     "addr": "0x004080f8",
+     "insn": "fld    DWORD PTR [esp+0x10]",
+     "bytes": "d9 44 24 10"
+    },
+    {
+     "addr": "0x004080fc",
+     "insn": "push   esi",
+     "bytes": "56"
+    },
+    {
+     "addr": "0x004080fd",
+     "insn": "push   edi",
+     "bytes": "57"
+    },
+    {
+     "addr": "0x004080fe",
+     "insn": "mov    edi,DWORD PTR [ecx+0xc00]",
+     "bytes": "8b b9 00 0c 00 00"
+    }
+   ],
+   "calls": [
+    {
+     "site": "0x4135ba",
+     "caller_class": "RoleSystem",
+     "ecx": "4135ae:\t8b 4c 24 0c          \tmov    ecx,DWORD PTR [esp+0xc]",
+     "call": "4135ba:\te8 31 4b ff ff       \tcall   0x4080f0"
+    },
+    {
+     "site": "0x4136c2",
+     "caller_class": "RoleSystem",
+     "ecx": "4136b6:\t8b 4c 24 0c          \tmov    ecx,DWORD PTR [esp+0xc]",
+     "call": "4136c2:\te8 29 4a ff ff       \tcall   0x4080f0"
+    },
+    {
+     "site": "0x413a0b",
+     "caller_class": "RoleSystem",
+     "ecx": "413a03:\t8d 4c 24 10          \tlea    ecx,[esp+0x10]",
+     "call": "413a0b:\te8 e0 46 ff ff       \tcall   0x4080f0"
+    },
+    {
+     "site": "0x414431",
+     "caller_class": "RoleSystem",
+     "ecx": "414415:\t8d 8e c8 05 00 00    \tlea    ecx,[esi+0x5c8]",
+     "call": "414431:\te8 ba 3c ff ff       \tcall   0x4080f0"
+    }
+   ],
+   "verdict": "member_evidenced",
+   "confidence": "B",
+   "reason": "body mov edi,[ecx+0xc00] 直接读 this；4 个 call 前 mov ecx/lea"
+  },
+  {
+   "idx": 20,
+   "va": "0x420380",
+   "name": "sub_420380",
+   "class_current": "RoleSystem",
+   "call_sites_total": 2,
+   "body_snippet": [
+    {
+     "addr": "0x00420380",
+     "insn": "mov    eax,DWORD PTR [esp+0x4]",
+     "bytes": "8b 44 24 04"
+    },
+    {
+     "addr": "0x00420384",
+     "insn": "cmp    DWORD PTR [eax],0x0",
+     "bytes": "83 38 00"
+    },
+    {
+     "addr": "0x00420387",
+     "insn": "jge    0x42038f",
+     "bytes": "7d 06"
+    },
+    {
+     "addr": "0x00420389",
+     "insn": "mov    DWORD PTR [eax],0x0",
+     "bytes": "c7 00 00 00 00 00"
+    },
+    {
+     "addr": "0x0042038f",
+     "insn": "mov    edx,DWORD PTR [eax+0x4]",
+     "bytes": "8b 50 04"
+    },
+    {
+     "addr": "0x00420392",
+     "insn": "test   edx,edx",
+     "bytes": "85 d2"
+    }
+   ],
+   "calls": [
+    {
+     "site": "0x421e13",
+     "caller_class": "RoleSystem",
+     "ecx": "421dfb:\t8d 4c 24 14          \tlea    ecx,[esp+0x14]",
+     "call": "421e13:\te8 68 e5 ff ff       \tcall   0x420380"
+    }
+   ],
+   "verdict": "member_evidenced",
+   "confidence": "B",
+   "reason": "body 在 0x42039d 读 [ecx+4]（无覆盖）；仅 1 个 call 前 lea ecx,[esp+0x14]，ECX 指向本地 RoleSystem 对象"
+  }
+ ]
+}

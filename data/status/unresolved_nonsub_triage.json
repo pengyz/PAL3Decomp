@@ -1,0 +1,3709 @@
+{
+ "generated_at": "2026-12-14T17:56:26",
+ "source": "data/status/link_census.json (292 unresolved; non-sub 152)",
+ "population": 152,
+ "counts": {
+  "idb_named": 129,
+  "pe_export": 0,
+  "true_external": 23
+ },
+ "rows": [
+  {
+   "symbol": "?ResetContainerState@@YAXPAVUIWnd@@@Z",
+   "refs": [
+    "12262296.obj",
+    "14604072.obj",
+    "15336636.obj",
+    "15377412.obj",
+    "17877486.obj",
+    "21230183.obj",
+    "25780400.obj",
+    "28195564.obj",
+    "28763718.obj",
+    "36250822.obj",
+    "3885099.obj",
+    "40919933.obj",
+    "41486985.obj",
+    "42489982.obj",
+    "42657048.obj",
+    "43563468.obj",
+    "48117514.obj",
+    "48597770.obj",
+    "51030388.obj",
+    "59786644.obj",
+    "63638333.obj",
+    "67938122.obj",
+    "68074366.obj",
+    "69673569.obj",
+    "71175985.obj",
+    "72303288.obj",
+    "73147553.obj",
+    "74422454.obj",
+    "82628846.obj",
+    "85254743.obj",
+    "85917342.obj",
+    "87101331.obj",
+    "90921358.obj",
+    "96057078.obj",
+    "96796459.obj",
+    "98680247.obj",
+    "9893443.obj"
+   ],
+   "ref_count": 37,
+   "bucket": "idb_named",
+   "idb_name": "ResetContainerState",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "body_exists_not_emitted",
+   "evidence": [
+    "unresolved_families:global.named:body_exists_not_emitted",
+    "link_census refs=37",
+    "annotation function"
+   ],
+   "action": "修 emit 发射条件（不补假体）",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_exists_not_emitted; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?_TI1_AV_Exception__@@3U_s__ThrowInfo@@A",
+   "refs": [
+    "14139889.obj",
+    "14966709.obj",
+    "15377412.obj",
+    "16881051.obj",
+    "17335321.obj",
+    "17877486.obj",
+    "18612627.obj",
+    "25780400.obj",
+    "30958634.obj",
+    "34779532.obj",
+    "39009548.obj",
+    "41486985.obj",
+    "45574737.obj",
+    "51030388.obj",
+    "56245127.obj",
+    "59418331.obj",
+    "63638333.obj",
+    "68074366.obj",
+    "73028442.obj",
+    "76316618.obj",
+    "77754066.obj",
+    "77886843.obj",
+    "80240427.obj",
+    "82628846.obj",
+    "82731677.obj",
+    "82914608.obj",
+    "87101331.obj",
+    "93029787.obj",
+    "93351831.obj",
+    "95707138.obj",
+    "96497227.obj",
+    "98714247.obj"
+   ],
+   "ref_count": 32,
+   "bucket": "idb_named",
+   "idb_name": "_TI1_AV_Exception__",
+   "class": null,
+   "family": "data.scalar",
+   "root_cause": "compiler_throw_info",
+   "evidence": [
+    "pal3/src/Data/PAL_GDB.cpp:212 取址 &_TI1_AV_Exception__",
+    "pal3/src/GameBase/PAL3.cpp:226/240/256/278/376 取址",
+    "CxxThrowException 的 ThrowInfo 数据"
+   ],
+   "action": "**必须发射**：编译器生成 throw info，不能 ignore",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=compiler_throw_info; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "??0UIWnd@@QAE@XZ",
+   "refs": [
+    "12262296.obj",
+    "14604072.obj",
+    "14966709.obj",
+    "21230183.obj",
+    "25780400.obj",
+    "36250822.obj",
+    "3885099.obj",
+    "39738858.obj",
+    "42657048.obj",
+    "43563468.obj",
+    "48597770.obj",
+    "51030388.obj",
+    "60524462.obj",
+    "65206859.obj",
+    "71175985.obj",
+    "72303288.obj",
+    "74422454.obj",
+    "8058186.obj",
+    "85254743.obj",
+    "87101331.obj",
+    "90921358.obj",
+    "96057078.obj",
+    "96232145.obj",
+    "96796459.obj",
+    "98680247.obj"
+   ],
+   "ref_count": 25,
+   "bucket": "idb_named",
+   "idb_name": "UIWnd",
+   "class": null,
+   "family": "ctor_dtor",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:ctor_dtor:body_in_binary_not_annotated",
+    "link_census refs=25",
+    "pdb ctor/dtor 0x004D4A28"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_in_binary_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?HideAll_3DE40@@YIXH@Z",
+   "refs": [
+    "14826767.obj",
+    "15377412.obj",
+    "17877486.obj",
+    "2343306.obj",
+    "25780400.obj",
+    "34636708.obj",
+    "36250822.obj",
+    "37244144.obj",
+    "42489982.obj",
+    "42657048.obj",
+    "48597770.obj",
+    "63638333.obj",
+    "74422454.obj",
+    "80765183.obj",
+    "82628846.obj",
+    "88416443.obj"
+   ],
+   "ref_count": 16,
+   "bucket": "idb_named",
+   "idb_name": "HideAll_3DE40",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "body_exists_not_emitted",
+   "evidence": [
+    "unresolved_families:global.named:body_exists_not_emitted",
+    "link_census refs=16",
+    "annotation function"
+   ],
+   "action": "修 emit 发射条件（不补假体）",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_exists_not_emitted; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?DestroyEffect@CEffObj@@UAEXXZ",
+   "refs": [
+    "14139889.obj",
+    "15877986.obj",
+    "16881051.obj",
+    "18612627.obj",
+    "22500701.obj",
+    "34779532.obj",
+    "39009548.obj",
+    "41695944.obj",
+    "58218921.obj",
+    "81654210.obj",
+    "95707138.obj",
+    "95877476.obj"
+   ],
+   "ref_count": 12,
+   "bucket": "idb_named",
+   "idb_name": "DestroyEffect",
+   "class": "CEffObj",
+   "family": "member.CEffObj",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.CEffObj:body_in_binary_not_annotated",
+    "link_census refs=12",
+    "annotation method name"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x00401800",
+   "insn": "401800:\tc3                   \tret<br>401801:\t90                   \tnop<br>401802:\t90                   \tnop",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?PopMatrixStacks@@YIXPAX@Z",
+   "refs": [
+    "23170781.obj",
+    "42334571.obj",
+    "44783981.obj",
+    "56880724.obj",
+    "68074366.obj",
+    "74324219.obj",
+    "76316618.obj",
+    "90921358.obj",
+    "93351831.obj"
+   ],
+   "ref_count": 9,
+   "bucket": "idb_named",
+   "idb_name": "PopMatrixStacks",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "unresolved_families:global.named:external_lib_symbol",
+    "link_census refs=9",
+    "no pdb/ida/annotation match",
+    "external lib name"
+   ],
+   "action": "external",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?PushMatrixStacks@@YIXPAX@Z",
+   "refs": [
+    "23170781.obj",
+    "42334571.obj",
+    "44783981.obj",
+    "56880724.obj",
+    "68074366.obj",
+    "74324219.obj",
+    "76316618.obj",
+    "90921358.obj",
+    "93351831.obj"
+   ],
+   "ref_count": 9,
+   "bucket": "idb_named",
+   "idb_name": "PushMatrixStacks",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "unresolved_families:global.named:external_lib_symbol",
+    "link_census refs=9",
+    "no pdb/ida/annotation match",
+    "external lib name"
+   ],
+   "action": "external",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?NullCallback@@YAXPAX@Z",
+   "refs": [
+    "17335321.obj",
+    "18612627.obj",
+    "68074366.obj",
+    "73147553.obj",
+    "78350303.obj",
+    "86301835.obj",
+    "93351831.obj",
+    "94971909.obj",
+    "95707138.obj"
+   ],
+   "ref_count": 9,
+   "bucket": "idb_named",
+   "idb_name": "NullCallback",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "body_exists_not_emitted",
+   "evidence": [
+    "unresolved_families:global.named:body_exists_not_emitted",
+    "link_census refs=9",
+    "annotation function"
+   ],
+   "action": "修 emit 发射条件（不补假体）",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_exists_not_emitted; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "??0UIFrameContainer@@QAE@XZ",
+   "refs": [
+    "12262296.obj",
+    "42657048.obj",
+    "71175985.obj",
+    "74422454.obj",
+    "87101331.obj",
+    "90921358.obj",
+    "96796459.obj",
+    "98680247.obj"
+   ],
+   "ref_count": 8,
+   "bucket": "idb_named",
+   "idb_name": "UIFrameContainer",
+   "class": null,
+   "family": "ctor_dtor",
+   "root_cause": "phantom_ctor_dtor",
+   "evidence": [
+    "unresolved_families:ctor_dtor:phantom_ctor_dtor",
+    "link_census refs=8",
+    "no pdb/ida/annotation match"
+   ],
+   "action": "先证 ctor/dtor 是否真体/内联",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=phantom_ctor_dtor; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?ctor@UIProgressBar@@QAEPAHXZ",
+   "refs": [
+    "12262296.obj",
+    "25780400.obj",
+    "42657048.obj",
+    "43563468.obj",
+    "67938122.obj",
+    "74422454.obj",
+    "96796459.obj",
+    "98680247.obj"
+   ],
+   "ref_count": 8,
+   "bucket": "idb_named",
+   "idb_name": "ctor",
+   "class": "UIProgressBar",
+   "family": "member.UIProgressBar",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.UIProgressBar:body_in_binary_not_annotated",
+    "link_census refs=8",
+    "annotation method name"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x00439030",
+   "insn": "439030:\t6a ff                \tpush   0xffffffff<br>439032:\t68 98 fa 55 00       \tpush   0x55fa98<br>439037:\t64 a1 00 00 00 00    \tmov    eax,fs:0x0",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "unresolved external symbol _NtCurrentTeb",
+   "refs": [
+    "15377412.obj",
+    "16881051.obj",
+    "30958634.obj",
+    "82628846.obj",
+    "89945688.obj",
+    "93351831.obj"
+   ],
+   "ref_count": 6,
+   "bucket": "true_external",
+   "idb_name": null,
+   "class": null,
+   "family": "import_lib",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "导入修饰名 unresolved external symbol _NtCurrentTeb",
+    "link_census refs=6",
+    "lib_overrides 未为该符号提供本地库（当前仅 ??1gbLightObj 有 override）"
+   ],
+   "action": "external_exclusions/ignore_call_names 记账；不补游戏体",
+   "library": "MSVC CRT/ntdll",
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?UpdateFrame@PalScriptWaitObj@@UAEXXZ",
+   "refs": [
+    "12408950.obj",
+    "20118094.obj",
+    "23170781.obj",
+    "40919933.obj",
+    "91601873.obj"
+   ],
+   "ref_count": 5,
+   "bucket": "idb_named",
+   "idb_name": "UpdateFrame",
+   "class": "PalScriptWaitObj",
+   "family": "member.PalScriptWaitObj",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.PalScriptWaitObj:body_in_binary_not_annotated",
+    "link_census refs=5",
+    "annotation method name"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x004af760",
+   "insn": "4af760:\tc2 04 00             \tret    0x4<br>4af763:\t90                   \tnop<br>4af764:\t90                   \tnop",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?GetType@PalScriptWaitObj@@UAEXXZ",
+   "refs": [
+    "12408950.obj",
+    "20118094.obj",
+    "23170781.obj",
+    "40919933.obj",
+    "91601873.obj"
+   ],
+   "ref_count": 5,
+   "bucket": "idb_named",
+   "idb_name": "GetType",
+   "class": "PalScriptWaitObj",
+   "family": "member.PalScriptWaitObj",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.PalScriptWaitObj:body_in_binary_not_annotated",
+    "link_census refs=5",
+    "annotation method name"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x0044ab00",
+   "insn": "44ab00:\t8b 41 f4             \tmov    eax,DWORD PTR [ecx-0xc]<br>44ab03:\tc3                   \tret<br>44ab04:\t90                   \tnop",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "??1PalScriptWaitObj@@UAE@XZ",
+   "refs": [
+    "12408950.obj",
+    "20118094.obj",
+    "23170781.obj",
+    "40919933.obj",
+    "91601873.obj"
+   ],
+   "ref_count": 5,
+   "bucket": "idb_named",
+   "idb_name": "PalScriptWaitObj",
+   "class": null,
+   "family": "ctor_dtor",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:ctor_dtor:body_in_binary_not_annotated",
+    "link_census refs=5",
+    "pdb ctor/dtor 0x0044DEF0"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_in_binary_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "??0UIButton@@QAE@XZ",
+   "refs": [
+    "14604072.obj",
+    "39738858.obj",
+    "43563468.obj",
+    "72303288.obj",
+    "96796459.obj"
+   ],
+   "ref_count": 5,
+   "bucket": "idb_named",
+   "idb_name": "UIButton",
+   "class": null,
+   "family": "ctor_dtor",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:ctor_dtor:body_in_binary_not_annotated",
+    "link_census refs=5",
+    "pdb ctor/dtor 0x004B74C4"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x0043f7f0",
+   "insn": "43f7f0:\t51                   \tpush   ecx<br>43f7f1:\t56                   \tpush   esi<br>43f7f2:\t57                   \tpush   edi",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?SetTargetRotation@RoleSystem@@QAEXPAUgbVec3D@@@Z",
+   "refs": [
+    "10806134.obj",
+    "51030388.obj",
+    "73147553.obj",
+    "89945688.obj",
+    "93165004.obj"
+   ],
+   "ref_count": 5,
+   "bucket": "idb_named",
+   "idb_name": "SetTargetRotation",
+   "class": "RoleSystem",
+   "family": "member.RoleSystem",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.RoleSystem:body_in_binary_not_annotated",
+    "link_census refs=5",
+    "annotation method name"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x00416490",
+   "insn": "416490:\t8b 44 24 04          \tmov    eax,DWORD PTR [esp+0x4]<br>416494:\t6a 00                \tpush   0x0<br>416496:\t6a 00                \tpush   0x0",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "(__imp_?Init@gbLightObj@@QAEXW4LIGHT_TYPE@@@Z)",
+   "refs": [
+    "29249984.obj",
+    "69673569.obj",
+    "93351831.obj",
+    "98714247.obj"
+   ],
+   "ref_count": 4,
+   "bucket": "true_external",
+   "idb_name": null,
+   "class": null,
+   "family": "import_lib",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "导入修饰名 (__imp_?Init@gbLightObj@@QAEXW4LIGHT_TYPE@@@Z)",
+    "link_census refs=4",
+    "lib_overrides 未为该符号提供本地库（当前仅 ??1gbLightObj 有 override）"
+   ],
+   "action": "external_exclusions/ignore_call_names 记账；不补游戏体",
+   "library": "gbengine.lib / gbengine.dll",
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?aUiCombatPointe@@3PADA",
+   "refs": [
+    "59418331.obj",
+    "98714247.obj"
+   ],
+   "ref_count": 2,
+   "bucket": "idb_named",
+   "idb_name": "aUiCombatPointe",
+   "class": null,
+   "family": "data.string",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.string:definition_exists_not_annotated",
+    "link_census refs=2",
+    "pdb_global 0x005E62C0"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?gbLoadLightFile@@YAPAXPBD@Z",
+   "refs": [
+    "51030388.obj",
+    "59418331.obj"
+   ],
+   "ref_count": 2,
+   "bucket": "idb_named",
+   "idb_name": "gbLoadLightFile",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "unresolved_families:global.named:external_lib_symbol",
+    "link_census refs=2",
+    "no pdb/ida/annotation match",
+    "external lib name"
+   ],
+   "action": "external",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?LogMessage@@YAPAU_iobuf@@PADZZ",
+   "refs": [
+    "30958634.obj",
+    "42334571.obj"
+   ],
+   "ref_count": 2,
+   "bucket": "idb_named",
+   "idb_name": "LogMessage",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "body_exists_not_emitted",
+   "evidence": [
+    "unresolved_families:global.named:body_exists_not_emitted",
+    "link_census refs=2",
+    "annotation function"
+   ],
+   "action": "修 emit 发射条件（不补假体）",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_exists_not_emitted; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "unresolved external symbol __imp__RegSetValueExA@24",
+   "refs": [
+    "30958634.obj",
+    "93351831.obj"
+   ],
+   "ref_count": 2,
+   "bucket": "true_external",
+   "idb_name": null,
+   "class": null,
+   "family": "import_lib",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "导入修饰名 unresolved external symbol __imp__RegSetValueExA@24",
+    "link_census refs=2",
+    "lib_overrides 未为该符号提供本地库（当前仅 ??1gbLightObj 有 override）"
+   ],
+   "action": "external_exclusions/ignore_call_names 记账；不补游戏体",
+   "library": "advapi32.lib / advapi32.dll",
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "unresolved external symbol __imp__RegOpenKeyExA@20",
+   "refs": [
+    "30958634.obj",
+    "93351831.obj"
+   ],
+   "ref_count": 2,
+   "bucket": "true_external",
+   "idb_name": null,
+   "class": null,
+   "family": "import_lib",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "导入修饰名 unresolved external symbol __imp__RegOpenKeyExA@20",
+    "link_census refs=2",
+    "lib_overrides 未为该符号提供本地库（当前仅 ??1gbLightObj 有 override）"
+   ],
+   "action": "external_exclusions/ignore_call_names 记账；不补游戏体",
+   "library": "advapi32.lib / advapi32.dll",
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "unresolved external symbol __imp__RegCloseKey@4",
+   "refs": [
+    "30958634.obj",
+    "93351831.obj"
+   ],
+   "ref_count": 2,
+   "bucket": "true_external",
+   "idb_name": null,
+   "class": null,
+   "family": "import_lib",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "导入修饰名 unresolved external symbol __imp__RegCloseKey@4",
+    "link_census refs=2",
+    "lib_overrides 未为该符号提供本地库（当前仅 ??1gbLightObj 有 override）"
+   ],
+   "action": "external_exclusions/ignore_call_names 记账；不补游戏体",
+   "library": "advapi32.lib / advapi32.dll",
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "unresolved external symbol __imp__RegCreateKeyExA@36",
+   "refs": [
+    "30958634.obj",
+    "93351831.obj"
+   ],
+   "ref_count": 2,
+   "bucket": "true_external",
+   "idb_name": null,
+   "class": null,
+   "family": "import_lib",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "导入修饰名 unresolved external symbol __imp__RegCreateKeyExA@36",
+    "link_census refs=2",
+    "lib_overrides 未为该符号提供本地库（当前仅 ??1gbLightObj 有 override）"
+   ],
+   "action": "external_exclusions/ignore_call_names 记账；不补游戏体",
+   "library": "advapi32.lib / advapi32.dll",
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "??0UIPanel@@QAE@XZ",
+   "refs": [
+    "37130977.obj",
+    "96057078.obj"
+   ],
+   "ref_count": 2,
+   "bucket": "idb_named",
+   "idb_name": "UIPanel",
+   "class": null,
+   "family": "ctor_dtor",
+   "root_cause": "phantom_ctor_dtor",
+   "evidence": [
+    "unresolved_families:ctor_dtor:phantom_ctor_dtor",
+    "link_census refs=2",
+    "no pdb/ida/annotation match"
+   ],
+   "action": "先证 ctor/dtor 是否真体/内联",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=phantom_ctor_dtor; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "??0MUIDialog@@QAE@XZ",
+   "refs": [
+    "43563468.obj",
+    "72303288.obj"
+   ],
+   "ref_count": 2,
+   "bucket": "idb_named",
+   "idb_name": "MUIDialog",
+   "class": null,
+   "family": "ctor_dtor",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:ctor_dtor:body_in_binary_not_annotated",
+    "link_census refs=2",
+    "pdb ctor/dtor 0x00584B74"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_in_binary_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?UIPushButton_SetParam@@YAHH@Z",
+   "refs": [
+    "30958634.obj",
+    "98680247.obj"
+   ],
+   "ref_count": 2,
+   "bucket": "idb_named",
+   "idb_name": "UIPushButton_SetParam",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "body_exists_not_emitted",
+   "evidence": [
+    "unresolved_families:global.named:body_exists_not_emitted",
+    "link_census refs=2",
+    "annotation function"
+   ],
+   "action": "修 emit 发射条件（不补假体）",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_exists_not_emitted; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "??0UISceneMap@@QAE@XZ",
+   "refs": [
+    "39738858.obj",
+    "52995904.obj"
+   ],
+   "ref_count": 2,
+   "bucket": "idb_named",
+   "idb_name": "UISceneMap",
+   "class": null,
+   "family": "ctor_dtor",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:ctor_dtor:body_in_binary_not_annotated",
+    "link_census refs=2",
+    "pdb ctor/dtor 0x004ED894"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_in_binary_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?PalScript_Cleanup@@YAHZZ",
+   "refs": [
+    "71175985.obj",
+    "88416443.obj"
+   ],
+   "ref_count": 2,
+   "bucket": "idb_named",
+   "idb_name": "PalScript_Cleanup",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "declaration_only_stub",
+   "evidence": [
+    "functions.json 0 条",
+    "pal3/src/Misc/UITitle.cpp:31 等 int PalScript_Cleanup(...) 桩声明"
+   ],
+   "action": "补 PalScript_Cleanup 的实名 body/或按声明发射（当前只有 varargs 桩）",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=declaration_only_stub; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?ctor@UIScene@@QAEPAHXZ",
+   "refs": [
+    "28195564.obj",
+    "69673569.obj"
+   ],
+   "ref_count": 2,
+   "bucket": "idb_named",
+   "idb_name": "ctor",
+   "class": "UIScene",
+   "family": "member.UIScene",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.UIScene:body_in_binary_not_annotated",
+    "link_census refs=2",
+    "annotation method name"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x0043bce0",
+   "insn": "43bce0:\t56                   \tpush   esi<br>43bce1:\t8b f1                \tmov    esi,ecx<br>43bce3:\te8 b8 9d 00 00       \tcall   0x445aa0",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "??0RoleSystem@@QAE@XZ",
+   "refs": [
+    "39738858.obj",
+    "73147553.obj"
+   ],
+   "ref_count": 2,
+   "bucket": "idb_named",
+   "idb_name": "RoleSystem",
+   "class": null,
+   "family": "ctor_dtor",
+   "root_cause": "phantom_ctor_dtor",
+   "evidence": [
+    "unresolved_families:ctor_dtor:phantom_ctor_dtor",
+    "link_census refs=2",
+    "no pdb/ida/annotation match"
+   ],
+   "action": "先证 ctor/dtor 是否真体/内联",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=phantom_ctor_dtor; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "??1PalScript@@UAE@XZ",
+   "refs": [
+    "39738858.obj",
+    "51030388.obj"
+   ],
+   "ref_count": 2,
+   "bucket": "idb_named",
+   "idb_name": "PalScript",
+   "class": null,
+   "family": "ctor_dtor",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:ctor_dtor:body_in_binary_not_annotated",
+    "link_census refs=2",
+    "pdb ctor/dtor 0x0049F3E1"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x0043a1f0",
+   "insn": "43a1f0:\t6a ff                \tpush   0xffffffff<br>43a1f2:\t68 73 fb 55 00       \tpush   0x55fb73<br>43a1f7:\t64 a1 00 00 00 00    \tmov    eax,fs:0x0",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "??0CCBUICtrl@@QAE@XZ",
+   "refs": [
+    "41486985.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "CCBUICtrl",
+   "class": null,
+   "family": "ctor_dtor",
+   "root_cause": "phantom_ctor_dtor",
+   "evidence": [
+    "unresolved_families:ctor_dtor:phantom_ctor_dtor",
+    "link_census refs=1",
+    "no pdb/ida/annotation match"
+   ],
+   "action": "先证 ctor/dtor 是否真体/内联",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=phantom_ctor_dtor; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?dword_5D8C3C@@3HA",
+   "refs": [
+    "98714247.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "dword_5D8C3C",
+   "class": null,
+   "family": "data.scalar",
+   "root_cause": "phantom_string_global",
+   "evidence": [
+    "unresolved_families:data.scalar:phantom_string_global",
+    "link_census refs=1",
+    "no pdb/ida/annotation match"
+   ],
+   "action": "确认字符串全局并补/忽略",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=phantom_string_global; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?OnMessage@CCBRoleState@@UAEHHIH@Z",
+   "refs": [
+    "87101331.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "OnMessage",
+   "class": "CCBRoleState",
+   "family": "member.CCBRoleState",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.CCBRoleState:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x00457070",
+   "insn": "457070:\t56                   \tpush   esi<br>457071:\t57                   \tpush   edi<br>457072:\t8b f9                \tmov    edi,ecx",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?Render@CCBRoleState@@UAEXXZ",
+   "refs": [
+    "87101331.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "Render",
+   "class": "CCBRoleState",
+   "family": "member.CCBRoleState",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.CCBRoleState:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x00524970",
+   "insn": "524970:\te9 7b 94 f1 ff       \tjmp    0x43ddf0<br>524975:\t90                   \tnop<br>524976:\t90                   \tnop",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?PauseAllStreams@@YAXPAXE@Z",
+   "refs": [
+    "87101331.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "PauseAllStreams",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "body_exists_not_emitted",
+   "evidence": [
+    "unresolved_families:global.named:body_exists_not_emitted",
+    "link_census refs=1",
+    "annotation function"
+   ],
+   "action": "修 emit 发射条件（不补假体）",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_exists_not_emitted; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?aWa014@@3PADA",
+   "refs": [
+    "87101331.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "aWa014",
+   "class": null,
+   "family": "data.string",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.string:definition_exists_not_annotated",
+    "link_census refs=1",
+    "pdb_global 0x005E5C10"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?aWa015@@3PADA",
+   "refs": [
+    "87101331.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "aWa015",
+   "class": null,
+   "family": "data.string",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.string:definition_exists_not_annotated",
+    "link_census refs=1",
+    "pdb_global 0x005E5C4C"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?aUiCombatResult@@3PADA",
+   "refs": [
+    "14826767.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "aUiCombatResult",
+   "class": null,
+   "family": "data.string",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.string:definition_exists_not_annotated",
+    "link_census refs=1",
+    "pdb_global 0x005EC584"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?j_Method_4D70B0@@YA_NPAX@Z",
+   "refs": [
+    "68074366.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "j_Method_4D70B0",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "body_exists_not_emitted",
+   "evidence": [
+    "unresolved_families:global.named:body_exists_not_emitted",
+    "link_census refs=1",
+    "annotation function"
+   ],
+   "action": "修 emit 发射条件（不补假体）",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_exists_not_emitted; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?aWa012@@3PADA",
+   "refs": [
+    "68074366.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "aWa012",
+   "class": null,
+   "family": "data.string",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.string:definition_exists_not_annotated",
+    "link_census refs=1",
+    "pdb_global 0x005E5BE8"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?aWa013@@3PADA",
+   "refs": [
+    "68074366.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "aWa013",
+   "class": null,
+   "family": "data.string",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.string:definition_exists_not_annotated",
+    "link_census refs=1",
+    "pdb_global 0x005E5BF0"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?ProcessKeyboard@@YAXH@Z",
+   "refs": [
+    "68074366.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "ProcessKeyboard",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "body_exists_not_emitted",
+   "evidence": [
+    "unresolved_families:global.named:body_exists_not_emitted",
+    "link_census refs=1",
+    "annotation function"
+   ],
+   "action": "修 emit 发射条件（不补假体）",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_exists_not_emitted; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?compiler_init_00509230@@YAXXZ",
+   "refs": [
+    "68074366.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "compiler_init_00509230",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "body_exists_not_emitted",
+   "evidence": [
+    "unresolved_families:global.named:body_exists_not_emitted",
+    "link_census refs=1",
+    "annotation function"
+   ],
+   "action": "修 emit 发射条件（不补假体）",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_exists_not_emitted; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?aWd026@@3PADA",
+   "refs": [
+    "68074366.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "aWd026",
+   "class": null,
+   "family": "data.string",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.string:definition_exists_not_annotated",
+    "link_census refs=1",
+    "pdb_global 0x005E7690"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?aWd027@@3PADA",
+   "refs": [
+    "68074366.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "aWd027",
+   "class": null,
+   "family": "data.string",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.string:definition_exists_not_annotated",
+    "link_census refs=1",
+    "pdb_global 0x005E7680"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?aWd024@@3PADA",
+   "refs": [
+    "68074366.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "aWd024",
+   "class": null,
+   "family": "data.string",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.string:definition_exists_not_annotated",
+    "link_census refs=1",
+    "pdb_global 0x005E7674"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?aWd030@@3PADA",
+   "refs": [
+    "68074366.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "aWd030",
+   "class": null,
+   "family": "data.string",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.string:definition_exists_not_annotated",
+    "link_census refs=1",
+    "pdb_global 0x005E7698"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?aWd028@@3PADA",
+   "refs": [
+    "68074366.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "aWd028",
+   "class": null,
+   "family": "data.string",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.string:definition_exists_not_annotated",
+    "link_census refs=1",
+    "pdb_global 0x005E76A8"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?aWd023@@3PADA",
+   "refs": [
+    "68074366.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "aWd023",
+   "class": null,
+   "family": "data.string",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.string:definition_exists_not_annotated",
+    "link_census refs=1",
+    "pdb_global 0x005E7688"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?aWe020@@3PADA",
+   "refs": [
+    "68074366.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "aWe020",
+   "class": null,
+   "family": "data.string",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.string:definition_exists_not_annotated",
+    "link_census refs=1",
+    "pdb_global 0x005E76B8"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?aWe033@@3PADA",
+   "refs": [
+    "68074366.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "aWe033",
+   "class": null,
+   "family": "data.string",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.string:definition_exists_not_annotated",
+    "link_census refs=1",
+    "pdb_global 0x005E76D0"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?aCbdataFlexcamD_0@@3PADA",
+   "refs": [
+    "77754066.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "aCbdataFlexcamD_0",
+   "class": null,
+   "family": "unmatched_idb_name",
+   "root_cause": "idb_name_not_in_family_snapshot",
+   "evidence": [
+    "IDB 名 aCbdataFlexcamD_0",
+    "不在 unresolved_families 504 行快照"
+   ],
+   "action": "按当前链接日志重新归因；先落 annotation 实体",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=idb_name_not_in_family_snapshot; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "??0RoleCamera@@QAE@XZ",
+   "refs": [
+    "77754066.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "RoleCamera",
+   "class": null,
+   "family": "ctor_dtor",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:ctor_dtor:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "pdb ctor/dtor 0x0044F074"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_in_binary_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?compiler_init_005090A0@@YAXXZ",
+   "refs": [
+    "93029787.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "compiler_init_005090A0",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "body_exists_not_emitted",
+   "evidence": [
+    "unresolved_families:global.named:body_exists_not_emitted",
+    "link_census refs=1",
+    "annotation function"
+   ],
+   "action": "修 emit 发射条件（不补假体）",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_exists_not_emitted; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?compiler_init_00511CA0@@YAHXZ",
+   "refs": [
+    "59418331.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "compiler_init_00511CA0",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "body_exists_not_emitted",
+   "evidence": [
+    "unresolved_families:global.named:body_exists_not_emitted",
+    "link_census refs=1",
+    "annotation function"
+   ],
+   "action": "修 emit 发射条件（不补假体）",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_exists_not_emitted; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "??0UICoverFrm@@QAE@XZ",
+   "refs": [
+    "59418331.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "UICoverFrm",
+   "class": null,
+   "family": "ctor_dtor",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:ctor_dtor:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "pdb ctor/dtor 0x004DD004"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_in_binary_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?compiler_init_00512420@@YAHXZ",
+   "refs": [
+    "17335321.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "compiler_init_00512420",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "body_exists_not_emitted",
+   "evidence": [
+    "unresolved_families:global.named:body_exists_not_emitted",
+    "link_census refs=1",
+    "annotation function"
+   ],
+   "action": "修 emit 发射条件（不补假体）",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_exists_not_emitted; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?aUiCombatResult_15@@3PADA",
+   "refs": [
+    "63638333.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "aUiCombatResult_15",
+   "class": null,
+   "family": "data.string",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.string:definition_exists_not_annotated",
+    "link_census refs=1",
+    "pdb_global 0x005EAF08"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?aUiCombatResult_14@@3PADA",
+   "refs": [
+    "63638333.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "aUiCombatResult_14",
+   "class": null,
+   "family": "data.string",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.string:definition_exists_not_annotated",
+    "link_census refs=1",
+    "pdb_global 0x005EAF28"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?aUiCombatStateS@@3PADA",
+   "refs": [
+    "63638333.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "aUiCombatStateS",
+   "class": null,
+   "family": "data.string",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.string:definition_exists_not_annotated",
+    "link_census refs=1",
+    "pdb_global 0x005EB894"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?aUiCombatStateS_0@@3PADA",
+   "refs": [
+    "63638333.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "aUiCombatStateS_0",
+   "class": null,
+   "family": "data.string",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.string:definition_exists_not_annotated",
+    "link_census refs=1",
+    "pdb_global 0x005EB204"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?aUiCombatDialog@@3PADA",
+   "refs": [
+    "63638333.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "aUiCombatDialog",
+   "class": null,
+   "family": "data.string",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.string:definition_exists_not_annotated",
+    "link_census refs=1",
+    "pdb_global 0x00571FE4"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?aUiCombatTrickn_0@@3PADA",
+   "refs": [
+    "63638333.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "aUiCombatTrickn_0",
+   "class": null,
+   "family": "data.string",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.string:definition_exists_not_annotated",
+    "link_census refs=1",
+    "pdb_global 0x005EB430"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?aUiCombatTrickn@@3PADA",
+   "refs": [
+    "63638333.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "aUiCombatTrickn",
+   "class": null,
+   "family": "data.string",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.string:definition_exists_not_annotated",
+    "link_census refs=1",
+    "pdb_global 0x005EB450"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?accessor_004792D0@@YAHXZ",
+   "refs": [
+    "77886843.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "accessor_004792D0",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "body_exists_not_emitted",
+   "evidence": [
+    "unresolved_families:global.named:body_exists_not_emitted",
+    "link_census refs=1",
+    "annotation function"
+   ],
+   "action": "修 emit 发射条件（不补假体）",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_exists_not_emitted; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?InitEffClass@CEffMgr@@QAEHXZ",
+   "refs": [
+    "96497227.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "InitEffClass",
+   "class": "CEffMgr",
+   "family": "member.CEffMgr",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.CEffMgr:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x004cded0",
+   "insn": "4cded0:\t56                   \tpush   esi<br>4cded1:\t6a 00                \tpush   0x0<br>4cded3:\t6a 00                \tpush   0x0",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?CreateTask@CEffSParticle@@UAEPADD@Z",
+   "refs": [
+    "41695944.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "CreateTask",
+   "class": "CEffSParticle",
+   "family": "member.CEffSParticle",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.CEffSParticle:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "annotation method name",
+    "pdb member 0x00605CC6"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x004d5860",
+   "insn": "4d5860:\t83 e9 0c             \tsub    ecx,0xc<br>4d5863:\te9 98 f6 ff ff       \tjmp    0x4d4f00<br>4d5868:\tcc                   \tint3",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?UpdateFrame_4d4fc0@CEffSParticle@@UAEXXZ",
+   "refs": [
+    "41695944.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "UpdateFrame_4d4fc0",
+   "class": "CEffSParticle",
+   "family": "member.CEffSParticle",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.CEffSParticle:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x004d5850",
+   "insn": "4d5850:\t83 e9 0c             \tsub    ecx,0xc<br>4d5853:\te9 68 f7 ff ff       \tjmp    0x4d4fc0<br>4d5858:\tcc                   \tint3",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?UpdateTasks@CEffShock@@UAEXXZ",
+   "refs": [
+    "95707138.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "UpdateTasks",
+   "class": "CEffShock",
+   "family": "member.CEffShock",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.CEffShock:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x004d4de0",
+   "insn": "4d4de0:\t83 e9 0c             \tsub    ecx,0xc<br>4d4de3:\te9 d8 ef ff ff       \tjmp    0x4d3dc0<br>4d4de8:\tcc                   \tint3",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?UpdateFrame_4c8bf0@CEffgbParticle@@UAEXXZ",
+   "refs": [
+    "7340823.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "UpdateFrame_4c8bf0",
+   "class": "CEffgbParticle",
+   "family": "member.CEffgbParticle",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.CEffgbParticle:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x004c9530",
+   "insn": "4c9530:\t83 e9 0c             \tsub    ecx,0xc<br>4c9533:\te9 b8 f6 ff ff       \tjmp    0x4c8bf0<br>4c9538:\tcc                   \tint3",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?DirectInput8Create@@YAHZZ",
+   "refs": [
+    "79008338.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "true_external",
+   "idb_name": null,
+   "class": null,
+   "family": "import_lib",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "导入修饰名 ?DirectInput8Create@@YAHZZ",
+    "link_census refs=1",
+    "lib_overrides 未为该符号提供本地库（当前仅 ??1gbLightObj 有 override）"
+   ],
+   "action": "external_exclusions/ignore_call_names 记账；不补游戏体",
+   "library": "unknown import",
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?FileSysInit@@YAHZZ",
+   "refs": [
+    "93351831.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "FileSysInit",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "prototype_signature_mismatch",
+   "evidence": [
+    "pal3/src/free_functions.cpp:118 定义 int FileSysInit()",
+    "pal3/src/GameBase/PAL3.cpp:93 声明 int FileSysInit(...)（变参导致 Z 结尾）"
+   ],
+   "action": "修调用侧原型：`pal3/src/GameBase/PAL3.cpp:93` 是 `int FileSysInit(...)` varargs 桩，`pal3/src/free_functions.cpp:118` 有 `int FileSysInit()` 定义；统一为 0 参并发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=prototype_signature_mismatch; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "??0JusticeBookUI@@QAE@XZ",
+   "refs": [
+    "36505939.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "JusticeBookUI",
+   "class": null,
+   "family": "ctor_dtor",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:ctor_dtor:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "pdb ctor/dtor 0x005407B4"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_in_binary_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?CloseCommandDialog@CCBUICtrl@@QAEHXZ",
+   "refs": [
+    "15377412.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "CloseCommandDialog",
+   "class": "CCBUICtrl",
+   "family": "member.CCBUICtrl",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.CCBUICtrl:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x004e4d50",
+   "insn": "4e4d50:\te8 7b 3e f2 ff       \tcall   0x408bd0<br>4e4d55:\ta1 18 99 7a 01       \tmov    eax,ds:0x17a9918<br>4e4d5a:\t6a 00                \tpush   0x0",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?GetEditBoxText@@YAPADPAUHWND__@@@Z",
+   "refs": [
+    "15377412.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "GetEditBoxText",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "body_exists_not_emitted",
+   "evidence": [
+    "unresolved_families:global.named:body_exists_not_emitted",
+    "link_census refs=1",
+    "annotation function"
+   ],
+   "action": "修 emit 发射条件（不补假体）",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_exists_not_emitted; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?aUiCombatContro_33@@3PADA",
+   "refs": [
+    "15377412.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "aUiCombatContro_33",
+   "class": null,
+   "family": "data.string",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.string:definition_exists_not_annotated",
+    "link_census refs=1",
+    "pdb_global 0x005EC5E4"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?aUiCombatContro@@3PADA",
+   "refs": [
+    "15377412.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "aUiCombatContro",
+   "class": null,
+   "family": "data.string",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.string:definition_exists_not_annotated",
+    "link_census refs=1",
+    "pdb_global 0x005ECC40"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?nullsub@CEffGroupNode@@UAEHXZ",
+   "refs": [
+    "41358534.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "nullsub",
+   "class": "CEffGroupNode",
+   "family": "member.CEffGroupNode",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.CEffGroupNode:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x004b7f70",
+   "insn": "4b7f70:\tc2 04 00             \tret    0x4<br>4b7f73:\t90                   \tnop<br>4b7f74:\t90                   \tnop",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?HideAll@JusticeBookUI@@UAEXXZ",
+   "refs": [
+    "76633603.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "HideAll",
+   "class": "JusticeBookUI",
+   "family": "member.JusticeBookUI",
+   "root_cause": "inherited_or_phantom_slot",
+   "evidence": [
+    "unresolved_families:member.JusticeBookUI:inherited_or_phantom_slot",
+    "link_census refs=1",
+    "no pdb/ida/annotation match"
+   ],
+   "action": "继承/幻影槽：对齐 vtable owner",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=inherited_or_phantom_slot; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?accessor_00452550@@YAHXZ",
+   "refs": [
+    "94759426.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "accessor_00452550",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "body_exists_not_emitted",
+   "evidence": [
+    "unresolved_families:global.named:body_exists_not_emitted",
+    "link_census refs=1",
+    "annotation function"
+   ],
+   "action": "修 emit 发射条件（不补假体）",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_exists_not_emitted; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?_nearby_452570@UITitle_BBTY@@QAEXXZ",
+   "refs": [
+    "94759426.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "_nearby_452570",
+   "class": "UITitle_BBTY",
+   "family": "member.UITitle_BBTY",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.UITitle_BBTY:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x00452570",
+   "insn": "452570:\td9 05 b8 b1 56 00    \tfld    DWORD PTR ds:0x56b1b8<br>452576:\tdc c0                \tfadd   st(0),st<br>452578:\td9 1d b8 25 dc 00    \tfstp   DWORD PTR ds:0xdc25b8",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?VisUpdate@RenderTargetNode@@UAEXXZ",
+   "refs": [
+    "60709292.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "VisUpdate",
+   "class": "RenderTargetNode",
+   "family": "member.RenderTargetNode",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.RenderTargetNode:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x0054211a",
+   "insn": "54211a:\tff 25 ac a3 56 00    \tjmp    DWORD PTR ds:0x56a3ac<br>542120:\tff 25 80 a4 56 00    \tjmp    DWORD PTR ds:0x56a480<br>542126:\tff 25 84 a4 56 00    \tjmp    DWORD PTR ds:0x56a484",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "??1RenderTargetNode@@UAE@XZ",
+   "refs": [
+    "60709292.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "RenderTargetNode",
+   "class": null,
+   "family": "ctor_dtor",
+   "root_cause": "phantom_ctor_dtor",
+   "evidence": [
+    "unresolved_families:ctor_dtor:phantom_ctor_dtor",
+    "link_census refs=1",
+    "no pdb/ida/annotation match"
+   ],
+   "action": "先证 ctor/dtor 是否真体/内联",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=phantom_ctor_dtor; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?OnMessage@scScriptInstance@@UAEHHIH@Z",
+   "refs": [
+    "8058186.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "OnMessage",
+   "class": "scScriptInstance",
+   "family": "member.scScriptInstance",
+   "root_cause": "inherited_or_phantom_slot",
+   "evidence": [
+    "unresolved_families:member.scScriptInstance:inherited_or_phantom_slot",
+    "link_census refs=1",
+    "no pdb/ida/annotation match"
+   ],
+   "action": "继承/幻影槽：对齐 vtable owner",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=inherited_or_phantom_slot; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?Create@scScriptInstance@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z",
+   "refs": [
+    "8058186.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "Create",
+   "class": "scScriptInstance",
+   "family": "member.scScriptInstance",
+   "root_cause": "inherited_or_phantom_slot",
+   "evidence": [
+    "unresolved_families:member.scScriptInstance:inherited_or_phantom_slot",
+    "link_census refs=1",
+    "no pdb/ida/annotation match"
+   ],
+   "action": "继承/幻影槽：对齐 vtable owner",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=inherited_or_phantom_slot; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?HideAll@scScriptInstance@@UAEXXZ",
+   "refs": [
+    "8058186.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "HideAll",
+   "class": "scScriptInstance",
+   "family": "member.scScriptInstance",
+   "root_cause": "inherited_or_phantom_slot",
+   "evidence": [
+    "unresolved_families:member.scScriptInstance:inherited_or_phantom_slot",
+    "link_census refs=1",
+    "no pdb/ida/annotation match"
+   ],
+   "action": "继承/幻影槽：对齐 vtable owner",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=inherited_or_phantom_slot; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?Update@UIEmote@@UAEHHH@Z",
+   "refs": [
+    "8058186.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "Update",
+   "class": "UIEmote",
+   "family": "member.UIEmote",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.UIEmote:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "pdb member 0x004E6163"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_in_binary_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?ShowClipped@scScriptInstance@@UAEXH@Z",
+   "refs": [
+    "8058186.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "ShowClipped",
+   "class": "scScriptInstance",
+   "family": "member.scScriptInstance",
+   "root_cause": "inherited_or_phantom_slot",
+   "evidence": [
+    "unresolved_families:member.scScriptInstance:inherited_or_phantom_slot",
+    "link_census refs=1",
+    "no pdb/ida/annotation match"
+   ],
+   "action": "继承/幻影槽：对齐 vtable owner",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=inherited_or_phantom_slot; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?Update@scScriptInstance@@UAEHHH@Z",
+   "refs": [
+    "8058186.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "Update",
+   "class": "scScriptInstance",
+   "family": "member.scScriptInstance",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.scScriptInstance:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x0044e980",
+   "insn": "44e980:\t56                   \tpush   esi<br>44e981:\t8b f1                \tmov    esi,ecx<br>44e983:\t8b 46 38             \tmov    eax,DWORD PTR [esi+0x38]",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?Render@scScriptInstance@@UAEXXZ",
+   "refs": [
+    "8058186.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "Render",
+   "class": "scScriptInstance",
+   "family": "member.scScriptInstance",
+   "root_cause": "inherited_or_phantom_slot",
+   "evidence": [
+    "unresolved_families:member.scScriptInstance:inherited_or_phantom_slot",
+    "link_census refs=1",
+    "no pdb/ida/annotation match"
+   ],
+   "action": "继承/幻影槽：对齐 vtable owner",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=inherited_or_phantom_slot; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "??1scScriptInstance@@UAE@XZ",
+   "refs": [
+    "8058186.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "scScriptInstance",
+   "class": null,
+   "family": "ctor_dtor",
+   "root_cause": "phantom_ctor_dtor",
+   "evidence": [
+    "unresolved_families:ctor_dtor:phantom_ctor_dtor",
+    "link_census refs=1",
+    "no pdb/ida/annotation match"
+   ],
+   "action": "先证 ctor/dtor 是否真体/内联",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=phantom_ctor_dtor; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "(__imp_??0gbColorQuad@@QAE@K@Z)",
+   "refs": [
+    "65206859.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "true_external",
+   "idb_name": null,
+   "class": null,
+   "family": "import_lib",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "导入修饰名 (__imp_??0gbColorQuad@@QAE@K@Z)",
+    "link_census refs=1",
+    "lib_overrides 未为该符号提供本地库（当前仅 ??1gbLightObj 有 override）"
+   ],
+   "action": "external_exclusions/ignore_call_names 记账；不补游戏体",
+   "library": "gbengine.lib / gbengine.dll",
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "??0UILoadingFrm@@QAE@XZ",
+   "refs": [
+    "52995904.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "UILoadingFrm",
+   "class": null,
+   "family": "ctor_dtor",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:ctor_dtor:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "pdb ctor/dtor 0x004E99D4"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_in_binary_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?ctor@UIListBox@@QAEHXZ",
+   "refs": [
+    "52995904.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "ctor",
+   "class": "UIListBox",
+   "family": "member.UIListBox",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.UIListBox:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x00527950",
+   "insn": "527950:\t6a ff                \tpush   0xffffffff<br>527952:\t68 58 7f 56 00       \tpush   0x567f58<br>527957:\t64 a1 00 00 00 00    \tmov    eax,fs:0x0",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "??0UITitle_ArcSave@@QAE@XZ",
+   "refs": [
+    "52995904.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "UITitle_ArcSave",
+   "class": null,
+   "family": "ctor_dtor",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:ctor_dtor:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "pdb ctor/dtor 0x004F0644"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_in_binary_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "??0UISceneFrm@@QAE@XZ",
+   "refs": [
+    "52995904.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "UISceneFrm",
+   "class": null,
+   "family": "ctor_dtor",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:ctor_dtor:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "pdb ctor/dtor 0x004ED514"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_in_binary_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "??0UIStaticFlip@@QAE@XZ",
+   "refs": [
+    "3885099.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "UIStaticFlip",
+   "class": null,
+   "family": "ctor_dtor",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:ctor_dtor:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "pdb ctor/dtor 0x004CD9AF"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_in_binary_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?ctor@SceneObj@@QAEHXZ",
+   "refs": [
+    "59786644.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "ctor",
+   "class": "SceneObj",
+   "family": "member.SceneObj",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.SceneObj:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x00452fd0",
+   "insn": "452fd0:\t51                   \tpush   ecx<br>452fd1:\t56                   \tpush   esi<br>452fd2:\t8b f1                \tmov    esi,ecx",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?_init_4530c0@SceneObj@@QAEXPBD@Z",
+   "refs": [
+    "59786644.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "_init_4530c0",
+   "class": "SceneObj",
+   "family": "member.SceneObj",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.SceneObj:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x004530c0",
+   "insn": "4530c0:\t51                   \tpush   ecx<br>4530c1:\t53                   \tpush   ebx<br>4530c2:\t55                   \tpush   ebp",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?HandleDllEntryUITitle@@YGHHHH@Z",
+   "refs": [
+    "48117514.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "HandleDllEntryUITitle",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "body_exists_not_emitted",
+   "evidence": [
+    "unresolved_families:global.named:body_exists_not_emitted",
+    "link_census refs=1",
+    "annotation function"
+   ],
+   "action": "修 emit 发射条件（不补假体）",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_exists_not_emitted; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?SnowDraw@WeatherEffectNode@@UAEXXZ",
+   "refs": [
+    "47359949.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "SnowDraw",
+   "class": "WeatherEffectNode",
+   "family": "member.WeatherEffectNode",
+   "root_cause": "vtable_import_thunk",
+   "evidence": [
+    "unresolved_families:member.WeatherEffectNode:vtable_import_thunk",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "导入 vtable thunk：记 external/alias",
+   "library": null,
+   "va": "0x005420c0",
+   "insn": "5420c0:\tff 25 04 a2 56 00    \tjmp    DWORD PTR ds:0x56a204<br>5420c6:\tff 25 08 a2 56 00    \tjmp    DWORD PTR ds:0x56a208<br>5420cc:\tff 25 0c a2 56 00    \tjmp    DWORD PTR ds:0x56a20c",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?Update_5420c6@WeatherEffectNode@@UAEXXZ",
+   "refs": [
+    "47359949.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "Update_5420c6",
+   "class": "WeatherEffectNode",
+   "family": "member.WeatherEffectNode",
+   "root_cause": "vtable_import_thunk",
+   "evidence": [
+    "unresolved_families:member.WeatherEffectNode:vtable_import_thunk",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "导入 vtable thunk：记 external/alias",
+   "library": null,
+   "va": "0x005420c6",
+   "insn": "5420c6:\tff 25 08 a2 56 00    \tjmp    DWORD PTR ds:0x56a208<br>5420cc:\tff 25 0c a2 56 00    \tjmp    DWORD PTR ds:0x56a20c<br>5420d2:\tff 25 10 a2 56 00    \tjmp    DWORD PTR ds:0x56a210",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?Draw@WeatherEffectNode@@UAEXXZ",
+   "refs": [
+    "47359949.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "Draw",
+   "class": "WeatherEffectNode",
+   "family": "member.WeatherEffectNode",
+   "root_cause": "vtable_import_thunk",
+   "evidence": [
+    "unresolved_families:member.WeatherEffectNode:vtable_import_thunk",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "导入 vtable thunk：记 external/alias",
+   "library": null,
+   "va": "0x005420cc",
+   "insn": "5420cc:\tff 25 0c a2 56 00    \tjmp    DWORD PTR ds:0x56a20c<br>5420d2:\tff 25 10 a2 56 00    \tjmp    DWORD PTR ds:0x56a210<br>5420d8:\tff 25 6c a2 56 00    \tjmp    DWORD PTR ds:0x56a26c",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?RainUpdate@WeatherEffectNode@@UAEXM@Z",
+   "refs": [
+    "47359949.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "RainUpdate",
+   "class": "WeatherEffectNode",
+   "family": "member.WeatherEffectNode",
+   "root_cause": "vtable_import_thunk",
+   "evidence": [
+    "unresolved_families:member.WeatherEffectNode:vtable_import_thunk",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "导入 vtable thunk：记 external/alias",
+   "library": null,
+   "va": "0x005420d2",
+   "insn": "5420d2:\tff 25 10 a2 56 00    \tjmp    DWORD PTR ds:0x56a210<br>5420d8:\tff 25 6c a2 56 00    \tjmp    DWORD PTR ds:0x56a26c<br>5420de:\tff 25 70 a2 56 00    \tjmp    DWORD PTR ds:0x56a270",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?Compute@WeatherEffectNode@@UAEXXZ",
+   "refs": [
+    "47359949.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "Compute",
+   "class": "WeatherEffectNode",
+   "family": "member.WeatherEffectNode",
+   "root_cause": "vtable_import_thunk",
+   "evidence": [
+    "unresolved_families:member.WeatherEffectNode:vtable_import_thunk",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "导入 vtable thunk：记 external/alias",
+   "library": null,
+   "va": "0x005420a8",
+   "insn": "5420a8:\tff 25 b8 a5 56 00    \tjmp    DWORD PTR ds:0x56a5b8<br>5420ae:\tff 25 b4 a5 56 00    \tjmp    DWORD PTR ds:0x56a5b4<br>5420b4:\tff 25 b0 a5 56 00    \tjmp    DWORD PTR ds:0x56a5b0",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?GetEffectOnPoint@WeatherEffectNode@@UAEXXZ",
+   "refs": [
+    "47359949.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "GetEffectOnPoint",
+   "class": "WeatherEffectNode",
+   "family": "member.WeatherEffectNode",
+   "root_cause": "vtable_import_thunk",
+   "evidence": [
+    "unresolved_families:member.WeatherEffectNode:vtable_import_thunk",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "导入 vtable thunk：记 external/alias",
+   "library": null,
+   "va": "0x005420ae",
+   "insn": "5420ae:\tff 25 b4 a5 56 00    \tjmp    DWORD PTR ds:0x56a5b4<br>5420b4:\tff 25 b0 a5 56 00    \tjmp    DWORD PTR ds:0x56a5b0<br>5420ba:\tff 25 ac a5 56 00    \tjmp    DWORD PTR ds:0x56a5ac",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?GetBoundSphere_5420b4@WeatherEffectNode@@UAEXXZ",
+   "refs": [
+    "47359949.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "GetBoundSphere_5420b4",
+   "class": "WeatherEffectNode",
+   "family": "member.WeatherEffectNode",
+   "root_cause": "vtable_import_thunk",
+   "evidence": [
+    "unresolved_families:member.WeatherEffectNode:vtable_import_thunk",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "导入 vtable thunk：记 external/alias",
+   "library": null,
+   "va": "0x005420b4",
+   "insn": "5420b4:\tff 25 b0 a5 56 00    \tjmp    DWORD PTR ds:0x56a5b0<br>5420ba:\tff 25 ac a5 56 00    \tjmp    DWORD PTR ds:0x56a5ac<br>5420c0:\tff 25 04 a2 56 00    \tjmp    DWORD PTR ds:0x56a204",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?GetType@WeatherEffectNode@@UAEXXZ",
+   "refs": [
+    "47359949.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "GetType",
+   "class": "WeatherEffectNode",
+   "family": "member.WeatherEffectNode",
+   "root_cause": "vtable_import_thunk",
+   "evidence": [
+    "unresolved_families:member.WeatherEffectNode:vtable_import_thunk",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "导入 vtable thunk：记 external/alias",
+   "library": null,
+   "va": "0x005420ba",
+   "insn": "5420ba:\tff 25 ac a5 56 00    \tjmp    DWORD PTR ds:0x56a5ac<br>5420c0:\tff 25 04 a2 56 00    \tjmp    DWORD PTR ds:0x56a204<br>5420c6:\tff 25 08 a2 56 00    \tjmp    DWORD PTR ds:0x56a208",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?EnableShadow@WeatherEffectNode@@UAEXXZ",
+   "refs": [
+    "47359949.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "EnableShadow",
+   "class": "WeatherEffectNode",
+   "family": "member.WeatherEffectNode",
+   "root_cause": "vtable_import_thunk",
+   "evidence": [
+    "unresolved_families:member.WeatherEffectNode:vtable_import_thunk",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "导入 vtable thunk：记 external/alias",
+   "library": null,
+   "va": "0x00542072",
+   "insn": "542072:\tff 25 18 a5 56 00    \tjmp    DWORD PTR ds:0x56a518<br>542078:\tff 25 14 a5 56 00    \tjmp    DWORD PTR ds:0x56a514<br>54207e:\tff 25 10 a5 56 00    \tjmp    DWORD PTR ds:0x56a510",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?GetAABBox@WeatherEffectNode@@UAEXXZ",
+   "refs": [
+    "47359949.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "GetAABBox",
+   "class": "WeatherEffectNode",
+   "family": "member.WeatherEffectNode",
+   "root_cause": "vtable_import_thunk",
+   "evidence": [
+    "unresolved_families:member.WeatherEffectNode:vtable_import_thunk",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "导入 vtable thunk：记 external/alias",
+   "library": null,
+   "va": "0x00542078",
+   "insn": "542078:\tff 25 14 a5 56 00    \tjmp    DWORD PTR ds:0x56a514<br>54207e:\tff 25 10 a5 56 00    \tjmp    DWORD PTR ds:0x56a510<br>542084:\tff 25 0c a5 56 00    \tjmp    DWORD PTR ds:0x56a50c",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?GetBoundSphere@WeatherEffectNode@@UAEXXZ",
+   "refs": [
+    "47359949.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "GetBoundSphere",
+   "class": "WeatherEffectNode",
+   "family": "member.WeatherEffectNode",
+   "root_cause": "vtable_import_thunk",
+   "evidence": [
+    "unresolved_families:member.WeatherEffectNode:vtable_import_thunk",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "导入 vtable thunk：记 external/alias",
+   "library": null,
+   "va": "0x0054207e",
+   "insn": "54207e:\tff 25 10 a5 56 00    \tjmp    DWORD PTR ds:0x56a510<br>542084:\tff 25 0c a5 56 00    \tjmp    DWORD PTR ds:0x56a50c<br>54208a:\tff 25 1c a3 56 00    \tjmp    DWORD PTR ds:0x56a31c",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?Reset@WeatherEffectNode@@UAEXXZ",
+   "refs": [
+    "47359949.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "Reset",
+   "class": "WeatherEffectNode",
+   "family": "member.WeatherEffectNode",
+   "root_cause": "vtable_import_thunk",
+   "evidence": [
+    "unresolved_families:member.WeatherEffectNode:vtable_import_thunk",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "导入 vtable thunk：记 external/alias",
+   "library": null,
+   "va": "0x00542084",
+   "insn": "542084:\tff 25 0c a5 56 00    \tjmp    DWORD PTR ds:0x56a50c<br>54208a:\tff 25 1c a3 56 00    \tjmp    DWORD PTR ds:0x56a31c<br>542090:\tff 25 e8 a2 56 00    \tjmp    DWORD PTR ds:0x56a2e8",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?Update@WeatherEffectNode@@UAEXXZ",
+   "refs": [
+    "47359949.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "Update",
+   "class": "WeatherEffectNode",
+   "family": "member.WeatherEffectNode",
+   "root_cause": "vtable_import_thunk",
+   "evidence": [
+    "unresolved_families:member.WeatherEffectNode:vtable_import_thunk",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "导入 vtable thunk：记 external/alias",
+   "library": null,
+   "va": "0x0054208a",
+   "insn": "54208a:\tff 25 1c a3 56 00    \tjmp    DWORD PTR ds:0x56a31c<br>542090:\tff 25 e8 a2 56 00    \tjmp    DWORD PTR ds:0x56a2e8<br>542096:\tff 25 e4 a2 56 00    \tjmp    DWORD PTR ds:0x56a2e4",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?Attach@WeatherEffectNode@@UAEXXZ",
+   "refs": [
+    "47359949.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "Attach",
+   "class": "WeatherEffectNode",
+   "family": "member.WeatherEffectNode",
+   "root_cause": "vtable_import_thunk",
+   "evidence": [
+    "unresolved_families:member.WeatherEffectNode:vtable_import_thunk",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "导入 vtable thunk：记 external/alias",
+   "library": null,
+   "va": "0x00542090",
+   "insn": "542090:\tff 25 e8 a2 56 00    \tjmp    DWORD PTR ds:0x56a2e8<br>542096:\tff 25 e4 a2 56 00    \tjmp    DWORD PTR ds:0x56a2e4<br>54209c:\tff 25 c8 a5 56 00    \tjmp    DWORD PTR ds:0x56a5c8",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?AttachSelf@WeatherEffectNode@@UAEXXZ",
+   "refs": [
+    "47359949.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "AttachSelf",
+   "class": "WeatherEffectNode",
+   "family": "member.WeatherEffectNode",
+   "root_cause": "vtable_import_thunk",
+   "evidence": [
+    "unresolved_families:member.WeatherEffectNode:vtable_import_thunk",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "导入 vtable thunk：记 external/alias",
+   "library": null,
+   "va": "0x00542096",
+   "insn": "542096:\tff 25 e4 a2 56 00    \tjmp    DWORD PTR ds:0x56a2e4<br>54209c:\tff 25 c8 a5 56 00    \tjmp    DWORD PTR ds:0x56a5c8<br>5420a2:\tff 25 08 a5 56 00    \tjmp    DWORD PTR ds:0x56a508",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?RenderShadowVolume@WeatherEffectNode@@UAEXXZ",
+   "refs": [
+    "47359949.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "RenderShadowVolume",
+   "class": "WeatherEffectNode",
+   "family": "member.WeatherEffectNode",
+   "root_cause": "vtable_import_thunk",
+   "evidence": [
+    "unresolved_families:member.WeatherEffectNode:vtable_import_thunk",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "导入 vtable thunk：记 external/alias",
+   "library": null,
+   "va": "0x0054209c",
+   "insn": "54209c:\tff 25 c8 a5 56 00    \tjmp    DWORD PTR ds:0x56a5c8<br>5420a2:\tff 25 08 a5 56 00    \tjmp    DWORD PTR ds:0x56a508<br>5420a8:\tff 25 b8 a5 56 00    \tjmp    DWORD PTR ds:0x56a5b8",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?Render@WeatherEffectNode@@UAEXXZ",
+   "refs": [
+    "47359949.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "Render",
+   "class": "WeatherEffectNode",
+   "family": "member.WeatherEffectNode",
+   "root_cause": "vtable_import_thunk",
+   "evidence": [
+    "unresolved_families:member.WeatherEffectNode:vtable_import_thunk",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "导入 vtable thunk：记 external/alias",
+   "library": null,
+   "va": "0x005420a2",
+   "insn": "5420a2:\tff 25 08 a5 56 00    \tjmp    DWORD PTR ds:0x56a508<br>5420a8:\tff 25 b8 a5 56 00    \tjmp    DWORD PTR ds:0x56a5b8<br>5420ae:\tff 25 b4 a5 56 00    \tjmp    DWORD PTR ds:0x56a5b4",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?Initialize_8190@@YA_NPADKZZ",
+   "refs": [
+    "69673569.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "Initialize_8190",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "body_exists_not_emitted",
+   "evidence": [
+    "unresolved_families:global.named:body_exists_not_emitted",
+    "link_census refs=1",
+    "annotation function"
+   ],
+   "action": "修 emit 发射条件（不补假体）",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_exists_not_emitted; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "unresolved external symbol _BinkOpenMiles",
+   "refs": [
+    "69673569.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "true_external",
+   "idb_name": null,
+   "class": null,
+   "family": "import_lib",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "导入修饰名 unresolved external symbol _BinkOpenMiles",
+    "link_census refs=1",
+    "lib_overrides 未为该符号提供本地库（当前仅 ??1gbLightObj 有 override）"
+   ],
+   "action": "external_exclusions/ignore_call_names 记账；不补游戏体",
+   "library": "binkw32.lib / binkw32.dll",
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "unresolved external symbol _BinkSetSoundSystem",
+   "refs": [
+    "69673569.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "true_external",
+   "idb_name": null,
+   "class": null,
+   "family": "import_lib",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "导入修饰名 unresolved external symbol _BinkSetSoundSystem",
+    "link_census refs=1",
+    "lib_overrides 未为该符号提供本地库（当前仅 ??1gbLightObj 有 override）"
+   ],
+   "action": "external_exclusions/ignore_call_names 记账；不补游戏体",
+   "library": "binkw32.lib / binkw32.dll",
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "unresolved external symbol _BinkOpenDirectSound",
+   "refs": [
+    "69673569.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "true_external",
+   "idb_name": null,
+   "class": null,
+   "family": "import_lib",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "导入修饰名 unresolved external symbol _BinkOpenDirectSound",
+    "link_census refs=1",
+    "lib_overrides 未为该符号提供本地库（当前仅 ??1gbLightObj 有 override）"
+   ],
+   "action": "external_exclusions/ignore_call_names 记账；不补游戏体",
+   "library": "binkw32.lib / binkw32.dll",
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "unresolved external symbol _BinkClose",
+   "refs": [
+    "69673569.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "true_external",
+   "idb_name": null,
+   "class": null,
+   "family": "import_lib",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "导入修饰名 unresolved external symbol _BinkClose",
+    "link_census refs=1",
+    "lib_overrides 未为该符号提供本地库（当前仅 ??1gbLightObj 有 override）"
+   ],
+   "action": "external_exclusions/ignore_call_names 记账；不补游戏体",
+   "library": "binkw32.lib / binkw32.dll",
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "unresolved external symbol _BinkWait",
+   "refs": [
+    "69673569.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "true_external",
+   "idb_name": null,
+   "class": null,
+   "family": "import_lib",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "导入修饰名 unresolved external symbol _BinkWait",
+    "link_census refs=1",
+    "lib_overrides 未为该符号提供本地库（当前仅 ??1gbLightObj 有 override）"
+   ],
+   "action": "external_exclusions/ignore_call_names 记账；不补游戏体",
+   "library": "binkw32.lib / binkw32.dll",
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "unresolved external symbol _BinkNextFrame",
+   "refs": [
+    "69673569.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "true_external",
+   "idb_name": null,
+   "class": null,
+   "family": "import_lib",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "导入修饰名 unresolved external symbol _BinkNextFrame",
+    "link_census refs=1",
+    "lib_overrides 未为该符号提供本地库（当前仅 ??1gbLightObj 有 override）"
+   ],
+   "action": "external_exclusions/ignore_call_names 记账；不补游戏体",
+   "library": "binkw32.lib / binkw32.dll",
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "unresolved external symbol _BinkCopyToBuffer",
+   "refs": [
+    "69673569.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "true_external",
+   "idb_name": null,
+   "class": null,
+   "family": "import_lib",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "导入修饰名 unresolved external symbol _BinkCopyToBuffer",
+    "link_census refs=1",
+    "lib_overrides 未为该符号提供本地库（当前仅 ??1gbLightObj 有 override）"
+   ],
+   "action": "external_exclusions/ignore_call_names 记账；不补游戏体",
+   "library": "binkw32.lib / binkw32.dll",
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "unresolved external symbol _BinkDoFrame",
+   "refs": [
+    "69673569.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "true_external",
+   "idb_name": null,
+   "class": null,
+   "family": "import_lib",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "导入修饰名 unresolved external symbol _BinkDoFrame",
+    "link_census refs=1",
+    "lib_overrides 未为该符号提供本地库（当前仅 ??1gbLightObj 有 override）"
+   ],
+   "action": "external_exclusions/ignore_call_names 记账；不补游戏体",
+   "library": "binkw32.lib / binkw32.dll",
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?CheckUIVisible@@YA_NH@Z",
+   "refs": [
+    "69673569.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "CheckUIVisible",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "body_exists_not_emitted",
+   "evidence": [
+    "unresolved_families:global.named:body_exists_not_emitted",
+    "link_census refs=1",
+    "annotation function"
+   ],
+   "action": "修 emit 发射条件（不补假体）",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_exists_not_emitted; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "unresolved external symbol _BinkSetVolume",
+   "refs": [
+    "69673569.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "true_external",
+   "idb_name": null,
+   "class": null,
+   "family": "import_lib",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "导入修饰名 unresolved external symbol _BinkSetVolume",
+    "link_census refs=1",
+    "lib_overrides 未为该符号提供本地库（当前仅 ??1gbLightObj 有 override）"
+   ],
+   "action": "external_exclusions/ignore_call_names 记账；不补游戏体",
+   "library": "binkw32.lib / binkw32.dll",
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "unresolved external symbol _BinkOpen",
+   "refs": [
+    "69673569.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "true_external",
+   "idb_name": null,
+   "class": null,
+   "family": "import_lib",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "导入修饰名 unresolved external symbol _BinkOpen",
+    "link_census refs=1",
+    "lib_overrides 未为该符号提供本地库（当前仅 ??1gbLightObj 有 override）"
+   ],
+   "action": "external_exclusions/ignore_call_names 记账；不补游戏体",
+   "library": "binkw32.lib / binkw32.dll",
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "unresolved external symbol _D3DXVec3Normalize@8",
+   "refs": [
+    "13387329.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "true_external",
+   "idb_name": null,
+   "class": null,
+   "family": "import_lib",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "导入修饰名 unresolved external symbol _D3DXVec3Normalize@8",
+    "link_census refs=1",
+    "lib_overrides 未为该符号提供本地库（当前仅 ??1gbLightObj 有 override）"
+   ],
+   "action": "external_exclusions/ignore_call_names 记账；不补游戏体",
+   "library": "d3dx9.lib / d3dx9_*.dll",
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?unk_5D3C6C@@3MA",
+   "refs": [
+    "76316618.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "unk_5D3C6C",
+   "class": null,
+   "family": "data.scalar",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.scalar:definition_exists_not_annotated",
+    "link_census refs=1",
+    "ida_global float"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "(__imp_?GetViewMatrix@gbGfxManager@@QAEPBUgbMatrix4@@XZ)",
+   "refs": [
+    "76316618.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "true_external",
+   "idb_name": null,
+   "class": null,
+   "family": "import_lib",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "导入修饰名 (__imp_?GetViewMatrix@gbGfxManager@@QAEPBUgbMatrix4@@XZ)",
+    "link_census refs=1",
+    "lib_overrides 未为该符号提供本地库（当前仅 ??1gbLightObj 有 override）"
+   ],
+   "action": "external_exclusions/ignore_call_names 记账；不补游戏体",
+   "library": "gbengine.lib / gbengine.dll",
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "(__imp_?GetWorldMatrix@gbGfxManager@@QAEPBUgbMatrix4@@XZ)",
+   "refs": [
+    "76316618.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "true_external",
+   "idb_name": null,
+   "class": null,
+   "family": "import_lib",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "导入修饰名 (__imp_?GetWorldMatrix@gbGfxManager@@QAEPBUgbMatrix4@@XZ)",
+    "link_census refs=1",
+    "lib_overrides 未为该符号提供本地库（当前仅 ??1gbLightObj 有 override）"
+   ],
+   "action": "external_exclusions/ignore_call_names 记账；不补游戏体",
+   "library": "gbengine.lib / gbengine.dll",
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?ProcessNearby@SceneObj@@QAEXPAK@Z",
+   "refs": [
+    "86149811.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "ProcessNearby",
+   "class": "SceneObj",
+   "family": "member.SceneObj",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.SceneObj:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x0053f4f0",
+   "insn": "53f4f0:\tc7 01 58 0a 57 00    \tmov    DWORD PTR [ecx],0x570a58<br>53f4f6:\tc3                   \tret<br>53f4f7:\t90                   \tnop",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?HandleDllEntryRoleSystem@@YGHHHH@Z",
+   "refs": [
+    "73147553.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "HandleDllEntryRoleSystem",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "body_exists_not_emitted",
+   "evidence": [
+    "unresolved_families:global.named:body_exists_not_emitted",
+    "link_census refs=1",
+    "annotation function"
+   ],
+   "action": "修 emit 发射条件（不补假体）",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_exists_not_emitted; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?_nearby_41cbc0@CameraCtrl@@QAEXXZ",
+   "refs": [
+    "99402322.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "_nearby_41cbc0",
+   "class": "CameraCtrl",
+   "family": "member.CameraCtrl",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.CameraCtrl:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x0041cbc0",
+   "insn": "41cbc0:\tc7 01 c0 a9 56 00    \tmov    DWORD PTR [ecx],0x56a9c0<br>41cbc6:\tc3                   \tret<br>41cbc7:\t90                   \tnop",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?SingletonThunk_00431E70@@YAPAVPtrArray@@XZ",
+   "refs": [
+    "10806134.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "SingletonThunk_00431E70",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "body_exists_not_emitted",
+   "evidence": [
+    "unresolved_families:global.named:body_exists_not_emitted",
+    "link_census refs=1",
+    "annotation function",
+    "disasm body @0x00431e70"
+   ],
+   "action": "修 emit 发射条件（不补假体）",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_exists_not_emitted; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?SingletonThunk_00431EC0@@YAPAVPtrArray@@XZ",
+   "refs": [
+    "10806134.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "SingletonThunk_00431EC0",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "body_exists_not_emitted",
+   "evidence": [
+    "unresolved_families:global.named:body_exists_not_emitted",
+    "link_census refs=1",
+    "annotation function",
+    "disasm body @0x00431ec0"
+   ],
+   "action": "修 emit 发射条件（不补假体）",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_exists_not_emitted; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "??0EquipUI@@QAE@XZ",
+   "refs": [
+    "86015610.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "EquipUI",
+   "class": null,
+   "family": "ctor_dtor",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:ctor_dtor:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "pdb ctor/dtor 0x00507824"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_in_binary_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?InitChildPanels@RenderTarget@@QAEHXZ",
+   "refs": [
+    "86015610.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "InitChildPanels",
+   "class": "RenderTarget",
+   "family": "member.RenderTarget",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:member.RenderTarget:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "annotation method name"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": "0x004867f0",
+   "insn": "4867f0:\t6a ff                \tpush   0xffffffff<br>4867f2:\t68 32 34 56 00       \tpush   0x563432<br>4867f7:\t64 a1 00 00 00 00    \tmov    eax,fs:0x0",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  },
+  {
+   "symbol": "?unk_DE54EC@@3HA",
+   "refs": [
+    "48177474.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "unk_DE54EC",
+   "class": null,
+   "family": "data.scalar",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.scalar:definition_exists_not_annotated",
+    "link_census refs=1",
+    "ida_global int"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "unresolved external symbol _unknown_libname_525",
+   "refs": [
+    "35676064.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "true_external",
+   "idb_name": null,
+   "class": null,
+   "family": "ida_unknown_libname",
+   "root_cause": "ida_unknown_libname",
+   "evidence": [
+    "导入修饰名 unresolved external symbol _unknown_libname_525",
+    "link_census refs=1",
+    "lib_overrides 未为该符号提供本地库（当前仅 ??1gbLightObj 有 override）"
+   ],
+   "action": "先查 MSVC 默认库/CRT；确认链接器残留后记 external_exclusions，不写伪体",
+   "library": "MSVC CRT / IDA unknown_libname",
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=ida_unknown_libname; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?UIDestorySystem@@YAXZZ",
+   "refs": [
+    "25780400.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "UIDestorySystem",
+   "class": null,
+   "family": "global.named",
+   "root_cause": "body_exists_not_emitted",
+   "evidence": [
+    "unresolved_families:global.named:body_exists_not_emitted",
+    "link_census refs=1",
+    "annotation function"
+   ],
+   "action": "修 emit 发射条件（不补假体）",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_exists_not_emitted; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "unresolved external symbol __imp__RegQueryValueExA@24",
+   "refs": [
+    "30958634.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "true_external",
+   "idb_name": null,
+   "class": null,
+   "family": "import_lib",
+   "root_cause": "external_lib_symbol",
+   "evidence": [
+    "导入修饰名 unresolved external symbol __imp__RegQueryValueExA@24",
+    "link_census refs=1",
+    "lib_overrides 未为该符号提供本地库（当前仅 ??1gbLightObj 有 override）"
+   ],
+   "action": "external_exclusions/ignore_call_names 记账；不补游戏体",
+   "library": "advapi32.lib / advapi32.dll",
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=external_lib_symbol; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?unk_A00320@@3HA",
+   "refs": [
+    "30958634.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "unk_A00320",
+   "class": null,
+   "family": "data.scalar",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.scalar:definition_exists_not_annotated",
+    "link_census refs=1",
+    "ida_global int"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?dword_A01B08@@3HA",
+   "refs": [
+    "30958634.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "dword_A01B08",
+   "class": null,
+   "family": "data.scalar",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.scalar:definition_exists_not_annotated",
+    "link_census refs=1",
+    "ida_global int"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "?dword_A01B04@@3HA",
+   "refs": [
+    "30958634.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "dword_A01B04",
+   "class": null,
+   "family": "data.scalar",
+   "root_cause": "definition_exists_not_annotated",
+   "evidence": [
+    "unresolved_families:data.scalar:definition_exists_not_annotated",
+    "link_census refs=1",
+    "ida_global int"
+   ],
+   "action": "补 IDB/annotation 实体或在 emit 侧发射",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=definition_exists_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "??1PAL3@@QAE@XZ",
+   "refs": [
+    "39738858.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "PAL3",
+   "class": null,
+   "family": "ctor_dtor",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:ctor_dtor:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "pdb ctor/dtor 0x0042712A"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_in_binary_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "??0ARC_PlayerAtt@@QAE@XZ",
+   "refs": [
+    "39738858.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "ARC_PlayerAtt",
+   "class": null,
+   "family": "ctor_dtor",
+   "root_cause": "body_in_binary_not_annotated",
+   "evidence": [
+    "unresolved_families:ctor_dtor:body_in_binary_not_annotated",
+    "link_census refs=1",
+    "pdb ctor/dtor 0x006F64A0"
+   ],
+   "action": "补 annotation entity（functions.json/structs）+ 确保 obj 参与链接",
+   "library": null,
+   "va": null,
+   "insn": "",
+   "va_reason": "当前 link_census 只持有未解析名+obj 引用，不存调用点 VA；unresolved_families 该行也无 VA",
+   "emit_rule": "未发射/未链接类别：root_cause=body_in_binary_not_annotated; 详见 unresolved_families 行"
+  },
+  {
+   "symbol": "??1RenderTarget3@@UAE@XZ",
+   "refs": [
+    "39738858.obj"
+   ],
+   "ref_count": 1,
+   "bucket": "idb_named",
+   "idb_name": "RenderTarget3",
+   "class": null,
+   "family": "ctor_dtor",
+   "root_cause": "phantom_ctor_dtor",
+   "evidence": [
+    "unresolved_families:ctor_dtor:phantom_ctor_dtor",
+    "link_census refs=1",
+    "no pdb/ida/annotation match"
+   ],
+   "action": "先证 ctor/dtor 是否真体/内联",
+   "library": null,
+   "va": "0x004b6ca0",
+   "insn": "4b6ca0:\tc7 01 6c f3 56 00    \tmov    DWORD PTR [ecx],0x56f36c<br>4b6ca6:\tc3                   \tret<br>4b6ca7:\t90                   \tnop",
+   "va_reason": "",
+   "emit_rule": "VA 指令已取；按 root_cause 修发射"
+  }
+ ]
+}
