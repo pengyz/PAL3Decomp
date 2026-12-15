@@ -4339,16 +4339,16 @@
   },
   {
     "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
-    "decision": "exclude",
+    "decision": "decompile",
     "evidence_level": "B",
     "provenance": "skip_functions.json#0x00540fa0",
-    "reason": "crt_runtime",
+    "reason": "not_exported_pilot_reviewed",
     "rule_fired": [
       "crt"
     ],
     "skip_payload": {
       "name": "PopMatrixStacks",
-      "reason": "crt_runtime",
+      "reason": "not_exported_pilot_reviewed",
       "skip_reason": "dual_def_workaround",
       "source": "批0 复位 2026-10-06：单源清误删 skip 侧=意外解禁（C2556/2373 ×144 爆）——skip=体排除语义与声明收编不同源，check 指引须区分"
     },
