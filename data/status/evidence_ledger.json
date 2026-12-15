@@ -1617,5 +1617,77 @@
       "verdict": "resolved",
       "note": "裁决出处：450db46e2 commit（UIScenePanel.json sig_note:1031）+ decomp 文件名后缀0044db50 与身份元组十进制4512592一致，#87 seq4 定谳"
     }
+  },
+  {
+    "id": "ev_0107",
+    "subject": "PopMatrixStacks 0x540fa0",
+    "claim": "补 fastcall void(void*) 原型后定义与调用点符号一致，unresolved 消失；二进制体 cdecl 不读 ecx，但调用点 11 处 lea ecx,[esp+8] 传局部地址",
+    "evidence_refs": [
+      "asm/pal3/decomp/PopMatrixStacks_00540fa0.json",
+      "data/status/_disasm_cache.txt:540fa0-540fc1",
+      "data/status/link_census.json (unresolved 283->279)"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-16",
+    "resolved": {
+      "date": "2026-12-16",
+      "verdict": "resolved",
+      "note": "B1 2026-12-15: functions.json 0x00540fa0 sig_model fastcall void(void*)"
+    }
+  },
+  {
+    "id": "ev_0108",
+    "subject": "PushMatrixStacks 0x540f60",
+    "claim": "补 fastcall void(void*) 原型+decompile 后导出定义，unresolved 消失；二进制体 mov ebx,ecx/mov eax,ebx/ret 返回实参，调用点 11 处 lea ecx,[esp+8]",
+    "evidence_refs": [
+      "asm/pal3/decomp/PushMatrixStacks_00540f60.json",
+      "data/status/_disasm_cache.txt:540f60-540f99",
+      "data/status/link_census.json (unresolved 283->279)"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-16",
+    "resolved": {
+      "date": "2026-12-16",
+      "verdict": "resolved",
+      "note": "B2 2026-12-15: functions.json 0x00540f60 sig_model fastcall void(void*) + decompile_plan decision decompile"
+    }
+  },
+  {
+    "id": "ev_0109",
+    "subject": "FileSysInit 0x401c70",
+    "claim": "注解名 mangled ?FileSysInit@@YAXXZ 改纯名 FileSysInit 后 codegen free_func_sigs 命中，前向声明 int FileSysInit(void) 与定义 int FileSysInit() 一致，unresolved 消失",
+    "evidence_refs": [
+      "asm/pal3/decomp/FileSysInitvoid_00401c70.json",
+      "data/annotations/functions.json:0x00401c70",
+      "data/status/link_census.json (unresolved 283->279)"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-16",
+    "resolved": {
+      "date": "2026-12-16",
+      "verdict": "resolved",
+      "note": "B1 2026-12-15: functions.json 0x00401c70 name ?FileSysInit@@YAXXZ -> FileSysInit（先例 FileSysDestory 批12 改名）"
+    }
+  },
+  {
+    "id": "ev_0110",
+    "subject": "Initialize_8190 0x528190",
+    "claim": "sig_model.varargs true 改 false 后前向声明 bool Initialize_8190(CHAR*, DWORD) 与定义一致，unresolved 消失；二进制 ret(c3) 调用方清 8B=2 栈参",
+    "evidence_refs": [
+      "asm/pal3/decomp/Initialize_8190_00528190.json",
+      "data/annotations/functions.json:0x00528190",
+      "data/status/link_census.json (unresolved 283->279)"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-16",
+    "resolved": {
+      "date": "2026-12-16",
+      "verdict": "resolved",
+      "note": "B1 2026-12-15: functions.json 0x00528190 varargs false"
+    }
   }
 ]

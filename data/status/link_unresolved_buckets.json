@@ -2,18 +2,18 @@
   "meta": {
     "census": {
       "census_source": "/home/peng/workspace/PAL3Decomp/data/status/link_census.json",
-      "generated_at": "2026-12-15T21:25:51",
-      "unique": 283
+      "generated_at": "2026-12-16T00:19:42",
+      "unique": 279
     },
-    "total": 283,
+    "total": 279,
     "counts": {
       "crt_boundary": 2,
       "unit_not_linked": 0,
-      "declared_undefined": 267,
-      "signature_mismatch": 4,
+      "declared_undefined": 266,
+      "signature_mismatch": 1,
       "engine_sdk_boundary": 10
     },
-    "sum": 283,
+    "sum": 279,
     "rule": "one symbol -> one bucket; precedence CRT > __imp_ > gb > def/status > no-def"
   },
   "buckets": {
@@ -35,10 +35,10 @@
         "class": null,
         "method": null,
         "ref_sites": 6,
-        "census_ref": "link_census:220",
+        "census_ref": "link_census:198",
         "bucket": "crt_boundary",
         "reason": "CRT/RTTI/编译器运行时/WinMain",
-        "evidence_file_line": "data/status/link_census.json:220"
+        "evidence_file_line": "data/status/link_census.json:198"
       }
     ],
     "unit_not_linked": [],
@@ -117,29 +117,16 @@
         "source_ref": "pal3/src/Combat/CCBStage.cpp:7944"
       },
       {
-        "symbol": "?PushMatrixStacks@@YIXPAX@Z",
-        "raw_symbol": "?PushMatrixStacks@@YIXPAX@Z",
-        "class": null,
-        "method": "PushMatrixStacks",
-        "ref_sites": 9,
-        "census_ref": "link_census:158",
-        "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
-        "bucket": "declared_undefined",
-        "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:158",
-        "source_ref": "pal3/src/Combat/CCBStage.cpp:1077"
-      },
-      {
         "symbol": "?NullCallback@@YAXPAX@Z",
         "raw_symbol": "?NullCallback@@YAXPAX@Z",
         "class": null,
         "method": "NullCallback",
         "ref_sites": 9,
-        "census_ref": "link_census:169",
+        "census_ref": "link_census:147",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:169",
+        "evidence_file_line": "data/status/link_census.json:147",
         "source_ref": "pal3/src/Combat/CCBStage.cpp:1515"
       },
       {
@@ -148,11 +135,11 @@
         "class": null,
         "method": "sub_43DFC0",
         "ref_sites": 8,
-        "census_ref": "link_census:180",
+        "census_ref": "link_census:158",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:180",
+        "evidence_file_line": "data/status/link_census.json:158",
         "source_ref": "pal3/src/Combat/CCBControlWindow.cpp:274"
       },
       {
@@ -161,11 +148,11 @@
         "class": null,
         "method": "sub_43FEC0",
         "ref_sites": 8,
-        "census_ref": "link_census:190",
+        "census_ref": "link_census:168",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:190",
+        "evidence_file_line": "data/status/link_census.json:168",
         "source_ref": "pal3/src/Combat/CCBMagicWindow.cpp:178"
       },
       {
@@ -174,11 +161,11 @@
         "class": null,
         "method": null,
         "ref_sites": 8,
-        "census_ref": "link_census:200",
+        "census_ref": "link_census:178",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:200"
+        "evidence_file_line": "data/status/link_census.json:178"
       },
       {
         "symbol": "?ctor@UIProgressBar@@QAEPAHXZ",
@@ -186,7 +173,7 @@
         "class": "UIProgressBar",
         "method": "ctor",
         "ref_sites": 8,
-        "census_ref": "link_census:210",
+        "census_ref": "link_census:188",
         "annotation_ref": "data/annotations/structs/UIProgressBar.json:245",
         "sig_model": {
           "return": "int *",
@@ -206,7 +193,7 @@
         "class": "PalScriptWaitObj",
         "method": "UpdateFrame",
         "ref_sites": 5,
-        "census_ref": "link_census:228",
+        "census_ref": "link_census:206",
         "annotation_ref": "data/annotations/structs/PalScriptWaitObj.json:44",
         "sig_model": {
           "return": "void",
@@ -228,7 +215,7 @@
         "class": "PalScriptWaitObj",
         "method": "GetType",
         "ref_sites": 5,
-        "census_ref": "link_census:235",
+        "census_ref": "link_census:213",
         "annotation_ref": "data/annotations/structs/PalScriptWaitObj.json:31",
         "sig_model": {
           "return": "void",
@@ -249,11 +236,11 @@
         "class": null,
         "method": null,
         "ref_sites": 5,
-        "census_ref": "link_census:242",
+        "census_ref": "link_census:220",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:242"
+        "evidence_file_line": "data/status/link_census.json:220"
       },
       {
         "symbol": "?sub_43E120@@YAXPAVUIListBox@@@Z",
@@ -261,11 +248,11 @@
         "class": null,
         "method": "sub_43E120",
         "ref_sites": 5,
-        "census_ref": "link_census:249",
+        "census_ref": "link_census:227",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:249",
+        "evidence_file_line": "data/status/link_census.json:227",
         "source_ref": "pal3/src/Misc/LineupUI.cpp:66"
       },
       {
@@ -274,11 +261,11 @@
         "class": null,
         "method": null,
         "ref_sites": 5,
-        "census_ref": "link_census:256",
+        "census_ref": "link_census:234",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:256"
+        "evidence_file_line": "data/status/link_census.json:234"
       },
       {
         "symbol": "?SetTargetRotation@RoleSystem@@QAEXPAUgbVec3D@@@Z",
@@ -286,7 +273,7 @@
         "class": "RoleSystem",
         "method": "SetTargetRotation",
         "ref_sites": 5,
-        "census_ref": "link_census:263",
+        "census_ref": "link_census:241",
         "annotation_ref": "data/annotations/structs/RoleSystem.json:2275",
         "sig_model": {},
         "sig_note": "",
@@ -302,11 +289,11 @@
         "class": null,
         "method": "sub_445DB0",
         "ref_sites": 4,
-        "census_ref": "link_census:276",
+        "census_ref": "link_census:254",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:276",
+        "evidence_file_line": "data/status/link_census.json:254",
         "source_ref": "pal3/src/Misc/UIGameFrm.cpp:190"
       },
       {
@@ -315,11 +302,11 @@
         "class": null,
         "method": "sub_4A9870",
         "ref_sites": 3,
-        "census_ref": "link_census:282",
+        "census_ref": "link_census:260",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:282",
+        "evidence_file_line": "data/status/link_census.json:260",
         "source_ref": "pal3/src/Combat/CCBCamControl.cpp:120"
       },
       {
@@ -328,11 +315,11 @@
         "class": null,
         "method": "sub_5044C0",
         "ref_sites": 3,
-        "census_ref": "link_census:287",
+        "census_ref": "link_census:265",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:287",
+        "evidence_file_line": "data/status/link_census.json:265",
         "source_ref": "pal3/src/Combat/CCBCamControl.cpp:784"
       },
       {
@@ -341,11 +328,11 @@
         "class": null,
         "method": "sub_4CE5C0",
         "ref_sites": 3,
-        "census_ref": "link_census:292",
+        "census_ref": "link_census:270",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:292",
+        "evidence_file_line": "data/status/link_census.json:270",
         "source_ref": "pal3/src/Combat/CCBStageCam.cpp:26"
       },
       {
@@ -354,11 +341,11 @@
         "class": null,
         "method": null,
         "ref_sites": 3,
-        "census_ref": "link_census:297",
+        "census_ref": "link_census:275",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:297"
+        "evidence_file_line": "data/status/link_census.json:275"
       },
       {
         "symbol": "?aUiCombatPointe@@3PADA",
@@ -366,11 +353,11 @@
         "class": null,
         "method": "aUiCombatPointe",
         "ref_sites": 2,
-        "census_ref": "link_census:302",
+        "census_ref": "link_census:280",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:302",
+        "evidence_file_line": "data/status/link_census.json:280",
         "source_ref": "pal3/src/Combat/CCBCamControl.cpp:39"
       },
       {
@@ -379,11 +366,11 @@
         "class": null,
         "method": "sub_51A400",
         "ref_sites": 2,
-        "census_ref": "link_census:306",
+        "census_ref": "link_census:284",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:306",
+        "evidence_file_line": "data/status/link_census.json:284",
         "source_ref": "pal3/src/Combat/CCBItemWindow.cpp:20"
       },
       {
@@ -392,11 +379,11 @@
         "class": null,
         "method": "sub_51B6E0",
         "ref_sites": 2,
-        "census_ref": "link_census:310",
+        "census_ref": "link_census:288",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:310",
+        "evidence_file_line": "data/status/link_census.json:288",
         "source_ref": "pal3/src/Combat/CCBItemWindow.cpp:21"
       },
       {
@@ -405,11 +392,11 @@
         "class": null,
         "method": "sub_51D4A0",
         "ref_sites": 2,
-        "census_ref": "link_census:314",
+        "census_ref": "link_census:292",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:314",
+        "evidence_file_line": "data/status/link_census.json:292",
         "source_ref": "pal3/src/Combat/CCBMagicWindow.cpp:170"
       },
       {
@@ -418,11 +405,11 @@
         "class": null,
         "method": "sub_511630",
         "ref_sites": 2,
-        "census_ref": "link_census:318",
+        "census_ref": "link_census:296",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:318",
+        "evidence_file_line": "data/status/link_census.json:296",
         "source_ref": "pal3/src/Combat/CCBStageScene.cpp:43"
       },
       {
@@ -431,11 +418,11 @@
         "class": null,
         "method": "gbLoadLightFile",
         "ref_sites": 2,
-        "census_ref": "link_census:322",
+        "census_ref": "link_census:300",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:322",
+        "evidence_file_line": "data/status/link_census.json:300",
         "source_ref": "pal3/src/Combat/CCBStageScene.cpp:1318"
       },
       {
@@ -444,11 +431,11 @@
         "class": null,
         "method": "sub_4D4EA0",
         "ref_sites": 2,
-        "census_ref": "link_census:326",
+        "census_ref": "link_census:304",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:326",
+        "evidence_file_line": "data/status/link_census.json:304",
         "source_ref": "pal3/src/Effect/CEffMgr.cpp:33"
       },
       {
@@ -457,11 +444,11 @@
         "class": null,
         "method": "LogMessage",
         "ref_sites": 2,
-        "census_ref": "link_census:330",
+        "census_ref": "link_census:308",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:330",
+        "evidence_file_line": "data/status/link_census.json:308",
         "source_ref": "pal3/src/Combat/CCBRoleState.cpp:1564"
       },
       {
@@ -470,11 +457,11 @@
         "class": null,
         "method": "sub_519BB0",
         "ref_sites": 2,
-        "census_ref": "link_census:342",
+        "census_ref": "link_census:320",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:342",
+        "evidence_file_line": "data/status/link_census.json:320",
         "source_ref": "pal3/src/Misc/CCBFiveNimbusWindow.cpp:171"
       },
       {
@@ -483,11 +470,11 @@
         "class": null,
         "method": null,
         "ref_sites": 2,
-        "census_ref": "link_census:346",
+        "census_ref": "link_census:324",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:346"
+        "evidence_file_line": "data/status/link_census.json:324"
       },
       {
         "symbol": "??0MUIDialog@@QAE@XZ",
@@ -495,11 +482,11 @@
         "class": null,
         "method": null,
         "ref_sites": 2,
-        "census_ref": "link_census:350",
+        "census_ref": "link_census:328",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:350"
+        "evidence_file_line": "data/status/link_census.json:328"
       },
       {
         "symbol": "?UIPushButton_SetParam@@YAHH@Z",
@@ -507,11 +494,11 @@
         "class": null,
         "method": "UIPushButton_SetParam",
         "ref_sites": 2,
-        "census_ref": "link_census:354",
+        "census_ref": "link_census:332",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:354",
+        "evidence_file_line": "data/status/link_census.json:332",
         "source_ref": "pal3/src/Misc/SwordUI.cpp:683"
       },
       {
@@ -520,11 +507,11 @@
         "class": null,
         "method": null,
         "ref_sites": 2,
-        "census_ref": "link_census:358",
+        "census_ref": "link_census:336",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:358"
+        "evidence_file_line": "data/status/link_census.json:336"
       },
       {
         "symbol": "?sub_407790@@YAHZZ",
@@ -532,11 +519,11 @@
         "class": null,
         "method": "sub_407790",
         "ref_sites": 2,
-        "census_ref": "link_census:362",
+        "census_ref": "link_census:340",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:362",
+        "evidence_file_line": "data/status/link_census.json:340",
         "source_ref": "pal3/src/Misc/UIScenePanel.cpp:45"
       },
       {
@@ -545,11 +532,11 @@
         "class": null,
         "method": "PalScript_Cleanup",
         "ref_sites": 2,
-        "census_ref": "link_census:366",
+        "census_ref": "link_census:344",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:366",
+        "evidence_file_line": "data/status/link_census.json:344",
         "source_ref": "pal3/src/Misc/UITitle.cpp:31"
       },
       {
@@ -558,7 +545,7 @@
         "class": "UIScene",
         "method": "ctor",
         "ref_sites": 2,
-        "census_ref": "link_census:370",
+        "census_ref": "link_census:348",
         "annotation_ref": "data/annotations/structs/UIScene.json:239",
         "sig_model": {
           "return": "int *",
@@ -578,11 +565,11 @@
         "class": null,
         "method": "sub_4B70B0",
         "ref_sites": 2,
-        "census_ref": "link_census:374",
+        "census_ref": "link_census:352",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:374",
+        "evidence_file_line": "data/status/link_census.json:352",
         "source_ref": "pal3/src/Misc/gbChain1DNode.cpp:8"
       },
       {
@@ -591,11 +578,11 @@
         "class": null,
         "method": null,
         "ref_sites": 2,
-        "census_ref": "link_census:378",
+        "census_ref": "link_census:356",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:378"
+        "evidence_file_line": "data/status/link_census.json:356"
       },
       {
         "symbol": "??0CCBUICtrl@@QAE@XZ",
@@ -603,11 +590,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:382",
+        "census_ref": "link_census:360",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:382"
+        "evidence_file_line": "data/status/link_census.json:360"
       },
       {
         "symbol": "?dword_5D8C3C@@3HA",
@@ -615,11 +602,11 @@
         "class": null,
         "method": "dword_5D8C3C",
         "ref_sites": 1,
-        "census_ref": "link_census:385",
+        "census_ref": "link_census:363",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:385",
+        "evidence_file_line": "data/status/link_census.json:363",
         "source_ref": "pal3/src/Combat/CCBCamControl.cpp:40"
       },
       {
@@ -628,11 +615,11 @@
         "class": null,
         "method": "sub_5061A0",
         "ref_sites": 1,
-        "census_ref": "link_census:388",
+        "census_ref": "link_census:366",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:388",
+        "evidence_file_line": "data/status/link_census.json:366",
         "source_ref": "pal3/src/Combat/CCBCamControl.cpp:772"
       },
       {
@@ -641,11 +628,11 @@
         "class": null,
         "method": "sub_506260",
         "ref_sites": 1,
-        "census_ref": "link_census:391",
+        "census_ref": "link_census:369",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:391",
+        "evidence_file_line": "data/status/link_census.json:369",
         "source_ref": "pal3/src/Combat/CCBCamControl.cpp:852"
       },
       {
@@ -654,11 +641,11 @@
         "class": null,
         "method": "sub_508370",
         "ref_sites": 1,
-        "census_ref": "link_census:394",
+        "census_ref": "link_census:372",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:394",
+        "evidence_file_line": "data/status/link_census.json:372",
         "source_ref": "pal3/src/Combat/CCBCamControl.cpp:1317"
       },
       {
@@ -667,11 +654,11 @@
         "class": null,
         "method": "sub_508660",
         "ref_sites": 1,
-        "census_ref": "link_census:397",
+        "census_ref": "link_census:375",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:397",
+        "evidence_file_line": "data/status/link_census.json:375",
         "source_ref": "pal3/src/Combat/CCBCamControl.cpp:1340"
       },
       {
@@ -680,11 +667,11 @@
         "class": null,
         "method": "sub_43B3E0",
         "ref_sites": 1,
-        "census_ref": "link_census:400",
+        "census_ref": "link_census:378",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:400",
+        "evidence_file_line": "data/status/link_census.json:378",
         "source_ref": "pal3/src/Combat/CCBItemWindow.cpp:27"
       },
       {
@@ -693,11 +680,11 @@
         "class": null,
         "method": "sub_51D6E0",
         "ref_sites": 1,
-        "census_ref": "link_census:403",
+        "census_ref": "link_census:381",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:403",
+        "evidence_file_line": "data/status/link_census.json:381",
         "source_ref": "pal3/src/Combat/CCBLineupWindow.cpp:397"
       },
       {
@@ -706,7 +693,7 @@
         "class": "CCBRoleState",
         "method": "OnMessage",
         "ref_sites": 1,
-        "census_ref": "link_census:406",
+        "census_ref": "link_census:384",
         "annotation_ref": "data/annotations/structs/CCBRoleState.json:684",
         "sig_model": {
           "cc": "thiscall",
@@ -741,11 +728,11 @@
         "class": null,
         "method": "sub_4F8480",
         "ref_sites": 1,
-        "census_ref": "link_census:409",
+        "census_ref": "link_census:387",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:409",
+        "evidence_file_line": "data/status/link_census.json:387",
         "source_ref": "pal3/src/Combat/CCBRoleState.cpp:3033"
       },
       {
@@ -754,11 +741,11 @@
         "class": null,
         "method": "sub_4F7910",
         "ref_sites": 1,
-        "census_ref": "link_census:412",
+        "census_ref": "link_census:390",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:412",
+        "evidence_file_line": "data/status/link_census.json:390",
         "source_ref": "pal3/src/Combat/CCBRoleState.cpp:3032"
       },
       {
@@ -767,11 +754,11 @@
         "class": null,
         "method": "sub_4EFD70",
         "ref_sites": 1,
-        "census_ref": "link_census:415",
+        "census_ref": "link_census:393",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:415",
+        "evidence_file_line": "data/status/link_census.json:393",
         "source_ref": "pal3/src/Combat/CCBRoleState.cpp:4990"
       },
       {
@@ -780,11 +767,11 @@
         "class": null,
         "method": "aWa014",
         "ref_sites": 1,
-        "census_ref": "link_census:418",
+        "census_ref": "link_census:396",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:418",
+        "evidence_file_line": "data/status/link_census.json:396",
         "source_ref": "pal3/src/Combat/CCBRoleState.cpp:63"
       },
       {
@@ -793,11 +780,11 @@
         "class": null,
         "method": "aWa015",
         "ref_sites": 1,
-        "census_ref": "link_census:421",
+        "census_ref": "link_census:399",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:421",
+        "evidence_file_line": "data/status/link_census.json:399",
         "source_ref": "pal3/src/Combat/CCBRoleState.cpp:64"
       },
       {
@@ -806,11 +793,11 @@
         "class": null,
         "method": "aUiCombatResult",
         "ref_sites": 1,
-        "census_ref": "link_census:424",
+        "census_ref": "link_census:402",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:424",
+        "evidence_file_line": "data/status/link_census.json:402",
         "source_ref": "pal3/src/Combat/CCBSkillWindow.cpp:21"
       },
       {
@@ -819,11 +806,11 @@
         "class": null,
         "method": "sub_508460",
         "ref_sites": 1,
-        "census_ref": "link_census:427",
+        "census_ref": "link_census:405",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:427",
+        "evidence_file_line": "data/status/link_census.json:405",
         "source_ref": "pal3/src/Combat/CCBStage.cpp:87"
       },
       {
@@ -832,11 +819,11 @@
         "class": null,
         "method": "j_Method_4D70B0",
         "ref_sites": 1,
-        "census_ref": "link_census:430",
+        "census_ref": "link_census:408",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:430",
+        "evidence_file_line": "data/status/link_census.json:408",
         "source_ref": "pal3/src/Combat/CCBStage.cpp:1546"
       },
       {
@@ -845,11 +832,11 @@
         "class": null,
         "method": "aWa012",
         "ref_sites": 1,
-        "census_ref": "link_census:433",
+        "census_ref": "link_census:411",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:433",
+        "evidence_file_line": "data/status/link_census.json:411",
         "source_ref": "pal3/src/Combat/CCBStage.cpp:92"
       },
       {
@@ -858,11 +845,11 @@
         "class": null,
         "method": "aWa013",
         "ref_sites": 1,
-        "census_ref": "link_census:436",
+        "census_ref": "link_census:414",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:436",
+        "evidence_file_line": "data/status/link_census.json:414",
         "source_ref": "pal3/src/Combat/CCBStage.cpp:93"
       },
       {
@@ -871,11 +858,11 @@
         "class": null,
         "method": "ProcessKeyboard",
         "ref_sites": 1,
-        "census_ref": "link_census:439",
+        "census_ref": "link_census:417",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:439",
+        "evidence_file_line": "data/status/link_census.json:417",
         "source_ref": "pal3/src/Combat/CCBStage.cpp:6275"
       },
       {
@@ -884,11 +871,11 @@
         "class": null,
         "method": "compiler_init_00509230",
         "ref_sites": 1,
-        "census_ref": "link_census:442",
+        "census_ref": "link_census:420",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:442",
+        "evidence_file_line": "data/status/link_census.json:420",
         "source_ref": "pal3/src/Combat/CCBStage.cpp:6845"
       },
       {
@@ -897,11 +884,11 @@
         "class": null,
         "method": "aWd026",
         "ref_sites": 1,
-        "census_ref": "link_census:445",
+        "census_ref": "link_census:423",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:445",
+        "evidence_file_line": "data/status/link_census.json:423",
         "source_ref": "pal3/src/Combat/CCBStage.cpp:96"
       },
       {
@@ -910,11 +897,11 @@
         "class": null,
         "method": "aWd027",
         "ref_sites": 1,
-        "census_ref": "link_census:448",
+        "census_ref": "link_census:426",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:448",
+        "evidence_file_line": "data/status/link_census.json:426",
         "source_ref": "pal3/src/Combat/CCBStage.cpp:97"
       },
       {
@@ -923,11 +910,11 @@
         "class": null,
         "method": "aWd024",
         "ref_sites": 1,
-        "census_ref": "link_census:451",
+        "census_ref": "link_census:429",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:451",
+        "evidence_file_line": "data/status/link_census.json:429",
         "source_ref": "pal3/src/Combat/CCBStage.cpp:95"
       },
       {
@@ -936,11 +923,11 @@
         "class": null,
         "method": "aWd030",
         "ref_sites": 1,
-        "census_ref": "link_census:454",
+        "census_ref": "link_census:432",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:454",
+        "evidence_file_line": "data/status/link_census.json:432",
         "source_ref": "pal3/src/Combat/CCBStage.cpp:99"
       },
       {
@@ -949,11 +936,11 @@
         "class": null,
         "method": "aWd028",
         "ref_sites": 1,
-        "census_ref": "link_census:457",
+        "census_ref": "link_census:435",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:457",
+        "evidence_file_line": "data/status/link_census.json:435",
         "source_ref": "pal3/src/Combat/CCBStage.cpp:98"
       },
       {
@@ -962,11 +949,11 @@
         "class": null,
         "method": "aWd023",
         "ref_sites": 1,
-        "census_ref": "link_census:460",
+        "census_ref": "link_census:438",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:460",
+        "evidence_file_line": "data/status/link_census.json:438",
         "source_ref": "pal3/src/Combat/CCBStage.cpp:94"
       },
       {
@@ -975,11 +962,11 @@
         "class": null,
         "method": "aWe020",
         "ref_sites": 1,
-        "census_ref": "link_census:463",
+        "census_ref": "link_census:441",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:463",
+        "evidence_file_line": "data/status/link_census.json:441",
         "source_ref": "pal3/src/Combat/CCBStage.cpp:100"
       },
       {
@@ -988,11 +975,11 @@
         "class": null,
         "method": "aWe033",
         "ref_sites": 1,
-        "census_ref": "link_census:466",
+        "census_ref": "link_census:444",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:466",
+        "evidence_file_line": "data/status/link_census.json:444",
         "source_ref": "pal3/src/Combat/CCBStage.cpp:101"
       },
       {
@@ -1001,11 +988,11 @@
         "class": null,
         "method": "sub_5057B0",
         "ref_sites": 1,
-        "census_ref": "link_census:469",
+        "census_ref": "link_census:447",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:469",
+        "evidence_file_line": "data/status/link_census.json:447",
         "source_ref": "pal3/src/Combat/CCBStageCam.cpp:31"
       },
       {
@@ -1014,11 +1001,11 @@
         "class": null,
         "method": "sub_4E7D70",
         "ref_sites": 1,
-        "census_ref": "link_census:472",
+        "census_ref": "link_census:450",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:472",
+        "evidence_file_line": "data/status/link_census.json:450",
         "source_ref": "pal3/src/Combat/CCBStageCam.cpp:153"
       },
       {
@@ -1027,7 +1014,7 @@
         "class": "CCBStage",
         "method": "UpdateCamera",
         "ref_sites": 1,
-        "census_ref": "link_census:475",
+        "census_ref": "link_census:453",
         "annotation_ref": "data/annotations/structs/CCBStage.json:4184",
         "sig_model": {
           "return": "void",
@@ -1053,11 +1040,11 @@
         "class": null,
         "method": "sub_4CEA40",
         "ref_sites": 1,
-        "census_ref": "link_census:478",
+        "census_ref": "link_census:456",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:478",
+        "evidence_file_line": "data/status/link_census.json:456",
         "source_ref": "pal3/src/Combat/CCBStageCam.cpp:30"
       },
       {
@@ -1066,11 +1053,11 @@
         "class": null,
         "method": "sub_4CE970",
         "ref_sites": 1,
-        "census_ref": "link_census:481",
+        "census_ref": "link_census:459",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:481",
+        "evidence_file_line": "data/status/link_census.json:459",
         "source_ref": "pal3/src/Combat/CCBStageCam.cpp:29"
       },
       {
@@ -1079,11 +1066,11 @@
         "class": null,
         "method": "sub_4CE8A0",
         "ref_sites": 1,
-        "census_ref": "link_census:484",
+        "census_ref": "link_census:462",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:484",
+        "evidence_file_line": "data/status/link_census.json:462",
         "source_ref": "pal3/src/Combat/CCBStageCam.cpp:28"
       },
       {
@@ -1092,11 +1079,11 @@
         "class": null,
         "method": "sub_4CE7F0",
         "ref_sites": 1,
-        "census_ref": "link_census:487",
+        "census_ref": "link_census:465",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:487",
+        "evidence_file_line": "data/status/link_census.json:465",
         "source_ref": "pal3/src/Combat/CCBStageCam.cpp:27"
       },
       {
@@ -1105,11 +1092,11 @@
         "class": null,
         "method": "aCbdataFlexcamD_0",
         "ref_sites": 1,
-        "census_ref": "link_census:490",
+        "census_ref": "link_census:468",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:490",
+        "evidence_file_line": "data/status/link_census.json:468",
         "source_ref": "pal3/src/Combat/CCBStageCam.cpp:34"
       },
       {
@@ -1118,11 +1105,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:493",
+        "census_ref": "link_census:471",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:493"
+        "evidence_file_line": "data/status/link_census.json:471"
       },
       {
         "symbol": "?compiler_init_005090A0@@YAXXZ",
@@ -1130,11 +1117,11 @@
         "class": null,
         "method": "compiler_init_005090A0",
         "ref_sites": 1,
-        "census_ref": "link_census:496",
+        "census_ref": "link_census:474",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:496",
+        "evidence_file_line": "data/status/link_census.json:474",
         "source_ref": "pal3/src/Combat/CCBStageEffect.cpp:108"
       },
       {
@@ -1143,11 +1130,11 @@
         "class": null,
         "method": "sub_5084C0",
         "ref_sites": 1,
-        "census_ref": "link_census:499",
+        "census_ref": "link_census:477",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:499",
+        "evidence_file_line": "data/status/link_census.json:477",
         "source_ref": "pal3/src/Combat/CCBStageScene.cpp:197"
       },
       {
@@ -1156,11 +1143,11 @@
         "class": null,
         "method": "sub_5083B0",
         "ref_sites": 1,
-        "census_ref": "link_census:502",
+        "census_ref": "link_census:480",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:502",
+        "evidence_file_line": "data/status/link_census.json:480",
         "source_ref": "pal3/src/Combat/CCBStageScene.cpp:187"
       },
       {
@@ -1169,11 +1156,11 @@
         "class": null,
         "method": "sub_511E20",
         "ref_sites": 1,
-        "census_ref": "link_census:505",
+        "census_ref": "link_census:483",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:505",
+        "evidence_file_line": "data/status/link_census.json:483",
         "source_ref": "pal3/src/Combat/CCBStageScene.cpp:44"
       },
       {
@@ -1182,11 +1169,11 @@
         "class": null,
         "method": "compiler_init_00511CA0",
         "ref_sites": 1,
-        "census_ref": "link_census:508",
+        "census_ref": "link_census:486",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:508",
+        "evidence_file_line": "data/status/link_census.json:486",
         "source_ref": "pal3/src/Combat/CCBStageScene.cpp:1526"
       },
       {
@@ -1195,11 +1182,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:511",
+        "census_ref": "link_census:489",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:511"
+        "evidence_file_line": "data/status/link_census.json:489"
       },
       {
         "symbol": "?compiler_init_00512420@@YAHXZ",
@@ -1207,11 +1194,11 @@
         "class": null,
         "method": "compiler_init_00512420",
         "ref_sites": 1,
-        "census_ref": "link_census:514",
+        "census_ref": "link_census:492",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:514",
+        "evidence_file_line": "data/status/link_census.json:492",
         "source_ref": "pal3/src/Combat/CCBSystem.cpp:1025"
       },
       {
@@ -1220,11 +1207,11 @@
         "class": null,
         "method": "sub_4C5980",
         "ref_sites": 1,
-        "census_ref": "link_census:517",
+        "census_ref": "link_census:495",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:517",
+        "evidence_file_line": "data/status/link_census.json:495",
         "source_ref": "pal3/src/Combat/CCBSystem.cpp:52"
       },
       {
@@ -1233,11 +1220,11 @@
         "class": null,
         "method": "sub_5163D0",
         "ref_sites": 1,
-        "census_ref": "link_census:520",
+        "census_ref": "link_census:498",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:520",
+        "evidence_file_line": "data/status/link_census.json:498",
         "source_ref": "pal3/src/Combat/CCBSystem.cpp:54"
       },
       {
@@ -1246,11 +1233,11 @@
         "class": null,
         "method": "sub_51D5C0",
         "ref_sites": 1,
-        "census_ref": "link_census:523",
+        "census_ref": "link_census:501",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:523",
+        "evidence_file_line": "data/status/link_census.json:501",
         "source_ref": "pal3/src/Combat/CCBSystem.cpp:55"
       },
       {
@@ -1259,11 +1246,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:526",
+        "census_ref": "link_census:504",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:526"
+        "evidence_file_line": "data/status/link_census.json:504"
       },
       {
         "symbol": "?sub_4EC830@@YADPAVCCBRoleState@@@Z",
@@ -1271,11 +1258,11 @@
         "class": null,
         "method": "sub_4EC830",
         "ref_sites": 1,
-        "census_ref": "link_census:529",
+        "census_ref": "link_census:507",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:529",
+        "evidence_file_line": "data/status/link_census.json:507",
         "source_ref": "pal3/src/Combat/CCBSystem.cpp:1520"
       },
       {
@@ -1284,11 +1271,11 @@
         "class": null,
         "method": "sub_4FD290",
         "ref_sites": 1,
-        "census_ref": "link_census:532",
+        "census_ref": "link_census:510",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:532",
+        "evidence_file_line": "data/status/link_census.json:510",
         "source_ref": "pal3/src/Combat/CCBSystem.cpp:2219"
       },
       {
@@ -1297,11 +1284,11 @@
         "class": null,
         "method": "sub_516170",
         "ref_sites": 1,
-        "census_ref": "link_census:538",
+        "census_ref": "link_census:516",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:538",
+        "evidence_file_line": "data/status/link_census.json:516",
         "source_ref": "pal3/src/Combat/CCBUI.cpp:41"
       },
       {
@@ -1310,11 +1297,11 @@
         "class": null,
         "method": "aUiCombatResult_15",
         "ref_sites": 1,
-        "census_ref": "link_census:541",
+        "census_ref": "link_census:519",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:541",
+        "evidence_file_line": "data/status/link_census.json:519",
         "source_ref": "pal3/src/Combat/CCBUI.cpp:47"
       },
       {
@@ -1323,11 +1310,11 @@
         "class": null,
         "method": "aUiCombatResult_14",
         "ref_sites": 1,
-        "census_ref": "link_census:544",
+        "census_ref": "link_census:522",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:544",
+        "evidence_file_line": "data/status/link_census.json:522",
         "source_ref": "pal3/src/Combat/CCBUI.cpp:46"
       },
       {
@@ -1336,11 +1323,11 @@
         "class": null,
         "method": "aUiCombatStateS",
         "ref_sites": 1,
-        "census_ref": "link_census:547",
+        "census_ref": "link_census:525",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:547",
+        "evidence_file_line": "data/status/link_census.json:525",
         "source_ref": "pal3/src/Combat/CCBUI.cpp:48"
       },
       {
@@ -1349,11 +1336,11 @@
         "class": null,
         "method": "aUiCombatStateS_0",
         "ref_sites": 1,
-        "census_ref": "link_census:550",
+        "census_ref": "link_census:528",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:550",
+        "evidence_file_line": "data/status/link_census.json:528",
         "source_ref": "pal3/src/Combat/CCBUI.cpp:49"
       },
       {
@@ -1362,11 +1349,11 @@
         "class": null,
         "method": "aUiCombatDialog",
         "ref_sites": 1,
-        "census_ref": "link_census:553",
+        "census_ref": "link_census:531",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:553",
+        "evidence_file_line": "data/status/link_census.json:531",
         "source_ref": "pal3/src/Combat/CCBUI.cpp:45"
       },
       {
@@ -1375,11 +1362,11 @@
         "class": null,
         "method": "aUiCombatTrickn_0",
         "ref_sites": 1,
-        "census_ref": "link_census:556",
+        "census_ref": "link_census:534",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:556",
+        "evidence_file_line": "data/status/link_census.json:534",
         "source_ref": "pal3/src/Combat/CCBUI.cpp:51"
       },
       {
@@ -1388,11 +1375,11 @@
         "class": null,
         "method": "aUiCombatTrickn",
         "ref_sites": 1,
-        "census_ref": "link_census:559",
+        "census_ref": "link_census:537",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:559",
+        "evidence_file_line": "data/status/link_census.json:537",
         "source_ref": "pal3/src/Combat/CCBUI.cpp:50"
       },
       {
@@ -1401,11 +1388,11 @@
         "class": null,
         "method": "sub_519180",
         "ref_sites": 1,
-        "census_ref": "link_census:562",
+        "census_ref": "link_census:540",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:562",
+        "evidence_file_line": "data/status/link_census.json:540",
         "source_ref": "pal3/src/Combat/CCBUI.cpp:42"
       },
       {
@@ -1414,11 +1401,11 @@
         "class": null,
         "method": "accessor_004792D0",
         "ref_sites": 1,
-        "census_ref": "link_census:565",
+        "census_ref": "link_census:543",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:565",
+        "evidence_file_line": "data/status/link_census.json:543",
         "source_ref": "pal3/src/Data/PAL_GDB.cpp:379"
       },
       {
@@ -1427,11 +1414,11 @@
         "class": null,
         "method": "sub_4C55F0",
         "ref_sites": 1,
-        "census_ref": "link_census:568",
+        "census_ref": "link_census:546",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:568",
+        "evidence_file_line": "data/status/link_census.json:546",
         "source_ref": "pal3/src/Effect/CEffCylinder.cpp:24"
       },
       {
@@ -1440,11 +1427,11 @@
         "class": null,
         "method": "sub_4CAD10",
         "ref_sites": 1,
-        "census_ref": "link_census:571",
+        "census_ref": "link_census:549",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:571",
+        "evidence_file_line": "data/status/link_census.json:549",
         "source_ref": "pal3/src/Effect/CEffCylinder.cpp:25"
       },
       {
@@ -1453,11 +1440,11 @@
         "class": null,
         "method": "sub_4CB0C0",
         "ref_sites": 1,
-        "census_ref": "link_census:574",
+        "census_ref": "link_census:552",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:574",
+        "evidence_file_line": "data/status/link_census.json:552",
         "source_ref": "pal3/src/Effect/CEffCylinder.cpp:27"
       },
       {
@@ -1466,11 +1453,11 @@
         "class": null,
         "method": "sub_4CB000",
         "ref_sites": 1,
-        "census_ref": "link_census:577",
+        "census_ref": "link_census:555",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:577",
+        "evidence_file_line": "data/status/link_census.json:555",
         "source_ref": "pal3/src/Effect/CEffCylinder.cpp:26"
       },
       {
@@ -1479,11 +1466,11 @@
         "class": null,
         "method": "sub_4CAC70",
         "ref_sites": 1,
-        "census_ref": "link_census:580",
+        "census_ref": "link_census:558",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:580",
+        "evidence_file_line": "data/status/link_census.json:558",
         "source_ref": "pal3/src/Effect/CEffGrid.cpp:26"
       },
       {
@@ -1492,11 +1479,11 @@
         "class": null,
         "method": "sub_4CABE0",
         "ref_sites": 1,
-        "census_ref": "link_census:583",
+        "census_ref": "link_census:561",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:583",
+        "evidence_file_line": "data/status/link_census.json:561",
         "source_ref": "pal3/src/Effect/CEffGrid.cpp:25"
       },
       {
@@ -1505,11 +1492,11 @@
         "class": null,
         "method": "sub_4CAB30",
         "ref_sites": 1,
-        "census_ref": "link_census:586",
+        "census_ref": "link_census:564",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:586",
+        "evidence_file_line": "data/status/link_census.json:564",
         "source_ref": "pal3/src/Effect/CEffGrid.cpp:24"
       },
       {
@@ -1518,11 +1505,11 @@
         "class": null,
         "method": "sub_4CB130",
         "ref_sites": 1,
-        "census_ref": "link_census:589",
+        "census_ref": "link_census:567",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:589",
+        "evidence_file_line": "data/status/link_census.json:567",
         "source_ref": "pal3/src/Effect/CEffGrid.cpp:27"
       },
       {
@@ -1531,11 +1518,11 @@
         "class": null,
         "method": "sub_4CCD10",
         "ref_sites": 1,
-        "census_ref": "link_census:592",
+        "census_ref": "link_census:570",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:592",
+        "evidence_file_line": "data/status/link_census.json:570",
         "source_ref": "pal3/src/Effect/CEffMeteor.cpp:26"
       },
       {
@@ -1544,11 +1531,11 @@
         "class": null,
         "method": "sub_4CCC60",
         "ref_sites": 1,
-        "census_ref": "link_census:595",
+        "census_ref": "link_census:573",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:595",
+        "evidence_file_line": "data/status/link_census.json:573",
         "source_ref": "pal3/src/Effect/CEffMeteor.cpp:25"
       },
       {
@@ -1557,11 +1544,11 @@
         "class": null,
         "method": "sub_4CD500",
         "ref_sites": 1,
-        "census_ref": "link_census:598",
+        "census_ref": "link_census:576",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:598",
+        "evidence_file_line": "data/status/link_census.json:576",
         "source_ref": "pal3/src/Effect/CEffMeteor.cpp:28"
       },
       {
@@ -1570,11 +1557,11 @@
         "class": null,
         "method": "sub_4CD3D0",
         "ref_sites": 1,
-        "census_ref": "link_census:601",
+        "census_ref": "link_census:579",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:601",
+        "evidence_file_line": "data/status/link_census.json:579",
         "source_ref": "pal3/src/Effect/CEffMeteor.cpp:27"
       },
       {
@@ -1583,11 +1570,11 @@
         "class": null,
         "method": "sub_4CD340",
         "ref_sites": 1,
-        "census_ref": "link_census:604",
+        "census_ref": "link_census:582",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:604",
+        "evidence_file_line": "data/status/link_census.json:582",
         "source_ref": "pal3/src/Effect/CEffMgr.cpp:32"
       },
       {
@@ -1596,7 +1583,7 @@
         "class": "CEffMgr",
         "method": "InitEffClass",
         "ref_sites": 1,
-        "census_ref": "link_census:607",
+        "census_ref": "link_census:585",
         "annotation_ref": "data/annotations/structs/CEffMgr.json:293",
         "sig_model": {
           "return": "int",
@@ -1616,11 +1603,11 @@
         "class": null,
         "method": "sub_4D5A00",
         "ref_sites": 1,
-        "census_ref": "link_census:610",
+        "census_ref": "link_census:588",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:610",
+        "evidence_file_line": "data/status/link_census.json:588",
         "source_ref": "pal3/src/Effect/CEffMgr.cpp:34"
       },
       {
@@ -1629,11 +1616,11 @@
         "class": null,
         "method": "sub_4D1FD0",
         "ref_sites": 1,
-        "census_ref": "link_census:613",
+        "census_ref": "link_census:591",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:613",
+        "evidence_file_line": "data/status/link_census.json:591",
         "source_ref": "pal3/src/Effect/CEffQuad.cpp:24"
       },
       {
@@ -1642,11 +1629,11 @@
         "class": null,
         "method": "sub_4D3010",
         "ref_sites": 1,
-        "census_ref": "link_census:616",
+        "census_ref": "link_census:594",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:616",
+        "evidence_file_line": "data/status/link_census.json:594",
         "source_ref": "pal3/src/Effect/CEffQuad.cpp:25"
       },
       {
@@ -1655,11 +1642,11 @@
         "class": null,
         "method": "sub_4D36C0",
         "ref_sites": 1,
-        "census_ref": "link_census:619",
+        "census_ref": "link_census:597",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:619",
+        "evidence_file_line": "data/status/link_census.json:597",
         "source_ref": "pal3/src/Effect/CEffQuake.cpp:15"
       },
       {
@@ -1668,11 +1655,11 @@
         "class": null,
         "method": "sub_4D35E0",
         "ref_sites": 1,
-        "census_ref": "link_census:622",
+        "census_ref": "link_census:600",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:622",
+        "evidence_file_line": "data/status/link_census.json:600",
         "source_ref": "pal3/src/Effect/CEffQuake.cpp:14"
       },
       {
@@ -1681,7 +1668,7 @@
         "class": "CEffSParticle",
         "method": "CreateTask",
         "ref_sites": 1,
-        "census_ref": "link_census:625",
+        "census_ref": "link_census:603",
         "annotation_ref": "data/annotations/structs/CEffSParticle.json:255",
         "sig_model": {
           "return": "char *",
@@ -1708,7 +1695,7 @@
         "class": "CEffSParticle",
         "method": "UpdateFrame_4d4fc0",
         "ref_sites": 1,
-        "census_ref": "link_census:628",
+        "census_ref": "link_census:606",
         "annotation_ref": "data/annotations/structs/CEffSParticle.json:315",
         "sig_model": {
           "return": "void",
@@ -1729,7 +1716,7 @@
         "class": "CEffShock",
         "method": "UpdateTasks",
         "ref_sites": 1,
-        "census_ref": "link_census:631",
+        "census_ref": "link_census:609",
         "annotation_ref": "data/annotations/structs/CEffShock.json:382",
         "sig_model": {
           "return": "void",
@@ -1750,11 +1737,11 @@
         "class": null,
         "method": "sub_4D48B0",
         "ref_sites": 1,
-        "census_ref": "link_census:634",
+        "census_ref": "link_census:612",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:634",
+        "evidence_file_line": "data/status/link_census.json:612",
         "source_ref": "pal3/src/Effect/CEffShock.cpp:26"
       },
       {
@@ -1763,11 +1750,11 @@
         "class": null,
         "method": "sub_4D4AB0",
         "ref_sites": 1,
-        "census_ref": "link_census:637",
+        "census_ref": "link_census:615",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:637",
+        "evidence_file_line": "data/status/link_census.json:615",
         "source_ref": "pal3/src/Effect/CEffShock.cpp:27"
       },
       {
@@ -1776,11 +1763,11 @@
         "class": null,
         "method": "sub_4C5910",
         "ref_sites": 1,
-        "census_ref": "link_census:640",
+        "census_ref": "link_census:618",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:640",
+        "evidence_file_line": "data/status/link_census.json:618",
         "source_ref": "pal3/src/Effect/CEffectSystem.cpp:27"
       },
       {
@@ -1789,11 +1776,11 @@
         "class": null,
         "method": "sub_4C5940",
         "ref_sites": 1,
-        "census_ref": "link_census:643",
+        "census_ref": "link_census:621",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:643",
+        "evidence_file_line": "data/status/link_census.json:621",
         "source_ref": "pal3/src/Effect/CEffectSystem.cpp:28"
       },
       {
@@ -1802,11 +1789,11 @@
         "class": null,
         "method": "sub_4C60E0",
         "ref_sites": 1,
-        "census_ref": "link_census:646",
+        "census_ref": "link_census:624",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:646",
+        "evidence_file_line": "data/status/link_census.json:624",
         "source_ref": "pal3/src/Effect/CEffectSystem.cpp:30"
       },
       {
@@ -1815,11 +1802,11 @@
         "class": null,
         "method": "sub_4C5D00",
         "ref_sites": 1,
-        "census_ref": "link_census:649",
+        "census_ref": "link_census:627",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:649",
+        "evidence_file_line": "data/status/link_census.json:627",
         "source_ref": "pal3/src/Effect/CEffectSystem.cpp:29"
       },
       {
@@ -1828,7 +1815,7 @@
         "class": "CEffgbParticle",
         "method": "UpdateFrame_4c8bf0",
         "ref_sites": 1,
-        "census_ref": "link_census:652",
+        "census_ref": "link_census:630",
         "annotation_ref": "data/annotations/structs/CEffgbParticle.json:407",
         "sig_model": {
           "return": "void",
@@ -1849,11 +1836,11 @@
         "class": null,
         "method": "sub_4C9320",
         "ref_sites": 1,
-        "census_ref": "link_census:655",
+        "census_ref": "link_census:633",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:655",
+        "evidence_file_line": "data/status/link_census.json:633",
         "source_ref": "pal3/src/Effect/CEffgbParticle.cpp:21"
       },
       {
@@ -1862,11 +1849,11 @@
         "class": null,
         "method": "sub_4C90C0",
         "ref_sites": 1,
-        "census_ref": "link_census:658",
+        "census_ref": "link_census:636",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:658",
+        "evidence_file_line": "data/status/link_census.json:636",
         "source_ref": "pal3/src/Effect/CEffgbParticle.cpp:20"
       },
       {
@@ -1875,11 +1862,11 @@
         "class": null,
         "method": "DirectInput8Create",
         "ref_sites": 1,
-        "census_ref": "link_census:661",
+        "census_ref": "link_census:639",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:661",
+        "evidence_file_line": "data/status/link_census.json:639",
         "source_ref": "pal3/src/GameBase/GRPinput.cpp:19"
       },
       {
@@ -1888,11 +1875,11 @@
         "class": null,
         "method": "sub_404380",
         "ref_sites": 1,
-        "census_ref": "link_census:664",
+        "census_ref": "link_census:642",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:664",
+        "evidence_file_line": "data/status/link_census.json:642",
         "source_ref": "pal3/src/GameBase/GRPinput.cpp:21"
       },
       {
@@ -1901,11 +1888,11 @@
         "class": null,
         "method": "sub_404350",
         "ref_sites": 1,
-        "census_ref": "link_census:667",
+        "census_ref": "link_census:645",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:667",
+        "evidence_file_line": "data/status/link_census.json:645",
         "source_ref": "pal3/src/GameBase/GRPinput.cpp:20"
       },
       {
@@ -1914,12 +1901,12 @@
         "class": null,
         "method": "sub_4C5CD0",
         "ref_sites": 1,
-        "census_ref": "link_census:673",
+        "census_ref": "link_census:648",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:673",
-        "source_ref": "pal3/src/GameBase/PAL3.cpp:93"
+        "evidence_file_line": "data/status/link_census.json:648",
+        "source_ref": "pal3/src/GameBase/PAL3.cpp:92"
       },
       {
         "symbol": "?sub_53D1D0@@YAHZZ",
@@ -1927,12 +1914,12 @@
         "class": null,
         "method": "sub_53D1D0",
         "ref_sites": 1,
-        "census_ref": "link_census:676",
+        "census_ref": "link_census:651",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:676",
-        "source_ref": "pal3/src/GameBase/PAL3.cpp:95"
+        "evidence_file_line": "data/status/link_census.json:651",
+        "source_ref": "pal3/src/GameBase/PAL3.cpp:94"
       },
       {
         "symbol": "??0JusticeBookUI@@QAE@XZ",
@@ -1940,11 +1927,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:679",
+        "census_ref": "link_census:654",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:679"
+        "evidence_file_line": "data/status/link_census.json:654"
       },
       {
         "symbol": "?CloseCommandDialog@CCBUICtrl@@QAEHXZ",
@@ -1952,7 +1939,7 @@
         "class": "CCBUICtrl",
         "method": "CloseCommandDialog",
         "ref_sites": 1,
-        "census_ref": "link_census:682",
+        "census_ref": "link_census:657",
         "annotation_ref": "data/annotations/structs/CCBUICtrl.json:38",
         "sig_model": {
           "return": "BOOL",
@@ -1972,11 +1959,11 @@
         "class": null,
         "method": "sub_4CE030",
         "ref_sites": 1,
-        "census_ref": "link_census:685",
+        "census_ref": "link_census:660",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:685",
+        "evidence_file_line": "data/status/link_census.json:660",
         "source_ref": "pal3/src/Misc/CCBUICtrl.cpp:58"
       },
       {
@@ -1985,11 +1972,11 @@
         "class": null,
         "method": "GetEditBoxText",
         "ref_sites": 1,
-        "census_ref": "link_census:688",
+        "census_ref": "link_census:663",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:688",
+        "evidence_file_line": "data/status/link_census.json:663",
         "source_ref": "pal3/src/Misc/CCBUICtrl.cpp:2315"
       },
       {
@@ -1998,11 +1985,11 @@
         "class": null,
         "method": "aUiCombatContro_33",
         "ref_sites": 1,
-        "census_ref": "link_census:691",
+        "census_ref": "link_census:666",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:691",
+        "evidence_file_line": "data/status/link_census.json:666",
         "source_ref": "pal3/src/Misc/CCBUICtrl.cpp:65"
       },
       {
@@ -2011,11 +1998,11 @@
         "class": null,
         "method": "aUiCombatContro",
         "ref_sites": 1,
-        "census_ref": "link_census:694",
+        "census_ref": "link_census:669",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:694",
+        "evidence_file_line": "data/status/link_census.json:669",
         "source_ref": "pal3/src/Combat/CCBControlWindow.cpp:246"
       },
       {
@@ -2024,11 +2011,11 @@
         "class": null,
         "method": "sub_44A2E0",
         "ref_sites": 1,
-        "census_ref": "link_census:697",
+        "census_ref": "link_census:672",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:697",
+        "evidence_file_line": "data/status/link_census.json:672",
         "source_ref": "pal3/src/Misc/CCBUIPanel.cpp:1949"
       },
       {
@@ -2037,11 +2024,11 @@
         "class": null,
         "method": "sub_44A3D0",
         "ref_sites": 1,
-        "census_ref": "link_census:700",
+        "census_ref": "link_census:675",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:700",
+        "evidence_file_line": "data/status/link_census.json:675",
         "source_ref": "pal3/src/Misc/CCBUIPanel.cpp:2017"
       },
       {
@@ -2050,7 +2037,7 @@
         "class": "CEffGroupNode",
         "method": "nullsub",
         "ref_sites": 1,
-        "census_ref": "link_census:703",
+        "census_ref": "link_census:678",
         "annotation_ref": "data/annotations/structs/CEffGroupNode.json:102",
         "sig_model": {
           "return": "int",
@@ -2070,11 +2057,11 @@
         "class": null,
         "method": "sub_4B70C0",
         "ref_sites": 1,
-        "census_ref": "link_census:706",
+        "census_ref": "link_census:681",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:706",
+        "evidence_file_line": "data/status/link_census.json:681",
         "source_ref": "pal3/src/Misc/GeomNode.cpp:17"
       },
       {
@@ -2083,11 +2070,11 @@
         "class": null,
         "method": "sub_4B7220",
         "ref_sites": 1,
-        "census_ref": "link_census:709",
+        "census_ref": "link_census:684",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:709",
+        "evidence_file_line": "data/status/link_census.json:684",
         "source_ref": "pal3/src/Misc/GeomNode.cpp:18"
       },
       {
@@ -2096,7 +2083,7 @@
         "class": "JusticeBookUI",
         "method": "HideAll",
         "ref_sites": 1,
-        "census_ref": "link_census:712",
+        "census_ref": "link_census:687",
         "annotation_ref": "data/annotations/structs/JusticeBookUI.json:1",
         "suggestion": "注解缺方法条目（按类注册表补方法/注释）",
         "bucket": "declared_undefined",
@@ -2110,11 +2097,11 @@
         "class": null,
         "method": "sub_494880",
         "ref_sites": 1,
-        "census_ref": "link_census:715",
+        "census_ref": "link_census:690",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:715",
+        "evidence_file_line": "data/status/link_census.json:690",
         "source_ref": "pal3/src/Misc/MainPropUI.cpp:40"
       },
       {
@@ -2123,11 +2110,11 @@
         "class": null,
         "method": "sub_4947E0",
         "ref_sites": 1,
-        "census_ref": "link_census:718",
+        "census_ref": "link_census:693",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:718",
+        "evidence_file_line": "data/status/link_census.json:693",
         "source_ref": "pal3/src/Misc/MainPropUI.cpp:39"
       },
       {
@@ -2136,11 +2123,11 @@
         "class": null,
         "method": "accessor_00452550",
         "ref_sites": 1,
-        "census_ref": "link_census:721",
+        "census_ref": "link_census:696",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:721",
+        "evidence_file_line": "data/status/link_census.json:696",
         "source_ref": "pal3/src/Misc/NavFaceLayer.cpp:19"
       },
       {
@@ -2149,7 +2136,7 @@
         "class": "UITitle_BBTY",
         "method": "_nearby_452570",
         "ref_sites": 1,
-        "census_ref": "link_census:724",
+        "census_ref": "link_census:699",
         "annotation_ref": "data/annotations/structs/UITitle_BBTY.json:117",
         "sig_model": {},
         "sig_note": "",
@@ -2165,11 +2152,11 @@
         "class": null,
         "method": "sub_4BACA0",
         "ref_sites": 1,
-        "census_ref": "link_census:727",
+        "census_ref": "link_census:702",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:727",
+        "evidence_file_line": "data/status/link_census.json:702",
         "source_ref": "pal3/src/Misc/ParticleEffect.cpp:23"
       },
       {
@@ -2178,11 +2165,11 @@
         "class": null,
         "method": "sub_4BA3D0",
         "ref_sites": 1,
-        "census_ref": "link_census:730",
+        "census_ref": "link_census:705",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:730",
+        "evidence_file_line": "data/status/link_census.json:705",
         "source_ref": "pal3/src/Misc/ParticleEffect.cpp:21"
       },
       {
@@ -2191,11 +2178,11 @@
         "class": null,
         "method": "sub_4BA270",
         "ref_sites": 1,
-        "census_ref": "link_census:733",
+        "census_ref": "link_census:708",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:733",
+        "evidence_file_line": "data/status/link_census.json:708",
         "source_ref": "pal3/src/Misc/ParticleEffect.cpp:20"
       },
       {
@@ -2204,11 +2191,11 @@
         "class": null,
         "method": "sub_4BA150",
         "ref_sites": 1,
-        "census_ref": "link_census:736",
+        "census_ref": "link_census:711",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:736",
+        "evidence_file_line": "data/status/link_census.json:711",
         "source_ref": "pal3/src/Misc/ParticleEffect.cpp:19"
       },
       {
@@ -2217,11 +2204,11 @@
         "class": null,
         "method": "sub_4BA770",
         "ref_sites": 1,
-        "census_ref": "link_census:739",
+        "census_ref": "link_census:714",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:739",
+        "evidence_file_line": "data/status/link_census.json:714",
         "source_ref": "pal3/src/Misc/ParticleEffect.cpp:22"
       },
       {
@@ -2230,11 +2217,11 @@
         "class": null,
         "method": "sub_434760",
         "ref_sites": 1,
-        "census_ref": "link_census:742",
+        "census_ref": "link_census:717",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:742",
+        "evidence_file_line": "data/status/link_census.json:717",
         "source_ref": "pal3/src/Misc/PtrArray.cpp:13"
       },
       {
@@ -2243,7 +2230,7 @@
         "class": "RenderTargetNode",
         "method": "VisUpdate",
         "ref_sites": 1,
-        "census_ref": "link_census:745",
+        "census_ref": "link_census:720",
         "annotation_ref": "data/annotations/structs/RenderTargetNode.json:122",
         "sig_model": {
           "return": "void",
@@ -2264,11 +2251,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:748",
+        "census_ref": "link_census:723",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:748"
+        "evidence_file_line": "data/status/link_census.json:723"
       },
       {
         "symbol": "?sub_4A4820@@YAXPAX@Z",
@@ -2276,11 +2263,11 @@
         "class": null,
         "method": "sub_4A4820",
         "ref_sites": 1,
-        "census_ref": "link_census:751",
+        "census_ref": "link_census:726",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:751",
+        "evidence_file_line": "data/status/link_census.json:726",
         "source_ref": "pal3/src/Misc/RoleStatePanel.cpp:467"
       },
       {
@@ -2289,11 +2276,11 @@
         "class": null,
         "method": "sub_420250",
         "ref_sites": 1,
-        "census_ref": "link_census:754",
+        "census_ref": "link_census:729",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:754",
+        "evidence_file_line": "data/status/link_census.json:729",
         "source_ref": "pal3/src/Misc/SceneMapPlayer.cpp:10"
       },
       {
@@ -2302,11 +2289,11 @@
         "class": null,
         "method": "sub_4A6730",
         "ref_sites": 1,
-        "census_ref": "link_census:757",
+        "census_ref": "link_census:732",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:757",
+        "evidence_file_line": "data/status/link_census.json:732",
         "source_ref": "pal3/src/Misc/SwordUI.cpp:118"
       },
       {
@@ -2315,11 +2302,11 @@
         "class": null,
         "method": "sub_4A67B0",
         "ref_sites": 1,
-        "census_ref": "link_census:760",
+        "census_ref": "link_census:735",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:760",
+        "evidence_file_line": "data/status/link_census.json:735",
         "source_ref": "pal3/src/Misc/SwordUI.cpp:195"
       },
       {
@@ -2328,7 +2315,7 @@
         "class": "scScriptInstance",
         "method": "OnMessage",
         "ref_sites": 1,
-        "census_ref": "link_census:763",
+        "census_ref": "link_census:738",
         "annotation_ref": "data/annotations/structs/scScriptInstance.json:1",
         "suggestion": "注解缺方法条目（按类注册表补方法/注释）",
         "bucket": "declared_undefined",
@@ -2342,7 +2329,7 @@
         "class": "scScriptInstance",
         "method": "Create",
         "ref_sites": 1,
-        "census_ref": "link_census:766",
+        "census_ref": "link_census:741",
         "annotation_ref": "data/annotations/structs/scScriptInstance.json:1",
         "suggestion": "注解缺方法条目（按类注册表补方法/注释）",
         "bucket": "declared_undefined",
@@ -2356,7 +2343,7 @@
         "class": "scScriptInstance",
         "method": "HideAll",
         "ref_sites": 1,
-        "census_ref": "link_census:769",
+        "census_ref": "link_census:744",
         "annotation_ref": "data/annotations/structs/scScriptInstance.json:1",
         "suggestion": "注解缺方法条目（按类注册表补方法/注释）",
         "bucket": "declared_undefined",
@@ -2370,7 +2357,7 @@
         "class": "UIEmote",
         "method": "Update",
         "ref_sites": 1,
-        "census_ref": "link_census:772",
+        "census_ref": "link_census:747",
         "annotation_ref": "data/annotations/structs/UIEmote.json:1",
         "suggestion": "注解缺方法条目（按类注册表补方法/注释）",
         "bucket": "declared_undefined",
@@ -2384,7 +2371,7 @@
         "class": "scScriptInstance",
         "method": "ShowClipped",
         "ref_sites": 1,
-        "census_ref": "link_census:775",
+        "census_ref": "link_census:750",
         "annotation_ref": "data/annotations/structs/scScriptInstance.json:1",
         "suggestion": "注解缺方法条目（按类注册表补方法/注释）",
         "bucket": "declared_undefined",
@@ -2398,7 +2385,7 @@
         "class": "scScriptInstance",
         "method": "Update",
         "ref_sites": 1,
-        "census_ref": "link_census:778",
+        "census_ref": "link_census:753",
         "annotation_ref": "data/annotations/structs/scScriptInstance.json:7",
         "sig_model": {
           "return": "BOOL",
@@ -2429,7 +2416,7 @@
         "class": "scScriptInstance",
         "method": "Render",
         "ref_sites": 1,
-        "census_ref": "link_census:781",
+        "census_ref": "link_census:756",
         "annotation_ref": "data/annotations/structs/scScriptInstance.json:1",
         "suggestion": "注解缺方法条目（按类注册表补方法/注释）",
         "bucket": "declared_undefined",
@@ -2443,11 +2430,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:784",
+        "census_ref": "link_census:759",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:784"
+        "evidence_file_line": "data/status/link_census.json:759"
       },
       {
         "symbol": "??0UILoadingFrm@@QAE@XZ",
@@ -2455,11 +2442,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:790",
+        "census_ref": "link_census:765",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:790"
+        "evidence_file_line": "data/status/link_census.json:765"
       },
       {
         "symbol": "?ctor@UIListBox@@QAEHXZ",
@@ -2467,7 +2454,7 @@
         "class": "UIListBox",
         "method": "ctor",
         "ref_sites": 1,
-        "census_ref": "link_census:793",
+        "census_ref": "link_census:768",
         "annotation_ref": "data/annotations/structs/UIListBox.json:32",
         "sig_model": {
           "return": "int",
@@ -2487,11 +2474,11 @@
         "class": null,
         "method": "sub_523DC0",
         "ref_sites": 1,
-        "census_ref": "link_census:796",
+        "census_ref": "link_census:771",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:796",
+        "evidence_file_line": "data/status/link_census.json:771",
         "source_ref": "pal3/src/Misc/UIGameFrm.cpp:61"
       },
       {
@@ -2500,11 +2487,11 @@
         "class": null,
         "method": "sub_523E10",
         "ref_sites": 1,
-        "census_ref": "link_census:799",
+        "census_ref": "link_census:774",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:799",
+        "evidence_file_line": "data/status/link_census.json:774",
         "source_ref": "pal3/src/Misc/UIGameFrm.cpp:62"
       },
       {
@@ -2513,11 +2500,11 @@
         "class": null,
         "method": "sub_523D70",
         "ref_sites": 1,
-        "census_ref": "link_census:802",
+        "census_ref": "link_census:777",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:802",
+        "evidence_file_line": "data/status/link_census.json:777",
         "source_ref": "pal3/src/Misc/UIGameFrm.cpp:60"
       },
       {
@@ -2526,11 +2513,11 @@
         "class": null,
         "method": "sub_523D20",
         "ref_sites": 1,
-        "census_ref": "link_census:805",
+        "census_ref": "link_census:780",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:805",
+        "evidence_file_line": "data/status/link_census.json:780",
         "source_ref": "pal3/src/Misc/UIGameFrm.cpp:59"
       },
       {
@@ -2539,11 +2526,11 @@
         "class": null,
         "method": "sub_523CD0",
         "ref_sites": 1,
-        "census_ref": "link_census:808",
+        "census_ref": "link_census:783",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:808",
+        "evidence_file_line": "data/status/link_census.json:783",
         "source_ref": "pal3/src/Misc/UIGameFrm.cpp:58"
       },
       {
@@ -2552,11 +2539,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:811",
+        "census_ref": "link_census:786",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:811"
+        "evidence_file_line": "data/status/link_census.json:786"
       },
       {
         "symbol": "??0UISceneFrm@@QAE@XZ",
@@ -2564,11 +2551,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:814",
+        "census_ref": "link_census:789",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:814"
+        "evidence_file_line": "data/status/link_census.json:789"
       },
       {
         "symbol": "?UIInitSystem@@YAXZZ",
@@ -2576,11 +2563,11 @@
         "class": null,
         "method": "UIInitSystem",
         "ref_sites": 1,
-        "census_ref": "link_census:817",
+        "census_ref": "link_census:792",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:817",
+        "evidence_file_line": "data/status/link_census.json:792",
         "source_ref": "pal3/src/Misc/UIPushButton.cpp:618"
       },
       {
@@ -2589,11 +2576,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:820",
+        "census_ref": "link_census:795",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:820"
+        "evidence_file_line": "data/status/link_census.json:795"
       },
       {
         "symbol": "?ctor@SceneObj@@QAEHXZ",
@@ -2601,7 +2588,7 @@
         "class": "SceneObj",
         "method": "ctor",
         "ref_sites": 1,
-        "census_ref": "link_census:823",
+        "census_ref": "link_census:798",
         "annotation_ref": "data/annotations/structs/SceneObj.json:297",
         "sig_model": {
           "return": "int",
@@ -2621,7 +2608,7 @@
         "class": "SceneObj",
         "method": "_init_4530c0",
         "ref_sites": 1,
-        "census_ref": "link_census:826",
+        "census_ref": "link_census:801",
         "annotation_ref": "data/annotations/structs/SceneObj.json:291",
         "sig_model": {},
         "sig_note": "",
@@ -2637,11 +2624,11 @@
         "class": null,
         "method": "sub_454830",
         "ref_sites": 1,
-        "census_ref": "link_census:829",
+        "census_ref": "link_census:804",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:829",
+        "evidence_file_line": "data/status/link_census.json:804",
         "source_ref": "pal3/src/Misc/UIScenePanel.cpp:706"
       },
       {
@@ -2650,11 +2637,11 @@
         "class": null,
         "method": "sub_456C20",
         "ref_sites": 1,
-        "census_ref": "link_census:832",
+        "census_ref": "link_census:807",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:832",
+        "evidence_file_line": "data/status/link_census.json:807",
         "source_ref": "pal3/src/Misc/UIScenePanel.cpp:691"
       },
       {
@@ -2663,11 +2650,11 @@
         "class": null,
         "method": "sub_44D780",
         "ref_sites": 1,
-        "census_ref": "link_census:835",
+        "census_ref": "link_census:810",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:835",
+        "evidence_file_line": "data/status/link_census.json:810",
         "source_ref": "pal3/src/Misc/UIScenePanel.cpp:943"
       },
       {
@@ -2676,11 +2663,11 @@
         "class": null,
         "method": "HandleDllEntryUITitle",
         "ref_sites": 1,
-        "census_ref": "link_census:838",
+        "census_ref": "link_census:813",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:838",
+        "evidence_file_line": "data/status/link_census.json:813",
         "source_ref": "pal3/src/Misc/UITitle_YXXX.cpp:362"
       },
       {
@@ -2689,7 +2676,7 @@
         "class": "WeatherEffectNode",
         "method": "SnowDraw",
         "ref_sites": 1,
-        "census_ref": "link_census:841",
+        "census_ref": "link_census:816",
         "annotation_ref": "data/annotations/structs/WeatherEffectNode.json:68",
         "sig_model": {
           "return": "void",
@@ -2710,7 +2697,7 @@
         "class": "WeatherEffectNode",
         "method": "Update_5420c6",
         "ref_sites": 1,
-        "census_ref": "link_census:844",
+        "census_ref": "link_census:819",
         "annotation_ref": "data/annotations/structs/WeatherEffectNode.json:267",
         "sig_model": {
           "return": "void",
@@ -2731,7 +2718,7 @@
         "class": "WeatherEffectNode",
         "method": "Draw",
         "ref_sites": 1,
-        "census_ref": "link_census:847",
+        "census_ref": "link_census:822",
         "annotation_ref": "data/annotations/structs/WeatherEffectNode.json:279",
         "sig_model": {
           "return": "void",
@@ -2753,7 +2740,7 @@
         "class": "WeatherEffectNode",
         "method": "RainUpdate",
         "ref_sites": 1,
-        "census_ref": "link_census:850",
+        "census_ref": "link_census:825",
         "annotation_ref": "data/annotations/structs/WeatherEffectNode.json:80",
         "sig_model": {
           "return": "void",
@@ -2779,7 +2766,7 @@
         "class": "WeatherEffectNode",
         "method": "Compute",
         "ref_sites": 1,
-        "census_ref": "link_census:853",
+        "census_ref": "link_census:828",
         "annotation_ref": "data/annotations/structs/WeatherEffectNode.json:216",
         "sig_model": {
           "return": "void",
@@ -2801,7 +2788,7 @@
         "class": "WeatherEffectNode",
         "method": "GetEffectOnPoint",
         "ref_sites": 1,
-        "census_ref": "link_census:856",
+        "census_ref": "link_census:831",
         "annotation_ref": "data/annotations/structs/WeatherEffectNode.json:229",
         "sig_model": {
           "return": "void",
@@ -2822,7 +2809,7 @@
         "class": "WeatherEffectNode",
         "method": "GetBoundSphere_5420b4",
         "ref_sites": 1,
-        "census_ref": "link_census:859",
+        "census_ref": "link_census:834",
         "annotation_ref": "data/annotations/structs/WeatherEffectNode.json:242",
         "sig_model": {
           "return": "void",
@@ -2843,7 +2830,7 @@
         "class": "WeatherEffectNode",
         "method": "GetType",
         "ref_sites": 1,
-        "census_ref": "link_census:862",
+        "census_ref": "link_census:837",
         "annotation_ref": "data/annotations/structs/WeatherEffectNode.json:254",
         "sig_model": {
           "return": "void",
@@ -2864,7 +2851,7 @@
         "class": "WeatherEffectNode",
         "method": "EnableShadow",
         "ref_sites": 1,
-        "census_ref": "link_census:865",
+        "census_ref": "link_census:840",
         "annotation_ref": "data/annotations/structs/WeatherEffectNode.json:99",
         "sig_model": {
           "return": "void",
@@ -2886,7 +2873,7 @@
         "class": "WeatherEffectNode",
         "method": "GetAABBox",
         "ref_sites": 1,
-        "census_ref": "link_census:868",
+        "census_ref": "link_census:843",
         "annotation_ref": "data/annotations/structs/WeatherEffectNode.json:112",
         "sig_model": {
           "return": "void",
@@ -2908,7 +2895,7 @@
         "class": "WeatherEffectNode",
         "method": "GetBoundSphere",
         "ref_sites": 1,
-        "census_ref": "link_census:871",
+        "census_ref": "link_census:846",
         "annotation_ref": "data/annotations/structs/WeatherEffectNode.json:125",
         "sig_model": {
           "return": "void",
@@ -2929,7 +2916,7 @@
         "class": "WeatherEffectNode",
         "method": "Reset",
         "ref_sites": 1,
-        "census_ref": "link_census:874",
+        "census_ref": "link_census:849",
         "annotation_ref": "data/annotations/structs/WeatherEffectNode.json:138",
         "sig_model": {
           "return": "void",
@@ -2951,7 +2938,7 @@
         "class": "WeatherEffectNode",
         "method": "Update",
         "ref_sites": 1,
-        "census_ref": "link_census:877",
+        "census_ref": "link_census:852",
         "annotation_ref": "data/annotations/structs/WeatherEffectNode.json:151",
         "sig_model": {
           "return": "void",
@@ -2973,7 +2960,7 @@
         "class": "WeatherEffectNode",
         "method": "Attach",
         "ref_sites": 1,
-        "census_ref": "link_census:880",
+        "census_ref": "link_census:855",
         "annotation_ref": "data/annotations/structs/WeatherEffectNode.json:164",
         "sig_model": {
           "return": "void",
@@ -2995,7 +2982,7 @@
         "class": "WeatherEffectNode",
         "method": "AttachSelf",
         "ref_sites": 1,
-        "census_ref": "link_census:883",
+        "census_ref": "link_census:858",
         "annotation_ref": "data/annotations/structs/WeatherEffectNode.json:177",
         "sig_model": {
           "return": "void",
@@ -3016,7 +3003,7 @@
         "class": "WeatherEffectNode",
         "method": "RenderShadowVolume",
         "ref_sites": 1,
-        "census_ref": "link_census:886",
+        "census_ref": "link_census:861",
         "annotation_ref": "data/annotations/structs/WeatherEffectNode.json:190",
         "sig_model": {
           "return": "void",
@@ -3037,7 +3024,7 @@
         "class": "WeatherEffectNode",
         "method": "Render",
         "ref_sites": 1,
-        "census_ref": "link_census:889",
+        "census_ref": "link_census:864",
         "annotation_ref": "data/annotations/structs/WeatherEffectNode.json:203",
         "sig_model": {
           "return": "void",
@@ -3059,11 +3046,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:895",
+        "census_ref": "link_census:867",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:895"
+        "evidence_file_line": "data/status/link_census.json:867"
       },
       {
         "symbol": "_BinkSetSoundSystem",
@@ -3071,11 +3058,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:898",
+        "census_ref": "link_census:870",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:898"
+        "evidence_file_line": "data/status/link_census.json:870"
       },
       {
         "symbol": "_BinkOpenDirectSound",
@@ -3083,11 +3070,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:901",
+        "census_ref": "link_census:873",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:901"
+        "evidence_file_line": "data/status/link_census.json:873"
       },
       {
         "symbol": "_BinkClose",
@@ -3095,11 +3082,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:904",
+        "census_ref": "link_census:876",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:904"
+        "evidence_file_line": "data/status/link_census.json:876"
       },
       {
         "symbol": "_BinkWait",
@@ -3107,11 +3094,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:907",
+        "census_ref": "link_census:879",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:907"
+        "evidence_file_line": "data/status/link_census.json:879"
       },
       {
         "symbol": "_BinkNextFrame",
@@ -3119,11 +3106,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:910",
+        "census_ref": "link_census:882",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:910"
+        "evidence_file_line": "data/status/link_census.json:882"
       },
       {
         "symbol": "_BinkCopyToBuffer",
@@ -3131,11 +3118,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:913",
+        "census_ref": "link_census:885",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:913"
+        "evidence_file_line": "data/status/link_census.json:885"
       },
       {
         "symbol": "_BinkDoFrame",
@@ -3143,11 +3130,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:916",
+        "census_ref": "link_census:888",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:916"
+        "evidence_file_line": "data/status/link_census.json:888"
       },
       {
         "symbol": "_BinkSetVolume",
@@ -3155,11 +3142,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:919",
+        "census_ref": "link_census:891",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:919"
+        "evidence_file_line": "data/status/link_census.json:891"
       },
       {
         "symbol": "_BinkOpen",
@@ -3167,11 +3154,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:895",
+        "census_ref": "link_census:867",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:895"
+        "evidence_file_line": "data/status/link_census.json:867"
       },
       {
         "symbol": "?sub_4B8570@@YAHZZ",
@@ -3179,11 +3166,11 @@
         "class": null,
         "method": "sub_4B8570",
         "ref_sites": 1,
-        "census_ref": "link_census:925",
+        "census_ref": "link_census:897",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:925",
+        "evidence_file_line": "data/status/link_census.json:897",
         "source_ref": "pal3/src/Misc/sg_emission_control.cpp:11"
       },
       {
@@ -3192,11 +3179,11 @@
         "class": null,
         "method": "sub_4B8290",
         "ref_sites": 1,
-        "census_ref": "link_census:928",
+        "census_ref": "link_census:900",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:928",
+        "evidence_file_line": "data/status/link_census.json:900",
         "source_ref": "pal3/src/Misc/sg_emission_control.cpp:10"
       },
       {
@@ -3205,11 +3192,11 @@
         "class": null,
         "method": "sub_4B8300",
         "ref_sites": 1,
-        "census_ref": "link_census:934",
+        "census_ref": "link_census:906",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:934",
+        "evidence_file_line": "data/status/link_census.json:906",
         "source_ref": "pal3/src/Misc/sg_emitter.cpp:9"
       },
       {
@@ -3218,11 +3205,11 @@
         "class": null,
         "method": "unk_5D3C6C",
         "ref_sites": 1,
-        "census_ref": "link_census:937",
+        "census_ref": "link_census:909",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:937",
+        "evidence_file_line": "data/status/link_census.json:909",
         "source_ref": "pal3/src/Render/RenderTarget.cpp:47"
       },
       {
@@ -3231,11 +3218,11 @@
         "class": null,
         "method": "sub_5427A5",
         "ref_sites": 1,
-        "census_ref": "link_census:940",
+        "census_ref": "link_census:912",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:940",
+        "evidence_file_line": "data/status/link_census.json:912",
         "source_ref": "pal3/src/Render/RenderTarget.cpp:43"
       },
       {
@@ -3244,11 +3231,11 @@
         "class": null,
         "method": "sub_543C42",
         "ref_sites": 1,
-        "census_ref": "link_census:943",
+        "census_ref": "link_census:915",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:943",
+        "evidence_file_line": "data/status/link_census.json:915",
         "source_ref": "pal3/src/Render/RenderTarget.cpp:44"
       },
       {
@@ -3257,11 +3244,11 @@
         "class": null,
         "method": "sub_53F570",
         "ref_sites": 1,
-        "census_ref": "link_census:952",
+        "census_ref": "link_census:924",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:952",
+        "evidence_file_line": "data/status/link_census.json:924",
         "source_ref": "pal3/src/Render/TextureLib.cpp:15"
       },
       {
@@ -3270,7 +3257,7 @@
         "class": "SceneObj",
         "method": "ProcessNearby",
         "ref_sites": 1,
-        "census_ref": "link_census:955",
+        "census_ref": "link_census:927",
         "annotation_ref": "data/annotations/structs/SceneObj.json:638",
         "sig_model": {
           "cc": "thiscall",
@@ -3297,11 +3284,11 @@
         "class": null,
         "method": "sub_4B7020",
         "ref_sites": 1,
-        "census_ref": "link_census:958",
+        "census_ref": "link_census:930",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:958",
+        "evidence_file_line": "data/status/link_census.json:930",
         "source_ref": "pal3/src/Role/Object3D.cpp:25"
       },
       {
@@ -3310,11 +3297,11 @@
         "class": null,
         "method": "sub_401070",
         "ref_sites": 1,
-        "census_ref": "link_census:961",
+        "census_ref": "link_census:933",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:961",
+        "evidence_file_line": "data/status/link_census.json:933",
         "source_ref": "pal3/src/Role/RoleSystem.cpp:66"
       },
       {
@@ -3323,11 +3310,11 @@
         "class": null,
         "method": "sub_4080F0",
         "ref_sites": 1,
-        "census_ref": "link_census:964",
+        "census_ref": "link_census:936",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:964",
+        "evidence_file_line": "data/status/link_census.json:936",
         "source_ref": "pal3/src/Role/RoleSystem.cpp:69"
       },
       {
@@ -3336,11 +3323,11 @@
         "class": null,
         "method": "sub_408010",
         "ref_sites": 1,
-        "census_ref": "link_census:967",
+        "census_ref": "link_census:939",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:967",
+        "evidence_file_line": "data/status/link_census.json:939",
         "source_ref": "pal3/src/Role/RoleSystem.cpp:68"
       },
       {
@@ -3349,11 +3336,11 @@
         "class": null,
         "method": "sub_407EC0",
         "ref_sites": 1,
-        "census_ref": "link_census:970",
+        "census_ref": "link_census:942",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:970",
+        "evidence_file_line": "data/status/link_census.json:942",
         "source_ref": "pal3/src/Role/RoleSystem.cpp:67"
       },
       {
@@ -3362,11 +3349,11 @@
         "class": null,
         "method": "sub_420380",
         "ref_sites": 1,
-        "census_ref": "link_census:973",
+        "census_ref": "link_census:945",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:973",
+        "evidence_file_line": "data/status/link_census.json:945",
         "source_ref": "pal3/src/Role/RoleSystem.cpp:70"
       },
       {
@@ -3375,11 +3362,11 @@
         "class": null,
         "method": "sub_4204B0",
         "ref_sites": 1,
-        "census_ref": "link_census:976",
+        "census_ref": "link_census:948",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:976",
+        "evidence_file_line": "data/status/link_census.json:948",
         "source_ref": "pal3/src/Role/RoleSystem.cpp:71"
       },
       {
@@ -3388,12 +3375,12 @@
         "class": null,
         "method": "HandleDllEntryRoleSystem",
         "ref_sites": 1,
-        "census_ref": "link_census:979",
+        "census_ref": "link_census:951",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:979",
-        "source_ref": "pal3/src/Role/RoleSystem.cpp:9707"
+        "evidence_file_line": "data/status/link_census.json:951",
+        "source_ref": "pal3/src/Role/RoleSystem.cpp:9708"
       },
       {
         "symbol": "?_nearby_41cbc0@CameraCtrl@@QAEXXZ",
@@ -3401,7 +3388,7 @@
         "class": "CameraCtrl",
         "method": "_nearby_41cbc0",
         "ref_sites": 1,
-        "census_ref": "link_census:982",
+        "census_ref": "link_census:954",
         "annotation_ref": "data/annotations/structs/CameraCtrl.json:1469",
         "sig_model": {},
         "sig_note": "",
@@ -3417,11 +3404,11 @@
         "class": null,
         "method": "sub_41F8C0",
         "ref_sites": 1,
-        "census_ref": "link_census:985",
+        "census_ref": "link_census:957",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:985",
+        "evidence_file_line": "data/status/link_census.json:957",
         "source_ref": "pal3/src/Scene/Scene.cpp:43"
       },
       {
@@ -3430,11 +3417,11 @@
         "class": null,
         "method": "sub_426EB0",
         "ref_sites": 1,
-        "census_ref": "link_census:988",
+        "census_ref": "link_census:960",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:988",
+        "evidence_file_line": "data/status/link_census.json:960",
         "source_ref": "pal3/src/Scene/Scene.cpp:44"
       },
       {
@@ -3443,11 +3430,11 @@
         "class": null,
         "method": "sub_4533F0",
         "ref_sites": 1,
-        "census_ref": "link_census:991",
+        "census_ref": "link_census:963",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:991",
+        "evidence_file_line": "data/status/link_census.json:963",
         "source_ref": "pal3/src/Scene/SceneObj.cpp:208"
       },
       {
@@ -3456,11 +3443,11 @@
         "class": null,
         "method": "sub_53D2F0",
         "ref_sites": 1,
-        "census_ref": "link_census:994",
+        "census_ref": "link_census:966",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:994",
+        "evidence_file_line": "data/status/link_census.json:966",
         "source_ref": "pal3/src/Script/PalScript.cpp:85"
       },
       {
@@ -3469,11 +3456,11 @@
         "class": null,
         "method": "SingletonThunk_00431E70",
         "ref_sites": 1,
-        "census_ref": "link_census:997",
+        "census_ref": "link_census:969",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:997",
+        "evidence_file_line": "data/status/link_census.json:969",
         "source_ref": "pal3/src/Script/PalScriptMgr.cpp:3116"
       },
       {
@@ -3482,11 +3469,11 @@
         "class": null,
         "method": "SingletonThunk_00431EC0",
         "ref_sites": 1,
-        "census_ref": "link_census:1000",
+        "census_ref": "link_census:972",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1000",
+        "evidence_file_line": "data/status/link_census.json:972",
         "source_ref": "pal3/src/Script/PalScriptMgr.cpp:3123"
       },
       {
@@ -3495,11 +3482,11 @@
         "class": null,
         "method": "sub_4341E0",
         "ref_sites": 1,
-        "census_ref": "link_census:1003",
+        "census_ref": "link_census:975",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1003",
+        "evidence_file_line": "data/status/link_census.json:975",
         "source_ref": "pal3/src/Script/PalScriptMgr.cpp:3265"
       },
       {
@@ -3508,11 +3495,11 @@
         "class": null,
         "method": "sub_4AB6B0",
         "ref_sites": 1,
-        "census_ref": "link_census:1006",
+        "census_ref": "link_census:978",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1006",
+        "evidence_file_line": "data/status/link_census.json:978",
         "source_ref": "pal3/src/UI/EquipUI.cpp:1775"
       },
       {
@@ -3521,11 +3508,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:1009",
+        "census_ref": "link_census:981",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1009"
+        "evidence_file_line": "data/status/link_census.json:981"
       },
       {
         "symbol": "?InitChildPanels@RenderTarget@@QAEHXZ",
@@ -3533,7 +3520,7 @@
         "class": "RenderTarget",
         "method": "InitChildPanels",
         "ref_sites": 1,
-        "census_ref": "link_census:1012",
+        "census_ref": "link_census:984",
         "annotation_ref": "data/annotations/structs/RenderTarget.json:252",
         "sig_model": {
           "return": "int",
@@ -3553,11 +3540,11 @@
         "class": null,
         "method": "unk_DE54EC",
         "ref_sites": 1,
-        "census_ref": "link_census:1015",
+        "census_ref": "link_census:987",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1015",
+        "evidence_file_line": "data/status/link_census.json:987",
         "source_ref": "pal3/src/UI/MagicUI.cpp:31"
       },
       {
@@ -3566,11 +3553,11 @@
         "class": null,
         "method": "sub_46F390",
         "ref_sites": 1,
-        "census_ref": "link_census:1018",
+        "census_ref": "link_census:990",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1018",
+        "evidence_file_line": "data/status/link_census.json:990",
         "source_ref": "pal3/src/UI/PropUI.cpp:1065"
       },
       {
@@ -3579,11 +3566,11 @@
         "class": null,
         "method": "sub_484D20",
         "ref_sites": 1,
-        "census_ref": "link_census:1021",
+        "census_ref": "link_census:993",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1021",
+        "evidence_file_line": "data/status/link_census.json:993",
         "source_ref": "pal3/src/UI/StateUI.cpp:1773"
       },
       {
@@ -3592,11 +3579,11 @@
         "class": null,
         "method": "sub_429A90",
         "ref_sites": 1,
-        "census_ref": "link_census:1024",
+        "census_ref": "link_census:996",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1024",
+        "evidence_file_line": "data/status/link_census.json:996",
         "source_ref": "pal3/src/UI/UICamera.cpp:11"
       },
       {
@@ -3605,11 +3592,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:1027",
+        "census_ref": "link_census:999",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1027"
+        "evidence_file_line": "data/status/link_census.json:999"
       },
       {
         "symbol": "?UIDestorySystem@@YAXZZ",
@@ -3617,11 +3604,11 @@
         "class": null,
         "method": "UIDestorySystem",
         "ref_sites": 1,
-        "census_ref": "link_census:1030",
+        "census_ref": "link_census:1002",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1030",
+        "evidence_file_line": "data/status/link_census.json:1002",
         "source_ref": "pal3/src/UI/UIListBox.cpp:621"
       },
       {
@@ -3630,11 +3617,11 @@
         "class": null,
         "method": "sub_541470",
         "ref_sites": 1,
-        "census_ref": "link_census:1033",
+        "census_ref": "link_census:1005",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1033",
+        "evidence_file_line": "data/status/link_census.json:1005",
         "source_ref": "pal3/src/UI/UIQuadManager.cpp:8"
       },
       {
@@ -3643,11 +3630,11 @@
         "class": null,
         "method": "sub_4019F0",
         "ref_sites": 1,
-        "census_ref": "link_census:1036",
+        "census_ref": "link_census:1008",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1036",
+        "evidence_file_line": "data/status/link_census.json:1008",
         "source_ref": "pal3/src/UI/UIScene.cpp:35"
       },
       {
@@ -3656,12 +3643,12 @@
         "class": null,
         "method": "sub_53D460",
         "ref_sites": 1,
-        "census_ref": "link_census:1045",
+        "census_ref": "link_census:1017",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1045",
-        "source_ref": "pal3/src/free_functions.cpp:102"
+        "evidence_file_line": "data/status/link_census.json:1017",
+        "source_ref": "pal3/src/free_functions.cpp:101"
       },
       {
         "symbol": "?sub_53DAD0@@YAHZZ",
@@ -3669,12 +3656,12 @@
         "class": null,
         "method": "sub_53DAD0",
         "ref_sites": 1,
-        "census_ref": "link_census:1048",
+        "census_ref": "link_census:1020",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1048",
-        "source_ref": "pal3/src/free_functions.cpp:103"
+        "evidence_file_line": "data/status/link_census.json:1020",
+        "source_ref": "pal3/src/free_functions.cpp:102"
       },
       {
         "symbol": "?sub_4206F0@@YAHZZ",
@@ -3682,12 +3669,12 @@
         "class": null,
         "method": "sub_4206F0",
         "ref_sites": 1,
-        "census_ref": "link_census:1051",
+        "census_ref": "link_census:1023",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1051",
-        "source_ref": "pal3/src/free_functions.cpp:95"
+        "evidence_file_line": "data/status/link_census.json:1023",
+        "source_ref": "pal3/src/free_functions.cpp:94"
       },
       {
         "symbol": "?sub_41FA90@@YAHZZ",
@@ -3695,12 +3682,12 @@
         "class": null,
         "method": "sub_41FA90",
         "ref_sites": 1,
-        "census_ref": "link_census:1054",
+        "census_ref": "link_census:1026",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1054",
-        "source_ref": "pal3/src/free_functions.cpp:93"
+        "evidence_file_line": "data/status/link_census.json:1026",
+        "source_ref": "pal3/src/free_functions.cpp:92"
       },
       {
         "symbol": "?sub_420730@@YAHZZ",
@@ -3708,12 +3695,12 @@
         "class": null,
         "method": "sub_420730",
         "ref_sites": 1,
-        "census_ref": "link_census:1057",
+        "census_ref": "link_census:1029",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1057",
-        "source_ref": "pal3/src/free_functions.cpp:96"
+        "evidence_file_line": "data/status/link_census.json:1029",
+        "source_ref": "pal3/src/free_functions.cpp:95"
       },
       {
         "symbol": "?sub_420200@@YAHZZ",
@@ -3721,12 +3708,12 @@
         "class": null,
         "method": "sub_420200",
         "ref_sites": 1,
-        "census_ref": "link_census:1060",
+        "census_ref": "link_census:1032",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1060",
-        "source_ref": "pal3/src/free_functions.cpp:94"
+        "evidence_file_line": "data/status/link_census.json:1032",
+        "source_ref": "pal3/src/free_functions.cpp:93"
       },
       {
         "symbol": "?sub_495CA0@@YAHZZ",
@@ -3734,12 +3721,12 @@
         "class": null,
         "method": "sub_495CA0",
         "ref_sites": 1,
-        "census_ref": "link_census:1066",
+        "census_ref": "link_census:1038",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1066",
-        "source_ref": "pal3/src/free_functions.cpp:97"
+        "evidence_file_line": "data/status/link_census.json:1038",
+        "source_ref": "pal3/src/free_functions.cpp:96"
       },
       {
         "symbol": "?unk_A00320@@3HA",
@@ -3747,12 +3734,12 @@
         "class": null,
         "method": "unk_A00320",
         "ref_sites": 1,
-        "census_ref": "link_census:1069",
+        "census_ref": "link_census:1041",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1069",
-        "source_ref": "pal3/src/free_functions.cpp:110"
+        "evidence_file_line": "data/status/link_census.json:1041",
+        "source_ref": "pal3/src/free_functions.cpp:109"
       },
       {
         "symbol": "?sub_4B9E50@@YAHZZ",
@@ -3760,12 +3747,12 @@
         "class": null,
         "method": "sub_4B9E50",
         "ref_sites": 1,
-        "census_ref": "link_census:1072",
+        "census_ref": "link_census:1044",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1072",
-        "source_ref": "pal3/src/free_functions.cpp:98"
+        "evidence_file_line": "data/status/link_census.json:1044",
+        "source_ref": "pal3/src/free_functions.cpp:97"
       },
       {
         "symbol": "?sub_4C5FA0@@YAHZZ",
@@ -3773,12 +3760,12 @@
         "class": null,
         "method": "sub_4C5FA0",
         "ref_sites": 1,
-        "census_ref": "link_census:1075",
+        "census_ref": "link_census:1047",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1075",
-        "source_ref": "pal3/src/free_functions.cpp:99"
+        "evidence_file_line": "data/status/link_census.json:1047",
+        "source_ref": "pal3/src/free_functions.cpp:98"
       },
       {
         "symbol": "?sub_4CD3A0@@YAHZZ",
@@ -3786,12 +3773,12 @@
         "class": null,
         "method": "sub_4CD3A0",
         "ref_sites": 1,
-        "census_ref": "link_census:1078",
+        "census_ref": "link_census:1050",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1078",
-        "source_ref": "pal3/src/free_functions.cpp:101"
+        "evidence_file_line": "data/status/link_census.json:1050",
+        "source_ref": "pal3/src/free_functions.cpp:100"
       },
       {
         "symbol": "?sub_4CCDA0@@YAHZZ",
@@ -3799,12 +3786,12 @@
         "class": null,
         "method": "sub_4CCDA0",
         "ref_sites": 1,
-        "census_ref": "link_census:1081",
+        "census_ref": "link_census:1053",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1081",
-        "source_ref": "pal3/src/free_functions.cpp:100"
+        "evidence_file_line": "data/status/link_census.json:1053",
+        "source_ref": "pal3/src/free_functions.cpp:99"
       },
       {
         "symbol": "?dword_A01B08@@3HA",
@@ -3812,12 +3799,12 @@
         "class": null,
         "method": "dword_A01B08",
         "ref_sites": 1,
-        "census_ref": "link_census:1084",
+        "census_ref": "link_census:1056",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1084",
-        "source_ref": "pal3/src/free_functions.cpp:109"
+        "evidence_file_line": "data/status/link_census.json:1056",
+        "source_ref": "pal3/src/free_functions.cpp:108"
       },
       {
         "symbol": "?dword_A01B04@@3HA",
@@ -3825,12 +3812,12 @@
         "class": null,
         "method": "dword_A01B04",
         "ref_sites": 1,
-        "census_ref": "link_census:1087",
+        "census_ref": "link_census:1059",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1087",
-        "source_ref": "pal3/src/free_functions.cpp:108"
+        "evidence_file_line": "data/status/link_census.json:1059",
+        "source_ref": "pal3/src/free_functions.cpp:107"
       },
       {
         "symbol": "??0ARC_PlayerAtt@@QAE@XZ",
@@ -3838,61 +3825,25 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:1090",
+        "census_ref": "link_census:1062",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:1090"
+        "evidence_file_line": "data/status/link_census.json:1062"
       }
     ],
     "signature_mismatch": [
-      {
-        "symbol": "?PopMatrixStacks@@YIXPAX@Z",
-        "raw_symbol": "?PopMatrixStacks@@YIXPAX@Z",
-        "class": null,
-        "method": "PopMatrixStacks",
-        "ref_sites": 9,
-        "census_ref": "link_census:147",
-        "definition": "pal3/src/free_functions.cpp:10209",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/free_functions.cpp:10209"
-      },
       {
         "symbol": "?sub_515C90@@YAHZZ",
         "raw_symbol": "?sub_515C90@@YAHZZ",
         "class": null,
         "method": "sub_515C90",
         "ref_sites": 1,
-        "census_ref": "link_census:535",
+        "census_ref": "link_census:513",
         "definition": "pal3/src/Combat/CCBSystem.cpp:3019",
         "bucket": "signature_mismatch",
         "reason": "定义在 ok 单元，mangled 仍不匹配",
         "evidence_file_line": "pal3/src/Combat/CCBSystem.cpp:3019"
-      },
-      {
-        "symbol": "?FileSysInit@@YAHZZ",
-        "raw_symbol": "?FileSysInit@@YAHZZ",
-        "class": null,
-        "method": "FileSysInit",
-        "ref_sites": 1,
-        "census_ref": "link_census:670",
-        "definition": "pal3/src/free_functions.cpp:135",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/free_functions.cpp:135"
-      },
-      {
-        "symbol": "?Initialize_8190@@YA_NPADKZZ",
-        "raw_symbol": "?Initialize_8190@@YA_NPADKZZ",
-        "class": null,
-        "method": "Initialize_8190",
-        "ref_sites": 1,
-        "census_ref": "link_census:892",
-        "definition": "pal3/src/free_functions.cpp:7829",
-        "bucket": "signature_mismatch",
-        "reason": "定义在 ok 单元，mangled 仍不匹配",
-        "evidence_file_line": "pal3/src/free_functions.cpp:7829"
       }
     ],
     "engine_sdk_boundary": [
@@ -3902,10 +3853,10 @@
         "class": null,
         "method": null,
         "ref_sites": 4,
-        "census_ref": "link_census:270",
+        "census_ref": "link_census:248",
         "bucket": "engine_sdk_boundary",
         "reason": "导入库 thunk（__imp_）未链接",
-        "evidence_file_line": "data/status/link_census.json:270"
+        "evidence_file_line": "data/status/link_census.json:248"
       },
       {
         "symbol": "__imp__RegCloseKey@4",
@@ -3913,10 +3864,10 @@
         "class": null,
         "method": null,
         "ref_sites": 2,
-        "census_ref": "link_census:334",
+        "census_ref": "link_census:312",
         "bucket": "engine_sdk_boundary",
         "reason": "导入库 thunk（__imp_）未链接",
-        "evidence_file_line": "data/status/link_census.json:334"
+        "evidence_file_line": "data/status/link_census.json:312"
       },
       {
         "symbol": "__imp__RegOpenKeyExA@20",
@@ -3924,10 +3875,10 @@
         "class": null,
         "method": null,
         "ref_sites": 2,
-        "census_ref": "link_census:338",
+        "census_ref": "link_census:316",
         "bucket": "engine_sdk_boundary",
         "reason": "导入库 thunk（__imp_）未链接",
-        "evidence_file_line": "data/status/link_census.json:338"
+        "evidence_file_line": "data/status/link_census.json:316"
       },
       {
         "symbol": "__imp_??0gbColorQuad@@QAE@K@Z",
@@ -3935,10 +3886,10 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:787",
+        "census_ref": "link_census:762",
         "bucket": "engine_sdk_boundary",
         "reason": "导入库 thunk（__imp_）未链接",
-        "evidence_file_line": "data/status/link_census.json:787"
+        "evidence_file_line": "data/status/link_census.json:762"
       },
       {
         "symbol": "_D3DXVec3Normalize@8",
@@ -3946,10 +3897,10 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:931",
+        "census_ref": "link_census:903",
         "bucket": "engine_sdk_boundary",
         "reason": "DirectX/Win32 外部符号",
-        "evidence_file_line": "data/status/link_census.json:931"
+        "evidence_file_line": "data/status/link_census.json:903"
       },
       {
         "symbol": "__imp_?GetViewMatrix@gbGfxManager@@QAEPBUgbMatrix4@@XZ",
@@ -3957,10 +3908,10 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:946",
+        "census_ref": "link_census:918",
         "bucket": "engine_sdk_boundary",
         "reason": "导入库 thunk（__imp_）未链接",
-        "evidence_file_line": "data/status/link_census.json:946"
+        "evidence_file_line": "data/status/link_census.json:918"
       },
       {
         "symbol": "__imp_?GetWorldMatrix@gbGfxManager@@QAEPBUgbMatrix4@@XZ",
@@ -3968,10 +3919,10 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:949",
+        "census_ref": "link_census:921",
         "bucket": "engine_sdk_boundary",
         "reason": "导入库 thunk（__imp_）未链接",
-        "evidence_file_line": "data/status/link_census.json:949"
+        "evidence_file_line": "data/status/link_census.json:921"
       },
       {
         "symbol": "__imp__RegSetValueExA@24",
@@ -3979,10 +3930,10 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:1039",
+        "census_ref": "link_census:1011",
         "bucket": "engine_sdk_boundary",
         "reason": "导入库 thunk（__imp_）未链接",
-        "evidence_file_line": "data/status/link_census.json:1039"
+        "evidence_file_line": "data/status/link_census.json:1011"
       },
       {
         "symbol": "__imp__RegCreateKeyExA@36",
@@ -3990,10 +3941,10 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:1042",
+        "census_ref": "link_census:1014",
         "bucket": "engine_sdk_boundary",
         "reason": "导入库 thunk（__imp_）未链接",
-        "evidence_file_line": "data/status/link_census.json:1042"
+        "evidence_file_line": "data/status/link_census.json:1014"
       },
       {
         "symbol": "__imp__RegQueryValueExA@24",
@@ -4001,10 +3952,10 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:1063",
+        "census_ref": "link_census:1035",
         "bucket": "engine_sdk_boundary",
         "reason": "导入库 thunk（__imp_）未链接",
-        "evidence_file_line": "data/status/link_census.json:1063"
+        "evidence_file_line": "data/status/link_census.json:1035"
       }
     ]
   }

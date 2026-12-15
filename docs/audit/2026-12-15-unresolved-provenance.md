@@ -1,5 +1,5 @@
-# 293 条未解析符号 VA 级四值溯源（#778，只读）
-- 人口：`link_census.json` unresolved **293** 条；四值互斥计数：exported_and_emitted 0, exported_not_emitted 55, not_exported 216, external 22。
+# 283 条未解析符号 VA 级四值溯源（#778，只读）
+- 人口：`link_census.json` unresolved **283** 条；四值互斥计数：exported_and_emitted 0, exported_not_emitted 46, not_exported 215, external 22。
 - 判据：`va_not_function` 用 PE 直读+capstone（或前一条指令边界）判，不看 `_disasm_cache` 是否收录；`no_body_in_idb` 是 `.text` 有函数起点/序言但 IDB 无函数记录。
 - 方法：按 `unresolved_294_orders.json` 的 **symbol 精确键**取 VA；无 VA 不猜；再由 `asm/pal3/decomp/*.json` 的 `address` 和 `function_identity.rows[].va` 判导出/IDB；不使用“名字子串匹配 decomp 文件名”。
 
@@ -7,8 +7,8 @@
 |四值|条数|挡点分布|
 |---|---|---|
 |exported_and_emitted|0||
-|exported_not_emitted|55|not_in_obj_defs:12; sub_skip:43|
-|not_exported|216|data_symbol:31; no_body_in_idb:107; no_exact_va:27; not_in_identity:47; va_not_function:4|
+|exported_not_emitted|46|not_in_obj_defs:10; sub_skip:36|
+|not_exported|215|data_symbol:31; no_body_in_idb:105; no_exact_va:28; not_in_identity:47; va_not_function:4|
 |external|22|import:22|
 
 ## §2 not_exported 前 20（下一张导出卡人口）
@@ -45,14 +45,13 @@
 
 ## §3 汇总
 - 可立刻消掉：**0**（43 条开 `PAL3_EMIT_SUB_FUNCS` 只是改导出面/env，不算立刻；其余要补注解/改生成器）。
-- `not_exported` 共 47 条有 VA；`no_exact_va` 27 条，均在 §4 全量表标出，未用名字猜 VA。
+- `not_exported` 共 47 条有 VA；`no_exact_va` 28 条，均在 §4 全量表标出，未用名字猜 VA。
 - `exported_not_emitted` 的 `sub_skip` 是 `collect` 跳过 `sub_` 口径，不是“未导出”。
 - 本卡只读，不跑管线、不改注解。
 
-## §4 全量 293 条
+## §4 全量 283 条
 |符号|VA|四值|挡点|refs|挡点依据|
 |---|---|---|---|---|---|
-|`?ResetContainerState@@YAXPAVUIWnd@@@Z`|0x004422E0|exported_not_emitted|not_in_obj_defs|37|symbol absent from 231-unit obj defined symbols|
 |`?_TI1_AV_Exception__@@3U_s__ThrowInfo@@A`|-|not_exported|data_symbol|32|symbol mangled @@3 (data symbol)|
 |`?sub_445E50@@YAHH@Z`|0x00445E50|exported_not_emitted|sub_skip|26|collect.py:291-299/:616 sub_ env|
 |`??0UIWnd@@QAE@XZ`|0x00445AA0|exported_not_emitted|not_in_obj_defs|25|symbol absent from 231-unit obj defined symbols|
@@ -78,6 +77,7 @@
 |`?sub_4A9870@@YAHPAVUIListBox@@@Z`|0x004A9870|exported_not_emitted|sub_skip|3|collect.py:291-299/:616 sub_ env|
 |`?sub_5044C0@@YAHPAVCCCTData@@H@Z`|0x005044C0|exported_not_emitted|sub_skip|3|collect.py:291-299/:616 sub_ env|
 |`?sub_4CE5C0@@YAHZZ`|0x004CE5C0|not_exported|no_body_in_idb|3|function_identity.rows[].va absent|
+|`??1RenderTarget3@@UAE@XZ`|0x004B6C80|exported_not_emitted|not_in_obj_defs|3|symbol absent from 231-unit obj defined symbols|
 |`?aUiCombatPointe@@3PADA`|0x005E62C0|not_exported|data_symbol|2|symbol mangled @@3 (data symbol)|
 |`?sub_51A400@@YAHZZ`|0x0051A400|not_exported|no_body_in_idb|2|function_identity.rows[].va absent|
 |`?sub_51B6E0@@YAHZZ`|0x0051B6E0|not_exported|no_body_in_idb|2|function_identity.rows[].va absent|
@@ -86,21 +86,18 @@
 |`?gbLoadLightFile@@YAPAXPBD@Z`|-|not_exported|no_exact_va|2|unresolved_294_orders.json va=null|
 |`?sub_4D4EA0@@YAHZZ`|0x004D4EA0|not_exported|no_body_in_idb|2|function_identity.rows[].va absent|
 |`?LogMessage@@YAPAU_iobuf@@PADZZ`|0x004DFD20|exported_not_emitted|not_in_obj_defs|2|symbol absent from 231-unit obj defined symbols|
-|`unresolved external symbol __imp__RegSetValueExA@24`|-|external|import|2|symbol prefix|
-|`unresolved external symbol __imp__RegOpenKeyExA@20`|-|external|import|2|symbol prefix|
 |`unresolved external symbol __imp__RegCloseKey@4`|-|external|import|2|symbol prefix|
-|`unresolved external symbol __imp__RegCreateKeyExA@36`|-|external|import|2|symbol prefix|
+|`unresolved external symbol __imp__RegOpenKeyExA@20`|-|external|import|2|symbol prefix|
 |`?sub_519BB0@@YAXPAX@Z`|0x00519BB0|exported_not_emitted|sub_skip|2|collect.py:291-299/:616 sub_ env|
 |`??0UIPanel@@QAE@XZ`|0x00442E10|not_exported|not_in_identity|2|decomp address absent; IDB function exists|
 |`??0MUIDialog@@QAE@XZ`|0x00584B74|not_exported|va_not_function|2|VA in .data, not .text|
 |`?UIPushButton_SetParam@@YAHH@Z`|-|not_exported|no_exact_va|2|unresolved_294_orders.json va=null|
 |`??0UISceneMap@@QAE@XZ`|0x0044FFE0|not_exported|not_in_identity|2|decomp address absent; IDB function exists|
+|`?sub_407790@@YAHZZ`|0x00407790|not_exported|no_body_in_idb|2|function_identity.rows[].va absent|
 |`?PalScript_Cleanup@@YAHZZ`|-|not_exported|no_exact_va|2|unresolved_294_orders.json va=null|
 |`?ctor@UIScene@@QAEPAHXZ`|0x0043BCE0|not_exported|not_in_identity|2|decomp address absent; IDB function exists|
 |`?sub_4B70B0@@YAHZZ`|0x004B70B0|not_exported|no_body_in_idb|2|function_identity.rows[].va absent|
-|`?sub_4B6CA0@@YAXPAVRenderTarget3@@PAPAX@Z`|0x004B6CA0|exported_not_emitted|sub_skip|2|collect.py:291-299/:616 sub_ env|
 |`??0RoleSystem@@QAE@XZ`|0x00420290|not_exported|not_in_identity|2|decomp address absent; IDB function exists|
-|`??1PalScript@@UAE@XZ`|0x00431760|exported_not_emitted|not_in_obj_defs|2|symbol absent from 231-unit obj defined symbols|
 |`??0CCBUICtrl@@QAE@XZ`|0x00519310|not_exported|not_in_identity|1|decomp address absent; IDB function exists|
 |`?dword_5D8C3C@@3HA`|0x005D8C3C|not_exported|data_symbol|1|symbol mangled @@3 (data symbol)|
 |`?sub_5061A0@@YAXPAVCCCTData@@@Z`|0x005061A0|exported_not_emitted|sub_skip|1|collect.py:291-299/:616 sub_ env|
@@ -110,8 +107,6 @@
 |`?sub_43B3E0@@YAXPAVUIScenePanel@@@Z`|0x0043B3E0|exported_not_emitted|sub_skip|1|collect.py:291-299/:616 sub_ env|
 |`?sub_51D6E0@@YAHXZ`|0x0051D6E0|exported_not_emitted|sub_skip|1|collect.py:291-299/:616 sub_ env|
 |`?OnMessage@CCBRoleState@@UAEHHIH@Z`|0x00457070|not_exported|not_in_identity|1|decomp address absent; IDB function exists|
-|`?Render@CCBRoleState@@UAEXXZ`|0x00524970|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
-|`?PauseAllStreams@@YAXPAXE@Z`|-|not_exported|no_exact_va|1|unresolved_294_orders.json va=null|
 |`?sub_4F8480@@YAHPAVCCBRoleState@@@Z`|0x004F8480|exported_not_emitted|sub_skip|1|collect.py:291-299/:616 sub_ env|
 |`?sub_4F7910@@YAPAXPAVCCBRoleState@@@Z`|0x004F7910|exported_not_emitted|sub_skip|1|collect.py:291-299/:616 sub_ env|
 |`?sub_4EFD70@@YA_NPAVCCBRoleState@@HH@Z`|0x004EFD70|exported_not_emitted|sub_skip|1|collect.py:291-299/:616 sub_ env|
@@ -136,7 +131,6 @@
 |`?sub_4E7D70@@YAJPAVCCCTData@@@Z`|0x004E7D70|exported_not_emitted|sub_skip|1|collect.py:291-299/:616 sub_ env|
 |`?UpdateCamera@CCBStage@@QAEXH@Z`|-|not_exported|no_exact_va|1|unresolved_294_orders.json va=null|
 |`?sub_4CEA40@@YAHZZ`|0x004CEA40|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
-|`?sub_4CE2A0@@YAXPAVCEffMgr@@@Z`|0x004CE2A0|exported_not_emitted|sub_skip|1|collect.py:291-299/:616 sub_ env|
 |`?sub_4CE970@@YAHZZ`|0x004CE970|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`?sub_4CE8A0@@YAHZZ`|0x004CE8A0|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`?sub_4CE7F0@@YAHZZ`|0x004CE7F0|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
@@ -152,6 +146,7 @@
 |`?sub_4C5980@@YAHZZ`|0x004C5980|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`?sub_5163D0@@YAHZZ`|0x005163D0|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`?sub_51D5C0@@YAHZZ`|0x0051D5C0|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
+|`??1CCBSystem@@QAE@XZ`|-|not_exported|no_exact_va|1|unresolved_294_orders.json va=null|
 |`?sub_4EC830@@YADPAVCCBRoleState@@@Z`|0x004EC830|exported_not_emitted|sub_skip|1|collect.py:291-299/:616 sub_ env|
 |`?sub_4FD290@@YAHPAPAVCEffectSystem@@H@Z`|0x004FD290|exported_not_emitted|sub_skip|1|collect.py:291-299/:616 sub_ env|
 |`?sub_515C90@@YAHZZ`|0x00515C90|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
@@ -191,7 +186,6 @@
 |`?sub_4D4AB0@@YAHZZ`|0x004D4AB0|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`?sub_4C5910@@YAHZZ`|0x004C5910|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`?sub_4C5940@@YAHZZ`|0x004C5940|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
-|`?sub_4C5DE0@@YAHZZ`|0x004C5DE0|exported_not_emitted|sub_skip|1|collect.py:291-299/:616 sub_ env|
 |`?sub_4C60E0@@YAHZZ`|0x004C60E0|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`?sub_4C5D00@@YAHZZ`|0x004C5D00|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`?UpdateFrame_4c8bf0@CEffgbParticle@@UAEXXZ`|0x004C8BF0|exported_not_emitted|not_in_obj_defs|1|symbol absent from 231-unit obj defined symbols|
@@ -201,7 +195,6 @@
 |`?sub_404380@@YAHZZ`|0x00404380|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`?sub_404350@@YAHZZ`|0x00404350|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`?FileSysInit@@YAHZZ`|-|not_exported|no_exact_va|1|unresolved_294_orders.json va=null|
-|`?sub_44F4C0@@YAHZZ`|0x0044F4C0|exported_not_emitted|sub_skip|1|collect.py:291-299/:616 sub_ env|
 |`?sub_4C5CD0@@YAHZZ`|0x004C5CD0|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`?sub_53D1D0@@YAHZZ`|0x0053D1D0|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`??0JusticeBookUI@@QAE@XZ`|0x005282E0|not_exported|not_in_identity|1|decomp address absent; IDB function exists|
@@ -232,7 +225,6 @@
 |`?sub_420250@@YAHZZ`|0x00420250|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`?sub_4A6730@@YAPAVCCCTData@@PAV1@@Z`|0x004A6730|exported_not_emitted|sub_skip|1|collect.py:291-299/:616 sub_ env|
 |`?sub_4A67B0@@YAXPAVCCCTData@@@Z`|0x004A67B0|exported_not_emitted|sub_skip|1|collect.py:291-299/:616 sub_ env|
-|`?sub_4B7AF0@@YAHZZ`|0x004B7AF0|exported_not_emitted|sub_skip|1|collect.py:291-299/:616 sub_ env|
 |`?OnMessage@scScriptInstance@@UAEHHIH@Z`|-|not_exported|no_exact_va|1|unresolved_294_orders.json va=null|
 |`?Create@scScriptInstance@@UAEHHPAUtagRECT@@PAVUIWnd@@@Z`|-|not_exported|no_exact_va|1|unresolved_294_orders.json va=null|
 |`?HideAll@scScriptInstance@@UAEXXZ`|-|not_exported|no_exact_va|1|unresolved_294_orders.json va=null|
@@ -251,11 +243,13 @@
 |`?sub_523CD0@@YAHZZ`|0x00523CD0|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`??0UITitle_ArcSave@@QAE@XZ`|0x0047BBF0|not_exported|not_in_identity|1|decomp address absent; IDB function exists|
 |`??0UISceneFrm@@QAE@XZ`|0x004590D0|not_exported|not_in_identity|1|decomp address absent; IDB function exists|
+|`?UIInitSystem@@YAXZZ`|-|not_exported|no_exact_va|1|unresolved_294_orders.json va=null|
 |`??0UIStaticFlip@@QAE@XZ`|0x004CD9AF|not_exported|va_not_function|1|PE bytes 04 00 then NOP; cross-entry, not function start|
 |`?ctor@SceneObj@@QAEHXZ`|0x00452FD0|not_exported|not_in_identity|1|decomp address absent; IDB function exists|
 |`?_init_4530c0@SceneObj@@QAEXPBD@Z`|0x004530C0|not_exported|not_in_identity|1|decomp address absent; IDB function exists|
 |`?sub_454830@@YAHH@Z`|0x00454830|exported_not_emitted|sub_skip|1|collect.py:291-299/:616 sub_ env|
 |`?sub_456C20@@YAHPAVUIListBox@@H@Z`|0x00456C20|exported_not_emitted|sub_skip|1|collect.py:291-299/:616 sub_ env|
+|`?sub_44D780@@YAHPAVCCCTData@@M@Z`|-|not_exported|no_exact_va|1|unresolved_294_orders.json va=null|
 |`?HandleDllEntryUITitle@@YGHHHH@Z`|-|not_exported|no_exact_va|1|unresolved_294_orders.json va=null|
 |`?SnowDraw@WeatherEffectNode@@UAEXXZ`|0x005420C0|not_exported|not_in_identity|1|decomp address absent; IDB function exists|
 |`?Update_5420c6@WeatherEffectNode@@UAEXXZ`|0x005420C6|not_exported|not_in_identity|1|decomp address absent; IDB function exists|
@@ -283,7 +277,6 @@
 |`unresolved external symbol _BinkNextFrame`|-|external|import|1|symbol prefix|
 |`unresolved external symbol _BinkCopyToBuffer`|-|external|import|1|symbol prefix|
 |`unresolved external symbol _BinkDoFrame`|-|external|import|1|symbol prefix|
-|`?CheckUIVisible@@YA_NH@Z`|-|not_exported|no_exact_va|1|unresolved_294_orders.json va=null|
 |`unresolved external symbol _BinkSetVolume`|-|external|import|1|symbol prefix|
 |`unresolved external symbol _BinkOpen`|-|external|import|1|symbol prefix|
 |`?sub_4B8570@@YAHZZ`|0x004B8570|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
@@ -297,15 +290,12 @@
 |`(__imp_?GetWorldMatrix@gbGfxManager@@QAEPBUgbMatrix4@@XZ)`|-|external|import|1|symbol prefix|
 |`?sub_53F570@@YAHZZ`|0x0053F570|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`?ProcessNearby@SceneObj@@QAEXPAK@Z`|0x0053F4F0|not_exported|not_in_identity|1|decomp address absent; IDB function exists|
-|`?sub_407790@@YAHZZ`|0x00407790|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`?sub_4B7020@@YAHZZ`|0x004B7020|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`?sub_401070@@YAHZZ`|0x00401070|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`?sub_4080F0@@YAHZZ`|0x004080F0|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`?sub_408010@@YAHZZ`|0x00408010|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`?sub_407EC0@@YAHZZ`|0x00407EC0|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`?sub_420380@@YAHZZ`|0x00420380|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
-|`?sub_4202A0@@YAHPAVRoleSystem@@@Z`|0x004202A0|exported_not_emitted|sub_skip|1|collect.py:291-299/:616 sub_ env|
-|`?sub_4202F0@@YAHPAVRoleSystem@@@Z`|0x004202F0|exported_not_emitted|sub_skip|1|collect.py:291-299/:616 sub_ env|
 |`?sub_4204B0@@YAHZZ`|0x004204B0|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`?HandleDllEntryRoleSystem@@YGHHHH@Z`|-|not_exported|no_exact_va|1|unresolved_294_orders.json va=null|
 |`?_nearby_41cbc0@CameraCtrl@@QAEXXZ`|0x0041CBC0|not_exported|not_in_identity|1|decomp address absent; IDB function exists|
@@ -327,6 +317,8 @@
 |`?UIDestorySystem@@YAXZZ`|-|not_exported|no_exact_va|1|unresolved_294_orders.json va=null|
 |`?sub_541470@@YAHZZ`|0x00541470|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`?sub_4019F0@@YAHZZ`|0x004019F0|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
+|`unresolved external symbol __imp__RegSetValueExA@24`|-|external|import|1|symbol prefix|
+|`unresolved external symbol __imp__RegCreateKeyExA@36`|-|external|import|1|symbol prefix|
 |`?sub_53D460@@YAHZZ`|0x0053D460|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`?sub_53DAD0@@YAHZZ`|0x0053DAD0|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`?sub_4206F0@@YAHZZ`|0x004206F0|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
@@ -342,6 +334,4 @@
 |`?sub_4CCDA0@@YAHZZ`|0x004CCDA0|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`?dword_A01B08@@3HA`|0x00A01B08|not_exported|data_symbol|1|symbol mangled @@3 (data symbol)|
 |`?dword_A01B04@@3HA`|0x00A01B04|not_exported|data_symbol|1|symbol mangled @@3 (data symbol)|
-|`??1PAL3@@QAE@XZ`|0x004047F0|not_exported|no_body_in_idb|1|function_identity.rows[].va absent|
 |`??0ARC_PlayerAtt@@QAE@XZ`|0x006F64A0|not_exported|va_not_function|1|VA in .data, not .text|
-|`??1RenderTarget3@@UAE@XZ`|0x004B6C80|exported_not_emitted|not_in_obj_defs|1|symbol absent from 231-unit obj defined symbols|

@@ -275,6 +275,38 @@
    "pending": false
   }
  },
+ "0x00540f60": {
+  "name": "PushMatrixStacks",
+  "sig_model": {
+   "return": "void",
+   "cc": "fastcall",
+   "params": [
+    {
+     "type": "void *",
+     "name": "a1"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  },
+  "source": "[B2 2026-12-15] 二进制 0x540f60 体 mov ebx,ecx / mov eax,ebx / ret：fastcall 传参 ecx、返回 eax=实参（void 返回，eax 残留无害）；调用点 11 处 lea ecx,[esp+8] 传局部地址；符号 ?PushMatrixStacks@@YIXPAX@Z (void __fastcall(void*))。补 fastcall 原型让 Hex-Rays 渲出实参与 void 返回"
+ },
+ "0x00540fa0": {
+  "name": "PopMatrixStacks",
+  "sig_model": {
+   "return": "void",
+   "cc": "fastcall",
+   "params": [
+    {
+     "type": "void *",
+     "name": "a1"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  },
+  "source": "[B1 2026-12-15] 二进制 0x540fa0 体 cdecl void(void) 不读 ecx，但调用点 11 处 lea ecx,[esp+8] 传局部地址（与 PushMatrixStacks 同局部）；符号 ?PopMatrixStacks@@YIXPAX@Z (void __fastcall(void*))。补 fastcall 原型让 Hex-Rays 渲出实参与定义签名"
+ },
  "0x00541160": {
   "name": "UIRenderPar",
   "sig_model": {
@@ -968,7 +1000,7 @@
      "name": "dwDisposition"
     }
    ],
-   "varargs": true,
+   "varargs": false,
    "pending": false
   },
   "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
@@ -1001,7 +1033,7 @@
   }
  },
  "0x00401c70": {
-  "name": "?FileSysInit@@YAXXZ",
+  "name": "FileSysInit",
   "sig_model": {
    "return": "int",
    "cc": "cdecl",

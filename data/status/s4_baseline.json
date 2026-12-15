@@ -18,28 +18,28 @@
   "/Gd"
  ],
  "stats": {
-  "symbols": 3886,
+  "symbols": 3887,
   "matched": 3492,
-  "unmatched": 654,
-  "match_L1": 555,
-  "match_L1_semantic": 37,
-  "partial": 2695,
+  "unmatched": 655,
+  "match_L1": 557,
+  "match_L1_semantic": 35,
+  "partial": 2693,
   "oob": 1,
   "compile_skip": 2,
   "oob_text_end": 0,
   "oob_file_end": 1,
   "unresolved_synth": 241,
-  "reloc_total": 37957,
-  "reloc_ok": 6967,
+  "reloc_total": 37955,
+  "reloc_ok": 6975,
   "reloc_mismatch": 0,
-  "reloc_unresolved": 30990,
-  "rsite_total": 37957,
-  "rsite_unaligned": 36810,
-  "l1_bytes": 22206,
-  "l1_hidden_reloc_bytes": 3220,
-  "l1_reloc_covered_bytes": 4588,
+  "reloc_unresolved": 30980,
+  "rsite_total": 37955,
+  "rsite_unaligned": 36807,
+  "l1_bytes": 22291,
+  "l1_hidden_reloc_bytes": 3223,
+  "l1_reloc_covered_bytes": 4592,
   "rsite_ok": 327,
-  "rsite_class_ok": 742,
+  "rsite_class_ok": 743,
   "rsite_self_local": 34,
   "rsite_ok_except_or_data": 23,
   "rsite_ok_except_or_data_samples": [
@@ -4040,7 +4040,7 @@
    "name": "CCBStage::SetupCamControl(void)",
    "va": "0x004e0010",
    "status": "partial",
-   "match_pct": 11.5,
+   "match_pct": 12.5,
    "size": 104
   },
   {
@@ -4220,7 +4220,7 @@
    "name": "CCBStage::EditorUpdate(void)",
    "va": "0x004fc3a0",
    "status": "partial",
-   "match_pct": 26.1,
+   "match_pct": 26.0,
    "size": 847
   },
   {
@@ -10358,7 +10358,7 @@
    "name": "ScreenEffectMgr::RenderFadeOut(void)",
    "va": "0x004be920",
    "status": "partial",
-   "match_pct": 8.3,
+   "match_pct": 9.0,
    "size": 145
   },
   {
@@ -10385,7 +10385,7 @@
    "name": "ScreenEffectMgr::RenderFadeIn(void)",
    "va": "0x004beab0",
    "status": "partial",
-   "match_pct": 8.6,
+   "match_pct": 9.4,
    "size": 139
   },
   {
@@ -10682,7 +10682,7 @@
    "name": "PAL3::Render(void)",
    "va": "0x00405c00",
    "status": "partial",
-   "match_pct": 36.9,
+   "match_pct": 37.0,
    "size": 1542
   },
   {
@@ -21004,7 +21004,7 @@
    "name": "RenderTarget::OnResetDevice(int)",
    "va": "0x004bdc40",
    "status": "partial",
-   "match_pct": 20.6,
+   "match_pct": 20.3,
    "size": 335
   },
   {
@@ -21418,7 +21418,7 @@
    "name": "RenderTarget3::Resolve(void)",
    "va": "0x004b6e20",
    "status": "partial",
-   "match_pct": 14.5,
+   "match_pct": 14.9,
    "size": 282
   },
   {
@@ -24069,11 +24069,11 @@
   },
   {
    "file": "pal3/src/Role/RoleSystem.cpp",
-   "symbol": "?ScaleValue@RoleSystem@@QAEHHPAH0@Z",
+   "symbol": "?ScaleValue@RoleSystem@@SAHHPAH0@Z",
    "name": "RoleSystem::ScaleValue(int,int *,int *)",
    "va": "0x00532960",
-   "status": "partial",
-   "match_pct": 98.0,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 49
   },
   {
@@ -25702,7 +25702,7 @@
    "name": "PalScript::Op_CameraFocusRole(void)",
    "va": "0x004357e0",
    "status": "partial",
-   "match_pct": 28.6,
+   "match_pct": 26.0,
    "size": 77
   },
   {
@@ -27597,11 +27597,11 @@
   },
   {
    "file": "pal3/src/Script/ScriptSystem.cpp",
-   "symbol": "?PassThrough@ScriptSystem@@QAEHGHH@Z",
+   "symbol": "?PassThrough@ScriptSystem@@SAHGHH@Z",
    "name": "ScriptSystem::PassThrough(ushort,int,int)",
    "va": "0x0040cbd0",
-   "status": "partial",
-   "match_pct": 97.2,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 36
   },
   {
@@ -31802,6 +31802,11 @@
    31
   ],
   [
+   "RoleSystem::ScaleValue(int,int *,int *)",
+   5450080,
+   49
+  ],
+  [
    "RoleSystem::SetActorTexture(char const *)",
    4301136,
    65
@@ -31975,6 +31980,11 @@
    "ScriptSystem::GetScriptContext(ushort,int)",
    4246448,
    32
+  ],
+  [
+   "ScriptSystem::PassThrough(ushort,int,int)",
+   4246480,
+   36
   ],
   [
    "ScriptVM::IsRunning(void)",
@@ -32641,19 +32651,5 @@
    5436128,
    28
   ]
- ],
- "rebaseline": {
-  "reason": "注解修复恢复4个静态成员L1身份(Actor::CopyConstruct族×3+ScriptSystem::GetMainRoleSystem)后population 3865→3886, L1 554→555, 确认总体变化为修复预期而非退化",
-  "at": "2026-12-15T21:51:10",
-  "prev_match_L1": 555,
-  "cur_match_L1": 555,
-  "prev_population": {
-   "matched": 3492,
-   "symbols": 3886
-  },
-  "cur_population": {
-   "matched": 3492,
-   "symbols": 3886
-  }
- }
+ ]
 }
