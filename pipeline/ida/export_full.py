@@ -547,6 +547,7 @@ def main():
         # [t4-DECLARED-EXCEPTION] structs/*.json + functions.json → VC6 mangled 名
         # （实测 ida_name.set_name 3276 次；3199/3594 个导出 name 含 "::"）。
         # 注：这段**写 IDB**（与文件头 "no modifications to IDB" 的自述不符）。
+        _ann_free_addrs = set()
         try:
             import sys as _sys
             _sys.path.insert(0, SCRIPT_DIR)
@@ -587,6 +588,23 @@ def main():
                                 if _mn:
                                     _info['name'] = "%s::%s" % (_nt_full, _mn)
                                 _ann_funcs[_addr] = _info
+            # [20261216] functions.json 中显式标 free_symbol=true 的自由函数条目
+            # 尊重注解断言：这些地址即使落在 vtable 槽上，export 也不注入
+            # ClassName:: 前缀。反例：0x408BD0 NullCallback（functions.json 自由名
+            # cdecl，10 处自由调用站 decomp 写成 NullCallback(v)）；此前被前缀成
+            # CEffAction::NullCallback 发成类方法体 ⇒ 自由符号悬空未解析。
+            # 只认显式标记，不按"name 无 ::"推断——另 10 条 free 名条目（如
+            # 0x4D0C90 Method_0C90、0x4D3230 _sdtor_39）实为类方法/折叠载体，
+            # 放宽到全部自由名会把它们发成自由函数（virtual 声明 C2575、
+            # CEffect 未声明 C2061、sdtor_39 调 CEffQuad 构造 C2661，S2 231→84）。
+            for _a_f, _i_f in _ann_funcs.items():
+                _n_f = (_i_f.get('name') or '') if isinstance(_i_f, dict) else ''
+                if _n_f and '::' not in _n_f and isinstance(_i_f, dict) \
+                        and _i_f.get('free_symbol'):
+                    try:
+                        _ann_free_addrs.add(int(_a_f, 16))
+                    except (TypeError, ValueError):
+                        pass
             _set_count = 0
             # [sig退役迁移 2026-11-17 T3] sig_model单源渲染(sm_text); structs条目
             # signature已退役, 旧直读=空串→pre-pass对类方法全跳过(3199名失效病灶)
@@ -867,7 +885,7 @@ def main():
                 # Expose missing class attribution: inject ClassName:: from vtable data.
                 # This triggers C2673 in .cpp bodies that call these as free functions —
                 # those are real bugs that need IDA-side re-annotation.
-                if '::' not in display_name and ea in _addr_to_class:
+                if '::' not in display_name and ea in _addr_to_class and ea not in _ann_free_addrs:
                     display_name = '%s::%s' % (_addr_to_class[ea], display_name)
                 safe = display_name.replace('::', '_').replace('<', '_').replace('>', '_')
                 safe = safe.replace('*', '_').replace(' ', '_').replace('?', '_')

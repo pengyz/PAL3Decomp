@@ -2506,7 +2506,8 @@
  },
  "0x00408bd0": {
   "name": "NullCallback",
-  "source": " | cc __thiscall->__cdecl: free-function callback, not a member; __thiscall caused codegen to skip declaration in free_functions.h (9 C2065 undeclared hits) | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
+  "free_symbol": true,
+  "source": " | cc __thiscall->__cdecl: free-function callback, not a member; __thiscall caused codegen to skip declaration in free_functions.h (9 C2065 undeclared hits) | [20261216] free_symbol=true: export 不注入 vtable 槽的 ClassName:: 前缀（10 处自由调用站 NullCallback(v) 才能链接） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "sig_model": {
    "return": "void",
    "cc": "cdecl",

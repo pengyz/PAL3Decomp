@@ -1924,5 +1924,27 @@
       "verdict": "resolved",
       "note": "loop11 实测：apply/export/codegen/probe/match 全 rc=0；S2 231/231、总错误 0、L1 567→568(+1)；unresolved 261→260（declared_undefined 249→248，CEffObj::DestroyEffect 12 refs 解析；NullCallback 因 class 前缀注入仍落 CEffAction 方法而自由符号未解，另案 ev_0122 follow-up）"
     }
+  },
+  {
+    "id": "ev_0123",
+    "subject": "NullCallback_prefix_20261216",
+    "claim": "0x408BD0 (functions.json 自由名 NullCallback, sig void __cdecl(void *pData)) 被 export_full.py:868 的 _addr_to_class 前缀注入改写为 CEffAction::NullCallback 发成类方法体，而 10 处自由调用站 decomp 写 NullCallback(v) → 自由符号未解析。0x408BD0 在多种 vtable 槽出现（ICF 折叠空体/共享 dtor 形），函数本身 1 字节 ret（bin_oracle），Hex-Rays 反编译为空体。修法：export 前缀注入尊重 functions.json 显式自由条目（name 无 '::'）跳过（_ann_free_addrs 白名单）；共 11 条函数落在 vtable 槽前缀集，其余 10 条无自由调用站（grep 证实），其中 sub_4C9540 名带 sub_ 前缀仍会被 collect 跳过（无调用站，无影响）。",
+    "evidence_refs": [
+      "data/annotations/functions.json",
+      "pipeline/ida/export_full.py",
+      "asm/pal3/decomp/CEffAction_NullCallback_00408bd0.json",
+      "pal3/src/free_functions.h:155",
+      "pal3/src/Misc/CEffAction.cpp:18",
+      "data/status/link_unresolved_buckets.json",
+      "tools/bin_oracle.py"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-16",
+    "resolved": {
+      "date": "2026-12-16",
+      "verdict": "resolved",
+      "note": "loop13 实测: apply/export/codegen/probe/match 全 rc=0; S2 231/231、总错误 0、L1 568; link declared_undefined 248→247（总 259），?NullCallback@@YAXPAX@Z 10 refs 消失; free_functions.cpp:514 生成 void NullCallback(void *pData) 定义; 另 10 条前缀条目保持类方法发射（仅显式 free_symbol 标记免前缀）"
+    }
   }
 ]

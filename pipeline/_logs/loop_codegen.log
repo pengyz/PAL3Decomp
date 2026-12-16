@@ -19,9 +19,10 @@ Generated 709 header files in /home/peng/workspace/PAL3Decomp/pal3/src
   declared_globals refreshed post-emit: 2317
   Globals: 2398 in globals.h
 
-[WARN] Header generation found 11 annotation conflicts (deduplicated):
+[WARN] Header generation found 12 annotation conflicts (deduplicated):
   DUPLICATE METHOD: Actor::~Actor() (addr=0x004083d0)
   DUPLICATE METHOD: Actor::~Actor() (addr=0x0041f340)
+  DUPLICATE METHOD: CCBSystem::~CCBSystem() (addr=0x00515dd0)
   DUPLICATE METHOD: CCBUICtrl::CCBUICtrl() (addr=0x00519310)
   DUPLICATE METHOD: EffBinkNode::~EffBinkNode() (addr=0x004c20d0)
   DUPLICATE METHOD: Role::~Role() (addr=0x00411ca0)
@@ -38,7 +39,7 @@ Collecting functions from decomp...
 [PLAN] skip 视图=plan payload 1895 条（唯一源=decompile_plan；不再读 skip_functions.json）
   [collect-census] 空/无名=0 sub_=64 | dtor形: 发射=113 拒发(意图)=48 拒发(无身份)=1
   Classes with methods: 228
-  Free functions: 210
+  Free functions: 211
   [fold-carrier] 折叠载体自由符号: CEffObj→DestroyEffect
 [PLAN] skip 视图=plan payload 1895 条（唯一源=decompile_plan；不再读 skip_functions.json）
 [free_functions.h] 跳过 plan 排除集声明 20 条(#223)
@@ -64,17 +65,17 @@ Generated 229 .cpp files (3484 functions) in /home/peng/workspace/PAL3Decomp/pal
   UI/: 16 files
 [recover_extern_decls] 回收 24 条裸函数声明
 [varargs] free_functions.h 行级补 ... 1 条
-S2 cpp: 231/231 ok | own-fail 0 | imported-only 0  (22s)
+S2 cpp: 231/231 ok | own-fail 0 | imported-only 0  (19s)
 Top root-cause headers (files blocked):
 report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
-[#772] match_objs LRU 删除 7a0f50d4f4281e69
-[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/4d3ed465f7593919/manifest.json (231 units)
+[#772] match_objs LRU 删除 f8351d7a0f15b4de
+[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/8bcc25da9628f3ab/manifest.json (231 units)
 ================================================================================
 编译回归检测报告
 ================================================================================
-基线: 20261216_161229
-基线时间: 2026-12-16T16:12:29.646919
-检测时间: 2026-12-16T16:35:48.543351
+基线: 20261216_164640
+基线时间: 2026-12-16T16:46:40.813154
+检测时间: 2026-12-16T17:25:18.228251
 
 📊 摘要:
   总文件数: 991
@@ -85,7 +86,7 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
   持续失败: 21
 
 ✅ 未检测到回归。
-✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261216_163548.json
+✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261216_172518.json
    总文件数: 991
    成功: 970
    失败: 21
@@ -94,9 +95,9 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
 
 [Baseline] refreshing latest baseline...
   Fingerprinting probe census...
-  Snapshot saved: 20261216_163548
+  Snapshot saved: 20261216_172518
     S2 231/231, errors=0, pass=231/231
-  Pruned old snapshot: 20261213_123011
+  Pruned old snapshot: 20261213_130822
 
 [codegen-invariant] OK（无新增不变量破坏）
 Compile Regression Report

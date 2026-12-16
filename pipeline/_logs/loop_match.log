@@ -1,5 +1,5 @@
 S2-passing units: 231
-decomp entries: 3595 | mangled methods: 9917 (mangle-fail 0) | unambiguous bases: 3551
+decomp entries: 3595 | mangled methods: 9914 (mangle-fail 0) | unambiguous bases: 3551
 exe .text: base 0x400000 rva 0x1000 captured 1478656 bytes
   [  1] pal3/src/Combat/CCBAI.cpp                     funcs= 54 matched= 52 L1= 5 partial=46
   [  2] pal3/src/Combat/CCBAIWindow.cpp               funcs=  6 matched=  5 L1= 0 partial= 5
@@ -67,7 +67,7 @@ exe .text: base 0x400000 rva 0x1000 captured 1478656 bytes
   [ 64] pal3/src/Misc/CCBPanelSlot.cpp                funcs=  5 matched=  4 L1= 0 partial= 4
   [ 65] pal3/src/Misc/CCBUICtrl.cpp                   funcs= 70 matched= 67 L1=17 partial=50
   [ 66] pal3/src/Misc/CCBUIPanel.cpp                  funcs= 25 matched= 22 L1= 4 partial=19
-  [ 67] pal3/src/Misc/CEffAction.cpp                  funcs= 12 matched= 11 L1= 4 partial= 7
+  [ 67] pal3/src/Misc/CEffAction.cpp                  funcs= 11 matched= 10 L1= 4 partial= 6
   [ 68] pal3/src/Misc/CEffBink.cpp                    funcs= 10 matched=  9 L1= 4 partial= 6
   [ 69] pal3/src/Misc/CEffCallBack.cpp                funcs=  9 matched=  8 L1= 4 partial= 5
   [ 70] pal3/src/Misc/CEffGroupNode.cpp               funcs=  5 matched=  4 L1= 3 partial= 1
@@ -230,17 +230,17 @@ exe .text: base 0x400000 rva 0x1000 captured 1478656 bytes
   [227] pal3/src/UI/UIScene.cpp                       funcs= 47 matched= 46 L1=12 partial=34
   [228] pal3/src/UI/UIWnd.cpp                         funcs= 23 matched= 19 L1= 6 partial=13
   [229] pal3/src/_virtual_stubs.cpp                   funcs=  0 matched=  0 L1= 0 partial= 0
-  [230] pal3/src/free_functions.cpp                   funcs=213 matched=  1 L1= 0 partial= 1
+  [230] pal3/src/free_functions.cpp                   funcs=214 matched=  1 L1= 0 partial= 1
   [231] pal3/src/globals.cpp                          funcs= 15 matched=  5 L1= 4 partial= 0
-matched 3509/3920 symbols | L1 568 | partial 2700 | oob 0 (text_end 0 / file_end 0) | unmatched 670 | compile-skip 2 | unresolved-synth 241
-L1 rate over matched: 568/3268 = 17.4%
+matched 3508/3920 symbols | L1 568 | partial 2699 | oob 0 (text_end 0 / file_end 0) | unmatched 671 | compile-skip 2 | unresolved-synth 241
+L1 rate over matched: 568/3267 = 17.4%
 [metric] L1 字节 22589 | 重定位覆盖字节 4640 (20.5%) | 被跳过且双侧不同的隐藏差异字节 3258 (14.4% 的 L1 字节 / 70.2% 的重定位字节)
 [metric] 重定位站点值核对：total=37949 ok=7015 mismatch=0 unresolved=30934
 [metric] 重定位目标核对（符号法）：total=37949 ok=333 mismatch=1 unresolved=41 unaligned=36789
     [mismatch] 0x004b6c80 off=4 orig=_RenderTarget3_0 ours=RenderTarget3::~RenderTarget3 (??1RenderTarget3@@UAE@XZ)
-[#772] match_objs LRU 删除 76fa831f2090e7ca
-[#772] match objs kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/167b70cd2277ca42/manifest.json (229 units)
-L1 rate over matched: 568/3268 = 17.4%
+[#772] match_objs LRU 删除 a84f4bd2ebaebf20
+[#772] match objs kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/01893fc828368fbb/manifest.json (229 units)
+L1 rate over matched: 568/3267 = 17.4%
 carrier inventory: expected=204 paired=173 unpaired=31
 carrier suspect L1 (deleting 无槽证据——标准形 P0-1 静态锚定缺失): 8
   suspect: ??_GEffCallBackNode@@UAEPAXI@Z EffCallBackNode::`scalar deleting de @0x004c34b0
@@ -265,13 +265,13 @@ carrier suspect L1 (deleting 无槽证据——标准形 P0-1 静态锚定缺失
   carrier unpaired: ??_GGRPinput@@UAEPAXI@Z
 report -> /home/peng/workspace/PAL3Decomp/data/status/s4_baseline.json
 registry -> /home/peng/workspace/PAL3Decomp/data/status/pal3_registry.jsonl
-diff detail -> /home/peng/workspace/PAL3Decomp/data/status/s4_diff_detail.json (2694 partial rows in 218 units)
-[LayoutDiff] layout=69 array=8 stack=183 const=790 non_layout=1644 (items=2694)
+diff detail -> /home/peng/workspace/PAL3Decomp/data/status/s4_diff_detail.json (2693 partial rows in 218 units)
+[LayoutDiff] layout=69 array=8 stack=183 const=790 non_layout=1643 (items=2693)
 [AsmDiff] unit=pal3/src/Misc/PtrArray.cpp same=0 reloc_only=1 diff=23 missing=3
 [AsmDiff] 口径：V5 指令序列（含 reloc 归一），来源 /tmp/asmgen/PtrArray.asm；与 L1 同批次才可比
 
-[L1 ratchet] previous 567 -> current 568
-[L1 ratchet] semantic: previous 35 -> current 36 (L1+sem: 602 -> 604)
-[L1 ratchet] population: previous matched=3506/3917 -> current matched=3509/3920
+[L1 ratchet] previous 568 -> current 568
+[L1 ratchet] semantic: previous 36 -> current 35 (L1+sem: 604 -> 603)
+[L1 ratchet] population: previous matched=3509/3920 -> current matched=3508/3920
 [L1 ratchet] coverage: previous carrier.paired=173 -> current 173
 [L1 ratchet] ⚠️ 可比总体**已变化** ⇒ 两次 L1 不可直接比较；若确认可接受，用 `cli.py match --rebaseline "<理由>"` 显式重新对齐
