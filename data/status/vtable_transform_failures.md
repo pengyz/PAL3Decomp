@@ -1598,3 +1598,4 @@
 | `::sub_51B810` | inline | `int` | 20 | non_class_hint | `(*(void (**)(int, int))(*(_DWORD *)v2 + 20))(v2, 1)` |
 | `::sub_51B810` | inline | `_DWORD` | 20 | non_class_hint | `(*(void (**)(_DWORD, int))(*(_DWORD *)*v3 + 20))(*v3, 1)` |
 | `CCBMagicWindow::CreateButton` | inline | `UIWnd` | 16 | no_idb_vtbl_struct | `(*(void (**)(UIWnd *, int, int *, CCBMagicWindow *))(*(_DWORD *)*v7 + 16))( *v7, g_nWindowPropIDs[8], ppButton, this)` |
+| `CEffMgr::UpdateAllSParticleEffects` | inline | `CEffObj` | 52 | no_idb_vtbl_struct | `(*(void (**)(CEffObj *))(*(_DWORD *)*p_m_pEffect + 52))(*p_m_pEffect)` |

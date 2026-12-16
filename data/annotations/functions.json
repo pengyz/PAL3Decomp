@@ -4227,5 +4227,23 @@
   "varargs": false,
   "pending": false
  }
+},
+ "0x0051d4a0": {
+ "name": "AllocUIButton",
+ "name_source": "decomp 体+调用点取证 2026-12-16",
+ "name_note": "分配并构造 UIButton：operator new(0xF4) -> UIButton::ctor(0x43F7F0) -> 写 *a1；失败则 Logger::FormatException + _CxxThrowException；返回 1。调用点 CCBMagicWindow::CreateButton(0x51BC70) / CCBSkillWindow::Create(0x51C330) 以 sub_51D4A0((int **)&this->m_pMagicList[3]) 取回按钮对象。纯 cdecl 自由函数（体不读 ecx，ret 无 imm）；语义名对齐 AllocObject 先例。",
+ "source": "[batch 转正 2026-12-16] 0x51D4A0 -> AllocUIButton；cdecl(char, int **a1)，与 decomp 签名 char __cdecl(int **a1) 一致。",
+ "sig_model": {
+  "return": "char",
+  "cc": "cdecl",
+  "params": [
+   {
+    "type": "int **",
+    "name": "a1"
+   }
+  ],
+  "varargs": false,
+  "pending": false
+ }
 }
 }

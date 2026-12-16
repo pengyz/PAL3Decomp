@@ -44,6 +44,20 @@
   }
  },
  "methods": {
+  "0x004ce5c0": {
+   "name": "UpdateAllSParticleEffects",
+   "name_source": "binary A 级 2026-12-16（CEffMgr m_spSlots 槽遍历 + 虚槽 slot13 UpdateParticles）",
+   "name_note": "遍历 CEffMgr::m_spSlots(@0x91c tagEffSPSlot[2048], stride 0x14)：m_bActive(槽+0xc) 非零时取 m_pEffect(槽+0x10) 虚调 vtable+0x34=slot13(CEffQuad等具体类均指 0x4c15d0 UpdateParticles)，无栈参、ret。调用点 PAL3::ResetForNewScene(0x569145, ecx=ds:0xbfda78 g_pSceneManager=CeffMgr*)、CCBStageCam::UpdateStageCamera(0x4e8d28, wParam 1055)、CCBUICtrl::DlgProcCameraConfig(0x4eb355, wParam 0x41F)。",
+   "evidence_level": "verified",
+   "source": "[batch 2026-12-16] sub_4CE5C0→CEffMgr::UpdateAllSParticleEffects：原 plan exclude(between_std_methods)；归属证据=调用点 ecx=ds:0xbfda78(g_pSceneManager: CEffMgr*) + 体槽地址域与 CEffMgr.json m_spSlots 完全吻合(0x91c+2048*0x14=0xa91c)。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
   "0x004ce100": {
    "name": "CEffMgr",
    "evidence_level": "unverified",

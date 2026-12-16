@@ -1,4 +1,4 @@
-S1 headers: 739/760 ok  (73s)
+S1 headers: 739/760 ok  (61s)
   FAIL pal3/src/Misc/DICOLORSET.h               C2371: 'DICOLORSET' : redefinition; different basic types
   FAIL pal3/src/Misc/DIDEVCAPS.h                C2011: 'DIDEVCAPS' : 'struct' type redefinition
   FAIL pal3/src/Misc/DIDEVICEINSTANCEA.h        C2011: 'DIDEVICEINSTANCEA' : 'struct' type redefinition
@@ -23,30 +23,30 @@ S1 headers: 739/760 ok  (73s)
 S2 cpp: 231/231 ok | own-fail 0 | imported-only 0  (25s)
 Top root-cause headers (files blocked):
 report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
-[#772] match_objs LRU 删除 5f7dfb2490b053dd
-[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/668655de565745df/manifest.json (970 units)
+[#772] match_objs LRU 删除 c317dcf57308e9c1
+[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/62f77defe6b46552/manifest.json (970 units)
 S2-passing units to link: 231
 compiled 231/231 objs (0 skipped)
 linking 231 objs ...
 
 === link census ===
-linker errors by code: {'LNK2001': 308, 'LNK2005': 1, 'LNK1120': 1}
-unresolved external symbols: 231 (referenced by 308 sites)
+linker errors by code: {'LNK2001': 294, 'LNK2005': 1, 'LNK1120': 1}
+unresolved external symbols: 225 (referenced by 294 sites)
    32x  ?_TI1_AV_Exception__@@3U_s__ThrowInfo@@A
     8x  ?sub_43DFC0@@YAPAVUIListBox@@PAV1@@Z
     8x  ?sub_43FEC0@@YAHPAX@Z
     6x  unresolved external symbol _NtCurrentTeb
     5x  ?sub_43E120@@YAXPAVUIListBox@@@Z
     4x  (__imp_?Init@gbLightObj@@QAEXW4LIGHT_TYPE@@@Z)
-    3x  ?sub_4CE5C0@@YAHZZ
-    3x  ??1RenderTarget3@@UAE@XZ
-    2x  ?sub_51A400@@YAHZZ
-    2x  ?sub_51B6E0@@YAHZZ
-    2x  ?sub_51D4A0@@YADPAPAH@Z
-    2x  ?sub_511630@@YAHZZ
     2x  ?gbLoadLightFile@@YAPAXPBD@Z
     2x  ?sub_4D4EA0@@YAHZZ
     2x  ?LogMessage@@YAPAU_iobuf@@PADZZ
+    2x  unresolved external symbol __imp__RegCloseKey@4
+    2x  unresolved external symbol __imp__RegOpenKeyExA@20
+    2x  ?sub_519BB0@@YAXPAX@Z
+    2x  ??0MUIDialog@@QAE@XZ
+    2x  ?UIPushButton_SetParam@@YAHH@Z
+    2x  ?sub_407790@@YAHZZ
 duplicate definitions: 0 symbols
 import-lib overrides (gbengine.dll, not ODR): 1 symbols
   [lib] ??1gbLightObj@@UAE@XZ
@@ -55,9 +55,9 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
 ================================================================================
 编译回归检测报告
 ================================================================================
-基线: 20261216_221612
-基线时间: 2026-12-16T22:16:12.122548
-检测时间: 2026-12-16T22:28:09.592571
+基线: 20261216_232348
+基线时间: 2026-12-16T23:23:48.702853
+检测时间: 2026-12-16T23:34:28.466194
 
 📊 摘要:
   总文件数: 991
@@ -68,7 +68,7 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
   持续失败: 21
 
 ✅ 未检测到回归。
-✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261216_222809.json
+✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261216_233428.json
    总文件数: 991
    成功: 970
    失败: 21
@@ -76,18 +76,18 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
 [Link] link-layer probe (LNK census, ratchet gate)...
 
 [Link] unresolved 五桶分类 (tools/link_unresolved_classify.py)...
-[Link] buckets: crt_boundary 2 | unit_not_linked 0 | declared_undefined 219 | signature_mismatch 0 | engine_sdk_boundary 10 = 231
+[Link] buckets: crt_boundary 2 | unit_not_linked 0 | declared_undefined 213 | signature_mismatch 0 | engine_sdk_boundary 10 = 225
 [Link] 真缺口（声明未定义）前 10 条：
         -        sub_43DFC0  (refs=8)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         -        sub_43FEC0  (refs=8)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         -        sub_43E120  (refs=5)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
-        -        sub_4CE5C0  (refs=3)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
-        -        ??1RenderTarget3@@UAE@XZ  (refs=3)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
-        -        sub_51A400  (refs=2)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
-        -        sub_51B6E0  (refs=2)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
-        -        sub_51D4A0  (refs=2)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
-        -        sub_511630  (refs=2)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         -        gbLoadLightFile  (refs=2)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
+        -        sub_4D4EA0  (refs=2)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
+        -        LogMessage  (refs=2)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
+        -        sub_519BB0  (refs=2)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
+        -        ??0MUIDialog@@QAE@XZ  (refs=2)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
+        -        UIPushButton_SetParam  (refs=2)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
+        -        sub_407790  (refs=2)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
 
 [Regression] diff vs latest baseline:
 

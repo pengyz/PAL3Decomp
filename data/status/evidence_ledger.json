@@ -2003,5 +2003,65 @@
       "verdict": "resolved",
       "note": "loop18 (/tmp/loop18.log): S2 231/231 错误 0 L1 568, buckets declared_undefined 220→219, ??1PalScriptWaitObj@@UAE@XZ (refs=5) 从 unresolved 消失; PSWO GetType/UpdateFrame 已于 loop17 解; 方案: 删 plan 两 declaration_only 行 + emit_headers 外来 dtor 槽 inline 空体析构 + 撤回 vfptr_slot known_member(loop15 教训: __vftable 成员致 4 单元 19 错)"
     }
+  },
+  {
+    "id": "ev_0127",
+    "subject": "RenderTarget3 dtor 0x4b6c80/0x4b6ca0 ABI 修正（??1RenderTarget3 3 refs）",
+    "claim": "0x4b6c80(deleting dtor): 体 push esi;mov esi,ecx;call 0x4b6ca0;testb $1,0x8(%esp);je;push esi;call 0x541d10;mov eax,esi;pop esi;ret 4 ⇒ thiscall+1 int 栈参；旧 cc=__thiscall 非法双下划线(apply FAILED for ~RenderTarget3) ⇒ 改 thiscall params [int]。0x4b6ca0(complete dtor): 体 mov [ecx],0x56f36c; ret 7B 无栈参 ⇒ params []；旧 sig_model 多写 void** a2 使 dtor_intent 判 sig-vs-non-deleting 保守不发体 ⇒ ??1RenderTarget3 未定义(3 refs: Role.cpp:317, gbLightObj.cpp:62)。",
+    "evidence_refs": [
+      "asm/pal3/objdump 0x4b6c80-0x4b6c9e",
+      "asm/pal3/objdump 0x4b6ca0-0x4b6ca6",
+      "asm/pal3/decomp/RenderTarget3_~RenderTarget3void_004b6c80.json",
+      "pipeline/ida/_logs/signature_failures.txt:90",
+      "data/annotations/structs/RenderTarget3.json#0x004b6c80,#0x004b6ca0"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-16",
+    "resolved": {
+      "date": "2026-12-16",
+      "verdict": "resolved",
+      "note": "loop19 (2026-12-16 23:43, /tmp/loop19.log): apply/export/codegen/probe/match 全 rc=0; S2 231/231, 总错误 0, L1 568; ??1RenderTarget3 消失(3 refs 解)；RenderTarget3.cpp:405 生成 RenderTarget3::~RenderTarget3() 定义"
+    }
+  },
+  {
+    "id": "ev_0128",
+    "subject": "sub_51D4A0 → AllocUIButton（2 refs）",
+    "claim": "体 size 176：operator new(0xF4)→UIButton::ctor(0x43f7f0)→写 *a1；空则 Logger::FormatException + _CxxThrowException；返回 1。纯 cdecl 自由函数（体不读 ecx、ret 无 imm），签名 char __cdecl(int **a1)；调用点 CCBMagicWindow::CreateButton(0x51BC70) / CCBSkillWindow::Create(0x51C330)；语义名对齐 AllocObject 先例。",
+    "evidence_refs": [
+      "asm/pal3/objdump 0x51d4a0-0x51d550",
+      "asm/pal3/decomp/sub_51D4A0_0051d4a0.json",
+      "data/annotations/functions.json#0x0051d4a0"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-16",
+    "resolved": {
+      "date": "2026-12-16",
+      "verdict": "resolved",
+      "note": "loop19: apply/export/codegen/probe/match 全 rc=0; S2 231/231, 总错误 0, L1 568; AllocUIButton 生成 free_functions.cpp:8954 / free_functions.h:46 声明+定义；sub_51D4A0 符号消失(2 refs 解)"
+    }
+  },
+  {
+    "id": "ev_0129",
+    "subject": "4 条 between_std_methods exclude 归属定谳（0x4CE5C0/0x511630/0x51A400/0x51B6E0）",
+    "claim": "A 级二进制+调用点定谳：0x4CE5C0→CEffMgr::UpdateAllSParticleEffects（遍历 m_spSlots@0x91c 2048×0x14，m_bActive(槽+0xc) 时调 m_pEffect(槽+0x10) vtable+0x34=slot13(0x4c15d0 UpdateParticles)，无栈参；调用点 ecx=ds:0xbfda78 g_pSceneManager）；0x511630→CCBStageScene::DestroyGeomObjects（释放 [this+0x25c] m_pGeomNode/[0x260] m_pCvd/[0x264] m_pLights，push 1 虚调 vtable[0] 后置 0；调用点 ~CCBStageScene 0x5100d0、LoadModel 0x511340、CCBUICtrl::LoadSceneByIndex 0x4e1870）；0x51A400→CCBItemWindow::ClearUIWidgets（清零 +0x48..0x78 13 DWORD；调用点 ctor 0x51a340 写 vtable 0x570500 + dtor 0x51a3b0）；0x51B6E0→CCBMagicWindow::ClearUIWidgets（清零 +0x48..0x78；调用点 ctor 0x51b620 写 vtable 0x570554 + dtor 0x51b690）。已删 4 条 plan exclude 行并加 owner methods 条目（thiscall void []）。",
+    "evidence_refs": [
+      "asm/pal3/objdump 0x4ce5c0-0x4ce5e4",
+      "asm/pal3/objdump 0x511630-0x511682",
+      "asm/pal3/objdump 0x51a400-0x51a430",
+      "asm/pal3/objdump 0x51b6e0-0x51b710",
+      "data/status/between_std_methods_classification.json",
+      "data/annotations/decompile_plan/entity_decisions.json",
+      "data/annotations/structs/CEffMgr.json,CCBStageScene.json,CCBItemWindow.json,CCBMagicWindow.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-16",
+    "resolved": {
+      "date": "2026-12-16",
+      "verdict": "resolved",
+      "note": "loop19: apply/export/codegen/probe/match 全 rc=0; S2 231/231, 总错误 0, L1 568; 生成定义 CEffMgr.cpp:1073 UpdateAllSParticleEffects / CCBStageScene.cpp:1327 DestroyGeomObjects / CCBItemWindow.cpp:43 ClearUIWidgets / CCBMagicWindow.cpp:27 ClearUIWidgets；4 符号消失(6 refs 解)；link declared_undefined 219→213 (总 231→225)"
+    }
   }
 ]

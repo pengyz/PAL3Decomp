@@ -76,6 +76,20 @@
   }
  },
  "methods": {
+  "0x0051b6e0": {
+   "name": "ClearUIWidgets",
+   "name_source": "binary A 级 2026-12-16（CCBMagicWindow 成员指针清零 + ctor/dtor 双调用点）",
+   "name_note": "清零 [this+0x48..0x78] 13 个 DWORD（CCBMagicWindow known_members: 0x48 m_pBack, 0x4c m_pMagicList[6](0x4c..0x60), 0x64..0x78 m_pButtonWater/Fire/Thunder/Wind/Earth/Double）；调用点 0x51b620（decomp 误名 CCBItemWindow::ConstructUIListBox，实为 ctor 写 vtable 0x570554）与 ~CCBMagicWindow 0x51b690。无栈参、ret。",
+   "evidence_level": "verified",
+   "source": "[batch 2026-12-16] sub_51B6E0→CCBMagicWindow::ClearUIWidgets：原 plan exclude(between_std_methods)；归属=ctor 0x51b620 写 vtable 0x570554 + 清零偏移域与 CCBMagicWindow.json known_members 吻合。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
   "0x0051b690": {
    "name": "~CCBMagicWindow",
    "reason": "compiler-generated ctor/dtor/thunk, not game logic | [N20b 修复 20261122] 解除压制: deleted-form ABI 删除式可当定义源——??1/??_G 载体恢复(类级载体全空债务清偿)",

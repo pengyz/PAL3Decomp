@@ -734,6 +734,20 @@
   }
  },
  "methods": {
+  "0x00511630": {
+   "name": "DestroyGeomObjects",
+   "name_source": "binary A 级 2026-12-16（CCBStageScene m_pGeomNode/m_pCvd/m_pLights 三指针释放）",
+   "name_note": "读 [this+0x25c]=m_pGeomNode(gbGeomNode*)、[this+0x260]=m_pCvd(gbGeomNode*)、[this+0x264]=m_pLights(void*)；非空则 push 1 虚调 vtable[0]（删除式析构）并写 0，三处同形；无栈参、ret。调用点 CCBStageScene::~CCBStageScene(0x5100d0)、CCBStageScene::LoadModel(0x511340)、CCBUICtrl::LoadSceneByIndex(0x4e1870)。",
+   "evidence_level": "verified",
+   "source": "[batch 2026-12-16] sub_511630→CCBStageScene::DestroyGeomObjects：原 plan exclude(between_std_methods)；归属=调用点 ecx=CCBStageScene* + 偏移 0x25c/0x260/0x264 与 CCBStageScene.json known_members 名/类型吻合。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
   "0x004fba70": {
    "name": "ResetSceneState",
    "evidence_level": "unverified",

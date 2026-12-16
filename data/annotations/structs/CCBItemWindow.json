@@ -63,6 +63,20 @@
   }
  },
  "methods": {
+  "0x0051a400": {
+   "name": "ClearUIWidgets",
+   "name_source": "binary A 级 2026-12-16（CCBItemWindow 成员指针清零 + ctor/dtor 双调用点）",
+   "name_note": "清零 [this+0x48..0x78] 13 个 DWORD（CCBItemWindow known_members: 0x48 m_pBack, 0x4c m_pDescription, 0x50..0x58 m_pItemList[3], 0x5c m_pButtonRecover, 0x60 m_pButtonAttack, 0x64 m_pButtonTreasure, 0x68 m_nActivePage, 0x6c m_unk_0x6c, 0x70 m_unk_0x70, 0x74..0x78 m_aResetState）；调用点 0x51a340（decomp 误名 CCBUICtrl::ChangeNumTxt，实为 CCBItemWindow ctor: UIListBox::UIListBox(this)+写 vtable 0x570500）与 ~CCBItemWindow 0x51a3b0。无栈参、ret。",
+   "evidence_level": "verified",
+   "source": "[batch 2026-12-16] sub_51A400→CCBItemWindow::ClearUIWidgets：原 plan exclude(between_std_methods)；归属=ctor 0x51a340 写 vtable 0x570500(=CCBItemWindow 表) + 清零偏移域与 CCBItemWindow.json known_members 吻合。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
   "0x0051a3b0": {
    "name": "~CCBItemWindow",
    "evidence_level": "unverified",

@@ -221,8 +221,12 @@
       "evidence_level": "A",
       "sig_model": {
         "return": "void",
-        "cc": "__thiscall",
-        "params": [],
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int"
+          }
+        ],
         "varargs": false,
         "pending": false
       },
@@ -231,7 +235,7 @@
         "deleting"
       ],
       "flags_evidence": "IDA名字形态=_scalar_dtor_6C80(??1/??_G析构族); decomp文件=RenderTarget3_scalar_dtor_6C80void_char_004b6c80 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [N18 补标v2 2026-11-19] 体证据判据: 语料含条件 operator delete(this) 尾(flags 位测) = deleting 形铁证(织入物在体), 参数个数无关。",
-      "sig_note": "2026-11-18 mangle硬真值全量定谳(_scalar_dtor_6C80): int(int,void *,char); 原注解2026-11-18 mangle硬真值定谳(HPAXD): int(void "
+      "sig_note": "2026-12-16 A级二进制定谳：0x4b6c80 体 `push esi; mov esi,ecx; call 0x4b6ca0; testb $1,0x8(%esp); je; push esi; call 0x541d10(operator delete); ...; ret 4`（0x4b6c9c）⇒ deleting 形 ABI=thiscall+1 栈参（int 删除标记）；旧 cc=`__thiscall` 非法双下划线(apply FAILED for ~RenderTarget3) ⇒ 改 thiscall + params [int]（对齐 UIListBox 0x43dcf0 deleting 形）。"
     },
     "0x004b6ca0": {
       "name": "~RenderTarget3",
@@ -245,16 +249,11 @@
       "sig_model": {
         "return": "void",
         "cc": "thiscall",
-        "params": [
-          {
-            "type": "void **",
-            "name": "a2"
-          }
-        ],
+        "params": [],
         "varargs": false,
         "pending": false
       },
-      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+      "sig_note": "2026-12-16 A级二进制定谳：0x4b6ca0 体 7B `mov [ecx],0x56f36c; ret`（0x4b6ca6）无栈参/无 ret imm ⇒ complete dtor params=[]；旧 sig_model 多写 void **a2 使 dtor_intent 判 sig-vs-non-deleting（删除式 ABI 形）保守不发体 ⇒ ??1RenderTarget3 未定义(3 refs, Role.cpp:317/gbLightObj.cpp:62)。"
     }
   },
   "vtables": [
