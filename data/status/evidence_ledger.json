@@ -1734,8 +1734,30 @@
       "data/annotations/structs/InputSystem.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-16",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-16",
+      "verdict": "resolved",
+      "note": "已修：见 ev_0114；0x5044C0→ProcessCCTInput 已入册并链接闭合，C2039 根因（0x41ca30 误 exclude）已消除"
+    }
+  },
+  {
+    "id": "ev_0114",
+    "subject": "0x41CA30 SetCameraAnglesAndTarget（ev_0113 续）",
+    "claim": "0x41CA30 非 thunk：6 栈参 thiscall ret 0x18，写 this+0x1C4/1C8/1D0（三角度位型）、+0x1CC=0、+0x1D4=10000.0f、+0x1EC/1F0/1F4（lookat 位型）后 call 0x41C710(this,0)；调用点仅 0x5044DB、0x504D20；归属布局证据冲突（CameraCtrl/Camera/RoleCamera/CCBStageCam 并存），本次不强行入类，按自由函数改名 SetCameraAnglesAndTarget 并删除 plan exclude 行（原 skip_functions.json#0x0041ca30 reason=thunk 误判）。",
+    "evidence_refs": [
+      "objdump disasm 0x41ca30",
+      "asm/pal3/decomp/sub_5044C0_005044c0.json",
+      "data/annotations/decompile_plan/entity_decisions.json#0x0041ca30"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-16",
+    "resolved": {
+      "date": "2026-12-16",
+      "verdict": "resolved",
+      "note": "已落盘落库验证：functions.json 增 0x0041ca30 SetCameraAnglesAndTarget(thiscall 6栈参) + 0x005044c0 ProcessCCTInput(cdecl CCCTData*,int)；删除 entity_decisions 0x0041ca30 exclude 行；loop 全绿 S2 231/231·错误 0·L1 558·link unresolved 275→273（?sub_5044C0、?ProcessKeyboard@@YAXH@Z 消失，无新增）"
+    }
   }
 ]

@@ -4202,5 +4202,65 @@
    "varargs": false,
    "pending": false
   }
+ },
+ "0x005044c0": {
+  "name": "ProcessCCTInput",
+  "name_source": "decomp 体+调用点取证 2026-12-16",
+  "name_note": "batch 转正：sub_5044C0→ProcessCCTInput；体把 ecx（相机对象，调用点为 CCBStageCam/CCBCamControl 等）与栈参 tagCCT* 的 6 个字段 fp[3]/dwID/bValid/fp[0..2] 传入 0x41CA30（本次同步转自由函数 SetCameraAnglesAndTarget）；cdecl 签名复刻现 decomp。",
+  "source": "[batch 转正 2026-12-16 retry ev_0113] sub_5044C0→ProcessCCTInput；disasm thiscall ecx 透传 0x41CA30、栈参 1 个（CCCTData*），decomp 体读 tagCCT+0x0..+0x14 六字段；保持现 decomp 签名。",
+  "sig_model": {
+   "return": "int",
+   "cc": "cdecl",
+   "params": [
+    {
+     "type": "CCCTData *",
+     "name": "a1"
+    },
+    {
+     "type": "int",
+     "name": "a2"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x0041ca30": {
+  "name": "SetCameraAnglesAndTarget",
+  "name_source": "disasm+调用点取证 2026-12-16",
+  "name_note": "ev_0113 续办：原 plan 把 0x41CA30 误判 thunk（j_InputSystem::ProcessKeyboard）。实体 6 栈参 thiscall ret 0x18：写 this+0x1C4/0x1C8/0x1D0=三角度位型、+0x1CC=0、+0x1D4=10000.0f、+0x1EC/+0x1F0/+0x1F4=lookat 位型，再 call 0x41C710（CCBSystem::ProcessKeyboard(this,0)）。归属布局证据冲突（CameraCtrl/Camera/RoleCamera/CCBStageCam 并存），不强行入类，按自由函数 thiscall 发射（同 UpdateCCT/ClearModelFlag 先例）。调用点 0x5044DB、0x504D20。",
+  "source": "[batch 转正 2026-12-16 ev_0114] 0x41CA30→SetCameraAnglesAndTarget；删除 entity_decisions 中 0x0041CA30 的 exclude 行（skip_functions.json#0x0041ca30 reason=thunk 误判）；sig_model thiscall 6 栈参复刻 decomp。",
+  "sig_model": {
+   "return": "void",
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "int",
+     "name": "nAngleA"
+    },
+    {
+     "type": "int",
+     "name": "nAngleB"
+    },
+    {
+     "type": "int",
+     "name": "nAngleC"
+    },
+    {
+     "type": "int",
+     "name": "nLookAtX"
+    },
+    {
+     "type": "int",
+     "name": "nLookAtY"
+    },
+    {
+     "type": "int",
+     "name": "nLookAtZ"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
  }
 }

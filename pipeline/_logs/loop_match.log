@@ -1,5 +1,5 @@
 S2-passing units: 231
-decomp entries: 3584 | mangled methods: 9881 (mangle-fail 0) | unambiguous bases: 3540
+decomp entries: 3585 | mangled methods: 9881 (mangle-fail 0) | unambiguous bases: 3541
 exe .text: base 0x400000 rva 0x1000 captured 1478656 bytes
   [  1] pal3/src/Combat/CCBAI.cpp                     funcs= 54 matched= 52 L1= 5 partial=46
   [  2] pal3/src/Combat/CCBAIWindow.cpp               funcs=  6 matched=  5 L1= 0 partial= 5
@@ -230,16 +230,16 @@ exe .text: base 0x400000 rva 0x1000 captured 1478656 bytes
   [227] pal3/src/UI/UIScene.cpp                       funcs= 46 matched= 45 L1=12 partial=33
   [228] pal3/src/UI/UIWnd.cpp                         funcs= 20 matched= 17 L1= 5 partial=12
   [229] pal3/src/_virtual_stubs.cpp                   funcs=  0 matched=  0 L1= 0 partial= 0
-  [230] pal3/src/free_functions.cpp                   funcs=210 matched=  1 L1= 0 partial= 1
+  [230] pal3/src/free_functions.cpp                   funcs=212 matched=  1 L1= 0 partial= 1
   [231] pal3/src/globals.cpp                          funcs= 14 matched=  4 L1= 3 partial= 0
-matched 3493/3894 symbols | L1 558 | partial 2693 | oob 1 (text_end 0 / file_end 1) | unmatched 661 | compile-skip 2 | unresolved-synth 241
+matched 3493/3896 symbols | L1 558 | partial 2693 | oob 1 (text_end 0 / file_end 1) | unmatched 663 | compile-skip 2 | unresolved-synth 241
 L1 rate over matched: 558/3251 = 17.2%
 [metric] L1 字节 22367 | 重定位覆盖字节 4592 (20.5%) | 被跳过且双侧不同的隐藏差异字节 3223 (14.4% 的 L1 字节 / 70.2% 的重定位字节)
 [metric] 重定位站点值核对：total=37954 ok=6974 mismatch=0 unresolved=30980
 [metric] 重定位目标核对（符号法）：total=37954 ok=327 mismatch=1 unresolved=43 unaligned=36806
     [mismatch] 0x004b6c80 off=4 orig=_RenderTarget3_0 ours=RenderTarget3::~RenderTarget3 (??1RenderTarget3@@UAE@XZ)
-[#772] match_objs LRU 删除 9a15ad0804c36871
-[#772] match objs kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/15afdcdeb7e3f1fb/manifest.json (229 units)
+[#772] match_objs LRU 删除 1adee098c85056e8
+[#772] match objs kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/3652d024c034e862/manifest.json (229 units)
 L1 rate over matched: 558/3251 = 17.2%
 carrier inventory: expected=204 paired=173 unpaired=31
 carrier suspect L1 (deleting 无槽证据——标准形 P0-1 静态锚定缺失): 8
@@ -272,6 +272,6 @@ diff detail -> /home/peng/workspace/PAL3Decomp/data/status/s4_diff_detail.json (
 
 [L1 ratchet] previous 558 -> current 558
 [L1 ratchet] semantic: previous 35 -> current 35 (L1+sem: 593 -> 593)
-[L1 ratchet] population: previous matched=3493/3888 -> current matched=3493/3894
+[L1 ratchet] population: previous matched=3493/3894 -> current matched=3493/3896
 [L1 ratchet] coverage: previous carrier.paired=173 -> current 173
 [L1 ratchet] ⚠️ 可比总体**已变化** ⇒ 两次 L1 不可直接比较；若确认可接受，用 `cli.py match --rebaseline "<理由>"` 显式重新对齐
