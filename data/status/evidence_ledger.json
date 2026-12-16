@@ -1800,5 +1800,71 @@
       "verdict": "resolved",
       "note": "loop6 实测：apply/export/codegen/probe/match 全 EXIT=0；S2 231/231、总错误 0、L1 558；link 五桶 declared_undefined 260→259（总 271，?UIWnd ctor 符号消失）；生成 UIWnd::UIWnd() 定义（pal3/src/UI/UIWnd.cpp:16），调用点改为 this->UIWnd::UIWnd()（如 UIListBox.cpp:65），ClearSubArraySlot 自由函数消失。"
     }
+  },
+  {
+    "id": "ev_0117",
+    "subject": "ctor_cluster_20261216",
+    "claim": "??0UIWnd 之后第二批：a) 5 个被 plan COMPILER_PRODUCT/type_skip 排除的类 ctor 实为真 ctor 体（A级 disasm：0x439030 UIProgressBar::ctor 调 0x445AA0(UIWnd ctor)+写字段，0x43Bce0 UIScene::ctor call 0x445aa0 后写 0x5c/0x60=0x20 等，0x442E10 UIPanel ctor call 0x4422E0 + 写 vtable 0x56AE10，0x44FFE0 UISceneMap ctor call 0x43DCD0/0x4422E0 + 写 vtable 0x56B0B4，0x519310 CCBUICtrl ctor call 0x43DCD0 + 写 vtable 0x5704C8），删除其 exclude 条目即可发射定义；b) 6 个类 methods 中的 pending ctor 条目 VA 实为类 vtable 地址、0 条指令（AStarPathFinder 0x56A600、CCBSkillWindow 0x570570、SceneObj 0x56B200、UIButton 0x56AD64、UIFrameContainer 0x56ADD0、UITitle_JDHY 0x56F33C，来源 ctor写表普查20261116(P0-1-B缺口72类) 机械补迁，sig_model pending=true）→ 删除这些伪条目（保留真 ctor 方法 ctor/ResetContainerState 名不变）。b 修复 ??0UIFrameContainer@@QAE@XZ(8 refs) 与 ??0UIButton@@QAE@XZ(5 refs) 未解析的根因（头声明伪 ctor 无定义，成员对象隐式构造发 ??0X 调用）。",
+    "evidence_refs": [
+      "data/annotations/decompile_plan/entity_decisions.json",
+      "data/annotations/structs/UIProgressBar.json",
+      "data/annotations/structs/UIScene.json",
+      "data/annotations/structs/UIPanel.json",
+      "data/annotations/structs/UISceneMap.json",
+      "data/annotations/structs/CCBUICtrl.json",
+      "data/annotations/structs/UIFrameContainer.json",
+      "data/annotations/structs/UIButton.json",
+      "data/annotations/structs/AStarPathFinder.json",
+      "data/annotations/structs/CCBSkillWindow.json",
+      "data/annotations/structs/SceneObj.json",
+      "data/annotations/structs/UITitle_JDHY.json",
+      "data/status/link_unresolved_buckets.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-16",
+    "resolved": {
+      "date": "2026-12-16",
+      "verdict": "resolved",
+      "note": "loop8 实测：5 ctor + 6 伪 ctor 条目处理后 S2 231/231/errors 0（仅 loop7 暴露 0x4422e0 病灶，已由 ev_0118 修复）；declared_undefined 259→251。"
+    }
+  },
+  {
+    "id": "ev_0118",
+    "subject": "0x004422E0_UIFrameContainer_ctor",
+    "claim": "0x004422E0 实测反汇编: call 0x445AA0(UIWnd ctor), movl 0x56ADD0,(%esi) 写 UIFrameContainer vtable, 清零 +0x48..+0x94, ret eax=this; 373 调用站 ecx=this ⇒ 是 UIFrameContainer::UIFrameContainer ctor, 非 ResetContainerState free helper（旧注'不写vtable=非ctor'被证伪）。据此删除 functions.json 0x4422E0 自由条目、将 UIFrameContainer.json methods 0x4422E0 改名 UIFrameContainer + flags ctor；并修复 loop7 UIPanel.cpp:16 C2660（UIFrameContainer 成员 ResetContainerState 遮蔽自由函数）",
+    "evidence_refs": [
+      "data/annotations/structs/UIFrameContainer.json:28-43",
+      "data/annotations/structs/UIPanel.json",
+      "data/annotations/functions.json",
+      "pipeline/_logs/loop_codegen.log:96"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-16",
+    "resolved": {
+      "date": "2026-12-16",
+      "verdict": "resolved",
+      "note": "loop8 实测（15:25:39）：apply/export/codegen/probe/match 全 rc=0；S2 231/231、总错误 0、L1 565（558→565，+7）；link 五桶 declared_undefined 259→251（总 271→263，消失 HideAll_3DE40 16 refs 等）；生成 UIFrameContainer::UIFrameContainer() 定义，UIPanel ctor 编译通过。"
+    }
+  },
+  {
+    "id": "ev_0119",
+    "subject": "0x0043DE40_HideAll_carrier",
+    "claim": "0x0043DE40 (UIListBox vtable slot3 HideAll) 现存两认领: functions.json 自由载体 HideAll_3DE40 vs UIListBox.json methods HideAll(override)。export_full.py:868 以 _addr_to_class 把 decomp 名注入为 JusticeBookUI::HideAll_3DE40 并生成 JusticeBookUI.cpp 定义, 而 free_functions.h 声明 + 16 调用站仍引用自由符号 ⇒ 未解析。按 UIWnd ctor 先例删除 functions.json 自由条目（成员名 HideAll 作限定调用 UIListBox::HideAll 不递归；16 调用站为 UI 系列覆写体/析构体首行调基类共享体）",
+    "evidence_refs": [
+      "data/annotations/functions.json",
+      "data/annotations/structs/UIListBox.json",
+      "data/annotations/structs/JusticeBookUI.json",
+      "pipeline/ida/export_full.py:868"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-16",
+    "resolved": {
+      "date": "2026-12-16",
+      "verdict": "resolved",
+      "note": "loop8 实测：HideAll_3DE40 自由符号消失（16 refs），declared_undefined 259→251；L1 565；S2 231/231、errors 0。"
+    }
   }
 ]

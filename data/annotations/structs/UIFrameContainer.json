@@ -27,7 +27,12 @@
  "methods": {
   "0x004422e0": {
    "evidence_level": "A",
-   "name": "ResetContainerState",
+   "flags": [
+    "ctor"
+   ],
+   "name": "UIFrameContainer",
+   "name_note": "ctor归正20261216: 0x4422E0 体 = call 0x445AA0(UIWnd ctor) + movl $0x56ADD0,(%esi)(写 UIFrameContainer 表) + 清零 [esi+0x48..0x94] + ret 返回 this(eax=esi) ⇒ UIFrameContainer::UIFrameContainer；旧名 ResetContainerState 的 不写vtable=非ctor 前提被 A 级反汇编证伪（0x442332 确有表写入）；373 调用站均为 UI 家族 ctor 链/成员构造形；UIPanel.json ctor name_note 已注 0x442E13 call 0x4422E0（UIFrameContainer ctor）",
+   "flags_evidence": "disasm A级: 0x4422E0..0x442360 (0x4422E4 call 0x445AA0; 0x442332 movl $0x56ADD0,(%esi)); 373 callers ecx=this; 0x442360 ret 后 eax=esi",
    "sig_model": {
     "cc": "thiscall",
     "params": [],
@@ -35,7 +40,7 @@
     "return": "void",
     "varargs": false
    },
-   "source": "[vtable 55 续 2026-10-17 analyzer 证据账目制] A 级 decompile：ClearSubArraySlot();+96 状态;+100-128 清零"
+   "source": "[vtable 55 续 2026-10-17 analyzer 证据账目制] A 级 decompile：ClearSubArraySlot();+96 状态;+100-128 清零 | [ctor归正 20261216] 表写入 0x56ADD0 + call 0x445AA0 实证 ⇒ UIFrameContainer ctor（ResetContainerState 名退役）"
   },
   "0x00442370": {
    "evidence_level": "A",
@@ -126,22 +131,6 @@
     "varargs": false
    },
    "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x0056add0": {
-   "evidence_level": "binary_vtable_slot",
-   "flags": [
-    "ctor"
-   ],
-   "flags_evidence": "ctor写表普查在册(census annotated=0x0056add0) 2026-11-17 机械补迁(P0-1-B缺口72类)",
-   "name": "UIFrameContainer",
-   "sig_model": {
-    "cc": "thiscall",
-    "params": [],
-    "pending": true,
-    "return": "void",
-    "varargs": false
-   },
-   "source": "ctor写表普查20261116(verdict=CONFIRMED, 写表['0x0056add0'])"
   }
  },
  "name": "UIFrameContainer",
