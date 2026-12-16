@@ -560,7 +560,7 @@
  },
  "0x004a8230": {
   "name": "ClampToRange",
-  "source": "[主攻点2 2026-10-17] 五面 4/5 挂账：①调用者=CCBUI::CreatePanelUI+SwordUI::RenderSword ②被调=无 ③成员=+383216 8-stride 表读取+上界校验（a2<=result）④**类归属=双类跨用 ✗** ⑤交互=面板创建/剑气渲染；A 级体 `*(this+8*a3+383216)`；功能定性=表项上界校验读取器 | [主攻点2续2 2026-10-17] 五面满卡 5/5 正名：①CCBUI::CreatePanelUI+SwordUI::RenderSword ②无 ③+383212/383216 双 DWORD range 对表 8-stride ④自由函数（调用形实证）⑤面板创建/渲染值域钳制；A 级=idapro 全体钳制形 `r=obj[8*a3+383216]; if(a2<=r){r=obj[8*a3+383212]; if(a2>=r) return a2;} return r`；原名 sub_4A8230 ⇒ ClampToRange | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
+  "source": "[batch 转正 2026-12-16] 语义名 SetUIWndEnabled + disasm 证据（m_bcreateok 守卫下写 m_benable）；[主攻点2 2026-10-17] 五面 4/5 挂账：①调用者=CCBUI::CreatePanelUI+SwordUI::RenderSword ②被调=无 ③成员=+383216 8-stride 表读取+上界校验（a2<=result）④**类归属=双类跨用 ✗** ⑤交互=面板创建/剑气渲染；A 级体 `*(this+8*a3+383216)`；功能定性=表项上界校验读取器 | [主攻点2续2 2026-10-17] 五面满卡 5/5 正名：①CCBUI::CreatePanelUI+SwordUI::RenderSword ②无 ③+383212/383216 双 DWORD range 对表 8-stride ④自由函数（调用形实证）⑤面板创建/渲染值域钳制；A 级=idapro 全体钳制形 `r=obj[8*a3+383216]; if(a2<=r){r=obj[8*a3+383212]; if(a2>=r) return a2;} return r`；原名 sub_4A8230 ⇒ ClampToRange | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "sig_model": {
    "return": "unsigned int",
    "cc": "cdecl",
@@ -3667,8 +3667,8 @@
   }
  },
  "0x00445e50": {
-  "name": "sub_445E50",
-    "name_note": "N28批次判定：保留 sub_ 名。source 记直接 call 357 处、73 个调用者，读 this+0x52 后分支，属 CCBUIPanel 槽/按钮可见性谓词；成员旗标语义未定。；原注：偏移 52 读取（矩形右边界） | 曾用名/别名 alt_name=GetRectRight(20261123 字段退役, 信息转 name_note) | pending_adjudication=layer1-merge-conflict(2026-11-02 恢复)(20261123 字段退役, 信息转 name_note)",
+  "name": "SetUIWndEnabled",
+    "name_note": "N28转正 2026-12-16（batch sub_）：disasm 0x445e50=`mov 0x34(%ecx),%eax; test; je; mov 0x4(%esp),%eax; mov %eax,0x3c(%ecx); ret 4` ⇒ if(this->m_bcreateok) this->m_benable=val; return 判定值；UIWnd 偏移 0x34=m_bcreateok / 0x3c=m_benable（structs/UIWnd.json）；26 调用点均为 ShowAllSlots 5 槽 stride 0x158 可见性开关（push 1/push 0）。旧注：原 sub_ 名保留（N28：成员旗标语义未定）；alt_name=GetRectRight（字段退役信息转此）。",
   "source": "[主攻点2 2026-10-17] 五面 4/5 挂账：①调用者=CCBUIPanel_SetAllSlotsVisible/UpdateButtonVisibility **100 站**（热谓词）②被调=待全读 ③成员=+52 读取后分支 ④类归属=CCBUIPanel 可见性域 ✓ ⑤交互=槽/按钮可见性判定；**成员语义面弱**（+52 旗标语义未定）⇒ 挂账；功能定性=状态判定谓词 | [主攻点2续2 2026-10-17] 五面补面：④类归属补面 ✓=自由函数（调用形 sub(v2) 实证）；③+52 旗标语义未定（CCBUIPanel +52 未注解）⇒ 仍挂账 | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "name_source": "IDA语义分析 2026-11-01 批11",
   "sig_model": {
@@ -4127,5 +4127,80 @@
    "pending": false
   },
   "source": " | [W2 快修 2026-11-25] CCBFiveNimbusWindow/RoleStatePanel/UIListBox 调 this C2664=签名缺——void* 泛参解锁。"
+ },
+ "0x004a9870": {
+  "name": "RefreshCamSlotUI",
+  "name_source": "decomp 体+调用点 2026-12-16",
+  "name_note": "batch 转正：CCBCamControl 大对象(ecx=this，decomp 误标 UIListBox*) 的槽刷新器，switch(nVal 0..4) 各 case ClearAll/Insert 列表项并写文本缓冲后调 CCBStage::CheckValid/Reset/GetAlive；调用点 0x4a9f23 等 push 0..3 + mov ecx,esi。",
+  "source": "[batch 转正 2026-12-16] sub_4A9870→RefreshCamSlotUI；二进制 thiscall(ecx=对象)+1 栈参(nVal 0..4)，decomp 签名为误标 cdecl(UIListBox*)（体首 v1=ecx）；本次只改名保持 IDB 签名不变。",
+  "sig_model": {
+   "return": "int",
+   "cc": "cdecl",
+   "params": [
+    {
+     "type": "UIListBox *",
+     "name": "a1"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x005061a0": {
+  "name": "UpdateCCT",
+  "name_source": "decomp 体+调用点 2026-12-16",
+  "name_note": "batch 转正：推进 CCCTData 当前 CCT 序列（x_low/y 索引 m_nCCTIndex；bFinished 时 y++ 并在超 IsEditorCamValid 时清 fp[3]、StartPos.y=NAN；未完成则 DestroyAllEffect + 按 bRandSwing/bLineMove/bMechanicsMove 调 sub_506340/5075E0/507B20）。调用点 0x505510（CCBCamControl::Update 内 if(m_bRunning) sub_5061A0(&m_CCT)）。",
+  "source": "[batch 转正 2026-12-16] sub_5061A0→UpdateCCT；thiscall(CCCTData* this)+0 栈参，sig_model 与 ClearModelFlag 同形(cc=thiscall params=[]，发射时 codegen 注入 _this)。",
+  "sig_model": {
+   "return": "void",
+   "cc": "thiscall",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x00506260": {
+  "name": "ResetCCTList",
+  "name_source": "decomp 体+调用点 2026-12-16",
+  "name_note": "batch 转正：IsEditorCamValid(nVal)>0 时遍历 m_nCCTIndex[nVal] 计数并清每条 bExecuted(offset 0x14) 与 offset 0x16(bFinished)；调用点 0x505793/0x5057d9（CCBCamControl::ClearFinishedTask 内 sub_506260(&m_CCT,nVal)）。",
+  "source": "[batch 转正 2026-12-16] sub_506260→ResetCCTList；thiscall(CCCTData* this)+1 栈参(nVal)，decomp 签名 char*__thiscall(CCCTData*,int) 保持一致。",
+  "sig_model": {
+   "return": "char *",
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "int",
+     "name": "nVal"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x00508370": {
+  "name": "InitGlobal_CCBCamControlData_610",
+  "name_source": "disasm+数据段实读 2026-12-16",
+  "name_note": "batch 转正：全局初始化器（非成员，无 this 访问）：读 .data 0x56fd9c/a0/a4/a8 各=491 后 +0x52 写 g_CCBCamControlData[1552..1564]（+0x610..+0x61C）=573；0x508360 jmp 0x508370 (HandleInput thunk)；同类先例 0x5081E0 InitGlobal_CCBCamControlData（写 +0x5B4..）；_610 为 C8 同名双址消歧后缀。",
+  "source": "[batch 转正 2026-12-16] sub_508370→InitGlobal_CCBCamControlData_610；disasm `mov eax,ds:0x56fd9c;...add 0x52; mov ds:0x17ab574..580`，PE 实读四常量=491⇒573；thiscall 0 栈参保持。",
+  "sig_model": {
+   "return": "void",
+   "cc": "thiscall",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x00508660": {
+  "name": "ResetLightPositionAndDirection",
+  "name_source": "decomp 体+新增调用方取证 2026-12-16",
+  "name_note": "batch 转正：体清 6 个 dword(+0x34..+0x48)=gbLight::position(gbVec3D@0x34)+direction(gbVec3D@0x40)；实参=gbLightObj(0xD8)+0x6C 的 m_SysLight（0x508690 operator new(0xD8)、0x508517/0x5086f9 两调用点），原 decomp 类型 CCBCamControl* 为旧注解误标；本次只改名保持 IDB 签名。",
+  "source": "[batch 转正 2026-12-16] sub_508660→ResetLightPositionAndDirection；disasm `mov %ecx,%eax; mov [eax+0x34]..[eax+0x48],0; ret`；调用点 v2+27(=+0x6C) 实为 gbLight*；保持旧签名避免调用点渲染漂移。",
+  "sig_model": {
+   "return": "int *",
+   "cc": "thiscall",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
  }
 }

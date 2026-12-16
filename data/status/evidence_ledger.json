@@ -1705,5 +1705,37 @@
       "verdict": "resolved",
       "note": "binary objdump 0x515c90-0x515cd9; CreateProtectedObj decomp CCBSystem_CreateProtectedObjint_int_int_int_void_const_00515b20.json; CCBSystem.json methods; tagThread.json fp field; loop verification 2026-12-16 all rc=0 S2 231/231 errors 0 L1 558"
     }
+  },
+  {
+    "id": "ev_0112",
+    "subject": "batch-sub-CCBCamControl-20261216",
+    "claim": "7条 sub_（0x445e50/0x4a9870/0x5044c0/0x5061a0/0x506260/0x508370/0x508660）经 disasm+decomp+调用点取证改名：SetUIWndEnabled/RefreshCamSlotUI/ProcessCCTInput/UpdateCCT/ResetCCTList/InitGlobal_CCBCamControlData_610/ResetLightPositionAndDirection，sig_model 保持当前 decomp 签名",
+    "evidence_refs": [
+      "data/status/_disasm_cache.txt:94013,213582,337518,339889,339960,342452,342693",
+      "asm/pal3/decomp/sub_445E50_00445e50.json,sub_4A9870_004a9870.json,sub_5044C0_005044c0.json,sub_5061A0_005061a0.json,sub_506260_00506260.json,sub_508370_00508370.json,sub_508660_00508660.json",
+      "data/annotations/functions.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-16",
+    "resolved": {
+      "date": "2026-12-16",
+      "verdict": "resolved",
+      "note": "二进制证据: thiscall ecx=this + 栈参计数; 0x508370 常量491+0x52=573 来自 .data 0x56fd9c..a8"
+    }
+  },
+  {
+    "id": "ev_0113",
+    "subject": "batch-sub-CCBCamControl-20261216-followup",
+    "claim": "0x5044C0 改名后新发射触发 C2039: 'ProcessKeyboard' is not a member of 'InputSystem'（free_functions.cpp:7362，因 0x41ca30 被 decompile_plan exclude 且 InputSystem.json 无 ProcessKeyboard 方法，仅 ProcessKeyboard_2@0x41d590）；本轮撤回该条改名，待补 InputSystem::ProcessKeyboard(0x41ca30) 注解后重试；其余 6 条已发射通过编译",
+    "evidence_refs": [
+      "data/status/probe_census.json",
+      "data/annotations/decompile_plan/entity_decisions.json:1763",
+      "data/annotations/structs/InputSystem.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-16",
+    "resolved": null
   }
 ]

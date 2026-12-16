@@ -1,4 +1,4 @@
-S1 headers: 739/760 ok  (60s)
+S1 headers: 739/760 ok  (62s)
   FAIL pal3/src/Misc/DICOLORSET.h               C2371: 'DICOLORSET' : redefinition; different basic types
   FAIL pal3/src/Misc/DIDEVCAPS.h                C2011: 'DIDEVCAPS' : 'struct' type redefinition
   FAIL pal3/src/Misc/DIDEVICEINSTANCEA.h        C2011: 'DIDEVICEINSTANCEA' : 'struct' type redefinition
@@ -20,20 +20,19 @@ S1 headers: 739/760 ok  (60s)
   FAIL pal3/src/Misc/lconv.h                    C2011: 'lconv' : 'struct' type redefinition
   FAIL pal3/src/Misc/tagEffClass.h              C2440: '=' : cannot convert from 'int' to 'char [4]'
   FAIL pal3/src/Misc/unchar.h                   C2371: 'unchar' : redefinition; different basic types
-S2 cpp: 231/231 ok | own-fail 0 | imported-only 0  (23s)
+S2 cpp: 231/231 ok | own-fail 0 | imported-only 0  (25s)
 Top root-cause headers (files blocked):
 report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
-[#772] match_objs LRU 删除 1b242014b807db47
-[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/9a15ad0804c36871/manifest.json (970 units)
+[#772] match_objs LRU 删除 f4081c87443b5968
+[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/cfd707bd598f1d29/manifest.json (970 units)
 S2-passing units to link: 231
 compiled 231/231 objs (0 skipped)
 linking 231 objs ...
 
 === link census ===
-linker errors by code: {'LNK2001': 494, 'LNK2005': 1, 'LNK1120': 1}
-unresolved external symbols: 278 (referenced by 494 sites)
+linker errors by code: {'LNK2001': 464, 'LNK2005': 1, 'LNK1120': 1}
+unresolved external symbols: 275 (referenced by 464 sites)
    32x  ?_TI1_AV_Exception__@@3U_s__ThrowInfo@@A
-   26x  ?sub_445E50@@YAHH@Z
    25x  ??0UIWnd@@QAE@XZ
    16x  ?HideAll_3DE40@@YIXH@Z
    12x  ?sub_445FE0@@YAPAXPAX@Z
@@ -47,6 +46,7 @@ unresolved external symbols: 278 (referenced by 494 sites)
     5x  ?UpdateFrame@PalScriptWaitObj@@UAEXXZ
     5x  ?GetType@PalScriptWaitObj@@UAEXXZ
     5x  ??1PalScriptWaitObj@@UAE@XZ
+    5x  ?sub_43E120@@YAXPAVUIListBox@@@Z
 duplicate definitions: 0 symbols
 import-lib overrides (gbengine.dll, not ODR): 1 symbols
   [lib] ??1gbLightObj@@UAE@XZ
@@ -55,9 +55,9 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
 ================================================================================
 编译回归检测报告
 ================================================================================
-基线: 20261216_080539
-基线时间: 2026-12-16T08:05:39.368314
-检测时间: 2026-12-16T08:16:40.621766
+基线: 20261216_093343
+基线时间: 2026-12-16T09:33:43.650209
+检测时间: 2026-12-16T09:44:34.547486
 
 📊 摘要:
   总文件数: 991
@@ -68,7 +68,7 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
   持续失败: 21
 
 ✅ 未检测到回归。
-✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261216_081640.json
+✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261216_094434.json
    总文件数: 991
    成功: 970
    失败: 21
@@ -76,9 +76,8 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
 [Link] link-layer probe (LNK census, ratchet gate)...
 
 [Link] unresolved 五桶分类 (tools/link_unresolved_classify.py)...
-[Link] buckets: crt_boundary 2 | unit_not_linked 0 | declared_undefined 266 | signature_mismatch 0 | engine_sdk_boundary 10 = 278
+[Link] buckets: crt_boundary 2 | unit_not_linked 0 | declared_undefined 263 | signature_mismatch 0 | engine_sdk_boundary 10 = 275
 [Link] 真缺口（声明未定义）前 10 条：
-        -        sub_445E50  (refs=26)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         -        ??0UIWnd@@QAE@XZ  (refs=25)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         -        HideAll_3DE40  (refs=16)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         -        sub_445FE0  (refs=12)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
@@ -88,6 +87,7 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
         -        sub_43FEC0  (refs=8)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         -        ??0UIFrameContainer@@QAE@XZ  (refs=8)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         UIProgressBar ctor  (refs=8)  注解有条目、生成/链接无定义（codegen 漏发或声明未定义）
+        PalScriptWaitObj UpdateFrame  (refs=5)  注解有条目、生成/链接无定义（codegen 漏发或声明未定义）
 
 [Regression] diff vs latest baseline:
 
