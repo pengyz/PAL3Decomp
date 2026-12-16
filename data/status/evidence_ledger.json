@@ -2063,5 +2063,79 @@
       "verdict": "resolved",
       "note": "loop19: apply/export/codegen/probe/match 全 rc=0; S2 231/231, 总错误 0, L1 568; 生成定义 CEffMgr.cpp:1073 UpdateAllSParticleEffects / CCBStageScene.cpp:1327 DestroyGeomObjects / CCBItemWindow.cpp:43 ClearUIWidgets / CCBMagicWindow.cpp:27 ClearUIWidgets；4 符号消失(6 refs 解)；link declared_undefined 219→213 (总 231→225)"
     }
+  },
+  {
+    "id": "ev_0130",
+    "subject": "gbLoadLightFile 返回型 void*→gbVisNode*",
+    "claim": "PE 导入名 ?gbLoadLightFile@@YAPAVgbVisNode@@PBD@Z @0x56a318 表明真实返回 gbVisNode*；include/pal3/ida_defs.h:205 与 include/gbengine_api.h:1380 原声明 void* 使调用方引用 ?gbLoadLightFile@@YAPAXPBD@Z (2 refs) 未解析；改为 gbVisNode*（gbengine_api.h 加 class gbVisNode 前向声明，stage4_substitution.py:1751 _EXTERNAL_FUNC_RET 同步为 gbVisNode*）。loop24: S2 231/231, 错误 0, 该符号消失。",
+    "evidence_refs": [
+      "include/pal3/ida_defs.h:205",
+      "include/gbengine_api.h:1380",
+      "pipeline/gen/stages/stage4_substitution.py:1751",
+      "original/PAL3.exe import name ?gbLoadLightFile@@YAPAVgbVisNode@@PBD@Z @0x56a318"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-17",
+    "resolved": {
+      "date": "2026-12-17",
+      "verdict": "resolved",
+      "note": "loop24 验证：S2 231/231 · 总错误 0 · L1 569 · link declared_undefined 213→209 (-4) / 总 225→221"
+    }
+  },
+  {
+    "id": "ev_0131",
+    "subject": "LogMessage varargs 定义缺 ...（codegen 缺陷）",
+    "claim": "0x53d030 LogMessage: functions.json varargs=true，free_functions.h:142 声明 FILE * LogMessage(char *Format, ...) 正确，但 loop19 生成 free_functions.cpp:11789 定义为 FILE *LogMessage(char *Format)（丢 ...）⇒ 定义符号非 varargs mangling，调用方 ?LogMessage@@YAPAU_iobuf@@PADZZ 2 refs 未解析。修法：emit_cpp.generate_free_funcs_cpp 新增 _va_def_fix（annotation_view.varargs_index 按名/址查 varargs，对定义签名补 ...）；tests/test_varargs_followup.py 13 passed；loop24 该符号消失。",
+    "evidence_refs": [
+      "data/annotations/functions.json#0x0053d030",
+      "pipeline/gen/stages/emit_cpp.py",
+      "pal3/src/free_functions.cpp"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-17",
+    "resolved": {
+      "date": "2026-12-17",
+      "verdict": "resolved",
+      "note": "loop24 验证：S2 231/231 · 总错误 0 · L1 569 · link declared_undefined 213→209 (-4) / 总 225→221"
+    }
+  },
+  {
+    "id": "ev_0132",
+    "subject": "UI3DCtrl::SetRotate 0x43a0e0 归属",
+    "claim": "0x43a0e0 体 mov eax,[esp+4]; mov [ecx+0xf8],eax; ret 4 = thiscall void(float) 写 UI3DCtrl::m_rotate@0xf8；调用点 0x47f86e (ProcessTree parent+154648) 与 0x4adabd/0x4adae2 (SwordUI::Update &this->m_Sword = UI3DCtrl@0x2b774)，同址对象另有 0x43a070 写 0xe8/读 0x124 与 0x439850 读 0x124，与 UI3DCtrl 字段 (0xe8 m_orthosize, 0xf4 m_speed, 0xf8 m_rotate, 0x124 m_camera) 吻合；旧名 UIPushButton_SetParam（IDA 误名）删 functions.json + plan exclude，改为 UI3DCtrl.json methods 0x0043a0e0 SetRotate thiscall void(float nRotate)。loop24 该符号消失。",
+    "evidence_refs": [
+      "asm/pal3/decomp/UI3DCtrl_SetRotate_0043a0e0.json",
+      "data/annotations/structs/UI3DCtrl.json#0x0043a0e0",
+      "objdump 0x43a0e0/0x47f86e/0x4adabd"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-17",
+    "resolved": {
+      "date": "2026-12-17",
+      "verdict": "resolved",
+      "note": "loop24 验证：S2 231/231 · 总错误 0 · L1 569 · link declared_undefined 213→209 (-4) / 总 225→221"
+    }
+  },
+  {
+    "id": "ev_0133",
+    "subject": "ResetGameState 0x407790 + 配套 globals（0x41eee0 等）",
+    "claim": "0x407790 (689B) 体为全局重置（GetSaveDataManager/ClearAllActions、SceneMapPlayer::ClearName×4、UIGameFrm::SetMode(0)、PAL3::FullInit、PalScript::ReLoadScript、ScreenEffectMgr::DrainQueue、gbBinkVideo::StopAllAudio、memset(g_pCBSystem->m_Player)、g_fGameTimer=0 等），调用点 Actor::DoSceneTransition 0x537a90 与 0x44db70；原 plan external_exclusions 误判 crt_init；函数名 ResetGameState；体调 0x41eee0 旧名 ___setargv 实为 mov ds:0x58b230,1; ret（g_nCameraUpdateCount=1）→ 正名 ResetCameraUpdateCount，同时删两处 external_exclusions。配套 globals：0xd8b628/0xd8b7b0 = g_ScriptSystemData.m_mapPlayer[2]/[3] 视图 g_ScriptMapPlayer2/3 (SceneMapPlayer, evidence_level A 以过 phantom 过滤)、0xdba2d1 g_aEffSParticleSysTableEnd char[1375]，以及 ResetGameState 体引用的 24 个 IDA 自动名数据项（byte_D92794..9A、dword_D9278C..D9286C、dword_DB9FB0..DB9FCC、unk_D927AC/D92B91，类型按 _prefix_type）。loop24: S2 231/231, 错误 0, L1 568→569, declared_undefined 213→209 (sub_407790 2 refs + gbLoadLightFile/LogMessage/UIPushButton_SetParam 各 2 refs 消失)。",
+    "evidence_refs": [
+      "asm/pal3/decomp/ResetGameState_00407790.json",
+      "data/annotations/functions.json#0x00407790",
+      "data/annotations/functions.json#0x0041eee0",
+      "data/annotations/globals.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-17",
+    "resolved": {
+      "date": "2026-12-17",
+      "verdict": "resolved",
+      "note": "loop24 验证：S2 231/231 · 总错误 0 · L1 569 · link declared_undefined 213→209 (-4) / 总 225→221"
+    }
   }
 ]

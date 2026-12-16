@@ -343,6 +343,24 @@
    "flags": [
     "dtor"
    ]
+  },
+  "0x0043a0e0": {
+   "name": "SetRotate",
+   "name_source": "二进制体+调用点取证 2026-12-17",
+   "evidence_level": "verified",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "float",
+      "name": "nRotate"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "name_note": "thiscall 单栈参 setter：0x43a0e0 体 `mov eax,[esp+4]; mov [ecx+0xf8],eax; ret 4`（0x43a0e6=ret 4）写 float 字段 m_rotate@0xf8；调用点 0x47f86e (ProcessTree, parent+154648)/0x4adabd,0x4adae2 (SwordUI::Update, &this->m_Sword=UI3DCtrl@0x2b774) 均传 float 位型(0x41c80000=25.0f / 25.5f)。旧名 UIPushButton_SetParam 为 IDA 时代误名(归属已裁误); 改名 SetRotate（m_rotate 直接 setter）。同址对象布局实证：0xe8 m_orthosize/0xf8 m_rotate/0x124 m_camera 与 UI3DCtrl.json 一致。"
   }
  },
  "vtables": [

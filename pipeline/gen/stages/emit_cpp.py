@@ -1328,6 +1328,36 @@ def generate_free_funcs_cpp(funcs, atexit_aliases=None):
             return True
         return _k in _fn_decl_only
     funcs = [f for f in funcs if not _is_skipped(f)]
+    # [varargs-defn 2026-12-17] functions.json sig_model.varargs=true 的自由函数：头里
+    # 已补 `...`(_add_varargs)，但 cpp 定义形取自 decomp 文本（Hex-Rays 不带 `...`），
+    # 定义 mangle 成非 varargs 版而调用方按 `...ZZ` 引用 ⇒ LNK2001（LogMessage 0x53d030
+    # 实证）。这里对定义签名同样补 `...`（与声明同源 annotation_view.varargs_index）。
+    try:
+        import annotation_view as _av_va
+        _va_def_names, _va_def_addrs, _va_def_cm = _av_va.varargs_index(store=store)
+        _va_def_addrs = {str(x).lower() for x in _va_def_addrs}
+    except Exception:
+        _va_def_names, _va_def_addrs = set(), set()
+    def _va_def_fix(_code, _nm, _addr):
+        _nm0 = str(_nm or '').split('(')[0]
+        try:
+            _a0 = ('%x' % int(str(_addr or '0'), 0))
+        except (ValueError, TypeError):
+            _a0 = str(_addr or '').lower().replace('0x', '')
+        if _nm0 not in _va_def_names and _a0 not in _va_def_addrs:
+            return _code
+        if '...' in _code.split('{', 1)[0]:
+            return _code
+        import re as _re_va
+        _m = _re_va.search(r'(\b' + _re_va.escape(_nm0) + r'\s*\()([^()]*)(\))', _code)
+        if not _m:
+            return _code
+        _inner = _m.group(2).strip()
+        if _inner in ('', 'void'):
+            _inner = '...'
+        else:
+            _inner += ', ...'
+        return _code[:_m.start(2)] + _inner + _code[_m.end(2):]
     for f in funcs:
         ctx = make_context('', f['name'], sig=f.get('sig', ''), is_free=True,
                            stub_registry=_stub_reg)
@@ -1340,6 +1370,7 @@ def generate_free_funcs_cpp(funcs, atexit_aliases=None):
         code = _atexit_member_ref_rewrite(code)          # [atexit虚成员引用修正 2026-11-17]
         code = _apply_template_callform(code)            # [模板形直呼 2026-11-24·用户裁定]
         code = _inject_function_statics(code, f['addr'])  # [#661] 函数内 static
+        code = _va_def_fix(code, f.get('name'), f.get('addr'))
         transformed.append((f['addr'], code))
 
     # Forward declarations

@@ -12,6 +12,8 @@
 
 #include "pal3_types.h"
 
+class gbVisNode;
+
 // 42 methods
 class gbCamera {
 public:
@@ -1375,6 +1377,6 @@ public:
 };
 
 // Free functions (non-member exports)
-void * __cdecl gbLoadLightFile(const char *szFilename);
+gbVisNode * __cdecl gbLoadLightFile(const char *szFilename);
 
 #endif // GBENGINE_API_H

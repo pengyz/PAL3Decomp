@@ -202,7 +202,7 @@ int UIRenderQuad(...);
 void UIQuadManager_Reset();
 
 // gbengine imports used across many files
-void * __cdecl gbLoadLightFile(const char *szFilename);
+gbVisNode * __cdecl gbLoadLightFile(const char *szFilename); // [2026-12-17] 返回型修正: PE 导入名 ?gbLoadLightFile@@YAPAVgbVisNode@@PBD@Z (0x56a318) 为 gbVisNode*
 // [T10] 形参实证：PAL3::InitGFX@0x404FF0 调用点 `0x40500e push 0xbfd6c8` 后 
 // `0x405013 call [0x56a1fc]`（gbengine 导入）——0xbfd6c8 = &g_DrvInfo（globals.json
 // 结构体全局，含 display/window 参数）⇒ 实参是结构体指针，`int mode` 为占位误标。 

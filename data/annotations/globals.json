@@ -15168,5 +15168,196 @@
   "name": "aUiCombatContro_33",
   "source": "L-EVID 2026-12-16: PE 字节直读 VA 0x005df204 = \"ui\\combat\\control\\back.tga\" (NUL 终止, 27B); #723 补漏: decomp aUiCombatContro_33 (CCBUICtrl::CreateImbibeNimbus 0x5194db, 经 0x5703a4); PE 字节直读 26B+NUL; globals.json 原缺该条 → extern 无定义",
   "type": "char[27]"
+ },
+ "0x00d8b628": {
+  "category": "game_state",
+  "name": "g_ScriptMapPlayer2",
+  "name_note": "A: 0xd8b628 = g_ScriptSystemData(0xd8b318)+0x310 = m_mapPlayer[2]（SceneMapPlayer[4]@0，SceneMapPlayer binary_size 392=0x188）；IDB 自动名 unk_D8B628/类型 SceneMapPlayer；Hex-Rays 在 ResetGameState 0x4079xx 把该址渲染成 &unk_D8B628 并传 SceneMapPlayer::ClearName。语义名视图别名 2026-12-17",
+  "source": "[batch 转正 2026-12-17] ResetGameState 0x407790 体 ClearName(&unk_D8B628) 致 C2065；地址/类型取证：ida_typeinf ScriptSystemData m_mapPlayer SceneMapPlayer[4]@0；0xd8b318+2*0x188=0xd8b628。",
+  "type": "SceneMapPlayer",
+  "evidence_level": "A"
+ },
+ "0x00d8b7b0": {
+  "category": "game_state",
+  "name": "g_ScriptMapPlayer3",
+  "name_note": "A: 0xd8b7b0 = g_ScriptSystemData(0xd8b318)+0x498 = m_mapPlayer[3]（SceneMapPlayer 392=0x188）；IDB 自动名 unk_D8B7B0/类型 SceneMapPlayer；Hex-Rays 在 ResetGameState 0x4079xx 渲染 &unk_D8B7B0 并传 SceneMapPlayer::ClearName。语义名视图别名 2026-12-17",
+  "source": "[batch 转正 2026-12-17] 同上；0xd8b318+3*0x188=0xd8b7b0。",
+  "type": "SceneMapPlayer",
+  "evidence_level": "A"
+ },
+ "0x00dba2d1": {
+  "category": "game_state",
+  "name": "g_aEffSParticleSysTableEnd",
+  "name_note": "A: 0xdba2d1 是 ResetGameState 0x4079bb 循环上界 `cmp eax,0xdba2d1; jl`；循环起点 0xd92b90、步长 0x328(808=targeEffSParticleSys binary_size 同形)、共 200 项：0xd92b90+200*0x328=0xdba2d1 ⇒ 表尾端标记；IDB 数据项 byte_DBA2D1 类型 char[1375]。语义名 2026-12-17",
+  "source": "[batch 转正 2026-12-17] ResetGameState 0x407790 体 `while((int)v8 < (int)byte_DBA2D1)` 引用未声明全局 → 补 globals 条目。类型取 IDB char[1375]。",
+  "type": "char[1375]"
+ },
+ "0x00d92794": {
+  "name": "byte_D92794",
+  "type": "unsigned char",
+  "evidence_level": "A",
+  "category": "game_state",
+  "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
+ },
+ "0x00d92795": {
+  "name": "byte_D92795",
+  "type": "unsigned char",
+  "evidence_level": "A",
+  "category": "game_state",
+  "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
+ },
+ "0x00d92796": {
+  "name": "byte_D92796",
+  "type": "unsigned char",
+  "evidence_level": "A",
+  "category": "game_state",
+  "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
+ },
+ "0x00d92797": {
+  "name": "byte_D92797",
+  "type": "unsigned char",
+  "evidence_level": "A",
+  "category": "game_state",
+  "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
+ },
+ "0x00d92798": {
+  "name": "byte_D92798",
+  "type": "unsigned char",
+  "evidence_level": "A",
+  "category": "game_state",
+  "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
+ },
+ "0x00d92799": {
+  "name": "byte_D92799",
+  "type": "unsigned char",
+  "evidence_level": "A",
+  "category": "game_state",
+  "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
+ },
+ "0x00d9279a": {
+  "name": "byte_D9279A",
+  "type": "unsigned char",
+  "evidence_level": "A",
+  "category": "game_state",
+  "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
+ },
+ "0x00d9278c": {
+  "name": "dword_D9278C",
+  "type": "int",
+  "evidence_level": "A",
+  "category": "game_state",
+  "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
+ },
+ "0x00d92790": {
+  "name": "dword_D92790",
+  "type": "int",
+  "evidence_level": "A",
+  "category": "game_state",
+  "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
+ },
+ "0x00d9279c": {
+  "name": "dword_D9279C",
+  "type": "int",
+  "evidence_level": "A",
+  "category": "game_state",
+  "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
+ },
+ "0x00d927a0": {
+  "name": "dword_D927A0",
+  "type": "int",
+  "evidence_level": "A",
+  "category": "game_state",
+  "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
+ },
+ "0x00d927a4": {
+  "name": "dword_D927A4",
+  "type": "int",
+  "evidence_level": "A",
+  "category": "game_state",
+  "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
+ },
+ "0x00d927a8": {
+  "name": "dword_D927A8",
+  "type": "int",
+  "evidence_level": "A",
+  "category": "game_state",
+  "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
+ },
+ "0x00d9286c": {
+  "name": "dword_D9286C",
+  "type": "int",
+  "evidence_level": "A",
+  "category": "game_state",
+  "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
+ },
+ "0x00db9fb0": {
+  "name": "dword_DB9FB0",
+  "type": "int",
+  "evidence_level": "A",
+  "category": "game_state",
+  "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
+ },
+ "0x00db9fb4": {
+  "name": "dword_DB9FB4",
+  "type": "int",
+  "evidence_level": "A",
+  "category": "game_state",
+  "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
+ },
+ "0x00db9fb8": {
+  "name": "dword_DB9FB8",
+  "type": "int",
+  "evidence_level": "A",
+  "category": "game_state",
+  "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
+ },
+ "0x00db9fbc": {
+  "name": "dword_DB9FBC",
+  "type": "int",
+  "evidence_level": "A",
+  "category": "game_state",
+  "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
+ },
+ "0x00db9fc0": {
+  "name": "dword_DB9FC0",
+  "type": "int",
+  "evidence_level": "A",
+  "category": "game_state",
+  "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
+ },
+ "0x00db9fc4": {
+  "name": "dword_DB9FC4",
+  "type": "int",
+  "evidence_level": "A",
+  "category": "game_state",
+  "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
+ },
+ "0x00db9fc8": {
+  "name": "dword_DB9FC8",
+  "type": "int",
+  "evidence_level": "A",
+  "category": "game_state",
+  "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
+ },
+ "0x00db9fcc": {
+  "name": "dword_DB9FCC",
+  "type": "int",
+  "evidence_level": "A",
+  "category": "game_state",
+  "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
+ },
+ "0x00d927ac": {
+  "name": "unk_D927AC",
+  "type": "int",
+  "evidence_level": "A",
+  "category": "game_state",
+  "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
+ },
+ "0x00d92b91": {
+  "name": "unk_D92B91",
+  "type": "int",
+  "evidence_level": "A",
+  "category": "game_state",
+  "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
  }
 }

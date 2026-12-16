@@ -1748,7 +1748,7 @@ _EXTERNAL_FUNC_RET = {
     'BinkOpenMiles': 'void *',
     'BinkOpenDirectSound': 'void *',
     'BinkSetSoundSystem': 'int',
-    'gbLoadLightFile': 'void *',
+    'gbLoadLightFile': 'gbVisNode *',
     'UIRenderQuad': 'int',
 }
 

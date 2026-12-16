@@ -3765,23 +3765,7 @@
   "name_source": "IDA语义分析 2026-11-01 批13",
   "name_note": "状态初始化（offset 0/36/40/44/48 设值）"
  },
- "0x0043a0e0": {
-  "name": "UIPushButton_SetParam",
-  "source": " | [声明收编 20261123] skip(misattributed in struct, removed)+本条=声明收编形(批12合法共存): 语料2调用站(SystemUI::Update/ProcessTree)单值实参形(0x41CC0000=float位模式25.5)+skip自带sig int __cdecl(int)——调用ABI=cdecl值传递自洽; 命名UIPushButton_SetParam=IDA时代名(归属已裁误, 名暂留待真名)",
-  "sig_model": {
-   "return": "int",
-   "cc": "cdecl",
-   "params": [
-    {
-     "type": "int",
-     "name": "nVal"
-    }
-   ],
-   "varargs": false,
-   "pending": false
-  }
- },
- "0x00408850": {
+  "0x00408850": {
   "name": "ResetPlayerAtts",
   "evidence_level": "unverified",
   "sig_model": {
@@ -4245,5 +4229,33 @@
   "varargs": false,
   "pending": false
  }
-}
+},
+ "0x00407790": {
+  "name": "ResetGameState",
+  "name_source": "二进制体+调用点取证 2026-12-17（idalib decompile 0x407790）",
+  "evidence_level": "verified",
+  "name_note": "cdecl 无参 int 函数（体不读 ecx，ret 无 imm）：GetSaveDataManager→ClearAllActions、重置 g_nPartyRoles/qmemcpy、SceneMapPlayer::ClearName×4、UIGameFrm::SetMode(0)、PAL3::FullInit、PalScript::ReLoadScript、一批全局状态归零（g_nRoleParam/g_nActorState/g_nRoleState/g_nSwordTransitionMode/g_nPrevActiveRoleIndex/g_nUpdateInterval=35…）、ScreenEffectMgr::DrainQueue、gbBinkVideo::StopAllAudio、memset(g_pCBSystem->m_Player,0,…)、g_fGameTimer=0；调用点 Actor::DoSceneTransition 0x537a90（读存档前）与 0x44db70（StopAllSounds，g_nSceneState=2/PalScriptMgr::Destroy/UIGameFrm::Load/GRPinput::Reset 前）。旧 plan 把它当 crt_init 排除（误判：体引用 g_gamefrm/g_pCBSystem 等游戏全局）→ 删 exclude 行并转正。本轮配套补 3 条 globals 视图 (0xd8b628/0xd8b7b0/0xdba2d1) 与 0x41eee0 ResetCameraUpdateCount。",
+  "source": "[batch 转正 2026-12-17] external_exclusions.json 0x00407790 (reason crt_init) 误判游戏逻辑→删行+functions.json 命名 ResetGameState（cdecl int()）。",
+  "sig_model": {
+   "return": "int",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x0041eee0": {
+  "name": "ResetCameraUpdateCount",
+  "name_source": "二进制体+调用点取证 2026-12-17",
+  "evidence_level": "verified",
+  "name_note": "体 11B `mov DWORD PTR ds:0x58b230,1; ret`（0x41eee0-0x41eeea）⇒ 无参 cdecl void，写 g_nCameraUpdateCount=1（该计数器消费点 CameraCtrl.cpp:674/1169/1171-1172、UIListBox.cpp:1474/1484-1485、free_functions.cpp:2487、RoleSystem.cpp:4514）；唯一调用点 ResetGameState 0x407a08（附 decomp `__setargv()`，因 IDB 旧名 ___setargv 是 CRT 误分类）。",
+  "source": "[batch 转正 2026-12-17] external_exclusions.json 0x0041eee0 (reason crt_init) 误判→删行+functions.json 命名 ResetCameraUpdateCount（cdecl void()）。",
+  "sig_model": {
+   "return": "void",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ }
 }
