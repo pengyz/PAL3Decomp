@@ -2168,16 +2168,12 @@
           {
             "type": "int",
             "name": "nRoleIndex"
-          },
-          {
-            "type": "int",
-            "name": "nFlag"
           }
         ],
         "varargs": false,
         "pending": false
       },
-      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetMoveSpeed): "
+      "sig_note": "2026-12-16 二进制定谳: 0x412230 体仅 ret 8(0x4122bd) + 全部调用点 push 2 dword(0x40e221/0x40e223/0x411edd/0x416494/0x416496 等) ⇒ 真栈参=2；旧注解多 1 参 nFlag 使 Hex-Rays 对 caller 0x416490 反编译返回 None ⇒ SetTargetRotation 无定义(5 refs)。idalib 实验: IDB 副本把 0x412230 函数型改为 2 参后 0x416490 反编译成功(ev_0125)。"
     },
     "0x00418130": {
       "name": "GetMoveState",

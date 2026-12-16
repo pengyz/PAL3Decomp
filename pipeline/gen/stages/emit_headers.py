@@ -3786,6 +3786,20 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
             # [推断退役 2026-11-17 用户裁定] 发射唯一决策源=flags; 名字形态降级为
             #   检测器——名形命中而flags缺失=注解数据bug, assert显形(兜底逻辑→assert)
             if str(_slot_addr_hex).lower() in _flags_dtor_addrs:
+                # 2026-12-16 PSWO：槽0 0x44ab40 名 ~UICaption（flags dtor）是派生类
+                #   dtor 的 adjustor thunk（sub ecx,0x44; jmp 0x44a7d0），不是本类
+                #   析构声明；本类 methods 该址条目只有 decomp 名 sub_44AB40
+                #   （PalScriptWaitObj_sub_44AB40_0044ab40.json），不是 ~Cls。
+                #   因此判据=槽名与 methods 名都不是本类 dtor（~Cls）⇒ 外来 dtor
+                #   槽，发 inline 空体占槽位（保持槽序与 slot 注释号）。
+                #   对照 CameraCtrl 槽0 名 ~GameObject 但 methods 有 0x41cba0
+                #   ~CameraCtrl（~Cls）⇒ 走正常声明。
+                if (str(_nm or '').startswith('~') and str(_nm or '') != '~' + cls_name
+                        and str((_m0 or {}).get('name') or '') != '~' + cls_name):
+                    if not has_dtor_decl:
+                        lines.append("    virtual ~%s() {}" % cls_name)
+                        has_dtor_decl = True
+                    continue
                 # [一类一析构声明 2026-11-17] ??1真析构+??_G删除析构都是独立函数但
                 #   源码级只声明一次——删除析构是编译器产物不入源(源模型)。第二个
                 #   dtor形地址跳过发射(非静默: 一类一析构是C++结构真相)。

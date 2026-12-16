@@ -1,14 +1,17 @@
 {
  "baseline": [
   "same_addr:0x44E980:OnVisible|Update",
-  "same_addr:0x4BEF50:_UIWnd|~UIWnd"
+  "same_addr:0x4BEF50:_UIWnd|~UIWnd",
+  "same_addr:0x44AB00:GetType|GetType",
+  "same_addr:0x4AF760:UpdateFrame|UpdateFrame"
  ],
  "note_adjudicated": [
   "20261116 same_addr:0x442420 HideAll×3 = UIWnd系四类HideAll的ICF折叠载体(slot3位+RET 0+体同构; 裁决账multi_claim_ledger 0x00442420)",
   "20261116 batch5: 0x43D7A0=slot6 OnMessage折叠×3(ForwardOnMessage正名后); 0x44E980=跨位合法折叠(UIEmote双继承第二表+scScriptInstance), 台账0x0044e980",
   "20261116: 0x43DE40=UIWnd系slot3 HideAll大折叠载体×20表(体=释放临时资源), 台账0x0043de40",
   "20261116: 0x524970=slot1 Render位thunk折叠×6表(转发CCBControlWindow::Render), 台账",
-  "20261117: 0x4C0650=CEff族slot1 Create位折叠(AllocActionArray链律改名后); 0x519360=CCBUI删除式dtor(ShowLineupWindow误名→~CCBUI破案)"
+  "20261117: 0x4C0650=CEff族slot1 Create位折叠(AllocActionArray链律改名后); 0x519360=CCBUI删除式dtor(ShowLineupWindow误名→~CCBUI破案)",
+  "20261216: 0x44AB00=GetType 折叠载体(PSWO+UIEmote, function_identity owners 双证 slot_verified=true); 0x4AF760=UpdateFrame 折叠载体(PSWO+Role+CEff族, owners 多证) — 本批解除 declaration_only exclude 后由 cxx_gate 同址门（原经 plan declaration_only 豁免）重新暴露，属合法 ICF 折叠（ev_0126）"
  ],
  "_pruned_20261122": "摘除 89 个已消解键(基线修剪——门禁自身已验证每键不再复现; 不盲 --bootstrap)"
 }

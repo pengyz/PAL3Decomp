@@ -18,23 +18,23 @@
   "/Gd"
  ],
  "stats": {
-  "symbols": 3920,
-  "matched": 3508,
-  "unmatched": 671,
+  "symbols": 3929,
+  "matched": 3510,
+  "unmatched": 678,
   "match_L1": 568,
   "match_L1_semantic": 35,
-  "partial": 2699,
+  "partial": 2702,
   "oob": 0,
   "compile_skip": 2,
   "oob_text_end": 0,
   "oob_file_end": 0,
-  "unresolved_synth": 241,
-  "reloc_total": 37949,
-  "reloc_ok": 7015,
+  "unresolved_synth": 240,
+  "reloc_total": 37954,
+  "reloc_ok": 7022,
   "reloc_mismatch": 0,
-  "reloc_unresolved": 30934,
-  "rsite_total": 37949,
-  "rsite_unaligned": 36789,
+  "reloc_unresolved": 30932,
+  "rsite_total": 37954,
+  "rsite_unaligned": 36794,
   "l1_bytes": 22589,
   "l1_hidden_reloc_bytes": 3258,
   "l1_reloc_covered_bytes": 4640,
@@ -10254,7 +10254,7 @@
    "name": "ScreenEffectMgr::~ScreenEffectMgr(void)",
    "va": "0x004be080",
    "status": "partial",
-   "match_pct": 27.4,
+   "match_pct": 28.8,
    "size": 281
   },
   {
@@ -13062,7 +13062,7 @@
    "name": "ChoseCompose::~ChoseCompose(void)",
    "va": "0x00454aa0",
    "status": "partial",
-   "match_pct": 24.3,
+   "match_pct": 30.8,
    "size": 247
   },
   {
@@ -14507,12 +14507,30 @@
   },
   {
    "file": "pal3/src/Misc/PalScriptWaitObj.cpp",
+   "symbol": "?GetType@PalScriptWaitObj@@UAEXXZ",
+   "name": "PalScriptWaitObj::GetType(void)",
+   "va": "0x0044ab00",
+   "status": "partial",
+   "match_pct": 0.0,
+   "size": 4
+  },
+  {
+   "file": "pal3/src/Misc/PalScriptWaitObj.cpp",
    "symbol": "?ReleaseObject@PalScriptWaitObj@@QAEDPAD@Z",
    "name": "PalScriptWaitObj::ReleaseObject(char *)",
    "va": "0x004a68d0",
    "status": "partial",
    "match_pct": 74.1,
    "size": 81
+  },
+  {
+   "file": "pal3/src/Misc/PalScriptWaitObj.cpp",
+   "symbol": "?UpdateFrame@PalScriptWaitObj@@UAEXXZ",
+   "name": "PalScriptWaitObj::UpdateFrame(void)",
+   "va": "0x004af760",
+   "status": "partial",
+   "match_pct": 0.0,
+   "size": 3
   },
   {
    "file": "pal3/src/Misc/PalScriptWaitTimer.cpp",
@@ -17328,7 +17346,7 @@
    "name": "UICaption::~UICaption(void)",
    "va": "0x0043a810",
    "status": "partial",
-   "match_pct": 50.0,
+   "match_pct": 46.7,
    "size": 92
   },
   {
@@ -22935,13 +22953,13 @@
    "name": "RoleSystem::ApplyMoveStep(double,int,float,char)",
    "va": "0x00411e00",
    "status": "partial",
-   "match_pct": 12.0,
+   "match_pct": 12.3,
    "size": 342
   },
   {
    "file": "pal3/src/Role/RoleSystem.cpp",
-   "symbol": "?SetMoveSpeed@RoleSystem@@QAEXMHH@Z",
-   "name": "RoleSystem::SetMoveSpeed(float,int,int)",
+   "symbol": "?SetMoveSpeed@RoleSystem@@QAEXMH@Z",
+   "name": "RoleSystem::SetMoveSpeed(float,int)",
    "va": "0x00412230",
    "status": "partial",
    "match_pct": 20.1,
@@ -23115,7 +23133,7 @@
    "name": "RoleSystem::PathFollowUpdate(void)",
    "va": "0x00413cd0",
    "status": "partial",
-   "match_pct": 18.1,
+   "match_pct": 17.8,
    "size": 1372
   },
   {
@@ -23223,8 +23241,17 @@
    "name": "RoleSystem::CalcTileDistance(int,int)",
    "va": "0x004163b0",
    "status": "partial",
-   "match_pct": 29.6,
+   "match_pct": 19.9,
    "size": 216
+  },
+  {
+   "file": "pal3/src/Role/RoleSystem.cpp",
+   "symbol": "?SetTargetRotation@RoleSystem@@QAEXPAUgbVec3D@@@Z",
+   "name": "RoleSystem::SetTargetRotation(gbVec3D *)",
+   "va": "0x00416490",
+   "status": "partial",
+   "match_pct": 15.6,
+   "size": 77
   },
   {
    "file": "pal3/src/Role/RoleSystem.cpp",
@@ -23610,7 +23637,7 @@
    "name": "RoleSystem::ApproachTarget(int)",
    "va": "0x0041b6c0",
    "status": "partial",
-   "match_pct": 17.2,
+   "match_pct": 14.4,
    "size": 812
   },
   {
@@ -27237,7 +27264,7 @@
    "name": "PalScriptMgr::SaveExecutionState(void)",
    "va": "0x0042afa0",
    "status": "partial",
-   "match_pct": 19.4,
+   "match_pct": 19.8,
    "size": 567
   },
   {
@@ -27435,7 +27462,7 @@
    "name": "PalScriptMgr::ExecuteFrame(float)",
    "va": "0x0042f460",
    "status": "partial",
-   "match_pct": 22.0,
+   "match_pct": 24.2,
    "size": 1681
   },
   {
@@ -27696,7 +27723,7 @@
    "name": "ScriptSystem::UpdateTimers(float)",
    "va": "0x00411f60",
    "status": "partial",
-   "match_pct": 18.2,
+   "match_pct": 18.4,
    "size": 685
   },
   {

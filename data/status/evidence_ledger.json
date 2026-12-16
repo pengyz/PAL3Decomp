@@ -1964,5 +1964,44 @@
       "verdict": "resolved",
       "note": "loop14 读数: apply/export/codegen/probe/match 全 rc=0；S2 231/231、总错误 0、L1 568；link declared_undefined 247→223（-24，总 235），aWa*/aWd*/aWe*/aUiCombat* 24 个符号全部消失；literal_pool 9 条 aUiCombat*（live 引用未被内联）迁回 globals.json"
     }
+  },
+  {
+    "id": "ev_0125",
+    "subject": "RoleSystem::SetMoveSpeed 0x412230 ABI 2 参 + 0x416490 decompile None 根因",
+    "claim": "0x412230 体唯一 ret 8(0x4122bd) 且全部调用点 push 2 dword ⇒ 真栈参 2；原 sig_model 3 参(nFlag 多余) 使 Hex-Rays 对 caller 0x416490 SetTargetRotation 反编译 None 致 5 refs 未定义。idalib 复核: 0x412230 函数型改 2 参后 0x416490 decompile 成功。",
+    "evidence_refs": [
+      "asm/pal3/objdump 0x412230-0x4122c0",
+      "asm/pal3/objdump 0x416490-0x4164dd",
+      "pipeline/ida/_logs/pal3_export_only_log.txt:SKIP 0x00416490",
+      "data/annotations/structs/RoleSystem.json#0x00412230"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-16",
+    "resolved": {
+      "date": "2026-12-16",
+      "verdict": "resolved",
+      "note": "loop18 (2026-12-16 22:33, /tmp/loop18.log): apply/export/codegen/probe/match 全 rc=0; S2 231/231, 总错误 0, L1 568; RoleSystem::SetTargetRotation(0x416490) 生成 RoleSystem.cpp:3793 定义并消失于 unresolved (declared 220→219 前 loop17 已 -3: 220 含 PSWO GetType/UpdateFrame 已解) — ev_0125 修后 0x416490 反编译成功"
+    }
+  },
+  {
+    "id": "ev_0126",
+    "subject": "PalScriptWaitObj 三符号（GetType 0x44ab00 / UpdateFrame 0x4af760 / ~PSWO）修法",
+    "claim": "0x44ab00/0x4af760 的 decompile_plan declaration_only exclude 行已删（export 将反编译得空体定义）；~PSWO 无独立二进制体（UICaption dtor 0x44a7f0 内联、无 call），真实槽0 0x44ab40 是 ~UICaption adjustor thunk（sub ecx,0x44; jmp 0x44a7d0）⇒ header 改为 inline 虚析构注入：emit_headers.py 槽循环遇外来 dtor 槽（名~X 且 X!=cls，全库仅 PalScriptWaitObj 0x56afa4 槽0 ~UICaption 与 UIScene 0x56acd8 槽0 ~UIWnd；UIScene 已有自身 dtor 声明故不受影响）时发 virtual ~Cls() {} 空体占槽（保持槽序与 slot 注释号），不再发 virtual ~Cls(); 未定义声明。PSWO.json 不加 known_members 0x0 __vftable vfptr_slot（loop15 实测：加该成员后 apply 写入 IDB vptr 结构，Hex-Rays 扩散出 vtbl_0056afa4 类型/this->__vftable/__vftable 成员访问，致 4 单元 19 编译错误 S2 227/231，已撤回——教训：vftable IDB 成员会污染全部引用方 decomp）。",
+    "evidence_refs": [
+      "asm/pal3/objdump 0x44ab00/0x4af760/0x44ab40/0x44a7d0/0x44a790/0x44a7f0",
+      "pipeline/gen/stages/emit_headers.py#槽循环dtor分支(外来dtor槽→inline析构)",
+      "data/status/link_census.json (??1PSWO/?GetType@PSWO/?UpdateFrame@PSWO 各5refs)",
+      "data/annotations/decompile_plan/entity_decisions.json (0x44ab00/0x4af760 行已删)",
+      "pipeline/ida/_logs/pal3_export_only_log.txt"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-16",
+    "resolved": {
+      "date": "2026-12-16",
+      "verdict": "resolved",
+      "note": "loop18 (/tmp/loop18.log): S2 231/231 错误 0 L1 568, buckets declared_undefined 220→219, ??1PalScriptWaitObj@@UAE@XZ (refs=5) 从 unresolved 消失; PSWO GetType/UpdateFrame 已于 loop17 解; 方案: 删 plan 两 declaration_only 行 + emit_headers 外来 dtor 槽 inline 空体析构 + 撤回 vfptr_slot known_member(loop15 教训: __vftable 成员致 4 单元 19 错)"
+    }
   }
 ]
