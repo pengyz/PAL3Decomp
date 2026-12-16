@@ -1597,3 +1597,4 @@
 | `::sub_517650` | inline | `UIPushButton` | 16 | self_arg_mismatch | `(*(void (**)(UIPushButton *, int, int *, UIPushButton **))(*(_DWORD *)&v3->UIWnd + 16))(v3, 1, &v9, _this)` |
 | `::sub_51B810` | inline | `int` | 20 | non_class_hint | `(*(void (**)(int, int))(*(_DWORD *)v2 + 20))(v2, 1)` |
 | `::sub_51B810` | inline | `_DWORD` | 20 | non_class_hint | `(*(void (**)(_DWORD, int))(*(_DWORD *)*v3 + 20))(*v3, 1)` |
+| `CCBMagicWindow::CreateButton` | inline | `UIWnd` | 16 | no_idb_vtbl_struct | `(*(void (**)(UIWnd *, int, int *, CCBMagicWindow *))(*(_DWORD *)*v7 + 16))( *v7, g_nWindowPropIDs[8], ppButton, this)` |

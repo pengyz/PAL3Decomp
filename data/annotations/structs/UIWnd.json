@@ -231,7 +231,16 @@
       "sig_model": {
         "return": "int",
         "cc": "thiscall",
-        "params": [],
+        "params": [
+          {
+            "type": "int",
+            "name": "x"
+          },
+          {
+            "type": "int",
+            "name": "y"
+          }
+        ],
         "varargs": false,
         "pending": false
       }
@@ -444,6 +453,42 @@
       "source": " | [成员迁移 20261123] 原functions.json自由条目名撞USER32 API。原始二进制调用点0x445BCB铁证: mov ecx,[esi+0x20](parent UIWnd)+push &child_rect+call——thiscall成员ABI真值; 体读this->+0x10/+0x14(=m_rect, ctor edi=esi+0x10互证)加到形参rect四边=父原点偏移语义; 迁移判据: functions.json自由条目(成员函数禁自由层schema语义)+调用点C2665(OffsetRect重载不匹配=API名撞车渲染) | [N17唯一所有者裁决 20261123] PalScript.json 2026-09-28认领=误归属(其证据面=形参&RECT类型非接收者身份; 接收者=UIWnd::Create m_pfather链+体读this->m_rect@+0x10=UIWnd ctor edi=esi+0x10互证; CCB*窗族调用点接收者=UIWnd基类子对象)——删认领保留UIWnd唯一所有者; 2026-09-28形参类型贡献收编: tagRECT*(体四边+0/+4/+8/+0xC=RECT布局)",
       "sig_model": {
         "return": "int *",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "tagRECT *",
+            "name": "pRect"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x00445db0": {
+      "name": "CenterWindow",
+      "name_source": "2026-12-16 体语义推导 + PDB 参考(PAL3A ?CenterWindow@UIWnd@@QAEXPAV1@@Z)：体头取栈参 UIWnd 指针（NULL 时取 g_DrvInfo 的宽/高 0xbfd6d0/0xbfd6d4 视为桌面），按 ((父宽-this宽)/2, (父高-this高)/2) 计算中心坐标 push y/x 调 0x445D20 MoveToAbsolute(this,x,y) ret 4；5 调用站(0x438dda/0x44f374/0x450c2f/0x451bce/0x451bd7) ecx=UIWnd 派生对象",
+      "evidence_level": "verified",
+      "source": " | [批次 20261216] 原 functions.json 自由条目 sub_445DB0(cdecl, int(void*)) 迁移为 UIWnd 方法：A级 disasm 0x445DB0..0x445E08 (mov 0x14(ecx)/0x1c(ecx)/0x10(ecx)/0x18(ecx) 读 this m_rect, 0xbfd6d0/0xbfd6d4 g_DrvInfo 宽高, 结尾 call 0x445D20 MoveToAbsolute; ret 4)；调用点 5 处：0x438dda、0x44f374、0x450c2f、0x451bce、0x451bd7（含 UIListBox::ResizeToContent 连调两次、UIGameFrm 等）",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "UIWnd *",
+            "name": "pTarget"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x00445fe0": {
+      "name": "GetWindowRect",
+      "name_source": "2026-12-16 体语义推导 + PDB 参考(PAL3A ?GetWindowRect@UIWnd@@QAE?AUtagRECT@@XZ, sret 形)：体 mov 0x4(%esp),eax; add $0x10,ecx; 把 this->m_rect(0x10,16B) 复制到 *pRect 并返回 pRect(ret 4) — 对应 PDB GetWindowRect 的隐藏返回指针形；12 调用站 ecx=UIWnd 派生对象",
+      "evidence_level": "verified",
+      "source": " | [批次 20261216] 原 functions.json 自由条目 sub_445FE0(cdecl, void*(void*)) 迁移为 UIWnd 方法：A级 disasm 0x445FE0..0x446001 (add $0x10,ecx; 4×mov (ecx)->(edx); mov 0xc(ecx),ecx; mov ecx,0xc(edx); ret 4; eax=arg)；调用点 21 处(0x43e2eb/0x441c29/0x44eab2/0x451282/0x451f78/0x451fc7/0x452339/0x4dc4c1/0x4de34e/0x4de45e/0x5189cd/0x519dd0/0x51a62e/0x51b962/0x51ba39/0x51bd29/0x51be14/0x51beff/0x51c43a/0x51c4c1/...) 均先设 ecx 为目标 UIWnd 派生控件(如 0x51ba39 mov 0x60(%ecx,%edx,4),%ecx)",
+      "sig_model": {
+        "return": "tagRECT *",
         "cc": "thiscall",
         "params": [
           {

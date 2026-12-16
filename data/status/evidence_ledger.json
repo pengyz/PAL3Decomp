@@ -1866,5 +1866,44 @@
       "verdict": "resolved",
       "note": "loop8 实测：HideAll_3DE40 自由符号消失（16 refs），declared_undefined 259→251；L1 565；S2 231/231、errors 0。"
     }
+  },
+  {
+    "id": "ev_0120",
+    "subject": "UIWnd_methods_20261216",
+    "claim": "0x445FE0=UIWnd::GetWindowRect(体: mov 0x4(%esp),eax; add $0x10,ecx; 把 this->m_rect(0x10,16B) 复制到 *arg; ret 4; eax=arg; 21 调用站先设 ecx=UIWnd 派生控件; PDB 有 ?GetWindowRect@UIWnd@@QAE?AUtagRECT@@XZ sret 形) ; 0x445DB0=UIWnd::CenterWindow(体: 取栈参 UIWnd 指针或 NULL->g_DrvInfo 0xbfd6d0/0xbfd6d4 宽高; 算 ((父宽-this宽)/2,(父高-this高)/2) push y/x; call 0x445D20 MoveToAbsolute; ret 4; 5 调用站; PDB 有 ?CenterWindow@UIWnd@@QAEXPAV1@@Z) ; 0x445D20 UIWnd::MoveToAbsolute 原 sig_model params=[] 缺 2 int 栈参: 体读 [esp+4]/[esp+8] 为 x/y 并调 this->HitTest(x-m_rect.left, y-m_rect.top), 调用点先 push 2 参; 修正 params 为 (int x,int y)",
+    "evidence_refs": [
+      "data/annotations/functions.json",
+      "data/annotations/structs/UIWnd.json",
+      "asm/pal3/decomp/sub_445FE0_00445fe0.json",
+      "asm/pal3/decomp/sub_445DB0_00445db0.json",
+      "original/PAL3A.pdb.xml"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-16",
+    "resolved": {
+      "date": "2026-12-16",
+      "verdict": "resolved",
+      "note": "loop10 实测：apply/export/codegen/probe/match 全 rc=0；S2 231/231、总错误 0、L1 565→567 (+2)；link 五桶 declared_undefined 251→249（总 263→261；?GetWindowRect@UIWnd 与 ?CenterWindow@UIWnd 消失）；MoveToAbsolute 2 参修复；globals.json 补 0x56fcd8 g_nStatePanelT 消除 CCBRoleState.cpp:3021 C2065/C2109"
+    }
+  },
+  {
+    "id": "ev_0121",
+    "subject": "0x0056FCD8_g_nStatePanelT",
+    "claim": "data/annotations/globals.json 缺 0x0056fcd8 g_nStatePanelT（int[4]={491,491,491,491}，与 0x570188 _dup 同值）。loop9 展开 UIWnd::MoveToAbsolute 2 参后该使用不再被死代码裁剪，CCBRoleState.cpp:3021 C2065/C2109；补条即可（原始 .data 直读+decomp data_refs+IDA ida_structs 名三方一致）",
+    "evidence_refs": [
+      "pal3/src/Combat/CCBRoleState.cpp:3021",
+      "asm/pal3/ida_structs.json",
+      "asm/pal3/decomp/CCBRoleState_SetupCombatLayoutvoid_004ec910.json",
+      "data/annotations/globals.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-16",
+    "resolved": {
+      "date": "2026-12-16",
+      "verdict": "resolved",
+      "note": "loop10 实测 S2 231/231、errors 0（CCBRoleState.cpp 编译通过）；globals.h:1423 生成 extern int g_nStatePanelT[4]"
+    }
   }
 ]

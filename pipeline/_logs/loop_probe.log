@@ -1,4 +1,4 @@
-S1 headers: 739/760 ok  (61s)
+S1 headers: 739/760 ok  (65s)
   FAIL pal3/src/Misc/DICOLORSET.h               C2371: 'DICOLORSET' : redefinition; different basic types
   FAIL pal3/src/Misc/DIDEVCAPS.h                C2011: 'DIDEVCAPS' : 'struct' type redefinition
   FAIL pal3/src/Misc/DIDEVICEINSTANCEA.h        C2011: 'DIDEVICEINSTANCEA' : 'struct' type redefinition
@@ -20,20 +20,19 @@ S1 headers: 739/760 ok  (61s)
   FAIL pal3/src/Misc/lconv.h                    C2011: 'lconv' : 'struct' type redefinition
   FAIL pal3/src/Misc/tagEffClass.h              C2440: '=' : cannot convert from 'int' to 'char [4]'
   FAIL pal3/src/Misc/unchar.h                   C2371: 'unchar' : redefinition; different basic types
-S2 cpp: 231/231 ok | own-fail 0 | imported-only 0  (24s)
+S2 cpp: 231/231 ok | own-fail 0 | imported-only 0  (25s)
 Top root-cause headers (files blocked):
 report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
-[#772] match_objs LRU 删除 01d85b1adec65396
-[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/4e98ac539406075d/manifest.json (970 units)
+[#772] match_objs LRU 删除 ef84170453313865
+[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/2b1d24d448ebfcc9/manifest.json (970 units)
 S2-passing units to link: 231
 compiled 231/231 objs (0 skipped)
 linking 231 objs ...
 
 === link census ===
-linker errors by code: {'LNK2001': 391, 'LNK2005': 1, 'LNK1120': 1}
-unresolved external symbols: 263 (referenced by 391 sites)
+linker errors by code: {'LNK2001': 375, 'LNK2005': 1, 'LNK1120': 1}
+unresolved external symbols: 261 (referenced by 375 sites)
    32x  ?_TI1_AV_Exception__@@3U_s__ThrowInfo@@A
-   12x  ?sub_445FE0@@YAPAXPAX@Z
    12x  ?DestroyEffect@CEffObj@@UAEXXZ
    10x  ?NullCallback@@YAXPAX@Z
     8x  ?sub_43DFC0@@YAPAVUIListBox@@PAV1@@Z
@@ -45,8 +44,9 @@ unresolved external symbols: 263 (referenced by 391 sites)
     5x  ?sub_43E120@@YAXPAVUIListBox@@@Z
     5x  ?SetTargetRotation@RoleSystem@@QAEXPAUgbVec3D@@@Z
     4x  (__imp_?Init@gbLightObj@@QAEXW4LIGHT_TYPE@@@Z)
-    4x  ?sub_445DB0@@YAHPAX@Z
     3x  ?sub_4CE5C0@@YAHZZ
+    3x  ??1RenderTarget3@@UAE@XZ
+    2x  ?aUiCombatPointe@@3PADA
 duplicate definitions: 0 symbols
 import-lib overrides (gbengine.dll, not ODR): 1 symbols
   [lib] ??1gbLightObj@@UAE@XZ
@@ -55,9 +55,9 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
 ================================================================================
 编译回归检测报告
 ================================================================================
-基线: 20261216_150522
-基线时间: 2026-12-16T15:05:22.270360
-检测时间: 2026-12-16T15:16:09.039234
+基线: 20261216_160154
+基线时间: 2026-12-16T16:01:54.207915
+检测时间: 2026-12-16T16:12:29.621882
 
 📊 摘要:
   总文件数: 991
@@ -68,7 +68,7 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
   持续失败: 21
 
 ✅ 未检测到回归。
-✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261216_151609.json
+✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261216_161229.json
    总文件数: 991
    成功: 970
    失败: 21
@@ -76,9 +76,8 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
 [Link] link-layer probe (LNK census, ratchet gate)...
 
 [Link] unresolved 五桶分类 (tools/link_unresolved_classify.py)...
-[Link] buckets: crt_boundary 2 | unit_not_linked 0 | declared_undefined 251 | signature_mismatch 0 | engine_sdk_boundary 10 = 263
+[Link] buckets: crt_boundary 2 | unit_not_linked 0 | declared_undefined 249 | signature_mismatch 0 | engine_sdk_boundary 10 = 261
 [Link] 真缺口（声明未定义）前 10 条：
-        -        sub_445FE0  (refs=12)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         CEffObj  DestroyEffect  (refs=12)  注解有条目、生成/链接无定义（codegen 漏发或声明未定义）
         -        NullCallback  (refs=10)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         -        sub_43DFC0  (refs=8)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
@@ -88,6 +87,7 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
         -        ??1PalScriptWaitObj@@UAE@XZ  (refs=5)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         -        sub_43E120  (refs=5)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         RoleSystem SetTargetRotation  (refs=5)  注解有条目、生成/链接无定义（codegen 漏发或声明未定义）
+        -        sub_4CE5C0  (refs=3)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
 
 [Regression] diff vs latest baseline:
 
