@@ -1946,5 +1946,23 @@
       "verdict": "resolved",
       "note": "loop13 实测: apply/export/codegen/probe/match 全 rc=0; S2 231/231、总错误 0、L1 568; link declared_undefined 248→247（总 259），?NullCallback@@YAXPAX@Z 10 refs 消失; free_functions.cpp:514 生成 void NullCallback(void *pData) 定义; 另 10 条前缀条目保持类方法发射（仅显式 free_symbol 标记免前缀）"
     }
+  },
+  {
+    "id": "ev_0124",
+    "subject": "globals_data_strings_batch_20261216",
+    "claim": "PE .rdata 直读 24 个未被注解的字符串/指针表地址（aWa012-015/aWd023-030/aWe020,033/aUiCombat* 9 条/aCbdataFlexcamD(0x5db7f8)/aUiCombatPointe/aUiCombatContro*）；0x5dba58 注解名 aCbdataFlexcamD 与 IDB 实况 aCbdataFlexcamD_0 漂移对齐；9 条 aUiCombat* 在 literal_pool 但 decomp 仍按符号引用（经 0x5703xx 指针表间接，未被 Hex-Rays 内联），从池迁回 globals（修 POOL-GLOBAL-MUTEX）",
+    "evidence_refs": [
+      "original/PAL3.exe@0x5db748..0x5db7ac,0x5dbf20..0x5dbf34,0x5db7d8,0x5db7f8,0x5dba58,0x5def9c,0x5dea00,0x5dea20,0x5defb4,0x5defd4,0x5df204,0x5df2e0,0x5df300,0x5df580",
+      "asm/pal3/decomp/CCBUI_Resetvoid_005177b0.json: CreateFromTemplate(aUiCombatDialog)",
+      "data/annotations/literal_pool.json#entries"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-16",
+    "resolved": {
+      "date": "2026-12-16",
+      "verdict": "resolved",
+      "note": "loop14 读数: apply/export/codegen/probe/match 全 rc=0；S2 231/231、总错误 0、L1 568；link declared_undefined 247→223（-24，总 235），aWa*/aWd*/aWe*/aUiCombat* 24 个符号全部消失；literal_pool 9 条 aUiCombat*（live 引用未被内联）迁回 globals.json"
+    }
   }
 ]

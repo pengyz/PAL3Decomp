@@ -27,12 +27,12 @@
   基线对比（data/status/struct_holes_baseline.json）: 新增类=1 已修复=40 恶化=2 基线类数=872
     WARN: N23[STRUCT-HOLE] CCBSkillWindow uncovered 72→1196 interior 1→1
     WARN: N23[STRUCT-HOLE] MiniGame3 uncovered 0→5 interior 0→2
-WARN: N32 scGlobalUserVar::Method_0C90 有声明无定义
 WARN: N32 ScriptObj::slot_unk_1bb0 有声明无定义
 WARN: N32 ScriptObj::_purevi_2 有声明无定义
 WARN: N32 ScriptObj::UpdateFrame 有声明无定义
 WARN: N32 ScriptObj::slot_unk_1b80 有声明无定义
-WARN: N32 合计 54 条虚声明无定义（b 类除外需补/改纯虚）
+WARN: N32 CEffSParticle::UpdateFrame_4d4fc0 有声明无定义
+WARN: N32 合计 52 条虚声明无定义（b 类除外需补/改纯虚）
 WARN: functions[0x00496190]: '__thiscall' without '::' in 'CreateSceneEntities' (sig: void __thiscall (int)) — likely member function, needs IDA investigation
 WARN: functions[0x00445e50]: '__thiscall' without '::' in 'SetUIWndEnabled' (sig: int __thiscall (int)) — likely member function, needs IDA investigation
 WARN: functions[0x005061a0]: '__thiscall' without '::' in 'UpdateCCT' (sig: void __thiscall ()) — likely member function, needs IDA investigation
@@ -49,7 +49,7 @@ WARN: structs[UICamera]: 'm_bUICameraFlagB' at offset 0x7e 尾部大写单字母
 WARN: CXX_GATE:baseline_stale:same_addr:0x4BEF50:_UIWnd|~UIWnd
 WARN: N15[advisory普查]: 6个有vtable类无ctor证据=伪造候选(身份案队列): CCBUICtrl,PalScriptWaitObj,ScreenEffectRingNode,SkillUI,SwordUI,UIPanel
 WARN: N16:退役字段遗留(迁移中, WARN) declaration_only=0 signature=32 sig=0 (structs 全域含 known_methods；清零后转硬错)
-WARN: REF:gen 树(1797412250)早于最新注解(1797412441)——生成头陈旧, resolve 结果以陈旧声明域为准; codegen 后复跑
+WARN: REF:gen 树(1797413099)早于最新注解(1797414879)——生成头陈旧, resolve 结果以陈旧声明域为准; codegen 后复跑
 WARN: REF:sdk-platform-typedef globals:0x00573860:type type='const IID' —— SDK 平台 typedef（include/pal3 无定义，白名单 #693）
 WARN: N30全局重叠警告（4 类 433 对，判据/样例见 data/status/n30_explained.json）：无定义 35 / 容器视图 316 / 占位伪对象 77 / 元素视图 5
 WARN: N30: double-defined=0 / advisory=1 类,433 对
@@ -66,7 +66,6 @@ WARN: N20a[UISceneFrm]:0x00459240 del 压制态 L1 载体(注册符号 va=0x0045
 WARN: N20a[gbBinkVideo]:0x00524110 del 压制态 L1 载体(注册符号 va=0x00524110 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
 WARN: N22[dtor对偶闭环]: N22a 完全形缺失/误名 5 + N22b 裸claim 2 ——工作清单 data/status/n22_pair_closure.json(三态裁决逐案)
 WARN: name_drift: globals[0x00d8b4a0] 注解名'dword_D8B4A0' != IDB名'unk_D8B4A0'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
-WARN: name_drift: globals[0x005dba58] 注解名'aCbdataFlexcamD' != IDB名'aCbdataFlexcamD_0'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x0056af80] 注解名'stru_56AF80' != IDB名'byte_56AF80'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x005706cc] 注解名'stru_5706CC' != IDB名'byte_5706CC'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x0060bdc8] 注解名'stru_60BDC8' != IDB名'dword_60BDC8'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
@@ -97,7 +96,7 @@ WARN: N23[STRUCT-HOLE] 新增类 UIPanel uncovered=155B
   unknown: _fix_637_member_zero_subscript (pipeline/gen/stages/stage5_fixup.py:5410)
   unknown: _fix_637_unknown_libname (pipeline/gen/stages/stage5_fixup.py:5389)
   …余 90 条 unknown（PAL3_FIXUP_PROOF_FULL=1 看全量）
-  (advisory 明细 47 条已折叠为 8 类；PAL3_CHECK_FULL_WARN=1 看明细)
+  (advisory 明细 46 条已折叠为 8 类；PAL3_CHECK_FULL_WARN=1 看明细)
 
 0 new errors, 8 warnings — PASS
 
