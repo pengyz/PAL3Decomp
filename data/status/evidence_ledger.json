@@ -1759,5 +1759,23 @@
       "verdict": "resolved",
       "note": "已落盘落库验证：functions.json 增 0x0041ca30 SetCameraAnglesAndTarget(thiscall 6栈参) + 0x005044c0 ProcessCCTInput(cdecl CCCTData*,int)；删除 entity_decisions 0x0041ca30 exclude 行；loop 全绿 S2 231/231·错误 0·L1 558·link unresolved 275→273（?sub_5044C0、?ProcessKeyboard@@YAXH@Z 消失，无新增）"
     }
+  },
+  {
+    "id": "ev_0115",
+    "subject": "0x506340/0x5075E0/0x507B20 UpdateCCT 三运动分支",
+    "claim": "UpdateCCT 0x5061A0 在 tagCCT 标志 0x5c/0x5d/0x5e 分支以 ecx=this 调用 0x506340/0x5075E0/0x507B20（均在 0x506232/0x506242/0x506250 mov %esi,%ecx; call，无栈实参）：0x506340=bLineMove 线运动（体读 m_nCCTIndex 0x68fd0/0x68fd4 定位 tagCCT，按 bEndCamValid 0x59/bSpeedValid 0x5b/bTimeValid 0x5a 跳 0x506970/0x506f00/0x5063a0），0x5075E0=bCircleMove（gbQuaternion::SetYawPitchRoll+gbMatrix4::RotateIn+fAngleSpeed 圆周插值），0x507B20=bMechanicsMove（EndPos-StartPos 线性插值，gbVec3D::Length/Normalize）；三者皆 thiscall(CCCTData*)+0栈参、decomp void __thiscall(CCCTData*)（0x506340 原 plan exclude reason=between_std_methods 误跳过，本次删行）",
+    "evidence_refs": [
+      "tools/bin_oracle.py _INSNS 0x5061a0..0x506258（0x506232/0x506242/0x506250 调用序列）",
+      "asm/pal3/decomp/sub_5075E0_005075e0.json + sub_507B20_00507b20.json 签名与体",
+      "data/annotations/structs/tagCCT.json 0x5c bLineMove/0x5d bCircleMove/0x5e bMechanicsMove"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-16",
+    "resolved": {
+      "date": "2026-12-16",
+      "verdict": "resolved",
+      "note": "loop S2 231/231/errors 0/L1 558；declared_undefined 260 (-1, ?sub_506340 消失)→总 272；0x506340 以 sig_model thiscall 显式 this(int a2@edi) 落库（apply parse_decl 需显式 this 参数），三函数转正 UpdateCCTLineMove/UpdateCCTCircleMove/UpdateCCTMechanicsMove"
+    }
   }
 ]

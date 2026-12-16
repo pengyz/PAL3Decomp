@@ -4262,5 +4262,53 @@
    "varargs": false,
    "pending": false
   }
+ },
+ "0x005075e0": {
+ "name": "UpdateCCTCircleMove",
+ "name_source": "decomp 体+调用点+tagCCT 标志取证 2026-12-16",
+ "name_note": "batch 转正：UpdateCCT 的 bCircleMove 分支调用（if(v5->bCircleMove) sub_5075E0(this)；调用点 0x506242 mov %esi,%ecx; call 0x5075e0）。体读 m_nCCTIndex 取当前 tagCCT，用 gbQuaternion::SetYawPitchRoll / gbMatrix4::RotateIn 与 fAngleSpeed 做角度/四元数圆周插值，写 this[1].m_Pool[0] 的 fAcceleration*/fInertia/fExpectTime，调 sub_5062D0、sub_41C900、ProcessCCTInput 及 CameraCtrl::SetAsCurrent(...,3)，结束置 bFinished。",
+ "source": "[batch 转正 2026-12-16] 0x5075E0→UpdateCCTCircleMove；thiscall(CCCTData* this)+0 栈参；decomp 签名 void __thiscall(CCCTData *this)，sig_model params=[] 保持一致。",
+ "sig_model": {
+  "return": "void",
+  "cc": "thiscall",
+  "params": [],
+  "varargs": false,
+  "pending": false
  }
+},
+ "0x00507b20": {
+ "name": "UpdateCCTMechanicsMove",
+ "name_source": "decomp 体+调用点+tagCCT 标志取证 2026-12-16",
+ "name_note": "batch 转正：UpdateCCT 的 bMechanicsMove 分支调用（if(v5->bMechanicsMove) sub_507B20(this)；调用点 0x506250 mov %esi,%ecx; call 0x507b20）。体读 m_nCCTIndex 取当前 tagCCT，写 this[1].m_Pool[0] 0x69008.. 区（6 dword 拷贝），用 EndPos-StartPos 线性插值（v35→1 时 bFinished=1），调 sub_5062D0、sub_41C900、ProcessCCTInput 与 CameraCtrl::SetAsCurrent(...,3)，含 gbVec3D::Length/Normalize。",
+ "source": "[batch 转正 2026-12-16] 0x507B20→UpdateCCTMechanicsMove；thiscall(CCCTData* this)+0 栈参；decomp 签名 void __thiscall(CCCTData *this)，sig_model params=[] 保持一致。",
+ "sig_model": {
+  "return": "void",
+  "cc": "thiscall",
+  "params": [],
+  "varargs": false,
+  "pending": false
+ }
+},
+ "0x00506340": {
+ "name": "UpdateCCTLineMove",
+ "name_source": "decomp 体+调用点+tagCCT 标志取证 2026-12-16",
+ "name_note": "batch 转正：UpdateCCT 的 bLineMove 分支调用（if(v5->bLineMove) sub_506340(this,v5)；调用点 0x506232 mov %esi,%ecx; call 0x506340）。体读 m_nCCTIndex 取当前 tagCCT，按 bPosTrace/flag 59/5b/5a 分支做直线轨迹插值，写 this[1].m_Pool[0] 的 fAcceleration*/fInertia/fExpectTime，调 sub_41C900(ProcessCCTInput) 等，结束置 bFinished。真体参：ecx=CCCTData* this、edi=tagCCT*（__usercall a2@<edi>）；sig_model 用 thiscall 显式 this + int a2 以匹配 decomp/C++ 调用形态（2 参）。",
+ "source": "[batch 转正 2026-12-16] 0x506340→UpdateCCTLineMove；thiscall(CCCTData* this, int a2) 2 参；decomp 签名 void __usercall(CCCTData *this@<ecx>, int a2@<edi>)，sig_model 显式列 this 参数以让 apply parse_decl 成功（空 this 形 parse 失败 → IDB 无原型 → C2065/C2660）。",
+ "sig_model": {
+  "return": "void",
+  "cc": "thiscall",
+  "params": [
+   {
+    "type": "CCCTData *",
+    "name": "this"
+   },
+   {
+    "type": "int",
+    "name": "a2"
+   }
+  ],
+  "varargs": false,
+  "pending": false
+ }
+}
 }

@@ -1,4 +1,4 @@
-[PLAN] skip 视图=plan payload 1896 条（唯一源=decompile_plan；不再读 skip_functions.json）
+[PLAN] skip 视图=plan payload 1895 条（唯一源=decompile_plan；不再读 skip_functions.json）
 [N20 selftest] 现役 N20a=0 N20b=0 N20c=0 (活性单测见 test_n20)
 [vtable] 改进: 168 → 153 (update vtable_baseline.json)
 [Holes] 结构洞（advisory；输入=注解 known_members+binary_size，不读 decomp）
@@ -40,13 +40,16 @@ WARN: functions[0x00506260]: '__thiscall' without '::' in 'ResetCCTList' (sig: c
 WARN: functions[0x00508370]: '__thiscall' without '::' in 'InitGlobal_CCBCamControlData_610' (sig: void __thiscall ()) — likely member function, needs IDA investigation
 WARN: functions[0x00508660]: '__thiscall' without '::' in 'ResetLightPositionAndDirection' (sig: int * __thiscall ()) — likely member function, needs IDA investigation
 WARN: functions[0x0041ca30]: '__thiscall' without '::' in 'SetCameraAnglesAndTarget' (sig: void __thiscall (int, int, int, int, int, int)) — likely member function, needs IDA investigation
+WARN: functions[0x005075e0]: '__thiscall' without '::' in 'UpdateCCTCircleMove' (sig: void __thiscall ()) — likely member function, needs IDA investigation
+WARN: functions[0x00507b20]: '__thiscall' without '::' in 'UpdateCCTMechanicsMove' (sig: void __thiscall ()) — likely member function, needs IDA investigation
+WARN: functions[0x00506340]: '__thiscall' without '::' in 'UpdateCCTLineMove' (sig: void __thiscall (CCCTData *, int)) — likely member function, needs IDA investigation
 WARN: OVERLAP-VIEW 合计 18 条（可分解清单 data/status/overlap_view_candidates.json）：OVERLAP-VIEW: dword_AABC03 落在 g_ScreenMode 范围内 +0x7142b，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.buil
 WARN: structs[UICamera]: 'm_bUICameraFlagA' at offset 0x7d 尾部大写单字母 'A'(A-E)——伪语义台账 20261118 CachedA/B 族残种形态, 禁止新增(R6 门禁升级登记)
 WARN: structs[UICamera]: 'm_bUICameraFlagB' at offset 0x7e 尾部大写单字母 'B'(A-E)——伪语义台账 20261118 CachedA/B 族残种形态, 禁止新增(R6 门禁升级登记)
 WARN: CXX_GATE:baseline_stale:same_addr:0x4BEF50:_UIWnd|~UIWnd
 WARN: N15[advisory普查]: 6个有vtable类无ctor证据=伪造候选(身份案队列): CCBUICtrl,PalScriptWaitObj,ScreenEffectRingNode,SkillUI,SwordUI,UIPanel
 WARN: N16:退役字段遗留(迁移中, WARN) declaration_only=0 signature=32 sig=0 (structs 全域含 known_methods；清零后转硬错)
-WARN: REF:gen 树(1797384802)早于最新注解(1797390097)——生成头陈旧, resolve 结果以陈旧声明域为准; codegen 后复跑
+WARN: REF:gen 树(1797394087)早于最新注解(1797394657)——生成头陈旧, resolve 结果以陈旧声明域为准; codegen 后复跑
 WARN: REF:sdk-platform-typedef globals:0x00573860:type type='const IID' —— SDK 平台 typedef（include/pal3 无定义，白名单 #693）
 WARN: N30全局重叠警告（4 类 433 对，判据/样例见 data/status/n30_explained.json）：无定义 35 / 容器视图 316 / 占位伪对象 77 / 元素视图 5
 WARN: N30: double-defined=0 / advisory=1 类,433 对
@@ -95,7 +98,7 @@ WARN: N23[STRUCT-HOLE] 新增类 UIPanel uncovered=155B
   unknown: _fix_637_member_zero_subscript (pipeline/gen/stages/stage5_fixup.py:5410)
   unknown: _fix_637_unknown_libname (pipeline/gen/stages/stage5_fixup.py:5389)
   …余 90 条 unknown（PAL3_FIXUP_PROOF_FULL=1 看全量）
-  (advisory 明细 45 条已折叠为 8 类；PAL3_CHECK_FULL_WARN=1 看明细)
+  (advisory 明细 48 条已折叠为 8 类；PAL3_CHECK_FULL_WARN=1 看明细)
 
 0 new errors, 8 warnings — PASS
 
@@ -103,7 +106,7 @@ WARN: N23[STRUCT-HOLE] 新增类 UIPanel uncovered=155B
 [D] FAIL（根因前置）：注解有 vtables 但生成头 +0x0 不是 vptr 的类 **1 个**
     Role                     size=8704     无 virtual、无 +0x0 vptr 也无 _gap_000
 [A] PASS：没有任何 code 位置的 __vftable
-[B] PASS：166 个 sub_ 符号的声明/调用形参数全部一致（另 97 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
+[B] PASS：162 个 sub_ 符号的声明/调用形参数全部一致（另 96 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
 
 [ADVISORY] 非门禁报告：以下计数不影响任何退出码
 编译阻塞项 1；潜伏项 0  => ADVISORY-ONLY（不阻断）
@@ -125,7 +128,7 @@ APPLY: updating annotations in PAL3.exe.i64 ...
 [D] FAIL（根因前置）：注解有 vtables 但生成头 +0x0 不是 vptr 的类 **1 个**
     Role                     size=8704     无 virtual、无 +0x0 vptr 也无 _gap_000
 [A] PASS：没有任何 code 位置的 __vftable
-[B] PASS：166 个 sub_ 符号的声明/调用形参数全部一致（另 97 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
+[B] PASS：162 个 sub_ 符号的声明/调用形参数全部一致（另 96 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
 
 [ADVISORY] 非门禁报告：以下计数不影响任何退出码
 编译阻塞项 1；潜伏项 0  => ADVISORY-ONLY（不阻断）
