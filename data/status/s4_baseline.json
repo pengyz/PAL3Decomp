@@ -18,12 +18,12 @@
   "/Gd"
  ],
  "stats": {
-  "symbols": 3917,
-  "matched": 3506,
+  "symbols": 3920,
+  "matched": 3509,
   "unmatched": 670,
-  "match_L1": 567,
-  "match_L1_semantic": 35,
-  "partial": 2698,
+  "match_L1": 568,
+  "match_L1_semantic": 36,
+  "partial": 2700,
   "oob": 0,
   "compile_skip": 2,
   "oob_text_end": 0,
@@ -35,7 +35,7 @@
   "reloc_unresolved": 30934,
   "rsite_total": 37949,
   "rsite_unaligned": 36789,
-  "l1_bytes": 22588,
+  "l1_bytes": 22589,
   "l1_hidden_reloc_bytes": 3258,
   "l1_reloc_covered_bytes": 4640,
   "rsite_ok": 333,
@@ -12563,6 +12563,15 @@
   },
   {
    "file": "pal3/src/Misc/CEffAction.cpp",
+   "symbol": "?NullCallback@CEffAction@@UAEXPAX@Z",
+   "name": "CEffAction::NullCallback",
+   "va": "0x00408bd0",
+   "status": "partial",
+   "match_pct": 0.0,
+   "size": 1
+  },
+  {
+   "file": "pal3/src/Misc/CEffAction.cpp",
    "symbol": "?AllocEffect@CEffAction@@UAEPAXXZ",
    "name": "CEffAction::AllocEffect(void)",
    "va": "0x004c0520",
@@ -12857,6 +12866,15 @@
    "status": "match_L1",
    "match_pct": 100.0,
    "size": 10
+  },
+  {
+   "file": "pal3/src/Misc/CEffObj.cpp",
+   "symbol": "?DestroyEffect@CEffObj@@UAEXXZ",
+   "name": "CEffObj::DestroyEffect(void)",
+   "va": "0x00401800",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 1
   },
   {
    "file": "pal3/src/Misc/CEffObj.cpp",
@@ -27880,6 +27898,15 @@
    "size": 1355
   },
   {
+   "file": "pal3/src/UI/EquipUI.cpp",
+   "symbol": "?ControlDealBTWnd@EquipUI@@QAEXE@Z",
+   "name": "EquipUI::ControlDealBTWnd(int)",
+   "va": "0x005137ef",
+   "status": "partial",
+   "match_pct": 0.0,
+   "size": 1
+  },
+  {
    "file": "pal3/src/UI/MagicUI.cpp",
    "symbol": "?SelectTab3@MagicUI@@QAEHE@Z",
    "name": "MagicUI::SelectTab3(uchar)",
@@ -31051,6 +31078,11 @@
    "CEffObj::Create(tagEffObjType *)",
    4982272,
    5
+  ],
+  [
+   "CEffObj::DestroyEffect(void)",
+   4200448,
+   1
   ],
   [
    "CEffObj::GetEditorObjDescription(int)",

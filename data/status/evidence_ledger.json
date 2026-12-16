@@ -1905,5 +1905,24 @@
       "verdict": "resolved",
       "note": "loop10 实测 S2 231/231、errors 0（CCBRoleState.cpp 编译通过）；globals.h:1423 生成 extern int g_nStatePanelT[4]"
     }
+  },
+  {
+    "id": "ev_0122",
+    "subject": "0x401800_0x408bd0_size1_export",
+    "claim": "export_full.py 过滤 func.size()<=1 导致 3 个真实 1 字节函数（0x401800 CEffObj::DestroyEffect、0x408bd0 NullCallback、0x5137ef EquipUI::ControlDealBTWnd）从不进 targets/decomp；idalib 副本实测 Hex-Rays 均能正常反编译（空体/JUMPOUT），改为 size<1 即可消 22 refs（DestroyEffect 12 + NullCallback 10）",
+    "evidence_refs": [
+      "pipeline/ida/export_full.py:651-660",
+      "pipeline/ida/export_full.py:687-692",
+      "asm/pal3/function_identity.json",
+      "data/status/link_unresolved_buckets.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-16",
+    "resolved": {
+      "date": "2026-12-16",
+      "verdict": "resolved",
+      "note": "loop11 实测：apply/export/codegen/probe/match 全 rc=0；S2 231/231、总错误 0、L1 567→568(+1)；unresolved 261→260（declared_undefined 249→248，CEffObj::DestroyEffect 12 refs 解析；NullCallback 因 class 前缀注入仍落 CEffAction 方法而自由符号未解，另案 ev_0122 follow-up）"
+    }
   }
 ]

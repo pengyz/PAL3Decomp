@@ -649,7 +649,9 @@ def main():
             if ea in skip_addrs:
                 continue
             func = ida_funcs.get_func(ea)
-            if not func or func.size() <= 1:
+            # size<=1 的 1 字节 ret 函数是真实函数（CEffObj::DestroyEffect 0x401800 等 3 个，
+            # 见 ev_0122）；旧过滤把它们整类丢掉导致 free/member 调用站无定义（22 refs）
+            if not func or func.size() < 1:
                 continue
             targets.append((ea, name, func.size()))
             target_addrs.add(ea)
@@ -686,7 +688,7 @@ def main():
                         ida_funcs.add_func(_ea, _next_ea)
                     ida_auto.auto_wait()
                 _func = ida_funcs.get_func(_ea)
-                if _func and _func.size() > 1:
+                if _func and _func.size() >= 1:
                     _name = ida_name.get_name(_ea) or _info.get('name', '')
                     targets.append((_ea, _name, _func.size()))
                     target_addrs.add(_ea)
