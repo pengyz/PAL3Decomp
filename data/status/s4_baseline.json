@@ -18,10 +18,10 @@
   "/Gd"
  ],
  "stats": {
-  "symbols": 3887,
-  "matched": 3492,
+  "symbols": 3888,
+  "matched": 3493,
   "unmatched": 655,
-  "match_L1": 557,
+  "match_L1": 558,
   "match_L1_semantic": 35,
   "partial": 2693,
   "oob": 1,
@@ -29,13 +29,13 @@
   "oob_text_end": 0,
   "oob_file_end": 1,
   "unresolved_synth": 241,
-  "reloc_total": 37955,
-  "reloc_ok": 6975,
+  "reloc_total": 37954,
+  "reloc_ok": 6974,
   "reloc_mismatch": 0,
   "reloc_unresolved": 30980,
-  "rsite_total": 37955,
-  "rsite_unaligned": 36807,
-  "l1_bytes": 22291,
+  "rsite_total": 37954,
+  "rsite_unaligned": 36806,
+  "l1_bytes": 22367,
   "l1_hidden_reloc_bytes": 3223,
   "l1_reloc_covered_bytes": 4592,
   "rsite_ok": 327,
@@ -7361,7 +7361,7 @@
    "name": "CCBSystem::CreateProtectedObj(int,int,int,int,void const *)",
    "va": "0x00515b20",
    "status": "partial",
-   "match_pct": 17.6,
+   "match_pct": 18.0,
    "size": 295
   },
   {
@@ -7372,6 +7372,15 @@
    "status": "match_L1",
    "match_pct": 100.0,
    "size": 50
+  },
+  {
+   "file": "pal3/src/Combat/CCBSystem.cpp",
+   "symbol": "?CountThreadsByProc@CCBSystem@@QAEHHHHH@Z",
+   "name": "CCBSystem::CountThreadsByProc(int,int,int,int)",
+   "va": "0x00515c90",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 76
   },
   {
    "file": "pal3/src/Combat/CCBSystem.cpp",
@@ -30555,6 +30564,11 @@
    "CCBSystem::ClearEffect(int)",
    5332048,
    50
+  ],
+  [
+   "CCBSystem::CountThreadsByProc(int,int,int,int)",
+   5332112,
+   76
   ],
   [
    "CCBSystem::DelAllTaskAndThread(void)",

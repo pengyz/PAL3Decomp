@@ -1689,5 +1689,21 @@
       "verdict": "resolved",
       "note": "B1 2026-12-15: functions.json 0x00528190 varargs false"
     }
+  },
+  {
+    "id": "ev_0111",
+    "subject": "CountThreadsByProc @0x00515C90",
+    "claim": "体语义推导：计数活跃tagThread条目匹配fp[0]==proc且(proc==0或fp[1-3]==p1-3)。调用点CreateProtectedObj用其检查CheckBattleEnd回调的活跃线程数。命名对齐CCBSystem的FindThreadByID/GetThreadBase/SetThreadFlag。sig_model: int __thiscall(int proc,int p1,int p2,int p3)。",
+    "evidence_refs": [
+      "binary:0x00515C90 ret bashx10 callee cleanup 16=4 stack args + ECX=this traversing 0x400x0x58 array at this+0x98"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-16",
+    "resolved": {
+      "date": "2026-12-16",
+      "verdict": "resolved",
+      "note": "binary objdump 0x515c90-0x515cd9; CreateProtectedObj decomp CCBSystem_CreateProtectedObjint_int_int_int_void_const_00515b20.json; CCBSystem.json methods; tagThread.json fp field; loop verification 2026-12-16 all rc=0 S2 231/231 errors 0 L1 558"
+    }
   }
 ]
