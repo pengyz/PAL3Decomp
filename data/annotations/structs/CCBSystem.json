@@ -1796,8 +1796,7 @@
      {
       "type": "int",
       "name": "idx"
-     }
-    ,
+     },
      {
       "type": "int",
       "name": "nVal2"
@@ -1809,7 +1808,8 @@
      {
       "type": "int",
       "name": "nVal4"
-     }],
+     }
+    ],
     "varargs": false,
     "pending": false
    },
@@ -1911,6 +1911,34 @@
     "pending": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(SetCameraTransition): int(int,int,int,int,int,int,int,int); 原注解无"
+  },
+  "0x00515c90": {
+   "name": "CountThreadsByProc",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "proc"
+     },
+     {
+      "type": "int",
+      "name": "p1"
+     },
+     {
+      "type": "int",
+      "name": "p2"
+     },
+     {
+      "type": "int",
+      "name": "p3"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "name_note": "体语义推导：计数（inc eax）活跃（bValid==1）tagThread 条目匹配 fp[0]==proc 且（proc==0 或 fp[1]==p1&&fp[2]==p2&&fp[3]==p3）。调用点 CreateProtectedObj 用其检查 CheckBattleEnd 回调的活跃线程数。命名模式对齐 CCBSystem 的 FindThreadByID/GetThreadBase/SetThreadFlag。"
   }
  }
 }
