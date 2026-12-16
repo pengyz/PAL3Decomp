@@ -40,7 +40,7 @@ Collecting functions from decomp...
 [PLAN] skip 视图=plan payload 1895 条（唯一源=decompile_plan；不再读 skip_functions.json）
   [collect-census] 空/无名=0 sub_=65 | dtor形: 发射=113 拒发(意图)=48 拒发(无身份)=1
   Classes with methods: 228
-  Free functions: 212
+  Free functions: 211
   [fold-carrier] 折叠载体自由符号: CEffObj→DestroyEffect
 [PLAN] skip 视图=plan payload 1895 条（唯一源=decompile_plan；不再读 skip_functions.json）
 [free_functions.h] 跳过 plan 排除集声明 20 条(#223)
@@ -66,17 +66,17 @@ Generated 229 .cpp files (3474 functions) in /home/peng/workspace/PAL3Decomp/pal
   UI/: 16 files
 [recover_extern_decls] 回收 24 条裸函数声明
 [varargs] free_functions.h 行级补 ... 1 条
-S2 cpp: 231/231 ok | own-fail 0 | imported-only 0  (25s)
+S2 cpp: 231/231 ok | own-fail 0 | imported-only 0  (23s)
 Top root-cause headers (files blocked):
 report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
-[#772] match_objs LRU 删除 bfa255c0ccab5fbb
-[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/043b391ff38e8f4f/manifest.json (231 units)
+[#772] match_objs LRU 删除 748249e3cbd20c7f
+[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/01d85b1adec65396/manifest.json (231 units)
 ================================================================================
 编译回归检测报告
 ================================================================================
-基线: 20261216_112409
-基线时间: 2026-12-16T11:24:09.976017
-检测时间: 2026-12-16T12:29:28.797082
+基线: 20261216_123954
+基线时间: 2026-12-16T12:39:54.118323
+检测时间: 2026-12-16T13:50:25.614528
 
 📊 摘要:
   总文件数: 991
@@ -87,7 +87,7 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
   持续失败: 21
 
 ✅ 未检测到回归。
-✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261216_122928.json
+✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261216_135025.json
    总文件数: 991
    成功: 970
    失败: 21
@@ -96,9 +96,9 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
 
 [Baseline] refreshing latest baseline...
   Fingerprinting probe census...
-  Snapshot saved: 20261216_122928
+  Snapshot saved: 20261216_135025
     S2 231/231, errors=0, pass=231/231
-  Pruned old snapshot: 20261211_122414
+  Pruned old snapshot: 20261211_233119
 
 [codegen-invariant] OK（无新增不变量破坏）
 Compile Regression Report

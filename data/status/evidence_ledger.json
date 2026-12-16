@@ -1777,5 +1777,28 @@
       "verdict": "resolved",
       "note": "loop S2 231/231/errors 0/L1 558；declared_undefined 260 (-1, ?sub_506340 消失)→总 272；0x506340 以 sig_model thiscall 显式 this(int a2@edi) 落库（apply parse_decl 需显式 this 参数），三函数转正 UpdateCCTLineMove/UpdateCCTCircleMove/UpdateCCTMechanicsMove"
     }
+  },
+  {
+    "id": "ev_0116",
+    "subject": "0x00445AA0_UIWnd_ctor",
+    "claim": "0x00445AA0 是 UIWnd 构造函数而非自由函数 ClearSubArraySlot：体以 ecx=this 清 UIWnd 字段（this+0x24 m_childs PtrArray::Clear、+0xC..+0x40 清零/初始化、this[1]/this[2] 颜色域写入）并写 UIWnd vtable 0x56AEC8；data_refs 0x56A558/0x56AEC8。其他结构注解 bases_note 独立佐证 ctor 链：UITitle/UIAnimateCtrlEX/PalScript/UIListBox 的 ctor 均 call 0x445AA0 并写各自 vtable。functions.json 的 ClearSubArraySlot(cdecl,int,无参) 条目与 UIWnd.json 的 ctor 条目双认领，按 apply_annotations.py:1567-1580 合并规则 functions.json 胜出，导致 IDB 仍为自由函数 cdecl 名，UIWnd.h 的 UIWnd() 声明无定义，产生 25 个 ??0UIWnd@@QAE@XZ 未解析引用。处置：删除 functions.json 的 0x00445AA0 条目，让 UIWnd.json ctor 条目生效，apply 以 ??0UIWnd@@QAE@XZ mangle 并生成 UIWnd::UIWnd 定义。",
+    "evidence_refs": [
+      "data/annotations/structs/UIWnd.json:380-394",
+      "data/annotations/structs/UIListBox.json:69",
+      "data/annotations/structs/UITitle.json:483",
+      "data/annotations/functions.json:396-411",
+      "asm/pal3/decomp/ClearSubArraySlot_00445aa0.json",
+      "pal3/src/UI/UIWnd.h:34",
+      "pal3/src/free_functions.cpp:4116",
+      "pipeline/ida/apply_annotations.py:1567-1580"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-16",
+    "resolved": {
+      "date": "2026-12-16",
+      "verdict": "resolved",
+      "note": "loop6 实测：apply/export/codegen/probe/match 全 EXIT=0；S2 231/231、总错误 0、L1 558；link 五桶 declared_undefined 260→259（总 271，?UIWnd ctor 符号消失）；生成 UIWnd::UIWnd() 定义（pal3/src/UI/UIWnd.cpp:16），调用点改为 this->UIWnd::UIWnd()（如 UIListBox.cpp:65），ClearSubArraySlot 自由函数消失。"
+    }
   }
 ]
