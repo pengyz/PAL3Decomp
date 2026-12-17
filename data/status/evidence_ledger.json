@@ -2376,8 +2376,12 @@
       "CLAUDE.md"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-17",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-17",
+      "verdict": "resolved",
+      "note": "Gate 0 通过（HEAD 2e69d4e95）：双 worktree 并发 loop 双绿（PROBE_WORKERS=1/PROBE_TIMEOUT=180；gate0 apply 68.6s·export 153.7s·codegen 502.6s·probe 420.3s·match 147.3s；gate0c 68.8/152.0/504.4/419.9/147.1s；两树 S2 232/232·错误 0·L1 575·link 180/declared 168）；并发期间主库原版IDB 与 globals.h mtime 未变；主库 loop34 权威读数 232/232·0·575（apply 66.0s·export 147.7s·codegen 419.7s·probe 156.8s·match 89.6s，/tmp/main_loop34.log）；cl.exe 超时根因=run_cl 用 pipe 被 wineserver 继承，已改匿名临时文件（2e69d4e95；并发双 s2 census 各 85s/232 ok）"
+    }
   }
 ]
