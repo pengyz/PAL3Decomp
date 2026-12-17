@@ -15366,5 +15366,11 @@
   "category": "string_literal",
   "evidence_level": "A",
   "source": "L-EVID 2026-12-17: PE 字节直读 VA 0x005d8c3c = 28 B5 D0 29 25 73 00（GBK \"（敌）%s\" 7B 含 NUL）；引用站 CCBCamControl.cpp:381 sprintf(..., dword_5D8C3C, v5+28)；IDA 名 asc_5D8C3C；globals.json 原缺该条 → 函数内 extern 未定义"
+ },
+ "0x0056b364": {
+  "name": "stru_56B364",
+  "type": "char[4]",
+  "evidence_level": "A",
+  "source": "L-EVID 2026-12-17: OnMessage 0x00457070 循环边界 (v7 < &stru_56B364)，表 dword_56B294 (52 个 dword) 终点 = 0x0056b364 = CCBRoleState vtable 起始 (字节 70 5e 44 00)；先例 stru_56AF80 (0x0056af80 char[4]，CCBUIPanel.cpp:2032 同形边界引用)；literal_pool 0x0056b364(ida_name apD, _auto) 迁回 globals 避免 POOL-GLOBAL-MUTEX"
  }
 }

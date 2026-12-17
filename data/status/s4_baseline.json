@@ -18,27 +18,27 @@
   "/Gd"
  ],
  "stats": {
-  "symbols": 3976,
-  "matched": 3538,
-  "unmatched": 703,
-  "match_L1": 574,
+  "symbols": 3980,
+  "matched": 3541,
+  "unmatched": 704,
+  "match_L1": 575,
   "match_L1_semantic": 35,
-  "partial": 2718,
+  "partial": 2720,
   "oob": 0,
   "compile_skip": 2,
   "oob_text_end": 0,
   "oob_file_end": 0,
   "unresolved_synth": 246,
-  "reloc_total": 38124,
-  "reloc_ok": 7057,
+  "reloc_total": 38235,
+  "reloc_ok": 7077,
   "reloc_mismatch": 0,
-  "reloc_unresolved": 31067,
-  "rsite_total": 38124,
-  "rsite_unaligned": 36968,
-  "l1_bytes": 22616,
-  "l1_hidden_reloc_bytes": 3259,
-  "l1_reloc_covered_bytes": 4624,
-  "rsite_ok": 328,
+  "reloc_unresolved": 31158,
+  "rsite_total": 38235,
+  "rsite_unaligned": 37076,
+  "l1_bytes": 22640,
+  "l1_hidden_reloc_bytes": 3265,
+  "l1_reloc_covered_bytes": 4636,
+  "rsite_ok": 331,
   "rsite_class_ok": 756,
   "rsite_unresolved": 41,
   "rsite_unresolved_samples": [
@@ -1896,6 +1896,15 @@
   },
   {
    "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?OnMessage@CCBRoleState@@UAEHHIH@Z",
+   "name": "CCBRoleState::OnMessage(int,uint,int)",
+   "va": "0x00457070",
+   "status": "partial",
+   "match_pct": 43.5,
+   "size": 421
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
    "symbol": "?LayoutSlotPanelA@CCBRoleState@@QAEHE@Z",
    "name": "CCBRoleState::LayoutSlotPanelA(uchar)",
    "va": "0x0046d770",
@@ -2178,8 +2187,8 @@
    "symbol": "?ProcessState@CCBRoleState@@QAEHXZ",
    "name": "CCBRoleState::ProcessState(void)",
    "va": "0x004ecb00",
-   "status": "partial",
-   "match_pct": 66.7,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 24
   },
   {
@@ -3255,12 +3264,30 @@
   },
   {
    "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?UpdateCombatResult@CCBRoleState@@QAEXXZ",
+   "name": "CCBRoleState::UpdateCombatResult(void)",
+   "va": "0x004f7910",
+   "status": "partial",
+   "match_pct": 21.0,
+   "size": 1697
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
    "symbol": "?ProcessCombatDialog@CCBRoleState@@QAEXI@Z",
    "name": "CCBRoleState::ProcessCombatDialog(uint)",
    "va": "0x004f7fc0",
    "status": "partial",
    "match_pct": 11.7,
    "size": 1210
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?UpdateRoleStateUI@CCBRoleState@@QAEHXZ",
+   "name": "CCBRoleState::UpdateRoleStateUI(void)",
+   "va": "0x004f8480",
+   "status": "partial",
+   "match_pct": 11.9,
+   "size": 1640
   },
   {
    "file": "pal3/src/Combat/CCBRoleState.cpp",
@@ -30567,6 +30594,11 @@
    "CCBRoleState::LoadRoleModel(int)",
    5214112,
    41
+  ],
+  [
+   "CCBRoleState::ProcessState(void)",
+   5163776,
+   24
   ],
   [
    "CCBRoleState::SetRoleField(int,int)",

@@ -2281,5 +2281,45 @@
       "verdict": "resolved",
       "note": "loop28 验证：/tmp/loop28.log；S2 232/232 · 总错误 0 · L1 571→574 · link 212→203（declared_undefined 199→191）；移除符号 9 个（6 ctor + ??1RenderTargetNode + ??1CCBSystem + ?VisUpdate），新增 1 个 ?sub_515DD0（0x515dd0 删除式 dtor 自由化残余，下批命名）"
     }
+  },
+  {
+    "id": "ev_0142",
+    "subject": "loop29_CCBRoleState_OnMessage_methods_DeleteEmptyObject",
+    "claim": "loop29：①CCBRoleState::OnMessage 0x00457070 方法条目已存在（slot6 override）但 plan exclude COMPILER_PRODUCT 误判（有真实体，是其自有实现），删 plan 行解禁定义发射；②0x004f7910/0x004f8480 原为自由 sub_（decomp 有体，无 plan 行，无 methods 条目），体语义分别为战斗结果/状态迁移（UpdateCombatResult）与逐角色 UI 同步（UpdateRoleStateUI），2 条都 thiscall、仅 this 无栈参，归 CCBRoleState methods；③0x00515dd0 为 loop28 删 dtor 条目后的残余 free sub_（decomp 体 NullCallback + flags&1→operator delete(this)），命名 DeleteEmptyObject（空析构对象共享删除入口）并给 thiscall (CCBSystem *this, int flags) sig_model。",
+    "evidence_refs": [
+      "data/annotations/decompile_plan/entity_decisions.json",
+      "data/annotations/structs/CCBRoleState.json",
+      "data/annotations/functions.json",
+      "asm/pal3/decomp/CCBRoleState_OnMessageint_uint_int_00457070.json",
+      "asm/pal3/decomp/sub_4F7910_004f7910.json",
+      "asm/pal3/decomp/sub_4F8480_004f8480.json",
+      "asm/pal3/decomp/sub_515DD0_00515dd0.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-17",
+    "resolved": {
+      "date": "2026-12-17",
+      "verdict": "resolved",
+      "note": "loop30 验证：S2 232/232 · 总错误 0 · L1 575 · link buckets 203→200（declared_undefined 191→188）；移除 ??1CCBSystem / ?OnMessage@CCBRoleState / sub_4F7910 / sub_4F8480 / sub_515DD0（5 符号），新增 dword_DD553C 1 符号（OnMessage 体暴露缺 globals 条目，留待下批）；生成 CCBRoleState::OnMessage 定义 + UpdateCombatResult/UpdateRoleStateUI 方法 + free_functions DeleteEmptyObject"
+    }
+  },
+  {
+    "id": "ev_0143",
+    "subject": "stru_56B364_OnMessage_boundary",
+    "claim": "stru_56B364 (0x0056b364) 是 dword_56B294 52 项表终点 / CCBRoleState vtable 起始；OnMessage 0x00457070 (loop29 解禁后首次发射) 以 (int)v7 < (int)&stru_56B364 作循环边界，生成 C2065 undeclared；按先例 stru_56AF80 (globals.json char[4], CCBUIPanel.cpp:2032 同形边界引用) 从 literal_pool (ida_name apD, _auto) 迁回 globals.json (name stru_56B364, type char[4])，字节 70 5e 44 00",
+    "evidence_refs": [
+      "data/annotations/globals.json",
+      "data/annotations/literal_pool.json",
+      "asm/pal3/decomp/CCBRoleState_OnMessageint_uint_int_00457070.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-17",
+    "resolved": {
+      "date": "2026-12-17",
+      "verdict": "resolved",
+      "note": "loop29 codegen C2065 CCBRoleState.cpp:293 stru_56B364；修后 check PASS (/tmp/check30.log)"
+    }
   }
 ]

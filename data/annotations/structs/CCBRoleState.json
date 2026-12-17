@@ -522,6 +522,34 @@
       "evidence_level": "B"
     }},
   "methods": {
+    "0x004f7910": {
+      "name": "UpdateCombatResult",
+      "name_note": "2006-12-17 batch 转正：decomp void __thiscall(CCBRoleState *this)，ProcessState 中 CheckStatus 后调用；体处理 ApplyHitEffect/ForceDelTask(12) 后的 LoseCounting/胜利(GetForce==1 或 m_nBossRound>=m_nMaxRound) 分支与 CBCS_Flee→Counting / m_eResult=CBCR_Win/CBCS_* 状态迁移并做 FadeMusicOut/TaskShowSkillLearned/GetRoleName/ClearFinishedTask(10/3/8) 等收尾；非虚且无 plan 条目。",
+      "name_source": "binary A 级 2026-12-17（cecil/objdump 体语义 + 调用点 CCBRoleState::ProcessState 0x4ecb00 内 `sub_4F7910(this)`）",
+      "source": "[loop29 2026-12-17] 自由 sub_ 转类方法：decomp sub_4F7910_004f7910.json；callsite pal3/src/Combat/CCBRoleState.cpp:3057；this=CCBRoleState*；无 plan 排除。",
+      "evidence_level": "A",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x004f8480": {
+      "name": "UpdateRoleStateUI",
+      "name_note": "2006-12-17 batch 转正：decomp int __thiscall(CCBRoleState *this)，ProcessState 尾部调用；体逐 role(0..4, stride 892) 同步 UIScrollBar::SetRange / UIProgressBar::FindChildByName（HP/MP/GP 条）并 CCBStage::AddTextLabel + NPC::UpdateAnim + GetRoleField 状态图标（攻防/速度/幸运/混乱等）可见性；非虚，无 plan 条目。",
+      "name_source": "binary A 级 2026-12-17（objdump 体语义 + 调用点 CCBRoleState::ProcessState 0x4ecb00 尾部 `sub_4F8480(this)`）",
+      "source": "[loop29 2026-12-17] 自由 sub_ 转类方法：decomp sub_4F8480_004f8480.json；callsite pal3/src/Combat/CCBRoleState.cpp:3058；this=CCBRoleState*；无 plan 排除。",
+      "evidence_level": "A",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
     "0x004499a0": {
       "name": "HandleInput",
       "name_note": "输入处理（虚调用链）",

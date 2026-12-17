@@ -4244,5 +4244,29 @@
    "varargs": false,
    "pending": false
   }
+ },
+
+ "0x00515dd0": {
+  "name": "DeleteEmptyObject",
+  "name_note": "loop29 命名：decomp void *__thiscall(CCBSystem *this, int flags) 体 `NullCallback(v4); if ((flags & 1) != 0) operator delete(this); return this;`；即空析构对象的共享删除入口（0x408bd0 NullCallback 为空体，ICB 折叠）；调用点 CCBSystem 析构 CCBSystem.cpp:1386/1397/1408（m_pStage/m_pAttackSequen/m_pRoleState 的删除式释放）。旧名 sub_515DD0（N28 保留 sub_）退役。",
+  "name_source": "binary A 级 2026-12-17（decomp 体 + call 0x408bd0/0x55353b 形态）",
+  "source": "[loop29 2026-12-17] 原来 CCBSystem.json methods 条目 0x00515dd0（~CCBSystem deleting）已随 loop28 删除（0x408bd0=NullCallback 共享体）；本条目让代码生成 free 定义（decomp sub_515DD0_00515dd0.json），修复 ?sub_515DD0@@YAPAXPAVCCBSystem@@H@Z。",
+  "sig_model": {
+   "return": "void *",
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "CCBSystem *",
+     "name": "this"
+    },
+    {
+     "type": "int",
+     "name": "flags"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
  }
+
 }

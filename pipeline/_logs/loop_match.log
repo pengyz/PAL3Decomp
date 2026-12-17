@@ -1,5 +1,5 @@
 S2-passing units: 232
-decomp entries: 3614 | mangled methods: 9972 (mangle-fail 0) | unambiguous bases: 3570
+decomp entries: 3615 | mangled methods: 9981 (mangle-fail 0) | unambiguous bases: 3571
 exe .text: base 0x400000 rva 0x1000 captured 1478656 bytes
   [  1] pal3/src/Combat/CCBAI.cpp                     funcs= 54 matched= 52 L1= 5 partial=46
   [  2] pal3/src/Combat/CCBAIWindow.cpp               funcs=  6 matched=  5 L1= 0 partial= 5
@@ -13,7 +13,7 @@ exe .text: base 0x400000 rva 0x1000 captured 1478656 bytes
   [ 10] pal3/src/Combat/CCBParabolaWindow.cpp         funcs= 10 matched=  9 L1= 2 partial= 7
   [ 11] pal3/src/Combat/CCBProtectWindow.cpp          funcs=  2 matched=  1 L1= 0 partial= 1
   [ 12] pal3/src/Combat/CCBResultWindow.cpp           funcs=  8 matched=  8 L1= 3 partial= 5
-  [ 13] pal3/src/Combat/CCBRoleState.cpp              funcs=206 matched=201 L1=24 partial=177
+  [ 13] pal3/src/Combat/CCBRoleState.cpp              funcs=209 matched=204 L1=25 partial=179
   [ 14] pal3/src/Combat/CCBSkillWindow.cpp            funcs=  8 matched=  7 L1= 4 partial= 3
   [ 15] pal3/src/Combat/CCBStage.cpp                  funcs=230 matched=226 L1=29 partial=197
   [ 16] pal3/src/Combat/CCBStageCam.cpp               funcs= 33 matched= 30 L1= 3 partial=27
@@ -231,16 +231,16 @@ exe .text: base 0x400000 rva 0x1000 captured 1478656 bytes
   [228] pal3/src/UI/UIScene.cpp                       funcs= 47 matched= 46 L1=12 partial=34
   [229] pal3/src/UI/UIWnd.cpp                         funcs= 23 matched= 19 L1= 6 partial=13
   [230] pal3/src/_virtual_stubs.cpp                   funcs=  0 matched=  0 L1= 0 partial= 0
-  [231] pal3/src/free_functions.cpp                   funcs=218 matched=  1 L1= 0 partial= 1
+  [231] pal3/src/free_functions.cpp                   funcs=219 matched=  1 L1= 0 partial= 1
   [232] pal3/src/globals.cpp                          funcs= 19 matched=  6 L1= 6 partial= 0
-matched 3538/3976 symbols | L1 574 | partial 2718 | oob 0 (text_end 0 / file_end 0) | unmatched 703 | compile-skip 2 | unresolved-synth 246
-L1 rate over matched: 574/3292 = 17.4%
-[metric] L1 字节 22616 | 重定位覆盖字节 4624 (20.4%) | 被跳过且双侧不同的隐藏差异字节 3259 (14.4% 的 L1 字节 / 70.5% 的重定位字节)
-[metric] 重定位站点值核对：total=38124 ok=7057 mismatch=0 unresolved=31067
-[metric] 重定位目标核对（符号法）：total=38124 ok=328 mismatch=0 unresolved=41 unaligned=36968
-[#772] match_objs LRU 删除 a8bcc8b286557e6a
-[#772] match objs kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/01e0f230d07dca9c/manifest.json (230 units)
-L1 rate over matched: 574/3292 = 17.4%
+matched 3541/3980 symbols | L1 575 | partial 2720 | oob 0 (text_end 0 / file_end 0) | unmatched 704 | compile-skip 2 | unresolved-synth 246
+L1 rate over matched: 575/3295 = 17.5%
+[metric] L1 字节 22640 | 重定位覆盖字节 4636 (20.5%) | 被跳过且双侧不同的隐藏差异字节 3265 (14.4% 的 L1 字节 / 70.4% 的重定位字节)
+[metric] 重定位站点值核对：total=38235 ok=7077 mismatch=0 unresolved=31158
+[metric] 重定位目标核对（符号法）：total=38235 ok=331 mismatch=0 unresolved=41 unaligned=37076
+[#772] match_objs LRU 删除 d48393b1409571ee
+[#772] match objs kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/c85e1b278dd7a8f7/manifest.json (230 units)
+L1 rate over matched: 575/3295 = 17.5%
 carrier inventory: expected=204 paired=175 unpaired=29
 carrier suspect L1 (deleting 无槽证据——标准形 P0-1 静态锚定缺失): 9
   suspect: ??_GEffCallBackNode@@UAEPAXI@Z EffCallBackNode::`scalar deleting de @0x004c34b0
@@ -265,13 +265,13 @@ carrier suspect L1 (deleting 无槽证据——标准形 P0-1 静态锚定缺失
   carrier unpaired: ??_GGRPinput@@UAEPAXI@Z
 report -> /home/peng/workspace/PAL3Decomp/data/status/s4_baseline.json
 registry -> /home/peng/workspace/PAL3Decomp/data/status/pal3_registry.jsonl
-diff detail -> /home/peng/workspace/PAL3Decomp/data/status/s4_diff_detail.json (2712 partial rows in 219 units)
-[LayoutDiff] layout=70 array=8 stack=185 const=794 non_layout=1655 (items=2712)
+diff detail -> /home/peng/workspace/PAL3Decomp/data/status/s4_diff_detail.json (2714 partial rows in 219 units)
+[LayoutDiff] layout=70 array=8 stack=184 const=795 non_layout=1657 (items=2714)
 [AsmDiff] unit=pal3/src/Misc/PtrArray.cpp same=0 reloc_only=1 diff=23 missing=3
 [AsmDiff] 口径：V5 指令序列（含 reloc 归一），来源 /tmp/asmgen/PtrArray.asm；与 L1 同批次才可比
 
-[L1 ratchet] previous 571 -> current 574
-[L1 ratchet] semantic: previous 35 -> current 35 (L1+sem: 606 -> 609)
-[L1 ratchet] population: previous matched=3526/3956 -> current matched=3538/3976
-[L1 ratchet] coverage: previous carrier.paired=174 -> current 175
+[L1 ratchet] previous 574 -> current 575
+[L1 ratchet] semantic: previous 35 -> current 35 (L1+sem: 609 -> 610)
+[L1 ratchet] population: previous matched=3538/3976 -> current matched=3541/3980
+[L1 ratchet] coverage: previous carrier.paired=175 -> current 175
 [L1 ratchet] ⚠️ 可比总体**已变化** ⇒ 两次 L1 不可直接比较；若确认可接受，用 `cli.py match --rebaseline "<理由>"` 显式重新对齐
