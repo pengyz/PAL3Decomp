@@ -118,11 +118,10 @@
    },
    "restore_note": "2026-11-17 T1b事故恢复: owner条目误删后还原; HEAD恢复+退役字段剥离"
   },
-  "0x0054211a": {
-   "name": "VisUpdate",
-   "source": "C7_backfill 20261115: 自有槽缺条目(定义路由断链), 名签=槽位契约",
-   "evidence_level": "binary_vtable_slot",
-   "name_note": "槽链传播: 同址语义名(VisUpdate)沿override链正名",
+  "0x004bd870": {
+   "name": "~RenderTargetNode",
+   "name_source": "binary A: 0x004bd850 deleting dtor call 目标（call@0x4bd854 rel32→0x4bd870）+ 体写 vtable 0x0056F4B0 后 jmp 0x004b6FB0（PAL3VisNode::complete_dtor）",
+   "evidence_level": "A",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
@@ -130,7 +129,12 @@
     "varargs": false,
     "pending": false
    },
-   "restore_note": "2026-11-17 T1b事故恢复: owner条目误删后还原; HEAD恢复+退役字段剥离"
+   "role": "complete_dtor",
+   "flags": [
+    "dtor"
+   ],
+   "product_of": "0x004bd850",
+   "name_note": "RenderTargetNode 完全析构体（完整形 dtor）：写 vptr 0x0056F4B0（表槽0=0x4bd850 deleting）后 tail-jmp PAL3VisNode complete dtor 0x004B6FB0；0x004BD850 体 call 0x4BD870 + test [esp+8],1 + operator delete 0x541D10 → 编译器 dtor 对。原 annotation 缺 dtor 条目致 ??1RenderTargetNode 未定义（loop27 link declared_undefined）。attribution: vtable 0x56F4B0 slot0（0x4bd850）属本类；ctor 0x4bd830 call 0x4b6f70(PAL3VisNode ctor)。"
   }
  },
  "vtables": [

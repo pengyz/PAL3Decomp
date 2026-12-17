@@ -1,7 +1,7 @@
   Cleaned: /home/peng/workspace/PAL3Decomp/pal3/src/
 [clean] Done
 [PLAN] skip 视图=plan payload 1886 条（唯一源=decompile_plan；不再读 skip_functions.json）
-  [R91] 重归属路由 39 条（scope=batch0）: AddToArray, AllocSlotData, ClearActionArrays, ClearActionFlags, ClearAllActions, ClearAllocBuffers ...
+  [R91] 重归属路由 38 条（scope=batch0）: AddToArray, AllocSlotData, ClearActionArrays, ClearActionFlags, ClearAllActions, ClearAllocBuffers ...
 [ENUM-SHELL] skipped 2 nested-enum shell classes: UIButton_UIBUTTON_STATE, UIStaticFlex_State
 [case-collision] 大小写同盘名(注册表构建期呈报): UIEMOTE, UIEmote
   [603] pruned dangling shims: 1 (kept 689)
@@ -15,14 +15,13 @@ Generated 709 header files in /home/peng/workspace/PAL3Decomp/pal3/src
     ... and 59 more
   [Freeze] synth globals frozen: 0 (/home/peng/workspace/PAL3Decomp/data/status/synth_globals_freeze.json)
 [PLAN] skip 视图=plan payload 1886 条（唯一源=decompile_plan；不再读 skip_functions.json）
-  [R91] 重归属路由 39 条（scope=batch0）: AddToArray, AllocSlotData, ClearActionArrays, ClearActionFlags, ClearAllActions, ClearAllocBuffers ...
+  [R91] 重归属路由 38 条（scope=batch0）: AddToArray, AllocSlotData, ClearActionArrays, ClearActionFlags, ClearAllActions, ClearAllocBuffers ...
   declared_globals refreshed post-emit: 2369
   Globals: 2451 in globals.h
 
-[WARN] Header generation found 12 annotation conflicts (deduplicated):
+[WARN] Header generation found 11 annotation conflicts (deduplicated):
   DUPLICATE METHOD: Actor::~Actor() (addr=0x004083d0)
   DUPLICATE METHOD: Actor::~Actor() (addr=0x0041f340)
-  DUPLICATE METHOD: CCBSystem::~CCBSystem() (addr=0x00515dd0)
   DUPLICATE METHOD: CCBUICtrl::CCBUICtrl() (addr=0x00519310)
   DUPLICATE METHOD: EffBinkNode::~EffBinkNode() (addr=0x004c20d0)
   DUPLICATE METHOD: Role::~Role() (addr=0x00411ca0)
@@ -37,7 +36,7 @@ Generated 709 header files in /home/peng/workspace/PAL3Decomp/pal3/src
   Scalar typedefs: 1 (type_aliases.json 显式别名唯一通道)
 Collecting functions from decomp...
 [PLAN] skip 视图=plan payload 1886 条（唯一源=decompile_plan；不再读 skip_functions.json）
-  [collect-census] 空/无名=0 sub_=61 | dtor形: 发射=115 拒发(意图)=48 拒发(无身份)=1
+  [collect-census] 空/无名=0 sub_=61 | dtor形: 发射=116 拒发(意图)=47 拒发(无身份)=1
   Classes with methods: 229
   Free functions: 215
   [fold-carrier] 折叠载体自由符号: CEffObj→DestroyEffect
@@ -51,7 +50,7 @@ Collecting functions from decomp...
 [L-VAR] WARN: 0x0052aab0 覆盖 v5 但函数体内无声明行（参数变量？）
 [PLAN] skip 视图=plan payload 1886 条（唯一源=decompile_plan；不再读 skip_functions.json）
 
-Generated 230 .cpp files (3500 functions) in /home/peng/workspace/PAL3Decomp/pal3/src
+Generated 230 .cpp files (3507 functions) in /home/peng/workspace/PAL3Decomp/pal3/src
   Combat/: 24 files
   Data/: 1 files
   Effect/: 18 files
@@ -65,17 +64,17 @@ Generated 230 .cpp files (3500 functions) in /home/peng/workspace/PAL3Decomp/pal
   UI/: 16 files
 [recover_extern_decls] 回收 23 条裸函数声明
 [varargs] free_functions.h 行级补 ... 1 条
-S2 cpp: 232/232 ok | own-fail 0 | imported-only 0  (25s)
+S2 cpp: 232/232 ok | own-fail 0 | imported-only 0  (23s)
 Top root-cause headers (files blocked):
 report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
-[#772] match_objs LRU 删除 fcc2d51c8f4afe56
-[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/a8bcc8b286557e6a/manifest.json (232 units)
+[#772] match_objs LRU 删除 526038cea238b69d
+[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/1845f7cbde76cbfd/manifest.json (232 units)
 ================================================================================
 编译回归检测报告
 ================================================================================
-基线: 20261217_092335
-基线时间: 2026-12-17T09:23:35.281709
-检测时间: 2026-12-17T10:14:55.007788
+基线: 20261217_103005
+基线时间: 2026-12-17T10:30:05.043534
+检测时间: 2026-12-17T11:17:42.209708
 
 📊 摘要:
   总文件数: 992
@@ -86,7 +85,7 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
   持续失败: 21
 
 ✅ 未检测到回归。
-✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261217_101455.json
+✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261217_111742.json
    总文件数: 992
    成功: 971
    失败: 21
@@ -95,23 +94,20 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
 
 [Baseline] refreshing latest baseline...
   Fingerprinting probe census...
-  Snapshot saved: 20261217_101455
+  Snapshot saved: 20261217_111742
     S2 232/232, errors=0, pass=232/232
-  Pruned old snapshot: 20261215_211511
+  Pruned old snapshot: 20261215_222847
 
 [codegen-invariant] OK（无新增不变量破坏）
 Compile Regression Report
 ==================================================
-Baseline: 2026-12-15T12:18:57.702171
-Baseline S2: 231/231
+Baseline: 2026-12-17T10:40:57.541786
+Baseline S2: 232/232
 Current S2: 232/232
 
 ✅ No regressions detected
 
-🎉 IMPROVEMENTS (1 files):
-  + pal3/src/Misc/SceneMap.cpp
-
-Net change: +1 files
+Net change: 0 files
 
 [Probe] Running probe s2 so compile_regression sees THIS codegen's census...
 
@@ -123,7 +119,7 @@ Net change: +1 files
 
 [Regression] Checking for compile regressions...
 [adjudication-queue][cpp] 1 未知名: gbVFile
-[ret-N evidence] 指令级(asm) 3134 / 裸扫描回退 253 / 无证据 5
+[ret-N evidence] 指令级(asm) 3134 / 裸扫描回退 252 / 无证据 5
 [DBG429] in=1 out=1
 [DBG429] in=1 out=1
 [DBG429] in=2 out=2

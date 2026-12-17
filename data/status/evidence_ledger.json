@@ -2261,5 +2261,25 @@
       "verdict": "resolved",
       "note": "loop27 验证：/tmp/loop27.log S2 232/232（+1 单元 SceneMap.cpp）·总错误 0·L1 570→571·link declared_undefined 200→199（??0RoleSystem@@QAE@XZ 消失）；SceneMap.h 声明 ~SceneMap//0x00420270、SceneMap.cpp 定义 //0x00420290；0x420430/0x420910 deleting dtor 成为 L1"
     }
+  },
+  {
+    "id": "ev_0141",
+    "subject": "loop28_prev_ctors_RenderTargetNode_CCBSystem",
+    "claim": "6 个 excluded ctor（UILoadingFrm 0x450710 / UISceneFrm 0x4590d0 / UITitle_ArcSave 0x47bbf0 / EquipUI 0x498820 / JusticeBookUI 0x5282e0 / UICoverFrm 0x52ba10，objdump 证实均为真 ctor 体）删 plan exclude 解禁定义发射；RenderTargetNode 加 complete dtor 0x004bd870（product_of 0x004bd850，body 写 vptr 0x56F4B0 后 jmp 0x4B6FB0 PAL3VisNode complete dtor）并删 methods 0x0054211a VisUpdate（0x54211a=jmp[0x56a3ac] 导入 thunk）；CCBSystem 删 0x00408bd0/0x00515dd0 dtor 条目（0x408bd0 实为 free NullCallback 共享空体，0x515dd0=call 0x408bd0+operator delete 的删除式）+ 残余 sub_515DD0 待下批",
+    "evidence_refs": [
+      "data/annotations/decompile_plan/entity_decisions.json",
+      "data/annotations/structs/RenderTargetNode.json",
+      "data/annotations/structs/CCBSystem.json",
+      "data/status/link_unresolved_buckets.json",
+      "/tmp/loop28.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-17",
+    "resolved": {
+      "date": "2026-12-17",
+      "verdict": "resolved",
+      "note": "loop28 验证：/tmp/loop28.log；S2 232/232 · 总错误 0 · L1 571→574 · link 212→203（declared_undefined 199→191）；移除符号 9 个（6 ctor + ??1RenderTargetNode + ??1CCBSystem + ?VisUpdate），新增 1 个 ?sub_515DD0（0x515dd0 删除式 dtor 自由化残余，下批命名）"
+    }
   }
 ]

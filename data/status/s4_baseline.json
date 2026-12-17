@@ -18,28 +18,28 @@
   "/Gd"
  ],
  "stats": {
-  "symbols": 3956,
-  "matched": 3526,
-  "unmatched": 693,
-  "match_L1": 571,
+  "symbols": 3976,
+  "matched": 3538,
+  "unmatched": 703,
+  "match_L1": 574,
   "match_L1_semantic": 35,
-  "partial": 2711,
+  "partial": 2718,
   "oob": 0,
   "compile_skip": 2,
   "oob_text_end": 0,
   "oob_file_end": 0,
-  "unresolved_synth": 244,
-  "reloc_total": 37951,
-  "reloc_ok": 7018,
+  "unresolved_synth": 246,
+  "reloc_total": 38124,
+  "reloc_ok": 7057,
   "reloc_mismatch": 0,
-  "reloc_unresolved": 30933,
-  "rsite_total": 37951,
-  "rsite_unaligned": 36801,
-  "l1_bytes": 22526,
-  "l1_hidden_reloc_bytes": 3247,
-  "l1_reloc_covered_bytes": 4600,
-  "rsite_ok": 325,
-  "rsite_class_ok": 753,
+  "reloc_unresolved": 31067,
+  "rsite_total": 38124,
+  "rsite_unaligned": 36968,
+  "l1_bytes": 22616,
+  "l1_hidden_reloc_bytes": 3259,
+  "l1_reloc_covered_bytes": 4624,
+  "rsite_ok": 328,
+  "rsite_class_ok": 756,
   "rsite_unresolved": 41,
   "rsite_unresolved_samples": [
    {
@@ -521,8 +521,8 @@
   ],
   "carrier": {
    "expected": 204,
-   "paired": 174,
-   "unpaired": 30,
+   "paired": 175,
+   "unpaired": 29,
    "unpaired_syms": [
     "??1Actor@@UAE@XZ",
     "??_GActor@@UAEPAXI@Z",
@@ -544,10 +544,10 @@
     "??_GPalScriptProgressTimer@@UAEPAXI@Z",
     "??1PalScriptWaitTimer@@UAE@XZ",
     "??_GPalScriptWaitTimer@@UAEPAXI@Z",
-    "??1RenderTargetNode@@UAE@XZ",
     "??_GRenderTargetNode@@UAEPAXI@Z",
     "??1ScreenEffect@@UAE@XZ",
-    "??_GScreenEffect@@UAEPAXI@Z"
+    "??_GScreenEffect@@UAEPAXI@Z",
+    "??1SystemUI@@UAE@XZ"
    ]
   },
   "carrier_suspect_l1_n": 9
@@ -7012,7 +7012,7 @@
    "name": "CCBSystem::ProcFling(void)",
    "va": "0x00512ba0",
    "status": "partial",
-   "match_pct": 23.3,
+   "match_pct": 22.1,
    "size": 407
   },
   {
@@ -13362,12 +13362,12 @@
   },
   {
    "file": "pal3/src/Misc/JusticeBookUI.cpp",
-   "symbol": "??1JusticeBookUI@@UAE@XZ",
-   "name": "JusticeBookUI::~JusticeBookUI(void)",
-   "va": "0x005284e0",
+   "symbol": "??0JusticeBookUI@@QAE@XZ",
+   "name": "JusticeBookUI::JusticeBookUI(void)",
+   "va": "0x005282e0",
    "status": "partial",
-   "match_pct": 67.6,
-   "size": 367
+   "match_pct": 38.4,
+   "size": 474
   },
   {
    "file": "pal3/src/Misc/JusticeBookUI.cpp",
@@ -13377,6 +13377,24 @@
    "status": "match_L1",
    "match_pct": 100.0,
    "size": 30
+  },
+  {
+   "file": "pal3/src/Misc/JusticeBookUI.cpp",
+   "symbol": "??_GUIButton@@UAEPAXI@Z",
+   "name": "UIButton::`scalar deleting destructor'(uint)",
+   "va": "0x0043f950",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 30
+  },
+  {
+   "file": "pal3/src/Misc/JusticeBookUI.cpp",
+   "symbol": "??1JusticeBookUI@@UAE@XZ",
+   "name": "JusticeBookUI::~JusticeBookUI(void)",
+   "va": "0x005284e0",
+   "status": "partial",
+   "match_pct": 67.6,
+   "size": 367
   },
   {
    "file": "pal3/src/Misc/JusticeBookUI.cpp",
@@ -14943,6 +14961,15 @@
    "status": "partial",
    "match_pct": 84.0,
    "size": 25
+  },
+  {
+   "file": "pal3/src/Misc/RenderTargetNode.cpp",
+   "symbol": "??1RenderTargetNode@@UAE@XZ",
+   "name": "RenderTargetNode::~RenderTargetNode(void)",
+   "va": "0x004bd870",
+   "status": "partial",
+   "match_pct": 54.5,
+   "size": 11
   },
   {
    "file": "pal3/src/Misc/RenderTargetNode.cpp",
@@ -17466,21 +17493,12 @@
   },
   {
    "file": "pal3/src/Misc/UICoverFrm.cpp",
-   "symbol": "??1UICoverFrm@@UAE@XZ",
-   "name": "UICoverFrm::~UICoverFrm(void)",
-   "va": "0x0052bd50",
+   "symbol": "??0UICoverFrm@@QAE@XZ",
+   "name": "UICoverFrm::UICoverFrm(void)",
+   "va": "0x0052ba10",
    "status": "partial",
-   "match_pct": 41.4,
-   "size": 239
-  },
-  {
-   "file": "pal3/src/Misc/UICoverFrm.cpp",
-   "symbol": "??1UICoverFrm@@UAE@XZ",
-   "name": "UICoverFrm::~UICoverFrm",
-   "va": "0x005279f0",
-   "status": "partial",
-   "match_pct": 52.1,
-   "size": 144
+   "match_pct": 29.9,
+   "size": 412
   },
   {
    "file": "pal3/src/Misc/UICoverFrm.cpp",
@@ -17499,6 +17517,24 @@
    "status": "match_L1",
    "match_pct": 100.0,
    "size": 30
+  },
+  {
+   "file": "pal3/src/Misc/UICoverFrm.cpp",
+   "symbol": "??1UICoverFrm@@UAE@XZ",
+   "name": "UICoverFrm::~UICoverFrm(void)",
+   "va": "0x0052bd50",
+   "status": "partial",
+   "match_pct": 41.4,
+   "size": 239
+  },
+  {
+   "file": "pal3/src/Misc/UICoverFrm.cpp",
+   "symbol": "??1UICoverFrm@@UAE@XZ",
+   "name": "UICoverFrm::~UICoverFrm",
+   "va": "0x005279f0",
+   "status": "partial",
+   "match_pct": 52.1,
+   "size": 144
   },
   {
    "file": "pal3/src/Misc/UICoverFrm.cpp",
@@ -18006,12 +18042,12 @@
   },
   {
    "file": "pal3/src/Misc/UILoadingFrm.cpp",
-   "symbol": "??1UILoadingFrm@@UAE@XZ",
-   "name": "UILoadingFrm::~UILoadingFrm(void)",
-   "va": "0x00450790",
-   "status": "match_L1",
-   "match_pct": 100.0,
-   "size": 82
+   "symbol": "??0UILoadingFrm@@QAE@XZ",
+   "name": "UILoadingFrm::UILoadingFrm(void)",
+   "va": "0x00450710",
+   "status": "partial",
+   "match_pct": 39.3,
+   "size": 84
   },
   {
    "file": "pal3/src/Misc/UILoadingFrm.cpp",
@@ -18021,6 +18057,24 @@
    "status": "match_L1",
    "match_pct": 100.0,
    "size": 30
+  },
+  {
+   "file": "pal3/src/Misc/UILoadingFrm.cpp",
+   "symbol": "??_GUIProgressBar@@UAEPAXI@Z",
+   "name": "UIProgressBar::`scalar deleting destructor'(uint)",
+   "va": "0x00439110",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 30
+  },
+  {
+   "file": "pal3/src/Misc/UILoadingFrm.cpp",
+   "symbol": "??1UILoadingFrm@@UAE@XZ",
+   "name": "UILoadingFrm::~UILoadingFrm(void)",
+   "va": "0x00450790",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 82
   },
   {
    "file": "pal3/src/Misc/UILoadingFrm.cpp",
@@ -18825,12 +18879,12 @@
   },
   {
    "file": "pal3/src/Misc/UISceneFrm.cpp",
-   "symbol": "??1UISceneFrm@@UAE@XZ",
-   "name": "UISceneFrm::~UISceneFrm(void)",
-   "va": "0x00459260",
+   "symbol": "??0UISceneFrm@@QAE@XZ",
+   "name": "UISceneFrm::UISceneFrm(void)",
+   "va": "0x004590d0",
    "status": "partial",
-   "match_pct": 28.2,
-   "size": 252
+   "match_pct": 34.2,
+   "size": 363
   },
   {
    "file": "pal3/src/Misc/UISceneFrm.cpp",
@@ -18840,6 +18894,24 @@
    "status": "match_L1",
    "match_pct": 100.0,
    "size": 30
+  },
+  {
+   "file": "pal3/src/Misc/UISceneFrm.cpp",
+   "symbol": "??_GUIProgressBar@@UAEPAXI@Z",
+   "name": "UIProgressBar::`scalar deleting destructor'(uint)",
+   "va": "0x00439110",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 30
+  },
+  {
+   "file": "pal3/src/Misc/UISceneFrm.cpp",
+   "symbol": "??1UISceneFrm@@UAE@XZ",
+   "name": "UISceneFrm::~UISceneFrm(void)",
+   "va": "0x00459260",
+   "status": "partial",
+   "match_pct": 28.2,
+   "size": 252
   },
   {
    "file": "pal3/src/Misc/UISceneFrm.cpp",
@@ -19518,12 +19590,12 @@
   },
   {
    "file": "pal3/src/Misc/UITitle_ArcSave.cpp",
-   "symbol": "??1UITitle_ArcSave@@UAE@XZ",
-   "name": "UITitle_ArcSave::~UITitle_ArcSave(void)",
-   "va": "0x0047bd20",
+   "symbol": "??0UITitle_ArcSave@@QAE@XZ",
+   "name": "UITitle_ArcSave::UITitle_ArcSave(void)",
+   "va": "0x0047bbf0",
    "status": "partial",
-   "match_pct": 36.3,
-   "size": 204
+   "match_pct": 54.1,
+   "size": 257
   },
   {
    "file": "pal3/src/Misc/UITitle_ArcSave.cpp",
@@ -19533,6 +19605,15 @@
    "status": "match_L1",
    "match_pct": 100.0,
    "size": 30
+  },
+  {
+   "file": "pal3/src/Misc/UITitle_ArcSave.cpp",
+   "symbol": "??1UITitle_ArcSave@@UAE@XZ",
+   "name": "UITitle_ArcSave::~UITitle_ArcSave(void)",
+   "va": "0x0047bd20",
+   "status": "partial",
+   "match_pct": 36.3,
+   "size": 204
   },
   {
    "file": "pal3/src/Misc/UITitle_ArcSave.cpp",
@@ -27843,12 +27924,12 @@
   },
   {
    "file": "pal3/src/UI/EquipUI.cpp",
-   "symbol": "??1EquipUI@@UAE@XZ",
-   "name": "EquipUI::~EquipUI",
-   "va": "0x00499030",
+   "symbol": "??0EquipUI@@QAE@XZ",
+   "name": "EquipUI::EquipUI(void)",
+   "va": "0x00498820",
    "status": "partial",
-   "match_pct": 26.6,
-   "size": 925
+   "match_pct": 26.1,
+   "size": 1104
   },
   {
    "file": "pal3/src/UI/EquipUI.cpp",
@@ -27858,6 +27939,15 @@
    "status": "match_L1",
    "match_pct": 100.0,
    "size": 30
+  },
+  {
+   "file": "pal3/src/UI/EquipUI.cpp",
+   "symbol": "??1EquipUI@@UAE@XZ",
+   "name": "EquipUI::~EquipUI",
+   "va": "0x00499030",
+   "status": "partial",
+   "match_pct": 26.6,
+   "size": 925
   },
   {
    "file": "pal3/src/UI/EquipUI.cpp",
