@@ -786,6 +786,20 @@
       },
       "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
     },
+    "0x0043b3e0": {
+      "name": "ResetSlotState",
+      "name_note": "0x43b3e0 语义（decomp sub_43B3E0_0043b3e0.json，签名 void __thiscall(UIScenePanel *this)）：NameSys::GetSys() 后设 m_nCategoryIdx=32、m_SlotData=0、m_nTodo_15C=0、m_nTodo_160=0，并置 m_Static_360.UIWnd=1；按 gbColorQuad::ColorQuadFmt 选择字体颜色（0xFF4480/0xFFFC80 路径），m_Static_360.m_wndcolor.Color=0xFF000000、m_id=0xFF0A0A0A。体访问字段全部落在 UIScenePanel.known_members（0x158/0x15c/0x160/0x164/0x168），无其它类字段。调用点 0x4461b0 `lea 0x60(esi),ecx; call 0x43b3e0`（构造嵌套 UIScenePanel 子对象后初始化其槽位/样式）。",
+      "name_source": "binary A 级 2026-12-17（objdump 0x43b3e0 体字段偏移 + decomp 体语义 + UIScenePanel 成员表）",
+      "source": "[loop32 2026-12-17] 自由 sub_ 转类方法：decomp sub_43B3E0_0043b3e0.json；callsite 0x4461b0（CCBItemWindow.cpp:26，ecx=&this+0x60 的 UIScenePanel 子对象）；该地址原不在任何 methods（UIScenePanel.json methods 夹在 0x43b1e0 Update 与 0x43b4b0 dtor 之间）。",
+      "evidence_level": "A",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      }
+    },
     "0x0043b4b0": {
       "evidence_level": "chain_unified",
       "flags": [

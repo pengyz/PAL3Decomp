@@ -1240,6 +1240,20 @@
         "varargs": false
       }
     },
+    "0x004ec830": {
+      "name": "InitCombat",
+      "name_note": "0x4ec830 语义（decomp sub_4EC830_004ec830.json，签名 char __thiscall(CCBRoleState *this)）：保存 m_pStage/m_pUtil → Destroy → ClearRoleMemory → 从 m_pCBSystem->m_pFightInfo 取 nMaxRound/eBattleFieldAttr 写 m_nMaxRound/m_bMustFail → ShuffleSlots → LoadPartyData → PAL_GDB::LoadSkillData → RollInitiative → InitSelfAtt → UpdateRolePositions → Create → CheckDeath→sub_4FA760 → SetupCombatLayout，末尾保存 m_fTimeFund 并返回 1。即从战斗配置重建整场角色状态（战斗初始化）。调用点 CCBSystem::ProcWeaponSkill 内 `if(!sub_4EC830(m_pRoleState)) return 0`（CCBSystem.cpp:1519），属开战前置初始化链。",
+      "name_source": "binary A 级 2026-12-17（objdump/decomp 体调用链 + CCBSystem::ProcWeaponSkill 调用上下文）",
+      "source": "[loop32 2026-12-17] 自由 sub_ 转类方法：decomp sub_4EC830_004ec830.json；callsite CCBSystem.cpp:1519；this=CCBRoleState*（ecx）",
+      "evidence_level": "A",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "char",
+        "varargs": false
+      }
+    },
     "0x004ec910": {
       "evidence_level": "unverified",
       "name": "SetupCombatLayout",

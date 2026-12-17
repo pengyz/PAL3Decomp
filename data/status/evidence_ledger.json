@@ -2340,5 +2340,24 @@
       "verdict": "resolved",
       "note": "loop31 验证：/tmp/loop31.log LOOP_EXIT=0（断言全满足）；S2 232/232 · 总错误 0 · L1 575（持平，matched 3542/3981）；link buckets 200→181（declared_undefined 188→169，-19）；移除 17 个 WeatherEffectNode import-thunk 符号 + dword_DD553C + sub_4EFD70，无新增"
     }
+  },
+  {
+    "id": "ev_0145",
+    "subject": "loop32_batch_ResetSlotState_InitCombat",
+    "claim": "0x43B3E0=UIScenePanel::ResetSlotState（thiscall void）：体置 m_nCategoryIdx=32/m_SlotData=0/m_nTodo_15C=0/m_nTodo_160=0/m_Static_360 样式；字段偏移 0x158/0x15c/0x160/0x164/0x168 全在 UIScenePanel；调用点 0x4461b0 lea 0x60(esi),ecx。0x4EC830=CCBRoleState::InitCombat（thiscall char）：Destroy/ClearRoleMemory→按 m_pFightInfo 重建→ShuffleSlots/LoadPartyData/LoadSkillData/RollInitiative/InitSelfAtt/UpdateRolePositions/Create/CheckDeath/SetupCombatLayout 返回1；调用点 CCBSystem::ProcWeaponSkill M_pRoleState 判空后。",
+    "evidence_refs": [
+      "asm/pal3/decomp/sub_43B3E0_0043b3e0.json",
+      "asm/pal3/decomp/sub_4EC830_004ec830.json",
+      "data/annotations/structs/UIScenePanel.json",
+      "data/annotations/structs/CCBRoleState.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-17",
+    "resolved": {
+      "date": "2026-12-17",
+      "verdict": "resolved",
+      "note": "loop32 验证：/tmp/loop32.log LOOP_EXIT=0；S2 232/232、总错误 0、L1 575（持平）、matched 3544/3983；link buckets 180（declared_undefined 168，-1：移除 sub_43B3E0/sub_4EC830，新增 sub_4FA760）"
+    }
   }
 ]
