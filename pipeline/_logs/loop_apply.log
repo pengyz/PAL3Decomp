@@ -51,7 +51,7 @@ WARN: structs[UICamera]: 'm_bUICameraFlagB' at offset 0x7e 尾部大写单字母
 WARN: CXX_GATE:baseline_stale:same_addr:0x4BEF50:_UIWnd|~UIWnd
 WARN: N15[advisory普查]: 6个有vtable类无ctor证据=伪造候选(身份案队列): CCBUICtrl,PalScriptWaitObj,ScreenEffectRingNode,SkillUI,SwordUI,UIPanel
 WARN: N16:退役字段遗留(迁移中, WARN) declaration_only=0 signature=32 sig=0 (structs 全域含 known_methods；清零后转硬错)
-WARN: REF:gen 树(1797480254)早于最新注解(1797480462)——生成头陈旧, resolve 结果以陈旧声明域为准; codegen 后复跑
+WARN: REF:gen 树(1797481152)早于最新注解(1797482874)——生成头陈旧, resolve 结果以陈旧声明域为准; codegen 后复跑
 WARN: REF:sdk-platform-typedef globals:0x00573860:type type='const IID' —— SDK 平台 typedef（include/pal3 无定义，白名单 #693）
 WARN: N30全局重叠警告（4 类 436 对，判据/样例见 data/status/n30_explained.json）：无定义 35 / 容器视图 319 / 占位伪对象 77 / 元素视图 5
 WARN: N30: double-defined=0 / advisory=1 类,436 对
@@ -73,9 +73,11 @@ WARN: name_drift: globals[0x005706cc] 注解名'stru_5706CC' != IDB名'byte_5706
 WARN: name_drift: globals[0x0060bdc8] 注解名'stru_60BDC8' != IDB名'dword_60BDC8'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x00d927ac] 注解名'unk_D927AC' != IDB名'dword_D927AC'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x00d92b91] 注解名'unk_D92B91' != IDB名'dword_D92B91'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x0056b364] 注解名'stru_56B364' != IDB名'byte_56B364'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00dd553c] 注解名'g_szMovieCaptions' != IDB名'dword_DD553C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: 2 个 decomp 引用的地址后缀标识符无 ida/注解条目(池余部病) — 字节直读取证后补 globals.json 条目: flt_56A778, flt_56AA0C
 WARN: N27 占位名 advisory 30 条: N27:ARC_RoleAtt:0x6 占位名仍存: _todo_006 (naming_rules §1.3); N27:ARC_RoleAtt:0x74 占位名仍存: _todo_074 (naming_rules §1.3); N27:PalScript:0x728 占位名仍存: _todo_730 (naming_rules §1.3); N27:PalScript:0x764 占位名仍存: _todo_764 (naming_rules §1.3); N27:PalScriptSlotStateOverlay:0x35c 占位名仍存: _todo_4e8 (naming_rules §1.3)
-WARN: N28 地址后缀名缺依据 advisory 60 条: N28:PalScriptMgr:0x13b0 地址后缀名缺依据: m_nField_13AC (naming_rules §1.1); N28:PalScriptMgr:0x146c 地址后缀名缺依据: m_nField_1468 (naming_rules §1.1); N28:PalScriptMgr:0x1494 地址后缀名缺依据: m_nField_1490 (naming_rules §1.1); N28:PalScriptMgr:0x1568 地址后缀名缺依据: m_nField_1564 (naming_rules §1.1); N28:PalScriptMgr:0x1600 地址后缀名缺依据: m_nField_15FC (naming_rules §1.1)
+WARN: N28 地址后缀名缺依据 advisory 58 条: N28:PalScriptMgr:0x13b0 地址后缀名缺依据: m_nField_13AC (naming_rules §1.1); N28:PalScriptMgr:0x146c 地址后缀名缺依据: m_nField_1468 (naming_rules §1.1); N28:PalScriptMgr:0x1494 地址后缀名缺依据: m_nField_1490 (naming_rules §1.1); N28:PalScriptMgr:0x1568 地址后缀名缺依据: m_nField_1564 (naming_rules §1.1); N28:PalScriptMgr:0x1600 地址后缀名缺依据: m_nField_15FC (naming_rules §1.1)
 WARN: N23[STRUCT-HOLE] 新增类 UIPanel uncovered=155B
 
 [FixupProof] unknown=110 / keep_unproven=2 / demo_done=3（总 115 条）
@@ -100,7 +102,7 @@ WARN: N23[STRUCT-HOLE] 新增类 UIPanel uncovered=155B
   unknown: _fix_637_member_zero_subscript (pipeline/gen/stages/stage5_fixup.py:5410)
   unknown: _fix_637_unknown_libname (pipeline/gen/stages/stage5_fixup.py:5389)
   …余 90 条 unknown（PAL3_FIXUP_PROOF_FULL=1 看全量）
-  (advisory 明细 50 条已折叠为 8 类；PAL3_CHECK_FULL_WARN=1 看明细)
+  (advisory 明细 52 条已折叠为 8 类；PAL3_CHECK_FULL_WARN=1 看明细)
 
 0 new errors, 8 warnings — PASS
 

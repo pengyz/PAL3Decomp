@@ -2321,5 +2321,24 @@
       "verdict": "resolved",
       "note": "loop29 codegen C2065 CCBRoleState.cpp:293 stru_56B364；修后 check PASS (/tmp/check30.log)"
     }
+  },
+  {
+    "id": "ev_0144",
+    "subject": "loop31_WeatherEffectNode_thunks_DD553C_4EFD70",
+    "claim": "loop31：①WeatherEffectNode 17 个 import-thunk 虚方法（0x00542072..0x005420d2，jmp ds:[IAT]，无本地体、无 decomp）删 methods 条目（先例 loop28 RenderTargetNode 0x0054211a）；②0x00dd553c 补 globals.json g_szMovieCaptions char[0x3400]（OnMessage case 1002 中 UICaption::SetEnable((int)(&dword_DD553C + 64 * v10), 0) 以 dword_56B294 表索引取 256B 串；52 项×256B，区间与下一全局 0xDD893C 吻合）；③0x004efd70 归 CCBRoleState 方法 IsRolePairCompatible（bool thiscall(int roleIdx,int nVal)，GetRoleHP 相等/同组判定，WriteBackRoleData 0x4efaf0 调用）",
+    "evidence_refs": [
+      "data/annotations/structs/WeatherEffectNode.json",
+      "data/annotations/globals.json",
+      "data/annotations/structs/CCBRoleState.json",
+      "asm/pal3/decomp/sub_4EFD70_004efd70.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-17",
+    "resolved": {
+      "date": "2026-12-17",
+      "verdict": "resolved",
+      "note": "loop31 验证：/tmp/loop31.log LOOP_EXIT=0（断言全满足）；S2 232/232 · 总错误 0 · L1 575（持平，matched 3542/3981）；link buckets 200→181（declared_undefined 188→169，-19）；移除 17 个 WeatherEffectNode import-thunk 符号 + dword_DD553C + sub_4EFD70，无新增"
+    }
   }
 ]

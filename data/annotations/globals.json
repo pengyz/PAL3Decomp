@@ -15372,5 +15372,14 @@
   "type": "char[4]",
   "evidence_level": "A",
   "source": "L-EVID 2026-12-17: OnMessage 0x00457070 循环边界 (v7 < &stru_56B364)，表 dword_56B294 (52 个 dword) 终点 = 0x0056b364 = CCBRoleState vtable 起始 (字节 70 5e 44 00)；先例 stru_56AF80 (0x0056af80 char[4]，CCBUIPanel.cpp:2032 同形边界引用)；literal_pool 0x0056b364(ida_name apD, _auto) 迁回 globals 避免 POOL-GLOBAL-MUTEX"
+ },
+ "0x00dd553c": {
+  "name": "g_szMovieCaptions",
+  "type": "char[0x3400]",
+  "category": "data",
+  "evidence_level": "A",
+  "name_note": "CCBRoleState::OnMessage case 1002: UICaption::SetEnable((int)(&dword_DD553C + 64 * v10), 0) 以 dword_56B294 表中索引取串；64 int = 256 字节一项 × 52 项（dword_56B294 步进 52 到 0x56b364），BSS 区 [0xDD553C,0xDD893C) 恰 0x3400 字节；表内容运行时填充（PE .data raw 只到 0x20c000，BSS 零）",
+  "source": "2026-12-17 loop31：OnMessage deocmp 引用 dword_DD553C 无 globals 条目（新增未解析 dword_DD553C@@3HA）；address 下界=0xDD553C，上界=下一注解全局 g_nUITitleJDHYOnMessageFormat...@0xDD8A3C/0xDD893C 确界 0x3400；交替表 g_szAttrSuffixPrimary@0xDD533C(256B/项) 先例",
+  "evidence_note": "读点=CCBRoleState.cpp:308 generated；写法=无（追加）"
  }
 }

@@ -1850,6 +1850,29 @@
       },
       "sig_note": "2026-11-18 mangle硬真值全量定谳(CalcHealAmount): int(int,int); 原注解无"
     },
+    "0x004efd70": {
+      "name": "IsRolePairCompatible",
+      "name_note": "0x4efd70 语义：bool __thiscall(CCBRoleState *this, int roleIdx, int nVal) —— 取两者 HP（GetRoleHP）与角色 id（m_Role[0].byMagicUseTime[8][446*idx+3]）；同索引→true，HP 不等→false；HP==2 时按特殊组 {5,7,10}/{8,9} 判断；其余按 this[1].m_id 3x3 组表查同组。调用点 CCBRoleState::WriteBackRoleData(0x4efaf0) 内 `if(sub_4EFD70(this,roleIdx,v13) && v5==2)`：两候选角色可否成对出场。非虚、无 plan 排除。",
+      "name_source": "binary A 级 2026-12-17（objdump/decomp 体语义 + 调用点 WriteBackRoleData 0x4efaf0 上下文）",
+      "source": "[loop31 2026-12-17] 自由 sub_ 转类方法：decomp sub_4EFD70_004efd70.json；callsite pal3/src/Combat/CCBRoleState.cpp:5104；this=CCBRoleState*（ecx）",
+      "evidence_level": "A",
+      "sig_model": {
+        "return": "bool",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "roleIdx"
+          },
+          {
+            "type": "int",
+            "name": "nVal"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      }
+    },
     "0x004efaf0": {
       "evidence_level": "unverified",
       "name": "WriteBackRoleData",

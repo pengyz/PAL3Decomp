@@ -1,4 +1,4 @@
-S1 headers: 739/760 ok  (63s)
+S1 headers: 739/760 ok  (61s)
   FAIL pal3/src/Misc/DICOLORSET.h               C2371: 'DICOLORSET' : redefinition; different basic types
   FAIL pal3/src/Misc/DIDEVCAPS.h                C2011: 'DIDEVCAPS' : 'struct' type redefinition
   FAIL pal3/src/Misc/DIDEVICEINSTANCEA.h        C2011: 'DIDEVICEINSTANCEA' : 'struct' type redefinition
@@ -20,18 +20,18 @@ S1 headers: 739/760 ok  (63s)
   FAIL pal3/src/Misc/lconv.h                    C2011: 'lconv' : 'struct' type redefinition
   FAIL pal3/src/Misc/tagEffClass.h              C2440: '=' : cannot convert from 'int' to 'char [4]'
   FAIL pal3/src/Misc/unchar.h                   C2371: 'unchar' : redefinition; different basic types
-S2 cpp: 232/232 ok | own-fail 0 | imported-only 0  (24s)
+S2 cpp: 232/232 ok | own-fail 0 | imported-only 0  (23s)
 Top root-cause headers (files blocked):
 report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
-[#772] match_objs LRU 删除 1845f7cbde76cbfd
-[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/1c99353e239b8736/manifest.json (971 units)
+[#772] match_objs LRU 删除 cd2c7dc9f8ac7916
+[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/7df27cbe6e2b6e55/manifest.json (971 units)
 S2-passing units to link: 232
 compiled 232/232 objs (0 skipped)
 linking 232 objs ...
 
 === link census ===
-linker errors by code: {'LNK2001': 254, 'LNK2005': 2, 'LNK1120': 1}
-unresolved external symbols: 200 (referenced by 254 sites)
+linker errors by code: {'LNK2001': 235, 'LNK2005': 2, 'LNK1120': 1}
+unresolved external symbols: 181 (referenced by 235 sites)
    32x  ?_TI1_AV_Exception__@@3U_s__ThrowInfo@@A
     9x  ?sub_43DFC0@@YAPAVUIListBox@@PAV1@@Z
     6x  unresolved external symbol _NtCurrentTeb
@@ -42,11 +42,11 @@ unresolved external symbols: 200 (referenced by 254 sites)
     2x  ?PalScript_Cleanup@@YAHZZ
     1x  ?sub_43B3E0@@YAXPAVUIScenePanel@@@Z
     1x  ?sub_51D6E0@@YAHXZ
-    1x  ?dword_DD553C@@3HA
-    1x  ?sub_4EFD70@@YA_NPAVCCBRoleState@@HH@Z
     1x  ?sub_508460@@YAHZZ
     1x  ?j_Method_4D70B0@@YA_NPAX@Z
     1x  ?compiler_init_00509230@@YAXXZ
+    1x  ?sub_5057B0@@YAHZZ
+    1x  ?sub_4E7D70@@YAJPAVCCCTData@@@Z
 duplicate definitions: 0 symbols
 import-lib overrides (gbengine.dll, not ODR): 2 symbols
   [lib] ??1gbLightObj@@UAE@XZ
@@ -56,9 +56,9 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
 ================================================================================
 编译回归检测报告
 ================================================================================
-基线: 20261217_121936
-基线时间: 2026-12-17T12:19:36.882548
-检测时间: 2026-12-17T12:30:09.097269
+基线: 20261217_130007
+基线时间: 2026-12-17T13:00:07.331116
+检测时间: 2026-12-17T13:10:51.704224
 
 📊 摘要:
   总文件数: 992
@@ -69,7 +69,7 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
   持续失败: 21
 
 ✅ 未检测到回归。
-✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261217_123009.json
+✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261217_131051.json
    总文件数: 992
    成功: 971
    失败: 21
@@ -77,18 +77,18 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
 [Link] link-layer probe (LNK census, ratchet gate)...
 
 [Link] unresolved 五桶分类 (tools/link_unresolved_classify.py)...
-[Link] buckets: crt_boundary 2 | unit_not_linked 0 | declared_undefined 188 | signature_mismatch 0 | engine_sdk_boundary 10 = 200
+[Link] buckets: crt_boundary 2 | unit_not_linked 0 | declared_undefined 169 | signature_mismatch 0 | engine_sdk_boundary 10 = 181
 [Link] 真缺口（声明未定义）前 10 条：
         -        sub_43DFC0  (refs=9)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         -        sub_43E120  (refs=5)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         -        PalScript_Cleanup  (refs=2)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         -        sub_43B3E0  (refs=1)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         -        sub_51D6E0  (refs=1)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
-        -        dword_DD553C  (refs=1)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
-        -        sub_4EFD70  (refs=1)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         -        sub_508460  (refs=1)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         -        j_Method_4D70B0  (refs=1)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         -        compiler_init_00509230  (refs=1)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
+        -        sub_5057B0  (refs=1)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
+        -        sub_4E7D70  (refs=1)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
 
 [Regression] diff vs latest baseline:
 
