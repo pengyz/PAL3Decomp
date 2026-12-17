@@ -2224,5 +2224,23 @@
       "verdict": "resolved",
       "note": "loop25 验证：S2 231/231 · 总错误 0 · L1 570 · link declared_undefined 209→204 (-5)/总 216"
     }
+  },
+  {
+    "id": "ev_0139",
+    "subject": "#639_default_ctor_decl",
+    "claim": "emit_headers._needs_default_ctor_decl 旧判据把「基类无 ctor 注解」当「基类无默认 ctor」，误给 44 个生成类补无定义的 Cls(); 声明；改为递归判定（无 ctor 注解的注解类→隐式默认 ctor 可用，bases 递归；should_skip_class/手写 SDK 头保守不可）。loop26 消除 4 个未解析符号：??0MUIDialog@@QAE@XZ / ??0UIStaticEX@@QAE@XZ / ??0UIStaticFlip@@QAE@XZ / ??0ARC_PlayerAtt@@QAE@XZ；declared_undefined 204→200、总 216→212、S2 231/231、总错误 0、L1 570（未变）。",
+    "evidence_refs": [
+      "pipeline/gen/stages/emit_headers.py:2187",
+      "tests/test_emit_headers_default_ctor_decl.py",
+      "data/status/link_unresolved_buckets.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-17",
+    "resolved": {
+      "date": "2026-12-17",
+      "verdict": "resolved",
+      "note": "loop26 验证：/tmp/loop26.log LOOP_EXIT=0；link buckets 216→212（declared_undefined 204→200），S2 231/231、errors 0、L1 570"
+    }
   }
 ]

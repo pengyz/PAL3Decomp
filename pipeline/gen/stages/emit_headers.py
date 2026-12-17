@@ -2186,7 +2186,18 @@ def _amend_varargs_in_lines(lines, va_set=None):
 
 def _needs_default_ctor_decl(cls_name, base_names):
     """[#639] 无 ctor 注解的派生类若基类无默认 ctor（SDK 基类常见），隐式默认
-    ctor 被删 ⇒ 构造点 C2512。补一条默认 ctor 声明，让派生类的合成 ctor 可编译。"""
+    ctor 被删 ⇒ 构造点 C2512。补一条默认 ctor 声明，让派生类的合成 ctor 可编译。
+
+    [2026-12-17 修正] 基类判定不能只看「有无 ctor 注解」：注解类无 ctor 注解
+    ⇒ 生成头不声明 ctor ⇒ 编译器合成隐式默认 ctor（UIDialog : UIWnd 自身有
+    默认 ctor 注解，UIDialog 的合成默认 ctor 可用），旧判据据此误补
+    MUIDialog(); 声明（无定义 ⇒ link 未解析 ??0MUIDialog@@QAE@XZ）。
+    改为递归判定基类是否可默认构造：
+      · 有默认 ctor 注解 → 可
+      · 有 ctor 注解但全带参 → 不可
+      · 无 ctor 注解 → 其 bases 全部可默认构造则可；无 bases → 可
+      · 域排除/手写 SDK 头（should_skip_class）或无注解 → 保守按不可（维持原行为）
+    """
     try:
         ann = _annview.struct_by_class(cls_name) or {}
 
@@ -2208,11 +2219,34 @@ def _needs_default_ctor_decl(cls_name, base_names):
                     return True
             return False
 
+        def _base_constructible(name, _seen=()):
+            if name in _seen:
+                return False
+            if should_skip_class(name):
+                return False
+            _ba = _annview.struct_by_class(name)
+            if _ba is None:
+                return False
+            _own = name.split('::')[-1]
+            if _has_default_ctor(_ba, name):
+                return True
+            for _m in (_ba.get('methods') or {}).values():
+                if not isinstance(_m, dict):
+                    continue
+                _n = str(_m.get('name') or '')
+                if _n in (_own, 'ctor', _own + '::' + _own) \
+                        or 'ctor' in (_m.get('flags') or []):
+                    return False
+            _bases = [str(_b.get('name')) for _b in (_ba.get('bases') or [])
+                      if isinstance(_b, dict) and _b.get('name')]
+            if not _bases:
+                return True
+            return all(_base_constructible(_b, _seen + (name,)) for _b in _bases)
+
         if _has_default_ctor(ann) or not base_names:
             return False
         for _b in base_names:
-            _ba = _annview.struct_by_class(_b)
-            if _ba is None or not _has_default_ctor(_ba, _b):
+            if not _base_constructible(_b):
                 return True
         return False
     except Exception:
