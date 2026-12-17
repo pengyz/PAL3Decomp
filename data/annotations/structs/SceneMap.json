@@ -21,5 +21,42 @@
    "evidence_level": "unverified"
   }
  },
- "methods": {}
+ "methods": {
+    "0x00420270": {
+      "name": "~SceneMap",
+      "source": "归属正名 2026-12-17：0x420270 deleting dtor 调用 0x420290（SceneMap complete dtor，写 vtable 0x56aad8）；vtable 0x56aad8 属 SceneMap（ctor 0x420250 写表 0x56aad8 并清零 m_width@4/m_height@8/m_map@0xc）；0x420430/0x420450 为 SceneMapPlayer 同型对（vtable 0x56aae4）",
+      "evidence_level": "A",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "flags": [
+        "dtor",
+        "deleting"
+      ],
+      "flags_evidence": "IDA名字形态=_scalar_dtor_0270(??1/??_G析构族); 体=deleting 三段式（call 0x420290 + flag test + operator delete 0x541d10），flags位测硬证",
+      "name_note": "归属从 RoleSystem 迁至 SceneMap：vtable 0x56aad8 三槽 [0x4202f0,0x4202a0,0x420270] 与 SceneMap ctor 0x420250 写表/清字段 m_width@4 m_height@8 m_map@0xc 一致；0x420290 body = mov dword ptr [ecx],0x56aad8; ret（complete dtor vptr 复位）"
+    },
+    "0x00420290": {
+      "name": "~SceneMap",
+      "source": "归属正名 2026-12-17：体 mov dword ptr [ecx],0x56aad8; ret（7B）= complete dtor vptr 复位；被 SceneMap deleting dtor 0x420270 调用；调用者 SceneMapPlayer complete dtor 0x420450（本址写 vptr 0x56aae4 后 HideAll + 析构 m_image@0x38 再 call 本址）；vtable 0x56aad8 的写者=SceneMap ctor 0x420250（清 m_width@4/m_height@8/m_map@0xc）",
+      "evidence_level": "A",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "flags": [
+        "dtor"
+      ],
+      "role": "complete_dtor",
+      "product_of": "0x00420270",
+      "name_note": "stdcall? no: c7 01 d8 aa 56 00 c3 90 = mov dword ptr [ecx],0x56aad8; ret（thiscall 无栈参）。原注解名 RoleSystem+ctor 为错挂（RoleSystem 实为 0x408460 区段、vtable 0x56ae..）；plan 原 exclude declaration_only/compiler_product 已解除使发射定义"
+    }
+ }
 }

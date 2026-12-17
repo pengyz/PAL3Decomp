@@ -18682,19 +18682,6 @@
   {
     "basis": "#629 N22a 对偶闭环 §6.3；C8 产物族豁免（complete 侧=编译器产物，无独立源定义）",
     "decision": "exclude",
-    "evidence": "target 0x00420290 body=c7 01 d8 aa 56 00 c3 90 (vptr->0x0056aad8); deleting 0x00420270 slot0 call rel32 -> 0x00420290; vtable writer = class ctor/array-construct path (see asm)",
-    "evidence_level": "A",
-    "provenance": "n22_pair_closure.json#0x00420290",
-    "reason": "declaration_only",
-    "rule_fired": [
-      "compiler_product"
-    ],
-    "source": "#633 C8 产物族回迁",
-    "va": "0x00420290"
-  },
-  {
-    "basis": "#629 N22a 对偶闭环 §6.3；C8 产物族豁免（complete 侧=编译器产物，无独立源定义）",
-    "decision": "exclude",
     "evidence": "target 0x0053f4f0 body=c7 01 58 0a 57 00 c3 90 (vptr->0x00570a58); deleting 0x0053f4d0 slot0 call rel32 -> 0x0053f4f0; vtable writer = class ctor/array-construct path (see asm)",
     "evidence_level": "A",
     "provenance": "n22_pair_closure.json#0x0053f4f0",

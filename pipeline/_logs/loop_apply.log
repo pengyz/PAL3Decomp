@@ -50,6 +50,7 @@ WARN: structs[UICamera]: 'm_bUICameraFlagB' at offset 0x7e 尾部大写单字母
 WARN: CXX_GATE:baseline_stale:same_addr:0x4BEF50:_UIWnd|~UIWnd
 WARN: N15[advisory普查]: 6个有vtable类无ctor证据=伪造候选(身份案队列): CCBUICtrl,PalScriptWaitObj,ScreenEffectRingNode,SkillUI,SwordUI,UIPanel
 WARN: N16:退役字段遗留(迁移中, WARN) declaration_only=0 signature=32 sig=0 (structs 全域含 known_methods；清零后转硬错)
+WARN: REF:gen 树(1797469954)早于最新注解(1797472536)——生成头陈旧, resolve 结果以陈旧声明域为准; codegen 后复跑
 WARN: REF:sdk-platform-typedef globals:0x00573860:type type='const IID' —— SDK 平台 typedef（include/pal3 无定义，白名单 #693）
 WARN: N30全局重叠警告（4 类 436 对，判据/样例见 data/status/n30_explained.json）：无定义 35 / 容器视图 319 / 占位伪对象 77 / 元素视图 5
 WARN: N30: double-defined=0 / advisory=1 类,436 对
@@ -64,7 +65,7 @@ WARN: N20a[UIAnimateCtrlEX]:0x00452830 del 压制态 L1 载体(注册符号 va=0
 WARN: N20a[UIFrameContainer]:0x00442370 del 压制态 L1 载体(注册符号 va=0x00442370 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
 WARN: N20a[UISceneFrm]:0x00459240 del 压制态 L1 载体(注册符号 va=0x00459240 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
 WARN: N20a[gbBinkVideo]:0x00524110 del 压制态 L1 载体(注册符号 va=0x00524110 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
-WARN: N22[dtor对偶闭环]: N22a 完全形缺失/误名 5 + N22b 裸claim 2 ——工作清单 data/status/n22_pair_closure.json(三态裁决逐案)
+WARN: N22[dtor对偶闭环]: N22a 完全形缺失/误名 4 + N22b 裸claim 2 ——工作清单 data/status/n22_pair_closure.json(三态裁决逐案)
 WARN: name_drift: globals[0x00d8b4a0] 注解名'dword_D8B4A0' != IDB名'unk_D8B4A0'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x0056af80] 注解名'stru_56AF80' != IDB名'byte_56AF80'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x005706cc] 注解名'stru_5706CC' != IDB名'byte_5706CC'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
@@ -98,7 +99,7 @@ WARN: N23[STRUCT-HOLE] 新增类 UIPanel uncovered=155B
   unknown: _fix_637_member_zero_subscript (pipeline/gen/stages/stage5_fixup.py:5410)
   unknown: _fix_637_unknown_libname (pipeline/gen/stages/stage5_fixup.py:5389)
   …余 90 条 unknown（PAL3_FIXUP_PROOF_FULL=1 看全量）
-  (advisory 明细 48 条已折叠为 8 类；PAL3_CHECK_FULL_WARN=1 看明细)
+  (advisory 明细 49 条已折叠为 8 类；PAL3_CHECK_FULL_WARN=1 看明细)
 
 0 new errors, 8 warnings — PASS
 

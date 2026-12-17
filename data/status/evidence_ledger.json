@@ -2242,5 +2242,24 @@
       "verdict": "resolved",
       "note": "loop26 验证：/tmp/loop26.log LOOP_EXIT=0；link buckets 216→212（declared_undefined 204→200），S2 231/231、errors 0、L1 570"
     }
+  },
+  {
+    "id": "ev_0140",
+    "subject": "SceneMap_dtor_ownership",
+    "claim": "0x420270/0x420290 属 SceneMap（complete dtor + deleting dtor），非 RoleSystem：vtable 0x56aad8 三槽 [0x4202f0,0x4202a0,0x420270] 与 SceneMap ctor 0x420250（写表 0x56aad8、清零 m_width@4/m_height@8/m_map@0xc）一致；0x420290 body mov [ecx],0x56aad8;ret 被 0x420270 deleting dtor 与 SceneMapPlayer complete dtor 0x420450 调用（0x420450 写 vptr 0x56aae4、HideAll 0x4208a0、析构 m_image@0x38 后 call）；RoleSystem.json 原把两址错挂为 RoleSystem ctor/dtor。",
+    "evidence_refs": [
+      "data/annotations/structs/RoleSystem.json",
+      "data/annotations/structs/SceneMap.json",
+      "asm/pal3/vtables.json",
+      "original/PAL3.exe"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-17",
+    "resolved": {
+      "date": "2026-12-17",
+      "verdict": "resolved",
+      "note": "loop27 验证：/tmp/loop27.log S2 232/232（+1 单元 SceneMap.cpp）·总错误 0·L1 570→571·link declared_undefined 200→199（??0RoleSystem@@QAE@XZ 消失）；SceneMap.h 声明 ~SceneMap//0x00420270、SceneMap.cpp 定义 //0x00420290；0x420430/0x420910 deleting dtor 成为 L1"
+    }
   }
 ]

@@ -18,28 +18,28 @@
   "/Gd"
  ],
  "stats": {
-  "symbols": 3950,
-  "matched": 3522,
-  "unmatched": 689,
-  "match_L1": 570,
+  "symbols": 3956,
+  "matched": 3526,
+  "unmatched": 693,
+  "match_L1": 571,
   "match_L1_semantic": 35,
-  "partial": 2710,
+  "partial": 2711,
   "oob": 0,
   "compile_skip": 2,
   "oob_text_end": 0,
   "oob_file_end": 0,
-  "unresolved_synth": 242,
-  "reloc_total": 37949,
-  "reloc_ok": 7014,
+  "unresolved_synth": 244,
+  "reloc_total": 37951,
+  "reloc_ok": 7018,
   "reloc_mismatch": 0,
-  "reloc_unresolved": 30935,
-  "rsite_total": 37949,
+  "reloc_unresolved": 30933,
+  "rsite_total": 37951,
   "rsite_unaligned": 36801,
-  "l1_bytes": 22496,
-  "l1_hidden_reloc_bytes": 3243,
-  "l1_reloc_covered_bytes": 4592,
-  "rsite_ok": 324,
-  "rsite_class_ok": 752,
+  "l1_bytes": 22526,
+  "l1_hidden_reloc_bytes": 3247,
+  "l1_reloc_covered_bytes": 4600,
+  "rsite_ok": 325,
+  "rsite_class_ok": 753,
   "rsite_unresolved": 41,
   "rsite_unresolved_samples": [
    {
@@ -274,13 +274,6 @@
     "sym": "??_7RenderTarget3@@6B@"
    },
    {
-    "va": "0x00420270",
-    "off": 4,
-    "tgt": "0x00420290",
-    "exp": "sub_420290",
-    "sym": "??1RoleSystem@@UAE@XZ"
-   },
-   {
     "va": "0x00420910",
     "off": 4,
     "tgt": "0x00420930",
@@ -321,6 +314,13 @@
     "tgt": "0x00483380",
     "exp": "sub_483380",
     "sym": "??1StateUI@@UAE@XZ"
+   },
+   {
+    "va": "0x00420910",
+    "off": 4,
+    "tgt": "0x00420930",
+    "exp": "sub_420930",
+    "sym": "??1RoleSystem@@UAE@XZ"
    },
    {
     "va": "0x0044f030",
@@ -501,7 +501,12 @@
    {
     "symbol": "??_GRoleSystem@@UAEPAXI@Z",
     "name": "RoleSystem::`scalar deleting destructor'(uint)",
-    "va": "0x00420270"
+    "va": "0x00420430"
+   },
+   {
+    "symbol": "??_GRoleSystem@@UAEPAXI@Z",
+    "name": "RoleSystem::`scalar deleting destructor'(uint)",
+    "va": "0x00420910"
    },
    {
     "symbol": "??_GRoleSystem@@UAEPAXI@Z",
@@ -545,7 +550,7 @@
     "??_GScreenEffect@@UAEPAXI@Z"
    ]
   },
-  "carrier_suspect_l1_n": 8
+  "carrier_suspect_l1_n": 9
  },
  "rows": [
   {
@@ -15912,12 +15917,21 @@
    "size": 306
   },
   {
+   "file": "pal3/src/Misc/SceneMap.cpp",
+   "symbol": "??1SceneMap@@QAE@XZ",
+   "name": "SceneMap::~SceneMap(void)",
+   "va": "0x00420290",
+   "status": "partial",
+   "match_pct": 0.0,
+   "size": 7
+  },
+  {
    "file": "pal3/src/Misc/SceneMapPlayer.cpp",
    "symbol": "??0SceneMapPlayer@@QAE@XZ",
    "name": "SceneMapPlayer::SceneMapPlayer(void)",
    "va": "0x004203c0",
    "status": "partial",
-   "match_pct": 43.4,
+   "match_pct": 46.5,
    "size": 99
   },
   {
@@ -23772,15 +23786,6 @@
    "file": "pal3/src/Role/RoleSystem.cpp",
    "symbol": "??_GRoleSystem@@UAEPAXI@Z",
    "name": "RoleSystem::`scalar deleting destructor'(uint)",
-   "va": "0x00420270",
-   "status": "match_L1",
-   "match_pct": 100.0,
-   "size": 30
-  },
-  {
-   "file": "pal3/src/Role/RoleSystem.cpp",
-   "symbol": "??_GRoleSystem@@UAEPAXI@Z",
-   "name": "RoleSystem::`scalar deleting destructor'(uint)",
    "va": "0x00420430",
    "status": "match_L1",
    "match_pct": 100.0,
@@ -27806,7 +27811,7 @@
    "name": "ScriptSystem::ProcessScriptEvent(int,int,int)",
    "va": "0x004890a0",
    "status": "partial",
-   "match_pct": 19.2,
+   "match_pct": 19.4,
    "size": 2809
   },
   {
@@ -30034,6 +30039,24 @@
   },
   {
    "file": "pal3/src/globals.cpp",
+   "symbol": "??_GRoleSystem@@UAEPAXI@Z",
+   "name": "RoleSystem::`scalar deleting destructor'(uint)",
+   "va": "0x00420430",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 30
+  },
+  {
+   "file": "pal3/src/globals.cpp",
+   "symbol": "??_GRoleSystem@@UAEPAXI@Z",
+   "name": "RoleSystem::`scalar deleting destructor'(uint)",
+   "va": "0x00420910",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 30
+  },
+  {
+   "file": "pal3/src/globals.cpp",
    "symbol": "??_GUIGameFrm@@UAEPAXI@Z",
    "name": "UIGameFrm::`scalar deleting destructor'(uint)",
    "va": "0x0044f030",
@@ -32009,11 +32032,6 @@
    "RoleSystem::StartHalfSpeedMovement(void)",
    4270672,
    63
-  ],
-  [
-   "RoleSystem::`scalar deleting destructor'(uint)",
-   4326000,
-   30
   ],
   [
    "RoleSystem::`scalar deleting destructor'(uint)",
