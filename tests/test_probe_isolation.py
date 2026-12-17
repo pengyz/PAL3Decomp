@@ -70,6 +70,17 @@ def test_probe_workers(monkeypatch):
     assert pc._probe_workers() == 6
 
 
+def test_probe_timeout(monkeypatch):
+    monkeypatch.delenv('PROBE_TIMEOUT', raising=False)
+    assert pc._cl_timeout() == 90
+    monkeypatch.setenv('PROBE_TIMEOUT', '180')
+    assert pc._cl_timeout() == 180
+    monkeypatch.setenv('PROBE_TIMEOUT', '0')
+    assert pc._cl_timeout() == 1
+    monkeypatch.setenv('PROBE_TIMEOUT', 'nope')
+    assert pc._cl_timeout() == 90
+
+
 def test_asm_diff_uses_probe_obj_dir():
     tools_dir = os.path.join(REPO_ROOT, 'tools')
     if tools_dir not in sys.path:

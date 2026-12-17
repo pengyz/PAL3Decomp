@@ -109,7 +109,23 @@ def _probe_workers():
         return 6
 
 
-def run_cl(args, timeout=90, flags=('/nologo', '/TP', '/c', '/W3')):
+def _cl_timeout():
+    """Timeout for one cl.exe run, seconds (env PROBE_TIMEOUT, default 90).
+
+    Gate 0 (2026-12-17): two concurrent worktrees x 2 workers on a memory-tight
+    box made cl.exe on one tree exceed 90 s at random (harness_error 'timeout
+    after 90s'; same tree passed on quiet runs). Raise this for a loaded box
+    instead of silently accepting the harness error.
+    """
+    try:
+        return max(1, int(os.environ.get('PROBE_TIMEOUT', '90')))
+    except (TypeError, ValueError):
+        return 90
+
+
+def run_cl(args, timeout=None, flags=('/nologo', '/TP', '/c', '/W3')):
+    if timeout is None:
+        timeout = _cl_timeout()
     if NATIVE_WIN:
         prefix = [wpath(CL)]
     else:

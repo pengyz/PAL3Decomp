@@ -228,7 +228,7 @@ idb_xrefs(database="<session_id>", address="0x401000")
 要并行走 annotation 批次，只能在 **主库目录树外的 git worktree** 里跑，并用 bootstrap 脚本准备环境：
 
 ```bash
-python3 pipeline/worktree_setup.py /tmp/pal3_wt_<name>    # 建 worktree + 本地 pipeline.toml + 隔离校验 + init/export
+python3 pipeline/worktree_setup.py /tmp/pal3_wt_<name>    # 建 worktree + 本地 pipeline.toml + 隔离校验 + export/codegen/s1+s2
 cd /tmp/pal3_wt_<name> && python3 pipeline/cli.py loop --expect-s2 <base> --expect-errors <base> --expect-l1 <base>
 ```
 
@@ -236,13 +236,13 @@ bootstrap（`pipeline/worktree_setup.py`，不要手工挑步骤）：
 1. 拒绝目标在主库目录树内（`pipeline/config.py:_find_project_root` 向上找 `pipeline.toml`，会拾到主库绝对路径配置，codegen 写回主库）；
 2. `git worktree add`（默认 `--detach`，可 `--branch`）；
 3. 写 worktree 本地 `pipeline.toml`：`[binary]`/`[paths]` 全相对（`original/PAL3.exe`、`original/PAL3.exe.raw.i64`、`original/PAL3.exe.i64`、`data/annotations`、`data/pdb`、`asm/pal3/decomp`、`pal3/src`），`[ida].path` 沿用主库；
-4. 从主库复制 `original/PAL3.exe.raw.i64`（pristine raw，可安全复制）；
+4. 先从主库复制 `original/PAL3.exe.raw.i64`（pristine raw），再**默认克隆主库 work IDB** `original/PAL3.exe.i64` 作为起点（fresh-IDB(raw+annotations) ≠ 主库累积 work IDB：Gate 0 实测 fresh 读 S2 81/232 / ~1012 errors、decomp 字段名 off_5B0DA4 vs aWa001；`--from-raw` 才走 `cli.py init`，仅作可复现性试验）；同时 seed `build/gbengine/gbengine.lib`（worktree 子模块未 init 时 link_probe 会 407 vs 180 未解析）；
 5. 子进程断言 `pipeline.config.PROJECT_ROOT` 及全部配置路径都在 worktree 内、不在主库内；
-6. 跑 `cli.py init`（生成/初始化 worktree 自有 `original/PAL3.exe.i64`）、`cli.py export` 与 `cli.py codegen all`（生成头/source 是 gitignored 的；缺 `codegen` 时 `cli.py apply` 前置 check 会报 vtable 未解析回归：329 vs 基线 168，Gate 0 实测 2026-12-17；可选 `--no-codegen` 跳过）；
+6. 跑 `cli.py export`、`cli.py codegen all --skip-probe`、再 `cli.py probe s1` + `cli.py probe s2`（生成头 source 与 `probe_census.json` 都 gitignored：缺 codegen 时 apply 前置 check 报 vtable 未解析回归 329 vs 168；缺 S1 census 时 codegen 内建 probe s2 会触发 regression_detector「21 S1 units vanished」；不要用 `probe all`——其 link probe 在并发 bootstrap 的内存紧张机上被 OOM 杀；可选 `--no-codegen` 跳过）；
 7. 列出硬编码主库 IDB 路径的 `tools/probe_*_2026*.py` 等脚本——**不要在 worktree 跑它们**（并发锁主库 IDB，apply/export 会 EXIT=4 静默失败）。
 
 工具级隔离点：
-- `pipeline/probe_compile.py`：`OBJ_DIR` 默认 `/tmp/pal3_probe_<sha1(abspath(REPO))[:8]>`（`PAL3_OBJ_DIR` 可覆盖）；`PROBE_WORKERS`（默认 6；非法值回落 6，最小 1）控制 probe 线程数；`normalize_err_path` 按 `abspath(REPO)` 前缀剥离（含 `z:` 与大小写），不再依赖目录名 `PAL3Decomp/`。
+- `pipeline/probe_compile.py`：`OBJ_DIR` 默认 `/tmp/pal3_probe_<sha1(abspath(REPO))[:8]>`（`PAL3_OBJ_DIR` 可覆盖）；`PROBE_WORKERS`（默认 6；非法值回落 6，最小 1）控制 probe 线程数；`PROBE_TIMEOUT`（默认 90s，`run_cl` 单次 cl.exe 超时；内存紧张机上并发跑 loop 时上调到 180）；`normalize_err_path` 按 `abspath(REPO)` 前缀剥离（含 `z:` 与大小写），不再依赖目录名 `PAL3Decomp/`。
 - `tools/asm_diff.py` 复用 `probe_compile.OBJ_DIR`；`compare_pal3.py`、`link_probe.py` 本就复用 `pc.OBJ_DIR`。
 - `pipeline/ida/export_full.py` 诊断日志写 `<worktree>/pipeline/_logs/s1_diag.log`（不再写 `/tmp/s1_diag.log`）。
 - `pipeline/gen/stages/stage5_fixup.py` 的 `PROJECT_ROOT` 默认取脚本上四级目录（不再硬编码主库路径）。
@@ -252,7 +252,7 @@ bootstrap（`pipeline/worktree_setup.py`，不要手工挑步骤）：
 - **分支 loop 读数是候选**。分支里 loop 自动写的 `data/status/*`（`s4_baseline.json`、`s4_diff_detail.json`、`s4_l1_identity_cur.json`、`link_census.json`、`link_unresolved_buckets.json`、`link_buckets_baseline.json`、`baselines/latest.json`、`match_objs/*`、`n22_pair_closure.json`、`synth_globals_freeze.json`、`pal3_registry.jsonl`、`_loop_last.json`）与 `pipeline/_logs/loop_*.log` **不要提交，也不要带回主库**。
 - 合并前只提交 annotation/源码/测试/CLAUDE.md 等语义改动；合并后**在主库重跑一次权威 `loop --expect-*`**（唯一权威读数），再用当轮读数更新 CLAUDE.md 的基线行与证据台账；**分支里不改 CLAUDE.md 的 loop 基线行**。
 - 分支证据条目只写主库台账（`PAL3_EVIDENCE_LEDGER` 指向主库文件），避免两个 worktree 从同一 base 各自发同号 `ev_XXXX`。
-- 并发上限：先按 2 个 worktree × `PROBE_WORKERS=3` 试跑（20 核 / 31G）；fresh-IDB 与主库累积 IDB 读数一致性见 Gate 0 实测记录。
+- 并发上限与 Gate 0 实测（2026-12-17）：2 个 worktree × `PROBE_WORKERS=2` 并发 loop 在本机（20 核 / 31G，桌面应用常占 ~23-27G）实测——一个 worktree 全过（`apply 68.6s · export 152.4s · codegen 509.8s · probe 241.2s · match 567.7s`；S2 232/232 · 错误 0 · L1 575 · link 180，断言全满足）；另一个在外部内存压力窗口出现 cl.exe 90s timeout（`harness_error`，S2 230/232，2 个单元超时），同源 stress（双树同时 s2 census）0 timeout、空闲单树同参数通过、主库 IDB mtime 与 git status 未变 ⇒ 隔离成立、超时是环境压力而非跨树污染。内存紧张机并发时用 `PROBE_WORKERS=1`、`PROBE_TIMEOUT=180`，或错峰。fresh-IDB（raw+annotations）与主库累积 work IDB 不等价（Gate 0 实测 fresh S2 81/232、~1012 errors、decomp 字段名 off_5B0DA4 vs aWa001）⇒ bootstrap 默认克隆主库 work IDB，`--from-raw` 仅作可复现性测试。
 
 
 ### ⚠️ 衰退纪律：衰退 ≠ 必然回撤（2026-10-16 新增）

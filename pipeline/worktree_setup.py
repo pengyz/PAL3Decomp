@@ -9,7 +9,7 @@ checkout; report/commit ownership rules live in CLAUDE.md (锁/基线节).
 Usage:
   python3 pipeline/worktree_setup.py <worktree-dir> [--base REF] [--branch NAME]
                                      [--main-root DIR] [--no-init] [--no-export]
-                                     [--force]
+                                     [--no-codegen] [--force]
 
 Steps:
   1. refuse a target inside the main checkout (config._find_project_root walks
@@ -17,12 +17,35 @@ Steps:
   2. `git worktree add` (detached, or -b NAME);
   3. write a worktree-local pipeline.toml: relative [binary]/[paths], same
      [ida].path as the main toml;
-  4. seed original/PAL3.exe.raw.i64 from main (pristine raw IDB, safe to copy);
+  4. seed original/PAL3.exe.raw.i64 from main (pristine raw IDB, safe to copy)
+     and copy main's current work IDB original/PAL3.exe.i64 as the starting
+     point (default).  A fresh IDB built from raw + annotations is NOT
+     equivalent to main's cumulative work IDB (Gate 0, 2026-12-17: fresh-IDB
+     codegen read S2 81/232 vs main 232/232, ~1012 errors) — pass --from-raw
+     only for reproducibility testing, then `cli.py init` runs instead;
   5. verify via a subprocess that pipeline.config resolves PROJECT_ROOT to the
      worktree and every configured path stays inside the worktree;
-  6. run `cli.py init` then `cli.py export` inside the worktree (unless --no-*);
+  6. run `cli.py export`, `cli.py codegen all --skip-probe`, then
+     `cli.py probe s1` + `cli.py probe s2` inside the worktree (unless --no-*) —
+     generated headers are gitignored, and `cli.py apply`'s pre-gate check fails
+     with vtable-unresolved regression (329 vs baseline 168) when they are
+     absent (Gate 0, 2026-12-17).  The two probes are required:
+     `probe_census.json` is gitignored, so a fresh checkout has no S1 census;
+     codegen's built-in `probe s2` would otherwise trip regression_detector's
+     "21 S1 units vanished" check (Gate 0, 2026-12-17).  Avoid `probe all`
+     here — its link probe is heavy enough to be OOM-killed under concurrent
+     bootstraps on a 31G machine;
   7. list tools/scripts that hardcode the main root (they open the main IDB
      directly and MUST NOT be run from a worktree).
+
+Concurrent capacity (Gate 0, 2026-12-17): two worktrees x PROBE_WORKERS=2 on a
+31G box passed for one tree and hit cl.exe 90 s timeouts ('harness_error:
+timeout after 90s') on the other while the machine was memory-starved (external
+apps held ~23-27G).  The timeouts were environmental (same tree passed on quiet
+runs; same-source stress with both trees compiling saw 0 timeouts), not cross-
+tree contamination.  On a loaded box use `PROBE_WORKERS=1` per worktree and/or
+`PROBE_TIMEOUT=180` (single cl.exe timeout, default 90 s), or run batches
+serially.
 """
 import argparse
 import json
@@ -126,6 +149,10 @@ def main(argv=None):
     ap.add_argument('--main-root', default=str(REPO))
     ap.add_argument('--no-init', action='store_true')
     ap.add_argument('--no-export', action='store_true')
+    ap.add_argument('--no-codegen', action='store_true')
+    ap.add_argument('--from-raw', action='store_true',
+                    help='build a fresh IDB via cli.py init from raw instead of '
+                         'cloning main work IDB (Gate 0: readings differ)')
     ap.add_argument('--force', action='store_true',
                     help='overwrite an existing worktree pipeline.toml')
     a = ap.parse_args(argv)
@@ -173,6 +200,45 @@ def main(argv=None):
     elif not dst_raw.exists():
         print('[worktree] raw IDB absent; cli.py init will create it from exe')
 
+    src_work = main_root / 'original' / 'PAL3.exe.i64'
+    dst_work = wt / 'original' / 'PAL3.exe.i64'
+    need_init = a.from_raw
+    if need_init:
+        print('[worktree] --from-raw: fresh IDB via cli.py init (readings may diverge)')
+    elif src_work.exists():
+        try:
+            gd = subprocess.run(['git', '-C', str(main_root), 'status', '--porcelain',
+                                 '--', 'data/annotations'],
+                                capture_output=True, text=True)
+            if gd.stdout.strip():
+                print('[worktree] WARNING: main data/annotations has uncommitted '
+                      'changes; cloned IDB may not match the worktree base commit')
+        except Exception:
+            pass
+        dst_work.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(str(src_work), str(dst_work))
+        print('[worktree] cloned main work IDB: %s' % dst_work)
+    else:
+        print('[worktree] main work IDB missing: %s' % src_work, file=sys.stderr)
+        return 2
+
+    # Seed the gbengine import lib: link_probe.py links against
+    # build/gbengine/gbengine.lib (gitignored) or the pal3-redivivus submodule
+    # copy; a fresh worktree has neither, so the link gate reports 407
+    # unresolved engine imports instead of 180 (Gate 0, 2026-12-17).
+    src_lib = main_root / 'build' / 'gbengine' / 'gbengine.lib'
+    dst_lib = wt / 'build' / 'gbengine' / 'gbengine.lib'
+    if dst_lib.exists():
+        pass
+    elif src_lib.exists():
+        dst_lib.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(str(src_lib), str(dst_lib))
+        print('[worktree] seeded gbengine.lib: %s' % dst_lib)
+    else:
+        print('[worktree] WARNING: gbengine.lib not found in main (%s); '
+              'link gate will report engine-symbol unresolved' % src_lib,
+              file=sys.stderr)
+
     ok, vals = worktree_ok(wt, main_root)
     print('[worktree] isolation check: %s' % ('OK' if ok else 'FAILED'))
     print('  ' + json.dumps(vals, ensure_ascii=False))
@@ -186,7 +252,7 @@ def main(argv=None):
         for h in hits:
             print('  - ' + h)
 
-    if not a.no_init:
+    if need_init and not a.no_init:
         print('[worktree] running cli.py init ...')
         r = subprocess.run([sys.executable, 'pipeline/cli.py', 'init'],
                            cwd=str(wt))
@@ -200,10 +266,29 @@ def main(argv=None):
         if r.returncode != 0:
             print('[worktree] ERROR: export failed', file=sys.stderr)
             return r.returncode
+    if not a.no_init and not a.no_codegen:
+        print('[worktree] running cli.py codegen all --skip-probe ...')
+        r = subprocess.run([sys.executable, 'pipeline/cli.py', 'codegen', 'all',
+                            '--skip-probe'], cwd=str(wt))
+        if r.returncode != 0:
+            print('[worktree] ERROR: codegen all failed', file=sys.stderr)
+            return r.returncode
+        # probe all also runs the link probe (wine link.exe on all units) —
+        # heavy (OOM-killed when two bootstraps ran it concurrently on a
+        # 31G box, Gate 0 2026-12-17).  Two layer probes are enough to seed
+        # probe_census.json (S1+S2); the link gate runs inside `loop` anyway.
+        for _layer in ('s1', 's2'):
+            print('[worktree] running cli.py probe %s (seeds census) ...' % _layer)
+            r = subprocess.run([sys.executable, 'pipeline/cli.py', 'probe', _layer],
+                               cwd=str(wt))
+            if r.returncode != 0:
+                print('[worktree] ERROR: probe %s failed' % _layer, file=sys.stderr)
+                return r.returncode
 
     print('[worktree] ready: %s' % wt)
     print('[worktree] next: cd %s && python3 pipeline/cli.py loop '
           '--expect-s2 <base> --expect-errors <base> --expect-l1 <base>' % wt)
+    print('[worktree] hint: on a loaded box run with PROBE_WORKERS=1 PROBE_TIMEOUT=180')
     return 0
 
 
