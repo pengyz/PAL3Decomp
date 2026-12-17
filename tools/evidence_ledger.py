@@ -45,7 +45,10 @@ from io import StringIO
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-LEDGER = REPO / 'data' / 'status' / 'evidence_ledger.json'
+# PAL3_EVIDENCE_LEDGER: worktree agents point at the single main ledger so ev
+# ids stay globally unique (see _locked() below); default stays repo-local.
+LEDGER = Path(os.environ.get('PAL3_EVIDENCE_LEDGER',
+                             str(REPO / 'data' / 'status' / 'evidence_ledger.json')))
 
 AUTHORITIES = ('A', 'B', 'C', 'D')
 STATUSES = ('open', 'resolved', 'contradicted')
@@ -91,6 +94,35 @@ def _parse(argv, known_values, known_flags):
         positional.append(tok)
         i += 1
     return opts, positional
+
+
+import contextlib
+
+
+@contextlib.contextmanager
+def _locked(path):
+    """Cross-process exclusive lock around read-modify-write of the ledger.
+
+    Parallel worktrees may share one ledger (PAL3_EVIDENCE_LEDGER); flock on a
+    sidecar .lock file serialises id allocation and saves so two branches from
+    the same base cannot mint the same ev_XXXX id.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fh = open(str(path) + '.lock', 'a+')
+    try:
+        try:
+            import fcntl
+            fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+        except ImportError:
+            pass
+        yield
+    finally:
+        try:
+            import fcntl
+            fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+        except Exception:
+            pass
+        fh.close()
 
 
 def _load(path):
@@ -144,26 +176,27 @@ def _cmd_add(path, argv):
         _die('--status 必须是 %s' % '/'.join(STATUSES))
     if status != 'open' and not note:
         _die('登记非 open 状态必须给 --note（写明裁决出处：工具输出/commit/文件:行）')
-    entries = _load(path)
-    for e in entries:
-        if e.get('subject') == subject and e.get('claim') == claim:
-            _die('重复条目：同 subject+claim 已存在为 %s（如需更新请 resolve 或登记更精确的 claim）'
-                 % e['id'])
-    today = date.today().isoformat()
-    entry = {
-        'id': _next_id(entries),
-        'subject': subject,
-        'claim': claim,
-        'evidence_refs': refs,
-        'authority': authority,
-        'status': status,
-        'created': today,
-        'resolved': None,
-    }
-    if status != 'open':
-        entry['resolved'] = {'date': today, 'verdict': status, 'note': note}
-    entries.append(entry)
-    _save(path, entries)
+    with _locked(path):
+        entries = _load(path)
+        for e in entries:
+            if e.get('subject') == subject and e.get('claim') == claim:
+                _die('重复条目：同 subject+claim 已存在为 %s（如需更新请 resolve 或登记更精确的 claim）'
+                     % e['id'])
+        today = date.today().isoformat()
+        entry = {
+            'id': _next_id(entries),
+            'subject': subject,
+            'claim': claim,
+            'evidence_refs': refs,
+            'authority': authority,
+            'status': status,
+            'created': today,
+            'resolved': None,
+        }
+        if status != 'open':
+            entry['resolved'] = {'date': today, 'verdict': status, 'note': note}
+        entries.append(entry)
+        _save(path, entries)
     print('已登记 %s [%s/%s] %s :: %s' % (entry['id'], authority, status, subject, claim))
     return 0
 
@@ -179,18 +212,19 @@ def _cmd_resolve(path, argv):
         _die('--verdict 必须是 resolved|contradicted')
     if not note:
         _die('resolve 必须 --note 写明裁决依据（工具输出/commit/ev id）')
-    entries = _load(path)
-    for e in entries:
-        if e.get('id') == eid:
-            if e.get('status') != 'open':
-                _die('%s 当前状态为 %s（非 open），拒绝重复裁决（生命周期不可回退）'
-                     % (eid, e.get('status')))
-            e['status'] = verdict
-            e['resolved'] = {'date': date.today().isoformat(),
-                             'verdict': verdict, 'note': note}
-            _save(path, entries)
-            print('已裁决 %s -> %s :: %s' % (eid, verdict, note))
-            return 0
+    with _locked(path):
+        entries = _load(path)
+        for e in entries:
+            if e.get('id') == eid:
+                if e.get('status') != 'open':
+                    _die('%s 当前状态为 %s（非 open），拒绝重复裁决（生命周期不可回退）'
+                         % (eid, e.get('status')))
+                e['status'] = verdict
+                e['resolved'] = {'date': date.today().isoformat(),
+                                 'verdict': verdict, 'note': note}
+                _save(path, entries)
+                print('已裁决 %s -> %s :: %s' % (eid, verdict, note))
+                return 0
     _die('未找到 %s' % eid)
 
 

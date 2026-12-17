@@ -236,7 +236,9 @@ def log(msg):
     log_lines.append(str(msg))
     print(msg)
     try:
-        with open('/tmp/s1_diag.log', 'a') as _f:
+        _ld = os.path.join(PROJECT_ROOT, 'pipeline', '_logs')
+        os.makedirs(_ld, exist_ok=True)
+        with open(os.path.join(_ld, 's1_diag.log'), 'a') as _f:
             _f.write(str(msg) + '\n')
     except Exception:
         pass

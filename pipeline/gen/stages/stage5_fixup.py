@@ -5144,7 +5144,8 @@ def _enum_type_names():
     if _ENUM_NAMES_CACHE is not None:
         return _ENUM_NAMES_CACHE
     import glob, re as _re, os as _os
-    root = _os.environ.get('PROJECT_ROOT', '/home/peng/workspace/PAL3Decomp')
+    root = _os.environ.get('PROJECT_ROOT') or _os.path.dirname(_os.path.dirname(
+        _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))))
     names = set()
     for pat in ('include/gbengine/*.h', 'include/*.h'):
         for f in glob.glob(_os.path.join(root, pat)):

@@ -37,8 +37,24 @@ SRC = os.path.join(REPO, 'pal3', 'src')
 # MSVC6 CL.EXE is a native Win32 binary: run it directly on Windows, via
 # wine elsewhere. Keep the scratch dir off the repo on both platforms.
 NATIVE_WIN = (os.name == 'nt')
-OBJ_DIR = os.path.join(os.environ.get('TEMP', '/tmp') if NATIVE_WIN else '/tmp',
-                       'pal3_probe')
+def _default_obj_dir():
+    """Per-checkout scratch dir: PAL3_OBJ_DIR override, else hash of REPO.
+
+    Worktree isolation (2026-12-17): a fixed /tmp/pal3_probe is deleted by
+    every probe run (shutil.rmtree at end of main), so two checkouts running
+    concurrently wipe each other's .obj files. Deriving from REPO keeps
+    parallel worktrees disjoint while single-checkout behaviour is equivalent.
+    """
+    override = os.environ.get('PAL3_OBJ_DIR')
+    if override:
+        return override
+    import hashlib
+    tag = hashlib.sha1(os.path.abspath(REPO).encode('utf-8')).hexdigest()[:8]
+    base = os.environ.get('TEMP', '/tmp') if NATIVE_WIN else '/tmp'
+    return os.path.join(base, 'pal3_probe_' + tag)
+
+
+OBJ_DIR = _default_obj_dir()
 CL = os.path.join(REPO, 'tools', 'compilers', 'msvc6.0', 'Bin', 'CL.EXE')
 
 INCLUDE_DIRS = [
@@ -61,14 +77,36 @@ WARN_RE = re.compile(r' warning (?P<code>[A-Z]\d+)')
 
 
 def normalize_err_path(p):
-    """CL prints Z:\\...\\PAL3Decomp\\pal3\\src\\Misc/X.h (mixed separators).
-    Normalize to repo-relative posix path."""
+    """CL prints Z:\\...\\<checkout>\\pal3\\src\\Misc/X.h (mixed separators).
+    Normalize to repo-relative posix path.
+
+    Derive the checkout prefix from REPO, not the literal 'PAL3Decomp/' — a
+    git-worktree checkout has a different directory name and the old marker
+    silently matched nothing, breaking own/foreign attribution in summarize_s2.
+    """
     p = p.replace('\\', '/')
+    repo = os.path.abspath(REPO).replace('\\', '/').rstrip('/')
+    low, repo_low = p.lower(), repo.lower()
+    for prefix in ('z:' + repo_low + '/', repo_low + '/'):
+        if low.startswith(prefix):
+            return p[len(prefix):]
     marker = 'PAL3Decomp/'
     i = p.find(marker)
     if i >= 0:
         return p[i + len(marker):]
     return p
+
+
+def _probe_workers():
+    """Compile workers per probe run (env PROBE_WORKERS, default 6).
+
+    Parallel worktrees must be able to share cores/memory budget (e.g. 2
+    checkouts x PROBE_WORKERS=3 instead of 2 x 6 wine cl processes).
+    """
+    try:
+        return max(1, int(os.environ.get('PROBE_WORKERS', '6')))
+    except (TypeError, ValueError):
+        return 6
 
 
 def run_cl(args, timeout=90, flags=('/nologo', '/TP', '/c', '/W3')):
@@ -176,7 +214,7 @@ def census(layer):
         units = [u for u in units if os.path.basename(u) in _want]
         print('[S2] probe scoped: %d -> %d units' % (_before, len(units)))
     results = []
-    with futures.ThreadPoolExecutor(max_workers=6) as ex:
+    with futures.ThreadPoolExecutor(max_workers=_probe_workers()) as ex:
         futs = {}
         for u in units:
             if layer == 's1':

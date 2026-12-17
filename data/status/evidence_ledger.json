@@ -2359,5 +2359,25 @@
       "verdict": "resolved",
       "note": "loop32 验证：/tmp/loop32.log LOOP_EXIT=0；S2 232/232、总错误 0、L1 575（持平）、matched 3544/3983；link buckets 180（declared_undefined 168，-1：移除 sub_43B3E0/sub_4EC830，新增 sub_4FA760）"
     }
+  },
+  {
+    "id": "ev_0146",
+    "subject": "parallel_worktree_isolation_P0",
+    "claim": "并行 worktree 隔离 P0：probe OBJ_DIR 按 REPO 哈希 / PROBE_WORKERS / normalize_err_path 按 REPO 前缀；asm_diff 复用 OBJ_DIR；stage5 与 export_full 去硬编码路径；evidence_ledger flock 串行化（PAL3_EVIDENCE_LEDGER）；worktree_setup.py bootstrap（主库树外 + 相对 pipeline.toml + 隔离断言 + raw 复制 + init/export）；主库 loop33 持平 S2 232/232 错误 0 L1 575 link 180/declared 168；Gate 0（fresh-IDB / 双 worktree 并发 smoke）待做",
+    "evidence_refs": [
+      "pipeline/worktree_setup.py",
+      "pipeline/probe_compile.py",
+      "pipeline/ida/export_full.py",
+      "pipeline/gen/stages/stage5_fixup.py",
+      "tools/evidence_ledger.py",
+      "tests/test_probe_isolation.py",
+      "tests/test_evidence_ledger_lock.py",
+      "tests/test_worktree_setup_isolation.py",
+      "CLAUDE.md"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-17",
+    "resolved": null
   }
 ]

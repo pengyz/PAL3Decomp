@@ -110,7 +110,9 @@ def main(argv):
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TRUTH_DIR = os.path.join(REPO, 'data', 'status', 'asm_truth')
 LATEST = os.path.join(REPO, 'data', 'status', 'asm_diff_latest.json')
-OBJ_DIR = os.path.join('/tmp', 'pal3_probe')
+sys.path.insert(0, REPO)
+from pipeline import probe_compile as _pc  # noqa: E402
+OBJ_DIR = _pc.OBJ_DIR
 
 def obj_for_unit(unit: str) -> str:
     """match 管线的对象文件名：s4_<md5(unit)[:8]>.obj（与 compare_pal3 一致）。"""

@@ -233,3 +233,7 @@ data/status/archive/r4_*
 # 上面 `archive/*.log` 规则不作用于它们，避免把已跟踪文件藏掉。
 !data/status/archive/r177_*.log
 data/status/asm_truth_all/
+
+# 并行 worktree 隔离（2026-12-17）：export 诊断日志写 worktree 本地，不入库
+pipeline/_logs/s1_diag.log
+data/status/evidence_ledger.json.lock
