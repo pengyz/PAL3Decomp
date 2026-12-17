@@ -58,6 +58,20 @@
   }
  },
  "methods": {
+  "0x00519bb0": {
+   "name": "ResetChildControls",
+   "name_source": "binary A 级 2026-12-17（0x519af0 ctor 与 0x519b60 dtor 均 mov ecx,esi; call 0x519bb0；体清 this+0x48..+0x64 共 8 个 dword）",
+   "name_note": "CCBFiveNimbusWindow 子控件引用清除 helper：清零 +0x48..+0x5b pCtrlButton[5]、+0x5c pMiddle、+0x60..+0x67 m_OpenWindow（2 dword）共 8 个 dword；ctor 0x519af0（写 vtable 0x5704e4）与 dtor 0x519b60 均以 this 调用（0x519b12 `mov ecx,esi; call 0x519bb0`）。",
+   "evidence_level": "verified",
+   "source": "[batch 2026-12-17] sub_519BB0→CCBFiveNimbusWindow::ResetChildControls：调用者两处均在 CCBFiveNimbusWindow 方法体内（0x519af0/0x519b60），ecx=this；体偏移与 known_members pCtrlButton@0x48(5*4)/pMiddle@0x5c/m_OpenWindow@0x60 一致；functions.json 旧 sub_519BB0 条目删除（双 claim 清理）。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
   "0x00519b60": {
    "name": "~CCBFiveNimbusWindow",
    "evidence_level": "unverified",

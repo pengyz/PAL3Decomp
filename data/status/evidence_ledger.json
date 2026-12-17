@@ -2137,5 +2137,92 @@
       "verdict": "resolved",
       "note": "loop24 验证：S2 231/231 · 总错误 0 · L1 569 · link declared_undefined 213→209 (-4) / 总 225→221"
     }
+  },
+  {
+    "id": "ev_0134",
+    "subject": "CEffSParticle ctor 0x4d4ea0",
+    "claim": "0x4d4ea0 体 `mov eax,ecx; edx=-1; xor ecx,ecx; [eax+4]=0; byte[eax+8]=0; [eax+0x10/0x14/0x18]=0; [eax+0x1c/0x20]=-1; [eax+0x24/0x28/0x2c]=0; mov [eax+0xc],0x56fb70; mov [eax],0x56fb34; mov [eax+0xc],0x56fb28; ret` = CEffSParticle 构造器（写本类 vtable 0x56fb34@+0 / 0x56fb28@+0xc，初始字段）；调用证据：0x4d4ee0 AllocEffect `push 0x30; call 0x55353b(operator new); test; je; mov ecx,eax; jmp 0x4d4ea0`（0x30 分配尺寸）。原 plan exclude between_std_methods 解除，CEffSParticle.json methods 新增 0x004d4ea0 name=CEffSParticle flags=[ctor] thiscall void []。",
+    "evidence_refs": [
+      "asm/pal3/decomp/sub_4D4EA0_004d4ea0.json",
+      "data/annotations/structs/CEffSParticle.json",
+      "objdump -d --start-address=0x4d4ea0 --stop-address=0x4d4ee0 original/PAL3.exe"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-17",
+    "resolved": {
+      "date": "2026-12-17",
+      "verdict": "resolved",
+      "note": "loop25 验证：S2 231/231 · 总错误 0 · L1 570 · link declared_undefined 209→204 (-5)/总 216"
+    }
+  },
+  {
+    "id": "ev_0135",
+    "subject": "gbChain1DNode dtor 对 0x4b70b0/0x4b7090",
+    "claim": "0x4b70b0 体 `mov dword ptr [ecx],0x56f3b8; ret` = gbChain1DNode complete dtor（写本类 vtable 0x56f3b8）；0x4b7090 体 `call 0x4b70b0; test byte [esp+8],1; je; push esi; call 0x541d10(operator delete); ret 4` = deleting dtor（thiscall+1 栈参 int 标记）。plan 原 exclude(between_std_methods) 解除；gbChain1DNode.json 新增 0x004b70b0 (~gbChain1DNode, flags=[dtor], role=complete_dtor, product_of=0x004b7090, thiscall void [])；0x004b7090 flags 补 deleting、sig_model params 补 [{type:int}]。",
+    "evidence_refs": [
+      "objdump -d --start-address=0x4b7080 --stop-address=0x4b70c0 original/PAL3.exe",
+      "data/annotations/structs/gbChain1DNode.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-17",
+    "resolved": {
+      "date": "2026-12-17",
+      "verdict": "resolved",
+      "note": "loop25 验证：S2 231/231 · 总错误 0 · L1 570 · link declared_undefined 209→204 (-5)/总 216"
+    }
+  },
+  {
+    "id": "ev_0136",
+    "subject": "CCBFiveNimbusWindow::ResetChildControls 0x519bb0",
+    "claim": "0x519bb0 体（0x519bb0-0x519bd0）：lea 0x50(ecx),edx; xor eax,eax; [edx],[edx+4],[edx+8]=0; [ecx+0x48],[ecx+0x4c],[ecx+0x5c],[ecx+0x60],[ecx+0x64]=0; ret（8 个 dword 清零：+0x48..+0x64）；调用者：CCBFiveNimbusWindow ctor 0x519af0（写 vtable 0x5704e4，call 0x519bb0 @0x519b22，ecx=esi）与 dtor 0x519b60（call 0x519bb0 @0x519b8b）；字段与 known_members pCtrlButton@0x48[5]、pMiddle@0x5c、m_OpenWindow@0x60 吻合。改为 CCBFiveNimbusWindow.json methods 0x00519bb0 ResetChildControls thiscall void []，删除 functions.json 旧 sub_519BB0 条（双 claim）。",
+    "evidence_refs": [
+      "objdump -d --start-address=0x519bb0 --stop-address=0x519bd5 original/PAL3.exe",
+      "data/annotations/structs/CCBFiveNimbusWindow.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-17",
+    "resolved": {
+      "date": "2026-12-17",
+      "verdict": "resolved",
+      "note": "loop25 验证：S2 231/231 · 总错误 0 · L1 570 · link declared_undefined 209→204 (-5)/总 216"
+    }
+  },
+  {
+    "id": "ev_0137",
+    "subject": "SetWindowRect 0x43fec0（rect 双拷贝 helper）",
+    "claim": "0x43fec0 体 0x43fec0-0x43fefc：mov 0x4(%esp),%eax; lea 0x4c(%ecx),%edx; add $0x10,%ecx; 16B(*eax) 复制到 this+0x4c 与 this+0x10（两个 tagRECT）; mov (%eax),%edx ... mov 0xc(%eax),%eax; ret 4（eax=rect[3]）。调用方均 mov ecx,<对象>（0x45117a mov %edi,%ecx; 0x488ac2 lea 0x34198(%edi),%ecx）=1208B UIListBox 家族对象，1 栈参=rect*。functions.json 0x0043fec0 改名 SetWindowRect、sig_model 改 thiscall int(this void*, a2 void*)。",
+    "evidence_refs": [
+      "objdump -d --start-address=0x43fec0 --stop-address=0x43ff00 original/PAL3.exe",
+      "data/annotations/functions.json#0x0043fec0"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-17",
+    "resolved": {
+      "date": "2026-12-17",
+      "verdict": "resolved",
+      "note": "loop25 验证：S2 231/231 · 总错误 0 · L1 570 · link declared_undefined 209→204 (-5)/总 216"
+    }
+  },
+  {
+    "id": "ev_0138",
+    "subject": "g_szEnemyNameFormat 0x5d8c3c + literal_pool 迁移",
+    "claim": "0x5d8c3c 数据 7B = 28 B5 D0 29 25 73 00（GBK \"（敌）%s\"，NUL 结尾）；引用站 CCBCamControl::GetData 0x4eb8d0 内 0x4eb...: sprintf(g_CCBStageCamBuffer, dword_5D8C3C, v5+28)（敌名字符串前缀）；原 literal_pool.json 0x005d8c3c 条目（ida_name asc_5D8C3C, char[7]）与 globals.json 新增条目互斥 → 按 b8ea0939f 先例（live 引用串从 literal_pool 迁回 globals）删除 literal_pool 条目，globals.json 新增 0x005d8c3c name=g_szEnemyNameFormat type=char[7] category=string_literal证据=PE 字节直读。",
+    "evidence_refs": [
+      "data/annotations/globals.json#0x005d8c3c",
+      "data/annotations/literal_pool.json",
+      "asm/pal3/decomp/CCBCamControl_GetData_B8D0int_004eb8d0.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-17",
+    "resolved": {
+      "date": "2026-12-17",
+      "verdict": "resolved",
+      "note": "loop25 验证：S2 231/231 · 总错误 0 · L1 570 · link declared_undefined 209→204 (-5)/总 216"
+    }
   }
 ]

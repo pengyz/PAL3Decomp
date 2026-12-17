@@ -3566,17 +3566,21 @@
   "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
  },
  "0x0043fec0": {
-  "name": "sub_43FEC0",
-    "name_note": "N28批次判定：保留 sub_ 名。source 记 23 调用站（CJ_FindFile::Create、UITitle_BBTY/XJTM::LayoutGetRects），跨类文件/布局共享工具；无单一类归属，暂不造语义名。；原注：字段拷贝（this+76/+16 ← a2） | 曾用名/别名 alt_name=CopyFieldsFrom(20261123 字段退役, 信息转 name_note) | pending_adjudication=layer1-merge-conflict(2026-11-02 恢复)(20261123 字段退役, 信息转 name_note)",
+  "name": "SetWindowRect",
+    "name_note": "batch 转正 2026-12-17：thiscall+1 栈参(ret 4) 的 rect 双拷贝 helper：体 0x43fec0-0x43fefc `mov eax,[esp+4]; lea 0x4c(%ecx),edx; add $0x10,%ecx; 16B(*eax)→this+0x4c 与 this+0x10; mov eax,[eax+0xc]; ret 4`；调用方 ecx=1208B UIListBox 家族对象（0x45117a `mov %edi,%ecx; push %edx; call 0x43fec0`），1 栈参=rect*；返回 rect[3]。旧注：跨类文件/布局共享工具。",
   "source": "[主攻点2 2026-10-17] 五面 4/5 挂账：①调用者=CJ_FindFile::Create+UITitle_BBTY/UITitle_XJTM::LayoutGetRects 等 23 站 ②被调=待全读 ③成员=+76 域访问 ④**类归属=跨类 ✗** ⑤交互=文件/布局多域；功能定性=共享工具（raw-offset 族） | [主攻点2续2 2026-10-17] 五面补面：④类归属补面 ✓=自由函数；③+76 域语义未定 ⇒ 仍挂账 | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "name_source": "IDA语义分析 2026-11-01 批6",
+  "name_source": "binary A 级 2026-12-17（体 mov/lea + 调用点 mov %edi,%ecx 形态）",
   "sig_model": {
    "return": "int",
-   "cc": "cdecl",
+   "cc": "thiscall",
    "params": [
     {
-     "type": "void *a2",
-     "name": null
+     "type": "void *",
+     "name": "this"
+    },
+    {
+     "type": "void *",
+     "name": "a2"
     }
    ],
    "varargs": false,
@@ -3994,23 +3998,6 @@
    "pending": false
   },
   "source": " | [W2 CScreenMode 退役·壳退役 2026-11-25] 自 CScreenMode.json 方法表退役——cdecl=自由函数本位。"
- },
- "0x00519bb0": {
-  "name": "sub_519BB0",
-    "name_note": "N28批次判定：保留 sub_519BB0。source 记 CCBFiveNimbusWindow/RoleStatePanel/UIListBox 以 this 调用，void* 泛参解锁；类归属未定。",
-  "sig_model": {
-   "return": "void",
-   "cc": "thiscall",
-   "params": [
-    {
-     "type": "void *",
-     "name": "a1"
-    }
-   ],
-   "varargs": false,
-   "pending": false
-  },
-  "source": " | [W2 快修 2026-11-25] CCBFiveNimbusWindow/RoleStatePanel/UIListBox 调 this C2664=签名缺——void* 泛参解锁。"
  },
  "0x004a4820": {
   "name": "sub_4A4820",

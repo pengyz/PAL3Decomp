@@ -10,15 +10,37 @@
   }
  },
  "methods": {
+  "0x004b70b0": {
+   "name": "~gbChain1DNode",
+   "name_source": "binary A 级 2026-12-17（体 movl $0x56f3b8,(%ecx); ret ⇒ 写本类 vtable 的 complete dtor）",
+   "name_note": "complete dtor：0x4b70b0 `mov dword ptr [ecx], 0x56f3b8; ret`（vtable 0x56f3b8 slots[0]=0x4b7090 本类 deleting dtor）；deleting dtor 0x4b7090 `call 0x4b70b0; test byte [esp+8],1; je; push esi; call 0x541d10; ret 4` 的 call 目标。按 Palette 先例（PalScriptAnimTimer/RenderTarget3）补 complete 定义源。",
+   "evidence_level": "verified",
+   "role": "complete_dtor",
+   "source": "[batch 2026-12-17] sub_4B70B0→gbChain1DNode::~gbChain1DNode(complete)：plan 原 exclude(between_std_methods)；A 级证据=0x4b7090 deleting dtor 体首 `call 0x4b70b0` + 0x4b70b0 写 vptr 0x56f3b8（gbChain1DNode vtable）。",
+   "flags": ["dtor"],
+   "product_of": "0x004b7090",
+   "flags_evidence": "complete dtor 写 vptr 0x56f3b8；deleting 0x4b7090 体 call 本址（C8 产物对）。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
   "0x004b7090": {
-   "name": "~gbChain1DNode", "flags": ["dtor"],
+   "name": "~gbChain1DNode", "flags": ["dtor", "deleting"],
    "name_source": "IDA语义分析 2026-11-01 批14",
    "name_note": "从 decomp 推断（_todo_4b7090）",
    "source": "| [vtable 合并批 2026-10-16 analyzer] 槽注册 A 级本体=real-method；表 0x0056F3B8 认领（ctor 域 gbChain1DNode@0x4B6FB0+210/+256 双）连带 | [批 3 阶段 2 2026-10-17 analyzer] 正名赋值（五面闭合证据卡）：①调用者面=本类 vtable 槽（虚析构入口）②被调用者面=wrapped dtor 0x4B70B0 写 vptr 0x56F3B8（类 dtor）③成员访问面=析构清理语义 ④类归属面=写表 0x56F3B8→gbChain1DNode（已认领）⑤交互模式面=deleting 三段式（flag test+operator delete）；原 IDB 名=无 误名 | [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（vptr写表链）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=gbChain1DNode（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=wrapped dtor 0x4B70B0 写 vptr 0x56F3B8",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
-    "params": [],
+    "params": [
+     {
+      "type": "int"
+     }
+    ],
     "varargs": false,
     "pending": false
    }

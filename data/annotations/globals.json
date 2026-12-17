@@ -15359,5 +15359,12 @@
   "evidence_level": "A",
   "category": "game_state",
   "source": "ResetGameState(0x00407790, size 689) 体清零/初始化所引用的全局；此前仅 codegen 在 free_functions.cpp 发 local extern 无定义 ⇒ loop23 link 新增 24 unresolved；IDA 类型无/自动名(byte_/dword_/unk_)，类型按 _prefix_type 约定（byte_=unsigned char, dword_/unk_=int），语义名待取证正名（本批仅做链接闭包）"
+ },
+ "0x005d8c3c": {
+  "name": "g_szEnemyNameFormat",
+  "type": "char[7]",
+  "category": "string_literal",
+  "evidence_level": "A",
+  "source": "L-EVID 2026-12-17: PE 字节直读 VA 0x005d8c3c = 28 B5 D0 29 25 73 00（GBK \"（敌）%s\" 7B 含 NUL）；引用站 CCBCamControl.cpp:381 sprintf(..., dword_5D8C3C, v5+28)；IDA 名 asc_5D8C3C；globals.json 原缺该条 → 函数内 extern 未定义"
  }
 }

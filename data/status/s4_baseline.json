@@ -18,29 +18,29 @@
   "/Gd"
  ],
  "stats": {
-  "symbols": 3939,
-  "matched": 3519,
+  "symbols": 3942,
+  "matched": 3522,
   "unmatched": 681,
-  "match_L1": 569,
+  "match_L1": 570,
   "match_L1_semantic": 35,
-  "partial": 2708,
+  "partial": 2710,
   "oob": 0,
   "compile_skip": 2,
   "oob_text_end": 0,
   "oob_file_end": 0,
   "unresolved_synth": 242,
-  "reloc_total": 37943,
-  "reloc_ok": 7009,
+  "reloc_total": 37941,
+  "reloc_ok": 7013,
   "reloc_mismatch": 0,
-  "reloc_unresolved": 30934,
-  "rsite_total": 37943,
-  "rsite_unaligned": 36796,
-  "l1_bytes": 22489,
-  "l1_hidden_reloc_bytes": 3240,
-  "l1_reloc_covered_bytes": 4588,
+  "reloc_unresolved": 30928,
+  "rsite_total": 37941,
+  "rsite_unaligned": 36793,
+  "l1_bytes": 22496,
+  "l1_hidden_reloc_bytes": 3243,
+  "l1_reloc_covered_bytes": 4592,
   "rsite_ok": 324,
   "rsite_class_ok": 752,
-  "rsite_unresolved": 40,
+  "rsite_unresolved": 41,
   "rsite_unresolved_samples": [
    {
     "va": "0x0051b160",
@@ -258,6 +258,13 @@
     "tgt": "0x00451da0",
     "exp": "sub_451DA0",
     "sym": "??1UITitle_BBTY@@UAE@XZ"
+   },
+   {
+    "va": "0x004b70b0",
+    "off": 2,
+    "tgt": "0x0056f3b8",
+    "exp": "sub_56F3B8",
+    "sym": "??_7gbChain1DNode@@6B@"
    },
    {
     "va": "0x004b6ca0",
@@ -1645,7 +1652,7 @@
    "name": "CCBMagicWindow::CreateButton(int *,int)",
    "va": "0x0051bc70",
    "status": "partial",
-   "match_pct": 27.5,
+   "match_pct": 27.7,
    "size": 1184
   },
   {
@@ -3688,7 +3695,7 @@
    "name": "CCBSkillWindow::Create(int *,int)",
    "va": "0x0051c330",
    "status": "partial",
-   "match_pct": 24.4,
+   "match_pct": 27.0,
    "size": 1354
   },
   {
@@ -7774,7 +7781,7 @@
    "name": "Combat::LogMessage(char *,int,char *)",
    "va": "0x004dfd20",
    "status": "partial",
-   "match_pct": 85.6,
+   "match_pct": 86.6,
    "size": 216
   },
   {
@@ -9088,7 +9095,7 @@
    "name": "CEffMgr::CreateSParticleEffect(CEffMgr *,int,CEffMgr *)",
    "va": "0x004cefe0",
    "status": "partial",
-   "match_pct": 23.2,
+   "match_pct": 28.3,
    "size": 276
   },
   {
@@ -9489,11 +9496,29 @@
   },
   {
    "file": "pal3/src/Effect/CEffSParticle.cpp",
+   "symbol": "??0CEffSParticle@@QAE@XZ",
+   "name": "CEffSParticle::CEffSParticle(void)",
+   "va": "0x004d4ea0",
+   "status": "partial",
+   "match_pct": 37.9,
+   "size": 58
+  },
+  {
+   "file": "pal3/src/Effect/CEffSParticle.cpp",
+   "symbol": "??_GCEffSParticle@@UAEPAXI@Z",
+   "name": "CEffSParticle::`scalar deleting destructor'(uint)",
+   "va": "0x004d4f00",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 30
+  },
+  {
+   "file": "pal3/src/Effect/CEffSParticle.cpp",
    "symbol": "?AllocEffect@CEffSParticle@@UAEPAXXZ",
    "name": "CEffSParticle::AllocEffect(void)",
    "va": "0x004d4ee0",
    "status": "partial",
-   "match_pct": 75.0,
+   "match_pct": 33.3,
    "size": 24
   },
   {
@@ -9504,15 +9529,6 @@
    "status": "partial",
    "match_pct": 14.5,
    "size": 145
-  },
-  {
-   "file": "pal3/src/Effect/CEffSParticle.cpp",
-   "symbol": "??_GCEffSParticle@@UAEPAXI@Z",
-   "name": "CEffSParticle::`scalar deleting destructor'(uint)",
-   "va": "0x004d4f00",
-   "status": "match_L1",
-   "match_pct": 100.0,
-   "size": 30
   },
   {
    "file": "pal3/src/Effect/CEffSParticle.cpp",
@@ -11608,7 +11624,7 @@
    "name": "CCBFiveNimbusWindow::~CCBFiveNimbusWindow(void)",
    "va": "0x00519b60",
    "status": "partial",
-   "match_pct": 63.3,
+   "match_pct": 10.1,
    "size": 79
   },
   {
@@ -11619,6 +11635,15 @@
    "status": "match_L1",
    "match_pct": 100.0,
    "size": 30
+  },
+  {
+   "file": "pal3/src/Misc/CCBFiveNimbusWindow.cpp",
+   "symbol": "?ResetChildControls@CCBFiveNimbusWindow@@QAEXXZ",
+   "name": "CCBFiveNimbusWindow::ResetChildControls(void)",
+   "va": "0x00519bb0",
+   "status": "partial",
+   "match_pct": 3.4,
+   "size": 29
   },
   {
    "file": "pal3/src/Misc/CCBFiveNimbusWindow.cpp",
@@ -12940,7 +12965,7 @@
    "name": "CJ_FindFile::Create(int,void *,int,char *)",
    "va": "0x00450f90",
    "status": "partial",
-   "match_pct": 16.1,
+   "match_pct": 16.7,
    "size": 610
   },
   {
@@ -13120,7 +13145,7 @@
    "name": "ComposeUI::ProcessChildItem(int,int *)",
    "va": "0x004a3730",
    "status": "partial",
-   "match_pct": 38.1,
+   "match_pct": 33.9,
    "size": 454
   },
   {
@@ -17206,7 +17231,7 @@
    "name": "UIBigMap::ProcessChildItem(int,int *)",
    "va": "0x004929e0",
    "status": "partial",
-   "match_pct": 37.8,
+   "match_pct": 34.1,
    "size": 452
   },
   {
@@ -19321,7 +19346,7 @@
    "name": "UIScenePanel::LayoutSlot(int,int,int,int,int)",
    "va": "0x0052cd40",
    "status": "partial",
-   "match_pct": 16.5,
+   "match_pct": 15.8,
    "size": 709
   },
   {
@@ -19861,7 +19886,7 @@
    "name": "UITitle_XJTM::LayoutGetRects(void)",
    "va": "0x004889e0",
    "status": "partial",
-   "match_pct": 14.8,
+   "match_pct": 13.3,
    "size": 656
   },
   {
@@ -19924,7 +19949,7 @@
    "name": "UITitle_XJTM::Layout(int,int *)",
    "va": "0x0049a6e0",
    "status": "partial",
-   "match_pct": 8.6,
+   "match_pct": 10.1,
    "size": 663
   },
   {
@@ -20633,9 +20658,18 @@
    "file": "pal3/src/Misc/gbChain1DNode.cpp",
    "symbol": "??1gbChain1DNode@@UAE@XZ",
    "name": "gbChain1DNode::~gbChain1DNode(void)",
+   "va": "0x004b70b0",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 7
+  },
+  {
+   "file": "pal3/src/Misc/gbChain1DNode.cpp",
+   "symbol": "??_GgbChain1DNode@@UAEPAXI@Z",
+   "name": "gbChain1DNode::`scalar deleting destructor'(uint)",
    "va": "0x004b7090",
    "status": "partial",
-   "match_pct": 30.0,
+   "match_pct": 26.7,
    "size": 30
   },
   {
@@ -32805,6 +32839,11 @@
    "gbBinkVideo::`scalar deleting destructor'(uint)",
    5390608,
    30
+  ],
+  [
+   "gbChain1DNode::~gbChain1DNode(void)",
+   4944048,
+   7
   ],
   [
    "gbLightObj::IsIdle(void)",
