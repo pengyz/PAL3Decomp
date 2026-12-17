@@ -87,3 +87,13 @@ def test_asm_diff_uses_probe_obj_dir():
         sys.path.insert(0, tools_dir)
     import asm_diff
     assert asm_diff.OBJ_DIR == pc.OBJ_DIR
+
+def test_probe_retries(monkeypatch):
+    monkeypatch.delenv('PROBE_RETRIES', raising=False)
+    assert pc._probe_retries() == 1
+    monkeypatch.setenv('PROBE_RETRIES', '0')
+    assert pc._probe_retries() == 0
+    monkeypatch.setenv('PROBE_RETRIES', '3')
+    assert pc._probe_retries() == 3
+    monkeypatch.setenv('PROBE_RETRIES', 'nope')
+    assert pc._probe_retries() == 1

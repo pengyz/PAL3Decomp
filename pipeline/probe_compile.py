@@ -27,6 +27,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -123,6 +124,21 @@ def _cl_timeout():
         return 90
 
 
+def _probe_retries():
+    """Retries for a cl.exe run that timed out (env PROBE_RETRIES, default 1).
+
+    Gate 0 (2026-12-17): under two concurrent worktree loops on a memory-tight
+    box, cl.exe on one tree occasionally stalled 80-180 s on the first units
+    (identical sources took 0.3 s in the sibling tree).  Everything else in the
+    census stayed normal, so a timed-out unit is retried once instead of being
+    reported as a harness error.
+    """
+    try:
+        return max(0, int(os.environ.get('PROBE_RETRIES', '1')))
+    except (TypeError, ValueError):
+        return 1
+
+
 def run_cl(args, timeout=None, flags=('/nologo', '/TP', '/c', '/W3')):
     if timeout is None:
         timeout = _cl_timeout()
@@ -132,13 +148,26 @@ def run_cl(args, timeout=None, flags=('/nologo', '/TP', '/c', '/W3')):
         prefix = ['wine', wpath(CL)]
     cmd = prefix + list(flags) + args
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True,
-                              errors='replace', timeout=timeout, cwd=REPO)
-        return proc.stdout + '\n' + proc.stderr, None
-    except subprocess.TimeoutExpired:
-        return '', 'timeout after %ss' % timeout
+        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                text=True, errors='replace', cwd=REPO,
+                                start_new_session=(not NATIVE_WIN))
     except OSError as e:
         return '', 'spawn failed: %s' % e
+    try:
+        out, err = proc.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        # Kill the whole session: killing only the wine launcher leaves the
+        # CL.EXE child running inside wineserver and writing to the .obj.
+        if NATIVE_WIN:
+            proc.kill()
+        else:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except OSError:
+                proc.kill()
+        proc.communicate()
+        return '', 'timeout after %ss' % timeout
+    return (out or '') + '\n' + (err or ''), None
 
 
 def parse_output(text):
@@ -181,6 +210,15 @@ def probe_unit(unit, probe_src, tag):
 
     t0 = time.time()
     text, hard_err = run_cl(args)
+    retries = _probe_retries()
+    while hard_err and hard_err.startswith('timeout after') and retries > 0:
+        retries -= 1
+        try:
+            if os.path.exists(obj):
+                os.remove(obj)  # no partial object from the timed-out attempt
+        except OSError:
+            pass
+        text, hard_err = run_cl(args)
     dur = round(time.time() - t0, 2)
     errors, warns = parse_output(text)
     # False-OK guard: cl must either report errors or actually produce the
