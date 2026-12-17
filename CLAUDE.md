@@ -238,7 +238,7 @@ bootstrap（`pipeline/worktree_setup.py`，不要手工挑步骤）：
 3. 写 worktree 本地 `pipeline.toml`：`[binary]`/`[paths]` 全相对（`original/PAL3.exe`、`original/PAL3.exe.raw.i64`、`original/PAL3.exe.i64`、`data/annotations`、`data/pdb`、`asm/pal3/decomp`、`pal3/src`），`[ida].path` 沿用主库；
 4. 先从主库复制 `original/PAL3.exe.raw.i64`（pristine raw），再**默认克隆主库 work IDB** `original/PAL3.exe.i64` 作为起点（fresh-IDB(raw+annotations) ≠ 主库累积 work IDB：Gate 0 实测 fresh 读 S2 81/232 / ~1012 errors、decomp 字段名 off_5B0DA4 vs aWa001；`--from-raw` 才走 `cli.py init`，仅作可复现性试验）；同时 seed `build/gbengine/gbengine.lib`（worktree 子模块未 init 时 link_probe 会 407 vs 180 未解析）；
 5. 子进程断言 `pipeline.config.PROJECT_ROOT` 及全部配置路径都在 worktree 内、不在主库内；
-6. 跑 `cli.py export`、`cli.py codegen all --skip-probe`、再 `cli.py probe s1` + `cli.py probe s2`（生成头 source 与 `probe_census.json` 都 gitignored：缺 codegen 时 apply 前置 check 报 vtable 未解析回归 329 vs 168；缺 S1 census 时 codegen 内建 probe s2 会触发 regression_detector「21 S1 units vanished」；不要用 `probe all`——其 link probe 在并发 bootstrap 的内存紧张机上被 OOM 杀；可选 `--no-codegen` 跳过）；
+6. 跑 `cli.py export`、`cli.py codegen all --skip-probe --no-snapshot`、再 `cli.py probe s1` + `cli.py probe s2`（生成头 source 与 `probe_census.json` 都 gitignored：缺 codegen 时 apply 前置 check 报 vtable 未解析回归 329 vs 168；缺 S1 census 时 codegen 内建 probe s2 会触发 regression_detector「21 S1 units vanished」；`--no-snapshot` 必带——snapshot.py 需要 gitignored 的 `data/status/probe_census.json`，新鲜 worktree 上不带它跑 `codegen all --skip-probe` 会以「snapshot capture failed (exit 1)」中止（2026-12-18 bootstrap 三树实测）；不要用 `probe all`——其 link probe 在并发 bootstrap 的内存紧张机上被 OOM 杀；可选 `--no-codegen` 跳过）；
 7. 列出硬编码主库 IDB 路径的 `tools/probe_*_2026*.py` 等脚本——**不要在 worktree 跑它们**（并发锁主库 IDB，apply/export 会 EXIT=4 静默失败）。
 
 工具级隔离点：

@@ -25,9 +25,14 @@ Steps:
      only for reproducibility testing, then `cli.py init` runs instead;
   5. verify via a subprocess that pipeline.config resolves PROJECT_ROOT to the
      worktree and every configured path stays inside the worktree;
-  6. run `cli.py export`, `cli.py codegen all --skip-probe`, then
+  6. run `cli.py export`, `cli.py codegen all --skip-probe --no-snapshot`, then
      `cli.py probe s1` + `cli.py probe s2` inside the worktree (unless --no-*) —
-     generated headers are gitignored, and `cli.py apply`'s pre-gate check fails
+     `--no-snapshot` is required on a fresh worktree: snapshot.py needs the
+     gitignored data/status/probe_census.json and otherwise aborts codegen all
+     with "snapshot capture failed (exit 1)" (bootstrap attempt 2026-12-18,
+     all three worktrees); the probes below seed the census and `loop` later
+     re-runs codegen with the full snapshot/regression gates.
+     Generated headers are gitignored, and `cli.py apply`'s pre-gate check fails
      with vtable-unresolved regression (329 vs baseline 168) when they are
      absent (Gate 0, 2026-12-17).  The two probes are required:
      `probe_census.json` is gitignored, so a fresh checkout has no S1 census;
@@ -267,9 +272,9 @@ def main(argv=None):
             print('[worktree] ERROR: export failed', file=sys.stderr)
             return r.returncode
     if not a.no_init and not a.no_codegen:
-        print('[worktree] running cli.py codegen all --skip-probe ...')
+        print('[worktree] running cli.py codegen all --skip-probe --no-snapshot ...')
         r = subprocess.run([sys.executable, 'pipeline/cli.py', 'codegen', 'all',
-                            '--skip-probe'], cwd=str(wt))
+                            '--skip-probe', '--no-snapshot'], cwd=str(wt))
         if r.returncode != 0:
             print('[worktree] ERROR: codegen all failed', file=sys.stderr)
             return r.returncode
