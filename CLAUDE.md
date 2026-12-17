@@ -242,7 +242,7 @@ bootstrap（`pipeline/worktree_setup.py`，不要手工挑步骤）：
 7. 列出硬编码主库 IDB 路径的 `tools/probe_*_2026*.py` 等脚本——**不要在 worktree 跑它们**（并发锁主库 IDB，apply/export 会 EXIT=4 静默失败）。
 
 工具级隔离点：
-- `pipeline/probe_compile.py`：`OBJ_DIR` 默认 `/tmp/pal3_probe_<sha1(abspath(REPO))[:8]>`（`PAL3_OBJ_DIR` 可覆盖）；`PROBE_WORKERS`（默认 6；非法值回落 6，最小 1）控制 probe 线程数；`PROBE_TIMEOUT`（默认 90s，`run_cl` 单次 cl.exe 超时；内存紧张机上并发跑 loop 时上调到 180）；`PROBE_RETRIES`（默认 1：cl.exe 超时后删残留 .obj 重试一次，超时用 `killpg` 杀整会话，防 CL.EXE 子进程残留；并发内存压力下的偶发卡顿不再记为 `harness_error`）；`normalize_err_path` 按 `abspath(REPO)` 前缀剥离（含 `z:` 与大小写），不再依赖目录名 `PAL3Decomp/`。
+- `pipeline/probe_compile.py`：`OBJ_DIR` 默认 `/tmp/pal3_probe_<sha1(abspath(REPO))[:8]>`（`PAL3_OBJ_DIR` 可覆盖）；`PROBE_WORKERS`（默认 6；非法值回落 6，最小 1）控制 probe 线程数；`PROBE_TIMEOUT`（默认 90s，`run_cl` 单次 cl.exe 超时；内存紧张机上并发跑 loop 时上调到 180）；`PROBE_RETRIES`（默认 1：cl.exe 超时后删残留 .obj 重试一次，超时用 `killpg` 杀整会话，防 CL.EXE 子进程残留；并发内存压力下的偶发卡顿不再记为 `harness_error`）；`run_cl` 输出重定向到匿名临时文件而非 pipe（wine 启动的 wineserver/winedevice 会继承子进程 stdout/stderr，用 pipe 时 `communicate()` 要等这些 daemon 退出：并发双 worktree 共用 wineserver 时每单元 ~2.2s、可卡到 180s 超时；改临时文件后并发双 s2 census 各 85s/232 ok）；`normalize_err_path` 按 `abspath(REPO)` 前缀剥离（含 `z:` 与大小写），不再依赖目录名 `PAL3Decomp/`。
 - `tools/asm_diff.py` 复用 `probe_compile.OBJ_DIR`；`compare_pal3.py`、`link_probe.py` 本就复用 `pc.OBJ_DIR`。
 - `pipeline/ida/export_full.py` 诊断日志写 `<worktree>/pipeline/_logs/s1_diag.log`（不再写 `/tmp/s1_diag.log`）。
 - `pipeline/gen/stages/stage5_fixup.py` 的 `PROJECT_ROOT` 默认取脚本上四级目录（不再硬编码主库路径）。

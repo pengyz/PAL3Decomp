@@ -147,27 +147,40 @@ def run_cl(args, timeout=None, flags=('/nologo', '/TP', '/c', '/W3')):
     else:
         prefix = ['wine', wpath(CL)]
     cmd = prefix + list(flags) + args
+    # Capture output to an anonymous temp file instead of a pipe.  Wine starts
+    # wineserver/winedevice daemons that inherit the child's stdout/stderr;
+    # with pipes communicate() then blocks until those daemons exit.  Observed
+    # Gate 0: ~2.2 s per unit when two worktrees compiled concurrently (the
+    # sibling's wine clients kept the shared wineserver alive), ~0.3 s alone.
+    import tempfile
     try:
-        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                text=True, errors='replace', cwd=REPO,
-                                start_new_session=(not NATIVE_WIN))
+        tf = tempfile.TemporaryFile(mode='w+b')
     except OSError as e:
         return '', 'spawn failed: %s' % e
     try:
-        out, err = proc.communicate(timeout=timeout)
-    except subprocess.TimeoutExpired:
-        # Kill the whole session: killing only the wine launcher leaves the
-        # CL.EXE child running inside wineserver and writing to the .obj.
-        if NATIVE_WIN:
-            proc.kill()
-        else:
-            try:
-                os.killpg(proc.pid, signal.SIGKILL)
-            except OSError:
+        try:
+            proc = subprocess.Popen(cmd, stdout=tf, stderr=subprocess.STDOUT,
+                                    cwd=REPO, start_new_session=(not NATIVE_WIN))
+        except OSError as e:
+            return '', 'spawn failed: %s' % e
+        try:
+            proc.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            # Kill the whole session: killing only the wine launcher leaves the
+            # CL.EXE child running inside wineserver and writing to the .obj.
+            if NATIVE_WIN:
                 proc.kill()
-        proc.communicate()
-        return '', 'timeout after %ss' % timeout
-    return (out or '') + '\n' + (err or ''), None
+            else:
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except OSError:
+                    proc.kill()
+            proc.wait()
+            return '', 'timeout after %ss' % timeout
+        tf.seek(0)
+        return tf.read().decode('utf-8', 'replace'), None
+    finally:
+        tf.close()
 
 
 def parse_output(text):
