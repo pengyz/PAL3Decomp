@@ -238,7 +238,7 @@ bootstrap（`pipeline/worktree_setup.py`，不要手工挑步骤）：
 3. 写 worktree 本地 `pipeline.toml`：`[binary]`/`[paths]` 全相对（`original/PAL3.exe`、`original/PAL3.exe.raw.i64`、`original/PAL3.exe.i64`、`data/annotations`、`data/pdb`、`asm/pal3/decomp`、`pal3/src`），`[ida].path` 沿用主库；
 4. 从主库复制 `original/PAL3.exe.raw.i64`（pristine raw，可安全复制）；
 5. 子进程断言 `pipeline.config.PROJECT_ROOT` 及全部配置路径都在 worktree 内、不在主库内；
-6. 跑 `cli.py init`（生成/初始化 worktree 自有 `original/PAL3.exe.i64`）与 `cli.py export`；
+6. 跑 `cli.py init`（生成/初始化 worktree 自有 `original/PAL3.exe.i64`）、`cli.py export` 与 `cli.py codegen all`（生成头/source 是 gitignored 的；缺 `codegen` 时 `cli.py apply` 前置 check 会报 vtable 未解析回归：329 vs 基线 168，Gate 0 实测 2026-12-17；可选 `--no-codegen` 跳过）；
 7. 列出硬编码主库 IDB 路径的 `tools/probe_*_2026*.py` 等脚本——**不要在 worktree 跑它们**（并发锁主库 IDB，apply/export 会 EXIT=4 静默失败）。
 
 工具级隔离点：

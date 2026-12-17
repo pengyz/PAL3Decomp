@@ -237,3 +237,8 @@ data/status/asm_truth_all/
 # 并行 worktree 隔离（2026-12-17）：export 诊断日志写 worktree 本地，不入库
 pipeline/_logs/s1_diag.log
 data/status/evidence_ledger.json.lock
+
+# 并行 worktree 隔离（2026-12-17）：包标记文件是运行必需，不属于临时分析脚本（拒绝 __*.py 误忽略）
+!pipeline/gen/fixups/__init__.py
+!tools/__init__.py
+!tools/guard/__init__.py
