@@ -1065,9 +1065,11 @@
 {"addr": "0x004c5820", "name": "CEffectSystem::Create(int)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "match_L1", "match_pct": 100.0, "size": 26}
 {"addr": "0x004c5840", "name": "CEffectSystem::DestroyEffects(void)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "match_L1", "match_pct": 100.0, "size": 5}
 {"addr": "0x004c5850", "name": "CEffectSystem::Reset(void)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "partial", "match_pct": 53.6, "size": 97}
-{"addr": "0x004c5910", "name": "CEffectSystem::DestroyAllEffects(void)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "partial", "match_pct": 51.1, "size": 45}
+{"addr": "0x004c5910", "name": "CEffectSystem::DestroyAllEffects(void)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "partial", "match_pct": 31.1, "size": 45}
 {"addr": "0x004c5940", "name": "CEffectSystem::FindEffectIndex(int)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "partial", "match_pct": 5.1, "size": 59}
 {"addr": "0x004c5980", "name": "CEffectSystem::CreateEffectInstance(int)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "partial", "match_pct": 5.4, "size": 276}
+{"addr": "0x004c5aa0", "name": "CEffectSystem::DestroyEffectByID(int)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "partial", "match_pct": 31.8, "size": 132}
+{"addr": "0x004c5b30", "name": "CEffectSystem::DestroyEffectByIndex(int)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "partial", "match_pct": 95.7, "size": 23}
 {"addr": "0x004c5b50", "name": "CEffectSystem::HasEffect(int)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "partial", "match_pct": 15.8, "size": 57}
 {"addr": "0x004c5b90", "name": "CEffectSystem::SetEffectVisible(int,uchar)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "partial", "match_pct": 6.5, "size": 31}
 {"addr": "0x004c5d00", "name": "CEffectSystem::InitEffectSystem(gbGfxManager *)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "partial", "match_pct": 6.2, "size": 80}
@@ -1268,6 +1270,8 @@
 {"addr": "0x004236d0", "name": "BINK::Reset(void)", "file": "pal3/src/Misc/BINK.cpp", "status": "partial", "match_pct": 3.3, "size": 396}
 {"addr": "0x004243e0", "name": "BINK::Destroy(void)", "file": "pal3/src/Misc/BINK.cpp", "status": "partial", "match_pct": 15.4, "size": 389}
 {"addr": "0x004517a0", "name": "BINK::SetVideoRect(char)", "file": "pal3/src/Misc/BINK.cpp", "status": "partial", "match_pct": 8.3, "size": 48}
+{"addr": "0x00401880", "name": "BillBoardFace::Init(void)", "file": "pal3/src/Misc/BillBoardFace.cpp", "status": "partial", "match_pct": 5.0, "size": 20}
+{"addr": "0x004018b0", "name": "BillBoardFace::Load(int,gbVec3D *)", "file": "pal3/src/Misc/BillBoardFace.cpp", "status": "partial", "match_pct": 35.2, "size": 250}
 {"addr": "0x0044b630", "name": "CCBEditor::UpdateItemScript(char *,int,int,int)", "file": "pal3/src/Misc/CCBEditor.cpp", "status": "partial", "match_pct": 21.8, "size": 87}
 {"addr": "0x0044b690", "name": "CCBEditor::InvokeItemMethod(void)", "file": "pal3/src/Misc/CCBEditor.cpp", "status": "partial", "match_pct": 16.8, "size": 125}
 {"addr": "0x004e7d70", "name": "CCBEditor::UpdateCCTEditorFields(void)", "file": "pal3/src/Misc/CCBEditor.cpp", "status": "partial", "match_pct": 41.8, "size": 1746}
@@ -1836,8 +1840,9 @@
 {"addr": "0x004a6f10", "name": "SwordUI::SwordUI(void)", "file": "pal3/src/Misc/SwordUI.cpp", "status": "partial", "match_pct": 30.0, "size": 1873}
 {"addr": "0x004a7670", "name": "SwordUI::`scalar deleting destructor'(uint)", "file": "pal3/src/Misc/SwordUI.cpp", "status": "match_L1", "match_pct": 100.0, "size": 30}
 {"addr": "0x004a7690", "name": "SwordUI::~SwordUI(void)", "file": "pal3/src/Misc/SwordUI.cpp", "status": "partial", "match_pct": 21.9, "size": 1441}
+{"addr": "0x004a8770", "name": "SwordUI::InitControls(void)", "file": "pal3/src/Misc/SwordUI.cpp", "status": "partial", "match_pct": 23.9, "size": 4339}
 {"addr": "0x004aad90", "name": "SwordUI::RenderSword(void)", "file": "pal3/src/Misc/SwordUI.cpp", "status": "partial", "match_pct": 19.7, "size": 1290}
-{"addr": "0x004ab6b0", "name": "SwordUI::Init(EquipUI *)", "file": "pal3/src/Misc/SwordUI.cpp", "status": "partial", "match_pct": 17.7, "size": 4604}
+{"addr": "0x004ab6b0", "name": "SwordUI::Init(EquipUI *)", "file": "pal3/src/Misc/SwordUI.cpp", "status": "partial", "match_pct": 17.6, "size": 4604}
 {"addr": "0x004ad140", "name": "SwordUI::Render(void)", "file": "pal3/src/Misc/SwordUI.cpp", "status": "partial", "match_pct": 19.9, "size": 1022}
 {"addr": "0x004ad540", "name": "SwordUI::Update(int,int)", "file": "pal3/src/Misc/SwordUI.cpp", "status": "partial", "match_pct": 20.8, "size": 1770}
 {"addr": "0x004adc30", "name": "SwordUI::OnMessage(int,uint,int)", "file": "pal3/src/Misc/SwordUI.cpp", "status": "partial", "match_pct": 28.1, "size": 5548}
@@ -2310,8 +2315,9 @@
 {"addr": "0x0053f4c0", "name": "gbBinkVideo::Method(_DWORD *)", "file": "pal3/src/Misc/gbBinkVideo.cpp", "status": "partial", "match_pct": 22.2, "size": 9}
 {"addr": "0x005694f0", "name": "gbBinkVideo::OpenBinkVideo(CScreenMode *,char const *,int,int,int)", "file": "pal3/src/Misc/gbBinkVideo.cpp", "status": "partial", "match_pct": 20.9, "size": 220}
 {"addr": "0x004be460", "name": "gbCamera::RenderPost(void *)", "file": "pal3/src/Misc/gbCamera.cpp", "status": "partial", "match_pct": 8.8, "size": 57}
-{"addr": "0x004b70b0", "name": "gbChain1DNode::~gbChain1DNode(void)", "file": "pal3/src/Misc/gbChain1DNode.cpp", "status": "match_L1", "match_pct": 100.0, "size": 7}
+{"addr": "0x004b7080", "name": "gbChain1DNode::gbChain1DNode(void)", "file": "pal3/src/Misc/gbChain1DNode.cpp", "status": "match_L1", "match_pct": 100.0, "size": 9}
 {"addr": "0x004b7090", "name": "gbChain1DNode::`scalar deleting destructor'(uint)", "file": "pal3/src/Misc/gbChain1DNode.cpp", "status": "partial", "match_pct": 26.7, "size": 30}
+{"addr": "0x004b70b0", "name": "gbChain1DNode::~gbChain1DNode(void)", "file": "pal3/src/Misc/gbChain1DNode.cpp", "status": "match_L1", "match_pct": 100.0, "size": 7}
 {"addr": "0x00423880", "name": "gbLightObj::~gbLightObj(void)", "file": "pal3/src/Misc/gbLightObj.cpp", "status": "partial", "match_pct": 21.6, "size": 319}
 {"addr": "0x0042bee0", "name": "gbLightObj::IsIdle(void)", "file": "pal3/src/Misc/gbLightObj.cpp", "status": "match_L1", "match_pct": 100.0, "size": 11}
 {"addr": "0x0042c6a0", "name": "gbLightObj::GetAABBox(gbAABBox *)", "file": "pal3/src/Misc/gbLightObj.cpp", "status": "partial", "match_pct": 54.9, "size": 51}
@@ -2325,17 +2331,34 @@
 {"addr": "0x0052fb00", "name": "s_RoleState::CopyRoleData(int,char)", "file": "pal3/src/Misc/s_RoleState.cpp", "status": "partial", "match_pct": 81.8, "size": 99}
 {"addr": "0x0040e5f0", "name": "scAsmDecoder::Execute(int,char)", "file": "pal3/src/Misc/scAsmDecoder.cpp", "status": "partial", "match_pct": 48.8, "size": 588}
 {"addr": "0x004b8300", "name": "sg_customshape::load_fromBinFile(char *)", "file": "pal3/src/Misc/sg_customshape.cpp", "status": "partial", "match_pct": 21.3, "size": 624}
-{"addr": "0x004b8570", "name": "sg_customshape::get_vec(D3DXVECTOR3 *)", "file": "pal3/src/Misc/sg_customshape.cpp", "status": "partial", "match_pct": 19.2, "size": 125}
+{"addr": "0x004b8570", "name": "sg_customshape::get_vec(D3DXVECTOR3 *)", "file": "pal3/src/Misc/sg_customshape.cpp", "status": "partial", "match_pct": 30.4, "size": 125}
+{"addr": "0x004b8820", "name": "sg_emission_control::Init(void)", "file": "pal3/src/Misc/sg_emission_control.cpp", "status": "partial", "match_pct": 16.7, "size": 12}
+{"addr": "0x004b8830", "name": "sg_emission_control::Reset(void)", "file": "pal3/src/Misc/sg_emission_control.cpp", "status": "match_L1", "match_pct": 100.0, "size": 85}
 {"addr": "0x004b8890", "name": "sg_emission_control::Update(int,int)", "file": "pal3/src/Misc/sg_emission_control.cpp", "status": "partial", "match_pct": 6.3, "size": 2377}
+{"addr": "0x004b91e0", "name": "sg_emission_control::InitParticlePosition(int)", "file": "pal3/src/Misc/sg_emission_control.cpp", "status": "partial", "match_pct": 19.1, "size": 257}
+{"addr": "0x004b92f0", "name": "sg_emission_control::UpdateParticleLife(int)", "file": "pal3/src/Misc/sg_emission_control.cpp", "status": "partial", "match_pct": 7.1, "size": 56}
+{"addr": "0x004b9330", "name": "sg_emission_control::UpdateParticleVelocity(int)", "file": "pal3/src/Misc/sg_emission_control.cpp", "status": "partial", "match_pct": 12.3, "size": 359}
+{"addr": "0x004b94a0", "name": "sg_emission_control::UpdateParticleSize(int)", "file": "pal3/src/Misc/sg_emission_control.cpp", "status": "partial", "match_pct": 3.7, "size": 565}
+{"addr": "0x004b96e0", "name": "sg_emission_control::UpdateParticleAlpha(int)", "file": "pal3/src/Misc/sg_emission_control.cpp", "status": "partial", "match_pct": 3.7, "size": 565}
+{"addr": "0x004b9920", "name": "sg_emission_control::UpdateParticleColor(int)", "file": "pal3/src/Misc/sg_emission_control.cpp", "status": "partial", "match_pct": 8.7, "size": 606}
+{"addr": "0x004b9b80", "name": "sg_emission_control::UpdateParticleRotation(int)", "file": "pal3/src/Misc/sg_emission_control.cpp", "status": "partial", "match_pct": 8.4, "size": 656}
+{"addr": "0x004b9e10", "name": "sg_emission_control::UpdateParticleFrame(int)", "file": "pal3/src/Misc/sg_emission_control.cpp", "status": "partial", "match_pct": 55.1, "size": 49}
 {"addr": "0x004b9e50", "name": "sg_emission_control::RestartEmission(void)", "file": "pal3/src/Misc/sg_emission_control.cpp", "status": "partial", "match_pct": 16.7, "size": 66}
+{"addr": "0x004b9ea0", "name": "sg_emission_control::SpawnParticle(int,D3DXVECTOR3 *)", "file": "pal3/src/Misc/sg_emission_control.cpp", "status": "partial", "match_pct": 38.1, "size": 252}
+{"addr": "0x004b9fa0", "name": "sg_emission_control::UpdateParticle(int)", "file": "pal3/src/Misc/sg_emission_control.cpp", "status": "partial", "match_pct": 19.9, "size": 261}
+{"addr": "0x004ba0b0", "name": "sg_emission_control::SpawnParticles(int,D3DXVECTOR3 *)", "file": "pal3/src/Misc/sg_emission_control.cpp", "status": "partial", "match_pct": 34.7, "size": 150}
 {"addr": "0x004ba150", "name": "sg_emission_control::update_frame(float,D3DXVECTOR3 *)", "file": "pal3/src/Misc/sg_emission_control.cpp", "status": "partial", "match_pct": 14.9, "size": 221}
 {"addr": "0x004ba230", "name": "sg_emission_control::emitter_cycleend(void)", "file": "pal3/src/Misc/sg_emission_control.cpp", "status": "partial", "match_pct": 12.3, "size": 57}
 {"addr": "0x004ba770", "name": "sg_emission_control::init_emicontrol(sg_particle *,sg_emitter *)", "file": "pal3/src/Misc/sg_emission_control.cpp", "status": "partial", "match_pct": 22.7, "size": 132}
-{"addr": "0x004ba800", "name": "sg_emission_control::Emit(int,int,int,int)", "file": "pal3/src/Misc/sg_emission_control.cpp", "status": "partial", "match_pct": 14.0, "size": 957}
+{"addr": "0x004ba800", "name": "sg_emission_control::Emit(int,D3DXVECTOR3 *)", "file": "pal3/src/Misc/sg_emission_control.cpp", "status": "partial", "match_pct": 14.0, "size": 957}
+{"addr": "0x004babc0", "name": "sg_emission_control::CalcEmissionCount(void)", "file": "pal3/src/Misc/sg_emission_control.cpp", "status": "partial", "match_pct": 45.1, "size": 224}
+{"addr": "0x004b8770", "name": "sg_emitter::Reset(void)", "file": "pal3/src/Misc/sg_emitter.cpp", "status": "partial", "match_pct": 39.6, "size": 164}
 {"addr": "0x004bae60", "name": "sg_emitter::Render(gbVFile *)", "file": "pal3/src/Misc/sg_emitter.cpp", "status": "partial", "match_pct": 21.8, "size": 495}
+{"addr": "0x004b85f0", "name": "sg_particle::Init(void)", "file": "pal3/src/Misc/sg_particle.cpp", "status": "partial", "match_pct": 36.2, "size": 58}
+{"addr": "0x004b8630", "name": "sg_particle::Reset(void)", "file": "pal3/src/Misc/sg_particle.cpp", "status": "match_L1", "match_pct": 100.0, "size": 168}
 {"addr": "0x004baca0", "name": "sg_particle::get_particlefrom_file(gbVFile *)", "file": "pal3/src/Misc/sg_particle.cpp", "status": "partial", "match_pct": 25.1, "size": 438}
-{"addr": "0x004ba270", "name": "sg_particle_scene::sg_particle_scene(void)", "file": "pal3/src/Misc/sg_particle_scene.cpp", "status": "partial", "match_pct": 13.5, "size": 334}
-{"addr": "0x004ba3d0", "name": "sg_particle_scene::reinit_scene(void)", "file": "pal3/src/Misc/sg_particle_scene.cpp", "status": "partial", "match_pct": 9.2, "size": 306}
+{"addr": "0x004ba270", "name": "sg_particle_scene::sg_particle_scene(void)", "file": "pal3/src/Misc/sg_particle_scene.cpp", "status": "partial", "match_pct": 13.8, "size": 334}
+{"addr": "0x004ba3d0", "name": "sg_particle_scene::reinit_scene(void)", "file": "pal3/src/Misc/sg_particle_scene.cpp", "status": "partial", "match_pct": 10.8, "size": 306}
 {"addr": "0x004d5a00", "name": "util::InitCrc32Table(void)", "file": "pal3/src/Misc/util.cpp", "status": "partial", "match_pct": 30.0, "size": 50}
 {"addr": "0x0047a400", "name": "RenderTarget::InitParticleRenders(void)", "file": "pal3/src/Render/RenderTarget.cpp", "status": "partial", "match_pct": 23.3, "size": 377}
 {"addr": "0x00486ce0", "name": "RenderTarget::Init(void)", "file": "pal3/src/Render/RenderTarget.cpp", "status": "partial", "match_pct": 28.6, "size": 21}
@@ -2780,7 +2803,8 @@
 {"addr": "0x0041f6f0", "name": "Scene::Reset(void)", "file": "pal3/src/Scene/Scene.cpp", "status": "partial", "match_pct": 6.4, "size": 267}
 {"addr": "0x0041f800", "name": "Scene::Close(void)", "file": "pal3/src/Scene/Scene.cpp", "status": "partial", "match_pct": 6.8, "size": 177}
 {"addr": "0x0041f8c0", "name": "Scene::ReleaseObjects(void)", "file": "pal3/src/Scene/Scene.cpp", "status": "partial", "match_pct": 22.1, "size": 294}
-{"addr": "0x0041fa90", "name": "Scene::InitFromRoleSystem(RoleSystem *,int)", "file": "pal3/src/Scene/Scene.cpp", "status": "partial", "match_pct": 23.9, "size": 914}
+{"addr": "0x0041fa90", "name": "Scene::InitFromRoleSystem(RoleSystem *,int)", "file": "pal3/src/Scene/Scene.cpp", "status": "partial", "match_pct": 21.4, "size": 914}
+{"addr": "0x0041fe30", "name": "Scene::LoadSceneResources(char const *,char const *)", "file": "pal3/src/Scene/Scene.cpp", "status": "partial", "match_pct": 31.3, "size": 613}
 {"addr": "0x004200a0", "name": "Scene::ProcessNoteMap(int)", "file": "pal3/src/Scene/Scene.cpp", "status": "partial", "match_pct": 35.7, "size": 112}
 {"addr": "0x00420110", "name": "Scene::RenderWithStack(void *)", "file": "pal3/src/Scene/Scene.cpp", "status": "match_L1", "match_pct": 100.0, "size": 62}
 {"addr": "0x00420150", "name": "Scene::UIUpdate(double,double)", "file": "pal3/src/Scene/Scene.cpp", "status": "partial", "match_pct": 10.4, "size": 163}
