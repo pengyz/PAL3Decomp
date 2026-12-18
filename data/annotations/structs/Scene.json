@@ -787,7 +787,49 @@
       },
       "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
       "source": " | B 案 SCENE-LEAN 迁移 20261124: 台账四分类 (static7=0/rs_heap=0/场景窗命中) → this=UISceneUpdate 返回的 Scene 对象, 原 RoleSystem 归属误挂(archive/scene_attribution_ledger_20261124.json)"
+    },
+  "0x0041fa90": {
+    "name": "InitFromRoleSystem",
+    "name_source": "binary A 级 2026-12-18（反汇编+调用点/字段证据）",
+    "name_note": "反汇编 0x41fa90: thiscall ret 8；把 arg1(RoleSystem*) 的前 0x21 dword 拷入 this 头部，arg2!=0 时经 0x41f8c0/0x41fe30 走初始化分支（含 0.8 系数与逐 role 初始化，this 偏移 0x784e4 等落在 Scene 的 RoleSystem 数组区）；调用点 0x422a3d 在 Scene::LoadScene 中 ecx=Scene(ebp)、push 0/1、push &g_RoleSystemInstance(0xc12b48) ⇒ Scene::InitFromRoleSystem。",
+    "evidence_level": "A",
+    "source": "[batch 2026-12-18] sub_41FA90→Scene::InitFromRoleSystem：原 free 声明 int sub_41FA90(); 调用点 ecx=Scene+RoleSystem 入参 A 级；删除 entity_decisions 排除。",
+    "sig_model": {
+     "return": "void",
+     "cc": "thiscall",
+     "params": [
+      {
+       "type": "RoleSystem *",
+       "name": "pRoleSystem"
+      },
+      {
+       "type": "int",
+       "name": "nMode"
+      }
+     ],
+     "varargs": false,
+     "pending": false
     }
+   },
+  "0x00420200": {
+    "name": "FindSceneObjectByID",
+    "name_source": "binary A 级 2026-12-18（反汇编+调用点/字段证据）",
+    "name_note": "反汇编 0x420200: thiscall ret 4；n=[this+0xe0e0](m_nRoleCount)，扫描 [this+0xe190] 起 stride 0x2200 的记录，比较首字节与 arg(WORD)，命中返 this+0xe0e4+idx*0x2200，否则 0；调用点 0x434bf7 先 mov ecx,eax（0x4226f0 返回 Scene*）再调用 ⇒ Scene::FindSceneObjectByID。",
+    "evidence_level": "A",
+    "source": "[batch 2026-12-18] sub_420200→Scene::FindSceneObjectByID：原 free 声明 int sub_420200(); 调用点+字段 A 级；删除 entity_decisions 排除。",
+    "sig_model": {
+     "return": "void *",
+     "cc": "thiscall",
+     "params": [
+      {
+       "type": "unsigned short",
+       "name": "nObjID"
+      }
+     ],
+     "varargs": false,
+     "pending": false
+    }
+   }
   },
   "members_note": "孪生合并(方法层) 20261124: SystemUI/UISystem 退役→Scene 存续(用户裁决)。方法 29 个(场景方法族+ctor Reset/dtor Close+UISystem Destroy)。**成员合并撤回——双布局冲突**: SystemUI 时代大区成员(m_NoteItem Note_Item[99]@0x22A0C 524 arrow refs/m_roleSlots tagRoleSlot[64]@0xE0/m_par2/m_szTimeBuf...)与 Scene 时代 m_roles Role[50]@0xE0E4(元素 8704B=0x2200!)争夺同一 350KB 区, 双方都有语料使用 → 需逐站点取证仲裁(B 案核心, 独立战役)。头域小冲突同样待仲裁(m_szTimeBuf@104 vs m_nReset@0x80 26hits; m_pDataBegin@4 vs UIFrameWnd 基区 72B)。binary_size 维持 493156(编译器字面量)。SystemUI vtable@0x56F29C/slots(Render/Update/HideAll)待 UIWnd 槽契约仲裁后并入。"
 }

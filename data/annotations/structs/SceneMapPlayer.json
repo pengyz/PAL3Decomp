@@ -89,7 +89,40 @@
     "pending": false
    },
    "source": "归属纠错 20261124: ①ehvec_ctor 元素构造器字面量(SingletonThunk 0x4225A5 push offset 本函数, 元素 392B=SceneMapPlayer.binary_size 精确) ②this-form 全域 ≤0x185(392 内) ③vptr 写表 [this+0]=0x56AAD8(写表铁律) ④成员逐域吻合: +0x10 m_nLayerIndex←0/+0x100 m_layer←0/+0x105 m_szName rep stosd 128B/+0x38 gbImage2D 子对象构造(ds:??0gbImage2D@@ A 级) | 旧名 RoleSystem::InitRoleImage(改名链史归 archive 台账)"
-  }
+  },
+  "0x004206f0": {
+    "name": "InitScreenRect",
+    "name_source": "binary A 级 2026-12-18（反汇编+调用点/字段证据）",
+    "name_note": "反汇编 0x4206f0: thiscall 无栈参；p=[this+0x100](m_layer)；调 0x4204b0(rect{0,0,p[+0x98],p[+0x9c]},0)，置 [this+0x104]=1(m_bBuild)；偏移与 SceneMapPlayer known_members 吻合。调用点 0x422b2d 中 ecx=0x423600(i)（返回 g_ScriptMapPlayer2+idx*0x188 的 SceneMapPlayer*）⇒ SceneMapPlayer::InitScreenRect。",
+    "evidence_level": "A",
+    "source": "[batch 2026-12-18] sub_4206F0→SceneMapPlayer::InitScreenRect：原 free 声明 int sub_4206F0(); 调用点+字段 A 级；删除 entity_decisions 排除。",
+    "sig_model": {
+     "return": "void",
+     "cc": "thiscall",
+     "params": [],
+     "varargs": false,
+     "pending": false
+    }
+   },
+  "0x00420730": {
+    "name": "UpdateScreenRect",
+    "name_source": "binary A 级 2026-12-18（反汇编+调用点/字段证据）",
+    "name_note": "反汇编 0x420730: thiscall ret 4；以全局 g_mouseX@0xc116ec 与 [this+0x100] 的 +0x80/+0x88 相对全局 0xc12b14 计算，存 [this+0x14]/[0x18]，写 rect [0x1c..0x28]=中心±0x10，若 [this+0x104]==0 则调 0x4204b0(rect,0)；偏移与 SceneMapPlayer 吻合；调用点 0x4230ac 中 ecx=0x423600(i) ⇒ SceneMapPlayer::UpdateScreenRect。",
+    "evidence_level": "A",
+    "source": "[batch 2026-12-18] sub_420730→SceneMapPlayer::UpdateScreenRect：原 free 声明 int sub_420730(); 调用点+字段 A 级；删除 entity_decisions 排除。",
+    "sig_model": {
+     "return": "void",
+     "cc": "thiscall",
+     "params": [
+      {
+       "type": "int",
+       "name": "nMode"
+      }
+     ],
+     "varargs": false,
+     "pending": false
+    }
+   }
  },
  "base_size": 16,
  "bases": [

@@ -4350,6 +4350,160 @@
    "varargs": false,
    "pending": false
   }
- }
-
+ },
+ "0x004ce7f0": {
+  "name": "RemoveSaveSlotEffect",
+  "name_source": "binary A 级 2026-12-18（反汇编+调用点/字段证据）",
+  "evidence_level": "A",
+  "name_note": "反汇编 0x4ce7f0（cdecl ret 8, 2 参数）：全局存档槽表基址 0xec9e70、槽宽 15940(0x3e44)；arg1=nSlot, arg2=nIndex；count=[slot]；若 idx<count 则把 idx 起的 15 个 0x3e0 记录与 16 个 dword id 左移一位，0xf8 dwords @base+0xecd8d4 清零，[base+0xec9eb0]=0，返回 count。调用点 0x4e88da 在编辑摄像头对话框 case 1046 删除选中路点，之后 [pfVal+2018]=NAN ⇒ RemoveSaveSlotEffect。",
+  "source": "[batch 2026-12-18] sub_4CE7F0→RemoveSaveSlotEffect：原 free 声明 int sub_4CE7F0(); 全局表布局+调用点 A 级；删除 entity_decisions 排除。",
+  "sig_model": {
+   "return": "int",
+   "cc": "cdecl",
+   "params": [
+    {
+     "type": "int",
+     "name": "nSlot"
+    },
+    {
+     "type": "int",
+     "name": "nIndex"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x004ce8a0": {
+  "name": "AddSaveSlotEffect",
+  "name_source": "binary A 级 2026-12-18（反汇编+调用点/字段证据）",
+  "evidence_level": "A",
+  "name_note": "反汇编 0x4ce8a0（cdecl ret 0xc, 3 参数）：arg1=nSlot, arg2=nCopyIndex, arg3=nEffectIndex；若 arg3!=-1 且全局 g_EffTable[arg3](0x174d354, stride 0x1e8, 有效位@+0xb0)有效，则取 g_EffTable[arg3].id 与 arg2 记录拷入末尾；否则从同槽 arg2 记录拷贝；count++ 并写记录尾部；调用点 0x4e89bb case 1052 追加路点 ⇒ AddSaveSlotEffect。",
+  "source": "[batch 2026-12-18] sub_4CE8A0→AddSaveSlotEffect：原 free 声明 int sub_4CE8A0(); 全局表布局+调用点 A 级；删除 entity_decisions 排除。",
+  "sig_model": {
+   "return": "int",
+   "cc": "cdecl",
+   "params": [
+    {
+     "type": "int",
+     "name": "nSlot"
+    },
+    {
+     "type": "int",
+     "name": "nCopyIndex"
+    },
+    {
+     "type": "int",
+     "name": "nEffectIndex"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x004ce970": {
+  "name": "SwapSaveSlotEffects",
+  "name_source": "binary A 级 2026-12-18（反汇编+调用点/字段证据）",
+  "evidence_level": "A",
+  "name_note": "反汇编 0x4ce970（cdecl ret 0xc, 3 参数）：arg1=nSlot, arg2=i, arg3=j；i,j<count 时交换槽内两个 dword id 与两个 0x3e0 记录（rep movsd 0xf8 dwords）；调用点 0x4e8b12/0x4e8bea case 1059/1060 将选中路点上移/下移 ⇒ SwapSaveSlotEffects。",
+  "source": "[batch 2026-12-18] sub_4CE970→SwapSaveSlotEffects：原 free 声明 int sub_4CE970(); 体+调用点 A 级；删除 entity_decisions 排除。",
+  "sig_model": {
+   "return": "int",
+   "cc": "cdecl",
+   "params": [
+    {
+     "type": "int",
+     "name": "nSlot"
+    },
+    {
+     "type": "int",
+     "name": "nIndexA"
+    },
+    {
+     "type": "int",
+     "name": "nIndexB"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x004cea40": {
+  "name": "ClearSaveSlotEffectBlock",
+  "name_source": "binary A 级 2026-12-18（反汇编+调用点/字段证据）",
+  "evidence_level": "A",
+  "name_note": "反汇编 0x4cea40（cdecl ret 0xc, 3 参数）：arg1=nSlot, arg2=nIndex, arg3=nBlock；计算 base+0xec9eb4+idx*0x3e0+block*0x7c，清零 0x1f dword；调用点 0x4e8ab6 case 1231 清空所选路点的子块 ⇒ ClearSaveSlotEffectBlock。",
+  "source": "[batch 2026-12-18] sub_4CEA40→ClearSaveSlotEffectBlock：原 free 声明 int sub_4CEA40(); 体+调用点 A 级；删除 entity_decisions 排除。",
+  "sig_model": {
+   "return": "int",
+   "cc": "cdecl",
+   "params": [
+    {
+     "type": "int",
+     "name": "nSlot"
+    },
+    {
+     "type": "int",
+     "name": "nIndex"
+    },
+    {
+     "type": "int",
+     "name": "nBlock"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x004fd290": {
+  "name": "ShowSneakAttackCaption",
+  "name_source": "binary A 级 2026-12-18（反汇编+调用点/字段证据）",
+  "evidence_level": "A",
+  "name_note": "反汇编 0x4fd290: thiscall ret 4（ecx=回调上下文 this, arg1 未用/传入）；读 [this+0xa0]/[0xa4] 定位任务槽，写 [v5+0x29]=1/[v5+0x10]=4，按标志位用 PalScript::SetAppName(\"We sneak attack enemy!\"/\"Enemy sneak attacks us!\") 与 UICaption::SetEnable(...,1) 显示偷袭提示，并调 CEffectSystem::DestroyAllEffect 等；调用点 0x513f... 在 CCBSystem::Message 中作为 GetRoleName 的回调实参传入（free_functions 中为声明），decomp 首参名 CEffectSystem** 属类型误标 ⇒ 自由 thiscall 函数 ShowSneakAttackCaption。",
+  "source": "[batch 2026-12-18] sub_4FD290→ShowSneakAttackCaption：原 free 声明 int sub_4FD290(...); 体语义+调用点 A 级；删除 entity_decisions 排除。",
+  "sig_model": {
+   "return": "int",
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "CEffectSystem **",
+     "name": "this"
+    },
+    {
+     "type": "int",
+     "name": "nValue"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x0053dad0": {
+  "name": "GetSkyBoxNode",
+  "name_source": "binary A 级 2026-12-18（反汇编+调用点/字段证据）",
+  "evidence_level": "A",
+  "name_note": "反汇编 0x53dad0（cdecl 无参）：检查静态守卫字节 0x17b3f58，未初始化时以 ecx=0x17b3ed8 调 ctor 0x53d3a0 并 atexit(0x53db10)，最后返回 0x17b3ed8（CScreenModeNode 单例对象）；调用点 0x422d2c/0x422d44 取该对象后调 0x53d460(InitSkyBox) 并 AddSkyBox ⇒ GetSkyBoxNode。",
+  "source": "[batch 2026-12-18] sub_53DAD0→GetSkyBoxNode：原 free 声明 int sub_53DAD0(); 体+调用点 A 级；删除 entity_decisions 排除。",
+  "sig_model": {
+   "return": "CScreenModeNode *",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x0053db10": {
+   "name": "DestroySkyBoxNode",
+   "name_source": "binary A 级 2026-12-18（反汇编+调用点证据）",
+   "evidence_level": "A",
+   "name_note": "反汇编 0x53db10: 5B `mov ecx,0x17b3ed8; jmp 0x53d3f0`（CScreenModeNode complete dtor）；正是 0x53dad0 GetSkyBoxNode 中 `atexit(0x53db10)` 注册的全局单例销毁回调，无栈参/cdecl 形；旧 Actor::Method_DB10(this,int) 归属与原型错误（body 无 Actor 字段，实为全局单例 dtor thunk）。改归自由函数 cdecl void() DestroySkyBoxNode，修复 atexit((void(__cdecl*)())Actor::Method_DB10) C2440。",
+   "source": "[batch 2026-12-18] 0x53db10 Actor::Method_DB10 → free DestroySkyBoxNode：反汇编 5B thunk+GetSkyBoxNode atexit 调用点 A 级；delete structs/Actor.json method entry。",
+   "sig_model": {
+    "return": "void",
+    "cc": "cdecl",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  }
 }

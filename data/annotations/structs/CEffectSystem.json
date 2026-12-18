@@ -582,7 +582,26 @@
    "flags": [
     "noinline"
    ]
-  }
+  },
+  "0x004c5980": {
+    "name": "CreateEffectInstance",
+    "name_source": "binary A 级 2026-12-18（反汇编+调用点/字段证据）",
+    "name_note": "反汇编 0x4c5980: thiscall ret 4(nType)；取当前池索引 [this+0x114]，清池槽 [this+idx*4+0x118]=0；nType==1 时 new(0x3c028)+ctor 0x4c6240 存入槽；槽对象 vfunc+8 返回 false 则 vfunc0(1) 销毁并清槽返 0；成功则 idx++ 存回 [this+0x114]、调 0x4c5b90(nType,1)(SetEffectVisible)、返回该对象；调用点 0x512b68 在 CCBSystem::ProcNormalAttack 中 ecx=[CCBSystem+0x20](m_pES)、push 1，结果赋 CEffectSimple* ⇒ CEffectSystem 方法（池/字段偏移同本类 known_members 0x114/0x118）。",
+    "evidence_level": "A",
+    "source": "[batch 2026-12-18] sub_4C5980→CEffectSystem::CreateEffectInstance：原 free 声明 int sub_4C5980(); 调用点+池字段 A 级；删除 entity_decisions 排除。",
+    "sig_model": {
+     "return": "CEffectSimple *",
+     "cc": "thiscall",
+     "params": [
+      {
+       "type": "int",
+       "name": "nType"
+      }
+     ],
+     "varargs": false,
+     "pending": false
+    }
+   }
  },
  "vtables": [
   {
