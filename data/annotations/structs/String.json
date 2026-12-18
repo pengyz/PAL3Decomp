@@ -128,6 +128,20 @@
    },
    "sig_note": "体硬证据: retn 10h=4栈参; len@+8 vs pos 越界卫兵(call ?_Xran@std@@); repe cmpsb 有界比较; sbb eax,eax/sbb eax,-1 => -1/0/1 比较器。FLIRT名_Grow证伪(体非grow语义)=字节撞名又一例。",
    "source": " | 2026-11-25 String 类身份定谳: 游戏自有 COW String 类(ptr@4/len@8/refcnt@buf-1), FLIRT 字节撞名 VC6 STL basic_string 误名史见 tools/probe_string_helpers_20261125.py + data/status/probe_string_class_20261125.json。 唯一caller EvalExpression@PalScript; 语料L616曾渲染3参(render gap)。"
+  },
+  "0x0053d1d0": {
+   "name": "Clear",
+   "name_source": "binary A 级 2026-12-18（反汇编体+调用点 0x569135）",
+   "name_note": "体（16B）：push -1; push 0; call 0x4326a0 String::Assign(src=0,len=-1); ret —— ECX 继承调用者，即把 this 置空（Assign(0,-1) 清空字符串）。唯一调用点 0x569133 mov eax,ecx / 0x569135 call 0x53d1d0，EAX=gbBinkVideo::GetSoundList() 返回值（String*），位于 PAL3::ResetForNewScene 0x569110（SoundList = GetSoundList(); sub_53D1D0(SoundList)）。与生成源 9 处 String::Assign(0,-1) 清空模式同形。归类 String 成员（thiscall this=ECX，与 Assign 同 ABI）。",
+   "evidence_level": "A",
+   "source": "[batch-link2-eff 2026-12-18] 0x0053d1d0 -> String::Clear；原 plan exclude(between_std_methods/awaiting_signature)；调用面 PAL3.cpp:3878 (PAL3::ResetForNewScene)。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
   }
  },
  "name_source_note": "[gap-fill 空壳治理 2026-10-16] ⚠️ **误挂待终审**：mangled 零命中（`@String@@` 不在二进制）⇒ 非经修饰名证实的类名；空壳零员零法零表 ⇒ 疑 gap-fill 名噪声",

@@ -266,24 +266,6 @@
    "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
    "source": " | [W2 返回型标准化 2026-11-25] signed __int32→int (VC6: signed __int32=int 同型但拼写不一致触发 C2556/C2371 重定义)"
   },
-  "0x004d5860": {
-   "name": "CreateTask",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "char *",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "char",
-      "name": "p"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(CreateTask): int(char *,char); 原注解无",
-   "name_note": " | 债清偿定谳20261121(真债批): 体=this-12调整+尾调CEffSParticle_0=adjustor thunk(CEff族-12嵌入模式), 编译器产物→decl_only"
-  },
   "0x004d58d0": {
    "name": "GetEditorTaskDescription_58d0",
        "name_note": "地址后缀依据：本条键 0x004d58d0；旧名后缀 `_58d0` 是该偏移/VA 的十六进制低段，仅作地址消歧、无独立语义；保留原名。",
@@ -325,20 +307,6 @@
    ],
    "flags_evidence": "IDA名字形态=_scalar_dtor_4F00(??1/??_G析构族); decomp文件=CEffSParticle_scalar_dtor_4F00char_004d4f00 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。",
    "sig_note": "2026-11-18 mangle硬真值全量定谳(_scalar_dtor_4F00): int(char *,char); 原注解无"
-  },
-  "0x004d5850": {
-   "name": "UpdateFrame_4d4fc0",
-   "source": "[97 族注册 2026-10-17·裁决 A] adjustor thunk（sub ecx,imm8;jmp 0x004D4FC0）⇒ 目标名 Create 继承+_adjthunk（零语义发明 ✓ 证据账目：体形 A 级+目标名注解面） | [批次3 2026-12-01 拆骨] 体形 A 级：`4d5850 sub ecx,0xc; 4d5853 jmp 0x4d4fc0`（目标 decomp=CEffSParticle::UpdateFrame(float)）⇒ 调整 thunk，非析构。companion=无。",
-   "evidence_level": "A",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "role": "adjustor_thunk",
-   "name_note": "虚函数调整 thunk：`sub ecx,0xc; jmp 0x4d4fc0`（目标 CEffSParticle::UpdateFrame(float)）；无删除式对端。"
   },
   "0x004c2600": {
    "name": "UpdateDelta",

@@ -52,5 +52,46 @@
    "evidence_level": "unverified"
   }
  },
- "members_note": "tail禁用20261117(复核P0-A1): 特化tail经继承解析=+12字节漂移通道; 基类普查落地前不发"
+ "members_note": "tail禁用20261117(复核P0-A1): 特化tail经继承解析=+12字节漂移通道; 基类普查落地前不发",
+ "methods": {
+  "0x004c9320": {
+   "name": "AddSubTask",
+   "name_source": "binary A 级 2026-12-18（反汇编体+PDB CTaskTpl::AddSubTask）",
+   "name_note": "体（ret 0x18=6 栈 dword）：ecx=CTaskTpl 子对象；按 arg1 nTaskIndex 在 m_pTask@0xc 取 task（stride 0x98），在 task[0] 的 subtask 数组（stride 0x48）找 byte[+0x40]==0 空槽；清零 72B 后置 +0x40=1,+0x41=0；+0=fp(8B PMF，arg2/arg3，调用点 arg2=回调函数地址、arg3=0)、+8=2、+0xc=++g_effectTaskSeq(0xde99b4)、+0x10=0、+0x14=arg5(fWaitTime)、+0x18=arg6(fExpectTime)；arg4(pParam)非空时拷 16B 到 +0x1c；task+4 计数++；返回槽下标（满则 -1）。PDB CTaskTpl<tagEffTaskParam, PMF>::AddSubTask(int nTaskIndex, PMF fp, tag4DWORD *pParam, float fWaitTime, float fExpectTime) 同形；PMF 在 x86 thiscall 为 8B（2 dword），按 ABI 展开为 pfn/nAdjust 两参数。",
+   "evidence_level": "A",
+   "source": "[batch-link2-eff 2026-12-18] 0x004c9320 -> CTaskTpl_tagEffTaskParam_CEffgbParticle::AddSubTask；原 plan exclude(between_std_methods/awaiting_signature)；调用面 CEffgbParticle.cpp:581。",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nTaskIndex"
+     },
+     {
+      "type": "unsigned long",
+      "name": "pfn"
+     },
+     {
+      "type": "unsigned long",
+      "name": "nAdjust"
+     },
+     {
+      "type": "tag4DWORD *",
+      "name": "pParam"
+     },
+     {
+      "type": "float",
+      "name": "fWaitTime"
+     },
+     {
+      "type": "float",
+      "name": "fExpectTime"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  }
+ }
 }

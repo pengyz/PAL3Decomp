@@ -138,6 +138,25 @@ def test_i2_prefix_backtrack_not_false_positive():
         assert L.find_type_in_member_position(line, types) == [], line
 
 
+def test_i2_template_qualified_call_is_ok():
+    """[误报修 2026-12-18] `->CTaskTpl<tagEffTaskParam, _CEffCylinder_cb>::AddSubTask(...)`
+    是模板限定调用，`CTaskTpl` 后跟 `<` 而非 `::` ⇒ 不得误报 type_in_member。"""
+    types = {'CTaskTpl'}
+    for line in (
+        '  ((CTaskTpl<tagEffTaskParam, _CEffCylinder_cb> *)v2)->CTaskTpl<tagEffTaskParam, _CEffCylinder_cb>::AddSubTask(1, 2);\n',
+        '  v2->CTaskTpl<tagEffTaskParam, _CEffCylinder_cb>::AddSubTask(1, 2);\n',
+        '  v2->CTaskTpl<tagEffTaskParam, CTaskTpl<A, B> >::AddSubTask(1, 2);\n',
+    ):
+        assert L.find_type_in_member_position(line, types) == [], line
+
+
+def test_i2_template_member_not_qualified_still_caught():
+    """真违规不得因模板修被放过：`x->CTaskTpl<A, B>` 后无 `::` 限定。"""
+    src = 'void f() {\n    v = a->CTaskTpl<A, B>;\n}\n'
+    hits = L.find_type_in_member_position(src, {'CTaskTpl'})
+    assert len(hits) == 1 and hits[0][1] == 'CTaskTpl'
+
+
 def test_i2_real_violation_still_caught():
     """误报修不得放过真违规：`x->RoleSystem`（型名后直接非标识符字符）"""
     src = 'void f() {\n    v = a->RoleSystem;\n}\n'
