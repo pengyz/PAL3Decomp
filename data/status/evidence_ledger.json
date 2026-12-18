@@ -4172,5 +4172,25 @@
       "verdict": "resolved",
       "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
     }
+  },
+  {
+    "id": "ev_0260",
+    "subject": "arch_phase2a_cleanup",
+    "claim": "阶段2a 架构清理：链接门禁去重（loop 复用 probe classifier 产出，reuse_buckets 严格 freshness guard 回退重跑）、删除死代码（_link_gate_should_fail 旧副本/apply_scoped_env/stage4 _NEWTEXTURE_RE 与 no-op _fix_sdtor_calls 及 178 行不可达重复 body/dtor_intent 等价三元/stage5 未用 import/link_probe 死 return/cli 未用 _skip_link）；对抗复核两轮通过；worktree+主库 loop 均 236/236·0·582·link 102",
+    "evidence_refs": [
+      "/tmp/arch_loop1.log",
+      "/tmp/master_loop38.log",
+      "tests/test_link_gate.py",
+      "pipeline/link_check.py",
+      "pipeline/cli.py"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "worktree loop1 (/tmp/arch_loop1.log) 与主库 loop38 (/tmp/master_loop38.log) 均 S2 236/236·总错误 0·L1 582·link 102（declared_undefined 90）；pytest 38 passed/5 skipped"
+    }
   }
 ]
