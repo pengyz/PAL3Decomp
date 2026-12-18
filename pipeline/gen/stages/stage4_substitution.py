@@ -1592,7 +1592,34 @@ def _expr_type(node, locals_, ctx, depth=0):
         if base[0] == 'pointer':
             return _classify_type_text(base[1].rstrip().rstrip('*').strip() or 'int')
         return (None, '', None)
-    if nt == 'binary_expression' or nt == 'parenthesized_expression':
+    if nt == 'binary_expression':
+        # [2026-12-18] 二元表达式类型按运算符裁决，不能再拿第一个标识符子节点
+        # 的类型当整表达式类型：`v11 + 24 == v12`（v11 char*）曾被误判为
+        # pointer，_collect_ptr_cast_edits 于是在 RHS 起始插 `(bool)` ⇒
+        # `(bool)v11 + 24 == v12`（C2446，ReleaseCCCTPool 0x4A67B0 实证）。
+        # 比较/逻辑运算结果恒为 integral，即使操作数含指针。
+        _op = node.child_by_field_name('operator')
+        _op_t = _op.text if _op is not None else b''
+        if _op_t in (b'==', b'!=', b'<', b'>', b'<=', b'>=', b'&&', b'||'):
+            return ('integral', 'bool', None)
+        if _op_t in (b'+', b'-'):
+            _l = node.child_by_field_name('left')
+            _r = node.child_by_field_name('right')
+            _lt = _expr_type(_l, locals_, ctx, depth + 1)
+            _rt = _expr_type(_r, locals_, ctx, depth + 1)
+            if _lt[0] == 'pointer' and _rt[0] == 'pointer':
+                return ('integral', 'unsigned long', None)
+            if _lt[0] == 'pointer' and _op_t == b'+':
+                return _lt
+            if _op_t == b'+' and _rt[0] == 'pointer':
+                return _rt
+        for ch in node.children:
+            if ch.type in ('identifier', 'field_expression', 'subscript_expression'):
+                r = _expr_type(ch, locals_, ctx, depth + 1)
+                if r[0]:
+                    return r
+        return (None, '', None)
+    if nt == 'parenthesized_expression':
         for ch in node.children:
             if ch.type in ('identifier', 'field_expression', 'subscript_expression'):
                 r = _expr_type(ch, locals_, ctx, depth + 1)
@@ -1607,6 +1634,16 @@ def _collect_ptr_cast_edits(code_bytes, tree, ctx):
     edits = []
     locals_ = _declared_local_types(tree, code_bytes)
 
+    def _cast_edit(right, cast_type):
+        # [2026-12-18] 复合 RHS（二元表达式/条件表达式）必须整体加括号：
+        # `(T)v11 + 24 == v12` 与 `(T)(v11 + 24 == v12)` 不等价（C2446 实证）。
+        if right.type in ('binary_expression', 'conditional_expression'):
+            rtxt = code_bytes[right.start_byte:right.end_byte].decode('utf-8')
+            return (right.start_byte, right.end_byte,
+                    ('(%s)(%s)' % (cast_type, rtxt)).encode('utf-8'))
+        return (right.start_byte, right.start_byte,
+                ('(%s)' % cast_type).encode('utf-8'))
+
     def visit(node):
         if node.type == 'assignment_expression':
             op = node.child_by_field_name('operator')
@@ -1617,16 +1654,14 @@ def _collect_ptr_cast_edits(code_bytes, tree, ctx):
                 rt = _expr_type(right, locals_, ctx)
                 if lt[0] == 'integral' and rt[0] == 'pointer':
                     # pointer value stored into an integer lvalue
-                    edits.append((right.start_byte, right.start_byte,
-                                  ('(%s)' % lt[1]).encode('utf-8')))
+                    edits.append(_cast_edit(right, lt[1]))
                 elif (lt[0] == 'pointer' and rt[0] == 'pointer'
                       and lt[1] and rt[1]):
                     lbase = lt[1].rstrip('* ').strip()
                     rbase = rt[1].rstrip('* ').strip()
                     if (lbase != rbase and lbase in _SAME_SIZE_PTR_BASES
                             and rbase in _SAME_SIZE_PTR_BASES):
-                        edits.append((right.start_byte, right.start_byte,
-                                      ('(%s)' % lt[1]).encode('utf-8')))
+                        edits.append(_cast_edit(right, lt[1]))
         for ch in node.children:
             visit(ch)
 

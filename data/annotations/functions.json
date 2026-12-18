@@ -2634,16 +2634,11 @@
  "0x00408bd0": {
   "name": "NullCallback",
   "free_symbol": true,
-  "source": " | cc __thiscall->__cdecl: free-function callback, not a member; __thiscall caused codegen to skip declaration in free_functions.h (9 C2065 undeclared hits) | [20261216] free_symbol=true: export 不注入 vtable 槽的 ClassName:: 前缀（10 处自由调用站 NullCallback(v) 才能链接） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
+  "source": " | cc __thiscall->__cdecl: free-function callback, not a member; __thiscall caused codegen to skip declaration in free_functions.h (9 C2065 undeclared hits) | [20261216] free_symbol=true: export 不注入 vtable 槽的 ClassName:: 前缀（10 处自由调用站 NullCallback(v) 才能链接） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建 | [2026-12-18 link2-ui] sig_model params void*→[]: 0x408bd0 体仅 ret，无栈参数访问；0x4e4d50 调用无 push（call-analysis-failed 由虚假 payload 引起）；调用点全设 ecx，函数体忽略该值，按 void(void) 声明消解。",
   "sig_model": {
    "return": "void",
    "cc": "cdecl",
-   "params": [
-    {
-     "type": "void *pData",
-     "name": null
-    }
-   ],
+   "params": [],
    "varargs": false,
    "pending": false
   }
@@ -2662,27 +2657,73 @@
  },
  "0x00540b20": {
   "name": "UIInitSystem",
-  "source": "批12 收编 2026-09-29：skip_functions crt_runtime 误标转正（?UIInitSystem@@YAXXZ=void __cdecl(void) 修饰解读） | 订正 2026-09-29：YAXXZ(=PAL3A void(void)) 与 PAL3 调用点 5 元数/读 [esp+0x10] 证不符——按调用点元数订正（PAL3A 分歧实例） | 变参形 2026-09-29：参数型无证（skip 件未反编译）——调用点形参级证据逐参积累前用变参形（C++ `void f(...)` 合法）；真签名待批 A 解禁后按渲染订正 | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
-  "evidence_level": "B",
+  "name_note": "批 UI declared_undefined 2026-12-18：二进制体用栈参 5 个（cdecl void）；调用点 UIPushButton::LayoutAndRender@0x4433d9 push5 参：pRect=this+0x10(m_rect tagRECT*)、pColor=this+8(m_wndcolor gbColorQuad*)、pLocal=局部栈缓冲、nMode=0/1、pInfo=this+0x74(m_pDownpicInfo _PlugInfo*)。",
+  "source": "批12 收编 2026-09-29（skip_functions crt_runtime 误标转正）| 2026-12-18 按二进制体+调用点定谳：cdecl 5 参 void；原变参形（调用点零参渲染）导致 ?UIInitSystem@@YAXXZ 符号不匹配；external_exclusions crt_runtime 误排除已删。",
+  "evidence_level": "A",
   "sig_model": {
    "return": "void",
    "cc": "cdecl",
-   "params": [],
-   "varargs": true,
+   "params": [
+    {
+     "type": "tagRECT *",
+     "name": "pRect"
+    },
+    {
+     "type": "gbColorQuad *",
+     "name": "pColor"
+    },
+    {
+     "type": "void *",
+     "name": "pLocal"
+    },
+    {
+     "type": "int",
+     "name": "nMode"
+    },
+    {
+     "type": "void *",
+     "name": "pInfo"
+    }
+   ],
+   "varargs": false,
    "pending": false
   }
  },
  "0x00540c60": {
   "name": "UIDestorySystem",
-  "source": "批12 收编 2026-09-29：skip_functions crt_runtime 误标转正（?UIDestorySystem@@YAXXZ 同解） | 订正 2026-09-29：同上（调用点 6 元数/读 [esp+0x38..0x44] 证） | 变参形 2026-09-29：参数型无证（skip 件未反编译）——调用点形参级证据逐参积累前用变参形（C++ `void f(...)` 合法）；真签名待批 A 解禁后按渲染订正 | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
-  "evidence_level": "B",
+  "name_note": "批 UI declared_undefined 2026-12-18：二进制体用栈参 6 个（cdecl void）；调用点 UIListBox::Render@0x43eb66 push6 参：4 个坐标/尺寸 int + pTexInfo=&this+0x498（结构含 int@0/+0x18/+0x1c）+ pTexRef=&局部（首 dword=[this+0x480] texture 指针）。",
+  "source": "批12 收编 2026-09-29（skip_functions crt_runtime 误标转正）| 2026-12-18 按二进制体+调用点定谳：cdecl 6 参 void；原变参形（调用点零参渲染）导致 ?UIDestorySystem@@YAXXZ 符号不匹配；external_exclusions crt_runtime 误排除已删。",
+  "evidence_level": "A",
   "sig_model": {
    "return": "void",
    "cc": "cdecl",
-   "params": [],
-   "varargs": true,
+   "params": [
+    {
+     "type": "int",
+     "name": "nLeft"
+    },
+    {
+     "type": "int",
+     "name": "nTop"
+    },
+    {
+     "type": "int",
+     "name": "nRight"
+    },
+    {
+     "type": "int",
+     "name": "nBottom"
+    },
+    {
+     "type": "void *",
+     "name": "pTexInfo"
+    },
+    {
+     "type": "void *",
+     "name": "pTexRef"
+    }
+   ],
+   "varargs": false,
    "pending": false
   }
  },
@@ -4599,6 +4640,156 @@
   "sig_model": {
    "return": "bool",
    "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x004a6730": {
+  "name": "InitCCCTPool",
+  "name_source": "binary A 级 2026-12-18（反汇编体+调用点）",
+  "name_note": "SwordUI ctor/sub_4A6730：CCCTData* thiscall 池初始化（构造 m_Pool[0].fp[1] 与 m_Pool[1] 两个 gbImage2D，清零指针/标志，返回 this）。A: objdump 体+decomp sub_4A6730_004a6730.json __thiscall(CCCTData *this)；调用点 SwordUI.cpp m_PurgeEffect。",
+  "evidence_level": "A",
+  "source": "batch UI declared_undefined 2026-12-18：原 free_functions.h cdecl 误声明 CCCTData* sub_4A6730(CCCTData* _this) 与二进制 thiscall 不符；补 functions.json thiscall 条目使其发射为成员式自由函数。",
+  "sig_model": {
+   "return": "CCCTData *",
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "CCCTData *",
+     "name": "this"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x004a67b0": {
+  "name": "ReleaseCCCTPool",
+  "name_source": "binary A 级 2026-12-18（反汇编体+调用点）",
+  "name_note": "SwordUI/sub_4A67B0：CCCTData 池释放（对 m_Pool[0].fp[1]/m_Pool[1] gbImage2D 调析构，遍历 m_Pool[2] 释放 UpdateFrame 分配对象，清零指针）。A: decomp sub_4A67B0_004a67b0.json __thiscall(CCCTData *this)。",
+  "evidence_level": "A",
+  "source": "batch UI declared_undefined 2026-12-18：原 free cdecl 误声明 void sub_4A67B0(CCCTData*)；补 functions.json thiscall 条目。",
+  "sig_model": {
+   "return": "void",
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "CCCTData *",
+     "name": "this"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x0044d780": {
+  "name": "UpdateCCCTPanels",
+  "name_source": "binary A 级 2026-12-18（反汇编体+调用点）",
+  "name_note": "UIScenePanel 调 CCCTData* thiscall(float)：循环更新 10/16/22 元素 UIWnd 矩形/alpha、NPC 动画与 UIGameOver 粒子；A: decomp sub_44D780_0044d780.json __thiscall(CCCTData *this,float fVal)，调用点 UIScenePanel.cpp:970。",
+  "evidence_level": "A",
+  "source": "batch UI declared_undefined 2026-12-18：原 free cdecl int sub_44D780(CCCTData*,float) 与二进制 thiscall 不符；补 functions.json thiscall 条目。",
+  "sig_model": {
+   "return": "int",
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "CCCTData *",
+     "name": "this"
+    },
+    {
+     "type": "float",
+     "name": "fVal"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x00429a90": {
+  "name": "CheckRoleVisible",
+  "name_source": "binary A 级 2026-12-18（反汇编体+调用点）",
+  "name_note": "UICamera::FindVisible 内层角色槽可见性判定：ecx=槽元素(每元素0x380)，栈参 pMat；读 this+0xf4 模式 0x14/0x1b→调 [0x56a52c](this+0x218) 否则 [0x56a2a8]/0x429ee0/[0x56a2c0](pMat,local)；ret4。A: objdump 体 + 调用点 0x420e97（lea -0x30(%esi),%ecx; push pMat; call）。",
+  "evidence_level": "A",
+  "source": "batch UI declared_undefined 2026-12-18：原 sub_429A90 free cdecl 0 参（UICamera::FindVisible 调 sub_429A90()）与二进制 thiscall(1 stack arg) 不符；entity_decisions between_std_methods exclude 已删，补 functions.json thiscall 条目。",
+  "sig_model": {
+   "return": "int",
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "void *",
+     "name": "this"
+    },
+    {
+     "type": "float *",
+     "name": "pMat"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x00541470": {
+  "name": "InitUIQuadManager",
+  "name_source": "binary A 级 2026-12-18（反汇编体+调用点）",
+  "name_note": "UIQuadManager::GetInstance 调用（ecx=单例 0x1894d90）：写 [this+0xc]=3、[+0x10..0x18]=0、byte[+0x1c]=1、byte[+0x1d]=0，返回 this；A: objdump 0x541470 + 调用点 0x5415f0 ecx=0x1894d90。",
+  "evidence_level": "A",
+  "source": "batch UI declared_undefined 2026-12-18：原 external_exclusions 误标 crt_runtime（反汇编实为 UIQuadManager 单例初始化），原 free 符号 ?sub_541470@@YAHZZ；删 external exclusion 并补 functions.json thiscall 条目。",
+  "sig_model": {
+   "return": "UIQuadManager *",
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "UIQuadManager *",
+     "name": "this"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x004019f0": {
+  "name": "RenderSceneChild",
+  "name_source": "binary A 级 2026-12-18（反汇编体+调用点）",
+  "name_note": "UIScene::NotifyRender 对每个子元素调用：ecx=子元素(读取+0x48 index/+0x4c rect/+0x58)，局部 4 次 call [0x56a56c]，经 [0x56a570] 取渲染器、[0x56a574] 画 quad、[0x56a580]/[0x56a584] 等绘制；A: objdump 0x4019f0 体 + 调用点 0x421a10 call 0x4019f0（ecx=[this+0xa4] 子项指针）。",
+  "evidence_level": "A",
+  "source": "batch UI declared_undefined 2026-12-18：原 external_exclusions 误标 crt_init（体为子元素渲染，非 CRT），原 UIScene.cpp 调 sub_4019F0() 无 this 渲染；删 external exclusion 并补 functions.json thiscall 条目。",
+  "sig_model": {
+   "return": "void",
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "void *",
+     "name": "this"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x00452570": {
+  "name": "InitGlobal_DC25B8",
+  "name_source": "binary A 级 2026-12-18（反汇编体+调用点）",
+  "name_note": "全局浮点初始化桩：flds [0x56b1b8]=12.0f; fadd st,st(0); fstps [0xdc25b8]; ret ⇒ 0xdc25b8=24.0f；与 0x452550 InitGlobal_DC25BC（copy 12.0f→0xdc25bc，.data init 表0x580380）同族。A: objdump 0x452570 字节 d9 05 b8 b1 56 00 dc c0 d9 1d b8 25 dc 00 c3。",
+  "evidence_level": "A",
+  "source": "batch UI declared_undefined 2026-12-18：原 UITitle_BBTY 方法 _nearby_452570 实为自由全局初始化函数；删 methods/known_methods 与 entity_decisions exclude，补 functions.json cdecl 0 参条目。",
+  "sig_model": {
+   "return": "void",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x004e4d50": {
+  "name": "CloseCommandDialog",
+  "name_source": "binary A 级 2026-12-18（反汇编体+调用点）",
+  "name_note": "CCBUICtrl 更新路径（0x4e08f2 mov ecx,esi 后 call）调用的对话框关闭方法：call 0x408bd0; mov eax,[0x17a9918]; push 0; push eax; call *[0x56a174]; mov [0x17a9918],0; ret。A: objdump 0x4e4d50 + 调用点 0x4e08f2。原 IDB 未导出为函数（decomp 按址文件缺失），需 functions.json 地址表走 export recovery add_func。",
+  "evidence_level": "A",
+  "source": "batch UI declared_undefined 2026-12-18：方法注解已有但 IDB 未导出该函数；补 functions.json 条目触发 export_full functions.json recovery，owner=CCBUICtrl 走 structs 方法层合并并发射 CCBUICtrl::CloseCommandDialog 定义。",
+  "sig_model": {
+   "return": "BOOL",
+   "cc": "thiscall",
    "params": [],
    "varargs": false,
    "pending": false

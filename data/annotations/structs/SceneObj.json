@@ -286,11 +286,11 @@
   }
  },
  "known_methods": {
-  "_init_4530c0": {
+  "SetCompassName": {
    "address": "0x004530c0",
-   "name": "_init_4530c0",
+   "name": "SetCompassName",
    "signature": "void __thiscall (const char *)",
-   "source": "manual:N13b 消解 20261122——语料限定引用 _init_4530c0, 注解 methods 直通依赖显式化为 known_methods 记录"
+   "source": "manual:N13b 消解 20261122——语料限定引用 _init_4530c0, 注解 methods 直通依赖显式化为 known_methods 记录 | batch UI declared_undefined 2026-12-18 随方法正名 SetCompassName"
   },
   "ctor": {
    "address": "0x00452fd0",
@@ -342,15 +342,14 @@
   "0x00452fd0": {
    "evidence_level": "unverified",
    "name": "ctor",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
+   "name_note": "batch UI declared_undefined 2026-12-18: 二进制 0x452FD0 为真实 SceneObj 构造体（调 0x445AA0 UIWnd 构造、按栈参写 +0x44、清零 +0x48/+0x4C/+0x50、+0x54、+0x58/+0x5C/+0x60、写 vtable 0x56B200、byte +0x64=1、返回 this），非编译器产物；取消 type:exclude 与 plan exclude 以发射定义。",
    "sig_model": {
     "cc": "thiscall",
     "params": [],
     "pending": false,
     "return": "int",
     "varargs": false
-   },
-   "type": "exclude"
+   }
   },
   "0x00453010": {
    "evidence_level": "A",
@@ -395,8 +394,8 @@
   },
   "0x004530c0": {
    "evidence_level": "A",
-   "name": "_init_4530c0",
-   "name_note": "地址后缀 0x4530c0 即本成员偏移；仅结构位证据，语义务未证。",
+   "name": "SetCompassName",
+   "name_note": "batch UI declared_undefined 2026-12-18 正名（原 _init_4530c0 地址后缀名）: 体为 thiscall(const char* pszName)——取 arg strlen，在 this+0x44 的 String（ptr+4/len+8/cap+0xC）容量内追加 arg 与常量 0x5ABA60 字面量 5c 70 00 00（\\p），调用 0x407B50/0x407D40 String 操作；若 [this+0x5C]==0 调 0x4531F0 置 byte[this+0x64]=1；ret 4。调用点 UISceneMap::LoadCompass 对 m_compass 调用。",
    "sig_model": {
     "cc": "thiscall",
     "params": [

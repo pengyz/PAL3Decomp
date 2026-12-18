@@ -1085,15 +1085,14 @@
   "0x00527950": {
    "evidence_level": "unverified",
    "name": "ctor",
-   "reason": "compiler-generated ctor/dtor/thunk, not game logic",
+   "name_note": "batch UI declared_undefined 2026-12-18: 二进制 0x527950 为真实构造体（调 0x43DCD0 UIListBox 基构造、写 0x320/0x258 字段、lea 0x164 调 0x4A12F0、写 vtable 0x5706EC、置 +0x6DC=1，返回 this；0x6E0 分配于 UIGameFrm::_init case8），非编译器产物；取消 type:exclude 与 plan exclude 以发射定义。",
    "sig_model": {
     "cc": "thiscall",
     "params": [],
     "pending": false,
     "return": "int",
     "varargs": false
-   },
-   "type": "exclude"
+   }
   },
   "0x00532a40": {
    "evidence_level": "unverified",
