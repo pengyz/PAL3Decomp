@@ -275,15 +275,14 @@
       "_misattrib_evidence": "max_offset=307036>class_size=200",
       "evidence_level": "unverified",
       "name": "InitChildPanels",
-      "reason": "体 0x4867F0 在 0x486C6F 写 vtable 0x56C590，并在 +0xC75C 起构造 UIFrameContainer 子对象、在 +0xD1C 起初始化 40×0x4A8 数组；写入远超 RenderTarget 的 binary_size=200，当前 owner/尺寸未定，不能按 RenderTarget 方法发射",
+      "name_note": "batch UI declared_undefined 2026-12-18: 二进制 0x4867F0 为 RenderTarget 初始化体（0x486C6F 写 vtable 0x56C590、+0xC75C 构造 UIFrameContainer、+0xD1C 初始化 40x0x4A8 数组；EquipUI 0x487ccd new(0x56630) 后调用），max_offset 307036<0x56630=353840 吻合；取消 type:exclude 与 plan exclude 以发射定义。",
       "sig_model": {
         "cc": "thiscall",
         "params": [],
         "pending": false,
         "return": "int",
         "varargs": false
-      },
-      "type": "exclude"
+      }
     },
     "0x00486ce0": {
       "evidence_level": "unverified",

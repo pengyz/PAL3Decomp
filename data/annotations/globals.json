@@ -15563,5 +15563,12 @@
    "name": "a1n07a",
    "source": "2026-12-18 batch-cbt: Scene::InitFromRoleSystem(0x41fa90) decomp 引用；binary .data 0x0058b784 字面串 1n07a（可打印+NUL），反汇编 push 0x0058b784（0x41fde8 / 0x41fd35）",
    "type": "char[6]"
-  }
+  },
+ "0x005aba60": {
+  "category": "string_literal",
+  "name": "g_szCompassNameSuffix",
+  "name_note": "PE .data 0x005aba60 字节 5c 70 00 = \"\\p\"（char[3]）；SceneObj::SetCompassName(0x4530c0) 把 pszName 拷贝后再追加该字面串（strlen(aP)/qmemcpy 到 String），IDA 原名字 aP（ia_structs _globals['0x5aba60'] char[]）。",
+  "source": "2026-12-18 link2-ui: 消 S2 错误 SceneObj.cpp:220 'aP' undeclared（均匀化后 decomp 引用 aP 无声明）；A 级 PE 字节直读 + 0x4530c0 decomp 引用。",
+  "type": "char[3]"
+ }
 }

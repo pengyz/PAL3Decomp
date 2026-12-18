@@ -2572,6 +2572,34 @@ def check_canonical_contract():
     # 单继承链全族共享一张; N表 > 1+多态基数 = 形态不可能(邻接派生表误挂/普查产物)。
     # V1(硬红): 表数 > 1 + 多态基数(CTaskTpl_*与PalScriptWaitObj/GlowObj按二进制实证计多态)
     # V2(warn): 多表类存在无写表证据且无裁决标记的表
+    # [2026-12-18] 多态基数需沿 bases 传递：基类可能仅因自身 JSON 不重复登记表而
+    # vtables 为空（如 scScriptInstance），但其祖先 UIWnd 有表 ⇒ 该子对象仍是多态。
+    _v1_class_cache = {}
+    def _v1_is_polymorphic(_cls, _seen=None):
+        if _cls in _v1_class_cache:
+            return _v1_class_cache[_cls]
+        if _seen is None:
+            _seen = set()
+        if _cls in _seen:
+            return False
+        _seen.add(_cls)
+        _p = os.path.join(root, 'data', 'annotations', 'structs', '%s.json' % _cls)
+        _res = False
+        if os.path.exists(_p):
+            try:
+                _d = json.load(open(_p, encoding='utf-8'))
+                if _d.get('vtables'):
+                    _res = True
+                else:
+                    for _b in (_d.get('bases') or []):
+                        _bn = _b.get('name') if isinstance(_b, dict) else _b
+                        if _bn and _v1_is_polymorphic(_bn, _seen):
+                            _res = True
+                            break
+            except Exception:
+                _res = False
+        _v1_class_cache[_cls] = _res
+        return _res
     for fp in sorted(_glob.glob(os.path.join(root, 'data', 'annotations', 'structs', '*.json'))):
         cls = os.path.basename(fp)[:-5]
         try:
@@ -2582,8 +2610,7 @@ def check_canonical_contract():
         if not vts:
             continue
         bases = [b.get('name') if isinstance(b, dict) else b for b in (d.get('bases') or [])]
-        poly = sum(1 for b in bases if b and (b.startswith('CTaskTpl_') or b in ('PalScriptWaitObj', 'GlowObj')))
-        poly = max(poly, sum(1 for b in bases if b and (json.load(open(os.path.join(root, 'data', 'annotations', 'structs', '%s.json' % b), encoding='utf-8')).get('vtables') if os.path.exists(os.path.join(root, 'data', 'annotations', 'structs', '%s.json' % b)) else None)))
+        poly = sum(1 for b in bases if b and (b.startswith('CTaskTpl_') or b in ('PalScriptWaitObj', 'GlowObj') or _v1_is_polymorphic(b)))
         if len(vts) > 1 + poly:
             cur_viol['V1:%s:%d' % (cls, len(vts))] = '%s: %d表但多态基数%d(单链多表=邻接派生表误挂/普查产物, MSVC每多态子对象恰1表)' % (
                 cls, len(vts), poly)

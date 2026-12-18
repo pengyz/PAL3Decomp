@@ -68,7 +68,7 @@
      "addr": "0x00445d10"
     }
    ],
-   "source": "[#619 2026-12-09] ctor 0x44e58f `mov [esi],0x56b050` 主表；与 scScriptInstance.json 的 0x56b050 同址，UIEmote 无自有覆盖，按继承表记录。"
+   "source": "[#619 2026-12-09] ctor 0x44e58f `mov [esi],0x56b050` 主表；scScriptInstance.json 侧已清空重复登记，本表=UIEmote 对象主表；slot2 覆盖=0x44e980 Update。"
   },
   {
    "addr": "0x0056b044",
@@ -183,9 +183,9 @@
    "adjudication": "confirmed"
   },
   "0x0044e980": {
-   "name": "OnVisible",
+   "name": "Update",
    "name_source": "IDA语义分析 2026-11-01 批11",
-   "name_note": "可见性处理（m_bvisible 检查+offset 19） | C9sig基锚定20261117→void * __thiscall(int nVal1)(基=UIWnd) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 标签基锚20261117→void * __thiscall(int) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | 标签基锚二遍20261117→void * __thiscall(int)",
+   "name_note": "可见性处理（m_bvisible 检查+offset 19） | C9sig基锚定20261117→void * __thiscall(int nVal1)(基=UIWnd) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 标签基锚20261117→void * __thiscall(int) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | 标签基锚二遍20261117→void * __thiscall(int) | batch UI declared_undefined 2026-12-18: 槽2 0x44E980 定名 Update——与 scScriptInstance slot2 同名同址(ICF shared_impl)，UIEmote vtable 0x56B050 slot2 覆盖实现即 UIEmote::Update；原 OnVisible 为体读数命名，与同址 Update 声明重名导致 UIEmote::Update 无定义未解析。",
    "sig_model": {
     "return": "BOOL",
     "cc": "thiscall",
