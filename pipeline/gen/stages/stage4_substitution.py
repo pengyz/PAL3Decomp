@@ -2080,6 +2080,13 @@ def _collect_indirect_call_cast_edits(code_bytes, tree, ctx):
 # 359.0/360.0/470.0 ×1); 9 of them are in S2-passing units.
 
 _FLOAT_CMP_OPS = {'<', '>', '<=', '>=', '==', '!='}
+# 2026-12-19: 不再只处理比较——`100.0 * formal`（formal 为 float 全局）在
+# 二进制是 `flds 100.0f; fmuls formal`（0x4e05f0），Hex-Rays 输出无后缀
+# `100.0` 会被提升为 double 乘法（`fmul qword`）。与 float 操作数做
+# + - * / 运算的字面量同样该是 float 常量。证据：CCBStage::CreatePreview
+# 0x4e05b0 / 0x56fc94(float 100.0) / global formal 0x17a95f8。
+_FLOAT_ARITH_OPS = {'*', '/', '+', '-'}
+_FLOAT_LIT_OPS = _FLOAT_CMP_OPS | _FLOAT_ARITH_OPS
 _FLOAT_LIT_SUFFIXES = ('f', 'F', 'l', 'L')
 
 
@@ -2295,7 +2302,7 @@ def _collect_ref_arg_deref_edits(code_bytes, tree, ctx):
 
 
 def _collect_float_literal_promotion_edits(code_bytes, tree, ctx):
-    """Append `f` to double literals compared against a provably-float operand."""
+    """Append `f` to double literals compared/arith-combined with a provably-float operand."""
     edits = []
     locals_ = _declared_local_types(tree, code_bytes)
     for _pn, _pt in _param_types(tree).items():
@@ -2307,7 +2314,7 @@ def _collect_float_literal_promotion_edits(code_bytes, tree, ctx):
             left = node.child_by_field_name('left')
             right = node.child_by_field_name('right')
             if (op is not None and left is not None and right is not None
-                    and op.text.decode('utf-8') in _FLOAT_CMP_OPS):
+                    and op.text.decode('utf-8') in _FLOAT_LIT_OPS):
                 for lit, other in ((left, right), (right, left)):
                     if lit.type != 'number_literal':
                         continue

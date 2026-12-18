@@ -1,0 +1,57 @@
+{
+ "name": "OpcodeEntryState",
+ "binary_size": 4,
+ "name_note": "2026-12-19 从 PtrArray 回收 vtable 0x0056ab9c 与 dtor 0x432960/0x432980：该 vtable 对象不是 16B 非虚 PtrArray（ctor 0x44bd60 不写 vptr；UIWnd::m_childs@+0x24 为 16B 无 vptr），而是全局 0x00d8c358 上的 4B 对象——0x432870 编译器 init thunk 调 0x432950(ctor 写 vptr 0x56ab9c)，0x432890 thunk 调 0x432980(complete dtor 写 vptr 后 tail-jmp 0x434240 清理 opcode 全局表)。类名沿用既存 global g_nInitOpcodeEntryState / 函数 InitOpcodeEntry 的语义链，仅作为该 vtable 对象类型。",
+ "name_source": "binary: 0x432870 mov ecx,0xd8c358; jmp 0x432950; 0x432890 mov ecx,0xd8c358; jmp 0x432980; 0x432950 mov [eax],0x56ab9c; ret; 0x432980 writes vptr 0x56ab9c + jmp 0x434240; globals.json g_nInitOpcodeEntryState@0xd8c358",
+ "known_members": {},
+ "methods": {
+  "0x00432980": {
+   "name": "~OpcodeEntryState",
+   "source": "2026-12-19 从 PtrArray 迁入：0x432980 完整 dtor 写 vptr 0x0056AB9C 后 tail-jmp 0x434240；vtable 0x0056AB9C slot0 的 deleting dtor 0x432960 以 call rel32 指向本址",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "role": "complete_dtor",
+   "product_of": "0x00432960",
+   "flags": [
+    "dtor"
+   ],
+   "name_note": "N22 #403：同删除式 0x00432960 的 call@3 REL32 目标=本址；完全形首指令 complete；精确名 ~OpcodeEntryState（0x432980 写 vptr 0x56AB9C 且 tail-jmp 0x434240）"
+  },
+  "0x00432960": {
+   "name": "~OpcodeEntryState",
+   "source": "2026-12-19 从 PtrArray 迁入：vtable 0x0056AB9C 槽 0；体=deleting 三段式（call 0x432980 + flag test + operator delete），wrapped dtor 0x432980 写 vptr 0x56AB9C",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "flags": [
+    "dtor",
+    "deleting"
+   ],
+   "flags_evidence": "IDA名字形态=_scalar_dtor_2960(??1/??_G析构族); vtable 0x0056AB9C slot0=0x432960; 体=deleting 三段式"
+  }
+ },
+ "vtables": [
+  {
+   "addr": "0x0056ab9c",
+   "base": null,
+   "slots": [
+    {
+     "addr": "0x00432960",
+     "name": "_scalar_dtor_2960"
+    }
+   ],
+   "source": "2026-12-19 从 PtrArray 迁入：ctor 0x432950 写 vptr 0x56AB9C（vtable[-1] 0x56AB98=0x41400000 位于 .rdata 浮点常量区），对象为全局 0x00d8c358 4B；0x432870 init thunk 与 0x432890 dtor thunk 均以 mov ecx,0xd8c358 进入"
+  }
+ ]
+}
