@@ -709,7 +709,45 @@
      "varargs": false,
      "pending": false
     }
+   },
+  "0x004c5aa0": {
+   "name": "DestroyEffectByID",
+   "name_source": "binary A 级 2026-12-18（objdump 体 + 调用点）",
+   "name_note": "0x4c5aa0（ret 4，thiscall，1 栈参 nEffectID）：count=[this+0x114]（DWORD）；表 [this+0x118] 指针数组；逐项比较 entry+8==nEffectID；命中项先 call 0x4c6170(entry)、再虚调 [entry_vtbl+0xc]、再 deleting dtor([entry_vtbl], push 1)；然后 dec count、清槽、左移余项。被 0x4c5b30 调用；现有 CEffectSystem methods 无同名；0x4c5910 DestroyAllEffects 循环 index 调 0x4c5b30。⇒ CEffectSystem::DestroyEffectByID（void thiscall，1 参 int nEffectID）。",
+   "evidence_level": "A",
+   "source": "[batch link-ab 2026-12-18] 0x4c5aa0 归 CEffectSystem::DestroyEffectByID：0x114 count/0x118 表/entry+8 ID/virtual dtor 序列 A 级；删除 entity_decisions exclude。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nEffectID"
+     }
+    ],
+    "varargs": false,
+    "pending": false
    }
+  },
+  "0x004c5b30": {
+   "name": "DestroyEffectByIndex",
+   "name_source": "binary A 级 2026-12-18（objdump 体 + 调用点）",
+   "name_note": "0x4c5b30（ret 4，thiscall，1 栈参 nIndex）：`mov eax,[esp+4]; mov edx,[ecx+eax*4+0x118]; mov eax,[edx+8]; push eax; call 0x4c5aa0; ret 4`：按索引取 CEffectSystem 表项 [this+0x118+index*4] 的 entry+8 ID，调 DestroyEffectByID 0x4c5aa0。唯一 caller 0x4c5910 DestroyAllEffects（for i<[this+0x114]）。⇒ CEffectSystem::DestroyEffectByIndex（void thiscall，1 参 int nIndex）。",
+   "evidence_level": "A",
+   "source": "[batch link-ab 2026-12-18] 0x4c5b30 归 CEffectSystem::DestroyEffectByIndex：表项+ID+调 4c5aa0/0x4c5910 A 级；删除 entity_decisions exclude。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nIndex"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  }
 },
  "vtables": [
   {

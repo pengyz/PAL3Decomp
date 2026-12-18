@@ -44,6 +44,23 @@
     "varargs": false,
     "pending": false
    }
+  },
+  "0x004b7080": {
+   "name": "gbChain1DNode",
+   "name_source": "binary A 级 2026-12-18（objdump 体 + vtable 表）",
+   "name_note": "0x4b7080 体（5B）：`mov eax,ecx; mov dword [eax],0x56f3b8; ret`：写本类 vtable 0x56f3b8（表 slots[0]=0x4b7090 deleting dtor 已在 gbChain1DNode.json vtables）；唯一调用者 0x4b7220 GetChain1DNodeInstance（`mov ecx,0xde6f70; call 0x4b7080`，对象=0xde6f70 全局 gbChain1DNode 槽）；手工 SDK 头 include/gbengine/gbChain.h:20 GBAPI gbChain1DNode(void) 已声明 ctor；⇒ gbChain1DNode::gbChain1DNode 构造定义（ctor）。",
+   "evidence_level": "A",
+   "source": "[batch link-ab 2026-12-18] 0x4b7080 归 gbChain1DNode ctor：vptr 0x56f3b8 写 + 0x4b7220 调用 + SDK 头声明；删除 entity_decisions exclude(between_std_methods)。",
+   "flags": [
+    "ctor"
+   ],
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
   }
  },
  "vtables": [

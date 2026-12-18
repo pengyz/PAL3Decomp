@@ -184,6 +184,34 @@
     "varargs": false,
     "pending": false
    }
+  },
+  "0x004b85f0": {
+   "name": "Init",
+   "name_source": "binary A 级 2026-12-18（objdump 体 + 调用点）",
+   "name_note": "0x4b85f0 体（this=ecx）：`lea ecx,[esi+0x174]; call 0x4bb330; lea ecx,[esi+0x1628]; call 0x4bb4e0; lea ecx,[esi+0x2adc]; call 0x4bb690; lea ecx,[esi+0x3f90]; call 0x4bb830; mov ecx,esi; call 0x4b8630; mov eax,esi; ret`；依次初始化本类 4 个 graph 子对象（size_graph@0x174/rotation_graph@0x1628/vertexalpha_graph@0x2adc/rgbcolor_graph@0x3f90，callee 已注）并调 Reset 0x4b8630，返回 this。调用点 0x4ba270 sg_particle_scene ctor 循环（4 个 particle）。⇒ sg_particle::Init（thiscall 0 参，返回 sg_particle*）。",
+   "evidence_level": "A",
+   "source": "[batch link-ab 2026-12-18] 0x4b85f0 归 sg_particle::Init：graph 子对象成员偏移 + 0x4ba270 调用 A 级；删除 entity_decisions exclude。",
+   "sig_model": {
+    "return": "sg_particle *",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004b8630": {
+   "name": "Reset",
+   "name_source": "binary A 级 2026-12-18（objdump 体 + 调用点）",
+   "name_note": "0x4b8630 体：拷 \"Untitled Particle\"（0x5d41c4）到 name[32]；+0x24=0x411CF5C3、+0x28/+0x2c/+0x30=0、+0x34=0x3DCCCCCD；清 +0x38 起 0x40 dword；+0x16c/+0x168/+0x170/+0x144/+0x14c/+0x150/+0x154/+0x158/+0x15c/+0x160=0；+0x138=0x20、+0x148=0xA、+0x164=1.0f；无 callee。被 0x4b85f0 Init 与 0x4ba3d0 reinit_scene 循环调用。⇒ sg_particle::Reset（void thiscall 0 参）。",
+   "evidence_level": "A",
+   "source": "[batch link-ab 2026-12-18] 0x4b8630 归 sg_particle::Reset：字段偏移+默认值+两调用点 A 级；删除 entity_decisions exclude。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
   }
  }
 }

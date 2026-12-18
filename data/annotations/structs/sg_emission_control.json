@@ -99,19 +99,11 @@
     "params": [
      {
       "type": "int",
-      "name": "a2"
+      "name": "nIndex"
      },
      {
-      "type": "int",
-      "name": "a3"
-     },
-     {
-      "type": "int",
-      "name": "a4"
-     },
-     {
-      "type": "int",
-      "name": "a5"
+      "type": "D3DXVECTOR3 *",
+      "name": "pOffset"
      }
     ],
     "varargs": false,
@@ -211,6 +203,268 @@
       "name": "emi"
      }
     ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004b8820": {
+   "name": "Init",
+   "name_source": "binary A 级 2026-12-18（objdump 体 + 调用点）",
+   "name_note": "0x4b8820 体（8B）：`push esi; mov esi,ecx; call 0x4b8830; mov eax,esi; pop esi; ret`：调本类 Reset 并返回 this；调用点 0x4ba270 sg_particle_scene ctor 循环 4 个 econtrol。⇒ sg_emission_control::Init（返回 sg_emission_control* thiscall 0 参）。",
+   "evidence_level": "A",
+   "source": "[batch link-ab 2026-12-18] 0x4b8820 归 sg_emission_control::Init：体调用 0x4b8830 + scene ctor 调用 A 级；删除 entity_decisions exclude。",
+   "sig_model": {
+    "return": "sg_emission_control *",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004b8830": {
+   "name": "Reset",
+   "name_source": "binary A 级 2026-12-18（objdump 体 + 调用点）",
+   "name_note": "0x4b8830 体：rep stosd 清 [edx+0x60] 起 0x5c dword、[edx+0x9020] 起 0xb dword；拷 \"Untitled emission control\"(0x5d41f0)；+0x50=0x190、+0x54/+0x9054=0 等；无 callee；被 Init 0x4b8820 与 0x4ba3d0 reinit_scene 调用。⇒ sg_emission_control::Reset（void thiscall 0 参）。",
+   "evidence_level": "A",
+   "source": "[batch link-ab 2026-12-18] 0x4b8830 归 sg_emission_control::Reset：字段清零/默认串/两调用点 A 级；删除 entity_decisions exclude。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004b91e0": {
+   "name": "InitParticlePosition",
+   "name_source": "binary A 级 2026-12-18（objdump 体 + 调用点）",
+   "name_note": "0x4b91e0（ret 4，this=ecx，arg=index）：用 RandLerpF 0x4b8200 取 [this+0x9028..0x9038] 发射器随机域，结合 pemitter [this+0x9050]+0x4c 计算粒子位置写入粒子槽 index（this+0x60+index*0x5c，字段 +0x78..）⇒ 发射时初始化粒子位置。调用点 0x4b9f5b（4b9ea0）。归 sg_emission_control::InitParticlePosition（void thiscall，1 int index）。",
+   "evidence_level": "A",
+   "source": "[batch link-ab 2026-12-18] 0x4b91e0 归 sg_emission_control::InitParticlePosition：成员偏移 + RandLerpF 调用 + 4b9ea0 调用点 A 级；删除 entity_decisions exclude。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nIndex"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004b92f0": {
+   "name": "UpdateParticleLife",
+   "name_source": "binary A 级 2026-12-18（objdump 体 + 调用点）",
+   "name_note": "0x4b92f0（ret 4，thiscall，arg=index）：slot=this+0x60+index*0x5c；fld [this+0x48](elapsetime) 累加到 slot+0x64；fcom slot+0x68（life）；超过则 [slot+0x6c]=elapsed/life 并写 slot+0x60 标志，否则 [slot+0x60]=0。⇒ sg_emission_control::UpdateParticleLife（void thiscall，1 int index）。",
+   "evidence_level": "A",
+   "source": "[batch link-ab 2026-12-18] 0x4b92f0 归 sg_emission_control::UpdateParticleLife：槽时间累加/寿命比较体 A 级；调用点 4b9fa0；删除 entity_decisions exclude。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nIndex"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004b9330": {
+   "name": "UpdateParticleVelocity",
+   "name_source": "binary A 级 2026-12-18（objdump 体 + 调用点）",
+   "name_note": "0x4b9330（ret 4，thiscall，arg=index）：读 [this+0x904c] sg_particle 模板 +0x28/+0x30/+0x34（aresis 参数），对槽 index 的向量（slot+0x78..）调 D3DXVec3Normalize（0x542533）并缩放/相减写回（位置/速度更新）；callee 已注。⇒ sg_emission_control::UpdateParticleVelocity（void thiscall，1 int index）。",
+   "evidence_level": "A",
+   "source": "[batch link-ab 2026-12-18] 0x4b9330 归 sg_emission_control::UpdateParticleVelocity：模板字段 +0x28/30/34 + D3DXVec3Normalize + 槽 +0x78 写 A 级；删除 entity_decisions exclude。| [batch link-ab 2026-12-18] lvars {v3: D3DXVECTOR3 *}：Hex-Rays 因 D3DXVec3Normalize(const pV) 把 v3 误推 const（C2166 写 v3[10].y/.z），按 asm 0x4b9330 `lea esi,[ebx+0x78]` 写槽速度 3 float 的实证，声明行 const D3DXVECTOR3*→D3DXVECTOR3*（仅改声明，使用点自洽）。",
+   "lvars": {
+    "v3": "D3DXVECTOR3 *"
+   },
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nIndex"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004b94a0": {
+   "name": "UpdateParticleSize",
+   "name_source": "binary A 级 2026-12-18（objdump 体 + 调用点）",
+   "name_note": "0x4b94a0（thiscall，arg=index）：以 [this+0x904c]+0x174（sg_particle.size_graph）曲线对槽时间（slot+0x6c/0x64）求值并写槽大小字段 ⇒ 按 size_graph 更新粒子大小；调用点 4b9f78（4b9ea0）/4b9fa0。⇒ sg_emission_control::UpdateParticleSize（void thiscall，1 int index）。",
+   "evidence_level": "A",
+   "source": "[batch link-ab 2026-12-18] 0x4b94a0 归 sg_emission_control::UpdateParticleSize：模板 +0x174 size_graph + 槽访问 A 级；删除 entity_decisions exclude。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nIndex"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004b96e0": {
+   "name": "UpdateParticleAlpha",
+   "name_source": "binary A 级 2026-12-18（objdump 体 + 调用点）",
+   "name_note": "0x4b96e0（thiscall，arg=index）：以 [this+0x904c]+0x2adc（sg_particle.vertexalpha_graph）对槽求值/写槽 alpha 字段；调用点 4b9ea0/4b9fa0。⇒ sg_emission_control::UpdateParticleAlpha（void thiscall，1 int index）。",
+   "evidence_level": "A",
+   "source": "[batch link-ab 2026-12-18] 0x4b96e0 归 sg_emission_control::UpdateParticleAlpha：模板 +0x2adc vertexalpha_graph A 级；删除 entity_decisions exclude。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nIndex"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004b9920": {
+   "name": "UpdateParticleColor",
+   "name_source": "binary A 级 2026-12-18（objdump 体 + 调用点）",
+   "name_note": "0x4b9920（thiscall，arg=index）：以 [this+0x904c]+0x3f90（sg_particle.rgbcolor_graph）求值/写槽颜色字段；比较常数 [0x56ac04]（1/255）；调用点 4b9ea0/4b9fa0。⇒ sg_emission_control::UpdateParticleColor（void thiscall，1 int index）。",
+   "evidence_level": "A",
+   "source": "[batch link-ab 2026-12-18] 0x4b9920 归 sg_emission_control::UpdateParticleColor：模板 +0x3f90 rgbcolor_graph + [0x56ac04] A 级；删除 entity_decisions exclude。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nIndex"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004b9b80": {
+   "name": "UpdateParticleRotation",
+   "name_source": "binary A 级 2026-12-18（objdump 体 + 调用点）",
+   "name_note": "0x4b9b80（thiscall，arg=index）：以 [this+0x904c]+0x1628（sg_particle.rotation_graph）求值/写槽旋转字段（含 rand 0x5541f8 随机角）；调用点 4b9ea0/4b9fa0。⇒ sg_emission_control::UpdateParticleRotation（void thiscall，1 int index）。",
+   "evidence_level": "A",
+   "source": "[batch link-ab 2026-12-18] 0x4b9b80 归 sg_emission_control::UpdateParticleRotation：模板 +0x1628 rotation_graph + rand + 槽访问 A 级；删除 entity_decisions exclude。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nIndex"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004b9e10": {
+   "name": "UpdateParticleFrame",
+   "name_source": "binary A 级 2026-12-18（objdump 体 + 调用点）",
+   "name_note": "0x4b9e10（ret 4，thiscall，arg=index）：`mov eax,[ecx+0x904c]`(sg_particle) → `fild [eax+0x16c]`(framenum) → `fdivr [0x56a63c]`(1.0f) → `fdivr [esi+0x6c]`(slot age) → `call 0x553514`(__ftol) → `mov [esi+0x70],eax`；slot=this+index*0x5c（字段 +0x60 起）。⇒ sg_emission_control::UpdateParticleFrame（void thiscall，1 int index）。",
+   "evidence_level": "A",
+   "source": "[batch link-ab 2026-12-18] 0x4b9e10 归 sg_emission_control::UpdateParticleFrame：framenum/age 求帧号体 A 级；删除 entity_decisions exclude。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nIndex"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004b9ea0": {
+   "name": "SpawnParticle",
+   "name_source": "binary A 级 2026-12-18（objdump 体 + 调用点）",
+   "name_note": "0x4b9ea0（ret 8，thiscall，2 栈参 index/offset）：slot=this+0x60+index*0x5c；置 slot+0x60=1、+0x64=0、+0x6c=0；读 [this+0x904c] sg_particle 模板（+0x158 随机项用 RandBool 0x4b8290，+0x168 用 rand 0x5541f8，+0x24/+0x28/+0x2c/+0x30/+0x34 用 RandLerpF 0x4b8200）；调 InitParticlePosition 0x4b91e0、UpdateParticleVelocity 0x4b9330、Emit 0x4ba800(index,offset)、UpdateParticleSize/Color/Alpha/Rotation 0x4b94a0/0x4b9920/0x4b96e0/0x4b9b80。调用点 update_frame 0x4ba150。⇒ sg_emission_control::SpawnParticle（void thiscall，2 参 int nIndex, D3DXVECTOR3 *pOffset）。",
+   "evidence_level": "A",
+   "source": "[batch link-ab 2026-12-18] 0x4b9ea0 归 sg_emission_control::SpawnParticle：槽初始化/随机场/Emit+8 helper 调用链 A 级；删除 entity_decisions exclude。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nIndex"
+     },
+     {
+      "type": "D3DXVECTOR3 *",
+      "name": "pOffset"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004b9fa0": {
+   "name": "UpdateParticle",
+   "name_source": "binary A 级 2026-12-18（objdump 体 + 调用点）",
+   "name_note": "0x4b9fa0（ret 4，thiscall，1 栈参 index）：按序调 UpdateParticleLife 0x4b92f0、UpdateParticleFrame 0x4b9e10、UpdateParticleVelocity 0x4b9330、UpdateParticleSize 0x4b94a0、UpdateParticleAlpha 0x4b96e0、UpdateParticleColor 0x4b9920、UpdateParticleRotation 0x4b9b80，随后用 slot/scene/elapsetime 数据更新粒子字段。调用点 update_frame 0x4ba150 :416（对活跃粒子 v11）。⇒ sg_emission_control::UpdateParticle（void thiscall，1 参 int nIndex）。",
+   "evidence_level": "A",
+   "source": "[batch link-ab 2026-12-18] 0x4b9fa0 归 sg_emission_control::UpdateParticle：7 helper 调用链 + update_frame 调用 A 级；删除 entity_decisions exclude。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nIndex"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004ba0b0": {
+   "name": "SpawnParticles",
+   "name_source": "binary A 级 2026-12-18（objdump 体 + 调用点）",
+   "name_note": "0x4ba0b0（ret 8，thiscall，2 栈参 count/offset）：scene=[this+0x9054]；maxparticle=[scene+0x588fc]；mode=[scene+0x58904]；mode==1 循环 arg0 次，从粒子槽 [this+0x64+idx*0x5c] 比较常数 [0x56a9ec](-1.0f) 选最小槽后调 SpawnParticle(this,idx,arg1)；mode==2 循环 arg0 次 rand()%maxparticle 调 SpawnParticle；调用点 update_frame 0x4ba150 :408（v8-v7 次）。⇒ sg_emission_control::SpawnParticles（void thiscall，2 参 int nCount, D3DXVECTOR3 *pOffset）。",
+   "evidence_level": "A",
+   "source": "[batch link-ab 2026-12-18] 0x4ba0b0 归 sg_emission_control::SpawnParticles：scene/maxparticle/mode 字段 + 两分支 SpawnParticle 调用 A 级；删除 entity_decisions exclude。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nCount"
+     },
+     {
+      "type": "D3DXVECTOR3 *",
+      "name": "pOffset"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004babc0": {
+   "name": "CalcEmissionCount",
+   "name_source": "binary A 级 2026-12-18（objdump 体 + 调用点）",
+   "name_note": "0x4babc0（ret，thiscall，0 栈参，返回 int）：读本类发射器数据 [this+0x903c]/[this+0x9040]（fild 转 float），比较常量 [0x56a63c](1.0f)/[0x56a644](0)；用 [this+0x48] elapsetime、RandLerpF 0x4b8200、RandChance 0x4b8250、__ftol 0x553514 及累积器全局 0xde7814 计算本帧应发射粒子数，返回 int（update_frame :379 调用）。⇒ sg_emission_control::CalcEmissionCount（int thiscall，0 参）。",
+   "evidence_level": "A",
+   "source": "[batch link-ab 2026-12-18] 0x4babc0 归 sg_emission_control::CalcEmissionCount：发射器字段+累积器+rand 调用体 A 级；删除 entity_decisions exclude；补 globals 0xde7814。",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [],
     "varargs": false,
     "pending": false
    }
