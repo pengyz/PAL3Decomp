@@ -393,6 +393,49 @@
     "varargs": false,
     "pending": false
    }
+  },
+  "0x00401070": {
+   "name": "FindPath",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nStartX"
+     },
+     {
+      "type": "int",
+      "name": "nStartY"
+     },
+     {
+      "type": "int",
+      "name": "nEndX"
+     },
+     {
+      "type": "int",
+      "name": "nEndY"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "name_note": "A: 0x401070 thiscall（4 栈参 int 起点/终点坐标；调用点 RoleSystem.cpp:133 的 decomp `if(sub_401070(...)<0) { AStarPathFinder::Reset(); return 0; }`）；体先 call 0x4017a0（reset?），算起始索引 (arg4<<9)+arg3，calloc(1,0x40) 三次存 this+4/+8/+0x14?（+0x3c=0），循环调虚表+8 与 node 表操作（A* open/closed），返回 int（-1 无路径）。",
+   "source": "batch link2-core 2026-12-18: external_exclusions crt_init 0x00401070 解除；ecx=RoleSystem 内嵌 AStarPathFinder；4 个 int 参数由调用点反推（生成 sub_401070() 无参因排除）。"
+  },
+  "0x004014b0": {
+   "name": "PopOpenNode",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "AStarPathFinder::NODE *",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "name_note": "A: 0x4014b0 thiscall 无栈参；this+4=OPEN 哨兵、this+8=CLOSED 哨兵（AStarPathFinder 成员注释）：edx=[ecx+4]; eax=[edx+0x3c]（OPEN->next 头），若 null ret；esi=[eax+0x3c]; [edx+0x3c]=esi（OPEN 摘头）；edx=[ecx+8]; edx=[edx+0x3c]; [eax+0x3c]=edx; ecx=[ecx+8]; [ecx+0x3c]=eax（压入 CLOSED 头）=> 从 OPEN 弹出并压入 CLOSED，返回节点。FindPath(0x401070) 循环调用本函数取当前节点/下一节点。",
+   "source": "batch link2-core 2026-12-18: 0x401070 FindPath 解锁后新暴露的 helper（生成 AStarPathFinder.cpp:55/78 sub_4014B0(this)）；external_exclusions 0x004014b0 crt_init 解除；objdump 0x4014b0 体 + AStarPathFinder OPEN/CLOSED 成员（this+4/+8, NODE.next@+0x3c）取证。"
   }
  },
  "known_methods": {

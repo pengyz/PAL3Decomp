@@ -122,7 +122,47 @@
      "varargs": false,
      "pending": false
     }
-   }
+   },
+  "0x004204b0": {
+   "name": "BuildMapImage",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "tagRECT",
+      "name": "rect"
+     },
+     {
+      "type": "int",
+      "name": "nMode"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "name_note": "A: 0x4204b0 thiscall ret0x14（4 dword RECT 值参 + int mode）；mode==0 时调用 SceneMap::FillMap(this,&rect,1)；读 m_layer@0x100 的 width@+0x98/height@+0x9c 写 m_maxwidth@0x2c/m_maxheight@0x30；循环 rect 内 (x,y) 由 m_map@0xc 的 tile 类型经 m_layer tile 表（+0xa0，8B 项）生成 256x256 像素写入 m_image 像素缓冲（m_image@0x38 gbImage2D 内 +0xb8/+0xbc/+0xf0），最后 m_tex@0x34 非空调其 vtable+8(0,0,0x100,0x100,2,buf)。调用点 0x4206f0 InitScreenRect（rect{0,0,layer w,h},0）、0x420730 UpdateScreenRect、0x421f70 LoadMapData（rect,1）。",
+   "source": "batch link2-core 2026-12-18: 原 entity_decisions between_std_methods sub_4204B0 归 SceneMapPlayer method；本体读 SceneMapPlayer/SceneMap 布局、调用 SceneMap::FillMap。"
+  },
+  "0x00421f70": {
+   "name": "LoadMapData",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "FILE *",
+      "name": "fp"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "name_note": "A: 0x421f70 thiscall ret4（1 栈参 FILE *fp）：fread(&w,4,1,fp) 两次读宽高；若 this+4/+8 (m_width/m_height) 相等则 fread(this+0xc m_map,1,w*h,fp)（map 已分配，先比尺寸避免越界）；随后取 m_layer@0x100 的 width/height@+0x98/+0x9c 构造 tagRECT{0,0,w,h} 调 this->BuildMapImage(rect,1)。调用点 Actor::DoSceneTransition 中 `lea ecx,[esi+0x1cfc]`?（GetRoleDataOffset 返回 SceneMapPlayer* 数组元素）以 ecx=SceneMapPlayer 调用。原 RoleSystem.json ClearPathData 错挂，迁回 SceneMapPlayer。",
+   "source": "batch link2-core 2026-12-18: 从 RoleSystem 迁回 SceneMapPlayer（体读 m_map/m_layer/m_width/m_height 全属 SceneMapPlayer 布局；RoleSystem 错挂自 batch UI declared_undefined）"
+  }
  },
  "base_size": 16,
  "bases": [

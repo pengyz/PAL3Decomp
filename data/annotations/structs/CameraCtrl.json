@@ -1476,7 +1476,7 @@
     "varargs": false,
     "pending": false
    },
-   "name_note": "[dtor对偶探针 20261122] 删除式存根 0x0041cba0 call@3 REL32 目标=本址(+0x20 邻接, 编译器配对语义铁证)——_nearby 占位正名为完全形 | [回退 20261122] ~改名断语料引用(N13c)——补注需 functions.json 改名链(apply→IDB→export) 同步, 下一批 | 地址后缀依据：本条键 0x0041cbc0；旧名后缀 `_41cbc0` 是该 VA 的十六进制低段，仅作地址消歧、无独立语义；保留原名。 | 原注：地址后缀依据：本条键 0x0041cbc0；旧名后缀 `_41cbc0` 是该偏移/VA 的十六进制低段，仅作地址消歧、无独立语义；保留原名。",
+   "name_note": "[dtor对偶探针 20261122] 删除式存根 0x0041cba0 call@3 REL32 目标=本址(+0x20 邻接, 编译器配对语义铁证)——_nearby 占位正名为完全形 | [回退 20261122] ~改名断语料引用(N13c)——补注需 functions.json 改名链(apply→IDB→export) 同步, 下一批 | 地址后缀依据：本条键 0x0041cbc0；旧名后缀 `_41cbc0` 是该 VA 的十六进制低段，仅作地址消歧、无独立语义；保留原名。 | 原注：地址后缀依据：本条键 0x0041cbc0；旧名后缀 `_41cbc0` 是该偏移/VA 的十六进制低段，仅作地址消歧、无独立语义；保留原名。 | [batch link2-core 2026-12-18] 体 c7 01 c0 a9 56 00 c3 = mov dword [ecx],0x56a9c0;ret（A级，thiscall 无参，7B）；0x41cba0 deleting dtor call 本址；0x4be910/4beaa0/4bebf0/4bed40 写派生 vptr 后 jmp 本址；ICF 0x411ba0 同体写 Role 主表 vptr0x56a9c0。plan declaration_only empty_stub 已解除使定义发射（保留旧名 _nearby_41cbc0 避免 N13c 语料引用契约断，语义名正名须同步 functions.json 改名链 apply→IDB→export）。",
    "flags": []
   },
   "0x0041cba0": {

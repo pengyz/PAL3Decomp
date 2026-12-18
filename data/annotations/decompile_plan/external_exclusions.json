@@ -3,38 +3,6 @@
   "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
   "decision": "exclude",
   "evidence_level": "B",
-  "provenance": "skip_functions.json#0x00401070",
-  "reason": "crt_init",
-  "rule_fired": [
-   "crt"
-  ],
-  "skip_payload": {
-   "name": "sub_401070",
-   "reason": "crt_init",
-   "skip_reason": "awaiting_signature"
-  },
-  "va": "0x00401070"
- },
- {
-  "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
-  "decision": "exclude",
-  "evidence_level": "B",
-  "provenance": "skip_functions.json#0x004014b0",
-  "reason": "crt_init",
-  "rule_fired": [
-   "crt"
-  ],
-  "skip_payload": {
-   "name": "sub_4014B0",
-   "reason": "crt_init",
-   "skip_reason": "awaiting_signature"
-  },
-  "va": "0x004014b0"
- },
- {
-  "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
-  "decision": "exclude",
-  "evidence_level": "B",
   "provenance": "skip_functions.json#0x004017d0",
   "reason": "crt_runtime",
   "rule_fired": [
@@ -286,38 +254,6 @@
    "skip_reason": "compiler_regenerated"
   },
   "va": "0x00403110"
- },
- {
-  "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
-  "decision": "exclude",
-  "evidence_level": "B",
-  "provenance": "skip_functions.json#0x00404350",
-  "reason": "crt_init",
-  "rule_fired": [
-   "crt"
-  ],
-  "skip_payload": {
-   "name": "sub_404350",
-   "reason": "crt_init",
-   "skip_reason": "awaiting_signature"
-  },
-  "va": "0x00404350"
- },
- {
-  "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
-  "decision": "exclude",
-  "evidence_level": "B",
-  "provenance": "skip_functions.json#0x00404380",
-  "reason": "crt_init",
-  "rule_fired": [
-   "crt"
-  ],
-  "skip_payload": {
-   "name": "sub_404380",
-   "reason": "crt_init",
-   "skip_reason": "awaiting_signature"
-  },
-  "va": "0x00404380"
  },
  {
   "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
@@ -750,22 +686,6 @@
    "skip_reason": "awaiting_signature"
   },
   "va": "0x00407db0"
- },
- {
-  "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
-  "decision": "exclude",
-  "evidence_level": "B",
-  "provenance": "skip_functions.json#0x00407ec0",
-  "reason": "crt_init",
-  "rule_fired": [
-   "crt"
-  ],
-  "skip_payload": {
-   "name": "sub_407EC0",
-   "reason": "crt_init",
-   "skip_reason": "awaiting_signature"
-  },
-  "va": "0x00407ec0"
  },
  {
   "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
@@ -1422,38 +1342,6 @@
    "skip_reason": "awaiting_signature"
   },
   "va": "0x00431e40"
- },
- {
-  "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
-  "decision": "exclude",
-  "evidence_level": "B",
-  "provenance": "functions.json#0x00431e70",
-  "reason": "declaration_only",
-  "rule_fired": [
-   "crt"
-  ],
-  "skip_payload": {
-   "name": "SingletonThunk_00431E70",
-   "reason": "crt_runtime",
-   "skip_reason": "compiler_regenerated"
-  },
-  "va": "0x00431e70"
- },
- {
-  "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
-  "decision": "exclude",
-  "evidence_level": "B",
-  "provenance": "functions.json#0x00431ec0",
-  "reason": "declaration_only",
-  "rule_fired": [
-   "crt"
-  ],
-  "skip_payload": {
-   "name": "SingletonThunk_00431EC0",
-   "reason": "crt_runtime",
-   "skip_reason": "compiler_regenerated"
-  },
-  "va": "0x00431ec0"
  },
  {
   "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
@@ -4556,24 +4444,6 @@
   "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
   "decision": "exclude",
   "evidence_level": "B",
-  "provenance": "structs.methods:UICursor#0x00541f13",
-  "reason": "declaration_only",
-  "rule_fired": [
-   "crt"
-  ],
-  "skip_payload": {
-   "legacy_declaration_only": true,
-   "name": "std_length_error_vf0_logic_error",
-   "reason": "crt_runtime",
-   "skip_reason": "awaiting_signature",
-   "source": " | 消双注 2026-10-17 verifier：同址已注册 UICursor._scalar_dtor_1F13（methods/functions 实证）⇒ 本条=声明收编形标 declaration_only | evidence: 同址注册面 | confidence: high"
-  },
-  "va": "0x00541f13"
- },
- {
-  "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
-  "decision": "exclude",
-  "evidence_level": "B",
   "provenance": "skip_functions.json#0x00541f2f",
   "reason": "crt_runtime",
   "rule_fired": [
@@ -5521,19 +5391,20 @@
   "va": "0x00542798"
  },
  {
-  "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
+  "basis": "batch link2-core 2026-12-18: PSGP system lib 声明（同 0x542e39 D3DXVec4Transform 先例）；不发射定义体",
   "decision": "exclude",
-  "evidence_level": "B",
-  "provenance": "skip_functions.json#0x005427a5",
-  "reason": "crt_runtime",
+  "evidence_level": "A",
+  "provenance": "functions.json#0x005427a5",
+  "reason": "declaration_only",
   "rule_fired": [
    "crt"
   ],
   "skip_payload": {
-   "name": "sub_5427A5",
-   "reason": "crt_runtime",
+   "name": "D3DXVec3Transform",
+   "reason": "declaration_only",
    "skip_reason": "lib_relink_ok"
   },
+  "source": "batch link2-core 2026-12-18: 0x5427a5=jmp [0x6090ac] PSGP slot1 D3DXVec3Transform（默认体0x5427ab D3DXVECTOR4 out / D3DXVECTOR3 in 4x4 矩阵变换）；按0x542e39先例保留 syslib 免定义体，仅 declaration_only。",
   "va": "0x005427a5"
  },
  {
@@ -6353,19 +6224,20 @@
   "va": "0x00543c22"
  },
  {
-  "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
+  "basis": "batch link2-core 2026-12-18: PSGP system lib 声明（同 0x542e39 D3DXVec4Transform 先例）；不发射定义体",
   "decision": "exclude",
-  "evidence_level": "B",
-  "provenance": "skip_functions.json#0x00543c42",
-  "reason": "crt_runtime",
+  "evidence_level": "A",
+  "provenance": "functions.json#0x00543c42",
+  "reason": "declaration_only",
   "rule_fired": [
    "crt"
   ],
   "skip_payload": {
-   "name": "sub_543C42",
-   "reason": "crt_runtime",
-   "skip_reason": "awaiting_signature"
+   "name": "D3DXMatrixRotationAxis",
+   "reason": "declaration_only",
+   "skip_reason": "lib_relink_ok"
   },
+  "source": "batch link2-core 2026-12-18: 0x543c42=jmp [0x609150] PSGP slot42 D3DXMatrixRotationAxis（默认体0x543c48 fsincos+0x542533 Rodrigues 4x4 矩阵）；按0x542e39先例保留 syslib 免定义体，仅 declaration_only。",
   "va": "0x00543c42"
  },
  {

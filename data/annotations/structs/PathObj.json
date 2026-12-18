@@ -123,6 +123,98 @@
     "pending": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(GetPosition): int(int *,float,float *,int *); 原注解无"
+  },
+  "0x00407ec0": {
+   "name": "FindNearestPointOnPath",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "gbVec3D *",
+      "name": "pPoint"
+     },
+     {
+      "type": "gbVec3D *",
+      "name": "pChosen"
+     },
+     {
+      "type": "gbVec3D *",
+      "name": "pSegmentNormal"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "name_note": "A: 0x407ec0 thiscall ret0xc（3 栈参）；循环 i=1..numpoint-1 取 length[i]、normal 向量，call 0x408190(&points[i-1],&points[i],pPoint)，以 0x7f7ffffd 初值找最近段；命中时写 pChosen=[0x1c1c chosen]、pSegmentNormal=[0x1c10 segmentnormal]，返回非0=找到。",
+   "source": "batch link2-core 2026-12-18: entity_decisions between_std_methods/crt_init exclude 解除；ecx 调用点为 RoleSystem::StepAlongPath 等 `lea 0x5c8(%esi),%ebx; mov ecx,ebx`（RoleSystem+0x5c8 嵌 PathObj 基址）；体读 PathObj points@0/numpoint@0xc00/length@0xc08/normal@0x1008/segmentprojection@0x1c08/segmentlength@0x1c0c/segmentnormal@0x1c10/chosen@0x1c1c。"
+  },
+  "0x00408010": {
+   "name": "GetClosestPathDistance",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "float",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "gbVec3D *",
+      "name": "pPoint"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "name_note": "A: 0x408010 thiscall ret4（1 栈参 pPoint）；循环段并 call 0x408190 累加段长（st0 返回 float；未命中返回 0x7f7ffffd 附近哨兵）。调用点 RoleSystem.cpp:1636/1928/2499 等 push 点指针，ecx=PathObj。",
+   "source": "batch link2-core 2026-12-18: entity_decisions between_std_methods/crt_init exclude 解除；ecx 调用点为 RoleSystem::StepAlongPath 等 `lea 0x5c8(%esi),%ebx; mov ecx,ebx`（RoleSystem+0x5c8 嵌 PathObj 基址）；体读 PathObj points@0/numpoint@0xc00/length@0xc08/normal@0x1008/segmentprojection@0x1c08/segmentlength@0x1c0c/segmentnormal@0x1c10/chosen@0x1c1c。"
+  },
+  "0x004080f0": {
+   "name": "GetPathPosition",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "float",
+      "name": null
+     },
+     {
+      "type": "gbVec3D *",
+      "name": "pOut"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "name_note": "A: 0x4080f0 thiscall ret8（2 栈参 float distance, gbVec3D *pOut）；flds [esp+0x10] 读距离，循环段定位后按 (distance-prevLen)/segLen 在 points[i-1]/points[i] 三 float 线性插值写到 pOut=[esp+0x14]；末尾 fstp st0、ret8（void）。",
+   "source": "batch link2-core 2026-12-18: entity_decisions between_std_methods/crt_init exclude 解除；ecx 调用点为 RoleSystem::StepAlongPath 等 `lea 0x5c8(%esi),%ebx; mov ecx,ebx`（RoleSystem+0x5c8 嵌 PathObj 基址）；体读 PathObj points@0/numpoint@0xc00/length@0xc08/normal@0x1008/segmentprojection@0x1c08/segmentlength@0x1c0c/segmentnormal@0x1c10/chosen@0x1c1c。"
+  },
+  "0x00408190": {
+   "name": "ProjectPointOnSegment",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "gbVec3D *",
+      "name": "pSegStart"
+     },
+     {
+      "type": "gbVec3D *",
+      "name": "pSegEnd"
+     },
+     {
+      "type": "gbVec3D *",
+      "name": "pPoint"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "name_note": "A: 0x408190 thiscall ret0xc（3 栈参）；计算 (segStart-segEnd)? 与 normal 点积保存 segmentprojection@0x1c08，与 0.0f (0x56a644) 比较分三支（<0 取端点、>segmentlength@0x1c0c 取另一端点、否则投影），经导入 gbVectorSubtract/... *0x56a3c8/*0x56a534 计算 chosen@0x1c1c 与 segmentlength@0x1c0c；仅被 0x407ec0/0x408010 调用。",
+   "source": "batch link2-core 2026-12-18: entity_decisions between_std_methods/crt_init exclude 解除；ecx 调用点为 RoleSystem::StepAlongPath 等 `lea 0x5c8(%esi),%ebx; mov ecx,ebx`（RoleSystem+0x5c8 嵌 PathObj 基址）；体读 PathObj points@0/numpoint@0xc00/length@0xc08/normal@0x1008/segmentprojection@0x1c08/segmentlength@0x1c0c/segmentnormal@0x1c10/chosen@0x1c1c。"
   }
  }
 }
