@@ -829,6 +829,29 @@
      "varargs": false,
      "pending": false
     }
+   },
+   "0x0041fe30": {
+    "name": "LoadSceneResources",
+    "name_source": "binary A 级 2026-12-18（objdump 体 + Scene 字段/调用点）",
+    "name_note": "0x41fe30 体（SEH，ret 8，2 栈参；this=Scene ecx）：读取 [0x56aacc]=0x58b768(\"scene\\\\\") 后追加 arg1 作 OpenSceneFile ctor 0x401df0 路径；arg2 用于 sprintf \"%s\\\\%s.nav\" 0x58b7cc / \"%s\\\\%s.pol\" 0x58b7b4 或 \"%s\\\\1\\\\%s.pol\" 0x58b7c0 / \"%s\\\\%s.cvd\" 0x58b7a8 / \"%s\\\\%s.lgt\" 0x58b790 或 \"%s\\\\1\\\\%s.lgt\" 0x58b79c；调 0x403640(ecx=this+0x784e4 m_aSceneRuntimeState)；new(0x118)+vtable 0x56a66c 写 [this+0x84] m_geomnode（call [0x56a500] ctor）并 [0x56a504] LoadFromFile（push 0x41fa70 回调）读 .pol；FileExistNum(.cvd) 后 new(0x118) vtable 0x56a66c 写 [this+0x78650] m_pNoteMapVisNode 并 LoadFromFile；FileExistNum(.lgt) 后 gbLoadLightFile([0x56a318]) 结果写 [this+0x88] m_lights；收尾 0x401f40（OpenSceneFile 相关）ret 8。caller 0x41fa90 Scene::InitFromRoleSystem（0x41faf4 lea/push arg2/arg1, ecx=ebp=this）。⇒ Scene::LoadSceneResources（void thiscall，2 const char*）。",
+    "evidence_level": "A",
+    "source": "[batch link-ab 2026-12-18] 0x41fe30 归 Scene::LoadSceneResources：.nav/.pol/.cvd/.lgt 格式串 + new(0x118)/vtable 0x56a66c + Scene 字段 + 0x41fa90 调用点 A 级；删除 entity_decisions exclude。",
+    "sig_model": {
+     "return": "void",
+     "cc": "thiscall",
+     "params": [
+      {
+       "type": "const char *",
+       "name": "pszSceneFile"
+      },
+      {
+       "type": "const char *",
+       "name": "pszSceneName"
+      }
+     ],
+     "varargs": false,
+     "pending": false
+    }
    }
   },
   "members_note": "孪生合并(方法层) 20261124: SystemUI/UISystem 退役→Scene 存续(用户裁决)。方法 29 个(场景方法族+ctor Reset/dtor Close+UISystem Destroy)。**成员合并撤回——双布局冲突**: SystemUI 时代大区成员(m_NoteItem Note_Item[99]@0x22A0C 524 arrow refs/m_roleSlots tagRoleSlot[64]@0xE0/m_par2/m_szTimeBuf...)与 Scene 时代 m_roles Role[50]@0xE0E4(元素 8704B=0x2200!)争夺同一 350KB 区, 双方都有语料使用 → 需逐站点取证仲裁(B 案核心, 独立战役)。头域小冲突同样待仲裁(m_szTimeBuf@104 vs m_nReset@0x80 26hits; m_pDataBegin@4 vs UIFrameWnd 基区 72B)。binary_size 维持 493156(编译器字面量)。SystemUI vtable@0x56F29C/slots(Render/Update/HideAll)待 UIWnd 槽契约仲裁后并入。"

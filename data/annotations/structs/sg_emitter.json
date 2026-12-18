@@ -142,6 +142,20 @@
    },
    "evidence_level": "chain_unified",
    "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+  },
+  "0x004b8770": {
+   "name": "Reset",
+   "name_source": "binary A 级 2026-12-18（objdump 体 + 调用点）",
+   "name_note": "0x4b8770 体：拷 \"Untitled Emitter\"(0x5d41d8) 到 name；清 +0x40..+0x48/+0x4c..+0x54/+0x7cec 起 6 dword；+0x98=0、+0x9c=0x3F000000(0.5f)、+0xa0/+0xa4=0、+0xac/+0xb0=1.0f、+0x7d04/+0x7d08=0；lea ecx,[edx+0x7d0c]; call 0x4bb0b0（RenderTarget::ClearTexture 已注，graph 子对象）；被 0x4b86e0 sg_emitter ctor 与 0x4ba3d0 reinit_scene 循环调用。⇒ sg_emitter::Reset（void thiscall 0 参）。",
+   "evidence_level": "A",
+   "source": "[batch link-ab 2026-12-18] 0x4b8770 归 sg_emitter::Reset：字段偏移+调用点 A 级；删除 entity_decisions exclude。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
   }
  }
 }

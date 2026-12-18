@@ -1491,6 +1491,13 @@
   "source": "binary:39 decomp refs, D8 35=fdiv float (.rdata constant) | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
   "type": "float"
  },
+ "0x005d41c0": {
+  "category": "string_literal",
+  "name": "g_szCustomShapeMagic",
+  "name_note": "PE .rdata 0x005d41c0 字节 63 73 66 00 = \"csf\\0\"（4B）；sg_customshape::load_fromBinFile(0x4b8300) 唯一引用：0x4b838d mov edi,0x5d41c0 后逐字节比较 4 字节（0x4b8396-0x4b83b4）；IDA 原误标 off_5D41C0 dd offset byte_667363（值 0x00667363 当作指针）。",
+  "source": "batch link-ab 2026-12-18: A 级 PE 字节直读 + 0x4b838d/0x4b838e 引用；补 globals 消 declared_undefined off_5D41C0（pal3/src/Misc/sg_customshape.cpp:11,37）。",
+  "type": "char[4]"
+ },
  "0x005d4d3c": {
   "category": "string_literal",
   "name": "g_EffCylinderEditorData",
@@ -3063,8 +3070,9 @@
   "category": "const_data",
   "name": "word_A00552",
   "reason": "g_UITemplateData element: UI template string/data in BSS buffer",
-  "source": " | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "skip"
+  "name_note": "0xa00552 BSS（.data raw 止于 0x60c000）；SwordUI::InitControls(0x4a8770) 多处 lea 0xa00552 作为 (short*) 参数传给 UI 控件布局虚函数（引用点 0x4a878f/0x4a8804/0x4a88df/0x4a8eb6/0x4a911e/0x4a917c/0x4a9237/0x4a940d/0x4a958e/0x4a95f4/0x4a9652/0x4a96d6 等）；IDA 名 word、访问宽度 2B，同族 0x00a00572 word_A00572 为 short。",
+  "source": " | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账） | [batch link-ab 2026-12-18] type skip→short：A 级 objdump 0x4a8770 引用点 + 同族 word_A00572；原 skip 致生成源 C2065。",
+  "type": "short"
  },
  "0x00a00555": {
   "category": "const_data",
@@ -10970,6 +10978,13 @@
   "source": "[#711] current-decomp reads>=1 writes=0; phantom_auto | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
   "type": "const int"
  },
+ "0x00dd8c3c": {
+  "category": "game_state",
+  "name": "g_szGaugeCaption",
+  "name_note": "BSS 0x00dd8c3c；IDA dword_DD8C3C dd 40h dup(?)（0x100=256B，全零）；唯一引用 MainPropUI::CheckSlotGauge(0x4947e0)：0x494836 lea edi,[esi+0x68]; push 0xdd8c3c; push 0x5b0bac(format); call sprintf 0x553082，作为 %s 源（0x49483a 绝对地址操作数，xref sub_4947E0+5A）；生成源 pal3/src/Misc/MainPropUI.cpp:49/715 旧名 byte_DD8C3C。",
+  "source": "batch link-ab 2026-12-18: A 级 objdump 0x494836/0x49483a + 0x4947e0 decomp（sprintf %s 消费 byte_DD8C3C）+ BSS 零域 PE 检查；补 globals 消 declared_undefined byte_DD8C3C。",
+  "type": "char[256]"
+ },
  "0x00dd8d3c": {
   "category": "const_data",
   "name": "dword_DD8D3C",
@@ -11625,6 +11640,13 @@
   "name_note": "A: 指令 4b724d:\tb8 70 6f de 00       \tmov    eax,0xde6f70；消费点 Actor::CleanupStatic(int)；旧名 dword_DE6F70",
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_DE6F70; BSS 零初始化域",
   "type": "unsigned int"
+ },
+ "0x00de6f74": {
+  "category": "game_state",
+  "name": "g_bChain1DNodeInitialized",
+  "name_note": "BSS 字节标志（紧邻 g_nActorCleanupStaticState 0x00de6f70 +4，gbChain1DNode 单例对象内初始化标志）；0x4b7220 GetChain1DNodeInstance：0x4b7222 mov cl,ds:0xde6f74; mov al,1; test al,cl; jne 4b724d；未置位则 0x4b7237 mov ds:0xde6f74,dl（or 1）并 call 0x4b7080 写 vtable 0x56f3b8、atexit(0x4b7260)，返回 0xde6f70；raw xrefs 0xb7222(读)/0xb7237(写)。",
+  "source": "batch link-ab 2026-12-18: A 级 objdump 0x4b7220 位测试/置位指令 + 0x4b722f 返回对象地址；补 globals 消 declared_undefined byte_DE6F74（pal3/src/free_functions.cpp:106）。",
+  "type": "unsigned char"
  },
  "0x00de71f8": {
   "category": "game_state",
@@ -13937,6 +13959,76 @@
   "name": "aCbdataFlexcamD_0",
   "source": "[#735] #734 data.string order: symbol ?aCbdataFlexcamD@@3PADA size=28; unresolved refs=1 | [20261216] name_drift对齐: IDB/decomp 名 aCbdataFlexcamD_0（0x5dba58 = basedata\\cbdata\\flexcam.dat, CCBStageCam 0x504e7f push 0x5dba58）；原名 aCbdataFlexcamD 归 0x5db7f8 (cbdata\\flexcam.dat, 参见新增条)",
   "type": "char[28]"
+ },
+ "0x0056a9ec": {
+  "category": "const_data",
+  "name": "flt_56A9EC",
+  "name_note": "0x56a9ec .rdata DWORD 0xbf800000 = -1.0f；调用点 4ba0b0 mode1 槽 [this+idx*0x5c+0x64] 比较用。",
+  "source": "[batch link-ab 2026-12-18] 支持 0x4ba0b0 声明；PE .rdata 直读 0xbf800000；A 级 objdump。",
+  "type": "const float"
+ },
+ "0x0056ac04": {
+  "category": "const_data",
+  "name": "flt_56AC04",
+  "name_note": "0x56ac04 .rdata DWORD 0x3b808081 = 0.0039215689f (≈1/255)；调用点 4b9920 rgbcolor 曲线阈值。",
+  "source": "[batch link-ab 2026-12-18] 支持 0x4b9920；PE .rdata 直读；A 级 objdump。",
+  "type": "const float"
+ },
+ "0x0056f498": {
+  "category": "const_data",
+  "name": "flt_56F498",
+  "name_note": "0x56f498 .rdata DWORD 0x447a0000 = 1000.0f；调用点 4b8250 RandChance 乘概率。",
+  "source": "[batch link-ab 2026-12-18] 支持 0x4b8250；PE .rdata 直读；A 级 objdump。",
+  "type": "const float"
+ },
+ "0x0056aa44": {
+  "category": "const_data",
+  "name": "flt_56AA44",
+  "name_note": "0x56aa44 .rdata DWORD 0x3f4ccccd = 0.8f；调用点 0x41fa70 加载进度 0.8 系数。",
+  "source": "[batch link-ab 2026-12-18] 支持 0x41fa70；PE .rdata 直读；A 级 objdump。",
+  "type": "const float"
+ },
+ "0x0056b1b8": {
+  "category": "const_data",
+  "name": "flt_56B1B8",
+  "name_note": "0x56b1b8 .rdata DWORD 0x41400000 = 12.0f；读点 0x452551/0x452572（0x452550/0x452570 初始化器）。",
+  "source": "[batch link-ab 2026-12-18] 支持 0x452550；PE .rdata 直读；A 级 objdump。",
+  "type": "const float"
+ },
+ "0x0056b7d4": {
+  "category": "const_data",
+  "name": "flt_56B7D4",
+  "name_note": "0x56b7d4 .rdata DWORD 0x41400000 = 12.0f；读点 0x4792d1/0x4792f2（0x4792d0/0x4792f0 初始化器）。",
+  "source": "[batch link-ab 2026-12-18] 支持 0x4792d0；PE .rdata 直读；A 级 objdump。",
+  "type": "const float"
+ },
+ "0x00dc25bc": {
+  "category": "game_state",
+  "name": "flt_DC25BC",
+  "name_note": "0xdc25bc .bss float；写点 0x452556（0x452550 把 0x56b1b8=12.0f 位型拷入）；同类 0xdc25b8 由 0x452570 写 24.0f。",
+  "source": "[batch link-ab 2026-12-18] BSS 零初始化；A 级 objdump 写点；支持 0x452550 定义。",
+  "type": "float"
+ },
+ "0x00de44a4": {
+  "category": "game_state",
+  "name": "flt_DE44A4",
+  "name_note": "0xde44a4 .bss float；写点 0x4792d6（0x4792d0 把 0x56b7d4=12.0f 位型拷入）；同类 0xde44a0 由 0x4792f0 写 24.0f。",
+  "source": "[batch link-ab 2026-12-18] BSS 零初始化；A 级 objdump 写点；支持 0x4792d0 定义。",
+  "type": "float"
+ },
+ "0x00de7814": {
+  "category": "game_state",
+  "name": "flt_DE7814",
+  "name_note": "0xde7814 .bss float；发射计数分数累积器：4babc0 读/写（旧名 flt_DE7814? 本批补定义）。",
+  "source": "[batch link-ab 2026-12-18] BSS 零初始化；A 级 objdump 4babc0 读写点。",
+  "type": "float"
+ },
+ "0x0056aacc": {
+  "category": "const_data",
+  "name": "g_pszSceneDir",
+  "name_note": "0x56aacc .rdata DWORD = 0x58b768，指向 C 串 \"scene\\\\\"（0x58b768 实测 73 63 65 6e 65 5c 5c 00）；0x41fe30 读 [0x56aacc] 作为场景目录前缀。指针绝对地址初值按 codegen 约定发 {0}。",
+  "source": "[batch link-ab 2026-12-18] PE .rdata 直读 0x58b768 + 0x41fe30 调用点；A 级 objdump。",
+  "type": "char *"
  },
  "0x0056a610": {
   "name": "flt_56A610",

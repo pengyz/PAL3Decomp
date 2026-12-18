@@ -33,5 +33,43 @@
    "evidence_level": "unverified"
   }
  },
- "methods": {}
+ "methods": {
+  "0x00401880": {
+   "name": "Init",
+   "name_source": "binary A 级 2026-12-18（objdump 体 + 调用点）",
+   "name_note": "0x401880 体（0x401880-0x401894）：`mov eax,ecx; xor ecx,ecx; mov [eax+0x40],ecx; [eax+0x4c/+0x50/+0x54],ecx; [eax+0x48],ecx; ret`；返回 this(eax)。字段全部落在 BillBoardFace（size 0x5C，m_texarray@0 / m_id@0x48 / m_pos gbVec3D@0x4c）；0x41fa90 调用点：new(0x5C) 后 mov ecx,eax; call 0x401880; mov edi,eax（唯一 xref）。⇒ BillBoardFace::Init（thiscall 0 参，返回 BillBoardFace*，零 m_texarray count/0x40、m_id@0x48、m_pos@0x4c..0x54）。",
+   "evidence_level": "A",
+   "source": "[batch link-ab 2026-12-18] 0x401880 归 BillBoardFace::Init：objdump 体 + 0x5C 分配尺寸 + 字段偏移 A 级；删除 external_exclusions crt_init 排除。",
+   "sig_model": {
+    "return": "BillBoardFace *",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004018b0": {
+   "name": "Load",
+   "name_source": "binary A 级 2026-12-18（objdump 体 + 调用点）",
+   "name_note": "0x4018b0 体（this=BillBoardFace，ret 8，2 栈参）：arg1=[esp+0x128] → [esi+0x48](m_id)；arg2=[esp+0x12c] 起拷 3 dword → [esi+0x4c/+0x50/+0x54](m_pos gbVec3D)；[esi+0x44]=0；读 gbEffectMgr::NewRenderEffect（IAT 0x56a590，obj 0xbfda60+0xc8，arg \"gfxscript\\\\sprite.gbf\" 0x580aa0）→ [esi+0x58](m_effect)；OpenBaseFile ctor 0x401f50；循环 edi 0..15：sprintf(buf, \"object\\\\BB%02d_%02d.tga\" 0x580a88, [esi+0x48], edi)→FileExistNum(0x56a59c)/LoadTexture(0x56a594)→存 [ebx]（m_texarray 指针数组），[esi+0x40]=计数；OpenNULLFile 0x401f90；结尾 ret 8。caller 0x41fb90：ecx=对象、arg1=[esi+4]、arg2=esi-0x20。⇒ BillBoardFace::Load(int nId, gbVec3D *pPos)，void thiscall。",
+   "evidence_level": "A",
+   "source": "[batch link-ab 2026-12-18] 0x4018b0 归 BillBoardFace::Load：字段偏移 + 纹理/effect 调用 + 0x5C 对象 A 级；删除 external_exclusions crt_init 排除。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nId"
+     },
+     {
+      "type": "gbVec3D *",
+      "name": "pPos"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  }
+ }
 }

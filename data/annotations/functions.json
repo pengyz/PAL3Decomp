@@ -849,11 +849,11 @@
   }
  },
  "0x00452550": {
-  "name": "accessor_00452550",
-  "name_note": "保留：单例访问器；体 mov eax,ds:0x56b1b8 / ret；0x56b1b8 在 globals 无类型名，类未证。",
-  "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；0 参访问器；调用面 NavFaceLayer::GetVertexNum | [函数19登记批 收编形] 声明收编形（extern 兜底）（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
-  "evidence_level": "B",
+  "name": "InitGlobal_DC25BC",
+  "name_note": "全局静态初始化器（非访问器）：0x452550 体 a1 b8 b1 56 00 a3 bc 25 dc 00 c3 = mov eax,ds:0x56b1b8; mov ds:0xdc25bc,eax; ret；前导 thunk 0x452540 e9 0b 00 00 00 jmp 0x452550 位于 .data C 初始化表 0x580380 项；由 0x5569b2(_cinit 形) 经 0x556a9a(_initterm 形) 遍历 0x580000..0x5809e8 调用；0x56b1b8=.rdata 0x41400000(12.0f)，0xdc25bc=BSS float；体无 this/成员访问，旧单例访问器语义不成立；命名=初始化目的全局地址。",
+  "source": "[link-ab 2026-12-18] A 级：objdump/PE raw 直读 0x452550 体 a1 b8 b1 56 00 a3 bc 25 dc 00 c3；thunk 0x452540 e9 0b 00 00 00；.data 0x580380 表项；调用者 0x5569b2→0x556a9a(_initterm) 遍历 0x580000..0x5809e8；globals 0x56b1b8(category const_data const float 12.0f)/0xdc25bc(BSS float) 补齐；原 functions N 登记批 2026-10-16 的 declaration_only/访问器假设撤销，entity_decisions 中 0x00452550 exclude(declaration_only) 移除，恢复 collect 发射定义。",
+  "source_note": "[evidence:A 2026-12-18·补证] 原 B 级循环证据已被 A 级二进制直证取代（objdump raw）。",
+  "evidence_level": "A",
   "sig_model": {
    "return": "int",
    "cc": "cdecl",
@@ -938,9 +938,78 @@
    "pending": false
   }
  },
+ "0x0041fa70": {
+  "name": "LoadingProgressCallback",
+  "name_source": "binary A 级 2026-12-18（objdump 体 + 调用点）",
+  "name_note": "0x41fa70 体（0x41fa70-0x41fa90）：`fild dword [esp+8]; fidiv dword [esp+4]; fmul dword [0x56aa44]; fstp dword [0xc12b1c]; jmp 0x41f9f0`。arg1=[esp+4]=nTotal，arg2=[esp+8]=nCurrent；0x56aa44=0.8f，0xc12b1c=g_nLastUpdateTime；尾跳 PAL3::LoadingTimerCallback（0x41f9f0 已注）。唯一调用点 0x41fe30：`push 0x41fa70` 作为 gbGeomNode::LoadFromFile 进度回调 ⇒ LoadingProgressCallback（cdecl，2 int 参数，void）。",
+  "evidence_level": "A",
+  "source": "[batch link-ab 2026-12-18] 0x41fa70 正名 LoadingProgressCallback：体 + 0x41fe30 push 回调 A 级；删除 entity_decisions exclude(between_std_methods)。",
+  "sig_model": {
+   "return": "void",
+   "cc": "cdecl",
+   "params": [
+    {
+     "type": "int",
+     "name": "nTotal"
+    },
+    {
+     "type": "int",
+     "name": "nCurrent"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x004b8250": {
+  "name": "RandChance",
+  "name_source": "binary A 级 2026-12-18（objdump 体 + 调用点）",
+  "name_note": "0x4b8250 体（0x4b8250-0x4b8290）：`push ecx; call rand(0x5541f8); cdq; mov ecx,1000; idiv ecx`（edx=rand()%1000）→ `fild dword [esp]`；`fld dword [esp+8]`（原 [esp+4] 唯一 float 栈参）；`fmul dword [0x56f498]`(1000.0f)；`fcompp; fnstsw ax; test ah,0x41; jne ret0`；rand%1000 < arg*1000 时返回 1，否则 0。无 ecx/this 使用 ⇒ 独立 free 函数 bool cdecl(float)；调用点 4babc0。",
+  "evidence_level": "A",
+  "source": "[batch link-ab 2026-12-18] 0x4b8250 正名 RandChance：objdump 体（rand%1000 vs arg*1000）A 级；删除 entity_decisions exclude(between_std_methods)。",
+  "sig_model": {
+   "return": "bool",
+   "cc": "cdecl",
+   "params": [
+    {
+     "type": "float",
+     "name": "fProbability"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x00542e39": {
+  "name": "D3DXVec4Transform",
+  "name_source": "binary A 级 2026-12-18（PSGP 槽#2 默认实现 + 调用点）",
+  "name_note": "PSGP 槽#2：0x542e39 体 `ff 25 b0 90 60 00` jmp [0x6090b0]；system_lib_statics.json slot2 slot_va=0x6090b0 default_impl=0x542e3f live_init=0x542e2c。0x542e3f 体：`push ebp; mov ebp,esp; sub esp,0x10; mov ecx,[ebp+0x10]; mov eax,[ebp+0xc]; flds [ecx+0x30]; fmuls [eax+0xc]; ...` 做 4 分量×矩阵变换，末尾 movsd 4 次返回 out 指针，ret 0xc（stdcall 3 栈参）。原型 `<d3dx9math.h>` D3DXVec4Transform(D3DXVECTOR4 *pOut, const D3DXVECTOR4 *pV, const D3DXMATRIX *pM)；调用点 0x4b8570 get_vec（curmat 变换 w=1 向量）⇒ D3DXVec4Transform（不沿用旧 note 的 Vec3TransformCoord 误名）。",
+  "evidence_level": "A",
+  "source": "[batch link-ab 2026-12-18] 0x542e39 新增 D3DXVec4Transform：PSGP 槽#2 跳板 jmp [0x6090b0] + 默认实现 0x542e3f 矩阵四维变换体 + 调用点 4b8570；lib_relink_ok / <d3dx9math.h> 供原型；external_exclusion 保留（syslib 免定义体）。",
+  "sig_model": {
+   "return": "D3DXVECTOR4 *",
+   "cc": "stdcall",
+   "params": [
+    {
+     "type": "D3DXVECTOR4 *pOut",
+     "name": null
+    },
+    {
+     "type": "const D3DXVECTOR4 *pV",
+     "name": null
+    },
+    {
+     "type": "const D3DXMATRIX *pM",
+     "name": null
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
  "0x00542533": {
   "name": "D3DXVec3Normalize",
-  "source": "[T1 修 2026-10-28·A 级] j_D3DXVec3TransformCoord_0 错名退役：PSGP 跳板 jmp [0x6090C4]，槽#7 default=0x5450B5 c_D3DXVec3Normalize（157B 逐字节）⇒ 声明走 <d3dx9math.h> D3DXVec3Normalize（PSGP 入口 _D3DXVec3Normalize@8，lib_relink_ok 路由=系统库可重链接免定义体）| evidence: dx_static §2.2 槽位+字节 | confidence: high | [修 2026-10-28] cc 对齐 WINAPI（cdecl 误写致 284 redefinition） | [修] 声明收编形（extern 兜底）=真（声明收编形：d3dx9math.h 供原型，免定义体） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
+  "source": "[T1 修 2026-10-28·A 级] j_D3DXVec3TransformCoord_0 错名退役：PSGP 跳板 jmp [0x6090C4]，槽#7 default=0x5450B5 c_D3DXVec3Normalize（157B 逐字节）⇒ 声明走 <d3dx9math.h> D3DXVec3Normalize（PSGP 入口 _D3DXVec3Normalize@8，lib_relink_ok 路由=系统库可重链接免定义体）| evidence: dx_static §2.2 槽位+字节 | confidence: high | [修 2026-10-28] cc 对齐 WINAPI（cdecl 误写致 284 redefinition） | [修] 声明收编形（extern 兜底）=真（声明收编形：d3dx9math.h 供原型，免定义体） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建 | [batch link-ab 2026-12-18] pV 去 const 曾被试用于解 0x4b9330 C2166，但生成声明与 d3dx9math.h extern \"C\" 原型 const 不符→C++ 重载符号 `?D3DXVec3Normalize@@YGPAUD3DXVECTOR3@@PAU1@0@Z` 未解析；已回退 const（与头文件同签名，解析 `_D3DXVec3Normalize@8`），C2166 改由 sg_emission_control::UpdateParticleVelocity 方法注解 lvars={v3:\"D3DXVECTOR3 *\"} 按使用点直证修复（声明行覆盖）",
   "sig_model": {
    "return": "D3DXVECTOR3 *",
    "cc": "stdcall",
@@ -2808,11 +2877,11 @@
   }
  },
  "0x004792d0": {
-  "name": "accessor_004792D0",
-  "name_note": "保留：单例访问器；体 mov eax,ds:0x56b7d4 / ret，目标类未证。",
-  "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；0 参访问器；调用面 PAL_GDB::GDB_GetComboID | [函数19登记批 收编形] 声明收编形（extern 兜底）（双注冲突按门禁处方声明收编=extern 兜底形） | 收编形(accessor双注冲突声明收编形（extern 兜底）) | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
-  "evidence_level": "B",
+  "name": "InitGlobal_DE44A4",
+  "name_note": "全局静态初始化器（非访问器）：0x4792d0 体 a1 d4 b7 56 00 a3 a4 44 de 00 c3 = mov eax,ds:0x56b7d4; mov ds:0xde44a4,eax; ret；前导 thunk 0x4792c0 e9 0b 00 00 00 jmp 0x4792d0 位于 .data C 初始化表 0x580414 项；由 0x5569b2(_cinit 形) 经 0x556a9a(_initterm 形) 遍历 0x580000..0x5809e8 与 0x5809ec..0x580a00 调用；0x56b7d4=.rdata 0x41400000(12.0f)，0xde44a4=BSS float；体无 this/成员访问，旧单例访问器语义不成立；命名=初始化目的全局地址（与 0x4792c0 同名类无据，故保留自由函数面）。",
+  "source": "[link-ab 2026-12-18] A 级：objdump/PE raw 直读 0x4792d0 体 a1 d4 b7 56 00 a3 a4 44 de 00 c3；thunk 0x4792c0 e9 0b 00 00 00；.data 0x580414 表项；调用者 0x5569b2→0x556a9a(_initterm) 遍历 0x580000..0x5809e8；globals 0x56b7d4(category const_data const float 12.0f)/0xde44a4(BSS float) 补齐；原 functions N 登记批 2026-10-16 的 declaration_only/访问器假设撤销，entity_decisions 中 0x004792d0 exclude(declaration_only) 移除，恢复 collect 发射定义。",
+  "source_note": "[evidence:A 2026-12-18·补证] 原 B 级循环证据已被 A 级二进制直证取代（objdump raw）。",
+  "evidence_level": "A",
   "sig_model": {
    "return": "int",
    "cc": "cdecl",

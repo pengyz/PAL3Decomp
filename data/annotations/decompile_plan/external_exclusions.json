@@ -83,22 +83,6 @@
   "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
   "decision": "exclude",
   "evidence_level": "B",
-  "provenance": "skip_functions.json#0x00401880",
-  "reason": "crt_init",
-  "rule_fired": [
-   "crt"
-  ],
-  "skip_payload": {
-   "name": "sub_401880",
-   "reason": "crt_init",
-   "skip_reason": "awaiting_signature"
-  },
-  "va": "0x00401880"
- },
- {
-  "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
-  "decision": "exclude",
-  "evidence_level": "B",
   "provenance": "skip_functions.json#0x004018a0",
   "reason": "crt_init",
   "rule_fired": [
@@ -110,22 +94,6 @@
    "skip_reason": "awaiting_signature"
   },
   "va": "0x004018a0"
- },
- {
-  "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
-  "decision": "exclude",
-  "evidence_level": "B",
-  "provenance": "skip_functions.json#0x004018b0",
-  "reason": "crt_init",
-  "rule_fired": [
-   "crt"
-  ],
-  "skip_payload": {
-   "name": "sub_4018B0",
-   "reason": "crt_init",
-   "skip_reason": "awaiting_signature"
-  },
-  "va": "0x004018b0"
  },
  {
   "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
@@ -5956,14 +5924,14 @@
   "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
   "decision": "exclude",
   "evidence_level": "B",
-  "provenance": "skip_functions.json#0x00542e39",
-  "reason": "crt_runtime",
+  "provenance": "functions.json#0x00542e39",
+  "reason": "declaration_only",
   "rule_fired": [
    "crt"
   ],
   "skip_payload": {
-   "name": "sub_542E39",
-   "reason": "crt_runtime",
+   "name": "D3DXVec4Transform",
+   "reason": "declaration_only",
    "skip_reason": "lib_relink_ok"
   },
   "va": "0x00542e39"

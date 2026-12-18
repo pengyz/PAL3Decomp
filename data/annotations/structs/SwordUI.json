@@ -907,6 +907,20 @@
    },
    "name_note": "ctor 形态：name==类名；体 @0x4A6F32 call 0x43DCD0(UIListBox ctor) 首调、@0x4A76AE/0x4A7676 写己表 0x56F29C；尾 `ret` 无栈参 ⇒ thiscall 0 参",
    "source": "[#89 2026-11-27] 从 CCCTData.methods 迁回：分配点 push 0x62588 @0x4A4651 + call 0x4A6F10 @0x4A467A + store [esi+0x2AFC8] @0x4A468C（#69 尺寸三证、ev_0029）"
+  },
+  "0x004a8770": {
+   "name": "InitControls",
+   "name_source": "binary A 级 2026-12-18（decomp 体 + 调用点 + 字段匹配）",
+   "name_note": "0x4a8770 decomp 687 行/4339B：this 为 SwordUI（402824B；原注入类型 CCCTData* 致 m_Pool[1948] 偏移 0x5e3f0=本类 m_ListFrame），唯一调用点 SwordUI::Init 0x4ab6b0 @0x4ac7bf `mov ecx,ebp; call 0x4a8770`（prologue mov ebp,ecx），其后 memset m_angle；体创建/初始化 UIPushButton::CreateFromTemplate、UIScene::SetShow、UIListBox::GetLockSel/GetSel/SetColumnHead/SetLockSel、UILBColumn::SetPosition、UICaption::SetEnable、CCBUICtrl::SetCurPlayer(5)/VirtualCall、PalScript::OpenScript，用字符串 aUiGamemainuiSw_17/18、aUiGamemainuiMu_0/1、byte_A00536/A00537、word_A00552、byte_A00527、sprintf(\"%d/%d\")/\" %s            %s %s  %s\"；无其他未解析 sub_ 调用；返回 int（末虚调 fCircleEndZ）。⇒ SwordUI::InitControls（thiscall 0 参返回 int）。",
+   "evidence_level": "A",
+   "source": "[batch link-ab 2026-12-18] 0x4a8770 归 SwordUI::InitControls：唯一 caller SwordUI::Init + SwordUI 成员偏移/UI 调用链 + 文档 402824=SwordUI A 级；无 plan exclude。",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
   }
  },
  "base_size": 72,
