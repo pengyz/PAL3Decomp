@@ -1,4 +1,10 @@
 {
+ "0x00de54ec": {
+  "category": "game_state",
+  "name": "unk_DE54EC",
+  "type": "int",
+  "source": "batch UI declared_undefined 2026-12-18: MagicUI::RefreshAndLayout lstrcpyA((char*)&unk_DE54EC, &dword_DDA63C)（MagicUI.cpp:29/61）；.data BSS（RVA 0xde54ec 超出 .data raw 0x8c000 ⇒ 零初始化）；源串 0xdda63c 为 0x100 步距的 BSS 字符串槽；相邻 DE54D4/DE54DA/DE54E0/DE54E6 为 6 字节槽，本址为 3 字节串槽但符号类型取 int（未解析符号 ?unk_DE54EC@@3HA）"
+ },
  "0x0056a598": {
   "category": "game_state",
   "name": "g_pVFileSys",
@@ -3132,8 +3138,8 @@
   "category": "const_data",
   "name": "word_A00572",
   "reason": "g_UITemplateData element: UI template string/data in BSS buffer",
-  "source": " | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "skip"
+  "source": " | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账） | 2026-12-18 UI batch: SwordUI::Init(0x4ab6b0) 体 UIFrameContainer 虚调(vtable+16) 参数 `(short*)&word_A00572`，BSS(0xa00572 在 .data raw 0x8c000 之外，零初始化)，skip→short 以发射声明；邻址 byte_A00571(0xa00571,char) 紧邻。",
+  "type": "short"
  },
  "0x00a00601": {
   "category": "game_state",

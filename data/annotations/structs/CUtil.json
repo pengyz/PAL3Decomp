@@ -115,6 +115,109 @@
   }
  },
  "methods": {
+  "0x00523cb0": {
+   "name": "CountActiveFlags",
+   "name_note": "A: 0x523cb0 体 `xor eax,eax; ... mov bl,[ecx+edx+0x160]; test bl,bl; jne inc; inc edx; cmp edx,4; jl` = 统计 this+0x160..0x163 四个字节非零个数，thiscall 0 栈参 ret；同批 CUtil::ShowSlotPage0..4(0x523cd0..0x523e10) 体以 ecx=this(CUtil) 调用该函数并 `cmp eax,5; jl`；CUtil ctor 0x523130 清零 this+0x160 的 8B 区。原 functions.json 自由条目 Method_3CB0(证据 C，因旧证‘无类归属’) 已证伪并迁入 CUtil 方法。",
+   "source": "batch UI declared_undefined 2026-12-18: 旧 functions.json 0x00523cb0 Method_3CB0 迁入 CUtil 方法(ShowSlotPage0..4 调用点 ecx=CUtil 实证；原 free_helper_confirmed 依据‘无类方法归属’不再成立)。",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x00523e10": {
+   "name": "ShowSlotPage4",
+   "evidence_level": "A",
+   "name_note": "A: 0x00523e10 体 `call 0x523cb0`(计数 this+0x160..0x163 四个标志) `cmp eax,5; jl`，<5 时把栈参数 pData 传给 [this+0x6d4](CCBRoleState*) 的 LayoutSlotPanelE(0x46dbf0) 与 [this+0x6d0](SaleUI*) 的 ToggleSlot4(0x4714e0)，否则传0；ret 4(1 参)。调用点 UIGameFrm 0x44fbdf 序列 `mov ecx,esi`(CUtil*, operator new(0x6ec)+CUtil ctor) `push byte[0xc05f5c]`；与 CCBStage::ShowSlotPage0..4 同构(该处三联动 PropUI+Layout+Toggle，本类仅两联动)。",
+   "source": "batch UI declared_undefined 2026-12-18: 原 plan between_std_methods 排除项 sub_523E10 归 CUtil 方法（无 functions.json 条目；同步删 entity_decisions 排除）。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "unsigned char",
+      "name": "pData"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x00523dc0": {
+   "name": "ShowSlotPage3",
+   "evidence_level": "A",
+   "name_note": "A: 0x00523dc0 体 `call 0x523cb0`(计数 this+0x160..0x163 四个标志) `cmp eax,5; jl`，<5 时把栈参数 pData 传给 [this+0x6d4](CCBRoleState*) 的 LayoutSlotPanelD(0x46dad0) 与 [this+0x6d0](SaleUI*) 的 ToggleSlot3(0x471430)，否则传0；ret 4(1 参)。调用点 UIGameFrm 0x44fbdf 序列 `mov ecx,esi`(CUtil*, operator new(0x6ec)+CUtil ctor) `push byte[0xc05f5b]`；与 CCBStage::ShowSlotPage0..4 同构(该处三联动 PropUI+Layout+Toggle，本类仅两联动)。",
+   "source": "batch UI declared_undefined 2026-12-18: 原 plan between_std_methods 排除项 sub_523DC0 归 CUtil 方法（无 functions.json 条目；同步删 entity_decisions 排除）。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "unsigned char",
+      "name": "pData"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x00523d70": {
+   "name": "ShowSlotPage2",
+   "evidence_level": "A",
+   "name_note": "A: 0x00523d70 体 `call 0x523cb0`(计数 this+0x160..0x163 四个标志) `cmp eax,5; jl`，<5 时把栈参数 pData 传给 [this+0x6d4](CCBRoleState*) 的 LayoutSlotPanelC(0x46d9b0) 与 [this+0x6d0](SaleUI*) 的 ToggleSlot2(0x471380)，否则传0；ret 4(1 参)。调用点 UIGameFrm 0x44fbdf 序列 `mov ecx,esi`(CUtil*, operator new(0x6ec)+CUtil ctor) `push byte[0xc05f5a]`；与 CCBStage::ShowSlotPage0..4 同构(该处三联动 PropUI+Layout+Toggle，本类仅两联动)。",
+   "source": "batch UI declared_undefined 2026-12-18: 原 plan between_std_methods 排除项 sub_523D70 归 CUtil 方法（无 functions.json 条目；同步删 entity_decisions 排除）。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "unsigned char",
+      "name": "pData"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x00523d20": {
+   "name": "ShowSlotPage1",
+   "evidence_level": "A",
+   "name_note": "A: 0x00523d20 体 `call 0x523cb0`(计数 this+0x160..0x163 四个标志) `cmp eax,5; jl`，<5 时把栈参数 pData 传给 [this+0x6d4](CCBRoleState*) 的 LayoutSlotPanelB(0x46d890) 与 [this+0x6d0](SaleUI*) 的 ToggleSlot1(0x4712d0)，否则传0；ret 4(1 参)。调用点 UIGameFrm 0x44fbdf 序列 `mov ecx,esi`(CUtil*, operator new(0x6ec)+CUtil ctor) `push byte[0xc05f59]`；与 CCBStage::ShowSlotPage0..4 同构(该处三联动 PropUI+Layout+Toggle，本类仅两联动)。",
+   "source": "batch UI declared_undefined 2026-12-18: 原 plan between_std_methods 排除项 sub_523D20 归 CUtil 方法（无 functions.json 条目；同步删 entity_decisions 排除）。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "unsigned char",
+      "name": "pData"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x00523cd0": {
+   "name": "ShowSlotPage0",
+   "evidence_level": "A",
+   "name_note": "A: 0x00523cd0 体 `call 0x523cb0`(计数 this+0x160..0x163 四个标志) `cmp eax,5; jl`，<5 时把栈参数 pData 传给 [this+0x6d4](CCBRoleState*) 的 LayoutSlotPanelA(0x46d770) 与 [this+0x6d0](SaleUI*) 的 ToggleSlot0(0x471220)，否则传0；ret 4(1 参)。调用点 UIGameFrm 0x44fbdf 序列 `mov ecx,esi`(CUtil*, operator new(0x6ec)+CUtil ctor) `push byte[0xc05f58]`；与 CCBStage::ShowSlotPage0..4 同构(该处三联动 PropUI+Layout+Toggle，本类仅两联动)。",
+   "source": "batch UI declared_undefined 2026-12-18: 原 plan between_std_methods 排除项 sub_523CD0 归 CUtil 方法（无 functions.json 条目；同步删 entity_decisions 排除）。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "unsigned char",
+      "name": "pData"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
   "0x005230f0": {
    "name": "CUtil_005230f0",
    "source": "pdb_ret | [批次3 2026-12-01 拆骨] 待证据（C）：体形 `5230f0 jmp 0x523100`，目标 `523100 mov eax,ds:0x5705f0; mov ds:0x17adb04,eax; ret` 是全局初始化/赋值，不是析构三段式；缺「该全局语义 + 调用点」证据，未改名。",

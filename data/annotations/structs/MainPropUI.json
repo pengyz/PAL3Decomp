@@ -242,6 +242,50 @@
   }
  },
  "methods": {
+    "0x00494880": {
+      "name": "UpdateGauge",
+      "name_note": "A: thiscall ret 4（1 栈参 nGaugeIndex）：if(nGaugeIndex>5 || this->[0x170]<0) return; gbBinkVideo::GetInstance(0x53df70)+AudioSetPosition(0x53e2e0)；5 路跳转表（this->[0x174] 0..5）：PtrArray::GetAt(ecx=0xc05f30,...) 取槽记录，更新全局 gauge 表 0xc046f4/0xc0470c/...（stride 0x580*nGaugeIndex），清 0xc043a0+stride 的 PtrArray（0x40be80），调 0x493290(this,nGaugeIndex)、0x494d70(this,nGaugeIndex,this->[0x174])、0x493420；尾部无 eax 赋值（void）。调用点 MainPropUI::OnMessage case 1008（MainPropUI.cpp:1329）。",
+      "source": "batch UI declared_undefined 2026-12-18: 原 between_std_methods sub_494880 归 MainPropUI 方法（cc + 跳转表粒度 + 全局表/字段访问 + OnMessage 调用点）；plan exclude 已删",
+      "evidence_level": "A",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "nGaugeIndex"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x004947e0": {
+      "name": "CheckSlotGauge",
+      "name_note": "A: thiscall ret 0xc，3 栈参（nSlotIndex, nGaugeIndex, bFlag）：if(nSlotIndex==this->m_listIndex@0x355fc) return 1; PtrArray::GetAt(ecx=0xc05f30,&local12,nSlotIndex)（返回 {a,b,ptr}）；if(local.ptr && byte[local.ptr+nGaugeIndex+0x266]>=1) return 1; sprintf(this+0x68,\"\\n      %s\",0xdd8c3c); UICaption::SetEnable(ecx=this+0x333fc, edi, 0)（0x4427c0）；if(bFlag) UIRoleSelect::SetByte(ecx=this+0x33234, 1)（0x4a1530）；return 0。调用点 MainPropUI::OnMessage case 1007/1008（MainPropUI.cpp:1263/1319）：true→LoadRoleSkillData / UpdateGauge，false→错误音。",
+      "source": "batch UI declared_undefined 2026-12-18: 原 between_std_methods sub_4947E0 归 MainPropUI 方法（cc/ret 0xc 三参 + m_listIndex/UICaption/UIRoleSelect 字段访问 + OnMessage 调用点）；plan exclude 已删",
+      "evidence_level": "A",
+      "sig_model": {
+        "return": "BOOL",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "nSlotIndex"
+          },
+          {
+            "type": "int",
+            "name": "nGaugeIndex"
+          },
+          {
+            "type": "unsigned char",
+            "name": "bFlag"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      }
+    },
   "0x00487650": {
    "_misattrib_evidence": "max_offset=205768>class_size=14952",
    "evidence_level": "unverified",

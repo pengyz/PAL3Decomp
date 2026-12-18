@@ -1,4 +1,61 @@
 {
+ "0x0051d6e0": {
+  "name": "UpdateFacePosCache",
+  "sig_model": {
+   "return": "CCBProtectWindow *",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  },
+  "source": "batch UI declared_undefined 2026-12-18: 原 free sub_51D6E0（decomp JSON 可用）补 functions.json 条目；0x51d6d0 thunk（RefreshFacePos）jmp 到本址",
+  "name_note": "A: 体 mov eax,ds:0x5705b0; mov ds:0x17ad59c,eax; ret（把全局 0x5705b0 拷贝到 0x17ad59c）；0x51d6d0 jmp 到本址且 CCBLineupWindow::RefreshFacePos 源码 return (CCBProtectWindow*)sub_51D6E0()；命名按“刷新面部位置缓存”语义（返回值透传调用点期望的指针缓存）。"
+ },
+ "0x0041c900": {
+  "name": "ComputeDirectionAngles",
+  "sig_model": {
+   "return": "void",
+   "cc": "stdcall",
+   "params": [
+    {
+     "type": "float",
+     "name": "fX1"
+    },
+    {
+     "type": "float",
+     "name": "fY1"
+    },
+    {
+     "type": "float",
+     "name": "fZ1"
+    },
+    {
+     "type": "float",
+     "name": "fX2"
+    },
+    {
+     "type": "float",
+     "name": "fY2"
+    },
+    {
+     "type": "float",
+     "name": "fZ2"
+    },
+    {
+     "type": "float *",
+     "name": "pfYaw"
+    },
+    {
+     "type": "float *",
+     "name": "pfPitch"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  },
+  "source": "batch UI declared_undefined 2026-12-18: 原 free_functions.h 误声明 void sub_41C900(CCCTData*,float,float)（来自误挂 decomp）；实为 stdcall 8 参方向角计算；plan 无 entry",
+  "name_note": "A: 体 stdcall ret 0x20（8 栈参，无 ecx 使用）：atan2(-(x2-x1),(z2-z1))→*pfYaw（z2>z1 时 +PI）；asin((y2-y1)/len(vec))→*pfPitch；常量 0x56aa30=PI，导入 0x56a534=sqrt / 0x554430=asin；5 处调用者（UpdateCCT 族 0x5067xx..0x508003）各 push 8 dword（两个 vec3 + 两个输出指针）。"
+ },
  "0x00401810": {
   "name": "ArraySort",
   "sig_model": {
@@ -1881,9 +1938,10 @@
  },
  "0x004e5410": {
   "name": "GetEditBoxText",
+  "name_note": "A: 体 cdecl(HWND) char*：call user32!GetDlgItemTextA(hWnd,0xd,0x17a94e4,250) 后 mov eax,0x17a94e4; ret（29B）；3 处调用点（0x4EAE4B/0x4EB053/0x4EB086）无 ecx 设置 ⇒ free cdecl。原 cc=null；Average.json 0x4e5410 误挂 Setsize（type exclude）已删。",
   "sig_model": {
    "return": "char *",
-   "cc": null,
+   "cc": "cdecl",
    "params": [
     {
      "type": "HWND",
@@ -1893,7 +1951,7 @@
    "varargs": false,
    "pending": false
   },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
+  "source": "batch UI declared_undefined 2026-12-18: 核实体为 free cdecl(HWND)；删除 Average 误挂并解除 plan COMPILER_PRODUCT exclude"
  },
  "0x004e5430": {
   "name": "EditBoxGetFloat",

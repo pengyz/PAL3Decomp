@@ -742,6 +742,24 @@
       "evidence_level": "B"
     }},
  "methods": {
+  "0x004ab6b0": {
+   "name": "Init",
+   "evidence_level": "A",
+   "name_note": "A: 0x4ab6b0 由 EquipUI::Init@0x4a4710 调用：ecx=[EquipUI+0x2afc8](0x4a4660-0x4a468c 处 operator new 后 call 0x4a6f10=SwordUI::SwordUI 存入该字段) 且 `push esi`(EquipUI*)；体构造/配置 SwordUI 各控件(0x4426b0×22 等)、按 GDB 角色数据填充 m_EquipData、UIScene::SetShow(this,0)，尾部 `mov [..],nVal` 存父指针。",
+   "source": "batch UI declared_undefined 2026-12-18: 原 free sub_4AB6B0 经 [EquipUI+0x2afc8]=SwordUI 归属，归 SwordUI 方法。",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "EquipUI *",
+      "name": "pParent"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
   "0x004aad90": {
    "name": "RenderSword",
    "evidence_level": "unverified",

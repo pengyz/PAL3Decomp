@@ -177,6 +177,19 @@
     }
   },
   "methods": {
+  "0x00484d20": {
+   "name": "InitTabScripts",
+   "evidence_level": "A",
+   "name_note": "A: 0x484d20 体按 g_bRoleFlag1/g_bRoleFlag2 条件 PalScript::OpenScript 打开 this+0x1540(脚本串 aUiGamemainuiCo_59)/+0x1884(aUiGamemainuiCo_60)/+0x2228(aUiGamemainuiCo_61)，随后对 9 个内嵌窗口(+0x164/+0x508/+0x852/+0x1196/+0x1540/+0x1884/+0x2228/+0x2572/+0x2916)调 SetUIWndEnabled 并返回最后一次结果；唯一调用点 StateUI::OnMessage@0x485e2b(case 1000 进入状态界面, ecx=esi StateUI)。",
+   "source": "batch UI declared_undefined 2026-12-18: 原 free sub_484D20 归 StateUI 方法。",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
     "0x0047f390": {
       "evidence_level": "unverified",
       "name": "LoadRoleList",

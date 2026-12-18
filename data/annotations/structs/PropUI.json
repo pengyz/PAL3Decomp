@@ -649,6 +649,24 @@
   }
  },
  "methods": {
+  "0x0046f390": {
+   "name": "SetItemDetailVisible",
+   "evidence_level": "A",
+   "name_note": "A: 0x46f390 体把字节参数 and 0xff 后对两个内嵌窗口 this+0x56cc 与 this+0x49cc 调 vtable[0](可见性开关)：`mov eax,[edi+0x56cc]; lea ecx,[edi+0x56cc]; push esi; call [eax]` / `[edi+0x49cc]` 同形；调用点 PropUI::OnMessage/UpdateCaptions 共5处(0x46f264/0x46fb49/0x46fd8d/0x470039/0x470957 附近，ecx=esi PropUI)，与 OnMessage case 0x207 里手工对 m_3DObj/m_OutFrameL 两窗口的可见性切换为同对象。",
+   "source": "batch UI declared_undefined 2026-12-18: 原 free sub_46F390 归 PropUI 方法。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "unsigned char",
+      "name": "bVisible"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
   "0x00452670": {
    "evidence_level": "unverified",
    "name": "Init",
