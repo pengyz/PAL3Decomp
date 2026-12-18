@@ -15,7 +15,7 @@ data/annotations/（标注=唯一真相源）
 
 日常入口：`python3 pipeline/cli.py loop`（五阶段全链）；门禁：`python3 pipeline/check_annotations.py`。
 
-## 当前读数（2026-11-27 09:50）
+## 当前读数（2026-11-27 09:50；⚠️ 历史快照，最新读数以 `python3 pipeline/cli.py status` 与 AGENTS.md 基线行为准）
 
 - 提交基线：`git log -1` = `140c59b5d210fe8c351eead4fbbc1615c4d95a9f`（2026-11-27 08:23:23 +0800）。R7 落位文件仍在工作树未提交，故 L1/洞面按「工作树实跑」口径读。
 - S2 编译单元 **159/230** ok（fail 71，总错误 **613**；`probe_census` 2026-11-27T08:13:32）。分母 230 = 229 + R4 拆分新增的 `ScreenEffectRingNode.cpp` 单元（ok）。
