@@ -1423,6 +1423,14 @@
   "source": "C2065:skip_to_int | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、 | [全局类型账 2026-10-16] int→**float**（A 级 opcode 证：访问点 0x4b487b 等 `flds 0x5d3c68` = x87 单精度浮点装载 ⇒ 型=float 铁证；原 retyping int 失败系型错 ✓）",
   "type": "float"
  },
+ "0x005d3c6c": {
+  "category": "const_data",
+  "name": "g_afParticleAlphaTable",
+  "name_note": "A: PE .data 0x5d3c6c 初值字节 00000043...=float 128.0f 起、16B 步长 12 项颜色表的 alpha 平面；RenderTarget::SetAlpha@0x004b48b0 指令 0x4b48ca `fld DWORD PTR [edx+0x5d3c6c]`（edx=16*(rand()%12)）并写入 m_nColor 高字节；同表 RGB 平面在 0x5d3c60/64/68（0x5d3c68 已注 g_afParticleColorTable）。",
+  "source": "batch C 2026-12-18: PE 直读 0x5d3c6c 初值 0x43000000 + SetAlpha 0x4b48ca 消费者；补条目以消 extern unk_5D3C6C（declared_undefined）。",
+  "evidence_level": "A",
+  "type": "float"
+ },
  "0x005d41b0": {
   "category": "game_state",
   "name": "g_nTextureDefault",
@@ -2675,6 +2683,14 @@
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 byte_A00319; BSS 零初始化域",
   "type": "char"
  },
+ "0x00a00320": {
+  "category": "game_state",
+  "name": "g_szEquipCtrlName",
+  "name_note": "A: free_functions.cpp:5204（0x4965ba 附近）以 &unk_A00320 作为控件创建的名字槽（模板路径 UI\\GameMainUI\\Equip\\Equip_Ctrl）；BSS（.data raw 止 0x60c000）；与邻符号 0xa00321(char[2])/0xa00319(char) 不重叠，大小=1 字节 char。",
+  "source": "batch C 2026-12-18: 补 globals 条目消 ?unk_A00320@@3HA；BSS 零初值、唯一用点 free_functions.cpp:5204（Equip_Ctrl 创建）。",
+  "evidence_level": "A",
+  "type": "char"
+ },
  "0x00a00321": {
   "category": "game_state",
   "name": "byte_A00321",
@@ -3301,6 +3317,22 @@
   "name": "dword_A00B08",
   "source": "phantom_auto | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）; [#711] current-decomp reads>=1 writes=0 (addr-arith checked)",
   "type": "const int"
+ },
+ "0x00a01b04": {
+  "category": "game_state",
+  "name": "g_szHockShopRawBtnNameA",
+  "name_note": "A: free_functions.cpp:9356（0x51e30a 附近）`(char*)&dword_A01B04` 与 :9374 `(char*)&dword_A01B04 + 1` 作 rawbtn 控件创建的名字槽；BSS 零初值，位于 0xa01b00 char[4] 之后、0xa01b0c 空档、0xa01b10 const int 之前。",
+  "source": "batch C 2026-12-18: 补 globals 条目消 ?dword_A01B04@@3HA；用点 free_functions.cpp:9356/9374（HockShop rawbtn 控件名）。",
+  "evidence_level": "A",
+  "type": "char[4]"
+ },
+ "0x00a01b08": {
+  "category": "game_state",
+  "name": "g_szHockShopRawBtnNameB",
+  "name_note": "A: free_functions.cpp:9392 `(char*)&dword_A01B08` 与 :9433 `(char*)&dword_A01B08 + 1` 作另一组 rawbtn 控件创建的名字槽；与 A 同形（0xa01b04 起始的另一 4 字节名槽），BSS 零初值。",
+  "source": "batch C 2026-12-18: 补 globals 条目消 ?dword_A01B08@@3HA；用点 free_functions.cpp:9392/9433（HockShop rawbtn 控件名）。",
+  "evidence_level": "A",
+  "type": "char[4]"
  },
  "0x00a01b10": {
   "category": "game_state",
