@@ -839,6 +839,14 @@ def analyze_item(item, unit, va_methods, func_map, class_info, globals_map, max_
     comp_ins = disasm(comp_ins_bytes) if comp_ins_bytes else []
     cats = collections.OrderedDict()
     evidence = []
+    first_cats = collections.OrderedDict()
+    first_evidence = []
+    first_off = item.get('first_diff')
+    if first_off is not None:
+        try:
+            first_off = int(first_off)
+        except (TypeError, ValueError):
+            first_off = None
 
     def record(cat, detail):
         if cat not in cats:
@@ -846,6 +854,24 @@ def analyze_item(item, unit, va_methods, func_map, class_info, globals_map, max_
         cats[cat] += 1
         if len(evidence) < 40:
             evidence.append({'category': cat, **detail})
+
+    def _covers_first(a, b):
+        if first_off is None or first_off < 0:
+            return False
+        for ins in (a, b):
+            if ins is not None and ins.get('addr', 0) <= first_off < ins.get('addr', 0) + ins.get('size', 0):
+                return True
+        return False
+
+    def note_first(a, b, classified):
+        # 仅第一个差异点所在指令对的归因，供按首差异统计（后续差异可能受前序影响）。
+        if first_off is None or first_cats or not _covers_first(a, b):
+            return
+        for cf in classified:
+            cat = cf['category']
+            first_cats[cat] = first_cats.get(cat, 0) + 1
+            if len(first_evidence) < 8:
+                first_evidence.append({'category': cat, **cf['detail']})
 
     # 输入窗口截断：orig_hex/comp_hex 只有前 256B，或 detail diffs 只保留前 64 项，
     # 或新契约的完整编译字节不完整且 COFF 兜底不可用。
@@ -886,7 +912,9 @@ def analyze_item(item, unit, va_methods, func_map, class_info, globals_map, max_
                 # equal shape/operands by key; still guard for byte-level diffs (e.g. opcode width)
                 for a, b in zip(orig_ins[i1:i2], comp_ins[j1:j2]):
                     if _overlaps(a, diffs) or _overlaps(b, diffs):
-                        for cf in classify_pair(a, b, diffs, meta, globals_map, reloc_offsets):
+                        cfs = classify_pair(a, b, diffs, meta, globals_map, reloc_offsets)
+                        note_first(a, b, cfs)
+                        for cf in cfs:
                             record(cf['category'], cf['detail'])
                 continue
             if tag == 'replace':
@@ -898,7 +926,9 @@ def analyze_item(item, unit, va_methods, func_map, class_info, globals_map, max_
             for a, b in pairs:
                 if not ((a is not None and _overlaps(a, diffs)) or (b is not None and _overlaps(b, diffs))):
                     continue
-                for cf in classify_pair(a, b, diffs, meta, globals_map, reloc_offsets):
+                cfs = classify_pair(a, b, diffs, meta, globals_map, reloc_offsets)
+                note_first(a, b, cfs)
+                for cf in cfs:
                     record(cf['category'], cf['detail'])
 
     # function-level ABI check (ret N) even if the ret instruction fell outside paired blocks
@@ -930,6 +960,21 @@ def analyze_item(item, unit, va_methods, func_map, class_info, globals_map, max_
         primary = max(ordered, key=lambda c: (cats[c],
                      -PRIO_ORDER.get(CATEGORIES.get(c, ('', 'low', False))[1], 2)))
     prio = CATEGORIES.get(primary, ('其他', 'low', False))[1]
+    if first_cats:
+        fstruct = [c for c in first_cats if c in STRUCTURAL_CATEGORIES]
+        if fstruct:
+            first_primary = min(fstruct, key=lambda c: (
+                PRIMARY_ORDER.get(c, 97), -first_cats[c], c))
+        else:
+            first_primary = min(first_cats, key=lambda c: (
+                PRIO_ORDER.get(CATEGORIES.get(c, ('', 'low', False))[1], 2),
+                -first_cats[c], c))
+    else:
+        first_primary = 'other'
+        if first_off is not None and not first_cats:
+            first_evidence.append({'category': 'other',
+                                   'offset': first_off,
+                                   'note': 'first diff has no classified instruction pair'})
     has_noise = any(c in NOISE_CATEGORIES for c in cats)
     candidates_clean = (bool(struct_cats) and not has_noise
                         and not skipped_large and not input_truncated
@@ -953,6 +998,10 @@ def analyze_item(item, unit, va_methods, func_map, class_info, globals_map, max_
         'annotation_kind': meta.get('annotation_kind'),
         'primary_category': primary,
         'categories': {c: cats[c] for c in sorted(cats)},
+        'first_diff_offset': first_off,
+        'first_diff_category': first_primary,
+        'first_diff_categories': {c: first_cats[c] for c in sorted(first_cats)},
+        'first_diff_evidence': first_evidence,
         'structural_candidate': candidates_clean,
         'candidate_tier': tier,
         'priority': prio,
@@ -986,6 +1035,8 @@ def analyze(detail_path, structs_dir, functions_path, globals_path, literal_pool
                                       max_insn=max_insn, max_candidate_diff=max_candidate_diff))
     stats = collections.Counter()
     primary_stats = collections.Counter()
+    first_stats = collections.Counter()
+    first_clean = collections.defaultdict(list)
     bucket = collections.defaultdict(list)
     by_category = collections.defaultdict(list)
     noisy_bucket = collections.defaultdict(list)
@@ -993,8 +1044,10 @@ def analyze(detail_path, structs_dir, functions_path, globals_path, literal_pool
         for c in it['categories']:
             stats[c] += 1
         primary_stats[it['primary_category']] += 1
+        first_stats[it['first_diff_category']] += 1
         if it['candidate_tier'] == 'clean':
             bucket[it['primary_category']].append(it)
+            first_clean[it['first_diff_category']].append(it)
             for c in it['categories']:
                 if c in STRUCTURAL_CATEGORIES:
                     by_category[c].append(it)
@@ -1014,6 +1067,8 @@ def analyze(detail_path, structs_dir, functions_path, globals_path, literal_pool
         'data_source_stats': dict(collections.Counter(x.get('data_source') for x in items)),
         'category_stats': dict(stats.most_common()),
         'primary_category_stats': dict(primary_stats.most_common()),
+        'first_diff_category_stats': dict(first_stats.most_common()),
+        'first_diff_clean_by_category': {k: len(v) for k, v in sorted(first_clean.items())},
         'categories': {k: {'label_zh': v[0], 'priority': v[1], 'candidate': v[2]}
                        for k, v in CATEGORIES.items()},
         'candidate_total': len(clean_items),
@@ -1036,6 +1091,9 @@ def print_summary(out):
     for c, n in out.get('category_stats', {}).items():
         cat = out['categories'].get(c, {})
         print('%-22s %-8s %s' % (c, n, cat.get('label_zh', '')))
+    print('\nfirst-diff attribution stats (all analyzed):')
+    for c, n in out.get('first_diff_category_stats', {}).items():
+        print('  %-22s %d' % (c, n))
     print('\nclean candidate by structural category:')
     for c, n in sorted(out.get('candidate_by_category', {}).items()):
         print('  %-20s %d' % (c, n))

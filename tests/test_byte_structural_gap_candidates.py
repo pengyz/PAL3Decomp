@@ -291,6 +291,23 @@ class TestByteStructuralGapCandidates(unittest.TestCase):
         r = bgc.analyze_item(e, 'u.cc', {}, {}, {}, {})
         self.assertTrue(r['window_truncated'])
         self.assertNotEqual(r['candidate_tier'], 'clean')
+    def test_first_diff_attribution_ignores_later_diffs(self):
+        # 第一个差异在偏移 3（field_offset），后续差异是 ret（param_count）；
+        # 首差异归因必须只取第一点。
+        orig = '898108010000c20400'
+        comp = '89810c010000c20000'
+        item = {
+            'name': 'X::F(int)', 'va': '0x00400000', 'size': 10, 'compiled_len': 10,
+            'orig_hex': orig, 'comp_hex': comp, 'diffs': [3, 9], 'n_diff': 2,
+            'first_diff': 3,
+        }
+        r = bgc.analyze_item(item, 'u.cc', {}, {}, {}, {})
+        self.assertEqual(r['first_diff_offset'], 3)
+        self.assertEqual(r['first_diff_category'], 'field_offset')
+        self.assertEqual(r['first_diff_categories'], {'field_offset': 1})
+        self.assertEqual(r['first_diff_evidence'][0]['category'], 'field_offset')
+        # 全量归因仍能看到后续 ret 差异
+        self.assertIn('param_count', r['categories'])
 
 
 if __name__ == '__main__':

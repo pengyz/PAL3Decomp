@@ -43,6 +43,19 @@ clean 候选 13 条（括号内为 primary）：
 | `field_width` | 1 | CCBStage::CreatePreview 0x4e05b0 |
 | `branch_signedness` | 1 | CEffect::SetRenderParam 0x4bb190 |
 
+首差异归因（`first_diff` / `first_diff_category`）：按「第一个差异点所在指令对」统计，
+避免后续差异受前序差异影响。当前 2815 条的首差异归因（all analyzed）：
+`extra_instr 943`、`missing_instr 526`、`constant_imm 485`、`instruction_flow 227`、
+`register_choice 166`、`other 141`、`operand_shape 76`、`call_boundary 68`、
+`branch_condition 57`、`field_offset 37`、`stack_frame 32`、`field_missing 27`、
+`field_width 18`、`encoding_order 4`、`param_count 4`、`branch_signedness 3`、`global_symbol 1`。
+clean 13 条的首差异分布：`field_missing 4`、`field_offset 4`、`param_count 2`、
+`branch_signedness 1`、`field_width 1`、`stack_frame 1`（ShowEffect 首差异 offset 10 是
+stack_frame，后续 offset 52/56 处的 ret 差才是 param_count；primary 仍按根因优先序取 param_count）。
+工具 item 同时输出 `first_diff_offset`、`first_diff_category`、`first_diff_categories`、
+`first_diff_evidence`（首差异指令对证据）、全量 `categories`/`evidence` 和 `diff_offsets`；
+逐函数详情由 `--out` JSON 的 `items[]` 提供，源字节/全部差异在 `data/status/s4_diff_detail.json`。
+
 clean 样本要点：
 
 - `0x421f20 GetFontColor`：`ret 4` vs `ret 0x20`。
