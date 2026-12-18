@@ -21,25 +21,25 @@
   "symbols": 4090,
   "matched": 3621,
   "unmatched": 739,
-  "match_L1": 582,
+  "match_L1": 583,
   "match_L1_semantic": 34,
-  "partial": 2792,
+  "partial": 2791,
   "oob": 1,
   "compile_skip": 2,
   "oob_text_end": 0,
   "oob_file_end": 1,
   "unresolved_synth": 246,
   "reloc_total": 39126,
-  "reloc_ok": 7204,
+  "reloc_ok": 7213,
   "reloc_mismatch": 0,
-  "reloc_unresolved": 31922,
+  "reloc_unresolved": 31913,
   "rsite_total": 39126,
-  "rsite_unaligned": 37955,
-  "l1_bytes": 22901,
-  "l1_hidden_reloc_bytes": 3286,
-  "l1_reloc_covered_bytes": 4684,
+  "rsite_unaligned": 37952,
+  "l1_bytes": 23007,
+  "l1_hidden_reloc_bytes": 3295,
+  "l1_reloc_covered_bytes": 4696,
   "rsite_ok": 339,
-  "rsite_class_ok": 758,
+  "rsite_class_ok": 761,
   "rsite_unresolved": 42,
   "rsite_unresolved_samples": [
    {
@@ -20989,7 +20989,7 @@
    "name": "gbBinkVideo::InitCPK(int,int)",
    "va": "0x0053c340",
    "status": "partial",
-   "match_pct": 36.3,
+   "match_pct": 58.7,
    "size": 223
   },
   {
@@ -20998,7 +20998,7 @@
    "name": "gbBinkVideo::CloseBinkVideo(void)",
    "va": "0x0053c420",
    "status": "partial",
-   "match_pct": 65.4,
+   "match_pct": 61.5,
    "size": 26
   },
   {
@@ -21025,7 +21025,7 @@
    "name": "gbBinkVideo::IsSceneReady(void)",
    "va": "0x0053c470",
    "status": "partial",
-   "match_pct": 24.2,
+   "match_pct": 23.2,
    "size": 190
   },
   {
@@ -21033,8 +21033,8 @@
    "symbol": "?CheckFieldReady@gbBinkVideo@@QAEHHHHHHH@Z",
    "name": "gbBinkVideo::CheckFieldReady(int,int,int,int,int,int)",
    "va": "0x0053c530",
-   "status": "partial",
-   "match_pct": 34.0,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 106
   },
   {
@@ -21376,7 +21376,7 @@
    "name": "gbBinkVideo::OpenBinkVideo(CScreenMode *,char const *,int,int,int)",
    "va": "0x005694f0",
    "status": "partial",
-   "match_pct": 25.9,
+   "match_pct": 20.9,
    "size": 220
   },
   {
@@ -33706,6 +33706,11 @@
    "gbBinkVideo::AudioUpdate(void)",
    5498000,
    71
+  ],
+  [
+   "gbBinkVideo::CheckFieldReady(int,int,int,int,int,int)",
+   5489968,
+   106
   ],
   [
    "gbBinkVideo::CreateDevice(int,int,int,int)",

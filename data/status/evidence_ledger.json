@@ -4222,5 +4222,279 @@
       "verdict": "resolved",
       "note": "worktree /tmp/pal3_wt_arch2 full loop (/tmp/arch2_loop.log): S2 236/236 · total errors 0 · L1 582 · matched 3621/4090; link 102 = crt 2 + declared_undefined 90 + engine 10; pytest 新门禁 15 passed; pal3/src 996 文件与主库权威树逐文件 md5 一致（启动前唯一差异 CCBStage.cpp 为 bootstrap 未 apply 的旧 decomp，主库同为 apply 后版本）；commit 将引用本 id"
     }
+  },
+  {
+    "id": "ev_0262",
+    "subject": "batch-link-imp binkw32 import library",
+    "claim": "binkw32.dll export table has 81 exports with decorated names `_BinkOpen@8` etc; x86 .def must list undecorated `BinkOpen@8` (LINK adds the leading underscore), producing lib/binkw32.lib symbols `_BinkOpen@8` / `__imp__BinkOpen@8`. The first def with `_Name@N` produced `__BinkOpen@8` / `__imp___BinkOpen@8`, leaving 10 __imp__Bink* unresolved; stripping the def underscore fixed them (link unresolved 91->81, engine_sdk_boundary 10->0).",
+    "evidence_refs": [
+      "/tmp/pal3_wt_link_imp/lib/binkw32.def:1-83",
+      "/tmp/pal3_wt_link_imp/lib/binkw32.lib (19458B; strings show __imp__BinkOpen@8)",
+      "objdump -p /home/peng/.steam/debian-installation/steamapps/common/PAL3/binkw32.dll (81 exports)",
+      "bash tools/wine_lib.sh /nologo /machine:x86 /def:/tmp/pal3_wt_link_imp/lib/binkw32.def /out:/tmp/pal3_wt_link_imp/lib/binkw32.lib"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "batch-link-imp merged e34d287cd; 主库权威 loop40: S2 236/236 · errors 0 · L1 583 · link 81 (crt 2 + declared_undefined 79 + engine_sdk_boundary 0); reviewer-linkimp 通过; /tmp/main_loop40.log"
+    }
+  },
+  {
+    "id": "ev_0263",
+    "subject": "batch-link-imp Bink stdcall declarations",
+    "claim": "include/pal3/ida_defs.h replaces cdecl Bink prototypes with __declspec(dllimport) __stdcall prototypes: `__imp__BinkOpen@8`, `__imp__BinkClose@4`, `__imp__BinkWait@4`, `__imp__BinkNextFrame@4`, `__imp__BinkDoFrame@4`, `__imp__BinkCopyToBuffer@28`, `__imp__BinkOpenMiles@4`, `__imp__BinkOpenDirectSound@4`, `__imp__BinkSetSoundSystem@8`, `__imp__BinkSetVolume@8`. BinkSetVolume uses (int,int) because original OpenBinkVideo at 0x56957f-0x569595 converts float to int via _ftol and pushes two dwords. Smoke object /tmp/imp_test.obj shows exact symbols; CheckFieldReady became L1 100% (gbBinkVideo match_L1 34->100, total L1 582->583).",
+    "evidence_refs": [
+      "include/pal3/ida_defs.h:233-260",
+      "pal3/src/Misc/gbBinkVideo.cpp:1379-1493,2603,2620,2628",
+      "original/PAL3.exe disasm 0x5694f0-0x5695a0",
+      "/tmp/wt_link_imp_loop.log (L1 583)"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "batch-link-imp merged e34d287cd; 主库权威 loop40: S2 236/236 · errors 0 · L1 583 · link 81 (crt 2 + declared_undefined 79 + engine_sdk_boundary 0); reviewer-linkimp 通过; /tmp/main_loop40.log"
+    }
+  },
+  {
+    "id": "ev_0264",
+    "subject": "batch-link-imp DirectInput8Create import",
+    "claim": "Original PAL3.exe imports DirectInput8Create;_DirectInput8Create@20. dinput.h:2685 declares REFIID (=const IID&) under C++, while GRPinput.cpp passes &riidltf, so the SDK overload did not match and codegen emitted C++ varargs `?DirectInput8Create@@YAHZZ`. ida_defs.h renames the SDK declaration while including dinput.h and declares pointer-form `extern \"C\" __declspec(dllimport) HRESULT WINAPI DirectInput8Create(HINSTANCE,DWORD,const IID*,LPVOID*,LPUNKNOWN)`; emit_cpp skips generating a game-side forward decl for the name. Generated GRPinput.o now references __imp__DirectInput8Create@20.",
+    "evidence_refs": [
+      "include/pal3/ida_defs.h:37-45,250-255",
+      "pipeline/gen/stages/emit_cpp.py:393,417",
+      "pal3/src/GameBase/GRPinput.cpp:29",
+      "tools/vc6/Include/dinput.h:2685",
+      "tools/vc6/Include/WTYPES.H:583"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "batch-link-imp merged e34d287cd; 主库权威 loop40: S2 236/236 · errors 0 · L1 583 · link 81 (crt 2 + declared_undefined 79 + engine_sdk_boundary 0); reviewer-linkimp 通过; /tmp/main_loop40.log"
+    }
+  },
+  {
+    "id": "ev_0265",
+    "subject": "batch-link-imp gbLightObj::Init nested LIGHT_TYPE",
+    "claim": "Original PAL3.exe import and gbengine.dll export is `?Init@gbLightObj@@QAEXW4LIGHT_TYPE@1@@Z` (nested enum). Restored global->nested LIGHT_TYPE in gbSceneGraph.h with global LIGHT_POINT/SPOT/DIRECTIONAL aliases and `#define LIGHT_TYPE gbLightObj::LIGHT_TYPE` for existing decomp spellings `(enum LIGHT_TYPE)0`/LIGHT_SPOT. Object now references __imp__?Init@gbLightObj@@QAEXW4LIGHT_TYPE@1@@Z; gbengine gbLightObj.cpp compiles with /DGBENGINE_EXPORTS.",
+    "evidence_refs": [
+      "include/gbengine/gbSceneGraph.h:83-133",
+      "modules/gbengine/src/gbLightObj.cpp:11,123",
+      "original/PAL3.exe import table",
+      "/tmp/imp_test.obj strings"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "batch-link-imp merged e34d287cd; 主库权威 loop40: S2 236/236 · errors 0 · L1 583 · link 81 (crt 2 + declared_undefined 79 + engine_sdk_boundary 0); reviewer-linkimp 通过; /tmp/main_loop40.log"
+    }
+  },
+  {
+    "id": "ev_0266",
+    "subject": "batch-link-imp gbGfxManager const-ref getters",
+    "claim": "Original imports/exports are `?GetWorldMatrix@gbGfxManager@@QAEABUgbMatrix4@@XZ` / `?GetViewMatrix@gbGfxManager@@QAEABUgbMatrix4@@XZ`; header restored const gbMatrix4& from T145 pointer return. Generated call sites `qmemcpy(v89, (((gbGfxManager *)gfxMgr))->gbGfxManager::GetWorldMatrix(), ...)` are rewritten by stage5_fixup to `qmemcpy(v89, &(...), ...)` so the ref-return ABI is preserved and memcpy receives an address. Generated RenderTarget.cpp:1735/1743 verified with both forms; object references the two real QAEAB imports.",
+    "evidence_refs": [
+      "include/gbengine/gbGfxManager.h:194-202",
+      "modules/gbengine/src/gbGfxManager.cpp:332,341",
+      "pipeline/gen/stages/stage5_fixup.py:5603-5626",
+      "pal3/src/Render/RenderTarget.cpp:1735,1743",
+      "original/PAL3.exe import table"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "batch-link-imp merged e34d287cd; 主库权威 loop40: S2 236/236 · errors 0 · L1 583 · link 81 (crt 2 + declared_undefined 79 + engine_sdk_boundary 0); reviewer-linkimp 通过; /tmp/main_loop40.log"
+    }
+  },
+  {
+    "id": "ev_0267",
+    "subject": "batch-link-imp gbColorQuad per-member GBAPI",
+    "claim": "gbColorQuad class-level GBAPI dllimport made the inline `gbColorQuad(unsigned long)` cast emit `__imp_??0gbColorQuad@@QAE@K@Z`, not exported by gbengine.dll (def has only @AAU0@@Z/@EEE@Z/@EEEE@@Z/@XZ). Moved GBAPI per-member onto the 4 DLL ctors, copy assignment and static ColorQuadFmt; inline ulong ctor/assign/conversion now compile locally. UIFrameWnd.cpp object has local COMDAT `??0gbColorQuad@@QAE@K@Z` and no __imp reference; ColorQuadFmt still references __imp_?ColorQuadFmt@gbColorQuad@@2HA (IAT 0x0056A558).",
+    "evidence_refs": [
+      "include/gbengine/gbengine_types.h:70-93",
+      "modules/gbengine/gbengine.def:38-41,198,341",
+      "pal3/src/Misc/UIFrameWnd.cpp:273,280",
+      "/tmp/pal3_probe_4ab653ea/s2_7bd3d15527.obj strings"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "batch-link-imp merged e34d287cd; 主库权威 loop40: S2 236/236 · errors 0 · L1 583 · link 81 (crt 2 + declared_undefined 79 + engine_sdk_boundary 0); reviewer-linkimp 通过; /tmp/main_loop40.log"
+    }
+  },
+  {
+    "id": "ev_0268",
+    "subject": "batch-link-imp Reg/D3DX import libs",
+    "claim": "Original PAL3.exe imports ADVAPI32.DLL RegCloseKey/RegOpenKeyExA/RegSetValueExA/RegCreateKeyExA/RegQueryValueExA and calls D3DXVec3Normalize from d3dx9.lib. pipeline/link_probe.py adds REPO/lib to LIB_DIRS and advapi32.lib/dinput8.lib/d3dx9.lib/binkw32.lib to PLATFORM_LIBS; pal3/CMakeLists.txt adds link_directories(lib) before add_executable and the same libs. After link probe all Reg*/D3DX/DirectInput/gbLightObj/gbColorQuad/gbGfxManager symbols are absent from link_census.",
+    "evidence_refs": [
+      "pipeline/link_probe.py:46-64",
+      "pal3/CMakeLists.txt:6-24",
+      "pal3/src/free_functions.h:324",
+      "pal3/src/Misc/sg_emission_control.cpp:529",
+      "data/status/link_census.json (81 unresolved, no engine_sdk_boundary symbols)"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "batch-link-imp merged e34d287cd; 主库权威 loop40: S2 236/236 · errors 0 · L1 583 · link 81 (crt 2 + declared_undefined 79 + engine_sdk_boundary 0); reviewer-linkimp 通过; /tmp/main_loop40.log"
+    }
+  },
+  {
+    "id": "ev_0269",
+    "subject": "batch-link-imp branch loop result",
+    "claim": "Worktree /tmp/pal3_wt_link_imp branch batch-link-imp (commit bb9c99bfa) full loop with PROBE_WORKERS=1 PROBE_TIMEOUT=180 and --expect-l1 583 passed: apply rc0 69.5s, export rc0 156.4s, codegen rc0 533.6s, probe rc0 475.3s, match rc0 105.6s; S2 236/236, errors 0, matched 3621/4090, L1 583 (baseline 582, +1 from gbBinkVideo::CheckFieldReady becoming match_L1 100%; CloseBinkVideo 65.4->61.5, IsSceneReady 24.2->23.2, OpenBinkVideo 25.9->20.9 partial, InitCPK 36.3->58.7 partial), link buckets crt_boundary 2, unit_not_linked 0, declared_undefined 79, signature_mismatch 0, engine_sdk_boundary 0 = 81 (baseline link 102: engine 10->0, declared 90->79). check 0 new errors PASS; pytest test_linkimp_refget.py 3 passed. Branch reading is candidate; main authoritative loop pending.",
+    "evidence_refs": [
+      "/tmp/wt_link_imp_loop2.log:6-42",
+      "/tmp/wt_link_imp_loop.log:13-43",
+      "/tmp/wt_link_imp_linkprobe.log",
+      "data/status/link_census.json (generated_at 2026-12-18, unresolved 81)",
+      "data/status/link_unresolved_buckets.json (crt 2/declared 79/engine 0)",
+      "tests/test_linkimp_refget.py"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "batch-link-imp merged e34d287cd; 主库权威 loop40: S2 236/236 · errors 0 · L1 583 · link 81 (crt 2 + declared_undefined 79 + engine_sdk_boundary 0); reviewer-linkimp 通过; /tmp/main_loop40.log"
+    }
+  },
+  {
+    "id": "ev_0270",
+    "subject": "0x004792d0,0x00452550,0x0056b7d4,0x0056b1b8,0x00de44a4,0x00dc25bc",
+    "claim": "0x4792d0/0x452550 are global static initializers (not accessors): bodies a1 d4 b7 56 00 a3 a4 44 de 00 c3 (12.0f->0xde44a4) and a1 b8 b1 56 00 a3 bc 25 dc 00 c3 (12.0f->0xdc25bc); preceding thunks 0x4792c0/0x452540 jmp them and sit in .data C-init tables 0x580414/0x580380 traversed by 0x5569b2->_initterm 0x556a9a; renamed InitGlobal_DE44A4/InitGlobal_DC25BC and removed declaration_only excludes.",
+    "evidence_refs": [
+      "original/PAL3.exe raw @0x4792d0,0x4792c0,0x452550,0x452540,0x580380,0x580414,0x56b7d4,0x56b1b8",
+      "pipeline/ida/export_full.py O3 functions.json recovery",
+      "data/annotations/functions.json#0x004792d0,#0x00452550"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-18",
+    "resolved": null
+  },
+  {
+    "id": "ev_0271",
+    "subject": "0x00dd8c3c,0x00de6f74,0x005d41c0",
+    "claim": "0xdd8c3c is BSS char[256] read only as %s by MainPropUI::CheckSlotGauge 0x49483a (sprintf %s against this+0x68) -> g_szGaugeCaption; 0xde6f74 is BSS byte bit0 init flag for gbChain1DNode singleton 0xde6f70, tested/set only in GetChain1DNodeInstance 0x4b7222/0x4b7237 -> g_bChain1DNodeInitialized; 0x5d41c0 .rdata 4 bytes \"csf\\0\" compared by sg_customshape::load_fromBinFile strcmp @0x4b838e -> g_szCustomShapeMagic.",
+    "evidence_refs": [
+      "original/PAL3.exe raw @0xdd8c3c,0xde6f74,0x5d41c0,0x49483a,0x4b7222,0x4b7237,0x4b838e",
+      "data/annotations/globals.json",
+      "asm/pal3/decomp/MainPropUI_CheckSlotGaugeint_int_uchar_004947e0.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-18",
+    "resolved": null
+  },
+  {
+    "id": "ev_0272",
+    "subject": "0x00401880,0x004018b0",
+    "claim": "0x401880 (zeros m_texarray count/id/m_pos, returns this) and 0x4018b0 (sets m_effect=NewRenderEffect(\"gfxscript\\\\sprite.gbf\"), m_id=arg0, m_pos=arg1[3 dwords], loads up to 16 textures \"object\\\\BB%02d_%02d.tga\" into m_texarray and stores count at +0x40) are BillBoardFace methods; caller Scene::InitFromRoleSystem @0x41fb77/0x41fb90 allocates 0x5C object (BillBoardFace size 92) and matches fields +0x40/+0x44/+0x48/+0x4c..+0x58; annotated BillBoardFace::Init / BillBoardFace::Load and removed crt_init external exclusions.",
+    "evidence_refs": [
+      "original/PAL3.exe raw @0x401880,0x4018b0,0x41fb50..0x41fb90",
+      "data/annotations/structs/BillBoardFace.json",
+      "data/annotations/structs/Scene.json#0x0041fa90"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-18",
+    "resolved": null
+  },
+  {
+    "id": "ev_0273",
+    "subject": "0x0041fe30,0x0041fa70",
+    "claim": "0x41fe30 is a Scene method using this fields +0x84 m_geomnode, +0x88 m_lights, +0x784e4 m_aSceneRuntimeState, +0x78650 m_pNoteMapVisNode, +0x64; it loads \"scene\\\\\"+arg1 via OpenSceneFile 0x401df0 and formats \"%s\\\\%s.nav/.pol/.cvd/.lgt\" via sprintf; annotated Scene::LoadSceneResources and removed between_std_methods exclusion. Its callback argument 0x41fa70 computes 8.0? (0.8f*cur/total) into 0xc12b1c and tail-jumps PAL3::LoadingTimerCallback 0x41f9f0; annotated LoadingProgressCallback and removed its exclusion.",
+    "evidence_refs": [
+      "original/PAL3.exe raw @0x41fe30,0x41fa70,0x41f9f0,0x58b768..0x58b7cc,0x56aacc",
+      "data/annotations/structs/Scene.json#0x0041fe30",
+      "data/annotations/functions.json#0x0041fa70"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-18",
+    "resolved": null
+  },
+  {
+    "id": "ev_0274",
+    "subject": "0x004a8770",
+    "claim": "0x4a8770 decomp signature int __thiscall(CCCTData*) is wrong type: unique caller SwordUI::Init 0x4ab6b0 has prologue mov ebp,ecx and calls with ecx=ebp=SwordUI*; function accesses SwordUI members (m_ListFrame region 0x5e3f0 etc, size 402824 vs CCCTData 430000), creates/configures UI list/buttons via UIPushButton::CreateFromTemplate/UIListBox/CCBUICtrl/UIScene::SetShow/UICaption; no unresolved sub_ callees; annotated SwordUI::InitControls (int thiscall).",
+    "evidence_refs": [
+      "asm/pal3/decomp/sub_4A8770_004a8770.json",
+      "asm/pal3/decomp/SwordUI_InitEquipUI_004ab6b0.json",
+      "original/PAL3.exe raw @0x4ac7bf,0x4ab6b8",
+      "data/annotations/structs/SwordUI.json#0x004a8770"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-18",
+    "resolved": null
+  },
+  {
+    "id": "ev_0275",
+    "subject": "0x004c5aa0,0x004c5b30",
+    "claim": "0x4c5b30 takes effect index, loads entry id [entry+8] and calls 0x4c5aa0; 0x4c5aa0 scans count [this+0x114] / pointer table [this+0x118], compares entry+8 to id, calls 0x4c6170 on entry then virtual [vtable+0xc] and deleting dtor, decrements count and compacts table; both this=CEffectSystem (called from CEffectSystem::DestroyAllEffects 0x4c5910 and FindEffectIndex 0x4c5940), annotated DestroyEffectByIndex/DestroyEffectByID and removed between_std_methods excludes.",
+    "evidence_refs": [
+      "original/PAL3.exe raw @0x4c5aa0,0x4c5b30,0x4c5910,0x4c5940",
+      "data/annotations/structs/CEffectSystem.json",
+      "asm/pal3/decomp/CEffectSystem_DestroyAllEffects_004c5910.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-18",
+    "resolved": null
+  },
+  {
+    "id": "ev_0276",
+    "subject": "0x004b7080,0x004b8250,0x004b85f0,0x004b8630,0x004b8770,0x004b8820,0x004b8830,0x004b91e0,0x004b92f0,0x004b9330,0x004b94a0,0x004b96e0,0x004b9920,0x004b9b80,0x004b9e10,0x004b9ea0,0x004b9fa0,0x004ba0b0,0x004babc0",
+    "claim": "Attribution/signature fixes: 0x4b7080 writes vtable 0x56f3b8 (gbChain1DNode ctor) called only by GetChain1DNodeInstance 0x4b7220; 0x4b85f0/0x4b8630 sg_particle Init/Reset (called on 4 particles in sg_particle_scene ctor/reinit_scene); 0x4b8770 sg_emitter Reset; 0x4b8820/0x4b8830 sg_emission_control Init/Reset (4 controls in scene ctor/reinit); 0x4b9ea0/0x4b9fa0/0x4ba0b0/0x4babc0 are sg_emission_control SpawnParticle/UpdateParticle/SpawnParticles/CalcEmissionCount (index/offset params and this+0x904c/0x9054 etc); cascades 0x4b91e0/4b92f0/4b9330/4b94a0/4b96e0/4b9920/4b9b80/4b9e10 are sg_emission_control per-slot update methods; 0x4ba800 Emit ABI is ret 8 (2 stack params) so its method sig_model fixed to (int nIndex, D3DXVECTOR3 *pOffset); 0x4b8250 is free rand%1000<float bool helper RandChance (cdecl float). All between_std_methods excludes removed.",
+    "evidence_refs": [
+      "original/PAL3.exe raw @0x4b7080,0x4b85f0,0x4b8630,0x4b8770,0x4b8820,0x4b8830,0x4b91e0..0x4babc0",
+      "data/annotations/structs/gbChain1DNode.json",
+      "data/annotations/structs/sg_particle.json",
+      "data/annotations/structs/sg_emitter.json",
+      "data/annotations/structs/sg_emission_control.json",
+      "data/annotations/functions.json#0x004b8250"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-18",
+    "resolved": null
+  },
+  {
+    "id": "ev_0277",
+    "subject": "0x00542e39",
+    "claim": "0x542e39 is PSGP dispatch slot#2 thunk (ff 25 b0 90 60 00 jmp [0x6090b0]; default impl 0x542e3f = 4-float matrix*vector transform returning out ptr, ret 0xc); matches D3DXVec4Transform prototype in tools/vc6/Include/d3dx9math.h; added functions.json name D3DXVec4Transform (return D3DXVECTOR4*, stdcall, 3 params) and updated external_exclusions provenance to functions.json#0x00542e39 (declaration_only/lib_relink_ok), mirroring D3DXVec3Normalize 0x542533.",
+    "evidence_refs": [
+      "original/PAL3.exe raw @0x542e39,0x542e3f,0x6090b0",
+      "data/annotations/system_lib_statics.json",
+      "tools/vc6/Include/d3dx9math.h:868",
+      "data/annotations/functions.json#0x00542e39"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-18",
+    "resolved": null
   }
 ]

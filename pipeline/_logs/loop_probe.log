@@ -1,4 +1,4 @@
-S1 headers: 739/760 ok  (266s)
+S1 headers: 739/760 ok  (283s)
   FAIL pal3/src/Misc/DICOLORSET.h               C2371: 'DICOLORSET' : redefinition; different basic types
   FAIL pal3/src/Misc/DIDEVCAPS.h                C2011: 'DIDEVCAPS' : 'struct' type redefinition
   FAIL pal3/src/Misc/DIDEVICEINSTANCEA.h        C2011: 'DIDEVICEINSTANCEA' : 'struct' type redefinition
@@ -20,25 +20,22 @@ S1 headers: 739/760 ok  (266s)
   FAIL pal3/src/Misc/lconv.h                    C2011: 'lconv' : 'struct' type redefinition
   FAIL pal3/src/Misc/tagEffClass.h              C2440: '=' : cannot convert from 'int' to 'char [4]'
   FAIL pal3/src/Misc/unchar.h                   C2371: 'unchar' : redefinition; different basic types
-S2 cpp: 236/236 ok | own-fail 0 | imported-only 0  (96s)
+S2 cpp: 236/236 ok | own-fail 0 | imported-only 0  (102s)
 Top root-cause headers (files blocked):
 report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
-[#772] match_objs LRU 删除 16faaa191b6de8bd
-[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/fc6c68ba4bca0146/manifest.json (975 units)
+[#772] match_objs LRU 删除 603b443ba3140ace
+[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/2555eaf39c5f0540/manifest.json (975 units)
 S2-passing units to link: 236
 compiled 236/236 objs (0 skipped)
 linking 236 objs ...
 
 === link census ===
-linker errors by code: {'LNK2001': 158, 'LNK2005': 2, 'LNK1120': 1}
-unresolved external symbols: 102 (referenced by 158 sites)
+linker errors by code: {'LNK2001': 131, 'LNK2005': 2, 'LNK1120': 1}
+unresolved external symbols: 81 (referenced by 131 sites)
    32x  ?_TI1_AV_Exception__@@3U_s__ThrowInfo@@A
     9x  ?sub_43DFC0@@YAPAVUIListBox@@PAV1@@Z
     6x  unresolved external symbol _NtCurrentTeb
-    5x  (__imp_?Init@gbLightObj@@QAEXW4LIGHT_TYPE@@@Z)
     5x  ?sub_43E120@@YAXPAVUIListBox@@@Z
-    2x  unresolved external symbol __imp__RegCloseKey@4
-    2x  unresolved external symbol __imp__RegOpenKeyExA@20
     2x  ?sub_4204B0@@YAHZZ
     2x  ?PalScript_Cleanup@@YAHZZ
     1x  ?UpdateCamera@CCBStage@@QAEXH@Z
@@ -47,6 +44,9 @@ unresolved external symbols: 102 (referenced by 158 sites)
     1x  ?accessor_004792D0@@YAHXZ
     1x  ?sub_4C55F0@@YAHZZ
     1x  ?sub_4CB130@@YAHZZ
+    1x  ?InitEffClass@CEffMgr@@QAEHXZ
+    1x  ?sub_4D3010@@YAHZZ
+    1x  ?sub_4D36C0@@YAHZZ
 duplicate definitions: 0 symbols
 import-lib overrides (gbengine.dll, not ODR): 2 symbols
   [lib] ??1gbLightObj@@UAE@XZ
@@ -56,9 +56,9 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
 ================================================================================
 编译回归检测报告
 ================================================================================
-基线: 20261218_171834
-基线时间: 2026-12-18T17:18:34.508042
-检测时间: 2026-12-18T17:26:22.933299
+基线: 20261218_181714
+基线时间: 2026-12-18T18:17:14.009877
+检测时间: 2026-12-18T18:25:32.175872
 
 📊 摘要:
   总文件数: 996
@@ -69,7 +69,7 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
   持续失败: 21
 
 ✅ 未检测到回归。
-✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261218_172622.json
+✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261218_182532.json
    总文件数: 996
    成功: 975
    失败: 21
@@ -77,7 +77,7 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
 [Link] link-layer probe (LNK census, ratchet gate)...
 
 [Link] unresolved 五桶分类 (tools/link_unresolved_classify.py)...
-[Link] buckets: crt_boundary 2 | unit_not_linked 0 | declared_undefined 90 | signature_mismatch 0 | engine_sdk_boundary 10 = 102
+[Link] buckets: crt_boundary 2 | unit_not_linked 0 | declared_undefined 79 | signature_mismatch 0 | engine_sdk_boundary 0 = 81
 [Link] 真缺口（声明未定义）前 10 条：
         -        sub_43DFC0  (refs=9)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         -        sub_43E120  (refs=5)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
