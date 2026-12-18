@@ -3062,38 +3062,6 @@
   },
   "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
  },
- "0x004ba230": {
-  "name": "_todo_004BA230",
-  "name_note": "保留：体 mov edx,[ecx+0x9050] 起步，1 调用点；疑似 UIScenePanel 成员，归属未证。",
-  "source_note": "[五面证据] ①调用者=sub_4BA150+18（该调用者未反编译）②被调用者=sub_4B9E50（asm 尾 `jmp sub_4B9E50` 尾调；已核 sub_4B9E50 亦为 `retn` = 0 个栈参，与本函数 0 参一致）③成员访问=m_nRoleState0(+0x58=88，存 float 差值)、m_nCachedA(+0x4C=76，比较阈值)（2 命中 0 未解析）④类归属=**存疑**：`this+0x9050`(36944) 取指针、`this+0x9020`(36896) 写 0 ⇒ 对象远大于 Actor 的 binary_size 820 ⇒ 型别/归属不可信 ⑤交互模式=`p[0x9C] - p[0xA0]` 差值写入 `this+0x58`、与 `this+0x4C` 阈值比较、`p[0xA4]` 非零则尾调 sub_4B9E50 否则清 `this+0x9020`。返回值=void。⚠️ 签名修正（A 级）：asm `retn`（无操作数）⇒ **0 个栈参**，原签名 a2..a6 五参全为**幽灵参**（Hex-Rays 由尾调 sub_4B9E50 反推，但该函数同样 0 参），已删除。语义（阈值判定 + 分支派发）不足以 ≥60 ⇒ 按铁律冻结。 | [evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
-  "evidence_level": "B",
-  "sig_model": {
-   "return": "void",
-   "cc": "thiscall",
-   "params": [],
-   "varargs": false,
-   "pending": false
-  },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
- },
- "0x004c5b50": {
-  "name": "_todo_004C5B50",
-    "name_note": "N28批次判定：保留 _todo_004C5B50。source 仅记 signature 退役回填；体形/调用点尚未取证，补 name_note 记待证据，不造语义名。",
-  "source_note": "[五面证据] ①调用者=sub_4C5940+9（该调用者未反编译；位于 CEffectSystem / CEffect 版块 0x4C58C0(PAL3::CreateRenderEffects) .. 0x4C5B90 之间）②被调用者=无 ③成员访问=m_pActor(+0x114=276，用作数组计数)、m_szTexture(+0x118=280，用作指针数组基)（2 命中 0 未解析）④类归属=**存疑**：函数体按 4B 步长线性扫描 `*(ptr+8) == nKey`，而 m_szTexture 在 Actor 表是 `char[28]` ⇒ 型别冲突；所在版块是 CEffectSystem 族（邻居 PAL3::CreateRenderEffects / CEffectSystem::Create）⑤交互模式=无字面量，纯线性查找（找到即 break）。返回值=**bool**（A 级 asm：未命中 `xor al,al` / 命中 `mov al,1`，两路均 `retn 4` ⇒ 1 个栈参）。⚠️ 原签名标 void 有误，已改 bool；原名 `_todo_004C5B50`。语义（按 id 在元素数组中查是否存在）可信，但类归属存疑 ⇒ 按铁律冻结（conf<60，不伪语义命名）。",
-  "sig_model": {
-   "return": "bool",
-   "cc": "thiscall",
-   "params": [
-    {
-     "type": "int",
-     "name": "nKey"
-    }
-   ],
-   "varargs": false,
-   "pending": false
-  },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
- },
  "0x00530f20": {
   "name": "IsWithinBoundRadius",
   "source_note": "[五面证据] ①调用者=Actor::UpdateFrame：`if ( Actor::GetBoundRadius(this) && this->m_bDirFlag ) { this->m_bStateFlag = 1; Actor::UpdateAnimState(this, 1); ... }` ⇒ 返回值被当**布尔门**使用 ②被调用者=sub_52FBD0（MiniGame2Scene::GetOBBox，取 p 的 OBBox）、gbOBBox::GetRadius、fabs ③成员访问=m_pRoleState(+0x308=776，作大对象指针 p)、m_fDistAccum(+0x290=656，作 float 参与差值)（2 命中 0 未解析）④类归属=Actor（2 命中 0 未解析）⑤交互模式=无路径/字面量。返回值=**bool**（A 级 asm：`fcomp` + `fnstsw ax; test ah,41h`，两路 `mov al,1` / `xor al,al` 后 `retn`，0 个栈参）。⚠️ 原名 `GetBoundRadius` 被证伪：函数不返回任何半径，返回的是 `gbOBBox::GetRadius(OBBox) > fabs(this->m_fDistAccum - p[0xE90])` 的**比较结果** ⇒ 改 `IsWithinBoundRadius`（判定自身是否落在包围半径内）。",
@@ -4292,6 +4260,67 @@
    "varargs": false,
    "pending": false
   }
- }
+ },
 
+ "0x004b7220": {
+  "name": "GetChain1DNodeInstance",
+  "name_source": "binary A 级 2026-12-18（反汇编体+调用点）",
+  "name_note": "0x4b7220 体（不读 ecx，无栈参，cdecl）：检查标志字节 0xde6f74；未初始化则置位、mov ecx,0xde6f70 调 0x4b7080（gbChain1DNode ctor，写 vtable 0x56f3b8）、注册 atexit 0x4b7260（jmp 0x4b70b0 complete dtor）；返回 &0xde6f70（gbChain1DNode 单例）。调用点 0x429bbb。",
+  "evidence_level": "A",
+  "source": "[batch-eff 2026-12-18] 0x004b7220 -> GetChain1DNodeInstance (functions.json)；原 plan exclude(between_std_methods)。",
+  "sig_model": {
+   "return": "gbChain1DNode *",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x004b8290": {
+  "name": "RandBool",
+  "name_source": "binary A 级 2026-12-18（反汇编体）",
+  "name_note": "0x4b8290 体（不读 ecx，无栈参，cdecl）：call 0x5541f8（rand）；对结果取模 2（0x80000001 符号修正序列）；neg/sbb/neg 归为 0/1 bool；ret。调用点 0x4b9ed2、0x4ba9ac。",
+  "evidence_level": "A",
+  "source": "[batch-eff 2026-12-18] 0x004b8290 -> RandBool (functions.json)；原 plan exclude(between_std_methods)。",
+  "sig_model": {
+   "return": "bool",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x004b70c0": {
+  "name": "CreateChainNode",
+  "name_source": "binary A 级 2026-12-18（反汇编体+调用点）",
+  "name_note": "0x4b70c0 反汇编体（ret 4；入口 mov ecx,[esp+4] 取唯一栈参 nType；函数体完全不读入参 ecx，仅 switch nType 0..4 调 operator new(0x55353b) 分配 0x60/0x58dc0/0x424/0xf8/0x74 字节并调 ctor 0x4bd830 RenderTargetNode / 0x4bee60 ScreenEffectRingNode / 0x4b7c30 ScreenEffectNode / 0x4b74a0 UI3DModelNode / 0x4b72e0 CEffGroupNode，返回新节点 eax）。调用点 0x429bba: push eax(atoi 结果); call 0x4b7220; mov ecx,eax; call 0x4b70c0（ecx=gbChain1DNode 单例但体不使用）。因体无 this 成员访问、且 gbChain1DNode 类声明在手工 SDK 头 include/gbengine/gbChain.h（非注解生成头，无法加方法），改归自由函数；stdcall(ret 4) 匹配 callee-clean 调用约定。",
+  "evidence_level": "A",
+  "source": "[batch-eff 2026-12-18] 0x004b70c0 -> CreateChainNode (functions.json)；原 plan exclude(between_std_methods)，体不使用 ecx。",
+  "sig_model": {
+   "return": "void *",
+   "cc": "stdcall",
+   "params": [
+    {
+     "type": "int",
+     "name": "nType"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x004b7260": {
+  "name": "CleanupChain1DNode",
+  "name_source": "binary A 级 2026-12-18（反汇编体+调用点）",
+  "name_note": "0x4b7260 反汇编 `b9 70 6f de 00 mov ecx,0xde6f70; e9 46 fe ff ff jmp 0x4b70b0`：无栈参无 ecx 入参，cdecl void()，把 gbChain1DNode 单例 (0xde6f70) 交给 complete dtor 0x4b70b0；唯一调用点是 0x4b7220 内 `push 0x4b7260; call atexit`（GetChain1DNodeInstance 已注册 atexit 0x4b7260）。原误标 Actor::CleanupStatic(int) thiscall 导致 atexit 函数指针 cast 编译失败（free_functions.cpp C2440）。",
+  "evidence_level": "A",
+  "source": "[batch-eff 2026-12-18] 0x004b7260 -> CleanupChain1DNode (functions.json)；从 Actor.json methods 迁出。",
+  "sig_model": {
+   "return": "void",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ }
 }

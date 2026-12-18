@@ -27,5 +27,44 @@
    "evidence_level": "unverified"
   }
  },
- "methods": {}
+ "methods": {
+  "0x004b8300": {
+   "name": "load_fromBinFile",
+   "name_source": "binary A 级 2026-12-18（反汇编体+PDB sg_customshape::load_fromBinFile）",
+   "name_note": "0x4b8300 体（ret 4，ecx=sg_customshape）：arg1=const char *_filename；经 0x56a53c（gbVFile 打开）打开文件、读 4 字节标记（0x5d41c0）并解析；失败返回 0；PDB sg_customshape::load_fromBinFile(const char **_filename)（687B）同名同形（load_fromIniFile 仅 13B 空 stub，不是本址）。调用点 0x4bb037（ecx=sg_emitter+0x7d0c = m_pCS）。",
+   "evidence_level": "A",
+   "source": "[batch-eff 2026-12-18] 0x004b8300 -> sg_customshape::load_fromBinFile；原 plan exclude(between_std_methods)。",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "char *",
+      "name": "_filename"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004b8570": {
+   "name": "get_vec",
+   "name_source": "binary A 级 2026-12-18（反汇编体+PDB sg_customshape::get_vec）",
+   "name_note": "0x4b8570 体（ret 4，ecx=sg_customshape）：arg1=D3DXVECTOR3 *_resvec；count=m_iVecnum@8，idx=rand()%count，src=intervec@0 + idx*12，拷 3 float 到 *arg；以 curmat@0xc 经 0x542e39（D3DXVec3TransformCoord 类）变换后写回 *arg。PDB sg_customshape::get_vec(D3DXVECTOR3 *_resvec)（157B）同形；调用点 0x4b9xxx/sg_emission_control.cpp:447。",
+   "evidence_level": "A",
+   "source": "[batch-eff 2026-12-18] 0x004b8570 -> sg_customshape::get_vec；原 plan exclude(between_std_methods)。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "D3DXVECTOR3 *",
+      "name": "_resvec"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  }
+ }
 }

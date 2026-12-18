@@ -39,5 +39,20 @@
    "evidence_level": "unverified"
   }
  },
- "methods": {}
+ "methods": {
+  "0x004d5a00": {
+   "name": "InitCrc32Table",
+   "name_source": "binary A 级 2026-12-18（反汇编体+PDB util::InitCrc32Table）",
+   "name_note": "0x4d5a00 体：ecx=util*；for i in 0..0xff: eax=i<<24; 8 次: eax<<=1, 若进位则 xor 0x4c11db7；存 [ecx+i*4]（util::Crc32Table@0x0）；ret（thiscall 无参无栈参）。PDB util::InitCrc32Table()（125B）同名同形；唯一调用点 0x4d58a0（CEffMgr::Reset 条目体实为 util 全局初始化，本批不动）。",
+   "evidence_level": "A",
+   "source": "[batch-eff 2026-12-18] 0x004d5a00 -> util::InitCrc32Table；原 plan exclude(between_std_methods)。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  }
+ }
 }

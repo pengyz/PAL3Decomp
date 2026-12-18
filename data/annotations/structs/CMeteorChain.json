@@ -144,6 +144,76 @@
    },
    "name_note": " | 链约束统一20261117→BOOL: UIWnd::Update体return v6==0计算值(BOOL)+override一致约束 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
    "sig_note": "2026-11-18 mangle硬真值全量定谳(Update): int(int,int,int,int,int *,int,int); 原注解2026-11-18 mangle硬真值定谳(HHHHPAHHH): int(i"
+  },
+  "0x004cd340": {
+   "name": "AddNewNode",
+   "name_source": "binary A 级 2026-12-18（反汇编体+PDB CMeteorChain::AddNewNode）",
+   "name_note": "0x4cd340 体（ret 8，ecx=CMeteorChain）：从空闲链 [ecx+0x18] 弹出节点（node+0x1c pLast / +0x20 pNext）挂到 [ecx+0x14]；node+0x18=1(bVisible)，+0xc=chain.m_fMaxLum(0x28)，+0x10=chain.m_fMaxWidth(0x30)，+0x14=arg2(float fCurTime)，从 arg1 拷 3 个 float 到 node+0/+4/+8。PDB CMeteorChain::AddNewNode(const gbVec3D *pVec, float fCurTime)（145B）同形。调用点 0x4cd03d（CEffMeteor::UpdateMeteor）。",
+   "evidence_level": "A",
+   "source": "[batch-eff 2026-12-18] 0x004cd340 -> CMeteorChain::AddNewNode；原 plan exclude(between_std_methods)。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "gbVec3D *",
+      "name": "pVec"
+     },
+     {
+      "type": "float",
+      "name": "fCurTime"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004cd3a0": {
+   "name": "ClearAllNode",
+   "name_source": "binary A 级 2026-12-18（反汇编体+PDB CMeteorChain::ClearAllNode）",
+   "name_note": "0x4cd3a0 体（无栈参，ecx=CMeteorChain）：遍历 [ecx+0x14] 首节点链（next=node+0x20），置 node+0x18=0（隐藏）、+0xc=0、+0x14=0、+0x10=0、+0..+8=0；ret。PDB CMeteorChain::ClearAllNode()（105B）同形。调用点 0x4cc5xx/0x4cc4c0（CEffMeteor::ProcCommonTask）遍历 m_pChain 调用。",
+   "evidence_level": "A",
+   "source": "[batch-eff 2026-12-18] 0x004cd3a0 -> CMeteorChain::ClearAllNode；原 plan exclude(between_std_methods)。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004cd3d0": {
+   "name": "Update",
+   "name_source": "binary A 级 2026-12-18（反汇编体+PDB CMeteorChain::Update）",
+   "name_note": "0x4cd3d0 体（ret 4，ecx=CMeteorChain）：保存 fCurTime 到 [ecx+0x1c]（旧值 +0x20），遍历节点链按 fLum/fWidth 衰减、过期节点 bVisible=0，写入顶点数据到 m_pGeomQuad@4；PDB CMeteorChain::Update(float fCurTime)（386B）同形。调用点 CEffMeteor.cpp 0x4cd0xx。注意 CMeteorChain.json 现有 0x4cd7e0 条目误标为 Update(int,int,int,int*,int,int)（体实为 CTaskTpl AddSubTask 形，不在本批），新条目参数单 float 与之构成重载。",
+   "evidence_level": "A",
+   "source": "[batch-eff 2026-12-18] 0x004cd3d0 -> CMeteorChain::Update；原 plan exclude(between_std_methods)。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "float",
+      "name": "fCurTime"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004cd500": {
+   "name": "Render",
+   "name_source": "binary A 级 2026-12-18（反汇编体+PDB CMeteorChain::Render）",
+   "name_note": "0x4cd500 体（ecx=CMeteorChain）：经 m_pEM@0 取 display/gbGfxManager 接口 vtable +0xc4 取 gbDynVertBuf，遍历节点链 [ecx+0x14] 用 m_pGeomQuad 与 m_pTextureArray 渲染；PDB CMeteorChain::Render()（714B）同形。调用点 CEffMeteor.cpp:513 sub_4CD500(&this->m_pChain[v3])。",
+   "evidence_level": "A",
+   "source": "[batch-eff 2026-12-18] 0x004cd500 -> CMeteorChain::Render；原 plan exclude(between_std_methods)。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
   }
  }
 }

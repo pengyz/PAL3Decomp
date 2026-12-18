@@ -102,10 +102,11 @@
       "name": "nullsub",
       "source": "| [vtable 合并批 2026-10-16 analyzer] 槽注册 A 级本体=nullsub-retN；表 0x0056F4B0 认领（ctor RenderTargetNode@0x4BD830+8 + GetMa）连带 | [vtable 合并批 2026-10-16 analyzer] 槽注册 A 级本体=nullsub-retN；表 0x0056F4B0 认领（ctor RenderTargetNode@0x4BD830+8 + GetMa）连带",
       "evidence_level": "A",
+      "name_note": "body 0x4b7f70 `c2 04 00` = ret 4 ⇒ thiscall 1 栈参（原 sig_model params=[] 与 ABI 矛盾；参考同形 0x4c5e70 CEffectSystem::nullsub ret 8/params(int,int)）；返回 int（eax 未设，按 PDB/IDIOM 返回型 int 保留，体为 `return result;`）。",
       "sig_model": {
         "return": "int",
         "cc": "thiscall",
-        "params": [],
+        "params": [{"type": "int", "name": "nVal"}],
         "varargs": false,
         "pending": false
       }

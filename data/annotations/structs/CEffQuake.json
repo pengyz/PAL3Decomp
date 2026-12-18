@@ -139,6 +139,25 @@
    "override_of": "0x004c0510",
    "flags_evidence": "同名+同归一签名(int)+基槽0x004c0510(CEffObj)注解签名匹配 2026-11-17 机械推导",
    "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+  },
+  "0x004d35e0": {
+   "name": "ProcCommonTask",
+   "name_source": "binary A 级 2026-12-18（反汇编体+PDB CEffQuake::ProcCommonTask）",
+   "name_note": "0x4d35e0 体（ret 4，thiscall (ulong dwParam)）：读 m_nCurTask@0x1c/m_pTask@0x18/m_nCurSubTask@0x20/m_fCurTime@0x10 取当前 subtask；将 subtask 参数（+0x18/+0x1c/+0x20 等 float）写入 this+4->+4->+0x14->+0x10 的摄像机震动偏移 +0x68ffc/+0x69000/+0x69004，置 subtask+0x41=1、完成时 +8=4。PDB CEffQuake::ProcCommonTask(ulong dwParam)（253B）同形。",
+   "evidence_level": "A",
+   "source": "[batch-eff 2026-12-18] 0x004d35e0 -> CEffQuake::ProcCommonTask；原 plan exclude(between_std_methods)；调用面 CEffQuake.cpp:151 作为函数指针传入 AddSubTask。",
+   "sig_model": {
+    "return": "unsigned long",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "unsigned long",
+      "name": "dwParam"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
   }
  },
  "vtables": [

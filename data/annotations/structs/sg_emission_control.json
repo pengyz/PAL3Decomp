@@ -141,6 +141,67 @@
    },
    "evidence_level": "chain_unified",
    "sig_note": "2026-11-18 mangle硬真值全量定谳(Update): int(int,int,int); 原注解无"
+  },
+  "0x004ba150": {
+   "name": "update_frame",
+   "name_source": "binary A 级 2026-12-18（反汇编体+PDB sg_emission_control::update_frame）",
+   "name_note": "0x4ba150 体（ret 8，ecx=econtrol）：arg1(float elapse_time) 写 this+0x48 并 fadd 到 this+0x4c(total_elatime)；call 0x4ba230、0x4b8890(Update)；若 elapsetime 达阈值则取 scene(@0x9054)->maxparticle@0x588fc，遍历 400 个 particle 槽（+0x60 stride 0x5c）以 arg2(D3DXVECTOR3 *_offset) 调 0x4b9ea0/0x4ba0b0/0x4b9fa0/0x4babc0。PDB sg_emission_control::update_frame(float elapse_time, D3DXVECTOR3 &_offset)（303B）同形。",
+   "evidence_level": "A",
+   "source": "[batch-eff 2026-12-18] 0x004ba150 -> sg_emission_control::update_frame；原 plan exclude(between_std_methods)；调用点 0x4bc870（ParticleEffect::UpdateParticles）。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "float",
+      "name": "elapse_time"
+     },
+     {
+      "type": "D3DXVECTOR3 *",
+      "name": "_offset"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004ba770": {
+   "name": "init_emicontrol",
+   "name_source": "binary A 级 2026-12-18（反汇编体+PDB sg_emission_control::init_emicontrol）",
+   "name_note": "0x4ba770 体（ret 8，ecx=econtrol）：arg1->pparticle@0x904c，arg2->pemitter@0x9050；清 elapsetime@0x48/total_elatime@0x4c；[0x9020]=1、[0x9024]=0；清 400 个 particle_array 槽（+0x60 stride 0x5c）；call 0x4b9e50(this)；最后 call 0x4ba150(this,0,&stackvec)。PDB sg_emission_control::init_emicontrol(sg_particle &par, sg_emitter &emi)（167B）同形。",
+   "evidence_level": "A",
+   "source": "[batch-eff 2026-12-18] 0x004ba770 -> sg_emission_control::init_emicontrol；原 plan exclude(between_std_methods)；调用点 0x4bd616（LoadTextures）。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "sg_particle *",
+      "name": "par"
+     },
+     {
+      "type": "sg_emitter *",
+      "name": "emi"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
   }
+ 
+,
+  "0x004ba230": {
+    "name": "emitter_cycleend",
+    "name_note": "sg_emission_control 方法：ecx=this；edx=pemitter([this+0x9050])，cyclelength([this+0x58])=pemitter->cyclelen_start(+0x9c)-cyclelen_end(+0xa0)；若 cyclelength < total_elatime([this+0x4c])（fcomp → test ah,1 即小于）则 cycle_loop([edx+0xa4])!=0 时尾跳 0x4b9e50（重置周期并 update_frame(0)，周期重启），否则 [this+0x9020]=0（emitter 关闭）；ret。PDB sg_emission_control::emitter_cycleend 语义参考（PAL3A 不同版本）。调用点 sg_emission_control::update_frame(0x4ba150) 0x4ba158 后调用。",
+    "evidence_level": "A",
+    "source": "[batch effect 2026-12-18] 0x004ba230 from functions.json -> sg_emission_control::emitter_cycleend()；objdump 0x4ba230 体（[ecx+0x9050]->+0x9c/+0xa0/+0xa4, [ecx+0x58]/+0x4c/+0x9020）；调用点 0x4ba165-ish in update_frame 0x4ba150。",
+    "sig_model": {
+     "return": "void",
+     "cc": "thiscall",
+     "params": [],
+     "varargs": false,
+     "pending": false
+    }
+   }
  }
 }

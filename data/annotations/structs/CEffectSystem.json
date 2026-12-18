@@ -582,7 +582,117 @@
    "flags": [
     "noinline"
    ]
+  },
+  "0x004c5910": {
+   "name": "DestroyAllEffects",
+   "name_source": "binary A 级 2026-12-18（反汇编体+PDB CEffectSystem::DestroyAllEffect）",
+   "name_note": "0x4c5910 体：for (i=0; i<this->m_nEffect@0x114; ++i) call 0x4c5b30(this,i)（逐个释放 effect）；随后 call 0x4c5850(this) Reset；ret。PDB CEffectSystem::DestroyAllEffect()（59B）同形。因 CEffectSystem.json 现有 0x4c6410 条目已占用 DestroyAllEffect（该体实为 &g_pCEffectSystemInstance 惰性单例 getter），按 C8 同名双址消歧用复数 DestroyAllEffects。",
+   "evidence_level": "A",
+   "source": "[batch-eff 2026-12-18] 0x004c5910 -> CEffectSystem::DestroyAllEffects；原 plan exclude(between_std_methods)；调用面 0x4c5840 jmp 0x4c5910（thunk）。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004c5940": {
+   "name": "FindEffectIndex",
+   "name_source": "binary A 级 2026-12-18（反汇编体+PDB CEffectSystem::GetEffectIndex(CEffect*)）",
+   "name_note": "0x4c5940 体：先 call 0x4c5b50(this, arg)（bool）；为真时线性扫描 this->m_pEffect@0x118[0..m_nEffect@0x114)，比较 *(entry+8)==arg，命中返回下标，否则 -1；ret 4。PDB CEffectSystem::GetEffectIndex(CEffect*)（124B）语义同形；因 0x4c6330 已被现有条目占用名 GetEffectIndex（该体实为 CreateEffect），此处用 FindEffectIndex 避免重载冲突。",
+   "evidence_level": "A",
+   "source": "[batch-eff 2026-12-18] 0x004c5940 -> CEffectSystem::FindEffectIndex；原 plan exclude(between_std_methods)。",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nEffectID"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004c5d00": {
+   "name": "InitEffectSystem",
+   "name_source": "binary A 级 2026-12-18（反汇编体+PDB CEffectSystem::CEffectSystem(gbGfxManager*)）",
+   "name_note": "0x4c5d00 体（80B）：循环 0x800 次以 0x401810（memset 类）清零 this+0x18020 起 stride 0x44 的槽表各 0xc 字节；写 vptr [this]=0x56f824；rep stosd 0xf00a dwords 清零整对象；call 0x4c5d80 ResetEffectPool；[0xde9384]=arg1（g_effectInstancePool=display）；eax=this，ret 4。PDB ctor CEffectSystem(gbGfxManager *pDisplay)（91B）同形。现有 0x4c61a0 已占 CEffectSystem 构造名且被调用面依赖，此处用 InitEffectSystem 避免重名。",
+   "evidence_level": "A",
+   "source": "[batch-eff 2026-12-18] 0x004c5d00 -> CEffectSystem::InitEffectSystem；原 plan exclude(between_std_methods)；调用点 0x4c6240（CEffectSystem ctor 尾部）。",
+   "sig_model": {
+    "return": "CEffectSystem *",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "gbGfxManager *",
+      "name": "pDisplay"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004c5fa0": {
+   "name": "AddEffectInstance",
+   "name_source": "binary A 级 2026-12-18（反汇编体+CEffectSystem 池字段）",
+   "name_note": "0x4c5fa0 体：若 [this+0x1801c] >= 0x7ff 返回 0；在 this+0x24 起 stride 0x30 的 0x800 槽中找 byte[slot+8]==0 的空槽（this+0x1c+i*0x30 记录）；将 arg1 指向的 12 dword 结构拷到记录首（+0x1c）、置占用位 [ebx+0x24]=1、维护 [this+0x18] 高水位与 [this+0x3a020+idx*4] 映射（槽+0x20 存槽号）；[this+0x1801c]++；随后 push 槽号并 call [vtable+0x1c]（UpdateEffectState）；返回 1。ret 4。调用点 0x4c62f2（CEffectSystem::Destroy 体，参数为栈上 48B 效果实例描述）；0x4c6290 处 Destroy 向池注册实例。",
+   "evidence_level": "A",
+   "source": "[batch-eff 2026-12-18] 0x004c5fa0 -> CEffectSystem::AddEffectInstance；原 plan exclude(between_std_methods)；二进制唯一调用点 0x4c62f2。",
+   "sig_model": {
+    "return": "bool",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "void *",
+      "name": "pEffectData"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004c60e0": {
+   "name": "ReleaseEffectSlot",
+   "name_source": "binary A 级 2026-12-18（反汇编体）",
+   "name_note": "0x4c60e0 体：arg1=nSlotIndex；记录基 = this+0x1c+n*0x30；清占用位 [this+n*0x30+0x24]=0；若 n != [this+0x1801c]-1，将末槽（m=[this+0x1801c]-1）0x11 dwords 拷入该槽并更新两处映射 [this+0x3a020+...] 与槽+0x20；[this+0x1801c]--；若 n == [this+0x18]-1 则 [this+0x18]--；ret 4。",
+   "evidence_level": "A",
+   "source": "[batch-eff 2026-12-18] 0x004c60e0 -> CEffectSystem::ReleaseEffectSlot；原 plan exclude(between_std_methods)；唯一调用点 ProcessEffects 0x4c5e80。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nSlotIndex"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
   }
+ 
+,
+  "0x004c5b50": {
+    "name": "HasEffect",
+    "name_note": "CEffectSystem 方法：ecx=this，读 [this+0x114] 为有效效果计数、[this+0x118] 起为 CEffect* 数组，线性比较各效果 +8 的 ID==arg；命中返回 true 否则 false（objdump 0x4c5b50: mov edx,[ecx+0x114]; test edx,edx; jle -> xor al,al; loop mov edi,[ecx+0x118+4i]; cmp [edi+8],esi; ret 4）。原 functions.json _todo_004C5B50 归属未定；本批新方法 CEffectSystem::FindEffectIndex(0x4c5940) 调用点 0x4c5949 `push edi; call 0x4c5b50`（ecx=this）确证 owner=CEffectSystem；PDB CEffectSystem::IsValid(EEffect) 语义参考。",
+    "evidence_level": "A",
+    "source": "[batch effect 2026-12-18] 0x004c5b50 from functions.json -> CEffectSystem::HasEffect(int nEffectID)；objdump 0x4c5b50 体；调用点 0x4c5949 (CEffectSystem::FindEffectIndex)。",
+    "sig_model": {
+     "return": "bool",
+     "cc": "thiscall",
+     "params": [
+      {
+       "type": "int",
+       "name": "nEffectID"
+      }
+     ],
+     "varargs": false,
+     "pending": false
+    }
+   }
  },
  "vtables": [
   {

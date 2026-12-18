@@ -494,7 +494,21 @@
         "varargs": false,
         "pending": false
       }
-    }
+    },
+  "0x004ccda0": {
+   "name": "StartMeteor",
+   "name_source": "binary A 级 2026-12-18（反汇编体+PDB CEffMeteor::StartMeteor）",
+   "name_note": "0x4ccda0 体（thiscall 无参无栈参，ret）：遍历 i<[this+0x74]（m_nMaxChain），对 m_pMeteor@0x38 每个 tagMeteor 项按 vecPos@0xa0/vecTarget@0xb8/vecStartSpeed@0xc4 及 0x56f9c0/0x56f9c4 常量初始化位置与速度；PDB CEffMeteor::StartMeteor()（464B）同形。调用点 free_functions.cpp:6586（decomp 调用 sub_4CCDA0）。",
+   "evidence_level": "A",
+   "source": "[batch-eff 2026-12-18] 0x004ccda0 -> CEffMeteor::StartMeteor；原 plan exclude(between_std_methods)。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  }
   },
   "vtables": [
     {

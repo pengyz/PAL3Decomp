@@ -165,5 +165,25 @@
    "evidence_level": "unverified"
   }
  },
- "methods": {}
+ "methods": {
+  "0x004baca0": {
+   "name": "get_particlefrom_file",
+   "name_source": "binary A 级 2026-12-18（反汇编体+PDB sg_particle::get_particlefrom_file）",
+   "name_note": "0x4baca0 体（ecx=sg_particle）：arg1=gbVFile *fp；经 Read 读 0x20 字节 particle_name 及各字段（+0x20..）初始化粒子定义；PDB sg_particle::get_particlefrom_file(gbVFile *fp)（583B）同名同形；调用点 0x4ba6d5（ecx=particle 数组基 +0x2428c）。",
+   "evidence_level": "A",
+   "source": "[batch-eff 2026-12-18] 0x004baca0 -> sg_particle::get_particlefrom_file；原 plan exclude(between_std_methods)。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "gbVFile *",
+      "name": "fp"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  }
+ }
 }
