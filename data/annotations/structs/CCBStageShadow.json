@@ -46,6 +46,29 @@
   }
  },
  "methods": {
+  "0x00511e20": {
+   "name": "CCBStageShadow",
+   "name_source": "binary A 级 2026-12-18（CCBStageShadow 布局 + 构造体 + new(0x614) 调用点）",
+   "name_note": "体清零 0x614 字节、构造 11×gbGeomQuad@+0x10 与 11×gbGeomQuad@+0x2fc（stride 0x44，ctor 0x401810）、写 [this]=pStage，返回 this，ret 4。调用点 0x4fbd50：operator new(0x614) 后 ecx=对象、push CCBStage*，对象存 [CCBStage+0x48]；对象尺寸 0x614 = CCBStageShadow binary_size 1556，字段 +0x10/+0x2fc 吻合 ⇒ 真 ctor（0x511ee0 旧标 ctor 但体创建纹理/渲染效果，属历史误名）。同时删除 entity_decisions 中 0x00511e20 的 between_std_methods exclude。",
+   "evidence_level": "verified",
+   "source": "[batch 2026-12-18] sub_511E20→CCBStageShadow::CCBStageShadow(CCBStage*)：原 plan exclude(between_std_methods, awaiting_signature)；调用点 CCBShadow 构造路径 0x4fbd50。",
+   "flags": [
+    "ctor"
+   ],
+   "flags_evidence": "SEH 构造体 + 调用点 new 后紧邻调用 + 对象尺寸/字段布局吻合（2026-12-18 batch A）",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "pStage",
+      "type": "CCBStage *"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
   "0x00511ee0": {
    "name": "CCBStageShadow",
    "evidence_level": "unverified",

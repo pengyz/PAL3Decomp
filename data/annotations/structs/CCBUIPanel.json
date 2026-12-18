@@ -336,6 +336,34 @@
    "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
    "source": "| 签名缺参批量 2026-10-06：ret 8/4=2 参 vs 签名 1——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）"
   },
+  "0x0044a2e0": {
+   "name": "UpdateSlotBlink",
+   "name_source": "binary A 级 2026-12-18（CCBUIPanel +0x5654/+0x5658/+0x565c 状态与 38 槽循环）",
+   "name_note": "体循环 38 槽（m_aSlots@0x200，stride 0x1dc），以 byte_DBA0AC[i] 判活动槽，取 [this+0x5658] 亮度（初值/范围 0..255，每帧 ±10，边界翻转 [this+0x5655] 方向），用 gbColorQuad(FF,FF,FF,alpha) 设色后调 NPC::UpdateAnim(slot+0x60)；[this+0x5654] 为闪烁开关、[this+0x565c]=2 为周期计数。调用点 0x44a214 在 CCBUIPanel::Update(0x44a1b0) 内 ecx=CCBUIPanel*。访问偏移 0x5654..0x565c 落在 CCBUIPanel binary_size 0x5660 内、超出 CCBRoleState binary_size 0x5058 ⇒ CCBUIPanel 方法（原 decomp 误标 CCBRoleState*）。",
+   "evidence_level": "verified",
+   "source": "[batch 2026-12-18] sub_44A2E0→CCBUIPanel::UpdateSlotBlink：原 free 声明 ?sub_44A2E0@@YAXPAVCCBRoleState@@@Z；调用点 CCBUIPanel::Update 0x44a1b0。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x0044a3d0": {
+   "name": "InitSlotDisplay",
+   "name_source": "binary A 级 2026-12-18（CCBUIPanel 闪烁初值 + 38 槽重排/焦点设置）",
+   "name_note": "体先置 [this+0x1dc]=3.0f 并调 CCBFiveNimbusWindow::UpdateDisplay(this+0x168)，再初始化闪烁状态 [0x5654]=0、[0x5658]=0xff、[0x5655]=1、[0x565c]=2；循环 38 槽（@0x200 step 0x1dc）拷贝槽字段并对每槽调 HandleInput(0x4499a0)；随后置 [0x497c]=1、[0x4980]/[0x4984]=3.0f、[0x4988]=0、[0x4989]=1，调 FocusCurrentRole(0x449b90)、UpdateSlotPositions(this,0)、SetAllSlotsVisible(this,1)，返回 SetAllSlotsVisible 的返回值。调用点 0x44a70c 在 CCBUIPanel::OnMessage(0x44a540) 消息 1000 分支（wParam!=0、先前写 [this+0x4994]=-1）内 ecx=CCBUIPanel*；访问偏移同属 CCBUIPanel 区间 ⇒ CCBUIPanel 方法（原 decomp 误标 CCBRoleState*）。",
+   "evidence_level": "verified",
+   "source": "[batch 2026-12-18] sub_44A3D0→CCBUIPanel::InitSlotDisplay：原 free 声明 ?sub_44A3D0@@YAHPAVCCBRoleState@@@Z；调用点 CCBUIPanel::OnMessage 0x44a540。",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
   "0x0044a4f0": {
    "evidence_level": "unverified",
    "name": "ActivateSlot",

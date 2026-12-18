@@ -4044,6 +4044,25 @@
       },
       "sig_note": "2026-11-18 mangle硬真值全量定谳(GetSlotType): int(int,int); 原注解无"
     },
+    "0x004fa760": {
+      "name": "SetSlotStyle",
+      "name_source": "binary A 级 2026-12-18（CCBRoleState 槽风格表 dword_5D8DC0 选择/字段复制）",
+      "name_note": "体以 nVal 在 dword_5D8DC0 起的 6 项风格表（每项首 dword=1..6，匹配到 6 终止）中选定条目，复制 12 dword 到 this+0x5064..0x509c 的 UIWnd 槽字段（m_id/m_rect/m_childs 等）并交换 5 对字段（[0x5064]↔[0x507c]、[0x5068]↔[0x5080]、[0x5088]↔[0x508c]、[0x5090]↔[0x5094]、[0x5098]↔[0x509c]），返回旧 [0x5098]（焦点值）。调用点 0x4ec8d8 在 CCBRoleState::InitCombat(0x4ec830) 内 ecx=esi、push CheckDeath 返回值。注：写点 0x5064..0x50a0 超出当前 CCBRoleState binary_size 0x5058，既有 InitCombat 0x4ec8ea/0x4ec8f9 亦写 0x5060/0x50a0，属实存布局缺口（另行处理，不改尺寸）。",
+      "evidence_level": "A",
+      "source": "[batch 2026-12-18] sub_4FA760→CCBRoleState::SetSlotStyle：原 free 声明 ?sub_4FA760@@YAHPAVCCBRoleState@@H@Z；调用点 CCBRoleState::InitCombat 0x4ec830；无 plan 排除。",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": "nVal",
+            "type": "int"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      }
+    },
     "0x004fa8b0": {
       "evidence_level": "unverified",
       "name": "Revive",
