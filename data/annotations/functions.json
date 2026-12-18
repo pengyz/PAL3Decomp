@@ -3999,23 +3999,6 @@
   },
   "source": " | [W2 CScreenMode 退役·壳退役 2026-11-25] 自 CScreenMode.json 方法表退役——cdecl=自由函数本位。"
  },
- "0x004a4820": {
-  "name": "sub_4A4820",
-    "name_note": "N28批次判定：保留 sub_ 名。source 记 CCBFiveNimbusWindow/RoleStatePanel/UIListBox 以 this 调用，当前 void* 泛参解锁 C2664；窗口基类归属未定。",
-  "sig_model": {
-   "return": "void",
-   "cc": "thiscall",
-   "params": [
-    {
-     "type": "void *",
-     "name": "a1"
-    }
-   ],
-   "varargs": false,
-   "pending": false
-  },
-  "source": " | [W2 快修 2026-11-25] CCBFiveNimbusWindow/RoleStatePanel/UIListBox 调 this C2664=签名缺——void* 泛参解锁。"
- },
  "0x004a9870": {
   "name": "RefreshCamSlotUI",
   "name_source": "decomp 体+调用点 2026-12-16",
@@ -4262,6 +4245,48 @@
     {
      "type": "int",
      "name": "flags"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x004341e0": {
+  "name": "ProcessScriptGBKStrings",
+  "name_source": "binary A 级 2026-12-18（反汇编+decomp 体）",
+  "evidence_level": "A",
+  "name_note": "体 0x4341e0 驱动 PalScript::ProcessGBKString@0x433f90 循环处理 GBK 字符串：arg+0 的对象 +0x44 基址/+0x48 长度算流尾，arg+4 为结束标志、arg+8 为当前游标；返回 0=空参、2=游标到尾、1=处理完成，期间置/清 g_pLoadBuffer@0xd8e468；反汇编为 cdecl（栈参 [esp+8]）、ret 0。",
+  "source": "batch C 2026-12-18: 新增 functions.json 条目（原仅 free_functions.h 声明无定义，link declared_undefined）；语义名 ProcessScriptGBKStrings，签名按反汇编 cdecl+1 栈参。",
+  "sig_model": {
+   "return": "int",
+   "cc": "cdecl",
+   "params": [
+    {
+     "type": "PtrArray *",
+     "name": "pArray"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x005062d0": {
+  "name": "CaptureCurrentCamPos",
+  "name_source": "binary A 级 2026-12-18（反汇编+调用点）",
+  "evidence_level": "A",
+  "name_note": "反汇编 0x5062d0: p=[ecx+0x68fb4]（CCBCamControl::m_pCam，指向 CCBStageCam）；读 p+0x1ec/0x1f0/0x1f4 与 p+0x1c8/0x1c4/0x1d0 六 float，依序写入 arg+0/+4/+8/+0xc/+0x10/+0x14（tagCam: x,y,z,yaw,pit,rol）；ret 4。调用点 UpdateCCTLineMove@0x506340 在 tagCCT::bStartCamValid==0 时以 &tagCCT::StartPos 调本函数捕获当前相机起点，随后拷贝进 _this[1].m_Pool[0]。",
+  "source": "batch C 2026-12-18: 新增 functions.json 条目（原仅 free_functions.h 声明 bool(CCCTData*,float*)，link declared_undefined）；thiscall(ecx=CCBCamControl*)+1 栈参，保留 decomp 参数类型以零改动调用点。",
+  "sig_model": {
+   "return": "bool",
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "CCCTData *",
+     "name": "this"
+    },
+    {
+     "type": "float *",
+     "name": "pfVal"
     }
    ],
    "varargs": false,
