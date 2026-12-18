@@ -4772,19 +4772,5 @@
    "varargs": false,
    "pending": false
   }
- },
- "0x00434470": {
-  "name": "InitScriptContainer",
-  "name_source": "binary A 级 2026-12-18（thiscall 体+三 thunk 调用点）",
-  "name_note": "A: 0x434470 thiscall 无栈参（入口 push ecx 后读 [esp+3]=原 ecx 最高字节写 [this+4]，故实为 this 高位字节非栈参）；清 28B 容器：[this+4]=byte、[+8]=0、[+0xc]=0、[+0x10]=0、word[+0x14]=0、[+0x18]=0、[0]=0；返回 eax=this。被 0x431e20/0x431e70/0x431ec0 三个 thunk 以 ecx=0xd8c308/0xd8c2e8/0xd8c2c8 调用（g_ScriptSystemData 内三个容器对象）。命名 InitScriptContainer；同族 dtor/清理 0x434490 体 call0x434670(DestroyAll)+free[+8]+...+this[1].m_pData=0。",
-  "source": "batch link2-core 2026-12-18: 为 0x431e70/EC0 消除链补语义名；原无 functions.json 条目。",
-  "evidence_level": "A",
-  "sig_model": {
-   "return": "void *",
-   "cc": "thiscall",
-   "params": [],
-   "varargs": false,
-   "pending": false
-  }
  }
 }

@@ -1466,7 +1466,7 @@
    "sig_note": "2026-11-18 mangle硬真值全量定谳(InitBlendState): int(char,int,int); 原注解无"
   },
   "0x0041cbc0": {
-   "name": "_nearby_41cbc0",
+   "name": "ResetRoleVptr",
    "source": "| [①渲染错族治理 2026-10-16 analyzer] A 级本体判读+声明性注册（declaration_only 消渲染 C2039，非归属认定）：本体 `c7 01 c0 a9 56 00 c3`=写表桩（[ecx]=0x56A9C0 Object 族基表重置）——共享桩非 CameraCtrl 专属",
    "evidence_level": "A",
    "sig_model": {
@@ -1476,7 +1476,7 @@
     "varargs": false,
     "pending": false
    },
-   "name_note": "[dtor对偶探针 20261122] 删除式存根 0x0041cba0 call@3 REL32 目标=本址(+0x20 邻接, 编译器配对语义铁证)——_nearby 占位正名为完全形 | [回退 20261122] ~改名断语料引用(N13c)——补注需 functions.json 改名链(apply→IDB→export) 同步, 下一批 | 地址后缀依据：本条键 0x0041cbc0；旧名后缀 `_41cbc0` 是该 VA 的十六进制低段，仅作地址消歧、无独立语义；保留原名。 | 原注：地址后缀依据：本条键 0x0041cbc0；旧名后缀 `_41cbc0` 是该偏移/VA 的十六进制低段，仅作地址消歧、无独立语义；保留原名。 | [batch link2-core 2026-12-18] 体 c7 01 c0 a9 56 00 c3 = mov dword [ecx],0x56a9c0;ret（A级，thiscall 无参，7B）；0x41cba0 deleting dtor call 本址；0x4be910/4beaa0/4bebf0/4bed40 写派生 vptr 后 jmp 本址；ICF 0x411ba0 同体写 Role 主表 vptr0x56a9c0。plan declaration_only empty_stub 已解除使定义发射（保留旧名 _nearby_41cbc0 避免 N13c 语料引用契约断，语义名正名须同步 functions.json 改名链 apply→IDB→export）。",
+   "name_note": "[dtor对偶探针 20261122] 删除式存根 0x0041cba0 call@3 REL32 目标=本址(+0x20 邻接, 编译器配对语义铁证)——_nearby 占位正名为完全形 | [回退 20261122] ~改名断语料引用(N13c)——补注需 functions.json 改名链(apply→IDB→export) 同步, 下一批 | 地址后缀依据：本条键 0x0041cbc0；旧名后缀 `_41cbc0` 是该 VA 的十六进制低段，仅作地址消歧、无独立语义；保留原名。 | 原注：地址后缀依据：本条键 0x0041cbc0；旧名后缀 `_41cbc0` 是该偏移/VA 的十六进制低段，仅作地址消歧、无独立语义；保留原名。 | [batch link2-core 2026-12-18] 体 c7 01 c0 a9 56 00 c3 = mov dword [ecx],0x56a9c0;ret（A级，thiscall 无参，7B）；0x41cba0 deleting dtor call 本址；0x4be910/4beaa0/4bebf0/4bed40 写派生 vptr 后 jmp 本址；ICF 0x411ba0 同体写 Role 主表 vptr0x56a9c0。plan declaration_only empty_stub 已解除使定义发射（「旧名保留」自述已过时：本次 B2 已正名 ResetRoleVptr，apply→IDB→export 重生成语料同步）。",
    "flags": []
   },
   "0x0041cba0": {
@@ -1528,11 +1528,11 @@
  ],
  "_fix_note": "2026-09-22 删除编造的 std::stack（@0x1D0，注解步长 4 ✗✗ vs 发射 48 ⇒ emit 报 +0x2C）✓；二进制在该处是浮点访问（fadds/fstps ✓）⇒ 补 float ✓；⚠️ 键为**十进制**（0x1D0=464 ✓）",
  "known_methods": {
-  "_nearby_41cbc0": {
-   "name": "_nearby_41cbc0",
+  "ResetRoleVptr": {
+   "name": "ResetRoleVptr",
    "signature": "void __thiscall ()",
    "address": "0x0041cbc0",
-   "source": "manual:N13b 消解 20261122——语料限定引用 _nearby_41cbc0, 注解 methods 直通依赖显式化为 known_methods 记录"
+   "source": "manual:N13b 消解 20261122——语料限定引用（本批正名 ResetRoleVptr）, 注解 methods 直通依赖显式化为 known_methods 记录"
   }
  }
 }
