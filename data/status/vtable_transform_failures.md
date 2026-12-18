@@ -1599,3 +1599,18 @@
 | `::sub_51B810` | inline | `_DWORD` | 20 | non_class_hint | `(*(void (**)(_DWORD, int))(*(_DWORD *)*v3 + 20))(*v3, 1)` |
 | `CCBMagicWindow::CreateButton` | inline | `UIWnd` | 16 | no_idb_vtbl_struct | `(*(void (**)(UIWnd *, int, int *, CCBMagicWindow *))(*(_DWORD *)*v7 + 16))( *v7, g_nWindowPropIDs[8], ppButton, this)` |
 | `CEffMgr::UpdateAllSParticleEffects` | inline | `CEffObj` | 52 | no_idb_vtbl_struct | `(*(void (**)(CEffObj *))(*(_DWORD *)*p_m_pEffect + 52))(*p_m_pEffect)` |
+| `CCBRoleState::InitSlotButtons` | inline | `float` | 32 | non_class_hint | `(*(void (**)(float *, _DWORD, int *, CCBRoleState *, _BYTE *, int))(*(_DWORD *)p_m_fLastDialogTime + 32))( p_m_fLastDialogTime, *(const int *)((char *)&dword_56B294 + i * 4), &v16,` |
+| `CCBRoleState::InitSlotButtons` | vftable_local | `_BYTE` | 28 | non_class_hint | `(*(int (**)(_BYTE *, int, int *, CCBRoleState *, char *, _DWORD, int))(v13 + 28))( this->m_unk_0x4E60, 177, &v16, this, aUiMenuSubExit, 0, v12)` |
+| `CCBUI::CreateAttackButtons` | inline | `UIStatic` | 16 | self_arg_mismatch | `(*(void (**)(UIStatic *, int, int *, CCBUI *))(*(_DWORD *)&v3->UIWnd + 16))(v3, 1, &v9, this)` |
+| `CCBUI::CreateAttackButtons` | inline | `UIPushButton` | 16 | self_arg_mismatch | `(*(void (**)(UIPushButton *, int, int *, CCBUI *))(*(_DWORD *)&v8->UIWnd + 16))(v8, *v5, &v9, this)` |
+| `CEffectSystem::CreateEffectInstance` | inline | `int` | 8 | non_class_hint | `(*(unsigned __int8 (**)(int))(*(_DWORD *)v5 + 8))(v5)` |
+| `CEffectSystem::AddEffectInstance` | inline | `CEffectSystem` | 28 | no_idb_vtbl_struct | `(*(void (**)(CEffectSystem *, int))(*(_DWORD *)this + 28))(this, v3)` |
+| `CScreenModeNode::InitSkyBox` | inline | `gbGfxManager` | 8 | no_vtables_declaration | `(*(int (**)(gbGfxManager *, char *))(*(_DWORD *)gfxMgr->_tail_000 + 8))(gfxMgr, Buffer)` |
+| `MainPropUI::CreateUI` | inline | `UIButton` | 28 | self_arg_mismatch | `(*(void (**)(UIButton *, const char *, _DWORD *, MainPropUI *, char *, int, int))(*(_DWORD *)&this->m_unk_0x3378C[0].UIWnd + 28))( this->m_unk_0x3378C, g_pPropUINameStrs[0], v24, t` |
+| `MainPropUI::CreateUI` | inline | `_BYTE` | 28 | non_class_hint | `(*(int (**)(_BYTE *, char *, int *, MainPropUI *, _DWORD, int, int))(*(_DWORD *)this->m_itemList + 28))( this->m_itemList, &byte_A00324[1], &p_DWORD, this, 0, 1, v12)` |
+| `MainPropUI::CreateUI` | inline | `UIFrameContainer` | 16 | self_arg_mismatch | `(*(void (**)(UIFrameContainer *, int, int *, MainPropUI *))(*(_DWORD *)&m_unk_0x3498C->UIWnd + 16))( m_unk_0x3498C, 161, &v34, this)` |
+| `SwordUI::Init` | inline | `UIFrameContainer` | 16 | self_arg_mismatch | `(*(void (**)(UIFrameContainer *, int, _DWORD *, SwordUI *))(*(_DWORD *)&this->m_FrameLine.UIWnd + 16))( &this->m_FrameLine, 161, v105, this)` |
+| `SwordUI::Init` | vftable_local | `_BYTE` | 28 | non_class_hint | `(*(void (**)(_BYTE *, char *, _DWORD *, SwordUI *, char *, int, int))(v23 + 28))( this->m_Yjfx, &byte_A00571, v114, this, aUiGamemainuiSw_1, 1, v22)` |
+| `SwordUI::Init` | vftable_local | `_BYTE` | 28 | self_arg_mismatch | `(*(void (**)(_BYTE *, char *, unsigned __int8 *, SwordUI *, char *, _DWORD, int))(v27 + 28))( this->mb_Lunar[0], &byte_A00542, a8, this, aUiGamemainuiSw_22, 0, v26)` |
+| `SwordUI::Init` | inline | `_BYTE` | 28 | self_arg_mismatch | `(*(void (**)(_BYTE *, char *, unsigned __int8 *, SwordUI *, char *, _DWORD, int))(*(_DWORD *)&this->mb_Lunar[1][0] + 28))( this->mb_Lunar[1], &byte_A00543, a8, this, aUiGamemainuiS` |
+| `SwordUI::Init` | inline | `_BYTE` | 28 | non_class_hint | `(*(void (**)(_BYTE *, char *, _DWORD *, SwordUI *, char *, int, int))(*(_DWORD *)this->m_LunarBtn + 28))( this->m_LunarBtn, &byte_A00565, v108, this, aUiGamemainuiSw_10, 1, v67)` |

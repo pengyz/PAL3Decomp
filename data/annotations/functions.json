@@ -3120,38 +3120,6 @@
   },
   "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
  },
- "0x004ba230": {
-  "name": "_todo_004BA230",
-  "name_note": "保留：体 mov edx,[ecx+0x9050] 起步，1 调用点；疑似 UIScenePanel 成员，归属未证。",
-  "source_note": "[五面证据] ①调用者=sub_4BA150+18（该调用者未反编译）②被调用者=sub_4B9E50（asm 尾 `jmp sub_4B9E50` 尾调；已核 sub_4B9E50 亦为 `retn` = 0 个栈参，与本函数 0 参一致）③成员访问=m_nRoleState0(+0x58=88，存 float 差值)、m_nCachedA(+0x4C=76，比较阈值)（2 命中 0 未解析）④类归属=**存疑**：`this+0x9050`(36944) 取指针、`this+0x9020`(36896) 写 0 ⇒ 对象远大于 Actor 的 binary_size 820 ⇒ 型别/归属不可信 ⑤交互模式=`p[0x9C] - p[0xA0]` 差值写入 `this+0x58`、与 `this+0x4C` 阈值比较、`p[0xA4]` 非零则尾调 sub_4B9E50 否则清 `this+0x9020`。返回值=void。⚠️ 签名修正（A 级）：asm `retn`（无操作数）⇒ **0 个栈参**，原签名 a2..a6 五参全为**幽灵参**（Hex-Rays 由尾调 sub_4B9E50 反推，但该函数同样 0 参），已删除。语义（阈值判定 + 分支派发）不足以 ≥60 ⇒ 按铁律冻结。 | [evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
-  "evidence_level": "B",
-  "sig_model": {
-   "return": "void",
-   "cc": "thiscall",
-   "params": [],
-   "varargs": false,
-   "pending": false
-  },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
- },
- "0x004c5b50": {
-  "name": "_todo_004C5B50",
-    "name_note": "N28批次判定：保留 _todo_004C5B50。source 仅记 signature 退役回填；体形/调用点尚未取证，补 name_note 记待证据，不造语义名。",
-  "source_note": "[五面证据] ①调用者=sub_4C5940+9（该调用者未反编译；位于 CEffectSystem / CEffect 版块 0x4C58C0(PAL3::CreateRenderEffects) .. 0x4C5B90 之间）②被调用者=无 ③成员访问=m_pActor(+0x114=276，用作数组计数)、m_szTexture(+0x118=280，用作指针数组基)（2 命中 0 未解析）④类归属=**存疑**：函数体按 4B 步长线性扫描 `*(ptr+8) == nKey`，而 m_szTexture 在 Actor 表是 `char[28]` ⇒ 型别冲突；所在版块是 CEffectSystem 族（邻居 PAL3::CreateRenderEffects / CEffectSystem::Create）⑤交互模式=无字面量，纯线性查找（找到即 break）。返回值=**bool**（A 级 asm：未命中 `xor al,al` / 命中 `mov al,1`，两路均 `retn 4` ⇒ 1 个栈参）。⚠️ 原签名标 void 有误，已改 bool；原名 `_todo_004C5B50`。语义（按 id 在元素数组中查是否存在）可信，但类归属存疑 ⇒ 按铁律冻结（conf<60，不伪语义命名）。",
-  "sig_model": {
-   "return": "bool",
-   "cc": "thiscall",
-   "params": [
-    {
-     "type": "int",
-     "name": "nKey"
-    }
-   ],
-   "varargs": false,
-   "pending": false
-  },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
- },
  "0x00530f20": {
   "name": "IsWithinBoundRadius",
   "source_note": "[五面证据] ①调用者=Actor::UpdateFrame：`if ( Actor::GetBoundRadius(this) && this->m_bDirFlag ) { this->m_bStateFlag = 1; Actor::UpdateAnimState(this, 1); ... }` ⇒ 返回值被当**布尔门**使用 ②被调用者=sub_52FBD0（MiniGame2Scene::GetOBBox，取 p 的 OBBox）、gbOBBox::GetRadius、fabs ③成员访问=m_pRoleState(+0x308=776，作大对象指针 p)、m_fDistAccum(+0x290=656，作 float 参与差值)（2 命中 0 未解析）④类归属=Actor（2 命中 0 未解析）⑤交互模式=无路径/字面量。返回值=**bool**（A 级 asm：`fcomp` + `fnstsw ax; test ah,41h`，两路 `mov al,1` / `xor al,al` 后 `retn`，0 个栈参）。⚠️ 原名 `GetBoundRadius` 被证伪：函数不返回任何半径，返回的是 `gbOBBox::GetRadius(OBBox) > fabs(this->m_fDistAccum - p[0xE90])` 的**比较结果** ⇒ 改 `IsWithinBoundRadius`（判定自身是否落在包围半径内）。",

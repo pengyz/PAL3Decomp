@@ -2868,5 +2868,1309 @@
       "verdict": "resolved",
       "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
     }
+  },
+  {
+    "id": "ev_0177",
+    "subject": "CCBStageEffect::InitLightNodes",
+    "claim": "0x508460: SEH/thiscall 无栈参体；以 gbVolModNode 构造子([0x56a524])初始化 [this+0x10] m_EnvLight 与 [this+0xec] m_Light[10](0x553549 迭代 0xdc×10)；调用点 0x4fbf66 对 [CCBStage+0x4c] 调用后 operator delete，该指针 0x4fbdd0 由 new(0x6390)+0x5083b0(CCBStageEffect ctor) 写入 ⇒ 归属 CCBStageEffect。移除 entity_decisions 排除。",
+    "evidence_refs": [
+      "data/annotations/structs/CCBStageEffect.json",
+      "data/annotations/decompile_plan/entity_decisions.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop2 2026-12-18 batch-cbt: S2 232/232, errors 0, L1 576 (+1), declared_undefined 143→126; commit 1899276f1"
+    }
+  },
+  {
+    "id": "ev_0178",
+    "subject": "CCBCamControl::SetCurrentTask",
+    "claim": "0x5057b0: thiscall ret 8；调 0x505290(arg1) 取 count，半 arg2>=count 返 0，否则写 [this+0x68fbc]=1(m_bRunning)、调 0x506260(arg1)(ResetCCTList)、写 [this+0x68fd0]=arg1(m_nCurList)/[0x68fd4]=arg2(m_nCurTask) 返 1；三偏移与 CCBCamControl known_members 全吻合；调用点 0x4e6aa6 在 0x4e6020 对话框回调中 ecx=Buffer，push [obj+0x1f78]/[0x1f74]。",
+    "evidence_refs": [
+      "data/annotations/structs/CCBCamControl.json",
+      "data/annotations/decompile_plan/entity_decisions.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop2 2026-12-18 batch-cbt: S2 232/232, errors 0, L1 576 (+1), declared_undefined 143→126; commit 1899276f1"
+    }
+  },
+  {
+    "id": "ev_0179",
+    "subject": "CCBUI::InitMembers/Create/ProcessTasks",
+    "claim": "0x516170/0x5163d0/0x519180: 三体 thiscall 无栈参；0x516170 清 CCBUI 字段(0x490 起 0x168 dwords、0x78..0x42c、[0xa44]=-1)被 ctor 0x5160a0/dtor 0x516100 调用；0x5163d0 调基类 0x43dd60 后依次调 0x516940/0x516a30/0x517650/0x517a50/0x517ac0/0x517b30/0x517ba0/0x517c10/0x517c80/0x517cf0/0x517d60/0x517df0，任一假返 false，被 0x5126c8 在 new(0xA48) 后调用；0x519180 清 0xa30 并循环 20×0x48 tagUITask(this+0x490)，被 Update 0x518e30 首条调用。归属 CCBUI。",
+    "evidence_refs": [
+      "data/annotations/structs/CCBUI.json",
+      "data/annotations/decompile_plan/entity_decisions.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop2 2026-12-18 batch-cbt: S2 232/232, errors 0, L1 576 (+1), declared_undefined 143→126; commit 1899276f1"
+    }
+  },
+  {
+    "id": "ev_0180",
+    "subject": "CScreenModeNode::InitSkyBox",
+    "claim": "0x53d460: thiscall ret 0x10；经 [0xbfda60]->vtable+8 建 6 张 skybox 面纹理写 [this+0x58..0x6c]，置 [0x70..0x78]=0x450ca000，经 [0x56a590] 载 gfxscript\\skybox.gbf 写 [0x7c]；调用点 0x422d2c/0x422d33 取 0x53dad0 单例(0x17b3ed8, ctor 0x53d3a0)初始化后 AddSkyBox；0x58..0x7c 偏移与 0x53d580/0x53d5d0 一致 ⇒ CScreenModeNode。",
+    "evidence_refs": [
+      "data/annotations/structs/CScreenModeNode.json",
+      "data/annotations/decompile_plan/entity_decisions.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop2 2026-12-18 batch-cbt: S2 232/232, errors 0, L1 576 (+1), declared_undefined 143→126; commit 1899276f1"
+    }
+  },
+  {
+    "id": "ev_0181",
+    "subject": "Scene::InitFromRoleSystem/FindSceneObjectByID",
+    "claim": "0x41fa90: thiscall ret 8，拷 arg1(RoleSystem*) 前 0x21 dword 入 this 并初始化 RoleSystem 槽，调用点 0x422a3d 在 LoadScene 中 ecx=Scene、push &g_RoleSystemInstance(0xc12b48)；0x420200: thiscall ret 4，按 [this+0xe0e0] 扫 [this+0xe190] stride 0x2200 记录首字节返回 this+0xe0e4+idx*0x2200，调用 0x434bf7 ecx=Scene。均 Scene 方法。",
+    "evidence_refs": [
+      "data/annotations/structs/Scene.json",
+      "data/annotations/decompile_plan/entity_decisions.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop2 2026-12-18 batch-cbt: S2 232/232, errors 0, L1 576 (+1), declared_undefined 143→126; commit 1899276f1"
+    }
+  },
+  {
+    "id": "ev_0182",
+    "subject": "MainPropUI::CreateUI",
+    "claim": "0x495ca0: thiscall ret 4；读 arg rect 前两 dword，写 [this+0x3378c/0x338e4/0x33a3c/0x33b94/0x33cec/0x350ac/0x35144/0x355cc/0x35610/0x35768/0x358c0/0x39c] 等成员并建控件，全部偏移落 MainPropUI known_members(size 219984)；调用点 0x496c73 ecx=edi(MainPropUI*)。",
+    "evidence_refs": [
+      "data/annotations/structs/MainPropUI.json",
+      "data/annotations/decompile_plan/entity_decisions.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop2 2026-12-18 batch-cbt: S2 232/232, errors 0, L1 576 (+1), declared_undefined 143→126; commit 1899276f1"
+    }
+  },
+  {
+    "id": "ev_0183",
+    "subject": "SceneMapPlayer::InitScreenRect/UpdateScreenRect",
+    "claim": "0x4206f0/0x420730: 前者 thiscall 无栈参，p=[this+0x100](m_layer)，调 0x4204b0(rect{0,0,p[98],p[9c]},0) 并置 [this+0x104]=1(m_bBuild)；后者 ret 4，以 g_mouseX@0xc116ec 与 p[+0x80/+0x88] 算 rect 存 [this+0x14]/[0x18]/[0x1c..0x28]；调用点 0x422b2d/0x4230ac 的 ecx=0x423600(i)(g_ScriptMapPlayer2+idx*0x188) ⇒ SceneMapPlayer。",
+    "evidence_refs": [
+      "data/annotations/structs/SceneMapPlayer.json",
+      "data/annotations/decompile_plan/entity_decisions.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop2 2026-12-18 batch-cbt: S2 232/232, errors 0, L1 576 (+1), declared_undefined 143→126; commit 1899276f1"
+    }
+  },
+  {
+    "id": "ev_0184",
+    "subject": "sg_emission_control::RestartEmission",
+    "claim": "0x4b9e50: thiscall 无栈参 ret；清 [this+0x48]/[0x4c]，写 [this+0x9020]/[0x9024] 发射状态并调 0x4ba150(this,{0,0,0})；偏移匹配 sg_emission_control；调用点 0x4ba7da ecx=esi 发射体。",
+    "evidence_refs": [
+      "data/annotations/structs/sg_emission_control.json",
+      "data/annotations/decompile_plan/entity_decisions.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop2 2026-12-18 batch-cbt: S2 232/232, errors 0, L1 576 (+1), declared_undefined 143→126; commit 1899276f1"
+    }
+  },
+  {
+    "id": "ev_0185",
+    "subject": "CEffectSystem::CreateEffectInstance",
+    "claim": "0x4c5980: thiscall ret 4(nType)；取池索引 [this+0x114] 并清 [this+idx*4+0x118]，nType==1 时 new(0x3c028)+ctor 0x4c6240，槽对象 vfunc+8 通过则 idx++、调 0x4c5b90(nType,1)(SetEffectVisible) 返对象，否则 vfunc0(1) 销毁清槽返 0；调用点 0x512b68 ecx=[CCBSystem+0x20](m_pES)，结果赋 CEffectSimple*。",
+    "evidence_refs": [
+      "data/annotations/structs/CEffectSystem.json",
+      "data/annotations/decompile_plan/entity_decisions.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop2 2026-12-18 batch-cbt: S2 232/232, errors 0, L1 576 (+1), declared_undefined 143→126; commit 1899276f1"
+    }
+  },
+  {
+    "id": "ev_0186",
+    "subject": "SaveSlotEffectHelpers",
+    "claim": "0x4ce7f0/4ce8a0/4ce970/4cea40: 四个 cdecl 无 this 全局表函数，操作槽基 0xec9e70、槽宽 15940(0x3e44)、count@+0、16 id@+0xec9e74、16 个 0x3e0 记录@+0xec9eb4、外部效果表 0x174d354 stride 0x1e8(有效位+0xb0)；分别为删除移位(0x4e88da case1046)、追加(0x4e89bb case1052)、交换(0x4e8b12/0x4e8bea case1059/1060)、清 0x1f dword 子块(0x4e8ab6 case1231)，调用点均在 0x4e6020 编辑摄像头对话框。命名 Remove/Add/Swap/ClearSaveSlotEffect*。",
+    "evidence_refs": [
+      "data/annotations/functions.json",
+      "data/annotations/decompile_plan/entity_decisions.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop2 2026-12-18 batch-cbt: S2 232/232, errors 0, L1 576 (+1), declared_undefined 143→126; commit 1899276f1"
+    }
+  },
+  {
+    "id": "ev_0187",
+    "subject": "ShowSneakAttackCaption",
+    "claim": "0x4fd290: thiscall ret 4，读 [this+0xa0]/[0xa4]，写任务槽 [v5+0x29]=1/[v5+0x10]=4，按标志用 PalScript::SetAppName(\"We sneak attack enemy!\"/\"Enemy sneak attacks us!\") 与 UICaption::SetEnable 显示偷袭字幕并调 CEffectSystem::DestroyAllEffect；由 CCBSystem::Message 中 GetRoleName 作回调实参传入；原 decomp 首参 CEffectSystem** 误标 ⇒ free thiscall 函数 ShowSneakAttackCaption。",
+    "evidence_refs": [
+      "data/annotations/functions.json",
+      "data/annotations/decompile_plan/entity_decisions.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop2 2026-12-18 batch-cbt: S2 232/232, errors 0, L1 576 (+1), declared_undefined 143→126; commit 1899276f1"
+    }
+  },
+  {
+    "id": "ev_0188",
+    "subject": "GetSkyBoxNode",
+    "claim": "0x53dad0: cdecl 无参，守卫字节 0x17b3f58，未初始化则 ecx=0x17b3ed8 调 ctor 0x53d3a0 并 atexit(0x53db10)，返回 0x17b3ed8 单例；调用点 0x422d2c/0x422d44 后调 0x53d460(InitSkyBox)+AddSkyBox ⇒ GetSkyBoxNode。",
+    "evidence_refs": [
+      "data/annotations/functions.json",
+      "data/annotations/decompile_plan/entity_decisions.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop2 2026-12-18 batch-cbt: S2 232/232, errors 0, L1 576 (+1), declared_undefined 143→126; commit 1899276f1"
+    }
+  },
+  {
+    "id": "ev_0189",
+    "subject": "j_Method_4D70B0_thunk+compiler_init",
+    "claim": "0x504e20 j_Method_4D70B0 为 jmp thunk→0x4d70b0(5B e9...)，functions.json 已有声明条目但 plan declaration_only 排除致 link 报 ?j_Method_4D70B0@@YA_NPAX@Z；移除排除以发射定义。compiler_init 0x5090a0(external_exclusions)/0x509230/0x511ca0/0x512420(entity_decisions) 均 functions.json 已有声明，移除 declaration_only 排除以发射定义；四体为编译器静态初始化写入全局指针。",
+    "evidence_refs": [
+      "data/annotations/decompile_plan/entity_decisions.json",
+      "data/annotations/decompile_plan/external_exclusions.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop2 2026-12-18 batch-cbt: S2 232/232, errors 0, L1 576 (+1), declared_undefined 143→126; commit 1899276f1"
+    }
+  },
+  {
+    "id": "ev_0190",
+    "subject": "CEffectSystem::DestroyAllEffects",
+    "claim": "0x004c5910 体(0x4c5910-0x4c593d)：循环 [this+0x114] 次 call 0x4c5b30(this,i) 后 call 0x4c5850(this) Reset；调用面 0x4c5840 jmp 0x4c5910；PDB CEffectSystem::DestroyAllEffect() 59B 同形；避免与已有 0x4c6410 DestroyAllEffect 重名，用 DestroyAllEffects。",
+    "evidence_refs": [
+      "asm/pal3/decomp/CEffectSystem_DestroyAllEffectsvoid_004c5910.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0191",
+    "subject": "CEffectSystem::FindEffectIndex",
+    "claim": "0x004c5940 体：call 0x4c5b50(this,arg) 后扫描 [this+0x118] 数组比较 *(entry+8)==arg，返回下标或 -1；ret 4；PDB CEffectSystem::GetEffectIndex(CEffect*) 124B 同形。",
+    "evidence_refs": [
+      "asm/pal3/decomp/CEffectSystem_FindEffectIndexint_004c5940.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0192",
+    "subject": "CEffectSystem::InitEffectSystem",
+    "claim": "0x004c5d00 体(80B)：清 this+0x18020 起 stride 0x44 的 0x800 槽(0x401810 各 0xc 字节)，写 vptr 0x56f824，rep stosd 0xf00a dwords 清对象，call 0x4c5d80，globals[0xde9384]=arg1(display)，返回 this；ret 4；PDB ctor CEffectSystem(gbGfxManager*) 91B 同形。",
+    "evidence_refs": [
+      "asm/pal3/decomp/CEffectSystem_InitEffectSystemgbGfxManager_004c5d00.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0193",
+    "subject": "CEffectSystem::AddEffectInstance",
+    "claim": "0x004c5fa0 体：在 this+0x24 起 stride 0x30 的 0x800 槽找空槽，拷 12 dword(arg1) 到记录+0x1c，置占用位+0x24，维护 [this+0x18] 高水位与 [this+0x3a020+idx*4] 映射，[this+0x1801c]++，调 [vtable+0x1c](UpdateEffectState) 传槽号，返回 1/0；ret 4；调用点 0x4c62f2(CEffectSystem::Destroy 体)。",
+    "evidence_refs": [
+      "asm/pal3/decomp/CEffectSystem_AddEffectInstancevoid_004c5fa0.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0194",
+    "subject": "CEffectSystem::ReleaseEffectSlot",
+    "claim": "0x004c60e0 体：arg1=nSlotIndex；清占用位 [this+n*0x30+0x24]=0；将末槽 0x11 dwords 移入并更新两处映射；[this+0x1801c]--；若 n==[this+0x18]-1 则 [this+0x18]--；ret 4；唯一调用点 ProcessEffects 0x4c5e80。",
+    "evidence_refs": [
+      "asm/pal3/decomp/CEffectSystem_ReleaseEffectSlotint_004c60e0.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0195",
+    "subject": "CMeteorChain::AddNewNode",
+    "claim": "0x004cd340 体(ret 8)：从 [ecx+0x18] 空闲链弹节点挂到 [ecx+0x14]；node+0x18=1，+0xc=[ecx+0x28] m_fMaxLum，+0x10=[ecx+0x30] m_fMaxWidth，+0x14=arg2 float fCurTime，从 arg1 拷 3 float 到 +0；PDB CMeteorChain::AddNewNode(const gbVec3D*, float) 145B 同形；调用点 0x4cd03d。",
+    "evidence_refs": [
+      "asm/pal3/decomp/CMeteorChain_AddNewNodegbVec3D_float_004cd340.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0196",
+    "subject": "CMeteorChain::ClearAllNode",
+    "claim": "0x004cd3a0 体：遍历 [ecx+0x14] 首节点链(next=+0x20)，置 node+0x18=0 及 +0/+4/+8/+0xc/+0x10/+0x14 清零；无栈参；PDB CMeteorChain::ClearAllNode() 105B 同形；调用点 CEffMeteor::ProcCommonTask 0x4cc4c0 内。",
+    "evidence_refs": [
+      "asm/pal3/decomp/CMeteorChain_ClearAllNodevoid_004cd3a0.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0197",
+    "subject": "CMeteorChain::Update",
+    "claim": "0x004cd3d0 体(ret 4)：[ecx+0x1c]=arg1(fCurTime，旧值存 +0x20)，遍历节点链衰减 fLum/fWidth 并隐藏过期节点，写顶点到 m_pGeomQuad@4；PDB CMeteorChain::Update(float) 386B 同形；与现有 0x4cd7e0 误标 Update(int,int,int,int*,int,int) 构成重载。",
+    "evidence_refs": [
+      "asm/pal3/decomp/CMeteorChain_Updatefloat_004cd3d0.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0198",
+    "subject": "CMeteorChain::Render",
+    "claim": "0x004cd500 体：经 m_pEM@0 取 gbGfxManager vtable+0xc4 取动态顶点缓冲，遍历 [ecx+0x14] 节点链用 m_pGeomQuad 与 m_pTextureArray 渲染；PDB CMeteorChain::Render() 714B 同形；调用点 CEffMeteor.cpp:513/0x4cd0xx。",
+    "evidence_refs": [
+      "asm/pal3/decomp/CMeteorChain_Rendervoid_004cd500.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0199",
+    "subject": "util::InitCrc32Table",
+    "claim": "0x004d5a00 体：ecx=util*，for i=0..0xff: eax=i<<24，8 次迭代 shl/xor 0x4c11db7，存 [ecx+i*4]=Crc32Table@0；thiscall 无参无栈参；PDB util::InitCrc32Table() 125B 同名同形；唯一调用点 0x4d58a0。",
+    "evidence_refs": [
+      "asm/pal3/decomp/util_InitCrc32Tablevoid_004d5a00.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0200",
+    "subject": "CEffQuake::ProcCommonTask",
+    "claim": "0x004d35e0 体(ret 4)：读 m_nCurTask@0x1c/m_pTask@0x18/m_nCurSubTask@0x20/m_fCurTime@0x10 取 subtask，将 subtask 参数(+0x18/+0x1c/+0x20)写入 [this+4]->[+4]->[+0x14]->[+0x10]+0x68ffc/0x69000/0x69004 摄像机震动偏移，置 subtask+0x41=1、完成时 +8=4；PDB CEffQuake::ProcCommonTask(ulong) 253B 同形；调用面 CEffQuake.cpp:151。",
+    "evidence_refs": [
+      "asm/pal3/decomp/CEffQuake_ProcCommonTaskulong_004d35e0.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0201",
+    "subject": "CEffgbParticle::ProcCommonTask",
+    "claim": "0x004c90c0 体(ret 4)：读 m_nCurTask@0x1c/m_pTask@0x18/m_nCurSubTask@0x20，置 subtask+0x41=1，call 0x4bd7a0/0x4bd7c0，更新 [this+0x34..0x4c] float，完成时 subtask+8=4；PDB CEffgbParticle::ProcCommonTask(ulong) 525B 同形；调用面 CEffgbParticle.cpp:581。",
+    "evidence_refs": [
+      "asm/pal3/decomp/CEffgbParticle_ProcCommonTaskulong_004c90c0.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0202",
+    "subject": "CEffMeteor::StartMeteor",
+    "claim": "0x004ccda0 体(thiscall 无参)：循环 i<[this+0x74](m_nMaxChain)，对 m_pMeteor@0x38 每项按 vecPos@0xa0/vecTarget@0xb8/vecStartSpeed@0xc4 及 0x56f9c0/0x56f9c4 常量初始化位置与速度；PDB CEffMeteor::StartMeteor() 464B 同形；调用点 free_functions.cpp:6586。",
+    "evidence_refs": [
+      "asm/pal3/decomp/CEffMeteor_StartMeteorvoid_004ccda0.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0203",
+    "subject": "CTaskTpl_tagEffTaskParam_CEffCylinder::AddSubTask",
+    "claim": "0x004c55f0 体(ret 0x18=6 栈 dword)：ecx=CTaskTpl；按 arg1 nTaskIndex 在 m_pTask@0xc 取 task(stride 0x98) 的 subtask(stride 0x48) 空槽(byte+0x40==0)；清零 72B，+0x40=1/+0x41=0；+0=fp(arg2/arg3 8B PMF)、+8=2、+0xc=++g_effectTaskSeq(0xde9380)、+0x14=arg5(fWaitTime)、+0x18=arg6(fExpectTime)，arg4(pParam)非空拷 16B 到 +0x1c；task+4++；返回槽下标或 -1；PDB CTaskTpl::AddSubTask(int,PMF,tag4DWORD*,float,float) 同形。",
+    "evidence_refs": [
+      "asm/pal3/decomp/CTaskTpl_tagEffTaskParam_CEffCylinder_AddSubTaskint_ulong_ulong_tag4DWORD_float_float_004c55f0.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-18",
+    "resolved": null
+  },
+  {
+    "id": "ev_0204",
+    "subject": "CTaskTpl_tagEffTaskParam_CEffGrid::AddSubTask",
+    "claim": "0x004cb130 体(ret 0x18=6 栈 dword)：ecx=CTaskTpl；按 arg1 nTaskIndex 在 m_pTask@0xc 取 task(stride 0x98) 的 subtask(stride 0x48) 空槽(byte+0x40==0)；清零 72B，+0x40=1/+0x41=0；+0=fp(arg2/arg3 8B PMF)、+8=2、+0xc=++g_effectTaskSeq(0xde9380)、+0x14=arg5(fWaitTime)、+0x18=arg6(fExpectTime)，arg4(pParam)非空拷 16B 到 +0x1c；task+4++；返回槽下标或 -1；PDB CTaskTpl::AddSubTask(int,PMF,tag4DWORD*,float,float) 同形。",
+    "evidence_refs": [
+      "asm/pal3/decomp/CTaskTpl_tagEffTaskParam_CEffGrid_AddSubTaskint_ulong_ulong_tag4DWORD_float_float_004cb130.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-18",
+    "resolved": null
+  },
+  {
+    "id": "ev_0205",
+    "subject": "CTaskTpl_tagEffTaskParam_CEffQuad::AddSubTask",
+    "claim": "0x004d3010 体(ret 0x18=6 栈 dword)：ecx=CTaskTpl；按 arg1 nTaskIndex 在 m_pTask@0xc 取 task(stride 0x98) 的 subtask(stride 0x48) 空槽(byte+0x40==0)；清零 72B，+0x40=1/+0x41=0；+0=fp(arg2/arg3 8B PMF)、+8=2、+0xc=++g_effectTaskSeq(0xde9380)、+0x14=arg5(fWaitTime)、+0x18=arg6(fExpectTime)，arg4(pParam)非空拷 16B 到 +0x1c；task+4++；返回槽下标或 -1；PDB CTaskTpl::AddSubTask(int,PMF,tag4DWORD*,float,float) 同形。",
+    "evidence_refs": [
+      "asm/pal3/decomp/CTaskTpl_tagEffTaskParam_CEffQuad_AddSubTaskint_ulong_ulong_tag4DWORD_float_float_004d3010.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-18",
+    "resolved": null
+  },
+  {
+    "id": "ev_0206",
+    "subject": "CTaskTpl_tagEffTaskParam_CEffQuake::AddSubTask",
+    "claim": "0x004d36c0 体(ret 0x18=6 栈 dword)：ecx=CTaskTpl；按 arg1 nTaskIndex 在 m_pTask@0xc 取 task(stride 0x98) 的 subtask(stride 0x48) 空槽(byte+0x40==0)；清零 72B，+0x40=1/+0x41=0；+0=fp(arg2/arg3 8B PMF)、+8=2、+0xc=++g_effectTaskSeq(0xde9380)、+0x14=arg5(fWaitTime)、+0x18=arg6(fExpectTime)，arg4(pParam)非空拷 16B 到 +0x1c；task+4++；返回槽下标或 -1；PDB CTaskTpl::AddSubTask(int,PMF,tag4DWORD*,float,float) 同形。",
+    "evidence_refs": [
+      "asm/pal3/decomp/CTaskTpl_tagEffTaskParam_CEffQuake_AddSubTaskint_ulong_ulong_tag4DWORD_float_float_004d36c0.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-18",
+    "resolved": null
+  },
+  {
+    "id": "ev_0207",
+    "subject": "CTaskTpl_tagEffTaskParam_CEffgbParticle::AddSubTask",
+    "claim": "0x004c9320 体(ret 0x18=6 栈 dword)：ecx=CTaskTpl；按 arg1 nTaskIndex 在 m_pTask@0xc 取 task(stride 0x98) 的 subtask(stride 0x48) 空槽(byte+0x40==0)；清零 72B，+0x40=1/+0x41=0；+0=fp(arg2/arg3 8B PMF)、+8=2、+0xc=++g_effectTaskSeq(0xde9380)、+0x14=arg5(fWaitTime)、+0x18=arg6(fExpectTime)，arg4(pParam)非空拷 16B 到 +0x1c；task+4++；返回槽下标或 -1；PDB CTaskTpl::AddSubTask(int,PMF,tag4DWORD*,float,float) 同形。",
+    "evidence_refs": [
+      "asm/pal3/decomp/CTaskTpl_tagEffTaskParam_CEffgbParticle_AddSubTaskint_ulong_ulong_tag4DWORD_float_float_004c9320.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-18",
+    "resolved": null
+  },
+  {
+    "id": "ev_0208",
+    "subject": "sg_particle_scene::sg_particle_scene",
+    "claim": "0x004ba270 体(ecx=scene 基址；ParticleEffect ctor 0x4bc760 以 this+4 调)：初始化 4×econtrol@0x118 stride 0x9058(0x4b8820)、4×particle@0x2428c stride 0x5444(0x4b85f0)、4×emitter@0x3939c stride 0x7d58(0x553627 callbacks 0x4b86e0/0x4ba3c0)，写 maxparticle=400 及常量；PDB sg_particle_scene::sg_particle_scene() 568B 同形。",
+    "evidence_refs": [
+      "asm/pal3/decomp/sg_particle_scene_sg_particle_scenevoid_004ba270.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0209",
+    "subject": "sg_particle_scene::reinit_scene",
+    "claim": "0x004ba3d0 体(ecx=scene 基址)：清 16 dword + ecenable@0x24278=1；4×econtrol 调 0x4b8830 并写 [econtrol+0x9054]=this；清 0x100/0x104/0x108/0x24288，maxparticle=400，常量 timescale=1.0/maxfps=85/camerafollowdis=4.0/frontplane=0.1/backplane=100.0；4×particle 0x4b8630、4×emitter 0x4b8770；PDB sg_particle_scene::reinit_scene() 504B 同形；调用点 0x4ba55a。",
+    "evidence_refs": [
+      "asm/pal3/decomp/sg_particle_scene_reinit_scenevoid_004ba3d0.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0210",
+    "subject": "sg_emission_control::update_frame",
+    "claim": "0x004ba150 体(ret 8)：arg1(float elapse_time)→[this+0x48] 并 fadd 到 [this+0x4c]；call 0x4ba230、0x4b8890；达阈值时取 scene(@0x9054)->maxparticle@0x588fc 遍历 400 槽(+0x60 stride 0x5c)以 arg2(D3DXVECTOR3*) 调 0x4b9ea0/0x4ba0b0/0x4b9fa0/0x4babc0；PDB sg_emission_control::update_frame(float,D3DXVECTOR3&) 303B 同形；调用点 0x4bc870。",
+    "evidence_refs": [
+      "asm/pal3/decomp/sg_emission_control_update_framefloat_D3DXVECTOR3_004ba150.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0211",
+    "subject": "sg_emission_control::init_emicontrol",
+    "claim": "0x004ba770 体(ret 8)：arg1→[this+0x904c] pparticle，arg2→[this+0x9050] pemitter；清 +0x48/+0x4c，置 +0x9020=1/+0x9024=0，清 400 particle 槽(+0x60 stride 0x5c)，call 0x4b9e50，最后 call 0x4ba150(this,0,&stackvec)；PDB sg_emission_control::init_emicontrol(sg_particle&,sg_emitter&) 167B 同形；调用点 0x4bd616。",
+    "evidence_refs": [
+      "asm/pal3/decomp/sg_emission_control_init_emicontrolsg_particle_sg_emitter_004ba770.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0212",
+    "subject": "sg_particle::get_particlefrom_file",
+    "claim": "0x004baca0 体(ecx=sg_particle)：arg1=gbVFile* fp；经 Read 读 0x20 字节 particle_name 及各字段(+0x20..)初始化粒子定义；PDB sg_particle::get_particlefrom_file(gbVFile*) 583B 同名同形；调用点 0x4ba6d5。",
+    "evidence_refs": [
+      "asm/pal3/decomp/sg_particle_get_particlefrom_filegbVFile_004baca0.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0213",
+    "subject": "sg_customshape::load_fromBinFile",
+    "claim": "0x004b8300 体(ret 4，ecx=sg_customshape)：arg1=const char* _filename；经 0x56a53c(gbVFile 打开) 打开文件并读 4 字节标记(0x5d41c0) 解析，失败返回 0；PDB sg_customshape::load_fromBinFile(const char*) 687B 同形(load_fromIniFile 仅 13B stub)；调用点 0x4bb037(ecx=sg_emitter+0x7d0c)。",
+    "evidence_refs": [
+      "asm/pal3/decomp/sg_customshape_load_fromBinFilechar_004b8300.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0214",
+    "subject": "sg_customshape::get_vec",
+    "claim": "0x004b8570 体(ret 4，ecx=sg_customshape)：arg1=D3DXVECTOR3* _resvec；count=m_iVecnum@8，idx=rand()%count，src=intervec@0+idx*12 拷 3 float，以 curmat@0xc 经 0x542e39 变换写回；PDB sg_customshape::get_vec(D3DXVECTOR3*) 157B 同形；调用点 sg_emission_control.cpp:447。",
+    "evidence_refs": [
+      "asm/pal3/decomp/sg_customshape_get_vecD3DXVECTOR3_004b8570.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0215",
+    "subject": "PAL3VisNode::GetState",
+    "claim": "0x004b7020 体 4B `8b 41 58 c3` = mov eax,[ecx+0x58]; ret；读 PAL3VisNode::m_nState@0x58（字段 source 已记 getter 0x4B7020 读）；thiscall int 无参；调用点 0x42b21a mov ecx,[esi+4]; call 0x4b7020; cmp eax,-1。",
+    "evidence_refs": [
+      "asm/pal3/decomp/PAL3VisNode_GetStatevoid_004b7020.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0216",
+    "subject": "gbChain1DNode::CreateNode",
+    "claim": "0x004b70c0 体(ret 4)：调用点 0x429bba 以 ecx=&gbChain1DNode 单例调本址(arg=atoi(str))；按 arg 0..4 分配 0x60/0x58dc0/0x424/0xf8/0x74 字节并调 ctor 0x4bd830 RenderTargetNode/0x4bee60 ScreenEffectRingNode/0x4b7c30 ScreenEffectNode/0x4b74a0 UI3DModelNode/0x4b72e0 CEffGroupNode，返回节点指针；返回型 void* 保调用点兼容(RenderTargetNode 无 bases)。",
+    "evidence_refs": [
+      "asm/pal3/decomp/gbChain1DNode_CreateNodeint_004b70c0.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "0016 superseded: final form is free stdcall CreateChainNode per ev_0247 (gbChain1DNode method rolled back: manual SDK header include/gbengine/gbChain.h lacks CreateNode); loop residual S2 236/236 errors 0 L1 579 link declared_undefined 132 /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0217",
+    "subject": "GetChain1DNodeInstance",
+    "claim": "0x004b7220 体(cdecl 无参无栈参)：查标志 0xde6f74，未初始化则置位、ecx=0xde6f70 调 0x4b7080(gbChain1DNode ctor，vtable 0x56f3b8)、atexit 0x4b7260(jmp 0x4b70b0 complete dtor)，返回 &0xde6f70；调用点 0x429bbb。",
+    "evidence_refs": [
+      "asm/pal3/decomp/GetChain1DNodeInstance_004b7220.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0218",
+    "subject": "RandBool",
+    "claim": "0x004b8290 体(cdecl 无参无栈参)：call 0x5541f8(rand)，对结果取模 2(0x80000001 符号修正序列)，neg/sbb/neg 归为 0/1 bool；调用点 0x4b9ed2、0x4ba9ac。",
+    "evidence_refs": [
+      "asm/pal3/decomp/RandBool_004b8290.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0219",
+    "subject": "CEffGroupNode::nullsub",
+    "claim": "0x004b7f70 体 `c2 04 00` = ret 4 ⇒ thiscall 1 栈参；vtable 0x56f3c0 slot1 0x4b7f70；原 sig_model params=[] 与 ABI 矛盾，修正 params=[int nVal]（返回 int，eax 未设）；参考同形 0x4c5e70 CEffectSystem::nullsub ret 8/params(int,int)。",
+    "evidence_refs": [
+      "asm/pal3/decomp/CEffGroupNode_nullsubint_004b7f70.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0220",
+    "subject": "CEffMgr::InitEffClass",
+    "claim": "0x004cded0：export 对 0x004CDED0 报 decompile returned None(Hex-Rays total failure，见 s1_diag.log:91)；保留原 declaration_only exclude；体=效果类注册初始化直线性调用链；无法在本批发射定义，跳过。",
+    "evidence_refs": [
+      "pipeline/_logs/s1_diag.log:91"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-18",
+    "resolved": null
+  },
+  {
+    "id": "ev_0221",
+    "subject": "CEffSParticle::UpdateFrame_4d4fc0",
+    "claim": "0x004d5850 为 adjustor thunk(sub ecx,0xc; jmp 0x4d4fc0)，按 lead 策略跳过：不修改/不发射定义（compiler_regenerated）。",
+    "evidence_refs": [
+      "original/PAL3.exe @0x004d5850"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-18",
+    "resolved": null
+  },
+  {
+    "id": "ev_0222",
+    "subject": "CEffSParticle::CreateTask",
+    "claim": "0x004d5860 为 adjustor thunk(sub ecx,0xc; jmp 0x4d4f00)，按 lead 策略跳过（compiler_regenerated）。",
+    "evidence_refs": [
+      "original/PAL3.exe @0x004d5860"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-18",
+    "resolved": null
+  },
+  {
+    "id": "ev_0223",
+    "subject": "CEffShock::UpdateTasks",
+    "claim": "0x004d4de0 为 adjustor thunk(sub ecx,0xc; jmp 0x4d3dc0)，按 lead 策略跳过（compiler_regenerated）。",
+    "evidence_refs": [
+      "original/PAL3.exe @0x004d4de0"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-18",
+    "resolved": null
+  },
+  {
+    "id": "ev_0224",
+    "subject": "CEffgbParticle::UpdateFrame_4c8bf0",
+    "claim": "0x004c9530 为 adjustor thunk(sub ecx,0xc; jmp 0x4c8bf0)，按 lead 策略跳过（compiler_regenerated）。",
+    "evidence_refs": [
+      "original/PAL3.exe @0x004c9530"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-18",
+    "resolved": null
+  },
+  {
+    "id": "ev_0225",
+    "subject": "CUtil::ShowSlotPage0",
+    "claim": "0x523cd0 体 call 0x523cb0 后按返回值 (>=5?0:arg) 调 0x46d770(LayoutSlotPanelA)+0x471220(ToggleSlot0); CUtil ctor 0x44fbdf 处 ecx=esi=CUtil*; 与 CCBStage::ShowSlotPage0..4 同型; 5 PAGES 0..4 对应 523cd0/523d20/523d70/523dc0/523e10",
+    "evidence_refs": [
+      "data/annotations/structs/CUtil.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop3 2026-12-18 residual: S2 232/232 errors 0 L1 577 declared_undefined 122; symbol resolved; commit 6f2ef528b"
+    }
+  },
+  {
+    "id": "ev_0226",
+    "subject": "CUtil::CountActiveFlags",
+    "claim": "0x523cb0 体 xor eax; 循环 edx=0..3 计 byte[ecx+edx+0x160]!=0 个数; CUtil ctor 0x523130 清该 8B 区; 被 ShowSlotPage0..4 调用; 原 functions.json free Method_3CB0 (无 this 归属) 删除",
+    "evidence_refs": [
+      "data/annotations/structs/CUtil.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop3 2026-12-18 residual: S2 232/232 errors 0 L1 577 declared_undefined 122; symbol resolved; commit 6f2ef528b"
+    }
+  },
+  {
+    "id": "ev_0227",
+    "subject": "CEffMgr::AddEditorTask",
+    "claim": "0x4ce030 thiscall ret 8: call 0x4cdfd0(*desc)==-1 返 0; 否则复制 0x46 dword(280B) desc 到 0x174d330+280*idx (g_EffTable, 0x174d330), 懒初始化 guard 0x1895560 (call 0x4d58a0 + atexit 0x401800), call 0x4d58d0 存 [idx+0x24]; 调用点 0x4eb201 ecx=[edx+0x2c]=CEffMgr*, 2 栈参",
+    "evidence_refs": [
+      "data/annotations/structs/CEffMgr.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop3 2026-12-18 residual: S2 232/232 errors 0 L1 577 declared_undefined 122; symbol resolved; commit 6f2ef528b"
+    }
+  },
+  {
+    "id": "ev_0228",
+    "subject": "SceneObj::RenderRichText",
+    "claim": "0x4533f0 thiscall ret 0x4 1 栈参(&this+0x54): 文字/字体渲染 (gbPrintFontMgr/gbGfxManager/gbColorQuad); 调用点 0x4533d6 SceneObj 函数 ecx=esi=SceneObj; 参数实为指针 (mangled H)",
+    "evidence_refs": [
+      "data/annotations/structs/SceneObj.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop3 2026-12-18 residual: S2 232/232 errors 0 L1 577 declared_undefined 122; symbol resolved; commit 6f2ef528b"
+    }
+  },
+  {
+    "id": "ev_0229",
+    "subject": "TaskBookUI::TaskBookUI",
+    "claim": "0x454830 ctor (vptr 0x56b274, 体布局 UIListBox+UIFrameContainer+UIScene+UIRoleDialog 等, 设 800x600); 调用点 0x44c685 operator new(0x207f0) 后 mov ecx,eax 调用, 存 [UIScenePanel+0x3628]",
+    "evidence_refs": [
+      "data/annotations/structs/TaskBookUI.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop3 2026-12-18 residual: S2 232/232 errors 0 L1 577 declared_undefined 122; symbol resolved; commit 6f2ef528b"
+    }
+  },
+  {
+    "id": "ev_0230",
+    "subject": "CCBRoleState::InitSlotButtons",
+    "claim": "0x456c20 thiscall ret 0x4: SetSelTexture + 循环 i<52 sprintf 创建子按钮, m_nMaxSize=a2; 调用点 0x44c627 operator new(0x14c4) ctor 0x456ab0 后 ecx=obj, 存 [UIScenePanel+0x3620]",
+    "evidence_refs": [
+      "data/annotations/structs/CCBRoleState.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop3 2026-12-18 residual: S2 232/232 errors 0 L1 577 declared_undefined 122; symbol resolved; commit 6f2ef528b"
+    }
+  },
+  {
+    "id": "ev_0231",
+    "subject": "StateUI::InitTabScripts",
+    "claim": "0x484d20 thiscall: 用 g_bRoleFlag1/2, PalScript::OpenScript 于 +0x604/+0x75c/+0x8b4 等, 调 SetUIWndEnabled ×9; 调用点 0x485e22 ecx=esi=StateUI",
+    "evidence_refs": [
+      "data/annotations/structs/StateUI.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop3 2026-12-18 residual: S2 232/232 errors 0 L1 577 declared_undefined 122; symbol resolved; commit 6f2ef528b"
+    }
+  },
+  {
+    "id": "ev_0232",
+    "subject": "PropUI::SetItemDetailVisible",
+    "claim": "0x46f390 thiscall ret 4: 两个虚调用 (this->...vtable slot0, nState) 设置两个嵌入式 UIWnd 可见性; 5 处 PropUI 调用点 (0x46f264/0x46fb49/0x46fd8d/0x470039 等) ecx=esi=PropUI, push byte 参",
+    "evidence_refs": [
+      "data/annotations/structs/PropUI.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop3 2026-12-18 residual: S2 232/232 errors 0 L1 577 declared_undefined 122; symbol resolved; commit 6f2ef528b"
+    }
+  },
+  {
+    "id": "ev_0233",
+    "subject": "SwordUI::Init",
+    "claim": "0x4ab6b0 thiscall ret 4: 从 GDB role 数据填 m_EquipData, UIScene::SetShow(this,0), AllocObject, sub_4A8770, ARC_PlayerAtt::Create×2, UIItem::SetData, Scene::CreateNoteEntry; 调用点 SwordUI 方法 ecx=this",
+    "evidence_refs": [
+      "data/annotations/structs/SwordUI.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop3 2026-12-18 residual: S2 232/232 errors 0 L1 577 declared_undefined 122; symbol resolved; commit 6f2ef528b"
+    }
+  },
+  {
+    "id": "ev_0234",
+    "subject": "SwordUI::InitPurgeEffect",
+    "claim": "0x4a6730 thiscall(void* this): 构造内嵌 2 个 gbImage2D ({c8 49 56 00}=0x5649c8); 调用点 ecx=lea [esi+0x5d718] (SwordUI::m_PurgeEffect 内嵌对象)⇒ functions.json thiscall 自由函数",
+    "evidence_refs": [
+      "data/annotations/functions.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop3 2026-12-18 residual: S2 232/232 errors 0 L1 577 declared_undefined 122; symbol resolved; commit 6f2ef528b"
+    }
+  },
+  {
+    "id": "ev_0235",
+    "subject": "SwordUI::ReleasePurgeEffect",
+    "claim": "0x4a67b0 thiscall(void* this): gbImage2D::Release ×2 + operator delete 数组清理; 调用点同 0x4a6730 ecx=lea [esi+0x5d718]",
+    "evidence_refs": [
+      "data/annotations/functions.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop3 2026-12-18 residual: S2 232/232 errors 0 L1 577 declared_undefined 122; symbol resolved; commit 6f2ef528b"
+    }
+  },
+  {
+    "id": "ev_0236",
+    "subject": "word_A00572",
+    "claim": "0xa00572 BSS (超 .data raw) 零初始化; SwordUI::Init 0x4ab6b0 内 UIFrameContainer 虚调用(vtable+16) 传 (short*)&word_A00572; 邻 byte_A00571 在册; globals.json 原 type skip ⇒ 改 short",
+    "evidence_refs": [
+      "data/annotations/globals.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop3 2026-12-18 residual: S2 232/232 errors 0 L1 577 declared_undefined 122; symbol resolved; commit 6f2ef528b"
+    }
+  },
+  {
+    "id": "ev_0237",
+    "subject": "SceneMap::SceneMap",
+    "claim": "0x420250 thiscall: mov [ecx],0x56aad8 + 清 +4/+8/+0xc (ctor); vtable 0x56aad8 属 SceneMap (0x4202f0/0x4202a0/0x420270; ~SceneMap 0x420290 同表写); SceneMapPlayer ctor SceneMapPlayer.cpp:15 sub_420250(this)",
+    "evidence_refs": [
+      "data/annotations/structs/SceneMap.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop3 2026-12-18 residual: S2 232/232 errors 0 L1 577 declared_undefined 122; symbol resolved; commit 6f2ef528b"
+    }
+  },
+  {
+    "id": "ev_0238",
+    "subject": "RoleSystem::ClampRect",
+    "claim": "0x420380 thiscall ret 4 int *pRect: [0],[4] clamp>=0; [8] vs [ecx+4]-1, [0xc] vs [ecx+8]-1; 调用点 0x420330 GetCurrentID (ecx=RoleSystem, push rect) 与 0x421e13 ClearWaypointBuffer",
+    "evidence_refs": [
+      "data/annotations/structs/RoleSystem.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop3 2026-12-18 residual: S2 232/232 errors 0 L1 577 declared_undefined 122; symbol resolved; commit 6f2ef528b"
+    }
+  },
+  {
+    "id": "ev_0239",
+    "subject": "Scene::ReleaseObjects",
+    "claim": "0x41f8c0 thiscall void(): 释放 m_geomnode@0x84/m_lights@0x88/m_pNoteMapVisNode@0x78650, Role@0xe0e4 (m_nRoleCount@0xe0e0) ×0x412680, tagRoleSlot@0xe0 (m_numobj@0xdc) ×0x4243e0, m_objmap@0xb4, m_bbArray@0xa4, 0x403560(&0x784e4), 清 flags; 调用点 Scene::Close 0x41f800 / Scene::Destroy 0x422df0 (g_SceneBuf stride 0x78664)",
+    "evidence_refs": [
+      "data/annotations/structs/Scene.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop3 2026-12-18 residual: S2 232/232 errors 0 L1 577 declared_undefined 122; symbol resolved; commit 6f2ef528b"
+    }
+  },
+  {
+    "id": "ev_0240",
+    "subject": "MainPropUI::CheckSlotGauge",
+    "claim": "0x4947e0 thiscall ret 0xc 3 栈参: arg0==m_listIndex@0x355fc→1; GetAt(0xc05f30,arg0) 记录 ptr byte[ptr+arg1+0x266]>=1→1; else sprintf(this+0x68,\"\\n      %s\",0xdd8c3c)+UICaption::SetEnable(this+0x333fc,0)+可选 UIRoleSelect::SetByte(this+0x33234,1); 调用点 OnMessage case 1007/1008 (MainPropUI.cpp:1263/1319)",
+    "evidence_refs": [
+      "data/annotations/structs/MainPropUI.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop3 2026-12-18 residual: S2 232/232 errors 0 L1 577 declared_undefined 122; symbol resolved; commit 6f2ef528b"
+    }
+  },
+  {
+    "id": "ev_0241",
+    "subject": "MainPropUI::UpdateGauge",
+    "claim": "0x494880 thiscall ret 4 1 栈参 gaugeIndex: 跳转表 this->[0x174] 0..5 更新 0xc046f4+6 组全局 gauge 槽记录 (GetAt 0xc05f30), 清 0xc043a0 PtrArray (0x40be80), 调 0x493290/0x494d70/0x493420; 调用点 MainPropUI.cpp:1329",
+    "evidence_refs": [
+      "data/annotations/structs/MainPropUI.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop3 2026-12-18 residual: S2 232/232 errors 0 L1 577 declared_undefined 122; symbol resolved; commit 6f2ef528b"
+    }
+  },
+  {
+    "id": "ev_0242",
+    "subject": "ComputeDirectionAngles",
+    "claim": "0x41c900 stdcall ret 0x20 8 栈参 (6 float 坐标 + float* pfYaw + float* pfPitch): atan2(-(x2-x1),(z2-z1))→*pfYaw (+PI if z2>z1), asin((y2-y1)/len)→*pfPitch; 导入 0x56a534 sqrt / 0x554430 asin; 5 调用者各 push 8 dword; free_functions.h 原误声明 3 参",
+    "evidence_refs": [
+      "data/annotations/functions.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop3 2026-12-18 residual: S2 232/232 errors 0 L1 577 declared_undefined 122; symbol resolved; commit 6f2ef528b"
+    }
+  },
+  {
+    "id": "ev_0243",
+    "subject": "UpdateFacePosCache",
+    "claim": "0x51d6e0 cdecl ret: mov eax,ds:0x5705b0; mov ds:0x17ad59c,eax; ret; 0x51d6d0 (RefreshFacePos annotation) jmp 本址; CCBLineupWindow.cpp:392 return (CCBProtectWindow*)sub_51D6E0()",
+    "evidence_refs": [
+      "data/annotations/functions.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop3 2026-12-18 residual: S2 232/232 errors 0 L1 577 declared_undefined 122; symbol resolved; commit 6f2ef528b"
+    }
+  },
+  {
+    "id": "ev_0244",
+    "subject": "GetEditBoxText",
+    "claim": "0x4e5410 free cdecl(HWND) char*: call user32!GetDlgItemTextA(hWnd,0xd,0x17a94e4,250); mov eax,0x17a94e4; ret (29B); 3 调用点 0x4EAE4B/0x4EB053/0x4EB086 无 ecx; Average.json 0x4e5410 Setsize 误挂删除 + plan COMPILER_PRODUCT exclude 删",
+    "evidence_refs": [
+      "data/annotations/functions.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop3 2026-12-18 residual: S2 232/232 errors 0 L1 577 declared_undefined 122; symbol resolved; commit 6f2ef528b"
+    }
+  },
+  {
+    "id": "ev_0245",
+    "subject": "HandleDllEntryUITitle",
+    "claim": "0x47e536 stdcall 体 mov eax,1; ret 0xc (5B); 0x5329be 同体; functions.json 已有 stdcall 3 int 条目; external_exclusions declaration_only crt_runtime 已删以发射定义",
+    "evidence_refs": [
+      "data/annotations/decompile_plan/external_exclusions.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop3 2026-12-18 residual: S2 232/232 errors 0 L1 577 declared_undefined 122; symbol resolved; commit 6f2ef528b"
+    }
+  },
+  {
+    "id": "ev_0246",
+    "subject": "unk_DE54EC",
+    "claim": "0xde54ec .data BSS (超 raw 0x8c000); MagicUI::RefreshAndLayout lstrcpyA((char*)&unk_DE54EC, &dword_DDA63C) (MagicUI.cpp:29/61); 相邻 dword_DE54D4/DA/E0/E6 为 6B 槽, 本址 3B 串槽; globals.json 新增 int 条目解 ?unk_DE54EC@@3HA",
+    "evidence_refs": [
+      "data/annotations/globals.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop3 2026-12-18 residual: S2 232/232 errors 0 L1 577 declared_undefined 122; symbol resolved; commit 6f2ef528b"
+    }
+  },
+  {
+    "id": "ev_0247",
+    "subject": "CreateChainNode",
+    "claim": "0x4b70c0 body (ret 4; mov ecx,[esp+4] nType; switch 0..4 -> operator new(0x55353b) sizes 0x60/0x58dc0/0x424/0xf8/0x74 + ctors 0x4bd830/0x4bee60/0x4b7c30/0x4b74a0/0x4b72e0; returns node eax) ignores incoming ecx; free stdcall void*(int nType), caller 0x429bbb/0x429bc2; gbChain1DNode is manual SDK class in include/gbengine/gbChain.h",
+    "evidence_refs": [
+      "asm disasm 0x4b70c0; include/gbengine/gbChain.h:16"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0248",
+    "subject": "CleanupChain1DNode",
+    "claim": "0x4b7260 bytes b9 70 6f de 00 e9 46 fe ff ff = mov ecx,0xde6f70; jmp 0x4b70b0 complete dtor of gbChain1DNode singleton; cdecl void() atexit callback registered at 0x4b7220; original Actor::CleanupStatic(int) thiscall annotation caused free_functions.cpp C2440 atexit cast",
+    "evidence_refs": [
+      "asm disasm 0x4b7260; pal3/src/Effect/CEffectSystem.cpp? no; free_functions.cpp:6064"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0249",
+    "subject": "DestroySkyBoxNode",
+    "claim": "0x0053db10 体 5B: mov ecx,0x17b3ed8; jmp 0x53d3f0 (CScreenModeNode complete dtor)，是 0x53dad0 GetSkyBoxNode 中 atexit 注册的全局单例销毁回调；原 Actor::Method_DB10(this,int) 归属+原型错误（无 Actor 字段访问；atexit cdecl 需要 -> C2440）。改 functions.json free cdecl void() DestroySkyBoxNode，删 Actor.json 0x0053db10 条目。",
+    "evidence_refs": [
+      "data/annotations/structs/Actor.json",
+      "data/annotations/functions.json:0x0053db10"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop2 2026-12-18 batch-cbt: S2 232/232, errors 0, L1 576 (+1), declared_undefined 143→126; commit 1899276f1"
+    }
+  },
+  {
+    "id": "ev_0250",
+    "subject": "g_szGBinhua",
+    "claim": "0x0058b770/0x0058b784 为 Scene::InitFromRoleSystem(0x41fa90) 引用的字面串 'g_binhua'(9B)/'1n07a'(6B)；反汇编 push 0x58b770 @0x41fde8, push 0x58b784 @0x41fd35，PE .data 可打印+NUL 收尾；globals.json 新增 char[9]/char[6] 条目。",
+    "evidence_refs": [
+      "data/annotations/globals.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop2 2026-12-18 batch-cbt: S2 232/232, errors 0, L1 576 (+1), declared_undefined 143→126; commit 1899276f1"
+    }
+  },
+  {
+    "id": "ev_0251",
+    "subject": "aEnemysneakatta",
+    "claim": "0x005db708/0x005db71c 为 ShowSneakAttackCaption(0x4fd290) decomp 引用的字面串 'EnemySneakAttackUs'/'WeSneakAttackEnemy'（各 19B 含 NUL）；原 globals.json 以 type=skip reason='within g_EffMgr range' 占位导致 C2065；改 char[19] 入档（地址 0x5db708/0x5db71c 互不重叠，.data 字符串区）。",
+    "evidence_refs": [
+      "data/annotations/globals.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop2 2026-12-18 batch-cbt: S2 232/232, errors 0, L1 576 (+1), declared_undefined 143→126; commit 1899276f1"
+    }
+  },
+  {
+    "id": "ev_0252",
+    "subject": "CCBUI::CreateAttackButtons",
+    "claim": "0x00517650 char thiscall() creates UIFrameContainer@this+0x48 and 11 UIPushButtons from g_nSkillItemIDTable[5..15] via aUiCombatAttack_0/1; called from CCBUI::Create 0x5163d0",
+    "evidence_refs": [
+      "asm/pal3/decomp/sub_517650_00517650.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "batch-cbt loop4 验证: S2 232/232 errors 0 L1 576 declared_undefined 143→122; commits 1899276f1/12d826bef/842bee60a"
+    }
+  },
+  {
+    "id": "ev_0253",
+    "subject": "g_bSkyBoxNodeInitialized",
+    "claim": "0x017b3f58 byte guards GetSkyBoxNode(0x53dad0): set to 1 after constructing 0x17b3ed8 CScreenModeNode",
+    "evidence_refs": [
+      "asm/pal3/decomp/sub_53DAD0_0053dad0.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "batch-cbt loop4 验证: S2 232/232 errors 0 L1 576 declared_undefined 143→122; commits 1899276f1/12d826bef/842bee60a"
+    }
+  },
+  {
+    "id": "ev_0254",
+    "subject": "g_nSaveSlotLastID",
+    "claim": "0x00ec9eb0 = 0xec9e70+0x40, last of 16 int IDs of save-slot 0 (stride 15940); indexed [3985*nSlot] by 4CE helpers",
+    "evidence_refs": [
+      "asm/pal3/decomp/sub_4CE7F0_004ce7f0.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "batch-cbt loop4 验证: S2 232/232 errors 0 L1 576 declared_undefined 143→122; commits 1899276f1/12d826bef/842bee60a"
+    }
+  },
+  {
+    "id": "ev_0255",
+    "subject": "g_nSaveSlotLastRecord",
+    "claim": "0x00ecd8d4 = 0xec9e70+0x3a64, last 0x3e0-byte record of save-slot 0 (stride 15940); memset via [3985*nSlot] in 4CE helpers",
+    "evidence_refs": [
+      "asm/pal3/decomp/sub_4CE8A0_004ce8a0.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "batch-cbt loop4 验证: S2 232/232 errors 0 L1 576 declared_undefined 143→122; commits 1899276f1/12d826bef/842bee60a"
+    }
+  },
+  {
+    "id": "ev_0256",
+    "subject": "g_pszCombatAttackBgTemplate",
+    "claim": "0x00570378 char* template pointer loaded at 0x5176f5, points to 0x5df2a0 ui\\combat\\attacksequen\\100.tga (0x517650 CreateAttackButtons)",
+    "evidence_refs": [
+      "asm/pal3/decomp/CCBUI_CreateAttackButtonsvoid_00517650.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "batch-cbt loop4 验证: S2 232/232 errors 0 L1 576 declared_undefined 143→122; commits 1899276f1/12d826bef/842bee60a"
+    }
+  },
+  {
+    "id": "ev_0257",
+    "subject": "g_pszCombatAttackButtonTemplate",
+    "claim": "0x0057037c char* template pointer loaded at 0x517778, points to 0x5df280 ui\\combat\\attacksequen\\305.tga (11 skill buttons in CreateAttackButtons)",
+    "evidence_refs": [
+      "asm/pal3/decomp/CCBUI_CreateAttackButtonsvoid_00517650.json:1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "batch-cbt loop4 验证: S2 232/232 errors 0 L1 576 declared_undefined 143→122; commits 1899276f1/12d826bef/842bee60a"
+    }
+  },
+  {
+    "id": "ev_0258",
+    "subject": "CEffectSystem::HasEffect",
+    "claim": "0x4c5b50 is CEffectSystem::HasEffect(int nEffectID): ecx=this, count=[this+0x114], scans CEffect* array at [this+0x118] cmp [entry+8]==arg, bool ret 4 (objdump 0x4c5b50). Was misattributed Actor::FindByKey in Actor.json + _todo_004C5B50 in functions.json; FindEffectIndex 0x4c5949 call confirms owner; moved to CEffectSystem.json, removed Actor/functions entries.",
+    "evidence_refs": [
+      "objdump:0x4c5b50;0x4c5940;PAL3.exe;i386",
+      "file:data/annotations/structs/CEffectSystem.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
+  },
+  {
+    "id": "ev_0259",
+    "subject": "sg_emission_control::emitter_cycleend",
+    "claim": "0x4ba230 is sg_emission_control::emitter_cycleend(): ecx=this, edx=pemitter[this+0x9050], cyclelength[this+0x58]=[edx+0x9c]-[edx+0xa0], if < total_elatime[this+0x4c] then cycle_loop[edx+0xa4] ? tail-jmp 0x4b9e50 : [this+0x9020]=0; ret (objdump 0x4ba230). Was misattributed Actor::CheckState in Actor.json + _todo_004BA230 in functions.json; caller update_frame 0x4ba150 confirms owner; moved to sg_emission_control.json, removed Actor/functions entries.",
+    "evidence_refs": [
+      "objdump:0x4ba230;0x4b9e50;0x4ba150;PAL3.exe;i386",
+      "file:data/annotations/structs/sg_emission_control.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop residual: S2 236/236 errors 0 L1 579 matched 3590/4033 link declared_undefined 132(-11) signature_mismatch 0; apply 65.1s export 149.3s codegen 511.5s probe 458.2s match 113.2s; /tmp/eff_loop4.log"
+    }
   }
 ]

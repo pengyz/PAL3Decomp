@@ -1,4 +1,4 @@
-[PLAN] skip 视图=plan payload 1874 条（唯一源=decompile_plan；不再读 skip_functions.json）
+[PLAN] skip 视图=plan payload 1813 条（唯一源=decompile_plan；不再读 skip_functions.json）
 [N20 selftest] 现役 N20a=0 N20b=0 N20c=0 (活性单测见 test_n20)
 [vtable] 改进: 168 → 153 (update vtable_baseline.json)
 [Holes] 结构洞（advisory；输入=注解 known_members+binary_size，不读 decomp）
@@ -32,7 +32,7 @@ WARN: N32 ScriptObj::_purevi_2 有声明无定义
 WARN: N32 ScriptObj::UpdateFrame 有声明无定义
 WARN: N32 ScriptObj::slot_unk_1b80 有声明无定义
 WARN: N32 CEffSParticle::UpdateFrame_4d4fc0 有声明无定义
-WARN: N32 合计 31 条虚声明无定义（b 类除外需补/改纯虚）
+WARN: N32 合计 30 条虚声明无定义（b 类除外需补/改纯虚）
 WARN: functions[0x00496190]: '__thiscall' without '::' in 'CreateSceneEntities' (sig: void __thiscall (int)) — likely member function, needs IDA investigation
 WARN: functions[0x0043fec0]: '__thiscall' without '::' in 'SetWindowRect' (sig: int __thiscall (void *, void *)) — likely member function, needs IDA investigation
 WARN: functions[0x00445e50]: '__thiscall' without '::' in 'SetUIWndEnabled' (sig: int __thiscall (int)) — likely member function, needs IDA investigation
@@ -46,20 +46,19 @@ WARN: functions[0x00507b20]: '__thiscall' without '::' in 'UpdateCCTMechanicsMov
 WARN: functions[0x00506340]: '__thiscall' without '::' in 'UpdateCCTLineMove' (sig: void __thiscall (CCCTData *, int)) — likely member function, needs IDA investigation
 WARN: functions[0x00515dd0]: '__thiscall' without '::' in 'DeleteEmptyObject' (sig: void * __thiscall (CCBSystem *, int)) — likely member function, needs IDA investigation
 WARN: functions[0x005062d0]: '__thiscall' without '::' in 'CaptureCurrentCamPos' (sig: bool __thiscall (CCCTData *, float *)) — likely member function, needs IDA investigation
+WARN: functions[0x004fd290]: '__thiscall' without '::' in 'ShowSneakAttackCaption' (sig: int __thiscall (CEffectSystem **, int)) — likely member function, needs IDA investigation
 WARN: OVERLAP-VIEW 合计 19 条（可分解清单 data/status/overlap_view_candidates.json）：OVERLAP-VIEW: dword_AABC03 落在 g_ScreenMode 范围内 +0x7142b，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.buil
 WARN: structs[UICamera]: 'm_bUICameraFlagA' at offset 0x7d 尾部大写单字母 'A'(A-E)——伪语义台账 20261118 CachedA/B 族残种形态, 禁止新增(R6 门禁升级登记)
 WARN: structs[UICamera]: 'm_bUICameraFlagB' at offset 0x7e 尾部大写单字母 'B'(A-E)——伪语义台账 20261118 CachedA/B 族残种形态, 禁止新增(R6 门禁升级登记)
 WARN: CXX_GATE:baseline_stale:same_addr:0x4BEF50:_UIWnd|~UIWnd
 WARN: N15[advisory普查]: 6个有vtable类无ctor证据=伪造候选(身份案队列): CCBUICtrl,PalScriptWaitObj,ScreenEffectRingNode,SkillUI,SwordUI,UIPanel
 WARN: N16:退役字段遗留(迁移中, WARN) declaration_only=0 signature=32 sig=0 (structs 全域含 known_methods；清零后转硬错)
-WARN: REF:gen 树(1797519356)早于最新注解(1797555374)——生成头陈旧, resolve 结果以陈旧声明域为准; codegen 后复跑
+WARN: REF:gen 树(1797572446)早于最新注解(1797574229)——生成头陈旧, resolve 结果以陈旧声明域为准; codegen 后复跑
 WARN: REF:sdk-platform-typedef globals:0x00573860:type type='const IID' —— SDK 平台 typedef（include/pal3 无定义，白名单 #693）
-WARN: N30全局重叠警告（4 类 436 对，判据/样例见 data/status/n30_explained.json）：无定义 35 / 容器视图 319 / 占位伪对象 77 / 元素视图 5
-WARN: N30: double-defined=0 / advisory=1 类,436 对
+WARN: N30全局重叠警告（4 类 437 对，判据/样例见 data/status/n30_explained.json）：无定义 35 / 容器视图 319 / 占位伪对象 78 / 元素视图 5
+WARN: N30: double-defined=0 / advisory=1 类,437 对
 WARN: N13b:CCBStage::UpdateCamera@0x005044f0 发射路由=注解methods直通(依赖apply新鲜度)
-WARN: N13b:CCBStageShadow::CCBStageShadow@0x00511e20 发射路由=注解methods直通(依赖apply新鲜度)
-WARN: N13b:CEffShock::LoadTexture@0x004d4ab0 发射路由=注解methods直通(依赖apply新鲜度)
-WARN: N13b:CEffShock::CreateGeom@0x004d48b0 发射路由=注解methods直通(依赖apply新鲜度)
+WARN: N13b:TaskBookUI::TaskBookUI@0x0056b274 发射路由=注解methods直通(依赖apply新鲜度)
 WARN: N13b:UIFrameWnd::_UIFrameWnd_completeDtor@0x00442d40 发射路由=注解methods直通(依赖apply新鲜度)
 WARN: N20a[CCBUI]:0x00516100 del 压制态 L1 载体(注册符号 va=0x00516100 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
 WARN: N20a[CCBUICtrl]:0x00519360 del 压制态 L1 载体(注册符号 va=0x00519360 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
@@ -71,10 +70,6 @@ WARN: N20a[UIFrameContainer]:0x00442370 del 压制态 L1 载体(注册符号 va=
 WARN: N20a[UISceneFrm]:0x00459240 del 压制态 L1 载体(注册符号 va=0x00459240 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
 WARN: N20a[gbBinkVideo]:0x00524110 del 压制态 L1 载体(注册符号 va=0x00524110 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
 WARN: N22[dtor对偶闭环]: N22a 完全形缺失/误名 4 + N22b 裸claim 2 ——工作清单 data/status/n22_pair_closure.json(三态裁决逐案)
-WARN: name_drift: globals[0x005d3c6c] 注解名'g_afParticleAlphaTable' != IDB名'unk_5D3C6C'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
-WARN: name_drift: globals[0x00a00320] 注解名'g_szEquipCtrlName' != IDB名'unk_A00320'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
-WARN: name_drift: globals[0x00a01b04] 注解名'g_szHockShopRawBtnNameA' != IDB名'dword_A01B04'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
-WARN: name_drift: globals[0x00a01b08] 注解名'g_szHockShopRawBtnNameB' != IDB名'dword_A01B08'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x00d8b4a0] 注解名'dword_D8B4A0' != IDB名'unk_D8B4A0'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x0056af80] 注解名'stru_56AF80' != IDB名'byte_56AF80'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x005706cc] 注解名'stru_5706CC' != IDB名'byte_5706CC'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
@@ -82,7 +77,7 @@ WARN: name_drift: globals[0x0060bdc8] 注解名'stru_60BDC8' != IDB名'dword_60B
 WARN: name_drift: globals[0x00d927ac] 注解名'unk_D927AC' != IDB名'dword_D927AC'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x00d92b91] 注解名'unk_D92B91' != IDB名'dword_D92B91'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x0056b364] 注解名'stru_56B364' != IDB名'byte_56B364'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
-WARN: name_drift: 2 个 decomp 引用的地址后缀标识符无 ida/注解条目(池余部病) — 字节直读取证后补 globals.json 条目: flt_56A778, flt_56AA0C
+WARN: name_drift: 4 个 decomp 引用的地址后缀标识符无 ida/注解条目(池余部病) — 字节直读取证后补 globals.json 条目: byte_DE6F74, flt_56A778, flt_56AA0C, off_5D41C0
 WARN: N27 占位名 advisory 30 条: N27:ARC_RoleAtt:0x6 占位名仍存: _todo_006 (naming_rules §1.3); N27:ARC_RoleAtt:0x74 占位名仍存: _todo_074 (naming_rules §1.3); N27:PalScript:0x728 占位名仍存: _todo_730 (naming_rules §1.3); N27:PalScript:0x764 占位名仍存: _todo_764 (naming_rules §1.3); N27:PalScriptSlotStateOverlay:0x35c 占位名仍存: _todo_4e8 (naming_rules §1.3)
 WARN: N28 地址后缀名缺依据 advisory 58 条: N28:PalScriptMgr:0x13b0 地址后缀名缺依据: m_nField_13AC (naming_rules §1.1); N28:PalScriptMgr:0x146c 地址后缀名缺依据: m_nField_1468 (naming_rules §1.1); N28:PalScriptMgr:0x1494 地址后缀名缺依据: m_nField_1490 (naming_rules §1.1); N28:PalScriptMgr:0x1568 地址后缀名缺依据: m_nField_1564 (naming_rules §1.1); N28:PalScriptMgr:0x1600 地址后缀名缺依据: m_nField_15FC (naming_rules §1.1)
 WARN: N23[STRUCT-HOLE] 新增类 UIPanel uncovered=155B
@@ -109,7 +104,7 @@ WARN: N23[STRUCT-HOLE] 新增类 UIPanel uncovered=155B
   unknown: _fix_637_member_zero_subscript (pipeline/gen/stages/stage5_fixup.py:5410)
   unknown: _fix_637_unknown_libname (pipeline/gen/stages/stage5_fixup.py:5389)
   …余 90 条 unknown（PAL3_FIXUP_PROOF_FULL=1 看全量）
-  (advisory 明细 59 条已折叠为 8 类；PAL3_CHECK_FULL_WARN=1 看明细)
+  (advisory 明细 54 条已折叠为 8 类；PAL3_CHECK_FULL_WARN=1 看明细)
 
 0 new errors, 8 warnings — PASS
 
@@ -117,7 +112,7 @@ WARN: N23[STRUCT-HOLE] 新增类 UIPanel uncovered=155B
 [D] FAIL（根因前置）：注解有 vtables 但生成头 +0x0 不是 vptr 的类 **1 个**
     Role                     size=8704     无 virtual、无 +0x0 vptr 也无 _gap_000
 [A] PASS：没有任何 code 位置的 __vftable
-[B] PASS：145 个 sub_ 符号的声明/调用形参数全部一致（另 89 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
+[B] PASS：76 个 sub_ 符号的声明/调用形参数全部一致（另 39 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
 
 [ADVISORY] 非门禁报告：以下计数不影响任何退出码
 编译阻塞项 1；潜伏项 0  => ADVISORY-ONLY（不阻断）
@@ -139,7 +134,7 @@ APPLY: updating annotations in PAL3.exe.i64 ...
 [D] FAIL（根因前置）：注解有 vtables 但生成头 +0x0 不是 vptr 的类 **1 个**
     Role                     size=8704     无 virtual、无 +0x0 vptr 也无 _gap_000
 [A] PASS：没有任何 code 位置的 __vftable
-[B] PASS：145 个 sub_ 符号的声明/调用形参数全部一致（另 89 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
+[B] PASS：76 个 sub_ 符号的声明/调用形参数全部一致（另 39 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
 
 [ADVISORY] 非门禁报告：以下计数不影响任何退出码
 编译阻塞项 1；潜伏项 0  => ADVISORY-ONLY（不阻断）
