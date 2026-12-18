@@ -62,6 +62,15 @@ def test_pointer_to_container_is_still_4():
     assert E._estimate_member_size('vector<int> *') == 4
 
 
+def test_ida_signed_int_type_normalization():
+    """IDA 的 `signed __int16` 等拼写必须先归一化，数组按元素大小递归。"""
+    assert E._estimate_member_size('signed __int16[12]') == 24
+    assert E._estimate_member_size('signed __int16') == 2
+    assert E._estimate_member_size('unsigned __int16[3]') == 6
+    assert E._estimate_member_size('signed char') == 1
+    assert E._estimate_member_size('signed short[4]') == 8
+
+
 if __name__ == '__main__':
     ok = fail = skip = 0
     for nm, fn in sorted(list(globals().items())):

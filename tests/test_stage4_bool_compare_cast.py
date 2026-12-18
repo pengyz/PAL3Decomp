@@ -48,6 +48,33 @@ class TestBoolCompareCast(unittest.TestCase):
         out = s4.run(code, _Ctx())
         self.assertIn('v9 = (int)(v11 + 24);', out)
 
+    def test_float_literal_arith_with_float_operand_gets_f_suffix(self):
+        code = (
+            "void f(float g)\n{\n"
+            "  float r = 0;\n"
+            "  r = 100.0 * g;\n"
+            "  r = 100.0 + g;\n"
+            "  r = 100.0 / g;\n"
+            "  r = 100.0 - g;\n}\n"
+        )
+        out = s4.run(code, _Ctx())
+        self.assertIn('100.0f * g', out)
+        self.assertIn('100.0f + g', out)
+        self.assertIn('100.0f / g', out)
+        self.assertIn('100.0f - g', out)
+
+    def test_float_literal_not_promoted_with_double_or_int_operand(self):
+        code = (
+            "void f(double d, int n)\n{\n"
+            "  float r = 0;\n"
+            "  r = 100.0 * d;\n"
+            "  r = 100.0 * n;\n}\n"
+        )
+        out = s4.run(code, _Ctx())
+        self.assertIn('100.0 * d', out)
+        self.assertIn('100.0 * n', out)
+        self.assertNotIn('100.0f', out)
+
 
 if __name__ == '__main__':
     unittest.main()
