@@ -3403,18 +3403,6 @@
    },
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(OnEvent): int(v"
   },
-  "0x004ba230": {
-   "name": "CheckState",
-   "name_source": "IDA语义分析 2026-11-01 批8",
-   "name_note": "状态检查（float 比较 + 缓存更新）",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
   "0x004b72c0": {
    "name": "SetDefaultSpeedThunk",
    "source": "挂账④ 放量批4 2026-10-06：thiscall 序言+偏移[0,92,96,100,104,108,112] Actor 多偏移簇证（七偏移簇） | D 案契约正名 2026-10-06：thunk jmp->retn=0 栈参契约（A 级）",
@@ -3482,24 +3470,6 @@
    },
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SortAnimData): "
   },
-  "0x004b7260": {
-   "name": "CleanupStatic",
-   "name_source": "IDA语义分析 2026-11-01 批8",
-   "name_note": "静态数据清理",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "a2"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(CleanupStatic):"
-  },
   "0x0051dfd0": {
    "name": "InitBattleSystem",
    "source": "挂账④ 放量批7 2026-10-06：thiscall 序言+深窗偏移[72,76,80,84,88,92] Actor 六连簇证 | [归属体检 2026-10-25·SUSPECT] offset-match: 越界 55/65 (最大 0xA3BD0), 命中 8（越界比>30% 或弱命中——this 复用/多对象待裁，不撤不路由）",
@@ -3535,23 +3505,6 @@
     "pending": false
    },
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(Remove): int(vo"
-  },
-  "0x004c5b50": {
-   "name": "FindByKey",
-   "name_source": "IDA语义分析 2026-11-01 批9",
-   "name_note": "按键查找（m_pActor 数组遍历）",
-   "sig_model": {
-    "return": "bool",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "nKey"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   }
   },
   "0x0053d390": {
    "name": "Method_D390",

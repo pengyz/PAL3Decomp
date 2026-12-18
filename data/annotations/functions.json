@@ -4505,5 +4505,66 @@
     "varargs": false,
     "pending": false
    }
+  },
+ "0x004b70c0": {
+  "name": "CreateChainNode",
+  "name_source": "binary A 级 2026-12-18（反汇编体+调用点）",
+  "name_note": "0x4b70c0 反汇编体（ret 4；入口 mov ecx,[esp+4] 取唯一栈参 nType；函数体完全不读入参 ecx，仅 switch nType 0..4 调 operator new(0x55353b) 分配 0x60/0x58dc0/0x424/0xf8/0x74 字节并调 ctor 0x4bd830 RenderTargetNode / 0x4bee60 ScreenEffectRingNode / 0x4b7c30 ScreenEffectNode / 0x4b74a0 UI3DModelNode / 0x4b72e0 CEffGroupNode，返回新节点 eax）。调用点 0x429bba: push eax(atoi 结果); call 0x4b7220; mov ecx,eax; call 0x4b70c0（ecx=gbChain1DNode 单例但体不使用）。因体无 this 成员访问、且 gbChain1DNode 类声明在手工 SDK 头 include/gbengine/gbChain.h（非注解生成头，无法加方法），改归自由函数；stdcall(ret 4) 匹配 callee-clean 调用约定。",
+  "evidence_level": "A",
+  "source": "[batch-eff 2026-12-18] 0x004b70c0 -> CreateChainNode (functions.json)；原 plan exclude(between_std_methods)，体不使用 ecx。",
+  "sig_model": {
+   "return": "void *",
+   "cc": "stdcall",
+   "params": [
+    {
+     "type": "int",
+     "name": "nType"
+    }
+   ],
+   "varargs": false,
+   "pending": false
   }
+ },
+ "0x004b7220": {
+  "name": "GetChain1DNodeInstance",
+  "name_source": "binary A 级 2026-12-18（反汇编体+调用点）",
+  "name_note": "0x4b7220 体（不读 ecx，无栈参，cdecl）：检查标志字节 0xde6f74；未初始化则置位、mov ecx,0xde6f70 调 0x4b7080（gbChain1DNode ctor，写 vtable 0x56f3b8）、注册 atexit 0x4b7260（jmp 0x4b70b0 complete dtor）；返回 &0xde6f70（gbChain1DNode 单例）。调用点 0x429bbb。",
+  "evidence_level": "A",
+  "source": "[batch-eff 2026-12-18] 0x004b7220 -> GetChain1DNodeInstance (functions.json)；原 plan exclude(between_std_methods)。",
+  "sig_model": {
+   "return": "gbChain1DNode *",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x004b7260": {
+  "name": "CleanupChain1DNode",
+  "name_source": "binary A 级 2026-12-18（反汇编体+调用点）",
+  "name_note": "0x4b7260 反汇编 `b9 70 6f de 00 mov ecx,0xde6f70; e9 46 fe ff ff jmp 0x4b70b0`：无栈参无 ecx 入参，cdecl void()，把 gbChain1DNode 单例 (0xde6f70) 交给 complete dtor 0x4b70b0；唯一调用点是 0x4b7220 内 `push 0x4b7260; call atexit`（GetChain1DNodeInstance 已注册 atexit 0x4b7260）。原误标 Actor::CleanupStatic(int) thiscall 导致 atexit 函数指针 cast 编译失败（free_functions.cpp C2440）。",
+  "evidence_level": "A",
+  "source": "[batch-eff 2026-12-18] 0x004b7260 -> CleanupChain1DNode (functions.json)；从 Actor.json methods 迁出。",
+  "sig_model": {
+   "return": "void",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x004b8290": {
+  "name": "RandBool",
+  "name_source": "binary A 级 2026-12-18（反汇编体）",
+  "name_note": "0x4b8290 体（不读 ecx，无栈参，cdecl）：call 0x5541f8（rand）；对结果取模 2（0x80000001 符号修正序列）；neg/sbb/neg 归为 0/1 bool；ret。调用点 0x4b9ed2、0x4ba9ac。",
+  "evidence_level": "A",
+  "source": "[batch-eff 2026-12-18] 0x004b8290 -> RandBool (functions.json)；原 plan exclude(between_std_methods)。",
+  "sig_model": {
+   "return": "bool",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ }
 }

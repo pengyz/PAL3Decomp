@@ -165,6 +165,38 @@
    "evidence_level": "unverified"
   }
  },
- "methods": {},
+ "methods": {
+  "0x004ba270": {
+   "name": "sg_particle_scene",
+   "name_source": "binary A 级 2026-12-18（反汇编体+PDB sg_particle_scene::sg_particle_scene）",
+   "name_note": "0x4ba270 体（ecx=scene 基址；调用点 0x4bc760 ParticleEffect ctor 以 this+4 调用）：初始化 4×econtrol@0x118 stride 0x9058（call 0x4b8820 包装 ctor）、4×particle@0x2428c stride 0x5444（call 0x4b85f0）、4×emitter@0x3939c stride 0x7d58（0x553627 ctor 调度，callbacks 0x4b86e0/0x4ba3c0）；写 maxparticle=400 及常量 float；返回 this。PDB sg_particle_scene::sg_particle_scene()（568B）同形。",
+   "evidence_level": "A",
+   "source": "[batch-eff 2026-12-18] 0x004ba270 -> sg_particle_scene::sg_particle_scene(ctor)；原 plan exclude(between_std_methods)。",
+   "flags": [
+    "ctor"
+   ],
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004ba3d0": {
+   "name": "reinit_scene",
+   "name_source": "binary A 级 2026-12-18（反汇编体+PDB sg_particle_scene::reinit_scene）",
+   "name_note": "0x4ba3d0 体（ecx=scene 基址）：清零 16 dword，ecenable[4]@0x24278=1；对 4×econtrol 调 0x4b8830 并写 [econtrol+0x9054]=this；emission_controlnum/particle_num/emitter_num/cur_sel 置 0，maxparticle=400，timescale=1.0/maxfps=85/camerafollowdis=4.0/frontplane=0.1/backplane=100.0；再初始化 4×particle（0x4b8630）与 4×emitter（0x4b8770）。PDB sg_particle_scene::reinit_scene()（504B）同名同形；调用点 0x4ba55a（load_scenefrom_file 起始）。",
+   "evidence_level": "A",
+   "source": "[batch-eff 2026-12-18] 0x004ba3d0 -> sg_particle_scene::reinit_scene；原 plan exclude(between_std_methods)。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  }
+ },
  "members_note": "[R2 2026-11-19] IDA 27 名布局完备: econtrol[4]@0x118 (4x36952→0x24278 ecenable 精确收口)/particle sg_particle[4]@0x2428C/emitter sg_emitter[4]@0x3939C/尾部参数群。语料互证: UpdateParticles(0x4bc7f0) 遍历 econtrol、ParticleEffect::LoadFromFile/LoadTextures 深度访问。"
 }

@@ -440,6 +440,25 @@
    ],
    "flags_evidence": "IDA名字形态=_scalar_dtor_8950(??1/??_G析构族); decomp文件=CEffgbParticle_`scalar_deleting_destructoruint_004c8950 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。",
    "name_note": "| 恢复20261121(batch7修正): 本址=Table B slot0(C7自有槽, vtable绑定真删析构形)——batch7误删(C7拦下); N18律: 删形名槽=~Cls可推导标签+flags载形态; 0x4c87a0(adjustor)/0x4c9540(ICF)非vtable绑定=伴生删除维持"
+  },
+  "0x004c90c0": {
+   "name": "ProcCommonTask",
+   "name_source": "binary A 级 2026-12-18（反汇编体+PDB CEffgbParticle::ProcCommonTask）",
+   "name_note": "0x4c90c0 体（ret 4，thiscall (ulong dwParam)）：读 m_nCurTask@0x1c/m_pTask@0x18/m_nCurSubTask@0x20 取 task/subtask；置 subtask+0x41=1；call 0x4bd7a0/0x4bd7c0（传入 [this+0x30] m_pEffect）；更新 [this+0x34..0x4c] 的尺寸/坐标 float；读 subtask+0x10/+0x18/+0x42，完成时 subtask+8=4。PDB CEffgbParticle::ProcCommonTask(ulong dwParam)（525B）同形。",
+   "evidence_level": "A",
+   "source": "[batch-eff 2026-12-18] 0x004c90c0 -> CEffgbParticle::ProcCommonTask；原 plan exclude(between_std_methods)；调用面 CEffgbParticle.cpp:581 传入 AddSubTask。",
+   "sig_model": {
+    "return": "unsigned long",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "unsigned long",
+      "name": "dwParam"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
   }
  },
  "vtables": [
