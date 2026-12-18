@@ -152,6 +152,20 @@
     "varargs": false,
     "pending": false
    }
+  },
+  "0x004e7d70": {
+   "name": "UpdateCCTEditorFields",
+   "name_source": "binary A 级 2026-12-18（CCBEditor 字段 +0x1f74/+0x1f78 访问与对话框控件填充）",
+   "name_note": "体按 [this+0x1f74]=m_nCurCCTList、[this+0x1f78]=m_nCurCCT 从 m_fpThis 的 CCT 索引表取 204B 条目，填充 GetDlgItem 1162..1202 的约 30 个编辑控件（EditBoxSetInt/Float/ReadOnly）并调 CCBCamControl::SetCircle；调用点 0x4e6223/0x4e643c/0x4e692c 位于 0x4e6020（对话框回调，arg1=CCBEditor*，arg1 来自 pfVal@0x17a94e0；CCBSystem::CreateEditorObj 0x515d10 按 new(0x2598) 构造该对象）内 ecx=同一 CCBEditor*；访问偏移与 CCBEditor known_members 0x1f74/0x1f78 吻合 ⇒ CCBEditor 方法，原 free(CCCTData*) 形态属类型误标。",
+   "evidence_level": "verified",
+   "source": "[batch 2026-12-18] sub_4E7D70→CCBEditor::UpdateCCTEditorFields：原 decomp 文件 sub_4E7D70_004e7d70.json；调用点 CCBEditor*；无 plan 排除。",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
   }
  }
 }

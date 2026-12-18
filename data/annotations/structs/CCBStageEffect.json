@@ -53,6 +53,43 @@
   }
  },
  "methods": {
+  "0x005083b0": {
+   "name": "CCBStageEffect",
+   "name_source": "binary A 级 2026-12-18（CCBStageEffect 布局 + 构造体 + new(0x6390) 调用点）",
+   "name_note": "体：gbVolModNode ctor@+0x10、gbVolModNode[10] ctor@+0xec（elem 0xdc）、清零 m_Linker[384]@0x98c（stride 0x3c）、调 0x408bd0、置 [0x984]/[0x988]=0、[+0x8]=pStage，返回 this，ret 4（SEH 构造体）。调用点 0x4fbdd0：operator new(0x6390) 后 ecx=对象、push CCBStage*，对象存 [CCBStage+0x4c]；CCBStageEffect known_members 0x10/0xec/0x984/0x988/0x98c 全吻合 ⇒ 真 ctor（0x508e30 旧标 ctor 但体读 cbdata.efflinker 到 m_Linker，属历史误名；保留待后批次）。",
+   "evidence_level": "verified",
+   "source": "[batch 2026-12-18] sub_5083B0→CCBStageEffect::CCBStageEffect(CCBStage*)：原 free 声明 ?sub_5083B0@@YAHPAVCCBCamControl@@H@Z；原 decomp signature 误标 CCBCamControl*；无 plan 排除。",
+   "flags": [
+    "ctor"
+   ],
+   "flags_evidence": "SEH 构造体 + 调用点 new 后紧邻调用 + 字段布局吻合（2026-12-18 batch A）",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "pStage",
+      "type": "CCBStage *"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x005084c0": {
+   "name": "InitGeomFlashEffects",
+   "name_source": "binary A 级 2026-12-18（CCBStageEffect +0x984/+0x988 渲染效果创建）",
+   "name_note": "体先调 0x508e30（读 cbdata.efflinker 到 this->m_Linker），new(0xD8) gbVolumeModifier 并设 vtable/光照参数，gbVolModNode::SetVolModObj(this+0x10,v2) 后 Release，再调 gbEffectMgr::NewRenderEffect 两次（gfxscript_geom...，flags 0x401/0x441）写 [this+0x984]=m_pGeomFlashEffect、[this+0x988]=m_pGeomFlashEffect_t，返回 true；调用点 0x4fbe26 紧随 0x5083b0 构造后 ecx=该 CCBStageEffect*；字段偏移与 CCBStageEffect known_members 0x984/0x988 吻合。",
+   "evidence_level": "verified",
+   "source": "[batch 2026-12-18] sub_5084C0→CCBStageEffect::InitGeomFlashEffects：原 free 声明 ?sub_5084C0@@YA_NPAVCCBCamControl@@@Z；原 decomp signature 误标 CCBCamControl*；无 plan 排除。",
+   "sig_model": {
+    "return": "bool",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
   "0x00508e30": {
    "name": "CCBStageEffect",
    "evidence_level": "unverified",
