@@ -795,14 +795,23 @@ def compare_units(passing, flags, decomp_idx, mangled_map, base_idx,
                 p1 += 1
             else:
                 pp += 1
-            rows.append({'file': unit, 'symbol': sym[:80], 'name': e['name'],
+            rows.append({'file': unit, 'symbol': sym, 'name': e['name'],
                          'va': '0x%08x' % e['va'], 'status': status,
                          'match_pct': round(res['match_pct'], 1), 'size': size})
             if not res['perfect']:
                 _okb = text[idx0:idx0 + size]
+                _full = info['bytes']
+                _true_len = len(_full.rstrip(b'\x90\xcc'))
                 detail.setdefault(unit, []).append({
-                    'symbol': sym[:80], 'name': e['name'], 'va': '0x%08x' % e['va'],
+                    'symbol': sym, 'name': e['name'], 'va': '0x%08x' % e['va'],
                     'size': size, 'obj': obj, 'compiled_len': res['compiled_size'],
+                    'compiled_full_len': len(_full),
+                    'true_compiled_len': _true_len,
+                    'reloc_offsets': sorted({int(r) for r in info['relocs']
+                                             if 0 <= int(r) < len(_full)}),
+                    # 完整编译字节（有界 64KiB）+ 旧 tail 字段兼容；长函数不会丢 [256,size)
+                    'compiled_full_hex': _full[:65536].hex(),
+                    'compiled_tail_hex': _full[size:min(len(_full), size + 256)].hex(),
                     'n_diff': len(res['diffs']), 'first_diff': res['first_diff'],
                     'sem_reg': res.get('sem_reg',0), 'sem_real': res.get('sem_real',0),
                     'semantic_match': res.get('semantic_match',False),
