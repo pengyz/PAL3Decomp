@@ -1916,6 +1916,10 @@ _STL_MEMBER_SIZES = {
 
 def _estimate_member_size(mtype):
     """Estimate size of a member from its type string."""
+    # 2026-12-19: ida_structs/内联 UDT 可能给出 `signed __int16` 等 IDA 拼写；
+    # 不做归一化时下面精确匹配表全部落空，默认按 4 字节估计，导致后续 gap 错位
+    # （PalScript::m_RoleSlotArray.overlay.m_EncampSound 被编译到 +0x36a 而非 +0x36c）。
+    mtype = normalize_ida_int_types(str(mtype))
     # F68（第 120 轮）：**数组必须先于指针判断**。
     # 原实现首行是 `if '*' in mtype: return 4`，于是 `gbTexture *[16]` 被判成 4 字节
     # （只算一个指针，忽略 16 个元素）⇒ 循环的 gap 决策据此多补 60 字节。
@@ -1937,7 +1941,7 @@ def _estimate_member_size(mtype):
         return 4
     # Known sizes
     t = mtype.strip()
-    if t in ('char', 'unsigned char', 'BYTE', '_BYTE', 'bool'):
+    if t in ('char', 'signed char', 'unsigned char', 'BYTE', '_BYTE', 'bool'):
         return 1
     if t in ('short', 'unsigned short', 'signed short', 'WORD', '_WORD', 'wchar_t'):
         return 2

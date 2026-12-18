@@ -106,10 +106,22 @@
    "evidence_level": "unverified"
   },
   "0x2c": {
-   "name": "byAlpha",
-   "type": "BYTE",
-   "source": "annotation",
-   "evidence_level": "unverified"
+   "name": "alphaCount",
+   "type": {
+    "union": [
+     {
+      "type": "BYTE",
+      "name": "byAlpha"
+     },
+     {
+      "type": "int",
+      "name": "nCount"
+     }
+    ]
+   },
+   "source": "overlay: 0x2c 既是 BYTE byAlpha（UpdateState 0x4bb... 取 &byAlpha 作字节基址），又被 SetRenderParam 0x4bb190 按 4 字节有符号计数读（mov eax,[esi+0x108]; test eax,eax; jle; cmp eax,edi; jl）",
+   "name_note": "alphaCount: 0x2c 的字节视图 byAlpha 与 dword 计数视图（RenderTarget ApplyScale 循环上界，0x4bb1a8/0x4bb1c1 有符号比较）复用同一 4 字节槽位；计数名 nCount 仅描述循环上界，不推断单位",
+   "evidence_level": "A"
   }
  }
 }

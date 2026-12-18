@@ -3734,14 +3734,14 @@
         "cc": "thiscall",
         "params": [
           {
-            "type": "FILE",
+            "type": "FILE *",
             "name": "Stream"
           }
         ],
         "varargs": false,
         "pending": false
       },
-      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, | 2026-12-19 参数 FILE→FILE*: 二进制 0x421f20 mov ebx,[esp+8] 直接作 FILE* 传 fwrite(0x553957) 调用链; ret 4(1 个 4 字节栈参) 而非 FILE 按值 32B 的 ret 0x20; 调用点 0x538bbc 传 ebp(FILE*)"
     },
     "0x00422140": {
       "name": "ResetModelPaths",
