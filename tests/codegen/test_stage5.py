@@ -12,8 +12,9 @@ sys.path.insert(0, str(PROJECT_ROOT / "pipeline" / "gen"))
 sys.path.insert(0, str(PROJECT_ROOT / "pipeline"))
 sys.path.insert(0, str(PROJECT_ROOT))
 
+from ref_params import _GB_REF_PARAM_FUNCS
+
 from stages.stage5_fixup import (
-    _GB_REF_PARAM_FUNCS,
     _fix_single_ref_arg,
     _fix_operator_new_cast,
     _fix_ref_params,

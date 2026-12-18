@@ -274,8 +274,6 @@ def main():
     else:
         print('report NOT written (ratchet holds previous baseline)')
     return rc
-    print('report -> %s' % OUT_JSON)
-    return 0
 
 
 if __name__ == '__main__':
