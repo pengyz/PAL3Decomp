@@ -4963,5 +4963,32 @@
    "varargs": false,
    "pending": false
   }
+ },
+ "0x004c5c60": {
+  "name": "InitUVSetGridEntry",
+  "name_source": "binary A 级 2026-12-19（反汇编体+0x4c5cd0 调用点）",
+  "name_note": "ev_0322: 0x4c5c60 stdcall ret0xc 3 栈参。入口 ecx=arg1(dest)，push esi/edi 后 0x10(%esp)=arg2(index)、0x14(%esp)=arg3(divisor=0x40)；体：width=0x100/divisor(4)，row=index/width、col=index%width；dest[0]=col*divisor*(1/256)、dest[2]=(col+1)*divisor*(1/256)、dest[1]=row*divisor*(1/256)、dest[3]=(row+1)*divisor*(1/256)（float 写入 +0,+8,+4,+0xc；常量 0x56f5d0 字节 00 00 80 3b = 1/256）。唯一 caller 0x4c5cd0 循环 i<16。",
+  "source": "[batch link3-remaining 2026-12-19] 0x4c5c60 归自由 stdcall 函数（3 参 dest/index/divisor），删 entity_decisions exclude；被 CEffectSystem::InitDefaultUVSet 0x4c5cd0 调用。",
+  "evidence_level": "A",
+  "sig_model": {
+   "return": "void",
+   "cc": "stdcall",
+   "params": [
+    {
+     "type": "float *",
+     "name": "pUVSet"
+    },
+    {
+     "type": "int",
+     "name": "nIndex"
+    },
+    {
+     "type": "int",
+     "name": "nDivisor"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
  }
 }

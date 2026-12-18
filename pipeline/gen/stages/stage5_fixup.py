@@ -3905,6 +3905,7 @@ def _run_inner(code, ctx):
     #     ⇒ `(EXPR).M`）—— 消除「同一 reg_ 变量既作整数又作指针」的矛盾。
     #     必须在 F83 之后（reg_ 名与声明此时才存在）、在 cast 之前（保持 & 形可匹配）。
     code = forward_addr_reg_uses(code)
+    code = fix_reg_member_access_from_types(code)
     code = fix_reg_deref_forms(code)
     code = fix_reg_subscript_reads(code)
     code = fix_reg_write_and_literal_subscripts(code)
@@ -4099,6 +4100,102 @@ def forward_addr_reg_uses(code):
     return out
 
 
+def fix_reg_member_access_from_types(code):
+    """`reg_X->M` 但 reg_X 声明为 unsigned long（F83 标量）⇒ 按已知指针型补铸。
+
+    病灶：decomp 把指针存进寄存器伪名（`reg_EDI = (RoleSystem*)g_pRoleSystem`），
+    F83 提升为 `unsigned long reg_EDI` 后仍保留 `reg_EDI->M` ⇒ C2227。原
+    `forward_addr_reg_uses` 只覆盖 `reg_X = &EXPR` 形；此处覆盖「赋值 RHS 带显式
+    指针铸」或「赋值为 globals.h 已知指针全局」两形。补 `(T *)` 是位恒等变换
+    （同宽 32-bit 指针回转），不改变访问偏移/存储语义。
+
+    仅按**最近一次赋值**推断，赋值处不产生新信息则不动（保守）；每遇到顶层 `{`
+    重置状态，避免跨函数串型。
+    """
+    if not code or 'reg_' not in code or '->' not in code:
+        return code
+    try:
+        from ast_transform import _mask_strings_comments as _msc
+        masked = _msc(code)
+    except Exception:
+        masked = code
+    global_types = _globals_h_types()
+    lines = code.splitlines(keepends=True)
+    mlines = masked.splitlines(keepends=True)
+    # 长度一致才按行处理（掩码保持字符位置/换行）
+    if len(lines) != len(mlines):
+        return code
+    state = {}          # reg -> 指针类型文本（如 'RoleSystem *'）
+    depth = 0
+    out_lines = []
+    for line, mline in zip(lines, mlines):
+        # 顶层 '{' 开启新函数：清空上一条函数的 reg 类型状态。
+        if depth == 0 and '{' in mline:
+            state.clear()
+        depth += mline.count('{') - mline.count('}')
+        if depth < 0:
+            depth = 0
+        ma = _RE_REG_ASSIGN_LINE.match(mline)
+        if ma:
+            rn = ma.group('reg')
+            rhs = ma.group('rhs').strip()
+            # 去掉外层整型铸（F83 产出的 unsigned long / int 等）
+            rhs2 = _RE_REG_INT_CAST_PREFIX.sub('', rhs).strip()
+            # 去掉一层外层圆括号（`(g_pRoleSystem)` / `((T *)...)`）
+            if rhs2.startswith('('):
+                d = 0
+                end = -1
+                for i, ch in enumerate(rhs2):
+                    if ch == '(':
+                        d += 1
+                    elif ch == ')':
+                        d -= 1
+                        if d == 0:
+                            end = i
+                            break
+                if end == len(rhs2) - 1:
+                    rhs2 = rhs2[1:-1].strip()
+            t = None
+            mp = _RE_REG_PTR_CAST_START.match(rhs2)
+            if mp:
+                t = mp.group(1).strip()
+            else:
+                mg = _RE_GLOBAL_IDENT.match(rhs2)
+                if mg and mg.group(1) in global_types:
+                    gt = global_types[mg.group(1)].strip()
+                    if '*' in gt:
+                        t = gt
+            if t and '*' in t:
+                t = re.sub(r'\s+', ' ', t).strip()
+                state[rn] = t
+            elif rn in state:
+                # 后续标量赋值覆盖前值，避免用旧指针型去解释新值
+                state.pop(rn, None)
+        # 对该行所有 reg_X-> 依当前类型改写（跳过赋值行 RHS 内的类型铸本身无 ->）
+        new_line = line
+        if '->' in mline:
+            def _sub(mm):
+                rn = mm.group(1)
+                t = state.get(rn)
+                if not t or '*' not in t:
+                    return mm.group(0)
+                return '((%s)%s)->' % (t, rn)
+            new_line = _RE_REG_ARROW.sub(_sub, line)
+        # `*reg_X` 一元解引用同法补指针型（_ET 占位行交给 fix_reg_deref_forms）。
+        if ('*' in mline and 'reg_' in mline
+                and not mline.lstrip().startswith('//')
+                and not _RE_REG_ET_PLACEHOLDER_ASSIGN.match(mline)):
+            def _sub_deref(mm):
+                prefix, rn = mm.group(1), mm.group(2)
+                t = state.get(rn)
+                if not t or '*' not in t:
+                    return mm.group(0)
+                return '%s*(%s)%s' % (prefix, t, rn)
+            new_line = _RE_REG_UNARY_DEREF.sub(_sub_deref, new_line)
+        out_lines.append(new_line)
+    return ''.join(out_lines)
+
+
 # [I1 残修 2026-10-19] reg_ 解引用形：区分「真读」与「占位宏镜像」
 #
 # 病灶（门禁 I1 残 13 处 · 全链实读）：
@@ -4110,6 +4207,23 @@ def forward_addr_reg_uses(code):
 #      语义；且前邻 `__asm { fstp dword ptr [edi] }` 已包含真实存储指令。
 #      若强行铸成 `*(float *)reg_EDI = (float)_ET1;` 会多出一条 `mov [reg],0`
 #      ⇒ 字节不匹配。故降为注释：零代码产出、信息不丢、可回溯。
+_RE_REG_ASSIGN_LINE = re.compile(
+    r'^[ \t]*(?P<reg>reg_[A-Z]\w*)\s*=\s*(?P<rhs>.*?);\s*$')
+_RE_REG_INT_CAST_PREFIX = re.compile(
+    r'^(?:\(\s*(?:unsigned\s+long|unsigned\s+int|int|_DWORD|DWORD)\s*\)\s*)+')
+_RE_REG_PTR_CAST_START = re.compile(
+    r'^\(\s*([A-Za-z_]\w*(?:::\w+)?(?:\s*\*)+)\s*\)')
+_RE_GLOBAL_IDENT = re.compile(r'^([A-Za-z_]\w*)$')
+_RE_REG_ARROW = re.compile(r'\b(reg_[A-Z]\w*)\s*->')
+# `*reg_X` 形（读/写）沿用同一次赋值的指针型补铸：`*reg_EBP = p.x;`
+# / `v148 = *reg_EBP;` ⇒ `*(float *)reg_EBP`。仅匹配表达式一元位置的 `*`
+# （行首空白 / `=` `(` `,` `[` `{` `;` 之后），不匹配乘法 `a * reg_X`。
+# `_ET` 占位右值由 fix_reg_deref_forms 降为注释，这里跳过避免抢先改写。
+_RE_REG_UNARY_DEREF = re.compile(
+    r'(^[ \t]*|[=(,\[{;]\s*)\*\s*(reg_[A-Z]\w*)')
+_RE_REG_ET_PLACEHOLDER_ASSIGN = re.compile(
+    r'^[ \t]*\*\s*reg_[A-Z]\w*\s*=\s*_ET\d+\s*;')
+
 _RE_REG_DEREF_READ = re.compile(
     r'(\.\s*[xyzw][xyzw]?\s*=\s*)\*\s*(reg_[A-Z]\w*)\s*;')
 # #764：`.Color = *reg_X;`（uint 成员读，非 .x/.y/.z 形）——原规则漏配导致

@@ -628,6 +628,14 @@
   "source": " | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、",
   "type": "const char *"
  },
+ "0x00580a5c": {
+  "category": "game_state",
+  "name": "dword_580A5C",
+  "name_note": "ev_0324: 0x580a5c 起 11 个 int（0x580a5c..0x580a87）；前身 0x580a58 起为 6 对 float {width,height}：{35,50},{115,150},{115,150},{25,50},{25,50},{25,50}（0x580a58=35.0f, 0x580a5c=50.0f ... 0x580a80=25.0f, 0x580a84=50.0f）；RenderSceneChild 0x4019f0 以 this+0x48 索引 *8 取宽高两 dword，dword_580A5C[2i]=height、dword_580A5C[2i-1]@0x580a58 族=width。符号名 dword_580A5C 与生成声明一致（?dword_580A5C@@3PAHA int[]）。",
+  "source": "[batch link3-remaining 2026-12-19] 补 globals 0x00580a5c = int[11]（PE 原字节直读）；A 级读点 0x4019f0。",
+  "type": "int[11]",
+  "evidence_level": "A"
+ },
  "0x00580a88": {
   "category": "string_literal",
   "name": "Format",
@@ -9656,6 +9664,13 @@
   "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真 | 窗口切片定谳20261120: 该地址=g_gamefrm(UIGameFrm)内部子对象窗口(布局锚点表精确互证: +0x290=UIListBox容器段)——IDA切片锚名, 非独立分配",
   "type": "UIListBox"
  },
+ "0x00dba2a8": {
+  "category": "game_state",
+  "name": "g_pUIListBoxDialogSecondaryVtbl",
+  "name_note": "A: 0xDBA2A8 = g_gamefrm+0x290+0x48，UIGameFrm 内 1488B UIListBoxDialog 复合体的第二基类 vptr 槽：ctor 0x451850 末尾 mov [esi+0x48],0x56B16C、dtor 0x451900 写回同值；sub_426EB0 0x428EEE/0x428F0B mov eax,ds:0xDBA2A8 / mov ecx,offset 0xDBA2A8 / call [eax+4] 调第二基类槽#1（0x4503C0 体 mov eax,[ecx-0x10]）。vtable 0x56B16C 无 struct 归属、基类真名未证，按值语义标 void* 指针（唯一直接证据：vptr 值 + 槽调用）。",
+  "source": "binary:0x451850 stores 0x56B16C at [esi+0x48]; 0x451900 same; 0x428EEE loads ds:0xDBA2A8 call [eax+4] | names:secondary base of g_gamefrm+0x290 UIListBoxDialog composite | type pending vtable owner adjudication (void*)",
+  "type": "void *"
+ },
  "0x00dba2b0": {
   "category": "game_state",
   "name": "g_nPalScriptOpAddMoneyState",
@@ -13814,6 +13829,24 @@
   "source": "[#689] probe-missing migration",
   "type": "CHAR[]"
  },
+ "0x0059050c": {
+  "name": "g_nRoleSlotChestOpenChance",
+  "name_note": "tagRoleSlot::Update 0x428cdc 读 byte_59050C[5*roleType+activeRoleIndex]，与 rand()%100 比较决定开箱成功；.data 定义 28 字节表（PE 0x59050C 直读，ev_0339）",
+  "source": "PE .data 0x59050C 直读 28 字节表 + .asm:60883 读点；语义名见 name_note（ev_0339）",
+  "type": "unsigned char[28]"
+ },
+ "0x00590528": {
+  "name": "g_nRoleSlotChestExpMultiplier",
+  "name_note": "tagRoleSlot::Update 0x428c0f 按 (roleSlot+0x51)%3 取索引，乘 g_nRoleSlotChestExpBase 后 /100 累加到开箱奖励；.data 三 int={100,60,20}（ev_0339）",
+  "source": "PE .data 0x590528 直读 {100,60,20} + .asm:60815 读点（ev_0339）",
+  "type": "int[3]"
+ },
+ "0x00590534": {
+  "name": "g_nRoleSlotChestExpBase",
+  "name_note": "tagRoleSlot::Update 0x428c16 读该 int 与开箱尝试次数表相乘后 /100 累加，随后展示 getexp；.data 值 55（ev_0339）",
+  "source": "PE .data 0x590534 直读 int=55 + .asm:60816 读点（ev_0339）",
+  "type": "int"
+ },
  "0x00590538": {
   "name": "a4_0",
   "source": "[#689] probe-missing migration",
@@ -14052,6 +14085,14 @@
   "source": "[batch link-ab 2026-12-18] 支持 0x4792d0；PE .rdata 直读；A 级 objdump。",
   "type": "const float"
  },
+ "0x00dc25b8": {
+  "category": "game_state",
+  "name": "flt_DC25B8",
+  "name_note": "ev_0325: 0xdc25b8 .bss float；写点 0x452570（InitGlobal_DC25B8）：flds [0x56b1b8](12.0f); fadd st,st(0); fstps [0xdc25b8] ⇒ 24.0f；同族 0x452550 初始化 0xdc25bc=12.0f。",
+  "source": "[batch link3-remaining 2026-12-19] 补 globals 0x00dc25b8 = float；A 级 objdump 写点 0x452570+0x452550 同族；BSS 零初始化。",
+  "type": "float",
+  "evidence_level": "A"
+ },
  "0x00dc25bc": {
   "category": "game_state",
   "name": "flt_DC25BC",
@@ -14129,6 +14170,11 @@
   "name": "flt_56A6C8",
   "source": "[#689] pool-conflict migration (referenced global) | [#700] read-only → const float (triage: reads>0 writes=0; asm 无写站点)",
   "type": "const float"
+ },
+ "0x0056a710": {
+  "name": "dbl_56A710",
+  "source": "PE .rdata 0x56A710 直读 8 字节 00 00 00 00 00 00 F0 3F = double 1.0；tagRoleSlot inline asm 读点（ev_0338）",
+  "type": "const double"
  },
  "0x0056a744": {
   "name": "flt_56A744",
@@ -14215,6 +14261,11 @@
   "source": "[#689] pool-conflict migration (referenced global) | [#700] read-only → const float (triage: reads>0 writes=0; asm 无写站点)",
   "type": "const float"
  },
+ "0x0056aa28": {
+  "name": "dbl_56AA28",
+  "source": "PE .rdata 0x56AA28 直读 8 字节 00 00 00 00 00 00 E0 3F = double 0.5；tagRoleSlot inline asm 读点（ev_0338）",
+  "type": "const double"
+ },
  "0x0056aa3c": {
   "name": "flt_56AA3C",
   "source": "[#689] pool-conflict migration (referenced global) | [#700] read-only → const float (triage: reads>0 writes=0; asm 无写站点)",
@@ -14228,6 +14279,16 @@
  "0x0056aa5c": {
   "name": "flt_56AA5C",
   "source": "[#689] pool-conflict migration (referenced global) | [#700] read-only → const float (triage: reads>0 writes=0; asm 无写站点)",
+  "type": "const float"
+ },
+ "0x0056aa74": {
+  "name": "flt_56AA74",
+  "source": "PE .rdata 0x56AA74 直读 4 字节 00 00 40 41 = float 12.0；tagRoleSlot inline asm 读点（ev_0338）",
+  "type": "const float"
+ },
+ "0x0056aa78": {
+  "name": "flt_56AA78",
+  "source": "PE .rdata 0x56AA78 直读 4 字节 00 00 F0 41 = float 30.0；tagRoleSlot inline asm 读点（ev_0338）",
   "type": "const float"
  },
  "0x0056ab10": {
@@ -14263,6 +14324,11 @@
  "0x0056ab4c": {
   "name": "flt_56AB4C",
   "source": "[#689] pool-conflict migration (referenced global) | [#700] read-only → const float (triage: reads>0 writes=0; asm 无写站点)",
+  "type": "const float"
+ },
+ "0x0056ab54": {
+  "name": "flt_56AB54",
+  "source": "PE .rdata 0x56AB54 直读 4 字节 00 00 F0 C1 = float -30.0；tagRoleSlot inline asm 读点（ev_0338）",
   "type": "const float"
  },
  "0x0056aee8": {
