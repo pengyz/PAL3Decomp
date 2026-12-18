@@ -80,16 +80,11 @@ struct gbRenderInfoObj {
 // ============================================================================
 class gbAABBox;
 class gbGfxManager;
-/* [L-VAR 2026-11-11g] LIGHT_TYPE hoisted to global scope: decomp references
-   LIGHT_SPOT unqualified at global scope (PAL3/RoleAtt/CScreenMode, 3 TUs);
-   enums.json annotation has the family as global GBLIGHT_* constants. Enums
-   have no storage -- hoisting is ABI-neutral, name-visible per decomp shape. */
-enum LIGHT_TYPE {
-    LIGHT_POINT = 1,
-    LIGHT_SPOT = 2,
-    LIGHT_DIRECTIONAL = 3
-};
-
+/* [batch-link-imp] LIGHT_TYPE must be nested in gbLightObj: original PAL3.exe imports
+   ?Init@gbLightObj@@QAEXW4LIGHT_TYPE@1@@Z (and gbengine.dll exports the same). The
+   2026-11-11g hoist to global scope changed the mangle to W4LIGHT_TYPE@@. The global
+   unqualified names used by decomp (LIGHT_SPOT, (enum LIGHT_TYPE)0) are kept below as
+   aliases of the nested type, so no caller spelling changes. */
 /* [2026-11-25] LGT_TYPE 家族退役: gbengine.dll 无此 mangle/til 枚举, enums.json
    亦无此键(521-523 历史行号早已退役)。Init 参数家族由二进制三证定谳为 LIGHT_TYPE:
    mangle W4LIGHT_TYPE@1 + IAT 导入调用(call ds:) + 语料渲染 LIGHT_SPOT(值2)。 
@@ -98,6 +93,11 @@ enum LIGHT_TYPE {
 
 class GBAPI gbLightObj : public gbVolumeModifier {
 public:
+    enum LIGHT_TYPE {
+        LIGHT_POINT = 1,
+        LIGHT_SPOT = 2,
+        LIGHT_DIRECTIONAL = 3
+    };
 
     gbLightObj(void);
     gbLightObj(const gbLightObj& other);
@@ -121,6 +121,17 @@ public:
     gbGfxManager * GetGfxManager(int nVal1);  // 0x0042C6E0
     int GetCGEntry(char a2);  // 0x0042C8D0
 };
+// [batch-link-imp] global compatibility spelling for the nested enum (decomp code uses
+// unqualified LIGHT_SPOT and `(enum LIGHT_TYPE)0` at namespace scope). Constant aliases
+// have the nested enum type (so Init's overload matches); the macro makes `enum
+// LIGHT_TYPE` an elaborated specifier for the nested tag (a typedef would not: MSVC6
+// treats `enum Alias` as a distinct block-scope enum). Only used at call sites and in
+// out-of-class member definitions; no declaration of the enum itself follows this line.
+static const gbLightObj::LIGHT_TYPE LIGHT_POINT = gbLightObj::LIGHT_POINT;
+static const gbLightObj::LIGHT_TYPE LIGHT_SPOT = gbLightObj::LIGHT_SPOT;
+static const gbLightObj::LIGHT_TYPE LIGHT_DIRECTIONAL = gbLightObj::LIGHT_DIRECTIONAL;
+#define LIGHT_TYPE gbLightObj::LIGHT_TYPE
+
 
 // ============================================================================
 // gbSceneGraph - main scene graph manager

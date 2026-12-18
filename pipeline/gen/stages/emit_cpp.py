@@ -388,6 +388,11 @@ def collect_undefined_refs(code):
 _undeclared_off_globals = set()
 
 
+# [batch-link-imp] external SDK functions declared in ida_defs.h / SDK headers;
+# never emit a game-side `int Name(...);` forward decl for these.
+_SDK_DECLARED_FUNCS = frozenset(('DirectInput8Create',))
+
+
 def generate_forward_decls(all_code):
     """Generate minimal forward declarations: only what this file actually references."""
     lines = []
@@ -403,6 +408,13 @@ def generate_forward_decls(all_code):
         lines.append("// Forward declarations for unnamed functions")
         for s in sorted(subs):
             if _skip_free_funcs and s in store.free_func_sigs:
+                continue
+            # [batch-link-imp] Functions already declared by the SDK/ida_defs.h are
+            # not game functions: emitting `int DirectInput8Create(...);` here used
+            # to capture the call site and produce C++ `?DirectInput8Create@@YAHZZ`
+            # instead of the stdcall import `_DirectInput8Create@20` (see
+            # tools/vc6/Include/dinput.h:2685 + ida_defs.h pointer-form declare).
+            if s in _SDK_DECLARED_FUNCS:
                 continue
             # [#476] PascalCase 启发式会把**类名**当函数名（类名后缀命中
             # Update/Save/Cleanup/... 词表，如 UITitle_ArcSave）→ 发出

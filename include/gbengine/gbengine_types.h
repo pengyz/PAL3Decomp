@@ -67,7 +67,12 @@ struct gbVec4D {
     float x, y, z, w;
 };
 
-struct GBAPI gbColorQuad {
+/* [batch-link-imp] GBAPI per-member (F70 pattern, same as gbVec3D): the class-level
+   dllimport made MSVC6 emit __imp_??0gbColorQuad@@QAE@K@Z for the inline unsigned long
+   ctor (UIFrameWnd.cpp cast `(gbColorQuad)p_m_fontcolor->Color`) — a symbol gbengine.dll
+   does NOT export (gbengine.def exports only @AAU0@@Z/@EEE@Z/@EEEE@@Z/@XZ). Only the
+   DLL-defined members are imported; inline ctor/assign/conversion stay local inline. */
+struct gbColorQuad {
     union {
         struct {
             unsigned char Blue, Green, Red, Alpha;
@@ -76,15 +81,15 @@ struct GBAPI gbColorQuad {
     };
 
     // Methods (auto-generated)
-    gbColorQuad(struct gbColorQuad & p0);
-    gbColorQuad(unsigned char p0, unsigned char p1, unsigned char p2);
-    gbColorQuad(unsigned char p0, unsigned char p1, unsigned char p2, unsigned char p3);
-    gbColorQuad();
+    GBAPI gbColorQuad(struct gbColorQuad & p0);
+    GBAPI gbColorQuad(unsigned char p0, unsigned char p1, unsigned char p2);
+    GBAPI gbColorQuad(unsigned char p0, unsigned char p1, unsigned char p2, unsigned char p3);
+    GBAPI gbColorQuad();
     gbColorQuad(unsigned long color) { *(unsigned long*)this = color; }
-    struct gbColorQuad & operator=(struct gbColorQuad const & p0);
+    GBAPI struct gbColorQuad & operator=(struct gbColorQuad const & p0);
     struct gbColorQuad & operator=(unsigned long color) { *(unsigned long*)this = color; return *this; }
     operator unsigned long() const { return *(unsigned long*)this; }
-    static int ColorQuadFmt;   // gbengine.dll import (IAT 0x0056A558); the class's GBAPI covers it
+    static GBAPI int ColorQuadFmt;   // gbengine.dll import (IAT 0x0056A558)
 };
 
 struct gbColorFlt {

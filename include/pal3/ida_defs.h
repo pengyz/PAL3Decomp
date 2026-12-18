@@ -34,7 +34,14 @@
 
 // DirectInput 8 (DX SDK provides full dinput.h with IDirectInput8A)
 #define DIRECTINPUT_VERSION 0x0800
+// [batch-link-imp] dinput.h declares DirectInput8Create with C++ REFIID (=const IID&),
+// but the decomp call site passes `&riidltf` (const IID*) and the binary imports the
+// plain stdcall `_DirectInput8Create@20`. Rename the SDK declaration while including
+// dinput.h, then declare the pointer form below (binary evidence: original/PAL3.exe
+// import DINPUT8.DLL -> DirectInput8Create; dinput8.lib exports __imp__DirectInput8Create@20).
+#define DirectInput8Create DirectInput8Create_SDK
 #include <dinput.h>
+#undef DirectInput8Create
 
 // (DirectInput forward declarations moved above GRPinput include)
 
@@ -56,8 +63,7 @@
 #define SHIBYTE(x)  (*(((__int8*)&(x))+1))
 #define SLODWORD(x) (*(((__int32*)&(x))))
 #define SHIDWORD(x) (*(((__int32*)&(x))+1))
-// 挂账⑥ 2026-10-06：三方 Bink API 声明（调用点 2 参证：handle+volume）——无址导入表形
-extern "C" int __cdecl BinkSetVolume(int hBink, __int64 volume);
+// Bink API declarations live together with the rest of Bink below.
 // 阶2批 2026-10-06：MMX 型（MagicUI __m64 C2065 族——MSVC6 内建型缺声明；`__int64` MSVC6 形）
 typedef __int64 __m64;
 #define LODWORD(x)  (*((_DWORD*)&(x)))
@@ -222,18 +228,29 @@ struct _TEB {
 extern "C" long __cdecl _ftol(double);
 extern "C" unsigned char * __cdecl _mbsrchr(const unsigned char *, unsigned int);
 
-// Bink Video SDK (external library, not in PAL3.exe)
+// Bink Video SDK (external library, binkw32.dll; original/PAL3.exe imports
+// BINKW32.DLL -> _BinkOpen@8/_BinkClose@4/_BinkDoFrame@4/_BinkWait@4/
+// _BinkNextFrame@4/_BinkCopyToBuffer@28/_BinkOpenMiles@4/
+// _BinkOpenDirectSound@4/_BinkSetSoundSystem@8/_BinkSetVolume@8).
+// [batch-link-imp] stdcall + dllimport so the mangled names match binkw32.dll's
+// exported stdcall decorations; lib/binkw32.def/.lib provide the import symbols.
+typedef void *(__stdcall *BinkSoundSystemOpenFn)(unsigned int);
 extern "C" {
-void *BinkOpen(void *data, unsigned int flags);
-void BinkClose(void *bink);
-int BinkDoFrame(void *bink);
-int BinkWait(void *bink);
-void BinkNextFrame(void *bink);
-int BinkCopyToBuffer(void *bink, void *buf, int pitch, int height, int x, int y, int flags);
-void *BinkOpenMiles(unsigned int freq);
-void *BinkOpenDirectSound(unsigned int freq);
-int BinkSetSoundSystem(void *soundsys, unsigned int freq);
+__declspec(dllimport) void * __stdcall BinkOpen(void *data, unsigned int flags);
+__declspec(dllimport) void __stdcall BinkClose(void *bink);
+__declspec(dllimport) int __stdcall BinkDoFrame(void *bink);
+__declspec(dllimport) int __stdcall BinkWait(void *bink);
+__declspec(dllimport) void __stdcall BinkNextFrame(void *bink);
+__declspec(dllimport) int __stdcall BinkCopyToBuffer(void *bink, void *buf, int pitch, int height, int x, int y, int flags);
+__declspec(dllimport) void * __stdcall BinkOpenMiles(unsigned int freq);
+__declspec(dllimport) void * __stdcall BinkOpenDirectSound(unsigned int freq);
+__declspec(dllimport) int __stdcall BinkSetSoundSystem(BinkSoundSystemOpenFn soundsys, unsigned int freq);
+__declspec(dllimport) int __stdcall BinkSetVolume(int hBink, int volume);
 }
+// [batch-link-imp] pointer-form DirectInput8Create (see dinput.h rename above);
+// stdcall (_DirectInput8Create@20) resolved by dinput8.lib.
+extern "C" __declspec(dllimport) HRESULT WINAPI DirectInput8Create(
+    HINSTANCE hinst, DWORD dwVersion, const IID *riidltf, LPVOID *ppvOut, LPUNKNOWN punkOuter);
 
 // Forward declarations for types used by decomp but not in VC6 SDK
 // LPSPropValue is from MAPI (propidl.h/mapidefs.h) — not available in VC6
