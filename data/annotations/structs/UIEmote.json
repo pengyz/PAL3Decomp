@@ -68,7 +68,30 @@
      "addr": "0x00445d10"
     }
    ],
-   "source": "[#619 2026-12-09] ctor 0x44e58f `mov [esi],0x56b050` 主表；与 scScriptInstance.json 的 0x56b050 同址，UIEmote 无自有覆盖，按继承表记录。"
+   "source": "[#619 2026-12-09] ctor 0x44e58f `mov [esi],0x56b050` 主表；scScriptInstance.json 侧已清空重复登记，本表=UIEmote 对象主表；slot2 覆盖=0x44e980 Update。"
+  },
+  {
+   "addr": "0x0056b044",
+   "base": "GameObject",
+   "slots": [
+    {
+     "addr": "0x0044eb40",
+     "name": "_sdtor_adj_thunk",
+     "flags": [
+      "dtor"
+     ],
+     "flags_evidence": "[#619/#627 2026-12-09] 体=sub ecx,0x44; jmp 0x44e5c0，GameObject +0x44 子对象到 UIEmote deleting dtor 的 adjustor thunk，编译器 dtor 产物；缺 flags 使 emit_headers 拒绝生成。"
+    },
+    {
+     "addr": "0x0044ab00",
+     "name": "GetType"
+    },
+    {
+     "addr": "0x004af760",
+     "name": "UpdateFrame"
+    }
+   ],
+   "source": "[#619 2026-12-09] ctor 0x44e595 `mov [esi+0x44],0x56b044`，GameObject 基址 +0x44 的 3 槽次级表；原 10 槽混表拆开。"
   }
  ],
  "methods": {
