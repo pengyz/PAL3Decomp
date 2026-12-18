@@ -667,7 +667,30 @@
     "pending": false
    },
    "source": "#65 A: 5052c0 体 32B，`5052c6: mov bl,BYTE PTR [ecx+eax*1+0x639c0]` 循环到 2000、满则返回 -1，读的是 CCBCamControl.m_bPoolInUse[2000]（0x639c0）；裸 ret ⇒ 0 参、返回索引。原挂 CCBStageCam::IsCamValid 被 A 级否定（CCBStageCam size 6272B 不可能含 +0x639c0；PDB IsCamValid(tagCam*) 1 参）⇒ 移到池所属类，名按体语义 GetFreePoolSlot（PDB 同名物 CCCTData::GetFreeSpaceInPool(int) 尺寸 223B 与本函数 32B 不符，故不套 PDB 名）"
-  }
+  },
+  "0x005057b0": {
+    "name": "SetCurrentTask",
+    "name_source": "binary A 级 2026-12-18（反汇编+调用点/字段证据）",
+    "name_note": "反汇编 0x5057b0: thiscall ret 8；先调 0x505290(arg1) 取 count，arg2>=count 则返 0；否则置 [this+0x68fbc]=1(m_bRunning)、调 0x506260(arg1)(ResetCCTList)、置 [this+0x68fd0]=arg1(m_nCurList)、[this+0x68fd4]=arg2(m_nCurTask)，返 1。三偏移与 CCBCamControl known_members 全吻合；调用点 0x4e6aa6 在 0x4e6020 对话框回调中 ecx=Buffer 且 push [obj+0x1f78], push [obj+0x1f74]（整数，decomp 误印 float/NAN）。",
+    "evidence_level": "A",
+    "source": "[batch 2026-12-18] sub_5057B0→CCBCamControl::SetCurrentTask：原 free 声明 int sub_5057B0(); 字段偏移+调用点 A 级；删除 entity_decisions 排除。",
+    "sig_model": {
+     "return": "int",
+     "cc": "thiscall",
+     "params": [
+      {
+       "type": "int",
+       "name": "nList"
+      },
+      {
+       "type": "int",
+       "name": "nTask"
+      }
+     ],
+     "varargs": false,
+     "pending": false
+    }
+   }
  },
  "_attribution_note": "0x00449C20 Render 从本类移除：该类无 IDB vtable 记录、无 RTTI，且 IDA size 430256 = 无 vptr 布局 ⇒ 非多态；Render 为误归属（+4 = 编译器 vptr 插入的特征签名，47/47 全成员 +4 吻合） ｜ 2026-11-27 #58：本类 0x5058F0/0x5060D0/0x506020/0x505930 体证据强（SetCircle/LoadPointer/IsPointerUnderMouse/UpdateCircleSet），回填留后续卡（#57 文档 §10 B-2），本卡不新增方法。",
  "members_note": "[P-1 2026-11-27 #57/#58] 布局 = m_CCT:CCCTData[0,0x68FB0) + 相机尾 25 员 [0x68FB0,0x690B0)，合计 430256=0x690B0。R1 2026-11-26 退役版的 m_Pool tagCCT[2000]@0 / m_bPoolInUse@0x639C0 / m_TaskListIndex@0x64190 三份重复声明已收进 m_CCT（同一存储不得双份声明），尾域成员与证据不变；逐员台账仍见 data/status/ccbcamcontrol_r1_retirement_20261126.json decisions[3..19]。"

@@ -141,6 +141,20 @@
    },
    "evidence_level": "chain_unified",
    "sig_note": "2026-11-18 mangle硬真值全量定谳(Update): int(int,int,int); 原注解无"
-  }
+  },
+  "0x004b9e50": {
+    "name": "RestartEmission",
+    "name_source": "binary A 级 2026-12-18（反汇编+调用点/字段证据）",
+    "name_note": "反汇编 0x4b9e50: thiscall 无栈参 ret；清 [this+0x48](elapsetime)/[0x4c](total_elatime)，写 [this+0x9020]/[0x9024] 发射状态并调 0x4ba150(this,{0,0,0})；偏移与 sg_emission_control known_members 吻合；调用点 0x4ba7da 中 ecx=esi（该发射体）⇒ sg_emission_control::RestartEmission。",
+    "evidence_level": "A",
+    "source": "[batch 2026-12-18] sub_4B9E50→sg_emission_control::RestartEmission：原 free 声明 int sub_4B9E50(); 调用点+字段 A 级；删除 entity_decisions 排除。",
+    "sig_model": {
+     "return": "void",
+     "cc": "thiscall",
+     "params": [],
+     "varargs": false,
+     "pending": false
+    }
+   }
  }
 }

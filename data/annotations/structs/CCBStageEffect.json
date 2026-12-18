@@ -187,6 +187,20 @@
     "varargs": false,
     "pending": false
    }
-  }
+  },
+  "0x00508460": {
+    "name": "InitLightNodes",
+    "name_source": "binary A 级 2026-12-18（反汇编+调用点/字段证据）",
+    "name_note": "反汇编 0x508460: SEH 体、thiscall 无栈参；以 [0x56a524] 的 gbVolModNode 构造子初始化 [this+0x10] 的 m_EnvLight 与 [this+0xec] 的 m_Light[10]（0x553549 构造迭代器，elem=0xdc×10）；两偏移与 CCBStageEffect known_members 吻合。调用点 0x4fbf66 在 CCBStage::Create 清理路径中对 [CCBStage+0x4c] 调用本函数后 operator delete；该指针由 0x4fbdd0 new(0x6390)+CCBStageEffect ctor 0x5083b0 构造并存入 [CCBStage+0x4c] ⇒ 真归属 CCBStageEffect。",
+    "evidence_level": "A",
+    "source": "[batch 2026-12-18] sub_508460→CCBStageEffect::InitLightNodes：原 free 声明 int sub_508460(); 0x4fbdd0 分配/构造点与 0x4fbf66 调用点 A 级；删除 entity_decisions 排除。",
+    "sig_model": {
+     "return": "void",
+     "cc": "thiscall",
+     "params": [],
+     "varargs": false,
+     "pending": false
+    }
+   }
  }
 }

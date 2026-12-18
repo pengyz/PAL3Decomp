@@ -861,7 +861,49 @@
    },
    "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
    "source": "pdb_ret"
-  }
+  },
+  "0x00516170": {
+    "name": "InitMembers",
+    "name_source": "binary A 级 2026-12-18（反汇编+调用点/字段证据）",
+    "name_note": "反汇编 0x516170: thiscall 无栈参；清 [this+0x488]/[0x48c]/[0x48]，rep stosd 0x168 dwords@+0x490、0xb dwords@+0x4c、0x78..0x42c 等字段块，置 [this+0xa40]=0、[this+0xa44]=-1；调用点 0x5160d2（CCBUI ctor 0x5160a0 末尾）与 0x51614b（dtor 0x516100），ecx=this=CCBUI 对象（new(0xA48)@0x51269a+ctor）⇒ CCBUI::InitMembers。",
+    "evidence_level": "A",
+    "source": "[batch 2026-12-18] sub_516170→CCBUI::InitMembers：原 free 声明 int sub_516170(); 成员清零体+ctor/dtor 调用点 A 级；删除 entity_decisions 排除。",
+    "sig_model": {
+     "return": "void",
+     "cc": "thiscall",
+     "params": [],
+     "varargs": false,
+     "pending": false
+    }
+   },
+  "0x005163d0": {
+    "name": "Create",
+    "name_source": "binary A 级 2026-12-18（反汇编+调用点/字段证据）",
+    "name_note": "反汇编 0x5163d0: thiscall 无栈参；先调 0x43dd60（基类 UIListBox 初始化，参 0x320/0x258 等），随后依次调本类 0x516940/0x516a30/0x517650/0x517a50/0x517ac0/0x517b30/0x517ba0/0x517c10/0x517c80/0x517cf0/0x517d60/0x517df0 等 Create*Panel 子函数，任一返回 false 即返 false，全部成功返 true（各支路 setne al 前 test al,al）。调用点 0x5126c8 在 CCBSystem::ProcNormalAttack 中 new(0xA48)+CCBUI ctor(0x5160a0) 后紧接着调用，ecx=new 对象 ⇒ CCBUI::Create。",
+    "evidence_level": "A",
+    "source": "[batch 2026-12-18] sub_5163D0→CCBUI::Create：原 free 声明 int sub_5163D0(); 调用点与子面板创建序列 A 级；删除 entity_decisions 排除。",
+    "sig_model": {
+     "return": "bool",
+     "cc": "thiscall",
+     "params": [],
+     "varargs": false,
+     "pending": false
+    }
+   },
+  "0x00519180": {
+    "name": "ProcessTasks",
+    "name_source": "binary A 级 2026-12-18（反汇编+调用点/字段证据）",
+    "name_note": "反汇编 0x519180: thiscall 无栈参；清 this+0xa30 的任务描述符并置 m_nActiveWindowIndex[+0xa44]=-1；循环 20 个 tagUITask（this+0x490 起，stride 0x48；bValid@+0x10、bFinished@+0x12、fp[4]@+0、偏移@+0xc），有效且未完成时拷贝 fp[4] 到 this+0xa30 并 call fp[0](this+fp[1])；调用点 0x518e33 是 CCBUI::Update 0x518e30 的首条语句，ecx=this=CCBUI ⇒ CCBUI::ProcessTasks。",
+    "evidence_level": "A",
+    "source": "[batch 2026-12-18] sub_519180→CCBUI::ProcessTasks：原 free 声明 int sub_519180(); 任务队列遍历体+Update 调用点 A 级；删除 entity_decisions 排除。",
+    "sig_model": {
+     "return": "void",
+     "cc": "thiscall",
+     "params": [],
+     "varargs": false,
+     "pending": false
+    }
+   }
  },
  "name": "CCBUI",
  "note": " | 身份修正20261121: 0x5160a0=本类真实ctor(写表0x5704A8+this+0x488成员写入直证)——原注册ctor 0x51d6e0 与本ctor双ctor并存待裁; 0x516xxx~0x5192ff族23方法+52成员自CCBUI迁入(旧\"CCBUI\"注册=四路混血: 本类/A116B(0x5704C8)/B~100572B(0x5706CC)/编辑器DlgProc族); m_Task=tagUITask[19]@0x4b8 几何有效(→2576≤2632), 旧CCBTaskSlot[18]闭合2648系循环论证; 本类 binary_size=2632 待分配点硬锚 | 退役20261121: 0x0051d6e0 (读.rdata浮点dword_5705B0存全局dword_17AD59C——数据getter, 非ctor(零this使用/零vtable写/零call)) | 退役20261121: 0x0051d6f0 (jmp 0x51d700 跳转桩——非dtor) | 退役20261121: 0x0051d700 (fld dword_5705B0 / fadd st,st / fstp flt_17AD598——浮点乘二helper, 非Reset(name-pass误标; 真Reset=0x5177b0 671B战斗面板重建体)) | 分配锚20261121: 0xA48=2632硬锚@0x51269a(ProcNormalAttack分配本类) | 换牌20261121: 名CCBUI落地(三线收敛, 见_naming_note); bases修正UIListBox(完全dtor 0x516120尾call ??1UIListBox@0x51615a体证, 旧UIFrameWnd=legacy误标) | 换牌20261121: ValidateSlot@0x449be0留CCBProtectWindow残段(无类证据, 原注册惯性) | C8源模型修正20261121: dtor对翻转——删除式0x00516100→declaration_only, 完全形0x00516120→定义源(体织入stage1剥)",

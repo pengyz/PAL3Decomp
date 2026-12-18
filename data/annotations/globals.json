@@ -2073,16 +2073,14 @@
  "0x005db708": {
   "category": "string_literal",
   "name": "aEnemysneakatta",
-  "reason": "address within g_EffMgr range, not an independent global",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "skip"
+  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入 | 2026-12-18 batch-cbt: ShowSneakAttackCaption(0x4fd290) 解禁后 decomp 直接引用该名；binary .data 0x5db708/0x5db71c 可打印+NUL 收尾，char[19] 实界（0x5db71c+0x13=0x5db72f，下一条 0x5db730）",
+  "type": "char[19]"
  },
  "0x005db71c": {
   "category": "string_literal",
   "name": "aWesneakattacke",
-  "reason": "address within g_EffMgr range, not an independent global",
-  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入",
-  "type": "skip"
+  "source": " | categorize: G2 分类标注：串指纹三条件（可打印+NUL 收尾+指针实参）命中；注册内条目入 | 2026-12-18 batch-cbt: ShowSneakAttackCaption(0x4fd290) 解禁后 decomp 直接引用该名；binary .data 0x5db708/0x5db71c 可打印+NUL 收尾，char[19] 实界（0x5db71c+0x13=0x5db72f，下一条 0x5db730）",
+  "type": "char[19]"
  },
  "0x005db738": {
   "name": "aWitch",
@@ -15425,5 +15423,17 @@
   "name_note": "CCBRoleState::OnMessage case 1002: UICaption::SetEnable((int)(&dword_DD553C + 64 * v10), 0) 以 dword_56B294 表中索引取串；64 int = 256 字节一项 × 52 项（dword_56B294 步进 52 到 0x56b364），BSS 区 [0xDD553C,0xDD893C) 恰 0x3400 字节；表内容运行时填充（PE .data raw 只到 0x20c000，BSS 零）",
   "source": "2026-12-17 loop31：OnMessage deocmp 引用 dword_DD553C 无 globals 条目（新增未解析 dword_DD553C@@3HA）；address 下界=0xDD553C，上界=下一注解全局 g_nUITitleJDHYOnMessageFormat...@0xDD8A3C/0xDD893C 确界 0x3400；交替表 g_szAttrSuffixPrimary@0xDD533C(256B/项) 先例",
   "evidence_note": "读点=CCBRoleState.cpp:308 generated；写法=无（追加）"
- }
+ },
+ "0x0058b770": {
+   "category": "string_literal",
+   "name": "g_szGBinhua",
+   "source": "2026-12-18 batch-cbt: Scene::InitFromRoleSystem(0x41fa90) decomp 引用；binary .data 0x0058b770 字面串 g_binhua（可打印+NUL），反汇编 push 0x0058b770（0x41fde8 / 0x41fd35）",
+   "type": "char[9]"
+  },
+ "0x0058b784": {
+   "category": "string_literal",
+   "name": "a1n07a",
+   "source": "2026-12-18 batch-cbt: Scene::InitFromRoleSystem(0x41fa90) decomp 引用；binary .data 0x0058b784 字面串 1n07a（可打印+NUL），反汇编 push 0x0058b784（0x41fde8 / 0x41fd35）",
+   "type": "char[6]"
+  }
 }

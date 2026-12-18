@@ -111,7 +111,38 @@
    },
    "evidence_level": "binary_dtor_call_target",
    "name_note": "[dtor对偶探针 20261122] 删除式存根 0x0053d3d0 call@3 REL32 目标=本址(+0x20 邻接, 编译器配对语义铁证)——完全形补注(deleted-form 模型精化: 完全形缺失=注解缺口非 ABI 真相)"
-  }
+  },
+  "0x0053d460": {
+    "name": "InitSkyBox",
+    "name_source": "binary A 级 2026-12-18（反汇编+调用点/字段证据）",
+    "name_note": "反汇编 0x53d460: thiscall ret 0x10（arg1=int nLevel 用于路径 %02d，另 3 个 float 未使用）；经 [0xbfda60] 对象 vtable+8 生成 6 张 skybox 面纹理并写 [this+0x58..0x6c]，置 [this+0x70]/[0x74]/[0x78]=0x450ca000，调 [0x56a590] 载入 gfxscript\\skybox.gbf 写 [this+0x7c]，再调 0x401f90。调用点 0x422d2c-0x422d33：v22=sub_53DAD0()（0x17b3ed8 单例，ctor 0x53d3a0/atexit dtor 0x53db10 同址归属本类），随后 gbSceneGraph::AddSkyBox((gbVisNode*)v26) ⇒ 该对象为场景天空盒节点，0x58..0x7c 字段偏移与本类现有 0x53d580/0x53d5d0 访问一致 ⇒ CScreenModeNode::InitSkyBox。",
+    "evidence_level": "A",
+    "source": "[batch 2026-12-18] sub_53D460→CScreenModeNode::InitSkyBox：原 free 声明 int sub_53D460(); 体+调用点 A 级；删除 entity_decisions 排除。",
+    "sig_model": {
+     "return": "void",
+     "cc": "thiscall",
+     "params": [
+      {
+       "type": "int",
+       "name": "nLevel"
+      },
+      {
+       "type": "float",
+       "name": "fA"
+      },
+      {
+       "type": "float",
+       "name": "fB"
+      },
+      {
+       "type": "float",
+       "name": "fC"
+      }
+     ],
+     "varargs": false,
+     "pending": false
+    }
+   }
  },
  "base_size": 88,
  "vtables": [
