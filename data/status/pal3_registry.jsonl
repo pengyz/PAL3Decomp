@@ -1066,6 +1066,7 @@
 {"addr": "0x004c5820", "name": "CEffectSystem::Create(int)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "match_L1", "match_pct": 100.0, "size": 26}
 {"addr": "0x004c5840", "name": "CEffectSystem::DestroyEffects(void)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "match_L1", "match_pct": 100.0, "size": 5}
 {"addr": "0x004c5850", "name": "CEffectSystem::Reset(void)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "partial", "match_pct": 56.7, "size": 97}
+{"addr": "0x004c58c0", "name": "CEffectSystem::CreateRenderEffects(void)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "partial", "match_pct": 31.8, "size": 66}
 {"addr": "0x004c5910", "name": "CEffectSystem::DestroyAllEffects(void)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "partial", "match_pct": 33.3, "size": 45}
 {"addr": "0x004c5940", "name": "CEffectSystem::FindEffectIndex(int)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "partial", "match_pct": 5.1, "size": 59}
 {"addr": "0x004c5980", "name": "CEffectSystem::CreateEffectInstance(int)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "partial", "match_pct": 5.4, "size": 276}
@@ -1073,6 +1074,7 @@
 {"addr": "0x004c5b30", "name": "CEffectSystem::DestroyEffectByIndex(int)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "match_L1", "match_pct": 100.0, "size": 23}
 {"addr": "0x004c5b50", "name": "CEffectSystem::HasEffect(int)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "partial", "match_pct": 17.5, "size": 57}
 {"addr": "0x004c5b90", "name": "CEffectSystem::SetEffectVisible(int,uchar)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "partial", "match_pct": 6.5, "size": 31}
+{"addr": "0x004c5cd0", "name": "CEffectSystem::InitDefaultUVSet(void)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "partial", "match_pct": 17.6, "size": 34}
 {"addr": "0x004c5d00", "name": "CEffectSystem::InitEffectSystem(gbGfxManager *)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "partial", "match_pct": 6.2, "size": 80}
 {"addr": "0x004c5d70", "name": "CEffectSystem::~CEffectSystem(void)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "partial", "match_pct": 9.1, "size": 11}
 {"addr": "0x004c5d50", "name": "CEffectSystem::`scalar deleting destructor'(uint)", "file": "pal3/src/Effect/CEffectSystem.cpp", "status": "partial", "match_pct": 26.7, "size": 30}
@@ -1169,7 +1171,7 @@
 {"addr": "0x00404760", "name": "PAL3::PAL3(void)", "file": "pal3/src/GameBase/PAL3.cpp", "status": "partial", "match_pct": 38.2, "size": 131}
 {"addr": "0x00404800", "name": "PAL3::InitGame(int)", "file": "pal3/src/GameBase/PAL3.cpp", "status": "partial", "match_pct": 49.8, "size": 1331}
 {"addr": "0x00404ff0", "name": "PAL3::InitGFX(void)", "file": "pal3/src/GameBase/PAL3.cpp", "status": "partial", "match_pct": 26.1, "size": 786}
-{"addr": "0x00405330", "name": "PAL3::CreateEffectSystem(void)", "file": "pal3/src/GameBase/PAL3.cpp", "status": "partial", "match_pct": 24.5, "size": 546}
+{"addr": "0x00405330", "name": "PAL3::CreateEffectSystem(void)", "file": "pal3/src/GameBase/PAL3.cpp", "status": "partial", "match_pct": 24.7, "size": 546}
 {"addr": "0x004055a0", "name": "PAL3::DestroyEffectSystem(void)", "file": "pal3/src/GameBase/PAL3.cpp", "status": "partial", "match_pct": 48.8, "size": 41}
 {"addr": "0x004055d0", "name": "PAL3::Update(float)", "file": "pal3/src/GameBase/PAL3.cpp", "status": "partial", "match_pct": 42.1, "size": 1531}
 {"addr": "0x00405c00", "name": "PAL3::Render(void)", "file": "pal3/src/GameBase/PAL3.cpp", "status": "partial", "match_pct": 37.0, "size": 1542}
@@ -1207,7 +1209,6 @@
 {"addr": "0x004bded0", "name": "PAL3::InvalidateSnapH(void)", "file": "pal3/src/GameBase/PAL3.cpp", "status": "partial", "match_pct": 57.1, "size": 7}
 {"addr": "0x004bfd20", "name": "PAL3::GetValue(void)", "file": "pal3/src/GameBase/PAL3.cpp", "status": "partial", "match_pct": 52.9, "size": 51}
 {"addr": "0x004c0400", "name": "PAL3::ClearAdditiveEffects(void)", "file": "pal3/src/GameBase/PAL3.cpp", "status": "match_L1", "match_pct": 100.0, "size": 65}
-{"addr": "0x004c58c0", "name": "PAL3::CreateRenderEffects(void)", "file": "pal3/src/GameBase/PAL3.cpp", "status": "partial", "match_pct": 36.4, "size": 66}
 {"addr": "0x00527c30", "name": "PAL3::HandleDeviceLost(void)", "file": "pal3/src/GameBase/PAL3.cpp", "status": "partial", "match_pct": 55.6, "size": 153}
 {"addr": "0x00532f60", "name": "PAL3::CheckViewCollision(void)", "file": "pal3/src/GameBase/PAL3.cpp", "status": "partial", "match_pct": 14.9, "size": 395}
 {"addr": "0x00569020", "name": "PAL3::RandomPickValues(int,int,int)", "file": "pal3/src/GameBase/PAL3.cpp", "status": "partial", "match_pct": 3.6, "size": 224}
@@ -2370,6 +2371,7 @@
 {"addr": "0x004baca0", "name": "sg_particle::get_particlefrom_file(gbVFile *)", "file": "pal3/src/Misc/sg_particle.cpp", "status": "partial", "match_pct": 25.1, "size": 438}
 {"addr": "0x004ba270", "name": "sg_particle_scene::sg_particle_scene(void)", "file": "pal3/src/Misc/sg_particle_scene.cpp", "status": "partial", "match_pct": 13.8, "size": 334}
 {"addr": "0x004ba3d0", "name": "sg_particle_scene::reinit_scene(void)", "file": "pal3/src/Misc/sg_particle_scene.cpp", "status": "partial", "match_pct": 10.8, "size": 306}
+{"addr": "0x00426eb0", "name": "tagRoleSlot::Update(float)", "file": "pal3/src/Misc/tagRoleSlot.cpp", "status": "partial", "match_pct": 21.9, "size": 11026}
 {"addr": "0x004d5a00", "name": "util::InitCrc32Table(void)", "file": "pal3/src/Misc/util.cpp", "status": "partial", "match_pct": 30.0, "size": 50}
 {"addr": "0x0047a400", "name": "RenderTarget::InitParticleRenders(void)", "file": "pal3/src/Render/RenderTarget.cpp", "status": "partial", "match_pct": 23.3, "size": 377}
 {"addr": "0x004867f0", "name": "RenderTarget::InitChildPanels(void)", "file": "pal3/src/Render/RenderTarget.cpp", "status": "partial", "match_pct": 14.3, "size": 1262}
@@ -2817,7 +2819,7 @@
 {"addr": "0x0041fe30", "name": "Scene::LoadSceneResources(char const *,char const *)", "file": "pal3/src/Scene/Scene.cpp", "status": "partial", "match_pct": 31.3, "size": 613}
 {"addr": "0x004200a0", "name": "Scene::ProcessNoteMap(int)", "file": "pal3/src/Scene/Scene.cpp", "status": "partial", "match_pct": 35.7, "size": 112}
 {"addr": "0x00420110", "name": "Scene::RenderWithStack(void *)", "file": "pal3/src/Scene/Scene.cpp", "status": "match_L1", "match_pct": 100.0, "size": 62}
-{"addr": "0x00420150", "name": "Scene::UIUpdate(double,double)", "file": "pal3/src/Scene/Scene.cpp", "status": "partial", "match_pct": 10.4, "size": 163}
+{"addr": "0x00420150", "name": "Scene::UIUpdate(double,double)", "file": "pal3/src/Scene/Scene.cpp", "status": "partial", "match_pct": 11.0, "size": 163}
 {"addr": "0x00420200", "name": "Scene::FindSceneObjectByID(ushort)", "file": "pal3/src/Scene/Scene.cpp", "status": "partial", "match_pct": 19.5, "size": 77}
 {"addr": "0x00420a10", "name": "Scene::IsTileInBounds(int,int,int)", "file": "pal3/src/Scene/Scene.cpp", "status": "partial", "match_pct": 5.6, "size": 125}
 {"addr": "0x00420f50", "name": "Scene::GetMapNodePtr(int)", "file": "pal3/src/Scene/Scene.cpp", "status": "match_L1", "match_pct": 100.0, "size": 17}
@@ -3152,7 +3154,7 @@
 {"addr": "0x00419200", "name": "ScriptSystem::SmoothTrackTarget(float,float,float,float)", "file": "pal3/src/Script/ScriptSystem.cpp", "status": "partial", "match_pct": 18.2, "size": 691}
 {"addr": "0x004194c0", "name": "ScriptSystem::UpdateObjects(float)", "file": "pal3/src/Script/ScriptSystem.cpp", "status": "partial", "match_pct": 20.5, "size": 454}
 {"addr": "0x0041efa0", "name": "ScriptSystem::Init(void)", "file": "pal3/src/Script/ScriptSystem.cpp", "status": "partial", "match_pct": 40.3, "size": 372}
-{"addr": "0x004890a0", "name": "ScriptSystem::ProcessScriptEvent(int,int,int)", "file": "pal3/src/Script/ScriptSystem.cpp", "status": "partial", "match_pct": 19.2, "size": 2809}
+{"addr": "0x004890a0", "name": "ScriptSystem::ProcessScriptEvent(int,int,int)", "file": "pal3/src/Script/ScriptSystem.cpp", "status": "partial", "match_pct": 19.3, "size": 2809}
 {"addr": "0x00494040", "name": "EquipUI::UpdateSlot(int,int,int)", "file": "pal3/src/UI/EquipUI.cpp", "status": "partial", "match_pct": 30.4, "size": 161}
 {"addr": "0x00494250", "name": "EquipUI::ResetProgressList(void)", "file": "pal3/src/UI/EquipUI.cpp", "status": "partial", "match_pct": 37.6, "size": 869}
 {"addr": "0x00494d70", "name": "EquipUI::HandleInput(int,int)", "file": "pal3/src/UI/EquipUI.cpp", "status": "partial", "match_pct": 24.8, "size": 3859}

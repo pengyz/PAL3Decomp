@@ -2,18 +2,18 @@
   "meta": {
     "census": {
       "census_source": "/home/peng/workspace/PAL3Decomp/data/status/link_census.json",
-      "generated_at": "2026-12-19T04:03:53",
-      "unique": 16
+      "generated_at": "2026-12-19T05:51:00",
+      "unique": 12
     },
-    "total": 16,
+    "total": 12,
     "counts": {
       "crt_boundary": 2,
       "unit_not_linked": 0,
-      "declared_undefined": 14,
+      "declared_undefined": 10,
       "signature_mismatch": 0,
       "engine_sdk_boundary": 0
     },
-    "sum": 16,
+    "sum": 12,
     "rule": "one symbol -> one bucket; precedence CRT > __imp_ > gb > def/status > no-def"
   },
   "buckets": {
@@ -192,29 +192,16 @@
         "evidence_file_line": "data/annotations/structs/CEffgbParticle.json:407"
       },
       {
-        "symbol": "?sub_4C5CD0@@YAHZZ",
-        "raw_symbol": "?sub_4C5CD0@@YAHZZ",
+        "symbol": "?sub_53F570@@YAHZZ",
+        "raw_symbol": "?sub_53F570@@YAHZZ",
         "class": null,
-        "method": "sub_4C5CD0",
+        "method": "sub_53F570",
         "ref_sites": 1,
         "census_ref": "link_census:91",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
         "evidence_file_line": "data/status/link_census.json:91",
-        "source_ref": "pal3/src/GameBase/PAL3.cpp:92"
-      },
-      {
-        "symbol": "?sub_53F570@@YAHZZ",
-        "raw_symbol": "?sub_53F570@@YAHZZ",
-        "class": null,
-        "method": "sub_53F570",
-        "ref_sites": 1,
-        "census_ref": "link_census:94",
-        "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
-        "bucket": "declared_undefined",
-        "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:94",
         "source_ref": "pal3/src/Render/TextureLib.cpp:15"
       },
       {
@@ -223,7 +210,7 @@
         "class": "SceneObj",
         "method": "ProcessNearby",
         "ref_sites": 1,
-        "census_ref": "link_census:97",
+        "census_ref": "link_census:94",
         "annotation_ref": "data/annotations/structs/SceneObj.json:654",
         "sig_model": {
           "cc": "thiscall",
@@ -243,45 +230,6 @@
         "reason": "无定义",
         "evidence_file_line": "data/annotations/structs/SceneObj.json:654",
         "source_ref": "pal3/src/Render/TextureLib.cpp:443"
-      },
-      {
-        "symbol": "?sub_426EB0@@YAHZZ",
-        "raw_symbol": "?sub_426EB0@@YAHZZ",
-        "class": null,
-        "method": "sub_426EB0",
-        "ref_sites": 1,
-        "census_ref": "link_census:100",
-        "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
-        "bucket": "declared_undefined",
-        "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:100",
-        "source_ref": "pal3/src/Scene/Scene.cpp:52"
-      },
-      {
-        "symbol": "?dword_580A5C@@3PAHA",
-        "raw_symbol": "?dword_580A5C@@3PAHA",
-        "class": null,
-        "method": "dword_580A5C",
-        "ref_sites": 1,
-        "census_ref": "link_census:103",
-        "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
-        "bucket": "declared_undefined",
-        "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:103",
-        "source_ref": "pal3/src/free_functions.cpp:109"
-      },
-      {
-        "symbol": "?flt_DC25B8@@3MA",
-        "raw_symbol": "?flt_DC25B8@@3MA",
-        "class": null,
-        "method": "flt_DC25B8",
-        "ref_sites": 1,
-        "census_ref": "link_census:106",
-        "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
-        "bucket": "declared_undefined",
-        "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:106",
-        "source_ref": "pal3/src/free_functions.cpp:110"
       }
     ],
     "signature_mismatch": [],

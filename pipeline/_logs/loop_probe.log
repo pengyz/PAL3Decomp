@@ -1,4 +1,4 @@
-S1 headers: 740/761 ok  (265s)
+S1 headers: 740/761 ok  (252s)
   FAIL pal3/src/Misc/DICOLORSET.h               C2371: 'DICOLORSET' : redefinition; different basic types
   FAIL pal3/src/Misc/DIDEVCAPS.h                C2011: 'DIDEVCAPS' : 'struct' type redefinition
   FAIL pal3/src/Misc/DIDEVICEINSTANCEA.h        C2011: 'DIDEVICEINSTANCEA' : 'struct' type redefinition
@@ -20,18 +20,18 @@ S1 headers: 740/761 ok  (265s)
   FAIL pal3/src/Misc/lconv.h                    C2011: 'lconv' : 'struct' type redefinition
   FAIL pal3/src/Misc/tagEffClass.h              C2440: '=' : cannot convert from 'int' to 'char [4]'
   FAIL pal3/src/Misc/unchar.h                   C2371: 'unchar' : redefinition; different basic types
-S2 cpp: 243/243 ok | own-fail 0 | imported-only 0  (99s)
+S2 cpp: 244/244 ok | own-fail 0 | imported-only 0  (91s)
 Top root-cause headers (files blocked):
 report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
-[#772] match_objs LRU 删除 4d6bed1878356f0e
-[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/04c5a39967b8059d/manifest.json (983 units)
-S2-passing units to link: 243
-compiled 243/243 objs (0 skipped)
-linking 243 objs ...
+[#772] match_objs LRU 删除 5bb7809aab5bf2be
+[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/f000beda6f767b24/manifest.json (984 units)
+S2-passing units to link: 244
+compiled 244/244 objs (0 skipped)
+linking 244 objs ...
 
 === link census ===
-linker errors by code: {'LNK2001': 65, 'LNK2005': 3, 'LNK1120': 1}
-unresolved external symbols: 16 (referenced by 65 sites)
+linker errors by code: {'LNK2001': 61, 'LNK2005': 3, 'LNK1120': 1}
+unresolved external symbols: 12 (referenced by 61 sites)
    32x  ?_TI1_AV_Exception__@@3U_s__ThrowInfo@@A
    10x  ?sub_43DFC0@@YAPAVUIListBox@@PAV1@@Z
     6x  unresolved external symbol _NtCurrentTeb
@@ -42,11 +42,8 @@ unresolved external symbols: 16 (referenced by 65 sites)
     1x  ?UpdateFrame_4d4fc0@CEffSParticle@@UAEXXZ
     1x  ?UpdateTasks@CEffShock@@UAEXXZ
     1x  ?UpdateFrame_4c8bf0@CEffgbParticle@@UAEXXZ
-    1x  ?sub_4C5CD0@@YAHZZ
     1x  ?sub_53F570@@YAHZZ
     1x  ?ProcessNearby@SceneObj@@QAEXPAK@Z
-    1x  ?sub_426EB0@@YAHZZ
-    1x  ?dword_580A5C@@3PAHA
 duplicate definitions: 0 symbols
 import-lib overrides (gbengine.dll, not ODR): 3 symbols
   [lib] ??1gbLightObj@@UAE@XZ
@@ -57,12 +54,12 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
 ================================================================================
 编译回归检测报告
 ================================================================================
-基线: 20261219_035611
-基线时间: 2026-12-19T03:56:11.630155
-检测时间: 2026-12-19T04:03:56.494339
+基线: 20261219_054335
+基线时间: 2026-12-19T05:43:35.989435
+检测时间: 2026-12-19T05:51:03.512376
 
 📊 摘要:
-  总文件数: 1004
+  总文件数: 1005
   新失败: 0
   新错误(真新增 (code,msg)): 0
   已修复: 0
@@ -70,15 +67,15 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
   持续失败: 21
 
 ✅ 未检测到回归。
-✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261219_040356.json
-   总文件数: 1004
-   成功: 983
+✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261219_055103.json
+   总文件数: 1005
+   成功: 984
    失败: 21
 
 [Link] link-layer probe (LNK census, ratchet gate)...
 
 [Link] unresolved 五桶分类 (tools/link_unresolved_classify.py)...
-[Link] buckets: crt_boundary 2 | unit_not_linked 0 | declared_undefined 14 | signature_mismatch 0 | engine_sdk_boundary 0 = 16
+[Link] buckets: crt_boundary 2 | unit_not_linked 0 | declared_undefined 10 | signature_mismatch 0 | engine_sdk_boundary 0 = 12
 [Link] 真缺口（声明未定义）前 10 条：
         -        sub_43DFC0  (refs=10)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         -        sub_43E120  (refs=5)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
@@ -88,8 +85,8 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
         CEffSParticle UpdateFrame_4d4fc0  (refs=1)  注解有条目、生成/链接无定义（codegen 漏发或声明未定义）
         CEffShock UpdateTasks  (refs=1)  注解有条目、生成/链接无定义（codegen 漏发或声明未定义）
         CEffgbParticle UpdateFrame_4c8bf0  (refs=1)  注解有条目、生成/链接无定义（codegen 漏发或声明未定义）
-        -        sub_4C5CD0  (refs=1)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         -        sub_53F570  (refs=1)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
+        SceneObj ProcessNearby  (refs=1)  注解有条目、生成/链接无定义（codegen 漏发或声明未定义）
 
 [Regression] diff vs latest baseline:
 
