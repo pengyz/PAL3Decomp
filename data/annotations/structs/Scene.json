@@ -121,6 +121,19 @@
       "evidence_level": "B"
     }},
   "methods": {
+    "0x0041f8c0": {
+      "name": "ReleaseObjects",
+      "name_note": "A: thiscall void() 0 栈参：释放 m_geomnode@0x84（virtual slot1）、m_lights@0x88（slot1）、m_pNoteMapVisNode@0x78650（slot1）；循环 m_nRoleCount@0xe0e0 个 Role@0xe0e4（stride 0x2200，call 0x412680）；循环 m_numobj@0xdc 个 tagRoleSlot@0xe0（stride 0x380，call 0x4243e0）；m_objmap[2]@0xb4（stride 0x14，virtual slot0）；call 0x403560(&0x784e4)；清 m_bNoteMapActive@0x78654 / m_bNoteMapVisNodeAdded@0x78658；释放 m_bbArray@0xa4（0x4018a0+free 0x541d10）；0x4326a0(&0xa4,0,-1) String 清理；置 +0x78660=0 / +0x7865c=-1。调用点 Scene::Close 0x41f800 与 Scene::Destroy 0x422df0（循环 g_SceneBuf，stride 123289 dword=0x78664）。",
+      "source": "batch UI declared_undefined 2026-12-18: 原 between_std_methods sub_41F8C0 归 Scene 销毁辅助（Close/Destroy 调用点 + 体逐成员释放）；plan exclude 已删",
+      "evidence_level": "A",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
     "0x00456fc0": {
       "name": "GetNumObj",
       "source": "pdb",

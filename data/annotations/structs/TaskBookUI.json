@@ -287,6 +287,22 @@
     }
   },
   "methods": {
+  "0x00454830": {
+   "name": "TaskBookUI",
+   "evidence_level": "A",
+   "name_note": "A: 0x454830 体首 `call 0x43dcd0`(UIListBox/基类 ctor)，逐子对象构造 0x4422e0/0x43a770/0x553627/0x43bce0/0x4a12f0，0x45494b `mov [esi],0x56b274` 写 TaskBookUI 专属 vtable(0x56b274 已在 TaskBookUI.methods 作 binary_vtable_slot)，末 [esi+0x50]=800 [esi+0x54]=600；调用点 UIScenePanel::CreateSettingsUI@0x44c685 `push 0x207f0; call 0x55353b`(operator new) `mov ecx,eax; call 0x454830`(对象随后交 TaskBookUI::CreateEntry@0x454ca0)。",
+   "source": "batch UI declared_undefined 2026-12-18: 原 free sub_454830 归 TaskBookUI 构造函数。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "flags": [
+    "ctor"
+   ]
+  },
     "0x00454ca0": {
       "name": "CreateEntry",
       "_misattrib_evidence": "max_offset=133100>class_size=204",

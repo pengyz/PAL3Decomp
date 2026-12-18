@@ -44,6 +44,28 @@
   }
  },
  "methods": {
+  "0x004ce030": {
+   "name": "AddEditorTask",
+   "evidence_level": "A",
+   "name_note": "A: 0x4ce030 体 `mov esi,[esp+8]` 取 pTaskDesc，`call 0x4cdfd0`(FindEffSlot) 校验，-1 返回0；`rep movsd` 复制 0x46 dwords(280B) 描述符到 g_EffTable(0x174d330)+280*nIndex；惰性初始化 0x1895560/0x1895580 后 `mov ecx,0x1895580; push &slot+0x10; call 0x4d58d0`(CEffSParticle::GetEditorTaskDescription_58d0) 结果写 slot+0x24；端 `mov al,1; ret 8`。调用点 CCBUICtrl::DlgProcInput@0x4eb213 `mov ecx,[edx+0x2c]`(CEffMgr*) `push edi`(nIndex) `push eax`(pTaskDesc) `call 0x4ce030`。",
+   "source": "batch UI declared_undefined 2026-12-18: 原 plan between_std_methods 排除项 sub_4CE030 归 CEffMgr 方法（无 functions.json 条目；同步删 entity_decisions 排除）。",
+   "sig_model": {
+    "return": "char",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int *",
+      "name": "pTaskDesc"
+     },
+     {
+      "type": "int",
+      "name": "nIndex"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
   "0x004ce5c0": {
    "name": "UpdateAllSParticleEffects",
    "name_source": "binary A 级 2026-12-16（CEffMgr m_spSlots 槽遍历 + 虚槽 slot13 UpdateParticles）",

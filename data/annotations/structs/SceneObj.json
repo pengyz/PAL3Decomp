@@ -304,6 +304,24 @@
   }
  },
  "methods": {
+  "0x004533f0": {
+   "name": "RenderRichText",
+   "evidence_level": "A",
+   "name_note": "A: 0x4533f0 体读 `[arg+4]`(char*) 与 `[arg+8]`(len)，以 gfxMgr->pFontMgr->pAllFont[2] 逐字符绘制，支持 'b/i/n/p/r/s/t' 富文本控制符(48px 字号/切换颜色/换行/停顿等)，返回已消费字符数；两处调用点均在 SceneObj::Render@0x453200：0x453240 `lea edi,[esi+0x44]; mov ecx,esi; push edi` 与 0x4533d6 `lea edx,[esi+0x54]; mov ecx,esi; push edx`，arg 为 two String(m_allocData/m_data/m_len) @+0x44/@+0x54。",
+   "source": "batch UI declared_undefined 2026-12-18: 原 free sub_4533F0 归 SceneObj 方法。",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "String *",
+      "name": "pText"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
   "0x00407b50": {
    "evidence_level": "unverified",
    "name": "UpdateAutoDelete",

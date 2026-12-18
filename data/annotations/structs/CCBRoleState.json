@@ -522,6 +522,24 @@
       "evidence_level": "B"
     }},
   "methods": {
+  "0x00456c20": {
+   "name": "InitSlotButtons",
+   "evidence_level": "A",
+   "name_note": "A: 0x456c20 体首 `call 0x43dd60` 后 `mov ecx,[esp+0x38]; mov [esi+0x5054],ecx` 存父指针；对 esi+0x168 处 UIWnd 组调 vtable+0x10；循环 52 次(ebx 0..0xd0 step4，edi 起始 esi+0x200 stride 0x178) 用 0x4426b0/0x449980 等创建槽位按钮(模板名表 0x5b0e2c)；调用点 UIScenePanel::CreateSettingsUI@0x44c627 `mov ecx,eax`(new(0x5058) 后 ctor 0x456ab0 写 vtable 0x56b364=CCBRoleState) `push esi`。",
+   "source": "batch UI declared_undefined 2026-12-18: 原 free sub_456C20 归 CCBRoleState 方法。",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "pParent"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
     "0x004f7910": {
       "name": "UpdateCombatResult",
       "name_note": "2006-12-17 batch 转正：decomp void __thiscall(CCBRoleState *this)，ProcessState 中 CheckStatus 后调用；体处理 ApplyHitEffect/ForceDelTask(12) 后的 LoseCounting/胜利(GetForce==1 或 m_nBossRound>=m_nMaxRound) 分支与 CBCS_Flee→Counting / m_eResult=CBCR_Win/CBCS_* 状态迁移并做 FadeMusicOut/TaskShowSkillLearned/GetRoleName/ClearFinishedTask(10/3/8) 等收尾；非虚且无 plan 条目。",
