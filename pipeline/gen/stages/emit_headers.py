@@ -6187,22 +6187,26 @@ def _read_init_array(addr, base_type, n, exe_data):
     """Read N whole-array initializer elements (#217).
 
     Element width follows the element type: int/DWORD 4B, float 4B (as <f),
-    short 2B, double 8B.  Trailing zero elements are trimmed; an all-zero
-    array returns None so the caller keeps `{0}`.  char/unsigned char and
-    pointer element types are deliberately not handled here.
+    short 2B, double 8B, unsigned char/unsigned __int8 1B.  Trailing zero
+    elements are trimmed; an all-zero array returns None so the caller keeps
+    `{0}`.  Plain `char` (string arrays are handled separately) and pointer
+    element types are deliberately not handled here.
     """
     import struct as _st
     if '*' in base_type:
         return None
     bt = base_type.lower()
-    if 'char' in bt or '__int8' in bt:
-        return None
+    if ('char' in bt or '__int8' in bt):
+        if 'unsigned' not in bt:
+            return None
     if n <= 1:
         return None
     foff = addr - 0x400000
     if addr >= 0xBF0000 or foff < 0:
         return None
-    if 'double' in bt:
+    if ('char' in bt or '__int8' in bt) and 'unsigned' in bt:
+        width, fmt, unit = 1, '<B', 1
+    elif 'double' in bt:
         width, fmt, unit = 8, '<d', 8
     elif 'float' in bt:
         width, fmt, unit = 4, '<f', 4

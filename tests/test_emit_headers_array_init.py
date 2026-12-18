@@ -60,6 +60,17 @@ def test_char_array_not_handled_here():
     assert _read_init_array(addr, 'char', 8, data) is None
 
 
+def test_unsigned_char_array_reads_all_bytes():
+    """0x59050C g_nRoleSlotChestOpenChance: unsigned char[28] table."""
+    addr = 0x500520
+    payload = bytes([50, 50, 50, 80, 30, 50, 50, 30, 50, 80, 80, 30, 50,
+                     50, 50, 30, 50, 80, 50, 50, 50, 80, 50, 30, 50, 0, 0, 0])
+    data = _data(addr, payload)
+    got = _read_init_array(addr, 'unsigned char', 28, data)
+    assert got == ','.join(str(v) for v in payload[:25])
+    assert _read_init_array(addr, 'unsigned __int8', 28, data) == got
+
+
 def test_pointer_array_not_handled_here():
     addr = 0x500600
     data = _data(addr, struct.pack('<3I', 0x401000, 0, 0))
