@@ -46,10 +46,18 @@ LINK_EXE = REPO / 'tools' / 'compilers' / 'msvc6.0' / 'Bin' / 'LINK.EXE'
 LIB_DIRS = [
     REPO / 'tools' / 'compilers' / 'msvc6.0' / 'Lib',
     REPO / 'tools' / 'vc6' / 'Lib',
+    REPO / 'lib',
 ]
 # Platform libs the game imports (kernel/user/gdi/winmm...); CRT comes from
 # the vc6 Lib dir via the linker's default lookup.
-PLATFORM_LIBS = ['kernel32.lib', 'user32.lib', 'gdi32.lib', 'winmm.lib']
+# [batch-link-imp] original/PAL3.exe also imports ADVAPI32.DLL (Reg*),
+# DINPUT8.DLL (DirectInput8Create), BINKW32.DLL (Bink*), and calls
+# D3DXVec3Normalize (d3dx9.lib) — link those import libs so the import
+# symbols resolve exactly as in the original binary.
+PLATFORM_LIBS = [
+    'kernel32.lib', 'user32.lib', 'gdi32.lib', 'winmm.lib',
+    'advapi32.lib', 'dinput8.lib', 'd3dx9.lib', 'binkw32.lib',
+]
 # [2026-12-06 #506] 游戏链接的 gbengine.dll 导入库。原版 PAL3.exe 的
 # `call ds:__imp_...` 全部由它提供；不链接它，导入面一律误报 unresolved。
 GBENGINE_LIBS = [

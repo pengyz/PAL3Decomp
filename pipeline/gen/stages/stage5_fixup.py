@@ -5639,9 +5639,36 @@ def run(code, ctx):
     if _os546.environ.get('PAL3_DISABLE_546_MFP') != '1':
         code = _fix_c2440_mfp_void_cast(code)
     code = _fix_581_overload_and_fnptr(code)
+    code = _fix_linkimp_refget_addr(code)
     code = _fix_639_cleanup(code)
     code = _fix_641_cleanup(code)
     return code
+
+
+# ===== [batch-link-imp] gbGfxManager reference-return getters =====
+# Binary ABI: original PAL3.exe imports and gbengine.dll exports
+#   ?GetWorldMatrix@gbGfxManager@@QAEABUgbMatrix4@@XZ
+#   ?GetViewMatrix@gbGfxManager@@QAEABUgbMatrix4@@XZ   (const gbMatrix4& return)
+# Decomp renders `qmemcpy(v89, (((gbGfxManager *)gfxMgr))->gbGfxManager::GetWorldMatrix(), n)`
+# and the header now returns const gbMatrix4& (the real ABI). Passing that reference to
+# memcpy's const void* needs the address-of; MSVC6 reference return is pointer-in-eax, so
+# `&f()` emits exactly the same call/register sequence as before.
+_RE_LINKIMP_REFGET_MEMCPY = re.compile(
+    r'(?P<head>\bq?memcpy\s*\([^;]*?,\s*)'
+    r'(?P<expr>[^,;]*?gbGfxManager\s*::\s*Get(?:World|View)Matrix\s*\(\s*\))'
+    r'(?P<tail>\s*,)')
+
+
+def _fix_linkimp_refget_addr(code):
+    """Take the address of gbGfxManager ref-return getters used as qmemcpy/memcpy source.
+    Wraps the whole postfix expression: `&(obj->gbGfxManager::GetWorldMatrix())`.
+    Idempotent: skips an expression that already starts with `&`."""
+    def repl(m):
+        expr = m.group('expr')
+        if expr.lstrip().startswith('&'):
+            return m.group(0)
+        return m.group('head') + '&(' + expr + ')' + m.group('tail')
+    return _RE_LINKIMP_REFGET_MEMCPY.sub(repl, code)
 
 
 def _fix_581_overload_and_fnptr(code):
