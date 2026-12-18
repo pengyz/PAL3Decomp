@@ -248,8 +248,8 @@ L1 rate over matched: 588/3409 = 17.2%
 [metric] L1 字节 23309 | 重定位覆盖字节 4728 (20.3%) | 被跳过且双侧不同的隐藏差异字节 3323 (14.3% 的 L1 字节 / 70.3% 的重定位字节)
 [metric] 重定位站点值核对：total=39594 ok=7296 mismatch=0 unresolved=32298
 [metric] 重定位目标核对（符号法）：total=39594 ok=341 mismatch=0 unresolved=43 unaligned=38412
-[#772] match_objs LRU 删除 82635a76fb4d18b4
-[#772] match objs kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/4d6bed1878356f0e/manifest.json (240 units)
+[#772] match_objs LRU 删除 5508d6c7a4415578
+[#772] match objs kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/5bb7809aab5bf2be/manifest.json (240 units)
 L1 rate over matched: 588/3409 = 17.2%
 carrier inventory: expected=204 paired=175 unpaired=29
 carrier suspect L1 (deleting 无槽证据——标准形 P0-1 静态锚定缺失): 9
@@ -280,8 +280,7 @@ diff detail -> /home/peng/workspace/PAL3Decomp/data/status/s4_diff_detail.json (
 [AsmDiff] unit=pal3/src/Misc/PtrArray.cpp same=0 reloc_only=1 diff=23 missing=3
 [AsmDiff] 口径：V5 指令序列（含 reloc 归一），来源 /tmp/asmgen/PtrArray.asm；与 L1 同批次才可比
 
-[L1 ratchet] previous 586 -> current 588
-[L1 ratchet] semantic: previous 35 -> current 35 (L1+sem: 621 -> 623)
-[L1 ratchet] population: previous matched=3645/4121 -> current matched=3654/4163
+[L1 ratchet] previous 588 -> current 588
+[L1 ratchet] semantic: previous 35 -> current 35 (L1+sem: 623 -> 623)
+[L1 ratchet] population: previous matched=3654/4163 -> current matched=3654/4163
 [L1 ratchet] coverage: previous carrier.paired=175 -> current 175
-[L1 ratchet] ⚠️ 可比总体**已变化** ⇒ 两次 L1 不可直接比较；若确认可接受，用 `cli.py match --rebaseline "<理由>"` 显式重新对齐

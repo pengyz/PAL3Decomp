@@ -5397,5 +5397,162 @@
       "verdict": "resolved",
       "note": "reviewer-arch3 对抗复核报告 + /tmp/arch2_ab.diff + /tmp/arch2_check_final.log + /tmp/arch2_loop2.out"
     }
+  },
+  {
+    "id": "ev_0327",
+    "subject": "gbSound3DNode.sampleHandle",
+    "claim": "0x4 of gbSound3DNode is SDK field sampleHandle (existing include/gbengine/gbAudio.h:73 'void* sampleHandle; // +0x04'); annotation name hSample conflicts with consumer header and blocks generated tagRoleSlot::Update compile. Align annotation name to sampleHandle.",
+    "evidence_refs": [
+      "include/gbengine/gbAudio.h:73; data/annotations/structs/gbSound3DNode.json:12 offset 0x4"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0328",
+    "subject": "PalScriptWaitObj UpdateFrame ret4",
+    "claim": "0x4af760 二进制仅 c2 04 00(ret 4)，直接调用点 0x4a682f 为 push edi; mov ecx,esi; call 0x4af760(edi=CCCT池16B元素指针)；当前注解 PSWO::UpdateFrame 0 参编译成 ret，为 param_count 残留候选；函数体空、签名可 1 个4字节栈参。尚未修改（需进一步确认类型/共享空体折叠），保留现状并记录待下批",
+    "evidence_refs": [
+      "original/PAL3.exe@0x4af760",
+      "original/PAL3.exe@0x4a682f",
+      "data/annotations/structs/PalScriptWaitObj.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0329",
+    "subject": "CEffectSystem layout pack",
+    "claim": "CEffectSystem 注解偏移与二进制 0x4c5850 Reset 访问一致(0x114/0x118/0x13c/0x144/0x14c/0x150/0x154)；MSVC6 含 vptr+double 时首成员被对齐到 0x8 导致全成员+4、sizeof 0x170 vs 注解0x168；CEffectSystem.json 加 pack:1 恢复二进制偏移，修复 DestroyEffectByIndex/ProcAI(m_fTimeFund)/ResetEffectPool 偏移差异",
+    "evidence_refs": [
+      "original/PAL3.exe@0x4c5850",
+      "original/PAL3.exe@0x4c5b30",
+      "original/PAL3.exe@0x4c5d80",
+      "original/PAL3.exe@0x513600",
+      "data/annotations/structs/CEffectSystem.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-19",
+    "resolved": {
+      "date": "2026-12-19",
+      "verdict": "resolved",
+      "note": "binary offset/objdump + loop L1 588→609 验证"
+    }
+  },
+  {
+    "id": "ev_0330",
+    "subject": "PalScript StopSound3D overlay gap",
+    "claim": "PalScript.json m_RoleSlotArray.overlay.m_EncampSound 绝对偏移=0x18c+0x1e0=0x36c，与二进制 0x42c700 mov ecx,[ecx+0x36c] 一致；生成头因 _estimate_member_size 未识别 signed __int16(按 4B 估算) 产生 _gap_310[12] 使 m_EncampSound 错位到 +0x36a；emit_headers 归一化 IDA 整数拼写并识别 signed char 后恢复",
+    "evidence_refs": [
+      "original/PAL3.exe@0x42c700",
+      "pipeline/gen/stages/emit_headers.py",
+      "pal3/src/_ns_udts.h:291"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-19",
+    "resolved": {
+      "date": "2026-12-19",
+      "verdict": "resolved",
+      "note": "binary 0x42c700 + loop L1 588→609 验证"
+    }
+  },
+  {
+    "id": "ev_0331",
+    "subject": "CCBUICtrl ShowEffect 4 params",
+    "claim": "CCBUICtrl::ShowEffect 0x441380 为 4 参数 thiscall：ret 0x10、读 [esp+0x20] 第4参、mangle ?ShowEffect@CCBUICtrl@@QAEHHHH@Z、调用点 0x45bd1d 压4参；注解 sig_model 原缺第4参，补 nBottom(RECT.bottom)；param_count 已修（二进制残留 stack_frame 4 条为反编译赋值顺序调度差异）",
+    "evidence_refs": [
+      "original/PAL3.exe@0x441380",
+      "original/PAL3.exe@0x45bd1d",
+      "data/annotations/structs/CCBUICtrl.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-19",
+    "resolved": {
+      "date": "2026-12-19",
+      "verdict": "resolved",
+      "note": "binary ret16/[esp+0x20]/mangle + loop 后 gap tool 仅剩 stack_frame"
+    }
+  },
+  {
+    "id": "ev_0332",
+    "subject": "RoleSystem GetFontColor param type",
+    "claim": "RoleSystem::GetFontColor 0x421f20 二进制 mov ebx,[esp+8] 把参数直接当 FILE* 传 fwrite(0x553957)，ret 4；调用点 0x538bbc 传 ebp(FILE*)；注解参数 FILE 按值32B 导致 ret 0x20，改为 FILE*",
+    "evidence_refs": [
+      "original/PAL3.exe@0x421f20",
+      "original/PAL3.exe@0x538bbc",
+      "data/annotations/structs/RoleSystem.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-19",
+    "resolved": {
+      "date": "2026-12-19",
+      "verdict": "resolved",
+      "note": "binary ret4 + mov ebx,[esp+8]; loop L1 588→609"
+    }
+  },
+  {
+    "id": "ev_0333",
+    "subject": "CEffect SetRenderParam signedness",
+    "claim": "CEffect::SetRenderParam 0x4bb190 对 [esi+0x108]=m_Partical[4].byAlpha(0x2c) 做有符号比较：test eax,eax; jle; cmp eax,edi; jl；生成 C 因 byAlpha 注解 BYTE 发出 *(_DWORD*) 无符号比较(jb)。tagPartical 0x2c 改 inline union {BYTE byAlpha; int nCount} 保持结构大小0x30并产生有符号 int 视图",
+    "evidence_refs": [
+      "original/PAL3.exe@0x4bb190",
+      "data/annotations/structs/tagPartical.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-19",
+    "resolved": {
+      "date": "2026-12-19",
+      "verdict": "resolved",
+      "note": "binary jle/jl at 0x4bb19c/0x4bb1c1; gap tool candidate cleared"
+    }
+  },
+  {
+    "id": "ev_0334",
+    "subject": "CCBStage CreatePreview float literal",
+    "claim": "CCBStage::CreatePreview 0x4e05b0 二进制 flds [0x56fc94](float 100.0) 后 fmuls [0x17a95f8](float 全局 formal)，为单精度乘法；Hex-Rays 输出无 f 后缀 100.0 且 codegen 只为比较提升 float 字面量，生成 100.0*formal 走 double(qword reloc)。stage4_substitution 把 float 字面量提升扩展到 * / + - 算术运算",
+    "evidence_refs": [
+      "original/PAL3.exe@0x4e05b0",
+      "original/PAL3.exe@0x56fc94",
+      "original/PAL3.exe@0x17a95f8",
+      "pipeline/gen/stages/stage4_substitution.py"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-19",
+    "resolved": {
+      "date": "2026-12-19",
+      "verdict": "resolved",
+      "note": "binary flds/fmuls + gap tool candidate cleared; loop L1 588→609"
+    }
+  },
+  {
+    "id": "ev_0335",
+    "subject": "PtrArray vtable/dtor misattribution",
+    "claim": "PtrArray 非虚16B(ctor 0x44bd60 不写 vptr；UIWnd::m_childs@+0x24 占16B)；vtable 0x56ab9c 与 dtor 0x432960/0x432980 属全局4B对象 0xd8c358(ctor0x432950写vptr；dtor0x432980写vptr后jmp 0x434240全局清理；包装0x432870/0x432890 设ecx=0xd8c358)。将 vtable/dtors 迁到新类 OpcodeEntryState，PtrArray 移除 vtables/dtors 后 m_pData 恢复普通成员，4 个 field_missing 候选恢复",
+    "evidence_refs": [
+      "original/PAL3.exe@0x432950",
+      "original/PAL3.exe@0x432980",
+      "original/PAL3.exe@0x44bd60",
+      "original/PAL3.exe@0xd8c358",
+      "data/annotations/structs/PtrArray.json",
+      "data/annotations/structs/OpcodeEntryState.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-19",
+    "resolved": {
+      "date": "2026-12-19",
+      "verdict": "resolved",
+      "note": "binary ctor/dtor/vptr writes; gap tool 13→2 candidates; loop S2 243/243 L1 609"
+    }
   }
 ]

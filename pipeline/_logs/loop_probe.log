@@ -1,4 +1,4 @@
-S1 headers: 739/760 ok  (260s)
+S1 headers: 739/760 ok  (256s)
   FAIL pal3/src/Misc/DICOLORSET.h               C2371: 'DICOLORSET' : redefinition; different basic types
   FAIL pal3/src/Misc/DIDEVCAPS.h                C2011: 'DIDEVCAPS' : 'struct' type redefinition
   FAIL pal3/src/Misc/DIDEVICEINSTANCEA.h        C2011: 'DIDEVICEINSTANCEA' : 'struct' type redefinition
@@ -20,11 +20,11 @@ S1 headers: 739/760 ok  (260s)
   FAIL pal3/src/Misc/lconv.h                    C2011: 'lconv' : 'struct' type redefinition
   FAIL pal3/src/Misc/tagEffClass.h              C2440: '=' : cannot convert from 'int' to 'char [4]'
   FAIL pal3/src/Misc/unchar.h                   C2371: 'unchar' : redefinition; different basic types
-S2 cpp: 242/242 ok | own-fail 0 | imported-only 0  (94s)
+S2 cpp: 242/242 ok | own-fail 0 | imported-only 0  (99s)
 Top root-cause headers (files blocked):
 report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
-[#772] match_objs LRU 删除 cb083f874b39f199
-[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/474d9efed8d83dce/manifest.json (981 units)
+[#772] match_objs LRU 删除 403eae9f26175a84
+[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/45d7be5582926902/manifest.json (981 units)
 S2-passing units to link: 242
 compiled 242/242 objs (0 skipped)
 linking 242 objs ...
@@ -57,9 +57,9 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
 ================================================================================
 编译回归检测报告
 ================================================================================
-基线: 20261219_010415
-基线时间: 2026-12-19T01:04:15.294130
-检测时间: 2026-12-19T01:11:53.538352
+基线: 20261219_031918
+基线时间: 2026-12-19T03:19:18.010728
+检测时间: 2026-12-19T03:26:58.831142
 
 📊 摘要:
   总文件数: 1002
@@ -70,7 +70,7 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
   持续失败: 21
 
 ✅ 未检测到回归。
-✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261219_011153.json
+✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261219_032658.json
    总文件数: 1002
    成功: 981
    失败: 21
