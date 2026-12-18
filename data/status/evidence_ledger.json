@@ -4496,5 +4496,35 @@
     "status": "open",
     "created": "2026-12-18",
     "resolved": null
+  },
+  {
+    "id": "ev_0278",
+    "subject": "0x00a00552,0x00542533",
+    "claim": "Link-ab compile fixes: 0x00a00552 globals.json type skip->short (BSS word at 0xa00552 passed as short* to SwordUI::InitControls 0x4a8770 UI layout virtual calls, same family as 0xa00572 short; eliminates C2065 word_A00552); 0x00542533 D3DXVec3Normalize pV const->non-const in functions.json sig_model (ABI-equivalent; 0x4b9330 decomp then emits D3DXVECTOR3 *v3, eliminating C2166 writes at v3[10].y/.z; verified in re-exported decomp). Also 3 data globals added: 0x005d41c0 g_szCustomShapeMagic char[4] csf, 0x00dd8c3c g_szGaugeCaption char[256], 0x00de6f74 g_bChain1DNodeInitialized unsigned char (ev_0271).",
+    "evidence_refs": [
+      "data/annotations/globals.json",
+      "data/annotations/functions.json",
+      "asm/pal3/decomp/sg_emission_control_UpdateParticleVelocityint_004b9330.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-18",
+    "resolved": null
+  },
+  {
+    "id": "ev_0279",
+    "subject": "0x004b9330,0x00542533",
+    "claim": "D3DXVec3Normalize pV const revert + UpdateParticleVelocity lvars: loop2 S2 237/237 errors 0 L1 585 link 82 but declared_undefined 70 contained new C++ overload ?D3DXVec3Normalize@@YGPAUD3DXVECTOR3@@PAU1@0@Z because pV non-const declaration conflicted with d3dx9math.h extern C const prototype; reverted pV to const D3DXVECTOR3 *pV (restores _D3DXVec3Normalize@8 resolution) and fixed C2166 at annotation layer via structs/sg_emission_control.json method 0x004b9330 lvars {v3: D3DXVECTOR3 *} (Hex-Rays had inferred const D3DXVECTOR3* from const pV; asm writes slot+0x78 3 floats v3[10].y/.z); check PASS 0 new errors after edit; lvars override dry-run rewrites declaration const D3DXVECTOR3 *v3 -> D3DXVECTOR3 * v3.",
+    "evidence_refs": [
+      "data/annotations/functions.json#0x00542533",
+      "data/annotations/structs/sg_emission_control.json#0x004b9330",
+      "pal3/src/free_functions.h:329",
+      "tools/vc6/Include/d3dx9math.h:726",
+      "asm/pal3/decomp/sg_emission_control_UpdateParticleVelocityint_004b9330.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-18",
+    "resolved": null
   }
 ]
