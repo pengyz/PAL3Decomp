@@ -1822,24 +1822,6 @@
   "base_size": 68,
   "note": " | binary_size set to 8704 (stride from binary, was 8908) | C8伴生治理20261121: 非vtable绑定~X伴生删除(1条)——编译器自唯一virtual ~RoleSystem()再生(deleting/adjustor/ICF形态均再生); 槽绑定4+完整形0留",
   "methods": {
-    "0x00420380": {
-      "name": "ClampRect",
-      "name_note": "A: thiscall ret 4，1 栈参 int *pRect：if(pRect[0]<0)pRect[0]=0; if(pRect[1]<0)pRect[1]=0; if(pRect[2]>=this->[4])pRect[2]=this->[4]-1; if(pRect[3]>=this->[8])pRect[3]=this->[8]-1（rect {x1,y1,x2,y2} 钳到 [0..宽-1]×[0..高-1]；this+4/+8=宽/高）。调用点：RoleSystem::GetCurrentID 0x420330（ecx=RoleSystem，push rect）与 0x421e13（ClearWaypointBuffer 0x421dd0 内，ecx=RoleSystem，push rect）。",
-      "source": "batch UI declared_undefined 2026-12-18: 原 between_std_methods sub_420380 归 RoleSystem 方法（两处 ecx=RoleSystem 调用点 + 体钳制 rect 到 this+4/+8 宽高）；plan exclude 已删",
-      "evidence_level": "A",
-      "sig_model": {
-        "return": "int",
-        "cc": "thiscall",
-        "params": [
-          {
-            "type": "int *",
-            "name": "pRect"
-          }
-        ],
-        "varargs": false,
-        "pending": false
-      }
-    },
     "0x00420450": {
       "name": "~RoleSystem",
       "evidence_level": "A",
@@ -2634,27 +2616,6 @@
         "pending": false
       },
       "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(UpdateFollowerM"
-    },
-    "0x00420320": {
-      "name": "GetCurrentID",
-      "evidence_level": "unverified",
-      "sig_model": {
-        "return": "int",
-        "cc": "thiscall",
-        "params": [
-          {
-            "type": "int *",
-            "name": "pnVal"
-          },
-          {
-            "type": "char",
-            "name": "pData"
-          }
-        ],
-        "varargs": false,
-        "pending": false
-      },
-      "sig_note": "2026-11-18 mangle硬真值全量定谳(GetCurrentID): int(int,int *,char); 原注解2026-11-18 mangle硬真值定谳(HPAHD): int(int *"
     },
     "0x00420a90": {
       "name": "SetRoleGridPosition",
@@ -3775,23 +3736,6 @@
           {
             "type": "FILE",
             "name": "Stream"
-          }
-        ],
-        "varargs": false,
-        "pending": false
-      },
-      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-    },
-    "0x00421f70": {
-      "name": "ClearPathData",
-      "evidence_level": "unverified",
-      "sig_model": {
-        "return": "char",
-        "cc": "thiscall",
-        "params": [
-          {
-            "type": "FILE",
-            "name": "Buffer"
           }
         ],
         "varargs": false,

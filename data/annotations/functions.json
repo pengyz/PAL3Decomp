@@ -2826,16 +2826,16 @@
   }
  },
  "0x00431e70": {
-  "name": "SingletonThunk_00431E70",
-  "name_note": "保留：单例 thunk；体 mov ecx,0xd8c2e8，目标类未证。",
-  "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；返回 PtrArray* 0 参；调用面 PalScriptMgr ctor | [函数19登记批 收编形] 声明收编形（extern 兜底）（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
+  "name": "InitConditionalCleanupState",
+  "name_note": "0x431e70 体 `mov ecx,0xd8c2e8; jmp 0x434470` = 对 g_ScriptSystemData +0xfd0 容器调用 InitScriptContainer(char?)（28B init）；PalScriptMgr ctor (0x431e60) call 本函数后 atexit(ConditionalCleanup)（0x431e90 守卫位+PtrArray::Remove(&m_nCmdFD0)）；调用点 0x431e65 call 0x431e70。语义名 InitConditionalCleanupState（初始化 ConditionalCleanup 清理的容器状态）。",
+  "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；返回 PtrArray* 0 参；调用面 PalScriptMgr ctor | [函数19登记批 收编形] 声明收编形（extern 兜底）（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建 | [batch link2-core 2026-12-18] 实体=对 g_ScriptSystemData 内嵌容器的 init thunk（mov ecx,全局; jmp InitScriptContainer 0x434470），非单例 getter；改语义名并去 declaration_only 使定义发射（0x431e70→ConditionalCleanup 容器，0x431ec0→FindScript 容器）。",
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
   "object_addr": "0x00d8c2e8",
   "source_owner": "手工单例（0xD8C324 位守卫）",
   "regen_path": "PENDING: Site2 语义对（D2）——对象定义/ctor 归属待取证",
   "sig_model": {
-   "return": "PtrArray *",
+   "return": "void",
    "cc": "cdecl",
    "params": [],
    "varargs": false,
@@ -2843,16 +2843,16 @@
   }
  },
  "0x00431ec0": {
-  "name": "SingletonThunk_00431EC0",
-  "name_note": "保留：单例 thunk；体 mov ecx,0xd8c2c8，目标类未证。",
-  "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；返回 PtrArray* 0 参；调用面 PalScriptMgr::OpenSCE | [函数19登记批 收编形] 声明收编形（extern 兜底）（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
+  "name": "InitFindScriptState",
+  "name_note": "0x431ec0 体 `mov ecx,0xd8c2c8; jmp 0x434470`；PalScriptMgr::OpenSCE (0x431eb0) call 本函数后 atexit(FindScript)（0x431ee0 守卫位+PtrArray::Remove(&m_nTodo_FB0)）⇒ 初始化 FindScript 清理的容器状态；调用点 0x431eb5 call 0x431ec0。语义名 InitFindScriptState。",
+  "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；返回 PtrArray* 0 参；调用面 PalScriptMgr::OpenSCE | [函数19登记批 收编形] 声明收编形（extern 兜底）（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建 | [batch link2-core 2026-12-18] 实体=对 g_ScriptSystemData 内嵌容器的 init thunk（mov ecx,全局; jmp InitScriptContainer 0x434470），非单例 getter；改语义名并去 declaration_only 使定义发射（0x431e70→ConditionalCleanup 容器，0x431ec0→FindScript 容器）。",
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
   "object_addr": "0x00d8c2c8",
   "source_owner": "手工单例（0xD8C324 位守卫）",
   "regen_path": "PENDING: Site3 语义对（D2）——同上",
   "sig_model": {
-   "return": "PtrArray *",
+   "return": "void",
    "cc": "cdecl",
    "params": [],
    "varargs": false,
@@ -4213,7 +4213,7 @@
  "0x005044c0": {
   "name": "ProcessCCTInput",
   "name_source": "decomp 体+调用点取证 2026-12-16",
-  "name_note": "batch 转正：sub_5044C0→ProcessCCTInput；体把 ecx（相机对象，调用点为 CCBStageCam/CCBCamControl 等）与栈参 tagCCT* 的 6 个字段 fp[3]/dwID/bValid/fp[0..2] 传入 0x41CA30（本次同步转自由函数 SetCameraAnglesAndTarget）；cdecl 签名复刻现 decomp。",
+  "name_note": "batch 转正：sub_5044C0→ProcessCCTInput；体把 ecx（相机对象，调用点为 CCBStageCam/CCBCamControl 等）与栈参 tagCCT* 的 6 个字段 fp[3]/dwID/bValid/fp[0..2] 传入 0x41CA30（本次同步转自由函数 SetCameraAnglesAndTarget）；cdecl 签名复刻现 decomp。 | [batch link2-core 2026-12-18] 去掉错误的第二参数 int a2：函数 ret4 只读1个栈参 tagCCT*（0x5044ff decompile 失败 call analysis failed 根因）；IDA apply_tinfo 单参原型后 UpdateCamera 0x5044f0 decompile 成功。",
   "source": "[batch 转正 2026-12-16 retry ev_0113] sub_5044C0→ProcessCCTInput；disasm thiscall ecx 透传 0x41CA30、栈参 1 个（CCCTData*），decomp 体读 tagCCT+0x0..+0x14 六字段；保持现 decomp 签名。",
   "sig_model": {
    "return": "int",
@@ -4222,10 +4222,6 @@
     {
      "type": "CCCTData *",
      "name": "a1"
-    },
-    {
-     "type": "int",
-     "name": "a2"
     }
    ],
    "varargs": false,
@@ -4791,6 +4787,179 @@
    "return": "BOOL",
    "cc": "thiscall",
    "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x0051d5c0": {
+  "name": "BuildCombatScriptPath",
+  "name_source": "binary A 级 2026-12-18（thiscall 体+调用点）",
+  "name_note": "A: 0x51d5c0 thiscall ret4（1 栈参 CCBSystem*）；ecx=esi（operator new(1) 分配的1字节对象），体 `mov eax,[0x5705ac]; push eax; push 0x1894a74; push 0x590560; push 0x17acf80; call 0x553082 (sprintf); add esp,0x10; mov eax,esi; pop esi; ret4` ⇒ sprintf(g_TempBuffer1024,\"%s\\\\%s\",Filename,*(char**)0x5705ac) 并返回 this；不读写 this/栈参。0x590560=\"%s\\\\%s\"；0x17acf80 g_TempBuffer1024；0x1894a74 globals Filename CHAR[260]；0x5705ac 初值0x5d8e00→\"datascript\\\\combat.ini\"。唯一调用 0x512628（0x5125e0 CCBSystem 初始化：new(1)→本函数→存 m_pUtil）。命名 BuildCombatScriptPath（初始化战斗脚本路径字符串）。",
+  "source": "batch link2-core 2026-12-18: entity_decisions between_std_methods sub_51D5C0 归自由函数；原 sub_ 名正名。",
+  "evidence_level": "A",
+  "sig_model": {
+   "return": "void *",
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "CCBSystem *",
+     "name": null
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x0053d2f0": {
+  "name": "SoundListContainsPointer",
+  "name_source": "binary A 级 2026-12-18（thiscall 体+调用点）",
+  "name_note": "A: 0x53d2f0 thiscall ret4（1 栈参 pointer arg）；读 [ecx+0x14]=TotalIndex、[ecx+0x10]=pMemBuf 指针数组，循环比较 pMemBuf[i]==arg，命中返回 al=1 否则0。调用点 0x436a8e/PalScript.cpp:3505 `if(sub_53D2F0(SoundList,(int)v8))`，SoundList=gbBinkVideo::GetSoundList() 返回 &stru_17B3EB0；对象布局 0x17b3eb0 由0x53d0b0 初始化（对+0与+0x10 两个 PtrArray 调 0x432660 Clear，dtor0x53d100 对两数组调0x432668?；故 +0x10/+0x14 是第二个 PtrArray 字段）。不硬挂 PtrArray.method（类布局为两数组聚合体）。自由 thiscall 函数（无类）按对象偏移检索，语义名 SoundListContainsPointer。",
+  "source": "batch link2-core 2026-12-18: entity_decisions between_std_methods sub_53D2F0 归自由函数（SoundList 指针集合检索）。",
+  "evidence_level": "A",
+  "sig_model": {
+   "return": "char",
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "void *",
+     "name": "this"
+    },
+    {
+     "type": "void *",
+     "name": "pItem"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x005427a5": {
+  "name": "D3DXVec3Transform",
+  "name_source": "binary A 级 2026-12-18（PSGP 槽#1 默认实现+调用点）",
+  "name_note": "PSGP 槽#1：0x5427a5 体 `ff 25 ac 90 60 00` jmp [0x6090ac]；system_lib_statics slot1 slot_va=0x6090ac default_impl=0x5427ab live_init=0x542798；0x5427ab 体读 pOut=[ebp+8],pV=[ebp+0xc],pM=[ebp+0x10]，按 row-major 矩阵算 out.x/y/z/w 4 分量，pV 只读 x/y/z 3 分量（无 w 输入）⇒ D3DXVec3Transform(D3DXVECTOR4 *pOut,const D3DXVECTOR3 *pV,const D3DXMATRIX *pM)，stdcall 3栈参返回 pOut（ret0xc）。调用点 0x4bccbf/0x4bccd9 RenderTarget::RenderToTexture。",
+  "source": "[batch link2-core 2026-12-18] 0x5427a5 新增 D3DXVec3Transform：PSGP 槽#1 跳板 + 默认实现 0x5427ab + 调用点；lib_relink_ok / <d3dx9math.h> 供原型；external_exclusion 保留 syslib 免定义体。",
+  "evidence_level": "A",
+  "sig_model": {
+   "return": "D3DXVECTOR4 *",
+   "cc": "stdcall",
+   "params": [
+    {
+     "type": "D3DXVECTOR4 *pOut",
+     "name": null
+    },
+    {
+     "type": "const D3DXVECTOR3 *pV",
+     "name": null
+    },
+    {
+     "type": "const D3DXMATRIX *pM",
+     "name": null
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x00543c42": {
+  "name": "D3DXMatrixRotationAxis",
+  "name_source": "binary A 级 2026-12-18（PSGP 槽#42 默认实现+调用点）",
+  "name_note": "PSGP 槽#42：0x543c42 体 jmp [0x609150]；system_lib_statics slot42 slot_va=0x609150 default_impl=0x543c48 live_init=0x543c22；0x543c48 体 args pOut=[ebp+8],pAxis=[ebp+0xc],angle=[ebp+0x10]；fsincos+call 0x542533 (D3DXVec3Normalize 槽) 后按 Rodrigues 公式构造 4x4 旋转矩阵写 pOut，ret0xc/stdcall 返回 pOut ⇒ D3DXMatrixRotationAxis(D3DXMATRIX *pOut,const D3DXVECTOR3 *pV,float fAngle)。调用点 0x4bcca5 RenderTarget::RenderToTexture（度→弧度乘0.01745 后调用）。",
+  "source": "[batch link2-core 2026-12-18] 0x543c42 新增 D3DXMatrixRotationAxis：PSGP 槽#42 跳板 + 默认实现 0x543c48 + 调用点；lib_relink_ok / <d3dx9math.h> 供原型；external_exclusion 保留 syslib 免定义体。",
+  "evidence_level": "A",
+  "sig_model": {
+   "return": "D3DXMATRIX *",
+   "cc": "stdcall",
+   "params": [
+    {
+     "type": "D3DXMATRIX *pOut",
+     "name": null
+    },
+    {
+     "type": "const D3DXVECTOR3 *pV",
+     "name": null
+    },
+    {
+     "type": "float",
+     "name": "fAngle"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x00404350": {
+  "name": "FillInputRecords",
+  "name_source": "binary A 级 2026-12-18（stdcall 体+GRPinput 调用点）",
+  "name_note": "A: 0x404350 __stdcall ret0xc 3 栈参 (char *pDst,unsigned int nCount,char *pSrc)；if(nCount<=0) return；循环 nCount 次：if(pDst) 从 pSrc 复制 9 dword(0x24B) 到 pDst；pDst+=0x24；pSrc 不递增（填充同一 36B 记录）。调用点 0x403e81/0x403f30（GRPinput::ProcessInputFrame 内 36B 输入事件数组插入，ecx=GRPinput this 但体未用 ecx）。命名 FillInputRecords（填充 n 个 36B 输入记录）。",
+  "source": "batch link2-core 2026-12-18: external_exclusions crt_init 0x404350 解除；原 sub_404350 正名。",
+  "evidence_level": "A",
+  "sig_model": {
+   "return": "void",
+   "cc": "stdcall",
+   "params": [
+    {
+     "type": "char *",
+     "name": "pDst"
+    },
+    {
+     "type": "unsigned int",
+     "name": "nCount"
+    },
+    {
+     "type": "char *",
+     "name": "pSrc"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x00404380": {
+  "name": "CopyInputRecords",
+  "name_source": "binary A 级 2026-12-18（cdecl 体+GRPinput 调用点）",
+  "name_note": "A: 0x404380 __cdecl ret（3 栈参 char *pFirst,char *pLast,char *pSrc）；if(pFirst==pLast)return；对 [pFirst,pLast) 每 0x24B（9 dword）记录从 pSrc 前向复制（使用 ebx-edi 差处理重叠，等同 memmove 语义的 36B 记录段复制）。调用点 0x403f3f/0x403f77（GRPinput 内 36B 输入事件数组搬移）。命名 CopyInputRecords。",
+  "source": "batch link2-core 2026-12-18: external_exclusions crt_init 0x404380 解除；原 sub_404380 正名。",
+  "evidence_level": "A",
+  "sig_model": {
+   "return": "void",
+   "cc": "cdecl",
+   "params": [
+    {
+     "type": "char *",
+     "name": "pFirst"
+    },
+    {
+     "type": "char *",
+     "name": "pLast"
+    },
+    {
+     "type": "char *",
+     "name": "pSrc"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x00434760": {
+  "name": "CloneScriptEntry",
+  "name_source": "binary A 级 2026-12-18（thiscall 体+0x433dc0 调用点）",
+  "name_note": "A: 0x434760 thiscall ret4（1 栈参 int nKey）；this 是脚本容器对象（[this+8] begin、[this+0xc] end 指针数组）：遍历元素比较 *(int*)elem==nKey，命中后 operator new(0x58)（0x55353b）清零0x16 dword，深拷贝条目（+0 key、+4 字符串(strlen+memcpy)、+0x44 len、+0x48 data buffer、+0x4c ushort count、+0x50 malloc(8*count) 子项数组、+0x54 refcount+1），返回新条目指针(int*)；未命中0。唯一调用点 0x433dcd（0x433dc0 内 ecx=arg1 容器、push key）。",
+  "source": "batch link2-core 2026-12-18: entity_decisions between_std_methods sub_434760 归自由 thiscall 函数；容器类未建模（0x434470/431e70 同族），按体语义名 CloneScriptEntry。",
+  "evidence_level": "A",
+  "sig_model": {
+   "return": "int *",
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "void *",
+     "name": "this"
+    },
+    {
+     "type": "int",
+     "name": "nKey"
+    }
+   ],
    "varargs": false,
    "pending": false
   }

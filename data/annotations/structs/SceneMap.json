@@ -74,6 +74,46 @@
       "role": "complete_dtor",
       "product_of": "0x00420270",
       "name_note": "stdcall? no: c7 01 d8 aa 56 00 c3 90 = mov dword ptr [ecx],0x56aad8; ret（thiscall 无栈参）。原注解名 RoleSystem+ctor 为错挂（RoleSystem 实为 0x408460 区段、vtable 0x56ae..）；plan 原 exclude declaration_only/compiler_product 已解除使发射定义"
+    },
+    "0x00420320": {
+     "name": "FillMap",
+     "evidence_level": "A",
+     "sig_model": {
+      "return": "void",
+      "cc": "thiscall",
+      "params": [
+       {
+        "type": "tagRECT *",
+        "name": "pRect"
+       },
+       {
+        "type": "char",
+        "name": "value"
+       }
+      ],
+      "varargs": false,
+      "pending": false
+     },
+     "name_note": "A: 0x420320 thiscall ret8；先 call 0x420380 ClampRect(this,pRect)；if(!this->m_map) 直接返回，否则按 y=rect.top..bottom、x=rect.left..right 写 m_map[y*m_width+x]=value（this+4 m_width、this+0xc m_map）。调用点 0x4204b0（SceneMapPlayer 基址传 this）、0x420940 等。原 RoleSystem.json 错挂 GetCurrentID，迁回 SceneMap（字段 +4/+8/+c 与 SceneMap 布局及 ctor 0x420250 清零三字段吻合）。",
+     "source": "batch link2-core 2026-12-18: 从 RoleSystem 迁回 SceneMap；体访 +4/+8/+c 宽高图指针、ecx 调用者均为 SceneMapPlayer 对象（SceneMap 基址 offset0）"
+    },
+    "0x00420380": {
+     "name": "ClampRect",
+     "evidence_level": "A",
+     "sig_model": {
+      "return": "void",
+      "cc": "thiscall",
+      "params": [
+       {
+        "type": "tagRECT *",
+        "name": "pRect"
+       }
+      ],
+      "varargs": false,
+      "pending": false
+     },
+     "name_note": "A: 0x420380 thiscall ret4；if(rect->left<0)rect->left=0; if(rect->top<0)rect->top=0; if(rect->right>=m_width)rect->right=m_width-1; if(rect->bottom>=m_height)rect->bottom=m_height-1（this+4/+8 宽高）。调用点 0x420320 FillMap(this,pRect)。原 RoleSystem.json 错挂，迁回 SceneMap。",
+     "source": "batch link2-core 2026-12-18: 从 RoleSystem 迁回 SceneMap"
     }
  }
 }

@@ -5688,6 +5688,56 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
   "type": "int"
  },
+
+ "0x00d8c2cc": {
+  "category": "game_state",
+  "name": "g_scriptFindListFlags",
+  "name_note": "B: 0x431ec0->0x434470 初始化 g_ScriptSystemData 内嵌 FindScript 列表对象 +4 字段（写零）；globals 条目补 unk_00D8C2CC 引用于 InitFindScriptState/InitConditionalCleanupState（0x431ec0/0x431e70 thunk 内联 ctor 0x434470）；旧名 unk_00D8C2CC",
+  "source": "batch link2-core 2026-12-18: codegen 补全 g_ScriptSystemData 内嵌列表对象字节字段的 global 名（原 char[32]/gap 不可解析）",
+  "type": "int"
+ },
+ "0x00d8c2d0": {
+  "category": "game_state",
+  "name": "g_scriptFindListData",
+  "name_note": "B: 0x431ec0->0x434470 初始化 g_ScriptSystemData 内嵌 FindScript 列表对象 +8 指针字段（清零）；globals 条目补 unk_00D8C2D0 引用于 InitFindScriptState/InitConditionalCleanupState（0x431ec0/0x431e70 thunk 内联 ctor 0x434470）；旧名 unk_00D8C2D0",
+  "source": "batch link2-core 2026-12-18: codegen 补全 g_ScriptSystemData 内嵌列表对象字节字段的 global 名（原 char[32]/gap 不可解析）",
+  "type": "void *"
+ },
+ "0x00d8c2d4": {
+  "category": "game_state",
+  "name": "g_scriptFindListEnd",
+  "name_note": "B: 0x431ec0->0x434470 初始化 g_ScriptSystemData 内嵌 FindScript 列表对象 +0xc 指针字段（清零）；globals 条目补 unk_00D8C2D4 引用于 InitFindScriptState/InitConditionalCleanupState（0x431ec0/0x431e70 thunk 内联 ctor 0x434470）；旧名 unk_00D8C2D4",
+  "source": "batch link2-core 2026-12-18: codegen 补全 g_ScriptSystemData 内嵌列表对象字节字段的 global 名（原 char[32]/gap 不可解析）",
+  "type": "void *"
+ },
+ "0x00d8c2d8": {
+  "category": "game_state",
+  "name": "g_scriptFindListCapacity",
+  "name_note": "B: 0x431ec0->0x434470 初始化 g_ScriptSystemData 内嵌 FindScript 列表对象 +0x10 字段（清零）；globals 条目补 unk_00D8C2D8 引用于 InitFindScriptState/InitConditionalCleanupState（0x431ec0/0x431e70 thunk 内联 ctor 0x434470）；旧名 unk_00D8C2D8",
+  "source": "batch link2-core 2026-12-18: codegen 补全 g_ScriptSystemData 内嵌列表对象字节字段的 global 名（原 char[32]/gap 不可解析）",
+  "type": "int"
+ },
+ "0x00d8c2dc": {
+  "category": "game_state",
+  "name": "g_scriptFindListCount",
+  "name_note": "B: 0x431ec0->0x434470 初始化 g_ScriptSystemData 内嵌 FindScript 列表对象 +0x14 word 字段（清零）；globals 条目补 unk_00D8C2DC 引用于 InitFindScriptState/InitConditionalCleanupState（0x431ec0/0x431e70 thunk 内联 ctor 0x434470）；旧名 unk_00D8C2DC",
+  "source": "batch link2-core 2026-12-18: codegen 补全 g_ScriptSystemData 内嵌列表对象字节字段的 global 名（原 char[32]/gap 不可解析）",
+  "type": "unsigned short"
+ },
+ "0x00d8c2e0": {
+  "category": "game_state",
+  "name": "g_scriptFindListGrow",
+  "name_note": "B: 0x431ec0->0x434470 初始化 g_ScriptSystemData 内嵌 FindScript 列表对象 +0x18 字段（清零）；globals 条目补 unk_00D8C2E0 引用于 InitFindScriptState/InitConditionalCleanupState（0x431ec0/0x431e70 thunk 内联 ctor 0x434470）；旧名 unk_00D8C2E0",
+  "source": "batch link2-core 2026-12-18: codegen 补全 g_ScriptSystemData 内嵌列表对象字节字段的 global 名（原 char[32]/gap 不可解析）",
+  "type": "int"
+ },
+ "0x00d8c2f4": {
+  "category": "game_state",
+  "name": "g_scriptCleanupListEnd",
+  "name_note": "B: 0x431e70->0x434470 初始化 g_ScriptSystemData 内嵌 ConditionalCleanup 列表对象 +0xc 字段（清零）；globals 条目补 unk_00D8C2F4 引用于 InitFindScriptState/InitConditionalCleanupState（0x431ec0/0x431e70 thunk 内联 ctor 0x434470）；旧名 unk_00D8C2F4",
+  "source": "batch link2-core 2026-12-18: codegen 补全 g_ScriptSystemData 内嵌列表对象字节字段的 global 名（原 char[32]/gap 不可解析）",
+  "type": "void *"
+ },
  "0x00d8c31c": {
   "evidence_level": "B-export",
   "name": "dword_D8C31C",
