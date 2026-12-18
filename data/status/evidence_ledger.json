@@ -5320,5 +5320,82 @@
       "verdict": "resolved",
       "note": "worktree loop2 EXIT=0：CameraCtrl.cpp 发射 ResetRoleVptr 定义/调用（154/159/2977/2983/2989/2995）；check PASS 0 new errors；decomp 语料同步正名"
     }
+  },
+  {
+    "id": "ev_0322",
+    "subject": "CEffectSystem::CreateRenderEffects 0x4c58c0 / InitDefaultUVSet 0x4c5cd0 / InitUVSetGridEntry 0x4c5c60",
+    "claim": "0x4c58c0 is CEffectSystem::CreateRenderEffects (ecx object from PAL3::CreateEffectSystem 0x4054fe; body calls 0x4c5cd0, stores gbEffectMgr::NewRenderEffect AdditiveBlend at this+8/+0xc, sets this+0x110=1, returns al=1 used via cmp al in caller; cdecl/PAL3 owner was ecx-leak misattribution). 0x4c5cd0 thiscall void() loops 16x writing 16-byte tagUVSet records at this+0x10..0x10f and calling 0x4c5c60 (stdcall void(float* dest,int index,int divisor), ret 0xc, writes 4 UV floats).",
+    "evidence_refs": [
+      "objdump:0x4054f0-0x405516",
+      "objdump:0x4c58c0-0x4c5901",
+      "objdump:0x4c5cd0-0x4c5d4d",
+      "objdump:0x4c5c60-0x4c5cc5",
+      "data/annotations/structs/CEffectSystem.json:known_members 0x14 m_DefaultUVSet tagUVSet[16]"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0323",
+    "subject": "tagRoleSlot::Update 0x426eb0",
+    "claim": "0x426eb0 is tagRoleSlot::Update(float dt): ecx=this (mov esi,ecx), reads this+0xad/+0xf4/+0x36c/+0x54 etc (all < tagRoleSlot binary_size 896), ret 4 (one float stack arg). Sole caller Scene::UIUpdate 0x4201d2 pushes dt and sets ecx=Scene.m_roleSlots[i] (stride 0x380, count m_numobj@0xdc); return value unused.",
+    "evidence_refs": [
+      "objdump:0x426eb0-0x426ed9",
+      "objdump:0x4201b0-0x4201e9",
+      "objdump:0x4299a7-0x4299bf ret 4",
+      "data/annotations/structs/tagRoleSlot.json binary_size 896"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0324",
+    "subject": "global table 0x580a5c UIScene child extent table",
+    "claim": "PE .data 0x580a58..0x580a87 = 6 pairs of floats {width,height}: (35,50),(115,150),(115,150),(25,50),(25,50),(25,50). RenderSceneChild 0x4019f0 loads child index from this+0x48, uses first float at 0x580a58+index*8 as width*0.5 and second float bits at 0x580a5c+index*8 as height. Symbol dword_580A5C is int[] covering 0x580a5c..0x580a87 (11 ints, stride 2 in decomp).",
+    "evidence_refs": [
+      "objdump -s 0x580a58-0x580a87 original/PAL3.exe",
+      "objdump:0x401a4b-0x401a79",
+      "data/annotations/functions.json:0x004019f0 RenderSceneChild"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0325",
+    "subject": "flt_DC25B8 global 0x00dc25b8",
+    "claim": "0x452570 (InitGlobal_DC25B8) loads float from 0x56b1b8, doubles it, stores float to 0xdc25b8 (.bss); sibling 0xdc25bc already annotated float. Add globals.json 0x00dc25b8 float definition.",
+    "evidence_refs": [
+      "objdump:0x452570-0x45257e",
+      "data/annotations/globals.json:0x00dc25bc"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0326",
+    "subject": "arch_phase5b_annotation_converge",
+    "claim": "49cec597e 阶段5第二批：34 处 codegen 注解路径字面量直读全部收敛到 annotation_view（13 文件），ALLOWED_DIRECT_READ_LITERALS 34→{}；A/B 生成物仅 _manifest.json 时间戳差异，branch loop S2 242/242·errors 0·L1 588·link 16；reviewer-arch3 复核带建议通过",
+    "evidence_refs": [
+      "commit 49cec597e",
+      "pipeline/gen/annotation_view.py",
+      "tests/test_annotation_read_guard.py",
+      "/tmp/arch2_ab.diff"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-19",
+    "resolved": {
+      "date": "2026-12-19",
+      "verdict": "resolved",
+      "note": "reviewer-arch3 对抗复核报告 + /tmp/arch2_ab.diff + /tmp/arch2_check_final.log + /tmp/arch2_loop2.out"
+    }
   }
 ]
