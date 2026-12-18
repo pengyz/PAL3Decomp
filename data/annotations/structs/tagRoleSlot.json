@@ -7,5 +7,25 @@
    "type": "unsigned short",
    "evidence_level": "unverified"
   }
+ },
+ "methods": {
+  "0x00426eb0": {
+   "name": "Update",
+   "evidence_level": "A",
+   "name_note": "ev_0323: thiscall ret4，1 栈参 float dt；入口 mov esi,ecx，体访问 this+0x36c/+0xad/+0xf4/+0x54 等（均在 binary_size 896 内）按 m_nRoleID 分支推进角色槽；唯一 caller Scene::UIUpdate 0x4201d5（ecx=Scene.m_roleSlots[i] stride0x380，push dt，循环 m_numobj@0xdc）。",
+   "source": "[batch link3-remaining 2026-12-19] 0x426eb0 归 tagRoleSlot::Update（thiscall void(float)）；删除 entity_decisions exclude。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "float",
+      "name": "dt"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  }
  }
 }
