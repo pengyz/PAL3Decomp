@@ -24,7 +24,11 @@ def resolve_targets(addrs=None, class_name=None):
     if addrs is not None:
         out = {int(a, 16) if isinstance(a, str) else int(a) for a in addrs}
     if class_name is not None:
-        ann = Path(__file__).resolve().parents[3] / 'data' / 'annotations' / 'structs' / ('%s.json' % class_name)
+        try:
+            import annotation_view as _av
+        except ImportError:
+            from pipeline.gen import annotation_view as _av
+        ann = Path(_av.struct_path(class_name))
         if not ann.exists():
             raise ValueError('class annotation not found: %s' % ann)
         d = json.loads(ann.read_text(encoding='utf-8'))

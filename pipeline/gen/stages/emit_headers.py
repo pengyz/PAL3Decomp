@@ -170,9 +170,7 @@ def _global_vtable_slot_addrs():
     if _global_slot_addr_cache is None:
         import glob as _glob
         _s = set()
-        _base = os.path.normpath(os.path.join(
-            os.path.dirname(os.path.abspath(__file__)), '..', '..', '..',
-            'data', 'annotations', 'structs'))
+        _base = _annview.structs_dir()
         for _p in _glob.glob(os.path.join(_base, '*.json')):
             try:
                 _d = json.load(open(_p, encoding='utf-8'))
@@ -433,7 +431,6 @@ def _get_underscore_aliases_scan_impl():
 
 PIPELINE_ROOT = Path(__file__).parent.parent.parent  # pipeline/
 PROJECT_ROOT = PIPELINE_ROOT.parent
-ANNOTATIONS_DIR = PROJECT_ROOT / "data" / "annotations"
 
 # 2026-09-20 审计 P1-5：注解直读的**单一读点**。
 # 别名用 `_annview`（**不是 `_av`**）：本文件多处函数体内曾有 `import ... as _av`
@@ -530,7 +527,7 @@ def _annotation_global_map():
     导出的 _globals 不再直接定义全局。init 仍按地址从 PE/CRT 读取。
     """
     import json as _json689
-    path = PROJECT_ROOT / 'data' / 'annotations' / 'globals.json'
+    path = Path(_annview.annotation_json_path('globals.json'))
     out = {}
     if not path.exists():
         return out
@@ -650,7 +647,7 @@ def _scalar_alias_names():
     global _SCALAR_ALIAS_CACHE
     if _SCALAR_ALIAS_CACHE is None:
         try:
-            with open(PROJECT_ROOT / 'data' / 'annotations' / 'type_aliases.json',
+            with open(_annview.annotation_json_path('type_aliases.json'),
                       encoding='utf-8') as _f:
                 import json as _j
                 _d = _j.load(_f)
@@ -747,8 +744,7 @@ def _ann_struct_path(name):
     旧实现查 ida_structs.json 名字集——名字错配时(RoleCameraCtrl vs RoleCamera)
     误判不存在 → include/fwd 双缺 → C2146。[消失分支根因修复]"""
     import os as _os
-    _p = _os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                       '..', '..', 'data', 'annotations', 'structs', '%s.json' % name)
+    _p = _annview.struct_path(name)
     return _p if _os.path.exists(_p) else None
 
 
@@ -1076,7 +1072,7 @@ def _template_callform_map():
         return _TEMPLATE_CALLFORM
     _m = {}
     try:
-        _tb = json.load(open(PROJECT_ROOT / 'data' / 'annotations' / 'template_bases.json',
+        _tb = json.load(open(_annview.template_bases_path(),
                              encoding='utf-8'))
         for _flat, _info in _tb.items():
             if _flat.startswith('_') or not isinstance(_info, dict):
@@ -1099,7 +1095,7 @@ def _template_callform_map():
     except Exception:
         pass
     try:
-        _tj = json.load(open(PROJECT_ROOT / 'data' / 'annotations' / 'templates.json',
+        _tj = json.load(open(_annview.annotation_json_path('templates.json'),
                              encoding='utf-8'))
         for _flat, _info in (_tj.get('instantiations') or {}).items():
             _tname = _info.get('template') or ''
@@ -1152,8 +1148,7 @@ def _get_vtable_addr(cls_name):
     except: pass
     # 回退到 annotation 文件
     try:
-        _p = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
-            os.path.abspath(__file__))), '..', '..', 'data', 'annotations', 'structs', f'{cls_name}.json'))
+        _p = _annview.struct_path(cls_name)
         import json as _json
         _d = _json.load(open(_p, encoding='utf-8'))
         vts = _d.get('vtables') or []
@@ -1192,7 +1187,7 @@ def _class_decl_name(line):
 #   ② `include/gbengine/*.h` 的 `enum` 声明（gbengine 是独立项目，源码在本仓 ✓✓）
 # 证据：W4 mangled（`?SetFontType@UIPushButton@@QAEXW4gbFontType@@@Z`）+ 步长
 # （m_fonttype@0x4C → m_state@0x50 → m_texarray@0x54 均为 4）+ MSVC6 ABI。
-_ANNOTATION_ENUMS_PATH = _GBENGINE_DIR.parent.parent / "data" / "annotations" / "enums.json"
+_ANNOTATION_ENUMS_PATH = Path(_annview.annotation_json_path('enums.json'))
 _ANNOTATION_ENUMS = None
 
 _GBENGINE_ENUMS = set()
@@ -1397,7 +1392,7 @@ def _mapped_instantiations():
     _names = set()
     try:
         import json as _j
-        _d = _j.load(open(PROJECT_ROOT / 'data' / 'annotations' / 'templates.json',
+        _d = _j.load(open(_annview.annotation_json_path('templates.json'),
                           encoding='utf-8'))
         _names = set((_d.get('instantiations') or {}).keys())
     except Exception:
@@ -2120,11 +2115,7 @@ import os as _os_annotations
 def _vfptr_slot_marked(cls_name):
     """注解 offset0 成员是否带 vfptr_slot 标记（取证后的显式声明，优先级最高）✓"""
     try:
-        _p = _os_annotations.path.join(
-            _os_annotations.path.dirname(_os_annotations.path.dirname(
-                _os_annotations.path.dirname(_os_annotations.path.dirname(
-                    _os_annotations.path.abspath(__file__))))),
-            'data', 'annotations', 'structs', cls_name + '.json')
+        _p = _annview.struct_path(cls_name)
         ann = json.load(open(_p, encoding='utf-8'))
         for k, v in (ann.get('known_members') or {}).items():
             if int(k, 16) == 0 and isinstance(v, dict) and v.get('vfptr_slot'):
@@ -2293,7 +2284,7 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
     # [模板映射消费 20261124] mapped 模板实例化:
     #   发模板定义(一次)+实例化别名头 —— 声明还原, 不走普通 struct 渲染
     try:
-        _tpl_map = json.load(open(PROJECT_ROOT / 'data' / 'annotations' / 'templates.json',
+        _tpl_map = json.load(open(_annview.annotation_json_path('templates.json'),
                                   encoding='utf-8'))
         _inst = _tpl_map.get('instantiations', {}).get(cls_name)
     except Exception:
@@ -4551,9 +4542,7 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
     #   ③内联重implement格式化→名字重复拼接(ret name name())
     # v2: 复用 tools/format_non_slot_decl(20用例钉死行为, dtor/ctor 由工具拒绝)。
     try:
-        _g1b_path = os.path.normpath(os.path.join(
-            os.path.dirname(os.path.abspath(__file__)), '..', '..', '..',
-            'data', 'annotations', 'structs', cls_name + '.json'))
+        _g1b_path = _annview.struct_path(cls_name)
         _g1b_data = {}
         if os.path.exists(_g1b_path):
             _g1b_data = json.load(open(_g1b_path, encoding='utf-8'))
@@ -5456,7 +5445,7 @@ def _literal_pool_vas():
         return _LITERAL_POOL_VAS_CACHE
     _s = set()
     try:
-        _p = PROJECT_ROOT / 'data' / 'annotations' / 'literal_pool.json'
+        _p = Path(_annview.annotation_json_path('literal_pool.json'))
         _d = json.loads(_p.read_text(encoding='utf-8'))
         _entries = _d.get('entries', {})
         _keys = _entries.keys() if isinstance(_entries, dict) else (
@@ -6049,7 +6038,7 @@ def generate_globals():
     #   映射表消费: 模板实例化类(布局未知, 指针形语料为主)
     #   → globals.h 前向声明 230/230 TU 覆盖(子agent复核最小正确方案)
     try:
-        _tpl_map = json.load(open(PROJECT_ROOT / 'data' / 'annotations' / 'templates.json',
+        _tpl_map = json.load(open(_annview.annotation_json_path('templates.json'),
                                   encoding='utf-8'))
         _enum_hdr_names = set((_get_ida_structs() or {}).get('_enums', {}) or {})
         for _inst_name in (_tpl_map.get('instantiations') or {}):
@@ -6381,7 +6370,7 @@ def generate_globals_cpp():
     crt_iv = _read_crt_init_data()
 
     # Load annotations for skip filtering
-    ann_path = PROJECT_ROOT / "data" / "annotations" / "globals.json"
+    ann_path = Path(_annview.annotation_json_path('globals.json'))
     ann_raw = _json.loads(ann_path.read_text(encoding='utf-8')) if ann_path.exists() else {}
     # Normalize annotation keys: lowercase hex with 8-digit format
     ann = {}

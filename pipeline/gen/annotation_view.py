@@ -40,18 +40,34 @@ _STRUCTS_CACHE = None
 _MEMBER_NAMES_CACHE = None
 
 
-def structs_dir(store=None):
-    """注解 structs 目录。优先用 `store.annotations_dir`（唯一获准读注解的模块）。"""
+def annotations_dir(store=None, project_root=None):
+    """`data/annotations` 目录。
+
+    优先级：`store.annotations_dir` → 显式 `project_root` → 源码位置推导的仓库根。
+    显式 `project_root` 供接收自定义根路径的调用方（如 `TypeRegistry.build`、
+    `build_annotation_overlap_table(store)`）保持原有根语义；默认路径唯一来自本模块。
+    """
     if store is not None and getattr(store, 'annotations_dir', None):
-        return os.path.join(str(store.annotations_dir), 'structs')
+        return os.path.join(str(store.annotations_dir))
+    if project_root is not None:
+        return os.path.join(str(project_root), 'data', 'annotations')
     return os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
-        os.path.abspath(__file__)))), 'data', 'annotations', 'structs')
+        os.path.abspath(__file__)))), 'data', 'annotations')
 
 
-def iter_struct_files(directory):
-    """按文件名排序遍历 structs/*.json（排序与历史实现一致，避免产物顺序漂移）。"""
+def structs_dir(store=None, project_root=None):
+    """注解 structs 目录。优先用 `store.annotations_dir`（唯一获准读注解的模块）。"""
+    return os.path.join(annotations_dir(store=store, project_root=project_root), 'structs')
+
+
+def iter_struct_files(directory, sort=True):
+    """按文件名排序遍历 structs/*.json（排序与历史实现一致，避免产物顺序漂移）。
+
+    `sort=False` 供历史上直接 `glob.glob()`（未排序）且顺序会影响结果的调用方保留语义。
+    """
     try:
-        return sorted(__import__('glob').glob(os.path.join(directory, '*.json')))
+        files = __import__('glob').glob(os.path.join(directory, '*.json'))
+        return sorted(files) if sort else files
     except Exception:
         return []
 
@@ -104,14 +120,14 @@ def member_names(directory=None, store=None):
 
 
 
-def annotation_json_path(name, store=None):
+def annotation_json_path(name, store=None, project_root=None):
     """`data/annotations/<name>` 的路径（顶层注解 JSON，如 sdk_types/globals/functions）。
 
     提供给调用方"**自己做 exists 与读取**"的场合 —— 有些调用点对异常的捕获是**精确**
     的（例如只捕 `OSError/JSONDecodeError/TypeError`），用 `load_annotation_json`
     （宽捕获 + 返回 None）会**改变语义**；这类调用点应改用本函数取路径，保留原读取与容错。
     """
-    return os.path.join(os.path.dirname(structs_dir(store)), name)
+    return os.path.join(annotations_dir(store=store, project_root=project_root), name)
 
 
 _ANNOTATION_JSON_CACHE = {}
@@ -221,19 +237,19 @@ def lvar_overrides(addr, store=None):
 
 
 
-def struct_path(cls_name, store=None):
+def struct_path(cls_name, store=None, project_root=None):
     """`structs/<cls_name>.json` 的路径。"""
-    return os.path.join(structs_dir(store), '%s.json' % cls_name)
+    return os.path.join(structs_dir(store, project_root=project_root), '%s.json' % cls_name)
 
 
-def struct_by_class(cls_name, store=None):
+def struct_by_class(cls_name, store=None, project_root=None):
     """按类名读一个 struct JSON。
 
     **语义**：与各处原写法 `if path.exists(): json.loads(path.read_text(encoding='utf-8'))`
     一致 —— 内部完成 `exists` 守卫（**缺失返回 None**），**不捕获异常**（损坏时抛出，
     由调用方自己的 `try` 决定是否容错）。故调用方应保留原有的 `try`/`if` 结构。
     """
-    path = struct_path(cls_name, store=store)
+    path = struct_path(cls_name, store=store, project_root=project_root)
     if not os.path.exists(path):
         return None
     return json.loads(open(path, encoding='utf-8').read())

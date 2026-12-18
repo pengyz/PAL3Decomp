@@ -87,8 +87,11 @@ def _get_skip_classes():
     (供参考/匹配), 不改变域归属。
     """
     skip = set()
-    _dex_p = (Path(__file__).parent.parent.parent.parent
-              / 'data' / 'annotations' / 'domain_exclude.json')
+    try:
+        import annotation_view as _av
+    except ImportError:
+        from pipeline.gen import annotation_view as _av
+    _dex_p = Path(_av.annotation_json_path('domain_exclude.json'))
     if _dex_p.exists():
         try:
             _dex = json.loads(_dex_p.read_text(encoding='utf-8'))
@@ -99,10 +102,6 @@ def _get_skip_classes():
     # Add thunk class names from skip_functions.json
     # 2026-09-20 审计 P1-5（第二批）：直读收敛到单一读点 annotation_view。
     # 逻辑逐字等价：原先读 store.annotations_dir/"skip_functions.json" 并遍历其 values()。
-    try:
-        import annotation_view as _av
-    except ImportError:
-        from pipeline.gen import annotation_view as _av
     skip_data = _av.skip_functions(store=store)
     if skip_data:
         for info in skip_data.values():
@@ -660,13 +659,17 @@ def resolve_targets(addrs=None, class_name=None):
     """
     import json as _json
     from pathlib import Path as _P
+    try:
+        import annotation_view as _av
+    except ImportError:
+        from pipeline.gen import annotation_view as _av
     if addrs is None and class_name is None:
         return None
     out = None
     if addrs is not None:
         out = {int(a, 16) if isinstance(a, str) else int(a) for a in addrs}
     if class_name is not None:
-        ann = _P(__file__).resolve().parents[3] / 'data' / 'annotations' / 'structs' / ('%s.json' % class_name)
+        ann = _P(_av.struct_path(class_name))
         if not ann.exists():
             raise ValueError('未找到类注解：%s' % ann)
         d = _json.loads(ann.read_text(encoding='utf-8'))

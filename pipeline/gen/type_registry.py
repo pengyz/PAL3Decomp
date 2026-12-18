@@ -21,6 +21,11 @@ import json
 import os
 import re
 
+try:
+    import annotation_view as _av
+except ImportError:  # pragma: no cover - 包/脚本双入口
+    from pipeline.gen import annotation_view as _av
+
 _CLASS_DECL_RE = re.compile(r'^(?:class|struct|enum)\s+(\w+)')
 _EXPORT_MACROS = ('GBAPI', 'DLLAPI', 'DLLEXPORT', 'DECLSPEC', 'EXPORT', 'API')
 
@@ -76,7 +81,7 @@ class TypeRegistry(object):
         class_roots: 顶层类名集合(emit 侧 scope_tree.roots, 可空)。"""
         reg = cls()
         root = str(project_root)
-        ann_dir = os.path.join(root, 'data', 'annotations')
+        ann_dir = _av.annotations_dir(project_root=root)
 
         # 1. 注解枚举 = 唯一真相(键名原样)
         try:
