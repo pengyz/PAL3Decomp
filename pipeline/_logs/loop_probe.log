@@ -1,4 +1,4 @@
-S1 headers: 739/760 ok  (273s)
+S1 headers: 739/760 ok  (260s)
   FAIL pal3/src/Misc/DICOLORSET.h               C2371: 'DICOLORSET' : redefinition; different basic types
   FAIL pal3/src/Misc/DIDEVCAPS.h                C2011: 'DIDEVCAPS' : 'struct' type redefinition
   FAIL pal3/src/Misc/DIDEVICEINSTANCEA.h        C2011: 'DIDEVICEINSTANCEA' : 'struct' type redefinition
@@ -20,33 +20,33 @@ S1 headers: 739/760 ok  (273s)
   FAIL pal3/src/Misc/lconv.h                    C2011: 'lconv' : 'struct' type redefinition
   FAIL pal3/src/Misc/tagEffClass.h              C2440: '=' : cannot convert from 'int' to 'char [4]'
   FAIL pal3/src/Misc/unchar.h                   C2371: 'unchar' : redefinition; different basic types
-S2 cpp: 237/237 ok | own-fail 0 | imported-only 0  (91s)
+S2 cpp: 242/242 ok | own-fail 0 | imported-only 0  (94s)
 Top root-cause headers (files blocked):
 report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
-[#772] match_objs LRU 删除 dd8b79ea8fa00ce6
-[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/7708cc4d780d641f/manifest.json (976 units)
-S2-passing units to link: 237
-compiled 237/237 objs (0 skipped)
-linking 237 objs ...
+[#772] match_objs LRU 删除 cb083f874b39f199
+[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/474d9efed8d83dce/manifest.json (981 units)
+S2-passing units to link: 242
+compiled 242/242 objs (0 skipped)
+linking 242 objs ...
 
 === link census ===
-linker errors by code: {'LNK2001': 110, 'LNK2005': 3, 'LNK1120': 1}
-unresolved external symbols: 60 (referenced by 110 sites)
+linker errors by code: {'LNK2001': 65, 'LNK2005': 3, 'LNK1120': 1}
+unresolved external symbols: 16 (referenced by 65 sites)
    32x  ?_TI1_AV_Exception__@@3U_s__ThrowInfo@@A
-    9x  ?sub_43DFC0@@YAPAVUIListBox@@PAV1@@Z
+   10x  ?sub_43DFC0@@YAPAVUIListBox@@PAV1@@Z
     6x  unresolved external symbol _NtCurrentTeb
     5x  ?sub_43E120@@YAXPAVUIListBox@@@Z
-    2x  ?sub_4204B0@@YAHZZ
-    2x  ?PalScript_Cleanup@@YAHZZ
-    1x  ?UpdateCamera@CCBStage@@QAEXH@Z
     1x  ??0RoleCamera@@QAE@XZ
-    1x  ?sub_51D5C0@@YAHZZ
-    1x  ?sub_4C55F0@@YAHZZ
-    1x  ?sub_4CB130@@YAHZZ
     1x  ?InitEffClass@CEffMgr@@QAEHXZ
-    1x  ?sub_4D3010@@YAHZZ
-    1x  ?sub_4D36C0@@YAHZZ
     1x  ?CreateTask@CEffSParticle@@UAEPADD@Z
+    1x  ?UpdateFrame_4d4fc0@CEffSParticle@@UAEXXZ
+    1x  ?UpdateTasks@CEffShock@@UAEXXZ
+    1x  ?UpdateFrame_4c8bf0@CEffgbParticle@@UAEXXZ
+    1x  ?sub_4C5CD0@@YAHZZ
+    1x  ?sub_53F570@@YAHZZ
+    1x  ?ProcessNearby@SceneObj@@QAEXPAK@Z
+    1x  ?sub_426EB0@@YAHZZ
+    1x  ?dword_580A5C@@3PAHA
 duplicate definitions: 0 symbols
 import-lib overrides (gbengine.dll, not ODR): 3 symbols
   [lib] ??1gbLightObj@@UAE@XZ
@@ -57,12 +57,12 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
 ================================================================================
 编译回归检测报告
 ================================================================================
-基线: 20261218_194452
-基线时间: 2026-12-18T19:44:52.174349
-检测时间: 2026-12-18T19:52:37.287747
+基线: 20261219_010415
+基线时间: 2026-12-19T01:04:15.294130
+检测时间: 2026-12-19T01:11:53.538352
 
 📊 摘要:
-  总文件数: 997
+  总文件数: 1002
   新失败: 0
   新错误(真新增 (code,msg)): 0
   已修复: 0
@@ -70,26 +70,26 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
   持续失败: 21
 
 ✅ 未检测到回归。
-✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261218_195237.json
-   总文件数: 997
-   成功: 976
+✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261219_011153.json
+   总文件数: 1002
+   成功: 981
    失败: 21
 
 [Link] link-layer probe (LNK census, ratchet gate)...
 
 [Link] unresolved 五桶分类 (tools/link_unresolved_classify.py)...
-[Link] buckets: crt_boundary 2 | unit_not_linked 0 | declared_undefined 58 | signature_mismatch 0 | engine_sdk_boundary 0 = 60
+[Link] buckets: crt_boundary 2 | unit_not_linked 0 | declared_undefined 14 | signature_mismatch 0 | engine_sdk_boundary 0 = 16
 [Link] 真缺口（声明未定义）前 10 条：
-        -        sub_43DFC0  (refs=9)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
+        -        sub_43DFC0  (refs=10)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         -        sub_43E120  (refs=5)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
-        -        sub_4204B0  (refs=2)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
-        -        PalScript_Cleanup  (refs=2)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
-        CCBStage UpdateCamera  (refs=1)  注解有条目、生成/链接无定义（codegen 漏发或声明未定义）
         -        ??0RoleCamera@@QAE@XZ  (refs=1)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
-        -        sub_51D5C0  (refs=1)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
-        -        sub_4C55F0  (refs=1)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
-        -        sub_4CB130  (refs=1)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         CEffMgr  InitEffClass  (refs=1)  注解有条目、生成/链接无定义（codegen 漏发或声明未定义）
+        CEffSParticle CreateTask  (refs=1)  注解有条目、生成/链接无定义（codegen 漏发或声明未定义）
+        CEffSParticle UpdateFrame_4d4fc0  (refs=1)  注解有条目、生成/链接无定义（codegen 漏发或声明未定义）
+        CEffShock UpdateTasks  (refs=1)  注解有条目、生成/链接无定义（codegen 漏发或声明未定义）
+        CEffgbParticle UpdateFrame_4c8bf0  (refs=1)  注解有条目、生成/链接无定义（codegen 漏发或声明未定义）
+        -        sub_4C5CD0  (refs=1)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
+        -        sub_53F570  (refs=1)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
 
 [Regression] diff vs latest baseline:
 

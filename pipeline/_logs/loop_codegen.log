@@ -1,6 +1,6 @@
   Cleaned: /home/peng/workspace/PAL3Decomp/pal3/src/
 [clean] Done
-[PLAN] skip 视图=plan payload 1786 条（唯一源=decompile_plan；不再读 skip_functions.json）
+[PLAN] skip 视图=plan payload 1756 条（唯一源=decompile_plan；不再读 skip_functions.json）
   [R91] 重归属路由 38 条（scope=batch0）: AddToArray, AllocSlotData, ClearActionArrays, ClearActionFlags, ClearAllActions, ClearAllocBuffers ...
 [ENUM-SHELL] skipped 2 nested-enum shell classes: UIButton_UIBUTTON_STATE, UIStaticFlex_State
 [adjudication-required] IDB 枚举无主(注解/gbengine 均无): LIGHT_TYPE ——不渲染, 待定谳(enums.json 或 domain_exclude)
@@ -10,18 +10,18 @@
 [C2011] ns-decls: 26 unique blocks, 5 byval-inc, 4 fwd-decls -> _ns_udts.h
 Generated 709 header files in /home/peng/workspace/PAL3Decomp/pal3/src
   With annotation layout: 851
-  With methods: 238
+  With methods: 243
   Enums: 48
   Template stubs: 0
   Phantom globals skipped: 69 (g_nUICameraFindNearestTargeState, g_nPAL3FullInitBuffer, dword_C10A18, dword_C10A1C, dword_C10A20, dword_C10A28, dword_C10A2C, dword_C10A30, dword_C10A38, dword_C10A3C)
     ... and 59 more
   [Freeze] synth globals frozen: 0 (/home/peng/workspace/PAL3Decomp/data/status/synth_globals_freeze.json)
-[PLAN] skip 视图=plan payload 1786 条（唯一源=decompile_plan；不再读 skip_functions.json）
+[PLAN] skip 视图=plan payload 1756 条（唯一源=decompile_plan；不再读 skip_functions.json）
   [R91] 重归属路由 38 条（scope=batch0）: AddToArray, AllocSlotData, ClearActionArrays, ClearActionFlags, ClearAllActions, ClearAllocBuffers ...
-  declared_globals refreshed post-emit: 2396
-  Globals: 2478 in globals.h
+  declared_globals refreshed post-emit: 2404
+  Globals: 2486 in globals.h
 
-[WARN] Header generation found 12 annotation conflicts (deduplicated):
+[WARN] Header generation found 10 annotation conflicts (deduplicated):
   DUPLICATE METHOD: Actor::~Actor() (addr=0x004083d0)
   DUPLICATE METHOD: Actor::~Actor() (addr=0x0041f340)
   DUPLICATE METHOD: CCBUICtrl::CCBUICtrl() (addr=0x00519310)
@@ -32,18 +32,16 @@ Generated 709 header files in /home/peng/workspace/PAL3Decomp/pal3/src
   DUPLICATE METHOD: SceneMap::~SceneMap() (addr=0x00420290)
   DUPLICATE METHOD: TaskBookUI::TaskBookUI() (addr=0x0056b274)
   DUPLICATE METHOD: UICaption::~UICaption() (addr=0x0043a810)
-  DUPLICATE METHOD: UICursor::~UICursor() (addr=0x00541f13)
-  DUPLICATE METHOD: UICursor::~UICursor() (addr=0x00541ffb)
-  Globals: 2472 in globals.cpp
-  Globals: 2472 in globals.cpp
+  Globals: 2480 in globals.cpp
+  Globals: 2480 in globals.cpp
   Scalar typedefs: 1 (type_aliases.json 显式别名唯一通道)
 Collecting functions from decomp...
-[PLAN] skip 视图=plan payload 1786 条（唯一源=decompile_plan；不再读 skip_functions.json）
-  [collect-census] 空/无名=0 sub_=35 | dtor形: 发射=116 拒发(意图)=47 拒发(无身份)=1
-  Classes with methods: 234
-  Free functions: 241
+[PLAN] skip 视图=plan payload 1756 条（唯一源=decompile_plan；不再读 skip_functions.json）
+  [collect-census] 空/无名=0 sub_=35 | dtor形: 发射=115 拒发(意图)=47 拒发(无身份)=1
+  Classes with methods: 239
+  Free functions: 257
   [fold-carrier] 折叠载体自由符号: CEffObj→DestroyEffect
-[PLAN] skip 视图=plan payload 1786 条（唯一源=decompile_plan；不再读 skip_functions.json）
+[PLAN] skip 视图=plan payload 1756 条（唯一源=decompile_plan；不再读 skip_functions.json）
 [free_functions.h] 跳过 plan 排除集声明 13 条(#223)
 [L-VAR] WARN: 0x00538fa0 覆盖 pVal 但函数体内无声明行（参数变量？）
 [L-VAR] WARN: 0x004fce70 覆盖 v8 但函数体内无声明行（参数变量？）
@@ -51,15 +49,15 @@ Collecting functions from decomp...
 [L-VAR] WARN: 0x00408fd0 覆盖 pRoleTriple 但函数体内无声明行（参数变量？）
 [L-VAR] WARN: 0x004442b0 覆盖 v9 但函数体内无声明行（参数变量？）
 [L-VAR] WARN: 0x0052aab0 覆盖 v5 但函数体内无声明行（参数变量？）
-[PLAN] skip 视图=plan payload 1786 条（唯一源=decompile_plan；不再读 skip_functions.json）
+[PLAN] skip 视图=plan payload 1756 条（唯一源=decompile_plan；不再读 skip_functions.json）
 
-Generated 235 .cpp files (3635 functions) in /home/peng/workspace/PAL3Decomp/pal3/src
+Generated 240 .cpp files (3670 functions) in /home/peng/workspace/PAL3Decomp/pal3/src
   Combat/: 24 files
   Data/: 1 files
   Effect/: 18 files
   GameBase/: 7 files
   MiniGame/: 2 files
-  Misc/: 148 files
+  Misc/: 153 files
   Render/: 4 files
   Role/: 6 files
   Scene/: 5 files
@@ -67,20 +65,20 @@ Generated 235 .cpp files (3635 functions) in /home/peng/workspace/PAL3Decomp/pal
   UI/: 16 files
 [recover_extern_decls] 回收 17 条裸函数声明
 [varargs] free_functions.h 行级补 ... 1 条
-S2 cpp: 237/237 ok | own-fail 0 | imported-only 0  (98s)
+S2 cpp: 242/242 ok | own-fail 0 | imported-only 0  (95s)
 Top root-cause headers (files blocked):
 report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
-[#772] match_objs LRU 删除 fc6c68ba4bca0146
-[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/82635a76fb4d18b4/manifest.json (237 units)
+[#772] match_objs LRU 删除 2555eaf39c5f0540
+[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/5508d6c7a4415578/manifest.json (242 units)
 ================================================================================
 编译回归检测报告
 ================================================================================
-基线: 20261218_182532
-基线时间: 2026-12-18T18:25:32.205747
-检测时间: 2026-12-18T19:44:52.147002
+基线: 20261218_195237
+基线时间: 2026-12-18T19:52:37.313516
+检测时间: 2026-12-19T01:04:15.262984
 
 📊 摘要:
-  总文件数: 997
+  总文件数: 1002
   新失败: 0
   新错误(真新增 (code,msg)): 0
   已修复: 0
@@ -88,36 +86,41 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
   持续失败: 21
 
 ✅ 未检测到回归。
-✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261218_194452.json
-   总文件数: 997
-   成功: 976
+✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261219_010415.json
+   总文件数: 1002
+   成功: 981
    失败: 21
 
 [Regression] diff vs latest baseline:
 
 [Baseline] refreshing latest baseline...
   Fingerprinting probe census...
-  Snapshot saved: 20261218_194452
-    S2 237/237, errors=0, pass=237/237
-  Pruned old snapshot: 20261216_212216
+  Snapshot saved: 20261219_010415
+    S2 242/242, errors=0, pass=242/242
+  Pruned old snapshot: 20261216_221612
 
 [codegen-invariant] OK（无新增不变量破坏）
 Compile Regression Report
 ==================================================
 Baseline: 2026-12-17T14:13:55.640929
 Baseline S2: 232/232
-Current S2: 237/237
+Current S2: 242/242
 
 ✅ No regressions detected
 
-🎉 IMPROVEMENTS (5 files):
+🎉 IMPROVEMENTS (10 files):
   + pal3/src/Misc/BillBoardFace.cpp
+  + pal3/src/Misc/CTaskTpl_tagEffTaskParam_CEffCylinder.cpp
+  + pal3/src/Misc/CTaskTpl_tagEffTaskParam_CEffGrid.cpp
+  + pal3/src/Misc/CTaskTpl_tagEffTaskParam_CEffQuad.cpp
+  + pal3/src/Misc/CTaskTpl_tagEffTaskParam_CEffQuake.cpp
+  + pal3/src/Misc/CTaskTpl_tagEffTaskParam_CEffgbParticle.cpp
   + pal3/src/Misc/sg_customshape.cpp
   + pal3/src/Misc/sg_particle.cpp
   + pal3/src/Misc/sg_particle_scene.cpp
   + pal3/src/Misc/util.cpp
 
-Net change: +5 files
+Net change: +10 files
 
 [Probe] Running probe s2 so compile_regression sees THIS codegen's census...
 
@@ -129,7 +132,7 @@ Net change: +5 files
 
 [Regression] Checking for compile regressions...
 [adjudication-queue][cpp] 1 未知名: gbVFile
-[ret-N evidence] 指令级(asm) 3230 / 裸扫描回退 233 / 无证据 5
+[ret-N evidence] 指令级(asm) 3240 / 裸扫描回退 233 / 无证据 5
 [DBG429] in=1 out=1
 [DBG429] in=1 out=1
 [DBG429] in=2 out=2
@@ -308,6 +311,8 @@ Net change: +5 files
 [DBG429] in=3 out=3
 [DBG429] in=4 out=4
 [DBG429] in=4 out=4
+[DBG429] in=1 out=1
+[DBG429] in=1 out=1
 [DBG429] in=1 out=1
 [DBG429] in=1 out=1
 [DBG429] in=1 out=1

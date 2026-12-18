@@ -1622,3 +1622,5 @@
 | `SwordUI::InitControls` | inline | `UIFrameContainer` | 16 | self_arg_mismatch | `(*(void (**)(UIFrameContainer *, __int16 *, int *, SwordUI *))(*(_DWORD *)&m_ListGrid->UIWnd + 16))( m_ListGrid, &word_A00552, &v77, this)` |
 | `SwordUI::InitControls` | vftable_local | `_BYTE` | 28 | self_arg_mismatch | `(*(void (**)(_BYTE *, const char *, _DWORD *, SwordUI *, char *, _DWORD, int))(v23 + 28))( this->m_Pushbtn[0], g_apsSwordMenuNames, v67, this, aUiGamemainuiEq_9, 0, v22)` |
 | `SwordUI::InitControls` | inline | `_BYTE` | 28 | self_arg_mismatch | `(*(void (**)(_BYTE *, char *, tagRECT *, SwordUI *, char *, int, int))(*(_DWORD *)&this->m_aDlgButtons[1][0] + 28))( this->m_aDlgButtons[1], byte_A00537, &this->m_BtnRc, this, aUiG` |
+| `AStarPathFinder::FindPath` | inline | `AStarPathFinder` | 8 | no_idb_vtbl_struct | `(*(unsigned __int8 (**)(AStarPathFinder *, int, int))(*(_DWORD *)this + 8))( this, nEndX, nEndY)` |
+| `SceneMapPlayer::BuildMapImage` | inline | `gbTexture` | 8 | self_arg_mismatch | `(*(void (**)(gbTexture *, _DWORD, _DWORD, int, int, int, _BYTE *))(*(_DWORD *)&m_tex->gbRefObject + 8))( m_tex, 0, 0, 256, 256, 2, pBits)` |

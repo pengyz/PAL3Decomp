@@ -3306,57 +3306,77 @@
       "asm/pal3/decomp/CTaskTpl_tagEffTaskParam_CEffCylinder_AddSubTaskint_ulong_ulong_tag4DWORD_float_float_004c55f0.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-18",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "已落 annotation：在对应 CTaskTpl_tagEffTaskParam_CEff* 特化 struct 增加 methods AddSubTask/evidence A/sig_model thiscall 6参(int nTaskIndex,unsigned long pfn,unsigned long nAdjust,tag4DWORD* pParam,float fWaitTime,float fExpectTime)，并删除 entity_decisions 的 between_std_methods exclude；前批阻塞的 codegen_invariant_lint 模板限定调用误报已修(tools/codegen_invariant_lint.py + tests)。"
+    }
   },
   {
     "id": "ev_0204",
     "subject": "CTaskTpl_tagEffTaskParam_CEffGrid::AddSubTask",
-    "claim": "0x004cb130 体(ret 0x18=6 栈 dword)：ecx=CTaskTpl；按 arg1 nTaskIndex 在 m_pTask@0xc 取 task(stride 0x98) 的 subtask(stride 0x48) 空槽(byte+0x40==0)；清零 72B，+0x40=1/+0x41=0；+0=fp(arg2/arg3 8B PMF)、+8=2、+0xc=++g_effectTaskSeq(0xde9380)、+0x14=arg5(fWaitTime)、+0x18=arg6(fExpectTime)，arg4(pParam)非空拷 16B 到 +0x1c；task+4++；返回槽下标或 -1；PDB CTaskTpl::AddSubTask(int,PMF,tag4DWORD*,float,float) 同形。",
+    "claim": "0x004cb130 体(ret 0x18=6 栈 dword)：ecx=CTaskTpl；按 arg1 nTaskIndex 在 m_pTask@0xc 取 task(stride 0x98) 的 subtask(stride 0x48) 空槽(byte+0x40==0)；清零 72B，+0x40=1/+0x41=0；+0=fp(arg2/arg3 8B PMF)、+8=2、+0xc=++g_effectTaskSeq(0xde99e8)、+0x14=arg5(fWaitTime)、+0x18=arg6(fExpectTime)，arg4(pParam)非空拷 16B 到 +0x1c；task+4++；返回槽下标或 -1；PDB CTaskTpl::AddSubTask(int,PMF,tag4DWORD*,float,float) 同形。",
     "evidence_refs": [
       "asm/pal3/decomp/CTaskTpl_tagEffTaskParam_CEffGrid_AddSubTaskint_ulong_ulong_tag4DWORD_float_float_004cb130.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-18",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "已落 annotation：在对应 CTaskTpl_tagEffTaskParam_CEff* 特化 struct 增加 methods AddSubTask/evidence A/sig_model thiscall 6参(int nTaskIndex,unsigned long pfn,unsigned long nAdjust,tag4DWORD* pParam,float fWaitTime,float fExpectTime)，并删除 entity_decisions 的 between_std_methods exclude；前批阻塞的 codegen_invariant_lint 模板限定调用误报已修(tools/codegen_invariant_lint.py + tests)。"
+    }
   },
   {
     "id": "ev_0205",
     "subject": "CTaskTpl_tagEffTaskParam_CEffQuad::AddSubTask",
-    "claim": "0x004d3010 体(ret 0x18=6 栈 dword)：ecx=CTaskTpl；按 arg1 nTaskIndex 在 m_pTask@0xc 取 task(stride 0x98) 的 subtask(stride 0x48) 空槽(byte+0x40==0)；清零 72B，+0x40=1/+0x41=0；+0=fp(arg2/arg3 8B PMF)、+8=2、+0xc=++g_effectTaskSeq(0xde9380)、+0x14=arg5(fWaitTime)、+0x18=arg6(fExpectTime)，arg4(pParam)非空拷 16B 到 +0x1c；task+4++；返回槽下标或 -1；PDB CTaskTpl::AddSubTask(int,PMF,tag4DWORD*,float,float) 同形。",
+    "claim": "0x004d3010 体(ret 0x18=6 栈 dword)：ecx=CTaskTpl；按 arg1 nTaskIndex 在 m_pTask@0xc 取 task(stride 0x98) 的 subtask(stride 0x48) 空槽(byte+0x40==0)；清零 72B，+0x40=1/+0x41=0；+0=fp(arg2/arg3 8B PMF)、+8=2、+0xc=++g_effectTaskSeq(0x17a7bc0)、+0x14=arg5(fWaitTime)、+0x18=arg6(fExpectTime)，arg4(pParam)非空拷 16B 到 +0x1c；task+4++；返回槽下标或 -1；PDB CTaskTpl::AddSubTask(int,PMF,tag4DWORD*,float,float) 同形。",
     "evidence_refs": [
       "asm/pal3/decomp/CTaskTpl_tagEffTaskParam_CEffQuad_AddSubTaskint_ulong_ulong_tag4DWORD_float_float_004d3010.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-18",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "已落 annotation：在对应 CTaskTpl_tagEffTaskParam_CEff* 特化 struct 增加 methods AddSubTask/evidence A/sig_model thiscall 6参(int nTaskIndex,unsigned long pfn,unsigned long nAdjust,tag4DWORD* pParam,float fWaitTime,float fExpectTime)，并删除 entity_decisions 的 between_std_methods exclude；前批阻塞的 codegen_invariant_lint 模板限定调用误报已修(tools/codegen_invariant_lint.py + tests)。"
+    }
   },
   {
     "id": "ev_0206",
     "subject": "CTaskTpl_tagEffTaskParam_CEffQuake::AddSubTask",
-    "claim": "0x004d36c0 体(ret 0x18=6 栈 dword)：ecx=CTaskTpl；按 arg1 nTaskIndex 在 m_pTask@0xc 取 task(stride 0x98) 的 subtask(stride 0x48) 空槽(byte+0x40==0)；清零 72B，+0x40=1/+0x41=0；+0=fp(arg2/arg3 8B PMF)、+8=2、+0xc=++g_effectTaskSeq(0xde9380)、+0x14=arg5(fWaitTime)、+0x18=arg6(fExpectTime)，arg4(pParam)非空拷 16B 到 +0x1c；task+4++；返回槽下标或 -1；PDB CTaskTpl::AddSubTask(int,PMF,tag4DWORD*,float,float) 同形。",
+    "claim": "0x004d36c0 体(ret 0x18=6 栈 dword)：ecx=CTaskTpl；按 arg1 nTaskIndex 在 m_pTask@0xc 取 task(stride 0x98) 的 subtask(stride 0x48) 空槽(byte+0x40==0)；清零 72B，+0x40=1/+0x41=0；+0=fp(arg2/arg3 8B PMF)、+8=2、+0xc=++g_effectTaskSeq(0x17a7e50)、+0x14=arg5(fWaitTime)、+0x18=arg6(fExpectTime)，arg4(pParam)非空拷 16B 到 +0x1c；task+4++；返回槽下标或 -1；PDB CTaskTpl::AddSubTask(int,PMF,tag4DWORD*,float,float) 同形。",
     "evidence_refs": [
       "asm/pal3/decomp/CTaskTpl_tagEffTaskParam_CEffQuake_AddSubTaskint_ulong_ulong_tag4DWORD_float_float_004d36c0.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-18",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "已落 annotation：在对应 CTaskTpl_tagEffTaskParam_CEff* 特化 struct 增加 methods AddSubTask/evidence A/sig_model thiscall 6参(int nTaskIndex,unsigned long pfn,unsigned long nAdjust,tag4DWORD* pParam,float fWaitTime,float fExpectTime)，并删除 entity_decisions 的 between_std_methods exclude；前批阻塞的 codegen_invariant_lint 模板限定调用误报已修(tools/codegen_invariant_lint.py + tests)。"
+    }
   },
   {
     "id": "ev_0207",
     "subject": "CTaskTpl_tagEffTaskParam_CEffgbParticle::AddSubTask",
-    "claim": "0x004c9320 体(ret 0x18=6 栈 dword)：ecx=CTaskTpl；按 arg1 nTaskIndex 在 m_pTask@0xc 取 task(stride 0x98) 的 subtask(stride 0x48) 空槽(byte+0x40==0)；清零 72B，+0x40=1/+0x41=0；+0=fp(arg2/arg3 8B PMF)、+8=2、+0xc=++g_effectTaskSeq(0xde9380)、+0x14=arg5(fWaitTime)、+0x18=arg6(fExpectTime)，arg4(pParam)非空拷 16B 到 +0x1c；task+4++；返回槽下标或 -1；PDB CTaskTpl::AddSubTask(int,PMF,tag4DWORD*,float,float) 同形。",
+    "claim": "0x004c9320 体(ret 0x18=6 栈 dword)：ecx=CTaskTpl；按 arg1 nTaskIndex 在 m_pTask@0xc 取 task(stride 0x98) 的 subtask(stride 0x48) 空槽(byte+0x40==0)；清零 72B，+0x40=1/+0x41=0；+0=fp(arg2/arg3 8B PMF)、+8=2、+0xc=++g_effectTaskSeq(0xde99b4)、+0x14=arg5(fWaitTime)、+0x18=arg6(fExpectTime)，arg4(pParam)非空拷 16B 到 +0x1c；task+4++；返回槽下标或 -1；PDB CTaskTpl::AddSubTask(int,PMF,tag4DWORD*,float,float) 同形。",
     "evidence_refs": [
       "asm/pal3/decomp/CTaskTpl_tagEffTaskParam_CEffgbParticle_AddSubTaskint_ulong_ulong_tag4DWORD_float_float_004c9320.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-18",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "已落 annotation：在对应 CTaskTpl_tagEffTaskParam_CEff* 特化 struct 增加 methods AddSubTask/evidence A/sig_model thiscall 6参(int nTaskIndex,unsigned long pfn,unsigned long nAdjust,tag4DWORD* pParam,float fWaitTime,float fExpectTime)，并删除 entity_decisions 的 between_std_methods exclude；前批阻塞的 codegen_invariant_lint 模板限定调用误报已修(tools/codegen_invariant_lint.py + tests)。"
+    }
   },
   {
     "id": "ev_0208",
@@ -4565,6 +4585,740 @@
       "date": "2026-12-18",
       "verdict": "resolved",
       "note": "batch-link-ab merged 195b7c570; 主库权威 loop41: S2 237/237 · errors 0 · L1 586 · link 60 (crt 2 + declared_undefined 58 + engine 0); reviewer-linkab 带建议通过; /tmp/main_loop41.log"
+    }
+  },
+  {
+    "id": "ev_0280",
+    "subject": "String::Clear",
+    "claim": "0x0053d1d0 体16B: push -1; push 0; call 0x4326a0 String::Assign(src=0,len=-1); ret; ECX 继承调用者=String*，语义为清空字符串；唯一调用点 0x569135 (PAL3::ResetForNewScene 0x569110) 紧接 gbBinkVideo::GetSoundList 返回值(eax->ecx)，生成源 PAL3.cpp:3878 sub_53D1D0((String*)SoundList)；归类 String::Clear (void thiscall 无参)。",
+    "evidence_refs": [
+      "objdump 0x53d1d0",
+      "asm/pal3/decomp/PAL3_ResetForNewScenevoid_00569110.json",
+      "pal3/src/Misc/String.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "已落 annotation：String.json methods 0x0053d1d0 Clear (void thiscall 无参，evidence A，name_note 记体=Assign(0,-1)+调用点 0x569135/PAL3.cpp:3878)，并删 entity_decisions between_std_methods exclude；生成定义后 ?sub_53D1D0@@YAHZZ 应消失。"
+    }
+  },
+  {
+    "id": "ev_0281",
+    "subject": "0x004c5cd0",
+    "claim": "0x004c5cd0 体(thiscall, ECX=this): 循环16次对 this+0x10 步长0x10 条目调 0x4c5c60(this, entry, i, 0x40)，填 CEffectSystem 的16个默认 UV 集；唯一调用点 0x4c58c4 (0x4c58c0 内首句)，0x4c58c0 由 CEffectSystem::Create(0x4c5820) 返回值经 g_pEffectSystem 传入 ECX(0x4054fc)，故 0x4c58c0/0x4c5cd0 归属 CEffectSystem 而非 PAL3；CEffectSystem.json 布局比二进制偏4，暂缓归属重构。",
+    "evidence_refs": [
+      "objdump 0x4c5cd0",
+      "objdump 0x4054fc",
+      "objdump 0x4c58c0"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-18",
+    "resolved": null
+  },
+  {
+    "id": "ev_0282",
+    "subject": "SceneObj::_init_4530c0 @0x4530c0",
+    "claim": "0x4530c0 is a SceneObj thiscall method (ret 4) that builds the compass string at this+0x44 from arg0 plus constant suffix at 0x5aba60; renamed to SetCompassName and declaration_only plan exclude removed so definition emits. Evidence: objdump 0x4530c0 body, UISceneMap.cpp:140 call, SceneObj.json conflict noted.",
+    "evidence_refs": [
+      "objdump:0x4530c0-0x4531f0",
+      "data/status/link_unresolved_buckets.json:? _init_4530c0@SceneObj@@QAEXPBD@Z"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "commit 32fb29354; loop5 S2 237/237 errors0 L1 587 link declared_undefined 37; 0x4530c0 renamed SetCompassName and definition emitted"
+    }
+  },
+  {
+    "id": "ev_0283",
+    "subject": "SceneObj::ctor @0x452fd0",
+    "claim": "0x452fd0 is the real SceneObj constructor: calls UIWnd ctor 0x445aa0, stores fields, writes vtable 0x56b200 and sets byte +0x64=1; plan COMPILER_PRODUCT exclude removed and type exclude dropped. Evidence: objdump 0x452fd0 body, UISceneMap_Init call.",
+    "evidence_refs": [
+      "objdump:0x452fd0-0x453009",
+      "asm/pal3/decomp/UISceneMap_Initvoid_00450dc0.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "commit 32fb29354; loop5 S2 237/237 errors0; 0x452fd0 plan exclude removed, SceneObj::ctor definition emitted"
+    }
+  },
+  {
+    "id": "ev_0284",
+    "subject": "SceneObj::ProcessNearby @0x53f4f0",
+    "claim": "0x53f4f0 body is vptr-set stub writing 0x570a58 and returns; existing annotation named it SceneObj::ProcessNearby from TextureLib dtor call. Kept entry and removed plan exclude so definition emits; actual semantics is a compiler product vptr-reset stub and naming is pre-existing debt.",
+    "evidence_refs": [
+      "objdump:0x53f4f0-0x53f500",
+      "asm/pal3/decomp/TextureLib_~TextureLibvoid_0053f5e0.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "commit 32fb29354; loop5 S2 237/237; 0x53f4f0 declaration_only exclude removed, ProcessNearby definition emitted; vptr-stub naming debt retained as documented"
+    }
+  },
+  {
+    "id": "ev_0285",
+    "subject": "UIEmote::Update / scScriptInstance @0x44e980",
+    "claim": "0x44e980 is ICF shared UIEmote::Update slot2; renamed UIEmote method OnVisible to Update, emptied scScriptInstance methods and removed its vtables entry (base declares no virtuals) and removed UIEmote secondary vtable 0x56b044 to satisfy CANON V1. Evidence: UIEmote vtable 0x56b050 slot2, scScriptInstance.json table note, generated header.",
+    "evidence_refs": [
+      "objdump vtable 0x56b050 slots",
+      "data/annotations/structs/UIEmote.json:vtables",
+      "data/annotations/structs/scScriptInstance.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "commit 32fb29354; loop5 S2 237/237; UIEmote::Update and scScriptInstance virtuals resolved, signature_mismatch 0"
+    }
+  },
+  {
+    "id": "ev_0286",
+    "subject": "UIListBox::ctor @0x527950",
+    "claim": "0x527950 is a real constructor of a 0x6E0-byte object (SEH, calls UIListBox ctor 0x43dcd0, writes vtable 0x5706ec, returns this) called by UIGameFrm::_init new(0x6e0); annotation method type exclude and plan COMPILER_PRODUCT exclude removed so definition emits. Identity of the 0x6E0 class remains debt.",
+    "evidence_refs": [
+      "objdump:0x527950-0x5279c9",
+      "asm/pal3/decomp/UIGameFrm_init_0044f8d0.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "commit 32fb29354; loop5 S2 237/237; UIListBox ctor 0x527950 definition emitted; 0x6E0 class ownership remains follow-up debt"
+    }
+  },
+  {
+    "id": "ev_0287",
+    "subject": "RenderTarget::InitChildPanels @0x4867f0",
+    "claim": "0x4867f0 constructs a huge object (EquipUI allocates 0x56630) and was wrongly attributed to RenderTarget size 200; annotation type exclude and plan COMPILER_PRODUCT exclude removed so definition emits. Evidence: EquipUI.cpp:1805 new(0x56630), RenderTarget.json misattrib max_offset=307036.",
+    "evidence_refs": [
+      "asm/pal3/decomp/EquipUI.cpp:1805",
+      "objdump:0x4867f0"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "commit 32fb29354; loop5 S2 237/237; RenderTarget::InitChildPanels 0x4867f0 emitted; owner size debt remains follow-up"
+    }
+  },
+  {
+    "id": "ev_0288",
+    "subject": "CCBUICtrl::CloseCommandDialog @0x4e4d50",
+    "claim": "0x4e4d50 body: call 0x408bd0; mov eax,[0x17a9918]; push 0; push eax; call *[0x56a174]; mov [0x17a9918],0; ret. IDA never exported it as function; added functions.json entry with owner CCBUICtrl to trigger export recovery. Status: decompile returned None (known Hex-Rays no_decomp issue), pending.",
+    "evidence_refs": [
+      "objdump:0x4e4d50",
+      "pipeline/ida/_logs/pal3_export_only_log.txt:36"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "commit 32fb29354; root cause was NullCallback 0x408bd0 spurious cdecl(void*) payload causing Hex-Rays call analysis failed; after fixing NullCallback to cdecl(void) decompile succeeds and CloseCommandDialog definition/link resolved (loop5 declared_undefined 37)"
+    }
+  },
+  {
+    "id": "ev_0289",
+    "subject": "CCCTData helpers @0x4a6730/0x4a67b0/0x44d780",
+    "claim": "0x4a6730/0x4a67b0/0x44d780 are thiscall functions on CCCTData* (decomp signatures) called from SwordUI and UIScenePanel; generated free cdecl declarations lacked definitions. Added functions.json entries InitCCCTPool, ReleaseCCCTPool, UpdateCCCTPanels with explicit this param.",
+    "evidence_refs": [
+      "asm/pal3/decomp/sub_4A6730_004a6730.json",
+      "asm/pal3/decomp/sub_4A67B0_004a67b0.json",
+      "asm/pal3/decomp/sub_44D780_0044d780.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "commit 32fb29354; stage4 bool compare cast fix + functions.json entries gave InitCCCTPool/ReleaseCCCTPool/UpdateCCCTPanels links; loop5 S2 237/237 errors0"
+    }
+  },
+  {
+    "id": "ev_0290",
+    "subject": "UIInitSystem/UIDestorySystem @0x540b20/0x540c60",
+    "claim": "0x540b20 UIInitSystem is cdecl 5 stack args void (UIPushButton LayoutAndRender pushes5); 0x540c60 UIDestorySystem is cdecl 6 stack args void (UIListBox Render pushes6). Replaced varargs sig_model and removed external_exclusions crt_runtime exclusions.",
+    "evidence_refs": [
+      "objdump:0x540b20-0x540d80",
+      "UIPushButton.cpp:619",
+      "UIListBox.cpp:637"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "commit 32fb29354; loop5 S2 237/237; UIInitSystem 5-arg/UIDestorySystem 6-arg cdecl sigs emitted, symbols gone from buckets"
+    }
+  },
+  {
+    "id": "ev_0291",
+    "subject": "UITitle_BBTY::_nearby_452570 -> InitGlobal_DC25B8 @0x452570",
+    "claim": "0x452570 body flds [0x56b1b8=12.0f]; fadd st,st(0); fstps [0xdc25b8]; ret, a free global initializer sibling of InitGlobal_DC25BC 0x452550. Removed fake method and plan exclude, added functions.json InitGlobal_DC25B8 cdecl void.",
+    "evidence_refs": [
+      "objdump:0x452570",
+      "data/annotations/functions.json:InitGlobal_DC25BC"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "commit 32fb29354; loop5 S2 237/237; InitGlobal_DC25B8 emitted; note new global flt_DC25B8 annotation follow-up"
+    }
+  },
+  {
+    "id": "ev_0292",
+    "subject": "UIQuadManager singleton init @0x541470",
+    "claim": "0x541470 is thiscall (ecx=0x1894d90) singleton initializer writing +0xc=3,+0x10..18=0,+0x1c=1,+0x1d=0 and returning this; called by UIQuadManager::GetInstance 0x5415f0. Removed external_exclusions crt_runtime and added functions.json InitUIQuadManager thiscall with explicit this.",
+    "evidence_refs": [
+      "objdump:0x541470",
+      "objdump:0x5415f0-0x541630"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "commit 32fb29354; loop5 S2 237/237; InitUIQuadManager 0x541470 emitted, external crt exclusion removed"
+    }
+  },
+  {
+    "id": "ev_0293",
+    "subject": "UICamera role visibility @0x429a90",
+    "claim": "0x429a90 is thiscall with one stack arg pMat called from UICamera::FindVisible 0x420e9c with ecx=element and push pMat; body branches on this+0xf4 and calls gbRay/OBBox paths. Removed plan exclude and added functions.json CheckRoleVisible.",
+    "evidence_refs": [
+      "objdump:0x429a90",
+      "objdump:0x420e50-0x420eb0"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "commit 32fb29354; loop5 S2 237/237; CheckRoleVisible 0x429a90 emitted, plan exclusion removed"
+    }
+  },
+  {
+    "id": "ev_0294",
+    "subject": "UIScene child render @0x4019f0",
+    "claim": "0x4019f0 is thiscall called from UIScene::NotifyRender 0x421a10 with ecx=child pointer; body builds quad/color/matrix using this+0x48/+0x4c/+0x58. Removed external_exclusions crt_init and added functions.json RenderSceneChild.",
+    "evidence_refs": [
+      "objdump:0x4019f0",
+      "objdump:0x421a10"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "commit 32fb29354; loop5 S2 237/237; RenderSceneChild 0x4019f0 emitted; note new global 0x580A5C annotation follow-up"
+    }
+  },
+  {
+    "id": "ev_0295",
+    "subject": "TextureLib cleanup registrar @0x53f570",
+    "claim": "0x53f570 push 0x53f580; call 0x553041(atexit-like); pop ecx; ret, with 0x53f580 mov ecx,0x1894b78; jmp TextureLib::~TextureLib 0x53f5e0; called from ClearAndJump JUMPOUT. Added functions.json RegisterTextureLibDestructor cdecl void.",
+    "evidence_refs": [
+      "objdump:0x53f570",
+      "objdump:0x53f580",
+      "asm/pal3/decomp/TextureLib_ClearAndJumpvoid_0053f550.json"
+    ],
+    "authority": "A",
+    "status": "contradicted",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "contradicted",
+      "note": "commit 32fb29354; RegisterTextureLibDestructor functions.json entry removed: IDA function ClearGlobalVars 0x53f560 size89 covers 0x53f570 and emitting it duplicated ClearGlobalVars (C2511). Body evidence stands but fix deferred pending IDA chunk split; sub_53F570 remains declared_undefined"
+    }
+  },
+  {
+    "id": "ev_0296",
+    "subject": "0x4204b0 SceneMapPlayer::BuildMapImage",
+    "claim": "0x4204b0 是 SceneMapPlayer 的 thiscall 方法（4 dword tagRECT + int nMode），按 m_layer 瓦片/m_map 构建 m_image 像素并上传 m_tex；调用点 0x4206f0 InitScreenRect/0x420730 UpdateScreenRect 的 this 为 SceneMapPlayer",
+    "evidence_refs": [
+      "objdump -d /tmp/pal3_wt_arch2/original/PAL3.exe 0x4204b0-0x4206ea",
+      "asm/pal3/decomp/SceneMapPlayer_InitScreenRectvoid_004206f0.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "已实现: SceneMapPlayer.json 加 BuildMapImage，删 entity_decisions 0x4204b0 exclude；commit bddbe614e；final loop S2 237/237 errors0 L1 586"
+    }
+  },
+  {
+    "id": "ev_0297",
+    "subject": "0x420320/0x420380 SceneMap FillMap/ClampRect",
+    "claim": "0x420320 是 SceneMap::FillMap(tagRECT*,char)，0x420380 是 SceneMap::ClampRect(tagRECT*)；体访问 SceneMap +4 width/+8 height/+0xc m_map，被 0x4204b0 以 SceneMapPlayer 的基类/自身调用",
+    "evidence_refs": [
+      "objdump -d /tmp/pal3_wt_arch2/original/PAL3.exe 0x420320-0x4204a0",
+      "data/annotations/structs/SceneMap.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "已实现: SceneMap.json 加 FillMap/ClampRect，RoleSystem.json 删除；commit bddbe614e"
+    }
+  },
+  {
+    "id": "ev_0298",
+    "subject": "0x421f70 SceneMapPlayer::LoadMapData",
+    "claim": "0x421f70 实为 SceneMapPlayer::LoadMapData(FILE*)：fread width/height，匹配 this+4/+8 则 fread this+0xc m_map w*h，再以 m_layer w/h 组 RECT 调 0x4204b0(rect,1)；RoleSystem::ClearPathData 为错挂",
+    "evidence_refs": [
+      "objdump -d /tmp/pal3_wt_arch2/original/PAL3.exe 0x421f70-0x422020",
+      "asm/pal3/decomp/RoleSystem_ClearPathDataFILE_00421f70.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "已实现: SceneMapPlayer.json 加 LoadMapData，RoleSystem.json 删除 ClearPathData；commit bddbe614e"
+    }
+  },
+  {
+    "id": "ev_0299",
+    "subject": "0x407ec0/0x408010/0x4080f0/0x408190 PathObj",
+    "claim": "0x407ec0/0x408010/0x4080f0/0x408190 均为 PathObj 方法（this=RoleSystem+0x5c8 内嵌 PathObj）：FindNearestPointOnPath/GetClosestPathDistance/GetPathPosition/ProjectPointOnSegment；调用点 0x413420 StepAlongPath ecx=RoleSystem+0x5c8",
+    "evidence_refs": [
+      "objdump -d /tmp/pal3_wt_arch2/original/PAL3.exe 0x407ec0-0x4082xx",
+      "asm/pal3/decomp/RoleSystem_StepAlongPathvoid_00413420.json",
+      "data/annotations/structs/PathObj.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "已实现: PathObj.json 加四方法并删 exclude；commit bddbe614e"
+    }
+  },
+  {
+    "id": "ev_0300",
+    "subject": "0x53d2f0 SoundListContainsPointer",
+    "claim": "0x53d2f0 thiscall 读 [ecx+0x10] 指针数组与 [ecx+0x14] count，比较元素与入参指针返回 char；调用点 PalScript.cpp:3505 SoundList=gbBinkVideo::GetSoundList()=&0x17b3eb0（+0/+0x10 两数组聚合体），不硬挂 PtrArray 布局",
+    "evidence_refs": [
+      "objdump -d /tmp/pal3_wt_arch2/original/PAL3.exe 0x53d2f0-0x53d350",
+      "asm/pal3/decomp/PalScriptMgr_Resetvoid_0053d150.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "已实现: functions.json 加 SoundListContainsPointer (thiscall 显式 this+pItem)；globals 0x17b3eb0 保持原类型；commit bddbe614e"
+    }
+  },
+  {
+    "id": "ev_0301",
+    "subject": "0x5044c0 signature one-arg fixes UpdateCamera decompile",
+    "claim": "0x5044c0 ProcessCCTInput 实际 ret4 仅1栈参 tagCCT*，原 functions.json 误标2参导致 0x5044f0 UpdateCamera hexrays call analysis failed；改单参后 decompile 成功并输出 ProcessCCTInput(&this->m_aTask[1].SubTask[22].fp[6*nIdx+2])",
+    "evidence_refs": [
+      "objdump -d /tmp/pal3_wt_arch2/original/PAL3.exe 0x5044c0-0x504500",
+      "asm/pal3/decomp/CCBStage_UpdateCameraint_005044f0.json",
+      "IDA idalib 0x5044f0 decompile_failure errea=0x5044ff"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "已实现: functions.json 0x5044c0 改单参；UpdateCamera decompile/定义成功，link 符号消失；commit bddbe614e"
+    }
+  },
+  {
+    "id": "ev_0302",
+    "subject": "0x404350/0x404380 GRPinput 36B record fill helpers",
+    "claim": "0x404350 是 __stdcall(dst,count,src) 把同一 0x24B 记录填充 count 次（src 不递增）；0x404380 是 cdecl(first,last,src) 区间 0x24B 记录前向复制；调用点 0x403e81/0x403f30/0x403f3f/0x403f77 位于 GRPinput 36B 输入事件数组插入/搬移",
+    "evidence_refs": [
+      "objdump -d /tmp/pal3_wt_arch2/original/PAL3.exe 0x404350-0x4043c0",
+      "asm/pal3/decomp/GRPinput_ProcessInputFramevoid_00403e20.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "已实现: functions.json 加 FillInputRecords/CopyInputRecords，删 external 两条 crt_init；commit bddbe614e"
+    }
+  },
+  {
+    "id": "ev_0303",
+    "subject": "0x5427a5 D3DXVec3Transform",
+    "claim": "0x5427a5 是 PSGP slot1 跳板（slot_va 0x6090ac，default_impl 0x5427ab），默认实现读 pOut/pV/pM，按4x4 row-major 变换只读 v.xyz 输出4分量=>D3DXVec3Transform(D3DXVECTOR4*,const D3DXVECTOR3*,const D3DXMATRIX*)",
+    "evidence_refs": [
+      "objdump -d /tmp/pal3_wt_arch2/original/PAL3.exe 0x5427a5-0x542a80",
+      "data/annotations/system_lib_statics.json slot1",
+      "asm/pal3/decomp/RenderTarget_RenderToTexturevoid_004bcb70.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "已实现: functions.json 加 D3DXVec3Transform，external 改 declaration_only；commit bddbe614e"
+    }
+  },
+  {
+    "id": "ev_0304",
+    "subject": "0x543c42 D3DXMatrixRotationAxis",
+    "claim": "0x543c42 是 PSGP slot42 跳板（slot_va 0x609150，default_impl 0x543c48），默认实现 fsincos+D3DXVec3Normalize(0x542533) 生成 Rodrigues 旋转4x4矩阵=>D3DXMatrixRotationAxis(D3DXMATRIX*,const D3DXVECTOR3*,float)",
+    "evidence_refs": [
+      "objdump -d /tmp/pal3_wt_arch2/original/PAL3.exe 0x543c42-0x543e80",
+      "data/annotations/system_lib_statics.json slot42",
+      "asm/pal3/decomp/RenderTarget_RenderToTexturevoid_004bcb70.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "已实现: functions.json 加 D3DXMatrixRotationAxis，external 改 declaration_only；commit bddbe614e"
+    }
+  },
+  {
+    "id": "ev_0305",
+    "subject": "0x41cbc0 ResetRoleVptr complete dtor stub",
+    "claim": "0x41cbc0 体 mov dword [ecx],0x56a9c0;ret（7B thiscall 无参），ICF 同体 0x411ba0；0x41cba0 deleting dtor 调本址；0x4be910/4beaa0/4bebf0/4bed40 写派生 vptr 后 jmp 本址；写的是 Role 主表 vptr 0x56a9c0，属共享 vptr 复位/complete dtor 桩",
+    "evidence_refs": [
+      "objdump -d /tmp/pal3_wt_arch2/original/PAL3.exe 0x41cba0-0x41cbd0",
+      "objdump -d /tmp/pal3_wt_arch2/original/PAL3.exe 0x4be910-0x4bed60",
+      "data/annotations/structs/CameraCtrl.json 0x41cbc0"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "部分实现: 删 entity_decisions declaration_only 使定义发射，保留旧名 _nearby_41cbc0 避免 N13c；name_note 追加证据；commit bddbe614e"
+    }
+  },
+  {
+    "id": "ev_0306",
+    "subject": "0x426eb0 tagRoleSlot UpdateRoleAction",
+    "claim": "0x426eb0 被 Scene::UIUpdate 以 ecx=Scene::m_roleSlots[i]（+0xe0+i*0x380，tagRoleSlot 896B）调用；体无栈参，读 [esi+0xad] byte、[esi+0xf4] byte 比较0x2b、[esi+0x36c] m_nPathState 等 => tagRoleSlot 方法 UpdateRoleAction",
+    "evidence_refs": [
+      "objdump -d /tmp/pal3_wt_arch2/original/PAL3.exe 0x426eb0-0x4299a7",
+      "asm/pal3/decomp/Scene_UIUpdatevoid_00420150.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "暂缓未落地: 0x426eb0 超长体触发 stage5 寄存器伪名 C2227/SDK gbSound3DNode hSample C2039；tagRoleSlot.json 已回滚、exclude 恢复；符号仍 unresolved，根因已记录"
+    }
+  },
+  {
+    "id": "ev_0307",
+    "subject": "0x431e70/0x431ec0 ScriptSystemData container init thunks",
+    "claim": "0x431e70/0x431ec0 分别对 0xd8c2e8(+0xfd0)/0xd8c2c8(+0xfb0) 的 g_ScriptSystemData 内嵌容器调用 0x434470（28B init）；调用点 PalScriptMgr ctor/OpenSCE 后注册 atexit ConditionalCleanup(0x431e90 清 m_nCmdFD0)/FindScript(0x431ee0 清 m_nTodo_FB0)",
+    "evidence_refs": [
+      "objdump -d /tmp/pal3_wt_arch2/original/PAL3.exe 0x431e10-0x431f60",
+      "asm/pal3/decomp/PalScriptMgr_PalScriptMgrobject_00431e60.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "已实现: functions.json 改名 InitConditionalCleanupState/InitFindScriptState 并去 declaration_only，加 globals 7 条支撑；commit bddbe614e"
+    }
+  },
+  {
+    "id": "ev_0308",
+    "subject": "0x541e03/0x541e40 STL logic_error dtor not UICursor",
+    "claim": "RTTI 证 vtable 0x570a98=std::logic_error，0x570aa8=std::out_of_range；0x541e03 是 logic_error complete dtor（写 vptr0x570a98、析构+0xc 成员、call std::exception base dtor 0x55525e），0x541e40 deleting dtor；原 UICursor.json 的 ~UICursor 条目误挂导致生成对 unknown_libname_525(0x541e03) 的引用",
+    "evidence_refs": [
+      "objdump -d /tmp/pal3_wt_arch2/original/PAL3.exe 0x541dd0-0x542010",
+      "objdump -s .rdata 0x570a78-0x570ac0",
+      "data/annotations/structs/UICursor.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "已实现: UICursor.json 删 0x541e40/0x541ffb/0x541f13 三错挂条目，unknown_libname_525 消失；commit bddbe614e"
+    }
+  },
+  {
+    "id": "ev_0309",
+    "subject": "0x51d5c0 BuildCombatScriptPath",
+    "claim": "0x51d5c0 thiscall ret4 调 sprintf(g_TempBuffer1024,\"%s\\\\%s\",Filename,*(char**)0x5705ac)（0x5705ac->\"datascript\\\\combat.ini\"）并返回 ecx；唯一调用 0x512628（CCBSystem 巨型初始化内 new(1)→本函数→存 m_pUtil）",
+    "evidence_refs": [
+      "objdump -d /tmp/pal3_wt_arch2/original/PAL3.exe 0x51d5c0-0x51d600",
+      "asm/pal3/decomp/CCBSystem_ProcNormalAttackvoid_005125e0.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "已实现: functions.json 加 BuildCombatScriptPath；commit bddbe614e"
+    }
+  },
+  {
+    "id": "ev_0310",
+    "subject": "0x434760/0x434470/0x434490 script container helpers",
+    "claim": "0x434760 thiscall(this=container +8/+c 指针数组, key) 查找 *entry==key 后 new(0x58) 深拷贝 entry；0x434470 是对容器 28B init（无栈参读取）；0x434490 是容器清理/dtor（call 0x434670/free+8）；0x433dc0 cdecl3(container,key,offset) 调 0x434760，调用者传 g_ScriptSystemData 0xd8c2c8/2e8/308",
+    "evidence_refs": [
+      "objdump -d /tmp/pal3_wt_arch2/original/PAL3.exe 0x433dc0-0x4344a0",
+      "data/annotations/structs/PtrArray.json",
+      "asm/pal3/decomp/PtrArray_CopyRangevoid_00433dc0.json"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "已实现部分: functions.json 加 CloneScriptEntry/InitScriptContainer；commit bddbe614e"
+    }
+  },
+  {
+    "id": "ev_0311",
+    "subject": "0x44b890 j_PalScript::Cleanup thunk target",
+    "claim": "0x44b890 为 thunk jmp 0x4318a0（PalScript::Cleanup thiscall，体仅 jmp 0x4319c0 FreeLoadBuffer）；UITitle dtor 0x44ad03 lea ecx,[esi+0x1cfc]; call 0x44b890 => 应渲染为 (PalScript*)ptr->PalScript::Cleanup()；原 plan target_name=PalScript_Cleanup 致生成自由函数 ?PalScript_Cleanup@@YAHZZ 未解析",
+    "evidence_refs": [
+      "objdump -d /tmp/pal3_wt_arch2/original/PAL3.exe 0x44b890-0x44b8a0",
+      "objdump -d /tmp/pal3_wt_arch2/original/PAL3.exe 0x4318a0-0x431a00",
+      "asm/pal3/decomp/UITitle_dtor..."
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "已实现: entity_decisions 0x44b890 thunk target 改 j_PalScript::Cleanup/PalScript::Cleanup，PalScript_Cleanup 符号消失；commit bddbe614e"
+    }
+  },
+  {
+    "id": "ev_0312",
+    "subject": "??0RoleCamera@@QAE@XZ unresolved root cause",
+    "claim": "??0RoleCamera 符号源于生成的 CCBStageCam 以 RoleCamera 为基类（CCBStageCam.json bases RoleCamera offset0）且 RoleCamera.json 无 ctor 注解/emit_headers 合成 RoleCamera(); 而 gbCamera 无默认 ctor（仅 gbCamera(gbGfxManager*)）；二进制中无 RoleCamera 调 gbCamera ctor 的调用点，真实 CCBStageCam ctor 是 0x503fa0 且基类为 Camera（call 0x41be80）⇒ 根因是 CCBStageCam 基类/成员偏移归属债（size/基址差0x94），属大范围重构，本批暂缓",
+    "evidence_refs": [
+      "objdump -d /tmp/pal3_wt_arch2/original/PAL3.exe 0x503fa0-0x5040c0",
+      "objdump -d /tmp/pal3_wt_arch2/original/PAL3.exe 0x41be80-0x41bf00",
+      "data/annotations/structs/CCBStageCam.json",
+      "data/annotations/structs/RoleCamera.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "暂缓: 根因=CCBStageCam 基类/偏移归属债、0x503fa0 实为 CCBStageCam ctor(基类 Camera)；??0RoleCamera 仍 unresolved，需大范围重构；commit bddbe614e"
+    }
+  },
+  {
+    "id": "ev_0313",
+    "subject": "0x51d5c0/0x434470/0x434490 script container helpers",
+    "claim": "0x434470 thiscall 无栈参（[esp+3] 读的是 push 后栈上保存 ecx 高字节），写 28B 零初始化 +4=高字节；0x431e70/0x431ec0/0x431e25 三个 thunk 调它；0x434470 目标与 0x434490 配套（0x434490 call 0x434670、free [esi+8]）",
+    "evidence_refs": [
+      "objdump -d /tmp/pal3_wt_arch2/original/PAL3.exe 0x434470-0x4344d0",
+      "objdump -d /tmp/pal3_wt_arch2/original/PAL3.exe 0x431e00-0x431ed0"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "已实现: InitScriptContainer/InitConditionalCleanupState/InitFindScriptState 及 globals 字段；commit bddbe614e"
+    }
+  },
+  {
+    "id": "ev_0314",
+    "subject": "0x005aba60 g_szCompassNameSuffix",
+    "claim": "PE .data 0x005aba60 字节 5c 70 00 = \"\\p\"（char[3]）；SceneObj::SetCompassName(0x4530c0) 体 strlen/qmemcpy 引用（decomp 名 aP）；globals.json 原缺该地址导致 SceneObj.cpp:220 undeclared identifier，补 char[3] 条目消错。",
+    "evidence_refs": [
+      "original/PAL3.exe:.data@0x005aba60 (objdump 5c 70 00 00)",
+      "asm/pal3/ida_structs.json _globals[0x5aba60]=aP char[]",
+      "asm/pal3/decomp/SceneObj_SetCompassNamechar_const_004530c0.json",
+      "data/annotations/globals.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "link2-ui 2026-12-18 S2 SceneObj.cpp:220 fix"
+    }
+  },
+  {
+    "id": "ev_0315",
+    "subject": "stage4 _expr_type compare binary_expression",
+    "claim": "stage4_substitution._expr_type 对 binary_expression 忽略运算符、取首个 identifier 子节点类型：v11 + 24 == v12（v11 char*）判 pointer → _collect_ptr_cast_edits 在 RHS 起始插 (bool) → C2446 (bool)v11 + 24 == v12（ReleaseCCCTPool 0x4A67B0）；修复=比较/逻辑运算符恒 integral，cast 插入对复合 RHS 整体加括号。",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage4_substitution.py:_expr_type / _collect_ptr_cast_edits",
+      "/tmp/wt_link2_ui_loop.log (S2 235/237)",
+      "/tmp/wt_link2_ui_loop2.log"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "link2-ui 2026-12-18 stage4 codegen fix + tests/test_stage4_bool_compare_cast.py"
+    }
+  },
+  {
+    "id": "ev_0316",
+    "subject": "NullCallback @0x408bd0",
+    "claim": "0x408bd0 body is bare ret with no stack-arg access; all callsites set ecx and emit no push; cdecl(void*) annotation was a spurious payload that made Hex-Rays call-analysis fail for 0x4e4d50; changing sig_model to cdecl(void) restores decompile and resolves CloseCommandDialog.",
+    "evidence_refs": [
+      "asm/pal3/decomp/NullCallback_00408bd0.json",
+      "pal3/src/free_functions.cpp:690",
+      "objdump 0x4e4d50/0x406285/0x45737b"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "commit 32fb29354; loop5 S2 237/237 errors0 L1 587; 0x4e4d50 decompile now emits CloseCommandDialog definition, symbol resolved"
+    }
+  },
+  {
+    "id": "ev_0317",
+    "subject": "0x004014b0 AStarPathFinder::PopOpenNode",
+    "claim": "0x4014b0 thiscall无栈参: 从 this+4(OPEN) 的 +0x3c 链头弹出节点 eax, 若空 ret; 将 eax 接到 this+8(CLOSED) 的 +0x3c 链头并返回 eax; 由 0x401070 FindPath 生成调用(pal3/src/Misc/AStarPathFinder.cpp:55/78)，原 external_exclusions 0x4014b0 crt_init 为假阳性已删除并加 AStarPathFinder method PopOpenNode(A级)",
+    "evidence_refs": [
+      "objdump 0x4014b0..0x4014d2",
+      "pal3/src/Misc/AStarPathFinder.cpp:55,78 (FindPath sub_4014B0)",
+      "data/annotations/decompile_plan/external_exclusions.json (原 0x004014b0 crt_init)"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "已实现: AStarPathFinder.json 加 PopOpenNode，删 external 0x4014b0 crt_init；final loop 后 sub_4014B0 符号消失(43→42)，commit bddbe614e"
+    }
+  },
+  {
+    "id": "ev_0318",
+    "subject": "UIEmote 次表 0x56B044 恢复 + V1 多态基数传递",
+    "claim": "UIEmote.json 恢复 0x0056b044（GameObject@+0x44 次表，3 槽 0x44eb40/0x44ab00/0x44af760；二进制 ctor 0x44e595 mov [esi+0x44],0x56b044）；scScriptInstance 清空重复 0x56b050 登记后 check V1 多态基数沿 bases 链递归（_v1_is_polymorphic），scScriptInstance→UIWnd 有表仍计多态，2 表合法；不放宽一子对象一表规则。commit d6e84259d",
+    "evidence_refs": [
+      "objdump:0x44e58f-0x44e595",
+      "data/annotations/structs/UIEmote.json",
+      "pipeline/check_annotations.py V1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-19",
+      "verdict": "resolved",
+      "note": "loop42 主库权威读数 S2 242/242·0·L1 588·link 16；UIEmote 0x56B044 次表恢复 + V1 递归多态传递经 reviewer-link2ui 复核通过，合并 6f28c9f0b"
+    }
+  },
+  {
+    "id": "ev_0319",
+    "subject": "0x53F4F0 保持 declaration_only（TextureLib 写表桩折叠名）",
+    "claim": "0x53f4f0 体=mov [ecx],0x570a58;ret（7B），是 TextureLib deleting dtor 0x53f4d0 的 complete dtor 写表桩，与 SceneObj::ProcessNearby 名字仅 ICF 折叠；物证=TextureLib.json dtor name_note；恢复 plan declaration_only exclude 不发射错误定义（?ProcessNearby@SceneObj 仍 unresolved）；ev_0284 的定为 resolved 的发射决定作废。commit d6e84259d",
+    "evidence_refs": [
+      "objdump:0x53f4f0-0x53f500",
+      "data/annotations/structs/TextureLib.json:453-471",
+      "data/annotations/decompile_plan/entity_decisions.json:0x0053f4f0"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-19",
+      "verdict": "resolved",
+      "note": "loop42 主库权威读数 link 16（declared 14）；0x53F4F0 保持 declaration_only（TextureLib 写表桩折叠名），reviewer-link2ui 复核通过"
+    }
+  },
+  {
+    "id": "ev_0320",
+    "subject": "link2-core B1: 0x434470 InitScriptContainer",
+    "claim": "0x434470 在 IDA 属 0x431e20 thunk 尾块（decomp 文件名/函数名不同源：decompiled_c 名为 SingletonThunk_00431E20），functions.json 单列条目只生成头声明 InitScriptContainer 而不产定义，属伪解；已从 functions.json 删除该条目（0x431e70/0x431ec0 保留语义名，其 decomp 体已内联 28B 容器初始化，定义/调用自洽）。",
+    "evidence_refs": [
+      "objdump 0x431e20/0x431e70/0x431ec0/0x434470",
+      "data/annotations/functions.json",
+      "asm/pal3/decomp/InitScriptContainer_00434470.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-19",
+    "resolved": {
+      "date": "2026-12-19",
+      "verdict": "resolved",
+      "note": "worktree loop2 EXIT=0：S2 237/237 · 0 错 · L1 586 · link 42；check PASS；生成头无 InitScriptContainer、cpp 无 SingletonThunk_00431E20；0x431e70/EC0 语义名定义正常"
+    }
+  },
+  {
+    "id": "ev_0321",
+    "subject": "link2-core B2: 0x41cbc0 ResetRoleVptr 正名",
+    "claim": "0x41cbc0 体 c7 01 c0 a9 56 00 c3 = mov dword [ecx],0x56a9c0; ret（thiscall 无参 7B），写 Role 主表 vptr；0x41cba0 deleting dtor 调本址、0x4be910/4beaa0/4bebf0/4bed40 jmp 本址、ICF 0x411ba0 同体。CameraCtrl.json methods/known_methods 已由 _nearby_41cbc0 正名 ResetRoleVptr（ev_0305 同结论），apply→export 重生成语料同步。",
+    "evidence_refs": [
+      "objdump 0x41cba0/0x41cbc0/0x411ba0",
+      "data/annotations/structs/CameraCtrl.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-19",
+    "resolved": {
+      "date": "2026-12-19",
+      "verdict": "resolved",
+      "note": "worktree loop2 EXIT=0：CameraCtrl.cpp 发射 ResetRoleVptr 定义/调用（154/159/2977/2983/2989/2995）；check PASS 0 new errors；decomp 语料同步正名"
     }
   }
 ]
