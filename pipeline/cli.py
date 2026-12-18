@@ -922,23 +922,18 @@ def _link_delta(cur, prev):
     return out
 
 
-def _link_gate_should_fail(cur_gaps, prev_gaps):
-    """真缺口（declared_undefined）增长即门禁失败；无基线时不算失败。"""
-    if prev_gaps is None:
-        return False
-    return cur_gaps > prev_gaps
-
-
-def _link_section(top=10, skip_link=False):
+def _link_section(top=10, skip_link=False, reuse_buckets=False):
     """[Link] 五桶摘要 + 上版差值 + 真缺口清单 + 真缺口增长门禁。
 
     判定/基线语义全部收敛到 pipeline/link_check.evaluate（唯一读点）：
     - 基线 data/status/link_buckets_baseline.json 只在通过时刷新；
     - `skip_link=True` 时不跑分类、不读上次 census、直接 ok；
+    - `reuse_buckets=True` 时本 loop 的 probe 已跑过 classifier，直接复用其
+      buckets 产物（不重复 spawn）；只读阶段子集时保持 False（fail-closed）；
     - 返回 0（通过/首跑/跳过）或 1（真缺口增长）。
     """
     from link_check import evaluate
-    r = evaluate(_PROJECT_DIR, skip_link=skip_link)
+    r = evaluate(_PROJECT_DIR, skip_link=skip_link, reuse_buckets=reuse_buckets)
     if r['skipped']:
         print('\n[Link] SKIPPED (--skip-link)：本次跳过链接层符号分类')
         return 0
@@ -999,7 +994,6 @@ def cmd_probe(args):
     """
     script = os.path.join(_PIPELINE_DIR, 'probe_compile.py')
     # [Link 分类 2026-12-03] --skip-link 只控制 [Link] 摘要段，不透传给 probe_compile
-    _skip_link = '--skip-link' in args
     _pc_args = [a for a in args if a != '--skip-link']
     rc = subprocess.run([sys.executable, script] + _pc_args).returncode
     if rc != 0:
@@ -1034,6 +1028,12 @@ def cmd_probe(args):
                                 encoding='utf-8', errors='replace')
             if _r.returncode != 0:
                 print("[Link] WARN: classifier exited %d —— 跳过五桶摘要" % _r.returncode)
+                # [循环去重 2026-12-18] 失败时移除旧 buckets，避免 loop 尾段 reuse_buckets
+                # 的 freshness 判定误把上次产物当本轮结果（不存在即回退重跑 classifier，fail-closed）。
+                try:
+                    os.remove(os.path.join(_PROJECT_DIR, 'data/status/link_unresolved_buckets.json'))
+                except OSError:
+                    pass
             else:
                 try:
                     import json as _json
@@ -1338,7 +1338,11 @@ def cmd_loop(argv):
     if '--skip-link' in argv:
         print('\n[Link] SKIPPED (--skip-link)：本次跳过链接层符号分类')
     else:
-        if _link_section() != 0:
+        # probe all 已在本 loop 跑过 classifier（buckets 已落盘），复用其产物；
+        # 只跑部分阶段（无 probe）时 evaluate 仍自己跑 classifier（fail-closed）。
+        _reuse_buckets = ('probe' in report['stages']
+                          and report['stages']['probe']['rc'] == 0)
+        if _link_section(reuse_buckets=_reuse_buckets) != 0:
             report['failed'].append('link')
 
     # 汇总 + 断言
@@ -1433,19 +1437,3 @@ def main():
 if __name__ == '__main__':
     main()
 
-
-# ---------------------------------------------------------------------------
-# S2：射程三档入口（2026-10-10）
-# ---------------------------------------------------------------------------
-# 用法（经环境变量，与 S1 的 EXPORT_* 同通道）：
-#   CODEGEN_CLASS=Object3D PROBE_ONLY=Role/Object3D.cpp MATCH_SCOPED=Object3D ...
-def apply_scoped_env():
-    """把射程参数注入到 codegen/probe/compare 三阶段。"""
-    import pipeline.gen.codegen as _cg
-    import pipeline.probe_compile as _pc
-    import pipeline.compare_pal3 as _cp
-    _cg.CODEGEN_CLASS = os.environ.get('CODEGEN_CLASS') or None
-    _cg.CODEGEN_FUNC = os.environ.get('CODEGEN_FUNC') or None
-    _only = os.environ.get('PROBE_ONLY')
-    _pc.PROBE_ONLY = set(x.strip() for x in _only.split(',')) if _only else None
-    _cp.SCOPED_OUTPUT = os.environ.get('MATCH_SCOPED') or None

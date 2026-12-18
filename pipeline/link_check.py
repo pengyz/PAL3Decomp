@@ -95,9 +95,12 @@ def _load_known_blockers(path, project_dir=None):
     return keys, invalid
 
 
-def evaluate(project_dir, skip_link=False):
+def evaluate(project_dir, skip_link=False, reuse_buckets=False):
     """返回 {ok, skipped, reason, counts, gaps, sig, sig_new, sig_known,
-    prev_gaps, baseline_written}。"""
+    prev_gaps, baseline_written}。
+
+    reuse_buckets=True（loop 在同一轮 probe 已运行 classifier）：不重复 spawn
+    classifier，直接读 buckets 产物；产物不可读仍 fail-closed。"""
     empty = {'ok': True, 'skipped': bool(skip_link), 'reason': '',
              'counts': {}, 'gaps': [], 'sig': [], 'sig_new': [], 'sig_known': [],
              'prev_gaps': None, 'baseline_written': False}
@@ -111,18 +114,29 @@ def evaluate(project_dir, skip_link=False):
         empty['reason'] = 'no_link_census'
         return empty
 
-    cls = os.path.join(project_dir, CLASSIFIER_REL)
-    try:
-        r = subprocess.run([sys.executable, cls], capture_output=True, text=True,
-                           encoding='utf-8', errors='replace')
-    except OSError as e:
-        empty['ok'] = False
-        empty['reason'] = 'classifier_oserror:%s' % e
-        return empty
-    if r.returncode != 0:
-        empty['ok'] = False
-        empty['reason'] = 'classifier_exit_%d' % r.returncode
-        return empty
+    if reuse_buckets:
+        # 复用前核验产物严格晚于本轮 census（mtime >；等值视为不新鲜）：probe 中
+        # classifier 若失败，buckets 仍是上次旧件（或已被删除），此时回退到重新
+        # 运行 classifier，保持 fail-closed（分类器跑不起来不能算通过）。
+        try:
+            reuse_buckets = (os.stat(os.path.join(project_dir, BUCKETS_REL)).st_mtime_ns
+                             > os.stat(census_path).st_mtime_ns)
+        except OSError:
+            reuse_buckets = False
+
+    if not reuse_buckets:
+        cls = os.path.join(project_dir, CLASSIFIER_REL)
+        try:
+            r = subprocess.run([sys.executable, cls], capture_output=True, text=True,
+                               encoding='utf-8', errors='replace')
+        except OSError as e:
+            empty['ok'] = False
+            empty['reason'] = 'classifier_oserror:%s' % e
+            return empty
+        if r.returncode != 0:
+            empty['ok'] = False
+            empty['reason'] = 'classifier_exit_%d' % r.returncode
+            return empty
 
     d = _load_json(os.path.join(project_dir, BUCKETS_REL))
     if not isinstance(d, dict):

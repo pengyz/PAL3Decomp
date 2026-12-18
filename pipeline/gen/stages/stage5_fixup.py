@@ -1323,11 +1323,6 @@ def _fix_line_obj_to_int_cast(line, vt, ctx):
         member = expr.split('->', 1)[1]
         cls = None
         # 从函数体声明找不到 this 类型时，用 SDK 成员表按成员名反查
-        try:
-            import gen.stage5_fixup as _self  # noqa
-        except Exception:
-            pass
-        from ref_params import _GB_REF_PARAM_FUNCS  # noqa: F401
         # 只用 SDK 头按成员名查找（唯一命中才改）
         hits = []
         try:

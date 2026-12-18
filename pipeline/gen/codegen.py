@@ -185,7 +185,8 @@ def main():
 # S2 修复（病灶层三问第①问答出）：原为 `CODEGEN_CLASS = None` 模块全局，
 # 但**没有任何地方从 os.environ 赋值** —— cli.py 的 apply_scoped_env() 写了却没调用，
 # codegen.py 自己也不读环境变量 => 射程过滤永远拿不到值 => 三次端到端全失败。
-# 修：直接从环境变量初始化（与 S1 的 EXPORT_* 同通道）。
+# 修：直接从环境变量初始化（与 S1 的 EXPORT_* 同通道）；遗留的未接线
+# cli.apply_scoped_env() 已于 2026-12-18 清理。
 CODEGEN_CLASS = os.environ.get('CODEGEN_CLASS') or None   # None=全量；str = 只生成该类的 .cpp
 CODEGEN_FUNC = os.environ.get('CODEGEN_FUNC') or None    # None=全量；hex str = 只生成该函数所在 TU 的 .cpp
 

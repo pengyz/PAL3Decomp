@@ -550,27 +550,12 @@ _MEMBER_ASSIGN_ANY_RE = re.compile(
     r'^(\s*)([A-Za-z_]\w*(?:\s*(?:->|\.)\s*[A-Za-z_]\w*)*)\s*=\s*'
     r'([^;]+);', re.M)
 
-# [T18] NewTexture(const char*) 实参 int 退化（C2664）—— 最窄形：单标识符实参
-_NEWTEXTURE_RE = re.compile(r'\bNewTexture\(\s*([A-Za-z_]\w*)\s*\)')
-
-
-
-
 _SETVARIANT_ENUMOR_RE = re.compile(
     r'\bSetVariant\((?!\(GBPARAMHANDLE\))((?:GBPARAM_\w+\s*\|\s*)+GBPARAM_\w+)\s*,')
 
 
 def _fix_setvariant_enum_or(code):
     return _SETVARIANT_ENUMOR_RE.sub(r'SetVariant((GBPARAMHANDLE)(\1),', code)
-
-
-# [T23-F1 退役 2026-11-19 N18 dtor 源级化] 定义侧已发 ~Cls() 源级形（stage1
-# 4c 段剥织入物），调用侧不再改 _sdtor_call_dtor 名——语料 '~Cls(arg)' 是
-# hexrays 对删除析构调用的渲染，限定形 Cls::_sdtor_call_dtor(0/1) 由
-# textutil delete 转写处理（T4 批1）；裸形保留原名（无类证据不转写，批2 挂账）。
-# MSVC6 自源再生 deleting 形入口，S4 兜底。
-def _fix_sdtor_calls(code):
-    return code
 
 
 # [T59] thunk #2 形：LOBYTE(result)=EXPR; return result; ⇒ return EXPR;
@@ -2329,8 +2314,6 @@ def run(code, ctx):
     result = _fix_lobyte_return(result)
     # [F-CST 2026-10-15] SetVariant enum|enum 实参 ⇒ (GBPARAMHANDLE) cast
     result = _fix_setvariant_enum_or(result)
-    # [T23-F1] 带实参删除析构调用 ⇒ _sdtor_call_dtor 形（与定义侧一致）
-    result = _fix_sdtor_calls(result)
     # fn-ptr 限定形接线 2026-10-07（C2273 族——子对象引用形）
     try:
         from ast_transform import (fix_fnptr_qualified_call, fix_winqapi_fnptr_casts,
@@ -2557,190 +2540,6 @@ def _fix_call_arg_casts(code):
     for _name, _idx, _cast in _load_declared_arg_casts():
         code = _fix_declared_arg_casts(code, _name, _idx, _cast)
     return code
-
-
-# [F-CST 2026-10-15] SetVariant enum|enum 实参 ⇒ (GBPARAMHANDLE) cast
-    result = _fix_setvariant_enum_or(result)
-    # [T23-F1] 带实参删除析构调用 ⇒ _sdtor_call_dtor 形（与定义侧一致）
-    result = _fix_sdtor_calls(result)
-    # fn-ptr 限定形接线 2026-10-07（C2273 族——子对象引用形）
-    try:
-        from ast_transform import (fix_fnptr_qualified_call, fix_winqapi_fnptr_casts,
-                                   apply_mrect_allowlist)
-        result = fix_fnptr_qualified_call(result, base_names=_ancestor_names(getattr(ctx, 'cls_name', None)))
-        # [F-CG#23 2026-10-15] Win32 import 族 fnptr cast 补 __stdcall
-        result = fix_winqapi_fnptr_casts(result)
-        # [型名替换 28 条定向应用 2026-10-16] 机械全量逆转已回退（误伤真访问：
-        # S2 141→131·错误 +273）⇒ 改 analyzer 28 条 allowlist **逐站定向**：
-        # file+line 锚定 + current 串校验（6 条 current 重复 ⇒ 必须行锚定）。
-        # 判据=DEFECT 值入指针位 + 豁免A/B（&取址/存储重解释/坐标运算）。
-        try:
-            import json as _json, os as _os
-            _al_path = _os.path.join(_os.path.dirname(_os.path.dirname(
-                _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))),
-                'data', 'annotations', 'mrect_allowlist.json')
-            with open(_al_path, encoding='utf-8') as _fh:
-                _entries = _json.load(_fh)['sites']
-            result, _applied, _skipped = apply_mrect_allowlist(
-                result, _entries, unit_name=getattr(ctx, 'cls_name', None))
-        except Exception:
-            pass
-        # [F-CG 尾 5 项 2026-10-16] verifier A 级取证 7 站 allowlist（同款应用器）
-        try:
-            _al2 = _os.path.join(_os.path.dirname(_al_path), 'fcg_tail_allowlist.json')
-            with open(_al2, encoding='utf-8') as _fh:
-                _entries2 = _json.load(_fh)['sites']
-            result, _a2, _s2 = apply_mrect_allowlist(
-                result, _entries2, unit_name=getattr(ctx, 'cls_name', None))
-        except Exception:
-            pass
-        # [A/C 族强转 24 站接线 2026-10-16 verifier] 44a62490b 清单落库但**未装
-        # 载**（同款应用器第三处缺接线 ⇒ 24 站零生效，RoleAtt 实文未变实证）——补接。
-        # 三态：行锚定+current 串校验+顺序消费回退（apply_mrect_allowlist 本体）。
-        try:
-            _al4 = _os.path.join(_os.path.dirname(_al_path), 'ac_family_cast_allowlist.json')
-            with open(_al4, encoding='utf-8') as _fh:
-                _entries4 = _json.load(_fh)['sites']
-            result, _a4, _s4 = apply_mrect_allowlist(
-                result, _entries4, unit_name=getattr(ctx, 'cls_name', None))
-        except Exception:
-            pass
-        # [型名泄漏并案 2026-10-16] C2653 毒名剥离（渲染层缺口族，与 COERCE_INT 并案）
-        # ⚠️ 仅安全集（成员访问冗余限定）；限定直调形 25 站挂账（剥=变字节红线）
-        try:
-            _al5 = _os.path.join(_os.path.dirname(_al_path), 'type_leak_allowlist.json')
-            with open(_al5, encoding='utf-8') as _fh:
-                _entries5 = _json.load(_fh)['sites']
-            result, _a5, _s5 = apply_mrect_allowlist(
-                result, _entries5, unit_name=getattr(ctx, 'cls_name', None))
-        except Exception:
-            pass
-        # [型名替换第三形 2026-10-16] ⚠️ **接线暂回退**（三态对照定谳中）：
-        # int** 形位等价误伤（L1 202→190）已修为 int* 槽读形；但复测 L1 读数 128
-        # 伴总体崩（1356→898）——与树竞态/基线交织叠加，须「无 sig-3」基线对照才能
-        # 归因。清单/库/测试保留（data/annotations/sig3_allowlist.json 119 站）。
-        # try:
-        #     _al3 = _os.path.join(_os.path.dirname(_al_path), 'sig3_allowlist.json')
-        #     with open(_al3, encoding='utf-8') as _fh:
-        #         _entries3 = _json.load(_fh)['sites']
-        #     result, _a3, _s3 = apply_mrect_allowlist(
-        #         result, _entries3, unit_name=getattr(ctx, 'cls_name', None))
-        # except Exception:
-        #     pass
-    except Exception:
-        pass
-    # F2 offset 形接线 2026-10-07（非零基类——复核 N4/N5 通路）
-    try:
-        from ast_transform import rewrite_base_offset_read
-        _cls = getattr(ctx, 'cls_name', None)
-        _bo = {(str(_cls), k): v for k, v in _base_offset_map(_cls).items()} if _cls else {}
-        result = rewrite_base_offset_read(result, base_offsets=_bo)
-    except Exception:
-        pass
-    # 参铸接线 2026-10-07（C2664 族通解——元数门保守）
-    # 根因修（96 轮）：sig=**被调函数** sig（非含函数）——method_sigs 查表
-    try:
-        from ast_transform import fix_arg_type_casts
-        import re as _re
-        # sig 源=注解直读（懒加载修——method_sigs 空实证）
-        global _SIG_CACHE
-        if _SIG_CACHE is None:
-            import glob as _g, os as _o, json as _j
-            _SIG_CACHE = {}
-            for _p in _g.glob(_o.path.join(_o.path.dirname(_o.path.dirname(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))))), 'data', 'annotations', 'structs', '*.json')):
-                try:
-                    _d = _j.load(open(_p, encoding='utf-8'))
-                    for _mk, _mv in (_d.get('methods') or {}).items():
-                        if isinstance(_mv, dict) and _mv.get('name') and _sm_text(_mv):
-                            _SIG_CACHE[str(_mv['name']).split('(')[0]] = _sm_text(_mv)  # [sig退役迁移]
-                except Exception:
-                    continue
-        _ms = _SIG_CACHE
-        def _callee_sig(name):
-            for k, v in _ms.items():
-                if k.endswith('::' + name) or k == name:
-                    return v or ''
-            return ''
-        for _cm in _re.finditer(r'(?:->|\.)(\w+)\([^;]*\)\s*;', result):
-            _nm = _cm.group(1)
-            _sig = _callee_sig(_nm)
-            if '(' not in _sig:
-                continue
-            _inner = _sig[_sig.find('(') + 1:_sig.rfind(')')]
-            _sp = [x.strip() for x in _inner.split(',') if x.strip() and x.strip() != 'void']
-            if _sp:
-                result = fix_arg_type_casts(result, sig_params=_sp)
-                break
-    except Exception:
-        pass
-    # C2036 形修 2026-10-07：(void*)p+N → (char*)p+N（字节算术等价）
-    try:
-        from ast_transform import fix_void_ptr_arith_cast
-        result = fix_void_ptr_arith_cast(result)
-    except Exception:
-        pass
-    # B′ 窄形接线 2026-10-07（C2100 教训——this-> 链限定）
-    global _BASE_NAMES_CACHE
-    try:
-        if _BASE_NAMES_CACHE is None:
-            import glob as _g, os as _o, json as _j
-            _bn = set()
-            _bs = {}
-            for _p in _g.glob(_o.path.join(_o.path.dirname(_o.path.dirname(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))))), 'data', 'annotations', 'structs', '*.json')):
-                try:
-                    _d = _j.load(open(_p, encoding='utf-8'))
-                    for _b in (_base_names(_d)):
-                        if isinstance(_b, str) and len(_b) >= 3:
-                            _bn.add(_b)      # 短/泛名拒（B 型污染教训 2026-10-07）
-                            _bs[_b] = 4
-                except Exception:
-                    continue
-            _BASE_NAMES_CACHE = (_bn, _bs)
-        _bn, _bs = _BASE_NAMES_CACHE
-        if _bn:
-            from ast_transform import rewrite_base_suffix_bare_form
-            result = rewrite_base_suffix_bare_form(result, base_names=_bn, base_sizes=_bs)
-    except Exception:
-        pass
-    # 接线批 2026-10-07（三清账全备）：限定链冗余中间段删除（C2039 通路）
-    # pairs=基链（类→基类）——判别器（合法三段形拒）。pairs 源：struct_bases（载后）+
-    # 注解 base_class 直构（懒加载空时备选——2026-10-07 no-op 实证修）
-    try:
-        from ast_transform import drop_redundant_mid_qualifier
-        _pairs = set()
-        _bm = getattr(store, 'struct_bases', None) or {}
-        for _c, _bs in _bm.items():
-            for _b in (_bs or {}):
-                _pairs.add((_c, _b))
-        if not _pairs:
-            # 备选源：注解 base_class 直读（struct_bases 懒加载空时——declared-exception 族）
-            import glob as _glob
-            import json as _json
-            import os as _os
-            for _f in _glob.glob(_os.path.join(
-                    getattr(store, 'PROJECT_ROOT', _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))))),
-                    'data', 'annotations', 'structs', '*.json')):
-                try:
-                    _d = _json.load(open(_f, encoding='utf-8'))
-                    _c = _d.get('name') or _os.path.basename(_f)[:-5]
-                    for _b in (_base_names(_d)):
-                        if isinstance(_b, dict):
-                            _b = _b.get('baseName') or _b.get('name')
-                        if _b:
-                            _pairs.add((_c, _b))
-                    for _b in (_d.get('bases') or []):
-                        if isinstance(_b, dict):
-                            _b = _b.get('baseName') or _b.get('name')
-                        if _b:
-                            _pairs.add((_c, _b))
-                except Exception:
-                    continue
-        if _pairs:
-            result = drop_redundant_mid_qualifier(result, pairs=_pairs)
-    except Exception:
-        pass
-    return _fix_member_fn_callbacks(result, ctx)
-
 
 # ============================================================
 # 基类限定的成员访问：`this->Cls::Base::member` → `this->Base::member`（F79）

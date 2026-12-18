@@ -160,7 +160,7 @@ def resolve_dtor_intent(*, cls, entry_addr, entry, siblings, unit_present,
         reason = 'declaration_only: 体不发射, 声明照发'
     else:
         if owner and owner != entry_addr:
-            role = 'declaration_only' if decl_only else 'declaration_only'
+            role = 'declaration_only'
             body_emit = False
             decl_emit = True
             n18_strip = False
