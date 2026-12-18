@@ -236,11 +236,14 @@ def _member_type_index():
     """成员名 → 类型 映射(来自注解 structs jsons, 惰性一次)——Case 4 终端证据源。"""
     global _MEMBER_TYPE_CACHE
     if _MEMBER_TYPE_CACHE is None:
-        import glob as _glob
+        try:
+            import annotation_view as _av
+        except ImportError:  # pragma: no cover - 包/脚本双入口
+            from pipeline.gen import annotation_view as _av
         idx = {}
-        root = os.path.join(os.path.dirname(__file__), '..', '..', 'data',
-                            'annotations', 'structs')
-        for p in _glob.glob(os.path.join(root, '*.json')):
+        root = _av.structs_dir()
+        # 原实现用 glob.glob（未排序）且 setdefault 的首见类型胜出：保留遍历顺序。
+        for p in _av.iter_struct_files(root, sort=False):
             try:
                 d = _json.load(open(p, encoding='utf-8'))
             except Exception:

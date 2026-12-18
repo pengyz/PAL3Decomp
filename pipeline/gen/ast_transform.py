@@ -145,7 +145,11 @@ def _load_ret_slots():
     import sys as _sys
     _gen_dir = os.path.dirname(os.path.abspath(__file__))
     _proj = os.path.dirname(os.path.dirname(_gen_dir))
-    _structs_dir = os.path.join(_proj, 'data', 'annotations', 'structs')
+    try:
+        import annotation_view as _av
+    except ImportError:  # pragma: no cover - 脚本/包双入口
+        from pipeline.gen import annotation_view as _av
+    _structs_dir = _av.structs_dir()
     exe_path = os.path.join(_proj, 'original', 'PAL3.exe')
     if not os.path.isfile(exe_path):
         print('[WARN] ast_transform: ret-N evidence source missing: %s '
@@ -188,7 +192,6 @@ def _load_ret_slots():
     # `annotation_view.iter_struct_files()`（排序 glob，与原 `sorted(listdir)+endswith`
     # 等价）；**保留本处的容错策略**（坏文件打印 WARN 再 continue —— 不是静默跳过，
     # 与 annotation_view 的"调用方保留各自容错"设计原则一致）。
-    import annotation_view as _av
     for _path in _av.iter_struct_files(_structs_dir):
         _f = os.path.basename(_path)
         try:
@@ -341,9 +344,7 @@ def _ensure_bases():
     except ImportError:  # pragma: no cover - 脚本/包双入口
         from pipeline.gen import annotation_view as _annview
     # 遍历所有类（struct_by_class 是单类查询，需枚举）
-    _gen_dir = os.path.dirname(os.path.abspath(__file__))
-    _proj = os.path.dirname(os.path.dirname(_gen_dir))
-    _structs_dir = os.path.join(_proj, 'data', 'annotations', 'structs')
+    _structs_dir = _annview.structs_dir()
     if not os.path.isdir(_structs_dir):
         return
     for _f in sorted(os.listdir(_structs_dir)):

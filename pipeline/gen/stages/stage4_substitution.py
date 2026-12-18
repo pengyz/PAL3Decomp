@@ -18,6 +18,9 @@ field_identifier, number_literal). No blind text replace.
 from annotation_view import (base_names as _base_names, base_entries as _base_entries,
                                base_offset_map as _base_offset_map,
                                ancestor_names as _ancestor_names,
+                               annotation_json_path as _annotation_json_path,
+                               iter_struct_files as _iter_struct_files,
+                               structs_dir as _structs_dir_av,
                                sm_text as _sm_text)
 import re
 import struct as _struct
@@ -2362,9 +2365,7 @@ def run(code, ctx):
         # 判据=DEFECT 值入指针位 + 豁免A/B（&取址/存储重解释/坐标运算）。
         try:
             import json as _json, os as _os
-            _al_path = _os.path.join(_os.path.dirname(_os.path.dirname(
-                _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))),
-                'data', 'annotations', 'mrect_allowlist.json')
+            _al_path = _annotation_json_path('mrect_allowlist.json')
             with open(_al_path, encoding='utf-8') as _fh:
                 _entries = _json.load(_fh)['sites']
             result, _applied, _skipped = apply_mrect_allowlist(
@@ -2431,9 +2432,9 @@ def run(code, ctx):
         # sig 源=注解直读（懒加载修——method_sigs 空实证）
         global _SIG_CACHE
         if _SIG_CACHE is None:
-            import glob as _g, os as _o, json as _j
+            import json as _j
             _SIG_CACHE = {}
-            for _p in _g.glob(_o.path.join(_o.path.dirname(_o.path.dirname(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))))), 'data', 'annotations', 'structs', '*.json')):
+            for _p in _iter_struct_files(_structs_dir_av(), sort=False):
                 try:
                     _d = _j.load(open(_p, encoding='utf-8'))
                     for _mk, _mv in (_d.get('methods') or {}).items():
@@ -2469,10 +2470,10 @@ def run(code, ctx):
     global _BASE_NAMES_CACHE
     try:
         if _BASE_NAMES_CACHE is None:
-            import glob as _g, os as _o, json as _j
+            import json as _j
             _bn = set()
             _bs = {}
-            for _p in _g.glob(_o.path.join(_o.path.dirname(_o.path.dirname(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))))), 'data', 'annotations', 'structs', '*.json')):
+            for _p in _iter_struct_files(_structs_dir_av(), sort=False):
                 try:
                     _d = _j.load(open(_p, encoding='utf-8'))
                     for _b in (_base_names(_d)):
@@ -2500,12 +2501,10 @@ def run(code, ctx):
                 _pairs.add((_c, _b))
         if not _pairs:
             # 备选源：注解 base_class 直读（struct_bases 懒加载空时——declared-exception 族）
-            import glob as _glob
             import json as _json
             import os as _os
-            for _f in _glob.glob(_os.path.join(
-                    getattr(store, 'PROJECT_ROOT', _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))))),
-                    'data', 'annotations', 'structs', '*.json')):
+            _av_structs = _structs_dir_av(project_root=getattr(store, 'PROJECT_ROOT', None))
+            for _f in _iter_struct_files(_av_structs, sort=False):
                 try:
                     _d = _json.load(open(_f, encoding='utf-8'))
                     _c = _d.get('name') or _os.path.basename(_f)[:-5]

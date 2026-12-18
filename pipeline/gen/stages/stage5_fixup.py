@@ -65,7 +65,8 @@ def _annotations_dir():
     d = getattr(store, 'annotations_dir', None)
     if d:
         return os.path.abspath(os.fspath(d))
-    return os.path.join(_project_root(), 'data', 'annotations')
+    return os.path.abspath(os.fspath(
+        _annotation_view().annotations_dir(project_root=_project_root())))
 
 
 def _annotation_path(*parts):

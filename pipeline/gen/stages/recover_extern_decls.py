@@ -9,8 +9,12 @@
 """
 import json, os, re
 
+try:
+    import annotation_view as _av
+except ImportError:  # pragma: no cover - 脚本/包双入口
+    from pipeline.gen import annotation_view as _av
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-FUNCS = os.path.join(ROOT, 'data', 'annotations', 'functions.json')
+FUNCS = _av.annotation_json_path('functions.json')
 SRC = os.path.join(ROOT, 'pal3', 'src')
 HDR = os.path.join(SRC, 'free_functions.h')
 

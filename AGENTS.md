@@ -58,12 +58,14 @@ annotations → apply → IDB → Hex-Rays → decomp JSON → codegen → C++  
   （`emit_headers.py` / `ast_transform.py` / `data.py` / `collect.py` / `stage4_substitution.py`），
   属**已声明的例外**（取舍见 `pipeline/ida/export_full.py` 头部 `[t4-DECLARED-EXCEPTION]`）。
   2026-09-20 已把**其中大部分**收敛到该单一读点，并逐处验证产物字节不变。
-  **【2026-09-20 更正（经独立复核证伪原措辞）】并非"全部收敛"** ✗ —— 实测**仍有 3 处直读**：
-  `pipeline/gen/stages/emit_headers.py:3259-3260`（`data/annotations/globals.json`）·
-  `pipeline/gen/ast_transform.py:336-342`（`structs/*.json`）·
-  `pipeline/gen/stages/stage3_cleanup.py:107-110`（`structs/<Cls>.json`，**此前不在任何违规清单里**）。
-  ⇒ **当前措辞应为"尚有 3 处"**；修完这 3 处后才可改回"全部收敛" ✓。
-  规则本身不变且**可检查**：新增注解直读必须走 `annotation_view`。
+  2026-12-19 架构阶段5 第二批：`pipeline/gen/**` 剩余 34 处注解路径字面量
+  （`emit_headers.py` 16 / `stage4_substitution.py` 4 / `emit_cpp.py` 3 / `collect.py` 2 /
+  `ast_transform.py` 2 等）已**全部**改走 `annotation_view`；
+  `tests/test_annotation_read_guard.py` 的 `ALLOWED_DIRECT_READ_LITERALS` 配额清零，
+  AST 扫描 + 存活测试强制门禁。逐字节对比 `pal3/src` 全树（除 `_manifest.json`
+  的 `generated_at` 时间戳外）与改动前完全相同。
+  ⇒ **当前措辞为"全部收敛"**（`pipeline/gen/**` 的注解路径字面量直读 = 0）✓。
+  规则本身不变且**可检查**：新增注解直读必须走 `annotation_view`（门禁会失败）。
   同型「双副本分叉」风险（逻辑表/映射多处并存、修一漏一）见
   [`docs/knowledge/gotcha_dual_copy_table_divergence.md`](docs/knowledge/gotcha_dual_copy_table_divergence.md)（stage3/stage5 `_GB_REF_PARAM_FUNCS` 分叉实证：stage3 键 30 / stage5 键 34 / 交集 29 / 分叉 6）。
 - **编译错误不是问题本身**：C2440/C2664 等是标注错误的**表象**。盯着错误码修是治标不治本。真正的任务是理解原始代码的意图——内存布局、复用模式、生命周期——然后让 annotation 正确表达它。错误自然消失。

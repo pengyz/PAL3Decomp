@@ -164,7 +164,11 @@ def _annotation_method_cc(cls_name, meth_name):
         return None
     import json as _json
     from data import store as _store
-    fp = str(_store.project_root / 'data' / 'annotations' / 'structs' / ('%s.json' % cls_name))
+    try:
+        import annotation_view as _av
+    except ImportError:  # pragma: no cover - 包/脚本双入口
+        from pipeline.gen import annotation_view as _av
+    fp = _av.struct_path(cls_name, project_root=_store.project_root)
     try:
         d = _json.load(open(fp, encoding='utf-8'))
     except Exception:
@@ -199,9 +203,15 @@ def _load_fold_carrier_aliases():
     返回 {bare_name: qualifier_cls}。
     """
     import json as _json
+    from pathlib import Path as _Path
     from data import store as _store
+    try:
+        import annotation_view as _av
+    except ImportError:  # pragma: no cover - 包/脚本双入口
+        from pipeline.gen import annotation_view as _av
     _atexit_member_aliases.clear()   # 进程内多次codegen的状态确定性
-    _p = _store.project_root / 'data' / 'annotations' / 'fold_carrier_aliases.json'
+    _p = _Path(_av.annotation_json_path('fold_carrier_aliases.json',
+                                       project_root=_store.project_root))
     if not _p.exists():
         raise RuntimeError(
             'emit_cpp: fold_carrier_aliases.json 缺失 (%s)。折叠载体别名是'
@@ -228,8 +238,7 @@ def _load_fold_carrier_aliases():
         # [对抗复核P2-6 2026-11-17] addr必须与注解methods键对得上——
         #   addr此前纯文书, 写错不loud, 污染证据链可查性
         import json as _json2
-        _ann2 = _json2.load(open(str(_store.project_root / 'data' / 'annotations'
-                                       / 'structs' / ('%s.json' % _qual)),
+        _ann2 = _json2.load(open(_av.struct_path(_qual, project_root=_store.project_root),
                                  encoding='utf-8'))
         _addr_norm = _e['addr'].lower()
         if _addr_norm not in {str(k).lower() for k in (_ann2.get('methods') or {})}:

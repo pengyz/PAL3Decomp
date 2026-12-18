@@ -15,9 +15,12 @@ import os
 import re
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-_ANN = os.path.join(_ROOT, 'data', 'annotations')
-_GLOBALS = os.path.join(_ANN, 'globals.json')
-_STRUCTS = os.path.join(_ANN, 'structs')
+try:
+    import annotation_view as _av
+except ImportError:  # pragma: no cover - 包/脚本双入口
+    from pipeline.gen import annotation_view as _av
+_GLOBALS = _av.annotation_json_path('globals.json')
+_STRUCTS = _av.structs_dir()
 
 _CACHE = {}
 

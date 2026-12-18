@@ -129,7 +129,12 @@ def build_annotation_overlap_table(store, globals_json_path=None):
     import json
     from pathlib import Path
     if globals_json_path is None:
-        globals_json_path = Path(store.project_root) / 'data' / 'annotations' / 'globals.json'
+        try:
+            import annotation_view as _av
+        except ImportError:
+            from pipeline.gen import annotation_view as _av
+        globals_json_path = _av.annotation_json_path(
+            'globals.json', project_root=store.project_root)
     try:
         doc = json.load(open(globals_json_path, encoding='utf-8'))
     except Exception:
