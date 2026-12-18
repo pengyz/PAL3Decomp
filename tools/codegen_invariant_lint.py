@@ -184,6 +184,24 @@ def find_type_in_member_position(src, type_names):
         tail = masked[m.end(1):m.end(1) + 2]
         if tail.startswith('::'):
             continue
+        # 模板限定调用：`->CTaskTpl<A, B>::Method`（模板实参可嵌套尖括号）
+        # 实测 2026-12-18：`v2->CTaskTpl<tagEffTaskParam, _CEffCylinder_cb>::AddSubTask(...)`
+        # 捕获 `CTaskTpl` 后跟 `<`，既非 `::` 也非词内字符 ⇒ 原判据误报 type_in_member。
+        if end < len(masked) and masked[end] == '<':
+            depth = 0
+            k = end
+            while k < len(masked):
+                if masked[k] == '<':
+                    depth += 1
+                elif masked[k] == '>':
+                    depth -= 1
+                    if depth == 0:
+                        break
+                k += 1
+            if depth == 0 and k < len(masked):
+                after = masked[k + 1:k + 1 + 2]
+                if after.startswith('::'):
+                    continue
         hits.append((masked.count('\n', 0, m.start(1)) + 1, nm))
     return hits
 
