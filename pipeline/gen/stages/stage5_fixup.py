@@ -26,6 +26,54 @@ import hardcode_policies
 
 
 # ============================================================
+# 路径解析（阶段5 第一批 · 去 cwd 依赖）
+# ============================================================
+# 审计病灶：本文件曾以相对路径 `data/annotations/...` 读取注解（依赖调用者
+# cwd），并有 `os.getcwd()` 回退。统一改为基于 PROJECT_ROOT 的绝对路径，
+# 路径解析失败显式抛错，绝不静默落到 cwd。
+def _annotation_view():
+    """按两种导入布局取 `pipeline/gen/annotation_view.py`（单一读点）。"""
+    try:
+        import annotation_view as _av
+    except ImportError:                             # pragma: no cover
+        from pipeline.gen import annotation_view as _av
+    return _av
+
+
+def _project_root():
+    """仓库根绝对路径（store.pipeline 配置 → env PROJECT_ROOT → 源码位置）。
+
+    任何来源都必须落到真实仓库结构上；全部不可用时显式报错，**不**回退 cwd。
+    """
+    root = getattr(store, 'project_root', None)
+    if root:
+        return os.path.abspath(os.fspath(root))
+    env_root = os.environ.get('PROJECT_ROOT')
+    if env_root:
+        return os.path.abspath(env_root)
+    root = os.path.dirname(os.path.dirname(os.path.dirname(
+        os.path.dirname(os.path.abspath(__file__)))))
+    if not os.path.isdir(os.path.join(root, 'pipeline')):
+        raise RuntimeError(
+            'stage5_fixup: cannot resolve PROJECT_ROOT from store/env/source '
+            '__file__=%s' % __file__)
+    return root
+
+
+def _annotations_dir():
+    """`data/annotations` 的绝对路径（配置优先；绝不依赖 cwd）。"""
+    d = getattr(store, 'annotations_dir', None)
+    if d:
+        return os.path.abspath(os.fspath(d))
+    return os.path.join(_project_root(), 'data', 'annotations')
+
+
+def _annotation_path(*parts):
+    """拼接 `data/annotations/<parts...>` 的绝对路径。"""
+    return os.path.join(_annotations_dir(), *parts)
+
+
+# ============================================================
 # Type alias substitution (text-level, STL/GB engine patterns)
 # ============================================================
 
@@ -1819,7 +1867,7 @@ def _enum_member_types():
     import json, glob
     enum_names = set()
     try:
-        with open('data/annotations/enums.json', encoding='utf-8') as f:
+        with open(_annotation_path('enums.json'), encoding='utf-8') as f:
             enums = json.load(f)
         enum_names |= set(enums.keys())
     except Exception:
@@ -1837,7 +1885,7 @@ def _enum_member_types():
         for m in (members or {}).values():
             if isinstance(m, dict):
                 add_member(m.get('name'), m.get('type'))
-    for fp in glob.glob('data/annotations/structs/*.json'):
+    for fp in glob.glob(_annotation_path('structs', '*.json')):
         try:
             with open(fp, encoding='utf-8') as f:
                 d = json.load(f)
@@ -3028,11 +3076,9 @@ def _fix_590_batch(code, ctx=None):
                    lambda m: '*((_DWORD *)%s - %s)' % (m.group(1), m.group(2)), code)
     # 5) sizeof(CHAR_ARRAY) -> 注解尺寸（头侧 char[] 无界，sizeof 非法）
     try:
-        import json as _j, os as _os
-        _gp = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.dirname(__file__)))),
-                            'data', 'annotations', 'globals.json')
         _gmap = {}
-        _gd = _j.load(open(_gp, encoding='utf-8'))
+        # 单一读点：annotation_view（缺失/坏 JSON 返回 None -> 等价于原 except pass）
+        _gd = _annotation_view().load_annotation_json('globals.json') or {}
         for _k, _v in (_gd.items() if isinstance(_gd, dict) else []):
             if isinstance(_v, dict):
                 _t = str(_v.get('type') or '')
@@ -3170,36 +3216,35 @@ def _fix_618_free_artifacts(code):
     # 5b) 已退役类的 `_auto_XXXX` 伪方法（形如 (((VFileSystem *)&g_X))->VFileSystem::_auto_4221d0(...)）
     code = code.replace('(((VFileSystem *)&g_RoleSystemInstance))->VFileSystem::_auto_4221d0(',
                         '(*(void (__cdecl *)(...))0x004221D0)(&g_RoleSystemInstance, ')
-    # 6) 定义行缺调用约定：functions.json sig_model.cc=fastcall
-    _fc = _fix_618_free_artifacts._fc
+    # 6) 定义行缺调用约定：functions.json sig_model.cc=fastcall（惰性加载）
+    _fc = _load_618_fastcall_names()
     for _n in _fc:
         code = re.sub(r'^((?:void|int|bool|unsigned \w+) )(%s\()' % re.escape(_n),
                       r'\1__fastcall \2', code, flags=re.M)
     return code
 
 
+# [阶段5 第一批] 原为模块导入期 IO（`_fix_618_free_artifacts._fc = ...`）且带
+# `os.getcwd()` 回退；改为首次调用时惰性加载，路径走 annotation_view 单一读点。
+_618_FASTCALL_NAMES = None
+
+
 def _load_618_fastcall_names():
+    """functions.json 中 sig_model.cc=fastcall 的函数名（惰性一次加载）。"""
+    global _618_FASTCALL_NAMES
+    if _618_FASTCALL_NAMES is not None:
+        return _618_FASTCALL_NAMES
     _fc = {}
     try:
-        _root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-        _fj = json.load(open(os.path.join(_root, 'data', 'annotations', 'functions.json'), encoding='utf-8'))
+        _fj = _annotation_view().load_annotation_json('functions.json') or {}
         for _e in _fj.values():
             _sm = (_e or {}).get('sig_model') or {}
             if _sm.get('cc') == 'fastcall' and _e.get('name'):
                 _fc[_e['name']] = True
     except Exception:
-        try:
-            _root = os.getcwd()
-            _fj = json.load(open(os.path.join(_root, 'data', 'annotations', 'functions.json'), encoding='utf-8'))
-            for _e in _fj.values():
-                _sm = (_e or {}).get('sig_model') or {}
-                if _sm.get('cc') == 'fastcall' and _e.get('name'):
-                    _fc[_e['name']] = True
-        except Exception:
-            pass
+        pass
+    _618_FASTCALL_NAMES = _fc
     return _fc
-
-_fix_618_free_artifacts._fc = _load_618_fastcall_names()
 
 
 def _run_inner(code, ctx):
@@ -5276,14 +5321,16 @@ def _registered_global_types():
     """globals.json 里已注册全局的 name→type 映射（#764：__asm 兜底发 extern <type>）。"""
     import json as _json
     import os as _os
+    _gp = _annotation_path('globals.json')
     try:
-        st = _os.stat('data/annotations/globals.json')
+        st = _os.stat(_gp)
     except OSError:
         return set()
-    key = (st.st_mtime, st.st_size)
+    # 缓存键含绝对路径（不再随 cwd 指向不同文件）+ ns 精度 mtime + size。
+    key = (_gp, st.st_mtime_ns, st.st_size)
     if _REGISTERED_GLOBALS_CACHE.get('key') != key:
         try:
-            data = _json.load(open('data/annotations/globals.json', encoding='utf-8'))
+            data = _json.load(open(_gp, encoding='utf-8'))
             m = {}
             for v in data.values():
                 if not isinstance(v, dict) or not v.get('name'):
@@ -5399,10 +5446,8 @@ def _639_skip_call_map():
     _639_SKIP_CALLS = {}
     try:
         import json as _json
-        _here = os.path.dirname(os.path.abspath(__file__))
-        _root = os.path.dirname(os.path.dirname(os.path.dirname(_here)))
-        _plan = os.path.join(_root, 'data', 'annotations', 'decompile_plan', 'entity_decisions.json')
-        _funcs = os.path.join(_root, 'data', 'annotations', 'functions.json')
+        _plan = _annotation_path('decompile_plan', 'entity_decisions.json')
+        _funcs = _annotation_path('functions.json')
         _entries = _json.load(open(_plan))
         _known = set()
         try:
@@ -5666,7 +5711,7 @@ def _fix_561_buckets(code):
     enum_names = set()
     try:
         import json as _json
-        with open('data/annotations/enums.json', encoding='utf-8') as f:
+        with open(_annotation_path('enums.json'), encoding='utf-8') as f:
             enum_names = set(_json.load(f).keys())
     except Exception:
         enum_names = set()
