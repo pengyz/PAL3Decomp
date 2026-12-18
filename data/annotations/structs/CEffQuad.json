@@ -410,6 +410,29 @@
    },
    "name_note": "[dtor对偶探针 20261122] 删除式存根 0x004D0D90 call@3 REL32 目标=本址(编译器配对语义铁证, +0x20邻接)+挂账复核 V-P2 obj reloc 语义锚定——原名为 IDB 名形漂移产物, 真身=本类完全形 dtor",
    "evidence_level": "binary_dtor_call_target"
+  },
+  "0x004d1fd0": {
+   "name": "InitDefaultUVSet",
+   "name_source": "2026-12-18 体语义 + 调用点 + PDB 参考(PAL3A CEffQuad::InitDefaultUVSet(int,int))",
+   "name_note": "thiscall ret $8；体=双循环按 nFramePerCol 行×nFramePerRow 列在 this+0xa8 (m_DefaultUVSet[256]) 写 UV；CEffQuad::Create 0x4d10ee 调用点传 (nFramePerRow,nFramePerCol)；A级 disasm 0x4d1fd0..0x4d2078 (lea 0xb0(ecx), 双循环, fdiv 0x56a63c, ret 8)；PDB 同名同形",
+   "evidence_level": "verified",
+   "source": "[batch 2026-12-18] sub_4D1FD0→CEffQuad::InitDefaultUVSet：原 plan exclude(between_std_methods)；A级 disasm 0x4d1fd0..0x4d2078 (lea 0xb0(ecx), 双循环, fdiv 0x56a63c, ret 8)；调用点 CEffQuad::Create 0x4d10ee；PDB 参考 CEffQuad::InitDefaultUVSet(int,int)",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nFramePerRow"
+     },
+     {
+      "type": "int",
+      "name": "nFramePerCol"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
   }
  },
  "base_size": 16,
