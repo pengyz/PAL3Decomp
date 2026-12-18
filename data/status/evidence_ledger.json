@@ -5465,7 +5465,7 @@
   {
     "id": "ev_0331",
     "subject": "CCBUICtrl ShowEffect 4 params",
-    "claim": "CCBUICtrl::ShowEffect 0x441380 为 4 参数 thiscall：ret 0x10、读 [esp+0x20] 第4参、mangle ?ShowEffect@CCBUICtrl@@QAEHHHH@Z、调用点 0x45bd1d 压4参；注解 sig_model 原缺第4参，补 nBottom(RECT.bottom)；param_count 已修（二进制残留 stack_frame 4 条为反编译赋值顺序调度差异）",
+    "claim": "CCBUICtrl::ShowEffect 0x441380 为 4 参数 thiscall：ret 0x10、读 [esp+0x20] 第4参、mangle ?ShowEffect@CCBUICtrl@@QAEHHHHH@Z、调用点 0x45bd1d 压4参；注解 sig_model 原缺第4参，补 nBottom(RECT.bottom)；param_count 已修（二进制残留 stack_frame 4 条为反编译赋值顺序调度差异）",
     "evidence_refs": [
       "original/PAL3.exe@0x441380",
       "original/PAL3.exe@0x45bd1d",
@@ -5554,5 +5554,46 @@
       "verdict": "resolved",
       "note": "binary ctor/dtor/vptr writes; gap tool 13→2 candidates; loop S2 243/243 L1 609"
     }
+  },
+  {
+    "id": "ev_0336",
+    "subject": "a368",
+    "claim": "0x005905AC is NUL-terminated literal '368' (char[4]) between aAddspeed@0x5905A0 and aNotmoney@0x5905B0; IDA astring name a368 missing from ida_astring_names.json/literal_pool.json",
+    "evidence_refs": [
+      "original/PAL3.exe.asm:550046 (a368 db '368',0)",
+      "original/PAL3.exe raw VA 0x005905AC bytes 33 36 38 00",
+      "data/annotations/literal_pool.json gap 0x5905A0..0x5905B0"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0337",
+    "subject": "g_pUIListBoxDialogSecondaryVtbl (0x00DBA2A8)",
+    "claim": "0xDBA2A8 = g_gamefrm+0x290+0x48 second-base vptr field of 1488B UIListBoxDialog composite; ctor 0x451850 writes 0x56B16C at [esi+0x48], dtor 0x451900 writes same; sub_426EB0 loads ds:0xDBA2A8 and calls [eax+4] with ecx=&DBA2A8; vtable 0x56B16C slot1=0x4503C0 returns [ecx-0x10]; vtable owner unannotated so type void* and semantic field name pending",
+    "evidence_refs": [
+      "original/PAL3.exe.asm:122332-122336 ctor 0x451850 stores off_56B16C at +0x48",
+      "original/PAL3.exe.asm:61046-61050 mov eax,dword_DBA2A8; mov ecx,offset dword_DBA2A8; call [eax+4]",
+      "original/PAL3.exe raw vtable 0x0056B16C slot1=0x004503C0"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0338",
+    "subject": "tagRoleSlot asm literal pool (5 missing globals)",
+    "claim": "original/PAL3.exe .rdata bytes: 0x56A710 double=1.0 (000000000000f03f), 0x56AA28 double=0.5 (000000000000e03f), 0x56AA74 float=12.0 (00004041), 0x56AA78 float=30.0 (0000f041), 0x56AB54 float=-30.0 (0000f0c1); all missing from globals.h, used in inline asm by generated tagRoleSlot.cpp",
+    "evidence_refs": [
+      "original/PAL3.exe raw VA mapping .rdata RVA0x16a000 file0x16a000",
+      "pal3/src/Misc/tagRoleSlot.cpp:1105,1233,1632,1917,1955,2039-2040 inline asm refs"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
   }
 ]

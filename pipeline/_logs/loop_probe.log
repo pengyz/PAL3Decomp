@@ -1,4 +1,4 @@
-S1 headers: 739/760 ok  (256s)
+S1 headers: 740/761 ok  (265s)
   FAIL pal3/src/Misc/DICOLORSET.h               C2371: 'DICOLORSET' : redefinition; different basic types
   FAIL pal3/src/Misc/DIDEVCAPS.h                C2011: 'DIDEVCAPS' : 'struct' type redefinition
   FAIL pal3/src/Misc/DIDEVICEINSTANCEA.h        C2011: 'DIDEVICEINSTANCEA' : 'struct' type redefinition
@@ -20,14 +20,14 @@ S1 headers: 739/760 ok  (256s)
   FAIL pal3/src/Misc/lconv.h                    C2011: 'lconv' : 'struct' type redefinition
   FAIL pal3/src/Misc/tagEffClass.h              C2440: '=' : cannot convert from 'int' to 'char [4]'
   FAIL pal3/src/Misc/unchar.h                   C2371: 'unchar' : redefinition; different basic types
-S2 cpp: 242/242 ok | own-fail 0 | imported-only 0  (99s)
+S2 cpp: 243/243 ok | own-fail 0 | imported-only 0  (99s)
 Top root-cause headers (files blocked):
 report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
-[#772] match_objs LRU 删除 403eae9f26175a84
-[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/45d7be5582926902/manifest.json (981 units)
-S2-passing units to link: 242
-compiled 242/242 objs (0 skipped)
-linking 242 objs ...
+[#772] match_objs LRU 删除 4d6bed1878356f0e
+[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/04c5a39967b8059d/manifest.json (983 units)
+S2-passing units to link: 243
+compiled 243/243 objs (0 skipped)
+linking 243 objs ...
 
 === link census ===
 linker errors by code: {'LNK2001': 65, 'LNK2005': 3, 'LNK1120': 1}
@@ -57,12 +57,12 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
 ================================================================================
 编译回归检测报告
 ================================================================================
-基线: 20261219_031918
-基线时间: 2026-12-19T03:19:18.010728
-检测时间: 2026-12-19T03:26:58.831142
+基线: 20261219_035611
+基线时间: 2026-12-19T03:56:11.630155
+检测时间: 2026-12-19T04:03:56.494339
 
 📊 摘要:
-  总文件数: 1002
+  总文件数: 1004
   新失败: 0
   新错误(真新增 (code,msg)): 0
   已修复: 0
@@ -70,9 +70,9 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
   持续失败: 21
 
 ✅ 未检测到回归。
-✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261219_032658.json
-   总文件数: 1002
-   成功: 981
+✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261219_040356.json
+   总文件数: 1004
+   成功: 983
    失败: 21
 
 [Link] link-layer probe (LNK census, ratchet gate)...

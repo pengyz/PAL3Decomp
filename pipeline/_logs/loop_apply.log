@@ -2,7 +2,7 @@
 [N20 selftest] 现役 N20a=0 N20b=0 N20c=0 (活性单测见 test_n20)
 [vtable] 改进: 168 → 152 (update vtable_baseline.json)
 [Holes] 结构洞（advisory；输入=注解 known_members+binary_size，不读 decomp）
-  类数=872 未覆盖=1426398B 尾填充=246B 内部未覆盖=1305段/474168B size_unknown=0 size_source_ida=0
+  类数=872 未覆盖=1426395B 尾填充=243B 内部未覆盖=1305段/474168B size_unknown=0 size_source_ida=0
   Top20（按未覆盖字节）:
     tagCpkAudioOvl               size=917504    uncovered=916844   uncovered_interior=0/0B 
     ParticleEffect               size=362860    uncovered=362836   uncovered_interior=1/362836B 
@@ -24,7 +24,7 @@
     gbEffectMgr                  size=2088      uncovered=1804     uncovered_interior=2/1804B 
     UITitle_BBTY                 size=5252      uncovered=1740     uncovered_interior=8/128B 
     JusticeBookUI                size=56192     uncovered=1698     uncovered_interior=30/1696B 
-  基线对比（data/status/struct_holes_baseline.json）: 新增类=1 已修复=40 恶化=2 基线类数=872
+  基线对比（data/status/struct_holes_baseline.json）: 新增类=1 已修复=41 恶化=2 基线类数=872
     WARN: N23[STRUCT-HOLE] CCBSkillWindow uncovered 72→1196 interior 1→1
     WARN: N23[STRUCT-HOLE] MiniGame3 uncovered 0→5 interior 0→2
 WARN: N32 ScriptObj::slot_unk_1bb0 有声明无定义
@@ -63,6 +63,7 @@ WARN: CXX_GATE:baseline_stale:same_addr:0x44E980:OnVisible|Update
 WARN: CXX_GATE:baseline_stale:same_addr:0x4BEF50:_UIWnd|~UIWnd
 WARN: N15[advisory普查]: 6个有vtable类无ctor证据=伪造候选(身份案队列): CCBUICtrl,PalScriptWaitObj,ScreenEffectRingNode,SkillUI,SwordUI,UIPanel
 WARN: N16:退役字段遗留(迁移中, WARN) declaration_only=0 signature=30 sig=0 (structs 全域含 known_methods；清零后转硬错)
+WARN: REF:gen 树(1797621462)早于最新注解(1797622995)——生成头陈旧, resolve 结果以陈旧声明域为准; codegen 后复跑
 WARN: REF:sdk-platform-typedef globals:0x00573860:type type='const IID' —— SDK 平台 typedef（include/pal3 无定义，白名单 #693）
 WARN: N30全局重叠警告（4 类 444 对，判据/样例见 data/status/n30_explained.json）：无定义 35 / 容器视图 326 / 占位伪对象 78 / 元素视图 5
 WARN: N30: double-defined=0 / advisory=1 类,444 对
@@ -112,18 +113,19 @@ WARN: N23[STRUCT-HOLE] 新增类 UIPanel uncovered=155B
   unknown: _fix_637_member_zero_subscript (pipeline/gen/stages/stage5_fixup.py:5410)
   unknown: _fix_637_unknown_libname (pipeline/gen/stages/stage5_fixup.py:5389)
   …余 90 条 unknown（PAL3_FIXUP_PROOF_FULL=1 看全量）
-  (advisory 明细 62 条已折叠为 8 类；PAL3_CHECK_FULL_WARN=1 看明细)
+  (advisory 明细 63 条已折叠为 8 类；PAL3_CHECK_FULL_WARN=1 看明细)
 
 0 new errors, 8 warnings — PASS
 
 [Invariants] advisory 模式（只报告计数，不影响退出码）...
-[D] FAIL（根因前置）：注解有 vtables 但生成头 +0x0 不是 vptr 的类 **1 个**
+[D] FAIL（根因前置）：注解有 vtables 但生成头 +0x0 不是 vptr 的类 **2 个**
+    OpcodeEntryState         size=4        (未找到生成头; 手写头 none: )
     Role                     size=8704     无 virtual、无 +0x0 vptr 也无 _gap_000
 [A] PASS：没有任何 code 位置的 __vftable
 [B] PASS：39 个 sub_ 符号的声明/调用形参数全部一致（另 3 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
 
 [ADVISORY] 非门禁报告：以下计数不影响任何退出码
-编译阻塞项 1；潜伏项 0  => ADVISORY-ONLY（不阻断）
+编译阻塞项 2；潜伏项 0  => ADVISORY-ONLY（不阻断）
 [ADVISORY] 计数如上，**本模式恒 exit 0** —— 存量清零后才可升为硬失败 ✓
 
 [UnionTriviality] 检查 union 按值成员的平凡性（B34 成因，存量=0 ⇒ 硬失败）...
@@ -139,13 +141,14 @@ APPLY: updating annotations in PAL3.exe.i64 ...
 -> OK: annotations applied
 
 [Invariants] advisory 模式（只报告计数，不影响退出码）...
-[D] FAIL（根因前置）：注解有 vtables 但生成头 +0x0 不是 vptr 的类 **1 个**
+[D] FAIL（根因前置）：注解有 vtables 但生成头 +0x0 不是 vptr 的类 **2 个**
+    OpcodeEntryState         size=4        (未找到生成头; 手写头 none: )
     Role                     size=8704     无 virtual、无 +0x0 vptr 也无 _gap_000
 [A] PASS：没有任何 code 位置的 __vftable
 [B] PASS：39 个 sub_ 符号的声明/调用形参数全部一致（另 3 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
 
 [ADVISORY] 非门禁报告：以下计数不影响任何退出码
-编译阻塞项 1；潜伏项 0  => ADVISORY-ONLY（不阻断）
+编译阻塞项 2；潜伏项 0  => ADVISORY-ONLY（不阻断）
 [ADVISORY] 计数如上，**本模式恒 exit 0** —— 存量清零后才可升为硬失败 ✓
 
 Next: python pipeline/cli.py export

@@ -1,6 +1,6 @@
 导出产物 vs 注解 一致性校验（[t4-DECLARED-EXCEPTION] 的透传字段）
 ========================================================================
-  两侧都有 struct: 796   仅导出侧: 181   仅注解侧: 91
+  两侧都有 struct: 797   仅导出侧: 182   仅注解侧: 91
   vtables  不一致: 0
   methods  不一致: 0
   _variants 键不一致: 785  （**仅提示**：两侧表示不同，不参与失败判定）
@@ -13,13 +13,14 @@ EXPORT: decompiling to decomp/ ...
 [Consistency] 校验导出产物与注解的透传字段（vtables / methods）...
 
 [Invariants] advisory 模式（只报告计数，不影响退出码）...
-[D] FAIL（根因前置）：注解有 vtables 但生成头 +0x0 不是 vptr 的类 **1 个**
+[D] FAIL（根因前置）：注解有 vtables 但生成头 +0x0 不是 vptr 的类 **2 个**
+    OpcodeEntryState         size=4        (未找到生成头; 手写头 none: )
     Role                     size=8704     无 virtual、无 +0x0 vptr 也无 _gap_000
 [A] PASS：没有任何 code 位置的 __vftable
 [B] PASS：39 个 sub_ 符号的声明/调用形参数全部一致（另 3 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
 
 [ADVISORY] 非门禁报告：以下计数不影响任何退出码
-编译阻塞项 1；潜伏项 0  => ADVISORY-ONLY（不阻断）
+编译阻塞项 2；潜伏项 0  => ADVISORY-ONLY（不阻断）
 [ADVISORY] 计数如上，**本模式恒 exit 0** —— 存量清零后才可升为硬失败 ✓
 
 Next: python pipeline/cli.py codegen all
