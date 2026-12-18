@@ -2383,5 +2383,490 @@
       "verdict": "resolved",
       "note": "Gate 0 通过（HEAD 2e69d4e95）：双 worktree 并发 loop 双绿（PROBE_WORKERS=1/PROBE_TIMEOUT=180；gate0 apply 68.6s·export 153.7s·codegen 502.6s·probe 420.3s·match 147.3s；gate0c 68.8/152.0/504.4/419.9/147.1s；两树 S2 232/232·错误 0·L1 575·link 180/declared 168）；并发期间主库原版IDB 与 globals.h mtime 未变；主库 loop34 权威读数 232/232·0·575（apply 66.0s·export 147.7s·codegen 419.7s·probe 156.8s·match 89.6s，/tmp/main_loop34.log）；cl.exe 超时根因=run_cl 用 pipe 被 wineserver 继承，已改匿名临时文件（2e69d4e95；并发双 s2 census 各 85s/232 ok）"
     }
+  },
+  {
+    "id": "ev_0147",
+    "subject": "sub_4E7D70",
+    "claim": "0x4E7D70→CCBEditor::UpdateCCTEditorFields：体按 m_nCurCCTList@0x1f74/m_nCurCCT@0x1f78 取 CCT 条目填 GetDlgItem 1162..1202 约30控件；调用点 0x4e6223/4e643c/4e692c 在 0x4e6020(CCBEditor 对话框回调,pfVal@0x17a94e0) 内 ecx=CCBEditor*；原 free(CCCTData*) 类型误标。",
+    "evidence_refs": [
+      "asm/pal3/decomp/sub_4E7D70_004e7d70.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0148",
+    "subject": "sub_44A2E0",
+    "claim": "0x44A2E0→CCBUIPanel::UpdateSlotBlink：38槽(stride 0x1dc)按 byte_DBA0AC 调 NPC::UpdateAnim，改写 +0x5654/0x5658/0x565c 闪烁状态；调用点 0x44a214 在 CCBUIPanel::Update 内 ecx=CCBUIPanel*；偏移 0x5654+ 在 CCBUIPanel size 0x5660 内、超 CCBRoleState 0x5058 ⇒ 归属 CCBUIPanel。",
+    "evidence_refs": [
+      "asm/pal3/decomp/sub_44A2E0_0044a2e0.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0149",
+    "subject": "sub_44A3D0",
+    "claim": "0x44A3D0→CCBUIPanel::InitSlotDisplay：初始化闪烁边界/38槽字段、置 0x497c..0x4989 弹簧状态、调 FocusCurrentRole/UpdateSlotPositions/SetAllSlotsVisible，返回其值；调用点 0x44a70c 在 CCBUIPanel::OnMessage 消息1000分支 ecx=CCBUIPanel* ⇒ 归属 CCBUIPanel。",
+    "evidence_refs": [
+      "asm/pal3/decomp/sub_44A3D0_0044a3d0.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0150",
+    "subject": "sub_4FA760",
+    "claim": "0x4FA760→CCBRoleState::SetSlotStyle(int)：按 nVal 在 dword_5D8DC0 起6项风格表选条目，复制12 dword 到 this+0x5064..0x509c 并交换5对字段，返回旧 [0x5098]；调用点 0x4ec8d8 在 CCBRoleState::InitCombat ecx=CCBRoleState*；写点超类 size 0x5058 属既有布局缺口（InitCombat 同写 0x5060/0x50a0）。",
+    "evidence_refs": [
+      "asm/pal3/decomp/sub_4FA760_004fa760.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0151",
+    "subject": "sub_5083B0",
+    "claim": "0x5083B0→CCBStageEffect::CCBStageEffect(CCBStage*)：SEH ctor 体构造 gbVolModNode@+0x10/[10]@+0xec、清零 m_Linker[384]@0x98c、置 +0x984/0x988=0、写 m_pStage@+0x8=pStage；调用点 0x4fbdd0 new(0x6390) 后 ecx=对象 push CCBStage*，字段布局全吻合。",
+    "evidence_refs": [
+      "asm/pal3/decomp/sub_5083B0_005083b0.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0152",
+    "subject": "sub_5084C0",
+    "claim": "0x5084C0→CCBStageEffect::InitGeomFlashEffects：先调 0x508e30 载 cbdata.efflinker 到 m_Linker，new(0xD8) gbVolumeModifier 并 SetVolModObj，NewRenderEffect 两次(flags 0x401/0x441)写 +0x984/+0x988，返回 bool true；调用点 0x4fbe26 紧随 0x5083b0 构造后 ecx=CCBStageEffect*。",
+    "evidence_refs": [
+      "asm/pal3/decomp/sub_5084C0_005084c0.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0153",
+    "subject": "sub_511E20",
+    "claim": "0x511E20→CCBStageShadow::CCBStageShadow(CCBStage*)：清零 0x614 字节、构造 11×gbGeomQuad@+0x10 与 11×@+0x2fc(stride 0x44)、写 m_pStage@+0=pStage；调用点 0x4fbd50 new(0x614) 后 ecx=对象 push CCBStage*，对象尺寸/字段吻合；删除 entity_decisions 中 between_std_methods exclude。",
+    "evidence_refs": [
+      "asm/pal3/decomp/sub_511E20_00511e20.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0154",
+    "subject": "CEffGrid::InitDefaultUVSet(0x4cab30)",
+    "claim": "0x4cab30→CEffGrid::InitDefaultUVSet(int nFramePerRow,int nFramePerCol)：原 plan exclude(between_std_methods)；体=在 this+0xb8 m_DefaultUVSet[256] 双循环写 UV，ret 8；CEffGrid::Create 0x4c9a9c 调用点传两参；PDB 同名同形。",
+    "evidence_refs": [
+      "original/PAL3.exe:0x4cab30"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0155",
+    "subject": "CEffGrid::LoadTexture(0x4cabe0)",
+    "claim": "0x4cabe0→CEffGrid::LoadTexture(char* pFileName)：体=m_pEM 虚表+8 取纹理写 +0x3c m_pTexture、gbTexture::LoadTexture、operator new(0x44) 写 +0x40 m_pTextureArray，ret 4；CEffGrid::Create 0x4c9c41 调用点；PDB 同名同形。",
+    "evidence_refs": [
+      "original/PAL3.exe:0x4cabe0"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0156",
+    "subject": "CEffGrid::CreateGeom(0x4cac70)",
+    "claim": "0x4cac70→CEffGrid::CreateGeom(void)：体=按 +0x70 m_nXDivision/+0x74 m_nZDivision/+0x78 m_fGridSize 建网格，读 +0x34 m_pMesh/+0x30 m_pGeomQuad，尾调 0x4cad10；CEffGrid::Create 0x4c9c48 调用点；PDB 同名同形。",
+    "evidence_refs": [
+      "original/PAL3.exe:0x4cac70"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0157",
+    "subject": "CEffGrid::FillQuadViaMesh(0x4cad10)",
+    "claim": "0x4cad10→CEffGrid::FillQuadViaMesh(void)：体=双循环按 +0x70/+0x74 计数，把 +0x34 m_pMesh 的 gbVec3D 顶点写入 +0x30 m_pGeomQuad 68 字节几何项；被 CreateGeom 0x4cac70 尾与 ProcCommonTask 0x4ca450 调用；PDB 同名同形。",
+    "evidence_refs": [
+      "original/PAL3.exe:0x4cad10"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0158",
+    "subject": "CEffGrid::DoWave(0x4cb000)",
+    "claim": "0x4cb000→CEffGrid::DoWave(void)：体=按 +0x70/+0x74 计数遍历 +0x34 m_pMesh，用 +0x80 m_fWavePower/+0x84 m_fWaveSpeed 修改顶点；CEffGrid::RenderEffectPass 0x4ca934 调用点；PDB 同名同形。",
+    "evidence_refs": [
+      "original/PAL3.exe:0x4cb000"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0159",
+    "subject": "CEffGrid::DoFlap(0x4cb0c0)",
+    "claim": "0x4cb0c0→CEffGrid::DoFlap(void)：体=按 +0x70/+0x74 计数遍历 +0x34 m_pMesh，用 +0x88 m_fFlapPower/+0x8c m_fFlapSpeed 做摆动位移；RenderEffectPass 0x4ca93b 调用点；PDB 同名同形。",
+    "evidence_refs": [
+      "original/PAL3.exe:0x4cb0c0"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0160",
+    "subject": "CEffGrid::ProcCommonTask(0x4ca450)",
+    "claim": "0x4ca450 原挂 CEffCylinder::UpdateGeometry 属误归属；体访问 +0x54 packed m_dwStartColor/+0x58..+0x64 RGBA/+0x68/+0x6c 尺寸/+0x70/+0x74 整数分割，复制 +0x34→+0x38 网格，调 0x4cb000/0x4cb0c0/0x4cad10；CEffCylinder::Create 0x4c4060 的 +0x70=(int)nDivision/+0x74=float fTopShrink 布局矛盾；RenderEffectPass 0x4ca3ba 传该回调；PDB CEffGrid::ProcCommonTask(unsigned long)。",
+    "evidence_refs": [
+      "original/PAL3.exe:0x4ca450"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0161",
+    "subject": "CEffMeteor::InitDefaultUVSet(0x4ccc60)",
+    "claim": "0x4ccc60→CEffMeteor::InitDefaultUVSet(int,int)：体=在 this+0xd0 m_DefaultUVSet[256] 双循环写 UV（lea 0xd8(ecx)），ret 8；CEffMeteor::Create 0x4cbbbc 调用点；PDB 同名同形。",
+    "evidence_refs": [
+      "original/PAL3.exe:0x4ccc60"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0162",
+    "subject": "CEffMeteor::LoadTexture(0x4ccd10)",
+    "claim": "0x4ccd10→CEffMeteor::LoadTexture(char*)：体=m_pEM 虚表+8 取纹理写 +0x3c、gbTexture::LoadTexture、new(0x44) 写 +0x40，ret 4；CEffMeteor::Create 0x4cbbbc 调用点；PDB 同名同形。",
+    "evidence_refs": [
+      "original/PAL3.exe:0x4ccd10"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0163",
+    "subject": "CEffQuad::InitDefaultUVSet(0x4d1fd0)",
+    "claim": "0x4d1fd0→CEffQuad::InitDefaultUVSet(int,int)：体=在 this+0xa8 m_DefaultUVSet[256] 双循环写 UV（lea 0xb0(ecx)），ret 8；CEffQuad::Create 0x4d10ee 调用点；PDB 同名同形。",
+    "evidence_refs": [
+      "original/PAL3.exe:0x4d1fd0"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0164",
+    "subject": "CEffShock::CreateGeom(0x4d48b0)",
+    "claim": "0x4d48b0→CEffShock::CreateGeom(void)：体=按 +0x1098 nNodeOfShock/+0x109c nCascade 循环，在 +0x103c m_pGeomQuad 填 68 字节几何项，取 +0x10a0/+0x10a4/+0x10a8；CEffShock::Create 0x4d3d6b 调用点；PDB 同名同形。",
+    "evidence_refs": [
+      "original/PAL3.exe:0x4d48b0"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0165",
+    "subject": "CEffShock::LoadTexture(0x4d4ab0)",
+    "claim": "0x4d4ab0→CEffShock::LoadTexture(char*)：体=取纹理写 +0x1030 m_pTexture、gbTexture::LoadTexture、new(0x44) 写 +0x1034，ret 4；CEffShock::Create 0x4d3d64 调用点；PDB 同名同形。",
+    "evidence_refs": [
+      "original/PAL3.exe:0x4d4ab0"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0166",
+    "subject": "CEffShock::InitDefaultUVSet(0x4d49f0)",
+    "claim": "0x4d49f0 原误名 CreateGeom(int,int)；体=在 this+0x30 m_DefaultUVSet[256] 双循环写 UV（与 CEffGrid/CEffQuad InitDefaultUVSet 同形），CEffShock::Create 调用点传 (nFramePerRow,nFramePerCol)；PDB CEffShock::InitDefaultUVSet(int,int)。",
+    "evidence_refs": [
+      "original/PAL3.exe:0x4d49f0"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0167",
+    "subject": "CEffShock::SetData(0x4d4b50)",
+    "claim": "0x4d4b50 原误名 LoadTexture(6参)；体与 CEffgbParticle::SetData 0x4c8650 同形：m_nCurSubTask、152*taskIdx、72B 子任务、memset 0x48、g_nEffShockCount 自增；PDB 无 6 参 LoadTexture。",
+    "evidence_refs": [
+      "original/PAL3.exe:0x4d4b50"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0168",
+    "subject": "0x4a4820",
+    "claim": "RoleStatePanel::RenderPreviewTexture：0x4a4820 读 [ecx+0x2b074] 非零则调 gbUIQuad_RenderOffsetQuad@0x540d20 绘 [ecx+0x48..0x54] 矩形（白 0xff/0x3e），唯一调用点 RoleStatePanel::Render@0x4a5930 首指令；原 functions.json sub_4A4820 迁 RoleStatePanel 方法。",
+    "evidence_refs": [
+      "original/PAL3.exe VA 0x004a4820-0x004a4882",
+      "pal3/src/Misc/RoleStatePanel.cpp:452",
+      "data/annotations/functions.json 0x004a4820 删除 + structs/RoleStatePanel.json methods 0x004a4820 新增"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0169",
+    "subject": "0x5062d0",
+    "claim": "CaptureCurrentCamPos：CCBCamControl this（+0x68fb4 m_pCam 指 CCBStageCam）读 p+0x1ec/0x1f0/0x1f4/0x1c8/0x1c4/0x1d0 六 float 写 arg tagCam；UpdateCCTLineMove@0x506340 在 !tagCCT::bStartCamValid 时调用捕获相机起点。",
+    "evidence_refs": [
+      "original/PAL3.exe VA 0x005062d0-0x005062d4",
+      "pal3/src/free_functions.cpp:7792"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0170",
+    "subject": "0x4341e0",
+    "claim": "ProcessScriptGBKStrings：cdecl(1 栈参，ret 0) 循环调 0x433f90 处理流，返回 0=空参/2=游标到尾/1=完成，置/清 g_pLoadBuffer@0xd8e468；PalScriptMgr.cpp:3263 以返回 2 终止循环。",
+    "evidence_refs": [
+      "original/PAL3.exe VA 0x004341e0-0x00434236",
+      "pal3/src/Script/PalScriptMgr.cpp:3263"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0171",
+    "subject": "0x5d3c6c",
+    "claim": "g_afParticleAlphaTable：PE .data 0x5d3c6c 初值 128.0f（0x43000000），16B 步长 12 项颜色表 alpha 平面；RenderTarget::SetAlpha@0x4b48b0 指令 0x4b48ca fld [edx+0x5d3c6c]（edx=16*(rand()%12)）写 m_nColor 高字节。",
+    "evidence_refs": [
+      "original/PAL3.exe VA 0x004b48ca",
+      "original/PAL3.exe VA 0x005d3c6c (PE .data raw)"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0172",
+    "subject": "0xa00320",
+    "claim": "g_szEquipCtrlName：BSS 控件名字槽（char 1B，与 0xa00321 char[2] 不重叠），free_functions.cpp:5204 传 &unk_A00320 给 UI\\GameMainUI\\Equip\\Equip_Ctrl 控件创建。",
+    "evidence_refs": [
+      "pal3/src/free_functions.cpp:5204"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0173",
+    "subject": "0xa01b04",
+    "claim": "g_szHockShopRawBtnNameA：BSS rawbtn 控件名字槽 char[4]（0xa01b00 char[4] 后、0xa01b10 前），free_functions.cpp:9356/9374 以 &dword_A01B04 与 +1 传入 rawbtn 创建。",
+    "evidence_refs": [
+      "pal3/src/free_functions.cpp:9356",
+      "pal3/src/free_functions.cpp:9374"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0174",
+    "subject": "0xa01b08",
+    "claim": "g_szHockShopRawBtnNameB：BSS 另一组 rawbtn 名字槽 char[4]，free_functions.cpp:9392/9433 以 &dword_A01B08 与 +1 传入 rawbtn 创建。",
+    "evidence_refs": [
+      "pal3/src/free_functions.cpp:9392",
+      "pal3/src/free_functions.cpp:9433"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
+  },
+  {
+    "id": "ev_0175",
+    "subject": "0x44e980",
+    "claim": "UIEmote ?Update 未定义族：UIEmote vtable slot2 名必须沿链=Update（C9 scScriptInstance 基槽与 UIWnd 0x445c60=Update）；UIEmote methods 改名 Update 产生 CXX_GATE same_addr Update|Update 新违规；scScriptInstance methods 0x44e980 条目缺失触发 C7 自有槽断链。故本批不改 UIEmote/scScriptInstance 声明，跳过该族。",
+    "evidence_refs": [
+      "data/annotations/structs/UIEmote.json vtable 0x56b050 slot2",
+      "data/annotations/structs/scScriptInstance.json methods 0x0044e980",
+      "data/status/cxx_gate_baseline.json same_addr:0x44E980:OnVisible|Update"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-18",
+    "resolved": null
+  },
+  {
+    "id": "ev_0176",
+    "subject": "aGfxscriptGeomD",
+    "claim": "0x5dbc10/0x5dbbf0 为 CCBStageEffect::InitGeomFlashEffects 引用的两条字符串：exe 直读 gfxscript\\\\geom_diffuse.gbf / gfxscript\\\\geom_diffuse_t.gbf（含 NUL 27B/29B），IDA 名 aGfxscriptGeomD / aGfxscriptGeomD_0；补 globals.json 消除新增 ?aGfxscriptGeomD@@3PADA / ?aGfxscriptGeomD_0@@3PADA 声明未定义。",
+    "evidence_refs": [
+      "data/annotations/globals.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "loop35（合并三分支后主库权威）：S2 232/232 · 总错误 0 · L1 575 · link 180→155 / declared_undefined 168→143（-25）；apply 67.6s export 145.2s codegen 495.8s probe 419.2s match 89.3s（matched 3567/4004）"
+    }
   }
 ]

@@ -18,23 +18,23 @@
   "/Gd"
  ],
  "stats": {
-  "symbols": 3983,
-  "matched": 3544,
-  "unmatched": 704,
+  "symbols": 4004,
+  "matched": 3567,
+  "unmatched": 706,
   "match_L1": 575,
   "match_L1_semantic": 35,
-  "partial": 2723,
+  "partial": 2746,
   "oob": 0,
   "compile_skip": 2,
   "oob_text_end": 0,
   "oob_file_end": 0,
   "unresolved_synth": 246,
-  "reloc_total": 38239,
-  "reloc_ok": 7080,
+  "reloc_total": 38442,
+  "reloc_ok": 7127,
   "reloc_mismatch": 0,
-  "reloc_unresolved": 31159,
-  "rsite_total": 38239,
-  "rsite_unaligned": 37080,
+  "reloc_unresolved": 31315,
+  "rsite_total": 38442,
+  "rsite_unaligned": 37283,
   "l1_bytes": 22640,
   "l1_hidden_reloc_bytes": 3265,
   "l1_reloc_covered_bytes": 4636,
@@ -3196,7 +3196,7 @@
    "name": "CCBRoleState::AISelectSkill(uint,int,char)",
    "va": "0x004f6370",
    "status": "partial",
-   "match_pct": 11.4,
+   "match_pct": 10.5,
    "size": 789
   },
   {
@@ -3531,6 +3531,15 @@
    "status": "partial",
    "match_pct": 91.9,
    "size": 62
+  },
+  {
+   "file": "pal3/src/Combat/CCBRoleState.cpp",
+   "symbol": "?SetSlotStyle@CCBRoleState@@QAEHH@Z",
+   "name": "CCBRoleState::SetSlotStyle(int)",
+   "va": "0x004fa760",
+   "status": "partial",
+   "match_pct": 23.4,
+   "size": 329
   },
   {
    "file": "pal3/src/Combat/CCBRoleState.cpp",
@@ -5788,7 +5797,7 @@
    "name": "CCBStageCam::UpdateEditorState(void)",
    "va": "0x004e6020",
    "status": "partial",
-   "match_pct": 14.4,
+   "match_pct": 14.5,
    "size": 3949
   },
   {
@@ -6054,12 +6063,48 @@
   },
   {
    "file": "pal3/src/Combat/CCBStageEffect.cpp",
+   "symbol": "??0CCBStageEffect@@QAE@PAVCCBStage@@@Z",
+   "name": "CCBStageEffect::CCBStageEffect(CCBStage *)",
+   "va": "0x005083b0",
+   "status": "partial",
+   "match_pct": 67.7,
+   "size": 161
+  },
+  {
+   "file": "pal3/src/Combat/CCBStageEffect.cpp",
+   "symbol": "??0CCBStageEffect@@QAE@PAVCCBStage@@@Z",
+   "name": "CCBStageEffect::CCBStageEffect",
+   "va": "0x00508e30",
+   "status": "partial",
+   "match_pct": 19.2,
+   "size": 250
+  },
+  {
+   "file": "pal3/src/Combat/CCBStageEffect.cpp",
+   "symbol": "?InitGeomFlashEffects@CCBStageEffect@@QAE_NXZ",
+   "name": "CCBStageEffect::InitGeomFlashEffects(void)",
+   "va": "0x005084c0",
+   "status": "partial",
+   "match_pct": 12.2,
+   "size": 403
+  },
+  {
+   "file": "pal3/src/Combat/CCBStageEffect.cpp",
    "symbol": "??0CCBStageEffect@@QAE@XZ",
    "name": "CCBStageEffect::CCBStageEffect(void)",
    "va": "0x00508e30",
    "status": "partial",
    "match_pct": 44.4,
    "size": 250
+  },
+  {
+   "file": "pal3/src/Combat/CCBStageEffect.cpp",
+   "symbol": "??0CCBStageEffect@@QAE@XZ",
+   "name": "CCBStageEffect::CCBStageEffect",
+   "va": "0x005083b0",
+   "status": "partial",
+   "match_pct": 37.3,
+   "size": 161
   },
   {
    "file": "pal3/src/Combat/CCBStageEffect.cpp",
@@ -6148,7 +6193,7 @@
    "name": "CCBStageScene::ResetSceneState(void)",
    "va": "0x004fba70",
    "status": "partial",
-   "match_pct": 23.9,
+   "match_pct": 24.8,
    "size": 984
   },
   {
@@ -6459,6 +6504,24 @@
   },
   {
    "file": "pal3/src/Combat/CCBStageShadow.cpp",
+   "symbol": "??0CCBStageShadow@@QAE@PAVCCBStage@@@Z",
+   "name": "CCBStageShadow::CCBStageShadow(CCBStage *)",
+   "va": "0x00511e20",
+   "status": "partial",
+   "match_pct": 34.0,
+   "size": 94
+  },
+  {
+   "file": "pal3/src/Combat/CCBStageShadow.cpp",
+   "symbol": "??0CCBStageShadow@@QAE@PAVCCBStage@@@Z",
+   "name": "CCBStageShadow::CCBStageShadow",
+   "va": "0x00511ee0",
+   "status": "partial",
+   "match_pct": 10.2,
+   "size": 167
+  },
+  {
+   "file": "pal3/src/Combat/CCBStageShadow.cpp",
    "symbol": "?UpdateShadowMesh@CCBStageShadow@@QAEPAMXZ",
    "name": "CCBStageShadow::UpdateShadowMesh(void)",
    "va": "0x00511e80",
@@ -6474,6 +6537,15 @@
    "status": "partial",
    "match_pct": 32.3,
    "size": 167
+  },
+  {
+   "file": "pal3/src/Combat/CCBStageShadow.cpp",
+   "symbol": "??0CCBStageShadow@@QAE@XZ",
+   "name": "CCBStageShadow::CCBStageShadow",
+   "va": "0x00511e20",
+   "status": "partial",
+   "match_pct": 28.7,
+   "size": 94
   },
   {
    "file": "pal3/src/Combat/CCBStageShadow.cpp",
@@ -8600,15 +8672,6 @@
    "size": 8
   },
   {
-   "file": "pal3/src/Effect/CEffCylinder.cpp",
-   "symbol": "?UpdateGeometry@CEffCylinder@@QAEHH@Z",
-   "name": "CEffCylinder::UpdateGeometry(int)",
-   "va": "0x004ca450",
-   "status": "partial",
-   "match_pct": 30.5,
-   "size": 1354
-  },
-  {
    "file": "pal3/src/Effect/CEffExplosive.cpp",
    "symbol": "?AllocEffect@CEffExplosive@@UAEPAXXZ",
    "name": "CEffExplosive::AllocEffect(void)",
@@ -8785,7 +8848,7 @@
    "name": "CEffGrid::Create(tagEffObjType *)",
    "va": "0x004c98f0",
    "status": "partial",
-   "match_pct": 15.9,
+   "match_pct": 16.0,
    "size": 942
   },
   {
@@ -8817,6 +8880,15 @@
   },
   {
    "file": "pal3/src/Effect/CEffGrid.cpp",
+   "symbol": "?ProcCommonTask@CEffGrid@@QAEII@Z",
+   "name": "CEffGrid::ProcCommonTask(ulong)",
+   "va": "0x004ca450",
+   "status": "partial",
+   "match_pct": 29.9,
+   "size": 1354
+  },
+  {
+   "file": "pal3/src/Effect/CEffGrid.cpp",
    "symbol": "?GetEditorTaskDescription@CEffGrid@@UAEPBDH@Z",
    "name": "CEffGrid::GetEditorTaskDescription(int)",
    "va": "0x004ca9a0",
@@ -8832,6 +8904,60 @@
    "status": "match_L1",
    "match_pct": 100.0,
    "size": 88
+  },
+  {
+   "file": "pal3/src/Effect/CEffGrid.cpp",
+   "symbol": "?InitDefaultUVSet@CEffGrid@@QAEXHH@Z",
+   "name": "CEffGrid::InitDefaultUVSet(int,int)",
+   "va": "0x004cab30",
+   "status": "partial",
+   "match_pct": 12.3,
+   "size": 171
+  },
+  {
+   "file": "pal3/src/Effect/CEffGrid.cpp",
+   "symbol": "?LoadTexture@CEffGrid@@QAEPAHPAD@Z",
+   "name": "CEffGrid::LoadTexture(char *)",
+   "va": "0x004cabe0",
+   "status": "partial",
+   "match_pct": 21.5,
+   "size": 144
+  },
+  {
+   "file": "pal3/src/Effect/CEffGrid.cpp",
+   "symbol": "?CreateGeom@CEffGrid@@QAEXXZ",
+   "name": "CEffGrid::CreateGeom(void)",
+   "va": "0x004cac70",
+   "status": "partial",
+   "match_pct": 11.0,
+   "size": 155
+  },
+  {
+   "file": "pal3/src/Effect/CEffGrid.cpp",
+   "symbol": "?FillQuadViaMesh@CEffGrid@@QAEXXZ",
+   "name": "CEffGrid::FillQuadViaMesh(void)",
+   "va": "0x004cad10",
+   "status": "partial",
+   "match_pct": 4.7,
+   "size": 746
+  },
+  {
+   "file": "pal3/src/Effect/CEffGrid.cpp",
+   "symbol": "?DoWave@CEffGrid@@QAEXXZ",
+   "name": "CEffGrid::DoWave(void)",
+   "va": "0x004cb000",
+   "status": "partial",
+   "match_pct": 7.6,
+   "size": 185
+  },
+  {
+   "file": "pal3/src/Effect/CEffGrid.cpp",
+   "symbol": "?DoFlap@CEffGrid@@QAEXXZ",
+   "name": "CEffGrid::DoFlap(void)",
+   "va": "0x004cb0c0",
+   "status": "partial",
+   "match_pct": 53.5,
+   "size": 101
   },
   {
    "file": "pal3/src/Effect/CEffMeteor.cpp",
@@ -8884,7 +9010,7 @@
    "name": "CEffMeteor::Create(tagEffObjType *)",
    "va": "0x004cb800",
    "status": "partial",
-   "match_pct": 14.6,
+   "match_pct": 14.5,
    "size": 1095
   },
   {
@@ -8931,6 +9057,24 @@
    "status": "match_L1",
    "match_pct": 100.0,
    "size": 128
+  },
+  {
+   "file": "pal3/src/Effect/CEffMeteor.cpp",
+   "symbol": "?InitDefaultUVSet@CEffMeteor@@QAEXHH@Z",
+   "name": "CEffMeteor::InitDefaultUVSet(int,int)",
+   "va": "0x004ccc60",
+   "status": "partial",
+   "match_pct": 12.3,
+   "size": 171
+  },
+  {
+   "file": "pal3/src/Effect/CEffMeteor.cpp",
+   "symbol": "?LoadTexture@CEffMeteor@@QAEPAHPAD@Z",
+   "name": "CEffMeteor::LoadTexture(char *)",
+   "va": "0x004ccd10",
+   "status": "partial",
+   "match_pct": 21.5,
+   "size": 144
   },
   {
    "file": "pal3/src/Effect/CEffMgr.cpp",
@@ -9433,7 +9577,7 @@
    "name": "CEffQuad::Create(tagEffObjType *)",
    "va": "0x004d1090",
    "status": "partial",
-   "match_pct": 13.8,
+   "match_pct": 14.0,
    "size": 621
   },
   {
@@ -9471,6 +9615,15 @@
    "status": "partial",
    "match_pct": 22.2,
    "size": 153
+  },
+  {
+   "file": "pal3/src/Effect/CEffQuad.cpp",
+   "symbol": "?InitDefaultUVSet@CEffQuad@@QAEXHH@Z",
+   "name": "CEffQuad::InitDefaultUVSet(int,int)",
+   "va": "0x004d1fd0",
+   "status": "partial",
+   "match_pct": 12.3,
+   "size": 171
   },
   {
    "file": "pal3/src/Effect/CEffQuad.cpp",
@@ -9703,7 +9856,7 @@
    "name": "CEffShock::Create(tagEffObjType *)",
    "va": "0x004d3ad0",
    "status": "partial",
-   "match_pct": 18.5,
+   "match_pct": 18.4,
    "size": 752
   },
   {
@@ -9753,8 +9906,17 @@
   },
   {
    "file": "pal3/src/Effect/CEffShock.cpp",
-   "symbol": "?CreateGeom@CEffShock@@QAEXHH@Z",
-   "name": "CEffShock::CreateGeom(int,int)",
+   "symbol": "?CreateGeom@CEffShock@@QAEXXZ",
+   "name": "CEffShock::CreateGeom(void)",
+   "va": "0x004d48b0",
+   "status": "partial",
+   "match_pct": 8.3,
+   "size": 313
+  },
+  {
+   "file": "pal3/src/Effect/CEffShock.cpp",
+   "symbol": "?InitDefaultUVSet@CEffShock@@QAEXHH@Z",
+   "name": "CEffShock::InitDefaultUVSet(int,int)",
    "va": "0x004d49f0",
    "status": "partial",
    "match_pct": 18.8,
@@ -9762,8 +9924,17 @@
   },
   {
    "file": "pal3/src/Effect/CEffShock.cpp",
-   "symbol": "?LoadTexture@CEffShock@@QAEXHHHPAHHH@Z",
-   "name": "CEffShock::LoadTexture(int,int,int,int *,int,int)",
+   "symbol": "?LoadTexture@CEffShock@@QAEPAHPAD@Z",
+   "name": "CEffShock::LoadTexture(char *)",
+   "va": "0x004d4ab0",
+   "status": "partial",
+   "match_pct": 22.2,
+   "size": 153
+  },
+  {
+   "file": "pal3/src/Effect/CEffShock.cpp",
+   "symbol": "?SetData@CEffShock@@QAEXHHHPAHHH@Z",
+   "name": "CEffShock::SetData(int,int,int,int *,int,int)",
    "va": "0x004d4b50",
    "status": "partial",
    "match_pct": 9.9,
@@ -11597,6 +11768,15 @@
    "size": 125
   },
   {
+   "file": "pal3/src/Misc/CCBEditor.cpp",
+   "symbol": "?UpdateCCTEditorFields@CCBEditor@@QAEHXZ",
+   "name": "CCBEditor::UpdateCCTEditorFields(void)",
+   "va": "0x004e7d70",
+   "status": "partial",
+   "match_pct": 41.8,
+   "size": 1746
+  },
+  {
    "file": "pal3/src/Misc/CCBFiveNimbusWindow.cpp",
    "symbol": "?CreateScriptAndCamera@CCBFiveNimbusWindow@@QAEPAHHH@Z",
    "name": "CCBFiveNimbusWindow::CreateScriptAndCamera(int,int)",
@@ -12538,8 +12718,26 @@
    "name": "CCBUIPanel::Update(int,int)",
    "va": "0x0044a1b0",
    "status": "partial",
-   "match_pct": 50.2,
+   "match_pct": 54.3,
    "size": 291
+  },
+  {
+   "file": "pal3/src/Misc/CCBUIPanel.cpp",
+   "symbol": "?UpdateSlotBlink@CCBUIPanel@@QAEXXZ",
+   "name": "CCBUIPanel::UpdateSlotBlink(void)",
+   "va": "0x0044a2e0",
+   "status": "partial",
+   "match_pct": 11.0,
+   "size": 228
+  },
+  {
+   "file": "pal3/src/Misc/CCBUIPanel.cpp",
+   "symbol": "?InitSlotDisplay@CCBUIPanel@@QAEHXZ",
+   "name": "CCBUIPanel::InitSlotDisplay(void)",
+   "va": "0x0044a3d0",
+   "status": "partial",
+   "match_pct": 18.6,
+   "size": 285
   },
   {
    "file": "pal3/src/Misc/CCBUIPanel.cpp",
@@ -12556,7 +12754,7 @@
    "name": "CCBUIPanel::OnMessage(int,uint,int)",
    "va": "0x0044a540",
    "status": "partial",
-   "match_pct": 24.2,
+   "match_pct": 23.5,
    "size": 480
   },
   {
@@ -15522,6 +15720,15 @@
   },
   {
    "file": "pal3/src/Misc/RoleStatePanel.cpp",
+   "symbol": "?RenderPreviewTexture@RoleStatePanel@@QAEXXZ",
+   "name": "RoleStatePanel::RenderPreviewTexture(void)",
+   "va": "0x004a4820",
+   "status": "partial",
+   "match_pct": 9.5,
+   "size": 105
+  },
+  {
+   "file": "pal3/src/Misc/RoleStatePanel.cpp",
    "symbol": "?GetSelected@RoleStatePanel@@QAEHXZ",
    "name": "RoleStatePanel::GetSelected(void)",
    "va": "0x004a4890",
@@ -15598,7 +15805,7 @@
    "name": "RoleStatePanel::Render(void)",
    "va": "0x004a5930",
    "status": "partial",
-   "match_pct": 13.7,
+   "match_pct": 13.3,
    "size": 293
   },
   {
@@ -27712,7 +27919,7 @@
    "name": "PalScriptMgr::IsScriptRuning(int)",
    "va": "0x004322c0",
    "status": "partial",
-   "match_pct": 10.2,
+   "match_pct": 11.8,
    "size": 245
   },
   {
