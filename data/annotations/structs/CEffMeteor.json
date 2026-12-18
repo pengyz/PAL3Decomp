@@ -452,6 +452,48 @@
         "varargs": false,
         "pending": false
       }
+    },
+    "0x004ccc60": {
+      "name": "InitDefaultUVSet",
+      "name_source": "2026-12-18 体语义 + 调用点 + PDB 参考(PAL3A CEffMeteor::InitDefaultUVSet(int,int))",
+      "name_note": "thiscall ret $8；体=双循环按 nFramePerCol 行×nFramePerRow 列在 this+0xd0 (m_DefaultUVSet[256]) 写 UV；CEffMeteor::Create 0x4cbbbc 调用点传 (nFramePerRow,nFramePerCol)；A级 disasm 0x4ccc60..0x4ccd08 (lea 0xd8(ecx) 表基, 双循环, fdiv 0x56a63c, ret 8)；PDB 同名同形",
+      "evidence_level": "verified",
+      "source": "[batch 2026-12-18] sub_4CCC60→CEffMeteor::InitDefaultUVSet：原 plan exclude(between_std_methods)；A级 disasm 0x4ccc60..0x4ccd08 (lea 0xd8(ecx), 双循环, fdiv 0x56a63c, ret 8)；调用点 CEffMeteor::Create 0x4cbbbc；PDB 参考 CEffMeteor::InitDefaultUVSet(int,int)",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": "nFramePerRow"
+          },
+          {
+            "type": "int",
+            "name": "nFramePerCol"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x004ccd10": {
+      "name": "LoadTexture",
+      "name_source": "2026-12-18 体语义 + 调用点 + PDB 参考(PAL3A CEffMeteor::LoadTexture(char*))",
+      "name_note": "体=this+0x3c m_pTexture 由 m_pEM 虚表+8 取纹理，call gbTexture::LoadTexture，operator new(0x44) 存 this+0x40 m_pTextureArray，eax 返回该指针；CEffMeteor::Create 0x4cbbbc 调用点传 a2->szTexture；A级 disasm 0x4ccd10..0x4ccd9d ret 4；PDB 同名同形",
+      "evidence_level": "verified",
+      "source": "[batch 2026-12-18] sub_4CCD10→CEffMeteor::LoadTexture：原 plan exclude(between_std_methods)；A级 disasm 0x4ccd10..0x4ccd9d (vtable+8 取纹理→+0x3c, gbTexture::LoadTexture, operator new(0x44)→+0x40, ret 4)；调用点 CEffMeteor::Create 0x4cbbbc；PDB 参考 CEffMeteor::LoadTexture(char*)",
+      "sig_model": {
+        "return": "int *",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "char *",
+            "name": "pFileName"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      }
     }
   },
   "vtables": [

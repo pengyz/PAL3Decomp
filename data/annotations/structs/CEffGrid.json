@@ -441,6 +441,123 @@
     "varargs": false,
     "pending": false
    }
+  },
+  "0x004cab30": {
+   "name": "InitDefaultUVSet",
+   "name_source": "2026-12-18 体语义 + 调用点 + PDB 参考(PAL3A CEffGrid::InitDefaultUVSet(int,int))",
+   "name_note": "thiscall ret $8；体=双循环按 nFramePerCol 行×nFramePerRow 列在 this+0xb8 (m_DefaultUVSet[256]) 写 UV：u0/u1=0/1、v 步进=fdiv 1.0f(0x56a63c)；CEffGrid::Create 0x4c9a9c 调用点传 (nFramePerRow,nFramePerCol)；A级 disasm 0x4cab30..0x4cabd8 ret 8；PDB 同名同形",
+   "evidence_level": "verified",
+   "source": "[batch 2026-12-18] sub_4CAB30→CEffGrid::InitDefaultUVSet：原 plan exclude(between_std_methods)；A级 disasm 0x4cab30..0x4cabd8 (lea 0xb8(ecx) UV 表, 双循环, fdiv 0x56a63c, ret 8)；调用点 0x4c9a9c；PDB 参考 CEffGrid::InitDefaultUVSet(int,int)",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nFramePerRow"
+     },
+     {
+      "type": "int",
+      "name": "nFramePerCol"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004cabe0": {
+   "name": "LoadTexture",
+   "name_source": "2026-12-18 体语义 + 调用点 + PDB 参考(PAL3A CEffGrid::LoadTexture(char*))",
+   "name_note": "体=this+0x3c m_pTexture 由 m_pEM 虚表+8 取纹理，call gbTexture::LoadTexture，operator new(0x44) 存入 this+0x40 m_pTextureArray，eax 返回该指针；CEffGrid::Create 0x4c9c41 调用点传 a2->szTexture；A级 disasm 0x4cabe0..0x4cac6d ret 4；PDB 同名同形",
+   "evidence_level": "verified",
+   "source": "[batch 2026-12-18] sub_4CABE0→CEffGrid::LoadTexture：原 plan exclude(between_std_methods)；A级 disasm 0x4cabe0..0x4cac6d (vtable+8 取纹理→+0x3c, gbTexture::LoadTexture, operator new(0x44)→+0x40, ret 4)；调用点 0x4c9c41；PDB 参考 CEffGrid::LoadTexture(char*)",
+   "sig_model": {
+    "return": "int *",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "char *",
+      "name": "pFileName"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004cac70": {
+   "name": "CreateGeom",
+   "name_source": "2026-12-18 体语义 + 调用点 + PDB 参考(PAL3A CEffGrid::CreateGeom(void))",
+   "name_note": "体=按 this+0x70 m_nXDivision / +0x74 m_nZDivision / +0x78 m_fGridSize 构造网格，读 +0x34 m_pMesh 与 +0x30 m_pGeomQuad，末尾调 0x4cad10 FillQuadViaMesh；CEffGrid::Create 0x4c9c48 调用点；A级 disasm 0x4cac70..0x4cad0a ret；PDB 同名同形",
+   "evidence_level": "verified",
+   "source": "[batch 2026-12-18] sub_4CAC70→CEffGrid::CreateGeom：原 plan exclude(between_std_methods)；A级 disasm 0x4cac70..0x4cad0a (m_nXDivision +0x70/m_nZDivision +0x74/m_fGridSize +0x78, +0x34 m_pMesh, +0x30 m_pGeomQuad, 尾调 0x4cad10)；调用点 0x4c9c48；PDB 参考 CEffGrid::CreateGeom(void)",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004cad10": {
+   "name": "FillQuadViaMesh",
+   "name_source": "2026-12-18 体语义 + 调用点 + PDB 参考(PAL3A CEffGrid::FillQuadViaMesh(void))",
+   "name_note": "体=双循环按 +0x70/+0x74 网格计数，把 +0x34 m_pMesh 的 gbVec3D 顶点写入 +0x30 m_pGeomQuad 的 68 字节几何四元组；被 0x4cac70 CreateGeom 与 0x4ca450 ProcCommonTask 调用；A级 disasm 0x4cad10..0x4caff9 ret；PDB 同名同形",
+   "evidence_level": "verified",
+   "source": "[batch 2026-12-18] sub_4CAD10→CEffGrid::FillQuadViaMesh：原 plan exclude(between_std_methods)；A级 disasm 0x4cad10..0x4caff9 (双循环 +0x70/+0x74, +0x34 m_pMesh→+0x30 m_pGeomQuad 68B 项)；调用点 0x4cac70 尾与 0x4ca450 内；PDB 参考 CEffGrid::FillQuadViaMesh(void)",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004cb000": {
+   "name": "DoWave",
+   "name_source": "2026-12-18 体语义 + 调用点 + PDB 参考(PAL3A CEffGrid::DoWave(void))",
+   "name_note": "体=按 +0x70/+0x74 网格计数遍历 +0x34 m_pMesh，用 +0x80 m_fWavePower/+0x84 m_fWaveSpeed 与 +0x10 时间变量改网格顶点；CEffGrid::RenderEffectPass 0x4ca934 调用点；A级 disasm 0x4cb000..0x4cb0b8 ret；PDB 同名同形",
+   "evidence_level": "verified",
+   "source": "[batch 2026-12-18] sub_4CB000→CEffGrid::DoWave：原 plan exclude(between_std_methods)；A级 disasm 0x4cb000..0x4cb0b8 (双循环 +0x70/+0x74, +0x80/+0x84 波动参数, +0x34 m_pMesh 顶点)；调用点 0x4ca934；PDB 参考 CEffGrid::DoWave(void)",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004cb0c0": {
+   "name": "DoFlap",
+   "name_source": "2026-12-18 体语义 + 调用点 + PDB 参考(PAL3A CEffGrid::DoFlap(void))",
+   "name_note": "体=按 +0x70/+0x74 网格计数遍历 +0x34 m_pMesh，用 +0x88 m_fFlapPower/+0x8c m_fFlapSpeed 做摆动位移；CEffGrid::RenderEffectPass 0x4ca93b 调用点；A级 disasm 0x4cb0c0..0x4cb124 ret；PDB 同名同形",
+   "evidence_level": "verified",
+   "source": "[batch 2026-12-18] sub_4CB0C0→CEffGrid::DoFlap：原 plan exclude(between_std_methods)；A级 disasm 0x4cb0c0..0x4cb124 (双循环 +0x70/+0x74, +0x88/+0x8c 摆动参数, +0x34 m_pMesh)；调用点 0x4ca93b；PDB 参考 CEffGrid::DoFlap(void)",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004ca450": {
+   "name": "ProcCommonTask",
+   "name_source": "2026-12-18 体语义 + 调用点 + PDB 参考(PAL3A CEffGrid::ProcCommonTask(unsigned long))",
+   "name_note": "体=处理任务参数: +0x54 packed m_dwStartColor 拆 RGBA 写 +0x58..+0x64，+0x68/+0x6c 尺寸，+0x70/+0x74 整数分割，复制 +0x34→+0x38 网格 (xdiv+1)*(zdiv+1)*12 字节，调 0x4cb000 DoWave / 0x4cb0c0 DoFlap / 0x4cad10 FillQuadViaMesh；PDB CEffGrid::ProcCommonTask(unsigned long)；原错挂 CEffCylinder::UpdateGeometry：CEffCylinder::Create 0x4c4060 写 +0x70=(int)nDivision / +0x74=float fTopShrink 且 +0x34/+0x38 为纹理指针，与 0x4ca450 访问布局矛盾；A级 disasm 0x4ca450..0x4ca997 ret 4",
+   "evidence_level": "verified",
+   "source": "[batch 2026-12-18] 归属修正 CEffCylinder::UpdateGeometry→CEffGrid::ProcCommonTask (0x4ca450)：A级 disasm 访问 +0x54/+0x58..+0x64(CeffGrid 颜色域), +0x68/+0x6c 尺寸, +0x70/+0x74 整数分割, +0x34/+0x38 mesh 复制, 调 0x4cb000/0x4cb0c0/0x4cad10；CEffCylinder::Create 0x4c4060 布局矛盾；调用点 CEffGrid::RenderEffectPass 0x4ca3ba 传该回调地址；PDB 参考 CEffGrid::ProcCommonTask(unsigned long)",
+   "sig_model": {
+    "return": "unsigned long",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "unsigned long",
+      "name": "dwParam"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
   }
  },
  "vtables": [

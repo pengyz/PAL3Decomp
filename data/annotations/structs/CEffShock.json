@@ -197,38 +197,41 @@
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(StartShock): in"
   },
   "0x004d49f0": {
-   "name": "CreateGeom",
-   "source": "pdb_ret",
-   "evidence_level": "unverified",
+   "name": "InitDefaultUVSet",
+   "name_source": "2026-12-18 体语义 + 调用点 + PDB 参考(PAL3A CEffShock::InitDefaultUVSet(int,int))",
+   "name_note": "原误名 CreateGeom；体=双循环按 nFramePerCol 行×nFramePerRow 列在 this+0x30 (m_DefaultUVSet[256]) 写 UV（CEffShock::Create 0x4d3ad0 内调用，传 nFramePerRow/nFramePerCol）；A级 disasm 0x4d49f0..0x4d4aa7 双循环 ret 8；PDB 同名同形，而 PDB CreateGeom(void) 对应 0x4d48b0",
+   "evidence_level": "verified",
+   "source": "[batch 2026-12-18] 正名 CEffShock 0x4d49f0 CreateGeom→InitDefaultUVSet：A级 disasm 与 CEffGrid/CEffQuad InitDefaultUVSet 同形 (UV 表 this+0x30, 双循环, fdiv 0x56a63c)；CEffShock::Create 调用点传 (nFramePerRow,nFramePerCol)；PDB 参考 CEffShock::InitDefaultUVSet(int,int)",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
     "params": [
      {
       "type": "int",
-      "name": "nVal"
+      "name": "nFramePerRow"
      },
      {
       "type": "int",
-      "name": "nVal2"
+      "name": "nFramePerCol"
      }
     ],
     "varargs": false,
     "pending": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(CreateGeom): in"
+   }
   },
   "0x004d4b50": {
-   "name": "LoadTexture",
-   "source": "pdb_ret",
-   "evidence_level": "unverified",
+   "name": "SetData",
+   "name_source": "2026-12-18 体语义 + PDB/同族对照 (CEffgbParticle::SetData 0x4c8650 同形)",
+   "name_note": "原误名 LoadTexture；体与 CEffgbParticle::SetData 逐指令同形: 取 m_nCurSubTask，按 152*第一参定位任务槽，72 字节子任务步进清零 0x48 并写回调/参数，自增 g_nEffShockCount；A级 disasm 0x4d4b50..0x4d4c9c ret 4；PDB 无 6 参 LoadTexture",
+   "evidence_level": "verified",
+   "source": "[batch 2026-12-18] 正名 CEffShock 0x4d4b50 LoadTexture(6参)→SetData：与 CEffgbParticle::SetData 0x4c8650 的 decomp/反汇编同形（m_nCurSubTask、152*taskIdx、72B 子任务、memset 0x48、g_nEffShockCount 自增）；原 PDB 参考的 LoadTexture 实为 0x4d4ab0(char*)，6 参 LoadTexture 与各 CEff 族不符",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
     "params": [
      {
       "type": "int",
-      "name": "pFileName"
+      "name": "taskIdx"
      },
      {
       "type": "int",
@@ -253,8 +256,7 @@
     ],
     "varargs": false,
     "pending": false
-   },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(LoadTexture): i"
+   }
   },
   "0x004d4570": {
    "name": "UpdateSegment",
@@ -552,6 +554,39 @@
    "flags_evidence": "vtable写0x56fadc@0x4d3973 + 删除式0x4d3930 call目标 + thiscall无参",
    "role": "complete_dtor",
    "name_note": "20261210 N22: CEffect.json同址条目已迁出; 本类删除式0x4d3930 product_of=本址"
+  },
+  "0x004d4ab0": {
+   "name": "LoadTexture",
+   "name_source": "2026-12-18 体语义 + 调用点 + PDB 参考(PAL3A CEffShock::LoadTexture(char*))",
+   "name_note": "体=this+0x1030 m_pTexture 由 m_pEM 虚表+8 取纹理，call gbTexture::LoadTexture，operator new(0x44) 存 this+0x1034 m_pTextureArray，eax 返回该指针；CEffShock::Create 0x4d3d64 调用点传 a2->szTexture；A级 disasm 0x4d4ab0..0x4d4b46 ret 4；PDB 同名同形",
+   "evidence_level": "verified",
+   "source": "[batch 2026-12-18] sub_4D4AB0→CEffShock::LoadTexture：原 plan exclude(between_std_methods)；A级 disasm 0x4d4ab0..0x4d4b46 (vtable+8 取纹理→+0x1030, gbTexture::LoadTexture, operator new(0x44)→+0x1034, ret 4)；调用点 CEffShock::Create 0x4d3d64；PDB 参考 CEffShock::LoadTexture(char*)",
+   "sig_model": {
+    "return": "int *",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "char *",
+      "name": "pFileName"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004d48b0": {
+   "name": "CreateGeom",
+   "name_source": "2026-12-18 体语义 + 调用点 + PDB 参考(PAL3A CEffShock::CreateGeom(void))",
+   "name_note": "体=按 +0x1098 nNodeOfShock / +0x109c nCascade 计数循环，在 +0x103c m_pGeomQuad 填 68 字节几何项，取 +0x10a0/+0x10a4 宽高与 +0x10a8 speedOfDisappear；CEffShock::Create 0x4d3d6b 调用点；A级 disasm 0x4d48b0..0x4d49e8 ret；PDB 同名同形",
+   "evidence_level": "verified",
+   "source": "[batch 2026-12-18] sub_4D48B0→CEffShock::CreateGeom：原 plan exclude(between_std_methods)；A级 disasm 0x4d48b0..0x4d49e8 (循环 +0x1098/+0x109c, 写 +0x103c m_pGeomQuad, 读 +0x10a0/+0x10a4/+0x10a8)；调用点 CEffShock::Create 0x4d3d6b；PDB 参考 CEffShock::CreateGeom(void)",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
   }
  },
  "base_size": 16,
