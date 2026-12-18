@@ -4192,5 +4192,35 @@
       "verdict": "resolved",
       "note": "worktree loop1 (/tmp/arch_loop1.log) 与主库 loop38 (/tmp/master_loop38.log) 均 S2 236/236·总错误 0·L1 582·link 102（declared_undefined 90）；pytest 38 passed/5 skipped"
     }
+  },
+  {
+    "id": "ev_0261",
+    "subject": "arch_stage5_readpoint_guard_20261218",
+    "claim": "阶段5 第一批：stage5_fixup 注解读点去 cwd（enums/structs 走 PROJECT_ROOT，globals/functions 走 annotation_view，删除 os.getcwd 回退与 618 模块导入期 IO，globals 缓存键含绝对路径），新增注解直读 AST 门禁（字面量 43→34，allowlist 精确配额）与路径解析测试；完整 loop 236/236·0·582·link 102；生成树 996/996 与主库权威 pal3/src 逐文件 md5 一致",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py:34-73",
+      "pipeline/gen/stages/stage5_fixup.py:1870",
+      "pipeline/gen/stages/stage5_fixup.py:3081",
+      "pipeline/gen/stages/stage5_fixup.py:3229-3239",
+      "pipeline/gen/stages/stage5_fixup.py:5324",
+      "pipeline/gen/stages/stage5_fixup.py:5449",
+      "pipeline/gen/stages/stage5_fixup.py:5714",
+      "tests/test_annotation_read_guard.py:49",
+      "tests/test_annotation_read_guard.py:132",
+      "tests/test_annotation_read_guard.py:181",
+      "tests/test_stage5_path_resolution.py:30",
+      "tests/test_stage5_path_resolution.py:46",
+      "tests/test_stage5_path_resolution.py:92",
+      "tests/test_stage5_path_resolution.py:138",
+      "tests/test_stage5_path_resolution.py:166"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-18",
+    "resolved": {
+      "date": "2026-12-18",
+      "verdict": "resolved",
+      "note": "worktree /tmp/pal3_wt_arch2 full loop (/tmp/arch2_loop.log): S2 236/236 · total errors 0 · L1 582 · matched 3621/4090; link 102 = crt 2 + declared_undefined 90 + engine 10; pytest 新门禁 15 passed; pal3/src 996 文件与主库权威树逐文件 md5 一致（启动前唯一差异 CCBStage.cpp 为 bootstrap 未 apply 的旧 decomp，主库同为 apply 后版本）；commit 将引用本 id"
+    }
   }
 ]
