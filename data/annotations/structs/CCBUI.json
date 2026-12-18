@@ -380,6 +380,20 @@
   }
  },
  "methods": {
+  "0x00517650": {
+   "name": "CreateAttackButtons",
+   "evidence_level": "A",
+   "source": "binary: 2026-12-18 batch-cbt; 体创建 UIFrameContainer(this[0x48]) 与 11 个 UIPushButton 并用 g_nSkillItemIDTable[5..15] 初始化（aUiCombatAttack_0/1），返回 char；调用点 CCBUI::Create (0x5163d0) 直接 thiscall",
+   "name_source": "体语义推导: 创建战斗攻击按钮组；调用链 CCBUI::Create -> CreateAttackButtons",
+   "name_note": "0x517650 346 字节 thiscall(char)，返回 1/0；体 new UIFrameContainer(0x98) 存 this+0x48，按钮 CreateFromTemplate(aUiCombatAttack_0/1)，遍历 g_nSkillItemIDTable[5..15]；属 CCBUI（字段偏移 0x48/0x4c.. 落在 CCBUI size 2632 内，调用点 ecx=CCBUI this）。",
+   "sig_model": {
+     "return": "char",
+     "cc": "thiscall",
+     "params": [],
+     "varargs": false,
+     "pending": false
+   }
+ },
   "0x0043d7a0": {
    "adjudication": "rejected",
    "evidence_level": "chain_unified",
