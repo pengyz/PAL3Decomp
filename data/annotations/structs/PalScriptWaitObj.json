@@ -45,10 +45,16 @@
    "source": "A裁定2026-11-27 #53 槽位契约(同址Role链)",
    "evidence_level": "A",
    "name_note": "槽链同址语义名 UpdateFrame; PSWO 声明为虚槽, 实现由派生/折叠载体提供",
+   "sig_note": "ev_0328: 二进制 c2 04 00 ret4 + 直调点 0x4a682f push edi/mov ecx,esi/call 0x4af760; 0x4a682f 循环游标 16B stride 指针实参; 原0参签名漏栈参",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
-    "params": [],
+    "params": [
+     {
+      "name": null,
+      "type": "void *"
+     }
+    ],
     "varargs": false,
     "pending": false
    }

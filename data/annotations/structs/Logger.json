@@ -102,12 +102,20 @@
      {
       "type": "char *",
       "name": "msg"
+     },
+     {
+      "type": "char *",
+      "name": "file"
+     },
+     {
+      "type": "int",
+      "name": "line"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(FormatException): int(char *,char *); 原注解无"
+   "sig_note": "ev_0365: 二进制读取 [esp+4]/[esp+8]/[esp+0xc] 三栈参，push A,C,B + format 0x608970 + this+0x400 调 0x5542fe，ret12；直调 0x401d09 等 push 3栈参；补 file char* 与 line int 两参。"
   },
   "0x0053cc70": {
    "name": "Write",

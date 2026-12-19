@@ -263,16 +263,11 @@
    "sig_model": {
     "return": "int *",
     "cc": "thiscall",
-    "params": [
-     {
-      "type": "int *",
-      "name": "p_DWORD"
-     }
-    ],
+    "params": [],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(CountActiveParticles): int(int *,int *); 原注解无",
+   "sig_note": "ev_0348: 二进制 ret0 + 直调 0x52918e mov ecx,ebx; call 无 push；body 只用 this+0x7bc；删除 p_DWORD 参数（branch jl/jb 仍为 signed 类型差异）。",
    "name_note": " | cc修复20261120(batch2): fastcall→thiscall (A1案: 序言全程ECX=this基址([ecx+0x7BC]扫描循环)零EDX/栈参读取, thiscall直证; params原样保留(不新增断言))"
   },
   "0x004b5570": {

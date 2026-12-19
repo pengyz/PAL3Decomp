@@ -213,13 +213,17 @@
      {
       "name": "nItemIndex",
       "type": "int"
+     },
+     {
+      "type": "int",
+      "name": "nValue"
      }
     ],
     "pending": false,
     "return": "int",
     "varargs": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetSelection): int(int,int); 原注解无",
+   "sig_note": "ev_0363: 二进制 mov eax,[esp+4]; ... mov eax,[esp+0xc]; ... ret8 (c20800)；直调 0x45bd3c 等 push 两栈参；补第2个 int 参数 nValue。",
    "source": "| 签名缺参批量 2026-10-06：ret 8/4=2 参 vs 签名 1——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）"
   },
   "0x00459f30": {

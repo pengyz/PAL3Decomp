@@ -3423,16 +3423,11 @@
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "a2"
-     }
-    ],
+    "params": [],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetDefaultSpeed"
+   "sig_note": "ev_0354: 二进制 fld[0x56f3bc];fadd st0,st0;fstp[0xde71f8];ret0；无直调；0栈参，删 a2 参数（12+12 常量折叠是缺全局0x56f3bc标注另修）。"
   },
   "0x004b7490": {
    "name": "SetDefaultRange",
@@ -3441,16 +3436,11 @@
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "a2"
-     }
-    ],
+    "params": [],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetDefaultRange"
+   "sig_note": "ev_0355: 二进制 fld[0x56f400];fadd st0,st0;fstp[0xde7480];ret0；无直调；删除 a2 参数。"
   },
   "0x0041f2d0": {
    "name": "SortAnimData",
@@ -3513,16 +3503,11 @@
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "a2"
-     }
-    ],
+    "params": [],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(Method_D390): i"
+   "sig_note": "ev_0356: 二进制 fld[0x570a20];fadd st0,st0;fstp[0x17b41e0];ret0；无直调；删除 a2 参数。"
   },
   "0x004083d0": {
    "name": "~Actor",

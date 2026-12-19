@@ -1012,6 +1012,53 @@ def analyze_item(item, unit, va_methods, func_map, class_info, globals_map, max_
     }
 
 
+def _group_member(it):
+    """Compact per-member evidence carried by noisy grouping output."""
+    return {
+        'va': it.get('va'),
+        'file': it.get('file'),
+        'symbol': it.get('symbol'),
+        'name': it.get('name'),
+        'n_diff': it.get('n_diff'),
+        'first_diff': it.get('first_diff'),
+        'first_diff_offset': it.get('first_diff_offset'),
+        'first_diff_category': it.get('first_diff_category'),
+        'first_diff_categories': it.get('first_diff_categories'),
+        'primary_category': it.get('primary_category'),
+        'categories': it.get('categories'),
+        'abi': it.get('abi'),
+        'first_diff_evidence': it.get('first_diff_evidence'),
+        'evidence': it.get('evidence'),
+    }
+
+
+def group_noisy_items(items):
+    """Group noisy structural items by primary and first-diff category.
+
+    The grouping is read-only and keeps per-member binary attribution evidence
+    so a batch can be selected without re-reading the raw detail JSON.
+    """
+    by_primary = collections.defaultdict(list)
+    by_first = collections.defaultdict(list)
+    for it in items:
+        if it.get('candidate_tier') != 'noisy':
+            continue
+        member = _group_member(it)
+        by_primary[it.get('primary_category') or 'other'].append(member)
+        by_first[it.get('first_diff_category') or 'other'].append(member)
+    def _pack(groups):
+        packed = {}
+        for key in sorted(groups):
+            members = groups[key]
+            members.sort(key=lambda x: (x.get('n_diff') or 0, x.get('va') or '', x.get('name') or ''))
+            packed[key] = {'count': len(members), 'members': members}
+        return packed
+    return {
+        'by_primary_category': _pack(by_primary),
+        'by_first_diff_category': _pack(by_first),
+    }
+
+
 def analyze(detail_path, structs_dir, functions_path, globals_path, literal_pool_path, ida_structs_path,
             max_insn=20000, max_candidate_diff=32):
     d = _load_json(detail_path, None)
@@ -1077,6 +1124,7 @@ def analyze(detail_path, structs_dir, functions_path, globals_path, literal_pool
                                    for x in v] for k, v in sorted(by_category.items())},
         'noisy_candidate_total': len(noisy_items),
         'noisy_candidate_by_category': {k: len(v) for k, v in sorted(noisy_bucket.items())},
+        'noisy_groups': group_noisy_items(noisy_items),
         'noisy_structural_candidates': [x['va'] for x in noisy_items],
         'items': items,
     }
@@ -1097,6 +1145,13 @@ def print_summary(out):
     print('\nclean candidate by structural category:')
     for c, n in sorted(out.get('candidate_by_category', {}).items()):
         print('  %-20s %d' % (c, n))
+    noisy_groups = out.get('noisy_groups') or {}
+    print('\nnoisy structural groups (primary category):')
+    for c, g in (noisy_groups.get('by_primary_category') or {}).items():
+        print('  %-20s %d' % (c, g.get('count', 0)))
+    print('\nnoisy structural groups (first-diff category):')
+    for c, g in (noisy_groups.get('by_first_diff_category') or {}).items():
+        print('  %-20s %d' % (c, g.get('count', 0)))
     print('\ntop clean candidates:')
     cands = [x for x in out.get('items', []) if x.get('candidate_tier') == 'clean']
     cands.sort(key=lambda x: (x.get('n_diff', 0), x.get('va') or ''))

@@ -2445,16 +2445,11 @@
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
-    "params": [
-     {
-      "type": "void *",
-      "name": "thisa"
-     }
-    ],
+    "params": [],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(GetData): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
+   "sig_note": "ev_0359: 二进制 mov eax,[ecx+0x1490]; add ecx,0x8bc; push eax; call 0x523090; ret0；直调 0x521047 无 push；删除 thisa 参数。"
   },
   "0x00459f80": {
    "name": "IsStateFlagSet",
@@ -2762,16 +2757,11 @@
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "index"
-     }
-    ],
+    "params": [],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(GetStatus): int(int,int); 原注解无"
+   "sig_note": "ev_0353: 二进制 ret0 (c3)，直调 0x5033ca 等无 push；body 为 fld[esi+0x170];fmul[0x56a610];cmp eax,1;fsub[0x56aa3c] float 计算；删除 index 参数。"
   },
   "0x0050a560": {
    "name": "GetWorldPos",
@@ -3963,10 +3953,16 @@
    "name": "UpdateWeaponSlots",
    "evidence_level": "unverified",
    "name_source": "从 functions.json 迁移 2026-10-31 双副本清理",
+   "sig_note": "ev_0360: 二进制 mov eax,[esp+4]; mov [ecx+0x1f4c],eax; ret4；直调 0x5234eb push edx；补1个 int 参数 nValue。",
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
-    "params": [],
+    "params": [
+     {
+      "type": "int",
+      "name": "nValue"
+     }
+    ],
     "varargs": false,
     "pending": false
    }
@@ -3975,10 +3971,16 @@
    "name": "SetWeaponSlotA",
    "evidence_level": "unverified",
    "name_source": "从 functions.json 迁移 2026-10-31 双副本清理",
+   "sig_note": "ev_0361: 二进制 mov eax,[esp+4]; mov [ecx+0x1f50],eax; ret4；直调 0x5234d9 push ecx；补1个 int 参数 nValue。",
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
-    "params": [],
+    "params": [
+     {
+      "type": "int",
+      "name": "nValue"
+     }
+    ],
     "varargs": false,
     "pending": false
    }
@@ -3987,10 +3989,16 @@
    "name": "SetWeaponSlotB",
    "evidence_level": "unverified",
    "name_source": "从 functions.json 迁移 2026-10-31 双副本清理",
+   "sig_note": "ev_0362: 二进制 mov eax,[esp+4]; mov [ecx+0x1f54],eax; ret4；直调 0x5234c7 push eax；补1个 int 参数 nValue。",
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
-    "params": [],
+    "params": [
+     {
+      "type": "int",
+      "name": "nValue"
+     }
+    ],
     "varargs": false,
     "pending": false
    }

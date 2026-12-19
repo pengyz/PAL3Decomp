@@ -2384,7 +2384,9 @@ def _fix_stale_pointer_lvar(code):
         if len(assigns) != 1:
             continue
         rhs = assigns[0].group(1)
-        if '.dword[' not in rhs:
+        # [#408] 右值也可能是显式整数视图/移位表达式（如
+        # `*(_DWORD *)&arr[idx] << 8`），不只是 `.dword[`；两种都不是指针值。
+        if '.dword[' not in rhs and '*(_DWORD *)' not in rhs and '*(DWORD *)' not in rhs:
             continue
         body_wo = code.replace(decls[0].group(0), '').replace(assigns[0].group(0), '')
         if re.search(r'(?<![\w.>])\*\s*%s\b|\b%s\s*->|&\s*%s\b' % (

@@ -215,17 +215,12 @@
       "name_source": "IDA语义分析 2026-10-31 批3-6",
       "sig_model": {
         "cc": "thiscall",
-        "params": [
-          {
-            "name": "a2",
-            "type": "int"
-          }
-        ],
+        "params": [],
         "pending": false,
         "return": "void",
         "varargs": false
       },
-      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(OnEvent): int(v"
+      "sig_note": "ev_0349: 二进制 8b41f0c3 = mov eax,[ecx-0x10]; ret0；虚函数无直调；删除 a2 参数（返回/归属建模另记）。"
     },
     "0x00450440": {
       "evidence_level": "unverified",

@@ -17,20 +17,11 @@
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
-    "params": [
-     {
-      "type": "char *",
-      "name": "filename"
-     },
-     {
-      "type": "char *",
-      "name": "key"
-     }
-    ],
+    "params": [],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(ReadINIInt): int(int,char *,char *); 原注解2026-11-18 mangle硬真值定谳(HPADPAD): int(cha"
+   "sig_note": "ev_0346: 二进制 ret0 尾部 + 直调 0x4063f3/0x406843/0x406910 均无 push；this 体清零 0x104 并返回 this；旧 mangle 硬真值 int(int,char*,char*) 与二进制矛盾，删除 filename/key 两参。"
   },
   "0x0042fdc0": {
    "name": "FormatSectionPath",
