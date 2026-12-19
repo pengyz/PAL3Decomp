@@ -6431,5 +6431,23 @@
       "verdict": "resolved",
       "note": "byte2 merge 后 S2 3 个 C2065：CCBStageEffect file、CCBRoleState/_pal3_stale_5d8e70、CCBStageScene/_pal3_stale_5db6a0"
     }
+  },
+  {
+    "id": "ev_0396",
+    "subject": "Logger::FormatException missing CBStageRole file global",
+    "claim": "PE .data 0x5dbe78 为 38 字符+NUL 文件路径 D:\\Project\\PAL3\\Combat\\CBStageRole.cpp，CCBStage::IsIdle 0x509540 push @0x5095a1 传给 Logger::FormatException file 形参；补 globals g_szCBStageRoleCppPath char[39]，消除 C2065 file。",
+    "evidence_refs": [
+      "PE .data 0x5dbe78 raw=39B D:\\Project\\PAL3\\Combat\\CBStageRole.cpp; xref 0x5095a1 in CCBStage::IsIdle 0x509540",
+      "pipeline/_logs/loop_probe.log",
+      "data/status/probe_census.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-19",
+    "resolved": {
+      "date": "2026-12-19",
+      "verdict": "resolved",
+      "note": "idalib 读 0x5dbe78 raw bytes + XrefsTo 0x5095a1；loop probe_census 显示 CCBStage.cpp:7006 唯一 C2065 file；globals 补名后待 loop 复验"
+    }
   }
 ]

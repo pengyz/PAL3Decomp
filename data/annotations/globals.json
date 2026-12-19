@@ -14967,6 +14967,13 @@
   "source": "binary A: PE .data 0x5dbc54 字节直读 41B + CCBStageEffect ctor 0x508e30/dtor 0x508f30 push @0x508e85/0x508f85; Logger::FormatException @0x53cef0",
   "type": "char[41]"
  },
+ "0x005dbe78": {
+  "evidence_level": "A",
+  "name": "g_szCBStageRoleCppPath",
+  "name_note": "PE .data 0x5DBE78 字节直读 38 字符 + NUL：D:\\Project\\PAL3\\Combat\\CBStageRole.cpp；CCBStage::IsIdle 内 Logger::FormatException 的 file 实参，push @0x5095a1",
+  "source": "binary A: PE .data 0x5dbe78 字节直读 39B + CCBStage::IsIdle 0x509540 push @0x5095a1; Logger::FormatException @0x53cef0",
+  "type": "char[39]"
+ },
  "0x005dbc80": {
   "category": "data",
   "name": "aCbdataEfflinke",
