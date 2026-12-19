@@ -15718,5 +15718,13 @@
   "name_note": "PE .data 0x005bc6fc 字节直读 34 字节 + NUL：D:\\Project\\PAL3\\Fight\\LoadData.cpp；PAL_GDB::PAL_GDB 0x478e00 内 Logger::FormatException(..., file, 38) 的 file 实参（IDA 名字 aDProjectPal3Fi char[35]）。",
   "source": "byte2 修复 PAL_GDB.cpp:213 'file' undeclared：Logger::FormatException 3 参 sig 暴露 0x5bc6fc 全局 file 未标注；A 级 PE .data 字节直读 + 0x478e00 decomp 引用。",
   "type": "char[35]"
+ },
+ "0x005d454c": {
+  "category": "string_literal",
+  "evidence_level": "A",
+  "name": "g_szRenderTargetCppPath",
+  "name_note": "PE .data 0x005d454c 字节直读 39 字节 + NUL：D:\\Project\\PAL3\\effect\\RenderTarget.cpp；RenderTarget::LockBackBuffer 0x4bdb80 内 Logger::FormatException(..., file, 39) 的 file 实参（二进制 0x4bdb80 区 push 0x5d454c；IDA literal_pool aDProjectPal3Ef char[40]）。",
+  "source": "byte2 修复 RenderTaget.cpp:2218 'file' undeclared：Logger::FormatException 3 参 sig 暴露 0x5d454c 全局 file 未标注；A 级 PE .data 字节直读 + 0x4bdb80 二进制 push 引用。",
+  "type": "char[40]"
  }
 }
