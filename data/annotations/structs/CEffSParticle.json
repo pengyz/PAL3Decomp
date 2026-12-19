@@ -267,22 +267,27 @@
    "source": " | [W2 返回型标准化 2026-11-25] signed __int32→int (VC6: signed __int32=int 同型但拼写不一致触发 C2556/C2371 重定义)"
   },
   "0x004d5860": {
-   "name": "CreateTask",
-   "evidence_level": "unverified",
+   "name": "~CEffSParticle",
+   "evidence_level": "A",
    "sig_model": {
     "return": "char *",
     "cc": "thiscall",
     "params": [
      {
-      "type": "char",
-      "name": "p"
+      "type": "int",
+      "name": null
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(CreateTask): int(char *,char); 原注解无",
-   "name_note": " | 债清偿定谳20261121(真债批): 体=this-12调整+尾调CEffSParticle_0=adjustor thunk(CEff族-12嵌入模式), 编译器产物→decl_only"
+   "flags": [
+    "dtor",
+    "deleting"
+   ],
+   "role": "adjustor_thunk",
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(CreateTask): int(char *,char); 原注解无 | [2026-12-19] 目标 0x4d4f00 为 deleting dtor（三段式体形），参数按 deleting ABI 归 int。",
+   "name_note": "delete 虚析构 adjustor thunk：`4d5860: 83 e9 0c (sub ecx,0xc); e9 98 f6 ff ff jmp 0x4d4f00`；目标 0x4d4f00=CEffSParticle deleting dtor（约 CEffCylinder 0x4c5810 先例），非 CreateTask；编译器产物不单独声明。"
   },
   "0x004d58d0": {
    "name": "GetEditorTaskDescription_58d0",
