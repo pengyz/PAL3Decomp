@@ -1,4 +1,4 @@
-S1 headers: 740/761 ok  (241s)
+S1 headers: 741/762 ok  (242s)
   FAIL pal3/src/Misc/DICOLORSET.h               C2371: 'DICOLORSET' : redefinition; different basic types
   FAIL pal3/src/Misc/DIDEVCAPS.h                C2011: 'DIDEVCAPS' : 'struct' type redefinition
   FAIL pal3/src/Misc/DIDEVICEINSTANCEA.h        C2011: 'DIDEVICEINSTANCEA' : 'struct' type redefinition
@@ -20,20 +20,19 @@ S1 headers: 740/761 ok  (241s)
   FAIL pal3/src/Misc/lconv.h                    C2011: 'lconv' : 'struct' type redefinition
   FAIL pal3/src/Misc/tagEffClass.h              C2440: '=' : cannot convert from 'int' to 'char [4]'
   FAIL pal3/src/Misc/unchar.h                   C2371: 'unchar' : redefinition; different basic types
-S2 cpp: 248/248 ok | own-fail 0 | imported-only 0  (91s)
+S2 cpp: 249/249 ok | own-fail 0 | imported-only 0  (91s)
 Top root-cause headers (files blocked):
 report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
-[#772] match_objs LRU 删除 50df76c2ec0cdc55
-[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/5f3c9a0c616fcb76/manifest.json (988 units)
-S2-passing units to link: 248
-compiled 248/248 objs (0 skipped)
-linking 248 objs ...
+[#772] match_objs LRU 删除 6d202fa3e69b65b4
+[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/b5299c337bfae60e/manifest.json (990 units)
+S2-passing units to link: 249
+compiled 249/249 objs (0 skipped)
+linking 249 objs ...
 
 === link census ===
-linker errors by code: {'LNK2005': 3, 'LNK2001': 2, 'LNK1120': 1}
-unresolved external symbols: 2 (referenced by 2 sites)
+linker errors by code: {'LNK2005': 3, 'LNK2001': 1, 'LNK1120': 1}
+unresolved external symbols: 1 (referenced by 1 sites)
     1x  ?sub_53F570@@YAHZZ
-    1x  ?ProcessNearby@SceneObj@@QAEXPAK@Z
 duplicate definitions: 0 symbols
 import-lib overrides (gbengine.dll, not ODR): 3 symbols
   [lib] ??1gbLightObj@@UAE@XZ
@@ -44,12 +43,12 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
 ================================================================================
 编译回归检测报告
 ================================================================================
-基线: 20261220_040750
-基线时间: 2026-12-20T04:07:50.156119
-检测时间: 2026-12-20T04:15:01.831459
+基线: 20261220_060507
+基线时间: 2026-12-20T06:05:07.667981
+检测时间: 2026-12-20T06:12:20.059091
 
 📊 摘要:
-  总文件数: 1009
+  总文件数: 1011
   新失败: 0
   新错误(真新增 (code,msg)): 0
   已修复: 0
@@ -57,18 +56,17 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
   持续失败: 21
 
 ✅ 未检测到回归。
-✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261220_041501.json
-   总文件数: 1009
-   成功: 988
+✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261220_061220.json
+   总文件数: 1011
+   成功: 990
    失败: 21
 
 [Link] link-layer probe (LNK census, ratchet gate)...
 
 [Link] unresolved 五桶分类 (tools/link_unresolved_classify.py)...
-[Link] buckets: crt_boundary 0 | unit_not_linked 0 | declared_undefined 2 | signature_mismatch 0 | engine_sdk_boundary 0 = 2
+[Link] buckets: crt_boundary 0 | unit_not_linked 0 | declared_undefined 1 | signature_mismatch 0 | engine_sdk_boundary 0 = 1
 [Link] 真缺口（声明未定义）前 10 条：
         -        sub_53F570  (refs=1)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
-        SceneObj ProcessNearby  (refs=1)  注解有条目、生成/链接无定义（codegen 漏发或声明未定义）
 
 [Regression] diff vs latest baseline:
 

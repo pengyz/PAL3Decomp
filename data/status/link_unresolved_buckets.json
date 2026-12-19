@@ -2,18 +2,18 @@
   "meta": {
     "census": {
       "census_source": "/home/peng/workspace/PAL3Decomp/data/status/link_census.json",
-      "generated_at": "2026-12-20T04:14:58",
-      "unique": 2
+      "generated_at": "2026-12-20T06:12:17",
+      "unique": 1
     },
-    "total": 2,
+    "total": 1,
     "counts": {
       "crt_boundary": 0,
       "unit_not_linked": 0,
-      "declared_undefined": 2,
+      "declared_undefined": 1,
       "signature_mismatch": 0,
       "engine_sdk_boundary": 0
     },
-    "sum": 2,
+    "sum": 1,
     "rule": "one symbol -> one bucket; precedence CRT > __imp_ > gb > def/status > no-def"
   },
   "buckets": {
@@ -32,33 +32,6 @@
         "reason": "无定义",
         "evidence_file_line": "data/status/link_census.json:12",
         "source_ref": "pal3/src/Render/TextureLib.cpp:15"
-      },
-      {
-        "symbol": "?ProcessNearby@SceneObj@@QAEXPAK@Z",
-        "raw_symbol": "?ProcessNearby@SceneObj@@QAEXPAK@Z",
-        "class": "SceneObj",
-        "method": "ProcessNearby",
-        "ref_sites": 1,
-        "census_ref": "link_census:15",
-        "annotation_ref": "data/annotations/structs/SceneObj.json:654",
-        "sig_model": {
-          "cc": "thiscall",
-          "params": [
-            {
-              "name": null,
-              "type": "_DWORD *"
-            }
-          ],
-          "pending": false,
-          "return": "void",
-          "varargs": false
-        },
-        "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
-        "suggestion": "注解有条目、生成/链接无定义（codegen 漏发或声明未定义）",
-        "bucket": "declared_undefined",
-        "reason": "无定义",
-        "evidence_file_line": "data/annotations/structs/SceneObj.json:654",
-        "source_ref": "pal3/src/Render/TextureLib.cpp:441"
       }
     ],
     "signature_mismatch": [],

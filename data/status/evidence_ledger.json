@@ -5750,9 +5750,13 @@
       "binary objdump 0x53f4f0 c7 01 58 0a 57 00 c3 90"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "link-fixes commit 3e586613c; worktree loop9 S2 249/249 errors0 L1 633 link1 (remaining sub_53F570); TextureLibBase pure-virtual base + TextureLib vtable/0x214 field modeled"
+    }
   },
   {
     "id": "ev_0346",
@@ -6903,6 +6907,140 @@
       "binary objdump 0x53f5e0 call 0x53f4f0",
       "data/annotations/structs/TextureLibBase.json:1",
       "pipeline/gen/stages/emit_headers.py:3807"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "link-fixes commit 3e586613c; worktree loop9 S2 249/249 errors0 L1 633 link1 (remaining sub_53F570); TextureLibBase pure-virtual base + TextureLib vtable/0x214 field modeled"
+    }
+  },
+  {
+    "id": "ev_0421",
+    "subject": "CCBAI::GetTargetRole 0x0040cfe0 签名缺第2栈参",
+    "claim": "原函数 ret 8（2 栈参）、body 以 [esp+8] 为索引 v4；二进制 36 个直接调用点（如 0x48cd63 push ebp; push ecx; call 0x40cfe0）均压 2 个栈实参；当前 sig_model 只有 pOut 一参 ⇒ 补 int nIndex 第二参",
+    "evidence_refs": [
+      "original/PAL3.exe:0x0040cfe0 bytes 8b4424088b4904568d04408d14818b4424088bc88b3289318b72048971045e8b5208895108c20800",
+      "asm/pal3/decomp/CCBAI_GetTargetRolevoid_0040cfe0.json (local_vars pOut stack_offset8, v4 int stack_offset12; decomp body uses v4)",
+      "pal3/src/Combat/CCBAI.cpp:24-36",
+      "data/status/s4_diff_detail.json 0x0040cfe0 orig_ret8 ours_ret4 n_diff33",
+      "original/PAL3.exe direct calls 0x48cd63,0x48d21b,0x4e25d9,0x4f2276,0x4f4bc0,0x4f5a21 (36 total; sampled push-count=2)"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "commit bf03edd46b9b0278497d363ecd949af8808193f4; worktree loop8 /tmp/byte_match_loop8.log: S2 248/248 errors0 L1 629 (unchanged; ABI-only fix), matched 3683/4170; check PASS. CCBAI::GetTargetRole"
+    }
+  },
+  {
+    "id": "ev_0422",
+    "subject": "ScreenEffect::CopyParams 0x004be830 签名缺第2栈参",
+    "claim": "原函数 ret 8（2 栈参）、body 以 [esp+8] 指针 v3 做 *v3 读写；直接调用点（0x41b004 push eax; push edi; call 0x4be830 等）压 2 个栈实参；当前 sig_model 只有 pParams 一参 ⇒ 补 int *pSrc",
+    "evidence_refs": [
+      "original/PAL3.exe:0x004be830 bytes 8bc18b4c24088b1189108b1181c20010000089480c8950048b542404895008c20800",
+      "asm/pal3/decomp/ScreenEffect_CopyParamsint_004be830.json (v3 _DWORD* stack_offset8, body derefs *v3)",
+      "pal3/src/Effect/ScreenEffect.cpp:19-28",
+      "data/status/s4_diff_detail.json 0x004be830 orig_ret8 ours_ret4 n_diff30",
+      "original/PAL3.exe direct calls 0x41b004,0x41b05f,0x4be33c,0x4be397 (10 total; sampled push-count=2)"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "commit bf03edd46b9b0278497d363ecd949af8808193f4; worktree loop8 /tmp/byte_match_loop8.log: S2 248/248 errors0 L1 629 (unchanged; ABI-only fix), matched 3683/4170; check PASS. ScreenEffect::CopyParams"
+    }
+  },
+  {
+    "id": "ev_0423",
+    "subject": "CCBRoleState::FindSlotByHP 0x004fa4e0 多余第2栈参",
+    "claim": "原函数 ret 4（1 栈参）、只读 [esp+4] nVal；唯一直接调用 0x4fabd1 只 push 1 个实参；当前 sig_model 多出未使用的 unsigned int dwVal ⇒ 删除第二参",
+    "evidence_refs": [
+      "original/PAL3.exe:0x004fa4e0 bytes 8b54240433c081c1d04e00003911770e4083c10483f8647cf3b864000000c20400",
+      "asm/pal3/decomp/CCBRoleState_FindSlotByHPuint_uint_004fa4e0.json (dwVal unused; body only nVal)",
+      "pal3/src/Combat/CCBRoleState.cpp:11588-11600",
+      "data/status/s4_diff_detail.json 0x004fa4e0 orig_ret4 ours_ret8 n_diff29",
+      "original/PAL3.exe direct call 0x4fabd1: push ecx; mov ecx,esi; call 0x4fa4e0 (1 stack arg)"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "commit bf03edd46b9b0278497d363ecd949af8808193f4; worktree loop8 /tmp/byte_match_loop8.log: S2 248/248 errors0 L1 629 (unchanged; ABI-only fix), matched 3683/4170; check PASS. CCBRoleState::FindSlotByHP"
+    }
+  },
+  {
+    "id": "ev_0424",
+    "subject": "CCBStage::GetTaskState 0x004fcc10 两个未使用栈参",
+    "claim": "原函数 ret 4（1 栈参）、body 只用 nIndex；唯一直接调用 0x4fcae2 只 push 1 个实参；当前 sig_model 多出未使用的 bool *bFinished, unsigned int *dwReturn ⇒ 删除",
+    "evidence_refs": [
+      "original/PAL3.exe:0x004fcc10 tail ret 4; direct call 0x4fcae2: push ebx; mov ecx,esi; call 0x4fcc10",
+      "asm/pal3/decomp/CCBStage_GetTaskStateint_bool_uint_004fcc10.json (body uses nIndex only; bFinished/dwReturn unused)",
+      "pal3/src/Combat/CCBStage.cpp:2215-2232",
+      "data/status/s4_diff_detail.json 0x004fcc10 orig_ret4 ours_ret12 n_diff35"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "commit bf03edd46b9b0278497d363ecd949af8808193f4; worktree loop8 /tmp/byte_match_loop8.log: S2 248/248 errors0 L1 629 (unchanged; ABI-only fix), matched 3683/4170; check PASS. CCBStage::GetTaskState"
+    }
+  },
+  {
+    "id": "ev_0425",
+    "subject": "globals 0x005d54f8 aQuad 类型 char[] 缺尺寸导致 IDB 不建 item/改名失败",
+    "claim": "0x5d54f8 PE .data 字节 71 75 61 64 00 = \"quad\\0\"（char[5]）；注解 type=char[]（无尺寸）使 apply [6b2] 不匹配 _arr_re、不删建 item；IDB 中地址仍为非 head/旧名 pSrc，[6b3] set_name 失败 ⇒ decomp 引用 pSrc 而 aQuad 未声明（loop7 CEffMgr.cpp:897 / CCBStageCam.cpp:1883 C2065）。改为 char[5] 后可与 aParticle 同路径重建 item 并改名",
+    "evidence_refs": [
+      "original/PAL3.exe .data 0x005d54f8 字节 71 75 61 64 00 = quad\\0",
+      "original/PAL3.exe 0x004cded0 InitEffClass 0x4cded7 push 0x5d5500, 0x4cdee5 push 0x5d54f8",
+      "data/annotations/globals.json 0x005d54f8 aQuad type char[]",
+      "data/status/probe_census.json loop7 s2 fail CEffMgr.cpp:897 / CCBStageCam.cpp:1883 pSrc undeclared",
+      "asm/pal3/decomp/CEffMgr_InitEffClassvoid_004cded0.json uses pSrc for 2nd string arg"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "commit bf03edd46b9b0278497d363ecd949af8808193f4; worktree loop8 /tmp/byte_match_loop8.log: S2 248/248 errors0 L1 629 (unchanged; ABI-only fix), matched 3683/4170; check PASS. aQuad char[5]"
+    }
+  },
+  {
+    "id": "ev_0426",
+    "subject": "TextureLib m_bConfigLoaded (0x214)",
+    "claim": "TextureLib has a trailing unsigned-char field at offset 0x214: ctor 0x53f590 clears BYTE [esi+0x214] at 0x53f5a6; function 0x53f960 (annotation ParticleEffect::LoadFromFile, body calls TextureLib::ParseConfigFile/AddEntryFromConfig/m_pTexture) sets BYTE [edi+0x214]=1 at 0x53fb42/0x53fcbb after non-zero config parse; no other TextureLib function accesses +0x214. Binary size is 0x218 (536), not 532.",
+    "evidence_refs": [
+      "objdump PAL3.exe 0x53f5a6,0x53fb42,0x53fcbb; asm/pal3/decomp/ParticleEffect_LoadFromFilechar_0053f960.json; data/annotations/structs/TextureLib.json known_members 0x214"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "link-fixes commit 3e586613c; worktree loop9 S2 249/249 errors0 L1 633 link1 (remaining sub_53F570); TextureLibBase pure-virtual base + TextureLib vtable/0x214 field modeled"
+    }
+  },
+  {
+    "id": "ev_0427",
+    "subject": "0x53F960 owner and name TextureLib::LoadFromFile",
+    "claim": "0x53f960 is TextureLib::LoadFromFile, not ParticleEffect::LoadFromFile. Sole direct caller UIGameFrm::InitUIComponents 0x44f19a passes ecx=&g_textureLibData (0x1894b78) to both TextureLib::SetPath 0x53f920 (call at 0x44f18b) and 0x53f960 (call at 0x44f19a); body accesses TextureLib fields 0x210 m_pTexture and 0x214 m_bConfigLoaded (mov byte [edi+0x214],al at 0x53fb42/0x53fcbb), calls TextureLib::ParseConfigFile 0x53f610 at 0x53fa59/0x53fbcc and virtual AddEntryFromConfig via TextureLib vtable 0x570a60. PDB ParticleEffect::LoadFromFile overloads are at 0x5C2A4F/0x5C2C94 (different function).",
+    "evidence_refs": [
+      "original/PAL3.exe 0x44f18b b9 78 4b 89 01 e8 90 07 0f 00 call 0x53f920; 0x44f195 b9 78 4b 89 01 e8 c1 07 0f 00 call 0x53f960",
+      "original/PAL3.exe 0x53f960 body: text accesses [this+0x210]/[this+0x214], calls 0x53f610 at 0x53fa59/0x53fbcc; 0x53fb42 88 87 14 02 00 00 mov [edi+0x214],al",
+      "data/pdb/pdb_export.json ParticleEffect::LoadFromFile rva 0x1C2A4F/0x1C2C94 => VA 0x5C2A4F/0x5C2C94 (different address/class)",
+      "tools/ida/pal3_apply_names_and_globals.py:79 historical name 0x0053F960 TextureLib::LoadFromFile"
     ],
     "authority": "A",
     "status": "open",

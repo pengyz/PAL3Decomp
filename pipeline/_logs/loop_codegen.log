@@ -6,11 +6,11 @@
 [adjudication-required] IDB 枚举无主(注解/gbengine 均无): LIGHT_TYPE ——不渲染, 待定谳(enums.json 或 domain_exclude)
 [adjudication-required] IDB 枚举无主(注解/gbengine 均无): gbLightObj::LIGHT_TYPE ——不渲染, 待定谳(enums.json 或 domain_exclude)
 [case-collision] 大小写同盘名(注册表构建期呈报): UIEMOTE, UIEmote
-  [603] pruned dangling shims: 1 (kept 690)
+  [603] pruned dangling shims: 1 (kept 691)
 [C2011] ns-decls: 27 unique blocks, 5 byval-inc, 4 fwd-decls -> _ns_udts.h
-Generated 710 header files in /home/peng/workspace/PAL3Decomp/pal3/src
-  With annotation layout: 852
-  With methods: 249
+Generated 711 header files in /home/peng/workspace/PAL3Decomp/pal3/src
+  With annotation layout: 853
+  With methods: 250
   Enums: 48
   Template stubs: 0
   Phantom globals skipped: 69 (g_nUICameraFindNearestTargeState, g_nPAL3FullInitBuffer, dword_C10A18, dword_C10A1C, dword_C10A20, dword_C10A28, dword_C10A2C, dword_C10A30, dword_C10A38, dword_C10A3C)
@@ -37,8 +37,8 @@ Generated 710 header files in /home/peng/workspace/PAL3Decomp/pal3/src
   Scalar typedefs: 1 (type_aliases.json 显式别名唯一通道)
 Collecting functions from decomp...
 [PLAN] skip 视图=plan payload 1752 条（唯一源=decompile_plan；不再读 skip_functions.json）
-  [collect-census] 空/无名=0 sub_=33 | dtor形: 发射=116 拒发(意图)=47 拒发(无身份)=1
-  Classes with methods: 245
+  [collect-census] 空/无名=0 sub_=33 | dtor形: 发射=117 拒发(意图)=47 拒发(无身份)=1
+  Classes with methods: 246
   Free functions: 244
   [fold-carrier] 折叠载体自由符号: CEffObj→DestroyEffect
 [PLAN] skip 视图=plan payload 1752 条（唯一源=decompile_plan；不再读 skip_functions.json）
@@ -51,13 +51,13 @@ Collecting functions from decomp...
 [L-VAR] WARN: 0x0052aab0 覆盖 v5 但函数体内无声明行（参数变量？）
 [PLAN] skip 视图=plan payload 1752 条（唯一源=decompile_plan；不再读 skip_functions.json）
 
-Generated 246 .cpp files (3676 functions) in /home/peng/workspace/PAL3Decomp/pal3/src
+Generated 247 .cpp files (3677 functions) in /home/peng/workspace/PAL3Decomp/pal3/src
   Combat/: 25 files
   Data/: 1 files
   Effect/: 18 files
   GameBase/: 7 files
   MiniGame/: 2 files
-  Misc/: 158 files
+  Misc/: 159 files
   Render/: 4 files
   Role/: 6 files
   Scene/: 5 files
@@ -65,20 +65,20 @@ Generated 246 .cpp files (3676 functions) in /home/peng/workspace/PAL3Decomp/pal
   UI/: 16 files
 [recover_extern_decls] 回收 5 条裸函数声明
 [varargs] free_functions.h 行级补 ... 1 条
-S2 cpp: 248/248 ok | own-fail 0 | imported-only 0  (91s)
+S2 cpp: 249/249 ok | own-fail 0 | imported-only 0  (93s)
 Top root-cause headers (files blocked):
 report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
-[#772] match_objs LRU 删除 36f81c150250f16d
-[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/730d35366414776e/manifest.json (248 units)
+[#772] match_objs LRU 删除 5f3c9a0c616fcb76
+[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/f47040e836885f47/manifest.json (249 units)
 ================================================================================
 编译回归检测报告
 ================================================================================
-基线: 20261220_034952
-基线时间: 2026-12-20T03:49:52.277567
-检测时间: 2026-12-20T04:07:50.130785
+基线: 20261220_053903
+基线时间: 2026-12-20T05:39:03.474791
+检测时间: 2026-12-20T06:05:07.640057
 
 📊 摘要:
-  总文件数: 1009
+  总文件数: 1010
   新失败: 0
   新错误(真新增 (code,msg)): 0
   已修复: 0
@@ -86,29 +86,29 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
   持续失败: 21
 
 ✅ 未检测到回归。
-✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261220_040750.json
-   总文件数: 1009
-   成功: 988
+✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261220_060507.json
+   总文件数: 1010
+   成功: 989
    失败: 21
 
 [Regression] diff vs latest baseline:
 
 [Baseline] refreshing latest baseline...
   Fingerprinting probe census...
-  Snapshot saved: 20261220_040750
-    S2 248/248, errors=0, pass=248/248
-  Pruned old snapshot: 20261218_171834
+  Snapshot saved: 20261220_060507
+    S2 249/249, errors=0, pass=249/249
+  Pruned old snapshot: 20261218_194452
 
 [codegen-invariant] OK（无新增不变量破坏）
 Compile Regression Report
 ==================================================
 Baseline: 2026-12-17T14:13:55.640929
 Baseline S2: 232/232
-Current S2: 248/248
+Current S2: 249/249
 
 ✅ No regressions detected
 
-🎉 IMPROVEMENTS (16 files):
+🎉 IMPROVEMENTS (17 files):
   + pal3/src/Combat/CCCTData.cpp
   + pal3/src/Misc/BillBoardFace.cpp
   + pal3/src/Misc/CTaskTpl_tagEffTaskParam_CEffCylinder.cpp
@@ -119,6 +119,7 @@ Current S2: 248/248
   + pal3/src/Misc/FightItem.cpp
   + pal3/src/Misc/OpcodeEntryState.cpp
   + pal3/src/Misc/PurgeEffect.cpp
+  + pal3/src/Misc/TextureLibBase.cpp
   + pal3/src/Misc/gbLight.cpp
   + pal3/src/Misc/sg_customshape.cpp
   + pal3/src/Misc/sg_particle.cpp
@@ -126,7 +127,7 @@ Current S2: 248/248
   + pal3/src/Misc/tagRoleSlot.cpp
   + pal3/src/Misc/util.cpp
 
-Net change: +16 files
+Net change: +17 files
 
 [Probe] Running probe s2 so compile_regression sees THIS codegen's census...
 

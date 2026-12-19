@@ -18,29 +18,29 @@
   "/Gd"
  ],
  "stats": {
-  "symbols": 4170,
-  "matched": 3683,
-  "unmatched": 757,
-  "match_L1": 629,
+  "symbols": 4173,
+  "matched": 3686,
+  "unmatched": 758,
+  "match_L1": 634,
   "match_L1_semantic": 28,
-  "partial": 2807,
+  "partial": 2803,
   "oob": 1,
   "compile_skip": 2,
   "oob_text_end": 0,
   "oob_file_end": 1,
-  "unresolved_synth": 246,
-  "reloc_total": 40071,
-  "reloc_ok": 7332,
+  "unresolved_synth": 248,
+  "reloc_total": 40069,
+  "reloc_ok": 7360,
   "reloc_mismatch": 0,
-  "reloc_unresolved": 32739,
-  "rsite_total": 40071,
-  "rsite_unaligned": 38830,
-  "l1_bytes": 25112,
-  "l1_hidden_reloc_bytes": 3508,
-  "l1_reloc_covered_bytes": 4964,
-  "rsite_ok": 364,
-  "rsite_class_ok": 802,
-  "rsite_unresolved": 42,
+  "reloc_unresolved": 32709,
+  "rsite_total": 40069,
+  "rsite_unaligned": 38817,
+  "l1_bytes": 25268,
+  "l1_hidden_reloc_bytes": 3538,
+  "l1_reloc_covered_bytes": 5008,
+  "rsite_ok": 366,
+  "rsite_class_ok": 808,
+  "rsite_unresolved": 45,
   "rsite_unresolved_samples": [
    {
     "va": "0x0051b160",
@@ -160,6 +160,20 @@
     "tgt": "0x0056f450",
     "exp": "sub_56F450",
     "sym": "??_7ScreenEffectNode@@6B@"
+   },
+   {
+    "va": "0x0053f4c0",
+    "off": 4,
+    "tgt": "0x00570a58",
+    "exp": "sub_570A58",
+    "sym": "??_7TextureLibBase@@6B@"
+   },
+   {
+    "va": "0x0053f4f0",
+    "off": 2,
+    "tgt": "0x00570a58",
+    "exp": "sub_570A58",
+    "sym": "??_7TextureLibBase@@6B@"
    },
    {
     "va": "0x0043d880",
@@ -286,6 +300,13 @@
     "tgt": "0x0056f36c",
     "exp": "sub_56F36C",
     "sym": "??_7RenderTarget3@@6B@"
+   },
+   {
+    "va": "0x0053f5e0",
+    "off": 11,
+    "tgt": "0x00570a60",
+    "exp": "sub_570A60",
+    "sym": "??_7TextureLib@@6B@"
    },
    {
     "va": "0x00420910",
@@ -604,11 +625,11 @@
  "rows": [
   {
    "file": "pal3/src/Combat/CCBAI.cpp",
-   "symbol": "?GetTargetRole@CCBAI@@QAEPAXPAX@Z",
-   "name": "CCBAI::GetTargetRole(void *)",
+   "symbol": "?GetTargetRole@CCBAI@@QAEPAXPAXH@Z",
+   "name": "CCBAI::GetTargetRole(void *,int)",
    "va": "0x0040cfe0",
    "status": "partial",
-   "match_pct": 17.5,
+   "match_pct": 20.0,
    "size": 40
   },
   {
@@ -2201,7 +2222,7 @@
    "name": "CCBRoleState::GetTargetCommand(void)",
    "va": "0x004e5110",
    "status": "partial",
-   "match_pct": 27.3,
+   "match_pct": 34.1,
    "size": 88
   },
   {
@@ -2741,7 +2762,7 @@
    "name": "CCBRoleState::CheckRoleValid(int,uint,int)",
    "va": "0x004f1fa0",
    "status": "partial",
-   "match_pct": 15.9,
+   "match_pct": 15.7,
    "size": 803
   },
   {
@@ -3146,7 +3167,7 @@
    "name": "CCBRoleState::CalcSpellDamage(int,int)",
    "va": "0x004f4b90",
    "status": "partial",
-   "match_pct": 21.9,
+   "match_pct": 27.2,
    "size": 228
   },
   {
@@ -3155,7 +3176,7 @@
    "name": "CCBRoleState::CalcSkillDamage(int,int)",
    "va": "0x004f4c80",
    "status": "partial",
-   "match_pct": 18.2,
+   "match_pct": 19.6,
    "size": 275
   },
   {
@@ -3209,7 +3230,7 @@
    "name": "CCBRoleState::ProcessSkillEffect(int)",
    "va": "0x004f5970",
    "status": "partial",
-   "match_pct": 18.0,
+   "match_pct": 16.9,
    "size": 510
   },
   {
@@ -3218,7 +3239,7 @@
    "name": "CCBRoleState::ProcessItemEffect(int)",
    "va": "0x004f5b70",
    "status": "partial",
-   "match_pct": 15.1,
+   "match_pct": 16.6,
    "size": 392
   },
   {
@@ -3245,7 +3266,7 @@
    "name": "CCBRoleState::AISelectTarget(uint,char,int)",
    "va": "0x004f61d0",
    "status": "partial",
-   "match_pct": 16.1,
+   "match_pct": 14.6,
    "size": 403
   },
   {
@@ -3272,7 +3293,7 @@
    "name": "CCBRoleState::AISelectSkillTarget(uint,int,char)",
    "va": "0x004f6860",
    "status": "partial",
-   "match_pct": 23.3,
+   "match_pct": 17.0,
    "size": 395
   },
   {
@@ -3520,8 +3541,8 @@
   },
   {
    "file": "pal3/src/Combat/CCBRoleState.cpp",
-   "symbol": "?FindSlotByHP@CCBRoleState@@QAEHII@Z",
-   "name": "CCBRoleState::FindSlotByHP(uint,uint)",
+   "symbol": "?FindSlotByHP@CCBRoleState@@QAEHI@Z",
+   "name": "CCBRoleState::FindSlotByHP(uint)",
    "va": "0x004fa4e0",
    "status": "partial",
    "match_pct": 12.1,
@@ -4357,8 +4378,8 @@
   },
   {
    "file": "pal3/src/Combat/CCBStage.cpp",
-   "symbol": "?GetTaskState@CCBStage@@QAEDHPA_NPAI@Z",
-   "name": "CCBStage::GetTaskState(int,bool *,uint *)",
+   "symbol": "?GetTaskState@CCBStage@@QAEDH@Z",
+   "name": "CCBStage::GetTaskState(int)",
    "va": "0x004fcc10",
    "status": "partial",
    "match_pct": 41.7,
@@ -8492,7 +8513,7 @@
    "name": "PAL_GDB::BuildItemArray(int)",
    "va": "0x004f6fb0",
    "status": "partial",
-   "match_pct": 57.9,
+   "match_pct": 79.3,
    "size": 145
   },
   {
@@ -10765,8 +10786,8 @@
   },
   {
    "file": "pal3/src/Effect/ScreenEffect.cpp",
-   "symbol": "?CopyParams@ScreenEffect@@QAEXPAH@Z",
-   "name": "ScreenEffect::CopyParams(int *)",
+   "symbol": "?CopyParams@ScreenEffect@@QAEXPAH0@Z",
+   "name": "ScreenEffect::CopyParams(int *,int *)",
    "va": "0x004be830",
    "status": "partial",
    "match_pct": 5.9,
@@ -10832,7 +10853,7 @@
    "name": "ScreenEffectMgr::ProcessEffect(int)",
    "va": "0x004be1a0",
    "status": "partial",
-   "match_pct": 14.9,
+   "match_pct": 14.7,
    "size": 686
   },
   {
@@ -12677,7 +12698,7 @@
    "name": "CCBUICtrl::PopulateCommandList(void)",
    "va": "0x004e4a80",
    "status": "partial",
-   "match_pct": 48.4,
+   "match_pct": 48.8,
    "size": 711
   },
   {
@@ -12695,7 +12716,7 @@
    "name": "CCBUICtrl::ShowCommandDetails(void)",
    "va": "0x004e4d70",
    "status": "partial",
-   "match_pct": 50.9,
+   "match_pct": 55.7,
    "size": 393
   },
   {
@@ -12713,7 +12734,7 @@
    "name": "CCBUICtrl::ShowSkillDetails(void)",
    "va": "0x004e5170",
    "status": "partial",
-   "match_pct": 47.7,
+   "match_pct": 52.3,
    "size": 386
   },
   {
@@ -15413,7 +15434,7 @@
    "name": "ParticleEffect::LoadFromFile(char *)",
    "va": "0x0053f960",
    "status": "partial",
-   "match_pct": 24.8,
+   "match_pct": 22.9,
    "size": 901
   },
   {
@@ -17574,6 +17595,33 @@
    "status": "partial",
    "match_pct": 76.3,
    "size": 245
+  },
+  {
+   "file": "pal3/src/Misc/TextureLibBase.cpp",
+   "symbol": "??0TextureLibBase@@QAE@XZ",
+   "name": "TextureLibBase::TextureLibBase(void)",
+   "va": "0x0053f4c0",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 9
+  },
+  {
+   "file": "pal3/src/Misc/TextureLibBase.cpp",
+   "symbol": "??_GTextureLibBase@@UAEPAXI@Z",
+   "name": "TextureLibBase::_sdtor_20",
+   "va": "0x0053f4d0",
+   "status": "partial",
+   "match_pct": 26.7,
+   "size": 30
+  },
+  {
+   "file": "pal3/src/Misc/TextureLibBase.cpp",
+   "symbol": "??1TextureLibBase@@UAE@XZ",
+   "name": "TextureLibBase::~TextureLibBase(void)",
+   "va": "0x0053f4f0",
+   "status": "match_L1",
+   "match_pct": 100.0,
+   "size": 7
   },
   {
    "file": "pal3/src/Misc/TextureLibDataBase.cpp",
@@ -21618,15 +21666,6 @@
   },
   {
    "file": "pal3/src/Misc/gbBinkVideo.cpp",
-   "symbol": "?Method@gbBinkVideo@@QAEPAV1@XZ",
-   "name": "gbBinkVideo::Method(void)",
-   "va": "0x0053f4c0",
-   "status": "partial",
-   "match_pct": 22.2,
-   "size": 9
-  },
-  {
-   "file": "pal3/src/Misc/gbBinkVideo.cpp",
    "symbol": "?OpenBinkVideo@gbBinkVideo@@SAHPAVCScreenMode@@PBDHHH@Z",
    "name": "gbBinkVideo::OpenBinkVideo(CScreenMode *,char const *,int,int,int)",
    "va": "0x005694f0",
@@ -22819,7 +22858,7 @@
    "name": "TextureLib::CreateFromFile(int)",
    "va": "0x004a6960",
    "status": "partial",
-   "match_pct": 8.2,
+   "match_pct": 7.1,
    "size": 773
   },
   {
@@ -22854,26 +22893,17 @@
    "symbol": "??1TextureLib@@UAE@XZ",
    "name": "TextureLib::~TextureLib(void)",
    "va": "0x0053f5e0",
-   "status": "partial",
-   "match_pct": 29.8,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 47
-  },
-  {
-   "file": "pal3/src/Render/TextureLib.cpp",
-   "symbol": "??_GTextureLib@@UAEPAXI@Z",
-   "name": "TextureLib::_sdtor_20",
-   "va": "0x0053f4d0",
-   "status": "partial",
-   "match_pct": 40.0,
-   "size": 30
   },
   {
    "file": "pal3/src/Render/TextureLib.cpp",
    "symbol": "??_GTextureLib@@UAEPAXI@Z",
    "name": "TextureLib::`scalar deleting destructor'(uint)",
    "va": "0x0053f5c0",
-   "status": "partial",
-   "match_pct": 40.0,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 30
   },
   {
@@ -22899,8 +22929,8 @@
    "symbol": "?SetPath@TextureLib@@QAEPADPAD@Z",
    "name": "TextureLib::SetPath(char *)",
    "va": "0x0053f920",
-   "status": "partial",
-   "match_pct": 41.3,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 63
   },
   {
@@ -25006,7 +25036,7 @@
    "name": "RoleSystem::AllocPathPage(int,int)",
    "va": "0x0041af50",
    "status": "partial",
-   "match_pct": 10.1,
+   "match_pct": 11.7,
    "size": 454
   },
   {
@@ -25015,7 +25045,7 @@
    "name": "RoleSystem::StopPathMovement(int)",
    "va": "0x0041b120",
    "status": "partial",
-   "match_pct": 8.9,
+   "match_pct": 12.1,
    "size": 471
   },
   {
@@ -25978,7 +26008,7 @@
    "name": "CameraCtrl::UpdateBlendWeight(int,int)",
    "va": "0x0048d040",
    "status": "partial",
-   "match_pct": 26.5,
+   "match_pct": 27.4,
    "size": 1414
   },
   {
@@ -30721,7 +30751,7 @@
    "name": "UIListBox::InsertUIListBox(int)",
    "va": "0x004aa320",
    "status": "partial",
-   "match_pct": 18.3,
+   "match_pct": 18.5,
    "size": 852
   },
   {
@@ -33910,6 +33940,31 @@
    "TextureLib::LoadTexture(char *)",
    4876592,
    36
+  ],
+  [
+   "TextureLib::SetPath(char *)",
+   5503264,
+   63
+  ],
+  [
+   "TextureLib::`scalar deleting destructor'(uint)",
+   5502400,
+   30
+  ],
+  [
+   "TextureLib::~TextureLib(void)",
+   5502432,
+   47
+  ],
+  [
+   "TextureLibBase::TextureLibBase(void)",
+   5502144,
+   9
+  ],
+  [
+   "TextureLibBase::~TextureLibBase(void)",
+   5502192,
+   7
   ],
   [
    "TextureLibDataBase::_TextureLib_Data(void)",

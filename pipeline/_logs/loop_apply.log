@@ -2,7 +2,7 @@
 [N20 selftest] 现役 N20a=0 N20b=0 N20c=0 (活性单测见 test_n20)
 [vtable] 改进: 168 → 152 (update vtable_baseline.json)
 [Holes] 结构洞（advisory；输入=注解 known_members+binary_size，不读 decomp）
-  类数=872 未覆盖=1426523B 尾填充=243B 内部未覆盖=1306段/474296B size_unknown=0 size_source_ida=0
+  类数=872 未覆盖=1426530B 尾填充=246B 内部未覆盖=1306段/474300B size_unknown=0 size_source_ida=0
   Top20（按未覆盖字节）:
     tagCpkAudioOvl               size=917504    uncovered=916844   uncovered_interior=0/0B 
     ParticleEffect               size=362860    uncovered=362836   uncovered_interior=1/362836B 
@@ -24,8 +24,9 @@
     gbEffectMgr                  size=2088      uncovered=1804     uncovered_interior=2/1804B 
     UITitle_BBTY                 size=5252      uncovered=1740     uncovered_interior=8/128B 
     JusticeBookUI                size=56192     uncovered=1698     uncovered_interior=30/1696B 
-  基线对比（data/status/struct_holes_baseline.json）: 新增类=1 已修复=41 恶化=2 基线类数=872
+  基线对比（data/status/struct_holes_baseline.json）: 新增类=1 已修复=41 恶化=3 基线类数=872
     WARN: N23[STRUCT-HOLE] CCBSkillWindow uncovered 72→1196 interior 1→1
+    WARN: N23[STRUCT-HOLE] TextureLib uncovered 343→350 interior 18→18
     WARN: N23[STRUCT-HOLE] MiniGame3 uncovered 0→5 interior 0→2
 WARN: N32 ScriptObj::slot_unk_1bb0 有声明无定义
 WARN: N32 ScriptObj::_purevi_2 有声明无定义
@@ -51,9 +52,9 @@ WARN: structs[UICamera]: 'm_bUICameraFlagA' at offset 0x7d 尾部大写单字母
 WARN: structs[UICamera]: 'm_bUICameraFlagB' at offset 0x7e 尾部大写单字母 'B'(A-E)——伪语义台账 20261118 CachedA/B 族残种形态, 禁止新增(R6 门禁升级登记)
 WARN: CXX_GATE:baseline_stale:same_addr:0x44E980:OnVisible|Update
 WARN: CXX_GATE:baseline_stale:same_addr:0x4BEF50:_UIWnd|~UIWnd
-WARN: N15[advisory普查]: 7个有vtable类无ctor证据=伪造候选(身份案队列): CCBUICtrl,OpcodeEntryState,PalScriptWaitObj,ScreenEffectRingNode,SkillUI,SwordUI,UIPanel
+WARN: N15[advisory普查]: 8个有vtable类无ctor证据=伪造候选(身份案队列): CCBUICtrl,OpcodeEntryState,PalScriptWaitObj,ScreenEffectRingNode,SkillUI,SwordUI,TextureLibBase,UIPanel
 WARN: N16:退役字段遗留(迁移中, WARN) declaration_only=0 signature=30 sig=0 (structs 全域含 known_methods；清零后转硬错)
-WARN: REF:gen 树(1797709268)早于最新注解(1797709959)——生成头陈旧, resolve 结果以陈旧声明域为准; codegen 后复跑
+WARN: REF:gen 树(1797715825)早于最新注解(1797716446)——生成头陈旧, resolve 结果以陈旧声明域为准; codegen 后复跑
 WARN: REF:sdk-platform-typedef globals:0x00573860:type type='const IID' —— SDK 平台 typedef（include/pal3 无定义，白名单 #693）
 WARN: N30全局重叠警告（4 类 447 对，判据/样例见 data/status/n30_explained.json）：无定义 35 / 容器视图 327 / 占位伪对象 78 / 元素视图 7
 WARN: N30: double-defined=0 / advisory=1 类,447 对
@@ -68,7 +69,7 @@ WARN: N20a[UIAnimateCtrlEX]:0x00452830 del 压制态 L1 载体(注册符号 va=0
 WARN: N20a[UIFrameContainer]:0x00442370 del 压制态 L1 载体(注册符号 va=0x00442370 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
 WARN: N20a[UISceneFrm]:0x00459240 del 压制态 L1 载体(注册符号 va=0x00459240 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
 WARN: N20a[gbBinkVideo]:0x00524110 del 压制态 L1 载体(注册符号 va=0x00524110 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
-WARN: N22[dtor对偶闭环]: N22a 完全形缺失/误名 4 + N22b 裸claim 1 ——工作清单 data/status/n22_pair_closure.json(三态裁决逐案)
+WARN: N22[dtor对偶闭环]: N22a 完全形缺失/误名 3 + N22b 裸claim 1 ——工作清单 data/status/n22_pair_closure.json(三态裁决逐案)
 WARN: name_drift: globals[0x00a00215] 注解名'byte_A00215' != IDB名'dword_A00215'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x00a00219] 注解名'byte_A00219' != IDB名'dword_A00219'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x00a00220] 注解名'byte_A00220' != IDB名'dword_A00220'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
@@ -122,13 +123,14 @@ WARN: N23[STRUCT-HOLE] 新增类 UIPanel uncovered=155B
 0 new errors, 8 warnings — PASS
 
 [Invariants] advisory 模式（只报告计数，不影响退出码）...
-[D] FAIL（根因前置）：注解有 vtables 但生成头 +0x0 不是 vptr 的类 **1 个**
+[D] FAIL（根因前置）：注解有 vtables 但生成头 +0x0 不是 vptr 的类 **2 个**
     Role                     size=8704     无 virtual、无 +0x0 vptr 也无 _gap_000
+    TextureLibBase           size=4        (未找到生成头; 手写头 none: )
 [A] PASS：没有任何 code 位置的 __vftable
 [B] PASS：35 个 sub_ 符号的声明/调用形参数全部一致（另 1 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
 
 [ADVISORY] 非门禁报告：以下计数不影响任何退出码
-编译阻塞项 1；潜伏项 0  => ADVISORY-ONLY（不阻断）
+编译阻塞项 2；潜伏项 0  => ADVISORY-ONLY（不阻断）
 [ADVISORY] 计数如上，**本模式恒 exit 0** —— 存量清零后才可升为硬失败 ✓
 
 [UnionTriviality] 检查 union 按值成员的平凡性（B34 成因，存量=0 ⇒ 硬失败）...
@@ -144,13 +146,14 @@ APPLY: updating annotations in PAL3.exe.i64 ...
 -> OK: annotations applied
 
 [Invariants] advisory 模式（只报告计数，不影响退出码）...
-[D] FAIL（根因前置）：注解有 vtables 但生成头 +0x0 不是 vptr 的类 **1 个**
+[D] FAIL（根因前置）：注解有 vtables 但生成头 +0x0 不是 vptr 的类 **2 个**
     Role                     size=8704     无 virtual、无 +0x0 vptr 也无 _gap_000
+    TextureLibBase           size=4        (未找到生成头; 手写头 none: )
 [A] PASS：没有任何 code 位置的 __vftable
 [B] PASS：35 个 sub_ 符号的声明/调用形参数全部一致（另 1 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
 
 [ADVISORY] 非门禁报告：以下计数不影响任何退出码
-编译阻塞项 1；潜伏项 0  => ADVISORY-ONLY（不阻断）
+编译阻塞项 2；潜伏项 0  => ADVISORY-ONLY（不阻断）
 [ADVISORY] 计数如上，**本模式恒 exit 0** —— 存量清零后才可升为硬失败 ✓
 
 Next: python pipeline/cli.py export
