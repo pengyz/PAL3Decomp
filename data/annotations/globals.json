@@ -15702,5 +15702,13 @@
   "name_note": "PE .data 0x00592e1c 字节直读 36 字节 + NUL：D:\\Project\\PAL3\\script\\PalScript.cpp；PalScript::ReLoadScript 0x431fb0 内 3 处 Logger::FormatException(a..., file, 71/73/75) 的 file 实参（二进制 0x431fd0/0x432017/0x43205e push 0x592e1c；IDA _globals 名 file）。",
   "source": "byte2 修复 PalScript.cpp:1501 'file' undeclared：Logger::FormatException 新 3 参 sig 暴露全局 file 未标注；A 级 PE .data 字节直读 + 0x431fb0 二进制 push 引用。",
   "type": "char[37]"
+ },
+ "0x005971b8": {
+  "category": "string_literal",
+  "evidence_level": "A",
+  "name": "g_szUIListBoxCppPath",
+  "name_note": "PE .data 0x005971b8 字节直读 32 字节 + NUL：D:\\Project\\PAL3\\UI\\UIListBox.cpp；UIListBox::LoadListItems 0x43e5c0 内 Logger::FormatException(..., file, 260/282) 的 file 实参（IDA _globals 0x5971b8 name=file char[]）。",
+  "source": "byte2 修复 UIListBox.cpp:423 'file' undeclared：Logger::FormatException 3 参 sig 暴露 0x5971b8 全局 file 未标注；A 级 PE .data 字节直读 + 0x43e5c0 decomp 引用。",
+  "type": "char[33]"
  }
 }
