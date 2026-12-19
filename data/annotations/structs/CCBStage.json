@@ -542,8 +542,8 @@
   },
   "0x004fcc10": {
    "name": "GetTaskState",
-   "source": "| sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl)",
-   "evidence_level": "unverified",
+   "source": "| sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl) | [ev_0424] 2026-12-20 复核：原 ret4 + 唯一直接调用 0x4fcae2 只 push1；body 只用 nIndex，删除未使用 bFinished/dwReturn",
+   "evidence_level": "A",
    "sig_model": {
     "return": "char",
     "cc": "thiscall",
@@ -551,14 +551,6 @@
      {
       "type": "int",
       "name": "nIndex"
-     },
-     {
-      "type": "bool *",
-      "name": "bFinished"
-     },
-     {
-      "type": "unsigned int *",
-      "name": "dwReturn"
      }
     ],
     "varargs": false,

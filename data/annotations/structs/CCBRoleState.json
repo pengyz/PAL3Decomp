@@ -3893,17 +3893,13 @@
       "sig_note": "2026-11-18 mangle硬真值全量定谳(CalcDamage): int(int,int,int); 原注解无"
     },
     "0x004fa4e0": {
-      "evidence_level": "unverified",
+      "evidence_level": "A",
       "name": "FindSlotByHP",
       "sig_model": {
         "cc": "thiscall",
         "params": [
           {
             "name": "nVal",
-            "type": "unsigned int"
-          },
-          {
-            "name": "dwVal",
             "type": "unsigned int"
           }
         ],
@@ -3912,7 +3908,7 @@
         "varargs": false
       },
       "sig_note": "2026-11-18 mangle硬真值全量定谳(FindSlotByHP): int(int,unsigned int,unsigned int); 原注解2026-11-18 mangle硬真值定谳(HII): int(unsigne",
-      "source": "| param a typed: decomp shows two unsigned int stack args (userpurge a2,a3)"
+      "source": "| param a typed: decomp shows two unsigned int stack args (userpurge a2,a3) | [ev_0423] 2026-12-20 复核：原 ret4 + 唯一直接调用 0x4fabd1 只 push1；body 只用 nVal，删除未使用 dwVal"
     },
     "0x004fa510": {
       "evidence_level": "unverified",
