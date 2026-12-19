@@ -7043,6 +7043,63 @@
       "tools/ida/pal3_apply_names_and_globals.py:79 historical name 0x0053F960 TextureLib::LoadFromFile"
     ],
     "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "Fixed in semantic-fixes commit cf0e9e389; 0x53F960 moved ParticleEffect->TextureLib::LoadFromFile with A-level caller/member evidence; worktree loop S2 249/249 errors 0 L1 634, check 0 new errors. Log /tmp/semantic_loop_batch2.log."
+    }
+  },
+  {
+    "id": "ev_0428",
+    "subject": "RoleSystem::RenderMainRole(void*) cdecl",
+    "claim": "0x00410430 原二进制 54B: 唯一直接调用点 0x405f64 为 push esi; call 0x410430; add esp,4（调用者清栈，无 ECX this 装载）；函数体无效用 this，唯一栈参 [esp+4]，两分支尾 c3；当前 sig_model thiscall 生成 ret 4 并多出 ecx/mov 重定位，故应为 cdecl 静态类函数",
+    "evidence_refs": [
+      "original/PAL3.exe .text 0x00410430 (bytes 833dec25c0000a751ba19...: 两分支 mov eax/ecx,[esp+4]; push0; push arg; mov ecx,0xc020f8; call0x412400; c3)",
+      "original/PAL3.exe .text 0x00405f64 调用点 push esi; call 0x410430; add esp,4",
+      "asm/pal3/decomp/RoleSystem_RenderMainRolevoid_00410430.json local_vars pMatrixStack stack_offset12, 无 this-> 使用",
+      "data/annotations/structs/RoleSystem.json 0x00410430 (sig_model cc thiscall; name_note static_thiscall_adjudicator_20261123 与二进制调用点矛盾)"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "commit 5a1087186; worktree loop10 /tmp/byte_match_loop10.log: S2 249/249 errors 0 L1 634 (unchanged); check PASS; tests 121 passed/2 pre-existing failed; RenderMainRole still partial (two-call branch codegen shape; remaining byte diffs require codegen, not annotation)"
+    }
+  },
+  {
+    "id": "ev_0429",
+    "subject": "TextureLibDataBase::GetTextureInfoByIndex 7-param cdecl",
+    "claim": "0x00540a20 原 253B: sub esp,0x30 后读 [esp+0x34..0x4c] 共 7 个栈参数（nIndex int, v8 int, v9 int, v10 int, v11 uint*, v12 gbTextureArray*, v13 int/_Texture_Info*），尾 add esp,0x30; ret（cdecl 调用者清栈）；唯一调用点 0x4429fa 为 7 个 push 后 call; add esp,0x1c，无 ECX this 装载；当前 sig thiscall 1 参生成 ret4/少参数，故应为 cdecl 静态类函数 7 参",
+    "evidence_refs": [
+      "original/PAL3.exe .text 0x00540a20 反汇编与 bytes（sub esp,0x30; 8b442444; ...; 540af2; 540af8 call; 540b19 add esp,0x30; ret）",
+      "original/PAL3.exe .text 0x004429fa 调用点 7 pushes（0,&v38,&m_wndcolor,m_rect.bottom,m_rect.right,m_rect.top,m_aSlots?）+ call 0x540a20; add esp,0x1c",
+      "asm/pal3/decomp/TextureLibDataBase_GetTextureInfoByIndexint_00540a20.json local_vars nIndex stack_offset68, v8..v13 stack_overrides 72..92; body 无 this->",
+      "data/annotations/structs/TextureLibDataBase.json 0x00540a20 (sig_model thiscall params [nIndex])"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "commit 5a1087186; worktree loop10: S2 249/249 errors 0 L1 634 (unchanged); check PASS; GetTextureInfoByIndex partial diff reduced 12->6 but still partial (2 fsub m32/m64 width diffs + return-type trailing mov); cdecl 7-param ABI matches original/caller; remaining byte diffs need return-type void + FPU literal codegen decision"
+    }
+  },
+  {
+    "id": "ev_0430",
+    "subject": "0x4D3280 owner and name CEffQuake::CEffQuake",
+    "claim": "0x004D3280 is CEffQuake::CEffQuake constructor, not CEffShock::GetEditorTaskDescription_3280: body initializes this fields +4..+0x2c (within CEffQuake binary_size 48) and writes primary vptr 0x56FA88 at 0x4D32AC and secondary vptr 0x56FA7C at 0x4D32B2 (0x56FAC4 intermediate overwritten), then ret at 0x4D32B9; CEffShock has different vtables 0x56FADC/0x56FAD0 and size 4272, and 0x4D3280 is absent from CEffShock vtable. PDB has ??0CEffQuake@@QAE@XZ (reference only).",
+    "evidence_refs": [
+      "original/PAL3.exe 0x4d3280 body: mov eax,ecx; clear +4/+8/+10..+2c; 0x4d32ac c70088fa5600 mov [eax],0x56fa88; 0x4d32b2 c7400c7cfa5600 mov [eax+0xc],0x56fa7c; 0x4d32b9 c3 ret",
+      "data/annotations/structs/CEffQuake.json vtables 0x0056fa88/0x0056fa7c and binary_size 48",
+      "data/annotations/structs/CEffShock.json current 0x004d3280 unverified GetEditorTaskDescription_3280; CEffShock vtables 0x0056fadc/0x0056fad0 size 4272",
+      "data/pdb/pdb_export.json ??0CEffQuake@@QAE@XZ"
+    ],
+    "authority": "A",
     "status": "open",
     "created": "2026-12-20",
     "resolved": null

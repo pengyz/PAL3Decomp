@@ -122,7 +122,7 @@ exe .text: base 0x400000 rva 0x1000 captured 1478656 bytes
   [119] pal3/src/Misc/PalScriptWaitObj.cpp            funcs=  4 matched=  3 L1= 1 partial= 2
   [120] pal3/src/Misc/PalScriptWaitTimer.cpp          funcs=  2 matched=  1 L1= 0 partial= 1
   [121] pal3/src/Misc/Parent_Data.cpp                 funcs=  6 matched=  5 L1= 3 partial= 2
-  [122] pal3/src/Misc/ParticleEffect.cpp              funcs=  9 matched=  8 L1= 1 partial= 7
+  [122] pal3/src/Misc/ParticleEffect.cpp              funcs=  8 matched=  7 L1= 1 partial= 6
   [123] pal3/src/Misc/ParticleVisNode.cpp             funcs=  2 matched=  1 L1= 1 partial= 0
   [124] pal3/src/Misc/PathObj.cpp                     funcs=  7 matched=  4 L1= 0 partial= 4
   [125] pal3/src/Misc/PlayerAtt.cpp                   funcs=  2 matched=  1 L1= 0 partial= 1
@@ -216,7 +216,7 @@ exe .text: base 0x400000 rva 0x1000 captured 1478656 bytes
   [213] pal3/src/Render/RenderTarget.cpp              funcs= 40 matched= 39 L1=15 partial=24
   [214] pal3/src/Render/RenderTarget2.cpp             funcs= 29 matched= 28 L1= 2 partial=25
   [215] pal3/src/Render/RenderTarget3.cpp             funcs= 16 matched= 15 L1= 3 partial=12
-  [216] pal3/src/Render/TextureLib.cpp                funcs= 12 matched= 10 L1= 5 partial= 5
+  [216] pal3/src/Render/TextureLib.cpp                funcs= 13 matched= 11 L1= 5 partial= 6
   [217] pal3/src/Role/Actor.cpp                       funcs= 90 matched= 89 L1=13 partial=76
   [218] pal3/src/Role/NPC.cpp                         funcs= 21 matched= 20 L1= 2 partial=18
   [219] pal3/src/Role/Object3D.cpp                    funcs= 26 matched= 23 L1= 1 partial=22
@@ -253,10 +253,10 @@ exe .text: base 0x400000 rva 0x1000 captured 1478656 bytes
 matched 3686/4173 symbols | L1 634 | partial 2803 | oob 1 (text_end 0 / file_end 1) | unmatched 758 | compile-skip 2 | unresolved-synth 248
 L1 rate over matched: 634/3437 = 18.4%
 [metric] L1 字节 25268 | 重定位覆盖字节 5008 (19.8%) | 被跳过且双侧不同的隐藏差异字节 3538 (14.0% 的 L1 字节 / 70.6% 的重定位字节)
-[metric] 重定位站点值核对：total=40069 ok=7360 mismatch=0 unresolved=32709
-[metric] 重定位目标核对（符号法）：total=40069 ok=366 mismatch=0 unresolved=45 unaligned=38817
-[#772] match_objs LRU 删除 db76203ec3108972
-[#772] match objs kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/34cee341fd9b90cc/manifest.json (247 units)
+[metric] 重定位站点值核对：total=40075 ok=7351 mismatch=0 unresolved=32724
+[metric] 重定位目标核对（符号法）：total=40075 ok=366 mismatch=0 unresolved=45 unaligned=38823
+[#772] match_objs LRU 删除 6cb2d134383a3df1
+[#772] match objs kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/8256198f622e0952/manifest.json (247 units)
 L1 rate over matched: 634/3437 = 18.4%
 carrier inventory: expected=204 paired=173 unpaired=31
 carrier suspect L1 (deleting 无槽证据——标准形 P0-1 静态锚定缺失): 9
@@ -287,8 +287,7 @@ diff detail -> /home/peng/workspace/PAL3Decomp/data/status/s4_diff_detail.json (
 [AsmDiff] unit=pal3/src/Misc/PtrArray.cpp same=0 reloc_only=1 diff=23 missing=3
 [AsmDiff] 口径：V5 指令序列（含 reloc 归一），来源 /tmp/asmgen/PtrArray.asm；与 L1 同批次才可比
 
-[L1 ratchet] previous 629 -> current 634
-[L1 ratchet] semantic: previous 28 -> current 28 (L1+sem: 657 -> 662)
-[L1 ratchet] population: previous matched=3683/4170 -> current matched=3686/4173
+[L1 ratchet] previous 634 -> current 634
+[L1 ratchet] semantic: previous 28 -> current 28 (L1+sem: 662 -> 662)
+[L1 ratchet] population: previous matched=3686/4173 -> current matched=3686/4173
 [L1 ratchet] coverage: previous carrier.paired=173 -> current 173
-[L1 ratchet] ⚠️ 可比总体**已变化** ⇒ 两次 L1 不可直接比较；若确认可接受，用 `cli.py match --rebaseline "<理由>"` 显式重新对齐

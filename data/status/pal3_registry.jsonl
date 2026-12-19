@@ -1643,7 +1643,6 @@
 {"addr": "0x004bc7f0", "name": "ParticleEffect::UpdateParticles(float,int,int,int)", "file": "pal3/src/Misc/ParticleEffect.cpp", "status": "partial", "match_pct": 23.8, "size": 168}
 {"addr": "0x004bd520", "name": "ParticleEffect::LoadTextures(char const *,char const *)", "file": "pal3/src/Misc/ParticleEffect.cpp", "status": "partial", "match_pct": 34.8, "size": 414}
 {"addr": "0x004bd7c0", "name": "ParticleEffect::SetTimeParam(int)", "file": "pal3/src/Misc/ParticleEffect.cpp", "status": "partial", "match_pct": 21.1, "size": 57}
-{"addr": "0x0053f960", "name": "ParticleEffect::LoadFromFile(char *)", "file": "pal3/src/Misc/ParticleEffect.cpp", "status": "partial", "match_pct": 22.9, "size": 901}
 {"addr": "0x00410900", "name": "ParticleVisNode::ForwardToImport(int)", "file": "pal3/src/Misc/ParticleVisNode.cpp", "status": "match_L1", "match_pct": 100.0, "size": 31}
 {"addr": "0x00407dc0", "name": "PathObj::CalcLength(void)", "file": "pal3/src/Misc/PathObj.cpp", "status": "partial", "match_pct": 19.5, "size": 251}
 {"addr": "0x00408010", "name": "PathObj::GetClosestPathDistance(gbVec3D *)", "file": "pal3/src/Misc/PathObj.cpp", "status": "partial", "match_pct": 7.5, "size": 214}
@@ -1897,7 +1896,7 @@
 {"addr": "0x00540650", "name": "TextureLibDataBase::GetLibInfo(char *)", "file": "pal3/src/Misc/TextureLibDataBase.cpp", "status": "partial", "match_pct": 76.4, "size": 335}
 {"addr": "0x005407a0", "name": "TextureLibDataBase::GetLib(void)", "file": "pal3/src/Misc/TextureLibDataBase.cpp", "status": "partial", "match_pct": 21.9, "size": 311}
 {"addr": "0x005408e0", "name": "TextureLibDataBase::GetTextureInfo(char *)", "file": "pal3/src/Misc/TextureLibDataBase.cpp", "status": "partial", "match_pct": 75.2, "size": 307}
-{"addr": "0x00540a20", "name": "TextureLibDataBase::GetTextureInfoByIndex(int)", "file": "pal3/src/Misc/TextureLibDataBase.cpp", "status": "partial", "match_pct": 95.3, "size": 253}
+{"addr": "0x00540a20", "name": "TextureLibDataBase::GetTextureInfoByIndex(int,int,int,int,uint *,gbTextureArray *,gbTextureArray *)", "file": "pal3/src/Misc/TextureLibDataBase.cpp", "status": "partial", "match_pct": 97.6, "size": 253}
 {"addr": "0x00431870", "name": "TxtFile::TxtFile(void)", "file": "pal3/src/Misc/TxtFile.cpp", "status": "match_L1", "match_pct": 100.0, "size": 36}
 {"addr": "0x0043a0e0", "name": "UI3DCtrl::SetRotate(float)", "file": "pal3/src/Misc/UI3DCtrl.cpp", "status": "match_L1", "match_pct": 100.0, "size": 13}
 {"addr": "0x0043d830", "name": "UI3DCtrl::UI3DCtrl(void)", "file": "pal3/src/Misc/UI3DCtrl.cpp", "status": "partial", "match_pct": 43.2, "size": 37}
@@ -1997,7 +1996,7 @@
 {"addr": "0x00442370", "name": "UIFrameContainer::`scalar deleting destructor'(uint)", "file": "pal3/src/Misc/UIFrameContainer.cpp", "status": "match_L1", "match_pct": 100.0, "size": 30}
 {"addr": "0x00442390", "name": "UIFrameContainer::~UIFrameContainer(void)", "file": "pal3/src/Misc/UIFrameContainer.cpp", "status": "partial", "match_pct": 31.6, "size": 136}
 {"addr": "0x00442420", "name": "UIFrameContainer::HideAll(void)", "file": "pal3/src/Misc/UIFrameContainer.cpp", "status": "match_L1", "match_pct": 100.0, "size": 87}
-{"addr": "0x00442890", "name": "UIFrameContainer::Render(void)", "file": "pal3/src/Misc/UIFrameContainer.cpp", "status": "partial", "match_pct": 8.5, "size": 568}
+{"addr": "0x00442890", "name": "UIFrameContainer::Render(void)", "file": "pal3/src/Misc/UIFrameContainer.cpp", "status": "partial", "match_pct": 9.3, "size": 568}
 {"addr": "0x00442ad0", "name": "UIFrameContainer::Update(int,int)", "file": "pal3/src/Misc/UIFrameContainer.cpp", "status": "partial", "match_pct": 14.2, "size": 395}
 {"addr": "0x0043bb70", "name": "UIFrameWnd::UIFrameWnd(void)", "file": "pal3/src/Misc/UIFrameWnd.cpp", "status": "partial", "match_pct": 48.0, "size": 25}
 {"addr": "0x0043bb90", "name": "UIFrameWnd::`scalar deleting destructor'(uint)", "file": "pal3/src/Misc/UIFrameWnd.cpp", "status": "match_L1", "match_pct": 100.0, "size": 30}
@@ -2477,6 +2476,7 @@
 {"addr": "0x0053f610", "name": "TextureLib::ParseConfigFile(char)", "file": "pal3/src/Render/TextureLib.cpp", "status": "partial", "match_pct": 33.7, "size": 98}
 {"addr": "0x0053f680", "name": "TextureLib::AddEntryFromConfig(char *,char)", "file": "pal3/src/Render/TextureLib.cpp", "status": "partial", "match_pct": 21.3, "size": 633}
 {"addr": "0x0053f920", "name": "TextureLib::SetPath(char *)", "file": "pal3/src/Render/TextureLib.cpp", "status": "match_L1", "match_pct": 100.0, "size": 63}
+{"addr": "0x0053f960", "name": "TextureLib::LoadFromFile(char *)", "file": "pal3/src/Render/TextureLib.cpp", "status": "partial", "match_pct": 24.6, "size": 901}
 {"addr": "0x004083d0", "name": "Actor::~Actor(void)", "file": "pal3/src/Role/Actor.cpp", "status": "partial", "match_pct": 0.0, "size": 11}
 {"addr": "0x004083e0", "name": "Actor::CheckSceneCollision(int *,int)", "file": "pal3/src/Role/Actor.cpp", "status": "partial", "match_pct": 24.2, "size": 33}
 {"addr": "0x00408410", "name": "Actor::GetCellStateByte(int,int)", "file": "pal3/src/Role/Actor.cpp", "status": "partial", "match_pct": 3.0, "size": 67}
@@ -2636,7 +2636,7 @@
 {"addr": "0x0040be50", "name": "RoleSystem::Init(void)", "file": "pal3/src/Role/RoleSystem.cpp", "status": "partial", "match_pct": 55.8, "size": 43}
 {"addr": "0x0040be80", "name": "RoleSystem::RecalcAggregatedStats(char)", "file": "pal3/src/Role/RoleSystem.cpp", "status": "partial", "match_pct": 7.0, "size": 810}
 {"addr": "0x0040c9a0", "name": "RoleSystem::ForceStopRole(int)", "file": "pal3/src/Role/RoleSystem.cpp", "status": "partial", "match_pct": 52.6, "size": 152}
-{"addr": "0x00410430", "name": "RoleSystem::RenderMainRole(void *)", "file": "pal3/src/Role/RoleSystem.cpp", "status": "partial", "match_pct": 61.1, "size": 54}
+{"addr": "0x00410430", "name": "RoleSystem::RenderMainRole(void *)", "file": "pal3/src/Role/RoleSystem.cpp", "status": "partial", "match_pct": 63.0, "size": 54}
 {"addr": "0x00410e40", "name": "RoleSystem::CheckVisible(void)", "file": "pal3/src/Role/RoleSystem.cpp", "status": "partial", "match_pct": 7.1, "size": 816}
 {"addr": "0x00411e00", "name": "RoleSystem::ApplyMoveStep(double,int,float,char)", "file": "pal3/src/Role/RoleSystem.cpp", "status": "partial", "match_pct": 12.3, "size": 342}
 {"addr": "0x00412230", "name": "RoleSystem::SetMoveSpeed(float,int)", "file": "pal3/src/Role/RoleSystem.cpp", "status": "partial", "match_pct": 20.1, "size": 144}
