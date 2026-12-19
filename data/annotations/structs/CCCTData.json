@@ -24,7 +24,21 @@
    "note": "PDB 记 int[50][100]，但 0x5061A0 索引式 102500+50*list+task（0x5061B1 lea eax,[edx+edx*4+0x280a] / 0x5061B8 lea eax,[eax+eax*4] / 0x5061BB lea ecx,[ebp+eax*2]）证明行跨度 50 int=200B ⇒ int[100][50]，以二进制为准（#57 文档 §4）"
   }
  },
- "methods": {},
+ "methods": {
+  "0x00504e70": {
+   "name": "Save",
+   "evidence_level": "A",
+   "name_note": "ev_0405: 二进制体 = fopen(cbdata\\flexcam.dat,\"wb\")，this+0xb0 起 2000 条 tagCCT(stride0xcc) 写 50.0，再 fwrite this(0x639C0)/this+0x639C0(0x7D0)/this+0x64190(0x4E20)，返回 al=1；偏移与 CCCTData m_Pool[2000]/m_bPoolInUse/m_nCCTIndex 闭合。PDB(PAL3A 参考) CCCTData::Save bool 无参 size410。原 CCBStageCam.json 误挂为 ctor CCBStageCam() 导致隐式 RoleCamera() 链接缺口，已迁回。",
+   "sig_model": {
+    "return": "bool",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "source": "ev_0405: 0x00504E70 反汇编体 + CCCTData known_members 偏移 + PDB 参考；从 CCBStageCam.json 迁回（原 ctor 误挂）"
+  }
+ },
  "source": "| 2026-11-27 #57/#58 P-1 重铸 430256→430000(0x68FB0)。原 source 的 'ctor 0x5058f0 写 [+0x69094]' 已证伪：0x5058F0 是 CCBCamControl::SetCircle（两 vec3 参数、ret 8，实测写 [+0x69094/0x69098/0x6909C] 与 [+0x690A0/0x690A4/0x690A8] 即 430228..430248，不是 430252/430256），正是 430256 污染的机制来源；证据 docs/specs/2026-11-27-ccctdata-recast-bone-analysis.md §2/§5。池成员视图由 CCBCamControl.m_CCT 提供（PDB m_CCT:CCCTData@0）。",
  "_identity_note": "本 exe 中 CCCTData 无独立符号函数体（PDB 的 17 个池 API 未以独立体出现，池逻辑内联在 0x504E43–0x5052C6 区）；原 21 条 methods 经逐条体证据全部非本类（8 条碰 ≥430000 相机尾 / 4 条 ICF 桩 / 8 条他类 / 1 条池专有（0x506260 Save），见 #57 文档 §5）。402824(0x62588)=SwordUI（ev_0029/0030/0031/0033），不得回填。0x5052C0（体=扫 m_bPoolInUse 取空位）现挂 CCBStageCam::IsCamValid，归属转独立卡。"
 }

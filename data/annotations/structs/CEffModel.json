@@ -99,7 +99,7 @@
         "params": [
           {
             "name": "pSrc",
-            "type": "CEffModel *"
+            "type": "const char *"
           },
           {
             "name": "nVal",
@@ -107,14 +107,14 @@
           },
           {
             "name": "pParam",
-            "type": "CEffModel *"
+            "type": "const char *"
           }
         ],
         "pending": false,
         "return": "int",
         "varargs": false
       },
-      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending,  | ev_0417: body strcpy(v7+28,(const char*)pSrc)/(v7+58,(const char*)pParam) 证明 pSrc/pParam 是 const char*（原 CEffModel* 为错误形，致 InitEffClass 体全局字符串字面量参数无法匹配）"
     },
     "0x004cfc70": {
       "evidence_level": "unverified",

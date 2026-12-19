@@ -203,36 +203,28 @@
   "0x004ceda0": {
    "name": "RunEffGroup",
    "source": "pdb_ret | sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl)",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "sig_model": {
     "return": "signed __int32",
     "cc": "thiscall",
     "params": [
      {
       "type": "char *",
-      "name": null
+      "name": "pName"
      },
      {
-      "type": "float",
-      "name": null
+      "type": "int",
+      "name": "nVal"
      },
      {
       "type": "char *",
-      "name": null
-     },
-     {
-      "type": "float",
-      "name": null
-     },
-     {
-      "type": "unsigned int",
-      "name": null
+      "name": "pDesc"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending,  | ev_0415: 二进制尾 ret 0xc + 全部调用点 push 3 参（0x4cded0 InitEffClass 链/0x4cdac0）证明真实 ABI=thiscall 3 参（char*,int,char*）；体内只用 pName(组+0x1c strcpy) 与可选 pDesc(组+0x3a strcpy，空则 0xc10d38)。原 5 参自 PDB PAL3A 参考，致 Hex-Rays call analysis failed@0x4cdefc。"
   },
   "0x004cf100": {
    "name": "IsAllEffGroupStop",
