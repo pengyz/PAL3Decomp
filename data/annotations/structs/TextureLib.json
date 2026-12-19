@@ -241,7 +241,7 @@
    "name": "m_bConfigLoaded",
    "type": "unsigned char",
    "evidence_level": "A",
-   "source": "binary layer: TextureLib ctor 0x53f590 writes BYTE [esi+0x214]=0 at 0x53f5a6 (mov byte ptr [esi+0x214],al); function 0x53f960 (ParticleEffect::LoadFromFile annotation, body uses TextureLib::ParseConfigFile/AddEntryFromConfig/m_pTexture) sets BYTE [edi+0x214]=1 after non-zero ParseConfigFile result at 0x53fb42/0x53fcbb. No other TextureLib function accesses +0x214.",
+   "source": "binary layer: TextureLib ctor 0x53f590 writes BYTE [esi+0x214]=0 at 0x53f5a6 (mov byte ptr [esi+0x214],al); TextureLib::LoadFromFile 0x53f960 (ev_0427: moved from ParticleEffect; body uses ParseConfigFile/AddEntryFromConfig/m_pTexture) sets BYTE [edi+0x214]=1 after non-zero ParseConfigFile result at 0x53fb42/0x53fcbb. No other TextureLib function accesses +0x214.",
    "name_note": "ev_0345: flag cleared by TextureLib ctor and set after config-file load succeeds; semantic name derived from that binary-only usage. Added missing trailing byte member (0x214), making binary_size 0x218 (536)."
   }
  },
@@ -447,6 +447,25 @@
     "varargs": false,
     "pending": false
    }
+  },
+  "0x0053f960": {
+   "name": "LoadFromFile",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "bool",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "char *",
+      "name": "filename"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "sig_note": "ev_0427: binary 0x53f960 return 0/1 bool, thiscall, one char* filename; caller 0x44f19a passes &g_textureLibData.",
+   "name_note": "ev_0427: sole direct caller UIGameFrm::InitUIComponents 0x44f19a passes &g_textureLibData (0x1894b78), the same TextureLib object passed to TextureLib::SetPath 0x53f920 at 0x44f18b. Body accesses TextureLib +0x210 m_pTexture and +0x214 m_bConfigLoaded (mov byte [edi+0x214],al at 0x53fb42/0x53fcbb), calls TextureLib::ParseConfigFile 0x53f610 at 0x53fa59/0x53fbcc and virtual AddEntryFromConfig via TextureLib vtable 0x570a60. PDB ParticleEffect::LoadFromFile at 0x5C2A4F/0x5C2C94 is a different function. Historical IDA script tools/ida/pal3_apply_names_and_globals.py:79 also used TextureLib::LoadFromFile.",
+   "source": "binary: member offsets +0x210/+0x214, calls 0x53f610/0x53f680, caller 0x44f19a ecx=0x1894b78 (ev_0427)"
   }
  },
  "vtables": [
