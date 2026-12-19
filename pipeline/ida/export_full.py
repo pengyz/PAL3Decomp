@@ -52,6 +52,7 @@ sys.path.insert(0, PROJECT_ROOT)
 OUTPUT_DIR = os.path.join(PROJECT_ROOT, "asm", "pal3", "decomp")
 
 from pipeline.gen.annotation_view import iter_struct_files, iter_structs, load_struct
+from pipeline.ida.prototype_refresh import refresh_function_types
 
 
 def _build_rdata_xref_map():
@@ -766,6 +767,38 @@ def main():
         opt = PAL3Optimizer()
         opt.install()
         log("[*] Microcode optimizer installed")
+
+        # [病灶层：raw IDB / pending 签名] fresh raw IDB 经 init 后，pending:true
+        # 的 struct-method sig_model 不写入 IDB；Hex-Rays 只在反编译函数自身时推断
+        # 并更新其原型。主循环按地址升序反编译，调用者先于被调用者被反编译 →
+        # 读到旧/未定型原型，丢失参数 cast 与 lvar 类型（下游 C2664）。
+        # 预扫描范围**必须只取 export targets**，不能取全量 idautils.Functions：
+        # 全量扫描会反编译 plan-excluded 的 `fn`(0x5417c0) 与 operator new
+        # (0x55353b)，把 `LRESULT __stdcall(..., LPARAM)` 改成 `(..., int *)`、
+        # `void *__cdecl(size_t)` 改成 `int __cdecl(size_t)`，导致 WinMain 的
+        # `fn` 宿留为未声明标识符（C2065）及 SaleUI/StateUI 的 operator new
+        # cast 丢失（C2440）。实测（2026-12-19）：
+        #   fresh raw post-init IDB：target-only pre-pass 3761 funcs / 51 原型刷新，
+        #   7 处 C2664 全修；LoadResource 的 v11 从 `_BYTE[4]` 变
+        #   `unsigned __int16[2]`（因调用者 0x4339f0 在预扫描中先于被调用者
+        #   0x433c50 被反编译，主循环再以刷新后的原型重反编译）。
+        #   main-like IDB：target-only 预扫描目标函数原型变化 0；全量预扫描仅
+        #   改到 plan-excluded 的 146(+6 nullsub/j_) 个函数，无 target 受影响。
+        # scoped/fast 跳过（scoped 只导出单函数，预扫描全部 targets 不经济）。
+        if FORCE_REFRESH and not _sc_active:
+            _prep_eas = sorted({ea for ea, _, _ in targets})
+            _t_prep = time.time()
+            _prep_res = refresh_function_types(
+                _prep_eas,
+                get_type=idc.get_type,
+                mark_dirty=ida_hexrays.mark_cfunc_dirty,
+                decompile=ida_hexrays.decompile,
+                max_rounds=1,
+            )
+            log("[*] Hex-Rays prototype pre-pass: %d funcs, %d types refreshed, "
+                "%.1fs (rounds=%d)"
+                % (len(_prep_eas), _prep_res['changed'], time.time() - _t_prep,
+                   _prep_res['rounds']))
 
         named = sum(1 for _, n, _ in targets if not n.startswith("sub_"))
         log("[*] Targets: %d (named: %d, sub_: %d)" % (len(targets), named, len(targets)-named))
