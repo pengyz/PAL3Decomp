@@ -173,8 +173,14 @@ inline void memset32(void *dst, unsigned long val, unsigned int count) {
 #define NAN (*(float*)&_nan_bytes)
 static unsigned int _nan_bytes = 0x7FC00000;
 
-// MSVC internal exception throw info
-extern _s__ThrowInfo _TI1_AV_Exception__;
+// [CRT 2026-12-20] Original throw object type (1024 bytes; original PE
+// call sites push __TI1?AV_Exception@@ and call __CxxThrowException@8).
+// Declaring the real class and using `throw` lets VC6 generate the exact
+// ThrowInfo/RTTI symbols (__TI1?AV_Exception@@, ??_R0?AV_Exception@@@8,
+// __CT??_R0?AV_Exception@@@81024, __CTA1?AV_Exception@@) instead of the
+// hand-written `_TI1_AV_Exception__` global that left 31 unresolved link
+// symbols.  Size 1024 = original _Exception object payload.
+class _Exception { public: char buf[1024]; };
 
 // Forward declarations for common game/engine types used in generated code
 class gbMatrixStack;
@@ -213,6 +219,19 @@ gbVisNode * __cdecl gbLoadLightFile(const char *szFilename); // [2026-12-17] 返
 // `0x405013 call [0x56a1fc]`（gbengine 导入）——0xbfd6c8 = &g_DrvInfo（globals.json
 // 结构体全局，含 display/window 参数）⇒ 实参是结构体指针，`int mode` 为占位误标。 
 gbGfxManager * __cdecl gbCreateGraphManager(struct gbGfxDriverInfo *pDriverInfo); /* [L-VAR 2026-11-11d] return retyped: factory, sole call site assigns to gbGfxManager* */
+
+// [CRT 2026-12-20] fs:[0] read helper for SEH prologues.  Original
+// CEffGrid::Create 0x004c98f0 does `mov eax,fs:0x0` / `mov fs:0x0,esp`;
+// VC6 has no __readfsdword intrinsic and winnt.h declares NtCurrentTeb as
+// an external function (unresolved `_NtCurrentTeb`).  The inline asm below
+// compiles to `mov eax,fs:0x0` and inlines under /O2.
+static __inline void *pal3_GetExceptionList(void)
+{
+    void *pExceptionList;
+    __asm { mov eax, fs:[0] }
+    __asm { mov pExceptionList, eax }
+    return pExceptionList;
+}
 
 // [T18] _TEB 最小定义：IDA 伪代码 `NtCurrentTeb()->NtTib.ExceptionList` 引用
 // Windows SDK 的 _TEB（winnt.h 只前向声明、winternl.h 未引入 ⇒ C2027/C2227/C2228
