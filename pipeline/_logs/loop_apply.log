@@ -2,7 +2,7 @@
 [N20 selftest] 现役 N20a=0 N20b=0 N20c=0 (活性单测见 test_n20)
 [vtable] 改进: 168 → 152 (update vtable_baseline.json)
 [Holes] 结构洞（advisory；输入=注解 known_members+binary_size，不读 decomp）
-  类数=872 未覆盖=1426395B 尾填充=243B 内部未覆盖=1305段/474168B size_unknown=0 size_source_ida=0
+  类数=872 未覆盖=1426523B 尾填充=243B 内部未覆盖=1306段/474296B size_unknown=0 size_source_ida=0
   Top20（按未覆盖字节）:
     tagCpkAudioOvl               size=917504    uncovered=916844   uncovered_interior=0/0B 
     ParticleEffect               size=362860    uncovered=362836   uncovered_interior=1/362836B 
@@ -31,28 +31,16 @@ WARN: N32 ScriptObj::slot_unk_1bb0 有声明无定义
 WARN: N32 ScriptObj::_purevi_2 有声明无定义
 WARN: N32 ScriptObj::UpdateFrame 有声明无定义
 WARN: N32 ScriptObj::slot_unk_1b80 有声明无定义
-WARN: N32 CEffSParticle::UpdateFrame_4d4fc0 有声明无定义
-WARN: N32 合计 23 条虚声明无定义（b 类除外需补/改纯虚）
+WARN: N32 STACK::IsInBounds 有声明无定义
+WARN: N32 合计 19 条虚声明无定义（b 类除外需补/改纯虚）
 WARN: functions[0x00496190]: '__thiscall' without '::' in 'CreateSceneEntities' (sig: void __thiscall (int)) — likely member function, needs IDA investigation
+WARN: functions[0x0053cf30]: '__thiscall' without '::' in 'TextureInfoFormatException' (sig: char * __thiscall (char *, const char *, const char *, const) — likely member function, needs IDA investigation
 WARN: functions[0x0043fec0]: '__thiscall' without '::' in 'SetWindowRect' (sig: int __thiscall (void *, void *)) — likely member function, needs IDA investigation
 WARN: functions[0x00445e50]: '__thiscall' without '::' in 'SetUIWndEnabled' (sig: int __thiscall (int)) — likely member function, needs IDA investigation
-WARN: functions[0x005061a0]: '__thiscall' without '::' in 'UpdateCCT' (sig: void __thiscall ()) — likely member function, needs IDA investigation
 WARN: functions[0x00506260]: '__thiscall' without '::' in 'ResetCCTList' (sig: char * __thiscall (int)) — likely member function, needs IDA investigation
-WARN: functions[0x00508370]: '__thiscall' without '::' in 'InitGlobal_CCBCamControlData_610' (sig: void __thiscall ()) — likely member function, needs IDA investigation
-WARN: functions[0x00508660]: '__thiscall' without '::' in 'ResetLightPositionAndDirection' (sig: int * __thiscall ()) — likely member function, needs IDA investigation
 WARN: functions[0x0041ca30]: '__thiscall' without '::' in 'SetCameraAnglesAndTarget' (sig: void __thiscall (int, int, int, int, int, int)) — likely member function, needs IDA investigation
-WARN: functions[0x005075e0]: '__thiscall' without '::' in 'UpdateCCTCircleMove' (sig: void __thiscall ()) — likely member function, needs IDA investigation
-WARN: functions[0x00507b20]: '__thiscall' without '::' in 'UpdateCCTMechanicsMove' (sig: void __thiscall ()) — likely member function, needs IDA investigation
-WARN: functions[0x00506340]: '__thiscall' without '::' in 'UpdateCCTLineMove' (sig: void __thiscall (CCCTData *, int)) — likely member function, needs IDA investigation
 WARN: functions[0x00515dd0]: '__thiscall' without '::' in 'DeleteEmptyObject' (sig: void * __thiscall (CCBSystem *, int)) — likely member function, needs IDA investigation
-WARN: functions[0x005062d0]: '__thiscall' without '::' in 'CaptureCurrentCamPos' (sig: bool __thiscall (CCCTData *, float *)) — likely member function, needs IDA investigation
 WARN: functions[0x004fd290]: '__thiscall' without '::' in 'ShowSneakAttackCaption' (sig: int __thiscall (CEffectSystem **, int)) — likely member function, needs IDA investigation
-WARN: functions[0x004a6730]: '__thiscall' without '::' in 'InitCCCTPool' (sig: CCCTData * __thiscall (CCCTData *)) — likely member function, needs IDA investigation
-WARN: functions[0x004a67b0]: '__thiscall' without '::' in 'ReleaseCCCTPool' (sig: void __thiscall (CCCTData *)) — likely member function, needs IDA investigation
-WARN: functions[0x0044d780]: '__thiscall' without '::' in 'UpdateCCCTPanels' (sig: int __thiscall (CCCTData *, float)) — likely member function, needs IDA investigation
-WARN: functions[0x00429a90]: '__thiscall' without '::' in 'CheckRoleVisible' (sig: int __thiscall (void *, float *)) — likely member function, needs IDA investigation
-WARN: functions[0x00541470]: '__thiscall' without '::' in 'InitUIQuadManager' (sig: UIQuadManager * __thiscall (UIQuadManager *)) — likely member function, needs IDA investigation
-WARN: functions[0x004019f0]: '__thiscall' without '::' in 'RenderSceneChild' (sig: void __thiscall (void *)) — likely member function, needs IDA investigation
 WARN: functions[0x0051d5c0]: '__thiscall' without '::' in 'BuildCombatScriptPath' (sig: void * __thiscall (CCBSystem *)) — likely member function, needs IDA investigation
 WARN: functions[0x0053d2f0]: '__thiscall' without '::' in 'SoundListContainsPointer' (sig: char __thiscall (void *, void *)) — likely member function, needs IDA investigation
 WARN: functions[0x00434760]: '__thiscall' without '::' in 'CloneScriptEntry' (sig: int * __thiscall (void *, int)) — likely member function, needs IDA investigation
@@ -63,7 +51,6 @@ WARN: CXX_GATE:baseline_stale:same_addr:0x44E980:OnVisible|Update
 WARN: CXX_GATE:baseline_stale:same_addr:0x4BEF50:_UIWnd|~UIWnd
 WARN: N15[advisory普查]: 7个有vtable类无ctor证据=伪造候选(身份案队列): CCBUICtrl,OpcodeEntryState,PalScriptWaitObj,ScreenEffectRingNode,SkillUI,SwordUI,UIPanel
 WARN: N16:退役字段遗留(迁移中, WARN) declaration_only=0 signature=30 sig=0 (structs 全域含 known_methods；清零后转硬错)
-WARN: REF:gen 树(1797644806)早于最新注解(1797646015)——生成头陈旧, resolve 结果以陈旧声明域为准; codegen 后复跑
 WARN: REF:sdk-platform-typedef globals:0x00573860:type type='const IID' —— SDK 平台 typedef（include/pal3 无定义，白名单 #693）
 WARN: N30全局重叠警告（4 类 445 对，判据/样例见 data/status/n30_explained.json）：无定义 35 / 容器视图 327 / 占位伪对象 78 / 元素视图 5
 WARN: N30: double-defined=0 / advisory=1 类,445 对
@@ -79,6 +66,20 @@ WARN: N20a[UIFrameContainer]:0x00442370 del 压制态 L1 载体(注册符号 va=
 WARN: N20a[UISceneFrm]:0x00459240 del 压制态 L1 载体(注册符号 va=0x00459240 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
 WARN: N20a[gbBinkVideo]:0x00524110 del 压制态 L1 载体(注册符号 va=0x00524110 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
 WARN: N22[dtor对偶闭环]: N22a 完全形缺失/误名 4 + N22b 裸claim 1 ——工作清单 data/status/n22_pair_closure.json(三态裁决逐案)
+WARN: name_drift: globals[0x00a00215] 注解名'byte_A00215' != IDB名'dword_A00215'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00a00219] 注解名'byte_A00219' != IDB名'dword_A00219'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00a00220] 注解名'byte_A00220' != IDB名'dword_A00220'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00a00224] 注解名'byte_A00224' != IDB名'dword_A00224'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00a00228] 注解名'byte_A00228' != IDB名'dword_A00228'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00a00230] 注解名'byte_A00230' != IDB名'dword_A00230'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00a00630] 注解名'byte_A00630' != IDB名'dword_A00630'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00a00700] 注解名'byte_A00700' != IDB名'unk_A00700'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00a00701] 注解名'byte_A00701' != IDB名'unk_A00701'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00a00702] 注解名'byte_A00702' != IDB名'unk_A00702'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00a00708] 注解名'byte_A00708' != IDB名'unk_A00708'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00a00b00] 注解名'byte_A00B00' != IDB名'unk_A00B00'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00a00b02] 注解名'byte_A00B02' != IDB名'dword_A00B02'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x00a00b06] 注解名'byte_A00B06' != IDB名'unk_A00B06'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x00d8b4a0] 注解名'dword_D8B4A0' != IDB名'unk_D8B4A0'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x0056af80] 注解名'stru_56AF80' != IDB名'byte_56AF80'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x005706cc] 注解名'stru_5706CC' != IDB名'byte_5706CC'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
@@ -113,7 +114,7 @@ WARN: N23[STRUCT-HOLE] 新增类 UIPanel uncovered=155B
   unknown: _fix_637_member_zero_subscript (pipeline/gen/stages/stage5_fixup.py:5410)
   unknown: _fix_637_unknown_libname (pipeline/gen/stages/stage5_fixup.py:5389)
   …余 90 条 unknown（PAL3_FIXUP_PROOF_FULL=1 看全量）
-  (advisory 明细 63 条已折叠为 8 类；PAL3_CHECK_FULL_WARN=1 看明细)
+  (advisory 明细 64 条已折叠为 8 类；PAL3_CHECK_FULL_WARN=1 看明细)
 
 0 new errors, 8 warnings — PASS
 

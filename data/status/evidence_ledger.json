@@ -6071,5 +6071,347 @@
       "verdict": "resolved",
       "note": "byte2 修复：SaleUI.cpp:8834 C2440/C2107/C2102"
     }
+  },
+  {
+    "id": "ev_0369",
+    "subject": "CEffMgr factory parameter types",
+    "claim": "0x4ceec0-0x4cfb20 工厂族 name/desc 参数是 const char* 非 CEffMgr/RenderTarget2/CEffectSystem 指针；0x4cded0 调用点 push 字符串地址 0x5d5484..0x5d54c0，工厂体复制到 this+0x58 的 name/desc 字段",
+    "evidence_refs": [
+      "original/PAL3.exe objdump 0x4cded0-0x4cdfc0 (push 0x5d5484..0x5d54c0, call 0x4ceec0..0x4cfb20)",
+      "asm/pal3/decomp/CEffMgr_CreateShockEffect... 0x4cfb20 decomp repnz scas/rep movs"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0370",
+    "subject": "thiscall free functions explicit this",
+    "claim": "23 个 thiscall 自由函数（ClearModelFlag/ctor/AllocEffect/Actor 系列/CUtil/LoadMainUITexture/GetCurrentNode/CCCTData/CCBCamControl 系列）缺显式 this 参数导致 apply parse_tinfo 失败；补 this 参数后与主库 decomp 签名一致",
+    "evidence_refs": [
+      "pipeline/ida/_logs/signature_failures.txt (fresh 29 failures)",
+      "asm/pal3/decomp/Actor_ResetTransformState_005309a0.json 等 23 个 decomp signature"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0371",
+    "subject": "apply global item resize",
+    "claim": "apply [6b] 对注解 global type 须先 del_items(DELIT_EXPAND,size) 再 SetType；否则 IDA SetType 对旧 byte/array item 返回 True 却不 resize（fresh 0xdda53c const int 保持 FF_BYTE size256，main 为 FF_DWORD size4）",
+    "evidence_refs": [
+      "pipeline/ida/apply_annotations.py:3888-3908",
+      "/tmp/apply_test2.log 0xdda53c"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0372",
+    "subject": "globals 0x5d5484 aQuake",
+    "claim": "PE .data 0x005d5484 = 'quake' char[6]；0x4cdfb5 push 0x5d5484 作 CEffMgr::InitEffClass 工厂 name 实参；main IDB 存量名 g_EffMgr 为误名",
+    "evidence_refs": [
+      "original/PAL3.exe objdump .data 0x5d5480",
+      "0x4cdfb5 push bashx5d5484"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0373",
+    "subject": "TextureInfoFormatException sig_model",
+    "claim": "0x53cf30 真签名 char *__thiscall(char *ArgList, const char *a2, const char *a3, const char *a4, int a5)；旧 sig_model return 串含函数名/cc null/参数名粘连导致 apply fail",
+    "evidence_refs": [
+      "asm/pal3/decomp/TextureInfoFormatException_0053cf30.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0374",
+    "subject": "byte2 globals 0x5d454c RenderTarget cpp path",
+    "claim": "PE .data 0x005d454c = D:\\Project\\PAL3\\effect\\RenderTarget.cpp char[40]；0x4bdb80 Logger::FormatException(...,file,39) file 实参",
+    "evidence_refs": [
+      "original/PAL3.exe objdump .data 0x5d4540",
+      "literal_pool.json 0x005d454c aDProjectPal3Ef"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0375",
+    "subject": "0x005dba30 g_szCBStageCamCppPath",
+    "claim": "PE .data 0x005dba30 = 'D:\\Project\\PAL3\\Combat\\CBStageCam.cpp' (37 chars+NUL); pushed as Logger::FormatException file arg at 0x504e97/0x504f97/0x50613f (call 0x53cef0) in CCBStageCam ctor/ReadStageCamConfig/CCBCamControl::LoadPointer.",
+    "evidence_refs": [
+      "original/PAL3.exe 0x5dba30 data; objdump 0x504e92-0x504ea8, 0x504f92-0x504fa8, 0x50613a-0x506150"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0376",
+    "subject": "CCBCamControl CCT methods ownership",
+    "claim": "0x005061a0/0x00506340/0x005062d0/0x005075e0/0x00507b20 为 CCBCamControl 成员（Join: body ecx=CCBCamControl*, 访问 m_nCurList@0x68FD0/m_nCurTask@0x68FD4/m_pCam@0x68FB4/m_pUtil@0x68FB8/m_bRunning@0x68FBC；调用点 0x505510 等 ecx=CCBCamControl+0；CCCTData.json 无方法且 CCCTData 是 m_CCT@0）",
+    "evidence_refs": [
+      "data/annotations/structs/CCBCamControl.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0377",
+    "subject": "gbLight ResetLightPositionAndDirection ownership",
+    "claim": "0x00508660 body 清 gbLight position@0x34/direction@0x40 两 gbVec3D 并返回 this；调用点 0x508517/0x50873f 构造 0xD8 gbLightObj 并 lea ecx,[obj+0x6C]（m_SysLight），故归 gbLight::ResetLightPositionAndDirection",
+    "evidence_refs": [
+      "data/annotations/structs/gbLight.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0378",
+    "subject": "UIScene RenderSceneChild ownership",
+    "claim": "0x004019f0 body 读 this+0x48/+0x4C/+0x58 与 UIScene 字段一致；caller UIScene::NotifyRender 0x421A10 从 m_pChildData 数组取出 UIScene* 作 ecx，归 UIScene::RenderSceneChild",
+    "evidence_refs": [
+      "data/annotations/structs/UIScene.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0379",
+    "subject": "tagRoleSlot CheckRoleVisible ownership",
+    "claim": "0x00429a90 body 读 this+0xF4/+0x218；caller 0x420E78 于 Scene 对象 this+0xE0 起 stride0x380（tagRoleSlot）数组逐项调用，ecx=元素起点，归 tagRoleSlot::CheckRoleVisible",
+    "evidence_refs": [
+      "data/annotations/structs/tagRoleSlot.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0380",
+    "subject": "UIScenePanel UpdateCCCTPanels ownership",
+    "claim": "0x0044d780 caller 0x44DDA2 mov ecx,esi（UIScenePanel*）；body 操作 this+0x20E0 起结构（UIScenePanel known_members 0x20E0 区），旧 CCCTData* 误标；归 UIScenePanel::UpdateCCCTPanels",
+    "evidence_refs": [
+      "data/annotations/structs/UIScenePanel.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0381",
+    "subject": "JusticeBookUI LoadMainUITexture ownership",
+    "claim": "0x00528d50 caller JusticeBookUI.cpp 137/259 传 ecx=JusticeBookUI*；body 访问 this+0xDB6C/+0xDB74/+0x372C（m_ParticlesA[36]）均在 JusticeBookUI size0xDB80 内，归 JusticeBookUI::LoadMainUITexture",
+    "evidence_refs": [
+      "data/annotations/structs/JusticeBookUI.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0382",
+    "subject": "UIQuadManager InitUIQuadManager ownership",
+    "claim": "0x00541470 caller 0x5415F0 mov ecx,offset 0x1894D90（&g_textureLibData+0x218）调用；body 写 this+0xC=3/+0x10..0x18=0/+0x1C=1/+0x1D=0 返回 this；归 UIQuadManager::InitUIQuadManager（类布局注解不全，弱类名证据）",
+    "evidence_refs": [
+      "data/annotations/structs/UIQuadManager.json"
+    ],
+    "authority": "B",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0383",
+    "subject": "PurgeEffect ctor/dtor ownership",
+    "claim": "0x004a6730/0x004a67b0 为 SwordUI ctor 0x4A6F10 对嵌入对象 this+0x5D718 的 ctor/dtor；body 构造 gbImage2D@+4/+0xCC、m_ItemNum@0x194、EffItem@0x198..0x1A4、m_isUpdateMerge@0x1A8，与 PDB PurgeEffect size428 一致；SwordUI m_PurgeEffect 类型改 PurgeEffect",
+    "evidence_refs": [
+      "data/annotations/structs/PurgeEffect.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0384",
+    "subject": "FightItem ClearModelFlag ownership",
+    "claim": "0x00538260 body 清 808B 记录（+4 name[32]/+0x24 ModelID[30]/+0x42 ImageID[30]/+0x60 desc[512]/+0x264 type/+0x284 rolevalue/+0x31C../+0x320/+0x324）与 FightItem 前800B 布局吻合；caller Actor::LoadActorModel 0x538500 对栈缓冲 200×0x328 循环调用（0x5389B2）；stride808 vs PDB800/+0x320尾部 待补，归 FightItem::ClearModelFlag",
+    "evidence_refs": [
+      "data/annotations/structs/FightItem.json"
+    ],
+    "authority": "B",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0385",
+    "subject": "0x00508370 InitGlobal_CCBCamControlData_610 non-member",
+    "claim": "0x00508370 body 只写 g_CCBCamControlData[+0x610..+0x61C]=573 并 ret，无 ecx/this 访问；0x508360 是 jmp 0x508370 的 CCBCamControl::HandleInput 入口 thunk；保持 functions.json free cdecl void()，不得加 this",
+    "evidence_refs": [
+      "data/annotations/functions.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0386",
+    "subject": "0x00c0a350 fDeltaTime global annotation",
+    "claim": "PE .data 0xc0a350 被 RoleSystem? 0x40c9a0+71 与 scAsmDecoder::Execute 读取，IDA auto 名 dword_C0A350/fDeltaTime；作为全局 float 注解（type float, evidence A）以消除 fresh/main resize 后生成代码未声明符号回归",
+    "evidence_refs": [
+      "data/annotations/globals.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0387",
+    "subject": "apply global item resize head guard",
+    "claim": "pipeline/ida/apply_annotations.py [6b] 全局类型统一 resize 必须限制 get_item_head(addr)==addr（仅对 item 头 DELIT_EXPAND）；否则会切裂重叠父 UDT item（g_17A7BData/g_CombatTaskData/g_StageRoleData），使成员名退化为自动名（27 C2065，S2 240/246）",
+    "evidence_refs": [
+      "pipeline/ida/apply_annotations.py"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0388",
+    "subject": "recover_extern_decls explicit this param name",
+    "claim": "recover_extern_decls._fmt_params 需把参数名 this 改为 _this，否则 generated free_functions.h 出现 `... Actor * this` 语法错误（fresh loop2 S2 91/244，42+ C2143）",
+    "evidence_refs": [
+      "pipeline/gen/stages/recover_extern_decls.py"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0389",
+    "subject": "literal_pool create_strlit renames strings",
+    "claim": "safe-text apply calls create_strlit without restoring literal_pool ida_name: aUiGamemainuiPr_9->aUiGamemainuiPr, aUiGamemainuiSw_44->aUiGamemainuiSw_0; stage4 store.literals (from stale ida_astring_names.json) misses new names, causing unresolved string globals/wrong literal. Fix: after create_strlit set_name(entry ida_name, SN_NOWARN|SN_FORCE) (test_literal_pool_name_restore 3 passed; 7 passed total).",
+    "evidence_refs": [
+      "data/annotations/literal_pool.json:0x005bc328,0x005d0754,0x0056b794",
+      "pipeline/ida/apply_annotations.py:literal_pool apply",
+      "pipeline/gen/data.py:1011-1018",
+      "tests/test_literal_pool_name_restore.py"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0390",
+    "subject": "IDB-only global types and item spans",
+    "claim": "fresh raw IDB lacks legacy main-IDB global types/spans: off_* const unsigned int/void*const, flt_C08164.. const float, dword_C083D8 const int, aPD_0 char[4], aUiGamemainuiPr char[32]; old main spans g_roleStateTable 8704, g_CCBStageSceneData 1752, g_vShockAxisX 12, g_textureLibData 584/536; generic resize shrink exposes interior dword/flt names. Added 113 globals annotations (2502->2615) with old/main IDB types/names; removed literal_pool 0x56b794 (mutex).",
+    "evidence_refs": [
+      "/tmp/unres_map2.tsv",
+      "/tmp/ann_candidates.txt",
+      "data/annotations/globals.json (new 113 entries)",
+      "/tmp/q_items.py idalib item queries"
+    ],
+    "authority": "B",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0391",
+    "subject": "C++ const globals need extern definitions",
+    "claim": "globals.cpp emitted namespace-scope const definitions without extern: internal linkage in C++, not visible to other TUs -> LNK2001 for dword_C083D8/flt_C0816C/off_5B0DA4/stru_1894D90 etc. Fix emit_headers.generate_globals_cpp to prefix extern on initialized const/string/POD/fnptr definitions (fresh codegen3 had no extern; fresh loop5 link 124 persisted).",
+    "evidence_refs": [
+      "pipeline/gen/stages/emit_headers.py:6508-6615",
+      "/tmp/fresh_loop5.log link section"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0392",
+    "subject": "IDA ignores unk_ prefix rename",
+    "claim": "IDA get_name refuses to rename to any name starting with unk_ even with SN_FORCE/force_name returning true (0x1894b84 stays dword_1894B84); annotations using unk_* names cannot be applied as names -> use dword_* names (updated globals 0x1894b84/D84/D88/D8C, 0xc083b8/c08650). ",
+    "evidence_refs": [
+      "/tmp/q_items.py set_name tests",
+      "data/annotations/globals.json:0x01894b84,0x01894d84,0x00c083b8"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0393",
+    "subject": "literal_pool name uniqueness gate + two-phase apply",
+    "claim": "annotation check 新增 LITERAL-NAME-DUP/GLOBAL-NAME-DUP/LITERAL-GLOBAL-NAME/LITERAL-FUNCTION-NAME 硬门禁（tests/test_name_uniqueness_gate.py 3 passed）；literal_pool 清理588条重复/冲突 ida_name（aAt 保留0x6089c0，aEmpty 保留 globals 0x5d8b70；同址重复 globals 两条删除）；apply literal_pool 改为 preflight（唯一/占用者/区间冲突）+两阶段改名（__pal3_lit_tmp_→终名）+postcondition，失败 exit4，撤回 deferred retry；根因证据：main 0x5bc328/0x5d0fcc 曾被 IDA 自动改 _9_0/_1_0 导致 link 两条 3681/4164 L1 615 未消，fresh raw 无旧名冲突内联正常",
+    "evidence_refs": [
+      "pipeline/check_annotations.py",
+      "pipeline/ida/apply_annotations.py",
+      "data/annotations/literal_pool.json",
+      "tests/test_name_uniqueness_gate.py",
+      "/tmp/main_loop6.log",
+      "/tmp/fresh_loop6.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-19",
+    "resolved": {
+      "date": "2026-12-19",
+      "verdict": "resolved",
+      "note": "main/fresh loop8 双绿 S2 246/246 L1 615 link 真缺口6；tests 14 passed；check PASS"
+    }
+  },
+  {
+    "id": "ev_0394",
+    "subject": "literal_pool non-head entries cleanup",
+    "claim": "apply postcondition 暴露 literal_pool 122 条地址非 IDB item head（落在 g_szGamePath char[256]/g_EffMgrData tagEffMgrData/g_RoleSystemData/小 float/dword 等已有 item 内部），create_strlit/set_name 对非 head 静默失败；已从 literal_pool.json 删除这122条（6297→6175），apply preflight 增加 get_item_head(va)==va 硬检查、application 跳过非 head；main/fresh apply8 均 exit0（ok=5127 skip=1048）；旧行为静默 skip 导致 main/fresh 多出 _9_0/_1_0/未解析字符串与潜在坏状态",
+    "evidence_refs": [
+      "pipeline/ida/apply_annotations.py",
+      "data/annotations/literal_pool.json",
+      "/tmp/main_apply8.log",
+      "/tmp/fresh_apply8.log",
+      "pipeline/ida/_logs/apply_annotations_log.txt"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-19",
+    "resolved": {
+      "date": "2026-12-19",
+      "verdict": "resolved",
+      "note": "删除122条 non-head literal_pool 条目后 main/fresh apply8 exit0，loop8 双绿"
+    }
   }
 ]

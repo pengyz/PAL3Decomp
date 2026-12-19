@@ -2,18 +2,18 @@
   "meta": {
     "census": {
       "census_source": "/home/peng/workspace/PAL3Decomp/data/status/link_census.json",
-      "generated_at": "2026-12-19T10:27:16",
-      "unique": 8
+      "generated_at": "2026-12-19T19:55:28",
+      "unique": 9
     },
-    "total": 8,
+    "total": 9,
     "counts": {
       "crt_boundary": 2,
       "unit_not_linked": 0,
       "declared_undefined": 6,
       "signature_mismatch": 0,
-      "engine_sdk_boundary": 0
+      "engine_sdk_boundary": 1
     },
-    "sum": 8,
+    "sum": 9,
     "rule": "one symbol -> one bucket; precedence CRT > __imp_ > gb > def/status > no-def"
   },
   "buckets": {
@@ -75,11 +75,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:73",
+        "census_ref": "link_census:77",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:73"
+        "evidence_file_line": "data/status/link_census.json:77"
       },
       {
         "symbol": "?InitEffClass@CEffMgr@@QAEHXZ",
@@ -87,7 +87,7 @@
         "class": "CEffMgr",
         "method": "InitEffClass",
         "ref_sites": 1,
-        "census_ref": "link_census:76",
+        "census_ref": "link_census:80",
         "annotation_ref": "data/annotations/structs/CEffMgr.json:329",
         "sig_model": {
           "return": "int",
@@ -107,11 +107,11 @@
         "class": null,
         "method": "sub_53F570",
         "ref_sites": 1,
-        "census_ref": "link_census:79",
+        "census_ref": "link_census:83",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:79",
+        "evidence_file_line": "data/status/link_census.json:83",
         "source_ref": "pal3/src/Render/TextureLib.cpp:15"
       },
       {
@@ -120,7 +120,7 @@
         "class": "SceneObj",
         "method": "ProcessNearby",
         "ref_sites": 1,
-        "census_ref": "link_census:82",
+        "census_ref": "link_census:86",
         "annotation_ref": "data/annotations/structs/SceneObj.json:654",
         "sig_model": {
           "cc": "thiscall",
@@ -143,6 +143,18 @@
       }
     ],
     "signature_mismatch": [],
-    "engine_sdk_boundary": []
+    "engine_sdk_boundary": [
+      {
+        "symbol": "?ResetLightPositionAndDirection@gbLight@@QAEPAU1@XZ",
+        "raw_symbol": "?ResetLightPositionAndDirection@gbLight@@QAEPAU1@XZ",
+        "class": "gbLight",
+        "method": "ResetLightPositionAndDirection",
+        "ref_sites": 2,
+        "census_ref": "link_census:73",
+        "bucket": "engine_sdk_boundary",
+        "reason": "gbengine SDK 类（无 repo 实现）",
+        "evidence_file_line": "data/status/link_census.json:73"
+      }
+    ]
   }
 }
