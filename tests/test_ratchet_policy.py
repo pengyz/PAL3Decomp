@@ -224,3 +224,106 @@ def test_write_baseline_output_no_write_baseline_skips(tmp_path, capsys):
     assert compare_pal3.write_baseline_output(path, payload, args) is False
     assert not path.exists()
     assert 'baseline NOT written (--no-write-baseline)' in capsys.readouterr().out
+
+
+def _prepare_compare_run(tmp_path, monkeypatch, *, scoped=None):
+    """Environment for compare_pal3.main(): fake census/model/compare, real writers."""
+    import sys
+
+    import pipeline.probe_compile as probe_compile
+
+    census = tmp_path / 'census.json'
+    census.write_text(json.dumps({
+        's2': {'results': [{'unit': 'UnitA.cpp', 'status': 'ok'}]},
+    }), encoding='utf-8')
+    baseline = tmp_path / 's4_baseline.json'
+    baseline.write_text(json.dumps({'stats': {'match_L1': 777}}), encoding='utf-8')
+    old_mtime_ns = baseline.stat().st_mtime_ns
+
+    monkeypatch.setattr(compare_pal3, 'CENSUS', census)
+    monkeypatch.setattr(compare_pal3, 'OUT_JSON', baseline)
+    monkeypatch.setattr(compare_pal3, 'OUT_REG', tmp_path / 'pal3_registry.jsonl')
+    monkeypatch.setattr(compare_pal3, 'SCOPED_OUTPUT', scoped)
+    monkeypatch.setattr(compare_pal3, 'load_decomp_index', lambda: {})
+    monkeypatch.setattr(compare_pal3, 'build_mangled_map', lambda idx: ({}, 0))
+    monkeypatch.setattr(compare_pal3, 'build_basename_index', lambda idx: {})
+    monkeypatch.setattr(compare_pal3, 'exe_text_image', lambda: (0, b'', 0, 0))
+    monkeypatch.setattr(
+        compare_pal3, 'compare_units',
+        lambda *a, **k: (
+            {'match_L1': 3, 'partial': 1, 'matched': 4, 'symbols': 5},
+            [{'va': 1, 'name': 'n', 'file': 'UnitA.cpp', 'status': 'partial',
+              'match_pct': 50, 'size': 4}],
+            {'UnitA.cpp': [{'name': 'n'}]},
+        ),
+    )
+    monkeypatch.setattr(compare_pal3, '_L1_IDS', {('n', 1, 4)})
+    monkeypatch.setattr(probe_compile, 'keep_build_for_units', lambda *a, **k: None)
+    return baseline, old_mtime_ns, sys
+
+
+def _run_compare_main(monkeypatch, sysmod, argv):
+    monkeypatch.setattr(sysmod, 'argv', argv)
+    compare_pal3.main()
+
+
+def test_flags_matrix_no_write_baseline_keeps_baseline_and_report_missing(
+        tmp_path, monkeypatch, capsys):
+    baseline, old_mtime_ns, sysmod = _prepare_compare_run(tmp_path, monkeypatch)
+    flags_report = tmp_path / 'flags_matrix.json'
+    before = baseline.read_text(encoding='utf-8')
+
+    _run_compare_main(monkeypatch, sysmod,
+                      ['compare_pal3.py', '--flags-matrix', '--no-write-baseline'])
+
+    assert baseline.read_text(encoding='utf-8') == before
+    assert baseline.stat().st_mtime_ns == old_mtime_ns
+    assert not flags_report.exists(), 'flag must suppress the flags-matrix report too'
+    assert 'flags matrix NOT written (--no-write-baseline)' in capsys.readouterr().out
+
+
+def test_flags_matrix_writes_only_flags_report_not_baseline(tmp_path, monkeypatch):
+    baseline, old_mtime_ns, sysmod = _prepare_compare_run(tmp_path, monkeypatch)
+    before = baseline.read_text(encoding='utf-8')
+
+    _run_compare_main(monkeypatch, sysmod, ['compare_pal3.py', '--flags-matrix'])
+
+    assert baseline.read_text(encoding='utf-8') == before
+    assert baseline.stat().st_mtime_ns == old_mtime_ns
+    report = json.loads((tmp_path / 'flags_matrix.json').read_text(encoding='utf-8'))
+    assert report['generated_by'] == 'pipeline/compare_pal3.py'
+    assert {r['label'] for r in report['results']} >= {'probe-defaults', 'hypothesis'}
+
+
+def test_flags_matrix_scoped_writes_scoped_flags_file_only(tmp_path, monkeypatch):
+    baseline, old_mtime_ns, sysmod = _prepare_compare_run(
+        tmp_path, monkeypatch, scoped='UnitA')
+    before = baseline.read_text(encoding='utf-8')
+
+    _run_compare_main(monkeypatch, sysmod, ['compare_pal3.py', '--flags-matrix'])
+
+    assert baseline.read_text(encoding='utf-8') == before
+    assert baseline.stat().st_mtime_ns == old_mtime_ns
+    assert (tmp_path / 's4_scoped_UnitA_flags_matrix.json').exists()
+    assert not (tmp_path / 's4_scoped_UnitA.json').exists()
+    assert not (tmp_path / 'flags_matrix.json').exists()
+
+
+def test_normal_no_write_baseline_keeps_detail_registry_identity(
+        tmp_path, monkeypatch, capsys):
+    baseline, old_mtime_ns, sysmod = _prepare_compare_run(tmp_path, monkeypatch)
+    before = baseline.read_text(encoding='utf-8')
+
+    _run_compare_main(monkeypatch, sysmod,
+                      ['compare_pal3.py', '--no-write-baseline', '--no-layout'])
+
+    assert baseline.read_text(encoding='utf-8') == before
+    assert baseline.stat().st_mtime_ns == old_mtime_ns
+    assert json.loads((tmp_path / 's4_diff_detail.json').read_text(
+        encoding='utf-8'))['l1'] == 3
+    assert 'UnitA.cpp' in (tmp_path / 'pal3_registry.jsonl').read_text(encoding='utf-8')
+    assert json.loads((tmp_path / 's4_l1_identity_cur.json').read_text(
+        encoding='utf-8')) == [['n', 1, 4]]
+    out = capsys.readouterr().out
+    assert 'baseline NOT written (--no-write-baseline)' in out
+    assert 'report ->' not in out, 'must not claim a baseline report was generated'
