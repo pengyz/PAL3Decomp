@@ -306,20 +306,6 @@
   },
   "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
  },
- "0x00538260": {
-  "name": "ClearModelFlag",
-  "source": " | 25账目续 2026-10-17（verifier·五面深读·证据账目制）：⚠️ 五面未满（raw-offset 自由函数成员面不可达）⇒ 挂账不赋名；已记调用者/被调面：域件·Actor LoadActorModel/DoSceneTransition 域 | [free_helper 确认 20261122] ArraySort(0x401810)=ForEach stride 批量调用器 push 0x538260 字面量回调 + 唯一调用点 mov ecx,esi (thiscall/fastcall 同形, 无成员专属形态) + free_functions.h:79 全局声明在册——classless thiscall 工具族五面确认 | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "face3_rule": "thiscall ⇒ 第③面=this[+N] 形（成员偏移 ✓ 本不需降级）",
-  "source_note": "[余 14 补面 2026-10-17·五面满卡] ClearModelFlag（①Actor::LoadActorModel + DoSceneTransition ✓ ③this[612]=0 零化 ✓ ④Actor ✓ ⑤模型载入态清 ✓）——face3 规则执行 · A 级 conf 92 | [归属 2026-10-17] 类=Actor（五面卡面证）",
-  "free_helper_confirmed": true,
-  "sig_model": {
-   "return": "CHAR *",
-   "cc": "thiscall",
-   "params": [],
-   "varargs": false,
-   "pending": false
-  }
- },
  "0x00540070": {
   "name": "gbUIQuad_RenderTextured",
   "name_note": "取 gbVertPoolMgr 的 0x114 字节动态顶点缓冲，调 gbDynVertBuf::RenderUIQuad(quad,1,g_pRenderEffect_1895050,0)；17 个调用点全在 *::Render（A 级体形，B 级语义）",
@@ -417,18 +403,6 @@
      "name": "param_1"
     }
    ],
-   "varargs": false,
-   "pending": false
-  }
- },
- "0x00452580": {
-  "name": "ctor",
-    "name_note": "N28批次判定：改名 _todo_ctor→ctor。source+disasm：0x452580 SEH 序言，组装 UIListBox@0、UIAnimateCtrlEX@0x48、UITitle_BBTY@0x43C 三子对象并写自表 vtable，是 NavFaceLayer 复合体构造函数。",
-  "source": " | 错位修正 2026-10-16（verifier A 级）：真身=0x56B1BC 三子对象复合体的 **ctor**（disasm 0x452580 SEH 序言 + 三子对象组装 UIListBox@0/UIAnimateCtrlEX@0x48/UITitle_BBTY@0x43C + 末位写自表 vtable 实证）；现名 GetFaceNum 为错位（返回 this 的 ctor 挂了 getter 名）；签名 `int __cdecl()` 亦错——真身 __thiscall（ecx=this 实证） 返回 this（mov eax,esi）⇒ 改 `void *__thiscall()`；真名待语义考（复合体挂账中），占位名 _todo_ 非伪语义（无地址后缀） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "sig_model": {
-   "return": "void *",
-   "cc": "thiscall",
-   "params": [],
    "varargs": false,
    "pending": false
   }
@@ -1113,20 +1087,6 @@
    "pending": false
   },
   "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
- },
- "0x004c9610": {
-  "name": "AllocEffect",
-  "source": "canonical签名同步20261114 (struct methods=头真值, functions.json=IDB类型源) | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "flags": [
-   "pure_virtual"
-  ],
-  "sig_model": {
-   "return": "void*",
-   "cc": "thiscall",
-   "params": [],
-   "varargs": false,
-   "pending": false
-  }
  },
  "0x00401c70": {
   "name": "FileSysInit",
@@ -2350,34 +2310,34 @@
  "0x0053cf30": {
   "name": "TextureInfoFormatException",
   "sig_model": {
-   "return": "char * Texture_Info_FormatException",
-   "cc": null,
+   "return": "char *",
+   "cc": "thiscall",
    "params": [
     {
-     "type": "char *ArgList",
-     "name": null
+     "type": "char *",
+     "name": "ArgList"
     },
     {
-     "type": "const char *pszName",
-     "name": null
+     "type": "const char *",
+     "name": "a2"
     },
     {
-     "type": "const char *pszName2",
-     "name": null
+     "type": "const char *",
+     "name": "a3"
     },
     {
-     "type": "const char *pszName3",
-     "name": null
+     "type": "const char *",
+     "name": "a4"
     },
     {
      "type": "int",
-     "name": "nVal"
+     "name": "a5"
     }
    ],
    "varargs": false,
    "pending": false
   },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
+  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建 [fresh-IDB等价性 20261219] sig_model 重写：旧 return 串含函数名/cc null/参数类型含参数名粘连(A级)"
  },
  "0x0053cf80": {
   "name": "InitLogFiles",
@@ -2998,42 +2958,6 @@
   },
   "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
  },
- "0x005309a0": {
-  "name": "ResetTransformState",
-  "source_note": "[试点 2026-10-20·签名核验] ③成员访问=m_InnerActor/m_dwMatMsg/m_fAngleDeg/m_fBlendWeight/m_bChangedMat（变换/材质域 ✓）②被调用者=CheckDistance/SetMaterialName/lstrcpyA ④Actor（21 命中 0 未解析）；返回 result:int ✓；名与访问域相符。",
-  "sig_model": {
-   "return": "int",
-   "cc": "thiscall",
-   "params": [],
-   "varargs": false,
-   "pending": false
-  },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
- },
- "0x00538ce0": {
-  "name": "ClearActionFlags",
-  "source_note": "[试点 2026-10-20·签名核验] ③成员访问=m_actarray_begin/end/capacity_end/m_pact/m_name/m_fScale ②被调用者=memset（清零）④Actor（7 命中 0 未解析）；返回 result:int ✓；名与 memset 清动作域相符。",
-  "sig_model": {
-   "return": "int",
-   "cc": "thiscall",
-   "params": [],
-   "varargs": false,
-   "pending": false
-  },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
- },
- "0x005363a0": {
-  "name": "ResetDefaultState",
-  "source_note": "[五面证据] ①调用者=SceneObj::CreateUI（初始化点）、SceneObj::CleanupInternal（清理点，且 `return Actor::ResetDefaultState((Actor*)this);` ⇒ 返回值被上抛）②被调用者=无 ③成员访问=m_nActionState(+0x154=340)/m_nActionType(+0x14C=332)/m_bActionFlag1(+0x14D=333) 三个动作域字段全部清零（3 命中 0 未解析；A 级 asm 逐条核对 `mov [ecx+154h],eax` / `mov [ecx+14Ch],al` / `mov [ecx+14Dh],al`）④类归属=Actor（3 命中 0 未解析）⑤交互模式=无字面量，纯清零。返回值=int（asm `xor eax,eax` 后 `retn`，0 个栈参；调用方 CleanupInternal 将其返回值上抛，故保留 int 而非 void）。名 ResetDefaultState 与「创建 + 清理两个生命周期点把动作三元组归零」相符。",
-  "sig_model": {
-   "return": "int",
-   "cc": "thiscall",
-   "params": [],
-   "varargs": false,
-   "pending": false
-  },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
- },
  "0x005371b0": {
   "name": "SetActionByName",
   "source_note": "[五面证据] ①调用者=RoleSystem::PlayAction(char *pszAction,int) 传 `pszAction`（动作名串）、RoleSystem::GetCount 传 `aC08` 字面量、RoleSystem::StopAndResetPath 传 0（走 NULL 分支）、CCBStage::SetParam 传 `byte_17AB818`、CCBStage::GetPointerPos 传按索引取出的串 ⇒ ①面直接证明参 1 = **动作名字符串**（原签名标 `int bVisible` 与 strcpy/strlwr 用法矛盾）②被调用者=gbCrc32Compute(名字) → Actor::ValidateInput(this, crc, m_pact)（合法性校验）→ gbActor::GotoAction(m_pact, 名字, pszOpt1, pszOpt2)（切换动作）→ gbVisNode::PopMessage 循环排空消息 → 若 m_szTexture[0] 非空则 vcall(m_pact->pBody, m_szTexture, vtable+0x3C) ③成员访问=m_dwMatMsg(+0x21C=540，strcpy + _strlwr 小写化的名字缓冲)、m_pact(+0x10=16)、m_szTexture(+0x118=280)（3 命中 0 未解析）④类归属=Actor（3 命中 0 未解析）⑤交互模式=动作名字面量 aC08 / byte_17AB818、_strlwr 小写化、gbCrc32Compute 哈希。返回值=void（asm `retn 0Ch` = **3 个栈参**）。⚠️ 原名 `SetVisible` 被证伪：函数体无任何可见性开关。参 2/3 原样转发给 gbActor::GotoAction(char*,char*,char*) 第 2/3 参，语义未定 ⇒ 取中性名 pszOpt1/pszOpt2。",
@@ -3079,19 +3003,6 @@
      "name": null
     }
    ],
-   "varargs": false,
-   "pending": false
-  },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
- },
- "0x00539d60": {
-  "name": "ClearAllActions",
-  "source_note": "[五面证据] ①调用者=asm/反编译全图 0 个直接调用点 ②被调用者=Actor::ClearAllocBuffers（逐元素析构，步长 164）③成员访问=m_name(+0x14/+0x18=20/24，`*(this+24)=*(this+20)` = 向量2 的 end=begin 清空)、m_actarray_begin/m_actarray_end(+4/+8，向量1，逐个 164B 元素析构后 end=begin)、m_pAllocBuf/m_fTransitionSpeed(+0x24/+0x28=36/40，向量3 的 end=begin)（3 命中 0 未解析）④类归属=Actor（3 命中 0 未解析）⑤交互模式=三组 begin/end 同时归位 + 164B ActionEntry 逐个析构 ⇒ 「清空动作数组族」。返回值=this（asm 尾 `mov eax,[esp+20h+var_8]` 取回保存的 this 后 `retn`，0 个栈参）。名 ClearAllActions 与「逐个析构 ActionEntry 并清空三个数组」相符。 | [evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
-  "evidence_level": "B",
-  "sig_model": {
-   "return": "Actor *",
-   "cc": "thiscall",
-   "params": [],
    "varargs": false,
    "pending": false
   },
@@ -3218,66 +3129,6 @@
    "pending": false
   }
  },
- "0x0044cb30": {
-  "name": "InitParticles",
-  "source_note": "[五面证据] ①调用者=UIScenePanel::CreateSettingsUI（**调用面存疑**：与粒子初始化语境不符，疑为该调用者自身命名失真）②被调用者=RoleSystem_InitDefaultPositions、UIPushButton::CreateFromTemplate（逐元素创建）、rand（`%0x12`=18 取纹理索引 / `%255` / `%10+10` 再 `*0.1`）、RoleCamera::InitParticles(this)（尾部 `return` 上抛）③成员访问=m_pParticleData(+0x200=512，取址作 208B 步长数组基)、m_bDirFlag(+0x2AC=684，取址作另一 208B 步长数组基)（2 命中 0 未解析）④类归属=**存疑**：数组基 +512 起以 208B 步长迭代 22 个元素（off_59DD18..off_59DD70 边界），512 + 22*208 ≫ 820（Actor binary_size）⇒ 不是单个 Actor；且 +684 处又一个 208B 数组与之重叠 ⑤交互模式=off_59DD18 / 59DD60 / 59DD70（.data BSS 数组边界，运行期填充，非静态字符串表）、128×128 RECT、rand() 随机化。返回值=int（`return RoleCamera::InitParticles((RoleCamera*)this)`，asm `retn` = 0 个栈参）。名 InitParticles 与「m_pParticleData 域 + 随机参数逐元素初始化 + 尾部 RoleCamera::InitParticles」相符，但调用面/布局面存疑 ⇒ 未达 60，按铁律**不升为正名**（保留原名、conf<60）。",
-  "sig_model": {
-   "return": "int",
-   "cc": "thiscall",
-   "params": [],
-   "varargs": false,
-   "pending": false
-  },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
- },
- "0x00530f20": {
-  "name": "IsWithinBoundRadius",
-  "source_note": "[五面证据] ①调用者=Actor::UpdateFrame：`if ( Actor::GetBoundRadius(this) && this->m_bDirFlag ) { this->m_bStateFlag = 1; Actor::UpdateAnimState(this, 1); ... }` ⇒ 返回值被当**布尔门**使用 ②被调用者=sub_52FBD0（MiniGame2Scene::GetOBBox，取 p 的 OBBox）、gbOBBox::GetRadius、fabs ③成员访问=m_pRoleState(+0x308=776，作大对象指针 p)、m_fDistAccum(+0x290=656，作 float 参与差值)（2 命中 0 未解析）④类归属=Actor（2 命中 0 未解析）⑤交互模式=无路径/字面量。返回值=**bool**（A 级 asm：`fcomp` + `fnstsw ax; test ah,41h`，两路 `mov al,1` / `xor al,al` 后 `retn`，0 个栈参）。⚠️ 原名 `GetBoundRadius` 被证伪：函数不返回任何半径，返回的是 `gbOBBox::GetRadius(OBBox) > fabs(this->m_fDistAccum - p[0xE90])` 的**比较结果** ⇒ 改 `IsWithinBoundRadius`（判定自身是否落在包围半径内）。",
-  "sig_model": {
-   "return": "bool",
-   "cc": "thiscall",
-   "params": [],
-   "varargs": false,
-   "pending": false
-  },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
- },
- "0x00536a80": {
-  "name": "FastInit",
-  "source_note": "[五面] ①调用者=待补 ②被调用者=memset（清零族）③成员访问=m_actarray_begin/end/capacity_end/type/m_name/m_szTexture/m_dwMatMsg（动作数组+名+纹理域全清）④类归属=Actor（7 命中 0 未解析）⑤交互模式=单次 memset 批量初始化。ret=void。名 FastInit 与 memset 全清域相符。",
-  "sig_model": {
-   "return": "void",
-   "cc": "thiscall",
-   "params": [],
-   "varargs": false,
-   "pending": false
-  },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
- },
- "0x005381d0": {
-  "name": "InitAnimSequence",
-  "source_note": "[五面] ①调用者=待补 ②被调用者=memset（清零）③成员访问=m_actarray_begin/end/capacity_end/type/m_fRoleParam2/m_fScale/m_name/m_pact（动作序列域）④类归属=Actor（8 命中 0 未解析）⑤交互模式=memset + ret=&m_actarray_type。ret=**char***（`return &this->m_actarray_type`，:实证）。名 InitAnimSequence 与动作序列域相符。",
-  "sig_model": {
-   "return": "char *",
-   "cc": "thiscall",
-   "params": [],
-   "varargs": false,
-   "pending": false
-  },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
- },
- "0x005375f0": {
-  "name": "ClearPathBuffer",
-  "source_note": "[五面] ①调用者=待补 ②被调用者=Free/delete/nullsub_2（释放族）③成员访问=m_pAllocBuf/m_fTransitionPos/m_fTransitionSpeed/m_fMoveSpeed/m_actarray_begin/end/capacity_end/m_name（路径缓冲+过渡参数域）④类归属=Actor（8 命中 0 未解析）⑤交互模式=Free/delete 释放缓冲。ret=void。名 ClearPathBuffer 与释放 m_pAllocBuf 相符。",
-  "sig_model": {
-   "return": "void",
-   "cc": "thiscall",
-   "params": [],
-   "varargs": false,
-   "pending": false
-  },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
- },
  "0x00530c00": {
   "name": "UpdateAnimState",
   "source_note": "[五面] ①调用者=待补 ②被调用者=ProcessInstance/SetMaterialName/StopBlinkUI/UIAnimateCtrlEX_SwapBuffer（动画+UI 缓冲交换族）③成员访问=m_actarray_type/m_bDirFlag/m_dwMatMsg/m_nAnimCounter（动画计数+方向标志）④类归属=Actor（4 命中 0 未解析）⑤交互模式=动画状态机推进。ret=bool（result）。名 UpdateAnimState 与 m_nAnimCounter/动画族相符。",
@@ -3290,42 +3141,6 @@
      "name": "bForce"
     }
    ],
-   "varargs": false,
-   "pending": false
-  },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
- },
- "0x00536ff0": {
-  "name": "UpdateAllActions",
-  "source_note": "[五面] ①调用者=待补 ②被调用者=DestroyActor（销毁族）③成员访问=m_actarray_begin/end/m_dwMatMsg/m_pact（动作数组域）④类归属=Actor（4 命中 0 未解析）⑤交互模式=遍历动作数组 + 销毁。ret=int（result）。名 UpdateAllActions 与遍历 actarray 相符。",
-  "sig_model": {
-   "return": "int",
-   "cc": "thiscall",
-   "params": [],
-   "varargs": false,
-   "pending": false
-  },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
- },
- "0x005394d0": {
-  "name": "ClearActionArrays",
-  "source_note": "[五面] ①调用者=待补 ②被调用者=仅自身递归（清空逻辑）③成员访问=m_actarray_begin/end/capacity_end/m_name/m_pact（动作数组三元组 + 名）④类归属=Actor（5 命中 0 未解析）⑤交互模式=三元组 reset。ret=int*（result）。名 ClearActionArrays 与 actarray 三元组清空相符。",
-  "sig_model": {
-   "return": "int *",
-   "cc": "thiscall",
-   "params": [],
-   "varargs": false,
-   "pending": false
-  },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
- },
- "0x00537a30": {
-  "name": "ClearAllocBuffers",
-  "source_note": "[五面] ①调用者=待补 ②被调用者=delete（释放族）③成员访问=m_nAnimBuffer/m_nParticleBuffer/m_vecBonePos/m_vecTargetPos（分配缓冲+骨骼/目标位向量）④类归属=Actor（4 命中 0 未解析）⑤交互模式=逐个 delete 释放缓冲。ret=void。名 ClearAllocBuffers 与 delete 释放 m_*Buffer/m_vec* 相符。",
-  "sig_model": {
-   "return": "void",
-   "cc": "thiscall",
-   "params": [],
    "varargs": false,
    "pending": false
   },
@@ -3871,21 +3686,6 @@
    "pending": false
   }
  },
- "0x00523cb0": {
-  "name": "Method_3CB0",
-    "name_note": "N28批次判定：保留 Method_3CB0。source：CUtil ctor 证继承 UIListBox；m_nTodo_160 仅 ctor 清零，本函数非零恒 0，调用者 cmp eax,5 恒走 B 分支；无真语义。",
-  "source": "[考证反转 20261122] 迁移尝试回滚: CUtil ctor 证明继承 UIListBox(bases 缺失待补)+m_nTodo_160@0x160 写入面=仅 ctor 清零(5B) ⇒ Method_3CB0 非零计数恒 0 ⇒ 调用者 cmp eax,5 恒走 B 分支(A 分支死逻辑)。无真语义可命名(N12 拦占位/编名=新伪语义)——保持自由条目, 警告=诚实现调查清单",
-  "sig_model": {
-   "return": "int",
-   "cc": "thiscall",
-   "params": [],
-   "varargs": false,
-   "pending": false
-  },
-  "evidence_level": "verified",
-  "free_helper_confirmed": true,
-  "free_helper_basis": "[#474] ECX 体内偏移访问/ecx→寄存器证实 __thiscall ABI；全库无任何 structs 类方法归属（孤儿/退役条目，真主类未证）⇒ 按无类全局 thiscall 助手登记；不冒充类成员"
- },
  "0x0053a060": {
   "name": "InitAction",
   "source_note": "[五面] ①调用者=待补 ②被调用者=仅自身递归 ③成员访问=m_actarray_begin/end/capacity_end/type（动作数组三元组）④类归属=Actor（4 命中 0 未解析）⑤交互模式=动作数组初始化。ret=int*（result）。名 InitAction 与 actarray 三元组初始化相符。"
@@ -3967,28 +3767,18 @@
   "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只",
   "name_note": "[static裁决 20261123] 探针 static_thiscall_adjudicator_20261123 全调用点无ecx写/fn指针值传递/DLGPROC API契约——static成员形正确(ProcessMouse在库先例), sig_model cc thiscall→cdecl(IDB归属惯性矫正)"
  },
- "0x00528d50": {
-  "name": "LoadMainUITexture",
-  "_misattrib_evidence": "max_offset=56180>class_size=200",
-  "evidence_level": "unverified",
-  "sig_model": {
-   "return": "int",
-   "cc": "thiscall",
-   "params": [],
-   "varargs": false,
-   "pending": false
-  },
-  "source": "20261124 SceneMgr 捏造实锤退役归位(archive/scenemgr_retired_20261124.json); 挂账: thiscall 接收者未证(LoadMainUITexture this=Render_14/OnMessage_12 局部 ebx; GetCurrentNode this=_init_44f8d0 局部 eax)——归位自由条目待接收者溯源后重归属",
-  "free_helper_confirmed": true,
-  "free_helper_basis": "[#474] ECX 体内偏移访问/ecx→寄存器证实 __thiscall ABI；全库无任何 structs 类方法归属（孤儿/退役条目，真主类未证）⇒ 按无类全局 thiscall 助手登记；不冒充类成员"
- },
  "0x0052ec90": {
   "name": "GetCurrentNode",
   "evidence_level": "unverified",
   "sig_model": {
-   "return": "int *",
+   "return": "char *",
    "cc": "thiscall",
-   "params": [],
+      "params": [
+    {
+     "type": "char *",
+     "name": "this"
+    }
+   ],
    "varargs": false,
    "pending": false
   },
@@ -4153,19 +3943,6 @@
    "pending": false
   }
  },
- "0x005061a0": {
-  "name": "UpdateCCT",
-  "name_source": "decomp 体+调用点 2026-12-16",
-  "name_note": "batch 转正：推进 CCCTData 当前 CCT 序列（x_low/y 索引 m_nCCTIndex；bFinished 时 y++ 并在超 IsEditorCamValid 时清 fp[3]、StartPos.y=NAN；未完成则 DestroyAllEffect + 按 bRandSwing/bLineMove/bMechanicsMove 调 sub_506340/5075E0/507B20）。调用点 0x505510（CCBCamControl::Update 内 if(m_bRunning) sub_5061A0(&m_CCT)）。",
-  "source": "[batch 转正 2026-12-16] sub_5061A0→UpdateCCT；thiscall(CCCTData* this)+0 栈参，sig_model 与 ClearModelFlag 同形(cc=thiscall params=[]，发射时 codegen 注入 _this)。",
-  "sig_model": {
-   "return": "void",
-   "cc": "thiscall",
-   "params": [],
-   "varargs": false,
-   "pending": false
-  }
- },
  "0x00506260": {
   "name": "ResetCCTList",
   "name_source": "decomp 体+调用点 2026-12-16",
@@ -4188,24 +3965,11 @@
   "name": "InitGlobal_CCBCamControlData_610",
   "name_source": "disasm+数据段实读 2026-12-16",
   "name_note": "batch 转正：全局初始化器（非成员，无 this 访问）：读 .data 0x56fd9c/a0/a4/a8 各=491 后 +0x52 写 g_CCBCamControlData[1552..1564]（+0x610..+0x61C）=573；0x508360 jmp 0x508370 (HandleInput thunk)；同类先例 0x5081E0 InitGlobal_CCBCamControlData（写 +0x5B4..）；_610 为 C8 同名双址消歧后缀。",
-  "source": "[batch 转正 2026-12-16] sub_508370→InitGlobal_CCBCamControlData_610；disasm `mov eax,ds:0x56fd9c;...add 0x52; mov ds:0x17ab574..580`，PE 实读四常量=491⇒573；thiscall 0 栈参保持。",
+  "source": "[batch 转正 2026-12-16] sub_508370→InitGlobal_CCBCamControlData_610；disasm `mov eax,ds:0x56fd9c;...add 0x52; mov ds:0x17ab574..580`，PE 实读四常量=491⇒573；cdecl free 助手（无 ecx 访问）。",
   "sig_model": {
    "return": "void",
-   "cc": "thiscall",
-   "params": [],
-   "varargs": false,
-   "pending": false
-  }
- },
- "0x00508660": {
-  "name": "ResetLightPositionAndDirection",
-  "name_source": "decomp 体+新增调用方取证 2026-12-16",
-  "name_note": "batch 转正：体清 6 个 dword(+0x34..+0x48)=gbLight::position(gbVec3D@0x34)+direction(gbVec3D@0x40)；实参=gbLightObj(0xD8)+0x6C 的 m_SysLight（0x508690 operator new(0xD8)、0x508517/0x5086f9 两调用点），原 decomp 类型 CCBCamControl* 为旧注解误标；本次只改名保持 IDB 签名。",
-  "source": "[batch 转正 2026-12-16] sub_508660→ResetLightPositionAndDirection；disasm `mov %ecx,%eax; mov [eax+0x34]..[eax+0x48],0; ret`；调用点 v2+27(=+0x6C) 实为 gbLight*；保持旧签名避免调用点渲染漂移。",
-  "sig_model": {
-   "return": "int *",
-   "cc": "thiscall",
-   "params": [],
+   "cc": "cdecl",
+      "params": [],
    "varargs": false,
    "pending": false
   }
@@ -4266,54 +4030,6 @@
    "pending": false
   }
  },
- "0x005075e0": {
- "name": "UpdateCCTCircleMove",
- "name_source": "decomp 体+调用点+tagCCT 标志取证 2026-12-16",
- "name_note": "batch 转正：UpdateCCT 的 bCircleMove 分支调用（if(v5->bCircleMove) sub_5075E0(this)；调用点 0x506242 mov %esi,%ecx; call 0x5075e0）。体读 m_nCCTIndex 取当前 tagCCT，用 gbQuaternion::SetYawPitchRoll / gbMatrix4::RotateIn 与 fAngleSpeed 做角度/四元数圆周插值，写 this[1].m_Pool[0] 的 fAcceleration*/fInertia/fExpectTime，调 sub_5062D0、sub_41C900、ProcessCCTInput 及 CameraCtrl::SetAsCurrent(...,3)，结束置 bFinished。",
- "source": "[batch 转正 2026-12-16] 0x5075E0→UpdateCCTCircleMove；thiscall(CCCTData* this)+0 栈参；decomp 签名 void __thiscall(CCCTData *this)，sig_model params=[] 保持一致。",
- "sig_model": {
-  "return": "void",
-  "cc": "thiscall",
-  "params": [],
-  "varargs": false,
-  "pending": false
- }
-},
- "0x00507b20": {
- "name": "UpdateCCTMechanicsMove",
- "name_source": "decomp 体+调用点+tagCCT 标志取证 2026-12-16",
- "name_note": "batch 转正：UpdateCCT 的 bMechanicsMove 分支调用（if(v5->bMechanicsMove) sub_507B20(this)；调用点 0x506250 mov %esi,%ecx; call 0x507b20）。体读 m_nCCTIndex 取当前 tagCCT，写 this[1].m_Pool[0] 0x69008.. 区（6 dword 拷贝），用 EndPos-StartPos 线性插值（v35→1 时 bFinished=1），调 sub_5062D0、sub_41C900、ProcessCCTInput 与 CameraCtrl::SetAsCurrent(...,3)，含 gbVec3D::Length/Normalize。",
- "source": "[batch 转正 2026-12-16] 0x507B20→UpdateCCTMechanicsMove；thiscall(CCCTData* this)+0 栈参；decomp 签名 void __thiscall(CCCTData *this)，sig_model params=[] 保持一致。",
- "sig_model": {
-  "return": "void",
-  "cc": "thiscall",
-  "params": [],
-  "varargs": false,
-  "pending": false
- }
-},
- "0x00506340": {
- "name": "UpdateCCTLineMove",
- "name_source": "decomp 体+调用点+tagCCT 标志取证 2026-12-16",
- "name_note": "batch 转正：UpdateCCT 的 bLineMove 分支调用（if(v5->bLineMove) sub_506340(this,v5)；调用点 0x506232 mov %esi,%ecx; call 0x506340）。体读 m_nCCTIndex 取当前 tagCCT，按 bPosTrace/flag 59/5b/5a 分支做直线轨迹插值，写 this[1].m_Pool[0] 的 fAcceleration*/fInertia/fExpectTime，调 sub_41C900(ProcessCCTInput) 等，结束置 bFinished。真体参：ecx=CCCTData* this、edi=tagCCT*（__usercall a2@<edi>）；sig_model 用 thiscall 显式 this + int a2 以匹配 decomp/C++ 调用形态（2 参）。",
- "source": "[batch 转正 2026-12-16] 0x506340→UpdateCCTLineMove；thiscall(CCCTData* this, int a2) 2 参；decomp 签名 void __usercall(CCCTData *this@<ecx>, int a2@<edi>)，sig_model 显式列 this 参数以让 apply parse_decl 成功（空 this 形 parse 失败 → IDB 无原型 → C2065/C2660）。",
- "sig_model": {
-  "return": "void",
-  "cc": "thiscall",
-  "params": [
-   {
-    "type": "CCCTData *",
-    "name": "this"
-   },
-   {
-    "type": "int",
-    "name": "a2"
-   }
-  ],
-  "varargs": false,
-  "pending": false
- }
-},
  "0x0051d4a0": {
  "name": "AllocUIButton",
  "name_source": "decomp 体+调用点取证 2026-12-16",
@@ -4396,29 +4112,6 @@
     {
      "type": "PtrArray *",
      "name": "pArray"
-    }
-   ],
-   "varargs": false,
-   "pending": false
-  }
- },
- "0x005062d0": {
-  "name": "CaptureCurrentCamPos",
-  "name_source": "binary A 级 2026-12-18（反汇编+调用点）",
-  "evidence_level": "A",
-  "name_note": "反汇编 0x5062d0: p=[ecx+0x68fb4]（CCBCamControl::m_pCam，指向 CCBStageCam）；读 p+0x1ec/0x1f0/0x1f4 与 p+0x1c8/0x1c4/0x1d0 六 float，依序写入 arg+0/+4/+8/+0xc/+0x10/+0x14（tagCam: x,y,z,yaw,pit,rol）；ret 4。调用点 UpdateCCTLineMove@0x506340 在 tagCCT::bStartCamValid==0 时以 &tagCCT::StartPos 调本函数捕获当前相机起点，随后拷贝进 _this[1].m_Pool[0]。",
-  "source": "batch C 2026-12-18: 新增 functions.json 条目（原仅 free_functions.h 声明 bool(CCCTData*,float*)，link declared_undefined）；thiscall(ecx=CCBCamControl*)+1 栈参，保留 decomp 参数类型以零改动调用点。",
-  "sig_model": {
-   "return": "bool",
-   "cc": "thiscall",
-   "params": [
-    {
-     "type": "CCCTData *",
-     "name": "this"
-    },
-    {
-     "type": "float *",
-     "name": "pfVal"
     }
    ],
    "varargs": false,
@@ -4637,128 +4330,6 @@
    "return": "bool",
    "cc": "cdecl",
    "params": [],
-   "varargs": false,
-   "pending": false
-  }
- },
- "0x004a6730": {
-  "name": "InitCCCTPool",
-  "name_source": "binary A 级 2026-12-18（反汇编体+调用点）",
-  "name_note": "SwordUI ctor/sub_4A6730：CCCTData* thiscall 池初始化（构造 m_Pool[0].fp[1] 与 m_Pool[1] 两个 gbImage2D，清零指针/标志，返回 this）。A: objdump 体+decomp sub_4A6730_004a6730.json __thiscall(CCCTData *this)；调用点 SwordUI.cpp m_PurgeEffect。",
-  "evidence_level": "A",
-  "source": "batch UI declared_undefined 2026-12-18：原 free_functions.h cdecl 误声明 CCCTData* sub_4A6730(CCCTData* _this) 与二进制 thiscall 不符；补 functions.json thiscall 条目使其发射为成员式自由函数。",
-  "sig_model": {
-   "return": "CCCTData *",
-   "cc": "thiscall",
-   "params": [
-    {
-     "type": "CCCTData *",
-     "name": "this"
-    }
-   ],
-   "varargs": false,
-   "pending": false
-  }
- },
- "0x004a67b0": {
-  "name": "ReleaseCCCTPool",
-  "name_source": "binary A 级 2026-12-18（反汇编体+调用点）",
-  "name_note": "SwordUI/sub_4A67B0：CCCTData 池释放（对 m_Pool[0].fp[1]/m_Pool[1] gbImage2D 调析构，遍历 m_Pool[2] 释放 UpdateFrame 分配对象，清零指针）。A: decomp sub_4A67B0_004a67b0.json __thiscall(CCCTData *this)。",
-  "evidence_level": "A",
-  "source": "batch UI declared_undefined 2026-12-18：原 free cdecl 误声明 void sub_4A67B0(CCCTData*)；补 functions.json thiscall 条目。",
-  "sig_model": {
-   "return": "void",
-   "cc": "thiscall",
-   "params": [
-    {
-     "type": "CCCTData *",
-     "name": "this"
-    }
-   ],
-   "varargs": false,
-   "pending": false
-  }
- },
- "0x0044d780": {
-  "name": "UpdateCCCTPanels",
-  "name_source": "binary A 级 2026-12-18（反汇编体+调用点）",
-  "name_note": "UIScenePanel 调 CCCTData* thiscall(float)：循环更新 10/16/22 元素 UIWnd 矩形/alpha、NPC 动画与 UIGameOver 粒子；A: decomp sub_44D780_0044d780.json __thiscall(CCCTData *this,float fVal)，调用点 UIScenePanel.cpp:970。",
-  "evidence_level": "A",
-  "source": "batch UI declared_undefined 2026-12-18：原 free cdecl int sub_44D780(CCCTData*,float) 与二进制 thiscall 不符；补 functions.json thiscall 条目。",
-  "sig_model": {
-   "return": "int",
-   "cc": "thiscall",
-   "params": [
-    {
-     "type": "CCCTData *",
-     "name": "this"
-    },
-    {
-     "type": "float",
-     "name": "fVal"
-    }
-   ],
-   "varargs": false,
-   "pending": false
-  }
- },
- "0x00429a90": {
-  "name": "CheckRoleVisible",
-  "name_source": "binary A 级 2026-12-18（反汇编体+调用点）",
-  "name_note": "UICamera::FindVisible 内层角色槽可见性判定：ecx=槽元素(每元素0x380)，栈参 pMat；读 this+0xf4 模式 0x14/0x1b→调 [0x56a52c](this+0x218) 否则 [0x56a2a8]/0x429ee0/[0x56a2c0](pMat,local)；ret4。A: objdump 体 + 调用点 0x420e97（lea -0x30(%esi),%ecx; push pMat; call）。",
-  "evidence_level": "A",
-  "source": "batch UI declared_undefined 2026-12-18：原 sub_429A90 free cdecl 0 参（UICamera::FindVisible 调 sub_429A90()）与二进制 thiscall(1 stack arg) 不符；entity_decisions between_std_methods exclude 已删，补 functions.json thiscall 条目。",
-  "sig_model": {
-   "return": "int",
-   "cc": "thiscall",
-   "params": [
-    {
-     "type": "void *",
-     "name": "this"
-    },
-    {
-     "type": "float *",
-     "name": "pMat"
-    }
-   ],
-   "varargs": false,
-   "pending": false
-  }
- },
- "0x00541470": {
-  "name": "InitUIQuadManager",
-  "name_source": "binary A 级 2026-12-18（反汇编体+调用点）",
-  "name_note": "UIQuadManager::GetInstance 调用（ecx=单例 0x1894d90）：写 [this+0xc]=3、[+0x10..0x18]=0、byte[+0x1c]=1、byte[+0x1d]=0，返回 this；A: objdump 0x541470 + 调用点 0x5415f0 ecx=0x1894d90。",
-  "evidence_level": "A",
-  "source": "batch UI declared_undefined 2026-12-18：原 external_exclusions 误标 crt_runtime（反汇编实为 UIQuadManager 单例初始化），原 free 符号 ?sub_541470@@YAHZZ；删 external exclusion 并补 functions.json thiscall 条目。",
-  "sig_model": {
-   "return": "UIQuadManager *",
-   "cc": "thiscall",
-   "params": [
-    {
-     "type": "UIQuadManager *",
-     "name": "this"
-    }
-   ],
-   "varargs": false,
-   "pending": false
-  }
- },
- "0x004019f0": {
-  "name": "RenderSceneChild",
-  "name_source": "binary A 级 2026-12-18（反汇编体+调用点）",
-  "name_note": "UIScene::NotifyRender 对每个子元素调用：ecx=子元素(读取+0x48 index/+0x4c rect/+0x58)，局部 4 次 call [0x56a56c]，经 [0x56a570] 取渲染器、[0x56a574] 画 quad、[0x56a580]/[0x56a584] 等绘制；A: objdump 0x4019f0 体 + 调用点 0x421a10 call 0x4019f0（ecx=[this+0xa4] 子项指针）。",
-  "evidence_level": "A",
-  "source": "batch UI declared_undefined 2026-12-18：原 external_exclusions 误标 crt_init（体为子元素渲染，非 CRT），原 UIScene.cpp 调 sub_4019F0() 无 this 渲染；删 external exclusion 并补 functions.json thiscall 条目。",
-  "sig_model": {
-   "return": "void",
-   "cc": "thiscall",
-   "params": [
-    {
-     "type": "void *",
-     "name": "this"
-    }
-   ],
    "varargs": false,
    "pending": false
   }

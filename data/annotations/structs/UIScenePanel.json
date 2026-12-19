@@ -1174,6 +1174,24 @@
       },
       "source": "batch:sub_fix_from_decomp_this_type",
       "role": "complete_dtor"
+    },
+    "0x0044d780": {
+     "name": "UpdateCCCTPanels",
+     "evidence_level": "A",
+     "source": "[归属迁移 2026-12-19] 从 functions.json 迁入 UIScenePanel::methods；调用点 0x44DDA2 mov ecx,esi（esi=UIScenePanel*）push fFade call；体以 this+0x20E0 起子结构走查（UIScenePanel 0x20E0/0x20E4[2076]）；旧 CCCTData* 系错误类型",
+     "sig_model": {
+      "return": "int",
+      "cc": "thiscall",
+      "params": [
+       {
+        "type": "float",
+        "name": "fVal"
+       }
+      ],
+      "varargs": false,
+      "pending": false
+     },
+     "name_note": "UIScenePanel 调 CCCTData* thiscall(float)：循环更新 10/16/22 元素 UIWnd 矩形/alpha、NPC 动画与 UIGameOver 粒子；A: decomp sub_44D780_0044d780.json __thiscall(CCCTData *this,float fVal)，调用点 UIScenePanel.cpp:970。"
     }
   },
   "name": "UIScenePanel",

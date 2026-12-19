@@ -188,6 +188,7 @@ struct gbLight {
     float attenuation2;
     float theta;
     float phi;
+    gbLight * ResetLightPositionAndDirection();
 };
 
 // ========= gbVolumeModifier =========

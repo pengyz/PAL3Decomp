@@ -441,9 +441,9 @@
   },
   "0x5d718": {
    "name": "m_PurgeEffect",
-   "type": "unsigned char[556]",
+   "type": "PurgeEffect",
    "evidence_level": "B",
-   "source": "SwordUI ctor @asm244978 调 sub_4A6730；体含 +4/+0xCC 两个 gbImage2D(200B each)、余 152B 未建模 ⇒ 类名与余量待证（#69 §8.3），按 556B 几何落位；PDB 名 m_PurgeEffect（旧注解 PurgeEffect 428B 与 ctor 不符）"
+   "source": "SwordUI ctor @asm244978 lea ecx,[esi+5D718] 调 0x4A6730=PurgeEffect 构造器；实为 PurgeEffect(428B) @0x5D718..0x5D8C4；其后 128B 见 PDB SwordUI m_effTime@0x5D8C4 等未逐字段落地 未建模 ⇒ 类名与余量待证（#69 §8.3），按 556B 几何落位；PDB 名 m_PurgeEffect（旧注解 PurgeEffect 428B 与 ctor 不符）"
   },
   "0x5d944": {
    "name": "m_SmallBar",

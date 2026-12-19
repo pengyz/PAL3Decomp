@@ -487,7 +487,13 @@ def generate_forward_decls(all_code):
             if _m:
                 _ua = int(_m.group(1), 16)
         if _ua is not None:
-            if _ua < 0x580000:
+            # [#652] .data starts at 0x580000 but .rdata starts at 0x56a000.
+            # `&off_56B794` (LineupUI message-ID table end, rdata) used to be
+            # discarded by this threshold and left undeclared in fresh decomp
+            # (C2065); main IDB inlined the same bytes as a string literal so
+            # only fresh hit it.  Keep off_ table-start refs inside .rdata;
+            # other sub-0x580000 addresses remain decompiler artifacts.
+            if _ua < 0x580000 and not (_u.startswith('off_') and _ua >= 0x56a000):
                 undef.discard(_u)
                 continue
             if _ua >= 0x1897000:

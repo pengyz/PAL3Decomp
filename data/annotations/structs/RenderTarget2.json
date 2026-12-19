@@ -128,22 +128,22 @@
     "cc": "thiscall",
     "params": [
      {
-      "type": "RenderTarget2 *",
-      "name": "pTarget"
+      "type": "const char *",
+      "name": "pName"
      },
      {
       "type": "int",
       "name": "nVal"
      },
      {
-      "type": "RenderTarget2 *",
-      "name": "pParam"
+      "type": "const char *",
+      "name": "pDesc"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending,  [fresh-IDB等价性 20261219] 两个对象指针参数改 const char*：调用点 0x4cdf00-0x4cdfbc 全部 push 字符串地址+0+0，体 strcpy(dst+28,arg1)/strcpy(dst+58,arg2)，ret 0xc，A级"
   },
   "0x004cf340": {
    "name": "AddGenericEffect",
@@ -153,22 +153,22 @@
     "cc": "thiscall",
     "params": [
      {
-      "type": "RenderTarget2 *",
-      "name": "pTarget"
+      "type": "const char *",
+      "name": "pName"
      },
      {
       "type": "int",
       "name": "nVal"
      },
      {
-      "type": "RenderTarget2 *",
-      "name": "pParam"
+      "type": "const char *",
+      "name": "pDesc"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending,  [fresh-IDB等价性 20261219] 两个对象指针参数改 const char*：调用点 0x4cdf00-0x4cdfbc 全部 push 字符串地址+0+0，体 strcpy(dst+28,arg1)/strcpy(dst+58,arg2)，ret 0xc，A级"
   },
   "0x004cfa00": {
    "name": "AddBinkEffect",
@@ -178,22 +178,22 @@
     "cc": "thiscall",
     "params": [
      {
-      "type": "RenderTarget2 *",
-      "name": "pTarget"
+      "type": "const char *",
+      "name": "pName"
      },
      {
       "type": "int",
       "name": "nVal"
      },
      {
-      "type": "RenderTarget2 *",
-      "name": "pParam"
+      "type": "const char *",
+      "name": "pDesc"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending,  [fresh-IDB等价性 20261219] 两个对象指针参数改 const char*：调用点 0x4cdf00-0x4cdfbc 全部 push 字符串地址+0+0，体 strcpy(dst+28,arg1)/strcpy(dst+58,arg2)，ret 0xc，A级"
   },
   "0x004c0c10": {
    "name": "SceneRoleCallback",

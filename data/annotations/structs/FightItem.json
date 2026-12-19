@@ -184,5 +184,19 @@
    "evidence_level": "unverified"
   }
  },
- "methods": {}
+ "methods": {
+  "0x00538260": {
+   "name": "ClearModelFlag",
+   "evidence_level": "A",
+   "source": "[归属迁移 2026-12-19] Actor::LoadActorModel 0x538500（SaveGameState 缓冲）中 200×0x328 FightItem 记录初始化循环（asm 0x5389B2：v20=&Buffer_1808[58]+808*i，200 次 call）；体清 0..0x324 与 FightItem 布局(name@4/ModelID@0x24/ImageID@0x42/desc@0x60/type@0x264/rolevalue@0x284/compose_*@0x31C) 一致；808 stride 比 PDB FightItem 800 多 8B（+0x320/+0x321/+0x324 清零，尾未建模）",
+   "name_note": null,
+   "sig_model": {
+    "return": "CHAR *",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  }
+}
 }

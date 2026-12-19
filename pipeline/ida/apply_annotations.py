@@ -19,6 +19,7 @@ import ida_bytes
 import ida_funcs
 import ida_hexrays
 import ida_name
+import ida_nalt
 import ida_typeinf
 import idautils
 import idc
@@ -65,6 +66,7 @@ LOG_FILE = os.path.join(LOG_DIR, "apply_annotations_log.txt")
 PDB_EXPORT = os.path.join(PROJECT_ROOT, "data", "pdb", "pdb_export.json")
 
 from pipeline.gen.annotation_view import iter_struct_files, iter_structs, load_struct
+from pipeline.ida.literal_pool_filter import is_safe_text_entry, literal_name
 import vc6_mangler as _vm6_mod
 import blocked_ledger as _blocked_ledger
 
@@ -3888,6 +3890,24 @@ def apply_annotations():
             # callee casts (g_palScript symptom). If the address is not a head
             # of the right size, clear the range, force a head, then SetType
             # (which resizes a real head to the UDT size).
+            # All annotated global types (including scalars/arrays/pointers):
+            # ensure the item head is resized to the declared type size first.
+            # IDA SetType() on an existing byte/array item returns True but does
+            # not split/resize it, leaving stale byte_/size display/name (fresh
+            # IDB: 0xdda53c const int stayed FF_BYTE size 256; main had FF_DWORD
+            # size 4). Use DELIT_EXPAND then SetType.
+            _tif_all = _resolve_member_type(typ, til)
+            if _tif_all is not None:
+                _need_all = _tif_all.get_size()
+                if _need_all not in (0, -1, 0xFFFFFFFFFFFFFFFF):
+                    _head_all = ida_bytes.is_head(ida_bytes.get_flags(addr))
+                    _cursz_all = ida_bytes.get_item_size(addr) if _head_all else 0
+                    # Only resize when addr is the head of its own item.
+                    # Field addresses inside a struct item report the parent
+                    # item size here; DELIT_EXPAND would split the parent UDT
+                    # (loop48 regression: C2065 stru_17A7B78/dword_17ABC80/...).
+                    if ((not _head_all) or _cursz_all != _need_all) and ida_bytes.get_item_head(addr) == addr:
+                        ida_bytes.del_items(addr, ida_bytes.DELIT_EXPAND, _need_all)
             _tif = ida_typeinf.tinfo_t()
             if '[' not in _base and '*' not in _base and _tif.get_named_type(_til_g, _base):
                 _need = _tif.get_size()
@@ -4324,11 +4344,17 @@ def apply_annotations():
             return
         _til = ida_typeinf.get_idati()
         # [#676] 可选分批白名单：PAL3_LITPOOL_APPLY=0x5C9190,0x5D8EB0
-        # [#676] 默认不跑池 apply（保守）：PAL3_LITPOOL_APPLY 未设/空 = 全跳过；
-        #   PAL3_LITPOOL_APPLY=* = 全池；逗号分隔 VA = 白名单。
+        # 默认 safe-text：只对「NUL 结尾全可打印 char[N]」应用 literal_pool 类型
+        # （fresh-IDB 等价修复 #652：不应用时新库缺字符串类型/名称，与主库 decomp
+        # 出现 off_5B9DF0[0] vs aWa005 差异）。显式空值或 off 关闭；* = 全池；
+        # 逗号分隔 VA = 白名单。
         _only = set()
-        _only_raw = os.environ.get('PAL3_LITPOOL_APPLY', '').strip()
-        if _only_raw == '*':
+        _raw = os.environ.get('PAL3_LITPOOL_APPLY')
+        if _raw is None:
+            _raw = 'safe-text'
+        _only_raw = _raw.strip()
+        _safe_text = (_only_raw == 'safe-text')
+        if _only_raw == '*' or _safe_text:
             _only = None
         elif _only_raw:
             try:
@@ -4336,7 +4362,131 @@ def apply_annotations():
             except ValueError:
                 _only = set()
         _ok, _skip = 0, 0
+        # [NAME-UNIQUE #20810] 名称是注解契约的一部分：先在内存里做完整
+        # preflight（目标名唯一、占用者必须是本批也会被改名/释放的条目），
+        # 再碰 IDB。任何冲突直接返回错误由调用方 exit 4，不允许 IDA 静默加 _0。
+        _pre_desired = {}
+        _pre_errors = []
+        _pre_stale_clear = []
+        import re as _re_pre
+        import glob as _glob_pre
+        _pre_ann_addrs = set()
+        _pre_protected_names = set()
+        try:
+            _g_ann = _json.load(open(os.path.join(PROJECT_ROOT, 'data/annotations/globals.json'), encoding='utf-8'))
+            for _k, _v in _g_ann.items():
+                try:
+                    _pre_ann_addrs.add(int(_k, 16))
+                except Exception:
+                    pass
+                if isinstance(_v, dict) and isinstance(_v.get('name'), str):
+                    _pre_protected_names.add(_v['name'])
+            _f_ann = _json.load(open(os.path.join(PROJECT_ROOT, 'data/annotations/functions.json'), encoding='utf-8'))
+            for _k, _v in _f_ann.items():
+                try:
+                    _pre_ann_addrs.add(int(_k, 16))
+                except Exception:
+                    pass
+                if isinstance(_v, dict) and isinstance(_v.get('name'), str):
+                    _pre_protected_names.add(_v['name'])
+            for _sp in _glob_pre.glob(os.path.join(PROJECT_ROOT, 'data/annotations/structs/*.json')):
+                try:
+                    _sd = _json.load(open(_sp, encoding='utf-8'))
+                except Exception:
+                    continue
+                for _mk, _mv in (_sd.get('methods') or {}).items():
+                    try:
+                        _pre_ann_addrs.add(int(_mk, 16))
+                    except Exception:
+                        pass
+                    if isinstance(_mv, dict) and isinstance(_mv.get('name'), str):
+                        _pre_protected_names.add(_mv['name'])
+        except Exception:
+            pass
         for _addr_s, _info in _entries.items():
+            try:
+                _va = int(_addr_s, 16)
+            except ValueError:
+                continue
+            if _only is not None and _va not in _only:
+                continue
+            _typ = _info.get('type', 'char[4]')
+            if not _typ.startswith('char'):
+                continue
+            _m_sz = _re_pre.match(r'char\[(\d+)\]', _typ)
+            if not _m_sz:
+                continue
+            _sz = int(_m_sz.group(1))
+            _raw = ida_bytes.get_bytes(_va, _sz) or b''
+            _is_text = is_safe_text_entry(_raw, _sz, ida_bytes.is_loaded)
+            if _safe_text and not _is_text:
+                continue
+            if not _is_text:
+                continue
+            _idn = literal_name(_info)
+            if not _idn:
+                continue
+            _pre_desired[_va] = _idn
+        # 非 head 预检：[#20810] 若覆盖 item 的 head 本身也是本批目标，它会先被
+        # apply_tinfo 切分（fresh raw 0x5736e8 24B 数据块 → *_y1/_y0/frexp/fmod）；
+        # 只在「将被本批 head 切分」时放行，其余落在大对象内的假字符串仍报错。
+        for _va, _idn in sorted(_pre_desired.items()):
+            _head = idc.get_item_head(_va)
+            if _head != _va and _head not in _pre_desired:
+                _pre_errors.append(
+                    'literal_pool target %s (%r) is not a standalone item head (lies inside %s: %r); remove the entry or fix the covering object'
+                    % (hex(_va), _idn, hex(_head), idc.get_name(_head) or ''))
+        _seen = {}
+        for _va, _idn in sorted(_pre_desired.items()):
+            if _idn in _seen and _seen[_idn] != _va:
+                _pre_errors.append(
+                    'literal_pool target name %r duplicated: %s and %s'
+                    % (_idn, hex(_seen[_idn]), hex(_va)))
+            _seen[_idn] = _va
+        for _va, _idn in sorted(_pre_desired.items()):
+            _owner = idc.get_name_ea_simple(_idn)
+            if _owner != idc.BADADDR and _owner != _va and _owner not in _pre_desired:
+                _on = idc.get_name(_owner) or ''
+                _osz = ida_bytes.get_item_size(_owner)
+                _oraw = ida_bytes.get_bytes(_owner, _osz) or b''
+                _ostr = is_safe_text_entry(_oraw, _osz, ida_bytes.is_loaded)
+                if _owner in _pre_ann_addrs or _on in _pre_protected_names or not _ostr:
+                    _pre_errors.append(
+                        'literal_pool target name %r for %s is held by %s (annotated/non-string occupant; not renamed in this batch)'
+                        % (_idn, hex(_va), hex(_owner)))
+                else:
+                    # IDB-only stale string label from an old naming pass; clear it
+                    # deterministically so the annotation's canonical address owns
+                    # the name. This is not an annotation conflict (no annotation
+                    # claims the occupant address/name), and is logged explicitly.
+                    _pre_stale_clear.append((_owner, _on, _va, _idn))
+        if _pre_errors:
+            for _e in _pre_errors:
+                log('[lit-pool] FATAL name preflight: %s' % _e)
+            return _pre_errors
+        for _owner, _on, _va, _idn in _pre_stale_clear:
+            _stale = '__pal3_stale_%x' % _owner
+            try:
+                ida_name.set_name(_owner, _stale, ida_name.SN_NOWARN | ida_name.SN_FORCE)
+            except Exception:
+                pass
+            if idc.get_name(_owner) != _stale:
+                _pre_errors.append(
+                    'could not clear stale IDB-only name %r at %s for %r at %s'
+                    % (_on, hex(_owner), _idn, hex(_va)))
+            else:
+                log('[lit-pool] cleared stale IDB-only name %r at %s; canonical target %r -> %s'
+                    % (_on, hex(_owner), _idn, hex(_va)))
+        if _pre_errors:
+            for _e in _pre_errors:
+                log('[lit-pool] FATAL name preflight: %s' % _e)
+            return _pre_errors
+        _pending_names = []
+        try:
+            _lit_items = sorted(_entries.items(), key=lambda _kv: int(_kv[0], 16))
+        except ValueError:
+            _lit_items = list(_entries.items())
+        for _addr_s, _info in _lit_items:
             try:
                 _va = int(_addr_s, 16)
             except ValueError:
@@ -4344,6 +4494,22 @@ def apply_annotations():
             if _only is not None and _va not in _only:
                 _skip += 1; continue
             _typ = _info.get('type', 'char[4]')
+            if _safe_text:
+                # [#651] fresh-IDB 等价模式：只把「可打印 NUL 结尾」的真字符串
+                # 注入为 char[N]+strlit；二进制/表数据整条跳过，避免 #676 的
+                # binary char[]→裸地址 C2100。默认仍不跑（环境变量显式开启）。
+                _m_sz = _re_pre.match(r'char\[(\d+)\]', _typ)
+                if not _m_sz:
+                    _skip += 1; continue
+                _sz = int(_m_sz.group(1))
+                _raw = ida_bytes.get_bytes(_va, _sz) or b''
+                # [#677] 指针表里的 4 字节指针值常被 astring 扫成 char[4]
+                # （如 0x56d680 的指针 0x005c5844 渲染成 "DX\\"）；这类
+                # 伪字符串若注入会在 Hex-Rays 中变成 strcpy(v43,"DX\\")，
+                # 破坏真实字符串实参。只保留「不是已加载映像地址」的安全文本。
+                _is_text = is_safe_text_entry(_raw, _sz, ida_bytes.is_loaded)
+                if not _is_text:
+                    _skip += 1; continue
             _tif = ida_typeinf.tinfo_t()
             _decl = _typ + ';'
             try:
@@ -4356,18 +4522,18 @@ def apply_annotations():
                 _skip += 1; continue
             ida_typeinf.apply_tinfo(_va, _tif, ida_typeinf.TINFO_DEFINITE)
             if _typ.startswith('char'):
-                import re as _re_sz
-                import ida_nalt as _ida_nalt
-                _m_sz = _re_sz.match(r'char\[(\d+)\]', _typ)
+                _m_sz = _re_pre.match(r'char\[(\d+)\]', _typ)
                 _sz = int(_m_sz.group(1)) if _m_sz else 4
                 # [#676] 只有「可打印 NUL 结尾」的真字符串才 create_strlit；
                 # 二进制/表数据若标 strlit，Hex-Rays 会把符号渲染成裸地址 0xVA，
                 # 生成器得到 `*(0x56B3C8+v)` → C2100 illegal indirection（实测）。
                 _raw = ida_bytes.get_bytes(_va, _sz) or b''
-                _is_text = (len(_raw) == _sz and _raw[:1] and _raw.endswith(b'\x00')
-                            and all((0x20 <= _b < 0x7f) or _b in (9, 10, 13) for _b in _raw[:-1]))
+                _is_text = is_safe_text_entry(_raw, _sz, ida_bytes.is_loaded)
                 if _is_text:
-                    ida_bytes.create_strlit(_va, _sz, _ida_nalt.STRTYPE_C)
+                    ida_bytes.create_strlit(_va, _sz, ida_nalt.STRTYPE_C)
+                    _idn = literal_name(_info)
+                    if _idn:
+                        _pending_names.append((_va, _idn))
                 else:
                     try:
                         if ida_bytes.is_strlit(ida_bytes.get_flags(_va)):
@@ -4375,9 +4541,32 @@ def apply_annotations():
                     except Exception:
                         pass
             _ok += 1
+        # [NAME-UNIQUE #20810] 两阶段改名：先把本批所有目标项改成唯一临时名，
+        # 释放旧名，再写最终名。最后逐项断言真实 get_name == 目标名；不一致
+        # 收集为硬错误（调用方 exit 4），绝不接受 IDA 自动 <name>_0。
+        _name_failures = []
+        for _va, _idn in _pending_names:
+            _tmp = '__pal3_lit_tmp_%x' % _va
+            try:
+                ida_name.set_name(_va, _tmp, ida_name.SN_NOWARN | ida_name.SN_FORCE)
+            except Exception:
+                pass
+        for _va, _idn in _pending_names:
+            try:
+                ida_name.set_name(_va, _idn, ida_name.SN_NOWARN | ida_name.SN_FORCE)
+            except Exception:
+                pass
+            _got = idc.get_name(_va)
+            if _got != _idn:
+                _name_failures.append(
+                    'literal_pool name postcondition failed for %s: want %r got %r'
+                    % (hex(_va), _idn, _got))
+        for _e in _name_failures:
+            log('[lit-pool] FATAL name postcondition: %s' % _e)
         log("[lit-pool] literal pool types: ok=%d skip=%d (total=%d)" % (_ok, _skip, len(_entries)))
+        return _name_failures
 
-    _apply_literal_pool_types()
+    _lit_name_failures = _apply_literal_pool_types()
     idc.save_database(idc.get_idb_path(), 0)
     log("[*] Done. Database saved.")
 
@@ -4432,6 +4621,12 @@ def apply_annotations():
                     _ledger_path, _blocked_ledger.record_run(_ledger, _bl))
             except OSError as _e:
                 log("[WARN] failed to update %s: %s" % (_ledger_path, _e))
+
+    if _lit_name_failures:
+        exit_code = 4
+        log("[FATAL] %d literal_pool name(s) failed uniqueness/postcondition — "
+            "exiting non-zero so the apply && export && codegen chain stops here."
+            % len(_lit_name_failures))
 
     # [L-VAR 修 2026-11-11] 显式保存数据库——hexrays user lvar settings 的
     #   存储节点与 SetType 的自动保存路径不同, qexit 不保证 flush

@@ -26,6 +26,24 @@
     "varargs": false,
     "pending": false
    }
+  },
+  "0x00429a90": {
+   "name": "CheckRoleVisible",
+   "evidence_level": "A",
+   "source": "[归属迁移 2026-12-19] 从 functions.json 迁入 tagRoleSlot::methods；调用点 Scene::FindVisible 0x420E78（旧注 UICamera::FindVisible 误归属）ecx=Scene.m_roleSlots[i]（+0xE0 stride0x380，tagRoleSlot size896）；体读 this+0xF4/+0x218",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "float *",
+      "name": "pMat"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "name_note": "UICamera::FindVisible 内层角色槽可见性判定：ecx=槽元素(每元素0x380)，栈参 pMat；读 this+0xf4 模式 0x14/0x1b→调 [0x56a52c](this+0x218) 否则 [0x56a2a8]/0x429ee0/[0x56a2c0](pMat,local)；ret4。A: objdump 体 + 调用点 0x420e97（lea -0x30(%esi),%ecx; push pMat; call）。"
   }
  }
 }

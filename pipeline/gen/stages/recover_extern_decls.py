@@ -28,6 +28,10 @@ def _fmt_params(params):
     for p in params or []:
         t = str(p.get('type') or 'int').strip()
         n = str(p.get('name') or '').strip()
+        # C++ keyword: a parameter named 'this' cannot be emitted in a header;
+        # match emit_headers' sanitisation ('this' -> '_this').
+        if n == 'this':
+            n = '_this'
         out.append((t + (' ' + n if n else '')).strip())
     return ', '.join(out) if out else 'void'
 

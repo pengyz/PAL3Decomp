@@ -345,22 +345,22 @@
     "cc": "thiscall",
     "params": [
      {
-      "type": "CEffMgr *",
-      "name": "pEffMgr"
+      "type": "const char *",
+      "name": "pName"
      },
      {
       "type": "int",
       "name": "nVal"
      },
      {
-      "type": "CEffMgr *",
-      "name": "pEffMgr2"
+      "type": "const char *",
+      "name": "pDesc"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending,  | [fresh-IDB等价性 20261219] pName/pDesc 由 CEffMgr* 改 const char*：调用点 0x4cdf60-0x4cdfbc push 0x5d5484/8c/94/9c/a4/ac 字符串 + push 0 + push 0; 0x4cfb20 体 repnz scas/rep movs 复制 [esp+0x20]→this+0x1c、[esp+0x28]→this+0x3a，ret 0xc —— A 级"
   },
   "0x004cf220": {
    "name": "CreateModelEffect",
@@ -370,22 +370,22 @@
     "cc": "thiscall",
     "params": [
      {
-      "type": "CEffMgr *",
-      "name": "pEffMgr"
+      "type": "const char *",
+      "name": "pName"
      },
      {
       "type": "int",
       "name": "nVal"
      },
      {
-      "type": "CEffMgr *",
-      "name": "pEffMgr2"
+      "type": "const char *",
+      "name": "pDesc"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending,  | [fresh-IDB等价性 20261219] pName/pDesc 由 CEffMgr* 改 const char*：调用点 0x4cdf60-0x4cdfbc push 0x5d5484/8c/94/9c/a4/ac 字符串 + push 0 + push 0; 0x4cfb20 体 repnz scas/rep movs 复制 [esp+0x20]→this+0x1c、[esp+0x28]→this+0x3a，ret 0xc —— A 级"
   },
   "0x004cf460": {
    "name": "CreateEffectType3",
@@ -395,22 +395,22 @@
     "cc": "thiscall",
     "params": [
      {
-      "type": "CEffMgr *",
-      "name": "pEffMgr"
+      "type": "const char *",
+      "name": "pName"
      },
      {
       "type": "int",
       "name": "nVal"
      },
      {
-      "type": "CEffMgr *",
-      "name": "pEffMgr2"
+      "type": "const char *",
+      "name": "pDesc"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending,  | [fresh-IDB等价性 20261219] pName/pDesc 由 CEffMgr* 改 const char*：调用点 0x4cdf60-0x4cdfbc push 0x5d5484/8c/94/9c/a4/ac 字符串 + push 0 + push 0; 0x4cfb20 体 repnz scas/rep movs 复制 [esp+0x20]→this+0x1c、[esp+0x28]→this+0x3a，ret 0xc —— A 级"
   },
   "0x004cf6a0": {
    "name": "CreateEffectType4",
@@ -420,22 +420,22 @@
     "cc": "thiscall",
     "params": [
      {
-      "type": "CEffMgr *",
-      "name": "pEffMgr"
+      "type": "const char *",
+      "name": "pName"
      },
      {
       "type": "int",
       "name": "nVal"
      },
      {
-      "type": "CEffMgr *",
-      "name": "pEffMgr2"
+      "type": "const char *",
+      "name": "pDesc"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending,  | [fresh-IDB等价性 20261219] pName/pDesc 由 CEffMgr* 改 const char*：调用点 0x4cdf60-0x4cdfbc push 0x5d5484/8c/94/9c/a4/ac 字符串 + push 0 + push 0; 0x4cfb20 体 repnz scas/rep movs 复制 [esp+0x20]→this+0x1c、[esp+0x28]→this+0x3a，ret 0xc —— A 级"
   },
   "0x004cf8e0": {
    "name": "CreateEffectType5",
@@ -445,22 +445,22 @@
     "cc": "thiscall",
     "params": [
      {
-      "type": "CEffMgr *",
-      "name": "pEffMgr"
+      "type": "const char *",
+      "name": "pName"
      },
      {
       "type": "int",
       "name": "nVal"
      },
      {
-      "type": "CEffMgr *",
-      "name": "pEffMgr2"
+      "type": "const char *",
+      "name": "pDesc"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending,  | [fresh-IDB等价性 20261219] pName/pDesc 由 CEffMgr* 改 const char*：调用点 0x4cdf60-0x4cdfbc push 0x5d5484/8c/94/9c/a4/ac 字符串 + push 0 + push 0; 0x4cfb20 体 repnz scas/rep movs 复制 [esp+0x20]→this+0x1c、[esp+0x28]→this+0x3a，ret 0xc —— A 级"
   },
   "0x004cfb20": {
    "name": "CreateShockEffect",
@@ -470,22 +470,22 @@
     "cc": "thiscall",
     "params": [
      {
-      "type": "CEffMgr *",
-      "name": "pEffMgr"
+      "type": "const char *",
+      "name": "pName"
      },
      {
       "type": "int",
       "name": "nVal"
      },
      {
-      "type": "CEffMgr *",
-      "name": "pEffMgr2"
+      "type": "const char *",
+      "name": "pDesc"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending,  | [fresh-IDB等价性 20261219] pName/pDesc 由 CEffMgr* 改 const char*：调用点 0x4cdf60-0x4cdfbc push 0x5d5484/8c/94/9c/a4/ac 字符串 + push 0 + push 0; 0x4cfb20 体 repnz scas/rep movs 复制 [esp+0x20]→this+0x1c、[esp+0x28]→this+0x3a，ret 0xc —— A 级"
   },
   "0x004b7340": {
    "name": "UpdateTimedTrigger",

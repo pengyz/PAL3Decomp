@@ -1,6 +1,22 @@
 {
  "name": "gbLight",
  "binary_size": 104,
+ "methods": {
+  "0x00508660": {
+   "name": "ResetLightPositionAndDirection",
+   "evidence_level": "A",
+   "name_source": "binary body semantics",
+   "source": "ev: 归属迁移 2026-12-19；原 sub_508660（batch-sub 转正）",
+   "name_note": "ecx=gbLight*，清 position@0x34 与 direction@0x40 两个 gbVec3D 为 0（0x508660: mov eax,ecx; xor edx,edx; mov [eax+0x34..0x44]=0; ret；返回 this）；调用点 0x508517/0x50873f 传 operator new(0xD8) gbLightObj 的 this+0x6C（m_SysLight）作 ecx；A 级指令+偏移证据",
+   "sig_model": {
+    "return": "gbLight *",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  }
+ },
  "known_members": {
   "0x0": {
    "name": "type",

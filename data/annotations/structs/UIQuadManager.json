@@ -25,6 +25,19 @@
     "static"
    ],
    "name_note": "[static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变；`000` 为偏移 0x0 的地址后缀；本成员是类尾填充块，无访问证据，仅登记地址依据。"
+  },
+  "0x00541470": {
+   "name": "InitUIQuadManager",
+   "evidence_level": "B",
+   "source": "[归属迁移 2026-12-19] 从 functions.json 迁入 UIQuadManager::methods；调用点 UIQuadManager::GetInstance 0x5415F0 传 &g_textureLibData+0x218（=0x1894D90）作 ecx；体写 +0x0C=3/+0x10..0x18=0/+0x1C=1/+0x1D=0 返回 this；类名编码弱证据（无 mangled），暂保留原名",
+   "sig_model": {
+    "return": "UIQuadManager *",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "name_note": "UIQuadManager::GetInstance 调用（ecx=单例 0x1894d90）：写 [this+0xc]=3、[+0x10..0x18]=0、byte[+0x1c]=1、byte[+0x1d]=0，返回 this；A: objdump 0x541470 + 调用点 0x5415f0 ecx=0x1894d90。"
   }
  },
  "name_source_note": "[gap-fill 空壳治理 2026-10-16] ⚠️ **误挂待终审**：mangled 零命中（`@UIQuadManager@@` 不在二进制）⇒ 非经修饰名证实的类名；空壳零员零法零表 ⇒ 疑 gap-fill 名噪声",

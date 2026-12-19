@@ -5,36 +5,36 @@
   "type": "int",
   "source": "batch UI declared_undefined 2026-12-18: MagicUI::RefreshAndLayout lstrcpyA((char*)&unk_DE54EC, &dword_DDA63C)（MagicUI.cpp:29/61）；.data BSS（RVA 0xde54ec 超出 .data raw 0x8c000 ⇒ 零初始化）；源串 0xdda63c 为 0x100 步距的 BSS 字符串槽；相邻 DE54D4/DE54DA/DE54E0/DE54E6 为 6 字节槽，本址为 3 字节串槽但符号类型取 int（未解析符号 ?unk_DE54EC@@3HA）"
  },
-  "0x0057037c": {
-   "category": "const_data",
-   "name": "g_pszCombatAttackButtonTemplate",
-   "source": "2026-12-18 batch-cbt: 0x517650 CreateAttackButtons 循环内 CreateFromTemplate 的模板指针（0x517778 mov edx,[0x57037c]），指向 0x5df280 \"ui\\combat\\attacksequen\\305.tga\"",
-   "type": "char *"
-  },
-  "0x00570378": {
-   "category": "const_data",
-   "name": "g_pszCombatAttackBgTemplate",
-   "source": "2026-12-18 batch-cbt: 0x517650 CreateAttackButtons 第一处 CreateFromTemplate 的模板指针（0x5176f5 mov edx,[0x570378]），指向 0x5df2a0 \"ui\\combat\\attacksequen\\100.tga\"",
-   "type": "char *"
-  },
-  "0x00ecd8d4": {
-   "category": "pending",
-   "name": "g_nSaveSlotLastRecord",
-   "source": "2026-12-18 batch-cbt: 存档槽位表视图（base 0xec9e70，stride 15940）；slot0 第16条 0x3e0 记录位于 base+0x3a64=0xecd8d4；4CE 系列 memset 尾部记录时作 g_nSaveSlotLastRecord[3985*nSlot] 使用",
-   "type": "int[]"
-  },
-  "0x00ec9eb0": {
-   "category": "pending",
-   "name": "g_nSaveSlotLastID",
-   "source": "2026-12-18 batch-cbt: 存档槽位表视图（base 0xec9e70，stride 15940）；slot0 第16个 ID 位于 base+0x40=0xec9eb0；4CE 系列搬运时作 g_nSaveSlotLastID[3985*nSlot] 使用",
-   "type": "int[]"
-  },
-  "0x017b3f58": {
-   "category": "pending",
-   "name": "g_bSkyBoxNodeInitialized",
-   "source": "2026-12-18 batch-cbt: GetSkyBoxNode(0x53dad0) 守卫字节；首次调用构造 0x17b3ed8 后置 1，后续直接返回；CScreenModeNode.h 单例门",
-   "type": "unsigned char"
-  },
+ "0x0057037c": {
+  "category": "const_data",
+  "name": "g_pszCombatAttackButtonTemplate",
+  "source": "2026-12-18 batch-cbt: 0x517650 CreateAttackButtons 循环内 CreateFromTemplate 的模板指针（0x517778 mov edx,[0x57037c]），指向 0x5df280 \"ui\\combat\\attacksequen\\305.tga\"",
+  "type": "char *"
+ },
+ "0x00570378": {
+  "category": "const_data",
+  "name": "g_pszCombatAttackBgTemplate",
+  "source": "2026-12-18 batch-cbt: 0x517650 CreateAttackButtons 第一处 CreateFromTemplate 的模板指针（0x5176f5 mov edx,[0x570378]），指向 0x5df2a0 \"ui\\combat\\attacksequen\\100.tga\"",
+  "type": "char *"
+ },
+ "0x00ecd8d4": {
+  "category": "pending",
+  "name": "g_nSaveSlotLastRecord",
+  "source": "2026-12-18 batch-cbt: 存档槽位表视图（base 0xec9e70，stride 15940）；slot0 第16条 0x3e0 记录位于 base+0x3a64=0xecd8d4；4CE 系列 memset 尾部记录时作 g_nSaveSlotLastRecord[3985*nSlot] 使用",
+  "type": "int[]"
+ },
+ "0x00ec9eb0": {
+  "category": "pending",
+  "name": "g_nSaveSlotLastID",
+  "source": "2026-12-18 batch-cbt: 存档槽位表视图（base 0xec9e70，stride 15940）；slot0 第16个 ID 位于 base+0x40=0xec9eb0；4CE 系列搬运时作 g_nSaveSlotLastID[3985*nSlot] 使用",
+  "type": "int[]"
+ },
+ "0x017b3f58": {
+  "category": "pending",
+  "name": "g_bSkyBoxNodeInitialized",
+  "source": "2026-12-18 batch-cbt: GetSkyBoxNode(0x53dad0) 守卫字节；首次调用构造 0x17b3ed8 后置 1，后续直接返回；CScreenModeNode.h 单例门",
+  "type": "unsigned char"
+ },
  "0x0056a598": {
   "category": "game_state",
   "name": "g_pVFileSys",
@@ -2063,11 +2063,6 @@
   "source": "[#689] probe-missing migration",
   "type": "char[6]"
  },
- "0x005d8e50": {
-  "name": "aFailToCreateWe",
-  "source": "[#689] probe-missing migration",
-  "type": "char[29]"
- },
  "0x005d8e98": {
   "category": "string_literal",
   "evidence_level": "A",
@@ -2115,11 +2110,6 @@
   "reason": "inferred from decomp usage",
   "source": "| categorize: G4 分类标注：零写点+off_ 形=指针表/导入槽（注册内入账） | [name_drift对齐 20261122] 注解名 'off_5D8FEC' → IDB名 'byte_5D8FEC'(decomp引用真值, pipeline-data-flow-law)",
   "type": "char[3]"
- },
- "0x005db678": {
-  "name": "aNewFailedAtCre",
-  "source": "[#689] probe-missing migration",
-  "type": "char[39]"
  },
  "0x005db708": {
   "category": "string_literal",
@@ -5696,7 +5686,6 @@
   "source": " | [W0 补齐 2026-11-25] fresh init 语料引用无条目——W0 遗漏(ida_names skip 过头)",
   "type": "int"
  },
-
  "0x00d8c2cc": {
   "category": "game_state",
   "name": "g_scriptFindListFlags",
@@ -15669,22 +15658,716 @@
   "evidence_note": "读点=CCBRoleState.cpp:308 generated；写法=无（追加）"
  },
  "0x0058b770": {
-   "category": "string_literal",
-   "name": "g_szGBinhua",
-   "source": "2026-12-18 batch-cbt: Scene::InitFromRoleSystem(0x41fa90) decomp 引用；binary .data 0x0058b770 字面串 g_binhua（可打印+NUL），反汇编 push 0x0058b770（0x41fde8 / 0x41fd35）",
-   "type": "char[9]"
-  },
+  "category": "string_literal",
+  "name": "g_szGBinhua",
+  "source": "2026-12-18 batch-cbt: Scene::InitFromRoleSystem(0x41fa90) decomp 引用；binary .data 0x0058b770 字面串 g_binhua（可打印+NUL），反汇编 push 0x0058b770（0x41fde8 / 0x41fd35）",
+  "type": "char[9]"
+ },
  "0x0058b784": {
-   "category": "string_literal",
-   "name": "a1n07a",
-   "source": "2026-12-18 batch-cbt: Scene::InitFromRoleSystem(0x41fa90) decomp 引用；binary .data 0x0058b784 字面串 1n07a（可打印+NUL），反汇编 push 0x0058b784（0x41fde8 / 0x41fd35）",
-   "type": "char[6]"
-  },
+  "category": "string_literal",
+  "name": "a1n07a",
+  "source": "2026-12-18 batch-cbt: Scene::InitFromRoleSystem(0x41fa90) decomp 引用；binary .data 0x0058b784 字面串 1n07a（可打印+NUL），反汇编 push 0x0058b784（0x41fde8 / 0x41fd35）",
+  "type": "char[6]"
+ },
  "0x005aba60": {
   "category": "string_literal",
   "name": "g_szCompassNameSuffix",
   "name_note": "PE .data 0x005aba60 字节 5c 70 00 = \"\\p\"（char[3]）；SceneObj::SetCompassName(0x4530c0) 把 pszName 拷贝后再追加该字面串（strlen(aP)/qmemcpy 到 String），IDA 原名字 aP（ia_structs _globals['0x5aba60'] char[]）。",
   "source": "2026-12-18 link2-ui: 消 S2 错误 SceneObj.cpp:220 'aP' undeclared（均匀化后 decomp 引用 aP 无声明）；A 级 PE 字节直读 + 0x4530c0 decomp 引用。",
   "type": "char[3]"
+ },
+ "0x005d5484": {
+  "name": "aQuake",
+  "type": "char[6]",
+  "category": "string_literal",
+  "evidence_level": "A",
+  "name_note": "PE .data 0x005d5484 字节 71 75 61 6b 65 00 = \"quake\" (char[6]，含 NUL)；CEffMgr::InitEffClass 0x004cded0 调用 0x4cfb20 CreateShockEffect 前 push 0x005d5484 作效果名参数（0x4cdfb5）；0x4cf8e0 CreateEffectType5 前置工厂族同一字符串池；main 历史 IDB 名 g_EffMgr 为误名（字符串，非对象）",
+  "source": "fresh-IDB 等价性 20261219：主库 IDB 存量 g_EffMgr char[]（未落地 annotation）；0x5d5484 实为 quake 字面串，补齐 annotation 使 fresh/main 同名同型；A 级 PE 字节直读 + 0x4cdfb5 push 地址"
+ },
+ "0x00c0a350": {
+  "category": "game_state",
+  "name": "fDeltaTime",
+  "type": "float",
+  "evidence_level": "A",
+  "name_note": "PE .data 0x00c0a350 由 0x40c9a0+71 (RoleSystem::ForceStopRole) 与 scAsmDecoder::Execute 读取 dword（浮点时间增量）；原始 IDA auto 名为 dword_C0A350，导入扫描后持名 fDeltaTime；A 级二进制直读",
+  "source": "IDB 存量 auto 全局补进 annotation（fresh-IDB 等价性 2026-12-19）：main loop48 光跑 DWORD 读取使用 fDeltaTime 名但 globals.h 无声明 → C2065；补 float 使两套 IDB 生成一致"
+ },
+ "0x01894db0": {
+  "category": "game_state",
+  "name": "byte_1894DB0",
+  "type": "unsigned char",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?byte_1894DB0@@3EA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=byte_1894DB0); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x017a7e5c": {
+  "category": "game_state",
+  "name": "dword_17A7E5C",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_17A7E5C@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=dword_17A7E5C); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x017a7e60": {
+  "category": "game_state",
+  "name": "dword_17A7E60",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_17A7E60@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=dword_17A7E60); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x017a7e6c": {
+  "category": "game_state",
+  "name": "dword_17A7E6C",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_17A7E6C@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=dword_17A7E6C); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x017a7e70": {
+  "category": "game_state",
+  "name": "dword_17A7E70",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_17A7E70@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=dword_17A7E70); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x017a7e7c": {
+  "category": "game_state",
+  "name": "dword_17A7E7C",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_17A7E7C@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=dword_17A7E7C); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x017a7e80": {
+  "category": "game_state",
+  "name": "dword_17A7E80",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_17A7E80@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=dword_17A7E80); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x017ac56c": {
+  "category": "game_state",
+  "name": "dword_17AC56C",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_17AC56C@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=dword_17AC56C); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x017ac574": {
+  "category": "game_state",
+  "name": "dword_17AC574",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_17AC574@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=dword_17AC574); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x017ac578": {
+  "category": "game_state",
+  "name": "dword_17AC578",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_17AC578@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=dword_17AC578); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x017ac57c": {
+  "category": "game_state",
+  "name": "dword_17AC57C",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_17AC57C@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=dword_17AC57C); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x017ac580": {
+  "category": "game_state",
+  "name": "dword_17AC580",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_17AC580@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=dword_17AC580); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x017ac584": {
+  "category": "game_state",
+  "name": "dword_17AC584",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_17AC584@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=dword_17AC584); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x017ac588": {
+  "category": "game_state",
+  "name": "dword_17AC588",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_17AC588@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=dword_17AC588); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x017ac58c": {
+  "category": "game_state",
+  "name": "dword_17AC58C",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_17AC58C@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=dword_17AC58C); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x017ac590": {
+  "category": "game_state",
+  "name": "dword_17AC590",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_17AC590@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=dword_17AC590); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x017ac594": {
+  "category": "game_state",
+  "name": "dword_17AC594",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_17AC594@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=dword_17AC594); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x017ac598": {
+  "category": "game_state",
+  "name": "dword_17AC598",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_17AC598@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=dword_17AC598); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x017ac59c": {
+  "category": "game_state",
+  "name": "dword_17AC59C",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_17AC59C@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=dword_17AC59C); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x017ac5a0": {
+  "category": "game_state",
+  "name": "dword_17AC5A0",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_17AC5A0@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=dword_17AC5A0); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005d41ac": {
+  "category": "const_data",
+  "name": "dword_5D41AC",
+  "type": "const DWORD",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_5D41AC@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const DWORD; fresh name=dword_5D41AC); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x00c083b8": {
+  "category": "game_state",
+  "name": "dword_C083B8",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_C083B8@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=int; fresh name=dword_C083B8); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x00c083d4": {
+  "category": "game_state",
+  "name": "dword_C083D4",
+  "type": "const int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_C083D4@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const int; fresh name=dword_C083D4); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x00c083d8": {
+  "category": "game_state",
+  "name": "dword_C083D8",
+  "type": "const int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_C083D8@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const int; fresh name=dword_C083D8); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x00c08650": {
+  "category": "game_state",
+  "name": "dword_C08650",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_C08650@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=int; fresh name=dword_C08650); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x00c08664": {
+  "category": "game_state",
+  "name": "dword_C08664",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_C08664@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=int; fresh name=dword_C08664); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x00de8e08": {
+  "category": "function_static",
+  "name": "g_fRenderTarget2ColorR",
+  "type": "float",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_DE8E08@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=float; fresh name=dword_DE8E08); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x00de8e10": {
+  "category": "function_static",
+  "name": "g_fRenderTarget2ColorB",
+  "type": "float",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_DE8E10@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=float; fresh name=dword_DE8E10); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x00de8e18": {
+  "category": "function_static",
+  "name": "g_nRenderTarget2_DE8E18",
+  "type": "float",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_DE8E18@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=float; fresh name=dword_DE8E18); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x017ac568": {
+  "category": "game_state",
+  "name": "flt_17AC568",
+  "type": "float",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?flt_17AC568@@3MA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=flt_17AC568); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005f4b9c": {
+  "category": "const_data",
+  "name": "flt_5F4B9C",
+  "type": "const float",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?flt_5F4B9C@@3MA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const float; fresh name=flt_5F4B9C); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005fc3a8": {
+  "category": "const_data",
+  "name": "flt_5FC3A8",
+  "type": "const float",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?flt_5FC3A8@@3MA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const float; fresh name=flt_5FC3A8); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x00c08164": {
+  "category": "game_state",
+  "name": "flt_C08164",
+  "type": "const float",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?flt_C08164@@3MA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const float; fresh name=flt_C08164); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x00c08168": {
+  "category": "game_state",
+  "name": "flt_C08168",
+  "type": "const float",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?flt_C08168@@3MA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const float; fresh name=flt_C08168); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x00c0816c": {
+  "category": "game_state",
+  "name": "flt_C0816C",
+  "type": "const float",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?flt_C0816C@@3MA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const float; fresh name=flt_C0816C); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x00c08174": {
+  "category": "game_state",
+  "name": "flt_C08174",
+  "type": "const float",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?flt_C08174@@3MA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const float; fresh name=flt_C08174); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x00c08178": {
+  "category": "game_state",
+  "name": "flt_C08178",
+  "type": "const float",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?flt_C08178@@3MA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const float; fresh name=flt_C08178); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x00c0817c": {
+  "category": "game_state",
+  "name": "flt_C0817C",
+  "type": "const float",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?flt_C0817C@@3MA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const float; fresh name=flt_C0817C); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x00c08180": {
+  "category": "game_state",
+  "name": "flt_C08180",
+  "type": "const float",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?flt_C08180@@3MA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const float; fresh name=flt_C08180); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x00c08184": {
+  "category": "game_state",
+  "name": "flt_C08184",
+  "type": "const float",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?flt_C08184@@3MA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const float; fresh name=flt_C08184); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x00c08188": {
+  "category": "game_state",
+  "name": "flt_C08188",
+  "type": "const float",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?flt_C08188@@3MA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const float; fresh name=flt_C08188); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x00c08204": {
+  "category": "game_state",
+  "name": "flt_C08204",
+  "type": "const float",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?flt_C08204@@3MA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const float; fresh name=flt_C08204); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x0056b794": {
+  "category": "const_data",
+  "name": "aPD_0",
+  "type": "char[4]",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_56B794@@3PADA (fresh/main link probe); address/name/type from current main + old main IDB (old type=char[4]; fresh name=off_56B794); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x0059ba88": {
+  "category": "const_data",
+  "name": "off_59BA88",
+  "type": "const unsigned int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_59BA88@@3PBDB (fresh/main link probe); address/name/type from current main + old main IDB (old type=const unsigned int; fresh name=off_59BA88); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x0059ba8c": {
+  "category": "const_data",
+  "name": "off_59BA8C",
+  "type": "const unsigned int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_59BA8C@@3PBDB (fresh/main link probe); address/name/type from current main + old main IDB (old type=const unsigned int; fresh name=off_59BA8C); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x0059ba90": {
+  "category": "const_data",
+  "name": "off_59BA90",
+  "type": "const unsigned int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_59BA90@@3PBDB (fresh/main link probe); address/name/type from current main + old main IDB (old type=const unsigned int; fresh name=off_59BA90); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x0059ba94": {
+  "category": "const_data",
+  "name": "off_59BA94",
+  "type": "const int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_59BA94@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const int; fresh name=off_59BA94); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x0059dc84": {
+  "category": "const_data",
+  "name": "off_59DC84",
+  "type": "void *const",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_59DC84@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=void *const; fresh name=off_59DC84); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x0059dc90": {
+  "category": "const_data",
+  "name": "off_59DC90",
+  "type": "const int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_59DC90@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const int; fresh name=off_59DC90); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x0059dd08": {
+  "category": "const_data",
+  "name": "off_59DD08",
+  "type": "const unsigned int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_59DD08@@3PBDB (fresh/main link probe); address/name/type from current main + old main IDB (old type=const unsigned int; fresh name=off_59DD08); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x0059dd0c": {
+  "category": "const_data",
+  "name": "off_59DD0C",
+  "type": "const unsigned int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_59DD0C@@3PBDB (fresh/main link probe); address/name/type from current main + old main IDB (old type=const unsigned int; fresh name=off_59DD0C); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x0059dd10": {
+  "category": "const_data",
+  "name": "off_59DD10",
+  "type": "const unsigned int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_59DD10@@3PBDB (fresh/main link probe); address/name/type from current main + old main IDB (old type=const unsigned int; fresh name=off_59DD10); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x0059dd14": {
+  "category": "const_data",
+  "name": "off_59DD14",
+  "type": "const unsigned int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_59DD14@@3PBDB (fresh/main link probe); address/name/type from current main + old main IDB (old type=const unsigned int; fresh name=off_59DD14); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x0059ddb4": {
+  "category": "const_data",
+  "name": "off_59DDB4",
+  "type": "const int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_59DDB4@@3PAPAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const int; fresh name=off_59DDB4); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x0059ddb8": {
+  "category": "const_data",
+  "name": "off_59DDB8",
+  "type": "const int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_59DDB8@@3PAPAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const int; fresh name=off_59DDB8); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x0059ddbc": {
+  "category": "const_data",
+  "name": "off_59DDBC",
+  "type": "const int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_59DDBC@@3PAPAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const int; fresh name=off_59DDBC); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x0059ddc0": {
+  "category": "const_data",
+  "name": "off_59DDC0",
+  "type": "const int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_59DDC0@@3PAPAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const int; fresh name=off_59DDC0); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x0059ddc4": {
+  "category": "const_data",
+  "name": "off_59DDC4",
+  "type": "const int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_59DDC4@@3PAPAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const int; fresh name=off_59DDC4); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x0059ddc8": {
+  "category": "const_data",
+  "name": "off_59DDC8",
+  "type": "const int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_59DDC8@@3PAPAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const int; fresh name=off_59DDC8); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x0059ddcc": {
+  "category": "const_data",
+  "name": "off_59DDCC",
+  "type": "const unsigned int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_59DDCC@@3PBDB (fresh/main link probe); address/name/type from current main + old main IDB (old type=const unsigned int; fresh name=off_59DDCC); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x0059ddd0": {
+  "category": "const_data",
+  "name": "off_59DDD0",
+  "type": "const unsigned int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_59DDD0@@3PBDB (fresh/main link probe); address/name/type from current main + old main IDB (old type=const unsigned int; fresh name=off_59DDD0); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x0059ddd4": {
+  "category": "const_data",
+  "name": "off_59DDD4",
+  "type": "const unsigned int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_59DDD4@@3PBDB (fresh/main link probe); address/name/type from current main + old main IDB (old type=const unsigned int; fresh name=off_59DDD4); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x0059dddc": {
+  "category": "const_data",
+  "name": "off_59DDDC",
+  "type": "const unsigned int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_59DDDC@@3PBDB (fresh/main link probe); address/name/type from current main + old main IDB (old type=const unsigned int; fresh name=off_59DDDC); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005abbe0": {
+  "category": "const_data",
+  "name": "off_5ABBE0",
+  "type": "const int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5ABBE0@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const int; fresh name=off_5ABBE0); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005ac080": {
+  "category": "const_data",
+  "name": "off_5AC080",
+  "type": "const unsigned int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5AC080@@3PBDB (fresh/main link probe); address/name/type from current main + old main IDB (old type=const unsigned int; fresh name=off_5AC080); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005ac084": {
+  "category": "const_data",
+  "name": "off_5AC084",
+  "type": "const int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5AC084@@3PADA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const int; fresh name=off_5AC084); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005ac09c": {
+  "category": "const_data",
+  "name": "off_5AC09C",
+  "type": "const unsigned int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5AC09C@@3PBDB (fresh/main link probe); address/name/type from current main + old main IDB (old type=const unsigned int; fresh name=off_5AC09C); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005ac0a0": {
+  "category": "const_data",
+  "name": "off_5AC0A0",
+  "type": "const int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5AC0A0@@3PAPAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const int; fresh name=off_5AC0A0); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005ae380": {
+  "category": "const_data",
+  "name": "off_5AE380",
+  "type": "void *const",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5AE380@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=void *const; fresh name=off_5AE380); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005ae38c": {
+  "category": "const_data",
+  "name": "off_5AE38C",
+  "type": "void *const",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5AE38C@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=void *const; fresh name=off_5AE38C); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005ae3a8": {
+  "category": "const_data",
+  "name": "off_5AE3A8",
+  "type": "void *const",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5AE3A8@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=void *const; fresh name=off_5AE3A8); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005ae3c4": {
+  "category": "const_data",
+  "name": "off_5AE3C4",
+  "type": "void *const",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5AE3C4@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=void *const; fresh name=off_5AE3C4); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005b0da4": {
+  "category": "const_data",
+  "name": "off_5B0DA4",
+  "type": "const int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5B0DA4@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const int; fresh name=off_5B0DA4); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005b0e28": {
+  "category": "const_data",
+  "name": "off_5B0E28",
+  "type": "const unsigned int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5B0E28@@3PBDB (fresh/main link probe); address/name/type from current main + old main IDB (old type=const unsigned int; fresh name=off_5B0E28); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005b1604": {
+  "category": "const_data",
+  "name": "off_5B1604",
+  "type": "const int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5B1604@@3PAPAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const int; fresh name=off_5B1604); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005b46c0": {
+  "category": "const_data",
+  "name": "off_5B46C0",
+  "type": "void *const",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5B46C0@@3PAPAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=void *const; fresh name=off_5B46C0); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005b46c4": {
+  "category": "const_data",
+  "name": "off_5B46C4",
+  "type": "const int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5B46C4@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const int; fresh name=off_5B46C4); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005b7650": {
+  "category": "const_data",
+  "name": "off_5B7650",
+  "type": "const int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5B7650@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const int; fresh name=off_5B7650); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005b765c": {
+  "category": "const_data",
+  "name": "off_5B765C",
+  "type": "void *const",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5B765C@@3PAPAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=void *const; fresh name=off_5B765C); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005b7660": {
+  "category": "const_data",
+  "name": "off_5B7660",
+  "type": "const int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5B7660@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const int; fresh name=off_5B7660); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005b9df0": {
+  "category": "const_data",
+  "name": "off_5B9DF0",
+  "type": "void *const",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5B9DF0@@3PAPAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=void *const; fresh name=off_5B9DF0); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005b9df4": {
+  "category": "const_data",
+  "name": "off_5B9DF4",
+  "type": "void *const",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5B9DF4@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=void *const; fresh name=off_5B9DF4); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005bc914": {
+  "category": "const_data",
+  "name": "off_5BC914",
+  "type": "const DWORD",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5BC914@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const DWORD; fresh name=off_5BC914); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005bc940": {
+  "category": "const_data",
+  "name": "off_5BC940",
+  "type": "const DWORD",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5BC940@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const DWORD; fresh name=off_5BC940); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005c5ec4": {
+  "category": "const_data",
+  "name": "off_5C5EC4",
+  "type": "void *const",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5C5EC4@@3PAPAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=void *const; fresh name=off_5C5EC4); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005c5ec8": {
+  "category": "const_data",
+  "name": "off_5C5EC8",
+  "type": "const int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5C5EC8@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const int; fresh name=off_5C5EC8); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005c641c": {
+  "category": "const_data",
+  "name": "off_5C641C",
+  "type": "const unsigned int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5C641C@@3PBDB (fresh/main link probe); address/name/type from current main + old main IDB (old type=const unsigned int; fresh name=off_5C641C); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005c6420": {
+  "category": "const_data",
+  "name": "off_5C6420",
+  "type": "const unsigned int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5C6420@@3PBDB (fresh/main link probe); address/name/type from current main + old main IDB (old type=const unsigned int; fresh name=off_5C6420); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005c7764": {
+  "category": "const_data",
+  "name": "off_5C7764",
+  "type": "void *const",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5C7764@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=void *const; fresh name=off_5C7764); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005c7770": {
+  "category": "const_data",
+  "name": "off_5C7770",
+  "type": "const int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5C7770@@3PAPAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const int; fresh name=off_5C7770); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005c7774": {
+  "category": "const_data",
+  "name": "off_5C7774",
+  "type": "const int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5C7774@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const int; fresh name=off_5C7774); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005c9370": {
+  "category": "const_data",
+  "name": "off_5C9370",
+  "type": "void *const",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5C9370@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=void *const; fresh name=off_5C9370); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005c9378": {
+  "category": "const_data",
+  "name": "off_5C9378",
+  "type": "void *const",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5C9378@@3PAPAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=void *const; fresh name=off_5C9378); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005d11c4": {
+  "category": "const_data",
+  "name": "off_5D11C4",
+  "type": "void *const",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5D11C4@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=void *const; fresh name=off_5D11C4); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005e2bc4": {
+  "category": "const_data",
+  "name": "off_5E2BC4",
+  "type": "const unsigned int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5E2BC4@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const unsigned int; fresh name=off_5E2BC4); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005e525c": {
+  "category": "const_data",
+  "name": "off_5E525C",
+  "type": "const int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5E525C@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const int; fresh name=off_5E525C); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005e7ecc": {
+  "category": "const_data",
+  "name": "off_5E7ECC",
+  "type": "void *const",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5E7ECC@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=void *const; fresh name=off_5E7ECC); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005e7ed8": {
+  "category": "const_data",
+  "name": "off_5E7ED8",
+  "type": "void *const",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5E7ED8@@3PAPAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=void *const; fresh name=off_5E7ED8); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005e7f20": {
+  "category": "const_data",
+  "name": "off_5E7F20",
+  "type": "void *const",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5E7F20@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=void *const; fresh name=off_5E7F20); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005e7f24": {
+  "category": "const_data",
+  "name": "off_5E7F24",
+  "type": "void *const",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5E7F24@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=void *const; fresh name=off_5E7F24); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005efab4": {
+  "category": "const_data",
+  "name": "off_5EFAB4",
+  "type": "void *const",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5EFAB4@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=void *const; fresh name=off_5EFAB4); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005eff90": {
+  "category": "const_data",
+  "name": "off_5EFF90",
+  "type": "const int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5EFF90@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const int; fresh name=off_5EFF90); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005eff98": {
+  "category": "const_data",
+  "name": "off_5EFF98",
+  "type": "const int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5EFF98@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=const int; fresh name=off_5EFF98); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005f7790": {
+  "category": "const_data",
+  "name": "off_5F7790",
+  "type": "void *const",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5F7790@@3PAXA (fresh/main link probe); address/name/type from current main + old main IDB (old type=void *const; fresh name=off_5F7790); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005f7820": {
+  "category": "const_data",
+  "name": "off_5F7820",
+  "type": "const unsigned int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5F7820@@3PBDB (fresh/main link probe); address/name/type from current main + old main IDB (old type=const unsigned int; fresh name=off_5F7820); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005f7824": {
+  "category": "const_data",
+  "name": "off_5F7824",
+  "type": "const unsigned int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5F7824@@3PBDB (fresh/main link probe); address/name/type from current main + old main IDB (old type=const unsigned int; fresh name=off_5F7824); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x005f7828": {
+  "category": "const_data",
+  "name": "off_5F7828",
+  "type": "const unsigned int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?off_5F7828@@3PBDB (fresh/main link probe); address/name/type from current main + old main IDB (old type=const unsigned int; fresh name=off_5F7828); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x01894d90": {
+  "category": "game_state",
+  "name": "stru_1894D90",
+  "type": "UIQuadManager",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?stru_1894D90@@3VUIQuadManager@@A (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=stru_1894D90); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x00de8df8": {
+  "category": "game_state",
+  "name": "stru_DE8DF8",
+  "type": "gbVec3D",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?stru_DE8DF8@@3UgbVec3D@@A (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=stru_DE8DF8); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x01894b84": {
+  "category": "game_state",
+  "name": "dword_1894B84",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?unk_1894B84@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=unk_1894B84); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x01894d84": {
+  "category": "game_state",
+  "name": "dword_1894D84",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?unk_1894D84@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=unk_1894D84); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x01894d88": {
+  "category": "game_state",
+  "name": "dword_1894D88",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?unk_1894D88@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=unk_1894D88); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x01894d8c": {
+  "category": "game_state",
+  "name": "dword_1894D8C",
+  "type": "int",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?unk_1894D8C@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=unk_1894D8C); binary data/global usage; fix fresh raw link gap."
  }
 }

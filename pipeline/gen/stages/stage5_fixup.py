@@ -2759,6 +2759,7 @@ def _fix_c2440_casts(code, ctx):
             line = _fix_line_self_ctor_extra_args(line, code)
             line = _fix_line_todo_member_call(line)
         line = _fix_line_int_to_ptr_assign(line, vt, ctx)
+        line = _fix_line_off_table_elem_assign(line, vt, ctx)
         import os as _os338
         if not _os338.environ.get('PAL3_DISABLE_338'):
             line = _fix_line_literal_subscript(line, ctx)
@@ -5699,6 +5700,93 @@ def _fix_641_cleanup(code):
     return code
 
 
+_RE_GBLIGHT_TYPE_QUALIFIED = re.compile(r'\bgbLightObj::LIGHT_TYPE\b')
+
+
+def fix_gb_light_type_qualified(code):
+    """[649] Hex-Rays emits the nested-enum spelling `gbLightObj::LIGHT_TYPE` for
+    gbLightObj::Init arguments.  The generated header defines
+    `#define LIGHT_TYPE gbLightObj::LIGHT_TYPE`, so the qualified spelling expands
+    to `gbLightObj::gbLightObj::LIGHT_TYPE` and MSVC reports C2011 (fresh loop3
+    saw it in CCBCamControl.cpp and CCBStageEffect.cpp).  Normalize generated cpp
+    back to the bare macro-compatible spelling; equivalent after macro expansion.
+    env: PAL3_DISABLE_649_LIGHTTYPE=1."""
+    if not code or 'gbLightObj::LIGHT_TYPE' not in code:
+        return code
+    if os.environ.get('PAL3_DISABLE_649_LIGHTTYPE') == '1':
+        return code
+    return code.replace('gbLightObj::LIGHT_TYPE', 'LIGHT_TYPE')
+
+
+# [#650] fresh-IDB Hex-Rays prints string-pointer-table reads as
+# `v = off_5B9DF0[0];` whose auto extern is `void * off_...[]`; main IDB
+# resolved the same reads to literal string names instead, so only fresh hits
+# C2440 (void * -> char *) at 11 sites.  Cast the table element to the LHS
+# pointer type — an exactly equivalent pointer conversion (32-bit).
+_RE_OFF_TABLE_ELEM_RHS = re.compile(r'off_[0-9A-Fa-f]+\[0\]')
+
+
+def _fix_line_off_table_elem_assign(line, vt, ctx):
+    m = re.match(r'^(\s*)([A-Za-z_]\w*)\s*=(?!=)\s*(off_[0-9A-Fa-f]+\[0\])\s*;\s*$', line)
+    if not m:
+        return line
+    t = vt.get(m.group(2))
+    if not (t and t.get('kind') == 'ptr' and t.get('base') == 'char'):
+        return line
+    return '%s%s = (char *)%s;' % (m.group(1), m.group(2), m.group(3))
+
+
+def fix_pseudo_type_alias_casts(code):
+    """[653] Normalize Hex-Rays pseudo-type names in casts using the same
+    hardcode_policies.type_aliases() table that emit_headers uses for decls.
+
+    Fresh-IDB decomp emits `(std::ios_base *)` casts in call bodies while the
+    generated free_functions.h declaration is already `UIWnd *` (15 C2664 in
+    fresh 5-file batch).  Applying the declared alias table to casts keeps
+    declaration and body consistent; exact pointer-width alias, no semantics
+    change.  env: PAL3_DISABLE_653_ALIAS=1.
+    """
+    if not code:
+        return code
+    if os.environ.get('PAL3_DISABLE_653_ALIAS') == '1':
+        return code
+    for old, new in hardcode_policies.type_aliases().items():
+        if not old or not new or old == new:
+            continue
+        code = re.sub(r'\(\s*' + re.escape(old) + r'\s*\*\s*\)',
+                      '(%s *)' % new, code)
+    return code
+
+
+_RE_BARE_THIS_FLOAT = re.compile(
+    r'\*\(\s*float\s*\*\s*\)&\s*this(?![A-Za-z0-9_\[\.\-])')
+
+
+def fix_bare_this_float_bitcast(code):
+    """[654] `*(float *)&this` takes the address of the `this` parameter
+    (fresh SaleUI decompiler artifact from passing the receiver pointer as a
+    float stack arg; MSVC C2102).  Replace with the value-based coerce helper
+    that reinterprets the pointer's 4 bytes as float, same codegen.
+    env: PAL3_DISABLE_654_BARE_THIS=1."""
+    if not code:
+        return code
+    if os.environ.get('PAL3_DISABLE_654_BARE_THIS') == '1':
+        return code
+    return _RE_BARE_THIS_FLOAT.sub('_pal3_coerce_f32(this)', code)
+
+
+def fix_gbcolorquad_member_arg_cast(code):
+    """[655] fresh RebuildCaptionPage emits `(int *)&this->m_btnPar[0].m_color`
+    as a gbColorQuad* argument (member type is gbColorQuad; C2664).  Correct the
+    pointer cast to the member's declared type.  env: PAL3_DISABLE_655_GBCOLOR=1."""
+    if not code:
+        return code
+    if os.environ.get('PAL3_DISABLE_655_GBCOLOR') == '1':
+        return code
+    return code.replace('(int *)&this->m_btnPar[0].m_color',
+                        '(gbColorQuad *)&this->m_btnPar[0].m_color')
+
+
 def run(code, ctx):
     import os as _os429
     code = _run_inner(code, ctx)
@@ -5755,8 +5843,14 @@ def run(code, ctx):
         code = _fix_c2440_mfp_void_cast(code)
     code = _fix_581_overload_and_fnptr(code)
     code = _fix_linkimp_refget_addr(code)
+    code = fix_gb_light_type_qualified(code)
     code = _fix_639_cleanup(code)
     code = _fix_641_cleanup(code)
+    # [655 顺序] 必须在 _fix_639_cleanup 之后：639 会对 `(*(void ...)(int *,...))(&this->...)`
+    # 补 `(int *)&this->`，若 655 先跑其 gbColorQuad cast 会被 639 覆盖回 int*。
+    code = fix_pseudo_type_alias_casts(code)
+    code = fix_bare_this_float_bitcast(code)
+    code = fix_gbcolorquad_member_arg_cast(code)
     return code
 
 

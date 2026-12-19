@@ -6524,7 +6524,7 @@ def generate_globals_cpp():
                 # 实测 45 对不一致（globals.cpp 共 96 个错误）。
                 # 判据与声明侧同源：都看注解类型是否带 const。
                 _cq = 'const ' if tp.strip().startswith('const') else ''
-                lines.append(f'{_cq}char {nm}[] = "{s}";')
+                lines.append(f'extern {_cq}char {nm}[] = "{s}";')
                 inc += 1
                 continue
         if not _is_pod_type(tp.split('[')[0].strip()):
@@ -6535,12 +6535,12 @@ def generate_globals_cpp():
                 _cq9 = 'const ' if _am.group(1).strip().startswith('const') else ''
                 # P-A9b: const 数组无初始化 = C2734(SrcStr 实证);非 const tentative
                 # C++ 亦非法但 VC6 容忍——统一补 {0}(零填充=未初始化数据段语义)
-                lines.append('%s %s%s = {0};' % (_am.group(1).strip(), nm, _am.group(2)) if _cq9 else '%s %s%s;' % (_am.group(1).strip(), nm, _am.group(2)))
+                lines.append(('extern ' if _cq9 else '') + ('%s %s%s = {0};' % (_am.group(1).strip(), nm, _am.group(2)) if _cq9 else '%s %s%s;' % (_am.group(1).strip(), nm, _am.group(2))))
             else:
                 # P-A9b-2: const 标量无初始化 = C2734(SrcStr/WCHAR 实证——
                 # WCHAR 非 POD 走此分支,_am 不匹配标量形态)
                 if tp.strip().startswith('const'):
-                    lines.append(f'{tp} {nm} = {{0}};')
+                    lines.append(f'extern {tp} {nm} = {{0}};')
                 else:
                     lines.append(f'{tp} {nm};')
             inc += 1
@@ -6572,9 +6572,9 @@ def generate_globals_cpp():
                 # 实测 globals.cpp 19 条同族（另 int[] = 0xAC0CAB00 等）。
                 # 修法：`{v}`（元素0=已知初值；其余按 C 规则零填充，
                 #   与未初始化数据段语义一致 —— 不编造未知元素值 ✓）
-                lines.append(f'{tp_out} = {{{iv}}};')
+                lines.append(f'extern {tp_out} = {{{iv}}};')
             else:
-                lines.append(f'{tp_out} = {{0}};')
+                lines.append(f'extern {tp_out} = {{0}};')
         else:
             tp_out = f'{tp} {nm}'
             if iv:
@@ -6586,13 +6586,13 @@ def generate_globals_cpp():
                     if _mret:
                         _rt = re.sub(r'\b(__noreturn|__cdecl)\b\s*', '', _mret.group(1)).strip() or 'int'
                         _ar = _mret.group(2) or '()'
-                        lines.append(f'{tp_out} = ({_rt}(*){_ar})({iv});')
+                        lines.append(f'extern {tp_out} = ({_rt}(*){_ar})({iv});')
                     else:
-                        lines.append(f'{tp_out} = (void(*)())({iv});')
+                        lines.append(f'extern {tp_out} = (void(*)())({iv});')
                 else:
-                    lines.append(f'{tp_out} = {iv};')
+                    lines.append(f'extern {tp_out} = {iv};')
             else:
-                lines.append(f'{tp_out} = {{0}};')
+                lines.append(f'extern {tp_out} = {{0}};')
         inc += 1
     
     lines.append('')

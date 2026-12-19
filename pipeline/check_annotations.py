@@ -1644,6 +1644,7 @@ def check(struct_dir=None):
     _run_n17_addr_unique_gate(errors, warnings)
     _run_keycase_gate(errors, warnings)
     _run_pool_global_mutex_gate(errors, warnings)
+    _run_name_uniqueness_gate(errors, warnings)
     _run_type_resolve_gate(errors, warnings)
     _run_n29_dup_key_gate(errors, warnings)
     _run_n30_global_overlap_gate(errors, warnings)
@@ -1670,6 +1671,57 @@ def _run_pool_global_mutex_gate(errors, warnings):
             'POOL-GLOBAL-MUTEX: 0x%s 同时存在于 literal_pool.json 和 globals.json'
             '——字面量不是全局变量, 互斥。撤 globals 侧条目（字面量归 literal_pool）'
             % _k.replace('0x', ''))
+
+
+def _run_name_uniqueness_gate(errors, warnings):
+    """[NAME-UNIQUE 硬门 2026-12-19·用户裁定] 注解层名称必须唯一，重名前置报错。
+    覆盖：literal_pool safe/全部 ida_name 重名、literal_pool 名与 globals/functions 冲突、
+    globals 重名（含同址双键）。IDA 自动 `_0` 后缀/静默改名的源头在此拦截。"""
+    _lp_path = os.path.join(_PROJECT_ROOT, 'data', 'annotations', 'literal_pool.json')
+    _g_path = os.path.join(_PROJECT_ROOT, 'data', 'annotations', 'globals.json')
+    _f_path = os.path.join(_PROJECT_ROOT, 'data', 'annotations', 'functions.json')
+    try:
+        _lp = json.load(open(_lp_path, encoding='utf-8')).get('entries', {})
+        _g = json.load(open(_g_path, encoding='utf-8'))
+        _f = json.load(open(_f_path, encoding='utf-8'))
+    except Exception:
+        return
+    _lit = {}
+    for _a, _v in _lp.items():
+        if not isinstance(_v, dict):
+            continue
+        _n = _v.get('ida_name')
+        if isinstance(_n, str) and _n:
+            _lit.setdefault(_n, []).append(_a)
+    for _n, _addrs in sorted(_lit.items()):
+        if len(_addrs) > 1:
+            errors.append(
+                'LITERAL-NAME-DUP: literal_pool ida_name %r 被多个地址共用: %s'
+                % (_n, ', '.join(sorted(_addrs))))
+    _gn = {}
+    for _a, _v in _g.items():
+        if isinstance(_v, dict):
+            _n = _v.get('name')
+            if isinstance(_n, str) and _n:
+                _gn.setdefault(_n, []).append(_a)
+    for _n, _addrs in sorted(_gn.items()):
+        if len(_addrs) > 1:
+            errors.append(
+                'GLOBAL-NAME-DUP: globals name %r 被多个地址共用: %s'
+                % (_n, ', '.join(sorted(_addrs))))
+    _fn = set()
+    for _a, _v in (_f.items() if isinstance(_f, dict) else []):
+        if isinstance(_v, dict) and isinstance(_v.get('name'), str):
+            _fn.add(_v['name'])
+    for _n in sorted(set(_lit) & set(_gn)):
+        errors.append(
+            'LITERAL-GLOBAL-NAME: literal_pool ida_name %r 与 globals 重名'
+            ' (literal: %s; globals: %s)'
+            % (_n, ', '.join(sorted(_lit[_n])), ', '.join(sorted(_gn[_n]))))
+    for _n in sorted(set(_lit) & _fn):
+        errors.append(
+            'LITERAL-FUNCTION-NAME: literal_pool ida_name %r 与 functions 重名'
+            ' (literal: %s)' % (_n, ', '.join(sorted(_lit[_n]))))
 
 
 def _run_type_resolve_gate(errors, warnings):

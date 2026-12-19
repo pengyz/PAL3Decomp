@@ -1046,6 +1046,19 @@
     "return": "int",
     "varargs": false
    }
+  },
+  "0x004019f0": {
+   "name": "RenderSceneChild",
+   "evidence_level": "A",
+   "source": "[归属迁移 2026-12-19] 从 functions.json 迁入 UIScene::methods；调用点 UIScene::NotifyRender 0x421A10 从 m_pChildData 取 UIScene* 传 ecx；体访问 this+0x48/+0x4C/+0x58（UIScene m_fScaleY/m_fScaleX/m_nScrollIdx）与 +0x120；binary 0x4019F0 size465",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "name_note": "UIScene::NotifyRender 对每个子元素调用：ecx=子元素(读取+0x48 index/+0x4c rect/+0x58)，局部 4 次 call [0x56a56c]，经 [0x56a570] 取渲染器、[0x56a574] 画 quad、[0x56a580]/[0x56a584] 等绘制；A: objdump 0x4019f0 体 + 调用点 0x421a10 call 0x4019f0（ecx=[this+0xa4] 子项指针）。"
   }
  },
  "name": "UIScene",

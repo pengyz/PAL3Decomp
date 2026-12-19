@@ -492,6 +492,18 @@
     "varargs": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un"
+  },
+  "0x00528d50": {
+   "name": "LoadMainUITexture",
+   "evidence_level": "A",
+   "source": "[归属迁移 2026-12-19] 从 functions.json 迁入 JusticeBookUI::methods；调用点 JusticeBookUI.cpp:137/259 ecx=this；体访问 this+0xDB6C/+0xDB74（+0xDB7C m_FadeState 前16B rect 区）与 +0x372C m_ParticlesA[36] 均在其 binary_size 0xDB80 内",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
   }
  },
  "name": "JusticeBookUI",

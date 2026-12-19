@@ -39,5 +39,36 @@
    "evidence_level": "unverified"
   }
  },
- "methods": {}
+ "methods": {
+  "0x004a6730": {
+   "name": "PurgeEffect",
+   "evidence_level": "A",
+   "source": "[归属迁移 2026-12-19] SwordUI ctor 0x4A6F10 对嵌入对象 this+0x5D718 调本址（asm lea ecx,[esi+5D718]）；体构造 gbImage2D @+4(pSrcImg)/@+0xCC(pDstImg)，清 m_ItemNum@0x194/EffItem@0x198-0x1A4/m_isUpdateMerge@0x1A8；PDB 同名 PurgeEffect::PurgeEffect",
+   "flags": [
+    "ctor"
+   ],
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004a67b0": {
+   "name": "~PurgeEffect",
+   "evidence_level": "A",
+   "source": "[归属迁移 2026-12-19] SwordUI dtor 对嵌入对象 this+0x5D718 调本址；体 Release gbImage2D(+4,+0xCC)、释放 EffItem 向量(+0x198..+0x1A4)；PDB 同名 PurgeEffect::~PurgeEffect",
+   "flags": [
+    "dtor"
+   ],
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  }
+}
 }

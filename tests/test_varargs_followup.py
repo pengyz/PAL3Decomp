@@ -61,3 +61,9 @@ def test_amend_void_form():
 def test_amend_non_varargs_unchanged():
     line = '    void Foo(int a); // 0x5678'
     assert eh._amend_varargs_in_lines([line], va_set={'1234'})[0] == line
+
+
+def test_fmt_params_renames_this_keyword():
+    from stages.recover_extern_decls import _fmt_params
+    assert _fmt_params([{'type': 'Actor *', 'name': 'this'}]) == 'Actor * _this'
+    assert _fmt_params([{'type': 'CCBSystem *', 'name': 'this'}, {'type': 'int', 'name': 'flags'}]) == 'CCBSystem * _this, int flags'
