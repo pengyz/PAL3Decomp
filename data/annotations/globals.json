@@ -15710,5 +15710,13 @@
   "name_note": "PE .data 0x005971b8 字节直读 32 字节 + NUL：D:\\Project\\PAL3\\UI\\UIListBox.cpp；UIListBox::LoadListItems 0x43e5c0 内 Logger::FormatException(..., file, 260/282) 的 file 实参（IDA _globals 0x5971b8 name=file char[]）。",
   "source": "byte2 修复 UIListBox.cpp:423 'file' undeclared：Logger::FormatException 3 参 sig 暴露 0x5971b8 全局 file 未标注；A 级 PE .data 字节直读 + 0x43e5c0 decomp 引用。",
   "type": "char[33]"
+ },
+ "0x005bc6fc": {
+  "category": "string_literal",
+  "evidence_level": "A",
+  "name": "g_szPALGDBLoadDataCppPath",
+  "name_note": "PE .data 0x005bc6fc 字节直读 34 字节 + NUL：D:\\Project\\PAL3\\Fight\\LoadData.cpp；PAL_GDB::PAL_GDB 0x478e00 内 Logger::FormatException(..., file, 38) 的 file 实参（IDA 名字 aDProjectPal3Fi char[35]）。",
+  "source": "byte2 修复 PAL_GDB.cpp:213 'file' undeclared：Logger::FormatException 3 参 sig 暴露 0x5bc6fc 全局 file 未标注；A 级 PE .data 字节直读 + 0x478e00 decomp 引用。",
+  "type": "char[35]"
  }
 }
