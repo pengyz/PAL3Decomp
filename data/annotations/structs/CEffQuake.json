@@ -4,23 +4,36 @@
  "pdb_size": 48,
  "binary_size": 48,
  "methods": {
+  "0x004d3280": {
+   "name": "CEffQuake",
+   "flags": [
+    "ctor"
+   ],
+   "evidence_level": "A",
+   "source": "ev_0430: binary 0x4d3280 initializes fields +4..+0x2c within CEffQuake binary_size 48 and stores primary vptr 0x56fa88 (0x4d32ac), secondary vptr 0x56fa7c (0x4d32b2; 0x56fac4 intermediate overwritten), ret at 0x4d32b9; moved from CEffShock::GetEditorTaskDescription_3280 (wrong owner, unverified).",
+   "name_note": "ev_0430: vptr writes 0x56fa88/0x56fa7c match CEffQuake vtables; body has no 'this' stack param and returns none; PDB ??0CEffQuake@@QAE@XZ (reference). Current owner CEffShock has different vtables/size 4272 and 0x4d3280 not in its vtable.",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
   "0x004d3300": {
    "name": "~CEffQuake",
-   "evidence_level": "chain_unified",
+   "evidence_level": "A",
+   "role": "complete_dtor",
+   "source": "ev_0431: binary 0x4d3300 is complete destructor called by scalar deleting dtor 0x4d32e0 at 0x4d32e3; body adjusts vptrs 0x56fa88/0x56fa7c/0x56fac4, frees arrays, ends `mov [ebp],0x56f62c; pop esi; pop ebp; ret` at 0x4d3386 (no stack params); stale IDA sig BOOL(int) was data_suspect in dtor_intent so body was suppressed leaving ??1CEffQuake unresolved.",
    "sig_model": {
-    "return": "BOOL",
+    "return": "void",
     "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": null
-     }
-    ],
+    "params": [],
     "varargs": false,
     "pending": false
    },
    "name_note": "; C2555修正: 返回型对齐基类void(CEffObj基体空函数无返回=void) | 链约束统一20261117→BOOL: UIWnd::Update体return v6==0计算值(BOOL)+override一致约束 | C9sig链统一20261117→BOOL __thiscall(): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(int): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(int): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(int): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | [dtor对偶探针 20261122] 删除式存根 0x004D32E0 call@3 REL32 目标=本址(编译器配对语义铁证, +0x20邻接)+挂账复核 V-P2 obj reloc 语义锚定——原名为 IDB 名形漂移产物, 真身=本类完全形 dtor",
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(Update): int(int,int); 原注解无",
+   "sig_note": "ev_0431 (2026-12-20): binary 0x4d3300 ends ret (0x4d3386) with no stack args; called by deleting dtor 0x4d32e0 call@0x4d32e3; restores void __thiscall() complete-dtor ABI; prior BOOL(int) was stale IDA artifact suppressing emission.",
    "flags": [
     "dtor"
    ]
