@@ -5644,5 +5644,432 @@
       "verdict": "resolved",
       "note": "commit 6ed4b666e; branch loop4: S2 243/243, errors 0, L1 588, link 12 (declared_undefined 10, down from 14; the 4 target symbols ?sub_4C5CD0/?sub_426EB0/?dword_580A5C/?flt_DC25B8 removed; 3 new tagRoleSlot globals resolved)."
     }
+  },
+  {
+    "id": "ev_0340",
+    "subject": "adjustor-thunk vtable slots (CEffSParticle 4d5850/4d5860, CEffShock 4d4de0, CEffgbParticle 4c9530)",
+    "claim": "Four unresolved virtual symbols are compiler-generated adjustor thunks in secondary vtables (sub ecx,0xc; jmp target): 4d5850->4d4fc0 UpdateFrame, 4d5860->4d4f00 deleting dtor, 4d4de0->4d3dc0 UpdateFrame, 4c9530->4c8bf0 UpdateFrame. Generated headers declared them as virtual with no definition because emit_headers flattened all vtable slots and did not skip role=adjustor_thunk. Fix: generic slot-loop skip for role adjustor_thunk (registers names so methods loop skips too); metadata for 4d5860 corrected to ~CEffSParticle flags dtor/deleting role adjustor_thunk (per CEffCylinder 4c5810 precedent), 4d4de0 renamed UpdateFrame_4d4de0 role adjustor_thunk. No callers in generated source.",
+    "evidence_refs": [
+      "pipeline/gen/stages/emit_headers.py:3806",
+      "data/annotations/structs/CEffSParticle.json:269",
+      "data/annotations/structs/CEffShock.json:383",
+      "data/status/link_unresolved_buckets.json",
+      "binary objdump 0x4d5850/0x4d5860/0x4d4de0/0x4c9530: 83 e9 0c; e9 rel32"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-19",
+    "resolved": {
+      "date": "2026-12-19",
+      "verdict": "resolved",
+      "note": "loop验证（link4 worktree /tmp/pal3_wt_arch2, 2026-12-19）：S2 244/244 · 错误 0 · L1 609（基线 244/244·0·609 全部满足）；link unresolved 12→8，declared_undefined 10→6（-4：?CreateTask@CEffSParticle、?UpdateFrame_4d4fc0@CEffSParticle、?UpdateTasks@CEffShock、?UpdateFrame_4c8bf0@CEffgbParticle 全部消除）。两个 annotation 最小编辑 + emit_headers 通用 adjustor_thunk 槽跳过规则（pipeline/gen/stages/emit_headers.py:3806-3823）。"
+    }
+  },
+  {
+    "id": "ev_0341",
+    "subject": "cls_43dfc0 ctor 0x43dfc0 / dtor 0x43e120 (UIListBox two classes)",
+    "claim": "0x43dfc0 is a constructor of the 1208-byte unnamed class cls_43dfc0 (writes vtable 0x56ad40, calls UIWnd ctor 0x445aa0, constructs 0x1B4 array at +0x50, clears fields); 0x43e120 is its dtor (writes vtable 0x56ad40, destroys UIMap/UIListBox subobjects). UIListBox.json is a separate 72-byte class and must not absorb these. Annotation lacks functions.json entries and collect.py skips sub_-named functions by default (PAL3_EMIT_SUB_FUNCS off), so only declarations are generated. Migration requires user-approved semantic class name + ctor/dtor method entries on cls_43dfc0 (or equivalent owner), then remove generated free declarations; not migrated now per instruction; both symbols remain unresolved.",
+    "evidence_refs": [
+      "asm/pal3/decomp/sub_43DFC0_0043dfc0.json",
+      "asm/pal3/decomp/sub_43E120_0043e120.json",
+      "pipeline/gen/stages/collect.py:270-299",
+      "pipeline/gen/stages/collect.py:595-616",
+      "data/annotations/structs/UIListBox.json",
+      "data/annotations/structs/cls_43dfc0.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0342",
+    "subject": "??0RoleCamera@@QAE@XZ (CCBStageCam base/ctor attribution debt)",
+    "claim": "RoleCamera.json has no ctor and gbCamera only has gbCamera(gbGfxManager*), but emit_headers._needs_default_ctor_decl synthesizes RoleCamera() in generated RoleCamera.h because CCBStageCam.json declares bases=[RoleCamera@0] and CCBStageCam::CCBStageCam is emitted with an implicit base ctor call. Binary has no RoleCamera default ctor. The annotated ctor 0x504e70 is not a ctor: body fopen/fwrite of 0x639C0-byte pool (cbdata/flexcam.dat), no base ctor/vptr write. Real CCBStageCam ctor at 0x503fa0 calls Camera::Camera (0x41be80) and writes vtable 0x56fd78, establishing CCBStageCam's real base as Camera (field offsets differ by 0x94); 0x503fa0 is currently attributed to CCBStage.json as ResetTurnData. Fix needs CCBStageCam base/ctor attribution migration and 0x504e70 de-ctorization/rename; deferred, symbol remains unresolved.",
+    "evidence_refs": [
+      "data/annotations/structs/RoleCamera.json",
+      "data/annotations/structs/CCBStageCam.json",
+      "include/gbengine/gbCamera.h",
+      "asm/pal3/decomp/CCBStageCam_CCBStageCamvoid_00504e70.json",
+      "asm/pal3/decomp/CCBStage_ResetTurnDataint_gbGfxManager_00503fa0.json",
+      "binary objdump 0x503fa0 call 0x41be80; mov [esi],0x56fd78"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0343",
+    "subject": "?InitEffClass@CEffMgr@@QAEHXZ (no decomp body)",
+    "claim": "CEffMgr::InitEffClass 0x4cded0 body (objdump) is a linear ~16-call registration chain (push string/enum args, mov ecx,esi, call 0x4ceb60/0x4cec80/0x4ceda0/0x4ceec0..., mov al,1; pop esi; ret), but Hex-Rays decompilation returns None (s1_diag.log decompile returned None), so no decomp JSON exists. Annotation has declaration_only exclude in decompile_plan/entity_decisions.json (0x4cded0) and generated CEffMgr.h declares InitEffClass with no definition -> unresolved link symbol. Fix requires a real decomp body/export or an equivalent hand-authored definition with A-level call-site evidence; currently blocked.",
+    "evidence_refs": [
+      "data/annotations/decompile_plan/entity_decisions.json (0x4cded0 exclude declaration_only)",
+      "pipeline/_logs/s1_diag.log:91",
+      "data/status/link_unresolved_buckets.json",
+      "binary objdump 0x4cded0 linear registration calls"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0344",
+    "subject": "?sub_53F570@@YAHZZ (atexit registration thunk)",
+    "claim": "0x53f570 is compiler-generated atexit registration thunk: push 0x53f580; call 0x553041; pop ecx; ret. 0x53f550 ClearAndJump is global-init routine calling thunk 0x53f560 (mov ecx,0x1894b78; jmp 0x53f590 ctor) then jmp 0x53f570. IDB has no body record/decomp JSON for 0x53f570; generated TextureLib.cpp emits call sub_53F570() from JUMPOUT(0x53F570) rendering plus free declaration at TextureLib.cpp:15. No annotation entry. Cannot define from absent body; keep unresolved (blocked) unless codegen handles JUMPOUT to compiler thunk.",
+    "evidence_refs": [
+      "binary objdump 0x53f570 push 0x53f580; call 0x553041; pop ecx; ret",
+      "pal3/src/Render/TextureLib.cpp:15",
+      "pal3/src/Render/TextureLib.cpp:415",
+      "asm/pal3/decomp/TextureLib_ClearAndJumpvoid_0053f550.json",
+      "data/status/unresolved_provenance.json (0x53f570 no_body_in_idb)"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0345",
+    "subject": "?ProcessNearby@SceneObj@@QAEXPAK@Z (ICF folded TextureLib dtor stub)",
+    "claim": "0x53f4f0 body is 7-byte vptr-write stub (mov [ecx],0x570a58; ret), the complete-dtor base stub of TextureLib deleting dtor 0x53f4d0 (call rel32->0x53f4f0). Annotation names it SceneObj::ProcessNearby, but only caller is TextureLib::~TextureLib at TextureLib.cpp:443; plan entity_decisions.json:16351 keeps declaration_only exclude (ev_0319) so no bogus definition emits. ?ProcessNearby unresolved by design until 0x53f4f0 is correctly attributed/renamed (away from SceneObj::ProcessNearby) or the call is rendered as base dtor; ICF fold must not be promoted to a real method.",
+    "evidence_refs": [
+      "data/annotations/decompile_plan/entity_decisions.json:16351",
+      "data/status/evidence_ledger.json ev_0319",
+      "pal3/src/Render/TextureLib.cpp:443",
+      "data/annotations/structs/SceneObj.json:654",
+      "binary objdump 0x53f4f0 c7 01 58 0a 57 00 c3 90"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0346",
+    "subject": "Config::ReadINIInt (0x0042fda0)",
+    "claim": "0x0042fda0 二进制 ret0 尾部 ...5fc3（8bd157b94100000033c08bfaf3ab8bc25fc3）；直调 0x4063f3/0x406843/0x406910 均 lea ecx,...; call，无 push；函数体用 ecx 清零 this+0x104 并返回 this，无栈参；mangle 硬真值 int(int,char*,char*) 与二进制矛盾，sig_model 删除 filename/key 两参。",
+    "evidence_refs": [
+      "original/PAL3.exe@0x0042fda0",
+      "original/PAL3.exe@0x004063f3",
+      "original/PAL3.exe@0x00406843",
+      "original/PAL3.exe@0x00406910",
+      "data/annotations/structs/Config.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0347",
+    "subject": "UIFrameWnd::Destroy (0x004438f0)",
+    "claim": "0x004438f0 二进制 ret0（尾部 c3；仅尾部少 c20400），直调点 0x44357b mov ecx,esi; call 无 push；函数体只用 this，不使用参数；删除 thisa 参数。",
+    "evidence_refs": [
+      "original/PAL3.exe@0x004438f0",
+      "original/PAL3.exe@0x0044357b",
+      "data/annotations/structs/UIFrameWnd.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0348",
+    "subject": "UIParticle::CountActiveParticles (0x00529400)",
+    "claim": "0x00529400 二进制 ret0，直调 0x52918e mov ecx,ebx; call 无 push；body 仅用 this+0x7bc 循环；删除 p_DWORD 参数；branch jl/jb 仍留为 signed 类型差异。",
+    "evidence_refs": [
+      "original/PAL3.exe@0x00529400",
+      "original/PAL3.exe@0x0052918e",
+      "data/annotations/structs/UIParticle.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0349",
+    "subject": "UICaption::OnEvent (0x004503c0)",
+    "claim": "0x004503c0 二进制 8b41f0c3 = mov eax,[ecx-0x10]; ret0；虚函数无直调；注解 a2 参数导致编译成 ret4；删除 a2 参数，返回/归属建模另记。",
+    "evidence_refs": [
+      "original/PAL3.exe@0x004503c0",
+      "data/annotations/structs/UICaption.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0350",
+    "subject": "PalScriptBlendTimer::AccumulateTime (0x00434d40)",
+    "claim": "0x00434d40 二进制 d9442404d8410cd9590cc20400 = fld [esp+4]; fadd [ecx+0xc]; fstp [ecx+0xc]; ret4；虚函数无直调；仅消费1个4字节栈参；删除第2个 int 参数，保留1参。",
+    "evidence_refs": [
+      "original/PAL3.exe@0x00434d40",
+      "data/annotations/structs/PalScriptBlendTimer.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0351",
+    "subject": "UITabCtrl::SetItemParam (0x0046d0a0)",
+    "claim": "0x0046d0a0 二进制尾部 ret8 (c20800)，else 分支 mov ecx,[esp+8]; xor eax,eax; mov [eax+0x44],ecx；直调36处如 0x46be4b/0x4bb200 均 push 两个栈参；sig_model 补第2个 int 参数 nItemParam。",
+    "evidence_refs": [
+      "original/PAL3.exe@0x0046d0a0",
+      "original/PAL3.exe@0x0046be4b",
+      "original/PAL3.exe@0x004bb200",
+      "data/annotations/structs/UITabCtrl.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0352",
+    "subject": "UISceneFrm::ScreenToLocal (0x004bb200)",
+    "claim": "0x004bb200 二进制读 [esp+4]/[esp+8] 输出，ret8 (c20800)；直调20处如 0x4bb43d push 2栈参；decomp 体只用 pOutX/pInX 两参，pInY 未用；删除第3参。",
+    "evidence_refs": [
+      "original/PAL3.exe@0x004bb200",
+      "original/PAL3.exe@0x004bb43d",
+      "data/annotations/structs/UISceneFrm.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0353",
+    "subject": "CCBStage::GetStatus (0x0050a520)",
+    "claim": "0x0050a520 二进制末尾 ret0 (c3)，无栈参读取；直调6处如 0x5033ca 无 push；body 为 fld[esi+0x170]; fmul[0x56a610]; cmp eax,1; fsub[0x56aa3c] 的 float 计算；删除 index 参数。",
+    "evidence_refs": [
+      "original/PAL3.exe@0x0050a520",
+      "original/PAL3.exe@0x005033ca",
+      "data/annotations/structs/CCBStage.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0354",
+    "subject": "Actor::SetDefaultSpeed (0x004b72d0)",
+    "claim": "0x004b72d0 二进制 d905bcf35600dcc0d91df871de00c3 = fld[0x56f3bc]; fadd st0,st0; fstp[0xde71f8]; ret0；无直调；0栈参，删除 a2 参数；12+12 常量折叠是缺全局 0x56f3bc 标注另修。",
+    "evidence_refs": [
+      "original/PAL3.exe@0x004b72d0",
+      "data/annotations/structs/Actor.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0355",
+    "subject": "Actor::SetDefaultRange (0x004b7490)",
+    "claim": "0x004b7490 二进制 d90500f45600dcc0d91d8074de00c3 = fld[0x56f400]; fadd st0,st0; fstp[0xde7480]; ret0；无直调；删除 a2 参数。",
+    "evidence_refs": [
+      "original/PAL3.exe@0x004b7490",
+      "data/annotations/structs/Actor.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0356",
+    "subject": "Actor::Method_D390 (0x0053d390)",
+    "claim": "0x0053d390 二进制 d905200a5700dcc0d91de0417b01c3 = fld[0x570a20]; fadd st0,st0; fstp[0x17b41e0]; ret0；无直调；删除 a2 参数。",
+    "evidence_refs": [
+      "original/PAL3.exe@0x0053d390",
+      "data/annotations/structs/Actor.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0357",
+    "subject": "gbBinkVideo::Method (0x0053f4c0)",
+    "claim": "0x0053f4c0 二进制 8bc1c700580a5700c3 = mov eax,ecx; mov [ecx],0x570a58; ret0；直调 0x53f593 无 push；删除 a2 参数。",
+    "evidence_refs": [
+      "original/PAL3.exe@0x0053f4c0",
+      "original/PAL3.exe@0x0053f593",
+      "data/annotations/structs/gbBinkVideo.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0358",
+    "subject": "CEffShock::GetEditorTaskDescription_3280 (0x004d3280)",
+    "claim": "0x004d3280 二进制初始化 this 0x10 字节并写 vptr 0x56fa88/0x56fa7c 后 ret0；直调 0x4cfbdc mov ecx,eax; call 无 push；删除 nIndex 参数（vptr/ctor 归属另记）。",
+    "evidence_refs": [
+      "original/PAL3.exe@0x004d3280",
+      "original/PAL3.exe@0x004cfbdc",
+      "data/annotations/structs/CEffShock.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0359",
+    "subject": "CCBStage::GetData (0x00525090)",
+    "claim": "0x00525090 二进制 mov eax,[ecx+0x1490]; add ecx,0x8bc; push eax; call 0x523090; ret0；直调 0x521047 mov ecx,[ebx+0x1f4c]; call 无 push；删除 thisa 参数。",
+    "evidence_refs": [
+      "original/PAL3.exe@0x00525090",
+      "original/PAL3.exe@0x00521047",
+      "data/annotations/structs/CCBStage.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0360",
+    "subject": "CCBStage::UpdateWeaponSlots (0x0051f070)",
+    "claim": "0x0051f070 二进制 mov eax,[esp+4]; mov [ecx+0x1f4c],eax; ret4；直调 0x5234eb mov edx,[esi+0x6c8]; mov ecx,[esi+0x6cc]; push edx; call；补1个 int 参数 nValue。",
+    "evidence_refs": [
+      "original/PAL3.exe@0x0051f070",
+      "original/PAL3.exe@0x005234eb",
+      "data/annotations/structs/CCBStage.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0361",
+    "subject": "CCBStage::SetWeaponSlotA (0x0051f080)",
+    "claim": "0x0051f080 二进制 mov eax,[esp+4]; mov [ecx+0x1f50],eax; ret4；直调 0x5234d9 mov ecx,[esi+0x6cc]; push ecx; call；补1个 int 参数。",
+    "evidence_refs": [
+      "original/PAL3.exe@0x0051f080",
+      "original/PAL3.exe@0x005234d9",
+      "data/annotations/structs/CCBStage.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0362",
+    "subject": "CCBStage::SetWeaponSlotB (0x0051f090)",
+    "claim": "0x0051f090 二进制 mov eax,[esp+4]; mov [ecx+0x1f54],eax; ret4；直调 0x5234c7 mov ecx,[esi+0x6cc]; push eax; call；补1个 int 参数。",
+    "evidence_refs": [
+      "original/PAL3.exe@0x0051f090",
+      "original/PAL3.exe@0x005234c7",
+      "data/annotations/structs/CCBStage.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0363",
+    "subject": "CCBUICtrl::SetSelection (0x00442230)",
+    "claim": "0x00442230 二进制 mov eax,[esp+4]; ... mov eax,[esp+0xc]; ... ret8 (c20800)；直调24处如 0x45bd3c push 0x1c/push 0x1b/mov ecx,ebp/call；sig_model 补第2个 int 参数 nValue。",
+    "evidence_refs": [
+      "original/PAL3.exe@0x00442230",
+      "original/PAL3.exe@0x0045bd3c",
+      "data/annotations/structs/CCBUICtrl.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0364",
+    "subject": "RenderTargetNode::SetPathMode (0x004bd990)",
+    "claim": "0x004bd990 二进制 mov eax,[esp+4]; dec eax; ... ret4 (c20400)；虚函数无直调；body 只使用 a2，a3/a4 未用；删第2、3两个 int 参数。",
+    "evidence_refs": [
+      "original/PAL3.exe@0x004bd990",
+      "data/annotations/structs/RenderTargetNode.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0365",
+    "subject": "Logger::FormatException (0x0053cef0)",
+    "claim": "0x0053cef0 二进制读取 [esp+4]/[esp+8]/[esp+0xc] 三栈参，push A,C,B + format 0x608970 + this+0x400 调 0x5542fe，ret12；直调107处如 0x401d09 push 0x17/push 0x580b1c/push 0x580afc/lea ecx/call；sig_model 补 file char* 与 line int 两参，保留 msg 首参。",
+    "evidence_refs": [
+      "original/PAL3.exe@0x0053cef0",
+      "original/PAL3.exe@0x00401d09",
+      "data/annotations/structs/Logger.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0366",
+    "subject": "cls_43dfc0 ctor/dtor refs (correction to ev_0341)",
+    "claim": "Correct evidence pointers for ev_0341: cls_43dfc0 has no struct JSON yet (data/annotations/structs/cls_43dfc0.json does not exist); the dual-class adjudication lives in UIListBox.json note at lines 1139-1141 and data/status/uilistbox_chain_adjudication_20261126.json: 1208B unnamed class with ctor 0x43DFC0/vtable 0x56AD40/8 slots, UIScrollBar subobject@0x50 + column array@0x1B4 + dynamic array@0x4AC, new 0x4B8 x3; 72B UIListBox has ctor 0x43DCD0/vtable 0x56AD20. Migration plan unchanged: build cls_43dfc0 struct JSON with user-approved semantic class name, add ctor/dtor method entries for 0x43DFC0/0x43E120, re-export so call sites stop emitting free sub_43DFC0/sub_43E120 declarations.",
+    "evidence_refs": [
+      "data/annotations/structs/UIListBox.json:1139",
+      "data/annotations/structs/UIListBox.json:1141",
+      "data/status/uilistbox_chain_adjudication_20261126.json",
+      "data/status/evidence_ledger.json ev_0341"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0367",
+    "subject": "g_szFileSysCppPath 0x580b1c",
+    "claim": "PE .data 0x00580b1c 字节 36B+NUL = D:\\Project\\PAL3\\gamebase\\FileSys.cpp，供 FileSysInit(0x401c70) 调 Logger::FormatException 的 file 实参；补 globals 条目消除 free_functions.cpp 'file' undeclared",
+    "evidence_refs": [
+      "PE .data raw 0x180b1c",
+      "data/annotations/globals.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-19",
+    "resolved": {
+      "date": "2026-12-19",
+      "verdict": "resolved",
+      "note": "byte2 修复：worktree /tmp/pal3_wt_link_imp loop2 S2 失败 free_functions.cpp:205 根因；PE 字节直读 44 3a 5c 50..."
+    }
+  },
+  {
+    "id": "ev_0368",
+    "subject": "stage5 #408 stale pointer lvar shifted dword view",
+    "claim": "Hex-Rays 把仅赋值自 *(DWORD*)&...<<N 且无指针用法的 lvar 判定为 _DWORD* 残留；stage5_fixup._fix_stale_pointer_lvar 扩展支持显式 DWORD 视图移位 RHS，修复 SaleUI::OnMessage v73",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py",
+      "tests/test_stage5_stale_pointer_lvar_dword_expr.py"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-19",
+    "resolved": {
+      "date": "2026-12-19",
+      "verdict": "resolved",
+      "note": "byte2 修复：SaleUI.cpp:8834 C2440/C2107/C2102"
+    }
   }
 ]
