@@ -270,17 +270,12 @@
    "non_virtual": true,
    "sig_model": {
     "cc": "thiscall",
-    "params": [
-     {
-      "name": "thisa",
-      "type": "CCBFiveNimbusWindow *"
-     }
-    ],
+    "params": [],
     "pending": false,
     "return": "void",
     "varargs": false
    },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(Destroy): int(v",
+   "sig_note": "ev_0347: 二进制 ret0（仅尾部少 c20400）+ 直调 0x44357b mov ecx,esi; call 无 push；删除 thisa 参数。",
    "source": " | non_virtual:0x4438F0不在真表7槽内(G1a组①ctor定谳), 非虚自有方法; virtual前缀=旧普查残留"
   },
   "0x00443950": {

@@ -220,17 +220,13 @@
      {
       "name": "pInX",
       "type": "float *"
-     },
-     {
-      "name": "pInY",
-      "type": "float *"
      }
     ],
     "pending": false,
     "return": "void",
     "varargs": false
    },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ScreenToLocal):"
+   "sig_note": "ev_0352: 二进制读 [esp+4]/[esp+8] 并 ret8 (c20800)；直调 0x4bb43d 等 push 2栈参；decomp 只用 pOutX/pInX；删 pInY 第3参。"
   },
   "0x004bb330": {
    "evidence_level": "unverified",

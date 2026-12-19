@@ -16369,5 +16369,53 @@
   "name": "dword_1894D8C",
   "type": "int",
   "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?unk_1894D8C@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=unk_1894D8C); binary data/global usage; fix fresh raw link gap."
+ },
+ "0x00580b1c": {
+  "category": "string_literal",
+  "evidence_level": "A",
+  "name": "g_szFileSysCppPath",
+  "name_note": "PE .data 0x00580b1c 字节直读 36 字节 + NUL：D:\\Project\\PAL3\\gamebase\\FileSys.cpp；FileSysInit 0x401c70 调 Logger::FormatException(aBasedataSystem, file, 23/28) 的 file 实参（IDA _globals 名 file，char[]）。",
+  "source": "byte2 修复 free_functions.cpp:205 'file' undeclared：补 globals 条目（原 0x580b1c 仅 IDA _globals 名，无 annotation）；A 级 PE .data 字节直读 + 0x401c70 decomp 引用。",
+  "type": "char[37]"
+ },
+ "0x00592e1c": {
+  "category": "string_literal",
+  "evidence_level": "A",
+  "name": "g_szPalScriptCppPath",
+  "name_note": "PE .data 0x00592e1c 字节直读 36 字节 + NUL：D:\\Project\\PAL3\\script\\PalScript.cpp；PalScript::ReLoadScript 0x431fb0 内 3 处 Logger::FormatException(a..., file, 71/73/75) 的 file 实参（二进制 0x431fd0/0x432017/0x43205e push 0x592e1c；IDA _globals 名 file）。",
+  "source": "byte2 修复 PalScript.cpp:1501 'file' undeclared：Logger::FormatException 新 3 参 sig 暴露全局 file 未标注；A 级 PE .data 字节直读 + 0x431fb0 二进制 push 引用。",
+  "type": "char[37]"
+ },
+ "0x005971b8": {
+  "category": "string_literal",
+  "evidence_level": "A",
+  "name": "g_szUIListBoxCppPath",
+  "name_note": "PE .data 0x005971b8 字节直读 32 字节 + NUL：D:\\Project\\PAL3\\UI\\UIListBox.cpp；UIListBox::LoadListItems 0x43e5c0 内 Logger::FormatException(..., file, 260/282) 的 file 实参（IDA _globals 0x5971b8 name=file char[]）。",
+  "source": "byte2 修复 UIListBox.cpp:423 'file' undeclared：Logger::FormatException 3 参 sig 暴露 0x5971b8 全局 file 未标注；A 级 PE .data 字节直读 + 0x43e5c0 decomp 引用。",
+  "type": "char[33]"
+ },
+ "0x005bc6fc": {
+  "category": "string_literal",
+  "evidence_level": "A",
+  "name": "g_szPALGDBLoadDataCppPath",
+  "name_note": "PE .data 0x005bc6fc 字节直读 34 字节 + NUL：D:\\Project\\PAL3\\Fight\\LoadData.cpp；PAL_GDB::PAL_GDB 0x478e00 内 Logger::FormatException(..., file, 38) 的 file 实参（IDA 名字 aDProjectPal3Fi char[35]）。",
+  "source": "byte2 修复 PAL_GDB.cpp:213 'file' undeclared：Logger::FormatException 3 参 sig 暴露 0x5bc6fc 全局 file 未标注；A 级 PE .data 字节直读 + 0x478e00 decomp 引用。",
+  "type": "char[35]"
+ },
+ "0x005d454c": {
+  "category": "string_literal",
+  "evidence_level": "A",
+  "name": "g_szRenderTargetCppPath",
+  "name_note": "PE .data 0x005d454c 字节直读 39 字节 + NUL：D:\\Project\\PAL3\\effect\\RenderTarget.cpp；RenderTarget::LockBackBuffer 0x4bdb80 内 Logger::FormatException(..., file, 39) 的 file 实参（二进制 0x4bdb80 区 push 0x5d454c；IDA literal_pool aDProjectPal3Ef char[40]）。",
+  "source": "byte2 修复 RenderTaget.cpp:2218 'file' undeclared：Logger::FormatException 3 参 sig 暴露 0x5d454c 全局 file 未标注；A 级 PE .data 字节直读 + 0x4bdb80 二进制 push 引用。",
+  "type": "char[40]"
+ },
+ "0x005dba30": {
+  "name": "g_szCBStageCamCppPath",
+  "type": "char[38]",
+  "name_note": "PE .data 0x005dba30 bytes D:\\Project\\PAL3\\Combat\\CBStageCam.cpp (37 chars + NUL); pushed as Logger::FormatException third arg (file) at 0x504e97 (CCBStageCam ctor 0x504e70), 0x504f97 (ReadStageCamConfig 0x504f40), 0x50613f (CCBCamControl::LoadPointer 0x5060d0)",
+  "name_source": "fresh-IDB parity / byte2 batch evidence ev_0374",
+  "evidence_level": "A",
+  "source": "binary A: PE .data 0x005dba30; pushes at 0x504e9c/0x504f9c/0x506144; Logger::FormatException @0x53cef0 (ev_0375)"
  }
 }

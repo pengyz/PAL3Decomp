@@ -309,6 +309,75 @@ class TestByteStructuralGapCandidates(unittest.TestCase):
         # 全量归因仍能看到后续 ret 差异
         self.assertIn('param_count', r['categories'])
 
+    def test_noisy_groups_keep_member_evidence_by_primary_and_first_diff(self):
+        def item(cat, first, va, nd):
+            return {
+                'candidate_tier': 'noisy', 'va': va, 'file': 'unit.cc',
+                'symbol': '?F@X@@QAEXXZ', 'name': 'X::F', 'n_diff': nd,
+                'first_diff': 3, 'first_diff_offset': 3,
+                'first_diff_category': first, 'first_diff_categories': {first: 1},
+                'primary_category': cat, 'categories': {cat: 1},
+                'abi': {'orig_ret': 0, 'ours_ret': 4},
+                'first_diff_evidence': [{'category': first, 'offset': 3}],
+                'evidence': [{'category': 'stack_frame', 'detail': {'orig_disp': 4}}],
+            }
+        items = [
+            item('field_offset', 'field_offset', '0x00401000', 8),
+            item('field_missing', 'field_missing', '0x00401004', 4),
+            item('param_count', 'param_count', '0x00401008', 2),
+            item('field_width', 'field_width', '0x0040100c', 6),
+            {'candidate_tier': 'clean', 'va': '0x00401010', 'primary_category': 'field_offset',
+             'first_diff_category': 'field_offset', 'n_diff': 1, 'categories': {}},
+        ]
+        out = bgc.group_noisy_items(items)
+        primary = out['by_primary_category']
+        self.assertEqual(primary['field_offset']['count'], 1)
+        self.assertEqual(primary['field_missing']['count'], 1)
+        self.assertEqual(primary['param_count']['count'], 1)
+        self.assertEqual(primary['field_width']['count'], 1)
+        self.assertNotIn('0x00401010', [m['va'] for g in primary.values() for m in g['members']])
+        m = primary['field_offset']['members'][0]
+        self.assertEqual(m['first_diff_evidence'], [{'category': 'field_offset', 'offset': 3}])
+        self.assertEqual(m['evidence'], [{'category': 'stack_frame', 'detail': {'orig_disp': 4}}])
+        self.assertEqual(m['abi'], {'orig_ret': 0, 'ours_ret': 4})
+        self.assertEqual(m['file'], 'unit.cc')
+        # first-diff 分组独立保留（可与 primary 不同）
+        self.assertEqual(out['by_first_diff_category']['field_missing']['count'], 1)
+
+    def test_analyze_emits_noisy_groups_with_member_evidence(self):
+        import json
+        import tempfile
+        from unittest import mock
+        synthetic = {
+            'candidate_tier': 'noisy', 'va': '0x00401000', 'file': 'unit.cc',
+            'symbol': '?F@X@@QAEXXZ', 'name': 'X::F', 'n_diff': 5, 'first_diff': 2,
+            'first_diff_offset': 2, 'first_diff_category': 'field_offset',
+            'first_diff_categories': {'field_offset': 1},
+            'primary_category': 'field_offset', 'categories': {'field_offset': 1},
+            'abi': {}, 'first_diff_evidence': [{'category': 'field_offset', 'offset': 2}],
+            'evidence': [{'category': 'register_choice'}],
+        }
+        detail = {'units': {'unit.cc': [{
+            'name': 'X::F', 'va': '0x00401000', 'size': 8,
+            'orig_hex': '8b8108010000', 'comp_hex': '8b810c010000',
+            'diffs': [3], 'n_diff': 1,
+        }]}}
+        with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as f:
+            json.dump(detail, f)
+            path = f.name
+        try:
+            with mock.patch.object(bgc, 'load_annotations', return_value=({}, {}, {}, {})), \
+                 mock.patch.object(bgc, '_enrich_from_obj', side_effect=lambda r, c: r), \
+                 mock.patch.object(bgc, 'analyze_item', return_value=synthetic):
+                out = bgc.analyze(path, 's', 'f', 'g', 'l', 'i')
+        finally:
+            os.unlink(path)
+        group = out['noisy_groups']['by_primary_category']['field_offset']
+        self.assertEqual(group['count'], 1)
+        self.assertEqual(group['members'][0]['first_diff_evidence'],
+                         [{'category': 'field_offset', 'offset': 2}])
+        self.assertEqual(out['noisy_groups']['by_first_diff_category']['field_offset']['count'], 1)
+
 
 if __name__ == '__main__':
     unittest.main()

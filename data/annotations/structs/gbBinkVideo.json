@@ -1008,17 +1008,12 @@
    "name_source": "IDA语义分析 2026-11-01 批16",
    "sig_model": {
     "cc": "thiscall",
-    "params": [
-     {
-      "name": "a2",
-      "type": "_DWORD *"
-     }
-    ],
+    "params": [],
     "pending": false,
     "return": "gbBinkVideo*",
     "varargs": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
+   "sig_note": "ev_0357: 二进制 8bc1c700580a5700c3 = mov eax,ecx; mov [ecx],0x570a58; ret0；直调 0x53f593 无 push；删除 a2 参数。",
    "source": " | [W2 CScreenMode 退役·cluster 迁移 2026-11-25] 编译器按编译单元聚合(CScreenMode.cpp 地址域 0x523xxx-0x53Fxxx=真类方法组)——同一编译单元=同一真实类的方法集合。 自 CScreenMode.json 迁入。"
   },
   "0x005694f0": {
