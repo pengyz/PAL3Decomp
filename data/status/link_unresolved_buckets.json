@@ -2,18 +2,18 @@
   "meta": {
     "census": {
       "census_source": "/home/peng/workspace/PAL3Decomp/data/status/link_census.json",
-      "generated_at": "2026-12-19T22:13:23",
-      "unique": 9
+      "generated_at": "2026-12-20T00:35:58",
+      "unique": 6
     },
-    "total": 9,
+    "total": 6,
     "counts": {
       "crt_boundary": 2,
       "unit_not_linked": 0,
-      "declared_undefined": 6,
+      "declared_undefined": 4,
       "signature_mismatch": 0,
-      "engine_sdk_boundary": 1
+      "engine_sdk_boundary": 0
     },
-    "sum": 9,
+    "sum": 6,
     "rule": "one symbol -> one bucket; precedence CRT > __imp_ > gb > def/status > no-def"
   },
   "buckets": {
@@ -35,51 +35,25 @@
         "class": null,
         "method": null,
         "ref_sites": 6,
-        "census_ref": "link_census:58",
+        "census_ref": "link_census:46",
         "bucket": "crt_boundary",
         "reason": "CRT/RTTI/编译器运行时/WinMain",
-        "evidence_file_line": "data/status/link_census.json:58"
+        "evidence_file_line": "data/status/link_census.json:46"
       }
     ],
     "unit_not_linked": [],
     "declared_undefined": [
-      {
-        "symbol": "?sub_43DFC0@@YAPAVUIListBox@@PAV1@@Z",
-        "raw_symbol": "?sub_43DFC0@@YAPAVUIListBox@@PAV1@@Z",
-        "class": null,
-        "method": "sub_43DFC0",
-        "ref_sites": 10,
-        "census_ref": "link_census:46",
-        "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
-        "bucket": "declared_undefined",
-        "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:46",
-        "source_ref": "pal3/src/Combat/CCBControlWindow.cpp:263"
-      },
-      {
-        "symbol": "?sub_43E120@@YAXPAVUIListBox@@@Z",
-        "raw_symbol": "?sub_43E120@@YAXPAVUIListBox@@@Z",
-        "class": null,
-        "method": "sub_43E120",
-        "ref_sites": 5,
-        "census_ref": "link_census:66",
-        "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
-        "bucket": "declared_undefined",
-        "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:66",
-        "source_ref": "pal3/src/Misc/LineupUI.cpp:66"
-      },
       {
         "symbol": "??0RoleCamera@@QAE@XZ",
         "raw_symbol": "??0RoleCamera@@QAE@XZ",
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:77",
+        "census_ref": "link_census:54",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:77"
+        "evidence_file_line": "data/status/link_census.json:54"
       },
       {
         "symbol": "?InitEffClass@CEffMgr@@QAEHXZ",
@@ -87,7 +61,7 @@
         "class": "CEffMgr",
         "method": "InitEffClass",
         "ref_sites": 1,
-        "census_ref": "link_census:80",
+        "census_ref": "link_census:57",
         "annotation_ref": "data/annotations/structs/CEffMgr.json:329",
         "sig_model": {
           "return": "int",
@@ -107,11 +81,11 @@
         "class": null,
         "method": "sub_53F570",
         "ref_sites": 1,
-        "census_ref": "link_census:83",
+        "census_ref": "link_census:60",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:83",
+        "evidence_file_line": "data/status/link_census.json:60",
         "source_ref": "pal3/src/Render/TextureLib.cpp:15"
       },
       {
@@ -120,7 +94,7 @@
         "class": "SceneObj",
         "method": "ProcessNearby",
         "ref_sites": 1,
-        "census_ref": "link_census:86",
+        "census_ref": "link_census:63",
         "annotation_ref": "data/annotations/structs/SceneObj.json:654",
         "sig_model": {
           "cc": "thiscall",
@@ -143,18 +117,6 @@
       }
     ],
     "signature_mismatch": [],
-    "engine_sdk_boundary": [
-      {
-        "symbol": "?ResetLightPositionAndDirection@gbLight@@QAEPAU1@XZ",
-        "raw_symbol": "?ResetLightPositionAndDirection@gbLight@@QAEPAU1@XZ",
-        "class": "gbLight",
-        "method": "ResetLightPositionAndDirection",
-        "ref_sites": 2,
-        "census_ref": "link_census:73",
-        "bucket": "engine_sdk_boundary",
-        "reason": "gbengine SDK 类（无 repo 实现）",
-        "evidence_file_line": "data/status/link_census.json:73"
-      }
-    ]
+    "engine_sdk_boundary": []
   }
 }

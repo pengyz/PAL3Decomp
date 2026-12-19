@@ -18,12 +18,12 @@
   "/Gd"
  ],
  "stats": {
-  "symbols": 4164,
-  "matched": 3681,
-  "unmatched": 753,
-  "match_L1": 623,
+  "symbols": 4168,
+  "matched": 3682,
+  "unmatched": 756,
+  "match_L1": 625,
   "match_L1_semantic": 28,
-  "partial": 2811,
+  "partial": 2810,
   "oob": 1,
   "compile_skip": 2,
   "oob_text_end": 0,
@@ -34,12 +34,12 @@
   "reloc_mismatch": 0,
   "reloc_unresolved": 32725,
   "rsite_total": 40039,
-  "rsite_unaligned": 38804,
-  "l1_bytes": 24965,
-  "l1_hidden_reloc_bytes": 3489,
-  "l1_reloc_covered_bytes": 4940,
-  "rsite_ok": 362,
-  "rsite_class_ok": 798,
+  "rsite_unaligned": 38800,
+  "l1_bytes": 25016,
+  "l1_hidden_reloc_bytes": 3502,
+  "l1_reloc_covered_bytes": 4956,
+  "rsite_ok": 364,
+  "rsite_class_ok": 800,
   "rsite_unresolved": 42,
   "rsite_unresolved_samples": [
    {
@@ -13825,11 +13825,11 @@
   },
   {
    "file": "pal3/src/Misc/EffBinkNode.cpp",
-   "symbol": "?CreateEffBink@EffBinkNode@@QAEXPAX@Z",
-   "name": "EffBinkNode::CreateEffBink(void *)",
+   "symbol": "?CreateEffBink@EffBinkNode@@QAEPAPAVCEffBink@@XZ",
+   "name": "EffBinkNode::CreateEffBink(void)",
    "va": "0x004c2090",
-   "status": "partial",
-   "match_pct": 85.2,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 27
   },
   {
@@ -13870,11 +13870,11 @@
   },
   {
    "file": "pal3/src/Misc/EffCallBackNode.cpp",
-   "symbol": "?CreateEffCallBack@EffCallBackNode@@QAEXPAX@Z",
-   "name": "EffCallBackNode::CreateEffCallBack(void *)",
+   "symbol": "?CreateEffCallBack@EffCallBackNode@@QAEPAPAVCEffCallBack@@XZ",
+   "name": "EffCallBackNode::CreateEffCallBack(void)",
    "va": "0x004c3490",
-   "status": "partial",
-   "match_pct": 83.3,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 24
   },
   {
@@ -21660,6 +21660,15 @@
    "status": "match_L1",
    "match_pct": 100.0,
    "size": 7
+  },
+  {
+   "file": "pal3/src/Misc/gbLight.cpp",
+   "symbol": "?ResetLightPositionAndDirection@gbLight@@QAEPAU1@XZ",
+   "name": "gbLight::ResetLightPositionAndDirection(void)",
+   "va": "0x00508660",
+   "status": "partial",
+   "match_pct": 4.3,
+   "size": 23
   },
   {
    "file": "pal3/src/Misc/gbLightObj.cpp",
@@ -32907,6 +32916,16 @@
    "Config::SetSlotValue(int,int)",
    4391040,
    31
+  ],
+  [
+   "EffBinkNode::CreateEffBink(void)",
+   4989072,
+   27
+  ],
+  [
+   "EffCallBackNode::CreateEffCallBack(void)",
+   4994192,
+   24
   ],
   [
    "EffCallBackNode::`scalar deleting destructor'(uint)",

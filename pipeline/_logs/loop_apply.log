@@ -44,6 +44,8 @@ WARN: functions[0x004fd290]: '__thiscall' without '::' in 'ShowSneakAttackCaptio
 WARN: functions[0x0051d5c0]: '__thiscall' without '::' in 'BuildCombatScriptPath' (sig: void * __thiscall (CCBSystem *)) — likely member function, needs IDA investigation
 WARN: functions[0x0053d2f0]: '__thiscall' without '::' in 'SoundListContainsPointer' (sig: char __thiscall (void *, void *)) — likely member function, needs IDA investigation
 WARN: functions[0x00434760]: '__thiscall' without '::' in 'CloneScriptEntry' (sig: int * __thiscall (void *, int)) — likely member function, needs IDA investigation
+WARN: functions[0x0043dfc0]: '__thiscall' without '::' in 'InitUIListBox' (sig: UIListBox * __thiscall (UIListBox *)) — likely member function, needs IDA investigation
+WARN: functions[0x0043e120]: '__thiscall' without '::' in 'DestroyUIListBox' (sig: void __thiscall (UIListBox *)) — likely member function, needs IDA investigation
 WARN: OVERLAP-VIEW 合计 20 条（可分解清单 data/status/overlap_view_candidates.json）：OVERLAP-VIEW: dword_AABC03 落在 g_ScreenMode 范围内 +0x7142b，但 owner 该偏移无成员建模（视图待分解；见 global_overlap.buil
 WARN: structs[UICamera]: 'm_bUICameraFlagA' at offset 0x7d 尾部大写单字母 'A'(A-E)——伪语义台账 20261118 CachedA/B 族残种形态, 禁止新增(R6 门禁升级登记)
 WARN: structs[UICamera]: 'm_bUICameraFlagB' at offset 0x7e 尾部大写单字母 'B'(A-E)——伪语义台账 20261118 CachedA/B 族残种形态, 禁止新增(R6 门禁升级登记)
@@ -51,7 +53,7 @@ WARN: CXX_GATE:baseline_stale:same_addr:0x44E980:OnVisible|Update
 WARN: CXX_GATE:baseline_stale:same_addr:0x4BEF50:_UIWnd|~UIWnd
 WARN: N15[advisory普查]: 7个有vtable类无ctor证据=伪造候选(身份案队列): CCBUICtrl,OpcodeEntryState,PalScriptWaitObj,ScreenEffectRingNode,SkillUI,SwordUI,UIPanel
 WARN: N16:退役字段遗留(迁移中, WARN) declaration_only=0 signature=30 sig=0 (structs 全域含 known_methods；清零后转硬错)
-WARN: REF:gen 树(1797687863)早于最新注解(1797688495)——生成头陈旧, resolve 结果以陈旧声明域为准; codegen 后复跑
+WARN: REF:gen 树(1797696151)早于最新注解(1797696855)——生成头陈旧, resolve 结果以陈旧声明域为准; codegen 后复跑
 WARN: REF:sdk-platform-typedef globals:0x00573860:type type='const IID' —— SDK 平台 typedef（include/pal3 无定义，白名单 #693）
 WARN: N30全局重叠警告（4 类 447 对，判据/样例见 data/status/n30_explained.json）：无定义 35 / 容器视图 327 / 占位伪对象 78 / 元素视图 7
 WARN: N30: double-defined=0 / advisory=1 类,447 对
@@ -85,10 +87,6 @@ WARN: name_drift: globals[0x00d8b4a0] 注解名'dword_D8B4A0' != IDB名'unk_D8B4
 WARN: name_drift: globals[0x0056af80] 注解名'stru_56AF80' != IDB名'byte_56AF80'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x005706cc] 注解名'stru_5706CC' != IDB名'byte_5706CC'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x0060bdc8] 注解名'stru_60BDC8' != IDB名'dword_60BDC8'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
-WARN: name_drift: globals[0x005dc228] 注解名'g_szCBStageShadowCppPath' != IDB名'file'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
-WARN: name_drift: globals[0x005de8fc] 注解名'g_szCBSystemCppPath' != IDB名'aDProjectPal3Co_6_0'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
-WARN: name_drift: globals[0x005dfd6c] 注解名'g_szCBUICppPath' != IDB名'aDProjectPal3Co_7_0'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
-WARN: name_drift: globals[0x005ef88c] 注解名'g_szEncampmentSceneCppPath' != IDB名'aDProjectPal3Su'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x00d927ac] 注解名'unk_D927AC' != IDB名'dword_D927AC'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x00d92b91] 注解名'unk_D92B91' != IDB名'dword_D92B91'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x0056b364] 注解名'stru_56B364' != IDB名'byte_56B364'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
@@ -119,7 +117,7 @@ WARN: N23[STRUCT-HOLE] 新增类 UIPanel uncovered=155B
   unknown: _fix_637_member_zero_subscript (pipeline/gen/stages/stage5_fixup.py:5410)
   unknown: _fix_637_unknown_libname (pipeline/gen/stages/stage5_fixup.py:5389)
   …余 90 条 unknown（PAL3_FIXUP_PROOF_FULL=1 看全量）
-  (advisory 明细 69 条已折叠为 8 类；PAL3_CHECK_FULL_WARN=1 看明细)
+  (advisory 明细 67 条已折叠为 8 类；PAL3_CHECK_FULL_WARN=1 看明细)
 
 0 new errors, 8 warnings — PASS
 
@@ -127,7 +125,7 @@ WARN: N23[STRUCT-HOLE] 新增类 UIPanel uncovered=155B
 [D] FAIL（根因前置）：注解有 vtables 但生成头 +0x0 不是 vptr 的类 **1 个**
     Role                     size=8704     无 virtual、无 +0x0 vptr 也无 _gap_000
 [A] PASS：没有任何 code 位置的 __vftable
-[B] PASS：37 个 sub_ 符号的声明/调用形参数全部一致（另 1 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
+[B] PASS：35 个 sub_ 符号的声明/调用形参数全部一致（另 1 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
 
 [ADVISORY] 非门禁报告：以下计数不影响任何退出码
 编译阻塞项 1；潜伏项 0  => ADVISORY-ONLY（不阻断）
@@ -149,7 +147,7 @@ APPLY: updating annotations in PAL3.exe.i64 ...
 [D] FAIL（根因前置）：注解有 vtables 但生成头 +0x0 不是 vptr 的类 **1 个**
     Role                     size=8704     无 virtual、无 +0x0 vptr 也无 _gap_000
 [A] PASS：没有任何 code 位置的 __vftable
-[B] PASS：37 个 sub_ 符号的声明/调用形参数全部一致（另 1 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
+[B] PASS：35 个 sub_ 符号的声明/调用形参数全部一致（另 1 个是可变参原型 `(...)`，元数不限 ⇒ 不参与比较）
 
 [ADVISORY] 非门禁报告：以下计数不影响任何退出码
 编译阻塞项 1；潜伏项 0  => ADVISORY-ONLY（不阻断）

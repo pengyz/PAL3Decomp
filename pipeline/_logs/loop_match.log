@@ -1,4 +1,4 @@
-S2-passing units: 246
+S2-passing units: 247
 decomp entries: 3754 | mangled methods: 10429 (mangle-fail 0) | unambiguous bases: 3704
 exe .text: base 0x400000 rva 0x1000 captured 1478656 bytes
   [  1] pal3/src/Combat/CCBAI.cpp                     funcs= 54 matched= 52 L1= 5 partial=46
@@ -88,8 +88,8 @@ exe .text: base 0x400000 rva 0x1000 captured 1478656 bytes
   [ 85] pal3/src/Misc/Comp_DonateUI.cpp               funcs=  2 matched=  1 L1= 0 partial= 1
   [ 86] pal3/src/Misc/ComposeUI.cpp                   funcs=  4 matched=  3 L1= 0 partial= 3
   [ 87] pal3/src/Misc/DealData.cpp                    funcs=  5 matched=  3 L1= 0 partial= 2
-  [ 88] pal3/src/Misc/EffBinkNode.cpp                 funcs=  4 matched=  3 L1= 0 partial= 3
-  [ 89] pal3/src/Misc/EffCallBackNode.cpp             funcs=  5 matched=  4 L1= 1 partial= 4
+  [ 88] pal3/src/Misc/EffBinkNode.cpp                 funcs=  4 matched=  3 L1= 1 partial= 2
+  [ 89] pal3/src/Misc/EffCallBackNode.cpp             funcs=  5 matched=  4 L1= 2 partial= 3
   [ 90] pal3/src/Misc/EffMultiPassNode.cpp            funcs=  4 matched=  3 L1= 0 partial= 3
   [ 91] pal3/src/Misc/EffObjectPool.cpp               funcs=  2 matched=  1 L1= 0 partial= 1
   [ 92] pal3/src/Misc/EffTargetPool.cpp               funcs=  2 matched=  1 L1= 0 partial= 1
@@ -195,66 +195,67 @@ exe .text: base 0x400000 rva 0x1000 captured 1478656 bytes
   [192] pal3/src/Misc/gbBinkVideo.cpp                 funcs= 56 matched= 56 L1=13 partial=43
   [193] pal3/src/Misc/gbCamera.cpp                    funcs=  2 matched=  1 L1= 0 partial= 1
   [194] pal3/src/Misc/gbChain1DNode.cpp               funcs=  4 matched=  3 L1= 2 partial= 1
-  [195] pal3/src/Misc/gbLightObj.cpp                  funcs=  5 matched=  4 L1= 1 partial= 3
-  [196] pal3/src/Misc/gbMatrixStack.cpp               funcs=  2 matched=  1 L1= 1 partial= 0
-  [197] pal3/src/Misc/gbOBBox.cpp                     funcs=  2 matched=  1 L1= 0 partial= 1
-  [198] pal3/src/Misc/gbSound2DNode.cpp               funcs=  2 matched=  1 L1= 0 partial= 1
-  [199] pal3/src/Misc/gbVec3D.cpp                     funcs=  2 matched=  1 L1= 0 partial= 1
-  [200] pal3/src/Misc/s_RoleState.cpp                 funcs=  4 matched=  3 L1= 0 partial= 3
-  [201] pal3/src/Misc/scAsmDecoder.cpp                funcs=  2 matched=  1 L1= 0 partial= 1
-  [202] pal3/src/Misc/sg_customshape.cpp              funcs=  3 matched=  2 L1= 0 partial= 2
-  [203] pal3/src/Misc/sg_emission_control.cpp         funcs= 21 matched= 20 L1= 1 partial=19
-  [204] pal3/src/Misc/sg_emitter.cpp                  funcs=  3 matched=  2 L1= 0 partial= 2
-  [205] pal3/src/Misc/sg_particle.cpp                 funcs=  4 matched=  3 L1= 1 partial= 2
-  [206] pal3/src/Misc/sg_particle_scene.cpp           funcs=  5 matched=  2 L1= 0 partial= 2
-  [207] pal3/src/Misc/tagPlayerSet.cpp                funcs=  2 matched=  0 L1= 0 partial= 0
-  [208] pal3/src/Misc/tagRoleSlot.cpp                 funcs=  3 matched=  2 L1= 0 partial= 2
-  [209] pal3/src/Misc/util.cpp                        funcs=  2 matched=  1 L1= 0 partial= 1
-  [210] pal3/src/Render/RenderTarget.cpp              funcs= 40 matched= 39 L1=15 partial=24
-  [211] pal3/src/Render/RenderTarget2.cpp             funcs= 29 matched= 28 L1= 2 partial=25
-  [212] pal3/src/Render/RenderTarget3.cpp             funcs= 16 matched= 15 L1= 3 partial=12
-  [213] pal3/src/Render/TextureLib.cpp                funcs= 12 matched= 10 L1= 2 partial= 9
-  [214] pal3/src/Role/Actor.cpp                       funcs= 90 matched= 89 L1=13 partial=76
-  [215] pal3/src/Role/NPC.cpp                         funcs= 21 matched= 20 L1= 2 partial=18
-  [216] pal3/src/Role/Object3D.cpp                    funcs= 26 matched= 23 L1= 1 partial=22
-  [217] pal3/src/Role/ObjectCamera.cpp                funcs= 12 matched= 11 L1= 2 partial= 9
-  [218] pal3/src/Role/Role.cpp                        funcs= 16 matched= 12 L1= 2 partial=10
-  [219] pal3/src/Role/RoleSystem.cpp                  funcs=148 matched=141 L1=22 partial=121
-  [220] pal3/src/Scene/Camera.cpp                     funcs= 12 matched= 10 L1= 1 partial= 9
-  [221] pal3/src/Scene/CameraCtrl.cpp                 funcs= 51 matched= 48 L1=12 partial=35
-  [222] pal3/src/Scene/CameraSystem.cpp               funcs=  2 matched=  1 L1= 1 partial= 0
-  [223] pal3/src/Scene/Scene.cpp                      funcs= 41 matched= 38 L1= 8 partial=30
-  [224] pal3/src/Scene/SceneObj.cpp                   funcs= 22 matched= 20 L1= 6 partial=14
-  [225] pal3/src/Script/PalScript.cpp                 funcs=223 matched=221 L1=24 partial=197
-  [226] pal3/src/Script/PalScriptMgr.cpp              funcs= 52 matched= 51 L1= 8 partial=43
-  [227] pal3/src/Script/ScriptSystem.cpp              funcs= 17 matched= 16 L1= 4 partial=12
-  [228] pal3/src/UI/EquipUI.cpp                       funcs= 25 matched= 18 L1= 3 partial=15
-  [229] pal3/src/UI/MagicUI.cpp                       funcs= 14 matched= 13 L1= 0 partial=13
-  [230] pal3/src/UI/PropUI.cpp                        funcs= 30 matched= 22 L1= 4 partial=18
-  [231] pal3/src/UI/StateUI.cpp                       funcs= 47 matched= 41 L1= 2 partial=39
-  [232] pal3/src/UI/UICamera.cpp                      funcs=  5 matched=  4 L1= 0 partial= 4
-  [233] pal3/src/UI/UICursor.cpp                      funcs=  3 matched=  2 L1= 0 partial= 2
-  [234] pal3/src/UI/UIDialog.cpp                      funcs=  5 matched=  4 L1= 2 partial= 2
-  [235] pal3/src/UI/UIItem.cpp                        funcs=  2 matched=  1 L1= 0 partial= 1
-  [236] pal3/src/UI/UILBColumn.cpp                    funcs=  4 matched=  3 L1= 1 partial= 2
-  [237] pal3/src/UI/UIListBox.cpp                     funcs= 65 matched= 64 L1=19 partial=46
-  [238] pal3/src/UI/UIManager.cpp                     funcs=  3 matched=  2 L1= 0 partial= 2
-  [239] pal3/src/UI/UINote.cpp                        funcs=  6 matched=  5 L1= 1 partial= 4
-  [240] pal3/src/UI/UIQuadManager.cpp                 funcs=  3 matched=  2 L1= 0 partial= 2
-  [241] pal3/src/UI/UIRenderObj.cpp                   funcs=  3 matched=  2 L1= 0 partial= 2
-  [242] pal3/src/UI/UIScene.cpp                       funcs= 49 matched= 47 L1=13 partial=34
-  [243] pal3/src/UI/UIWnd.cpp                         funcs= 23 matched= 19 L1= 5 partial=14
-  [244] pal3/src/_virtual_stubs.cpp                   funcs=  0 matched=  0 L1= 0 partial= 0
-  [245] pal3/src/free_functions.cpp                   funcs=245 matched=  1 L1= 0 partial= 1
-  [246] pal3/src/globals.cpp                          funcs= 19 matched=  6 L1= 6 partial= 0
-matched 3681/4164 symbols | L1 623 | partial 2811 | oob 1 (text_end 0 / file_end 1) | unmatched 753 | compile-skip 2 | unresolved-synth 246
-L1 rate over matched: 623/3434 = 18.1%
-[metric] L1 字节 24965 | 重定位覆盖字节 4940 (19.8%) | 被跳过且双侧不同的隐藏差异字节 3489 (14.0% 的 L1 字节 / 70.6% 的重定位字节)
+  [195] pal3/src/Misc/gbLight.cpp                     funcs=  2 matched=  1 L1= 0 partial= 1
+  [196] pal3/src/Misc/gbLightObj.cpp                  funcs=  5 matched=  4 L1= 1 partial= 3
+  [197] pal3/src/Misc/gbMatrixStack.cpp               funcs=  2 matched=  1 L1= 1 partial= 0
+  [198] pal3/src/Misc/gbOBBox.cpp                     funcs=  2 matched=  1 L1= 0 partial= 1
+  [199] pal3/src/Misc/gbSound2DNode.cpp               funcs=  2 matched=  1 L1= 0 partial= 1
+  [200] pal3/src/Misc/gbVec3D.cpp                     funcs=  2 matched=  1 L1= 0 partial= 1
+  [201] pal3/src/Misc/s_RoleState.cpp                 funcs=  4 matched=  3 L1= 0 partial= 3
+  [202] pal3/src/Misc/scAsmDecoder.cpp                funcs=  2 matched=  1 L1= 0 partial= 1
+  [203] pal3/src/Misc/sg_customshape.cpp              funcs=  3 matched=  2 L1= 0 partial= 2
+  [204] pal3/src/Misc/sg_emission_control.cpp         funcs= 21 matched= 20 L1= 1 partial=19
+  [205] pal3/src/Misc/sg_emitter.cpp                  funcs=  3 matched=  2 L1= 0 partial= 2
+  [206] pal3/src/Misc/sg_particle.cpp                 funcs=  4 matched=  3 L1= 1 partial= 2
+  [207] pal3/src/Misc/sg_particle_scene.cpp           funcs=  5 matched=  2 L1= 0 partial= 2
+  [208] pal3/src/Misc/tagPlayerSet.cpp                funcs=  2 matched=  0 L1= 0 partial= 0
+  [209] pal3/src/Misc/tagRoleSlot.cpp                 funcs=  3 matched=  2 L1= 0 partial= 2
+  [210] pal3/src/Misc/util.cpp                        funcs=  2 matched=  1 L1= 0 partial= 1
+  [211] pal3/src/Render/RenderTarget.cpp              funcs= 40 matched= 39 L1=15 partial=24
+  [212] pal3/src/Render/RenderTarget2.cpp             funcs= 29 matched= 28 L1= 2 partial=25
+  [213] pal3/src/Render/RenderTarget3.cpp             funcs= 16 matched= 15 L1= 3 partial=12
+  [214] pal3/src/Render/TextureLib.cpp                funcs= 12 matched= 10 L1= 2 partial= 9
+  [215] pal3/src/Role/Actor.cpp                       funcs= 90 matched= 89 L1=13 partial=76
+  [216] pal3/src/Role/NPC.cpp                         funcs= 21 matched= 20 L1= 2 partial=18
+  [217] pal3/src/Role/Object3D.cpp                    funcs= 26 matched= 23 L1= 1 partial=22
+  [218] pal3/src/Role/ObjectCamera.cpp                funcs= 12 matched= 11 L1= 2 partial= 9
+  [219] pal3/src/Role/Role.cpp                        funcs= 16 matched= 12 L1= 2 partial=10
+  [220] pal3/src/Role/RoleSystem.cpp                  funcs=148 matched=141 L1=22 partial=121
+  [221] pal3/src/Scene/Camera.cpp                     funcs= 12 matched= 10 L1= 1 partial= 9
+  [222] pal3/src/Scene/CameraCtrl.cpp                 funcs= 51 matched= 48 L1=12 partial=35
+  [223] pal3/src/Scene/CameraSystem.cpp               funcs=  2 matched=  1 L1= 1 partial= 0
+  [224] pal3/src/Scene/Scene.cpp                      funcs= 41 matched= 38 L1= 8 partial=30
+  [225] pal3/src/Scene/SceneObj.cpp                   funcs= 22 matched= 20 L1= 6 partial=14
+  [226] pal3/src/Script/PalScript.cpp                 funcs=223 matched=221 L1=24 partial=197
+  [227] pal3/src/Script/PalScriptMgr.cpp              funcs= 52 matched= 51 L1= 8 partial=43
+  [228] pal3/src/Script/ScriptSystem.cpp              funcs= 17 matched= 16 L1= 4 partial=12
+  [229] pal3/src/UI/EquipUI.cpp                       funcs= 25 matched= 18 L1= 3 partial=15
+  [230] pal3/src/UI/MagicUI.cpp                       funcs= 14 matched= 13 L1= 0 partial=13
+  [231] pal3/src/UI/PropUI.cpp                        funcs= 30 matched= 22 L1= 4 partial=18
+  [232] pal3/src/UI/StateUI.cpp                       funcs= 47 matched= 41 L1= 2 partial=39
+  [233] pal3/src/UI/UICamera.cpp                      funcs=  5 matched=  4 L1= 0 partial= 4
+  [234] pal3/src/UI/UICursor.cpp                      funcs=  3 matched=  2 L1= 0 partial= 2
+  [235] pal3/src/UI/UIDialog.cpp                      funcs=  5 matched=  4 L1= 2 partial= 2
+  [236] pal3/src/UI/UIItem.cpp                        funcs=  2 matched=  1 L1= 0 partial= 1
+  [237] pal3/src/UI/UILBColumn.cpp                    funcs=  4 matched=  3 L1= 1 partial= 2
+  [238] pal3/src/UI/UIListBox.cpp                     funcs= 65 matched= 64 L1=19 partial=46
+  [239] pal3/src/UI/UIManager.cpp                     funcs=  3 matched=  2 L1= 0 partial= 2
+  [240] pal3/src/UI/UINote.cpp                        funcs=  6 matched=  5 L1= 1 partial= 4
+  [241] pal3/src/UI/UIQuadManager.cpp                 funcs=  3 matched=  2 L1= 0 partial= 2
+  [242] pal3/src/UI/UIRenderObj.cpp                   funcs=  3 matched=  2 L1= 0 partial= 2
+  [243] pal3/src/UI/UIScene.cpp                       funcs= 49 matched= 47 L1=13 partial=34
+  [244] pal3/src/UI/UIWnd.cpp                         funcs= 23 matched= 19 L1= 5 partial=14
+  [245] pal3/src/_virtual_stubs.cpp                   funcs=  0 matched=  0 L1= 0 partial= 0
+  [246] pal3/src/free_functions.cpp                   funcs=247 matched=  1 L1= 0 partial= 1
+  [247] pal3/src/globals.cpp                          funcs= 19 matched=  6 L1= 6 partial= 0
+matched 3682/4168 symbols | L1 625 | partial 2810 | oob 1 (text_end 0 / file_end 1) | unmatched 756 | compile-skip 2 | unresolved-synth 246
+L1 rate over matched: 625/3435 = 18.2%
+[metric] L1 字节 25016 | 重定位覆盖字节 4956 (19.8%) | 被跳过且双侧不同的隐藏差异字节 3502 (14.0% 的 L1 字节 / 70.7% 的重定位字节)
 [metric] 重定位站点值核对：total=40039 ok=7314 mismatch=0 unresolved=32725
-[metric] 重定位目标核对（符号法）：total=40039 ok=362 mismatch=0 unresolved=42 unaligned=38804
-[#772] match_objs LRU 删除 e7b0456b4ed10f0e
-[#772] match objs kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/3112ee1a12b79487/manifest.json (244 units)
-L1 rate over matched: 623/3434 = 18.1%
+[metric] 重定位目标核对（符号法）：total=40039 ok=364 mismatch=0 unresolved=42 unaligned=38800
+[#772] match_objs LRU 删除 74c4389ff289c113
+[#772] match objs kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/43098ea41612c21a/manifest.json (245 units)
+L1 rate over matched: 625/3435 = 18.2%
 carrier inventory: expected=204 paired=173 unpaired=31
 carrier suspect L1 (deleting 无槽证据——标准形 P0-1 静态锚定缺失): 9
   suspect: ??_GEffCallBackNode@@UAEPAXI@Z EffCallBackNode::`scalar deleting de @0x004c34b0
@@ -279,12 +280,12 @@ carrier suspect L1 (deleting 无槽证据——标准形 P0-1 静态锚定缺失
   carrier unpaired: ??_GGRPinput@@UAEPAXI@Z
 report -> /home/peng/workspace/PAL3Decomp/data/status/s4_baseline.json
 registry -> /home/peng/workspace/PAL3Decomp/data/status/pal3_registry.jsonl
-diff detail -> /home/peng/workspace/PAL3Decomp/data/status/s4_diff_detail.json (2805 partial rows in 227 units)
-[LayoutDiff] layout=71 array=8 stack=184 const=809 non_layout=1733 (items=2805)
+diff detail -> /home/peng/workspace/PAL3Decomp/data/status/s4_diff_detail.json (2804 partial rows in 228 units)
+[LayoutDiff] layout=71 array=8 stack=183 const=809 non_layout=1733 (items=2804)
 [AsmDiff] unit=pal3/src/Misc/PtrArray.cpp same=0 reloc_only=1 diff=23 missing=3
 [AsmDiff] 口径：V5 指令序列（含 reloc 归一），来源 /tmp/asmgen/PtrArray.asm；与 L1 同批次才可比
 
-[L1 ratchet] previous 615 -> current 623
-[L1 ratchet] semantic: previous 31 -> current 28 (L1+sem: 646 -> 651)
-[L1 ratchet] population: previous matched=3681/4164 -> current matched=3681/4164
+[L1 ratchet] previous 623 -> current 625
+[L1 ratchet] semantic: previous 28 -> current 28 (L1+sem: 651 -> 653)
+[L1 ratchet] population: previous matched=3682/4168 -> current matched=3682/4168
 [L1 ratchet] coverage: previous carrier.paired=173 -> current 173
