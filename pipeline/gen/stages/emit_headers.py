@@ -3730,7 +3730,10 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
         # [签名类型前向声明 2026-11-14] 槽位签名引用的类类型若无声明 ⇒ C2061。
         # 冗余前向声明合法C++ ⇒ 对全部指针参数类型无条件发射 class X;(排除内建/自身)。
         _builtin_t = {'void','char','int','float','double','long','short','bool','unsigned','signed',
-                      'BYTE','WORD','DWORD','UINT','ULONG','BOOL','_BYTE','_WORD','_DWORD','size_t'}
+                      'BYTE','WORD','DWORD','UINT','ULONG','BOOL','_BYTE','_WORD','_DWORD','size_t',
+                      # [ev_0418] 调用约定关键字不是类名:this-call fnptr 参类型进槽签名扫描
+                      #   ⇒ class __thiscall; 非法前向声明(C4234×13 头)
+                      '__thiscall','__cdecl','__stdcall','__fastcall'}
         # [前向声明源修正 2026-11-16] 扫描源=已解析签名(methods条目, 产品层):
         #   旧源=槽sig(sig降维已清→读空→前向声明全丢→UIItem C2143阻塞223单元)
         _fwd_needed = []
@@ -3936,6 +3939,15 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
                 _par0 = re.sub(r'^\s*[\w:]\w*[\s\*&]+this\s*,?\s*', '', _par0)
             else:
                 _par0 = re.sub(r'(^|\()\s*this\s*,\s*', r'\1', _par0)
+            # [ev_0410] vtable 槽声明路径同样须把 `__thiscall (*)(...)` 参数转成员指针形:
+            # VC6 无法拼写该类型(C4234), 而定义侧 stage4 `_fix_member_fn_callbacks` 已转
+            # `int (Cls::*)(...)` ⇒ 头/定义不一致 C2511(CEffSParticle::ForwardToCallee
+            # 0x004c2850 实测; 方法循环 4116 区已有同一改写, 槽路径此前漏掉)。
+            if _par0 and '__thiscall' in _par0:
+                from pipeline.gen.sig_resolve import rewrite_thiscall_fnptr_param  # [TOS C6]
+                _par0 = ', '.join(
+                    rewrite_thiscall_fnptr_param(p, cls_name) if '__thiscall' in p else p
+                    for p in split_params(_par0))
             # [声明按址发射 2026-11-17 assert首猎] 折叠载体多槽同址(slot0/slot7同址
             #   实证)——一函数一声明, 声明按唯一址发射; 槽布局由vtable注释块记录,
             #   声明重复=生产者按槽而非按址(真重复assert首例CCBFiveNimbusWindow)。

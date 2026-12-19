@@ -82,6 +82,33 @@ def test_fix_member_fn_callbacks_combined():
     assert '__thiscall' not in out
 
 
+def test_multiple_inheritance_pmf_uses_offset0_base():
+    # [ev_0410] CEffSParticle : CEffObj(0), CTaskTpl(12) — MI PMF is 8 bytes;
+    # the original 0x4c2850 body is a 4-byte code-pointer shape, so the PMF
+    # host must be the offset-0 single-inheritance base (CEffObj: 4 bytes).
+    old = getattr(store, 'struct_bases', None)
+    try:
+        store.struct_bases = {
+            'CEffSParticle': {'CEffObj': 0, 'CTaskTpl': 12},
+            'CEffObj': {},
+        }
+        assert s4.pmf_owner_class('CEffSParticle') == 'CEffObj'
+        assert s4.pmf_owner_class('CEffObj') == 'CEffObj'
+        assert s4.pmf_owner_class('Single') == 'Single'
+        code = ('int CEffSParticle::ForwardToCallee('
+                'int (__thiscall *pfn)(char *, int), int nOffset, int nArg)\n'
+                '{\n'
+                '  return pfn((char *)this + nOffset - 12, nArg);\n'
+                '}\n')
+        out = s4._fix_member_fn_callbacks(code, _Ctx('CEffSParticle'))
+        assert 'int (CEffObj::*pfn)(int)' in out
+        assert 'int (CEffSParticle::*pfn)(int)' not in out
+        assert '(((CEffObj *)((char *)this + nOffset - 12))->*pfn)(nArg)' in out
+        assert '__thiscall' not in out
+    finally:
+        store.struct_bases = old
+
+
 if __name__ == '__main__':
     import pytest
     raise SystemExit(pytest.main([__file__, '-v']))

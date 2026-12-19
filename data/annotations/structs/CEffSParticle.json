@@ -373,11 +373,26 @@
   "0x004c2850": {
    "name": "ForwardToCallee",
    "name_source": "IDA语义分析 2026-11-01 批14",
-   "name_note": "从 decomp 推断（_todo_4C2850）",
+   "name_note": "从 decomp 推断（_todo_4C2850） | ev_0410: 原字节 8b542408 8b44240c 50 8d4c0af4 ff542408 c20c00 = 3 个栈参数（[esp+4] 函数指针、[esp+8] this 偏移、[esp+C] 实参）+ ret0xc；签名缺失 3 参",
+   "evidence_level": "A",
+   "evidence": "original/PAL3.exe 0x4c2850: mov edx,[esp+8]; mov eax,[esp+C]; push eax; lea ecx,[edx+ecx-0xc]; call [esp+8]; ret 0xc; 调用者二进制：.text 无直接 call/jmp，立即数引用仅见于 .rdata 虚表槽（含 0x56fb28 slot1）",
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
-    "params": [],
+    "params": [
+     {
+      "type": "int (__thiscall *)(char *, int)",
+      "name": "pfn"
+     },
+     {
+      "type": "int",
+      "name": "nOffset"
+     },
+     {
+      "type": "int",
+      "name": "nArg"
+     }
+    ],
     "varargs": false,
     "pending": false
    }

@@ -94,6 +94,21 @@ def _resolve_offset(type_name, offset, prefix):
                     return (('.%s%s' % (mname, sub)) if mname else sub)   # 匿名聚合：内层名提升直用
     return None
 
+def pmf_owner_class(cls_name):
+    """[ev_0410/ev_0419] PMF 宿主类选择: 多继承类的成员函数指针是 8 字节(this+adjust)，
+    而 Hex-Rays 合成的 `__thiscall *` 形对应 4 字节代码指针（原字节 0x4c2850
+    `call [esp+8]` / `ret 0xc`）。多继承时改用偏移 0 的单继承基数类作 PMF 宿主，
+    使 `(obj->*pfn)(arg)` 编译形与原二进制一致。"""
+    if not cls_name:
+        return cls_name
+    _sb = getattr(store, 'struct_bases', None) or {}
+    _bases = _sb.get(cls_name) or {}
+    if len(_bases) > 1:
+        for _b, _off in _bases.items():
+            if _off == 0 and len(_sb.get(_b) or {}) <= 1:
+                return _b
+    return cls_name
+
 def rewrite_thiscall_fnptr_param(param, cls_name):
     """Rewrite one parameter spelled as a thiscall fn-ptr to member-ptr form.
 
@@ -114,6 +129,7 @@ def rewrite_thiscall_fnptr_param_ex(param, cls_name):
     if not m:
         return param, None, False
     pre, name, inner = m.groups()
+    cls_name = pmf_owner_class(cls_name)
     depth = 0
     args, cur = [], ''
     for ch in inner:
