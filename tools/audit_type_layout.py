@@ -66,6 +66,25 @@ NOT_A_MEMBER_PREFIX = re.compile(
 
 
 
+def annotation_member_layout_pairs(known_members):
+    """known_members（注解 JSON，offset 键多为 '0x...' 十六进制）→ [(offset, type)]。
+
+    旧实现只收 ``str(k).isdigit()``（十进制）键 ⇒ 十六进制键全部被过滤，成员表为空，
+    ``tail_drift_conflict`` 对任意 bsize>8 的类误报 ``__tail_drift__``（TextureLib 实测
+    59 成员全匹配仍 1/59 ✗）。用 int(k, 0) 同时接受十进制与十六进制注解键。
+    """
+    pairs = []
+    for k, m in (known_members or {}).items():
+        if not isinstance(m, dict):
+            continue
+        try:
+            off = int(str(k), 0)
+        except ValueError:
+            continue
+        pairs.append((off, m.get('type', 'int')))
+    return pairs
+
+
 def tail_drift_conflict(bsize, members):
     """尾部漂移判据（纯函数，R15 单测点）→ 尾漂移起始偏移 或 None。
 
@@ -289,9 +308,7 @@ def measure_cpp_layout(cls, header, declared, include_dirs, timeout=180, chunk_s
             _bsize = _ann.get('binary_size')
             _km = _ann.get('known_members') or {}
             if _bsize and _km:
-                _td = tail_drift_conflict(_bsize, [(int(k), m.get('type', 'int'))
-                                                   for k, m in _km.items()
-                                                   if str(k).lstrip('-').isdigit() and isinstance(m, dict)])
+                _td = tail_drift_conflict(_bsize, annotation_member_layout_pairs(_km))
                 if _td is not None:       # 成员末端 < binary_size ⇒ 尾部漂移（判据修正 2026-10-16）
                     conflicts['__tail_drift__'] = _td
     except Exception:

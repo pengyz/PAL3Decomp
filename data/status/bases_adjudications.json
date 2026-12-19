@@ -286,5 +286,16 @@
   "ctor_evidence": "0x442E10 ctor 首调 0x4422E0(UIFrameContainer ctor)@0x442E13；本类表 0x56AE10 写于 0x442E48；base_size=0x98=152，成员从 +0x98 起",
   "dtor_evidence": "0x442E80 complete 重置 0x56AE10 后 jmp 0x442390(UIFrameContainer complete dtor)；0x442E60 删除式调 0x442E80",
   "verdict_by": "拆骨 #632 (tsk_01M9E4WCKW0CQR2JGAQB1S)"
+ },
+ "TextureLib": {
+  "bases": [
+   "TextureLibBase"
+  ],
+  "date": "2026-12-20",
+  "ctor_evidence": "0x53f590 ctor body: 0x53f593 call 0x53f4c0 (TextureLibBase ctor, writes vptr 0x570a58); then 0x53f59c mov [esi],0x570a60 (TextureLib vtable); base ctor 0x53f4c0 bytes 8b c1 c7 00 58 0a 57 00 c3",
+  "dtor_evidence": "0x53f5e0 complete dtor: 0x53f5eb mov [esi],0x570a60; call 0x53f4f0 (TextureLibBase complete dtor, writes vptr 0x570a58); deleting 0x53f5c0 calls 0x53f5e0; base deleting 0x53f4d0 call rel32 -> 0x53f4f0",
+  "vtable_evidence": "TextureLibBase 0x570a58=[0x55434f purecall AddEntryFromConfig,0x53f4d0 deleting dtor]; TextureLib 0x570a60=[0x53f680 AddEntryFromConfig,0x53f5c0 deleting dtor]; vptr writes: 0x53f4c4/0x53f4f2 ->0x570a58; 0x53f59c/0x53f5eb ->0x570a60",
+  "size_note": "TextureLibBase binary_size=4 (vptr-only, pure AddEntryFromConfig + dtor); TextureLib derived binary_size=536 (0x218): base vptr 0..3, gap 4..b, fields 0xc..0x210, trailing m_bConfigLoaded@0x214; removed old offset0 m_pResultTex (vptr facade).",
+  "verdict_by": "ev_0345 link-fixes read-only asm+objdump 2026-12-20"
  }
 }

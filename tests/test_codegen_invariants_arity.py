@@ -97,3 +97,7 @@ def test_tail_drift_judgement_end_based():
     assert tail_drift_conflict(100, [(0, 'BYTE')]) == 1
     # 对齐尾差（<=8 容差）：ComboAttack 形 end=630 bsize=632 ⇒ 无漂移
     assert tail_drift_conflict(632, [(606, 'short[12]')]) is None
+    # 注解 known_members 键是十六进制字符串（'0x...'）；旧解析按十进制过滤 ⇒ 空成员表误报。
+    from audit_type_layout import annotation_member_layout_pairs
+    assert annotation_member_layout_pairs({'0x0': {'type': 'BYTE'}, '0x4': {'type': 'int'}}) == [(0, 'BYTE'), (4, 'int')]
+    assert tail_drift_conflict(536, annotation_member_layout_pairs({'0x214': {'type': 'unsigned char'}})) is None

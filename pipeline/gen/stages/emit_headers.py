@@ -3218,6 +3218,17 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
         ann_size = ann_struct_fb.get('size')
         if ann_members or ann_size:
             start_off = base_size
+            # [vptr-only tail 2026-12-20] IDA export synthesizes `_tail_000[4]` at +0
+            # for a vtable class with size 4 and no data members (TextureLibBase 实测：
+            # 头里 _tail_000[4] + 编译器隐式 vptr ⇒ sizeof 8 vs binary_size 4，+4）。
+            # vptr 由编译器隐式提供并占据 [0,4)，该尾占位不得再作为数据成员发射。
+            _vt_for_tail = bool(ann_struct_fb.get('vtables')) or bool(class_vtable_slots(cls_name))
+            if _vt_for_tail and int(ann_size or 0) == 4 and ann_members and \
+                    all(int(o) == 0 for o in ann_members) and \
+                    all(str(_dm.get('name', '')).startswith('_tail_')
+                        for _gs in ann_members.values() for _dm in _gs):
+                ann_members = {}
+                start_off = max(start_off, 4)
             # P1（2026-09-19，长线计划）：**补发射 +0 的 vptr**。
             # 实测链条：注解在 `known_members['0']` 标了 `__vftable`（source=vtable_fix），
             # 但 IDB 结构的 `data_members` 里**没有** offset 0（UIWnd 从 offset 4 起）⇒ 这里只能
@@ -3738,11 +3749,12 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
             _a0 = str(_sl0.get('addr') or '').lower()
             # [槽签正名优先 2026-11-16] 扫描源并集: 注解裁决形(ida_structs methods.signature)
             # + decomp 原始串 + 槽sig —— 前向声明是并集敏感(冗余合法), 非优先级敏感
-            _sig_src = '%s %s %s %s' % (
+            _sig_src = '%s %s %s %s %s' % (
                 _annview.sm_text(((_ann_s or {}).get('methods') or {}).get(_a0) or {}),
                 (_methods_by_addr.get(_a0) or {}).get('signature') or '',
                 _global_sig_by_addr().get(_a0) or '',
-                _family_slot_sig(cls_name, str((_sl0.get('name') or '')).split('::')[-1], _a0) or '')
+                _family_slot_sig(cls_name, str((_sl0.get('name') or '')).split('::')[-1], _a0) or '',
+                _annview.sm_text(_sl0) if isinstance(_sl0, dict) else '')
             for _t0 in re.findall(r'([A-Za-z_]\w*)\s*\*', _sig_src):
                 if _t0 not in _builtin_t and _t0 != cls_name and _t0 not in _fwd_needed:
                     _fwd_needed.append(_t0)
@@ -3803,6 +3815,41 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
                 continue
             if not _nm:
                 _nm = (_m0 or {}).get('name') or _mapped_slot_name(cls_name, _slot_addr_hex, _vi)
+            # [pure virtual 2026-12-20] 抽象基类纯虚槽(0x55434f=_purecall): 注解以
+            #   slot.pure_virtual + slot.sig_model 显式建模 (不发明无体 virtual 声明;
+            #   声明带 = 0 后派生类才有可覆盖的抽象契约, 编译器不再要求本类定义体)。
+            #   槽级 opt-in: 未标 pure_virtual 的普通槽保持原行为。
+            if isinstance(_sl, dict) and _sl.get('pure_virtual'):
+                _pnm = _sl.get('name') or (_m0 or {}).get('name') \
+                    or _mapped_slot_name(cls_name, _slot_addr_hex, _vi)
+                _psg = _annview.sm_text(_sl)
+                if not _psg and isinstance(_m0, dict):
+                    _psg = _annview.sm_text(_m0)
+                if not _psg:
+                    raise RuntimeError(
+                        'generate_header(%s): 纯虚槽%s 缺 sig_model（纯虚声明无签名可发）'
+                        % (cls_name, _slot_addr_hex))
+                if '::' in str(_pnm):
+                    _pnm = str(_pnm).split('::')[-1]
+                if not re.match(r'^[A-Za-z_]\w*$', str(_pnm)):
+                    _pnm = _mapped_slot_name(cls_name, _slot_addr_hex, _vi) or ('_unnamed_%d' % _vi)
+                _slot_names_by_addr.setdefault(
+                    _slot_key(_slot_addr_hex), set()).add(str(_pnm))
+                if _slot_addr_hex.lower() in _slot_decl_addrs:
+                    continue
+                if _pnm in _slot_decl_names:
+                    continue
+                _pret, _pcc, _ppar, _pright = parse_signature(_psg)
+                _pret = re.sub(r'\bvirtual\b', '', _pret).strip()
+                if _ppar and re.match(r'^\s*[\w:]\w*[\s\*&]+this\s*,?\s*', _ppar):
+                    _ppar = re.sub(r'^\s*[\w:]\w*[\s\*&]+this\s*,?\s*', '', _ppar)
+                else:
+                    _ppar = re.sub(r'(^|\()\s*this\s*,\s*', r'\1', _ppar)
+                _slot_decl_names.add(_pnm)
+                _slot_decl_addrs.add(_slot_addr_hex.lower())
+                lines.append('    virtual %s %s(%s)%s = 0; // slot%d %s' % (
+                    _pret, _pnm, _ppar, _pright or '', _vi, _slot_addr_hex))
+                continue
             # [adjustor thunk 不声明 2026-12-19] 调整 thunk 是编译器产物（sub ecx,N; jmp target）：
             # 生成的 C++ 类里不能声明一个无定义的虚函数去占位；目标函数在基类/本类已有声明。
             # 跳过槽声明（登记名集让方法循环的同址同名守卫一并跳过），
