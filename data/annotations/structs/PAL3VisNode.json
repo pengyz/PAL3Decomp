@@ -49,11 +49,16 @@
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
-    "params": [],
+    "params": [
+     {
+      "type": "gbMatrix4 *",
+      "name": "pMatrix"
+     }
+    ],
     "varargs": false,
     "pending": false
    },
-   "name_note": " | 债清偿定谳20261121: debt_ready——真体洁净: gbMatrix4::LoadIdentity+清零(矩阵复位), 可恢复体发射 (probe23函数头验证+probe24就地反编译) | 债清偿20261121: probe24就地反编译体洁净→摘declaration_only恢复体发射; skip孪生同步摘除 | 原注：B级：`0x004B7037 FF 15 10 A3 56 00` 调基类；`0x4B703F/42/45` 依次清零 [esi+0x48]/[esi+0x44]/[esi+0x40]；ret4 ⇒ 重置包围盒三值。"
+   "name_note": " | 2026-12-20 ev_0404: 原体 56 8b742408 (push esi; mov esi,[esp+8]) 作为 gbMatrix4* + ret4 证明 1 个 gbMatrix4* 栈参数（旧 sig 缺参致 v1 泄漏为未初始化局部）| 债清偿定谳20261121: debt_ready——真体洁净: gbMatrix4::LoadIdentity+清零(矩阵复位), 可恢复体发射 (probe23函数头验证+probe24就地反编译) | 债清偿20261121: probe24就地反编译体洁净→摘declaration_only恢复体发射; skip孪生同步摘除 | 原注：B级：`0x004B7037 FF 15 10 A3 56 00` 调基类；`0x4B703F/42/45` 依次清零 [esi+0x48]/[esi+0x44]/[esi+0x40]；ret4 ⇒ 重置包围盒三值。"
   },
   "0x004b6fb0": {
    "name": "~PAL3VisNode",
