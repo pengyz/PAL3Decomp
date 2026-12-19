@@ -58,3 +58,29 @@ def test_cast_pointer_rhs_stays_pointer():
     out = _fix_stale_pointer_lvar(code)
     assert '_DWORD *v19;' in out
     assert 'unsigned int v19;' not in out
+
+
+def test_nested_dword_expression_in_operator_new_stays_pointer():
+    code = (
+        'void f()\n{\n'
+        '  _DWORD *v41; // edi\n'
+        '  v41 = (_DWORD *)operator new(4 * this->m_state.dword[0]);\n'
+        '  memset(v41, 0, 4);\n'
+        '}\n'
+    )
+    out = _fix_stale_pointer_lvar(code)
+    assert '_DWORD *v41;' in out
+    assert 'unsigned int v41;' not in out
+
+
+def test_double_pointer_cast_chain_stays_pointer():
+    code = (
+        'void f()\n{\n'
+        '  _DWORD *v19; // edx\n'
+        '  v19 = *(_DWORD *)*(_DWORD **)(*(_DWORD *)nVal);\n'
+        '  v19[1] = 2;\n'
+        '}\n'
+    )
+    out = _fix_stale_pointer_lvar(code)
+    assert '_DWORD *v19;' in out
+    assert 'unsigned int v19;' not in out

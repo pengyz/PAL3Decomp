@@ -994,9 +994,9 @@
    "lvars": {
     "v36": "_DWORD *",
     "v65": "_DWORD *",
-    "v73": "_DWORD *"
+    "v73": "unsigned int"
    },
-   "lvars_evidence": "remarkbuf dword 读出=指针(同族)"
+   "lvars_evidence": "remarkbuf dword 读出=指针(同族)；v73 在 2026-12-19 byte2 正为 unsigned int（Hex-Rays 残留指针 lvar，赋值自 *(DWORD*)&...<<8 并作整数下标，ev_0368）"
   },
   "0x0046adf0": {
    "name": "GetCellStateByte",
