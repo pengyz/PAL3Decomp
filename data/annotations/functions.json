@@ -4561,5 +4561,43 @@
    "varargs": false,
    "pending": false
   }
+ },
+ "0x0043dfc0": {
+  "name": "InitUIListBox",
+  "name_source": "binary A 级 2026-12-19（反汇编体+vtable/调用点）",
+  "name_note": "0x43DFC0 是 1208B 独立 UIWnd 派生类 ctor（写 vptr 0x56AD40 八槽表；见 data/status/uilistbox_chain_adjudication_20261126.json verdict B：UIListBox 名归 1208B 类，现存 UIListBox.json 是 72B 类待拆分）。A: objdump 0x43DFC0 = call UIWnd::UIWnd 0x445AA0 + 写 vptr 0x56AD40@0x43E0E0 + UIMap::Init@0x4410F0(esi+0x50) + 数组 ctor 0x553627(esi+0x1B4,count0x54,stride8) + 写面收口 [esi+0x4B4]+4=0x4B8；调用点 operator new(0x4B8)+call 0x43DFC0 ×3 及大量内嵌 1208B 数组。类拆分战役前以自由 ctor 语义名收编定义，供 0x43DFC0 调用点链接。",
+  "evidence_level": "A",
+  "source": "batch link-fixes 2026-12-19: 原 free sub_43DFC0 仅声明无定义（collect sub_ 过滤+无 functions.json entry），补条目发射函数体以消除 declared_undefined；类归属拆分挂账（UIListBox 名争议见 adjudication）",
+  "sig_model": {
+   "return": "UIListBox *",
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "UIListBox *",
+     "name": "this"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x0043e120": {
+  "name": "DestroyUIListBox",
+  "name_source": "binary A 级 2026-12-19（反汇编体+vtable/调用点）",
+  "name_note": "0x43E120 是同一 1208B 独立 UIWnd 派生类完整析构（写 vptr 0x56AD40@0x43E140）；体 = call 0x43E520 Destroy + operator delete([this+0x4AC]) + ~UIMap(this+0x50) + ~UIWnd；0x43E100 deleting dtor call 0x43E120 后条件 operator delete。A: objdump 0x43E120/0x43E100 + vtable 0x56AD40 slot5=0x43E100。类拆分战役前以自由 dtor 语义名收编定义。",
+  "evidence_level": "A",
+  "source": "batch link-fixes 2026-12-19: 原 free sub_43E120 仅声明无定义，补条目发射函数体以消除 declared_undefined；类归属拆分挂账",
+  "sig_model": {
+   "return": "void",
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "UIListBox *",
+     "name": "this"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
  }
 }
