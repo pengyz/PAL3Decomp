@@ -906,7 +906,7 @@ def _flags_matrix(units, decomp_idx, mangled_map, base_idx, image_base, text, te
     print('matrix -> %s' % out)
 
 
-def main():
+def build_parser():
     ap = argparse.ArgumentParser()
     ap.add_argument('--census', default=str(CENSUS))
     ap.add_argument('--limit', type=int, default=0)
@@ -920,7 +920,31 @@ def main():
                     help='compile+compare a unit sample under probe defaults, '
                          'the hypothesis set, and leave-one-out perturbations; '
                          'ranks flag combos by L1 match rate')
-    args = ap.parse_args()
+    ap.add_argument('--no-write-baseline', action='store_true',
+                    help='measure only: do not write s4_baseline.json (or the '
+                         'scoped baseline output); diagnostic detail/registry '
+                         'are still written (compat default: write baseline)')
+    return ap
+
+
+def write_baseline_output(path, payload, args):
+    """Write the byte-match baseline unless --no-write-baseline is set.
+
+    Default remains the historical write; the flag is a compatibility-period
+    measure-only switch (the registry/detail side outputs are unaffected).
+    Returns True when the file was written.
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if getattr(args, 'no_write_baseline', False):
+        print('baseline NOT written (--no-write-baseline): %s' % path)
+        return False
+    path.write_text(json.dumps(payload, indent=1, ensure_ascii=False))
+    return True
+
+
+def main():
+    args = build_parser().parse_args()
 
     census_path = Path(args.census)
     if not census_path.exists():
@@ -1029,12 +1053,12 @@ def main():
              else (OUT_JSON.parent / 's4_diff_detail.json')
     if _sc:
         print('[S2] scoped match outputs -> %s / %s / %s' % (_base_p.name, _reg_p.name, _det_p.name))
-    _base_p.parent.mkdir(parents=True, exist_ok=True)
-    _base_p.write_text(json.dumps(
+    write_baseline_output(
+        _base_p,
         {'generated_by': 'pipeline/compare_pal3.py', 'flags': flags,
          'stats': stats, 'rows': rows,
          'l1_identity': sorted(_L1_IDS)},   # [L1身份集 20261121] ratchet身份差分用
-        indent=1, ensure_ascii=False))
+        args)
     with open(_reg_p, 'w') as f:
         for r in rows:
             f.write(json.dumps({'addr': r['va'], 'name': r['name'], 'file': r['file'],
