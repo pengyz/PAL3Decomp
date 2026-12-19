@@ -53,17 +53,14 @@
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": null
-     },
-     {
-      "type": "int",
-      "name": null
+      "type": "float",
+      "name": "fDelta"
      }
     ],
     "varargs": false,
     "pending": false
-   }
+   },
+   "sig_note": "ev_0406: binary 0x438e30 d9 44 24 04 flds [esp+4] .. c2 04 00 ret 4 ⇒ one float delta stack arg, not two ints."
   },
   "0x00438100": {
    "name": "IsAnimDone",

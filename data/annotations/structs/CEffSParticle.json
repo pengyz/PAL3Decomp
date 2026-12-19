@@ -353,16 +353,22 @@
    "evidence_level": "A",
    "evidence": "成员实访独占证据 uniq=2: m_bIdle,m_pEM（adjudicate_multiclaim 2026-11-03）",
    "lvars": {
-    "v2": "CEffMgr *"
+    "v2": "float"
    },
-   "lvars_source": " | L-VAR 批二 2026-11-11(纯赢=全部使用点自洽): 唯一指针语境 this->m_pEM=((CEffMgr*)v2); *(float*)&v2 位读 retype 后仍合法",
+   "lvars_source": "ev_0409: binary 0x4c2600 d8 61 04 fsubs [ecx+4] / d9 59 08 fstps [ecx+8] ⇒ v2 is float delta; old CEffMgr* type was stale and caused C2440 after ev_0407. | L-VAR 批二 2026-11-11(纯赢=全部使用点自洽): 唯一指针语境 this->m_pEM=((CEffMgr*)v2); *(float*)&v2 位读 retype 后仍合法",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
-    "params": [],
+    "params": [
+     {
+      "type": "float",
+      "name": "fDelta"
+     }
+    ],
     "varargs": false,
     "pending": false
-   }
+   },
+   "sig_note": "ev_0407: binary 0x4c2600 d9 44 24 04 flds [esp+4]; d8 61 04 fsubs [ecx+4]; d9 59 08 fstps [ecx+8]; c2 04 00 ret 4 ⇒ one float delta stack arg."
   },
   "0x004c2850": {
    "name": "ForwardToCallee",
