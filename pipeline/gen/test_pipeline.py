@@ -507,7 +507,7 @@ class TestVftableFallback(unittest.TestCase):
                 'Concurrency::IThreadProxy *Proxy;\n')
         result = stage3_run(code, _make_ctx(cls_name='Test'))
         self.assertNotIn('[IDA_MISID]', result)
-        self.assertIn('ExceptionList = NtCurrentTeb()->NtTib.ExceptionList;', result)
+        self.assertIn('ExceptionList = pal3_GetExceptionList();', result)
         self.assertIn('std::_Xlen();', result)
         self.assertIn('Concurrency::IThreadProxy *Proxy;', result)
 

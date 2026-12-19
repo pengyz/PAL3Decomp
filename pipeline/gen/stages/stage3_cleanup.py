@@ -1812,12 +1812,190 @@ def dedupe_lvar_decls(code):
 _unresolved_census = None  # P0-3 UNRESOLVED 标记 census
 
 
+# ============================================================
+# CRT / compiler-carrier lowering (2026-12-20)
+# ============================================================
+#
+# The original MSVC6 binary implements two runtime patterns without
+# referencing external CRT/IDA helper symbols:
+#   1) SEH prologue: `mov eax, fs:[0]` (CEffGrid::Create 0x4c98f0:
+#      4c98f2 mov eax,fs:0x0; 4c9903 mov fs:0x0,esp).  Hex-Rays renders
+#      this as `NtCurrentTeb()->NtTib.ExceptionList`; VC6 has no
+#      __readfsdword intrinsic, and winnt.h declares NtCurrentTeb as an
+#      external function -> unresolved `_NtCurrentTeb`.  An inline asm
+#      helper preserves the fs:[0] read and is inlined under /O2.
+#   2) C++ throw: original call sites push `__TI1?AV_Exception@@` and call
+#      `__CxxThrowException@8` (probe_real_scenemgr_out.txt:30,33,37).
+#      `class _Exception { char buf[1024]; }` + real `throw` makes VC6
+#      emit the matching ThrowInfo/RTTI symbols (`__TI1?AV_Exception@@`,
+#      `??_R0?AV_Exception@@@8`, `__CT??_R0?AV_Exception@@@81024`,
+#      `__CTA1?AV_Exception@@`).  The previous direct
+#      `_CxxThrowException(buf, (_ThrowInfo *)&_TI1_AV_Exception__)`
+#      referenced a hand-declared global that never linked (31 unresolved
+#      symbols in the fresh log).
+#
+# Both transforms are exact source-level equivalents: the qmemcpy target
+# buffer is only the exception object being thrown (all 108 generated
+# sites have form `qmemcpy(dest, <FormatException expr>, size);
+# _CxxThrowException(dest, &_TI1_AV_Exception__);`), so throwing the
+# FormatException result directly is the same object copy VC6 emitted.
+
+def fix_nt_current_teb(code):
+    """Render SEH ExceptionList reads with the inline fs:[0] helper."""
+    return re.sub(
+        r'\bNtCurrentTeb\s*\(\s*\)\s*->\s*NtTib\s*\.\s*ExceptionList\b',
+        'pal3_GetExceptionList()',
+        code,
+    )
+
+
+def _crt_skip_literal_or_comment(s, i, n):
+    """Advance over a string/char literal or comment starting at i.
+
+    Returns (new_i, consumed) where consumed is False when s[i] is not a
+    literal/comment (caller processes the character normally)."""
+    c = s[i]
+    if c == '"' or c == "'":
+        quote = c
+        i += 1
+        while i < n:
+            if s[i] == '\\':
+                i += 2
+                continue
+            if s[i] == quote:
+                return i + 1, True
+            i += 1
+        return n, True
+    if c == '/' and i + 1 < n and s[i + 1] == '/':
+        j = s.find('\n', i + 2)
+        return (n if j < 0 else j + 1), True
+    if c == '/' and i + 1 < n and s[i + 1] == '*':
+        j = s.find('*/', i + 2)
+        return (n if j < 0 else j + 2), True
+    return i, False
+
+
+def _crt_matching_paren(s, open_idx):
+    """Index of the ')' matching s[open_idx]=='(' (strings/comments aware)."""
+    n = len(s)
+    depth = 0
+    i = open_idx
+    while i < n:
+        i, consumed = _crt_skip_literal_or_comment(s, i, n)
+        if consumed:
+            continue
+        c = s[i]
+        if c == '(':
+            depth += 1
+        elif c == ')':
+            depth -= 1
+            if depth == 0:
+                return i
+        i += 1
+    return -1
+
+
+def _crt_split_call_args(s, open_idx, close_idx):
+    """Split top-level comma args between '(' and ')' (strings/comments aware)."""
+    args = []
+    n = close_idx
+    i = open_idx + 1
+    cur = open_idx + 1
+    depth = 0
+    while i < n:
+        i, consumed = _crt_skip_literal_or_comment(s, i, n)
+        if consumed:
+            continue
+        c = s[i]
+        if c in '([{':
+            depth += 1
+        elif c in ')]}':
+            depth -= 1
+        elif c == ',' and depth == 0:
+            args.append(s[cur:i].strip())
+            cur = i + 1
+        i += 1
+    tail = s[cur:n].strip()
+    if tail:
+        args.append(tail)
+    return args
+
+
+def fix_crt_exception_patterns(code):
+    """Lower qmemcpy+_CxxThrowException pairs to real C++ throw.
+
+    Only the exact paired form is rewritten:
+        qmemcpy(dest, <expr>, <size>);
+        _CxxThrowException(dest, (_ThrowInfo *)&_TI1_AV_Exception__);
+    ->  throw *(_Exception *)(<expr>);
+    """
+    if '_CxxThrowException' not in code:
+        return code
+    replacements = []
+    search = 0
+    name = '_CxxThrowException'
+    while True:
+        idx = code.find(name, search)
+        if idx < 0:
+            break
+        po = code.find('(', idx + len(name))
+        if po < 0 or code[idx + len(name):po].strip():
+            search = idx + 1
+            continue
+        pe = _crt_matching_paren(code, po)
+        if pe < 0:
+            break
+        targs = _crt_split_call_args(code, po, pe)
+        if len(targs) != 2 or '_TI1_AV_Exception__' not in targs[1]:
+            search = pe + 1
+            continue
+        j = idx
+        while j > 0 and code[j - 1] in ' \t\r\n':
+            j -= 1
+        if j == 0 or code[j - 1] != ';':
+            search = pe + 1
+            continue
+        semi = j - 1
+        q = code.rfind('qmemcpy', 0, semi)
+        if q < 0:
+            search = pe + 1
+            continue
+        qp = code.find('(', q + len('qmemcpy'))
+        if qp < 0 or code[q + len('qmemcpy'):qp].strip():
+            search = pe + 1
+            continue
+        qe = _crt_matching_paren(code, qp)
+        if qe < 0 or qe + 1 > semi or code[qe + 1:semi].strip():
+            search = pe + 1
+            continue
+        qargs = _crt_split_call_args(code, qp, qe)
+        if len(qargs) != 3:
+            search = pe + 1
+            continue
+        dest, expr, _size = qargs
+        if dest.strip() != targs[0].strip() or not expr.strip():
+            search = pe + 1
+            continue
+        end = pe + 1
+        if end < len(code) and code[end] == ';':
+            end += 1
+        replacements.append((q, end, 'throw *(_Exception *)(%s);' % expr.strip()))
+        search = pe + 1
+    for start, end, repl in reversed(replacements):
+        code = code[:start] + repl + code[end:]
+    return code
+
+
 def run(code, ctx):
     """Stage 3: post-OOP cleanup."""
     cls_name = ctx.cls_name
 
     # [T12] M3：同名 lvar 重复声明归并（C2086/C2371/C2040 源头）
     code = dedupe_lvar_decls(code)
+
+    # [CRT 2026-12-20] SEH fs:[0] and C++ throw lowering (see helpers above).
+    code = fix_nt_current_teb(code)
+    code = fix_crt_exception_patterns(code)
 
     # --- Simple text substitutions (no structural analysis needed) ---
 
