@@ -6181,9 +6181,13 @@
       "data/annotations/structs/gbLight.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-19",
+      "verdict": "resolved",
+      "note": "已由 link-fixes 修复：domain_exclude.json 移除 classes.gbLight 条目，collect 不再跳过 gbLight（emit_cpp 生成 pal3/src/Misc/gbLight.cpp，带 gbengine/gbengine_internal.h）；emit_headers 仍通过 gbengine 头扫描跳过类头。本地 loop S2 247/247·errors0·L1 623·link buckets 6（engine_sdk_boundary 0，ResetLightPositionAndDirection 消失）。"
+    }
   },
   {
     "id": "ev_0378",
@@ -6485,6 +6489,54 @@
       "date": "2026-12-19",
       "verdict": "resolved",
       "note": "一次性补齐 4 个 file 路径 globals（此前 0x5dbf88 已在 849ee907f 补齐），并删除 literal_pool 0x5ef88c 重复条目；待 loop 复验"
+    }
+  },
+  {
+    "id": "ev_0399",
+    "subject": "EffBinkNode::CreateEffBink",
+    "claim": "0x4c2090 27B 原二进制无栈参数(ret0)且返回指针: if(v2) 尾跳 0x4c2050 ResetSurface(返回 CEffBink**) else xor eax,eax;ret。当前 sig_model void(void*) 错误；应改 return CEffBink** params[]。",
+    "evidence_refs": [
+      "pal3/src/Misc/EffBinkNode.cpp:40-47",
+      "asm/pal3/decomp/EffBinkNode_CreateEffBinkvoid_004c2090.json",
+      "data/status/s4_diff_detail.json 0x004c2090"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0400",
+    "subject": "EffCallBackNode::CreateEffCallBack",
+    "claim": "0x4c3490 24B 原二进制无栈参数(ret0)且返回指针: if(v2) 尾跳 0x4c3450 ResetTargetSlot(返回 CEffCallBack**) else xor eax,eax;ret。当前 sig_model void(void*) 错误；应改 return CEffCallBack** params[]。",
+    "evidence_refs": [
+      "pal3/src/Misc/EffCallBackNode.cpp:41-48",
+      "asm/pal3/decomp/EffCallBackNode_CreateEffCallBackvoid_004c3490.json",
+      "data/status/s4_diff_detail.json 0x004c3490"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-19",
+    "resolved": null
+  },
+  {
+    "id": "ev_0401",
+    "subject": "sub_43DFC0 / sub_43E120 (1208B UIListBox-class ctor/dtor)",
+    "claim": "0x43DFC0/0x43E120 are the ctor/complete dtor of the 1208B direct-UIWnd-derived class (vtable 0x56AD40; 0x43DFC0 calls UIWnd ctor 0x445AA0, writes vptr 0x56AD40, UIMap::Init esi+0x50, array ctor 0x553627 esi+0x1B4 count0x54 stride8; 0x43E120 calls Destroy, deletes [this+0x4AC], ~UIMap(this+0x50), ~UIWnd; deleting dtor 0x43E100 calls 0x43E120). Both had no functions.json entry so generated free_functions.h only declared sub_XXXX; added semantic entries InitUIListBox/DestroyUIListBox with sig_model thiscall explicit UIListBox* this, evidence A; generated definitions emitted in free_functions.cpp. Class split/name adjudication remains (UIListBox.json notes; verdict B two independent classes).",
+    "evidence_refs": [
+      "data/status/uilistbox_chain_adjudication_20261126.json",
+      "asm/pal3/decomp/sub_43DFC0_0043dfc0.json",
+      "asm/pal3/decomp/sub_43E120_0043e120.json",
+      "data/annotations/functions.json",
+      "data/status/link_unresolved_buckets.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-19",
+    "resolved": {
+      "date": "2026-12-19",
+      "verdict": "resolved",
+      "note": "loop /tmp/linkfix_loop1.log: S2 247/247 errors0 L1 623 link buckets 6, both declared_undefined symbols gone"
     }
   }
 ]
