@@ -275,19 +275,6 @@
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(UpdateSegment): int(int,int); 原注解无"
   },
-  "0x004d3280": {
-   "name": "GetEditorTaskDescription_3280",
-       "name_note": "地址后缀依据：本条键 0x004d3280；旧名后缀 `_3280` 是该偏移/VA 的十六进制低段，仅作地址消歧、无独立语义；保留原名。",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "const char *",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "ev_0358: 二进制初始化 this 0x10 字节并写 vptr 0x56fa88/0x56fa7c 后 ret0；直调 0x4cfbdc mov ecx,eax; call 无 push；删除 nIndex 参数（vptr/ctor 归属另记）。"
-  },
   "0x004d3910": {
    "name": "AllocEffect",
    "source": "vtable_evidence+pdb_correct",
