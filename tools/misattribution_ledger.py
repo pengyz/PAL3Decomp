@@ -92,7 +92,10 @@ def main():
     ida = json.loads(IDA_STRUCTS.read_text(encoding='utf-8'))
     vmap = {}
     for cls, s in ida.items():
-        for vt in s.get('vtables', []):
+        # IDA 导出的顶层 `_shadowed` 是 list；只处理结构体字典记录
+        if not isinstance(s, dict):
+            continue
+        for vt in s.get('vtables', []) or []:
             for slot in vt.get('slots', []):
                 a = slot.get('addr')
                 if a:
