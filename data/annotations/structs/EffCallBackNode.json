@@ -67,18 +67,13 @@
    "source": "own_slot_backfill_v2 20261115: 第二表own槽补条目",
    "evidence_level": "binary_vtable_slot",
    "sig_model": {
-    "return": "void",
+    "return": "CEffCallBack **",
     "cc": "thiscall",
-    "params": [
-     {
-      "type": "void *",
-      "name": null
-     }
-    ],
+    "params": [],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。"
+   "sig_note": "2026-12-19 字节匹配修正(ev_0400): 0x4c3490 原体不读任何栈参数、else xor eax,eax;ret0、if(v2) 尾跳 0x4c3450 ResetTargetSlot(返回 CEffCallBack**)，故 sig 由 void(void*) 改为 CEffCallBack**(void)。原 mangle X 解码系占位推断，现由二进制体推翻。"
   },
   "0x004c34d0": {
    "name": "~EffCallBackNode",
