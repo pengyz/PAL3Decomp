@@ -204,20 +204,45 @@
   },
   "0x00540a20": {
    "name": "GetTextureInfoByIndex",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "sig_model": {
     "return": "_Texture_Info *",
-    "cc": "thiscall",
+    "cc": "cdecl",
     "params": [
      {
       "type": "int",
       "name": "nIndex"
+     },
+     {
+      "type": "int",
+      "name": "nTop"
+     },
+     {
+      "type": "int",
+      "name": "nRight"
+     },
+     {
+      "type": "int",
+      "name": "nBottom"
+     },
+     {
+      "type": "unsigned int *",
+      "name": "pColor"
+     },
+     {
+      "type": "gbTextureArray *",
+      "name": "pTextureArray"
+     },
+     {
+      "type": "_Texture_Info *",
+      "name": "pTextureInfo"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
+   "source": "[ev_0429] original/PAL3.exe 0x00540a20 7栈参+add esp,0x30;ret(cdecl)，唯一调用点 0x4429fa 7 pushes+add esp,0x1c 无ECX; decomp locals nIndex/v8..v13"
   }
  },
  "base_size": 4,
