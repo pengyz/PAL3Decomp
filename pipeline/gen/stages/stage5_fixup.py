@@ -2385,8 +2385,12 @@ def _fix_stale_pointer_lvar(code):
             continue
         rhs = assigns[0].group(1)
         # [#408] 右值也可能是显式整数视图/移位表达式（如
-        # `*(_DWORD *)&arr[idx] << 8`），不只是 `.dword[`；两种都不是指针值。
-        if '.dword[' not in rhs and '*(_DWORD *)' not in rhs and '*(DWORD *)' not in rhs:
+        # `*(_DWORD *)&arr[idx] << 8`），不只是 `.dword[`；必须看顶层形态，
+        # 不能整段子串匹配（`(_DWORD *)operator new(4 * *(_DWORD *)&x)` 仍是真指针）。
+        _rhs_l = rhs.lstrip()
+        if ('.dword[' not in _rhs_l
+                and not _rhs_l.startswith('*(_DWORD *)')
+                and not _rhs_l.startswith('*(DWORD *)')):
             continue
         body_wo = code.replace(decls[0].group(0), '').replace(assigns[0].group(0), '')
         if re.search(r'(?<![\w.>])\*\s*%s\b|\b%s\s*->|&\s*%s\b' % (

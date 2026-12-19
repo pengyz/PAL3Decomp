@@ -30,3 +30,31 @@ def test_pointer_used_with_deref_not_rewritten():
     out = _fix_stale_pointer_lvar(code)
     assert '_DWORD *v73;' in out
     assert 'unsigned int v73;' not in out
+
+
+def test_operator_new_with_nested_dword_load_stays_pointer():
+    # `(_DWORD *)operator new(4 * *(_DWORD *)&x)` 的 RHS 里含 `*(_DWORD *)`
+    # 但它是真指针（不是顶层整数视图）：不能因为子串命中就降级。
+    code = (
+        'void f()\n{\n'
+        '  _DWORD *v4; // edx\n'
+        '  v4 = (_DWORD *)operator new(4 * *(_DWORD *)&this->m_flags);\n'
+        '  memset(v4, 0, 4);\n'
+        '}\n'
+    )
+    out = _fix_stale_pointer_lvar(code)
+    assert '_DWORD *v4;' in out
+    assert 'unsigned int v4;' not in out
+
+
+def test_cast_pointer_rhs_stays_pointer():
+    code = (
+        'void f()\n{\n'
+        '  _DWORD *v19; // edx\n'
+        '  v19 = (_DWORD *)*(_DWORD **)(*(_DWORD *)nVal);\n'
+        '  v19[1] = 2;\n'
+        '}\n'
+    )
+    out = _fix_stale_pointer_lvar(code)
+    assert '_DWORD *v19;' in out
+    assert 'unsigned int v19;' not in out
