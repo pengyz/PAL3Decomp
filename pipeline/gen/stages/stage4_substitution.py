@@ -1,5 +1,5 @@
 from pipeline.gen.sig_resolve import (  # [TOS C6] 回导（如需）
-    _ANON_PTR_ARG_RE, _ELEM_SIZES, _FPTR_PARAM_RE, _THIS_NAME_RE, _anon_aggregate, _resolve_offset, try_struct_member_resolution, rewrite_thiscall_fnptr_param, rewrite_thiscall_fnptr_param_ex)
+    _ANON_PTR_ARG_RE, _ELEM_SIZES, _FPTR_PARAM_RE, _THIS_NAME_RE, _anon_aggregate, _resolve_offset, pmf_owner_class, try_struct_member_resolution, rewrite_thiscall_fnptr_param, rewrite_thiscall_fnptr_param_ex)
 """Stage 4: AST-based identifier/type resolution (pure semantic, no text hacks).
 
 Walks the AST and replaces standalone identifier/type nodes via:
@@ -1263,8 +1263,9 @@ def _fix_member_fn_callbacks(code, ctx):
             r'[\w\s]*\(\s*__thiscall\s*\*\s*\w+\s*\)\s*\([^()]*\)',
             _p0, out)
         # pass 0b — 剥了合成 this 的成员指针直调改写（成员指针不可直调）
+        _pmf_cls = pmf_owner_class(ctx.cls_name)
         for _n in _dropped:
-            out = _rewrite_member_ptr_calls(out, _n, ctx.cls_name)
+            out = _rewrite_member_ptr_calls(out, _n, _pmf_cls)
 
     # pass 1 — cast sites:
     #   (RET ( *)(ARGS))CLS::METH → (RET (CLS::*)(ARGS'))&CLS::METH
