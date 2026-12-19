@@ -93,7 +93,7 @@
  "methods": {
   "0x0040cfe0": {
    "name": "GetTargetRole",
-   "source": "| 阶2批1 2026-10-06：ret 8（2 栈参 A 级）+[esp+8] 读=第 2 参 nIndex（v4 误名局部）——签名补参（字节 diff first=3 序言帧差根因） | 回滚 2026-10-06：ret 8 证真 2 参但调用 1 参=渲染丢参族（SetVisible 同型）——签名侧不动（字节面待渲染修）",
+   "source": "| 阶2批1 2026-10-06：ret 8（2 栈参 A 级）+[esp+8] 读=第 2 参 nIndex（v4 误名局部）——签名补参（字节 diff first=3 序言帧差根因） | 回滚 2026-10-06：ret 8 证真 2 参但调用 1 参=渲染丢参族（SetVisible 同型）——签名侧不动（字节面待渲染修） | [ev_0421] 2026-12-20 复核：原 ret8 + 36 个直接调用点压 2 参（0x48cd63 push ebp; push ecx）⇒ 补 int nIndex（[esp+8] v4 索引）",
    "evidence_level": "A",
    "sig_model": {
     "return": "void *",
@@ -102,6 +102,10 @@
      {
       "type": "void *",
       "name": "pOut"
+     },
+     {
+      "type": "int",
+      "name": "nIndex"
      }
     ],
     "varargs": false,

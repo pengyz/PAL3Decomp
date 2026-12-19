@@ -31,8 +31,8 @@
   "methods": {
     "0x004be830": {
       "name": "CopyParams",
-      "source": "| 签名缺参批量 2026-10-06：ret 8/4=2 参 vs 签名 1——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）",
-      "evidence_level": "unverified",
+      "source": "| 签名缺参批量 2026-10-06：ret 8/4=2 参 vs 签名 1——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧） | [ev_0422] 2026-12-20 复核：原 ret8 + 调用点压 2 参（0x41b004 push eax; push edi）⇒ 补 int *pSrc（v3 [esp+8] 指针）",
+      "evidence_level": "A",
       "sig_model": {
         "return": "void",
         "cc": "thiscall",
@@ -40,6 +40,10 @@
           {
             "type": "int *",
             "name": "pParams"
+          },
+          {
+            "type": "int *",
+            "name": "pSrc"
           }
         ],
         "varargs": false,

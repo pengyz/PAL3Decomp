@@ -1527,8 +1527,8 @@
  "0x005d54f8": {
   "category": "const_data",
   "name": "aQuad",
-  "source": " | [F-STR 2026-10-15] int→char[]：A 级 hexdump 0x5d54f8=\"quad\"（字符串，原 typed CEffModel ⇒ decomp 渲染成员访问）",
-  "type": "char[]"
+  "source": " | [F-STR 2026-10-15] int→char[]：A 级 hexdump 0x5d54f8=\"quad\"（字符串，原 typed CEffModel ⇒ decomp 渲染成员访问） | [ev_0425] 2026-12-20：PE 字节 71 75 61 64 00 = \"quad\\0\" ⇒ 类型 char[] 改 char[5]，使 apply [6b2] 重建 item 并恢复 aQuad 名（避免 decomp 用旧名 pSrc 致 C2065）",
+  "type": "char[5]"
  },
  "0x005d550c": {
   "audit": {
