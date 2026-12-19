@@ -6467,5 +6467,24 @@
       "verdict": "resolved",
       "note": "idalib 枚举 nlist 仅此一个 file 标签；其余 D:\\Project\\PAL3 路径字符串均已有非 file 名并已生成 inline extern。补名后待 loop 复验"
     }
+  },
+  {
+    "id": "ev_0398",
+    "subject": "Logger::FormatException remaining file path globals",
+    "claim": "PE .data 0x5dc228/0x5de8fc/0x5dfd6c/0x5ef88c 为 NUL 结尾文件路径，分别由 CCBStageShadow/CCBSystem/CCBUI/Encampment_scene 以 push 立即数传给 Logger::FormatException 的 file 实参；补 globals 名 g_szCBStageShadowCppPath(41)/g_szCBSystemCppPath(36)/g_szCBUICppPath(32)/g_szEncampmentSceneCppPath(56)，从源头收口所有已知 file 路径。",
+    "evidence_refs": [
+      "PE .data 0x5dc228 raw=41B D:\\Project\\PAL3\\combat\\CBStageShadow.cpp; xref 0x511f4a in CCBStageShadow ctor 0x511ee0",
+      "PE .data 0x5de8fc raw=36B D:\\Project\\PAL3\\Combat\\CBSystem.cpp; xrefs 0x512646/0x5126d7/0x51276a/0x5127fd/0x512890/0x512923/0x5129b6/0x515d78",
+      "PE .data 0x5dfd6c raw=32B D:\\Project\\PAL3\\Combat\\CBUI.cpp; xrefs 0x517a1d..0x51d015 (many)",
+      "PE .data 0x5ef88c raw=56B D:\\Project\\PAL3\\subgame\\Encampment\\Encampment_scene.cpp; xref 0x52b0e8"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-19",
+    "resolved": {
+      "date": "2026-12-19",
+      "verdict": "resolved",
+      "note": "一次性补齐 4 个 file 路径 globals（此前 0x5dbf88 已在 849ee907f 补齐），并删除 literal_pool 0x5ef88c 重复条目；待 loop 复验"
+    }
   }
 ]
