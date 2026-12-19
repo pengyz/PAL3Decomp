@@ -61,11 +61,16 @@
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
-    "params": [],
+    "params": [
+     {
+      "type": "float",
+      "name": "fAngle"
+     }
+    ],
     "varargs": false,
     "pending": false
    },
-   "name_note": " | 债清偿定谳20261121: debt_ready——真体洁净: 浮点累加(+23偏移计时漂移) (probe23函数头验证+probe24就地反编译) | 债清偿20261121: probe24就地反编译体洁净→摘declaration_only恢复体发射; skip孪生同步摘除 | 原注：B级：`0x004B7F60 d9 44 24 04` fld [esp+4]；`0x004B7F64 d8 41 5c` fadd [ecx+0x5c]；`0x004B7F67 d9 59 5c` fstp [ecx+0x5c] ⇒ 对 m_fRotationAngle(+0x5c) 累加参数（#395 已定名该成员）。"
+   "name_note": " | 2026-12-20 ev_0402: 原体 d9 44 24 04 fld [esp+4] + ret4 证明 1 个 float 栈参数（旧 sig 缺参致 v1 泄漏为未初始化局部）| 债清偿定谳20261121: debt_ready——真体洁净: 浮点累加(+23偏移计时漂移) (probe23函数头验证+probe24就地反编译) | 债清偿20261121: probe24就地反编译体洁净→摘declaration_only恢复体发射; skip孪生同步摘除 | 原注：B级：`0x004B7F60 d9 44 24 04` fld [esp+4]；`0x004B7F64 d8 41 5c` fadd [ecx+0x5c]；`0x004B7F67 d9 59 5c` fstp [ecx+0x5c] ⇒ 对 m_fRotationAngle(+0x5c) 累加参数（#395 已定名该成员）。"
   },
   "0x004b81a0": {
    "name": "SetEffectSize",
@@ -74,11 +79,16 @@
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
-    "params": [],
+    "params": [
+     {
+      "type": "gbMatrix4 *",
+      "name": "pMatrix"
+     }
+    ],
     "varargs": false,
     "pending": false
    },
-   "name_note": " | 债清偿定谳20261121: debt_ready——真体洁净: 矩阵LoadIdentity+常量(60.0/48.0/44.0f) (probe23函数头验证+probe24就地反编译) | 债清偿20261121: probe24就地反编译体洁净→摘declaration_only恢复体发射; skip孪生同步摘除"
+   "name_note": " | 2026-12-20 ev_0403: 原体 56 8b742408 (push esi; mov esi,[esp+8]) 作为 gbMatrix4* + ret4 证明 1 个 gbMatrix4* 栈参数（旧 sig 缺参致 v1 泄漏为未初始化局部）| 债清偿定谳20261121: debt_ready——真体洁净: 矩阵LoadIdentity+常量(60.0/48.0/44.0f) (probe23函数头验证+probe24就地反编译) | 债清偿20261121: probe24就地反编译体洁净→摘declaration_only恢复体发射; skip孪生同步摘除"
   },
   "0x004b7d30": {
    "name": "LoadTexture",
