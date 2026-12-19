@@ -13807,6 +13807,20 @@
   "source": " | L-VAR 2026-11-11f exe 字节直读: 'Fail to create weapon model!' 字符串常量; ida 原 ? 系字符串池 Logger 误标家族(批E同族扫尾)",
   "type": "char[29]"
  },
+ "0x5d8e70": {
+  "evidence_level": "A",
+  "name": "g_szCBRoleStateCppPath",
+  "name_note": "PE .data 0x5D8E70 字节直读 38 字符 + NUL：D:\\Project\\PAL3\\Combat\\CBRoleState.cpp；CCBRoleState::Create 内 Logger::FormatException(..., file, line) 的 file 实参，push @0x4ee6dc/0x4ee719",
+  "source": "binary A: PE .data 0x5d8e70 字节直读 39B + CCBRoleState::Create 0x4ee540 push @0x4ee6dc/0x4ee719; Logger::FormatException @0x53cef0",
+  "type": "char[39]"
+ },
+ "0x5db6a0": {
+  "evidence_level": "A",
+  "name": "g_szCBStageCppPath",
+  "name_note": "PE .data 0x5DB6A0 字节直读 34 字符 + NUL：D:\\Project\\PAL3\\Combat\\CBStage.cpp；CCBStageScene::ResetSceneState 内 Logger::FormatException 的 file 实参，push @0x4fbad5/0x4fbba1/0x4fbbe8/0x4fbc6c/0x4fbcec/0x4fbd6c/0x4fbdec",
+  "source": "binary A: PE .data 0x5db6a0 字节直读 35B + CCBStageScene::ResetSceneState push @0x4fbad5 等 7 站; Logger::FormatException @0x53cef0",
+  "type": "char[35]"
+ },
  "0x5db678": {
   "evidence_level": "A",
   "name": "aNewFailedAtCre",
@@ -14945,6 +14959,13 @@
   "name": "aCouldnTOpenEff_0",
   "source": "[#735] #734 data.string order: symbol ?aCouldnTOpenEff_0@@3PADA size=38; unresolved refs=1",
   "type": "char[38]"
+ },
+ "0x005dbc54": {
+  "evidence_level": "A",
+  "name": "g_szCBStageEffectCppPath",
+  "name_note": "PE .data 0x5DBC54 字节直读 40 字符 + NUL：D:\\Project\\PAL3\\combat\\CBStageEffect.cpp；CCBStageEffect ctor/dtor 内 Logger::FormatException 的 file 实参，push @0x508e85/0x508f85",
+  "source": "binary A: PE .data 0x5dbc54 字节直读 41B + CCBStageEffect ctor 0x508e30/dtor 0x508f30 push @0x508e85/0x508f85; Logger::FormatException @0x53cef0",
+  "type": "char[41]"
  },
  "0x005dbc80": {
   "category": "data",

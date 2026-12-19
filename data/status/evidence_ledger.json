@@ -6413,5 +6413,23 @@
       "verdict": "resolved",
       "note": "删除122条 non-head literal_pool 条目后 main/fresh apply8 exit0，loop8 双绿"
     }
+  },
+  {
+    "id": "ev_0395",
+    "subject": "Logger::FormatException file globals (byte2 merge)",
+    "claim": "PE .data 0x5d8e70/0x5db6a0/0x5dbc54 为 NUL 结尾文件路径字符串，分别由 CCBRoleState::Create/CCBStageScene::ResetSceneState/CCBStageEffect ctor+dtor 以 push 立即数传给 Logger::FormatException 的 file 形参；补 globals 名 g_szCBRoleStateCppPath(39)/g_szCBStageCppPath(35)/g_szCBStageEffectCppPath(41)，消除 IDB-only file 与 __pal3_stale 名称泄漏。",
+    "evidence_refs": [
+      "PE .data 0x5d8e70 raw=39B D:\\\\Project\\\\PAL3\\\\Combat\\\\CBRoleState.cpp; xrefs 0x4ee6dc/0x4ee719 in CCBRoleState::Create 0x4ee540",
+      "PE .data 0x5db6a0 raw=35B D:\\\\Project\\\\PAL3\\\\Combat\\\\CBStage.cpp; xrefs 0x4fbad5/0x4fbba1/0x4fbbe8/0x4fbc6c/0x4fbcec/0x4fbd6c/0x4fbdec in CCBStageScene::ResetSceneState 0x4fba70",
+      "PE .data 0x5dbc54 raw=41B D:\\\\Project\\\\PAL3\\\\combat\\\\CBStageEffect.cpp; xrefs 0x508e85/0x508f85 in CCBStageEffect ctor 0x508e30/dtor 0x508f30"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-19",
+    "resolved": {
+      "date": "2026-12-19",
+      "verdict": "resolved",
+      "note": "byte2 merge 后 S2 3 个 C2065：CCBStageEffect file、CCBRoleState/_pal3_stale_5d8e70、CCBStageScene/_pal3_stale_5db6a0"
+    }
   }
 ]
