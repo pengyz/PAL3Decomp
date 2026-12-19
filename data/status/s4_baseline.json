@@ -21,9 +21,9 @@
   "symbols": 4170,
   "matched": 3683,
   "unmatched": 757,
-  "match_L1": 628,
+  "match_L1": 629,
   "match_L1_semantic": 28,
-  "partial": 2808,
+  "partial": 2807,
   "oob": 1,
   "compile_skip": 2,
   "oob_text_end": 0,
@@ -35,7 +35,7 @@
   "reloc_unresolved": 32739,
   "rsite_total": 40071,
   "rsite_unaligned": 38830,
-  "l1_bytes": 25092,
+  "l1_bytes": 25112,
   "l1_hidden_reloc_bytes": 3508,
   "l1_reloc_covered_bytes": 4964,
   "rsite_ok": 364,
@@ -9892,11 +9892,11 @@
   },
   {
    "file": "pal3/src/Effect/CEffSParticle.cpp",
-   "symbol": "?ForwardToCallee@CEffSParticle@@UAEHXZ",
-   "name": "CEffSParticle::ForwardToCallee(void)",
+   "symbol": "?ForwardToCallee@CEffSParticle@@UAEHP8CEffObj@@AEHH@ZHH@Z",
+   "name": "CEffSParticle::ForwardToCallee(int,int,int)",
    "va": "0x004c2850",
-   "status": "partial",
-   "match_pct": 25.0,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 20
   },
   {
@@ -32715,6 +32715,11 @@
    "CEffQuake::GetEditorTaskDescription(int)",
    5060192,
    64
+  ],
+  [
+   "CEffSParticle::ForwardToCallee(int,int,int)",
+   4991056,
+   20
   ],
   [
    "CEffSParticle::GetEditorTaskDescription(int)",

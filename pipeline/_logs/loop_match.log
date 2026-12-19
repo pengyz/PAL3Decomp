@@ -37,7 +37,7 @@ exe .text: base 0x400000 rva 0x1000 captured 1478656 bytes
   [ 34] pal3/src/Effect/CEffModel.cpp                 funcs= 17 matched= 15 L1= 4 partial=13
   [ 35] pal3/src/Effect/CEffQuad.cpp                  funcs= 16 matched= 13 L1= 3 partial=11
   [ 36] pal3/src/Effect/CEffQuake.cpp                 funcs=  5 matched=  4 L1= 2 partial= 2
-  [ 37] pal3/src/Effect/CEffSParticle.cpp             funcs= 14 matched= 13 L1= 2 partial=12
+  [ 37] pal3/src/Effect/CEffSParticle.cpp             funcs= 14 matched= 13 L1= 3 partial=11
   [ 38] pal3/src/Effect/CEffShock.cpp                 funcs= 19 matched= 16 L1= 4 partial=12
   [ 39] pal3/src/Effect/CEffect.cpp                   funcs=  8 matched=  7 L1= 3 partial= 4
   [ 40] pal3/src/Effect/CEffectSystem.cpp             funcs= 40 matched= 38 L1= 5 partial=33
@@ -249,14 +249,14 @@ exe .text: base 0x400000 rva 0x1000 captured 1478656 bytes
   [246] pal3/src/_virtual_stubs.cpp                   funcs=  0 matched=  0 L1= 0 partial= 0
   [247] pal3/src/free_functions.cpp                   funcs=247 matched=  1 L1= 0 partial= 1
   [248] pal3/src/globals.cpp                          funcs= 19 matched=  6 L1= 6 partial= 0
-matched 3683/4170 symbols | L1 628 | partial 2808 | oob 1 (text_end 0 / file_end 1) | unmatched 757 | compile-skip 2 | unresolved-synth 246
-L1 rate over matched: 628/3436 = 18.3%
-[metric] L1 字节 25092 | 重定位覆盖字节 4964 (19.8%) | 被跳过且双侧不同的隐藏差异字节 3508 (14.0% 的 L1 字节 / 70.7% 的重定位字节)
+matched 3683/4170 symbols | L1 629 | partial 2807 | oob 1 (text_end 0 / file_end 1) | unmatched 757 | compile-skip 2 | unresolved-synth 246
+L1 rate over matched: 629/3436 = 18.3%
+[metric] L1 字节 25112 | 重定位覆盖字节 4964 (19.8%) | 被跳过且双侧不同的隐藏差异字节 3508 (14.0% 的 L1 字节 / 70.7% 的重定位字节)
 [metric] 重定位站点值核对：total=40071 ok=7332 mismatch=0 unresolved=32739
 [metric] 重定位目标核对（符号法）：total=40071 ok=364 mismatch=0 unresolved=42 unaligned=38830
-[#772] match_objs LRU 删除 6c0c9bc478ba2b13
-[#772] match objs kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/743843db4f6f237a/manifest.json (246 units)
-L1 rate over matched: 628/3436 = 18.3%
+[#772] match_objs LRU 删除 e7503b7f8330a37d
+[#772] match objs kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/6d202fa3e69b65b4/manifest.json (246 units)
+L1 rate over matched: 629/3436 = 18.3%
 carrier inventory: expected=204 paired=173 unpaired=31
 carrier suspect L1 (deleting 无槽证据——标准形 P0-1 静态锚定缺失): 9
   suspect: ??_GEffCallBackNode@@UAEPAXI@Z EffCallBackNode::`scalar deleting de @0x004c34b0
@@ -281,13 +281,12 @@ carrier suspect L1 (deleting 无槽证据——标准形 P0-1 静态锚定缺失
   carrier unpaired: ??_GGRPinput@@UAEPAXI@Z
 report -> /home/peng/workspace/PAL3Decomp/data/status/s4_baseline.json
 registry -> /home/peng/workspace/PAL3Decomp/data/status/pal3_registry.jsonl
-diff detail -> /home/peng/workspace/PAL3Decomp/data/status/s4_diff_detail.json (2802 partial rows in 229 units)
-[LayoutDiff] layout=72 array=8 stack=183 const=805 non_layout=1734 (items=2802)
+diff detail -> /home/peng/workspace/PAL3Decomp/data/status/s4_diff_detail.json (2801 partial rows in 229 units)
+[LayoutDiff] layout=72 array=8 stack=182 const=805 non_layout=1734 (items=2801)
 [AsmDiff] unit=pal3/src/Misc/PtrArray.cpp same=0 reloc_only=1 diff=23 missing=3
 [AsmDiff] 口径：V5 指令序列（含 reloc 归一），来源 /tmp/asmgen/PtrArray.asm；与 L1 同批次才可比
 
-[L1 ratchet] previous 628 -> current 628
-[L1 ratchet] semantic: previous 28 -> current 28 (L1+sem: 656 -> 656)
-[L1 ratchet] population: previous matched=3682/4168 -> current matched=3683/4170
+[L1 ratchet] previous 628 -> current 629
+[L1 ratchet] semantic: previous 28 -> current 28 (L1+sem: 656 -> 657)
+[L1 ratchet] population: previous matched=3683/4170 -> current matched=3683/4170
 [L1 ratchet] coverage: previous carrier.paired=173 -> current 173
-[L1 ratchet] ⚠️ 可比总体**已变化** ⇒ 两次 L1 不可直接比较；若确认可接受，用 `cli.py match --rebaseline "<理由>"` 显式重新对齐
