@@ -16480,5 +16480,109 @@
   "name_source": "fresh-IDB parity / byte2 batch evidence ev_0374",
   "evidence_level": "A",
   "source": "binary A: PE .data 0x005dba30; pushes at 0x504e9c/0x504f9c/0x506144; Logger::FormatException @0x53cef0 (ev_0375)"
+ },
+ "0x005d5500": {
+  "name": "aParticle",
+  "type": "char[9]",
+  "category": "string_literal",
+  "evidence_level": "A",
+  "name_note": "PE .data 0x005D5500 字节为 \"particle\\0\" (char[9])；CEffMgr::InitEffClass 0x004cded0 调用效果注册函数前 push 该地址作参数（objdump 0x004cded0-0x004cdfc4）；ev_0417",
+  "source": "ev_0417: batch link-fixes 2026-12-20；原 decomp 全局名（pSrc/aAction/pName/nGroup）无注解，InitEffClass 体发射后 C2065/C2228；按字符串字面量补 globals 注解（A 级 PE 字节+push 站点）"
+ },
+ "0x005d54f0": {
+  "name": "aAction",
+  "type": "char[7]",
+  "category": "string_literal",
+  "evidence_level": "A",
+  "name_note": "PE .data 0x005D54F0 字节为 \"action\\0\" (char[7])；CEffMgr::InitEffClass 0x004cded0 调用效果注册函数前 push 该地址作参数（objdump 0x004cded0-0x004cdfc4）；ev_0417",
+  "source": "ev_0417: batch link-fixes 2026-12-20；原 decomp 全局名（pSrc/aAction/pName/nGroup）无注解，InitEffClass 体发射后 C2065/C2228；按字符串字面量补 globals 注解（A 级 PE 字节+push 站点）"
+ },
+ "0x005d54e8": {
+  "name": "aCamera",
+  "type": "char[7]",
+  "category": "string_literal",
+  "evidence_level": "A",
+  "name_note": "PE .data 0x005D54E8 字节为 \"camera\\0\" (char[7])；CEffMgr::InitEffClass 0x004cded0 调用效果注册函数前 push 该地址作参数（objdump 0x004cded0-0x004cdfc4）；ev_0417",
+  "source": "ev_0417: batch link-fixes 2026-12-20；原 decomp 全局名（pSrc/aAction/pName/nGroup）无注解，InitEffClass 体发射后 C2065/C2228；按字符串字面量补 globals 注解（A 级 PE 字节+push 站点）"
+ },
+ "0x005d54e0": {
+  "name": "aTime",
+  "type": "char[5]",
+  "category": "string_literal",
+  "evidence_level": "A",
+  "name_note": "PE .data 0x005D54E0 字节为 \"time\\0\" (char[5])；CEffMgr::InitEffClass 0x004cded0 调用效果注册函数前 push 该地址作参数（objdump 0x004cded0-0x004cdfc4）；ev_0417",
+  "source": "ev_0417: batch link-fixes 2026-12-20；原 decomp 全局名（pSrc/aAction/pName/nGroup）无注解，InitEffClass 体发射后 C2065/C2228；按字符串字面量补 globals 注解（A 级 PE 字节+push 站点）"
+ },
+ "0x005d54d4": {
+  "name": "aCylinder",
+  "type": "char[9]",
+  "category": "string_literal",
+  "evidence_level": "A",
+  "name_note": "PE .data 0x005D54D4 字节为 \"cylinder\\0\" (char[9])；CEffMgr::InitEffClass 0x004cded0 调用效果注册函数前 push 该地址作参数（objdump 0x004cded0-0x004cdfc4）；ev_0417",
+  "source": "ev_0417: batch link-fixes 2026-12-20；原 decomp 全局名（pSrc/aAction/pName/nGroup）无注解，InitEffClass 体发射后 C2065/C2228；按字符串字面量补 globals 注解（A 级 PE 字节+push 站点）"
+ },
+ "0x005d54cc": {
+  "name": "aModel",
+  "type": "char[6]",
+  "category": "string_literal",
+  "evidence_level": "A",
+  "name_note": "PE .data 0x005D54CC 字节为 \"model\\0\" (char[6])；CEffMgr::InitEffClass 0x004cded0 调用效果注册函数前 push 该地址作参数（objdump 0x004cded0-0x004cdfc4）；ev_0417",
+  "source": "ev_0417: batch link-fixes 2026-12-20；原 decomp 全局名（pSrc/aAction/pName/nGroup）无注解，InitEffClass 体发射后 C2065/C2228；按字符串字面量补 globals 注解（A 级 PE 字节+push 站点）"
+ },
+ "0x005d54c0": {
+  "name": "aCallback",
+  "type": "char[9]",
+  "category": "string_literal",
+  "evidence_level": "A",
+  "name_note": "PE .data 0x005D54C0 字节为 \"callback\\0\" (char[9])；CEffMgr::InitEffClass 0x004cded0 调用效果注册函数前 push 该地址作参数（objdump 0x004cded0-0x004cdfc4）；ev_0417",
+  "source": "ev_0417: batch link-fixes 2026-12-20；原 decomp 全局名（pSrc/aAction/pName/nGroup）无注解，InitEffClass 体发射后 C2065/C2228；按字符串字面量补 globals 注解（A 级 PE 字节+push 站点）"
+ },
+ "0x005d54b8": {
+  "name": "aGrid",
+  "type": "char[5]",
+  "category": "string_literal",
+  "evidence_level": "A",
+  "name_note": "PE .data 0x005D54B8 字节为 \"grid\\0\" (char[5])；CEffMgr::InitEffClass 0x004cded0 调用效果注册函数前 push 该地址作参数（objdump 0x004cded0-0x004cdfc4）；ev_0417",
+  "source": "ev_0417: batch link-fixes 2026-12-20；原 decomp 全局名（pSrc/aAction/pName/nGroup）无注解，InitEffClass 体发射后 C2065/C2228；按字符串字面量补 globals 注解（A 级 PE 字节+push 站点）"
+ },
+ "0x005d54ac": {
+  "name": "aExplosive",
+  "type": "char[10]",
+  "category": "string_literal",
+  "evidence_level": "A",
+  "name_note": "PE .data 0x005D54AC 字节为 \"explosive\\0\" (char[10])；CEffMgr::InitEffClass 0x004cded0 调用效果注册函数前 push 该地址作参数（objdump 0x004cded0-0x004cdfc4）；ev_0417",
+  "source": "ev_0417: batch link-fixes 2026-12-20；原 decomp 全局名（pSrc/aAction/pName/nGroup）无注解，InitEffClass 体发射后 C2065/C2228；按字符串字面量补 globals 注解（A 级 PE 字节+push 站点）"
+ },
+ "0x005d54a4": {
+  "name": "aMeteor",
+  "type": "char[7]",
+  "category": "string_literal",
+  "evidence_level": "A",
+  "name_note": "PE .data 0x005D54A4 字节为 \"meteor\\0\" (char[7])；CEffMgr::InitEffClass 0x004cded0 调用效果注册函数前 push 该地址作参数（objdump 0x004cded0-0x004cdfc4）；ev_0417",
+  "source": "ev_0417: batch link-fixes 2026-12-20；原 decomp 全局名（pSrc/aAction/pName/nGroup）无注解，InitEffClass 体发射后 C2065/C2228；按字符串字面量补 globals 注解（A 级 PE 字节+push 站点）"
+ },
+ "0x005d549c": {
+  "name": "aAudio",
+  "type": "char[6]",
+  "category": "string_literal",
+  "evidence_level": "A",
+  "name_note": "PE .data 0x005D549C 字节为 \"audio\\0\" (char[6])；CEffMgr::InitEffClass 0x004cded0 调用效果注册函数前 push 该地址作参数（objdump 0x004cded0-0x004cdfc4）；ev_0417",
+  "source": "ev_0417: batch link-fixes 2026-12-20；原 decomp 全局名（pSrc/aAction/pName/nGroup）无注解，InitEffClass 体发射后 C2065/C2228；按字符串字面量补 globals 注解（A 级 PE 字节+push 站点）"
+ },
+ "0x005d5494": {
+  "name": "aShock",
+  "type": "char[6]",
+  "category": "string_literal",
+  "evidence_level": "A",
+  "name_note": "PE .data 0x005D5494 字节为 \"shock\\0\" (char[6])；CEffMgr::InitEffClass 0x004cded0 调用效果注册函数前 push 该地址作参数（objdump 0x004cded0-0x004cdfc4）；ev_0417",
+  "source": "ev_0417: batch link-fixes 2026-12-20；原 decomp 全局名（pSrc/aAction/pName/nGroup）无注解，InitEffClass 体发射后 C2065/C2228；按字符串字面量补 globals 注解（A 级 PE 字节+push 站点）"
+ },
+ "0x005d548c": {
+  "name": "aBink",
+  "type": "char[5]",
+  "category": "string_literal",
+  "evidence_level": "A",
+  "name_note": "PE .data 0x005D548C 字节为 \"bink\\0\" (char[5])；CEffMgr::InitEffClass 0x004cded0 调用效果注册函数前 push 该地址作参数（objdump 0x004cded0-0x004cdfc4）；ev_0417",
+  "source": "ev_0417: batch link-fixes 2026-12-20；原 decomp 全局名（pSrc/aAction/pName/nGroup）无注解，InitEffClass 体发射后 C2065/C2228；按字符串字面量补 globals 注解（A 级 PE 字节+push 站点）"
  }
 }
