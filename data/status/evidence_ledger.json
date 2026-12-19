@@ -5695,9 +5695,13 @@
       "binary objdump 0x503fa0 call 0x41be80; mov [esi],0x56fd78"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "??0RoleCamera@@QAE@XZ 已由 0x504e70 去假 ctor + 迁 CCCTData::Save 消除（loop2 link declared_undefined 6→3，S2 248/248, L1 625）；深层 CCBStageCam base/ctor 0x503fa0/Camera 归属债另行跟踪"
+    }
   },
   {
     "id": "ev_0343",
@@ -6546,5 +6550,300 @@
       "verdict": "resolved",
       "note": "loop /tmp/linkfix_loop1.log: S2 247/247 errors0 L1 623 link buckets 6, both declared_undefined symbols gone"
     }
+  },
+  {
+    "id": "ev_0402",
+    "subject": "ScreenEffectNode::AddRotationAngle",
+    "claim": "0x004b7f60 13B 原二进制读栈参数: d9 44 24 04 fld [esp+4]; d8 41 5c fadd [ecx+0x5c]; d9 59 5c fstp [ecx+0x5c]; c2 04 00 ret4 ⇒ 该函数有 1 个 float 栈参数；当前 sig_model void() 缺参（源码/decomp 的 v1 是泄漏参数），应补 params [{type:float,name:fAngle}]（void 返回不变）。",
+    "evidence_refs": [
+      "asm/pal3/decomp/ScreenEffectNode_AddRotationAnglevoid_004b7f60.json",
+      "pal3/src/Misc/ScreenEffectNode.cpp:170",
+      "data/status/s4_diff_detail.json 0x004b7f60",
+      "data/annotations/structs/ScreenEffectNode.json 0x004b7f60"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "commit 9c6709f6c; L1 625->628; loop /tmp/byte_match_loop2.log; S2 247/247 errors 0; ScreenEffectNode.cpp L1 2->4; match_L1 100% verified in full loop"
+    }
+  },
+  {
+    "id": "ev_0403",
+    "subject": "ScreenEffectNode::SetEffectSize",
+    "claim": "0x004b81a0 35B 原二进制读栈参数: 56 8b 74 24 08 (push esi; mov esi,[esp+8]) 作为 gbMatrix4*; c2 04 00 ret4 ⇒ 该函数有 1 个 gbMatrix4* 栈参数；当前 sig_model void() 缺参（源码/decomp 的 v1 是泄漏参数），应补 params [{type:gbMatrix4 *,name:pMatrix}]（void 返回不变）。",
+    "evidence_refs": [
+      "asm/pal3/decomp/ScreenEffectNode_SetEffectSizevoid_004b81a0.json",
+      "pal3/src/Misc/ScreenEffectNode.cpp:264",
+      "data/status/s4_diff_detail.json 0x004b81a0",
+      "data/annotations/structs/ScreenEffectNode.json 0x004b81a0"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "commit 9c6709f6c; L1 625->628; loop /tmp/byte_match_loop2.log; S2 247/247 errors 0; ScreenEffectNode.cpp L1 2->4; match_L1 100% verified in full loop"
+    }
+  },
+  {
+    "id": "ev_0404",
+    "subject": "PAL3VisNode::ResetBoundingBox",
+    "claim": "0x004b7030 28B 原二进制读栈参数: 56 8b 74 24 08 (push esi; mov esi,[esp+8]) 作为 gbMatrix4*; c2 04 00 ret4 ⇒ 该函数有 1 个 gbMatrix4* 栈参数；当前 sig_model void() 缺参（源码/decomp 的 v1 是泄漏参数），应补 params [{type:gbMatrix4 *,name:pMatrix}]（void 返回不变）。",
+    "evidence_refs": [
+      "asm/pal3/decomp/PAL3VisNode_ResetBoundingBoxvoid_004b7030.json",
+      "pal3/src/Misc/PAL3VisNode.cpp:32",
+      "data/status/s4_diff_detail.json 0x004b7030",
+      "data/annotations/structs/PAL3VisNode.json 0x004b7030"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "commit 9c6709f6c; L1 625->628; loop /tmp/byte_match_loop2.log; S2 247/247 errors 0; PAL3VisNode.cpp L1 2->3; match_L1 100% verified in full loop"
+    }
+  },
+  {
+    "id": "ev_0405",
+    "subject": "0x504E70_CCCTData_Save",
+    "claim": "0x00504E70 is CCCTData::Save (bool, thiscall, no params), NOT a CCBStageCam ctor: disasm opens basedata\\cbdata\\flexcam.dat (wb), fills 2000 tagCCT records at this+0xb0 stride0xcc with 50.0, fwrites this 0x639C0 + this+0x639C0 0x7D0 + this+0x64190 0x4E20, returns al=1; offsets match CCCTData m_Pool[2000]/m_bPoolInUse/m_nCCTIndex and caller in UpdateEditorState passes CCBCamControl buffer. The bogus CCBStageCam() ctor definition caused implicit RoleCamera() link symbol.",
+    "evidence_refs": [
+      "objdump 0x00504e70-0x00504f3a",
+      "asm/pal3/decomp/CCBStageCam_CCBStageCamvoid_00504e70.json",
+      "asm/pal3/decomp/CCBStageCam_UpdateEditorStatevoid_004e6020.json (call site case 1047, Buffer typed CCBStageCam* but also cast CCBCamControl*)",
+      "data/annotations/structs/CCCTData.json known_members m_Pool@0/m_bPoolInUse@0x639c0/m_nCCTIndex@0x64190",
+      "data/pdb/pdb_export.json CCCTData::Save bool no params size410 RVA (PAL3A reference only)"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "已迁移：CCBStageCam.json 删除 0x00504e70 假 ctor 条目，CCCTData.json 增加 Save（bool thiscall 无参）方法条目；loop2 输出 S2 248/248、L1 625、link buckets 5（declared_undefined 3，??0RoleCamera 消失）；ev_0405 的体/偏移/调用点证据成立"
+    }
+  },
+  {
+    "id": "ev_0406",
+    "subject": "PalScript timer family delta param",
+    "claim": "PalScriptWaitTimer::UpdateIdleTimer 0x4382a0 / PalScriptProgressTimer::UpdateWaitTimer 0x438110 / PalScriptAnimTimer::AccumulateTime 0x438e30 / PalScriptFadeInTimer::UpdateFadeIn 0x438640 / PalScriptFadeOutTimer::UpdateFadeOut 0x438540 all take one float delta stack arg: each starts with d9 44 24 04 (flds [esp+4]), ends c2 04 00 (ret 4); annotations had []/[int,int].",
+    "evidence_refs": [
+      "original/PAL3.exe 0x004382a0 flds [esp+4]..ret 4",
+      "original/PAL3.exe 0x00438110 flds [esp+4]..ret 4",
+      "original/PAL3.exe 0x00438e30 flds [esp+4]..ret 4",
+      "original/PAL3.exe 0x00438640 d9 44 24 04..c2 04 00",
+      "original/PAL3.exe 0x00438540 d9 44 24 04..c2 04 00"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "fixed in semantic-fixes worktree loop 247/247 errors0 L1 625 (/tmp/semantic_loop_final2.log)"
+    }
+  },
+  {
+    "id": "ev_0407",
+    "subject": "CEffSParticle::UpdateDelta delta param",
+    "claim": "CEffSParticle::UpdateDelta 0x4c2600 takes one float stack arg: bytes d9 44 24 04 (flds [esp+4]) d8 61 04 (fsubs [ecx+4]) 8b 44 24 04 89 41 04 d9 59 08 c2 04 00 (ret 4); annotation had params [].",
+    "evidence_refs": [
+      "original/PAL3.exe 0x004c2600 d9 44 24 04 d8 61 04 8b 44 24 04 89 41 04 d9 59 08 c2 04 00"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "fixed in semantic-fixes worktree loop 247/247 errors0 L1 625 (/tmp/semantic_loop_final2.log)"
+    }
+  },
+  {
+    "id": "ev_0408",
+    "subject": "Actor::DoSceneTransition signature",
+    "claim": "Actor::DoSceneTransition 0x537a90 actually returns int (1 success / 0 failure) and takes a single int save index (sprintf format save\\pal%02d.arc): epilogue at 0x5381bb mov eax,1..ret 4; only stack arg is [esp+4] read into LODWORD(pData); annotation had FILE* return, params double pData + int nVal.",
+    "evidence_refs": [
+      "original/PAL3.exe 0x005381bb b8 01 00 00 00 ... c2 04 00",
+      "asm/pal3/decomp/Actor_DoSceneTransitiondouble_int_00537a90.json line99 sprintf(save\\pal%02d.arc,LODWORD(pData))"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "fixed in semantic-fixes worktree loop 247/247 errors0 L1 625 (/tmp/semantic_loop_final2.log)"
+    }
+  },
+  {
+    "id": "ev_0409",
+    "subject": "CEffSParticle::UpdateDelta v2 local type",
+    "claim": "CEffSParticle::UpdateDelta 0x4c2600 local v2 is float delta (not CEffMgr*): machine bytes d8 61 04 fsubs [ecx+4] produce float difference and d9 59 08 fstps [ecx+8] store v2 as float; decomp with float fDelta parameter shows v2=fDelta-*(float*)&m_pEM then *(float*)&m_bIdle=v2. Old lvars v2=CEffMgr* caused C2440 float/CEffMgr* in generated code after ev_0407 sig fix.",
+    "evidence_refs": [
+      "original/PAL3.exe 0x004c2600 d9 44 24 04 d8 61 04 8b 44 24 04 89 41 04 d9 59 08 c2 04 00",
+      "asm/pal3/decomp/CEffSParticle_UpdateDeltafloat_004c2600.json v2=fDelta-*(float*)&this->m_pEM"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "fixed in semantic-fixes worktree loop 247/247 errors0 L1 625 (/tmp/semantic_loop_final2.log)"
+    }
+  },
+  {
+    "id": "ev_0410",
+    "subject": "CEffSParticle::ForwardToCallee",
+    "claim": "0x004c2850 20B 原二进制有 3 个栈参数且 ret0xc（8b542408 8b44240c 50 8d4c0af4 ff542408 c20c00）：[esp+4]=int(__thiscall *)(char*,int) 函数指针、[esp+8]=this 偏移、[esp+C]=实参；annotation params [] 错误。按 stage4_substitution 的成员指针改写 A 级先例（同函数 0x4C2850 注释即证），sig_model 应补 3 参 pfn/nOffset/nArg；设备无关调用形为 lea ecx,[edx+ecx-0xc]; push nArg; call [pfn]; ret 0xc。",
+    "evidence_refs": [
+      "original/PAL3.exe 0x004c2850 8b5424088b44240c508d4c0af4ff542408c20c00",
+      "asm/pal3/decomp/CEffSParticle_ForwardToCalleevoid_004c2850.json",
+      "pal3/src/Effect/CEffSParticle.cpp:29-35",
+      "data/annotations/structs/CEffSParticle.json 0x004c2850",
+      "data/status/s4_diff_detail.json 0x004c2850"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-20",
+    "resolved": null
+  },
+  {
+    "id": "ev_0411",
+    "subject": "UI3DModelNode::AddRotationAngle",
+    "claim": "0x004b7b60 原二进制 fld [esp+4] 证明有 1 个 float 栈参数（d9442404 d84160 ... c20400；size55）；annotation params [] 缺参。但当前生成源码经 stage5_fixup._fix_c2440_scalar_from_ptr 误插入 (double)(unsigned long) 转换导致额外 __ftol/栈帧（s4 true_compiled_len77 vs size55，n_diff47），单改 annotation 不能修正字节；记录 open，待 codegen 误判修复后再补参。",
+    "evidence_refs": [
+      "original/PAL3.exe 0x004b7b60 d9442404d84160d81524a65600d95160...",
+      "asm/pal3/decomp/UI3DModelNode_AddRotationAnglevoid_004b7b60.json",
+      "pal3/src/Misc/UI3DModelNode.cpp:333-349",
+      "data/status/s4_diff_detail.json 0x004b7b60",
+      "pipeline/gen/stages/stage5_fixup.py:5015-5043"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-20",
+    "resolved": null
+  },
+  {
+    "id": "ev_0412",
+    "subject": "stage5_fixup _fix_c2440_scalar_from_ptr false positive",
+    "claim": "pipeline/gen/stages/stage5_fixup.py:5015-5043 的 pointerish 判定把含 '->' 或 '(*' 的纯浮点算术 RHS 误当成指针表达式，给 scalar 变量赋值加 (scalar)(unsigned long)(rhs)；在 UI3DModelNode::AddRotationAngle 0x4b7b60 和 CEffSParticle::UpdateDelta 0x4c2600 生成源码中产生额外 (double)(unsigned long) 与 __ftol/栈帧（s4 true_len 77 vs size55 / 49 vs20）。属 codegen 层误判，非 annotation 可修；可用 PAL3_DISABLE_441_BITCAST=1 关闭验证，但本批不改 codegen。",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py:5015-5043",
+      "pal3/src/Misc/UI3DModelNode.cpp:335",
+      "pal3/src/Effect/CEffSParticle.cpp:23",
+      "data/status/s4_diff_detail.json 0x004b7b60,0x004c2600"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-20",
+    "resolved": null
+  },
+  {
+    "id": "ev_0413",
+    "subject": "CRT _NtCurrentTeb SEH prologue",
+    "claim": "Original CEffGrid::Create (0x004c98f0) uses inline FS:[0] SEH prologue (mov eax, fs:0x0 / mov fs:0x0, esp), not a call to NtCurrentTeb; generated source should use inline pal3_GetExceptionList helper.",
+    "evidence_refs": [
+      "original/PAL3.exe:0x004c98f0",
+      "pipeline/gen/stages/stage3_cleanup.py:1843",
+      "include/pal3/ida_defs.h:228"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "Verified in arch-rawidb loop 2026-12-20: S2 246/246 errors 0 L1 623; link crt_boundary 2->0; log /tmp/arch_crt_loop.log"
+    }
+  },
+  {
+    "id": "ev_0414",
+    "subject": "CRT __TI1?AV_Exception@@ throw carrier",
+    "claim": "Original throw sites push __TI1?AV_Exception@@ and call __CxxThrowException@8 (e.g. +0x273/+0x27b); VC6 class _Exception{char buf[1024]} plus real throw generates matching ??_R0/__CT/__CTA1/__TI1 symbols with one 1024-byte copy; replacing qmemcpy + _CxxThrowException with throw *(_Exception*)FormatException removes unresolved _TI1_AV_Exception__.",
+    "evidence_refs": [
+      "pipeline/ida/probe_real_scenemgr_out.txt:30",
+      "pipeline/ida/probe_real_scenemgr_out.txt:33",
+      "pipeline/ida/probe_real_scenemgr_out.txt:37",
+      "pipeline/gen/stages/stage3_cleanup.py:1924",
+      "include/pal3/ida_defs.h:183"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "Verified in arch-rawidb loop 2026-12-20: S2 246/246 errors 0 L1 623; link crt_boundary 2->0; log /tmp/arch_crt_loop.log"
+    }
+  },
+  {
+    "id": "ev_0415",
+    "subject": "CEffMgr::RunEffGroup_0x004ceda0",
+    "claim": "0x004ceda0 CEffMgr::RunEffGroup 真实 ABI 为 thiscall + 3 个栈参数（char *pName, int nVal, char *pDesc）：函数尾 ret 0xc（12 字节栈参数），所有调用点（0x4cded0.. InitEffClass 链及 0x4cdac0）压栈 3 个参数（push 0; push 0; push string; mov ecx,esi; call 0x4ceda0）；体内只用第1个参数 strcpy 到组+0x1c、第3个参数可选 strcpy 到组+0x3a（空则 0xc10d38），第2参未读。原注解 5 参数来自 PDB PAL3A 5参数符号/错误 mangle，导致 Hex-Rays call analysis failed@0x4cdefc -> InitEffClass decompile None；应改 sig_model 3 参数。",
+    "evidence_refs": [
+      "objdump 0x4ceda0-0x4ceeb3: ret 0xc; [esp+0x20]/[esp+0x28] string reads",
+      "objdump 0x4cded0-0x4cdfc4 calls: push 0,push 0,push string; call 0x4ceda0",
+      "idapro decompile_func failure: errea=0x4cdefc desc=call analysis failed; RunEffGroup annotation 5 params",
+      "data/pdb/pdb_export.json PAL3A RunEffGroup(int,float,float,float,unsigned long) reference only"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-20",
+    "resolved": null
+  },
+  {
+    "id": "ev_0416",
+    "subject": "emit_headers vtable slot thiscall fnptr param rewrite",
+    "claim": "pipeline/gen/stages/emit_headers.py vtable 槽声明路径(set lines around 3938-3949)此前未调用 rewrite_thiscall_fnptr_param，导致 virtual 方法参数保留 'int (__thiscall *)(char *, int)'（VC6 C4234），而 cpp 定义经 stage4 改成 'int (CEffSParticle::*)(int)' → C2511；补上与 method loop 相同的成员指针归一后头声明与定义一致，S2 恢复 247/247。该改写只对含 __thiscall 的方法参数生效（当前仅 CEffSParticle::ForwardToCallee）。",
+    "evidence_refs": [
+      "pipeline/gen/stages/emit_headers.py:3938-3949",
+      "pipeline/gen/sig_resolve.py:97-130",
+      "data/annotations/structs/CEffSParticle.json 0x004c2850",
+      "pal3/src/Effect/CEffSParticle.h:37",
+      "pal3/src/Effect/CEffSParticle.cpp:29-33",
+      "data/status/probe_census.json (loop3 C2511 CEffSParticle.cpp)"
+    ],
+    "authority": "B",
+    "status": "open",
+    "created": "2026-12-20",
+    "resolved": null
+  },
+  {
+    "id": "ev_0417",
+    "subject": "InitEffClass_effect_string_globals",
+    "claim": "CEffMgr::InitEffClass 0x4cded0 的 15 个效果注册调用把 .data 字符串地址（particle/quad/action/camera/time/...）作 char* 参数传递；其中 13 个字符串字面量缺 globals 注解，原 decomp 全局名 pSrc/aAction/pName/nGroup 为 IDB 残留，导致体发射 C2065/C2228。CEffgbParticle::CreateInstance 0x4ceb60 / CEffModel::CreateInstance 0x4cec80 的 pSrc/pParam 实为 const char*（body strcpy casts 铁证），原类指针类型错误。",
+    "evidence_refs": [
+      "objdump 0x004cded0-0x004cdfc4: pushes 0x005d55xx string addrs",
+      "PE .data 0x005d5484..0x005d5500 byte strings",
+      "asm/pal3/decomp/CEffgbParticle_CreateInstanceCEffgbParticle_int_CEffgbParticle_004ceb60.json: strcpy((const char*)pSrc)/(const char*)pParam",
+      "asm/pal3/decomp/CEffModel_CreateInstanceCEffModel_int_CEffModel_004cec80.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-20",
+    "resolved": null
+  },
+  {
+    "id": "ev_0418",
+    "subject": "emit_headers 槽签名前向声明排除调用约定关键字",
+    "claim": "emit_headers.py 槽签名类型前向声明扫描的 _builtin_t 漏了调用约定关键字：vtable 槽签名含 'int (__thiscall *)(char *, int)' 时正则抓到 __thiscall 并生成非法的 class __thiscall; 前置声明 → CEffSParticle.h 及 12 个包含头 C4234×13（loop4 probe 回归，S1 fail 13）；将 __thiscall/__cdecl/__stdcall/__fastcall 加入 _builtin_t 后该前向声明消失，槽声明为 int (CEffSParticle::*pFn)(int) 正常。",
+    "evidence_refs": [
+      "pipeline/gen/stages/emit_headers.py:3733-3736",
+      "pal3/src/Effect/CEffSParticle.h:4",
+      "data/status/probe_census.json (loop4 S1 C4234 x13)",
+      "data/annotations/structs/CEffSParticle.json 0x004c2850",
+      "pipeline/_logs/loop4.log (regression_detection)"
+    ],
+    "authority": "B",
+    "status": "open",
+    "created": "2026-12-20",
+    "resolved": null
   }
 ]

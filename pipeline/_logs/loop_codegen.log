@@ -65,17 +65,17 @@ Generated 245 .cpp files (3675 functions) in /home/peng/workspace/PAL3Decomp/pal
   UI/: 16 files
 [recover_extern_decls] 回收 5 条裸函数声明
 [varargs] free_functions.h 行级补 ... 1 条
-S2 cpp: 247/247 ok | own-fail 0 | imported-only 0  (100s)
+S2 cpp: 247/247 ok | own-fail 0 | imported-only 0  (94s)
 Top root-cause headers (files blocked):
 report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
-[#772] match_objs LRU 删除 4b7765602e1b4d3a
-[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/bd35d2a0d3ace66a/manifest.json (247 units)
+[#772] match_objs LRU 删除 1595f42382efaf5d
+[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/04748f43d303fdc7/manifest.json (247 units)
 ================================================================================
 编译回归检测报告
 ================================================================================
-基线: 20261220_001157
-基线时间: 2026-12-20T00:11:57.759555
-检测时间: 2026-12-20T00:28:06.585061
+基线: 20261220_021759
+基线时间: 2026-12-20T02:17:59.447918
+检测时间: 2026-12-20T02:35:37.864290
 
 📊 摘要:
   总文件数: 1008
@@ -86,7 +86,7 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
   持续失败: 21
 
 ✅ 未检测到回归。
-✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261220_002806.json
+✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261220_023537.json
    总文件数: 1008
    成功: 987
    失败: 21
@@ -95,9 +95,9 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
 
 [Baseline] refreshing latest baseline...
   Fingerprinting probe census...
-  Snapshot saved: 20261220_002806
+  Snapshot saved: 20261220_023537
     S2 247/247, errors=0, pass=247/247
-  Pruned old snapshot: 20261217_225614
+  Pruned old snapshot: 20261218_142539
 
 [codegen-invariant] OK（无新增不变量破坏）
 Compile Regression Report

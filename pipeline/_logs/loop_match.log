@@ -111,7 +111,7 @@ exe .text: base 0x400000 rva 0x1000 captured 1478656 bytes
   [108] pal3/src/Misc/OpenBaseFile.cpp                funcs=  3 matched=  2 L1= 0 partial= 2
   [109] pal3/src/Misc/OpenNULLFile.cpp                funcs=  2 matched=  1 L1= 0 partial= 1
   [110] pal3/src/Misc/OpenSceneFile.cpp               funcs=  3 matched=  2 L1= 0 partial= 2
-  [111] pal3/src/Misc/PAL3VisNode.cpp                 funcs=  6 matched=  5 L1= 2 partial= 3
+  [111] pal3/src/Misc/PAL3VisNode.cpp                 funcs=  6 matched=  5 L1= 3 partial= 2
   [112] pal3/src/Misc/PalScriptAnimTimer.cpp          funcs=  5 matched=  4 L1= 1 partial= 3
   [113] pal3/src/Misc/PalScriptBlendTimer.cpp         funcs=  5 matched=  4 L1= 1 partial= 3
   [114] pal3/src/Misc/PalScriptFadeInTimer.cpp        funcs=  3 matched=  2 L1= 1 partial= 1
@@ -141,7 +141,7 @@ exe .text: base 0x400000 rva 0x1000 captured 1478656 bytes
   [138] pal3/src/Misc/SceneObjParam.cpp               funcs=  4 matched=  3 L1= 0 partial= 4
   [139] pal3/src/Misc/SceneProp.cpp                   funcs=  3 matched=  2 L1= 0 partial= 2
   [140] pal3/src/Misc/SceneVisNode.cpp                funcs=  2 matched=  1 L1= 1 partial= 0
-  [141] pal3/src/Misc/ScreenEffectNode.cpp            funcs= 13 matched= 10 L1= 2 partial= 8
+  [141] pal3/src/Misc/ScreenEffectNode.cpp            funcs= 13 matched= 10 L1= 4 partial= 6
   [142] pal3/src/Misc/ScreenEffectRingNode.cpp        funcs= 17 matched= 13 L1= 3 partial=10
   [143] pal3/src/Misc/ScriptPoolPage.cpp              funcs=  2 matched=  1 L1= 0 partial= 1
   [144] pal3/src/Misc/ScriptVM.cpp                    funcs= 12 matched= 11 L1= 1 partial=10
@@ -248,14 +248,14 @@ exe .text: base 0x400000 rva 0x1000 captured 1478656 bytes
   [245] pal3/src/_virtual_stubs.cpp                   funcs=  0 matched=  0 L1= 0 partial= 0
   [246] pal3/src/free_functions.cpp                   funcs=247 matched=  1 L1= 0 partial= 1
   [247] pal3/src/globals.cpp                          funcs= 19 matched=  6 L1= 6 partial= 0
-matched 3682/4168 symbols | L1 625 | partial 2810 | oob 1 (text_end 0 / file_end 1) | unmatched 756 | compile-skip 2 | unresolved-synth 246
-L1 rate over matched: 625/3435 = 18.2%
-[metric] L1 字节 25016 | 重定位覆盖字节 4956 (19.8%) | 被跳过且双侧不同的隐藏差异字节 3502 (14.0% 的 L1 字节 / 70.7% 的重定位字节)
-[metric] 重定位站点值核对：total=40039 ok=7314 mismatch=0 unresolved=32725
-[metric] 重定位目标核对（符号法）：total=40039 ok=364 mismatch=0 unresolved=42 unaligned=38800
-[#772] match_objs LRU 删除 74c4389ff289c113
-[#772] match objs kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/43098ea41612c21a/manifest.json (245 units)
-L1 rate over matched: 625/3435 = 18.2%
+matched 3682/4168 symbols | L1 628 | partial 2807 | oob 1 (text_end 0 / file_end 1) | unmatched 756 | compile-skip 2 | unresolved-synth 246
+L1 rate over matched: 628/3435 = 18.3%
+[metric] L1 字节 25092 | 重定位覆盖字节 4964 (19.8%) | 被跳过且双侧不同的隐藏差异字节 3508 (14.0% 的 L1 字节 / 70.7% 的重定位字节)
+[metric] 重定位站点值核对：total=40043 ok=7298 mismatch=0 unresolved=32745
+[metric] 重定位目标核对（符号法）：total=40043 ok=364 mismatch=0 unresolved=42 unaligned=38802
+[#772] match_objs LRU 删除 bddde41a24c35433
+[#772] match objs kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/6c0c9bc478ba2b13/manifest.json (245 units)
+L1 rate over matched: 628/3435 = 18.3%
 carrier inventory: expected=204 paired=173 unpaired=31
 carrier suspect L1 (deleting 无槽证据——标准形 P0-1 静态锚定缺失): 9
   suspect: ??_GEffCallBackNode@@UAEPAXI@Z EffCallBackNode::`scalar deleting de @0x004c34b0
@@ -280,12 +280,12 @@ carrier suspect L1 (deleting 无槽证据——标准形 P0-1 静态锚定缺失
   carrier unpaired: ??_GGRPinput@@UAEPAXI@Z
 report -> /home/peng/workspace/PAL3Decomp/data/status/s4_baseline.json
 registry -> /home/peng/workspace/PAL3Decomp/data/status/pal3_registry.jsonl
-diff detail -> /home/peng/workspace/PAL3Decomp/data/status/s4_diff_detail.json (2804 partial rows in 228 units)
-[LayoutDiff] layout=71 array=8 stack=183 const=809 non_layout=1733 (items=2804)
+diff detail -> /home/peng/workspace/PAL3Decomp/data/status/s4_diff_detail.json (2801 partial rows in 228 units)
+[LayoutDiff] layout=71 array=8 stack=182 const=806 non_layout=1734 (items=2801)
 [AsmDiff] unit=pal3/src/Misc/PtrArray.cpp same=0 reloc_only=1 diff=23 missing=3
 [AsmDiff] 口径：V5 指令序列（含 reloc 归一），来源 /tmp/asmgen/PtrArray.asm；与 L1 同批次才可比
 
-[L1 ratchet] previous 623 -> current 625
-[L1 ratchet] semantic: previous 28 -> current 28 (L1+sem: 651 -> 653)
+[L1 ratchet] previous 628 -> current 628
+[L1 ratchet] semantic: previous 28 -> current 28 (L1+sem: 656 -> 656)
 [L1 ratchet] population: previous matched=3682/4168 -> current matched=3682/4168
 [L1 ratchet] coverage: previous carrier.paired=173 -> current 173

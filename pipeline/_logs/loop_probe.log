@@ -1,4 +1,4 @@
-S1 headers: 740/761 ok  (262s)
+S1 headers: 740/761 ok  (245s)
   FAIL pal3/src/Misc/DICOLORSET.h               C2371: 'DICOLORSET' : redefinition; different basic types
   FAIL pal3/src/Misc/DIDEVCAPS.h                C2011: 'DIDEVCAPS' : 'struct' type redefinition
   FAIL pal3/src/Misc/DIDEVICEINSTANCEA.h        C2011: 'DIDEVICEINSTANCEA' : 'struct' type redefinition
@@ -20,20 +20,18 @@ S1 headers: 740/761 ok  (262s)
   FAIL pal3/src/Misc/lconv.h                    C2011: 'lconv' : 'struct' type redefinition
   FAIL pal3/src/Misc/tagEffClass.h              C2440: '=' : cannot convert from 'int' to 'char [4]'
   FAIL pal3/src/Misc/unchar.h                   C2371: 'unchar' : redefinition; different basic types
-S2 cpp: 247/247 ok | own-fail 0 | imported-only 0  (97s)
+S2 cpp: 247/247 ok | own-fail 0 | imported-only 0  (92s)
 Top root-cause headers (files blocked):
 report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
-[#772] match_objs LRU 删除 3112ee1a12b79487
-[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/0a545f9898dec1b1/manifest.json (987 units)
+[#772] match_objs LRU 删除 4b2f06e66ea37b78
+[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/8122292fc2421287/manifest.json (987 units)
 S2-passing units to link: 247
 compiled 247/247 objs (0 skipped)
 linking 247 objs ...
 
 === link census ===
-linker errors by code: {'LNK2001': 42, 'LNK2005': 3, 'LNK1120': 1}
-unresolved external symbols: 6 (referenced by 42 sites)
-   32x  ?_TI1_AV_Exception__@@3U_s__ThrowInfo@@A
-    6x  unresolved external symbol _NtCurrentTeb
+linker errors by code: {'LNK2001': 4, 'LNK2005': 3, 'LNK1120': 1}
+unresolved external symbols: 4 (referenced by 4 sites)
     1x  ??0RoleCamera@@QAE@XZ
     1x  ?InitEffClass@CEffMgr@@QAEHXZ
     1x  ?sub_53F570@@YAHZZ
@@ -48,9 +46,9 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
 ================================================================================
 编译回归检测报告
 ================================================================================
-基线: 20261220_002806
-基线时间: 2026-12-20T00:28:06.611592
-检测时间: 2026-12-20T00:36:02.221455
+基线: 20261220_023537
+基线时间: 2026-12-20T02:35:37.892596
+检测时间: 2026-12-20T02:42:56.529226
 
 📊 摘要:
   总文件数: 1008
@@ -61,7 +59,7 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
   持续失败: 21
 
 ✅ 未检测到回归。
-✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261220_003602.json
+✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261220_024256.json
    总文件数: 1008
    成功: 987
    失败: 21
@@ -69,7 +67,7 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/link_census.json
 [Link] link-layer probe (LNK census, ratchet gate)...
 
 [Link] unresolved 五桶分类 (tools/link_unresolved_classify.py)...
-[Link] buckets: crt_boundary 2 | unit_not_linked 0 | declared_undefined 4 | signature_mismatch 0 | engine_sdk_boundary 0 = 6
+[Link] buckets: crt_boundary 0 | unit_not_linked 0 | declared_undefined 4 | signature_mismatch 0 | engine_sdk_boundary 0 = 4
 [Link] 真缺口（声明未定义）前 10 条：
         -        ??0RoleCamera@@QAE@XZ  (refs=1)  全局函数/外部符号（注解缺全局条目或 codegen 漏发）
         CEffMgr  InitEffClass  (refs=1)  注解有条目、生成/链接无定义（codegen 漏发或声明未定义）

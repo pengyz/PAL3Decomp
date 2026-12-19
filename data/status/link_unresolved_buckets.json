@@ -2,45 +2,22 @@
   "meta": {
     "census": {
       "census_source": "/home/peng/workspace/PAL3Decomp/data/status/link_census.json",
-      "generated_at": "2026-12-20T00:35:58",
-      "unique": 6
+      "generated_at": "2026-12-20T02:42:53",
+      "unique": 4
     },
-    "total": 6,
+    "total": 4,
     "counts": {
-      "crt_boundary": 2,
+      "crt_boundary": 0,
       "unit_not_linked": 0,
       "declared_undefined": 4,
       "signature_mismatch": 0,
       "engine_sdk_boundary": 0
     },
-    "sum": 6,
+    "sum": 4,
     "rule": "one symbol -> one bucket; precedence CRT > __imp_ > gb > def/status > no-def"
   },
   "buckets": {
-    "crt_boundary": [
-      {
-        "symbol": "?_TI1_AV_Exception__@@3U_s__ThrowInfo@@A",
-        "raw_symbol": "?_TI1_AV_Exception__@@3U_s__ThrowInfo@@A",
-        "class": null,
-        "method": "_TI1_AV_Exception__",
-        "ref_sites": 32,
-        "census_ref": "link_census:12",
-        "bucket": "crt_boundary",
-        "reason": "CRT/RTTI/编译器运行时/WinMain",
-        "evidence_file_line": "data/status/link_census.json:12"
-      },
-      {
-        "symbol": "_NtCurrentTeb",
-        "raw_symbol": "unresolved external symbol _NtCurrentTeb",
-        "class": null,
-        "method": null,
-        "ref_sites": 6,
-        "census_ref": "link_census:46",
-        "bucket": "crt_boundary",
-        "reason": "CRT/RTTI/编译器运行时/WinMain",
-        "evidence_file_line": "data/status/link_census.json:46"
-      }
-    ],
+    "crt_boundary": [],
     "unit_not_linked": [],
     "declared_undefined": [
       {
@@ -49,11 +26,11 @@
         "class": null,
         "method": null,
         "ref_sites": 1,
-        "census_ref": "link_census:54",
+        "census_ref": "link_census:12",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:54"
+        "evidence_file_line": "data/status/link_census.json:12"
       },
       {
         "symbol": "?InitEffClass@CEffMgr@@QAEHXZ",
@@ -61,7 +38,7 @@
         "class": "CEffMgr",
         "method": "InitEffClass",
         "ref_sites": 1,
-        "census_ref": "link_census:57",
+        "census_ref": "link_census:15",
         "annotation_ref": "data/annotations/structs/CEffMgr.json:329",
         "sig_model": {
           "return": "int",
@@ -81,11 +58,11 @@
         "class": null,
         "method": "sub_53F570",
         "ref_sites": 1,
-        "census_ref": "link_census:60",
+        "census_ref": "link_census:18",
         "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
         "bucket": "declared_undefined",
         "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:60",
+        "evidence_file_line": "data/status/link_census.json:18",
         "source_ref": "pal3/src/Render/TextureLib.cpp:15"
       },
       {
@@ -94,7 +71,7 @@
         "class": "SceneObj",
         "method": "ProcessNearby",
         "ref_sites": 1,
-        "census_ref": "link_census:63",
+        "census_ref": "link_census:21",
         "annotation_ref": "data/annotations/structs/SceneObj.json:654",
         "sig_model": {
           "cc": "thiscall",
