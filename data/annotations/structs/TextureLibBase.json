@@ -1,0 +1,100 @@
+{
+ "name": "TextureLibBase",
+ "binary_size": 4,
+ "name_note": "ev_0345: abstract base of TextureLib reconstructed from binary: vtable 0x570a58 = [purecall 0x55434f AddEntryFromConfig, deleting dtor 0x53f4d0]; ctor 0x53f4c0 and complete dtor 0x53f4f0 write vptr 0x570a58. TextureLib vtable 0x570a60 = [0x53f680 AddEntryFromConfig, 0x53f5c0 deleting dtor].",
+ "name_source": "binary: base vtable 0x570a58 + ctor 0x53f4c0/complete dtor 0x53f4f0 vptr writes; derived TextureLib vtable 0x570a60; no PDB class name, semantic name from TextureLib + base relationship",
+ "known_members": {},
+ "methods": {
+  "0x0053f4c0": {
+   "name": "TextureLibBase",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "flags": [
+    "ctor"
+   ],
+   "source": "binary: 0x53f4c0 bytes 8b c1 c7 00 58 0a 57 00 c3 = mov eax,ecx; mov [ecx],0x570a58; ret; TextureLib ctor 0x53f590 calls 0x53f4c0 at 0x53f593",
+   "name_note": "ev_0345: abstract base ctor writes base vtable 0x570a58; previously misattributed as gbBinkVideo::Method (vptr-only stub).",
+   "flags_evidence": "binary: 0x53f4c0 writes vp 0x570a58; called by TextureLib ctor 0x53f590 (call rel32 at 0x53f593)"
+  },
+  "0x0053f4d0": {
+   "name": "~TextureLibBase",
+   "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（vptr写表链）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=TextureLib（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=wrapped dtor 0x53F4F0 写 vptr 0x570A58",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "flags"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "flags": [
+    "dtor",
+    "deleting"
+   ],
+   "flags_evidence": "IDA名字形态=_scalar_dtor_F4D0(??1/??_G析构族); decomp文件=TextureLib_scalar_dtor_F4D0void_0053f4d0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)",
+   "name_note": "ev_0345: 0x53f4d0 is the deleting dtor of abstract base TextureLibBase (slot0 in base vtable 0x570a58, call rel32 -> complete dtor 0x53f4f0; old ~TextureLib attribution corrected)."
+  },
+  "0x0053f4f0": {
+   "name": "~TextureLibBase",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "role": "complete_dtor",
+   "flags": [
+    "dtor"
+   ],
+   "product_of": "0x0053f4d0",
+   "source": "binary: 0x53f4f0 bytes c7 01 58 0a 57 00 c3 = mov [ecx],0x570a58; ret (7B); deleting 0x53f4d0 slot0 call rel32 -> 0x53f4f0; TextureLib deleting 0x53f5c0 -> complete 0x53f5e0 -> 0x53f4f0",
+   "name_note": "ev_0345: complete dtor of abstract base TextureLibBase (writes base vtable 0x570a58); 0x53f4f0 previously misattributed as SceneObj::ProcessNearby."
+  }
+ },
+ "vtables": [
+  {
+   "addr": "0x00570a58",
+   "slots": [
+    {
+     "addr": "0x0055434f",
+     "name": "AddEntryFromConfig",
+     "pure_virtual": true,
+     "sig_model": {
+      "return": "char",
+      "cc": "thiscall",
+      "params": [
+       {
+        "type": "char *",
+        "name": "lpString2"
+       },
+       {
+        "type": "char",
+        "name": "Delimiter"
+       }
+      ],
+      "varargs": false,
+      "pending": false
+     }
+    },
+    {
+     "addr": "0x0053f4d0",
+     "name": "_scalar_dtor_F4D0"
+    }
+   ],
+   "note": "ev_0345: abstract base table; slot0=0x55434f purecall (AddEntryFromConfig); slot1=0x53f4d0 deleting dtor (calls complete 0x53f4f0); base ctor 0x53f4c0 and complete dtor 0x53f4f0 write this vtable."
+  }
+ ]
+}
