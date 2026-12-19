@@ -54,18 +54,7 @@ annotations → apply → IDB → Hex-Rays → decomp JSON → codegen → C++  
 - **全局变量不依赖 export _globals**：二进制中存在的全局就应该可标注，不取决于 IDA 是否将其列为 `_globals`。codegen 的就地 extern 机制是合理的 fallback。
 - **check_annotations 不强制执行风格规范**：它的角色是发现标注矛盾，不是强制执行组织规范（如"全局必须在 globals.h 中"）。
 - **codegen 的注解读取必须经单一读点**：`pipeline/gen/annotation_view.py`。
-  历史上这条写作"codegen 不读 annotation（绝对禁止）"，但实测 codegen 侧有 10+ 处注解直读
-  （`emit_headers.py` / `ast_transform.py` / `data.py` / `collect.py` / `stage4_substitution.py`），
-  属**已声明的例外**（取舍见 `pipeline/ida/export_full.py` 头部 `[t4-DECLARED-EXCEPTION]`）。
-  2026-09-20 已把**其中大部分**收敛到该单一读点，并逐处验证产物字节不变。
-  2026-12-19 架构阶段5 第二批：`pipeline/gen/**` 剩余 34 处注解路径字面量
-  （`emit_headers.py` 16 / `stage4_substitution.py` 4 / `emit_cpp.py` 3 / `collect.py` 2 /
-  `ast_transform.py` 2 等）已**全部**改走 `annotation_view`；
-  `tests/test_annotation_read_guard.py` 的 `ALLOWED_DIRECT_READ_LITERALS` 配额清零，
-  AST 扫描 + 存活测试强制门禁。逐字节对比 `pal3/src` 全树（除 `_manifest.json`
-  的 `generated_at` 时间戳外）与改动前完全相同。
-  ⇒ **当前措辞为"全部收敛"**（`pipeline/gen/**` 的注解路径字面量直读 = 0）✓。
-  规则本身不变且**可检查**：新增注解直读必须走 `annotation_view`（门禁会失败）。
+  新增注解直读必须走 `annotation_view`；`tests/test_annotation_read_guard.py` 的 AST 扫描 + 存活测试强制门禁（`ALLOWED_DIRECT_READ_LITERALS` 配额清零）。
   同型「双副本分叉」风险（逻辑表/映射多处并存、修一漏一）见
   [`docs/knowledge/gotcha_dual_copy_table_divergence.md`](docs/knowledge/gotcha_dual_copy_table_divergence.md)（stage3/stage5 `_GB_REF_PARAM_FUNCS` 分叉实证：stage3 键 30 / stage5 键 34 / 交集 29 / 分叉 6）。
 - **编译错误不是问题本身**：C2440/C2664 等是标注错误的**表象**。盯着错误码修是治标不治本。真正的任务是理解原始代码的意图——内存布局、复用模式、生命周期——然后让 annotation 正确表达它。错误自然消失。
@@ -208,7 +197,7 @@ idb_xrefs(database="<session_id>", address="0x401000")
 **教训**：2026-10-19 fixer 陈旧验证致 S2 0/214 误判为改善 ✗✗✗。
 **强制规则**：验证前必须检查 `asm/pal3/ida_structs.json` 时间戳（须晚于最近 annotation 改动）。
 
-| **一轮完整迭代** | 一键循环 + 基线断言 | `python pipeline/cli.py loop --expect-s2 247/247 --expect-errors 0 --expect-l1 625` | 断言不满足 ⇒ exit 1；恒红门禁被**显式标 TOLERATED**，不静默吞掉。 当前基线以本行命令为准、随实况刷新；历史读数记录在 data/status 与 loop 日志，不写入本规则文件。|
+| **一轮完整迭代** | 一键循环 + 基线断言 | `python pipeline/cli.py loop --expect-s2 247/247 --expect-errors 0 --expect-l1 628` | 断言不满足 ⇒ exit 1；恒红门禁被**显式标 TOLERATED**，不静默吞掉。 当前基线以本行命令为准、随实况刷新；历史读数记录在 data/status 与 loop 日志，不写入本规则文件。|
 | **codegen all 后** | 编译回归检测 | `python tools/compile_regression.py` | 发现退化立即报警，不提交 |
 | **apply 后** | annotation diff | `python tools/annotation_diff.py` | 显示变更摘要，确认无意外修改 |
 | **probe_compile 后** | 错误分类 | `python tools/error_classifier.py --summary` | 输出根因分布，指导下一步修复方向 |
@@ -237,9 +226,9 @@ bootstrap（`pipeline/worktree_setup.py`，不要手工挑步骤）：
 1. 拒绝目标在主库目录树内（`pipeline/config.py:_find_project_root` 向上找 `pipeline.toml`，会拾到主库绝对路径配置，codegen 写回主库）；
 2. `git worktree add`（默认 `--detach`，可 `--branch`）；
 3. 写 worktree 本地 `pipeline.toml`：`[binary]`/`[paths]` 全相对（`original/PAL3.exe`、`original/PAL3.exe.raw.i64`、`original/PAL3.exe.i64`、`data/annotations`、`data/pdb`、`asm/pal3/decomp`、`pal3/src`），`[ida].path` 沿用主库；
-4. 先从主库复制 `original/PAL3.exe.raw.i64`（pristine raw），再**默认克隆主库 work IDB** `original/PAL3.exe.i64` 作为起点（fresh-IDB(raw+annotations) ≠ 主库累积 work IDB：Gate 0 实测 fresh 读 S2 81/232 / ~1012 errors、decomp 字段名 off_5B0DA4 vs aWa001；`--from-raw` 才走 `cli.py init`，仅作可复现性试验）；同时 seed `build/gbengine/gbengine.lib`（worktree 子模块未 init 时 link_probe 会 407 vs 180 未解析）；
+4. 先从主库复制 `original/PAL3.exe.raw.i64`（pristine raw），再**默认克隆主库 work IDB** `original/PAL3.exe.i64` 作为起点（fresh-IDB(raw+annotations) ≠ 主库累积 work IDB；`--from-raw` 才走 `cli.py init`，仅作可复现性试验）；同时 seed `build/gbengine/gbengine.lib`（worktree 子模块未 init 时 link_probe 会报告未解析符号）；
 5. 子进程断言 `pipeline.config.PROJECT_ROOT` 及全部配置路径都在 worktree 内、不在主库内；
-6. 跑 `cli.py export`、`cli.py codegen all --skip-probe --no-snapshot`、再 `cli.py probe s1` + `cli.py probe s2`（生成头 source 与 `probe_census.json` 都 gitignored：缺 codegen 时 apply 前置 check 报 vtable 未解析回归 329 vs 168；缺 S1 census 时 codegen 内建 probe s2 会触发 regression_detector「21 S1 units vanished」；`--no-snapshot` 必带——snapshot.py 需要 gitignored 的 `data/status/probe_census.json`，新鲜 worktree 上不带它跑 `codegen all --skip-probe` 会以「snapshot capture failed (exit 1)」中止（2026-12-18 bootstrap 三树实测）；不要用 `probe all`——其 link probe 在并发 bootstrap 的内存紧张机上被 OOM 杀；可选 `--no-codegen` 跳过）；
+6. 跑 `cli.py export`、`cli.py codegen all --skip-probe --no-snapshot`、再 `cli.py probe s1` + `cli.py probe s2`（生成头 source 与 `probe_census.json` 都 gitignored：缺 codegen 时 apply 前置 check 会报 vtable 未解析回归；缺 S1 census 时 codegen 内建 probe s2 会触发 regression_detector；`--no-snapshot` 必带——snapshot.py 需要 gitignored 的 `data/status/probe_census.json`，新鲜 worktree 上不带它会以「snapshot capture failed (exit 1)」中止；内存紧张机不要用 `probe all`；可选 `--no-codegen` 跳过）；
 7. 列出硬编码主库 IDB 路径的 `tools/probe_*_2026*.py` 等脚本——**不要在 worktree 跑它们**（并发锁主库 IDB，apply/export 会 EXIT=4 静默失败）。
 
 工具级隔离点：
@@ -253,7 +242,7 @@ bootstrap（`pipeline/worktree_setup.py`，不要手工挑步骤）：
 - **分支 loop 读数是候选**。分支里 loop 自动写的 `data/status/*`（`s4_baseline.json`、`s4_diff_detail.json`、`s4_l1_identity_cur.json`、`link_census.json`、`link_unresolved_buckets.json`、`link_buckets_baseline.json`、`baselines/latest.json`、`match_objs/*`、`n22_pair_closure.json`、`synth_globals_freeze.json`、`pal3_registry.jsonl`、`_loop_last.json`）与 `pipeline/_logs/loop_*.log` **不要提交，也不要带回主库**。
 - 合并前只提交 annotation/源码/测试/CLAUDE.md 等语义改动；合并后**在主库重跑一次权威 `loop --expect-*`**（唯一权威读数），再用当轮读数更新 AGENTS.md 的基线行与证据台账；**分支里不改 AGENTS.md 的当前基线行；合并后只更新当前基线，不追加历史**。
 - 分支证据条目只写主库台账（`PAL3_EVIDENCE_LEDGER` 指向主库文件），避免两个 worktree 从同一 base 各自发同号 `ev_XXXX`。
-- 并发上限与 Gate 0 实测（2026-12-17，HEAD 2e69d4e95）：2 个 worktree × `PROBE_WORKERS=1` + `PROBE_TIMEOUT=180` 并发 loop 双绿——gate0 `apply 68.6s · export 153.7s · codegen 502.6s · probe 420.3s · match 147.3s`、gate0c `apply 68.8s · export 152.0s · codegen 504.4s · probe 419.9s · match 147.1s`；两树均 S2 232/232 · 错误 0 · L1 575 · link 180（declared_undefined 168），断言全满足；并发期间主库 `original/PAL3.exe.i64` 与 `pal3/src/globals.h` mtime 未变、git status 仅 thirdparty dirty。早期超时（90/180s harness_error）根因=`run_cl` 用 pipe 捕获输出、wine 启动的 wineserver/winedevice 继承子进程 stdout/stderr，两树共用 wineserver 时 `communicate()` 等 daemon 退出（每单元 ~2.2s、可卡到超时）→ 已改匿名临时文件 + `proc.wait()`（2e69d4e95；并发双 s2 census 各 85s/232 ok）。fresh-IDB（raw+annotations）与主库累积 work IDB 不等价（Gate 0 实测 fresh S2 81/232、~1012 errors、decomp 字段名 off_5B0DA4 vs aWa001）⇒ bootstrap 默认克隆主库 work IDB，`--from-raw` 仅作可复现性测试。
+- 并发上限：最多 2 个 worktree × `PROBE_WORKERS=1` + `PROBE_TIMEOUT=180` 并发 loop；更多并发有内存 OOM 风险。`run_cl` 输出必须走匿名临时文件 + `proc.wait()`（wine 的 wineserver 会继承 pipe，导致等 daemon 退出/超时）。fresh-IDB（raw+annotations）与主库累积 work IDB 不等价 ⇒ bootstrap 默认克隆主库 work IDB，`--from-raw` 仅作可复现性测试。
 
 
 ### ⚠️ 衰退纪律：衰退 ≠ 必然回撤（2026-10-16 新增）
@@ -310,8 +299,7 @@ bootstrap（`pipeline/worktree_setup.py`，不要手工挑步骤）：
 
 ### ⚠️ 度量盲区：C1003 截断单元（评估改动前必看）
 
-MSVC 在单个编译单元错误数超过 ~100 时以 **C1003** 停住（**2026-12-18 复核：当前 C1003 截断单元 0 个**
-（S2 236/236 全通过）；历史上有过 2 个 `Combat/CCBStage.cpp`、`free_functions.cpp`——该盲区原理不变，排查截断时以 `python3 pipeline/cli.py status` 的实时表为准）。
+MSVC 在单个编译单元错误数超过 ~100 时以 **C1003** 停住；截断单元以 `python3 pipeline/cli.py status` 的实时表为准（无截断时为空）。
 后果：**在这些单元里修掉早期错误，列表会立刻被原本隐藏的后续错误填满** ⇒
 `总错误` 与 `(code,msg)` 多重集**都可能完全不变** ✗。
 
@@ -414,7 +402,6 @@ MSVC 在单个编译单元错误数超过 ~100 时以 **C1003** 停住（**2026-
 
 ### 修复优先级
 
-（历史口径：146 个失败文件；当前 S2 236/236 全通过、总错误 0——以 `cli.py status` 实时读数为准）
 1. **annotation_fix**（49 文件，33.6%）— 最高优先级，投入产出比最高
 2. **codegen_fix**（33 文件，22.6%）— 次优先级，需要 codegen 层修改
 3. **manual_idb**（2 文件，1.4%）— 需要手动 IDB 调查
