@@ -859,8 +859,16 @@ def compare_units(passing, flags, decomp_idx, mangled_map, base_idx,
     return stats, rows, detail
 
 
+def flags_matrix_output_path():
+    """Where --flags-matrix writes its report (never s4_baseline.json)."""
+    if is_scoped_run():
+        return OUT_JSON.parent / ('s4_scoped_%s_flags_matrix.json'
+                                  % (SCOPED_OUTPUT or 'unknown'))
+    return OUT_JSON.parent / 'flags_matrix.json'
+
+
 def _flags_matrix(units, decomp_idx, mangled_map, base_idx, image_base, text, text_rva,
-                  text_raw_size=None):
+                  text_raw_size=None, args=None):
     """Calibrate CL flags: probe defaults vs the hypothesis set vs
     leave-one-out perturbations of the hypothesis. Ranks combos by L1."""
     combos = [('probe-defaults', PROBE_FLAGS), ('hypothesis', list(HYPOTHESIS_FLAGS))]
@@ -871,8 +879,9 @@ def _flags_matrix(units, decomp_idx, mangled_map, base_idx, image_base, text, te
     results = []
     for label, flags in combos:
         print('\n--- %s: %s ---' % (label, ' '.join(flags)))
-        stats, _ = compare_units(units, flags, decomp_idx, mangled_map,
-                                 base_idx, image_base, text, text_rva, text_raw_size)
+        stats, _rows, _detail = compare_units(
+            units, flags, decomp_idx, mangled_map,
+            base_idx, image_base, text, text_rva, text_raw_size)
         results.append({'label': label, 'flags': flags, 'stats': stats})
 
     results.sort(key=lambda r: (-r['stats']['match_L1'],
@@ -883,30 +892,21 @@ def _flags_matrix(units, decomp_idx, mangled_map, base_idx, image_base, text, te
         print('%-28s L1 %3d | partial %3d | matched %3d/%3d' % (
             r['label'], s['match_L1'], s['partial'], s['matched'], s['symbols']))
 
-    out = REPO / 'data' / 'status' / 'flags_matrix.json'
-    # S2 接线（接线审计定论）：射程 match 写 s4_scoped_<target>.json，
-    # **严禁写 s4_baseline.json**（否则 stats.match_L1 从 86 骤降 => 棘轮误判 => 数据损坏）
-    _out_path = scoped_output_path() if is_scoped_run() else OUT_JSON
-    if is_scoped_run():
-        print('[S2] scoped match output -> %s (baseline untouched)' % _out_path)
-    _out = open(_out_path, 'w', encoding='utf-8')
-    _out.write_text = _out.write   # 兼容下方 write_text 调用
-    out = _out
-    # P0-3（多路分析合成）：三个写入点全部射程感知，严禁写 s4_baseline.json
-    _scoped = is_scoped_run()
-    if _scoped:
-        _base = scoped_output_path()
-        print('[S2] scoped match: baseline untouched -> %s' % _base)
-        _out = open(_base, 'w', encoding='utf-8')
-        _out.write_text = _out.write
-        out = _out
+    out = flags_matrix_output_path()
+    # --flags-matrix is a measurement report, not a baseline write:
+    # it must never open/overwrite OUT_JSON or its scoped baseline sibling.
+    if getattr(args, 'no_write_baseline', False):
+        print('flags matrix NOT written (--no-write-baseline): %s' % out)
+        return None
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({'generated_by': 'pipeline/compare_pal3.py',
                                'units': units, 'results': results},
-                              indent=1, ensure_ascii=False))
+                              indent=1, ensure_ascii=False), encoding='utf-8')
     print('matrix -> %s' % out)
+    return None
 
 
-def main():
+def build_parser():
     ap = argparse.ArgumentParser()
     ap.add_argument('--census', default=str(CENSUS))
     ap.add_argument('--limit', type=int, default=0)
@@ -920,7 +920,32 @@ def main():
                     help='compile+compare a unit sample under probe defaults, '
                          'the hypothesis set, and leave-one-out perturbations; '
                          'ranks flag combos by L1 match rate')
-    args = ap.parse_args()
+    ap.add_argument('--no-write-baseline', action='store_true',
+                    help='measure only: do not write s4_baseline.json (or the '
+                         'scoped baseline output) or the --flags-matrix report; '
+                         'diagnostic detail/registry are still written '
+                         '(compat default: write baseline)')
+    return ap
+
+
+def write_baseline_output(path, payload, args):
+    """Write the byte-match baseline unless --no-write-baseline is set.
+
+    Default remains the historical write; the flag is a compatibility-period
+    measure-only switch (the registry/detail side outputs are unaffected).
+    Returns True when the file was written.
+    """
+    path = Path(path)
+    if getattr(args, 'no_write_baseline', False):
+        print('baseline NOT written (--no-write-baseline): %s' % path)
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=1, ensure_ascii=False))
+    return True
+
+
+def main():
+    args = build_parser().parse_args()
 
     census_path = Path(args.census)
     if not census_path.exists():
@@ -974,7 +999,8 @@ def main():
     if args.flags_matrix:
         sample = passing[:5] if args.limit == 0 else passing
         return _flags_matrix(sample, decomp_idx, mangled_map, base_idx,
-                             image_base, text, text_rva, text_raw_size)
+                             image_base, text, text_rva, text_raw_size,
+                             args=args)
 
     flags = args.flags.split() if args.flags else PROBE_FLAGS
     stats, rows, detail = compare_units(passing, flags, decomp_idx, mangled_map,
@@ -1029,19 +1055,20 @@ def main():
              else (OUT_JSON.parent / 's4_diff_detail.json')
     if _sc:
         print('[S2] scoped match outputs -> %s / %s / %s' % (_base_p.name, _reg_p.name, _det_p.name))
-    _base_p.parent.mkdir(parents=True, exist_ok=True)
-    _base_p.write_text(json.dumps(
+    baseline_written = write_baseline_output(
+        _base_p,
         {'generated_by': 'pipeline/compare_pal3.py', 'flags': flags,
          'stats': stats, 'rows': rows,
          'l1_identity': sorted(_L1_IDS)},   # [L1身份集 20261121] ratchet身份差分用
-        indent=1, ensure_ascii=False))
+        args)
     with open(_reg_p, 'w') as f:
         for r in rows:
             f.write(json.dumps({'addr': r['va'], 'name': r['name'], 'file': r['file'],
                                 'status': r['status'],
                                 'match_pct': r.get('match_pct'),
                                 'size': r.get('size')}, ensure_ascii=False) + '\n')
-    print('report -> %s' % _base_p)
+    if baseline_written:
+        print('report -> %s' % _base_p)
     print('registry -> %s' % _reg_p)
     # [审计 C5 死功能激活 2026-11-22] cli.py 棘轮身份差分读 s4_l1_identity_cur.json
     #   ——此前全仓无写入点(有读无写), 差分恒静默。compare 侧是唯一权威产物方。

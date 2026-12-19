@@ -69,6 +69,7 @@ if _PROJECT_DIR not in sys.path:
     sys.path.insert(0, _PROJECT_DIR)
 
 from pipeline.config import cfg
+import pipeline.ratchet as ratchet
 
 
 def _config_set(args):
@@ -769,21 +770,21 @@ def cmd_match(args=()):
     if s4.exists():
         try:
             cur = json.loads(s4.read_text(encoding='utf-8'))
-            cur_l1 = cur.get('stats', {}).get('match_L1', 0)
-            cur_sem = cur.get('stats', {}).get('match_L1_semantic', 0)
-            cur_pop = (cur.get('stats', {}).get('matched'), cur.get('stats', {}).get('symbols'))
-            # [双账分账 2026-11-22] coverage 侧=matched/carrier.paired(配对域) vs
-            #   byte 侧=稳定身份域上的 L1(字节域)。L1 降而 coverage 同降=配对域
-            #   事件(自动对齐, category=pairing-infra); L1 降而 coverage 稳=真
-            #   字节回归(hard fail)。架构审计 B4 推荐的最小集。
-            _cur_carrier = (cur.get('stats', {}).get('carrier') or {}).get('paired')
-            _prev_carrier = None
-            if prev_text:
-                try:
-                    _prev_carrier = (json.loads(prev_text).get('stats', {})
-                                     .get('carrier') or {}).get('paired')
-                except (json.JSONDecodeError, OSError):
-                    pass
+            prev_doc = json.loads(prev_text) if prev_text else None
+            decision = ratchet.decide(
+                prev_doc, cur,
+                policy={'rebase_reason': rebase_reason,
+                        'at': time.strftime('%Y-%m-%dT%H:%M:%S')})
+            prev_v = decision['prev']
+            cur_v = decision['cur']
+            prev_l1, cur_l1 = prev_v['l1'], cur_v['l1']
+            prev_sem, cur_sem = prev_v['semantic'], cur_v['semantic']
+            prev_pop = (prev_v['population']['matched'],
+                        prev_v['population']['symbols'])
+            cur_pop = (cur_v['population']['matched'],
+                       cur_v['population']['symbols'])
+            _prev_carrier = prev_v['carrier_paired']
+            _cur_carrier = cur_v['carrier_paired']
             print()
             print("[L1 ratchet] previous %d -> current %d" % (prev_l1, cur_l1))
             print("[L1 ratchet] semantic: previous %d -> current %d (L1+sem: %d -> %d)"
@@ -796,114 +797,75 @@ def cmd_match(args=()):
             if _prev_carrier is not None or _cur_carrier is not None:
                 print("[L1 ratchet] coverage: previous carrier.paired=%s -> current %s"
                       % (_prev_carrier, _cur_carrier))
-            pop_changed = prev_pop[1] is not None and cur_pop[1] is not None and prev_pop != cur_pop
-            if pop_changed:
+            if decision['population_changed']:
                 print("[L1 ratchet] ⚠️ 可比总体**已变化** ⇒ 两次 L1 不可直接比较；"
                       "若确认可接受，用 `cli.py match --rebaseline \"<理由>\"` 显式重新对齐")
-            if rebase_reason:
-                cur['rebaseline'] = {
-                    'reason': rebase_reason,
-                    'at': time.strftime('%Y-%m-%dT%H:%M:%S'),
-                    'prev_match_L1': prev_l1, 'cur_match_L1': cur_l1,
-                    'prev_population': {'matched': prev_pop[0], 'symbols': prev_pop[1]},
-                    'cur_population': {'matched': cur_pop[0], 'symbols': cur_pop[1]},
-                }
-                s4.write_text(json.dumps(cur, ensure_ascii=False, indent=1), encoding='utf-8')
+            action = decision['action']
+            if decision['write_baseline']:
+                cur['rebaseline'] = decision['rebaseline_record']
+                s4.write_text(json.dumps(cur, ensure_ascii=False, indent=1),
+                              encoding='utf-8')
+            if action == ratchet.ACTION_REBASELINE:
                 print("[L1 ratchet] ✅ 已显式推进基线至 %d（理由已记入 s4_baseline.json.rebaseline）"
                       % cur_l1)
                 print("[L1 ratchet]    理由: %s" % rebase_reason)
-            elif cur_l1 < prev_l1:
-                # [R94d] 语义等价豁免：L1 下降但 L1+semantic 不下降 ⇒ 非真退步
-                # （寄存器分配差导致 byte-perfect → semantic-only 的迁移不算退步）
-                cur_sem_ok = cur.get('stats', {}).get('match_L1_semantic', 0)
-                if (prev_l1 + prev_sem) <= (cur_l1 + cur_sem):
-                    print("[L1 ratchet] L1 %d→%d 但 L1+semantic %d≤%d："
-                          "寄存器分配迁移（非真退步），棘轮维持基线"
-                          % (prev_l1, cur_l1, prev_l1 + prev_sem, cur_l1 + cur_sem))
-                else:
-                    # [双账分账 2026-11-22 架构审计 B4 + C1a 复核修正] L1 降而
-                    #   coverage 同降=配对/测量域事件——**仅当总体稳定**
-                    #   (pop_changed=False)才允许自动对齐: 总体变化(单元蒸发/人口
-                    #   收缩)下的同降可能是真损失(唯一定义源族压制), 审计实证
-                    #   probe 门只拦失败单元蒸发、绿单元蒸发无人拦 → 一律要求
-                    #   显式 rebaseline, 不得静默赦免。coverage 稳才是真字节回归。
-                    _cov_drop = (
-                        (prev_pop[0] is not None and cur_pop[0] is not None
-                         and cur_pop[0] < prev_pop[0])
-                        or (_prev_carrier is not None and _cur_carrier is not None
-                            and _cur_carrier < _prev_carrier))
-                    if _cov_drop and not pop_changed:
-                        _cat = {'category': 'pairing-infra',
-                                'prev_match_L1': prev_l1, 'cur_match_L1': cur_l1,
-                                'prev_population': {'matched': prev_pop[0],
-                                                    'symbols': prev_pop[1]},
-                                'cur_population': {'matched': cur_pop[0],
-                                                   'symbols': cur_pop[1]},
-                                'prev_carrier_paired': _prev_carrier,
-                                'cur_carrier_paired': _cur_carrier,
-                                'reason': ('L1 %d→%d 且 coverage 同降(matched %s→%s, '
-                                           'carrier.paired %s→%s)=配对/测量域事件且总体'
-                                           '稳定——双账自动对齐; 字节域棘轮不受影响'
-                                           % (prev_l1, cur_l1, prev_pop[0], cur_pop[0],
-                                              _prev_carrier, _cur_carrier)),
-                                'at': time.strftime('%Y-%m-%dT%H:%M:%S')}
-                        cur['rebaseline'] = _cat
-                        s4.write_text(json.dumps(cur, ensure_ascii=False, indent=1),
-                                      encoding='utf-8')
-                        print("[L1 ratchet] ⚖️ 配对域事件(coverage 同降且总体稳定)——自动对齐至 %d, "
-                              "category=pairing-infra 已记档(字节域不变)" % cur_l1)
-                    else:
-                        if _cov_drop and pop_changed:
-                            print("[L1 ratchet] 🚨 L1 %d→%d 且 coverage 同降**且总体变化**——"
-                                  "可能是真损失(单元蒸发/唯一定义源压制, 审计 C1a masking "
-                                  "场景)被洗成配对域; 拒绝自动对齐, 须显式 --rebaseline 并逐条"
-                                  "归因" % (prev_l1, cur_l1))
-                        # [L1身份差分 20261121] 丢失函数具名——身份集持久化后棘轮可精确点名
-                        _prev_ids = set(map(tuple, (cur_prev_ids := None) or []))  # placeholder
-                        try:
-                            _pj = json.loads(prev_text) if prev_text else {}
-                            _prev_ids = set(map(tuple, _pj.get('l1_identity') or []))
-                            _cj = json.loads(_det_path.read_text(encoding='utf-8')) \
-                                if _det_path.exists() else {}
-                            # 当前轮的 identity 在 compare 侧 _L1_IDS——经 detail?
-                            # compare 把 identity 写进 s4(未 restore 前)——此处读被
-                            # restore 覆盖前的 s4 不可得 ⇒ 用 archive 的 regressed
-                            # detail 不可行(L1行不入detail) ⇒ 读 match 侧落盘文件
-                            _cid_p = Path('data/status/s4_l1_identity_cur.json')
-                            if _cid_p.exists():
-                                _cur_ids = set(map(tuple, json.loads(
-                                    _cid_p.read_text(encoding='utf-8'))))
-                                _lost = sorted(_prev_ids - _cur_ids)
-                                _gain = sorted(_cur_ids - _prev_ids)
-                                print("[L1 ratchet] 丢失函数 %d 个(身份差分):" % len(_lost))
-                                for _x in _lost[:12]:
-                                    print("[L1 ratchet]   LOST %s @%s size=%s" % (_x[0], _x[1], _x[2]))
-                                if len(_lost) > 12:
-                                    print("[L1 ratchet]   ... 共 %d" % len(_lost))
-                                print("[L1 ratchet] 新增 L1 %d 个" % len(_gain))
-                        except (json.JSONDecodeError, OSError, KeyError):
-                            print("[L1 ratchet] (身份差分不可用——旧基线无 l1_identity)")
-                        # 真退步：旧基线+detail **成对**写回（2026-11-05 s4 源修——
-                        # 单文件恢复=双文件异源病灶实证 161 vs 110；regressed detail 存档）
-                        if prev_text is not None:
-                            try:
-                                from s4_pair import restore_pair
-                                _r = restore_pair(
-                                    str(s4), str(_det_path),
-                                    prev_s4_text=prev_text,
-                                    prev_detail_text=prev_detail_text,
-                                    cur_detail_text=_det_path.read_text(encoding='utf-8')
-                                    if _det_path.exists() else None,
-                                    archive_dir='data/status/archive')
-                                print("[L1 ratchet] baseline+detail pair restored to "
-                                      "previous run (ratchet may only advance explicitly)"
-                                      + (" · regressed detail → %s" % _r['archived']
-                                         if _r['archived'] else ''))
-                            except OSError as e:
-                                print("[L1 ratchet] WARN: could not restore pair: %s" % e)
-                        print("[L1 ratchet] REGRESSION: byte-perfect functions lost — "
-                              "investigate before committing")
-                        sys.exit(1)
+            elif action == ratchet.ACTION_SEMANTIC_EXEMPT:
+                print("[L1 ratchet] L1 %d→%d 但 L1+semantic %d≤%d："
+                      "寄存器分配迁移（非真退步），棘轮维持基线"
+                      % (prev_l1, cur_l1, prev_l1 + prev_sem, cur_l1 + cur_sem))
+            elif action == ratchet.ACTION_ALIGN_PAIRING_INFRA:
+                print("[L1 ratchet] ⚖️ 配对域事件(coverage 同降且总体稳定)——自动对齐至 %d, "
+                      "category=pairing-infra 已记档(字节域不变)" % cur_l1)
+            elif action == ratchet.ACTION_REGRESSION:
+                if decision['pairing_infra_blocked_by_population']:
+                    print("[L1 ratchet] 🚨 L1 %d→%d 且 coverage 同降**且总体变化**——"
+                          "可能是真损失(单元蒸发/唯一定义源压制, 审计 C1a masking "
+                          "场景)被洗成配对域; 拒绝自动对齐, 须显式 --rebaseline 并逐条"
+                          "归因" % (prev_l1, cur_l1))
+                # [L1身份差分 20261121] 丢失函数具名——身份集持久化后棘轮可精确点名
+                try:
+                    _prev_ids = set(map(tuple,
+                                        (prev_doc or {}).get('l1_identity') or []))
+                    # 保持旧行为：detail 可解析性也参与身份差分可用性判定。
+                    _cj = (json.loads(_det_path.read_text(encoding='utf-8'))
+                           if _det_path.exists() else {})
+                    _cid_p = Path('data/status/s4_l1_identity_cur.json')
+                    if _cid_p.exists():
+                        _cur_ids = set(map(tuple, json.loads(
+                            _cid_p.read_text(encoding='utf-8'))))
+                        _diff = ratchet.identity_diff(_prev_ids, _cur_ids)
+                        _lost = _diff['lost']
+                        _gain = _diff['gain']
+                        print("[L1 ratchet] 丢失函数 %d 个(身份差分):" % len(_lost))
+                        for _x in _lost[:12]:
+                            print("[L1 ratchet]   LOST %s @%s size=%s"
+                                  % (_x[0], _x[1], _x[2]))
+                        if len(_lost) > 12:
+                            print("[L1 ratchet]   ... 共 %d" % len(_lost))
+                        print("[L1 ratchet] 新增 L1 %d 个" % len(_gain))
+                except (json.JSONDecodeError, OSError, KeyError):
+                    print("[L1 ratchet] (身份差分不可用——旧基线无 l1_identity)")
+                # 真退步：旧基线+detail **成对**写回（2026-11-05 s4 源修——
+                # 单文件恢复=双文件异源病灶实证 161 vs 110；regressed detail 存档）
+                if prev_text is not None:
+                    try:
+                        from s4_pair import restore_pair
+                        _r = restore_pair(
+                            str(s4), str(_det_path),
+                            prev_s4_text=prev_text,
+                            prev_detail_text=prev_detail_text,
+                            cur_detail_text=_det_path.read_text(encoding='utf-8')
+                            if _det_path.exists() else None,
+                            archive_dir='data/status/archive')
+                        print("[L1 ratchet] baseline+detail pair restored to "
+                              "previous run (ratchet may only advance explicitly)"
+                              + (" · regressed detail → %s" % _r['archived']
+                                 if _r['archived'] else ''))
+                    except OSError as e:
+                        print("[L1 ratchet] WARN: could not restore pair: %s" % e)
+                print("[L1 ratchet] REGRESSION: byte-perfect functions lost — "
+                      "investigate before committing")
+                sys.exit(1)
         except (json.JSONDecodeError, OSError):
             pass
 
