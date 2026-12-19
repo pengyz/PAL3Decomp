@@ -6449,5 +6449,23 @@
       "verdict": "resolved",
       "note": "idalib 读 0x5dbe78 raw bytes + XrefsTo 0x5095a1；loop probe_census 显示 CCBStage.cpp:7006 唯一 C2065 file；globals 补名后待 loop 复验"
     }
+  },
+  {
+    "id": "ev_0397",
+    "subject": "Logger::FormatException missing CBStageScene file global",
+    "claim": "PE .data 0x5dbf88 为 40 字符+NUL 文件路径 D:\\Project\\PAL3\\Combat\\CBStageScene.cpp；CCBStageScene ctor/Create/Destroy/LoadModel 共 5 处 FormatException 的 file 实参，push @0x51008a/0x5105af/0x510784/0x51147b/0x511547；补 globals g_szCBStageSceneCppPath char[41]，消除最后一个 C2065 file",
+    "evidence_refs": [
+      "PE .data 0x5dbf88 raw=41B D:\\Project\\PAL3\\Combat\\CBStageScene.cpp; xrefs 0x51008a ctor/0x5105af Create/0x510784 Destroy/0x51147b,0x511547 LoadModel",
+      "pipeline/_logs/loop_probe.log",
+      "data/status/probe_census.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-19",
+    "resolved": {
+      "date": "2026-12-19",
+      "verdict": "resolved",
+      "note": "idalib 枚举 nlist 仅此一个 file 标签；其余 D:\\Project\\PAL3 路径字符串均已有非 file 名并已生成 inline extern。补名后待 loop 复验"
+    }
   }
 ]

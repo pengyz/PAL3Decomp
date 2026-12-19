@@ -14974,6 +14974,13 @@
   "source": "binary A: PE .data 0x5dbe78 字节直读 39B + CCBStage::IsIdle 0x509540 push @0x5095a1; Logger::FormatException @0x53cef0",
   "type": "char[39]"
  },
+ "0x005dbf88": {
+  "evidence_level": "A",
+  "name": "g_szCBStageSceneCppPath",
+  "name_note": "PE .data 0x5DBF88 字节直读 40 字符 + NUL：D:\\Project\\PAL3\\Combat\\CBStageScene.cpp；CCBStageScene ctor/Create/Destroy/LoadModel 共 5 处 Logger::FormatException file 实参（decomp 名 file），IDB 仅此单个 file 标签",
+  "source": "binary A: PE .data 0x5dbf88 字节直读 41B + xrefs 0x51008a (CCBStageScene ctor 0x50fee0)/0x5105af (Create 0x510540)/0x510784 (Destroy 0x510610)/0x51147b,0x511547 (LoadModel 0x511340); Logger::FormatException @0x53cef0",
+  "type": "char[41]"
+ },
  "0x005dbc80": {
   "category": "data",
   "name": "aCbdataEfflinke",
