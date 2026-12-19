@@ -2361,22 +2361,18 @@
    "name": "DoSceneTransition",
    "evidence_level": "unverified",
    "sig_model": {
-    "return": "FILE *",
+    "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "double",
-      "name": "pData"
-     },
-     {
       "type": "int",
-      "name": "nVal"
+      "name": "nSaveIndex"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "ev_0408: binary 0x537a90 only reads [esp+4] as int save index (sprintf save\\pal%02d.arc, LODWORD(pData)); epilogue 0x5381bb mov eax,1 / ret 4 ⇒ int return (1 success/0 fail), single int param; replaces FILE* + double + int. 2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
   },
   "0x00539e70": {
    "name": "InsertAnimFrame",
