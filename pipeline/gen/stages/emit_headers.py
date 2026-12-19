@@ -3803,6 +3803,22 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
                 continue
             if not _nm:
                 _nm = (_m0 or {}).get('name') or _mapped_slot_name(cls_name, _slot_addr_hex, _vi)
+            # [adjustor thunk 不声明 2026-12-19] 调整 thunk 是编译器产物（sub ecx,N; jmp target）：
+            # 生成的 C++ 类里不能声明一个无定义的虚函数去占位；目标函数在基类/本类已有声明。
+            # 跳过槽声明（登记名集让方法循环的同址同名守卫一并跳过），
+            # 不改动目标函数声明/布局。CEffSParticle/CEffShock/CEffgbParticle 四槽实证。
+            _m_ann0 = {}
+            try:
+                _m_ann0 = (((_ann_s or {}).get('methods') or {}).get(
+                    '0x%08x' % int(_slot_addr_hex, 16)) or {})
+            except (ValueError, TypeError):
+                pass
+            if isinstance(_m_ann0, dict) and str(_m_ann0.get('role') or '') == 'adjustor_thunk':
+                for _tn in (_nm, _m_ann0.get('name'), (_m0 or {}).get('name'), _sl.get('name')):
+                    if _tn:
+                        _slot_names_by_addr.setdefault(
+                            _slot_key(_slot_addr_hex), set()).add(str(_tn).split('::')[-1])
+                continue
             # [#717] 继承槽：本类 methods 非空但无该地址 ⇒ 不发声明，靠基类（env 回退）
             if os.environ.get('PAL3_DISABLE_INHERIT_SLOT_SKIP') != '1' and _should_skip_inherited_slot(
                     bool(_methods_by_addr), _slot_addr_hex, list(_methods_by_addr.keys())):
