@@ -1,4 +1,4 @@
-[PLAN] skip 视图=plan payload 1753 条（唯一源=decompile_plan；不再读 skip_functions.json）
+[PLAN] skip 视图=plan payload 1752 条（唯一源=decompile_plan；不再读 skip_functions.json）
 [N20 selftest] 现役 N20a=0 N20b=0 N20c=0 (活性单测见 test_n20)
 [vtable] 改进: 168 → 152 (update vtable_baseline.json)
 [Holes] 结构洞（advisory；输入=注解 known_members+binary_size，不读 decomp）
@@ -53,7 +53,6 @@ WARN: CXX_GATE:baseline_stale:same_addr:0x44E980:OnVisible|Update
 WARN: CXX_GATE:baseline_stale:same_addr:0x4BEF50:_UIWnd|~UIWnd
 WARN: N15[advisory普查]: 7个有vtable类无ctor证据=伪造候选(身份案队列): CCBUICtrl,OpcodeEntryState,PalScriptWaitObj,ScreenEffectRingNode,SkillUI,SwordUI,UIPanel
 WARN: N16:退役字段遗留(迁移中, WARN) declaration_only=0 signature=30 sig=0 (structs 全域含 known_methods；清零后转硬错)
-WARN: REF:gen 树(1797703747)早于最新注解(1797704392)——生成头陈旧, resolve 结果以陈旧声明域为准; codegen 后复跑
 WARN: REF:sdk-platform-typedef globals:0x00573860:type type='const IID' —— SDK 平台 typedef（include/pal3 无定义，白名单 #693）
 WARN: N30全局重叠警告（4 类 447 对，判据/样例见 data/status/n30_explained.json）：无定义 35 / 容器视图 327 / 占位伪对象 78 / 元素视图 7
 WARN: N30: double-defined=0 / advisory=1 类,447 对
@@ -69,6 +68,7 @@ WARN: N20a[UIFrameContainer]:0x00442370 del 压制态 L1 载体(注册符号 va=
 WARN: N20a[UISceneFrm]:0x00459240 del 压制态 L1 载体(注册符号 va=0x00459240 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
 WARN: N20a[gbBinkVideo]:0x00524110 del 压制态 L1 载体(注册符号 va=0x00524110 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
 WARN: N22[dtor对偶闭环]: N22a 完全形缺失/误名 4 + N22b 裸claim 1 ——工作清单 data/status/n22_pair_closure.json(三态裁决逐案)
+WARN: name_drift: globals[0x005d54f8] 注解名'aQuad' != IDB名'pSrc'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x00a00215] 注解名'byte_A00215' != IDB名'dword_A00215'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x00a00219] 注解名'byte_A00219' != IDB名'dword_A00219'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x00a00220] 注解名'byte_A00220' != IDB名'dword_A00220'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)

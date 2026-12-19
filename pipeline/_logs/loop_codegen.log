@@ -1,6 +1,6 @@
   Cleaned: /home/peng/workspace/PAL3Decomp/pal3/src/
 [clean] Done
-[PLAN] skip 视图=plan payload 1753 条（唯一源=decompile_plan；不再读 skip_functions.json）
+[PLAN] skip 视图=plan payload 1752 条（唯一源=decompile_plan；不再读 skip_functions.json）
   [R91] 重归属路由 26 条（scope=batch0）: AddToArray, AllocSlotData, CreateChildWidget, GetUIElements, InitAction, InitState ...
 [ENUM-SHELL] skipped 2 nested-enum shell classes: UIButton_UIBUTTON_STATE, UIStaticFlex_State
 [adjudication-required] IDB 枚举无主(注解/gbengine 均无): LIGHT_TYPE ——不渲染, 待定谳(enums.json 或 domain_exclude)
@@ -10,16 +10,16 @@
 [C2011] ns-decls: 27 unique blocks, 5 byval-inc, 4 fwd-decls -> _ns_udts.h
 Generated 710 header files in /home/peng/workspace/PAL3Decomp/pal3/src
   With annotation layout: 852
-  With methods: 248
+  With methods: 249
   Enums: 48
   Template stubs: 0
   Phantom globals skipped: 69 (g_nUICameraFindNearestTargeState, g_nPAL3FullInitBuffer, dword_C10A18, dword_C10A1C, dword_C10A20, dword_C10A28, dword_C10A2C, dword_C10A30, dword_C10A38, dword_C10A3C)
     ... and 59 more
   [Freeze] synth globals frozen: 0 (/home/peng/workspace/PAL3Decomp/data/status/synth_globals_freeze.json)
-[PLAN] skip 视图=plan payload 1753 条（唯一源=decompile_plan；不再读 skip_functions.json）
+[PLAN] skip 视图=plan payload 1752 条（唯一源=decompile_plan；不再读 skip_functions.json）
   [R91] 重归属路由 26 条（scope=batch0）: AddToArray, AllocSlotData, CreateChildWidget, GetUIElements, InitAction, InitState ...
-  declared_globals refreshed post-emit: 2546
-  Globals: 2629 in globals.h
+  declared_globals refreshed post-emit: 2559
+  Globals: 2642 in globals.h
 
 [WARN] Header generation found 10 annotation conflicts (deduplicated):
   DUPLICATE METHOD: Actor::~Actor() (addr=0x004083d0)
@@ -32,16 +32,16 @@ Generated 710 header files in /home/peng/workspace/PAL3Decomp/pal3/src
   DUPLICATE METHOD: SceneMap::~SceneMap() (addr=0x00420290)
   DUPLICATE METHOD: TaskBookUI::TaskBookUI() (addr=0x0056b274)
   DUPLICATE METHOD: UICaption::~UICaption() (addr=0x0043a810)
-  Globals: 2621 in globals.cpp
-  Globals: 2621 in globals.cpp
+  Globals: 2634 in globals.cpp
+  Globals: 2634 in globals.cpp
   Scalar typedefs: 1 (type_aliases.json 显式别名唯一通道)
 Collecting functions from decomp...
-[PLAN] skip 视图=plan payload 1753 条（唯一源=decompile_plan；不再读 skip_functions.json）
+[PLAN] skip 视图=plan payload 1752 条（唯一源=decompile_plan；不再读 skip_functions.json）
   [collect-census] 空/无名=0 sub_=33 | dtor形: 发射=116 拒发(意图)=47 拒发(无身份)=1
-  Classes with methods: 244
+  Classes with methods: 245
   Free functions: 244
   [fold-carrier] 折叠载体自由符号: CEffObj→DestroyEffect
-[PLAN] skip 视图=plan payload 1753 条（唯一源=decompile_plan；不再读 skip_functions.json）
+[PLAN] skip 视图=plan payload 1752 条（唯一源=decompile_plan；不再读 skip_functions.json）
 [free_functions.h] 跳过 plan 排除集声明 13 条(#223)
 [L-VAR] WARN: 0x00538fa0 覆盖 pVal 但函数体内无声明行（参数变量？）
 [L-VAR] WARN: 0x004fce70 覆盖 v8 但函数体内无声明行（参数变量？）
@@ -49,10 +49,10 @@ Collecting functions from decomp...
 [L-VAR] WARN: 0x00408fd0 覆盖 pRoleTriple 但函数体内无声明行（参数变量？）
 [L-VAR] WARN: 0x004442b0 覆盖 v9 但函数体内无声明行（参数变量？）
 [L-VAR] WARN: 0x0052aab0 覆盖 v5 但函数体内无声明行（参数变量？）
-[PLAN] skip 视图=plan payload 1753 条（唯一源=decompile_plan；不再读 skip_functions.json）
+[PLAN] skip 视图=plan payload 1752 条（唯一源=decompile_plan；不再读 skip_functions.json）
 
-Generated 245 .cpp files (3675 functions) in /home/peng/workspace/PAL3Decomp/pal3/src
-  Combat/: 24 files
+Generated 246 .cpp files (3676 functions) in /home/peng/workspace/PAL3Decomp/pal3/src
+  Combat/: 25 files
   Data/: 1 files
   Effect/: 18 files
   GameBase/: 7 files
@@ -65,20 +65,20 @@ Generated 245 .cpp files (3675 functions) in /home/peng/workspace/PAL3Decomp/pal
   UI/: 16 files
 [recover_extern_decls] 回收 5 条裸函数声明
 [varargs] free_functions.h 行级补 ... 1 条
-S2 cpp: 247/247 ok | own-fail 0 | imported-only 0  (94s)
+S2 cpp: 248/248 ok | own-fail 0 | imported-only 0  (91s)
 Top root-cause headers (files blocked):
 report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
-[#772] match_objs LRU 删除 1595f42382efaf5d
-[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/04748f43d303fdc7/manifest.json (247 units)
+[#772] match_objs LRU 删除 04748f43d303fdc7
+[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/e7503b7f8330a37d/manifest.json (248 units)
 ================================================================================
 编译回归检测报告
 ================================================================================
-基线: 20261220_021759
-基线时间: 2026-12-20T02:17:59.447918
-检测时间: 2026-12-20T02:35:37.864290
+基线: 20261220_024256
+基线时间: 2026-12-20T02:42:56.556715
+检测时间: 2026-12-20T03:42:40.302452
 
 📊 摘要:
-  总文件数: 1008
+  总文件数: 1009
   新失败: 0
   新错误(真新增 (code,msg)): 0
   已修复: 0
@@ -86,29 +86,30 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
   持续失败: 21
 
 ✅ 未检测到回归。
-✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261220_023537.json
-   总文件数: 1008
-   成功: 987
+✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261220_034240.json
+   总文件数: 1009
+   成功: 988
    失败: 21
 
 [Regression] diff vs latest baseline:
 
 [Baseline] refreshing latest baseline...
   Fingerprinting probe census...
-  Snapshot saved: 20261220_023537
-    S2 247/247, errors=0, pass=247/247
-  Pruned old snapshot: 20261218_142539
+  Snapshot saved: 20261220_034240
+    S2 248/248, errors=0, pass=248/248
+  Pruned old snapshot: 20261218_153847
 
 [codegen-invariant] OK（无新增不变量破坏）
 Compile Regression Report
 ==================================================
 Baseline: 2026-12-17T14:13:55.640929
 Baseline S2: 232/232
-Current S2: 247/247
+Current S2: 248/248
 
 ✅ No regressions detected
 
-🎉 IMPROVEMENTS (15 files):
+🎉 IMPROVEMENTS (16 files):
+  + pal3/src/Combat/CCCTData.cpp
   + pal3/src/Misc/BillBoardFace.cpp
   + pal3/src/Misc/CTaskTpl_tagEffTaskParam_CEffCylinder.cpp
   + pal3/src/Misc/CTaskTpl_tagEffTaskParam_CEffGrid.cpp
@@ -125,7 +126,7 @@ Current S2: 247/247
   + pal3/src/Misc/tagRoleSlot.cpp
   + pal3/src/Misc/util.cpp
 
-Net change: +15 files
+Net change: +16 files
 
 [Probe] Running probe s2 so compile_regression sees THIS codegen's census...
 

@@ -602,7 +602,6 @@
 {"addr": "0x00504060", "name": "CCBStageCam::`scalar deleting destructor'(uint)", "file": "pal3/src/Combat/CCBStageCam.cpp", "status": "partial", "match_pct": 50.0, "size": 30}
 {"addr": "0x00504dd0", "name": "CCBStageCam::ResetViewport(void)", "file": "pal3/src/Combat/CCBStageCam.cpp", "status": "partial", "match_pct": 89.2, "size": 74}
 {"addr": "0x00504e60", "name": "CCBStageCam::GetData(void)", "file": "pal3/src/Combat/CCBStageCam.cpp", "status": "match_L1", "match_pct": 100.0, "size": 8}
-{"addr": "0x00504e70", "name": "CCBStageCam::CCBStageCam(void)", "file": "pal3/src/Combat/CCBStageCam.cpp", "status": "partial", "match_pct": 34.7, "size": 202}
 {"addr": "0x00505060", "name": "CCBStageCam::Reset(int,void const *)", "file": "pal3/src/Combat/CCBStageCam.cpp", "status": "partial", "match_pct": 4.7, "size": 106}
 {"addr": "0x005050d0", "name": "CCBStageCam::LoadEditorCam(int,int,void const *)", "file": "pal3/src/Combat/CCBStageCam.cpp", "status": "partial", "match_pct": 8.9, "size": 169}
 {"addr": "0x00505180", "name": "CCBStageCam::SaveEditorCam(int,int,int)", "file": "pal3/src/Combat/CCBStageCam.cpp", "status": "partial", "match_pct": 2.4, "size": 82}
@@ -806,6 +805,7 @@
 {"addr": "0x00519200", "name": "CCBUI::ShowDialogWindow(void)", "file": "pal3/src/Combat/CCBUI.cpp", "status": "partial", "match_pct": 4.4, "size": 45}
 {"addr": "0x00519230", "name": "CCBUI::ShowAIWindow(int)", "file": "pal3/src/Combat/CCBUI.cpp", "status": "partial", "match_pct": 84.8, "size": 33}
 {"addr": "0x00519260", "name": "CCBUI::IsResultWindowClosed(int,int,int,int,int,int,int,void const *)", "file": "pal3/src/Combat/CCBUI.cpp", "status": "partial", "match_pct": 10.8, "size": 166}
+{"addr": "0x00504e70", "name": "CCCTData::Save(void)", "file": "pal3/src/Combat/CCCTData.cpp", "status": "partial", "match_pct": 42.6, "size": 202}
 {"addr": "0x005230f0", "name": "CUtil::CUtil_005230f0(void)", "file": "pal3/src/Combat/CUtil.cpp", "status": "match_L1", "match_pct": 100.0, "size": 5}
 {"addr": "0x00523100", "name": "CUtil::Create(void)", "file": "pal3/src/Combat/CUtil.cpp", "status": "partial", "match_pct": 36.4, "size": 11}
 {"addr": "0x00523110", "name": "CUtil::Destroy(void)", "file": "pal3/src/Combat/CUtil.cpp", "status": "match_L1", "match_pct": 100.0, "size": 5}
@@ -972,6 +972,7 @@
 {"addr": "0x004cdc20", "name": "CEffMgr::RenderUpdate(void)", "file": "pal3/src/Effect/CEffMgr.cpp", "status": "partial", "match_pct": 55.6, "size": 36}
 {"addr": "0x004cdc50", "name": "CEffMgr::SetEffectsTimeScale(int)", "file": "pal3/src/Effect/CEffMgr.cpp", "status": "partial", "match_pct": 20.3, "size": 79}
 {"addr": "0x004cdca0", "name": "CEffMgr::CreateEffect(int,int,int,int,int)", "file": "pal3/src/Effect/CEffMgr.cpp", "status": "partial", "match_pct": 7.2, "size": 552}
+{"addr": "0x004cded0", "name": "CEffMgr::InitEffClass(void)", "file": "pal3/src/Effect/CEffMgr.cpp", "status": "partial", "match_pct": 98.8, "size": 245}
 {"addr": "0x004cdfd0", "name": "CEffMgr::FindEffSlot(int)", "file": "pal3/src/Effect/CEffMgr.cpp", "status": "partial", "match_pct": 59.5, "size": 37}
 {"addr": "0x004ce000", "name": "CEffMgr::FindEffByID(int)", "file": "pal3/src/Effect/CEffMgr.cpp", "status": "match_L1", "match_pct": 100.0, "size": 48}
 {"addr": "0x004ce030", "name": "CEffMgr::AddEditorTask(int *,int)", "file": "pal3/src/Effect/CEffMgr.cpp", "status": "partial", "match_pct": 25.8, "size": 132}
@@ -982,7 +983,7 @@
 {"addr": "0x004ce5f0", "name": "CEffMgr::SetTimeScale(float)", "file": "pal3/src/Effect/CEffMgr.cpp", "status": "partial", "match_pct": 60.9, "size": 156}
 {"addr": "0x004ce690", "name": "CEffMgr::CreateEff(int)", "file": "pal3/src/Effect/CEffMgr.cpp", "status": "partial", "match_pct": 47.7, "size": 342}
 {"addr": "0x004cea80", "name": "CEffMgr::ReleaseCompletedEffects(void)", "file": "pal3/src/Effect/CEffMgr.cpp", "status": "partial", "match_pct": 2.8, "size": 108}
-{"addr": "0x004ceda0", "name": "CEffMgr::RunEffGroup(char *,float,char *,float,uint)", "file": "pal3/src/Effect/CEffMgr.cpp", "status": "partial", "match_pct": 23.2, "size": 276}
+{"addr": "0x004ceda0", "name": "CEffMgr::RunEffGroup(char *,int,char *)", "file": "pal3/src/Effect/CEffMgr.cpp", "status": "partial", "match_pct": 23.2, "size": 276}
 {"addr": "0x004cefe0", "name": "CEffMgr::CreateSParticleEffect(char const *,int,char const *)", "file": "pal3/src/Effect/CEffMgr.cpp", "status": "partial", "match_pct": 27.9, "size": 276}
 {"addr": "0x004cf100", "name": "CEffMgr::IsAllEffGroupStop(char *,int,char *)", "file": "pal3/src/Effect/CEffMgr.cpp", "status": "partial", "match_pct": 22.9, "size": 279}
 {"addr": "0x004cf220", "name": "CEffMgr::CreateModelEffect(char const *,int,char const *)", "file": "pal3/src/Effect/CEffMgr.cpp", "status": "partial", "match_pct": 26.8, "size": 276}
@@ -993,7 +994,7 @@
 {"addr": "0x004cfb20", "name": "CEffMgr::CreateShockEffect(char const *,int,char const *)", "file": "pal3/src/Effect/CEffMgr.cpp", "status": "partial", "match_pct": 23.2, "size": 276}
 {"addr": "0x004d22f0", "name": "CEffMgr::UpdateKeyframe(int)", "file": "pal3/src/Effect/CEffMgr.cpp", "status": "partial", "match_pct": 29.3, "size": 2839}
 {"addr": "0x004d58a0", "name": "CEffMgr::Reset(void)", "file": "pal3/src/Effect/CEffMgr.cpp", "status": "match_L1", "match_pct": 100.0, "size": 44}
-{"addr": "0x004cec80", "name": "CEffModel::CreateInstance(CEffModel *,int,CEffModel *)", "file": "pal3/src/Effect/CEffModel.cpp", "status": "partial", "match_pct": 17.2, "size": 279}
+{"addr": "0x004cec80", "name": "CEffModel::CreateInstance(char const *,int,char const *)", "file": "pal3/src/Effect/CEffModel.cpp", "status": "partial", "match_pct": 17.2, "size": 279}
 {"addr": "0x004cfc70", "name": "CEffModel::CEffModel(void)", "file": "pal3/src/Effect/CEffModel.cpp", "status": "partial", "match_pct": 31.9, "size": 138}
 {"addr": "0x004cfd20", "name": "CEffModel::`scalar deleting destructor'(uint)", "file": "pal3/src/Effect/CEffModel.cpp", "status": "match_L1", "match_pct": 100.0, "size": 30}
 {"addr": "0x004d0ca0", "name": "CEffModel::`scalar deleting destructor'(uint)", "file": "pal3/src/Effect/CEffModel.cpp", "status": "partial", "match_pct": 50.0, "size": 8}
@@ -1117,7 +1118,7 @@
 {"addr": "0x004c8e90", "name": "CEffgbParticle::RenderEffectPass(float)", "file": "pal3/src/Effect/CEffgbParticle.cpp", "status": "partial", "match_pct": 18.1, "size": 559}
 {"addr": "0x004c90c0", "name": "CEffgbParticle::ProcCommonTask(ulong)", "file": "pal3/src/Effect/CEffgbParticle.cpp", "status": "partial", "match_pct": 16.0, "size": 407}
 {"addr": "0x004c9260", "name": "CEffgbParticle::GetEditorTaskDescription(int)", "file": "pal3/src/Effect/CEffgbParticle.cpp", "status": "match_L1", "match_pct": 100.0, "size": 120}
-{"addr": "0x004ceb60", "name": "CEffgbParticle::CreateInstance(CEffgbParticle *,int,CEffgbParticle *)", "file": "pal3/src/Effect/CEffgbParticle.cpp", "status": "partial", "match_pct": 15.6, "size": 276}
+{"addr": "0x004ceb60", "name": "CEffgbParticle::CreateInstance(char const *,int,char const *)", "file": "pal3/src/Effect/CEffgbParticle.cpp", "status": "partial", "match_pct": 15.6, "size": 276}
 {"addr": "0x004d0a60", "name": "CEffgbParticle::DestroyEffect(void)", "file": "pal3/src/Effect/CEffgbParticle.cpp", "status": "partial", "match_pct": 40.0, "size": 25}
 {"addr": "0x004cd0a0", "name": "CMeteorChain::~CMeteorChain(void)", "file": "pal3/src/Effect/CMeteorChain.cpp", "status": "match_L1", "match_pct": 100.0, "size": 46}
 {"addr": "0x004cd340", "name": "CMeteorChain::AddNewNode(gbVec3D *,float)", "file": "pal3/src/Effect/CMeteorChain.cpp", "status": "partial", "match_pct": 34.9, "size": 83}
@@ -3176,7 +3177,7 @@
 {"addr": "0x00419200", "name": "ScriptSystem::SmoothTrackTarget(float,float,float,float)", "file": "pal3/src/Script/ScriptSystem.cpp", "status": "partial", "match_pct": 18.2, "size": 691}
 {"addr": "0x004194c0", "name": "ScriptSystem::UpdateObjects(float)", "file": "pal3/src/Script/ScriptSystem.cpp", "status": "partial", "match_pct": 20.5, "size": 454}
 {"addr": "0x0041efa0", "name": "ScriptSystem::Init(void)", "file": "pal3/src/Script/ScriptSystem.cpp", "status": "partial", "match_pct": 40.3, "size": 372}
-{"addr": "0x004890a0", "name": "ScriptSystem::ProcessScriptEvent(int,int,int)", "file": "pal3/src/Script/ScriptSystem.cpp", "status": "partial", "match_pct": 19.3, "size": 2809}
+{"addr": "0x004890a0", "name": "ScriptSystem::ProcessScriptEvent(int,int,int)", "file": "pal3/src/Script/ScriptSystem.cpp", "status": "partial", "match_pct": 19.2, "size": 2809}
 {"addr": "0x00494040", "name": "EquipUI::UpdateSlot(int,int,int)", "file": "pal3/src/UI/EquipUI.cpp", "status": "partial", "match_pct": 30.4, "size": 161}
 {"addr": "0x00494250", "name": "EquipUI::ResetProgressList(void)", "file": "pal3/src/UI/EquipUI.cpp", "status": "partial", "match_pct": 37.6, "size": 869}
 {"addr": "0x00494d70", "name": "EquipUI::HandleInput(int,int)", "file": "pal3/src/UI/EquipUI.cpp", "status": "partial", "match_pct": 24.8, "size": 3859}

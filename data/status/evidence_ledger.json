@@ -5714,9 +5714,13 @@
       "binary objdump 0x4cded0 linear registration calls"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "InitEffClass 0x4cded0 经 RunEffGroup ABI 更正后 Hex-Rays 成功bulk decompile，移除 plan exclude 后 codegen 发射定义；loop4 /tmp/linkfix_loop4.log S2 248/248 errors0 L1 625 link declared_undefined 4→2 (剩余 sub_53F570/ProcessNearby)。"
+    }
   },
   {
     "id": "ev_0344",
@@ -6710,9 +6714,13 @@
       "data/status/s4_diff_detail.json 0x004c2850"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-20",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "commit d22453882; loop6 S2 247/247 errors0 L1 628->629; CEffSParticle.cpp L1 2->3; ForwardToCallee match_L1 100%; /tmp/byte_match_loop6.log"
+    }
   },
   {
     "id": "ev_0411",
@@ -6794,9 +6802,13 @@
       "data/pdb/pdb_export.json PAL3A RunEffGroup(int,float,float,float,unsigned long) reference only"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-20",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "CEffMgr::RunEffGroup sig_model 已改 thiscall 3参(char*,int,char*)（CEffMgr.json），InitEffClass decompile None 根因消除；loop4 /tmp/linkfix_loop4.log: S2 248/248 errors0 L1 625 link declared_undefined 4→2；check PASS。"
+    }
   },
   {
     "id": "ev_0416",
@@ -6811,9 +6823,13 @@
       "data/status/probe_census.json (loop3 C2511 CEffSParticle.cpp)"
     ],
     "authority": "B",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-20",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "commit d22453882; emit_headers vtable slot thiscall fnptr rewrite applied; loop6 L1 629 errors0; /tmp/byte_match_loop6.log"
+    }
   },
   {
     "id": "ev_0417",
@@ -6826,9 +6842,13 @@
       "asm/pal3/decomp/CEffModel_CreateInstanceCEffModel_int_CEffModel_004cec80.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-20",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "13 个效果字符串 globals 注解 + CEffgbParticle/CEffModel CreateInstance pSrc/pParam→const char* 已落地；loop4 /tmp/linkfix_loop4.log: S2 248/248 errors0 L1 625 link buckets 4(crt2+declared_undefined2)；InitEffClass 链接符号消除。"
+    }
   },
   {
     "id": "ev_0418",
@@ -6842,8 +6862,33 @@
       "pipeline/_logs/loop4.log (regression_detection)"
     ],
     "authority": "B",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-20",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "commit d22453882; forward declarations exclude calling-convention keywords; loop6 probe0 errors0 S2 247/247; /tmp/byte_match_loop6.log"
+    }
+  },
+  {
+    "id": "ev_0419",
+    "subject": "stage4 PMF 宿主类选择（多继承→偏移0单继承基数）",
+    "claim": "Hex-Rays __thiscall* 参数实为 4 字节代码指针；stage4 成员指针回调转换在多继承类上误用 8 字节 PMF(this+adjust)，改为偏移0单继承基数类作宿主；CEffSParticle::ForwardToCallee 0x4c2850 生成字节与原二进制一致",
+    "evidence_refs": [
+      "pipeline/gen/sig_resolve.py:97-128",
+      "pipeline/gen/stages/stage4_substitution.py:1253-1268",
+      "data/annotations/structs/CEffSParticle.json 0x004c2850",
+      "pal3/src/Effect/CEffSParticle.cpp:29-33",
+      "pal3/src/Effect/CEffSParticle.h:35",
+      "tests/test_stage4_fnptr_callbacks.py"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "commit d22453882; stage4 PMF host offset-0 single-inheritance base; compiled CEffSParticle ForwardToCallee bytes match original; loop6 L1 628->629; /tmp/byte_match_loop6.log"
+    }
   }
 ]
