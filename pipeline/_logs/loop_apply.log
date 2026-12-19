@@ -51,9 +51,10 @@ WARN: CXX_GATE:baseline_stale:same_addr:0x44E980:OnVisible|Update
 WARN: CXX_GATE:baseline_stale:same_addr:0x4BEF50:_UIWnd|~UIWnd
 WARN: N15[advisory普查]: 7个有vtable类无ctor证据=伪造候选(身份案队列): CCBUICtrl,OpcodeEntryState,PalScriptWaitObj,ScreenEffectRingNode,SkillUI,SwordUI,UIPanel
 WARN: N16:退役字段遗留(迁移中, WARN) declaration_only=0 signature=30 sig=0 (structs 全域含 known_methods；清零后转硬错)
+WARN: REF:gen 树(1797687863)早于最新注解(1797688495)——生成头陈旧, resolve 结果以陈旧声明域为准; codegen 后复跑
 WARN: REF:sdk-platform-typedef globals:0x00573860:type type='const IID' —— SDK 平台 typedef（include/pal3 无定义，白名单 #693）
-WARN: N30全局重叠警告（4 类 445 对，判据/样例见 data/status/n30_explained.json）：无定义 35 / 容器视图 327 / 占位伪对象 78 / 元素视图 5
-WARN: N30: double-defined=0 / advisory=1 类,445 对
+WARN: N30全局重叠警告（4 类 447 对，判据/样例见 data/status/n30_explained.json）：无定义 35 / 容器视图 327 / 占位伪对象 78 / 元素视图 7
+WARN: N30: double-defined=0 / advisory=1 类,447 对
 WARN: N13b:TaskBookUI::TaskBookUI@0x0056b274 发射路由=注解methods直通(依赖apply新鲜度)
 WARN: N13b:UIFrameWnd::_UIFrameWnd_completeDtor@0x00442d40 发射路由=注解methods直通(依赖apply新鲜度)
 WARN: N20a[CCBUI]:0x00516100 del 压制态 L1 载体(注册符号 va=0x00516100 当前 match_L1, 字节匹配=最高证据级; O5 架构下配对与压制正交——del 压制 advisory(coverage 棘轮兜底))
@@ -84,6 +85,10 @@ WARN: name_drift: globals[0x00d8b4a0] 注解名'dword_D8B4A0' != IDB名'unk_D8B4
 WARN: name_drift: globals[0x0056af80] 注解名'stru_56AF80' != IDB名'byte_56AF80'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x005706cc] 注解名'stru_5706CC' != IDB名'byte_5706CC'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x0060bdc8] 注解名'stru_60BDC8' != IDB名'dword_60BDC8'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x005dc228] 注解名'g_szCBStageShadowCppPath' != IDB名'file'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x005de8fc] 注解名'g_szCBSystemCppPath' != IDB名'aDProjectPal3Co_6_0'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x005dfd6c] 注解名'g_szCBUICppPath' != IDB名'aDProjectPal3Co_7_0'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
+WARN: name_drift: globals[0x005ef88c] 注解名'g_szEncampmentSceneCppPath' != IDB名'aDProjectPal3Su'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x00d927ac] 注解名'unk_D927AC' != IDB名'dword_D927AC'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x00d92b91] 注解名'unk_D92B91' != IDB名'dword_D92B91'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
 WARN: name_drift: globals[0x0056b364] 注解名'stru_56B364' != IDB名'byte_56B364'(decomp引用中, 非skip——改名链应已覆盖, 仅提示)
@@ -114,7 +119,7 @@ WARN: N23[STRUCT-HOLE] 新增类 UIPanel uncovered=155B
   unknown: _fix_637_member_zero_subscript (pipeline/gen/stages/stage5_fixup.py:5410)
   unknown: _fix_637_unknown_libname (pipeline/gen/stages/stage5_fixup.py:5389)
   …余 90 条 unknown（PAL3_FIXUP_PROOF_FULL=1 看全量）
-  (advisory 明细 64 条已折叠为 8 类；PAL3_CHECK_FULL_WARN=1 看明细)
+  (advisory 明细 69 条已折叠为 8 类；PAL3_CHECK_FULL_WARN=1 看明细)
 
 0 new errors, 8 warnings — PASS
 

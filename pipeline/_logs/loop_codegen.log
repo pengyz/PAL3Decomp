@@ -18,8 +18,8 @@ Generated 710 header files in /home/peng/workspace/PAL3Decomp/pal3/src
   [Freeze] synth globals frozen: 0 (/home/peng/workspace/PAL3Decomp/data/status/synth_globals_freeze.json)
 [PLAN] skip 视图=plan payload 1753 条（唯一源=decompile_plan；不再读 skip_functions.json）
   [R91] 重归属路由 26 条（scope=batch0）: AddToArray, AllocSlotData, CreateChildWidget, GetUIElements, InitAction, InitState ...
-  declared_globals refreshed post-emit: 2531
-  Globals: 2614 in globals.h
+  declared_globals refreshed post-emit: 2546
+  Globals: 2629 in globals.h
 
 [WARN] Header generation found 10 annotation conflicts (deduplicated):
   DUPLICATE METHOD: Actor::~Actor() (addr=0x004083d0)
@@ -32,8 +32,8 @@ Generated 710 header files in /home/peng/workspace/PAL3Decomp/pal3/src
   DUPLICATE METHOD: SceneMap::~SceneMap() (addr=0x00420290)
   DUPLICATE METHOD: TaskBookUI::TaskBookUI() (addr=0x0056b274)
   DUPLICATE METHOD: UICaption::~UICaption() (addr=0x0043a810)
-  Globals: 2606 in globals.cpp
-  Globals: 2606 in globals.cpp
+  Globals: 2621 in globals.cpp
+  Globals: 2621 in globals.cpp
   Scalar typedefs: 1 (type_aliases.json 显式别名唯一通道)
 Collecting functions from decomp...
 [PLAN] skip 视图=plan payload 1753 条（唯一源=decompile_plan；不再读 skip_functions.json）
@@ -65,17 +65,17 @@ Generated 244 .cpp files (3672 functions) in /home/peng/workspace/PAL3Decomp/pal
   UI/: 16 files
 [recover_extern_decls] 回收 5 条裸函数声明
 [varargs] free_functions.h 行级补 ... 1 条
-S2 cpp: 246/246 ok | own-fail 0 | imported-only 0  (97s)
+S2 cpp: 246/246 ok | own-fail 0 | imported-only 0  (48s)
 Top root-cause headers (files blocked):
 report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
-[#772] match_objs LRU 删除 99c3c012db593823
-[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/746f8fda19e641ec/manifest.json (246 units)
+[#772] match_objs LRU 删除 2afb3c3084f4d099
+[#772] obj kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/3360ce68293600ae/manifest.json (246 units)
 ================================================================================
 编译回归检测报告
 ================================================================================
-基线: 20261219_192658
-基线时间: 2026-12-19T19:26:58.860901
-检测时间: 2026-12-19T19:47:49.282177
+基线: 20261219_195531
+基线时间: 2026-12-19T19:55:31.682204
+检测时间: 2026-12-19T22:08:56.827469
 
 📊 摘要:
   总文件数: 1007
@@ -86,7 +86,7 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
   持续失败: 21
 
 ✅ 未检测到回归。
-✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261219_194749.json
+✅ 基线已保存: /home/peng/workspace/PAL3Decomp/data/status/baselines/20261219_220856.json
    总文件数: 1007
    成功: 986
    失败: 21
@@ -95,9 +95,9 @@ report -> /home/peng/workspace/PAL3Decomp/data/status/probe_census.json
 
 [Baseline] refreshing latest baseline...
   Fingerprinting probe census...
-  Snapshot saved: 20261219_194749
+  Snapshot saved: 20261219_220856
     S2 246/246, errors=0, pass=246/246
-  Pruned old snapshot: 20261217_130007
+  Pruned old snapshot: 20261217_135218
 
 [codegen-invariant] OK（无新增不变量破坏）
 Compile Regression Report
