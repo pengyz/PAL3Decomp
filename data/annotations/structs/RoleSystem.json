@@ -2810,10 +2810,10 @@
     },
     "0x00410430": {
       "name": "RenderMainRole",
-      "evidence_level": "unverified",
+      "evidence_level": "A",
       "sig_model": {
         "return": "void",
-        "cc": "thiscall",
+        "cc": "cdecl",
         "params": [
           {
             "type": "void *",
@@ -2824,7 +2824,8 @@
         "pending": false
       },
       "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(RenderMainRole)",
-      "name_note": "[static裁决 20261123] 探针 static_thiscall_adjudicator_20261123 调用点ecx装载实锤=thiscall ABI真值, static标记删除(静态形调用点push实参无ecx=运行期ABI坏). cc=thiscall保留"
+      "name_note": "[ev_0428] 二进制裁决: 唯一直接调用点 0x405f64 push esi; call 0x410430; add esp,4（调用者清栈、无ECX装载），函数体不用this、仅[esp+4]栈参、两分支尾c3 => cdecl静态类函数；此前 static_thiscall_adjudicator_20261123 的 thiscall 结论与调用点实测矛盾，撤销。",
+      "source": "[ev_0428] original/PAL3.exe 0x00410430 反汇编/字节 + 0x00405f64 调用点; decomp RoleSystem_RenderMainRolevoid_00410430.json"
     },
     "0x004132b0": {
       "name": "MoveToTileCheck",
