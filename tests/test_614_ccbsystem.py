@@ -3,17 +3,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline'))
 sys.path.insert(0, str(ROOT / 'pipeline/gen'))
-from stages.stage5_fixup import _fix_614_nval_ptr, _fix_614_pmf
-
-
-def test_nval_ptr_decl_and_assign():
-    s = ('    int nVal3; /* P-A5: Hex-Rays leaked synthetic local */\n'
-         '    nVal3 = (unsigned long)((void *)-1);\n'
-         '    if ( (void *)p != nVal3 )\n')
-    out = _fix_614_nval_ptr(s)
-    assert 'void * nVal3;' in out
-    assert 'nVal3 = (void *)-1;' in out
-    assert '(unsigned long)((void *)' not in out
+from stages.stage5_fixup import _fix_614_pmf
 
 
 def test_pmf_compare_uses_bitcast_and_typed_pmf():

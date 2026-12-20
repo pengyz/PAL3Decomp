@@ -170,3 +170,12 @@ PY
 - 生成源虽已无空桩（0 条），但 `pipeline/gen/stages/emit_cpp.py::_emit_virtual_stubs` 仍保留 #587/#599 的 N33 自动合成逻辑，属于 latent 降级路径。已改为只保留注释空 TU（稳定单元数），永不合成 unresolved 虚函数定义；未解析符号统一交给严格链接门禁 fail-closed。
 - 新增 `tests/test_emit_virtual_stubs_retired.py`：即使 link_census 含 unresolved 虚函数符号且 N33 标 empty_stub，输出也只有注释、无 `Class::Method` 定义/无 include。
 - 隔离 loss-emitstub loop（`pipeline/_logs/loss_emitstub_loop1.log`）与主库权威 loop（`/home/peng/workspace/main_loop_after_emitstub.log`）：S2 249/249、errors 0、L1 644、link buckets 0，`_virtual_stubs.cpp` 仅注释。
+
+## 14. P-A5 泄漏 nValN 局部合成退役（2026-12-21；ev_0473/ev_0474）
+
+发现 stage5 的 P-A5 规则会给 Hex-Rays 未声明的 `nValN` 标识符补一个 `int`/`void*` 栈局部；这些标识符实际是两个**缺失的全局**，补局部等于静默遮蔽真实绑定：
+
+- `0x00d8e480` = `g_nScriptFogParamC`（int）：`ClearIntParams` 与 A/B 一起清零，`Op_Enable_SwordSkill` 从三条字符串取第 3 个值，`Op_FogH` 作为 `CEffMgr::Init` 第 4 个雾参数，`Op_Snow` 写 `SceneObject[42]`。A 级证据 ev_0473。
+- `0x005dc3dc` = `g_nPendingCombatRoleIndex`（int）：`CCBSystem::CheckBattleEnd` 17 处直接读写；角色循环中保存当前索引、两处重置 `-1`，后续用于 `GetRoleField`/`qmemcpy`/玩家集分派。该状态必须跨 `CheckBattleEnd` 调用持久；P-A5 的局部声明会把全局行为改成栈局部语义（且 #614 曾改为 `void*`）。A 级证据 ev_0474。
+
+两全局已补 `globals.json`；`_declare_leaked_nval_locals` 与 `_fix_614_nval_ptr` 改为 no-op（后续泄漏由编译/链接 fail-closed，必须补注解）。pytest 4 passed；隔离 loop S2 249/249 errors0 L1 644 link0；生成源确认使用两全局且无 P-A5 注释/局部。

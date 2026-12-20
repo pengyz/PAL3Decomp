@@ -6403,3 +6403,12 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 
 - `0x00541490`：`e9 2b 01 00 00` 跳转到 `0x005415c0`（UIQuadManager::Destroy）；`0x00541630 InitUIQuadManagerSingleton` 原为 `mov ecx,0x1894d90; jmp 0x541490`，但旧 `external_exclusions` 把 0x541490 标为 crt_sub_00541490/compiler_thunk，生成了 `(*(void (__cdecl *)(...))0x00541490)(&stru_1894D90, v0)`（丢 this/错 ABI）。修复：functions.json 申明 0x00541490 `j_UIQuadManager_Destroy`（thiscall void(UIQuadManager *this)），external_exclusions 改 decompile/A；生成 `j_UIQuadManager_Destroy` 转发 `UIQuadManager::Destroy()`，atexit wrapper 调用符号（free_functions.cpp:11689）。
 - 隔离 loss-alias loop1（`pipeline/_logs/loss_alias_loop1.log`）：S2 249/249 errors0 L1 644；新增 tests/test_ui_quad_destroy_alias.py 回归锁。证据台账 ev_0471（A/resolved）。
+
+## 2026-12-21 泄漏 nValN 合成局部退役：修复两个缺失全局（ev_0473/ev_0474）
+
+- 新增 `globals.json` 全局：
+  - `0x00d8e480` → `g_nScriptFogParamC`（int，game_state，A）。二进制 `0x438924/0x43896d/0x4389a9/0x438a02` 直接操作数；与 `g_nScriptFogParamA/B`（0xd8e478/0xd8e47c）同组，`ClearIntParams` 清零三值，`Op_Enable_SwordSkill` 读三段字符串，`Op_FogH` 作为 `CEffMgr::Init` 第四参传入，`Op_Snow` 写 `SceneObject[42]`。证据台账 ev_0473。
+  - `0x005dc3dc` → `g_nPendingCombatRoleIndex`（int，game_state，A）。`CCBSystem::CheckBattleEnd` 内 17 处直接引用：`0x513b17` 存角色循环索引，`0x513e28/0x513e3e` 置 `-1`，其余用于 `GetRoleField`/`qmemcpy`/玩家集分派；是跨调用持久的函数内静态/全局状态。证据台账 ev_0474。
+- stage5 `_declare_leaked_nval_locals`（P-A5 #528）与 `_fix_614_nval_ptr`（#614）改为 no-op：不再为未声明 `nValN` 合成 `int`/`void*` 局部（此前静默遮蔽真实全局，`CheckBattleEnd` 的 `nVal3` 还会丢失跨调用持久性）。缺绑定应由编译/链接门禁 fail-closed，必须补注解。
+- 更新 `tests/test_leaked_nval_local.py`（断言不注入）、`tests/test_614_ccbsystem.py`（移除 nval 转换测试）。`tests/test_leaked_nval_local.py tests/test_614_ccbsystem.py` 4 passed。
+- 隔离 `loss-leaklocal` full loop（`pipeline/_logs/loss_leaklocal_loop1.log`）：apply60.9/export284.0/codegen587.5/probe423.4/match95.4s；**S2 249/249 · errors 0 · L1 644 · link buckets 0**；生成源 `PalScript.cpp` 使用 `g_nScriptFogParamC`，`CCBSystem.cpp` 使用 `g_nPendingCombatRoleIndex`，无 `nVal3/nVal4` 局部注入。
