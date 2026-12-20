@@ -124,13 +124,20 @@
    "name": "UpdateRenderInfo",
    "name_source": "IDA语义分析 2026-11-01 批8",
    "name_note": "渲染信息更新（RenderInfoObj+Matrix4）",
+   "evidence_level": "A",
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
-    "params": [],
+    "params": [
+     {
+      "type": "int",
+      "name": null
+     }
+    ],
     "varargs": false,
     "pending": false
-   }
+   },
+   "sig_note": "ev_0433: 0x004b80ae 尾部 c2 04 00 ret 4 证明存在 1 个 4 字节栈参数；函数体未显式使用该参数，类型不可观测，按 unnamed int 占位；原 sig_model params=[] 缺参。"
   },
   "0x004b7f80": {
    "name": "RenderTransformed",
