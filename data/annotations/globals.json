@@ -12389,8 +12389,10 @@
  },
  "0x017a89e8": {
   "category": "const_data",
-  "name": "Buffer",
-  "source": "export_reimport | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账） | [name_drift对齐 20261122] 注解名 'byte_17A89E8' → IDB名 'Buffer'(decomp引用真值, pipeline-data-flow-law)",
+  "evidence_level": "A",
+  "name": "g_szCombatSlotButtonTexturePath",
+  "name_note": "ev_0475: A级二进制证据——objdump 0x4dbed0..0x4dbf10 显示全镜像仅两处 xref：0x4dbee1 push 0x017a89e8（sprintf 目的缓冲；0x4dbedc push 0x5d5a44 = format '%s\\%s.tga'；call 0x553082 为 sprintf 包装），0x4dbef7 push 0x017a89e8（call 0x4426b0 UIPushButton::CreateFromTemplate 的 pTemplate 实参），均在 CCBAttackSequen::InitCombatSlot(0x4dbe60) 内（写后紧接使用）。大小 256B = 下一注解全局 0x017a8ae8 - 0x017a89e8，未改类型/布局。Hex-Rays 将全局泄漏为未声明标识符 Buffer；旧 stage5 P-A4 合成局部 char Buffer[260] 反而遮蔽持久全局，已退役。",
+  "source": "export_reimport | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账） | [name_drift对齐 20261122] 注解名 'byte_17A89E8' → IDB名 'Buffer'(decomp引用真值, pipeline-data-flow-law) | [2026-12-21 语义正名 ev_0475] 'Buffer' → g_szCombatSlotButtonTexturePath（A: 0x4dbee1 sprintf dest + 0x4dbef7 CreateFromTemplate pTemplate；format 0x5d5a44 '%s\\%s.tga'；仅此二 xref；char[256] 由 0x017a8ae8-0x017a89e8 定界）",
   "type": "char[256]"
  },
  "0x017a8ae8": {

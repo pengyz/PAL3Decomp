@@ -3979,23 +3979,12 @@ def _run_inner(code, ctx):
     code = code.replace('m_TempStorageNGH = (std::codecvt_base *)this->m_TempStorageNGH;',
                         'm_TempStorageNGH = (Actor *)this->m_TempStorageNGH;')
 
-    # P-A4 (2026-11-09) Hex-Rays 泄漏的未声明路径缓冲: sprintf(Buffer,...) 用了
-    #   local_vars 未含的标识符(IDA decomp 缺陷, CCBAttackSequen InitCombatSlot 实证)。
-    #   体引用 Buffer 且无声明 → 函数定义行后合成 char Buffer[260](MAX_PATH 惯例)。
-    if re.search(r'\bsprintf\(\s*Buffer\s*,', code) and not re.search(r'\bchar\s+Buffer\s*\[', code):
-        _lines_b = code.split('\n')
-        for _bi, _bl in enumerate(_lines_b):
-            _s = _bl.strip()
-            # 函数定义行: ')' 结尾(可带行尾{)且下一行(或本行)以 '{' 开——K&R 分行风格实证
-            _is_def = (_s.endswith(')') or _s.endswith('{')) and '(' in _s and \
-                not _s.startswith(('if', 'for', 'while', 'switch', 'else', 'return', '//')) and \
-                '=' not in _s.split('(')[0]
-            _next_open = _bi + 1 < len(_lines_b) and _lines_b[_bi + 1].strip().startswith('{')
-            if _is_def and (_s.endswith('{') or _next_open):
-                _ins = _bi + 2 if _next_open else _bi + 1
-                _lines_b.insert(_ins, '    char Buffer[260]; /* P-A4: Hex-Rays leaked undeclared path buffer */')
-                code = '\n'.join(_lines_b)
-                break
+    # P-A4 RETIRED (2026-12-21, ev_0475): Hex-Rays leaked undeclared identifier
+    #   `Buffer` in CCBAttackSequen::InitCombatSlot was the annotated global
+    #   0x017a89e8 (now g_szCombatSlotButtonTexturePath, char[256]); synthesizing
+    #   `char Buffer[260]` here shadowed the persistent global.  No local
+    #   declaration is synthesized: unresolved identifiers must fail closed at
+    #   compile/link and be fixed in the annotation layer instead.
 
 
     # P-A2 (2026-11-09) 数据成员的基类限定剥除: obj.Class::dataField → obj.dataField
