@@ -5934,9 +5934,13 @@
       "data/annotations/structs/CEffShock.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "Resolved by ev_0430: true owner/name is CEffQuake::CEffQuake ctor at 0x4d3280; old CEffShock::GetEditorTaskDescription_3280 entry removed; worktree loop S2 249/249 errors0 L1 634 link buckets1"
+    }
   },
   {
     "id": "ev_0359",
@@ -7100,8 +7104,29 @@
       "data/pdb/pdb_export.json ??0CEffQuake@@QAE@XZ"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-20",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "Fixed in commit pending: moved 0x4d3280 from CEffShock to CEffQuake::CEffQuake (A-level vptr/field evidence); worktree full loop S2 249/249 errors0 L1 634, link buckets1, log /tmp/semantic_loop_batch3b.log"
+    }
+  },
+  {
+    "id": "ev_0431",
+    "subject": "0x4D3300 CEffQuake complete_dtor role/signature",
+    "claim": "0x004d3300 is CEffQuake complete destructor (called by scalar deleting destructor 0x4d32e0 at 0x4d32e3; ret at 0x4d3386 with no stack params, body adjusts vptrs 0x56fa88/0x56fa7c/0x56fac4 and frees arrays); current annotation flags=[dtor] but sig_model BOOL thiscall(int) is stale from IDA signature, causing dtor_intent data_suspect so complete dtor body not emitted, leaving ??1CEffQuake unresolved after ctor 0x4d3280 was annotated. Fix sig_model to void thiscall params[] and role=complete_dtor.",
+    "evidence_refs": [
+      "original/PAL3.exe 0x4d32e3 call 0x4d3300; 0x4d3386 ret (no stack arg); binary_size=48; vptrs 0x56fa88/0x56fa7c; vtables 0x56fa88/0x56fa7c",
+      "asm/pal3/decomp/CEffQuake_004d3300.json (IDA signature BOOL __thiscall(CEffQuake*,int) artifact; body frees CTaskTpl arrays and returns via ret)"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "Fixed in same batch: 0x4d3300 sig_model void() + role complete_dtor resolves new ??1CEffQuake unresolved; worktree loop S2 249/249 errors0 L1 634 link buckets1, log /tmp/semantic_loop_batch3b.log"
+    }
   }
 ]
