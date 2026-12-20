@@ -206,7 +206,7 @@
    "name": "GetTextureInfoByIndex",
    "evidence_level": "A",
    "sig_model": {
-    "return": "_Texture_Info *",
+    "return": "void",
     "cc": "cdecl",
     "params": [
      {
@@ -241,8 +241,13 @@
     "varargs": false,
     "pending": false
    },
+   "lvars": {
+    "v7": "float",
+    "v8": "float",
+    "v9": "float"
+   },
    "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
-   "source": "[ev_0429] original/PAL3.exe 0x00540a20 7栈参+add esp,0x30;ret(cdecl)，唯一调用点 0x4429fa 7 pushes+add esp,0x1c 无ECX; decomp locals nIndex/v8..v13"
+   "source": "[ev_0429] original/PAL3.exe 0x00540a20 7栈参+add esp,0x30;ret(cdecl)，唯一调用点 0x4429fa 7 pushes+add esp,0x1c 无ECX; decomp locals nIndex/v8..v13; [ev_0434] 原体末尾 83 c4 30 c3 无 eax 设置，唯一调用点忽略返回值 => return void; [ev_0435] 体为 x87 单精度：float v7/v8/v9 声明+赋值 `(double)`→`(float)`（tldbD 实测）即与原 253B 在重定位 4B don't-care 下全同（尾部 3B NOP 截断）"
   }
  },
  "base_size": 4,
