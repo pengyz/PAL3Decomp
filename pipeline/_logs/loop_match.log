@@ -109,9 +109,9 @@ exe .text: base 0x400000 rva 0x1000 captured 1478656 bytes
   [106] pal3/src/Misc/NameSys.cpp                     funcs=  2 matched=  1 L1= 0 partial= 1
   [107] pal3/src/Misc/NavFaceLayer.cpp                funcs=  4 matched=  3 L1= 0 partial= 3
   [108] pal3/src/Misc/OpcodeEntryState.cpp            funcs=  3 matched=  2 L1= 1 partial= 1
-  [109] pal3/src/Misc/OpenBaseFile.cpp                funcs=  3 matched=  2 L1= 0 partial= 2
+  [109] pal3/src/Misc/OpenBaseFile.cpp                funcs=  3 matched=  2 L1= 1 partial= 1
   [110] pal3/src/Misc/OpenNULLFile.cpp                funcs=  2 matched=  1 L1= 0 partial= 1
-  [111] pal3/src/Misc/OpenSceneFile.cpp               funcs=  3 matched=  2 L1= 0 partial= 2
+  [111] pal3/src/Misc/OpenSceneFile.cpp               funcs=  3 matched=  2 L1= 1 partial= 1
   [112] pal3/src/Misc/PAL3VisNode.cpp                 funcs=  6 matched=  5 L1= 3 partial= 2
   [113] pal3/src/Misc/PalScriptAnimTimer.cpp          funcs=  5 matched=  4 L1= 1 partial= 3
   [114] pal3/src/Misc/PalScriptBlendTimer.cpp         funcs=  5 matched=  4 L1= 1 partial= 3
@@ -207,13 +207,13 @@ exe .text: base 0x400000 rva 0x1000 captured 1478656 bytes
   [204] pal3/src/Misc/scAsmDecoder.cpp                funcs=  2 matched=  1 L1= 0 partial= 1
   [205] pal3/src/Misc/sg_customshape.cpp              funcs=  3 matched=  2 L1= 0 partial= 2
   [206] pal3/src/Misc/sg_emission_control.cpp         funcs= 21 matched= 20 L1= 1 partial=19
-  [207] pal3/src/Misc/sg_emitter.cpp                  funcs=  3 matched=  2 L1= 0 partial= 2
-  [208] pal3/src/Misc/sg_particle.cpp                 funcs=  4 matched=  3 L1= 1 partial= 2
+  [207] pal3/src/Misc/sg_emitter.cpp                  funcs=  3 matched=  2 L1= 1 partial= 1
+  [208] pal3/src/Misc/sg_particle.cpp                 funcs=  4 matched=  3 L1= 2 partial= 1
   [209] pal3/src/Misc/sg_particle_scene.cpp           funcs=  5 matched=  2 L1= 0 partial= 2
   [210] pal3/src/Misc/tagPlayerSet.cpp                funcs=  2 matched=  0 L1= 0 partial= 0
   [211] pal3/src/Misc/tagRoleSlot.cpp                 funcs=  3 matched=  2 L1= 0 partial= 2
   [212] pal3/src/Misc/util.cpp                        funcs=  2 matched=  1 L1= 0 partial= 1
-  [213] pal3/src/Render/RenderTarget.cpp              funcs= 40 matched= 39 L1=15 partial=24
+  [213] pal3/src/Render/RenderTarget.cpp              funcs= 40 matched= 39 L1=17 partial=22
   [214] pal3/src/Render/RenderTarget2.cpp             funcs= 29 matched= 28 L1= 2 partial=25
   [215] pal3/src/Render/RenderTarget3.cpp             funcs= 16 matched= 15 L1= 3 partial=12
   [216] pal3/src/Render/TextureLib.cpp                funcs= 14 matched= 12 L1= 5 partial= 7
@@ -250,14 +250,14 @@ exe .text: base 0x400000 rva 0x1000 captured 1478656 bytes
   [247] pal3/src/_virtual_stubs.cpp                   funcs=  0 matched=  0 L1= 0 partial= 0
   [248] pal3/src/free_functions.cpp                   funcs=249 matched=  1 L1= 0 partial= 1
   [249] pal3/src/globals.cpp                          funcs= 19 matched=  6 L1= 6 partial= 0
-matched 3692/4178 symbols | L1 635 | partial 2806 | oob 1 (text_end 0 / file_end 1) | unmatched 760 | compile-skip 2 | unresolved-synth 250
-L1 rate over matched: 635/3441 = 18.5%
-[metric] L1 字节 25527 | 重定位覆盖字节 5032 (19.7%) | 被跳过且双侧不同的隐藏差异字节 3554 (13.9% 的 L1 字节 / 70.6% 的重定位字节)
-[metric] 重定位站点值核对：total=40083 ok=7350 mismatch=0 unresolved=32733
-[metric] 重定位目标核对（符号法）：total=40083 ok=366 mismatch=0 unresolved=45 unaligned=38825
-[#772] match_objs LRU 删除 089f5e0e7fb9f12c
-[#772] match objs kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/2b65457d3e8355da/manifest.json (247 units)
-L1 rate over matched: 635/3441 = 18.5%
+matched 3692/4178 symbols | L1 641 | partial 2800 | oob 1 (text_end 0 / file_end 1) | unmatched 760 | compile-skip 2 | unresolved-synth 250
+L1 rate over matched: 641/3441 = 18.6%
+[metric] L1 字节 26776 | 重定位覆盖字节 5304 (19.8%) | 被跳过且双侧不同的隐藏差异字节 3749 (14.0% 的 L1 字节 / 70.7% 的重定位字节)
+[metric] 重定位站点值核对：total=40101 ok=7433 mismatch=0 unresolved=32668
+[metric] 重定位目标核对（符号法）：total=40101 ok=377 mismatch=0 unresolved=45 unaligned=38775
+[#772] match_objs LRU 删除 d2edfd242290f7cc
+[#772] match objs kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/ef137566077478da/manifest.json (247 units)
+L1 rate over matched: 641/3441 = 18.6%
 carrier inventory: expected=204 paired=175 unpaired=29
 carrier suspect L1 (deleting 无槽证据——标准形 P0-1 静态锚定缺失): 9
   suspect: ??_GEffCallBackNode@@UAEPAXI@Z EffCallBackNode::`scalar deleting de @0x004c34b0
@@ -282,12 +282,14 @@ carrier suspect L1 (deleting 无槽证据——标准形 P0-1 静态锚定缺失
   carrier unpaired: ??_GPalScriptFadeInTimer@@UAEPAXI@Z
 report -> /home/peng/workspace/PAL3Decomp/data/status/s4_baseline.json
 registry -> /home/peng/workspace/PAL3Decomp/data/status/pal3_registry.jsonl
-diff detail -> /home/peng/workspace/PAL3Decomp/data/status/s4_diff_detail.json (2800 partial rows in 230 units)
-[LayoutDiff] layout=72 array=8 stack=182 const=806 non_layout=1732 (items=2800)
+diff detail -> /home/peng/workspace/PAL3Decomp/data/status/s4_diff_detail.json (2794 partial rows in 230 units)
+[LayoutDiff] layout=72 array=8 stack=181 const=801 non_layout=1732 (items=2794)
 [AsmDiff] unit=pal3/src/Misc/PtrArray.cpp same=0 reloc_only=1 diff=23 missing=3
 [AsmDiff] 口径：V5 指令序列（含 reloc 归一），来源 /tmp/asmgen/PtrArray.asm；与 L1 同批次才可比
 
-[L1 ratchet] previous 634 -> current 635
-[L1 ratchet] semantic: previous 28 -> current 28 (L1+sem: 662 -> 663)
+[L1 ratchet] previous 635 -> current 641
+[L1 ratchet] semantic: previous 28 -> current 28 (L1+sem: 663 -> 669)
 [L1 ratchet] population: previous matched=3692/4178 -> current matched=3692/4178
 [L1 ratchet] coverage: previous carrier.paired=175 -> current 175
+/home/peng/workspace/PAL3Decomp/pipeline/compare_pal3.py:473: SyntaxWarning: invalid escape sequence '\`'
+  """修法 2：ctor/dtor 族判定（同族候选——仅当两侧都属析构/构造链名字时）。

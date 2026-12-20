@@ -1,0 +1,31 @@
+[loop] 已知恒红门禁 1 条（出现时会被标为 TOLERATED，不会被静默吞掉）：
+   ❌ codegen all → compile_regression（记录 232/232 / 实况 249/249）
+
+========================================================================
+[loop] apply: apply
+[loop] apply EXIT=0 (74.8s)
+========================================================================
+[loop] export: export
+[loop] export EXIT=0 (348.1s)
+========================================================================
+[loop] codegen: codegen all
+[loop] codegen EXIT=0 (755.8s)
+[loop]   S2 读数: 249/249
+========================================================================
+[loop] probe: probe all
+[loop] probe EXIT=0 (506.9s)
+[loop]   S2 读数: 249/249
+========================================================================
+[loop] match: match
+[loop] match EXIT=0 (113.5s)
+[loop]   match 读数: matched 3692/4178 · L1 641
+
+[Link] unresolved 五桶摘要 (tools/link_unresolved_classify.py)...
+[Link] buckets: crt_boundary 0 (+0) | unit_not_linked 0 (+0) | declared_undefined 0 (+0) | signature_mismatch 0 (+0) | engine_sdk_boundary 0 (+0) = 0
+[Link] 基线已更新: data/status/link_buckets_baseline.json（真缺口 0）
+
+========================================================================
+[loop] 汇总: apply rc=0/74.8s · export rc=0/348.1s · codegen rc=0/755.8s · probe rc=0/506.9s · match rc=0/113.5s
+[loop] 已写入 data/status/_loop_last.json（供 `status` 显示实测耗时与 L1）
+[loop] ✓ 基线断言全部满足：{'s2': (249, 249), 'errors': 0, 'l1': 641}
+MAIN_LOOP_EXIT=0

@@ -7243,5 +7243,104 @@
       "verdict": "resolved",
       "note": "PE import table objdump -p 0x56a56c=0x17ecc8 ??_FgbVec3D@@QAEXXZ; IDB name/type; gbengine.lib exports symbol; VC6 inline tests /tmp/crt_test/closure7.cpp emit exact mov ecx,p; ff 15 6c a5 56 00"
     }
+  },
+  {
+    "id": "ev_0438",
+    "subject": "g_pVFileSys 0x0056a598 imported dll",
+    "claim": "globals 0x0056a598 g_pVFileSys 是 gbengine.dll 导入数据（IAT 槽 0x56a598，修饰名 ?g_pVFileSys@@3PAVgbVFileSystem@@A）；globals.json 需 imported_dll=True，emit_headers globals.h 发 extern __declspec(dllimport) 且 globals.cpp 跳过本地定义；否则 MSVC6 发直接地址 C7 05 访问，OpenBaseFile::OpenBaseFile 0x401f50（25B orig 8b0d98a556008b118910...）/ OpenNULLFile::OpenNULLFile 0x401f90（11B orig 8b018b0d98a556008901c3）在 [0x56a598] 间接读/写上 field_missing",
+    "evidence_refs": [
+      "include/gbengine/gbVFileSystem.h:297-303",
+      "include/gbengine/gbengine_export.h:1-5",
+      "data/annotations/globals.json:38-43",
+      "data/status/s4_diff_detail.json (0x00401f50,0x00401f90)"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "commit b16f15ed3 (L1 635->641); loop12 S2 249/249 errors 0 link buckets 0; log /tmp/byte_match_loop12.log; OpenBaseFile::OpenBaseFile 0x401f50 now L1, OpenNULLFile 0x401f90 remains partial (register order)"
+    }
+  },
+  {
+    "id": "ev_0439",
+    "subject": "gbChain1DNode ctor dllimport / gbengine LNK2005 overrides",
+    "claim": "Original PAL3.exe imports only gbLightObj::~gbLightObj (IAT 0x56a200, ref 0x405313) and gbChain1DNode::~gbChain1DNode (IAT 0x56a3b4, refs 0x4b7009/0x53d449/0x566333/0x568da3) from gbengine.dll; no gbChain1DNode default ctor import (local ctor 0x4b7080 called at 0x4b723b, local dtor 0x4b70b0 called/jumped at 0x4b7093/0x4b7265, local gbLightObj dtor 0x423880 with atexit pushes). Generated objects already define same dtors locally; gbengine.lib also provides import thunks for them, so VC6 LINK without /FORCE fails LNK2005x3+LNK1169 (log /tmp/gbengine_link_probe_before.log). Removing GBAPI from gbChain1DNode default ctor in include/gbengine/gbChain.h removes the __imp_ ctor reference/LNK2005 for ??0gbChain1DNode; /FORCE:MULTIPLE reproduces original mixed local-definition + import-IAT semantics: clean 249-obj link output has only LNK4006 warnings for ??1gbLightObj@@UAE@XZ and ??1gbChain1DNode@@UAE@XZ (plus existing LNK4049 RenderPost/GetBBox, LNK4088), errors {}, exe 2260992B (/tmp/gbengine_link_after_clean.log, /tmp/pal3_gbengine_after.exe).",
+    "evidence_refs": [
+      "objdump -p original/PAL3.exe (GBENGINE import table: ??1gbLightObj@@UAE@XZ RVA 0x17cb36 hint 142, ??1gbChain1DNode@@UAE@XZ RVA 0x17dc2c hint 131; no ctor import); objdump -d original/PAL3.exe 0x423860/0x423880, 0x4b7080/0x4b70b0/0x4b723b, IAT 0x56a200/0x56a3b4; /tmp/gbengine_link_probe_before.log; /tmp/gbengine_link_after_clean.log; include/gbengine/gbChain.h; pipeline/link_probe.py run_link"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-20",
+    "resolved": null
+  },
+  {
+    "id": "ev_0440",
+    "subject": "link_probe gate LNK2005/LNK1169/lib_overrides blind spot",
+    "claim": "pipeline/link_probe.py previously classified gbengine.lib LNK2005 as lib_overrides and diff_census ratcheted only duplicates/unresolved, so a link with 3 LNK2005 + LNK1169 fatal was reported as no regression and refreshed census. Fixed run_link to /FORCE:MULTIPLE, parse LNK2005/LNK4006 duplicates, and diff_census now hard-fails any LNK2005/LNK1169 presence plus lib_overrides/duplicates growth; tests cover these cases (35 passed).",
+    "evidence_refs": [
+      "pipeline/link_probe.py parse_link_output/diff_census/run_link; tests/test_link_probe.py; tests/test_link_probe_lib.py; /tmp/gbengine_link_probe_before.log vs /tmp/gbengine_link_probe_after.log"
+    ],
+    "authority": "B",
+    "status": "open",
+    "created": "2026-12-20",
+    "resolved": null
+  },
+  {
+    "id": "ev_0441",
+    "subject": "gbMatrixStack imported methods need GBAPI (IAT call/jmp)",
+    "claim": "Original PAL3.exe import table (objdump -p) lists 11 gbMatrixStack methods imported from GBENGINE.dll: Rotate(float,gbVec3D&), Translate(gbVec3D&), MultMatrix, Rotate(gbQuaternion&), Translate(xyz), GetTop, Push, LoadIdentity, Pop, LoadMatrix, Scale(xyz). Original call sites use ff15/ff25 dword ptr [IAT] (e.g. RenderTarget3::EndSceneGraph 0x4b67b0 ends ff25 88a55600 = jmp [0x56a588]); without __declspec(dllimport) MSVC6 emits call/jmp rel32 (5B+reloc) causing byte mismatch (n_diff=2 on 0x4b67b0). Marked those 11 methods GBAPI in include/gbengine/gbMatrixStack.h; left Scale(gbVec3D&) (not in import table/no call site) and SceneRenderWithRotation (PAL3 .text 0x52f2e0) plain. After change RenderTarget3::EndSceneGraph compiles to 0 non-reloc diffs vs original 47B.",
+    "evidence_refs": [
+      "original/PAL3.exe import table (objdump -p) 11 gbMatrixStack names",
+      "original/PAL3.exe:0x004b67b0 ends ff 25 88 a5 56 00",
+      "include/gbengine/gbMatrixStack.h:20-48",
+      "data/status/s4_diff_detail.json RenderTarget3::EndSceneGraph before fix n_diff=2"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "Fixed in byte-render commit 11638bd31: include/gbengine/gbMatrixStack.h marks 11 imported methods GBAPI. Loop (python3.10, PROBE_WORKERS=1 PROBE_TIMEOUT=180): apply/export/codegen/probe/match rc=0, S2 249/249, errors 0, L1 636 (was 635; RenderTarget3::EndSceneGraph 0x4b67b0 47B now L1; link gate no regression, unresolved 0). check PASS. targeted pytest 23 passed / 1 pre-existing unrelated failure (test_ref_evidence::GetBlend)."
+    }
+  },
+  {
+    "id": "ev_0442",
+    "subject": "OpenNULLFile::OpenNULLFile 0x401f90 dllimport 赋值调度",
+    "claim": "原 11B: 8b01 8b0d 98a55600 8901 c3 (先取 this->m_plastsys 再取 IAT 指针存值)；当前 VC6 编译 13B: 8b15 <IAT> 8bc1 8b08 890a c3 (先取 IAT 地址，再取成员并赋值)；8 种源码等价变体与 /O2 /O1 /Ox /Os /Oy- 等标志均未复现原字节；仅记录 codegen 待办，不改 annotation",
+    "evidence_refs": [
+      "original/PAL3.exe 0x401f90 bytes",
+      "pal3/src/Misc/OpenNULLFile.cpp:9",
+      "/tmp/tc_dll/{a..j}.cpp compiled variants",
+      "data/status/s4_diff_detail.json OpenNULLFile::OpenNULLFile 0x401f90 n_diff4"
+    ],
+    "authority": "B",
+    "status": "open",
+    "created": "2026-12-20",
+    "resolved": null
+  },
+  {
+    "id": "ev_0443",
+    "subject": "gbengine DATA 导出全量审计",
+    "claim": "gbengine.lib/dll 仅导出 3 个 DATA 符号：g_CurrentTick(uint)、g_CurrentTime(double)、g_pVFileSys(ptr)；original/PAL3.exe 仅导入 g_CurrentTime(IAT 0x56a4f4) 与 g_pVFileSys(IAT 0x56a598)，g_CurrentTick 未被导入；g_CurrentTime 已由手写头 extern GBAPI double 声明且无本地定义，生成 UICursor.cpp 编译为 __imp_ 间接访问；g_pVFileSys 已由 ev_0438 修复；无剩余需 imported_dll 的 DATA 导出",
+    "evidence_refs": [
+      "original/gbengine.dll export table ordinals 968-970",
+      "original/PAL3.exe imports IAT 0x56a4f4/0x56a598",
+      "include/gbengine/gbengine_types.h:323",
+      "include/pal3_globals.h:66",
+      "include/gbengine/gbVFileSystem.h:303",
+      "pal3/src/UI/UICursor.cpp:111",
+      "/tmp/b8obj/UICursor.obj (mov eax,__imp_?g_CurrentTime@@3NA; mov ecx,[eax])"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "审计结论（本批无 semantic 变更）：objdump -p original/gbengine.dll 导出表/strings build/gbengine/gbengine.lib、PE import table 解析、手工 CL 编译 UICursor.cpp 的 objdump -dr"
+    }
   }
 ]
