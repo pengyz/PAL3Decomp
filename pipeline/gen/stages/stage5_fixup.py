@@ -3117,12 +3117,16 @@ def _fix_574_absolute_memory(code, ctx):
 
 
 def _fix_590_batch(code, ctx=None):
-    """[#590] operator-= 断名 / _ftol() 补参 / char* 双指针加法 / struct 局部 0.0 赋值。"""
+    """[#590] operator-= 断名 / _ftol() 零参 ABI / char* 双指针加法 / struct 局部 0.0 赋值。
+
+    `_ftol` 的证据与 ABI 见 include/pal3/ida_defs.h:259：原函数 0x553514 读取
+    隐式 x87 ST0、无栈参数、plain ret。此处必须保留 `_ftol()`（不能补 0.0：
+    补参会再压入 0.0，使结果恒 0 且丢失 ST0 计算值）。
+    """
     import os as _os, re as _re
     if _os.environ.get('PAL3_DISABLE_590_BATCH') == '1':
         return code
     code = _re.sub(r'(\w+)::operator\)([-+=])', lambda m: '%s::operator%s=' % (m.group(1), m.group(2)), code)
-    code = _re.sub(r'\b_ftol\(\s*\)', '_ftol(0.0)', code)
     code = _re.sub(r'\+\s*\(char \*\)\(', '+ (', code)
     # 4) *(reg_X - N) -> *((_DWORD *)reg_X - N)
     code = _re.sub(r'\*\(\s*(reg_[A-Za-z0-9]+)\s*-\s*(\d+)\s*\)',
@@ -3237,8 +3241,15 @@ def _fix_618_free_artifacts(code):
         return code
     # 1) void* 值写进 void** 局部
     code = code.replace('(void *)(g_pScriptObjArray)', '(void **)(g_pScriptObjArray)')
-    # 2) 未声明的 hook 过程形参 fn
-    code = code.replace('SetWindowsHookExA(13, fn,', 'SetWindowsHookExA(13, 0,')
+    # 2) 未声明的 hook 过程形参 fn -> 原版真实回调 0x005417C0。
+    #    原版 WinMain 在 0x54195f 明确 `push 0x5417c0; push 0xd; call SetWindowsHookExA`；
+    #    0x5417c0 体读取 nCode/wParam/lParam 并经 0x56a16c 调 CallNextHookEx，是
+    #    WH_KEYBOARD_LL(13) 的 LRESULT CALLBACK KbdHookProc(int,WPARAM,LPARAM)。
+    #    decomp 未声明 `fn`，这里用真实地址 + HOOKPROC stdcall 指针恢复行为，
+    #    绝不传 0/NULL 删除钩子。后续应在 annotation 侧将 0x5417c0 落库为
+    #    KbdHookProc 并解除 external_exclusions，届时可直接发符号。
+    code = code.replace('SetWindowsHookExA(13, fn,',
+                        'SetWindowsHookExA(13, (HOOKPROC)0x005417C0,')
     # 3) double 当指针
     code = code.replace('(PAL3 *)g_CurrentTime', '(PAL3 *)(unsigned long)(g_CurrentTime)')
     # 4) 名字自带地址的伪函数：nearby_XXXX / crt_sub_XXXX / SingletonThunk_XXXX

@@ -256,7 +256,14 @@ struct _TEB {
 };
 
 // CRT functions that IDA references directly
-extern "C" long __cdecl _ftol(double);
+// `_ftol` is MSVC's x87 ST0 -> long conversion helper: the original at
+// 0x553514 reads the implicit x87 ST0 value and takes no stack parameters
+// (plain `ret`; callers do `fld/fsub/fmul ...; call _ftol`).  A `(double)`
+// parameter made Hex-Rays' zero-argument call sites fail C2660 and led
+// stage5 to inject a bogus `0.0` argument, discarding ST0.  Keep the ABI
+// as a no-argument cdecl function so `_ftol()` emits `call _ftol` with no
+// push and consumes the same ST0 value as the original code.
+extern "C" long __cdecl _ftol(void);
 extern "C" unsigned char * __cdecl _mbsrchr(const unsigned char *, unsigned int);
 
 // Bink Video SDK (external library, binkw32.dll; original/PAL3.exe imports
