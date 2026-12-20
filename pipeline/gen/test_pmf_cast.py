@@ -55,12 +55,12 @@ def test_plain_address_untouched():
 def test_helper_not_injected_per_tu():
     # helper 由 emit_headers 统一发到 globals.h（全局一份），TU 内不重复定义
     code = ('#include "globals.h"\n'
-            'void f(){ if ( v9 == (unsigned long)&CCBStage::A ) {} }\n'
-            'void g(){ if ( v9 == (unsigned long)&CCBStage::B ) {} }\n')
+            'void f(){ if ( v9 == (unsigned long)&CCBStage::ProcFiveLienupFadeIn ) {} }\n'
+            'void g(){ if ( v9 == (unsigned long)&CCBStage::ProcUseRecoverItem ) {} }\n')
     out = _fix_c2440_casts(code, None)
     assert 'static unsigned long _PmfToInt' not in out
-    assert out.count('_PmfToInt(&CCBStage::A)') == 1
-    assert out.count('_PmfToInt(&CCBStage::B)') == 1
+    assert out.count('_PmfToInt(&CCBStage::ProcFiveLienupFadeIn)') == 1
+    assert out.count('_PmfToInt(&CCBStage::ProcUseRecoverItem)') == 1
 
 
 if __name__ == '__main__':

@@ -1708,7 +1708,277 @@ _PMF_FNPTR_CAST_RE = re.compile(
     r'([A-Za-z_]\w*\s*::\s*[A-Za-z_]\w*)\b')
 _PMF_VAR_CAST_RE = re.compile(r'\((char|int|unsigned long)\)\s*([A-Za-z_]\w*)\b')
 _PMF_LOBYTE_LHS_RE = re.compile(r'LOBYTE\(\s*([A-Za-z_]\w*)\s*\)\s*=')
-_PMF_HELPER = 'template<class T> static unsigned long _PmfToInt(const T &p)\n{\n    union { T q; unsigned long u; } x;\n    x.q = p;\n    return x.u;\n}\n'
+# ------------------------------------------------------------
+# [PMF Stage A] 成员函数指针/地址目标的 fail-closed resolver
+#
+# 2026-12-20 PMF TODO 审计：246 处生成源里的 `(int)Class::Method` 中，
+# 普通唯一、非重载、非虚、单继承/无基类目标是安全 PMF 地址；ctor、MI、
+# 归属存疑目标必须保留为明确失败，不能静默写成 0 或一律套 _PmfToInt。
+# 本表只放本次审计已确认的“不安全”目标；其余目标由 annotation 元数据
+# 判定：唯一同名方法、非 ctor/dtor、非虚（不在 vtable）、bases<=1。
+# ------------------------------------------------------------
+_PMF_UNSAFE_TARGETS = frozenset({
+    'CCBStage::ClearRoleState',        # 0x5220e0 实为 48B 记录清零回调，归属不成立
+    'RenderTarget::Init',              # 0x486ce0 实为 12B 记录初始化器，归属存疑
+    'exception::exception',            # 0x408930 是 12B 初始化器，非 C++ ctor
+    'CEffSParticle::Attach',           # MI：不进入通用白名单；仅按下方站点低4B契约
+    'CEffShock::UpdateSegment',        # MI：同上
+})
+
+# 归属不成立的旧类方法已迁移到 functions.json（2026-12-20 阶段B）：
+# 0x5220e0=ZeroRecord48, 0x408930=InitSentinelRecord12,
+# 0x486ce0=ClearThenInitSentinelRecord12。旧 decomp/缓存仍可能给出旧限定名，
+# 逐符号映射到新 free helper 地址；不输出旧的 Class::Method。
+_PMF_FREE_HELPER_TARGETS = {
+    'CCBStage::ClearRoleState': 'ZeroRecord48',
+    'exception::exception': 'InitSentinelRecord12',
+    'RenderTarget::Init': 'ClearThenInitSentinelRecord12',
+}
+
+# MI 调用点只取 PMF 的前 4 字节（已验证为代码 VA，无第二调整量）：
+# 0x4d53e0 / 0x4d4570。名称/签名未由 PDB 证实，仅走 low4 地址契约，
+# 不进入通用 _pmf_target_safe 白名单。
+_PMF_MI_LOW4_TARGETS = frozenset({
+    'CEffSParticle::Attach',
+    'CEffShock::UpdateSegment',
+    # Effect task callbacks: original code passes the low 4-byte PMF code
+    # address explicitly as the 32-bit callback argument (objdump
+    # 0x4ca3ba `mov eax,0x4ca450` then `push eax`), so _PmfToInt(&...) is the
+    # byte-faithful reproduction for these MI classes too.
+    'CEffGrid::ProcCommonTask',
+    'CEffQuad::ProcessDestroyPass',
+    'CEffQuake::ProcCommonTask',
+    'CEffgbParticle::ProcCommonTask',
+})
+
+# BB: 唯一确定的重名目标，必须由逐站点表解析（不能全局猜重载）。
+_PASS_CMD_QUALIFIED = 'CCBSystem::PassCmdToThread'
+_PASS_CMD_SIGNATURES = {
+    '0x00514fe0': 'bool (__thiscall CCBSystem::*)(int)',
+    '0x00515200': 'bool (__thiscall CCBSystem::*)(int, tagCmdData *)',
+}
+
+# 11 个调用站点（1参 8 / 2参 3）+ 1 个已知非调用比较站点（0x515200 cmp）。
+# 每个函数的条目顺序 == 生成源码中的出现顺序；stage5 用
+# (cls_name, method_name) 定位函数，再按出现顺序对到目标地址。
+_PASS_CMD_SITE_TABLE = {
+    ('CCBAI', 'HandlePlayerNormalAttack'): (
+        {'file': 'Combat/CCBAI.cpp', 'line': 1298, 'site_va': '0x004d915e',
+         'target': '0x00515200', 'kind': 'call'},
+        {'file': 'Combat/CCBAI.cpp', 'line': 1307, 'site_va': '0x004d92fb',
+         'target': '0x00514fe0', 'kind': 'call'},
+    ),
+    ('CCBAI', 'CastRecoverSkill'): (
+        {'file': 'Combat/CCBAI.cpp', 'line': 2069, 'site_va': '0x004da5d1',
+         'target': '0x00514fe0', 'kind': 'call'},
+    ),
+    ('CCBAI', 'CastRecoverBigSkill'): (
+        {'file': 'Combat/CCBAI.cpp', 'line': 2114, 'site_va': '0x004da731',
+         'target': '0x00514fe0', 'kind': 'call'},
+    ),
+    ('CCBAI', 'CastAttackSkill'): (
+        {'file': 'Combat/CCBAI.cpp', 'line': 2170, 'site_va': '0x004da89b',
+         'target': '0x00514fe0', 'kind': 'call'},
+    ),
+    ('CCBAI', 'CastAttackBigSkill'): (
+        {'file': 'Combat/CCBAI.cpp', 'line': 2217, 'site_va': '0x004da9fa',
+         'target': '0x00514fe0', 'kind': 'call'},
+    ),
+    ('CCBAI', 'CastAttackItem'): (
+        {'file': 'Combat/CCBAI.cpp', 'line': 2362, 'site_va': '0x004dad74',
+         'target': '0x00514fe0', 'kind': 'call'},
+    ),
+    ('CCBAI', 'CastReviveMagic'): (
+        {'file': 'Combat/CCBAI.cpp', 'line': 2494, 'site_va': '0x004db101',
+         'target': '0x00514fe0', 'kind': 'call'},
+    ),
+    ('CCBSystem', 'CheckBattleEnd'): (
+        {'file': 'Combat/CCBSystem.cpp', 'line': 2144, 'site_va': '0x00513d02',
+         'target': '0x00514fe0', 'kind': 'call'},
+        {'file': 'Combat/CCBSystem.cpp', 'line': 2159, 'site_va': '0x00513d9f',
+         'target': '0x00515200', 'kind': 'call'},
+    ),
+    ('CCBSystem', 'CreateRoleStateObj'): (
+        {'file': 'Combat/CCBSystem.cpp', 'line': 2968, 'site_va': '0x00515ad8',
+         'target': '0x00515200', 'kind': 'compare'},
+    ),
+    ('CCBRoleState', 'CheckRoleValid'): (
+        {'file': 'Combat/CCBRoleState.cpp', 'line': 6482, 'site_va': '0x004f20e8',
+         'target': '0x00515200', 'kind': 'call'},
+    ),
+}
+
+_PASS_CMD_OCC_RE = re.compile(
+    r'_PmfToInt\(\s*(?:\((?:[^()]|\([^()]*\))*\)\s*)?&?\s*'
+    r'CCBSystem::PassCmdToThread\s*\)'
+)
+
+_PMF_TARGET_CATALOG = None
+
+
+def _clear_pmf_target_catalog():
+    """测试隔离用；生产进程内 annotation 不变，缓存一次即可。"""
+    global _PMF_TARGET_CATALOG
+    _PMF_TARGET_CATALOG = None
+
+
+def _norm_pmf_addr(a):
+    try:
+        return hex(int(str(a), 0))
+    except Exception:
+        return str(a).strip().lower()
+
+
+def _pmf_target_catalog():
+    global _PMF_TARGET_CATALOG
+    if _PMF_TARGET_CATALOG is not None:
+        return _PMF_TARGET_CATALOG
+    av = _annotation_view()
+    excluded = set()
+    try:
+        de = av.load_annotation_json('domain_exclude.json') or {}
+        excluded = set((de.get('classes') or {}).keys())
+    except Exception:
+        excluded = set()
+    catalog = {}
+    try:
+        items = av.iter_structs(None, store)
+    except Exception:
+        items = ()
+    for _p, d in items:
+        if not isinstance(d, dict):
+            continue
+        cls = d.get('name') or d.get('class')
+        if not cls:
+            continue
+        methods = {}
+        for addr, m in (d.get('methods') or {}).items():
+            if not isinstance(m, dict):
+                continue
+            name = getattr(av, 'strip_ovl', lambda x: x)(m.get('name') or '')
+            flags = m.get('flags') or []
+            if isinstance(flags, str):
+                flags = {flags}
+            else:
+                flags = set(flags)
+            methods.setdefault(name, []).append({
+                'addr': _norm_pmf_addr(addr), 'flags': flags,
+            })
+        vt_addrs = set()
+        for vt in d.get('vtables') or []:
+            if not isinstance(vt, dict):
+                continue
+            for slot in vt.get('slots') or []:
+                if isinstance(slot, dict) and slot.get('addr'):
+                    vt_addrs.add(_norm_pmf_addr(slot['addr']))
+        catalog[cls] = {
+            'bases': d.get('bases') or [],
+            'methods': methods,
+            'vt_addrs': vt_addrs,
+        }
+    _PMF_TARGET_CATALOG = (excluded, catalog)
+    return _PMF_TARGET_CATALOG
+
+
+def _pmf_target_safe(qualified):
+    """True => 该 Class::Method 可作为普通唯一非虚 PMF 输出 _PmfToInt。"""
+    if not qualified:
+        return False
+    if qualified in _PMF_UNSAFE_TARGETS:
+        return False
+    if qualified == _PASS_CMD_QUALIFIED:
+        return True  # 重载由 _fix_581 的逐站点表解析，不在这里猜
+    cls, sep, meth = qualified.partition('::')
+    if not sep or not cls or not meth:
+        return False
+    excluded, catalog = _pmf_target_catalog()
+    if cls in excluded:
+        return False
+    info = catalog.get(cls)
+    if not info:
+        return False
+    if len(info.get('bases') or []) > 1:
+        return False
+    if meth == cls or meth == '~' + cls:
+        return False
+    entries = (info.get('methods') or {}).get(meth) or []
+    if len(entries) != 1:
+        return False
+    ent = entries[0]
+    if ent['flags'] & {'ctor', 'dtor'}:
+        return False
+    if ent['addr'] in (info.get('vt_addrs') or set()):
+        return False
+    return True
+
+
+def _protect_cpp_noncode(text):
+    """把 C/C++ 注释与字符串/字符字面量替换成占位符，行结构保持。
+
+    返回 (protected, restores)。多行块注释按行拆成多个占位符并保留换行。
+    仅用于需要“只在代码里改写”的 PMF 规则，不改变其它 stage5 规则。
+    """
+    out = []
+    restores = []
+    code_buf = []
+    n = len(text)
+    i = 0
+
+    def flush_code():
+        if code_buf:
+            out.append(''.join(code_buf))
+            code_buf.clear()
+
+    def emit_noncode(span):
+        flush_code()
+        parts = span.split('\n')
+        for k, part in enumerate(parts):
+            if part:
+                ph = '\x01P3PMF%d\x01' % len(restores)
+                restores.append((ph, part))
+                out.append(ph)
+            if k < len(parts) - 1:
+                out.append('\n')
+
+    while i < n:
+        if text.startswith('//', i):
+            j = text.find('\n', i)
+            if j < 0:
+                j = n
+            emit_noncode(text[i:j])
+            i = j
+            continue
+        if text.startswith('/*', i):
+            j = text.find('*/', i + 2)
+            j = n if j < 0 else j + 2
+            emit_noncode(text[i:j])
+            i = j
+            continue
+        c = text[i]
+        if c in ('"', "'"):
+            q = c
+            j = i + 1
+            while j < n:
+                if text[j] == '\\':
+                    j += 2
+                    continue
+                if text[j] == q:
+                    j += 1
+                    break
+                j += 1
+            emit_noncode(text[i:j])
+            i = j
+            continue
+        code_buf.append(c)
+        i += 1
+    flush_code()
+    return ''.join(out), restores
+
+
+def _restore_cpp_noncode(text, restores):
+    for ph, orig in restores:
+        text = text.replace(ph, orig)
+    return text
 
 _ADDR_OF_MEMBER_CALL_CAST_RE = re.compile(
     r'\((unsigned long|unsigned int|int|DWORD|WORD|BYTE|char|unsigned char)\)\s*(?:&\s*)?'
@@ -1744,6 +2014,8 @@ def _pmf_ref_is_method(expr, ctx):
     if not m:
         return False
     key = '%s::%s' % (m.group(1), m.group(2).lstrip('~'))
+    if not _pmf_target_safe(key):
+        return False
     return key in getattr(store, 'method_sigs', {})
 
 
@@ -1803,7 +2075,7 @@ def _fix_line_this_compare_bits(line, ctx):
     return out
 
 
-def _fix_line_pmf_int_cast(line, vt, ctx, pmf_vars=None, int_vars=None):
+def _fix_line_pmf_int_cast_core(line, vt, ctx, pmf_vars=None, int_vars=None):
     """[C2440 pmf->int] MSVC6 不允许成员函数指针直接转整数（C2440 'type cast'）。
     合法形=经 union 取位（_PmfToInt<T>，定义在 globals.h）。只按「表达式是
     成员函数指针/目标是整数」判定，不按函数名或单元名。"""
@@ -1816,7 +2088,37 @@ def _fix_line_pmf_int_cast(line, vt, ctx, pmf_vars=None, int_vars=None):
     _RX = re.compile(r'\((unsigned long|unsigned int|unsigned char|int|char|DWORD|WORD|BYTE)\)'
                      r'\s*(?:\((?:[^()]|\([^()]*\))*\)\s*)?(&?)\s*'
                      r'([A-Za-z_]\w*::(?:operator\s*[-+*/%=!<>&|^~]+|~?\w+))(?!\w)(?!\s*\()')
-    line2 = _RX.sub(lambda m: '_PmfToInt(&%s)' % m.group(3), line)
+    _RX_PAREN = re.compile(r'\((unsigned long|unsigned int|unsigned char|int|char|DWORD|WORD|BYTE)\)'
+                           r'\s*\(\s*(&?)\s*'
+                           r'([A-Za-z_]\w*::(?:operator\s*[-+*/%=!<>&|^~]+|~?\w+))(?!\w)\s*\)(?!\s*\()')
+    def _rx_sub(m):
+        q = m.group(3)
+        helper = _PMF_FREE_HELPER_TARGETS.get(q)
+        if helper:
+            # free helper：普通函数指针可直接取地址（MSVC6 允许 (int)&free）。
+            return '(%s)&%s' % (m.group(1), helper)
+        if q in _PMF_MI_LOW4_TARGETS:
+            # MI/任务回调用点只取低 4 字节代码地址；仅逐目标契约。
+            return '_PmfToInt(&%s)' % q
+        if _pmf_target_safe(q):
+            return '_PmfToInt(&%s)' % q
+        # fail-closed: 非安全/未知目标不转 _PmfToInt；额外圆括号同时挡住
+        # 后续 fnptr_name_cast / fnptr_pmf_address 的宽松正则再次把它吞掉。
+        return '(%s)(%s%s)' % (m.group(1), m.group(2), q)
+    def _paren_sub(m):
+        # `(unsigned int)(CEffGrid::ProcCommonTask)` 是 Hex-Rays 常见形；
+        # 目标同样必须逐目标验证（helper/low4/safe），否则原样 fail-closed。
+        q = m.group(3)
+        helper = _PMF_FREE_HELPER_TARGETS.get(q)
+        if helper:
+            return '(%s)&%s' % (m.group(1), helper)
+        if q in _PMF_MI_LOW4_TARGETS:
+            return '_PmfToInt(&%s)' % q
+        if _pmf_target_safe(q):
+            return '_PmfToInt(&%s)' % q
+        return m.group(0)
+    line2 = _RX_PAREN.sub(_paren_sub, line)
+    line2 = _RX.sub(_rx_sub, line2)
     if line2 != line:
         changed = True
     def _sub_lob(m):
@@ -1839,6 +2141,8 @@ def _fix_line_pmf_int_cast(line, vt, ctx, pmf_vars=None, int_vars=None):
     def _sub_bare_assign(m):
         nonlocal changed
         var, rhs = m.group(1), m.group(2)
+        if not _pmf_target_safe(rhs):
+            return m.group(0)
         ty = str(vt.get(var, ''))
         if '::*' in ty:
             return m.group(0)
@@ -1849,6 +2153,8 @@ def _fix_line_pmf_int_cast(line, vt, ctx, pmf_vars=None, int_vars=None):
     def _sub_bare(m):
         nonlocal changed
         var, rhs = m.group(2), m.group(3)
+        if not _pmf_target_safe(rhs):
+            return m.group(0)
         t = vt.get(var)
         if isinstance(t, dict) and t.get('kind') == 'ptr':
             base = str(t.get('base') or '')
@@ -1871,6 +2177,18 @@ def _fix_line_pmf_int_cast(line, vt, ctx, pmf_vars=None, int_vars=None):
     line2 = _fix_line_pmf_compare_bits(line2, ctx)
     line2 = _fix_line_this_compare_bits(line2, ctx)
     return line2
+
+
+def _fix_line_pmf_int_cast(line, vt, ctx, pmf_vars=None, int_vars=None):
+    """PMF 行级 fixer 的注释/字符串隔离入口。
+
+    先保护注释与字符串字面量，再运行只改代码的 core；历史生成的
+    `/* TODO: (int)Class::Method */` 因此不会被二次改写。
+    """
+    protected, restores = _protect_cpp_noncode(line)
+    out = _fix_line_pmf_int_cast_core(protected, vt, ctx, pmf_vars, int_vars)
+    return _restore_cpp_noncode(out, restores)
+
 
 def _normalize_int16_spelling(code):
     """统一 `__int16` 族拼写为 `short` 族，消 C2664 的「同 ABI 异写法」参数拒绝。
@@ -3195,6 +3513,8 @@ def _fix_614_pmf(code):
 
     def _repl(m):
         _ret, _params, _expr, _op, _cls, _me = m.groups()
+        if not _pmf_target_safe('%s::%s' % (_cls, _me)):
+            return m.group(0)
         _ps = [x.strip() for x in _params.split(',') if x.strip()]
         if _ps and _ps[0].replace(' ', '').startswith(_cls + '*'):
             _ps = _ps[1:]
@@ -3207,6 +3527,8 @@ def _fix_614_pmf(code):
     # 裸 `!Cls::Method`（无调用）→ !位面；返回型取同段里该方法的 cdecl cast 形，缺省 int
     for _m in set(re.findall(r'(?<![\w:>])!\s*([A-Za-z_]\w*)::([A-Za-z_]\w+)(?![\w(])', code)):
         _cls, _me = _m
+        if not _pmf_target_safe('%s::%s' % (_cls, _me)):
+            continue
         _rt = 'int'
         _mm = re.search(r'\((\w+)\s*\(\s*\*\s*\)\s*\(\s*' + _cls + r'\s*\*', code)
         if _mm:
@@ -5903,7 +6225,7 @@ def run(code, ctx):
     import os as _os546
     if _os546.environ.get('PAL3_DISABLE_546_MFP') != '1':
         code = _fix_c2440_mfp_void_cast(code)
-    code = _fix_581_overload_and_fnptr(code)
+    code = _fix_581_overload_and_fnptr(code, ctx)
     code = _fix_linkimp_refget_addr(code)
     code = fix_gb_light_type_qualified(code)
     code = _fix_639_cleanup(code)
@@ -5942,12 +6264,36 @@ def _fix_linkimp_refget_addr(code):
     return _RE_LINKIMP_REFGET_MEMCPY.sub(repl, code)
 
 
-def _fix_581_overload_and_fnptr(code):
-    """#581: _PmfToInt overloaded -> cast concrete PMF; decl/cast fnptr param reconcile."""
+def _fix_581_overload_and_fnptr(code, ctx=None):
+    """#581: _PmfToInt overloaded -> cast concrete PMF; decl/cast fnptr param reconcile.
+
+    PassCmdToThread 有两个重载；不能用全局文本替换猜目标。这里按
+    (cls_name, method_name) + 源码出现顺序查 `_PASS_CMD_SITE_TABLE`
+    （11 调用 + 1 个已知比较），逐站点换成目标地址对应的具体 PMF 形。
+    未知站点或数量不符直接抛错（fail-closed，不静默改错）。无实际
+    occurrence 时保持原样（例如仅 TODO 注释的旧生成源）。
+    """
     import re as _re
-    if '_PmfToInt(&CCBSystem::PassCmdToThread)' in code:
-        code = code.replace('_PmfToInt(&CCBSystem::PassCmdToThread)',
-            '_PmfToInt((bool (__thiscall CCBSystem::*)(int, tagCmdData *))&CCBSystem::PassCmdToThread)')
+    protected, restores = _protect_cpp_noncode(code)
+    occ = list(_PASS_CMD_OCC_RE.finditer(protected))
+    if occ:
+        cls = getattr(ctx, 'cls_name', None) if ctx is not None else None
+        meth = getattr(ctx, 'method_name', None) if ctx is not None else None
+        entries = _PASS_CMD_SITE_TABLE.get((cls, meth))
+        if entries is None:
+            raise ValueError(
+                'PassCmdToThread site not in table (class=%r method=%r)' % (cls, meth))
+        if len(occ) != len(entries):
+            raise ValueError(
+                'PassCmdToThread site count mismatch for %s::%s: expected %d, got %d'
+                % (cls, meth, len(entries), len(occ)))
+        for m, ent in zip(reversed(occ), reversed(entries)):
+            sig = _PASS_CMD_SIGNATURES.get(ent.get('target'))
+            if not sig:
+                raise ValueError('PassCmdToThread unknown target %r' % (ent.get('target'),))
+            repl = '_PmfToInt((%s)&CCBSystem::PassCmdToThread)' % sig
+            protected = protected[:m.start()] + repl + protected[m.end():]
+    code = _restore_cpp_noncode(protected, restores)
     decls = dict(_re.findall(r'(?m)^\s*(?:void|int|char|unsigned long|float|double|BOOL|bool)\s*\(\s*(?:__thiscall\s+)?\*\*?\s*(v\d+)\s*\)\s*\(([^)]*)\)\s*;', code))
     for var, params in decls.items():
         m = _re.search(r'\b'+_re.escape(var)+r'\s*=\s*\(([^;\n]*?\(\s*\*\*?\s*\)\s*\(([^)]*)\))\s*\)\s*\(unsigned long\)', code)
@@ -5957,7 +6303,6 @@ def _fix_581_overload_and_fnptr(code):
         if old:
             code = code[:old.start()] + old.group(1) + m.group(2) + old.group(2) + code[old.end():]
     return code
-
 
 # ===== [#546] C2440 生成器侧：成员函数指针→cdecl 中转 / void 调用 cast =====
 import re as _re546
