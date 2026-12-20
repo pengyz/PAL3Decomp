@@ -4065,19 +4065,14 @@
   "va": "0x00540fa0"
  },
  {
-  "basis": "0x541490 e9 2b 01 00 00 jmp 0x5415c0（纯跳转别名，非CRT初始化）",
-  "decision": "exclude",
-  "evidence_level": "B",
-  "provenance": "skip_functions.json#0x00541490",
-  "reason": "compiler_thunk",
+  "basis": "0x541490 e9 2b 01 00 00 jmp 0x5415c0 UIQuadManager::Destroy; 0x541630 sets ECX=0x1894D90 then jumps here. Previously excluded as crt_sub_00541490, causing generated variadic cdecl call with phantom v0.",
+  "decision": "decompile",
+  "evidence_level": "A",
+  "provenance": "manual_thunk_fix_20261221",
+  "reason": "thiscall_thunk_alias",
   "rule_fired": [
-   "compiler_thunk"
+   "manual"
   ],
-  "skip_payload": {
-   "name": "crt_sub_00541490",
-   "reason": "compiler_thunk",
-   "skip_reason": "jmp_alias_to_005415c0"
-  },
   "va": "0x00541490"
  },
  {
