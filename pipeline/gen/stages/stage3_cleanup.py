@@ -2028,6 +2028,26 @@ def fix_crt_exception_patterns(code):
     return code
 
 
+_MFP_CAST_RE = re.compile(r'\(int\)\s*(\w+::(?:~?\w+))\b(?!\s*\()')
+
+
+def _fix_mfp_cast(m):
+    """[PMF] `(int)Class::Method` → 交给 stage5 统一 resolver。
+
+    命名铁律禁止 hex 后缀名；`_HEX` 分支只是历史兼容（本次审计 0 命中），
+    且地址必须经 annotation 核验，不能只凭名字尾缀当作地址证据。
+    非 hex 目标保留原表达式，由 stage5 根据注解归属/类型判定是否输出
+    `_PmfToInt`，避免这里静默写成 `0 /* TODO */`（实测该注释还会被
+    stage5 二次改写，造成语义漂移）。
+    """
+    cm = m.group(1)
+    a = re.search(r'_([0-9A-Fa-f]{5,})$', cm.split('::')[-1])
+    if a:
+        # legacy-only: 见 docstring；0 hits in 2026-12-20 PMF TODO audit.
+        return '0x%s' % a.group(1)
+    return m.group(0)
+
+
 def run(code, ctx):
     """Stage 3: post-OOP cleanup."""
     cls_name = ctx.cls_name
@@ -2314,11 +2334,7 @@ def run(code, ctx):
 
     code = re.sub(r'((?:LODWORD|HIDWORD)\s*\([^)]+\))\s*=\s*(&\w+)', r'\1 = (unsigned long)\2', code)
 
-    def _fix_mfp(m):
-        cm = m.group(1)
-        a = re.search(r'_([0-9A-Fa-f]{5,})$', cm.split('::')[-1])
-        return ('0x%s' % a.group(1)) if a else ('0 /* TODO: (int)%s */' % cm)
-    code = re.sub(r'\(int\)\s*(\w+::(?:~?\w+))\b(?!\s*\()', _fix_mfp, code)
+    code = _MFP_CAST_RE.sub(_fix_mfp_cast, code)
 
     # COM C-mode vtbl calls → C++ direct calls: obj->lpVtbl->Method(obj, args) → obj->Method(args)
     code = re.sub(

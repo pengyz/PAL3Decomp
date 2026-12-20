@@ -1,7 +1,7 @@
 # PMF / 回调地址 TODO 审计（第一阶段）
 
 - 日期：2026-12-20
-- 工作区：`/home/peng/workspace/pal3_wt_loss_pmf`（分支 `loss-pmf`，base `cdca514f2`）
+- 工作区：独立 worktree（分支 `loss-pmf`，base `cdca514f2`）
 - 性质：**只读调查 / 报告**。未修改生产生成器、annotation、主库或其它 worktree；未运行完整 loop/apply/export/codegen；未运行硬编码主库 IDB 的 `tools/probe_*` 脚本。
 - 机器可读产物：`data/status/pmf_todo_audit.json`（全量 246 站点与 112 目标；路径相对仓库布局，可跨 worktree 复现）
 - 扫描脚本：`tools/audit_pmf_todo.py`（只读扫描；不写生成器/annotations）
@@ -156,7 +156,7 @@ call 0x401810
 
 ### 2.3 裁决与建议
 
-**裁决：`CCBStage::ClearRoleState` 的归属不成立或至少高度存疑，不应作为事实引用。** 目标更像“48 字节记录清零器 / ArraySort 回调”，不是 CCBStage 的成员方法。
+**裁决：`CCBStage::ClearRoleState` 的归属不成立或至少高度存疑，不应作为事实引用。** 目标更像“48 字节记录清零器 / ArraySort 回调”，不是 CCBStage 的成员方法。第二 critic 复核已返回，建议状态收敛为 **`attribution_unsupported`**（见 §10.0；生产 annotation 暂不改）。
 
 建议（按证据顺序，不直接盲改名）：
 
@@ -190,7 +190,7 @@ ret
 - 引用只有 2 处：`0x4088bd`、`0x45a8d9`（imm32 起点），均为 `push 0x408930` 后跟 ArraySort（stride=0x0c，count=2）。
 - `data/annotations/structs/exception.json` 仅把 `0x408930` 标为 `ctor`、`evidence_level=unverified`；`domain_exclude.json` 将 `exception` 类排除（理由是其 CRT 域 `??0exception@@QAE@XZ` 链接器复制入 `.text`）。
 - PDB 中同名符号的地址不同（参考值约 `0x33dcb0`；PDB 仅作参考且来自不同版本，不能单独作为证据），该地址不是 0x408930。
-- **裁决：不是 C++ 构造器，不能使用 `_PmfToInt(&exception::exception)`。** 生成侧没有可用的 `exception` 类声明，`&exception::exception` 本身非法（构造器不能取地址）。正确处理应是把它识别为 12 字节记录初始化器/free thiscall helper（或确认真正的记录类型后作为其成员），然后才能决定是直接取地址还是 `_PmfToInt`。
+- **裁决：不是 C++ 构造器，不能使用 `_PmfToInt(&exception::exception)`。** 第二 critic 复核建议状态收敛为 **`attribution_unsupported`**（见 §10.0）。生成侧没有可用的 `exception` 类声明，`&exception::exception` 本身非法（构造器不能取地址）。正确处理应是把它识别为 12 字节记录初始化器/free thiscall helper（或确认真正的记录类型后作为其成员），然后才能决定是直接取地址还是 `_PmfToInt`。
 - 这一条属于 **“类型/归属修正后才能解决”**：在归属修正前，不存在合法 C++ 表达式；不要试图靠替换 `_PmfToInt` 参数来“修编译”。
 
 ### 3.2 `RenderTarget::Init`（0x486ce0）
@@ -213,7 +213,7 @@ ret
 
 - 唯一引用 `0x4868aa`：`push 0x486ce0`，随后 ArraySort 的 count=99、stride=0x0c、base=`&p_m_nScaleY`（在 `RenderTarget::InitChildPanels` 循环内，每次 base 前进 298*4 字节）。即这是一个 99×12 字节槽位数组的回调。
 - 注解 `RenderTarget.json` 中 0x00486ce0 = `Init`，`evidence_level=unverified`，**没有 name_source/name_note**；虽然 decomp 文本里出现 `m_iMode/m_Texture/m_nRenderX`，但那可能是把 12 字节槽解释成 `RenderTarget` 的成员名，不能单独证明对象就是 `RenderTarget`。
-- **裁决：归属/语义高度可疑，列为 unresolved/需第二 critic。** 与 0x5220e0 一样，当前 `_PmfToInt(&RenderTarget::Init)` 可以因 RenderTarget 单继承而生成 4 字节，但不应据此定论。
+- **裁决：归属/语义高度可疑。** 第二 critic 复核建议状态收敛为 **`attribution_unsupported`**（见 §10.0）。与 0x5220e0 一样，当前 `_PmfToInt(&RenderTarget::Init)` 可以因 RenderTarget 单继承而生成 4 字节，但不应据此定论。
 
 ### 3.3 语义名可疑但类归属成立的成员
 
@@ -229,7 +229,7 @@ ret
 
 - annotation 显示二者都是多继承：`CEffSParticle` bases `[CEffObj, CTaskTpl_tagEffTaskParam_CEffSParticle]`；`CEffShock` bases `[CEffObj, CTaskTpl_tagEffTaskParam_CEffShock]`。多继承成员函数指针在 MSVC6 为 **8 字节**（含 this 调整量）。
 - 但二进制调用点只把 **4 字节代码地址** push 进参数：0x4d539b `mov eax,0x4d53e0` 后 push eax；0x4d452b 同理 `mov eax,0x4d4570` 后 push eax。随后分别调用 `0x4d56b0` / `0x4d4b50`。
-- 因此这里绝不能用“直接传 8 字节 PMF”的方式；必须经 `_PmfToInt` 取低 4 字节。**需要第二 critic 检查**：低 4 字节是否就是可调用的代码 VA（本函数是 CEffObj 基类在 offset 0 的成员，还是需要 this 调整？），以及调用方传入的 ECX/对象指针是否指向正确的子对象。现有样本只证明生成物能发出单 4 字节 imm+dir32，不等于语义正确。
+- 因此这里绝不能用“直接传 8 字节 PMF”的方式；必须经 `_PmfToInt` 取低 4 字节。第二 critic 复核确认**调用点只传 4 字节代码地址、无第二调整量、低 4 字节=代码 VA 成立**；但 PDB 同名条目地址不同且 annotation 为 unverified/sig_model 与 sig_note 不一致，**函数名/签名/归属未证实**（见 §10.0）。阶段 A 仅按“地址取位/显式站点”安全处理（当前实现保守 fail-closed、不生成 `_PmfToInt`），不能宣称归属已证实；仍需核对调用方 ECX/对象指针是否指向正确子对象。
 
 ---
 
@@ -417,6 +417,14 @@ _PmfToInt((bool (__thiscall CCBSystem::*)(int, tagCmdData *))&CCBSystem::PassCmd
 
 ## 10. 未解决 / 需第二 critic 复核的点
 
+### 10.0 第二 critic 复核结果（2026-12-20；仅报告收敛，不修改 annotation）
+
+- **0x5220e0 / `CCBStage::ClearRoleState` → `attribution_unsupported`。** 只清 48 字节并返回 ECX；除 `CCBStageRole::CCBStageRole` 与 `Actor::LoadActorModel` 两处 ArraySort 外无引用；不在 vtable、无直接 call。不得在测试/验收里把它当正常样本，也不得默认生成 `_PmfToInt(&CCBStage::ClearRoleState)`；阶段 A 只能安全保留/显式报错，不改归属。
+- **0x408930 / `exception::exception` → `attribution_unsupported`。** 12 字节记录初始化器，不是 C++ 构造器；不得生成 `&exception::exception`。
+- **0x486ce0 / `RenderTarget::Init` → `attribution_unsupported`。** 12 字节记录初始化器，不是 `RenderTarget::Init`；不得生成 `&RenderTarget::Init`。
+- **`CEffSParticle::Attach` / `CEffShock::UpdateSegment`：地址取位成立，名称/签名/归属未证实。** 调用点只传 4 字节代码地址、无第二调整量，低 4 字节=代码 VA 成立；但 PDB 同名条目地址不同、annotation unverified、sig_model 与 sig_note 不一致。阶段 A 实现保守 fail-closed（不生成 `_PmfToInt`），待显式站点/归属确认后再按“地址取位/显式站点”处理；不能宣称归属已证实。
+- **PassCmdToThread 11 站点映射全部确认**（1 参 8 / 2 参 3；0x515ad8 是 cmp 不计；`CCBAI.cpp:1307` 必须改 1 参）。验收不应使用旧 mangled 符号作为归属通过依据；应断言地址/重定位与 resolver 分类。
+
 1. **0x5220e0 的真实 owner/记录类型未定。** 48 字节记录的类型名、是否属于 `CCBStageRole`/`Actor` 内部子结构、正确自由 helper 名都未确定；报告只证明“不是 CCBStage::ClearRoleState 的充分证据”，不建议未经证据直接改名。
 2. **0x408930、0x486ce0 的 12 字节记录类型未定。** 只知道它们是 ArraySort 的12字节初始化回调（0x408930 首 dword=0xFFFF，0x486ce0 先清后=0xFFFF）；不能仅凭 `exception`/`RenderTarget` 注解命名。
 3. **MI 目标低4字节语义**：需要确认 `CEffSParticle::Attach`/`CEffShock::UpdateSegment` 的 this 调整是否为0、调用方 ECX 是否指向正确子对象；现有反汇编只证明 `mov eax,imm; push eax`。
@@ -433,7 +441,7 @@ _PmfToInt((bool (__thiscall CCBSystem::*)(int, tagCmdData *))&CCBSystem::PassCmd
 在 worktree 根目录运行（本 worktree 的 `pal3/src` 是 gitignored、默认不存在；扫描时用 `--src` 指向主库生成源，或用任一具有同布局生成源的根）：
 
 ```bash
-# <main-repo> 为含生成源/反编译 JSON 的主检出（本机示例：/home/peng/workspace/PAL3Decomp）
+# <main-repo> 为含生成源/反编译 JSON 的主检出
 python3 tools/audit_pmf_todo.py \
   --root . \
   --src <main-repo>/pal3/src \
@@ -451,7 +459,9 @@ python3 tools/audit_pmf_todo.py \
   - `special_cases.CCBSystem::PassCmdToThread.sites`：11 站点全表（含 caller/site VA/target/current/correct/status）。
 - 路径均为仓库相对路径（`pal3/src/...`、`data/...`、`original/PAL3.exe`），因此可在其它 worktree 复现；实际 `--src` 可指向主库生成源。
 
-**本轮未做：** 未跑编译实验、未改生产代码/annotation/IDB。本阶段只提交审计脚本、报告与 JSON 产物。
+**阶段 A 实施补充（2026-12-20）：** stage3 已改为保留非 hex 的 `(int)Class::Method`（hex 分支仅 legacy，本轮 0 命中）；stage5 已加入基于 annotation 元数据的 fail-closed 分类器（`attribution_unsupported`/unknown/MI/ctor 不生成 `_PmfToInt`）、注释/字符串隔离、以及 PassCmdToThread 逐站点表解析（`_fix_581` 按 `(cls,method)` 与源码顺序映射，数量/未知站点 fail-closed；`CCBAI.cpp:1307` 为 1 参）。新增/更新单测见 `tests/test_pmf_stage_a.py` 与 `pipeline/gen/test_pmf_cast.py`。未修改生产 annotation/IDB，未跑完整 loop/apply/export/codegen。
+
+**审计阶段未做：** 未跑编译实验、未改生产 annotation/IDB。审计阶段只提交审计脚本、报告与 JSON 产物。
 
 ---
 
@@ -465,26 +475,26 @@ python3 tools/audit_pmf_todo.py \
 | 目标 | 次数 | 地址 | 注解证据 | 备注 |
 |---|---:|---|---|---|
 | `CCBStage::ClearRoleState` | 2 | 0x005220e0 | unverified | attribution_unsupported |
-| `RenderTarget::Init` | 1 | 0x00486ce0 | unverified | owner_suspected_unresolved |
+| `RenderTarget::Init` | 1 | 0x00486ce0 | unverified | attribution_unsupported |
 
 ### B. ctor / dtor / excluded（1 目标 / 2 出现）
 
 | 目标 | 次数 | 地址 | 注解证据 | 备注 |
 |---|---:|---|---|---|
-| `exception::exception` | 2 | 0x00408930 | unverified |  |
+| `exception::exception` | 2 | 0x00408930 | unverified | attribution_unsupported |
 
 ### C. overloaded / ambiguous（1 目标 / 9 出现）
 
 | 目标 | 次数 | 地址 | 注解证据 | 备注 |
 |---|---:|---|---|---|
-| `CCBSystem::PassCmdToThread` | 9 | 0x00514fe0, 0x00515200 | unverified |  |
+| `CCBSystem::PassCmdToThread` | 9 | 0x00514fe0, 0x00515200 | unverified | overload_sites_verified |
 
 ### D. true non-static member — 多继承（2 目标 / 2 出现）
 
 | 目标 | 次数 | 地址 | 注解证据 | 备注 |
 |---|---:|---|---|---|
-| `CEffSParticle::Attach` | 1 | 0x004d53e0 | unverified |  |
-| `CEffShock::UpdateSegment` | 1 | 0x004d4570 | unverified |  |
+| `CEffSParticle::Attach` | 1 | 0x004d53e0 | unverified | address_low4_verified_attribution_unverified |
+| `CEffShock::UpdateSegment` | 1 | 0x004d4570 | unverified | address_low4_verified_attribution_unverified |
 
 ### E. true non-static member — 单继承/无基类（106 目标 / 230 出现）
 

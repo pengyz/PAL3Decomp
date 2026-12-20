@@ -43,13 +43,42 @@ TARGET_OVERRIDES = {
     },
     ("RenderTarget", "Init"): {
         "category": "misattributed_or_misnamed",
-        "verdict": "owner_suspected_unresolved",
+        "verdict": "attribution_unsupported",
         "note": (
             "0x486ce0 initialises 12 bytes (first dword 0xffff, next 8 zero) and "
             "is passed to ArraySort with stride 12/count 99 inside "
             "RenderTarget::InitChildPanels, i.e. on 12-byte slot records, not on "
             "200-byte RenderTarget objects.  Same pattern as the pseudo-ctor "
-            "0x408930; owner class is not established."
+            "0x408930; second critic: attribution_unsupported."
+        ),
+    },
+    ("exception", "exception"): {
+        "category": "ctor_dtor_or_excluded",
+        "verdict": "attribution_unsupported",
+        "note": (
+            "0x408930 initialises 12 bytes (first dword 0xffff, next 8 zero), "
+            "not a C++ constructor; exception is in domain_exclude.  Second "
+            "critic: attribution_unsupported."
+        ),
+    },
+    ("CEffSParticle", "Attach"): {
+        "category": "true_member_multiple_inheritance",
+        "verdict": "address_low4_verified_attribution_unverified",
+        "note": (
+            "Call site passes only the 4-byte code address (no second adjustor); "
+            "low-4-byte=code VA holds, but PDB same-name addresses differ and "
+            "annotation is unverified/sig_model-sig_note mismatch.  Name, "
+            "signature and ownership are not established."
+        ),
+    },
+    ("CEffShock", "UpdateSegment"): {
+        "category": "true_member_multiple_inheritance",
+        "verdict": "address_low4_verified_attribution_unverified",
+        "note": (
+            "Call site passes only the 4-byte code address (no second adjustor); "
+            "low-4-byte=code VA holds, but PDB same-name addresses differ and "
+            "annotation is unverified/sig_model-sig_note mismatch.  Name, "
+            "signature and ownership are not established."
         ),
     },
 }

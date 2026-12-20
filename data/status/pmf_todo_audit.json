@@ -7561,8 +7561,8 @@
     "pal3/src/Effect/CEffSParticle.cpp"
    ],
    "category": "true_member_multiple_inheritance",
-   "owner_verdict": "supported_by_annotation_only",
-   "note": null,
+   "owner_verdict": "address_low4_verified_attribution_unverified",
+   "note": "Call site passes only the 4-byte code address (no second adjustor); low-4-byte=code VA holds, but PDB same-name addresses differ and annotation is unverified/sig_model-sig_note mismatch.  Name, signature and ownership are not established.",
    "semantic_flag": null,
    "annotation": {
     "binary_size": 100,
@@ -7629,8 +7629,8 @@
     "pal3/src/Effect/CEffShock.cpp"
    ],
    "category": "true_member_multiple_inheritance",
-   "owner_verdict": "supported_by_annotation_only",
-   "note": null,
+   "owner_verdict": "address_low4_verified_attribution_unverified",
+   "note": "Call site passes only the 4-byte code address (no second adjustor); low-4-byte=code VA holds, but PDB same-name addresses differ and annotation is unverified/sig_model-sig_note mismatch.  Name, signature and ownership are not established.",
    "semantic_flag": null,
    "annotation": {
     "binary_size": 4272,
@@ -7754,8 +7754,8 @@
     "pal3/src/Render/RenderTarget.cpp"
    ],
    "category": "misattributed_or_misnamed",
-   "owner_verdict": "owner_suspected_unresolved",
-   "note": "0x486ce0 initialises 12 bytes (first dword 0xffff, next 8 zero) and is passed to ArraySort with stride 12/count 99 inside RenderTarget::InitChildPanels, i.e. on 12-byte slot records, not on 200-byte RenderTarget objects.  Same pattern as the pseudo-ctor 0x408930; owner class is not established.",
+   "owner_verdict": "attribution_unsupported",
+   "note": "0x486ce0 initialises 12 bytes (first dword 0xffff, next 8 zero) and is passed to ArraySort with stride 12/count 99 inside RenderTarget::InitChildPanels, i.e. on 12-byte slot records, not on 200-byte RenderTarget objects.  Same pattern as the pseudo-ctor 0x408930; second critic: attribution_unsupported.",
    "semantic_flag": null,
    "annotation": {
     "binary_size": 200,
@@ -7986,8 +7986,8 @@
     "pal3/src/free_functions.cpp"
    ],
    "category": "ctor_dtor_or_excluded",
-   "owner_verdict": "supported_by_annotation_only",
-   "note": null,
+   "owner_verdict": "attribution_unsupported",
+   "note": "0x408930 initialises 12 bytes (first dword 0xffff, next 8 zero), not a C++ constructor; exception is in domain_exclude.  Second critic: attribution_unsupported.",
    "semantic_flag": null,
    "annotation": {
     "binary_size": 12,
