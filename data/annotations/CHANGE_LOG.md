@@ -6386,3 +6386,8 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - `RoleSystem::IsInBounds` `nVal→nX, nVal2→nY`（体比较 m_nDispWndColor/m_nTodo_9C；调用点 `pal3/src/Role/RoleSystem.cpp:4902` 用 tileSize 计算 x/y 并索引 tile；字段语义本身仍待独立取证）。
 - 全局 `0x00583998 param_2→g_szDisplayWidthKey`（.data 字节 `width\0`；单 xref=CheckSystemRequire 向 Config::ReadSectionAsInt 传 display 段 key 并写 g_DrvInfo.width；证据 A 级 ev_0459）；类型 CHAR[] 不变。该改名同时修复 pilot loop 中 IDB 自动名 szKey 与 globals.h 声明不一致导致的 C2065/25 unresolved。
 - 仅改 sig_model.params[].name / local_vars.from_name / 全局 name，不改偏移、类型、布局；生成源码已传播。参数/局部证据等级 D（命名参考），全局证据 A（ev_0459）；证据台账 ev_0456/ev_0459。
+
+## 2026-12-21 假函数入口（NOP 填充段）清理（ev_0468）
+
+- 删除 5 个错误落在对齐 NOP 上的伪函数/方法注解：`0x004a1a7c` scAsmDecoder::GetGlobalUserVar（4B NOP，真函数 0x004a1a80 UIRoleDialog override）、`0x004518fe` RoleCamera::SetPitch（2B NOP，真函数 0x00451900 UIListBox）、`0x004c6831` UIProgressBar::SetRadiusWidth（15B NOP，真函数 0x004c6840）、`0x004d589c` UIWnd::SetRect_589c（4B NOP，真函数 0x004d58a0 CEffMgr）、`0x005137ef` EquipUI::ControlDealBTWnd（1B NOP，真函数 0x005137f0 CCBSystem）。
+- 证据：原二进制 `objdump` 五个伪入口均只有 0x90 填充，Hex-Rays 生成 `JUMPOUT(真函数)`；此前 `stage5 _fix_637_jumpout_return` 把非 void 的 4 个伪函数降级为 `return 0 /* C4716: JUMPOUT is empty macro */`；`function_identity.json` 显示伪入口 size 1/2/4/15 而真函数 size 21/123/70/44/70；target 已被正确归属。删除后无 caller 失去定义。
