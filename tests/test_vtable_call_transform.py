@@ -46,8 +46,10 @@
 
 识别为虚调用但**无法转换**时：**原文本逐字保留**（不伪造 `_tail_000+off` 之类的裸偏移形态），
 并记账到 `data/status/vtable_transform_failures.md`（测试用 tmp 路径注入）。
-既有 `__vftable` 路径的 stub 语义（`pal3_vtbl_unk_*`）**逐字不变**——见
-`test_existing_vftable_stub_semantics_preserved`。
+legacy `__vftable` 路径同样**不再合成 stub**：offset-0 且签名可证的裸 cast 调用
+原文保留并记账（随后由 `_fold_vftable_mask` 折成等价的 `*(void**)(X)` 调用）；
+命名链 / 非零槽偏移 / 无签名等无法安全保留的形态直接 raise
+`UnresolvedVtableCallError`（见 `tests/test_vtbl_stub_dedup.py`）。
 
 # 自带 runner
 
@@ -570,13 +572,17 @@ def test_failure_records_self_arg_mismatch():
     assert 'self_arg_mismatch' in log, log
 
 
-def test_existing_vftable_stub_semantics_preserved():
-    """既有 `__vftable` 未解析路径必须**逐字不变**地继续产出合成 stub。"""
-    body = ("  (*(int (__thiscall **)(UIStatic *, int))v3->__vftable)(v3, 1);")
+def test_existing_vftable_unresolved_call_preserved_and_recorded():
+    """既有 `__vftable` 未解析路径不再合成 stub：原文保留 + 记账。"""
+    body = ("  (*(int (__thiscall **)(FakeCls *, int))v3->__vftable)(v3, 1);")
     with tempfile.TemporaryDirectory() as td, _Harness(_index(), td) as h:
-        out = stage3_run(_wrap(body, cls='CCBUI'), h.ctx(cls='CCBUI'))
-    assert 'pal3_vtbl_unk_' in out, out
-    assert '[VFTABLE-STUB]' in out, out
+        ctx = h.ctx(cls='CCBUI')
+        out = stage3_run(_wrap(body, cls='CCBUI'), ctx)
+        log = _ledger(ctx)
+    assert 'pal3_vtbl_unk_' not in out, out
+    assert '[VFTABLE-STUB]' not in out, out
+    assert '*(void **)(v3)' in out, out
+    assert 'unresolved_vftable_call' in log, log
 
 
 def test_failure_does_not_downgrade_to_bare_offset_form():

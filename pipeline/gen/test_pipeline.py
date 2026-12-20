@@ -5,6 +5,7 @@ Run: python pipeline/gen/test_pipeline.py
 """
 import sys
 import os
+import tempfile
 import unittest
 
 # Set up paths for pipeline imports
@@ -20,16 +21,19 @@ os.environ['PROJECT_ROOT'] = _project_dir
 
 from ast_transform import transform_oop_calls
 from stages.stage3_cleanup import run as stage3_run
+from stages.stage3_cleanup import UnresolvedVtableCallError
 from stages import stage5_fixup as _s5
 
 
-def _make_ctx(cls_name=None, is_free_function=False):
+def _make_ctx(cls_name=None, is_free_function=False, vtable_failure_log=None):
     """Minimal context object for stage tests."""
     class Ctx:
         pass
     ctx = Ctx()
     ctx.cls_name = cls_name
     ctx.is_free_function = is_free_function
+    if vtable_failure_log is not None:
+        ctx.vtable_failure_log = vtable_failure_log
     return ctx
 
 
@@ -388,26 +392,34 @@ class TestVftableFallback(unittest.TestCase):
         result = stage3_run(code, _make_ctx(cls_name='Test'))
         self.assertEqual(result.strip(), code.strip())
 
-    def test_vftable_direct_call_stubbed(self):
-        """(*(void(**)(Type*))(obj->__vftable))(obj) -> signature-accurate stub
-        (structure preserved; old behavior commented out the whole statement)"""
+    def test_vftable_direct_call_preserved_and_recorded(self):
+        """(*(void(**)(Type*))(obj->__vftable))(obj) -> 原文保留 + 记账，
+        随后折成等价的 offset-0 读取；不再合成签名空桩。"""
         code = '(*(void (**)(SceneObj *))(this->m_pObj->__vftable))(this->m_pObj);'
-        result = stage3_run(code, _make_ctx(cls_name='Test'))
-        # 2026-09-18: stub 名由**签名哈希**决定（不再是从 0 起的每函数序号 ——
-        # 那会让同一 .cpp 内不同签名的 stub 撞名，触发 C2084/C2371/C2556）。
-        # 这里断言**形态**而非具体序号，避免以后换命名方式又要改测试。
-        self.assertRegex(result, r'pal3_vtbl_unk_[0-9a-f]{8}\(this->m_pObj\)')
-        self.assertIn('[VFTABLE-STUB]', result)
+        with tempfile.TemporaryDirectory() as td:
+            log = os.path.join(td, 'vtable_failures.md')
+            result = stage3_run(
+                code, _make_ctx(cls_name='Test', vtable_failure_log=log))
+            ledger = ''
+            if os.path.exists(log):
+                with open(log, encoding='utf-8') as f:
+                    ledger = f.read()
+        self.assertIn('*(void **)(this->m_pObj)', result)
+        self.assertNotIn('pal3_vtbl_unk_', result)
+        self.assertNotIn('[VFTABLE-STUB]', result)
         self.assertNotIn('// [VFTABLE]', result)
+        self.assertIn('unresolved_vftable_call', ledger)
 
-    def test_vftable_offset4_call_stubbed(self):
-        """(*(void(**)(Type*))(obj->__vftable + 4))(obj) -> stub, not deletion"""
+    def test_vftable_offset4_call_raises(self):
+        """(*(void(**)(Type*))(obj->__vftable + 4))(obj)：N 是槽下标，
+        折成 void*+N 会变字节偏移 ⇒ 不可安全保留 ⇒ fail-closed。"""
         code = '(*(void (**)(SceneObj *))(this->m_pObj->__vftable + 4))(this->m_pObj);'
-        result = stage3_run(code, _make_ctx(cls_name='Test'))
-        self.assertRegex(result, r'pal3_vtbl_unk_[0-9a-f]{8}\(this->m_pObj\)')
-        self.assertIn('[VFTABLE-STUB]', result)
-        # signature from the decompiler cast is preserved（名字同样是签名哈希）
-        self.assertRegex(result, r'static void pal3_vtbl_unk_[0-9a-f]{8}\(SceneObj \*\);')
+        with tempfile.TemporaryDirectory() as td:
+            log = os.path.join(td, 'vtable_failures.md')
+            with self.assertRaises(UnresolvedVtableCallError):
+                stage3_run(
+                    code, _make_ctx(cls_name='Test', vtable_failure_log=log))
+            self.assertFalse(os.path.exists(log))
 
     def test_mixed_normal_and_vftable(self):
         """Only genuine vptr stores are commented; data stores are restored.
@@ -458,11 +470,16 @@ class TestVftableFallback(unittest.TestCase):
         self.assertIn('this->GlowObj::__vftable = 0;', result)
         self.assertNotIn('(*(void **)(this)) = ', result)
 
-    def test_vftable_chained_access_left_alone(self):
-        """X->__vftable->M cannot be folded (void * cannot be dereferenced)"""
+    def test_vftable_chained_access_raises(self):
+        """X->__vftable->M cannot be folded (void * cannot be dereferenced)
+        and cannot be safely preserved ⇒ fail-closed."""
         code = 'v = gfxMgr->__vftable->GetSomething(1);'
-        result = stage3_run(code, _make_ctx(cls_name='Test'))
-        self.assertIn('gfxMgr->__vftable->GetSomething(1)', result)
+        with tempfile.TemporaryDirectory() as td:
+            log = os.path.join(td, 'vtable_failures.md')
+            with self.assertRaises(UnresolvedVtableCallError):
+                stage3_run(
+                    code, _make_ctx(cls_name='Test', vtable_failure_log=log))
+            self.assertFalse(os.path.exists(log))
 
     def test_auto_commented_assignment_value_restored(self):
         """t7: an assignment whose ctor-call value is consumed must survive
