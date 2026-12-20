@@ -8012,5 +8012,41 @@
       "verdict": "resolved",
       "note": "Main authoritative loop after merge: S2 249/249 errors0 L1 644, link buckets0; _virtual_stubs.cpp is comment-only."
     }
+  },
+  {
+    "id": "ev_0473",
+    "subject": "g_nScriptFogParamC 0x00d8e480",
+    "claim": "0x00d8e480 is g_nScriptFogParamC: binary mov operands at 0x438924/0x43896d/0x4389a9/0x438a02 pair it with g_nScriptFogParamA/B; leaked decomp nVal4 was shadowed by stage5 P-A5 synthesis",
+    "evidence_refs": [
+      "objdump 0x438910..0x438a20",
+      "data/annotations/globals.json 0x00d8e480",
+      "pipeline/gen/stages/stage5_fixup.py _declare_leaked_nval_locals"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-21",
+    "resolved": {
+      "date": "2026-12-21",
+      "verdict": "resolved",
+      "note": "loss-leaklocal loop1 S2 249/249 errors0 L1 644"
+    }
+  },
+  {
+    "id": "ev_0474",
+    "subject": "g_nPendingCombatRoleIndex 0x005dc3dc",
+    "claim": "0x005dc3dc is persistent int role index global: 0x513b17 store role loop index, 0x513e28/0x513e3e store -1, 17 direct refs within CCBSystem::CheckBattleEnd; P-A5 local nVal3 shadow broke persistence",
+    "evidence_refs": [
+      "objdump 0x513840..0x513e60",
+      "data/annotations/globals.json 0x005dc3dc",
+      "pal3/src/Combat/CCBSystem.cpp:2048/2111"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-21",
+    "resolved": {
+      "date": "2026-12-21",
+      "verdict": "resolved",
+      "note": "loss-leaklocal loop1 S2 249/249 errors0 L1 644"
+    }
   }
 ]

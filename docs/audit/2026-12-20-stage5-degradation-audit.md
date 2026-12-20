@@ -179,3 +179,5 @@ PY
 - `0x005dc3dc` = `g_nPendingCombatRoleIndex`（int）：`CCBSystem::CheckBattleEnd` 17 处直接读写；角色循环中保存当前索引、两处重置 `-1`，后续用于 `GetRoleField`/`qmemcpy`/玩家集分派。该状态必须跨 `CheckBattleEnd` 调用持久；P-A5 的局部声明会把全局行为改成栈局部语义（且 #614 曾改为 `void*`）。A 级证据 ev_0474。
 
 两全局已补 `globals.json`；`_declare_leaked_nval_locals` 与 `_fix_614_nval_ptr` 改为 no-op（后续泄漏由编译/链接 fail-closed，必须补注解）。pytest 4 passed；隔离 loop S2 249/249 errors0 L1 644 link0；生成源确认使用两全局且无 P-A5 注释/局部。
+
+**主库权威复核（2026-12-21 07:12）**：合并 `f129976b2` 后主库 loop（`/home/peng/workspace/main_loop_after_leaklocal.log`）apply62.7/export282.6/codegen593.1/probe432.7/match101.9s；**S2 249/249 · errors 0 · L1 644 · link buckets 0**，生成源使用 `g_nScriptFogParamC` / `g_nPendingCombatRoleIndex`，无 P-A5 局部注入。
