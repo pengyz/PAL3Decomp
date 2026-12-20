@@ -5440,9 +5440,13 @@
       "data/annotations/structs/PalScriptWaitObj.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "已随 byte2 合并 5303bbba5/73fa7048f；PSWO UpdateFrame 加1个 void* 栈参；当前 s4_l1_identity_cur 含 0x4af760 PalScriptWaitObj::UpdateFrame(void *) size3（L1）；gap 工具不再列为 partial/clean 候选。主库权威 loop（byte2 合并/路径 globals 后）S2 246/246 · 总错误 0 · L1 623；当前 master 后续 loop S2 249/249 · 0 · L1 641"
+    }
   },
   {
     "id": "ev_0329",
@@ -5774,9 +5778,13 @@
       "data/annotations/structs/Config.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "已随 byte2 合并；当前 s4_l1_identity_cur 含 0x42fda0 Config::ReadINIInt(void) size18（L1），gap 工具不再列为 partial。主库权威 loop（byte2 合并/路径 globals 后）S2 246/246 · 总错误 0 · L1 623；当前 master 后续 loop S2 249/249 · 0 · L1 641"
+    }
   },
   {
     "id": "ev_0347",
@@ -5788,9 +5796,13 @@
       "data/annotations/structs/UIFrameWnd.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "已随 byte2 合并；当前 s4_l1_identity_cur 含 0x4438f0 UIFrameWnd::Destroy(void) size85（L1），gap 工具不再列为 partial。主库权威 loop（byte2 合并/路径 globals 后）S2 246/246 · 总错误 0 · L1 623；当前 master 后续 loop S2 249/249 · 0 · L1 641"
+    }
   },
   {
     "id": "ev_0348",
@@ -5802,9 +5814,13 @@
       "data/annotations/structs/UIParticle.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "param_count 已修并合并；gap 工具当前仍 clean，但仅 branch_signedness:1（jl/jb signed 类型差异），param_count 已消失，属另层类型建模。主库权威 loop（byte2 合并/路径 globals 后）S2 246/246 · 总错误 0 · L1 623；当前 master 后续 loop S2 249/249 · 0 · L1 641"
+    }
   },
   {
     "id": "ev_0349",
@@ -5815,9 +5831,13 @@
       "data/annotations/structs/UICaption.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "param_count 已修并合并；gap 工具当前 partial n4 仅 missing_instr（mov eax,[ecx-0x10] 返回/归属建模），param_count 已消失。主库权威 loop（byte2 合并/路径 globals 后）S2 246/246 · 总错误 0 · L1 623；当前 master 后续 loop S2 249/249 · 0 · L1 641"
+    }
   },
   {
     "id": "ev_0350",
@@ -5828,9 +5848,13 @@
       "data/annotations/structs/PalScriptBlendTimer.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "param_count 已修并合并；gap 工具当前 partial n6 仅 extra_instr+length_longer（BOOL 未初始化返回），param_count 已消失。主库权威 loop（byte2 合并/路径 globals 后）S2 246/246 · 总错误 0 · L1 623；当前 master 后续 loop S2 249/249 · 0 · L1 641"
+    }
   },
   {
     "id": "ev_0351",
@@ -5843,9 +5867,13 @@
       "data/annotations/structs/UITabCtrl.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "param_count 已修（补 nItemParam）并合并；gap 工具当前 noisy n3 仅 field_missing+length_longer（[eax+0x44] 偏移建模），param_count 已消失。主库权威 loop（byte2 合并/路径 globals 后）S2 246/246 · 总错误 0 · L1 623；当前 master 后续 loop S2 249/249 · 0 · L1 641"
+    }
   },
   {
     "id": "ev_0352",
@@ -5857,9 +5885,13 @@
       "data/annotations/structs/UISceneFrm.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "param_count 已修（删 pInY）并合并；gap 工具当前 partial n6 仅 extra_instr+missing_instr（全局/重定位与 float 加载），param_count 已消失。主库权威 loop（byte2 合并/路径 globals 后）S2 246/246 · 总错误 0 · L1 623；当前 master 后续 loop S2 249/249 · 0 · L1 641"
+    }
   },
   {
     "id": "ev_0353",
@@ -5871,9 +5903,13 @@
       "data/annotations/structs/CCBStage.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "param_count 已修并合并；gap 工具当前 partial n5 仅 missing_instr（float/返回建模），param_count 已消失。主库权威 loop（byte2 合并/路径 globals 后）S2 246/246 · 总错误 0 · L1 623；当前 master 后续 loop S2 249/249 · 0 · L1 641"
+    }
   },
   {
     "id": "ev_0354",
@@ -5884,9 +5920,13 @@
       "data/annotations/structs/Actor.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "param_count 已修并合并；gap 工具当前 partial n10 仅 instruction_flow+missing_instr（缺全局 0x56f3bc 标注），param_count 已消失。主库权威 loop（byte2 合并/路径 globals 后）S2 246/246 · 总错误 0 · L1 623；当前 master 后续 loop S2 249/249 · 0 · L1 641"
+    }
   },
   {
     "id": "ev_0355",
@@ -5897,9 +5937,13 @@
       "data/annotations/structs/Actor.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "param_count 已修并合并；gap 工具当前 partial n10 仅 instruction_flow+missing_instr（缺全局标注），param_count 已消失。主库权威 loop（byte2 合并/路径 globals 后）S2 246/246 · 总错误 0 · L1 623；当前 master 后续 loop S2 249/249 · 0 · L1 641"
+    }
   },
   {
     "id": "ev_0356",
@@ -5910,9 +5954,13 @@
       "data/annotations/structs/Actor.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "param_count 已修并合并；gap 工具当前 partial n10 仅 instruction_flow+missing_instr（缺全局标注），param_count 已消失。主库权威 loop（byte2 合并/路径 globals 后）S2 246/246 · 总错误 0 · L1 623；当前 master 后续 loop S2 249/249 · 0 · L1 641"
+    }
   },
   {
     "id": "ev_0357",
@@ -5924,9 +5972,13 @@
       "data/annotations/structs/gbBinkVideo.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "param_count 已修并合并；0x53f4c0 当前 s4_l1_identity_cur 以 TextureLibBase::TextureLibBase(void) size9 为 L1（后续归属重排），gap 工具不再列为 partial。主库权威 loop（byte2 合并/路径 globals 后）S2 246/246 · 总错误 0 · L1 623；当前 master 后续 loop S2 249/249 · 0 · L1 641"
+    }
   },
   {
     "id": "ev_0358",
@@ -5956,9 +6008,13 @@
       "data/annotations/structs/CCBStage.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "param_count 已修并合并；gap 工具当前 partial n13 仅 call_boundary/extra_instr/instruction_flow/length_longer（调用边界与 flow 噪声），param_count 已消失。主库权威 loop（byte2 合并/路径 globals 后）S2 246/246 · 总错误 0 · L1 623；当前 master 后续 loop S2 249/249 · 0 · L1 641"
+    }
   },
   {
     "id": "ev_0360",
@@ -5970,9 +6026,13 @@
       "data/annotations/structs/CCBStage.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "param_count 已修（补 nValue）并合并；当前 s4_l1_identity_cur 含 0x51f070 CCBStage::UpdateWeaponSlots(int) size13（L1）。主库权威 loop（byte2 合并/路径 globals 后）S2 246/246 · 总错误 0 · L1 623；当前 master 后续 loop S2 249/249 · 0 · L1 641"
+    }
   },
   {
     "id": "ev_0361",
@@ -5984,9 +6044,13 @@
       "data/annotations/structs/CCBStage.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "param_count 已修（补 nValue）并合并；当前 s4_l1_identity_cur 含 0x51f080 CCBStage::SetWeaponSlotA(int) size13（L1）。主库权威 loop（byte2 合并/路径 globals 后）S2 246/246 · 总错误 0 · L1 623；当前 master 后续 loop S2 249/249 · 0 · L1 641"
+    }
   },
   {
     "id": "ev_0362",
@@ -5998,9 +6062,13 @@
       "data/annotations/structs/CCBStage.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "param_count 已修（补 nValue）并合并；当前 s4_l1_identity_cur 含 0x51f090 CCBStage::SetWeaponSlotB(int) size13（L1）。主库权威 loop（byte2 合并/路径 globals 后）S2 246/246 · 总错误 0 · L1 623；当前 master 后续 loop S2 249/249 · 0 · L1 641"
+    }
   },
   {
     "id": "ev_0363",
@@ -6012,9 +6080,13 @@
       "data/annotations/structs/CCBUICtrl.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "param_count 已修（补 nValue）并合并；gap 工具当前 partial n13 为 extra_instr/length_longer/missing_instr/register_choice，param_count 已消失。主库权威 loop（byte2 合并/路径 globals 后）S2 246/246 · 总错误 0 · L1 623；当前 master 后续 loop S2 249/249 · 0 · L1 641"
+    }
   },
   {
     "id": "ev_0364",
@@ -6025,9 +6097,13 @@
       "data/annotations/structs/RenderTargetNode.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "param_count 已修（删后2参）并合并；gap 工具当前 noisy n26 为 extra_instr/field_offset/instruction_flow/length_longer/operand_shape，param_count 已消失。主库权威 loop（byte2 合并/路径 globals 后）S2 246/246 · 总错误 0 · L1 623；当前 master 后续 loop S2 249/249 · 0 · L1 641"
+    }
   },
   {
     "id": "ev_0365",
@@ -6039,9 +6115,13 @@
       "data/annotations/structs/Logger.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-19",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "param_count 已修（补 file/line）并合并；gap 工具当前 partial n12 为 constant_imm+missing_instr，param_count 已消失。主库权威 loop（byte2 合并/路径 globals 后）S2 246/246 · 总错误 0 · L1 623；当前 master 后续 loop S2 249/249 · 0 · L1 641"
+    }
   },
   {
     "id": "ev_0366",
@@ -7342,5 +7422,19 @@
       "verdict": "resolved",
       "note": "审计结论（本批无 semantic 变更）：objdump -p original/gbengine.dll 导出表/strings build/gbengine/gbengine.lib、PE import table 解析、手工 CL 编译 UICursor.cpp 的 objdump -dr"
     }
+  },
+  {
+    "id": "ev_0444",
+    "subject": "gbDropGroup::Render and gbSound2DNode ctor/dtor are GBENGINE IAT imports (need GBAPI)",
+    "claim": "PAL3.exe imports ?Render@gbDropGroup@@QAEXPAVgbCamera@@@Z (IAT 0x56a228), ??0gbSound2DNode@@QAE@XZ (IAT 0x56a2fc), ??1gbSound2DNode@@QAE@XZ (IAT 0x56a4d4); original PAL3::Render 0x405c00 uses mov ebx,[0x56a228] + call ebx at 0x405e96/0x405ebc, and call dword ptr [0x56a2fc]/[0x56a4d4] at 0x41ed79,0x41edc7,0x53e0b5 / 0x53e0fd,0x53e202,0x53e8d1; generated headers lacked GBAPI so PAL3 call sites would emit direct calls instead of IAT indirect calls",
+    "evidence_refs": [
+      "original/PAL3.exe import table (GBENGINE.DLL, 249 names, IAT va=0x400000+ft+4*i)",
+      "original/PAL3.exe .text 0x405e72/0x405e96/0x405ebc, 0x41ed79/0x41edc7, 0x53e0b5, 0x53e0fd/0x53e202/0x53e8d1",
+      "include/gbengine/gbParticle.h:331 gbDropGroup::Render; include/gbengine/gbAudio.h:128-129 gbSound2DNode ctor/dtor"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-20",
+    "resolved": null
   }
 ]
