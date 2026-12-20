@@ -64,10 +64,26 @@ def test_migrated_unsupported_targets_map_to_free_helpers(target, helper):
 @pytest.mark.parametrize('target', [
     'CEffSParticle::Attach',
     'CEffShock::UpdateSegment',
+    'CEffGrid::ProcCommonTask',
+    'CEffQuad::ProcessDestroyPass',
+    'CEffQuake::ProcCommonTask',
+    'CEffgbParticle::ProcCommonTask',
 ])
 def test_mi_low4_targets_use_pmf_to_int(target):
     line = 'x = (int)%s;' % target
     assert _line(line) == 'x = _PmfToInt(&%s);' % target
+
+
+@pytest.mark.parametrize('target', [
+    'CEffGrid::ProcCommonTask',
+    'CEffQuad::ProcessDestroyPass',
+    'CEffQuake::ProcCommonTask',
+    'CEffgbParticle::ProcCommonTask',
+])
+def test_parenthesized_pmf_target_is_converted(target):
+    line = 'y(v4, (unsigned int)(%s), 0, 0, 1.0, 2.0);' % target
+    assert _line(line) == (
+        'y(v4, _PmfToInt(&%s), 0, 0, 1.0, 2.0);' % target)
 
 
 @pytest.mark.parametrize('target', [
@@ -121,7 +137,8 @@ def test_line_cast_idempotent():
     line = 'x = _PmfToInt(&CCBStage::ProcUseRecoverItem);'
     assert _line(line) == line
     line2 = 'x = (int)(CCBStage::ClearRoleState);'
-    assert _line(line2) == line2
+    assert _line(line2) == 'x = (int)&ZeroRecord48;'
+    assert _line('x = (int)(Unknown::Method);') == 'x = (int)(Unknown::Method);'
     assert _line('x = (int)&ZeroRecord48;') == 'x = (int)&ZeroRecord48;'
     assert _line('x = _PmfToInt(&CEffSParticle::Attach);') == \
         'x = _PmfToInt(&CEffSParticle::Attach);'

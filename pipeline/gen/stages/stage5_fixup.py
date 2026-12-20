@@ -1741,6 +1741,14 @@ _PMF_FREE_HELPER_TARGETS = {
 _PMF_MI_LOW4_TARGETS = frozenset({
     'CEffSParticle::Attach',
     'CEffShock::UpdateSegment',
+    # Effect task callbacks: original code passes the low 4-byte PMF code
+    # address explicitly as the 32-bit callback argument (objdump
+    # 0x4ca3ba `mov eax,0x4ca450` then `push eax`), so _PmfToInt(&...) is the
+    # byte-faithful reproduction for these MI classes too.
+    'CEffGrid::ProcCommonTask',
+    'CEffQuad::ProcessDestroyPass',
+    'CEffQuake::ProcCommonTask',
+    'CEffgbParticle::ProcCommonTask',
 })
 
 # BB: 唯一确定的重名目标，必须由逐站点表解析（不能全局猜重载）。
@@ -2080,6 +2088,9 @@ def _fix_line_pmf_int_cast_core(line, vt, ctx, pmf_vars=None, int_vars=None):
     _RX = re.compile(r'\((unsigned long|unsigned int|unsigned char|int|char|DWORD|WORD|BYTE)\)'
                      r'\s*(?:\((?:[^()]|\([^()]*\))*\)\s*)?(&?)\s*'
                      r'([A-Za-z_]\w*::(?:operator\s*[-+*/%=!<>&|^~]+|~?\w+))(?!\w)(?!\s*\()')
+    _RX_PAREN = re.compile(r'\((unsigned long|unsigned int|unsigned char|int|char|DWORD|WORD|BYTE)\)'
+                           r'\s*\(\s*(&?)\s*'
+                           r'([A-Za-z_]\w*::(?:operator\s*[-+*/%=!<>&|^~]+|~?\w+))(?!\w)\s*\)(?!\s*\()')
     def _rx_sub(m):
         q = m.group(3)
         helper = _PMF_FREE_HELPER_TARGETS.get(q)
@@ -2087,14 +2098,27 @@ def _fix_line_pmf_int_cast_core(line, vt, ctx, pmf_vars=None, int_vars=None):
             # free helper：普通函数指针可直接取地址（MSVC6 允许 (int)&free）。
             return '(%s)&%s' % (m.group(1), helper)
         if q in _PMF_MI_LOW4_TARGETS:
-            # MI 的 8 字节 PMF 调用点只取低 4 字节代码地址；仅逐目标契约。
+            # MI/任务回调用点只取低 4 字节代码地址；仅逐目标契约。
             return '_PmfToInt(&%s)' % q
         if _pmf_target_safe(q):
             return '_PmfToInt(&%s)' % q
         # fail-closed: 非安全/未知目标不转 _PmfToInt；额外圆括号同时挡住
         # 后续 fnptr_name_cast / fnptr_pmf_address 的宽松正则再次把它吞掉。
         return '(%s)(%s%s)' % (m.group(1), m.group(2), q)
-    line2 = _RX.sub(_rx_sub, line)
+    def _paren_sub(m):
+        # `(unsigned int)(CEffGrid::ProcCommonTask)` 是 Hex-Rays 常见形；
+        # 目标同样必须逐目标验证（helper/low4/safe），否则原样 fail-closed。
+        q = m.group(3)
+        helper = _PMF_FREE_HELPER_TARGETS.get(q)
+        if helper:
+            return '(%s)&%s' % (m.group(1), helper)
+        if q in _PMF_MI_LOW4_TARGETS:
+            return '_PmfToInt(&%s)' % q
+        if _pmf_target_safe(q):
+            return '_PmfToInt(&%s)' % q
+        return m.group(0)
+    line2 = _RX_PAREN.sub(_paren_sub, line)
+    line2 = _RX.sub(_rx_sub, line2)
     if line2 != line:
         changed = True
     def _sub_lob(m):
