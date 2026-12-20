@@ -1,0 +1,116 @@
+# Stage5 编译降级审计（2026-12-20）
+
+范围：`pipeline/gen/stages/stage5_fixup.py` 中所有 `_fix_*` 规则，重点是“为了让 MSVC6 编译通过而改变行为/类型/布局语义”的规则。本文是 **审计与修复清单**，尚未修改生产代码、尚未跑完整 loop。
+
+生成源快照来自主库 `/home/peng/workspace/PAL3Decomp`（HEAD `3b4cbf86c`，pal3/src 由上次权威 loop 生成；L1=643）。本 worktree 尚未 codegen，复现实验前须按 worktree bootstrap 跑 export/codegen；不要在主库 IDB 并发时在 worktree 跑 loop。证据级别：P0=生成源码可见的行为改变；P1=规则会改变语义/类型且当前触发依赖条件；P2=语法/类型修正，需编译+字节+行为验证，不能仅凭规则注释认定“字节中性”。
+
+## 1. P0：当前生成源码可见的语义降级
+
+### 1.1 `_ftol()` → `_ftol(0.0)`（8 处）
+
+- 规则：`pipeline/gen/stages/stage5_fixup.py:3119 _fix_590_batch`，其中 `_re.sub(r'\b_ftol\(\s*\)', '_ftol(0.0)', code)`（约 :3125），为满足声明 `extern "C" long __cdecl _ftol(double);`（`include/pal3/ida_defs.h:259`）补显式参数。
+- 生成源（主库快照）：
+  - `pal3/src/Misc/ScriptVM.cpp:300,309`
+  - `pal3/src/Misc/tagRoleSlot.cpp:649,657,738,746,1306,1314`
+- 语义问题：这些位置前面有 x87 汇编计算结果（如 `ScriptVM.cpp:293-300` 的 `fld/fsub/fdiv`），原 `_ftol` 是隐式消费 ST0 的转换 helper；改成 `_ftol(0.0)` 会在 x87 栈顶再压入 0.0，转换结果恒为 0，丢弃计算值。这是编译降级，不是等价 cast。
+- 修复方向（需反汇编/ABI 证据）：在源码层恢复一个不经 C 函数参数重压栈的调用方式（例如按原始栈/栈顶约定引入本地声明或受控内建），并对比原函数的 `call _ftol` 前后指令与栈状态；禁止把 0.0 当合法输入。`tests/test_590_batch.py:9` 当前明确断言 `_ftol(0.0)`，修复时应改为回归测试，覆盖真实调用序列。
+
+### 1.2 `SetWindowsHookExA(13, fn, ...)` → `SetWindowsHookExA(13, 0, ...)`（1 处）
+
+- 规则：`pipeline/gen/stages/stage5_fixup.py:3234 _fix_618_free_artifacts`（约 :3241）硬编码 `code.replace('SetWindowsHookExA(13, fn,', 'SetWindowsHookExA(13, 0,')`。
+- 生成源：`pal3/src/free_functions.cpp:11719`：
+  `hhk = SetWindowsHookExA(13, 0, hInstance, 0);`
+- 语义问题：把键盘钩子回调写成 NULL，运行期 `SetWindowsHookExA` 必失败/无回调；不是为了类型正确，是删除了行为。
+- 同函数其他硬编码替换（需一并审查）：
+  - `(void *)(g_pScriptObjArray)` → `(void **)(g_pScriptObjArray)`（:3239；当前生成见 `free_functions.cpp:1895`）
+  - `(PAL3 *)g_CurrentTime` → `(PAL3 *)(unsigned long)(g_CurrentTime)`（:3240；当前生成见 `free_functions.cpp:11762`）
+  - `_auto_4221d0` 调用 → 固定 VA（:3270）
+  - `nearby_`/`crt_sub_`/`_auto_` 名 → 固定地址变参函数指针调用（当前生成 7 处，见 §1.3）
+  - `atexit(SingletonThunk_*)` → 地址模式
+- 修复方向：用通过的注释/签名为每种调用建立真实原型（hook proc 必须传真实回调，恢复函数名或正确 cast 到 `HOOKPROC`），或把该地址/符号的数据来源纳入 annotation/IDA 取证；不得硬编码 0。
+
+### 1.3 可命名地址被改为“通用变参函数指针”调用（7 处，5 个 VA）
+
+- 规则：`_fix_618_free_artifacts` 对 `nearby_<hex>` / `crt_sub_<hex>` / `_auto_<hex>` 生成 `((void (__cdecl *)(...))0xVA)(args)`，丢掉调用约定、返回值、参数类型。
+- 生成源（主库快照）：
+  - `free_functions.cpp:2387` `0x004221D0(&g_RoleSystemInstance, pszSceneName, pszDesc)`
+  - `free_functions.cpp:9319` `0x005359B0(fVal)`
+  - `free_functions.cpp:11654` `0x00541490(&stru_1894D90, v0)`
+  - `GameBase/PAL3.cpp:1180` `0x005415C0(v12)`
+  - `Misc/MainPropUI.cpp:1468,1492,1741` `0x00493E40((int)this, this->m_gaugeIndex)`
+- 问题：`...` 原型接受任意参数且默认提升，ABI（尤其 thiscall 的 ECX、返回值使用）不可验证；这是编译/链接占位。`nearby_4ec480()` 定义当前在 `free_functions.cpp:7919`，说明有可恢复的命名/原型路径。
+- 修复方向：按每个 VA 查真实函数/调用点恢复签名（thiscall/cdecl、参数个数、返回值），对确实无符号的地址至少用已证原型的显式函数指针；禁止 `...` 作为默认兜底。
+
+### 1.4 `JUMPOUT` 非 void 空体被补 `return 0`（1 处）
+
+- 规则：`pipeline/gen/stages/stage5_fixup.py:5546 _fix_637_jumpout_return`（:5544-5553）见 `// C4716: JUMPOUT is empty macro` 时插入 `return 0;`。
+- 生成源：`pal3/src/free_functions.cpp:5766`：`return 0; // C4716: JUMPOUT is empty macro`。
+- 问题：`JUMPOUT` 是 Hex-Rays 对跳转出函数控制流的占位，不是“返回 0”；返回 0 是编造行为。当前生成源另有 5 处 `JUMPOUT(...)` 宏调用（`free_functions.cpp:4735,6771,7375...`）需要按真实跳转目标/尾调用处理。
+- 修复方向：该地址的真实控制流（jmp/尾调/不可达）需单独反汇编取证；C4716 应通过恢复控制流/合法死代码处理，不能补 0 返回值。
+
+## 2. P1：规则当前可能未命中，但本身会改变语义/类型
+
+- `_fix_static_method_calls`（stage5_fixup.py:556）：无条件把 `((Cls*)0)->Method(` 改 `Cls::Method(`，未验证 static；会把空 this 调用变成静态调用，行为改变。当前生成源该模式未检出，但规则仍可被新输入触发。
+- `_fix_line_self_ctor_extra_args`（:2166）：对同类 `C((C*)((char*)this-N), extra)` 丢弃尾实参并假定零参 ctor；实参可能有副作用且 ctor 参数可能真实存在。当前生成源未做可靠单统计，需在重生成前加测试。
+- `_fix_line_todo_member_call`（:2178）：对 `_todo_HHHHHH` 成员调用生成函数指针调用（当前 0 处）；与命名铁律冲突，应改为取真实成员/函数原型。
+- `_fix_572_overloaded_pmf`（:5261，默认关）：把 overloaded PMF 转成 `(void (__thiscall *)(void *))&Cls::M`，协议错误；禁止作为默认修复（PMF 另见 StageA）。
+- `_fix_c2440_batch531`（:5198）：包含 `return p->Cls::Cls();` → `return p;`（丢弃构造调用），以及 `ClassValue = (Cls)ptrVar` → `*(Cls*)(&ptrVar)` 的位面重解释；语义改变，需逐例验证。当前统计未单独隔离，规则仍活跃。
+- `_fix_c2440_mfp_void_cast`（~:5964）：`(T)(unsigned long)(BinkClose(...))` → `(T)(BinkClose(...), 0)`（逗号表达式）需核对原 ABI/返回值；当前生成未见该具体模式，但规则会改变表达式求值结果。
+- `_fix_singleton_byvalue_decls`（:1685）：`gbSingleton_T` 值型局部改指针声明，改变对象大小/生命周期/栈布局；需要确定原程序是按值还是按指针。
+- `_fix_line_addr_of_member_call`（:1720）：剥离 `(INT)&Cls::Call()->member` 的 `&`，假设取的是成员值；若原表达式确实是成员地址则错误。
+- `_fix_register_this_alias`（:723）：把 this 别名强制视为 this，保留 `+=`/`[` 形状；需覆盖别名重赋值/偏移用例。
+- `_fix_614_nval_ptr`：按 usage 把 `int nValN` 改成 `void *` 等，可能改变局部变量位型；当前 `Combat/CCBSystem.cpp:1979` 的 `void * nVal3` 带 `#528` 注记，需检查是否为泄漏合成局部变量。
+- `_fix_597_rules`：`Scene/CameraCtrl.cpp:200` 处把 x87 推导的 `float *` 改成 `float`（`#597` 标记）；需确认 st6 语义，不可仅按类型通过。
+- `_fix_639_cleanup`（:5651）：对 skip plan 的符号改为变参函数指针/固定地址调用（当前该机制的影响需与 §1.3 合并统计）；`_fix_655` 硬编码 `gbColorQuad` cast，需查来源。
+- `_fix_637_unknown_libname`：当前生成 0 处；路径是 variadic `unknown_libname_N(...)` 占位，一旦命中应 fail-closed 而不是编造原型。
+
+## 3. P2：大多是等价/语法层修正，但必须验证而不是自动信任
+
+以下规则主要做显式 cast、指针/整型中间转换、枚举 cast、参数类型修正、C2664/C2440/C494 级联修复；当前读取未发现像 §1 那样直接改变调用目标/常量/控制流的硬编码，但会改变重载/ABI/位型，必须用阶段 5 单测 + S2/L1 + 目标函数反汇编核对：
+
+- `_fix_line_dword_slots`、`_fix_line_dword_store_ptr`、`_fix_line_implicit_conv_assign`、`_fix_line_deref_slot_ptr_assign`、`_fix_line_int_to_ptr_assign`、`_fix_line_obj_to_int_cast`、`_fix_line_plain_var_assign`、`_fix_line_assign_type_families`、`_fix_line_double_ptr_cast`、`_fix_line_hex_base_subscript`、`_fix_line_literal_subscript`、`_fix_ptr_misc_families`、`_fix_uchar_arg_to_char`、`_fix_typed_fnptr_args`、`_fix_typed_fnptr_calls`、`_fix_c2440_cast` 家族（多数只补 cast/位面转换）。
+- `_fix_early_return_inversion`（:5152）：仅针对 `>0` 条件与 `else return 0` 重排，逻辑等价但改变代码布局；生成字节验收前不要假定 L1 不变。
+- `_fix_c2059_noarg_call`（:5191）：仅当定义无参数时恢复 `();`，是等价调用修复。
+- `_fix_561_dword_member_addr(_impl)`、`_fix_c2664_named_calls(_impl)`：签名驱动的地址/参数修正，需和 load annotation/真实成员布局交叉验证。
+- `_fix_line_enum_const_assign`、`_fix_line_enum_rhs_cast`、`_fix_ulo`/`_fix_ulong_uint_cast`、`_fix_operator_new_cast` 等：类型显式化为主。
+- 运行时/代码注释、字符串/换行清理、死变量清理（`_fix_637_asm_operand_decls` 等）不改变目标，但需确保没有吞掉副作用。
+
+## 4. 修复优先级与验收建议
+
+1. **先修 P0 生成源可见项**：`_fix_590_batch`（8 处 `_ftol(0.0)`）、`_fix_618_free_artifacts` 的 hook0 + 7 处 VA varargs + g_CurrentTime/g_pScriptObjArray 硬编码、`_fix_637_jumpout_return`（1 处 + 5 处 JUMPOUT）——这些都是运行时行为点。
+2. 再修 P1 规则本身并加 fail-closed/测试（尤其 `#531` 丢 ctor、`#572` 错误 PMF cast、`#2166` 丢参数、`#556` 空 this→静态调用）。
+3. P2 暂按阶段 5 单测+字节验收批次推进，不以“注释说字节中性”当证据。
+4. 每个修复必须有：原版/反编译/调用点证据、生成源 diff、失败前/后测试、`apply→export→codegen→probe`（worktree），合并后主库权威 `loop --expect-s2 249/249 --expect-errors 0 --expect-l1 643`；禁止 `/FORCE`、禁止静默 0/编造归属。跨文件改动只提交语义文件，不提交 loop 自动产物。
+
+## 5. 复现命令
+
+在正确 bootstrap 的 worktree（`pipeline/worktree_setup.py <path>`）中：
+
+```bash
+python3 pipeline/cli.py export
+python3 pipeline/cli.py codegen all --skip-probe --no-snapshot
+python3 pipeline/cli.py probe s1
+python3 pipeline/cli.py probe s2
+# 或完整验证（IDB 独占，主库/其他 worktree 无 loop 时）：
+python3 pipeline/cli.py loop --expect-s2 249/249 --expect-errors 0 --expect-l1 643
+```
+
+审计计数命令（对生成源快照）：
+
+```bash
+grep -rn "_ftol(0.0)\|SetWindowsHookExA(13, 0\|C4716: JUMPOUT is empty macro" pal3/src
+python3 - <<'PY'
+import pathlib,re
+pat=re.compile(r'(\(\(void|\(void) \(__cdecl \*\)\(\.\.\.\)\)0x([0-9A-Fa-f]+)')
+for f in pathlib.Path('pal3/src').rglob('*'):
+    if f.suffix not in ('.cpp','.h'): continue
+    for i,l in enumerate(f.read_text(errors='replace').splitlines(),1):
+        if pat.search(l): print(f, i, l.strip())
+PY
+```
+
+## 6. 局限
+
+- 本审计未执行二进制反汇编逐点核对（除已引用的规则/生成源），P0/P1 数量是当前快照静态计数；生成源会在修复后变化。
+- `stage5_fixup.py` 的规则按顺序运行且有重入/幂等依赖；修复一条规则可能改变后续规则输入。必须用阶段 5 规则级测试验证。
+- 未审计 stage3_cleanup 的 vtable 空 stub、emit_cpp 的 N33/#587、phantom/nullsub/forced globals；它们由 `loss-codegen-auditor` 单独负责，两份报告汇总后再评估总降级面。
