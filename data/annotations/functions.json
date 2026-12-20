@@ -2377,6 +2377,34 @@
    "pending": false
   }
  },
+ "0x0053f570": {
+  "name": "RegisterTextureLibDestructor",
+  "source": "ev_0344: IDB 0x53F560 89B 吞并的 CRT atexit 注册 thunk；字节 68 80 f5 53 00 e8 c7 3a 01 00 59 c3（push 0x53F580; call 0x553041; pop ecx; ret），边界 0x53F570..0x53F57C",
+  "evidence_level": "A",
+  "name_note": "ev_0344: atexit thunk for g_textureLibData (0x1894B78) dtor — 0x53F580 is the dtor thunk it registers; body single call to _atexit",
+  "func_end": "0x0053f57c",
+  "sig_model": {
+   "return": "int",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x0053f580": {
+  "name": "DestroyTextureLibData",
+  "source": "ev_0344: CRT atexit 目标 thunk；字节 b9 78 4b 89 01 e9 56 00 00 00（mov ecx,0x1894B78; jmp 0x53F5E0），边界 0x53F580..0x53F58A",
+  "evidence_level": "A",
+  "name_note": "ev_0344: 全局 g_textureLibData (0x1894B78) 析构 thunk（jmp TextureLib complete dtor 0x53F5E0）；由 0x53F570 push 立即数引用",
+  "func_end": "0x0053f58a",
+  "sig_model": {
+   "return": "void",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
  "0x0053f4d0": {
   "name": "_sdtor_20",
   "sig_model": {

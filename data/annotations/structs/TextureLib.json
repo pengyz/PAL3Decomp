@@ -305,13 +305,32 @@
   "0x0053f560": {
    "name": "ClearGlobalVars",
    "evidence_level": "unverified",
+   "func_end": "0x0053f56a",
    "sig_model": {
     "return": "int *",
     "cc": "thiscall",
     "params": [],
     "varargs": false,
     "pending": false
-   }
+   },
+   "name_note": "ev_0344: IDB 0x53F560 89B 函数吞并 0x53F570/0x53F580/0x53F590；按 A 级边界证据 func_end=0x53F56A 截断（0x53F560=mov ecx,0x1894b78; jmp 0x53F590 的 10B thunk，NOP 填充至 0x53F570）"
+  },
+  "0x0053f590": {
+   "name": "TextureLib",
+   "source": "ev_0344: 函数范围拆分补回 TextureLib 构造器（原被 0x53F560 89B 吞并，0x53F560 jmp 0x53F590；字节 56 8b f1 e8 28 ff ff ff ... c3，长度 0x29）",
+   "evidence_level": "A",
+   "name_note": "ev_0344: 派生 ctor 0x53F590 调基类 ctor 0x53F4C0 后写 vptr 0x570A60、清零 0x20C/0x214/0xC/0x210（objdump 0x53F590..0x53F5B9 直接证据）；IDB 边界 0x53F590..0x53F5B9",
+   "func_end": "0x0053f5b9",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "flags": [
+    "ctor"
+   ]
   },
   "0x0053f610": {
    "name": "ParseConfigFile",
@@ -440,6 +459,10 @@
   "0x0053f550": {
    "name": "ClearAndJump",
    "evidence_level": "unverified",
+   "flags": [
+    "noinline"
+   ],
+   "name_note": "ev_0344: 0x53f550 is 10B call ClearGlobalVars(0x53f560)+jmp RegisterTextureLibDestructor(0x53f570); noinline ensures /Ob2 does not inline ClearGlobalVars and preserves call+jmp bytes (loop12 lost L1 without it).",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",

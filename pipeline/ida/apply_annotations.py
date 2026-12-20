@@ -2621,6 +2621,55 @@ def _apply_func_type_parse(addr, decl, til):
         return False
 
 
+def _apply_function_ranges(funcs, ida_funcs, log):
+    """Apply optional annotation `func_end` boundaries to the current IDB.
+
+    IDA can fold compiler thunks into a larger enclosing function (e.g. 0x53F560
+    covers 0x53F570/0x53F580/0x53F590).  An annotation may declare the true end
+    of a function at its entry address; ranges are split in descending address
+    order so nested children truncate the parent before they are created.
+    """
+    ranges = []
+    for addr_str, info in funcs.items():
+        if not isinstance(info, dict):
+            continue
+        raw_end = info.get("func_end")
+        if not raw_end:
+            continue
+        try:
+            start = int(str(addr_str), 16)
+            end = int(str(raw_end), 16)
+        except (TypeError, ValueError):
+            raise ValueError("invalid func_end on %r: %r" % (addr_str, raw_end))
+        if end <= start:
+            raise ValueError("func_end <= start on %s (%s)" % (addr_str, raw_end))
+        ranges.append((start, end))
+    ranges.sort(key=lambda item: item[0], reverse=True)
+    applied = 0
+    for start, end in ranges:
+        cur = ida_funcs.get_func(start)
+        if cur is not None and cur.start_ea == start:
+            if cur.end_ea == end:
+                continue
+            if not ida_funcs.set_func_end(start, end):
+                raise RuntimeError("set_func_end(0x%08X, 0x%08X) failed" % (start, end))
+            applied += 1
+            continue
+        if cur is not None:
+            if end > cur.end_ea:
+                raise RuntimeError(
+                    "func_end 0x%08X exceeds containing function 0x%08X..0x%08X"
+                    % (end, cur.start_ea, cur.end_ea))
+            if not ida_funcs.set_func_end(cur.start_ea, start):
+                raise RuntimeError("truncate 0x%08X -> 0x%08X failed" % (cur.start_ea, start))
+        if not ida_funcs.add_func(start, end):
+            raise RuntimeError("add_func(0x%08X, 0x%08X) failed" % (start, end))
+        applied += 1
+    if applied:
+        log("[0b] Function ranges applied: %d" % applied)
+    return applied
+
+
 def apply_annotations():
     # Disable auto-analysis BEFORE waiting, not after.
     # 2026-12-15 实证：DB 打开时若 auto-analysis 处于 pending，`auto_wait()` 会先等它
@@ -2685,6 +2734,9 @@ def apply_annotations():
             ida_name.set_name(ea, "", ida_name.SN_NOWARN)
             _unnamed += 1
     log("[0] Un-named %d stale functions" % _unnamed)
+
+    # --- 0b. Optional annotated function end boundaries (split IDA-merged thunks) ---
+    _apply_function_ranges(data.get("functions", {}), _ida_funcs, log)
 
     # --- 1. Functions (ensure exist + rename, signatures deferred to step 6) ---
     import re as _re_fn
