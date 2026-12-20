@@ -9,4 +9,9 @@ if git diff --cached --name-only | grep -qE '^experiments/ghidra_track/(import_a
     bash experiments/ghidra_track/gate.sh || exit 1
 fi
 
+# [2026-12-20] 可读性/完整度例外审计提醒：只在例外文件有 staged 变更时打印，永不阻断。
+if git diff --cached --name-only | grep -q '^data/naming/semantic_name_exceptions.json$'; then
+    PYTHONUTF8=1 python pipeline/cli.py completeness --review-commit || true
+fi
+
 PYTHONUTF8=1 exec python pipeline/cli.py check

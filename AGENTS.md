@@ -209,6 +209,7 @@ idb_xrefs(database="<session_id>", address="0x401000")
 | **任何二进制裁决/审计结论确立时** | **证据台账登记** | `python tools/evidence_ledger.py add|resolve|query` | 结论无 ev id ⇒ 不得被后续 annotation 修改引用；台账只存指针不复制内容 |
 | **annotation 批量改动** | **四道门** | ①布局等价 ②`loop --expect-errors`不增 ③`l1`不降 ④证据自校验 | 缺一不可 ⇒ 见 `annotation-audit` skill |
 | **生成源码可读性改动/提交前** | 可读性审计（**advisory 趋势门禁**，不阻断 loop） | `python3 pipeline/cli.py readability --check` | 工具自身 scope/指标回归 fail-closed（scope 需显式 `--allow-scope-change`；基线增加需 `--accept-regression`）；**不替代 S2/L1/字节匹配**，提交前与生成 diff、人读抽查联用；禁止注释/宏/typedef/搬迁躲指标；基线只在权威 main loop 后显式更新（见 `docs/knowledge/pattern_readability_audit.md`） |
+| **结构/字段语义完整度审计（完成度清理/提交前）** | 结构与语义完整度（**advisory 趋势门禁**，只警告，不阻断 loop） | `python3 pipeline/cli.py completeness --check` | 结构洞复用 census v3 单一实现；字段非语义名按 `data/naming/non_semantic_rules.json`，例外必须逐条精确审计（`semantic_name_exceptions.json`，含 reason/evidence/reviewed_by/at/decl_sha256）；缺基线/指标上升/规则摘要变化只 WARN，配置坏 exit2；不改 S2/L1/readability，不重复旧成员 R6/N27/N28 与 N23[STRUCT-HOLE]；细节见 `docs/knowledge/pattern_completeness_audit.md` |
 | **probe all 后（自动）** | **链接层盲区探针** | `python pipeline/link_probe.py --check`（已接 `cli.py probe all` 链尾） | 治「S2 只编译不链接」盲区（LNK2005 重复符号 / LNK2001·2019 未解析外部）。棘轮：LNK2005 增长 或 单元未增而 unresolved 增长 ⇒ exit 1 且**不刷新** `data/status/link_census.json`；重锚须 `--rebaseline "<理由>"`。单元增长期 unresolved 增长 = advisory（视野扩大，非退化）|
 
 > **Phase 2 overlay 体系已退役**（2026-11-23·用户裁定）：34/34 overlay 条目全漂移、从未在现役树生效（纯态运行）——`phase2/` 目录+retain/stub/mock_link 工具链整体删除。`pal3/src` 纯态即现役态，修复走 annotation 层（annotation-completeness 律）。

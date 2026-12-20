@@ -18,6 +18,7 @@
   probe [s1|s2|all]   S1/S2 probe 编译普查 + 自动回归对账（vs latest 基线）
   match [--rebaseline R] S4 字节匹配裁判（假设旗标组 + L1 棘轮检查；--rebaseline 显式推进，需给理由）
   readability         可读性审计（--check 对照基线；--update-baseline 显式更新）
+  completeness        结构/语义完整度审计（--check/--update-baseline，advisory）
   status [--strict]   只读状态预检：阶段顺序 / 三份基线对照 / 已知恒红门禁
   loop [opts]         一次跑完 apply→export→codegen→probe→match（可 --expect-* 断言基线）
                       --stages probe,match   只跑部分
@@ -468,6 +469,19 @@ def _run_invariants_advisory():
     return r.returncode
 
 
+def _run_completeness_advisory():
+    """completeness audit（advisory）：只提示，不改变 check 退出码。"""
+    script = os.path.join(_PROJECT_DIR, 'tools', 'completeness_audit.py')
+    if not os.path.exists(script):
+        return 0
+    print(flush=True)
+    print("[Completeness] advisory 模式（结构/语义完整度；只警告，不影响退出码）...", flush=True)
+    r = subprocess.run([sys.executable, script, '--check'])
+    if r.returncode != 0:
+        print("[WARN] completeness audit 自身报错（exit %d）—— 已忽略，不影响 check；详见上表" % r.returncode, flush=True)
+    return 0
+
+
 def cmd_check():
     """Run check_annotations.py（并 advisory 地跑 codegen_invariants）。
 
@@ -482,6 +496,7 @@ def cmd_check():
     script = os.path.join(_PIPELINE_DIR, 'check_annotations.py')
     result = subprocess.run([sys.executable, script])
     _run_invariants_advisory()   # 返回值刻意丢弃：advisory 不得改变 check 退出码
+    _run_completeness_advisory()
     # 2026-09-21 B34 复核（两路一致）：把 union 平凡性门禁**接进 check** ✓
     # 为什么直接**硬失败**（而非像 invariants 那样 advisory）：本闸的**自身存量 = 0** ✓
     # （实测"无 landmine"），按"逐闸毕业生效"规则可立即升硬 ✓ —— 一旦有人给 union 按值成员类
@@ -700,6 +715,18 @@ def cmd_tool(args):
     result = subprocess.run(
         [sys.executable, str(script_path)] + args[1:],
         cwd=_PROJECT_DIR, env=env)
+    sys.exit(result.returncode)
+
+
+def cmd_completeness(args=()):
+    """Run the structure/semantic completeness audit (tools/completeness_audit.py)."""
+    script_path = Path(_PROJECT_DIR) / 'tools' / 'completeness_audit.py'
+    if not script_path.exists():
+        print("[ERROR] tools/completeness_audit.py not found")
+        sys.exit(1)
+    env = os.environ.copy()
+    env['PYTHONPATH'] = _PROJECT_DIR + os.pathsep + env.get('PYTHONPATH', '')
+    result = subprocess.run([sys.executable, str(script_path)] + list(args), cwd=_PROJECT_DIR, env=env)
     sys.exit(result.returncode)
 
 
@@ -1382,6 +1409,8 @@ def main():
         sys.exit(subprocess.run([sys.executable, _v5] + args[1:]).returncode)
     elif command == 'probe':
         cmd_probe(args[1:])
+    elif command == 'completeness':
+        cmd_completeness(args[1:])
     elif command == 'readability':
         cmd_readability(args[1:])
     elif command == 'status':

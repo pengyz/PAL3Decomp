@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "id": "todo_placeholder",
+      "category": "placeholder",
+      "pattern": "(?i)(todo|unknown|unk_)",
+      "description": "m_nTodo_* / unk / unknown 占位名：无语义地址或待办标记"
+    },
+    {
+      "id": "positional_slot",
+      "category": "placeholder",
+      "pattern": "^slot_\\d+$|^sub_[0-9A-Fa-f]{6,}$",
+      "description": "位置/地址占位函数或槽名"
+    },
+    {
+      "id": "address_suffix",
+      "category": "address_suffix",
+      "pattern": "_[0-9A-Fa-f]{3,}$",
+      "description": "地址/序号后缀名（须人工审核并登记例外）"
+    },
+    {
+      "id": "hollow_word_digits",
+      "category": "pseudo_semantic",
+      "pattern": "^m_[nfb](?:Val|Flag|State|Param|Init|Zero)([0-9A-Fa-f]{2,6})$",
+      "description": "通用词+十六进制数字伪装语义（如 m_nState_4968）"
+    },
+    {
+      "id": "hollow_word_separated",
+      "category": "pseudo_semantic",
+      "pattern": "^m_[nfb]\\w*_(?:Val|Flag|State|Param|Init|Zero)_?([0-9A-Fa-f]{2,6})$",
+      "description": "下划线分隔的通用词+序号占位"
+    },
+    {
+      "id": "tail_single_letter",
+      "category": "pseudo_semantic",
+      "pattern": "^m_[a-z]\\D*[A-E]$",
+      "description": "尾部大写单字母伪序列名（CachedA/B 族）"
+    },
+    {
+      "id": "auto_name",
+      "category": "auto_name",
+      "pattern": "^(?:param_\\d+|v\\d+(?:_\\d+)?|a\\d+|loc_\\w+)$",
+      "description": "自动生成的参数/局部/成员名"
+    },
+    {
+      "id": "val_word",
+      "category": "pseudo_semantic",
+      "pattern": "^(?:pn?|dw|f)?Val\\d*$",
+      "description": "Val 序号泛化名"
+    }
+  ]
+}

@@ -50,15 +50,18 @@ def test_n27_placeholder_advisory(tmp_path, monkeypatch):
     _mk(tmp_path, 'Baz', methods={
         '0x00401000': {'name': 'slot_3'},
         '0x00402000': {'name': 'sub_523B90'},
-        '0x00403000': {'name': 'Update_4510', 'name_note': 'VA 4510'},
+        '0x00403000': {'name': '_todo_1DD9'},
+        '0x00404000': {'name': 'Update_4510', 'name_note': 'VA 4510'},
     }, members={
-        '0x10': {'name': '_todo_1DD9'},
+        '0x10': {'name': '_todo_2'},
         '0x20': {'name': 'm_pData'},
     })
     _, w27, _ = _run(tmp_path, monkeypatch)
     names = ' '.join(w27)
     assert 'slot_3' in names and 'sub_523B90' in names and '_todo_1DD9' in names
     assert 'm_pData' not in names and 'Update_4510' not in names
+    # 成员占位名已迁移到 completeness_audit，不再由 N27 重复报告
+    assert '_todo_2' not in names
 
 
 def test_n28_addr_suffix_needs_basis(tmp_path, monkeypatch):

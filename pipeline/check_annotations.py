@@ -98,17 +98,20 @@ def naming_rule_checks(root):
         entries = []
         for addr, m in (d.get('methods') or {}).items():
             if isinstance(m, dict):
-                entries.append((addr, m))
+                entries.append((addr, m, 'method'))
         for off, m in (d.get('known_members') or {}).items():
             if isinstance(m, dict):
-                entries.append((off, m))
-        for key, m in entries:
+                entries.append((off, m, 'member'))
+        for key, m, kind in entries:
             nm = str(m.get('name') or '')
             if not nm:
                 continue
             if n26_on and _N26_RE.match(nm):
                 errs.append('DATA:N26:%s:%s 析构器名禁用尺寸/地址序号后缀: %s (须 ~Cls + dtor flag + product_of)'
                             % (cls, key, nm))
+            # 成员占位名/地址后缀名统一由 completeness_audit 报（避免重复）。
+            if kind == 'member':
+                continue
             if n27_on and _N27_RE.search(nm):
                 w27.append('N27:%s:%s 占位名仍存: %s (naming_rules §1.3)' % (cls, key, nm))
             if n28_on and _N28_RE.search(nm) and not _n28_has_addr_basis(nm, m):
@@ -1278,71 +1281,8 @@ def check(struct_dir=None):
                 errors.append(f"structs[{sname}]: duplicate member '{mname}' at offsets {names_seen[mname]} and {off}")
             names_seen[mname] = off
 
-            # Pseudo-semantic naming guard: CLAUDE.md forbids names like
-            # m_nState_4968 / m_fParam_0A0 where the trailing digits are just
-            # the field's own offset dressed up with a generic word (Val/Flag/
-            # State/Param/Zero/...). Detect precisely: strip a known hollow
-            # word + trailing hex/dec digits, and check whether that number
-            # equals this member's own offset (decimal or hex reading).
-            # See docs/knowledge/pattern_annotation_batch_rename_no_evidence.md
-            # [R6 门禁升级 20261120] 两新模式(登记级 warning):
-            #   A. 尾部大写单字母 A-E(CachedA/B 族残种——伪语义台账 20261118 在案)
-            #   B. 下划线分隔形 m_XX_State_4968(老正则无分隔符分支漏检——CLAUDE.md 例)
-            # 词干须含小写+不含数字; 白名单尾词=合法缩写(ID/CRC/NPC/VB/IB)与
-            # 过去式后缀(ED——CatchED 动词形), 非序列字母
-            _AB_LOWER = re.match(r'^m_[a-z]\D*([A-E])$', mname)
-            _tail_upper = _AB_LOWER if (_AB_LOWER and not re.search(
-                r'(?:ID|CRC|NPC|VB|IB|ED)$', mname)
-                and not re.search(r'(?:Param|Todo|Field)[0-9A-Fa-f]{0,2}[A-E]$', mname)
-                and 'Todo' not in mname
-                and not re.search(r'[A-Z]{3,}$', mname)) else None
-            _hollow_sep = re.match(
-                r'^m_[nfb]\w*_(?:Val|Flag|State|Param|Init|Zero)_?([0-9A-Fa-f]{2,6})$',
-                mname,
-            )
-            _hollow = re.match(
-                r'^m_[nfb](?:Val|Flag|State|Param|Init|Zero)([0-9A-Fa-f]{2,6})$',
-                mname,
-            )
-            if _tail_upper:
-                # [台账驱动豁免 2026-11-22] archive/pseudo_semantic_names_20261118
-                # 的 names 名单=审计裁决真相域(结构化, 非文本关键词)——在档成员=
-                # 已登记已管理(R6 门头语义「禁止新增」: 只报未登记的新增伪语义;
-                # 存量正名由台账驱动的战役逐个清, 台账即工作清单)
-                if not _psdo_in_ledger(sname, off, mname):
-                    warnings.append(
-                        f"structs[{sname}]: '{mname}' at offset {off} 尾部大写单字母 "
-                        f"'{_tail_upper.group(1)}'(A-E)——伪语义台账 20261118 CachedA/B 族残种形态, "
-                        f"禁止新增(R6 门禁升级登记)"
-                    )
-                continue  # 已报, 不重复走 hollow 判定
-            if _hollow_sep:
-                # [台账驱动豁免 2026-11-22] 同 _tail_upper 分支(在档=已管理)
-                if not _psdo_in_ledger(sname, off, mname):
-                    warnings.append(
-                        f"structs[{sname}]: '{mname}' at offset {off} 下划线分隔伪语义形"
-                        f"(HOLLOW_词_序号)——CLAUDE.md 禁止伪语义命名(R6 门禁升级登记)"
-                    )
-                continue
-            if _hollow:
-                _suffix = _hollow.group(1)
-                _psdo_ledgered = _psdo_in_ledger(sname, off, mname)
-                try:
-                    _off_dec = int(off.split('_')[0], 16)
-                except ValueError:
-                    _off_dec = None
-                _matches_hex = _off_dec is not None and (
-                    _suffix.upper() == format(_off_dec, 'X') or
-                    _suffix.upper() == format(_off_dec, 'x').upper()
-                )
-                _matches_dec = _off_dec is not None and _suffix == str(_off_dec)
-                if (_matches_hex or _matches_dec) and not _psdo_ledgered:
-                    warnings.append(
-                        f"structs[{sname}]: '{mname}' at offset {off} looks like pseudo-semantic "
-                        f"naming — suffix '{_suffix}' is this field's own offset dressed up with a "
-                        f"generic word (Val/Flag/State/...), no real semantic content added over "
-                        f"_todo_/_field_. See CLAUDE.md 禁止伪语义命名."
-                    )
+            # [2026-12-20] 成员伪语义告警迁移到 tools/completeness_audit.py（单一口径，
+            # 支持规则配置+审计例外；本处不再重复报 R6）。
 
         # Union-specific validation
         if is_union:
@@ -3670,13 +3610,9 @@ if __name__ == '__main__':
     # [Holes] 结构洞段（2026-12-03 Human 拍板：只吃注解；默认 advisory）
     _holes_argv = [a for a in sys.argv[1:] if not a.startswith('-')]
     _holes_only = _holes_argv[0] if _holes_argv else None
-    _holes_errs, _holes_warns = ([], []) if '--no-holes' in sys.argv else _holes_segment(
-        strict=('--strict-holes' in sys.argv),
-        baseline_path=next((a.split('=',1)[1] for a in sys.argv if a.startswith('--holes-baseline=')), None),
-        json_out=next((a.split('=',1)[1] for a in sys.argv if a.startswith('--holes-json-out=')), None),
-        only=_holes_only)
-    errors.extend(_holes_errs)
-    warnings.extend(_holes_warns)
+    # [2026-12-20] 结构洞统一由 tools/completeness_audit.py 统计；check 不再调用
+    # _holes_segment（保留旧函数供历史脚本/迁移参考，但不再产生重复 N23[STRUCT-HOLE]）。
+    _holes_errs, _holes_warns = [], []
 
     for w in warnings:
         print(f"WARN: {w}")
