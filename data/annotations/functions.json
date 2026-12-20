@@ -819,6 +819,23 @@
    "pending": false
   }
  },
+ "0x00541490": {
+  "name": "j_UIQuadManager_Destroy",
+  "name_note": "5-byte jmp thunk (e9 2b 01 00 00) to 0x005415c0 UIQuadManager::Destroy; serves 0x00541630 atexit wrapper. Thunk alias declared so calls no longer fall back to variadic cdecl pointer.",
+  "sig_model": {
+   "return": "void",
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "UIQuadManager *",
+     "name": "this"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  },
+  "source": "binary: 0x00541490 e9 2b 01 00 00 jmp 0x005415c0 (UIQuadManager::Destroy); 0x00541630 mov 0x1894d90,%ecx; jmp 0x00541490. Call site generated crt_sub_00541490(&stru_1894D90,v0) varargs; restoring thiscall thunk declaration avoids fabricated cdecl/v0."
+ },
  "0x00541630": {
   "name": "InitUIQuadManagerSingleton",
   "source": "manual:atexit handler for UIQuadManager singleton cleanup, size=0xA | 46五面专轮 2026-10-17（verifier·证据账目制 evidence+confidence）：原名 unknown_libname_522 ⇒ InitUIQuadManagerSingleton | evidence: ①UIQuadManager::GetInstance ②无 ③155B（MSVC unknown_libname_522 合成名=单例初始化壳）④✓ ⑤单例生命周期 | confidence: high | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",

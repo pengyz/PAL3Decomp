@@ -6398,3 +6398,8 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - `Scene::UIUpdate` 0x00420150：`double __thiscall(double,double)` → `void __thiscall(double dFrameDelta)`。证据 A：原函数尾 `ret 8`、未设 EAX/ST0 返回语义、唯一形参 `fld QWORD PTR [esp+0x18]`；旧两 double 签名与 mangle 注释不一致，导致 0x5359bf `call analysis failed`（0x5359b0 decompile returned None）。调用点 0x40570e/0x405830/0x405951 均传一个 double 且不用返回值。
 - stage5 `fix_reg_member_access_from_types`：记录局部指针变量类型（`_RE_LOCAL_PTR_DECL`）、按 `reg_X = (unsigned long)localPtr` 推回指针型，并把 `*reg_X` 一元解引用补铸（含 cast 前缀 `(Actor *)*reg_ESI`）；修复 MiniGame3Update 在新增方法上下文下 `reg_ESI` 为 unsigned long 导致的 C2100 5处（line 9400 等）。新增/更新 tests/test_fix_reg_member_access_from_types.py，定向 7 passed。
 - 隔离 loss-scene full loop5（`pipeline/_logs/loss_scene_loop5.log`）：apply64.0/export303.3/codegen633.1/probe432.0/match98.2s；S2 249/249 errors0 L1 644，link buckets0；生成 `pal3/src/Scene/Scene.cpp:619 void Scene::UIUpdate(double dFrameDelta)`。主库 merge+权威 loop 同绿（`/home/peng/workspace/main_loop_after_jumpout_scene.log`，L1 644）。
+
+## 2026-12-21 UIQuadManager jmp thunk alias 修复（ev_0471）
+
+- `0x00541490`：`e9 2b 01 00 00` 跳转到 `0x005415c0`（UIQuadManager::Destroy）；`0x00541630 InitUIQuadManagerSingleton` 原为 `mov ecx,0x1894d90; jmp 0x541490`，但旧 `external_exclusions` 把 0x541490 标为 crt_sub_00541490/compiler_thunk，生成了 `(*(void (__cdecl *)(...))0x00541490)(&stru_1894D90, v0)`（丢 this/错 ABI）。修复：functions.json 申明 0x00541490 `j_UIQuadManager_Destroy`（thiscall void(UIQuadManager *this)），external_exclusions 改 decompile/A；生成 `j_UIQuadManager_Destroy` 转发 `UIQuadManager::Destroy()`，atexit wrapper 调用符号（free_functions.cpp:11689）。
+- 隔离 loss-alias loop1（`pipeline/_logs/loss_alias_loop1.log`）：S2 249/249 errors0 L1 644；新增 tests/test_ui_quad_destroy_alias.py 回归锁。证据台账 ev_0471（A/resolved）。
