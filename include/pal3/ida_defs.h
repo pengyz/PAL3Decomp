@@ -233,6 +233,18 @@ static __inline void *pal3_GetExceptionList(void)
     return pExceptionList;
 }
 
+// [CRT/import 2026-12-20] gbVec3D compiler-generated default-constructor
+// closure.  Original Actor::SortAnimData 0x0041f30d does
+// `mov eax, ds:0x56a56c; ... push eax`; 0x56a56c is the IAT slot for
+// GBENGINE.DLL import ??_FgbVec3D@@QAEXXZ (PE import name RVA 0x17ecc8,
+// hint 0x123 = "??_FgbVec3D@@QAEXXZ"; objdump -p PAL3.exe).  IDA names the
+// slot ??_FgbVec3D@@QAEXXZ (gbVec3D::`default constructor closure').
+// The backtick name is not a legal C++ identifier; reading the IAT slot
+// through its absolute VA compiles to the same `mov eax,0x56a56c` load
+// (tested with VC6: f(..., (int)(*(fn_t*)0x56a56c)) => a1 6c a5 56 00).
+// The int-typed expression is used as ArraySort's int argument.
+#define PAL3_GBVEC3D_DEFAULT_CTOR_CLOSURE ((int)(*(void (__thiscall **)(void *))0x56a56c))
+
 // [T18] _TEB 最小定义：IDA 伪代码 `NtCurrentTeb()->NtTib.ExceptionList` 引用
 // Windows SDK 的 _TEB（winnt.h 只前向声明、winternl.h 未引入 ⇒ C2027/C2227/C2228
 // 三错同源）。A 级证据：CEffGrid@0x004C98F0 内 4c98f2 mov eax,fs:0x0 读 +
@@ -279,6 +291,24 @@ typedef struct _SPropValue *LPSPropValue;
 // Suppress [[maybe_unused]] equivalent for MSVC6 (no-op)
 // MSVC6 calls __thiscall "reserved for future use" when used in function pointer types
 #pragma warning(disable: 4234)
+
+// Direct calls to the gbVec3D compiler-generated default-constructor closure
+// appear in Hex-Rays as `((void (__thiscall *)(T *))gbVec3D::`default
+// constructor closure')(arg)`.  VC6 ignores `__thiscall` on function-pointer
+// types, so a cast+call would pass the argument on the stack instead of in
+// ECX.  This helper reproduces the original thiscall lowering exactly:
+// `mov ecx, pThis; call dword ptr [0x56a56c]` (the raw-byte _emit avoids the
+// extra 0x3E DS prefix that `__asm { call dword ptr ds:[...] }` emits).
+static __inline void pal3_gbVec3D_default_ctor_closure_call(void *pThis)
+{
+    __asm { mov ecx, pThis }
+    __asm { _emit 0xFF }
+    __asm { _emit 0x15 }
+    __asm { _emit 0x6C }
+    __asm { _emit 0xA5 }
+    __asm { _emit 0x56 }
+    __asm { _emit 0x00 }
+}
 
 // CCBSystem member function to __cdecl function pointer cast (via union type pun).
 // MSVC6 C-style cast from member fn ptr to __cdecl fn ptr is illegal.

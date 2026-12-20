@@ -366,6 +366,22 @@ class TestVftableFallback(unittest.TestCase):
         self.assertEqual(_s3._vptr_store_kind("    this->__vftable = &Foo::`vftable';"),
                          'store')
 
+    def test_gbvec3d_default_ctor_closure_kept_in_arraysort(self):
+        """`gbVec3D::`default constructor closure'` is an IAT-loaded function
+        pointer argument; it must be rewritten, not deleted with the call."""
+        code = "void Test::Foo() {\n  ArraySort((int)m_aAnimBlocks, 12, 4, gbVec3D::`default constructor closure');\n}"
+        result = stage3_run(code, _make_ctx(cls_name='Test'))
+        self.assertIn('ArraySort(', result)
+        self.assertIn('PAL3_GBVEC3D_DEFAULT_CTOR_CLOSURE', result)
+        self.assertNotIn("`default constructor closure'", result)
+
+    def test_gbvec3d_default_ctor_closure_kept_in_direct_call(self):
+        """The backtick symbol also appears inside a casted direct call."""
+        code = "void Test::Foo() {\n  ((void (__thiscall *)(gbGeomQuad *))gbVec3D::`default constructor closure')(v2);\n}"
+        result = stage3_run(code, _make_ctx(cls_name='Test'))
+        self.assertIn('pal3_gbVec3D_default_ctor_closure_call(v2);', result)
+        self.assertNotIn("`default constructor closure'", result)
+
     def test_normal_method_unchanged(self):
         """Regular virtual method calls should not be affected"""
         code = 'this->DoSomething(1, 2);'
