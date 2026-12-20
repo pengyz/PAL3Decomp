@@ -13932,8 +13932,9 @@
   "type": "char[]"
  },
  "0x00583998": {
-  "name": "param_2",
-  "source": "[#689] probe-missing migration",
+  "name": "g_szDisplayWidthKey",
+  "name_note": "0x00583998 .data bytes 'width\\0'；单 xref 指向 Config::ReadSectionAsInt 调用点（PAL3::CheckSystemRequire 中读取 display 段宽），与 &g_DrvInfo.width 成对；旧名 param_2/szKey。",
+  "source": "[#689] probe-missing migration; pilot readability 2026-12-20",
   "type": "CHAR[]"
  },
  "0x00583a10": {

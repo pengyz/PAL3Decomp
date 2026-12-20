@@ -25,6 +25,7 @@
   },
   "0x0042fdc0": {
    "name": "FormatSectionPath",
+   "name_note": "param_1→pszIniFileName: sprintf(this, \"%s\\\\%s\", Filename, param_1) 把全局目录 Filename 与参数拼成 ini 文件路径；后续 ReadSectionAsInt 以 (LPCSTR)this 作 lpFileName。",
    "evidence_level": "unverified",
    "sig_model": {
     "return": "void",
@@ -32,7 +33,7 @@
     "params": [
      {
       "type": "char *",
-      "name": "param_1"
+      "name": "pszIniFileName"
      }
     ],
     "varargs": false,
@@ -42,6 +43,13 @@
   },
   "0x0042fde0": {
    "name": "ReadSectionAsInt",
+   "name_note": "params→lpszSection,lpszKey,pnValue,nDefault: 调 GetPrivateProfileStringA(section,key,lpDefault,buf,0xFF,(LPCSTR)this)；param_3 为输出、param_4 为缺省值；返回值<255 表截断。",
+   "local_vars": [
+    {
+     "from_name": "PrivateProfileStringA",
+     "name": "nCharsCopied"
+    }
+   ],
    "source": "| #438：0x42FE58/0x42FE7A ret 0x10 ⇒ 4 栈参；成员定义 this 隐式 thiscall，旧 cdecl 计数错位致 C2660。 | 旧记录：签名缺参批量 2026-10-06：ret 16/4=4 参 vs 签名 2——补 2 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）",
    "evidence_level": "A",
    "sig_model": {
@@ -50,19 +58,19 @@
     "params": [
      {
       "type": "char *",
-      "name": "param_1"
+      "name": "lpszSection"
      },
      {
       "type": "char *",
-      "name": "param_2"
+      "name": "lpszKey"
      },
      {
       "type": "unsigned int *",
-      "name": "param_3"
+      "name": "pnValue"
      },
      {
       "type": "unsigned int",
-      "name": "param_4"
+      "name": "nDefault"
      }
     ],
     "varargs": false,

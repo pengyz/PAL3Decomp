@@ -350,6 +350,13 @@
   },
   "0x004e56e0": {
    "name": "FindItemByID",
+   "name_note": "params→nItemID,pnOutIndex：FindItemByID 以 16B 条目扫 500 项，找到后写索引；v3=扫描索引。",
+   "local_vars": [
+    {
+     "from_name": "v3",
+     "name": "nIndex"
+    }
+   ],
    "evidence_level": "unverified",
    "sig_model": {
     "return": "char",
@@ -357,11 +364,11 @@
     "params": [
      {
       "type": "int",
-      "name": "nVal"
+      "name": "nItemID"
      },
      {
       "type": "int *",
-      "name": "p_DWORD"
+      "name": "pnOutIndex"
      }
     ],
     "varargs": false,
@@ -371,6 +378,13 @@
   },
   "0x004e5710": {
    "name": "GetItemPrice",
+   "name_note": "nVal→nItemID：查 FindItemByID 条目并按 ID 取字段；p_DWORD→nIndex 为查得索引。",
+   "local_vars": [
+    {
+     "from_name": "p_DWORD",
+     "name": "nIndex"
+    }
+   ],
    "evidence_level": "unverified",
    "sig_model": {
     "return": "int",
@@ -378,7 +392,7 @@
     "params": [
      {
       "type": "int",
-      "name": "nVal"
+      "name": "nItemID"
      }
     ],
     "varargs": false,
@@ -388,6 +402,13 @@
   },
   "0x004e5760": {
    "name": "GetItemWeight",
+   "name_note": "nVal→nItemID：查 FindItemByID 条目并按 ID 取字段；p_DWORD→nIndex 为查得索引。",
+   "local_vars": [
+    {
+     "from_name": "p_DWORD",
+     "name": "nIndex"
+    }
+   ],
    "evidence_level": "unverified",
    "sig_model": {
     "return": "int",
@@ -395,7 +416,7 @@
     "params": [
      {
       "type": "int",
-      "name": "nVal"
+      "name": "nItemID"
      }
     ],
     "varargs": false,
@@ -405,6 +426,13 @@
   },
   "0x004e57b0": {
    "name": "GetItemData",
+   "name_note": "nVal→nItemID：查 FindItemByID 条目并按 ID 取字段；p_DWORD→nIndex 为查得索引。",
+   "local_vars": [
+    {
+     "from_name": "p_DWORD",
+     "name": "nIndex"
+    }
+   ],
    "evidence_level": "unverified",
    "sig_model": {
     "return": "int",
@@ -412,7 +440,7 @@
     "params": [
      {
       "type": "int",
-      "name": "nVal"
+      "name": "nItemID"
      }
     ],
     "varargs": false,

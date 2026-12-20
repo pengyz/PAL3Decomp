@@ -77,6 +77,8 @@
 - [struct-hole-fill-campaign-20261126](struct_hole_fill_campaign_20261126.md) — R1-R3.5 结构洞填充战役的可复用方法：洞口径（4B 粒度扫注解尾到 binary_size，vptr/数组豁免）、三锚闭合（CCBCamControl 池区/EquipUI 尾区九数组/RoleStatePanel 40 员）、证据分级与 `m_unk_<offset>` 留白命名；含当前开放洞与 R4-R6 入口
 - [**chimera 类按对象身份拆**](pattern_chimera_class_split_by_object_identity.md) — 一个注解类装多个对象时，先查 vptr 存表、ctor 基类调用链、分配立即数/ctor 写界，至少两锚一致再拆；R4 `ScreenEffectMgr` 363,968/16 员实为 RingNode 363,968 + Mgr 152 + ScreenEffect 24，拆后 census 洞 76→64B、严格布局洞 96→84B，Mgr 4B；不按成员偏移猜
 
+- [**生成源码可读性审计与基线**](pattern_readability_audit.md) — schema v2 的 10 个 token 代理指标（含 `ida_auto_globals`/`cpp_casts`、掩蔽 `__asm`）+ scope/源码文件完整性 + baseline/check；**advisory，不阻断 loop**，必须与人读 diff、S2/L1、apply→export→codegen 同轮联用；禁止注释/宏/typedef/搬迁绕过；pilot 证明生成源码里名字确实传播
+
 ## Debugging
 
 - [两层定位"是谁改写了我这行文本"](debug_two_layer_localization.md) — `sys.settrace` 行级追踪（钉死源码行）+ 代理该模块命名空间里的 `re`（打印真正生效的 pattern/repl/before/after）；配合"先禁用可疑解析器做二分"；本会话用它把上一轮的 12 次猜测换成 1 次定位

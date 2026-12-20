@@ -2325,6 +2325,7 @@
   },
   "0x0050acf0": {
    "name": "GetAnimDurationByIndex",
+   "name_note": "nVal→nAnimIndex：sprintf(\"z%02d\", nVal) 构造动画名并调 GetAnimDuration；0..99 动画序号。",
    "evidence_level": "unverified",
    "sig_model": {
     "return": "unsigned int",
@@ -2332,7 +2333,7 @@
     "params": [
      {
       "type": "int",
-      "name": "nVal"
+      "name": "nAnimIndex"
      }
     ],
     "varargs": false,

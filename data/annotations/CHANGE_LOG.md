@@ -6376,3 +6376,13 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - **剥离机制退役**：collect.py strip_ovl+正文重写（定义名剥落真路径，对抗复核定谳 out/_adversarial_review_verdict.md #1）、emit_cpp:870/882 调用形正则、emit_headers strip 守卫、ast_transform 三处调用侧剥离。防回流锁 tests/test_ovl_migration_lock.py。
 - **门禁修复**：cxx_sig_key 末参名泄漏（`int,int,intnVal3` vs `int,int,inta4` 误判合法重载 ⇒ UILoadingFrm 真撞名漏检）；类型词防护；test_ovl_suffixed_exempt 契约翻转（戳名剥后撞名必须报）。
 - **统计弹药**：`_xx` 尾戳名普查 data/status/tail_name_census_20261104.md（388 尾名/195 基名组：真撞 26 · 重载候选 19 · 单例 8，合成物/CRT 另账 142）= 下一步语义正名进攻点。
+
+## 2026-12-20 可读性 pilot：参数/局部语义命名（D 级命名证据，ev_0456）
+
+- `Config::FormatSectionPath` `param_1→pszIniFileName`（体 `sprintf("%s\\%s", Filename, param_1)`）；`ReadSectionAsInt` `param_1..4→lpszSection,lpszKey,pnValue,nDefault`、局部 `PrivateProfileStringA→nCharsCopied`（GetPrivateProfileStringA 返回值与 0xFF 比较）。
+- `PAL_GDB::FindItemByID` `nVal→nItemID, p_DWORD→pnOutIndex`、局部 `v3→nIndex`（16B 条目表 + 500 次循环）；`GetItemPrice/GetItemWeight/GetItemData` `nVal→nItemID`、局部 `p_DWORD→nIndex`（调用 FindItemByID，未命中回落 GDB_GetSkillNum）。
+- `Actor::GetAnimDurationByIndex` `nVal→nAnimIndex`（`sprintf("z%02d", nVal)` + GetAnimDuration）。
+- `Scene::IsTileInBounds` `nVal→nRegionIndex, 第二参→nTileX（对 +156 区域宽）, 第三参→nTileY（对 +160 区域高）`（`m_aSceneRuntimeState[164*n+156/160]`、`m_objmap`、GetTile(nTileX,nTileY)；Camera.cpp:294-298 亦证第二参 X、第三参 Y）。
+- `RoleSystem::IsInBounds` `nVal→nX, nVal2→nY`（体比较 m_nDispWndColor/m_nTodo_9C；调用点 `pal3/src/Role/RoleSystem.cpp:4902` 用 tileSize 计算 x/y 并索引 tile；字段语义本身仍待独立取证）。
+- 全局 `0x00583998 param_2→g_szDisplayWidthKey`（.data 字节 `width\0`；单 xref=CheckSystemRequire 向 Config::ReadSectionAsInt 传 display 段 key 并写 g_DrvInfo.width；证据 A 级 ev_0459）；类型 CHAR[] 不变。该改名同时修复 pilot loop 中 IDB 自动名 szKey 与 globals.h 声明不一致导致的 C2065/25 unresolved。
+- 仅改 sig_model.params[].name / local_vars.from_name / 全局 name，不改偏移、类型、布局；生成源码已传播。参数/局部证据等级 D（命名参考），全局证据 A（ev_0459）；证据台账 ev_0456/ev_0459。

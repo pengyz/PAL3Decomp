@@ -17,6 +17,7 @@
   compile             CMake 配置 + ninja 编译 (-k 0 全量)
   probe [s1|s2|all]   S1/S2 probe 编译普查 + 自动回归对账（vs latest 基线）
   match [--rebaseline R] S4 字节匹配裁判（假设旗标组 + L1 棘轮检查；--rebaseline 显式推进，需给理由）
+  readability         可读性审计（--check 对照基线；--update-baseline 显式更新）
   status [--strict]   只读状态预检：阶段顺序 / 三份基线对照 / 已知恒红门禁
   loop [opts]         一次跑完 apply→export→codegen→probe→match（可 --expect-* 断言基线）
                       --stages probe,match   只跑部分
@@ -702,6 +703,20 @@ def cmd_tool(args):
     sys.exit(result.returncode)
 
 
+def cmd_readability(args=()):
+    """Run the generated-source readability audit (tools/readability_audit.py)."""
+    script_path = Path(_PROJECT_DIR) / 'tools' / 'readability_audit.py'
+    if not script_path.exists():
+        print("[ERROR] tools/readability_audit.py not found")
+        sys.exit(1)
+    env = os.environ.copy()
+    env['PYTHONPATH'] = _PROJECT_DIR + os.pathsep + env.get('PYTHONPATH', '')
+    result = subprocess.run(
+        [sys.executable, str(script_path)] + list(args),
+        cwd=_PROJECT_DIR, env=env)
+    sys.exit(result.returncode)
+
+
 def cmd_match(args=()):
     """S4 byte-match referee: compile S2-green units with the calibrated
     hypothesis flags and diff function bytes against PAL3.exe .text.
@@ -1367,6 +1382,8 @@ def main():
         sys.exit(subprocess.run([sys.executable, _v5] + args[1:]).returncode)
     elif command == 'probe':
         cmd_probe(args[1:])
+    elif command == 'readability':
+        cmd_readability(args[1:])
     elif command == 'status':
         cmd_status(args[1:])
     elif command == 'loop':

@@ -648,6 +648,7 @@
     },
     "0x00420a10": {
       "name": "IsTileInBounds",
+      "name_note": "nVal→nRegionIndex：索引 m_aSceneRuntimeState 每项164B（+156宽/+160高）与 m_objmap；第二参 nVal→nTileX（与 +156 区域宽比较），第三参 nVal2→nTileY（与 +160 区域高比较），GetTile(nTileX,nTileY)；调用点 Camera.cpp:294-298 亦证第二参 X、第三参 Y。",
       "evidence_level": "unverified",
       "sig_model": {
         "return": "int *",
@@ -655,15 +656,15 @@
         "params": [
           {
             "type": "int",
-            "name": "nVal"
+            "name": "nRegionIndex"
           },
           {
             "type": "int",
-            "name": "nY"
+            "name": "nTileX"
           },
           {
             "type": "int",
-            "name": "nVal2"
+            "name": "nTileY"
           }
         ],
         "varargs": false,

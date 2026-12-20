@@ -3403,17 +3403,18 @@
     "0x00418d90": {
       "name": "IsInBounds",
       "evidence_level": "unverified",
+      "name_note": "nVal/nVal2→nX/nY：体为 nX>=0 && nX<m_nDispWndColor && nY>=0 && nY<m_nTodo_9C；调用点 pal3/src/Role/RoleSystem.cpp:4902 以 tileSize*(x+0.5)/(y+0.5) 计算目标位置并索引区域 tile，支持第一参 tile X、第二参 tile Y。",
       "sig_model": {
         "return": "BOOL",
         "cc": "thiscall",
         "params": [
           {
             "type": "int",
-            "name": "nVal"
+            "name": "nX"
           },
           {
             "type": "int",
-            "name": "nVal2"
+            "name": "nY"
           }
         ],
         "varargs": false,
