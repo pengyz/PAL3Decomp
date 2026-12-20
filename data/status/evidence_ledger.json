@@ -7902,5 +7902,24 @@
       "verdict": "resolved",
       "note": "loop3 apply66.8s/export296.9s/codegen627.9s/probe423.4s/match96.6s; generated KbdHookProc/LoadSceneData/Destroy/FormatStatusCaption verified; isolated worktree"
     }
+  },
+  {
+    "id": "ev_0467",
+    "subject": "strict-link startup smoke after varargs",
+    "claim": "After merging loss-varargs (d034e1869), strict LINK of 249 S2 objects without /FORCE rc=0 with errors{} unresolved0 duplicates0 lib_overrides0 and two pre-existing LNK4049; executable pal3_after_varargs_map.exe sha256 53b0b9dbb134d6066241cbf2b3257e3fec4cea645026c0eba4dcbbed09eaf8b1; map KbdHookProc 0x4d61a2; wine xvfb screenshot startup_after_varargs.png sha256 a12583ace4f808013d5154ab7d883eed8a7efe7cbc0d451fcc9577c81af2b2cc shows Please Insert Disc4 dialog",
+    "evidence_refs": [
+      "/home/peng/workspace/pal3_exe_smoke/strict_link_after_varargs.log",
+      "/home/peng/workspace/pal3_exe_smoke/pal3_after_varargs_map.map",
+      "/home/peng/workspace/pal3_exe_smoke/startup_after_varargs.png",
+      "commit:d034e1869"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-21",
+    "resolved": {
+      "date": "2026-12-21",
+      "verdict": "resolved",
+      "note": "verified 249 units strict link and startup dialog; no /FORCE"
+    }
   }
 ]

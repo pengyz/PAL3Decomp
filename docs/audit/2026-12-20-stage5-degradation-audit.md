@@ -135,3 +135,13 @@ PY
 - 合入后主库权威 loop（`/home/peng/workspace/main_loop_after_varargs.log`）：apply 63.6s / export 289.6s / codegen 608.5s / probe 429.7s / match 97.3s；**S2 249/249、errors 0、L1 644**；`AGENTS.md` 当前基线更新为 `--expect-l1 644`。
 - 生成源验证：`pal3/src/free_functions.h:152` KbdHookProc decl、`free_functions.cpp:11708` def、`:11801` 调用符号（不再硬编码 VA）；`pal3/src/Role/RoleSystem.cpp:7299` LoadSceneData、`:7319` 使用 `g_szSceneHeaderMagic`；`pal3/src/UI/UIQuadManager.cpp:22` Destroy、`Pal3.cpp:1180` 调用；`pal3/src/Misc/MainPropUI.cpp:693` FormatStatusCaption 定义、`:1509/:1533/:1782` 调用；`globals.cpp:221` extern 定义。
 - 仍未修（继续跟踪）：0x005359B0 的 thiscall(double) 归属（MiniGame3 m_pUnknownObject 内 UISceneFrm 相似体，待证据）、0x00541490 jmp alias/0x00541630 atexit 调用、`_fix_637_jumpout_return` 与其它 618 变参/伪地址路径；不影响本次已验证项。
+
+## 9. 严格链接 249-objs exe 与启动 smoke（2026-12-21；ev_0467）
+
+- 在 `9b3469544`（varargs 合并、主库基线 L1 644）后，用 S2 对象目录构造 249-objs 严格链接（`pipeline/link_probe.py` 方案，无 `/FORCE:MULTIPLE`）：
+  - 链接 rc=0，`errors_by_code {}`、`unresolved 0`、`duplicates 0`、`lib_overrides 0`；仅原版/既有 2 条 LNK4049（`gbCamera::RenderPost`、`gbOBBox::GetBBox`）warning。
+  - 可执行 `pal3_after_varargs.exe` 与带 `/MAP` 的 `pal3_after_varargs_map.exe`；后者 sha256 `53b0b9dbb134d6066241cbf2b3257e3fec4cea645026c0eba4dcbbed09eaf8b1`。
+  - map 证明回调以符号链接：`?KbdHookProc@@YGJHIJ@Z` @0x4d61a2；另 `RoleSystem::LoadSceneData`、`MainPropUI::FormatStatusCaption`、`g_szSceneHeaderMagic` 均在 map 中（不是硬编码 VA）。
+- wine/xvfb 启动 smoke：进程未崩溃，`startup_after_varargs.png`（sha256 `a12583ace4f808013d5154ab7d883eed8a7efe7cbc0d451fcc9577c81af2b2cc`）显示与原版相同的 “Please Insert Disc4 to Driver I: / OK / Cancel” 对话框——启动链进一步通过，仍仅验证到光盘检查对话框；键盘 hook 真实回调未触发验证。
+- 生成 KbdHookProc 体与原版 0x5417c0 编译形态不同（编译器/代码形态差异，未纳入 L1 证据）；此项只证明符号与功能路径恢复，不宣称字节匹配。
+- 仍未修：0x005359B0/0x00541490 等 above；另外 readability advisory 仍 FAIL（当前生成源相对旧基线真实增长，待归因后显式更新基线），completeness 仍 advisory。
