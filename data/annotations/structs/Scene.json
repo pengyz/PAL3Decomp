@@ -338,24 +338,20 @@
     },
     "0x00420150": {
       "name": "UIUpdate",
-      "evidence_level": "unverified",
+      "evidence_level": "A",
       "sig_model": {
-        "return": "double",
+        "return": "void",
         "cc": "thiscall",
         "params": [
           {
             "type": "double",
-            "name": "result"
-          },
-          {
-            "type": "double",
-            "name": "pData"
+            "name": "dFrameDelta"
           }
         ],
         "varargs": false,
         "pending": false
       },
-      "sig_note": "2026-11-18 mangle硬真值全量定谳(UIUpdate): int(double,double,double); 原注解无"
+      "sig_note": "2026-12-21 A: 0x420150 function body ends ret 8 (cleans one 8-byte arg) and never sets EAX/ST0 (void); only stack arg read is `fld QWORD PTR [esp+0x18]` after five saved-reg pushes = one double. Previous decomp signature double(double,double)/mangle note int(double,double,double) caused Hex-Rays call analysis failure at 0x5359bf (call 0x420150) when decompiling UISceneFrm::UpdateScene."
     },
     "0x00421a40": {
       "name": "GetNoteItemData",
