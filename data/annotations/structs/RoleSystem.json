@@ -4432,7 +4432,29 @@
       "name_note": " | C9sig基锚定20261117→int __thiscall(int, unsigned int, int)(基=UIWnd) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 个数对齐census 20261117: decomp=1 census ABI=0 (RET字节=硬证据) | 标签基锚20261117→int __thiscall(int, int, int) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | 标签基锚二遍20261117→int __thiscall(int, unsigned int, int)",
       "sig_note": "2026-11-18 mangle硬真值全量定谳(ResetState): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un",
       "adjudication": "confirmed"
-    }
+    },
+  "0x004221d0": {
+   "name": "LoadSceneData",
+   "evidence_level": "A",
+   "source": "binary: call site 0x4229bc mov $0x00C12B48,%ecx; push pszDesc; push pszSceneName; call 0x4221d0; g_RoleSystemInstance@0x00C12B48 type RoleSystem. Body references \"SCN\"@0x58b7e0 and \"%s.scn\"@0x58b7e4 and parses scene data. Old exclusion name VFileSystem::_auto_4221d0 had no VFileSystem this evidence.",
+   "name_note": "ECX=0xC12B48=g_RoleSystemInstance at 0x4229bc; two stack char* args; loads .scn scene file; method name from .scn loading semantics (old VFileSystem name awaiting_signature/needs_probe).",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "char *",
+      "name": "pszSceneName"
+     },
+     {
+      "type": "char *",
+      "name": "pszSceneDesc"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  }
   },
   "vtables": [],
   "_change_log": [],

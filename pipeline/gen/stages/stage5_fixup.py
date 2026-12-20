@@ -3567,11 +3567,11 @@ def _fix_618_free_artifacts(code):
     #    原版 WinMain 在 0x54195f 明确 `push 0x5417c0; push 0xd; call SetWindowsHookExA`；
     #    0x5417c0 体读取 nCode/wParam/lParam 并经 0x56a16c 调 CallNextHookEx，是
     #    WH_KEYBOARD_LL(13) 的 LRESULT CALLBACK KbdHookProc(int,WPARAM,LPARAM)。
-    #    decomp 未声明 `fn`，这里用真实地址 + HOOKPROC stdcall 指针恢复行为，
-    #    绝不传 0/NULL 删除钩子。后续应在 annotation 侧将 0x5417c0 落库为
-    #    KbdHookProc 并解除 external_exclusions，届时可直接发符号。
+    #    decomp 未声明 `fn`；0x5417c0 已按 A 级证据落库为 KbdHookProc
+    #    并解除 external_exclusions，这里直接发符号（不再发原版 VA 字面量，
+    #    重建 exe 中该 VA 不保证对应原函数）。绝不传 0/NULL 删除钩子。
     code = code.replace('SetWindowsHookExA(13, fn,',
-                        'SetWindowsHookExA(13, (HOOKPROC)0x005417C0,')
+                        'SetWindowsHookExA(13, KbdHookProc,')
     # 3) double 当指针
     code = code.replace('(PAL3 *)g_CurrentTime', '(PAL3 *)(unsigned long)(g_CurrentTime)')
     # 4) 名字自带地址的伪函数：nearby_XXXX / crt_sub_XXXX / SingletonThunk_XXXX

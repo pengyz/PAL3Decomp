@@ -38,6 +38,19 @@
     "pending": false
    },
    "name_note": "UIQuadManager::GetInstance 调用（ecx=单例 0x1894d90）：写 [this+0xc]=3、[+0x10..0x18]=0、byte[+0x1c]=1、byte[+0x1d]=0，返回 this；A: objdump 0x541470 + 调用点 0x5415f0 ecx=0x1894d90。"
+  },
+  "0x005415c0": {
+   "name": "Destroy",
+   "evidence_level": "A",
+   "source": "binary: 0x5415c0 thiscall(void): lea 0x10(%ecx),%esi; mov $0x56a58c,%edi; mov $3,%ebx; loop: mov (%esi),%ecx; test; je; call *%edi; movl $0,(%esi); add $4,%esi; dec ebx; ret. Releases UIQuadManager +0x10/+0x14/+0x18. 0x541490 = jmp 0x5415c0; 0x541630 sets ECX=0x1894D90 then jmp 0x541490 (atexit singleton cleanup). Old crt_sub_005415c0 cdecl annotation is wrong: callback/parent preserves ECX=this.",
+   "name_note": "0x5415c0 cleanup frees 3 pointers +0x10..+0x18 of UIQuadManager singleton; PAL3::Destroy passes ECX=UIQuadManager::GetInstance(); 0x541490 pure jmp alias, 0x541630 atexit wrapper sets ECX=0x1894d90.",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
   }
  },
  "name_source_note": "[gap-fill 空壳治理 2026-10-16] ⚠️ **误挂待终审**：mangled 零命中（`@UIQuadManager@@` 不在二进制）⇒ 非经修饰名证实的类名；空壳零员零法零表 ⇒ 疑 gap-fill 名噪声",

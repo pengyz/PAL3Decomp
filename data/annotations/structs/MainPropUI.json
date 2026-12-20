@@ -639,7 +639,25 @@
      "varargs": false,
      "pending": false
     }
+   },
+  "0x00493e40": {
+   "name": "FormatStatusCaption",
+   "evidence_level": "A",
+   "source": "A: objdump 0x493e40 thiscall ret 4 (one stack arg); body reads this+0x3241c.. these offsets are within MainPropUI binary_size 219984 and formats caption strings; three call sites 0x4975c0/0x497650/0x4983fc set ECX=MainPropUI this and push m_gaugeIndex. Old SceneMgr misattribution exclusion was wrong.",
+   "name_note": "thiscall(int nGaugeIndex), ret 4; call sites pass m_gaugeIndex; function formats status/caption labels from MainPropUI fields.",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nGaugeIndex"
+     }
+    ],
+    "varargs": false,
+    "pending": false
    }
+  }
  },
  "name": "MainPropUI",
  "vtables": [

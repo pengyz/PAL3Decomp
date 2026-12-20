@@ -15803,6 +15803,14 @@
   "source": "2026-12-18 batch-cbt: Scene::InitFromRoleSystem(0x41fa90) decomp 引用；binary .data 0x0058b784 字面串 1n07a（可打印+NUL），反汇编 push 0x0058b784（0x41fde8 / 0x41fd35）",
   "type": "char[6]"
  },
+ "0x0058b7e0": {
+  "category": "string_literal",
+  "name": "g_szSceneHeaderMagic",
+  "type": "char[4]",
+  "evidence_level": "A",
+  "evidence_note": "PE .data VA 0x0058b7e0 bytes 53 43 4e 00 = \"SCN\"; xref 0x4222b2 mov $0x58b7e0,%ebp in RoleSystem::LoadSceneData (0x4221d0); adjacent 0x58b7e4 = \"%s.scn\". Generated LoadSceneData emitted undeclared off_58B7E0 -> link unresolved ?off_58B7E0@@3PAXA.",
+  "source": "2026-12-21 validation: RoleSystem::LoadSceneData 0x4221d0 strcmp(v7, &off_58B7E0) against first 4 bytes read from .scn; native bytes 53 43 4e 00; annotation restores the real char[4] literal and avoids a synthesized pointer symbol."
+ },
  "0x005aba60": {
   "category": "string_literal",
   "name": "g_szCompassNameSuffix",
