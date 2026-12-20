@@ -38,8 +38,9 @@
  "0x0056a598": {
   "category": "game_state",
   "name": "g_pVFileSys",
-  "source": "RC2-member-type 修复 2026-11-25: IAT 槽(0x56a598) IDB 现态 gbVFileSystem** 与修饰名矛盾; 真型=单指针。A级证据: 导入修饰名 ?g_pVFileSys@@3PAVgbVFileSystem@@A (3=数据 P=指针 A=near V=类 A=非const ⇒ gbVFileSystem* 单指针, literal_pool 0x57eeb6 在档); 手写头 include/gbengine/gbVFileSystem.h:285 extern GBAPI gbVFileSystem* g_pVFileSys; 全语料 100+ 处 (gbVFileSystem *)g_pVFileSys 作 this 单指针传参; 赋值面 g_pVFileSys=&g_VFileSystem/&g_BaseVFileSystem=&stru_60BDC8 全为对象取址。原 ** 型致 RHS 强插 (gbVFileSystem**) cast → C2440 ×7 (OpenSceneFile 27/31/39, OpenNULLFile 11, OpenBaseFile 12/20, free_functions 164)",
-  "type": "gbVFileSystem *"
+  "source": "RC2-member-type 修复 2026-11-25: IAT 槽(0x56a598) IDB 现态 gbVFileSystem** 与修饰名矛盾; 真型=单指针。A级证据: 导入修饰名 ?g_pVFileSys@@3PAVgbVFileSystem@@A (3=数据 P=指针 A=near V=类 A=非const ⇒ gbVFileSystem* 单指针, literal_pool 0x57eeb6 在档); 手写头 include/gbengine/gbVFileSystem.h:285 extern GBAPI gbVFileSystem* g_pVFileSys; 全语料 100+ 处 (gbVFileSystem *)g_pVFileSys 作 this 单指针传参; 赋值面 g_pVFileSys=&g_VFileSystem/&g_BaseVFileSystem=&stru_60BDC8 全为对象取址。原 ** 型致 RHS 强插 (gbVFileSystem**) cast → C2440 ×7 (OpenSceneFile 27/31/39, OpenNULLFile 11, OpenBaseFile 12/20, free_functions 164) | 2026-12-20 ev_0438: 缺 imported_dll 致 MSVC6 直接 C7 05 地址访问，orig OpenBaseFile/OpenNULLFile 经 [0x56a598] IAT 间接读/写；手写头 include/gbengine/gbengine_export.h GBAPI=__declspec(dllimport)",
+  "type": "gbVFileSystem *",
+  "imported_dll": true
  },
  "0x0056a5e0": {
   "category": "const_data",
