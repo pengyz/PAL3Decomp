@@ -152,3 +152,9 @@ PY
 - **Scene::UIUpdate 签名修正（ev_0469）**：0x420150 原尾 `ret 8`、无返回赋值、唯一形参 `fld QWORD PTR [esp+0x18]`；改为 `void __thiscall(double dFrameDelta)`。旧 `double(double,double)` 导致 0x5359bf call analysis failed，进而使 0x5359b0 decompile None。修正不改变程序语义（调用点均忽略返回值）。
 - **stage5 reg 指针解引用修复（ev_0469）**：新增局部指针声明的类型推断与 `*reg_X`（含 cast 前缀）补铸，修复 `(Actor *)*reg_ESI` 等 C2100；隔离 loss-scene loop S2 249/249 errors0 L1 644；主库权威 loop 同绿。
 - **归属教训**：0x535600/0x535650/0x5359b0 曾被尝试挂 UISceneFrm，但 UISceneFrm vptr@0 与 0x535650 将 [this] 清 0 冲突（对象 new(0xC94)，UISceneFrm size 0xCD8）；这些方法已从 worktree 回退，未合主库；真实类名待证。
+
+## 11. 伪入口/Scene 修正后的严格链接与启动 smoke（2026-12-21；ev_0470）
+
+- 在 `54f6dba68`（jumpout 假入口 + Scene 签名 + stage5 reg 修复合并后）用 249 S2 objs 重新严格 LINK（无 `/FORCE`）：rc0，`errors {}`、unresolved0、duplicates0、lib_overrides0；仅2条既有 LNK4049（`gbCamera::RenderPost`、`gbOBBox::GetBBox`）；exe `pal3_after_scene.exe` 2,269,184 B。
+- wine/xvfb smoke：`startup_after_scene.png`（sha256 `0d3b8b0e830f7e00966ca637265bd114bd998cdf44a1ea94e22cdc2f0c97e2f3`）显示原版 Disc4 对话框；日志仅 X connection killed。仍未点击确认/未验证 hook 或后续界面。
+- 生成源剩余降级扫描：C4716 JUMPOUT return0=0、TODO _PmfToInt=0、_ftol(0.0)=0、hook VA硬编码=0；仅剩 `0x005359B0`、`0x00541490` 两个 cdecl varargs 函数指针调用。0x535600/0x535650/0x5359b0 的 UISceneFrm 归属被 vptr/字段矛盾证伪并已回退（真实类待证）；0x541490 是 jmp UIQuadManager::Destroy 的 alias，待处理。

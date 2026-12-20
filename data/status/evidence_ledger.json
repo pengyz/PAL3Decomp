@@ -7958,5 +7958,23 @@
       "verdict": "resolved",
       "note": "隔离 loss-scene loop5 S2 249/249 errors0 L1 644；Scene::UIUpdate 生成单 double 签名，C2100 消失。"
     }
+  },
+  {
+    "id": "ev_0470",
+    "subject": "strict_link_startup_smoke_post_scene",
+    "claim": "严格链接（去掉/FORCE）249-objs 在 54f6dba68 生成 pal3_after_scene.exe，wine/xvfb 显示原版 Disc4 对话框；link errors{}/unresolved0/duplicates0/lib_overrides0",
+    "evidence_refs": [
+      "commit 54f6dba68",
+      "main_loop_after_jumpout_scene.log",
+      "pipeline/link_probe.py:85"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-21",
+    "resolved": {
+      "date": "2026-12-21",
+      "verdict": "resolved",
+      "note": "exe /home/peng/workspace/pal3_exe_smoke/pal3_after_scene.exe 2269184B; screenshot startup_after_scene.png sha256 0d3b8b0e830f7e00966ca637265bd114bd998cdf44a1ea94e22cdc2f0c97e2f3; only 2 preexisting LNK4049; not verified beyond disk dialog"
+    }
   }
 ]
