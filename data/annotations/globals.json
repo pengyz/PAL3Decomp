@@ -14090,6 +14090,14 @@
   "source": "[batch link-ab 2026-12-18] 支持 0x4792d0；PE .rdata 直读；A 级 objdump。",
   "type": "const float"
  },
+ "0x0056f864": {
+  "category": "const_data",
+  "name": "g_fCEffectSystemStateInitValue",
+  "name_note": "0x56f864 .rdata DWORD 0x41400000 = 12.0f（PE .rdata 字节 00 00 40 41）；全 exe 仅 2 个地址立即数引用，均在 CEffectSystem 创建/销毁状态初始化路径：CreateEffect 0x4c6340 `mov eax,[0x56f864]; mov [0xde997c],eax`（g_nCEffectSystemCreateEffecState 存入 12.0f 位型）与 DestroyEffect 0x4c6360 `fld [0x56f864]; fadd st,st; fstp [0xde9978]`（g_fCEffectSystemDestroyEffeState 得 24.0f）；GetEffect 0x4c6350 为 `jmp 0x4c6360` 转发。体语义推导名=CEffectSystem 创建/销毁状态初值（Create 用 1×、Destroy 用 2×）；无跨类调用者；A 级字节/指令证据 ev_0447。",
+  "source": "ev_0447: A 级 objdump/PE 直读 0x56f864=12.0f (0x41400000，file 0x16f864 bytes 00004041)；xref CreateEffect 0x4c6340 (+1 imm32) / DestroyEffect 0x4c6360 (+2 disp32)；GetEffect 0x4c6350 jmp 转发；实测 CreateEffect decomp 不再折叠（LODWORD(g_f...)），DestroyEffect 仍被 Hex-Rays 折叠为 12.0+12.0（只读段常量传播能力边界，codegen TODO）。",
+  "type": "const float",
+  "evidence_level": "A"
+ },
  "0x00dc25b8": {
   "category": "game_state",
   "name": "flt_DC25B8",
