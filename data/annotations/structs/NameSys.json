@@ -43,13 +43,14 @@
  },
  "methods": {
   "0x0043a770": {
-   "name": "GetSys",
-   "source": "pdb",
-   "note": "was [thunk]:class GetSys ... - fixed signature",
-   "evidence_level": "unverified",
+   "name": "InitUIWidget",
+   "name_source": "binary A 级 2026-12-20（反汇编体+vtable/调用点）",
+   "name_note": "0x43A770 原 __thiscall 构造函数：写 vptr 0x56AC70，UIWnd::UIWnd(0x445AA0) 后 lea ecx,[esi+0x74]/call 0x445EA0，写 [esi+0x60]/[esi+0xC4]/[esi+0xD4..0x150] 及 [esi+0x48]/[esi+0x4C]=1.0、[esi+0xCC]=1、[esi+0xD0]=1，ret返this；对象 0x158=344B，UIWnd 派生未登记类（vtable 0x56AC70），类名未取证不造类；旧 NameSys::GetSys 名与体不符（ev_0453）。",
+   "evidence_level": "A",
+   "source": "batch link-startup-smoke 2026-12-20: 修 startup crash（ev_0453）；原 NameSys::GetSys cdecl 无参数丢 ECX，改为此类 thiscall 方法（隐式 this），调用点传接收者。",
    "sig_model": {
-    "return": "struct NameSys *",
-    "cc": "cdecl",
+    "return": "void *",
+    "cc": "thiscall",
     "params": [],
     "varargs": false,
     "pending": false

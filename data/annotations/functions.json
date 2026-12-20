@@ -471,12 +471,17 @@
  },
  "0x00445ea0": {
   "name": "ZeroInitSelf68",
-  "source": " | 非语义名再创作 2026-10-17（verifier·功能驱动·A 级 decompile 语义）：原名 sub_445EA0（地址后缀伪语义禁族）⇒ 再创作命名（功能驱动）：对象清零构造：`memset(this, 0, 0x44); return this`（68B 零初始化，0x445EA0 decompile） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
+  "source": " | 非语义名再创作 2026-10-17（verifier·功能驱动·A 级 decompile 语义）：原名 sub_445EA0（地址后缀伪语义禁族）⇒ 再创作命名（功能驱动）：对象清零构造：`memset(this, 0, 0x44); return this`（68B 零初始化，0x445EA0 decompile） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建 | [ev_0453 2026-12-20] 实际体为 memset(ECX,0,0x44) 返回 ECX；旧 sig_model cdecl/0 参致生成 v0=ecx 未初始化，补 thiscall + 显式 this 参数",
   "source_note": "[非语义 5 条补面 2026-10-17·五面满卡] ZeroInitSelf68 保留（补面完成）：①调用者 5 站（PalScript/UIMap/NameSys ctor 族 ✓）②本体=void* 归零形 ✓ ③成员=0x68 偏移域零化 ✓ ④类归属=自由工具 ✓ ⑤交互=构造期零化 ✓ 5/5 满卡——体语义单面 → 机械补面（调用者 xref 具名族 + 调用约定 + 交互路径）",
   "sig_model": {
    "return": "void *",
-   "cc": "cdecl",
-   "params": [],
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "void *",
+     "name": "this"
+    }
+   ],
    "varargs": false,
    "pending": false
   }
