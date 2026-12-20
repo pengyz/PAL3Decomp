@@ -2,38 +2,24 @@
   "meta": {
     "census": {
       "census_source": "/home/peng/workspace/PAL3Decomp/data/status/link_census.json",
-      "generated_at": "2026-12-20T08:28:44",
-      "unique": 1
+      "generated_at": "2026-12-20T09:20:23",
+      "unique": 0
     },
-    "total": 1,
+    "total": 0,
     "counts": {
       "crt_boundary": 0,
       "unit_not_linked": 0,
-      "declared_undefined": 1,
+      "declared_undefined": 0,
       "signature_mismatch": 0,
       "engine_sdk_boundary": 0
     },
-    "sum": 1,
+    "sum": 0,
     "rule": "one symbol -> one bucket; precedence CRT > __imp_ > gb > def/status > no-def"
   },
   "buckets": {
     "crt_boundary": [],
     "unit_not_linked": [],
-    "declared_undefined": [
-      {
-        "symbol": "?sub_53F570@@YAHZZ",
-        "raw_symbol": "?sub_53F570@@YAHZZ",
-        "class": null,
-        "method": "sub_53F570",
-        "ref_sites": 1,
-        "census_ref": "link_census:12",
-        "suggestion": "全局函数/外部符号（注解缺全局条目或 codegen 漏发）",
-        "bucket": "declared_undefined",
-        "reason": "无定义",
-        "evidence_file_line": "data/status/link_census.json:12",
-        "source_ref": "pal3/src/Render/TextureLib.cpp:16"
-      }
-    ],
+    "declared_undefined": [],
     "signature_mismatch": [],
     "engine_sdk_boundary": []
   }
