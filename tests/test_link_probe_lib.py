@@ -22,3 +22,12 @@ def test_unresolved_after_lib_still_parsed():
     text = ('1.obj : error LNK2001: unresolved external symbol "void __cdecl f(void)" (?f@@YAXXZ)')
     by_code, unresolved, duplicates, lib_over = parse_link_output(text)
     assert '?f@@YAXXZ' in unresolved
+
+
+def test_force_multiple_lnk4006_import_override_is_recorded():
+    text = ('gbengine.lib(gbengine.dll) : warning LNK4006: '
+            '"public: virtual __thiscall gbLightObj::~gbLightObj(void)" '
+            '(??1gbLightObj@@UAE@XZ) already defined in 16980341.obj; second definition ignored')
+    by_code, unresolved, duplicates, lib_over = parse_link_output(text)
+    assert not duplicates and not unresolved
+    assert '??1gbLightObj@@UAE@XZ' in lib_over

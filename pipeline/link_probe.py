@@ -66,6 +66,7 @@ GBENGINE_LIBS = [
 ]
 
 LNK_RE = re.compile(r'^(?P<where>.+?)\s*:\s*(?P<fatal>fatal )?error (?P<code>LNK\d+):\s*(?P<msg>.*)$')
+LNK_WARN_RE = re.compile(r'^(?P<where>.+?)\s*:\s*warning (?P<code>LNK\d+):\s*(?P<msg>.*)$')
 
 
 def run_link(obj_paths, out_exe):
@@ -76,8 +77,12 @@ def run_link(obj_paths, out_exe):
     #   任意 → push 立即数全偏(字节匹配断裂, 无任何报错信号=静默)。原版
     #   PAL3.exe 为 release 构建(/Gy+ICF), 语义必须复刻。/INCREMENTAL:NO 由
     #   /OPT:ICF 隐含(增量链接与折叠互斥)。
+    # [ev_0439] Original PAL3.exe has both local definitions and GBENGINE.DLL
+    # imports for gbLightObj dtor (0x423880, IAT 0x56a200) and gbChain1DNode
+    # dtor (0x4b70b0, IAT 0x56a3b4); normal VC6 LINK fails LNK2005. /FORCE
+    # reproduces the original local+import mix; LNK4006 is parsed and ratcheted.
     args = ['/nologo', '/OUT:' + pc.wpath(out_exe), '/SUBSYSTEM:WINDOWS',
-            '/MACHINE:I386', '/OPT:ICF', '/OPT:NOREF']
+            '/MACHINE:I386', '/OPT:ICF', '/OPT:NOREF', '/FORCE:MULTIPLE']
     for lib in PLATFORM_LIBS:
         args.append('/DEFAULTLIB:' + lib)
     if not os.environ.get('PAL3_LINK_NO_GBENGINE'):
@@ -102,6 +107,15 @@ def _norm_sym(sym):
     return m.group(1) if m else sym
 
 
+def _duplicate_parts(msg):
+    """Parse 'symbol already defined in other' LNK2005/LNK4006 payload."""
+    msg = msg.replace('; second definition ignored', '').strip()
+    m = re.match(r'^(?P<sym>.+?)\s+already defined in\s+(?P<other>.+)$', msg)
+    if not m:
+        return _norm_sym(msg.strip()), ''
+    sym = _norm_sym(m.group('sym').strip().strip('"'))
+    return sym, m.group('other').strip().strip('"')
+
 def parse_link_output(text):
     """Return (by_code, unresolved_symbols, duplicates, lib_overrides).
 
@@ -119,24 +133,27 @@ def parse_link_output(text):
     lib_overrides = defaultdict(list)
     for line in text.splitlines():
         m = LNK_RE.match(line.strip())
+        warn = False
+        if not m:
+            m = LNK_WARN_RE.match(line.strip())
+            warn = bool(m)
         if not m:
             continue
         code, msg, where = m.group('code'), m.group('msg'), m.group('where')
-        by_code[code] += 1
+        if not warn:
+            by_code[code] += 1
         if code == 'LNK2001' or code == 'LNK2019':
             sm = re.search(r'"?(?P<sym>[^"]+)"?(?: referenced in function "?(?P<fn>[^"]+)"?)?$',
                            msg)
             sym = sm.group('sym').strip() if sm else msg.strip()
             sym = _norm_sym(sym)
             unresolved[sym].add(where)
-        elif code == 'LNK2005':
-            dm = re.search(r'"?(?P<sym>[^"]+)"? already defined in (?P<other>.+)', msg)
-            sym = _norm_sym(dm.group('sym').strip() if dm else msg.strip())
-            other = dm.group('other').strip() if dm else ''
+        elif code in ('LNK2005', 'LNK4006'):
+            sym, other = _duplicate_parts(msg)
             if '.lib(' in where or '.lib(' in other:
                 lib_overrides[sym].append(where or other)
             else:
-                duplicates[sym].append(other)
+                duplicates[sym].append(other or where)
     return by_code, unresolved, duplicates, lib_overrides
 
 
@@ -159,15 +176,24 @@ def diff_census(prev, cur):
     p_dup, c_dup = _cnt(prev, 'duplicates'), _cnt(cur, 'duplicates')
     p_unr, c_unr = _cnt(prev, 'unresolved'), _cnt(cur, 'unresolved')
     p_u, c_u = int(prev.get('units_linked') or 0), int(cur.get('units_linked') or 0)
+    p_ov, c_ov = _cnt(prev, 'lib_overrides'), _cnt(cur, 'lib_overrides')
     reasons, advisory = [], []
+    cur_err = cur.get('errors_by_code') or {}
+    for code in ('LNK2005', 'LNK1169'):
+        n = int(cur_err.get(code) or 0)
+        if n:
+            reasons.append('unhandled linker error %s: %d (LNK2005/LNK1169 must be fixed or explicitly rebaselined)'
+                           % (code, n))
     if c_dup > p_dup:
-        reasons.append('duplicate definitions (LNK2005): %d -> %d' % (p_dup, c_dup))
+        reasons.append('duplicate definitions (LNK2005/LNK4006): %d -> %d' % (p_dup, c_dup))
     if c_unr > p_unr and c_u <= p_u:
         reasons.append('unresolved externs: %d -> %d (units_linked %d -> %d 未增)'
                        % (p_unr, c_unr, p_u, c_u))
     elif c_unr > p_unr:
         advisory.append('unresolved externs: %d -> %d（units_linked %d -> %d 增长期'
                         '视野扩大，advisory）' % (p_unr, c_unr, p_u, c_u))
+    if c_ov > p_ov:
+        reasons.append('import-lib overrides (LNK2005/LNK4006): %d -> %d' % (p_ov, c_ov))
     return {'regressed': bool(reasons), 'reasons': reasons, 'advisory': advisory}
 
 

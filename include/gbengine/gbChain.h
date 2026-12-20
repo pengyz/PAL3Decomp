@@ -17,7 +17,9 @@ class gbChain1DNode {
 public:
     gbChain1DNode* next;   // +0x04: next node (vptr at +0x00 from virtual dtor)
 
-    GBAPI gbChain1DNode(void);
+    // [ev_0439] PAL3.exe import table has no gbChain1DNode default ctor:
+    // local ctor 0x004b7080 is called at 0x004b723b; only the dtor is imported.
+    gbChain1DNode(void);
     GBAPI gbChain1DNode(const gbChain1DNode& src);
     GBAPI virtual ~gbChain1DNode();
     void Process();
