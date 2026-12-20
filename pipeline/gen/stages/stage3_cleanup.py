@@ -4,7 +4,6 @@ All structural detection is done through AST node types.
 No regex is used for pattern recognition — only for simple text substitution
 where no structural understanding is needed (e.g., __thiscall removal).
 """
-import hashlib as _hashlib
 import json
 import os
 import re
@@ -511,10 +510,10 @@ def _remove_backtick_calls(code):
 # A vtable dispatch rewritten as p->f(x) is byte-faithful: headers declare
 # vtable slots `virtual`, so the compiler emits call [vtbl+slot] again.
 # Slot maps come from annotations: struct_vtables[cls] = {slot_index: method}.
-# Calls we cannot resolve get a signature-accurate static stub so the
-# enclosing expression survives compilable (marked [VFTABLE-STUB]).
-
-_VTBL_STUB_MARK = '[VFTABLE-STUB]'
+# Calls we cannot resolve are **never** replaced by synthetic stubs.  The
+# AST path preserves the original call verbatim and records a failure; legacy
+# `__vftable` forms that cannot be preserved safely raise
+# `UnresolvedVtableCallError` (fail-closed).
 
 
 def _decode_vtbl_call(call_node):
@@ -535,6 +534,19 @@ def _decode_vtbl_call(call_node):
         return None
 
     text = func.text.decode('utf-8', errors='replace')
+
+    # A member call whose **receiver** happens to contain `&obj->__vftable`
+    # (e.g. `((UIWnd *)&this->m_wnd->__vftable)->Destroy(0)`) is not a vtable
+    # dispatch: the vptr read is folded later by `_fold_vftable_mask`.
+    # Keep the legacy named-chain form (`X->__vftable->M`) and the direct
+    # call-through-vptr form (`X->__vftable(...)`) for the fail-closed check.
+    mn = re.search(r'(\w+(?:\s*->\s*\w+)*)\s*->\s*__vftable\s*->\s*(\w+)', text)
+    if func.type == 'field_expression' and not mn:
+        _field = func.child_by_field_name('field')
+        _fname = (_field.text.decode('utf-8', errors='replace')
+                  if _field is not None else '')
+        if _fname != '__vftable':
+            return None
 
     ret = None
     params = None
@@ -561,14 +573,11 @@ def _decode_vtbl_call(call_node):
             cls_hint = re.sub(r'\*+\s*$', '', first).strip()
 
     # object chain: the identifier chain immediately feeding __vftable
-    mn = re.search(r'(\w+(?:\s*->\s*\w+)*)\s*->\s*__vftable\s*->\s*(\w+)', text)
     if mn:
-        # P1(b) 2026-09-19（长线计划）：**裸链没有 cast ⇒ ret/params 为 None ⇒ 第 591 行的
-        # stub 兜底被跳过 ⇒ 调用文本被原样保留（`__vftable` 残留 → C2227）**。
-        # 通用补救：用注解里该方法的一致签名补出 ret/params（不针对任何具体方法名）。
+        # P1(b) 2026-09-19：裸链没有 cast ⇒ ret/params 为 None。这里仍用注解里
+        # 该方法的一致签名补齐，但**只用于失败诊断/判定**（不再据此合成 stub）。
         # `store.method_sigs` 的键是 "Class::Method"，值是 decomp 签名如
         # `int __thiscall(int nVal, int nMsg, int wParam)`。
-        _synthetic_self = False
         if ret is None:
             _sigs = {s for k, s in store.method_sigs.items()
                      if k.endswith('::' + mn.group(2))}
@@ -578,19 +587,17 @@ def _decode_vtbl_call(call_node):
                     _r = re.sub(r'\b(?:__thiscall|__cdecl|__stdcall|__fastcall)\b', '',
                                 _m2.group(1)).strip()
                     ret = _r or 'void'
-                    _plist = _m2.group(2).strip()
-                    # stub 的形参表要把**对象指针**放首位（现有 `_vtbl_stub_names` 的约定）
-                    params = 'void *' + (', ' + _plist if _plist and _plist != 'void' else '')
-                    _synthetic_self = True
+                    params = _m2.group(2).strip()
         return {'obj': OwnerPath.from_match(mn.group(1)).render(), 'method': mn.group(2), 'offset': None,
                 'cls_hint': cls_hint, 'ret': ret, 'params': params,
-                'synthetic_self': _synthetic_self,
+                'form': 'vftable_legacy',
                 'owner': OwnerPath.from_match(mn.group(1))}
     mo = re.search(r'(\w+(?:\s*->\s*\w+)*)\s*->\s*__vftable\s*(?:\+\s*(\d+))?', text)
     if mo:
         return {'obj': mo.group(1), 'method': None,
                 'offset': int(mo.group(2)) if mo.group(2) else 0,
-                'cls_hint': cls_hint, 'ret': ret, 'params': params}
+                'cls_hint': cls_hint, 'ret': ret, 'params': params,
+                'form': 'vftable_legacy'}
     return None
 
 
@@ -640,8 +647,10 @@ def _resolve_vtbl_method(d):
 #
 # **失败输出契约**：识别为虚调用却**无法转换**时 ⇒ **原文本逐字保留**（绝不伪造
 #   `_tail_00N` / 伪成员这类裸偏移形态），并记账到 `data/status/vtable_transform_failures.md`。
-#   既有 `__vftable` 路径的 stub 语义（`pal3_vtbl_unk_*`）**逐字不变**（本段是**并列**分支，
-#   不进入 legacy 分支的判定）。
+#   legacy `__vftable` 路径同样不生成合成 stub：offset-0 且签名可证的裸 cast 调用
+#   原文保留并记账（交给 `_fold_vftable_mask` 折成等价的 `*(void **)(X)` 调用）；
+#   命名链 / 非零槽偏移 / 无签名等无法安全保留的形态直接 raise
+#   `UnresolvedVtableCallError`（fail-closed）。
 
 # vptr 读的 cast 目标类型白名单（只认标量/void 指针；带括号的嵌套 cast 不属于三形态）
 _VTBL_VPTR_TYPES = frozenset((
@@ -1130,56 +1139,37 @@ def _record_vtable_failure(ctx, d, reason, call_text=''):
                          % (path, _e))
 
 
-def _sanitize_stub_sig(ret, params):
-    """stub 签名清洗（2026-09-19，长线计划第 2 条）。
+class UnresolvedVtableCallError(RuntimeError):
+    """未解析的 vtable 调用没有安全、可编译、非合成的表示（fail-closed）。"""
 
-    实测 `pal3/src/Combat/CCBUI.cpp:554/584` 发射的是
-    `static virtual int pal3_vtbl_unk_9349112a(void *, UIFrameWnd *this, void *Block, char a3)`
-    —— `virtual` 与 `static` 不能并用、`this` 不能作形参名，两者都是硬语法错误（C2059/C2143）。
-    签名里出现它们只可能来自反编译文本/cast 的转写，属于**纯清洗**，不改变任何调用语义。
+
+def _legacy_vftable_preservable(d):
+    """只有 offset 0 的裸 `__vftable` cast 调用能安全留给 `_fold_vftable_mask`。
+
+    - 命名链 `X->__vftable->M`：`_fold_vftable_mask` 故意跳过（vptr 被当对象使用），
+      保留后必编译失败，且没有可证的槽位名可替换。
+    - `X->__vftable + N`：N 是槽下标（见 `tests/test_vtbl_slot_index.py` 的二进制证据）；
+      折叠成 `*(void **)(X) + N` 后会变成字节偏移，语义错，不能保留。
+    - 没有 cast 签名（ret/params 未知）：无法确认调用形，不能安全保留。
     """
-    ret = re.sub(r'\b(?:static|virtual|inline|explicit)\b\s*', '', str(ret or 'void')).strip()
-    pl = str(params or '')
-    # 形参名里的 C++ 关键字：`this` 只可能出现在**形参名**位置（类型名不可能是 this），
-    # 判定为"后面跟 , 或结尾（允许数组后缀）"。`UIFrameWnd *this` / `int this` 都要覆盖。
-    pl = re.sub(r'\bthis\b(\s*\[[^\]]*\])?\s*(?=,|$)', r'this_\1', pl)
-    return (ret or 'void'), pl.strip()
+    return (not d.get('method') and d.get('offset') == 0
+            and d.get('ret') is not None and d.get('params') is not None)
 
 
-def _vtbl_stub_name(ret, params):
-    """stub 名由**签名**决定（不再是每函数从 0 开始的序号）。
-
-    旧实现用 `idx = len(stub_items)`，而 `stub_items` 是**每次
-    `_resolve_vftable_calls_ast` 调用（= 每个函数）局部新建**的 ⇒ 同一个 .cpp 里
-    每个函数都从 `_0` 重新编号。实测：51 个文件含 stub 块，其中 **22 个含多于一个块**
-    （`Combat/CCBUI.cpp` 16 个），**22 个文件存在同名但不同签名的重复定义** ⇒
-    MSVC `C2084`(already has a body) / `C2371`(redefinition) /
-    `C2556`(overloaded function differs only by return type)。
-    改成签名哈希后，不同签名永不同名。
-    """
-    ret, params = _sanitize_stub_sig(ret, params)
-    key = '%s|%s' % (' '.join(str(ret).split()), ' '.join(str(params).split()))
-    return 'pal3_vtbl_unk_%s' % _hashlib.md5(key.encode('utf-8')).hexdigest()[:8]
-
-
-def _vtbl_stub_names(ret, params, name):
-    """Build thunk declaration+definition preserving cast signature."""
-    ret, params = _sanitize_stub_sig(ret, params)
-    is_ptr = ret.rstrip().endswith('*')
-    is_void = ret.strip() == 'void'
-    is_scalar = any(k in ret for k in ('int', 'long', 'short', 'char', 'float',
-                                       'double', 'bool', '__int', 'signed',
-                                       'unsigned', 'size_t', 'BOOL'))
-    if is_void:
-        body = ''
-    elif is_ptr or is_scalar:
-        body = 'return 0;'
-    else:
-        body = 'return %s();' % ret
-    decl = 'static %s %s(%s);' % (ret, name, params)
-    definition = ('static %s %s(%s)\n{\n    %s\n}'
-                  % (ret, name, params, body))
-    return decl, definition
+def _unresolved_vtable_message(ctx, d, call_text):
+    cls = str(getattr(ctx, 'cls_name', '') or '')
+    site = str(getattr(ctx, 'method_name', '') or '')
+    method = str(d.get('method') or '<unknown>')
+    slot = d.get('offset')
+    slot_s = '<unknown>' if slot is None else str(slot)
+    ret = str(d.get('ret') or '<unknown>')
+    params = str(d.get('params') or '<unknown>')
+    cast_cls = str(d.get('cls_hint') or '<unknown>')
+    call = ' '.join(str(call_text or '').split())[:300]
+    return ('unresolved vtable call cannot be preserved: site=%s::%s class=%s '
+            'cast_class=%s method=%s slot=%s signature=%s (%s) call=%s'
+            % (cls or '<unknown>', site or '<unknown>', cls or '<unknown>',
+               cast_cls, method, slot_s, ret, params, call))
 
 
 def _resolve_vftable_calls_ast(code, ctx):
@@ -1187,7 +1177,6 @@ def _resolve_vftable_calls_ast(code, ctx):
     # Task 7 形态 2：本函数内的 `V = <vptr 读>` 表（`run()` 的一次调用 = 一个函数）
     vptr_locals = _collect_vptr_locals(tree)
     edits = []          # (start_byte, end_byte, replacement)
-    stub_items = []     # (decl, definition) in emission order
     covered = []        # byte ranges already replaced (skip nested nodes)
 
     def _inside_covered(n):
@@ -1257,58 +1246,20 @@ def _resolve_vftable_calls_ast(code, ctx):
                 args_node = node.child_by_field_name('arguments')
                 raw_args = args_node.text.decode('utf-8', errors='replace')
                 args = _split_args(raw_args[1:-1] if raw_args.startswith('(') else raw_args)
+                _call_text = node.text.decode('utf-8', errors='replace')
                 method = _resolve_vtbl_method(d)
                 if method:
                     keep = _drop_self_arg(args, d['obj'])
                     repl = '%s->%s(%s)' % (d['obj'], method, ', '.join(keep))
+                elif _legacy_vftable_preservable(d):
+                    # 失败输出契约：原文逐字保留（后续 `_fold_vftable_mask` 把
+                    # offset-0 `__vftable` 折成 `*(void **)(X)`）+ 记账。
+                    _record_vtable_failure(ctx, d, 'unresolved_vftable_call', _call_text)
+                    repl = None
                 else:
-                    if d['ret'] is not None and d['params'] is not None:
-                        name = _vtbl_stub_name(d['ret'], d['params'])
-                        # 同文件去重：同一个签名在**本输出文件**里只发射一次
-                        # 声明+定义（第二次起调用点仍引用该名字，声明已在其上方）。
-                        # registry 由 emit_cpp 按输出文件创建并传入（见 TransformContext.
-                        # stub_registry）；未传时退化为"每次都发射"（旧行为，安全）。
-                        _reg = getattr(ctx, 'stub_registry', None)
-                        if _reg is None or name not in _reg:
-                            if _reg is not None:
-                                _reg.add(name)
-                            decl, definition = _vtbl_stub_names(d['ret'], d['params'], name)
-                            stub_items.append(
-                                (decl, definition,
-                                 '// %s original: %s'
-                                 % (_VTBL_STUB_MARK,
-                                    ' '.join(node.text.decode('utf-8', errors='replace').split()))))
-                        # P1(b)：裸链（无 cast）的实参里**没有对象**，
-                        # 而 stub 的形参表把对象放在首位 ⇒ 调用时要把对象补回去。
-                        _callargs = ', '.join(args)
-                        if d.get('synthetic_self'):
-                            _callargs = d['obj'] + (', ' + _callargs if _callargs else '')
-                        repl = '%s(%s) /* %s */' % (
-                            name, _callargs, _VTBL_STUB_MARK)
-                    else:
-                        # 无 cast 信息（裸链 `RECV->__vftable->NAME(args)`：ret/params 都是 None）。
-                        # 本函数的设计意图是"未解析的虚调用改写为合成 stub"（见上方注释），
-                        # 这里原来直接放弃 ⇒ `__vftable` 文本残留 ⇒ C2039/C2227（21 文件/135 站点）。
-                        # 只在**语句位置**（返回值未被使用）补一个通用可变参数 stub：
-                        # 签名无关 ⇒ 必然可编译；它不是字节忠实的调用，但本来就没有可编译的写法。
-                        _par = getattr(node, 'parent', None)
-                        if d['method'] and _par is not None and \
-                                _par.type == 'expression_statement':
-                            _reg = getattr(ctx, 'stub_registry', None)
-                            _va = 'pal3_vtbl_unk_va'
-                            if _reg is None or _va not in _reg:
-                                if _reg is not None:
-                                    _reg.add(_va)
-                                stub_items.append(
-                                    ('static void %s(...);' % _va,
-                                     'static void %s(...)\n{\n}' % _va,
-                                     '// %s original: %s'
-                                     % (_VTBL_STUB_MARK,
-                                        ' '.join(node.text.decode('utf-8', errors='replace').split()))))
-                            _callargs = ', '.join([d['obj']] + args)
-                            repl = '%s(%s) /* %s */' % (_va, _callargs, _VTBL_STUB_MARK)
-                        else:
-                            repl = None
+                    # 无法安全保留：明确失败，绝不生成空体/return 0/变参空桩。
+                    raise UnresolvedVtableCallError(
+                        _unresolved_vtable_message(ctx, d, _call_text))
                 if repl is not None:
                     edits.append((node.start_byte, node.end_byte, repl))
                     covered.append((node.start_byte, node.end_byte))
@@ -1318,27 +1269,11 @@ def _resolve_vftable_calls_ast(code, ctx):
 
     visit(tree.root_node)
 
-    if not edits and not stub_items:
+    if not edits:
         return code
 
     for s, e, repl in sorted(edits, key=lambda t: -t[0]):
         code = code[:s] + repl + code[e:]
-
-    if stub_items:
-        block = ['\n// ---- synthesized vtable stubs (unresolved slots) ----']
-        for decl, definition, comment in stub_items:
-            block.append(comment)
-            block.append(decl)
-        block.append('')
-        thunk_block = '\n'.join(block) + '\n'
-        m = re.search(r'(?:^#[^\n]*\n)+', code, re.MULTILINE)
-        if m:
-            code = code[:m.end()] + thunk_block + code[m.end():]
-        else:
-            code = thunk_block + code
-        # definitions at end of file: declared above first use, valid C++
-        defs = '\n'.join(dfn for _, dfn, _ in stub_items)
-        code = code.rstrip('\n') + '\n\n' + defs + '\n'
 
     return code
 
