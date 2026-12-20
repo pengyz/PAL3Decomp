@@ -9422,6 +9422,15 @@
   "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "type": "int"
  },
+ "0x00d8e480": {
+  "category": "game_state",
+  "evidence_level": "A",
+  "name": "g_nScriptFogParamC",
+  "name_note": "Third script fog parameter. Binary mov 0xd8e480 at Op_FogH 0x4389a9 (leaked decomp identifier nVal4) and mov 0xd8e480 at ClearIntParams 0x438924 (zeroed with A/B), Op_Enable_SwordSkill 0x43896d (third parsed int), Op_Snow 0x438a02 (SceneObject[42]); paired with g_nScriptFogParamA/B.",
+  "source": "ev_0473: objdump 0x438910/0x4389a0/0x4389d0/0x438930 direct absolute operand 0xd8e480; P-A5 decomp leaked nVal4 shadows the real global.",
+  "type": "int"
+ },
+
  "0x00d8e488": {
   "category": "game_state",
   "name": "g_nPAL3_D8E488",
@@ -16663,5 +16672,13 @@
   "evidence_level": "A",
   "name_note": "PE .data 0x005D548C 字节为 \"bink\\0\" (char[5])；CEffMgr::InitEffClass 0x004cded0 调用效果注册函数前 push 该地址作参数（objdump 0x004cded0-0x004cdfc4）；ev_0417",
   "source": "ev_0417: batch link-fixes 2026-12-20；原 decomp 全局名（pSrc/aAction/pName/nGroup）无注解，InitEffClass 体发射后 C2065/C2228；按字符串字面量补 globals 注解（A 级 PE 字节+push 站点）"
+ }
+ ,"0x005dc3dc": {
+  "category": "game_state",
+  "evidence_level": "A",
+  "name": "g_nPendingCombatRoleIndex",
+  "name_note": "Persistent battle command role index: 0x513b17 stores role loop index (esi/v5) to global 0x5dc3dc; 0x513e28/0x513e3e reset to -1; read at 0x513b8c..0x513ddf for GetRoleField/qmemcpy/player-set dispatch. All xrefs are inside CCBSystem::CheckBattleEnd, so it is a function-local static/global, not a stack local; P-A5 nVal3 shadowing broke persistence.",
+  "source": "ev_0474: objdump 0x513840..0x513e60 direct absolute refs to 0x5dc3dc (17 sites), including init -1 and role-index uses; generated P-A5 int/void* nVal3 was a shadow local.",
+  "type": "int"
  }
 }

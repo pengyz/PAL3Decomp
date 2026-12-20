@@ -3370,51 +3370,14 @@ def _resolve_stru_overlap(code):
 
 
 def _declare_leaked_nval_locals(code):
-    """#528: Hex-Rays 体引用但 local_vars 缺声明的 nValN → 函数体首补 int 声明。
+    """[retired #528] Do not synthesize declarations for leaked nValN identifiers.
 
-    只处理「体引用、无任何声明、非成员访问、非形参」的 nValN；已声明（含
-    globals.h 的 extern void * nValN）不碰，由策略表 leaked_nval_local 控制。
+    A leaked identifier is an unresolved/unnamed global or a missing local
+    annotation.  Synthesizing a stack local silently shadows the real binding
+    (e.g. 0xd8e480 g_nScriptFogParamC and 0x5dc3dc g_nPendingCombatRoleIndex),
+    changing persistence and types.  Leave the identifier untouched so the
+    compiler/link gate fails closed and the annotation must be fixed.
     """
-    if (hardcode_policies.text_pass('leaked_nval_local')
-            and not os.environ.get('PAL3_DISABLE_528_NVAL_LOCAL')):
-        _leaked_nv = set(re.findall(r'(?<![.>\w])nVal\d+\b', code))
-        if _leaked_nv:
-            _decl_nv = set()
-            for _nv in list(_leaked_nv):
-                # 声明形判定不依赖类型名白名单（gbVec3D/_DWORD/unsigned long 都算）：
-                # 同一行「至少一个类型 token + 名字 + ;/[/=」。行首到 ;{}() 之间，
-                # 避免把 `nVal1 = x;` 这种赋值误判成声明。
-                if re.search(r'(?m)^[^;{}()]*\b[A-Za-z_]\w*\s+\**\s*'
-                             + _nv + r'\s*(?:;|\[|=)', code):
-                    _decl_nv.add(_nv)
-            # 形参名不算泄漏（nVal1 作为形参时不得再补局部声明，否则 C2082）
-            _hdr_nv = code[:code.find('{')] if '{' in code else ''
-            _need_nv = sorted(n for n in (_leaked_nv - _decl_nv) if n not in _hdr_nv)
-            if _need_nv:
-                _lines_n = code.split('\n')
-                _inject = None
-                for _ni, _nl in enumerate(_lines_n):
-                    _s = _nl.strip()
-                    _is_def = (_s.endswith(')') or _s.endswith('{')) and '(' in _s and \
-                        not _s.startswith(('if', 'for', 'while', 'switch', 'else',
-                                           'return', '//'))
-                    _next_open = _ni + 1 < len(_lines_n) and _lines_n[_ni + 1].strip().startswith('{')
-                    if _is_def and (_s.endswith('{') or _next_open):
-                        _inject = _ni + 2 if _next_open else _ni + 1
-                        break
-                if _inject is not None:
-                    _decl_lines = []
-                    for n in _need_nv:
-                        _ptrform = re.search(r'(?m)^\s*' + n + r'\s*=\s*\(unsigned long\)\(\s*\(void \*\)', code)
-                        if _ptrform:
-                            code = re.sub(r'(?m)^(\s*)' + n + r'\s*=\s*\(unsigned long\)\(\s*\(void \*\)(.+?)\);',
-                                          lambda m: m.group(1) + n + ' = (void *)' + m.group(2) + ';', code, count=0)
-                            _decl_lines.append('    void * %s; /* P-A5: leaked synthetic local, #614 指针形 */' % n)
-                        else:
-                            _decl_lines.append('    int %s; /* P-A5: Hex-Rays leaked synthetic local '
-                                               '(missing in local_vars; see #528) */' % n)
-                    _lines_n[_inject:_inject] = _decl_lines
-                    code = '\n'.join(_lines_n)
     return code
 
 
@@ -3491,17 +3454,9 @@ _RE_614_NVAL_INT = re.compile(r'(?m)^(\s*)int\s+(nVal\d+)\s*;([^\n]*P-A5[^\n]*)$
 
 
 def _fix_614_nval_ptr(code):
-    """[#614] P-A5 补的 int nValN 若被赋过 void* 位面，则改为 void* 并同步赋值形。"""
-    if os.environ.get('PAL3_DISABLE_614_NVAL') == '1':
-        return code
-    for _m in list(_RE_614_NVAL_INT.finditer(code)):
-        _n = _m.group(2)
-        if re.search(r'(?m)^\s*' + _n + r'\s*=\s*\(unsigned long\)\(\s*\(void \*\)', code):
-            code = re.sub(r'(?m)^(\s*)int\s+' + _n + r'\s*;([^\n]*)$',
-                          lambda m: m.group(1) + 'void * ' + _n + ';' + m.group(2), code)
-            code = re.sub(r'(?m)^(\s*)' + _n + r'\s*=\s*\(unsigned long\)\(\s*\(void \*\)(.+?)\);',
-                          lambda m: m.group(1) + _n + ' = (void *)' + m.group(2) + ';', code)
+    """[retired #614] Kept as a no-op; P-A5 no longer synthesizes nValN locals."""
     return code
+
 
 _RE_614_PMF_CMP = re.compile(r'\((bool|int|void|unsigned long)\s*\(\s*\*\s*\)\s*\(([^)]*)\)\)([^;=!]*?)([!=]=)\s*([A-Za-z_]\w*)::([A-Za-z_]\w*)')
 
