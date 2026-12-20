@@ -7862,5 +7862,45 @@
       "verdict": "resolved",
       "note": "current generated pal3_vtbl_unk_=0; targeted 39 passed; note legacy test test_form3_existing_tail_000_fold_is_preserved is stale (pre-existing) and unrelated to this commit."
     }
+  },
+  {
+    "id": "ev_0465",
+    "subject": "ev_0463_hook_part_refuted",
+    "claim": "Independent read-only critic (degradation-final-critic) refutes the hook half of ev_0463: rebuilt pal3_after_pmf.exe at VA 0x005417c0 disassembles into unrelated string-initialization code and the original WH_KEYBOARD_LL callback bytes are absent, because 0x5417c0 was excluded as crt_runtime in external_exclusions. ev_0463 remains valid only for the _ftol ABI fix; the hook must be restored as an annotated symbol (KbdHookProc), not a hard-coded VA literal.",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py:3573",
+      "data/annotations/decompile_plan/external_exclusions.json:4183",
+      "pal3/src/free_functions.cpp:11770",
+      "commit 12aab194d"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-21",
+    "resolved": {
+      "date": "2026-12-21",
+      "verdict": "resolved",
+      "note": "KbdHookProc restored (A: 0x5417c0 ret0xc/CallNextHookEx/WH_KEYBOARD_LL; stage5 symbol) in commit 18feb051c; loss-varargs loop3 S2 249/249 errors0 L1 644; _ftol part of ev0463 retained"
+    }
+  },
+  {
+    "id": "ev_0466",
+    "subject": "varargs callback degradation restored",
+    "claim": "0x5417c0 KbdHookProc, 0x4221d0 RoleSystem::LoadSceneData, 0x5415c0 UIQuadManager::Destroy, 0x493e40 MainPropUI::FormatStatusCaption restored as thiscall/stdcall with A-level binary evidence; 0x58b7e0 g_szSceneHeaderMagic char[4]=SCN; stage5 emits KbdHookProc symbol; loss-varargs loop S2 249/249 errors0 L1 644 matched3693/4182 link buckets0 strict",
+    "evidence_refs": [
+      "commit:18feb051c",
+      "pipeline/_logs/loss_varargs_hookfix_loop3.log",
+      "data/annotations/functions.json:0x005417c0",
+      "data/annotations/structs/RoleSystem.json:0x004221d0",
+      "data/annotations/structs/UIQuadManager.json:0x005415c0",
+      "data/annotations/structs/MainPropUI.json:0x00493e40"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-21",
+    "resolved": {
+      "date": "2026-12-21",
+      "verdict": "resolved",
+      "note": "loop3 apply66.8s/export296.9s/codegen627.9s/probe423.4s/match96.6s; generated KbdHookProc/LoadSceneData/Destroy/FormatStatusCaption verified; isolated worktree"
+    }
   }
 ]

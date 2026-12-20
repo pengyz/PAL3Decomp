@@ -121,3 +121,17 @@ PY
 - 测试：`tests/test_590_batch.py`、新增 `tests/test_618_free_artifacts.py` 等 19 passed；主库 merge 后权威 loop（含 PMF 修复后 `f0e07a376`）：S2 249/249、errors 0、L1 643。
 - 生成源快照验证：`_ftol(0.0)` 0 处、`_ftol()` 8 处；`pal3/src/free_functions.cpp:11770` 为 `SetWindowsHookExA(13, (HOOKPROC)0x005417C0, hInstance, 0)`。
 - **仍未修**：`_fix_618_free_artifacts` 的变参函数指针化/hardcoded `_auto_4221d0`（5 个调用，7 处变参站点）、`#618` 其它硬编码地址；`_fix_637_jumpout_return`（1处补 return0）、`_fix_590_batch` 其余风险；`_fix_572`/`_fix_531`/`_fix_546` 等需逐类审计。它们仍按本报告 P0/P1/P2 清单跟踪，不得宣称全部清零。
+
+## 8. 其余 varargs/callback 修复与主库验证（2026-12-21；ev_0465/ev_0466）
+
+- `loss-varargs` 修复提交 `18feb051c`（合并 `d034e1869`）：
+  - stage5 `_fix_618_free_artifacts` 改发符号 `KbdHookProc`；新增 `functions.json` 0x005417c0 `KbdHookProc`（`LRESULT __stdcall(int nCode, WPARAM wParam, LPARAM lParam)`，A：原函数 `ret 0xc`、`CallNextHookEx [0x56a16c]`、WinMain `push 0x5417c0; push 0xd`）并解除 `external_exclusions` 的 crt_runtime 排除。
+  - `RoleSystem::LoadSceneData` 0x004221d0（`void __thiscall(char *pszSceneName, char *pszSceneDesc)`；调用点 ECX=0xC12B48 `g_RoleSystemInstance`），原 VFileSystem auto-name 排除移除。
+  - `UIQuadManager::Destroy` 0x005415c0（`void __thiscall()`；释放 +0x10/+0x14/+0x18，经 `[0x56a58c]`），旧 cdecl `crt_sub_005415C0` 条目移除、旧排除解除。
+  - `MainPropUI::FormatStatusCaption` 0x00493e40（`void __thiscall(int nGaugeIndex)`；原函数尾 `ret $4`，3 调用点 ECX=MainPropUI、push m_gaugeIndex），旧 SceneMgr 错名排除解除。
+  - `globals.json` 新增 0x0058b7e0 `g_szSceneHeaderMagic` `char[4]`（原字节 `53 43 4e 00`="SCN"，0x4222b2 xref）。
+  - 测试：`tests/test_618_free_artifacts.py` 2 passed。
+- 隔离 `loss-varargs` 全 loop：apply 66.8s / export 296.9s / codegen 627.9s / probe 423.4s / match 96.6s；**S2 249/249、errors 0、L1 643→644、matched 3693/4182、link buckets 0**；严格 link 249 units、`errors_by_code {}`、`unresolved {}`、`duplicates {}`、`lib_overrides {}`。
+- 合入后主库权威 loop（`/home/peng/workspace/main_loop_after_varargs.log`）：apply 63.6s / export 289.6s / codegen 608.5s / probe 429.7s / match 97.3s；**S2 249/249、errors 0、L1 644**；`AGENTS.md` 当前基线更新为 `--expect-l1 644`。
+- 生成源验证：`pal3/src/free_functions.h:152` KbdHookProc decl、`free_functions.cpp:11708` def、`:11801` 调用符号（不再硬编码 VA）；`pal3/src/Role/RoleSystem.cpp:7299` LoadSceneData、`:7319` 使用 `g_szSceneHeaderMagic`；`pal3/src/UI/UIQuadManager.cpp:22` Destroy、`Pal3.cpp:1180` 调用；`pal3/src/Misc/MainPropUI.cpp:693` FormatStatusCaption 定义、`:1509/:1533/:1782` 调用；`globals.cpp:221` extern 定义。
+- 仍未修（继续跟踪）：0x005359B0 的 thiscall(double) 归属（MiniGame3 m_pUnknownObject 内 UISceneFrm 相似体，待证据）、0x00541490 jmp alias/0x00541630 atexit 调用、`_fix_637_jumpout_return` 与其它 618 变参/伪地址路径；不影响本次已验证项。
