@@ -6391,3 +6391,10 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 
 - 删除 5 个错误落在对齐 NOP 上的伪函数/方法注解：`0x004a1a7c` scAsmDecoder::GetGlobalUserVar（4B NOP，真函数 0x004a1a80 UIRoleDialog override）、`0x004518fe` RoleCamera::SetPitch（2B NOP，真函数 0x00451900 UIListBox）、`0x004c6831` UIProgressBar::SetRadiusWidth（15B NOP，真函数 0x004c6840）、`0x004d589c` UIWnd::SetRect_589c（4B NOP，真函数 0x004d58a0 CEffMgr）、`0x005137ef` EquipUI::ControlDealBTWnd（1B NOP，真函数 0x005137f0 CCBSystem）。
 - 证据：原二进制 `objdump` 五个伪入口均只有 0x90 填充，Hex-Rays 生成 `JUMPOUT(真函数)`；此前 `stage5 _fix_637_jumpout_return` 把非 void 的 4 个伪函数降级为 `return 0 /* C4716: JUMPOUT is empty macro */`；`function_identity.json` 显示伪入口 size 1/2/4/15 而真函数 size 21/123/70/44/70；target 已被正确归属。删除后无 caller 失去定义。
+
+
+## 2026-12-21 Scene::UIUpdate 签名修正与 stage5 reg 指针解引用修复（ev_0469）
+
+- `Scene::UIUpdate` 0x00420150：`double __thiscall(double,double)` → `void __thiscall(double dFrameDelta)`。证据 A：原函数尾 `ret 8`、未设 EAX/ST0 返回语义、唯一形参 `fld QWORD PTR [esp+0x18]`；旧两 double 签名与 mangle 注释不一致，导致 0x5359bf `call analysis failed`（0x5359b0 decompile returned None）。调用点 0x40570e/0x405830/0x405951 均传一个 double 且不用返回值。
+- stage5 `fix_reg_member_access_from_types`：记录局部指针变量类型（`_RE_LOCAL_PTR_DECL`）、按 `reg_X = (unsigned long)localPtr` 推回指针型，并把 `*reg_X` 一元解引用补铸（含 cast 前缀 `(Actor *)*reg_ESI`）；修复 MiniGame3Update 在新增方法上下文下 `reg_ESI` 为 unsigned long 导致的 C2100 5处（line 9400 等）。新增/更新 tests/test_fix_reg_member_access_from_types.py，定向 7 passed。
+- 隔离 loss-scene full loop5（`pipeline/_logs/loss_scene_loop5.log`）：apply64.0/export303.3/codegen633.1/probe432.0/match98.2s；S2 249/249 errors0 L1 644，link buckets0；生成 `pal3/src/Scene/Scene.cpp:619 void Scene::UIUpdate(double dFrameDelta)`。主库 merge+权威 loop 同绿（`/home/peng/workspace/main_loop_after_jumpout_scene.log`，L1 644）。

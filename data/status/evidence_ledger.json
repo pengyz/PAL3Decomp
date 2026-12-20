@@ -7939,5 +7939,24 @@
       "verdict": "resolved",
       "note": "删除5个 struct method + functions.json 4条；待隔离 loop 验证"
     }
+  },
+  {
+    "id": "ev_0469",
+    "subject": "Scene::UIUpdate signature and reg-deref stage5",
+    "claim": "0x420150 Scene::UIUpdate 实际为 void __thiscall(double)（ret8、唯一参数 fld [esp+0x18]、无返回值）；旧 sig_model 两 double 导致 0x5359bf call analysis failed。stage5 对 reg_X 局部指针赋值/一元解引用及 cast 前缀补铸，修复 MiniGame3Update 的 C2100 (Actor *)*reg_ESI。",
+    "evidence_refs": [
+      "objdump original/PAL3.exe @0x420150, 0x5359b0",
+      "pipeline/gen/stages/stage5_fixup.py:4488-4620",
+      "tests/test_fix_reg_member_access_from_types.py",
+      "pipeline/_logs/loss_scene_loop5.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-21",
+    "resolved": {
+      "date": "2026-12-21",
+      "verdict": "resolved",
+      "note": "隔离 loss-scene loop5 S2 249/249 errors0 L1 644；Scene::UIUpdate 生成单 double 签名，C2100 消失。"
+    }
   }
 ]

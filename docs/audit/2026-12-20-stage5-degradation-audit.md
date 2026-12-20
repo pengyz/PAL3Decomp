@@ -145,3 +145,10 @@ PY
 - wine/xvfb 启动 smoke：进程未崩溃，`startup_after_varargs.png`（sha256 `a12583ace4f808013d5154ab7d883eed8a7efe7cbc0d451fcc9577c81af2b2cc`）显示与原版相同的 “Please Insert Disc4 to Driver I: / OK / Cancel” 对话框——启动链进一步通过，仍仅验证到光盘检查对话框；键盘 hook 真实回调未触发验证。
 - 生成 KbdHookProc 体与原版 0x5417c0 编译形态不同（编译器/代码形态差异，未纳入 L1 证据）；此项只证明符号与功能路径恢复，不宣称字节匹配。
 - 仍未修：0x005359B0/0x00541490 等 above；另外 readability advisory 仍 FAIL（当前生成源相对旧基线真实增长，待归因后显式更新基线），completeness 仍 advisory。
+
+## 10. 伪函数入口清理与 Scene 签名/reg 解引用修复（2026-12-21；ev_0468/ev_0469）
+
+- **伪函数入口清理（ev_0468）**：5 个被误登记为函数入口的地址实际是对齐 NOP（`0x4a1a7c` size4、`0x4518fe` size2、`0x4c6831` size15、`0x4d589c` size4、`0x5137ef` size1），decomp 全是 `JUMPOUT(真函数)`，真函数另有正确 owner（`0x4a1a80` UIRoleDialog、`0x451900` UIListBox、`0x4c6840`、`0x4d58a0` CEffMgr、`0x5137f0` CCBSystem）。已删除 5 struct methods + 4 functions.json 条目；消除 `stage5 _fix_637_jumpout_return` 的 `return 0; // C4716` 占位，无 caller 丢失。孤立 loss-jumpout loop S2 249/249 errors0 L1 644。
+- **Scene::UIUpdate 签名修正（ev_0469）**：0x420150 原尾 `ret 8`、无返回赋值、唯一形参 `fld QWORD PTR [esp+0x18]`；改为 `void __thiscall(double dFrameDelta)`。旧 `double(double,double)` 导致 0x5359bf call analysis failed，进而使 0x5359b0 decompile None。修正不改变程序语义（调用点均忽略返回值）。
+- **stage5 reg 指针解引用修复（ev_0469）**：新增局部指针声明的类型推断与 `*reg_X`（含 cast 前缀）补铸，修复 `(Actor *)*reg_ESI` 等 C2100；隔离 loss-scene loop S2 249/249 errors0 L1 644；主库权威 loop 同绿。
+- **归属教训**：0x535600/0x535650/0x5359b0 曾被尝试挂 UISceneFrm，但 UISceneFrm vptr@0 与 0x535650 将 [this] 清 0 冲突（对象 new(0xC94)，UISceneFrm size 0xCD8）；这些方法已从 worktree 回退，未合主库；真实类名待证。
