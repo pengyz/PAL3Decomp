@@ -4081,20 +4081,15 @@
   "va": "0x00541490"
  },
  {
-  "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
-  "decision": "exclude",
-  "evidence_level": "B",
-  "provenance": "functions.json#0x005415c0",
-  "reason": "declaration_only",
+  "va": "0x005415c0",
+  "decision": "decompile",
+  "evidence_level": "A",
+  "name": "UIQuadManager::Destroy",
+  "basis": "binary: 0x5415c0 thiscall(void) frees this+0x10/+0x14/+0x18 via [0x56a58c]; 0x541490 jmp alias; 0x541630 atexit wrapper sets ECX=0x1894d90. Old crt_runtime/awaiting_signature exclusion + cdecl declaration were wrong.",
+  "reason": "thiscall_method_recovered",
   "rule_fired": [
-   "crt"
-  ],
-  "skip_payload": {
-   "name": "crt_sub_005415C0",
-   "reason": "crt_runtime",
-   "skip_reason": "awaiting_signature"
-  },
-  "va": "0x005415c0"
+    "crt"
+  ]
  },
  {
   "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
@@ -4177,20 +4172,15 @@
   "va": "0x005417b0"
  },
  {
-  "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
-  "decision": "exclude",
-  "evidence_level": "B",
-  "provenance": "skip_functions.json#0x005417c0",
-  "reason": "crt_runtime",
+  "va": "0x005417c0",
+  "decision": "decompile",
+  "evidence_level": "A",
+  "name": "KbdHookProc",
+  "basis": "A: objdump 0x5417c0 starts push ebx; mov 0xc(%esp),ebx (lParam); reads nCode/wParam/lParam; ends ret 0xc (stdcall 3 args); CallNextHookEx [0x56a16c]; original WinMain 0x541966 push 0x5417c0; 0x541972 call [0x56a158] (SetWindowsHookExA WH_KEYBOARD_LL=13). Old crt_runtime/awaiting_signature exclusion was wrong (ev_0463 blocker).",
+  "reason": "hook_callback_recovered",
   "rule_fired": [
-   "crt"
-  ],
-  "skip_payload": {
-   "name": "fn",
-   "reason": "crt_runtime",
-   "skip_reason": "awaiting_signature"
-  },
-  "va": "0x005417c0"
+    "crt"
+  ]
  },
  {
   "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
