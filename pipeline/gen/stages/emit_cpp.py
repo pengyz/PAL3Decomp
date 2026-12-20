@@ -917,6 +917,23 @@ _STRING_PRIVATE_HACK = (
 
 _LVAR_OV_WARNED = set()
 
+
+def _adapt_float_lvar_assignments(code, var):
+    """[ev_0435] float lvar 赋值行的 `(double)` 精度适配。
+
+    annotation `lvars` 声明某个局部为标量 `float` 时，Hex-Rays 发射的赋值右值
+    可能仍保留 `(double)` 提升（如 `v7 = (double)nIndex;`）。原二进制若是 x87
+    单精度生命期，该提升会多出 cvt/double 运算。本函数只在该变量的赋值行把
+    `(double)` 改为 `(float)`；使用点不动，指针/非精确 float 类型不进入。
+    """
+    pat = re.compile(r'(?m)^(\s*)' + re.escape(var) + r'\s*=\s*(.*)$')
+
+    def _repl(m):
+        return m.group(1) + var + ' = ' + m.group(2).replace('(double)', '(float)')
+
+    return pat.sub(_repl, code)
+
+
 def _apply_lvar_overrides(code, addr):
     """[L-VAR 2026-11-11] 函数内 lvar 类型覆盖（annotation 层）。
 
@@ -924,9 +941,12 @@ def _apply_lvar_overrides(code, addr):
     structs/<Cls>.json.methods[addr].lvars），形态 {var: "诚实 C 类型"}。
     每条覆盖必须带编译器/使用点证据，禁止猜测填充（annotation_view.lvar_overrides）。
 
-    本函数只改写声明行。 Minority-life（另一类型生命期）的使用点适配**不在此做**
-    ——纯赢覆盖先行（声明改对后全部使用点自洽的），带双生命期的变量等 census
-    逐族取证后再决定适配形态，避免 P-A23 式"换血不消错"。
+    本函数以声明行为主；唯一的例外是标量 float 覆盖时的赋值精度适配
+    （`[ev_0435]`：仅在 `var = ...` 行把 `(double)` 改为 `(float)`，对应 x87
+    单精度原体；非赋值使用点不动）。其余 minority-life（另一类型生命期）的
+    使用点适配**不在此做**——纯赢覆盖先行（声明改对后全部使用点自洽的），
+    带双生命期的变量等 census 逐族取证后再决定适配形态，避免 P-A23 式
+    "换血不消错"。
     """
     if not addr:
         return code
@@ -974,6 +994,8 @@ def _apply_lvar_overrides(code, addr):
         old_decl = m.group(2).strip()
         code = pat.sub(lambda mm: mm.group(1) + newtype + ' ' + var + ';' + mm.group(3),
                        code, count=1)
+        if re.fullmatch(r'(?:const\s+)?float', newtype.strip()):
+            code = _adapt_float_lvar_assignments(code, var)
     return code
 
 
