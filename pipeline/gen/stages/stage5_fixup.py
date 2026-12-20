@@ -4485,6 +4485,10 @@ def forward_addr_reg_uses(code):
     return out
 
 
+_RE_LOCAL_PTR_DECL = re.compile(
+    r'^\s*([A-Za-z_]\w*(?:\s+[A-Za-z_]\w*)*)\s*(\*+)\s*([A-Za-z_]\w*)\s*;')
+
+
 def fix_reg_member_access_from_types(code):
     """`reg_X->M` 但 reg_X 声明为 unsigned long（F83 标量）⇒ 按已知指针型补铸。
 
@@ -4497,7 +4501,7 @@ def fix_reg_member_access_from_types(code):
     仅按**最近一次赋值**推断，赋值处不产生新信息则不动（保守）；每遇到顶层 `{`
     重置状态，避免跨函数串型。
     """
-    if not code or 'reg_' not in code or '->' not in code:
+    if not code or 'reg_' not in code or ('->' not in code and '*reg_' not in code):
         return code
     try:
         from ast_transform import _mask_strings_comments as _msc
@@ -4511,15 +4515,20 @@ def fix_reg_member_access_from_types(code):
     if len(lines) != len(mlines):
         return code
     state = {}          # reg -> 指针类型文本（如 'RoleSystem *'）
+    local_types = {}    # 局部指针变量 -> 类型文本（如 v1: int *）
     depth = 0
     out_lines = []
     for line, mline in zip(lines, mlines):
         # 顶层 '{' 开启新函数：清空上一条函数的 reg 类型状态。
         if depth == 0 and '{' in mline:
             state.clear()
+            local_types.clear()
         depth += mline.count('{') - mline.count('}')
         if depth < 0:
             depth = 0
+        md = _RE_LOCAL_PTR_DECL.match(mline)
+        if md and depth > 0:
+            local_types[md.group(3)] = '%s %s' % (md.group(1).strip(), md.group(2))
         ma = _RE_REG_ASSIGN_LINE.match(mline)
         if ma:
             rn = ma.group('reg')
@@ -4545,11 +4554,15 @@ def fix_reg_member_access_from_types(code):
             if mp:
                 t = mp.group(1).strip()
             else:
-                mg = _RE_GLOBAL_IDENT.match(rhs2)
-                if mg and mg.group(1) in global_types:
-                    gt = global_types[mg.group(1)].strip()
-                    if '*' in gt:
-                        t = gt
+                lt = local_types.get(rhs2)
+                if lt and '*' in lt:
+                    t = lt
+                else:
+                    mg = _RE_GLOBAL_IDENT.match(rhs2)
+                    if mg and mg.group(1) in global_types:
+                        gt = global_types[mg.group(1)].strip()
+                        if '*' in gt:
+                            t = gt
             if t and '*' in t:
                 t = re.sub(r'\s+', ' ', t).strip()
                 state[rn] = t
@@ -4605,7 +4618,7 @@ _RE_REG_ARROW = re.compile(r'\b(reg_[A-Z]\w*)\s*->')
 # （行首空白 / `=` `(` `,` `[` `{` `;` 之后），不匹配乘法 `a * reg_X`。
 # `_ET` 占位右值由 fix_reg_deref_forms 降为注释，这里跳过避免抢先改写。
 _RE_REG_UNARY_DEREF = re.compile(
-    r'(^[ \t]*|[=(,\[{;]\s*)\*\s*(reg_[A-Z]\w*)')
+    r'(^[ \t]*|[=(,\[{;)]\s*)\*\s*(reg_[A-Z]\w*)')
 _RE_REG_ET_PLACEHOLDER_ASSIGN = re.compile(
     r'^[ \t]*\*\s*reg_[A-Z]\w*\s*=\s*_ET\d+\s*;')
 

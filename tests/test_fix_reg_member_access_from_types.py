@@ -83,6 +83,30 @@ def test_unary_deref_et_placeholder_left_alone(monkeypatch):
     assert '  *reg_EBP = _ET1;' in out
 
 
+def test_unary_deref_local_pointer_assignment(monkeypatch):
+    """reg_X 的 RHS 是局部指针变量时，必须沿用其指针型补铸解引用。
+
+    实测 loss-scene：MiniGame3Update 的 `_ESI = v1`（v1: ArcSceneObject**/int*）
+    在 F83 后成 `reg_ESI = (unsigned long)v1`，后续 `*reg_ESI` 无 type 状态
+    ⇒ C2100 illegal indirection。追加 local_types 后应得 `*(int *)reg_ESI`。
+    """
+    monkeypatch.setattr(s5, '_GLOBALS_H_TYPES', {})
+    src = (
+        'void f()\n{\n'
+        '  unsigned long reg_ESI = 0;\n'
+        '  int *v1; // ecx\n'
+        '  reg_ESI = (unsigned long)v1;\n'
+        '  x = *reg_ESI;\n'
+        '  y = *((_BYTE *)reg_ESI + 36);\n'
+        '  z = ((Actor *)*reg_ESI)->SetParam(1);\n'
+        '}\n'
+    )
+    out = s5.fix_reg_member_access_from_types(src)
+    assert 'x = *(int *)reg_ESI;' in out
+    assert 'y = *((_BYTE *)reg_ESI + 36);' in out
+    assert 'z = (((Actor *)*(int *)reg_ESI))->SetParam(1);' in out or 'z = ((Actor *)*(int *)reg_ESI)->SetParam(1);' in out
+
+
 def test_state_reset_between_functions(monkeypatch):
     monkeypatch.setattr(s5, '_GLOBALS_H_TYPES', {'g_pRoleSystem': 'RoleSystem *'})
     src = (
