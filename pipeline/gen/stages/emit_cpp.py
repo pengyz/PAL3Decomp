@@ -131,9 +131,11 @@ def _strip_nullsub_calls(code):
         i = j
     return ''.join(out)
 
-# nullsub functions that are referenced in code but skipped from codegen.
-# These need empty function bodies generated in free_functions.cpp.
-_nullsub_stubs = set()
+# [#722 退役 2026-12-21] 空体 stub 合成已退役：曾在此收集被引用的
+# nullsub_N 并在 free_functions.cpp 合成 `void __cdecl nullsub_N(...) {}`。
+# 那会让未剥离的 nullsub 引用静默变成空体符号（掩盖退化）；现在保持
+# 调用剥离（_strip_nullsub_calls），残留引用走普通未解析外部，在编译/链接
+# 阶段 fail-closed（LNK2001），绝不合成空体定义。
 
 
 # ---------------------------------------------------------------------------
@@ -531,11 +533,8 @@ def generate_forward_decls(all_code):
                re.search(r'&' + re.escape(u) + r'\s*\)\s*[<>]', all_code):
                 off_as_array.add(u)
 
-    # Collect nullsub references for stub body generation in free_functions.cpp
-    # Keep them in undef so per-file forward declarations are still emitted.
-    for u in list(undef):
-        if u.startswith('nullsub_') and u in store.skip_funcs:
-            _nullsub_stubs.add(u)
+    # [#722 退役] 不再收集 nullsub 引用做空体合成；残留在 undef 中的
+    # nullsub_N 仍按普通外部符号发前向声明，缺失定义由链接器 fail-closed。
 
     if undef:
         # 2026-09-27：extern 块里的自定义类类型（如 RoleCameraCtrl）在该 TU
@@ -1544,14 +1543,8 @@ def generate_free_funcs_cpp(funcs, atexit_aliases=None):
         lines.append(code)
         lines.append("")
 
-    # Nullsub stubs for compiler-generated nop functions referenced in code
-    if _nullsub_stubs:
-        lines.append("")
-        lines.append("// Nullsub stubs (compiler-generated empty bodies)")
-        lines.append("")
-        for ns in sorted(_nullsub_stubs):
-            lines.append("void __cdecl %s(...) {}" % ns)
-        lines.append("")
+    # [#722 退役 2026-12-21] 不再为 nullsub_N 合成空体定义。调用剥离仍由
+    # _strip_nullsub_calls 负责；若有残留引用，编译/链接 fail-closed（未解析外部）。
 
     # [折叠载体别名 2026-11-17] 自由符号定义（空体→ICF折叠回原址）。
     # 二进制语义: atexit注册的是空折叠载体地址（如CEffObj::DestroyEffect@0x401800,
