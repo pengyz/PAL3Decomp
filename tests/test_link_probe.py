@@ -10,7 +10,7 @@
      - units_linked 未增而 unresolved 增长 ⇒ 硬回归
      - units_linked 增长期 unresolved 增长 ⇒ 仅 advisory
      - 改善/持平 ⇒ 无回归
-  ③ run_link 带 /FORCE:MULTIPLE（原版 local+import 混合，ev_0439）
+  ③ run_link 不带 /FORCE，使用严格 import lib（原版 local+import 混合，ev_0439）
   ④ smoke：census 结构可写可读（round-trip）
 
 不触 wine/链接器（纯函数面）——真跑链路见 `python pipeline/link_probe.py --check`。
@@ -95,6 +95,28 @@ def test_diff_census_lib_override_growth_is_hard_regression():
     assert d['regressed'] and any('import-lib overrides' in r for r in d['reasons'])
 
 
+def test_diff_census_nonempty_lib_overrides_are_hard_even_when_flat():
+    d = lp.diff_census(_census(10, 0, 0, ov=2), _census(10, 0, 0, ov=2))
+    assert d['regressed']
+    assert any('import-lib overrides' in r for r in d['reasons'])
+
+
+def test_parse_strict_lnk2005_from_import_lib_remains_hard_error():
+    text = ('gbengine.lib(gbengine.dll) : error LNK2005: '
+            '"public: virtual __thiscall gbLightObj::~gbLightObj(void)" '
+            '(??1gbLightObj@@UAE@XZ) already defined in a.obj\n'
+            'LINK : fatal error LNK1169: one or more multiply defined symbols found\n')
+    by_code, unresolved, duplicates, lib_overrides = lp.parse_link_output(text)
+    assert by_code['LNK2005'] == 1 and by_code['LNK1169'] == 1
+    assert '??1gbLightObj@@UAE@XZ' in lib_overrides
+    cur = _census(10, 0, 0, errors=dict(by_code))
+    cur['lib_overrides'] = lib_overrides
+    hard = lp.hard_errors(cur)
+    assert any('LNK2005' in r for r in hard)
+    assert any('LNK1169' in r for r in hard)
+    assert any('import-lib overrides' in r for r in hard)
+
+
 def test_diff_census_unresolved_growth_without_unit_growth_is_regression():
     d = lp.diff_census(_census(10, 5, 0), _census(10, 7, 0))
     assert d['regressed'] and any('unresolved' in r for r in d['reasons'])
@@ -111,13 +133,18 @@ def test_diff_census_improvement_or_flat_is_clean():
     assert not lp.diff_census(_census(10, 5, 1), _census(10, 5, 1))['regressed']
 
 
-def test_run_link_uses_force_multiple(tmp_path):
+def test_run_link_never_uses_force_multiple(tmp_path):
     out = tmp_path / 'x.exe'
+    strict = tmp_path / 'gbengine_strict.lib'
+    strict.write_bytes(b'x')
     fake = mock.Mock(stdout='', stderr='')
-    with mock.patch.object(lp.subprocess, 'run', return_value=fake) as run:
+    with mock.patch.object(lp, 'ensure_strict_implib', return_value=strict), \
+            mock.patch.object(lp.subprocess, 'run', return_value=fake) as run:
         lp.run_link([Path('a.obj')], out)
     cmd = run.call_args[0][0]
-    assert '/FORCE:MULTIPLE' in cmd
+    assert not any(a.startswith('/FORCE') for a in cmd)
+    assert '/FORCE:MULTIPLE' not in cmd
+    assert lp.pc.wpath(str(strict)) in cmd
 
 
 def test_census_schema_roundtrip(tmp_path):

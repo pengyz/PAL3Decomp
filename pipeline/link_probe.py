@@ -60,16 +60,22 @@ PLATFORM_LIBS = [
 ]
 # [2026-12-06 #506] 游戏链接的 gbengine.dll 导入库。原版 PAL3.exe 的
 # `call ds:__imp_...` 全部由它提供；不链接它，导入面一律误报 unresolved。
-GBENGINE_LIBS = [
-    REPO / 'build' / 'gbengine' / 'gbengine.lib',
-    REPO / 'thirdparty' / 'pal3-redivivus' / 'thirdparty' / 'gbengine.lib',
-]
+# [loss-link] 生产链接一律使用由 pipeline/gbengine_strict_lib.py 生成的
+# 严格导入库（把冲突符号的短导入成员标为 IMPORT_DATA，只暴露 __imp_，
+# 不再定义与本地源码冲突的 thunk）。旧 stock 导入库会直接报 LNK2005，
+# 绝不再用 /FORCE:MULTIPLE 掩盖，也不做默认回退。
 
 LNK_RE = re.compile(r'^(?P<where>.+?)\s*:\s*(?P<fatal>fatal )?error (?P<code>LNK\d+):\s*(?P<msg>.*)$')
 LNK_WARN_RE = re.compile(r'^(?P<where>.+?)\s*:\s*warning (?P<code>LNK\d+):\s*(?P<msg>.*)$')
 
 
-def run_link(obj_paths, out_exe):
+def ensure_strict_implib():
+    """Build/reuse the IMPORT_DATA-patched gbengine import library."""
+    import gbengine_strict_lib
+    return gbengine_strict_lib.ensure_strict_lib()
+
+
+def run_link(obj_paths, out_exe, gbengine_lib=None):
     cmd = [str(LINK_EXE)] if pc.NATIVE_WIN else ['wine', pc.wpath(str(LINK_EXE))]
     # [ICF 2026-11-17 对抗复核P1-3] /OPT:ICF + /OPT:NOREF 对齐 MSVC6 release 语义:
     #   折叠载体自由符号(atexit别名空体)与空虚成员依赖 ICF 按字节等价折叠一址——
@@ -77,19 +83,19 @@ def run_link(obj_paths, out_exe):
     #   任意 → push 立即数全偏(字节匹配断裂, 无任何报错信号=静默)。原版
     #   PAL3.exe 为 release 构建(/Gy+ICF), 语义必须复刻。/INCREMENTAL:NO 由
     #   /OPT:ICF 隐含(增量链接与折叠互斥)。
-    # [ev_0439] Original PAL3.exe has both local definitions and GBENGINE.DLL
-    # imports for gbLightObj dtor (0x423880, IAT 0x56a200) and gbChain1DNode
-    # dtor (0x4b70b0, IAT 0x56a3b4); normal VC6 LINK fails LNK2005. /FORCE
-    # reproduces the original local+import mix; LNK4006 is parsed and ratcheted.
+    # [ev_0439 / ev_0440, loss-link] Original PAL3.exe has both local
+    # definitions and GBENGINE.DLL imports for gbLightObj dtor (0x423880,
+    # IAT 0x56a200) and gbChain1DNode dtor (0x4b70b0, IAT 0x56a3b4).  A stock
+    # import-lib member defines both the plain thunk and __imp_, so strict
+    # LINK fails LNK2005.  The strict import library converts those members to
+    # IMPORT_DATA (only __imp_) — never hide the collision with /FORCE:MULTIPLE.
     args = ['/nologo', '/OUT:' + pc.wpath(out_exe), '/SUBSYSTEM:WINDOWS',
-            '/MACHINE:I386', '/OPT:ICF', '/OPT:NOREF', '/FORCE:MULTIPLE']
+            '/MACHINE:I386', '/OPT:ICF', '/OPT:NOREF']
     for lib in PLATFORM_LIBS:
         args.append('/DEFAULTLIB:' + lib)
     if not os.environ.get('PAL3_LINK_NO_GBENGINE'):
-        for cand in GBENGINE_LIBS:
-            if cand.exists():
-                args.append(pc.wpath(str(cand)))
-                break
+        lib = ensure_strict_implib() if gbengine_lib is None else Path(gbengine_lib)
+        args.append(pc.wpath(str(lib)))
     for d in LIB_DIRS:
         args.append('/LIBPATH:' + pc.wpath(str(d)))
     args += [pc.wpath(p) for p in obj_paths]
@@ -157,10 +163,39 @@ def parse_link_output(text):
     return by_code, unresolved, duplicates, lib_overrides
 
 
+HARD_LINK_CODES = ('LNK2005', 'LNK1169')
+
+
+def hard_errors(summary):
+    """Errors that can never be excused by --rebaseline or a /FORCE flag.
+
+    A strict link must be clean of LNK2005/LNK1169, and any remaining
+    import-lib/local collision is the same defect presented as a parsed
+    lib_overrides bucket.  The old /FORCE path turned these into LNK4006
+    warnings and let the census look green; that escape is gone.
+    """
+    reasons = []
+    err = summary.get('errors_by_code') or {}
+    for code in HARD_LINK_CODES:
+        n = int(err.get(code) or 0)
+        if n:
+            reasons.append('unhandled linker error %s: %d (LNK2005/LNK1169 must be fixed; --rebaseline cannot bypass)'
+                           % (code, n))
+    ov = summary.get('lib_overrides') or {}
+    n_ov = len(ov) if isinstance(ov, dict) else int(ov or 0)
+    if n_ov:
+        reasons.append('import-lib overrides (LNK2005/LNK4006): %d present '
+                       '(import-lib/local conflicts are hard errors; no /FORCE escape)' % n_ov)
+    return reasons
+
+
 def diff_census(prev, cur):
     """Ratchet diff of two link-census summaries (pure function, R15 单测点).
 
     判据（机制定性精确）：
+      - **LNK2005 / LNK1169、以及任何非空 lib_overrides = 硬错误** ——
+        导入库与本地定义冲突是 defect，不能用 /FORCE 掩盖，--rebaseline
+        也不得绕过（hard_errors 对当前 census 直接拒绝）；
       - **LNK2005 重复定义（ODR）增长 = 硬回归** —— 永无正当增长理由；
       - **LNK2001/2019 未解析符号增长** 仅在 `units_linked` 未增长时算回归
         （S2 新增单元会合法地引入新引用 ⇒ 单元增长期 unresolved 增长是
@@ -176,14 +211,8 @@ def diff_census(prev, cur):
     p_dup, c_dup = _cnt(prev, 'duplicates'), _cnt(cur, 'duplicates')
     p_unr, c_unr = _cnt(prev, 'unresolved'), _cnt(cur, 'unresolved')
     p_u, c_u = int(prev.get('units_linked') or 0), int(cur.get('units_linked') or 0)
-    p_ov, c_ov = _cnt(prev, 'lib_overrides'), _cnt(cur, 'lib_overrides')
     reasons, advisory = [], []
-    cur_err = cur.get('errors_by_code') or {}
-    for code in ('LNK2005', 'LNK1169'):
-        n = int(cur_err.get(code) or 0)
-        if n:
-            reasons.append('unhandled linker error %s: %d (LNK2005/LNK1169 must be fixed or explicitly rebaselined)'
-                           % (code, n))
+    reasons.extend(hard_errors(cur))
     if c_dup > p_dup:
         reasons.append('duplicate definitions (LNK2005/LNK4006): %d -> %d' % (p_dup, c_dup))
     if c_unr > p_unr and c_u <= p_u:
@@ -192,8 +221,6 @@ def diff_census(prev, cur):
     elif c_unr > p_unr:
         advisory.append('unresolved externs: %d -> %d（units_linked %d -> %d 增长期'
                         '视野扩大，advisory）' % (p_unr, c_unr, p_u, c_u))
-    if c_ov > p_ov:
-        reasons.append('import-lib overrides (LNK2005/LNK4006): %d -> %d' % (p_ov, c_ov))
     return {'regressed': bool(reasons), 'reasons': reasons, 'advisory': advisory}
 
 
@@ -238,7 +265,11 @@ def main():
 
     out_exe = os.path.join(obj_dir, 'pal3_link_probe.exe')
     print('linking %d objs ...' % len(obj_paths))
-    text = run_link(obj_paths, out_exe)
+    try:
+        text = run_link(obj_paths, out_exe)
+    except Exception as e:
+        print('[link] cannot prepare strict gbengine import library: %s' % e)
+        return 1
 
     by_code, unresolved, duplicates, lib_overrides = parse_link_output(text)
 
@@ -286,27 +317,36 @@ def main():
         except (OSError, ValueError):
             prev = None
     rc = 0
-    if prev is not None:
-        d = diff_census(prev, summary)
-        for line in d['advisory']:
-            print('[link-gate] ADVISORY: %s' % line)
-        if d['regressed']:
-            print('[link-gate] ❌ LINK 层回归（对照 %s）:' % prev.get('generated_at'))
-            for r in d['reasons']:
-                print('      - %s' % r)
-            if args.check:
-                print('[link-gate] NOT refreshing link_census.json（保持退化可见）。')
-                print('           确认后用 --rebaseline "<理由>" 显式重新对齐。')
-                rc = 1
-        else:
-            print('[link-gate] ✓ 无链接层回归（duplicates/unresolved 均未恶化）')
-
-    if rc == 0 or args.rebaseline:
-        OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-        OUT_JSON.write_text(json.dumps(summary, indent=1, ensure_ascii=False))
-        print('report -> %s' % OUT_JSON)
+    hard = hard_errors(summary)
+    if hard:
+        print('[link-gate] ❌ 硬链接错误（--rebaseline 不可绕过）:')
+        for r in hard:
+            print('      - %s' % r)
+        print('[link-gate] report NOT written: fix LNK2005/LNK1169 or the '
+              'import-lib conflict instead of hiding it.')
+        rc = 1
     else:
-        print('report NOT written (ratchet holds previous baseline)')
+        if prev is not None:
+            d = diff_census(prev, summary)
+            for line in d['advisory']:
+                print('[link-gate] ADVISORY: %s' % line)
+            if d['regressed']:
+                print('[link-gate] ❌ LINK 层回归（对照 %s）:' % prev.get('generated_at'))
+                for r in d['reasons']:
+                    print('      - %s' % r)
+                if args.check:
+                    print('[link-gate] NOT refreshing link_census.json（保持退化可见）。')
+                    print('           确认后用 --rebaseline "<理由>" 显式重新对齐。')
+                    rc = 1
+            else:
+                print('[link-gate] ✓ 无链接层回归（duplicates/unresolved 均未恶化）')
+
+        if rc == 0 or args.rebaseline:
+            OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
+            OUT_JSON.write_text(json.dumps(summary, indent=1, ensure_ascii=False))
+            print('report -> %s' % OUT_JSON)
+        else:
+            print('report NOT written (ratchet holds previous baseline)')
     return rc
 
 
