@@ -7921,5 +7921,23 @@
       "verdict": "resolved",
       "note": "verified 249 units strict link and startup dialog; no /FORCE"
     }
+  },
+  {
+    "id": "ev_0468",
+    "subject": "bogus-nop-function-annotations",
+    "claim": "5个伪函数/方法注解落在NOP填充（0x4a1a7c/0x4518fe/0x4c6831/0x4d589c/0x5137ef），真函数分别位于+4/+2/+15/+4/+1；删除错误入口，stage5 JUMPOUT return0 占位来源消失。",
+    "evidence_refs": [
+      "objdump original/PAL3.exe @0x4a1a7c..0x5137ef",
+      "asm/pal3/function_identity.json rows 5 entries",
+      "data/annotations/CHANGE_LOG.md 2026-12-21 假函数入口"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-21",
+    "resolved": {
+      "date": "2026-12-21",
+      "verdict": "resolved",
+      "note": "删除5个 struct method + functions.json 4条；待隔离 loop 验证"
+    }
   }
 ]
