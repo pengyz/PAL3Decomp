@@ -7351,9 +7351,13 @@
       "objdump -p original/PAL3.exe (GBENGINE import table: ??1gbLightObj@@UAE@XZ RVA 0x17cb36 hint 142, ??1gbChain1DNode@@UAE@XZ RVA 0x17dc2c hint 131; no ctor import); objdump -d original/PAL3.exe 0x423860/0x423880, 0x4b7080/0x4b70b0/0x4b723b, IAT 0x56a200/0x56a3b4; /tmp/gbengine_link_probe_before.log; /tmp/gbengine_link_after_clean.log; include/gbengine/gbChain.h; pipeline/link_probe.py run_link"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-20",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "A-level claim confirmed and delivered in commit a88bdff5b; worktree loop7 S2 249/249 errors0 L1 642 link0 and clean standalone link errors{} with only 2 dtor LNK4006 overrides + exe 2260992B; logs /home/peng/workspace/gbengine_link_clean.log, /home/peng/workspace/gbengine_link_probe_clean.log, exe /home/peng/workspace/pal3_gbengine_final.exe; see ev_0442."
+    }
   },
   {
     "id": "ev_0440",
@@ -7363,9 +7367,13 @@
       "pipeline/link_probe.py parse_link_output/diff_census/run_link; tests/test_link_probe.py; tests/test_link_probe_lib.py; /tmp/gbengine_link_probe_before.log vs /tmp/gbengine_link_probe_after.log"
     ],
     "authority": "B",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-20",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "Gate blind spot fixed and test-covered in commit a88bdff5b (36 targeted tests passed); LNK2005/LNK1169/lic_overrides growth now hard-fail; worktree loop7 link_probe reports errors{} unresolved0 duplicates0 lib_overrides2 and gate pass. See ev_0442."
+    }
   },
   {
     "id": "ev_0441",
@@ -7433,8 +7441,356 @@
       "include/gbengine/gbParticle.h:331 gbDropGroup::Render; include/gbengine/gbAudio.h:128-129 gbSound2DNode ctor/dtor"
     ],
     "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "commit 6b4588ad1 (rebased onto 24c7e93a0) 头文件声明 GBAPI；本树 loop: check PASS, pytest 21 passed, S2 249/249 errors 0 L1 642 link buckets 0 (base 642 持平). 原始字节证据: IAT 0x56a228/0x56a2fc/0x56a4d4 与 call 引用站."
+    }
+  },
+  {
+    "id": "ev_0445",
+    "subject": "Combat::LogMessage 0x004dfd20 cdecl 4 fixed stack args + varargs",
+    "claim": "原体 216B 尾部 5e c3 为 cdecl 平 ret（非 thiscall ret N）；入口 mov ecx,[esp+0x10] 读第4参 Format、lea eax,[esp+0x18](push后) 取第5参 ArgList 地址；固定参数为 a2(char*), a3(int,x), nY(int), szFormat(char*)，其后为 varargs（vsprintf(&ArgList)）。11个直接调用点均按 cdecl 传 double vararg + Format + 3 个固定栈参（如 0x504970 push 0x5db9f4,0x87,5,ecx + 前置 double；0x513471 六个push；0x5049ba 等），调用点无 ecx this 加载。当前注解 thiscall params3 与 RET/字节/调用点不符。",
+    "evidence_refs": [
+      "original/PAL3.exe 0x004dfd20 (216B: a0 27997a01 84c0 0f84ca000000 8b4c2410 56 8b742408 ... 5e c3)",
+      "asm/pal3/decomp/Combat_LogMessagechar_int_char_004dfd20.json local_vars format stack28/Format stack32/ArgList stack36",
+      "data/annotations/structs/Combat.json 0x004dfd20",
+      "binary call sites 0x504970-0x504981,0x5049ba,0x513471,0x51348d; sources pal3/src/Combat/CCBStage.cpp:6299-6301, CCBRoleState.cpp:1727, CCBSystem.cpp:1829-1852"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "Landed in byte-match commit e77f50d1f; worktree loop17 S2 249/249 errors 0 L1 642 link buckets 0 (matched 3692/4178)."
+    }
+  },
+  {
+    "id": "ev_0446",
+    "subject": "gbengine LNK2005 fix final verification (link-gbengine-overrides)",
+    "claim": "commit a88bdff5b (gbChain1DNode default ctor de-DLLIMPORT + link_probe /FORCE:MULTIPLE + LNK2005/1169/lib_overrides gate) yields worktree loop7 S2 249/249 errors0 L1 642 link buckets0; link_probe clean 249-objs link linker errors_by_code={} unresolved0 duplicate_defs0 lib_overrides2 (gbLightObj dtor, gbChain1DNode dtor); only LNK4006 warnings for those two dtors plus pre-existing LNK4049 and LNK4088; real exe produced 2260992B.",
+    "evidence_refs": [
+      "commit a88bdff5b",
+      "/home/peng/workspace/gbengine_link_clean.log",
+      "/home/peng/workspace/gbengine_link_probe_clean.log",
+      "/home/peng/workspace/pal3_gbengine_final.exe",
+      "pipeline/_logs/loop_probe.log",
+      "/tmp/gbengine_loop7.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "Final verification: worktree /home/peng/workspace/pal3_wt_link_gbengine loop7 EXIT=0 S2 249/249 errors0 L1 642; clean standalone link 249 objs errors{} unresolved0 duplicates0 lib_overrides2; exe exists 2260992B; raw link warnings LNK4006 x2 (two dtors, duplicated) + LNK4049 x2 + LNK4088, no LNK2005/LNK1169."
+    }
+  },
+  {
+    "id": "ev_0447",
+    "subject": "CEffectSystem 0x56f864 float const (12.0f) folded by Hex-Rays",
+    "claim": "0x0056f864 in .rdata = float 12.0f (bytes 00 00 40 41). Only two xrefs in whole exe: CreateEffect 0x4c6340 mov eax,[0x56f864]; mov [0xde997c],eax; DestroyEffect 0x4c6360 fld [0x56f864]; fadd st,st; fstp [0xde9978]; GetEffect 0x4c6350 jmp 0x4c6360. Hex-Rays folds the constant into 12.0+12.0 / 1094713344 literals, losing the load; annotate as const float global to restore.",
+    "evidence_refs": [
+      "original/PAL3.exe:0x56f864 (file 0x16f864 bytes 00004041)",
+      "original/PAL3.exe:0x4c6340 (a164f85600...)",
+      "original/PAL3.exe:0x4c6360 (d90564f85600dcc0d91d7899de00c3)",
+      "original/PAL3.exe:0x4c6350 (e90b000000)",
+      "asm/pal3/decomp/CEffectSystem_DestroyEffectvoid_004c6360.json",
+      "asm/pal3/decomp/CEffectSystem_CreateEffectvoid_004c6340.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "commit 5a30a2f82 (byte-render): globals.json 0x0056f864 const float (A); worktree loop S2 249/249 errors 0 L1 643 (base 642, +1), link buckets 0, check PASS; CreateEffect 0x4c6340 11B L1; DestroyEffect still folded by Hex-Rays, GetEffect thunk TODO"
+    }
+  },
+  {
+    "id": "ev_0448",
+    "subject": "CCBStage::AddTextLabel 0x004dfe00",
+    "claim": "原始二进制 0x004dfe00 共 204B，尾字节 c2 10 00 = ret 0x10 ⇒ 4 个栈参数；decomp local_vars v5(stack_offset28 int)/v6(stack_offset32 unsigned __int32) 从栈读取，原 sig_model 仅 nVal/nVal2 两参；6 个直接调用点(0x4f8696/0x4f86d9/0x4f871c/0x51caf3/0x51cb23/0x51cb53)均 push 4 个实参后 call ⇒ A 级补 nVal3 int / nVal4 unsigned int 两参。this 归属与 _misattrib_evidence 仍 open（本次不改类/this）",
+    "evidence_refs": [
+      "original/PAL3.exe 0x004dfe00: c2 10 00 (ret 0x10)",
+      "asm/pal3/decomp/CCBStage_AddTextLabelint_int_004dfe00.json local_vars v5/v6 stack_offset 28/32",
+      "data/annotations/structs/CCBStage.json 0x004dfe00",
+      "original/PAL3.exe 0x4f8696,0x4f86d9,0x4f871c,0x51caf3,0x51cb23,0x51cb53: 每个调用点 4×push + call 0x004dfe00",
+      "pal3/src/Combat/CCBParabolaWindow.cpp:295-297; pal3/src/Combat/CCBRoleState.cpp:10395-10397"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "Batch5 applied: CCBStage.json AddTextLabel sig_model now int thiscall (int nVal,int nVal2,int nVal3,unsigned int nVal4), ev_0448 binary ret 0x10 + 6 callers 4 args; ownership/_misattrib_evidence unchanged open; worktree loop PASS S2 249/249 errors0 L1 642 link0 (log /tmp/semantic_loop_batch5.log)"
+    }
+  },
+  {
+    "id": "ev_0449",
+    "subject": "emit_cpp varargs method def + ArgList pseudo-local",
+    "claim": "Hex-Rays 对 sig_model.varargs=true 的方法定义不输出 ...（头声明 en 会补），导致 Combat.cpp C2511；另 varargs 函数体 char ArgList; // [esp+..] [ebp+0xn] BYREF 被 MSVC6 编译成 &last_param 前移一槽（orig Combat::LogMessage 0x4dfd36 8d442418=lea [esp+0x18]/entry+0x14，comp before 8d442408=entry+4）。修：emit_cpp _append_varargs_to_method_def 定义签名补 ...；_fix_varargs_arglist 删除该正 ebp 伪局部并用 ((char*)&last_param + sizeof(last_param)) 替换 &ArgList。实测 Combat LogMessage after = 8d442418，CL 编译 EXIT0；/tmp/wt9_test va.c fB/C/D 产生 lea [esp+0x14]（entry+0x14），fA 低 4B",
+    "evidence_refs": [
+      "original/PAL3.exe 0x004dfd20: 8b4c2410 56 8b742408 8d442418 50 51 ...",
+      "asm/pal3/decomp/Combat_LogMessagechar_int_int_char_int_004dfd20.json local ArgList stack_offset36",
+      "pipeline/gen/stages/emit_cpp.py:_append_varargs_to_method_def/_fix_varargs_arglist",
+      "tests/test_emit_cpp_varargs_arglist.py",
+      "pal3/src/Combat/Combat.cpp:29-40 generated after fix",
+      "/tmp/wt9_compile/combat.obj disasm LogMessage 0x16 lea 0x18(esp)"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "Landed in byte-match commit e77f50d1f; worktree loop17 S2 249/249 errors 0 L1 642 link buckets 0 (matched 3692/4178)."
+    }
+  },
+  {
+    "id": "ev_0450",
+    "subject": "0x5db9f4 相机坐标格式串全局",
+    "claim": "0x5db9f4 = char[21] \"Cam x=%f, y=%f, z=%f\"；唯一直接 push 引用 0x504970（CCBStage::ProcessTurn 0x5045b0 调 Combat::LogMessage 0x4dfd20 第4参）；IDB _globals 旧名 szFormat 因不匹配 a[A-Z] 且未入 globals.json 导致 CCBStage.cpp:6298 C2065 szFormat undeclared；全局注解名 g_szCamCoordFormat",
+    "evidence_refs": [
+      "original/PAL3.exe 0x5db9f4..0x5dba08 bytes 43616d20 783d2566 2c20793d 25662c20 7a3d2566 00",
+      "original/PAL3.exe 0x504970 push 0x5db9f4; call 0x4dfd20",
+      "asm/pal3/ida_structs.json _globals 0x5db9f4",
+      "data/annotations/globals.json:0x5db9f4"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "Batch5 applied: globals.json 0x005db9f4 g_szCamCoordFormat char[21] A, bytes Cam x=%f, y=%f, z=%f + xref 0x504970; generated globals.h/cpp emit extern; worktree loop PASS S2 249/249 errors0 L1 642 link0"
+    }
+  },
+  {
+    "id": "ev_0451",
+    "subject": "pal3_gbengine_final.exe PE/map + wine smoke verification",
+    "claim": "Final exe 2260992B sha256 f939d0edb...; link map + PE agree: local defs ??0gbChain1DNode@@QAE@XZ 0x480bc0 (ctor not imported), ??1gbChain1DNode@@UAE@XZ 0x480bd7 (export ord1), ??1gbLightObj@@UAE@XZ 0x552780 (export ord2); import IAT slots __imp_??1gbChain1DNode@@UAE@XZ 0x60e354 and __imp_??1gbLightObj@@UAE@XZ 0x60e54c (gbengine.dll ord132/143) with call sites 0x58934f/0x40b705. /FORCE kept both local definitions and import IAT slots; .text/.data byte-identical to mapcheck build (only .rdata export name differs). PE divergences vs original: final has 7 exports (original none) from /EXPORT drectve of locally-defined GBAPI methods, imports by ordinal vs original by name; not caused by /FORCE. Wine smoke in /home/peng/workspace/pal3_exe_smoke (final exe+6 original DLLs, isolated prefix, xvfb): timeout 30s RC124, unhandled page fault on write to 005D9D0F at EIP 00548EFA in ??0PtrArray@@QAE@XZ (0x548ef0) with bad this; loaded topo/ijl15/gbengine/binkw32; no game data assets (original PAL3.exe baseline timeout RC124 without crash). Not runnable yet; blocker missing assets + early PtrArray bad-this fault.",
+    "evidence_refs": [
+      "/home/peng/workspace/pal3_gbengine_final.exe",
+      "/home/peng/workspace/pal3_gbengine_final.map",
+      "/home/peng/workspace/pal3_gbengine_mapcheck.exe",
+      "/home/peng/workspace/pal3_exe_smoke/smoke.log",
+      "/home/peng/workspace/pal3_exe_smoke/loaddll.log",
+      "/home/peng/workspace/pal3_exe_smoke/orig_smoke.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "PE header via objdump -p; map via link /MAP; smoke under wine9/xvfb with isolated WINEPREFIX; artifacts under /home/peng/workspace (persistent)"
+    }
+  },
+  {
+    "id": "ev_0452",
+    "subject": "0x5db9d4 相机姿态格式串全局",
+    "claim": "0x5db9d4 = char[32] \"Cam yaw=%f, pitch=%f, roll=%f\"；唯一 push 引用 0x5049ad（CCBStage::ProcessTurn 0x5045b0 第二处 Combat::LogMessage 第4参）；apply 后 IDB _globals 旧名异常变为 szFormat 导致 CCBStage.cpp:6298 C2065；全局注解名 g_szCamYawPitchRollFormat",
+    "evidence_refs": [
+      "original/PAL3.exe 0x5db9d4..0x5db9f3 bytes 43616d20 7961773d 25662c20 70697463 683d2566 2c20726f 6c6c3d25 6600",
+      "original/PAL3.exe 0x5049ad push 0x5db9d4; call 0x4dfd20",
+      "asm/pal3/ida_structs.json _globals 0x5db9d4",
+      "data/annotations/globals.json:0x5db9d4"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "Landed in byte-match commit e77f50d1f; worktree loop17 S2 249/249 errors 0 L1 642 link buckets 0 (matched 3692/4178)."
+    }
+  },
+  {
+    "id": "ev_0453",
+    "subject": "NameSys::GetSys 0x43a770 misannotation startup crash",
+    "claim": "0x0043a770 is a __thiscall constructor (size 0x158/vtable0x56ac70, writes vptr0x56ac70 @0x43a7bc, calls UIWnd::UIWnd 0x445aa0 with ECX=this and ZeroInitSelf68 0x445ea0 with ECX=this+0x74), not static cdecl NameSys::GetSys; generated NameSys.cpp uses uninitialized UIWnd *v0 (ecx) and callers emit bare NameSys::GetSys(); at __initterm startup gbBinkVideo ctor calls it twice with uninitialized ECX -> UIWnd ctor -> PtrArray ctor at 0x548efa writes vptr0 to read-only .text this=0x5d9d0f, causing wine page fault",
+    "evidence_refs": [
+      "objdump original/PAL3.exe 0x43a770-0x43a7ed",
+      "asm/pal3/decomp/NameSys_GetSysvoid_0043a770.json:6",
+      "data/annotations/structs/NameSys.json:42-58",
+      "pal3/src/Misc/NameSys.cpp:7-25",
+      "/home/peng/workspace/pal3_exe_smoke/winedbg.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "Fixed in commit 77a421b70 on branch link-startup-smoke: NameSys.json 0x43a770 thiscall method InitUIWidget (implicit this, preserved NameSys.cpp unit) + functions.json ZeroInitSelf68 thiscall explicit this. Loop /home/peng/workspace/gbengine_optB_loop.log exit0: S2 249/249 errors0 L1 642 matched3692/4177 link buckets0. First wine PtrArray crash eliminated; next startup smoke blocker pre-existing PMF TODO is ev_0460."
+    }
+  },
+  {
+    "id": "ev_0454",
+    "subject": "0x5db9c8 相机 FOV 格式串全局",
+    "claim": "0x5db9c8 = char[12] \"Cam fov=%f\"；推到第三处 Combat::LogMessage 第4参（CCBStage::ProcessTurn 0x5049c2 附近 push 0x5db9c8）；当前 IDB _globals 名 szFormat（前两次语义重命名时旧名逐级下滑所致）；注解保留证据名 szFormat + char[12] 以中断重命名漂移并补声明",
+    "evidence_refs": [
+      "original/PAL3.exe 0x5db9c8..0x5db9d3 bytes 43616d20 666f763d 25660000",
+      "original/PAL3.exe push 0x5db9c8 in CCBStage::ProcessTurn (third LogMessage call)",
+      "asm/pal3/ida_structs.json _globals 0x5db9c8 name szFormat",
+      "data/annotations/globals.json:0x5db9c8"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "Landed in byte-match commit e77f50d1f; worktree loop17 S2 249/249 errors 0 L1 642 link buckets 0 (matched 3692/4178)."
+    }
+  },
+  {
+    "id": "ev_0455",
+    "subject": "PE export/import divergence gbengine (final exe / Task B audit)",
+    "claim": "final pal3_gbengine_final.exe has 7 extra exports from cl .drectve /EXPORT on locally-defined GBAPI(dllimport) methods: ??1gbChain1DNode@@UAE@XZ, ??1gbLightObj@@UAE@XZ, ?GetGfxManager@gbLightObj@@..., ?IsIdle@gbLightObj@@..., ?GetAABBox@gbLightObj@@..., ?GetBBox@gbOBBox@@..., ?RenderPost@gbCamera@@...; original PAL3.exe has no export table; final imports gbengine.dll 234 by ordinal vs original 249 by name; gbengine.def has 1019 contiguous ordered ordinals; LIB.EXE test: def with @N gives short-import typebits0 ordinal, without @N gives typebits4 name import; removal of @N preserving order should make name-import lib with same ordinals if DLL export order preserved. Original imports only two of 7 exported dtors by name; other 5 exported methods are not imported by original/final => eliminate via member-level GBAPI/per-TU non-dllimport macro; accept alternative keeps exports (LNK4049 warnings, PE divergence). Read-only audit; no code changes yet.",
+    "evidence_refs": [
+      "modules/gbengine/gbengine.def",
+      "include/gbengine/gbSceneGraph.h",
+      "include/gbengine/gbengine_types.h",
+      "include/gbengine/gbCamera.h",
+      "/home/peng/workspace/pal3_gbengine_final.exe"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "PE/import comparison and LIB.EXE test outputs in session 2026-12-20; /home/peng/workspace/gbengine_libtest/{t1.lib,t2.lib}; final exe map/list; original/PAL3.exe import table; no repo modifications"
+    }
+  },
+  {
+    "id": "ev_0456",
+    "subject": "readability pilot parameter naming",
+    "claim": "Config/PAL_GDB/Actor/Scene/RoleSystem 参数改名均由函数体/调用点语义支持（D级命名证据，不改偏移/类型）；Config 来自 sprintf/GetPrivateProfileStringA，PAL_GDB 来自 16B 条目表与 GDB_GetSkillNum，Actor 来自 sprintf(z%02d)+GetAnimDuration，Scene 来自 tile 宽高/GetTile，RoleSystem 来自 call site tileSize*(x+0.5)/(y+0.5)",
+    "evidence_refs": [
+      "asm/pal3/decomp/Config_FormatSectionPathchar_0042fdc0.json",
+      "asm/pal3/decomp/Config_ReadSectionAsIntchar_char_uint_uint_0042fde0.json",
+      "asm/pal3/decomp/PAL_GDB_FindItemByIDint_int_004e56e0.json",
+      "asm/pal3/decomp/PAL_GDB_GetItemPriceint_004e5710.json",
+      "asm/pal3/decomp/Actor_GetAnimDurationByIndexint_0050acf0.json",
+      "asm/pal3/decomp/Scene_IsTileInBoundsint_int_int_00420a10.json",
+      "asm/pal3/decomp/RoleSystem_IsInBoundsint_int_00418d90.json",
+      "pal3/src/GameBase/Config.cpp:18-35",
+      "pal3/src/Data/PAL_GDB.cpp:1097-1145",
+      "pal3/src/Role/RoleSystem.cpp:4890-4902"
+    ],
+    "authority": "D",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "pilot 参数/局部名可读性改善；证据等级 D（命名），不能用于偏移/类型修改；生成源码已 codegen 传播。"
+    }
+  },
+  {
+    "id": "ev_0457",
+    "subject": "Hex-Rays x87 single-precision float codegen (AddTextLabel/LogMessage)",
+    "claim": "Hex-Rays renders x87 single-precision expressions as double ((double) casts and 1.0 literals); MSVC6 emits m64 dc25/dc2d vs original m32 d825/d82d. A_level binary evidence: AddTextLabel 0x4dfe00 original d8 25/d8 2d; LogMessage 0x4dfd20 original d8 25/d8 2d; mini-test /tmp/wt9_test/fpf.c shows (float) casts + f suffix produce exact original fild/fadd/fidiv/fsubs sequence. Fix: emit_cpp _adapt_float_lvalue_assignments (explicit (float*) LHS) and stage5 _fix_float_literal_form (float-lvalue member path via _member_type_path, multi-line statement pre-pass).",
+    "evidence_refs": [
+      "data/annotations/structs/CCBStage.json",
+      "data/annotations/structs/Combat.json",
+      "pipeline/gen/stages/emit_cpp.py",
+      "pipeline/gen/stages/stage5_fixup.py",
+      "tests/test_emit_cpp_float_lvalue.py",
+      "asm/pal3/decomp/CCBStage_AddTextLabelint_int_004dfe00.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "Landed in byte-match commit e77f50d1f; worktree loop17 S2 249/249 errors 0 L1 642 link buckets 0 (matched 3692/4178)."
+    }
+  },
+  {
+    "id": "ev_0458",
+    "subject": "CCBSystem::ProcDefence LogMessage format string globals (7)",
+    "claim": "PE .data file offsets map to VA 0x5de920..0x5de990 (VA=0x580000+(fileoff-0x180000)); null-terminated strings: 0x5de920 char[26] 'Role%d x=%f, z=%f, rot=%f' (aRoleDXFZFRotF); 0x5de93c char[16] 'Effect Timer %f' (aEffectTimerF); 0x5de94c char[18] 'Effect objects %d' (aEffectObjectsD); 0x5de960 char[13] 'DeltaTime=%f' (aDeltatimeF); 0x5de970 char[12] 'TimeFund=%f' (aTimefundF); 0x5de97c char[19] 'Times of Combat=%d' (aTimesOfCombatD); 0x5de990 char[24] 'Thread=%d, StageTask=%d' (aThreadDStageta). All pushed by CCBSystem::ProcDefence 0x513430 -> Combat::LogMessage; adding globals annotations defines them.",
+    "evidence_refs": [
+      "data/annotations/globals.json",
+      "asm/pal3/decomp/CCBSystem_ProcDefencevoid_00513430.json",
+      "original/PAL3.exe"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "Landed in byte-match commit e77f50d1f; worktree loop17 S2 249/249 errors 0 L1 642 link buckets 0 (matched 3692/4178)."
+    }
+  },
+  {
+    "id": "ev_0459",
+    "subject": "g_szDisplayWidthKey 0x583998",
+    "claim": "0x00583998 .data bytes 'width\\0' (VA->file offset 0x183998); whole exe has one address xref, at PAL3::CheckSystemRequire call to Config::ReadSectionAsInt(&v9, aDisplay, <global>, &g_DrvInfo.width, 0x320); semantic name g_szDisplayWidthKey, type CHAR[] unchanged; resolves pilot loop szKey/param_2 mismatch",
+    "evidence_refs": [
+      "original/PAL3.exe raw bytes VA0x583998",
+      "asm/pal3/decomp/PAL3_CheckSystemRequireint_00406310.json Config::ReadSectionAsInt call",
+      "data/annotations/globals.json 0x00583998"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "A: PE .data raw read + single address literal xref + CheckSystemRequire decomp call; registered 2026-12-20 for readability pilot"
+    }
+  },
+  {
+    "id": "ev_0460",
+    "subject": "startup smoke next blocker: CCBStageRole ArraySort null callback (PMF TODO)",
+    "claim": "After NameSys startup fix, wine launch of /home/peng/workspace/pal3_exe_smoke/pal3_startup_fix.exe crashes (RC124, page fault read 0 at EIP0 via winedbg): frame chain _E50->__initterm? -> gbBinkVideo ctor -> CCBStageRole::CCBStageRole -> ArraySort(0x4382d0) call DWORD PTR [ebp+0x14] null. Generated pal3/src/Combat/CCBStageRole.cpp:226 emits 0 /* TODO: _PmfToInt(&CCBStage::ClearRoleState) */ while original decomp asm/pal3/decomp/CCBStageRole_CCBStageRolevoid_00522030.json has (int)CCBStage::ClearRoleState; 236 TODO: _PmfToInt placeholders in tree. Pre-existing codegen PMF lowering gap, independent of NameSys fix.",
+    "evidence_refs": [
+      "/home/peng/workspace/pal3_exe_smoke/startup_smoke.log",
+      "/home/peng/workspace/pal3_exe_smoke/winedbg_startup_fix.log",
+      "/home/peng/workspace/pal3_startup_fix.map",
+      "/home/peng/workspace/pal3_wt_link_gbengine/pal3/src/Combat/CCBStageRole.cpp:226",
+      "/home/peng/workspace/pal3_wt_link_gbengine/asm/pal3/decomp/CCBStageRole_CCBStageRolevoid_00522030.json"
+    ],
+    "authority": "A",
     "status": "open",
     "created": "2026-12-20",
     "resolved": null
+  },
+  {
+    "id": "ev_0461",
+    "subject": "strict gbengine import lib removes /FORCE LNK2005",
+    "claim": "Strict LINK without /FORCE: stock gbengine.lib with 249 main-base objs gives LNK2005 for ??1gbLightObj@@UAE@XZ and ??1gbChain1DNode@@UAE@XZ + LNK4006 + fatal LNK1169 (rc145, log /tmp/loss_link_strict_test/full249_stock_strict.log). Root cause: short-import member exposes both plain thunk and __imp_; pulling __imp_ drags in the thunk. pipeline/gbengine_strict_lib.py generates build/gbengine/gbengine_strict.lib from tracked modules/gbengine/gbengine.def via bundled LIB.EXE, removes plain symbols from both linker indexes and sets TypeInfo=IMPORT_DATA (only __imp_) for ??0/??1gbChain1DNode and ??1gbLightObj. With that lib, strict LINK of 249 objs rc0, 0 errors, only 2 LNK4049 warnings (log full249_strict.log). Map/disasm confirm local dtor definitions preserved at 0x5587a7/0x558880, IAT slots __imp_ at 0x60f2d8/0x60f394, IAT call sites 0x552fb5 (call *0x60f2d8) and 0x5def0c (call *0x60f394), plus direct local call 0x5587ea; original PAL3.exe local dtors 0x423880/0x4b70b0 and imports ordinals 142/131 verified by objdump/readobj. pipeline/link_probe.py no longer has /FORCE:MULTIPLE; hard_errors rejects LNK2005/LNK1169/nonempty lib_overrides and refuses rebaseline. Targeted tests tests/test_link_probe.py tests/test_link_probe_lib.py tests/test_gbengine_strict_lib.py: 19 passed.",
+    "evidence_refs": [
+      "modules/gbengine/gbengine.def",
+      "pipeline/gbengine_strict_lib.py",
+      "pipeline/link_probe.py",
+      "tests/test_link_probe.py",
+      "tests/test_gbengine_strict_lib.py",
+      "/tmp/loss_link_strict_test/full249_stock_strict.log",
+      "/tmp/loss_link_strict_test/full249_strict.log",
+      "/tmp/loss_link_strict_test/full249_strict.map",
+      "/tmp/loss_link_strict_test/full249_disasm.txt",
+      "/tmp/loss_link_strict_test/lp_runlink.log",
+      "original/PAL3.exe objdump 0x423880/0x4b70b0; llvm-readobj --coff-imports"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "Main repo authoritative loop after merge 91c880bb8: S2 249/249, errors 0, L1 643 (match 3692/4177), link buckets all 0; apply 63.9s/export 298.5s/codegen 630.0s/probe 448.4s/match 105.2s; log /home/peng/workspace/main_loop_after_loss_link.log. Direct pipeline/link_probe.py --check exit 0: linker errors {}, unresolved 0, duplicates 0, lib_overrides 0 (no /FORCE:MULTIPLE). This strict import-lib fix supersedes the temporary /FORCE workaround recorded in ev_0440/ev_0446; local dtor definitions and __imp_ IAT remain."
+    }
   }
 ]
