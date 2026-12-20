@@ -115,8 +115,12 @@ public:
     //   =GBAPI(dllimport, PAL3调用点发射call ds:__imp_X匹配二进制IAT间接形);
     //   PAL3侧成员(UIPostUpdate——非导入+直接call实证@0x41EB80)=普通声明(PAL3定义不缺,
     //   DLL构建零导出义务)。类级GBAPI对此族错误(第127轮F70判例: dllimport类声明下
-    //   PAL3侧定义=C2491)。未在IAT的SetLoopNum/SetVolume/ctor/dtor/operator=:
+    //   PAL3侧定义=C2491)。未在IAT的SetLoopNum/SetVolume/operator=:
     //   保持普通(PAL3侧实现或未用, 逐个定谳排队)。 
+    //   [2026-12-20 A级补充] ctor/dtor 确在 IAT: ??0gbSound2DNode IAT=0x56a2fc (原版
+    //   call dword ptr [0x56a2fc] @0x41ed79/0x41edc7/0x53e0b5), ??1gbSound2DNode IAT=0x56a4d4
+    //   (call dword ptr [0x56a4d4] @0x53e0fd/0x53e202/0x53e8d1); emit GBAPI so PAL3 call
+    //   sites use call ds:__imp_X (A-level import table + call-site evidence).
     void UIPostUpdate(); // PAL3侧实现@0x41EB80(非导入, 直接call实证)
     gbSoundData* soundData;   // +0x00
     void* sampleHandle;       // +0x04 (HSAMPLE)
@@ -125,8 +129,8 @@ public:
 
     static gbAudioManager* pAudioMgr;
 
-    gbSound2DNode();
-    ~gbSound2DNode();
+    GBAPI gbSound2DNode();
+    GBAPI ~gbSound2DNode();
     gbSound2DNode& operator=(const gbSound2DNode& other);
 
     GBAPI int LoadFromFile(char* filename);

@@ -328,7 +328,10 @@ public:
     virtual void Update(float deltaTime) = 0;
     virtual void Draw(void) = 0;
 
-    void Render(gbCamera* camera);
+    // [2026-12-20 A-level] PAL3.exe imports ?Render@gbDropGroup@@QAEXPAVgbCamera@@@Z at
+    // IAT 0x56a228; original PAL3::Render 0x405c00 does mov ebx,[0x56a228] and call ebx
+    // at 0x405e96/0x405ebc. GBAPI emits call ds:__imp_?Render@gbDropGroup to match IAT.
+    GBAPI void Render(gbCamera* camera);
     gbDropGroup& operator=(const gbDropGroup& other);
 
 private:
