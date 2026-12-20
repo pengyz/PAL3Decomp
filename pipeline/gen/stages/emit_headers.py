@@ -5767,6 +5767,9 @@ def generate_globals():
             # G1 分区：category 字段随注解流入（发射分区用；globals.cpp 不消费）
             if _ann_entry.get('category'):
                 _ginfo['category'] = _ann_entry['category']
+            # [ev_0438] 导入数据全局：声明侧发 dllimport extern，定义侧跳过本地定义
+            if _ann_entry.get('imported_dll'):
+                _ginfo['imported_dll'] = True
             # 墓碑原类型传导（复活型解析源——W3 类型源律）
             if _ann_entry.get('orig_type'):
                 _ginfo['orig_type'] = _ann_entry['orig_type']
@@ -5972,6 +5975,13 @@ def generate_globals():
         # Also avoids VC6-incompatible types like LSTATUS, __noreturn in these decls.
         # (Mangled/non-C-identifier names are already filtered at export layer.)
         if '__stdcall' in typ and '*)' in typ:
+            continue
+
+        # [ev_0438] gbengine.dll 导入数据全局（如 g_pVFileSys）：源级 dllimport，
+        # 调用点须经 IAT 间接访问（8B 0D <abs> / 89 01），不是本地定义+直接寻址。
+        if g.get('imported_dll') and '*' in typ:
+            h_lines.append('extern __declspec(dllimport) %s %s; // %s'
+                           % (typ, name, addr_str))
             continue
 
         base_typ = extract_base_type(typ)
@@ -6475,6 +6485,9 @@ def generate_globals_cpp():
     # [#357] 全局≡成员视图：地址落 owner 范围且偏移命中成员 ⇒ 存储归成员，不建独立对象
     def _should_skip_global(addr, name, typ, ann_info):
         _a = addr if isinstance(addr, int) else int(str(addr), 16)
+        # [ev_0438] 导入数据全局无本地存储：由 dllimport extern 声明，IAT 符号由链接器提供
+        if ann_info.get('imported_dll'):
+            return True
         # [#689] 注解显式非 skip ⇒ 必发定义（合成退役后注解即唯一来源）
         if ann_info.get('type') not in (None, 'skip', 'exclude'):
             return False
