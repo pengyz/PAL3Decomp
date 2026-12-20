@@ -7763,9 +7763,13 @@
       "/home/peng/workspace/pal3_wt_link_gbengine/asm/pal3/decomp/CCBStageRole_CCBStageRolevoid_00522030.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-20",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "Superseded by PMF free-helper fix + strict-link startup smoke: COMMITS f0e07a376/dd5d6b4d7; TODO_PMF=0; wine starts same disc prompt as original (screenshot startup_after_pmf.png vs orig_startup.png); old attribution &CCBStage::ClearRoleState replaced by behavior-evidenced free helper ZeroRecord48."
+    }
   },
   {
     "id": "ev_0461",
@@ -7791,6 +7795,72 @@
       "date": "2026-12-20",
       "verdict": "resolved",
       "note": "Main repo authoritative loop after merge 91c880bb8: S2 249/249, errors 0, L1 643 (match 3692/4177), link buckets all 0; apply 63.9s/export 298.5s/codegen 630.0s/probe 448.4s/match 105.2s; log /home/peng/workspace/main_loop_after_loss_link.log. Direct pipeline/link_probe.py --check exit 0: linker errors {}, unresolved 0, duplicates 0, lib_overrides 0 (no /FORCE:MULTIPLE). This strict import-lib fix supersedes the temporary /FORCE workaround recorded in ev_0440/ev_0446; local dtor definitions and __imp_ IAT remain."
+    }
+  },
+  {
+    "id": "ev_0462",
+    "subject": "PMF zero placeholders removed; strict-link exe reaches original disc prompt",
+    "claim": "Generated PMF TODO placeholders are 0 after free-helper migration (0x5220e0 ZeroRecord48 / 0x408930 InitSentinelRecord12 / 0x486ce0 ClearThenInitSentinelRecord12), MI low4 callback targets and per-site PassCmd characterization; strict link has no /FORCE and wine startup dialog matches original (Disc4 prompt) instead of null-call crash.",
+    "evidence_refs": [
+      "commit f0e07a376",
+      "commit dd5d6b4d7",
+      "docs/audit/2026-12-20-pmf-todo-audit.md",
+      "data/status/pmf_todo_audit.json",
+      "pal3/src/free_functions.cpp:11770",
+      "tests/test_pmf_stage_a.py",
+      "/home/peng/workspace/main_loop_after_pmf.log",
+      "/home/peng/workspace/pal3_exe_smoke/startup_after_pmf.png",
+      "/home/peng/workspace/pal3_exe_smoke/orig_startup.png"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "loop S2 249/249 errors0 L1 643; TODO_PMF=0; _ftol(0.0)=0; strict LINK 249 objs errors{} unresolved0 duplicates0 lib_overrides0; smoke window 232x82 same as original."
+    }
+  },
+  {
+    "id": "ev_0463",
+    "subject": "stage5 removed _ftol(0.0) and hardcoded null SetWindowsHookExA",
+    "claim": "include _ftol(void) declaration and stage5 no longer inject _ftol(0.0) (8 x87 ST0 consumers restored); hook call uses original callback (HOOKPROC)0x005417C0 instead of hardcoded 0.",
+    "evidence_refs": [
+      "commit f56dab997",
+      "commit 0678d2ae7",
+      "include/pal3/ida_defs.h",
+      "pipeline/gen/stages/stage5_fixup.py",
+      "tests/test_590_batch.py",
+      "tests/test_618_free_artifacts.py",
+      "pal3/src/free_functions.cpp:11770"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "for(fhook_startup) A-level: original 0x553514 reads ST0 no stack arg; original hook callback 0x005417C0."
+    }
+  },
+  {
+    "id": "ev_0464",
+    "subject": "stage3 unresolved-vtable synthetic stubs removed; fail-closed",
+    "claim": "stage3 no longer emits pal3_vtbl_unk_* no-op/return-0 stubs; offset-0 vfptr calls are preserved and folded, unresolved named/nonzero/signature-unknown calls raise UnresolvedVtableCallError; #587/#599 still present until separately audited.",
+    "evidence_refs": [
+      "commit 9b5847334",
+      "commit 28e6fa8dc",
+      "docs/audit/2026-12-20-codegen-degradation-audit.md",
+      "tests/test_vtbl_stub_dedup.py",
+      "tests/test_vtable_call_transform.py"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "current generated pal3_vtbl_unk_=0; targeted 39 passed; note legacy test test_form3_existing_tail_000_fold_is_preserved is stale (pre-existing) and unrelated to this commit."
     }
   }
 ]

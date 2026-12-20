@@ -277,3 +277,12 @@
 - phantom globals 被过滤 69 条（合法过滤）；
 - `vtable_transform_failures.md` 累计 1618 行 / 1481 唯一站点（历史累计，不是当轮）；
 - `compiler_init_` 函数/声明/调用 8 处（真实函数体，命名债务另记）。
+
+---
+
+## 修复后验证（2026-12-20 深夜；ev_0464）
+
+- 第一刀 `9b5847334`（merge `28e6fa8dc`）：stage3 不再生成 `pal3_vtbl_unk_*` / `pal3_vtbl_unk_va` 空桩或变参空桩；offset-0 可证 vfptr 调用保留并折叠为 `*(void **)(X)`，命名链/非零槽/无签名等无法安全保留时 raise `UnresolvedVtableCallError`。`tests/test_vtbl_stub_dedup.py` 等定向测试 39 passed。
+- 主库权威 loop（PMF+stage5 全部合入后 `f0e07a376`）：S2 249/249、errors 0、L1 643、link buckets 0；生成源 `pal3_vtbl_unk_` 计数 0。
+- **仍未清**：#587/#599 `_emit_virtual_stubs.cpp`（当前空 TU，但代码仍会按旧 `link_census.unresolved`/旧 N33 JSON 召回空体）；nullsub/phatom/template/forced globals 代码路径仍 armed（当前计数 0）；`vtable_transform_failures.md` 为累计历史，不能当本轮失败数。
+- 测试注记：`tests/test_vtable_call_transform.py::test_form3_existing_tail_000_fold_is_preserved` 是 **pre-existing stale test**（其期望是 2026-11-11 已退役的 `_tail_000` fold；实际输出 `((char *)obj)`），与 9b5847334 无关，待在独立 cleanup 中改为当前行为；不得把该失败当作本次回归。

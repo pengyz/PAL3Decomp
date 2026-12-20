@@ -114,3 +114,10 @@ PY
 - 本审计未执行二进制反汇编逐点核对（除已引用的规则/生成源），P0/P1 数量是当前快照静态计数；生成源会在修复后变化。
 - `stage5_fixup.py` 的规则按顺序运行且有重入/幂等依赖；修复一条规则可能改变后续规则输入。必须用阶段 5 规则级测试验证。
 - 未审计 stage3_cleanup 的 vtable 空 stub、emit_cpp 的 N33/#587、phantom/nullsub/forced globals；它们由 `loss-codegen-auditor` 单独负责，两份报告汇总后再评估总降级面。
+
+## 7. 修复后验证（2026-12-20 深夜；ev_0463）
+
+- `loss-stage5` 修复提交 `f56dab997`（merge `0678d2ae7`）：`include/pal3/ida_defs.h` 改为 `long __cdecl _ftol(void)`；stage5 删除 `_ftol(0.0)` 注入；`SetWindowsHookExA(13, ...)` 恢复 `(HOOKPROC)0x005417C0`，不再写 0。
+- 测试：`tests/test_590_batch.py`、新增 `tests/test_618_free_artifacts.py` 等 19 passed；主库 merge 后权威 loop（含 PMF 修复后 `f0e07a376`）：S2 249/249、errors 0、L1 643。
+- 生成源快照验证：`_ftol(0.0)` 0 处、`_ftol()` 8 处；`pal3/src/free_functions.cpp:11770` 为 `SetWindowsHookExA(13, (HOOKPROC)0x005417C0, hInstance, 0)`。
+- **仍未修**：`_fix_618_free_artifacts` 的变参函数指针化/hardcoded `_auto_4221d0`（5 个调用，7 处变参站点）、`#618` 其它硬编码地址；`_fix_637_jumpout_return`（1处补 return0）、`_fix_590_batch` 其余风险；`_fix_572`/`_fix_531`/`_fix_546` 等需逐类审计。它们仍按本报告 P0/P1/P2 清单跟踪，不得宣称全部清零。

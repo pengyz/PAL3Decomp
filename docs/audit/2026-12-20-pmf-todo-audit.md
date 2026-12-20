@@ -617,3 +617,14 @@ python3 tools/audit_pmf_todo.py \
 - **semantic_flag**：`initializer_name_suspect`（体行为是记录初始化/重置，名字语义不符）；`name_suffix_suspect`（`_Func` 尾缀，命名铁律下待复查）。
 - **vtable_slot_hits=[]**：全部 113 地址在已标注 vtable 中无命中；不代表未来所有 PMF 目标都非虚。
 - **binary refs**：统计的是 `.text` 中绝对地址 imm32 引用，不包含 `E8` 直接调用（本批 0 个直接调用）；`push_imm` 等分类来自 `prev_opcode`。
+
+---
+
+## 修复后验证（2026-12-20 深夜；ev_0462）
+
+- `loss-pmf` 阶段 A（`f368cb97b`）+ 阶段 B（`3e0e8de78`）+ 四 Effect 括号形/低4位 cast（`dd5d6b4d7`，merge `f0e07a376`）已合入主库；`tests/test_pmf_stage_a.py` 等定向测试已扩到 28 条。
+- 主库权威 loop（`/home/peng/workspace/main_loop_after_pmf.log`）：**S2 249/249、errors 0、L1 643、link buckets 0**。
+- 生成源核验：`0 /* TODO: _PmfToInt(...) */` = **0**；`_ftol(0.0)` = **0**；`_ftol()` = 8；`SetWindowsHookExA(13, (HOOKPROC)0x005417C0, ...)`；`CEffGrid.cpp:770` 已为 `_PmfToInt(&CEffGrid::ProcCommonTask)`。
+- 严格链接（无 `/FORCE`）：249 objs 链接 **errors{} / unresolved 0 / duplicates 0 / lib_overrides 0**；产出 `/home/peng/workspace/pal3_exe_smoke/pal3_after_pmf.exe`（1,638,400 B）。
+- 启动差分 smoke：wine 运行新 exe 不再空指针崩溃，3–8 秒内显示与原版 `PAL3_orig.exe` **完全相同的 232×82 对话框**“Please Insert Disc4 to Driver I:”（`startup_after_pmf.png` 与 `orig_startup.png` sha256 相同），说明 PMF 启动前后事故链已越过；后续阻塞是缺原版光盘数据，不是 PMF。
+- 注意：本报告结论“三个目标归属不成立”仍有效；修复采用行为证据的 free-helper 命名，不恢复旧的 `CCBStage::ClearRoleState`/`exception::exception`/`RenderTarget::Init` 归属。旧 `ev_0460` 已按新证据 resolve。
