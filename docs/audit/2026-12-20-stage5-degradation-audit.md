@@ -158,3 +158,9 @@ PY
 - 在 `54f6dba68`（jumpout 假入口 + Scene 签名 + stage5 reg 修复合并后）用 249 S2 objs 重新严格 LINK（无 `/FORCE`）：rc0，`errors {}`、unresolved0、duplicates0、lib_overrides0；仅2条既有 LNK4049（`gbCamera::RenderPost`、`gbOBBox::GetBBox`）；exe `pal3_after_scene.exe` 2,269,184 B。
 - wine/xvfb smoke：`startup_after_scene.png`（sha256 `0d3b8b0e830f7e00966ca637265bd114bd998cdf44a1ea94e22cdc2f0c97e2f3`）显示原版 Disc4 对话框；日志仅 X connection killed。仍未点击确认/未验证 hook 或后续界面。
 - 生成源剩余降级扫描：C4716 JUMPOUT return0=0、TODO _PmfToInt=0、_ftol(0.0)=0、hook VA硬编码=0；仅剩 `0x005359B0`、`0x00541490` 两个 cdecl varargs 函数指针调用。0x535600/0x535650/0x5359b0 的 UISceneFrm 归属被 vptr/字段矛盾证伪并已回退（真实类待证）；0x541490 是 jmp UIQuadManager::Destroy 的 alias，待处理。
+
+## 12. 0x00541490 jmp thunk alias 修复（2026-12-21；ev_0471）
+
+- `0x00541490` 是 `e9 2b 01 00 00` → `0x005415c0` UIQuadManager::Destroy 的 5 字节 jmp thunk；`0x00541630 InitUIQuadManagerSingleton` 原为 `mov ecx,0x1894d90; jmp 0x541490`。旧 external_exclusions 按 crt_sub_00541490/compiler_thunk 排除，生成 `(*(void (__cdecl *)(...))0x00541490)(&stru_1894D90, v0)`（丢 this/ABI 错）。
+- 修复：`functions.json` 申明 `j_UIQuadManager_Destroy`（thiscall void(UIQuadManager *this)）；external_exclusions 改 decompile/A；生成 wrapper `j_UIQuadManager_Destroy(UIQuadManager *_this){ _this->UIQuadManager::Destroy(); }`，atexit wrapper 调用符号。
+- 隔离 loss-alias loop1（`pipeline/_logs/loss_alias_loop1.log`）S2 249/249 errors0 L1 644；新增回归测试 `tests/test_ui_quad_destroy_alias.py`。分支提交 960cc8e69，主库 merge 09ed92e92；主库权威 loop（`/home/peng/workspace/main_loop_after_alias.log`）S2 249/249 errors0 L1 644（apply60.4/export281.9/codegen593.9/probe425.4/match95.8s）。生成源剩余 varargs 仅 `0x005359B0`（真实类未识别）。
