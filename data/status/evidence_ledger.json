@@ -7182,9 +7182,13 @@
       "asm/pal3/decomp/TextureLibDataBase_GetTextureInfoByIndexint_00540a20.json"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-20",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "commit a6900ccfd; TextureLibDataBase::GetTextureInfoByIndex return void; loop11 /tmp/byte_match_loop11.log S2 249/249 errors0 L1 634->635 matched3692/4178 link0; unit became L1 (disappeared from s4 partials)"
+    }
   },
   {
     "id": "ev_0435",
@@ -7197,9 +7201,13 @@
       "/tmp/tc_test/tldbD.cpp"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-20",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "commit a6900ccfd; emit_cpp float lvar assignment (double)->(float) adaptation + lvars v7/v8/v9 float; tldbD bytes 253B match modulo reloc; loop11 L1 635; tests/test_emit_cpp_lvar_float_assign.py 2 passed"
+    }
   },
   {
     "id": "ev_0436",
@@ -7215,5 +7223,25 @@
     "status": "open",
     "created": "2026-12-20",
     "resolved": null
+  },
+  {
+    "id": "ev_0437",
+    "subject": "gbVec3D default constructor closure IAT import",
+    "claim": "gbVec3D::`default constructor closure' is GBENGINE.DLL import ??_FgbVec3D@@QAEXXZ; IAT slot 0x56a56c holds RVA 0x17ecc8 (IMAGE_IMPORT_BY_NAME hint 0x123); Actor::SortAnimData 0x0041f30d loads [0x56a56c] as ArraySort 4th arg via mov eax,ds:0x56a56c; push eax. Generated code must preserve ArraySort/direct closure call with IAT expression/helper instead of deleting the line.",
+    "evidence_refs": [
+      "original/PAL3.exe:0x41f30d",
+      "asm/pal3/decomp/Actor_SortAnimDataint_0041f2d0.json",
+      "include/pal3/ida_defs.h:246",
+      "include/pal3/ida_defs.h:302",
+      "pipeline/gen/stages/stage3_cleanup.py:468"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "PE import table objdump -p 0x56a56c=0x17ecc8 ??_FgbVec3D@@QAEXXZ; IDB name/type; gbengine.lib exports symbol; VC6 inline tests /tmp/crt_test/closure7.cpp emit exact mov ecx,p; ff 15 6c a5 56 00"
+    }
   }
 ]

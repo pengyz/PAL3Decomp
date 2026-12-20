@@ -21,9 +21,9 @@
   "symbols": 4178,
   "matched": 3692,
   "unmatched": 760,
-  "match_L1": 634,
+  "match_L1": 635,
   "match_L1_semantic": 28,
-  "partial": 2807,
+  "partial": 2806,
   "oob": 1,
   "compile_skip": 2,
   "oob_text_end": 0,
@@ -34,12 +34,12 @@
   "reloc_mismatch": 0,
   "reloc_unresolved": 32733,
   "rsite_total": 40083,
-  "rsite_unaligned": 38831,
-  "l1_bytes": 25274,
-  "l1_hidden_reloc_bytes": 3535,
-  "l1_reloc_covered_bytes": 5008,
+  "rsite_unaligned": 38825,
+  "l1_bytes": 25527,
+  "l1_hidden_reloc_bytes": 3554,
+  "l1_reloc_covered_bytes": 5032,
   "rsite_ok": 366,
-  "rsite_class_ok": 808,
+  "rsite_class_ok": 814,
   "rsite_unresolved": 45,
   "rsite_unresolved_samples": [
    {
@@ -17733,11 +17733,11 @@
   },
   {
    "file": "pal3/src/Misc/TextureLibDataBase.cpp",
-   "symbol": "?GetTextureInfoByIndex@TextureLibDataBase@@SAPAV_Texture_Info@@HHHHPAIPAUgbTextureArray@@PAV2@@Z",
-   "name": "TextureLibDataBase::GetTextureInfoByIndex(int,int,int,int,uint *,gbTextureArray *,gbTextureArray *)",
+   "symbol": "?GetTextureInfoByIndex@TextureLibDataBase@@SAXHHHHPAIPAUgbTextureArray@@PAV_Texture_Info@@@Z",
+   "name": "TextureLibDataBase::GetTextureInfoByIndex(int,int,int,int,uint *,gbTextureArray *,_Texture_Info *)",
    "va": "0x00540a20",
-   "status": "partial",
-   "match_pct": 97.6,
+   "status": "match_L1",
+   "match_pct": 100.0,
    "size": 253
   },
   {
@@ -34001,6 +34001,11 @@
    "TextureLibBase::~TextureLibBase(void)",
    5502192,
    7
+  ],
+  [
+   "TextureLibDataBase::GetTextureInfoByIndex(int,int,int,int,uint *,gbTextureArray *,_Texture_Info *)",
+   5507616,
+   253
   ],
   [
    "TextureLibDataBase::_TextureLib_Data(void)",

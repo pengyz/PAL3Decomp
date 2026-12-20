@@ -151,7 +151,7 @@ exe .text: base 0x400000 rva 0x1000 captured 1478656 bytes
   [148] pal3/src/Misc/SwordUI.cpp                     funcs= 16 matched=  9 L1= 1 partial= 8
   [149] pal3/src/Misc/TaskBookUI.cpp                  funcs= 37 matched= 17 L1= 3 partial=14
   [150] pal3/src/Misc/TextureLibBase.cpp              funcs=  4 matched=  3 L1= 2 partial= 1
-  [151] pal3/src/Misc/TextureLibDataBase.cpp          funcs= 12 matched= 11 L1= 1 partial=10
+  [151] pal3/src/Misc/TextureLibDataBase.cpp          funcs= 12 matched= 11 L1= 2 partial= 9
   [152] pal3/src/Misc/TxtFile.cpp                     funcs=  2 matched=  1 L1= 1 partial= 0
   [153] pal3/src/Misc/UI3DCtrl.cpp                    funcs= 18 matched= 14 L1= 4 partial=10
   [154] pal3/src/Misc/UI3DModelNode.cpp               funcs= 11 matched=  9 L1= 2 partial= 7
@@ -250,14 +250,14 @@ exe .text: base 0x400000 rva 0x1000 captured 1478656 bytes
   [247] pal3/src/_virtual_stubs.cpp                   funcs=  0 matched=  0 L1= 0 partial= 0
   [248] pal3/src/free_functions.cpp                   funcs=249 matched=  1 L1= 0 partial= 1
   [249] pal3/src/globals.cpp                          funcs= 19 matched=  6 L1= 6 partial= 0
-matched 3692/4178 symbols | L1 634 | partial 2807 | oob 1 (text_end 0 / file_end 1) | unmatched 760 | compile-skip 2 | unresolved-synth 250
-L1 rate over matched: 634/3441 = 18.4%
-[metric] L1 字节 25274 | 重定位覆盖字节 5008 (19.8%) | 被跳过且双侧不同的隐藏差异字节 3535 (14.0% 的 L1 字节 / 70.6% 的重定位字节)
+matched 3692/4178 symbols | L1 635 | partial 2806 | oob 1 (text_end 0 / file_end 1) | unmatched 760 | compile-skip 2 | unresolved-synth 250
+L1 rate over matched: 635/3441 = 18.5%
+[metric] L1 字节 25527 | 重定位覆盖字节 5032 (19.7%) | 被跳过且双侧不同的隐藏差异字节 3554 (13.9% 的 L1 字节 / 70.6% 的重定位字节)
 [metric] 重定位站点值核对：total=40083 ok=7350 mismatch=0 unresolved=32733
-[metric] 重定位目标核对（符号法）：total=40083 ok=366 mismatch=0 unresolved=45 unaligned=38831
-[#772] match_objs LRU 删除 720ea3d042bb1d4e
-[#772] match objs kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/a4363b2b4d74ed72/manifest.json (247 units)
-L1 rate over matched: 634/3441 = 18.4%
+[metric] 重定位目标核对（符号法）：total=40083 ok=366 mismatch=0 unresolved=45 unaligned=38825
+[#772] match_objs LRU 删除 089f5e0e7fb9f12c
+[#772] match objs kept -> /home/peng/workspace/PAL3Decomp/data/status/match_objs/2b65457d3e8355da/manifest.json (247 units)
+L1 rate over matched: 635/3441 = 18.5%
 carrier inventory: expected=204 paired=175 unpaired=29
 carrier suspect L1 (deleting 无槽证据——标准形 P0-1 静态锚定缺失): 9
   suspect: ??_GEffCallBackNode@@UAEPAXI@Z EffCallBackNode::`scalar deleting de @0x004c34b0
@@ -282,12 +282,12 @@ carrier suspect L1 (deleting 无槽证据——标准形 P0-1 静态锚定缺失
   carrier unpaired: ??_GPalScriptFadeInTimer@@UAEPAXI@Z
 report -> /home/peng/workspace/PAL3Decomp/data/status/s4_baseline.json
 registry -> /home/peng/workspace/PAL3Decomp/data/status/pal3_registry.jsonl
-diff detail -> /home/peng/workspace/PAL3Decomp/data/status/s4_diff_detail.json (2801 partial rows in 230 units)
-[LayoutDiff] layout=72 array=8 stack=182 const=806 non_layout=1733 (items=2801)
+diff detail -> /home/peng/workspace/PAL3Decomp/data/status/s4_diff_detail.json (2800 partial rows in 230 units)
+[LayoutDiff] layout=72 array=8 stack=182 const=806 non_layout=1732 (items=2800)
 [AsmDiff] unit=pal3/src/Misc/PtrArray.cpp same=0 reloc_only=1 diff=23 missing=3
 [AsmDiff] 口径：V5 指令序列（含 reloc 归一），来源 /tmp/asmgen/PtrArray.asm；与 L1 同批次才可比
 
-[L1 ratchet] previous 634 -> current 634
-[L1 ratchet] semantic: previous 28 -> current 28 (L1+sem: 662 -> 662)
+[L1 ratchet] previous 634 -> current 635
+[L1 ratchet] semantic: previous 28 -> current 28 (L1+sem: 662 -> 663)
 [L1 ratchet] population: previous matched=3692/4178 -> current matched=3692/4178
 [L1 ratchet] coverage: previous carrier.paired=175 -> current 175
