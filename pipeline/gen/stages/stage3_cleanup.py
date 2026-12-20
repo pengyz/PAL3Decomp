@@ -436,6 +436,48 @@ _BACKTICK_PATTERNS = (
 )
 
 
+# Compiler-generated backtick symbols that have a legal, byte-equivalent C
+# expression.  IDA renders ??_F... import symbols as `Cls::`default
+# constructor closure'`.  gbVec3D's closure is imported from GBENGINE.DLL;
+# the original binary loads its IAT slot with `mov eax,ds:0x56a56c` and
+# passes/calls that pointer (Actor::SortAnimData 0x0041f30d evidence).
+# Replacing the symbol before the line-based remover keeps the enclosing
+# ArraySort/call statement instead of deleting it.  The macro expands to
+# `(int)(*(void (__thiscall **)(void *))0x56a56c)`; VC6 emits the original
+# `mov eax,0x56a56c` instruction (verified with tools/wine_cl.sh).
+_BACKTICK_SYMBOL_REPLACEMENTS = {
+    "gbVec3D::`default constructor closure'": "PAL3_GBVEC3D_DEFAULT_CTOR_CLOSURE",
+}
+
+
+def _replace_backtick_symbols(code):
+    """Replace known compiler-generated backtick symbols with C expressions."""
+    for sym, repl in _BACKTICK_SYMBOL_REPLACEMENTS.items():
+        if sym in code:
+            code = code.replace(sym, repl)
+    return code
+
+
+_GBVEC3D_CLOSURE_DIRECT_CALL_RE = re.compile(
+    r'\(\(\s*void\s*\(__thiscall\s*\*\)\s*\([^()]*\)\s*\)\s*'
+    + re.escape("gbVec3D::`default constructor closure'")
+    + r'\)\s*\(([^()]*)\)'
+)
+
+
+def _fix_gbvec3d_closure_calls(code):
+    """Rewrite direct thiscall closure calls before __thiscall is stripped.
+
+    VC6 ignores __thiscall on function-pointer types (C4234), so the generic
+    cast form would push the argument on the stack; the header helper emits
+    the original `mov ecx, arg; call dword ptr [0x56a56c]` instead.
+    """
+    return _GBVEC3D_CLOSURE_DIRECT_CALL_RE.sub(
+        lambda m: 'pal3_gbVec3D_default_ctor_closure_call(%s)' % m.group(1).strip(),
+        code,
+    )
+
+
 def _remove_backtick_calls(code):
     """Remove backtick compiler calls (multi-line skip)."""
     lines = code.split('\n')
@@ -1996,6 +2038,7 @@ def run(code, ctx):
     # [CRT 2026-12-20] SEH fs:[0] and C++ throw lowering (see helpers above).
     code = fix_nt_current_teb(code)
     code = fix_crt_exception_patterns(code)
+    code = _fix_gbvec3d_closure_calls(code)
 
     # --- Simple text substitutions (no structural analysis needed) ---
 
@@ -2295,7 +2338,9 @@ def run(code, ctx):
         code
     )
 
-    # Backtick removal
+    # Backtick removal: resolve known compiler-generated symbols first so
+    # legitimate calls (e.g. ArraySort with gbVec3D closure) survive.
+    code = _replace_backtick_symbols(code)
     code = _remove_backtick_calls(code)
 
     # Comment out __asm lines with IDA-style operands (MSVC doesn't support [esp+XXh+var] syntax)
