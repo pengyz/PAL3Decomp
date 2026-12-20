@@ -7994,5 +7994,23 @@
       "verdict": "resolved",
       "note": "loss-alias branch verification: git diff of functions.json/external_exclusions + generated free_functions.cpp:11607,11689; loop1 baseline assertions satisfied"
     }
+  },
+  {
+    "id": "ev_0472",
+    "subject": "0x587/0x599 virtual empty stub synthesis retired",
+    "claim": "emit_cpp._emit_virtual_stubs no longer synthesizes unresolved virtual bodies; it leaves unresolved symbols to the strict link gate and writes only an empty TU; test test_emit_virtual_stubs_retired asserts no definitions",
+    "evidence_refs": [
+      "pipeline/gen/stages/emit_cpp.py",
+      "tests/test_emit_virtual_stubs_retired.py",
+      "pipeline/_logs/loss_emitstub_loop1.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-21",
+    "resolved": {
+      "date": "2026-12-21",
+      "verdict": "resolved",
+      "note": "Main authoritative loop after merge: S2 249/249 errors0 L1 644, link buckets0; _virtual_stubs.cpp is comment-only."
+    }
   }
 ]

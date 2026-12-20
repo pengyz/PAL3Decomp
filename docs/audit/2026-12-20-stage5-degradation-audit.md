@@ -164,3 +164,9 @@ PY
 - `0x00541490` 是 `e9 2b 01 00 00` → `0x005415c0` UIQuadManager::Destroy 的 5 字节 jmp thunk；`0x00541630 InitUIQuadManagerSingleton` 原为 `mov ecx,0x1894d90; jmp 0x541490`。旧 external_exclusions 按 crt_sub_00541490/compiler_thunk 排除，生成 `(*(void (__cdecl *)(...))0x00541490)(&stru_1894D90, v0)`（丢 this/ABI 错）。
 - 修复：`functions.json` 申明 `j_UIQuadManager_Destroy`（thiscall void(UIQuadManager *this)）；external_exclusions 改 decompile/A；生成 wrapper `j_UIQuadManager_Destroy(UIQuadManager *_this){ _this->UIQuadManager::Destroy(); }`，atexit wrapper 调用符号。
 - 隔离 loss-alias loop1（`pipeline/_logs/loss_alias_loop1.log`）S2 249/249 errors0 L1 644；新增回归测试 `tests/test_ui_quad_destroy_alias.py`。分支提交 960cc8e69，主库 merge 09ed92e92；主库权威 loop（`/home/peng/workspace/main_loop_after_alias.log`）S2 249/249 errors0 L1 644（apply60.4/export281.9/codegen593.9/probe425.4/match95.8s）。生成源剩余 varargs 仅 `0x005359B0`（真实类未识别）。
+
+## 13. 虚函数空桩合成路径退役（2026-12-21；ev_0472）
+
+- 生成源虽已无空桩（0 条），但 `pipeline/gen/stages/emit_cpp.py::_emit_virtual_stubs` 仍保留 #587/#599 的 N33 自动合成逻辑，属于 latent 降级路径。已改为只保留注释空 TU（稳定单元数），永不合成 unresolved 虚函数定义；未解析符号统一交给严格链接门禁 fail-closed。
+- 新增 `tests/test_emit_virtual_stubs_retired.py`：即使 link_census 含 unresolved 虚函数符号且 N33 标 empty_stub，输出也只有注释、无 `Class::Method` 定义/无 include。
+- 隔离 loss-emitstub loop（`pipeline/_logs/loss_emitstub_loop1.log`）与主库权威 loop（`/home/peng/workspace/main_loop_after_emitstub.log`）：S2 249/249、errors 0、L1 644、link buckets 0，`_virtual_stubs.cpp` 仅注释。
