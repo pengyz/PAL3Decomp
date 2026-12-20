@@ -2020,6 +2020,18 @@ def _run_n16_schema_gate(errors, warnings):
                 if _b in _m:
                     errors.append('N16:structs[%s].%s 退役字段 %s 存在' % (_cls, _ea, _b))
                     _n += 1
+            _fe = _m.get('func_end')
+            if _fe is not None:
+                if not isinstance(_fe, str) or not re.match(r'^0x[0-9a-f]{8}$', _fe):
+                    errors.append('N16:structs[%s].%s func_end 键形违规: %r' % (_cls, _ea, _fe))
+                    _n += 1
+                else:
+                    try:
+                        if int(_fe, 16) <= int(str(_ea), 16):
+                            errors.append('N16:structs[%s].%s func_end<=start' % (_cls, _ea))
+                            _n += 1
+                    except ValueError:
+                        pass
             _fl = _m.get('flags') or []
             for _f in _fl:
                 if _f not in _me['flags_vocabulary']:
@@ -2166,6 +2178,18 @@ def _run_n16_schema_gate(errors, warnings):
                 errors.append('N16:functions.%s 退役字段 %s 存在(sig_model 唯一真相源, '
                               '见 annotation_schema.json functions_json.banned)' % (_ea, _banned))
                 _n += 1
+        _fe = _e.get('func_end')
+        if _fe is not None:
+            if not isinstance(_fe, str) or not re.match(r'^0x[0-9a-f]{8}$', _fe):
+                errors.append('N16:functions.%s func_end 键形违规: %r' % (_ea, _fe))
+                _n += 1
+            else:
+                try:
+                    if int(_fe, 16) <= int(str(_ea), 16):
+                        errors.append('N16:functions.%s func_end<=start' % _ea)
+                        _n += 1
+                except ValueError:
+                    pass
         # [sig 退役收尾 20261123] signature_banned_substrings 检查退役——
         # 它读 signature 字段(已 banned 删除恒空)=死检查; 字段级 banned 检查
         # (上方)已全覆盖
