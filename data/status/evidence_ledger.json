@@ -7153,5 +7153,67 @@
       "verdict": "resolved",
       "note": "commit 1ac0e269e verified by worktree loop13 S2 249/249 errors0 L1 634 link0, link_probe unresolved0 duplicates0, check PASS, pytest 8 passed, verify_fix TextureLib/TextureLibBase PASS"
     }
+  },
+  {
+    "id": "ev_0433",
+    "subject": "ScreeneEffectNode::UpdateRenderInfo 0x4B8030",
+    "claim": "0x004b8030 尾部 0x004b80ae 为 c2 04 00 ret 4，证明有 1 个 4 字节栈参数；当前 sig_model int __thiscall() params[] 缺该参数。函数内该参数未被显式使用（0x4b8030 至 0x4b80ae 仅访问 ecx(this) 与局部 [esp] 槽），类型不可观测，补 unnamed int 参数使 ABI/ret 字节一致；当前 s4_diff_detail size=129 compiled_len=112 true_compiled_len=103 partial。val=0x4b80ae c2 04 00",
+    "evidence_refs": [
+      "binary:original/PAL3.exe 0x4b80ae c2 04 00 ret 4",
+      "decomp:asm/pal3/decomp/ScreenEffectNode_UpdateRenderInfovoid_004b8030.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-20",
+    "resolved": {
+      "date": "2026-12-20",
+      "verdict": "resolved",
+      "note": "Batch4 loop PASS: S2 249/249 errors0 L1 634 matched3692/4178 link buckets0; ScreenEffectNode.json 0x4b8030 added unnamed int param; check PASS log /tmp/semantic_check_batch4.log; loop log /tmp/semantic_loop_batch4.log"
+    }
+  },
+  {
+    "id": "ev_0434",
+    "subject": "TextureLibDataBase::GetTextureInfoByIndex 0x540a20 返回类型",
+    "claim": "原函数末尾 83 c4 30 c3 无 eax 返回值设置；唯一直接调用点 0x4429fa 调用后仅 add esp,0x1c 继续、忽略返回值；调用点不消费 eax => sig_model.return 应为 void（当前 _Texture_Info * 生成未初始化 return 多出 mov eax,[esp+0x44]，253→257）",
+    "evidence_refs": [
+      "original/PAL3.exe 0x00540a20 字节末尾 83 c4 30 c3",
+      "original/PAL3.exe 0x004429fa 唯一 call 0x540a20, 随后 add esp,0x1c",
+      "pal3/src/Misc/UIFrameContainer.cpp:195 调用结果被丢弃",
+      "asm/pal3/decomp/TextureLibDataBase_GetTextureInfoByIndexint_00540a20.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-20",
+    "resolved": null
+  },
+  {
+    "id": "ev_0435",
+    "subject": "TextureLibDataBase::GetTextureInfoByIndex 0x00540a20 float lvar 赋值前推",
+    "claim": "原体为 x87 单精度：float v7/v8/v9 声明 + 赋值中 (double)->(float)（/tmp/tc_test/tldbD.cpp 变体）编译后 256B，截断到原 253B 后逐字节相同（除 reloc 4B don't-care），比原注解 double 生命期的 2 处 d8/ dc 操作码差异可消；故 lvars v7/v8/v9=float 并在 emit_cpp._apply_lvar_overrides 对 float lvar 赋值行做 (double)->(float) 适配。",
+    "evidence_refs": [
+      "data/annotations/structs/TextureLibDataBase.json:205-250",
+      "pipeline/gen/stages/emit_cpp.py:920-1030",
+      "original/PAL3.exe 0x00540a20",
+      "/tmp/tc_test/tldbD.cpp"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-20",
+    "resolved": null
+  },
+  {
+    "id": "ev_0436",
+    "subject": "RoleSystem::RenderMainRole 0x410430 双调用块形状（只读）",
+    "claim": "原体 54B 在 mode==10 与非 10 两个分支各有一份完整 RenderRole 调用块（各自 ret）；Hex-Rays decomp 归一为单 if 调用、当前生成 48B 单调用。属 Hex-Rays 二元控制流折叠，annotation 无法恢复；通用 codegen 修复需从原字节模式推断而非 decomp，暂不硬编码提交。",
+    "evidence_refs": [
+      "original/PAL3.exe 0x00410430",
+      "asm/pal3/decomp/RoleSystem_RenderMainRolevoid_00410430.json",
+      "pal3/src/Role/RoleSystem.cpp:449",
+      "pal3/src/Role/RoleSystem.h:222"
+    ],
+    "authority": "B",
+    "status": "open",
+    "created": "2026-12-20",
+    "resolved": null
   }
 ]
