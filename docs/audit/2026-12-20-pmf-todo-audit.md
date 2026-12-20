@@ -459,9 +459,11 @@ python3 tools/audit_pmf_todo.py \
   - `special_cases.CCBSystem::PassCmdToThread.sites`：11 站点全表（含 caller/site VA/target/current/correct/status）。
 - 路径均为仓库相对路径（`pal3/src/...`、`data/...`、`original/PAL3.exe`），因此可在其它 worktree 复现；实际 `--src` 可指向主库生成源。
 
-**阶段 A 实施补充（2026-12-20）：** stage3 已改为保留非 hex 的 `(int)Class::Method`（hex 分支仅 legacy，本轮 0 命中）；stage5 已加入基于 annotation 元数据的 fail-closed 分类器（`attribution_unsupported`/unknown/MI/ctor 不生成 `_PmfToInt`）、注释/字符串隔离、以及 PassCmdToThread 逐站点表解析（`_fix_581` 按 `(cls,method)` 与源码顺序映射，数量/未知站点 fail-closed；`CCBAI.cpp:1307` 为 1 参）。新增/更新单测见 `tests/test_pmf_stage_a.py` 与 `pipeline/gen/test_pmf_cast.py`。未修改生产 annotation/IDB，未跑完整 loop/apply/export/codegen。
+**阶段 A 实施补充（2026-12-20）：** stage3 已改为保留非 hex 的 `(int)Class::Method`（hex 分支仅 legacy，本轮 0 命中）；stage5 已加入基于 annotation 元数据的 fail-closed 分类器（`attribution_unsupported`/unknown/MI/ctor 不生成 `_PmfToInt`）、注释/字符串隔离、以及 PassCmdToThread 逐站点表解析（`_fix_581` 按 `(cls,method)` 与源码顺序映射，数量/未知站点 fail-closed；`CCBAI.cpp:1307` 为 1 参）。新增/更新单测见 `tests/test_pmf_stage_a.py` 与 `pipeline/gen/test_pmf_cast.py`。阶段 A 未修改生产 annotation/IDB，未跑完整 loop/apply/export/codegen。
 
-**审计阶段未做：** 未跑编译实验、未改生产 annotation/IDB。审计阶段只提交审计脚本、报告与 JSON 产物。
+**阶段 B 实施补充（2026-12-20）：** 三个 attribution_unsupported 目标已从旧 owner methods 迁移到 `functions.json` 的自由 thiscall helper（`0x005220e0`→`ZeroRecord48`、`0x00408930`→`InitSentinelRecord12`、`0x00486ce0`→`ClearThenInitSentinelRecord12`；均带 `free_helper_confirmed`、行为语义 `name_note` 与 A 级证据，旧类 methods 条目已删除）。stage5 对旧限定名逐符号映射到新 free helper（输出 `(int)&<helper>`），对 MI 两目标 `CEffSParticle::Attach`/`CEffShock::UpdateSegment` 仅按已确认的低 4 字节代码地址契约走 `_PmfToInt`；Unknown/NoSuchMethod 仍 fail-closed。定向测试（本 worktree `tests/test_pmf_stage_a.py` 等 7 个测试文件）56 passed；`pipeline/check_annotations.py` 在缺 `asm/pal3/ida_structs.json` 的 worktree 上仍报既有环境错误，未产生与本次迁移相关的 annotation 错误。**未跑 apply/export/codegen**，因此新 helper 名在 IDB/decomp/生成头中的实际发射及编译/字节匹配未在本 worktree 验证；该验证需下一次主库权威 loop 完成。本 JSON 仍为阶段 A 快照（旧目标名），阶段 B 迁移以本段及 `functions.json` 为准。
+
+**审计阶段未做：** 阶段 A 审计未跑编译实验、未改生产 annotation/IDB；审计阶段只提交审计脚本、报告与 JSON 产物。
 
 ---
 

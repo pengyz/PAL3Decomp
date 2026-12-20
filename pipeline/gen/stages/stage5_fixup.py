@@ -1721,8 +1721,26 @@ _PMF_UNSAFE_TARGETS = frozenset({
     'CCBStage::ClearRoleState',        # 0x5220e0 实为 48B 记录清零回调，归属不成立
     'RenderTarget::Init',              # 0x486ce0 实为 12B 记录初始化器，归属存疑
     'exception::exception',            # 0x408930 是 12B 初始化器，非 C++ ctor
-    'CEffSParticle::Attach',           # MI：PMF 为 8B，不能误取低 4B
+    'CEffSParticle::Attach',           # MI：不进入通用白名单；仅按下方站点低4B契约
     'CEffShock::UpdateSegment',        # MI：同上
+})
+
+# 归属不成立的旧类方法已迁移到 functions.json（2026-12-20 阶段B）：
+# 0x5220e0=ZeroRecord48, 0x408930=InitSentinelRecord12,
+# 0x486ce0=ClearThenInitSentinelRecord12。旧 decomp/缓存仍可能给出旧限定名，
+# 逐符号映射到新 free helper 地址；不输出旧的 Class::Method。
+_PMF_FREE_HELPER_TARGETS = {
+    'CCBStage::ClearRoleState': 'ZeroRecord48',
+    'exception::exception': 'InitSentinelRecord12',
+    'RenderTarget::Init': 'ClearThenInitSentinelRecord12',
+}
+
+# MI 调用点只取 PMF 的前 4 字节（已验证为代码 VA，无第二调整量）：
+# 0x4d53e0 / 0x4d4570。名称/签名未由 PDB 证实，仅走 low4 地址契约，
+# 不进入通用 _pmf_target_safe 白名单。
+_PMF_MI_LOW4_TARGETS = frozenset({
+    'CEffSParticle::Attach',
+    'CEffShock::UpdateSegment',
 })
 
 # BB: 唯一确定的重名目标，必须由逐站点表解析（不能全局猜重载）。
@@ -2064,6 +2082,13 @@ def _fix_line_pmf_int_cast_core(line, vt, ctx, pmf_vars=None, int_vars=None):
                      r'([A-Za-z_]\w*::(?:operator\s*[-+*/%=!<>&|^~]+|~?\w+))(?!\w)(?!\s*\()')
     def _rx_sub(m):
         q = m.group(3)
+        helper = _PMF_FREE_HELPER_TARGETS.get(q)
+        if helper:
+            # free helper：普通函数指针可直接取地址（MSVC6 允许 (int)&free）。
+            return '(%s)&%s' % (m.group(1), helper)
+        if q in _PMF_MI_LOW4_TARGETS:
+            # MI 的 8 字节 PMF 调用点只取低 4 字节代码地址；仅逐目标契约。
+            return '_PmfToInt(&%s)' % q
         if _pmf_target_safe(q):
             return '_PmfToInt(&%s)' % q
         # fail-closed: 非安全/未知目标不转 _PmfToInt；额外圆括号同时挡住

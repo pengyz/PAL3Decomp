@@ -51,20 +51,61 @@ def test_safe_unique_method_gets_helper():
     assert out == 'x = _PmfToInt(&CCBStage::ProcUseRecoverItem);'
 
 
+@pytest.mark.parametrize(('target', 'helper'), [
+    ('CCBStage::ClearRoleState', 'ZeroRecord48'),
+    ('RenderTarget::Init', 'ClearThenInitSentinelRecord12'),
+    ('exception::exception', 'InitSentinelRecord12'),
+])
+def test_migrated_unsupported_targets_map_to_free_helpers(target, helper):
+    line = 'x = (int)%s;' % target
+    assert _line(line) == 'x = (int)&%s;' % helper
+
+
 @pytest.mark.parametrize('target', [
-    'CCBStage::ClearRoleState',
-    'RenderTarget::Init',
-    'exception::exception',
     'CEffSParticle::Attach',
     'CEffShock::UpdateSegment',
+])
+def test_mi_low4_targets_use_pmf_to_int(target):
+    line = 'x = (int)%s;' % target
+    assert _line(line) == 'x = _PmfToInt(&%s);' % target
+
+
+@pytest.mark.parametrize('target', [
     'Unknown::Method',
     'CCBStage::NoSuchMethod',
 ])
-def test_unsafe_unknown_targets_fail_closed(target):
+def test_unknown_targets_fail_closed(target):
     line = 'x = (int)%s;' % target
     out = _line(line)
     assert '_PmfToInt' not in out
     assert out == 'x = (int)(%s);' % target
+
+
+def test_annotations_migrated_to_free_helpers():
+    import json
+    root = _ROOT
+    with open(os.path.join(root, 'data', 'annotations', 'functions.json'),
+              encoding='utf-8') as f:
+        funcs = json.load(f)
+    for addr, name in [
+        ('0x005220e0', 'ZeroRecord48'),
+        ('0x00408930', 'InitSentinelRecord12'),
+        ('0x00486ce0', 'ClearThenInitSentinelRecord12'),
+    ]:
+        info = funcs[addr]
+        assert info['name'] == name
+        assert info['free_helper_confirmed'] is True
+        assert info['sig_model']['return'] == 'void *'
+        assert info['sig_model']['cc'] == 'thiscall'
+    for rel, addr in [
+        ('CCBStage.json', '0x005220e0'),
+        ('RenderTarget.json', '0x00486ce0'),
+        ('exception.json', '0x00408930'),
+    ]:
+        with open(os.path.join(root, 'data', 'annotations', 'structs', rel),
+                  encoding='utf-8') as f:
+            struct = json.load(f)
+        assert addr not in struct.get('methods', {})
 
 
 def test_comment_is_not_rewritten():
@@ -81,6 +122,9 @@ def test_line_cast_idempotent():
     assert _line(line) == line
     line2 = 'x = (int)(CCBStage::ClearRoleState);'
     assert _line(line2) == line2
+    assert _line('x = (int)&ZeroRecord48;') == 'x = (int)&ZeroRecord48;'
+    assert _line('x = _PmfToInt(&CEffSParticle::Attach);') == \
+        'x = _PmfToInt(&CEffSParticle::Attach);'
 
 
 def test_passcmd_handle_player_normal_attack_two_sites():

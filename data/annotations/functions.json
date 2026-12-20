@@ -4632,5 +4632,63 @@
    "varargs": false,
    "pending": false
   }
+ },
+ "0x005220e0": {
+  "name": "ZeroRecord48",
+  "free_helper_confirmed": true,
+  "evidence_level": "A",
+  "source": "[PMF审计阶段B 2026-12-20] 从 CCBStage.methods 0x005220e0 迁移；原 ClearRoleState 归属不成立（仅清 48B 返回 ECX，无 vtable/无直接 call/无 CCBStage 成员访问）",
+  "name_note": "A: 二进制体 4 组×3 dword 清零 ECX 指向的 48 字节并返回 EAX=ECX；两处调用均为 ArraySort 回调（CCBStageRole::CCBStageRole 0x522072、Actor::LoadActorModel 0x538958），stride=48、count=4；非成员、无第二调整量。名按行为“清零 48 字节记录”。",
+  "sig_model": {
+   "return": "void *",
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "void *",
+     "name": "this"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x00408930": {
+  "name": "InitSentinelRecord12",
+  "free_helper_confirmed": true,
+  "evidence_level": "A",
+  "source": "[PMF审计阶段B 2026-12-20] 从 exception.methods 0x00408930 迁移；原 exception::exception(ctor) 非 C++ ctor，是 12B 记录初始化器",
+  "name_note": "A: 体写 dword[0]=0x0000FFFF、[+4]=[+8]=0 并返回 ECX；两处调用均为 ArraySort 回调（free_functions.cpp:662、SaleUI.cpp:104），stride=12、count=2；首 dword=0xFFFF 作哨兵/空索引。非构造器、非异常对象构造。名按行为“把 12 字节记录初始化为哨兵值”。",
+  "sig_model": {
+   "return": "void *",
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "void *",
+     "name": "this"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x00486ce0": {
+  "name": "ClearThenInitSentinelRecord12",
+  "free_helper_confirmed": true,
+  "evidence_level": "A",
+  "source": "[PMF审计阶段B 2026-12-20] 从 RenderTarget.methods 0x00486ce0 迁移；原 RenderTarget::Init 并非 RenderTarget 成员，是 12B 记录初始化器",
+  "name_note": "A: 体先清零 12 字节再把 dword[0] 写 0x0000FFFF 并返回 ECX；唯一调用为 ArraySort 回调（RenderTarget::InitChildPanels 0x4868aa），stride=12、count=99；非 RenderTarget 成员、无 vtable/无直接 call。名按行为“清零后将 12 字节记录写成哨兵值”。",
+  "sig_model": {
+   "return": "void *",
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "void *",
+     "name": "this"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  }
  }
+
 }
