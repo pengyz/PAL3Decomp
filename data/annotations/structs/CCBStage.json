@@ -162,7 +162,8 @@
   "0x004dfe00": {
    "name": "AddTextLabel",
    "_misattrib_evidence": "accesses 280*idx beyond 208-byte struct; callers pass CUtil-derived ptr chain via CCBUI.m_pUtil",
-   "evidence_level": "unverified",
+   "source": "ev_0448: 原二进制 0x004dfe00 尾字节 c2 10 00 (ret 0x10 => 4 栈参) + decomp local_vars v5(stack_offset28 int)/v6(stack_offset32 unsigned __int32) 直接读栈 + 6 个调用点均 push 4 参 (0x4f8696/0x4f86d9/0x4f871c/0x51caf3/0x51cb23/0x51cb53) — A 级补 2 参；_misattrib_evidence 的 this 归属仍留 open（未动 this/所属类）",
+   "evidence_level": "A",
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
@@ -174,6 +175,14 @@
      {
       "type": "int",
       "name": "nVal2"
+     },
+     {
+      "type": "int",
+      "name": "nVal3"
+     },
+     {
+      "type": "unsigned int",
+      "name": "nVal4"
      }
     ],
     "varargs": false,

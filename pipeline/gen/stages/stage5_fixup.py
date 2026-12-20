@@ -1609,6 +1609,14 @@ def _fix_float_literal_form(code, ctx):
     out = []
     _NUM = re.compile(r'(?<![\w.])(\d+\.\d+(?:[eE][+-]?\d+)?)(?![fF\w])')
 
+    def _to_f32(mo):
+        try:
+            val = float(mo.group(1))
+            f32 = _struct.unpack('f', _struct.pack('f', val))[0]
+            return repr(f32) + 'f'
+        except Exception:
+            return mo.group(0)
+
     def _lhs_is_float(lhs_text):
         m2 = re.match(r'^([A-Za-z_]\w*)$', lhs_text)
         if m2:
@@ -1621,7 +1629,40 @@ def _fix_float_literal_form(code, ctx):
         if m2:
             mt = _member_type_path(m2.group(1), vt, ctx)
             return bool(mt) and mt.strip() == 'float'
+        # 显式 float* 左值：`*(float *)&x` / `*((float *)&x + n)`。
+        if '(float *)' in lhs_text:
+            return True
+        # 取成员地址后索引再解引用：`*(&this->m_aTask[...].fStartTime + idx)`；
+        # 最终成员类型 float 才进入（ev_0457，AddTextLabel 0x4dfe00 第二处
+        # 原体 d8/d8 2d m32 操作数，对应源为 float 运算）。
+        m2 = re.match(r'^\*\(\s*&\s*(.+?)(?:\s*\+.*)?\)\s*$', lhs_text)
+        if m2:
+            base = m2.group(1).strip()
+            m3 = re.match(r'^([A-Za-z_][\w>.\-\[\]]*(?:->|\.)([A-Za-z_]\w*))$', base)
+            if m3:
+                mt = _member_type_path(m3.group(1), vt, ctx)
+                return bool(mt) and mt.strip() == 'float'
         return False
+
+    # 多行/取址解引用 float 左值语句整句处理（行式循环只覆盖单行普通左值）。
+    _STMT_RE = re.compile(
+        r'(?ms)^([ \t]*\*[^\n=]*?)(?<![=!<>])=(?!=)[ \t]*(.*?);')
+
+    def _stmt_repl(m):
+        if not _lhs_is_float(m.group(1).strip()):
+            return m.group(0)
+        stmt = m.group(0)
+        rhs = m.group(2)
+        new_rhs = _NUM.sub(_to_f32, rhs)
+        if '(double)' in new_rhs:
+            new_rhs = new_rhs.replace('(double)', '(float)')
+        if new_rhs == rhs:
+            return stmt
+        rel_start = m.start(2) - m.start(0)
+        rel_end = m.end(2) - m.start(0)
+        return stmt[:rel_start] + new_rhs + stmt[rel_end:]
+
+    code = _STMT_RE.sub(_stmt_repl, code)
 
     for line in code.split('\n'):
         # 注意：不要在 match 里消费 RHS（如 `([^=].*)$`）——m.end() 之后的
@@ -1631,14 +1672,6 @@ def _fix_float_literal_form(code, ctx):
             if _lhs_is_float(m.group(2).strip()):
                 rhs_start = m.end()
                 rhs = line[rhs_start:]
-
-                def _to_f32(mo):
-                    try:
-                        val = float(mo.group(1))
-                        f32 = _struct.unpack('f', _struct.pack('f', val))[0]
-                        return repr(f32) + 'f'
-                    except Exception:
-                        return mo.group(0)
 
                 new_rhs = _NUM.sub(_to_f32, rhs)
                 if '(double)' in new_rhs:

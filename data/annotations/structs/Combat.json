@@ -4,11 +4,11 @@
  "methods": {
   "0x004dfd20": {
    "name": "LogMessage",
-   "source": "manual_fix_from_call_sites",
-   "evidence_level": "unverified",
+   "source": "manual_fix_from_call_sites | ev_0445: 原体 216B 尾 5e c3 为 cdecl 平 ret；[esp+0x10] 读第4参 szFormat，push 后 [esp+0x18] 为 varargs 基址 &ArgList（vsprintf）；11 个直接调用点按 cdecl 传 double vararg + szFormat + 3 固定栈参且无 ecx this 加载",
+   "evidence_level": "A",
    "sig_model": {
     "return": "char",
-    "cc": "thiscall",
+    "cc": "cdecl",
     "params": [
      {
       "type": "char *",
@@ -19,14 +19,18 @@
       "name": null
      },
      {
+      "type": "int",
+      "name": "nY"
+     },
+     {
       "type": "char *",
-      "name": "format"
+      "name": "szFormat"
      }
     ],
-    "varargs": false,
+    "varargs": true,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(LogMessage): int(char,char *,int,char *); 原注解2026-11-18 mangle硬真值定谳(DPADHPAD): char(c"
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(LogMessage): int(char,char *,int,char *); 原注解2026-11-18 mangle硬真值定谳(DPADHPAD): char(c | 2026-12-20 ev_0445: binary 0x4dfd20 ret c3 => cdecl; 4 fixed stack params + varargs; call sites push double vararg + szFormat + 3 args, no ecx"
   },
   "0x0040ccd0": {
    "name": "GetSlotCount",

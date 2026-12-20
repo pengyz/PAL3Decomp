@@ -13828,6 +13828,67 @@
   "source": " | L-VAR 2026-11-11f exe 字节直读: 'new failed at create stage cam control' 字符串常量; ida 原 ? 系字符串池 Logger 误标家族(批E同族扫尾)",
   "type": "char[39]"
  },
+ "0x5db9f4": {
+  "evidence_level": "A",
+  "name": "g_szCamCoordFormat",
+  "source": "ev_0450: PE .data 0x5db9f4 字节直读 'Cam x=%f, y=%f, z=%f' + NUL（21B）；唯一 push 引用 0x504970（CCBStage::ProcessTurn 调 Combat::LogMessage 第4参）；IDB _globals 旧名 szFormat 未注解 ⇒ CCBStage.cpp C2065 szFormat undeclared",
+  "type": "char[21]"
+ },
+ "0x5db9d4": {
+  "evidence_level": "A",
+  "name": "g_szCamYawPitchRollFormat",
+  "source": "ev_0452: PE .data 0x5db9d4 字节直读 'Cam yaw=%f, pitch=%f, roll=%f' + NUL（32B）；唯一 push 引用 0x5049ad（CCBStage::ProcessTurn 第二处 Combat::LogMessage 第4参）；apply 后 IDB _globals 旧名异常变为 szFormat 未注解 ⇒ CCBStage.cpp C2065",
+  "type": "char[32]"
+ },
+ "0x5db9c8": {
+  "evidence_level": "A",
+  "name": "szFormat",
+  "name_note": "ev_0454: IDA/decomp 既有证据名（PE .data 0x5db9c8 'Cam fov=%f'，12B）；连续两次语义重命名使旧名 szFormat 逐级漂移到本址，此处保留证据名以中断漂移并补声明",
+  "source": "ev_0454: PE .data 0x5db9c8 字节直读 'Cam fov=%f' + NUL（12B）；CCBStage::ProcessTurn 第三处 Combat::LogMessage 第4参 push 0x5db9c8；当前 IDB _globals 名 szFormat",
+  "type": "char[12]"
+ },
+ "0x5de920": {
+  "evidence_level": "A",
+  "name": "aRoleDXFZFRotF",
+  "source": "ev_0458: PE .data 0x5de920 字节直读 'Role%d x=%f, z=%f, rot=%f' + NUL（26B）；CCBSystem::ProcDefence 0x513430 调 Combat::LogMessage 第4参 push（循环内）",
+  "type": "char[26]"
+ },
+ "0x5de93c": {
+  "evidence_level": "A",
+  "name": "aEffectTimerF",
+  "source": "ev_0458: PE .data 0x5de93c 字节直读 'Effect Timer %f' + NUL（16B）；CCBSystem::ProcDefence 调 Combat::LogMessage 第4参",
+  "type": "char[16]"
+ },
+ "0x5de94c": {
+  "evidence_level": "A",
+  "name": "aEffectObjectsD",
+  "source": "ev_0458: PE .data 0x5de94c 字节直读 'Effect objects %d' + NUL（18B）；CCBSystem::ProcDefence 调 Combat::LogMessage 第4参",
+  "type": "char[18]"
+ },
+ "0x5de960": {
+  "evidence_level": "A",
+  "name": "aDeltatimeF",
+  "source": "ev_0458: PE .data 0x5de960 字节直读 'DeltaTime=%f' + NUL（13B）；CCBSystem::ProcDefence 调 Combat::LogMessage 第4参",
+  "type": "char[13]"
+ },
+ "0x5de970": {
+  "evidence_level": "A",
+  "name": "aTimefundF",
+  "source": "ev_0458: PE .data 0x5de970 字节直读 'TimeFund=%f' + NUL（12B）；CCBSystem::ProcDefence 调 Combat::LogMessage 第4参",
+  "type": "char[12]"
+ },
+ "0x5de97c": {
+  "evidence_level": "A",
+  "name": "aTimesOfCombatD",
+  "source": "ev_0458: PE .data 0x5de97c 字节直读 'Times of Combat=%d' + NUL（19B）；CCBSystem::ProcDefence 调 Combat::LogMessage 第4参",
+  "type": "char[19]"
+ },
+ "0x5de990": {
+  "evidence_level": "A",
+  "name": "aThreadDStageta",
+  "source": "ev_0458: PE .data 0x5de990 字节直读 'Thread=%d, StageTask=%d' + NUL（24B）；CCBSystem::ProcDefence 调 Combat::LogMessage 第4参",
+  "type": "char[24]"
+ },
  "0x005d4254": {
   "name": "Caption",
   "source": "[#689] probe-missing migration",

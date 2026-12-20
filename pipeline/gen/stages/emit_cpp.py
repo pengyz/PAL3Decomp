@@ -934,6 +934,99 @@ def _adapt_float_lvar_assignments(code, var):
     return pat.sub(_repl, code)
 
 
+# [ev_0457] x87 单精度左值赋值：Hex-Rays 把 float 目标上的运算打印成 double
+# （`(double)x ... - 1.0`），MSVC6 会发射 m64 常量 / double 运算，而原体是
+# m32 常量（d8/da）与单精度存储（fstps）。仅当赋值左侧显式为 `(float *)`
+# 左值且语句含 `(double)` 或十进制常量时，才把 RHS 的 `(double)` 改
+# `(float)`、十进制常量补 `f`；不改比较式、不改 int 常量、不改目标表达式。
+_FLOAT_LITERAL_RE = re.compile(
+    r'(?<![\w.])(?:(?:\d+\.\d*|\d*\.\d+)(?:[eE][+-]?\d+)?|\d+[eE][+-]?\d+)'
+    r'(?![fFlL\w])')
+_FLOAT_LVALUE_ASSIGN_RE = re.compile(
+    r'(?ms)^([ \t]*\*[^\n;]*\(float \*\)[^\n;]*?)(?<![=!<>])=(?!=)[ \t]*(.*?);')
+
+
+def _adapt_float_lvalue_assignments(code):
+    if not code or '(double)' not in code and '.' not in code:
+        return code
+
+    def _repl(m):
+        rhs = m.group(2)
+        new_rhs = rhs.replace('(double)', '(float)')
+        new_rhs = _FLOAT_LITERAL_RE.sub(lambda mm: mm.group(0) + 'f', new_rhs)
+        stmt = m.group(0)
+        rel_start = m.start(2) - m.start(0)
+        rel_end = m.end(2) - m.start(0)
+        return stmt[:rel_start] + new_rhs + stmt[rel_end:]
+
+    return _FLOAT_LVALUE_ASSIGN_RE.sub(_repl, code)
+
+
+def _append_varargs_to_method_def(code, cls_name, method_name):
+    """[varargs-method-defn 2026-12-20] 方法定义签名末尾补 `...`。
+
+    annotation `methods[addr].sig_model.varargs=true` 时头声明会经
+    `_add_varargs` 补 `...`，但 Hex-Rays 的 cpp 定义形不带 `...` ⇒
+    C2511（方法重载签名与类内声明不同）。这里只改定义签名（`{` 之前），
+    不触碰函数体；调用方按 annotation_view.varargs_index 的 (类,方法名)
+    或地址索引判定是否适用。
+    """
+    if not code or not cls_name or not method_name:
+        return code
+    sig, brace, body = code.partition('{')
+    if '...' in sig:
+        return code
+    m = re.search(r'\b' + re.escape(cls_name) + r'::' + re.escape(method_name)
+                  + r'\s*\(([^()]*)\)', sig)
+    if not m:
+        return code
+    inner = m.group(1).strip()
+    inner = '...' if inner in ('', 'void') else inner + ', ...'
+    return sig[:m.start(1)] + inner + sig[m.end(1):] + brace + body
+
+
+def _fix_varargs_arglist(code):
+    """[varargs-ArgList 2026-12-20] 把 Hex-Rays 的 varargs 伪局部 `char ArgList;`
+    （`// [esp+...] [ebp+0x..] BYREF`，正 ebp 偏移=调用者栈参数区）改写为
+    最后一个具名参数之后的首个可变参数地址，并删除该伪局部声明。
+
+    Hex-Rays 常把 cdecl varargs 参数区折成 `char ArgList;` + `&ArgList`，
+    MSVC6 会把它编译成 `lea [esp+4]`（当前函数形参区起点），而真实
+    va_list 应指向首个可变参数 `&last_param + sizeof(last_param)` ⇒ 现有
+    字节少一个栈槽（如 Combat::LogMessage 0x4dfd20：orig `lea [esp+0x14]`
+    vs comp `lea [esp+8]`）。
+    """
+    if not code or '...' not in code.split('{', 1)[0]:
+        return code
+    sig, brace, body = code.partition('{')
+    msig = re.search(r'\(([^()]*)\)\s*$', sig)
+    if not msig:
+        return code
+    inner = msig.group(1).strip()
+    if '...' not in inner:
+        return code
+    # 仅取最后一个具名参数（顶层逗号切分；当前签名形参均无嵌套逗号）
+    parts = [p.strip() for p in inner.split(',')]
+    named = [p for p in parts if p and p != '...']
+    if not named:
+        return code
+    last = named[-1]
+    mname = re.search(r'([A-Za-z_]\w*)\s*(?:\[[^\]]*\])?\s*$', last)
+    if not mname:
+        return code
+    last_param = mname.group(1)
+    decl_re = re.compile(
+        r'^[ \t]*(?:char|__int8|signed char|unsigned char)[ \t]+ArgList;'
+        r'[ \t]*//[^\n]*\[ebp\+0x[0-9A-Fa-f]+\][^\n]*BYREF[ \t]*\n?', re.M)
+    mdecl = decl_re.search(body)
+    if not mdecl or '&ArgList' not in body:
+        return code
+    body = decl_re.sub('', body, count=1)
+    repl = '((char *)&%s + sizeof(%s))' % (last_param, last_param)
+    body = body.replace('&ArgList', repl)
+    return sig + brace + body
+
+
 def _apply_lvar_overrides(code, addr):
     """[L-VAR 2026-11-11] 函数内 lvar 类型覆盖（annotation 层）。
 
@@ -1094,6 +1187,16 @@ def generate_class_cpp(cls_name, methods):
     transformed_methods = []
     # 本输出文件共享的 stub 去重集合（同一签名只发射一次定义，避免 C2084/C2371/C2556）
     _stub_reg = set()
+    # [varargs-method-defn 2026-12-20] 方法定义侧 varargs 索引（头声明已由 emit_headers 补 `...`）。
+    try:
+        from pipeline.gen import annotation_view as _av_vm
+    except ImportError:
+        import annotation_view as _av_vm
+    try:
+        _vm_names, _vm_addrs, _vm_cm = _av_vm.varargs_index(store=store)
+        _vm_addrs = {str(x).lower() for x in _vm_addrs}
+    except Exception:
+        _vm_addrs, _vm_cm = set(), set()
     # [declaration_only #212] 唯一数据源=plan 迁移字段；legacy 分支仅同窗口对照
     try:
         _decl_addrs = store.plan.declaration_only_addrs()
@@ -1129,6 +1232,11 @@ def generate_class_cpp(cls_name, methods):
         code = _normalize_deleting_dtor_def(code, cls_name,
                                             _ida_flags_for(cls_name, m.get('addr', '')))
         code = _inject_function_statics(code, m.get('addr', ''), cls_name)  # [#661] 函数内 static
+        code = _adapt_float_lvalue_assignments(code)  # [ev_0457] float 左值 x87 精度
+        _vm_akey = str(m.get('addr') or '').lower().replace('0x', '')
+        if (cls_name, m.get('method')) in _vm_cm or _vm_akey in _vm_addrs:
+            code = _append_varargs_to_method_def(code, cls_name, m.get('method'))
+            code = _fix_varargs_arglist(code)
         transformed.append((m['addr'], code))
         transformed_methods.append({'code': code, 'method': m['method']})
 
@@ -1419,7 +1527,9 @@ def generate_free_funcs_cpp(funcs, atexit_aliases=None):
         code = _atexit_member_ref_rewrite(code)          # [atexit虚成员引用修正 2026-11-17]
         code = _apply_template_callform(code)            # [模板形直呼 2026-11-24·用户裁定]
         code = _inject_function_statics(code, f['addr'])  # [#661] 函数内 static
+        code = _adapt_float_lvalue_assignments(code)  # [ev_0457] float 左值 x87 精度
         code = _va_def_fix(code, f.get('name'), f.get('addr'))
+        code = _fix_varargs_arglist(code)
         transformed.append((f['addr'], code))
 
     # Forward declarations
