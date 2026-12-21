@@ -15,7 +15,10 @@ def test_asm_operand_decls():
     code = ('int f(int a)\n{\n  __asm { fld [esp+0x104+arg_C] fdiv dword_D8BEC4 }\n'
             '  return a;\n}\n')
     out = s5._fix_637_asm_operand_decls(code)
-    assert 'static int arg_C;' in out
+    # IDA stack symbol arg_C is folded into the numeric displacement, not a global.
+    assert 'static int arg_C;' not in out
+    assert '[esp+0x114]' in out
+    assert 'arg_C' not in out
     # dword_D8BEC4 is registered in the global registry; emit extern rather than static.
     assert 'extern int dword_D8BEC4;' in out
     assert s5._fix_637_asm_operand_decls('int g(){ return 1; }\n') == 'int g(){ return 1; }\n'

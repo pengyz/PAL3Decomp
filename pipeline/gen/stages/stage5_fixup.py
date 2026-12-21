@@ -6160,15 +6160,45 @@ def _registered_global_types():
     return _REGISTERED_GLOBALS_CACHE['set']
 
 
+_RE_637_ASM_ARG_BRACKET = re.compile(
+    r'\[\s*esp\s*\+\s*(0x[0-9A-Fa-f]+|\d+)\s*\+\s*arg_([0-9A-Fa-f]+)\s*\]'
+)
+
+
+def _fix_637_asm_stack_symbols(code):
+    """[#637 arg_C 2026-12-22] IDA stack symbols inside inline asm.
+
+    IDA prints e.g. `[esp+0x104+arg_C]` for a stack slot; `arg_N` is an IDA
+    frame symbol, not a C object.  The old fallback declared `static int
+    arg_C`, so MSVC resolved the operand to the address of that global
+    (wrong memory access).  The frame is already encoded in the explicit
+    `esp+disp` base; map `arg_N` to its entry-esp offset (4+N) and fold into a
+    single numeric displacement.  `arg_*/var_*` are never declared as globals.
+    """
+    def repl(m):
+        disp = int(m.group(1), 0)
+        arg_off = 4 + int(m.group(2), 16)
+        return '[esp+0x%X]' % (disp + arg_off)
+    # Only inside __asm { ... } blocks.
+    def block_repl(m):
+        blk = m.group(0)
+        return _RE_637_ASM_ARG_BRACKET.sub(repl, blk)
+    return _RE_637_ASM_BLOCK.sub(block_repl, code)
+
+
 def _fix_637_asm_operand_decls(code):
     """C2094：__asm 内未声明的操作数名（arg_C/dword_XXXXXX）→ 文件级 static 声明。
 
     #764：若该名字已在 globals.json 注册（globals.h 已 extern 声明），不再发 static——
     否则 `static int dword_C1109C` 与 `extern const unsigned int` 冲突（C2373）。
     """
+    code = _fix_637_asm_stack_symbols(code)
     names = set()
     for blk in _RE_637_ASM_BLOCK.findall(code):
-        names.update(_RE_637_ASM_IDENT.findall(blk))
+        # arg_* stack names are handled by _fix_637_asm_stack_symbols; any
+        # remaining arg_* is fail-closed (no fake global declaration).
+        names.update(n for n in _RE_637_ASM_IDENT.findall(blk)
+                     if not n.startswith('arg_'))
     if not names:
         return code
     import os as _os637

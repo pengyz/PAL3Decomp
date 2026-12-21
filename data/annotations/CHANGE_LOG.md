@@ -6548,3 +6548,9 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - 病灶：`InputSystem::ProcessFrame` 0x00410360 与 `ScreenEffectMgr::GetInstance` 0x004be590 被标为 thiscall，但原版函数体均不读取入口 ECX：`0x410360` 序言只做 SEH 保存/恢复 ECX，结尾 `ret`（调用点0x40fcf4 `push eax; call0x410360`、0x421edf 后 `add esp,4` 清栈）；`0x4be590` 无 ECX 访问、返回全局0xde7df8后 `ret`。Hex-Rays 因错误 thiscall 在 `UpdateSceneEffectInput` 生成未初始化 `InputSystem *v3`，各调用点生成无意义的 `this` 实参。
 - 修复：`InputSystem.json` 0x00410360 的 `sig_model.cc` 改 cdecl 并加 `flags:["static"]`；`ScreenEffectMgr.json` 0x004be590 同样改 cdecl+static；更新 name_note 记 ev_0496/汇编与调用点证据。新增 `tests/test_static_cdecl_helpers.py`（2 passed）。
 - 验证：隔离 loop `pipeline/_logs/static_helpers_loop1.log` EXIT0：apply 64.4s / export 301.8s / codegen 628.6s rc1(已知恒红) / probe 483.7s / match 110.2s；S2 249/249 · errors 0 · L1 646 · link buckets 0。生成源 `UpdateSceneEffectInput` 中未初始化 `v3` 消失，调用变为 `InputSystem::ProcessFrame((char *)a1 + 3085)`；`InputSystem.h:11` 为 `static void ProcessFrame(char*)`、`ScreenEffectMgr.h:46` 为 `static ScreenEffect * GetInstance()`。证据台账 **ev_0496（A/resolved）**。
+
+## 2026-12-22 stage5 #637 inline-asm IDA stack symbol arg_C（ev_0497）
+
+- 病灶：`_fix_637_asm_operand_decls` 将 __asm 块中的 IDA 栈符号 `arg_C` 当作未声明全局发 `static int arg_C;`，MSVC 把 `[esp+0x104+arg_C]` 解析为全局地址；原版 0x42673d 为 `fld DWORD PTR [esp+0x114]`（函数序言 0x424c20 `sub esp,0xf4` + 4 pushes）。
+- 修复：新增 `_fix_637_asm_stack_symbols`，在 __asm 块内将 `[esp+<disp>+arg_<hex>]` 折叠为 `[esp+disp+4+N]`（arg_N 的 IDA entry-esp 偏移 = 4+N），并从自动声明集合排除 `arg_*`（剩余 arg_ 失效即 fail-closed，不伪造全局）；保留 dword_* 的 globals.json extern 路径。
+- 验证：`tests/test_637_fail_units.py` + `pipeline/gen/tests/test_637_asm_global_fallback.py` 共 8 passed；隔离 full loop `pipeline/_logs/loss_637arg_loop1.log` EXIT=0：apply 77.1s / export 335.2s / codegen 659.4s / probe 505.8s / match 114.9s；S2 249/249 · errors 0 · L1 646 · link buckets 0。生成 `pal3/src/Misc/ScriptVM.cpp:1773` 为 `fld [esp+0x114]`，无 `static int arg_C`/arg_C 残留。证据台账 **ev_0497（A/resolved）**。
