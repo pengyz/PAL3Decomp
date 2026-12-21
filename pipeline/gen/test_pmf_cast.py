@@ -78,28 +78,14 @@ def test_member_call_not_split_into_identifier():
     assert 'GetInstanc)' not in out
     assert 'e()' in out
 
-def test_addr_of_member_call_drops_ampersand():
-    # `(INT)&Cls::GetInstance()->member` 是「取成员字节值」，不是取函数地址。
-    line = 'LOBYTE(v9) = (unsigned long)&gbBinkVideo::GetInstance()->m_fontcolor.Color;'
-    out = _fix_line_addr_of_member_call(line)
-    assert '&gbBinkVideo' not in out
-    assert '(unsigned long)' not in out and 'gbBinkVideo::GetInstance()->m_fontcolor.Color' in out
-    assert 'GetInstanc)' not in out
-
-
-def test_addr_of_member_call_bare_form():
-    line = 'v9 = &PAL3::GetInstance().m_fontcolor.Color;'
-    out = _fix_line_addr_of_member_call(line)
-    assert '= PAL3::GetInstance().m_fontcolor.Color' in out
-
-
-def test_addr_of_global_untouched():
-    line = 'aSceneData[0] = (unsigned long)&pszRoleDir;'
-    assert _fix_line_addr_of_member_call(line) == line
-
-
-def test_cast_without_ampersand_before_member_call_is_stripped():
-    # 生成器先补 (unsigned long) 再看 &，等价于 Hex-Rays 原文无 cast 无 &
-    src = 'LOBYTE(v9) = (unsigned long)gbBinkVideo::GetInstance()->m_fontcolor.Color;'
-    out = _fix_line_addr_of_member_call(src)
-    assert out == 'LOBYTE(v9) = gbBinkVideo::GetInstance()->m_fontcolor.Color;'
+def test_addr_of_member_call_retired_keeps_input():
+    """Retired rule must preserve speculative ambiguous member-address
+    expressions verbatim instead of rewriting them heuristically."""
+    lines = [
+        'LOBYTE(v9) = (unsigned long)&gbBinkVideo::GetInstance()->m_fontcolor.Color;',
+        'v9 = &PAL3::GetInstance().m_fontcolor.Color;',
+        'aSceneData[0] = (unsigned long)&pszRoleDir;',
+        'LOBYTE(v9) = (unsigned long)gbBinkVideo::GetInstance()->m_fontcolor.Color;',
+    ]
+    for line in lines:
+        assert _fix_line_addr_of_member_call(line) == line

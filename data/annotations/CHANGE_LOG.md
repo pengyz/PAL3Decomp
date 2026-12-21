@@ -6465,3 +6465,9 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - `CEffModel::AllocEffect` 0x4cfd00：原函数分配 0x68 后尾跳 ctor 0x4cfc70，旧通用分支丢构造。改由 P-A16 输出 `return new ((void *)v1) CEffModel();`（stage5_fixup.py:3695），生成源 `pal3/src/Effect/CEffModel.cpp:111`，二进制/重定位核对为合法 L1。旧审计“decomp/src 0 命中”是 stage3 之前形态，stage5 输入实际存在 1 例。
 - 生成源 class_value 仅 5 处（SoundContext.cpp:39/42/46、UIBigMap.cpp:570/719），35 处误伤恢复 `(LPARAM)Buffer`/`(LPARAM)aRole_*` 等原 cast；无 `*(...*)(&Buffer/aRole_*)`。
 - 测试：`tests/test_c2440_batch531.py` 更新/新增 19 项；定向 pytest 45 passed。隔离 loop1（`pipeline/_logs/loss_531_loop1.log`）：S2 249/249、errors 0、L1 644→645（+1 为 CEffModel::AllocEffect 合法匹配，无其它 L1 丢失）、match matched 3692/4179、link buckets 0；`--expect-l1 644` 仅因 L1 改善精确断言失败，不回退。证据 ev_0480（A/resolved）。
+
+## 2026-12-21 stage5 #addr_of_member_call 投机改写退役（ev_0481）
+
+- `pipeline/gen/stages/stage5_fixup.py::_fix_line_addr_of_member_call` 改为原样返回的 no-op，并从 `_fix_c2440_casts` 调用链移除（保留函数/别名供迁移兼容）；旧规则按形态删除 `(unsigned long)&` 或 `&` 并改写 `Cls::Call()->member`，没有二进制/ABI 证据，可能把取成员地址改成语义不同的成员值/调用。当前生成源扫描旧形态为 0，规则保留只会 future misrewrite；改为 fail-closed，让编译错误暴露真实问题。
+- `pipeline/gen/test_pmf_cast.py` 将四个旧改写断言改为“原样保留”不变量（4 cases）；定向 pytest 15 passed（test_pmf_cast + test_c2440_assign_families）。
+- 隔离 loss-addr loop1（`pipeline/_logs/loss_addr_loop1.log`）：apply/export/codegen/probe/match 通过（codegen 仅既有 compile_regression 恒红 TOLERATED）；S2 249/249、errors 0、L1 644、link buckets 0。证据 ev_0481（A/resolved）。

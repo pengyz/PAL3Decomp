@@ -1973,23 +1973,11 @@ def _restore_cpp_noncode(text, restores):
         text = text.replace(ph, orig)
     return text
 
-_ADDR_OF_MEMBER_CALL_CAST_RE = re.compile(
-    r'\((unsigned long|unsigned int|int|DWORD|WORD|BYTE|char|unsigned char)\)\s*(?:&\s*)?'
-    r'(?=[A-Za-z_]\w*(?:::\w+)?\s*\(\s*\)\s*(?:->|\.))')
-_ADDR_OF_MEMBER_CALL_BARE_RE = re.compile(
-    r'([=(,]\s*)&\s*(?=[A-Za-z_]\w*(?:::\w+)?\s*\(\s*\)\s*(?:->|\.))')
-
-
 def _fix_line_addr_of_member_call(line):
-    """[C2440/C2039] `(INT)&Cls::GetInstance()->member` 的 Hex-Rays 原意是
-    「取该成员的字节值」，不是「取函数地址」。按形判定：`&` 作用于「调用结果的
-    成员访问」⇒ 去掉 `&`，整数 cast 保留（cast 的是成员值）。
-    只认 `Cls::Call()`/`Call()` 后紧跟 `->`/`.` 的形态，普通 `&global` 不动。"""
-    # 去掉整个整数 cast：Hex-Rays 原文无 cast，成员值直接参与外层表达式；
-    # 成员是 DWORD 时 `(unsigned long)` 为恒等 cast，删去与保留字节等价。
-    line2 = _ADDR_OF_MEMBER_CALL_CAST_RE.sub('', line)
-    line2 = _ADDR_OF_MEMBER_CALL_BARE_RE.sub(lambda m: m.group(1), line2)
-    return line2
+    """RETIRED (#addr_of_member_call): 旧规则按形态删除 `(unsigned long)&`
+    并改写 `Cls::Call()->member`，可能与真实表达式语义不符。没有二进制/ABI
+    证据；退出该投机改写，保留原行让编译/链接 fail-closed。"""
+    return line
 
 
 # ------------------------------------------------------------
@@ -3094,7 +3082,6 @@ def _fix_c2440_casts(code, ctx):
             line = _fix_line_literal_subscript(line, ctx)
             line = _fix_line_uint_minus_ptr(line, ctx)
         line = _fix_line_pmf_int_cast(line, vt, ctx, _pmf_vars, _int_vars)
-        line = _fix_line_addr_of_member_call(line)
         line = _fix_line_dword_signed_compare(line)
         line = _fix_line_qualified_call_receiver(line, vt, ctx)
         out.append(line)
