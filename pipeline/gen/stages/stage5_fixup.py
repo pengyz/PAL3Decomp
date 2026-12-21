@@ -6696,12 +6696,28 @@ def _fix_561_buckets(code):
         if weak and m and re.search(r'\*\(_DWORD \*\)&this\[%s\]' % m.group(3), code):
             ln = '%s%s = *(_DWORD *)&this[%s];' % (m.group(1), m.group(2), m.group(3))
             _r1_vars.add(m.group(2))
-        m = re.match(r'^(\s*)(LOBYTE|LOWORD|HIBYTE|HIWORD)\(this\);?\s*$', ln)
+        # Hex-Rays renders a dead register-spill write to the `this` pointer as
+        # `LOBYTE(this)=`/`LOWORD(this)=` (never an object store).  Expanding
+        # those macros on `*this` creates a real write into the object's first
+        # byte(s); binary evidence at all four sites is read-only:
+        #   0x4059ee (PAL3::Update, `mov cl,[0xbfda90]; test; je`),
+        #   0x406980 (PAL3::GetCommandLineParam, `mov cl,[0xc05f58]`),
+        #   0x437903 (PalScript::Op_HaveItem, `mov cx,[eax+4]; push ecx`),
+        #   0x4321a0 (PalScriptMgr::Destroy, `mov cl,[esp+0x1c]`).
+        # Keep only the RHS expression so any side effect survives; pure reads
+        # fold away in the compiler.  The standalone `LOBYTE(this);` pseudo
+        # load has no RHS and no observable side effect: leave it untouched
+        # (the old branch emitted dangling `LOBYTE(*this) =` syntax).
+        # Evidence: ev_0498 (A/resolved).
+        m = re.match(
+            r'^(\s*)(LOBYTE|LOWORD|HIBYTE|HIWORD)\(this\)\s*=\s*(.*?);\s*(?://.*)?$',
+            ln)
         if m:
-            ln = '%s%s(*this) =' % (m.group(1), m.group(2))
-        m = re.match(r'^(\s*)(LOBYTE|LOWORD|HIBYTE|HIWORD)\(this\)\s*=', ln)
-        if m:
-            ln = ln.replace('%s(this)' % m.group(2), '%s(*this)' % m.group(2), 1)
+            rhs = m.group(3).strip()
+            if rhs:
+                ln = '%s%s;' % (m.group(1), rhs)
+            else:
+                ln = ''
         m = re.match(r'^(\s*)(\*.*?)\s*\+=\s*([A-Za-z_]\w*);\s*$', ln)
         if m and '_DWORD' in m.group(2) and decls.get(m.group(3), ('', None))[0] == 'ptr':
             ln = '%s%s += (unsigned long)%s;' % (m.group(1), m.group(2), m.group(3))

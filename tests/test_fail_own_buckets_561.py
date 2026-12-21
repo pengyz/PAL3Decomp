@@ -37,3 +37,40 @@ def test_enum_increment_cast():
 def test_env_off():
     code = 'ECPKMode i;\nvoid g(){\n ++i;\n}\n'
     assert '++i;' in run(code, dis=True)
+
+
+def test_macro_this_pseudo_assignment_emits_rhs_only():
+    # Hex-Rays pseudo assignment to a byte/word of the `this` register must
+    # not become a real store through `*this`; binary sites are read-only.
+    for macro in ('LOBYTE', 'LOWORD', 'HIBYTE', 'HIWORD'):
+        code = 'int f(){\n  %s(this) = g_x;\n}\n' % macro
+        out = run(code)
+        assert '(%s)(*this)' % macro not in out
+        assert '(%s)(this)' % macro not in out
+        assert 'g_x;' in out
+        assert '= g_x' not in out
+
+
+def test_loword_this_assignment_emits_rhs_expr():
+    code = 'int f(){\n  LOWORD(this) = *(_WORD *)(v21[0] + 4);\n}\n'
+    out = run(code)
+    assert 'LOWORD(*this)' not in out
+    assert '*(_WORD *)(v21[0] + 4);' in out
+    assert not any(ln.rstrip().endswith('=') for ln in out.splitlines())
+
+
+def test_standalone_macro_this_has_no_dangling_assignment():
+    code = 'int f(){\n  LOBYTE(this);\n}\n'
+    out = run(code)
+    assert 'LOBYTE(*this)' not in out
+    assert not any(ln.rstrip().endswith('=') for ln in out.splitlines())
+
+
+def test_macro_non_this_assignment_untouched():
+    code = ('int f(){\n  LOBYTE(v6) = g_x;\n  LOWORD(v6) = 3;\n'
+            '  HIBYTE(v6) = 1;\n  HIWORD(v6) = 2;\n}\n')
+    out = run(code)
+    for ln in ('LOBYTE(v6) = g_x;', 'LOWORD(v6) = 3;',
+               'HIBYTE(v6) = 1;', 'HIWORD(v6) = 2;'):
+        assert ln in out
+    assert '(*this)' not in out
