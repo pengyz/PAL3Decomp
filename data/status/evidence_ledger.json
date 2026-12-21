@@ -8250,5 +8250,64 @@
       "verdict": "resolved",
       "note": "2026-12-21 after latent2+618 merge"
     }
+  },
+  {
+    "id": "ev_0485",
+    "subject": "MSVC6 free-function __thiscall probe (C4234)",
+    "claim": "用仓库 MSVC6 (12.00.8168, /nologo /TP /c /W3 /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /GX /GR /MT /Gd) 直测：自由函数或自由 fnptr typedef 的 __thiscall 均为 error C4234（/W0,/W1,/W4,/w 不变，exit 2）；#pragma warning(disable:4234)（include/pal3/ida_defs.h:301 全局同款）下 exit 0 但 __thiscall 被静默忽略，按 __cdecl 发射（?free_fn@@YAHH@Z，体同 __cdecl；viaptr 栈参调用方清；static 成员/extern \"C\" 同；仅非 static 成员函数得 ECX+ret N）。故 MSVC6 无合法自由函数 __thiscall；__fastcall 仅在 this 后无整型参数时 ABI 等价（float/double 仍上栈、ret N），第二个整型参数改走 EDX 而不等价。free_sig_decl 对自由函数丢 thiscall 按 cdecl 发射是唯一合法编译形；0x5359b0 等 16 条 free_helper_confirmed 的 ABI 修正应走类归属（或按签名证据的 __fastcall/asm 方案），不得发射自由 __thiscall。",
+    "evidence_refs": [
+      "docs/audit/2026-12-21-free-helper-thiscall-msvc6-probe.md",
+      "pipeline/_logs/loss_abi_msvc6_probe.log",
+      "pipeline/gen/data.py:17",
+      "pipeline/gen/data.py:27",
+      "pipeline/gen/data.py:42-44",
+      "tests/test_free_func_sig_decl.py"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-21",
+    "resolved": {
+      "date": "2026-12-21",
+      "verdict": "resolved",
+      "note": "Direct probe with repo MSVC6/CL.EXE 12.00.8168: probe_free_thiscall.cpp and probe_typedef.cpp exit 2 with error C4234; probe_disabled.cpp exit 0 but free __thiscall mangled/emitted as cdecl (?free_fn@@YAHH@Z, identical to __cdecl); probe_fastcall.cpp shows float/double stack+ret8/ret4 match, second int uses EDX. Log: pipeline/_logs/loss_abi_msvc6_probe.log; audit: docs/audit/2026-12-21-free-helper-thiscall-msvc6-probe.md"
+    }
+  },
+  {
+    "id": "ev_0486",
+    "subject": "stage5_fix_register_this_alias_reassign_boundary",
+    "claim": "stage5 _fix_register_this_alias only folds alias-> / (T*)alias before first value-changing reassignment (including compound/++/--), preserves reassignment and later uses, deletes alias=this only when no residual reference else keeps for F83; fixes ScreenEffectRingNode::Destroy binary [this+0xA8]/pTexArray=this+0x64 semantics (78 decomp functions output changed); post-loop S2 249/249 errors0 L1 646 link buckets0",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py:724",
+      "tests/test_stage5_this_alias_reassign.py:99",
+      "asm/pal3/decomp/ScreenEffectRingNode_Destroyint_004bf1d0.json",
+      "pal3/src/Misc/ScreenEffectRingNode.cpp:179",
+      "docs/audit/2026-12-20-stage5-degradation-audit.md",
+      "data/annotations/CHANGE_LOG.md",
+      "pipeline/_logs/loop_loss_p1_alias_20261221.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-21",
+    "resolved": {
+      "date": "2026-12-21",
+      "verdict": "resolved",
+      "note": "Isolated loop exit0: apply69.3s export316.7s codegen636.5s rc1 (known compile_regression 232/232 vs 249/249 TOLERATED) probe436.5s match99.4s; S2 249/249 errors0 L1 646 match3692/4181 link buckets0; base 646 no regression. Audited other P1 zero-active: 546 PMF/array/DWORD 0/0/0, 639 all 0 incl _sdtor_2 call0, 655 0; 597 FLOATPTR active1 CameraCtrl.cpp:200 scalar correct, PTRTRIPLE 0/0."
+    }
+  },
+  {
+    "id": "ev_0487",
+    "subject": "main_loop_alias_reassign_ev0486",
+    "claim": "main de92be11d 合并 this-alias 重赋值修正后权威 loop S2 249/249 errors0 L1 646，严格链接 249 objs errors{} unresolved0（无 /FORCE）",
+    "evidence_refs": [
+      "/home/peng/workspace/main_loop_after_this_alias.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-21",
+    "resolved": {
+      "date": "2026-12-21",
+      "verdict": "resolved",
+      "note": "2026-12-21 main loop + strict link after alias fix"
+    }
   }
 ]
