@@ -6531,3 +6531,9 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - **首轮严格 loop**（`pipeline/_logs/531hard_loop1.log`）：S2 **245/249**、errors **4**、L1 None；4 处旧 fail-open 站点（`PathObj.cpp:133`、`RoleSystem.cpp:1982`、`UIScene.cpp:150`、`free_functions.cpp:9293`）被拒后 C2660。据此补 SDK header fallback 与纯下标 cast 窄形，不放宽任意 NOSIG、不做站点白名单。
 - **测试**：`tests/test_531_explicit_this_calls.py` + `tests/test_c2440_batch531.py` **31 passed**。
 - **隔离 loop2**（`pipeline/_logs/531hard_loop2.log`）：apply 66.1s / export 304.6s / codegen 638.0s rc0 / probe 479.6s / match 109.7s；**S2 249/249 · errors 0 · L1 646 · matched 3693/4182 · link buckets 0**，EXIT=0。生成源相对改前快照 0 个 .cpp 行变化（仅 manifest 时间戳/根路径），4 处站点恢复，接受行变化 **0**。证据台账 **ev_0492（B/resolved）**。
+
+## 2026-12-22 UIBigMap::UpdateTransform nVal 局部类型 gbVec3D（ev_0494）
+
+- 病灶：`0x00418260 UIBigMap::UpdateTransform` 的局部 `nVal` 被 Hex-Rays 标为 `__int64`（8B），但源码按 12B `gbVec3D` 使用（ctor/operator-/AddVec3ToTarget sret 写入）。二进制 `0x418260 sub esp,0x4c`，`0x4188cf lea ecx,[esp+0x50]` 作为 `operator-` sret 指针，`0x4188d3-0x4188d8` 调 `0x56a2c8`；证明局部是 3-float 的 gbVec3D 而非 8B 整数。
+- 修复：`data/annotations/structs/UIBigMap.json` 0x00418260 methods 增 `"lvars": {"nVal": "gbVec3D"}`（仅类型覆盖，不改偏移/签名/布局）。
+- 验证：隔离 loop2 `pipeline/_logs/uibignval_loop2.log`（EXIT=0）：apply 68.8s / export 308.6s / codegen 657.9s / probe 500.9s / match 111.1s；S2 249/249 · errors 0 · L1 646 · link buckets 0；生成 `pal3/src/Misc/UIBigMap.cpp:209` 为 `gbVec3D nVal;`，后续 ctor/operator- 调用类型匹配。证据台账 **ev_0494（A/resolved）**。
