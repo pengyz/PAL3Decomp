@@ -7,6 +7,8 @@ from stages.stage5_fixup import (  # noqa: E402
     _fix_line_double_ptr_cast,
     _fix_line_self_ctor_extra_args,
     _fix_line_todo_member_call,
+    _fix_singleton_byvalue_decls,
+    _fix_static_method_calls,
 )
 
 
@@ -23,15 +25,22 @@ def test_non_double_slot_untouched():
     assert _fix_line_double_ptr_cast(line, vt) == line
 
 
-def test_self_ctor_extra_args_becomes_member_ctor():
+def test_self_ctor_extra_args_is_retired_fail_closed():
     code = 'void UIEmote::Reset(int a2)\n{\n  UIEmote::UIEmote((UIEmote *)((char *)this - 68), a2);\n}\n'
-    out = _fix_line_self_ctor_extra_args('  UIEmote::UIEmote((UIEmote *)((char *)this - 68), a2);', code)
-    assert '(( char *)this - 68)))->UIEmote::UIEmote();' in out or '->UIEmote::UIEmote();' in out
-    assert ', a2' not in out
+    line = '  UIEmote::UIEmote((UIEmote *)((char *)this - 68), a2);'
+    assert _fix_line_self_ctor_extra_args(line, code) == line
 
 
-def test_todo_member_call_becomes_inline_fnptr():
+def test_todo_member_call_is_retired_fail_closed():
     line = '        (((TaskBookUI *)LODWORD(v35)))->_todo_456200();'
-    out = _fix_line_todo_member_call(line)
-    assert '((void (__thiscall *)(TaskBookUI *))0x456200)' in out
-    assert '->_todo_' not in out
+    assert _fix_line_todo_member_call(line) == line
+
+
+def test_static_method_call_rewrite_is_retired_fail_closed():
+    code = '  ((SomeClass *)0)->StaticOrMember(x);\n'
+    assert _fix_static_method_calls(code) == code
+
+
+def test_singleton_byvalue_rewrite_is_retired_fail_closed():
+    code = '  gbSingleton_Math math;\n'
+    assert _fix_singleton_byvalue_decls(code) == code

@@ -6439,3 +6439,14 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - `tests/test_637_fail_units.py::test_jumpout_return_nonvoid`：断言非 void 与 void 的 JUMPOUT 体均原样返回（无 `return 0` 合成、JUMPOUT 保留）。
 - 定向：`pytest tests/test_637_fail_units.py` 4 项中 `test_jumpout_return_nonvoid`/`test_unknown_libname_declared`/`test_member_zero_subscript_scalar_only` 3 passed；`test_asm_operand_decls` 为既有失败（静止树上同样失败，`dword_D8BEC4` 现由 globals 注册表发射 `extern int`，与本改动无关）。
 - 隔离 `loss-jumpret` full loop（`pipeline/_logs/loss_jumpret_loop1.log`）：apply rc=0/68.8s · export rc=0/311.3s · codegen rc=1/624.6s（已知恒红 compile_regression，TOLERATED）· probe rc=0/451.1s · match rc=0/105.0s；**S2 249/249 · errors 0 · L1 644 · link buckets 0**；生成树无 `return 0; // C4716` 残留。
+
+
+## 2026-12-21 stage5 latent 语义改写退役（ev_0477）
+
+- `pipeline/gen/stages/stage5_fixup.py`：`_fix_static_method_calls`、`_fix_singleton_byvalue_decls`、`_fix_line_self_ctor_extra_args`、`_fix_line_todo_member_call` 均改为 no-op/fail-closed。审计时当前生成源四处均 0 命中；这些规则原会无证据地把空 this 成员调用改成静态调用、把值对象改成指针、丢弃构造实参或把 `_todo_*` 伪名转成固定地址调用，属 latent 降级。新增/更新 `tests/test_stage5_lost4_rules.py` 四条原样返回断言（6 passed）。隔离 loop 与主库复核见审计 §15。
+
+
+## 2026-12-21 0x00456200 自由函数恢复（ev_0478）
+
+- latent `_fix_line_todo_member_call` 退役后 loop 暴露 `UIScenePanel.cpp` 调用 `TaskBookUI::_todo_456200(v35)` 无法编译；二进制 0x456200 为 cdecl int(int)，唯一 caller 0x44df32 (UIScenePanel::StopAllSounds) 传 TaskBookUI 选择索引；体内 `UIGameFrm::Load(&g_gamefrm,0)` → `GetSaveDataManager()` → `Actor::DoSceneTransition(...,nSaveIndex)`。
+- `data/annotations/decompile_plan/entity_decisions.json` 0x00456200 由 exclude 改 decompile；`data/annotations/functions.json` 新增 `LoadTaskBookSaveGame` cdecl int(int nSaveIndex)；新增 `tests/test_456200_load_task_book_save.py`。隔离 loop3（apply64.7/export298.3/codegen620.0/probe442.6/match100.4s）通过：S2 249/249、errors0、L1 644、link buckets 0；生成源直接调用 `LoadTaskBookSaveGame` 符号。

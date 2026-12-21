@@ -181,3 +181,22 @@ PY
 两全局已补 `globals.json`；`_declare_leaked_nval_locals` 与 `_fix_614_nval_ptr` 改为 no-op（后续泄漏由编译/链接 fail-closed，必须补注解）。pytest 4 passed；隔离 loop S2 249/249 errors0 L1 644 link0；生成源确认使用两全局且无 P-A5 注释/局部。
 
 **主库权威复核（2026-12-21 07:12）**：合并 `f129976b2` 后主库 loop（`/home/peng/workspace/main_loop_after_leaklocal.log`）apply62.7/export282.6/codegen593.1/probe432.7/match101.9s；**S2 249/249 · errors 0 · L1 644 · link buckets 0**，生成源使用 `g_nScriptFogParamC` / `g_nPendingCombatRoleIndex`，无 P-A5 局部注入。
+
+
+## 15. latent stage5 语义改写规则退役（2026-12-21；ev_0477）
+
+- 按 §2 P1 清单，对四条规则做当前生成源扫描：`((Cls*)0)->Method(`、`gbSingleton_<T> var;`、自对象构造带额外实参、`_todo_<hex>` 成员调用均为 **0 处**。
+- 这四条规则没有二进制/ABI 证据，且都会在输入重现时静默改变语义：
+  - `_fix_static_method_calls` 无条件把 `((Cls*)0)->Method()` 改成 `Cls::Method()`，将成员调用改为静态调用；
+  - `_fix_singleton_byvalue_decls` 把 `gbSingleton_<T> v;` 的值类型/生命周期改为指针；
+  - `_fix_line_self_ctor_extra_args` 丢弃构造实参 `extra`；
+  - `_fix_line_todo_member_call` 把伪语义 `_todo_HHHHHH` 名称编码为未验证地址的函数指针调用。
+- 四条函数均改为 no-op / fail-closed，保留原生成行以便编译暴露；`tests/test_stage5_lost4_rules.py` 增加/更新针对四条规则的“原样返回”测试（6 passed）。后续复现必须走 annotation/IDA 取证，不得在 codegen 层编造静默修复。
+
+
+### 15.1 活跃输入：0x00456200 的真实自由函数恢复（ev_0478）
+
+retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中 `TaskBookUI::_todo_456200(v35)` 无成员定义（旧 `_fix_line_todo_member_call` 会改写为 `(*(void (__cdecl *)(...))0x456200)(v35)`，此前被生成源计数掩盖）。二进制核对 0x456200：
+- 唯一 caller `0x44df32`（UIScenePanel::StopAllSounds）`push ecx; call 0x456200; add esp,4`，cdecl 1 个栈参数；参数来自 `m_hSettingsUI->+0x1fd30`（TaskBookUI 选择索引，+0x1fd38 为有效标志）；
+- 函数体：`push 0; mov ecx,&g_gamefrm; call UIGameFrm::Load` → `mov eax,[esp+4]; push eax; call GetSaveDataManager(0x5394f0); mov ecx,eax; call Actor::DoSceneTransition(0x537a90); ret`，返回 `int`（EAX 来自 DoSceneTransition）。
+- 已把 entity decision 0x00456200 从 skip/exclude 改为 `decompile`，functions.json 登记 `LoadTaskBookSaveGame`（cdecl int(int nSaveIndex)），新增 `tests/test_456200_load_task_book_save.py`（1 passed）与 ev_0478（A/resolved）。隔离 loop3（apply64.7/export298.3/codegen620.0/probe442.6/match100.4s）通过：S2 249/249、errors0、L1 644、link buckets 0；生成 `free_functions.h:163` 声明 `int LoadTaskBookSaveGame(int nSaveIndex)`，`UIScenePanel.cpp` 直接调用符号。

@@ -2233,6 +2233,22 @@
   },
   "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
  },
+ "0x00456200": {
+  "name": "LoadTaskBookSaveGame",
+  "sig_model": {
+   "return": "int",
+   "cc": "cdecl",
+   "params": [
+    {
+     "name": "nSaveIndex",
+     "type": "int"
+    }
+   ],
+   "varargs": false,
+   "pending": false
+  },
+  "source": "ev_0478: 0x456200 cdecl int(int) free helper; only caller 0x44df32 UIScenePanel::StopAllSounds pushes TaskBookUI selection index (+0x1fd30), body pushes 0 + ecx=g_gamefrm -> UIGameFrm::Load, then GetSaveDataManager() -> Actor::DoSceneTransition(&g_ActorSaveData,nSaveIndex); old skip auto-name TaskBookUI::_todo_456200 removed"
+ },
  "0x0053b010": {
   "name": "ActVecUninitCopy",
   "source": " | [函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）（修形：补约定前缀）；调用面 Actor::LoadActions | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",

@@ -554,12 +554,13 @@ def _fix_zero_param_calls(code):
 
 
 def _fix_static_method_calls(code):
-    """Convert ((ClassName *)0)->Method() to ClassName::Method() for static methods."""
-    code = re.sub(
-        r'\(\((\w+)\s*\*\)\s*0\)\s*->\s*(\w+)\s*\(',
-        r'\1::\2(',
-        code
-    )
+    """RETIRED (ev_0477): null-this -> static rewrite had no static-method proof.
+
+    It rewrote ((Class *)0)->Method() to Class::Method() unconditionally, which
+    turns a member call on a null object into a static call and can change both
+    ABI and observable behavior.  Current generated corpus has zero such inputs;
+    remaining cases must fail compilation and be fixed by annotations instead.
+    """
     return code
 
 
@@ -1683,22 +1684,14 @@ def _fix_float_literal_form(code, ctx):
 
 
 def _fix_singleton_byvalue_decls(code):
-    """[family rule 20261124] gbSingleton_<T> instances (PAL3A PDB: empty
-    class size=1 + static pSingleton) hold a transparent wrapper pointer.
-    hexrays misdeclares small-type locals by value (corpus
-    `gbSingleton_X vN; // ebp`) -> normalize by-value decls to pointer
-    decls. Later *(_DWORD*)&vN reads keep identical semantics."""
-    if "gbSingleton_" not in code:
-        return code
-    out = []
-    for line in code.split("\n"):
-        m2 = re.match(r"^(\s*)gbSingleton_(\w+)\s+(\w+)\s*;(\s*//.*)?$", line)
-        if m2:
-            line = "%sgbSingleton_%s *%s; // %s" % (
-                m2.group(1), m2.group(2), m2.group(3),
-                (m2.group(4) or "").strip())
-        out.append(line)
-    return "\n".join(out)
+    """RETIRED (ev_0477): by-value -> pointer declaration rewrite was speculative.
+
+    Changing a local's type/lifetime from a gbSingleton value to a pointer is not
+    an equivalence proof; it was based on a PDB hint and current generated corpus
+    has zero hits.  Keep the source as decompiled and require annotation evidence
+    if this shape recurs.
+    """
+    return code
 
 
 _PMF_INT_CAST_RE = re.compile(
@@ -2482,30 +2475,24 @@ def _fix_line_double_ptr_cast(line, vt):
 
 
 def _fix_line_self_ctor_extra_args(line, code):
-    """[#402] 自分对象构造少参：`C((C *)((char *)this - N), extra)` -> 去 trailing。
+    """RETIRED (ev_0477): dropped trailing constructor arguments without proof.
 
-    只在同一函数内、被调类等于当前类时生效；参数表以注解 sig 为准的零参构造。
+    The rewrite turned C((C*)((char*)this-N), extra) into a zero-arg constructor
+    call and discarded `extra`, whose evaluation may be observable.  No current
+    generated line matches; keep the original line so annotation/signature work
+    must resolve it.
     """
-    m = re.match(r'^(\s*)(?:([A-Za-z_]\w*)::)?([A-Za-z_]\w*)\(\(\3 \*\)\(\(char \*\)this - (\d+)\), .+\);$', line)
-    if not m:
-        return line
-    cls = m.group(3)
-    return '((( %s *)((char *)this - %s)))->%s::%s();' % (cls, m.group(4), cls, cls)
+    return line
 
 
 def _fix_line_todo_member_call(line):
-    """[#402] 未落库的 `_todo_HHHHHH` 成员调用 -> 自包含函数指针调用。
+    """RETIRED (ev_0477): pseudo-name _todo_ member call must not become a fnptr.
 
-    这类名字来自 decomp 的 `Class::_todo_HHHHHH(...)`（目标不在 ida_structs.methods），
-    生成侧直接发成员调用会 C2039。改为按名字里的地址走函数指针，零依赖头声明。
+    The old rewrite encoded an unverified address from a _todo_HHHHHH pseudo-name
+    into a thiscall function pointer, violating naming and attribution rules.
+    Keep the line unchanged so it fails closed.
     """
-    m = re.match(r'^(\s*)\(\(\(([A-Za-z_]\w*(?:::[A-Za-z_]\w*)*) \*\)(.*)\)\)->_todo_([0-9A-Fa-f]{6,8})\(\);$', line)
-    if not m:
-        return line
-    return '%s((void (__thiscall *)(%s *))0x%s)((%s *)%s);' % (
-        m.group(1), m.group(2), m.group(4), m.group(2), m.group(3))
-
-
+    return line
 
 
 def _fix_ptr_misc_families(code, ctx):
