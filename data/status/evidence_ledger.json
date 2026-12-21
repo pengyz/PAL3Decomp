@@ -8187,5 +8187,52 @@
       "verdict": "resolved",
       "note": "commit 0351b3ec9; isolated loop pal3_wt_loss_addr/pipeline/_logs/loss_addr_loop1.log S2 249/249 errors0 L1 644 link compounds0; tests 15 pass"
     }
+  },
+  {
+    "id": "ev_0482",
+    "subject": "stage5 546/572/637 latent rewrites retired (loss-latent2)",
+    "claim": "stage5_fixup.py 退役 _RE546_VOID_CAST comma 子规则、_fix_572_overloaded_pmf 重载 PMF ABI cast、_fix_637_unknown_libname extern varargs 声明合成；572/637 改为 no-op 并从 run 调用链移除。活跃 BinkClose 实例改由 441 输出 ((int (__stdcall *)(void *))BinkClose)(...)（保持单次调用/EAX 返回、非 comma）；未知 libname 保持原样 fail-closed。",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py:5291",
+      "pipeline/gen/stages/stage5_fixup.py:5317",
+      "pipeline/gen/stages/stage5_fixup.py:5649",
+      "pipeline/gen/stages/stage5_fixup.py:5920",
+      "pipeline/gen/stages/stage5_fixup.py:6339",
+      "tests/test_c2440_mfp_void_cast.py",
+      "tests/test_572_overloaded_pmf.py",
+      "tests/test_637_fail_units.py",
+      "tests/test_c2440_bitcast.py",
+      "docs/audit/2026-12-20-stage5-degradation-audit.md"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-21",
+    "resolved": {
+      "date": "2026-12-21",
+      "verdict": "resolved",
+      "note": "隔离 loop 读数见 pipeline/_logs/loss_latent2_loop1.log；当前生成源 BinkClose comma 实例 1 处（非 0），未知libname 0 处；BinkClose SDK void 不可改，CloseBinkVideo 二进制直接使用 EAX 返回。"
+    }
+  },
+  {
+    "id": "ev_0483",
+    "subject": "stage5_fix_618_generic_retirement",
+    "claim": "stage5 _fix_618_free_artifacts generic varargs placeholder conversions (nearby/crt_sub/atexit SingletonThunk/_auto pseudo-methods incl VFileSystem::_auto_4221d0) retired fail-closed; 0x005359b0 annotated as thiscall free helper UpdateSceneEffectInput, 0x00539530 as cdecl void CleanupActorSaveData; isolated loss-618 loop2 S2 249/249 errors0 L1 645 link buckets0",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py",
+      "data/annotations/functions.json",
+      "data/annotations/decompile_plan/entity_decisions.json",
+      "data/annotations/decompile_plan/external_exclusions.json",
+      "tests/test_618_free_artifacts.py",
+      "tests/test_loss_618_annotation_recovery.py",
+      "pipeline/_logs/loss_618_loop2.log"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-21",
+    "resolved": {
+      "date": "2026-12-21",
+      "verdict": "resolved",
+      "note": "Resolved by isolated loss-618 loop2: apply rc0/73.4s export rc0/309.5s codegen rc0/665.0s probe rc0/455.5s match rc0/101.4s; S2 249/249 errors0 L1 645 link buckets0 (pipeline/_logs/loss_618_loop2.log). Evidence-based concrete fixes kept (KbdHookProc, void** g_pScriptObjArray cast, PAL3* g_CurrentTime cast, _load_618_fastcall_names cc fix)."
+    }
   }
 ]
