@@ -13276,10 +13276,11 @@
   "type": "CScreenMode"
  },
  "0x01894970": {
-  "category": "const_data",
-  "name": "Data",
-  "source": " | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "BYTE"
+  "category": "game_state",
+  "name": "g_cdDrivePath",
+  "name_note": "CD 驱动器根路径缓冲（char[260]）：WinMain 0x541a8c memset(&g_cdDrivePath,0,0x104)，PAL3_ReadRegistryStr 读 CDriver，strcat 补反斜杠，sprintf(\"%sMovie\")；DetectCDDrive 0x541860 qmemcpy(RootPathName)；下一全局 0x01894a74 距 0x104；设计文档 2026-05-01 §0x01894970 已记 char[260] g_cdDrivePath。",
+  "source": "[2026-12-21] 修复 G3 误标 const_data/BYTE：二进制写入与 0x104 边界证明应为可变 char[260]（ev_0476）。",
+  "type": "CHAR[260]"
  },
  "0x01894a74": {
   "category": "const_data",

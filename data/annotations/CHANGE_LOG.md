@@ -6419,3 +6419,10 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - `pipeline/gen/stages/stage5_fixup.py`：删除 P-A4 块（此前按 `sprintf(Buffer,` 在函数定义后合成 `char Buffer[260]`，遮蔽持久全局），改为退役注释；未声明标识符改为编译/链接层 fail-closed，由注解层补绑定。
 - 新增 `tests/test_p_a4_buffer_retired.py`：断言 stage5 不再合成局部 `char Buffer[260]`，并锁定全局注解名/类型/证据锚点；`pytest tests/test_p_a4_buffer_retired.py` 2 passed。
 - 证据台账 ev_0475（A/resolved）。隔离 `loss-pabuf` full loop 实测（`pipeline/_logs/loss_pabuf_loop1.log`）：apply rc=0/74.9s · export rc=0/319.6s · codegen rc=1/640.1s（已知恒红 compile_regression 232/232 vs 实况 249/249，TOLERATED）· probe rc=0/453.3s · match rc=0/102.9s；**S2 249/249 · errors 0 · L1 644 · link buckets 0**。生成源 `pal3/src/Combat/CCBAttackSequen.cpp:389` InitCombatSlot 无 `P-A4`/`char Buffer[260]`，sprintf 与 CreateFromTemplate 均使用 `g_szCombatSlotButtonTexturePath`；`pal3/src/globals.h:2048` 声明 `extern char g_szCombatSlotButtonTexturePath[]; // 0x017a89e8`，`pal3/src/globals.cpp:2397` 定义 `char g_szCombatSlotButtonTexturePath[256]`。
+
+## 2026-12-21 CD 根路径缓冲 `Data` 类型修复（ev_0476）
+
+- `data/annotations/globals.json` 全局 `0x01894970`：`Data` / `const_data` / `BYTE` → `g_cdDrivePath` / `game_state` / `CHAR[260]`。
+- A 级证据：`WinMain` 0x541a8c `memset(&Data, 0, 0x104)`；`PAL3_ReadRegistryStr("CDriver", ...)` 写入、`strcat` 补反斜杠、`sprintf("%sMovie", ...)`；`DetectCDDrive` 0x541860 `qmemcpy(&Data, RootPathName, result)`；下一注解全局 `0x01894a74` 距离 0x104（260B）；设计文档 `2026-05-01-pal3-phase1-framework-design.md:166` 记录 `char[260] g_cdDrivePath`。旧的 1 字节 `extern BYTE Data` 会让这些写入越界覆盖相邻 BSS。
+- 隔离 `data-cdbuf` full loop（`pipeline/_logs/data_cdbuf_loop1.log`）：S2 249/249 · errors 0 · L1 644；生成 `globals.h:1382 extern CHAR g_cdDrivePath[260]`、`globals.cpp:2604` 定义；`free_functions.cpp:11744/11787-11796` 使用该全局，`memset` 改为 `sizeof(g_cdDrivePath)`。新增 `tests/test_cd_drive_path_global.py`。
+- 证据台账 ev_0476（A/resolved）。
