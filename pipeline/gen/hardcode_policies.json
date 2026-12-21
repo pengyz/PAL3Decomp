@@ -79,7 +79,7 @@
     {
       "rule": "c2440_mfp_void_cast_546",
       "enabled": true,
-      "reason": "C2440 生成端四形态：成员函数指针直转 cdecl / void 调用 cast / 数组槽 psz 指针 / _DWORD 槽指针成员；均为生成器对齐错，注解层不可表达。",
+      "reason": "C2440 生成端四形态：成员函数指针直转 cdecl / void 调用 cast / 数组槽 psz 指针 / _DWORD 槽指针成员；均为生成器对齐错，注解层不可表达。（2026-12-21 复核：PMF/数组 psz/_DWORD 三形态仍活跃命中 2/1/1，保留）",
       "env": "PAL3_DISABLE_546_MFP",
       "evidence": [
         "CCBStage.cpp:7903/UIBigMap.cpp:282 (mfp→cdecl)",

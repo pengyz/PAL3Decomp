@@ -1,4 +1,4 @@
-"""#597 stage5 规则回归：STRUCT0 退役（fail-closed），FLOATPTR/PTRADD/PTRTRIPLE 保留。"""
+"""#597 stage5 规则回归：STRUCT0/PTRTRIPLE 第二形退役（fail-closed），FLOATPTR/PTRADD/PTRTRIPLE 第一形保留。"""
 import importlib.util
 import sys
 from pathlib import Path
@@ -82,7 +82,7 @@ def test_ptradd_rule_preserved():
     assert '(char *)(v1 + 4)' in out
 
 
-def test_ptrtriple_rule_preserved():
+def test_ptrtriple_second_form_retired_untouched():
     src = (
         'void f()\n'
         '{\n'
@@ -93,7 +93,22 @@ def test_ptrtriple_rule_preserved():
         '}\n'
     )
     out = _s5._fix_597_rules(src)
-    assert 'a = (char *)a + ((char *)b - (char *)c);' in out
+    assert out == src
+    assert '((char *)b - (char *)c)' not in out
+
+
+def test_ptrtriple_first_form_preserved():
+    src = (
+        'void f()\n'
+        '{\n'
+        '  char *v1;\n'
+        '  char *b;\n'
+        '  char *c;\n'
+        '  b = (char *)&g +(char *)(v1 + 4) - (char *)c;\n'
+        '}\n'
+    )
+    out = _s5._fix_597_rules(src)
+    assert '+((char *)(v1 + 4) - (char *)c)' in out
 
 
 def test_597_rules_env_kill_switch(monkeypatch):

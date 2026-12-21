@@ -2619,6 +2619,9 @@ def _fix_597_rules(code, ctx=None):
        是 int 构造/偏移写入——两者被 STRUCT0 改成 float 位型写后数值损坏。
        现在 fail-closed：不猜测、不改写，让编译暴露真实类型问题。env
        PAL3_DISABLE_597_STRUCT0 仅为兼容旧调用保留，已无效果。
+    4) PTRTRIPLE 第二形 `(char *)A + (char *)B - (char *)C` 已退役（2026-12-21，
+       零命中）；第一形 `+(char *)(ptr + N) - (char *)X` 保留（当前 1 处活跃命中，
+       修复 RoleSystem.cpp:4051 C2110）。STRUCT0 退役见上条。
     """
     import os as _os597
     if _os597.environ.get('PAL3_DISABLE_597_RULES'):
@@ -2677,14 +2680,6 @@ def _fix_597_rules(code, ctx=None):
         code = re.sub(
             r'\+\(char \*\)\((\w+) \+ (\d+)\)\s*-\s*\(char \*\)([^;\n)]+)',
             r'+((char *)(\1 + \2) - (char *)\3)', code)
-    # --- 2b) (char*)A + (char*)B - (char*)C → A + (B - C)（三指针四则 C2110）
-    if not _os597.environ.get('PAL3_DISABLE_597_PTRTRIPLE'):
-        def _triple(m):
-            a, b, c = m.group(1), m.group(2), m.group(3)
-            return '%s + (%s - %s)' % (a, b, c)
-        code = re.sub(
-            r'((?:\(\s*char\s*\*\s*\))[^;+]+?)\s*\+\s*((?:\(\s*char\s*\*\s*\))[^;+]+?)\s*-\s*((?:\(\s*char\s*\*\s*\))[^;]+?)(?=[;)])',
-            _triple, code)
     # --- 3) STRUCT0 退役（ev_0479）：见 docstring；不在此处做任何 struct 文本改写。
     return code
 
@@ -5969,61 +5964,19 @@ def _fix_637_member_zero_subscript(code):
     return re.sub(r'\b(g_\w+)\.([A-Za-z_]\w*)\[0\]', rep, code)
 
 
-_639_SKIP_CALLS = None
-
-
-def _639_skip_call_map():
-    """[#639] plan 里 type=skip 且不在 functions.json 的函数名 → VA。"""
-    global _639_SKIP_CALLS
-    if _639_SKIP_CALLS is not None:
-        return _639_SKIP_CALLS
-    _639_SKIP_CALLS = {}
-    try:
-        import json as _json
-        _plan = _annotation_path('decompile_plan', 'entity_decisions.json')
-        _funcs = _annotation_path('functions.json')
-        _entries = _json.load(open(_plan))
-        _known = set()
-        try:
-            _raw = _json.load(open(_funcs))
-            if isinstance(_raw, dict):
-                for _v in _raw.values():
-                    if isinstance(_v, dict) and _v.get('name'):
-                        _known.add(_v['name'])
-        except Exception:
-            pass
-        for _e in _entries:
-            if not isinstance(_e, dict) or _e.get('type') != 'skip':
-                continue
-            _n = str(_e.get('name') or '')
-            if not re.fullmatch(r'[A-Za-z_]\w*', _n) or _n in _known:
-                continue
-            try:
-                _va = int(_e.get('va'), 0)
-            except (TypeError, ValueError):
-                continue
-            _639_SKIP_CALLS[_n] = _va
-    except Exception:
-        _639_SKIP_CALLS = {}
-    return _639_SKIP_CALLS
-
-
-_639_LONG_PARAM_RX = re.compile(r'(\(__thiscall \*\*\)\([^;()]*?)LONG \*')
-_639_CLASS_CAST_RX = re.compile(r'\((float|double)\)\(\(([A-Za-z_]\w*)\)\(')
 _639_OPERATOR_SHAPE_RX = re.compile(r'_PmfToInt\(([A-Za-z_]\w*::operator)\)([-+*/%])')
-_639_FUNDAMENTAL = set(
-    'int char short long float double void unsigned signed DWORD WORD BYTE BOOL LONG'.split())
 
 
 def _fix_639_cleanup(code):
-    """[#639] 六单元收尾通用文本修（env PAL3_DISABLE_639_CLEANUP=1 关闭）。"""
+    """[#639] 六单元收尾（env PAL3_DISABLE_639_CLEANUP=1 关闭）。
+    2026-12-21 部分退役：LONG 参数 / class cast / skip-call 绝对地址三条在当前生成源
+    零命中，改为 fail-closed 不改写（原样留给编译暴露）；operator PMF 形状
+    （UIBigMap.cpp:276，1 处）、上下文 `(int *)&this->` 实参 cast（153 处 C2664）、
+    FogParam.type→mode（UIManager.cpp:108 C2039，1 处）仍有活跃命中，保留原行为。"""
     import os as _os639
     if _os639.environ.get('PAL3_DISABLE_639_CLEANUP') == '1':
         return code
-    code = _639_LONG_PARAM_RX.sub(r'\1int *', code)
     code = _639_OPERATOR_SHAPE_RX.sub(lambda m: '_PmfToInt(&%s%s)' % (m.group(1), m.group(2)), code)
-    code = _639_CLASS_CAST_RX.sub(
-        lambda m: m.group(0) if m.group(2) in _639_FUNDAMENTAL else '(%s)((' % m.group(1), code)
     # `*(void (**)(int *, ...))E)( &this->LONG成员, ...)`：参数声明被归一成 int*，
     # 实参仍是 LONG*（POINT 的 y 等）⇒ 逐行把该调用里的 &this-> 实参补 int* cast。
     _out639 = []
@@ -6034,9 +5987,6 @@ def _fix_639_cleanup(code):
         _out639.append(_ln)
     code = '\n'.join(_out639)
     code = re.sub(r'(FogParam\s*(?:\.|->)\s*)type\b', r'\1mode', code)
-    for _name, _va in _639_skip_call_map().items():
-        code = re.sub(r'(?<![\w:>])%s\s*\(' % re.escape(_name),
-                      '((void (__cdecl *)(...))0x%08X)(' % _va, code)
     return code
 
 
@@ -6196,7 +6146,9 @@ def fix_bare_this_float_bitcast(code):
 def fix_gbcolorquad_member_arg_cast(code):
     """[655] fresh RebuildCaptionPage emits `(int *)&this->m_btnPar[0].m_color`
     as a gbColorQuad* argument (member type is gbColorQuad; C2664).  Correct the
-    pointer cast to the member's declared type.  env: PAL3_DISABLE_655_GBCOLOR=1."""
+    pointer cast to the member's declared type.  env: PAL3_DISABLE_655_GBCOLOR=1.
+    2026-12-21 复核：该输入由 639 的 `(int *)&this->` 实参补全在 LineupUI.cpp:7152
+    产生（1 处链路命中），不是零命中，故保留。"""
     if not code:
         return code
     if os.environ.get('PAL3_DISABLE_655_GBCOLOR') == '1':
@@ -6349,7 +6301,9 @@ def _fix_c2440_mfp_void_cast(code):
     """成员函数指针不能直接 cast 成 cdecl 函数指针（C2440），先经 unsigned long。
     原 546 的 void 调用 comma 子规则已退役（见 CHANGE_LOG / audit §19）：
     `(T)(unsigned long)(BinkClose(...))` 不再改写为 `(T)(BinkClose(...), 0)`；
-    活跃 BinkClose 实例由 441 的 int 返回型函数指针调用处理。"""
+    活跃 BinkClose 实例由 441 的 int 返回型函数指针调用处理。
+    2026-12-21 复核：PMF/数组 psz/_DWORD pmember 三条仍有活跃命中
+    （2/1/1），分别修复 C2440/C2664，保留原行为。"""
     code = _RE546_MFP_CAST.sub(
         lambda m: '%s_PmfToInt(%s)' % (m.group(1), m.group(2)), code)
     out = []

@@ -287,3 +287,18 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 - 主库合并 `de92be11d`（`_fix_register_this_alias` 只折叠首次值改变之前的别名；78 个 decomp 函数输出改变，证据 ev_0486）后运行 `/home/peng/workspace/main_loop_after_this_alias.log`：apply 67.5s · export 313.7s · codegen 639.3s rc0 · probe 443.1s · match 99.0s；**S2 249/249、errors 0、L1 646、link buckets 0**；match matched 3692/4181。
 - 严格链接 `pipeline/link_probe.py --census data/status/probe_census.json --keep-objs`（日志 `/home/peng/workspace/strict_link_after_this_alias.log`）：249 objs、无 `/FORCE`；`linker errors by code: {}`、`unresolved 0`、`duplicates 0`、`lib_overrides 0`。证据台账 ev_0487（A/resolved）。
 - 主库 HEAD `de92be11d`（后续仅文档/证据提交），当前 loop 基线 L1 646；无运行中主库 loop；loop 生成产物未提交。
+
+## 25. latent P1 规则“零命中退役”复核与部分退役（2026-12-21；ev_0488）
+
+- **病灶层**：`pipeline/gen/stages/stage5_fixup.py` 的 stage5 文本改写位于 codegen 后段，消费者是 `pal3/src/**/*.cpp`。ev_0486 记的“post-loop 生成源 0/0/0”是在**规则已经改写之后**的产物上扫原始模式，不能证明规则零命中；全退役首轮 `pipeline/_logs/loss_zero_loop1.log` 立刻暴露真活跃输入：S2 243/249、errors 7（C2440/C2664/C2110/C2039）、L1 None，17 个生成 cpp 相对基线变化（如 `Combat/CCBStage.cpp:7812`、`Combat/CCBStageScene.cpp:1699`、`Misc/UIBigMap.cpp:276`、`Role/RoleSystem.cpp:4051`、`UI/UIManager.cpp:108`、`UI/PropUI.cpp:1428`）。根因：把规则**输入**在带规则管道下的输出模式误当成了**输入**命中数。
+- **本轮真正退役的子规则（生成源零命中/零调用，fail-closed 不再文本猜测）**：
+  - `_fix_639_cleanup`：LONG 参数 / class cast / skip-call 绝对地址三条。skip map 动态实测唯一键 `_sdtor_2`（0x00420430），全生成源调用 **0**；旧 `_639_SKIP_CALLS`/`_639_LONG_PARAM_RX`/`_639_CLASS_CAST_RX` 及其调用与控制流删除。
+  - `_fix_597_rules`：PTRTRIPLE 第二形 `(char *)A + (char *)B - (char *)C`（旧生成源原始形态 0 命中）；保留第一形。
+- **经证据拒绝退役、必须保留的活跃子规则**：
+  - `_fix_c2440_mfp_void_cast` 三支均活跃：PMF/cdecl 中转 **2**（`Combat/CCBStage.cpp:7812` `gbOBBox::GetCenter`、`Misc/UIBigMap.cpp:276` `gbVec3D::operator-`）、数组 `psz` **1**（`Combat/CCBStageScene.cpp:1699`）、`_DWORD` pmember **1**（`UI/PropUI.cpp:1428`）。函数与调用保留，`hardcode_policies.json` 的 `c2440_mfp_void_cast_546` 保持 `enabled: true`。
+  - `_fix_639_cleanup`：operator PMF 形 **1**（`Misc/UIBigMap.cpp:276` `gbVec3D::operator-`，全退役时暴露为 `_PmfToInt(gbVec3D::operator)-`）、上下文 `(int *)&this->` 实参 cast **153**（如 `Misc/UIBigMap.cpp:1759` C2664）、`FogParam.type→mode` **1**（`UI/UIManager.cpp:108` C2039）。三支原样保留。
+  - `_fix_655` 不是零命中：其输入由 639 的实参 cast 在 `Misc/LineupUI.cpp:7152` 链路产生 **1** 处（生成 `(gbColorQuad *)((gbColorQuad *)&this->m_btnPar[0].m_color)`），保留且必须在 639 之后。
+  - `_fix_597_rules` FLOATPTR 活跃 **1**（`Scene/CameraCtrl.cpp:200`）和 PTRTRIPLE 第一形活跃 **1**（`Role/RoleSystem.cpp:4051`，修 C2110），原样保留；STRUCT0 已按 ev_0479 退役。
+- **生成源语义不变复核**：部分退役后 fresh 生成 `pal3/src` 与编辑前 seed 逐文件 diff 为空（仅 `_manifest.json` 时间戳差异）；fresh 扫描均验证退役旧形为 0（LONG/class/`_sdtor_2` skip call/PTRTRIPLE form2），保留形仍为活跃命中。
+- **测试**：`tests/test_639_fail_units2.py`（class cast/LONG param/skip call/`_sdtor_2` 原样；operator/FogParam/arg cast 仍改写）、`tests/test_597_struct0.py`（第二形原样、第一形保留、FLOATPTR/PTRADD 保持）；`tests/test_annotation_read_guard.py` helper 配额 6→4（删除 `_639_skip_call_map` 两次直读调用）。定向 pytest `test_c2440_mfp_void_cast.py test_639_fail_units2.py test_fresh_653_655_fixes.py test_597_struct0.py test_annotation_read_guard.py test_stage5_this_alias_reassign.py` = **37 passed**。
+- **隔离 loop**：`pipeline/_logs/loss_zero_loop2.log`，命令 `PROBE_WORKERS=1 PROBE_TIMEOUT=180 /home/peng/.pyenv/versions/3.10.14/bin/python pipeline/cli.py loop --expect-s2 249/249 --expect-errors 0 --expect-l1 646`，**EXIT=0**；apply 70.2s · export 315.2s · codegen 669.0s · probe 487.3s · match 112.2s；**S2 249/249 · errors 0 · L1 646 · match matched 3692/4181 · link buckets 0**；既有恒红 `compile_regression` 232/232 vs 实况 249/249 标 TOLERATED。L1 与 base 646 持平，无新 perfect、无回退；生成源语义不变。证据台账 **ev_0488（B/resolved）**。

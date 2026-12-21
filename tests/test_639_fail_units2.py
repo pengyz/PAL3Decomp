@@ -1,4 +1,8 @@
-"""#639 六单元收尾：五条通用文本修的回归测试。"""
+"""#639 六单元收尾：2026-12-21 部分退役后的回归测试。
+
+退役（当前生成源零命中，fail-closed 不改写）：LONG 参数、class cast、skip-call 绝对地址。
+保留（活跃命中，修复 C2664/C2039）：operator PMF 形状、上下文 int* 实参 cast、FogParam.type。
+"""
 import sys
 from pathlib import Path
 
@@ -21,13 +25,19 @@ def test_operator_shape_repaired():
     assert '_PmfToInt(gbVec3D::operator)' not in out
 
 
-def test_class_name_arith_cast_dropped():
+def test_class_name_arith_cast_left_alone():
     src = '*(float *)&v44 = (float)((OpenSceneFile)(element - (_DWORD)v4));'
     out = _s5._fix_639_cleanup(src)
-    assert '(float)((element - (_DWORD)v4))' in out
-    # 基本类型 cast 不动
+    assert out == src
     keep = 'x = (float)((int)(element));'
     assert _s5._fix_639_cleanup(keep) == keep
+
+
+def test_long_param_fnptr_left_alone():
+    src = '(*(void (__thiscall **)(LONG *, int))(v1 + 4))(&x, 0);'
+    out = _s5._fix_639_cleanup(src)
+    assert out == src
+    assert 'int *' not in out
 
 
 def test_fogparam_member_alias():
@@ -35,11 +45,12 @@ def test_fogparam_member_alias():
     assert 'gfxMgr->FogParam.mode' in _s5._fix_639_cleanup(src)
 
 
-def test_skip_call_gets_absolute_address():
-    src = 'SceneMgr_FormatStatusCaption((int)this, this->m_gaugeIndex);'
+def test_skip_call_left_alone():
+    src = '_sdtor_2((int)this, this->m_gaugeIndex);'
     out = _s5._fix_639_cleanup(src)
-    assert '0x00493E40' in out
-    assert '__cdecl *)(...)' in out
+    assert out == src
+    assert '0x00420430' not in out
+    assert '__cdecl *)(...)' not in out
 
 
 def test_int_ptr_param_call_arg_cast():

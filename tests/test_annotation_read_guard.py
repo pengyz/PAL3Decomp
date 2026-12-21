@@ -34,9 +34,10 @@ GEN_DIR = ROOT / "pipeline" / "gen"
 # 任何增减都必须同步更新本表并在 commit message 说明来源。
 ALLOWED_DIRECT_READ_LITERALS = {}  # 0：阶段5 第二批后 codegen 已无直读字面量
 # stage5_fixup 中通过本地 helper 的存量直读调用配额（防止"配额 1 个 helper
-# 字面量 + 任意新增 helper 调用"绕过门禁）。6 处 = _enum_member_types 2 +
-# _registered_global_types 1 + _639_skip_call_map 2 + _fix_561_buckets 1。
-ALLOWED_STAGE5_PATH_HELPER_CALLS = 6
+# 字面量 + 任意新增 helper 调用"绕过门禁）。4 处 = _enum_member_types 2 +
+# _registered_global_types 1 + _fix_561_buckets 1（_639_skip_call_map 已随
+# #639 规则退役删除，2026-12-21）。
+ALLOWED_STAGE5_PATH_HELPER_CALLS = 4
 ALLOWED_STAGE5_ANNOTATIONS_DIR_CALLS = 1   # 仅 _annotation_path 内部
 ALLOWED_STAGE5_PROJECT_ROOT_CALLS = 1      # 仅 _annotations_dir 内部
 
