@@ -86,6 +86,17 @@ python3 pipeline/cli.py completeness --json-out report.json   # 报告（含全�
 - 指标复核（与初始基线相同）：structure `classes 889 / target 882 / hole 114539B / 837 seg / filler 59520B / 101 entries / unresolved 49 / no_members 17 / size_unknown 0 / overlay 919151B / 7 classes`；semantic `decl 9453 / content 9344 / semantic 8498 / non_semantic 845 / excepted 82 / ambiguous 266 / missing_name 1 / filler 109`。这些变化只增删/修改 `methods` 条目，不改 `known_members`、偏移或类型，因此不改变结构洞或字段名统计。
 - 按规则显式运行 `completeness --update-baseline` 刷新 source digest（无指标上升，无需 `--accept-regression`；提交 `b784db655`）。刷新后 `completeness --check` exit 0 且不再 WARN。此处仅刷新 advisory 基线，未修改生成源码或 annotation 语义。
 
+## 权威 loop 后 struct source digest 刷新（2026-12-21，L1 646）
+
+主库权威 loop 在 `8122d2d1a`（`de92be11d` this-alias 重赋值修正合并后；S2 249/249、errors 0、L1 646、link buckets 0；ev_0487，`/home/peng/workspace/main_loop_after_this_alias.log`）之后，`completeness --check` 仍 PASS，但打印 WARN `struct source files changed since baseline`。逐文件核对 `data/annotations/structs/*.json` 与提交 `a038b27bb..HEAD` 后，确认只有 `RoleSystem.json` 一个结构注解文件发生变化：`25ee4580c` 将 `RoleSystem` 的局部变量注解 `pTargetPos` 从 `struct gbVec3D` 改为 `float`（配合退役 597 STRUCT0 的 `*(float *)&pTargetPos` 误改写；生成侧为 `float pTargetPos; pTargetPos = 0.0f; pTargetPos = v7;`）。结构/语义指标完全不变：
+
+- structure（前后相同）：classes 889 / target 882 / hole 114539B / 837 seg / explicit filler 59520B / 101 entries / unresolved 49 / no_members 17 / size_unknown 0 / overlay 919151B / 7 classes。
+- semantic（前后相同）：decl 9453 / content 9344 / semantic 8498 / non_semantic 845 / excepted 82 / ambiguous 266 / missing_name 1 / filler 109。
+- struct JSON 文件数仍为 889（无新增/删除）；`rules_sha256` `360b8abdcd12a3363143cd4a890aa5a88464142d42e03235c28af733de1e42fb`、`exceptions_sha256` `74ba62aa0026f9ce5ebc8de5a55a6a0cd0f5a9faea2ed7ae0c16ae1c5bf7576e` 均未变。
+- `files_digest` `0b51af69364a0ff335bd985f0b9350542b25d090f3a6614c26ed263b3c137023` → `2f2f870bab0a8df642e422ac64be70799481f4cb447a53490a770a9b7d6e931e`。按规则显式运行 `completeness --update-baseline` 刷新 source digest（无结构/语义指标上升，无需 `--accept-regression`）；刷新后 `completeness --check` EXIT=0 且不再 WARN。此处仅刷新 advisory 基线，未修改生成源码或 annotation 语义。
+
+命令：`/home/peng/.pyenv/versions/3.10.14/bin/python pipeline/cli.py completeness --check`（更新前 WARN，更新后无 WARN）、`... completeness --update-baseline`；测试 `... -m pytest -q tests/test_readability_audit.py tests/test_completeness_audit.py`（25 passed）。
+
 ## 局限
 
 - 规则是名字形状启发式，非语义证明；地址后缀/通用词可能误报，需人审或精确例外。

@@ -106,3 +106,31 @@ sources: [session 2026-12-20 readability pilot]
 5. **负向项**：auto_parameters -22 主要为 `CCBSystem.cpp` -19（PMF/全局修复）与 `PalScript.cpp` -8，`CCBStage.h/.cpp` 的 `AddTextLabel` 签名新增 2 个参数带来 +6；scalar_casts -33 主要为 `CCBSystem.cpp` -43；这些均与目标修复同源，未视为改善 KPI 的独立工作。
 
 证据链：提交 `ab633c6bd`（ev_0453）、`18feb051c`（ev_0465）、`6c22a7360`（ev_0469）、`d13acda9e`（ev_0468）、`3e0e8de78`（PMF callback 迁移）、`960cc8e69`（ev_0471）、`ef23066fd`（LogMessage/AddTextLabel 修正）、`b784db655`（phantom 排除 + 基线刷新）；`data/annotations/CHANGE_LOG.md` 与 `entity_decisions.json` 有对应条目。phantom 排除后的 worktree loop 记录为 S2 249/249、errors 0、L1 644、link buckets 0；本次未在 worktree 并发跑 loop，最终读数以 lead 的主库权威 loop 为准。
+
+## 权威 loop 后基线刷新（2026-12-21，L1 646 后显式接受回归）
+
+主库权威 loop 在 `8122d2d1a`（`de92be11d` this-alias 重赋值修正合并后；S2 249/249、errors 0、L1 646、link buckets 0；ev_0487，`/home/peng/workspace/main_loop_after_this_alias.log`）之后，`readability --check` 因 `auto_locals`、`pointer_casts`、`scalar_casts` 三项上升 exit 1。`tools/readability_audit.py` 的 schema v2 指标定义、词法遮罩、扫描范围与 `source_files` 均未改变；核对 `a038b27bb..HEAD` 的提交与生成源码 diff 后，确认增量来自真实 main-loop 修复（this-alias 边界保留、batch531 fail-closed 恢复原 cast、#618/0x456200 恢复函数），无工具重复计数或误报，也非指标口径变化。基线通过 `--update-baseline --accept-regression` 显式刷新。
+
+范围与读数（schema v2）：
+
+- files 1011（.cpp 249 / .h 762）不变；lines 245245 → 245448，code_lines 219967 → 220084；`source_files` 与旧基线完全一致（无文件增删/搬迁）；`unique` 仅 `pointer_casts` 577 → 573（其余 9 项不变）。
+- placeholder_fields 8928 → 8928（0）；auto_parameters 8073 → 8067（-6）；auto_locals 114660 → 114733（**+73**）；placeholder_functions 34 → 34（0）；hex_additions 1 → 1（0）；pointer_casts 63740 → 63811（**+71**）；scalar_casts 34900 → 34929（**+29**）；qmemcpy_calls 292 → 292（0）；ida_auto_globals 4999 → 4999（0）；cpp_casts 0 → 0（0）。
+
+逐项归因（生成源 diff 与提交证据）：
+
+1. **scalar_casts +29**：`d35429717`（batch531 fail-closed）从旧 `class_value` 误改恢复 35 处 cast（34 处计入 `scalar_casts`，如 `CCBRoleState.cpp` 的 9 处 `(LPARAM)`/`(HWND)`、`CCBUICtrl.cpp` 8 处、`MainEquipUI.cpp` 4 处 `(LONG)`、`free_functions.cpp` 3 处、`CCBStageCam.cpp` 2 处、`PalScript.cpp` 2 处、`CCBStage/CCBLineupWindow/UIFrameWnd/UIDialog.cpp` 各 1 处；另 1 处 `(WNDPROC)` 不在 scalar 正则集合内）。`bfc295ec8`（addr_of_member_call 退役）恢复 4 处 `(unsigned long)`：`Actor.cpp` 的 `LOBYTE/BYTE1` 各 1、`CCBUIPanel.cpp` 1、`PAL3.cpp` 1。负向抵消：`25ee4580c`（STRUCT0 退役）在 `UIBigMap.cpp` 与 `RoleSystem.cpp` 各减少 1 处 `(float)` cast（`*(float *)&x = (float)y` 恢复为直接赋值/结构体局部类型改为 `float`）；`650bdcb50`（BinkClose 退役）去掉 1 处 `(int)(BinkClose(...), 0)`，改为 `((int (__stdcall *)(void *))BinkClose)(...)`（`__stdcall` fnptr cast 不被 pointer_casts 正则匹配）。
+2. **pointer_casts +71**：正向主因是 `de92be11d`（this-alias 重赋值边界；报告 78 个 decomp 函数输出变化）。旧规则无条件折叠 `alias->`/`(T*)alias` 并删除 `alias = this;`，新规则只在首次值改变重赋值前折叠、重赋值后保留 alias（含 `alias = (T *)(this)` 初始化与后续使用）；当前生成源有 96 行 `alias = (T *)(this)`（含 4 行 `reg_ESI`），47 个函数存在后续 alias 重赋值。典型 `ScreenEffectRingNode::Destroy`/`ScreenEffectNode::` 相关函数由 `v2 = (T *)((char *)this + offset); ... pCullObj=...this->...; pTexArray=(...*)this` 恢复为 `v2 = (T *)(this); ... v2 = (T *)((char *)v2 + offset); ... v2->...; ...(...*)v2;`；同类可见 `BillBoardFace.cpp`、`PalScript.cpp`、`CCBStage.cpp`、`UIPushButton.cpp`、`RenderTarget2.cpp`、`Array.cpp`、`TextureLib.cpp` 等。恢复函数体也贡献 pointer cast：`LoadTaskBookSaveGame` 4、`UpdateSceneEffectInput` 6、`CleanupActorSaveData` 1；`CEffModel::AllocEffect` 保留 placement new，新增 `new ((void *)v1) CEffModel()` 的 1 处 `(void *)` cast。负向抵消来自 batch531 恢复的 35 处 cast（对应旧 `*(Cls *)(&var)` pointer cast 被还原）及 STRUCT0 的 2 处（`UIBigMap.cpp`、`RoleSystem.cpp`）。重建 diff 的文件级正向集中在 `Array.cpp`/`TextureLib.cpp`（各 +6）、`CCBStageScene.cpp`/`PAL_GDB.cpp`/`GRPinput.cpp`/`ArcLocaleRole.cpp`（各 +4），负向可见 `CCBUICtrl.cpp` -6、`free_functions.cpp` -3、`CCBStageCam.cpp`/`PAL3.cpp` 各 -2 等。
+3. **auto_locals +73**：新增/保留 this-alias 初始化与后续使用（`vN`/`reg_ESI` token）以及恢复函数是主因；重建 diff 中 `RenderTarget2.cpp` +10、`PalScript.cpp` +9、`CCBRoleState.cpp` +8、`CCBStage.cpp`/`Array.cpp`/`UIPushButton.cpp`/`TextureLib.cpp` 各 +6、`CCBStageScene.cpp`/`PAL_GDB.cpp`/`GRPinput.cpp`/`ArcLocaleRole.cpp`/`ScreenEffectNode.cpp`/`ScreenEffectRingNode.cpp` 各 +4、`CCBAI.cpp` +3，以及效果类文件 +2 等。
+4. **auto_parameters -6**：改善项（无回归）；重建 old-sim 与 current 均为 8067，说明该差值来自旧生成源重建口径与 tracked baseline 的差异，未发现工具漏计。
+
+归因辅助方法：pal3/src 与旧 decomp 未入库，无法恢复逐字节的旧生成源。本次在 `/tmp/read2_base` 用 `a038b27bb` 的旧 codegen/注解 + 当前 `asm/pal3` 重建生成源（旧-sim）做对照；其指标与 tracked baseline 在 `auto_locals`（-34）、`pointer_casts`（+22）、`scalar_casts`（-6）、`auto_parameters`（-6）上有重建误差，因此不把 old-sim 当作精确旧基线，只用于文件/函数级机理定位。old-sim→current 的净变化为 pointer_casts +49、scalar_casts +35、auto_locals +107；与 tracked baseline 的实测 +71/+29/+73 方向一致，差值属旧生成源不可精确复现的重建误差，不改变归因。
+
+命令与验证：
+
+```bash
+/home/peng/.pyenv/versions/3.10.14/bin/python pipeline/cli.py readability --json-out /tmp/read2_readability_before.json   # 基线前快照
+/home/peng/.pyenv/versions/3.10.14/bin/python pipeline/cli.py readability --check   # 刷新前 EXIT=1
+/home/peng/.pyenv/versions/3.10.14/bin/python pipeline/cli.py readability --update-baseline --accept-regression
+/home/peng/.pyenv/versions/3.10.14/bin/python pipeline/cli.py readability --check   # 刷新后 EXIT=0 PASS
+/home/peng/.pyenv/versions/3.10.14/bin/python -m pytest -q tests/test_readability_audit.py tests/test_completeness_audit.py   # 25 passed
+```
