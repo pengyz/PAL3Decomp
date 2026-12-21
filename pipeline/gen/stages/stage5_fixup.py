@@ -722,23 +722,54 @@ def rewrite_explicit_this_call(cls, method, args_text, sig):
 # ============================================================
 
 def _fix_register_this_alias(code):
-    """C′ R1（复核判须修订·别名恢复）：寄存器 this 别名改写——**全用法形**改 this，
-    赋值删除（F83 前置运行 ⇒ 无 _ESI 赋值则无悬挂声明）。
-    前版只改 `alias->` 形 ⇒ `alias[1].x`/`(T*)alias`/`alias+C` 悬挂（C2228/C2109 57 件根因）。"""
+    """C′ R1（复核判须修订·别名恢复）：寄存器 this 别名改写。
+
+    边界（ev_0486）：只在别名**首次重赋值之前**折叠为 this。decomp 里常见的
+    `v2 = this; ... v2 = (T *)((char *)v2 + 100); ... v2->field` 中，重赋值后的
+    `v2` 是偏移后的子对象指针；若折叠成 this 会丢失位移（实测
+    ScreenEffectRingNode::Destroy@0x4bf1d0：原码 `[this+0xA8]` / `pTexArray=this+0x64`，
+    旧规则产出 `this->pCullObj` 读 `[this+0x44]` 且 pTexArray=this）。因此：
+    - 首次重赋值（`=`/复合赋值/`++`/`--`）之前的 `alias->` / `(T*)alias` 折叠为 this；
+    - 重赋值及其之后原样保留；
+    - `+=`/`[` 形不动（stride/可赋性——`(char*)this +=` 语法炸实证 MatrixStack C2106）；
+    - 仅当别名在折叠后的剩余代码中不再被引用（排除自身初始化赋值）才删除
+      `alias = this;`，否则保留供后续偏移别名使用。"""
     m = re.search(r'^\s*(\w+)\s*=\s*this\s*;\s*$', code, re.MULTILINE)
     if m:
         alias = m.group(1)
         a = re.escape(alias)
-        # 全用法形改写（R1 收窄——复核 R3 位移门）：`->`/`(T*)` 形改 this（安全）；
-        # `+=`/`[` 形**不动**（stride/可赋性——`(char*)this +=` 语法炸实证 MatrixStack C2106）
-        # 保留赋值 ⇒ F83 声明路径接管（后续 C′ A 受限定型）
-        code = re.sub(r'\b' + a + r'\s*->', 'this->', code)
-        code = re.sub(r'\(\s*([\w\s:*]+?)\s*\*\s*\)\s*' + a + r'\b(?!\s*\[)', r'(\1 *)this', code)
-        # 赋值保留（仅当别名有 `+=`/`[` 残留用法时——否则删除（无用声明））
-        if re.search(r'\b' + a + r'\s*(?:\+=|\[)', code):
-            pass                       # 保留 `alias = this;`（F83 接管声明）
+        _after_init = code[m.end():]
+        # 首次**改变值**的重赋值：再次 `alias = this;` 是重置（仍等于 this），不算边界。
+        _reassign = None
+        _safe_init = re.compile(r'^\s*' + a + r'\s*=\s*this\s*;\s*$')
+        _mut_line = re.compile(
+            r'^\s*' + a + r'\s*(?:=(?!=)|[+\-*/%&|^]=(?!=)|<<=(?!=)|>>=(?!=)|\+\+|--)')
+        _offset = 0
+        for _ln in _after_init.splitlines(keepends=True):
+            if _mut_line.match(_ln) and not _safe_init.match(_ln):
+                _reassign = _offset
+                break
+            _offset += len(_ln)
+        _head_end = m.end() + (_reassign if _reassign is not None else len(_after_init))
+        _prefix, _tail = code[:m.start()], code[_head_end:]
+        # 只改写首次重赋值之前的形态：`->`/`(T*)` 改 this（安全）；赋值行本身不在折叠区
+        _fold_zone = code[m.end():_head_end]
+        _fold_zone = re.sub(r'\b' + a + r'\s*->', 'this->', _fold_zone)
+        _fold_zone = re.sub(
+            r'\(\s*([\w\s:*]+?)\s*\*\s*\)\s*' + a + r'\b(?!\s*\[)', r'(\1 *)this', _fold_zone)
+        _probe = _prefix + _fold_zone + _tail   # 不含 `alias = this;` 自身
+        # 仅在剩余代码完全不再引用该别名时删除初始化赋值（fail-closed：仍被引用则保留）。
+        # 纯局部声明行 `T *alias; // reg` 不算使用（否则无重赋值的别名赋值永不删除）。
+        _decl_rx = re.compile(
+            r'^\s*[A-Za-z_][\w\s:*]*\b' + a + r'\s*(?:\[[^\]]*\])?\s*;\s*(?://.*)?$')
+        _used = any(
+            re.search(r'\b' + a + r'\b', _ln) and not _decl_rx.match(_ln)
+            for _ln in _probe.split('\n'))
+        if _used:
+            code = _prefix + code[m.start():m.end()] + _fold_zone + _tail
         else:
-            code = re.sub(r'\s*' + a + r'\s*=\s*this\s*;\s*', '\n', code)
+            # 无残留引用：所有 `alias = this;` 重置行都可删（含多处重复重置）
+            code = re.sub(r'[ \t]*' + a + r'\s*=\s*this\s*;\s*\n?', '', _probe)
     return code
 
 

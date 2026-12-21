@@ -96,3 +96,43 @@ def test_plain_alias_cast_folds_to_this():
 """
     out = _ALIAS_FIX(code)
     assert 'Baz((Baz *)this);' in out
+
+
+def test_compound_assignment_also_blocks_folding():
+    """`alias += C` 等价于重赋值：其后的 alias 不再等于 this，不可折叠。"""
+    code = """void __thiscall Foo::Bar(Foo *this)
+{
+  char *v1; // esi
+
+  v1 = this;
+  v1 += 8;
+  v1->field = 1;
+}
+"""
+    out = _ALIAS_FIX(code)
+    assert 'v1 = this;' in out
+    assert 'v1 += 8;' in out
+    assert 'v1->field = 1;' in out
+    assert 'this->field' not in out
+
+
+def test_reassigned_alias_before_reassign_still_folds():
+    """重赋值前的合法 this 用法折叠；之后的偏移读取/转换保持原样。"""
+    code = """void __thiscall Foo::Bar(Foo *this)
+{
+  Foo *v2; // edi
+
+  v2 = this;
+  v2->member = 1;
+  v2 = (Foo *)((char *)v2 + 100);
+  v2->other = 2;
+  Baz((Bar *)v2);
+}
+"""
+    out = _ALIAS_FIX(code)
+    assert 'this->member = 1;' in out
+    assert 'v2 = (Foo *)((char *)v2 + 100);' in out
+    assert 'v2->other = 2;' in out
+    assert 'Baz((Bar *)v2);' in out
+    assert 'this->other' not in out
+    assert '(Bar *)this' not in out

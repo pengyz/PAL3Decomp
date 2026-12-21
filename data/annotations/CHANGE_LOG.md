@@ -6487,3 +6487,11 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
   - 0x005359b0：thiscall(double) 上下文函数（ECX=MiniGame3+4 对象，栈 double，ret8），体调用 `Scene::UIUpdate([this],fVal)`、`EffectUpdate(fVal)`，条件 `InputSystem::ProcessFrame(this+0xC0D)` 并清 byte[+0xC0C]；真实类未知不造类。移除 `entity_decisions.json` 的 `_nearby_5359B0` exclude，`functions.json` 新增 `free_helper_confirmed=true` 的 `UpdateSceneEffectInput`（thiscall，void *a1, double fVal，A）。
 - 测试：`tests/test_618_free_artifacts.py` 加 5 项原样/禁合成断言；新增 `tests/test_loss_618_annotation_recovery.py`；定向 pytest（618 + stage5_path_resolution + annotation_recovery）**19 passed**。
 - 隔离 loop2（`pipeline/_logs/loss_618_loop2.log`）：apply 73.4s / export 309.5s / codegen 665.0s / probe 455.5s / match 101.4s；**S2 249/249 · errors 0 · L1 645 · match matched 3692/4181 · link buckets 0**，断言通过。生成源无 `(.*void (__cdecl *)(...))0x`、无 `0x004221D0`、无 atexit 函数指针 cast；仅剩 `free_functions.cpp:7929 int nearby_4ec480()` 定义名（非调用，旧规则不匹配）。证据台账 ev_0483（B/resolved）。
+
+## 2026-12-21 stage5 `_fix_register_this_alias` 重赋值后误折叠修正（ev_0486）
+
+- `pipeline/gen/stages/stage5_fixup.py::_fix_register_this_alias` 原规则把 `alias = this;` 的所有 `alias->` / `(T*)alias` 无条件折叠为 `this` 并删赋值，忽略 alias 后续重赋值。实证 `asm/pal3/decomp/ScreenEffectRingNode_Destroyint_004bf1d0.json`：`v2 = this; ... v2 = (ScreenEffectRingNode *)((char *)v2 + 100); ... v2->pCullObj; v3->pTexArray = (gbTextureArray *)v2`；二进制 0x4bf1d0 为 `[this+0xA8]` / `pTexArray=this+0x64`。旧生成 `pCullObj=this->pCullObj`（`[this+0x44]`）和 `pTexArray=this` 语义错误。
+- 修正：仅折叠首次值改变重赋值（`=`/复合赋值/`++`/`--`）之前的别名用法；重赋值及之后保留；仅当折叠后无残留引用时删除 `alias = this;`，否则保留（`_ESI` 由 F83 提升为 `reg_ESI`）。全量 decomp 旧/新对比 78 个函数输出变化。
+- 审计其余 P1（post-loop 生成源）：`_fix_c2440_mfp_void_cast` PMF/array/DWORD=0/0/0；`_fix_639_cleanup` 各规约=0，skip map 唯一键 `_sdtor_2`=0 调用；`_fix_655` 精确形态=0；`_fix_597_rules` FLOATPTR 活跃 1（`pal3/src/Scene/CameraCtrl.cpp:200` v7 标量，正确保留）、PTRTRIPLE=0/0。
+- 测试：`tests/test_stage5_this_alias_reassign.py` 新增复合赋值边界与重赋值前仍折叠两项，文件 7 项通过；定向 6 文件 **43 passed**。
+- 隔离 loop（`pipeline/_logs/loop_loss_p1_alias_20261221.log`）：apply 69.3s / export 316.7s / codegen 636.5s rc1（既有恒红 compile_regression 232/232 vs 249/249，TOLERATED）/ probe 436.5s / match 99.4s；**S2 249/249 · errors 0 · L1 646 · match 3692/4181 · link buckets 0**；base 646 持平，无新 perfect、无回退。生成 `ScreenEffectRingNode::Destroy` 已恢复 `this+0x64`/`this+0xA8` 语义。证据台账 ev_0486（A/resolved）。
