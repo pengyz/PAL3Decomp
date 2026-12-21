@@ -8330,5 +8330,49 @@
       "verdict": "resolved",
       "note": "裁决见 cwd=/home/peng/workspace/pal3_wt_loss_zero 分支 loss-zero（base 8122d2d1a）工作区差异、audit §25 与 CHANGE_LOG；loop2 断言全部满足 EXIT=0"
     }
+  },
+  {
+    "id": "ev_0489",
+    "subject": "gbFogParam/gbGfxManager FogParam layout + 639 FogParam.type→mode retirement",
+    "claim": "FogParam.type at +0 and start/end/density at +0x18/+0x1c/+0x20 are binary truth: 0x41f497 cmp [edx+0x598],1 (edx=g_gfxMgr 0xbfda60; FogParam @ gbGfxManager+0x598), 0x41f520-0x41f539 loads [eax+0x5b0/+0x5b4/+0x5b8]=FogParam+0x18/+0x1c/+0x20; gbFogParam annotation + PDB size 52 with same offsets (mode@0x14, plane@0x24). Header include/gbengine/gbGfxManager.h previously stale (enable@0, mode@0x10, missing plane, extra flags in gbClearParam shifted all later members +4) and _fix_639_cleanup rewrote FogParam.type→mode (UIManager.cpp:108) — retired 2026-12-21. Removed stale gbClearParam.flags (16B per annotation/PDB), restored _pad5EC[4] so gbGfxManager size 0x5F0 / D3D 0x8F0; MSVC6 static_assert offsets verified. FogParam header now type@0 color@4 gap 0x8..0x13 mode@0x14 start@0x18 end@0x1c density@0x20 plane@0x24 (size 0x34).",
+    "evidence_refs": [
+      "original/PAL3.exe:0x41f497 cmp DWORD PTR [edx+0x598],0x1",
+      "original/PAL3.exe:0x41f520-0x41f539 loads [eax+0x5b0/+0x5b4/+0x5b8]",
+      "data/annotations/structs/gbFogParam.json (type@0,color@4,mode@0x14,start@0x18,end@0x1c,density@0x20,plane@0x24,size52)",
+      "data/pdb/pdb_export.json gbFogParam size52 same offsets; gbGfxManager size1520; gbGfxManager_D3D 2288",
+      "asm/pal3/decomp/UIManager_Rendervoid_0041f370.json (gfxMgr->FogParam.type==1)",
+      "tests/test_gb_fogparam_layout.py"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-21",
+    "resolved": {
+      "date": "2026-12-21",
+      "verdict": "resolved",
+      "note": "worktree /home/peng/workspace/pal3_wt_fogparam branch fogparam"
+    }
+  },
+  {
+    "id": "ev_0490",
+    "subject": "CEffMgr::ReleaseAllEffects 0x4ceaf0 recovery + stage5 _E<hex> absolute-call rewrite retirement",
+    "claim": "0x4ceaf0 is CEffMgr::ReleaseAllEffects (thiscall void(void)): ECX=this; loops 0x800 tagEffSPSlot at this+0x91c stride 0x14 (scan esi=this+0x92c): for slots with m_bActive(+0xc) and m_bInUse(+0xd), virtual-calls m_pEffect(+0x10)->vtable+0xc (DestroyEffect), if slot+0xe borrow flag ==0 and m_pEffect non-null calls deleting dtor (vtable+0; push 1), then dec dword [this+0xa91c] (m_nEff) and zeroes the full 20-byte slot; no stack args, plain ret, EAX=0 (void). Sole direct caller 0x4cdd34 call 0x4ceaf0 from CreateEffect (0x4cdd32 mov ecx,edi; all 2048 slots full fallback path, followed by m_nEff load and 0x4cea80 ReleaseCompletedEffects). PAL3A analog 0x4bda24 same structure with memset(0x14). Old decompile_plan external_exclusions crt_init/$E68/B exclusion was wrong (game method, not CRT). In pal3/src/Effect/CEffMgr.cpp:839 stage5 _fix_574_absolute_memory rewrote decomp _E68(this) to ((void (__cdecl *)(void *))0xE68)(this); wrong truncated address and wrong cdecl ABI; _RE_574_ABS_CALL rewrite retired 2026-12-21, only verified MEMORY[addr]=v store rewrite (UITabCtrl 0x46d0c3 mov [0x44],ecx) retained; unknown _E<hex> symbols must be recovered at annotation level, never guessed/truncated.",
+    "evidence_refs": [
+      "original/PAL3.exe:0x4ceaf0-0x4ceb57 disasm (push ebx/esi/edi; mov ecx->edi; 0x800 loop over this+0x92c; movb -4(%esi)/-3(%esi); mov (%esi),ecx; call *0xc(%eax); mov -2(%esi),al; vtable+0 deleting dtor push 1; dec 0xa91c(%edi); zero 20B slot; ret)",
+      "original/PAL3.exe:0x4cdd32 mov %edi,%ecx; 0x4cdd34 call 0x4ceaf0 (sole direct caller)",
+      "asm/pal3/decomp/CEffMgr_CreateEffectint_int_int_int_int_004cdca0.json (_E68(this) in LABEL_8)",
+      "pal3/src/Effect/CEffMgr.cpp:839 ((void (__cdecl *)(void *))0xE68)(this)",
+      "data/annotations/structs/CEffMgr.json methods 0x004ceaf0 ReleaseAllEffects thiscall void(void) evidence_level verified",
+      "data/annotations/decompile_plan/external_exclusions.json 0x004ceaf0 decision decompile evidence A reason thiscall_method_recovered",
+      "pipeline/gen/stages/stage5_fixup.py::_fix_574_absolute_memory (ABS_CALL retired; MEMORY store kept)",
+      "tests/test_574_absolute_memory.py"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-21",
+    "resolved": {
+      "date": "2026-12-21",
+      "verdict": "resolved",
+      "note": "worktree /home/peng/workspace/pal3_wt_e68 branch fix-e68 (base 73660a30e)"
+    }
   }
 ]
