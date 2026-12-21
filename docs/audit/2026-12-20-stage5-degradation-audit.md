@@ -381,3 +381,9 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 - 生成源验证：`CCBRoleState.cpp:416`、`CCBStage.cpp:8207`、`GRPinput.cpp:1788/1803/1838/1853` 均为成员值读取（后者显式字节偏移+24）；`UIBigMap.cpp:209` 为 `gbVec3D nVal;`；全库 `(unsigned long)&(` 0 处。
 - readability advisory 复测：pointer_casts 63819→64201（+382，其中 378 为 G2a 新增 `(unsigned long)(*(unsigned long *)&(member))` 值读取，4 为 GRPinput 显式字节偏移）、scalar_casts +1；其余指标 flat。此项为语义正确性所需的显式位型读取，非工具误计/格式噪声；按工具契约显式 `--update-baseline --accept-regression` 记录，completeness 仅刷新 source digest。两项 check PASS；`readability --check` 无回归。
 - 单元测试：`tests/test_c2440_bitcast.py` 9、`tests/test_641_cleanup.py`、`pipeline/gen/test_pmf_cast.py` 合计 28 passed；`tests/test_uibigmap_nval` 无独立单测（annotation lvars + loop 生成源验证）。证据台账 ev_0494/ev_0495 已 resolved。
+
+## 37. static cdecl helper calling convention fix（2026-12-22；ev_0496）
+
+- `InputSystem::ProcessFrame` 0x00410360 and `ScreenEffectMgr::GetInstance` 0x004be590 were annotated thiscall despite never reading entry ECX. `0x410360` SEH prologue only saves/restores ECX and ends with `ret`; callers at `0x40fcf4` / `0x421edf` push one stack arg and clean 4 bytes. `0x4be590` reads no ECX and returns global `0xde7df8`; `ret`.
+- Annotations now `cc:"cdecl"` + `flags:["static"]`, with name_note ev_0496 evidence. `tests/test_static_cdecl_helpers.py` 2 passed. Isolated loop `pipeline/_logs/static_helpers_loop1.log` EXIT0: apply 64.4 / export 301.8 / codegen 628.6 (known tolerated rc1) / probe 483.7 / match 110.2s; S2 249/249, errors 0, L1 646, link buckets 0.
+- Generated code: `free_functions.cpp:9391 UpdateSceneEffectInput` has no uninitialized `InputSystem *v3` and calls `InputSystem::ProcessFrame((char *)a1 + 3085)`; `InputSystem.h:11 static void ProcessFrame(char*)`; `ScreenEffectMgr.h:46 static ScreenEffect * GetInstance()`. Evidence **ev_0496 A/resolved**.

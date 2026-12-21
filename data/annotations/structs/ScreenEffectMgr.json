@@ -221,11 +221,15 @@
    "evidence_level": "unverified",
    "sig_model": {
     "return": "ScreenEffect *",
-    "cc": "thiscall",
+    "cc": "cdecl",
     "params": [],
     "varargs": false,
     "pending": false
-   }
+   },
+   "flags": [
+    "static"
+   ],
+   "name_note": "A证据(ev_0496): 0x4be590 全序言无 ECX 读取，返回全局 0xde7df8（eax）后 ret；无 this 偏移访问。调用点（如0x410376/0x405ba2）无 this 装载；原 thiscall 归属误，实为 static cdecl ScreenEffectMgr::GetInstance()。"
   },
   "0x004be5e0": {
    "name": "IsFadeWhiteHolding",

@@ -56,7 +56,7 @@
    "evidence_level": "unverified",
    "sig_model": {
     "return": "void",
-    "cc": "thiscall",
+    "cc": "cdecl",
     "params": [
      {
       "type": "char *",
@@ -67,7 +67,10 @@
     "pending": false
    },
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ProcessFrame): ",
-   "name_note": "[static裁决 20261123] 探针 static_thiscall_adjudicator_20261123 调用点ecx装载实锤=thiscall ABI真值, static标记删除(静态形调用点push实参无ecx=运行期ABI坏). cc=thiscall保留"
+   "flags": [
+    "static"
+   ],
+   "name_note": "A证据(ev_0496): 0x410360 序言仅 SEH 保存/恢复 ECX，从不读取入参 ECX；尾 ret（调用点0x40fcf5/0x421ee0 后 add esp,4 清栈）；0x41037b mov ecx,eax 是调 IsFadeWhiteHolding 的 this，不是入口 this。原 thiscall 归属错误，实为 static cdecl void ProcessFrame(char *pInputState)。"
   }
  },
  "members_note": "零成员interim态: 全结构=未名尾部数组, 语义普查挂账"
