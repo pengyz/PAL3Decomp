@@ -8432,5 +8432,44 @@
       "verdict": "resolved",
       "note": "strict link job bash-329266e5135a4b33; smoke image 7600B; pal3_after_pmf531.exe"
     }
+  },
+  {
+    "id": "ev_0494",
+    "subject": "UIBigMap::UpdateTransform nVal",
+    "claim": "0x00418260 的局部 nVal 是 12 字节 gbVec3D（sub esp,0x4c；0x4188cf sret=esp+0x50 传 operator-；源码按 gbVec3D 使用），非 __int64；method lvars type=gbVec3D 标注后 Hex-Rays/生成源为 gbVec3D nVal，loop L1 646。",
+    "evidence_refs": [
+      "original/PAL3.exe:0x418260-0x418279",
+      "original/PAL3.exe:0x4188cf-0x4188e9",
+      "asm/pal3/decomp/UIBigMap_UpdateTransformint_float_00418260.json:116",
+      "pal3/src/Misc/UIBigMap.cpp:209"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "uibignval loop2 EXIT=0: S2 249/249 errors0 L1 646 link0; 2026-12-22"
+    }
+  },
+  {
+    "id": "ev_0495",
+    "subject": "G2a fnptr-member address/value",
+    "claim": "stage5 _fix_c2440_fnptr_member 旧规则把 (fnptr)this->member 改成 &(member)（取地址）；原版取成员值：CCBRoleState LayoutSlotPanelA 0x46d778 mov edx,[esi+0x4a70] 调 [edx]（UIWnd 首 dword），GRPinput 0x46af89 mov edx,[esi]; call [edx+0x18]（m_lpDI[24] 为字节偏移24），CCBStage 0x50b4a5 mov eax,[ecx]（nEffLinker 值）。新规则按值读取（标量/结构体首dword；m_lpDI[N] 显式字节偏移），641 同步保留值而非地址；生成源无 data address call。",
+    "evidence_refs": [
+      "original/PAL3.exe:0x46d778-0x46d790",
+      "original/PAL3.exe:0x46af89-0x46af98",
+      "original/PAL3.exe:0x50b4a5-0x50b4b8",
+      "pipeline/gen/stages/stage5_fixup.py:5247",
+      "pipeline/gen/stages/stage5_fixup.py:6301"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "fnptrmember loop2 EXIT=0: S2 249/249 errors0 L1 646; generated CCBRoleState/CCBStage/GRPinput verified; tests 28 passed; 2026-12-22"
+    }
   }
 ]
