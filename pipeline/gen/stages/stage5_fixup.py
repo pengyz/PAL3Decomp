@@ -3476,34 +3476,12 @@ def _fix_618_free_artifacts(code):
                         'SetWindowsHookExA(13, KbdHookProc,')
     # 3) double 当指针
     code = code.replace('(PAL3 *)g_CurrentTime', '(PAL3 *)(unsigned long)(g_CurrentTime)')
-    # 4) 名字自带地址的伪函数：nearby_XXXX / crt_sub_XXXX / SingletonThunk_XXXX
-    def _addr_call(m):
-        _name, _args = m.group(1), m.group(2)
-        _addr = _name.rsplit('_', 1)[-1]
-        try:
-            _v = int(_addr, 16)
-        except ValueError:
-            return m.group(0)
-        return '(*(void (__cdecl *)(...))0x%08X)(%s);' % (_v, _args)
-    code = re.sub(r'\bnearby_([0-9A-Fa-f]+)\(([^;]*)\);', _addr_call, code)
-    code = re.sub(r'\bcrt_sub_([0-9A-Fa-f]+)\(([^;]*)\);', _addr_call, code)
-    code = re.sub(r'atexit\(SingletonThunk_([0-9A-Fa-f]+)\)',
-                  lambda m: 'atexit((void (__cdecl *)(void))0x%08X)' % int(m.group(1), 16), code)
-    # 5) 排除类的 `_auto_XXXX` 伪方法：地址编码在名里，改直呼函数指针
-    def _repl_auto(m):
-        _expr, _name, _args = m.group(1), m.group(2), m.group(3)
-        _hex = _name.rsplit('_', 1)[-1]
-        try:
-            _va = int(_hex, 16)
-        except ValueError:
-            return m.group(0)
-        _recv = _expr if _expr.startswith('&') else '&' + _expr
-        return '(*(void (__cdecl *)(...))0x%08X)(%s, %s);' % (_va, _recv, _args)
-    code = re.sub(r'\(\(\(([A-Za-z_]\w*) \*\)&?(\w+)\)\)->\1::(_auto_[0-9A-Fa-f]+)\(([^;]*)\);',
-                  _repl_auto, code)
-    # 5b) 已退役类的 `_auto_XXXX` 伪方法（形如 (((VFileSystem *)&g_X))->VFileSystem::_auto_4221d0(...)）
-    code = code.replace('(((VFileSystem *)&g_RoleSystemInstance))->VFileSystem::_auto_4221d0(',
-                        '(*(void (__cdecl *)(...))0x004221D0)(&g_RoleSystemInstance, ')
+    # 4) [2026-12-21 退役，审计 §19] 名字自带地址的伪函数（nearby_XXXX / crt_sub_XXXX /
+    #    SingletonThunk_XXXX）不再改写为 `(*(void (__cdecl *)(...))0xVA)(args)` 变参函数指针：
+    #    该转换丢弃调用约定/返回值/参数类型，是静默 ABI 降级占位。改为原样保留，让编译/链接
+    #    fail-closed，缺失函数必须走注解/IDA 取证补名与原型。
+    # 5) [2026-12-21 退役，审计 §19] 排除类的 `_auto_XXXX` 伪方法（含 VFileSystem::_auto_4221d0
+    #    硬编码 0x004221D0）同样不再改写为变参函数指针；原样保留，fail-closed。
     # 6) 定义行缺调用约定：functions.json sig_model.cc=fastcall（惰性加载）
     _fc = _load_618_fastcall_names()
     for _n in _fc:
