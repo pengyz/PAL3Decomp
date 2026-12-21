@@ -226,3 +226,8 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 - **生成源复核**：精确 class_value 形态仅 5 处：`pal3/src/GameBase/SoundContext.cpp:39/42/46`（`v6/v8/nMode` 已声明局部指针/参数，SoundContext total size 0x4）与 `pal3/src/Misc/UIBigMap.cpp:570/719`（`v16/v33` 已声明局部指针，OpenSceneFile total size 0x4）；其余 35 处恢复原 cast，如 `pal3/src/Combat/CCBRoleState.cpp:2369-2380 (LPARAM)aRole_0/aV/aHp/aGp/aMp`、`:2530 (LPARAM)Buffer`，`pal3/src/Misc/CCBUICtrl.cpp:1298/1340/1754 (LPARAM)Buffer`，`pal3/src/GameBase/PAL3.cpp:1182 (WNDPROC)WinProc`。全树 grep `*(...*)(&Buffer|aRole_*|...)` 为 0 命中。
 - **测试**：`tests/test_c2440_batch531.py` 19 项（数组/全局 cast 保留、声明局部安全转换、未知类尺寸/非 4 字节/函数指针保留、三个死分支原样、P-A16 placement new）；定向 pytest 命令（batch531 + assign_families + fixup_migration + early_return_inversion + c2664_families + p_a4_buffer_retired + stage5_lost4_rules）**45 passed in 2.39s**。
 - **风险/边界**：`class_sizes` 依赖 codegen 时已生成头；缺头/解析失败时缓存 `{}`，class_value 不转换（保守）。`_batch531_class_sizes` 为进程内缓存，若同一进程先扫描到无头再生成头，会保持空直到下个进程（当前 codegen 顺序先发射头再跑 stage5，正常）。局部声明解析按行/正则，未识别形态进 bad 而不转换；union `m_pCurrentTask` 分支本次未动。
+
+### 17.1 主库权威 loop 验证
+
+- loss-597 合入主库 `25ee4580c` 后，主库权威 loop（`/home/peng/workspace/main_loop_after_597.log`）：apply68.0/export315.7/codegen649.4/probe443.4/match101.0s；S2 249/249、errors0、L1 644、link buckets0。
+- loss-531 合入主库 `d35429717` 后，主库权威 loop（`/home/peng/workspace/main_loop_after_531.log`）：apply69.2/export310.6/codegen638.3/probe437.7/match105.8s；S2 249/249、errors0、**L1 645**、link buckets0。L1 +1 与隔离 worktree 一致（`CEffModel::AllocEffect` @0x4cfd00；身份 diff 无其它 perfect 丢失）。

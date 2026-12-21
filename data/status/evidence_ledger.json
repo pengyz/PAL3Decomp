@@ -8126,5 +8126,48 @@
       "verdict": "resolved",
       "note": "Binary disassembly verified 2026-12-21: cdecl push arg/call/add esp,4; body pushes 0 / sets ecx=g_gamefrm / calls UIGameFrm::Load, then GetSaveDataManager + Actor::DoSceneTransition; return int. Worktree loop pending."
     }
+  },
+  {
+    "id": "ev_0479",
+    "subject": "stage5 _fix_597_rules STRUCT0 / UIBigMap / RoleSystem MoveToTile",
+    "claim": "STRUCT0 rewrites are not semantics-preserving: UIBigMap v44 is a 4-byte OpenSceneFile int constructor/offset (decomp v44=(OpenSceneFile)(element-(_DWORD)v4); later *(DWORD*)&v44 byte offset), so *(float*)&v44 corrupts it; RoleSystem MoveToTile pTargetPos is an IDA 4-byte scalar lvar overlapping the 3-word gbVec3D buffer (binary zeroes 12 bytes and writes x=v7,z=v8, y=0 via separate locals), not a true struct zero-init; genuine struct zero-init already appears as Hex-Rays memset. Retirement of STRUCT0 is fail-closed.",
+    "evidence_refs": [
+      "original/PAL3.exe:0x412a90",
+      "original/PAL3.exe:0x423a70",
+      "asm/pal3/decomp/UIBigMap_LoadSceneint_char_const_00423a70.json",
+      "asm/pal3/decomp/RoleSystem_MoveToTileint_int_00412a90.json",
+      "asm/pal3/ida_structs.json:gbVec3D,OpenSceneFile",
+      "pipeline/gen/stages/stage5_fixup.py:2589-2697",
+      "data/annotations/structs/RoleSystem.json:0x412a90.lvars"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-21",
+    "resolved": {
+      "date": "2026-12-21",
+      "verdict": "resolved",
+      "note": "loss-597 分支隔离 loop 绿：S2 249/249, errors 0, L1 644, link buckets 0；tests/test_597_struct0.py 7 passed，连同 test_641_cleanup 14 passed；UIBigMap OpenSceneFile cast 与 RoleSystem float pTargetPos 生成源已回读确认"
+    }
+  },
+  {
+    "id": "ev_0480",
+    "subject": "stage5 #531 class_value fail-closed + CEffModel ctor placement-new",
+    "claim": "stage5 _fix_c2440_batch531 class_value 收紧为仅已声明局部/参数且目标类头文件 total size=4 才 bitcast（fail-closed，缺头不转）；生成源仅保留 SoundContext 3 处、OpenSceneFile 2 处，Buffer/aRole_0 等 35 处误伤恢复原 cast。删除 BinkClose/int** 死分支；通用 return p->Cls::Cls() 丢弃构造分支退役后，唯一活跃 CEffModel::AllocEffect 由 P-A16 转为 return new ((void *)v1) CEffModel()（0x4cfd00 分配 0x68 后尾跳 0x4cfc70 构造），隔离 loop S2 249/249 errors0 L1 644→645（+1 为 CEffModel::AllocEffect 合法 byte-match，其它 625 项无丢失，link buckets 0）。",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py:3695",
+      "pipeline/gen/stages/stage5_fixup.py:5477",
+      "tests/test_c2440_batch531.py:1",
+      "docs/audit/2026-12-20-stage5-degradation-audit.md:1",
+      "asm/pal3/decomp/CEffModel_AllocEffectvoid_004cfd00.json:1",
+      "original/PAL3.exe:0x4cfd00"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-21",
+    "resolved": {
+      "date": "2026-12-21",
+      "verdict": "resolved",
+      "note": "worktree pal3_wt_loss_531 branch loss-531; loop1 log pipeline/_logs/loss_531_loop1.log"
+    }
   }
 ]
