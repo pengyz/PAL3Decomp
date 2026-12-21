@@ -2587,12 +2587,19 @@ def _fix_coerce_macro(code):
 
 
 def _fix_597_rules(code, ctx=None):
-    """[#597] 三条通用形态（各带 env）：
+    """[#597] 通用形态（各带 env）：
     1) `float *vN;` 局部仅作标量用（单次赋值且无解引用/取址/下标/成员）⇒ 改 `float`；
        Hex-Rays 对 x87 st 寄存器常给 `float *`，但体里是标量算术。
     2) `(char *)&X + (ptrVar + N)` 的第二操作数是已知指针变量/形参 ⇒ 补 `(char *)`；
        原 decomp 为 `(char *)(ptrVar + N)`，丢 cast 后成 C2110。
-    3) `structObj = 0.0;`（对象是已知 struct 局部）⇒ `memset(&obj, 0, sizeof(obj))`。
+    3) STRUCT0（`structObj = 0.0` → memset、`structObj = scalar` → `*(float *)&obj`）
+       已整体退役（ev_0479）：两条改写都会把非等价语义静默写进源码，掩盖 annotation
+       的 lvar 类型错误。Hex-Rays 对真正的 struct 零初始化本来就输出 memset；当前树里
+       唯一的 `struct = 0.0` 实证是 RoleSystem::MoveToTile 的 4 字节标量 lvar
+       pTargetPos（被误标注成 gbVec3D），UIBigMap v44 的 `(OpenSceneFile)(...)`
+       是 int 构造/偏移写入——两者被 STRUCT0 改成 float 位型写后数值损坏。
+       现在 fail-closed：不猜测、不改写，让编译暴露真实类型问题。env
+       PAL3_DISABLE_597_STRUCT0 仅为兼容旧调用保留，已无效果。
     """
     import os as _os597
     if _os597.environ.get('PAL3_DISABLE_597_RULES'):
@@ -2659,41 +2666,7 @@ def _fix_597_rules(code, ctx=None):
         code = re.sub(
             r'((?:\(\s*char\s*\*\s*\))[^;+]+?)\s*\+\s*((?:\(\s*char\s*\*\s*\))[^;+]+?)\s*-\s*((?:\(\s*char\s*\*\s*\))[^;]+?)(?=[;)])',
             _triple, code)
-    # --- 3) struct local = 0.0
-    if not _os597.environ.get('PAL3_DISABLE_597_STRUCT0'):
-        structs = set()
-        struct_types = {}
-        _types = set(getattr(store, 'struct_sizes', {}) or {})
-        for m in re.finditer(r'(?m)^\s*(?:struct\s+)?([A-Za-z_]\w*)\s+(\w+)\s*;', code):
-            if m.group(1) in _types:
-                structs.add(m.group(2))
-                struct_types[m.group(2)] = m.group(1)
-        if structs:
-            def _z(m):
-                obj = m.group(2)
-                if obj not in structs:
-                    return m.group(0)
-                return '%smemset(&%s, 0, sizeof(%s));' % (m.group(1), obj, obj)
-            code = re.sub(r'(?m)^(\s*)(\w+)\s*=\s*0\.0\s*;', _z, code)
-            scalars = set()
-            for sm in re.finditer(r'(?m)^\s*(?:const\s+)?(?:double|float|int|long|unsigned|signed|short|char|_DWORD|DWORD)\s+([A-Za-z_]\w*)\s*;', code):
-                scalars.add(sm.group(1))
-            def _zs(m):
-                obj = m.group(2)
-                rhs = m.group(3).strip()
-                if obj not in structs:
-                    return m.group(0)
-                _objty = struct_types.get(obj)
-                # [641] RHS 是本类型指针解引用（整结构体赋值）时不是“首 4 字节标量写”，
-                # 不能降级成 `*(float *)&obj = (float)...`（会把 gbVec3D 转 float 报 C2440）。
-                if _objty and re.search(r'\(\s*%s\s*\*\)' % re.escape(_objty), rhs):
-                    return m.group(0)
-                rid = re.match(r'([A-Za-z_]\w*)$', rhs)
-                if rid:
-                    if rid.group(1) not in scalars:
-                        return m.group(0)
-                return '%s*(float *)&%s = (float)(%s);' % (m.group(1), obj, rhs)
-            code = re.sub(r'(?m)^(\s*)(\w+)\s*=\s*([^;\n]*\b(?:double|float|int|long|_DWORD)\b[^;\n]*|[A-Za-z_]\w*)\s*;', _zs, code)
+    # --- 3) STRUCT0 退役（ev_0479）：见 docstring；不在此处做任何 struct 文本改写。
     return code
 
 

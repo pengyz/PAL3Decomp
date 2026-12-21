@@ -6450,3 +6450,11 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 
 - latent `_fix_line_todo_member_call` 退役后 loop 暴露 `UIScenePanel.cpp` 调用 `TaskBookUI::_todo_456200(v35)` 无法编译；二进制 0x456200 为 cdecl int(int)，唯一 caller 0x44df32 (UIScenePanel::StopAllSounds) 传 TaskBookUI 选择索引；体内 `UIGameFrm::Load(&g_gamefrm,0)` → `GetSaveDataManager()` → `Actor::DoSceneTransition(...,nSaveIndex)`。
 - `data/annotations/decompile_plan/entity_decisions.json` 0x00456200 由 exclude 改 decompile；`data/annotations/functions.json` 新增 `LoadTaskBookSaveGame` cdecl int(int nSaveIndex)；新增 `tests/test_456200_load_task_book_save.py`。隔离 loop3（apply64.7/export298.3/codegen620.0/probe442.6/match100.4s）通过：S2 249/249、errors0、L1 644、link buckets 0；生成源直接调用 `LoadTaskBookSaveGame` 符号。
+
+## 2026-12-21 stage5 STRUCT0 退役 + UIBigMap/RoleSystem 类型纠正（ev_0479）
+
+- `pipeline/gen/stages/stage5_fixup.py::_fix_597_rules`：STRUCT0 子规则退役（不再把 `struct = 0.0` 改 `memset`、不再把 struct 标量赋值改成 `*(float *)&obj = (float)(...)`）；保留 FLOATPTR / PTRADD / PTRTRIPLE。依据：文本改写不是等价变换，会在强制 lvar 类型错误时静默篡改语义；树内 struct-typed lvar `=0.0` 仅 RoleSystem `pTargetPos` 一处，真正的 struct 零初始化 Hex-Rays 本身已输出 memset。
+- UIBigMap `v44` 恢复 int 构造/偏移语义：`pal3/src/Misc/UIBigMap.cpp:517` 由 `*(float *)&v44 = (float)((element - (_DWORD)v4));` 恢复为 `v44 = (OpenSceneFile)(element - (_DWORD)v4);`，line 521 `*(_DWORD *)&v44` 字节偏移恢复；decomp 原文见 `asm/pal3/decomp/UIBigMap_LoadSceneint_char_const_00423a70.json`。
+- RoleSystem `MoveToTile` 的 `pTargetPos` 在 IDA 是 4 字节标量 lvar（与 v11/v12 共同构成 12 字节 gbVec3D 缓冲），二进制 0x412a90 三字清零并写 x=v7、y=0、z=v8；`data/annotations/structs/RoleSystem.json` 0x00412a90 lvars `pTargetPos`: `struct gbVec3D` → `float`（lvars_source 补证据）。生成源恢复 `float pTargetPos; pTargetPos=0.0f; ... pTargetPos=v7; ... SetMoveTarget((float *)(&pTargetPos), nMode)`，无 `memset(&pTargetPos,...)`/`*(float *)&pTargetPos`。
+- 新增 `tests/test_597_struct0.py`（7 passed）：OpenSceneFile cast 不被改写、RoleSystem 标量赋值原样、STRUCT0 零初始化形状原样、FLOATPTR/PTRADD/PTRTRIPLE 保留、env kill switch；连同 `tests/test_641_cleanup.py` 14 passed。
+- 隔离 loss-597 full loop（`pipeline/_logs/loss_597_loop1.log`）：apply 68.6s / export 320.9s / codegen 655.9s（既有恒红 compile_regression，TOLERATED）/ probe 470.6s / match 102.8s；**S2 249/249 · errors 0 · L1 644 · link buckets 0**。证据台账 ev_0479（A/resolved）。
