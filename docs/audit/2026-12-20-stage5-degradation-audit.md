@@ -267,3 +267,8 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 - 主库权威 loop `/home/peng/workspace/main_loop_after_latent2_618.log`：apply 70.7s · export 319.2s · codegen 678.3s rc0 · probe 476.9s · match 104.8s；**S2 249/249、errors 0、L1 646、link buckets 0**；match matched 3692/4181。`AGENTS.md` 当前基线更新为 `--expect-l1 646`。
 - 独立 loop 证据：`loss_latent2_loop1.log` S2 249/249 errors0 L1 646（新 perfect `gbBinkVideo::CloseBinkVideo(void)` @0x53c420）；`loss_618_loop2.log` S2 249/249 errors0 L1 645（base 645；退役后两处真实根 CleanupActorSaveData/UpdateSceneEffectInput 修复，link buckets 0）。
 - 已知残余：`UpdateSceneEffectInput` 真实类未知，自由函数声明目前经 `free_sig_decl` 丢失 `__thiscall`（既有 free-helper ABI 近似，后续需按 ABI 证据统一修复/核查）；生成体含未初始化 `InputSystem *v3`（目标 0x410360 不读该 ECX，但源码层面仍是风险）。这两项不得视为 ABI 完全等价；在本轮 loop 中已记录为残余风险。
+
+## 22. 合并 latent2+618 后的严格链接验证（2026-12-21；ev_0484）
+
+- 在 HEAD `c6617cdb1` 上运行 `pipeline/link_probe.py --census data/status/probe_census.json --keep-objs`（日志 `/home/peng/workspace/strict_link_after_latent2_618.log`）：249 objs、无 `/FORCE`，`linker errors by code: {}`、`unresolved external symbols: 0`、`duplicate definitions: 0`、`import-lib overrides: 0`；link-gate 无回归。证据台账 ev_0484（A/resolved）。
+- 当前主库 HEAD `c6617cdb1`（L1 646）；主库工作区仅有 loop 生成产物与第三方子模块脏项，无运行中主库 loop。
