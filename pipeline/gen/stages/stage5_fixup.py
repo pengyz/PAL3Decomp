@@ -6225,6 +6225,9 @@ def run(code, ctx):
     code = fix_pseudo_type_alias_casts(code)
     code = fix_bare_this_float_bitcast(code)
     code = fix_gbcolorquad_member_arg_cast(code)
+    # [sret-thiscall] 必须在 639/641 之后再看最终形（&gbVec3D::operator- 由 639 补上，
+    # 且 thiscall 标记可能到本阶段末尾才被剥离）。
+    code = _fix_sret_this_pmf_calls(code)
     return code
 
 
@@ -6303,6 +6306,33 @@ _RE546_ARR_PSZ = _re546.compile(r'^(\s*)(\w+\[\d+\] = )(psz\w+);')
 _RE546_DWORD_PMEMBER = _re546.compile(
     r'(\*\(\s*_DWORD\s*\*\s*\)\s*\([^)]*\)\s*=\s*)(this->\w+\[[^\]]*\]\.\w+\.m_p\w+)\s*([;)])')
 
+# [sret-thiscall] _PmfToInt 把成员函数指针换成函数指针后再按 cdecl 调用，会把
+# thiscall 的 ECX=this + hidden sret(stack) 变成两个显式栈参数，直接违背原版 ABI。
+# 只对已由 objdump/Hex-Rays 双证的两处 sret-thiscall 成员调用做精确修正：
+#   gbOBBox::GetCenter@0x27c00 (this=ECX, sret=ret4 stack)
+#   gbVec3D::operator-@0x2010 (this=ECX, sret=ret4 stack)
+# 其他 _PmfToInt 调用保持原样（fail-closed，避免宽泛改写误伤）。
+_RE_SRET_GETCENTER_CALL = _re546.compile(
+    r'(?ms)^([ \t]*)\*\(gbVec3D \*\)(\w+)\s*=\s*\*\(\(gbVec3D \*\(\*\)\([^)]*\)\)'
+    r'_PmfToInt\(gbOBBox::GetCenter\)\)\(\s*(\w+),\s*\(gbOBBox \*\)&(\w+)\)\s*;')
+_RE_SRET_OPERATOR_MINUS_CALL = _re546.compile(
+    r'(?ms)^([ \t]*)(\w+)\s*=\s*\(\(gbVec3D \*\(\*\)\([^)]*\)\)'
+    r'_PmfToInt\(&gbVec3D::operator-\)\)\(\s*\(gbVec3D \*\)([^,\n]+),'
+    r'\s*\(\(gbVec3D \*\)&(\w+)\)\)\s*;')
+
+
+def _fix_sret_this_pmf_calls(code):
+    """把两处 thiscall+sret 成员调用的 cdecl 函数指针改写还原为成员直调。"""
+    code = _RE_SRET_GETCENTER_CALL.sub(
+        lambda m: '%s*(gbVec3D *)%s = ((gbOBBox *)%s)->gbOBBox::GetCenter();'
+        % (m.group(1), m.group(2), m.group(3)), code)
+    code = _RE_SRET_OPERATOR_MINUS_CALL.sub(
+        lambda m: ('%s%s = (gbVec3D *)&%s;\n'
+                   '%s*(gbVec3D *)&%s = ((gbVec3D *)(%s))->gbVec3D::operator-();')
+        % (m.group(1), m.group(2), m.group(4),
+           m.group(1), m.group(4), m.group(3)), code)
+    return code
+
 
 def _fix_c2440_mfp_void_cast(code):
     """成员函数指针不能直接 cast 成 cdecl 函数指针（C2440），先经 unsigned long。
@@ -6322,6 +6352,7 @@ def _fix_c2440_mfp_void_cast(code):
     code = '\n'.join(out)
     code = _RE546_DWORD_PMEMBER.sub(
         lambda m: '%s(unsigned long)(%s)%s' % (m.group(1), m.group(2), m.group(3)), code)
+    code = _fix_sret_this_pmf_calls(code)
     return code
 
 def _fix_561_buckets(code):

@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.join(_GEN, 'stages'))
 os.environ.setdefault('PROJECT_ROOT', os.path.dirname(os.path.dirname(_GEN)))
 from stage5_fixup import (
     _fix_line_pmf_int_cast, _fix_line_addr_of_member_call, _fix_c2440_casts,
+    _fix_sret_this_pmf_calls,
 )  # noqa: E402
 
 
@@ -89,3 +90,34 @@ def test_addr_of_member_call_retired_keeps_input():
     ]
     for line in lines:
         assert _fix_line_addr_of_member_call(line) == line
+
+
+def test_sret_getcenter_to_member_call():
+    code = (
+        '  *(gbVec3D *)a2 = *((gbVec3D *(*)(gbVec3D *,  gbOBBox *))'
+        '_PmfToInt(gbOBBox::GetCenter))(\n'
+        '                      WorldPos,\n'
+        '                      (gbOBBox *)&v5);\n'
+    )
+    out = _fix_sret_this_pmf_calls(code)
+    assert '_PmfToInt' not in out
+    assert out.strip() == '*(gbVec3D *)a2 = ((gbOBBox *)WorldPos)->gbOBBox::GetCenter();'
+
+
+def test_sret_operator_minus_to_member_call():
+    code = (
+        '    v46 = ((gbVec3D *(*)(gbVec3D *,  gbVec3D *))'
+        '_PmfToInt(&gbVec3D::operator-))(\n'
+        '            (gbVec3D *)&this->m_pfather,\n'
+        '            ((gbVec3D *)&nVal));\n'
+    )
+    out = _fix_sret_this_pmf_calls(code)
+    assert '_PmfToInt' not in out
+    assert 'v46 = (gbVec3D *)&nVal;' in out
+    assert '*((gbVec3D *)&nVal)' not in out
+    assert '*(gbVec3D *)&nVal = ((gbVec3D *)(&this->m_pfather))->gbVec3D::operator-();' in out
+
+
+def test_other_pmf_calls_untouched():
+    line = 'v1 = ((gbVec3D *(*)(gbVec3D *, gbVec3D *))_PmfToInt(&gbVec3D::operator+))(a, b);'
+    assert _fix_sret_this_pmf_calls(line) == line

@@ -333,3 +333,10 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 - 主库 cherry-pick fogparam `538785f7e`→`1d4562b11`、fix-e68 `d2bed8c09`→`2de432e06`（CHANGE_LOG/audit 手工保留 §27/§28；其余无冲突）。
 - 主库权威 loop `/home/peng/workspace/main_loop_after_fogparam_e68.log`：apply 63.9s · export 307.0s · codegen 640.9s rc0 · probe 478.2s · match 110.1s；**S2 249/249、errors 0、L1 646（matched 3693/4182）、link buckets 0**，断言满足 EXIT=0。AGENTS 基线保持 646。
 - 生成源确认：`pal3/src/UI/UIManager.cpp:108` `FogParam.type == 1`；`pal3/src/Effect/CEffMgr.cpp:839` `this->CEffMgr::ReleaseAllEffects();`（无 0xE68 cast）。证据台账 ev_0489（A，FogParam layout+639 退役）、ev_0490（A，ReleaseAllEffects+574 截断调用退役）已在 2de432e06 提交。
+
+
+## 30. PMF sret-thiscall 成员调用还原（2026-12-21；ev_0491）
+
+- **ABI 证据**：IAT 0x56a474=`?GetCenter@gbOBBox@@QBE?AUgbVec3D@@XZ`（gbengine.dll RVA 0x27c00）、0x56a2c8=`??GgbVec3D@@QBE?AU0@XZ`（RVA 0x2010）。两者反汇编均为 ECX=this、一个 sret 栈参、`ret 4`；原版调用点 0x50a9e5（`mov ecx,eax; call [0x56a474]`）与 0x4188d3（`mov ecx,ebx; call [0x56a2c8]`）均匹配。Hex-Rays 源形含 `__return_ptr __struct_ptr` + `__thiscall` fnptr；stage5 把 `_PmfToInt` 包装后按 cdecl 两栈参调用，ABI 错。
+- **修复**：`pipeline/gen/stages/stage5_fixup.py::_fix_sret_this_pmf_calls` 只匹配上述两个已证调用形，还原为成员直调（`pal3/src/Combat/CCBStage.cpp:7812`、`pal3/src/Misc/UIBigMap.cpp:277`）；其他 `_PmfToInt` 原样 fail-closed。`_run_inner` 末尾在 639/641 后再调用一次，以匹配最终 `&gbVec3D::operator-` 形。
+- **验证**：tests `pipeline/gen/test_pmf_cast.py` 11 passed；隔离 loop `pipeline/_logs/pmfabi_loop2.log` EXIT=0，S2 249/249 · errors 0 · L1 646 · link0（apply 64.5s/export 297.0s/codegen 619.7s/probe 489.0s/match 112.7s）。证据 **ev_0491（A/resolved）**。
