@@ -41,6 +41,10 @@ CALL_OFFSET = ("int CCBUI::H()\n{\n"
 # 无法安全保留的输入：命名链（_fold_vftable_mask 会跳过被当对象使用的 vptr）
 CALL_NAMED = ("int CCBUI::I()\n{\n"
               "  v3->__vftable->ZzUnresolvedVtblCall(v3, 1);\n}\n")
+# 旧 `[VTBL_DISPATCH]` 注释删除路径曾静默吞掉的 Hex-Rays 数字化 vtable 分发
+CALL_NUMERIC_DISPATCH = (
+    "int CCBUI::J()\n{\n"
+    "  return ((int (__thiscall *)(CCBUI *))this->m_pObj->0)(this);\n}\n")
 
 _FORBIDDEN = (
     'pal3_vtbl_unk_',
@@ -132,6 +136,36 @@ def test_unpreservable_nonzero_slot_raises_with_context():
         assert 'signature=int (FakeCls *, int)' in msg, msg
         assert not os.path.exists(log), (
             'raise path must not write a ledger row: %s' % log)
+
+
+def test_numeric_vtable_dispatch_raises_not_commented():
+    """旧 `[VTBL_DISPATCH]` 匹配形态必须硬失败，不能注释删除语句。"""
+    with tempfile.TemporaryDirectory() as td:
+        log = os.path.join(td, 'vtable_failures.md')
+        try:
+            stage3_run(CALL_NUMERIC_DISPATCH, _Ctx(log, method_name='J'))
+        except UnresolvedVtableCallError as exc:
+            msg = str(exc)
+        else:
+            raise AssertionError(
+                'UnresolvedVtableCallError was not raised for numeric dispatch')
+        assert 'VTBL_DISPATCH' in msg, msg
+        assert 'site=CCBUI::J' in msg, msg
+        assert '->0)' in msg, msg
+        assert '[VTBL_DISPATCH]' not in msg, msg
+        assert not os.path.exists(log), (
+            'raise path must not write a ledger row: %s' % log)
+
+
+def test_comment_mentioning_numeric_dispatch_is_left_unchanged():
+    """注释里提到 ->0) 不是活语句，保持原样、不触发误报。"""
+    code = ("int CCBUI::K()\n{\n"
+            "  // legacy note: obj->0) was a vtable dispatch\n"
+            "  return 7;\n}\n")
+    with tempfile.TemporaryDirectory() as td:
+        out, _ = _run(code, td, method_name='K')
+    assert '// legacy note: obj->0) was a vtable dispatch' in out, out
+    assert 'return 7;' in out, out
 
 
 def test_preserved_path_is_idempotent_in_ledger():

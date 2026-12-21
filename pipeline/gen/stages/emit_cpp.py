@@ -401,7 +401,7 @@ _undeclared_off_globals = set()
 
 # [batch-link-imp] external SDK functions declared in ida_defs.h / SDK headers;
 # never emit a game-side `int Name(...);` forward decl for these.
-_SDK_DECLARED_FUNCS = frozenset(('DirectInput8Create',))
+_SDK_DECLARED_FUNCS = frozenset(('DirectInput8Create', 'LocalFree'))
 
 
 def generate_forward_decls(all_code):
@@ -462,7 +462,13 @@ def generate_forward_decls(all_code):
                     # R1：无 this 编译器桩发 `void f(void)` ⇒ MSVC6 可尾调用成 `jmp`
                     lines.append("void %s(void); // no-arg compiler stub (does not read ecx)" % s)
                 else:
-                    lines.append("int %s(...);" % s)
+                    # Fail closed: never guess a C signature from the symbol name.
+                    # The old `int s(...);` fallback turned unknown PascalCase API
+                    # calls (e.g. LocalFree) into cdecl varargs declarations, hiding
+                    # the real SDK/annotation signature.  Leave the reference
+                    # undeclared so the real header or the strict compile/link gate
+                    # reports it; known SDK functions are skipped above.
+                    continue
         lines.append("")
 
     # Known free functions referenced in code but not caught by collect_sub_refs

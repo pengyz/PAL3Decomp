@@ -30,6 +30,21 @@ class TestRolledBackBatch11(unittest.TestCase):
         out = generate_forward_decls(code)
         self.assertIn('void __cdecl nullsub_5(...);', out)
 
+    def test_known_sdk_local_free_not_synthesized_as_varargs(self):
+        # LocalFree 由 windows.h 声明；不得凭名字合成 `int LocalFree(...);`
+        from emit_cpp import generate_forward_decls
+        code = 'int F(HLOCAL h) { return (int)LocalFree(h); }\n'
+        out = generate_forward_decls(code)
+        self.assertNotIn('LocalFree', out)
+
+    def test_unknown_pascalcase_not_synthesized_as_varargs(self):
+        # 未知符号不猜签名：保留调用表达式，交真实头/编译链接门禁报错
+        from emit_cpp import generate_forward_decls
+        code = 'int F(void) { return FooFree(1); }\n'
+        out = generate_forward_decls(code)
+        self.assertNotIn('int FooFree(...);', out)
+        self.assertNotIn('FooFree', out)
+
 
 if __name__ == '__main__':
     unittest.main()

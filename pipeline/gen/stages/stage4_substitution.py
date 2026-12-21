@@ -2331,6 +2331,45 @@ def _collect_float_literal_promotion_edits(code_bytes, tree, ctx):
     return edits
 
 
+_STAGE4_ACTIVE_ALLOWLISTS = (
+    'mrect_allowlist.json',          # 型名替换定向（逐站 file+line+current）
+    'fcg_tail_allowlist.json',       # F-CG 尾项定向
+    'ac_family_cast_allowlist.json', # A/C 族强转定向
+    'type_leak_allowlist.json',      # 型名泄漏安全集（限定直调 25 站挂账）
+)
+
+
+def _load_stage4_allowlist_sites(name):
+    """Load one active allowlist; missing/corrupt data is a hard error."""
+    import json as _json
+    path = _annotation_json_path(name)
+    try:
+        with open(path, encoding='utf-8') as _fh:
+            data = _json.load(_fh)
+    except Exception as _e:
+        raise RuntimeError('[stage4] allowlist %s unreadable/corrupt: %s'
+                           % (name, _e)) from _e
+    if not isinstance(data, dict) or not isinstance(data.get('sites'), list):
+        raise RuntimeError('[stage4] allowlist %s corrupt: missing "sites" list'
+                           % name)
+    return data['sites']
+
+
+def _apply_stage4_allowlists(code, ctx):
+    """Apply the four tracked allowlists; do not swallow data errors."""
+    from ast_transform import apply_mrect_allowlist
+    unit = getattr(ctx, 'cls_name', None)
+    for name in _STAGE4_ACTIVE_ALLOWLISTS:
+        entries = _load_stage4_allowlist_sites(name)
+        try:
+            code, _applied, _skipped = apply_mrect_allowlist(
+                code, entries, unit_name=unit)
+        except Exception as _e:
+            raise RuntimeError('[stage4] allowlist %s apply failed: %s'
+                               % (name, _e)) from _e
+    return code
+
+
 def run(code, ctx):
     """Stage 4: pure AST-based identifier/type resolution."""
     code_bytes = code.encode('utf-8')
@@ -2362,68 +2401,30 @@ def run(code, ctx):
     result = _fix_setvariant_enum_or(result)
     # fn-ptr 限定形接线 2026-10-07（C2273 族——子对象引用形）
     try:
-        from ast_transform import (fix_fnptr_qualified_call, fix_winqapi_fnptr_casts,
-                                   apply_mrect_allowlist)
+        from ast_transform import fix_fnptr_qualified_call, fix_winqapi_fnptr_casts
         result = fix_fnptr_qualified_call(result, base_names=_ancestor_names(getattr(ctx, 'cls_name', None)))
         # [F-CG#23 2026-10-15] Win32 import 族 fnptr cast 补 __stdcall
         result = fix_winqapi_fnptr_casts(result)
-        # [型名替换 28 条定向应用 2026-10-16] 机械全量逆转已回退（误伤真访问：
-        # S2 141→131·错误 +273）⇒ 改 analyzer 28 条 allowlist **逐站定向**：
-        # file+line 锚定 + current 串校验（6 条 current 重复 ⇒ 必须行锚定）。
-        # 判据=DEFECT 值入指针位 + 豁免A/B（&取址/存储重解释/坐标运算）。
-        try:
-            import json as _json, os as _os
-            _al_path = _annotation_json_path('mrect_allowlist.json')
-            with open(_al_path, encoding='utf-8') as _fh:
-                _entries = _json.load(_fh)['sites']
-            result, _applied, _skipped = apply_mrect_allowlist(
-                result, _entries, unit_name=getattr(ctx, 'cls_name', None))
-        except Exception:
-            pass
-        # [F-CG 尾 5 项 2026-10-16] verifier A 级取证 7 站 allowlist（同款应用器）
-        try:
-            _al2 = _os.path.join(_os.path.dirname(_al_path), 'fcg_tail_allowlist.json')
-            with open(_al2, encoding='utf-8') as _fh:
-                _entries2 = _json.load(_fh)['sites']
-            result, _a2, _s2 = apply_mrect_allowlist(
-                result, _entries2, unit_name=getattr(ctx, 'cls_name', None))
-        except Exception:
-            pass
-        # [A/C 族强转 24 站接线 2026-10-16 verifier] 44a62490b 清单落库但**未装
-        # 载**（同款应用器第三处缺接线 ⇒ 24 站零生效，RoleAtt 实文未变实证）——补接。
-        # 三态：行锚定+current 串校验+顺序消费回退（apply_mrect_allowlist 本体）。
-        try:
-            _al4 = _os.path.join(_os.path.dirname(_al_path), 'ac_family_cast_allowlist.json')
-            with open(_al4, encoding='utf-8') as _fh:
-                _entries4 = _json.load(_fh)['sites']
-            result, _a4, _s4 = apply_mrect_allowlist(
-                result, _entries4, unit_name=getattr(ctx, 'cls_name', None))
-        except Exception:
-            pass
-        # [型名泄漏并案 2026-10-16] C2653 毒名剥离（渲染层缺口族，与 COERCE_INT 并案）
-        # ⚠️ 仅安全集（成员访问冗余限定）；限定直调形 25 站挂账（剥=变字节红线）
-        try:
-            _al5 = _os.path.join(_os.path.dirname(_al_path), 'type_leak_allowlist.json')
-            with open(_al5, encoding='utf-8') as _fh:
-                _entries5 = _json.load(_fh)['sites']
-            result, _a5, _s5 = apply_mrect_allowlist(
-                result, _entries5, unit_name=getattr(ctx, 'cls_name', None))
-        except Exception:
-            pass
-        # [型名替换第三形 2026-10-16] ⚠️ **接线暂回退**（三态对照定谳中）：
-        # int** 形位等价误伤（L1 202→190）已修为 int* 槽读形；但复测 L1 读数 128
-        # 伴总体崩（1356→898）——与树竞态/基线交织叠加，须「无 sig-3」基线对照才能
-        # 归因。清单/库/测试保留（data/annotations/sig3_allowlist.json 119 站）。
-        # try:
-        #     _al3 = _os.path.join(_os.path.dirname(_al_path), 'sig3_allowlist.json')
-        #     with open(_al3, encoding='utf-8') as _fh:
-        #         _entries3 = _json.load(_fh)['sites']
-        #     result, _a3, _s3 = apply_mrect_allowlist(
-        #         result, _entries3, unit_name=getattr(ctx, 'cls_name', None))
-        # except Exception:
-        #     pass
     except Exception:
         pass
+    # [型名替换 28 条定向应用 2026-10-16] 机械全量逆转已回退（误伤真访问：
+    # S2 141→131·错误 +273）⇒ 改 analyzer 28 条 allowlist **逐站定向**：
+    # file+line 锚定 + current 串校验（6 条 current 重复 ⇒ 必须行锚定）。
+    # 判据=DEFECT 值入指针位 + 豁免A/B（&取址/存储重解释/坐标运算）。
+    # 四个现役 allowlist 缺失/损坏不再吞掉（fail-closed）；sig3 仍注释停用。
+    result = _apply_stage4_allowlists(result, ctx)
+    # [型名替换第三形 2026-10-16] ⚠️ **接线暂回退**（三态对照定谳中）：
+    # int** 形位等价误伤（L1 202→190）已修为 int* 槽读形；但复测 L1 读数 128
+    # 伴总体崩（1356→898）——与树竞态/基线交织叠加，须「无 sig-3」基线对照才能
+    # 归因。清单/库/测试保留（data/annotations/sig3_allowlist.json 119 站）。
+    # try:
+    #     _al3 = os.path.join(os.path.dirname(_annotation_json_path('mrect_allowlist.json')), 'sig3_allowlist.json')
+    #     with open(_al3, encoding='utf-8') as _fh:
+    #         _entries3 = _json.load(_fh)['sites']
+    #     result, _a3, _s3 = apply_mrect_allowlist(
+    #         result, _entries3, unit_name=getattr(ctx, 'cls_name', None))
+    # except Exception:
+    #     pass
     # F2 offset 形接线 2026-10-07（非零基类——复核 N4/N5 通路）
     try:
         from ast_transform import rewrite_base_offset_read

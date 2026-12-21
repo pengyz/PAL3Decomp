@@ -2321,29 +2321,21 @@ def run(code, ctx):
     # （__int64→POINT 转换 MSVC6 拒绝；位等价 helper 详见函数 docstring）
     code = _expand_pair64_point(code)
 
-    # Comment out Hex-Rays "->0" / "->0 + N" vtable dispatch (invalid C syntax).
+    # Fail closed on Hex-Rays "->0" / "->0 + N" vtable dispatch residue.
     # Root cause: structs lack vfptr member at offset 0 in exported data_members.
     # Pattern: "->0)" (slot 0) or "->0 + N)" (slot N) — both are vtable dispatches.
-    # Cannot fix at annotation layer (gbengine structs, no IDA available for re-export).
-    # Information IS recoverable here: the vtable dispatch pattern is unambiguous.
-    lines = code.split('\n')
-    out_lines = []
-    commenting = False
-    for line in lines:
-        _needs_comment = (not commenting and '//' not in line
-                         and re.search(r'->0\s*[)+\s]', line))
-        if not commenting and _needs_comment:
-            commenting = True
-            out_lines.append(line[:len(line) - len(line.lstrip())] + '// [VTBL_DISPATCH] ' + line.strip())
-            if line.rstrip().endswith(';'):
-                commenting = False
-        elif commenting:
-            out_lines.append(line[:len(line) - len(line.lstrip())] + '// [VTBL_DISPATCH]   ' + line.strip())
-            if line.rstrip().endswith(';'):
-                commenting = False
-        else:
-            out_lines.append(line)
-    code = '\n'.join(out_lines)
+    # The old code commented these lines (and continuation lines up to ';') out as
+    # `// [VTBL_DISPATCH] ...`, silently deleting live statements.  Current
+    # generated source has 0 hits; any historical/future form must fail loudly.
+    for _lineno, _line in enumerate(code.split('\n'), 1):
+        _code_part = _line.split('//', 1)[0]
+        if re.search(r'->0\s*[)+\s]', _code_part):
+            _cls = str(getattr(ctx, 'cls_name', '') or '<unknown>')
+            _meth = str(getattr(ctx, 'method_name', '') or '<unknown>')
+            raise UnresolvedVtableCallError(
+                'unresolved numeric vtable dispatch (VTBL_DISPATCH): '
+                'site=%s::%s line=%d expr=%s'
+                % (_cls, _meth, _lineno, _line.strip()))
 
     return code
 

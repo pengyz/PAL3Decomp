@@ -2,6 +2,7 @@
 import sys, os, json, tempfile
 sys.path.insert(0, 'pipeline')
 from check_annotations import check
+import check_annotations as ca
 
 def _run_check(struct_data):
     """Helper: run check with a single custom struct.
@@ -65,3 +66,16 @@ def test_nested_invalid_kind():
         "name": "Test", "nested_types": {"X": {"kind": "union"}}
     })
     assert any("kind" in e for e in errs)
+
+
+def test_n31_n32_self_exception_becomes_hard_error(monkeypatch):
+    def boom(*args, **kwargs):
+        raise RuntimeError('boom')
+    monkeypatch.setattr(ca, '_check_n31_slot_names', boom)
+    monkeypatch.setattr(ca, '_check_n32_virtual_no_def', boom)
+    monkeypatch.setenv('PAL3_CHECK_N31', '1')
+    monkeypatch.setenv('PAL3_CHECK_N32', '1')
+    errs, _ = ca.check()
+    text = '\n'.join(str(e) for e in errs)
+    assert 'N31 检查自身异常' in text and 'boom' in text
+    assert 'N32 检查自身异常' in text

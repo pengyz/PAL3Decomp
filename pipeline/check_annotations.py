@@ -833,6 +833,11 @@ def _run_n29_dup_key_gate(errors, warnings):
     errors.extend(n29_dup_key_checks(_PROJECT_ROOT))
 
 
+def _raise_oswalk_error(err):
+    """Fail closed: os.walk 默认静默忽略不可遍历目录，门禁不得跳过。"""
+    raise err
+
+
 def _check_n31_slot_names(warnings, root=None):
     """[#585] N31: 生成头不得出现 slot_N 回退名（须走 #584 映射）。"""
     import os, re as _re
@@ -840,15 +845,16 @@ def _check_n31_slot_names(warnings, root=None):
     n = 0
     if not os.path.isdir(root):
         return 0
-    for dp, _, fs in os.walk(root):
+    for dp, _, fs in os.walk(root, onerror=_raise_oswalk_error):
         for f in fs:
             if not f.endswith('.h'):
                 continue
             fp = os.path.join(dp, f)
             try:
-                txt = open(fp, encoding='utf-8', errors='ignore').read()
-            except Exception:
-                continue
+                with open(fp, encoding='utf-8', errors='ignore') as _fh:
+                    txt = _fh.read()
+            except OSError as _e:
+                raise RuntimeError('N31: 无法读取生成头 %s: %s' % (fp, _e)) from _e
             for m in _re.finditer(r'\bslot_(\d+)\b', txt):
                 n += 1
                 if n <= 5:
@@ -864,31 +870,39 @@ def _check_n32_virtual_no_def(warnings, src_root=None):
     if not os.path.isdir(root):
         return 0
     decls = {}
-    for dp, _, fs in os.walk(root):
+    for dp, _, fs in os.walk(root, onerror=_raise_oswalk_error):
         for f in fs:
             if not f.endswith('.h'):
                 continue
+            fp = os.path.join(dp, f)
             cur = None
             try:
-                for ln in open(os.path.join(dp, f), encoding='utf-8', errors='ignore'):
-                    mc = _re.match(r'\s*(?:class|struct)\s+(\w+)', ln)
-                    if mc:
-                        cur = mc.group(1); continue
-                    mv = _re.search(r'virtual\s+[^;()]+?\s(\w+)\s*\([^;]*\)\s*(?!=\s*0)',
-                                    ln)
-                    if cur and mv and '= 0' not in ln and '=0' not in ln:
-                        decls.setdefault((cur, mv.group(1)), 0)
-            except Exception:
-                pass
+                _fh = open(fp, encoding='utf-8', errors='ignore')
+            except OSError as _e:
+                raise RuntimeError('N32: 无法读取生成头 %s: %s' % (fp, _e)) from _e
+            try:
+                with _fh:
+                    for ln in _fh:
+                        mc = _re.match(r'\s*(?:class|struct)\s+(\w+)', ln)
+                        if mc:
+                            cur = mc.group(1); continue
+                        mv = _re.search(r'virtual\s+[^;()]+?\s(\w+)\s*\([^;]*\)\s*(?!=\s*0)',
+                                        ln)
+                        if cur and mv and '= 0' not in ln and '=0' not in ln:
+                            decls.setdefault((cur, mv.group(1)), 0)
+            except OSError as _e:
+                raise RuntimeError('N32: 无法读取生成头 %s: %s' % (fp, _e)) from _e
     defs = set()
-    for dp, _, fs in os.walk(root):
+    for dp, _, fs in os.walk(root, onerror=_raise_oswalk_error):
         for f in fs:
             if not f.endswith('.cpp'):
                 continue
+            fp = os.path.join(dp, f)
             try:
-                txt = open(os.path.join(dp, f), encoding='utf-8', errors='ignore').read()
-            except Exception:
-                continue
+                with open(fp, encoding='utf-8', errors='ignore') as _fh:
+                    txt = _fh.read()
+            except OSError as _e:
+                raise RuntimeError('N32: 无法读取生成源 %s: %s' % (fp, _e)) from _e
             for mc in _re.finditer(r'\b(\w+)::(\w+)\s*\(', txt):
                 defs.add((mc.group(1), mc.group(2)))
     miss = [(c, n) for (c, n) in decls if (c, n) not in defs]
@@ -898,19 +912,24 @@ def _check_n32_virtual_no_def(warnings, src_root=None):
         warnings.append('N32 合计 %d 条虚声明无定义（b 类除外需补/改纯虚）' % len(miss))
     return len(miss)
 
+def _run_n31_n32_gate(fn, label, errors, warnings):
+    """N31/N32 自身异常必须成为硬错误，不得静默清零（fail-closed）。"""
+    try:
+        return fn(warnings)
+    except Exception as _e:
+        errors.append('%s 检查自身异常: %s: %s' % (label, type(_e).__name__, _e))
+        return 0
+
 def check(struct_dir=None):
     _PLAN_DECL = _plan_decl_addrs(_PROJECT_ROOT)
     """契约修 2026-10-07（复核）：struct_dir 可注入（测试契约——7 红修复）。
     一致性扩（基线权威单一化 2026-10-07）：三方基线一致检查。"""
     errors = []
     warnings = []
-    try:
-        if os.environ.get('PAL3_CHECK_N31', '1') != '0':
-            _n31 = _check_n31_slot_names(warnings)
-        if os.environ.get('PAL3_CHECK_N32', '1') != '0':
-            _n32 = _check_n32_virtual_no_def(warnings)
-    except Exception:
-        _n31 = 0
+    if os.environ.get('PAL3_CHECK_N31', '1') != '0':
+        _run_n31_n32_gate(_check_n31_slot_names, 'N31', errors, warnings)
+    if os.environ.get('PAL3_CHECK_N32', '1') != '0':
+        _run_n31_n32_gate(_check_n32_virtual_no_def, 'N32', errors, warnings)
     _struct_dir = struct_dir  # 契约真修（P0-4）
     # 三方基线一致检查（基线权威单一化——latest.json=权威·派生只读）
     try:
