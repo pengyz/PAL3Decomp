@@ -8374,5 +8374,23 @@
       "verdict": "resolved",
       "note": "worktree /home/peng/workspace/pal3_wt_e68 branch fix-e68 (base 73660a30e)"
     }
+  },
+  {
+    "id": "ev_0491",
+    "subject": "pmf_sret_thiscall_abi",
+    "claim": "PMF sret/thiscall member calls restored (GetCenter/operator-): gbengine.dll RVA0x27c00/0x2010 are ECX=this + hidden sret stack (ret4); stage5 no longer emits cdecl fnptr calls; loop2 S2 249/249 errors0 L1 646 link0",
+    "evidence_refs": [
+      "docs/audit/2026-12-20-stage5-degradation-audit.md#sret",
+      "original/PAL3.exe IAT 0x56a474/0x56a2c8",
+      "pipeline/_logs/pmfabi_loop2.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "隔离 loop2 pmfabi_loop2.log: apply64.5/export297.0/codegen619.7 rc0/probe489.0/match112.7s, S2 249/249 errors0 L1 646 link0; tests 11 pass; generated source has no _PmfToInt(GetCenter/operator-) cdecl call"
+    }
   }
 ]

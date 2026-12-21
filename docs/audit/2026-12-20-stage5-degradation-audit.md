@@ -340,3 +340,8 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 - **ABI 证据**：IAT 0x56a474=`?GetCenter@gbOBBox@@QBE?AUgbVec3D@@XZ`（gbengine.dll RVA 0x27c00）、0x56a2c8=`??GgbVec3D@@QBE?AU0@XZ`（RVA 0x2010）。两者反汇编均为 ECX=this、一个 sret 栈参、`ret 4`；原版调用点 0x50a9e5（`mov ecx,eax; call [0x56a474]`）与 0x4188d3（`mov ecx,ebx; call [0x56a2c8]`）均匹配。Hex-Rays 源形含 `__return_ptr __struct_ptr` + `__thiscall` fnptr；stage5 把 `_PmfToInt` 包装后按 cdecl 两栈参调用，ABI 错。
 - **修复**：`pipeline/gen/stages/stage5_fixup.py::_fix_sret_this_pmf_calls` 只匹配上述两个已证调用形，还原为成员直调（`pal3/src/Combat/CCBStage.cpp:7812`、`pal3/src/Misc/UIBigMap.cpp:277`）；其他 `_PmfToInt` 原样 fail-closed。`_run_inner` 末尾在 639/641 后再调用一次，以匹配最终 `&gbVec3D::operator-` 形。
 - **验证**：tests `pipeline/gen/test_pmf_cast.py` 11 passed；隔离 loop `pipeline/_logs/pmfabi_loop2.log` EXIT=0，S2 249/249 · errors 0 · L1 646 · link0（apply 64.5s/export 297.0s/codegen 619.7s/probe 489.0s/match 112.7s）。证据 **ev_0491（A/resolved）**。
+
+
+## 31. 主库合并 PMF sret/thiscall ABI 修复后的权威 loop（2026-12-22；ev_0491）
+
+- 主库 merge `d8ea15edc`（PMF sret/thiscall 修复，ev_0491）后权威 loop `/home/peng/workspace/main_loop_after_pmfabi.log`：apply 67.0s / export 321.4s / codegen 678.2s rc0 / probe 470.9s / match 108.5s；**S2 249/249 · errors 0 · L1 646 · link buckets 0**；生成源 `pal3/src/Combat/CCBStage.cpp:7812` 与 `pal3/src/Misc/UIBigMap.cpp:277` 为成员直调，库中两处 `_PmfToInt` cdecl 强转调用消失；ev_0491 已在共享台账提交。主库基线保持 646。
