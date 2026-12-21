@@ -8048,5 +8048,24 @@
       "verdict": "resolved",
       "note": "loss-leaklocal loop1 S2 249/249 errors0 L1 644"
     }
+  },
+  {
+    "id": "ev_0475",
+    "subject": "g_szCombatSlotButtonTexturePath 0x017a89e8",
+    "claim": "0x017a89e8 is the 256-byte char buffer g_szCombatSlotButtonTexturePath: only xrefs are push operands at 0x4dbee1 (sprintf destination, call 0x553082/wrapper, format 0x5d5a44 '%s\\\\%s.tga') and 0x4dbef7 (pTemplate argument to UIPushButton::CreateFromTemplate 0x4426b0), both inside CCBAttackSequen::InitCombatSlot 0x4dbee2..0x4dbf04; size 256 = next annotated global 0x017a8ae8 - 0x017a89e8. Hex-Rays leaked it as undeclared local 'Buffer'; stage5 P-A4 invented local char Buffer[260] shadowing the persistent global.",
+    "evidence_refs": [
+      "objdump 0x4dbed0..0x4dbf10",
+      "PE data VA 0x5d5a44 = '%s\\\\%s.tga'",
+      "data/annotations/globals.json 0x017a89e8",
+      "pipeline/gen/stages/stage5_fixup.py P-A4 block"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-21",
+    "resolved": {
+      "date": "2026-12-21",
+      "verdict": "resolved",
+      "note": "Verified in worktree loss-pabuf; local P-A4 synthesis retired, annotation rename applied."
+    }
   }
 ]
