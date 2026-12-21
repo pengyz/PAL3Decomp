@@ -302,3 +302,10 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 - **生成源语义不变复核**：部分退役后 fresh 生成 `pal3/src` 与编辑前 seed 逐文件 diff 为空（仅 `_manifest.json` 时间戳差异）；fresh 扫描均验证退役旧形为 0（LONG/class/`_sdtor_2` skip call/PTRTRIPLE form2），保留形仍为活跃命中。
 - **测试**：`tests/test_639_fail_units2.py`（class cast/LONG param/skip call/`_sdtor_2` 原样；operator/FogParam/arg cast 仍改写）、`tests/test_597_struct0.py`（第二形原样、第一形保留、FLOATPTR/PTRADD 保持）；`tests/test_annotation_read_guard.py` helper 配额 6→4（删除 `_639_skip_call_map` 两次直读调用）。定向 pytest `test_c2440_mfp_void_cast.py test_639_fail_units2.py test_fresh_653_655_fixes.py test_597_struct0.py test_annotation_read_guard.py test_stage5_this_alias_reassign.py` = **37 passed**。
 - **隔离 loop**：`pipeline/_logs/loss_zero_loop2.log`，命令 `PROBE_WORKERS=1 PROBE_TIMEOUT=180 /home/peng/.pyenv/versions/3.10.14/bin/python pipeline/cli.py loop --expect-s2 249/249 --expect-errors 0 --expect-l1 646`，**EXIT=0**；apply 70.2s · export 315.2s · codegen 669.0s · probe 487.3s · match 112.2s；**S2 249/249 · errors 0 · L1 646 · match matched 3692/4181 · link buckets 0**；既有恒红 `compile_regression` 232/232 vs 实况 249/249 标 TOLERATED。L1 与 base 646 持平，无新 perfect、无回退；生成源语义不变。证据台账 **ev_0488（B/resolved）**。
+
+## 26. 主库合并 zero-hit P1 子规则退役后的权威 loop（2026-12-21；ev_0488）
+
+- 主库 cherry-pick `fbe03c974` → `939fb4c42`（`_fix_639_cleanup` 的 LONG 参/class cast/skip-call map、`_fix_597_rules` PTRTRIPLE 第二形态退役；活跃 PMF/array/DWORD/operator/FLOATPTR/PTRADD 保留）。
+- 主库权威 loop `/home/peng/workspace/main_loop_after_zero.log`：apply 69.5s · export 304.9s · codegen 638.8s rc0 · probe 505.1s · match 117.6s；**S2 249/249、errors 0、L1 646、link buckets 0**；match matched 3692/4181。AGENTS 基线保持 646。
+- 隔离 loop1 全退役对照：S2 243/249、errors7、link unresolved 268（证明规则有活跃命中，不能按 post-loop 生成源计数判零）；隔离 loop2 最终 S2 249/249 errors0 L1 646 link0。故最终只退役零命中子规则，保留活跃改写。
+- 归类教训：规则命中数必须在“规则运行前/关闭规则”条件下测，post-loop 产物计数不能证明零命中。

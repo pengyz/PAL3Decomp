@@ -8309,5 +8309,26 @@
       "verdict": "resolved",
       "note": "2026-12-21 main loop + strict link after alias fix"
     }
+  },
+  {
+    "id": "ev_0488",
+    "subject": "stage5 P1 zero-hit latent rules partial retirement (639/597)",
+    "claim": "ev_0486 的 post-loop 0 命中是改写后产物测量假象；生成源根因复核后仅退役当前生成源零命中的 4 个子规则（639 LONG 参数/class cast/skip-call map 唯一键 _sdtor_2 0 次调用；597 PTRTRIPLE 第二形）。其余保留：546 PMF/array_psz/DWORD=2/1/1；639 operator=1、上下文 (int *)&this-> 实参cast=153、FogParam.type=1；655 链式命中=1；597 PTRTRIPLE 第一形=1（RoleSystem.cpp:4051）。隔离 loop2 S2 249/249 errors0 L1 646，证明保留后生成源语义不变。",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py",
+      "pipeline/gen/hardcode_policies.json",
+      "tests/test_639_fail_units2.py",
+      "tests/test_597_struct0.py",
+      "tests/test_annotation_read_guard.py",
+      "pipeline/_logs/loss_zero_loop2.log"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-21",
+    "resolved": {
+      "date": "2026-12-21",
+      "verdict": "resolved",
+      "note": "裁决见 cwd=/home/peng/workspace/pal3_wt_loss_zero 分支 loss-zero（base 8122d2d1a）工作区差异、audit §25 与 CHANGE_LOG；loop2 断言全部满足 EXIT=0"
+    }
   }
 ]
