@@ -5971,8 +5971,10 @@ def _fix_639_cleanup(code):
     """[#639] 六单元收尾（env PAL3_DISABLE_639_CLEANUP=1 关闭）。
     2026-12-21 部分退役：LONG 参数 / class cast / skip-call 绝对地址三条在当前生成源
     零命中，改为 fail-closed 不改写（原样留给编译暴露）；operator PMF 形状
-    （UIBigMap.cpp:276，1 处）、上下文 `(int *)&this->` 实参 cast（153 处 C2664）、
-    FogParam.type→mode（UIManager.cpp:108 C2039，1 处）仍有活跃命中，保留原行为。"""
+    （UIBigMap.cpp:276，1 处）、上下文 `(int *)&this->` 实参 cast（153 处 C2664）
+    仍有活跃命中，保留原行为；FogParam.type→mode（曾命中 UIManager.cpp:108 C2039）
+    已退役（2026-12-21，ev_0489）：二进制 0x41f497 `cmp [gfxMgr+0x598],1` 证明 +0 是
+    type（gbFogParam annotation 同址），旧规则把正确成员名改错，现 fail-closed 不改写。"""
     import os as _os639
     if _os639.environ.get('PAL3_DISABLE_639_CLEANUP') == '1':
         return code
@@ -5986,7 +5988,6 @@ def _fix_639_cleanup(code):
             _ln = re.sub(r'([(,]\s*)&this->', r'\1(int *)&this->', _ln)
         _out639.append(_ln)
     code = '\n'.join(_out639)
-    code = re.sub(r'(FogParam\s*(?:\.|->)\s*)type\b', r'\1mode', code)
     return code
 
 

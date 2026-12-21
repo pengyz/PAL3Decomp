@@ -1,7 +1,9 @@
 """#639 六单元收尾：2026-12-21 部分退役后的回归测试。
 
 退役（当前生成源零命中，fail-closed 不改写）：LONG 参数、class cast、skip-call 绝对地址。
-保留（活跃命中，修复 C2664/C2039）：operator PMF 形状、上下文 int* 实参 cast、FogParam.type。
+保留（活跃命中，修复 C2664）：operator PMF 形状、上下文 int* 实参 cast。
+退役（2026-12-21 第二批，ev_0489）：FogParam.type→mode 把正确成员名改错（二进制
+0x41f497 `cmp [gfxMgr+0x598],1` 证明 +0 是 type；header 已按 gbFogParam 注解修正）。
 """
 import sys
 from pathlib import Path
@@ -40,9 +42,10 @@ def test_long_param_fnptr_left_alone():
     assert 'int *' not in out
 
 
-def test_fogparam_member_alias():
+def test_fogparam_type_left_alone():
     src = 'if ( gfxMgr->FogParam.type == 1 )'
-    assert 'gfxMgr->FogParam.mode' in _s5._fix_639_cleanup(src)
+    assert _s5._fix_639_cleanup(src) == src
+    assert 'FogParam.mode' not in _s5._fix_639_cleanup(src)
 
 
 def test_skip_call_left_alone():

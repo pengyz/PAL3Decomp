@@ -97,7 +97,7 @@ gbGfxManager::gbGfxManager(int& result, gbGfxDriverInfo* driverInfo) {
     Stat.Frame = 0;
     Stat.PrevFrame = 0;
 
-    FogParam.enable = 0;
+    FogParam.type = 0;
 
     result = 1; // success
 }
@@ -322,7 +322,7 @@ void gbGfxManager::SetWireMode(int mode) {
 // 0x1001e300 (38B) - Set fog parameters
 void gbGfxManager::SetFog(gbFogParam* pFogParam) {
     if (pFogParam == NULL) {
-        FogParam.enable = 0;
+        FogParam.type = 0;
         return;
     }
     memcpy(&FogParam, pFogParam, sizeof(gbFogParam));

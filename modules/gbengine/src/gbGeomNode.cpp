@@ -919,7 +919,7 @@ void gbGeomNode::AttachSelf(gbRenderEffect* effect) {
                     flags |= 8u;
             }
 
-            int gfxMode = gbVisNode::pGfxMgr->FogParam.enable;
+            int gfxMode = gbVisNode::pGfxMgr->FogParam.type;
             if (gfxMode == 2) {
                 flags |= 0x20u;
             } else if (gfxMode == 1) {

@@ -16,24 +16,24 @@ class gbMatrixStack;
 // gbClearParam
 // ============================================================================
 struct gbClearParam {
-    unsigned int color;
-    float depth;
-    unsigned int stencil;
-    unsigned int clearflag; // +0x0C
-    unsigned int flags;
+    unsigned int color;        // +0x00
+    float depth;               // +0x04
+    unsigned int stencil;      // +0x08
+    unsigned int clearflag;    // +0x0C (annotation/PDB binary_size=16; removed stale extra flags field that shifted every later gbGfxManager member by +4)
 };
 
 // ============================================================================
 // gbFogParam
 // ============================================================================
 struct gbFogParam {
-    int enable;
-    unsigned int color;
-    float start;
-    float end;
-    float density;
-    int mode;
-    int reserved[7];
+    int type;                 // +0x00: gbFogType (binary 0x41f497 cmp [gfxMgr+0x598],1; PDB gbFogParam::gbFogType)
+    unsigned int color;       // +0x04 (PDB: gbColorFlt 16B; annotation keeps unsigned int + gap 0x8..0x13)
+    int _pad08[3];            // +0x08..+0x13: annotation hole; layout fixed by 0x41f497/0x41f520..0x41f539
+    int mode;                 // +0x14: gbFogMode
+    float start;              // +0x18
+    float end;                // +0x1c
+    float density;            // +0x20
+    float plane[4];           // +0x24
 };
 
 // ============================================================================
@@ -134,7 +134,9 @@ public:
     int LightEnable[8];                        // +0x578 (0x20)
     gbFogParam FogParam;                       // +0x598 (0x34)
     gbTexture* m_pCurTexture[8];               // +0x5CC (0x20)
-    // [2026-12-14 #760] 删除 _pad5EC[4]：m_pCurTexture[8] 结束于 0x5EC，4 字节对齐 sizeof=0x5F0=1520（IDB size） 
+    // [2026-12-21 fogparam] restore _pad5EC[4]: after gbClearParam back to 16B, m_pCurTexture ends at 0x5EC.
+    // #760 deleted it while ClearParam had the stale extra flags(20B); pad needed for sizeof 0x5F0 (D3D 0x8F0).
+    char _pad5EC[4];                           // +0x5EC
     // total sizeof = 0x5F0
 
     gbGfxManager();

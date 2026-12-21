@@ -749,7 +749,7 @@ gbGfxManager* gbGfxManager_D3D::InitD3D(int* pResult, gbGfxDriverInfo* info) {
         Stat.TimeAccum = 0.0;
         Stat.Frame = 0;
         Stat.PrevFrame = 0;
-        FogParam.enable = 0;
+        FogParam.type = 0;
         result = 1;
     }
 
@@ -874,7 +874,7 @@ void gbGfxManager_D3D::InitSubsystems(void) {
     ClearParam.color = 0xFF000000;
     ClearParam.depth = 1.0f;
     ClearParam.stencil = 0;
-    ClearParam.flags = 3;
+    ClearParam.clearflag = 3;
 
     // Clear all light enable flags
     memset(LightEnable, 0, sizeof(LightEnable));
