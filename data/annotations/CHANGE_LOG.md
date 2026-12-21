@@ -6426,3 +6426,9 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - A 级证据：`WinMain` 0x541a8c `memset(&Data, 0, 0x104)`；`PAL3_ReadRegistryStr("CDriver", ...)` 写入、`strcat` 补反斜杠、`sprintf("%sMovie", ...)`；`DetectCDDrive` 0x541860 `qmemcpy(&Data, RootPathName, result)`；下一注解全局 `0x01894a74` 距离 0x104（260B）；设计文档 `2026-05-01-pal3-phase1-framework-design.md:166` 记录 `char[260] g_cdDrivePath`。旧的 1 字节 `extern BYTE Data` 会让这些写入越界覆盖相邻 BSS。
 - 隔离 `data-cdbuf` full loop（`pipeline/_logs/data_cdbuf_loop1.log`）：S2 249/249 · errors 0 · L1 644；生成 `globals.h:1382 extern CHAR g_cdDrivePath[260]`、`globals.cpp:2604` 定义；`free_functions.cpp:11744/11787-11796` 使用该全局，`memset` 改为 `sizeof(g_cdDrivePath)`。新增 `tests/test_cd_drive_path_global.py`。
 - 证据台账 ev_0476（A/resolved）。
+
+## 2026-12-21 NOP padding 假函数 exclusion 补全（ev_0468）
+
+- 移除 5 个假函数注解条目后，export 仍按 IDB 函数表重新导出 `sub_4A1A7C/sub_4518FE/sub_4C6831/sub_4D589C/sub_5137EF`，并在 `free_functions.h` 发原型（无定义/无 caller），保留真实源债务。已在 `data/annotations/decompile_plan/entity_decisions.json` 为 5 地址补 `decision:"exclude", reason:"phantom_nop_padding", evidence_level:"A", provenance:"ev_0468;jumpout_cleanup"`（依据同一 NOP padding 证据：真函数分别为 0x4a1a80/0x451900/0x4c6840/0x4d58a0/0x5137f0）。
+- 隔离 full loop1（`pipeline/_logs/fake_exclude_loop1.log`）：S2 249/249 · errors 0 · L1 644 · link buckets 0；导出后 5 个 `sub_*.json` 消失，`free_functions.h` 不再有 5 个原型；`readability` placeholder_functions 回到 34。新增 `tests/test_phantom_nop_exclusions.py`。
+- 同期可读性基线与完整性 source digest 更新（advisory）：readability 当前 8928/8073/114660/34/63740/34900/4999（相对旧基线 placeholder_fields +47、auto_locals +69、pointer_casts +197，其余改善/持平；已显式 `--update-baseline --accept-regression`，原因是此区间新显式标注/函数收编与结构字段暴露，非工具误计；completeness 391,417B 旧基线不迁移，仅刷新 struct source digest）。

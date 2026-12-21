@@ -16351,4 +16351,65 @@
     ],
     "source": "#633 C8 产物族回迁",
     "va": "0x0044bda0"
-  }]
+  },
+{
+    "basis": "ev_0468; 2026-12-21 NOP-padding phantom function cleanup",
+    "decision": "exclude",
+    "evidence": "size4 NOP padding; real function 0x004a1a80",
+    "evidence_level": "A",
+    "provenance": "ev_0468;jumpout_cleanup",
+    "reason": "phantom_nop_padding",
+    "rule_fired": [
+      "phantom_instruction_boundary"
+    ],
+    "va": "0x004a1a7c"
+  },
+{
+    "basis": "ev_0468; 2026-12-21 NOP-padding phantom function cleanup",
+    "decision": "exclude",
+    "evidence": "size2 NOP padding; real function 0x00451900",
+    "evidence_level": "A",
+    "provenance": "ev_0468;jumpout_cleanup",
+    "reason": "phantom_nop_padding",
+    "rule_fired": [
+      "phantom_instruction_boundary"
+    ],
+    "va": "0x004518fe"
+  },
+{
+    "basis": "ev_0468; 2026-12-21 NOP-padding phantom function cleanup",
+    "decision": "exclude",
+    "evidence": "size15 NOP padding; real function 0x004c6840",
+    "evidence_level": "A",
+    "provenance": "ev_0468;jumpout_cleanup",
+    "reason": "phantom_nop_padding",
+    "rule_fired": [
+      "phantom_instruction_boundary"
+    ],
+    "va": "0x004c6831"
+  },
+{
+    "basis": "ev_0468; 2026-12-21 NOP-padding phantom function cleanup",
+    "decision": "exclude",
+    "evidence": "size4 NOP padding; real function 0x004d58a0",
+    "evidence_level": "A",
+    "provenance": "ev_0468;jumpout_cleanup",
+    "reason": "phantom_nop_padding",
+    "rule_fired": [
+      "phantom_instruction_boundary"
+    ],
+    "va": "0x004d589c"
+  },
+{
+    "basis": "ev_0468; 2026-12-21 NOP-padding phantom function cleanup",
+    "decision": "exclude",
+    "evidence": "size1 NOP padding; real function 0x005137f0",
+    "evidence_level": "A",
+    "provenance": "ev_0468;jumpout_cleanup",
+    "reason": "phantom_nop_padding",
+    "rule_fired": [
+      "phantom_instruction_boundary"
+    ],
+    "va": "0x005137ef"
+  }
+]
