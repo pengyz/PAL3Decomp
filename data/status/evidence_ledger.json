@@ -8086,5 +8086,45 @@
       "verdict": "resolved",
       "note": "Verified in isolated data-cdbuf loop (S2 249/249, errors 0, L1 644); generated globals.h/cpp use CHAR[260], WinMain uses sizeof(g_cdDrivePath)."
     }
+  },
+  {
+    "id": "ev_0477",
+    "subject": "stage5 latent semantic rewrites (ev_0477)",
+    "claim": "Four latent stage5 rewrites had no binary/ABI proof and zero matches in current generated source; retired to no-op fail-closed: _fix_static_method_calls, _fix_singleton_byvalue_decls, _fix_line_self_ctor_extra_args, _fix_line_todo_member_call. Remaining cases must fail compile and be resolved by annotation evidence.",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py:556",
+      "pipeline/gen/stages/stage5_fixup.py:1685",
+      "pipeline/gen/stages/stage5_fixup.py:2484",
+      "pipeline/gen/stages/stage5_fixup.py:2496",
+      "tests/test_stage5_lost4_rules.py",
+      "docs/audit/2026-12-20-stage5-degradation-audit.md"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-21",
+    "resolved": {
+      "date": "2026-12-21",
+      "verdict": "resolved",
+      "note": "2026-12-21 audit retirements: current generated corpus scan had 0 hits for all four patterns; unit tests updated to assert unchanged/fail-closed behavior. Worktree loop pending; no binary byte claim."
+    }
+  },
+  {
+    "id": "ev_0478",
+    "subject": "0x00456200 LoadTaskBookSaveGame",
+    "claim": "0x456200 is a cdecl int(int) free helper: only caller UIScenePanel::StopAllSounds 0x44df32 pushes TaskBookUI selection index (+0x1fd30) and calls it; body calls UIGameFrm::Load(g_gamefrm,0) then GetSaveDataManager() and Actor::DoSceneTransition(this,&g_ActorSaveData,nSaveIndex). It was excluded by skip_functions with auto-name TaskBookUI::_todo_456200; stage5 used to rewrite this into a fixed-address fnptr. Recover as named free function and decompile decision.",
+    "evidence_refs": [
+      "original/PAL3.exe:0x456200",
+      "original/PAL3.exe:0x44df32",
+      "asm/pal3/decomp/StopAllSounds_0044db70.json",
+      "data/annotations/decompile_plan/entity_decisions.json:5875"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-21",
+    "resolved": {
+      "date": "2026-12-21",
+      "verdict": "resolved",
+      "note": "Binary disassembly verified 2026-12-21: cdecl push arg/call/add esp,4; body pushes 0 / sets ecx=g_gamefrm / calls UIGameFrm::Load, then GetSaveDataManager + Actor::DoSceneTransition; return int. Worktree loop pending."
+    }
   }
 ]

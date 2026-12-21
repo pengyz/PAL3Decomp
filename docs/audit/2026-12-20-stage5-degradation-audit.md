@@ -200,3 +200,8 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 - 唯一 caller `0x44df32`（UIScenePanel::StopAllSounds）`push ecx; call 0x456200; add esp,4`，cdecl 1 个栈参数；参数来自 `m_hSettingsUI->+0x1fd30`（TaskBookUI 选择索引，+0x1fd38 为有效标志）；
 - 函数体：`push 0; mov ecx,&g_gamefrm; call UIGameFrm::Load` → `mov eax,[esp+4]; push eax; call GetSaveDataManager(0x5394f0); mov ecx,eax; call Actor::DoSceneTransition(0x537a90); ret`，返回 `int`（EAX 来自 DoSceneTransition）。
 - 已把 entity decision 0x00456200 从 skip/exclude 改为 `decompile`，functions.json 登记 `LoadTaskBookSaveGame`（cdecl int(int nSaveIndex)），新增 `tests/test_456200_load_task_book_save.py`（1 passed）与 ev_0478（A/resolved）。隔离 loop3（apply64.7/export298.3/codegen620.0/probe442.6/match100.4s）通过：S2 249/249、errors0、L1 644、link buckets 0；生成 `free_functions.h:163` 声明 `int LoadTaskBookSaveGame(int nSaveIndex)`，`UIScenePanel.cpp` 直接调用符号。
+
+
+### 15.2 主库权威 loop 验证
+
+合入 `2da851bae` 后主库权威 loop（`/home/peng/workspace/main_loop_after_latent_rules.log`）：apply66.4/export294.6/codegen608.4/probe439.3/match103.0s；S2 249/249、errors 0、L1 644、link buckets 0。生成源 `free_functions.h:163` 为 `int LoadTaskBookSaveGame(int nSaveIndex);`，`free_functions.cpp:4944` 定义，`UIScenePanel.cpp:1163` 直接调用该符号；旧 `_todo_456200` 名称不再出现。四条 latent 规则退役与 0x00456200 转正已由主库 loop 验证。
