@@ -33,7 +33,7 @@ def test_pmf_address_cast_to_bits():
            '  fp = (int (*)(char *, int))(unsigned long)&(this->m_x);\n'
            '}\n')
     out = _s5._fix_641_cleanup(src)
-    assert '*(void **)&fp = (void *)&(this->m_x);' in out
+    assert '*(void **)&fp = (void *)(unsigned long)(*(unsigned long *)&(this->m_x));' in out
 
 
 def test_int_this_thunk_call_becomes_fnptr():

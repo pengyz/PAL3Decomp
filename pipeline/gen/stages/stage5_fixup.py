@@ -5245,10 +5245,12 @@ _FNPTR_TYPE = r'\([^()]*\(\s*\*[^()]*\)[^()]*\)'
 
 
 def _fix_c2440_fnptr_member(code):
-    """[#441] G2a：`(fnptr-type)this->member` ⇒ `(fnptr-type)(unsigned long)&(this->member)`。
+    """[#441] G2a：`(fnptr-type)this->member` ⇒ `(fnptr-type)(unsigned long)(this->member)`。
 
     按字符扫描找 `this->X`，回看匹配 `)` 的开括号；cast 文本含 `*` 即视为
     函数指针/类值位型中转（UIWnd 成员被当 fnptr 调用等）。
+    必须取值位（不是地址）：原版 decomp 形如 `(fnptr)this->m_lpDI[24]` / 成员 int
+    直接作为函数指针值调用；取 `&(this->member)` 会变成数据地址。
     关闭：PAL3_DISABLE_441_BITCAST=1。
     """
     if os.environ.get('PAL3_DISABLE_441_BITCAST') == '1':
@@ -5286,7 +5288,18 @@ def _fix_c2440_fnptr_member(code):
             tail = line[i+len(member):].lstrip()
             if tail.startswith('::'):
                 pos = pos + m.end(); continue
-            rep = cast + '(unsigned long)&(' + member + ')'
+            # [#441] 原版取的是成员位型值（标量=值；struct/class=首 dword）。
+            # 不能直接 `(unsigned long)member`：class/struct 无转换（C2440）。
+            # 统一先取 `member` 地址再按 4 字节解引用，兼容 int/指针/结构体，
+            # 同时避免旧规则的 `&(member)` 取成数据地址。
+            # GRPinput 的 `m_lpDI[N]` 在 IDA 中按不完整类型 1 字节步进；生成 C++
+            # 的 IDirectInput8A 为 4 字节，索引会放大 4 倍（原版 +N 字节），
+            # 故该形按显式字节偏移读取。
+            mm = re.fullmatch(r'this->m_lpDI\[(\d+)\]', member)
+            if mm:
+                rep = cast + '(unsigned long)(*(unsigned long *)((char *)(this->m_lpDI) + ' + mm.group(1) + '))'
+            else:
+                rep = cast + '(unsigned long)(*(unsigned long *)&(' + member + '))'
             line = line[:k] + rep + line[i+len(member):]
             pos = k + len(rep)
         out.append(line)
@@ -6296,7 +6309,11 @@ def _fix_641_cleanup(code):
                 ln = '%s*(void **)&%s = *(void **)&%s;' % (m.group(1), m.group(2), m.group(3))
             m = re.match(r'^(\s*)(\w+) = .*\(unsigned long\)&\((.+)\);$', ln)
             if m and m.group(2) in pmf:
-                ln = '%s*(void **)&%s = (void *)&(%s);' % (m.group(1), m.group(2), m.group(3))
+                ln = '%s*(void **)&%s = (void *)(unsigned long)(*(unsigned long *)&(%s));' % (m.group(1), m.group(2), m.group(3))
+            if ln == s0:
+                m = re.match(r'^(\s*)(\w+) = .*\(unsigned long\)\(\*\(unsigned long \*\)&\((.+)\)\);$', ln)
+                if m and m.group(2) in pmf:
+                    ln = '%s*(void **)&%s = (void *)(unsigned long)(*(unsigned long *)&(%s));' % (m.group(1), m.group(2), m.group(3))
             for v in pmf:
                 ln = re.sub(r'\(int\)\s*\b%s\b' % re.escape(v), '*(int *)&%s' % v, ln)
         m = re.match(r'^(\s*)\(\(\(int\)this\)\)->(\w+)\(([^;]*)\);$', ln)
