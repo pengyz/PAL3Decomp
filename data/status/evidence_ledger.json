@@ -8414,5 +8414,23 @@
       "verdict": "resolved",
       "note": "lead audit thisarg-audit: 412 NOSIG targets top gbVec3D::Normalize 81/SetTimeScale 33/Length 27/Release 21/CIniFile::ReadLine 20/SetAxisAngle 15/LoadIdentity 14; strict loop1 S2 245/249 errors4 then SDK header fallback + pure subscript cast restored loop2 S2 249/249 errors0 L1 646; tests 31 passed."
     }
+  },
+  {
+    "id": "ev_0493",
+    "subject": "pmf_531_strict_link_smoke",
+    "claim": "主库 PMF/531 合并后严格链接 249 objs 无 /FORCE rc0 errors{} unresolved0 duplicates0 lib_overrides0; exe 2,273,280B; Xvfb/wine smoke 截图同原版 Disc4 对话框 sha256 0d3b8b0e...",
+    "evidence_refs": [
+      "docs/audit/2026-12-20-stage5-degradation-audit.md#33",
+      "/home/peng/workspace/strict_link_after_pmf_531.log",
+      "/home/peng/workspace/pal3_exe_smoke/startup_after_pmf531.png"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "strict link job bash-329266e5135a4b33; smoke image 7600B; pal3_after_pmf531.exe"
+    }
   }
 ]

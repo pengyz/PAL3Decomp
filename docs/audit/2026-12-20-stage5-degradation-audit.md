@@ -361,3 +361,10 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 - 生成源与 531 改前快照逐文件 0 个 `.cpp` 行变化（仅 manifest 时间戳/根路径）；4 处首轮严格 loop 暴露站点（PathObj.cpp:133、RoleSystem.cpp:1982、UIScene.cpp:150、free_functions.cpp:9293）在 SDK header fallback 与纯下标 cast 窄补后恢复安全 thiscall 调用形；无新增 NOSIG 改写。
 - 定向测试 `tests/test_531_explicit_this_calls.py tests/test_c2440_batch531.py` 31 passed。证据台账 ev_0492（B/resolved）沿用 worktree 记录，已校对章节引用为 §32。
 - 质量基线刷新（advisory，权威 loop 后）：readability 当前 8928/8068/114742/34/1/63819/34930/292/4999/0（placeholder_fields/auto_parameters/auto_locals/placeholder_functions/hex_additions/pointer_casts/scalar_casts/qmemcpy_calls/ida_auto_globals/cpp_casts）。相对上次基线 auto_parameters +1、auto_locals +9、pointer_casts +8、scalar_casts +1；逐文件归因：`Misc/UIBigMap.cpp` +1 param/+1 pointer、`Combat/CCBStage.cpp` −1 local（PMF 两处还原）；`Effect/CEffMgr.cpp` +10 locals/+7 pointer/+1 scalar（ev_0490 ReleaseAllEffects 注解后生成的函数体）。其余指标 flat。已显式 `--accept-regression` 写 `data/status/readability_baseline.json`；completeness 仅 `files_digest` 刷新（RoleSystem pTargetPos float 等），结构/语义计数不变（889/882/114539B/837/59520B/101/49/17/919151B/7；9453/9344/8498/845/82/266/1/109）。两项 `--check` PASS。
+
+
+## 34. PMF/531 之后严格链接与 exe smoke（2026-12-22；ev_0493）
+
+- 主库 HEAD `9e12a3c06`（PMF `d8ea15edc` + 531 `0a97e3ea9` + 基线刷新）；`pipeline/link_probe.py --census data/status/probe_census.json --keep-objs`（job `bash-329266e5135a4b33`）rc0：249 objs、linker errors `{}`、unresolved 0、duplicates 0、import-lib overrides 0（仍为2条既有 LNK4049 warnings）。
+- 严格 exe `/tmp/pal3_probe_6f8c1077/link/pal3_link_probe.exe` 复制 `/home/peng/workspace/pal3_exe_smoke/pal3_after_pmf531.exe`（2,273,280B）；Xvfb :100 + wine smoke 截图 `startup_after_pmf531.png`（7600B，sha256 `0d3b8b0e830f7e00966ca637265bd114bd998cdf44a1ea94e22cdc2f0c97e2f3`）显示与原版相同的 Disc4 对话框；日志 `startup_after_pmf531.log` 仅 X connection killed（无崩溃）。
+- 25 项 readability/completeness tests passed（pyenv 3.10.14）。
