@@ -8,7 +8,7 @@ sources: [session 2026-12-20 readability pilot]
 
 生成源码（`pal3/src` 的 .cpp/.h/.inl/.hpp/.inc）的可读性用 `tools/readability_audit.py`（`python3 pipeline/cli.py readability`）做**advisory 趋势审计**，基线在 `data/status/readability_baseline.json`。它不是 S2/L1 的替代品，也不证明代码语义正确；它是「无语义占位/自动名/强转噪音」的量化代理，必须与人读 diff、S2 编译、L1 字节匹配联合验收。
 
-**当前固化形态（2026-12-20 对抗复核后）：** 工具/测试/schema v2 基线/文档/CLI 已入库；`readability --check` 作为提交前 advisory 自查，**尚未接入 `loop`/`status` 自动阻断**，不得称作硬门禁或可读性验收。独立复核提出的 blocker（pilot 未验证、Scene 参数写反、空树可写进 baseline、scope/root/阈值测试缺失、文档状态未同步）已修复并重跑；工具自身对空树/范围收缩/基线静默增加 fail-closed，真正提升只能来自有证据的命名/结构修复。
+**当前固化形态（2026-12-20 对抗复核后；2026-12-21 权威 loop 后刷新基线）：** 工具/测试/schema v2 基线/文档/CLI 已入库；`readability --check` 作为提交前 advisory 自查，**尚未接入 `loop`/`status` 自动阻断**，不得称作硬门禁或可读性验收。独立复核提出的 blocker（pilot 未验证、Scene 参数写反、空树可写进 baseline、scope/root/阈值测试缺失、文档状态未同步）已修复并重跑；工具自身对空树/范围收缩/基线静默增加 fail-closed，真正提升只能来自有证据的命名/结构修复。2026-12-21 基线刷新及逐项归因见文末“权威 loop 后基线刷新”。
 
 **为什么：** 生成源码即使编译/链接/字节匹配全绿，仍可能充斥 Hex-Rays 自动名（`param_1`/`v3`/`nVal`）、占位字段（`m_unk_*`）和指针强转，导致人类无法维护。只看 S2/L1 会把「能编译」误当「可读」。
 
@@ -87,3 +87,22 @@ sources: [session 2026-12-20 readability pilot]
 - 生成源码确认传播：`Config.h/.cpp`（`pszIniFileName/lpszSection/lpszKey/pnValue/nDefault`）、`PAL_GDB.h/.cpp`（`nItemID/pnOutIndex/nIndex`）、`Actor.h/.cpp`（`nAnimIndex`）、`Scene.cpp`（`nRegionIndex/nTileX/nTileY`）、`RoleSystem.cpp`（`nX/nY`）、`globals.h` + `PAL3.cpp`（`g_szDisplayWidthKey`，字符串 `width`，A 级 ev_0459）；IDB 自动名 `szKey`/`param_2` 冲突已消除。
 - 语义证据：ev_0456（参数/局部 D 级命名链）与 ev_0459（全局 A 级）；CHANGE_LOG 2026-12-20 pilot 条目。
 - 旧 schema v1 的 8268/8284/... 数字含 810 个 `__asm` 误报且口径不同，不得与 v2 比较（参见“已知局限”）。
+
+## 权威 loop 后基线刷新（2026-12-21，显式接受回归）
+
+触发来源是主库权威 loop（`main_loop_after_gates_data.log`，base `b26f68c9c`；S2 249/249、errors 0、L1 644）之后的 `readability --check` FAIL。`tools/readability_audit.py` 的 metric 定义、scope 和 `source_files` 均未改变；没有发现工具误计或真实可读性降级。以下均属合法的 annotation/codegen 修复与新增函数，另有一个 phantom 生成缺陷已修复。基线通过 `--accept-regression` 显式更新（提交 `b784db655`）。
+
+范围与读数（schema v2）：
+
+- files 1011（.cpp 249 / .h 762）不变；lines 245170 → 245245，code_lines 219839 → 219967；`source_files` 与旧基线一致，无文件删除/搬迁。
+- placeholder_fields 8881 → 8928 **（+47）**；auto_parameters 8095 → 8073（-22）；auto_locals 114591 → 114660 **（+69）**；placeholder_functions 34 → 34（中间曾为 39，见下）；pointer_casts 63543 → 63740 **（+197）**；scalar_casts 34933 → 34900（-33）；ida_auto_globals 5001 → 4999（-2）；hex_additions 1、qmemcpy_calls 292、cpp_casts 0 不变。
+
+逐项归因（按生成源 diff 的文件级证据）：
+
+1. **placeholder_fields +47**：+42 是 `ab633c6bd`（ev_0453）把 `NameSys::GetSys()` 调用点改为 `(((NameSys *)this->m_unk_0x...))->NameSys::InitUIWidget()` 后，既有 `m_unk_*` 字段被实际引用：`SaleUI.cpp` +12、`RoleStatePanel.cpp` +10、`StateUI.cpp` +9、`MainPropUI.cpp` +3（该文件合计 +5）、`UITitle_ArcSave.cpp` +3、`LineupUI.cpp` +2、`SwordUI.cpp` +2、`CCBRoleState.cpp` +1。其余 +5 来自 `18feb051c`（ev_0465）新增函数：`MainPropUI::FormatStatusCaption` +2、`RoleSystem::LoadSceneData` +3。
+2. **pointer_casts +197**：+176 是 ev_0453 在 30 个源文件中新增的 `(NameSys *)` 强转（`InitUIWidget` 调用点；多数为原 `NameSys::GetSys()` 行被替换）。其余净 **+21**：新增函数贡献 `MainPropUI.cpp` +28（含 12 个 NameSys cast、`FormatStatusCaption` +19、-3 个旧函数指针 cast）、`RoleSystem.cpp` +18、`free_functions.cpp` +17、`UIQuadManager.cpp` +2、`PAL3.cpp` +3；`AddTextLabel` varargs/float 修正使 `CCBParabolaWindow.cpp` +3、`CCBRoleState.cpp` +2（含 -3 LogMessage 抵消）、`CCBStage.cpp` 相关修正抵消；负向贡献主要是 `CCBSystem.cpp` -20（LogMessage/全局修整）、`CCBStage.cpp` -9（含删除 `ClearRoleState` -5）、`NameSys.cpp` -2、`RenderTarget.cpp` -2、`OpenSceneFile.cpp` -1。文件级主要正值还有 `SwordUI.cpp` +19、`UITitle_JDHY.cpp` +14、`SaleUI.cpp` +13、`EquipUI.cpp` +12、`LineupUI.cpp` +11、`RoleStatePanel.cpp` +10、`StateUI.cpp` +9。
+3. **placeholder_functions 中间 +5（最终 34，已修复）**：生成头里曾出现 `free_functions.h` 5 个 `sub_*` 原型：`sub_4518FE(float a1)`、`sub_4A1A7C(char *a1)`、`sub_4C6831(int a1)`、`sub_4D589C(tagRECT *a1)`、`sub_5137EF(EquipUI *_this, uchar a2)`。对应 VA 是真实函数前的 NOP padding（0x451900/0x4a1a80/0x4c6840/0x4d58a0/0x5137f0），`d13acda9e`（ev_0468）删除了旧伪名 GetGlobalUserVar/SetPitch/SetRadiusWidth/SetRect_589c/ControlDealBTWnd，但 export 仍按 IDB 自动函数生成 `sub_*`。`b784db655` 在 `data/annotations/decompile_plan/entity_decisions.json` 为这 5 个 VA 增加 `exclude`（reason `phantom_nop_padding`，evidence_level A，basis ev_0468），重新生成后原型消失，placeholder_functions 回到 34；`tests/test_phantom_nop_exclusions.py` 守护该排除。这不是指标定义问题，修复在生成源/排除层，未改生成源码。
+4. **auto_locals +69**：+33 `RoleSystem::LoadSceneData`（ev_0465）、+23 `MainPropUI::FormatStatusCaption`（ev_0465）、+15 `PAL3`（ev_0465/0469 键盘与 Scene 签名调整）、+12 `free_functions.cpp`（PMF 迁移 helper 与 `KbdHookProc`）、+10 `UIQuadManager::Destroy`（ev_0465）、+4 `CCBLineupWindow.cpp` / +4 `CCBUICtrl.cpp`（ev_0453 重写后局部名 `Sys` 变为 `v2`）、+2 `CCBRoleState.cpp`；抵消项为 `NameSys.cpp` -13（`ZeroInitSelf68` thiscall 后局部减少）、`CCBStage.cpp` -11、`Scene.cpp` -4、`free_functions.h` -4、`EquipUI.cpp/.h` 各 -1。
+5. **负向项**：auto_parameters -22 主要为 `CCBSystem.cpp` -19（PMF/全局修复）与 `PalScript.cpp` -8，`CCBStage.h/.cpp` 的 `AddTextLabel` 签名新增 2 个参数带来 +6；scalar_casts -33 主要为 `CCBSystem.cpp` -43；这些均与目标修复同源，未视为改善 KPI 的独立工作。
+
+证据链：提交 `ab633c6bd`（ev_0453）、`18feb051c`（ev_0465）、`6c22a7360`（ev_0469）、`d13acda9e`（ev_0468）、`3e0e8de78`（PMF callback 迁移）、`960cc8e69`（ev_0471）、`ef23066fd`（LogMessage/AddTextLabel 修正）、`b784db655`（phantom 排除 + 基线刷新）；`data/annotations/CHANGE_LOG.md` 与 `entity_decisions.json` 有对应条目。phantom 排除后的 worktree loop 记录为 S2 249/249、errors 0、L1 644、link buckets 0；本次未在 worktree 并发跑 loop，最终读数以 lead 的主库权威 loop 为准。

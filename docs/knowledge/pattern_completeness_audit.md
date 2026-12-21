@@ -75,6 +75,17 @@ python3 pipeline/cli.py completeness --json-out report.json   # 报告（含全�
 - 旧伪语义台账迁移：账本条目 235 条精确匹配当前声明，其中 82 条命中唯一规则并生成审计例外；153 条未命中新规则（无需例外）；88 条失效。迁移命令 `completeness --migrate-legacy-ledger` 只追加精确命中、不覆盖手工例外。
 - 这些数字是审计起点；后续改名/补字段/登记审计例外应使其改善，但指标不是语义正确性的证明。
 
+## 权威 loop 后 struct source digest 刷新（2026-12-21）
+
+主库权威 loop（`b26f68c9c`，S2 249/249、errors 0、L1 644）之后，`completeness --check` 仍 PASS，但打印 WARN `struct source files changed since baseline`。逐文件对比 2026-12-20 初始基线（`92877d077`）与当前 `data/annotations/structs/*.json` 后，确认是 **12 个结构注解文件的合法方法级变化**，结构/语义指标完全不变：
+
+- 2026-12-20 基线 `files_digest` `b18e956e55575ed99ec85039231a81af227daf1445cb740ace1429118f64c01d` → 当前 `0b51af69364a0ff335bd985f0b9350542b25d090f3a6614c26ed263b3c137023`；`rules_sha256`、`exceptions_sha256` 未变；结构 JSON 文件数仍为 889（无新增/删除）。
+- 删除的旧方法条目：`3e0e8de78`（PMF callback 迁移）删除 `CCBStage` 的 `ClearRoleState`(0x5220e0)、`RenderTarget` 的 `Init`(0x486ce0)、`exception` 的构造器(0x408930)；`d13acda9e`（ev_0468）删除 5 个 NOP-padding phantom：`EquipUI::ControlDealBTWnd`(0x5137ef)、`RoleCamera::SetPitch`(0x4518fe)、`UIProgressBar::SetRadiusWidth`(0x4c6831)、`UIWnd::SetRect_589c`(0x4d589c)、`scAsmDecoder::GetGlobalUserVar`(0x4a1a7c)。
+- 新增方法条目：`18feb051c`（ev_0465）添加 `MainPropUI::FormatStatusCaption`(0x493e40)、`RoleSystem::LoadSceneData`(0x4221d0)、`UIQuadManager::Destroy`(0x5415c0)。
+- 修改方法签名：`6c22a7360`（ev_0469）把 `Scene::UIUpdate`(0x420150) 从返回 `double`、双 `double` 参数改为返回 `void`、单 `double dFrameDelta` 参数。
+- 指标复核（与初始基线相同）：structure `classes 889 / target 882 / hole 114539B / 837 seg / filler 59520B / 101 entries / unresolved 49 / no_members 17 / size_unknown 0 / overlay 919151B / 7 classes`；semantic `decl 9453 / content 9344 / semantic 8498 / non_semantic 845 / excepted 82 / ambiguous 266 / missing_name 1 / filler 109`。这些变化只增删/修改 `methods` 条目，不改 `known_members`、偏移或类型，因此不改变结构洞或字段名统计。
+- 按规则显式运行 `completeness --update-baseline` 刷新 source digest（无指标上升，无需 `--accept-regression`；提交 `b784db655`）。刷新后 `completeness --check` exit 0 且不再 WARN。此处仅刷新 advisory 基线，未修改生成源码或 annotation 语义。
+
 ## 局限
 
 - 规则是名字形状启发式，非语义证明；地址后缀/通用词可能误报，需人审或精确例外。
