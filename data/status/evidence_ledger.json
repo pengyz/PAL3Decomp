@@ -8392,5 +8392,27 @@
       "verdict": "resolved",
       "note": "隔离 loop2 pmfabi_loop2.log: apply64.5/export297.0/codegen619.7 rc0/probe489.0/match112.7s, S2 249/249 errors0 L1 646 link0; tests 11 pass; generated source has no _PmfToInt(GetCenter/operator-) cdecl call"
     }
+  },
+  {
+    "id": "ev_0492",
+    "subject": "531_predicates",
+    "claim": "#531 explicit-this 收紧为仅显式 __thiscall（method_sigs 或只读 include/gbengine_api.h 声明）且首参 Cls *this、arity 匹配才改写；跳过 static/ctor/dtor/varargs/命名空间/offset 链，首参限 &x/x/*x/(T*)x/(T*)arr[idx] 纯下标；decomp 模拟 412 NOSIG fail-open，loop2 S2 249/249 errors0 L1 646，生成源相对改前 0 行变化。",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py:5666-5983",
+      "tests/test_531_explicit_this_calls.py",
+      "tests/test_c2440_batch531.py:188",
+      "pipeline/_logs/531hard_loop1.log",
+      "pipeline/_logs/531hard_loop2.log",
+      "docs/audit/2026-12-20-stage5-degradation-audit.md#32",
+      "include/gbengine_api.h:454,456"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "lead audit thisarg-audit: 412 NOSIG targets top gbVec3D::Normalize 81/SetTimeScale 33/Length 27/Release 21/CIniFile::ReadLine 20/SetAxisAngle 15/LoadIdentity 14; strict loop1 S2 245/249 errors4 then SDK header fallback + pure subscript cast restored loop2 S2 249/249 errors0 L1 646; tests 31 passed."
+    }
   }
 ]

@@ -353,3 +353,10 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 - **首轮严格 loop**（`pipeline/_logs/531hard_loop1.log`，无 SDK fallback / cast-subscript 形）：apply 73.6s · export 337.1s · codegen 639.5s rc1 · probe 485.1s；**S2 245/249、errors 4、L1 None**。4 处旧 fail-open 站点被拒绝后编译报 C2660：`pal3/src/Misc/PathObj.cpp:133`、`pal3/src/Role/RoleSystem.cpp:1982`、`pal3/src/UI/UIScene.cpp:150`（gbVec3D::Length/Normalize，需 SDK header 证据）与 `pal3/src/free_functions.cpp:9293`（`ArcSceneObject::UpdateOscillation((ArcSceneObject *)v1[3], ...)`，__thiscall/arity 已过、首参是纯下标 cast）。据此仅补上述两类有证据窄形，不放宽任意 NOSIG、不做站点白名单。
 - **测试**：`tests/test_531_explicit_this_calls.py` + `tests/test_c2440_batch531.py` **31 passed**（thiscall+arity、cdecl/stdcall/varargs/static、ctor/dtor 含 multiline、NOSIG、Namespace/chained/offset、arity mismatch、idempotent、SDK header 路径/注释/重载歧义/缺 header、`(T*)arr[i]` 接受与 `(T*)arr[i]+off`/`(T*)arr[i]->x` 拒绝）。
 - **隔离 loop2**（`pipeline/_logs/531hard_loop2.log`）：apply 66.1s · export 304.6s · codegen 638.0s rc0 · probe 479.6s · match 109.7s；**S2 249/249 · errors 0 · L1 646 · matched 3693/4182 · link buckets 0**，EXIT=0。生成源与改前快照 `/tmp/pal3_wt_531hard_src_before` 逐文件比较：**0 个 .cpp 行变化**（仅 `_manifest.json` 时间戳/根路径），即接受行相对改前 **0 行变化**；4 处首轮被拒站点均恢复为安全 thiscall 调用形，无新增 raw NOSIG 调用；严格规则本身对无 sig/非 thiscall/越界首参保持 fail-closed。证据台账 ev_0492（B/resolved）。
+
+
+## 33. 主库合并 #531 fail-closed 收紧后的权威 loop（2026-12-22；ev_0492）
+
+- 主库 cherry-pick `f21acd704` → `0a97e3ea9`（CHANGE_LOG/audit 冲突保留 §30 PMF 与 §32 531 两段；531 章节重编号为 §32）。主库权威 loop `/home/peng/workspace/main_loop_after_531hard.log`：apply 65.9s / export 299.3s / codegen 634.1s rc0 / probe 480.9s / match 111.3s；**S2 249/249 · errors 0 · L1 646（matched 3693/4182）· link buckets 0**，基线断言 EXIT=0。
+- 生成源与 531 改前快照逐文件 0 个 `.cpp` 行变化（仅 manifest 时间戳/根路径）；4 处首轮严格 loop 暴露站点（PathObj.cpp:133、RoleSystem.cpp:1982、UIScene.cpp:150、free_functions.cpp:9293）在 SDK header fallback 与纯下标 cast 窄补后恢复安全 thiscall 调用形；无新增 NOSIG 改写。
+- 定向测试 `tests/test_531_explicit_this_calls.py tests/test_c2440_batch531.py` 31 passed。证据台账 ev_0492（B/resolved）沿用 worktree 记录，已校对章节引用为 §32。
