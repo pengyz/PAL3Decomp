@@ -15,6 +15,11 @@ from pathlib import Path
 # （Destroy__ovl_03 ⇒ 无声明 ⇒ 10 单元 C2065）②名字插在 cc 与 `(` 之间的形
 # （`int __thiscall Destroy(int nMode)`）三正则皆不匹配 ⇒ 同样静默丢弃。
 # __fastcall 是唯一 ABI 等价自由形（ecx 传首参=this 入口；MSVC6 禁自由 __thiscall）。
+# [ev_0485 2026-12-21 实测] MSVC6 12.00.8168 对自由函数/自由 fnptr typedef 的
+# __thiscall 报 error C4234（/W0..4 /w 均 exit2，无 obj）；#pragma warning(disable:4234)
+# （include/pal3/ida_defs.h:301 同款）下 exit0 但静默忽略，按 cdecl 发射（与 __cdecl 同体）。
+# 故此处丢 cc 按 cdecl 发射是唯一合法编译形；__fastcall 仅在 this 后无整型参数时 ABI
+# 等价（float/double 仍上栈 callee ret N；第二个整型参会改走 EDX，不等价）。
 _FREE_SIG_CC_RE = re.compile(r'^(.+?)\s*(__thiscall|__cdecl|__stdcall|__fastcall)\s*\((.*)\)$')
 # decomp 渲染名字夹在 cc 与 ( 之间（`void __fastcall Destroy__ovl_03(int self)`）——同样合法输入
 _FREE_SIG_CC_NAMED_RE = re.compile(r'^(.+?)\s*(__thiscall|__cdecl|__stdcall|__fastcall)\s+~?[A-Za-z_]\w*\s*\((.*)\)$')
@@ -24,8 +29,10 @@ def free_sig_decl(name, sig):
     """自由函数前向声明合成：返回 decl 串；不适用（无 cc / 名字夹在 cc 与 ( 间）⇒ None。
 
     约定：sig 形如 `ret __cc(params)`（cc 与 `(` 之间不得有名字——名字取 name 字段）。
-    __thiscall 丢 cc（非法于自由函数）且 this→_this；__cdecl 丢 cc（默认约定）；
-    __stdcall/__fastcall 保 cc（合法于自由函数；fastcall=ABI 等价载体）。
+    __thiscall 丢 cc（MSVC6 自由函数无合法 thiscall：实测 C4234，pragma 抑制后仍按
+    cdecl 发射，ev_0485）且 this→_this；__cdecl 丢 cc（默认约定）；
+    __stdcall/__fastcall 保 cc（合法于自由函数；fastcall=ABI 等价载体，仅限 this 后
+    无整型参数的签名）。
     """
     m = _FREE_SIG_CC_RE.match(sig) or _FREE_SIG_CC_NAMED_RE.match(sig)
     if not m:

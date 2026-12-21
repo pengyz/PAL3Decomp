@@ -67,6 +67,16 @@ ResetPathState((RoleSystem *)this);          // 2 个栈参 ⇒ ABI ≠ 原 __th
   其中**类**来自证据（已归属的成员）、**形参数**来自该成员**注解里那份已归一化的声明** ⇒
   **不需要 `method_sigs`、不需要新建表** ✓（这也解开了 F3b 的阻塞）。
 
+## 直接编译器实证（2026-12-21，ev_0485）
+
+不只是推断——已用仓库 MSVC6.0 SP0（`CL.EXE` 12.00.8168，完整 `/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /GX /GR /MT /Gd`）直测：
+
+- 自由函数显式 `__thiscall` 或自由函数指针 typedef 的 `__thiscall`：
+  `error C4234: nonstandard extension used : '__thiscall' keyword reserved for future use`，exit 2，无 `.obj`；`/W0`、`/W1`、`/W3`、`/W4`、`/w` 全部相同。
+- `#pragma warning(disable: 4234)`（`include/pal3/ida_defs.h:301` 全局同款）下 exit 0，但**静默忽略** `__thiscall`，按 cdecl 发射：自由 `int __thiscall free_fn(int)` 的 mangled 名 `?free_fn@@YAHH@Z`、体与 `__cdecl` 逐字节相同；自由 fnptr 调用把参数压栈、调用方清栈；static 成员和 `extern "C"` 同；只有非 static 成员函数 `int C::m(int)` 才得到 ECX + `ret 4`。
+- `__fastcall` 仅在 this 之后**没有整型/指针参数**时与 thiscall ABI 等价（第二参 float/double 仍在栈，callee `ret 4/8`）；第二参为 int 时会改走 EDX（`mov [ecx],edx; ret`），不等价。
+- 因此 `free_sig_decl` 把自由 `__thiscall` 降为 cdecl 是唯一合法编译形；修自由助手的 ABI 只能走**类归属**（真实成员函数）或按签名证据的 fastcall/asm 方案，不能发自由 `__thiscall`。完整命令/反汇编见 `docs/audit/2026-12-21-free-helper-thiscall-msvc6-probe.md`，回归测试 `tests/test_free_func_sig_decl.py::test_free_thiscall_is_downgraded_to_cdecl_never_emitted`。
+
 ## ⚠️ IDA Pro MCP 二进制校验（2026-09-21，**使用者明确要求：这类结论必须走 MCP**）
 
 ```

@@ -36,6 +36,26 @@ def test_thiscall_drops_cc_and_renames_this():
     assert free_sig_decl('f', 'void __thiscall(this)') == 'void f(_this)'
 
 
+def test_free_thiscall_is_downgraded_to_cdecl_never_emitted():
+    """MSVC6 C4234 实测回归锁（ev_0485, docs/audit/2026-12-21-free-helper-thiscall-msvc6-probe.md）。
+
+    MSVC6 12.00.8168 对自由函数和自由 fnptr typedef 的 __thiscall 报 error C4234
+    （/W0,/W1,/W4,/w 均 exit 2）；#pragma warning(disable:4234)（ida_defs.h:301 同款）
+    下虽 exit 0，但 __thiscall 被静默忽略、按 cdecl 发射（与 __cdecl 同体）。
+    因此 free_sig_decl 必须继续把自由函数 __thiscall 降为 cdecl，禁止改发
+    __thiscall，也禁止用 dummy class/typedef 伪装 thiscall ABI。
+    """
+    cases = [
+        ('f', 'void __thiscall(this)', 'void f(_this)'),
+        ('f', 'void __thiscall(int a1, double fVal)', 'void f(int a1, double fVal)'),
+        ('f', 'int __thiscall Destroy(int nMode)', 'int f(int nMode)'),
+    ]
+    for name, sig, expected in cases:
+        decl = free_sig_decl(name, sig)
+        assert decl == expected
+        assert '__thiscall' not in decl
+
+
 def test_stdcall_keeps_cc():
     assert free_sig_decl('g', 'void __stdcall(int a)') == 'void __stdcall g(int a)'
 
@@ -48,5 +68,7 @@ def test_named_sig_between_cc_and_paren_accepted():
         == 'int Destroy__ovl_03(int nMode)'
 
 
-def test_plain_free_sig_returns_none():
-    assert free_sig_decl('h', 'void(int)') is None
+def test_plain_free_sig_falls_back_to_cdecl():
+    # 既有无-cc 兜底（2026-11-18，data.py:32-37）：'void(int)' 形按 cdecl 合成声明，
+    # 不再返回 None；旧断言是 2026-10-28 初版行为，已过时（本测试更新仅为对齐现状）。
+    assert free_sig_decl('h', 'void(int)') == 'void h(int)'
