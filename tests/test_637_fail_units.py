@@ -16,7 +16,8 @@ def test_asm_operand_decls():
             '  return a;\n}\n')
     out = s5._fix_637_asm_operand_decls(code)
     assert 'static int arg_C;' in out
-    assert 'static int dword_D8BEC4;' in out
+    # dword_D8BEC4 is registered in the global registry; emit extern rather than static.
+    assert 'extern int dword_D8BEC4;' in out
     assert s5._fix_637_asm_operand_decls('int g(){ return 1; }\n') == 'int g(){ return 1; }\n'
 
 
