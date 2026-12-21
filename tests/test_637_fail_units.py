@@ -21,11 +21,14 @@ def test_asm_operand_decls():
 
 
 def test_jumpout_return_nonvoid():
+    # RETIRED (ev_0468): fail-closed — never synthesize a return for a JUMPOUT
+    # body; the unresolved target must surface at compile/link instead.
     code = ('scGlobalUserVar *GetGlobalUserVar(char *a1)\n{\n'
             '  JUMPOUT(0x4A1A80);\n}\n')
     out = s5._fix_637_jumpout_return(code)
-    assert 'return 0;' in out
-    assert 'JUMPOUT(0x4A1A80);' not in out
+    assert out == code
+    assert 'return 0;' not in out
+    assert 'JUMPOUT(0x4A1A80);' in out
     void_code = 'void f()\n{\n  JUMPOUT(0x1);\n}\n'
     assert s5._fix_637_jumpout_return(void_code) == void_code
 

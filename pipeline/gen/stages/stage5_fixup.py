@@ -5829,19 +5829,19 @@ def _fix_637_asm_operand_decls(code):
     return '\n'.join(decls) + '\n' + code
 
 
-_RE_637_JUMPOUT_FN = re.compile(
-    r'(?m)^([^\n;{}]*?[\s\*])([A-Za-z_]\w*)\s*\(([^;{}]*)\)\s*\n\{\s*\n\s*JUMPOUT\(0x[0-9A-Fa-f]+\);\s*\n\}')
-
-
 def _fix_637_jumpout_return(code):
-    """C4716：非 void 函数体仅 JUMPOUT（空宏）→ 补 return 0（不可达路径）。"""
-    def rep(m):
-        ret = m.group(1).strip()
-        if ret in ('void', ''):
-            return m.group(0)
-        return '%s%s(%s)\n{\n  return 0; // C4716: JUMPOUT is empty macro\n}' % (
-            m.group(1), m.group(2), m.group(3))
-    return _RE_637_JUMPOUT_FN.sub(rep, code)
+    """[RETIRED #637] Kept as a no-op; JUMPOUT bodies are no longer rewritten.
+
+    Policy (ev_0468): a non-void body consisting only of `JUMPOUT(addr)` is an
+    unresolved target (the macro is empty), not a branch we may fabricate.  The
+    old rule inserted `return 0; // C4716: JUMPOUT is empty macro`, inventing
+    behavior; the five real instances were NOP-padding phantom entries removed
+    and excluded in the annotation layer (entity_decisions.json
+    reason="phantom_nop_padding").  Fail-closed: leave body/JUMPOUT unchanged so
+    any remaining instance fails at compile/link until its root is annotated
+    (same policy as retired P-A4/P-A5).
+    """
+    return code
 
 
 _RE_637_UNKLIB = re.compile(r'\bunknown_libname_(\d+)\s*\(')
@@ -6140,7 +6140,6 @@ def run(code, ctx):
     code = _fix_561_dword_member_addr(code)
     if _os429.environ.get('PAL3_DISABLE_637_FAILUNITS') != '1':
         code = _fix_637_asm_operand_decls(code)
-        code = _fix_637_jumpout_return(code)
         code = _fix_637_unknown_libname(code)
         code = _fix_637_member_zero_subscript(code)
     if _os429.environ.get('PAL3_DISABLE_429_FNPTR') != '1':

@@ -6432,3 +6432,10 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - 移除 5 个假函数注解条目后，export 仍按 IDB 函数表重新导出 `sub_4A1A7C/sub_4518FE/sub_4C6831/sub_4D589C/sub_5137EF`，并在 `free_functions.h` 发原型（无定义/无 caller），保留真实源债务。已在 `data/annotations/decompile_plan/entity_decisions.json` 为 5 地址补 `decision:"exclude", reason:"phantom_nop_padding", evidence_level:"A", provenance:"ev_0468;jumpout_cleanup"`（依据同一 NOP padding 证据：真函数分别为 0x4a1a80/0x451900/0x4c6840/0x4d58a0/0x5137f0）。
 - 隔离 full loop1（`pipeline/_logs/fake_exclude_loop1.log`）：S2 249/249 · errors 0 · L1 644 · link buckets 0；导出后 5 个 `sub_*.json` 消失，`free_functions.h` 不再有 5 个原型；`readability` placeholder_functions 回到 34。新增 `tests/test_phantom_nop_exclusions.py`。
 - 同期可读性基线与完整性 source digest 更新（advisory）：readability 当前 8928/8073/114660/34/63740/34900/4999（相对旧基线 placeholder_fields +47、auto_locals +69、pointer_casts +197，其余改善/持平；已显式 `--update-baseline --accept-regression`，原因是此区间新显式标注/函数收编与结构字段暴露，非工具误计；completeness 391,417B 旧基线不迁移，仅刷新 struct source digest）。
+
+## 2026-12-21 `_fix_637_jumpout_return` 合成回退退役（ev_0468）
+
+- `pipeline/gen/stages/stage5_fixup.py`：`_fix_637_jumpout_return` 改为 no-op（不再为非 void 且函数体仅 `JUMPOUT(addr)` 的函数合成 `return 0; // C4716: JUMPOUT is empty macro`），并移除 `run()` 中该调用及不再使用的 `_RE_637_JUMPOUT_FN`。策略：JUMPOUT 是空宏，未解析目标必须 fail-closed 在编译/链接暴露，由注解层补根（与已退役 P-A4/P-A5 同策略）；原 5 处真实实例均为 NOP padding 伪函数入口，已按 ev_0468 删除并 exclude。
+- `tests/test_637_fail_units.py::test_jumpout_return_nonvoid`：断言非 void 与 void 的 JUMPOUT 体均原样返回（无 `return 0` 合成、JUMPOUT 保留）。
+- 定向：`pytest tests/test_637_fail_units.py` 4 项中 `test_jumpout_return_nonvoid`/`test_unknown_libname_declared`/`test_member_zero_subscript_scalar_only` 3 passed；`test_asm_operand_decls` 为既有失败（静止树上同样失败，`dword_D8BEC4` 现由 globals 注册表发射 `extern int`，与本改动无关）。
+- 隔离 `loss-jumpret` full loop（`pipeline/_logs/loss_jumpret_loop1.log`）：apply rc=0/68.8s · export rc=0/311.3s · codegen rc=1/624.6s（已知恒红 compile_regression，TOLERATED）· probe rc=0/451.1s · match rc=0/105.0s；**S2 249/249 · errors 0 · L1 644 · link buckets 0**；生成树无 `return 0; // C4716` 残留。
