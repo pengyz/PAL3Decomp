@@ -186,16 +186,18 @@ def test_local_4byte_vars_helper():
     assert 'd' not in v and 'y' not in v
 
 
-def test_explicit_this_address_arg():
+def test_explicit_this_nosig_address_arg_untouched():
     from stages.stage5_fixup import _fix_531_explicit_this_calls
-    out = _fix_531_explicit_this_calls("      gbVec3D::Normalize(&v42);\n")
-    assert "((gbVec3D *)(&v42))->gbVec3D::Normalize();" in out
+    code = "      gbVec3D::Normalize(&v42);\n"
+    # Disable the header fallback: without an explicit __thiscall sig the call
+    # must stay fail-closed even though gbVec3D::Normalize exists in the SDK.
+    assert _fix_531_explicit_this_calls(code, {}, set(), sdk_header='') == code
 
 
-def test_explicit_this_deref_arg():
+def test_explicit_this_nosig_deref_arg_untouched():
     from stages.stage5_fixup import _fix_531_explicit_this_calls
-    out = _fix_531_explicit_this_calls("UISystem::Destroy(*(_DWORD *)(x + 36));\n")
-    assert "->UISystem::Destroy();" in out
+    code = "UISystem::Destroy(*(_DWORD *)(x + 36));\n"
+    assert _fix_531_explicit_this_calls(code, {}, set(), sdk_header='') == code
 
 
 def test_dword_ptr_cast_only_for_dword_ptr():

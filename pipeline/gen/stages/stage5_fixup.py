@@ -5663,58 +5663,322 @@ def _fix_572_overloaded_pmf(code, ctx=None):
     return code
 
 
-def _fix_531_explicit_this_calls(code):
+def _531_find_close(text, open_idx):
+    """Return index of the paren matching text[open_idx], or None if unbalanced."""
+    depth = 0
+    quote = None
+    i = open_idx
+    while i < len(text):
+        ch = text[i]
+        if quote:
+            if ch == '\\':
+                i += 2
+                continue
+            if ch == quote:
+                quote = None
+        elif ch in ('"', "'"):
+            quote = ch
+        elif ch == '(':
+            depth += 1
+        elif ch == ')':
+            depth -= 1
+            if depth == 0:
+                return i
+        i += 1
+    return None
+
+
+def _531_split_top_level(text, track_angles=False):
+    """Split an argument/parameter list on top-level commas."""
+    out, start, depth = [], 0, 0
+    angle = 0
+    quote = None
+    i = 0
+    while i < len(text):
+        ch = text[i]
+        if quote:
+            if ch == '\\':
+                i += 2
+                continue
+            if ch == quote:
+                quote = None
+        elif ch in ('"', "'"):
+            quote = ch
+        elif ch in '([{':
+            depth += 1
+        elif ch in ')]}':
+            depth -= 1
+        elif track_angles and ch == '<':
+            angle += 1
+        elif track_angles and ch == '>' and angle:
+            angle -= 1
+        elif ch == ',' and depth == 0 and angle == 0:
+            out.append(text[start:i])
+            start = i + 1
+        i += 1
+    out.append(text[start:])
+    return out
+
+
+def _531_first_top_level_comma(text):
+    depth = 0
+    quote = None
+    i = 0
+    while i < len(text):
+        ch = text[i]
+        if quote:
+            if ch == '\\':
+                i += 2
+                continue
+            if ch == quote:
+                quote = None
+        elif ch in ('"', "'"):
+            quote = ch
+        elif ch in '([{':
+            depth += 1
+        elif ch in ')]}':
+            depth -= 1
+        elif ch == ',' and depth == 0:
+            return i
+        i += 1
+    return None
+
+
+# [531] first arg must already be a base-object pointer expression:
+# `&x` / `x` / `*x` / `(T*)x` / `(T*)arr[idx]...` (pure index only; no
+# arithmetic/arrow/member/namespace chain).  Anything else fails closed.
+_531_FIRST_ARG = re.compile(
+    r'^(?:&[A-Za-z_]\w*|[A-Za-z_]\w*|\*[A-Za-z_]\w*|'
+    r'\(\s*[A-Za-z_]\w*\s*\*\s*\)\s*[A-Za-z_]\w*'
+    r'(?:\[\s*(?:0[xX][0-9A-Fa-f]+|\d+|[A-Za-z_]\w*)\s*\])*)$')
+
+
+_531_SDK_SIGS_CACHE = {}
+
+
+def _531_strip_comments(text):
+    """Remove C/C++ comments while preserving strings and line structure.
+
+    Read-only lexer used by the SDK header fallback so a commented
+    `__thiscall` ceremony can never become a signature.
+    """
+    out = []
+    i, n = 0, len(text)
+    quote = None
+    while i < n:
+        ch = text[i]
+        if quote:
+            out.append(ch)
+            if ch == '\\' and i + 1 < n:
+                out.append(text[i + 1])
+                i += 2
+                continue
+            if ch == quote:
+                quote = None
+            i += 1
+            continue
+        if ch in ('"', "'"):
+            quote = ch
+            out.append(ch)
+            i += 1
+            continue
+        if ch == '/' and i + 1 < n and text[i + 1] == '/':
+            i += 2
+            while i < n and text[i] not in '\r\n':
+                i += 1
+            continue
+        if ch == '/' and i + 1 < n and text[i + 1] == '*':
+            i += 2
+            while i + 1 < n and not (text[i] == '*' and text[i + 1] == '/'):
+                if text[i] in '\r\n':
+                    out.append(text[i])
+                i += 1
+            i = min(n, i + 2)
+            continue
+        out.append(ch)
+        i += 1
+    return ''.join(out)
+
+
+def _531_parse_sdk_thiscall_sigs(text):
+    """Parse explicit `__thiscall Class::Method(params);` declarations.
+
+    Header member declarations have no `this` parameter; synthesize
+    `Class *this` and keep the header's parameter list verbatim.  Only
+    declarations ending in `;` (optionally `const`) are accepted; overloads
+    sharing a bare `Class::Method` key are dropped fail-closed because the
+    key cannot identify which signature the call means.
+    """
+    sigs = {}
+    ambiguous = set()
+    text = _531_strip_comments(text)
+    pat = re.compile(
+        r'\b__thiscall\s+([A-Za-z_]\w*)\s*::\s*([A-Za-z_]\w*)\s*\(')
+    for m in pat.finditer(text):
+        cls, meth = m.group(1), m.group(2)
+        open_idx = m.end() - 1
+        close_idx = _531_find_close(text, open_idx)
+        if close_idx is None:
+            continue
+        if not re.match(r'[ \t]*(?:const[ \t]*)?;', text[close_idx + 1:]):
+            continue
+        params_text = text[open_idx + 1:close_idx]
+        plist = _531_split_top_level(params_text, track_angles=True)
+        if params_text.strip() == '' or (len(plist) == 1 and plist[0].strip() == 'void'):
+            plist = []
+        if any(not p.strip() for p in plist):
+            continue
+        qualified = '%s::%s' % (cls, meth)
+        params = ', '.join([cls + ' *this'] + [p.strip() for p in plist])
+        normalized = '__thiscall(%s)' % params
+        if qualified in sigs and sigs[qualified] != normalized:
+            ambiguous.add(qualified)
+        sigs[qualified] = normalized
+    for qualified in ambiguous:
+        sigs.pop(qualified, None)
+    return sigs
+
+
+def _531_sdk_thiscall_sigs(header_path):
+    """Read-only, mtime-keyed parse of the SDK header (missing -> {})."""
+    if not header_path or not os.path.isfile(header_path):
+        return {}
+    try:
+        st = os.stat(header_path)
+    except OSError:
+        return {}
+    key = (os.path.abspath(header_path), st.st_mtime_ns, st.st_size)
+    if key in _531_SDK_SIGS_CACHE:
+        return _531_SDK_SIGS_CACHE[key]
+    try:
+        with open(header_path, encoding='utf-8', errors='ignore') as f:
+            text = f.read()
+    except OSError:
+        return {}
+    sigs = _531_parse_sdk_thiscall_sigs(text)
+    if len(_531_SDK_SIGS_CACHE) > 8:
+        _531_SDK_SIGS_CACHE.clear()
+    _531_SDK_SIGS_CACHE[key] = sigs
+    return sigs
+
+
+def _531_sdk_header_path():
+    try:
+        root = _project_root()
+    except (OSError, RuntimeError):
+        return None
+    return os.path.join(root, 'include', 'gbengine_api.h')
+
+
+def _531_thiscall_rest_arity(sig, cls):
+    """Return stack-argument arity for a proven `Cls *this` __thiscall sig."""
+    if not isinstance(sig, str) or '__thiscall' not in sig:
+        return None
+    m = re.search(r'__thiscall\s*\(', sig)
+    if not m:
+        return None
+    open_idx = m.end() - 1
+    close_idx = _531_find_close(sig, open_idx)
+    if close_idx is None or sig[close_idx + 1:].strip():
+        return None
+    params = _531_split_top_level(sig[open_idx + 1:close_idx], track_angles=True)
+    if not params or any(not p.strip() or '...' in p for p in params):
+        return None
+    first = params[0].strip()
+    fm = re.match(r'^(?:const\s+)?([A-Za-z_]\w*)\s*\*\s*(?:const\s+)?this$', first)
+    if not fm or fm.group(1) != cls:
+        return None
+    return len(params) - 1
+
+
+def _fix_531_explicit_this_calls(code, method_sigs=None, static_methods=None,
+                                 sdk_header=None):
     """[531] 文本级修复：含 __asm 的函数 tree-sitter 解析失败，AST 转换到不了。
-    把 `Cls::M(指针表达式, rest)` 改 `((Cls *)(EXPR))->Cls::M(rest)`。
-    只接四种首参：&x、*p 及 (T*)x、已知成员签名 Cls::M 的标识符。
+    把 `Cls::M(this_expr, rest)` 改 `((Cls *)(this_expr))->Cls::M(rest)`。
+
+    INVARIANTS（fail-closed）：
+    - 只有显式 `__thiscall` 签名、首参 `Cls *this`、参数数 == rest 实参数
+      时才改写；method_sigs 优先。
+    - SDK fallback：仅解析 `include/gbengine_api.h` 中显式
+      `__thiscall Class::Method(params);` 声明（只读、不改 store）；同名
+      重载无法按裸 `Cls::M` 消歧时整类拒绝；缺 header/解析失败为空。
+    - 跳过 static / ctor / dtor / 可变参数；首参只允许 `&x` / `x` / `*x` /
+      `(T*)x` / `(T*)arr[idx]...`（纯下标，无算术/箭头/成员/命名空间链）。
+    - 输出形以 `((` 开头，二次调用不再匹配（幂等）。
     开关：PAL3_DISABLE_531_THISARG=1
     """
     import os as _os
     if _os.environ.get('PAL3_DISABLE_531_THISARG') == '1':
         return code
-    try:
-        from data import store as _store
-        _sigs = getattr(_store, 'method_sigs', {}) or {}
-        _static = getattr(_store, 'static_methods', set()) or set()
-    except Exception:
-        _sigs, _static = {}, set()
-    out = []
-    _ml = re.compile(r'(?m)^(\s*)([A-Za-z_]\w*)::([A-Za-z_]\w*)\(\s*\n\s*([A-Za-z_]\w*)\s*,\s*')
-    def _ml_repl(mm):
-        cls, meth, var = mm.group(2), mm.group(3), mm.group(4)
-        q = '%s::%s' % (cls, meth)
-        if q in _sigs and q not in _static:
-            return '%s((%s *)(%s))->%s::%s(' % (mm.group(1), cls, var, cls, meth)
-        return mm.group(0)
-    code = _ml.sub(_ml_repl, code)
-    pat = re.compile(r'^(\s*)([A-Za-z_]\w*)::([A-Za-z_]\w*)\((.+)\);$')
-    for line in code.split('\n'):
-        m = pat.match(line)
-        if not m:
-            out.append(line)
+    if method_sigs is None or static_methods is None:
+        try:
+            from data import store as _store
+            if method_sigs is None:
+                method_sigs = getattr(_store, 'method_sigs', {}) or {}
+            if static_methods is None:
+                static_methods = getattr(_store, 'static_methods', set()) or set()
+        except Exception:
+            method_sigs = method_sigs if method_sigs is not None else {}
+            static_methods = static_methods if static_methods is not None else set()
+
+    sdk_sigs = None
+
+    def _lookup_sig(qualified):
+        nonlocal sdk_sigs
+        if qualified in method_sigs:
+            return method_sigs.get(qualified)
+        if sdk_sigs is None:
+            header = sdk_header if sdk_header is not None else _531_sdk_header_path()
+            sdk_sigs = _531_sdk_thiscall_sigs(header)
+        return sdk_sigs.get(qualified)
+
+    pat = re.compile(r'(?m)^([ \t]*)([A-Za-z_]\w*)::([A-Za-z_]\w*)\(')
+    parts, last = [], 0
+    for m in pat.finditer(code):
+        open_idx = m.end() - 1
+        close_idx = _531_find_close(code, open_idx)
+        if close_idx is None:
             continue
-        ind, cls, meth, args = m.groups()
+        # only a standalone statement `Cls::M(...);` (call, never definition)
+        j = close_idx + 1
+        while j < len(code) and code[j] in ' \t':
+            j += 1
+        if j >= len(code) or code[j] != ';':
+            continue
+        k = j + 1
+        while k < len(code) and code[k] in ' \t':
+            k += 1
+        if k < len(code) and code[k] not in '\r\n':
+            continue
+        ind, cls, meth = m.group(1), m.group(2), m.group(3)
         qualified = '%s::%s' % (cls, meth)
-        if qualified in _static or meth == cls:
-            out.append(line)
+        if (qualified in static_methods or meth == cls
+                or meth.startswith('~')):
             continue
-        # split top-level first arg (no nested comma in first token forms we accept)
-        first, rest = args, ''
-        mm = re.match(r'^(&[A-Za-z_]\w*|\*\([^,]*?\)[^,]*|\(\s*[A-Za-z_]\w*\s*\*\s*\)[^,]*)\s*(?:,\s*(.*))?$', args)
-        if mm:
-            first, rest = mm.group(1), (mm.group(2) or '')
-        elif re.fullmatch(r'[A-Za-z_]\w*', args.split(',')[0].strip()):
-            if qualified not in _sigs:
-                out.append(line)
-                continue
-            first = args.split(',')[0].strip()
-            rest = ','.join(args.split(',')[1:]).strip()
-        else:
-            out.append(line)
+        sig = _lookup_sig(qualified)
+        rest_arity = _531_thiscall_rest_arity(sig, cls)
+        if rest_arity is None:
             continue
-        out.append('%s((%s *)(%s))->%s::%s(%s);' % (
-            ind, cls, first, cls, meth, rest))
-    return '\n'.join(out)
+        args_text = code[open_idx + 1:close_idx]
+        args = _531_split_top_level(args_text)
+        if (not args or any(not a.strip() for a in args)
+                or len(args) - 1 != rest_arity):
+            continue
+        first = args[0].strip()
+        if not _531_FIRST_ARG.fullmatch(first):
+            continue
+        comma = _531_first_top_level_comma(args_text)
+        rest = args_text[comma + 1:].strip() if comma is not None else ''
+        new = '%s((%s *)(%s))->%s::%s(%s);' % (ind, cls, first, cls, meth, rest)
+        parts.append(code[last:m.start()])
+        parts.append(new)
+        last = close_idx + 1
+        # skip the trailing spaces/semicolon that we replaced
+        last = j + 1
+    if not parts:
+        return code
+    parts.append(code[last:])
+    return ''.join(parts)
 
 _ENUM_NAMES_CACHE = None
 
