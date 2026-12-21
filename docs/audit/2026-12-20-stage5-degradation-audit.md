@@ -231,3 +231,11 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 
 - loss-597 合入主库 `25ee4580c` 后，主库权威 loop（`/home/peng/workspace/main_loop_after_597.log`）：apply68.0/export315.7/codegen649.4/probe443.4/match101.0s；S2 249/249、errors0、L1 644、link buckets0。
 - loss-531 合入主库 `d35429717` 后，主库权威 loop（`/home/peng/workspace/main_loop_after_531.log`）：apply69.2/export310.6/codegen638.3/probe437.7/match105.8s；S2 249/249、errors0、**L1 645**、link buckets0。L1 +1 与隔离 worktree 一致（`CEffModel::AllocEffect` @0x4cfd00；身份 diff 无其它 perfect 丢失）。
+
+## 18. stage5 `_fix_line_addr_of_member_call` 投机改写退役（2026-12-21；ev_0481）
+
+- `pipeline/gen/stages/stage5_fixup.py::_fix_line_addr_of_member_call` 改为原样返回的 no-op，并从 `_fix_c2440_casts` 调用链移除。旧规则按正则删除 `(unsigned long)&` 或裸 `&` 并改写 `Cls::Call()->member`，把“取成员值/地址”的歧义表达式按形态猜测；没有二进制/ABI 证据。
+- 当前生成源扫描旧规则形态 0 命中；和此前四条 latent 规则退役同理，保留规则只会让未来输入被静默改写。改为 fail-closed，让编译错误暴露真实问题。
+- 测试：`pipeline/gen/test_pmf_cast.py` 四个旧改写断言改为“原样保留”不变量（4 cases）；`test_pmf_cast.py` 与 `test_c2440_assign_families.py` 合计 15 passed。
+- 隔离 `loss-addr` loop1（`pipeline/_logs/loss_addr_loop1.log`）：S2 249/249、errors 0、L1 644、link buckets 0（base 当时 L1 644）；证据 ev_0481（B/resolved）。
+- 主库合并 `bfc295ec8` 后，权威 loop（`/home/peng/workspace/main_loop_after_addr.log`）：apply68.0/export303.3/codegen619.9/probe438.8/match100.3s；S2 249/249、errors 0、**L1 645**、link buckets 0。合并无 L1 回退。

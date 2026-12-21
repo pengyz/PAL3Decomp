@@ -8169,5 +8169,23 @@
       "verdict": "resolved",
       "note": "worktree pal3_wt_loss_531 branch loss-531; loop1 log pipeline/_logs/loss_531_loop1.log"
     }
+  },
+  {
+    "id": "ev_0481",
+    "subject": "stage5 addr_of_member_call retired",
+    "claim": "`_fix_line_addr_of_member_call` 退役为 no-op 并从 call chain 移除，保留原表达式由编译 fail-closed；当前生成源旧形态0命中，无二进制/ABI 证据支持旧改写",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py",
+      "pipeline/gen/test_pmf_cast.py",
+      "data/annotations/CHANGE_LOG.md"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-21",
+    "resolved": {
+      "date": "2026-12-21",
+      "verdict": "resolved",
+      "note": "commit 0351b3ec9; isolated loop pal3_wt_loss_addr/pipeline/_logs/loss_addr_loop1.log S2 249/249 errors0 L1 644 link compounds0; tests 15 pass"
+    }
   }
 ]
