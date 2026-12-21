@@ -8067,5 +8067,24 @@
       "verdict": "resolved",
       "note": "Verified in worktree loss-pabuf; local P-A4 synthesis retired, annotation rename applied."
     }
+  },
+  {
+    "id": "ev_0476",
+    "subject": "g_cdDrivePath 0x01894970",
+    "claim": "0x01894970 is a mutable char[260] CD drive root path buffer (g_cdDrivePath), not BYTE const_data: WinMain memset(&Data,0,0x104), PAL3_ReadRegistryStr(CDriver), strcat, sprintf('%sMovie'), DetectCDDrive qmemcpy(RootPathName); next annotated global 0x01894a74 => 0x104 bytes; design spec 2026-05-01 records char[260] g_cdDrivePath.",
+    "evidence_refs": [
+      "data/annotations/globals.json 0x01894970",
+      "pal3/src/free_functions.cpp:11744,11787-11796",
+      "docs/superpowers/specs/2026-05-01-pal3-phase1-framework-design.md:166",
+      "pal3_wt_data_buf loop S2 249/249 errors0 L1 644"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-21",
+    "resolved": {
+      "date": "2026-12-21",
+      "verdict": "resolved",
+      "note": "Verified in isolated data-cdbuf loop (S2 249/249, errors 0, L1 644); generated globals.h/cpp use CHAR[260], WinMain uses sizeof(g_cdDrivePath)."
+    }
   }
 ]
