@@ -2976,19 +2976,15 @@
   "va": "0x004cd9c0"
  },
  {
-  "basis": "reason:CRT_RUNTIME（间接判据，imported_dll.json 为空）",
-  "decision": "exclude",
-  "evidence_level": "B",
-  "provenance": "skip_functions.json#0x004ceaf0",
-  "reason": "crt_init",
+  "basis": "A: objdump 0x4ceaf0 thiscall(void) 遍历 CEffMgr.m_spSlots@0x91c(0x800×0x14)，m_bActive+m_bInUse 槽虚调 vtable+0xc，槽+0xe==0 时 deleting dtor，dec m_nEff@0xa91c 并清零 20B 槽，无栈参 plain ret；唯一调用点 0x4cdd34 call 0x4ceaf0（0x4cdd32 mov ecx,edi; CreateEffect 全槽满回退）。PAL3A 同构 0x4bda24。旧 crt_init/$E68 排除错误。",
+  "decision": "decompile",
+  "evidence_level": "A",
+  "name": "CEffMgr::ReleaseAllEffects",
+  "provenance": "manual_e68_recovery_20261221",
+  "reason": "thiscall_method_recovered",
   "rule_fired": [
-   "crt"
+   "manual"
   ],
-  "skip_payload": {
-   "name": "$E68",
-   "reason": "crt_init",
-   "skip_reason": "awaiting_signature"
-  },
   "va": "0x004ceaf0"
  },
  {

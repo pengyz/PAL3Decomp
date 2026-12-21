@@ -3355,16 +3355,22 @@ def _declare_leaked_nval_locals(code):
 
 
 _RE_574_MEMORY_STORE = re.compile(r'^(\s*)MEMORY\[([^\]]+)\]\s*=\s*(.+?);\s*$', re.M)
-_RE_574_ABS_CALL = re.compile(r'\b_E([0-9A-F]{2,})\(([^()]*)\);')
 
 
 def _fix_574_absolute_memory(code, ctx):
-    """[574] Hex-Rays 绝对地址伪名：MEMORY[addr]=v -> *(_DWORD *)(addr)=v；_E68(x) -> ((void (__cdecl *)(void *))0xE68)(x)。env PAL3_ENABLE_574_ABS=1（默认关）。"""
+    """[574] Hex-Rays 绝对地址存储伪名：MEMORY[addr]=v -> *(_DWORD *)(addr)=v。
+
+    仅保留已验证的绝对地址存储改写（UITabCtrl::SetItemParam 0x46d0c3 mov [0x44],ecx ->
+    decomp MEMORY[0x44] = nItemParam）。`_E<hex>(x)` 绝对调用改写已于 2026-12-21 退役：
+    `_E68(this)` 实为 0x4ceaf0 CEffMgr::ReleaseAllEffects(this) thiscall 调用，截断为
+    `((void (__cdecl *)(void *))0xE68)(this)` 是错误地址+错误 ABI（ev_0490）；未识别符号必须
+    在注解层恢复，禁止按 `_E<hex>` 猜地址截断。env PAL3_DISABLE_574_ABS=1 关闭本规则
+    （默认开启；关闭会使 UITabCtrl 生成 MEMORY[0x44] 无法编译，仅调试用）。
+    """
     import os as _os
     if _os.environ.get('PAL3_DISABLE_574_ABS') == '1':
         return code
     code = _RE_574_MEMORY_STORE.sub(lambda m: '%s*(_DWORD *)(%s) = %s;' % (m.group(1), m.group(2), m.group(3)), code)
-    code = _RE_574_ABS_CALL.sub(lambda m: '((void (__cdecl *)(void *))0xE%s)(%s);' % (m.group(1), m.group(2)), code)
     return code
 
 

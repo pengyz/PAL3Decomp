@@ -300,6 +300,20 @@
     "pending": false
    }
   },
+  "0x004ceaf0": {
+   "name": "ReleaseAllEffects",
+   "name_source": "binary A 级 2026-12-21（0x4ceaf0 disasm + 唯一调用点 CreateEffect 0x4cdd32/34 + PAL3A 0x4bda24 同构）",
+   "name_note": "0x4ceaf0 thiscall(void)：ECX=this；循环 0x800 个 tagEffSPSlot（this+0x91c stride 0x14，扫描指针 esi=this+0x92c）：槽+0xc m_bActive 且槽+0xd m_bInUse 时取槽+0x10 m_pEffect 虚调 vtable+0xc（CEffObj::DestroyEffect），若槽+0xe 借用/共享标志==0 且有 m_pEffect 则虚调 deleting dtor(vtable+0, push 1)，随后 dec dword [this+0xa91c]（m_nEff），并把 20B 槽清零（movl $0,(esi); mov 0,(ecx..ecx+0x10)）。无栈参、plain ret、EAX=0（void）。唯一直接调用点 0x4cdd32 mov ecx,edi; 0x4cdd34 call 0x4ceaf0（CreateEffect 全槽占满回退路径，随后读 m_nEff 再调 ReleaseCompletedEffects 0x4cea80）。PAL3A 同构 0x4bda24（memset 20B 清槽）；PDB PAL3A CEffMgr 有 DelAllCreatedObj 名字可参，但尺寸/地址不对应，语义名按体行为取 ReleaseAllEffects（与 ReleaseCompletedEffects/ReleaseAllRefs 家族一致）。",
+   "evidence_level": "verified",
+   "source": "[batch 2026-12-21] sub_4CEAF0→CEffMgr::ReleaseAllEffects：原 plan exclude(crt_init/$E68) 错误；A 证据=0x4ceaf0 体遍历 CEffMgr m_spSlots@0x91c（0x800×0x14）、清槽递减 m_nEff@0xa91c、虚调 vtable+0xc 与条件 deleting dtor，唯一调用者 CreateEffect 0x4cdd34 ECX=this。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
   "0x004cdc50": {
    "name": "SetEffectsTimeScale",
    "evidence_level": "unverified",
