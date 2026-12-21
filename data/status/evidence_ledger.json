@@ -8489,5 +8489,48 @@
       "verdict": "resolved",
       "note": "ev_0496; static cdecl corrects InputSystem::ProcessFrame and ScreenEffectMgr::GetInstance annotations"
     }
+  },
+  {
+    "id": "ev_0497",
+    "subject": "stage5 #637 asm arg_C stack displacement fix",
+    "claim": "stage5 _fix_637_asm_operand_decls no longer declares IDA stack symbols (arg_C) as static globals; inline-asm [esp+disp+arg_N] is folded to numeric [esp+disp+4+N] (ScriptVM ExecuteBlock 0x42673d fld [esp+0x114]). Verified isolated loop S2 249/249 errors0 L1 646 link0.",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py:_fix_637_asm_stack_symbols",
+      "tests/test_637_fail_units.py",
+      "original/PAL3.exe:0x42673d",
+      "original/PAL3.exe:0x424c20",
+      "pipeline/_logs/loss_637arg_loop1.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "2026-12-22 isolated loop: apply77.1/export335.2/codegen659.4/probe505.8/match114.9s; generated pal3/src/Misc/ScriptVM.cpp:1773 fld [esp+0x114], no arg_C/static arg_; tests8 passed."
+    }
+  },
+  {
+    "id": "ev_0498",
+    "subject": "stage5 _fix_561_buckets LOBYTE/LOWORD(this) pseudo-assign",
+    "claim": "The 4 Hex-Rays LOBYTE/LOWORD(this)= sites are dead register-spill reads, not object stores: binary 0x4059ee mov cl,[0xbfda90]; 0x406980 mov cl,[0xc05f58]; 0x437903 mov cx,[eax+4]; 0x4321a0 mov cl,[esp+0x1c]. stage5 now emits only RHS (or drops no-op) and never emits LOBYTE/LOWORD(*this); isolated loop S2 249/249 errors0 L1 646 link buckets 0.",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py:6669",
+      "tests/test_fail_own_buckets_561.py:40",
+      "asm/pal3/decomp/PAL3_Updatefloat_004055d0.json:127",
+      "original/PAL3.exe:0x4059ee",
+      "original/PAL3.exe:0x406980",
+      "original/PAL3.exe:0x437903",
+      "original/PAL3.exe:0x4321a0",
+      "pipeline/_logs/loss_561_loop1.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "Generated pal3/src now has zero (LOBYTE|LOWORD|HIBYTE|HIWORD)(*this) and no dangling LOBYTE(*this) =; 4 sites render as bare RHS expressions."
+    }
   }
 ]
