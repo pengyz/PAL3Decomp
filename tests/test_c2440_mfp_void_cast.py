@@ -9,9 +9,11 @@ def test_c2440_mfp_cast_through_pmf_to_int():
     assert '_PmfToInt(gbOBBox::GetCenter)' in out
 
 
-def test_c2440_void_call_comma_zero():
+def test_c2440_void_call_comma_retired():
     s = 'result = (int)(unsigned long)(BinkClose(this->m_hBink));'
-    assert '(int)(BinkClose(this->m_hBink), 0)' in _fix_c2440_mfp_void_cast(s)
+    out = _fix_c2440_mfp_void_cast(s)
+    assert out == s
+    assert ', 0)' not in out
 
 
 def test_c2440_non_void_call_untouched():

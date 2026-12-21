@@ -27,6 +27,13 @@ def test_scalar_from_pointer_var():
     assert '(int)(unsigned long)(pszRoleDir)' in out
 
 
+def test_scalar_from_void_binkclose_uses_int_fnptr():
+    code = 'int result;\nstruct S { void *m; };\nvoid f(S *s){\n  result = BinkClose(s->m);\n}\n'
+    out = _run(code, s._fix_c2440_scalar_from_ptr)
+    assert 'result = ((int (__stdcall *)(void *))BinkClose)(s->m);' in out
+    assert ', 0)' not in out
+
+
 def test_ptr_recast_cross_type():
     code = 'CCBUI *v10;\nvoid f(){\n  v10 = (UIScenePanel *)operator new(0x379C);\n}\n'
     out = _run(code, s._fix_c2440_ptr_recast)

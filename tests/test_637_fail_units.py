@@ -34,9 +34,11 @@ def test_jumpout_return_nonvoid():
     assert s5._fix_637_jumpout_return(void_code) == void_code
 
 
-def test_unknown_libname_declared():
-    out = s5._fix_637_unknown_libname('void g(){ unknown_libname_525((int)this); }\n')
-    assert out.startswith('extern "C" void unknown_libname_525(...);')
+def test_unknown_libname_not_declared():
+    code = 'void g(){ unknown_libname_525((int)this); }\n'
+    out = s5._fix_637_unknown_libname(code)
+    assert out == code
+    assert 'extern "C" void unknown_libname_' not in out
     assert s5._fix_637_unknown_libname('int x;\n') == 'int x;\n'
 
 

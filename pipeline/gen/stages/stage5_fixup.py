@@ -5283,6 +5283,14 @@ def _fix_c2440_fnptr_member(code):
     return '\n'.join(out)
 
 
+# [#546 退役遗留] BinkClose 是 SDK void（include/pal3/ida_defs.h），但
+# CloseBinkVideo 的二进制调用点直接使用 EAX 返回值，decomp 把调用赋给 int result。
+# 441 不能把 `BinkClose(this->m_hBink)` 按指针表达式包成
+# `(int)(unsigned long)(...)`（void 不能转 unsigned long）；改为显式 int 返回型
+# 函数指针调用，保持单次调用与 EAX 返回，且不产生 comma 表达式。
+_VOID_CALL_RETURN_CASTS = {'BinkClose': 'int (__stdcall *)(void *)'}
+
+
 def _fix_c2440_scalar_from_ptr(code):
     """[#441] G2b：标量（含标量数组元素）← 指针表达式 ⇒ `(标量)(unsigned long)(rhs)`。
 
@@ -5305,7 +5313,14 @@ def _fix_c2440_scalar_from_ptr(code):
                           (re.match(r'^[A-Za-z_]\w*\s*-\s*\d+$', rhs) and rhs.split()[0] in ptr) or
                           re.search(r'\(\s*\*', rhs))
             if pointerish and not rhs.startswith('(' + scal[var] + ')'):
-                line = '%s%s%s = (%s)(unsigned long)(%s);%s' % (m.group(1), var, idx, scal[var], rhs, m.group(5))
+                call = re.match(r'([A-Za-z_]\w*)\((.*)\)$', rhs)
+                if call and call.group(1) in _VOID_CALL_RETURN_CASTS:
+                    line = '%s%s%s = ((%s)%s)(%s);%s' % (
+                        m.group(1), var, idx,
+                        _VOID_CALL_RETURN_CASTS[call.group(1)], call.group(1),
+                        call.group(2), m.group(5))
+                else:
+                    line = '%s%s%s = (%s)(unsigned long)(%s);%s' % (m.group(1), var, idx, scal[var], rhs, m.group(5))
         out.append(line)
     return '\n'.join(out)
 
@@ -5632,35 +5647,10 @@ def _fix_c2440_batch531(code, class_sizes=None):
 
 
 def _fix_572_overloaded_pmf(code, ctx=None):
-    """#572: `_PmfToInt(&Cls::M)` 当 M 是重载名时模板实参歧义(C2914) →
-    先显式 cast 再取位（默认关：见 #572 doc 负结果）。env PAL3_ENABLE_572_PMF=1。"""
-    import os as _os
-    if _os.environ.get('PAL3_ENABLE_572_PMF') != '1':
-        return code
-    if '_PmfToInt(&' not in code:
-        return code
-    try:
-        import annotation_view as _av
-        _st = getattr(ctx, 'store', None) if ctx is not None else None
-        _sd = list(_av.iter_structs(None, _st))
-    except Exception:
-        return code
-    _cnt = {}
-    for _p, _d in (_sd or []):
-        _c = (_d or {}).get('class') or (_d or {}).get('name') or ''
-        for _m in ((_d or {}).get('methods') or {}).values():
-            if isinstance(_m, dict):
-                _n = _m.get('name') or ''
-                if _c and _n:
-                    _k = (_c, _n)
-                    _cnt[_k] = _cnt.get(_k, 0) + 1
-    import re as _re
-    _rx = _re.compile(r'_PmfToInt\(&([A-Za-z_]\w*)::([A-Za-z_]\w*)\)')
-    def _sub(m):
-        if _cnt.get((m.group(1), m.group(2)), 0) > 1:
-            return '_PmfToInt((void (__thiscall *)(void *))&%s::%s)' % (m.group(1), m.group(2))
-        return m.group(0)
-    return _rx.sub(_sub, code)
+    """#572 已退役（2026-12-21）：默认关闭的重载 PMF ABI cast 已知错误
+    （`_PmfToInt((void (__thiscall *)(void *))&Cls::M)`）；保留函数名供兼容，
+    始终返回原样，`PAL3_ENABLE_572_PMF` 不再能激活任何改写。"""
+    return code
 
 
 def _fix_531_explicit_this_calls(code):
@@ -5927,15 +5917,10 @@ def _fix_637_jumpout_return(code):
     return code
 
 
-_RE_637_UNKLIB = re.compile(r'\bunknown_libname_(\d+)\s*\(')
-
-
 def _fix_637_unknown_libname(code):
-    names = sorted(set(_RE_637_UNKLIB.findall(code)))
-    if not names:
-        return code
-    decl = ''.join('extern "C" void unknown_libname_%s(...);\n' % n for n in names)
-    return decl + code
+    """#637 已退役（2026-12-21）：不再合成 `extern "C" void unknown_libname_<N>(...)`
+    varargs 占位声明；未知地址保持原样，由编译/链接 fail-closed 暴露。"""
+    return code
 
 
 def _637_cls_member_decl(cls, member):
@@ -6223,7 +6208,6 @@ def run(code, ctx):
     code = _fix_561_dword_member_addr(code)
     if _os429.environ.get('PAL3_DISABLE_637_FAILUNITS') != '1':
         code = _fix_637_asm_operand_decls(code)
-        code = _fix_637_unknown_libname(code)
         code = _fix_637_member_zero_subscript(code)
     if _os429.environ.get('PAL3_DISABLE_429_FNPTR') != '1':
         code = _fix_typed_fnptr_args(code)
@@ -6247,7 +6231,6 @@ def run(code, ctx):
         code = _fix_c2440_int_cast_before_ptr(code)
         code = _fix_c2440_fnptr_pmf_address(code)
     code = _fix_531_explicit_this_calls(code)
-    code = _fix_572_overloaded_pmf(code, ctx)
     # [539] re-enable 531 batch (round2): measured below
     code = _fix_c2440_batch531(code)
     if _os429.environ.get('PAL3_DISABLE_441_BITCAST') != '1':
@@ -6347,9 +6330,6 @@ def _fix_581_overload_and_fnptr(code, ctx=None):
 import re as _re546
 _RE546_MFP_CAST = _re546.compile(
     r'(\(\s*[A-Za-z_][\w\s\*]*\(\s*\*\s*\)\s*\([^)]*\)\s*\))\s*((?:[A-Za-z_]\w*::)+[A-Za-z_]\w*)\b')
-_RE546_VOID_CAST = _re546.compile(
-    r'\(int\)\s*\(unsigned long\)\s*\((BinkClose\([^;]*\))\)')
-_VOID_CALL_NAMES_546 = frozenset(('BinkClose',))
 # 数组元素/ _DWORD 槽 ← char*/指针成员：显式整型中转（16 条里同形的两站）
 _RE546_ARR_PSZ = _re546.compile(r'^(\s*)(\w+\[\d+\] = )(psz\w+);')
 _RE546_DWORD_PMEMBER = _re546.compile(
@@ -6357,12 +6337,12 @@ _RE546_DWORD_PMEMBER = _re546.compile(
 
 
 def _fix_c2440_mfp_void_cast(code):
-    """成员函数指针不能直接 cast 成 cdecl 函数指针（C2440），先经 unsigned long；
-    void 返回的调用不能 `(T)(unsigned long)(call)`，改 `(T)(call, 0)`。"""
+    """成员函数指针不能直接 cast 成 cdecl 函数指针（C2440），先经 unsigned long。
+    原 546 的 void 调用 comma 子规则已退役（见 CHANGE_LOG / audit §19）：
+    `(T)(unsigned long)(BinkClose(...))` 不再改写为 `(T)(BinkClose(...), 0)`；
+    活跃 BinkClose 实例由 441 的 int 返回型函数指针调用处理。"""
     code = _RE546_MFP_CAST.sub(
         lambda m: '%s_PmfToInt(%s)' % (m.group(1), m.group(2)), code)
-    code = _RE546_VOID_CAST.sub(
-        lambda m: '(int)(%s, 0)' % m.group(1), code)
     out = []
     for ln in code.split('\n'):
         m = _RE546_ARR_PSZ.match(ln)
