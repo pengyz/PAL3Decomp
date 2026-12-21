@@ -387,3 +387,10 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 - `InputSystem::ProcessFrame` 0x00410360 and `ScreenEffectMgr::GetInstance` 0x004be590 were annotated thiscall despite never reading entry ECX. `0x410360` SEH prologue only saves/restores ECX and ends with `ret`; callers at `0x40fcf4` / `0x421edf` push one stack arg and clean 4 bytes. `0x4be590` reads no ECX and returns global `0xde7df8`; `ret`.
 - Annotations now `cc:"cdecl"` + `flags:["static"]`, with name_note ev_0496 evidence. `tests/test_static_cdecl_helpers.py` 2 passed. Isolated loop `pipeline/_logs/static_helpers_loop1.log` EXIT0: apply 64.4 / export 301.8 / codegen 628.6 (known tolerated rc1) / probe 483.7 / match 110.2s; S2 249/249, errors 0, L1 646, link buckets 0.
 - Generated code: `free_functions.cpp:9391 UpdateSceneEffectInput` has no uninitialized `InputSystem *v3` and calls `InputSystem::ProcessFrame((char *)a1 + 3085)`; `InputSystem.h:11 static void ProcessFrame(char*)`; `ScreenEffectMgr.h:46 static ScreenEffect * GetInstance()`. Evidence **ev_0496 A/resolved**.
+
+## 38. 主库 static cdecl 修复后的权威 loop 与质量基线（2026-12-22；ev_0496）
+
+- 主库 cherry-pick `85fe6a9a2` → `d747d561f`；权威 loop `/home/peng/workspace/main_loop_after_static_helpers.log` EXIT0：apply 65.5 / export 296.7 / codegen 624.9 / probe 477.6 / match 108.0s；S2 249/249、errors 0、L1 646、link buckets 0。
+- 严格链接无 /FORCE：`pipeline/link_probe.py --census data/status/probe_census.json --keep-objs` rc0，249/249 objs，linker errors `{}`、unresolved 0、duplicates 0、import-lib overrides 0。
+- 生成源 `UpdateSceneEffectInput` 未初始化 `InputSystem *v3` 消失，`InputSystem::ProcessFrame((char*)a1+3085)` 为 static 调用；`InputSystem::ProcessFrame` 定义/声明与 `ScreenEffectMgr::GetInstance` 均为 static cdecl。
+- readability 复测：pointer_casts 64201→64172（−29）、scalar_casts 34931→34928（−3），四指标 improved，其余 flat；按契约 `readability --update-baseline` 记录当前基线并 PASS。completeness 仅 source digest 刷新（结构/语义计数不变），PASS。

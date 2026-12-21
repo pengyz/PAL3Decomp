@@ -8471,5 +8471,23 @@
       "verdict": "resolved",
       "note": "fnptrmember loop2 EXIT=0: S2 249/249 errors0 L1 646; generated CCBRoleState/CCBStage/GRPinput verified; tests 28 passed; 2026-12-22"
     }
+  },
+  {
+    "id": "ev_0496",
+    "subject": "InputSystem::ProcessFrame/ScreenEffectMgr::GetInstance calling convention",
+    "claim": "0x410360 ProcessFrame and 0x4be590 GetInstance are static cdecl, not thiscall: no ECX reads, ret/epilogue and callers confirm stack-only",
+    "evidence_refs": [
+      "original/PAL3.exe:0x410360-0x41042b (SEH; no ECX input read; ret)",
+      "original/PAL3.exe:0x40fcf4,0x421edf (push eax; call 0x410360; add esp,4)",
+      "original/PAL3.exe:0x4be590-0x4be5c2 (no ECX; return 0xde7df8; ret)"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "ev_0496; static cdecl corrects InputSystem::ProcessFrame and ScreenEffectMgr::GetInstance annotations"
+    }
   }
 ]
