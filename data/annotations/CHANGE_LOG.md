@@ -6458,3 +6458,10 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - RoleSystem `MoveToTile` 的 `pTargetPos` 在 IDA 是 4 字节标量 lvar（与 v11/v12 共同构成 12 字节 gbVec3D 缓冲），二进制 0x412a90 三字清零并写 x=v7、y=0、z=v8；`data/annotations/structs/RoleSystem.json` 0x00412a90 lvars `pTargetPos`: `struct gbVec3D` → `float`（lvars_source 补证据）。生成源恢复 `float pTargetPos; pTargetPos=0.0f; ... pTargetPos=v7; ... SetMoveTarget((float *)(&pTargetPos), nMode)`，无 `memset(&pTargetPos,...)`/`*(float *)&pTargetPos`。
 - 新增 `tests/test_597_struct0.py`（7 passed）：OpenSceneFile cast 不被改写、RoleSystem 标量赋值原样、STRUCT0 零初始化形状原样、FLOATPTR/PTRADD/PTRTRIPLE 保留、env kill switch；连同 `tests/test_641_cleanup.py` 14 passed。
 - 隔离 loss-597 full loop（`pipeline/_logs/loss_597_loop1.log`）：apply 68.6s / export 320.9s / codegen 655.9s（既有恒红 compile_regression，TOLERATED）/ probe 470.6s / match 102.8s；**S2 249/249 · errors 0 · L1 644 · link buckets 0**。证据台账 ev_0479（A/resolved）。
+
+## 2026-12-21 stage5 #531 class_value fail-closed 与 CEffModel 构造恢复（ev_0480）
+
+- `pipeline/gen/stages/stage5_fixup.py`：`_fix_c2440_batch531` 的 class_value 仅当目标类在已生成头中 total size=4 且 RHS 是函数内显式声明的指针/4 字节标量时转换为 `*(Cls *)(&var)`；新增 `_batch531_class_sizes()`（缺头/异常返回空，fail-closed）、`_batch531_local_4byte_vars()`（数组/函数/类对象/未知/全局不进入集合）。删除 BinkClose cast、`(int * *)` 去星（确认输入输出 0）与通用 `return p->Cls::Cls()` 丢弃构造分支；DWORD 数组/槽/union 分支保留。
+- `CEffModel::AllocEffect` 0x4cfd00：原函数分配 0x68 后尾跳 ctor 0x4cfc70，旧通用分支丢构造。改由 P-A16 输出 `return new ((void *)v1) CEffModel();`（stage5_fixup.py:3695），生成源 `pal3/src/Effect/CEffModel.cpp:111`，二进制/重定位核对为合法 L1。旧审计“decomp/src 0 命中”是 stage3 之前形态，stage5 输入实际存在 1 例。
+- 生成源 class_value 仅 5 处（SoundContext.cpp:39/42/46、UIBigMap.cpp:570/719），35 处误伤恢复 `(LPARAM)Buffer`/`(LPARAM)aRole_*` 等原 cast；无 `*(...*)(&Buffer/aRole_*)`。
+- 测试：`tests/test_c2440_batch531.py` 更新/新增 19 项；定向 pytest 45 passed。隔离 loop1（`pipeline/_logs/loss_531_loop1.log`）：S2 249/249、errors 0、L1 644→645（+1 为 CEffModel::AllocEffect 合法匹配，无其它 L1 丢失）、match matched 3692/4179、link buckets 0；`--expect-l1 644` 仅因 L1 改善精确断言失败，不回退。证据 ev_0480（A/resolved）。

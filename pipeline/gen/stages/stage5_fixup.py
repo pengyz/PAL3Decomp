@@ -3663,9 +3663,11 @@ def _run_inner(code, ctx):
 
     # P-A16 (2026-11-10) 单点歼灭批次——13 个 1 错单元(影响面排序)
     # ①CEffModel: placement ctor return 变体(P-A13 return 形态)
-    code = code.replace(
-        'return v0->CEffModel::CEffModel();',
-        'return new ((void *)v0) CEffModel();')
+    # v1 也覆盖（CEffModel.cpp:111 唯一 active 形态；二进制 0x4cfd00 尾跳构造
+    # 0x4cfc70），保留构造调用，不再由 batch531 丢弃构造。
+    code = re.sub(
+        r'return\s+([A-Za-z_]\w*)->CEffModel::CEffModel\(\);',
+        r'return new ((void *)\1) CEffModel();', code)
     # ②NavFaceLayer: thunk jmp 0x452570(5B) 的 Hex-Rays 虚方法调用错归属
     #   汇编: e9 0b000000 jmp 0x452570 = 尾跳到 0x452570(下一函数)
     #   修复: 删非法非静态调用(thunk 的 eax 链传递返回值)
@@ -5445,13 +5447,154 @@ def _fix_c2059_noarg_call(code):
     return _re455.sub(r'\(\(void\)\(\)\)', '()', code)
 
 
-def _fix_c2440_batch531(code):
+_BATCH531_CLASS_SIZES = None
+
+
+def _batch531_class_sizes():
+    """已生成头中 class/struct 名 → 大小（取 `// total size: 0xN` 注释）。
+
+    仅用于 #531 class_value 的 fail-closed 判据：目标类型必须是头文件里真实
+    定义的 class/struct，且尺寸在证据上为 4 字节。缺失/未知类型不转换。
+    """
+    global _BATCH531_CLASS_SIZES
+    if _BATCH531_CLASS_SIZES is not None:
+        return _BATCH531_CLASS_SIZES
+    sizes = {}
+    try:
+        import pathlib
+        root = pathlib.Path(__file__).resolve().parents[3]
+        for h in sorted(root.glob('pal3/src/**/*.h')):
+            try:
+                txt = h.read_text(encoding='utf-8', errors='replace')
+            except OSError:
+                continue
+            starts = list(re.finditer(
+                r'\b(?:class|struct)\s+([A-Za-z_]\w*)\b[^{;]*\{', txt))
+            for i, m in enumerate(starts):
+                end = starts[i + 1].start() if i + 1 < len(starts) else len(txt)
+                mm = re.search(r'//\s*total size:\s*0x([0-9A-Fa-f]+)',
+                               txt[m.end():end])
+                if mm:
+                    sizes.setdefault(m.group(1), int(mm.group(1), 16))
+    except Exception:
+        sizes = {}
+    _BATCH531_CLASS_SIZES = sizes
+    return sizes
+
+
+_BATCH531_4BYTE_SCALARS = frozenset({
+    'int', 'unsigned int', 'long', 'unsigned long', 'unsigned', '__int32', 'uint',
+    '_DWORD', 'DWORD', 'LONG', 'ULONG',
+})
+
+
+def _batch531_is_4byte_scalar_type(ty):
+    t = re.sub(r'\b(?:const|volatile|signed|register)\b', ' ', ty)
+    t = re.sub(r'\s+', ' ', t).strip()
+    return t in _BATCH531_4BYTE_SCALARS
+
+
+def _batch531_local_4byte_vars(code):
+    """返回本函数内已证明为 4 字节局部变量/参数的名字集合。
+
+    只接受显式声明的指针或 4 字节标量；数组、函数/函数指针、类对象、未知/
+    全局/成员名字一律不进入集合（调用方据此 fail-closed 保留原 cast）。
+    """
+    vars4 = set()
+    bad = set()
+    first_brace = code.find('{')
+    header = code[:first_brace] if first_brace >= 0 else code
+    end = header.rfind(')')
+    if end >= 0:
+        depth = 0
+        start = -1
+        for i in range(end, -1, -1):
+            ch = header[i]
+            if ch == ')':
+                depth += 1
+            elif ch == '(':
+                depth -= 1
+                if depth == 0:
+                    start = i
+                    break
+        if start >= 0:
+            params = header[start + 1:end]
+            args, buf, pdepth = [], [], 0
+            for ch in params:
+                if ch in '([<':
+                    pdepth += 1
+                elif ch in ')]>':
+                    pdepth -= 1
+                if ch == ',' and pdepth == 0:
+                    args.append(''.join(buf))
+                    buf = []
+                else:
+                    buf.append(ch)
+            if buf:
+                args.append(''.join(buf))
+            for a in args:
+                p = a.split('//')[0].strip()
+                if not p or p == '...' or p == 'void':
+                    continue
+                if '=' in p:
+                    p = p.split('=', 1)[0].strip()
+                if p.endswith(']'):
+                    continue
+                m = re.search(r'([A-Za-z_]\w*)\s*$', p)
+                if not m:
+                    continue
+                name = m.group(1)
+                ty = p[:m.start()].strip()
+                if '[' in ty or '(' in ty or ')' in ty:
+                    continue
+                if '*' in ty or _batch531_is_4byte_scalar_type(ty):
+                    vars4.add(name)
+                else:
+                    bad.add(name)
+    if first_brace >= 0:
+        for raw in code[first_brace + 1:].split('\n'):
+            ln = raw.split('//')[0].strip()
+            if not ln or not ln.endswith(';') or ln.startswith('#'):
+                continue
+            ma = re.match(
+                r'^(?:const\s+|volatile\s+|static\s+)?[A-Za-z_][\w \*:<>]*\s([A-Za-z_]\w*)\s*\[',
+                ln)
+            if ma:
+                bad.add(ma.group(1))
+                continue
+            if '=' in ln or '(' in ln:
+                continue
+            m = re.match(
+                r'^(?P<ty>[A-Za-z_][\w \*:<>]*?)\s*(?P<name>[A-Za-z_]\w*)\s*;$', ln)
+            if not m:
+                continue
+            ty = m.group('ty').strip()
+            name = m.group('name')
+            if not ty or name in {'return', 'break', 'continue', 'goto', 'case', 'default'}:
+                continue
+            if re.match(r'^(?:if|else|for|while|switch|do|return|typedef|using)\b', ty):
+                continue
+            if '*' in ty or _batch531_is_4byte_scalar_type(ty):
+                vars4.add(name)
+            else:
+                bad.add(name)
+    return vars4 - bad
+
+
+def _fix_c2440_batch531(code, class_sizes=None):
     """[531] C2440/C2660 两族第一批：窄规则，只碰证据给过的语句形态。
 
     - _DWORD arr[i] / *(_DWORD*)(...) = 指针表达式 → (unsigned long)(...)
     - _DWORD *p = &... → (unsigned long *)(&...)
-    - return p->Cls::Cls(); → return p;
-    - ClassValue = (Cls)ptrVar（Cls 非内建、大写开头）→ *(Cls *)(&ptrVar)
+    - ClassValue = (Cls)var（Cls 为头文件定义的 4 字节 class/struct，且 var 是
+      本函数已声明的 4 字节局部指针/标量）→ *(Cls *)(&var)
+      fail-closed：数组（char Buffer[]）、全局/成员/函数/未知声明、非 4 字节
+      目标或源变量一律保留原 cast（不再靠首字母大写猜类型）。
+    - (int)this->m_pCurrentTask 的 union 位面分支保持不变。
+    已删除三个死分支中的两个 0 输入分支：BinkClose cast（输出括号不合法）、
+    (int * *) 去星。通用 return p->Cls::Cls() 丢弃构造分支删除；唯一 active
+    形态 CEffModel.cpp:111 由 P-A16 改为 placement new（0x4cfd00 尾跳构造
+    0x4cfc70，保留构造语义）。
     开关：PAL3_DISABLE_531_BATCH=1
     """
     import os as _os531
@@ -5459,6 +5602,9 @@ def _fix_c2440_batch531(code):
         return code
     builtin = {'int','unsigned','long','short','char','float','double','void',
                '_DWORD','_BYTE','_WORD','DWORD','BYTE','WORD','BOOL','bool'}
+    if class_sizes is None:
+        class_sizes = _batch531_class_sizes()
+    local4 = _batch531_local_4byte_vars(code)
     pv = set(m.group(1) for m in re.finditer(
         r'(?m)^\s*(?:const\s+)?[A-Za-z_]\w*(?:::[\w<>]+)?\s*\*+\s*([A-Za-z_]\w*)\s*(?:;|=|,|\))', code))
     arrs = set(m.group(1) for m in re.finditer(
@@ -5485,25 +5631,15 @@ def _fix_c2440_batch531(code):
         if m and m.group(2) in dword_ptrs and 'unsigned long *' not in m.group(3):
             body = '%s%s = (unsigned long *)(%s)%s' % (
                 m.group(1) or '', m.group(2), m.group(3), m.group(4) or '')
-        m = re.match(r'^return\s+([A-Za-z_]\w*)->([A-Za-z_]\w*)::\2\(\);$', body)
-        if m:
-            body = 'return %s;' % m.group(1)
         m = re.match(r'^(.+?=\s*)\((\w+)\)\s*([A-Za-z_]\w*)\s*;$', body)
-        if m and m.group(2) not in builtin and m.group(2)[:1].isupper() \
-                and re.fullmatch(r'[A-Za-z_]\w*', m.group(3)) and m.group(3) != 'this':
+        if m and m.group(2) not in builtin \
+                and class_sizes.get(m.group(2)) == 4 \
+                and m.group(3) != 'this' and m.group(3) in local4:
             body = '%s*(%s *)(&%s);' % (m.group(1), m.group(2), m.group(3))
-        # [539] void-call cast: (T)(unsigned long)(BinkClose(...)) -> (T)(BinkClose(...))
-        m = re.match(r'^(.+?)\(unsigned long\)\((BinkClose)\((.*)\)\);$', body)
-        if m:
-            body = '%s((%s(%s));' % (m.group(1), m.group(2), m.group(3))
         # [539] union member cast: (int)this->m_pCurrentTask -> *(int *)&this->...
         m = re.match(r'^(.+?)\(int\)(this->(\w+));$', body)
         if m and 'm_pCurrentTask' == m.group(3):
             body = '%s*(int *)&%s;' % (m.group(1), m.group(2))
-        # [539] int** -> int* one-star drop
-        m = re.match(r'^(\s*)(\w+)\s*=\s*\(int \* \*\)(\w+);$', body)
-        if m:
-            body = '%s%s = (int *)(%s);' % (m.group(1), m.group(2), m.group(3))
         out.append(ind + body)
     return '\n'.join(out)
 
