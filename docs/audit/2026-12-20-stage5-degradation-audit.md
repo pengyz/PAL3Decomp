@@ -468,3 +468,14 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 - 仍在的 fail-open 规则：`_fix_zero_param_calls`（stage5_fixup.py:511/:537，按系统头零参名把 `Name(args);` 改为 `Name();`，不查游戏同名/副作用）；`emit_cpp._is_noarg_stub`/`strip_noarg_stub_this_args`（emit_cpp.py:302-328，未注解 compiler_init_/todo_ 名合成 void(void) 并剥首实参）；`_strip_nullsub_calls`（emit_cpp.py:68-132，按名字剥成员 nullsub）；`nullsub_` 残留声明仍变参（emit_cpp.py:576-577，链接期 fail-closed）。当前生成树无 nullsub 调用点，4 个 compiler_init 调用都有显式注解。
 - 测试缺口：`tests/test_explicit_this_call.py:30` 导入已删除 `_fix_explicit_this_calls`（pytest 收集失败）；`tests/test_crt_sub_unskip.py:38-49` 过时（skip_functions.json 已不存在）；缺 zero-param 同名/副作用负形、noarg stub 直接单测和生成树旧 varargs 形态扫描门禁。建议仅在隔离 worktree 逐条收紧并验证，不批量改。
 
+## 53. 2026-12-22 UICaption::Destroy 返回类型收口（ev_0509）
+- 0x0043AB00 二进制 `push esi; mov esi,ecx; lea ecx,[esi+0x74]; call 0x445f20; mov ecx,esi; call 0x445c10; pop esi; ret`；末次调用 0x445c10（UIWnd::HideAll，void）后无 EAX 写、普通 ret、thiscall/无参；唯一直接调用 0x43a83b（0x43a810 析构体内）后 0x43a840 不读 EAX；vtable slot3 0x56ac7c/0x56ac9c/0x56b024 均指向 0x43ab00，基类 UIWnd slot3=0x445c10 HideAll(void)。
+- 改 `UICaption.json` 0x0043ab00 `sig_model.return` int→void + sig_note；不改名/归属/参数/vtable。隔离 loop `pipeline/_logs/caption_loop.log`：apply71.1/export325.6/codegen676.8/probe492.8/match116.3s；S2 249/249·errors0·L1 647·link0；loop EXIT=1 仅因 expect-l1 646 vs 647（+1 改善）。生成 `pal3/src/Misc/UICaption.cpp:100 void UICaption::Destroy()`，头 `:22 virtual void Destroy(); // 0x0043ab00`。独立复核 `review-caption-void` PASS；修正 ev_0506 冲突为 ev_0509（CHANGE_LOG/提交信息），rebase 到 `b346cc7dd` 解决 CHANGE_LOG 冲突。主库 cherry-pick `a70fc9fbe`，证据提交 `01d17a9ed`。
+
+## 54. 2026-12-22 CEffectSystem::nullsub 返回类型收口（ev_0510）
+- 0x004C5E70 仅 3 字节 `c2 08 00`（`ret 8`），无 EAX 写；无直接调用者；vtable 0x56f824 与 0x56f844 的 slot4 均挂 0x004C5E70。原 int 返回生成未初始化 `result`。
+- 改 `CEffectSystem.json` 0x004c5e70 `sig_model.return` int→void + sig_note；保留 int,int 参数/名/归属/vtable。旧 sig_note 的「mangle 硬真值 int(int,int,int)」是 apply 按旧 sig_model 回写生成（raw IDB 无原始修饰名），并非独立证据；已改为说明该循环证据被 ret 8 推翻，并补两张 vtable。隔离 loop `/home/peng/workspace/nullsub_loop.log`：apply76.4/export340.4/codegen726.7/probe494.3/match107.8s；S2 249/249·errors0·L1 647·link0；EXIT=1 仅因 expect-l1 646 vs 647。生成 `pal3/src/Effect/CEffectSystem.cpp:342 void CEffectSystem::nullsub(int a2,int a3)`，头 `:41 virtual void nullsub(int,int)`。独立复核 `review-nullsub-void` PASS；主库 cherry-pick `fe1de1ffc`，证据提交 `9754fa176`。
+
+## 55. 2026-12-22 主库权威 loop：SetTexture + UICaption + nullsub 合并后
+- 主库 `9754fa176` + 文档基线更新后运行 `PYENV_VERSION=3.10.14 PROBE_WORKERS=1 PROBE_TIMEOUT=180 python3 pipeline/cli.py loop --expect-s2 249/249 --expect-errors 0 --expect-l1 648`，日志 `/home/peng/workspace/main_loop_after_caption_nullsub.log` EXIT0：apply72.9/export348.1/codegen692.2/probe564.9/match111.3s；S2 249/249·errors0·L1 648·link0（matched 3693/4182）。
+
