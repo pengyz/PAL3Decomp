@@ -327,12 +327,27 @@ _undeclared_off_globals = set()
 _SDK_DECLARED_FUNCS = frozenset(('DirectInput8Create', 'LocalFree'))
 
 
+_ATEXIT_HANDLER_RE = re.compile(r'\batexit\s*\(\s*(?:::\s*)?([A-Za-z_]\w*)\s*\)')
+
+
+def _collect_atexit_handlers(code):
+    """Return global function names passed to atexit (bare or `::`-qualified).
+
+    This feeds forward-declaration sizing only; it never rewrites calls.
+    Member-qualified forms such as ``atexit(Cls::Method)`` are intentionally not
+    matched: only a leading global ``::`` is equivalent to a bare handler.
+    """
+    return set(_ATEXIT_HANDLER_RE.findall(code))
+
+
 def generate_forward_decls(all_code):
     """Generate minimal forward declarations: only what this file actually references."""
     lines = []
     subs = collect_sub_refs(all_code)
-    # Detect functions passed to atexit (need void __cdecl(void) signature)
-    atexit_funcs = set(re.findall(r'atexit\(\s*(\w+)\s*\)', all_code))
+    # Detect global functions passed to atexit (need void __cdecl(void) signature).
+    # `atexit(::Func)` is the same global handler as `atexit(Func)`; only names
+    # are collected here, no call/body rewriting happens.
+    atexit_funcs = _collect_atexit_handlers(all_code)
 
     # free_functions.h is included when free_func_sigs is non-empty,
     # so skip per-file forward declarations for functions already declared there.
