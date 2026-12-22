@@ -9113,11 +9113,15 @@
     "subject": "PalScriptMgr::AddScript (0x004322A0) naming/void return",
     "claim": "0x004322A0 body appends nVal to m_scriptMain via PtrArray::SetAt(size,nVal); no bool return; only caller NotifyEvent ignores return; current IfAnyScriptRunning name/source pdb_ret is wrong (PDB resolves 0x4A016C)",
     "evidence_refs": [
-      "0x004322A0-0x004322B3;0x00432770;asm/pal3/decomp/PalScriptMgr_IfAnyScriptRunningbool_004322a0.json"
+      "0x004322A0-0x004322B3;0x00432770;asm/pal3/decomp/PalScriptMgr_IfAnyScriptRunningint_004322a0.json (decomp 文件名以当前生成树为准; 原 bool 文件名为不存在)"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-23",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "Body semantic verified: 0x004322A0 20B appends nVal to m_scriptMain via 0x432770 PtrArray::SetAt(m_nSize,nVal); no bool return; only caller 0x434C5E ignores EAX; no vtable/4byte. Renamed IfAnyScriptRunning->AddScript (old name/PDB 0x4A016C misattached); review-next-void3 PASS; worktree loop addscript_loop.log EXIT0 L1-neutral 659; generated PalScriptMgr.h:331 void AddScript(int)/cpp:3193; main cherry-pick 24e7de788; main loop main_loop_after_addscript.log EXIT0 L1 659."
+    }
   }
 ]
