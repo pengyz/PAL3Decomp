@@ -89,7 +89,7 @@
    "name": "SetPause",
    "evidence_level": "unverified",
    "sig_model": {
-    "return": "double",
+    "return": "void",
     "cc": "thiscall",
     "params": [
      {
@@ -100,7 +100,7 @@
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetPause): int(double,char); 原注解无"
+   "sig_note": "2026-12-23 A: 0x004db910–0x004db91c 共 13B 8a442404 88 81c5010000 c20400 = mov al,[esp+4]; mov [ecx+0x1c5],al; ret 4；无返回值写（EAX 仅为参数装入副作用、非返回值语义）；当前 double 生成 23B（sub esp,8/fld 等，baseline partial 30.8%、size 13）；13 个直接调用点二进制上均不消费 EAX/ST0，生成源 CCBSystem.cpp:693 的 result= 赋值系 SetPause=double 的 Hex-Rays 产物，改 void 后 apply/export 应重生成去掉赋值，无 C2440；ResetConfig 自身仍 double 但二进制尾 mov al,1 的未初始化 result 属独立待查项，不本轮改。全 .text/.rdata/.data 无 4-byte 绝对引用、无 vtable slot；PDB ?SetPause@CCBAttackSequen@@QAEX_N@Z void 仅 PAL3A 参考；ev_0529（A/open，已登记）。"
   },
   "0x004db5c0": {
    "name": "ResetTimers",
