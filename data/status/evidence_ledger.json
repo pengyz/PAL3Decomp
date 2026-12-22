@@ -8824,5 +8824,25 @@
       "verdict": "resolved",
       "note": "Reviewed PASS in worktree pal3_wt_uiscene by review-next-void 2026-12-22; A-level binary evidence; no loop run yet; ev_0514"
     }
+  },
+  {
+    "id": "ev_0515",
+    "subject": "_is_noarg_stub / strip_noarg_stub_this_args retirement",
+    "claim": "emit_cpp no longer synthesizes no-arg void declarations or strips the first this argument by symbol name for unannotated compiler_init_/compiler_global_init_*/_?todo_ symbols; rule is retired fail-closed (0 current unannotated triggers; 4 annotated compiler_init remain via store.free_func_sigs); generated tree identical.",
+    "evidence_refs": [
+      "pipeline/gen/stages/emit_cpp.py:240-262",
+      "tests/test_noarg_stub_retired.py",
+      "commit c5010d04b",
+      "/home/peng/workspace/noarg_stub_loop.log (EXIT0 S2 249/249 errors0 L1 648 link0)",
+      "review-noarg-stub-retire PASS (m34392)"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "independent review PASS; generated tree identical to main (1012 files); zero unannotated triggers; commit c5010d04b"
+    }
   }
 ]
