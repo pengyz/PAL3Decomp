@@ -15,7 +15,7 @@
    "evidence_level": "B"
   },
   "0x43c": {
-      "name_note": "`ace` 是英文 face 词尾，非地址后缀；成员地址 VA 0x43c，仅补依据不改名。",
+   "name_note": "`ace` 是英文 face 词尾，非地址后缀；成员地址 VA 0x43c，仅补依据不改名。",
    "evidence_level": "unverified",
    "name": "m_face",
    "source": "PAL3patch_verified",
@@ -367,9 +367,10 @@
     "cc": "thiscall",
     "params": [],
     "pending": false,
-    "return": "int",
+    "return": "void",
     "varargs": false
-   }
+   },
+   "sig_note": "2026-12-22 A: 0x535630 null path (0x53563b je 0x53564d) returns without setting EAX; non-null path (0x535641 call [eax]) leaves EAX as callee result but sole caller 0x535053 ignores it then frees object; sig_model return int->void. Ownership UISceneFrm remains unverified (0xC94 cluster audit §46); no ownership change."
   },
   "0x00535650": {
    "evidence_level": "unverified",
