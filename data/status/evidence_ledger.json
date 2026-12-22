@@ -8639,5 +8639,22 @@
       "verdict": "resolved",
       "note": "review-showrelease independent review PASS 2026-12-22; isolated loop /home/peng/workspace/fadeout_loop.log; generated pal3/src/Misc/PalScriptFadeOutTimer.cpp:8"
     }
+  },
+  {
+    "id": "ev_0505",
+    "subject": "0x00438640 PalScriptFadeInTimer::UpdateFadeIn return type",
+    "claim": "0x438640 has no return-value EAX write after its final calls; both return paths call 0x41aea0 then ret 4 (0x43866c/0x438671 and 0x438695/0x43869a); returns void.",
+    "evidence_refs": [
+      "objdump 0x438640-0x43869d",
+      "/home/peng/workspace/fadein_loop.log EXIT0 S2 249/249 errors 0 L1 646 link 0; generated void body"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "Generated pal3/src/Misc/PalScriptFadeInTimer.cpp:14 void PalScriptFadeInTimer::UpdateFadeIn(float); header :17 matches; only vtable slot2 0x438640 references it."
+    }
   }
 ]
