@@ -245,12 +245,13 @@
    "ordinal": 3,
    "evidence_level": "unverified",
    "sig_model": {
-    "return": "int",
+    "return": "void",
     "cc": "thiscall",
     "params": [],
     "varargs": false,
     "pending": false
-   }
+   },
+   "sig_note": "2026-12-22 A: 0x451320 body ends at 0x45134c call 0x445c10 (HideAll) then 0x451351 pop esi / 0x451352 ret with no return-value EAX write after the final call; sole direct caller RoleAtt.cpp:37 (dtor) ignores return; original int return produced uninitialized result."
   },
   "0x005310c0": {
    "name": "UpdateTimedBuff",

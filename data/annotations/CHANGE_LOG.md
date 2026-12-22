@@ -6590,3 +6590,9 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - 二进制：0x535630 空路径 `0x53563b je 0x53564d` 直接 ret 不写 EAX；非空路径 `call [eax]`（slot0）后清 `[esi+0xc90]`，EAX 仅为被调值；普通 ret、ECX(this) ⇒ thiscall/params=[]；唯一调用 0x535053 调用后忽略 EAX 并释放对象；原 int 返回产生未初始化 `result`。
 - 修复：仅 `sig_model.return` int→void，`sig_note` 说明；归属 UISceneFrm 仍未验证（0xC94 cluster audit §46），不改归属。
 - 验证：隔离 loop `/home/peng/workspace/showrelease_loop2.log` EXIT0（apply63.8/export308.2/codegen552.7/probe191.8/match110.4s）：S2 249/249·errors0·L1 646·link0；生成 `UISceneFrm.cpp:1140 void UISceneFrm::ShowAndRelease()` 无 result。证据 ev_0501（A/resolved）。
+
+## 2026-12-22 0x451320 RoleAtt::Destroy 返回类型 void（ev_0503）
+
+- 二进制：0x451320 末段 `0x45134c call 0x445c10`（HideAll）后 `0x451351 pop esi / 0x451352 ret`，无 EAX 写入；唯一调用 RoleAtt.cpp:37（dtor）忽略返回值；原 int 返回生成 `result` 未初始化。
+- 修复：仅 RoleAtt.json 0x00451320 `sig_model.return` int→void；不改归属/名/参数。
+- 验证：隔离 loop `/home/peng/workspace/destroy_loop.log` EXIT0（apply72.6/export332.5/codegen586.3/probe173.4/match104.8s）：S2 249/249·errors0·L1 646·link0；生成 `pal3/src/Misc/RoleAtt.cpp:59 void RoleAtt::Destroy()` 无 result。证据 ev_0503（A/resolved）。
