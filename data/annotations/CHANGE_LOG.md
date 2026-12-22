@@ -6576,3 +6576,5 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - `_fix_568_enum_incr` 前置/后置枚举自增改写显式加外层括号（`(v = (T)(v + 1))`），避免在表达式参数中优先级错误（gbBinkVideo.cpp:1639/1649 实际触发）。
 - `_fix_568_ptr_store_to_char`（仍由 PAL3_ENABLE_568_PTRSTORE 门控默认关闭）修正替换串括号：`*((char **){lp}{var}{tail}) = rhs;`，原先缺左括号/错位 `{var}{tail}`。
 - `tests/test_568_rules.py` 6 passed（新增 expression 形与打开 env 的 ptr-store 测试）；隔离 full loop：S2 249/249·errors0·L1 646·link0。证据 ev_0501（B/resolved）。
+
+- 主库验证补充：`2f11e84c1` 后权威 loop `/home/peng/workspace/main_loop_after_fix568.log` EXIT0，S2 249/249、errors 0、L1 646、link0；readability/completeness PASS（ev_0501）。

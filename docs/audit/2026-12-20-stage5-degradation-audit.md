@@ -424,3 +424,9 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 
 - 主库 cherry-pick `0dab9aae1`→`249fcdeab`（fastcall）与 `1b767c690`→`c06218502`（617），仅 CHANGE_LOG 合并冲突保留双条目；主库权威 loop `/home/peng/workspace/main_loop_after_fastcall_617.log` EXIT0：apply 71.9 / export 319.9 / codegen 658.8 / probe 525.0 / match 118.8s；S2 249/249 · errors 0 · L1 646 · link buckets 0。
 - 定向 tests 26 passed；readability `--check` 显示 pointer_casts 64172→64174 (+2)、scalar_casts 34928→34921 (-7)，其余 flat，按显式归因 `--accept-regression` 更新基线；completeness PASS，结构/语义计数不变（仅 digest 刷新）。
+
+## 44. #568 enum increment expression safety / latent ptr-store repair（2026-12-22；ev_0501）
+
+- `_fix_568_enum_incr` 输出补外层括号（`(i = (ECPKMode)(i + 1))`），避免作为表达式实参时优先级错误；实际生成 `pal3/src/Misc/gbBinkVideo.cpp:1639/1649` 改变。
+- `_fix_568_ptr_store_to_char`（仍由 `PAL3_ENABLE_568_PTRSTORE` 门控默认关闭）修正替换串为 `*((char **)(var - N)) = rhs;`（原缺左括号/错位）。
+- 验证：`tests/test_568_rules.py` 6 passed；分支 `b2a4ac02a` → 主库 cherry-pick `2f11e84c1`；主库权威 loop `/home/peng/workspace/main_loop_after_fix568.log` EXIT0：apply 70.8 / export 324.6 / codegen 701.6 / probe 508.7 / match 116.0s；S2 249/249 · errors 0 · L1 646 · link buckets 0；readability 计数不变 PASS，completeness PASS。证据 ev_0501（B/resolved）。
