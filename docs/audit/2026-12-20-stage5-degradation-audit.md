@@ -571,3 +571,9 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 
 ## 74. 2026-12-23 主库权威 loop 658（CCBStageEffect + stage5 atexit）
 - 主库权威 loop `/home/peng/workspace/main_loop_after_ccbstageeffect_atexit.log` EXIT0：apply65.4/export303.7/codegen615.3/probe440.0/match97.8s；S2 249/249·errors0·**L1 658**·link0（matched 3693/4182；五桶全 0）。覆盖 CCBStageEffect Create/Destroy void（ev_0528）与 stage5 atexit `::` 前向声明探测（§73）。
+
+
+## 75. 2026-12-23 CCBAttackSequen::SetPause 与 CCBAI::SetNewRole 返回类型 void（ev_0529/ev_0530；L1 659）
+- **SetPause 0x004DB910**：13B `8a442404 88 81c5010000 c20400` = `mov al,[esp+4]; mov [ecx+0x1c5],al; ret 4`；EAX 仅参数装入副作用、无返回值语义；13 个直接调用点均不消费 EAX/ST0（0x4DB8FC/0x4DC46A/0x4DC535/0x4DF32B/0x4F7E42/0x500F92/0x512E94/0x513B06/0x513B37/0x513E4D/0x514268/0x5145A1/0x5145D5）；无 jmp/4byte/vtable。`CCBAttackSequen.json:92` return double→void + `:103` A 级 sig_note；`CCBAttackSequen.h:28 void SetPause(char bPause)`、`.cpp:126-129` 赋值体；`CCBSystem.cpp` 旧 `result=(double)(unsigned long)(SetPause(0))` 随 apply/export 变为 687 行纯语句调用（ResetConfig 自身 double 未初始化保留，未导致 C2440/S2 红）；review-next-void3 PASS；worktree loop `setpause_loop.log` EXIT0 L1 658→659；主库 commit `e06c7745f`，证据 **ev_0529（A/resolved）**。
+- **SetNewRole 0x004D9380**：67B，无 call、含 3 个循环条件 jne（0x4D939B/0x4D939E/0x4D93C0）；第一段 11×10=110 次写 100，第二段 10×2=20 次；`pop esi` 在第二循环前（0x4D93AB）；EAX 残留 `this+0xE50` 循环指针、无返回值语义；唯一直接调用 0x4D70EF（CCBAI::Init）不消费；无 4byte/vtable；PDB `QAEXXZ` void 仅参考；`CCBAI.json:426` return int*→void + `:432` sig_note；`CCBAI.h:56 void SetNewRole()`、`.cpp:1334` 无 result/return（循环指针改名 m_FriendDemand）；仍 partial 94.0%、n_diff=4 为 ESI/EDI 寄存器分配；review-531-hardening PASS（要求措辞修正已落）；worktree loop `setnewrole_loop.log` EXIT0 **L1-neutral 658**；主库 commit `ddc1db069`，证据 **ev_0530（A/resolved）**。
+- 主库权威 loop `/home/peng/workspace/main_loop_after_setpause_setnewrole.log` EXIT0：apply64.0/export294.8/codegen546.2/probe172.6/match97.0s；S2 249/249·errors0·**L1 659**·link0（matched 3693/4182；五桶全 0）。

@@ -9084,9 +9084,13 @@
       "review-next-void3 2026-12-23 survey；CCBAttackSequen.json:88; 0x4DB910 bytes; 13 callers; CCBSystem.cpp:693 consumer"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-23",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "SetPause 0x4DB910 void: review-next-void3 PASS; worktree loop setpause_loop.log EXIT0 L1 658->659; main loop main_loop_after_setpause_setnewrole.log L1 659; commit e06c7745f/106c31041"
+    }
   },
   {
     "id": "ev_0530",
@@ -9094,6 +9098,22 @@
     "claim": "0x004D9380 SetNewRole()：原 67B（push esi; mov esi,0x630...; 两重循环写100; ret），EAX 仅为循环内指针临时值，无返回语义；注解当前 return=int*；PDB ?SetNewRole@CCBAI@@QAEXXZ 为 void（仅参考）；唯一直接调用 0x4D70EF 位于 CCBAI::Init，语句调用不消费；无 4byte 引用/vtable；当前生成 n_diff=4 因 ESI/EDI 寄存器差异，改 void 预计 L1-neutral（不修正寄存器分配）。",
     "evidence_refs": [
       "review-next-void3 2026-12-23 survey；CCBAI.json:422; 0x004D9380 bytes; caller 0x4D70EF"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-23",
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "CCBAI::SetNewRole 0x4D9380 void: review-531-hardening PASS; worktree loop setnewrole_loop.log EXIT0 L1-neutral 658; main loop L1 659; commit ddc1db069/cd07cc12f"
+    }
+  },
+  {
+    "id": "ev_0531",
+    "subject": "PalScriptMgr::AddScript (0x004322A0) naming/void return",
+    "claim": "0x004322A0 body appends nVal to m_scriptMain via PtrArray::SetAt(size,nVal); no bool return; only caller NotifyEvent ignores return; current IfAnyScriptRunning name/source pdb_ret is wrong (PDB resolves 0x4A016C)",
+    "evidence_refs": [
+      "0x004322A0-0x004322B3;0x00432770;asm/pal3/decomp/PalScriptMgr_IfAnyScriptRunningbool_004322a0.json"
     ],
     "authority": "A",
     "status": "open",
