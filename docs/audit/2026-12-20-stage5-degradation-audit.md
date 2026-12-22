@@ -490,3 +490,9 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 - 当前生成树扫描命中 **0**（主库与 round8-zero-param 工作树各 1011 个源文件）；退役为 no-op（保留函数名供调用点，删除 `_zero_param_names`），3 个旧测试合并为 `test_zero_param_rule_retired`。残留输入改为编译期 C2660 显式失败，fail-closed。
 - 隔离 loop `/home/peng/workspace/zero_param_loop.log` EXIT0：apply66.7/export298.3/codegen620.5/probe438.0/match102.6s；S2 249/249·errors0·L1 648·link0；生成 C++ 与主库逐字节一致（仅 `_manifest.json` 差异）。独立复核 `review-zero-param-retire` PASS。主库 cherry-pick `afb12bcef`，权威 loop `/home/peng/workspace/main_loop_after_zero_param.log` EXIT0：apply66.7/export297.3/codegen636.3/probe485.6/match109.5s；S2 249/249·errors0·L1 648·link0。证据 ev_0512（B/resolved）。
 
+## 58. 2026-12-22 收窄 nullsub 调用剥除规则并恢复真实成员调用（ev_0513）
+- §52 的 fail-open 项：`emit_cpp._strip_nullsub_calls` 原本用可选接收者 + `nullsub(?:_\d+)?` 匹配，会把真实成员 `CEffGroupNode::nullsub` / `CEffectSystem::nullsub` 调用当 stub 剥掉，留下实参求值后的死表达式。
+- 修复（`pipeline/gen/stages/emit_cpp.py`）：`_NULLSUB_CALL_RE` 收窄为仅无限定、带数字后缀的 `nullsub_\d+`（前后禁止 `.`/`->`/`::`）；`_ATEXIT_NULLSUB_RE` 仅匹配 `atexit(nullsub_\d+)`；`_strip_nullsub_calls` 拒绝成员/作用域限定调用并删除 `_rewind_receiver`；保留声明/定义判断与实参求值。`tests/test_nullsub_strip.py` 更新为成员/限定调用保留，并补 atexit 负形测试；相关 pytest 15 passed。
+- 隔离 loop `/home/peng/workspace/nullsub_narrow_loop.log` EXIT0：apply72.8/export439.1/codegen682.3/probe471.1/match115.1s；S2 249/249·errors0·**L1 648**·link0。与主库生成树唯一语义差异为 `pal3/src/Script/PalScript.cpp:3079` 恢复 `(((CEffGroupNode *)&g_UISceneMapDlg))->CEffGroupNode::nullsub(*((_DWORD *)String + 1));`。二进制 0x00436470（Op_FavorAdd）在 `0x436482 call 0x4b7f70`，ECX=0xdbaf10、push dword arg，证明真实成员调用；旧 LaTeX 形式死表达式不是原程序语义。独立复核 `review-nullsub-narrow` PASS（正则/测试/生成物核对；非阻断建议：补空白/`::` 单测、`std::atexit(nullsub_N)` 仍被 `\batexit` 误匹配，当前树 0 命中）。主库 cherry-pick `3f8afda88`。
+- 证据 ev_0513（A/resolved，`original/PAL3.exe:0x00436470-0x00436487`、`0x004b7f70`、`pipeline/_logs/...` 与二进制日志）；主库 ledger 提交 `c4fcccaac`。
+

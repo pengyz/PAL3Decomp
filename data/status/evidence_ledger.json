@@ -8804,5 +8804,25 @@
       "verdict": "resolved",
       "note": "objdump: 436479 mov 0x4(%eax),%eax; 43647c mov $0xdbaf10,%ecx; 436481 push %eax; 436482 call 0x4b7f70. Generated pal3/src/Script/PalScript.cpp:3079 restores this call after nullsub-regex narrowing; isolated loop S2 249/249 errors0 L1 648 link0."
     }
+  },
+  {
+    "id": "ev_0514",
+    "subject": "Actor::GetDefaultDist_thunk 0x00536240 return void",
+    "claim": "0x00536240 is a 5-byte jmp to 0x00536250 (SetDefaultDist, already void); target only does fld/fadd/fstp and ret with no EAX return; sole reference is .data 0x580960 in the _initterm table (returns ignored); no vtable slot, no direct callers; annotation return int->void is safe.",
+    "evidence_refs": [
+      "original/PAL3.exe:0x00536240-0x0053625f",
+      "objdump 0x536240 jmp 0x536250; target fld [0x5708e4]/fadd/fstp [0x17b1298]/ret",
+      "data/annotations/structs/Actor.json:1936-1942",
+      "asm/pal3/vtables.json (no slot)",
+      "pyelftools/byte scan exact dword ref at file offset 0x180960 (VA 0x580960) only; _initterm 0x556a9a"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "Reviewed PASS in worktree pal3_wt_uiscene by review-next-void 2026-12-22; A-level binary evidence; no loop run yet; ev_0514"
+    }
   }
 ]
