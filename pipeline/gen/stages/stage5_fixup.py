@@ -5293,6 +5293,103 @@ def _fix_c2440_fnptr_member(code):
 _VOID_CALL_RETURN_CASTS = {'BinkClose': 'int (__stdcall *)(void *)'}
 
 
+def _c2440_rhs_without_comments(rhs):
+    """Return *rhs* with C/C++ comments removed (string literals preserved).
+
+    Comments must not contribute operators to the top-level arithmetic scan:
+    `obj->GetPtr() /* [ROWTABLE] */` still describes a pointer-valued RHS.
+    """
+    out = []
+    i = 0
+    quote = None
+    while i < len(rhs):
+        ch = rhs[i]
+        if quote is not None:
+            out.append(ch)
+            if ch == '\\' and i + 1 < len(rhs):
+                out.append(rhs[i + 1])
+                i += 2
+                continue
+            if ch == quote:
+                quote = None
+            i += 1
+            continue
+        if ch in ('"', "'"):
+            quote = ch
+            out.append(ch)
+            i += 1
+            continue
+        if ch == '/' and rhs.startswith('/*', i):
+            end = rhs.find('*/', i + 2)
+            i = len(rhs) if end < 0 else end + 2
+            out.append(' ')
+            continue
+        if ch == '/' and rhs.startswith('//', i):
+            out.append(' ')
+            break
+        out.append(ch)
+        i += 1
+    return ''.join(out)
+
+
+def _c2440_rhs_has_top_level_arith(rhs):
+    """True when *rhs* has a top-level binary + - * / %.
+
+    `->`, `::`, operators inside ()/[]/{} and a leading unary `*`/`-` are not
+    arithmetic evidence.  Comments are removed before scanning, otherwise the
+    `/` of `/* [ROWTABLE] */` looks like top-level division (review finding).
+    ev_0412: a scalar assigned a floating expression over a member
+    (`v5 + *(float *)&this->m_fRotationAccum`) must not be wrapped merely
+    because `->` appears somewhere in the RHS.
+    """
+    rhs = _c2440_rhs_without_comments(rhs).strip()
+    while rhs.startswith('('):
+        depth = 0
+        end = -1
+        for idx, ch in enumerate(rhs):
+            if ch == '(':
+                depth += 1
+            elif ch == ')':
+                depth -= 1
+                if depth == 0:
+                    end = idx
+                    break
+        if end != len(rhs) - 1:
+            break
+        rhs = rhs[1:-1].strip()
+    depth = 0
+    prev = ''
+    i = 0
+    while i < len(rhs):
+        ch = rhs[i]
+        if ch in '([{':
+            depth += 1
+        elif ch in ')]}':
+            depth = max(0, depth - 1)
+        elif depth == 0:
+            if ch in ('"', "'"):
+                quote = ch
+                i += 1
+                while i < len(rhs):
+                    if rhs[i] == '\\':
+                        i += 2
+                        continue
+                    if rhs[i] == quote:
+                        break
+                    i += 1
+            elif ch == ':' and i + 1 < len(rhs) and rhs[i + 1] == ':':
+                i += 1
+            elif ch == '-' and i + 1 < len(rhs) and rhs[i + 1] == '>':
+                i += 1
+            elif ch in '+-*/%':
+                if prev and (prev.isalnum() or prev in ('_', ')', ']', '"', "'")):
+                    return True
+        if not ch.isspace():
+            prev = ch
+        i += 1
+    return False
+
+
 def _fix_c2440_scalar_from_ptr(code):
     """[#441] G2b：标量（含标量数组元素）← 指针表达式 ⇒ `(标量)(unsigned long)(rhs)`。
 
@@ -5310,10 +5407,12 @@ def _fix_c2440_scalar_from_ptr(code):
         m = re.match(r'^(\s*)([A-Za-z_]\w*)(\[[^\]]*\])?\s*=\s*(.+?);(\s*)$', line)
         if m and m.group(2) in scal:
             var, idx, rhs = m.group(2), m.group(3) or '', m.group(4).strip()
-            pointerish = (rhs.startswith('&') or '->' in rhs or
+            top_arith = _c2440_rhs_has_top_level_arith(rhs)
+            pointerish = (rhs.startswith('&') or
+                          ('->' in rhs and not top_arith) or
                           (re.match(r'^[A-Za-z_]\w*$', rhs) and rhs in ptr) or
                           (re.match(r'^[A-Za-z_]\w*\s*-\s*\d+$', rhs) and rhs.split()[0] in ptr) or
-                          re.search(r'\(\s*\*', rhs))
+                          (re.search(r'\(\s*\*', rhs) and not top_arith))
             if pointerish and not rhs.startswith('(' + scal[var] + ')'):
                 call = re.match(r'([A-Za-z_]\w*)\((.*)\)$', rhs)
                 if call and call.group(1) in _VOID_CALL_RETURN_CASTS:

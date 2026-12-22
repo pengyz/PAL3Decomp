@@ -73,3 +73,94 @@ def test_pmf_local_g2a_value_keeps_value():
     assert '*(void **)&nEffLinker = (void *)(unsigned long)(*(unsigned long *)&(this->m_aTask[0].SubTask[2].nEffLinker));' in out
     assert '&(this->m_aTask[0].SubTask[2].nEffLinker)' in out
     assert '(void *)&(' not in out
+
+
+def test_rhs_top_level_arith_helper():
+    h = s._c2440_rhs_has_top_level_arith
+    assert h('v5 + *(float *)&this->m_fRotationAccum')
+    assert h('fDelta - *(float *)&this->m_pEM')
+    assert h('p->x * 2')
+    assert h('p - 4')
+    assert h('p->f(1) + 2')
+    assert h('(p->x + 1)')
+    assert not h('p->x')
+    assert not h('p->arr[1 + 2]')
+    assert not h('*p->x')
+    # Comments are not arithmetic, even when they contain `/`, `*` or `+`.
+    assert not h('obj->GetPtr() /* [ROWTABLE] */')
+    assert not h('p->x /* + */')
+    assert not h('p->x // comment')
+    assert h('p->x /* c */ + 1')
+    assert h('p->x + /* [ROWTABLE] */ 1')
+    # Deliberately recorded boundary: true pointer arithmetic is treated as
+    # scalar expression because the heuristic has no member type information.
+    assert h('p->next + 1')
+    assert h('(*pp) + 1')
+
+
+def test_scalar_pointer_call_with_rowtable_comment_still_wraps():
+    code = ('struct Obj { char *GetPtr(); };\n'
+            'int v;\n'
+            'void f(Obj *obj){\n'
+            '  v = obj->GetPtr() /* [ROWTABLE] */;\n'
+            '}\n')
+    out = _run(code, s._fix_c2440_scalar_from_ptr)
+    assert 'v = (int)(unsigned long)(obj->GetPtr() /* [ROWTABLE] */);' in out
+
+
+def test_scalar_pointer_member_with_rowtable_comment_still_wraps():
+    code = ('int v;\nchar *p;\nvoid f(){\n'
+            '  v = this->m_ptr /* [ROWTABLE] */;\n'
+            '}\n')
+    out = _run(code, s._fix_c2440_scalar_from_ptr)
+    assert 'v = (int)(unsigned long)(this->m_ptr /* [ROWTABLE] */);' in out
+
+
+def test_true_pointer_arithmetic_forms_are_left_unwrapped_as_known_boundary():
+    code = ('struct S { char *next; };\n'
+            'int v;\n'
+            'void f(S *p, char **pp){\n'
+            '  v = p->next + 1;\n'
+            '  v = (*pp) + 1;\n'
+            '}\n')
+    out = _run(code, s._fix_c2440_scalar_from_ptr)
+    assert 'v = p->next + 1;' in out
+    assert 'v = (*pp) + 1;' in out
+    assert '(int)(unsigned long)' not in out
+
+
+def test_scalar_from_pointer_member_arithmetic_unwrapped():
+    code = ('double v1;\nfloat v5;\nvoid f(){\n'
+            '  v1 = v5 + *(float *)&this->m_fRotationAccum;\n}\n')
+    assert _run(code, s._fix_c2440_scalar_from_ptr) == code
+    code2 = ('float v2;\nfloat fDelta;\nvoid f(){\n'
+             '  v2 = fDelta - *(float *)&this->m_pEM;\n}\n')
+    assert _run(code2, s._fix_c2440_scalar_from_ptr) == code2
+
+
+def test_scalar_from_pointer_keeps_true_pointer_forms():
+    code = ('int v;\nchar *p;\nvoid f(){\n'
+            '  v = p;\n'
+            '  v = &this->m_x;\n'
+            '  v = this->m_ptr;\n'
+            '  v = p - 4;\n'
+            '  v = (unsigned long)p;\n'
+            '  v = (int)&this->m_x;\n'
+            '  v = (void (*)(int))p;\n}\n')
+    out = _run(code, s._fix_c2440_scalar_from_ptr)
+    assert 'v = (int)(unsigned long)(p);' in out
+    assert 'v = (int)(unsigned long)(&this->m_x);' in out
+    assert 'v = (int)(unsigned long)(this->m_ptr);' in out
+    assert 'v = (int)(unsigned long)(p - 4);' in out
+    assert 'v = (unsigned long)p;' in out
+    assert 'v = (int)&this->m_x;' in out
+    assert 'v = (int)(unsigned long)((void (*)(int))p);' in out
+
+
+def test_scalar_from_pointer_env_switch():
+    code = 'int v;\nchar *p;\nvoid f(){\n  v = p;\n}\n'
+    os.environ['PAL3_DISABLE_441_BITCAST'] = '1'
+    try:
+        assert s._fix_c2440_scalar_from_ptr(code) == code
+    finally:
+        os.environ.pop('PAL3_DISABLE_441_BITCAST', None)
