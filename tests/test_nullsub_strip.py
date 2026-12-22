@@ -26,10 +26,15 @@ def test_zero_arg_stub_removed():
     assert emit_cpp._strip_nullsub_calls('nullsub_10();').strip() == '((void)0);'
 
 
-def test_member_stub_keeps_receiver_text():
-    out = emit_cpp._strip_nullsub_calls('(((CEffGroupNode *)&g))->CEffGroupNode::nullsub();')
-    assert 'nullsub' not in out
-    assert '(CEffGroupNode *)&g' in out
+def test_member_and_qualified_calls_kept():
+    for code in (
+        '(((CEffGroupNode *)&g))->CEffGroupNode::nullsub();',
+        'p->CEffectSystem::nullsub(1, 2);',
+        'p->nullsub_2(a);',
+        'p-> nullsub_2(a);',
+        'Cls::nullsub_2(a);',
+    ):
+        assert emit_cpp._strip_nullsub_calls(code) == code
 
 
 def test_env_reverts():
@@ -46,6 +51,11 @@ def test_atexit_nullsub_becomes_noop():
 
 def test_atexit_other_handler_kept():
     assert 'atexit(MyHandler)' in emit_cpp._strip_nullsub_calls('atexit(MyHandler);')
+
+
+def test_atexit_non_numeric_nullsub_kept():
+    for code in ('atexit(nullsub);', 'atexit(Cls::nullsub);'):
+        assert emit_cpp._strip_nullsub_calls(code) == code
 
 
 def test_atexit_env_reverts():

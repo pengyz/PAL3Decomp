@@ -16,35 +16,12 @@ from stages.collect import collect_functions, get_class_dir, CLASS_DIRS
 # 调用它没有语义作用；但按普通函数发射会生成 `?nullsub_N@@YAXZZ` 引用，
 # 链接期必然未解析。这里把调用整体化成「求值实参的逗号表达式」：
 # 保留实参求值（副作用），不产生任何调用符号；默认开，env 可回退。
+# 只匹配无限定、带数字后缀的 IDA 桩；成员/限定名（如
+# CEffectSystem::nullsub、CEffGroupNode::nullsub）是游戏真方法，不能按名剥除。
 _NULLSUB_CALL_RE = re.compile(
-    r'(?:\b[A-Za-z_]\w*\s*(?:->|\.|::)\s*)?\bnullsub(?:_\d+)?\s*\(')
-_ATEXIT_NULLSUB_RE = re.compile(r'\batexit\s*\(\s*(?:nullsub(?:_\d+)?)\s*\)')
+    r'(?<![A-Za-z0-9_])(?<!->)(?<!\.)(?<!::)nullsub_\d+\s*\(')
+_ATEXIT_NULLSUB_RE = re.compile(r'\batexit\s*\(\s*nullsub_\d+\s*\)')
 _NULLSUB_STRIP_ENV = 'PAL3_DISABLE_NULLSUB_STRIP'
-
-def _rewind_receiver(code, arrow_pos):
-    """从 `->` 位置向左回退到接收者表达式起点。"""
-    k = arrow_pos - 1
-    while k >= 0 and code[k] in ' \t':
-        k -= 1
-    if k < 0:
-        return arrow_pos
-    if code[k] == ')':
-        depth = 0
-        while k >= 0:
-            if code[k] == ')':
-                depth += 1
-            elif code[k] == '(':
-                depth -= 1
-                if depth == 0:
-                    return k
-            k -= 1
-        return arrow_pos
-    while k >= 0 and (code[k].isalnum() or code[k] in '_.'):
-        k -= 1
-    return k + 1
-
-
-
 
 def _split_top_level_args(text):
     """按顶层逗号切实参（括号/字符串感知）。"""
@@ -66,7 +43,7 @@ def _split_top_level_args(text):
 
 
 def _strip_nullsub_calls(code):
-    """把 nullsub[/_N] 调用替换为「(void)实参…」逗号表达式（#722）。"""
+    """把无限定 IDA nullsub_N 调用替换为「(void)实参…」逗号表达式（#722）。"""
     if not code or os.environ.get(_NULLSUB_STRIP_ENV) == '1':
         return code
     # #724：atexit(nullsub_N) = 注册空处理器，语义 no-op，直接去掉调用符
@@ -76,10 +53,6 @@ def _strip_nullsub_calls(code):
         m = _NULLSUB_CALL_RE.search(code, i)
         if not m:
             out.append(code[i:]); break
-        head = m.group(0)
-        _ns_at = head.rfind('nullsub')
-        _arrow = max(head.rfind('->', 0, _ns_at), head.rfind('.', 0, _ns_at),
-                     head.rfind('::', 0, _ns_at))
         j, depth = m.end(), 1
         while j < len(code) and depth:
             if code[j] == '(':
@@ -87,15 +60,14 @@ def _strip_nullsub_calls(code):
             elif code[j] == ')':
                 depth -= 1
             j += 1
-        _pre_arrow = -1
-        if _arrow < 0:
-            _k = m.start() - 1
-            while _k >= 0 and code[_k] in ' \t\r\n':
-                _k -= 1
-            if _k >= 1 and code[_k] == '>' and code[_k - 1] == '-':
-                _pre_arrow = _k - 1
-            elif _k >= 0 and code[_k] == '.':
-                _pre_arrow = _k
+        # 前面（忽略空白）是成员/作用域访问 ⇒ 游戏真方法，不剥。
+        _k = m.start() - 1
+        while _k >= 0 and code[_k] in ' \t\r\n':
+            _k -= 1
+        if _k >= 0 and (code[_k] == '.' or
+                        (_k >= 1 and code[_k - 1:_k + 1] in ('->', '::'))):
+            out.append(code[i:j]); i = j
+            continue
         _ls = code.rfind('\n', 0, m.start()) + 1
         _prefix = code[_ls:m.start()]
         _is_decl = bool(_prefix.strip()) and re.match(
@@ -107,27 +79,12 @@ def _strip_nullsub_calls(code):
         if _is_decl or _is_def:
             out.append(code[i:j]); i = j
             continue
-        if _arrow >= 0 or _pre_arrow >= 0:
-            _rstart = _rewind_receiver(code, m.start() + _arrow if _arrow >= 0 else _pre_arrow)
-            # `recv->Cls::nullsub()`：再吃掉接收者与 `->`
-            _q = _rstart - 1
-            while _q >= 0 and code[_q] in ' \t\r\n':
-                _q -= 1
-            if _q >= 1 and code[_q] == '>' and code[_q - 1] == '-':
-                # `recv->Cls::nullsub()`：保留 recv 求值，只删 `->Cls::nullsub()`
-                out.append(code[i:_q - 1]); out.append(';')
-                _repl_done = True
-            else:
-                _repl_done = False
-            if not _repl_done:
-                out.append(code[i:_rstart]); out.append('((void)0)')
+        args = _split_top_level_args(code[m.end():j - 1])
+        out.append(code[i:m.start()])
+        if args:
+            out.append('((void)(' + '), (void)('.join(args) + '), (void)0)')
         else:
-            args = _split_top_level_args(code[m.end():j - 1])
-            out.append(code[i:m.start()])
-            if args:
-                out.append('((void)(' + '), (void)('.join(args) + '), (void)0)')
-            else:
-                out.append('((void)0)')
+            out.append('((void)0)')
         i = j
     return ''.join(out)
 
