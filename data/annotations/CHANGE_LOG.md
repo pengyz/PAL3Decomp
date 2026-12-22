@@ -6565,3 +6565,8 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 
 - MSVC6 SP0 拒绝自由函数 `__thiscall`（C4234，pragma 抑制后静默按 cdecl；ev_0485）。对 this 后无栈参数或仅 float/double 的 thiscall 子集，`free_sig_decl` 发 `__fastcall`（ECX=this，浮点仍走栈），其余仍 cdecl；stage1/stage3 同步定义签名，保留 AST、thunk 属性注释与 regex fallback 路径的 fastcall。
 - 隔离 full loop4：S2 249/249、errors 0、L1 646、link buckets 0；生成头/定义 `InitUIListBox`、`j_Method_4D70B0`、`j_UIQuadManager_Destroy` 均为 `__fastcall`，无 C2373。证据 ev_0499（A/resolved）。
+
+## 2026-12-22 #617 COM 值局部字节指针算术修复（ev_0500）
+
+- `stage5_fixup.py::_fix_617_com_value_locals`（仅存在 IDirectInputDevice8 值局部时触发，当前唯一站点 GRPinput::PollInputState 0x403000）修正 Hex-Rays 的指针类型化算术：`(size_t)&v2[2]`/`(int)&v2[2]`→`(char*)v2+2`，`m_lpDIDKeyboard - 1`→`(char*)m_lpDIDKeyboard - 1`，`[-1]` 读取→`*((unsigned char*)m_lpDIDKeyboard - 1)`，`keya + 1`→`(char*)keya + 1`，`((int*)v2)[v11]=0`→`*((unsigned char*)v2 + (unsigned int)v11)=0`；对应二进制 0x40303b/0x4030b3/0x4030b6/0x4030da/0x4030f2。
+- 测试 `tests/test_617_com_value.py` 3 passed；隔离 full loop1：S2 249/249、errors 0、L1 646、link buckets 0；生成 `GRPinput.cpp:790+` 全部按字节算术与字节写。证据 ev_0500（A/resolved）。

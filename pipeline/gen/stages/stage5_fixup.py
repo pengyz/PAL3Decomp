@@ -3489,6 +3489,18 @@ def _fix_617_com_value_locals(code):
         # *ptr = (IDirectInputDevice8)(v - 1);  →  *(unsigned char *)ptr = v - 1;
         code = re.sub(r'\*(?P<p>[A-Za-z_]\w*)\s*=\s*\(IDirectInputDevice8\w*\)\(\s*(?P<e>[^;]+?)\s*\)\s*;',
                       r'*(unsigned char *)\g<p> = \g<e>;', code)
+    # [617 2026-12-22] Hex-Rays 把 COM 指针当类型化指针做 +1/-1/索引；原版全部按字节。
+    # 本规则只在存在 COM 值局部（当前仅 PollInputState 0x403000）时触发。
+    code = re.sub(r'\(size_t\)&([A-Za-z_]\w*)\[2\]', r'(size_t)((char *)\1 + 2)', code)
+    code = re.sub(r'\(int\)&([A-Za-z_]\w*)\[2\]', r'(int)((char *)\1 + 2)', code)
+    code = re.sub(r'\(IDirectInputDevice8 \*\)\(([A-Za-z_]\w*) - 1\)',
+                  r'(IDirectInputDevice8 *)((char *)\1 - 1)', code)
+    code = re.sub(r'\*\s*\(unsigned char \*\)&([A-Za-z_]\w*)\[-1\]',
+                  r'*((unsigned char *)\1 - 1)', code)
+    code = re.sub(r'\(\(IDirectInputDevice8 \*\)\(\(IDirectInputDevice8 \*\)([A-Za-z_]\w*) \+ 1\)\)',
+                  r'((IDirectInputDevice8 *)((char *)\1 + 1))', code)
+    code = re.sub(r'\(\(int \*\)([A-Za-z_]\w*)\)\[\(_DWORD\)([A-Za-z_]\w*)\]\s*=\s*0;',
+                  r'*((unsigned char *)\1 + (unsigned int)\2) = 0;', code)
     return code
 
 def _fix_618_free_artifacts(code):
