@@ -485,3 +485,8 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 - 独立复核 `review-lnk4049-gbapi` PASS：逐成员多重集合与 API 清单一致、无遗漏/多标；对象级确认 `__imp_?RenderPost`/`__imp_?GetBBox` 0 处，本地定义解析，其余 37 处导入成员仍走 IAT。
 - 隔离 loop `/home/peng/workspace/lnk4049_loop.log` EXIT0（apply69.0/export318.1/codegen701.2/probe482.2/match116.9s）：S2 249/249·errors0·L1 647·link0；严格链接 249/249 objs rc0，LNK4049 0，unresolved 0，duplicates 0。主库 cherry-pick `9433b96b1`，权威 loop `/home/peng/workspace/main_loop_after_lnk4049.log` EXIT0（apply70.3/export322.5/codegen640.5/probe441.2/match100.8s）：S2 249/249·errors0·L1 648·link0；主库严格链接 `/home/peng/workspace/strict_link_main_after_lnk4049.log` 249/249 objs rc0，LNK4049 0，unresolved 0，duplicates 0。证据 ev_0511（A/resolved）。
 
+## 57. 2026-12-22 退役 stage5 `_fix_zero_param_calls`（ev_0512）
+- 审计根据 §52：`_fix_zero_param_calls` 按 MSVC6 头零参声明把 `name(<junk args>);` 无条件改为 `name();`，不查同名游戏函数/成员、不查实参副作用；644 个零参名与 20 个游戏方法名重叠（Clear/Close/Create/Destroy/Free/Init 等）。
+- 当前生成树扫描命中 **0**（主库与 round8-zero-param 工作树各 1011 个源文件）；退役为 no-op（保留函数名供调用点，删除 `_zero_param_names`），3 个旧测试合并为 `test_zero_param_rule_retired`。残留输入改为编译期 C2660 显式失败，fail-closed。
+- 隔离 loop `/home/peng/workspace/zero_param_loop.log` EXIT0：apply66.7/export298.3/codegen620.5/probe438.0/match102.6s；S2 249/249·errors0·L1 648·link0；生成 C++ 与主库逐字节一致（仅 `_manifest.json` 差异）。独立复核 `review-zero-param-retire` PASS。主库 cherry-pick `afb12bcef`，权威 loop `/home/peng/workspace/main_loop_after_zero_param.log` EXIT0：apply66.7/export297.3/codegen636.3/probe485.6/match109.5s；S2 249/249·errors0·L1 648·link0。证据 ev_0512（B/resolved）。
+
