@@ -307,12 +307,13 @@
    "evidence_level": "unverified",
    "func_end": "0x0053f56a",
    "sig_model": {
-    "return": "int *",
+    "return": "void",
     "cc": "thiscall",
     "params": [],
     "varargs": false,
     "pending": false
    },
+   "sig_note": "2026-12-23 A: 0x0053F560 10B b9 78 4b 89 01 e9 26 00 00 00 = mov ecx,0x1894b78(g_textureLibData); jmp 0x53f590(TextureLib ctor 0x29（41B）, void __thiscall, 0 params)。目标 ctor 体 call 0x53f4c0/set vptr 0x570a60/清零后以 mov eax,esi; pop esi; ret 结束，EAX=this 仅 ctor ABI 遗留，无返回值语义；tail-jmp 无自身 ret，plain ret 无 ret N 差异。0x0053F560 仅被 0x53f550 call 且 0x53f550 后 jmp 0x53f570 不读 EAX；0x53f550 仅由 .data C 初始化表 0x5809c4 经 _initterm 0x556a9a 调用（忽略 EAX），0x53f570 为 _atexit 注册 0x53f580 dtor thunk 后 ret。无直接 jmp、无 4-byte 绝对引用、无 vtable slot；cc=thiscall/0 params 与 tail-jmp 及 ctor 一致。改 void 前生成 int *result 未初始化，编译 full 17B (51 b9... 8b442400 59 c3)，baseline partial 70% size10；改 void 后 loop 实测生成 10B tail-jmp 精确匹配（match_L1 100%），L1 654→655（+1）。证据台账 ev_0526（A/resolved；review-next-void3 PASS）。名称 ClearGlobalVars 实为 g_textureLibData 构造初始化 thunk（非清变量），按指令不改名。",
    "name_note": "ev_0344: IDB 0x53F560 89B 函数吞并 0x53F570/0x53F580/0x53F590；按 A 级边界证据 func_end=0x53F56A 截断（0x53F560=mov ecx,0x1894b78; jmp 0x53F590 的 10B thunk，NOP 填充至 0x53F570）"
   },
   "0x0053f590": {
