@@ -430,3 +430,7 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 - `_fix_568_enum_incr` 输出补外层括号（`(i = (ECPKMode)(i + 1))`），避免作为表达式实参时优先级错误；实际生成 `pal3/src/Misc/gbBinkVideo.cpp:1639/1649` 改变。
 - `_fix_568_ptr_store_to_char`（仍由 `PAL3_ENABLE_568_PTRSTORE` 门控默认关闭）修正替换串为 `*((char **)(var - N)) = rhs;`（原缺左括号/错位）。
 - 验证：`tests/test_568_rules.py` 6 passed；分支 `b2a4ac02a` → 主库 cherry-pick `2f11e84c1`；主库权威 loop `/home/peng/workspace/main_loop_after_fix568.log` EXIT0：apply 70.8 / export 324.6 / codegen 701.6 / probe 508.7 / match 116.0s；S2 249/249 · errors 0 · L1 646 · link buckets 0；readability 计数不变 PASS，completeness PASS。证据 ev_0501（B/resolved）。
+## 45. 0x535930 LoadOverlayTexture parameter repair（2026-12-22；ev_0502）
+- 病灶：`UISceneFrm::LoadOverlayTexture` sig_model 为 `void()`，但原版 0x535930 `ret 4`、读 `[esp+0xc]`；0x5351a3 把全局 0x5a3748（`g_nMiniGameParam`）压栈后以对象为 ECX 调 0x535930；0x535939 按 `index*0x200+this` 访问 +0xc/+0x10c 调 0x535710，并写 this+8。旧签名使生成调用无实参。
+- 修复：`data/annotations/structs/UISceneFrm.json` 0x00535930 sig_model 增 `int nMiniGameParam` + A 级 sig_note；不改函数名/归属（类归属待留证）。
+- 验证：隔离 loop `/home/peng/workspace/pal3_wt_uiscene/pipeline/_logs/uiscene_sig_loop1.log` EXIT0（S2 249/249·errors0·L1 646·link0）；主库 cherry-pick `7beea45e0`；权威 loop `/home/peng/workspace/main_loop_after_uiscene_sig.log` EXIT0（apply76.0/export332.4/codegen656.4/probe449.2/match100.4s；S2 249/249·errors0·L1 646·link0）；生成 `UICursor.cpp:57` 调用带 `g_nMiniGameParam`。readability PASS（1 improved，net flagged -4），completeness 仅 source digest 更新。
