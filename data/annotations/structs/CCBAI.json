@@ -191,13 +191,14 @@
    "source": "pdb_ret",
    "evidence_level": "chain_unified",
    "sig_model": {
-    "return": "BOOL",
+    "return": "void",
     "cc": "thiscall",
     "params": [],
     "varargs": false,
     "pending": false
    },
-   "name_note": " | 链约束统一20261117→BOOL: UIWnd::Update体return v6==0计算值(BOOL)+override一致约束 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)"
+   "name_note": " | 链约束统一20261117→BOOL: UIWnd::Update体return v6==0计算值(BOOL)+override一致约束 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
+   "sig_note": "2026-12-23 A: 0x004d7100 17B 单一路径无分支: push esi; mov esi,ecx; call 0x4d94f0 (DemandThreadTracer, 注 void, 0x4d94f0-0x4d973b 唯一 ret); mov ecx,esi; call 0x4d93d0 (FillAllDemandSatisfy, 注 void, 0x4d93d0-0x4d94e1 唯一 ret); pop esi; ret。两末调用均 void，全路径无 EAX 返回值语义，EAX 仅作临时寄存器。唯一直接调用 0x5130c2 (CCBSystem::CombatUpdate) 后 EAX 被 0x5130ca call 0x4fc0a0 覆写，不消费返回值；无直接 jmp、无 4 字节数据引用、无 vtable slot (vtables.json)，CCBAI 无 bases/vtable，故 source=pdb_ret 与 name_note 的 UIWnd::Update override 前提均不成立。data/pdb/pdb_export.json 记录 ?Update@CCBAI@@QAEXXZ 为 public: void __thiscall CCBAI::Update(void) (PAL3A 参考，地址 0x0061d27c，仅佐证形)，非 BOOL。原 BOOL 返回使生成代码保留未初始化 result，收口为 void。"
   },
   "0x004d7120": {
    "name": "Render",
