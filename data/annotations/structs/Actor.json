@@ -2004,12 +2004,13 @@
    "source": "| sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl)",
    "evidence_level": "unverified",
    "sig_model": {
-    "return": "int",
+    "return": "void",
     "cc": "thiscall",
     "params": [],
     "varargs": false,
     "pending": false
-   }
+   },
+   "sig_note": "2026-12-22 A: 0x00536a60 为 5 字节 e9 0b 00 00 00 jmp 0x00536a70（Actor::SetDefaultDist2，已标 void）；目标体 0x00536a70 仅 fld [0x5709f0] / fadd st(0),st / fstp [0x17b1548] / ret，单一基本块、无 EAX 写、无 x87 返回值；0x00536a60 全 exe 唯一引用为 .data 0x58096c（_initterm 表 0x580000..0x5809e8，0x556a9a 循环 call eax 后忽略返回值；调用前 EAX=表项地址 0x536a60，目标体不写 EAX，故“int 返回”只会返回自身地址），vtable/其它直接 call/jmp 0 处；生成 int 返回产生未初始化 result。"
   },
   "0x00536a70": {
    "name": "SetDefaultDist2",
