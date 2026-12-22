@@ -9075,5 +9075,29 @@
       "verdict": "resolved",
       "note": "预期 L1 +1 (待 A 复核/loop 验证)"
     }
+  },
+  {
+    "id": "ev_0529",
+    "subject": "CCBAttackSequen::SetPause void",
+    "claim": "0x004DB910 SetPause(char)：原 13B 8a442404 8881c5010000 c20400 = mov al,[esp+4]; mov [ecx+0x1c5],al; ret4，纯 setter，无 EAX 返回写；当前 return=double 生成 23B（sub esp,8/fld...）；13 个直接调用点均不消费 EAX/ST0，无 vtable/4byte 引用；PDB ?SetPause@CCBAttackSequen@@QAEX_N@Z 为 void（仅参考）；改 void 预期精确 13B、L1 +1（658→659）。风险：CCBSystem::ResetConfig 0x4DC510 生成源 :693 有 result=(double)(unsigned long)(SetPause(0))，需先分析是否需配套修。",
+    "evidence_refs": [
+      "review-next-void3 2026-12-23 survey；CCBAttackSequen.json:88; 0x4DB910 bytes; 13 callers; CCBSystem.cpp:693 consumer"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-23",
+    "resolved": null
+  },
+  {
+    "id": "ev_0530",
+    "subject": "CCBAI::SetNewRole void",
+    "claim": "0x004D9380 SetNewRole()：原 67B（push esi; mov esi,0x630...; 两重循环写100; ret），EAX 仅为循环内指针临时值，无返回语义；注解当前 return=int*；PDB ?SetNewRole@CCBAI@@QAEXXZ 为 void（仅参考）；唯一直接调用 0x4D70EF 位于 CCBAI::Init，语句调用不消费；无 4byte 引用/vtable；当前生成 n_diff=4 因 ESI/EDI 寄存器差异，改 void 预计 L1-neutral（不修正寄存器分配）。",
+    "evidence_refs": [
+      "review-next-void3 2026-12-23 survey；CCBAI.json:422; 0x004D9380 bytes; caller 0x4D70EF"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-23",
+    "resolved": null
   }
 ]
