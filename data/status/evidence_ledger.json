@@ -8885,5 +8885,43 @@
       "verdict": "resolved",
       "note": "review-next-void2 PASS (m34587); worktree d46499e0e; loop S2 249/249 errors0 L1 650 link0; generated Object3D.cpp:91 void GetOrientedOBBox; cherry-pick pending"
     }
+  },
+  {
+    "id": "ev_0518",
+    "subject": "stage5 _fix_531_explicit_this_calls first-arg fail-closed hardening",
+    "claim": "_fix_531_explicit_this_calls 首实参类型由语法匹配收紧为注释剥离+函数参数/ctx.sig 同名 fail-closed；当前生成树 7 个合法站点全部保留且输出差异 0；old _fix_explicit_this_calls import fixed",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py:5766",
+      "pipeline/gen/stages/stage5_fixup.py:5796",
+      "pipeline/gen/stages/stage5_fixup.py:5887",
+      "pipeline/gen/stages/stage5_fixup.py:6130",
+      "tests/test_531_explicit_this_calls.py"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "review-531-hardening 两轮 PASS，41 passed；loop 待跑"
+    }
+  },
+  {
+    "id": "ev_0519",
+    "subject": "0x0048F360 UITitle_XJTM::UpdateNPCAnims2 return type",
+    "claim": "0x0048F360 单一线性路径无分支，两次 call 0x446020(NPC::UpdateAnim void)，第二次调用后无 EAX 写，ret 8 thiscall 2 参；唯一 call 0x4A60E7 后 EAX 被覆写不消费；无 vtable/绝对指针；旧 mangle 为 apply 依据旧 sig_model 回写且旧 note 三参来自批量误计返回型，非独立证据",
+    "evidence_refs": [
+      "original/PAL3.exe:0x0048F360-0x0048F398",
+      "original/PAL3.exe:0x4A60E7-0x4A60ED",
+      "data/annotations/structs/UITitle_XJTM.json:221-241"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "review-next-void3 PASS；CHANGE_LOG 预期 L1 修正为 650 后提交；loop 待跑"
+    }
   }
 ]
