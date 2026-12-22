@@ -1504,11 +1504,11 @@
    "name_note": "[static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变"
   },
   "0x004322a0": {
-   "name": "IfAnyScriptRunning",
-   "source": "pdb_ret",
-   "evidence_level": "unverified",
+   "name": "AddScript",
+   "source": "A:0x004322A0-0x004322B3_20B_PtrArray_SetAt_append_no_return",
+   "evidence_level": "A",
    "sig_model": {
-    "return": "bool",
+    "return": "void",
     "cc": "thiscall",
     "params": [
      {
@@ -1519,7 +1519,8 @@
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "0x004322A0-0x004322B3 共 20B（8b442404 8b510c 83c108 50 52 e8bf040000 c20400）单一路径 thiscall(1)：调用 PtrArray::SetAt 后直接 ret 4；EAX 无显式返回值语义（仅 SetAt 残留），改 void 安全。唯一直接调用点 0x434C5E（PalScriptMgr::NotifyEvent）调用后 0x434C63 pop esi/0x434C64 ret，不消费返回值；无直接 jmp、全 exe 无 4 字节绝对引用、无 vtable slot。原 bool 生成物含返回物化 mov al,[esp+4]（完整 24B，含 8a442404c20400；baseline partial 60%/size 20）；改 void 后预计去掉该指令，但 push/call 排序仍可能不同，预期 L1-neutral 659（n_diff 可能非 0）；ev_0531（A/open，已登记）。",
+   "name_note": "A（体语义正名，ev_0531）: 0x004322A0-0x004322B3 20B thiscall(1)：mov eax,[esp+4](nVal); mov edx,[ecx+0xC](this+8=m_scriptMain PtrArray 的 m_nSize); add ecx,8; push eax; push edx; call 0x432770；0x432770 注解为 PtrArray::SetAt(int nIndex,int newElement)，体按 index 增长并写 [m_pData+index*4]，即 this->m_scriptMain.SetAt(this->m_scriptMain.m_nSize,nVal) 追加 nVal 至数组末尾；无任何判断/比较，原名 IfAnyScriptRunning 与之不符。原 source=pdb_ret 误贴：PDB ?IfAnyScriptRunning@PalScriptMgr@@SA_NXZ 在 0x004A016C 为 static bool 无 this/无参，非本函数；本函数与 0x004322C0 IsScriptRuning 不同（该函数遍历 m_scriptMain 并调元素 vtable+4/+8）。唯一直接调用点 0x434C5E（NotifyEvent）不消费返回值；无直接 jmp/4 字节绝对引用/vtable slot。按体语义正名 AddScript。"
   },
   "0x004322c0": {
    "name": "IsScriptRuning",
