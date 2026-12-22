@@ -6596,3 +6596,9 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - 二进制：0x451320 末段 `0x45134c call 0x445c10`（HideAll）后 `0x451351 pop esi / 0x451352 ret`，无 EAX 写入；唯一调用 RoleAtt.cpp:37（dtor）忽略返回值；原 int 返回生成 `result` 未初始化。
 - 修复：仅 RoleAtt.json 0x00451320 `sig_model.return` int→void；不改归属/名/参数。
 - 验证：隔离 loop `/home/peng/workspace/destroy_loop.log` EXIT0（apply72.6/export332.5/codegen586.3/probe173.4/match104.8s）：S2 249/249·errors0·L1 646·link0；生成 `pal3/src/Misc/RoleAtt.cpp:59 void RoleAtt::Destroy()` 无 result。证据 ev_0503（A/resolved）。
+
+## 2026-12-22 0x438540 PalScriptFadeOutTimer::UpdateFadeOut 返回类型 void（ev_0504）
+
+- 二进制：0x438540 `fld [esp+4] ... ret 4`；函数体最后一次调用 `0x43858c call 0x41aea0`（SetBlendMode）后无返回值 EAX 写入，`0x438591 ret 4`；原 BOOL 返回生成未初始化 `result`。
+- 修复：PalScriptFadeOutTimer.json 0x00438540 `sig_model.return` BOOL→void；不改参数（float）、名、归属、vtable。
+- 验证：隔离 loop `/home/peng/workspace/fadeout_loop.log` EXIT0（apply68.4/export334.4/codegen603.4/probe188.8/match108.8s）：S2 249/249·errors0·L1 646·link0；生成 `pal3/src/Misc/PalScriptFadeOutTimer.cpp:8 void PalScriptFadeOutTimer::UpdateFadeOut(float)` 无 result。证据 ev_0504（A/resolved）。
