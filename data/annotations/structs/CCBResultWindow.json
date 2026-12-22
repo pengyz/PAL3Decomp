@@ -203,9 +203,10 @@
     "cc": "thiscall",
     "params": [],
     "pending": false,
-    "return": "int",
+    "return": "void",
     "varargs": false
-   }
+   },
+   "sig_note": "2026-12-22 A级：0x00444D10–0x00444D1E 共 15 字节，单一基本块：`c6 81 ad 00 00 00 01`（mov byte [ecx+0xad],1）；`c6 81 ae 00 00 00 00`（mov byte [ecx+0xae],0）；`c3`（ret，无栈参清理）。无 call、无 EAX 写、无 vtable/数据引用；4 个直接调用点 0x4622F3/0x462311/0x46AC4A/0x529A5A 均忽略返回值（0x529A5A 后 EAX 立即被 mov 覆写）。原 int 返回生成未初始化 result，故收口为 void。"
   },
   "0x00444d20": {
    "evidence_level": "unverified",
