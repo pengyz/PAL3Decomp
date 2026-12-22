@@ -8572,5 +8572,39 @@
       "verdict": "resolved",
       "note": "binary byte-wise pointer ops + isolated loop1"
     }
+  },
+  {
+    "id": "ev_0501",
+    "subject": "0x00535630 ShowAndRelease return type",
+    "claim": "0x535630 null path (0x53563b je 0x53564d) returns plain ret without setting EAX; non-null path calls virtual slot0 (0x535641) and leaves callee EAX; sole call 0x535053 ignores EAX then frees object; sig_model int->void (params=[], thiscall)",
+    "evidence_refs": [
+      "objdump 0x535630-0x53650",
+      "objdump 0x535040-0x535065"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "ev 2026-12-22; ownership UISceneFrm unverified (0xC94 cluster audit §46); isolated loop S2 249/249 errors0 L1 646 link0; generated UISceneFrm.cpp void body unchanged no uninitialized result"
+    }
+  },
+  {
+    "id": "ev_0502",
+    "subject": "0x00535930 LoadOverlayTexture parameter",
+    "claim": "0x535930 ret4 reads [esp+0xc] arg; 0x5351a3 pushes g_nMiniGameParam and calls 0x5351b0; body cmp edi,6 index*0x200+this+0xc/+0x10c call 0x535710 and writes this+8; sig_model void()->void(int)",
+    "evidence_refs": [
+      "objdump 0x535930-0x5359b0",
+      "objdump 0x5351a0-0x5351c0"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "ev 2026-12-22; generated UICursor.cpp:57 passes g_nMiniGameParam; isolated loop S2 249/249 errors0 L1 646 link0; ownership UISceneFrm unverified"
+    }
   }
 ]
