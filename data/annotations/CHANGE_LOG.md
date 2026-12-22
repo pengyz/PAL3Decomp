@@ -6578,3 +6578,9 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - `tests/test_568_rules.py` 6 passed（新增 expression 形与打开 env 的 ptr-store 测试）；隔离 full loop：S2 249/249·errors0·L1 646·link0。证据 ev_0501（B/resolved）。
 
 - 主库验证补充：`2f11e84c1` 后权威 loop `/home/peng/workspace/main_loop_after_fix568.log` EXIT0，S2 249/249、errors 0、L1 646、link0；readability/completeness PASS（ev_0501）。
+
+## 2026-12-22 0x535930 LoadOverlayTexture 参数修正（ev_0502）
+
+- 病灶：`UISceneFrm::LoadOverlayTexture` sig_model 写 `void()`，但 0x535930 体 `ret 4`、读 `[esp+0xc]`，`0x5351a3 mov ecx,[0x5a3748]; push ecx; ecx=object; call 0x535930` 传入 `g_nMiniGameParam`；0x535939 `cmp edi,6`，按 `index*0x200+this` 取 `+0xc/+0x10c` 调 0x535710，并写 `this+8`。旧签名导致生成 `LoadOverlayTexture()` 无实参，ABI 错位。
+- 修复：仅给 0x00535930 sig_model 增加 `int nMiniGameParam` 参数和 A 级 sig_note，保留原函数名/归属（归属真实性留待后续类取证）。
+- 验证：隔离 loop `uiscene_sig_loop1.log` EXIT0：apply70.3/export335.6/codegen719.9(known rc1 TOLERATED)/probe568.0/match122.6s；S2 249/249·errors0·L1 646·link0；生成 `UICursor.cpp` 调用变为 `UISceneFrm::LoadOverlayTexture(g_nMiniGameParam)`。证据 ev_0502（A/resolved）。

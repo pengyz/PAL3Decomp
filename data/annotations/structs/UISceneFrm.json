@@ -385,13 +385,20 @@
   "0x00535930": {
    "name": "LoadOverlayTexture",
    "name_source": "从 functions.json 迁移 2026-10-31 双副本清理",
+   "evidence_level": "A",
    "sig_model": {
     "cc": "thiscall",
-    "params": [],
+    "params": [
+     {
+      "name": "nMiniGameParam",
+      "type": "int"
+     }
+    ],
     "pending": false,
     "return": "void",
     "varargs": false
-   }
+   },
+   "sig_note": "2026-12-22 A: 0x535930 body ret 4 and reads [esp+0xc] (arg0); 0x535939 cmp edi,6, index*0x200+this+0xc/+0x10c -> call 0x535710, stores arg at this+8; caller 0x5351a3 mov ecx,[0x5a3748] push ecx; call 0x5351b0"
   }
  },
  "name": "UISceneFrm",
