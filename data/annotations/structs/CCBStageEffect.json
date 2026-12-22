@@ -123,8 +123,9 @@
   "0x00509050": {
    "name": "Create",
    "evidence_level": "unverified",
+   "sig_note": "2026-12-23 A: 0x00509050–0x00509054 共 5B e9 0b 00 00 00 = jmp 0x00509060，纯尾调 Destroy，无本函数返回值语义；全 .text/.rdata/.data 仅 VA 0x580774（文件偏移 0x180774，_initterm 表 [0x580000,0x5809e8) 表项）一个 4-byte 绝对引用，_initterm 0x556a9a 循环 call eax 忽略 EAX；无直接 caller、无 vtable slot；PDB ?Create@CCBStageEffect@@QAE_NXZ（bool）仅 PAL3A 参考；与 Destroy 成对改 void 后保持 5B tail-jmp；ev_0528（A/resolved）。",
    "sig_model": {
-    "return": "bool",
+    "return": "void",
     "cc": "thiscall",
     "params": [],
     "varargs": false,
@@ -133,10 +134,11 @@
   },
   "0x00509060": {
    "name": "Destroy",
-   "source": "pdb_ret",
+   "source": "A:0x00509060-0x0050906A_11B_mov_0x56ff84_to_0x17abc64_ret_no_bool_normalize",
    "evidence_level": "unverified",
+   "sig_note": "2026-12-23 A: 0x00509060–0x0050906A 共 11B a1 84 ff 56 00 a3 64 bc 7a 01 c3 = mov eax,ds:0x56ff84; mov ds:0x17abc64,eax; ret，无 bool 归一化（无 test al,al/setne al），EAX 仅为 store 临时值、无返回值语义；当前 bool 生成 full 16B（多 84c0 + 0f95c0），partial 72.7%，改 void 后应为 11B 精确；唯一间接路径为 _initterm 表 [0x580000,0x5809e8) 表项 VA 0x580774（文件偏移 0x180774，值 0x00509050）→Create 0x00509050 尾调本函数，_initterm 0x556a9a 循环 call eax 忽略 EAX；无直接 caller、无 4-byte 绝对引用、无 vtable slot；PDB ?Destroy@CCBStageEffect@@QAE_NXZ（bool）仅 PAL3A 参考，与二进制体冲突；ev_0528（A/resolved）。",
    "sig_model": {
-    "return": "bool",
+    "return": "void",
     "cc": "thiscall",
     "params": [],
     "varargs": false,
