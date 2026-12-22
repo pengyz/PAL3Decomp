@@ -6570,3 +6570,9 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 
 - `stage5_fixup.py::_fix_617_com_value_locals`（仅存在 IDirectInputDevice8 值局部时触发，当前唯一站点 GRPinput::PollInputState 0x403000）修正 Hex-Rays 的指针类型化算术：`(size_t)&v2[2]`/`(int)&v2[2]`→`(char*)v2+2`，`m_lpDIDKeyboard - 1`→`(char*)m_lpDIDKeyboard - 1`，`[-1]` 读取→`*((unsigned char*)m_lpDIDKeyboard - 1)`，`keya + 1`→`(char*)keya + 1`，`((int*)v2)[v11]=0`→`*((unsigned char*)v2 + (unsigned int)v11)=0`；对应二进制 0x40303b/0x4030b3/0x4030b6/0x4030da/0x4030f2。
 - 测试 `tests/test_617_com_value.py` 3 passed；隔离 full loop1：S2 249/249、errors 0、L1 646、link buckets 0；生成 `GRPinput.cpp:790+` 全部按字节算术与字节写。证据 ev_0500（A/resolved）。
+
+## 2026-12-22 #568 enum/ptr-store latent stage5 修复（ev_0501）
+
+- `_fix_568_enum_incr` 前置/后置枚举自增改写显式加外层括号（`(v = (T)(v + 1))`），避免在表达式参数中优先级错误（gbBinkVideo.cpp:1639/1649 实际触发）。
+- `_fix_568_ptr_store_to_char`（仍由 PAL3_ENABLE_568_PTRSTORE 门控默认关闭）修正替换串括号：`*((char **){lp}{var}{tail}) = rhs;`，原先缺左括号/错位 `{var}{tail}`。
+- `tests/test_568_rules.py` 6 passed（新增 expression 形与打开 env 的 ptr-store 测试）；隔离 full loop：S2 249/249·errors0·L1 646·link0。证据 ev_0501（B/resolved）。

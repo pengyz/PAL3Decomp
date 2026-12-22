@@ -6052,7 +6052,7 @@ def _fix_568_enum_incr(code):
     for line in code.split('\n'):
         for v, t in declared.items():
             # prefix ++v anywhere
-            line = re.sub(r'\+\+\s*%s\b' % re.escape(v), '%s = (%s)(%s + 1)' % (v, t, v), line)
+            line = re.sub(r'\+\+\s*%s\b' % re.escape(v), '(%s = (%s)(%s + 1))' % (v, t, v), line)
             # postfix v++ only in for-header third clause or standalone `v++;`
             m = re.match(r'^(\s*)%s\s*\+\+\s*;\s*$' % re.escape(v), line)
             if m:
@@ -6087,7 +6087,7 @@ def _fix_568_ptr_store_to_char(code):
             return t in ptr_vars
         if not ptrish(rhs):
             return m.group(0)
-        return f"{ind}*((char **)({var}{tail}) = {rhs};"
+        return f"{ind}*((char **){lp}{var}{tail}) = {rhs};"
     return _RE_568_PTR_STORE.sub(rep, code)
 
 def _dedupe_local_decls(code):

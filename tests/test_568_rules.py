@@ -38,8 +38,15 @@ def test_stage3_keeps_dtor_on_non_this_receiver():
     assert '~string()' in out
 
 
-def test_ptr_store_to_char_lvalue():
+def test_ptr_store_to_char_lvalue(monkeypatch):
     from stages import stage5_fixup as s5
+    monkeypatch.setenv('PAL3_ENABLE_568_PTRSTORE', '1')
     out = s5._fix_568_ptr_store_to_char('  char *pNewBuffer;\n  *(v3 - 2) = pNewBuffer;\n  *(p - 2) = 0;\n  *(x - 1) = 5;\n')
     assert '*((char **)(v3 - 2)) = pNewBuffer;' in out
     assert '*(p - 2) = 0;' in out and '*(x - 1) = 5;' in out
+
+
+def test_enum_prefix_increment_is_parenthesized_expression():
+    code = 'ECPKMode i;\nfoo(++i);\n'
+    out = s5._fix_568_enum_incr(code)
+    assert 'foo((i = (ECPKMode)(i + 1)));' in out
