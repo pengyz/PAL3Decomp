@@ -6614,3 +6614,9 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - 二进制：0x43BEB0 正常路径末尾 `0x43BF6E call 0x401F90` 后 `0x43BF73` epilogue `ret 8`，调用后无返回值 EAX 写入；lpString==NULL 路径跳到 epilogue 时 EAX=fs:0（TEB），调用者只用其作为无意义返回值；所有直接调用点忽略返回值。
 - 修复：仅 UIScene.json 0x0043BEB0 `sig_model.return` `signed __int32`→`void` + sig_note；不改名/归属/参数。
 - 验证：隔离 loop `/home/peng/workspace/settexture_loop.log` EXIT0（apply75.6/export348.8/codegen620.5/probe187.8/match104.1s）：S2 249/249·errors0·L1 646·link0；生成 `pal3/src/UI/UIScene.cpp:603 void UIScene::SetTexture(void *lpString, char texture)` 无 result。证据 ev_0506（A/resolved）。
+
+## 2026-12-22 0x43AB00 UICaption::Destroy 返回类型 void（ev_0509）
+
+- 二进制：0x43ab00-0x43ab13 `push esi; mov esi,ecx; lea ecx,[esi+0x74]; call 0x445f20; mov ecx,esi; call 0x445c10; pop esi; ret`，最后一次调用 0x445c10（UIWnd::HideAll，返回 void）后无 EAX 写值；普通 ret（无栈清理）、ECX=this ⇒ thiscall/params=[]/void。唯一直接调用 0x43a83b（0x43a810 析构体内）后续 0x43a840 `lea ecx,[esi+0x74]`，忽略返回值。vtable slot3：0x56ac7c(0x56ac70+0xc)/0x56ac9c(0x56ac90+0xc)/0x56b024(0x56b018+0xc) 均指向 0x0043ab00；基类 UIWnd 0x56aec8 slot3=0x445c10 HideAll 为 void，无依赖返回型派生覆盖。
+- 修复：仅 `data/annotations/structs/UICaption.json` 0x0043ab00 `sig_model.return` int→void，并补 sig_note；不改名/归属/参数/vtable。
+- 验证：隔离 loop `pipeline/_logs/caption_loop.log`（apply71.1/export325.6/codegen676.8/probe492.8/match116.3s）：S2 249/249·errors0·L1 647·link0；loop EXIT=1 仅因 `--expect-l1 646` 与实际 647 不符（较基线 +1，无回退）。生成 `pal3/src/Misc/UICaption.cpp:100 void UICaption::Destroy()` 无 result，`pal3/src/Misc/UICaption.h:22 virtual void Destroy(); // 0x0043ab00`。证据 ev_0509（A/resolved）。

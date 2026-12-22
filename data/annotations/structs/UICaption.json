@@ -139,9 +139,10 @@
         "cc": "thiscall",
         "params": [],
         "pending": false,
-        "return": "int",
+        "return": "void",
         "varargs": false
       },
+      "sig_note": "返回型定谳20261222(A): 0x43ab00-0x43ab13 无 EAX 写值——43ab03 lea ecx,[esi+74h]; 43ab06 call 0x445f20(UIWnd::MoveWindow, 返回忽略); 43ab0b mov ecx,esi; 43ab0d call 0x445c10(UIWnd::HideAll, void); 43ab12 pop esi; 43ab13 ret(普通ret无栈清理, ecx=this) ⇒ thiscall/params=[]/void; 最后调用 HideAll 为 void 且其后无 EAX 写，返回未定义。唯一直接调用者 0x43a83b(call 0x43ab00，位于 0x43a810 析构体) 后接 0x43a840 lea ecx,[esi+74h]，不读 EAX。vtable slot3: 0x56ac7c(0x56ac70+0xc)/0x56ac9c(0x56ac90+0xc)/0x56b024(0x56b018+0xc) 均存 0x0043ab00；基类 UIWnd vtable 0x56aec8 slot3=0x445c10 HideAll 为 void，各表 slot3 均指向同址，无依赖返回型的派生覆盖。",
       "source": "vtable_gap_fill_v1(from UICaption.json) | [重裁决 20261123] 撤销 rejected(gap-fill时代拒绝前提=槽证据缺失, 现已存在): ①UIScenePanel vtable 0x56b018 slot#3=0x43ab00 在册(五面卡:base(UICaption) ctor三写MI组装) ②hexrays this型=UICaption*(IDB类型互证) ③家族面=UICaption::Destroy2(0x43a810)调本址+DestroyPanel/DestroyAll兄弟; IDB名Destroy_27=UIScenePanel时代编号残留→apply改名后语料限定形渲染, UICaption.cpp C2065清偿"
     },
     "0x0043ab20": {
