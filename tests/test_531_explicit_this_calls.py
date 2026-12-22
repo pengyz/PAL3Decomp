@@ -7,18 +7,29 @@ from stages.stage5_fixup import _fix_531_explicit_this_calls
 SIG = 'void __thiscall(Foo *this, int a)'
 
 
+class _Ctx:
+    def __init__(self, cls_name):
+        self.cls_name = cls_name
+
+
 def test_thiscall_arity_match_accepts_and_idempotent():
-    code = '  Foo::Bar(&x, 1);\n'
+    code = '  Foo x;\n  Foo::Bar(&x, 1);\n'
     out = _fix_531_explicit_this_calls(code, {'Foo::Bar': SIG}, set())
-    assert out == '  ((Foo *)(&x))->Foo::Bar(1);\n'
+    assert out == '  Foo x;\n  ((Foo *)(&x))->Foo::Bar(1);\n'
     assert _fix_531_explicit_this_calls(out, {'Foo::Bar': SIG}, set()) == out
 
 
 def test_thiscall_allowed_first_arg_forms():
+    decls = {
+        '&x': 'Foo x;\n', 'x': 'Foo *x;\n',
+        '(Foo *)x': '', '*x': 'Foo **x;\n',
+        '(Foo *)arr[i]': '',
+    }
     for first in ('&x', 'x', '(Foo *)x', '*x', '(Foo *)arr[i]'):
-        code = 'Foo::Bar(%s, 1);\n' % first
+        decl = decls[first]
+        code = decl + 'Foo::Bar(%s, 1);\n' % first
         out = _fix_531_explicit_this_calls(code, {'Foo::Bar': SIG}, set())
-        assert out == '((Foo *)(%s))->Foo::Bar(1);\n' % first
+        assert out == decl + '((Foo *)(%s))->Foo::Bar(1);\n' % first
 
 
 def test_cast_subscript_first_arg_pure_index_only():
@@ -71,15 +82,16 @@ def test_nosig_untouched_fail_closed(tmp_path):
 
 
 def test_sdk_header_thiscall_fallback_accepts():
+    decls = 'gbVec3D v42;\ngbVec3D v43;\n'
     out = _fix_531_explicit_this_calls(
-        'gbVec3D::Normalize(&v42);\n', {}, set())
-    assert out == '((gbVec3D *)(&v42))->gbVec3D::Normalize();\n'
+        decls + 'gbVec3D::Normalize(&v42);\n', {}, set())
+    assert out == decls + '((gbVec3D *)(&v42))->gbVec3D::Normalize();\n'
     out = _fix_531_explicit_this_calls(
-        'gbVec3D::Length(&v42);\n', {}, set())
-    assert out == '((gbVec3D *)(&v42))->gbVec3D::Length();\n'
+        decls + 'gbVec3D::Length(&v42);\n', {}, set())
+    assert out == decls + '((gbVec3D *)(&v42))->gbVec3D::Length();\n'
     out = _fix_531_explicit_this_calls(
-        'gbVec3D::DotProduct(&v42, &v43);\n', {}, set())
-    assert out == '((gbVec3D *)(&v42))->gbVec3D::DotProduct(&v43);\n'
+        decls + 'gbVec3D::DotProduct(&v42, &v43);\n', {}, set())
+    assert out == decls + '((gbVec3D *)(&v42))->gbVec3D::DotProduct(&v43);\n'
 
 
 def test_sdk_header_path_balanced_params_and_comments(tmp_path):
@@ -96,12 +108,13 @@ def test_sdk_header_path_balanced_params_and_comments(tmp_path):
         'void __thiscall SdkThing::Over(float value);\n',
         encoding='utf-8')
     hpath = str(header)
+    decl = 'SdkThing obj;\n'
     out = _fix_531_explicit_this_calls(
-        '  SdkThing::Work(&obj, 1);\n', {}, set(), sdk_header=hpath)
-    assert out == '  ((SdkThing *)(&obj))->SdkThing::Work(1);\n'
+        decl + '  SdkThing::Work(&obj, 1);\n', {}, set(), sdk_header=hpath)
+    assert out == decl + '  ((SdkThing *)(&obj))->SdkThing::Work(1);\n'
     out = _fix_531_explicit_this_calls(
-        'SdkThing::NoArgs(&obj);\n', {}, set(), sdk_header=hpath)
-    assert out == '((SdkThing *)(&obj))->SdkThing::NoArgs();\n'
+        decl + 'SdkThing::NoArgs(&obj);\n', {}, set(), sdk_header=hpath)
+    assert out == decl + '((SdkThing *)(&obj))->SdkThing::NoArgs();\n'
     for code in (
         'SdkThing::Cdecl(&obj, 1);\n',
         'SdkThing::Var(&obj, 1);\n',
@@ -109,6 +122,7 @@ def test_sdk_header_path_balanced_params_and_comments(tmp_path):
         'Fake::Commented(&obj);\n',
         'Fake::Block(&obj);\n',
     ):
+        code = decl + code
         assert _fix_531_explicit_this_calls(
             code, {}, set(), sdk_header=hpath) == code
 
@@ -135,7 +149,124 @@ def test_arity_mismatch_untouched():
 
 
 def test_multiline_thiscall_accepts():
-    code = '  Foo::Bar(\n    x,\n    1);\n'
+    code = 'Foo *x;\n  Foo::Bar(\n    x,\n    1);\n'
     out = _fix_531_explicit_this_calls(code, {'Foo::Bar': SIG}, set())
-    assert out == '  ((Foo *)(x))->Foo::Bar(1);\n'
+    assert out == 'Foo *x;\n  ((Foo *)(x))->Foo::Bar(1);\n'
     assert _fix_531_explicit_this_calls(out, {'Foo::Bar': SIG}, set()) == out
+
+
+def test_untyped_or_mismatched_first_arg_fails_closed():
+    cases = [
+        'Foo::Bar(&x, 1);\n',                       # no declaration
+        'Bar bar;\nFoo::Bar(&bar, 1);\n',           # wrong value class
+        'Bar *bar;\nFoo::Bar(bar, 1);\n',           # wrong pointer class
+        'Foo *x;\nFoo::Bar(&x, 1);\n',               # &x is Foo**
+        'Foo x;\nFoo::Bar(x, 1);\n',                 # x is Foo value
+        'Foo *x;\nFoo::Bar(*x, 1);\n',               # *x is Foo value
+        'Foo **x;\nFoo::Bar(x, 1);\n',               # x is Foo**
+        'Foo **x;\nFoo::Bar(&x, 1);\n',              # &x is Foo***
+        'Foo *x;\nFoo::Bar((Bar *)x, 1);\n',         # cast names wrong class
+        'Foo *x;\nBar *x;\nFoo::Bar(x, 1);\n',      # ambiguous declarations
+        'Foo::Bar(x, 1);\nFoo *x;\n',                # declaration after call
+    ]
+    for code in cases:
+        assert _fix_531_explicit_this_calls(
+            code, {'Foo::Bar': SIG}, set()) == code
+
+
+def test_declared_pointer_types_accept():
+    cases = [
+        ('Foo *x;\nFoo::Bar(x, 1);\n',
+         'Foo *x;\n((Foo *)(x))->Foo::Bar(1);\n'),
+        ('Foo **x;\nFoo::Bar(*x, 1);\n',
+         'Foo **x;\n((Foo *)(*x))->Foo::Bar(1);\n'),
+    ]
+    for code, expected in cases:
+        assert _fix_531_explicit_this_calls(
+            code, {'Foo::Bar': SIG}, set()) == expected
+
+
+def test_this_type_requires_enclosing_class():
+    code = 'Foo::Bar(this, 1);\n'
+    assert _fix_531_explicit_this_calls(
+        code, {'Foo::Bar': SIG}, set(), ctx=_Ctx('Foo')) == \
+        '((Foo *)(this))->Foo::Bar(1);\n'
+    assert _fix_531_explicit_this_calls(
+        code, {'Foo::Bar': SIG}, set(), ctx=_Ctx('Bar')) == code
+    assert _fix_531_explicit_this_calls(
+        code, {'Foo::Bar': SIG}, set()) == code
+
+
+def test_commented_out_local_decl_fails_closed():
+    for code in (
+        '/* Foo *x; */\nFoo::Bar(x, 1);\n',
+        '// Foo *x;\nFoo::Bar(&x, 1);\n',
+    ):
+        assert _fix_531_explicit_this_calls(
+            code, {'Foo::Bar': SIG}, set()) == code
+
+
+def test_inline_comment_between_decl_tokens_still_accepts():
+    code = 'Foo /* comment */ *x;\nFoo::Bar(x, 1);\n'
+    out = _fix_531_explicit_this_calls(code, {'Foo::Bar': SIG}, set())
+    assert out == 'Foo /* comment */ *x;\n((Foo *)(x))->Foo::Bar(1);\n'
+
+
+def test_parameter_name_shadowing_fails_closed():
+    # The inner Foo* does not shadow the Bar* parameter at the call site; the
+    # lexical declaration scan must not use it as type evidence.
+    code = (
+        'void f(Bar *x)\n'
+        '{\n'
+        '  {\n'
+        '    Foo *x;\n'
+        '  }\n'
+        '  Foo::Bar(x, 1);\n'
+        '}\n'
+    )
+    assert _fix_531_explicit_this_calls(
+        code, {'Foo::Bar': SIG}, set()) == code
+
+
+def test_ctx_signature_parameter_name_fails_closed():
+    ctx = _Ctx('Cls')
+    ctx.sig = 'void __thiscall(Bar *x)'
+    code = '  {\n    Foo *x;\n  }\n  Foo::Bar(x, 1);\n'
+    assert _fix_531_explicit_this_calls(
+        code, {'Foo::Bar': SIG}, set(), ctx=ctx) == code
+
+
+def test_current_generated_531_sites_still_rewrite():
+    cases = [
+        ('ArcSceneObject::UpdateOscillation',
+         '  ArcSceneObject::UpdateOscillation((ArcSceneObject *)v1[3], fDeltaa);\n',
+         '  ((ArcSceneObject *)((ArcSceneObject *)v1[3]))->ArcSceneObject::UpdateOscillation(fDeltaa);\n',
+         'void __thiscall(ArcSceneObject *this, float fDelta)', None),
+        ('Object3D::RenderObjectScene',
+         '  Object3D *m_aRoleSceneFrames;\n  Object3D::RenderObjectScene(m_aRoleSceneFrames, v8, v10);\n',
+         '  Object3D *m_aRoleSceneFrames;\n  ((Object3D *)(m_aRoleSceneFrames))->Object3D::RenderObjectScene(v8, v10);\n',
+         'void __thiscall(Object3D *this, gbVec3D, gbMatrixStack *)', None),
+        ('gbVec3D::Normalize',
+         '  gbVec3D v34;\n  gbVec3D::Normalize(&v34);\n',
+         '  gbVec3D v34;\n  ((gbVec3D *)(&v34))->gbVec3D::Normalize();\n',
+         'void __thiscall(gbVec3D *this)', None),
+        ('gbVec3D::Normalize',
+         '  gbVec3D v41;\n  gbVec3D::Normalize(&v41);\n',
+         '  gbVec3D v41;\n  ((gbVec3D *)(&v41))->gbVec3D::Normalize();\n',
+         'void __thiscall(gbVec3D *this)', None),
+        ('RoleSystem::StartPathMove',
+         '  RoleSystem *v208;\n  RoleSystem::StartPathMove(v208, arg1, arg2, arg3, arg4, arg5, arg6);\n',
+         '  RoleSystem *v208;\n  ((RoleSystem *)(v208))->RoleSystem::StartPathMove(arg1, arg2, arg3, arg4, arg5, arg6);\n',
+         'int __thiscall(RoleSystem *this, char *, int, char *, int, float, int)', None),
+        ('ScriptVM::ExecuteOpcode',
+         '  ScriptVM::ExecuteOpcode(this, v199, LOBYTE(nType), 0, 0);\n',
+         '  ((ScriptVM *)(this))->ScriptVM::ExecuteOpcode(v199, LOBYTE(nType), 0, 0);\n',
+         'int __thiscall(ScriptVM *this, void *, unsigned char, int, int)', _Ctx('ScriptVM')),
+        ('gbVec3D::Length',
+         '  gbVec3D v16;\n  gbVec3D::Length(&v16);\n',
+         '  gbVec3D v16;\n  ((gbVec3D *)(&v16))->gbVec3D::Length();\n',
+         'float __thiscall(gbVec3D *this)', None),
+    ]
+    for key, code, expected, sig, ctx in cases:
+        assert _fix_531_explicit_this_calls(
+            code, {key: sig}, set(), ctx=ctx) == expected

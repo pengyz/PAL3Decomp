@@ -618,7 +618,9 @@ def _qualify_win32_showwindow(code):
 # **安全闸**：仅当签名是 `__thiscall` **且** `实参数 == 形参数 + 1` 时才改写。
 # 该闸天然豁免"声明/定义"站点（它们的实参数恰等于形参数 ✓），也豁免真正的
 # static 调用（形参数已对齐 ✓）与签名未知的符号（保守跳过 ✓）。
-# 回归守卫：tests/test_explicit_this_call.py（含真实样本与四条反面样本）
+# 回归守卫：tests/test_531_explicit_this_calls.py（live 531：类型证据/负例/7 站点）；
+# 旧 _fix_explicit_this_calls 已退役（#682），其纯函数契约保留在
+# tests/test_explicit_this_call.py。
 # ============================================================
 
 def _sig_arity(sig):
@@ -3967,8 +3969,9 @@ def _run_inner(code, ctx):
     #      `BOOL ((Cls *)CCBUI **ppUI)->CreateObj(...)` ⇒ C2199/C2143/C2447。
     # 链式守卫已修 ①；② 的根治前提是**元数取自注解声明**（编译器实际读的那份），
     # 即 R16"消费者实际读哪份声明"。实测净效应：C2660 **0**、总错误 +2 ⇒ 门禁拦下。
-    # 机制与守卫已固化为纯函数 + 19 项单测（tests/test_explicit_this_call.py）；
-    # 待"注解元数"可用后再接线。
+    # 旧 19 项单测已随该函数退役删除；当前 tests/test_explicit_this_call.py 仅保留
+    # _sig_arity/rewrite_explicit_this_call 纯函数契约，live 531 单测在
+    # tests/test_531_explicit_this_calls.py。待"注解元数"可用后再谈恢复接线。
 
     # Register-this alias elimination
     code = _fix_register_this_alias(code)
@@ -5742,6 +5745,171 @@ _531_FIRST_ARG = re.compile(
     r'(?:\[\s*(?:0[xX][0-9A-Fa-f]+|\d+|[A-Za-z_]\w*)\s*\])*)$')
 
 
+# [531-hardening 2026-12-22] 首实参只做语法匹配是 fail-open：规则会把
+# `Cls::M(any_expr, ...)` 强转成 `Cls *this`。生产树实测 7 个站点均有可证类型
+# （显式 cast / 类内 this / 本地声明），故在改写前要求声明类型与目标类一致；
+# 任一环节不确定即放弃改写（fail-closed）。不扩展到通用 C++ 语义分析。
+_531_DECL_BASE = r'(?:(?:const|volatile|unsigned|signed|struct|class|enum)\s+)*[A-Za-z_]\w*'
+
+
+def _531_class_name_from_decl(decl):
+    toks = decl.split()
+    if not toks:
+        return None
+    if any(t in ('const', 'volatile', 'unsigned', 'signed', 'enum') for t in toks):
+        return None
+    if toks[0] in ('struct', 'class'):
+        toks = toks[1:]
+    return toks[0] if len(toks) == 1 else None
+
+
+def _531_local_decl_type(code, name, before_pos):
+    """Return a unique local decl type before the call, else None.
+
+    Comments are stripped before scanning so a commented-out declaration can
+    never satisfy type evidence.  Only simple `T name;` / `T *name;` /
+    `T **name;` forms are accepted.  This is a lexical, not scope-aware scan:
+    arrays, fnptrs, qualifiers and ambiguous declarations fail closed, while
+    members/globals are not resolved and block-scope visibility is not tracked
+    (the caller separately rejects names found in the function parameter list).
+    """
+    decls = set()
+    name_re = re.escape(name)
+    # Strip comments only up to the call; slicing before stripping keeps
+    # `before_pos` meaningful without mapping positions through a lexer.
+    prefix = _531_strip_comments(code[:before_pos])
+    ptr_re = re.compile(
+        r'(?m)^[ \t]*(' + _531_DECL_BASE + r')[ \t]*(\*+)[ \t]*'
+        + name_re + r'[ \t]*(?=[;=])')
+    for m in ptr_re.finditer(prefix):
+        decls.add(('ptr', ' '.join(m.group(1).split()), len(m.group(2))))
+    val_re = re.compile(
+        r'(?m)^[ \t]*(' + _531_DECL_BASE + r')[ \t]+'
+        + name_re + r'[ \t]*(?:=[^;]*)?;')
+    for m in val_re.finditer(prefix):
+        decls.add(('value', ' '.join(m.group(1).split()), 0))
+    if len(decls) != 1:
+        return None
+    return next(iter(decls))
+
+
+def _531_function_param_text(code):
+    """Return the enclosing function's parameter-list text, or None.
+
+    The stage5 `code` is normally one full function definition.  Find the body
+    brace at top-level parenthesis/bracket depth, then the first top-level
+    paren group followed by the body, a ctor initializer `:`, or trailing
+    cv/override specs.  This skips `__declspec(...)` attributes for ordinary
+    generated definitions.  It is a lexical heuristic, not a full C++
+    declaration parser: exotic declarators may be unrecognized.  A body-less
+    snippet returns None (no parameter list); production stage5 input is a
+    full function.
+    """
+    text = _531_strip_comments(code)
+    depth = 0
+    quote = None
+    body = None
+    i = 0
+    while i < len(text):
+        ch = text[i]
+        if quote:
+            if ch == '\\':
+                i += 2
+                continue
+            if ch == quote:
+                quote = None
+        elif ch in ('"', "'"):
+            quote = ch
+        elif ch in '([':
+            depth += 1
+        elif ch in ')]':
+            if depth:
+                depth -= 1
+        elif ch == '{' and depth == 0:
+            body = i
+            break
+        i += 1
+    if body is None:
+        return None
+    header = text[:body]
+    i = 0
+    while i < len(header):
+        ch = header[i]
+        if ch in ('"', "'"):
+            quote = ch
+            i += 1
+            while i < len(header):
+                if header[i] == '\\':
+                    i += 2
+                    continue
+                if header[i] == quote:
+                    i += 1
+                    break
+                i += 1
+            continue
+        if ch != '(':
+            i += 1
+            continue
+        close = _531_find_close(header, i)
+        if close is None:
+            return None
+        tail = header[close + 1:]
+        tail = re.sub(
+            r'^[ \t\r\n]*(?:(?:const|volatile|override|final)\b[ \t\r\n]*)*',
+            '', tail)
+        if tail == '' or tail.lstrip().startswith(':'):
+            return header[i + 1:close]
+        i = close + 1
+    return None
+
+
+def _531_name_in_function_params(code, name, ctx=None):
+    """True if `name` occurs as a whole word in the function parameter list.
+
+    Checks the enclosing function definition's parameter list when present and
+    the current function's `ctx.sig` when supplied.  Deliberately conservative:
+    any occurrence counts, not only a parsed declarator name.  A local
+    declaration does not track block scope, so a parameter must always fail
+    closed even when a shadowing local exists.
+    """
+    sources = []
+    params = _531_function_param_text(code)
+    if params is not None:
+        sources.append(params)
+    sig = getattr(ctx, 'sig', '') if ctx is not None else ''
+    if sig:
+        sources.append(sig)
+    pat = re.compile(
+        r'(?<![A-Za-z0-9_])' + re.escape(name) + r'(?![A-Za-z0-9_])')
+    return any(pat.search(s) is not None for s in sources)
+
+
+def _531_first_arg_type_ok(cls, first, code, call_pos, ctx):
+    """Prove that `first` has type `cls *` using only local syntax/decls.
+
+    Explicit casts and `this` do not depend on inferred declarations.  For the
+    local-declaration forms (`&x`, `x`, `*x`), a name found in the enclosing
+    function's parameter list fails closed: the declaration scan is lexical and
+    cannot prove the parameter is shadowed at the call site.
+    """
+    cast = re.match(r'^\(\s*([A-Za-z_]\w*)\s*\*\s*\)', first)
+    if cast:
+        return cast.group(1) == cls
+    if first == 'this':
+        return getattr(ctx, 'cls_name', None) == cls
+    if first.startswith('&'):
+        name, kind, stars = first[1:], 'value', 0
+    elif first.startswith('*'):
+        name, kind, stars = first[1:], 'ptr', 2
+    else:
+        name, kind, stars = first, 'ptr', 1
+    if _531_name_in_function_params(code, name, ctx):
+        return False
+    decl = _531_local_decl_type(code, name, call_pos)
+    return (decl is not None and decl[0] == kind and decl[2] == stars
+            and _531_class_name_from_decl(decl[1]) == cls)
+
+
 _531_SDK_SIGS_CACHE = {}
 
 
@@ -5881,7 +6049,7 @@ def _531_thiscall_rest_arity(sig, cls):
 
 
 def _fix_531_explicit_this_calls(code, method_sigs=None, static_methods=None,
-                                 sdk_header=None):
+                                 sdk_header=None, ctx=None):
     """[531] 文本级修复：含 __asm 的函数 tree-sitter 解析失败，AST 转换到不了。
     把 `Cls::M(this_expr, rest)` 改 `((Cls *)(this_expr))->Cls::M(rest)`。
 
@@ -5893,6 +6061,9 @@ def _fix_531_explicit_this_calls(code, method_sigs=None, static_methods=None,
       重载无法按裸 `Cls::M` 消歧时整类拒绝；缺 header/解析失败为空。
     - 跳过 static / ctor / dtor / 可变参数；首参只允许 `&x` / `x` / `*x` /
       `(T*)x` / `(T*)arr[idx]...`（纯下标，无算术/箭头/成员/命名空间链）。
+    - 首参还必须可证明为 `Cls *`：显式 `(Cls *)` cast、类内 `this`
+      （ctx.cls_name == Cls），或本地 `Cls *x` / `Cls x`（`&x`）/
+      `Cls **x`（`*x`）声明；声明缺失、歧义或类型不匹配即不改写。
     - 输出形以 `((` 开头，二次调用不再匹配（幂等）。
     开关：PAL3_DISABLE_531_THISARG=1
     """
@@ -5955,6 +6126,8 @@ def _fix_531_explicit_this_calls(code, method_sigs=None, static_methods=None,
             continue
         first = args[0].strip()
         if not _531_FIRST_ARG.fullmatch(first):
+            continue
+        if not _531_first_arg_type_ok(cls, first, code, m.start(), ctx):
             continue
         comma = _531_first_top_level_comma(args_text)
         rest = args_text[comma + 1:].strip() if comma is not None else ''
@@ -6485,7 +6658,7 @@ def run(code, ctx):
         code = _fix_c2440_cast_float_lvalue_ptr(code)
         code = _fix_c2440_int_cast_before_ptr(code)
         code = _fix_c2440_fnptr_pmf_address(code)
-    code = _fix_531_explicit_this_calls(code)
+    code = _fix_531_explicit_this_calls(code, ctx=ctx)
     # [539] re-enable 531 batch (round2): measured below
     code = _fix_c2440_batch531(code)
     if _os429.environ.get('PAL3_DISABLE_441_BITCAST') != '1':
