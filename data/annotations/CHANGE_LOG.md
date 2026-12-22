@@ -6602,3 +6602,9 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - 二进制：0x438540 `fld [esp+4] ... ret 4`；函数体最后一次调用 `0x43858c call 0x41aea0`（SetBlendMode）后无返回值 EAX 写入，`0x438591 ret 4`；原 BOOL 返回生成未初始化 `result`。
 - 修复：PalScriptFadeOutTimer.json 0x00438540 `sig_model.return` BOOL→void；不改参数（float）、名、归属、vtable。
 - 验证：隔离 loop `/home/peng/workspace/fadeout_loop.log` EXIT0（apply68.4/export334.4/codegen603.4/probe188.8/match108.8s）：S2 249/249·errors0·L1 646·link0；生成 `pal3/src/Misc/PalScriptFadeOutTimer.cpp:8 void PalScriptFadeOutTimer::UpdateFadeOut(float)` 无 result。证据 ev_0504（A/resolved）。
+
+## 2026-12-22 0x438640 PalScriptFadeInTimer::UpdateFadeIn 返回类型 void（ev_0505）
+
+- 二进制：0x438640 两个返回路径分别 `0x43866c call 0x41aea0`（SetBlendMode）后 `0x438671 ret 4`，及 `0x438695 call 0x41aea0` 后 `0x43869a ret 4`；最后调用后无返回值 EAX 写入（`fnstsw ax` 早于调用，为 scratch）。无直接 C++ 调用者，仅 vtable 0x56abf8 slot2 挂 0x438640；原 BOOL 返回生成未初始化 `result`。
+- 修复：PalScriptFadeInTimer.json 0x00438640 `sig_model.return` BOOL→void；保留 float 参数、名、归属、vtable。
+- 验证：隔离 loop `/home/peng/workspace/fadein_loop.log` EXIT0（apply76.5/export328.0/codegen591.0/probe183.5/match105.5s）：S2 249/249·errors0·L1 646·link0；生成 `pal3/src/Misc/PalScriptFadeInTimer.cpp:14 void PalScriptFadeInTimer::UpdateFadeIn(float)` 无 result，头 `pal3/src/Misc/PalScriptFadeInTimer.h:17 virtual void UpdateFadeIn(float);`。证据 ev_0505（A/resolved）。

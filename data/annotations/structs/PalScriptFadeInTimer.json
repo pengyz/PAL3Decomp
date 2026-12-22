@@ -34,7 +34,7 @@
    "evidence_level": "unverified",
    "adjudication": "rejected",
    "sig_model": {
-    "return": "BOOL",
+    "return": "void",
     "cc": "thiscall",
     "params": [
      {
@@ -45,7 +45,7 @@
     "varargs": false,
     "pending": false
    },
-   "sig_note": "ev_0406: binary 0x438640 d9 44 24 04 flds [esp+4] .. c2 04 00 ret 4 ⇒ one float delta stack arg, not two ints."
+   "sig_note": "ev_0406: binary 0x438640 d9 44 24 04 flds [esp+4] .. c2 04 00 ret 4 ⇒ one float delta stack arg, not two ints. ev_0505: both return paths call 0x41aea0 then ret 4 (0x43866c/0x438671 and 0x438695/0x43869a) with no EAX write after the final call, so the function returns void."
   }
  },
  "vtables": [
