@@ -6632,3 +6632,9 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - 根因：`include/gbengine/gbCamera.h:90` `class GBAPI gbCamera` 与 `include/gbengine/gbengine_types.h:222` `struct GBAPI gbOBBox` 把本地实现的 `gbCamera::RenderPost`（`pal3/src/Misc/gbCamera.cpp:7`）和 `gbOBBox::GetBBox`（`pal3/src/Misc/gbOBBox.cpp:9`）也标成 dllimport，链接产生 2 条 LNK4049。
 - 修复：去掉类级 GBAPI，按 `include/gbengine_api.h` 的导入清单给 gbCamera 42 个、gbOBBox 9 个成员逐个加 GBAPI；本地 RenderPost/GetBBox 保持普通声明。与 gbVec3D/gbColorQuad 的 F70 成员级先例一致。
 - 验证：隔离 loop `/home/peng/workspace/lnk4049_loop.log` EXIT0（apply69.0/export318.1/codegen701.2/probe482.2/match116.9s）：S2 249/249·errors0·L1 647·link0；严格链接 `/home/peng/workspace/strict_link_lnk4049.log` 249/249 objs rc0，LNK4049 0 条，unresolved 0，duplicates 0。证据 ev_0511（A/resolved）。
+
+## 2026-12-22 0x00536240 Actor::GetDefaultDist_thunk 返回类型 void（ev_0514）
+
+- 二进制：0x00536240 为 5 字节 `e9 0b 00 00 00`（`jmp 0x00536250`），无 EAX 写值；目标 0x00536250 体 `d9 05 e4 08 57 00 dc c0 d9 1d 98 12 7b 01 c3`（`fld [0x5708e4]; fadd st(0),st; fstp [0x17b1298]; ret`），唯一路径无 EAX/x87 返回值；目标已标注 `SetDefaultDist`/void。唯一引用为 .data 0x580960 处的 C 初始化表项，经 `_initterm` 循环 0x556a9a 的 `call eax` 调用且忽略返回值；无 vtable slot、无直接调用点；原 int 返回生成未初始化 `result`。
+- 修复：仅 `data/annotations/structs/Actor.json` 0x00536240 `sig_model.return` int→void，并补 sig_note；不改名/归属/参数/vtable。
+- 验证：复核 PASS（review-next-void，m34348，无阻断）；`python3 tools/check_annotation_preflight.py --cls Actor` EXIT0（仅存量 `duplicate_method_name: ??1Actor@@QAE@XZ ×3` MEDIUM）；证据台账 **ev_0514（A/resolved）**。

@@ -1933,12 +1933,13 @@
    "source": "| sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl)",
    "evidence_level": "unverified",
    "sig_model": {
-    "return": "int",
+    "return": "void",
     "cc": "thiscall",
     "params": [],
     "varargs": false,
     "pending": false
-   }
+   },
+   "sig_note": "2026-12-22 A: 0x00536240 为 5 字节 jmp 0x00536250 (e9 0b 00 00 00)；目标 0x00536250 体 d9 05 e4 08 57 00 dc c0 d9 1d 98 12 7b 01 c3 = fld [0x5708e4]; fadd st(0),st; fstp [0x17b1298]; ret，无 EAX 写值、无 x87 返回值，唯一路径无返回值语义。0x00536240 仅由 .data C 初始化表项 0x580960 引用，经 _initterm 循环 0x556a9a (call eax) 调用且忽略返回值；无 vtable slot、无生成源调用点。原 int 返回生成未初始化 result，故收口为 void。"
   },
   "0x00536250": {
    "name": "SetDefaultDist",
