@@ -87,7 +87,7 @@ public:
 /* All method signatures match the original DLL exports exactly.            */
 /* ======================================================================== */
 
-class GBAPI gbCamera {
+class gbCamera {
 public:
     float fov;                      // +0x00
     float OrthoSize;                // +0x04
@@ -113,61 +113,61 @@ public:
     void BuildViewFromQuaternion();
 
     // Constructor and operator=
-    gbCamera(gbGfxManager* gfxMgr);
-    gbCamera& operator=(const gbCamera& other);
+    GBAPI gbCamera(gbGfxManager* gfxMgr);
+    GBAPI gbCamera& operator=(const gbCamera& other);
 
     // Simple getters/setters
-    void SetEyeLoc(float x, float y, float z);
-    void SetEyeDir(gbQuaternion* dir);
-    void SetOrthoSize(float size);
-    void SetFOV(float f);
-    void SetZRange(float nearZ, float farZ);
-    float GetZNear(void);
-    float GetZFar(void);
+    GBAPI void SetEyeLoc(float x, float y, float z);
+    GBAPI void SetEyeDir(gbQuaternion* dir);
+    GBAPI void SetOrthoSize(float size);
+    GBAPI void SetFOV(float f);
+    GBAPI void SetZRange(float nearZ, float farZ);
+    GBAPI float GetZNear(void);
+    GBAPI float GetZFar(void);
     // 暴露批1 返工 2026-10-06：C2039 补（体证：this->ViewMatrix+0x94/Plane+0x64=gbCamera 布局内 ✓）
     int RenderPost(void *);  // PAL3 0x4BE460 [签名对齐 2026-11-22] decomp 快照
                              // gbCamera_RenderPostvoid_004be460=void*形(int/void* ABI同宽, C2511 实证失配)
-    float GetFOV(void);
-    float GetOrthoSize(void);
-    float GetAspect(void);
-    void RotateVector(gbVec3D* in, gbVec3D* out);
-    gbMatrix4* GetViewMatrix(void);
-    gbMatrix4* GetInvViewMatrix(void);
-    gbCamControler* GetCurControl(void);
-    int IsCurCtrlDefault(void);
+    GBAPI float GetFOV(void);
+    GBAPI float GetOrthoSize(void);
+    GBAPI float GetAspect(void);
+    GBAPI void RotateVector(gbVec3D* in, gbVec3D* out);
+    GBAPI gbMatrix4* GetViewMatrix(void);
+    GBAPI gbMatrix4* GetInvViewMatrix(void);
+    GBAPI gbCamControler* GetCurControl(void);
+    GBAPI int IsCurCtrlDefault(void);
 
     // View setup methods
-    void SetLookAt(gbVec3D* eye, gbVec3D* target, gbVec3D* up);
-    void SetAsCurrent(int mode);
+    GBAPI void SetLookAt(gbVec3D* eye, gbVec3D* target, gbVec3D* up);
+    GBAPI void SetAsCurrent(int mode);
 
 private:
-    void GetViewSizeOnNearPlane(float& w, float& h);
+    GBAPI void GetViewSizeOnNearPlane(float& w, float& h);
 
 public:
-    void SetDimention(int w, int h);
+    GBAPI void SetDimention(int w, int h);
 
     // Frustum clipping methods
-    unsigned int ClipAABBox(gbVec3D* vMin, gbVec3D* vMax, unsigned int flags);
-    int ClipOBBox(gbOBBox* obb);
-    int ClipPoint(gbVec3D* pt);
-    int ClipSphere(gbVec3D* center, float radius);
+    GBAPI unsigned int ClipAABBox(gbVec3D* vMin, gbVec3D* vMax, unsigned int flags);
+    GBAPI int ClipOBBox(gbOBBox* obb);
+    GBAPI int ClipPoint(gbVec3D* pt);
+    GBAPI int ClipSphere(gbVec3D* center, float radius);
 
     // Coordinate transformation methods
-    void PointScrToWorld(float sx, float sy, gbVec3D* worldPt);
-    void PointWorldToEye(gbVec3D* worldPt, gbVec3D* eyePt);
-    void PointScrToEye(float sx, float sy, gbVec3D* eyePt);
-    void PointEyeToScr(gbVec3D* eyePt, float& sx, float& sy);
-    void PointEyeToScr(gbVec3D* eyePt, gbVec3D* scrPt);
-    void PointEyetoWorld(gbVec3D* eyePt, gbVec3D* worldPt);
-    void PointWorldToScr(gbVec3D* worldPt, float& sx, float& sy);
-    void GetRayToScreen(float sx, float sy, gbRay* ray);
-    void GetViewPort(float& x, float& y, float& w, float& h);
-    void PointDevToScr(int* dx, int* dy, float sx, float sy);
-    void RotateVector(gbVec3D* in, gbVec3D* out, gbAxis axis);
-    void OffsetZBuffer(double offset);
-    void RecoverZBuffer(void);
-    void MoveInEyeDir(float dist);
-    void Update(double deltaTime);
-    void AddControler(gbCamControler* ctrl, double blendTime);
-    void PointWorld2Scr_NR(gbVec3D* worldPt, float& sx, float& sy);
+    GBAPI void PointScrToWorld(float sx, float sy, gbVec3D* worldPt);
+    GBAPI void PointWorldToEye(gbVec3D* worldPt, gbVec3D* eyePt);
+    GBAPI void PointScrToEye(float sx, float sy, gbVec3D* eyePt);
+    GBAPI void PointEyeToScr(gbVec3D* eyePt, float& sx, float& sy);
+    GBAPI void PointEyeToScr(gbVec3D* eyePt, gbVec3D* scrPt);
+    GBAPI void PointEyetoWorld(gbVec3D* eyePt, gbVec3D* worldPt);
+    GBAPI void PointWorldToScr(gbVec3D* worldPt, float& sx, float& sy);
+    GBAPI void GetRayToScreen(float sx, float sy, gbRay* ray);
+    GBAPI void GetViewPort(float& x, float& y, float& w, float& h);
+    GBAPI void PointDevToScr(int* dx, int* dy, float sx, float sy);
+    GBAPI void RotateVector(gbVec3D* in, gbVec3D* out, gbAxis axis);
+    GBAPI void OffsetZBuffer(double offset);
+    GBAPI void RecoverZBuffer(void);
+    GBAPI void MoveInEyeDir(float dist);
+    GBAPI void Update(double deltaTime);
+    GBAPI void AddControler(gbCamControler* ctrl, double blendTime);
+    GBAPI void PointWorld2Scr_NR(gbVec3D* worldPt, float& sx, float& sy);
 };

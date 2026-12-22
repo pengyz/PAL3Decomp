@@ -6626,3 +6626,9 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - 二进制：0x4C5E70 仅 3 字节 `c2 08 00`（`ret 8`），无 EAX 写值；无直接调用者，vtable 0x56f824 与 0x56f844 的 slot4 均挂 0x4C5E70；原 int 返回生成未初始化 `result`。
 - 修复：仅 `data/annotations/structs/CEffectSystem.json` 0x004c5e70 `sig_model.return` int→void，并补 sig_note；保留 int,int 参数、名、归属、vtable。
 - 验证：隔离 loop `/home/peng/workspace/nullsub_loop.log`（apply76.4/export340.4/codegen726.7/probe494.3/match107.8s）：S2 249/249·errors0·L1 647·link0；loop EXIT=1 仅因 `--expect-l1 646` 与实际 647 不符（较基线 +1，无回退）。生成 `pal3/src/Effect/CEffectSystem.cpp:342 void CEffectSystem::nullsub(int a2, int a3)` 无 result。证据 ev_0510（A/resolved）。
+
+## 2026-12-22 gbCamera/gbOBBox 成员级 GBAPI 消除 LNK4049（ev_0511）
+
+- 根因：`include/gbengine/gbCamera.h:90` `class GBAPI gbCamera` 与 `include/gbengine/gbengine_types.h:222` `struct GBAPI gbOBBox` 把本地实现的 `gbCamera::RenderPost`（`pal3/src/Misc/gbCamera.cpp:7`）和 `gbOBBox::GetBBox`（`pal3/src/Misc/gbOBBox.cpp:9`）也标成 dllimport，链接产生 2 条 LNK4049。
+- 修复：去掉类级 GBAPI，按 `include/gbengine_api.h` 的导入清单给 gbCamera 42 个、gbOBBox 9 个成员逐个加 GBAPI；本地 RenderPost/GetBBox 保持普通声明。与 gbVec3D/gbColorQuad 的 F70 成员级先例一致。
+- 验证：隔离 loop `/home/peng/workspace/lnk4049_loop.log` EXIT0（apply69.0/export318.1/codegen701.2/probe482.2/match116.9s）：S2 249/249·errors0·L1 647·link0；严格链接 `/home/peng/workspace/strict_link_lnk4049.log` 249/249 objs rc0，LNK4049 0 条，unresolved 0，duplicates 0。证据 ev_0511（A/resolved）。

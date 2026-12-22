@@ -219,20 +219,20 @@ struct GBAPI gbAABBox {
     void Transform(struct gbMatrix4 * p0);
 };
 
-struct GBAPI gbOBBox {
+struct gbOBBox {
     gbMatrix4 trans;
     float xlen, ylen, zlen;
 
     // Methods (auto-generated)
-    gbOBBox();
-    struct gbOBBox & operator=(struct gbOBBox const & p0);
-    void GetAABBox(struct gbAABBox & p0);
-    struct gbVec3D GetCenter() const;
-    float GetRadius() const;
-    float GetRadiusInDirection(struct gbVec3D const & p0) const;
-    void GetSphere(struct gbSphere & p0);
-    int IsColOBB(struct gbOBBox * p0);
-    int IsColPoint(struct gbVec3D & p0);
+    GBAPI gbOBBox();
+    GBAPI struct gbOBBox & operator=(struct gbOBBox const & p0);
+    GBAPI void GetAABBox(struct gbAABBox & p0);
+    GBAPI struct gbVec3D GetCenter() const;
+    GBAPI float GetRadius() const;
+    GBAPI float GetRadiusInDirection(struct gbVec3D const & p0) const;
+    GBAPI void GetSphere(struct gbSphere & p0);
+    GBAPI int IsColOBB(struct gbOBBox * p0);
+    GBAPI int IsColPoint(struct gbVec3D & p0);
     /* [L-VAR 2026-11-11] GetBBox decl add: decomp gbOBBox::GetBBox(0x52F6C0),
        non-exported internal method (absent from def lib). Signature from decomp
        text (OBBox alias normalized to gbOBBox by L-TYPEALIAS). [DBCS-safe: ASCII
