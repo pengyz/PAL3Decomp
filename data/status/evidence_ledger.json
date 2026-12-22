@@ -8786,5 +8786,23 @@
       "verdict": "resolved",
       "note": "Isolated round8-zero-param worktree loop EXIT0: apply66.7/export298.3/codegen620.5/probe438.0/match102.6s; S2 249/249 errors0 L1 648 link0; generated C++ identical to main (only _manifest.json differs); targeted test test_zero_param_rule_retired passed; independent review review-zero-param-retire PASS; main cherry-pick afb12bcef."
     }
+  },
+  {
+    "id": "ev_0513",
+    "subject": "0x00436470 Op_FavorAdd member nullsub call",
+    "claim": "PalScript::Op_FavorAdd at 0x00436470 calls 0x004B7F70 (CEffGroupNode::nullsub, ret4) with ECX=0x00DBAF10 and the dword argument; the call is a real member call, not an IDA nullsub_N free stub, so codegen must preserve it.",
+    "evidence_refs": [
+      "original/PAL3.exe:0x00436470-0x00436487",
+      "original/PAL3.exe:0x004b7f70",
+      "pipeline/gen/stages/emit_cpp.py"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "objdump: 436479 mov 0x4(%eax),%eax; 43647c mov $0xdbaf10,%ecx; 436481 push %eax; 436482 call 0x4b7f70. Generated pal3/src/Script/PalScript.cpp:3079 restores this call after nullsub-regex narrowing; isolated loop S2 249/249 errors0 L1 648 link0."
+    }
   }
 ]
