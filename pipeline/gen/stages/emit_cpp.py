@@ -240,59 +240,25 @@ def _atexit_member_ref_rewrite(code):
 
 
 # ---------------------------------------------------------------------------
-# 无 this 的编译器桩（等价变换：R1 thunk 尾跳）
+# [ev_0508] 退役：按名字推断无参编译器桩（旧 fail-open 规则）
 # ---------------------------------------------------------------------------
-# 二进制实证（2026-10-09）：
-#   0x509090: e9 0b 00 00 00   jmp  0x5090a0   (5B) + 11 NOP 对齐
-#   0x5090a0: a1 88 ff 56 00   mov  eax,ds:0x56ff88 ... 纯全局读写，**全程不读 ecx**
-#   0x532a30: fld ds:0x5708ac / fadd st,st / fstp ds:0x17b02e8 / ret  同样不读 ecx
-# Hex-Rays 按 ABI（jmp 不改 ecx）把 this 塞给目标 ⇒ 生成 `f(this)`；
-# 而 emit 原发 `int f(...);`（可变参）⇒ MSVC6 **不能尾调用** ⇒ 编译成
-# `51 E8 .. 59 C3`（push ecx/call/pop ecx/ret，8B）而非 `E9 ..`（jmp，5B）
-# ⇒ 破 `data/status/_d1_ledger.md` 的「thunk 契约 = jmp->retn」⇒ 真字节回归
-# （CCBStageEffect::PreLoadEffGroup @0x509090 L1→partial）。
-#
-# 修法（等价变换）：目标不读 ecx ⇒ ① 声明发 `void f(void)` 使 MSVC6 可尾调用
-#   ② 调用点去掉多余的 this 实参。二者必须同改，缺一即 C2660。
-# 判据（窄）：名字形如 `compiler_init_<hex>` / `compiler_global_init_*` /
-#   `_todo_<hex>` / `todo_<hex>`。
-_NOARG_STUB_RE = re.compile(
-    r'^(?:compiler_init_[0-9A-Fa-f]+|compiler_global_init_\w+|_?todo_[0-9A-Fa-f]+)$')
-
-
+# 历史（2026-10-09）为了把 `f(this)` 尾调用变成 MSVC6 可生成的 `jmp`，曾按名字
+# 对未注解的 `compiler_init_<hex>` / `compiler_global_init_*` / `_?todo_<hex>`
+# 合成 `void f(void)` 声明，并在调用点剥除首个 `this` 实参。
+# 这是从符号名猜 ABI 的 fail-open：未注解名字没有二进制/annotation 证据，合成
+# 声明与剥参都会掩盖真实的签名错误。2026-12-22 只读审计当前生成树：自由调用形
+# 4 处，全部是已注解的 compiler_init（0x5090A0/0x509230/0x511CA0/0x512420，
+# 声明见 pal3/src/free_functions.h:278-281），未注解触发数 0。
+# 现行为：声明只走 store.free_func_sigs（annotation，见 :415-416）；未注解引用
+# 保持未声明，交给编译/链接门禁 fail-closed 报告。
 def _is_noarg_stub(name):
-    """编译器桩（不读 ecx ⇒ 无参）—— 判据窄，避免误伤真实函数。
-
-    ⚠️ 阻断级护栏（对抗复核实测 2026-10-09）：`_todo_0047E536` 与 `todo_0047E536`
-    是**同一桩的两种渲染**（decomp 吃前导下划线，见
-    data/status/_attr_cards_20261009/FINDINGS_post_review.md G1），
-    但 `free_functions.h:350-351` 按**带下划线**的拼写声明了 **3 个真参数**
-    （DllMain 别名桩）。若只按裸名判"无参桩"，会覆盖注解签名 ⇒ C2660
-    （实测 `UITitle_YXXX.cpp:400` / `RoleSystem.cpp:9751` 两文件 COMPILE-SKIP；
-     A/B 因果明确：HEAD~1 编译出 .obj、HEAD 失败）。
-    ⇒ 必须先按**两种拼写**查 `store.free_func_sigs`，命中即非无参桩。
-    """
-    if not _NOARG_STUB_RE.match(name):
-        return False
-    _alt = ('_' + name) if not name.startswith('_') else name.lstrip('_')
-    try:
-        _sigs = store.free_func_sigs
-    except Exception:
-        _sigs = {}
-    return not (name in _sigs or _alt in _sigs)
+    """[ev_0508] RETIRED：不再按名字把未注解符号当作无参桩。"""
+    return False
 
 
 def strip_noarg_stub_this_args(code):
-    """`<stub>(this[, ...])` → `<stub>([, ...])`。等价：目标不读 ecx。"""
-    def _repl(m):
-        name, args = m.group(1), (m.group(2) or '').strip()
-        if not _is_noarg_stub(name):
-            return m.group(0)
-        parts = [a for a in args.split(',') if a.strip()]
-        if not parts or parts[0].strip() != 'this':
-            return m.group(0)
-        return '%s(%s)' % (name, ', '.join(p.strip() for p in parts[1:]))
-    return re.sub(r'\b([A-Za-z_]\w*)\s*\(([^()]*)\)', _repl, code)
+    """[ev_0508] RETIRED：不再按名字剥除调用的首个 `this` 实参（no-op）。"""
+    return code
 
 
 def collect_sub_refs(code):
