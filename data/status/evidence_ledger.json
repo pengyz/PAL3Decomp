@@ -8865,5 +8865,25 @@
       "verdict": "resolved",
       "note": "Independent review review-next-void2 PASS (m34464); commit f4d3d6e5f; generated Actor.h:207/Actor.cpp:1235 void; ev_0516"
     }
+  },
+  {
+    "id": "ev_0517",
+    "subject": "Object3D::GetOrientedOBBox 0x0042B2F0 return void",
+    "claim": "0x0042B2F0-0x0042B34A single basic block; final call 0x42b33f [0x56a354]=gbMatrix4::RightTranslate(void); no EAX write after final call; direct callers 0x4271e4/0x4285ee ignore EAX; no vtable/abs refs; return void",
+    "evidence_refs": [
+      "original/PAL3.exe:0x0042B2F0-0x0042B34A",
+      "0x56a354",
+      "0x4271E4",
+      "0x4285EE",
+      "/home/peng/workspace/next_void3_loop.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "review-next-void2 PASS (m34587); worktree d46499e0e; loop S2 249/249 errors0 L1 650 link0; generated Object3D.cpp:91 void GetOrientedOBBox; cherry-pick pending"
+    }
   }
 ]
