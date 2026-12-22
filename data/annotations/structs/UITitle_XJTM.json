@@ -222,7 +222,7 @@
    "name": "UpdateNPCAnims2",
    "evidence_level": "unverified",
    "sig_model": {
-    "return": "int",
+    "return": "void",
     "cc": "thiscall",
     "params": [
      {
@@ -237,7 +237,7 @@
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(UpdateNPCAnims2): int(int,int,int); 原注解无"
+   "sig_note": "2026-12-22 A: 0x0048f360 __thiscall ret 8（2 个栈参数，ECX=this），与当前 2 个 int 参数一致；旧 2026-11-18 mangle硬真值 int(int,int,int) 由 apply 从旧 sig_model 生成，系 2026-11-18 批处理将返回型 H 误计为参数（now 2 参数），非独立二进制证据，已被 ret 8 推翻。函数体为单一线性路径（无分支/跳转），仅两次 thiscall 调用 NPC::UpdateAnim(0x446020，注解 void，体 mov eax,[esp+4]; mov [ecx+8],eax; ret 4，EAX 仅为 store 临时值)，第二次调用后无显式 EAX 写入，直接 pop edi/pop esi/ret 8。唯一直接调用点 0x4a60e7 不消费 EAX（0x4a60ec push ecx; 0x4a60ed mov eax,esp 覆盖）；无 vtable slot、无 .rdata/.data 绝对引用、无生成源消费返回值（Comp_DonateUI.cpp:41 为语句调用）。生成 int 返回产生未初始化 result，故收口为 void。"
   },
   "0x00498c90": {
    "name": "DestroyStaticsEx",
