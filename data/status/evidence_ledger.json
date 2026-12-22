@@ -8767,5 +8767,24 @@
       "verdict": "resolved",
       "note": "Isolated lnk4049 worktree loop EXIT0 S2 249/249 errors0 L1 647 link0; strict link 249/249 objs rc0, LNK4049 count 0; independent review review-lnk4049-gbapi PASS (object-level: RenderPost/GetBBox no __imp_ refs, local defs resolve; 37 imported-member refs remain IAT); main cherry-pick 9433b96b1."
     }
+  },
+  {
+    "id": "ev_0512",
+    "subject": "retire stage5 _fix_zero_param_calls",
+    "claim": "Generated pal3/src has 0 lines matching the zero-arg-call rewrite (644 CRT zero-arg names, 20 overlap game method names); rule unconditionally stripped args without conflict/side-effect proof, so retired to no-op to fail closed.",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py:505",
+      "pipeline/gen/test_pipeline.py:547",
+      "docs/audit/2026-12-20-stage5-degradation-audit.md:52",
+      "/home/peng/workspace/zero_param_loop.log"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "Isolated round8-zero-param worktree loop EXIT0: apply66.7/export298.3/codegen620.5/probe438.0/match102.6s; S2 249/249 errors0 L1 648 link0; generated C++ identical to main (only _manifest.json differs); targeted test test_zero_param_rule_retired passed; independent review review-zero-param-retire PASS; main cherry-pick afb12bcef."
+    }
   }
 ]
