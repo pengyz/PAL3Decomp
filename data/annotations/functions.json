@@ -1668,12 +1668,13 @@
   "name": "SyncUIRoleDialogMembers",
   "source": " | 46五面专轮 2026-10-17（verifier·证据账目制 evidence+confidence）：原名 _sub_4A13E0 ⇒ SyncUIRoleDialogMembers | evidence: ①**UIRoleDialog ctor+dtor**（构造/析构双点=成员同步件）②无 ③117B ④UIRoleDialog ⑤生命周期伴生 | confidence: medium | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "sig_model": {
-   "return": "int",
+   "return": "void",
    "cc": "cdecl",
    "params": [],
    "varargs": false,
    "pending": false
-  }
+  },
+  "sig_note": "2026-12-23 A: 0x004a13e0 体 11B (c7 05 e4 5c de 00 00 00 00 00 c3) = mov dword ptr [0xde5ce4],0 (g_nUILayoutFlags); ret，单一路径，无 EAX 写值、无返回值语义；ret 无栈清理，与当前 cdecl 0 参一致。唯一调用面为 3 处 _atexit 注册(push 0x4a13e0; call 0x553041 于 0x43f095/0x443fd0/0x4a5a8e)，_atexit 回调类型 void(__cdecl*)() 忽略返回值；另 0x564c0e/0x564c8a 为 SEH cleanup funclets 尾跳，忽略返回值；无直接 call、无 .rdata/.data 绝对引用、无 vtable slot。原 int 生成未初始化 int result；收口 void，匹配表未登记该 free function，L1-neutral。证据台账 ev_0522（A/resolved）；review-next-void3 PASS。"
  },
  "0x004a36b0": {
   "name": "FormatChineseNumber",
