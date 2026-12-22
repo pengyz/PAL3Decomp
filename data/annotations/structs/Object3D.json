@@ -569,7 +569,7 @@
    "name": "GetOrientedOBBox",
    "evidence_level": "unverified",
    "sig_model": {
-    "return": "signed __int32",
+    "return": "void",
     "cc": "thiscall",
     "params": [
      {
@@ -580,7 +580,7 @@
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2026-12-22 A: 0x0042b2f0 函数体至 0x0042b34a ret 4 无分支；末调用 0x0042b33f ff 15 54 a3 56 00 = call [0x56a354] → gbMatrix4::RightTranslate(gbVec3D&)（mangle ?RightTranslate@gbMatrix4@@QAEXAAUgbVec3D@@@Z，X=void），其后仅 epilogue、无 EAX 写值；前序调用返回均不参与出口。仅直接调用者 0x4271e4/0x4285ee，返回 EAX 均未被读取（后续 call 覆写）；无 vtable/绝对地址引用。原 int 返回生成未初始化 result，故收口为 void。"
   },
   "0x0047fd90": {
    "name": "LoadActorModel",
