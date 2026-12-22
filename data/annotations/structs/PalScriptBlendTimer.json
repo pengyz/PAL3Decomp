@@ -36,7 +36,7 @@
    "evidence_level": "unverified",
    "source": "[vtable 100 认领 2026-10-17 analyzer 证据账目制] A 级 decompile：`m_fElapsed(+8) += fDelta` 累加",
    "sig_model": {
-    "return": "BOOL",
+    "return": "void",
     "cc": "thiscall",
     "params": [
      {
@@ -47,7 +47,7 @@
     "varargs": false,
     "pending": false
    },
-   "sig_note": "ev_0350/ev_0368: 二进制 d9442404d8410cd9590cc20400 = fld[esp+4]; fadd[ecx+0xc]; fstp[ecx+0xc]; ret4；仅1个4字节 float 参数 fDelta（byte2 类型正名）。"
+   "sig_note": "ev_0350/ev_0368: 二进制 d9442404d8410cd9590cc20400 = fld[esp+4]; fadd[ecx+0xc]; fstp[ecx+0xc]; ret4；仅1个4字节 float 参数 fDelta（byte2 类型正名）。ev_0523（A/resolved，review-531-hardening PASS）：2026-12-23 A级，0x00434D40–0x00434D4C 共 13 字节单一基本块，无 EAX 写入，fstp 弹出 ST0；无直接调用者，对象 vptr=0x56ABC4 槽2=0x00434D40，0x43236C call [edx+0x8] 返回值被忽略；bases 为空。旧 BOOL 返回生成未初始化 result（旧 partial 仅多 8b442404 插在 fadd 与 fstp 间，first_diff=7,n_diff=6），改 void 后预期 13 字节逐字节匹配。"
   },
   "0x00434d50": {
    "name": "~PalScriptBlendTimer",
