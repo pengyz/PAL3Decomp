@@ -407,3 +407,20 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 - **病灶层**：`pipeline/gen/stages/stage5_fixup.py::_fix_637_asm_operand_decls` 把 `__asm` 块里未声明的 `arg_C` 当作全局符号，生成 `static int arg_C;`；MSVC inline asm 将 `[esp+0x104+arg_C]` 解析为全局地址偏移，而原版 `ScriptVM::ExecuteBlock` 0x424c20（序言 `sub esp,0xf4` + 4 pushes）在 0x42673d 是 `fld DWORD PTR [esp+0x114]`。
 - **修复**：新增 `_fix_637_asm_stack_symbols` 仅对 `__asm` 块内 `[esp+<disp>+arg_<hex>]` 做折叠（IDA `arg_N` 的 entry-esp 偏移 = 4+N；此处 0x104+0x10=0x114）；`_fix_637_asm_operand_decls` 不再为 `arg_*` 发 `static int`（剩余 arg_* fail-closed），保留 `dword_*` 的 globals.json extern 路径。
 - **验证**：`tests/test_637_fail_units.py` + `pipeline/gen/tests/test_637_asm_global_fallback.py` 8 passed；隔离 full loop `pipeline/_logs/loss_637arg_loop1.log` EXIT0：apply 77.1 / export 335.2 / codegen 659.4 (known red) / probe 505.8 / match 114.9s；S2 249/249、errors 0、L1 646、link buckets 0；生成 `pal3/src/Misc/ScriptVM.cpp:1773` 为 `fld [esp+0x114]`，无 `static int arg_C`。主库 cherry-pick `c858a30a5`；权威 loop `/home/peng/workspace/main_loop_after_637arg.log` 通过（S2 249/249 errors0 L1 646），随后并入 561。证据 **ev_0497 A/resolved**。
+
+## 41. free-helper `__thiscall` guarded `__fastcall` carrier（2026-12-22；ev_0499）
+
+- 病灶：MSVC6 SP0 拒绝自由函数 `__thiscall`（C4234，pragma 抑制后静默改为 cdecl，ev_0485）。对 this 后无栈参数或仅 float/double、无 varargs/prototype 的 thiscall 子集，`__fastcall` 是 ABI 等价载体（ECX=this，浮点仍栈）；其余仍 cdecl。
+- 实现：`pipeline/gen/data.py::free_thiscall_fastcall_compatible/free_sig_decl`；`stage1_structural.py` 首行/AST/`_regex_fallback` 保留 fastcall；`stage3_cleanup.py` 定义同步。3 个 thunk/fallback 站点（`InitUIListBox`、`j_Method_4D70B0`、`j_UIQuadManager_Destroy`）曾因属性注释使首行转换未生效，已改为保留/写入 `__fastcall`。
+- 验证：`tests/test_free_func_sig_decl.py` 9 passed；隔离 `free_fastcall_loop4.log`：apply 69.2 / export 323.8 / codegen 716.0 / probe 532.8 / match 122.7s；S2 249/249 · errors 0 · L1 646 · link buckets 0；生成头/定义均为 `__fastcall`，无 C2373。
+
+## 42. stage5 #617 COM 值局部字节指针算术（2026-12-22；ev_0500）
+
+- 病灶：`_fix_617_com_value_locals` 只改值局部与单点 deref，仍把 `IDirectInputDevice8*` 做 `±1`/`[2]` 指针算术（按4B）并生成 `((int*)v2)[v11]=0` 4B 写；二进制 `GRPinput::PollInputState` 0x403000 全是字节运算：0x40303b `lea eax,[esi+2]`、0x4030b3 `lea ecx,[eax-1]`、0x4030b6 `mov al,[eax-1]`、0x4030da `inc eax`、0x4030f2 `mov byte ptr [ecx+esi],0`。
+- 修复：规则在命中 COM 值局部时追加定点转换：`(size_t/int)&v2[2]`→`(char*)v2+2`、`m_lpDIDKeyboard - 1`→`(char*)m_lpDIDKeyboard - 1`、`[-1]` 读取→`*((unsigned char*)m_lpDIDKeyboard - 1)`、`keya + 1`→`(char*)keya + 1`、`((int*)v2)[v11]=0`→`*((unsigned char*)v2 + (unsigned int)v11)=0`。
+- 验证：`tests/test_617_com_value.py` 3 passed；隔离 `loss_617_loop1.log`：apply 68.7 / export 326.2 / codegen 709.2 / probe 532.7 / match 120.8s；S2 249/249 · errors 0 · L1 646 · link buckets 0；生成源 `GRPinput.cpp:790+` 为字节算术/字节写。
+
+## 43. 主库 fastcall/617 合并后的权威 loop 与质量基线（2026-12-22；ev_0499/ev_0500）
+
+- 主库 cherry-pick `0dab9aae1`→`249fcdeab`（fastcall）与 `1b767c690`→`c06218502`（617），仅 CHANGE_LOG 合并冲突保留双条目；主库权威 loop `/home/peng/workspace/main_loop_after_fastcall_617.log` EXIT0：apply 71.9 / export 319.9 / codegen 658.8 / probe 525.0 / match 118.8s；S2 249/249 · errors 0 · L1 646 · link buckets 0。
+- 定向 tests 26 passed；readability `--check` 显示 pointer_casts 64172→64174 (+2)、scalar_casts 34928→34921 (-7)，其余 flat，按显式归因 `--accept-regression` 更新基线；completeness PASS，结构/语义计数不变（仅 digest 刷新）。

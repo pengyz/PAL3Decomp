@@ -8532,5 +8532,45 @@
       "verdict": "resolved",
       "note": "Generated pal3/src now has zero (LOBYTE|LOWORD|HIBYTE|HIWORD)(*this) and no dangling LOBYTE(*this) =; 4 sites render as bare RHS expressions."
     }
+  },
+  {
+    "id": "ev_0499",
+    "subject": "free-helper thiscall to __fastcall ABI carrier",
+    "claim": "MSVC6 rejects free __thiscall (C4234); ABI-equivalent guarded __fastcall (ECX=this; no stack integer/pointer or only float/double; no varargs) in free_sig_decl and stage1/stage3; 3 thunk fallback definitions retain fastcall (InitUIListBox/j_Method_4D70B0/j_UIQuadManager_Destroy); isolated loop S2 249/249 errors0 L1 646 link0.",
+    "evidence_refs": [
+      "docs/audit/2026-12-21-free-helper-thiscall-msvc6-probe.md",
+      "pipeline/gen/data.py:free_thiscall_fastcall_compatible",
+      "pipeline/gen/stages/stage1_structural.py:run/_regex_fallback",
+      "pipeline/gen/stages/stage3_cleanup.py:run",
+      "tests/test_free_func_sig_decl.py",
+      "pipeline/_logs/free_fastcall_loop4.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "ev_0485 probe + isolated loop4; header/definition fastcall; no C2373"
+    }
+  },
+  {
+    "id": "ev_0500",
+    "subject": "_fix_617_com_value_locals byte pointer arithmetic",
+    "claim": "PollInputState 0x403000 treats DirectInput state fields as byte buffers: v2+2, m_lpDIDKeyboard-1, byte store at v2+v11 per binary 0x40303b/0x4030b3/0x4030da/0x4030f2; 617 rule now emits char* arithmetic and byte store; isolated loop S2 249/249 errors0 L1 646 link0.",
+    "evidence_refs": [
+      "original/PAL3.exe:0x40303b,0x4030b3,0x4030b6,0x4030da,0x4030f2",
+      "pipeline/gen/stages/stage5_fixup.py:_fix_617_com_value_locals",
+      "tests/test_617_com_value.py",
+      "pipeline/_logs/loss_617_loop1.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "binary byte-wise pointer ops + isolated loop1"
+    }
   }
 ]
