@@ -503,54 +503,18 @@ def _fix_asm_hex_ambiguity(code):
 
 
 # ============================================================
-# Static method call: ((Type*)0)->Method() → Type::Method()
+# Zero-parameter call argument stripping: RETIRED
 # ============================================================
 
-_ZERO_PARAM_NAMES = None
-
-def _zero_param_names():
-    """[#228] 系统头里以 `name()` 声明的 0 参函数名集合。
-
-    VC6 的 CRT 头（如 XSTRING 的 `_Xlen()`/`_Xran()`）用空参数表声明；
-    C++ 语义 = 无参。Hex-Rays 会把寄存器残留当实参渲染成 `_Xlen(v2)`。
-    这里只按「已有声明」收敛实参，不按名字白名单：任何在系统头里
-    零参声明过的函数都适用。
-    """
-    global _ZERO_PARAM_NAMES
-    if _ZERO_PARAM_NAMES is not None:
-        return _ZERO_PARAM_NAMES
-    import glob as _g, re as _re
-    names = set()
-    root = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
-        os.path.dirname(os.path.abspath(__file__))))), 'tools', 'compilers', 'msvc6.0', 'Include')
-    for path in _g.glob(os.path.join(root, '*')):
-        try:
-            text = open(path, 'rb').read().decode('latin-1')
-        except OSError:
-            continue
-        for m in _re.finditer(r'\b([A-Za-z_]\w*)\s*\(\s*\)\s*;', text):
-            names.add(m.group(1))
-    _ZERO_PARAM_NAMES = names
-    return names
-
-
 def _fix_zero_param_calls(code):
-    """把 `f(<junk args>);` 收敛成 `f();`，仅当 f 在系统头里零参声明过。
+    """RETIRED (ev_0512): 无游戏同名/副作用证明的零参实参剥离。
 
-    [#258] 保留可选的 `std::` 前缀（原实现捕获后丢弃 ⇒ 会掉限定词）。
+    [#228] 旧规则按 MSVC6 系统头中 `name()` 声明，把生成源独占行
+    `name(<junk args>);` 无条件改成 `name();`。它不查同名游戏函数/成员、
+    不查实参副作用；当前生成树 0 命中，故退役，让残留输入在编译期显式失败
+    并由 annotation 修正。
     """
-    names = _zero_param_names()
-    if not names:
-        return code
-    pat = re.compile(r'^(\s*)((?:std::)?)([A-Za-z_]\w*)\s*\(([^;()]*)\)\s*;$', re.M)
-
-    def _sub(m):
-        indent, qual, name, args = m.group(1), m.group(2), m.group(3), m.group(4)
-        if name not in names or not args.strip():
-            return m.group(0)
-        return '%s%s%s();' % (indent, qual, name)
-
-    return pat.sub(_sub, code)
+    return code
 
 
 def _fix_static_method_calls(code):
