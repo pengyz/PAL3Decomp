@@ -524,3 +524,6 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 - 修复：`UITitle_XJTM.json` 0x0048f360 `sig_model.return` int→void + 精确 sig_note；不改名/cc/params/归属/vtable；CHANGE_LOG 追加。原 int 生成未初始化 `result`。
 - 隔离 loop `/home/peng/workspace/uititle_void_loop.log` EXIT0：apply66.4/export303.7/codegen638.0/probe438.4/match97.5s；S2 249/249·errors0·L1 650·link0（L1-neutral：partial 51B→47B，仍非原 56B；剩余差异为参数/调用形态，另案）。生成 `pal3/src/Misc/UITitle_XJTM.h:58 void UpdateNPCAnims2(int nVal, int nVal2); // 0x0048f360`、`pal3/src/Misc/UITitle_XJTM.cpp:424 void UITitle_XJTM::UpdateNPCAnims2(int nVal, int nVal2)`，函数体无 `int result`/`return result`；`Comp_DonateUI.cpp:41` 仍语句调用。独立复核 `review-next-void3` PASS（阻断项预期 L1 651 已改为 650）；主库 cherry-pick `0156495b5`；主库权威 loop 见 §64。证据 **ev_0519（A/resolved）**。
 
+## 64. 2026-12-22 主库权威 loop：531 加固 + UITitle 返回型合并后
+- 主库 `69182a6a4`（含 531 加固 `ecbe42a91` 与 UITitle `0156495b5`）运行 `PYENV_VERSION=3.10.14 PROBE_WORKERS=1 PROBE_TIMEOUT=180 python3 pipeline/cli.py loop --expect-s2 249/249 --expect-errors 0 --expect-l1 650`，日志 `/home/peng/workspace/main_loop_after_531_uititle.log` EXIT0：apply rc=0/65.6s · export rc=0/298.1s · codegen rc=0/638.8s · probe rc=0/455.9s · match rc=0/102.4s；S2 249/249·errors0·**L1 650**·link0（matched 3693/4182；五桶摘要全 0）。
+

@@ -8923,5 +8923,45 @@
       "verdict": "resolved",
       "note": "review-next-void3 PASS；CHANGE_LOG 预期 L1 修正为 650 后提交；loop 待跑"
     }
+  },
+  {
+    "id": "ev_0520",
+    "subject": "0x004D7100 CCBAI::Update return type",
+    "claim": "0x004D7100 17B 单一线性路径 push esi/mov esi,ecx/call 0x4D94F0(void)/mov ecx,esi/call 0x4D93D0(void)/pop esi/ret，无 EAX 返回写；唯一 call 0x5130C2 后 EAX 被覆写不消费；无 vtable/数据引用，bases 无；旧 BOOL 系 b487fef19 链统一批处理强加，PDB 实为 void Update(void)",
+    "evidence_refs": [
+      "original/PAL3.exe:0x004D7100-0x004D7110",
+      "original/PAL3.exe:0x005130C2-0x005130CA",
+      "data/pdb/pdb_export.json",
+      "data/annotations/structs/CCBAI.json:189-201"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-23",
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "review-next-void3 PASS，预期 L1 650→651，loop 待跑"
+    }
+  },
+  {
+    "id": "ev_0521",
+    "subject": "0x00444D10 CCBResultWindow::StartAnim return type",
+    "claim": "0x00444D10 15B 单基本块 mov byte[ecx+0xad],1; mov byte[ecx+0xae],0; ret，无 call/EAX 写/vtable/数据引用；4 个直接调用点 0x4622F3/0x462311/0x46AC4A/0x529A5A 均不消费 EAX；int 21B→void 15B，预计进入 L1",
+    "evidence_refs": [
+      "original/PAL3.exe:0x00444D10-0x00444D1E",
+      "original/PAL3.exe:0x004622F3",
+      "original/PAL3.exe:0x00462311",
+      "original/PAL3.exe:0x0046AC4A",
+      "original/PAL3.exe:0x00529A5A",
+      "data/annotations/structs/CCBResultWindow.json:198-210"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-23",
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "review-531-hardening PASS，loop 待跑，预期 L1 650→651"
+    }
   }
 ]
