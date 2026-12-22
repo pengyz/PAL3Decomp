@@ -496,3 +496,15 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 - 隔离 loop `/home/peng/workspace/nullsub_narrow_loop.log` EXIT0：apply72.8/export439.1/codegen682.3/probe471.1/match115.1s；S2 249/249·errors0·**L1 648**·link0。与主库生成树唯一语义差异为 `pal3/src/Script/PalScript.cpp:3079` 恢复 `(((CEffGroupNode *)&g_UISceneMapDlg))->CEffGroupNode::nullsub(*((_DWORD *)String + 1));`。二进制 0x00436470（Op_FavorAdd）在 `0x436482 call 0x4b7f70`，ECX=0xdbaf10、push dword arg，证明真实成员调用；旧 LaTeX 形式死表达式不是原程序语义。独立复核 `review-nullsub-narrow` PASS（正则/测试/生成物核对；非阻断建议：补空白/`::` 单测、`std::atexit(nullsub_N)` 仍被 `\batexit` 误匹配，当前树 0 命中）。主库 cherry-pick `3f8afda88`。
 - 证据 ev_0513（A/resolved，`original/PAL3.exe:0x00436470-0x00436487`、`0x004b7f70`、`pipeline/_logs/...` 与二进制日志）；主库 ledger 提交 `c4fcccaac`。
 
+## 59. 2026-12-22 退役 `_is_noarg_stub` 名称回退规则（ev_0515）
+- §52 审计的 fail-open 项：`pipeline/gen/stages/emit_cpp.py:302-328` 曾把未注解的 `compiler_init_<hex>`/`todo_<hex>` 调用按名字合成 `void name(void)` 并剥掉首个 this 实参。当前生成树未触发（12 处自由调用形全部指向 4 个已注解 compiler_init：0x5090A0/0x509230/0x511CA0/0x512420）。
+- 退役：删除 `_NOARG_STUB_RE`，`_is_noarg_stub` 恒为 False，`strip_noarg_stub_this_args` 为 no-op；保留 `store.free_func_sigs` 的声明路径。新增 `tests/test_noarg_stub_retired.py`；相关 pytest 25 passed。生成源码与主库逐字节一致（排除 `_manifest.json`）。
+- 隔离 loop `/home/peng/workspace/noarg_stub_loop.log` EXIT0：S2 249/249·errors0·L1 648·link0。独立复核 `review-noarg-stub-retire` PASS；非阻断建议：清理旧行号注释（`emit_cpp.py` 原指 :415-416 应为 :381-382）、删除死分支/`no-op` 调用、补 `compiler_init`/`compiler_global_init` 负形测试、更新旧审计/ledger 的 fail-open 描述。主库 cherry-pick `29c221032`，ledger 提交 `4fba7d113`；证据 ev_0515（B/resolved）。
+
+## 60. 2026-12-22 Actor::GetDefaultDist_thunk / GetDefaultDist2_thunk 返回类型 void（ev_0514 / ev_0516）
+- 0x00536240（`jmp 0x00536250`）与 0x00536A60（`jmp 0x00536A70`）目标体分别在 0x00536250/0x00536A70 用 x87 `fld/fadd/fstp` 设置默认距离后 `ret`，单一基本块、全部路径无 EAX 写；两者全 exe 唯一引用是 .data _initterm 表项 0x580960/0x58096c，0x556a9a 的 `call eax` 忽略返回值；无 vtable slot、无直接调用点。原 int 返回生成未初始化 `result`。
+- 修复：`Actor.json` 0x00536240 / 0x00536a60 `sig_model.return` int→void + sig_note；不改名/归属/参数/cc/vtable。
+- 0x00536240：隔离 loop `/home/peng/workspace/next_void_loop.log` EXIT1 仅因 expect-l1 648 实际 649（+1）；apply71.8/export323.3/codegen684.4/probe475.7/match133.4s；S2 249/249·errors0·L1 649·link0；生成 `Actor.cpp:1004 void Actor::GetDefaultDist_thunk() { this->Actor::SetDefaultDist(); }`。`review-next-void` PASS；主库 cherry-pick `43c5dd64a`；ev_0514（A/resolved）。
+- 0x00536A60：隔离 loop `/home/peng/workspace/next_void2_loop.log` EXIT1 仅因 expect-l1 648 实际 649（+1）；apply82.9/export327.7/codegen663.9/probe446.8/match102.8s；S2 249/249·errors0·L1 649·link0；生成 `Actor.cpp:1235 void Actor::GetDefaultDist2_thunk() { this->Actor::SetDefaultDist2(); }`、`Actor.h:207` 声明。`review-next-void2` PASS；主库 cherry-pick `3ae6ba4b7`（CHANGE_LOG 追加冲突保留 0x536240 与 0x536A60 两节）；ledger 提交 `c2a82c3c7`；ev_0516（A/resolved）。
+- 主库权威 loop `/home/peng/workspace/main_loop_after_actor_thunks.log` EXIT0：apply64.1/export303.3/codegen641.6/probe447.8/match103.9s；S2 249/249·errors0·L1 650·link0（matched 3693/4182，unresolved buckets 全 0）。L1 相对 648 +2（L1 判据的三项限定见 `docs/knowledge/gotcha_l1_reloc_dontcare_three_qualifications.md`）。
+
