@@ -8844,5 +8844,26 @@
       "verdict": "resolved",
       "note": "independent review PASS; generated tree identical to main (1012 files); zero unannotated triggers; commit c5010d04b"
     }
+  },
+  {
+    "id": "ev_0516",
+    "subject": "Actor::GetDefaultDist2_thunk 0x00536A60 return void",
+    "claim": "0x00536A60 is a 5-byte jmp to 0x00536A70 (SetDefaultDist2, already void); target only does fld/fadd/fstp and ret with no EAX write or x87 return; sole reference is .data 0x58096c in the _initterm table [0x580000,0x5809e8) called via 0x556a9a call eax with return ignored; no vtable slot or other callers; return int->void is safe.",
+    "evidence_refs": [
+      "original/PAL3.exe:0x00536a60-0x00536a7e",
+      "objdump 0x536a60 jmp 0x536a70; target fld [0x5709f0]/fadd/fstp [0x17b1548]/ret",
+      "data/annotations/structs/Actor.json:1960-1966",
+      "asm/pal3/vtables.json (no slot)",
+      "byte scan exact dword ref at file offset 0x18096c (VA 0x58096c) only; _initterm 0x556a9a",
+      "/home/peng/workspace/next_void2_loop.log (S2 249/249 errors0 L1 649)"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "Independent review review-next-void2 PASS (m34464); commit f4d3d6e5f; generated Actor.h:207/Actor.cpp:1235 void; ev_0516"
+    }
   }
 ]
