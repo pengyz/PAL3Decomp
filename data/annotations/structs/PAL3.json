@@ -1011,12 +1011,13 @@
    "source": "| sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl)",
    "evidence_level": "unverified",
    "sig_model": {
-    "return": "int",
+    "return": "void",
     "cc": "thiscall",
     "params": [],
     "varargs": false,
     "pending": false
-   }
+   },
+   "sig_note": "2026-12-23 A（ev_0525，review-next-void3 PASS；evidence_level 字段保留 unverified，本项为 A 级签证据）: 0x0041ee40 体 27B 8b0df416c10085c97410ff15f8a25600c705f416c10000000000c3 = mov ecx,[0xc116f4](g_pCurrentBGM); test ecx,ecx; je 0x41ee5a; call dword ptr [0x56a2f8](GBENGINE.DLL 导入 ?Stop@gbSound2DNode@@QAEXXZ, void __thiscall); mov dword ptr [0xc116f4],0; ret；两路径均无 EAX 返回写值。5 个直接调用点：0x407766/0x42997f/0x56913a 后继由 call 覆盖 EAX；0x41e74b 位于 void CameraCtrl::AttachToRole，jne 路径 0x41e793 返回但函数无返回值语义；0x40734b 位于 void StartCombat（函数 void，0x407535 分支仅机器层保留 EAX，无返回值语义）；0x407628 的 void StartCombatFromNPC 会透传 EAX 到上层，但上层调用点（0x417824 属 void RoleSystem::UpdateTransform；0x5330b7 后继 mov eax,[0xc11754] 覆盖）不消费；修复前生成源 free_functions.cpp:426 的 result 赋值系旧 int 注解产物，loop 后已消除（当前 free_functions.cpp:425 为语句调用）；StartCombat 直调点 0x407628/0x437358/0x437404 与 StartCombatFromNPC 直调点 0x417824/0x5330b7 均无最终消费者。无直接 jmp、无 4-byte 绝对地址引用、无 vtable slot、无 sret/异常返回路径。原 int 生成未初始化 result（33B），改 void 后 loop 实测 27B 精确匹配、L1 653→654（+1）。"
   },
   "0x004c0400": {
    "name": "ClearAdditiveEffects",
