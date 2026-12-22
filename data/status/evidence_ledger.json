@@ -8747,5 +8747,25 @@
       "verdict": "resolved",
       "note": "Isolated uiscene worktree loop EXIT1 only due L1 expectation 646 vs actual 647 (+1); S2 249/249 errors0 link0; generated pal3/src/Effect/CEffectSystem.cpp:342 void CEffectSystem::nullsub(int,int); independent review review-nullsub-void PASS; sig_note contradiction removed; main cherry-pick fe1de1ffc."
     }
+  },
+  {
+    "id": "ev_0511",
+    "subject": "gbCamera/gbOBBox member-level GBAPI (LNK4049 removal)",
+    "claim": "Class-level GBAPI on gbCamera/gbOBBox made locally defined RenderPost/GetBBox dllimport and caused 2 LNK4049; changed to per-member GBAPI for 42 gbCamera and 9 gbOBBox imported members per gbengine_api.h, leaving local RenderPost/GetBBox plain; strict link 249 objs rc0, 0 LNK4049, unresolved 0, duplicates 0.",
+    "evidence_refs": [
+      "include/gbengine/gbCamera.h:90",
+      "include/gbengine/gbengine_types.h:222",
+      "include/gbengine_api.h:18",
+      "/home/peng/workspace/lnk4049_loop.log",
+      "/home/peng/workspace/strict_link_lnk4049.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "Isolated lnk4049 worktree loop EXIT0 S2 249/249 errors0 L1 647 link0; strict link 249/249 objs rc0, LNK4049 count 0; independent review review-lnk4049-gbapi PASS (object-level: RenderPost/GetBBox no __imp_ refs, local defs resolve; 37 imported-member refs remain IAT); main cherry-pick 9433b96b1."
+    }
   }
 ]
