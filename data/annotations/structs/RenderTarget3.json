@@ -34,12 +34,13 @@
       "source": "| sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl)",
       "evidence_level": "unverified",
       "sig_model": {
-        "return": "void *",
+        "return": "void",
         "cc": "thiscall",
         "params": [],
         "varargs": false,
         "pending": false
-      }
+      },
+      "sig_note": "2026-12-23 A级（ev_0527，review-531-hardening PASS）：0x004B6DF0–0x004B6E10 共 33 字节，唯一出口 0x4B6E10 c3；两条路径：cmp byte [ecx],0; je 0x4B6E10（空路径直接 ret）；非空路径 mov eax,ds:0xBFDA60; push 3; push 0xA8; mov eax,[eax+0x718]; push eax; mov ecx,[eax]; call dword [ecx+0xE4]; ret。该虚调用为 IDirect3DDevice9::SetRenderState（返回 HRESULT）；非空路径 EAX 为该 HRESULT，空路径无 EAX 写。唯一直接调用 0x405C5D 位于 PAL3::Render（0x405C00），紧接 0x405C62 call 0x4BFD20 覆写 EAX，不消费返回值；同文件 Resolve（0x004B6E20）有同款 call [ecx+0xE4] 且同样不消费 HRESULT。无 sret/异常返回；无指向 0x4B6DF0 的 4 字节引用、无 vtable slot；非虚、thiscall、params 不变（目标 mangle ?End@RenderTarget3@@QAEXXZ；当前 void* 为 ?End@RenderTarget3@@QAEPAXXZ）。当前生成 pal3/src/Render/RenderTarget3.cpp:424 void *RenderTarget3::End() 因 void* 多 51 prologue、59 ret、8b442400 59 零路径及 74 1d 跳转；当前完整 48B（41B code + 7B 对齐 NOP）；改 void 预期去掉 result/return，生成 void RenderTarget3::End()，函数代码 33B 与原始逐字节匹配（baseline partial 27.3%，size 33，预期 L1 654→655）。"
     },
     "0x004b6e20": {
       "name": "Resolve",
