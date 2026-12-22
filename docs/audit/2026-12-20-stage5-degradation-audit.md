@@ -479,3 +479,9 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 ## 55. 2026-12-22 主库权威 loop：SetTexture + UICaption + nullsub 合并后
 - 主库 `9754fa176` + 文档基线更新后运行 `PYENV_VERSION=3.10.14 PROBE_WORKERS=1 PROBE_TIMEOUT=180 python3 pipeline/cli.py loop --expect-s2 249/249 --expect-errors 0 --expect-l1 648`，日志 `/home/peng/workspace/main_loop_after_caption_nullsub.log` EXIT0：apply72.9/export348.1/codegen692.2/probe564.9/match111.3s；S2 249/249·errors0·L1 648·link0（matched 3693/4182）。
 
+## 56. 2026-12-22 gbCamera/gbOBBox 成员级 GBAPI 消除 LNK4049（ev_0511）
+- 根因：`include/gbengine/gbCamera.h:90` `class GBAPI gbCamera` 与 `include/gbengine/gbengine_types.h:222` `struct GBAPI gbOBBox` 把本地实现的 `gbCamera::RenderPost`（`pal3/src/Misc/gbCamera.cpp:7`）和 `gbOBBox::GetBBox`（`pal3/src/Misc/gbOBBox.cpp:9`）也标成 dllimport，链接产生 2 条 LNK4049。
+- 修复：去掉类级 GBAPI，按 `include/gbengine_api.h` 导入清单给 gbCamera 42 个、gbOBBox 9 个成员逐个加 GBAPI；本地 RenderPost/GetBBox 保持普通声明。与 gbVec3D/gbColorQuad 的 F70 成员级先例一致。
+- 独立复核 `review-lnk4049-gbapi` PASS：逐成员多重集合与 API 清单一致、无遗漏/多标；对象级确认 `__imp_?RenderPost`/`__imp_?GetBBox` 0 处，本地定义解析，其余 37 处导入成员仍走 IAT。
+- 隔离 loop `/home/peng/workspace/lnk4049_loop.log` EXIT0（apply69.0/export318.1/codegen701.2/probe482.2/match116.9s）：S2 249/249·errors0·L1 647·link0；严格链接 249/249 objs rc0，LNK4049 0，unresolved 0，duplicates 0。主库 cherry-pick `9433b96b1`，权威 loop `/home/peng/workspace/main_loop_after_lnk4049.log` EXIT0（apply70.3/export322.5/codegen640.5/probe441.2/match100.8s）：S2 249/249·errors0·L1 648·link0；主库严格链接 `/home/peng/workspace/strict_link_main_after_lnk4049.log` 249/249 objs rc0，LNK4049 0，unresolved 0，duplicates 0。证据 ev_0511（A/resolved）。
+
