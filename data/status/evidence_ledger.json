@@ -8729,5 +8729,23 @@
       "verdict": "resolved",
       "note": "Isolated caption worktree loop EXIT1 only due L1 expectation 646 vs actual 647 (+1); S2 249/249 errors0 link0; generated pal3/src/Misc/UICaption.cpp:100 void and header :22 virtual void; independent review review-caption-void PASS; caption commit amended and rebased as a9090b7b2 with ev_0509 references; main cherry-pick a70fc9fbe."
     }
+  },
+  {
+    "id": "ev_0510",
+    "subject": "0x004C5E70 CEffectSystem::nullsub return type",
+    "claim": "0x4C5E70 is a 3-byte ret 8 (c2 08 00) with no EAX write; no direct callers, only vtable slot4; generated int result was uninitialized; sig_model return changed int->void.",
+    "evidence_refs": [
+      "objdump 0x4C5E70-0x4C5E73",
+      "/home/peng/workspace/nullsub_loop.log",
+      "data/annotations/structs/CEffectSystem.json:471"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "Isolated uiscene worktree loop EXIT1 only due L1 expectation 646 vs actual 647 (+1); S2 249/249 errors0 link0; generated pal3/src/Effect/CEffectSystem.cpp:342 void CEffectSystem::nullsub(int,int); independent review review-nullsub-void PASS; sig_note contradiction removed; main cherry-pick fe1de1ffc."
+    }
   }
 ]
