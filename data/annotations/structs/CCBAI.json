@@ -423,12 +423,13 @@
    "name": "SetNewRole",
    "evidence_level": "unverified",
    "sig_model": {
-    "return": "int *",
+    "return": "void",
     "cc": "thiscall",
     "params": [],
     "varargs": false,
     "pending": false
-   }
+   },
+   "sig_note": "2026-12-23 A级（ev_0530，A/open，已登记；review-531-hardening PASS）：0x004D9380–0x004D93C2 共67B，函数体无 call，含 3 个循环条件 jne（0x4D939B 内层 jne 0x4D9391、0x4D939E 外层 jne 0x4D938C、0x4D93C0 第二循环 jne 0x4D93AC），非单基本块。第一段 esi=11、edx=10 两重循环共 11×10=110 次 mov dword [eax],0x64；退出后 lea eax,[ecx+0xdb0]、mov ecx,0xa、pop esi（位于第二循环前 0x4D93AB）；第二循环 10 次、每次 [eax-0xa0] 与 [eax] 两处写 100，共 10×2=20 次；末尾 ret，EAX 残留为 this+0xE50（循环指针），无返回值语义。唯一直接调用 0x004D70EF 位于 CCBAI::Init（0x004D70C0，随后 mov ecx,esi; call 0x4D9360; ...; mov al,1; ret），语句调用不消费 EAX；无 4byte 绝对引用、无 vtable slot。PDB ?SetNewRole@CCBAI@@QAEXXZ 记 void __thiscall（PAL3A，addr 0x00621A32，仅参考）。当前编译 67B（full 80B）、n_diff=4（first_diff=0）全为 ESI/EDI 寄存器分配差异（push/mov/dec/pop esi↔edi），非返回物化；改 void 仅收口语义，预计 L1-neutral 658→658，寄存器分配差异不在本次修复范围。"
   },
   "0x004d93d0": {
    "name": "FillAllDemandSatisfy",
