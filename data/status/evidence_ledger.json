@@ -8622,5 +8622,22 @@
       "verdict": "resolved",
       "note": "ev 2026-12-22; isolated loop destroy_loop.log EXIT0 S2 249/249 errors0 L1 646 link0; generated void body"
     }
+  },
+  {
+    "id": "ev_0504",
+    "subject": "0x00438540 PalScriptFadeOutTimer::UpdateFadeOut return type",
+    "claim": "0x438540 ends 0x43858c call 0x41aea0 SetBlendMode then 0x438591 ret 4 with no return-value EAX write; generated BOOL returned uninitialized result",
+    "evidence_refs": [
+      "objdump 0x438540-0x438594",
+      "/home/peng/workspace/fadeout_loop.log EXIT0 S2 249/249 errors0 L1 646 link0; generated void body"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "review-showrelease independent review PASS 2026-12-22; isolated loop /home/peng/workspace/fadeout_loop.log; generated pal3/src/Misc/PalScriptFadeOutTimer.cpp:8"
+    }
   }
 ]
