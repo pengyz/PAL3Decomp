@@ -8963,5 +8963,69 @@
       "verdict": "resolved",
       "note": "review-531-hardening PASS，loop 待跑，预期 L1 650→651"
     }
+  },
+  {
+    "id": "ev_0522",
+    "subject": "0x004A13E0 SyncUIRoleDialogMembers return type void",
+    "claim": "0x004A13E0 is 11 bytes mov dword ptr [0xDE5CE4],0; ret; no EAX write, branch, call, vtable or data reference; three atexit registrations and two EH unwind jumps ignore the return value; cdecl 0-param free function; return type void",
+    "evidence_refs": [
+      "original/PAL3.exe:0x004A13E0-0x004A13EA; data/annotations/functions.json:1667-1677; data/annotations/CHANGE_LOG.md:6673-6677"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-23",
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "source-added 2026-12-23 round8; independent review-next-void3 PASS; confirmed by 11-byte objdump, 3 atexit sites (0x43F095/0x443FD0/0x4A5A8E) and 2 EH unwind jumps (0x564C0E/0x564C8A)"
+    }
+  },
+  {
+    "id": "ev_0523",
+    "subject": "0x00434D40 PalScriptBlendTimer::AccumulateTime return type void",
+    "claim": "0x434D40 is 13 bytes fld [esp+4]; fadd [ecx+0xc]; fstp [ecx+0xc]; ret 4; single basic block, no branch/call/EAX write/x87 return; vtable 0x56ABC4 slot2; only indirect call 0x43236C ignores EAX; changing return BOOL to void removes extra mov eax,[esp+4] and gives 13-byte byte match (expected L1 +1)",
+    "evidence_refs": [
+      "original/PAL3.exe:0x00434D40-0x00434D4C; data/annotations/structs/PalScriptBlendTimer.json:39,50; original/PAL3.exe:0x43236C; data/status/s4_diff_detail.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-23",
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "source-added 2026-12-23 round8; independent review-531-hardening PASS; expected L1 652->653"
+    }
+  },
+  {
+    "id": "ev_0524",
+    "subject": "0x00504E30 CCBStage::ResetAllData return type void",
+    "claim": "0x504E30 is 45 bytes single basic block; EAX is used only as rep stosd fill value (xor eax,eax; or eax,-1), final f3ab 5f c3 has no EAX return write; current int version 48 bytes adds trailing 83c8ff; void version is byte-identical 45B; sole call 0x504E0A ignores EAX; no other call/jmp, raw VA ref, vtable, sret or exception return; L1 +1 expected",
+    "evidence_refs": [
+      "original/PAL3.exe:0x00504E30-0x00504E5C; data/annotations/structs/CCBStage.json:1977,1983; original/PAL3.exe:0x504E0A; data/status/s4_diff_detail.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-23",
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "source-added 2026-12-23 round8; independent review-531-hardening PASS; expected L1 653->654"
+    }
+  },
+  {
+    "id": "ev_0525",
+    "subject": "0x0041EE40 PAL3::UIPostProcess return type void",
+    "claim": "0x41EE40 is 27 bytes: mov ecx,[0xc116f4]; test ecx,ecx; je ret; call [0x56a2f8] (gbSound2DNode::Stop, void); mov dword [0xc116f4],0; ret; neither path writes EAX as return; void version is byte-identical 27B, int version 33B; the only indirect return path through StartCombat/StartCombatFromNPC is ultimately not consumed by any caller; no vtable/4byte data ref/sret; expected L1 +1",
+    "evidence_refs": [
+      "original/PAL3.exe:0x0041EE40-0x0041EE5A; data/annotations/structs/PAL3.json:1009-1021; original/PAL3.exe:0x40734B,0x407535,0x407628; data/status/s4_diff_detail.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-23",
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "source-added 2026-12-23 round8; independent review-next-void3 PASS; expected L1 653->654"
+    }
   }
 ]
