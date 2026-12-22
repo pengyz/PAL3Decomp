@@ -6561,3 +6561,7 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - **修复**：赋值形仅保留 RHS 表达式（`rhs;`；空 RHS 为空白行），保留副作用、纯读取由编译器消除；删除 standalone 悬空分支（`LOBYTE(this);` 原样保留）；非 `this` 宏和该函数其它规则不变；decomp 四站点为全部 LOBYTE/LOWORD 赋值命中，无其它 `(LOBYTE|LOWORD|HIBYTE|HIWORD)(*this)`。
 - **测试**：`tests/test_fail_own_buckets_561.py` 新增四宏 RHS-only、LOWORD 表达式形、standalone 无悬空赋值、非 this 原样四项，**10 passed**；既有 `tests/test_annotation_read_guard.py::test_stage5_path_helper_calls_quota` 在基线 `c12a11edd` 已坏（2 vs 1，与本次无关，未改）。
 - **隔离 loop**（`pipeline/_logs/loss_561_loop1.log`）：apply 67.4s · export 313.1s · codegen 700.3s rc1（既有恒红 TOLERATED）· probe 501.5s · match 116.7s；**S2 249/249 · errors 0 · L1 646 · matched 3693/4182 · link buckets 0**，EXIT=0。生成源全库 `(LOBYTE|LOWORD|HIBYTE|HIWORD)(*this)` **0 命中**、无 `LOBYTE(*this) =`；四站点为 `PAL3.cpp:643 g_bTestCombat;`、`:1367 g_RoleSlotBuf.m_unk_0x196c.raw[588];`、`PalScript.cpp:4518 *(_WORD *)(v21[0] + 4);`、`PalScriptMgr.cpp:3137 v6;`。证据台账 **ev_0498（A/resolved）**。
+## 2026-12-22 free-helper `__thiscall` → guarded `__fastcall` ABI carrier（ev_0499）
+
+- MSVC6 SP0 拒绝自由函数 `__thiscall`（C4234，pragma 抑制后静默按 cdecl；ev_0485）。对 this 后无栈参数或仅 float/double 的 thiscall 子集，`free_sig_decl` 发 `__fastcall`（ECX=this，浮点仍走栈），其余仍 cdecl；stage1/stage3 同步定义签名，保留 AST、thunk 属性注释与 regex fallback 路径的 fastcall。
+- 隔离 full loop4：S2 249/249、errors 0、L1 646、link buckets 0；生成头/定义 `InitUIListBox`、`j_Method_4D70B0`、`j_UIQuadManager_Destroy` 均为 `__fastcall`，无 C2373。证据 ev_0499（A/resolved）。

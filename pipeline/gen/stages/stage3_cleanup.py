@@ -13,7 +13,7 @@ import sys
 import tree_sitter_cpp as tscpp
 import tree_sitter
 
-from data import store
+from data import store, free_thiscall_fastcall_compatible
 
 _lang = tree_sitter.Language(tscpp.language())
 _parser = tree_sitter.Parser(_lang)
@@ -2019,6 +2019,11 @@ def run(code, ctx):
     if _fp_saves:
         for _i in range(len(_fp_saves) - 1, -1, -1):
             code = code.replace(_fp_saves[_i], '\x00FP%d\x00' % _i, 1)
+    # [free-helper thiscall 2026-12-22] MSVC6 禁自由 __thiscall（C4234）；
+    # 仅对 this 后无整型/指针参数（float/double 或空）的签名改 __fastcall，
+    # 与 thiscall ABI 等价（ECX=this；float/double 仍走栈）。其余仍按 cdecl。
+    if getattr(ctx, 'is_free_function', False) and free_thiscall_fastcall_compatible(getattr(ctx, 'sig', '')):
+        code = re.sub(r'__thiscall\s+', '__fastcall ', code, count=1)
     code = re.sub(r'__thiscall\s+', '', code)
     for _i, _saved in enumerate(_fp_saves):
         code = code.replace('\x00FP%d\x00' % _i, _saved)

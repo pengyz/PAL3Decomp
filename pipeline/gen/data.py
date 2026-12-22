@@ -25,14 +25,63 @@ _FREE_SIG_CC_RE = re.compile(r'^(.+?)\s*(__thiscall|__cdecl|__stdcall|__fastcall
 _FREE_SIG_CC_NAMED_RE = re.compile(r'^(.+?)\s*(__thiscall|__cdecl|__stdcall|__fastcall)\s+~?[A-Za-z_]\w*\s*\((.*)\)$')
 
 
+def _split_free_params(params):
+    """Split a C parameter list at top-level commas (works for simple sigs)."""
+    out, buf, depth = [], [], 0
+    for ch in params:
+        if ch == '(':
+            depth += 1
+        elif ch == ')':
+            depth -= 1
+        if ch == ',' and depth == 0:
+            out.append(''.join(buf).strip()); buf = []
+        else:
+            buf.append(ch)
+    if ''.join(buf).strip():
+        out.append(''.join(buf).strip())
+    return out
+
+
+def free_thiscall_fastcall_compatible(sig):
+    """True when a free `__thiscall` signature can use `__fastcall` ABI.
+
+    MSVC6 rejects free-function `__thiscall` (C4234) and pragma suppression
+    silently emits cdecl (ev_0485).  A guarded `__fastcall` is ABI-equivalent
+    only when every stack argument after the implicit `this` is float/double
+    (those stay on the stack; no int/pointer argument may move to EDX), or
+    when there are no stack arguments at all.  Not a substitute for a real
+    member-function owner; this is only the compilable ABI carrier.
+    """
+    m = _FREE_SIG_CC_RE.match(sig) or _FREE_SIG_CC_NAMED_RE.match(sig)
+    if not m or m.group(2) != '__thiscall':
+        return False
+    params = (m.group(3) or '').strip()
+    if not params or params == 'void':
+        return True
+    if '...' in params:
+        return False
+    parts = _split_free_params(params)
+    if len(parts) <= 1:
+        return True
+    for p in parts[1:]:
+        t = p.strip()
+        if re.search(r'[*&\[\]()]', t):
+            return False
+        if not re.match(r'^(?:const\s+|volatile\s+)*(?:float|double)(?:\s+(?:const|volatile))*\s*(?:[A-Za-z_]\w*)?$', t):
+            return False
+    return True
+
+
 def free_sig_decl(name, sig):
     """自由函数前向声明合成：返回 decl 串；不适用（无 cc / 名字夹在 cc 与 ( 间）⇒ None。
 
     约定：sig 形如 `ret __cc(params)`（cc 与 `(` 之间不得有名字——名字取 name 字段）。
-    __thiscall 丢 cc（MSVC6 自由函数无合法 thiscall：实测 C4234，pragma 抑制后仍按
-    cdecl 发射，ev_0485）且 this→_this；__cdecl 丢 cc（默认约定）；
-    __stdcall/__fastcall 保 cc（合法于自由函数；fastcall=ABI 等价载体，仅限 this 后
-    无整型参数的签名）。
+    __thiscall 不能直接出现在 MSVC6 自由函数（C4234，ev_0485）：
+    - this 后只有 float/double 或无栈参数时，用 `__fastcall`（ECX=this，
+      float/double 仍上栈）；ABI 等价，不再是语义降级；
+    - 其余签名仍按 cdecl 发射（不可用 fastcall：第二整型参会改走 EDX），
+      该残余降级由上游 free_helper 审计记录。
+    this→_this；__cdecl 丢 cc；__stdcall/__fastcall 保 cc。
     """
     m = _FREE_SIG_CC_RE.match(sig) or _FREE_SIG_CC_NAMED_RE.match(sig)
     if not m:
@@ -48,6 +97,8 @@ def free_sig_decl(name, sig):
     params = m.group(3).strip() or 'void'
     if cc == '__thiscall':
         params = re.sub(r'\bthis\b', '_this', params)
+        if free_thiscall_fastcall_compatible(sig):
+            return '%s __fastcall %s(%s)' % (ret, name, params)
         return '%s %s(%s)' % (ret, name, params)
     if cc == '__cdecl':
         return '%s %s(%s)' % (ret, name, params)

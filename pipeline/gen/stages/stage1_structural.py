@@ -224,11 +224,18 @@ def run(code, ctx):
     #   (`RET *__thiscall Cls::~Cls(` 不剥 → tree-sitter ERROR → regex fallback
     #   → N18 4c 全跳 → 删尾残留(CameraCtrl 0x41cba0 案)——本日 fnptr 修复引入的
     #   回归。修: [\w:~]。fnptr 形参形(`__stdcall *cb(`)前瞻仍拒(`*` 不在类)不回归。
+    from data import free_thiscall_fastcall_compatible
+    _keep_fastcall = bool(getattr(ctx, 'is_free_function', False)
+                          and free_thiscall_fastcall_compatible(getattr(ctx, 'sig', '') or ''))
     first_lines = code.split('\n', 1)
     if first_lines:
+        def _strip_cc(m):
+            if _keep_fastcall and m.group(1) == '__thiscall':
+                return '__fastcall '
+            return ''
         first_lines[0] = re.sub(
             r'\b(__thiscall|__cdecl|__stdcall|__fastcall)\s+(?=[A-Za-z_~][\w:~]*\s*\()',
-            '', first_lines[0])
+            _strip_cc, first_lines[0], count=1)
         code = '\n'.join(first_lines)
 
     # 自由函数的形参名**不得是 `this`**（C++ 关键字 ⇒ MSVC 报
@@ -287,10 +294,18 @@ def run(code, ctx):
     #   fnptr **形参**里的 CC（parameter_declaration 内）同样必须保留（语义=调用约定）。
     if not (ctx.is_ctor or ctx.is_dtor):
         for child in func_def.children:
+            if _keep_fastcall and child.text and child.text.strip() == b'__fastcall':
+                continue
             if child.type == 'ms_call_modifier':
-                edits.append((child.start_byte, child.end_byte, b''))
+                if _keep_fastcall and child.text and child.text.strip() == b'__thiscall':
+                    edits.append((child.start_byte, child.end_byte, b'__fastcall '))
+                else:
+                    edits.append((child.start_byte, child.end_byte, b''))
             elif child.type == 'ERROR' and child.text in (b'__thiscall', b'__cdecl', b'__stdcall', b'__fastcall'):
-                edits.append((child.start_byte, child.end_byte, b''))
+                if _keep_fastcall and child.text == b'__thiscall':
+                    edits.append((child.start_byte, child.end_byte, b'__fastcall '))
+                else:
+                    edits.append((child.start_byte, child.end_byte, b''))
 
     # 2. Fix function name: sub_XXXXX → ClassName::Method
     def _find_declarator(node):
@@ -587,10 +602,19 @@ def _regex_fallback(code, ctx):
 
     if lines:
         first = lines[func_line_idx]
-        first = re.sub(r'\s*__thiscall\s*', ' ', first)
+        # [free-fastcall 2026-12-22] regex fallback 也要保留 thiscall 兼容子集的 fastcall；
+        # 不能无条件剥 __fastcall（InitUIListBox/j_Method_4D70B0 等走 fallback，
+        # 头声明已 fastcall，定义被剥成 cdecl → C2373 redefinition）。
+        from data import free_thiscall_fastcall_compatible
+        _keep_fastcall = bool(getattr(ctx, 'is_free_function', False)
+                              and free_thiscall_fastcall_compatible(getattr(ctx, 'sig', '') or ''))
+        if _keep_fastcall:
+            first = re.sub(r'\s*__thiscall\s*', ' __fastcall ', first)
+        else:
+            first = re.sub(r'\s*__thiscall\s*', ' ', first)
+            first = re.sub(r'\s*__fastcall\s*', ' ', first)
         first = re.sub(r'\s*__cdecl\s*', ' ', first)
         first = re.sub(r'\s*__stdcall\s*', ' ', first)
-        first = re.sub(r'\s*__fastcall\s*', ' ', first)
         first = re.sub(r'\s*__userpurge\s*', ' ', first)
         first = re.sub(r'\s*__usercall\s*', ' ', first)
         # Strip @<reg> annotations from names and params (Hex-Rays userpurge/usercall artifact)
