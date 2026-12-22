@@ -440,3 +440,7 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 - 与 UISceneFrm 矛盾：PDB/注解 `UISceneFrm` size3124（0xC34）/注解0xCD8、基类 UIFrameWnd/vptr@0；`new(0xC94)` 对象无 vptr，`0x535650` 把 offset0/4/8 当数据（若为 UISceneFrm 会清 vptr）；候选 DealUI(3224) 也有 vptr@0，排除。0xC94 对象真实 C++ 类名在 PDB 1251 类、RTTI、字符串中均未见（推测为文件内未命名结构体/局部结构）。
 - `0x535960`（`UISceneMap::SetColorIfValid`）签名 `int(int)`/`thiscall` 与二进制 `ret4`、`mov eax,[esp+4]; test; mov [ecx+4],eax` 一致（返回 EAX=参数），但归属 UISceneMap 仍待证；`0x5359b0` ABI 现为 fastcall 载体（free helper，ev_0483/0478 系），调用点 0x53556b `ecx=[esi+4]` 与 ECX=this 一致。
 - 结论：不凭旧名恢复 UISceneFrm/PalScriptIdleObj 归属；0xC94 对象暂按 free helper/现存注解保留，后续如要继续需以布局（`this+0xc` 6×0x200 entries、`+0x20c` 10×0x100 string、`+0xC90`、`+0xC0C/0x10D`、`+0xC94` size）定义匿名结构类型或继续查 PDB/未命名类证据；本次未改归属。
+## 47. 2026-12-22 ShowAndRelease 返回类型收口（ev_0501）
+- 0x00535630 空路径 `0x53563b je 0x53564d` 直接 plain ret、不设 EAX；非空路径 `0x535641 call [eax]` 后仅清 `[esi+0xc90]`；唯一调用 0x535053 忽略 EAX 后释放对象；原 `int` 返回生成 `result` 未初始化。
+- 改 `UISceneFrm.json` 0x00535630 `sig_model.return` int→void（归属 UISceneFrm 仍未验证，§46 0xC94 cluster；不改归属/名/参数）。
+- 隔离 worktree loop `showrelease_loop2.log` EXIT0：apply63.8/export308.2/codegen552.7/probe191.8/match110.4s；S2 249/249·errors0·L1 646·link0；生成 `pal3/src/Misc/UISceneFrm.cpp:1140` 为 `void` 且无 `result`。独立复核（subagent review-showrelease）PASS。主库 loop `main_loop_showrelease.log` EXIT0：apply68.5/export307.2/codegen563.1/probe189.6/match119.6s；同基线全绿。证据 ev_0501（A/resolved）。
