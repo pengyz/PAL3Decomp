@@ -474,7 +474,7 @@
    "ordinal": 4,
    "evidence_level": "unverified",
    "sig_model": {
-    "return": "int",
+    "return": "void",
     "cc": "thiscall",
     "params": [
      {
@@ -489,7 +489,7 @@
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(nullsub): int(int,int,int); 原注解无"
+   "sig_note": "2026-12-22 A: 0x4c5e70 is 3-byte ret 8 (c2 08 00) with no EAX write; generated int result was uninitialized; return changed to void. 旧 2026-11-18 'mangle硬真值 int(int,int,int)' 系 apply 按旧 sig_model 回写生成，非独立二进制证据，已被 ret 8 证据取代。vtable 0x56f824 与 0x56f844 的 slot4 均挂 0x4c5e70，无直接调用者。"
   },
   "0x004c5b90": {
    "name": "SetEffectVisible",

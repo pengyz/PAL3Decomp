@@ -6620,3 +6620,9 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - 二进制：0x43ab00-0x43ab13 `push esi; mov esi,ecx; lea ecx,[esi+0x74]; call 0x445f20; mov ecx,esi; call 0x445c10; pop esi; ret`，最后一次调用 0x445c10（UIWnd::HideAll，返回 void）后无 EAX 写值；普通 ret（无栈清理）、ECX=this ⇒ thiscall/params=[]/void。唯一直接调用 0x43a83b（0x43a810 析构体内）后续 0x43a840 `lea ecx,[esi+0x74]`，忽略返回值。vtable slot3：0x56ac7c(0x56ac70+0xc)/0x56ac9c(0x56ac90+0xc)/0x56b024(0x56b018+0xc) 均指向 0x0043ab00；基类 UIWnd 0x56aec8 slot3=0x445c10 HideAll 为 void，无依赖返回型派生覆盖。
 - 修复：仅 `data/annotations/structs/UICaption.json` 0x0043ab00 `sig_model.return` int→void，并补 sig_note；不改名/归属/参数/vtable。
 - 验证：隔离 loop `pipeline/_logs/caption_loop.log`（apply71.1/export325.6/codegen676.8/probe492.8/match116.3s）：S2 249/249·errors0·L1 647·link0；loop EXIT=1 仅因 `--expect-l1 646` 与实际 647 不符（较基线 +1，无回退）。生成 `pal3/src/Misc/UICaption.cpp:100 void UICaption::Destroy()` 无 result，`pal3/src/Misc/UICaption.h:22 virtual void Destroy(); // 0x0043ab00`。证据 ev_0509（A/resolved）。
+
+## 2026-12-22 0x4C5E70 CEffectSystem::nullsub 返回类型 void（ev_0510）
+
+- 二进制：0x4C5E70 仅 3 字节 `c2 08 00`（`ret 8`），无 EAX 写值；无直接调用者，vtable 0x56f824 与 0x56f844 的 slot4 均挂 0x4C5E70；原 int 返回生成未初始化 `result`。
+- 修复：仅 `data/annotations/structs/CEffectSystem.json` 0x004c5e70 `sig_model.return` int→void，并补 sig_note；保留 int,int 参数、名、归属、vtable。
+- 验证：隔离 loop `/home/peng/workspace/nullsub_loop.log`（apply76.4/export340.4/codegen726.7/probe494.3/match107.8s）：S2 249/249·errors0·L1 647·link0；loop EXIT=1 仅因 `--expect-l1 646` 与实际 647 不符（较基线 +1，无回退）。生成 `pal3/src/Effect/CEffectSystem.cpp:342 void CEffectSystem::nullsub(int a2, int a3)` 无 result。证据 ev_0510（A/resolved）。
