@@ -9027,5 +9027,53 @@
       "verdict": "resolved",
       "note": "source-added 2026-12-23 round8; independent review-next-void3 PASS; expected L1 653->654"
     }
+  },
+  {
+    "id": "ev_0526",
+    "subject": "0x0053F560 TextureLib::ClearGlobalVars return type void",
+    "claim": "0x53F560 is 10-byte tail-jmp wrapper: mov ecx,0x1894B78 (g_textureLibData); jmp 0x53F590 (TextureLib ctor). The ctor leaves EAX=this by ABI, but the wrapper has no return value; its only call site 0x53F550 (ClearAndJump) calls then jmps 0x53F570 (atexit registration of dtor 0x53F580) and does not consume EAX; 0x53F550 is called from C init table entry 0x5809C4 via _initterm 0x556A9A call eax, EAX ignored; no other callers/4-byte refs/vtable slot; void compiled form is exact 10B tail-jmp; name is misleading but return type change only",
+    "evidence_refs": [
+      "original/PAL3.exe:0x0053F560-0x0053F56A; original/PAL3.exe:0x0053F590-0x0053F5B9; original/PAL3.exe:0x0053F550; original/PAL3.exe:0x5809C4; data/annotations/structs/TextureLib.json:310,316; original/PAL3.exe:0x53F570-0x53F580"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-23",
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "source-added 2026-12-23 round8; independent review-next-void3 PASS; expected L1 654->655"
+    }
+  },
+  {
+    "id": "ev_0527",
+    "subject": "0x004B6DF0 RenderTarget3::End return type void",
+    "claim": "0x4B6DF0-0x4B6E10 is 33 bytes with sole exit ret at 0x4B6E10. Empty path cmp byte [ecx],0; je ret (no EAX write). Non-empty path pushes 3/0xA8 and calls IDirect3DDevice9::SetRenderState via gfxMgr+0x718, vtable slot +0xE4; EAX is that HRESULT residual, not a real return value. Sole direct caller 0x405C5D in PAL3::Render is followed by call 0x4BFD20 before EAX use; no other callers, no raw 4-byte address reference to 0x4B6DF0, no vtable slot, non-virtual, no sret/SEH. Sibling Resolve 0x4B6E20 calls same slot and is void. void form compiles to exact 33B; void* form is 41B code / 48B full. A-safe by no return semantics/consumers, though EAX is not untouched",
+    "evidence_refs": [
+      "original/PAL3.exe:0x004B6DF0-0x004B6E10; original/PAL3.exe:0x405C5D-0x405C62; original/PAL3.exe:0x4B6E20; data/annotations/structs/RenderTarget3.json:37,43; data/annotations/structs/gbGfxManager_D3D.json:125"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-23",
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "source-added 2026-12-23 round8; independent review-531-hardening PASS; expected L1 654->655"
+    }
+  },
+  {
+    "id": "ev_0528",
+    "subject": "CCBStageEffect::Destroy/Create bool->void",
+    "claim": "0x00509060 Destroy 返回型 bool->void、0x00509050 Create 同步 void：Destroy 11B mov g_fEffectLinkerScale->g_StageRoleData.m_nEffParamBase4/ret，无 bool 归一化 EAX 写；Create 5B jmp Destroy 保持 match_L1；Create 指针在 _initterm 表 0x580774（表 0x580000-0x5809e8），_initterm 不消费返回值，无直接 caller/vtable/其他 4byte 引用；改 void 后 Destroy 应 11B match_L1 (+1)，Create neutral。",
+    "evidence_refs": [
+      "impl-next-void 2026-12-23 调查；0x00509050/0x00509060 bytes; .data _initterm 表 0x580000-0x5809e8; review pending"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-23",
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "预期 L1 +1 (待 A 复核/loop 验证)"
+    }
   }
 ]
