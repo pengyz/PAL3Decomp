@@ -444,3 +444,7 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 - 0x00535630 空路径 `0x53563b je 0x53564d` 直接 plain ret、不设 EAX；非空路径 `0x535641 call [eax]` 后仅清 `[esi+0xc90]`；唯一调用 0x535053 忽略 EAX 后释放对象；原 `int` 返回生成 `result` 未初始化。
 - 改 `UISceneFrm.json` 0x00535630 `sig_model.return` int→void（归属 UISceneFrm 仍未验证，§46 0xC94 cluster；不改归属/名/参数）。
 - 隔离 worktree loop `showrelease_loop2.log` EXIT0：apply63.8/export308.2/codegen552.7/probe191.8/match110.4s；S2 249/249·errors0·L1 646·link0；生成 `pal3/src/Misc/UISceneFrm.cpp:1140` 为 `void` 且无 `result`。独立复核（subagent review-showrelease）PASS。主库 loop `main_loop_showrelease.log` EXIT0：apply68.5/export307.2/codegen563.1/probe189.6/match119.6s；同基线全绿。证据 ev_0501（A/resolved）。
+## 48. 2026-12-22 RoleAtt::Destroy 返回类型收口（ev_0503）
+- 0x00451320 体末 `0x45134c call 0x445c10`（UIWnd::HideAll）后 `0x451351 pop esi` / `0x451352 ret`，最后调用后无返回值 EAX 写入；唯一直接调用点 `0x450ee5`（RoleAtt::~RoleAtt 内）随后覆盖 ECX 继续析构、不读取返回值；虚表 slot6 仍指 0x451320，原 `int` 返回生成未初始化 `result`。
+- 改 `RoleAtt.json` 0x00451320 `sig_model.return` int→void + sig_note；不改归属/名/参数/ordinal/cc；仅语义 diff（格式噪声已剔除）。
+- 隔离 worktree loop `/home/peng/workspace/destroy_loop.log` EXIT0：apply72.6/export332.5/codegen586.3/probe173.4/match104.8s；S2 249/249·errors0·L1 646·link0；生成 `pal3/src/Misc/RoleAtt.cpp:59 void RoleAtt::Destroy()` 无 `result`。独立复核 PASS（含 amend 后重核）。主库 cherry-pick `72ee2c8da`→`07ca5e31e`；权威 loop `/home/peng/workspace/main_loop_roledestroy.log` EXIT0：apply70.1/export320.5/codegen579.5/probe174.3/match105.6s；同基线全绿。证据 ev_0503（A/resolved）。

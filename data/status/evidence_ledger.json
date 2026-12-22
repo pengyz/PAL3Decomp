@@ -8606,5 +8606,21 @@
       "verdict": "resolved",
       "note": "ev 2026-12-22; generated UICursor.cpp:57 passes g_nMiniGameParam; isolated loop S2 249/249 errors0 L1 646 link0; ownership UISceneFrm unverified"
     }
+  },
+  {
+    "id": "ev_0503",
+    "subject": "0x00451320 RoleAtt::Destroy return type",
+    "claim": "0x451320 ends 0x45134c call 0x445c10 HideAll then 0x451351 pop esi / 0x451352 ret with no EAX write; sole caller RoleAtt.cpp:37 dtor ignores return; sig_model int->void",
+    "evidence_refs": [
+      "objdump 0x451320-0x451353"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "ev 2026-12-22; isolated loop destroy_loop.log EXIT0 S2 249/249 errors0 L1 646 link0; generated void body"
+    }
   }
 ]
