@@ -8656,5 +8656,60 @@
       "verdict": "resolved",
       "note": "Generated pal3/src/Misc/PalScriptFadeInTimer.cpp:14 void PalScriptFadeInTimer::UpdateFadeIn(float); header :17 matches; only vtable slot2 0x438640 references it."
     }
+  },
+  {
+    "id": "ev_0506",
+    "subject": "UIScene::SetTexture 0x0043BEB0 return type",
+    "claim": "UIScene::SetTexture (0x0043BEB0) has no meaningful return value: normal path calls 0x401F90 then ret 8 with no EAX assignment; null path jumps to epilogue with EAX=fs:0 (TEB); direct callers ignore result; sig_model return changed signed __int32->void.",
+    "evidence_refs": [
+      "data/annotations/structs/UIScene.json:0x0043BEB0",
+      "/home/peng/workspace/pal3_wt_uiscene/pal3/src/UI/UIScene.cpp:603",
+      "/home/peng/workspace/settexture_loop.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "Isolated worktree loop EXIT0: S2 249/249, errors 0, L1 646, link0; objdump 0x43beb0-0x43bf84 reviewed; generated void UIScene::SetTexture(void*, char)."
+    }
+  },
+  {
+    "id": "ev_0507",
+    "subject": "0xC94 MiniGame3 helper object attribution",
+    "claim": "The 0xC94 object allocated once at 0x535120 is a MiniGame3-owned non-polymorphic helper (no vptr); PDB/RTTI contain no class name; UISceneFrm/DealUI/UISceneMap/PalScriptIdleObj are excluded by size and vptr evidence; +0xC90 is gbVisNode*; 0x5359B0 is thiscall with Scene* at +0 and double fVal returning void.",
+    "evidence_refs": [
+      "original/PAL3.exe.asm:464504",
+      "data/annotations/structs/MiniGame3.json:14",
+      "data/annotations/structs/UISceneFrm.json:386"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "Read-only investigation report, no file changes; binary layout evidence 0x535600/0x535650/0x535710/0x535930/0x5359B0; report recorded in docs/audit §51."
+    }
+  },
+  {
+    "id": "ev_0508",
+    "subject": "stage5 fail-open rules audit",
+    "claim": "Current generated tree has no varargs function-pointer calls; remaining fail-open rules: _fix_zero_param_calls strips args by system-header name (stage5_fixup.py:511/537), emit_cpp._is_noarg_stub (302-328) synthesizes void(void) for unannotated compiler_init/todo names, and nullsub call stripping matches member calls by name (emit_cpp.py:68-132); tightening needs isolated loop validation.",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py:511",
+      "pipeline/gen/stages/emit_cpp.py:302",
+      "pipeline/gen/stages/emit_cpp.py:68",
+      "tests/test_crt_sub_unskip.py:38"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-22",
+    "resolved": {
+      "date": "2026-12-22",
+      "verdict": "resolved",
+      "note": "Read-only static audit of generated tree and codegen rules; no files changed; stage5 varargs generic rewrite retired at stage5_fixup.py:3524-3529; report recorded in docs/audit §52."
+    }
   }
 ]
