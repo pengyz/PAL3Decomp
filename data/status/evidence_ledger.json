@@ -9134,10 +9134,109 @@
   },
   {
     "id": "ev_0532",
-    "subject": "CCBStageScene::SaveRolePos int return",
-    "claim": "0x00511C90 5B e9 0b 00 00 00 jmp 0x511CA0 (compiler_init_00511CA0, int, body writes EAX=519); no direct call; only 4byte ref .data init table 0x5807d0 _initterm (ignores EAX); no vtable/PDB. Current bool return inserts bool normalization (call+neg/sbb/neg+ret = 12B); return int should permit 5B tail-jmp and L1 +1.",
+    "subject": "0x00511C90 compiler init thunk (compiler_init_00511C90)",
+    "claim": "0x00511C90 is NOT CCBStageScene::SaveRolePos: PDB has ?SaveRolePos@CCBStageScene@@QAE_NXZ at 0x006B6885 size 290 bool (PAL3A), conflicting with 5B thunk. 0x00511C90-0x00511C94 = e9 0b 00 00 00 jmp 0x511CA0 (compiler_init_00511CA0, int, body EAX=519); only 4byte ref is .data 0x5807D0 init table, _initterm 0x556A9A calls void cdecl callback with no args and ignores EAX; no direct call/vtable/PDB for 0x511C90. Reattributed as free function compiler_init_00511C90 with void __cdecl() per _initterm callback ABI (void/int both 5B tail-jmp on MSVC6, bool 12B, so int is not uniquely proven). Expected L1 661->662.",
     "evidence_refs": [
-      "original/PAL3.exe 0x00511C90-0x00511C94;asm/pal3/decomp/CCBStageScene_SaveRolePosbool_00511c90.json;data/annotations/structs/CCBStageScene.json:1048-1059;pal3/src/Combat/CCBStageScene.cpp:1512-1515;data/status/s4_diff_detail.json 0x00511c90"
+      "original/PAL3.exe 0x00511C90-0x00511C94 5B e9 0b 00 00 00; 0x00511CA0-0x00511CD8 57B int compiler_init_00511CA0",
+      "data/annotations/structs/CCBStageScene.json (entry removed); data/annotations/functions.json:2923-2936 new 0x00511c90 compiler_init_00511C90; :2940 target source text",
+      "data/annotations/CHANGE_LOG.md:6754-6760",
+      "data/pdb/pdb_export.json ?SaveRolePos@CCBStageScene@@QAE_NXZ at 0x006B6885 size 290 bool (PAL3A, mismatch)",
+      "original/PAL3.exe .data 0x5807D0=0x511C90; _initterm 0x556A9A; no direct call/vtable"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-23",
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "0x511C90 归属纠正（compiler_init_00511C90）经 free-function match 合并后进入 L1：free_functions.cpp 该函数 match_L1=100% size 5B；主库权威 loop L1 698（/home/peng/workspace/main_loop_after_free_match.log），ev_0532 claim/refs 已按新归属更新"
+    }
+  },
+  {
+    "id": "ev_0533",
+    "subject": "free-function match coverage gap",
+    "claim": "compare_pal3.build_mangled_map only maps class methods (name contains ::); free functions are compiled C++-mangled but decomp names are bare, so 253 free obj symbols are unmatched except _WinMain@16 via base_idx. Offline adding vm.mangle_global(name, decomp signature) maps 308 free entries with 0 key conflicts, matches 165/253 free symbols (30 match_L1 + 135 partial), but changes match coverage/L1 metric and needs controlled loop. compiler_init_00511CA0 maps ?compiler_init_00511CA0@@YAHXZ but byte-compares partial (57B vs 32B, 14 diffs), not L1.",
+    "evidence_refs": [
+      "pipeline/compare_pal3.py:236 build_mangled_map; pipeline/compare_pal3.py:417 match_symbols; pipeline/ida/vc6_mangler.py mangle_global; /tmp/freefunc_audit.py /tmp/freefunc_detail.out; data/status/s4_baseline.json current L1=661; 253 free obj symbols matched=1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-23",
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "free-function map 已落主库：pipeline/compare_pal3.py + tests/test_free_function_match_map.py（主库 c08187e7f）；匹配 165 个 free 符号（30 直接 L1 + 135 partial + 6 既有 tail-jump 升级），matched 3693→3858，主库权威 loop L1 698（/home/peng/workspace/main_loop_after_free_match.log）"
+    }
+  },
+  {
+    "id": "ev_0534",
+    "subject": "0x00509130/0x00509140 compiler init",
+    "claim": "0x00509130 (5B jmp 0x00509140) and target 0x00509140 (59B write globals 0x17ABC8C/90/94/98, no this/ECX, no bool normalize) are compiler static-init thunk/target; only 4byte ref for thunk is initterm table 0x580784, _initterm 0x556A9A calls with no args and ignores EAX; no direct call/jmp, vtable slot, target 4byte ref; PDB names CCBStageRole::SetAlive@0x6A1CAB/25B and SetMaxBlend@0x6A1CC4/76B are PAL3A mismatches; reattribute both to free functions compiler_init_00509130/00509140 void cdecl() per initterm callback ABI.",
+    "evidence_refs": [
+      "original/PAL3.exe 0x00509130-0x00509134 5B e9 0b 00 00 00; 0x00509140-0x0050917A 59B",
+      "original/PAL3.exe .data 0x580784=0x00509130; _initterm 0x556A9A; no direct/vtable",
+      "data/annotations/structs/CCBStage.json (old SetAlive/SetMaxBlend methods removed); data/annotations/functions.json (new compiler_init entries); data/annotations/CHANGE_LOG.md Batch1",
+      "data/pdb/pdb_export.json CCBStageRole::SetAlive@0x6A1CAB 25B, SetMaxBlend@0x6A1CC4 76B (PAL3A mismatch)"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-23",
+    "resolved": null
+  },
+  {
+    "id": "ev_0535",
+    "subject": "0x004DB350/0x004DB360 compiler init",
+    "claim": "0x004DB350 (5B jmp 0x004DB360) and target 0x004DB360 (59B write globals 0x17A8E94/98/9C/A0, no this/ECX, no bool normalize) are compiler static-init thunk/target; only 4byte ref for thunk is initterm table 0x580660, _initterm 0x556A9A no-arg callback ignores EAX; no direct call/jmp/vtable/target 4byte ref; PDB CCBAI::RunValueAutomation@0x625A99/883B and SpecAI@0x625E0C/326B are PAL3A mismatches; reattribute to free functions compiler_init_004DB350/004DB360 void cdecl().",
+    "evidence_refs": [
+      "original/PAL3.exe 0x004DB350-0x004DB354 5B e9 0b 00 00 00; 0x004DB360-0x004DB39A 59B",
+      "original/PAL3.exe .data 0x580660=0x004DB350; _initterm 0x556A9A; no direct/vtable",
+      "data/annotations/structs/CCBAI.json (old RunValueAutomation/SpecAI methods removed); data/annotations/functions.json (new compiler_init entries); data/annotations/CHANGE_LOG.md Batch1",
+      "data/pdb/pdb_export.json CCBAI::RunValueAutomation@0x625A99 883B, SpecAI@0x625E0C 326B (PAL3A mismatch)"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-23",
+    "resolved": null
+  },
+  {
+    "id": "ev_0536",
+    "subject": "0x00509070/0x00509080 compiler init",
+    "claim": "0x00509070 (5B jmp 0x00509080) and target 0x00509080 (15B fld ds:0x56FF84; fadd st(0),st; fstp ds:0x17ABC60; ret, no this/ECX) are compiler static-init thunk/target; thunk only 4byte ref initterm 0x580778; no direct call/jmp/vtable/target 4byte ref; PDB CCBStageEffect::Init@0x69DB19/480B and GetLinkerIndex@0x69DCF9/233B are PAL3A mismatches; reattribute to compiler_init_00509070/00509080 void cdecl().",
+    "evidence_refs": [
+      "original/PAL3.exe 0x00509070-0x00509074 5B e9 0b 00 00 00; 0x00509080-0x0050908E 15B",
+      "original/PAL3.exe .data 0x580778=0x00509070; _initterm 0x556A9A; no direct/vtable",
+      "data/annotations/structs/CCBStageEffect.json (old Init/GetLinkerIndex methods removed); data/annotations/functions.json; data/annotations/CHANGE_LOG.md Batch2",
+      "data/pdb/pdb_export.json CCBStageEffect::Init@0x69DB19 480B, GetLinkerIndex@0x69DCF9 233B (PAL3A mismatch)"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-23",
+    "resolved": null
+  },
+  {
+    "id": "ev_0537",
+    "subject": "0x00509090 compiler init thunk",
+    "claim": "0x00509090 (5B jmp 0x005090A0) is compiler static-init thunk for already-free compiler_init_005090A0; only 4byte ref initterm 0x58077C; no direct call/jmp/vtable; target 0x005090A0 has no direct/vtable/other 4byte ref and writes globals; PDB CCBStageEffect::PreLoadEffGroup@0x69DDE2/154B is PAL3A mismatch; remove old method and add compiler_init_00509090 void cdecl().",
+    "evidence_refs": [
+      "original/PAL3.exe 0x00509090-0x00509094 5B e9 0b 00 00 00",
+      "original/PAL3.exe .data 0x58077C=0x00509090; _initterm 0x556A9A; no direct/vtable",
+      "data/annotations/structs/CCBStageEffect.json (old PreLoadEffGroup method removed); data/annotations/functions.json; data/annotations/CHANGE_LOG.md Batch2",
+      "data/pdb/pdb_export.json CCBStageEffect::PreLoadEffGroup@0x69DDE2 154B (PAL3A mismatch)"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-23",
+    "resolved": null
+  },
+  {
+    "id": "ev_0538",
+    "subject": "0x004DB270/0x004DB280 compiler init",
+    "claim": "0x004DB270 (5B jmp 0x004DB280) and target 0x004DB280 (11B mov eax,ds:0x56FBB0; mov ds:0x17A8E6C,eax; ret, no this/ECX) are compiler static-init thunk/target; thunk only 4byte ref initterm 0x580650; no direct call/jmp/vtable/target 4byte ref; PDB CCBAI::CastCureSpecStateMagic@0x624FB5/701B and CastCureSpecStateSkill@0x625272/635B are PAL3A mismatches; reattribute to compiler_init_004DB270/004DB280 void cdecl().",
+    "evidence_refs": [
+      "original/PAL3.exe 0x004DB270-0x004DB274 5B e9 0b 00 00 00; 0x004DB280-0x004DB28A 11B",
+      "original/PAL3.exe .data 0x580650=0x004DB270; _initterm 0x556A9A; no direct/vtable",
+      "data/annotations/structs/CCBAI.json (old CastCureSpecStateMagic/Skill methods removed); data/annotations/functions.json; data/annotations/CHANGE_LOG.md Batch2",
+      "data/pdb/pdb_export.json CCBAI::CastCureSpecStateMagic@0x624FB5 701B, CastCureSpecStateSkill@0x625272 635B (PAL3A mismatch)"
     ],
     "authority": "A",
     "status": "open",
