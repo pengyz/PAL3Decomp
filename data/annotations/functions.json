@@ -2920,10 +2920,24 @@
    "pending": false
   }
  },
+ "0x00511c90": {
+  "name": "compiler_init_00511C90",
+  "name_note": "保留：0x00511C90 是 0x00511CA0 的 5B jmp 初始化跳板（e9 0b 00 00 00 jmp 0x00511CA0）；原 CCBStageScene::SaveRolePos 系 PDB 错配（PDB ?SaveRolePos@CCBStageScene@@QAE_NXZ 在 0x006B6885/290B/bool，仅参考）；.data 初始化表 0x5807D0 唯一引用，_initterm 0x556A9A 无参调用忽略 EAX；编译器静态初始化入口族。",
+  "source": "[A级 2026-12-23 ev_0532] objdump/PE raw：0x00511C90 5B e9 0b 00 00 00 = jmp 0x00511CA0；唯一 4byte ref .data 0x5807D0（值 0x00511C90）；_initterm 0x556A9A（0x5569D1/0x5569CC push 0x580000/0x5809E8，循环 mov eax,[esi]; test eax,eax; call eax; add esi,4）无参调用忽略 EAX；无 direct call/jmp、无 vtable slot；目标 0x00511CA0 体写 EAX=519。原 methods 归属系 pdb_ret 错配，现改自由函数面。",
+  "source_note": "[evidence:A 2026-12-23·归属纠正] 原 CCBStageScene.json 0x00511C90 methods source=pdb_ret 误贴；PDB ?SaveRolePos@CCBStageScene@@QAE_NXZ=0x006B6885/290B/bool（PAL3A，仅参考）与 5B jmp 冲突；本函数为编译器初始化 5B 跳板，_initterm callback ABI 用 void。",
+  "evidence_level": "A",
+  "sig_model": {
+   "return": "void",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
  "0x00511ca0": {
   "name": "compiler_init_00511CA0",
   "name_note": "保留：编译器静态初始化入口；体 mov eax,ds:0x57003c / ret。",
-  "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；0 参编译器初始化族；调用面 CCBStageScene::SaveRolePos | [函数19登记批 收编形] 声明收编形（extern 兜底）（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
+  "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；0 参编译器初始化族；调用面 compiler_init_00511C90 | [函数19登记批 收编形] 声明收编形（extern 兜底）（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
   "sig_model": {
