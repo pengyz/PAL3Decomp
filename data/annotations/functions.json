@@ -4716,5 +4716,65 @@
    "varargs": false,
    "pending": false
   }
+ },
+ "0x00509130": {
+  "name": "compiler_init_00509130",
+  "name_note": "保留：0x00509130 是 0x00509140 的 5B jmp 初始化跳板（e9 0b 00 00 00 jmp 0x00509140）；原 CCBStage::SetAlive 归属系 PDB 错配（PDB CCBStageRole::SetAlive 在 0x006A1CAB/25B，仅参考）；.data 初始化表 0x580784 唯一引用，_initterm 0x556A9A 无参调用且忽略 EAX；编译器静态初始化入口族；ev_0534（A/open，已登记）。",
+  "source": "[A级 2026-12-23·归属纠正] objdump/PE raw：0x00509130 5B e9 0b 00 00 00 = jmp 0x00509140；唯一 4byte ref .data 0x580784（值 0x00509130）；_initterm 0x556A9A（0x5569D1/0x5569CC push 0x580000/0x5809E8，循环 mov eax,[esi]; test eax,eax; call eax; add esi,4）无参调用忽略 EAX；无 direct call/jmp、无 vtable slot；目标 0x00509140 二进制 59B（rdata load+add，当前 decomp 常量折叠成 48B）体写 4 个全局，无 this（ECX 可作临时寄存器）、无 bool 归一化；本次仅归属/void 不改 body，target 可能仍 partial，需 loop 实测。原 CCBStage.json methods 归属系 pdb_ret 错配，现改自由函数面。",
+  "source_note": "[evidence:A 2026-12-23·归属纠正] 原 CCBStage.json 0x00509130 methods source=pdb_ret 误贴；PDB CCBStageRole::SetAlive=0x006A1CAB/25B（PAL3A，仅参考）与 5B jmp 冲突；本函数为编译器初始化 5B 跳板，_initterm callback ABI 用 void；ev_0534（A/open，已登记）。",
+  "sig_note": "2026-12-23 A: 0x00509130 为 5B jmp 跳板；目标 0x00509140 二进制 59B（rdata load+add），当前 decomp 仍常量折叠成 48B；本次仅归属/void 不改 body，thunk 至多直接贡献 +1，target 可能仍 partial，需 loop 实测（ev_0534 A/open）。",
+  "evidence_level": "A",
+  "sig_model": {
+   "return": "void",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x00509140": {
+  "name": "compiler_init_00509140",
+  "name_note": "保留：0x00509140 是 0x00509130 的初始化目标（59B，写全局 4 个常量）；原 CCBStage::SetMaxBlend 归属系 PDB 错配（PDB CCBStageRole::SetMaxBlend 在 0x006A1CC4/76B，仅参考）；仅被 0x00509130 jmp 调，无自身 caller/vtable；编译器静态初始化入口族；ev_0534（A/open，已登记）。",
+  "source": "[A级 2026-12-23·归属纠正] objdump/PE raw：0x00509140 二进制 59B（rdata load+add，当前 decomp 常量折叠成 48B）体只写 4 个全局（0x17ABC8C/90/94/98），无 this（ECX 可作临时寄存器）、无 bool 归一化，ret；唯一入口调用为 0x00509130 的 5B jmp（该 thunk 唯一 4byte ref 为 .data 0x580784）；无 direct call/jmp、无 vtable slot、无其他 4byte ref。本次仅归属/void 不改 body，target 可能仍 partial，需 loop 实测。原 CCBStage.json methods 归属系 pdb_ret 错配，现改自由函数面。",
+  "source_note": "[evidence:A 2026-12-23·归属纠正] 原 CCBStage.json 0x00509140 methods source=pdb_ret 错配；PDB CCBStageRole::SetMaxBlend=0x006A1CC4/76B（PAL3A，仅参考）；本函数 59B 只写全局，无 this、无 bool 归一化，作 _initterm 初始化目标，ABI 用 void cdecl；ev_0534（A/open，已登记）。",
+  "sig_note": "2026-12-23 A: 目标体 0x00509140 二进制 59B（rdata load+add），当前 decomp 仍常量折叠成 48B；本次仅归属/void 不改 body，target 可能仍 partial，需 loop 实测（ev_0534 A/open）。",
+  "evidence_level": "A",
+  "sig_model": {
+   "return": "void",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x004db350": {
+  "name": "compiler_init_004DB350",
+  "name_note": "保留：0x004DB350 是 0x004DB360 的 5B jmp 初始化跳板（e9 0b 00 00 00 jmp 0x004DB360）；原 CCBAI::RunValueAutomation 归属系 PDB 错配（PDB CCBAI::RunValueAutomation 在 0x00625A99/883B/int，仅参考）；.data 初始化表 0x580660 唯一引用，_initterm 0x556A9A 无参调用且忽略 EAX；编译器静态初始化入口族；ev_0535（A/open，已登记）。",
+  "source": "[A级 2026-12-23·归属纠正] objdump/PE raw：0x004DB350 5B e9 0b 00 00 00 = jmp 0x004DB360；唯一 4byte ref .data 0x580660（值 0x004DB350）；_initterm 0x556A9A（0x5569D1/0x5569CC push 0x580000/0x5809E8，循环 mov eax,[esi]; test eax,eax; call eax; add esi,4）无参调用忽略 EAX；无 direct call/jmp、无 vtable slot；目标 0x004DB360 二进制 59B（rdata load+add，当前 decomp 常量折叠成 48B）体写 4 个全局，无 this（ECX 可作临时寄存器）、无 bool 归一化；本次仅归属/void 不改 body，target 可能仍 partial，需 loop 实测。原 CCBAI.json methods 归属系 pdb_ret 错配，现改自由函数面。",
+  "source_note": "[evidence:A 2026-12-23·归属纠正] 原 CCBAI.json 0x004DB350 methods source=pdb_ret 误贴；PDB CCBAI::RunValueAutomation=0x00625A99/883B/int（PAL3A，仅参考）与 5B jmp 冲突；本函数为编译器初始化 5B 跳板，_initterm callback ABI 用 void；ev_0535（A/open，已登记）。",
+  "sig_note": "2026-12-23 A: 0x004DB350 为 5B jmp 跳板；目标 0x004DB360 二进制 59B（rdata load+add），当前 decomp 仍常量折叠成 48B；本次仅归属/void 不改 body，thunk 至多直接贡献 +1，target 可能仍 partial，需 loop 实测（ev_0535 A/open）。",
+  "evidence_level": "A",
+  "sig_model": {
+   "return": "void",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x004db360": {
+  "name": "compiler_init_004DB360",
+  "name_note": "保留：0x004DB360 是 0x004DB350 的初始化目标（59B，写全局 4 个常量）；原 CCBAI::SpecAI 归属系 PDB 错配（PDB CCBAI::SpecAI 在 0x00625E0C/326B/bool，仅参考）；仅被 0x004DB350 jmp 调，无自身 caller/vtable；编译器静态初始化入口族；ev_0535（A/open，已登记）。",
+  "source": "[A级 2026-12-23·归属纠正] objdump/PE raw：0x004DB360 二进制 59B（rdata load+add，当前 decomp 常量折叠成 48B）体只写 4 个全局（0x17A8E94/98/9C/A0），无 this（ECX 可作临时寄存器）、无 bool 归一化，ret；唯一入口调用为 0x004DB350 的 5B jmp（该 thunk 唯一 4byte ref 为 .data 0x580660）；无 direct call/jmp、无 vtable slot、无其他 4byte ref。本次仅归属/void 不改 body，target 可能仍 partial，需 loop 实测。原 CCBAI.json methods 归属系 pdb_ret 错配，现改自由函数面。",
+  "source_note": "[evidence:A 2026-12-23·归属纠正] 原 CCBAI.json 0x004DB360 methods source=pdb_ret 错配；PDB CCBAI::SpecAI=0x00625E0C/326B/bool（PAL3A，仅参考）；本函数 59B 只写全局，无 this、无 bool 归一化，作 _initterm 初始化目标，ABI 用 void cdecl；ev_0535（A/open，已登记）。",
+  "sig_note": "2026-12-23 A: 目标体 0x004DB360 二进制 59B（rdata load+add），当前 decomp 仍常量折叠成 48B；本次仅归属/void 不改 body，target 可能仍 partial，需 loop 实测（ev_0535 A/open）。",
+  "evidence_level": "A",
+  "sig_model": {
+   "return": "void",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
  }
 }
