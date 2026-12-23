@@ -572,6 +572,24 @@ def _rsite_names_match(exp_name, got_name):
     return _ctor_dtor_family(exp_name) and _ctor_dtor_family(got_name)
 
 
+def _resolve_tail_jump_target(va_idx, unit_map, sn, tgt):
+    """尾跳目标裁决的本/原侧名字解析（纯函数，R15 单测点）。
+
+    [compiler_init_global 2026-12-23] globals.cpp 的 `_$E` 静态符号别名
+    （_compiler_init_alias，按字节形态钉到原 VA）没有 decomp 名；若我方 reloc
+    目标的别名 VA == 原 rel32 目标 VA，即目标同一（直接 VA 证据，不经名字），
+    补上原侧名字供 `decide_tail_jump_verdict` 使用。
+    """
+    ge = unit_map.get(sn)
+    if isinstance(ge, list):
+        ge = ge[0] if ge else None
+    our = ge['name'] if ge else None
+    orig = va_idx.get(tgt)
+    if orig is None and isinstance(ge, dict) and ge.get('va') == tgt:
+        orig = our
+    return our, orig
+
+
 def rsite_bucket(aligned, exp_name, got_name):
     """rsite 单站分账（纯函数，R15 单测点）——判据收窄 2026-10-15（lead 裁决选项 A）。
 
@@ -729,11 +747,8 @@ def compare_units(passing, flags, decomp_idx, mangled_map, base_idx,
                     if _rt == 0x14 and _off == 1:
                         _rel = int.from_bytes(text[idx0 + _off:idx0 + _off + 4], 'little', signed=True)
                         _tgt = e['va'] + _off + 4 + _rel
-                        _orig_t = va_idx.get(_tgt)
-                        _ge = _unit_map.get(_sn)
-                        if isinstance(_ge, list):
-                            _ge = _ge[0] if _ge else None
-                        _our_t = _ge['name'] if _ge else None
+                        _our_t, _orig_t = _resolve_tail_jump_target(
+                            va_idx, _unit_map, _sn, _tgt)
                         break
                 status = 'match_L1' if gc.decide_tail_jump_verdict(
                     True, text[idx0:idx0 + size], _our_t, _orig_t,

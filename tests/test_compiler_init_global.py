@@ -58,3 +58,15 @@ def test_aliases_static_init_symbols_by_bytes():
     # 非匹配的 static 代码符号不得被别名（例如不同字节/大小的 `_$E` 函数）
     funcs2 = {'_$E7': {'bytes': b'\x31\xc0\xc3', 'relocs': set(), 'reloc_sites': []}}
     assert cp._compiler_init_alias(funcs2, bytes(text), image_base, text_rva) == {}
+
+
+def test_tail_jump_target_alias_va_resolves():
+    # [compiler_init_global] 原侧无 decomp 名时：我方 reloc target 别名 VA
+    # 与原 rel32 目标 VA 相同 ⇒ 同一目标（直接 VA 证据，不经名字）。
+    um = {'_$E9': {'name': 'compiler_init_00516070',
+                   'va': 0x00516070, 'size': 14}}
+    our, orig = cp._resolve_tail_jump_target({}, um, '_$E9', 0x00516070)
+    assert our == orig == 'compiler_init_00516070'
+    # 别名 VA 不等时不放行
+    our, orig = cp._resolve_tail_jump_target({}, um, '_$E9', 0x00516080)
+    assert our == 'compiler_init_00516070' and orig is None

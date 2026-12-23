@@ -9417,5 +9417,43 @@
       "verdict": "resolved",
       "note": "2026-12-23 KP: 先 pilot 0x509270/0x509280（g_nCCBStageIsCollideRayState）"
     }
+  },
+  {
+    "id": "ev_0548",
+    "subject": "compiler_init source-level global init batch2 (0x509290/2a0, 0x516060/70/80/90)",
+    "claim": "0x005092A0 (14B: a1 98 ff 56 00 83 c0 11 a3 d8 b9 7a 01 c3) = g_nStatePanelT[0]+17 -> g_nCCBStageGetRoleHeightState(0x17AB9D8); thunk 0x00509290 5B e9 0b 00 00 00 in __xc table entry 0x580798. 0x00516070 (14B: a1 78 ff 57 00 83 c0 0c a3 8c cb 7a 01 c3) = g_nStatePanelL_dup[0]+12 -> g_nCCBAIWindow_17ACB8C(0x17ACB8C); thunk 0x00516060 in __xc 0x58082c. 0x00516090 (14B: a1 88 ff 57 00 83 c0 11 a3 88 cb 7a 01 c3) = g_nStatePanelT_dup[0]+17 -> g_nAIWindowBase(0x17ACB88); thunk 0x00516080 in __xc 0x580830. 0x5092a0 decomp exists; 0x516070/90 bodies unannotated. VC6 echo as ev_0547.",
+    "evidence_refs": [
+      "data/annotations/globals.json 0x017ab9d8/0x017acb88/0x017acb8c init+init_functions",
+      "original/PAL3.exe VA 0x00509290/0x005092a0/0x00516060/0x00516070/0x00516080/0x00516090; __xc table entries 0x580798/0x58082c/0x580830",
+      "asm/pal3/decomp/compiler_init_005092A0_005092a0.json",
+      "pipeline/gen/stages/emit_headers.py generate_globals_cpp init 分支; pipeline/compare_pal3.py _compiler_init_alias"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-23",
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "主库权威 loop /home/peng/workspace/batch2_init_loop2.log EXIT=0（apply 68.9s/export 332.7s/codegen 625.5s/probe 177.6s/match 105.8s；S2 249/249·errors0·L1 704→706·link 0）；globals.cpp 三条 init 生成、0x509290/2a0/516060/70/80/90 全 match_L1。"
+    }
+  },
+  {
+    "id": "ev_0549",
+    "subject": "compiler_init tail-jump alias VA resolution",
+    "claim": "compare_pal3 尾跳 L1 目标名裁决：我方 reloc 目标 _$E* 经 _compiler_init_alias 映射的 VA 与原 rel32 目标 VA 相同即视同一目标（_resolve_tail_jump_target 纯函数，不经 decomp 名）→ 0x00516060/0x00516080 由 partial(100%) 转 match_L1，L1 704→706",
+    "evidence_refs": [
+      "pipeline/compare_pal3.py:575-591",
+      "tests/test_compiler_init_global.py:62-77",
+      "/home/peng/workspace/batch2_match_only.log",
+      "data/status/s4_l1_identity_cur.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-23",
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "主库 match-only 实测 /home/peng/workspace/batch2_match_only.log L1 706，随后权威 loop /home/peng/workspace/batch2_init_loop2.log EXIT0 L1 706；pytest test_compiler_init_global + test_tail_jump_l1 + test_gbengine_reloc_sites 19 passed"
+    }
   }
 ]

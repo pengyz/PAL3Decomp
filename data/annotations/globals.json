@@ -12902,7 +12902,12 @@
   "name": "g_nCCBStageGetRoleHeightState",
   "name_note": "A: 指令 5092a8:\ta3 d8 b9 7a 01       \tmov    ds:0x17ab9d8,eax；写入点 compiler_init_005092A0(void)；旧名 dword_17AB9D8",
   "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "int"
+  "type": "int",
+  "init": "g_nStatePanelT[0] + 17",
+  "init_functions": {
+   "body": {"va": "0x005092a0", "size": 14},
+   "thunk": {"va": "0x00509290", "size": 5}
+  }
  },
  "0x017ab9dc": {
   "category": "game_state",
@@ -13021,13 +13026,23 @@
   "category": "const_data",
   "name": "g_nAIWindowBase",
   "source": "binary: CCBUI_SetupAIWindow: used as base offset (+86) | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "int"
+  "type": "int",
+  "init": "g_nStatePanelT_dup[0] + 17",
+  "init_functions": {
+   "body": {"va": "0x00516090", "size": 14},
+   "thunk": {"va": "0x00516080", "size": 5}
+  }
  },
  "0x017acb8c": {
   "category": "const_data",
   "name": "g_nCCBAIWindow_17ACB8C",
   "source": "binary:3 decomp refs, 4-byte access; cls=CCBAIWindow, 2 funcs | categorize: G3 分类标注：零写点+数据访问=常量表/初值（注册内入账）",
-  "type": "int"
+  "type": "int",
+  "init": "g_nStatePanelL_dup[0] + 12",
+  "init_functions": {
+   "body": {"va": "0x00516070", "size": 14},
+   "thunk": {"va": "0x00516060", "size": 5}
+  }
  },
  "0x017ace10": {
   "category": "game_state",
