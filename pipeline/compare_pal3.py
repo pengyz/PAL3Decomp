@@ -39,6 +39,7 @@ sys.path.insert(0, str(REPO / 'pipeline'))
 
 import gbengine_compare as gc   # noqa: E402  (parse_coff_obj, compare_bytes)
 import probe_compile as pc      # noqa: E402  (run_cl, INCLUDE_DIRS, wpath, OBJ_DIR)
+from pipeline.gen import annotation_view as _av   # noqa: E402  (compiler_init_entries)
 
 EXE = REPO / 'original' / 'PAL3.exe'
 DECOMP = REPO / 'asm' / 'pal3' / 'decomp'
@@ -447,6 +448,48 @@ def _identity_candidates(kind, cls):
     return out
 
 
+def _compiler_init_alias(funcs, text, image_base, text_rva):
+    """[compiler_init_global 2026-12-23] 源级全局初始化别名。
+
+    globals.cpp 单元里 VC6 为每个 `init` 全局定义自然生成 static 的 `_$E1`(body) +
+    `_$E2`(5B jmp thunk) 入口（obj 符号为 `_$E1`/`_$E2`，storage_class=3，不在通常
+    EXTERNAL 函数表里）。这里按 globals.json `init_functions` 声明的原函数 VA
+    （字节形态 + 重定位 don't-care）把它们对齐回原二进制地址，返回
+    `{obj_symbol: {'name','va','size'}}` 供 match_symbols 使用。
+    """
+    entries = _av.compiler_init_entries() or []
+    out = {}
+    if not entries:
+        return out
+    cand = [n for n in funcs if n.startswith('_$E')]
+    for ent in entries:
+        for role in ('body', 'thunk'):
+            r = ent.get(role)
+            if not isinstance(r, dict) or r.get('va') is None:
+                continue
+            rva = r['va']
+            rsz = r.get('size')
+            ro = rva - image_base - text_rva
+            if not rsz or ro < 0 or ro + rsz > len(text):
+                continue
+            orig = text[ro:ro + rsz]
+            nm = r.get('name') or ('compiler_init_%08X' % rva)
+            for sym in cand:
+                if sym in out:
+                    continue
+                info = funcs[sym]
+                if len(info.get('bytes', b'')) < rsz:
+                    continue
+                relocs = {x for x in info.get('relocs', ()) if x < rsz}
+                rmap = {o: t for (o, t, _s, _a) in info.get('reloc_sites', ()) if o < rsz}
+                res = gc.compare_bytes(info['bytes'][:rsz], orig, nm, verbose=False,
+                                       relocs=relocs, reloc_type_map=rmap, va=rva)
+                if res.get('perfect'):
+                    out[sym] = {'name': nm, 'va': rva, 'size': rsz}
+                    break
+    return out
+
+
 def match_symbols(funcs, mangled_map, base_idx):
     # [R6 签名键 20261120] 值=list(entry)——mangled 串=唯一身份键;
     # 同签名多址(MI 双 ??_G)聚合为 list, 交 compare_units 逐址择优
@@ -608,8 +651,23 @@ def compare_units(passing, flags, decomp_idx, mangled_map, base_idx,
             stats['compile_skip'] += 1
             print('  [%3d] COMPILE-SKIP %s (%s)' % (n, unit, hard or 'no obj'))
             continue
+        _is_globals_unit = os.path.basename(unit) == 'globals.cpp'
         funcs = gc.parse_coff_obj(obj)
-        matched = match_symbols(funcs, mangled_map, base_idx)
+        _unit_map = mangled_map
+        if _is_globals_unit:
+            # [compiler_init_global 2026-12-23] static `_$E*` 入口按 globals.json `init`
+            # 的 VA 字节形态对齐（只对本单元生效，不改全局 mangled_map）。只纳入
+            # 成功对齐的别名符号，不把 globals.cpp 里其余 `_$E*` 静态初始化函数
+            # 计入 symbols/unmatched（避免无谓噪声）。
+            _all = gc.parse_coff_obj(obj, include_static=True)
+            _alias = _compiler_init_alias(_all, text, image_base, text_rva)
+            if _alias:
+                _unit_map = dict(mangled_map)
+                _unit_map.update(_alias)
+                for _sym in _alias:
+                    if _sym in _all:
+                        funcs[_sym] = _all[_sym]
+        matched = match_symbols(funcs, _unit_map, base_idx)
         stats['symbols'] += len(funcs)
         stats['unmatched'] += len(funcs) - len(matched)
         # [R6 签名键] matched 计数=签名数; 比对数=签名×多址展开
@@ -672,7 +730,7 @@ def compare_units(passing, flags, decomp_idx, mangled_map, base_idx,
                         _rel = int.from_bytes(text[idx0 + _off:idx0 + _off + 4], 'little', signed=True)
                         _tgt = e['va'] + _off + 4 + _rel
                         _orig_t = va_idx.get(_tgt)
-                        _ge = mangled_map.get(_sn)
+                        _ge = _unit_map.get(_sn)
                         if isinstance(_ge, list):
                             _ge = _ge[0] if _ge else None
                         _our_t = _ge['name'] if _ge else None
@@ -747,7 +805,7 @@ def compare_units(passing, flags, decomp_idx, mangled_map, base_idx,
                 elif rtype == 0x06:    # IMAGE_REL_I386_DIR32
                     tgt = int.from_bytes(_orig[off:off + 4], 'little')
                 exp_name = va_idx.get(tgt) if tgt is not None else None
-                got_entry = mangled_map.get(sym_name)
+                got_entry = _unit_map.get(sym_name)
                 # [R6 签名键] list 化——目标名取首址(rsite 只比名字串, 多址同名)
                 if isinstance(got_entry, list):
                     got_entry = got_entry[0] if got_entry else None
@@ -773,7 +831,7 @@ def compare_units(passing, flags, decomp_idx, mangled_map, base_idx,
                     # [R2a-3] sub_ 自动名兜底（va_idx 缺自动名 + mangled_map 缺键）
                     if tgt is not None and not exp_name:
                         exp_name = gc.fallback_autoname(tgt)
-                        _ge2 = mangled_map.get(sym_name)
+                        _ge2 = _unit_map.get(sym_name)
                         # [多址聚合 2026-11-20] mangled_map 值=list(同签名多址),
                         # 取首项(名在同签名兄弟间一致——签名键唯一性)
                         if isinstance(_ge2, list):

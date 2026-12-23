@@ -9396,5 +9396,26 @@
     "status": "open",
     "created": "2026-12-23",
     "resolved": null
+  },
+  {
+    "id": "ev_0547",
+    "subject": "compiler_init VC6 dynamic initializer origin",
+    "claim": "compiler_init_XXXXXX 是 VC6 为源级全局变量动态初始化生成的编译器产物（_$E1 函数体 + _$E2 5B jmp thunk）：/O2 /Ob2 会把 thunk 内联掉（只剩 _ 直接 body）；#pragma inline_depth(0)/auto_inline(off)（或 /Ob1）下恢复 _/_ 成对（与 PAL3 0x509270/0x509280 同形：5B e9+11 NOP / 14B body a1+83c0+a3+c3）。⇒ 应改回 C++ 源级全局定义+初始化式，让编译器自然生成，不再当手写 free function 反编译；globals.json init/init_functions 为映射。",
+    "evidence_refs": [
+      "data/annotations/globals.json 0x017ab9dc init/init_functions",
+      "pipeline/gen/annotation_view.py compiler_init_entries",
+      "pipeline/gen/stages/emit_headers.py generate_globals_cpp init 分支",
+      "pipeline/compare_pal3.py _compiler_init_alias",
+      "tools/gbengine_compare.py parse_coff_obj(include_static=True)",
+      "VC6 复现 /tmp/vc6init2/pilot.cpp objdump _$E1/_ $E2"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-23",
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "2026-12-23 KP: 先 pilot 0x509270/0x509280（g_nCCBStageIsCollideRayState）"
+    }
   }
 ]

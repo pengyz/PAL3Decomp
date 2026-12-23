@@ -12909,7 +12909,12 @@
   "name": "g_nCCBStageIsCollideRayState",
   "name_note": "A: 指令 509288:\ta3 dc b9 7a 01       \tmov    ds:0x17ab9dc,eax；写入点 compiler_init_00509280(void)；旧名 dword_17AB9DC",
   "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "int"
+  "type": "int",
+  "init": "g_nStatePanelL[0] + 12",
+  "init_functions": {
+   "body": {"va": "0x00509280", "size": 14},
+   "thunk": {"va": "0x00509270", "size": 5}
+  }
  },
  "0x017abc60": {
   "category": "game_state",

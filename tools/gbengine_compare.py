@@ -84,8 +84,14 @@ def read_dll_bytes(dll_path, rva, size, text_section):
         return f.read(size)
 
 
-def parse_coff_obj(obj_path):
-    """Parse COFF .obj file, return dict of symbol_name -> (section_data, offset, size)."""
+def parse_coff_obj(obj_path, include_static=False):
+    """Parse COFF .obj file, return dict of symbol_name -> (section_data, offset, size).
+
+    include_static=True 时同时收 storage_class==3（STATIC）的代码符号——
+    [compiler_init_global 2026-12-23] VC6 为源级全局初始化生成的 `_$E1` body /
+    `_$E2` thunk 是 static 函数，只有比对侧显式纳入才能按 globals.json `init`
+    的 VA 绑定对齐到原二进制（默认 False 保持既有行为不变）。
+    """
     with open(obj_path, 'rb') as f:
         data = f.read()
 
@@ -193,7 +199,8 @@ def parse_coff_obj(obj_path):
         if not (sec['characteristics'] & 0x20):  # IMAGE_SCN_CNT_CODE
             continue
         # storage class 2 = EXTERNAL, type 0x20 = function
-        if sym['storage_class'] == 2 and (sym['type'] & 0x20):
+        # include_static=True 时也收 storage class 3（STATIC）的代码符号（`_$E*` 初始化体/跳板）。
+        if (sym['storage_class'] == 2 or (include_static and sym['storage_class'] == 3)) and (sym['type'] & 0x20):
             functions[sym['name']] = {
                 'section_idx': sec_idx,
                 'offset': sym['value'],

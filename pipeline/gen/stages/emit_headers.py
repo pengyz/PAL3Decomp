@@ -6586,6 +6586,24 @@ def generate_globals_cpp():
         if nm in _emitted_names:
             continue  # same name at another address: one definition wins
         _emitted_names.add(nm)
+        # [compiler_init_global 2026-12-23] 源级动态初始化：globals.json `init` 字段
+        # 把编译器生成的 _$E1 body + _$E2 thunk 对还原为 C++ 全局定义
+        # （视图见 annotation_view.compiler_init_entries）。pragma 局部关内联 =
+        # 在 /O2 /Ob2 下仍保留 5B jmp thunk（VC6 实验：/Ob2 会把 thunk 内联掉）。
+        _init_expr = (ann_info or {}).get('init')
+        if _init_expr:
+            _im = _re.match(r'(.+?)((?:\[[^\]]*\])+)$', tp)
+            if _im:
+                _itp = '%s %s%s' % (_im.group(1).strip(), nm, _im.group(2))
+            else:
+                _itp = '%s %s' % (tp, nm)
+            lines.append('#pragma inline_depth(0)')
+            lines.append('#pragma auto_inline(off)')
+            lines.append('extern %s = %s;' % (_itp, _init_expr))
+            lines.append('#pragma auto_inline(on)')
+            lines.append('#pragma inline_depth()')
+            inc += 1
+            continue
         # string globals: define from the exe bytes at the address
         if re.match(r'^a[A-Z]', nm) or tp.startswith('char['):
             s = _read_c_string(exe_data, addr)

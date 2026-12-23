@@ -264,7 +264,19 @@ def collect_functions(decomp_dir=None):
     free_funcs = []
     # [D2 计数可见 20261121] 静默丢弃改显式计数(5a7a3b86 静默吞教训同族)
     _census = {'empty': 0, 'sub_': 0, 'dtor_reject_no_identity': 0,
-               'dtor_emit': 0, 'dtor_reject_intent': 0, 'synthetic_skip': 0}
+               'dtor_emit': 0, 'dtor_reject_intent': 0, 'synthetic_skip': 0,
+               'compiler_init_global': 0}
+    # [compiler_init_global 2026-12-23] globals.json `init` 声明的编译器入口
+    # （_$E1 body / _$E2 thunk）改由源级全局初始化自然生成 → 不再作为手写函数发射。
+    _init_addrs = set()
+    try:
+        import annotation_view as _av_ci
+    except ImportError:
+        from pipeline.gen import annotation_view as _av_ci
+    for _e_ci in (_av_ci.compiler_init_entries(store=store) or []):
+        for _r_ci in (_e_ci.get('body'), _e_ci.get('thunk')):
+            if isinstance(_r_ci, dict) and _r_ci.get('va'):
+                _init_addrs.add('0x%08x' % _r_ci['va'])
     _recs = {}  # [#679] addr -> decomp 记录（供 B1 free 补发按 VA 取体）
 
     for f in sorted(decomp_dir.glob("*.json")):
@@ -283,6 +295,15 @@ def collect_functions(decomp_dir=None):
         sig = d.get('signature', '')
         if addr:
             _recs[addr.lower()] = d
+
+        # [compiler_init_global 2026-12-23] 源级全局初始化已接管的编译器入口跳过发射。
+        if addr and _init_addrs:
+            try:
+                if ('0x%08x' % int(addr, 16)) in _init_addrs:
+                    _census['compiler_init_global'] += 1
+                    continue
+            except (TypeError, ValueError):
+                pass
 
         if not code or not name:
             _census['empty'] += 1
@@ -627,9 +648,10 @@ def collect_functions(decomp_dir=None):
 
     if any(_census.values()):
         print('  [collect-census] 空/无名=%d sub_=%d | dtor形: 发射=%d 拒发(意图)=%d '
-              '拒发(无身份)=%d' % (
+              '拒发(无身份)=%d | compiler_init 全局初始化=%d' % (
                   _census['empty'], _census['sub_'], _census['dtor_emit'],
-                  _census['dtor_reject_intent'], _census['dtor_reject_no_identity']))
+                  _census['dtor_reject_intent'], _census['dtor_reject_no_identity'],
+                  _census['compiler_init_global']))
     return by_class, free_funcs
 
 

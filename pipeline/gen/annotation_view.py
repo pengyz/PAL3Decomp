@@ -204,6 +204,63 @@ def skip_functions(store=None):
     return d
 
 
+_COMPILER_INIT_CACHE = None
+
+
+def compiler_init_entries(store=None):
+    """[compiler_init_global 2026-12-23] 源级动态初始化全局视图（globals.json `init` 字段）。
+
+    字段含义：
+      `init`           — 源级初始化表达式；让 VC6 编译器自然生成 `_$E1` body +
+                         `_$E2` 5B jmp thunk（原二进制 CRT `.data` 表引用的形态）。
+      `init_functions` — 编译器为这个全局生成的两个入口 `{body:{va,size},thunk:{va,size}}`
+                         （全局 -> 函数地址的绑定；`name` 从 functions.json 同 VA 条目取）。
+
+    返回按全局 VA 升序的 list：
+      [{'global_va': int, 'global_name': str, 'expr': str,
+        'body': {'va': int, 'name': str|None, 'size': int|None},
+        'thunk': {'va': int, 'name': str|None, 'size': int|None} | None}]
+    """
+    global _COMPILER_INIT_CACHE
+    if _COMPILER_INIT_CACHE is not None:
+        return _COMPILER_INIT_CACHE
+    g = load_annotation_json('globals.json', store=store) or {}
+    f = load_annotation_json('functions.json', store=store) or {}
+    fn_name = {}
+    for k, v in (f.items() if isinstance(f, dict) else ()):
+        try:
+            fn_name['0x%08x' % int(str(k), 16)] = (v or {}).get('name') if isinstance(v, dict) else None
+        except Exception:
+            continue
+    out = []
+    for k, v in (g.items() if isinstance(g, dict) else ()):
+        if not isinstance(v, dict) or not v.get('init'):
+            continue
+        try:
+            gva = int(str(k), 16)
+        except Exception:
+            continue
+        ent = {'global_va': gva, 'global_name': v.get('name') or k,
+               'expr': str(v['init']), 'body': None, 'thunk': None}
+        ifs = v.get('init_functions') or {}
+        for role in ('body', 'thunk'):
+            r = ifs.get(role)
+            if not isinstance(r, dict):
+                continue
+            try:
+                rva = int(str(r.get('va')), 16)
+            except Exception:
+                continue
+            ent[role] = {'va': rva,
+                         'name': fn_name.get('0x%08x' % rva) or r.get('name'),
+                         'size': r.get('size')}
+        if ent['body'] is not None:
+            out.append(ent)
+    out.sort(key=lambda x: x['global_va'])
+    _COMPILER_INIT_CACHE = out
+    return out
+
+
 _LVAR_OVERRIDES_CACHE = None
 
 def lvar_overrides(addr, store=None):
@@ -287,6 +344,8 @@ def reset_caches():
     _ANNOTATION_JSON_CACHE.clear()
     global _TEMPLATE_BASES_CACHE
     _TEMPLATE_BASES_CACHE = None
+    global _COMPILER_INIT_CACHE
+    _COMPILER_INIT_CACHE = None
 
 
 def base_names(info):

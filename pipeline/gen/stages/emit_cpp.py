@@ -1606,6 +1606,15 @@ def _emit_free_functions_header(store, header_dir):
                        if isinstance(v, dict) and v.get('name')}
     except Exception:
         _skip_names = set()
+    # [compiler_init_global 2026-12-23] globals.json `init` 声明的编译器入口
+    # （_$E1 body / _$E2 thunk）由源级全局初始化自然生成 → 头里不再声明。
+    try:
+        for _e_ci in (_av_ff.compiler_init_entries(store=store) or []):
+            for _r_ci in (_e_ci.get('body'), _e_ci.get('thunk')):
+                if isinstance(_r_ci, dict) and _r_ci.get('name'):
+                    _skip_names.add(_r_ci['name'])
+    except Exception:
+        pass
     _scoped_skipped = 0
     _skip_decl = 0
     try:
