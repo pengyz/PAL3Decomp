@@ -70,3 +70,8 @@ def test_tail_jump_target_alias_va_resolves():
     # 别名 VA 不等时不放行
     our, orig = cp._resolve_tail_jump_target({}, um, '_$E9', 0x00516080)
     assert our == 'compiler_init_00516070' and orig is None
+    # 原侧有 auto 名（apply 移除旧方法后可能生成 sub_XXXX）但别名 VA 相同：
+    # 仍按直接 VA 证据判同一目标，不被 auto 名误降级
+    our, orig = cp._resolve_tail_jump_target(
+        {0x00516070: 'sub_516070'}, um, '_$E9', 0x00516070)
+    assert our == orig == 'compiler_init_00516070'

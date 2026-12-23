@@ -584,9 +584,13 @@ def _resolve_tail_jump_target(va_idx, unit_map, sn, tgt):
     if isinstance(ge, list):
         ge = ge[0] if ge else None
     our = ge['name'] if ge else None
-    orig = va_idx.get(tgt)
-    if orig is None and isinstance(ge, dict) and ge.get('va') == tgt:
+    # [compiler_init_global 2026-12-24] 别名 VA == 原 rel32 目标 VA 即同一目标：
+    # 原侧即使有 auto 名 sub_XXXX（apply 后旧方法被移除时生成）也不能因名字不等
+    # 把同址目标降级 partial；直接以我方别名名为准（va_idx 名字只作缺省回退）。
+    if isinstance(ge, dict) and ge.get('va') == tgt:
         orig = our
+    else:
+        orig = va_idx.get(tgt)
     return our, orig
 
 

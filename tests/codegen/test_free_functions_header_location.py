@@ -66,3 +66,32 @@ def test_same_location_dedup(tmp_path):
     _emit_free_functions_header(store, canonical_dir)
 
     assert (canonical_dir / "free_functions.h").exists()
+
+
+def test_init_va_skips_auto_named_free_decl(tmp_path, monkeypatch):
+    """compiler_init 入口按 VA 跳过头声明（无 functions.json 名时 auto 名回来）。"""
+    import sys
+    import types
+    sys.path.insert(0, str(REPO / "pipeline" / "gen"))
+    import annotation_view
+    from stages import emit_cpp
+
+    store = types.SimpleNamespace(
+        free_func_sigs={
+            "sub_4C6350": "int __fastcall sub_4C6350(CEffectSystem *_this)",
+            "KeepMe": "void KeepMe()",
+        },
+        free_func_addrs={"sub_4C6350": 0x4C6350, "KeepMe": 0x123456},
+        project_root=tmp_path,
+    )
+    monkeypatch.setattr(annotation_view, "skip_functions", lambda store=None: {})
+    monkeypatch.setattr(
+        annotation_view,
+        "compiler_init_entries",
+        lambda store=None: [{"body": {"va": 0x4C6350, "name": None}, "thunk": None}],
+    )
+    out = tmp_path / "pal3" / "src"
+    emit_cpp._emit_free_functions_header(store, out)
+    text = (out / "free_functions.h").read_text()
+    assert "sub_4C6350" not in text
+    assert "KeepMe" in text

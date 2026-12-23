@@ -5064,7 +5064,18 @@
   "category": "game_state",
   "name": "g_fRoleMoveSubModeThreshold",
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 flt_C10D44; BSS 零初始化域",
-  "type": "float"
+  "type": "float",
+  "init": "flt_56A984 * flt_56A744",
+  "init_functions": {
+   "body": {
+    "va": "0x00416770",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x00416760",
+    "size": 5
+   }
+  }
  },
  "0x00c10d48": {
   "category": "game_state",
@@ -9561,7 +9572,18 @@
   "name": "g_nMiniGameParamBackup",
   "name_note": "小游戏参数备份：UIGameFrm::_init_44f8d0@0x0044f8d0 第180行与 g_nMiniGameParam 比较；gbBinkVideo::LoadScreenScene@0x00533250 第94行用它恢复 g_nMiniGameParam；PalScript::Op_GetHS_UnHock_type 第25行写回。",
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_D92780; BSS 零初始化域",
-  "type": "unsigned int"
+  "type": "unsigned int",
+  "init": "g_nMiniGameParam",
+  "init_functions": {
+   "body": {
+    "va": "0x0044ef20",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x0044ef10",
+    "size": 5
+   }
+  }
  },
  "0x00d92785": {
   "category": "game_state",
@@ -11930,7 +11952,18 @@
   "name": "g_fCEffectSystemDestroyEffeState",
   "name_note": "A: 指令 4c6368:\td9 1d 78 99 de 00    \tfstp   DWORD PTR ds:0xde9978；消费点 CEffectSystem::DestroyEffect(void)；旧名 flt_DE9978",
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 flt_DE9978; BSS 零初始化域",
-  "type": "float"
+  "type": "float",
+  "init": "g_fCEffectSystemStateInitValue + g_fCEffectSystemStateInitValue",
+  "init_functions": {
+   "body": {
+    "va": "0x004c6360",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x004c6350",
+    "size": 5
+   }
+  }
  },
  "0x00de997c": {
   "category": "game_state",
@@ -14197,6 +14230,17 @@
   "name_note": "ev_0325: 0xdc25b8 .bss float；写点 0x452570（InitGlobal_DC25B8）：flds [0x56b1b8](12.0f); fadd st,st(0); fstps [0xdc25b8] ⇒ 24.0f；同族 0x452550 初始化 0xdc25bc=12.0f。",
   "source": "[batch link3-remaining 2026-12-19] 补 globals 0x00dc25b8 = float；A 级 objdump 写点 0x452570+0x452550 同族；BSS 零初始化。",
   "type": "float",
+  "init": "flt_56B1B8 + flt_56B1B8",
+  "init_functions": {
+   "body": {
+    "va": "0x00452570",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x00452560",
+    "size": 5
+   }
+  },
   "evidence_level": "A"
  },
  "0x00dc25bc": {
@@ -14204,14 +14248,36 @@
   "name": "flt_DC25BC",
   "name_note": "0xdc25bc .bss float；写点 0x452556（0x452550 把 0x56b1b8=12.0f 位型拷入）；同类 0xdc25b8 由 0x452570 写 24.0f。",
   "source": "[batch link-ab 2026-12-18] BSS 零初始化；A 级 objdump 写点；支持 0x452550 定义。",
-  "type": "float"
+  "type": "float",
+  "init": "flt_56B1B8",
+  "init_functions": {
+   "body": {
+    "va": "0x00452550",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x00452540",
+    "size": 5
+   }
+  }
  },
  "0x00de44a4": {
   "category": "game_state",
   "name": "flt_DE44A4",
   "name_note": "0xde44a4 .bss float；写点 0x4792d6（0x4792d0 把 0x56b7d4=12.0f 位型拷入）；同类 0xde44a0 由 0x4792f0 写 24.0f。",
   "source": "[batch link-ab 2026-12-18] BSS 零初始化；A 级 objdump 写点；支持 0x4792d0 定义。",
-  "type": "float"
+  "type": "float",
+  "init": "flt_56B7D4",
+  "init_functions": {
+   "body": {
+    "va": "0x004792d0",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x004792c0",
+    "size": 5
+   }
+  }
  },
  "0x00de7814": {
   "category": "game_state",

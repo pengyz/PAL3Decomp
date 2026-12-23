@@ -422,6 +422,7 @@ class DataStore:
         self.method_sigs = {}       # "ClassName::Method" -> decomp signature (ret-type lookup)
         self.declared_globals = set()  # already in globals.h
         self.free_func_sigs = {}    # "FuncName" -> "ret FuncName(params)" declaration
+        self.free_func_addrs = {}    # "FuncName" -> decomp VA (int); init header skip
         # [R91 2026-10-24·重归属战役] 地址归属索引 + 路由判定结果（reattrib.py 判定）
         self._free_candidates = []       # [(name, addr, sig)] decomp 无 :: 且 __thiscall
         self.method_addr_index = {}      # int addr -> (cls, method)
@@ -908,6 +909,10 @@ class DataStore:
                     _decl = free_sig_decl(_name, _sig)
                     if _decl is not None:
                         self.free_func_sigs[_name] = _decl
+                        try:
+                            self.free_func_addrs[_name] = int(str(_dd.get('address') or ''), 16)
+                        except (ValueError, TypeError):
+                            pass
 
         # [T27] 裸名方法的 method_sigs 喂入（补挂账：feed 断点）：注解
         # structs/*.json 的 methods 条目名多为**裸名**（ScriptPoolPage_Alloc /
@@ -981,6 +986,10 @@ class DataStore:
                 _decl = free_sig_decl(_name, _sig_n)
                 if _decl is not None:
                     self.free_func_sigs[_name] = _decl
+                    try:
+                        self.free_func_addrs[_name] = int(str(_addr_s), 16)
+                    except (ValueError, TypeError):
+                        pass
 
         # [R91 2026-10-24·重归属战役 1b/1c] 路由决策（裸名→地址→归属唯一，spec v2 §3）
         # 命中集 = 本批路由进类（collect/emit_headers 消费 routed_free）+ 自由声明移除

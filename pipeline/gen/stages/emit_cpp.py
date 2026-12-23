@@ -1608,11 +1608,19 @@ def _emit_free_functions_header(store, header_dir):
         _skip_names = set()
     # [compiler_init_global 2026-12-23] globals.json `init` 声明的编译器入口
     # （_$E1 body / _$E2 thunk）由源级全局初始化自然生成 → 头里不再声明。
+    # 按名跳过只覆盖 functions.json 有名字的入口；apply 移除旧方法后
+    # decomp 会以 auto 名（sub_XXXX）回来（如 0x4c6350/4c6360），故同时按 VA 跳过。
+    _skip_init_addrs = set()
     try:
         for _e_ci in (_av_ff.compiler_init_entries(store=store) or []):
             for _r_ci in (_e_ci.get('body'), _e_ci.get('thunk')):
                 if isinstance(_r_ci, dict) and _r_ci.get('name'):
                     _skip_names.add(_r_ci['name'])
+                if isinstance(_r_ci, dict) and _r_ci.get('va') is not None:
+                    try:
+                        _skip_init_addrs.add(int(_r_ci['va']))
+                    except (TypeError, ValueError):
+                        pass
     except Exception:
         pass
     _scoped_skipped = 0
@@ -1623,8 +1631,12 @@ def _emit_free_functions_header(store, header_dir):
         from pipeline.gen import annotation_view as _av_vf
     _va_free_names, _va_addrs_free, _va_cm_free = _av_vf.varargs_index(store=store)
     from pipeline.gen.stages.emit_headers import _add_varargs
+    _ff_addrs = getattr(store, 'free_func_addrs', None) or {}
     for fname, decl in sorted(store.free_func_sigs.items()):
         if fname in _skip_names:
+            _skip_decl += 1
+            continue
+        if _skip_init_addrs and _ff_addrs.get(fname) in _skip_init_addrs:
             _skip_decl += 1
             continue
         if fname in _va_free_names:
