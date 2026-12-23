@@ -9179,9 +9179,13 @@
       "data/pdb/pdb_export.json CCBStageRole::SetAlive@0x6A1CAB 25B, SetMaxBlend@0x6A1CC4 76B (PAL3A mismatch)"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-23",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "Batch1/2 merged; worktree loops: Batch1 L1 700 (+2 thunk), Batch2 L1 698 neutral; main_loop_after_batch1_batch2.log L1 700, S2 249/249, errors0, link0; commits dc604765a/374bf108c; docs audit §82/§83"
+    }
   },
   {
     "id": "ev_0535",
@@ -9194,9 +9198,13 @@
       "data/pdb/pdb_export.json CCBAI::RunValueAutomation@0x625A99 883B, SpecAI@0x625E0C 326B (PAL3A mismatch)"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-23",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "Batch1/2 merged; worktree loops: Batch1 L1 700 (+2 thunk), Batch2 L1 698 neutral; main_loop_after_batch1_batch2.log L1 700, S2 249/249, errors0, link0; commits dc604765a/374bf108c; docs audit §82/§83"
+    }
   },
   {
     "id": "ev_0536",
@@ -9209,9 +9217,13 @@
       "data/pdb/pdb_export.json CCBStageEffect::Init@0x69DB19 480B, GetLinkerIndex@0x69DCF9 233B (PAL3A mismatch)"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-23",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "Batch1/2 merged; worktree loops: Batch1 L1 700 (+2 thunk), Batch2 L1 698 neutral; main_loop_after_batch1_batch2.log L1 700, S2 249/249, errors0, link0; commits dc604765a/374bf108c; docs audit §82/§83"
+    }
   },
   {
     "id": "ev_0537",
@@ -9224,9 +9236,13 @@
       "data/pdb/pdb_export.json CCBStageEffect::PreLoadEffGroup@0x69DDE2 154B (PAL3A mismatch)"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-23",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "Batch1/2 merged; worktree loops: Batch1 L1 700 (+2 thunk), Batch2 L1 698 neutral; main_loop_after_batch1_batch2.log L1 700, S2 249/249, errors0, link0; commits dc604765a/374bf108c; docs audit §82/§83"
+    }
   },
   {
     "id": "ev_0538",
@@ -9237,6 +9253,68 @@
       "original/PAL3.exe .data 0x580650=0x004DB270; _initterm 0x556A9A; no direct/vtable",
       "data/annotations/structs/CCBAI.json (old CastCureSpecStateMagic/Skill methods removed); data/annotations/functions.json; data/annotations/CHANGE_LOG.md Batch2",
       "data/pdb/pdb_export.json CCBAI::CastCureSpecStateMagic@0x624FB5 701B, CastCureSpecStateSkill@0x625272 635B (PAL3A mismatch)"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-23",
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "Batch1/2 merged; worktree loops: Batch1 L1 700 (+2 thunk), Batch2 L1 698 neutral; main_loop_after_batch1_batch2.log L1 700, S2 249/249, errors0, link0; commits dc604765a/374bf108c; docs audit §82/§83"
+    }
+  },
+  {
+    "id": "ev_0539",
+    "subject": "0x00509270/0x00509280 compiler init",
+    "claim": "0x00509270 (5B jmp 0x00509280) and target 0x00509280 (14B mov eax,ds:0x56FF88; add eax,0xC; mov ds:0x17AB9DC,eax; ret, no this/bool) are compiler static-init thunk/target; thunk only 4byte ref initterm 0x580794; no direct call/vtable/target 4byte ref; PDB CCBStageRole::IsUnderMouse@0x6A2080/176B and IsCollideRay@0x6A2130/143B are PAL3A mismatches; reattribute to compiler_init_00509270/00509280 void cdecl().",
+    "evidence_refs": [
+      "original/PAL3.exe 0x00509270-0x00509274 5B e9 0b 00 00 00; 0x00509280-0x0050928D 14B",
+      "original/PAL3.exe .data 0x580794=0x00509270; _initterm 0x556A9A; no direct/vtable",
+      "data/annotations/structs/CCBStage.json (old methods removed); data/annotations/functions.json; data/annotations/globals.json; data/annotations/CHANGE_LOG.md Batch3"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-23",
+    "resolved": null
+  },
+  {
+    "id": "ev_0540",
+    "subject": "0x00509290/0x005092A0 compiler init",
+    "claim": "0x00509290 (5B jmp 0x005092A0) and target 0x005092A0 (14B mov eax,ds:0x56FF98; add eax,0x11; mov ds:0x17AB9D8,eax; ret, no this/bool) are compiler static-init thunk/target; thunk only 4byte ref initterm 0x580798; no direct call/vtable/target 4byte ref; PDB CCBStageRole::GetRoleRadius@0x6A21BF/252B and GetRoleHeight@0x6A22BB/43B are PAL3A mismatches; reattribute to compiler_init_00509290/005092A0 void cdecl().",
+    "evidence_refs": [
+      "original/PAL3.exe 0x00509290-0x00509294 5B e9 0b 00 00 00; 0x005092A0-0x005092AD 14B",
+      "original/PAL3.exe .data 0x580798=0x00509290; _initterm 0x556A9A; no direct/vtable",
+      "data/annotations/structs/CCBStage.json (old methods removed); data/annotations/functions.json; data/annotations/globals.json; data/annotations/CHANGE_LOG.md Batch3"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-23",
+    "resolved": null
+  },
+  {
+    "id": "ev_0541",
+    "subject": "0x004DB290/0x004DB2A0 compiler init",
+    "claim": "0x004DB290 (5B jmp 0x004DB2A0) and target 0x004DB2A0 (15B fld ds:0x56FBB0; fadd st(0),st; fstp ds:0x17A8E68; ret, no this/ECX, no bool) are compiler static-init thunk/target; thunk only 4byte ref initterm 0x580654; no direct call/jmp/vtable/target 4byte ref; PDB CCBAI::CastCureSpecStateItem@0x6254ED/621B and HasVeryPunyFiveMagicRole@0x62575A/196B are PAL3A mismatches; reattribute to compiler_init_004DB290/004DB2A0 void cdecl().",
+    "evidence_refs": [
+      "original/PAL3.exe 0x004DB290-0x004DB294 5B e9 0b 00 00 00; 0x004DB2A0-0x004DB2AE 15B",
+      "original/PAL3.exe .data 0x580654=0x004DB290; _initterm 0x556A9A; no direct/vtable",
+      "data/annotations/structs/CCBAI.json (old CastCureSpecStateItem/HasVeryPunyFiveMagicRole methods removed); data/annotations/functions.json; data/annotations/CHANGE_LOG.md Batch4",
+      "data/pdb/pdb_export.json CCBAI::CastCureSpecStateItem@0x6254ED 621B, HasVeryPunyFiveMagicRole@0x62575A 196B (PAL3A mismatch)"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-23",
+    "resolved": null
+  },
+  {
+    "id": "ev_0542",
+    "subject": "0x004DB2B0/0x004DB2C0 compiler init",
+    "claim": "0x004DB2B0 (5B jmp 0x004DB2C0) and target 0x004DB2C0 (57B load globals 0x56FBB8/BC/C0/C4, add 0x77/0x6B, store 0x17A8E74/78/7C/80, ret; no this, no bool normalization, EAX leftover) are compiler static-init thunk/target; thunk only 4byte ref initterm 0x580658; no direct call/jmp/vtable/target 4byte ref; PDB CCBAI::CreateValueAutomation@0x62581E/109B and AddValueFunction@0x62588B/318B are PAL3A mismatches; reattribute to compiler_init_004DB2B0/004DB2C0 void cdecl().",
+    "evidence_refs": [
+      "original/PAL3.exe 0x004DB2B0-0x004DB2B4 5B e9 0b 00 00 00; 0x004DB2C0-0x004DB2F8 57B",
+      "original/PAL3.exe .data 0x580658=0x004DB2B0; _initterm 0x556A9A; no direct/vtable",
+      "data/annotations/structs/CCBAI.json (old CreateValueAutomation/AddValueFunction methods removed); data/annotations/functions.json; data/annotations/CHANGE_LOG.md Batch4",
+      "data/pdb/pdb_export.json CCBAI::CreateValueAutomation@0x62581E 109B, AddValueFunction@0x62588B 318B (PAL3A mismatch)"
     ],
     "authority": "A",
     "status": "open",
