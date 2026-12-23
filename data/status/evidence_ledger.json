@@ -9310,9 +9310,13 @@
       "data/pdb/pdb_export.json CCBAI::CastCureSpecStateItem@0x6254ED 621B, HasVeryPunyFiveMagicRole@0x62575A 196B (PAL3A mismatch)"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-23",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "Batch4 merged; batch4_loop.log L1 700 neutral, main_loop_after_batch4.log L1 700, S2 249/249, errors0, link0; commit 6cdb3391b; docs audit §85"
+    }
   },
   {
     "id": "ev_0542",
@@ -9325,9 +9329,13 @@
       "data/pdb/pdb_export.json CCBAI::CreateValueAutomation@0x62581E 109B, AddValueFunction@0x62588B 318B (PAL3A mismatch)"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-23",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "Batch4 merged; batch4_loop.log L1 700 neutral, main_loop_after_batch4.log L1 700, S2 249/249, errors0, link0; commit 6cdb3391b; docs audit §85"
+    }
   },
   {
     "id": "ev_0543",
@@ -9353,6 +9361,36 @@
       "original/PAL3.exe .data 0x58078C=0x005091D0; _initterm 0x556A9A; no direct/vtable",
       "data/annotations/structs/CCBStage.json (old OnChangeAction/CheckAction methods removed); data/annotations/functions.json; data/annotations/structs/tagStageRoleData.json; data/annotations/CHANGE_LOG.md Batch5",
       "data/pdb/pdb_export.json CCBStageRole::OnChangeAction@0x6A1D42 136B, CheckAction@0x6A1DCA 62B (PAL3A mismatch)"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-23",
+    "resolved": null
+  },
+  {
+    "id": "ev_0545",
+    "subject": "0x004DB3A0/0x004DB3B0 compiler init",
+    "claim": "0x004DB3A0/0x004DB3B0 为 CCBSystem 编译器静态初始化入口：0x004DB3A0 5B jmp 0x004DB3B0；0x004DB3B0 57B 写 4 个全局（0x17A8EA4/A8/AC/B0，rdata 0x56FBC8/CC/D0/D4 各 +0x36）；.data initterm 表项 0x580664 唯一 4byte ref；除自身 tail-jmp 外无其他 direct call/jmp，无 vtable、无 this、无 bool 归一化；旧 InitCmdTable1_thunk/InitCmdTable1 归属 unverified（source 仅 sig-normalized 清理注记），PDB 无同名条目，应改 free compiler_init_004DB3A0/004DB3B0 void cdecl 0 参。",
+    "evidence_refs": [
+      "original/PAL3.exe 0x004DB3A0-0x004DB3A4 5B e9 0b 00 00 00; 0x004DB3B0-0x004DB3E8 57B",
+      "original/PAL3.exe .data 0x580664=0x004DB3A0; _initterm 0x556A9A; table 0x580000..0x5809E8; no other direct/vtable",
+      "data/annotations/structs/CCBSystem.json (old InitCmdTable1_thunk/InitCmdTable1 methods); data/annotations/functions.json; data/annotations/CHANGE_LOG.md Batch6",
+      "data/pdb/pdb_export.json 全量搜索 InitCmdTable1/InitCmdTable2 0 命中（PAL3A 无同名参考）"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-23",
+    "resolved": null
+  },
+  {
+    "id": "ev_0546",
+    "subject": "0x004DB3F0/0x004DB400 compiler init",
+    "claim": "0x004DB3F0/0x004DB400 为 CCBSystem 编译器静态初始化入口：0x004DB3F0 5B jmp 0x004DB400；0x004DB400 57B 写 4 个全局（0x17A8EB4/B8/BC/C0，rdata 0x56FBB8/BC/C0/C4，首项 +0x79（121）其余 +0x6D（109））；.data initterm 表项 0x580668 唯一 4byte ref；除自身 tail-jmp 外无其他 direct call/jmp，无 vtable、无 this、无 bool 归一化；旧 InitCmdTable2_thunk/InitCmdTable2 归属 unverified（source 仅 sig-normalized 清理注记），PDB 无同名条目，应改 free compiler_init_004DB3F0/004DB400 void cdecl 0 参。",
+    "evidence_refs": [
+      "original/PAL3.exe 0x004DB3F0-0x004DB3F4 5B e9 0b 00 00 00; 0x004DB400-0x004DB438 57B",
+      "original/PAL3.exe .data 0x580668=0x004DB3F0; _initterm 0x556A9A; table 0x580000..0x5809E8; no other direct/vtable",
+      "data/annotations/structs/CCBSystem.json (old InitCmdTable2_thunk/InitCmdTable2 methods); data/annotations/functions.json; data/annotations/CHANGE_LOG.md Batch6",
+      "data/pdb/pdb_export.json 全量搜索 InitCmdTable1/InitCmdTable2 0 命中（PAL3A 无同名参考）"
     ],
     "authority": "A",
     "status": "open",
