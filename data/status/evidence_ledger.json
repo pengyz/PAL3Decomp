@@ -6841,9 +6841,13 @@
       "data/status/s4_diff_detail.json 0x004b7b60,0x004c2600"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-20",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "stage5 _fix_c2440_scalar_from_ptr misclassified float member arithmetic as pointer RHS; fixed pointerish -> / (* branches with _c2440_rhs_has_top_level_arith (comments stripped, preserves &, ptr-N, explicit casts, env switch); 1707 lines/122 files exact cast removals; worktree loop c2440_loop.log EXIT0? actual completed with L1 661 (assert expected 660 => EXIT1 only); main loop main_loop_after_c2440fp.log EXIT0 L1 661; gains 0x4c2600 CEffSParticle::UpdateDelta + 0x4c8e10 CEffgbParticle::Destroy; main commit c036aa386; review-531 PASS."
+    }
   },
   {
     "id": "ev_0413",
