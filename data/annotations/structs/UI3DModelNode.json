@@ -137,11 +137,17 @@
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
-    "params": [],
+    "params": [
+     {
+      "type": "float",
+      "name": "fAngle"
+     }
+    ],
     "varargs": false,
     "pending": false
    },
-   "name_note": " | 债清偿定谳20261121: debt_ready——真体洁净: 浮点累加+计数器16回绕(动画相位驱动) (probe23函数头验证+probe24就地反编译) | 债清偿20261121: probe24就地反编译体洁净→摘declaration_only恢复体发射; skip孪生同步摘除 | 原注：B级：`0x004B7B60` 与 ScreenEffectNode 同形（fld [esp+4]/fadd [ecx+0x5c]/fstp [ecx+0x5c]）⇒ 角度累加；成员 +0x5c 同 #395。"
+   "name_note": " | 债清偿定谳20261121: debt_ready——真体洁净: 浮点累加+计数器16回绕(动画相位驱动) (probe23函数头验证+probe24就地反编译) | 债清偿20261121: probe24就地反编译体洁净→摘declaration_only恢复体发射; skip孪生同步摘除 | 原注（2026-12-23 按 55B 本体校正）：`0x004B7B60` 与 ScreenEffectNode 同形（fld [esp+4]/fadd [ecx+0x60]/fst [ecx+0x60]；条件分支后再 fstp [ecx+0x60]）⇒ 角度累加；+0x60 是 m_fRotationAccum（float 累加），+0x5c 是 m_nTransformRingIndex（inc/16 回绕）。",
+   "sig_note": "2026-12-23 A（ev_0411；review-next-void3 PASS 签名方案）：0x004B7B60–0x004B7B96 共 55B，体首 d9442404 fld [esp+4] → d8 41 60 fadd [ecx+0x60] → d9 51 60 fst [ecx+0x60]，条件分支后再 d9 59 60 fstp [ecx+0x60]（非单步 fadd/fstp），体尾 c20400 ret 4 ⇒ thiscall 且缺 1 个 float 栈参；sig_model.params 补 float fAngle。ecx+0x60 为 float 累加（当前 m_fRotationAccum 注 int 属独立字段校正，本次不改），ecx+0x5c 为 m_nTransformRingIndex（inc/16 回绕）。唯一 4-byte 绝对引用为 vtable 0x0056F404 slot12 @0x56F434，无直接 call/jmp/其他数据引用；UINote::CallVtableMethod @0x52B030 经同一 slot12 传 1 个 float 作旁证（具体类身份未唯一证明）。ev_0412/C2440 已先合入；补参后预期 L1-neutral（661→661，待本次 loop 实测；当前仍卡 x87 flags/未初始化 v3/v4，不因补参进 L1）。"
   },
   "0x004b7ba0": {
    "name": "ClearBoneMatrices",
