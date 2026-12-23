@@ -6820,15 +6820,19 @@
     "claim": "0x004b7b60 原二进制 fld [esp+4] 证明有 1 个 float 栈参数（d9442404 d84160 ... c20400；size55）；annotation params [] 缺参。但当前生成源码经 stage5_fixup._fix_c2440_scalar_from_ptr 误插入 (double)(unsigned long) 转换导致额外 __ftol/栈帧（s4 true_compiled_len77 vs size55，n_diff47），单改 annotation 不能修正字节；记录 open，待 codegen 误判修复后再补参。",
     "evidence_refs": [
       "original/PAL3.exe 0x004b7b60 d9442404d84160d81524a65600d95160...",
-      "asm/pal3/decomp/UI3DModelNode_AddRotationAnglevoid_004b7b60.json",
+      "asm/pal3/decomp/UI3DModelNode_AddRotationAnglefloat_004b7b60.json (申请前为 ...void_...，apply/export 后已正名)",
       "pal3/src/Misc/UI3DModelNode.cpp:333-349",
       "data/status/s4_diff_detail.json 0x004b7b60",
-      "pipeline/gen/stages/stage5_fixup.py:5015-5043"
+      "pipeline/gen/stages/stage5_fixup.py:5296-5373"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-20",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "0x004b7b60 55B, fld [esp+4]+ret 4 proves one float stack param; annotation params [] fixed to float fAngle (UI3DModelNode.json:140-145) plus name_note +0x5c index/+0x60 float accumulator correction; review-next-void3 PASS; worktree loop addrotationangle_loop.log EXIT0 L1-neutral 661; main cherry-pick de15d7ce3; main loop main_loop_after_addrotationangle.log EXIT0 L1 661; generated AddRotationAngle(float) partial 14.5->27.3%, remains partial due Hex-Rays x87 flags (c0/c3 v3/v4 uninitialized; no fcom/fnstsw in decomp, not stage3/5 removable) documented as no-fix."
+    }
   },
   {
     "id": "ev_0412",
@@ -9127,5 +9131,17 @@
       "verdict": "resolved",
       "note": "Body semantic verified: 0x004322A0 20B appends nVal to m_scriptMain via 0x432770 PtrArray::SetAt(m_nSize,nVal); no bool return; only caller 0x434C5E ignores EAX; no vtable/4byte. Renamed IfAnyScriptRunning->AddScript (old name/PDB 0x4A016C misattached); review-next-void3 PASS; worktree loop addscript_loop.log EXIT0 L1-neutral 659; generated PalScriptMgr.h:331 void AddScript(int)/cpp:3193; main cherry-pick 24e7de788; main loop main_loop_after_addscript.log EXIT0 L1 659."
     }
+  },
+  {
+    "id": "ev_0532",
+    "subject": "CCBStageScene::SaveRolePos int return",
+    "claim": "0x00511C90 5B e9 0b 00 00 00 jmp 0x511CA0 (compiler_init_00511CA0, int, body writes EAX=519); no direct call; only 4byte ref .data init table 0x5807d0 _initterm (ignores EAX); no vtable/PDB. Current bool return inserts bool normalization (call+neg/sbb/neg+ret = 12B); return int should permit 5B tail-jmp and L1 +1.",
+    "evidence_refs": [
+      "original/PAL3.exe 0x00511C90-0x00511C94;asm/pal3/decomp/CCBStageScene_SaveRolePosbool_00511c90.json;data/annotations/structs/CCBStageScene.json:1048-1059;pal3/src/Combat/CCBStageScene.cpp:1512-1515;data/status/s4_diff_detail.json 0x00511c90"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-23",
+    "resolved": null
   }
 ]
