@@ -9273,9 +9273,13 @@
       "data/annotations/structs/CCBStage.json (old methods removed); data/annotations/functions.json; data/annotations/globals.json; data/annotations/CHANGE_LOG.md Batch3"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-23",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "Batch3 merged; batch3_loop.log L1 700 neutral, main_loop_after_batch3.log L1 700, S2 249/249, errors0, link0; commit 131ed9fba; docs audit §84"
+    }
   },
   {
     "id": "ev_0540",
@@ -9287,9 +9291,13 @@
       "data/annotations/structs/CCBStage.json (old methods removed); data/annotations/functions.json; data/annotations/globals.json; data/annotations/CHANGE_LOG.md Batch3"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-23",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-23",
+      "verdict": "resolved",
+      "note": "Batch3 merged; batch3_loop.log L1 700 neutral, main_loop_after_batch3.log L1 700, S2 249/249, errors0, link0; commit 131ed9fba; docs audit §84"
+    }
   },
   {
     "id": "ev_0541",
@@ -9315,6 +9323,36 @@
       "original/PAL3.exe .data 0x580658=0x004DB2B0; _initterm 0x556A9A; no direct/vtable",
       "data/annotations/structs/CCBAI.json (old CreateValueAutomation/AddValueFunction methods removed); data/annotations/functions.json; data/annotations/CHANGE_LOG.md Batch4",
       "data/pdb/pdb_export.json CCBAI::CreateValueAutomation@0x62581E 109B, AddValueFunction@0x62588B 318B (PAL3A mismatch)"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-23",
+    "resolved": null
+  },
+  {
+    "id": "ev_0543",
+    "subject": "0x00509180/0x00509190 compiler init",
+    "claim": "0x00509180/0x00509190 为 CCBStage 编译器静态初始化入口：0x509180 5B jmp 0x509190；0x509190 57B 写 g_StageRoleData 4 个全局（0x17ABC9C/A0/A4/A8，rdata 0x56FF98/9C/A0/A4 +0x36）；.data initterm 表项 0x580788 唯一 4byte ref，无 direct call/jmp/vtable；原 SetVisible/SetPause 为 PDB 同名异址错配，应改 free compiler_init_00509180/90 void cdecl 0参。",
+    "evidence_refs": [
+      "original/PAL3.exe 0x00509180-0x00509184 5B e9 0b 00 00 00; 0x00509190-0x005091C8 57B",
+      "original/PAL3.exe .data 0x580788=0x00509180; _initterm 0x556A9A; no direct/vtable",
+      "data/annotations/structs/CCBStage.json (old SetVisible/SetPause methods removed); data/annotations/functions.json; data/annotations/structs/tagStageRoleData.json; data/annotations/CHANGE_LOG.md Batch5",
+      "data/pdb/pdb_export.json CCBStageRole::SetVisible@0x6A1D10 25B, SetPause@0x6A1D29 25B (PAL3A mismatch)"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-23",
+    "resolved": null
+  },
+  {
+    "id": "ev_0544",
+    "subject": "0x005091D0/0x005091E0 compiler init",
+    "claim": "0x005091D0/0x005091E0 为 CCBStage 编译器静态初始化入口：0x5091D0 5B jmp 0x5091E0；0x5091E0 57B 写 g_StageRoleData 4 个全局（0x17ABCAC/B0/B4/B8，rdata 0x56FF88/8C/90/94，首项+0x79/其余+0x6D）；.data initterm 表项 0x58078C 唯一 4byte ref，无 direct call/jmp/vtable；原 OnChangeAction/CheckAction 为 PDB 同名异址错配，应改 free compiler_init_005091D0/1E0 void cdecl 0参。",
+    "evidence_refs": [
+      "original/PAL3.exe 0x005091D0-0x005091D4 5B e9 0b 00 00 00; 0x005091E0-0x00509218 57B",
+      "original/PAL3.exe .data 0x58078C=0x005091D0; _initterm 0x556A9A; no direct/vtable",
+      "data/annotations/structs/CCBStage.json (old OnChangeAction/CheckAction methods removed); data/annotations/functions.json; data/annotations/structs/tagStageRoleData.json; data/annotations/CHANGE_LOG.md Batch5",
+      "data/pdb/pdb_export.json CCBStageRole::OnChangeAction@0x6A1D42 136B, CheckAction@0x6A1DCA 62B (PAL3A mismatch)"
     ],
     "authority": "A",
     "status": "open",
