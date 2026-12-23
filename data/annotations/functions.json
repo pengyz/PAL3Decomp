@@ -870,6 +870,62 @@
    "pending": false
   }
  },
+ "0x00509270": {
+  "name": "compiler_init_00509270",
+  "name_note": "保留：0x00509270 是 0x00509280 的 5B jmp 初始化跳板（e9 0b 00 00 00 jmp 0x00509280）；原 CCBStage::IsUnderMouse 系 PDB 错配（PDB CCBStageRole::IsUnderMouse 在 0x006A2080/176B/bool，仅参考）；.data 初始化表 0x580794 唯一引用，_initterm 0x556A9A 无参调用忽略 EAX；编译器静态初始化入口族（ev_0539 A/open，已登记）。",
+  "source": "[A级 2026-12-23 Batch3] objdump/PE raw：0x00509270–0x00509274 共5B e9 0b 00 00 00 = jmp 0x00509280；唯一 4byte ref .data 0x580794（值 0x00509270，_initterm 表 [0x580000,0x5809e8) 表项）；_initterm 0x556A9A（0x5569D1/0x5569CC push 0x580000/0x5809E8，循环 mov eax,[esi]; test eax,eax; je +2; call eax; add esi,4）无参调用忽略 EAX；除自身 jmp 外无其他调用或跳转、无 vtable slot；目标 0x00509280 14B mov eax,ds:0x56FF88; add eax,0xC; mov ds:0x17AB9DC,eax; ret，无 this、无 bool 归一化；原 CCBStage methods 归属系 pdb_ret 错配，现改自由函数面。",
+  "source_note": "[evidence:A 2026-12-23·归属纠正] 原 CCBStage.json 0x00509270 methods source=pdb_ret 误贴 IsUnderMouse；PDB 同名异址 0x006A2080/176B/bool（PAL3A，仅参考）与 5B jmp 冲突；本函数为编译器初始化 5B 跳板，_initterm callback ABI 用 void（ev_0539 A/open，已登记）。",
+  "evidence_level": "A",
+  "sig_model": {
+   "return": "void",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x00509280": {
+  "name": "compiler_init_00509280",
+  "name_note": "保留：编译器静态初始化入口；体 mov eax,ds:0x56FF88 / add eax,0xC / mov ds:0x17AB9DC,eax / ret（14B，写 0x17AB9DC = [0x56FF88]+12）；唯一入口为 0x00509270 5B jmp 跳板（initterm 0x580794），无 this；原 CCBStage::IsCollideRay 系 PDB 错配（PDB CCBStageRole::IsCollideRay 在 0x006A2130/143B/bool(gbRay)，仅参考；ev_0539 A/open，已登记）。",
+  "source": "[A级 2026-12-23 Batch3] objdump/PE raw：0x00509280–0x0050928D 共14B a1 88 ff 56 00 83 c0 0c a3 dc b9 7a 01 c3 = mov eax,ds:0x56FF88; add eax,0xC; mov ds:0x17AB9DC,eax; ret；除自身 jmp 外无其他调用或跳转；raw 4byte 引用对 0x00509280 为0（仅 0x00509270 相对 tail-jmp 到达）；vtable 无命中；无 this、无 bool 归一化；原 CCBStage methods 归属系 pdb_ret 错配，PDB 同名异址（PDB CCBStageRole::IsCollideRay 在 0x006A2130/143B/bool(gbRay)，仅参考）。",
+  "source_note": "[evidence:A 2026-12-23·归属纠正] 原 CCBStage.json 0x00509280 methods source=pdb_ret 误贴 IsCollideRay；PDB 同名异址 0x006A2130/143B/bool(gbRay)（PAL3A，仅参考）与 14B 初始化体冲突；本函数为编译器静态初始化入口，_initterm callback ABI 用 void（ev_0539 A/open，已登记）。",
+  "evidence_level": "A",
+  "sig_model": {
+   "return": "void",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x00509290": {
+  "name": "compiler_init_00509290",
+  "name_note": "保留：0x00509290 是 0x005092A0 的 5B jmp 初始化跳板（e9 0b 00 00 00 jmp 0x005092A0）；原 CCBStage::GetRoleRadius 系 PDB 错配（PDB CCBStageRole::GetRoleRadius 在 0x006A21BF/252B/float，仅参考）；.data 初始化表 0x580798 唯一引用，_initterm 0x556A9A 无参调用忽略 EAX；编译器静态初始化入口族（ev_0540 A/open，已登记）。",
+  "source": "[A级 2026-12-23 Batch3] objdump/PE raw：0x00509290–0x00509294 共5B e9 0b 00 00 00 = jmp 0x005092A0；唯一 4byte ref .data 0x580798（值 0x00509290，_initterm 表 [0x580000,0x5809e8) 表项）；_initterm 0x556A9A（0x5569D1/0x5569CC push 0x580000/0x5809E8，循环 mov eax,[esi]; test eax,eax; je +2; call eax; add esi,4）无参调用忽略 EAX；除自身 jmp 外无其他调用或跳转、无 vtable slot；目标 0x005092A0 14B mov eax,ds:0x56FF98; add eax,0x11; mov ds:0x17AB9D8,eax; ret，无 this、无 bool 归一化；原 CCBStage methods 归属 unverified，现改自由函数面。",
+  "source_note": "[evidence:A 2026-12-23·归属纠正] 原 CCBStage.json 0x00509290 methods source=unverified 误贴 GetRoleRadius；PDB 同名异址 0x006A21BF/252B/float（PAL3A，仅参考）与 5B jmp 冲突；本函数为编译器初始化 5B 跳板，_initterm callback ABI 用 void（ev_0540 A/open，已登记）。",
+  "evidence_level": "A",
+  "sig_model": {
+   "return": "void",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x005092a0": {
+  "name": "compiler_init_005092A0",
+  "name_note": "保留：编译器静态初始化入口；体 mov eax,ds:0x56FF98 / add eax,0x11 / mov ds:0x17AB9D8,eax / ret（14B，写 0x17AB9D8 = [0x56FF98]+17）；唯一入口为 0x00509290 5B jmp 跳板（initterm 0x580798），无 this；原 CCBStage::GetRoleHeight 系 PDB 错配（PDB CCBStageRole::GetRoleHeight 在 0x006A22BB/43B/float，仅参考；ev_0540 A/open，已登记）。",
+  "source": "[A级 2026-12-23 Batch3] objdump/PE raw：0x005092A0–0x005092AD 共14B a1 98 ff 56 00 83 c0 11 a3 d8 b9 7a 01 c3 = mov eax,ds:0x56FF98; add eax,0x11; mov ds:0x17AB9D8,eax; ret；除自身 jmp 外无其他调用或跳转；raw 4byte 引用对 0x005092A0 为0（仅 0x00509290 相对 tail-jmp 到达）；vtable 无命中；无 this、无 bool 归一化；原 CCBStage methods 归属 unverified，PDB 同名异址（PDB CCBStageRole::GetRoleHeight 在 0x006A22BB/43B/float，仅参考）。",
+  "source_note": "[evidence:A 2026-12-23·归属纠正] 原 CCBStage.json 0x005092A0 methods source=unverified 误贴 GetRoleHeight；PDB 同名异址 0x006A22BB/43B/float（PAL3A，仅参考）与 14B 初始化体冲突；本函数为编译器静态初始化入口，_initterm callback ABI 用 void（ev_0540 A/open，已登记）。",
+  "evidence_level": "A",
+  "sig_model": {
+   "return": "void",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
  "0x00452550": {
   "name": "InitGlobal_DC25BC",
   "name_note": "全局静态初始化器（非访问器）：0x452550 体 a1 b8 b1 56 00 a3 bc 25 dc 00 c3 = mov eax,ds:0x56b1b8; mov ds:0xdc25bc,eax; ret；前导 thunk 0x452540 e9 0b 00 00 00 jmp 0x452550 位于 .data C 初始化表 0x580380 项；由 0x5569b2(_cinit 形) 经 0x556a9a(_initterm 形) 遍历 0x580000..0x5809e8 调用；0x56b1b8=.rdata 0x41400000(12.0f)，0xdc25bc=BSS float；体无 this/成员访问，旧单例访问器语义不成立；命名=初始化目的全局地址。",
