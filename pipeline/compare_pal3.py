@@ -330,6 +330,39 @@ def build_mangled_map(decomp_idx):
         except Exception:
             failed += 1
             continue
+    # [free-function match coverage 2026-12-23] decomp 中的自由函数没有 `::`，
+    # 旧的 class-method 分支会直接跳过它们；按同一 mangler 生成 global key，
+    # 仅补充 match 查找面（byte compare/L1 判定完全不变）。
+    # 排除 `?`/`??`（已在上面按解码/mangled 名处理）、`::`（class method）和
+    # `_WinMain@16` 这类 COFF C 名（非 `?` 符号，走 match_symbols 的 base_idx）。
+    # decomp_idx 以 name 为键，load_decomp_index 已会折叠同名条目；这里仍对
+    # 直接传入的重复 name/key 全量 list 保留并汇总日志，绝不静默覆盖。
+    _free_seen_names = set()
+    _free_seen_keys = set()
+    _free_dup_names = 0
+    _free_dup_keys = 0
+    for name, e in decomp_idx.items():
+        if not name or name.startswith('?') or '::' in name or '@' in name:
+            continue
+        if name in _free_seen_names:
+            _free_dup_names += 1
+        _free_seen_names.add(name)
+        sig = e.get('signature') or ''
+        try:
+            m = vm.mangle_global(name, sig)
+        except Exception:
+            failed += 1
+            continue
+        if m in _free_seen_keys or m in m2e:
+            _free_dup_keys += 1
+        _free_seen_keys.add(m)
+        m2e.setdefault(m, []).append(e)
+    if _free_dup_names or _free_dup_keys:
+        print(
+            '[build_mangled_map] free-function duplicate names=%d keys=%d; '
+            'candidates preserved as list' % (_free_dup_names, _free_dup_keys),
+            file=sys.stderr,
+        )
     return m2e, failed
 
 
