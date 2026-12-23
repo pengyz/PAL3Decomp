@@ -2800,6 +2800,62 @@
    "pending": false
   }
  },
+ "0x004db290": {
+  "name": "compiler_init_004DB290",
+  "name_note": "保留：0x004DB290 是 0x004DB2A0 的 5B jmp 初始化跳板（e9 0b 00 00 00 jmp 0x004DB2A0）；原 CCBAI::CastCureSpecStateItem 归属 unverified（本旧 method 无 source 字段），系 PDB 同名异址错配（PDB ?CastCureSpecStateItem@CCBAI@@AAE_NHHPAUtagDemand@@@Z 在 0x006254ED/621B/bool，仅参考）；.data 初始化表 0x580654 唯一引用，_initterm 0x556A9A 无参调用忽略 EAX；编译器静态初始化入口族；旧 baseline 快照显示 thunk 5B L1，迁移后预计保持（ev_0541 A/open）。",
+  "source": "[A级 2026-12-23 Batch4] objdump/PE raw：0x004DB290–0x004DB294 共5B e9 0b 00 00 00 = jmp 0x004DB2A0；唯一 4byte ref .data 0x580654（值 0x004DB290，_initterm 表 [0x580000,0x5809e8) 表项）；_initterm 0x556A9A（0x5569D1/0x5569CC push 0x580000/0x5809E8，循环 mov eax,[esi]; test eax,eax; je +2; call eax; add esi,4）无参调用忽略 EAX；除自身 tail-jmp 外无其他 direct call/jmp、无 vtable slot；目标 0x004DB2A0 15B fld/fadd/fstp 写 0x17A8E68；原 CCBAI.json methods 归属 unverified（本旧 method 无 source 字段），PDB 同名异址，现改自由函数面。",
+  "source_note": "[evidence:A 2026-12-23·归属纠正] 原 CCBAI.json 0x004DB290 methods source=unverified 误贴 CastCureSpecStateItem；PDB 同名异址 0x006254ED/621B/bool（PAL3A，仅参考）与 5B jmp 冲突；本函数为编译器初始化 5B 跳板，_initterm callback ABI 用 void（ev_0541 A/open）。",
+  "evidence_level": "A",
+  "sig_model": {
+   "return": "void",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x004db2a0": {
+  "name": "compiler_init_004DB2A0",
+  "name_note": "保留：编译器静态初始化入口；体 fld ds:0x56FBB0 / fadd st(0),st / fstp ds:0x17A8E68 / ret（15B，写 0x17A8E68 = 2*float(0x56FBB0)，当前 decomp 常量折叠成 12.0+12.0）；唯一入口为 0x004DB290 5B jmp 跳板（initterm 0x580654），无 this、无 bool；原 CCBAI::HasVeryPunyFiveMagicRole 归属 unverified（本旧 method 无 source 字段），系 PDB 同名异址错配（PDB ?HasVeryPunyFiveMagicRole@CCBAI@@AAE_NW4ECBForce@@0@Z 在 0x0062575A/196B/bool，仅参考）；旧 baseline 快照显示 target partial 33.3%（15B），本次仅归属/void，常量折叠仍待 loop 实测（ev_0541 A/open）。",
+  "source": "[A级 2026-12-23 Batch4] objdump/PE raw：0x004DB2A0–0x004DB2AE 共15B d9 05 b0 fb 56 00 dc c0 d9 1d 68 8e 7a 01 c3 = fld ds:0x56FBB0; fadd st(0),st; fstp ds:0x17A8E68; ret；除 0x004DB290 tail-jmp 到达外无其他 direct call/jmp；raw 4byte 引用对 0x004DB2A0 为0；vtable 无命中；无 this；无 bool 归一化；当前 decomp 常量折叠为 12.0 + 12.0；原 CCBAI.json methods 归属 unverified（本旧 method 无 source 字段），PDB 同名异址，现改自由函数面。",
+  "source_note": "[evidence:A 2026-12-23·归属纠正] 原 CCBAI.json 0x004DB2A0 methods source=unverified 误贴 HasVeryPunyFiveMagicRole；PDB 同名异址 0x0062575A/196B/bool（PAL3A，仅参考）与 15B 初始化体冲突；本函数为编译器静态初始化入口，_initterm callback ABI 用 void；旧 baseline 快照显示 target partial 33.3%（ev_0541 A/open）。",
+  "evidence_level": "A",
+  "sig_model": {
+   "return": "void",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x004db2b0": {
+  "name": "compiler_init_004DB2B0",
+  "name_note": "保留：0x004DB2B0 是 0x004DB2C0 的 5B jmp 初始化跳板（e9 0b 00 00 00 jmp 0x004DB2C0）；原 CCBAI::CreateValueAutomation 归属 unverified/source=pdb_ret，系 PDB 同名异址错配（PDB ?CreateValueAutomation@CCBAI@@AAE_NW4ECBVAKind@@HH@Z 在 0x0062581E/109B/bool，仅参考）；.data 初始化表 0x580658 唯一引用，_initterm 0x556A9A 无参调用忽略 EAX；编译器静态初始化入口族；旧 baseline 快照显示 thunk 5B L1，迁移后预计保持（ev_0542 A/open）。",
+  "source": "[A级 2026-12-23 Batch4] objdump/PE raw：0x004DB2B0–0x004DB2B4 共5B e9 0b 00 00 00 = jmp 0x004DB2C0；唯一 4byte ref .data 0x580658（值 0x004DB2B0，_initterm 表 [0x580000,0x5809e8) 表项）；_initterm 0x556A9A（0x5569D1/0x5569CC push 0x580000/0x5809E8，循环 mov eax,[esi]; test eax,eax; je +2; call eax; add esi,4）无参调用忽略 EAX；除自身 tail-jmp 外无其他 direct call/jmp、无 vtable slot；目标 0x004DB2C0 57B 写全局；原 CCBAI.json methods 归属 unverified/source=pdb_ret，PDB 同名异址，现改自由函数面。",
+  "source_note": "[evidence:A 2026-12-23·归属纠正] 原 CCBAI.json 0x004DB2B0 methods source=pdb_ret 误贴 CreateValueAutomation；PDB 同名异址 0x0062581E/109B/bool（PAL3A，仅参考）与 5B jmp 冲突；本函数为编译器初始化 5B 跳板，_initterm callback ABI 用 void（ev_0542 A/open）。",
+  "evidence_level": "A",
+  "sig_model": {
+   "return": "void",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
+ "0x004db2c0": {
+  "name": "compiler_init_004DB2C0",
+  "name_note": "保留：编译器静态初始化入口；体 load 4 个全局 0x56FBB8/BC/C0/C4，分别 +0x77/0x6B/0x6B/0x6B，写 0x17A8E74/78/7C/80 / ret（57B，无 this、无 bool 归一化；迁移前旧 method decomp 为 bool 且常量折叠）；唯一入口为 0x004DB2B0 5B jmp 跳板（initterm 0x580658）；原 CCBAI::AddValueFunction 归属 unverified/source=pdb_ret，系 PDB 同名异址错配（PDB ?AddValueFunction@CCBAI@@AAE_NP81@AEKHHK@ZH_N@Z 在 0x0062588B/318B/bool，仅参考）；旧 baseline 快照显示 target partial 29.8%（57B），预计本次 L1 neutral、需 loop 实测（ev_0542 A/open）。",
+  "source": "[A级 2026-12-23 Batch4] objdump/PE raw：0x004DB2C0–0x004DB2F8 共57B a1 b8 fb 56 00 8b 0d bc fb 56 00 8b 15 c0 fb 56 00 83 c0 77 a3 74 8e 7a 01 a1 c4 fb 56 00 83 c1 6b 83 c2 6b 83 c0 6b 89 0d 78 8e 7a 01 89 15 7c 8e 7a 01 a3 80 8e 7a 01 c3 = load ds:0x56FBB8/0x56FBBC/0x56FBC0/0x56FBC4; add 0x77/0x6B/0x6B/0x6B; store 0x17A8E74/78/7C/80; ret；除 0x004DB2B0 tail-jmp 到达外无其他 direct call/jmp；raw 4byte 引用对 0x004DB2C0 为0；vtable 无命中；无 this；无 bool 归一化（EAX 为最后 mov 残留）；迁移前旧 method decomp 为 bool 且常量折叠为 119/-61/314/510/707；原 CCBAI.json methods 归属 unverified/source=pdb_ret，PDB 同名异址，现改自由函数面。",
+  "source_note": "[evidence:A 2026-12-23·归属纠正] 原 CCBAI.json 0x004DB2C0 methods source=pdb_ret 误贴 AddValueFunction；PDB 同名异址 0x0062588B/318B/bool（PAL3A，仅参考）与 57B 初始化体冲突；本函数为编译器静态初始化入口，_initterm callback ABI 用 void；旧 baseline 快照显示 target partial 29.8%（ev_0542 A/open）。",
+  "evidence_level": "A",
+  "sig_model": {
+   "return": "void",
+   "cc": "cdecl",
+   "params": [],
+   "varargs": false,
+   "pending": false
+  }
+ },
  "0x00509070": {
   "name": "compiler_init_00509070",
   "name_note": "保留：0x00509070 是 0x00509080 的 5B jmp 初始化跳板（e9 0b 00 00 00 jmp 0x00509080）；原 CCBStageEffect::Init 系 PDB 错配（PDB ?Init@CCBStageEffect@@QAE_NXZ 在 0x0069DB19/480B/bool，仅参考）；.data 初始化表 0x580778 唯一引用，_initterm 0x556A9A 无参调用忽略 EAX；编译器静态初始化入口族（ev_0536 A/open）。",
