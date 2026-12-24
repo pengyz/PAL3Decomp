@@ -9606,5 +9606,23 @@
       "verdict": "resolved",
       "note": "batch8 主库权威 loop2 EXIT=0：S2 248/248、errors0、L1 1068（978→1068，+90）；45 目标/90 入口全部 match_L1；45 个 thunk 指针仅在 .data 初始化表 0x580000–0x5809e8，body 0 指针，.rdata/vtable 0；24 源（22 新 const，2 复用，全 12.0f）；globals.json 新增 67 条（919 行插入，diff-w 一致）；无旧 methods 删除；readability/completeness 为 advisory（命名债务 +179 flt_*）；日志 /home/peng/workspace/batch8_init_loop2.log"
     }
+  },
+  {
+    "id": "ev_0558",
+    "subject": "compiler_init batch9 49 float globals",
+    "claim": "batch9 为 49 个自由 float 目标（0x17ad87c–0x18952fc；copy11 25 / double15 24）增加源级 init + 23 个新 const float（26 源中 3 复用，全 12.0f）：globals.json +994 行，无旧 methods 删除；目标无既有全局/结构体覆盖、无 methods/functions 冲突、无 decomp 引用；98 个 thunk/body 入口 PE 字节匹配、thunk 指针仅 .data 初始化表、body/.rdata/vtable 0；预期 S2 248/248、errors0、L1 1068→1166（+98，98 入口当前无预存 L1）。",
+    "evidence_refs": [
+      "data/annotations/globals.json",
+      "/tmp/batch9_selection.json",
+      "original/PAL3.exe"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-24",
+    "resolved": {
+      "date": "2026-12-24",
+      "verdict": "resolved",
+      "note": "batch9 主库权威 loop EXIT=0：S2 248/248、errors0、L1 1068→1166（+98）；49 目标/98 入口全部 match_L1；thunk 指针仅 .data 初始化表 0x580000–0x5809e8，body 0 指针，.rdata/vtable 0；26 源（23 新 const，3 复用，全 12.0f）；globals.json +72 条/994 行（diff-w 一致）；无旧 methods 删除；日志 /home/peng/workspace/batch9_init_loop.log"
+    }
   }
 ]
