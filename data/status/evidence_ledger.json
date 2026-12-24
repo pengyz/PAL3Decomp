@@ -9979,5 +9979,44 @@
       "verdict": "contradicted",
       "note": "工作树 /tmp/pal3_wt_ceffinit (branch ccbcontrol-count) loop /tmp/wt_ccbcontrol_loop.log: 改 CCBControl::GetActiveAttackCount return int→char 后 S2 248/248 errors0 但 L1 仍 1302 (无增益); generated 13B comp_hex 8a412484c07405e90000000032, true_compiled_len 15, n_diff 1 at byte12; Hex-Rays source 仍生成 result/if (result) return ...; return result; 编译为 call + xor al,al + ret，非原 5B tail jmp; char return 假设 falsified，不合并"
     }
+  },
+  {
+    "id": "ev_0578",
+    "subject": "RoleCamera/Camera vtable 归属",
+    "claim": "RoleCamera 真身含 vptr 0x56AA84、ctor 0x41BE80、dtor 0x41BFC0/0x41C090，bases gbCamera@4 (base_size 380)；Camera 注解为重复错名（其方法/字段与 RoleCamera 0x17C.. 重叠）。CCBStageCam 继承 RoleCamera 时生成 vptr 由基类提供，修 CCBStageCam 布局 +4 偏移。",
+    "evidence_refs": [
+      "original/PAL3.exe",
+      "data/annotations/structs/RoleCamera.json",
+      "data/annotations/structs/Camera.json",
+      "data/annotations/structs/CCBStageCam.json",
+      "data/status/bases_adjudications.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-25",
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "resolved",
+      "note": "主库权威 loop /home/peng/workspace/rolecam_main_loop2.log EXIT0: S2 247/247、errors0、L1 1303->1305 (+2); RoleCamera/Camera merge (bb31d10b9) + apply base offset/stage3 hoist (437542c76). Camera.cpp disappeared (S2 248->247) because Camera methods/vtable moved to RoleCamera; RoleCamera::UpdateAudioListener recovered L1; CCBStageCam sizeof 0x1880/m_pStage 0x2b4."
+    }
+  },
+  {
+    "id": "ev_0579",
+    "subject": "apply base subobject offsets and hoist base ctor forms",
+    "claim": "apply_annotations.py reads annotation bases[].offset and writes base members at that offset with base_size; stage3_cleanup._hoist_base_ctor_call converts leading explicit direct-base ctor calls (this->B::B(args), B::B(&this->B,args), this->B.B(args)) into ctor initializer list; RoleCamera ctor now : gbCamera(p); fixes UpdateAudioListener L1 loss and ctor C2512.",
+    "evidence_refs": [
+      "pipeline/ida/apply_annotations.py",
+      "pipeline/gen/stages/stage3_cleanup.py",
+      "pipeline/gen/test_pipeline.py",
+      "data/status/bases_adjudications.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-25",
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "resolved",
+      "note": "主库权威 loop rolecam_main_loop2.log EXIT0: S2 247/247、errors0、L1 1305; apply_annotations base offset hints + stage3 hoist forms verified; UpdateAudioListener L1 restored, RoleCamera ctor C2512 fixed."
+    }
   }
 ]
