@@ -9721,5 +9721,23 @@
       "verdict": "resolved",
       "note": "2026-12-24 主库 loop gbtexture_layout_loop.log：S2 248/248、errors 0、L1 1286→1287、matched 4404/4727、link 五桶 0；apply 63.7s/export 299.0s/codegen 540.0s/probe 187.0s/match 114.7s；codegen rc1 仅旧 compile_regression 232/248 TOLERATED；L1 metric 36059/reloc 10755/hidden 7483，站点 ok 9536 mismatch 0，目标 mismatch 37。"
     }
+  },
+  {
+    "id": "ev_0564",
+    "subject": "gbActorMgr header size",
+    "claim": "gbActorMgr 实际尺寸 12B，含 gbResManager AllActorDef@0；header 无成员 size 1 为头缺失（PAL3::InitGFX operator new(0xCu)）",
+    "evidence_refs": [
+      "data/annotations/structs/gbActorMgr.json",
+      "asm/pal3/decomp/PAL3_InitGFXvoid_00404ff0.json",
+      "include/gbengine/gbActorMgr.h"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-24",
+    "resolved": {
+      "date": "2026-12-24",
+      "verdict": "resolved",
+      "note": "主库 loop /home/peng/workspace/gbactormgr_layout_loop.log EXIT0：S2 248/248 errors0 L1 1287（与 gbTexture 后持平）；header scan 差异 16→15；readability 无新回归"
+    }
   }
 ]
