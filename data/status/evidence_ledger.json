@@ -9870,5 +9870,23 @@
       "verdict": "resolved",
       "note": "stage3_cleanup 在 ctor 中删除零参直接基类显式 this->Base::Base()（TransformContext.base_names 经 annotation_view）；VC6 /tmp/vc6_basecall 证实显式调用产生两次基 ctor call，/tmp/test_rtn.cpp 无显式调用机器码与原始 RenderTargetNode ctor 形一致。主库 loop /home/peng/workspace/base_ctor_loop.log：apply 65.8/export305.3/codegen543.1/probe167.9/match99.2s；S2 248/248、errors0、L1 1294→1301（+7：CCBUI(int)、PAL3VisNode、RenderTargetNode、UI3DCtrl、UIFrameWnd、TextureLib、UIListBox 的 ctor），matched 4404/4727、link 0；metric L1 bytes36364/reloc10843(29.8%)/hidden7540(20.7%)；site total43431 ok9546 mismatch0 unresolved33885；target ok414 mismatch37 unresolved53 unaligned40721。readability 旧 drift（scope/hex/ida_auto），completeness PASS。"
     }
+  },
+  {
+    "id": "ev_0572",
+    "subject": "CScreenModeNode layout 0x80",
+    "claim": "CScreenModeNode binary_size=0x80; +0x58 six gbTexture* skybox faces, +0x70 float[3] skybox size (2250.0f), +0x7c gbRenderEffect*; global stru_17B3ED8 followed by g_bSkyBoxNodeInitialized at +0x80",
+    "evidence_refs": [
+      "original/PAL3.exe@0x17b3ed8..0x17b3f58",
+      "asm/pal3/decomp/CScreenModeNode_InitSkyBoxint_float_float_float_0053d460.json",
+      "asm/pal3/decomp/CScreenModeNode_CScreenModeNodevoid_0053d3a0.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-24",
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "resolved",
+      "note": "CScreenModeNode 真实尺寸 0x80（全局 stru_17B3ED8@0x17B3ED8 后紧邻 g_bSkyBoxNodeInitialized@0x17B3F58，间距 0x80）；补 known_members 0x58 gbTexture*[6]、0x70 float[3]、0x7c gbRenderEffect*；主库 loop /home/peng/workspace/cscreenmode_layout_loop.log EXIT0：apply63.3/export298.5/codegen534.8/probe167.0/match100.9s；S2 248/248、errors0、L1 1301（不变）、matched4404/4727、link0；metric L1 bytes36364/reloc10843(29.8%)/hidden7540(20.7%)；site total43452 ok9546 mismatch0 unresolved33906；target ok414 mismatch37 unresolved53 unaligned40742。语义改善：ctor 0x53d3a0 n_diff 29→14、RenderActorGeometry compiled_len 960→1270（全长匹配）、InitSkyBox n_diff 168→177（字段语义化但寄存器调度变差）；L1 无变化。audit §107。"
+    }
   }
 ]

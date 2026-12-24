@@ -1,7 +1,23 @@
 {
  "name": "CScreenModeNode",
- "binary_size": 88,
- "known_members": {},
+ "binary_size": 128,
+ "known_members": {
+  "0x58": {
+   "name": "m_pSkyBoxTexture",
+   "type": "gbTexture *[6]",
+   "source": "A: InitSkyBox 0x53d460 name_note 记录 +0x58..+0x6c 六张 skybox 面纹理；ctor 0x53d3a0 以 rep stosd 清零该 0x18 区间；对象为全局 stru_17B3ED8@0x17B3ED8，下一全局 g_bSkyBoxNodeInitialized@0x17B3F58，间距 0x80 定 binary_size (ev_0572)"
+  },
+  "0x70": {
+   "name": "m_fSkyBoxSize",
+   "type": "float[3]",
+   "source": "A: InitSkyBox 0x53d460 name_note 记录 +0x70/+0x74/+0x78 写 0x450ca000 (2250.0f)；RenderActorGeometry 以 float 读取；ctor 0x53d3a0 清零三个 dword (ev_0572)"
+  },
+  "0x7c": {
+   "name": "m_pSkyBoxEffect",
+   "type": "gbRenderEffect *",
+   "source": "A: InitSkyBox 0x53d460 name_note 记录 +0x7c 写 gbEffectMgr::NewRenderEffect(0x56a590) 结果；ctor 0x53d3a0 清零 (ev_0572)"
+  }
+ },
  "methods": {
   "0x0053d3a0": {
    "name": "CScreenModeNode",
