@@ -4241,24 +4241,6 @@
    "pending": false
   }
  },
- "0x005044c0": {
-  "name": "ProcessCCTInput",
-  "name_source": "decomp 体+调用点取证 2026-12-16",
-  "name_note": "batch 转正：sub_5044C0→ProcessCCTInput；体把 ecx（相机对象，调用点为 CCBStageCam/CCBCamControl 等）与栈参 tagCCT* 的 6 个字段 fp[3]/dwID/bValid/fp[0..2] 传入 0x41CA30（本次同步转自由函数 SetCameraAnglesAndTarget）；cdecl 签名复刻现 decomp。 | [batch link2-core 2026-12-18] 去掉错误的第二参数 int a2：函数 ret4 只读1个栈参 tagCCT*（0x5044ff decompile 失败 call analysis failed 根因）；IDA apply_tinfo 单参原型后 UpdateCamera 0x5044f0 decompile 成功。",
-  "source": "[batch 转正 2026-12-16 retry ev_0113] sub_5044C0→ProcessCCTInput；disasm thiscall ecx 透传 0x41CA30、栈参 1 个（CCCTData*），decomp 体读 tagCCT+0x0..+0x14 六字段；保持现 decomp 签名。",
-  "sig_model": {
-   "return": "int",
-   "cc": "cdecl",
-   "params": [
-    {
-     "type": "CCCTData *",
-     "name": "a1"
-    }
-   ],
-   "varargs": false,
-   "pending": false
-  }
- },
  "0x0041ca30": {
   "name": "SetCameraAnglesAndTarget",
   "name_source": "disasm+调用点取证 2026-12-16",

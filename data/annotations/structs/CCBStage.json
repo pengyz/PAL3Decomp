@@ -4054,6 +4054,27 @@
    "evidence_level": "binary_dtor_call_target",
    "name_note": "[dtor对偶探针 20261122] 删除式存根 0x0051dd80 call@3 REL32 目标=本址(+0x20 邻接, 编译器配对语义铁证)——完全形补注(deleted-form 模型精化: 完全形缺失=注解缺口非 ABI 真相)"
   },
+  "0x005044c0": {
+   "name": "ProcessCCTInput",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "CCCTData *",
+      "name": "a1"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "source": "binary A: 0x5044c0 `mov eax,[esp+4]; ... push 6 fields; call 0x41ca30; ret 4`; 1 stack arg CCCTData*, callee cleanup, ecx=CCBStage* (call site 0x5044f0 UpdateCamera etc); old functions.json cdecl entry removed",
+   "evidence_level": "A",
+   "name_note": "ev_0580 contradicted experiment: 移入 CCBStage 后 UpdateCamera 内联 ProcessCCTInput 致 L1 无收益；加 noinline 保持真 call。0x41ca30 SetCameraAnglesAndTarget 自由 thiscall 仍待解决。",
+   "flags": [
+    "noinline"
+   ]
+  },
   "0x005044f0": {
    "name": "UpdateCamera",
    "sig_model": {
