@@ -9571,5 +9571,22 @@
       "verdict": "resolved",
       "note": "batch6 实测：主库 loop /home/peng/workspace/batch6_init_loop.log EXIT0，S2 248/248、errors 0、L1 798→888（+90）；45 目标 + 23 const（68 条 globals），90 个 init 入口全部 match_L1；45 thunk 指针仅在 .data 初始化表，body 0 指针，.rdata/vtable 0；目标 decomp 0 引用；命名债务：flt_* 自动名待语义正名。"
     }
+  },
+  {
+    "id": "ev_0556",
+    "subject": "compiler_init batch7 45 float targets",
+    "claim": "45 free unreferenced 4-byte float targets (0xbfda00..0xde577c) with 27 PE .rdata const float sources (18 new, all 12.0f); 45 thunks only .data init table, bodies 0 pointers, no .rdata/vtable hits, no existing global/struct coverage; add init/init_functions and target/const flt_* globals; expected L1 888->978 (+90)",
+    "evidence_refs": [
+      "data/annotations/globals.json",
+      "/tmp/batch7_selection.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-24",
+    "resolved": {
+      "date": "2026-12-24",
+      "verdict": "resolved",
+      "note": "batch7 实测：主库 loop /home/peng/workspace/batch7_init_loop.log EXIT0，S2 248/248、errors 0、L1 888→978（+90）；45 目标 + 18 const（63 条 globals），90 个 init 入口全部 match_L1；45 thunk 仅在 .data 初始化表，body 0 指针，.rdata/vtable 0；目标 decomp 0 引用；命名债务：45 目标 + 18 const flt_* 自动名待语义正名。"
+    }
   }
 ]
