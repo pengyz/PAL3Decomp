@@ -9681,5 +9681,25 @@
       "verdict": "resolved",
       "note": "2026-12-24 主库 loop nullsub_allowlist_loop.log EXIT=0：S2 248/248、errors 0、L1 1286（不变）、link 五桶 0；仅白名单内 95 个 IDB 验证 ret 桩被剥离，未验证数字名保留调用；独立复核 PASS（测试 15 passed，全量相关 40 passed）；残余边界: std::atexit(nullsub_N)/嵌套 nullsub 调用/行首 decl 启发式为既有行为且当前生成树无命中。"
     }
+  },
+  {
+    "id": "ev_0562",
+    "subject": "compiler_init remaining 10 partial bodies",
+    "claim": "剩余 10 个 compiler_init partial body 共同根因：Hex-Rays 把 .rdata 常量表读取折叠为立即数，生成 C++ 直接写常量；原始体从 0x56fbb8/0x56ff84/0x57003c 等常量表 load 再加/写。data_refs 保留原常量地址但 decompiled_c 只有折叠常数；thunk 均为 5B 且目标已 L1/结构体成员，annotation 层无法重写函数体，需 codegen source-init rewrite 才能修，暂不投入。",
+    "evidence_refs": [
+      "asm/pal3/decomp/compiler_init_004DB2C0_004db2c0.json",
+      "asm/pal3/decomp/compiler_init_00509080_00509080.json",
+      "pal3/src/free_functions.cpp:7353",
+      "pal3/src/free_functions.cpp:8091",
+      "original/PAL3.exe@0x4db2c0,0x509080,0x511ca0,0x512420"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-24",
+    "resolved": {
+      "date": "2026-12-24",
+      "verdict": "resolved",
+      "note": "只读审计：10 个 decompiled_c 均仅含折叠常数，data_refs 为 .rdata 常量表；原始 objdump 0x4db2c0/0x509080/0x511ca0/0x512420 证实 load+add/store；修复需 codegen 重写函数体，annotation 无法改 decompiled_c。"
+    }
   }
 ]
