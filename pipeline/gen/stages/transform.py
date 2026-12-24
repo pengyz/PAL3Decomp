@@ -29,6 +29,8 @@ class TransformContext:
     stub_registry: object = None
     member_index: object = None
     classless_names: object = None
+    # 直接基类名（经 annotation_view.base_names；用于 ctor 冗余显式基构造清理）
+    base_names: object = None
 
 
 _MEMBER_INDEX_CACHE = None
@@ -50,6 +52,7 @@ def make_context(cls_name, method_name, sig='', is_free=False, stub_registry=Non
     # classless_names（functions.json classless 条目——32 带 class 排除）
     member_index = None
     classless_names = None
+    base_names = None
     global _MEMBER_INDEX_CACHE
     try:
         if _MEMBER_INDEX_CACHE is None:
@@ -91,6 +94,8 @@ def make_context(cls_name, method_name, sig='', is_free=False, stub_registry=Non
         for _k, _v in _fd.items():
             if isinstance(_v, dict) and not _v.get('class') and _v.get('name'):
                 classless_names.add(str(_v['name']).split('(')[0])
+        if cls_name:
+            base_names = _annview.base_names(_annview.struct_by_class(cls_name))
     except Exception:
         classless_names = None
     return TransformContext(
@@ -98,6 +103,7 @@ def make_context(cls_name, method_name, sig='', is_free=False, stub_registry=Non
         is_ctor=is_ctor, is_dtor=is_dtor, is_free_function=is_free,
         stub_registry=stub_registry,
         member_index=member_index, classless_names=classless_names,
+        base_names=base_names,
         flags=flags)
 
 

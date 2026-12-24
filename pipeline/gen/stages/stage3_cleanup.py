@@ -1966,6 +1966,23 @@ def fix_crt_exception_patterns(code):
 _MFP_CAST_RE = re.compile(r'\(int\)\s*(\w+::(?:~?\w+))\b(?!\s*\()')
 
 
+def _remove_redundant_base_ctor_calls(code, base_names):
+    """Ctor 中删除 Hex-Rays 显式复制的零参直接基构造调用。
+
+    当生成头已声明 `class D : public B` 时，MSVC 会隐式调用 B::B()；
+    Hex-Rays 伪码里的 `this->B::B();` 再显式调用一次，会生成第二次基构造
+    （VC6 实测 /tmp/vc6_basecall：`D::D(){ this->B::B(); y=2; }` 产生两次
+    `call ??0B` 并增加 SEH 帧）。仅在 ctor、直接基类、零参独立语句时删除；
+    有参调用、非基类名、非 ctor 函数一律保持原样。
+    """
+    for base in (base_names or ()):
+        b = re.escape(str(base))
+        code = re.sub(
+            r'(?m)^[ \t]*this->%s::%s[ \t]*\([ \t]*\)[ \t]*;[ \t]*(?://[^\n]*)?\n?' % (b, b),
+            '', code)
+    return code
+
+
 def _fix_mfp_cast(m):
     """[PMF] `(int)Class::Method` → 交给 stage5 统一 resolver。
 
@@ -1986,6 +2003,10 @@ def _fix_mfp_cast(m):
 def run(code, ctx):
     """Stage 3: post-OOP cleanup."""
     cls_name = ctx.cls_name
+
+    # 显式基构造调用去重（头声明 bases 后编译器已隐式调用基 ctor）
+    if getattr(ctx, 'is_ctor', False):
+        code = _remove_redundant_base_ctor_calls(code, getattr(ctx, 'base_names', None))
 
     # [T12] M3：同名 lvar 重复声明归并（C2086/C2371/C2040 源头）
     code = dedupe_lvar_decls(code)

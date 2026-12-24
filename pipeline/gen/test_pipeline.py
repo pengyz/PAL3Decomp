@@ -327,6 +327,31 @@ class TestStage3Cleanup(unittest.TestCase):
         result = stage3_run(code, _make_ctx(cls_name='Foo'))
         self.assertNotIn('*this', result)
 
+    def test_ctor_explicit_base_call_removed(self):
+        """ctor 中零参显式直接基构造调用已由隐式基构造覆盖，须删除"""
+        code = "Derived::Derived()\n{\n  this->Base::Base();\n  this->x = 0;\n}"
+        ctx = _make_ctx(cls_name='Derived')
+        ctx.is_ctor = True
+        ctx.base_names = ['Base']
+        result = stage3_run(code, ctx)
+        self.assertNotIn('this->Base::Base()', result)
+        self.assertIn('this->x = 0', result)
+
+    def test_ctor_base_call_with_args_or_nonctor_kept(self):
+        """有参基调用与非 ctor 调用不删除"""
+        code = "Derived::Derived() { this->Base::Base(1); }"
+        ctx = _make_ctx(cls_name='Derived')
+        ctx.is_ctor = True
+        ctx.base_names = ['Base']
+        result = stage3_run(code, ctx)
+        self.assertIn('this->Base::Base(1)', result)
+        code2 = "void Derived::Foo() { this->Base::Base(); }"
+        ctx2 = _make_ctx(cls_name='Derived')
+        ctx2.is_ctor = False
+        ctx2.base_names = ['Base']
+        result2 = stage3_run(code2, ctx2)
+        self.assertIn('this->Base::Base()', result2)
+
     def test_coerce_float_replaced(self):
         """COERCE_FLOAT(0x3F800000) should be replaced with 1.0f"""
         code = "float x = COERCE_FLOAT(0x3F800000);"

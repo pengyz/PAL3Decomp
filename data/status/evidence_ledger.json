@@ -9849,5 +9849,26 @@
       "verdict": "resolved",
       "note": "RenderTargetNode 补基类 PAL3VisNode@0（base_size 92，binary_size 96，own m_pParticleEffect@0x5c，删 _tail_000 与误名 m_nParticleGroupIndex@0x58 为基类 m_nState）；C11 bases_adjudications 已登记、N13a 过渡 waiver 在 apply/export 重建语料后删除并 check EXIT0；主库 loop /home/peng/workspace/rendertargetnode_base_loop2.log EXIT1 仅期望 L1 1293：apply rc0 70.4s/export rc0 312.7s/codegen rc1 627.1s（仅旧 compile_regression 232/248 TOLERATED）/probe rc0 181.8s/match rc0 104.9s；S2 248/248、errors0、L1 1293→1294（+1；dtor 0x4bd870 match_L1，其余方法仍 partial）、matched 4404/4727、link 0；metric L1 bytes 36100 / reloc 10767(29.8%) / hidden 7494(20.8%)；site total 43470 ok9545 mismatch0 unresolved33925；target ok404 mismatch37 unresolved46 unaligned40779。audit §105。"
     }
+  },
+  {
+    "id": "ev_0571",
+    "subject": "移除 ctor 内冗余显式基构造调用",
+    "claim": "MSVC 在基类声明后隐式调用基 ctor；Hex-Rays 生成的 this->Base::Base() 再显式调用一次，造成双重构造/SEH 帧；stage3 在 ctor 中删除零参直接基类显式调用（经 annotation_view.base_names 提供直接基类），有参/非基类/非 ctor 保留。主库 loop L1 1294→1301（+7 派生 ctor），S2 248/248 errors0。",
+    "evidence_refs": [
+      "/tmp/vc6_basecall",
+      "/tmp/test_rtn.cpp",
+      "pipeline/gen/stages/stage3_cleanup.py:1969",
+      "pipeline/gen/stages/transform.py:32",
+      "/home/peng/workspace/base_ctor_loop.log",
+      "pipeline/gen/test_pipeline.py:330"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-24",
+    "resolved": {
+      "date": "2026-12-24",
+      "verdict": "resolved",
+      "note": "stage3_cleanup 在 ctor 中删除零参直接基类显式 this->Base::Base()（TransformContext.base_names 经 annotation_view）；VC6 /tmp/vc6_basecall 证实显式调用产生两次基 ctor call，/tmp/test_rtn.cpp 无显式调用机器码与原始 RenderTargetNode ctor 形一致。主库 loop /home/peng/workspace/base_ctor_loop.log：apply 65.8/export305.3/codegen543.1/probe167.9/match99.2s；S2 248/248、errors0、L1 1294→1301（+7：CCBUI(int)、PAL3VisNode、RenderTargetNode、UI3DCtrl、UIFrameWnd、TextureLib、UIListBox 的 ctor），matched 4404/4727、link 0；metric L1 bytes36364/reloc10843(29.8%)/hidden7540(20.7%)；site total43431 ok9546 mismatch0 unresolved33885；target ok414 mismatch37 unresolved53 unaligned40721。readability 旧 drift（scope/hex/ida_auto），completeness PASS。"
+    }
   }
 ]
