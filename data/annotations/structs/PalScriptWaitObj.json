@@ -31,9 +31,9 @@
    "name": "GetType",
    "source": "A裁定2026-11-27 #53 槽位契约(同址UIEmote/ArraySlots链)",
    "evidence_level": "A",
-   "name_note": "槽链同址语义名 GetType; PSWO 声明为虚槽, 实现由派生/折叠载体提供",
+   "name_note": "槽链同址语义名 GetType; PSWO 声明为虚槽, 实现由派生/折叠载体提供; ev_0569: 原体 4B `8b 41 f4 c3`=mov eax,[ecx-0xc]; ret，原注解 return void 只生成空体/ret；改 return int 以还原 eax 返回值（同址 UIEmote/ArraySlots 槽共享该函数，唯一函数体属本 annotation）",
    "sig_model": {
-    "return": "void",
+    "return": "int",
     "cc": "thiscall",
     "params": [],
     "varargs": false,

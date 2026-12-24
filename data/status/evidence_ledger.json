@@ -9812,5 +9812,24 @@
       "verdict": "resolved",
       "note": "主库权威 loop /home/peng/workspace/ceffgroup_nullsub_loop.log EXIT0: apply 69.5s/export 329.0s/codegen 585.9s/probe 184.3s/match 101.3s; S2 248/248 errors0 L1 1290→1291 (+1), matched 4404/4727, link0; CEffGroupNode::nullsub original 3B c2 04 00 (ret4) now match_L1; generated void CEffGroupNode::nullsub(int nVal) cpp:35/h:18; [metric] L1 bytes 36081 / reloc covered 10759(29.8%) / hidden 7487(20.8%); sites ok9545 mismatch0 unresolved33923; targets ok403 mismatch37 unresolved45 unaligned40779; codegen rc1 only stale compile_regression 232 TOLERATED"
     }
+  },
+  {
+    "id": "ev_0569",
+    "subject": "PalScriptWaitObj::GetType / UICaption::OnEvent return types",
+    "claim": "0x0044ab00 GetType original 4B 8b 41 f4 c3 = mov eax,[ecx-0xc]; ret; 0x004503c0 OnEvent original 4B 8b 41 f0 c3 = mov eax,[ecx-0x10]; ret. Both annotations had sig_model.return=void so Hex-Rays produced empty bodies and generated ret-only. Changing to int restores return eax from negative offset. GetType is shared slot function for PSWO vtable 0x56afa4 slot1 (also UIEmote secondary table 0x56b044); OnEvent is UICaption non-virtual method (no vtable slots); neither has derived overrides or direct callers in generated source; virtual callers use return type only as int.",
+    "evidence_refs": [
+      "data/annotations/structs/PalScriptWaitObj.json",
+      "data/annotations/structs/UICaption.json",
+      "data/status/s4_diff_detail.json",
+      "original/PAL3.exe"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-24",
+    "resolved": {
+      "date": "2026-12-24",
+      "verdict": "resolved",
+      "note": "gettype_onevent_loop.log EXIT1 仅期望 L1 1291 实得 1293（+2）；S2 248/248 errors0 matched 4404/4727 link0；GetType/0x44ab00、OnEvent/0x4503c0 均 restore match_L1；metric L1 36089/reloc 10759/hidden 7487，site ok9545 mismatch0 unresolved33923；文档 aud §104/CHANGE_LOG/AGENTS 1293。"
+    }
   }
 ]

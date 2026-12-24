@@ -6909,3 +6909,9 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - 病灶：`CEffGroupNode.json` 0x004b7f70 `nullsub(int)` sig_model.return=int；原始 3B `c2 04 00`=ret4（eax 未设），生成 `push ecx; mov eax,[esp+4]; pop ecx; ret4`。CEffGroupNode vtable 0x56f3c0 slot1=nullsub，bases PAL3VisNode（无 nullsub），无派生；0x56f4b0 等表共享该地址。
 - 修复：sig_model.return int→void，name_note 追加 ev_0568 证据；未改参数/归属。生成 `CEffGroupNode.cpp:35`/`.h:18` 为 `void nullsub(int)`。
 - 实测（`/home/peng/workspace/ceffgroup_nullsub_loop.log` EXIT0）：apply 69.5s / export 329.0s / codegen 585.9s / probe 184.3s / match 101.3s；S2 248/248、errors 0、L1 1290→1291（+1）、matched 4404/4727、link 五桶 0；codegen rc1 仅旧 compile_regression 232（TOLERATED）。`[metric]` L1 字节 36081 / reloc covered 10759(29.8%) / hidden 7487(20.8%)；站点 ok 9545 mismatch 0 unresolved 33923；目标 ok 403 mismatch 37 unresolved 45 unaligned 40779。readability/completeness 同前，completeness PASS。证据 **ev_0568（A/resolved）**。
+
+## 2026-12-24 PalScriptWaitObj::GetType / UICaption::OnEvent 返回型 void→int（ev_0569 A/resolved；L1 1291→1293；gettype_onevent_loop.log）
+
+- 病灶：`PalScriptWaitObj.json` 0x0044ab00 `GetType` 与 `UICaption.json` 0x004503c0 `OnEvent` 的 `sig_model.return` 为 `void`，原体 4B `8b 41 f4 c3` / `8b 41 f0 c3` 实际返回 eax 负偏移值，生成空体仅 ret。
+- 修复：两处 `sig_model.return` void→int，name_note/sig_note 追加 20261224 字节/虚槽/调用点证据；未改参数/归属/vtable。生成 `PalScriptWaitObj.cpp:9`、`UICaption.cpp:301`。
+- 实测（`/home/peng/workspace/gettype_onevent_loop.log`）：apply 70.4s / export 326.7s / codegen 872.9s / probe 184.7s / match 108.6s；S2 248/248、errors 0、L1 1291→1293（+2）、matched 4404/4727、link 五桶 0；codegen rc1 仅旧 compile_regression 232 基线（TOLERATED）；loop 退出1仅因期望 L1 仍为1291。`[metric]` L1 字节 36089 / reloc 10759 / hidden 7487；站点 ok9545 mismatch0 unresolved33923；目标 ok403 mismatch37 unresolved45 unaligned40779。readability/completeness 同前，completeness PASS。证据 **ev_0569（A/resolved）**。
