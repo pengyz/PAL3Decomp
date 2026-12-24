@@ -53,6 +53,16 @@ def test_atexit_other_handler_kept():
     assert 'atexit(MyHandler)' in emit_cpp._strip_nullsub_calls('atexit(MyHandler);')
 
 
+def test_unverified_numeric_nullsub_kept():
+    # [ev_0561] fail-closed: only the 95 idb-verified ret stubs are stripped.
+    for code in (
+        'nullsub_124(a, b);',
+        'atexit(nullsub_124);',
+        'nullsub_1(a);',
+    ):
+        assert emit_cpp._strip_nullsub_calls(code) == code
+
+
 def test_atexit_non_numeric_nullsub_kept():
     for code in ('atexit(nullsub);', 'atexit(Cls::nullsub);'):
         assert emit_cpp._strip_nullsub_calls(code) == code

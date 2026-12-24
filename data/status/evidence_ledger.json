@@ -9663,5 +9663,23 @@
       "verdict": "resolved",
       "note": "2026-12-24 batch10 correction; see ev_0559 note for final loop result"
     }
+  },
+  {
+    "id": "ev_0561",
+    "subject": "IDA nullsub_* 函数体",
+    "claim": "IDB 中 95 个 nullsub_* 函数均为纯 ret 桩：93 个 1 字节 c3，nullsub_2 为 c2 08 00（ret 8），nullsub_99 为 c2 00 00（ret 0），无其他指令；生成树引用的 88 个 nullsub_N 均在集合内，可按名剥离改用完整白名单并拒绝未验证数字名。",
+    "evidence_refs": [
+      "original/PAL3.exe.i64 (idalib query 2026-12-24: ida_name/ida_bytes 95 entries)",
+      "/home/peng/workspace/nullsub_retire_loop.log",
+      "pipeline/gen/stages/emit_cpp.py:17"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-24",
+    "resolved": {
+      "date": "2026-12-24",
+      "verdict": "resolved",
+      "note": "2026-12-24 主库 loop nullsub_allowlist_loop.log EXIT=0：S2 248/248、errors 0、L1 1286（不变）、link 五桶 0；仅白名单内 95 个 IDB 验证 ret 桩被剥离，未验证数字名保留调用；独立复核 PASS（测试 15 passed，全量相关 40 passed）；残余边界: std::atexit(nullsub_N)/嵌套 nullsub 调用/行首 decl 启发式为既有行为且当前生成树无命中。"
+    }
   }
 ]

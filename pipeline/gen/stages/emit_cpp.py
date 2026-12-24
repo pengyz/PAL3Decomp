@@ -16,11 +16,39 @@ from stages.collect import collect_functions, get_class_dir, CLASS_DIRS
 # 调用它没有语义作用；但按普通函数发射会生成 `?nullsub_N@@YAXZZ` 引用，
 # 链接期必然未解析。这里把调用整体化成「求值实参的逗号表达式」：
 # 保留实参求值（副作用），不产生任何调用符号；默认开，env 可回退。
-# 只匹配无限定、带数字后缀的 IDA 桩；成员/限定名（如
-# CEffectSystem::nullsub、CEffGroupNode::nullsub）是游戏真方法，不能按名剥除。
+# [ev_0561] fail-closed 收紧：只匹配 IDA idb 验证为空体的 95 个
+# nullsub_*（93 个 c3、nullsub_2 c2 08 00、nullsub_99 c2 00 00，
+# 2026-12-24 idalib 查询）；未列入白名单的数字名保持调用，不再按名剥除。
+# 成员/限定名（如 CEffectSystem::nullsub、CEffGroupNode::nullsub）是游戏真方法。
+_VERIFIED_NULLSUB_NAMES = frozenset({
+    'nullsub_2', 'nullsub_4', 'nullsub_5', 'nullsub_6', 'nullsub_7',
+    'nullsub_8', 'nullsub_9', 'nullsub_10', 'nullsub_12', 'nullsub_13',
+    'nullsub_14', 'nullsub_15', 'nullsub_16', 'nullsub_17',
+    'nullsub_18', 'nullsub_19', 'nullsub_20', 'nullsub_21',
+    'nullsub_22', 'nullsub_23', 'nullsub_24', 'nullsub_25',
+    'nullsub_26', 'nullsub_27', 'nullsub_28', 'nullsub_29',
+    'nullsub_30', 'nullsub_31', 'nullsub_32', 'nullsub_33',
+    'nullsub_34', 'nullsub_35', 'nullsub_36', 'nullsub_37',
+    'nullsub_38', 'nullsub_39', 'nullsub_40', 'nullsub_41',
+    'nullsub_42', 'nullsub_43', 'nullsub_44', 'nullsub_45',
+    'nullsub_46', 'nullsub_47', 'nullsub_48', 'nullsub_49',
+    'nullsub_50', 'nullsub_51', 'nullsub_52', 'nullsub_53',
+    'nullsub_54', 'nullsub_55', 'nullsub_56', 'nullsub_57',
+    'nullsub_58', 'nullsub_59', 'nullsub_60', 'nullsub_61',
+    'nullsub_62', 'nullsub_63', 'nullsub_64', 'nullsub_65',
+    'nullsub_66', 'nullsub_67', 'nullsub_68', 'nullsub_69',
+    'nullsub_70', 'nullsub_71', 'nullsub_72', 'nullsub_74',
+    'nullsub_76', 'nullsub_77', 'nullsub_78', 'nullsub_80',
+    'nullsub_81', 'nullsub_82', 'nullsub_83', 'nullsub_84',
+    'nullsub_85', 'nullsub_86', 'nullsub_87', 'nullsub_88',
+    'nullsub_89', 'nullsub_90', 'nullsub_91', 'nullsub_92',
+    'nullsub_93', 'nullsub_94', 'nullsub_95', 'nullsub_96',
+    'nullsub_97', 'nullsub_98', 'nullsub_99', 'nullsub_100',
+    'nullsub_103',
+})
 _NULLSUB_CALL_RE = re.compile(
-    r'(?<![A-Za-z0-9_])(?<!->)(?<!\.)(?<!::)nullsub_\d+\s*\(')
-_ATEXIT_NULLSUB_RE = re.compile(r'\batexit\s*\(\s*nullsub_\d+\s*\)')
+    r'(?<![A-Za-z0-9_])(?<!->)(?<!\.)(?<!::)(nullsub_\d+)\s*\(')
+_ATEXIT_NULLSUB_RE = re.compile(r'\batexit\s*\(\s*(nullsub_\d+)\s*\)')
 _NULLSUB_STRIP_ENV = 'PAL3_DISABLE_NULLSUB_STRIP'
 
 def _split_top_level_args(text):
@@ -47,12 +75,19 @@ def _strip_nullsub_calls(code):
     if not code or os.environ.get(_NULLSUB_STRIP_ENV) == '1':
         return code
     # #724：atexit(nullsub_N) = 注册空处理器，语义 no-op，直接去掉调用符
-    code = _ATEXIT_NULLSUB_RE.sub('((void)0)', code)
+    def _atexit_repl(m):
+        return '((void)0)' if m.group(1) in _VERIFIED_NULLSUB_NAMES else m.group(0)
+    code = _ATEXIT_NULLSUB_RE.sub(_atexit_repl, code)
     out, i = [], 0
     while True:
         m = _NULLSUB_CALL_RE.search(code, i)
         if not m:
             out.append(code[i:]); break
+        if m.group(1) not in _VERIFIED_NULLSUB_NAMES:
+            # 未验证的数字名保持调用（fail-closed）；继续扫描其参数内的嵌套调用。
+            out.append(code[i:m.end()])
+            i = m.end()
+            continue
         j, depth = m.end(), 1
         while j < len(code) and depth:
             if code[j] == '(':
