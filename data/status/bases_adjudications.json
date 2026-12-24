@@ -297,5 +297,14 @@
   "vtable_evidence": "TextureLibBase 0x570a58=[0x55434f purecall AddEntryFromConfig,0x53f4d0 deleting dtor]; TextureLib 0x570a60=[0x53f680 AddEntryFromConfig,0x53f5c0 deleting dtor]; vptr writes: 0x53f4c4/0x53f4f2 ->0x570a58; 0x53f59c/0x53f5eb ->0x570a60",
   "size_note": "TextureLibBase binary_size=4 (vptr-only, pure AddEntryFromConfig + dtor); TextureLib derived binary_size=536 (0x218): base vptr 0..3, gap 4..b, fields 0xc..0x210, trailing m_bConfigLoaded@0x214; removed old offset0 m_pResultTex (vptr facade).",
   "verdict_by": "ev_0345 link-fixes read-only asm+objdump 2026-12-20"
+ },
+ "RenderTargetNode": {
+  "bases": [
+   "PAL3VisNode"
+  ],
+  "date": "2026-12-24",
+  "ctor_evidence": "0x4BD830 ctor: 0x4BD832 call 0x4B6F70 (PAL3VisNode ctor; writes vptr 0x56F37C), 0x4BD838 writes own vptr 0x56F4B0, 0x4BD83E mov [esi+0x5C],0; leads into PAL3VisNode subobject at this+0",
+  "dtor_evidence": "0x4BD870 complete dtor writes vptr 0x56F4B0 then tail-jmp 0x4B6FB0 (PAL3VisNode complete dtor); 0x4BD850 deleting dtor calls 0x4BD870",
+  "verdict_by": "ev_0570 + data/annotations/structs/PAL3VisNode.json m_nState source + 本机PE反汇编核对"
  }
 }

@@ -9831,5 +9831,23 @@
       "verdict": "resolved",
       "note": "gettype_onevent_loop.log EXIT1 仅期望 L1 1291 实得 1293（+2）；S2 248/248 errors0 matched 4404/4727 link0；GetType/0x44ab00、OnEvent/0x4503c0 均 restore match_L1；metric L1 36089/reloc 10759/hidden 7487，site ok9545 mismatch0 unresolved33923；文档 aud §104/CHANGE_LOG/AGENTS 1293。"
     }
+  },
+  {
+    "id": "ev_0570",
+    "subject": "RenderTargetNode base PAL3VisNode",
+    "claim": "RenderTargetNode 0x4bd830 ctor calls PAL3VisNode ctor 0x4b6f70; dtor 0x4bd870 tail-jmp PAL3VisNode complete dtor 0x4b6fb0; vtable 0x56f4b0 shares PAL3VisNode vtable 0x56f37c slots (0x542102/0x55434f/0x54211a/0x542114/0x54210e/0x5420de/0x5420d8); original Stop/SetPathMode/UpdateParticleEffect access +0x58 (PAL3VisNode::m_nState) and +0x5c; binary_size 96 = PAL3VisNode 92 + own pointer @0x5c. Remove interim _tail_000 and misnamed m_nParticleGroupIndex@0x58, add bases PAL3VisNode@0/base_size 92; expected L1 gain from offset fix.",
+    "evidence_refs": [
+      "data/annotations/structs/RenderTargetNode.json",
+      "data/annotations/structs/PAL3VisNode.json",
+      "original/PAL3.exe"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-24",
+    "resolved": {
+      "date": "2026-12-24",
+      "verdict": "resolved",
+      "note": "RenderTargetNode 补基类 PAL3VisNode@0（base_size 92，binary_size 96，own m_pParticleEffect@0x5c，删 _tail_000 与误名 m_nParticleGroupIndex@0x58 为基类 m_nState）；C11 bases_adjudications 已登记、N13a 过渡 waiver 在 apply/export 重建语料后删除并 check EXIT0；主库 loop /home/peng/workspace/rendertargetnode_base_loop2.log EXIT1 仅期望 L1 1293：apply rc0 70.4s/export rc0 312.7s/codegen rc1 627.1s（仅旧 compile_regression 232/248 TOLERATED）/probe rc0 181.8s/match rc0 104.9s；S2 248/248、errors0、L1 1293→1294（+1；dtor 0x4bd870 match_L1，其余方法仍 partial）、matched 4404/4727、link 0；metric L1 bytes 36100 / reloc 10767(29.8%) / hidden 7494(20.8%)；site total 43470 ok9545 mismatch0 unresolved33925；target ok404 mismatch37 unresolved46 unaligned40779。audit §105。"
+    }
   }
 ]

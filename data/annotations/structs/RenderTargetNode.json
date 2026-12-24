@@ -1,6 +1,13 @@
 {
  "name": "RenderTargetNode",
  "binary_size": 96,
+ "base_size": 92,
+ "bases": [
+  {
+   "name": "PAL3VisNode",
+   "offset": 0
+  }
+ ],
  "methods": {
   "0x004bd830": {
    "name": "RenderTargetNode",
@@ -194,22 +201,11 @@
   }
  ],
  "known_members": {
-  "0x0": {
-   "name": "_tail_000", "name_note": "地址后缀 0x000 即本成员偏移 0；整类以 char[N] 存储（offset 0、size==binary_size），无语义成员。",
-   "type": "char[88]",
-   "interim": true,
-   "note": "尾块前缀未普查；2026-12-07 只拆出0x58/0x5C有访问字段。"
-  },
-  "0x58": {
-   "name": "m_nParticleGroupIndex",
-   "type": "int",
-   "source": "decomp UpdateParticleEffect 0x4bd903 `v3=tail[88]; if(!v3)...; result=v3-1; ... tail[88]=-1`；disasm 0x4bd903 `mov eax,[esi+0x58]`"
-  },
   "0x5c": {
    "name": "m_pParticleEffect",
    "type": "gbParticleEffect *",
    "source": "decomp UpdateParticleEffect 0x4bd90e `ecx=tail[92]; call [eax+0x14]`；decomp ReleaseDefault 0x4bd9?? `v2=tail[92]; (**v2)(v2,1); tail[92]=0`；ctor 0x4bd83e 清零"
   }
  },
- "members_note": "零成员interim态: 全结构=未名尾部数组, 语义普查挂账"
+ "members_note": "2026-12-24: 基类 PAL3VisNode@0 已确认（ctor 0x4bd830 call 0x4b6f70、dtor tail-jmp 0x4b6fb0、vtable 0x56f4b0 共享 PAL3VisNode 槽；基类已有 m_nState@0x58）；own member m_pParticleEffect@0x5c，原 m_nParticleGroupIndex 实为基类 m_nState，原 _tail_000 占位删除。"
 }
