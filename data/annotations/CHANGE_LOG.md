@@ -6903,3 +6903,9 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - 病灶：`CCBControlWindow.json` 0x0051ac30 `KeyPressed` sig_model.return=void（pdb_ret, unverified），Hex-Rays 输出空体，生成仅 ret（comp_hex c3）；原始 4B `8b 41 7c c3` = mov eax,[ecx+0x7c]; ret，返回 m_nCurCtrlIndex（known_members +0x7c, A 级证据 0x51ac02 写/m_CurCtrl 索引）；唯一调用 CCBRoleState::HandleMagicMenu 使用返回 v6 作 *(v5+44)；非虚 QAE。
 - 修复：sig_model.return void→int，name_note 追加 ev_0567 证据；未改参数/归属/vtable。生成 `CCBControlWindow.cpp:166`/`.h:47` 为 `int KeyPressed()`。
 - 实测（`/home/peng/workspace/keypressed_loop.log` EXIT0）：apply 65.2s / export 311.6s / codegen 533.6s / probe 160.5s / match 115.0s；S2 248/248、errors 0、L1 1289→1290（+1）、matched 4404/4727、link 五桶 0；codegen rc1 仅旧 compile_regression 232（TOLERATED）。`[metric]` L1 字节 36078 / reloc covered 10759(29.8%) / hidden 7487(20.8%)；站点 ok 9545 mismatch 0 unresolved 33923；目标 ok 403 mismatch 37 unresolved 45 unaligned 40779。readability/completeness 同前，completeness PASS。证据 **ev_0567（A/resolved）**。
+
+## 2026-12-24 CEffGroupNode::nullsub 返回型 int→void（ev_0568 A/resolved；L1 1290→1291；ceffgroup_nullsub_loop.log）
+
+- 病灶：`CEffGroupNode.json` 0x004b7f70 `nullsub(int)` sig_model.return=int；原始 3B `c2 04 00`=ret4（eax 未设），生成 `push ecx; mov eax,[esp+4]; pop ecx; ret4`。CEffGroupNode vtable 0x56f3c0 slot1=nullsub，bases PAL3VisNode（无 nullsub），无派生；0x56f4b0 等表共享该地址。
+- 修复：sig_model.return int→void，name_note 追加 ev_0568 证据；未改参数/归属。生成 `CEffGroupNode.cpp:35`/`.h:18` 为 `void nullsub(int)`。
+- 实测（`/home/peng/workspace/ceffgroup_nullsub_loop.log` EXIT0）：apply 69.5s / export 329.0s / codegen 585.9s / probe 184.3s / match 101.3s；S2 248/248、errors 0、L1 1290→1291（+1）、matched 4404/4727、link 五桶 0；codegen rc1 仅旧 compile_regression 232（TOLERATED）。`[metric]` L1 字节 36081 / reloc covered 10759(29.8%) / hidden 7487(20.8%)；站点 ok 9545 mismatch 0 unresolved 33923；目标 ok 403 mismatch 37 unresolved 45 unaligned 40779。readability/completeness 同前，completeness PASS。证据 **ev_0568（A/resolved）**。

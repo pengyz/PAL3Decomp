@@ -9794,5 +9794,23 @@
       "verdict": "resolved",
       "note": "主库权威 loop /home/peng/workspace/keypressed_loop.log EXIT0: apply 65.2s/export 311.6s/codegen 533.6s/probe 160.5s/match 115.0s; S2 248/248 errors0 L1 1289→1290 (+1), matched 4404/4727, link 0; CCBControlWindow::KeyPressed original 4B 8b 41 7c c3 now match_L1; generated int KeyPressed() cpp:166/h:47 (m_nCurCtrlIndex); [metric] L1 bytes 36078 / reloc covered 10759(29.8%) / hidden 7487(20.8%); sites ok9545 mismatch0 unresolved33923; targets ok403 mismatch37 unresolved45 unaligned40779; codegen rc1 only stale compile_regression 232 TOLERATED"
     }
+  },
+  {
+    "id": "ev_0568",
+    "subject": "CEffGroupNode::nullsub return type",
+    "claim": "0x004b7f70 is 3B c2 04 00 (ret 4, eax unset): nullsub(int) with void return; annotation sig_model.return was int causing generated push/mov eax; CEffGroupNode vtable 0x56f3c0 slot1=0x4b7f70, bases PAL3VisNode (no nullsub), no derived classes; vtable 0x56f4b0 also references 0x4b7f70 as shared stub.",
+    "evidence_refs": [
+      "data/annotations/structs/CEffGroupNode.json",
+      "data/status/s4_diff_detail.json",
+      "asm/pal3/decomp/CEffGroupNode_nullsubint_004b7f70.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-24",
+    "resolved": {
+      "date": "2026-12-24",
+      "verdict": "resolved",
+      "note": "主库权威 loop /home/peng/workspace/ceffgroup_nullsub_loop.log EXIT0: apply 69.5s/export 329.0s/codegen 585.9s/probe 184.3s/match 101.3s; S2 248/248 errors0 L1 1290→1291 (+1), matched 4404/4727, link0; CEffGroupNode::nullsub original 3B c2 04 00 (ret4) now match_L1; generated void CEffGroupNode::nullsub(int nVal) cpp:35/h:18; [metric] L1 bytes 36081 / reloc covered 10759(29.8%) / hidden 7487(20.8%); sites ok9545 mismatch0 unresolved33923; targets ok403 mismatch37 unresolved45 unaligned40779; codegen rc1 only stale compile_regression 232 TOLERATED"
+    }
   }
 ]
