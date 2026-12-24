@@ -9776,5 +9776,23 @@
       "verdict": "resolved",
       "note": "主库权威 loop /home/peng/workspace/gdb_loadfile_loop.log EXIT0: apply 74.4s/export 363.5s/codegen 541.1s/probe 172.5s/match 102.3s; S2 248/248 errors0 L1 1288→1289 (+1), matched 4404/4727, link 0; PAL_GDB::GDB_LoadFile 0x479040 now match_L1 (orig 7B 8b 81 84 00 00 00 c3); generated int GDB_LoadFile() cpp:253/h:30; [metric] L1 bytes 36074 / reloc covered 10759(29.8%) / hidden 7487(20.8%); sites ok9546 mismatch0 unresolved33922; targets ok403 mismatch37 unresolved45 unaligned40779; codegen rc1 only stale compile_regression 232 TOLERATED"
     }
+  },
+  {
+    "id": "ev_0567",
+    "subject": "CCBControlWindow::KeyPressed return type",
+    "claim": "0x0051ac30 returns int: original 4B 8b 41 7c c3 (mov eax,[ecx+0x7c]; ret) returns CCBControlWindow::m_nCurCtrlIndex (int, known_members +0x7c, A evidence); annotation sig_model.return was void causing generated ret only; non-virtual QAE, caller CCBRoleState::HandleMagicMenu uses return value. VC6 return-type test confirms int -> mov eax.",
+    "evidence_refs": [
+      "data/annotations/structs/CCBControlWindow.json",
+      "data/status/s4_diff_detail.json",
+      "asm/pal3/decomp/CCBControlWindow_KeyPressedvoid_0051ac30.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-24",
+    "resolved": {
+      "date": "2026-12-24",
+      "verdict": "resolved",
+      "note": "主库权威 loop /home/peng/workspace/keypressed_loop.log EXIT0: apply 65.2s/export 311.6s/codegen 533.6s/probe 160.5s/match 115.0s; S2 248/248 errors0 L1 1289→1290 (+1), matched 4404/4727, link 0; CCBControlWindow::KeyPressed original 4B 8b 41 7c c3 now match_L1; generated int KeyPressed() cpp:166/h:47 (m_nCurCtrlIndex); [metric] L1 bytes 36078 / reloc covered 10759(29.8%) / hidden 7487(20.8%); sites ok9545 mismatch0 unresolved33923; targets ok403 mismatch37 unresolved45 unaligned40779; codegen rc1 only stale compile_regression 232 TOLERATED"
+    }
   }
 ]

@@ -157,12 +157,13 @@
    "source": "pdb_ret",
    "evidence_level": "unverified",
    "sig_model": {
-    "return": "void",
+    "return": "int",
     "cc": "thiscall",
     "params": [],
     "varargs": false,
     "pending": false
-   }
+   },
+   "name_note": "2026-12-24 ev_0567: 原函数 0x0051ac30 4B 8b 41 7c c3 = mov eax,[ecx+0x7c]; ret，返回 m_nCurCtrlIndex (int, known_members 0x7c, A级证据 0x51ac02 写/m_CurCtrl 索引)；原 void 注解生成仅 ret (comp_hex c3)，调用方 CCBRoleState::HandleMagicMenu 使用返回 v6 作 *(v5+44)。VC6 返回型实验与原始 mov eax 支持 int；函数非虚 (QAE, 无 vtable 槽)。"
   },
   "0x0051ac40": {
    "name": "DefaultKey",
