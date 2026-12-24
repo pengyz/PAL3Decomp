@@ -456,37 +456,84 @@ def _compiler_init_alias(funcs, text, image_base, text_rva):
     EXTERNAL 函数表里）。这里按 globals.json `init_functions` 声明的原函数 VA
     （字节形态 + 重定位 don't-care）把它们对齐回原二进制地址，返回
     `{obj_symbol: {'name','va','size'}}` 供 match_symbols 使用。
+
+    [batch4 2026-12-24] thunk 与 body 必须成对匹配：同形 copy11 body / 同形 5B
+    thunk 很多，若 body/thunk 各自独立贪心，thunk 的 rel32 目标符号可能落到另一
+    个同形 body 的别名上（VA 不同），`_resolve_tail_jump_target` 就判目标不匹配，
+    L1 全部降 partial。这里先按 `reloc_sites` 建立 thunk→body 关系，再在同一
+    entry 内选择「bytes 匹配且 thunk 目标就是该 body 符号」的成对候选。
     """
     entries = _av.compiler_init_entries() or []
     out = {}
     if not entries:
         return out
     cand = [n for n in funcs if n.startswith('_$E')]
+    if not cand:
+        return out
+
+    def _orig(role):
+        r = role
+        if not isinstance(r, dict) or r.get('va') is None:
+            return None
+        rva = r['va']
+        rsz = r.get('size')
+        ro = rva - image_base - text_rva
+        if not rsz or ro < 0 or ro + rsz > len(text):
+            return None
+        return rva, rsz, text[ro:ro + rsz], (r.get('name') or ('compiler_init_%08X' % rva))
+
+    def _matches(sym, rva, rsz, orig):
+        info = funcs.get(sym)
+        if not info or len(info.get('bytes', b'')) < rsz:
+            return False
+        relocs = {x for x in info.get('relocs', ()) if x < rsz}
+        rmap = {o: t for (o, t, _s, _a) in info.get('reloc_sites', ()) if o < rsz}
+        nm = ('compiler_init_%08X' % rva)
+        res = gc.compare_bytes(info['bytes'][:rsz], orig, nm, verbose=False,
+                               relocs=relocs, reloc_type_map=rmap, va=rva)
+        return bool(res.get('perfect'))
+
+    # thunk 的 reloc_sites 里有一条 rel32 指向另一个 `_$E` 符号；body 没有这种自指。
+    target_of = {}
+    for sym in cand:
+        for (_off, _rt, sn, _a) in funcs[sym].get('reloc_sites', ()):
+            if sn != sym and sn in cand:
+                target_of[sym] = sn
+                break
+    body_cands = [s for s in cand if s not in target_of]
+    thunk_cands = [s for s in cand if s in target_of]
+    used = set()
+
+    def _emit(sym, role_info):
+        rva, rsz, _orig_bytes, nm = role_info
+        out[sym] = {'name': nm, 'va': rva, 'size': rsz}
+        used.add(sym)
+
     for ent in entries:
-        for role in ('body', 'thunk'):
-            r = ent.get(role)
-            if not isinstance(r, dict) or r.get('va') is None:
-                continue
-            rva = r['va']
-            rsz = r.get('size')
-            ro = rva - image_base - text_rva
-            if not rsz or ro < 0 or ro + rsz > len(text):
-                continue
-            orig = text[ro:ro + rsz]
-            nm = r.get('name') or ('compiler_init_%08X' % rva)
-            for sym in cand:
-                if sym in out:
+        b = _orig(ent.get('body'))
+        t = _orig(ent.get('thunk'))
+        if b is not None and t is not None:
+            for bs in body_cands:
+                if bs in used or not _matches(bs, b[0], b[1], b[2]):
                     continue
-                info = funcs[sym]
-                if len(info.get('bytes', b'')) < rsz:
+                ts = next((x for x in thunk_cands
+                           if x not in used and target_of.get(x) == bs
+                           and _matches(x, t[0], t[1], t[2])), None)
+                if ts is None:
                     continue
-                relocs = {x for x in info.get('relocs', ()) if x < rsz}
-                rmap = {o: t for (o, t, _s, _a) in info.get('reloc_sites', ()) if o < rsz}
-                res = gc.compare_bytes(info['bytes'][:rsz], orig, nm, verbose=False,
-                                       relocs=relocs, reloc_type_map=rmap, va=rva)
-                if res.get('perfect'):
-                    out[sym] = {'name': nm, 'va': rva, 'size': rsz}
-                    break
+                _emit(bs, b)
+                _emit(ts, t)
+                break
+        elif b is not None:
+            bs = next((x for x in body_cands
+                       if x not in used and _matches(x, b[0], b[1], b[2])), None)
+            if bs is not None:
+                _emit(bs, b)
+        elif t is not None:
+            ts = next((x for x in thunk_cands
+                       if x not in used and _matches(x, t[0], t[1], t[2])), None)
+            if ts is not None:
+                _emit(ts, t)
     return out
 
 

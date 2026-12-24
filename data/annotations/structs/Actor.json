@@ -1928,31 +1928,6 @@
     "pending": false
    }
   },
-  "0x00536240": {
-   "name": "GetDefaultDist_thunk",
-   "source": "| sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl)",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-12-22 A: 0x00536240 为 5 字节 jmp 0x00536250 (e9 0b 00 00 00)；目标 0x00536250 体 d9 05 e4 08 57 00 dc c0 d9 1d 98 12 7b 01 c3 = fld [0x5708e4]; fadd st(0),st; fstp [0x17b1298]; ret，无 EAX 写值、无 x87 返回值，唯一路径无返回值语义。0x00536240 仅由 .data C 初始化表项 0x580960 引用，经 _initterm 循环 0x556a9a (call eax) 调用且忽略返回值；无 vtable slot、无生成源调用点。原 int 返回生成未初始化 result，故收口为 void。"
-  },
-  "0x00536250": {
-   "name": "SetDefaultDist",
-   "source": "| sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl)",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
   "0x00536310": {
    "name": "DestroyInternalData",
    "evidence_level": "unverified",
@@ -1993,31 +1968,6 @@
    "evidence_level": "unverified",
    "sig_model": {
     "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00536a60": {
-   "name": "GetDefaultDist2_thunk",
-   "source": "| sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl)",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-12-22 A: 0x00536a60 为 5 字节 e9 0b 00 00 00 jmp 0x00536a70（Actor::SetDefaultDist2，已标 void）；目标体 0x00536a70 仅 fld [0x5709f0] / fadd st(0),st / fstp [0x17b1548] / ret，单一基本块、无 EAX 写、无 x87 返回值；0x00536a60 全 exe 唯一引用为 .data 0x58096c（_initterm 表 0x580000..0x5809e8，0x556a9a 循环 call eax 后忽略返回值；调用前 EAX=表项地址 0x536a60，目标体不写 EAX，故“int 返回”只会返回自身地址），vtable/其它直接 call/jmp 0 处；生成 int 返回产生未初始化 result。"
-  },
-  "0x00536a70": {
-   "name": "SetDefaultDist2",
-   "source": "| sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl)",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
     "cc": "thiscall",
     "params": [],
     "varargs": false,
@@ -3402,45 +3352,6 @@
    },
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(OnEvent): int(v"
   },
-  "0x004b72c0": {
-   "name": "SetDefaultSpeedThunk",
-   "source": "挂账④ 放量批4 2026-10-06：thiscall 序言+偏移[0,92,96,100,104,108,112] Actor 多偏移簇证（七偏移簇） | D 案契约正名 2026-10-06：thunk jmp->retn=0 栈参契约（A 级）",
-   "evidence_level": "A",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": "N27正名(2026-12-07)：0x4B72C0 e9 0b000000 jmp 0x4B72D0；0x4B72D0 即 Actor::SetDefaultSpeed 真体入口，本址仅为无栈调整的转发桩，故命名 *Thunk（非装配名，A级）。"
-  },
-  "0x004b72d0": {
-   "name": "SetDefaultSpeed",
-   "name_source": "IDA语义分析 2026-11-01 批8",
-   "name_note": "设默认速度 24.0",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "ev_0354: 二进制 fld[0x56f3bc];fadd st0,st0;fstp[0xde71f8];ret0；无直调；0栈参，删 a2 参数（12+12 常量折叠是缺全局0x56f3bc标注另修）。"
-  },
-  "0x004b7490": {
-   "name": "SetDefaultRange",
-   "name_source": "IDA语义分析 2026-11-01 批8",
-   "name_note": "设默认范围 24.0",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "ev_0355: 二进制 fld[0x56f400];fadd st0,st0;fstp[0xde7480];ret0；无直调；删除 a2 参数。"
-  },
   "0x0041f2d0": {
    "name": "SortAnimData",
    "name_source": "IDA语义分析 2026-10-31 批3-6",
@@ -3494,19 +3405,6 @@
     "pending": false
    },
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(Remove): int(vo"
-  },
-  "0x0053d390": {
-   "name": "Method_D390",
-   "name_source": "IDA语义分析 2026-11-01 批16",
-   "name_note": "地址后缀依据：本条键 0x0053d390；旧名后缀 `_D390` 是该偏移/VA 的十六进制低段，仅作地址消歧、无独立语义；保留原名。",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "ev_0356: 二进制 fld[0x570a20];fadd st0,st0;fstp[0x17b41e0];ret0；无直调；删除 a2 参数。"
   },
   "0x004083d0": {
    "name": "~Actor",

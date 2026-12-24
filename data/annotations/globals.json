@@ -2518,7 +2518,18 @@
   "category": "game_state",
   "name": "g_fPAL3Timer",
   "source": "binary:5 hits; near g_PAL3Data | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "float"
+  "type": "float",
+  "init": "flt_56A650",
+  "init_functions": {
+   "body": {
+    "va": "0x00403150",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x00403140",
+    "size": 5
+   }
+  }
  },
  "0x008acbf0": {
   "category": "anchor_object",
@@ -3714,7 +3725,18 @@
   "category": "game_state",
   "name": "g_fRoleGridScale",
   "source": "phantom: standalone | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真 | global_rename: flt_BFDAAC -> g_fRoleGridScale (G8-b 试点命名：网格标度角色+量化对偶形态+使用上下文三证)",
-  "type": "float"
+  "type": "float",
+  "init": "flt_56A6CC",
+  "init_functions": {
+   "body": {
+    "va": "0x00407d90",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x00407d80",
+    "size": 5
+   }
+  }
  },
  "0x00bfdab0": {
   "category": "anchor_object",
@@ -5082,7 +5104,18 @@
   "name": "g_fRoleMoveSpeedThreshold",
   "name_note": "寻路移动速度阈值：RoleSystem::UpdateMoveTimer@0x00414a10 第3行写 12.0*14.0；PathFind@0x00414a30 第73行比较、第82行用本值除以速度，属路径步长阈值。",
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 flt_C10D48; BSS 零初始化域",
-  "type": "float"
+  "type": "float",
+  "init": "flt_56A984 * flt_56AA10",
+  "init_functions": {
+   "body": {
+    "va": "0x00414a10",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x00414a00",
+    "size": 5
+   }
+  }
  },
  "0x00c10d50": {
   "category": "game_state",
@@ -5291,7 +5324,18 @@
   "category": "game_state",
   "name": "g_fTileSize",
   "source": "binary: Camera_IsTransitioning/UIPostUpdate: position/*(float*)&val; tile size divisor | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "float"
+  "type": "float",
+  "init": "flt_56AAA0",
+  "init_functions": {
+   "body": {
+    "va": "0x0041d8e0",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x0041d8d0",
+    "size": 5
+   }
+  }
  },
  "0x00c116ea": {
   "category": "const_data",
@@ -5412,7 +5456,18 @@
   "category": "game_state",
   "name": "g_fTileScale",
   "source": "binary:11 hits; used as divisor in RoleSystem position calc | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "float"
+  "type": "float",
+  "init": "flt_56AAC8",
+  "init_functions": {
+   "body": {
+    "va": "0x0041f6c0",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x0041f6b0",
+    "size": 5
+   }
+  }
  },
  "0x00c12b1c": {
   "category": "game_state",
@@ -5525,7 +5580,18 @@
   "name_note": "[B档] float 宽度：RoleSystem::SetAnimFrame 写 12.0+12.0=24.0。",
   "skip": true,
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 flt_D8BBC0; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 ScriptSystemData g_ScriptSystemData 0x8a8 g_ScriptSystemData.m_fTimerA; 证据 RoleSystem_SetAnimFramevoid_00422540.json:3 `g_fRoleAnimFrameTime = 12.0 + 12.0;`",
-  "type": "float"
+  "type": "float",
+  "init": "flt_56AB08 + flt_56AB08",
+  "init_functions": {
+   "body": {
+    "va": "0x00422540",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x00422530",
+    "size": 5
+   }
+  }
  },
  "0x00d8bbec": {
   "evidence_level": "B-export",
@@ -5654,7 +5720,18 @@
   "name_note": "[A档] PalScriptMgr::ExecuteOpcode 比较脚本相机边界；VA= g_ScriptSystemData(0x00d8b318)+0xbd8，成员 m_fTimerB(float)。旧名 flt_D8BEF0 且 skip 原因标注与存储不符。",
   "skip": true,
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 flt_D8BEF0; BSS 零初始化域 | [alias-merge 2026-12-10] 并入 ScriptSystemData g_ScriptSystemData 0xbd8 g_ScriptSystemData.m_fTimerB; 证据 PalScriptMgr_ExecuteOpcodevoid_0042ebe0.json:270 `if ( v62.x - v36 * 0.5 <= g_fScriptTimerB )`",
-  "type": "float"
+  "type": "float",
+  "init": "flt_56AB78 * flt_56AB84",
+  "init_functions": {
+   "body": {
+    "va": "0x0042e6a0",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x0042e690",
+    "size": 5
+   }
+  }
  },
  "0x00d8c17c": {
   "evidence_level": "B-export",
@@ -9512,7 +9589,18 @@
   "category": "game_state",
   "name": "g_fDonateValue",
   "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "float"
+  "type": "float",
+  "init": "flt_56AC6C",
+  "init_functions": {
+   "body": {
+    "va": "0x0043a740",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x0043a730",
+    "size": 5
+   }
+  }
  },
  "0x00d90060": {
   "category": "game_state",
@@ -9520,7 +9608,18 @@
   "name_note": "[B档] float 宽度：UILBColumn::Destroy 写 12.0+12.0=24.0。",
   "note": "alias of CGameData.m_fTimerC (same bytes; member authoritative)",
   "source": "manual:UILBColumn.cpp needs this float global for C2065 fix | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真 | alias:2026-10-15 同址符号别名=类成员 CGameData.m_fTimerC(+0x1BA0) 的全局视图,同字节双声明;治理=成员名权威,本条仅别名标注(非union场景,无字段级复用)",
-  "type": "float"
+  "type": "float",
+  "init": "flt_56AD1C + flt_56AD1C",
+  "init_functions": {
+   "body": {
+    "va": "0x0043dcc0",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x0043dcb0",
+    "size": 5
+   }
+  }
  },
  "0x00d90064": {
   "category": "game_state",
@@ -9533,13 +9632,35 @@
   "category": "game_state",
   "name": "g_fSubItemOffset",
   "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "float"
+  "type": "float",
+  "init": "flt_56AD3C + flt_56AD3C",
+  "init_functions": {
+   "body": {
+    "va": "0x0043dec0",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x0043deb0",
+    "size": 5
+   }
+  }
  },
  "0x00d902f4": {
   "category": "game_state",
   "name": "g_fDefaultColumnWidth",
   "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "float"
+  "type": "float",
+  "init": "flt_56AD3C",
+  "init_functions": {
+   "body": {
+    "va": "0x0043dea0",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x0043de90",
+    "size": 5
+   }
+  }
  },
  "0x00d90d3c": {
   "category": "game_state",
@@ -11431,7 +11552,18 @@
   "name": "g_fObjectCameraInitGlobalDEState",
   "name_note": "A: 指令 47c588:\td9 1d 00 4a de 00    \tfstp   DWORD PTR ds:0xde4a00；消费点 ObjectCamera::InitGlobal_DE4A00(void)；旧名 flt_DE4A00",
   "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "float"
+  "type": "float",
+  "init": "flt_56B86C + flt_56B86C",
+  "init_functions": {
+   "body": {
+    "va": "0x0047c580",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x0047c570",
+    "size": 5
+   }
+  }
  },
  "0x00de4c94": {
   "category": "game_state",
@@ -11739,14 +11871,36 @@
   "name": "g_fActorSetDefaultSpeedState",
   "name_note": "A: 指令 4b72d8:\td9 1d f8 71 de 00    \tfstp   DWORD PTR ds:0xde71f8；消费点 Actor::SetDefaultSpeed(int)；旧名 flt_DE71F8",
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 flt_DE71F8; BSS 零初始化域",
-  "type": "float"
+  "type": "float",
+  "init": "flt_56F3BC + flt_56F3BC",
+  "init_functions": {
+   "body": {
+    "va": "0x004b72d0",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x004b72c0",
+    "size": 5
+   }
+  }
  },
  "0x00de7480": {
   "category": "game_state",
   "name": "g_fActorSetDefaultRangeState",
   "name_note": "A: 指令 4b7498:\td9 1d 80 74 de 00    \tfstp   DWORD PTR ds:0xde7480；消费点 Actor::SetDefaultRange(int)；旧名 flt_DE7480",
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 flt_DE7480; BSS 零初始化域",
-  "type": "float"
+  "type": "float",
+  "init": "flt_56F400 + flt_56F400",
+  "init_functions": {
+   "body": {
+    "va": "0x004b7490",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x004b7480",
+    "size": 5
+   }
+  }
  },
  "0x00de7710": {
   "category": "const_data",
@@ -12675,7 +12829,18 @@
   "name": "g_fMethodC490State",
   "name_note": "A: 指令 4ec498:\td9 1d 00 a8 7a 01    \tfstp   DWORD PTR ds:0x17aa800；消费点 Method_C490；旧名 flt_17AA800",
   "source": "auto:extern_overlap_skip | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真 | 裁决 20261124: 死机制 auto:extern_overlap_skip 残渣解除——本址 0xFFFFFFFF=-1 填充(非真常量)=运行时写入变量; 语料活写点 free_functions.cpp:7249 (flt_17AA800 = 12.0+12.0)。游戏逻辑不应 skip",
-  "type": "float"
+  "type": "float",
+  "init": "flt_56FCBC + flt_56FCBC",
+  "init_functions": {
+   "body": {
+    "va": "0x004ec490",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x004ec480",
+    "size": 5
+   }
+  }
  },
  "0x017aa808": {
   "category": "const_data",
@@ -13033,7 +13198,18 @@
   "category": "game_state",
   "name": "g_fCBTimeScale",
   "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "float"
+  "type": "float",
+  "init": "flt_57004C + flt_57004C",
+  "init_functions": {
+   "body": {
+    "va": "0x00512310",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x00512300",
+    "size": 5
+   }
+  }
  },
  "0x017aca7c": {
   "category": "game_state",
@@ -13081,7 +13257,18 @@
   "category": "game_state",
   "name": "g_fCBCamParam",
   "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "float"
+  "type": "float",
+  "init": "flt_57007C + flt_57007C",
+  "init_functions": {
+   "body": {
+    "va": "0x00515e70",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x00515e60",
+    "size": 5
+   }
+  }
  },
  "0x017ace14": {
   "category": "game_state",
@@ -13099,7 +13286,18 @@
   "category": "game_state",
   "name": "flt_17AD598",
   "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "float"
+  "type": "float",
+  "init": "flt_5705B0 + flt_5705B0",
+  "init_functions": {
+   "body": {
+    "va": "0x0051d700",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x0051d6f0",
+    "size": 5
+   }
+  }
  },
  "0x017ad59c": {
   "category": "game_state",
@@ -13130,7 +13328,18 @@
   "name": "g_fCUtilInitState",
   "name_note": "A: 指令 523128:\td9 1d 00 db 7a 01    \tfstp   DWORD PTR ds:0x17adb00；消费点 CUtil::Init(void)；旧名 flt_17ADB00",
   "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "float"
+  "type": "float",
+  "init": "flt_5705F0 + flt_5705F0",
+  "init_functions": {
+   "body": {
+    "va": "0x00523120",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x00523110",
+    "size": 5
+   }
+  }
  },
  "0x017adb04": {
   "category": "game_state",
@@ -13227,14 +13436,36 @@
   "category": "game_state",
   "name": "g_fSceneScale",
   "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "float"
+  "type": "float",
+  "init": "flt_5708AC",
+  "init_functions": {
+   "body": {
+    "va": "0x00532a10",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x00532a00",
+    "size": 5
+   }
+  }
  },
  "0x017b1298": {
   "category": "game_state",
   "name": "g_fActorSetDefaultDistState",
   "name_note": "A: 指令 536258:\td9 1d 98 12 7b 01    \tfstp   DWORD PTR ds:0x17b1298；消费点 Actor::SetDefaultDist(void)；旧名 flt_17B1298",
   "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "float"
+  "type": "float",
+  "init": "flt_5708E4 + flt_5708E4",
+  "init_functions": {
+   "body": {
+    "va": "0x00536250",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x00536240",
+    "size": 5
+   }
+  }
  },
  "0x017b129c": {
   "category": "game_state",
@@ -13248,7 +13479,18 @@
   "name": "g_fActorSetDefaultDist2State",
   "name_note": "A: 指令 536a78:\td9 1d 48 15 7b 01    \tfstp   DWORD PTR ds:0x17b1548；消费点 Actor::SetDefaultDist2(void)；旧名 flt_17B1548",
   "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "float"
+  "type": "float",
+  "init": "flt_5709F0 + flt_5709F0",
+  "init_functions": {
+   "body": {
+    "va": "0x00536a70",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x00536a60",
+    "size": 5
+   }
+  }
  },
  "0x017b154c": {
   "category": "game_state",
@@ -13320,7 +13562,18 @@
   "name": "g_fActorMethodD390State",
   "name_note": "A: 指令 53d398:\td9 1d e0 41 7b 01    \tfstp   DWORD PTR ds:0x17b41e0；消费点 Actor::Method_D390(int)；旧名 flt_17B41E0",
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 flt_17B41E0; BSS 零初始化域",
-  "type": "float"
+  "type": "float",
+  "init": "flt_570A20 + flt_570A20",
+  "init_functions": {
+   "body": {
+    "va": "0x0053d390",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x0053d380",
+    "size": 5
+   }
+  }
  },
  "0x017b41e8": {
   "category": "anchor_object",
@@ -13353,7 +13606,18 @@
   "name": "g_fParentDataSpstrState",
   "name_note": "A: 指令 53feb8:\td9 1d 38 50 89 01    \tfstp   DWORD PTR ds:0x1895038；消费点 Parent_Data::spstr(void)；旧名 flt_1895038",
   "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "float"
+  "type": "float",
+  "init": "flt_570A68 + flt_570A68",
+  "init_functions": {
+   "body": {
+    "va": "0x0053feb0",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x0053fea0",
+    "size": 5
+   }
+  }
  },
  "0x0189503c": {
   "category": "game_state",
@@ -13588,7 +13852,18 @@
   "address": "0x17a8e68",
   "name": "flt_17A8E68",
   "source": "[C2065 通道收口 2026-10-16] IDA 地址名 flt_17A8E68（A 级绝对地址+尺寸名型证）· 引用 CCBAI.cpp:2560",
-  "type": "float"
+  "type": "float",
+  "init": "flt_56FBB0 + flt_56FBB0",
+  "init_functions": {
+   "body": {
+    "va": "0x004db2a0",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x004db290",
+    "size": 5
+   }
+  }
  },
  "0x17a8e6c": {
   "address": "0x17a8e6c",
@@ -13990,7 +14265,18 @@
  "0x017a95f8": {
   "name": "formal",
   "source": "[#689] probe-missing migration",
-  "type": "float"
+  "type": "float",
+  "init": "flt_56FC90",
+  "init_functions": {
+   "body": {
+    "va": "0x004e02e0",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x004e02d0",
+    "size": 5
+   }
+  }
  },
  "0x00596264": {
   "name": "szSubKey",
@@ -16110,7 +16396,18 @@
   "category": "game_state",
   "name": "flt_17AC568",
   "type": "float",
-  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?flt_17AC568@@3MA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=flt_17AC568); binary data/global usage; fix fresh raw link gap."
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?flt_17AC568@@3MA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=flt_17AC568); binary data/global usage; fix fresh raw link gap.",
+  "init": "flt_570028 + flt_570028",
+  "init_functions": {
+   "body": {
+    "va": "0x00511c30",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x00511c20",
+    "size": 5
+   }
+  }
  },
  "0x005f4b9c": {
   "category": "const_data",
@@ -16769,5 +17066,194 @@
   "name_note": "Persistent battle command role index: 0x513b17 stores role loop index (esi/v5) to global 0x5dc3dc; 0x513e28/0x513e3e reset to -1; read at 0x513b8c..0x513ddf for GetRoleField/qmemcpy/player-set dispatch. All xrefs are inside CCBSystem::CheckBattleEnd, so it is a function-local static/global, not a stack local; P-A5 nVal3 shadowing broke persistence.",
   "source": "ev_0474: objdump 0x513840..0x513e60 direct absolute refs to 0x5dc3dc (17 sites), including init -1 and role-index uses; generated P-A5 int/void* nVal3 was a shadow local.",
   "type": "int"
+ },
+ "0x0056a650": {
+  "category": "const_data",
+  "name": "flt_56A650",
+  "name_note": "0x0056a650 .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x0056a6cc": {
+  "category": "const_data",
+  "name": "flt_56A6CC",
+  "name_note": "0x0056a6cc .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x0056aa10": {
+  "category": "const_data",
+  "name": "flt_56AA10",
+  "name_note": "0x0056aa10 .rdata float = 14 (0x41600000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x0056aaa0": {
+  "category": "const_data",
+  "name": "flt_56AAA0",
+  "name_note": "0x0056aaa0 .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x0056aac8": {
+  "category": "const_data",
+  "name": "flt_56AAC8",
+  "name_note": "0x0056aac8 .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x0056ab08": {
+  "category": "const_data",
+  "name": "flt_56AB08",
+  "name_note": "0x0056ab08 .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x0056ab78": {
+  "category": "const_data",
+  "name": "flt_56AB78",
+  "name_note": "0x0056ab78 .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x0056ab84": {
+  "category": "const_data",
+  "name": "flt_56AB84",
+  "name_note": "0x0056ab84 .rdata float = 9 (0x41100000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x0056ac6c": {
+  "category": "const_data",
+  "name": "flt_56AC6C",
+  "name_note": "0x0056ac6c .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x0056ad1c": {
+  "category": "const_data",
+  "name": "flt_56AD1C",
+  "name_note": "0x0056ad1c .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x0056ad3c": {
+  "category": "const_data",
+  "name": "flt_56AD3C",
+  "name_note": "0x0056ad3c .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x0056b86c": {
+  "category": "const_data",
+  "name": "flt_56B86C",
+  "name_note": "0x0056b86c .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x0056f3bc": {
+  "category": "const_data",
+  "name": "flt_56F3BC",
+  "name_note": "0x0056f3bc .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x0056f400": {
+  "category": "const_data",
+  "name": "flt_56F400",
+  "name_note": "0x0056f400 .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x0056fbb0": {
+  "category": "const_data",
+  "name": "flt_56FBB0",
+  "name_note": "0x0056fbb0 .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x0056fc90": {
+  "category": "const_data",
+  "name": "flt_56FC90",
+  "name_note": "0x0056fc90 .rdata float = 1 (0x3f800000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x0056fcbc": {
+  "category": "const_data",
+  "name": "flt_56FCBC",
+  "name_note": "0x0056fcbc .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x00570028": {
+  "category": "const_data",
+  "name": "flt_570028",
+  "name_note": "0x00570028 .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x0057004c": {
+  "category": "const_data",
+  "name": "flt_57004C",
+  "name_note": "0x0057004c .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x0057007c": {
+  "category": "const_data",
+  "name": "flt_57007C",
+  "name_note": "0x0057007c .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x005705b0": {
+  "category": "const_data",
+  "name": "flt_5705B0",
+  "name_note": "0x005705b0 .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x005705f0": {
+  "category": "const_data",
+  "name": "flt_5705F0",
+  "name_note": "0x005705f0 .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x005708ac": {
+  "category": "const_data",
+  "name": "flt_5708AC",
+  "name_note": "0x005708ac .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x005708e4": {
+  "category": "const_data",
+  "name": "flt_5708E4",
+  "name_note": "0x005708e4 .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x005709f0": {
+  "category": "const_data",
+  "name": "flt_5709F0",
+  "name_note": "0x005709f0 .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x00570a20": {
+  "category": "const_data",
+  "name": "flt_570A20",
+  "name_note": "0x00570a20 .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x00570a68": {
+  "category": "const_data",
+  "name": "flt_570A68",
+  "name_note": "0x00570a68 .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
  }
 }

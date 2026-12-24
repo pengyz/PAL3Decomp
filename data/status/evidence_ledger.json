@@ -9497,5 +9497,41 @@
       "verdict": "resolved",
       "note": "match-only retry 2026-12-24: EXIT0, L1 716, 0x004c6350 match_L1; unit test 19 passed"
     }
+  },
+  {
+    "id": "ev_0552",
+    "subject": "compiler_init batch4 27 float init",
+    "claim": "27 个 float 全局的 .rdata/ 初始化对（copy11/double15/f_mul15）均由具名 const float 运行时读取生成：0x8acbec/0xbfdaac/0xc10d48/0xc116c4/0xc12b14/0xd8bbc0/0xd8bef0/0xd8f624/0xd90060/0xd902f0/0xd902f4/0xde4a00/0xde71f8/0xde7480/0x17a8e68/0x17a95f8/0x17aa800/0x17ac568/0x17aca78/0x17ace10/0x17ad598/0x17adb00/0x17b02ec/0x17b1298/0x17b1548/0x17b41e0/0x1895038；27 个缺失源常量地址 .rdata 直读为 0x56aa10=14.0f、0x56ab84=9.0f、0x56fc90=1.0f，其余 24 个=12.0f",
+    "evidence_refs": [
+      "original/PAL3.exe",
+      "data/annotations/globals.json",
+      "/tmp/init_pairs_catalog.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-24",
+    "resolved": {
+      "date": "2026-12-24",
+      "verdict": "resolved",
+      "note": "主库权威 loop2 /home/peng/workspace/batch4_init_loop2.log EXIT0：S2 248/248 errors0 L1 716->758 (+42)；27 对 54 入口全 L1（globals.cpp 80/80）；Comp_Donate.cpp 因唯一旧方法 Reset 实为 init body 被移走而消失（S2 249->248，属结构性正名）；_compiler_init_alias 成对匹配 + body size 11/15 修正后 thunk/body 全恢复；宏/生成 diff 见 loop_match.log"
+    }
+  },
+  {
+    "id": "ev_0553",
+    "subject": "compiler_init alias 成对匹配",
+    "claim": "compare_pal3._compiler_init_alias 需按 thunk reloc 目标 body 成对选择：37 个 5B thunk 同形，独立贪心会让 thunk 指向另一个同形 body 的别名 VA，_resolve_tail_jump_target 取 None 而 L1 降 partial；改为 body+thunk 成对匹配后 batch4 loop L1 758（+42），globals.cpp 80/80 L1；单测 test_alias_pairs_thunks_by_reloc_target_not_greedy 覆盖乱序同形对",
+    "evidence_refs": [
+      "pipeline/compare_pal3.py:451",
+      "tests/test_compiler_init_global.py:63",
+      "/home/peng/workspace/batch4_init_loop2.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-24",
+    "resolved": {
+      "date": "2026-12-24",
+      "verdict": "resolved",
+      "note": "2026-12-24 batch4 loop2 EXIT0：S2 248/248 L1 758 matched 3888/4212；之前失败 loop L1 699 的 17 个 lost 含 12 thunk/body 别名错配与 body size 60 误写（后者已改 11/15）"
+    }
   }
 ]

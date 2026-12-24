@@ -60,6 +60,44 @@ def test_aliases_static_init_symbols_by_bytes():
     assert cp._compiler_init_alias(funcs2, bytes(text), image_base, text_rva) == {}
 
 
+def test_alias_pairs_thunks_by_reloc_target_not_greedy(monkeypatch):
+    """两个同形 body/thunk 的编译顺序与原始 entry 顺序不一致时，thunk 必须
+    跟随它 reloc 指向的 body 成对别名——旧实现独立贪心会把 thunk 配到另一个
+    body 的 VA，tail-jump 目标随后判 None 而丢 L1。"""
+    image_base, text_rva = 0x400000, 0x1000
+    body = bytes([0xa1, 0x48, 0x37, 0x5a, 0x00, 0xa3, 0x80, 0x27, 0xd9, 0x00, 0xc3])
+    thunk = bytes([0xe9, 0x0b, 0x00, 0x00, 0x00])
+    text = bytearray(0x44ef40 - image_base - text_rva)
+    for va in (0x44ef20, 0x44ef40):
+        o = va - image_base - text_rva
+        text[o:o + len(body)] = body
+    for va in (0x44ef10, 0x44ef30):
+        o = va - image_base - text_rva
+        text[o:o + len(thunk)] = thunk
+    entries = [
+        {'body': {'va': 0x44ef20, 'size': 11}, 'thunk': {'va': 0x44ef10, 'size': 5}},
+        {'body': {'va': 0x44ef40, 'size': 11}, 'thunk': {'va': 0x44ef30, 'size': 5}},
+    ]
+    monkeypatch.setattr(cp._av, 'compiler_init_entries', lambda: entries)
+    # funcs 的 key 顺序触发旧贪心错配：先给 entry A 选 body _$E10，随后 thunk
+    # _$E11 实际指向 _$E20（entry B 的 body）。
+    funcs = {
+        '_$E10': {'bytes': body, 'relocs': {1, 2, 3, 4, 6, 7, 8, 9}, 'reloc_sites': []},
+        '_$E20': {'bytes': body, 'relocs': {1, 2, 3, 4, 6, 7, 8, 9}, 'reloc_sites': []},
+        '_$E11': {'bytes': thunk, 'relocs': {1, 2, 3, 4},
+                  'reloc_sites': [(1, 20, '_$E20', b'')]},
+        '_$E12': {'bytes': thunk, 'relocs': {1, 2, 3, 4},
+                  'reloc_sites': [(1, 20, '_$E10', b'')]},
+    }
+    alias = cp._compiler_init_alias(funcs, bytes(text), image_base, text_rva)
+    assert alias['_$E10']['va'] == 0x44ef20
+    assert alias['_$E12']['va'] == 0x44ef10
+    assert alias['_$E20']['va'] == 0x44ef40
+    assert alias['_$E11']['va'] == 0x44ef30
+    # thunk 的 reloc 目标 body 的别名 VA = 原 thunk 目标 VA
+    assert alias['_$E12']['va'] == 0x44ef10
+    assert alias['_$E11']['va'] == 0x44ef30
+
 def test_tail_jump_target_alias_va_resolves():
     # [compiler_init_global] 原侧无 decomp 名时：我方 reloc target 别名 VA
     # 与原 rel32 目标 VA 相同 ⇒ 同一目标（直接 VA 证据，不经名字）。
