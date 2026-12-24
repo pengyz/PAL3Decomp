@@ -9588,5 +9588,23 @@
       "verdict": "resolved",
       "note": "batch7 实测：主库 loop /home/peng/workspace/batch7_init_loop.log EXIT0，S2 248/248、errors 0、L1 888→978（+90）；45 目标 + 18 const（63 条 globals），90 个 init 入口全部 match_L1；45 thunk 仅在 .data 初始化表，body 0 指针，.rdata/vtable 0；目标 decomp 0 引用；命名债务：45 目标 + 18 const flt_* 自动名待语义正名。"
     }
+  },
+  {
+    "id": "ev_0557",
+    "subject": "compiler_init batch8",
+    "claim": "45 个自由 float 目标（0x00de5a28–0x017ad878）与 24 个 .rdata const float 源（22 个新 const，全部 12.0f）接入 _initterm init：45 body（copy11/double15）+45 thunk（5B jmp）。PE 验证 body 字节/源值、thunk 指针仅 .data 初始化表、.rdata 0、目标 decomp 0 引用、无既有 globals/struct/方法/函数冲突；预期 L1 978→1068（+90）。目标/常量暂用 flt_* 自动名（命名债务）。",
+    "evidence_refs": [
+      "/tmp/batch8_selection.json",
+      "original/PAL3.exe",
+      "data/annotations/globals.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-24",
+    "resolved": {
+      "date": "2026-12-24",
+      "verdict": "resolved",
+      "note": "batch8 主库权威 loop2 EXIT=0：S2 248/248、errors0、L1 1068（978→1068，+90）；45 目标/90 入口全部 match_L1；45 个 thunk 指针仅在 .data 初始化表 0x580000–0x5809e8，body 0 指针，.rdata/vtable 0；24 源（22 新 const，2 复用，全 12.0f）；globals.json 新增 67 条（919 行插入，diff-w 一致）；无旧 methods 删除；readability/completeness 为 advisory（命名债务 +179 flt_*）；日志 /home/peng/workspace/batch8_init_loop2.log"
+    }
   }
 ]

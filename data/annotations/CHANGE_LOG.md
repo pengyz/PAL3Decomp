@@ -6845,3 +6845,9 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - 对象：45 个自由 `float` 目标（地址 0x00bfda00–0x00de577c；copy11/double15）、27 个 `.rdata` const float 源（18 个新 const，全部 12.0f）；`globals.json` 增 45 目标 + 18 const = 63 条（891 行插入，无格式噪声）。
 - 筛选/归属：剩余 139 个自由目标按地址取前 45；检查无既有 globals/literal_pool 键、不落入已知尺寸全局/struct、无已有 init body/thunk、decomp 0 引用；PE 直读 body 首/尾与源常量验证；45 thunk 只在 `.data` 初始化表、body 0 指针、`.rdata`/vtable 0。目标/常量暂用 `flt_*` 自动名（45 目标 unreferenced，命名债务）。
 - 实测（`/home/peng/workspace/batch7_init_loop.log` EXIT0）：apply 70.0s / export 383.5s / codegen 649.3s / probe 185.8s / match 116.4s；S2 248/248、errors 0、L1 978（888→978，+90）、matched 4098/4421、link 五桶 0；90 入口全 match_L1。`[metric]` L1 字节 30621 / reloc covered 7467(24.4%) / hidden 5110(16.7%)；站点 ok 8722 mismatch 0 unresolved 33930；目标 mismatch 31。readability advisory FAIL（scope change、auto_locals +9、ida_auto_globals +477 命名债务）；completeness PASS。证据 **ev_0556（A/resolved）**。
+
+## 2026-12-24 compiler_init 源级全局初始化 batch8：45 个全局（ev_0557 A/resolved；L1 978→1068 +90；batch8_init_loop2.log）
+
+- 对象：45 个自由 `float` 目标（地址 0x00de5a28–0x017ad878；copy11 23 / double15 22）、24 个 `.rdata` const float 源（22 个新 const，2 个复用，全部 12.0f）；`globals.json` 增 45 目标 + 22 const = 67 条（919 行插入，无格式噪声），无旧 methods 删除。目标/常量暂用 `flt_*` 自动名（45 目标 decomp 0 引用，命名债务）。
+- 筛选/归属：batch7 后剩余 94 个自由目标按地址取前 45；无既有 globals/literal_pool/已知尺寸全局覆盖/既有方法函数/名称冲突；PE 直读 body 首尾与源值 12.0f；45 thunk 只在 `.data` 初始化表、body 0 指针、`.rdata`/vtable 0。
+- 实测（`/home/peng/workspace/batch8_init_loop2.log` EXIT0）：apply 66.9s / export 290.3s / codegen 523.0s / probe 157.2s / match 97.5s；S2 248/248、errors 0、L1 1068（978→1068，+90）、matched 4188/4511、link 五桶 0；90 入口全 match_L1。`[metric]` L1 字节 31429 / reloc covered 8007(25.5%) / hidden 5439(17.3%)；站点 ok 8857 mismatch 0 unresolved 33930；目标 mismatch 33。readability advisory FAIL（scope change、auto_locals +9、ida_auto_globals +656 命名债务）；completeness PASS。证据 **ev_0557（A/resolved）**。
