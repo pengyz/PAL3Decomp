@@ -978,9 +978,10 @@
   "0x00511c40": {
    "name": "LoadScene",
    "source": "| D 案契约正名 2026-10-06：thunk jmp->retn=0 栈参契约（A 级）",
+   "name_note": "2026-12-25 L1 修复 ev_0574：原函数 0x00511c40 5B `e9 0b 00 00 00` 尾跳 0x00511c50 DestroyScene；原注解 return=bool 使 codegen 发射 call+未初始化结果+ret，改 void 后为纯尾跳。调用方未使用返回值；语义名与体（LoadScene 实为 DestroyScene 包装）留待语义阶段复核。",
    "evidence_level": "A",
    "sig_model": {
-    "return": "bool",
+    "return": "void",
     "cc": "thiscall",
     "params": [],
     "varargs": false,
