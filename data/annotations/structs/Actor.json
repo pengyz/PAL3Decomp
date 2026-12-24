@@ -3382,7 +3382,7 @@
    "source": "深证批1 2026-10-06：A 级 vtable 槽（0x56f404 Actor 簇）+偏移[92,96,100,104,108] Actor 多偏移证（ctor 装配实证表）",
    "evidence_level": "A",
    "sig_model": {
-    "return": "void",
+    "return": "int",
     "cc": "thiscall",
     "params": [
      {
@@ -3393,7 +3393,8 @@
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(_todo_004B73E0)"
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(_todo_004B73E0)",
+   "name_note": "2026-12-25 ev_0573: 原始 0x4b73e0 8B b8 01 00 00 00 c2 04 00 (mov eax,1; ret4) 返回 int/BOOL 常量 1；annotation return=void 生成 ret4 丢返回；改 int 后生成 mov eax,1;ret4，L1 预期 +1；非虚/Actor 无派生覆盖 IsAlwaysVisible（vtable 0x56f404 槽来源存疑，仅方法体返回常量，无调用者依赖 void ABI）。"
   },
   "0x0041f340": {
    "name": "~Actor",

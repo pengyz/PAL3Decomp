@@ -6934,3 +6934,9 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - 证据：`GetSkyBoxNode` 构造全局 `stru_17B3ED8`@0x17B3ED8，紧随全局 `g_bSkyBoxNodeInitialized`@0x17B3F58，间距 0x80；`InitSkyBox` name_note A：+0x58..+0x6c 6×`gbTexture*`、+0x70/+0x74/+0x78=0x450ca000(2250.0f)、+0x7c=`gbRenderEffect*`（NewRenderEffect）；ctor 清零。
 - 修复：binary_size 88→128；known_members 加 `0x58 m_pSkyBoxTexture gbTexture *[6]`、`0x70 m_fSkyBoxSize float[3]`、`0x7c m_pSkyBoxEffect gbRenderEffect *`；check EXIT0。
 - 实测（`/home/peng/workspace/cscreenmode_layout_loop.log` EXIT0）：apply 63.3s / export 298.5s / codegen 534.8s（rc1 仅旧 compile_regression 232/248 TOLERATED）/ probe 167.0s / match 100.9s；S2 248/248、errors 0、L1 1301（不变）、matched 4404/4727、link 五桶 0；`[metric]` L1 字节 36364 / reloc 10843(29.8%) / hidden 7540(20.7%)；站点 total=43452 ok9546 mismatch0 unresolved33906；目标 ok414 mismatch37 unresolved53 unaligned40742。语义：ctor n_diff 29→14；RenderActorGeometry 960→1270 全长；InitSkyBox n_diff 168→177（语义化但调度变差）。证据 **ev_0572（A/resolved）**。
+
+## 2026-12-25 Actor::IsAlwaysVisible 返回型 void→int（ev_0573 A/resolved；L1 1301→1302；actor_isalwaysvisible_loop.log）
+
+- 病灶：`Actor.json` 0x4b73e0 `IsAlwaysVisible(int)` `sig_model.return=void`，生成 ret4；原始 8B `b8 01000000 c2 0400` (`mov eax,1; ret4`) 返回常量 1；`bool` 会生成 mov al，必须用 int/BOOL。
+- 修复：return void→int + name_note；未改参数/归属。生成 `Actor.cpp` 返回 1。
+- 实测（`/home/peng/workspace/actor_isalwaysvisible_loop.log` EXIT1 仅期望1301）：apply 66.4s / export 301.5s / codegen 540.5s（rc1 仅旧 compile_regression 232 TOLERATED）/ probe 165.4s / match 98.2s；S2 248/248、errors 0、L1 1301→1302（+1）、matched 4404/4727、link 五桶 0；`[metric]` L1 字节 36372 / reloc 10843(29.8%) / hidden 7540(20.7%)；站点 total=43452 ok9546 mismatch0 unresolved33906；目标 ok414 mismatch37 unresolved53 unaligned40742。证据 **ev_0573（A/resolved）**。

@@ -9888,5 +9888,22 @@
       "verdict": "resolved",
       "note": "CScreenModeNode 真实尺寸 0x80（全局 stru_17B3ED8@0x17B3ED8 后紧邻 g_bSkyBoxNodeInitialized@0x17B3F58，间距 0x80）；补 known_members 0x58 gbTexture*[6]、0x70 float[3]、0x7c gbRenderEffect*；主库 loop /home/peng/workspace/cscreenmode_layout_loop.log EXIT0：apply63.3/export298.5/codegen534.8/probe167.0/match100.9s；S2 248/248、errors0、L1 1301（不变）、matched4404/4727、link0；metric L1 bytes36364/reloc10843(29.8%)/hidden7540(20.7%)；site total43452 ok9546 mismatch0 unresolved33906；target ok414 mismatch37 unresolved53 unaligned40742。语义改善：ctor 0x53d3a0 n_diff 29→14、RenderActorGeometry compiled_len 960→1270（全长匹配）、InitSkyBox n_diff 168→177（字段语义化但寄存器调度变差）；L1 无变化。audit §107。"
     }
+  },
+  {
+    "id": "ev_0573",
+    "subject": "Actor::IsAlwaysVisible return",
+    "claim": "Actor::IsAlwaysVisible 0x4b73e0 原体 8B b8 01000000 c2 0400 = mov eax,1; ret4；annotation return=void 生成 ret4 丢返回；应 return int/BOOL；非虚无派生覆盖",
+    "evidence_refs": [
+      "original/PAL3.exe@0x4b73e0",
+      "asm/pal3/decomp/Actor_IsAlwaysVisibleint_004b73e0.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-25",
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "resolved",
+      "note": "Actor::IsAlwaysVisible 0x4b73e0 return void→int：原体 8B b8 01000000 c2 0400 (mov eax,1; ret4)，生成由 ret4 变为 mov eax,1;ret4；主库 loop /home/peng/workspace/actor_isalwaysvisible_loop.log EXIT1 仅期望 L1 1301：apply66.4/export301.5/codegen540.5(rc1 仅旧 compile_regression 232/248 TOLERATED)/probe165.4/match98.2s；S2 248/248、errors0、L1 1301→1302、matched4404/4727、link0；metric L1 bytes36372/reloc10843(29.8%)/hidden7540(20.7%)；site total43452 ok9546 mismatch0 unresolved33906；target ok414 mismatch37 unresolved53 unaligned40742。audit §108。"
+    }
   }
 ]
