@@ -6884,3 +6884,10 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - 病灶：`include/gbengine/gbActorMgr.h` 无数据成员（sizeof 1），但 `data/annotations/structs/gbActorMgr.json` binary_size=12、成员 `0x0 AllActorDef gbResManager`；`PAL3::InitGFX`（0x404ff0）decomp `operator new(0xCu)` 后调用 gbActorMgr ctor，证明真实对象 12B；`gbResManager` 布局 array@0/capacity@4/count@8=12。
 - 修复：header 补 `gbResManager AllActorDef` 并 include `gbengine/gbResManager.h`；未改 annotation JSON；头布局扫描差异类 16→15，gbActorMgr 消失。
 - 实测（`/home/peng/workspace/gbactormgr_layout_loop.log` EXIT0）：apply 62.5s / export 298.1s / codegen 556.2s / probe 177.6s / match 97.2s；S2 248/248、errors 0、L1 1287（不变）、matched 4404/4727、link 五桶 0；codegen rc1 仅旧 compile_regression 232 基线（TOLERATED）。`[metric]` L1 字节 36059 / reloc covered 10755(29.8%) / hidden 7483(20.8%)；站点 ok 9543 mismatch 0 unresolved 33924；目标 ok 402 mismatch 37 unresolved 45 unaligned 40779。readability advisory 无新回归，completeness PASS。证据 **ev_0564（A/resolved）**。
+
+## 2026-12-24 CCBStageCam::Update 返回型 BOOL→bool（ev_0565 A/resolved；L1 1287→1288；ccbstagecam_update_loop.log）
+
+- 病灶：`CCBStageCam.json` 0x005054e0 `Update` 的 sig_model.return=BOOL，生成 `mov eax,1`；原始体 8B `e8 2b ff ff ff b0 01 c3`（call Create@0x505410; mov al,1; ret）；`bool/char` 在 VC6 生成 `mov al,1`，`BOOL/int` 生成 `mov eax,1`。`s4_diff_detail` size=8、true 10、n_diff=2。
+- 归属核查：Update 非虚（CCBStageCam vtable 0x56fd78 仅 dtor），bases=RoleCamera（RoleCamera 无 Update，基 gbCamera）；原 name_note 的 UIWnd::Update 链统一属跨族误挂；唯一调用 `CCBStage.cpp:1631` 仅 truthiness。
+- 修复：`sig_model.return` BOOL→bool，name_note 追加 20261224 证据与链误挂修正；未改参数/归属/vtable。生成 `CCBStageCam.cpp:2188` / `CCBStageCam.h:57` 为 `bool Update()`。
+- 实测（`/home/peng/workspace/ccbstagecam_update_loop.log` EXIT0）：apply 63.5s / export 298.5s / codegen 535.9s / probe 163.7s / match 99.6s；S2 248/248、errors 0、L1 1287→1288（+1）、matched 4404/4727、link 五桶 0；codegen rc1 仅旧 compile_regression 232 基线（TOLERATED）。`[metric]` L1 字节 36067 / reloc covered 10759(29.8%) / hidden 7487(20.8%)；站点 ok 9543 mismatch 0 unresolved 33924；目标 ok 403 mismatch 37 unresolved 45 unaligned 40778。readability advisory 同前，completeness PASS。证据 **ev_0565（A/resolved）**。

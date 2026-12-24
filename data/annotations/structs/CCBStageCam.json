@@ -218,9 +218,9 @@
    "name": "Update",
    "source": "pdb_ret",
    "evidence_level": "chain_unified",
-   "name_note": "剥壳定谳(验证pass): Update: 相机逐帧(证据弱, 保留待卷宗) | 链约束统一20261117→BOOL: UIWnd::Update体return v6==0计算值(BOOL)+override一致约束 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
+   "name_note": "剥壳定谳(验证pass): Update: 相机逐帧(证据弱, 保留待卷宗) | 链约束统一20261117→BOOL: UIWnd::Update体return v6==0计算值(BOOL)+override一致约束 | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 20261224 返回型更正: 本址原体8B e8 2b ff ff ff b0 01 c3 为 call Create; mov al,1; ret, VC6 BOOL返回生成mov eax,1, bool返回生成mov al,1; 本函数非虚且CCBStageCam bases=RoleCamera(RoleCamera无Update), 旧UIWnd::Update链属跨族误挂; 唯一调用CCBStage.cpp:1631仅truthiness, 改bool可字节匹配(ev_0565)",
    "sig_model": {
-    "return": "BOOL",
+    "return": "bool",
     "cc": "thiscall",
     "params": [],
     "varargs": false,

@@ -197,7 +197,7 @@ idb_xrefs(database="<session_id>", address="0x401000")
 **教训**：2026-10-19 fixer 陈旧验证致 S2 0/214 误判为改善 ✗✗✗。
 **强制规则**：验证前必须检查 `asm/pal3/ida_structs.json` 时间戳（须晚于最近 annotation 改动）。
 
-| **一轮完整迭代** | 一键循环 + 基线断言 | `python pipeline/cli.py loop --expect-s2 248/248 --expect-errors 0 --expect-l1 1287` | 断言不满足 ⇒ exit 1；恒红门禁被**显式标 TOLERATED**，不静默吞掉。 当前基线以本行命令为准、随实况刷新；历史读数记录在 data/status 与 loop 日志，不写入本规则文件。|
+| **一轮完整迭代** | 一键循环 + 基线断言 | `python pipeline/cli.py loop --expect-s2 248/248 --expect-errors 0 --expect-l1 1288` | 断言不满足 ⇒ exit 1；恒红门禁被**显式标 TOLERATED**，不静默吞掉。 当前基线以本行命令为准、随实况刷新；历史读数记录在 data/status 与 loop 日志，不写入本规则文件。|
 | **codegen all 后** | 编译回归检测 | `python tools/compile_regression.py` | 发现退化立即报警，不提交 |
 | **apply 后** | annotation diff | `python tools/annotation_diff.py` | 显示变更摘要，确认无意外修改 |
 | **probe_compile 后** | 错误分类 | `python tools/error_classifier.py --summary` | 输出根因分布，指导下一步修复方向 |

@@ -9739,5 +9739,24 @@
       "verdict": "resolved",
       "note": "主库 loop /home/peng/workspace/gbactormgr_layout_loop.log EXIT0：S2 248/248 errors0 L1 1287（与 gbTexture 后持平）；header scan 差异 16→15；readability 无新回归"
     }
+  },
+  {
+    "id": "ev_0565",
+    "subject": "CCBStageCam::Update return bool",
+    "claim": "CCBStageCam::Update 0x005054e0 原体8B e8 2b ff ff ff b0 01 c3 (call Create; mov al,1; ret), VC6 bool返回mov al,1而BOOL返回mov eax,1; 非虚函数, bases=RoleCamera, 旧UIWnd::Update链跨族误挂; 唯一调用CCBStage.cpp:1631仅truthiness, sig_model.return BOOL→bool应字节匹配",
+    "evidence_refs": [
+      "data/annotations/structs/CCBStageCam.json:217",
+      "asm/pal3/decomp/CCBStageCam_Updatevoid_005054e0.json",
+      "pal3/src/Combat/CCBStageCam.cpp:2188",
+      "pal3/src/Combat/CCBStage.cpp:1631"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-24",
+    "resolved": {
+      "date": "2026-12-24",
+      "verdict": "resolved",
+      "note": "主库权威 loop /home/peng/workspace/ccbstagecam_update_loop.log EXIT0: apply 63.5s/export 298.5s/codegen 535.9s/probe 163.7s/match 99.6s; S2 248/248 errors0 L1 1287→1288 (+1), matched 4404/4727, link 0; CCBStageCam::Update 0x5054e0 now match_L1; generated bool Update() in cpp:2188/h:57; [metric] L1 bytes 36067 / reloc covered 10759(29.8%) / hidden 7487(20.8%); sites ok 9543 mismatch0 unresolved33924; targets ok403 mismatch37 unresolved45 unaligned40778; codegen rc1 only stale compile_regression 232 (TOLERATED); readability advisory unchanged; completeness PASS"
+    }
   }
 ]
