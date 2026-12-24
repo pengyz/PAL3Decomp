@@ -6891,3 +6891,9 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - 归属核查：Update 非虚（CCBStageCam vtable 0x56fd78 仅 dtor），bases=RoleCamera（RoleCamera 无 Update，基 gbCamera）；原 name_note 的 UIWnd::Update 链统一属跨族误挂；唯一调用 `CCBStage.cpp:1631` 仅 truthiness。
 - 修复：`sig_model.return` BOOL→bool，name_note 追加 20261224 证据与链误挂修正；未改参数/归属/vtable。生成 `CCBStageCam.cpp:2188` / `CCBStageCam.h:57` 为 `bool Update()`。
 - 实测（`/home/peng/workspace/ccbstagecam_update_loop.log` EXIT0）：apply 63.5s / export 298.5s / codegen 535.9s / probe 163.7s / match 99.6s；S2 248/248、errors 0、L1 1287→1288（+1）、matched 4404/4727、link 五桶 0；codegen rc1 仅旧 compile_regression 232 基线（TOLERATED）。`[metric]` L1 字节 36067 / reloc covered 10759(29.8%) / hidden 7487(20.8%)；站点 ok 9543 mismatch 0 unresolved 33924；目标 ok 403 mismatch 37 unresolved 45 unaligned 40778。readability advisory 同前，completeness PASS。证据 **ev_0565（A/resolved）**。
+
+## 2026-12-24 PAL_GDB::GDB_LoadFile 返回型 bool→int（ev_0566 A/resolved；L1 1288→1289；gdb_loadfile_loop.log）
+
+- 病灶：`PAL_GDB.json` 0x00479040 `GDB_LoadFile` sig_model.return=bool（pdb_ret, unverified）；原始体 7B `8b 81 84 00 00 00 c3`（mov eax,[ecx+0x84]; ret）返回 m_head.RoleNum 完整 int；唯一调用 RefreshPartyDialog 0x4e5b20 以 LOBYTE(v4) 接收后作计数（修复后 File=(int)(unsigned long)(GDB_LoadFile())）。
+- 修复：sig_model.return bool→int，name_note 追加 20261224 证据；未改参数/归属/vtable。生成 `PAL_GDB.cpp:253` / `PAL_GDB.h:30` 为 `int GDB_LoadFile()`。
+- 实测（`/home/peng/workspace/gdb_loadfile_loop.log` EXIT0）：apply 74.4s / export 363.5s / codegen 541.1s / probe 172.5s / match 102.3s；S2 248/248、errors 0、L1 1288→1289（+1）、matched 4404/4727、link 五桶 0；codegen rc1 仅旧 compile_regression 232（TOLERATED）。`[metric]` L1 字节 36074 / reloc covered 10759(29.8%) / hidden 7487(20.8%)；站点 ok 9546 mismatch 0 unresolved 33922；目标 ok 403 mismatch 37 unresolved 45 unaligned 40779。readability advisory 同前，completeness PASS。证据 **ev_0566（A/resolved）**。
