@@ -9701,5 +9701,25 @@
       "verdict": "resolved",
       "note": "只读审计：10 个 decompiled_c 均仅含折叠常数，data_refs 为 .rdata 常量表；原始 objdump 0x4db2c0/0x509080/0x511ca0/0x512420 证实 load+add/store；修复需 codegen 重写函数体，annotation 无法改 decompiled_c。"
     }
+  },
+  {
+    "id": "ev_0563",
+    "subject": "gbTexture header layout vs IDB (UISceneMap::GetSceneInfo)",
+    "claim": "gbTexture 注解 binary_size=84 (0x54)：Width@0x18, Height@0x1c, pTexImage@0x20, InFmt@0x24, nLevels@0x50；engine header 因重复派生 NameCrc32(+0x7c，基类 gbResource 已有 +0xc) 与 _todo_28[40](+0x28..0x50 与 InFmt 重叠) 使 sizeof(gbTexture)=128 (0x80)。UISceneMap::GetSceneInfo 0x523e60 的 pDebugTex[6040] 元素步长原为 84（0x6cc+0x7be2c=0x7c4f8）而生成用 128（0x6cc+0xbcc4c=0xbc318）。删除 _todo_28[40] 与重复 NameCrc32 后 sizeof=84，生成字节恢复 add eax,0x7be2c；L1 1286→1287 (+1)。",
+    "evidence_refs": [
+      "include/gbengine/gbTexture.h:156-162",
+      "data/annotations/structs/gbTexture.json",
+      "pipeline/_logs/loop_match.log:252-256",
+      "/home/peng/workspace/gbtexture_layout_loop.log",
+      "pal3/src/Misc/UISceneMap.cpp:222"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-24",
+    "resolved": {
+      "date": "2026-12-24",
+      "verdict": "resolved",
+      "note": "2026-12-24 主库 loop gbtexture_layout_loop.log：S2 248/248、errors 0、L1 1286→1287、matched 4404/4727、link 五桶 0；apply 63.7s/export 299.0s/codegen 540.0s/probe 187.0s/match 114.7s；codegen rc1 仅旧 compile_regression 232/248 TOLERATED；L1 metric 36059/reloc 10755/hidden 7483，站点 ok 9536 mismatch 0，目标 mismatch 37。"
+    }
   }
 ]

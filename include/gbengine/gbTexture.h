@@ -153,14 +153,13 @@ public:
 class GBAPI gbTexture : public gbResource {
 public:
 
-    // gbTexture own fields（2026-09-24 按 IDB 绝对偏移重排：Width@0x18..nLevels@0x50， 
-    // 0x28..0x50 为 IDB 偏移区（字段未知，_todo 标注）；pGfxMgr 无 IDB 证据已移除—— 
-    // 相关 .cpp 引用经重渲染自动更新 ✓；旧 "+0 union with vfptr" 注释为推测 ✗）
+    // gbTexture own fields, matching IDB/annotation offsets: Width@0x18..nLevels@0x50, total size 0x54.
+    // InFmt (gbPixelFormat, 0x2c) occupies +0x24..+0x50; there is no extra +0x28..+0x50 padding field.
+    // NameCrc32 is inherited from gbResource (+0x0c) and must not be redeclared here (a duplicate would grow the class from 0x54 to 0x80).
     int Width;              // +0x18
     int Height;             // +0x1C
     gbImage2D* pTexImage;   // +0x20
     gbPixelFormat InFmt;    // +0x24
-    char _todo_28[40];      // +0x28..0x50（未建模区）
     int nLevels;            // +0x50
 
     // 0x10020370 (37B) - Constructor
@@ -171,7 +170,6 @@ public:
 
     // 0x10004190 (12B) - Check if texture is initialized
     int IsInit(void);
-    unsigned int NameCrc32;  // texture name CRC32 (accessed as field)
 
     // 0x10020760 (102B) - Create empty texture
     void CreateTexture(int w, int h, gbPixelFmtType fmt, int mips);
