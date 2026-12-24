@@ -337,20 +337,34 @@ class TestStage3Cleanup(unittest.TestCase):
         self.assertNotIn('this->Base::Base()', result)
         self.assertIn('this->x = 0', result)
 
-    def test_ctor_base_call_with_args_or_nonctor_kept(self):
-        """有参基调用与非 ctor 调用不删除"""
+    def test_ctor_base_call_with_args_hoisted_or_nonctor_kept(self):
+        """有参基调用提升为初始化列表；非 ctor 调用保留"""
         code = "Derived::Derived() { this->Base::Base(1); }"
         ctx = _make_ctx(cls_name='Derived')
         ctx.is_ctor = True
         ctx.base_names = ['Base']
         result = stage3_run(code, ctx)
-        self.assertIn('this->Base::Base(1)', result)
+        self.assertIn('Derived::Derived() : Base(1)', result)
+        self.assertNotIn('this->Base::Base(1)', result)
         code2 = "void Derived::Foo() { this->Base::Base(); }"
         ctx2 = _make_ctx(cls_name='Derived')
         ctx2.is_ctor = False
         ctx2.base_names = ['Base']
         result2 = stage3_run(code2, ctx2)
         self.assertIn('this->Base::Base()', result2)
+
+    def test_ctor_cast_base_call_hoisted(self):
+        """RoleCamera 形：基类 ctor 通过成员取址 cast 调用，提升为初始化列表"""
+        code = ("RoleCamera::RoleCamera(gbGfxManager *p)\n{\n"
+                "  ((RoleCamera *)&this->OrthoSize)->gbCamera::gbCamera(p);\n"
+                "  this->x = 0;\n}")
+        ctx = _make_ctx(cls_name='RoleCamera')
+        ctx.is_ctor = True
+        ctx.base_names = ['gbCamera']
+        result = stage3_run(code, ctx)
+        self.assertIn('RoleCamera::RoleCamera(gbGfxManager *p) : gbCamera(p)', result)
+        self.assertNotIn('gbCamera::gbCamera(p)', result)
+        self.assertIn('this->x = 0', result)
 
     def test_coerce_float_replaced(self):
         """COERCE_FLOAT(0x3F800000) should be replaced with 1.0f"""

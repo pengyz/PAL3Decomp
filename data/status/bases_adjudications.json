@@ -306,5 +306,15 @@
   "ctor_evidence": "0x4BD830 ctor: 0x4BD832 call 0x4B6F70 (PAL3VisNode ctor; writes vptr 0x56F37C), 0x4BD838 writes own vptr 0x56F4B0, 0x4BD83E mov [esi+0x5C],0; leads into PAL3VisNode subobject at this+0",
   "dtor_evidence": "0x4BD870 complete dtor writes vptr 0x56F4B0 then tail-jmp 0x4B6FB0 (PAL3VisNode complete dtor); 0x4BD850 deleting dtor calls 0x4BD870",
   "verdict_by": "ev_0570 + data/annotations/structs/PAL3VisNode.json m_nState source + 本机PE反汇编核对"
+ },
+ "RoleCamera": {
+  "bases": [
+   "gbCamera"
+  ],
+  "date": "2026-12-25",
+  "ctor_evidence": "RoleCamera ctor 0x41BE80: raw 0x41BEA3 lea ecx,[esi+4]; 0x41BEA6 call [0x56A3C4] (gbCamera ctor with this=esi+4); 0x41BF60 writes vptr 0x56AA84; fields 0x17C..0x2B0 match RoleCamera annotation; base_size 380=4+gbCamera 376. Camera 0x41BE80/0x41BFC0/0x41C090 are same class under wrong name (Camera fields 0x17C.. conflict with RoleCamera PDB fields).",
+  "dtor_evidence": "0x41BFC0 deleting dtor: calls 0x41C090; 0x41C090 complete dtor writes vptr 0x56AA84 at 0x41C0C?; 0x41C090 source note records write 0x56AA84; vtable 0x56AA84 slot0=0x41BFC0.",
+  "vtable_evidence": "0x41BE80 writes [esi]=0x56AA84; vtable 0x56AA84[0]=0x41BFC0; 0x41BF60 re-write; 0x41C090 reinit.",
+  "verdict_by": "PE disassembly 0x41BE80/0x41BFC0/0x41C090 + PDB RoleCamera member offsets 0x17C+; ev_0578 pending"
  }
 }

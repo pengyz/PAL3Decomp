@@ -15,7 +15,7 @@ Sources:
 NO raw PDB data is read. The IDB export is the single source of truth.
 """
 
-from annotation_view import base_names as _base_names, base_entries as _base_entries, sm_text
+from annotation_view import base_names as _base_names, base_entries as _base_entries, sm_text, struct_by_class as _struct_by_class
 import json
 import time
 import os
@@ -2238,6 +2238,16 @@ def _needs_default_ctor_decl(cls_name, base_names):
                 return True
             return all(_base_constructible(_b, _seen + (name,)) for _b in _bases)
 
+        # 已声明任意 ctor（含带参 ctor）的类不得再补默认 ctor 声明：
+        # 否则会造出二进制不存在的重载（RoleCamera(gbGfxManager*) 场景），
+        # 且掩藏真实基构造初始化需求。
+        for _m in (ann.get('methods') or {}).values():
+            if not isinstance(_m, dict):
+                continue
+            _n = str(_m.get('name') or '')
+            if _n in (_short, 'ctor', _short + '::' + _short) \
+                    or 'ctor' in (_m.get('flags') or []):
+                return False
         if _has_default_ctor(ann) or not base_names:
             return False
         for _b in base_names:
@@ -3167,6 +3177,18 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
                 _bsz = int((ann_data.get(_bn, {}) or {}).get('size', 0) or 0)
                 base_size = max(base_size, _bo + _bsz)
         except:
+            pass
+        # [vptr/base offset] export 的 bases 常丢失非零基偏移（如 RoleCamera 的
+        # gbCamera@4 导出成 0）。真实基偏移来自 annotation_view.base_entries，
+        # 用它重算 base_size，避免 header 在基类区再插 4B gap 使后续成员 +4。
+        try:
+            for _ab in _base_entries(_struct_by_class(cls_name)):
+                _abn = _ab.get('name', '')
+                _abo = int(_ab.get('offset', 0) or 0)
+                _absz = int((ann_data.get(_abn, {}) or {}).get('size', 0) or 0)
+                if _abo + _absz > base_size:
+                    base_size = _abo + _absz
+        except Exception:
             pass
         # （原 F18 的注解回退块已删除：① codegen 不应读 data/annotations/；
         #   ② 其中的 `binary_size` 回退是死代码——导出里没有该键。改用上面的 `bases[]` 推导。）

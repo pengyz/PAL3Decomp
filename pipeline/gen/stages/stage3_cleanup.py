@@ -1966,6 +1966,46 @@ def fix_crt_exception_patterns(code):
 _MFP_CAST_RE = re.compile(r'\(int\)\s*(\w+::(?:~?\w+))\b(?!\s*\()')
 
 
+def _hoist_base_ctor_call(code, cls_name, base_names):
+    """把 ctor 开头带参数的显式直接基构造调用提升为成员初始化列表。
+
+    Hex-Rays 对基类构造器带参调用（如 RoleCamera ctor 的
+    `((RoleCamera *)&this->OrthoSize)->gbCamera::gbCamera(p);`）生成语句形；
+    当生成头声明 `class D : public B` 且 B 无默认 ctor 时，C++ 必须在 ctor
+    初始化列表调用 B(args)，否则 C2512。仅处理 ctor 体开头（跳过空白后）的
+    直接基调用，有参才提升；普通方法/非首语句不动。
+    """
+    if not cls_name or not base_names:
+        return code
+    bases = [str(b) for b in base_names]
+    sig_re = re.compile(
+        r'(?m)^(?P<sig>[^\n{]*\b' + re.escape(cls_name)
+        + r'\s*::\s*' + re.escape(cls_name) + r'\s*\([^)]*\))(?P<sp>\s*\{)')
+    sm = sig_re.search(code)
+    if not sm:
+        return code
+    body = code[sm.end('sp'):]
+    pos = re.match(r'\s*', body).end()
+    for base in bases:
+        b = re.escape(base)
+        pats = [
+            r'\(\s*\(\s*\w+\s*\*\s*\)\s*&\s*this->\w+\s*\)\s*->\s*' + b + r'\s*::\s*' + b + r'\s*\((?P<args>[^;]*)\)\s*;',
+            b + r'\s*::\s*' + b + r'\s*\(\s*\(\s*\w+\s*\*\s*\)\s*&\s*this->\w+\s*,\s*(?P<args>[^;]*)\)\s*;',
+            r'(?:this->)?' + b + r'\s*::\s*' + b + r'\s*\((?P<args>[^;]*)\)\s*;',
+        ]
+        for pat in pats:
+            mm = re.match(pat, body[pos:])
+            if not mm:
+                continue
+            args = mm.group('args').strip()
+            if not args:
+                continue
+            head = (code[:sm.end('sig')] + ' : %s(%s)' % (base, args)
+                    + code[sm.end('sig'):sm.end('sp')])
+            return head + body[:pos] + body[pos + mm.end():]
+    return code
+
+
 def _remove_redundant_base_ctor_calls(code, base_names):
     """Ctor 中删除 Hex-Rays 显式复制的零参直接基构造调用。
 
@@ -2006,6 +2046,7 @@ def run(code, ctx):
 
     # 显式基构造调用去重（头声明 bases 后编译器已隐式调用基 ctor）
     if getattr(ctx, 'is_ctor', False):
+        code = _hoist_base_ctor_call(code, cls_name, getattr(ctx, 'base_names', None))
         code = _remove_redundant_base_ctor_calls(code, getattr(ctx, 'base_names', None))
 
     # [T12] M3：同名 lvar 重复声明归并（C2086/C2371/C2040 源头）

@@ -1,301 +1,514 @@
 {
-  "name": "RoleCamera",
-  "binary_size": 692,
-  "known_members": {
-    "0x17c": {
-      "name": "m_ptarget",
-      "type": "Role *",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x180": {
-      "name": "m_pobj",
-      "type": "SceneObj *",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x184": {
-      "name": "m_targetpos",
-      "type": "gbVec3D",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x190": {
-      "name": "m_lastFrom",
-      "type": "gbVec3D",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x19c": {
-      "name": "m_fromVec",
-      "type": "gbVec3D",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x1a8": {
-      "name": "m_yaw",
-      "type": "float",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x1ac": {
-      "name": "m_fCtrlYaw",
-      "type": "float",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x1b0": {
-      "name": "m_dist",
-      "type": "float",
-      "source": "binary+PDB:0x50e230 d9 80 b0 01 00 00 fld DWORD PTR [eax+0x1b0]",
-      "evidence_level": "A",
-      "name_note": "PDB RoleCamera 0x1b0 为 float；二进制 0x50e230 d9 80 b0 01 00 00 fld DWORD PTR [eax+0x1b0] 以 x87 浮点访存该偏移，原标 int 系类型错误，改为 float（4B 不变）。"
-    },
-    "0x1b4": {
-      "name": "m_pitch",
-      "type": "float",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x1b8": {
-      "name": "m_roll",
-      "type": "int",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x1bc": {
-      "name": "m_nextYAW",
-      "type": "float",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x1c0": {
-      "name": "m_lastYAW",
-      "type": "float",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x1c4": {
-      "name": "m_camVelocity",
-      "type": "gbVec3D",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x1f4": {
-      "name": "m_nTodo_1F4", "name_note": "地址后缀 0x1F4 即本成员偏移；仅结构位证据，语义务未证。",
-      "type": "int",
-      "source": "binary_scan:1refs",
-      "evidence_level": "unverified"
-    },
-    "0x200": {
-      "name": "m_bFree",
-      "type": "int",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x204": {
-      "name": "m_bLockForward",
-      "type": "int",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x208": {
-      "name": "m_bLockCenter",
-      "type": "int",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x20c": {
-      "name": "m_bProcessCollision",
-      "type": "int",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x210": {
-      "name": "m_CollideTriangleNum",
-      "type": "int",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x214": {
-      "name": "polygonList",
-      "type": "char[16]",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x224": {
-      "name": "polygonListBackup",
-      "type": "char[16]",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x234": {
-      "name": "m_CollideData",
-      "type": "char[12]",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x240": {
-      "name": "m_clientwidth",
-      "type": "int",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x244": {
-      "name": "m_clientheight",
-      "type": "int",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x248": {
-      "name": "CAMERA_LOCK_HALFRADIUS",
-      "type": "BYTE",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x249": {
-      "name": "CAMERA_COLLIDE_METHOD",
-      "type": "BYTE",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x24c": {
-      "name": "m_lookat",
-      "type": "gbVec3D",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x258": {
-      "name": "m_from",
-      "type": "gbVec3D",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x264": {
-      "name": "m_forward",
-      "type": "gbVec3D",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x270": {
-      "name": "m_up",
-      "type": "gbVec3D",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x27c": {
-      "name": "m_side",
-      "type": "gbVec3D",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x288": {
-      "name": "m_LockForward",
-      "type": "gbVec3D",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x294": {
-      "name": "m_LockCenter",
-      "type": "gbVec3D",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x2a0": {
-      "name": "m_bCollide",
-      "type": "BYTE",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x2a4": {
-      "name": "m_roomHeight",
-      "type": "float",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x2a8": {
-      "name": "m_lastUP",
-      "type": "gbVec3D",
-      "source": "annotation",
-      "evidence_level": "unverified"
-    },
-    "0x1d4": {
-      "name": "m_nTodo_1D4",
-      "type": "int",
-      "source": "binary:disasm@0x444000 (0x1D4 有 dword 写（二进制实测）)",
-      "evidence_level": "unverified"
-    },
-    "0x1e0": {
-      "name": "m_nTodo_1E0",
-      "type": "int",
-      "source": "binary:disasm@0x444000 (0x1E0 有 dword 写（二进制实测）)",
-      "evidence_level": "unverified"
-    },
-    "0x1e4": {
-      "name": "m_nTodo_1E4",
-      "type": "int",
-      "source": "binary:disasm@0x444000 (0x1E4 有 dword 写（二进制实测）)",
-      "evidence_level": "unverified"
-    },
-    "0x1e8": {
-      "name": "m_nTodo_1E8",
-      "type": "int",
-      "source": "binary:disasm@0x444000 (0x1E8 有 dword 写（二进制实测）)",
-      "evidence_level": "unverified"
-    }
+ "name": "RoleCamera",
+ "binary_size": 692,
+ "known_members": {
+  "0x17c": {
+   "name": "m_ptarget",
+   "type": "Role *",
+   "source": "annotation",
+   "evidence_level": "unverified"
   },
-  "methods": {
-    "0x0044d180": {
-      "name": "InitParticles",
-      "evidence_level": "unverified",
-      "sig_model": {
-        "return": "int",
-        "cc": "thiscall",
-        "params": [],
-        "varargs": false,
-        "pending": false
-      }
-    },
-    "0x00534cf0": {
-      "name": "UpdateAudioListener",
-      "evidence_level": "unverified",
-      "sig_model": {
-        "return": "void",
-        "cc": "thiscall",
-        "params": [
-          {
-            "type": "int",
-            "name": "nVal"
-          },
-          {
-            "type": "int",
-            "name": "nVal2"
-          }
-        ],
-        "varargs": false,
-        "pending": false
-      },
-      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(UpdateAudioList"
-    },
-    "0x0041d410": {
-      "name": "PushState",
-      "_misattrib_evidence": "max_offset=444>class_size=36",
-      "evidence_level": "unverified",
-      "sig_model": {
-        "return": "int",
-        "cc": "thiscall",
-        "params": [],
-        "varargs": false,
-        "pending": false
-      }
-    }
+  "0x180": {
+   "name": "m_pobj",
+   "type": "SceneObj *",
+   "source": "annotation",
+   "evidence_level": "unverified"
   },
-  "base_size": 376,
-  "_fix_note": "2026-09-22 删除编造的 std::stack 成员（@0x1D0，注解步长36 vs 发射48 ✗ ⇒ emit 报 +0xC）✓；二进制在该区间是标量 dword 写（0x1D4/0x1E0/0x1E4/0x1E8 ✓，非容器访问 ✗）⇒ 按实测补 4 个 int ✓（注意：**键是十进制** ⇒ 0x1D4=468 等 ✓；我先前误写成 212 等 ✗ 已更正）",
-  "bases": [
+  "0x184": {
+   "name": "m_targetpos",
+   "type": "gbVec3D",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x190": {
+   "name": "m_lastFrom",
+   "type": "gbVec3D",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x19c": {
+   "name": "m_fromVec",
+   "type": "gbVec3D",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x1a8": {
+   "name": "m_yaw",
+   "type": "float",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x1ac": {
+   "name": "m_fCtrlYaw",
+   "type": "float",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x1b0": {
+   "name": "m_dist",
+   "type": "float",
+   "source": "binary+PDB:0x50e230 d9 80 b0 01 00 00 fld DWORD PTR [eax+0x1b0]",
+   "evidence_level": "A",
+   "name_note": "PDB RoleCamera 0x1b0 为 float；二进制 0x50e230 d9 80 b0 01 00 00 fld DWORD PTR [eax+0x1b0] 以 x87 浮点访存该偏移，原标 int 系类型错误，改为 float（4B 不变）。"
+  },
+  "0x1b4": {
+   "name": "m_pitch",
+   "type": "float",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x1b8": {
+   "name": "m_roll",
+   "type": "int",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x1bc": {
+   "name": "m_nextYAW",
+   "type": "float",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x1c0": {
+   "name": "m_lastYAW",
+   "type": "float",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x1c4": {
+   "name": "m_camVelocity",
+   "type": "gbVec3D",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x1f4": {
+   "name": "m_nTodo_1F4",
+   "name_note": "地址后缀 0x1F4 即本成员偏移；仅结构位证据，语义务未证。",
+   "type": "int",
+   "source": "binary_scan:1refs",
+   "evidence_level": "unverified"
+  },
+  "0x200": {
+   "name": "m_bFree",
+   "type": "int",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x204": {
+   "name": "m_bLockForward",
+   "type": "int",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x208": {
+   "name": "m_bLockCenter",
+   "type": "int",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x20c": {
+   "name": "m_bProcessCollision",
+   "type": "int",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x210": {
+   "name": "m_CollideTriangleNum",
+   "type": "int",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x214": {
+   "name": "polygonList",
+   "type": "char[16]",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x224": {
+   "name": "polygonListBackup",
+   "type": "char[16]",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x234": {
+   "name": "m_CollideData",
+   "type": "char[12]",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x240": {
+   "name": "m_clientwidth",
+   "type": "int",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x244": {
+   "name": "m_clientheight",
+   "type": "int",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x248": {
+   "name": "CAMERA_LOCK_HALFRADIUS",
+   "type": "BYTE",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x249": {
+   "name": "CAMERA_COLLIDE_METHOD",
+   "type": "BYTE",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x24c": {
+   "name": "m_lookat",
+   "type": "gbVec3D",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x258": {
+   "name": "m_from",
+   "type": "gbVec3D",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x264": {
+   "name": "m_forward",
+   "type": "gbVec3D",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x270": {
+   "name": "m_up",
+   "type": "gbVec3D",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x27c": {
+   "name": "m_side",
+   "type": "gbVec3D",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x288": {
+   "name": "m_LockForward",
+   "type": "gbVec3D",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x294": {
+   "name": "m_LockCenter",
+   "type": "gbVec3D",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x2a0": {
+   "name": "m_bCollide",
+   "type": "BYTE",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x2a4": {
+   "name": "m_roomHeight",
+   "type": "float",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x2a8": {
+   "name": "m_lastUP",
+   "type": "gbVec3D",
+   "source": "annotation",
+   "evidence_level": "unverified"
+  },
+  "0x1d4": {
+   "name": "m_nTodo_1D4",
+   "type": "int",
+   "source": "binary:disasm@0x444000 (0x1D4 有 dword 写（二进制实测）)",
+   "evidence_level": "unverified"
+  },
+  "0x1e0": {
+   "name": "m_nTodo_1E0",
+   "type": "int",
+   "source": "binary:disasm@0x444000 (0x1E0 有 dword 写（二进制实测）)",
+   "evidence_level": "unverified"
+  },
+  "0x1e4": {
+   "name": "m_nTodo_1E4",
+   "type": "int",
+   "source": "binary:disasm@0x444000 (0x1E4 有 dword 写（二进制实测）)",
+   "evidence_level": "unverified"
+  },
+  "0x1e8": {
+   "name": "m_nTodo_1E8",
+   "type": "int",
+   "source": "binary:disasm@0x444000 (0x1E8 有 dword 写（二进制实测）)",
+   "evidence_level": "unverified"
+  }
+ },
+ "methods": {
+  "0x0044d180": {
+   "name": "InitParticles",
+   "evidence_level": "unverified",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x00534cf0": {
+   "name": "UpdateAudioListener",
+   "evidence_level": "unverified",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nVal"
+     },
+     {
+      "type": "int",
+      "name": "nVal2"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(UpdateAudioList"
+  },
+  "0x0041d410": {
+   "name": "PushState",
+   "_misattrib_evidence": "max_offset=444>class_size=36",
+   "evidence_level": "unverified",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004125d0": {
+   "name": "InitFromScene",
+   "evidence_level": "unverified",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "const char *",
+      "name": "pszSceneName"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+  },
+  "0x0041e7d0": {
+   "name": "CheckCollision1",
+   "evidence_level": "unverified",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "float *",
+      "name": "pPos"
+     },
+     {
+      "type": "void *",
+      "name": "pBounds"
+     },
+     {
+      "type": "float *",
+      "name": "pDist"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(CheckCollision1): int(int,float *,void *,float *); 原注解2026-11-18 mangle硬真值定谳(HPAMPAXPAM): int(",
+   "name_note": "[static裁决 20261123] 探针 static_thiscall_adjudicator_20261123 调用点ecx装载实锤=thiscall ABI真值, static标记删除(静态形调用点push实参无ecx=运行期ABI坏). cc=thiscall保留"
+  },
+  "0x0041ea00": {
+   "name": "CheckCollision2",
+   "evidence_level": "unverified",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "float *",
+      "name": "pPos"
+     },
+     {
+      "type": "int",
+      "name": "rolePtr"
+     },
+     {
+      "type": "void *",
+      "name": "pBounds"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(CheckCollision2): int(int,float *,int,void *); 原注解2026-11-18 mangle硬真值定谳(HPAMHPAX): int(fl",
+   "name_note": "[static裁决 20261123] 探针 static_thiscall_adjudicator_20261123 调用点ecx装载实锤=thiscall ABI真值, static标记删除(静态形调用点push实参无ecx=运行期ABI坏). cc=thiscall保留"
+  },
+  "0x0041ee60": {
+   "name": "IsTransitioning",
+   "source": "| sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl)",
+   "evidence_level": "unverified",
+   "sig_model": {
+    "return": "char",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x00439850": {
+   "name": "UpdateCameraLookAt",
+   "evidence_level": "unverified",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nScreenX"
+     },
+     {
+      "type": "int",
+      "name": "nScreenY"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(UpdateCameraLoo"
+  },
+  "0x00439930": {
+   "name": "UpdateCameraLookAt",
+   "evidence_level": "unverified",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nScreenX"
+     },
+     {
+      "type": "int",
+      "name": "nScreenY"
+     },
+     {
+      "type": "int",
+      "name": "nOffsetY"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(UpdateCameraLoo",
+   "name_note": "#432 正名：UpdateCameraLookAt_9930→UpdateCameraLookAt；地址 0x00439930，原语义已由函数体/调用点证据确认，去地址后缀。二进制证据见 #432 doc §2。"
+  },
+  "0x0041be80": {
+   "name": "RoleCamera",
+   "source": "| [签名层正交治理 2026-10-16] E真参保留：Camera *__thiscall(struct gbGfxManager *p) ⇒ void __thiscall(struct gbGfxManager *p)（ctor 无返回型；emit_headers:2565 is_ctor 丢返回型=生成物零影响·假参除外）A级：idapro 26177ab7: 基类gbCamera::gbCamera(..,p)透传真参+return this",
+   "evidence_level": "unverified",
+   "sig_model": {
+    "return": "struct CameraCtrl *",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "struct gbGfxManager *",
+      "name": "p"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "flags": [
+    "ctor"
+   ],
+   "flags_evidence": "IDA名字形态=Camera(??0构造); decomp文件=Camera_CameragbGfxManager_0041be80 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
+  },
+  "0x0052beb0": {
+   "name": "InitUIElements",
+   "evidence_level": "unverified",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x0041bfc0": {
+   "name": "~RoleCamera",
+   "source": "| [method 27 余量批 2026-10-16 analyzer] 直接注册（表 0x56AA84）：本体 56 8b f1 e8 c8 00 00 00 | [批 3 阶段 2 2026-10-17 analyzer] 正名赋值（五面闭合证据卡）：①调用者面=本类 vtable 槽（虚析构入口）②被调用者面=wrapped dtor 0x41C090 写 vptr 0x56AA84（类 dtor）③成员访问面=析构清理语义 ④类归属面=写表 0x56AA84→Camera（已认领）⑤交互模式面=deleting 三段式（flag test+operator delete）；原 IDB 名=无 误名 | [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（vptr写表链）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=Camera（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=wrapped dtor 0x41C090 写 vptr 0x56AA84",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "flags"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "flags": [
+    "dtor",
+    "deleting"
+   ],
+   "flags_evidence": "IDA名字形态=_scalar_dtor_BFC0(??1/??_G析构族); decomp文件=Camera_scalar_dtor_BFC0void_0041bfc0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [N18 补标v2 2026-11-19] 体证据判据: 语料含条件 operator delete(this) 尾(flags 位测) = deleting 形铁证(织入物在体), 参数个数无关。"
+  },
+  "0x0041c090": {
+   "name": "~RoleCamera",
+   "role": "complete_dtor",
+   "flags": [
+    "dtor"
+   ],
+   "product_of": "0x0041bfc0",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "name_note": "N22 #403：同删除式 0x0041bfc0 的 call@3 REL32 目标=本址；完全形首指令 56 8b f1 c7 06 84 aa 56 00; push esi; mov esi,ecx; mov [esi],0x56aa84；精确名 ~Camera + flags dtor + product_of。"
+  }
+ },
+ "base_size": 380,
+ "_fix_note": "2026-09-22 删除编造的 std::stack 成员（@0x1D0，注解步长36 vs 发射48 ✗ ⇒ emit 报 +0xC）✓；二进制在该区间是标量 dword 写（0x1D4/0x1E0/0x1E4/0x1E8 ✓，非容器访问 ✗）⇒ 按实测补 4 个 int ✓（注意：**键是十进制** ⇒ 0x1D4=468 等 ✓；我先前误写成 212 等 ✗ 已更正）",
+ "bases": [
+  {
+   "name": "gbCamera",
+   "offset": 4
+  }
+ ],
+ "vtables": [
+  {
+   "addr": "0x0056aa84",
+   "base": null,
+   "slots": [
     {
-      "name": "gbCamera",
-      "offset": 0
+     "addr": "0x0041bfc0",
+     "name": "_scalar_dtor_BFC0"
     }
-  ]
+   ],
+   "source": "[100 表认领 2026-10-16 analyzer 重落] A 级：ctor 0x41BE80@+224 `c7 06 84 aa 56 00`（disp0=主表）+ 0x41C090 reinit 复写 + 槽0 0x41BFC0 删际析构形"
+  }
+ ]
 }
