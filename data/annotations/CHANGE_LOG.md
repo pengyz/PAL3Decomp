@@ -6940,3 +6940,9 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - 病灶：`Actor.json` 0x4b73e0 `IsAlwaysVisible(int)` `sig_model.return=void`，生成 ret4；原始 8B `b8 01000000 c2 0400` (`mov eax,1; ret4`) 返回常量 1；`bool` 会生成 mov al，必须用 int/BOOL。
 - 修复：return void→int + name_note；未改参数/归属。生成 `Actor.cpp` 返回 1。
 - 实测（`/home/peng/workspace/actor_isalwaysvisible_loop.log` EXIT1 仅期望1301）：apply 66.4s / export 301.5s / codegen 540.5s（rc1 仅旧 compile_regression 232 TOLERATED）/ probe 165.4s / match 98.2s；S2 248/248、errors 0、L1 1301→1302（+1）、matched 4404/4727、link 五桶 0；`[metric]` L1 字节 36372 / reloc 10843(29.8%) / hidden 7540(20.7%)；站点 total=43452 ok9546 mismatch0 unresolved33906；目标 ok414 mismatch37 unresolved53 unaligned40742。证据 **ev_0573（A/resolved）**。
+
+## 2026-12-25 CCBStageScene::LoadScene 返回型 bool→void（ev_0574 A/resolved；L1 1302→1303；loadscene_main_loop.log）
+
+- 病灶：`CCBStageScene.json` 0x00511c40 `LoadScene` `sig_model.return=bool`；原始 5B `e9 0b 00 00 00` 尾跳 `DestroyScene` 0x00511c50，bool 导致生成 `result` 与非尾跳 `51 8a 44 24 03`。
+- 修复：return bool→void + name_note（原 5B 尾跳/无自身返回）；生成 `void CCBStageScene::LoadScene()`（`CCBStageScene.cpp:1455`），partial→match_L1。
+- 工作树 `/tmp/pal3_wt_loadscene` 验证 L1 1302→1303（分支 `2488016f2`）；主库权威 loop `/home/peng/workspace/loadscene_main_loop.log` EXIT0：apply 63.5s / export 292.4s / codegen 532.7s（rc1 仅旧 compile_regression 232 TOLERATED）/ probe 169.0s / match 96.6s；S2 248/248、errors 0、L1 1302→1303（+1）、matched 4404/4727、link 五桶 0；`[metric]` L1 字节 36377 / reloc 10847(29.8%) / hidden 7541(20.7%)；站点 total 43453 ok 9547 mismatch 0 unresolved 33906；目标 ok 415 mismatch 37 unresolved 53 unaligned 40742。证据 **ev_0574（A/resolved）**。

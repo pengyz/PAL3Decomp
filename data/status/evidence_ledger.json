@@ -9905,5 +9905,75 @@
       "verdict": "resolved",
       "note": "Actor::IsAlwaysVisible 0x4b73e0 return void→int：原体 8B b8 01000000 c2 0400 (mov eax,1; ret4)，生成由 ret4 变为 mov eax,1;ret4；主库 loop /home/peng/workspace/actor_isalwaysvisible_loop.log EXIT1 仅期望 L1 1301：apply66.4/export301.5/codegen540.5(rc1 仅旧 compile_regression 232/248 TOLERATED)/probe165.4/match98.2s；S2 248/248、errors0、L1 1301→1302、matched4404/4727、link0；metric L1 bytes36372/reloc10843(29.8%)/hidden7540(20.7%)；site total43452 ok9546 mismatch0 unresolved33906；target ok414 mismatch37 unresolved53 unaligned40742。audit §108。"
     }
+  },
+  {
+    "id": "ev_0574",
+    "subject": "CCBStageScene::LoadScene return void",
+    "claim": "0x00511c40 原 5B e9 0b000000 尾跳 0x00511c50 DestroyScene；return=bool 使生成非尾跳 51 8a442403；改 return=void 应恢复尾跳并 match L1",
+    "evidence_refs": [
+      "original/PAL3.exe",
+      "data/annotations/structs/CCBStageScene.json",
+      "asm/pal3/decomp/CCBStageScene_LoadScenevoid_00511c40.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-25",
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "resolved",
+      "note": "主库权威 loop /home/peng/workspace/loadscene_main_loop.log EXIT0: apply63.5s/export292.4s/codegen532.7s(rc1 仅旧 compile_regression 232/248 TOLERATED)/probe169.0s/match96.6s; S2 248/248 errors0 L1 1302→1303 (+1), matched4404/4727, link0; 0x511c40 由 partial 变 match_L1, 生成 void CCBStageScene::LoadScene() (CCBStageScene.cpp:1455); [metric] L1 bytes36377 / reloc covered10847(29.8%) / hidden7541(20.7%); sites total43453 ok9547 mismatch0 unresolved33906; targets total43453 ok415 mismatch37 unresolved53 unaligned40742. audit §109."
+    }
+  },
+  {
+    "id": "ev_0575",
+    "subject": "CEffectSystem::Init return void",
+    "claim": "0x004c6280 原 5B e9 eb fa ff ff 尾跳 0x004c5d70 ~CEffectSystem；return=bool 使生成非尾跳；改 return=void 应恢复尾跳并 match L1",
+    "evidence_refs": [
+      "original/PAL3.exe",
+      "data/annotations/structs/CEffectSystem.json",
+      "asm/pal3/decomp/CEffectSystem_Initvoid_004c6280.json"
+    ],
+    "authority": "A",
+    "status": "contradicted",
+    "created": "2026-12-25",
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "contradicted",
+      "note": "工作树 /tmp/pal3_wt_ceffinit loop (log /tmp/wt_ceffinit_loop.log): 改 CEffectSystem::Init return=void 后 L1 仍 1302; 生成 void Init(){this->~CEffectSystem();} 编译为虚析构调用 8b016a00ff (comp_hex 截断5B), 非原 5B tail jmp e9ebfaffff; 假说 falsified, 不合并"
+    }
+  },
+  {
+    "id": "ev_0576",
+    "subject": "const global folding workaround (17 const_data)",
+    "claim": "17 个 const_data 全局在 Hex-Rays 中被折叠为立即数（CCBAI::CCBAI/Reset、CCBStageScene::DestroyScene/SaveFiveLineupDate、compiler_init_00511CA0、CCBSystem::DestroyObj），原二进制运行时加载 .rdata 值；将 17 个全局 type 改为 const volatile int/float 以阻止折叠，保持 const_data/无写语义；type_resolver 需支持 volatile 修饰前缀",
+    "evidence_refs": [
+      "data/annotations/globals.json:0x0056fb90-0x0057007c",
+      "asm/pal3/decomp/CCBAI_CCBAIvoid_004d6ff0.json",
+      "asm/pal3/decomp/CCBStageScene_DestroyScenevoid_00511c50.json",
+      "/tmp/pal3_wt_ceffinit/data/annotations/globals.json",
+      "pipeline/type_resolver.py:347-348"
+    ],
+    "authority": "A",
+    "status": "contradicted",
+    "created": "2026-12-25",
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "contradicted",
+      "note": "工作树 /tmp/pal3_wt_ceffinit loop (log /tmp/wt_constvolatile_loop.log): 17 全局改 const volatile 后 L1 1302→1288 (−14)，14 个 compiler_init 常量折叠函数丢失、无新增 L1；Hex-Rays 仍对 const volatile 常量折叠（decomp 仍有 v2=207/403 等），且生成 globals.cpp 初始化变运行时读取导致 init 失配；结论不合并，还原"
+    }
+  },
+  {
+    "id": "ev_0577",
+    "subject": "CCBControl::GetActiveAttackCount 0x4dc240 return char",
+    "claim": "原体 13B 8a412484c07405e9c4030000c3 = mov al,[ecx+0x24]; test al,al; je +5; jmp 0x4dc610; ret（尾跳 CCBUICtrl::CountAttackSequences，char 返回）；旧 annotation int 生成 14B call+movsx eax,al。改 return char 预期 L1 +1（1302→1303，worktree 基线）",
+    "evidence_refs": [
+      "data/annotations/structs/CCBControl.json:0x004dc240",
+      "asm/pal3/decomp",
+      "original/PAL3.exe"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-25",
+    "resolved": null
   }
 ]
