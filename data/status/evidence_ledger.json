@@ -9972,8 +9972,12 @@
       "original/PAL3.exe"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "contradicted",
     "created": "2026-12-25",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "contradicted",
+      "note": "工作树 /tmp/pal3_wt_ceffinit (branch ccbcontrol-count) loop /tmp/wt_ccbcontrol_loop.log: 改 CCBControl::GetActiveAttackCount return int→char 后 S2 248/248 errors0 但 L1 仍 1302 (无增益); generated 13B comp_hex 8a412484c07405e90000000032, true_compiled_len 15, n_diff 1 at byte12; Hex-Rays source 仍生成 result/if (result) return ...; return result; 编译为 call + xor al,al + ret，非原 5B tail jmp; char return 假设 falsified，不合并"
+    }
   }
 ]
