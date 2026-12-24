@@ -6523,7 +6523,25 @@ def generate_globals_cpp():
     inc = 0
     _emitted_names = set()
 
-    for addr_s, info in sorted(_glbs.items(), key=lambda x: int(x[0], 16)) + _extra_entries:
+    # [batch10 arr4 2026-12-24] 需要保持「目标 init 先于源 const 定义」的条目：
+    # VC6 看到 const 定义后会把源值常量折叠成立即数，无法复现原 Init 函数的运行时
+    # load；若该 const 在 globals.cpp 中晚于使用点定义，编译期只看到头中的 extern
+    # 声明，生成与原二进制一致的 load/add/store 序列。默认地址序遍历不变。
+    _globals_ordered = []
+    _late_defs = []
+    for _as, _inf in sorted(_glbs.items(), key=lambda x: int(x[0], 16)):
+        try:
+            _akey = '0x%08x' % int(_as, 16)
+        except Exception:
+            _akey = _as
+        if (ann.get(_akey, {}) or {}).get('define_after_init'):
+            _late_defs.append((_as, _inf))
+        else:
+            _globals_ordered.append((_as, _inf))
+    _globals_ordered.extend(_extra_entries)
+    _globals_ordered.extend(_late_defs)
+
+    for addr_s, info in _globals_ordered:
         addr = int(addr_s, 16)
         nm = info.get('name', '')
         tp = info.get('type', '')
