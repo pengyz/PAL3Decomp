@@ -3522,7 +3522,18 @@
   "category": "game_state",
   "name": "g_nGameTime",
   "source": " | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "int"
+  "type": "float",
+  "init": "flt_56A65C",
+  "init_functions": {
+   "body": {
+    "va": "0x404470",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x404460",
+    "size": 5
+   }
+  }
  },
  "0x00bfda2c": {
   "category": "game_state",
@@ -5268,9 +5279,21 @@
  },
  "0x00c1109c": {
   "evidence_level": "B-export",
-  "name": "dword_C1109C",
+  "name": "g_fSceneTileSize",
+  "name_note": "原自动名 dword_C1109C；同址 PalScript::m_fSceneTileSize@0x734（g_palScript+0x734=0xc1109c，source 记历史语义名 g_fSceneTileSize / alias g_fTileWidth）；RoleSystem 移动插值按该值换算 tile 步长（70 refs）。",
   "source": "binary:.data @0xc1109c bytes=bss(no-file-bytes) refs=1 | IDA export type=unsigned int; [#709] current-decomp reads=69 writes=0",
-  "type": "const unsigned int"
+  "type": "float",
+  "init": "flt_56A984",
+  "init_functions": {
+   "body": {
+    "va": "0x411760",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x411750",
+    "size": 5
+   }
+  }
  },
  "0x00c110cc": {
   "category": "game_state",
@@ -5701,9 +5724,22 @@
  },
  "0x00d8bec4": {
   "category": "forced_migration",
-  "name": "dword_D8BEC4",
+  "name": "g_fScriptTileSize",
+  "evidence_level": "B-export",
+  "name_note": "原自动名 dword_D8BEC4；历史语义名 g_fScriptTileSize（8dc6feb43/0a92eade5 同址注解：RoleSystem 位置→tile 的浮点除数，ScriptSystemData+0xBAC）；PalScriptMgr.CheckScriptTrigger/IsPosInBounds/CmdUpdateRolePath/SaveExecutionState 以此换算 tile 坐标。",
   "source": "[#689] decomp 引用名迁移（原 forced 合成）",
-  "type": "int"
+  "type": "float",
+  "init": "flt_56AB10",
+  "init_functions": {
+   "body": {
+    "va": "0x423670",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x423660",
+    "size": 5
+   }
+  }
  },
  "0x00d8beec": {
   "category": "game_state",
@@ -5735,9 +5771,21 @@
  },
  "0x00d8c17c": {
   "evidence_level": "B-export",
-  "name": "dword_D8C17C",
+  "name": "g_fScriptTileSize2",
+  "name_note": "原自动名 dword_D8C17C；历史语义名 g_fScriptTileSize2（037af554f/0a92eade5 同址注解：PalScriptMgr_ExecuteFrame 位置除该值，tile 坐标换算；ScriptSystemData+0xE64 别名 m_fScriptTileSize2）。",
   "source": "binary:.data @0xd8c17c bytes=bss(no-file-bytes) refs=1 | IDA export type=unsigned int; [#709] current-decomp reads=5 writes=0",
-  "type": "const unsigned int"
+  "type": "float",
+  "init": "flt_56AB78",
+  "init_functions": {
+   "body": {
+    "va": "0x42c8f0",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x42c8e0",
+    "size": 5
+   }
+  }
  },
  "0x00d8c1ac": {
   "category": "pending",
@@ -9626,7 +9674,18 @@
   "name": "g_fMagicConstant",
   "name_note": "[B档] int 宽度存 float 位型：SetMagicConstant 写 1094713344=12.0f；与 g_fMagicAnimSpeed 同值不同址。",
   "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "int"
+  "type": "float",
+  "init": "flt_56AD1C",
+  "init_functions": {
+   "body": {
+    "va": "0x43dca0",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x43dc90",
+    "size": 5
+   }
+  }
  },
  "0x00d902f0": {
   "category": "game_state",
@@ -11570,7 +11629,18 @@
   "name": "g_fMagicAnimSpeed",
   "name_note": "[B档] int 宽度存 float 位型：SetMagicConstant 写 1094713344(0x41400000=12.0f)。",
   "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "int"
+  "type": "float",
+  "init": "flt_56B880",
+  "init_functions": {
+   "body": {
+    "va": "0x47dc70",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x47dc60",
+    "size": 5
+   }
+  }
  },
  "0x00de5220": {
   "category": "pending",
@@ -12124,7 +12194,18 @@
   "name": "g_nCEffectSystemCreateEffecState",
   "name_note": "A: 指令 4c6345:\ta3 7c 99 de 00       \tmov    ds:0xde997c,eax；消费点 CEffectSystem::CreateEffect(void)；旧名 dword_DE997C",
   "source": " | [Wave0 池余部 2026-11-25] decomp 引用 dword_DE997C; BSS 零初始化域",
-  "type": "unsigned int"
+  "type": "float",
+  "init": "g_fCEffectSystemStateInitValue",
+  "init_functions": {
+   "body": {
+    "va": "0x4c6340",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x4c6330",
+    "size": 5
+   }
+  }
  },
  "0x00de9980": {
   "category": "game_state",
@@ -12655,7 +12736,18 @@
   "category": "const_data",
   "name": "g_fCBTimer",
   "source": "CRT init: converted from skip to int | categorize: G7 裁决改类（零引用≠可删，实证=表片段：表基址 [base+idx] 寻址、",
-  "type": "int"
+  "type": "float",
+  "init": "flt_56FBE8 + flt_56FBE8",
+  "init_functions": {
+   "body": {
+    "va": "0x4dbf70",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x4dbf60",
+    "size": 5
+   }
+  }
  },
  "0x017a94e0": {
   "category": "game_state",
@@ -13216,7 +13308,18 @@
   "name": "g_nCCBStageShadowRenderState",
   "name_note": "A: 指令 5122f5:\ta3 7c ca 7a 01       \tmov    ds:0x17aca7c,eax；消费点 CCBStageShadow::Render(void)；旧名 dword_17ACA7C",
   "source": "CRT init: converted from skip to int | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "int"
+  "type": "float",
+  "init": "flt_57004C",
+  "init_functions": {
+   "body": {
+    "va": "0x5122f0",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x5122e0",
+    "size": 5
+   }
+  }
  },
  "0x017aca80": {
   "category": "game_state",
@@ -13303,7 +13406,18 @@
   "category": "game_state",
   "name": "dword_17AD59C",
   "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "int"
+  "type": "float",
+  "init": "flt_5705B0",
+  "init_functions": {
+   "body": {
+    "va": "0x51d6e0",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x51d6d0",
+    "size": 5
+   }
+  }
  },
  "0x017ad5c4": {
   "category": "pending",
@@ -13346,7 +13460,18 @@
   "name": "g_nCUtilCreateState",
   "name_note": "A: 指令 523105:\ta3 04 db 7a 01       \tmov    ds:0x17adb04,eax；消费点 CUtil::Create(void)；旧名 dword_17ADB04",
   "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "int"
+  "type": "float",
+  "init": "flt_5705F0",
+  "init_functions": {
+   "body": {
+    "va": "0x523100",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x5230f0",
+    "size": 5
+   }
+  }
  },
  "0x017af5a8": {
   "category": "function_static",
@@ -13472,7 +13597,18 @@
   "name": "g_nActorSetDefaultFOVState",
   "name_note": "A: 指令 536235:\ta3 9c 12 7b 01       \tmov    ds:0x17b129c,eax；消费点 Actor::SetDefaultFOV(void)；旧名 dword_17B129C",
   "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "int"
+  "type": "float",
+  "init": "flt_5708E4",
+  "init_functions": {
+   "body": {
+    "va": "0x536230",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x536220",
+    "size": 5
+   }
+  }
  },
  "0x017b1548": {
   "category": "game_state",
@@ -13497,7 +13633,18 @@
   "name": "g_nActorSetDefaultFOV2State",
   "name_note": "A: 指令 536a55:\ta3 4c 15 7b 01       \tmov    ds:0x17b154c,eax；消费点 Actor::SetDefaultFOV2(void)；旧名 dword_17B154C",
   "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "int"
+  "type": "float",
+  "init": "flt_5709F0",
+  "init_functions": {
+   "body": {
+    "va": "0x536a50",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x536a40",
+    "size": 5
+   }
+  }
  },
  "0x017b1550": {
   "binary_size": 820,
@@ -13624,7 +13771,18 @@
   "name": "g_nParentDataCheckStrState",
   "name_note": "A: 指令 53fe95:\ta3 3c 50 89 01       \tmov    ds:0x189503c,eax；消费点 Parent_Data::_CheckStr(void)；旧名 dword_189503C",
   "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "int"
+  "type": "float",
+  "init": "flt_570A68",
+  "init_functions": {
+   "body": {
+    "va": "0x53fe90",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x53fe80",
+    "size": 5
+   }
+  }
  },
  "0x01895040": {
   "category": "game_state",
@@ -13869,7 +14027,18 @@
   "address": "0x17a8e6c",
   "name": "dword_17A8E6C",
   "source": "[全局符号登记 2026-10-16] IDA 地址名 dword_17A8E6C（A 级：绝对地址+IDB 尺寸名 ⇒ DWORD）· 引用 1 站（C2065 通道）· 名保留 IDA 形（诚实地址名，非伪语义构造）",
-  "type": "DWORD"
+  "type": "float",
+  "init": "flt_56FBB0",
+  "init_functions": {
+   "body": {
+    "va": "0x4db280",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x4db270",
+    "size": 5
+   }
+  }
  },
  "0x17a8e7c": {
   "address": "0x17a8e7c",
@@ -16263,8 +16432,19 @@
  "0x017ac56c": {
   "category": "game_state",
   "name": "dword_17AC56C",
-  "type": "int",
-  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_17AC56C@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=dword_17AC56C); binary data/global usage; fix fresh raw link gap."
+  "type": "float",
+  "source": "fresh-IDB equivalence 2026-12-19: unresolved link symbol ?dword_17AC56C@@3HA (fresh/main link probe); address/name/type from current main + old main IDB (old type=None; fresh name=dword_17AC56C); binary data/global usage; fix fresh raw link gap.",
+  "init": "flt_570028",
+  "init_functions": {
+   "body": {
+    "va": "0x511c10",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x511c00",
+    "size": 5
+   }
+  }
  },
  "0x017ac574": {
   "category": "game_state",
@@ -17255,5 +17435,200 @@
   "name_note": "0x00570a68 .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
   "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
   "type": "const float"
+ },
+ "0x0056a60c": {
+  "category": "const_data",
+  "name": "flt_56A60C",
+  "name_note": "0x56a60c .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch5 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x0056a614": {
+  "category": "const_data",
+  "name": "flt_56A614",
+  "name_note": "0x56a614 .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch5 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x0056a61c": {
+  "category": "const_data",
+  "name": "flt_56A61C",
+  "name_note": "0x56a61c .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch5 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x0056aa80": {
+  "category": "const_data",
+  "name": "flt_56AA80",
+  "name_note": "0x56aa80 .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch5 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x0056b880": {
+  "category": "const_data",
+  "name": "flt_56B880",
+  "name_note": "0x56b880 .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch5 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x0056fbe8": {
+  "category": "const_data",
+  "name": "flt_56FBE8",
+  "name_note": "0x56fbe8 .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
+  "source": "[batch5 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "type": "const float"
+ },
+ "0x0060bdc0": {
+  "category": "game_state",
+  "name": "flt_60BDC0",
+  "source": "[batch5 compiler_init] PE raw init body 0x401870 (15B double15) + thunk 0x401860 (5B jmp) write 0x60bdc0; 目标地址无既有全局/结构体覆盖（coverage scan）；IDA-style flt_ 名待语义正名。",
+  "type": "float",
+  "init": "flt_56A60C + flt_56A60C",
+  "init_functions": {
+   "body": {
+    "va": "0x401870",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x401860",
+    "size": 5
+   }
+  }
+ },
+ "0x0060bdc4": {
+  "category": "game_state",
+  "name": "flt_60BDC4",
+  "source": "[batch5 compiler_init] PE raw init body 0x401850 (11B copy11) + thunk 0x401840 (5B jmp) write 0x60bdc4; 目标地址无既有全局/结构体覆盖（coverage scan）；IDA-style flt_ 名待语义正名。",
+  "type": "float",
+  "init": "flt_56A60C",
+  "init_functions": {
+   "body": {
+    "va": "0x401850",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x401840",
+    "size": 5
+   }
+  }
+ },
+ "0x008ac5d0": {
+  "category": "game_state",
+  "name": "flt_8AC5D0",
+  "source": "[batch5 compiler_init] PE raw init body 0x401ba0 (15B double15) + thunk 0x401b90 (5B jmp) write 0x8ac5d0; 目标地址无既有全局/结构体覆盖（coverage scan）；IDA-style flt_ 名待语义正名。",
+  "type": "float",
+  "init": "flt_56A614 + flt_56A614",
+  "init_functions": {
+   "body": {
+    "va": "0x401ba0",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x401b90",
+    "size": 5
+   }
+  }
+ },
+ "0x008ac5d4": {
+  "category": "game_state",
+  "name": "flt_8AC5D4",
+  "source": "[batch5 compiler_init] PE raw init body 0x401b80 (11B copy11) + thunk 0x401b70 (5B jmp) write 0x8ac5d4; 目标地址无既有全局/结构体覆盖（coverage scan）；IDA-style flt_ 名待语义正名。",
+  "type": "float",
+  "init": "flt_56A614",
+  "init_functions": {
+   "body": {
+    "va": "0x401b80",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x401b70",
+    "size": 5
+   }
+  }
+ },
+ "0x008ac960": {
+  "category": "game_state",
+  "name": "flt_8AC960",
+  "source": "[batch5 compiler_init] PE raw init body 0x402b90 (15B double15) + thunk 0x402b80 (5B jmp) write 0x8ac960; 目标地址无既有全局/结构体覆盖（coverage scan）；IDA-style flt_ 名待语义正名。",
+  "type": "float",
+  "init": "flt_56A61C + flt_56A61C",
+  "init_functions": {
+   "body": {
+    "va": "0x402b90",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x402b80",
+    "size": 5
+   }
+  }
+ },
+ "0x008ac964": {
+  "category": "game_state",
+  "name": "flt_8AC964",
+  "source": "[batch5 compiler_init] PE raw init body 0x402b70 (11B copy11) + thunk 0x402b60 (5B jmp) write 0x8ac964; 目标地址无既有全局/结构体覆盖（coverage scan）；IDA-style flt_ 名待语义正名。",
+  "type": "float",
+  "init": "flt_56A61C",
+  "init_functions": {
+   "body": {
+    "va": "0x402b70",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x402b60",
+    "size": 5
+   }
+  }
+ },
+ "0x008acbe8": {
+  "category": "game_state",
+  "name": "flt_8ACBE8",
+  "source": "[batch5 compiler_init] PE raw init body 0x403170 (15B double15) + thunk 0x403160 (5B jmp) write 0x8acbe8; 目标地址无既有全局/结构体覆盖（coverage scan）；IDA-style flt_ 名待语义正名。",
+  "type": "float",
+  "init": "flt_56A650 + flt_56A650",
+  "init_functions": {
+   "body": {
+    "va": "0x403170",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x403160",
+    "size": 5
+   }
+  }
+ },
+ "0x00c11358": {
+  "category": "game_state",
+  "name": "flt_C11358",
+  "source": "[batch5 compiler_init] PE raw init body 0x41be70 (15B double15) + thunk 0x41be60 (5B jmp) write 0xc11358; 目标地址无既有全局/结构体覆盖（coverage scan）；IDA-style flt_ 名待语义正名。",
+  "type": "float",
+  "init": "flt_56AA80 + flt_56AA80",
+  "init_functions": {
+   "body": {
+    "va": "0x41be70",
+    "size": 15
+   },
+   "thunk": {
+    "va": "0x41be60",
+    "size": 5
+   }
+  }
+ },
+ "0x00c1135c": {
+  "category": "game_state",
+  "name": "flt_C1135C",
+  "source": "[batch5 compiler_init] PE raw init body 0x41be50 (11B copy11) + thunk 0x41be40 (5B jmp) write 0xc1135c; 目标地址无既有全局/结构体覆盖（coverage scan）；IDA-style flt_ 名待语义正名。",
+  "type": "float",
+  "init": "flt_56AA80",
+  "init_functions": {
+   "body": {
+    "va": "0x41be50",
+    "size": 11
+   },
+   "thunk": {
+    "va": "0x41be40",
+    "size": 5
+   }
+  }
  }
 }

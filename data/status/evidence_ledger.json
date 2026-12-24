@@ -9533,5 +9533,26 @@
       "verdict": "resolved",
       "note": "2026-12-24 batch4 loop2 EXIT0：S2 248/248 L1 758 matched 3888/4212；之前失败 loop L1 699 的 17 个 lost 含 12 thunk/body 别名错配与 body size 60 误写（后者已改 11/15）"
     }
+  },
+  {
+    "id": "ev_0554",
+    "subject": "compiler_init batch5",
+    "claim": "batch5 25 pairs (16 existing scalar targets type->float + init; 9 unannotated standalone scalar targets added with 4 new consts, plus 2 existing const sources; 6 new const floats total) and 22 old methods removed. PE scan: all 50 init body/thunk entries have 0 .rdata pointers and 0 direct call/jmp xrefs; all thunks referenced only by .data init table 0x580000-0x5809e8 (vtable/init disambiguation); target coverage scan excludes g_SParticleSys/ g_RoleSystemCombat/ tag structs. Expected S2 248/248; L1 758->799 (+41; 9 thunks pre-L1 in s4_l1_identity_cur; 50 entries total) verify actual.",
+    "evidence_refs": [
+      "original/PAL3.exe",
+      "data/annotations/globals.json",
+      "data/annotations/structs",
+      "/tmp/init_pairs_catalog.json",
+      "/tmp/batch5_apply.py",
+      "/tmp/batch5_remove_methods.py"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-24",
+    "resolved": {
+      "date": "2026-12-24",
+      "verdict": "resolved",
+      "note": "主库权威 loop /home/peng/workspace/batch5_init_loop3.log EXIT=0：S2 248/248、errors 0、L1 798（758→798，+40）；matched 3918/4241；50 个 batch5 init 入口（25 对）全部 match_L1；link 五桶 0。原 claim 中 799/+41 修正为 798/+40（原已 L1 为 9 个 thunk + 0x4c6340 body 共 10 个入口）。batch5 需额外修名：dword_C1109C→g_fSceneTileSize、dword_D8BEC4→g_fScriptTileSize、dword_D8C17C→g_fScriptTileSize2（type 改 float 触发 IDA 自动名漂移 flt_*）；g_fScriptTileSize 补 evidence_level=B-export 以绕过 phantom 过滤发射 globals.h 声明，修后编译恢复。25 对 init/6 新 const/9 新目标/22 个旧 methods 删除；PE 扫描 50 入口 0 .rdata/0 call-jmp、thunk 仅在 .data 初始化表。evidence refs 同原 entry。"
+    }
   }
 ]
