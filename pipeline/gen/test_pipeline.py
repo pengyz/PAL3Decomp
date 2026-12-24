@@ -366,6 +366,31 @@ class TestStage3Cleanup(unittest.TestCase):
         self.assertNotIn('gbCamera::gbCamera(p)', result)
         self.assertIn('this->x = 0', result)
 
+    def test_ctor_dot_base_call_hoisted(self):
+        """新 decomp 形：this->Base.Base(args) 也提升为初始化列表"""
+        code = ("RoleCamera::RoleCamera(gbGfxManager *p)\n{\n"
+                "  this->gbCamera.gbCamera(p);\n"
+                "  this->x = 0;\n}")
+        ctx = _make_ctx(cls_name='RoleCamera')
+        ctx.is_ctor = True
+        ctx.base_names = ['gbCamera']
+        result = stage3_run(code, ctx)
+        self.assertIn('RoleCamera::RoleCamera(gbGfxManager *p) : gbCamera(p)', result)
+        self.assertNotIn('gbCamera.gbCamera(p)', result)
+        self.assertIn('this->x = 0', result)
+
+    def test_ctor_base_call_with_explicit_base_ptr_hoisted(self):
+        """形如 B::B(&this->B, p) 的直接基构造调用提升为 B(p)"""
+        code = ("RoleCamera::RoleCamera(gbGfxManager *p)\n{\n"
+                "  gbCamera::gbCamera(&this->gbCamera, p);\n"
+                "  this->x = 0;\n}")
+        ctx = _make_ctx(cls_name='RoleCamera')
+        ctx.is_ctor = True
+        ctx.base_names = ['gbCamera']
+        result = stage3_run(code, ctx)
+        self.assertIn('RoleCamera::RoleCamera(gbGfxManager *p) : gbCamera(p)', result)
+        self.assertNotIn('gbCamera::gbCamera', result)
+
     def test_coerce_float_replaced(self):
         """COERCE_FLOAT(0x3F800000) should be replaced with 1.0f"""
         code = "float x = COERCE_FLOAT(0x3F800000);"

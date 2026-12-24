@@ -1085,6 +1085,14 @@ def create_fixed_struct(name, struct_info, all_structs, vtables, til):
     # `base_class` 已废弃删除（与 bases 名字信息完全冗余，bases 是超集）。
     # 此处只取名字列表，后续 list/str 形处理逻辑不变。
     _bs_entries = struct_info.get("bases") or []
+    # bases entries may carry an explicit subobject offset (also used by export);
+    # honor it when placing the anonymous base member in the UDT. The old code
+    # always laid bases out sequentially from 0, so annotated MI offsets were
+    # lost on apply -> IDB/decomp disagreed with codegen headers.
+    _base_offset_hints = {}
+    for _b in _bs_entries:
+        if isinstance(_b, dict) and _b.get('name') and isinstance(_b.get('offset'), int):
+            _base_offset_hints[str(_b.get('name'))] = _b['offset']
     base_class_raw = [str(b.get('name')) for b in _bs_entries
                       if isinstance(b, dict) and b.get('name')] or None
     # Unions don't support inheritance
@@ -1137,7 +1145,20 @@ def create_fixed_struct(name, struct_info, all_structs, vtables, til):
                         continue
                     total_base += _bc_sz
             if total_base > 0:
-                base_size = total_base
+                # honor explicit base offsets (max end) when every base has one
+                if len(_concrete_bases) == len(base_classes) and all(bc in _base_offset_hints for bc in _concrete_bases):
+                    hinted = 0
+                    for bc in _concrete_bases:
+                        _t = ida_typeinf.tinfo_t()
+                        if not _t.get_named_type(til, bc):
+                            continue
+                        _sz = _t.get_size()
+                        if _sz in (0, 0xFFFFFFFFFFFFFFFF):
+                            continue
+                        hinted = max(hinted, _base_offset_hints.get(bc, 0) + _sz)
+                    base_size = hinted if hinted > 0 else total_base
+                else:
+                    base_size = total_base
 
     udt = ida_typeinf.udt_type_data_t()
     is_flexible = struct_info.get("_flexible", False)
@@ -1194,17 +1215,19 @@ def create_fixed_struct(name, struct_info, all_structs, vtables, til):
             bc_size = bc_tinfo.get_size()
             if bc_size == 0xFFFFFFFFFFFFFFFF or bc_size == 0:
                 continue
+            _boff = _base_offset_hints.get(bc, base_offset)
             mb = ida_typeinf.udt_member_t()
             mb.name = ""
-            mb.offset = base_offset * 8  # bits
+            mb.offset = _boff * 8  # bits
             mb.size = bc_size * 8  # bits
             mb.type = bc_tinfo
             mb.set_baseclass()  # mark every base (not just bases[0]) as a real base class
             udt.push_back(mb)
             _pushed_count += 1
             _n_bases += 1
-            base_offset += bc_size
-        _base_offset = base_offset
+            base_offset = _boff + bc_size
+            if base_offset > _base_offset:
+                _base_offset = base_offset
 
     # Add known members at exact annotation offsets
     # Union members use "0", "0_1", "0_2" keys (all at offset 0)

@@ -1990,6 +1990,8 @@ def _hoist_base_ctor_call(code, cls_name, base_names):
         b = re.escape(base)
         pats = [
             r'\(\s*\(\s*\w+\s*\*\s*\)\s*&\s*this->\w+\s*\)\s*->\s*' + b + r'\s*::\s*' + b + r'\s*\((?P<args>[^;]*)\)\s*;',
+            b + r'\s*::\s*' + b + r'\s*\(\s*(?:\(\s*\w+\s*\*\s*\)\s*)?&\s*this->' + b + r'\s*,\s*(?P<args>[^;]*)\)\s*;',
+            r'this->' + b + r'\s*\.\s*' + b + r'\s*\((?P<args>[^;]*)\)\s*;',
             b + r'\s*::\s*' + b + r'\s*\(\s*\(\s*\w+\s*\*\s*\)\s*&\s*this->\w+\s*,\s*(?P<args>[^;]*)\)\s*;',
             r'(?:this->)?' + b + r'\s*::\s*' + b + r'\s*\((?P<args>[^;]*)\)\s*;',
         ]
