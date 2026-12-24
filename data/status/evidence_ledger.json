@@ -9554,5 +9554,22 @@
       "verdict": "resolved",
       "note": "主库权威 loop /home/peng/workspace/batch5_init_loop3.log EXIT=0：S2 248/248、errors 0、L1 798（758→798，+40）；matched 3918/4241；50 个 batch5 init 入口（25 对）全部 match_L1；link 五桶 0。原 claim 中 799/+41 修正为 798/+40（原已 L1 为 9 个 thunk + 0x4c6340 body 共 10 个入口）。batch5 需额外修名：dword_C1109C→g_fSceneTileSize、dword_D8BEC4→g_fScriptTileSize、dword_D8C17C→g_fScriptTileSize2（type 改 float 触发 IDA 自动名漂移 flt_*）；g_fScriptTileSize 补 evidence_level=B-export 以绕过 phantom 过滤发射 globals.h 声明，修后编译恢复。25 对 init/6 新 const/9 新目标/22 个旧 methods 删除；PE 扫描 50 入口 0 .rdata/0 call-jmp、thunk 仅在 .data 初始化表。evidence refs 同原 entry。"
     }
+  },
+  {
+    "id": "ev_0555",
+    "subject": "compiler_init batch6 45 float targets",
+    "claim": "45 free unreferenced 4-byte float targets (0xc12888..0xdc1b58) with 23 PE .rdata const float sources (all 12.0f); 45 thunks only .data init table, bodies 0 pointers, no .rdata/vtable hits, no existing global/struct coverage; add init/init_functions and target/const flt_* globals",
+    "evidence_refs": [
+      "data/annotations/globals.json",
+      "/tmp/batch6_selection.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-24",
+    "resolved": {
+      "date": "2026-12-24",
+      "verdict": "resolved",
+      "note": "batch6 实测：主库 loop /home/peng/workspace/batch6_init_loop.log EXIT0，S2 248/248、errors 0、L1 798→888（+90）；45 目标 + 23 const（68 条 globals），90 个 init 入口全部 match_L1；45 thunk 指针仅在 .data 初始化表，body 0 指针，.rdata/vtable 0；目标 decomp 0 引用；命名债务：flt_* 自动名待语义正名。"
+    }
   }
 ]
