@@ -773,19 +773,24 @@
   },
   "0x00406ff0": {
    "name": "SnapScreen",
-   "source": "pdb_ret",
-   "evidence_level": "unverified",
+   "source": "A 级：原始体 8b 44 24 04 读 [esp+4] 并写 g_nTickCount（if(v4)），静态 cdecl 需 1 个 int 栈参；调用点 Op_Get_Appr 0x437c20 push 0，UIScenePanel::StopAllSounds 亦调用；旧 params=[] 使 Op_Get_Appr 退化为 jmp",
+   "evidence_level": "A",
    "sig_model": {
     "return": "void",
     "cc": "cdecl",
-    "params": [],
+    "params": [
+     {
+      "type": "int",
+      "name": "nTick"
+     }
+    ],
     "varargs": false,
     "pending": false
    },
    "flags": [
     "static"
    ],
-   "name_note": "[static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变"
+   "name_note": "[static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变 | 20261225 补第 1 个 int 栈参 nTick（A 级 body 读取 [esp+4]）"
   },
   "0x00407180": {
    "name": "StartWolf",
