@@ -1648,8 +1648,18 @@ def _inline_single_use_call_receiver(code, ctx):
             if j < i:
                 continue
             call_name = _call_name(dmm.group(2))
-            if call_name is None or call_name.split('::')[-1] != 'GetInstance':
+            if call_name is None:
                 continue
+            # 扩展实验：GetInstance 或任意无参调用；无参调用不引入实参求值顺序风险
+            if call_name.split('::')[-1] != 'GetInstance':
+                _e = dmm.group(2).strip()
+                while True:
+                    _m = re.match(r'^\(\s*[A-Za-z_]\w*(?:::\w+)*\s*\*+\s*\)\s*(.*)$', _e)
+                    if not _m:
+                        break
+                    _e = _m.group(1).strip()
+                if not re.match(r'^[A-Za-z_]\w*(?:::\w+)*\s*\(\s*\)\s*$', _e):
+                    continue
             use_re = re.compile(r'\b%s\b' % re.escape(var))
             uses = [(k, len(use_re.findall(l2))) for k, l2 in enumerate(lines)
                     if k not in (i, j) and fid[k] == blk and use_re.search(l2)]

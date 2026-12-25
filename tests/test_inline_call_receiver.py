@@ -55,3 +55,30 @@ def test_address_of_temp_not_inlined():
         '}\n'
     )
     assert _inline_single_use_call_receiver(src, None) == src
+
+
+def test_inline_zero_arg_non_getinstance_receiver():
+    src = (
+        'void MiniGame3::PushPopStack(gbMatrixStack *arg)\n'
+        '{\n'
+        '  gbMatrixStack *v1; // eax\n'
+        '\n'
+        '  v1 = (gbMatrixStack *)MiniGame3::GetMatrixStack();\n'
+        '  v1->Push(arg);\n'
+        '}\n'
+    )
+    out = _inline_single_use_call_receiver(src, None)
+    assert 'gbMatrixStack *v1' not in out
+    assert '(gbMatrixStack *)MiniGame3::GetMatrixStack()' in out
+    assert '->Push(arg)' in out
+
+
+def test_nonzero_arg_call_receiver_not_inlined():
+    src = (
+        'void f()\n{\n'
+        '  StackMgr *v1;\n'
+        '  v1 = (StackMgr *)StackMgr::GetTop(1);\n'
+        '  v1->Push(0);\n'
+        '}\n'
+    )
+    assert _inline_single_use_call_receiver(src, None) == src
