@@ -23144,5 +23144,12 @@
   },
   "name_note": "[batch10 arr4] PE 原 Init body 57 字节：从 .rdata 源常量运行时 load + imm 写入 4 个连续 dword；目标为 4 元素 int 数组（非 vtable / 非方法）。",
   "source": "[batch10 arr4 compiler_init] PE 字节直读 + objdump 反汇编；VC6 /O2 验证 forward extern const 定义顺序可复现 load/add/store 序列。"
+ },
+ "0x00dba118": {
+  "name": "g_PalScriptOpCombatNotifyObj",
+  "type": "int",
+  "category": "global_data",
+  "source": "A: 0x437b70 and $0xdba118,%eax; ida_structs.json type int; used as NotifyEvent object arg",
+  "name_note": "0x437b70 raw and $0xdba118,%eax; when nonzero passed as NotifyEvent object; IDA type int; object type unknown"
  }
 }

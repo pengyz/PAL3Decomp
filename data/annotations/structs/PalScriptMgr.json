@@ -1616,11 +1616,16 @@
   },
   "0x00434c40": {
    "name": "NotifyEvent",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "sig_model": {
     "return": "void",
     "cc": "cdecl",
-    "params": [],
+    "params": [
+     {
+      "type": "PalScriptWaitObj *",
+      "name": "pObj"
+     }
+    ],
     "varargs": false,
     "pending": false
    },
