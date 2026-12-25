@@ -10435,5 +10435,41 @@
       "verdict": "resolved",
       "note": "主库权威 loop /home/peng/workspace/palscript_noinline_main_loop.log EXIT0：S2 247/247、errors0、L1 1346→1378（+32，0丢失）、matched 4404/4726、link0；GetString 实际 52B（非原 claim 63B），137 个 partial 调用者含 243 个直接 call 站点；新增 32 个 L1 全为 PalScript::Op_* 与 CmdGetSceneObject；worktree /tmp/pal3_wt_rolecam branch palscript-noinline commit 20e7f6064；主库 cherry-pick 411c24d09；独立复核 review-palscript-noinline PASS；GetString 自身仍 partial（n_diff4，块布局差异）"
     }
+  },
+  {
+    "id": "ev_0602",
+    "subject": "PalScript::GetString static cdecl",
+    "claim": "GetString 0x00434c00 body uses only globals (never this); original Op_* callers call twice without saving/restoring ecx, VC6 static+noinline matches original caller shape; switch sig_model cc cdecl + flags static+noinline expected L1 1378->higher.",
+    "evidence_refs": [
+      "/home/peng/workspace/PAL3Decomp/asm/pal3/decomp/PalScript_GetStringvoid_00434c00.json",
+      "/home/peng/workspace/PAL3Decomp/pal3/src/Script/PalScript.cpp:3008",
+      "/tmp/vc6_getstr/s.cpp"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-26",
+    "resolved": {
+      "date": "2026-12-26",
+      "verdict": "resolved",
+      "note": "主库权威 loop /home/peng/workspace/getstring_static_main_loop.log EXIT0：S2 247/247、errors0、L1 1378→1405（+27，0丢失）、link0；worktree loop5 与主库一致。GetString 0x434c00 body 只读 globals，static+cdecl+noinline 匹配 137 个 partial 调用者/243 直接 call 形态。"
+    }
+  },
+  {
+    "id": "ev_0603",
+    "subject": "stage5 local this shadow helper",
+    "claim": "Hex-Rays 局部名为 this 的变量需 stage5 改名 _this；声明检测须掩码字符串/注释并排除 return/delete 等语句；否则会把 return this 误判为声明并导致 C2065/C2371。修复后 GetString static 批次 worktree loop L1 1378→1405 (+27), S2 247/247, errors0 (ev0603).",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py:138-175",
+      "tests/test_stage5_local_this_shadow.py",
+      "/tmp/wt_getstring_static_loop4.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-26",
+    "resolved": {
+      "date": "2026-12-26",
+      "verdict": "resolved",
+      "note": "stage5 _rename_local_this_shadow 修复：用 _mask_strings_comments 掩码检测/替换并排除 return/delete 等语句；新增字符串/注释、delete this、_this 冲突、幂等测试 6 passed；独立复核 PASS；主库 loop L1 1405、S2 247/247、errors0。"
+    }
   }
 ]
