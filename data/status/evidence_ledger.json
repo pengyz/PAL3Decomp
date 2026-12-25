@@ -10204,6 +10204,61 @@
       "asm/pal3/decomp/PalScriptMgr_NotifyEventvoid_00434c40.json"
     ],
     "authority": "A",
+    "status": "contradicted",
+    "created": "2026-12-25",
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "contradicted",
+      "note": "NotifyEvent param is PalScriptWaitObj*, not int; loop2 S2 247/247 errors0 but L1 1313 unchanged; NotifyEvent n_diff 40->39, true_compiled_len 106 vs 54, Op_* n_diff 8->3 but no L1; not merged"
+    }
+  },
+  {
+    "id": "ev_0590",
+    "subject": "single-use GetInstance receiver inlining",
+    "claim": "stage5 _inline_single_use_call_receiver inlines single-use pointer temp initialized by GetInstance into receiver, restores VC6 push-args-then-GetInstance order; 493 candidates (414 GetInstance), tests 4 pass, address-of guard prevents C2102",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py",
+      "tests/test_inline_call_receiver.py",
+      "/tmp/wt_tempinline_loop2.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-25",
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "resolved",
+      "note": "worktree temp-inline loop2 L1 1313->1317 (+4), S2 247/247 errors0; main loop /home/peng/workspace/tempinline_main_loop.log EXIT0 L1 1317 matched4404/4726; new L1 CCBSkillWindow::OnMessage, ScreenEffectRingNode::ProcessInstance, UICoverFrm::OnMessageEx/Render; commit 51f4909f3 -> main 3bb9e1cc0"
+    }
+  },
+  {
+    "id": "ev_0591",
+    "subject": "CCBRoleState GetMaxHP/GetMaxMP/CalcDefensePower missing params",
+    "claim": "raw ret 0xc=3 stack args; annotations 1 param; add nTargetRoleIdx/nValue to GetMaxHP/GetMaxMP, nValue/bNotify to CalcDefensePower; caller CanBeImbibeNimbus pushes 3 args",
+    "evidence_refs": [
+      "data/annotations/structs/CCBRoleState.json",
+      "original/PAL3.exe",
+      "asm/pal3/decomp/CCBRoleState_GetMaxHPint_004f3380.json"
+    ],
+    "authority": "A",
+    "status": "contradicted",
+    "created": "2026-12-25",
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "contradicted",
+      "note": "roleparams worktree loop L1 1313 unchanged (no gain/loss); generated GetMaxHP n_diff 69 vs prior 19, GetMaxMP 19, CalcDefensePower 351 (prologue frame changed); parameter-count fix does not imply L1; branch reverted, not merged"
+    }
+  },
+  {
+    "id": "ev_0592",
+    "subject": "PalScriptMgr::NotifyEvent param + temp-inline combination",
+    "claim": "0x434c40 raw reads 1 stack arg PalScriptWaitObj* (object pointer); add param PalScriptWaitObj* pObj and global 0x00dba118 g_PalScriptOpCombatNotifyObj; combined with temp-inline receiver pass to test PalScript op L1",
+    "evidence_refs": [
+      "data/annotations/structs/PalScriptMgr.json",
+      "data/annotations/globals.json",
+      "original/PAL3.exe",
+      "/tmp/wt_notifyevent2_loop.log"
+    ],
+    "authority": "A",
     "status": "open",
     "created": "2026-12-25",
     "resolved": null

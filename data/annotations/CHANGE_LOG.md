@@ -6985,3 +6985,11 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - 修复：两 Op 的 return char→void；`PAL3::SnapScreen` 加 `params:[{"type":"int","name":"nTick"}]`（static cdecl void 不变），加 A 级 name_note/source；check EXIT0。worktree `/tmp/pal3_wt_gbpe` branch `palops-void` loop `/tmp/wt_palops_loop.log`：S2 247/247、errors0、L1 1310→1313（+3），提交 `2ca750957`，cherry-pick 主库 `5c74a6456`。
 - 失败实验：OpenSCE helper（functions.json 0x431ed0，ev_0587）导致 `free_functions.cpp:2937` C2511（0x431ed0 是 0x431eb0 尾块，非独立函数起点），S2 246/247、errors1、link unresolved 0→198；已 resolve ev_0587 contradicted 并回退。主库 loop 最终 L1 **1313**、S2 247/247、errors0 见上。证据 **ev_0588（A/resolved）**。
 
+
+
+## 2026-12-25 单用 GetInstance 接收者临时变量内联（ev_0590 A/resolved；L1 1313→1317）
+
+- 病灶（codegen/stage5）：Hex-Rays 将 `Instance = Cls::GetInstance();` 提升到 receiver 调用之前，VC6 原序为 `push args; call GetInstance; mov ecx,eax; call Method`（PalScript op 族 0x437190/0x4371b0/0x4371d0 等）；生成代码先 `call GetInstance` 后 `push args`，求值顺序相反。
+- 修复：`pipeline/gen/stages/stage5_fixup.py` 新增 `_inline_single_use_call_receiver`（单一定义为 `GetInstance()` 调用、单一 receiver 使用、def→use 线性无分支/标签、address-of 守卫），删除临时声明/赋值并把调用表达式代入 receiver；`tests/test_inline_call_receiver.py` 4 passed；全树 493 候选（414 GetInstance）/61 文件。
+- 验证：worktree `/tmp/pal3_wt_gbpe` branch `temp-inline` loop2 `/tmp/wt_tempinline_loop2.log`：S2 247/247、errors0、L1 1313→1317（+4），新增 L1 为 CCBSkillWindow::OnMessage、ScreenEffectRingNode::ProcessInstance、UICoverFrm::OnMessageEx、UICoverFrm::Render（无丢失）；commit `51f4909f3`，cherry-pick 主库 `3bb9e1cc0`。主库权威 loop `/home/peng/workspace/tempinline_main_loop.log` EXIT0：S2 247/247、errors0、L1 1317、matched 4404/4726、link0；`[metric]` L1 字节37010/reloc10999(29.7%)/hidden7657(20.7%)。证据 **ev_0590（A/resolved）**。
+- 失败实验登记：`CCBRoleState` GetMaxHP/GetMaxMP/CalcDefensePower 补缺参（ev_0591）worktree loop L1 1313 无变化且 n_diff 变大，已回退/contradicted（详见 audit §118）。
