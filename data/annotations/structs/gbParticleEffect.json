@@ -165,5 +165,188 @@
    "name": "gbVisNode",
    "offset": 0
   }
+ ],
+ "methods": {
+  "0x1002c2e0": {
+   "name": "Render",
+   "evidence_level": "A",
+   "source": "gbengine.dll vtable 0x100f55b0 slot1",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "gbRenderInfoObj *",
+      "name": null
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x10009420": {
+   "name": "RenderShadowVolume",
+   "evidence_level": "A",
+   "source": "gbengine.dll vtable 0x100f55b0 slot2/3 shared (ICF)",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "gbRenderInfoObj *",
+      "name": null
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x1002c160": {
+   "name": "Attach",
+   "evidence_level": "A",
+   "source": "gbengine.dll vtable 0x100f55b0 slot4",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "gbRenderEffect *",
+      "name": null
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x1002c070": {
+   "name": "Update",
+   "evidence_level": "A",
+   "source": "gbengine.dll vtable 0x100f55b0 slot5",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x1002bfd0": {
+   "name": "Reset",
+   "evidence_level": "A",
+   "source": "gbengine.dll vtable 0x100f55b0 slot6",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "float",
+      "name": null
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x1002c2c0": {
+   "name": "GetBoundSphere",
+   "evidence_level": "A",
+   "source": "gbengine.dll vtable 0x100f55b0 slot7",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "gbSphere *",
+      "name": null
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x10016b90": {
+   "name": "EnableShadow",
+   "evidence_level": "A",
+   "source": "gbengine.dll vtable 0x100f55b0 slot8",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": null
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x10016830": {
+   "name": "GetAABBox",
+   "evidence_level": "A",
+   "source": "gbengine.dll vtable 0x100f55b0 slot9",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "gbAABBox *",
+      "name": null
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  }
+ },
+ "vtables": [
+  {
+   "addr": "0x100f55b0",
+   "external": true,
+   "base": null,
+   "slots": [
+    {
+     "addr": "",
+     "name": "~gbParticleEffect"
+    },
+    {
+     "addr": "0x1002c2e0",
+     "name": "Render"
+    },
+    {
+     "addr": "0x10009420",
+     "name": "RenderShadowVolume"
+    },
+    {
+     "addr": "0x10009420",
+     "name": "RenderShadowVolume"
+    },
+    {
+     "addr": "0x1002c160",
+     "name": "Attach"
+    },
+    {
+     "addr": "0x1002c070",
+     "name": "Update"
+    },
+    {
+     "addr": "0x1002bfd0",
+     "name": "Reset"
+    },
+    {
+     "addr": "0x1002c2c0",
+     "name": "GetBoundSphere"
+    },
+    {
+     "addr": "0x10016b90",
+     "name": "EnableShadow"
+    },
+    {
+     "addr": "0x10016830",
+     "name": "GetAABBox"
+    }
+   ],
+   "source": "gbengine.dll vtable 0x100f55b0 (A: GBENGINE.dll exported ??_7gbParticleEffect@@6B@); slot4=Attach,5=Update,6=Reset,7=GetBoundSphere; slot0 omitted (deleting dtor not mapped); slot2/3 ICF shared"
+  }
  ]
 }

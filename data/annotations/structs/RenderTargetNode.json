@@ -45,7 +45,7 @@
    "name": "UpdateParticleEffect",
    "evidence_level": "unverified",
    "sig_model": {
-    "return": "struct gbParticleGroup *",
+    "return": "void",
     "cc": "thiscall",
     "params": [
      {
@@ -56,7 +56,8 @@
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
+   "name_note": "2026-12-25 ev_0582: 原体 0x4bd900 在 m_nState==0 分支仅 call gbParticleEffect::Update (engine DLL 0x1002c070 为 void，不设 EAX) 后直接 ret；无合法 gbParticleGroup* 返回路径（state==1 才 GetParticleGroup 返回指针）。旧 return=struct gbParticleGroup* 使 Hex-Rays 把 void Update() 当返回值生成 `(gbParticleGroup*)&*(_DWORD*)Update()`，C2440 编译失败；改 void 后分支体与原始一致。"
   },
   "0x004bd950": {
    "name": "Stop",

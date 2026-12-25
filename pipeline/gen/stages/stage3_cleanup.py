@@ -1061,16 +1061,66 @@ def _collect_vptr_locals(tree):
     return out
 
 
-def _same_self_arg(args, obj):
-    """首个实参是否就是 vptr 的持有者（`this` 必须一致，否则不敢判定）。"""
+def _zero_ancestor(cls_hint, base):
+    """base 是否为 cls_hint 的 offset-0 祖先（含自身）。"""
+    if not cls_hint or not base:
+        return False
+    ancestors = getattr(store, 'struct_bases', {}) or {}
+    stack = [cls_hint]
+    seen = set()
+    while stack:
+        cur = stack.pop()
+        if cur in seen:
+            continue
+        seen.add(cur)
+        if cur == base:
+            return True
+        for b, off in (ancestors.get(cur) or {}).items():
+            try:
+                off_i = int(off)
+            except (TypeError, ValueError):
+                continue
+            if off_i == 0:
+                stack.append(b)
+    return False
+
+
+def _canonical_zero_this(expr, cls_hint):
+    """把 `&OBJ->Base` / `(Base *)OBJ` 规范为同一 offset-0 子对象表达式。"""
+    e = _strip_outer_parens(' '.join(str(expr).split()))
+    changed = True
+    while changed:
+        changed = False
+        if e.startswith('&'):
+            e = _strip_outer_parens(e[1:].strip())
+            changed = True
+            continue
+        m = re.match(r'^\(\s*([A-Za-z_]\w*)\s*\*+\s*\)\s*(.+)$', e)
+        if m and _zero_ancestor(cls_hint, m.group(1)):
+            e = _strip_outer_parens(m.group(2).strip())
+            changed = True
+            continue
+        m = re.match(r'^(.*?)(?:->|\.)\s*([A-Za-z_]\w*)$', e)
+        if m and _zero_ancestor(cls_hint, m.group(2)):
+            e = _strip_outer_parens(m.group(1).strip())
+            changed = True
+    return re.sub(r'\s+', '', e)
+
+
+def _same_self_arg(args, obj, cls_hint=None):
+    """首个实参是否就是 vptr 的持有者（`this` 必须一致，否则不敢判定）。
+
+    Hex-Rays 常把 offset-0 基类的 vptr 读成 `OBJ->Base` / `(Base *)OBJ` /
+    `&OBJ->Base` 而实参仍是 `OBJ`；只要 Base 是 cls_hint 的 offset-0 祖先，
+    二者就是同一个 this（无子对象偏移）。
+    """
     if not args:
         return False
     first = ' '.join(args[0].split())
     o = ' '.join(str(obj).split())
     if first == o or _strip_outer_parens(first) == o:
         return True
-    return re.sub(r'^\(\s*[\w: ]+\*+\s*\)\s*', '', first).strip() == o
-
+    return _canonical_zero_this(first, cls_hint) == _canonical_zero_this(o, cls_hint)
 
 def _vtable_failure_log_path(ctx):
     """台账路径：ctx 注入 > 环境变量 > 仓库默认 `data/status/vtable_transform_failures.md`。"""
@@ -1230,13 +1280,18 @@ def _resolve_vftable_calls_ast(code, ctx):
                 raw_args = args_node.text.decode('utf-8', errors='replace')
                 args = _split_args(raw_args[1:-1] if raw_args.startswith('(') else raw_args)
                 _call_text = node.text.decode('utf-8', errors='replace')
-                if not _same_self_arg(args, d['obj']):
+                if not _same_self_arg(args, d['obj'], d.get('cls_hint')):
                     # vptr 持有者 ≠ 自身实参 ⇒ this 不同（子对象/偏移视图）⇒ 不敢判定
                     _record_vtable_failure(ctx, d, 'self_arg_mismatch', _call_text)
                 else:
                     method, _why = _resolve_vtbl_name_chain(d['cls_hint'], d['offset'])
                     if method:
-                        repl = '%s->%s(%s)' % (d['obj'], method, ', '.join(args[1:]))
+                        # self 实参才是真实接收者；d['obj'] 可能是 &this->field->Base
+                        # 的 offset-0 祖先视图，直接当 receiver 会被 stage4 基类后缀
+                        # 重写拆成 `&*(_DWORD *)...`（RenderTargetNode::UpdateParticleEffect
+                        # C2440 实证）。_same_self_arg 已证明两者同一 this，用 self 实参。
+                        recv = args[0].strip() if args else d['obj']
+                        repl = '%s->%s(%s)' % (recv, method, ', '.join(args[1:]))
                         edits.append((node.start_byte, node.end_byte, repl))
                         covered.append((node.start_byte, node.end_byte))
                         return          # don't descend into replaced node

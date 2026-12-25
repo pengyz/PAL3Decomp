@@ -233,7 +233,7 @@ public:
 
 /* ======== gbParticleEffect ======== */
 
-class GBAPI gbParticleEffect : public gbVisNodeBase {
+class GBAPI gbParticleEffect : public gbVisNode {
 public:
     char _effectBaseData[64];              // +0x58: effect config data (read as block)
     int numGroups;                         // +0x98: number of particle groups
