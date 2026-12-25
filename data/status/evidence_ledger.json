@@ -10018,5 +10018,42 @@
       "verdict": "resolved",
       "note": "主库权威 loop rolecam_main_loop2.log EXIT0: S2 247/247、errors0、L1 1305; apply_annotations base offset hints + stage3 hoist forms verified; UpdateAudioListener L1 restored, RoleCamera ctor C2512 fixed."
     }
+  },
+  {
+    "id": "ev_0580",
+    "subject": "CCBStage::ProcessCCTInput owner",
+    "claim": "0x5044c0 ProcessCCTInput 原为 thiscall ret4（ecx=CCBStage* 透传 0x41ca30 相机 this，1 栈参 CCCTData*）；旧 functions.json cdecl 错，移入 CCBStage.json 后预期 UpdateCamera 0x5044f0 调用形态匹配",
+    "evidence_refs": [
+      "original/PAL3.exe",
+      "data/annotations/structs/CCBStage.json",
+      "data/annotations/functions.json"
+    ],
+    "authority": "A",
+    "status": "contradicted",
+    "created": "2026-12-25",
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "contradicted",
+      "note": "2026-12-25 验证：将 0x5044c0 移入 CCBStage.json methods（thiscall）后，worktree loop L1 仍 1305（UpdateCamera 内联了 ProcessCCTInput，未生成 call 仍 partial）；又试 functions.json cc=stdcall：L1 仍 1305、UpdateCamera 生成 lea ecx/push 而原为 lea edx/push（SetCameraAnglesAndTarget 0x41ca30 实际依赖 ecx=this，ProcessCCTInput 通过 ecx 透传；自由函数 thiscall/codegen noinline 问题未解）。两个实验均未提交并已回退；假说不成立。主库证据保留待后续自由 thiscall 支持方案。"
+    }
+  },
+  {
+    "id": "ev_0581",
+    "subject": "CCBStage::ProcessCCTInput noinline",
+    "claim": "0x5044c0 ProcessCCTInput 为 CCBStage thiscall 成员（原体 ret4、1 栈参 CCCTData*、ecx=CCBStage* 透传）；从 functions.json 移入 CCBStage.json 并加 noinline 后，worktree loop L1 1305→1306（UpdateCamera 0x5044f0 match_L1），S2 247/247 errors0 link0",
+    "evidence_refs": [
+      "data/annotations/structs/CCBStage.json:0x005044c0",
+      "data/annotations/functions.json",
+      "/tmp/wt_processcct_noinline_loop.log",
+      "pal3/src/Combat/CCBStage.cpp:6173-6176"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-25",
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "resolved",
+      "note": "主库权威 loop /home/peng/workspace/processcct_main_loop.log EXIT0: S2 247/247, errors 0, L1 1305→1306, matched 4404/4726; UpdateCamera 0x5044f0 partial→match_L1; ProcessCCTInput 0x5044c0 仍 partial（0x41ca30 SetCameraAnglesAndTarget 自由 thiscall 原型问题另案）; 生成 CCBStage.cpp noinline + member call; 证物链见 branch fb9d91f9d/main 317207872"
+    }
   }
 ]
