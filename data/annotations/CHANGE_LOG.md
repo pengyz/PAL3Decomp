@@ -7027,3 +7027,9 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - 病灶：Hex-Rays 对 `return (a == 3 || a == 2 || a == 1);` 生成 `xor eax,eax`/`mov eax,1`，原始 VC6 为 `xor al,al`/`mov al,1`；15 个候选，3 个 n_diff=4（HasTurnChanged 0x504460、IsMagicSlotMsg 0x4f7050、IsItemConsumable 0x4f69f0）。
 - 修复：`stage3_cleanup._rewrite_bool_return_condition(code, sig)` 仅对 bool 返回、单 trailing `return <expr>;`、expr 含比较/逻辑且无调用/三元/赋值/`->`/`<<`/`>>` 的函数改写为 `if (expr) return 1; return 0;`；4 个新测试；独立复核两轮 PASS。
 - 验证：worktree `/tmp/pal3_wt_rolecam` branch bool-return loop3 `/tmp/wt_bool_return_loop3.log`：S2 247/247、errors0、L1 1339→1346（+7，0丢失），commit `bfd2b4055`；主库 cherry-pick `54941bdea`，权威 loop `/home/peng/workspace/bool_return_main_loop.log` 同读数；新增 7 个 L1（Config::ReadSectionAsInt、ScreenEffectMgr::IsFadeWhiteHolding、CCBSystem::IsCmdReady、CCBSystem::IsCmdEmpty、PAL_GDB::IsItemConsumable、CCBSystem::IsMagicSlotMsg、CCBStage::HasTurnChanged）。证据 **ev_0600（A/resolved）**。
+
+## 2026-12-26 PalScript::GetString noinline（ev_0601 A/resolved；L1 1346→1378）
+
+- 病灶：`PalScript::GetString` 0x00434c00 原体 52B，原始二进制有 137 个 partial 调用者、243 个直接 `call 0x00434c00` 站点；生成源在 `PalScript.cpp` 内被 VC6 内联进 `Op_*`/`CmdGetSceneObject`，导致调用者生成 64B+ 形态。
+- 修复：`data/annotations/structs/PalScript.json` 0x00434c00 增 `flags:["noinline"]` 与 A 级 name_note（52B/137 callers/243 sites/原始直接 call 证据）。
+- 验证：worktree `/tmp/pal3_wt_rolecam` branch `palscript-noinline` loop `/tmp/wt_palscript_noinline_loop.log`：S2 247/247、errors0、L1 1346→1378（+32，0丢失），commit `20e7f6064`；主库 cherry-pick `411c24d09`，权威 loop `/home/peng/workspace/palscript_noinline_main_loop.log` 同读数（`[metric]` L1 字节39605/reloc11575/hidden8157）；新增 32 个 L1 全为 `PalScript::Op_*` 与 `CmdGetSceneObject`；`GetString` 自身仍 partial（n_diff4，块布局差异）。独立复核 `review-palscript-noinline` PASS（claim 修正为 52B/137/243）。

@@ -10428,8 +10428,12 @@
       "/tmp/wt_palscript_noinline_loop.log"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-26",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-26",
+      "verdict": "resolved",
+      "note": "主库权威 loop /home/peng/workspace/palscript_noinline_main_loop.log EXIT0：S2 247/247、errors0、L1 1346→1378（+32，0丢失）、matched 4404/4726、link0；GetString 实际 52B（非原 claim 63B），137 个 partial 调用者含 243 个直接 call 站点；新增 32 个 L1 全为 PalScript::Op_* 与 CmdGetSceneObject；worktree /tmp/pal3_wt_rolecam branch palscript-noinline commit 20e7f6064；主库 cherry-pick 411c24d09；独立复核 review-palscript-noinline PASS；GetString 自身仍 partial（n_diff4，块布局差异）"
+    }
   }
 ]
