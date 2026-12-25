@@ -740,7 +740,7 @@ def _load_vtbl_index():
     """
     root = os.path.dirname(os.path.dirname(os.path.dirname(
         os.path.dirname(os.path.abspath(__file__)))))
-    class_addr, by_addr = {}, {}
+    class_addr, by_addr, sig_by_addr = {}, {}, {}
     class_slot_addrs, class_decl = {}, {}
     # 单一读点：`annotation_view`（CLAUDE.md 红线：「新增注解直读必须走 annotation_view」）。
     # 评审 R=1 I-2：原实现 `os.listdir` + `json.load(data/annotations/structs/*.json)`
@@ -775,6 +775,7 @@ def _load_vtbl_index():
                 addr = 'external:' + cls.lower()
             methods = ann.get('methods') or {}
             slot_map = {}
+            sig_map = {}
             slot_addrs = {}
             for i, slot in enumerate(vtables[0].get('slots') or []):
                 if not isinstance(slot, dict):
@@ -786,8 +787,11 @@ def _load_vtbl_index():
                 name = _vtbl_method_name(entry.get('name', ''))
                 if name:
                     slot_map[i] = name
+                if isinstance(entry, dict) and entry.get('sig_model'):
+                    sig_map[i] = entry['sig_model']
             class_addr[cls] = addr
             by_addr.setdefault(addr, {}).update(slot_map)
+            sig_by_addr.setdefault(addr, {}).update(sig_map)
             class_slot_addrs[cls] = slot_addrs
             # 类的**声明名表**（name → 声明地址集合）——头文件一致性的护栏依据。
             # 头文件的名字来源（emit_headers.collect_methods）：
@@ -846,6 +850,49 @@ def _load_vtbl_index():
                     nm = _vtbl_method_name(entry.get('name', ''))
                     if nm:
                         class_decl[cname].setdefault(nm, set()).add(str(maddr).lower())
+    # [vtables.json 槽数回填 2026-12-25] 当 IDB 导出的 ida_structs.json 缺少 vtbl_ 结构
+    # （export_structs 按 domain_exclude 的 vtbl_ 前缀过滤）时，用 export 的
+    # asm/pal3/vtables.json 二进制侧槽地址列表补出槽数；槽名仍由上面的
+    # by_addr（注解 methods[槽址].name）提供，缺名为 ''，不会编造名字。
+    vt_path = os.path.join(root, 'asm', 'pal3', 'vtables.json')
+    if os.path.exists(vt_path):
+        try:
+            with open(vt_path, encoding='utf-8') as fh:
+                vt_data = json.load(fh)
+        except (OSError, ValueError):
+            vt_data = {}
+        if isinstance(vt_data, dict):
+            for ent in vt_data.get('vtables') or []:
+                if not isinstance(ent, dict):
+                    continue
+                va = str(ent.get('addr') or '').lower()
+                vss = ent.get('slots') or []
+                if va and vss and va not in idb_members:
+                    idb_members[va] = [''] * len(vss)
+            # [vtables.json 子表切片 2026-12-25] 多继承子 vtable 的起始地址可能落在
+            # 连续代码指针数组的中间（例：CEffSParticle 0x56fb34 在表 0x56fb28 的
+            # slot3 处）。按注解 class_addr 的偏移切片剩余槽位，避免它们继续
+            # 以 no_idb_vtbl_struct 降级；只在注解确实声明该 vtable 地址时回填。
+            for cname, ca in class_addr.items():
+                if ca in idb_members or ca.startswith('external:'):
+                    continue
+                try:
+                    ci = int(ca, 16)
+                except (TypeError, ValueError):
+                    continue
+                for ent in vt_data.get('vtables') or []:
+                    if not isinstance(ent, dict):
+                        continue
+                    va = str(ent.get('addr') or '').lower()
+                    vss = ent.get('slots') or []
+                    try:
+                        vi = int(va, 16)
+                    except (TypeError, ValueError):
+                        continue
+                    off = ci - vi
+                    if 0 <= off < 4 * len(vss) and off % 4 == 0:
+                        idb_members[ca] = [''] * len(vss[off // 4:])
+                        break
     # [外部 vtable 槽名表 2026-10-15] external 条目：PAL3 映像无 `vtbl_<ADDR>` 表
     # ⇒ idb_members 缺项会让链短路 'no_idb_vtbl_struct'（L1 回退机制，实测
     # PalScriptWaitObj::ReleaseObject@0x4A68D0 gfxMgr 槽2 dispatch 降级 fn-ptr）。
@@ -862,6 +909,7 @@ def _load_vtbl_index():
                 lst[i] = nm
         idb_members[a] = lst
     return {'class_addr': class_addr, 'by_addr': by_addr,
+            'sig_by_addr': sig_by_addr,
             'idb_members': idb_members,
             'class_slot_addrs': class_slot_addrs, 'class_decl': class_decl}
 
@@ -1222,6 +1270,77 @@ def _unresolved_vtable_message(ctx, d, call_text):
                cast_cls, method, slot_s, ret, params, call))
 
 
+def _split_param_types(spec):
+    """按顶层逗号切分参数类型串（兼容函数指针括号）。"""
+    parts, depth, cur = [], 0, ''
+    for ch in str(spec or ''):
+        if ch in '([':
+            depth += 1
+        elif ch in ')]':
+            depth = max(0, depth - 1)
+        if ch == ',' and depth == 0:
+            parts.append(cur.strip())
+            cur = ''
+        else:
+            cur += ch
+    if cur.strip():
+        parts.append(cur.strip())
+    return parts
+
+
+def _normalize_param_type(t):
+    tt = ' '.join(str(t or '').replace('*', ' * ').split())
+    for q in ('const ', 'volatile ', 'struct ', 'class ', 'enum '):
+        tt = tt.replace(q, '')
+    if '*' in tt:
+        return ('ptr', tt.split('*')[0].strip().lower())
+    return ('val', tt.lower())
+
+
+def _vtable_type_compatible(raw_type, ann_type):
+    rk, rb = _normalize_param_type(raw_type)
+    ak, ab = _normalize_param_type(ann_type)
+    if rk != ak:
+        return False
+    if rk == 'ptr':
+        if rb in ('void', '') or ab in ('void', ''):
+            return True
+        return rb == ab
+    if rb == 'void' or ab == 'void':
+        return rb == ab
+    return True
+
+
+def _vtable_signature_compatible(d, sig):
+    """raw vtable 函数指针签名与注解 sig_model（返回型+参数）是否兼容（fail-closed）。"""
+    if not _vtable_type_compatible(d.get('ret') or 'void', sig.get('return') or 'void'):
+        return False
+    raw = _split_param_types(d.get('params') or '')
+    if raw:
+        raw = raw[1:]                       # 去掉 self（cast 首参）
+    ann = []
+    for p in (sig.get('params') or []):
+        ann.append(p.get('type') if isinstance(p, dict) else str(p))
+    if len(raw) != len(ann):
+        return False
+    for rt, at in zip(raw, ann):
+        if not _vtable_type_compatible(rt, at):
+            return False
+    return True
+
+
+def _vtbl_sig_model(cls_hint, byte_off):
+    idx = _vtbl_index()
+    addr = idx.get('class_addr', {}).get(cls_hint)
+    if not addr:
+        return None
+    try:
+        slot = int(byte_off) // 4
+    except (TypeError, ValueError):
+        return None
+    return (idx.get('sig_by_addr', {}).get(addr, {}) or {}).get(slot)
+
+
 def _resolve_vftable_calls_ast(code, ctx):
     tree = _parser.parse(code.encode('utf-8'))
     # Task 7 形态 2：本函数内的 `V = <vptr 读>` 表（`run()` 的一次调用 = 一个函数）
@@ -1285,12 +1404,25 @@ def _resolve_vftable_calls_ast(code, ctx):
                     _record_vtable_failure(ctx, d, 'self_arg_mismatch', _call_text)
                 else:
                     method, _why = _resolve_vtbl_name_chain(d['cls_hint'], d['offset'])
-                    if method:
+                    if method and method.startswith('~'):
+                        # 虚槽 0 是删除式析构（vtable 调用带 1 个 int 参数），
+                        # 转成 `obj->~Cls(1)` 会触发 C2521；保留原函数指针形态。
+                        _why = 'destructor_slot_skip'
+                    if method and not method.startswith('~'):
+                        _sig = _vtbl_sig_model(d['cls_hint'], d['offset'])
+                        if _sig is not None and not _vtable_signature_compatible(d, _sig):
+                            # raw 函数指针签名与注解方法签名不一致（指针/整数/元数）：
+                            # 直接转 C++ 成员调用会 C2664/C2660；保留 raw 调用（fail-closed）。
+                            _why = 'signature_mismatch'
+                            method = None
+                    if method and not method.startswith('~'):
                         # self 实参才是真实接收者；d['obj'] 可能是 &this->field->Base
                         # 的 offset-0 祖先视图，直接当 receiver 会被 stage4 基类后缀
                         # 重写拆成 `&*(_DWORD *)...`（RenderTargetNode::UpdateParticleEffect
                         # C2440 实证）。_same_self_arg 已证明两者同一 this，用 self 实参。
                         recv = args[0].strip() if args else d['obj']
+                        if not re.match(r'^[A-Za-z_][A-Za-z0-9_]*(?:\[[^\]\s]+\])*(?:(?:->|\.)[A-Za-z_][A-Za-z0-9_]*(?:\[[^\]\s]+\])*)*$', recv):
+                            recv = '(%s)' % recv
                         repl = '%s->%s(%s)' % (recv, method, ', '.join(args[1:]))
                         edits.append((node.start_byte, node.end_byte, repl))
                         covered.append((node.start_byte, node.end_byte))
