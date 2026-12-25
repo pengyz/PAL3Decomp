@@ -1980,6 +1980,8 @@
   "0x00434c00": {
    "evidence_level": "unverified",
    "name": "GetString",
+   "flags": ["noinline"],
+   "name_note": "noinline: original generated Op_* callers (137 partial caller functions / 243 call sites) call 0x00434c00 directly; VC6 inlines the 52B GetString body into 64B+ callers, breaking original call/ABI. Keep out-of-line (ev_0601).",
    "sig_model": {
     "cc": "thiscall",
     "params": [],
