@@ -10339,5 +10339,64 @@
       "verdict": "resolved",
       "note": "主库权威 loop vtable_slice_main_loop2.log：L1 1327（1322→1327 +5），RenderTargetNode::Stop 0x4bd950 恢复 match_L1，UIWnd::HitTest 0x445d40 新增 L1；_vtable_signature_compatible 允许 raw cast 返回 void 被丢弃（注解返回非 void）及指针参数传整数字面量 0；tests/test_vtbl_signature_guard.py 10 passed。"
     }
+  },
+  {
+    "id": "ev_0597",
+    "subject": "vtable-inherit fallback (derived/base slot names and derived pointer params)",
+    "claim": "派生/基类 vtable 槽名按同槽地址回退，签名守卫允许派生指针→基类指针；待 worktree loop 验证",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage3_cleanup.py:729",
+      "tests/test_vtbl_inheritance_fallback.py",
+      "/tmp/wt_vtable_inherit_loop.log"
+    ],
+    "authority": "A",
+    "status": "contradicted",
+    "created": "2026-12-25",
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "contradicted",
+      "note": "worktree vtable-inherit loop: S2 247/247 errors0 L1 1327 unchanged (no L1 gain); base slot-name fallback converted calls but C++ member call bytes equal raw virtual call bytes; no conversion-induced L1. Reverted; not merged."
+    }
+  },
+  {
+    "id": "ev_0598",
+    "subject": "CEffObj vtable shared-address slot identity",
+    "claim": "stage3 _load_vtbl_index 优先 slot.name、class_decl 接受槽名；emit_headers 按名去重/无基类不跳过继承槽/逐槽编址；CEffObj 15 槽 slot13 UpdateParticles 0x401800 不再折叠成 DestroyEffect（slot3），CEffMgr::UpdateAllSParticleEffects 0x4ce5c0 虚调用槽号应恢复 0x34",
+    "evidence_refs": [
+      "original/PAL3.exe:0x004ce5c0",
+      "asm/pal3/decomp/CEffMgr_UpdateAllSParticleEffectsvoid_004ce5c0.json",
+      "data/annotations/structs/CEffObj.json",
+      "pipeline/gen/stages/stage3_cleanup.py:776-860",
+      "pipeline/gen/stages/emit_headers.py:1003-1080",
+      "tests/test_vtbl_json_fallback.py"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-25",
+    "resolved": {
+      "date": "2026-12-26",
+      "verdict": "resolved",
+      "note": "主库权威 loop /home/peng/workspace/vtable_slotnames_main_loop.log：S2 247/247、errors0、L1 1327→1339（+12）、matched 4404/4726、link0；新增 L1 12 个（ArcLocaleRole::DispatchActive、CCBStageScene::SetBattleFieldAttr、CCBUIPanel::Render、CEffMgr::RenderAll、CEffMgr::RenderUpdate、CEffMgr::UpdateAllSParticleEffects、RoleAtt::Destroy/Render、ScreenEffectRingNode::IsFadeActive、UIGameFrm::Render、UIListBox::IsVisible、UIWnd::Render），无丢失。最终方案：CEffObj ICF 同址多槽保持 raw 调用（全 15 槽发射尝试因共享槽缺方法定义 link unresolved 86 已回退）；新增 `_promote_thiscall_fnptr_casts_to_fastcall` 仅对零整型栈参的内联 `*(TYPE)(addr)` cast 改 `__fastcall`（ECX=this 等价），收紧正则要求前导 `*(`，测试 12 passed，独立复核 PASS。"
+    }
+  },
+  {
+    "id": "ev_0599",
+    "subject": "thiscall fnptr inline call fastcall cast conversion",
+    "claim": "VC6 不支持函数指针 __thiscall（C4234），stage3 剥除会变 cdecl；对 this 后无整型/指针栈参的内联 *(TYPE)(addr) 调用 cast 用 __fastcall 保持 ECX=this；收紧正则仅匹配内联调用形态，避免误改赋值/比较。",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage3_cleanup.py:480-500",
+      "pipeline/gen/stages/stage3_cleanup.py:2335-2345",
+      "tests/test_vtbl_json_fallback.py:35-65",
+      "/tmp/wt_vtable_slotnames_loop5.log",
+      "/home/peng/workspace/vtable_slotnames_main_loop.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-26",
+    "resolved": {
+      "date": "2026-12-26",
+      "verdict": "resolved",
+      "note": "主库 loop EXIT1 仅期望1327实得1339；S2 247/247、errors0、L1 1327→1339（+12）、link0；独立复核 PASS（新正则兼容 cast 112/112 为真实调用，0 误改）。"
+    }
   }
 ]
