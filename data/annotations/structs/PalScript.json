@@ -1980,10 +1980,10 @@
   "0x00434c00": {
    "evidence_level": "unverified",
    "name": "GetString",
-   "flags": ["noinline"],
-   "name_note": "noinline: original generated Op_* callers (137 partial caller functions / 243 call sites) call 0x00434c00 directly; VC6 inlines the 52B GetString body into 64B+ callers, breaking original call/ABI. Keep out-of-line (ev_0601).",
+   "flags": ["noinline", "static"],
+   "name_note": "noinline + static: original Op_* callers (137 partial caller functions / 243 call sites) call 0x00434c00 directly without saving/reloading ecx around the call; VC6 inlines the 52B GetString body into 64B+ callers and, if treated as non-static thiscall, emits extra push edi/mov esi,ecx/mov ecx,esi. Body uses only globals g_ScriptSlotIdx/g_ScriptSlotData and never this; VC6 test static+noinline reproduces original caller shape (push esi; call; mov esi,eax; call). ev_0602.",
    "sig_model": {
-    "cc": "thiscall",
+    "cc": "cdecl",
     "params": [],
     "pending": false,
     "return": "char *",

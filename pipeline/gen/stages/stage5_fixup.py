@@ -135,6 +135,44 @@ def _bake_asm_stack_vars(code):
     return ''.join(out)
 
 
+def _rename_local_this_shadow(code):
+    """Rename a Hex-Rays local variable literally named ``this``.
+
+    When a static call no longer passes the object pointer, IDA may name a
+    local result ``this`` (shadowing the C++ keyword).  stage5's F80 path would
+    otherwise rename every ``this`` to ``_this`` and inject a second
+    ``Cls *_this = this;``, colliding with the renamed local declaration
+    (C2371).  In the no-object-use shape, rename only the local view and skip
+    the alias injection.
+    """
+    try:
+        from ast_transform import _mask_strings_comments as _msc
+    except ImportError:                             # pragma: no cover
+        from pipeline.gen.ast_transform import _mask_strings_comments as _msc
+    masked = _msc(code)
+    i = masked.find('{')
+    if i == -1:
+        return code
+    head, body = code[:i + 1], code[i + 1:]
+    masked_body = masked[i + 1:]
+    decl = re.search(
+        r'(?m)^\s*(?!(?:return|goto|break|continue|throw|delete)\b)'
+        r'[A-Za-z_][\w\s:*&<>]*\bthis\s*(?:\[[^\]]*\])?\s*;',
+        masked_body)
+    if not decl or re.search(r'\bthis\s*->', masked_body):
+        return code
+    name = '_this'
+    while re.search(r'\b%s\b' % name, masked_body):
+        name += '_'
+    out, pos = [], 0
+    for m in re.finditer(r'\bthis\b', masked_body):
+        out.append(body[pos:m.start()])
+        out.append(name)
+        pos = m.end()
+    out.append(body[pos:])
+    return head + ''.join(out)
+
+
 def _apply_text_substitutions(code, ctx):
     """Apply text-level substitutions: type aliases, suffixes, thunk classes."""
 
@@ -179,6 +217,7 @@ def _apply_text_substitutions(code, ctx):
     # 复用"渲染成对 this 的赋值（CEffShock dtor 槽定型时实测 3 处 ⇒ C2106，MSVC6
     # 视 this 不可赋值）。忠实重写 = 函数体内 this 全部换名 _this（Hex-Rays 的
     # 寄存器复用视图），首行注入 `Cls *_this = this;`；签名内的 this 形参不动。
+    code = _rename_local_this_shadow(code)
     if ctx.cls_name and not ctx.is_free_function and re.search(r'\bthis\s*=[^=]', code):
         i = code.find('{')
         if i != -1:
