@@ -10398,5 +10398,38 @@
       "verdict": "resolved",
       "note": "主库 loop EXIT1 仅期望1327实得1339；S2 247/247、errors0、L1 1327→1339（+12）、link0；独立复核 PASS（新正则兼容 cast 112/112 为真实调用，0 误改）。"
     }
+  },
+  {
+    "id": "ev_0600",
+    "subject": "bool return condition if/return shape",
+    "claim": "stage3 rewrites single trailing bool comparison/logical return into if(cond) return 1; return 0; skipping call expressions; worktree loop2 L1 1339->1346 (+7, 0 lost), S2 247/247 errors0",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage3_cleanup.py:_rewrite_bool_return_condition",
+      "pipeline/gen/test_pipeline.py:bool_return",
+      "/tmp/wt_bool_return_loop2.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-26",
+    "resolved": {
+      "date": "2026-12-26",
+      "verdict": "resolved",
+      "note": "主库权威 loop EXIT0：S2 247/247、errors0、L1 1339→1346（+7，0丢失）；新增 Config::ReadSectionAsInt、ScreenEffectMgr::IsFadeWhiteHolding、CCBSystem::IsCmdReady/IsCmdEmpty、PAL_GDB::IsItemConsumable、CCBSystem::IsMagicSlotMsg、CCBStage::HasTurnChanged；独立复核两轮 PASS。"
+    }
+  },
+  {
+    "id": "ev_0601",
+    "subject": "PalScript::GetString noinline (0x434c00)",
+    "claim": "原二进制 137 个 partial 调用点直接 call 0x00434c00；VC6 将 63B GetString 内联到调用者使 Op_* 生成 64B+ 而非原 19B 等形态；标注 GetString flags=[noinline] 可恢复原 out-of-line 调用形态，预期批量 L1 增益",
+    "evidence_refs": [
+      "original/PAL3.exe:0x00434c00",
+      "data/annotations/structs/PalScript.json:0x00434c00",
+      "data/status/s4_diff_detail.json:137 callers",
+      "/tmp/wt_palscript_noinline_loop.log"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-26",
+    "resolved": null
   }
 ]
