@@ -477,6 +477,29 @@ def _fix_gbvec3d_closure_calls(code):
     )
 
 
+_THISCALL_FNPTR_CAST_RE = re.compile(
+    r'\(\s*\*\s*\(\s*([^()]*?)\s*\(\s*__thiscall\s*\*+\s*\)\s*\(([^()]*)\)\s*\)(?=\s*\()'
+)
+
+
+def _promote_thiscall_fnptr_casts_to_fastcall(code):
+    """把零整型栈参的 thiscall 函数指针 cast 改为 __fastcall。
+
+    VC6 不支持函数指针类型上的 __thiscall（C4234），全局剥除后会按 cdecl
+    生成 push this/add esp，与原 thiscall 字节不同；仅当 this 之后没有
+    整型/指针参数（空或仅 float/double，仍走栈）时，__fastcall 的 ECX=this
+    ABI 与 __thiscall 等价。仅匹配 `*(TYPE)(addr)` 的内联调用 cast（前面带
+    解引用 `*`），避免误改赋值/比较等非调用位；其余形态保持原样。
+    """
+    def _repl(m):
+        sig = '%s __thiscall(%s)' % (m.group(1).strip(), m.group(2).strip())
+        if free_thiscall_fastcall_compatible(sig):
+            return m.group(0).replace('__thiscall', '__fastcall', 1)
+        return m.group(0)
+
+    return _THISCALL_FNPTR_CAST_RE.sub(_repl, code)
+
+
 def _remove_backtick_calls(code):
     """Remove backtick compiler calls (multi-line skip)."""
     lines = code.split('\n')
@@ -777,12 +800,23 @@ def _load_vtbl_index():
             slot_map = {}
             sig_map = {}
             slot_addrs = {}
-            for i, slot in enumerate(vtables[0].get('slots') or []):
+            _vt_slots = vtables[0].get('slots') or []
+            _addr_counts = {}
+            for _s in _vt_slots:
+                if isinstance(_s, dict):
+                    _a = str(_s.get('addr') or '').lower()
+                    if _a:
+                        _addr_counts[_a] = _addr_counts.get(_a, 0) + 1
+            for i, slot in enumerate(_vt_slots):
                 if not isinstance(slot, dict):
                     continue
                 saddr = str(slot.get('addr') or '').lower()
                 if saddr:
                     slot_addrs[i] = saddr
+                # ICF 同址多槽：同一函数地址承载多个虚槽名，头文件只按 methods
+                # 名声明一份，无法保持原槽号；保留 raw 函数指针调用以匹配原字节。
+                if saddr and _addr_counts.get(saddr, 0) > 1:
+                    continue
                 entry = methods.get(slot.get('addr', '')) or {}
                 name = _vtbl_method_name(entry.get('name', ''))
                 if name:
@@ -2302,6 +2336,7 @@ def run(code, ctx):
     # 与 thiscall ABI 等价（ECX=this；float/double 仍走栈）。其余仍按 cdecl。
     if getattr(ctx, 'is_free_function', False) and free_thiscall_fastcall_compatible(getattr(ctx, 'sig', '')):
         code = re.sub(r'__thiscall\s+', '__fastcall ', code, count=1)
+    code = _promote_thiscall_fnptr_casts_to_fastcall(code)
     code = re.sub(r'__thiscall\s+', '', code)
     for _i, _saved in enumerate(_fp_saves):
         code = code.replace('\x00FP%d\x00' % _i, _saved)
