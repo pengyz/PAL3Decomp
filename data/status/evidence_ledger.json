@@ -10136,5 +10136,76 @@
       "verdict": "resolved",
       "note": "CCBStage::ProcessCCTInput return void: worktree loop2 /tmp/wt_setcam_loop2.log S2 247/247 errors0 L1 1307->1309 (SetCamera + ProcessCCTInput both match_L1); main authoritative loop /home/peng/workspace/setcam_main_loop.log EXIT0 L1 1309; generated CCBStage.cpp:6177 plain void call; branch commit f1a8fed5b main 20f20b93f"
     }
+  },
+  {
+    "id": "ev_0586",
+    "subject": "CEffObj complete dtor 0x4c3eb0",
+    "claim": "0x4c3eb0 is CEffObj complete/base-object destructor, not CEffCylinder dtor; body 7B writes vptr 0x56f62c; 8 SEH funclets 0x566643..0x566b53 tail-jmp it; move to CEffObj role=complete_dtor and mark 0x4c0620 scalar_deleting_dtor",
+    "evidence_refs": [
+      "original/PAL3.exe:0x4c3eb0",
+      "original/PAL3.exe:0x4c0620",
+      "data/annotations/structs/CEffObj.json:0x4c3eb0",
+      "data/annotations/structs/CEffCylinder.json:0x4c3eb0",
+      "/tmp/pal3_wt_rolecam"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-25",
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "resolved",
+      "note": "CEffObj 0x4c3eb0 完整 dtor 归属成立；主库 loop ceffobj_palops_main_loop.log L1 1309→1313（CEffObj+palops），0x4c3eb0 match_L1，0x4c0620 保持 L1；S2 247/247 errors0 link0"
+    }
+  },
+  {
+    "id": "ev_0587",
+    "subject": "PalScriptMgr::OpenSCE atexit helper",
+    "claim": "0x431ed0 is the separate atexit(FindScript) helper RegisterFindScriptAtExit, not inlined code; OpenSCE 0x431eb0 calls InitFindScriptState then tail-jumps 0x431ed0 (original 10B call+jmp). Adding functions entry should emit separate helper and tail-call, targeting L1 for OpenSCE (and helper).",
+    "evidence_refs": [
+      "original/PAL3.exe:0x431ed0",
+      "original/PAL3.exe:0x431eb0",
+      "data/annotations/functions.json:0x431ed0",
+      "/tmp/pal3_wt_gbpe"
+    ],
+    "authority": "A",
+    "status": "contradicted",
+    "created": "2026-12-25",
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "contradicted",
+      "note": "0x431ed0 不是 IDA 独立函数起点（是 0x431eb0 OpenSCE 的尾块）；加 functions.json 条目后 codegen 在 free_functions.cpp 重复发射 PalScriptMgr::OpenSCE，C2511 1 条、S2 246/247、无 L1；已放弃，不合并。"
+    }
+  },
+  {
+    "id": "ev_0588",
+    "subject": "PalScript Op_RoleFaceRoleEx/Op_RoleTurnFaceAEx return void + PAL3::SnapScreen(int)",
+    "claim": "0x4365c0/0x4365d0 原 9B push1/call/pop ecx/ret 为 void 返回（旧 char 生成 83 c4 04 多 2B）；PAL3::SnapScreen 0x406ff0 原始体读 [esp+4] 并写 g_nTickCount、Op_Get_Appr 0x437c20 push 0，故应为 static void SnapScreen(int)（旧 params=[] 使 Op_Get_Appr 变 tail jmp）",
+    "evidence_refs": [
+      "data/annotations/structs/PalScript.json",
+      "data/annotations/structs/PAL3.json",
+      "original/PAL3.exe"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-25",
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "resolved",
+      "note": "PalScript Op return char→void + PAL3::SnapScreen(int) 成立；worktree loop L1 1310→1313(+3)，主库 loop ceffobj_palops_main_loop.log 最终 L1 1313、S2 247/247、errors0"
+    }
+  },
+  {
+    "id": "ev_0589",
+    "subject": "PalScriptMgr::NotifyEvent 1 stack arg",
+    "claim": "0x434c40 raw body push esi; mov esi,[esp+8]; test; reads 1 stack arg as script pointer; old params=[] lost arg and caused callers tail-jmp; 46 call sites push 1 arg; add int nScript",
+    "evidence_refs": [
+      "data/annotations/structs/PalScriptMgr.json",
+      "original/PAL3.exe",
+      "asm/pal3/decomp/PalScriptMgr_NotifyEventvoid_00434c40.json"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-25",
+    "resolved": null
   }
 ]

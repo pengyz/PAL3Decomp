@@ -6973,3 +6973,15 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - 验证：worktree `/tmp/pal3_wt_rolecam` branch `setcam-owner` loop1 `/tmp/wt_setcam_loop.log` L1 1307→1308；loop2 `/tmp/wt_setcam_loop2.log` S2 247/247、errors0、L1 1307→1309（+2）、matched 4404/4726、link0；提交 `f1a8fed5b`，cherry-pick 主库 `20f20b93f`。
 - 主库权威 loop `/home/peng/workspace/setcam_main_loop.log` EXIT0：apply 65.1s / export 321.7s / codegen 622.4s（rc1 仅旧 compile_regression 232/247 TOLERATED）/ probe 434.3s / match 101.2s；S2 **247/247**、errors **0**、L1 **1307→1309（+2）**、matched 4404/4726、link 五桶0；`[metric]` L1 字节 36663 / reloc covered 10895(29.7%) / hidden 7568(20.6%)；站点 total 43462 ok 9546 mismatch 0 unresolved 33916；目标 ok 424 mismatch 37 unresolved 54 unaligned 40739。证据 **ev_0584、ev_0585（A/resolved）**。
 
+## 2026-12-25 CEffObj 完整析构 0x4c3eb0 归属（ev_0586 A/resolved；L1 1309→1310；ceffobj_dtor_loop.log）
+
+- 病灶：`CEffCylinder.json` 把 0x004c3eb0 标为 `~CEffCylinder`，但原体 7B `c7 01 2c f6 56 00 c3` 只写 CEffObj vtable 0x56f62c；CEffCylinder 完整 dtor 0x4c3dd0 最终写回 0x56f62c，8 个 SEH funclets 均跳 0x4c3eb0；CEffObj vtable 0x56f62c slot0=0x4c0620 删除式 dtor。旧 `no_complete_form` 注记及归属错误。
+- 修复：`CEffObj.json` 新增 0x004c3eb0 `~CEffObj`（`role:"complete_dtor"`，void thiscall），0x004c0620 标 `role:"scalar_deleting_dtor"`；`CEffCylinder.json` 删 0x004c3eb0 误挂；check EXIT0。worktree `/tmp/pal3_wt_rolecam` branch `ceffobj-dtor` loop `/tmp/wt_ceffobj_dtor_loop.log`：S2 247/247、errors0、L1 1309→1310（+1）；提交 `6e5ebfd39`，cherry-pick 主库 `5ce42deae`。
+- 主库 CEffObj+palops loop `/home/peng/workspace/ceffobj_palops_main_loop.log` EXIT0：S2 **247/247**、errors **0**、**L1 1309→1313（+4）**、matched 4404/4726、link0；`[metric]` L1 字节 36697 / reloc 10911(29.7%) / hidden 7583(20.7%)；站点 total 43462 ok 9560 mismatch 0 unresolved 33902；目标 total 43462 ok 427 mismatch 37 unresolved 55 unaligned 40735。证据 **ev_0586（A/resolved）**。
+
+## 2026-12-25 PalScript Op return void + PAL3::SnapScreen(int)（ev_0588 A/resolved；L1 1310→1313；wt_palops_loop.log）
+
+- 病灶：`PalScript.json` 0x004365c0 `Op_RoleFaceRoleEx` / 0x004365d0 `Op_RoleTurnFaceAEx` 原 9B `6a 01 e8 <rel> 59 c3`（push1; call; pop ecx; ret），旧 return=char 生成 11B `83 c4 04 c3`；`PAL3.json` 0x00406ff0 `SnapScreen` 原始体首指令 `8b 44 24 04`（读 1 栈参写 g_nTickCount），旧 params=[] 使 `Op_Get_Appr` 0x00437c20 原 `6a 00 e8... 59 c3` 生成 tail jmp。
+- 修复：两 Op 的 return char→void；`PAL3::SnapScreen` 加 `params:[{"type":"int","name":"nTick"}]`（static cdecl void 不变），加 A 级 name_note/source；check EXIT0。worktree `/tmp/pal3_wt_gbpe` branch `palops-void` loop `/tmp/wt_palops_loop.log`：S2 247/247、errors0、L1 1310→1313（+3），提交 `2ca750957`，cherry-pick 主库 `5c74a6456`。
+- 失败实验：OpenSCE helper（functions.json 0x431ed0，ev_0587）导致 `free_functions.cpp:2937` C2511（0x431ed0 是 0x431eb0 尾块，非独立函数起点），S2 246/247、errors1、link unresolved 0→198；已 resolve ev_0587 contradicted 并回退。主库 loop 最终 L1 **1313**、S2 247/247、errors0 见上。证据 **ev_0588（A/resolved）**。
+
