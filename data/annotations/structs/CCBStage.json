@@ -4054,10 +4054,48 @@
    "evidence_level": "binary_dtor_call_target",
    "name_note": "[dtor对偶探针 20261122] 删除式存根 0x0051dd80 call@3 REL32 目标=本址(+0x20 邻接, 编译器配对语义铁证)——完全形补注(deleted-form 模型精化: 完全形缺失=注解缺口非 ABI 真相)"
   },
+  "0x0041ca30": {
+   "name": "SetCameraAnglesAndTarget",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nOrbitAngle"
+     },
+     {
+      "type": "int",
+      "name": "nAngle"
+     },
+     {
+      "type": "int",
+      "name": "nFlags"
+     },
+     {
+      "type": "int",
+      "name": "nLookAtX"
+     },
+     {
+      "type": "int",
+      "name": "nLookAtY"
+     },
+     {
+      "type": "int",
+      "name": "nLookAtZ"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "source": "binary A: 0x41CA30 `mov eax,[esp+8]; mov edx,[esp+4]; mov [ecx+1c4],eax; ... mov [ecx+1f4],edx; call 0x41c710; ret 0x18`: ecx=CCBStage* (call sites 0x5044db in ProcessCCTInput and 0x504d20 in ProcessQueuedCommand both keep ecx=CCBStage*), 6 stack params; old functions.json free thiscall had only 5 stack params (missing [esp+18]) and VC6 free thiscall→cdecl fallback. Writes +0x1C8/+0x1C4/+0x1CC=0/+0x1D0/+0x1D4=10000f/+0x1EC/+0x1F0/+0x1F4.",
+   "evidence_level": "A",
+   "name_note": "Ownership A: both call sites set ecx=CCBStage*; 6 stack dwords after ecx, ret 0x18. Params named nOrbitAngle/nAngle/nFlags/nLookAtX/nLookAtY/nLookAtZ by destination roles (+1C8/+1C4/+1D0/+1EC/+1F0/+1F4); old decomp nAngleA was this, v6 was the missing 6th stack arg. Supersedes free function entry."
+  },
   "0x005044c0": {
    "name": "ProcessCCTInput",
    "sig_model": {
-    "return": "int",
+    "return": "void",
     "cc": "thiscall",
     "params": [
      {
@@ -4070,7 +4108,7 @@
    },
    "source": "binary A: 0x5044c0 `mov eax,[esp+4]; ... push 6 fields; call 0x41ca30; ret 4`; 1 stack arg CCCTData*, callee cleanup, ecx=CCBStage* (call site 0x5044f0 UpdateCamera etc); old functions.json cdecl entry removed",
    "evidence_level": "A",
-   "name_note": "ev_0580 contradicted experiment: 移入 CCBStage 后 UpdateCamera 内联 ProcessCCTInput 致 L1 无收益；加 noinline 保持真 call。0x41ca30 SetCameraAnglesAndTarget 自由 thiscall 仍待解决。",
+   "name_note": "ev_0580 contradicted experiment: 移入 CCBStage 后 UpdateCamera 内联 ProcessCCTInput 致 L1 无收益；加 noinline 保持真 call。原始 0x5044c0 仅 call 0x41ca30 后 ret 4，无设置 EAX 的指令，调用点 UpdateCamera/ProcessQueuedCommand 均不使用返回值；old int 注解使 Hex-Rays 生成未初始化 result，call 后多 mov eax,[esp+4]。改 void 对齐原体。",
    "flags": [
     "noinline"
    ]
