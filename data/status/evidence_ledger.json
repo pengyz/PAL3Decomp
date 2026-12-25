@@ -10294,8 +10294,50 @@
       "tests/test_inline_call_receiver.py"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "contradicted",
     "created": "2026-12-25",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "contradicted",
+      "note": "tempinline-args worktree loop /tmp/wt_tempinline_args_loop.log: S2 247/247, errors 0, L1 1322->1322 (no gain); branch tempinline-args not merged"
+    }
+  },
+  {
+    "id": "ev_0595",
+    "subject": "stage3 vtable conversion fallback/slice/guards",
+    "claim": "IDB export 缺 vtbl_ 结构时用 asm/pal3/vtables.json 回填槽数并支持子表切片；跳过删除式析构槽；receiver 加括号；按 raw cast 与 sig_model 的返回型/参数个数/指针类型做 fail-closed 兼容判断。worktree vtable-slice loop2: S2 247/247, errors0, L1 1322→1325 (+3), matched 4404/4726, link0；codegen rc1 仅存量 compile_regression(232/232 vs 247/247) TOLERATED。",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage3_cleanup.py:850-900",
+      "pipeline/gen/stages/stage3_cleanup.py:1320-1435",
+      "tests/test_vtbl_json_fallback.py",
+      "tests/test_vtbl_signature_guard.py",
+      "/tmp/wt_rolecam_combined_loop2.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-25",
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "resolved",
+      "note": "主库权威 loop /home/peng/workspace/vtable_slice_main_loop2.log EXIT1 仅期望 1326 实得 1327：S2 247/247、errors0、L1 1322→1327（+5）、matched 4404/4726、link0；metrics L1 37649/reloc11123/hidden7761、reloc_total43466 ok9591 mismatch0 unresolved33875、rsite ok461 class_ok1937 unresolved55。新增 L1：CCBUICtrl::DestroyUIResources 0x51b920、PropUI::GetInputFlag 0x46f3d0、SaleUI::GetCellStateByte 0x46adf0、UIRoleDialog::Render 0x4a1a80、UIWnd::HitTest(int,int) 0x445d40；RenderTargetNode::Stop 经 ev0596 恢复；无 L1 丢失。tests test_vtbl_json_fallback/test_vtbl_signature_guard 等 10 passed（另 2 存量失败）。"
+    }
+  },
+  {
+    "id": "ev_0596",
+    "subject": "vtable signature guard discarded void return and zero pointer",
+    "claim": "raw vtable cast 返回 void（调用方丢弃）时注解返回非 void 的成员调用兼容；指针形参传整数字面量 0 也兼容（RenderTargetNode::Stop 调 gbParticleEffect::Attach 需要）。修复 vtable-slice 后 Stop L1 丢失。",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage3_cleanup.py:1320",
+      "tests/test_vtbl_signature_guard.py:54",
+      "/tmp/wt_rolecam_stopfix_loop.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-25",
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "resolved",
+      "note": "主库权威 loop vtable_slice_main_loop2.log：L1 1327（1322→1327 +5），RenderTargetNode::Stop 0x4bd950 恢复 match_L1，UIWnd::HitTest 0x445d40 新增 L1；_vtable_signature_compatible 允许 raw cast 返回 void 被丢弃（注解返回非 void）及指针参数传整数字面量 0；tests/test_vtbl_signature_guard.py 10 passed。"
+    }
   }
 ]
