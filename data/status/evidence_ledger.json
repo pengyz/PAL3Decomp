@@ -10095,5 +10095,46 @@
       "verdict": "resolved",
       "note": "worktree /tmp/pal3_wt_gbpe loop5 /tmp/wt_gbpe_loop5.log: S2 247/247 errors0 L1 1305→1306; stage3 virtual receiver now uses verified self arg, stage4 no longer emits &*(_DWORD *)this->field->Update(); main loop /home/peng/workspace/gbpe_main_loop.log EXIT0 L1 1306→1307, Stop 0x4bd950 match_L1."
     }
+  },
+  {
+    "id": "ev_0584",
+    "subject": "CCBStage::SetCameraAnglesAndTarget member",
+    "claim": "0x41ca30 is CCBStage::SetCameraAnglesAndTarget (thiscall, 6 stack int params, ret 0x18): raw reads ecx=CCBStage* (call sites 0x5044db in ProcessCCTInput and 0x504d20 in ProcessQueuedCommand both preserve ecx=CCBStage*) and 6 stack args [esp+4..+0x18]; old free thiscall annotation had 5 stack args (missing [esp+0x18]) and VC6 free thiscall falls back to cdecl because int stack args are not fastcall-compatible. Add member with 6 params, remove functions.json entry; expected ProcessCCTInput and callers match.",
+    "evidence_refs": [
+      "data/annotations/structs/CCBStage.json:0x0041ca30",
+      "data/annotations/functions.json:0x0041ca30",
+      "original/PAL3.exe:0x0041ca30",
+      "original/PAL3.exe:0x005044c0",
+      "original/PAL3.exe:0x00504d20",
+      "/tmp/wt_setcam_loop.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-25",
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "resolved",
+      "note": "worktree setcam-owner loop1 /tmp/wt_setcam_loop.log L1 1307->1308 (CCBStage::SetCameraAnglesAndTarget match_L1); loop2 /tmp/wt_setcam_loop2.log L1 1309; main authoritative loop /home/peng/workspace/setcam_main_loop.log EXIT0: S2 247/247, errors0, L1 1307->1309, matched 4404/4726, link0; branch commit f1a8fed5b, main cherry-pick 20f20b93f"
+    }
+  },
+  {
+    "id": "ev_0585",
+    "subject": "CCBStage::ProcessCCTInput returns void",
+    "claim": "0x5044c0 ProcessCCTInput returns void: raw body only calls CCBStage::SetCameraAnglesAndTarget then ret 4, no instruction writes EAX; callers 0x5044f0 UpdateCamera and 0x504d20 ProcessQueuedCommand ignore EAX. Old int annotation made Hex-Rays emit uninitialized result and extra mov eax,[esp+4] after call (partial diffs 32-34). Changing return to void makes it match (worktree loop2 L1=1309, +2 total with SetCamera).",
+    "evidence_refs": [
+      "data/annotations/structs/CCBStage.json:0x005044c0",
+      "original/PAL3.exe:0x005044c0",
+      "original/PAL3.exe:0x005044f0",
+      "original/PAL3.exe:0x00504d20",
+      "/tmp/wt_setcam_loop2.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-25",
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "resolved",
+      "note": "CCBStage::ProcessCCTInput return void: worktree loop2 /tmp/wt_setcam_loop2.log S2 247/247 errors0 L1 1307->1309 (SetCamera + ProcessCCTInput both match_L1); main authoritative loop /home/peng/workspace/setcam_main_loop.log EXIT0 L1 1309; generated CCBStage.cpp:6177 plain void call; branch commit f1a8fed5b main 20f20b93f"
+    }
   }
 ]
