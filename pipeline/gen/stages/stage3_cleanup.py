@@ -2290,6 +2290,55 @@ def _fix_mfp_cast(m):
     return m.group(0)
 
 
+def _rewrite_bool_return_condition(code, sig):
+    """Rewrite a single trailing boolean return to the if/return-1/return-0 form.
+
+    VC6 /O2 emits ``xor al,al; ... mov al,1`` for ``if (cond) return 1; return 0;``
+    but ``xor eax,eax; ... mov eax,1`` for ``return cond;`` in bool-returning
+    functions (tested with /tmp/vc6_bool3).  The binary prints the former shape;
+    for a single trailing boolean expression, the two forms are semantically
+    equivalent.  Only bool return types and expressions containing a comparison
+    or logical operator are rewritten; assignments and ternaries are left alone.
+    """
+    if not sig or not code:
+        return code
+    head = sig.split('(', 1)[0].strip()
+    if not head:
+        return code
+    parts = head.rsplit(None, 1)
+    if len(parts) != 2:
+        return code
+    ret = parts[0].strip()
+    ret = re.sub(r'\b(?:virtual|static|inline)\b', '', ret).strip()
+    if ret != 'bool':
+        return code
+    if len(re.findall(r'\breturn\b', code)) != 1:
+        return code
+    m = re.search(r'\breturn\s+([^;]+);', code)
+    if not m:
+        return code
+    if not re.match(r'^[ \t]*\r?\n?[ \t]*\}[ \t]*\r?\n?\s*$', code[m.end():]):
+        return code
+    expr = m.group(1).strip()
+    if not expr or '?' in expr:
+        return code
+    # 比较/逻辑运算符；排除成员箭头 `->` 与移位 `<<`/`>>`（仅它们命中不算布尔条件）。
+    if not re.search(r'==|!=|<=|>=|&&|\|\||(?<![=!<>])!(?!=)|(?<![-<>])>(?!>)|(?<![<>])<(?!<)', expr):
+        return code
+    if re.search(r'(?<![=!<>])=(?!=)', expr):
+        return code
+    # 保留「直接返回调用结果」形态：VC6 对 return f(); 生成 eax 形，
+    # 只有纯比较/逻辑表达式才用 if/return-1/return-0（否则会打回 6 个既有 L1）。
+    if re.search(r'\b[A-Za-z_]\w*\s*\(', expr):
+        return code
+    line_start = code.rfind('\n', 0, m.start()) + 1
+    indent = code[line_start:m.start()]
+    if indent.strip():
+        return code
+    repl = 'if (%s) return 1;\n%sreturn 0;' % (expr, indent)
+    return code[:m.start()] + repl + code[m.end():]
+
+
 def run(code, ctx):
     """Stage 3: post-OOP cleanup."""
     cls_name = ctx.cls_name
@@ -2298,6 +2347,8 @@ def run(code, ctx):
     if getattr(ctx, 'is_ctor', False):
         code = _hoist_base_ctor_call(code, cls_name, getattr(ctx, 'base_names', None))
         code = _remove_redundant_base_ctor_calls(code, getattr(ctx, 'base_names', None))
+
+    code = _rewrite_bool_return_condition(code, getattr(ctx, 'sig', ''))
 
     # [T12] M3：同名 lvar 重复声明归并（C2086/C2371/C2040 源头）
     code = dedupe_lvar_decls(code)

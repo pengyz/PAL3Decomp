@@ -411,6 +411,72 @@ class TestStage3Cleanup(unittest.TestCase):
         result = stage3_run(code, _make_ctx(cls_name='Test'))
         self.assertNotIn('.0', result)
 
+    def test_bool_return_condition_rewritten(self):
+        """Single trailing boolean return uses the VC6 mov-al if/return form."""
+        code = "bool Test::Foo(int a)\n{\n  return a == 1 || a == 2;\n}"
+        ctx = _make_ctx(cls_name='Test')
+        ctx.sig = 'bool Test::Foo(int)'
+        result = stage3_run(code, ctx)
+        self.assertIn('if (a == 1 || a == 2) return 1;', result)
+        self.assertIn('return 0;', result)
+
+    def test_bool_return_non_bool_unchanged(self):
+        code = "int Test::Foo(int a)\n{\n  return a == 1 || a == 2;\n}"
+        ctx = _make_ctx(cls_name='Test')
+        ctx.sig = 'int Test::Foo(int)'
+        result = stage3_run(code, ctx)
+        self.assertIn('return a == 1 || a == 2;', result)
+        self.assertNotIn('if (', result)
+
+    def test_bool_return_multiple_returns_unchanged(self):
+        code = "bool Test::Foo(int a)\n{\n  if (a == 0) return 0;\n  return a == 1;\n}"
+        ctx = _make_ctx(cls_name='Test')
+        ctx.sig = 'bool Test::Foo(int)'
+        result = stage3_run(code, ctx)
+        self.assertIn('return a == 1;', result)
+        self.assertNotIn('if (a == 1) return 1;', result)
+
+    def test_bool_return_ternary_unchanged(self):
+        code = "bool Test::Foo(int a)\n{\n  return a != 0 ? 1 : 0;\n}"
+        ctx = _make_ctx(cls_name='Test')
+        ctx.sig = 'bool Test::Foo(int)'
+        result = stage3_run(code, ctx)
+        self.assertIn('return a != 0 ? 1 : 0;', result)
+        self.assertNotIn('if (a != 0 ?', result)
+
+    def test_bool_return_call_expression_unchanged(self):
+        code = "bool Test::Foo(int a)\n{\n  return this->IsValid(a);\n}"
+        ctx = _make_ctx(cls_name='Test')
+        ctx.sig = 'bool Test::Foo(int)'
+        result = stage3_run(code, ctx)
+        self.assertIn('return this->IsValid(a);', result)
+        self.assertNotIn('if (this->IsValid(a))', result)
+
+    def test_bool_return_thiscall_signature_form(self):
+        code = "bool Foo(int a)\n{\n  return a == 1;\n}"
+        ctx = _make_ctx(cls_name='Test')
+        ctx.sig = 'bool __thiscall(Test *this, int a)'
+        result = stage3_run(code, ctx)
+        self.assertIn('if (a == 1) return 1;', result)
+
+    def test_bool_return_arrow_and_shift_unchanged(self):
+        for body in ('return this->m_flag;', 'return a >> 1;'):
+            code = "bool Test::Foo(int a)\n{\n  " + body + "\n}"
+            ctx = _make_ctx(cls_name='Test')
+            ctx.sig = 'bool __thiscall(Test *this, int a)'
+            result = stage3_run(code, ctx)
+            self.assertIn(body, result)
+            self.assertNotIn('if (this->m_flag)', result)
+            self.assertNotIn('if (a >> 1)', result)
+
+    def test_bool_return_single_line_and_label_unchanged(self):
+        for code in ("bool Foo(int a) { return a == 1; }",
+                     "bool Foo(int a)\n{\nLABEL_1: return a == 1;\n}"):
+            ctx = _make_ctx(cls_name='Test')
+            ctx.sig = 'bool __thiscall(Test *this, int a)'
+            result = stage3_run(code, ctx)
+            self.assertNotIn('if (a == 1)', result)
+
 
 class TestVftableFallback(unittest.TestCase):
     """Test vftable cleanup fallback (IDA handles conversion; codegen just comments)"""
