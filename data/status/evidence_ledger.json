@@ -10055,5 +10055,45 @@
       "verdict": "resolved",
       "note": "主库权威 loop /home/peng/workspace/processcct_main_loop.log EXIT0: S2 247/247, errors 0, L1 1305→1306, matched 4404/4726; UpdateCamera 0x5044f0 partial→match_L1; ProcessCCTInput 0x5044c0 仍 partial（0x41ca30 SetCameraAnglesAndTarget 自由 thiscall 原型问题另案）; 生成 CCBStage.cpp noinline + member call; 证物链见 branch fb9d91f9d/main 317207872"
     }
+  },
+  {
+    "id": "ev_0582",
+    "subject": "gbParticleEffect vtable external + self receiver fix",
+    "claim": "gbParticleEffect header base is gbVisNode (not gbVisNodeBase); gbengine.dll vtable 0x100F55B0 external slots 4 Attach/5 Update/6 Reset/7 GetBoundSphere match calls in RenderTargetNode::Stop (+0x10 push0) and UpdateParticleEffect (+0x14 no args); _same_self_arg accepts offset-0 ancestor views and stage3 now uses self arg as receiver, avoiding stage4 &*(_DWORD *) wrapper (C2440); worktree loop5 pending",
+    "evidence_refs": [
+      "include/gbengine/gbParticle.h:236",
+      "data/annotations/structs/gbParticleEffect.json",
+      "data/annotations/structs/RenderTargetNode.json:0x004bd900",
+      "original/gbengine.dll:0x100F55B0",
+      "pipeline/gen/stages/stage3_cleanup.py:1064-1123",
+      "tests/test_same_self_arg_base.py",
+      "/tmp/wt_gbpe_loop5.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-25",
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "resolved",
+      "note": "worktree loop5 /tmp/wt_gbpe_loop5.log: S2 247/247, errors 0, L1 1305→1306 (RenderTargetNode::Stop 0x4bd950 match_L1); 主库权威 loop /home/peng/workspace/gbpe_main_loop.log EXIT0: S2 247/247, errors 0, L1 1306→1307, matched 4404/4726, link 0; gbParticleEffect vtable 0x100f55b0 external slots 4 Attach/5 Update/6 Reset/7 GetBoundSphere converted Stop calls; UpdateParticleEffect/ReleaseDefault remain partial (n_diff follow-up)."
+    }
+  },
+  {
+    "id": "ev_0583",
+    "subject": "stage3 virtual receiver normalization",
+    "claim": "stage3_cleanup virtual dispatch replacements used raw vptr holder (e.g. &this->field->gbChain1DNode) as receiver instead of the verified self argument; stage4 base-suffix rewriting then produced &*(_DWORD *)this->field->Update() (C2440). Using args[0] as receiver when _same_self_arg proves identity fixes generation; worktree loop5 rendered Stop match_L1 and compiles.",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage3_cleanup.py:1268-1296",
+      "tests/test_same_self_arg_base.py",
+      "/tmp/wt_gbpe_loop5.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-25",
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "resolved",
+      "note": "worktree /tmp/pal3_wt_gbpe loop5 /tmp/wt_gbpe_loop5.log: S2 247/247 errors0 L1 1305→1306; stage3 virtual receiver now uses verified self arg, stage4 no longer emits &*(_DWORD *)this->field->Update(); main loop /home/peng/workspace/gbpe_main_loop.log EXIT0 L1 1306→1307, Stop 0x4bd950 match_L1."
+    }
   }
 ]
