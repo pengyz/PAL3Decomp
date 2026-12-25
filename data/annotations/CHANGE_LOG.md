@@ -7000,3 +7000,10 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - 病灶：`PalScriptMgr::NotifyEvent` 0x00434c40 原体读取 1 个栈参作为 PalScriptWaitObj*（字段 +4 检查、非零时调 vtable[0] 删除式 dtor）；旧 `params=[]` 使 Op_AddSkill/Op_GetFavorite/Op_Note/Op_PlaySound 调用丢参、tail-jmp 化（`push eax; call NotifyEvent; pop ecx`→`jmp`）。全局 0x00dba118 仅 0x437b70 `and $0xdba118,%eax` 引用，旧缺失导致 `unk_DBA118` C2065。
 - 修复：`PalScriptMgr.json` 0x434c40 增 `params:[{"type":"PalScriptWaitObj *","name":"pObj"}]`、evidence_level A、name_note/source；`globals.json` 新增 0x00dba118 `g_PalScriptOpCombatNotifyObj`（int，A source 记 IDA 类型/0x437b70）。单独 NoticeEvent 参数无 L1 增益（ev_0589 contradicted：NotifyEvent n_diff40→39 但 true len 54→106，Op_AddSkill n_diff8→3），必须与 temp-inline receiver pass 组合。
 - 验证：worktree `/tmp/pal3_wt_rolecam` branch notifyevent2 loop `/tmp/wt_notifyevent2_loop.log`：S2 247/247、errors0、L1 1317→1321（+4：Op_AddSkill 0x437190/Op_GetFavorite 0x4371b0/Op_Note 0x4371d0/Op_PlaySound 0x4371f0），matched 4404/4726、link0；commit `8f9885afb`，cherry-pick 主库 `558bc7646`。主库 loop `/home/peng/workspace/notifyevent2_main_loop.log` EXIT0：apply62.9/export389.1/codegen761.0(旧 compile_regression 232/247 TOLERATED)/probe434.8/match98.3s；S2 **247/247**、errors **0**、**L1 1321**、matched 4404/4726、link0；`[metric]` L1 字节37114/reloc11047(29.8%)/hidden7697(20.7%)。证据 **ev_0592（A/resolved）**。
+
+
+## 2026-12-25 temp-inline zero-arg receiver 扩展（ev_0593 A/resolved；L1 1321→1322）
+
+- 病灶（codegen/stage5）：`_inline_single_use_call_receiver` 原只内联 `GetInstance()`；其他零参调用被 Hex-Rays 提升为临时变量时也会翻转 VC6 调用/参数求值顺序。全树单用 receiver 临时 43 个：零参 32、非零参 11。
+- 修复：允许任意零参调用作为单用 receiver 临时内联（非零参仍排除）；新增零参非 GetInstance 与有参不内联测试（共 6 passed）。
+- 验证：worktree `/tmp/pal3_wt_rolecam` branch `tempinline-any` loop `/tmp/wt_tempinline_any_loop.log`：S2 247/247、errors0、L1 1321→1322（+1，MiniGame3::PushPopStack），commit `d469a82cb`，cherry-pick 主库 `9064e8a80`；主库权威 loop `/home/peng/workspace/tempinline_any_main_loop.log` EXIT0：apply64.0/export338.3/codegen721.2(旧 compile_regression 232/247 TOLERATED)/probe477.5/match104.3s；S2 247/247、errors0、L1 1322；`[metric]` L1字节37165/reloc11071(29.8%)/hidden7719(20.8%)；证据 **ev_0593**。

@@ -10266,5 +10266,36 @@
       "verdict": "resolved",
       "note": "worktree loop /tmp/wt_notifyevent2_loop.log L1 1317->1321 (+4: Op_AddSkill/Op_GetFavorite/Op_Note/Op_PlaySound), S2 247/247 errors0; main loop /home/peng/workspace/notifyevent2_main_loop.log EXIT0 L1 1321, matched4404/4726, link0; commit 8f9885afb -> 558bc7646"
     }
+  },
+  {
+    "id": "ev_0593",
+    "subject": "zero-arg non-GetInstance receiver temp inlining",
+    "claim": "stage5 _inline_single_use_call_receiver extended from GetInstance-only to any zero-arg call; worktree loop L1 1321->1322 (+1 MiniGame3::PushPopStack), S2 247/247 errors0; non-zero-arg calls still excluded; tests 6 pass",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py",
+      "tests/test_inline_call_receiver.py",
+      "/tmp/wt_tempinline_any_loop.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-25",
+    "resolved": {
+      "date": "2026-12-25",
+      "verdict": "resolved",
+      "note": "主库权威 loop /home/peng/workspace/tempinline_any_main_loop.log EXIT0（S2 247/247、errors0、L1 1321→1322 +1、matched 4404/4726、link0）：stage5 _inline_single_use_call_receiver 扩展任意零参调用 receiver，MiniGame3::PushPopStack 0x50... 变 match_L1；worktree /tmp/wt_tempinline_any_loop.log 同结果，branch d469a82cb，cherry-pick 9064e8a80；源码无丢失。"
+    }
+  },
+  {
+    "id": "ev_0594",
+    "subject": "temp-inline nonzero simple-arg call receiver",
+    "claim": "stage5 _inline_single_use_call_receiver extended: nonzero-arg receiver call allowed when all receiver args simple side-effect-free, use site sole call and simple method args; inlines 6 sites in 3 files (free_functions/UIScene/Actor) incl GetRoleDataOffset(GetTop), GetTableEntry16(0); tests 8 pass",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py",
+      "tests/test_inline_call_receiver.py"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-25",
+    "resolved": null
   }
 ]
