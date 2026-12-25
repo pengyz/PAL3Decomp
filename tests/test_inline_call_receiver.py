@@ -1,0 +1,57 @@
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'pipeline', 'gen'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'pipeline'))
+from pipeline.gen.stages.stage5_fixup import _inline_single_use_call_receiver  # noqa: E402
+
+
+def test_inline_getinstance_receiver_restores_order():
+    src = (
+        'void PalScript::Op_AddSkill()\n'
+        '{\n'
+        '  ScreenEffect *Instance; // eax\n'
+        '\n'
+        '  Instance = (ScreenEffect *)ScreenEffectMgr::GetInstance();\n'
+        '  if ( (((ScreenEffectMgr *)Instance))->ScreenEffectMgr::ProcessEffect(1) )\n'
+        '    PalScriptMgr::NotifyEvent();\n'
+        '}\n'
+    )
+    out = _inline_single_use_call_receiver(src, None)
+    assert 'ScreenEffect *Instance' not in out
+    assert '(ScreenEffect *)ScreenEffectMgr::GetInstance()' in out
+    assert '->ScreenEffectMgr::ProcessEffect(1)' in out
+
+
+def test_two_uses_not_inlined():
+    src = (
+        'void f()\n{\n'
+        '  ScreenEffect *Instance;\n'
+        '  Instance = (ScreenEffect *)ScreenEffectMgr::GetInstance();\n'
+        '  if (Instance->A()) Instance->B();\n'
+        '}\n'
+    )
+    assert _inline_single_use_call_receiver(src, None) == src
+
+
+def test_branch_between_def_and_use_not_inlined():
+    src = (
+        'void f()\n{\n'
+        '  ScreenEffect *Instance;\n'
+        '  Instance = (ScreenEffect *)ScreenEffectMgr::GetInstance();\n'
+        '  if (g) return;\n'
+        '  Instance->A();\n'
+        '}\n'
+    )
+    assert _inline_single_use_call_receiver(src, None) == src
+
+
+def test_address_of_temp_not_inlined():
+    src = (
+        'void f()\n{\n'
+        '  ScreenEffectMgr *v49;\n'
+        '  v49 = (ScreenEffectMgr *)ScreenEffectMgr::GetInstance();\n'
+        '  ((*(ScreenEffectMgr **)&v49))->ScreenEffectMgr::UpdateFrontEffect();\n'
+        '}\n'
+    )
+    assert _inline_single_use_call_receiver(src, None) == src

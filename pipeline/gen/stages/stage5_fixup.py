@@ -1586,6 +1586,101 @@ def _inline_single_use_fpu_vars(code, ctx):
     return '\n'.join(lines)
 
 
+def _inline_single_use_call_receiver(code, ctx):
+    """Inline a single-use pointer temp initialized by GetInstance() into its receiver.
+
+    Hex-Rays often hoists ``Instance = Cls::GetInstance();`` before
+    ``Instance->Method(args)``.  VC6 evaluates the method argument pushes before
+    the receiver expression, so the original code is ``push args; call GetInstance;
+    mov ecx,eax; call Method``.  Substituting the call expression back into the
+    receiver restores that order (verified with VC6 /O2; see PalScript op family).
+    Only single-definition / single-use pointer locals with linear def->use and
+    a simple call expression (optionally cast) are touched.
+    """
+    lines = code.split('\n')
+    decl_re = re.compile(r'^(\s*)(?:const\s+)?[A-Za-z_]\w*\s*\*+\s*([A-Za-z_]\w*)\s*;\s*(?://.*)?$')
+
+    def _call_name(expr):
+        e = expr.strip()
+        while True:
+            m = re.match(r'^\(\s*[A-Za-z_]\w*(?:::\w+)*\s*\*+\s*\)\s*(.*)$', e)
+            if not m:
+                break
+            e = m.group(1).strip()
+        m = re.match(r'^([A-Za-z_]\w*(?:::\w+)*)\s*\(', e)
+        if not m:
+            return None
+        name = m.group(1)
+        i = e.find('(')
+        depth = 0
+        for k, ch in enumerate(e[i:], i):
+            if ch == '(':
+                depth += 1
+            elif ch == ')':
+                depth -= 1
+                if depth == 0:
+                    return name if k == len(e) - 1 else None
+        return None
+
+    changed = True
+    while changed:
+        changed = False
+        fid = []
+        _c = 0
+        for _ln in lines:
+            if _ln and not _ln[0].isspace() and _ln.strip() \
+                    and not re.match(r'^[A-Za-z_][A-Za-z0-9_]*:\s*$', _ln):
+                _c += 1
+            fid.append(_c)
+        for i, ln in enumerate(lines):
+            dm = decl_re.match(ln)
+            if not dm:
+                continue
+            var = dm.group(2)
+            blk = fid[i]
+            def_re = re.compile(r'^(\s*)%s\s*=(?!=)\s*(.+?);\s*$' % re.escape(var))
+            defs = [(j, def_re.match(l2)) for j, l2 in enumerate(lines)
+                    if fid[j] == blk and def_re.match(l2)]
+            defs = [(j, mm) for j, mm in defs if mm]
+            if len(defs) != 1:
+                continue
+            j, dmm = defs[0]
+            if j < i:
+                continue
+            call_name = _call_name(dmm.group(2))
+            if call_name is None or call_name.split('::')[-1] != 'GetInstance':
+                continue
+            use_re = re.compile(r'\b%s\b' % re.escape(var))
+            uses = [(k, len(use_re.findall(l2))) for k, l2 in enumerate(lines)
+                    if k not in (i, j) and fid[k] == blk and use_re.search(l2)]
+            if sum(c for _, c in uses) != 1:
+                continue
+            k = uses[0][0]
+            if k < j:
+                continue
+            if not re.search(r'\b%s\b\s*\)*\s*(?:->|\.)' % re.escape(var), lines[k]):
+                continue
+            um = use_re.search(lines[k])
+            # Do not inline into an address-of context such as
+            # ``(*(T **)&Instance)->Method()``: the replacement expression is an
+            # rvalue and taking its address is invalid C++ (and not what VC6
+            # generated for the original receiver temp).
+            if um and lines[k][:um.start()].rstrip().endswith('&'):
+                continue
+            region = lines[j + 1:k]
+            if any(re.match(r'^\s*(if|for|while|switch|do|goto)\b|:\s*$', r2) for r2 in region):
+                continue
+            if any(use_re.search(r2) for r2 in region):
+                continue
+            expr = dmm.group(2).strip()
+            lines[k] = use_re.sub('(%s)' % expr, lines[k], count=1)
+            del lines[j]
+            lines.pop(i)
+            changed = True
+            break
+    return '\n'.join(lines)
+
+
 def _fix_float_literal_form(code, ctx):
     """浮点字面量形态（FPU 批次组件 3.5，2026-09-26）。
 
@@ -4016,6 +4111,9 @@ def _run_inner(code, ctx):
     # 浮点字面量形态：float 目标赋值表达式的 double 字面量/cast → float 形态
     # （原始 x87 dword 操作数尺寸为证据；FPU 批次组件 3.5）
     code = _fix_float_literal_form(code, ctx)
+
+    # 单用途 GetInstance() 临时变量内联回 receiver：恢复 VC6 先压参数后求 receiver 的调用序。
+    code = _inline_single_use_call_receiver(code, ctx)
 
     # 单用途 FPU 伪变量内联：【停用】（2026-09-26 Render2 实验：原始源码本身
     # 使用具名 float 临时——ORIG 先算 height 除法后算 width 的求值顺序即证据；
