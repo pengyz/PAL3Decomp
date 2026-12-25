@@ -1311,10 +1311,30 @@ def _vtable_type_compatible(raw_type, ann_type):
     return True
 
 
-def _vtable_signature_compatible(d, sig):
+def _is_zero_literal(expr):
+    """判断实参表达式是否为整数字面量 0（可带冗余括号/类型转换）。"""
+    s = str(expr or '').strip()
+    for _ in range(8):
+        t = s
+        s = re.sub(r'^\(\s*(?:const\s+)?[A-Za-z_][\w\s:]*\*+\s*\)\s*', '', s).strip()
+        s = re.sub(r'^\(\s*(?:const\s+)?[A-Za-z_]\w*\s*\)\s*', '', s).strip()
+        if s.startswith('(') and s.endswith(')'):
+            s = s[1:-1].strip()
+        if s == t:
+            break
+    return s in ('0', '0L', '0UL', 'NULL')
+
+
+def _vtable_signature_compatible(d, sig, args=None):
     """raw vtable 函数指针签名与注解 sig_model（返回型+参数）是否兼容（fail-closed）。"""
-    if not _vtable_type_compatible(d.get('ret') or 'void', sig.get('return') or 'void'):
-        return False
+    raw_ret = d.get('ret') or 'void'
+    ann_ret = sig.get('return') or 'void'
+    # raw 调用把返回值声明为 void（结果被丢弃）时，注解返回非 void 仍可转成
+    # 成员调用语句（如 RenderTargetNode::Stop 调 Attach() 丢弃 int 返回）；
+    # 反向（raw 需要值、注解 void）仍不兼容。
+    if not (raw_ret == 'void' and ann_ret != 'void'):
+        if not _vtable_type_compatible(raw_ret, ann_ret):
+            return False
     raw = _split_param_types(d.get('params') or '')
     if raw:
         raw = raw[1:]                       # 去掉 self（cast 首参）
@@ -1323,9 +1343,16 @@ def _vtable_signature_compatible(d, sig):
         ann.append(p.get('type') if isinstance(p, dict) else str(p))
     if len(raw) != len(ann):
         return False
-    for rt, at in zip(raw, ann):
-        if not _vtable_type_compatible(rt, at):
-            return False
+    for i, (rt, at) in enumerate(zip(raw, ann)):
+        if _vtable_type_compatible(rt, at):
+            continue
+        # 指针形参传整数字面量 0（NULL 指针常量）可兼容；其他 int↔指针不兼容。
+        rk, _ = _normalize_param_type(rt)
+        ak, _ = _normalize_param_type(at)
+        if (rk == 'val' and ak == 'ptr' and args is not None
+                and i < len(args) and _is_zero_literal(args[i])):
+            continue
+        return False
     return True
 
 
@@ -1410,7 +1437,7 @@ def _resolve_vftable_calls_ast(code, ctx):
                         _why = 'destructor_slot_skip'
                     if method and not method.startswith('~'):
                         _sig = _vtbl_sig_model(d['cls_hint'], d['offset'])
-                        if _sig is not None and not _vtable_signature_compatible(d, _sig):
+                        if _sig is not None and not _vtable_signature_compatible(d, _sig, args[1:]):
                             # raw 函数指针签名与注解方法签名不一致（指针/整数/元数）：
                             # 直接转 C++ 成员调用会 C2664/C2660；保留 raw 调用（fail-closed）。
                             _why = 'signature_mismatch'

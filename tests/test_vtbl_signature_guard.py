@@ -47,3 +47,19 @@ def test_signature_return_void_both_ok():
     d = {'ret': 'void', 'params': 'CEffObj *'}
     sig = {'return': 'void', 'params': []}
     assert s3._vtable_signature_compatible(d, sig)
+
+
+def test_signature_raw_void_discarded_return_ok():
+    # raw 函数指针把返回值写成 void（调用方丢弃），注解方法返回 int：允许转换；
+    # 第二实参是整数字面量 0，可作指针 NULL。
+    d = {'ret': 'void', 'params': 'gbParticleEffect *, _DWORD'}
+    sig = {'return': 'int', 'params': [{'type': 'gbRenderEffect *'}]}
+    assert s3._vtable_signature_compatible(d, sig, ['(_DWORD)(0)'])
+    assert s3._is_zero_literal('(_DWORD)(0)')
+    assert not s3._is_zero_literal('nVal')
+
+
+def test_signature_raw_value_ann_void_mismatch():
+    d = {'ret': 'int', 'params': 'CEffObj *'}
+    sig = {'return': 'void', 'params': []}
+    assert not s3._vtable_signature_compatible(d, sig)
