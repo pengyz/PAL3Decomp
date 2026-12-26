@@ -535,15 +535,21 @@
   },
   "0x0041b6a0": {
    "name": "GetGfxManager",
-   "source": "vtable_owner_fix(Glow 层虚函数) | 签名缺参批量 2026-10-06：ret 4/4=1 参 vs 签名 0——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）",
-   "evidence_level": "unverified",
+   "source": "vtable_owner_fix(Glow 层虚函数) | 签名缺参批量 2026-10-06：ret 4/4=1 参 vs 签名 0——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧） | ev_0606 A级: ret4 + [esp+4] 透传 + gbLightObj::GetGfxManager(int nVal1) 同形 | ev_0608 A级: ret4 call-only + RenderRole return void + 无 caller 使用返回值",
+   "evidence_level": "A",
    "sig_model": {
-    "return": "int",
+    "return": "void",
     "cc": "thiscall",
-    "params": [],
+    "params": [
+     {
+      "type": "int",
+      "name": "nVal1"
+     }
+    ],
     "varargs": false,
     "pending": false
-   }
+   },
+   "sig_note": "2026-12-26 ev_0606 A级: 原体 ret 4（1 栈参）; 栈参在函数内作为第三参透传 RoleSystem::RenderRole；与 gbLightObj::GetGfxManager(int nVal1) 同形（同调用 RenderRole）；旧 mangle 无参结论作废 | 2026-12-26 ev_0608 A级: 原体结束为 call 0x412400 + ret 4，无返回值装载；被调 RenderRole 注解 return=void；无调用点使用返回值 ⇒ 返回型应为 void（生成曾因 int result 未初始化追加 mov eax,[esp+4]）"
   },
   "0x0041be20": {
    "name": "DeleteRole_411bd0",
