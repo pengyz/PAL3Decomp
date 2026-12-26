@@ -2369,6 +2369,8 @@
   "0x00459f80": {
    "name": "IsStateFlagSet",
    "source": "| [归属定谳 2026-10-25] 体读 this+153..156=m_nTodo_99/9A/9B+TaskCount 低字节（与 known_members 逐偏移吻合）+ 5 调用者共置 CCBStage 域（0x459FA0-0x45A1A0）+ 调用者传 this ×5",
+   "name_note": "2026-12-26 ev_0604：原 5 调用者（ShowSlotPage0-4 0x459fa0/0x45a020/0x45a0a0/0x45a120/0x45a1a0）首指令均 call 0x459f80，而生成把 IsStateFlagSet（仅 4 字节计数循环）内联进调用者，导致 5 函数 prologue/循环展开不匹配；标记 noinline 使调用者恢复原 call",
+   "flags": ["noinline"],
    "evidence_level": "A",
    "sig_model": {
     "return": "int",
@@ -3882,16 +3884,12 @@
      {
       "type": "int",
       "name": "thisa"
-     },
-     {
-      "type": "unsigned __int8",
-      "name": "pData"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(ShowSlotPage0): int(char,int,int); 原注解2026-11-18 mangle硬真值定谳(DHH): char(int,in"
+   "sig_note": "ev_0605 A级: 原 callee ret4(仅1栈参)+5调用点(call 0x459fa0..)各仅push1栈参+decomp pData使用0 => 仅保留 int thisa 一栈参; 旧mangle两参结论作废 (2026-12-26)"
   },
   "0x0045a020": {
    "name": "ShowSlotPage1",
@@ -3906,16 +3904,12 @@
      {
       "type": "int",
       "name": "thisa"
-     },
-     {
-      "type": "unsigned __int8",
-      "name": "pData"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(ShowSlotPage1): int(char,int,int); 原注解2026-11-18 mangle硬真值定谳(DHH): char(int,in"
+   "sig_note": "ev_0605 A级: 原 callee ret4(仅1栈参)+5调用点(call 0x459fa0..)各仅push1栈参+decomp pData使用0 => 仅保留 int thisa 一栈参; 旧mangle两参结论作废 (2026-12-26)"
   },
   "0x0045a0a0": {
    "name": "ShowSlotPage2",
@@ -3930,16 +3924,12 @@
      {
       "type": "int",
       "name": "thisa"
-     },
-     {
-      "type": "unsigned __int8",
-      "name": "pData"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(ShowSlotPage2): int(char,int,int); 原注解2026-11-18 mangle硬真值定谳(DHH): char(int,in"
+   "sig_note": "ev_0605 A级: 原 callee ret4(仅1栈参)+5调用点(call 0x459fa0..)各仅push1栈参+decomp pData使用0 => 仅保留 int thisa 一栈参; 旧mangle两参结论作废 (2026-12-26)"
   },
   "0x0045a120": {
    "name": "ShowSlotPage3",
@@ -3954,16 +3944,12 @@
      {
       "type": "int",
       "name": "thisa"
-     },
-     {
-      "type": "unsigned __int8",
-      "name": "pData"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(ShowSlotPage3): int(char,int,int); 原注解2026-11-18 mangle硬真值定谳(DHH): char(int,in"
+   "sig_note": "ev_0605 A级: 原 callee ret4(仅1栈参)+5调用点(call 0x459fa0..)各仅push1栈参+decomp pData使用0 => 仅保留 int thisa 一栈参; 旧mangle两参结论作废 (2026-12-26)"
   },
   "0x0045a1a0": {
    "name": "ShowSlotPage4",
@@ -3978,16 +3964,12 @@
      {
       "type": "int",
       "name": "thisa"
-     },
-     {
-      "type": "unsigned __int8",
-      "name": "pData"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(ShowSlotPage4): int(char,int,int); 原注解2026-11-18 mangle硬真值定谳(DHH): char(int,in"
+   "sig_note": "ev_0605 A级: 原 callee ret4(仅1栈参)+5调用点(call 0x459fa0..)各仅push1栈参+decomp pData使用0 => 仅保留 int thisa 一栈参; 旧mangle两参结论作废 (2026-12-26)"
   },
   "0x004feef0": {
    "name": "ProcessStageTask",
