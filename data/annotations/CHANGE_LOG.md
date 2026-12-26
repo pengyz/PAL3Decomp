@@ -7079,3 +7079,11 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - 同批 CEffectSystem::Activate 0x004c5db0 改 bool 后仍 partial n_diff4；复核指出条目 adjudication=rejected（2026-11-03 multiclaim 判归 CEffect，CEffect 成员 m_bActive@0xc/m_bVisible@0xd/m_nQ2PIndex@0x3a020 命中，CEffectSystem size360 不可能），apply/export 跳过 rejected 而 codegen 仍在用，属 split-brain；按复核撤回 Activate，留 CEffect/CEffectSystem 归属批次。
 - worktree `/tmp/pal3_wt_rolecam` branch int-bool-2 commit `8d0a950d8`；主库 cherry-pick `6c4a89c0c`；worktree loop `/tmp/wt_intbool_loop.log` L1 1408→1409、S2 247/247、errors0、link0；主库权威 loop `/home/peng/workspace/intbool_main_loop.log` EXIT0 同读数；review-intbool PASS。
 - `[metric]` L1 41615/reloc12159(29.2%)/hidden8674(20.8%)；站点43661 ok10026 mismatch0 unresolved33635；目标 ok638 mismatch37 unresolved55 unaligned40622。readability 既有 FAIL（scope/漂移，未改基线）；completeness PASS。**ev_0621 A/resolved**。
+
+
+## 2026-12-27 CEffect/CEffectSimple/CEffectSystem 归属拆分（ev_0622，L1 1409→1412；S2 247→248）
+
+- CEffectSystem.json（360B 临时保留旧 +4 布局，PDB 344 另案）移出 CEffect vtable 0x56f824/CEffectSimple vtable 0x56f844 及 13 个方法；CEffect 增 vtable 0x56f824 8 槽、ctor 0x4c5d00/dtor 0x4c5d50+0x4c5d70/Reset/Init/Destroy/HandleViewMove/Update/Render/FillQuadByPartical/LoadTexture 0x4c61a0/CreateOnePartical 0x4c5fa0/DestroyOnePartical 0x4c60e0；CEffectSimple base CEffect@0、size 245800、vtable 0x56f844、ctor 0x4c6240/dtor 0x4c6280+0x4c6260/CreateOne 0x4c6290；删 CEffect known_members 0x0/0x4 伪字段（m_eKind 起 +0x8）。
+- emit_headers 修复：含 8B 对齐成员的 vptr 类首成员 +8（`_type_has_8byte_alignment`，CEffect 为唯一命中）；globals 0x5de8dc 增 `aEffectCombat100Z01Tga` char[30]（PE .data 29B+0）。
+- 复核 review-ceffsplit 首轮 FAIL（A1/A3）→修复后 PASS（A2 剩余 20 个 CEffectSystem 方法错名/非本类债另案）；IsCmdReady 0x4db6c0 唯一真实 L1 丢失（setge→setae，类型视图变化），净 +3 接受并记录。
+- worktree `/tmp/pal3_wt_rolecam` branch ceff-split commit `0f394dec2`；主库 cherry-pick `9e62122e1`；worktree loop5 `/tmp/wt_ceffsplit_loop5.log` & 主库 `/home/peng/workspace/ceffsplit_main_loop2.log` EXIT0：S2 248/248、errors0、L1 1412（+3）、matched 4409/4731、link0；`[metric]` L1 41795/reloc12203(29.2%)/hidden8706(20.8%)；站点43666 ok10034 mismatch0 unresolved33632；目标 ok640 mismatch37 unresolved56 unaligned40616。readability 既有 advisory FAIL（scope/漂移，未改基线）；completeness PASS。**ev_0622 A/resolved**。

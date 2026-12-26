@@ -10814,5 +10814,24 @@
       "verdict": "resolved",
       "note": "主库 intbool_main_loop.log EXIT0: S2 247/247 errors0 L1 1408->1409 (+1 InitEffClass match_L1); Activate 仍 partial n_diff4（尾部 b0 01 已对，余 inc eax/add ecx,4 顺序）并因 rejected/CEffect 归属问题按复核撤回；无 L1 丢失；matched 4406/4727 link0"
     }
+  },
+  {
+    "id": "ev_0622",
+    "subject": "CEffect/CEffectSimple/CEffectSystem ownership split",
+    "claim": "CEffect vtable 0x56f824 (8 slots) + CEffectSimple vtable 0x56f844/base CEffect + ctor 0x4c6240/dtor 0x4c6260/0x4c6280; CEffectSystem layout 344B no vtable, manager methods stay; raw 0x4c5d00 ctor/0x4c5d50+0x4c5d70 dtor/0x4c5d80..0x4c6030 CEffect methods/0x4c61a0 LoadTexture moved; PDB class sizes/fields/vtable; ev0622",
+    "evidence_refs": [
+      "/tmp/pal3_wt_rolecam/data/annotations/structs/CEffect.json",
+      "/tmp/pal3_wt_rolecam/data/annotations/structs/CEffectSimple.json",
+      "/tmp/pal3_wt_rolecam/data/annotations/structs/CEffectSystem.json",
+      "original/PAL3.exe:0x4c5d00,0x4c5d50,0x4c5d70,0x4c6240,0x4c6260,0x4c6280"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-27",
+    "resolved": {
+      "date": "2026-12-27",
+      "verdict": "resolved",
+      "note": "CEff split final: worktree 0f394dec2 / main 9e62122e1; worktree loop5 /tmp/wt_ceffsplit_loop5.log and main authoritative loop /home/peng/workspace/ceffsplit_main_loop2.log EXIT0; S2 248/248 (CEffectSimple.cpp new TU), errors 0, L1 1412 (main 1409 -> net +3; gained CEffect::Destroy/Render + CEffectSimple ctor/scalar dtor, 4 CEffect methods restored via +8 alignment fix; known loss CCBSystem::IsCmdReady 0x4db6c0 by signedness due CEffectSimple type view, documented. A1 3 methods moved: CEffectSimple::CreateOne 0x4c6290, CEffect::CreateOnePartical 0x4c5fa0, CEffect::DestroyOnePartical 0x4c60e0. A2 debt: CEffectSystem 20 methods still misnamed/non-owned and layout temporarily kept 360/+4 (PDB 344 deferred); do not claim PDB alignment. Review review-ceffsplit PASS after A1/A3 fixes (A2 debt non-blocking); IsCmdReady net +3 accepted/documented."
+    }
   }
 ]
