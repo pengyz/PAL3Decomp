@@ -10774,5 +10774,45 @@
       "verdict": "resolved",
       "note": "主库权威 loop /home/peng/workspace/void_return_main_loop.log EXIT0: S2 247/247, errors0, L1 1406->1408 (+2: CCBStage::Stage::Procced, CCBUI::ShowAIWindow), matched 4406/4727, link0; 19 methods raw AL 0/1 evidence from review-voidreturn PASS; worktree commit b69b60917, main cherry-pick e12b35343; other 17 partial but semantically corrected"
     }
+  },
+  {
+    "id": "ev_0620",
+    "subject": "void-return two int candidates 2026-12-26 (ScreenEffectRingNode::Create, PalScriptMgr::ClearAllScript)",
+    "claim": "ScreenEffectRingNode::Create 0x004bf1c0 and PalScriptMgr::ClearAllScript 0x004324b0 raw bytecode returns eax=1 via mov eax,1 (not void); change annotation return void to int",
+    "evidence_refs": [
+      "original/PAL3.exe:0x004bf1c0",
+      "original/PAL3.exe:0x004324b0",
+      "data/annotations/structs/ScreenEffectRingNode.json",
+      "data/annotations/structs/PalScriptMgr.json",
+      "/tmp/wt_return_int2_loop.log"
+    ],
+    "authority": "A",
+    "status": "contradicted",
+    "created": "2026-12-26",
+    "resolved": {
+      "date": "2026-12-26",
+      "verdict": "contradicted",
+      "note": "return-int-2 loop2 L1 1408 无增益：ScreenEffectRingNode::Create return int 后仅剩虚调用槽号差异（0x0c→0x2c，生成头把 Destroy/Create 当新虚函数）；PalScriptMgr::ClearAllScript int 后 n_diff58；不合并，分支待回退"
+    }
+  },
+  {
+    "id": "ev_0621",
+    "subject": "CEffMgr::InitEffClass / CEffectSystem::Activate return bool",
+    "claim": "两函数原始尾部 b0 01 证明 bool 返回（0x4cded0 size245 tail b0015ec3；0x4c5db0 size41 tail b001c3）；旧注解 int+unverified 生成 b8 01；改 bool 预期各 +1 L1",
+    "evidence_refs": [
+      "original/PAL3.exe:0x4cded0",
+      "original/PAL3.exe:0x4c5db0",
+      "data/annotations/structs/CEffMgr.json:0x004cded0",
+      "data/annotations/structs/CEffectSystem.json:0x004c5db0",
+      "data/status/s4_diff_detail.json:CEffMgr.cpp/CEffectSystem.cpp"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-26",
+    "resolved": {
+      "date": "2026-12-27",
+      "verdict": "resolved",
+      "note": "主库 intbool_main_loop.log EXIT0: S2 247/247 errors0 L1 1408->1409 (+1 InitEffClass match_L1); Activate 仍 partial n_diff4（尾部 b0 01 已对，余 inc eax/add ecx,4 顺序）并因 rejected/CEffect 归属问题按复核撤回；无 L1 丢失；matched 4406/4727 link0"
+    }
   }
 ]

@@ -7072,3 +7072,10 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - worktree `/tmp/pal3_wt_rolecam` branch `void-return-1` commit `b69b60917`；主库 cherry-pick `e12b35343`；review-voidreturn PASS（19/19 证据、无 vtable 槽、32 call 站点无 EAX 使用）。
 - worktree loop `/tmp/wt_voidreturn_loop.log`：S2 247/247、errors0、L1 1406→1408（+2：CCBStage::Procced、CCBUI::ShowAIWindow）、matched 4406/4727、link0；新增 L1 2、丢失 0、新增未匹配 0；其余 17 条仍 partial 但调用方语义修正。主库权威 loop `/home/peng/workspace/void_return_main_loop.log` EXIT0 同读数。
 - readability 既有 advisory FAIL（scope/漂移，本批与 main 一致未改基线）；completeness advisory PASS。证据 ev_0619 A/resolved。
+
+## 2026-12-27 CEffMgr::InitEffClass return bool（ev_0621，L1 1408→1409）
+
+- `CEffMgr::InitEffClass` 0x004cded0 原始尾 `b0 01 5e c3`（size245），旧 return=int/unverified；改 bool、evidence A、name_note 后 match_L1；唯一 caller 0x4cdac0 忽略返回值。
+- 同批 CEffectSystem::Activate 0x004c5db0 改 bool 后仍 partial n_diff4；复核指出条目 adjudication=rejected（2026-11-03 multiclaim 判归 CEffect，CEffect 成员 m_bActive@0xc/m_bVisible@0xd/m_nQ2PIndex@0x3a020 命中，CEffectSystem size360 不可能），apply/export 跳过 rejected 而 codegen 仍在用，属 split-brain；按复核撤回 Activate，留 CEffect/CEffectSystem 归属批次。
+- worktree `/tmp/pal3_wt_rolecam` branch int-bool-2 commit `8d0a950d8`；主库 cherry-pick `6c4a89c0c`；worktree loop `/tmp/wt_intbool_loop.log` L1 1408→1409、S2 247/247、errors0、link0；主库权威 loop `/home/peng/workspace/intbool_main_loop.log` EXIT0 同读数；review-intbool PASS。
+- `[metric]` L1 41615/reloc12159(29.2%)/hidden8674(20.8%)；站点43661 ok10026 mismatch0 unresolved33635；目标 ok638 mismatch37 unresolved55 unaligned40622。readability 既有 FAIL（scope/漂移，未改基线）；completeness PASS。**ev_0621 A/resolved**。
