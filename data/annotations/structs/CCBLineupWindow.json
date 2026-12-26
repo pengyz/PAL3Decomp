@@ -82,6 +82,29 @@
    },
    "type": "exclude"
   },
+  "0x0051b5d0": {
+   "evidence_level": "A",
+   "flags": [
+    "override"
+   ],
+   "flags_evidence": "基槽 0x00445e70 (UIWnd::ShowClipped) 签名 void __thiscall(int); raw 0x51b5d0 67B ret4; 体末尾调 UIWnd::ShowClipped(this,a2) (2026-12-26 子代理对抗复核实证)",
+   "name": "ShowClipped",
+   "name_note": "2026-12-26 归属纠正: 原 CCBControlWindow::CreateWithTextures 伪归属; 0x51b5d0 为 CCBLineupWindow vtable 0x570538 slot0 (ctor 0x51b110 写 0x570538); raw 67B ret4, 体只读 a2 并调 0x445e70 UIWnd::ShowClipped; 操作 this+0x4c..0x5c 按钮字段与 +0x7c; ev0615",
+   "override_of": "0x00445e70",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nVal"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "sig_note": "2026-12-26 A 级: raw 0x51b5d0 67B ret4; 体调 UIWnd::ShowClipped(this,a2) 后对 this+0x4c..0x5c 的 5 个对象指针按其 vtable slot0 以 0/1 虚调（非字段清零），并读 +0x7c（超过当前 binary_size=0x7c，结构缺口另案）; 原 CreateWithTextures/gbVFileSystem* 与 dtor 标注均误; ev0615/反对复核"
+  },
   "0x0051b4b0": {
    "evidence_level": "chain_unified",
    "flags": [
@@ -406,11 +429,8 @@
    "slots": [
     {
      "addr": "0x0051b5d0",
-     "flags": [
-      "dtor"
-     ],
-     "name": "~CCBLineupWindow",
-     "name_note": "flags移槽 2026-11-18 T1: 条目退役(N17唯一所有者), dtor身份=槽位契约本身(虚表槽dtor位=MSVC律)"
+     "name": "ShowClipped",
+     "name_note": "2026-12-26 归属纠正: vtable 0x570538 slot0=0x51b5d0 原误记 ~CCBLineupWindow(dtor); 实为 UIWnd::ShowClipped(0x445e70) 覆盖; raw 67B ret4; 体调 UIWnd::ShowClipped(this,a2) 并操作 this+0x4c..0x5c/0x7c (ev0615)"
     },
     {
      "addr": "0x0043ddf0",

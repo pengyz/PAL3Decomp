@@ -314,9 +314,6 @@
     {
      "addr": "0x004af760",
      "name": "UpdateFrame"
-    },
-    {
-     "addr": "0x00411b80"
     }
    ],
    "source": "X族定案二段20261120: Role 主表 (0x411CA0 写表/0x411BB0 写表直证; 原 GameObject/Object 登记转移)"
@@ -327,19 +324,6 @@
    "slots": [
     {
      "addr": "0x00411bd0"
-    },
-    {
-     "addr": "0x00411bb0"
-    },
-    {
-     "addr": "0x0055434f"
-    },
-    {
-     "addr": "0x004af760",
-     "name": "UpdateFrame"
-    },
-    {
-     "addr": "0x00411b80"
     }
    ],
    "source": "X族定案二段20261120: Role Object基表 (0x411CA0 写表/0x411BB0 写表直证; 原 GameObject/Object 登记转移)"
@@ -663,10 +647,16 @@
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
-    "params": [],
+    "params": [
+     {
+      "type": "void *",
+      "name": null
+     }
+    ],
     "varargs": false,
     "pending": false
-   }
+   },
+   "sig_note": "ev0616: 0x4af760 raw c2 04 00 (ret4), 0x4a6832 push pointer arg/call; PalScriptWaitObj 同址条目为 void(void*); 原 0 参为旧漏参，现对齐基类签名"
   }
  },
  "base_size": 96,

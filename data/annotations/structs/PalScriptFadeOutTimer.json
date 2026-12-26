@@ -15,6 +15,15 @@
   }
  },
  "methods": {
+  "0x00434d50": {
+   "name": "~PalScriptFadeOutTimer",
+   "source": "A: 0x434d50 7B `56 8b f1 e8 ... 8b 44 24 08 a8 01 74 07 56 e8 ... 8b c6 5e c3` (this,char -> void*), shared scalar deleting dtor with PalScriptBlendTimer; vtable 0x56abec slot0 invokes it. ev0616",
+   "evidence_level": "A",
+   "role": "scalar_deleting_dtor",
+   "flags": ["dtor", "deleting"],
+   "sig_model": {"return": "void *", "cc": "thiscall", "params": [{"type": "char", "name": null}], "varargs": false, "pending": false},
+   "name_note": "shared scalar deleting dtor 0x434d50"
+  },
   "0x00438540": {
    "name": "UpdateFadeOut",
    "source": "[caller 三证法 2026-10-16 analyzer 再创作命名] 三证法命名：调用者面:xref 表内 data +ctor 写点 Op_CombatNotGameOve+44；方法语义面:UpdateFadeOut(float)=累加器 | 三证法补面 2026-10-17（verifier·被调用者+交互模式机械取）：被调面[被调=SetBlendMode+UpdateFadeOut 域 | store×2] 交互面[淡出混合更新] 判定 ✅名实相符（UpdateFadeOut） | multiclaim 裁决 2026-11-03: 败于 PalScript（成员实访独占 uniq=3）",
@@ -55,14 +64,6 @@
     {
      "addr": "0x00438540",
      "name": "UpdateFadeOut"
-    },
-    {
-     "addr": "0x00434d50",
-     "name": "~PalScriptFadeOutTimer",
-     "flags": [
-      "dtor"
-     ],
-     "name_note": "flags移槽 2026-11-18 T1: 条目退役(N17唯一所有者), dtor身份=槽位契约本身(虚表槽dtor位=MSVC律)"
     }
    ],
    "source": "[caller 三证法 2026-10-16 analyzer 再创作命名] 认领+再创作命名（功能驱动，字节等价唯一判据）A 级三证：调用者面:xref 表内 data +ctor 写点 Op_CombatNotGameOve+44；方法语义面:UpdateFadeOut(float)=累加器 +flag(this+0x10)==0 判；交互模式面:淡出过渡等待"

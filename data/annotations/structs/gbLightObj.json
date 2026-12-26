@@ -309,17 +309,6 @@
      "addr": "0x0042c8d0",
      "name": "gbLightObj_dtorAdjustorThunk",
      "source": "#393 0x42C8D0=~gbLightObj +8 adjustor thunk（sub ecx,8; jmp 0x423860），原槽名 GetCGEntry 为误名；不是独立虚方法体"
-    },
-    {
-     "addr": "0x00423860",
-     "name": "~gbLightObj"
-    },
-    {
-     "addr": "0x0042bee0",
-     "name": "IsIdle"
-    },
-    {
-     "addr": "0x004af760"
     }
    ],
    "source": "[97 族 ctor 注册解锁批 2026-10-16 analyzer] 认领 A 级：ctor 0x423880+31 双写（与 0x56AB34 相邻 6B=MI 对）+BINK::Reset+289/295；槽 gbLightObj 族名；ctor 注册名账（ScriptVM::ProcessFrame 误名）待正名"

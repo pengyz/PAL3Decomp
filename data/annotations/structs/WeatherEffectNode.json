@@ -132,50 +132,6 @@
     {
      "addr": "0x00542072",
      "name": "EnableShadow"
-    },
-    {
-     "addr": "0x00405310",
-     "name": "_scalar_dtor_light"
-    },
-    {
-     "addr": "0x005420ba",
-     "name": "GetType"
-    },
-    {
-     "addr": "0x005420b4",
-     "name": "GetBoundSphere_5420b4"
-    },
-    {
-     "addr": "0x005420ae",
-     "name": "GetEffectOnPoint"
-    },
-    {
-     "addr": "0x005420a8",
-     "name": "Compute"
-    },
-    {
-     "addr": "0x00405580",
-     "name": "_scalar_dtor_weather"
-    },
-    {
-     "addr": "0x005420d2",
-     "name": "RainUpdate"
-    },
-    {
-     "addr": "0x005420cc",
-     "name": "Draw"
-    },
-    {
-     "addr": "0x00405560",
-     "name": "_scalar_dtor_rain"
-    },
-    {
-     "addr": "0x005420c6",
-     "name": "Update_5420c6"
-    },
-    {
-     "addr": "0x005420c0",
-     "name": "SnowDraw"
     }
    ],
    "source": "[vtable IMPOSSIBLE 族 2026-10-17 analyzer 证据账目制] 认领五面卡：①调用者面=xref 仅表内 slot（虚派发）+ctor 写点深偏移（sub_404800/PAL3::InitGFX 组装域）②被调用者面=thunk 族 IDA 名 **gbGeomNode::Render/AttachSelf/Update/GetBoundSphere/EnableShadow + gbLightObj::GetType/GetEffectOnPoint + gbRain::Update + gbSnow::Draw**（导入转发）③成员访问面=删际析构形（基 dtor 导入链，无自有成员访问观测）④类归属面=MI 界面族四视图嵌套尾并合链 ⑤交互模式面=大 init 域构造 ⇒ **天气效果节点**（雨/雪+光照+几何节点）；evidence=[xrefs_to 4 删际,decompile 0x542072-0x5420D2 thunk×8,槽行尾并合核验] confidence=82；21 槽全类 MI 视图（gbGeomNode+gbLightObj+gbRain/gbSnow 界面拼合）"
@@ -203,30 +159,6 @@
     {
      "addr": "0x005420a8",
      "name": "Compute"
-    },
-    {
-     "addr": "0x00405580",
-     "name": "_scalar_dtor_weather"
-    },
-    {
-     "addr": "0x005420d2",
-     "name": "RainUpdate"
-    },
-    {
-     "addr": "0x005420cc",
-     "name": "Draw"
-    },
-    {
-     "addr": "0x00405560",
-     "name": "_scalar_dtor_rain"
-    },
-    {
-     "addr": "0x005420c6",
-     "name": "Update_5420c6"
-    },
-    {
-     "addr": "0x005420c0",
-     "name": "SnowDraw"
     }
    ],
    "source": "[vtable IMPOSSIBLE 族 2026-10-17 analyzer 证据账目制] 认领五面卡：①调用者面=xref 仅表内 slot（虚派发）+ctor 写点深偏移（sub_404800/PAL3::InitGFX 组装域）②被调用者面=thunk 族 IDA 名 **gbGeomNode::Render/AttachSelf/Update/GetBoundSphere/EnableShadow + gbLightObj::GetType/GetEffectOnPoint + gbRain::Update + gbSnow::Draw**（导入转发）③成员访问面=删际析构形（基 dtor 导入链，无自有成员访问观测）④类归属面=MI 界面族四视图嵌套尾并合链 ⑤交互模式面=大 init 域构造 ⇒ **天气效果节点**（雨/雪+光照+几何节点）；evidence=[xrefs_to 4 删际,decompile 0x542072-0x5420D2 thunk×8,槽行尾并合核验] confidence=82；11 槽尾视图==slots[10..20] 精确尾并合"
@@ -246,18 +178,6 @@
     {
      "addr": "0x005420cc",
      "name": "Draw"
-    },
-    {
-     "addr": "0x00405560",
-     "name": "_scalar_dtor_rain"
-    },
-    {
-     "addr": "0x005420c6",
-     "name": "Update_5420c6"
-    },
-    {
-     "addr": "0x005420c0",
-     "name": "SnowDraw"
     }
    ],
    "source": "[vtable IMPOSSIBLE 族 2026-10-17 analyzer 证据账目制] 认领五面卡：①调用者面=xref 仅表内 slot（虚派发）+ctor 写点深偏移（sub_404800/PAL3::InitGFX 组装域）②被调用者面=thunk 族 IDA 名 **gbGeomNode::Render/AttachSelf/Update/GetBoundSphere/EnableShadow + gbLightObj::GetType/GetEffectOnPoint + gbRain::Update + gbSnow::Draw**（导入转发）③成员访问面=删际析构形（基 dtor 导入链，无自有成员访问观测）④类归属面=MI 界面族四视图嵌套尾并合链 ⑤交互模式面=大 init 域构造 ⇒ **天气效果节点**（雨/雪+光照+几何节点）；evidence=[xrefs_to 4 删际,decompile 0x542072-0x5420D2 thunk×8,槽行尾并合核验] confidence=82；6 槽尾视图==slots[15..20]"
