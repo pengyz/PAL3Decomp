@@ -7044,3 +7044,10 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 
 - `CCBStage.json` 0x00459f80 `IsStateFlagSet` 增 `flags:["noinline"]`（原 5 ShowSlotPage 调用者首次 PROLOGUE 后直接 `call 0x459f80`；生成曾内联）；5 个 ShowSlotPage0-4 0x459fa0/0x45a020/0x45a0a0/0x45a120/0x45a1a0 删未使用 `pData`（原 ret4/5 调用点去 only push 1/未使用），sig_note 更新；ev_0604/ev_0605 A/resolved。
 - 验证：loop2 `/tmp/wt_isstate_loop2.log` EXIT0：S2 247/247、errors0、L1 1405（无增益、无丢失）、link0；ShowSlotPage n_diff 84→67、ret 8→4、UIGameFrm::_init n_diff 814→798；分支 `isstate-noinline` commit `53929bf06`，主库 cherry-pick `bb32e2ca9`；独立复核 `review-isstate-noinline` PASS。主库权威 loop `/home/peng/workspace/isstate_main_loop.log` EXIT0：S2 247/247、errors0、L1 1405、link0；剩余条件块布局反向差异另立批次。
+
+## 2026-12-26 Role::GetGfxManager / CCBRoleState 参数 ABI 与 0x4efe90 归属（ev_0606–ev_0611 A/resolved；L1 1405→1406）
+
+- Role 0x41b6a0 `GetGfxManager`: `void thiscall(int nVal1)`（raw ret4/无 EAX 定义，ev0606/0608）；CCBRoleState 0x4fa8b0 `Revive` 删 roleIdx（raw c3，ev0607）；0x4f3b90 `GetRoleMP` 加 `int *pPrimaryValue,int *pSecondaryValue`（raw ret0xc，ev0609）。
+- GetRoleMP 签名恢复使 GetRoleMPValue/CalcHealAmount 体完整，暴露未注解 `sub_4EFE90` 调用；补 `CCBRoleState::IsRolePairCompatible_4efe90` 方法（0x4efe90，raw 276B/ret8，体读 this->m_Role/调 GetRoleHP；ev0611；与 0x4efd70 同族保址消歧）。
+- worktree `/tmp/pal3_wt_rolecam` branch param-abi commit `0f6c16fd1`；主库 cherry-pick `37a7cf3f4`；独立复核 review-param-abi PASS；主库权威 loop `/home/peng/workspace/param_abi_main_loop.log` EXIT0 S2 247/247、errors0、L1 1406（+1，Role::GetGfxManager）、link0；无 L1 丢失；新增未匹配 0x4efe90 partial 5.1。
+- 未合并实验：`/tmp/pal3_wt_param2` branch hpmp-params 的 GetMaxHP/MP/CalcAttackPower/CalcDefensePower 签名修正（ev0610/ev0612）loop2 L1 1405 无收益，保留分支待后续 abs32/codegen 批次。

@@ -10521,9 +10521,13 @@
       "data/annotations/structs/gbLightObj.json:0x0042c6e0"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-26",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-26",
+      "verdict": "resolved",
+      "note": "2026-12-26 main loop /home/peng/workspace/param_abi_main_loop.log EXIT0: S2 247/247, errors0, L1 1406 (+1: Role::GetGfxManager 0x41b6a0), link0; worktree branch param-abi 0f6c16fd1; main cherry-pick 37a7cf3f4; independent review-param-abi PASS."
+    }
   },
   {
     "id": "ev_0607",
@@ -10534,8 +10538,103 @@
       "data/annotations/structs/CCBRoleState.json:0x004fa8b0"
     ],
     "authority": "A",
-    "status": "open",
+    "status": "resolved",
     "created": "2026-12-26",
-    "resolved": null
+    "resolved": {
+      "date": "2026-12-26",
+      "verdict": "resolved",
+      "note": "2026-12-26 main loop /home/peng/workspace/param_abi_main_loop.log EXIT0: S2 247/247, errors0, L1 1406 (+1: Role::GetGfxManager 0x41b6a0), link0; worktree branch param-abi 0f6c16fd1; main cherry-pick 37a7cf3f4; independent review-param-abi PASS."
+    }
+  },
+  {
+    "id": "ev_0608",
+    "subject": "Role::GetGfxManager return type",
+    "claim": "Role::GetGfxManager 0x0041b6a0 returns void: raw ends call 0x412400 + ret 4 with no EAX load; RoleSystem::RenderRole is void; no caller uses return",
+    "evidence_refs": [
+      "original/PAL3.exe:0x0041b6a0",
+      "data/annotations/structs/RoleSystem.json:0x00412400",
+      "data/annotations/structs/Role.json:0x0041b6a0"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-26",
+    "resolved": {
+      "date": "2026-12-26",
+      "verdict": "resolved",
+      "note": "2026-12-26 main loop /home/peng/workspace/param_abi_main_loop.log EXIT0: S2 247/247, errors0, L1 1406 (+1: Role::GetGfxManager 0x41b6a0), link0; worktree branch param-abi 0f6c16fd1; main cherry-pick 37a7cf3f4; independent review-param-abi PASS."
+    }
+  },
+  {
+    "id": "ev_0609",
+    "subject": "CCBRoleState::GetRoleMP params",
+    "claim": "CCBRoleState::GetRoleMP 0x004f3b90 takes 3 stack params (ret 0xc): roleIdx, int *pPrimaryValue, int *pSecondaryValue; body reads [esp+4]/[esp+8]/[esp+c] and writes *arg2/*arg3",
+    "evidence_refs": [
+      "original/PAL3.exe:0x004f3b90",
+      "data/annotations/structs/CCBRoleState.json:0x004f3b90"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-26",
+    "resolved": {
+      "date": "2026-12-26",
+      "verdict": "resolved",
+      "note": "2026-12-26 main loop /home/peng/workspace/param_abi_main_loop.log EXIT0: S2 247/247, errors0, L1 1406 (+1: Role::GetGfxManager 0x41b6a0), link0; worktree branch param-abi 0f6c16fd1; main cherry-pick 37a7cf3f4; independent review-param-abi PASS."
+    }
+  },
+  {
+    "id": "ev_0610",
+    "subject": "CCBRoleState::GetMaxHP/GetMaxMP params",
+    "claim": "CCBRoleState::GetMaxHP 0x004f3380 and GetMaxMP 0x004f33d0 are thiscall with 3 int stack params (raw ret 0xc): roleIdx,[ebp+8] value passed to CalcDefensePower,[ebp+0xc] value compared with abs(GetRole(...)) target; old 2-param mangle annotations were wrong",
+    "evidence_refs": [
+      "data/annotations/structs/CCBRoleState.json:0x004f3380",
+      "data/annotations/structs/CCBRoleState.json:0x004f33d0",
+      "original/PAL3.exe:0x004f3380",
+      "original/PAL3.exe:0x004f33d0"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-26",
+    "resolved": {
+      "date": "2026-12-26",
+      "verdict": "resolved",
+      "note": "Binary evidence verified (GetMaxHP/MP 3 int stack params, ret0c). Worktree /tmp/pal3_wt_param2 loop2 /tmp/wt_param2_loop2.log: S2 247/247 errors0 L1 1405 (no L1 gain; GetMaxHP/MP length restored to 80B but n_diff69 due abs/register shape); param2 branch hpmp-params unmerged, retained for future abs32/codegen batch."
+    }
+  },
+  {
+    "id": "ev_0611",
+    "subject": "CCBRoleState::IsRolePairCompatible_4efe90",
+    "claim": "0x004efe90 is a CCBRoleState thiscall method bool(roleIdx,nVal): body reads this->m_Role and calls GetRoleHP; raw 276B ret 8; exposed after restoring GetRoleMP 3-param signature (which restored GetRoleMPValue/CalcHealAmount bodies); old no annotation caused unresolved free symbol",
+    "evidence_refs": [
+      "data/annotations/structs/CCBRoleState.json:0x004efe90",
+      "asm/pal3/decomp/sub_4EFE90_004efe90.json",
+      "original/PAL3.exe:0x004efe90"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-26",
+    "resolved": {
+      "date": "2026-12-26",
+      "verdict": "resolved",
+      "note": "2026-12-26 main loop /home/peng/workspace/param_abi_main_loop.log EXIT0: S2 247/247, errors0, L1 1406 (+1: Role::GetGfxManager 0x41b6a0), link0; worktree branch param-abi 0f6c16fd1; main cherry-pick 37a7cf3f4; independent review-param-abi PASS."
+    }
+  },
+  {
+    "id": "ev_0612",
+    "subject": "CCBRoleState::CalcAttackPower/CalcDefensePower params",
+    "claim": "0x4f3020/0x4f31c0 take 3 stack params (roleIdx, nValue, bRefreshUI char), ret 0xc; decomp uses [ebp+0xc] nVal2 and [ebp+0x10] char v19/v20; callers GetMaxHP 0x4f33ae/0x4f33bf push 3 dwords; old 1-param annotation left arg2/arg3 as locals so GetMaxHP/MP bodies truncated",
+    "evidence_refs": [
+      "data/annotations/structs/CCBRoleState.json:0x004f3020",
+      "data/annotations/structs/CCBRoleState.json:0x004f31c0",
+      "asm/pal3/decomp/CCBRoleState_CalcDefensePowerint_004f31c0.json",
+      "original/PAL3.exe:0x004f31c0"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-26",
+    "resolved": {
+      "date": "2026-12-26",
+      "verdict": "resolved",
+      "note": "Binary evidence verified (CalcAttackPower/CalcDefensePower 3 stack params roleIdx,nValue,bRefreshUI char, ret0xc). Worktree param2 loop2: L1 1405 no gain; Calc functions still partial (n_diff 351/338). Branch hpmp-params unmerged."
+    }
   }
 ]
