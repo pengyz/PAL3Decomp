@@ -3413,24 +3413,7 @@
   },
   "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
  },
- "0x004c6290": {
-  "name": "Destroy",
-  "source_note": "[NEEDS_EVIDENCE 2026-10-21] retn=5 槽 ✓ 个数一致，但**类型零 opcode 实证**。xor %al,%al 形提示 FP 约定面 ⇒ 逐参 opcode 核（优先查 FP 参数）。暂标 needs_caller_evidence。 | [evidence:B 2026-10-21·降级] 原证据引用 IDA stack_frame 参数名/型 = **循环**（apply_annotations SetType 写 IDB 后 stack_frame 读回）。降 **B 级**。**待补 A 级**：调用点 push opcode / flds/fstps / 位型常量。",
-  "evidence_level": "B",
-  "source": " | [R94 修 2026-10-23·8 errors] 补签名（Destroy 同族） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "sig_model": {
-   "return": "int",
-   "cc": "thiscall",
-   "params": [
-    {
-     "type": "int",
-     "name": "nMode"
-    }
-   ],
-   "varargs": false,
-   "pending": false
-  }
- },
+
  "0x005414a0": {
   "name": "PAL3_LoadUICursor",
   "source": "[T2 2026-10-28·G 冤户] UICursor 装载（235B SEH+\"ui\\cursor\\jt.tga\"+OpenBaseFile，thiscall mov ebp,ecx；caller sub_404800）unskip | evidence: research_crt_boundary §普查 反汇编+调用面 | confidence: high | [修 P2] ABI 载体改 __fastcall（thiscall 禁自由形；ecx 传 this=T1 同法，防 cdecl 栈传 ABI 错） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",

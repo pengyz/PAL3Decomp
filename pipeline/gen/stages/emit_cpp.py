@@ -1273,7 +1273,7 @@ def generate_class_cpp(cls_name, methods):
             _hn = os.path.basename(_p)
             for _m2 in re.finditer(r'^[ \t]*(?:struct|class)\s+(?:GBAPI\s+)?(\w+)', _txt, re.M):
                 _GBENGINE_DEF_TYPES.setdefault(_m2.group(1), _hn)
-    _all_code_gi = '\n'.join(m['code'] for m in methods)
+    _all_code_gi = '\n'.join(code for _, code in transformed)
     _gb_inc = set()
     for _m2 in re.finditer(r'\b([A-Za-z_]\w+)\b', _all_code_gi):
         _h = _GBENGINE_DEF_TYPES.get(_m2.group(1))
@@ -1289,7 +1289,7 @@ def generate_class_cpp(cls_name, methods):
     # Include free_functions.h if any free function is called or referenced
     free_func_h = header_dir / "free_functions.h"
     if free_func_h.exists() and cls_name != 'free_functions':
-        all_code = '\n'.join(m['code'] for m in methods)
+        all_code = '\n'.join(code for _, code in transformed)
         if store.free_func_sigs:
             import re as _re_inc
             for fname in store.free_func_sigs:
