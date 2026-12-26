@@ -10717,5 +10717,43 @@
       "verdict": "resolved",
       "note": "13 annotated vtables truncated to next annotated vtable start; FadeOutTimer 3 slots retains methods 0x434d50 shared deleting dtor; Role 0x4af760 UpdateFrame params void* aligned with PalScriptWaitObj/ret4/0x4a682f; check RC0 only D advisory; main loop vtable_trunc_main_loop.log EXIT0 L1 1406 neutral; review PASS"
     }
+  },
+  {
+    "id": "ev_0617",
+    "subject": "CEffectSystem::Destroy 0x4c6290 ownership",
+    "claim": "0x004c6290 is CEffectSystem::Destroy thiscall 5 int stack args (not free __fastcall Destroy(int)); raw ret0x14, ecx this forwarded to AddEffectInstance 0x4c5fa0; functions.json duplicate owner entry generated wrong free function; remove free entry to let CEffectSystem method emit",
+    "evidence_refs": [
+      "original/PAL3.exe:0x004c6290",
+      "asm/pal3/decomp/Destroy_004c6290.json",
+      "data/annotations/structs/CEffectSystem.json:0x004c6290",
+      "data/annotations/functions.json:0x004c6290"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-26",
+    "resolved": {
+      "date": "2026-12-26",
+      "verdict": "resolved",
+      "note": "main loop /home/peng/workspace/destroy_main_loop.log EXIT0: S2 247/247, errors0, L1 1406, matched 4405->4406/4727, link0; CEffectSystem::Destroy emitted from CEffectSystem.cpp at 0x4c6290 (partial n_diff58, Phase2), free Destroy removed; e2e no L1 loss; adversarial review agent-3 PASS."
+    }
+  },
+  {
+    "id": "ev_0618",
+    "subject": "emit_cpp include detection must scan transformed code",
+    "claim": "generate_class_cpp include detection previously scanned untransformed m['code']; j_GetActorMgr() is transformed to GetActorMgr() after detection, so gbLightObj.cpp omitted free_functions.h and failed C2065; scan transformed code for both gbengine and free_functions includes",
+    "evidence_refs": [
+      "pipeline/gen/stages/emit_cpp.py:1276",
+      "pipeline/gen/stages/emit_cpp.py:1292",
+      "asm/pal3/decomp/gbLightObj_~gbLightObjvoid_00423880.json",
+      "/tmp/wt_destroy_loop.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-26",
+    "resolved": {
+      "date": "2026-12-26",
+      "verdict": "resolved",
+      "note": "main loop destroy_main_loop.log EXIT0 and worktree /tmp/wt_destroy_loop2.log: gbLightObj.cpp C2065 fixed; include scan on transformed code (emit_cpp.py:1276/1292; 1304 already transformed in base); S2 247/247 errors0 link0; review PASS."
+    }
   }
 ]
