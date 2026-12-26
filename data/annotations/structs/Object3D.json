@@ -279,10 +279,11 @@
   },
   "0x0047cf40": {
    "name": "Destroy",
+   "name_note": "2026-12-26 [ev_0619] raw epilogue AL=1 (mov al,1 / xor al,al); no EAX=1 int return; sig_model.return=bool, supersedes old void/PDB sig_note",
    "source": "pdb_ret",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "sig_model": {
-    "return": "void",
+    "return": "bool",
     "cc": "thiscall",
     "params": [],
     "varargs": false,
