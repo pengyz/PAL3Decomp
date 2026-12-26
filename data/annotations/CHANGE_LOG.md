@@ -7065,3 +7065,10 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - 删除后 loop1 暴露 `gbLightObj.cpp:58 C2065 'GetActorMgr'`：`emit_cpp.generate_class_cpp` include 检测扫描未变换 `m['code']`（decomp `j_GetActorMgr()`），transform 后才成 `GetActorMgr()`，漏 include free_functions.h；修复 `pipeline/gen/stages/emit_cpp.py:1276/1292` 改用 `transformed` 代码（1304 base 已 transformed）。
 - 验证：worktree `/tmp/pal3_wt_rolecam` branch destroy-owner commit `de5417698`；主库 cherry-pick `be981c035`；worktree loop2 `/tmp/wt_destroy_loop2.log` EXIT0：S2 247/247、errors0、L1 1406（与 base 同/无丢失）、matched 4405→4406/4727、link0；主库权威 loop `/home/peng/workspace/destroy_main_loop.log` EXIT0 同读数。独立复核 `agent-3` PASS（归属/签名/调用点证据充分；free 条目无 ABI 破坏；include 修复正确、建议补最小回归测试；无 L1 收益可合并为结构性修复）。
 - 可读性既有 advisory FAIL（scope/漂移，未改基线）；completeness PASS。**ev_0617/ev_0618 A/resolved**。
+
+## 2026-12-26 19 个 partial 方法 void→bool（ev_0619，L1 1406→1408）
+
+- 19 个方法的 `sig_model.return` 从 void 改 bool：raw epilogue 仅写 AL（`mov al,1` / `xor al,al`），无 EAX=1 int 返回；11 struct JSON 共 19 行，新增 name_note/evidence A。
+- worktree `/tmp/pal3_wt_rolecam` branch `void-return-1` commit `b69b60917`；主库 cherry-pick `e12b35343`；review-voidreturn PASS（19/19 证据、无 vtable 槽、32 call 站点无 EAX 使用）。
+- worktree loop `/tmp/wt_voidreturn_loop.log`：S2 247/247、errors0、L1 1406→1408（+2：CCBStage::Procced、CCBUI::ShowAIWindow）、matched 4406/4727、link0；新增 L1 2、丢失 0、新增未匹配 0；其余 17 条仍 partial 但调用方语义修正。主库权威 loop `/home/peng/workspace/void_return_main_loop.log` EXIT0 同读数。
+- readability 既有 advisory FAIL（scope/漂移，本批与 main 一致未改基线）；completeness advisory PASS。证据 ev_0619 A/resolved。

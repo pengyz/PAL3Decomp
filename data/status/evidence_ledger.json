@@ -10755,5 +10755,24 @@
       "verdict": "resolved",
       "note": "main loop destroy_main_loop.log EXIT0 and worktree /tmp/wt_destroy_loop2.log: gbLightObj.cpp C2065 fixed; include scan on transformed code (emit_cpp.py:1276/1292; 1304 already transformed in base); S2 247/247 errors0 link0; review PASS."
     }
+  },
+  {
+    "id": "ev_0619",
+    "subject": "void-return bool batch 2026-12-26 (19 methods)",
+    "claim": "19 partial methods annotated return=void have raw function epilogue mov al,1 (return 1) and decompiled body without return; restore sig_model.return=bool so Hex-Rays emits return 1 and generated code matches original; candidates listed in /tmp/void_return_candidates.txt, worktree /tmp/pal3_wt_rolecam branch void-return-1",
+    "evidence_refs": [
+      "/tmp/void_return_candidates.txt",
+      "data/status/s4_diff_detail.json",
+      "asm/pal3/decomp/CCBStage_Proccedint_004fc8b0.json",
+      "original/PAL3.exe:0x004fc8b0"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-26",
+    "resolved": {
+      "date": "2026-12-26",
+      "verdict": "resolved",
+      "note": "主库权威 loop /home/peng/workspace/void_return_main_loop.log EXIT0: S2 247/247, errors0, L1 1406->1408 (+2: CCBStage::Stage::Procced, CCBUI::ShowAIWindow), matched 4406/4727, link0; 19 methods raw AL 0/1 evidence from review-voidreturn PASS; worktree commit b69b60917, main cherry-pick e12b35343; other 17 partial but semantically corrected"
+    }
   }
 ]
