@@ -10636,5 +10636,23 @@
       "verdict": "resolved",
       "note": "Binary evidence verified (CalcAttackPower/CalcDefensePower 3 stack params roleIdx,nValue,bRefreshUI char, ret0xc). Worktree param2 loop2: L1 1405 no gain; Calc functions still partial (n_diff 351/338). Branch hpmp-params unmerged."
     }
+  },
+  {
+    "id": "ev_0613",
+    "subject": "abs32 helper abs() vs ternary experiment",
+    "claim": "Changing include/pal3/ida_defs.h abs32 from ternary to abs(x) makes VC6 emit cltd/xor/sub (matching many original sites); worktree /tmp/pal3_wt_rolecam branch abs32-impl loop /tmp/wt_abs32_loop.log: S2 247/247, errors0, L1 1406 (no gain); 21 funcs changed n_diff (15 improved, 6 worsened; net -89); not merged.",
+    "evidence_refs": [
+      "include/pal3/ida_defs.h:168",
+      "/tmp/vc6_abs/t2.cpp",
+      "/tmp/wt_abs32_loop.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-26",
+    "resolved": {
+      "date": "2026-12-26",
+      "verdict": "resolved",
+      "note": "Experiment recorded: worktree /tmp/pal3_wt_rolecam branch abs32-impl (base 157a214c4) changed include/pal3/ida_defs.h:168 abs32 to abs(x); loop /tmp/wt_abs32_loop.log S2 247/247 errors0 L1 1406 (no L1 gain); 21 funcs n_diff changed, 15 improved/6 worsened, net -89; reverted and not merged."
+    }
   }
 ]

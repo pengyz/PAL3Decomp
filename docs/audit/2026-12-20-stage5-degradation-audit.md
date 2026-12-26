@@ -926,3 +926,8 @@ retirement 后的第一次隔离 loop 暴露 S2 248/249：`UIScenePanel.cpp` 中
 - 独立复核：`review-param-abi` PASS（无阻断；按建议把 Role/CCBRoleState 相关 evidence_level 修 A、修正 4efe90 note 对 CalcHealAmount 的说明；Role::GetGfxManager 只有 vtable 引用 0x56a9a8、无直接 caller，void+ret4 依据成立）。
 - 可读性/完整度：`readability --check` 仍为既有 advisory FAIL（scope change 缺 `Misc/Comp_Donate.cpp`/`Scene/Camera.cpp`；placeholder_fields +25、hex_additions +240、ida_auto_globals +1266；本批未改基线）；`completeness --check` advisory PASS。证据 **ev_0606–ev_0611（A/resolved）**。
 - 未合并实验（记录）：`/tmp/pal3_wt_param2` branch `hpmp-params` 修 GetMaxHP/MP 3 int 栈参 + CalcAttackPower/CalcDefensePower 3 栈参（ev0610/ev0612），worktree loop2 `/tmp/wt_param2_loop2.log` S2 247/247、errors0、L1 1405（无 L1 收益；GetMaxHP/MP 编译长度恢复 80B，但 abs 形态 `cltd/xor/sub` vs 生成 `test/jge/neg` 与寄存器分配差异，n_diff 69；Calc* 仍 partial 351/338）。分支保留供后续 abs32/codegen 批次；证据 ev0610/ev0612 已按“事实验证+无 L1 收益”记录。
+
+## 128. 2026-12-26 abs32 helper 实验（未合并；ev_0613 A/resolved；L1 1406 中性）
+
+- 由 `CCBRoleState::GetMaxHP` 的 `abs` 形态差异定位：`include/pal3/ida_defs.h:168` 的 `abs32` 三元式（`x < 0 ? -x : x`）被 VC6 编成 `test/jge/neg`，原二进制很多处为 `cltd/xor/sub`（`abs(x)` intrinsics）。VC6 实验 `/tmp/vc6_abs/t2.cpp` 证实 `<stdlib.h> abs(x)` 生成原始形态。
+- 实验分支 `/tmp/pal3_wt_rolecam` `abs32-impl`（base 157a214c4）仅改该 helper，loop `/tmp/wt_abs32_loop.log`：S2 247/247、errors0、L1 1406（无增益），link0；21 个函数 n_diff 改变（15 改进、6 退化，net -89；退化者 CalcCombatDamage +14、ProcessItemEffect +6、CalcPhysicalDamage +5、ApplyDamage +3、AISelectSkillTarget +3、CEffCylinder::UpdateFrame +1）。无 L1 收益且存在全局形态回归，未合并并已回退。
