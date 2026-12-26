@@ -15612,6 +15612,13 @@
   "source": "binary A: PE .data 0x5dc228 字节直读 41B + xref 0x511f4a in CCBStageShadow ctor 0x511ee0; Logger::FormatException @0x53cef0",
   "type": "char[41]"
  },
+  "0x005de8dc": {
+  "evidence_level": "A",
+  "name": "aEffectCombat100Z01Tga",
+  "name_note": "PE .data 0x5DE8DC 字节直读 29 字符 + NUL：effect\\combat\\100\\z01\\z01.tga；ProcNormalAttack 0x512b6d 作为实参传给 0x4c61a0（CEffect::LoadTexture）",
+  "source": "binary A: PE .data 0x5de8dc 字符串 30B; xref 0x512b6d push 0x5de8dc",
+  "type": "char[30]"
+ },
  "0x005de8fc": {
   "evidence_level": "A",
   "name": "g_szCBSystemCppPath",

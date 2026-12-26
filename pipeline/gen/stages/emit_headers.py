@@ -1909,6 +1909,19 @@ _STL_MEMBER_SIZES = {
 }
 
 
+
+def _type_has_8byte_alignment(mtype):
+    """Return True when a member type forces 8-byte class alignment (VC6)."""
+    if isinstance(mtype, dict):
+        return False
+    t = normalize_ida_int_types(str(mtype)).strip()
+    if '*' in t:
+        return False
+    t = re.sub(r'\[[^\]]*\]', '', t)
+    toks = set(re.findall(r'[A-Za-z_]\w*', t))
+    return bool(toks & {'double', '__int64', 'int64'})
+
+
 def _estimate_member_size(mtype):
     """Estimate size of a member from its type string."""
     # 2026-12-19: ida_structs/内联 UDT 可能给出 `signed __int16` 等 IDA 拼写；
@@ -3346,6 +3359,20 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
             _vfptr_reserved = _will_inject_vptr or (
                 _vfptr_slot_marked(cls_name) and not template_expr)
             _skip_vptr_gap = False
+            # VC6 aligns the first data member after the implicit vptr to the
+            # class alignment.  For 8-byte-aligned classes (double/__int64)
+            # that is +8, not +4: don't emit a synthetic _gap_004[4] there
+            # (it would occupy +8 and push m_eKind/m_bActive/... to +12/+16;
+            # CEffect 0x3c028 layout evidence, ev-0622).
+            _has_implicit_vptr = _vfptr_reserved or bool(class_vtable_slots(cls_name)) or bool(ann_struct_fb.get('vtables'))
+            if _has_implicit_vptr and base_size == 0 and start_off == 4:
+                _positive_offs = [int(o) for o in ann_members if int(o) > 0]
+                _has_8align = any(
+                    _type_has_8byte_alignment(_dm.get('type'))
+                    for _gs in ann_members.values() for _dm in _gs
+                    if not str(_dm.get('name', '')).startswith(('_gap_', '_pad_')))
+                if _has_8align and _positive_offs and min(_positive_offs) >= 8:
+                    start_off = 8
             for off_str in sorted_offsets:
                 group = ann_members[off_str]
                 off = int(off_str)

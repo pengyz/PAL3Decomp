@@ -316,5 +316,14 @@
   "dtor_evidence": "0x41BFC0 deleting dtor: calls 0x41C090; 0x41C090 complete dtor writes vptr 0x56AA84 at 0x41C0C?; 0x41C090 source note records write 0x56AA84; vtable 0x56AA84 slot0=0x41BFC0.",
   "vtable_evidence": "0x41BE80 writes [esi]=0x56AA84; vtable 0x56AA84[0]=0x41BFC0; 0x41BF60 re-write; 0x41C090 reinit.",
   "verdict_by": "PE disassembly 0x41BE80/0x41BFC0/0x41C090 + PDB RoleCamera member offsets 0x17C+; ev_0578 pending"
+ },
+ "CEffectSimple": {
+  "bases": [
+   "CEffect"
+  ],
+  "date": "2026-12-27",
+  "ctor_evidence": "0x4c6240 CEffectSimple ctor calls 0x4c5d00 CEffect ctor; writes vptr 0x56f844 at this+0 and sets [this+8]=1; CEffectSimple size245800, CEffect size245800, same fields layout (base at offset0).",
+  "dtor_evidence": "0x4c6280 complete dtor tail-jumps 0x4c5d70 CEffect complete dtor; 0x4c6260 deleting dtor calls 0x4c6280; vtable 0x56f844 slots1-7 same as CEffect 0x56f824.",
+  "verdict_by": "binary: raw 0x4c6240/0x4c6280 + PDB CEffectSimple : CEffect; ev_0622"
  }
 }

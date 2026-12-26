@@ -59,3 +59,15 @@ def test_template_expr_blocks_both():
     inject, reserved = _gate('CTaskTpl_X', [], template_expr='CTaskTpl<int>')
     assert inject is False
     assert reserved is False
+
+
+def test_type_has_8byte_alignment_for_double_only():
+    """vptr-leading gap 跳过判定：只有 double/__int64 成员构成 8B 对齐类."""
+    import emit_headers as EH
+    assert EH._type_has_8byte_alignment("double") is True
+    assert EH._type_has_8byte_alignment("const double") is True
+    assert EH._type_has_8byte_alignment("__int64") is True
+    assert EH._type_has_8byte_alignment("double *") is False
+    assert EH._type_has_8byte_alignment("double[3]") is True
+    assert EH._type_has_8byte_alignment("int") is False
+    assert EH._type_has_8byte_alignment("char[8]") is False

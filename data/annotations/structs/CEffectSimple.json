@@ -1,17 +1,156 @@
 {
  "name": "CEffectSimple",
- "known_members": {
-  "0x0": {
-   "name": "_tail_000",
-   "type": "char[4]",
-   "interim": true,
-   "note": "IDA标准未名尾数组interim 2026-11-17: 本类数据成员语义未普查(零known_members), 语料_tail_000[N]按字节索引访问; 成员语义普查后按实拆分替换",
-   "name_note": "N28待证: 后缀0x000与偏移/VA尚未坐实"
+ "known_members": {},
+ "methods": {
+  "0x004c6240": {
+   "name": "CEffectSimple",
+   "name_source": "IDA语义分析 2026-11-01 批9",
+   "name_note": "0x4c6240 CEffectSimple ctor：call CEffect ctor 0x4c5d00、写 vptr 0x56f844、+8=1；PDB CEffectSimple::CEffectSimple(CEffectSystem*)。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "CEffectSystem *",
+      "name": "pES"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "sig_note": "PDB ?CEffectSimple::CEffectSimple(PAVCEffectSystem@@)；raw call CEffect ctor 0x4c5d00 + write vptr 0x56f844 + [this+8]=1",
+   "flags": [
+    "ctor"
+   ],
+   "evidence_level": "A"
+  },
+  "0x004c6280": {
+   "name": "~CEffectSimple",
+   "source": "pdb_ret | 签名缺参批量 2026-10-06：ret 20/4=5 参 vs 签名 0——补 5 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧） | D 案契约正名 2026-10-06：thunk jmp->retn=0 栈参契约（A 级）",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "flags": [
+    "dtor"
+   ],
+   "role": "complete_dtor",
+   "name_note": "0x4c6280 CEffectSimple complete dtor：jmp CEffect::~CEffect 0x4c5d70；PDB CEffectSimple::~CEffectSimple。"
+  },
+  "0x004c6260": {
+   "name": "~CEffectSimple",
+   "flags": [
+    "dtor",
+    "deleting"
+   ],
+   "role": "scalar_deleting_dtor",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "char",
+      "name": null
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "name_note": "0x4c6260 scalar deleting dtor：call 0x4c6280、test byte arg、operator delete；CEffectSimple vtable 0x56f844 slot0。",
+   "source": "binary: raw 0x4c6260 (call 0x4c6280; test [esp+8],1; call 0x541d10; ret4); vtable 0x56f844 slot0",
+   "evidence_level": "A"
+  },
+  "0x004c6290": {
+   "name": "CreateOne",
+   "name_source": "PDB CEffectSimple::CreateOne(float,float,float,float,float) + binary raw 0x4c6290",
+   "name_note": "0x4c6290 原 CEffectSystem::Destroy(5×int) 误挂；实体构造 0x30 tagPartical 栈对象、call CEffect::CreateOnePartical 0x4c5fa0、返回 true、ret 0x14；PDB ?CreateOne@CEffectSimple@@QAE_NMMMMM@Z。",
+   "sig_model": {
+    "return": "bool",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "float",
+      "name": "a1"
+     },
+     {
+      "type": "float",
+      "name": "a2"
+     },
+     {
+      "type": "float",
+      "name": "a3"
+     },
+     {
+      "type": "float",
+      "name": "a4"
+     },
+     {
+      "type": "float",
+      "name": "a5"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "source": "binary: raw 0x4c6290 (0x30 stack tagPartical; call 0x4c5fa0; ret0x14; PDB CreateOne)",
+   "evidence_level": "A"
   }
  },
- "methods": {},
- "binary_size": 4,
- "note": "binary_size estimated at 4 for IDB struct compat",
- "name_source_note": "[gap-fill 空壳治理 2026-10-16] ⚠️ **误挂待终审**：mangled 零命中（`@CEffectSimple@@` 不在二进制）⇒ 非经修饰名证实的类名；空壳零员零法零表 ⇒ 疑 gap-fill 名噪声",
- "members_note": "零成员interim态: 全结构=未名尾部数组, 语义普查挂账"
+ "binary_size": 245800,
+ "note": "CEffectSimple size 245800, base CEffect@0, vtable 0x56f844 (ctor 0x4c6240/dtor pair 0x4c6280/0x4c6260/CreateOne 0x4c6290); PDB ?CreateOne@CEffectSimple@@QAE_NMMMMM@Z.",
+ "name_source_note": "PDB/ mangled 证据：??0CEffectSimple@@QAE@PAVCEffectSystem@@@Z、?CreateOne@CEffectSimple@@QAE_NMMMMM@Z；base CEffect@0（vtable 0x56f844 slots1-7 shared with CEffect 0x56f824）",
+ "members_note": "无自有成员；继承 CEffect（size 245800，vtable 0x56f844）",
+ "bases": [
+  {
+   "name": "CEffect",
+   "offset": 0
+  }
+ ],
+ "base_size": 245800,
+ "vtables": [
+  {
+   "addr": "0x0056f844",
+   "base": null,
+   "slots": [
+    {
+     "addr": "0x004c6260",
+     "name": "~CEffectSimple"
+    },
+    {
+     "addr": "0x004c5d80",
+     "name": "Reset"
+    },
+    {
+     "addr": "0x004c5db0",
+     "name": "Init"
+    },
+    {
+     "addr": "0x004c5de0",
+     "name": "Destroy"
+    },
+    {
+     "addr": "0x004c5e70",
+     "name": "HandleViewMove"
+    },
+    {
+     "addr": "0x004c5e80",
+     "name": "Update"
+    },
+    {
+     "addr": "0x004c5e20",
+     "name": "Render"
+    },
+    {
+     "addr": "0x004c6030",
+     "name": "FillQuadByPartical"
+    }
+   ],
+   "source": "binary: ctor 0x4c6240 writes vptr 0x56f844; slots1-7 shared with CEffect 0x56f824",
+   "evidence_level": "A"
+  }
+ ]
 }
