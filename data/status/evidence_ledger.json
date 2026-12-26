@@ -10471,5 +10471,71 @@
       "verdict": "resolved",
       "note": "stage5 _rename_local_this_shadow 修复：用 _mask_strings_comments 掩码检测/替换并排除 return/delete 等语句；新增字符串/注释、delete this、_this 冲突、幂等测试 6 passed；独立复核 PASS；主库 loop L1 1405、S2 247/247、errors0。"
     }
+  },
+  {
+    "id": "ev_0604",
+    "subject": "CCBStage::IsStateFlagSet noinline",
+    "claim": "0x459f80 为 4 字节计数循环，原 5 个 ShowSlotPage0-4 首指令均 call 0x459f80；生成内联导致 showslot 5 函数 prologue/控制流不匹配，标 noinline 后调用者应恢复原 call",
+    "evidence_refs": [
+      "data/annotations/structs/CCBStage.json:0x00459f80",
+      "asm/pal3/decomp/CCBStage_ShowSlotPage0int_uchar_00459fa0.json",
+      "original/PAL3.exe:0x00459fa0"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-26",
+    "resolved": {
+      "date": "2026-12-26",
+      "verdict": "resolved",
+      "note": "主库 isstate_main_loop.log: S2 247/247, errors0, link0, L1 1405; 5 ShowSlotPage n_diff 84->68 due noinline; independent review-isstate-noinline PASS; worktree commit 53929bf06, main cherry-pick bb32e2ca9"
+    }
+  },
+  {
+    "id": "ev_0605",
+    "subject": "CCBStage::ShowSlotPage0-4 pData param spurious",
+    "claim": "ShowSlotPage0-4 0x459fa0/0x45a020/0x45a0a0/0x45a120/0x45a1a0 raw ret 4 (1 stack param), callers push 1 arg, decomp pData never used; original annotation had stray unsigned char pData causing generated ret 8; remove second param.",
+    "evidence_refs": [
+      "original/PAL3.exe:0x459fa0",
+      "original/PAL3.exe:0x45a020",
+      "original/PAL3.exe:0x45a0a0",
+      "original/PAL3.exe:0x45a120",
+      "original/PAL3.exe:0x45a1a0",
+      "data/annotations/structs/CCBStage.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-26",
+    "resolved": {
+      "date": "2026-12-26",
+      "verdict": "resolved",
+      "note": "loop2 /tmp/wt_isstate_loop2.log EXIT0: S2 247/247, errors0, link0, L1 1405 (neutral), ShowSlotPage0-4 ret 8->4, n_diff 84->67, UIGameFrm::_init n_diff 814->798; review-isstate-noinline PASS (ret4 + callers push1 + pData unused); main bb32e2ca9 + main loop 1405"
+    }
+  },
+  {
+    "id": "ev_0606",
+    "subject": "Role::GetGfxManager",
+    "claim": "Role::GetGfxManager 0x0041b6a0 is thiscall with 1 int stack param (raw ret 4; [esp+4] passed as 3rd arg to RoleSystem::RenderRole); matches gbLightObj::GetGfxManager(int nVal1)",
+    "evidence_refs": [
+      "original/PAL3.exe:0x0041b6a0",
+      "data/annotations/structs/Role.json:0x0041b6a0",
+      "data/annotations/structs/gbLightObj.json:0x0042c6e0"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-26",
+    "resolved": null
+  },
+  {
+    "id": "ev_0607",
+    "subject": "CCBRoleState::Revive",
+    "claim": "CCBRoleState::Revive 0x004fa8b0 is thiscall with 0 stack params (raw plain c3, ecx=this, sub esp,8 is local buffer; decomp does not use roleIdx); old roleIdx param removed",
+    "evidence_refs": [
+      "original/PAL3.exe:0x004fa8b0",
+      "data/annotations/structs/CCBRoleState.json:0x004fa8b0"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-26",
+    "resolved": null
   }
 ]
