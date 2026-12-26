@@ -7051,3 +7051,10 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - GetRoleMP 签名恢复使 GetRoleMPValue/CalcHealAmount 体完整，暴露未注解 `sub_4EFE90` 调用；补 `CCBRoleState::IsRolePairCompatible_4efe90` 方法（0x4efe90，raw 276B/ret8，体读 this->m_Role/调 GetRoleHP；ev0611；与 0x4efd70 同族保址消歧）。
 - worktree `/tmp/pal3_wt_rolecam` branch param-abi commit `0f6c16fd1`；主库 cherry-pick `37a7cf3f4`；独立复核 review-param-abi PASS；主库权威 loop `/home/peng/workspace/param_abi_main_loop.log` EXIT0 S2 247/247、errors0、L1 1406（+1，Role::GetGfxManager）、link0；无 L1 丢失；新增未匹配 0x4efe90 partial 5.1。
 - 未合并实验：`/tmp/pal3_wt_param2` branch hpmp-params 的 GetMaxHP/MP/CalcAttackPower/CalcDefensePower 签名修正（ev0610/ev0612）loop2 L1 1405 无收益，保留分支待后续 abs32/codegen 批次。
+
+## 2026-12-26 CCB vtable 归属修正与 13 张 vtable 越界截断（ev_0615/ev_0616 A/resolved；L1 1406 中性）
+
+- 病灶：CCBControlWindow/CCBItemWindow/CCBFiveNimbusWindow 三张 vtable 实为 7 槽，原注记第8槽是相邻表 slot0；0x51b5d0 误记 `CCBControlWindow::CreateWithTextures`，实为 `CCBLineupWindow::ShowClipped`（vtable 0x570538 slot0，raw ret4，override UIWnd::ShowClipped 0x445e70）。另 WeatherEffectNode/Role/ScriptObj/gbLightObj/PalScriptProgressTimer/PalScriptFadeOutTimer/CEffSParticle 多张表越过下一已注解 vtable 起点。
+- 修复：`CCBLineupWindow.json` 增 0x51b5d0 ShowClipped 方法并把 vtable slot0 改 ShowClipped；`CCBControlWindow.json` 删 0x51b5d0 与 0x57051c 第8槽；CCBItem/CCBFive 删第8槽；13 张表按下一已注解表起点截断（WeatherEffectNode 3、Role 2、ScriptObj、gbLightObj、PalScriptProgressTimer、PalScriptFadeOutTimer、CEffSParticle、CCB 3 表）；FadeOutTimer 保留 methods 0x434d50 共享删除 dtor 条目（3槽）；Role 0x004af760 UpdateFrame params 补 void*（解决 C9）。
+- 验证：worktree `/tmp/pal3_wt_rolecam` branch `ccblineup-vtable` loop3 `/tmp/wt_vtable_trunc_loop3.log` EXIT0：S2 247/247、errors0、L1 1406（无 L1 增益/丢失）、matched 4405/4727、link 五桶0；worktree commit `8c84608cf`；主库 cherry-pick `cff4fd5b8`；主库权威 loop `/home/peng/workspace/vtable_trunc_main_loop.log` EXIT0 同读数（apply 104.9/export 482.6/codegen 885.9 rc1 旧 compile_regression 容错/probe 252.1/match 153.1s）。独立复核 `review-vtable-trunc` 两轮 PASS（归属/13表边界/Role参数/FadeOutTimer 方案）；无新增未匹配、无 L1 丢失。**结构性归属修正，L1 中性**；readability 既有 advisory FAIL/completeness PASS，未改基线。
+- 证据：**ev_0615/ev_0616 A/resolved**。

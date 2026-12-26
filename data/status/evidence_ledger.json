@@ -10654,5 +10654,68 @@
       "verdict": "resolved",
       "note": "Experiment recorded: worktree /tmp/pal3_wt_rolecam branch abs32-impl (base 157a214c4) changed include/pal3/ida_defs.h:168 abs32 to abs(x); loop /tmp/wt_abs32_loop.log S2 247/247 errors0 L1 1406 (no L1 gain); 21 funcs n_diff changed, 15 improved/6 worsened, net -89; reverted and not merged."
     }
+  },
+  {
+    "id": "ev_0614",
+    "subject": "CCBControlWindow::CreateWithTextures params",
+    "claim": "CCBControlWindow::CreateWithTextures 0x0051b5d0 raw 67B ends ret 4 (1 stack param), body uses only a2 (cmp ebp,1; UIWnd::ShowClipped(this,a2)); old sig_model had 5 params (pRect/parent/pszName/a6 unused). Fix params to one int; expected fixed stack/prologue and callers.",
+    "evidence_refs": [
+      "data/annotations/structs/CCBControlWindow.json:319",
+      "original/PAL3.exe:0x51b5d0"
+    ],
+    "authority": "A",
+    "status": "contradicted",
+    "created": "2026-12-26",
+    "resolved": {
+      "date": "2026-12-26",
+      "verdict": "contradicted",
+      "note": "adversarial review FAIL: 0x51b5d0 is not CCBControlWindow::CreateWithTextures; CCBControlWindow vtable 0x57051c has 7 slots and 8th is adjacent table's slot0; real owner CCBLineupWindow::ShowClipped; rejected, superseded by ev0615"
+    }
+  },
+  {
+    "id": "ev_0615",
+    "subject": "CCB window vtable family overread and CCBLineupWindow::ShowClipped",
+    "claim": "raw 0x5704e4/0x570500/0x57051c tables have 7 slots; 8th entries are next table slot0 (0x445e70,0x445e70,0x51b5d0); 0x51b5d0 is CCBLineupWindow vtable 0x570538 slot0 = ShowClipped override of UIWnd::ShowClipped 0x445e70, raw 67B ret4, body calls ShowClipped(this,a2); CCBControlWindow CreateWithTextures attribution false.",
+    "evidence_refs": [
+      "original/PAL3.exe:0x5704e4,0x570500,0x57051c,0x570538,0x51b5d0,0x445e70,0x51b110",
+      "data/annotations/structs/CCBControlWindow.json",
+      "data/annotations/structs/CCBFiveNimbusWindow.json",
+      "data/annotations/structs/CCBItemWindow.json",
+      "data/annotations/structs/CCBLineupWindow.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-26",
+    "resolved": {
+      "date": "2026-12-26",
+      "verdict": "resolved",
+      "note": "主库权威 loop /home/peng/workspace/vtable_trunc_main_loop.log EXIT0: S2 247/247 errors0 L1 1406 link0; CCBLineupWindow::ShowClipped 0x51b5d0 ownership/slot0 fixed, CCBControlWindow CreateWithTextures false removed; review-vtable-trunc PASS; worktree 8c84608cf main cff4fd5b8"
+    }
+  },
+  {
+    "id": "ev_0616",
+    "subject": "annotation vtable slot arrays overread adjacent tables",
+    "claim": "13 annotated vtables extend past next annotated vtable start: WeatherEffectNode 0x56a66c/0x56a694/0x56a6a8; Role 0x56a9bc/0x56a9c0; ScriptObj 0x56a9bc; gbLightObj 0x56ab28; PalScriptProgressTimer 0x56abd4; PalScriptFadeOutTimer 0x56abec; CEffSParticle 0x56fb28; CCBFiveNimbusWindow 0x5704e4; CCBItemWindow 0x570500; CCBControlWindow 0x57051c. Table length = next annotated vtable start address - this address; trailing slots belong to the following table(s).",
+    "evidence_refs": [
+      "data/annotations/structs/WeatherEffectNode.json",
+      "data/annotations/structs/Role.json",
+      "data/annotations/structs/ScriptObj.json",
+      "data/annotations/structs/gbLightObj.json",
+      "data/annotations/structs/PalScriptProgressTimer.json",
+      "data/annotations/structs/PalScriptFadeOutTimer.json",
+      "data/annotations/structs/CEffSParticle.json",
+      "data/annotations/structs/CCBFiveNimbusWindow.json",
+      "data/annotations/structs/CCBItemWindow.json",
+      "data/annotations/structs/CCBControlWindow.json",
+      "original/PAL3.exe:0x56a66c..0x56a6b4,0x56a9bc..0x56a9cc,0x56ab28..0x56ab34,0x56abd4..0x56abf8,0x56fb28..0x56fb34,0x5704e4..0x570538"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-26",
+    "resolved": {
+      "date": "2026-12-26",
+      "verdict": "resolved",
+      "note": "13 annotated vtables truncated to next annotated vtable start; FadeOutTimer 3 slots retains methods 0x434d50 shared deleting dtor; Role 0x4af760 UpdateFrame params void* aligned with PalScriptWaitObj/ret4/0x4a682f; check RC0 only D advisory; main loop vtable_trunc_main_loop.log EXIT0 L1 1406 neutral; review PASS"
+    }
   }
 ]
