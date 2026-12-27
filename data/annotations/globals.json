@@ -21499,7 +21499,7 @@
  "0x0056fb90": {
   "category": "const_data",
   "name": "dword_56FB90",
-  "type": "const int",
+  "type": "int",
   "define_after_init": true,
   "name_note": "0x0056fb90 .rdata dword = 0 (0x00000000)；batch10 arr4 compiler_init 源常量读取点。",
   "source": "[batch10 arr4 compiler_init] PE .rdata 直读；A 级 objdump；由 Init 函数字节确认（目标见 globals.json arr_* init）"
@@ -21507,7 +21507,7 @@
  "0x0056fb94": {
   "category": "const_data",
   "name": "dword_56FB94",
-  "type": "const int",
+  "type": "int",
   "define_after_init": true,
   "name_note": "0x0056fb94 .rdata dword = 207 (0x000000cf)；batch10 arr4 compiler_init 源常量读取点。",
   "source": "[batch10 arr4 compiler_init] PE .rdata 直读；A 级 objdump；由 Init 函数字节确认（目标见 globals.json arr_* init）"
@@ -21515,7 +21515,7 @@
  "0x0056fb98": {
   "category": "const_data",
   "name": "dword_56FB98",
-  "type": "const int",
+  "type": "int",
   "define_after_init": true,
   "name_note": "0x0056fb98 .rdata dword = 403 (0x00000193)；batch10 arr4 compiler_init 源常量读取点。",
   "source": "[batch10 arr4 compiler_init] PE .rdata 直读；A 级 objdump；由 Init 函数字节确认（目标见 globals.json arr_* init）"
@@ -21523,7 +21523,7 @@
  "0x0056fb9c": {
   "category": "const_data",
   "name": "dword_56FB9C",
-  "type": "const int",
+  "type": "int",
   "define_after_init": true,
   "name_note": "0x0056fb9c .rdata dword = 600 (0x00000258)；batch10 arr4 compiler_init 源常量读取点。",
   "source": "[batch10 arr4 compiler_init] PE .rdata 直读；A 级 objdump；由 Init 函数字节确认（目标见 globals.json arr_* init）"
@@ -21531,7 +21531,7 @@
  "0x0056fba0": {
   "category": "const_data",
   "name": "dword_56FBA0",
-  "type": "const int",
+  "type": "int",
   "define_after_init": true,
   "name_note": "0x0056fba0 .rdata dword = 491 (0x000001eb)；batch10 arr4 compiler_init 源常量读取点。",
   "source": "[batch10 arr4 compiler_init] PE .rdata 直读；A 级 objdump；由 Init 函数字节确认（目标见 globals.json arr_* init）"
@@ -21539,7 +21539,7 @@
  "0x0056fba4": {
   "category": "const_data",
   "name": "dword_56FBA4",
-  "type": "const int",
+  "type": "int",
   "define_after_init": true,
   "name_note": "0x0056fba4 .rdata dword = 491 (0x000001eb)；batch10 arr4 compiler_init 源常量读取点。",
   "source": "[batch10 arr4 compiler_init] PE .rdata 直读；A 级 objdump；由 Init 函数字节确认（目标见 globals.json arr_* init）"
@@ -21547,7 +21547,7 @@
  "0x0056fba8": {
   "category": "const_data",
   "name": "dword_56FBA8",
-  "type": "const int",
+  "type": "int",
   "define_after_init": true,
   "name_note": "0x0056fba8 .rdata dword = 491 (0x000001eb)；batch10 arr4 compiler_init 源常量读取点。",
   "source": "[batch10 arr4 compiler_init] PE .rdata 直读；A 级 objdump；由 Init 函数字节确认（目标见 globals.json arr_* init）"
@@ -21555,10 +21555,74 @@
  "0x0056fbac": {
   "category": "const_data",
   "name": "dword_56FBAC",
-  "type": "const int",
+  "type": "int",
   "define_after_init": true,
   "name_note": "0x0056fbac .rdata dword = 491 (0x000001eb)；batch10 arr4 compiler_init 源常量读取点。",
   "source": "[batch10 arr4 compiler_init] PE .rdata 直读；A 级 objdump；由 Init 函数字节确认（目标见 globals.json arr_* init）"
+ },
+ "0x0056fbb8": {
+  "category": "const_data",
+  "name": "dword_56FBB8",
+  "type": "int",
+  "define_after_init": true,
+  "name_note": "0x0056fbb8 .rdata dword = 0 (0x00000000)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
+  "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
+ },
+ "0x0056fbbc": {
+  "category": "const_data",
+  "name": "dword_56FBBC",
+  "type": "int",
+  "define_after_init": true,
+  "name_note": "0x0056fbbc .rdata dword = 207 (0x000000cf)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
+  "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
+ },
+ "0x0056fbc0": {
+  "category": "const_data",
+  "name": "dword_56FBC0",
+  "type": "int",
+  "define_after_init": true,
+  "name_note": "0x0056fbc0 .rdata dword = 403 (0x00000193)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
+  "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
+ },
+ "0x0056fbc4": {
+  "category": "const_data",
+  "name": "dword_56FBC4",
+  "type": "int",
+  "define_after_init": true,
+  "name_note": "0x0056fbc4 .rdata dword = 600 (0x00000258)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
+  "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
+ },
+ "0x0056fbc8": {
+  "category": "const_data",
+  "name": "dword_56FBC8",
+  "type": "int",
+  "define_after_init": true,
+  "name_note": "0x0056fbc8 .rdata dword = 491 (0x000001eb)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
+  "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
+ },
+ "0x0056fbcc": {
+  "category": "const_data",
+  "name": "dword_56FBCC",
+  "type": "int",
+  "define_after_init": true,
+  "name_note": "0x0056fbcc .rdata dword = 491 (0x000001eb)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
+  "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
+ },
+ "0x0056fbd0": {
+  "category": "const_data",
+  "name": "dword_56FBD0",
+  "type": "int",
+  "define_after_init": true,
+  "name_note": "0x0056fbd0 .rdata dword = 491 (0x000001eb)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
+  "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
+ },
+ "0x0056fbd4": {
+  "category": "const_data",
+  "name": "dword_56FBD4",
+  "type": "int",
+  "define_after_init": true,
+  "name_note": "0x0056fbd4 .rdata dword = 491 (0x000001eb)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
+  "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
  },
  "0x0056fc38": {
   "category": "const_data",
@@ -21943,6 +22007,38 @@
   "define_after_init": true,
   "name_note": "0x0056fda8 .rdata dword = 491 (0x000001eb)；batch10 arr4 compiler_init 源常量读取点。",
   "source": "[batch10 arr4 compiler_init] PE .rdata 直读；A 级 objdump；由 Init 函数字节确认（目标见 globals.json arr_* init）"
+ },
+ "0x0056ff98": {
+  "category": "const_data",
+  "name": "dword_56FF98",
+  "type": "int",
+  "define_after_init": true,
+  "name_note": "0x0056ff98 .rdata dword = 491 (0x000001eb)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
+  "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
+ },
+ "0x0056ff9c": {
+  "category": "const_data",
+  "name": "dword_56FF9C",
+  "type": "int",
+  "define_after_init": true,
+  "name_note": "0x0056ff9c .rdata dword = 491 (0x000001eb)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
+  "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
+ },
+ "0x0056ffa0": {
+  "category": "const_data",
+  "name": "dword_56FFA0",
+  "type": "int",
+  "define_after_init": true,
+  "name_note": "0x0056ffa0 .rdata dword = 491 (0x000001eb)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
+  "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
+ },
+ "0x0056ffa4": {
+  "category": "const_data",
+  "name": "dword_56FFA4",
+  "type": "int",
+  "define_after_init": true,
+  "name_note": "0x0056ffa4 .rdata dword = 491 (0x000001eb)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
+  "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
  },
  "0x0056fff8": {
   "category": "const_data",

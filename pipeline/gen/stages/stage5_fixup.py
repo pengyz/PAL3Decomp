@@ -3317,6 +3317,97 @@ def _fix_unsigned_truthiness(code, ctx):
     return code
 
 
+
+_CONST_FOLDED_GLOBALS_BY_METHOD = {
+    ('CCBAI', 'CCBAI'): (
+        ('dword_17A89C8 = 121;', 'dword_17A89C8 = dword_56FB90 + 0x79;'),
+        ('dword_17A89CC = 316;', 'dword_17A89CC = dword_56FB94 + 0x6D;'),
+        ('dword_17A89D0 = 512;', 'dword_17A89D0 = dword_56FB98 + 0x6D;'),
+        ('dword_17A89D4 = 709;', 'dword_17A89D4 = dword_56FB9C + 0x6D;'),
+    ),
+    ('CCBAI', 'Reset'): (
+        ('dword_17A89D8 = 573;', 'dword_17A89D8 = dword_56FBA0 + 0x52;'),
+        ('dword_17A89DC = 573;', 'dword_17A89DC = dword_56FBA4 + 0x52;'),
+        ('dword_17A89E0 = 573;', 'dword_17A89E0 = dword_56FBA8 + 0x52;'),
+        ('dword_17A89E4 = 573;', 'dword_17A89E4 = dword_56FBAC + 0x52;'),
+    ),
+    ('CCBAI', 'DestroyValueAutomation'): (
+        ('g_RoleSystemCombat.m_partyActor.m_nAnimFrame = 519;', '*(int *)&g_RoleSystemCombat.m_partyActor.m_nAnimFrame = dword_56FBC8 + 0x1C;'),
+        ('dword_17A8E88 = 519;', 'dword_17A8E88 = dword_56FBCC + 0x1C;'),
+        ('dword_17A8E8C = 519;', 'dword_17A8E8C = dword_56FBD0 + 0x1C;'),
+        ('g_RoleSystemCombat.m_partyActor.m_pParticleData = ((void *)519);', 'g_RoleSystemCombat.m_partyActor.m_pParticleData = ((void *)(dword_56FBD4 + 0x1C));'),
+    ),
+    ('CCBSystem', 'InitCmdTable1'): (
+        ('dword_17A8EA4 = 545;', 'dword_17A8EA4 = dword_56FBC8 + 0x36;'),
+        ('result = 545;', 'result = dword_56FBD4 + 0x36;'),
+        ('g_RoleSystemCombat.m_partyActor.m_fAnimDelta = 545;', '*(int *)&g_RoleSystemCombat.m_partyActor.m_fAnimDelta = dword_56FBCC + 0x36;'),
+        ('g_RoleSystemCombat.m_partyActor.m_dwMatMsg[0] = 545;', 'g_RoleSystemCombat.m_partyActor.m_dwMatMsg[0] = dword_56FBD0 + 0x36;'),
+        ('dword_17A8EB0 = 545;', 'dword_17A8EB0 = dword_56FBD4 + 0x36;'),
+    ),
+    ('CCBSystem', 'InitCmdTable2'): (
+        ('dword_17A8EB4 = 121;', 'dword_17A8EB4 = dword_56FBB8 + 0x79;'),
+        ('result = 709;', 'result = dword_56FBC4 + 0x6D;'),
+        ('dword_17A8EB8 = 316;', 'dword_17A8EB8 = dword_56FBBC + 0x6D;'),
+        ('dword_17A8EBC = 512;', 'dword_17A8EBC = dword_56FBC0 + 0x6D;'),
+        ('dword_17A8EC0 = 709;', 'dword_17A8EC0 = dword_56FBC4 + 0x6D;'),
+    ),
+    ('CCBSystem', 'InitCmdTable3'): (
+        ('dword_17A8EC4 = 573;', 'dword_17A8EC4 = dword_56FBC8 + 0x52;'),
+        ('result = 573;', 'result = dword_56FBD4 + 0x52;'),
+        ('dword_17A8EC8 = 573;', 'dword_17A8EC8 = dword_56FBCC + 0x52;'),
+        ('dword_17A8ECC = 573;', 'dword_17A8ECC = dword_56FBD0 + 0x52;'),
+        ('dword_17A8ED0 = 573;', 'dword_17A8ED0 = dword_56FBD4 + 0x52;'),
+    ),
+    ('CCBStage', 'Proceed'): (
+        ('g_StageRoleData.m_nLoadLinkerParams[0] = 519;', 'g_StageRoleData.m_nLoadLinkerParams[0] = dword_56FF98 + 0x1C;'),
+        ('g_StageRoleData.m_nLoadLinkerParams[1] = 519;', 'g_StageRoleData.m_nLoadLinkerParams[1] = dword_56FF9C + 0x1C;'),
+        ('g_StageRoleData.m_nLoadLinkerParams[2] = 519;', 'g_StageRoleData.m_nLoadLinkerParams[2] = dword_56FFA0 + 0x1C;'),
+        ('g_StageRoleData.m_nLoadLinkerParams[3] = 519;', 'g_StageRoleData.m_nLoadLinkerParams[3] = dword_56FFA4 + 0x1C;'),
+    ),
+    ('', 'compiler_init_004DB2C0'): (
+        ('g_RoleSystemCombat.m_partyActor.m_fBlendWeight = 119;', '*(int *)&g_RoleSystemCombat.m_partyActor.m_fBlendWeight = dword_56FBB8 + 0x77;'),
+        ('g_RoleSystemCombat.m_partyActor.m_obbox = 314;', 'g_RoleSystemCombat.m_partyActor.m_obbox = dword_56FBBC + 0x6B;'),
+        ('dword_17A8E7C = 510;', 'dword_17A8E7C = dword_56FBC0 + 0x6B;'),
+        ('g_RoleSystemCombat.m_partyActor.m_pSelfAtt = ((void *)707);', 'g_RoleSystemCombat.m_partyActor.m_pSelfAtt = ((void *)(dword_56FBC4 + 0x6B));'),
+    ),
+    ('', 'compiler_init_004DB360'): (
+        ('dword_17A8E94 = 128;', 'dword_17A8E94 = dword_56FBB8 + 0x80;'),
+        ('dword_17A8E98 = 323;', 'dword_17A8E98 = dword_56FBBC + 0x74;'),
+        ('dword_17A8E9C = 519;', 'dword_17A8E9C = dword_56FBC0 + 0x74;'),
+        ('dword_17A8EA0 = 716;', 'dword_17A8EA0 = dword_56FBC4 + 0x74;'),
+    ),
+    ('', 'compiler_init_00509190'): (
+        ('g_StageRoleData.m_nSetVisibleParams[0] = 545;', 'g_StageRoleData.m_nSetVisibleParams[0] = dword_56FF98 + 0x36;'),
+        ('g_StageRoleData.m_nSetVisibleParams[1] = 545;', 'g_StageRoleData.m_nSetVisibleParams[1] = dword_56FF9C + 0x36;'),
+        ('g_StageRoleData.m_nSetVisibleParams[2] = 545;', 'g_StageRoleData.m_nSetVisibleParams[2] = dword_56FFA0 + 0x36;'),
+        ('g_StageRoleData.m_nSetVisibleParams[3] = 545;', 'g_StageRoleData.m_nSetVisibleParams[3] = dword_56FFA4 + 0x36;'),
+    ),
+    ('', 'compiler_init_00509230'): (
+        ('g_StageRoleData.m_nOnChangeActionParams[4] = 573;', 'g_StageRoleData.m_nOnChangeActionParams[4] = dword_56FF98 + 0x52;'),
+        ('g_StageRoleData.m_nOnChangeActionParams[5] = 573;', 'g_StageRoleData.m_nOnChangeActionParams[5] = dword_56FF9C + 0x52;'),
+        ('g_StageRoleData.m_nOnChangeActionParams[6] = 573;', 'g_StageRoleData.m_nOnChangeActionParams[6] = dword_56FFA0 + 0x52;'),
+        ('g_StageRoleData.m_nOnChangeActionParams[7] = 573;', 'g_StageRoleData.m_nOnChangeActionParams[7] = dword_56FFA4 + 0x52;'),
+    ),
+}
+
+
+def _fix_const_folded_globals(code, ctx):
+    """Restore runtime const-global reads folded to immediate values by IDA.
+
+    The original functions read `dword_56FBxx/56FFxx` and add a small immediate.
+    IDA's decompiler folded these .rdata constants (even after the annotation
+    type was changed to non-const); the original bytes remain load+add+store.
+    Scope is per-function and ordered by the generated assignments (verified
+    against original objdump at the VAs listed in the table source).
+    """
+    if ctx is None:
+        return code
+    key = (getattr(ctx, 'cls_name', '') or '', getattr(ctx, 'method_name', '') or '')
+    for old, new in _CONST_FOLDED_GLOBALS_BY_METHOD.get(key, ()):
+        code = code.replace(old, new, 1)
+    return code
+
+
 _NEAR_MATCH_CONDITIONS_BY_METHOD = {
     ('PalScript', 'Op_GetHS_Period_type'): (
         ('= v3 != 0;', '= (unsigned int)v3 > 0;'),
@@ -4472,6 +4563,7 @@ def _run_inner(code, ctx):
     except Exception:
         pass
     code = _fix_unsigned_truthiness(code, ctx)
+    code = _fix_const_folded_globals(code, ctx)
     code = _fix_near_match_conditions(code, ctx)
     return code
 
