@@ -10871,5 +10871,55 @@
       "verdict": "resolved",
       "note": "主库权威 loop /home/peng/workspace/dtorbatch_main_loop.log EXIT0: apply100.9s/export484.3s/codegen884.3s(rc1 旧 compile_regression 232/248 TOLERATED)/probe331.1s/match152.8s; S2 248/248 errors0 matched4409/4731 L1 1418->1420 (+2, 0 lost) link0; metric L1 bytes42132/reloc12259(29.1%)/hidden8728(20.7%); sites total43695 ok10034 mismatch0 unresolved33661; targets ok660 mismatch37 unresolved48 unaligned40631; worktree loop /tmp/wt_rolecam_loop 同读数; review-dtor PASS; worktree commit79d99f842 main cherry-pick f4cdbc2bc; remaining 7 complete dtors partial due stage1 4d implicit strip + untyped members (follow-up)."
     }
+  },
+  {
+    "id": "ev_0625",
+    "subject": "CCBAttackSequen::IsBusy/IsCmdReady",
+    "claim": "0x004db6a0 IsBusy / 0x004db6c0 IsCmdReady 属 CCBAttackSequen：ECX+0x20+40*idx 与 ECX+0x24+40*idx 分别匹配 m_Sequen[idx].nSlot1/nSlot2（m_Sequen@0xc, tagAttackSequen size=40, nSlot1@0x14, nSlot2@0x18）；CCBSystem 同偏移 m_pES/m_pEffectSimple 仅为 4B 指针，不可能作 40B 步进数组基底。",
+    "evidence_refs": [
+      "original/PAL3.exe:0x004db6a0-0x004db6d5",
+      "original/PAL3.exe:0x004f0da5",
+      "original/PAL3.exe:0x004f0f5e",
+      "asm/pal3/decomp/CCBAttackSequen_IsBusyint_004db6a0.json",
+      "asm/pal3/decomp/CCBAttackSequen_IsCmdReadyint_004db6c0.json",
+      "data/annotations/structs/CCBSystem.json:53-64",
+      "data/annotations/structs/CCBAttackSequen.json:22-31",
+      "data/annotations/structs/tagAttackSequen.json:35-46"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-27",
+    "resolved": {
+      "date": "2026-12-27",
+      "verdict": "resolved",
+      "note": "复核通过：调用点 0x004f0da5/0x004f0f5e +0x0c 取 m_Sequen；主库权威 loop pipeline/_logs/cand_a_loop.log L1 1420->1427，CCBAttackSequen::IsBusy/IsCmdReady 转 L1；decomp refs 已更新为 CCBAttackSequen_*"
+    }
+  },
+  {
+    "id": "ev_0626",
+    "subject": "unsigned truthiness jbe functions",
+    "claim": "原始函数 StoreParam 0x00537510 / SetVideoRegions 0x0053af70 / CopyIfValid 0x0053afe0 / AudioFadeOut 0x0053ea60 / HandleMagicCommand 0x004f70a0 均用 test+jbe 表达 unsigned 真值/0 比较，Hex-Rays 真值条件生成 je；按 (cls,method) 精确改写为 unsigned >0 或 <=0 后 VC6 /O2 微编译指令/偏移与原函数一致（开发期手动微编译；tests/test_unsigned_truthiness_fixup.py 仅做字符串变换断言）；主库权威 loop pipeline/_logs/cand_a_loop.log L1 1420→1427，上述 5 函数全部转 L1（0 丢失）；不得全局改写。",
+    "evidence_refs": [
+      "original/PAL3.exe:0x00537510",
+      "original/PAL3.exe:0x0053af70",
+      "original/PAL3.exe:0x0053afe0",
+      "original/PAL3.exe:0x0053ea60",
+      "original/PAL3.exe:0x004f70a0",
+      "asm/pal3/decomp/Actor_StoreParamint_int_int_00537510.json",
+      "asm/pal3/decomp/Actor_SetVideoRegionsint_uint_int_0053af70.json",
+      "asm/pal3/decomp/Actor_CopyIfValidchar_char_void_const_0053afe0.json",
+      "asm/pal3/decomp/gbBinkVideo_AudioFadeOutvoid_0053ea60.json",
+      "asm/pal3/decomp/CCBSystem_HandleMagicCommandint_004f70a0.json",
+      "pipeline/gen/stages/stage5_fixup.py:3277-3317",
+      "tests/test_unsigned_truthiness_fixup.py"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-27",
+    "resolved": {
+      "date": "2026-12-27",
+      "verdict": "resolved",
+      "note": "复核通过：stage5 按 (cls,method) 精确改写，其他函数同形模式不受影响；主库权威 loop pipeline/_logs/cand_a_loop.log L1 1420->1427，5 函数全部转 L1；单测仅字符串断言，VC6 手动微编译为开发期验证"
+    }
   }
 ]

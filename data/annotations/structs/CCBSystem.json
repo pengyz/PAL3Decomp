@@ -367,40 +367,6 @@
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(GetCmdType): int(char,int); 原注解无"
   },
-  "0x004db6a0": {
-   "name": "IsBusy",
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "bool",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "a1"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004db6c0": {
-   "name": "IsCmdReady",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "bool",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "idx"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
   "0x004db6e0": {
    "name": "IsCmdEmpty",
    "evidence_level": "unverified",

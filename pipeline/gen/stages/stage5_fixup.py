@@ -3274,6 +3274,49 @@ def _fix_line_dword_signed_compare(line):
         return '(int)(*(_DWORD *)(%s)) %s0' % (m.group(1), m.group(2))
     return _DWORD_SIGNED_CMP_RE.sub(_repl, line)
 
+_UNSIGNED_TRUTHY_BY_METHOD = {
+    ('Actor', 'StoreParam'): (
+        ('if ( nVal2 )', 'if ( (unsigned int)nVal2 > 0 )'),
+    ),
+    ('Actor', 'SetVideoRegions'): (
+        ('for ( i = (unsigned long)(nVal); i; --i )',
+         'for ( i = (unsigned long)(nVal); i > 0; --i )'),
+    ),
+    ('Actor', 'CopyIfValid'): (
+        ('if ( pszBuf2 )', 'if ( (unsigned int)pszBuf2 > 0 )'),
+    ),
+    ('gbBinkVideo', 'AudioFadeOut'): (
+        ('if ( this->m_Cpk.m_dwAllocGranularity )',
+         'if ( (unsigned int)this->m_Cpk.m_dwAllocGranularity > 0 )'),
+    ),
+}
+
+
+def _fix_unsigned_truthiness(code, ctx):
+    """Restore unsigned truthiness tests whose machine code uses jbe.
+
+    Verified against the original functions (all use `test reg,reg; jbe`):
+    Actor::StoreParam 0x00537510, Actor::SetVideoRegions 0x0053af70,
+    Actor::CopyIfValid 0x0053afe0, gbBinkVideo::AudioFadeOut 0x0053ea60,
+    CCBSystem::HandleMagicCommand 0x004f70a0. MSVC emits jbe for an unsigned
+    value compared with <= 0 / > 0, but je for plain truthiness. These are
+    function-scoped edits: the same patterns occur in unrelated functions.
+    """
+    if ctx is None or getattr(ctx, 'is_free_function', False):
+        return code
+    key = (getattr(ctx, 'cls_name', '') or '', getattr(ctx, 'method_name', '') or '')
+    for old, new in _UNSIGNED_TRUTHY_BY_METHOD.get(key, ()):
+        code = code.replace(old, new, 1)
+    if key == ('CCBSystem', 'HandleMagicCommand'):
+        code = re.sub(
+            r'if \( !(HIBYTE|BYTE1|BYTE2)\(([^()]+)\) \)',
+            r'if ( (unsigned char)\1(\2) <= 0 )', code)
+        code = re.sub(
+            r'if \( !\(_BYTE\)([A-Za-z_]\w*) \)',
+            r'if ( (unsigned char)((_BYTE)\1) <= 0 )', code)
+    return code
+
+
 def _fix_ulong_uint_cast(code):
     """Add explicit casts for unsigned long* → unsigned int* conversions.
 
@@ -4377,6 +4420,7 @@ def _run_inner(code, ctx):
         _flush_fixup_hits()
     except Exception:
         pass
+    code = _fix_unsigned_truthiness(code, ctx)
     return code
 
 

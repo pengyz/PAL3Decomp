@@ -202,6 +202,44 @@
    },
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(InitCombatSlot)"
   },
+  "0x004db6a0": {
+   "name": "IsBusy",
+   "_migrated_from": "CCBSystem",
+   "_evidence": "A级: 0x004db6a0 ECX 以 this+0x20+40*idx 访问，恰为 CCBAttackSequen::m_Sequen[idx]（m_Sequen@0x0c，tagAttackSequen size=40，nSlot1@+0x14⇒0x20）；CCBSystem.m_pES@0x20 是 4B 指针，不可能作数组基底（ev_0625）",
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
+   "evidence_level": "unverified",
+   "sig_model": {
+    "return": "bool",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "a1"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
+  "0x004db6c0": {
+   "name": "IsCmdReady",
+   "_migrated_from": "CCBSystem",
+   "_evidence": "A级: 0x004db6c0 ECX 以 this+0x24+40*idx 访问，恰为 CCBAttackSequen::m_Sequen[idx]（m_Sequen@0x0c，tagAttackSequen size=40，nSlot2@+0x18⇒0x24）；CCBSystem.m_pEffectSimple@0x24 是 4B 指针，不可能作数组基底（ev_0625）",
+   "evidence_level": "unverified",
+   "sig_model": {
+    "return": "bool",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "idx"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+  },
   "0x004db7a0": {
    "name": "ProcessAllCmds",
    "_migrated_from": "CCBSystem",
