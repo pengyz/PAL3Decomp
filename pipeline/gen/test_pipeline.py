@@ -478,6 +478,130 @@ class TestStage3Cleanup(unittest.TestCase):
             self.assertNotIn('if (a == 1)', result)
 
 
+    def test_bool_return_macro_expression_rewritten(self):
+        code = "bool Test::Foo(int a)\n{\n  return LODWORD(a) == 0;\n}"
+        ctx = _make_ctx(cls_name='Test')
+        ctx.sig = 'bool Test::Foo(int)'
+        result = stage3_run(code, ctx)
+        self.assertIn('if (LODWORD(a) == 0) return 1;', result)
+
+    def test_bool_return_real_call_expression_unchanged_with_macro(self):
+        code = "bool Test::Foo(int a)\n{\n  return LODWORD(this->Get(a)) == 0;\n}"
+        ctx = _make_ctx(cls_name='Test')
+        ctx.sig = 'bool Test::Foo(int)'
+        result = stage3_run(code, ctx)
+        self.assertIn('return LODWORD(this->Get(a)) == 0;', result)
+
+    def test_early_return_zero_rewritten(self):
+        code = "int Test::Foo(int a)\n{\n  if (a == 1)\n    return 5;\n  else\n    return 0;\n}"
+        ctx = _make_ctx(cls_name='Test')
+        ctx.sig = 'int Test::Foo(int)'
+        result = stage3_run(code, ctx)
+        self.assertIn('if (!(a == 1))', result)
+        self.assertIn('return 5;', result)
+        self.assertNotIn('else', result)
+
+    def test_early_return_zero_call_expression_unchanged(self):
+        code = "void *Test::Foo()\n{\n  p = new X();\n  if (p)\n    return p->Init();\n  else\n    return 0;\n}"
+        ctx = _make_ctx(cls_name='Test')
+        ctx.sig = 'void * Test::Foo()'
+        result = stage3_run(code, ctx)
+        self.assertIn('else', result)
+        self.assertIn('return p->Init();', result)
+
+    def test_early_return_zero_braced_unchanged(self):
+        code = "int Test::Foo(int a)\n{\n  if (a == 1) {\n    return 5;\n  } else {\n    return 0;\n  }\n}"
+        ctx = _make_ctx(cls_name='Test')
+        ctx.sig = 'int Test::Foo(int)'
+        result = stage3_run(code, ctx)
+        self.assertIn('else {', result)
+
+    def test_early_return_zero_nested_unbraced_parent_unchanged(self):
+        cases = [
+            "int Test::Foo(int a, int b)\n{\n  if (a)\n    if (b)\n      return 1;\n    else\n      return 0;\n  return 2;\n}",
+            "int Test::Foo(int a, int b)\n{\n  while (a)\n    if (b)\n      return 1;\n    else\n      return 0;\n  return 2;\n}",
+            "int Test::Foo(int a, int b)\n{\n  if (a)\n    if (b)\n      return 1;\n    else\n      return 0;\n  else\n    return 2;\n}",
+        ]
+        for code in cases:
+            ctx = _make_ctx(cls_name='Test')
+            ctx.sig = 'int Test::Foo(int,int)'
+            result = stage3_run(code, ctx)
+            self.assertIn('else', result)
+            self.assertNotIn('if (!(b))', result)
+
+    def test_early_return_zero_after_comment_is_standalone(self):
+        code = "int Test::Foo(int a)\n{\n  int v; // eax\n  if (a == 1)\n    return v;\n  else\n    return 0;\n}"
+        ctx = _make_ctx(cls_name='Test')
+        ctx.sig = 'int Test::Foo(int)'
+        result = stage3_run(code, ctx)
+        self.assertIn('if (!(a == 1))', result)
+
+    def test_early_return_zero_member_call_unchanged(self):
+        code = "int Test::Foo(int a)\n{\n  if (a == 1)\n    return this->Get();\n  else\n    return 0;\n}"
+        ctx = _make_ctx(cls_name='Test')
+        ctx.sig = 'int Test::Foo(int)'
+        result = stage3_run(code, ctx)
+        self.assertIn('else', result)
+        self.assertNotIn('if (!(a == 1))', result)
+
+    def test_early_return_zero_function_pointer_call_unchanged(self):
+        code = "int Test::Foo(int a)\n{\n  if (a == 1)\n    return (*fp)();\n  else\n    return 0;\n}"
+        ctx = _make_ctx(cls_name='Test')
+        ctx.sig = 'int Test::Foo(int)'
+        result = stage3_run(code, ctx)
+        self.assertIn('else', result)
+
+    def test_early_return_zero_cast_return_rewritten(self):
+        code = "int Test::Foo(int a, int b)\n{\n  if (a < 5)\n    return (int)(&this->m_x + 55 * b);\n  else\n    return 0;\n}"
+        ctx = _make_ctx(cls_name='Test')
+        ctx.sig = 'int Test::Foo(int,int)'
+        result = stage3_run(code, ctx)
+        self.assertIn('if (!(a < 5))', result)
+        self.assertIn('return (int)(&this->m_x + 55 * b);', result)
+
+    def test_early_return_zero_greater_zero_left_for_stage5(self):
+        code = "int Test::Foo(int a)\n{\n  if (a > 0)\n    return 5;\n  else\n    return 0;\n}"
+        ctx = _make_ctx(cls_name='Test')
+        ctx.sig = 'int Test::Foo(int)'
+        result = stage3_run(code, ctx)
+        self.assertIn('if (a > 0)', result)
+        self.assertIn('else', result)
+
+    def test_bool_return_macro_then_real_call_unchanged(self):
+        code = "bool Test::Foo(int a, int b)\n{\n  return LODWORD(a) == this->Get(b);\n}"
+        ctx = _make_ctx(cls_name='Test')
+        ctx.sig = 'bool Test::Foo(int,int)'
+        result = stage3_run(code, ctx)
+        self.assertIn('return LODWORD(a) == this->Get(b);', result)
+        self.assertNotIn('if (LODWORD(a)', result)
+
+
+    def test_early_return_zero_after_label_unchanged(self):
+        cases = [
+            "int Test::Foo(int a, int b)\n{\n  if (a)\nLABEL_1:\n    if (b)\n      return 1;\n    else\n      return 0;\n  return 2;\n}",
+            "int Test::Foo(int a, int b)\n{\n  while (a)\nLABEL_1:\n    if (b)\n      return 1;\n    else\n      return 0;\n  return 2;\n}",
+            "int Test::Foo(int a, int b)\n{\n  switch (a)\n  case 1:\n    if (b)\n      return 1;\n    else\n      return 0;\n  return 2;\n}",
+        ]
+        for code in cases:
+            ctx = _make_ctx(cls_name='Test')
+            ctx.sig = 'int Test::Foo(int,int)'
+            result = stage3_run(code, ctx)
+            self.assertIn('else', result)
+            self.assertNotIn('if (!(b))', result)
+
+    def test_early_return_zero_unbraced_for_do_else_if_unchanged(self):
+        cases = [
+            "int Test::Foo(int a, int b)\n{\n  for (; a; )\n    if (b)\n      return 1;\n    else\n      return 0;\n  return 2;\n}",
+            "int Test::Foo(int a, int b)\n{\n  do\n    if (b)\n      return 1;\n    else\n      return 0;\n  while (a);\n  return 2;\n}",
+            "int Test::Foo(int a, int b)\n{\n  if (a)\n    return 2;\n  else if (b)\n    return 1;\n  else\n    return 0;\n}",
+        ]
+        for code in cases:
+            ctx = _make_ctx(cls_name='Test')
+            ctx.sig = 'int Test::Foo(int,int)'
+            result = stage3_run(code, ctx)
+            self.assertIn('else', result)
+
+
 class TestVftableFallback(unittest.TestCase):
     """Test vftable cleanup fallback (IDA handles conversion; codegen just comments)"""
 

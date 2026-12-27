@@ -2329,7 +2329,14 @@ def _rewrite_bool_return_condition(code, sig):
         return code
     # 保留「直接返回调用结果」形态：VC6 对 return f(); 生成 eax 形，
     # 只有纯比较/逻辑表达式才用 if/return-1/return-0（否则会打回 6 个既有 L1）。
-    if re.search(r'\b[A-Za-z_]\w*\s*\(', expr):
+    # Hex-Rays 的 LODWORD/LOBYTE 等是类型宏，不是真实调用；先剔除再判调用。
+    expr_for_calls = expr
+    for _ in range(4):
+        new_expr = re.sub(r'\b(?:LODWORD|HIDWORD|LOBYTE|HIBYTE|LOWORD|HIWORD)\s*\([^()]*\)', '0', expr_for_calls)
+        if new_expr == expr_for_calls:
+            break
+        expr_for_calls = new_expr
+    if re.search(r'\b[A-Za-z_]\w*\s*\(', expr_for_calls):
         return code
     line_start = code.rfind('\n', 0, m.start()) + 1
     indent = code[line_start:m.start()]
@@ -2337,6 +2344,76 @@ def _rewrite_bool_return_condition(code, sig):
         return code
     repl = 'if (%s) return 1;\n%sreturn 0;' % (expr, indent)
     return code[:m.start()] + repl + code[m.end():]
+
+
+def _rewrite_early_return_zero(code):
+    """Reorder a simple ``if (cond) return X; else return 0;`` to early-zero.
+
+    VC6 /O2 emits the early-zero shape when the original source is
+    ``if (!cond) return 0; return X;``; Hex-Rays normalizes it to the late-zero
+    form.  This is an equivalent control-flow rewrite for a single simple
+    if/else pair (evaluating cond once and X only when cond is true).
+
+    Only rewrite a standalone statement: the preceding non-empty source line
+    (ignoring a trailing ``//`` comment) must end with a block/statement
+    boundary (``{``, ``}`` or ``;``).  Labels/case colons are not accepted as
+    standalone boundaries: a label can itself be the body of an unbraced
+    parent, and rewriting after it would move the return out of that parent.
+    Unbraced parents (``if (...)\n  if (...)`` / ``while (...)`` / ``else``)
+    are deliberately skipped to preserve semantics/syntax.
+    """
+    pattern = re.compile(
+        r'(?m)^(?P<indent>[ \t]*)if \((?P<cond>[^\n]+)\)\r?\n'
+        r'(?P=indent)  return (?P<expr>[^;\n]+);\r?\n'
+        r'(?P=indent)else\r?\n'
+        r'(?P=indent)  return 0;[ \t]*$'
+    )
+
+    def _statement_boundary_before(pos):
+        # Find the previous non-empty line and ignore a trailing line comment.
+        lines = code[:pos].splitlines()
+        for line in reversed(lines):
+            stripped = line.strip()
+            if not stripped:
+                continue
+            code_part = stripped.split('//', 1)[0].strip()
+            if not code_part:
+                continue
+            return code_part.endswith(('{', '}', ';'))
+        return True
+
+    out = []
+    last = 0
+    for m in pattern.finditer(code):
+        block = code[m.start():m.end()]
+        # Avoid touching comments embedded in the candidate block.
+        if '//' in block or '/*' in block:
+            continue
+        if not _statement_boundary_before(m.start()):
+            continue
+        cond = m.group('cond').strip()
+        expr = m.group('expr').strip()
+        # stage5 #511 owns the `> 0` form; leave it there to avoid changing
+        # the established UIListBox::GetItemData L1 shape.
+        if re.search(r'>\s*0\s*$', cond):
+            continue
+        # Keep call-expression returns in the late-zero shape (9 CEff*/Eff*
+        # L1 functions; first loop lost them when rewritten).  The second
+        # pattern covers function-pointer calls such as `(*fp)()` without
+        # mistaking C-style casts like `(int)(...)` for calls.
+        if re.search(r'\b[A-Za-z_]\w*\s*\(', expr) or re.search(r'\(\s*\*[^()]*\)\s*\(', expr):
+            continue
+        indent = m.group('indent')
+        repl = (f'{indent}if (!({cond}))\n'
+                f'{indent}  return 0;\n'
+                f'{indent}return {expr};')
+        out.append(code[last:m.start()])
+        out.append(repl)
+        last = m.end()
+    if not out:
+        return code
+    out.append(code[last:])
+    return ''.join(out)
 
 
 def run(code, ctx):
@@ -2349,6 +2426,7 @@ def run(code, ctx):
         code = _remove_redundant_base_ctor_calls(code, getattr(ctx, 'base_names', None))
 
     code = _rewrite_bool_return_condition(code, getattr(ctx, 'sig', ''))
+    code = _rewrite_early_return_zero(code)
 
     # [T12] M3：同名 lvar 重复声明归并（C2086/C2371/C2040 源头）
     code = dedupe_lvar_decls(code)
