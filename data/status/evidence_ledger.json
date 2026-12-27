@@ -10852,5 +10852,24 @@
       "verdict": "resolved",
       "note": "主库权威 loop /home/peng/workspace/earlyreturn_main_loop.log EXIT0: S2 248/248, errors0, L1 1412->1418 (+6, 0 lost), matched 4409/4731, link0; worktree loop5 /tmp/wt_earlyreturn_loop5.log 同读数; review-earlyreturn 两轮后 PASS; worktree commit da65cebf6 -> main cherry-pick 1d738cc9c; bool-return macro whitelist + guarded early-return-zero rewrite; readability/advisory existing drift unchanged, completeness pass."
     }
+  },
+  {
+    "id": "ev_0624",
+    "subject": "dtor complete-form source carrier batch (9 classes)",
+    "claim": "Nine dtor pairs have deleting ??_GCls at +pair size 30 calling complete ??1Cls by rel32; complete addresses current annotations are type=exclude, so dtor_intent chooses the deleting form as source; N18 strips delete/return and stage3 strips the self-dtor call -> empty cleanup. Stale pre-purge complete decomp (asm/pal3/decomp/_stale_purged_20261121) sizes match function_identity.json current sizes for all nine, confirming complete-form bodies. Remove type=exclude from complete entries and set role=complete_dtor/product_of=deleting so complete is source carrier; deleting becomes compiler product/declaration_only.",
+    "evidence_refs": [
+      "asm/pal3/function_identity.json",
+      "asm/pal3/decomp/_stale_purged_20261121",
+      "original/PAL3.exe:0x51b160/0x51b180/0x51c260/0x51c280/0x498c70/0x499030/0x479660/0x479680/0x44f030/0x44f050/0x529770/0x529790/0x451d80/0x451da0/0x46d4c0/0x46d4e0/0x483260/0x483380",
+      "pipeline/gen/dtor_intent.py"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-27",
+    "resolved": {
+      "date": "2026-12-27",
+      "verdict": "resolved",
+      "note": "主库权威 loop /home/peng/workspace/dtorbatch_main_loop.log EXIT0: apply100.9s/export484.3s/codegen884.3s(rc1 旧 compile_regression 232/248 TOLERATED)/probe331.1s/match152.8s; S2 248/248 errors0 matched4409/4731 L1 1418->1420 (+2, 0 lost) link0; metric L1 bytes42132/reloc12259(29.1%)/hidden8728(20.7%); sites total43695 ok10034 mismatch0 unresolved33661; targets ok660 mismatch37 unresolved48 unaligned40631; worktree loop /tmp/wt_rolecam_loop 同读数; review-dtor PASS; worktree commit79d99f842 main cherry-pick f4cdbc2bc; remaining 7 complete dtors partial due stage1 4d implicit strip + untyped members (follow-up)."
+    }
   }
 ]
