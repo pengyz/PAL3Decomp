@@ -10833,5 +10833,24 @@
       "verdict": "resolved",
       "note": "CEff split final: worktree 0f394dec2 / main 9e62122e1; worktree loop5 /tmp/wt_ceffsplit_loop5.log and main authoritative loop /home/peng/workspace/ceffsplit_main_loop2.log EXIT0; S2 248/248 (CEffectSimple.cpp new TU), errors 0, L1 1412 (main 1409 -> net +3; gained CEffect::Destroy/Render + CEffectSimple ctor/scalar dtor, 4 CEffect methods restored via +8 alignment fix; known loss CCBSystem::IsCmdReady 0x4db6c0 by signedness due CEffectSimple type view, documented. A1 3 methods moved: CEffectSimple::CreateOne 0x4c6290, CEffect::CreateOnePartical 0x4c5fa0, CEffect::DestroyOnePartical 0x4c60e0. A2 debt: CEffectSystem 20 methods still misnamed/non-owned and layout temporarily kept 360/+4 (PDB 344 deferred); do not claim PDB alignment. Review review-ceffsplit PASS after A1/A3 fixes (A2 debt non-blocking); IsCmdReady net +3 accepted/documented."
     }
+  },
+  {
+    "id": "ev_0623",
+    "subject": "stage3 bool-return macro + early-return-zero rewrites",
+    "claim": "VC6 shape evidence: LODWORD(...)==0 single return needs if/return-1/return-0; late-zero if/else can be reordered to early zero for 6 partial functions without L1 loss",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage3_cleanup.py:2293-2385",
+      "pipeline/gen/test_pipeline.py",
+      "/tmp/wt_earlyreturn_loop2.log",
+      "data/status/s4_l1_identity_cur.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-27",
+    "resolved": {
+      "date": "2026-12-27",
+      "verdict": "resolved",
+      "note": "主库权威 loop /home/peng/workspace/earlyreturn_main_loop.log EXIT0: S2 248/248, errors0, L1 1412->1418 (+6, 0 lost), matched 4409/4731, link0; worktree loop5 /tmp/wt_earlyreturn_loop5.log 同读数; review-earlyreturn 两轮后 PASS; worktree commit da65cebf6 -> main cherry-pick 1d738cc9c; bool-return macro whitelist + guarded early-return-zero rewrite; readability/advisory existing drift unchanged, completeness pass."
+    }
   }
 ]
