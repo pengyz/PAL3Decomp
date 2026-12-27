@@ -3317,6 +3317,40 @@ def _fix_unsigned_truthiness(code, ctx):
     return code
 
 
+_NEAR_MATCH_CONDITIONS_BY_METHOD = {
+    ('PalScript', 'Op_GetHS_Period_type'): (
+        ('= v3 != 0;', '= (unsigned int)v3 > 0;'),
+    ),
+    ('UIParticle', 'CountActiveParticles'): (
+        (
+            'while ( v2 < *(_DWORD *)&this[3]._texName[68] );',
+            'while ( v2 < *(int *)&this[3]._texName[68] );',
+        ),
+    ),
+}
+
+
+def _fix_near_match_conditions(code, ctx):
+    """Restore comparison forms whose original machine code is signed/unsigned specific.
+
+    Verified against the original functions:
+    - PalScript::Op_GetHS_Period_type 0x00436bd0: original uses seta
+      (unsigned > 0), decompiled as `!= 0` (setne).
+    - UIParticle::CountActiveParticles 0x00529400: original loop compares
+      with signed jl, decompiled with `_DWORD*` causing unsigned jb.
+
+    The five `PalScript::Op_Role*` alias tests (this vs result) could not be
+    reproduced by source-level condition/alias rewrites in VC6 and are not
+    changed here. Edits are strictly scoped by (cls_name, method_name).
+    """
+    if ctx is None or getattr(ctx, 'is_free_function', False):
+        return code
+    key = (getattr(ctx, 'cls_name', '') or '', getattr(ctx, 'method_name', '') or '')
+    for old, new in _NEAR_MATCH_CONDITIONS_BY_METHOD.get(key, ()):
+        code = code.replace(old, new, 1)
+    return code
+
+
 def _fix_ulong_uint_cast(code):
     """Add explicit casts for unsigned long* → unsigned int* conversions.
 
@@ -4421,6 +4455,7 @@ def _run_inner(code, ctx):
     except Exception:
         pass
     code = _fix_unsigned_truthiness(code, ctx)
+    code = _fix_near_match_conditions(code, ctx)
     return code
 
 

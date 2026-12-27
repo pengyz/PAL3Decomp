@@ -10991,5 +10991,55 @@
       "verdict": "resolved",
       "note": "主库权威 loop 2026-12-27 (pipeline/_logs/batch1_main_loop.log) EXIT0：S2 248/248、errors0、L1 1427→1444(+17,0丢失)，B 组 callee 参数改为 int、4 个 char caller 改为 unsigned __int8 后 5 个 callsite 均转 L1（SetSelectedTab/ForwardToBigMap/SelectBigMapTab2/3/4），共 7 callers/8 callsites；callee 自身 static-vs-thiscall 问题另案 partial。"
     }
+  },
+  {
+    "id": "ev_0629",
+    "subject": "PalScript alias condition / seta near-match group",
+    "claim": "5 个 PalScript Op_Role*（0x00434e50/0x00434e90/0x004350f0/0x00436240/0x00437ae0）原机器码在 mov edi,result 后 test edi,edi；decomp 写成 if (String && result) 导致生成测 eax。stage5 按函数将这些条件的 result 改测同值别名 v3（edi）可恢复原字节。另 Op_GetHS_Period_type 0x00436bd0 原码为 seta（unsigned >0），生成 v3!=0 → setne，stage5 改为 (unsigned int)v3 > 0。均函数作用域，期望 +6 L1。",
+    "evidence_refs": [
+      "original/PAL3.exe:0x00434e50-0x00434e85",
+      "original/PAL3.exe:0x00434e90-0x00434ec7",
+      "original/PAL3.exe:0x004350f0-0x00435125",
+      "original/PAL3.exe:0x00436240-0x00436277",
+      "original/PAL3.exe:0x00437ae0-0x00437b15",
+      "original/PAL3.exe:0x00436bd0-0x00436bff",
+      "asm/pal3/decomp/PalScript_Op_RoleScriptvoid_00434e50.json",
+      "asm/pal3/decomp/PalScript_Op_RoleCtrlvoid_00434e90.json",
+      "asm/pal3/decomp/PalScript_Op_RoleOverlapvoid_004350f0.json",
+      "asm/pal3/decomp/PalScript_Op_RoleScaleExvoid_00436240.json",
+      "asm/pal3/decomp/PalScript_Op_RoleSetLayerByObjvoid_00437ae0.json",
+      "asm/pal3/decomp/PalScript_Op_GetHS_Period_typevoid_00436bd0.json"
+    ],
+    "authority": "A",
+    "status": "contradicted",
+    "created": "2026-12-27",
+    "resolved": {
+      "date": "2026-12-27",
+      "verdict": "contradicted",
+      "note": "worktree loop /tmp/pal3_wt_dtorp0/pipeline/_logs/palscript_alias_loop.log: L1 1444->1445 only; Op_GetHS_Period_type seta match_L1 (+1), 5 Op_Role* alias replacements ineffective (still test eax; n_diff=1). Superseded by ev_0630."
+    }
+  },
+  {
+    "id": "ev_0630",
+    "subject": "near-match seta + signed loop (PalScript/UIParticle)",
+    "claim": "PalScript::Op_GetHS_Period_type 0x00436bd0 原码 seta (unsigned >0) vs 生成 setne；UIParticle::CountActiveParticles 0x00529400 原码 signed jl vs 生成 unsigned jb（decomp 右值 _DWORD*）；stage5 按 (cls,method) 改写为 (unsigned int)v3 > 0 与 *(int *)&this[3]._texName[68]；VC6 微编译确认 UIParticle jl 字节一致，seta 已在 worktree loop 将 L1 1444->1445；预期本批 +2 L1（1444->1446）。",
+    "evidence_refs": [
+      "original/PAL3.exe:0x00436bd0-0x00436bff",
+      "original/PAL3.exe:0x00529400-0x0052943e",
+      "asm/pal3/decomp/PalScript_Op_GetHS_Period_typevoid_00436bd0.json",
+      "asm/pal3/decomp/UIParticle_CountActiveParticlesvoid_00529400.json",
+      "pipeline/gen/stages/stage5_fixup.py",
+      "tests/test_near_match_conditions.py",
+      "data/status/s4_diff_detail.json",
+      "/tmp/pal3_wt_dtorp0/pipeline/_logs/palscript_alias_loop.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-27",
+    "resolved": {
+      "date": "2026-12-27",
+      "verdict": "resolved",
+      "note": "主库权威 loop pipeline/_logs/nearmatch_main_loop.log EXIT0: apply103.8/export481.7/codegen830.7/probe414.3/codegen-post8.3/match151.2s; S2 248/248 errors0 L1 1444->1446 (+2, 0 lost); matched 4409/4731; link0; PalScript::Op_GetHS_Period_type 0x00436bd0 and UIParticle::CountActiveParticles 0x00529400 both match_L1. review-nearmatch PASS. [metric] L1 bytes 42951 / reloc covered 12387 (28.8%) / hidden 8843 (20.6% L1 / 71.4% reloc); sites total43713 ok10047 mismatch0 unresolved33666; targets total43713 ok681 mismatch37 unresolved48 unaligned40617."
+    }
   }
 ]
