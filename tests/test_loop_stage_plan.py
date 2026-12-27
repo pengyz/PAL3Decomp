@@ -31,3 +31,10 @@ def test_probe_before_codegen_does_not_defer():
     stages = cli._normalize_loop_stages(['probe', 'codegen'])
     assert stages == ['probe', 'codegen']
     assert cli._loop_stage_args('codegen', stages) == ['all']
+
+
+def test_skip_ida_eligibility_requires_validation_stage():
+    assert cli._loop_skip_ida_eligible(cli.LOOP_ORDER)
+    assert not cli._loop_skip_ida_eligible(['apply', 'export'])
+    assert not cli._loop_skip_ida_eligible(['codegen'])
+    assert not cli._loop_skip_ida_eligible(['probe', 'match'])

@@ -23,6 +23,7 @@
   status [--strict]   只读状态预检：阶段顺序 / 三份基线对照 / 已知恒红门禁
   loop [opts]         一次跑完 apply→export→codegen→probe→match（可 --expect-* 断言基线）
                       --stages probe,match   只跑部分
+                      --skip-ida-if-fresh    注解与 IDA 产物未变时跳过 apply/export
                       --dry-run              只打印计划
                       --expect-s2 75/205 --expect-errors 2150 --expect-l1 35
   iterate [opts]      不可用（pipeline/iterate.py 不存在；会明确报错并退出 2）
@@ -73,6 +74,93 @@ if _PROJECT_DIR not in sys.path:
 
 from pipeline.config import cfg
 import pipeline.ratchet as ratchet
+from pipeline import ida_stamp
+
+
+def _ida_extra_inputs():
+    """Inputs outside data/annotations that apply_annotations.py reads.
+
+    `_import_gbengine_headers` reads include/gbengine/*.h (+ the prelude under
+    data/annotations, already covered), and the apply blocked-struct ledger is
+    read/written by apply.  A change to either must invalidate the stamp.
+    `data/status/enum_reconcile.json` is an apply OUTPUT, not an input, so it
+    must not be listed here.
+    """
+    root = Path(_PROJECT_DIR)
+    return [
+        ("gbengine_headers", root / "include" / "gbengine"),
+        ("apply_blocked_structs", root / "data" / "status" / "apply_blocked_structs.json"),
+    ]
+
+
+def _ida_stamp_paths():
+    base = cfg.decomp_dir.parent
+    return (base / "ida_apply_stamp.json",
+            base / "ida_input_stamp.json",
+            base / "ida_structs.json")
+
+
+def _expected_export_skip_addresses():
+    """Deleting-dtor addresses whose SKIP is a compiler-product artifact.
+
+    Only classes that also annotate a non-deleting ``complete_dtor`` sibling
+    may SKIP a deleting dtor: stage1 then synthesizes the wrapper from that
+    sibling.  A class with no complete_dtor (for example PalScriptProgressTimer
+    or PalScriptFadeOutTimer) may be using the deleting entry as its only
+    destructor definition, so its SKIP must remain fatal.  If an address is
+    shared with such a class, it is blocked even when another class has a
+    sibling.
+    """
+    skipped = set()
+    blocked = set()
+    structs = Path(cfg.annotations_dir) / "structs"
+    for path in structs.glob("*.json"):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        complete = set()
+        deleting = set()
+        for va, method in (data.get("methods") or {}).items():
+            if not isinstance(method, dict):
+                continue
+            role = method.get("role")
+            if role not in ("complete_dtor", "scalar_deleting_dtor"):
+                continue
+            try:
+                address = int(va, 0)
+            except ValueError:
+                continue
+            if role == "complete_dtor":
+                complete.add(address)
+            else:
+                deleting.add(address)
+        if complete:
+            skipped |= deleting
+        else:
+            blocked |= deleting
+    return skipped - blocked
+
+
+def _export_log_has_failures():
+    """True if the export log shows a FAIL or an unexpected per-function SKIP."""
+    log = os.path.join(_PROJECT_DIR, "pipeline", "ida", "_logs",
+                       "pal3_export_only_log.txt")
+    try:
+        with open(log, encoding="utf-8", errors="replace") as f:
+            text = f.read()
+    except OSError:
+        return True
+    if "[!] FAIL" in text:
+        return True
+    allowed_skips = _expected_export_skip_addresses()
+    for line in text.splitlines():
+        if "[!] SKIP " not in line:
+            continue
+        match = re.search(r"\[!\] SKIP 0x([0-9A-Fa-f]+)", line)
+        if match is None or int(match.group(1), 16) not in allowed_skips:
+            return True
+    return False
 
 
 def _config_set(args):
@@ -374,6 +462,20 @@ def cmd_apply():
         print("  Run 'python pipeline/cli.py init' first.")
         sys.exit(1)
 
+    # Applying annotations mutates the work IDB: any older freshness stamp is
+    # immediately untrustworthy.  Capture the input state before apply so a
+    # concurrent annotation edit cannot be certified after the fact.
+    pending_path, stamp_path, _structs_path = _ida_stamp_paths()
+    for _p in (pending_path, stamp_path):
+        try:
+            _p.unlink()
+        except FileNotFoundError:
+            pass
+        except OSError as _e:
+            print("[WARN] could not remove stale freshness stamp %s: %s" % (_p, _e))
+    extra_inputs = _ida_extra_inputs()
+    pre_apply_hash = ida_stamp.inputs_digest(cfg.annotations_dir, extra_inputs)
+
     print("APPLY: updating annotations in %s ..." % cfg.idb_work.name)
     ok = _run_ida('apply_annotations.py', cfg.idb_work)
     vtok = _run_ida('fix_vtable_types.py', cfg.idb_work)
@@ -395,6 +497,18 @@ def cmd_apply():
         print("   IDB may be stale. Do not trust export/codegen/match output before")
         print("   re-running apply and verifying.")
     _run_invariants_advisory()
+    if ok and vtok:
+        post_apply_hash = ida_stamp.inputs_digest(cfg.annotations_dir, extra_inputs)
+        if pre_apply_hash and post_apply_hash == pre_apply_hash:
+            if ida_stamp.write_pending(pending_path, cfg.annotations_dir, cfg.idb_work,
+                                       extra_inputs, expected_digest=pre_apply_hash):
+                print("[apply] freshness handoff stamp: %s" % pending_path)
+            else:
+                print("[WARN] could not write freshness handoff stamp: %s" % pending_path)
+        else:
+            print("[WARN] apply inputs changed during apply; freshness stamp will NOT be written")
+    elif ok and not vtok:
+        print("[WARN] vtable refresh failed; freshness stamp will NOT be written")
     print()
     print("Next: python pipeline/cli.py export")
 
@@ -418,13 +532,40 @@ def cmd_export(fast=False):
 
     # ---- S1 射程 export（2026-10-09）----
     # 经环境变量传给 export_full.py（idat -S 场景下最可靠的参数通道）。
-    # 设计要点 0：EXPORT_OUTDIR 使射程结果写独立目录，主 asm/pal3/decomp/ 零改动。
+    # 设计要点 0：EXPORT_FUNC/EXPORT_CLASS+EXPORT_OUTDIR 使射程结果写独立目录；
+    # 注意 export_full 的 scoped 判定只由 EXPORT_FUNC/EXPORT_CLASS 决定，且
+    # scoped 路径仍会重写官方 asm/pal3/ida_structs.json、vtables.json。
     _sc = {k: v for k, v in (('EXPORT_FUNC', os.environ.get('EXPORT_FUNC')),
                              ('EXPORT_CLASS', os.environ.get('EXPORT_CLASS')),
                              ('EXPORT_OUTDIR', os.environ.get('EXPORT_OUTDIR'))) if v}
+    is_scoped = bool(os.environ.get('EXPORT_FUNC') or os.environ.get('EXPORT_CLASS'))
     if _sc:
         env = dict(env or os.environ, **_sc)
-        print("EXPORT (scoped): %s" % _sc)
+        if is_scoped:
+            print("EXPORT (scoped): %s" % _sc)
+        else:
+            print("[export] EXPORT_OUTDIR set without EXPORT_FUNC/EXPORT_CLASS; "
+                  "export_full runs the full path anyway")
+
+    # Any export can overwrite official decomp/structs artifacts (even a scoped
+    # export rewrites ida_structs.json/vtables.json).  Invalidate the old stamp
+    # BEFORE the destructive export so a crash/kill cannot leave a stale stamp
+    # certifying a partially-cleared decomp directory.
+    pending_path, stamp_path, structs_path = _ida_stamp_paths()
+    try:
+        stamp_path.unlink()
+    except FileNotFoundError:
+        pass
+    except OSError as _e:
+        print("[WARN] could not remove stale freshness stamp %s: %s" % (stamp_path, _e))
+    extra_inputs = _ida_extra_inputs()
+    expected_digest = None
+    if not fast and not is_scoped:
+        _ok_pre, expected_digest, _pre_reason = ida_stamp.export_precheck(
+            pending_path, cfg.annotations_dir, cfg.idb_work, extra_inputs)
+        if not _ok_pre:
+            print("[export] freshness stamp will NOT be written: %s" % _pre_reason)
+            expected_digest = None
     ok = _run_ida('export_full.py', cfg.idb_work, env=env)
     if ok:
         print("-> OK: decomp JSON exported")
@@ -451,6 +592,21 @@ def cmd_export(fast=False):
             print("[WARN] 导出产物与注解的透传字段不一致（详见上表）。下游按**注解**值"
                   "工作 —— 请确认这是预期内的迁移期状态，否则先同步注解或 IDB。")
     _run_invariants_advisory()
+    # Only a full, non-fast export that passed the apply handoff and has no
+    # per-function failures in its log may certify a later
+    # `loop --skip-ida-if-fresh`.  A partial/failed export must never leave a
+    # stamp (the old stamp was already removed before export started).
+    if expected_digest is not None:
+        if _export_log_has_failures():
+            print("[export] freshness stamp will NOT be written: export log is missing "
+                  "or contains [!] FAIL or unexpected per-function SKIP entries")
+        elif ida_stamp.write_stamp(stamp_path, cfg.annotations_dir, cfg.idb_work,
+                                   structs_path, extra_inputs,
+                                   expected_digest=expected_digest):
+            print("[export] freshness stamp: %s" % stamp_path)
+        else:
+            print("[export] freshness stamp will NOT be written: apply inputs changed "
+                  "during export or stamp write failed")
     print()
     print("Next: python pipeline/cli.py codegen all")
 
@@ -1283,6 +1439,22 @@ def _loop_stage_args(name, stages):
     return LOOP_STAGES[name]
 
 
+def _loop_skip_ida_eligible(stages):
+    """Only a plan that validates codegen may skip the IDA refresh."""
+    if not all(s in stages for s in ('apply', 'export', 'codegen')):
+        return False
+    return (stages.index('apply') < stages.index('codegen')
+            and stages.index('export') < stages.index('codegen'))
+
+
+def _loop_skip_ida_stages(stages, fresh):
+    """Return (stages_without_ida, skipped_stages); no-op unless fresh+eligible."""
+    if not fresh or not _loop_skip_ida_eligible(stages):
+        return list(stages), []
+    skipped = [s for s in stages if s in ('apply', 'export')]
+    return [s for s in stages if s not in ('apply', 'export')], skipped
+
+
 def cmd_loop(argv):
     """一次跑完完整迭代（apply→export→codegen→probe→match），可选 `--expect-*` 断言基线。
 
@@ -1290,6 +1462,7 @@ def cmd_loop(argv):
 
         python pipeline/cli.py loop                        # 全链路
         python pipeline/cli.py loop --stages probe,match   # 只跑部分
+        python pipeline/cli.py loop --skip-ida-if-fresh    # 注解/IDA 产物未变则跳过 apply/export
         python pipeline/cli.py loop --dry-run              # 只打印计划
         python pipeline/cli.py loop --expect-s2 75/205 --expect-errors 2150 --expect-l1 35
     """
@@ -1300,6 +1473,8 @@ def cmd_loop(argv):
         for i, s in enumerate(LOOP_ORDER, 1):
             args = ['all', '--defer-post'] if s == 'codegen' else LOOP_STAGES[s]
             print('  %d. python pipeline/cli.py %s %s' % (i, s, ' '.join(args)))
+        if '--skip-ida-if-fresh' in argv:
+            print('  (--skip-ida-if-fresh: stamp 新鲜时 apply/export 将跳过)')
         sys.exit(0)
 
     stages = LOOP_ORDER
@@ -1313,6 +1488,23 @@ def cmd_loop(argv):
     if unknown:
         print('[loop] 未知阶段: %s（可选 %s）' % (', '.join(unknown), ', '.join(LOOP_ORDER)))
         sys.exit(2)
+
+    skipped_ida = []
+    if '--skip-ida-if-fresh' in argv:
+        if not _loop_skip_ida_eligible(stages):
+            print('[loop] --skip-ida-if-fresh ignored: stages must include apply, export, '
+                  'codegen in dependency order')
+        else:
+            _pending_path, stamp_path, structs_path = _ida_stamp_paths()
+            fresh, reason = ida_stamp.freshness(
+                stamp_path, cfg.annotations_dir, cfg.idb_work, structs_path,
+                _ida_extra_inputs())
+            stages, skipped_ida = _loop_skip_ida_stages(stages, fresh)
+            if skipped_ida:
+                print('[loop] --skip-ida-if-fresh: %s；跳过 %s'
+                      % (reason, ', '.join(skipped_ida)))
+            else:
+                print('[loop] --skip-ida-if-fresh: 不跳过 apply/export（%s）' % reason)
 
     def _opt(name):
         for i, a in enumerate(argv):
@@ -1342,7 +1534,8 @@ def cmd_loop(argv):
 
     logdir = os.path.join(_PROJECT_DIR, 'pipeline', '_logs')
     os.makedirs(logdir, exist_ok=True)
-    report = {'stages': {}, 'expect': exp, 'tolerated': [], 'failed': []}
+    report = {'stages': {}, 'expect': exp, 'tolerated': [], 'failed': [],
+              'skipped_ida': skipped_ida}
     for name in stages:
         cmd = ([sys.executable, os.path.join(_PIPELINE_DIR, 'cli.py'), name]
                + _loop_stage_args(name, stages))
@@ -1408,6 +1601,8 @@ def cmd_loop(argv):
     print('=' * 72)
     print('[loop] 汇总: ' + ' · '.join(
         '%s rc=%s/%ss' % (k, v['rc'], v['secs']) for k, v in report['stages'].items()))
+    if skipped_ida:
+        print('[loop] 已跳过（--skip-ida-if-fresh）: %s' % ', '.join(skipped_ida))
     if report['tolerated']:
         print('[loop] 容错通过（已知恒红，非本次引入）: %s' % ', '.join(report['tolerated']))
     # ⚠️ 必须**先落盘** `_loop_last.json` 再收集状态/断言 —— 否则 `--expect-l1` 读不到本次读数
