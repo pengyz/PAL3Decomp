@@ -11041,5 +11041,55 @@
       "verdict": "resolved",
       "note": "主库权威 loop pipeline/_logs/nearmatch_main_loop.log EXIT0: apply103.8/export481.7/codegen830.7/probe414.3/codegen-post8.3/match151.2s; S2 248/248 errors0 L1 1444->1446 (+2, 0 lost); matched 4409/4731; link0; PalScript::Op_GetHS_Period_type 0x00436bd0 and UIParticle::CountActiveParticles 0x00529400 both match_L1. review-nearmatch PASS. [metric] L1 bytes 42951 / reloc covered 12387 (28.8%) / hidden 8843 (20.6% L1 / 71.4% reloc); sites total43713 ok10047 mismatch0 unresolved33666; targets total43713 ok681 mismatch37 unresolved48 unaligned40617."
     }
+  },
+  {
+    "id": "ev_0631",
+    "subject": "near-match round 2: Op_RolePathOut signed compare / InvalidateSnapH NaN immediate",
+    "claim": "PalScript::Op_RolePathOut 0x00434d90 original uses signed jl at offset 118 (3b d1 7c 0a) while decompiled _DWORD* generates unsigned jb (72 0a); rewrite String+4 comparison to int < 5. PAL3::InvalidateSnapH 0x004bded0 original stores immediate 0xffffffff (NaN bit pattern) while generated NAN loads _nan_bytes 0x7fc00000; rewrite to unsigned immediate store. Expected +2 L1.",
+    "evidence_refs": [
+      "original/PAL3.exe:0x00434d90-0x00434e4b",
+      "original/PAL3.exe:0x004bded0-0x004bded6",
+      "asm/pal3/decomp/PalScript_Op_RolePathOutvoid_00434d90.json",
+      "asm/pal3/decomp/PAL3_InvalidateSnapHvoid_004bded0.json",
+      "pal3/src/Script/PalScript.cpp:1707",
+      "pal3/src/GameBase/PAL3.cpp:3421",
+      "pipeline/gen/stages/stage5_fixup.py:3320",
+      "tests/test_near_match_conditions.py"
+    ],
+    "authority": "A",
+    "status": "contradicted",
+    "created": "2026-12-27",
+    "resolved": {
+      "date": "2026-12-27",
+      "verdict": "contradicted",
+      "note": "First trial loop L1 1447 (only PAL3::InvalidateSnapH +1): RolePathOut rewrite targeted wrong compare (<5 became jge, new diff 134) and did not change the real diff at 118; rule corrected to cast runtimeState to int; PAL3 part valid and re-registered in ev_0632"
+    }
+  },
+  {
+    "id": "ev_0632",
+    "subject": "near-match round 2b: Op_RolePathOut signed runtimeState compare / InvalidateSnapH NaN immediate",
+    "claim": "PalScript::Op_RolePathOut 0x00434d90 original signed jl at offset 118 compares m_nState >= runtimeState (runtimeState *_DWORD unsigned gives unsigned jb); cast runtimeState to int. PAL3::InvalidateSnapH 0x004bded0 original stores immediate 0xffffffff (NaN bit pattern); generated NAN loads _nan_bytes 0x7fc00000; rewrite to unsigned immediate store. Expected +2 L1 from 1446.",
+    "evidence_refs": [
+      "original/PAL3.exe:0x00434d90-0x00434e4b",
+      "original/PAL3.exe:0x004bded0-0x004bded6",
+      "asm/pal3/decomp/PalScript_Op_RolePathOutvoid_00434d90.json",
+      "asm/pal3/decomp/PAL3_InvalidateSnapHvoid_004bded0.json",
+      "pal3/src/Script/PalScript.cpp:1702",
+      "pal3/src/GameBase/PAL3.cpp:3421",
+      "pipeline/gen/stages/stage5_fixup.py:3320",
+      "tests/test_near_match_conditions.py",
+      "pipeline/gen/stages/stage5_fixup.py:3330",
+      "pipeline/gen/stages/stage5_fixup.py:3336",
+      "include/pal3/ida_defs.h:173-174",
+      "docs/knowledge/gotcha_l1_reloc_dontcare_three_qualifications.md"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-27",
+    "resolved": {
+      "date": "2026-12-27",
+      "verdict": "resolved",
+      "note": "Final main-repo authoritative loop pipeline/_logs/nearmatch2b_main_loop.log EXIT0: S2 248/248, errors0, L1 ratchet previous 1447 -> current 1448, matched 4409/4731; batch net 1446→1448 (+2, 0 lost), including the ev_0631 failed trial at 1447 (nearmatch2_main_loop.log, only InvalidateSnapH gained). New L1: PAL3::InvalidateSnapH 0x004bded0, PalScript::Op_RolePathOut 0x00434d90. semantic 28→27, L1+sem 1475→1475 (RolePathOut promoted from semantic near-match to L1, not a loss). L1 three qualifications: truncation / 4-byte reloc dont-care / hidden differences; [metric] L1 bytes 43145 | reloc covered 12431 (28.8%) | hidden 8884 (20.6% L1 / 71.5% reloc); sites total 43711 ok 10048 mismatch 0 unresolved 33663; targets total 43711 ok 689 mismatch 37 unresolved 48 unaligned 40604. Tests 13 passed (6 near-match + 7 unsigned). Review-nearmatch2 PASS. First trial failed (ev_0631) due wrong <5u compare; corrected rule uses (int)runtimeState; the String+4 <5u test remains unsigned jae (guarded by test)."
+    }
   }
 ]

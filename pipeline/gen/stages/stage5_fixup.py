@@ -3327,6 +3327,18 @@ _NEAR_MATCH_CONDITIONS_BY_METHOD = {
             'while ( v2 < *(int *)&this[3]._texName[68] );',
         ),
     ),
+    ('PalScript', 'Op_RolePathOut'): (
+        (
+            'SceneObject->m_partyActor.m_nState >= *(_DWORD *)UISceneUpdate()->m_aSceneRuntimeState',
+            'SceneObject->m_partyActor.m_nState >= (int)*(_DWORD *)UISceneUpdate()->m_aSceneRuntimeState',
+        ),
+    ),
+    ('PAL3', 'InvalidateSnapH'): (
+        (
+            'this->m_snaph = NAN;',
+            '*(unsigned int *)&this->m_snaph = 0xffffffffu;',
+        ),
+    ),
 }
 
 
@@ -3338,6 +3350,11 @@ def _fix_near_match_conditions(code, ctx):
       (unsigned > 0), decompiled as `!= 0` (setne).
     - UIParticle::CountActiveParticles 0x00529400: original loop compares
       with signed jl, decompiled with `_DWORD*` causing unsigned jb.
+    - PalScript::Op_RolePathOut 0x00434d90: original signed jl on
+      `m_nState >= runtimeState`; generated unsigned jb because runtimeState
+      is `_DWORD*` (cast to `int`).
+    - PAL3::InvalidateSnapH 0x004bded0: original stores immediate 0xffffffff
+      (NaN bit pattern); generated `NAN` loads `_nan_bytes` (0x7fc00000).
 
     The five `PalScript::Op_Role*` alias tests (this vs result) could not be
     reproduced by source-level condition/alias rewrites in VC6 and are not

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage5 near-match comparison fixes (PalScript seta / UIParticle signed loop)."""
+"""Stage5 near-match comparison fixes (signed comparisons / NaN bit pattern)."""
 import importlib.util
 import os
 import sys
@@ -42,6 +42,26 @@ def test_role_alias_conditions_are_not_rewritten():
     for method in ('Op_RoleScript', 'Op_RoleCtrl', 'Op_RoleOverlap',
                    'Op_RoleScaleEx', 'Op_RoleSetLayerByObj'):
         assert s5._fix_near_match_conditions(src, _ctx('PalScript', method)) == src
+
+
+def test_palscript_role_pathout_signed_compare():
+    old = ('          else if ( SceneObject->m_partyActor.m_nState >= '
+           '*(_DWORD *)UISceneUpdate()->m_aSceneRuntimeState )\n')
+    new = ('          else if ( SceneObject->m_partyActor.m_nState >= '
+           '(int)*(_DWORD *)UISceneUpdate()->m_aSceneRuntimeState )\n')
+    assert s5._fix_near_match_conditions(old, _ctx('PalScript', 'Op_RolePathOut')) == new
+    assert s5._fix_near_match_conditions(old, _ctx('PalScript', 'Op_Other')) == old
+    assert s5._fix_near_match_conditions(old, _ctx('Other', 'Op_RolePathOut')) == old
+    # The String+4 unsigned comparison must remain untouched.
+    five = '          if ( *((_DWORD *)String + 1) < 5u && x )\n'
+    assert s5._fix_near_match_conditions(five, _ctx('PalScript', 'Op_RolePathOut')) == five
+
+
+def test_pal3_invalidate_snaph_bit_pattern():
+    src = '  this->m_snaph = NAN;\n'
+    expected = '  *(unsigned int *)&this->m_snaph = 0xffffffffu;\n'
+    assert s5._fix_near_match_conditions(src, _ctx('PAL3', 'InvalidateSnapH')) == expected
+    assert s5._fix_near_match_conditions(src, _ctx('PAL3', 'Other')) == src
 
 
 def test_none_and_free_untouched():
