@@ -126,7 +126,8 @@
    "source": "vtable_gap_fill_v1(from CCBParabolaWindow.json) | [T142R] 同 CCBParabolaWindow.json 0x0051C260（跨类重复条目同名同步）：T138 形 objdump A 级=call 0x51C280(完整析构,vptr 0x57058C)+test flag+operator delete+ret 4 ⇒ 真标量删除析构"
   },
   "0x0051c280": {
-   "evidence_level": "unverified",
+   "evidence_level": "A",
+   "source": "ev_0624: complete dtor source carrier; deleting ??_G 0x0051c260 (30B) calls this address; stale decomp size 79 matches function_identity.json",
    "flags": [
     "dtor"
    ],
@@ -141,7 +142,8 @@
     "return": "void",
     "varargs": false
    },
-   "type": "exclude"
+   "role": "complete_dtor",
+   "product_of": "0x0051c260"
   },
   "0x0051c880": {
    "adjudication": "shared_impl",
