@@ -1439,6 +1439,20 @@ def _loop_stage_args(name, stages):
     return LOOP_STAGES[name]
 
 
+def _loop_stage_env(name, base_env=None):
+    """Environment override for a loop stage.
+
+    Class-level codegen parallelizes via CODEGEN_JOBS; the loop opts into up to
+    4 workers by default while letting an explicit environment value win.
+    """
+    env = os.environ if base_env is None else base_env
+    if name == 'codegen' and 'CODEGEN_JOBS' not in env:
+        out = env.copy()
+        out['CODEGEN_JOBS'] = str(max(1, min(4, os.cpu_count() or 1)))
+        return out
+    return None
+
+
 def _loop_skip_ida_eligible(stages):
     """Only a plan that validates codegen may skip the IDA refresh."""
     if not all(s in stages for s in ('apply', 'export', 'codegen')):
@@ -1545,7 +1559,8 @@ def cmd_loop(argv):
         # encoding='utf-8'：子进程经 force_utf8_stdio 的 PYTHONIOENCODING 传播以 UTF-8 写出，
         # 此处必须同规解码（默认 locale=gbk 会把日志/解析文本解成乱码）。
         proc = subprocess.run(cmd, cwd=_PROJECT_DIR, capture_output=True, text=True,
-                              encoding='utf-8', errors='replace')
+                              encoding='utf-8', errors='replace',
+                              env=_loop_stage_env(name))
         secs = round(time.time() - t0, 1)
         text = (proc.stdout or '') + (proc.stderr or '')
         logfile = os.path.join(logdir, 'loop_%s.log' % name)

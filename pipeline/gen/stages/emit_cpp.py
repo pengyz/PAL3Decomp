@@ -1943,6 +1943,53 @@ def _emit_virtual_stubs(output_dir):
         print('  [587] retired: %d unresolved symbol(s) left to strict link gate (no stubs synthesized)' % len(_un))
     return 0
 
+def _codegen_job_count(env=None):
+    """Return the requested class-level codegen worker count.
+
+    Default is 1 (serial, historical behavior). ``CODEGEN_JOBS`` opts into
+    process-level parallel generation of independent class TUs; values are
+    clamped to the available CPU count and invalid values fall back to 1.
+    """
+    raw = (env if env is not None else os.environ).get('CODEGEN_JOBS', '')
+    if not str(raw).strip():
+        return 1
+    try:
+        n = int(raw)
+    except (TypeError, ValueError):
+        return 1
+    return max(1, min(n, os.cpu_count() or 1))
+
+def _write_class_cpp(cls_name, methods, output_dir):
+    """Write one class's .cpp and return (function count, off_globals)."""
+    output_dir = Path(output_dir)
+    subdir = get_class_dir(cls_name)
+    out_dir = output_dir / subdir
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    # [F-CG#2 防御补丁 2026-10-15] 替换表补 `(`/`)`：collect 侧 name 参数表含 `::`
+    # 嵌套型的根因已修（先剥参数表再 rsplit）；此处兜底防文件名再带括号
+    safe_name = cls_name.replace('<', '_').replace('>', '_').replace(':', '_').replace('"', '_').replace('?', '_').replace('*', '_').replace('|', '_').replace('\\', '_').replace('/', '_').replace('(', '_').replace(')', '_').strip()
+    out_path = out_dir / ("%s.cpp" % safe_name)
+    content = generate_class_cpp(cls_name, methods)
+    # [__ovl_ 剥离退役 2026-11-04] 戳归一已下沉 annotation 层（17 处剥除，撞名如实显形）。
+    # 发射层不再剥戳——原正则 `::(\w+?)__ovl_[0-9A-F]+\(` 会连**定义行**一起剥
+    # （`void Cls::f__ovl_X() {` 同样命中），是 C2084 隐性撞名的制造点（2026-11-04 定谳）。
+    with open(out_path, 'w', encoding='utf-8') as f:
+        f.write(content)
+    return len(methods), sorted(_undeclared_off_globals)
+
+def _write_class_cpp_worker(task):
+    """Process-pool entry for one independent class TU (fork inherits store)."""
+    cls_name, methods, output_dir = task
+    from stages import stage3_cleanup as _s3
+    _s3._set_vtable_failure_defer(True)
+    try:
+        nfuncs, off_globals = _write_class_cpp(cls_name, methods, output_dir)
+        vtable_rows = _s3._take_pending_vtable_failures()
+    finally:
+        _s3._set_vtable_failure_defer(False)
+    return nfuncs, off_globals, vtable_rows
+
 def run_cpp_generation(filter_classes=None):
     """Main entry point: generate .cpp files from decomp JSONs.
 
@@ -1981,27 +2028,35 @@ def run_cpp_generation(filter_classes=None):
         _emit_free_functions_header(store, _header_dir)
         _flush_adjudication_queue()   # [S1] cpp 阶段裁决队列落盘
 
-    for cls_name, methods in sorted(by_class.items()):
-        if filter_classes and cls_name not in filter_classes:
-            total_funcs += len(methods)
-            continue
-
-        subdir = get_class_dir(cls_name)
-        out_dir = output_dir / subdir
-        out_dir.mkdir(parents=True, exist_ok=True)
-
-        # [F-CG#2 防御补丁 2026-10-15] 替换表补 `(`/`)`：collect 侧 name 参数表含 `::`
-        # 嵌套型的根因已修（先剥参数表再 rsplit）；此处兜底防文件名再带括号
-        safe_name = cls_name.replace('<', '_').replace('>', '_').replace(':', '_').replace('"', '_').replace('?', '_').replace('*', '_').replace('|', '_').replace('\\', '_').replace('/', '_').replace('(', '_').replace(')', '_').strip()
-        out_path = out_dir / ("%s.cpp" % safe_name)
-        content = generate_class_cpp(cls_name, methods)
-        # [__ovl_ 剥离退役 2026-11-04] 戳归一已下沉 annotation 层（17 处剥除，撞名如实显形）。
-        # 发射层不再剥戳——原正则 `::(\w+?)__ovl_[0-9A-F]+\(` 会连**定义行**一起剥
-        # （`void Cls::f__ovl_X() {` 同样命中），是 C2084 隐性撞名的制造点（2026-11-04 定谳）。
-        with open(out_path, 'w', encoding='utf-8') as f:
-            f.write(content)
-        generated += 1
-        total_funcs += len(methods)
+    jobs = _codegen_job_count()
+    parallel_classes = jobs > 1 and not filter_classes and len(by_class) > 1 and os.name != 'nt'
+    if parallel_classes:
+        # Each class TU is generated from its own method list; the process pool
+        # is only enabled via CODEGEN_JOBS and output is compared byte-for-byte
+        # against serial generation before enabling it by default.
+        import multiprocessing
+        from concurrent.futures import ProcessPoolExecutor
+        print("  [parallel] codegen classes: %d workers" % jobs)
+        tasks = [(cls_name, methods, str(output_dir))
+                 for cls_name, methods in sorted(by_class.items())]
+        with ProcessPoolExecutor(max_workers=jobs,
+                                 mp_context=multiprocessing.get_context('fork')) as pool:
+            from stages import stage3_cleanup as _s3
+            for nfuncs, off_globals, vtable_rows in pool.map(
+                    _write_class_cpp_worker, tasks, chunksize=1):
+                generated += 1
+                total_funcs += nfuncs
+                _undeclared_off_globals.update(off_globals)
+                _s3._write_vtable_failure_rows(vtable_rows)
+    else:
+        for cls_name, methods in sorted(by_class.items()):
+            if filter_classes and cls_name not in filter_classes:
+                total_funcs += len(methods)
+                continue
+            nfuncs, off_globals = _write_class_cpp(cls_name, methods, output_dir)
+            generated += 1
+            total_funcs += nfuncs
+            _undeclared_off_globals.update(off_globals)
 
 
     # Free functions

@@ -38,3 +38,11 @@ def test_skip_ida_eligibility_requires_validation_stage():
     assert not cli._loop_skip_ida_eligible(['apply', 'export'])
     assert not cli._loop_skip_ida_eligible(['codegen'])
     assert not cli._loop_skip_ida_eligible(['probe', 'match'])
+
+
+def test_loop_codegen_env_defaults_to_parallel(monkeypatch):
+    monkeypatch.delenv('CODEGEN_JOBS', raising=False)
+    env = cli._loop_stage_env('codegen')
+    assert env['CODEGEN_JOBS'] == str(max(1, min(4, os.cpu_count() or 1)))
+    assert cli._loop_stage_env('probe') is None
+    assert cli._loop_stage_env('codegen', {'CODEGEN_JOBS': '2'}) is None

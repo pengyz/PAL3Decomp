@@ -714,6 +714,9 @@ _VTBL_FAILURE_ROW = '| `%s::%s` | %s | `%s` | %d | %s | `%s` |\n'
 _VTBL_INDEX = None              # 懒加载的解析链索引（测试直接注入）
 _VTBL_FAILURE_WRITTEN = set()   # 已写入的 key（含从既有文件恢复的）
 _VTBL_FAILURE_LOADED = set()    # 已做过"既有行恢复"的台账路径
+_VTBL_FAILURE_DEFERRED = False  # codegen 并行 worker：只返回行，由父进程顺序写
+_VTBL_FAILURE_PENDING = []
+_VTBL_FAILURE_PENDING_KEYS = set()
 
 _VTBL_FN_CAST = re.compile(
     r'^(?P<ret>.*?)\(\s*(?:__thiscall|__stdcall|__cdecl|__fastcall)?\s*'
@@ -1234,6 +1237,48 @@ def _load_failure_keys(path):
         return
 
 
+def _set_vtable_failure_defer(enabled):
+    """Parallel codegen workers collect rows; the parent writes them in order."""
+    global _VTBL_FAILURE_DEFERRED
+    _VTBL_FAILURE_DEFERRED = bool(enabled)
+    if not enabled:
+        _VTBL_FAILURE_PENDING.clear()
+        _VTBL_FAILURE_PENDING_KEYS.clear()
+
+
+def _take_pending_vtable_failures():
+    rows = list(_VTBL_FAILURE_PENDING)
+    _VTBL_FAILURE_PENDING.clear()
+    _VTBL_FAILURE_PENDING_KEYS.clear()
+    return rows
+
+
+def _write_vtable_failure_row(path, key, row_text):
+    if path not in _VTBL_FAILURE_LOADED:
+        _VTBL_FAILURE_LOADED.add(path)
+        _load_failure_keys(path)
+    if key in _VTBL_FAILURE_WRITTEN:
+        return
+    _VTBL_FAILURE_WRITTEN.add(key)
+    try:
+        fresh = (not os.path.exists(path)) or os.path.getsize(path) == 0
+        d_dir = os.path.dirname(path)
+        if d_dir and not os.path.isdir(d_dir):
+            os.makedirs(d_dir, exist_ok=True)
+        with open(path, 'a', encoding='utf-8') as fh:
+            if fresh:
+                fh.write(_VTBL_FAILURE_HEADER)
+            fh.write(row_text)
+    except OSError as _e:
+        sys.stderr.write('[stage3] vtable failure ledger write failed (%s): %r\n'
+                         % (path, _e))
+
+
+def _write_vtable_failure_rows(rows):
+    for path, key, row_text in rows:
+        _write_vtable_failure_row(path, key, row_text)
+
+
 def _record_vtable_failure(ctx, d, reason, call_text=''):
     """失败记账（追加 + 幂等）。I/O 失败只报 stderr，绝不吞掉其它异常。"""
     try:
@@ -1251,24 +1296,21 @@ def _record_vtable_failure(ctx, d, reason, call_text=''):
     if path not in _VTBL_FAILURE_LOADED:
         _VTBL_FAILURE_LOADED.add(path)
         _load_failure_keys(path)
-    if key in _VTBL_FAILURE_WRITTEN:
+    if _VTBL_FAILURE_DEFERRED:
+        if key in _VTBL_FAILURE_PENDING_KEYS:
+            return
+        _VTBL_FAILURE_PENDING_KEYS.add(key)
+        row_text = _VTBL_FAILURE_ROW % (
+            cls, method, str(d.get('form', '')), str(d.get('cls_hint', '') or ''),
+            off, str(reason),
+            ' '.join(str(call_text).split()).replace('|', '\\|')[:180])
+        _VTBL_FAILURE_PENDING.append((path, key, row_text))
         return
-    _VTBL_FAILURE_WRITTEN.add(key)
-    try:
-        fresh = (not os.path.exists(path)) or os.path.getsize(path) == 0
-        d_dir = os.path.dirname(path)
-        if d_dir and not os.path.isdir(d_dir):
-            os.makedirs(d_dir, exist_ok=True)
-        with open(path, 'a', encoding='utf-8') as fh:
-            if fresh:
-                fh.write(_VTBL_FAILURE_HEADER)
-            fh.write(_VTBL_FAILURE_ROW % (
-                cls, method, str(d.get('form', '')), str(d.get('cls_hint', '') or ''),
-                off, str(reason),
-                ' '.join(str(call_text).split()).replace('|', '\\|')[:180]))
-    except OSError as _e:
-        sys.stderr.write('[stage3] vtable failure ledger write failed (%s): %r\n'
-                         % (path, _e))
+    row_text = _VTBL_FAILURE_ROW % (
+        cls, method, str(d.get('form', '')), str(d.get('cls_hint', '') or ''),
+        off, str(reason),
+        ' '.join(str(call_text).split()).replace('|', '\\|')[:180])
+    _write_vtable_failure_row(path, key, row_text)
 
 
 class UnresolvedVtableCallError(RuntimeError):
