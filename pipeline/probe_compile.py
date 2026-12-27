@@ -568,7 +568,8 @@ def verify_detail_comp_hex(n=5):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('layer', nargs='?', default='all', choices=['s1', 's2', 'all'])
-    ap.add_argument('--out', default=os.path.join(REPO, 'data', 'status', 'probe_census.json'))
+    ap.add_argument('--out', default=None,
+                    help='output census path (required when PROBE_ONLY is set)')
     ap.add_argument('--check-manifest', default=None, help='校验 build manifest')
     ap.add_argument('--verify-detail', type=int, default=0, help='抽 N 条 partial 复算 comp_hex')
     args = ap.parse_args()
@@ -580,6 +581,13 @@ def main():
         for e in errs[:30]:
             print('  ' + e)
         raise SystemExit(0 if ok else 1)
+    if not args.out:
+        if PROBE_ONLY is not None:
+            print('[ERROR] PROBE_ONLY is set but --out was not given; refusing to '
+                  'overwrite the official data/status/probe_census.json with a '
+                  'scoped census. Pass --out <tmp path>.', file=sys.stderr)
+            raise SystemExit(2)
+        args.out = os.path.join(REPO, 'data', 'status', 'probe_census.json')
 
     os.makedirs(OBJ_DIR, exist_ok=True)
     # Merge into any existing report so single-layer runs don't clobber

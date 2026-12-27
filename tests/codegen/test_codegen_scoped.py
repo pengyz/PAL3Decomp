@@ -87,3 +87,14 @@ def test_compare_symbol_extraction_unchanged():
     src = (REPO / 'pipeline' / 'compare_pal3.py').read_text(encoding='utf-8')
     for fn in ('build_mangled_map', 'match_symbols'):
         assert re.search(r'def\s+%s\s*\(' % fn, src), '%s 丢失/改名' % fn
+
+
+def test_scoped_export_plus_codegen_is_rejected():
+    """B0：scoped export 目录当前不被 codegen 消费，组合必须显式拒绝。"""
+    from pipeline.gen import codegen as cg
+    assert cg.scoped_export_is_unconsumed(
+        {'EXPORT_OUTDIR': '/tmp/x', 'CODEGEN_CLASS': 'Object3D'})
+    assert cg.scoped_export_is_unconsumed(
+        {'EXPORT_OUTDIR': '/tmp/x', 'CODEGEN_FUNC': '0x429ee0'})
+    assert not cg.scoped_export_is_unconsumed({'EXPORT_OUTDIR': '/tmp/x'})
+    assert not cg.scoped_export_is_unconsumed({'CODEGEN_CLASS': 'Object3D'})

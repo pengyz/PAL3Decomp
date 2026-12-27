@@ -142,11 +142,34 @@ def cmd_cpp(filter_classes=None):
         print('[varargs] finalize skipped: %s' % _e)
 
 
+def scoped_export_is_unconsumed(env=None):
+    """EXPORT_OUTDIR + CODEGEN_CLASS/FUNC 当前是不成立的验证组合。
+
+    export_full 的射程结果只写到 EXPORT_OUTDIR；codegen 的 decomp 输入仍固定为
+    cfg.decomp_dir（主 asm/pal3/decomp），不会合并该目录。把二者放一起会把
+    「主 decomp 生成的代码」当成「射程 export 的结果」验证。
+    """
+    env = os.environ if env is None else env
+    return bool(env.get('EXPORT_OUTDIR')) and bool(
+        env.get('CODEGEN_CLASS') or env.get('CODEGEN_FUNC'))
+
+
 def main():
     args = sys.argv[1:]
     if not args or args[0] in ('-h', '--help', 'help'):
         print(__doc__)
         sys.exit(0)
+
+    if scoped_export_is_unconsumed():
+        print('[ERROR] EXPORT_OUTDIR 与 CODEGEN_CLASS/CODEGEN_FUNC 同时设置：'
+              'codegen 只读取主 decomp，未消费 scoped export 目录；'
+              '这个组合不能作为射程验证。')
+        print('        请去掉 EXPORT_OUTDIR 后做 scoped codegen，或先实现 '
+              'codegen 的 scoped decomp 输入合并。')
+        sys.exit(2)
+    if os.environ.get('EXPORT_OUTDIR'):
+        print('[WARN] EXPORT_OUTDIR 已设置，但 codegen 只读取主 decomp '
+              '(%s)，不会读取该目录。' % cfg.decomp_dir)
 
     command = args[0]
     filter_classes = set()

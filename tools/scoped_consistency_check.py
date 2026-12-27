@@ -48,10 +48,20 @@ def check_consistency(target=None, cls=None):
 
     def _run(env, tag):
         e = dict(os.environ, **env)
-        subprocess.run([sys.executable, 'pipeline/cli.py', 'export'],
-                       env=e, capture_output=True, cwd=str(REPO))
-        subprocess.run([sys.executable, 'pipeline/gen/codegen.py', 'all', '--skip-probe'],
-                       env=e, capture_output=True, cwd=str(REPO))
+        p = subprocess.run([sys.executable, 'pipeline/cli.py', 'export'],
+                           env=e, capture_output=True, text=True, cwd=str(REPO))
+        if p.returncode != 0:
+            raise RuntimeError('%s export failed (rc=%d): %s' % (
+                tag, p.returncode, (p.stdout + p.stderr)[-500:]))
+        # codegen 不消费 EXPORT_OUTDIR（只读主 decomp）；把 EXPORT_* 留在
+        # env 里会触发「scoped export 结果未被消费」守卫。射程 codegen 只靠
+        # CODEGEN_CLASS 过滤目标 TU，因此这里显式剥离 EXPORT_*。
+        ce = {k: v for k, v in e.items() if not k.startswith('EXPORT_')}
+        p = subprocess.run([sys.executable, 'pipeline/gen/codegen.py', 'all', '--skip-probe'],
+                           env=ce, capture_output=True, text=True, cwd=str(REPO))
+        if p.returncode != 0:
+            raise RuntimeError('%s codegen failed (rc=%d): %s' % (
+                tag, p.returncode, (p.stdout + p.stderr)[-500:]))
         return {
             'h': sorted(p.read_bytes() for p in (REPO/'pal3/src').rglob('*.h')),
             'cpp': sorted(p.read_bytes() for p in (REPO/'pal3/src').rglob('*.cpp')),

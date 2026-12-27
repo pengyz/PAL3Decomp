@@ -12,6 +12,7 @@
   export              导出 Hex-Rays 反编译 JSON（IDB → decomp/）
   check               校验 annotations 数据合法性
   codegen all         生成 headers + cpp
+  codegen-post        在 probe 后运行 snapshot/lint/compile_regression 门禁
   codegen headers     只生成 .h
   codegen cpp         只生成 .cpp
   compile             CMake 配置 + ninja 编译 (-k 0 全量)
@@ -364,6 +365,9 @@ def cmd_apply():
             print("[ERROR] annotation check FAIL (exit %d) — 违规数据不允许进apply。" % _rc.returncode)
             print("        修复 data/annotations 后重试; 存量冻结债务见 check 输出。")
             sys.exit(_rc.returncode if _rc.returncode > 0 else 1)
+    else:
+        print("[WARN] APPLY_GATE_OFF is set: annotation check is BYPASSED. "
+              "Only use for explicit temporary diagnostics; unset it for normal runs.")
     _check_ida()
     if not cfg.idb_work.exists():
         print("[ERROR] Work IDB not found: %s" % cfg.idb_work)
@@ -407,6 +411,8 @@ def cmd_export(fast=False):
     if fast:
         env = dict(os.environ, PAL3_EXPORT_NO_REFRESH="1")
         print("EXPORT (fast, no refresh): decompiling to %s/ ..." % cfg.decomp_dir.name)
+        print("[WARN] --fast skips the IDA refresh; use only when the work IDB already "
+              "reflects the current annotations.")
     else:
         print("EXPORT: decompiling to %s/ ..." % cfg.decomp_dir.name)
 
@@ -530,6 +536,78 @@ def cmd_check():
     sys.exit(result.returncode or _ug_rc or _me_rc)
 
 
+def _run_codegen_post_hooks():
+    """Codegen 后的即时门禁：snapshot + 生成源 lint + compile_regression。
+
+    读取当前 `data/status/probe_census.json`；调用方必须保证 census 来自本轮
+    probe（standalone `codegen all` 内部跑 probe s2；loop 的 `codegen-post`
+    在 `probe all` 之后运行）。
+    """
+    print("\n[Snapshot] Capturing compile baseline...")
+    snap_script = os.path.join(_PIPELINE_DIR, 'snapshots', 'snapshot.py')
+    snap = subprocess.run([sys.executable, snap_script, 'capture'])
+    if snap.returncode != 0:
+        print("[ERROR] snapshot capture failed (exit %d) -- not swallowing it; "
+              "'codegen all' fails." % snap.returncode)
+        sys.exit(snap.returncode if snap.returncode > 0 else 1)
+
+    tools_dir = os.path.join(_PROJECT_DIR, 'tools')
+
+    # Generated-source lint：形参名不得为纯数字。
+    # 缘起（2026-09-15 独立复核 M1）：stage5 的 H 块曾把普通函数的形参名替换成常量，
+    # 产出 `int CEffCylinder::Update(int 1)` —— **语义损坏**（不只是语法错）。
+    # 受害文件本来就全是 fail，故 compile_regression（只比 ok/fail）**发现不了**；
+    # 更糟的是解析崩塌让 error_count **下降**，度量反而变好看。
+    # 放在回归检测**之前**：源码正确性优先于编译 ok/fail 统计。
+    lint_script = os.path.join(tools_dir, 'codegen_param_lint.py')
+    if os.path.exists(lint_script):
+        print("\n[Lint] Checking generated source for numeric parameter names...")
+        lint = subprocess.run([sys.executable, lint_script, '--quiet'])
+        if lint.returncode != 0:
+            print("[ERROR] codegen_param_lint.py exited %d — generated source has "
+                  "numeric parameter names (semantic corruption, not style)."
+                  % lint.returncode)
+            sys.exit(lint.returncode if lint.returncode > 0 else 1)
+
+    # [不变量门禁 2026-10-19] 生成源「跨变换不变量」检查（棘轮制）
+    # 缘起（2026-10-19 复盘）：本仓 codegen 缺陷同构 —— 每个变换把构造搬进新
+    # 上下文，只保局部正确、不保旧上下文不变量（本次亲历 4 例连环：hoist 丢声明
+    # 依赖、限定 this 丢 C++ 合法性、union 包裹丢可索引性、reg 提升丢值种类）。
+    # 只靠 MSVC 在下游报错再逐形态打补丁 ⇒ 打地鼠。
+    # 本门禁把不变量显式化：I1 reg_ 标量声明被当指针用；I2 类型名进成员位。
+    # 棘轮：不追溯存量（基线 data/status/codegen_invariant_baseline.json），
+    # 只禁止新增；确属视野扩大请显式 --baseline 重锚并写明理由。
+    inv_script = os.path.join(tools_dir, 'codegen_invariant_lint.py')
+    if os.path.exists(inv_script):
+        print("\n[Invariant] Checking generated source for cross-transform "
+              "invariant breaks...")
+        inv = subprocess.run([sys.executable, inv_script, '--quiet'])
+        if inv.returncode != 0:
+            print("[ERROR] codegen_invariant_lint.py exited %d — 生成源出现"
+                  "新的不变量破坏（变换搬动构造时丢失上下文）。" % inv.returncode)
+            print("        诊断：python tools/codegen_invariant_lint.py "
+                  "（不带 --quiet 看明细）")
+            sys.exit(inv.returncode if inv.returncode > 0 else 1)
+
+    regression_script = os.path.join(tools_dir, 'compile_regression.py')
+    if os.path.exists(regression_script):
+        print("\n[Regression] Checking for compile regressions...")
+        reg = subprocess.run([sys.executable, regression_script])
+        if reg.returncode != 0:
+            # Propagate instead of silently discarding: a regression (or a
+            # frozen baseline) must break the `&&` chain, not scroll past.
+            print("[ERROR] compile_regression.py exited %d." % reg.returncode)
+            print("        If the ratchet baseline is stale, refresh it deliberately with")
+            print("        'python3 tools/compile_regression.py --update-baseline' after")
+            print("        confirming there is no real regression.")
+            sys.exit(reg.returncode if reg.returncode > 0 else 1)
+
+
+def cmd_codegen_post():
+    """Run post-codegen gates after the loop's `probe all` refreshed the census."""
+    _run_codegen_post_hooks()
+
+
 def cmd_codegen(args):
     """Delegate to codegen.py."""
     if not args:
@@ -552,6 +630,10 @@ def cmd_codegen(args):
 
     # Auto-snapshot after 'codegen all'
     if args[0] == 'all' and '--no-snapshot' not in args:
+        if '--defer-post' in args:
+            print("\n[Post] DEFERRED (--defer-post)：census 将由调用方在 probe 后"
+                  "通过 `cli.py codegen-post` 刷新再跑 post 门禁。")
+            return
         # 2026-09-20 审计 P1-2：**先跑 probe s2**，再让 snapshot /
         # compile_regression 去看 census。
         #
@@ -579,65 +661,7 @@ def cmd_codegen(args):
                       "（会使 compile_regression 的结论失去意义）。")
                 sys.exit(probe.returncode if probe.returncode > 0 else 1)
 
-        print("\n[Snapshot] Capturing compile baseline...")
-        snap_script = os.path.join(_PIPELINE_DIR, 'snapshots', 'snapshot.py')
-        snap = subprocess.run([sys.executable, snap_script, 'capture'])
-        if snap.returncode != 0:
-            print("[ERROR] snapshot capture failed (exit %d) -- not swallowing it; "
-                  "'codegen all' fails." % snap.returncode)
-            sys.exit(snap.returncode if snap.returncode > 0 else 1)
-
-        # Auto-run regression detection
-        tools_dir = os.path.join(_PROJECT_DIR, 'tools')
-
-        # Generated-source lint：形参名不得为纯数字。
-        # 缘起（2026-09-15 独立复核 M1）：stage5 的 H 块曾把普通函数的形参名替换成常量，
-        # 产出 `int CEffCylinder::Update(int 1)` —— **语义损坏**（不只是语法错）。
-        # 受害文件本来就全是 fail，故 compile_regression（只比 ok/fail）**发现不了**；
-        # 更糟的是解析崩塌让 error_count **下降**，度量反而变好看。
-        # 放在回归检测**之前**：源码正确性优先于编译 ok/fail 统计。
-        lint_script = os.path.join(tools_dir, 'codegen_param_lint.py')
-        if os.path.exists(lint_script):
-            print("\n[Lint] Checking generated source for numeric parameter names...")
-            lint = subprocess.run([sys.executable, lint_script, '--quiet'])
-            if lint.returncode != 0:
-                print("[ERROR] codegen_param_lint.py exited %d — generated source has "
-                      "numeric parameter names (semantic corruption, not style)."
-                      % lint.returncode)
-                sys.exit(lint.returncode if lint.returncode > 0 else 1)
-
-        # [不变量门禁 2026-10-19] 生成源「跨变换不变量」检查（棘轮制）
-        # 缘起（2026-10-19 复盘）：本仓 codegen 缺陷同构 —— 每个变换把构造搬进新
-        # 上下文，只保局部正确、不保旧上下文不变量（本次亲历 4 例连环：hoist 丢声明
-        # 依赖、限定 this 丢 C++ 合法性、union 包裹丢可索引性、reg 提升丢值种类）。
-        # 只靠 MSVC 在下游报错再逐形态打补丁 ⇒ 打地鼠。
-        # 本门禁把不变量显式化：I1 reg_ 标量声明被当指针用；I2 类型名进成员位。
-        # 棘轮：不追溯存量（基线 data/status/codegen_invariant_baseline.json），
-        # 只禁止新增；确属视野扩大请显式 --baseline 重锚并写明理由。
-        inv_script = os.path.join(tools_dir, 'codegen_invariant_lint.py')
-        if os.path.exists(inv_script):
-            print("\n[Invariant] Checking generated source for cross-transform "
-                  "invariant breaks...")
-            inv = subprocess.run([sys.executable, inv_script, '--quiet'])
-            if inv.returncode != 0:
-                print("[ERROR] codegen_invariant_lint.py exited %d — 生成源出现"
-                      "新的不变量破坏（变换搬动构造时丢失上下文）。" % inv.returncode)
-                print("        诊断：python tools/codegen_invariant_lint.py "
-                      "（不带 --quiet 看明细）")
-                sys.exit(inv.returncode if inv.returncode > 0 else 1)
-
-        regression_script = os.path.join(tools_dir, 'compile_regression.py')
-        if os.path.exists(regression_script):
-            print("\n[Regression] Checking for compile regressions...")
-            reg = subprocess.run([sys.executable, regression_script])
-            if reg.returncode != 0:
-                # Propagate instead of silently discarding: a regression (or a
-                # frozen baseline) must break the `&&` chain, not scroll past.
-                print("[ERROR] compile_regression.py exited %d." % reg.returncode)
-                print("        If the ratchet baseline is stale, refresh it deliberately with")
-                print("        'python3 tools/compile_regression.py --update-baseline' after")
-                print("        confirming there is no real regression.")
-                sys.exit(reg.returncode if reg.returncode > 0 else 1)
+        _run_codegen_post_hooks()
 
 
 def _get_script_info(path):
@@ -1204,11 +1228,12 @@ LOOP_STAGES = {
     'export': [],
     'codegen': ['all'],
     'probe': ['all'],
+    'codegen-post': [],
     'match': [],
 }
 # [2026-11-16 用户裁定] apply内置check门禁(数据问题进不了apply) + git pre-commit
 # hook(数据问题不允许提交) — 结构强制在两处闸口, loop不再重复第一道
-LOOP_ORDER = ['apply', 'export', 'codegen', 'probe', 'match']
+LOOP_ORDER = ['apply', 'export', 'codegen', 'probe', 'codegen-post', 'match']
 
 
 def _loop_parse(stage, text):
@@ -1232,6 +1257,32 @@ def _loop_parse(stage, text):
     return out
 
 
+
+def _normalize_loop_stages(stages):
+    """Ensure a loop that runs codegen+probe also runs the deferred post gates.
+
+    The codegen stage defers its internal probe s2 + snapshot/lints/regression
+    when the caller's plan runs probe after codegen; this inserts the
+    codegen-post stage after probe for partial `--stages` selections too.
+    """
+    stages = list(stages)
+    if ('codegen' in stages and 'probe' in stages
+            and 'codegen-post' not in stages
+            and stages.index('codegen') < stages.index('probe')):
+        stages.insert(stages.index('probe') + 1, 'codegen-post')
+    return stages
+
+
+def _loop_stage_args(name, stages):
+    """Arguments for one loop stage; codegen defers only when probe follows it."""
+    if name == 'codegen':
+        if ('probe' in stages and 'codegen-post' in stages
+                and stages.index('codegen') < stages.index('probe')
+                < stages.index('codegen-post')):
+            return ['all', '--defer-post']
+    return LOOP_STAGES[name]
+
+
 def cmd_loop(argv):
     """一次跑完完整迭代（apply→export→codegen→probe→match），可选 `--expect-*` 断言基线。
 
@@ -1247,7 +1298,8 @@ def cmd_loop(argv):
     if '--dry-run' in argv:
         print('loop 计划（顺序即依赖顺序）：')
         for i, s in enumerate(LOOP_ORDER, 1):
-            print('  %d. python pipeline/cli.py %s %s' % (i, s, ' '.join(LOOP_STAGES[s])))
+            args = ['all', '--defer-post'] if s == 'codegen' else LOOP_STAGES[s]
+            print('  %d. python pipeline/cli.py %s %s' % (i, s, ' '.join(args)))
         sys.exit(0)
 
     stages = LOOP_ORDER
@@ -1256,6 +1308,7 @@ def cmd_loop(argv):
             stages = [x.strip() for x in argv[i + 1].split(',') if x.strip()]
         elif a.startswith('--stages='):
             stages = [x.strip() for x in a.split('=', 1)[1].split(',') if x.strip()]
+    stages = _normalize_loop_stages(stages)
     unknown = [s for s in stages if s not in LOOP_STAGES]
     if unknown:
         print('[loop] 未知阶段: %s（可选 %s）' % (', '.join(unknown), ', '.join(LOOP_ORDER)))
@@ -1291,7 +1344,8 @@ def cmd_loop(argv):
     os.makedirs(logdir, exist_ok=True)
     report = {'stages': {}, 'expect': exp, 'tolerated': [], 'failed': []}
     for name in stages:
-        cmd = [sys.executable, os.path.join(_PIPELINE_DIR, 'cli.py'), name] + LOOP_STAGES[name]
+        cmd = ([sys.executable, os.path.join(_PIPELINE_DIR, 'cli.py'), name]
+               + _loop_stage_args(name, stages))
         print('=' * 72)
         print('[loop] %s: %s' % (name, ' '.join(cmd[2:])))
         t0 = time.time()
@@ -1402,6 +1456,8 @@ def main():
         cmd_compile()
     elif command == 'codegen':
         cmd_codegen(args[1:])
+    elif command == 'codegen-post':
+        cmd_codegen_post()
     elif command == 'match':
         cmd_match(args[1:])
     elif command == 'asm-diff':

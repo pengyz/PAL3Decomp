@@ -7,11 +7,11 @@
 
 | 文件 | 记录 | 谁在消费 |
 |---|---|---|
-| `data/status/compile_baseline.json` | S2 `76/206` | `tools/compile_regression.py`（`codegen all` 内部调用）|
+| `data/status/compile_baseline.json` | S2 `76/206` | `tools/compile_regression.py`（loop 的 `codegen-post` / standalone `codegen all`）|
 | `data/status/baselines/latest.json` | S2 `75/205` | `tools/regression_detector.py`（`probe` 内部调用）|
 | `data/status/s4_baseline.json` | `match_L1` `38` | `pipeline/compare_pal3.py` 的 L1 棘轮 |
 
-后果：在干净 HEAD 上 `codegen all` 与 `match` **恒 exit 1**（都是陈旧棘轮造成的假失败），
+后果：陈旧棘轮会让 `compile_regression` 与 `match` **恒 exit 1**（假失败），
 于是**自动化循环无法区分信号与噪声** ✗ —— 这是"不可持续"的根因之一。
 本模块把这三份状态、以及"哪些门禁已知恒红"，**在一个命令里如实打印**出来。
 
@@ -36,8 +36,9 @@ STATUS = os.path.join(REPO, 'data', 'status')
 STAGES = [
     ('apply',   'annotations → work IDB'),
     ('export',  'IDB → Hex-Rays decomp JSON'),
-    ('codegen', 'decomp JSON → pal3/src（含内部 S2 普查 + compile_regression）'),
+    ('codegen', 'decomp JSON → pal3/src（生成）'),
     ('probe',   'S1/S2 全量编译普查 + regression_detector 对账'),
+    ('codegen-post', 'snapshot + 生成源 lint + compile_regression'),
     ('match',   'S4 字节匹配裁判 + L1 棘轮'),
 ]
 SECONDS_GATE = 'python3 pipeline/cli.py check   # 秒级闸（实测 ~2.3s，不进 IDB）'
@@ -153,7 +154,7 @@ def baseline_rows(state):
     lok, ltot = _s2_of_latest(lb)
     return [
         {'name': 'compile_baseline.json', 'ok': cok, 'total': ctot,
-         'note': 'tools/compile_regression.py（codegen all 内部）',
+         'note': 'tools/compile_regression.py（codegen-post / codegen all 内部）',
          'timestamp': (cb or {}).get('timestamp')},
         {'name': 'baselines/latest.json', 'ok': lok, 'total': ltot,
          'note': 'tools/regression_detector.py（probe 内部）',
@@ -172,7 +173,7 @@ def known_red_gates(state):
     out = []
     if cok is not None and lok is not None and (cok, ctot) != (lok, ltot):
         out.append({
-            'gate': 'codegen all → compile_regression',
+            'gate': 'codegen-post → compile_regression',
             'recorded': '%s/%s' % (cok, ctot), 'live_baseline': '%s/%s' % (lok, ltot),
             'why': 'compile_baseline.json 陈旧（文件集变化被当成回归）',
             'fix': 'python3 tools/compile_regression.py --update-baseline  # 棘轮决策，需人确认',
@@ -291,7 +292,7 @@ def render(state, width=78):
         L.append('       记录 %s / 实况 %s —— %s' % (g['recorded'], g['live_baseline'], g['why']))
         L.append('       处理: %s' % g['fix'])
     L.append('')
-    L.append('提示：`python3 pipeline/cli.py loop` = 一次跑完上述 5 阶段（可选 --expect-* 断言基线）；')
+    L.append('提示：`python3 pipeline/cli.py loop` = 一次跑完上述 %d 阶段（可选 --expect-* 断言基线）；' % len(STAGES))
     L.append('=' * width)
     return '\n'.join(L)
 

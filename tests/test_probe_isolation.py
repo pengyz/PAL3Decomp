@@ -5,6 +5,7 @@ Covers: error-path normalization derived from REPO (not the literal
 """
 import hashlib
 import os
+import subprocess
 import sys
 
 import pytest
@@ -97,3 +98,35 @@ def test_probe_retries(monkeypatch):
     assert pc._probe_retries() == 3
     monkeypatch.setenv('PROBE_RETRIES', 'nope')
     assert pc._probe_retries() == 1
+
+
+def test_probe_only_requires_explicit_out():
+    """PROBE_ONLY 射程普查不得静默覆写官方 census（2026-12-27 B0）。"""
+    env = dict(os.environ, PROBE_ONLY='Foo.cpp')
+    r = subprocess.run(
+        [sys.executable, os.path.join(REPO_ROOT, 'pipeline', 'probe_compile.py'), 's2'],
+        env=env, capture_output=True, text=True, timeout=20)
+    assert r.returncode == 2, (r.returncode, r.stdout, r.stderr)
+    assert '--out' in (r.stdout + r.stderr)
+
+
+def test_probe_only_with_explicit_out_does_not_touch_official_census(tmp_path):
+    """PROBE_ONLY 显式 --out 允许写临时 census，官方 census 不变（2026-12-27 B0）。"""
+    import hashlib
+    official = os.path.join(REPO_ROOT, 'data', 'status', 'probe_census.json')
+    before = None
+    if os.path.exists(official):
+        with open(official, 'rb') as f:
+            before = hashlib.sha256(f.read()).hexdigest()
+    out = tmp_path / 'scoped_census.json'
+    env = dict(os.environ, PROBE_ONLY='NoSuchUnit.cpp')
+    r = subprocess.run(
+        [sys.executable, os.path.join(REPO_ROOT, 'pipeline', 'probe_compile.py'),
+         's2', '--out', str(out)],
+        env=env, capture_output=True, text=True, timeout=30)
+    assert r.returncode == 0, (r.returncode, r.stdout, r.stderr)
+    assert out.exists()
+    if before is not None:
+        with open(official, 'rb') as f:
+            after = hashlib.sha256(f.read()).hexdigest()
+        assert after == before

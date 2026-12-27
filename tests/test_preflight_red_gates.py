@@ -64,7 +64,7 @@ def test_known_red_gates_reports_stale_compile_baseline():
     st = _state(160, 229, 3, 3)
     red = preflight.known_red_gates(st)
     assert len(red) == 1
-    assert red[0]['gate'] == 'codegen all → compile_regression'
+    assert red[0]['gate'] == 'codegen-post → compile_regression'
     assert red[0]['recorded'] == '160/229'
 
 
@@ -83,3 +83,10 @@ def test_known_red_gates_does_not_report_missing_l1_reading():
 def test_baseline_rows_uses_s2_population_only():
     rows = preflight.baseline_rows({'latest_baseline': _latest_sample()})
     assert rows[1]['ok'] == 2 and rows[1]['total'] == 3
+
+
+def test_known_red_compile_gate_targets_codegen_post_stage():
+    st = _state(160, 229, 3, 3)
+    red = preflight.known_red_gates(st)
+    stage = red[0]['gate'].split(' → ')[0].replace(' all', '')
+    assert stage == 'codegen-post'

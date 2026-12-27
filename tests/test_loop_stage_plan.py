@@ -1,0 +1,33 @@
+"""Loop stage planning: codegen defers post gates until after probe (2026-12-27)."""
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+from pipeline import cli  # noqa: E402
+
+
+def test_full_loop_defers_codegen_post_until_after_probe():
+    stages = cli._normalize_loop_stages(cli.LOOP_ORDER)
+    assert stages.index('codegen') < stages.index('probe') < stages.index('codegen-post')
+    assert cli._loop_stage_args('codegen', stages) == ['all', '--defer-post']
+
+
+def test_codegen_alone_keeps_self_verifying_internal_probe():
+    stages = cli._normalize_loop_stages(['codegen'])
+    assert 'probe' not in stages
+    assert cli._loop_stage_args('codegen', stages) == ['all']
+
+
+def test_partial_codegen_probe_gets_post_stage():
+    stages = cli._normalize_loop_stages(['codegen', 'probe'])
+    assert stages == ['codegen', 'probe', 'codegen-post']
+    assert cli._loop_stage_args('codegen', stages) == ['all', '--defer-post']
+
+
+def test_probe_before_codegen_does_not_defer():
+    stages = cli._normalize_loop_stages(['probe', 'codegen'])
+    assert stages == ['probe', 'codegen']
+    assert cli._loop_stage_args('codegen', stages) == ['all']
