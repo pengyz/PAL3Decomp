@@ -10921,5 +10921,75 @@
       "verdict": "resolved",
       "note": "复核通过：stage5 按 (cls,method) 精确改写，其他函数同形模式不受影响；主库权威 loop pipeline/_logs/cand_a_loop.log L1 1420->1427，5 函数全部转 L1；单测仅字符串断言，VC6 手动微编译为开发期验证"
     }
+  },
+  {
+    "id": "ev_0627",
+    "subject": "UI tab selector 32-bit param width",
+    "claim": "A 组 12 个 tab 选择函数（SetMonsterTab 0x48a2f0、SetSubTab2 0x49e840、MagicUI SelectTab3/4 0x484ed0/0x484ef0、SelectSubTab3/4 0x48a350/0x48a370、SelectXJTMTab3/4 0x49e8a0/0x49e8c0、StateUI SelectSubTab1/2 0x48a310/0x48a330、SelectXJTMTab1/2 0x49e860/0x49e880）原机器码均 mov eax,[esp+4]; push eax; push imm8; mov BYTE PTR [ecx+disp32],al; call ...; ret4，无 and eax,0xff；当前 sig_model 参数 unsigned __int8 生成多一条 and eax,0xff（n_diff=14 同指纹）。参数真实宽度为 4 字节 int；改 sig_model 参数为 int 应恢复原字节。3 个同型 StateUI 函数 0x00484e70/0x00484e90/0x00484eb0 未纳入本批：其生成代码内联 DispatchSlotMethod（n_diff=16），另案处理并记录。",
+    "evidence_refs": [
+      "original/PAL3.exe:0x0048a2f0-0x0048a305",
+      "original/PAL3.exe:0x0049e840-0x0049e855",
+      "original/PAL3.exe:0x00484ed0-0x00484ee5",
+      "original/PAL3.exe:0x00484ef0-0x00484f05",
+      "original/PAL3.exe:0x0048a350-0x0048a365",
+      "original/PAL3.exe:0x0048a370-0x0048a385",
+      "original/PAL3.exe:0x0049e8a0-0x0049e8b5",
+      "original/PAL3.exe:0x0049e8c0-0x0049e8d5",
+      "original/PAL3.exe:0x0048a310-0x0048a325",
+      "original/PAL3.exe:0x0048a330-0x0048a345",
+      "original/PAL3.exe:0x0049e860-0x0049e875",
+      "original/PAL3.exe:0x0049e880-0x0049e895",
+      "asm/pal3/decomp/UITitle_XJTM_SetMonsterTabint_0048a2f0.json",
+      "asm/pal3/decomp/EquipUI_SetSubTab2int_0049e840.json",
+      "asm/pal3/decomp/MagicUI_SelectTab3int_00484ed0.json",
+      "asm/pal3/decomp/MagicUI_SelectTab4int_00484ef0.json",
+      "asm/pal3/decomp/MagicUI_SelectSubTab3int_0048a350.json",
+      "asm/pal3/decomp/MagicUI_SelectSubTab4int_0048a370.json",
+      "asm/pal3/decomp/MagicUI_SelectXJTMTab3int_0049e8a0.json",
+      "asm/pal3/decomp/MagicUI_SelectXJTMTab4int_0049e8c0.json",
+      "asm/pal3/decomp/StateUI_SelectSubTab1int_0048a310.json",
+      "asm/pal3/decomp/StateUI_SelectSubTab2int_0048a330.json",
+      "asm/pal3/decomp/StateUI_SelectXJTMTab1int_0049e860.json",
+      "asm/pal3/decomp/StateUI_SelectXJTMTab2int_0049e880.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-27",
+    "resolved": {
+      "date": "2026-12-27",
+      "verdict": "resolved",
+      "note": "主库权威 loop 2026-12-27 (pipeline/_logs/batch1_main_loop.log) EXIT0：S2 248/248、errors0、L1 1427→1444(+17,0丢失)，12 个 A 组函数全部转 L1；review-batch1 复核后补齐 refs/claim 并记录 3 个 StateUI 同型函数另行排除（DispatchSlotMethod 内联）。"
+    }
+  },
+  {
+    "id": "ev_0628",
+    "subject": "UIBigMap::SetEntryVisible bParam width / callers zero-extend",
+    "claim": "UIBigMap::SetEntryVisible 0x492e10 原码对第二参 bParam 不做掩码（直接压栈/传参），而 7 个调用者共 8 个 callsite 中，5 个包装调用函数的对应 callsite 在调用前直接执行 and eax,0xff；MagicUI::ProcessInput 的 2 个 callsite 传常量 0/1，RoleStatePanel::SetItemData 在函数入口 0x4a3923 执行一次 and esi,0xff、调用点 0x4a3a65 直接传已掩码后的 esi；当前 callee sig_model 第二参 unsigned __int8 导致 callee 内掩码、调用点反而无掩码。真实 callee 第二参为 4 字节 int；本批修改 4 个 char 调用方 SelectBigMapTab3/4 0x494620/0x494640、ForwardToBigMap 0x4945e0、SelectBigMapTab2 0x494600 参数为 unsigned __int8；SetSelectedTab 0x4945c0 原已 unsigned __int8；MagicUI::ProcessInput 0x494660（2 个 callsite，传常量）与 RoleStatePanel::SetItemData 0x4a3900（已显式 cast）无需改。callee 自身有 static-vs-thiscall 结构问题仍 partial，不计 L1。",
+    "evidence_refs": [
+      "original/PAL3.exe:0x00492e10-0x004930de",
+      "original/PAL3.exe:0x004945c0-0x004945da",
+      "original/PAL3.exe:0x004945e0-0x004945fa",
+      "original/PAL3.exe:0x00494600-0x0049461a",
+      "original/PAL3.exe:0x00494620-0x0049463a",
+      "original/PAL3.exe:0x00494640-0x0049465a",
+      "original/PAL3.exe:0x00494660-0x004947de",
+      "original/PAL3.exe:0x004a3900-0x004a3a8b",
+      "asm/pal3/decomp/UIBigMap_SetEntryVisibleint_int_00492e10.json",
+      "asm/pal3/decomp/UIBigMap_SetSelectedTabuchar_004945c0.json",
+      "asm/pal3/decomp/StateUI_ForwardToBigMapuchar_004945e0.json",
+      "asm/pal3/decomp/StateUI_SelectBigMapTab2uchar_00494600.json",
+      "asm/pal3/decomp/MagicUI_SelectBigMapTab3uchar_00494620.json",
+      "asm/pal3/decomp/MagicUI_SelectBigMapTab4uchar_00494640.json",
+      "asm/pal3/decomp/MagicUI_ProcessInputvoid_00494660.json",
+      "asm/pal3/decomp/RoleStatePanel_SetItemDataint_uint_004a3900.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-27",
+    "resolved": {
+      "date": "2026-12-27",
+      "verdict": "resolved",
+      "note": "主库权威 loop 2026-12-27 (pipeline/_logs/batch1_main_loop.log) EXIT0：S2 248/248、errors0、L1 1427→1444(+17,0丢失)，B 组 callee 参数改为 int、4 个 char caller 改为 unsigned __int8 后 5 个 callsite 均转 L1（SetSelectedTab/ForwardToBigMap/SelectBigMapTab2/3/4），共 7 callers/8 callsites；callee 自身 static-vs-thiscall 问题另案 partial。"
+    }
   }
 ]
