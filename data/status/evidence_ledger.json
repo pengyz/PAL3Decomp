@@ -11091,5 +11091,59 @@
       "verdict": "resolved",
       "note": "Final main-repo authoritative loop pipeline/_logs/nearmatch2b_main_loop.log EXIT0: S2 248/248, errors0, L1 ratchet previous 1447 -> current 1448, matched 4409/4731; batch net 1446→1448 (+2, 0 lost), including the ev_0631 failed trial at 1447 (nearmatch2_main_loop.log, only InvalidateSnapH gained). New L1: PAL3::InvalidateSnapH 0x004bded0, PalScript::Op_RolePathOut 0x00434d90. semantic 28→27, L1+sem 1475→1475 (RolePathOut promoted from semantic near-match to L1, not a loss). L1 three qualifications: truncation / 4-byte reloc dont-care / hidden differences; [metric] L1 bytes 43145 | reloc covered 12431 (28.8%) | hidden 8884 (20.6% L1 / 71.5% reloc); sites total 43711 ok 10048 mismatch 0 unresolved 33663; targets total 43711 ok 689 mismatch 37 unresolved 48 unaligned 40604. Tests 13 passed (6 near-match + 7 unsigned). Review-nearmatch2 PASS. First trial failed (ev_0631) due wrong <5u compare; corrected rule uses (int)runtimeState; the String+4 <5u test remains unsigned jae (guarded by test)."
     }
+  },
+  {
+    "id": "ev_0633",
+    "subject": "RenderEffectPass pointer param",
+    "claim": "CEffCylinder 0x004c48d0 等 13 个 CEff*::RenderEffectPass 的第二个参数在二进制中是 tagEffTaskParam*（cmp [esp+0x18]/[esp+0x20] 是否为 0 后 rep movsl 0x7c 字节），不是 float；sig_model 标 float 导致生成 x87 比较/加载与循环旋转差异。修正类型为 tagEffTaskParam *。",
+    "evidence_refs": [
+      "original/PAL3.exe:0x004c495b",
+      "original/PAL3.exe:0x004c4961",
+      "original/PAL3.exe:0x004c497f",
+      "original/PAL3.exe:0x004c4988",
+      "original/PAL3.exe:0x004d2087",
+      "data/annotations/structs/CEffCylinder.json:0x004c48d0",
+      "data/annotations/structs/CEffQuad.json:0x004d2080"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-28",
+    "resolved": {
+      "date": "2026-12-28",
+      "verdict": "resolved",
+      "note": "worktree effectpass loop 验证：参数改为 tagEffTaskParam* 后生成源/头正确，但 L1 保持 1448（未增），8 个同族 n_diff 458→460、CEffQuad 526→537；证明仅类型修正不足以匹配，剩余为循环旋转/寄存器分配差异，该批未合并。"
+    }
+  },
+  {
+    "id": "ev_0634",
+    "subject": "const-fold globals restore",
+    "claim": "IDA/Hex-Rays folds .rdata const globals (0x56fb90..ac/0x56fbb8..d4/0x56ff98..a4) into immediates; changing the 8 existing globals to int and adding 12 int entries, plus stage5 restoring dword_XXX+offset expressions for 11 function-table entries (with int-lvalue casts for float/short fields), gives main authoritative loop L1 1448->1457 (+9, 0 lost): CCBAI::Reset, CCBSystem::InitCmdTable1/2/3, compiler_init_004DB2C0/004DB360/00509190/00509230, CCBStage::Proceed; CCBAI::CCBAI and CCBAI::DestroyValueAutomation remain partial (known legacy: ctor this/register allocation, bool-return normalization). S2 248/248 errors 0; tests 15 passed; review-constfold PASS.",
+    "evidence_refs": [
+      "original/PAL3.exe:0x004d6ff0",
+      "original/PAL3.exe:0x004d7040",
+      "original/PAL3.exe:0x004db2c0",
+      "original/PAL3.exe:0x004db310",
+      "original/PAL3.exe:0x004db360",
+      "original/PAL3.exe:0x004db3b0",
+      "original/PAL3.exe:0x004db400",
+      "original/PAL3.exe:0x004db450",
+      "original/PAL3.exe:0x005090f0",
+      "original/PAL3.exe:0x00509190",
+      "original/PAL3.exe:0x00509230",
+      "pipeline/gen/stages/stage5_fixup.py:3321-3420",
+      "pipeline/gen/stages/stage5_fixup.py:4566",
+      "data/annotations/globals.json",
+      "tests/test_const_folded_globals_fixup.py:25-110",
+      "pipeline/_logs/constfold_main_loop.log",
+      "pipeline/_logs/loop_match.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-28",
+    "resolved": {
+      "date": "2026-12-28",
+      "verdict": "resolved",
+      "note": "Main authoritative loop pipeline/_logs/constfold_main_loop.log EXIT0: apply 100.0s / export 472.5s / codegen 301.8s / probe 240.0s / codegen-post 8.2s / match 150.0s; S2 248/248, errors 0, L1 1448->1457 (+9, 0 lost), matched 4409/4731; partial 2701; link 0. New L1: CCBAI::Reset, CCBSystem::InitCmdTable1/2/3, compiler_init_004DB2C0/004DB360/00509190/00509230, CCBStage::Proceed. Metrics: L1 bytes 43660 | reloc covered 12719 (29.1%) | hidden 9136 (20.9% L1 / 71.8% reloc); sites total 43754 ok 10115 mismatch 0 unresolved 33639; targets total 43754 ok 689 mismatch 37 unresolved 48 unaligned 40575. Tests 15 passed (8 constfold + 7 unsigned). Review-constfold PASS. Remaining partial targets: CCBAI::CCBAI (52.6%, ctor this/register allocation) and CCBAI::DestroyValueAutomation (84.2%, bool return normalization) recorded as known legacy. Worktree loop constfold_loop4.log same L1 1457; cherry-pick d9fabee41."
+    }
   }
 ]
