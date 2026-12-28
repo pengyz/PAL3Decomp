@@ -317,11 +317,17 @@
   },
   "0x0045a220": {
    "_misattrib_evidence": "max_offset=3268>class_size=1012",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
+   "source": "2026-12-29 缺失栈参修复: decomp LONG v22 [esp+Ch][ebp+4h]; body switch(v22); original 0x0045a220",
    "name": "OnPaintUpdate",
    "sig_model": {
     "cc": "thiscall",
-    "params": [],
+"params": [
+     {
+      "type": "LONG",
+      "name": "v22"
+     }
+    ],
     "pending": false,
     "return": "int",
     "varargs": false

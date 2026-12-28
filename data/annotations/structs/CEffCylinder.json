@@ -519,12 +519,39 @@
   },
   "0x004c2620": {
    "name": "ProcessData",
+   "evidence_level": "A",
+   "source": "2026-12-29 缺失栈参修复: decomp six stack args v9/v10/v11/v12(_DWORD*)/v13/v14 at [ebp+4h..18h]; original 0x004c2620",
    "name_source": "IDA语义分析 2026-11-01 批9",
    "name_note": "数据处理（DWORD 循环操作）",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
-    "params": [],
+"params": [
+     {
+      "type": "int",
+      "name": "v9"
+     },
+     {
+      "type": "int",
+      "name": "v10"
+     },
+     {
+      "type": "int",
+      "name": "v11"
+     },
+     {
+      "type": "_DWORD *",
+      "name": "v12"
+     },
+     {
+      "type": "int",
+      "name": "v13"
+     },
+     {
+      "type": "int",
+      "name": "v14"
+     }
+    ],
     "varargs": false,
     "pending": false
    },
@@ -532,12 +559,19 @@
   },
   "0x004c3bb0": {
    "name": "CheckState",
+   "evidence_level": "A",
+   "source": "2026-12-29 缺失栈参修复: decomp char v5 [esp+8h][ebp+4h]; original 0x004c3bb0",
    "name_source": "IDA语义分析 2026-11-01 批9",
    "name_note": "状态检查（_tail_000[16] 判断+循环）",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
-    "params": [],
+"params": [
+     {
+      "type": "char",
+      "name": "v5"
+     }
+    ],
     "varargs": false,
     "pending": false
    },

@@ -185,3 +185,19 @@ def test_new_float_globals_have_use_site_evidence():
         entry = g['0x%08x' % a]
         assert entry['type'] == 'const float'
         assert entry['evidence_level'] == 'use_site_majority'
+
+def test_lineup_window_initialize_and_compiler_init_00509080_restore_globals():
+    # Update_51d590 now gets g_fLineupGridUnit straight from Hex-Rays after the
+    # global annotation; a stage5 rewrite for it would be dead code.
+    assert ('CCBLineupWindow', 'Update_51d590') not in s5._CONST_FOLDED_GLOBALS_BY_METHOD
+
+    code = '  *(float *)&g_TempBuffer1024[904] = 12.0f + 12.0f;\n'
+    out = s5._fix_const_folded_globals(
+        code, _ctx('CCBLineupWindow', 'Initialize'))
+    assert 'g_fLineupGridUnit + g_fLineupGridUnit' in out
+
+    code = '  g_StageRoleData.m_nEffParamBase0 = 12.0 + 12.0;\n'
+    out = s5._fix_const_folded_globals(
+        code, _ctx('', 'compiler_init_00509080', is_free=True))
+    assert '*(float *)&g_StageRoleData.m_nEffParamBase0 = g_fEffectLinkerScale + g_fEffectLinkerScale;' in out
+    assert '12.0 + 12.0' not in out

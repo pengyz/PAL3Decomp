@@ -15,5 +15,59 @@
    "evidence_level": "unverified"
   }
  },
- "methods": {}
+ "methods":  {
+  "0x00445ed0": {
+   "name": "LoadUISceneTexture",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "a2"
+     },
+     {
+      "type": "int",
+      "name": "a3"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "source": "owner-migration 2026-12-28: 0x00445ed0 original body uses ecx(this): count at this+0x40, stores texture pointer at this+4*count; callers pass ecx=&UITextureArray field (e.g. 0x43a4f2 lea ecx,[esi+0x4c] in function 0x43a4c0, which sets [esi+0x94]=0; +0x4c/+0x94 match UIAnimateCtrl (m_texarray@0x4c, m_numframe@0x94, size 164) not UIScene; old UIScene::LoadResource attribution remains a separate ownership fix); UITextureArray layout m_ptex[16]@0 + m_num@0x40. Was free function 0x00445ed0.",
+   "name_note": "LoadUISceneTexture kept from existing semantic name (resource loading path; gbTexture::LoadTexture)."
+  },
+  "0x00445f60": {
+   "name": "GetTableEntry16",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "a2"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "source": "owner-migration 2026-12-28: 0x00445f60 original body uses ecx(this) and returns *(DWORD*)(this+4*idx) for idx<0x10 else 0; callers pass ecx=&UITextureArray field; UITextureArray layout m_ptex[16]@0 + m_num@0x40. Was free function 0x00445f60.",
+   "name_note": "GetTableEntry16 kept from existing name (16-slot table index reader)."
+  },
+  "0x00445f20": {
+   "name": "ReleaseAllTextures",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "source": "owner-migration 2026-12-29: 0x00445f20 original body: ecx=this (UITextureArray*); count=this+0x40; loops gbRefObject::Release(*(this+4*i)) until count, then memset(this,0,68); returns 0. Callers pass &UITextureArray fields: 0x43a4f2 lea ecx,[esi+0x4c] (enclosing 0x43a4c0 also writes [esi+0x94]=0; +0x4c/+0x94 match UIAnimateCtrl size 164, not UIScene), 0x43ab03 lea ecx,[esi+0x74], 0x4413f8 lea ecx,[ebx+0xc0]. Previously mis-annotated UIWnd::MoveWindow; body has no MoveWindow semantics (68B size/0x40 offset coincidence).",
+   "name_note": "ReleaseAllTextures derived from body: releases all m_ptex entries and zero-initializes self (68B)."
+  }
+ }
 }

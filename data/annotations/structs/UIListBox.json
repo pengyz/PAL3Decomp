@@ -605,11 +605,17 @@
    }
   },
   "0x0043f5b0": {
-   "evidence_level": "unverified",
+   "evidence_level": "A",
+   "source": "2026-12-29 missing stack params: decomp int v7 [esp+Ch][ebp+4h]; body bounds-check v7 and indexes items; original 0x0043f5b0",
    "name": "GetItem",
    "sig_model": {
     "cc": "thiscall",
-    "params": [],
+"params": [
+     {
+      "type": "int",
+      "name": "v7"
+     }
+    ],
     "pending": false,
     "return": "int",
     "varargs": false
@@ -817,11 +823,16 @@
   },
   "0x00451b40": {
    "adjudication": "shared_impl",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "name": "ResizeToContent",
    "sig_model": {
     "cc": "thiscall",
-    "params": [],
+"params": [
+     {
+      "type": "int",
+      "name": "v8"
+     }
+    ],
     "pending": false,
     "return": "int",
     "varargs": false

@@ -1473,11 +1473,24 @@
   },
   "0x00432170": {
    "name": "Destroy",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
+   "source": "2026-12-29 missing stack params: decomp unsigned int nVal [ebp+18h] + char v6 [ebp+1Ch]; body uses nVal/v6 as arguments; original 0x00432170 | 2026-12-29 ABI fix: original 0x00432170 ends add esp,0xc;ret (cdecl), no ECX this usage; static+cdecl",
+   "flags": [
+    "static"
+   ],
    "sig_model": {
     "return": "void",
-    "cc": "thiscall",
-    "params": [],
+    "cc": "cdecl",
+"params": [
+     {
+      "type": "unsigned int",
+      "name": "nVal"
+     },
+     {
+      "type": "char",
+      "name": "v6"
+     }
+    ],
     "varargs": false,
     "pending": false
    }
@@ -1564,12 +1577,17 @@
   },
   "0x004324b0": {
    "name": "ClearAllScript",
-   "source": "pdb_ret",
-   "evidence_level": "unverified",
+   "source": "pdb_ret | 2026-12-29 return fix: original 0x004324b0 returns eax=0/1 paths",
+   "evidence_level": "A",
    "sig_model": {
-    "return": "void",
+    "return": "int",
     "cc": "cdecl",
-    "params": [],
+"params": [
+     {
+      "type": "int",
+      "name": "v3"
+     }
+    ],
     "varargs": false,
     "pending": false
    },

@@ -918,12 +918,21 @@
   },
   "0x00407740": {
    "name": "IfHideFightSucceed",
-   "source": "pdb_ret",
-   "evidence_level": "unverified",
+   "source": "pdb_ret | [2026-12-29 sig parity A] two unique call sites 0x405660/0x40599b push two int args (add esp,8); callee 0x407740 reads only arg1 at [esp+4], arg2 is new-state parameter unreferenced in body",
+   "evidence_level": "A",
    "sig_model": {
     "return": "int",
     "cc": "cdecl",
-    "params": [],
+"params": [
+     {
+      "type": "int",
+      "name": "v4"
+     },
+     {
+      "type": "int",
+      "name": "v5"
+     }
+    ],
     "varargs": false,
     "pending": false
    },
@@ -985,12 +994,40 @@
   },
   "0x004118d0": {
    "name": "UpdateSubsystems",
-   "source": "| sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl)",
-   "evidence_level": "unverified",
+   "source": "| sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl) | 2026-12-29 ABI fix: original 0x004118d0 reads six stack args and ends add esp,0x18;ret (static cdecl); adds nVal4/nVal5/pOut",
+   "evidence_level": "A",
+   "flags": [
+    "static"
+   ],
    "sig_model": {
     "return": "int",
-    "cc": "thiscall",
-    "params": [],
+    "cc": "cdecl",
+"params": [
+     {
+      "type": "int",
+      "name": "nVal"
+     },
+     {
+      "type": "int",
+      "name": "nVal2"
+     },
+     {
+      "type": "int",
+      "name": "nVal3"
+     },
+     {
+      "type": "int",
+      "name": "nVal4"
+     },
+     {
+      "type": "int",
+      "name": "nVal5"
+     },
+     {
+      "type": "int *",
+      "name": "pOut"
+     }
+    ],
     "varargs": false,
     "pending": false
    }
@@ -1419,7 +1456,8 @@
   },
   "0x00569020": {
    "name": "RandomPickValues",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
+   "source": "2026-12-29 ABI fix: original 0x00569020 memset uses arg6 pointer; body uses 5 ints + pointer; adds nVal4/nVal5/pOut",
    "sig_model": {
     "return": "int",
     "cc": "cdecl",
@@ -1435,12 +1473,24 @@
      {
       "type": "int",
       "name": "nVal3"
+     },
+     {
+      "type": "int",
+      "name": "nVal4"
+     },
+     {
+      "type": "int",
+      "name": "nVal5"
+     },
+     {
+      "type": "int *",
+      "name": "pOut"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(RandomPickValues): int(int,int,int,int); 原注解无",
+   "sig_note": "2026-12-29 binary fix: original 0x00569020 reads 6 stack args (arg6 output pointer, memset 0x18); earlier 4-arg mangle note was stale",
    "name_note": "REF修复20261120: int RandomPickValues→int (名吞return剥名, N3) | [static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变",
    "flags": [
     "static"

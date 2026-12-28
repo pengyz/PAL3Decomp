@@ -1742,11 +1742,16 @@
   "0x004db940": {
    "name": "StoreThreadFlag",
    "source": "[函数归属 2026-10-17·主攻点 2 终] CCBSystem——面卡④类=CCBSystem（SetThreadFlag 调用者族 ✓）（五面卡类归属面 ✓ decomp member access 证）",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
-    "params": [],
+"params": [
+     {
+      "type": "char",
+      "name": "v6"
+     }
+    ],
     "varargs": false,
     "pending": false
    }

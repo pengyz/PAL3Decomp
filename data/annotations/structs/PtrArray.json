@@ -463,11 +463,17 @@
   },
   "0x004325a0": {
    "name": "IsArrayReady",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
+   "source": "2026-12-29 缺失栈参修复: decomp char *String1 [esp+10h][ebp+4h]; body _strcmpi(String1,...); original 0x004325a0",
    "sig_model": {
     "return": "int",
     "cc": "cdecl",
-    "params": [],
+"params": [
+     {
+      "type": "char *",
+      "name": "String1"
+     }
+    ],
     "varargs": false,
     "pending": false
    },

@@ -3416,6 +3416,12 @@ _CONST_FOLDED_GLOBALS_BY_METHOD = {
     ('CCBStage', 'TryRelease'): (
         ('this->CCBStage::ClearAniMsg(1, 0.44);', 'this->CCBStage::ClearAniMsg(1, flt_56FFA8);'),
     ),
+    ('CCBLineupWindow', 'Initialize'): (
+        ('  *(float *)&g_TempBuffer1024[904] = 12.0f + 12.0f;', '  *(float *)&g_TempBuffer1024[904] = g_fLineupGridUnit + g_fLineupGridUnit;'),
+    ),
+    ('', 'compiler_init_00509080'): (
+        ('  g_StageRoleData.m_nEffParamBase0 = 12.0 + 12.0;', '  *(float *)&g_StageRoleData.m_nEffParamBase0 = g_fEffectLinkerScale + g_fEffectLinkerScale;'),
+    ),
 }
 
 

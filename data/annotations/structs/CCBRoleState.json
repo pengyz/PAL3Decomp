@@ -2087,11 +2087,16 @@
       "source": "pdb_ret"
     },
     "0x004f0750": {
-      "evidence_level": "unverified",
+      "evidence_level": "A",
       "name": "SetVisible",
       "sig_model": {
         "cc": "thiscall",
-        "params": [],
+"params": [
+         {
+          "type": "int",
+          "name": "roleIdx"
+         }
+        ],
         "pending": false,
         "return": "bool",
         "varargs": false

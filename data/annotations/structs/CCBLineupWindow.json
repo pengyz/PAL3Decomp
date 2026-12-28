@@ -267,16 +267,24 @@
    "source": "pdb_ret | sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl)"
   },
   "0x0051d290": {
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "name": "DestroyUI",
+   "flags": [
+    "static"
+   ],
    "sig_model": {
-    "cc": "thiscall",
-    "params": [],
+    "cc": "cdecl",
+"params": [
+     {
+      "type": "void *",
+      "name": "v6"
+     }
+    ],
     "pending": false,
     "return": "void",
     "varargs": false
    },
-   "source": " | 正名20261115: 双Destroy同名同参不同址(0x51B4B0虚槽int + 0x51D290非虚void), 体证据区分UI资源释放路径"
+   "source": "2026-12-29 ABI fix: original ends add esp,0x810;ret (cdecl); no ECX this use; static+cdecl | 正名20261115: 双Destroy同名同参不同址(0x51B4B0虚槽int + 0x51D290非虚void), 体证据区分UI资源释放路径 | 2026-12-29 缺失栈参修复: decomp _DWORD *v6 [esp+814h][ebp+4h]; body *v6=v2; original 0x0051d290; ABI fix 2026-12-29: caller types UIStatic**/UIListBox**/unsigned int* require void*"
   },
   "0x0051d340": {
    "evidence_level": "unverified",

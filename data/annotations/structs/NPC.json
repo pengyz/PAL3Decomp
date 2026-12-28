@@ -279,11 +279,20 @@
   },
   "0x00410580": {
    "name": "SetSceneFlag",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
+   "source": "2026-12-29 missing stack params: decomp int v1 [esp+4h][ebp+4h]; body compares v1==31 and indexes g_RoleSlotBuf.m_partyActor.m_Actor+v1+4; original 0x00410580 stack arg | 2026-12-29 ABI fix: original 0x00410580 reads int arg at [esp+4], never ECX, ends ret (cdecl); static+cdecl",
+   "flags": [
+    "static"
+   ],
    "sig_model": {
     "return": "void",
-    "cc": "thiscall",
-    "params": [],
+    "cc": "cdecl",
+"params": [
+     {
+      "type": "int",
+      "name": "v1"
+     }
+    ],
     "varargs": false,
     "pending": false
    }

@@ -15952,6 +15952,84 @@
   "source": "[#735] #734 data.string order: symbol ?aUiCombatContro_39@@3PADA size=34; unresolved refs=1",
   "type": "char[34]"
  },
+ "0x005df684": {
+  "category": "data",
+  "name": "aUiCombatContro_26",
+  "source": "binary string 0x005df684 \"ui\\combat\\control\\Protect\\xuejian3.tga\"; referenced by CCBUICtrl/CCBMagicWindow callers",
+  "type": "char[39]"
+ },
+ "0x005df65c": {
+  "category": "data",
+  "name": "aUiCombatContro_27",
+  "source": "binary string 0x005df65c \"ui\\combat\\control\\Protect\\longkui3.tga\"; referenced by CCBUICtrl/CCBMagicWindow callers",
+  "type": "char[39]"
+ },
+ "0x005df634": {
+  "category": "data",
+  "name": "aUiCombatContro_28",
+  "source": "binary string 0x005df634 \"ui\\combat\\control\\Protect\\zixuan3.tga\"; referenced by CCBUICtrl/CCBMagicWindow callers",
+  "type": "char[38]"
+ },
+ "0x005df1e8": {
+  "category": "data",
+  "name": "aUiCombatContro_34",
+  "source": "binary string 0x005df1e8 \"ui\\combat\\control\\attack\"; referenced by CCBUICtrl/CCBMagicWindow callers",
+  "type": "char[25]"
+ },
+ "0x005df1b0": {
+  "category": "data",
+  "name": "aUiCombatContro_36",
+  "source": "binary string 0x005df1b0 \"ui\\combat\\control\\skill\"; referenced by CCBUICtrl/CCBMagicWindow callers",
+  "type": "char[24]"
+ },
+ "0x005df178": {
+  "category": "data",
+  "name": "aUiCombatContro_38",
+  "source": "binary string 0x005df178 \"ui\\combat\\control\\magic\"; referenced by CCBUICtrl/CCBMagicWindow callers",
+  "type": "char[24]"
+ },
+ "0x005df140": {
+  "category": "data",
+  "name": "aUiCombatContro_40",
+  "source": "binary string 0x005df140 \"ui\\combat\\control\\item\"; referenced by CCBUICtrl/CCBMagicWindow callers",
+  "type": "char[23]"
+ },
+ "0x005df10c": {
+  "category": "data",
+  "name": "aUiCombatContro_42",
+  "source": "binary string 0x005df10c \"ui\\combat\\control\\mj\"; referenced by CCBUICtrl/CCBMagicWindow callers",
+  "type": "char[21]"
+ },
+ "0x005df0f0": {
+  "category": "data",
+  "name": "aUiCombatContro_43",
+  "source": "binary string 0x005df0f0 \"ui\\combat\\control\\lineup\"; referenced by CCBUICtrl/CCBMagicWindow callers",
+  "type": "char[25]"
+ },
+ "0x005df0b4": {
+  "category": "data",
+  "name": "aUiCombatContro_45",
+  "source": "binary string 0x005df0b4 \"ui\\combat\\control\\defence\"; referenced by CCBUICtrl/CCBMagicWindow callers",
+  "type": "char[26]"
+ },
+ "0x005df07c": {
+  "category": "data",
+  "name": "aUiCombatContro_47",
+  "source": "binary string 0x005df07c \"ui\\combat\\control\\ai\"; referenced by CCBUICtrl/CCBMagicWindow callers",
+  "type": "char[21]"
+ },
+ "0x005df048": {
+  "category": "data",
+  "name": "aUiCombatContro_49",
+  "source": "binary string 0x005df048 \"ui\\combat\\control\\flee\"; referenced by CCBUICtrl/CCBMagicWindow callers",
+  "type": "char[23]"
+ },
+ "0x005df010": {
+  "category": "data",
+  "name": "aUiCombatContro_51",
+  "source": "binary string 0x005df010 \"ui\\combat\\control\\protect\"; referenced by CCBUICtrl/CCBMagicWindow callers",
+  "type": "char[26]"
+ },
  "0x005e59f4": {
   "category": "data",
   "name": "aMiss",
@@ -17368,6 +17446,14 @@
   "name": "flt_57007C",
   "name_note": "0x0057007c .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点；CCBSystem::DestroyObj (0x00515e50) 读取源。",
   "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认；[constfold-b2] 0x00515e50 mov eax,[0x57007c] 实证。",
+  "evidence_level": "use_site_majority",
+  "type": "const float"
+ },
+ "0x005705a8": {
+  "category": "const_data",
+  "name": "g_fLineupGridUnit",
+  "name_note": "0x005705a8 .rdata float = 12 (0x41400000)；CCBLineupWindow::Update_51d590 (0x0051d590) mov eax,[0x5705a8]; store 0x17ad30c；CCBLineupWindow::Initialize (0x0051d5b0) fld [0x5705a8]; fadd st0,st; fstp 0x17ad308（12+12）.",
+  "source": "[constfold-b2 2026-12-28] PE .rdata 直读 0x41400000=12.0f；objdump 0x51d590 a1 a8 05 57 00 / 0x51d5b0 d9 05 a8 05 57 00；A 级；恢复两函数 load+fadd 形态。",
   "evidence_level": "use_site_majority",
   "type": "const float"
  },

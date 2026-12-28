@@ -1159,11 +1159,29 @@
    }
   },
   "0x00519a10": {
-   "evidence_level": "unverified",
+   "evidence_level": "A",
+   "source": "2026-12-29 missing stack params: decomp _DWORD *v7 [esp+818h][ebp+4h] + int v8/v9/v10 [ebp+8h/Ch/10h]; body uses 4 args; original 0x00519a10; ABI fix 2026-12-29: callers pass UIWnd**/UIWnd*[10]",
    "name": "WriteNimbusToPlayerMgr",
    "sig_model": {
     "cc": "thiscall",
-    "params": [],
+"params": [
+     {
+      "type": "UIWnd **",
+      "name": "v7"
+     },
+     {
+      "type": "int",
+      "name": "v8"
+     },
+     {
+      "type": "int",
+      "name": "v9"
+     },
+     {
+      "type": "int",
+      "name": "v10"
+     }
+    ],
     "pending": false,
     "return": "void",
     "varargs": false

@@ -414,43 +414,6 @@
    "pending": false
   }
  },
- "0x00445f60": {
-  "name": "GetTableEntry16",
-  "source": " | 非语义名再创作 2026-10-17（verifier·功能驱动·A 级 decompile 语义）：原名 sub_445F60（地址后缀伪语义禁族）⇒ 再创作命名（功能驱动）：16 槽表下标读取器：`if (idx>=0x10) return 0; return this[idx]` 越界返 0（0x445F60 decompile） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "source_note": "[非语义 5 条补面 2026-10-17·五面满卡] GetTableEntry16 保留（补面完成）：①调用者 25 站（PalScript::RenderUI/UICaption::Render 渲染族 ✓）②本体=unsigned int a2 索引查表 ✓ ③成员=cdecl 无 this（自由函数）④类归属=自由工具 ✓ ⑤交互=渲染路径查询 ✓ 5/5 满卡——体语义单面 → 机械补面（调用者 xref 具名族 + 调用约定 + 交互路径）",
-  "sig_model": {
-   "return": "int",
-   "cc": "cdecl",
-   "params": [
-    {
-     "type": "unsigned int",
-     "name": "a2"
-    }
-   ],
-   "varargs": false,
-   "pending": false
-  }
- },
- "0x00445ed0": {
-  "name": "LoadUISceneTexture",
-  "source": " | 46五面专轮 2026-10-17（verifier·证据账目制 evidence+confidence）：原名 sub_445ED0 ⇒ LoadUISceneTexture | evidence: ①UIScene::LoadResource+UIScene_OpenAndLoadResource ②**gbTexture::LoadTexture** ③591B ④UI 资源域 ⑤资源加载链 | confidence: high | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "sig_model": {
-   "return": "int",
-   "cc": "cdecl",
-   "params": [
-    {
-     "type": "int",
-     "name": "a2"
-    },
-    {
-     "type": "int",
-     "name": "a3"
-    }
-   ],
-   "varargs": false,
-   "pending": false
-  }
- },
  "0x00442000": {
   "name": "CalcWeightedOffset",
   "source": " | 非语义名再创作 2026-10-17（verifier·功能驱动·A 级 decompile 语义）：原名 sub_442000（地址后缀伪语义禁族）⇒ 再创作命名（功能驱动）：加权插值算式：`(v[42]-v[41])` 分母 + `v[85]+v[79]+v[43]*(v[81]-2*v[85]-v[87]/2-v[79])/span` 加权位移计算（0x442000 decompile） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
@@ -2663,14 +2626,48 @@
  "0x00540dc0": {
   "name": "gbUIQuad_RenderRectQuad",
   "name_note": "按目标对象 +0x418/+0x428 源矩形与 gbGfxManager 视口 +0x18/+0x1c 换算 UV 后调 gbDynVertBuf::RenderUIQuad",
-  "source": "[去伪CRT标签 2026-11-13] 体内 gbUIQuad/gbGfxManager 调用=游戏函数非CRT(逐字节核实无CRT特征); 原名 crt_sub_* 系早期错误分类(其中3个ecx-this证据); 改名待归属(归属候选) | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
   "sig_model": {
    "return": "int",
    "cc": "cdecl",
-   "params": [],
+   "params": [
+    {
+     "type": "int",
+     "name": "nLeft"
+    },
+    {
+     "type": "int",
+     "name": "nTop"
+    },
+    {
+     "type": "int",
+     "name": "nRight"
+    },
+    {
+     "type": "int",
+     "name": "nBottom"
+    },
+    {
+     "type": "unsigned int *",
+     "name": "pColor"
+    },
+    {
+     "type": "gbTextureArray *",
+     "name": "pTextureArray"
+    },
+    {
+     "type": "_Texture_Info *",
+     "name": "pTextureInfo"
+    },
+    {
+     "type": "char",
+     "name": "bUseTextureUV"
+    }
+   ],
    "varargs": false,
    "pending": false
-  }
+  },
+  "evidence_level": "A",
+  "source": "[去伪CRT标签 2026-11-13] 体内 gbUIQuad/gbGfxManager 调用=游戏函数非CRT(逐字节核实无CRT特征); 原名 crt_sub_* 系早期错误分类(其中3个ecx-this证据); 改名待归属(归属候选) | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建 | [2026-12-29 sig parity A] 原码 0x540dc0 读取 8 个栈参：4 个 int 坐标（fild）、arg5 [esp+0x50] 解引用作 unsigned int *pColor、arg6 [esp+0x54] 作 gbTextureArray *pTextureArray、arg7 [esp+0x58] 指 _Texture_Info（访问 +0x410/_tex_width、+0x414/_tex_height、+0x418/_tex_uvLT、+0x428/_tex_uvRB）、arg8 [esp+0x5c] char bUseTextureUV；调用点 0x43ff70 UIButton::Render / 0x444ad0 CCBResultWindow::Render 推 8 参"
  },
  "0x00540fd0": {
   "name": "gbFont_MakeGlyphQuads",

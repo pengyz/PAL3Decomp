@@ -610,13 +610,20 @@
   },
   "0x004c5740": {
    "name": "Render_5740",
+   "evidence_level": "A",
+   "source": "2026-12-29 缺失栈参修复: decomp char v6 [esp+8h][ebp+4h]; original 0x004c5740",
    "name_source": "IDA语义分析 2026-11-01 批14",
    "name_note": "从 decomp 推断（sub_4C5740）",
    "alt_signature": "int __thiscall(RenderTarget2 *this)",
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
-    "params": [],
+"params": [
+     {
+      "type": "char",
+      "name": "v6"
+     }
+    ],
     "varargs": false,
     "pending": false
    }

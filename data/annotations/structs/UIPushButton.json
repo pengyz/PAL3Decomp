@@ -326,11 +326,21 @@
   },
   "0x00440ce0": {
    "name": "SetText",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
+   "source": "2026-12-29 missing stack params: decomp char *lpString [esp+11Ch][ebp+4h] + char v10 [esp+120h][ebp+8h]; body sprintf/uses lpString/v10; original 0x00440ce0",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
-    "params": [],
+"params": [
+     {
+      "type": "char *",
+      "name": "lpString"
+     },
+     {
+      "type": "char",
+      "name": "v10"
+     }
+    ],
     "varargs": false,
     "pending": false
    }

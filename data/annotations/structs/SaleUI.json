@@ -780,12 +780,29 @@
   "0x00469d50": {
    "name": "AddItem",
    "_misattrib_evidence": "round5: PlayerMgr is a phantom pseudo-name (0 PDB mangled); physically interleaved with PDB SaleUI methods; offsets fit SaleUI 0x19DB8",
-   "source": "| 签名缺参批量 2026-10-06：ret 16/4=4 参 vs 签名 1——补 3 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）",
-   "evidence_level": "unverified",
+   "source": "| 签名缺参批量 2026-10-06：ret 16/4=4 参 vs 签名 1——补 3 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧） | 2026-12-29 缺失栈参修复: decomp _DWORD *v3 [esp+8h][ebp+4h] + int v4/v5/v6 [ebp+8h/Ch/10h]; body copies item data; original 0x00469d50; ABI fix 2026-12-29: callers pass int[4]/int*",
+   "evidence_level": "A",
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
-    "params": [],
+"params": [
+     {
+      "type": "int *",
+      "name": "v3"
+     },
+     {
+      "type": "int",
+      "name": "v4"
+     },
+     {
+      "type": "int",
+      "name": "v5"
+     },
+     {
+      "type": "int",
+      "name": "v6"
+     }
+    ],
     "varargs": false,
     "pending": false
    }
