@@ -11368,5 +11368,121 @@
       "verdict": "resolved",
       "note": "review-constfold-b2 PASS；worktree full loop constfold_b2_loop2.log: S2 248/248, errors 0, L1 1464→1469 (+5, 0 lost), matched 4412/4731, 新 L1=compiler_init_005090A0/00509140/005091E0、CCBStage::TryRelease、CCBSystem::DestroyObj；29 tests passed；主库权威 loop constfold_b2_main_loop.log EXIT0 同样 L1 1469、S2 248/248、errors0；commit dc3d57354（worktree）→ a3d43b8b4（main）。"
     }
+  },
+  {
+    "id": "ev_0645",
+    "subject": "const-fold lineup constants restore",
+    "claim": "CCBLineupWindow::Update_51d590 (0x51d590), Initialize (0x51d5b0) and compiler_init_00509080 (0x509080) read .rdata float globals (0x5705a8/0x56ff84 = 12.0f); restored via globals.json g_fLineupGridUnit and stage5 replacements for Initialize/compiler_init while decomp itself uses g_fLineupGridUnit for Update. Worktree loop5/rectquad_loop2: S2 249/249 errors 0 L1 1474 (all 3 functions are L1; in main baseline 1469 the net batch is +5 after intentional UIWnd::MoveWindow-owner removal).",
+    "evidence_refs": [
+      "original/PAL3.exe:0x0051d590-0x0051d59a",
+      "original/PAL3.exe:0x0051d5b0-0x0051d5be",
+      "original/PAL3.exe:0x00509080-0x0050908e",
+      "original/PAL3.exe:0x005705a8-0x005705ab",
+      "original/PAL3.exe:0x0056ff84-0x0056ff87",
+      "data/annotations/globals.json:423",
+      "data/annotations/globals.json:17376",
+      "pipeline/gen/stages/stage5_fixup.py:3419",
+      "tests/test_const_folded_globals_fixup.py:189",
+      "pipeline/_logs/texturebatch_loop3.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-28",
+    "resolved": {
+      "date": "2026-12-29",
+      "verdict": "resolved",
+      "note": "Main authoritative loop: S2 249/249, errors 0, L1 1474 (worktree loop6); 3 lineup/compiler_init functions L1; compile_baseline 248->249."
+    },
+    "note": "Worktree loop5 green; final main-loop verification pending merge."
+  },
+  {
+    "id": "ev_0646",
+    "subject": "UITextureArray method ownership migration",
+    "claim": "0x445ed0 LoadUISceneTexture(int,int), 0x445f60 GetTableEntry16(int) and 0x445f20 ReleaseAllTextures are UITextureArray methods (ecx=this, m_ptex@0, m_num@0x40); the old 0x445f20 UIWnd::MoveWindow entry was a semantic misattribution and is removed. Removing that false L1 is expected (L1 1473->1472 at that step); true UIWnd::MoveWindow/MoveWindowOffset are currently misnamed MoveToAbsolute 0x445d20 / HitTest 0x445d40 (follow-up). Worktree loop5: S2 249/249 errors 0 L1 1474; 6 new L1 vs main, 1 lost false L1 UIWnd::MoveWindow (net +5).",
+    "evidence_refs": [
+      "original/PAL3.exe:0x00445ed0-0x00445f1b",
+      "original/PAL3.exe:0x00445f60-0x00445f77",
+      "original/PAL3.exe:0x00445f20-0x00445f53",
+      "original/PAL3.exe:0x004456f0-0x004457e3",
+      "data/annotations/structs/UITextureArray.json:19",
+      "data/annotations/structs/UITextureArray.json:41",
+      "data/annotations/structs/UIWnd.json:147",
+      "pipeline/_logs/texturebatch_loop3.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-28",
+    "resolved": {
+      "date": "2026-12-29",
+      "verdict": "resolved",
+      "note": "UITextureArray 0x445ed0/0x445f60/0x445f20 migration verified; false UIWnd::MoveWindow L1 removed, net batch +5; true MoveWindow 0x445d20/0x445d40 naming P2; main loop L1 1474."
+    },
+    "note": "Worktree fix verified by review; true MoveWindow naming is a separate P2; main merge pending."
+  },
+  {
+    "id": "ev_0647",
+    "subject": "Missing stack params and ABI fixes batch",
+    "claim": "19 initially fixed methods plus PAL3::IfHideFightSucceed 0x407740 (0->2 int params) = 20 methods with sig_model.params fixed from empty despite positive stack argument reads; some also got static/cdecl/return-int ABI fixes. NPC::SetSceneFlag (0x410580) and PAL3::UpdateSubsystems (0x4118d0, 6 params) became L1 in worktree loop5; PalScriptMgr and CEff/UI etc remain partial. Worktree loop5: S2 249/249 errors0 link0 L1 1474.",
+    "evidence_refs": [
+      "data/annotations/structs/NPC.json:66",
+      "data/annotations/structs/PAL3.json:1263",
+      "data/annotations/structs/PalScriptMgr.json:29",
+      "data/annotations/structs/CCBLineupWindow.json:12",
+      "data/annotations/structs/CCBUICtrl.json:1058",
+      "data/annotations/structs/CEffCylinder.json:149",
+      "data/annotations/structs/UIListBox.json",
+      "data/annotations/structs/UIWnd.json",
+      "data/annotations/structs/SaleUI.json",
+      "data/annotations/structs/UIPushButton.json",
+      "/tmp/pal3_wt_effectpass/pipeline/_logs/bigbatch_loop5.log",
+      "/tmp/pal3_wt_effectpass/data/status/s4_l1_identity_cur.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-29",
+    "resolved": {
+      "date": "2026-12-29",
+      "verdict": "resolved",
+      "note": "20 missing-param methods + ABI fixes verified in worktree loop6; NPC::SetSceneFlag/PAL3::UpdateSubsystems became L1; other methods remain partial; main loop S2 249/249, L1 1474."
+    },
+    "note": "IfHideFightSucceed 2nd param added after review; loop6 validation running."
+  },
+  {
+    "id": "ev_0648",
+    "subject": "aUiCombatContro string globals link",
+    "claim": "After parameter fixes, codegen referenced 13 missing aUiCombatContro_26/27/28/34/36/38/40/42/43/45/47/49/51 string globals (aUiCombatContro_26..51 at 0x005df684/65c/634/1e8/1b0/178/140/10c/0f0/0b4/07c/048/010, strings xuejian3.tga/longkui3.tga/zixuan3.tga/attack/skill/magic/item/mj/lineup/defence/ai/flee/protect). Added 13 category=data name/char[N] entries to globals.json with PE string evidence and 0x5702f0/0x5703a8..ec pointer-table sources; worktree loop5 S2 249/249 errors0 link0.",
+    "evidence_refs": [
+      "data/annotations/globals.json:22483",
+      "/tmp/pal3_wt_effectpass/pipeline/_logs/bigbatch_loop5.log",
+      "original/PAL3.exe:0x005df010-0x005df6b0"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-29",
+    "resolved": {
+      "date": "2026-12-29",
+      "verdict": "resolved",
+      "note": "13 aUiCombatContro string globals added; link unresolved 0 in loop6/main loop; supports restored string parameters."
+    }
+  },
+  {
+    "id": "ev_0649",
+    "subject": "gbUIQuad_RenderRectQuad 8-param signature",
+    "claim": "gbUIQuad_RenderRectQuad 0x00540dc0 reads 8 stack args: 4 int coords, arg5 unsigned int* pColor, arg6 gbTextureArray*, arg7 _Texture_Info* (fields +0x410/_tex_width,+0x414/_tex_height,+0x418/_tex_uvLT,+0x428/_tex_uvRB), arg8 char useUV; callers UIButton::Render 0x43ff70 and CCBResultWindow::Render 0x444ad0 push 8. sig_model.params added; rectquad_loop2 passed S2 249/249, errors0, L1 1474, link0 (no extra L1 from this signature yet).",
+    "evidence_refs": [
+      "data/annotations/functions.json:2626",
+      "asm/pal3/decomp/gbUIQuad_RenderRectQuad_00540dc0.json",
+      "original/PAL3.exe:0x00540dc0-0x00540e60",
+      "/tmp/pal3_wt_effectpass/pipeline/_logs/rectquad_loop2.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-29",
+    "resolved": {
+      "date": "2026-12-29",
+      "verdict": "resolved",
+      "note": "gbUIQuad_RenderRectQuad 8-param signature verified; loop2 and loop6 pass S2 249/249 L1 1474; no additional L1 from signature yet."
+    },
+    "note": "Worktree rectquad_loop2 green; final main merge loop pending."
   }
 ]
