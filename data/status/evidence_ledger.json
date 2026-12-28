@@ -11252,5 +11252,43 @@
       "verdict": "resolved",
       "note": "Main authoritative full loop pipeline/_logs/gbui_main_loop.log EXIT0: L1 1457->1461 (+4,0 lost), S2 248/248 errors0; generated pal3/src/globals.cpp emits g_fPi=3.14159274f and flt_56A9F0=0.0174532924f with exact float32 bits. New tests/test_float_literal_roundtrip.py covers 8 PE bit patterns; independent review verified 48 mapped const floats and 166 float literals 0 mismatch, 200k random float32 round-trips 0 failures. review-gbui PASS."
     }
+  },
+  {
+    "id": "ev_0640",
+    "subject": "ClearSaveSlotEffectBlock calling convention",
+    "claim": "ClearSaveSlotEffectBlock 0x004cea40 original ends c2 0c 00 (ret 0xc, 3 stack args callee-clean) but functions.json sig_model.cc was cdecl and generated code ended c3 90 90. Change cc to stdcall (3 int params, return int); worktree full loop L1 1461->1464 with the function now L1 and no loss.",
+    "evidence_refs": [
+      "original/PAL3.exe:0x004cea40-0x004cea7e",
+      "data/annotations/functions.json:4399-4421",
+      "pipeline/_logs/nearfix_loop.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-28",
+    "resolved": {
+      "date": "2026-12-28",
+      "verdict": "resolved",
+      "note": "Main authoritative full loop pipeline/_logs/nearfix_main_loop.log EXIT0: apply 104.8s / export 506.6s / codegen 311.3s / probe 255.3s / codegen-post 8.2s / match 157.4s; S2 248/248, errors 0, L1 1461->1464 (+3, 0 lost); ClearSaveSlotEffectBlock 0x004cea40 is match_L1 (63B, c2 0c 00); review-nearfix PASS."
+    }
+  },
+  {
+    "id": "ev_0641",
+    "subject": "CCBUICtrl::ShowEffect store order and CEffect::Init loop form",
+    "claim": "Two stage5 source-form fixes verified by VC6 microcompile: CCBUICtrl::ShowEffect 0x00441380 needs local RECT assignments reordered to a2[1]=nY; a2[0]=nWidth; a2[2]=nHeight; a2[3]=nBottom (0 non-reloc diffs vs original); CEffect::Init 0x004c5db0 needs indexed loop m_nQ2PIndex[i]=i instead of post-increment pointer loop to emit inc eax before add ecx,4 (0 diffs). Both keyed by (class,method) in _NEAR_MATCH_CONDITIONS_BY_METHOD. Worktree full loop L1 1461->1464 (both now L1), S2 248/248 errors0.",
+    "evidence_refs": [
+      "original/PAL3.exe:0x00441380-0x004413b6",
+      "original/PAL3.exe:0x004c5db0-0x004c5dd8",
+      "pipeline/gen/stages/stage5_fixup.py:3436-3450",
+      "tests/test_near_match_conditions.py:67-82",
+      "pipeline/_logs/nearfix_loop.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-28",
+    "resolved": {
+      "date": "2026-12-28",
+      "verdict": "resolved",
+      "note": "Main authoritative full loop pipeline/_logs/nearfix_main_loop.log EXIT0: L1 1461->1464 (+3, 0 lost), S2 248/248 errors 0; new L1 CCBUICtrl::ShowEffect (54B) and CEffect::Init (41B) verified; microcompile 0 non-reloc diffs; tests 25 passed; review-nearfix PASS."
+    }
   }
 ]
