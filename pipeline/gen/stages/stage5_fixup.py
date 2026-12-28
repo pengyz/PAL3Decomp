@@ -3433,6 +3433,18 @@ _NEAR_MATCH_CONDITIONS_BY_METHOD = {
             '*(unsigned int *)&this->m_snaph = 0xffffffffu;',
         ),
     ),
+    ('CEffect', 'Init'): (
+        (
+            'for ( i = 0; i < 2048; ++i )\n    *m_nQ2PIndex++ = i;',
+            'for ( i = 0; i < 2048; ++i )\n    m_nQ2PIndex[i] = i;',
+        ),
+    ),
+    ('CCBUICtrl', 'ShowEffect'): (
+        (
+            '  a2[1] = nY;\n  a2[2] = nHeight;\n  a2[0] = nWidth;',
+            '  a2[1] = nY;\n  a2[0] = nWidth;\n  a2[2] = nHeight;',
+        ),
+    ),
 }
 
 

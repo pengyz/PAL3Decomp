@@ -4400,11 +4400,11 @@
   "name": "ClearSaveSlotEffectBlock",
   "name_source": "binary A 级 2026-12-18（反汇编+调用点/字段证据）",
   "evidence_level": "A",
-  "name_note": "反汇编 0x4cea40（cdecl ret 0xc, 3 参数）：arg1=nSlot, arg2=nIndex, arg3=nBlock；计算 base+0xec9eb4+idx*0x3e0+block*0x7c，清零 0x1f dword；调用点 0x4e8ab6 case 1231 清空所选路点的子块 ⇒ ClearSaveSlotEffectBlock。",
-  "source": "[batch 2026-12-18] sub_4CEA40→ClearSaveSlotEffectBlock：原 free 声明 int sub_4CEA40(); 体+调用点 A 级；删除 entity_decisions 排除。",
+  "name_note": "反汇编 0x4cea40（stdcall ret 0xc, 3 参数）：arg1=nSlot, arg2=nIndex, arg3=nBlock；计算 base+0xec9eb4+idx*0x3e0+block*0x7c，清零 0x1f dword；调用点 0x4e8ab6 case 1231 清空所选路点的子块 ⇒ ClearSaveSlotEffectBlock。",
+  "source": "[batch 2026-12-18] sub_4CEA40→ClearSaveSlotEffectBlock：原 free 声明 int sub_4CEA40(); 体+调用点 A 级；删除 entity_decisions 排除。 [batch 2026-12-28] cc cdecl→stdcall：原函数尾 c2 0c 00 (ret 0xc) A级；修复生成尾 c3 90 90 差异。",
   "sig_model": {
    "return": "int",
-   "cc": "cdecl",
+   "cc": "stdcall",
    "params": [
     {
      "type": "int",

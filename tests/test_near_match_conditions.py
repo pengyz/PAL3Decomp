@@ -64,6 +64,22 @@ def test_pal3_invalidate_snaph_bit_pattern():
     assert s5._fix_near_match_conditions(src, _ctx('PAL3', 'Other')) == src
 
 
+def test_ceffect_init_indexed_loop():
+    old = 'for ( i = 0; i < 2048; ++i )\n    *m_nQ2PIndex++ = i;'
+    new = 'for ( i = 0; i < 2048; ++i )\n    m_nQ2PIndex[i] = i;'
+    assert s5._fix_near_match_conditions(old, _ctx('CEffect', 'Init')) == new
+    assert s5._fix_near_match_conditions(old, _ctx('CEffect', 'Other')) == old
+    assert s5._fix_near_match_conditions(old, _ctx('Other', 'Init')) == old
+
+
+def test_ccbuictrl_show_effect_store_order():
+    old = '  a2[1] = nY;\n  a2[2] = nHeight;\n  a2[0] = nWidth;'
+    new = '  a2[1] = nY;\n  a2[0] = nWidth;\n  a2[2] = nHeight;'
+    assert s5._fix_near_match_conditions(old, _ctx('CCBUICtrl', 'ShowEffect')) == new
+    assert s5._fix_near_match_conditions(old, _ctx('CCBUICtrl', 'Other')) == old
+    assert s5._fix_near_match_conditions(old, _ctx('Other', 'ShowEffect')) == old
+
+
 def test_none_and_free_untouched():
     src = '  if ( String && result )\n  x = v3 != 0;\n'
     assert s5._fix_near_match_conditions(src, None) == src
