@@ -2617,11 +2617,45 @@
  "0x00540d20": {
   "name": "gbUIQuad_RenderOffsetQuad",
   "name_note": "与 0x540070 同形，但坐标先 +0.5 像素（fsub g_570a6c=-0.5f）、效果用 g_pTexColorEffect、纹理数组由第 7 参传入",
-  "source": "[去伪CRT标签 2026-11-13] 体内 gbUIQuad/gbGfxManager 调用=游戏函数非CRT(逐字节核实无CRT特征); 原名 crt_sub_* 系早期错误分类; 改名待归属 | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
+  "source": "[去伪CRT标签 2026-11-13] 体内 gbUIQuad/gbGfxManager 调用=游戏函数非CRT(逐字节核实无CRT特征); 原名 crt_sub_* 系早期错误分类; 改名待归属 | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建 | [2026-12-28 sig parity A] 原码 0x540d20 读 8 个栈参: arg1..arg4 [esp+0x2c/30/34/38] fild int, arg5 [esp+0x3c] 32-bit 直拷 v2.sv (float), arg6 [esp+0x40] 全函数无引用, arg7 [esp+0x44] 解引用作 color uint*, arg8 [esp+0x48] 传给 RenderUIQuad 作 gbTextureArray*; 字段写点 0x47c1e8/0x47c1ee (PAL3) 与 0x4a47a8/0x4a47ae (RoleStatePanel) 写入 0.75f/1.0f；callsites 0x45995d/0x47c2bd/0x4a487d/0x52365d/0x527d2d/0x529cdb 全 6 处 push arg5/6; params=[] 导致 caller 丢参/callee 无参读栈。arg6 按体证据命名 fUnused。",
+  "evidence_level": "A",
   "sig_model": {
    "return": "int",
    "cc": "cdecl",
-   "params": [],
+   "params": [
+        {
+          "type": "int",
+          "name": "nLeft"
+        },
+        {
+          "type": "int",
+          "name": "nTop"
+        },
+        {
+          "type": "int",
+          "name": "nRight"
+        },
+        {
+          "type": "int",
+          "name": "nBottom"
+        },
+        {
+          "type": "float",
+          "name": "fTextureV"
+        },
+        {
+          "type": "float",
+          "name": "fUnused"
+        },
+        {
+          "type": "unsigned int *",
+          "name": "pColor"
+        },
+        {
+          "type": "gbTextureArray *",
+          "name": "pTextureArray"
+        }
+      ],
    "varargs": false,
    "pending": false
   }

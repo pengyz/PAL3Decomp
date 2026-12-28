@@ -537,6 +537,23 @@ def _compiler_init_alias(funcs, text, image_base, text_rva):
     return out
 
 
+def _struct_class_symbol_variants(sym):
+    """Return PAU<->PAV class/struct key variants for unmatched COFF symbols.
+
+    MSVC mangles a class type as `V` and a struct type as `U`; the decomp
+    signature/mangler cannot always know which spelling the original headers
+    used (`gbTextureArray` is a struct but appears as a bare type name in decomp).
+    Only used as a lookup fallback when the exact symbol was not found and only
+    for the object-pointer prefix pair; byte comparison remains the adjudicator.
+    """
+    out = []
+    for a, b in (('PAU', 'PAV'), ('PAV', 'PAU')):
+        alt = sym.replace(a, b)
+        if alt != sym and alt not in out:
+            out.append(alt)
+    return out
+
+
 def match_symbols(funcs, mangled_map, base_idx):
     # [R6 签名键 20261120] 值=list(entry)——mangled 串=唯一身份键;
     # 同签名多址(MI 双 ??_G)聚合为 list, 交 compare_units 逐址择优
@@ -567,6 +584,22 @@ def match_symbols(funcs, mangled_map, base_idx):
                 if key in base_idx:
                     matched[sym] = [base_idx[key]]
                     continue
+            # [struct/class kind 2026-12-28] decomp 的类型名通常不带 class/struct
+            # 关键字，mangler 按多数把裸类型名编码为 PAV，而编译器若把该类型
+            # 按 struct 声明会产出 PAU（反之亦然）。精确键查找失败后对 PAU/PAV
+            # 做一次互换查找；额外键不会产生假匹配（仅当解压侧存在同形键才命中），
+            # 字节比较仍是最终裁判。实测 32 个当前 unmatched 符号可由此接回比较。
+            for alt in _struct_class_symbol_variants(sym):
+                if alt in mangled_map:
+                    v = mangled_map[alt]
+                    lst = v if isinstance(v, list) else [v]
+                    if ident_cand:
+                        seen = {e['va'] for e in lst if isinstance(e, dict) and 'va' in e}
+                        lst = lst + [e for e in ident_cand if e['va'] not in seen]
+                    matched[sym] = lst
+                    break
+            if sym in matched:
+                continue
             continue  # mangled but no mangler match
         cand = sym[1:] if sym.startswith('_') else sym
         cand = re.sub(r'@\d+$', '', cand)

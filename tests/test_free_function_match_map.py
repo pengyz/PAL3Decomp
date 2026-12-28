@@ -122,3 +122,14 @@ def test_mangle_global_exception_is_counted(monkeypatch):
 
 def test_unmapped_mangled_symbol_still_skipped():
     assert cp.match_symbols({'?Unknown@@YAXXZ': {}}, {}, {}) == {}
+
+def test_struct_class_pointer_symbol_variant_matches():
+    """PAU/PAV (struct/class) spelling variants are a lookup-only fallback."""
+    entry = _entry('gbUIQuad_RenderOffsetQuad',
+                   'int __cdecl(int, float, gbTextureArray *)', 0x540D20, 158)
+    pav = '?gbUIQuad_RenderOffsetQuad@@YAHHHHHMMPAIPAVgbTextureArray@@@Z'
+    pau = '?gbUIQuad_RenderOffsetQuad@@YAHHHHHMMPAIPAUgbTextureArray@@@Z'
+    matched = cp.match_symbols({pau: {}}, {pav: [entry]}, {})
+    assert matched[pau] == [entry]
+    matched_rev = cp.match_symbols({pav: {}}, {pau: [entry]}, {})
+    assert matched_rev[pav] == [entry]
