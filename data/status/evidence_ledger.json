@@ -11339,5 +11339,34 @@
       "verdict": "resolved",
       "note": "PAU/PAV fallback 在 worktree match 与主库 uiquad_main_loop 验证：matched 4410→4412，L1 1464 不变；RenderOffsetQuad 与另 2 个 unmatched 恢复参与比较；tests/test_free_function_match_map.py 通过；review-uiquad 最终 PASS。"
     }
+  },
+  {
+    "id": "ev_0644",
+    "subject": "constfold-b2 compiler_init/DestroyObj/TryRelease",
+    "claim": "3 compiler_init functions (0x5090a0/0x509140/0x5091e0), CCBSystem::DestroyObj (0x515e50) and CCBStage::TryRelease (0x50a1b0) read .rdata constants 0x56ff88..94 (0/207/403/600), 0x57007c=12.0f and 0x56ffa8=0.44f at runtime; Hex-Rays folded them to immediates in generated source. Restored via globals.json entries plus function-scoped stage5 replacements; globals.h now emits externs for evidence_level=use_site_majority literals. Worktree full loop: S2 248/248, errors 0, L1 1464->1469 (+5, 0 lost), matched 4412/4731.",
+    "evidence_refs": [
+      "original/PAL3.exe:0x005090a0-0x005090d8",
+      "original/PAL3.exe:0x00509140-0x0050917a",
+      "original/PAL3.exe:0x005091e0-0x00509218",
+      "original/PAL3.exe:0x0050a1b0-0x0050a1e9",
+      "original/PAL3.exe:0x00515e50-0x00515e5a",
+      "original/PAL3.exe:0x0056ff88-0x0056ff97",
+      "original/PAL3.exe:0x0056ffa8-0x0056ffab",
+      "original/PAL3.exe:0x0057007c-0x0057007f",
+      "data/annotations/globals.json:22044",
+      "pipeline/gen/stages/stage5_fixup.py:3394",
+      "pipeline/gen/stages/emit_headers.py:5819",
+      "tests/test_const_folded_globals_fixup.py:139",
+      "tests/test_literal_only_global.py:15",
+      "tests/test_emit_globals_imported_dll.py:33"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-28",
+    "resolved": {
+      "date": "2026-12-28",
+      "verdict": "resolved",
+      "note": "review-constfold-b2 PASS；worktree full loop constfold_b2_loop2.log: S2 248/248, errors 0, L1 1464→1469 (+5, 0 lost), matched 4412/4731, 新 L1=compiler_init_005090A0/00509140/005091E0、CCBStage::TryRelease、CCBSystem::DestroyObj；29 tests passed；主库权威 loop constfold_b2_main_loop.log EXIT0 同样 L1 1469、S2 248/248、errors0；commit dc3d57354（worktree）→ a3d43b8b4（main）。"
+    }
   }
 ]
