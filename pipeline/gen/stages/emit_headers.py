@@ -5813,6 +5813,10 @@ def generate_globals():
                     _ann_entry.get('type') if _ann_entry.get('type') not in ('skip', 'exclude') else None)
                 if _t93:
                     _ginfo['type'] = _t93
+                # use_site_majority 说明调用点真实引用该全局，不能按 literal-only 跳过，
+                # 否则 stage5 恢复的 load 会在 globals.h 缺 extern 声明 (C2065)。
+                if _ann_entry.get('evidence_level') == 'use_site_majority':
+                    _ginfo['_forced'] = True
             # G1 分区：category 字段随注解流入（发射分区用；globals.cpp 不消费）
             if _ann_entry.get('category'):
                 _ginfo['category'] = _ann_entry['category']

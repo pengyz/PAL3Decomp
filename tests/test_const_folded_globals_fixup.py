@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Stage5 const-global-fold restoration fixups (verified function table)."""
 import importlib.util
+import json
 import os
 import sys
 from pathlib import Path
@@ -88,6 +89,7 @@ def test_globals_entries_are_non_const_for_restored_loads():
               0x56fba0, 0x56fba4, 0x56fba8, 0x56fbac,
               0x56fbb8, 0x56fbbc, 0x56fbc0, 0x56fbc4,
               0x56fbc8, 0x56fbcc, 0x56fbd0, 0x56fbd4,
+              0x56ff88, 0x56ff8c, 0x56ff90, 0x56ff94,
               0x56ff98, 0x56ff9c, 0x56ffa0, 0x56ffa4):
         entry = g['0x%08x' % a]
         assert entry['type'] == 'int', hex(a)
@@ -132,3 +134,54 @@ def test_fade_out_timer_reproduces_float_expression_types():
     assert 'if ( v2 >= 5.0f )' in out
     assert 'g_fPi' in out
     assert '0.2f' in out
+
+
+def test_compiler_init_005090A0_restores_four_globals():
+    code = (
+        '  *((_DWORD *)&g_StageRoleData.m_nEffParamBase4 + 2) = 119;\n'
+        '  *((_DWORD *)&g_StageRoleData.m_nEffParamBase4 + 3) = 314;\n'
+        '  *((_DWORD *)&g_StageRoleData.m_nEffParamBase4 + 4) = 510;\n'
+        '  *((_DWORD *)&g_StageRoleData.m_nEffParamBase4 + 5) = 707;\n'
+    )
+    out = s5._fix_const_folded_globals(code, _ctx('', 'compiler_init_005090A0', is_free=True))
+    for off, addr in (('2', '88'), ('3', '8C'), ('4', '90'), ('5', '94')):
+        assert 'm_nEffParamBase4 + %s) = dword_56FF%s + 0x' % (off, addr) in out
+    for imm in ('119', '314', '510', '707'):
+        assert ' = %s;' % imm not in out
+
+
+def test_compiler_init_00509140_and_005091e0_restore_four_globals():
+    code = ''.join('  g_StageRoleData.m_nSetAliveParams[%d] = %d;\n' % (i, v)
+                   for i, v in enumerate((128, 323, 519, 716)))
+    out = s5._fix_const_folded_globals(code, _ctx('', 'compiler_init_00509140', is_free=True))
+    for i, (addr, off) in enumerate((('88', '80'), ('8C', '74'), ('90', '74'), ('94', '74'))):
+        assert 'm_nSetAliveParams[%d] = dword_56FF%s + 0x%s;' % (i, addr, off) in out
+
+    code = ''.join('  g_StageRoleData.m_nOnChangeActionParams[%d] = %d;\n' % (i, v)
+                   for i, v in enumerate((121, 316, 512, 709)))
+    out = s5._fix_const_folded_globals(code, _ctx('', 'compiler_init_005091E0', is_free=True))
+    for i, (addr, off) in enumerate((('88', '79'), ('8C', '6D'), ('90', '6D'), ('94', '6D'))):
+        assert 'm_nOnChangeActionParams[%d] = dword_56FF%s + 0x%s;' % (i, addr, off) in out
+
+
+def test_destroy_obj_and_try_release_restore_globals():
+    code = (
+        '  result = 1094713344;\n'
+        '  g_nCBCamState[0] = 1094713344;\n'
+    )
+    out = s5._fix_const_folded_globals(code, _ctx('CCBSystem', 'DestroyObj'))
+    assert 'result = LODWORD(flt_57007C);' in out
+    assert 'g_nCBCamState[0] = result;' in out
+    assert '1094713344' not in out
+
+    code = '    this->CCBStage::ClearAniMsg(1, 0.44);\n'
+    out = s5._fix_const_folded_globals(code, _ctx('CCBStage', 'TryRelease'))
+    assert 'ClearAniMsg(1, flt_56FFA8);' in out
+
+
+def test_new_float_globals_have_use_site_evidence():
+    g = json.load(open(REPO / 'data' / 'annotations' / 'globals.json'))
+    for a in (0x56ffa8, 0x57007c):
+        entry = g['0x%08x' % a]
+        assert entry['type'] == 'const float'
+        assert entry['evidence_level'] == 'use_site_majority'

@@ -3391,6 +3391,31 @@ _CONST_FOLDED_GLOBALS_BY_METHOD = {
         ('g_StageRoleData.m_nOnChangeActionParams[6] = 573;', 'g_StageRoleData.m_nOnChangeActionParams[6] = dword_56FFA0 + 0x52;'),
         ('g_StageRoleData.m_nOnChangeActionParams[7] = 573;', 'g_StageRoleData.m_nOnChangeActionParams[7] = dword_56FFA4 + 0x52;'),
     ),
+    ('', 'compiler_init_005090A0'): (
+        ('*((_DWORD *)&g_StageRoleData.m_nEffParamBase4 + 2) = 119;', '*((_DWORD *)&g_StageRoleData.m_nEffParamBase4 + 2) = dword_56FF88 + 0x77;'),
+        ('*((_DWORD *)&g_StageRoleData.m_nEffParamBase4 + 3) = 314;', '*((_DWORD *)&g_StageRoleData.m_nEffParamBase4 + 3) = dword_56FF8C + 0x6B;'),
+        ('*((_DWORD *)&g_StageRoleData.m_nEffParamBase4 + 4) = 510;', '*((_DWORD *)&g_StageRoleData.m_nEffParamBase4 + 4) = dword_56FF90 + 0x6B;'),
+        ('*((_DWORD *)&g_StageRoleData.m_nEffParamBase4 + 5) = 707;', '*((_DWORD *)&g_StageRoleData.m_nEffParamBase4 + 5) = dword_56FF94 + 0x6B;'),
+    ),
+    ('', 'compiler_init_00509140'): (
+        ('g_StageRoleData.m_nSetAliveParams[0] = 128;', 'g_StageRoleData.m_nSetAliveParams[0] = dword_56FF88 + 0x80;'),
+        ('g_StageRoleData.m_nSetAliveParams[1] = 323;', 'g_StageRoleData.m_nSetAliveParams[1] = dword_56FF8C + 0x74;'),
+        ('g_StageRoleData.m_nSetAliveParams[2] = 519;', 'g_StageRoleData.m_nSetAliveParams[2] = dword_56FF90 + 0x74;'),
+        ('g_StageRoleData.m_nSetAliveParams[3] = 716;', 'g_StageRoleData.m_nSetAliveParams[3] = dword_56FF94 + 0x74;'),
+    ),
+    ('', 'compiler_init_005091E0'): (
+        ('g_StageRoleData.m_nOnChangeActionParams[0] = 121;', 'g_StageRoleData.m_nOnChangeActionParams[0] = dword_56FF88 + 0x79;'),
+        ('g_StageRoleData.m_nOnChangeActionParams[1] = 316;', 'g_StageRoleData.m_nOnChangeActionParams[1] = dword_56FF8C + 0x6D;'),
+        ('g_StageRoleData.m_nOnChangeActionParams[2] = 512;', 'g_StageRoleData.m_nOnChangeActionParams[2] = dword_56FF90 + 0x6D;'),
+        ('g_StageRoleData.m_nOnChangeActionParams[3] = 709;', 'g_StageRoleData.m_nOnChangeActionParams[3] = dword_56FF94 + 0x6D;'),
+    ),
+    ('CCBSystem', 'DestroyObj'): (
+        ('result = 1094713344;', 'result = LODWORD(flt_57007C);'),
+        ('g_nCBCamState[0] = 1094713344;', 'g_nCBCamState[0] = result;'),
+    ),
+    ('CCBStage', 'TryRelease'): (
+        ('this->CCBStage::ClearAniMsg(1, 0.44);', 'this->CCBStage::ClearAniMsg(1, flt_56FFA8);'),
+    ),
 }
 
 

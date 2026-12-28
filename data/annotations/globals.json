@@ -17366,8 +17366,9 @@
  "0x0057007c": {
   "category": "const_data",
   "name": "flt_57007C",
-  "name_note": "0x0057007c .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点。",
-  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
+  "name_note": "0x0057007c .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点；CCBSystem::DestroyObj (0x00515e50) 读取源。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认；[constfold-b2] 0x00515e50 mov eax,[0x57007c] 实证。",
+  "evidence_level": "use_site_majority",
   "type": "const float"
  },
  "0x005705b0": {
@@ -22040,6 +22041,42 @@
   "name_note": "0x0056fda8 .rdata dword = 491 (0x000001eb)；batch10 arr4 compiler_init 源常量读取点。",
   "source": "[batch10 arr4 compiler_init] PE .rdata 直读；A 级 objdump；由 Init 函数字节确认（目标见 globals.json arr_* init）"
  },
+ "0x0056ff88": {
+  "category": "const_data",
+  "name": "dword_56FF88",
+  "type": "int",
+  "define_after_init": true,
+  "evidence_level": "use_site_majority",
+  "name_note": "0x0056ff88 .rdata dword = 0 (0x00000000); const-fold restore source constant (A-level PE/objdump; ev_0644).",
+  "source": "[constfold-b2] PE .rdata direct read; A-level objdump; source for compiler_init_005090A0/00509140/005091E0."
+ },
+ "0x0056ff8c": {
+  "category": "const_data",
+  "name": "dword_56FF8C",
+  "type": "int",
+  "define_after_init": true,
+  "evidence_level": "use_site_majority",
+  "name_note": "0x0056ff8c .rdata dword = 207 (0x000000cf); const-fold restore source constant (A-level PE/objdump; ev_0644).",
+  "source": "[constfold-b2] PE .rdata direct read; A-level objdump; source for compiler_init_005090A0/00509140/005091E0."
+ },
+ "0x0056ff90": {
+  "category": "const_data",
+  "name": "dword_56FF90",
+  "type": "int",
+  "define_after_init": true,
+  "evidence_level": "use_site_majority",
+  "name_note": "0x0056ff90 .rdata dword = 403 (0x00000193); const-fold restore source constant (A-level PE/objdump; ev_0644).",
+  "source": "[constfold-b2] PE .rdata direct read; A-level objdump; source for compiler_init_005090A0/00509140/005091E0."
+ },
+ "0x0056ff94": {
+  "category": "const_data",
+  "name": "dword_56FF94",
+  "type": "int",
+  "define_after_init": true,
+  "evidence_level": "use_site_majority",
+  "name_note": "0x0056ff94 .rdata dword = 600 (0x00000258); const-fold restore source constant (A-level PE/objdump; ev_0644).",
+  "source": "[constfold-b2] PE .rdata direct read; A-level objdump; source for compiler_init_005090A0/00509140/005091E0."
+ },
  "0x0056ff98": {
   "category": "const_data",
   "name": "dword_56FF98",
@@ -22071,6 +22108,14 @@
   "define_after_init": true,
   "name_note": "0x0056ffa4 .rdata dword = 491 (0x000001eb)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
   "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
+ },
+ "0x0056ffa8": {
+  "category": "const_data",
+  "name": "flt_56FFA8",
+  "type": "const float",
+  "evidence_level": "use_site_majority",
+  "name_note": "0x0056ffa8 .rdata float = 0.44 (0x3ee147ae); const-fold restore source constant for CCBStage::TryRelease.",
+  "source": "[constfold-b2] PE .rdata direct read; A-level objdump at 0x0050a1b0 (mov ecx,[0x56ffa8]); ev_0644."
  },
  "0x0056fff8": {
   "category": "const_data",

@@ -15,3 +15,9 @@ def test_unknown_not_skipped():
 
 def test_empty_name():
     assert not is_literal_only_global('', {'': '""'}, referenced=set())
+
+
+def test_forced_annotation_overrides_literal_only():
+    assert not is_literal_only_global(
+        'flt_56FFA8', {'flt_56FFA8': '0.44f'}, referenced=set(),
+        info={'_forced': True})

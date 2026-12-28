@@ -26,3 +26,11 @@ def test_imported_dll_global_declared_but_not_defined(tmp_path, monkeypatch):
     assert ('extern __declspec(dllimport) gbVFileSystem * g_pVFileSys; // 0x0056a598'
             in header)
     assert 'g_pVFileSys' not in cpp
+
+
+def test_use_site_float_global_declared_when_literal_pool(tmp_path, monkeypatch):
+    monkeypatch.setattr(eh, 'OUTPUT_DIR', tmp_path)
+    eh.generate_globals()
+    header = (tmp_path / 'globals.h').read_text(encoding='utf-8')
+    for name in ('flt_56FFA8', 'flt_57007C'):
+        assert 'extern const float %s;' % name in header
