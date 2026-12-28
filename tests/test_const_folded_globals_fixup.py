@@ -110,3 +110,25 @@ def test_ccb_stage_proceed_load_linker_params():
     out = s5._fix_const_folded_globals(code, _ctx('CCBStage', 'Proceed'))
     for i, addr in enumerate(('98', '9C', 'A0', 'A4')):
         assert 'm_nLoadLinkerParams[%d] = dword_56FF%s + 0x1C;' % (i, addr) in out
+
+
+def test_rand_lerp_f_uses_float_global():
+    code = '  return (double)(rand() % 10000 + 1) * (fTo - fFrom) * 0.000099999997 + fFrom;\n'
+    out = s5._fix_const_folded_globals(
+        code, _ctx('', 'RandLerpF', is_free=True))
+    assert '0.000099999997' not in out
+    assert 'g_fRandLerpScale' in out
+
+
+def test_fade_out_timer_reproduces_float_expression_types():
+    code = (
+        '  double v2; // st7\n'
+        '  if ( v2 >= 5.0 )\n'
+        '  fAlpha = 1.0f - (1.0f - cos(this->m_fElapsed * 0.2f * 3.1415927410125732f)) * 0.5f;\n'
+    )
+    out = s5._fix_const_folded_globals(
+        code, _ctx('PalScriptFadeOutTimer', 'UpdateFadeOut'))
+    assert 'float v2;' in out
+    assert 'if ( v2 >= 5.0f )' in out
+    assert 'g_fPi' in out
+    assert '0.2f' in out

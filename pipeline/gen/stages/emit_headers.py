@@ -5692,7 +5692,7 @@ def generate_globals():
                 return None  # skip zero-init (default)
             if val == int(val) and abs(val) < 1e6:
                 return '%d.0f' % int(val)
-            return '%.7gf' % val
+            return _fmt_float32(val)
         if 'double' in typ:
             val = _st.unpack_from('<d', exe_data, foff)[0]
             if val == 0.0:
@@ -6310,6 +6310,11 @@ def _is_pod_type(tp):
     return False
 
 
+def _fmt_float32(val):
+    """Format a float32 value with enough digits to round-trip exactly."""
+    return '%.9gf' % val
+
+
 def _read_init_array(addr, base_type, n, exe_data):
     """Read N whole-array initializer elements (#217).
 
@@ -6363,7 +6368,7 @@ def _read_init_array(addr, base_type, n, exe_data):
             if v == int(v):
                 out.append('%d.0f' % int(v))
             else:
-                out.append('%.7gf' % v)
+                out.append(_fmt_float32(v))
         elif unit == 2:
             out.append('0x%X' % v if v > 255 else str(v))
         else:
@@ -6396,7 +6401,7 @@ def _read_init_value(addr, typ, exe_data):
         if val == 0.0: return None
         if val == int(val):
             return '%d.0f' % int(val)
-        return '%.7gf' % val
+        return _fmt_float32(val)
     # 8-byte double
     if 'double' in typ:
         val = _st.unpack_from('<d', exe_data, foff)[0]

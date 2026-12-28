@@ -3319,12 +3319,6 @@ def _fix_unsigned_truthiness(code, ctx):
 
 
 _CONST_FOLDED_GLOBALS_BY_METHOD = {
-    ('CCBAI', 'CCBAI'): (
-        ('dword_17A89C8 = 121;', 'dword_17A89C8 = dword_56FB90 + 0x79;'),
-        ('dword_17A89CC = 316;', 'dword_17A89CC = dword_56FB94 + 0x6D;'),
-        ('dword_17A89D0 = 512;', 'dword_17A89D0 = dword_56FB98 + 0x6D;'),
-        ('dword_17A89D4 = 709;', 'dword_17A89D4 = dword_56FB9C + 0x6D;'),
-    ),
     ('CCBAI', 'Reset'): (
         ('dword_17A89D8 = 573;', 'dword_17A89D8 = dword_56FBA0 + 0x52;'),
         ('dword_17A89DC = 573;', 'dword_17A89DC = dword_56FBA4 + 0x52;'),
@@ -3363,6 +3357,15 @@ _CONST_FOLDED_GLOBALS_BY_METHOD = {
         ('g_StageRoleData.m_nLoadLinkerParams[1] = 519;', 'g_StageRoleData.m_nLoadLinkerParams[1] = dword_56FF9C + 0x1C;'),
         ('g_StageRoleData.m_nLoadLinkerParams[2] = 519;', 'g_StageRoleData.m_nLoadLinkerParams[2] = dword_56FFA0 + 0x1C;'),
         ('g_StageRoleData.m_nLoadLinkerParams[3] = 519;', 'g_StageRoleData.m_nLoadLinkerParams[3] = dword_56FFA4 + 0x1C;'),
+    ),
+    ('PalScriptFadeOutTimer', 'UpdateFadeOut'): (
+        ('  double v2; // st7', '  float v2; // st7'),
+        ('  if ( v2 >= 5.0 )', '  if ( v2 >= 5.0f )'),
+        ('  fAlpha = 1.0f - (1.0f - cos(this->m_fElapsed * 0.2f * 3.1415927410125732f)) * 0.5f;',
+         '  fAlpha = 1.0f - (float)((1.0 - cos((float)(this->m_fElapsed * 0.2f) * g_fPi)) * 0.5);'),
+    ),
+    ('', 'RandLerpF'): (
+        ('0.000099999997', 'g_fRandLerpScale'),
     ),
     ('', 'compiler_init_004DB2C0'): (
         ('g_RoleSystemCombat.m_partyActor.m_fBlendWeight = 119;', '*(int *)&g_RoleSystemCombat.m_partyActor.m_fBlendWeight = dword_56FBB8 + 0x77;'),

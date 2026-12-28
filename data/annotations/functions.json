@@ -309,11 +309,18 @@
  "0x00540070": {
   "name": "gbUIQuad_RenderTextured",
   "name_note": "取 gbVertPoolMgr 的 0x114 字节动态顶点缓冲，调 gbDynVertBuf::RenderUIQuad(quad,1,g_pRenderEffect_1895050,0)；17 个调用点全在 *::Render（A 级体形，B 级语义）",
-  "source": "[去伪CRT标签 2026-11-13] 体内 gbUIQuad/gbGfxManager 调用=游戏函数非CRT(逐字节核实无CRT特征); 原名 crt_sub_* 系早期错误分类; 改名待归属 | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
+  "source": "[去伪CRT标签 2026-11-13] 体内 gbUIQuad/gbGfxManager 调用=游戏函数非CRT(逐字节核实无CRT特征); 原名 crt_sub_* 系早期错误分类; 改名待归属 | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建 | [2026-12-28 signature parity A] 0x540070 body reads 5 stack args [esp+0x2c..0x3c] (4 fild int + 4-byte color pointer), callers push 5 args; params=[] made Hex-Rays drop call args (e.g. ScreenEffectMgr::RenderFadeIn/Out 0x4beab0/0x4be920 data_refs 0x56a638) — fix to (int,int,int,int,unsigned int*) with evidence 0x540073/0x540077/0x540092/0x5400a0/0x5400a8 + 0x4beb0c-0x4beb11 callsite",
+  "evidence_level": "A",
   "sig_model": {
    "return": "int",
    "cc": "cdecl",
-   "params": [],
+   "params": [
+    {"type": "int", "name": "nLeft"},
+    {"type": "int", "name": "nTop"},
+    {"type": "int", "name": "nRight"},
+    {"type": "int", "name": "nBottom"},
+    {"type": "unsigned int *", "name": "pColor"}
+   ],
    "varargs": false,
    "pending": false
   }

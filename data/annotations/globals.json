@@ -12607,30 +12607,6 @@
   "source": "phantom_parent: tag17A8Data | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
   "type": "tag17A8Data"
  },
- "0x017a89c8": {
-  "category": "game_state",
-  "name": "dword_17A89C8",
-  "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "int"
- },
- "0x017a89cc": {
-  "category": "game_state",
-  "name": "dword_17A89CC",
-  "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "int"
- },
- "0x017a89d0": {
-  "category": "game_state",
-  "name": "dword_17A89D0",
-  "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "int"
- },
- "0x017a89d4": {
-  "category": "game_state",
-  "name": "dword_17A89D4",
-  "source": "phantom_auto | categorize: G2-G8 补标（分类源=global_reality_scan 五维判据）：真",
-  "type": "int"
- },
  "0x017a89d8": {
   "category": "game_state",
   "name": "dword_17A89D8",
@@ -19525,6 +19501,62 @@
   "source": "[batch8 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认（读点见 globals.json init）",
   "type": "const float"
  },
+ "0x0056a638": {
+  "category": "const_data",
+  "evidence_level": "A",
+  "name": "g_fAlphaMax",
+  "name_note": "ScreenEffectMgr RenderFadeIn 0x4beab0 / RenderFadeOut 0x4be920 的亮度/透明度上限；.rdata dword 0x437f0000。",
+  "source": "PE .rdata 直读 + 原函数 load/xref 证据（2026-12-28）；恢复被 Hex-Rays 折叠的 float 全局访问。",
+  "type": "const float"
+ },
+ "0x0056a9d8": {
+  "category": "const_data",
+  "evidence_level": "A",
+  "name": "g_fRadToDeg",
+  "name_note": "UIAnimateCtrlEX::Update 0x452d30 角度转换用常量；.rdata dword 0x42652ee1。",
+  "source": "PE .rdata 直读 + 原函数 load/xref 证据（2026-12-28）；恢复被 Hex-Rays 折叠的 float 全局访问。",
+  "type": "const float"
+ },
+ "0x0056aa30": {
+  "category": "const_data",
+  "evidence_level": "A",
+  "name": "g_fPi",
+  "name_note": "PalScriptFadeOutTimer::UpdateFadeOut 0x438540 三角函数用 π；.rdata dword 0x40490fdb。",
+  "source": "PE .rdata 直读 + 原函数 load/xref 证据（2026-12-28）；恢复被 Hex-Rays 折叠的 float 全局访问。",
+  "type": "const float"
+ },
+ "0x0056ab50": {
+  "category": "const_data",
+  "evidence_level": "A",
+  "name": "g_fFadeOutPhaseRate",
+  "name_note": "PalScriptFadeOutTimer::UpdateFadeOut 0x438540 淡出相位步进；.rdata dword 0x3e4ccccd。",
+  "source": "PE .rdata 直读 + 原函数 load/xref 证据（2026-12-28）；恢复被 Hex-Rays 折叠的 float 全局访问。",
+  "type": "const float"
+ },
+ "0x0056ac14": {
+  "category": "const_data",
+  "evidence_level": "A",
+  "name": "g_fAnimTimerAmplitude",
+  "name_note": "PalScriptAnimTimer::AccumulateTime 0x438e30 动画定时器缩放；.rdata dword 0x43200000。",
+  "source": "PE .rdata 直读 + 原函数 load/xref 证据（2026-12-28）；恢复被 Hex-Rays 折叠的 float 全局访问。",
+  "type": "const float"
+ },
+ "0x0056ac18": {
+  "category": "const_data",
+  "evidence_level": "A",
+  "name": "g_fPiOver4",
+  "name_note": "PalScriptAnimTimer::AccumulateTime 0x438e30 角度转换 π/4；.rdata dword 0x3f490fdb。",
+  "source": "PE .rdata 直读 + 原函数 load/xref 证据（2026-12-28）；恢复被 Hex-Rays 折叠的 float 全局访问。",
+  "type": "const float"
+ },
+ "0x0056f494": {
+  "category": "const_data",
+  "evidence_level": "A",
+  "name": "g_fRandLerpScale",
+  "name_note": "RandLerpF 0x4b8200 插值系数；.rdata dword 0x38d1b717。",
+  "source": "PE .rdata 直读 + 原函数 load/xref 证据（2026-12-28）；恢复被 Hex-Rays 折叠的 float 全局访问。",
+  "type": "const float"
+ },
 "0x0056f49c":  {
   "category": "const_data",
   "name": "flt_56F49C",
@@ -22455,6 +22487,24 @@
   },
   "name_note": "[batch10 arr4] PE 原 Init body 57 字节：从 .rdata 源常量运行时 load + imm 写入 4 个连续 dword；目标为 4 元素 int 数组（非 vtable / 非方法）。",
   "source": "[batch10 arr4 compiler_init] PE 字节直读 + objdump 反汇编；VC6 /O2 验证 forward extern const 定义顺序可复现 load/add/store 序列。"
+ },
+ "0x017a89c8": {
+  "category": "game_state",
+  "name": "arr_17A89C8",
+  "type": "int[4]",
+  "init": "{ dword_56FB90 + 0x79, dword_56FB94 + 0x6d, dword_56FB98 + 0x6d, dword_56FB9C + 0x6d }",
+  "init_functions": {
+   "body": {
+    "va": "0x004d6ff0",
+    "size": 57
+   },
+   "thunk": {
+    "va": "0x004d6fe0",
+    "size": 5
+   }
+  },
+  "name_note": "[2026-12-28 arr_17A89C8] 0x4d6ff0 为四元素 int 全局数组的编译器静态初始化体（无 this、无返回 this）：原码 mov eax,[0x56fb90..9c]; add eax,imm; mov [0x17a89c8..d4],eax；5B thunk 0x4d6fe0 在 .data 0x580644 初始化表中。原 CCBAI::CCBAI 归属错误，改记 arr 初始化产物。",
+  "source": "PE 源码字节/objdump 0x4d6ff0（57B）与 0x4d6fe0（5B）；同族 arr_17A8988/998/9A8/9B8 init_functions 先例；drived by A-level load/store 指令。"
  },
  "0x017a918c": {
   "category": "game_state",
