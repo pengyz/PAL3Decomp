@@ -11145,5 +11145,112 @@
       "verdict": "resolved",
       "note": "Main authoritative loop pipeline/_logs/constfold_main_loop.log EXIT0: apply 100.0s / export 472.5s / codegen 301.8s / probe 240.0s / codegen-post 8.2s / match 150.0s; S2 248/248, errors 0, L1 1448->1457 (+9, 0 lost), matched 4409/4731; partial 2701; link 0. New L1: CCBAI::Reset, CCBSystem::InitCmdTable1/2/3, compiler_init_004DB2C0/004DB360/00509190/00509230, CCBStage::Proceed. Metrics: L1 bytes 43660 | reloc covered 12719 (29.1%) | hidden 9136 (20.9% L1 / 71.8% reloc); sites total 43754 ok 10115 mismatch 0 unresolved 33639; targets total 43754 ok 689 mismatch 37 unresolved 48 unaligned 40575. Tests 15 passed (8 constfold + 7 unsigned). Review-constfold PASS. Remaining partial targets: CCBAI::CCBAI (52.6%, ctor this/register allocation) and CCBAI::DestroyValueAutomation (84.2%, bool return normalization) recorded as known legacy. Worktree loop constfold_loop4.log same L1 1457; cherry-pick d9fabee41."
     }
+  },
+  {
+    "id": "ev_0635",
+    "subject": "gbUIQuad_RenderTextured 5-arg signature",
+    "claim": "gbUIQuad_RenderTextured 0x00540070 reads five stack arguments after sub esp,0x28 (0x540073/0x540089/0x540092/0x5400a0/0x5400a8) and is called with five pushed arguments at 17 callsites; functions.json previously declared params=[] and generated callers dropped arguments and constants. Set sig_model params to (int,int,int,int,unsigned int*) cdecl, return int, evidence A. Worktree full loop L1 1457->1461 with no loss; function itself remains partial (return-int/return result +4 bytes) and is not claimed L1.",
+    "evidence_refs": [
+      "original/PAL3.exe:0x00540070-0x005400d8",
+      "original/PAL3.exe:0x004beb0c-0x004beb11",
+      "data/annotations/functions.json:309-337",
+      "pipeline/_logs/gbui_fade_loop.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-28",
+    "resolved": {
+      "date": "2026-12-28",
+      "verdict": "resolved",
+      "note": "Main authoritative full loop pipeline/_logs/gbui_main_loop.log EXIT0: apply 107.9s / export 503.1s / codegen 319.6s / probe 280.7s / codegen-post 8.6s / match 161.5s; S2 248/248, errors 0, L1 1457->1461 (+4, 0 lost); matched 4410/4731. New L1: PalScriptFadeOutTimer::UpdateFadeOut, RandLerpF, compiler_init_004D6FE0/004D6FF0. Signature remains partial (return-int +4B). CORRECTION to claim address list: pColor arg read is 0x540077; 0x540089 is push 0x114 (GetDynVertBuf size). functions.json source fixed. review-gbui PASS."
+    }
+  },
+  {
+    "id": "ev_0636",
+    "subject": "const float .rdata globals for animation/fade",
+    "claim": "Seven .rdata float constants referenced by original code were missing from globals.json: 0x0056a638=255.0f (g_fAlphaMax, ScreenEffectMgr::RenderFadeIn/Out), 0x0056a9d8=57.29578f (g_fRadToDeg, UIAnimateCtrlEX::Update), 0x0056aa30=3.1415927f (g_fPi, PalScriptFadeOutTimer), 0x0056ab50=0.2f (g_fFadeOutPhaseRate, same), 0x0056ac14=160.0f and 0x0056ac18=0.7853982f (g_fAnimTimerAmplitude/g_fPiOver4, PalScriptAnimTimer::AccumulateTime), 0x0056f494=0.0001f (g_fRandLerpScale, RandLerpF). PE .rdata direct values verified; add as const float A. g_fPi supports the verified FadeOut fix, g_fRandLerpScale the RandLerpF fix; the other five are annotation completeness (their functions remain partial).",
+    "evidence_refs": [
+      "original/PAL3.exe:0x0056a638",
+      "original/PAL3.exe:0x0056a9d8",
+      "original/PAL3.exe:0x0056aa30",
+      "original/PAL3.exe:0x0056ab50",
+      "original/PAL3.exe:0x0056ac14",
+      "original/PAL3.exe:0x0056ac18",
+      "original/PAL3.exe:0x0056f494",
+      "data/annotations/globals.json:19504-19566",
+      "pipeline/_logs/gbui_fade_loop.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-28",
+    "resolved": {
+      "date": "2026-12-28",
+      "verdict": "resolved",
+      "note": "Main authoritative full loop pipeline/_logs/gbui_main_loop.log EXIT0: L1 1457->1461 (+4,0 lost); S2 248/248 errors0. g_fPi (0x56aa30) and g_fRandLerpScale (0x56f494) support the verified FadeOutTimer/RandLerpF fixes; other five float constants are A-verified completeness annotations whose functions remain partial. tests 70 passed; review-gbui PASS."
+    }
+  },
+  {
+    "id": "ev_0637",
+    "subject": "arr_17A89C8 compiler initializer",
+    "claim": "0x004d6ff0 is not CCBAI ctor: it has no this access/return-this and is the compiler initializer body for the int[4] global arr_17A89C8 (mov eax,[0x56fb90..9c]; add imm; mov [0x17a89c8..d4],eax; 57 bytes), with 5-byte thunk 0x004d6fe0 in .data init table 0x580644. Replace four phantom dword_17A89C8..D4 entries by one 0x017a89c8 int[4] entry (init + init_functions body/thunk), delete CCBAI.json 0x004d6ff0 method and its stage5 replacement key. Worktree full loop L1 1457->1461 adds compiler_init_004D6FE0/004D6FF0 (+2).",
+    "evidence_refs": [
+      "original/PAL3.exe:0x004d6ff0",
+      "original/PAL3.exe:0x004d6fe0",
+      "data/annotations/globals.json:22491-22517",
+      "data/annotations/structs/CCBAI.json",
+      "pipeline/gen/stages/stage5_fixup.py:3321-3420",
+      "pipeline/_logs/gbui_fade_loop.log",
+      "tests/test_const_folded_globals_fixup.py:25-110"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-28",
+    "resolved": {
+      "date": "2026-12-28",
+      "verdict": "resolved",
+      "note": "Main authoritative full loop pipeline/_logs/gbui_main_loop.log EXIT0: L1 1457->1461 (+4,0 lost), newly named compiler_init_004D6FE0 (5B) and compiler_init_004D6FF0 (57B) confirm arr_17A89C8 attribution; S2 248/248 errors0. CCBAI method deletion safe; review-gbui PASS."
+    }
+  },
+  {
+    "id": "ev_0638",
+    "subject": "RandLerpF and FadeOutTimer float source restore",
+    "claim": "IDA/Hex-Rays folded .rdata float constants to double literals in two functions. RandLerpF 0x004b8200 original fmul dword [0x56f494] vs generated fmul qword double; stage5 replaces literal 0.000099999997 by g_fRandLerpScale, microcompile 0 diffs and worktree loop adds L1 (+1). PalScriptFadeOutTimer::UpdateFadeOut 0x00438540 original uses float v2/5.0f/fmul dword [0x56ab50], [0x56aa30] and double 1.0/0.5 mix; stage5 replaces declarations/condition/fAlpha expression with float v2, 5.0f and (float)((1.0 - cos((float)(m_fElapsed*0.2f)*g_fPi))*0.5), microcompile exact 84B/0 diffs and adds L1 (+1). Final worktree loop L1 1461 (previous 1460 without FadeOut); tests 17 stage5-specific / 69 overall pass.",
+    "evidence_refs": [
+      "original/PAL3.exe:0x004b8200",
+      "original/PAL3.exe:0x00438540",
+      "data/annotations/globals.json:19552-19566",
+      "pipeline/gen/stages/stage5_fixup.py:3361-3412",
+      "tests/test_const_folded_globals_fixup.py:115-137",
+      "pipeline/_logs/gbui_fade_loop.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-28",
+    "resolved": {
+      "date": "2026-12-28",
+      "verdict": "resolved",
+      "note": "Main authoritative full loop pipeline/_logs/gbui_main_loop.log EXIT0: L1 1457->1461 (+4,0 lost); new L1 identities PalScriptFadeOutTimer::UpdateFadeOut and RandLerpF; S2 248/248 errors0; tests 70 passed; review-gbui PASS (after emitter precision/evidence fixes)."
+    }
+  },
+  {
+    "id": "ev_0639",
+    "subject": "float32 literal emission precision",
+    "claim": "emit_headers used %.7g for PE float constants, which does not round-trip float32: 0x0056aa30 (.rdata 0x40490fdb = 3.141592741) emitted 3.141593f (0x40490fdc), and existing flt_56A9F0 0x3c8efa34 had the same issue. Change emission to %.9g via _fmt_float32; add tests/test_float_literal_roundtrip.py covering 8 PE values; after full worktree loop generated globals.cpp emits 3.14159274f / 0.0174532924f and float32 bit patterns match. This is a codegen literal-emission correctness fix; worktree full loop remains S2 248/248 errors 0 L1 1461.",
+    "evidence_refs": [
+      "pipeline/gen/stages/emit_headers.py:5695,6371,6404,6313-6316",
+      "tests/test_float_literal_roundtrip.py:1-30",
+      "original/PAL3.exe:0x0056aa30",
+      "original/PAL3.exe:0x0056a9f0",
+      "pal3/src/globals.cpp:34-73",
+      "pipeline/_logs/gbui_full_loop.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-28",
+    "resolved": {
+      "date": "2026-12-28",
+      "verdict": "resolved",
+      "note": "Main authoritative full loop pipeline/_logs/gbui_main_loop.log EXIT0: L1 1457->1461 (+4,0 lost), S2 248/248 errors0; generated pal3/src/globals.cpp emits g_fPi=3.14159274f and flt_56A9F0=0.0174532924f with exact float32 bits. New tests/test_float_literal_roundtrip.py covers 8 PE bit patterns; independent review verified 48 mapped const floats and 166 float literals 0 mismatch, 200k random float32 round-trips 0 failures. review-gbui PASS."
+    }
   }
 ]
