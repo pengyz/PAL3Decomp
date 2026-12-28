@@ -11290,5 +11290,54 @@
       "verdict": "resolved",
       "note": "Main authoritative full loop pipeline/_logs/nearfix_main_loop.log EXIT0: L1 1461->1464 (+3, 0 lost), S2 248/248 errors 0; new L1 CCBUICtrl::ShowEffect (54B) and CEffect::Init (41B) verified; microcompile 0 non-reloc diffs; tests 25 passed; review-nearfix PASS."
     }
+  },
+  {
+    "id": "ev_0642",
+    "subject": "gbUIQuad_RenderOffsetQuad signature/float fields",
+    "claim": "A: 0x00540d20 读取 8 个栈参（4 int + arg5 float + arg6 unused + arg7 color uint* + arg8 gbTextureArray*），SigModel 由空参补为 8 参；6 个 callsites 0x45995d/0x47c2bd/0x4a487d/0x52365d/0x527d2d/0x529cdb 均 push 8 参（caller 函数 0x47c260/0x4a4820/0x459900/0x523600/0x527cd0/0x529c80）。PAL3 0xf98/0xf9c（0x47c1e8/1ee 写入）与 RoleStatePanel 0x2b078/0x2b07c（0x4a47a8/47ae 写入）均为 0.75f/1.0f float，作为 arg5/6 传入，类型 int→float。main 完整权威 loop（pipeline/_logs/uiquad_main_loop.log）L1 1464 不变（matched 4412/4731、S2 248/248、errors0），签名修复恢复参数表达/匹配。",
+    "evidence_refs": [
+      "original/PAL3.exe:0x00540d20",
+      "original/PAL3.exe:0x00540d20-0x00540dbd",
+      "original/PAL3.exe:0x0047c1c0-0x0047c1f4",
+      "original/PAL3.exe:0x004a4780-0x004a47b4",
+      "original/PAL3.exe:0x004a4820-0x004a4882",
+      "original/PAL3.exe:0x00459900",
+      "original/PAL3.exe:0x00527cd0",
+      "original/PAL3.exe:0x00529c80",
+      "original/PAL3.exe:callsites 0x45995d/0x47c2bd/0x4a487d/0x52365d/0x527d2d/0x529cdb",
+      "original/PAL3.exe:0x00523600",
+      "data/annotations/functions.json:2617-2660",
+      "data/annotations/structs/PAL3.json:318-333",
+      "data/annotations/structs/RoleStatePanel.json:463-473",
+      "asm/pal3/decomp/gbUIQuad_RenderOffsetQuad_00540d20.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-28",
+    "resolved": {
+      "date": "2026-12-28",
+      "verdict": "resolved",
+      "note": "主库完整权威 loop（pipeline/_logs/uiquad_main_loop.log）：apply 104.9s/export 488.8s/codegen 320.2s/probe 442.2s/codegen-post 8.5s/match 160.8s；S2 248/248, errors0, matched 4412/4731, L1 1464（较基线无掉）；review-uiquad 最终 PASS。RenderOffsetQuad 恢复匹配(partial 51.3%), 字段类型与签名 A 级实证。"
+    }
+  },
+  {
+    "id": "ev_0643",
+    "subject": "vc6 mangler PAU/PAV symbol fallback",
+    "claim": "decomp 签名中的裸类型名不含 class/struct 关键字，vc6_mangler 常按 class 生成 PAV，而 MSVC 对 struct 类型生成 PAU；exact mangled key 未命中时对 PAU<->PAV 做 lookup-only fallback，可恢复 gbUIQuad_RenderOffsetQuad 等符号匹配。字节比较仍是裁判；worktree match 4409→4412 matched，L1 1464 不变，RenderOffsetQuad partial 51.3%。",
+    "evidence_refs": [
+      "pipeline/compare_pal3.py:540-600",
+      "tests/test_free_function_match_map.py:126-136",
+      "asm/pal3/decomp/gbUIQuad_RenderOffsetQuad_00540d20.json",
+      "data/status/s4_baseline.json",
+      "original/PAL3.exe:0x00540d20"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-28",
+    "resolved": {
+      "date": "2026-12-28",
+      "verdict": "resolved",
+      "note": "PAU/PAV fallback 在 worktree match 与主库 uiquad_main_loop 验证：matched 4410→4412，L1 1464 不变；RenderOffsetQuad 与另 2 个 unmatched 恢复参与比较；tests/test_free_function_match_map.py 通过；review-uiquad 最终 PASS。"
+    }
   }
 ]
