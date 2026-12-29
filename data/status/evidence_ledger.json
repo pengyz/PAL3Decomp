@@ -11711,5 +11711,24 @@
       "verdict": "resolved",
       "note": "main full loop output + PDB extract + disasm, 2026-12-30; claim/reference wording corrected per review-pal3-snaph"
     }
+  },
+  {
+    "id": "ev_0661",
+    "subject": "lvars float for x87 scalar locals",
+    "claim": "PalScriptFadeOutTimer::UpdateFadeOut 0x438540, CEffectSystem::SetVisible 0x4c65c0, UI3DModelNode::AddRotationAngle 0x4b7b60 use single-precision x87 ops on DWORD fields; Hex-Rays renders st7 as double. Annotating lvars v2:float is evidence-backed; generated code now uses float v2/float literals; L1 unchanged 1456, UpdateFadeOut n_diff 6->5",
+    "evidence_refs": [
+      "PAL3.exe 0x00438540: d9 44 24 04 fld DWORD [esp+4]; d8 41 08 fadd DWORD [ecx+8]; d9 51 08 fst DWORD [ecx+8]",
+      "PAL3.exe 0x004c65c0: d9 44 24 04; d8 01; d9 11",
+      "PAL3.exe 0x004b7b60: d9 44 24 04; d8 41 60; d9 51 60",
+      "pipeline/_logs/loop_lvars_float.log: S2 249/249, errors 0, L1 1456 unchanged"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-30",
+    "resolved": {
+      "date": "2026-12-30",
+      "verdict": "resolved",
+      "note": "main full loop + generated float v2 observed, 2026-12-30"
+    }
   }
 ]

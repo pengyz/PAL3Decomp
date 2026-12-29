@@ -7255,3 +7255,13 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
   （1455→1456，+1）、matched 4406/4726、link 五桶 0。恢复 L1：`PAL3::InvalidateSnapH`（被此前
   annotation-first 清理移除函数表时丢失，现以真实类型恢复，无函数级补丁）。
 - 未采纳：`PAL_GDB` 三个 Get* 改为指针返回导致 L1 1455→1454（`IsItemConsumable` 丢失）且谓词仍 partial，已回退。
+
+## 2026-12-30 x87 单精度局部 lvars 批（ev_0661；L1 1456 持平；S2 249/249）
+
+- 为 `PalScriptFadeOutTimer::UpdateFadeOut` 0x438540、`CEffectSystem::SetVisible` 0x4c65c0、
+  `UI3DModelNode::AddRotationAngle` 0x4b7b60 增加 `lvars: {"v2": "float"}`（evidence A：原生
+  `fld/fadd/fst DWORD` 单精度 x87 指令）。主库完整 loop：S2 249/249、errors 0、L1 1456 持平；
+  生成源码由 `double v2` 变为 `float v2`，`UpdateFadeOut` n_diff 6→5，未恢复 L1。
+  剩余差异：`UpdateFadeOut` 为 cos 参数求值顺序及外层 `1.0f - (...)`（`cos` 返回 double）在偏移 67
+  被提升为 double 常量（原 `d8 2d` vs 编译 `dc 2d`）；`SetVisible`/`AddRotationAngle` 为 x87 flags/c0
+  条件形态，均非类型标注错误。

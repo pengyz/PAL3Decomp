@@ -193,3 +193,19 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   `AGENTS.md` 基线行同步为 `--expect-s2 249/249 --expect-errors 0 --expect-l1 1456`；ev_0660 已登记。
 - **未采纳实验**：`PAL_GDB` 三个 Get* 返回 `FightItem*/FightSkill*` 的尝试使 `IsItemConsumable`
   掉 L1（1455→1454）且谓词仍 partial，已回退；mangle 真值为 int，不继续该方向。
+
+## 第七批：x87 单精度局部 lvars（ev_0661；L1 1456 持平）
+
+- **病灶**：`PalScriptFadeOutTimer::UpdateFadeOut`、`CEffectSystem::SetVisible`、
+  `UI3DModelNode::AddRotationAngle` 的原生代码均以 `fld/fadd/fst DWORD` 单精度 x87 运算；
+  Hex-Rays 将 st7 渲染成 `double v2`，导致生成源码使用 double 局部/常量。
+- **修改**：三条方法 annotation 增 `lvars: {"v2": "float"}`（evidence A，x87 DWORD 指令证据），
+  未改动函数级表或实现规则。
+- **验证**（主库权威完整 loop，Python 3.10）：apply 104.8s / export 487.5s / codegen 312.3s /
+  probe 268.9s / codegen-post 8.3s / match 156.5s；S2 249/249、errors 0、match EXIT=0、L1 1456
+  （持平）、matched 4406/4726、link 五桶 0。生成源码三条均变为 `float v2` 与 float 常量；
+  `UpdateFadeOut` n_diff 6→5，但三条均未进 L1。剩余差异：`UpdateFadeOut` 为 cos 参数求值顺序
+  （`fld 0.2f; fmul m_fElapsed` vs 原 `fld m_fElapsed; fmul 0.2f`）及外层 `1.0f - (...)` 因 `cos`
+  返回 double 被提升为 double 常量（偏移 67：原 `d8 2d` FSUBR m32 vs 编译 `dc 2d` FSUBR m64，无 float cast）；
+  `SetVisible`/`AddRotationAngle` 为 x87 flags/c0 条件源形态。ev_0661 已登记。下一批继续处理可
+  annotation 化的剩余项；纯源形态差异留待通用等价变换或记录。

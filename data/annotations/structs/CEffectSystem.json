@@ -128,7 +128,11 @@
     "pending": false
    },
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetVisible): in"
-  },
+  ,
+   "lvars": {
+    "v2": "float"
+   },
+   "lvars_note": "A: 0x4c65c0 x87 fld DWORD/fadd DWORD/fst DWORD (single-precision); Hex-Rays renders st7 as double. ev_0661"},
   "0x004c65f0": {
    "name": "HandleViewMove",
    "source": "| sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl) | L-VAR 2026-11-11e 反汇编反转: 入口 push esi; mov esi,ecx 读 [esi+4]/[esi+5] = thiscall; 栈访问仅 [esp+8] 一参; 调方 v22->HandleViewMove(v2) 一实参——旧 static(float,float) 双错",
