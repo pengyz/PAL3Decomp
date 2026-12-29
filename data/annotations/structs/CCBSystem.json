@@ -910,6 +910,18 @@
   },
   "0x00513840": {
    "name": "CheckBattleEnd",
+   "pmf_call_sites": [
+    {
+     "site_va": "0x00513d02",
+     "target": "0x00514fe0",
+     "kind": "call"
+    },
+    {
+     "site_va": "0x00513d9f",
+     "target": "0x00515200",
+     "kind": "call"
+    }
+   ],
    "evidence_level": "unverified",
    "sig_model": {
     "return": "int",
@@ -1159,6 +1171,13 @@
   },
   "0x00515ac0": {
    "name": "CreateRoleStateObj",
+   "pmf_call_sites": [
+    {
+     "site_va": "0x00515ad8",
+     "target": "0x00515200",
+     "kind": "compare"
+    }
+   ],
    "source": "| [T105] 同名消歧：0x00515AC0 (CCBRoleState** a2) 形——CCBRoleState 创建（decomp 形参/成员证据）⇒ 语义名 CreateRoleStateObj（禁伪语义 ✓）",
    "evidence_level": "unverified",
    "sig_model": {

@@ -205,3 +205,37 @@ def test_614_pmf_does_not_touch_unsafe_or_unknown():
     assert '_PmfToInt' not in out
     out2 = S._fix_614_pmf('(int (*)(CCBSystem *))a2 == Unknown::Method')
     assert '_PmfToInt' not in out2
+
+
+def test_pmf_target_safe_overload_requires_caller_site():
+    ctx = _Ctx('CCBAI', 'HandlePlayerNormalAttack')
+    assert S._pmf_target_safe('CCBSystem::PassCmdToThread', allow_overload=True, ctx=ctx)
+    assert not S._pmf_target_safe('CCBSystem::PassCmdToThread', allow_overload=True, ctx=None)
+    assert not S._pmf_target_safe('CCBSystem::PassCmdToThread', allow_overload=True,
+                                  ctx=_Ctx('Unknown', 'Nope'))
+    assert not S._pmf_target_safe('CCBSystem::PassCmdToThread', allow_overload=False, ctx=ctx)
+    # Caller without pmf_call_sites (even a real class/method) must fail closed.
+    assert not S._pmf_target_safe('CCBSystem::PassCmdToThread', allow_overload=True,
+                                  ctx=_Ctx('PAL_GDB', 'GetItemID'))
+
+
+def test_pmf_signature_fails_closed_on_incomplete_sig_model():
+    base = {'return': 'bool', 'cc': 'thiscall',
+            'params': [{'type': 'int'}], 'varargs': False}
+    assert S._pmf_signature_from_entry('C', 'm', {'sig_model': base}) == \
+        'bool (__thiscall C::*)(int)'
+    for bad in (
+        {'cc': 'thiscall', 'params': [], 'varargs': False},
+        {'return': '', 'cc': 'thiscall', 'params': [], 'varargs': False},
+        {'return': 'bool', 'cc': '', 'params': [], 'varargs': False},
+        {'return': 'bool', 'cc': 'thiscall', 'params': [{}], 'varargs': False},
+        {'return': 'bool', 'cc': 'thiscall', 'params': [{'type': ''}], 'varargs': False},
+        {'return': 'bool', 'cc': 'thiscall', 'params': None, 'varargs': False},
+        {'return': 'bool', 'cc': 'thiscall', 'params': [], 'varargs': True},
+        {'return': 'bool', 'cc': 'thiscall', 'params': [], 'varargs': False, 'pending': True},
+        # required keys absent: must fail closed
+        {'return': 'bool', 'cc': 'thiscall', 'params': []},
+        {'return': 'bool', 'params': [], 'varargs': False},
+        {'return': 'bool', 'cc': 'thiscall', 'varargs': False},
+    ):
+        assert S._pmf_signature_from_entry('C', 'm', {'sig_model': bad}) is None

@@ -2006,6 +2006,40 @@ def _run_n16_schema_gate(errors, warnings):
             if 'override' in _fl and not _m.get('override_of'):
                 errors.append('N16:structs[%s].%s override缺override_of' % (_cls, _ea))
                 _n += 1
+            _pcs = _m.get('pmf_call_sites')
+            if _pcs is not None:
+                if not isinstance(_pcs, list) or not _pcs:
+                    errors.append('N16:structs[%s].%s pmf_call_sites 须为非空列表' % (_cls, _ea))
+                    _n += 1
+                else:
+                    _seen_site_va = set()
+                    for _pi, _pe in enumerate(_pcs):
+                        if not isinstance(_pe, dict):
+                            errors.append('N16:structs[%s].%s pmf_call_sites[%d] 须为对象' % (_cls, _ea, _pi))
+                            _n += 1
+                            continue
+                        _extra = set(_pe) - {'site_va', 'target', 'kind'}
+                        if _extra:
+                            errors.append('N16:structs[%s].%s pmf_call_sites[%d] 含未知键: %s'
+                                          % (_cls, _ea, _pi, sorted(_extra)))
+                            _n += 1
+                        for _pk in ('site_va', 'target'):
+                            _pv = _pe.get(_pk)
+                            if not isinstance(_pv, str) or not re.match(r'^0x[0-9a-fA-F]{8}$', _pv):
+                                errors.append('N16:structs[%s].%s pmf_call_sites[%d].%s 键形违规: %r'
+                                              % (_cls, _ea, _pi, _pk, _pv))
+                                _n += 1
+                        _sva = _pe.get('site_va')
+                        if isinstance(_sva, str):
+                            if _sva.lower() in _seen_site_va:
+                                errors.append('N16:structs[%s].%s pmf_call_sites 重复 site_va: %s'
+                                              % (_cls, _ea, _sva))
+                                _n += 1
+                            _seen_site_va.add(_sva.lower())
+                        if _pe.get('kind') not in ('call', 'compare'):
+                            errors.append('N16:structs[%s].%s pmf_call_sites[%d].kind 须为 call/compare: %r'
+                                          % (_cls, _ea, _pi, _pe.get('kind')))
+                            _n += 1
             # [N18 2026-11-19 用户裁定] dtor 名形冗余强校验——flags 与名字互为
             # 双向断言, 违规报错禁准入(不 warns):
             #   dtor/deleting ∈ flags ⇔ 名呈 ~X 形(可推导标签, 形态信息上移 flags,

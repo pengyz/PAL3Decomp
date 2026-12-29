@@ -312,6 +312,29 @@ def struct_by_class(cls_name, store=None, project_root=None):
     return json.loads(open(path, encoding='utf-8').read())
 
 
+def method_call_sites(cls_name, method_name, store=None):
+    """Return ``methods[*].pmf_call_sites`` for one uniquely-named class method.
+
+    The field is annotation-layer binary evidence for overloaded PMF targets:
+    each entry is ``{site_va, target, kind}`` in generated-source occurrence
+    order.  Missing/ambiguous methods return ``[]`` (caller must fail closed
+    when it actually needs a site list).
+    """
+    d = struct_by_class(cls_name, store=store)
+    if not isinstance(d, dict):
+        return []
+    hits = []
+    for _addr, me in (d.get('methods') or {}).items():
+        if not isinstance(me, dict):
+            continue
+        if strip_ovl(str(me.get('name') or '')) == str(method_name or ''):
+            hits.append(me)
+    if len(hits) != 1:
+        return []
+    sites = hits[0].get('pmf_call_sites')
+    return sites if isinstance(sites, list) else []
+
+
 _TEMPLATE_BASES_CACHE = None
 
 

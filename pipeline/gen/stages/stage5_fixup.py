@@ -1845,72 +1845,13 @@ _PMF_LOBYTE_LHS_RE = re.compile(r'LOBYTE\(\s*([A-Za-z_]\w*)\s*\)\s*=')
 # ------------------------------------------------------------
 # [PMF Stage A] 成员函数指针/地址目标的 fail-closed resolver
 #
-# 2026-12-20 PMF TODO 审计：246 处生成源里的 `(int)Class::Method` 中，
-# 普通唯一、非重载、非虚、单继承/无基类目标是安全 PMF 地址；ctor、MI、
-# 归属存疑目标必须保留为明确失败，不能静默写成 0 或一律套 _PmfToInt。
-# 本表只放本次审计已确认的“不安全”目标；其余目标由 annotation 元数据
-# 判定：唯一同名方法、非 ctor/dtor、非虚（不在 vtable）、bases<=1。
-# ------------------------------------------------------------
-# BB: 唯一确定的重名目标，必须由逐站点表解析（不能全局猜重载）。
-_PASS_CMD_QUALIFIED = 'CCBSystem::PassCmdToThread'
-_PASS_CMD_SIGNATURES = {
-    '0x00514fe0': 'bool (__thiscall CCBSystem::*)(int)',
-    '0x00515200': 'bool (__thiscall CCBSystem::*)(int, tagCmdData *)',
-}
-
-# 11 个调用站点（1参 8 / 2参 3）+ 1 个已知非调用比较站点（0x515200 cmp）。
-# 每个函数的条目顺序 == 生成源码中的出现顺序；stage5 用
-# (cls_name, method_name) 定位函数，再按出现顺序对到目标地址。
-_PASS_CMD_SITE_TABLE = {
-    ('CCBAI', 'HandlePlayerNormalAttack'): (
-        {'file': 'Combat/CCBAI.cpp', 'line': 1298, 'site_va': '0x004d915e',
-         'target': '0x00515200', 'kind': 'call'},
-        {'file': 'Combat/CCBAI.cpp', 'line': 1307, 'site_va': '0x004d92fb',
-         'target': '0x00514fe0', 'kind': 'call'},
-    ),
-    ('CCBAI', 'CastRecoverSkill'): (
-        {'file': 'Combat/CCBAI.cpp', 'line': 2069, 'site_va': '0x004da5d1',
-         'target': '0x00514fe0', 'kind': 'call'},
-    ),
-    ('CCBAI', 'CastRecoverBigSkill'): (
-        {'file': 'Combat/CCBAI.cpp', 'line': 2114, 'site_va': '0x004da731',
-         'target': '0x00514fe0', 'kind': 'call'},
-    ),
-    ('CCBAI', 'CastAttackSkill'): (
-        {'file': 'Combat/CCBAI.cpp', 'line': 2170, 'site_va': '0x004da89b',
-         'target': '0x00514fe0', 'kind': 'call'},
-    ),
-    ('CCBAI', 'CastAttackBigSkill'): (
-        {'file': 'Combat/CCBAI.cpp', 'line': 2217, 'site_va': '0x004da9fa',
-         'target': '0x00514fe0', 'kind': 'call'},
-    ),
-    ('CCBAI', 'CastAttackItem'): (
-        {'file': 'Combat/CCBAI.cpp', 'line': 2362, 'site_va': '0x004dad74',
-         'target': '0x00514fe0', 'kind': 'call'},
-    ),
-    ('CCBAI', 'CastReviveMagic'): (
-        {'file': 'Combat/CCBAI.cpp', 'line': 2494, 'site_va': '0x004db101',
-         'target': '0x00514fe0', 'kind': 'call'},
-    ),
-    ('CCBSystem', 'CheckBattleEnd'): (
-        {'file': 'Combat/CCBSystem.cpp', 'line': 2144, 'site_va': '0x00513d02',
-         'target': '0x00514fe0', 'kind': 'call'},
-        {'file': 'Combat/CCBSystem.cpp', 'line': 2159, 'site_va': '0x00513d9f',
-         'target': '0x00515200', 'kind': 'call'},
-    ),
-    ('CCBSystem', 'CreateRoleStateObj'): (
-        {'file': 'Combat/CCBSystem.cpp', 'line': 2968, 'site_va': '0x00515ad8',
-         'target': '0x00515200', 'kind': 'compare'},
-    ),
-    ('CCBRoleState', 'CheckRoleValid'): (
-        {'file': 'Combat/CCBRoleState.cpp', 'line': 6482, 'site_va': '0x004f20e8',
-         'target': '0x00515200', 'kind': 'call'},
-    ),
-}
-
-_PASS_CMD_OCC_RE = re.compile(
+# 重载 PMF 的逐站点目标地址来自 annotation 层
+# `methods[*].pmf_call_sites`（site_va/target/kind；列表顺序=生成源码出现顺序）。
+# 本模块不再保存逐函数站点表/逐目标签名表；目标签名由目标方法 annotation 的
+# sig_model 推导，重载歧义只能由调用方 annotation 的站点证据消除。
+_PMF_OVERLOAD_OCC_RE = re.compile(
     r'_PmfToInt\(\s*(?:\((?:[^()]|\([^()]*\))*\)\s*)?&?\s*'
-    r'CCBSystem::PassCmdToThread\s*\)'
+    r'(?P<qual>[A-Za-z_]\w*(?:::[A-Za-z_]\w*)+)\s*\)'
 )
 
 _PMF_TARGET_CATALOG = None
@@ -1963,6 +1904,7 @@ def _pmf_target_catalog():
                 flags = set(flags)
             methods.setdefault(name, []).append({
                 'addr': _norm_pmf_addr(addr), 'flags': flags,
+                'name': name, 'sig_model': m.get('sig_model'),
             })
         vt_addrs = set()
         for vt in d.get('vtables') or []:
@@ -1980,12 +1922,43 @@ def _pmf_target_catalog():
     return _PMF_TARGET_CATALOG
 
 
-def _pmf_target_safe(qualified):
-    """True => 该 Class::Method 可作为普通唯一非虚 PMF 输出 _PmfToInt。"""
+def _pmf_caller_has_site(qualified, ctx):
+    """True when current caller annotation has pmf_call_sites for target."""
+    if ctx is None:
+        return False
+    cls = getattr(ctx, 'cls_name', None)
+    meth = getattr(ctx, 'method_name', None)
+    if not cls or not meth:
+        return False
+    qcls, sep, qmeth = str(qualified or '').partition('::')
+    if not sep or not qcls or not qmeth:
+        return False
+    _excluded, catalog = _pmf_target_catalog()
+    info = catalog.get(qcls)
+    if not info:
+        return False
+    addrs = {e.get('addr') for e in ((info.get('methods') or {}).get(qmeth) or [])}
+    if not addrs:
+        return False
+    try:
+        sites = _annotation_view().method_call_sites(cls, meth, store=getattr(ctx, 'store', None))
+    except Exception:
+        return False
+    for site in sites or []:
+        if isinstance(site, dict) and _norm_pmf_addr(site.get('target')) in addrs:
+            return True
+    return False
+
+
+def _pmf_target_safe(qualified, allow_overload=False, ctx=None):
+    """True => target is non-virtual/non-ctor PMF output candidate.
+
+    Overloaded targets require allow_overload=True AND the current caller's
+    annotation pmf_call_sites to contain that target; global evidence or a
+    caller-less context fails closed.
+    """
     if not qualified:
         return False
-    if qualified == _PASS_CMD_QUALIFIED:
-        return True  # 重载由 _fix_581 的逐站点表解析，不在这里猜
     cls, sep, meth = qualified.partition('::')
     if not sep or not cls or not meth:
         return False
@@ -1998,14 +1971,71 @@ def _pmf_target_safe(qualified):
     if meth == cls or meth == '~' + cls:
         return False
     entries = (info.get('methods') or {}).get(meth) or []
-    if len(entries) != 1:
+    if not entries:
         return False
-    ent = entries[0]
-    if ent['flags'] & {'ctor', 'dtor'}:
+    if len(entries) != 1 and not (allow_overload and _pmf_caller_has_site(qualified, ctx)):
         return False
-    if ent['addr'] in (info.get('vt_addrs') or set()):
-        return False
+    vt_addrs = info.get('vt_addrs') or set()
+    for ent in entries:
+        if ent['flags'] & {'ctor', 'dtor'}:
+            return False
+        if ent['addr'] in vt_addrs:
+            return False
     return True
+
+
+def _pmf_is_overloaded(qualified):
+    cls, sep, meth = str(qualified or '').partition('::')
+    if not sep or not cls or not meth:
+        return False
+    _excluded, catalog = _pmf_target_catalog()
+    info = catalog.get(cls)
+    if not info:
+        return False
+    return len((info.get('methods') or {}).get(meth) or []) > 1
+
+
+def _pmf_target_info_by_addr(target):
+    """Resolve one target VA to (class, method, entry) via annotation catalog.
+
+    ICF/duplicate addresses are rejected (fail-closed) rather than guessed.
+    """
+    excluded, catalog = _pmf_target_catalog()
+    addr = _norm_pmf_addr(target)
+    hits = []
+    for cls, info in catalog.items():
+        for name, entries in (info.get('methods') or {}).items():
+            for ent in entries:
+                if ent.get('addr') == addr:
+                    hits.append((cls, name, ent))
+    if len(hits) != 1:
+        return None
+    return hits[0]
+
+
+def _pmf_signature_from_entry(cls, name, ent):
+    """Derive concrete PMF C++ type from target method's sig_model; fail closed."""
+    sm = ent.get('sig_model')
+    if not isinstance(sm, dict) or sm.get('pending') or sm.get('varargs') is not False:
+        return None
+    ret = sm.get('return')
+    cc = sm.get('cc')
+    params = sm.get('params')
+    if not isinstance(ret, str) or not ret.strip():
+        return None
+    if not isinstance(cc, str) or not cc.strip():
+        return None
+    if not isinstance(params, list):
+        return None
+    ptypes = []
+    for p in params:
+        if not isinstance(p, dict):
+            return None
+        t = p.get('type')
+        if not isinstance(t, str) or not t.strip():
+            return None
+        ptypes.append(t.strip())
+    return '%s (__%s %s::*)(%s)' % (ret.strip(), cc.strip(), cls, ', '.join(ptypes))
 
 
 def _protect_cpp_noncode(text):
@@ -2098,7 +2128,7 @@ def _pmf_ref_is_method(expr, ctx):
     if not m:
         return False
     key = '%s::%s' % (m.group(1), m.group(2).lstrip('~'))
-    if not _pmf_target_safe(key):
+    if not _pmf_target_safe(key, allow_overload=True, ctx=ctx):
         return False
     return key in getattr(store, 'method_sigs', {})
 
@@ -2177,7 +2207,7 @@ def _fix_line_pmf_int_cast_core(line, vt, ctx, pmf_vars=None, int_vars=None):
                            r'([A-Za-z_]\w*::(?:operator\s*[-+*/%=!<>&|^~]+|~?\w+))(?!\w)\s*\)(?!\s*\()')
     def _rx_sub(m):
         q = m.group(3)
-        if _pmf_target_safe(q):
+        if _pmf_target_safe(q, allow_overload=True, ctx=ctx):
             return '_PmfToInt(&%s)' % q
         # fail-closed: 非安全/未知目标不转 _PmfToInt；额外圆括号同时挡住
         # 后续 fnptr_name_cast / fnptr_pmf_address 的宽松正则再次把它吞掉。
@@ -2186,7 +2216,7 @@ def _fix_line_pmf_int_cast_core(line, vt, ctx, pmf_vars=None, int_vars=None):
         # `(unsigned int)(CEffGrid::ProcCommonTask)` 是 Hex-Rays 常见形；
         # 目标同样必须逐目标验证（helper/low4/safe），否则原样 fail-closed。
         q = m.group(3)
-        if _pmf_target_safe(q):
+        if _pmf_target_safe(q, allow_overload=True, ctx=ctx):
             return '_PmfToInt(&%s)' % q
         return m.group(0)
     line2 = _RX_PAREN.sub(_paren_sub, line)
@@ -2213,7 +2243,7 @@ def _fix_line_pmf_int_cast_core(line, vt, ctx, pmf_vars=None, int_vars=None):
     def _sub_bare_assign(m):
         nonlocal changed
         var, rhs = m.group(1), m.group(2)
-        if not _pmf_target_safe(rhs):
+        if not _pmf_target_safe(rhs, allow_overload=True, ctx=ctx):
             return m.group(0)
         ty = str(vt.get(var, ''))
         if '::*' in ty:
@@ -2225,7 +2255,7 @@ def _fix_line_pmf_int_cast_core(line, vt, ctx, pmf_vars=None, int_vars=None):
     def _sub_bare(m):
         nonlocal changed
         var, rhs = m.group(2), m.group(3)
-        if not _pmf_target_safe(rhs):
+        if not _pmf_target_safe(rhs, allow_overload=True, ctx=ctx):
             return m.group(0)
         t = vt.get(var)
         if isinstance(t, dict) and t.get('kind') == 'ptr':
@@ -3500,14 +3530,14 @@ def _fix_614_nval_ptr(code):
 _RE_614_PMF_CMP = re.compile(r'\((bool|int|void|unsigned long)\s*\(\s*\*\s*\)\s*\(([^)]*)\)\)([^;=!]*?)([!=]=)\s*([A-Za-z_]\w*)::([A-Za-z_]\w*)')
 
 
-def _fix_614_pmf(code):
+def _fix_614_pmf(code, ctx=None):
     """[#614] cdecl 函数指针与成员函数指针比较：两侧取位面(ulong)后比较，成员侧按 LHS 形参构造具体 PMF 类型消重载歧义。"""
     if os.environ.get('PAL3_DISABLE_614_PMF') == '1':
         return code
 
     def _repl(m):
         _ret, _params, _expr, _op, _cls, _me = m.groups()
-        if not _pmf_target_safe('%s::%s' % (_cls, _me)):
+        if not _pmf_target_safe('%s::%s' % (_cls, _me), allow_overload=True, ctx=ctx):
             return m.group(0)
         _ps = [x.strip() for x in _params.split(',') if x.strip()]
         if _ps and _ps[0].replace(' ', '').startswith(_cls + '*'):
@@ -3521,7 +3551,7 @@ def _fix_614_pmf(code):
     # 裸 `!Cls::Method`（无调用）→ !位面；返回型取同段里该方法的 cdecl cast 形，缺省 int
     for _m in set(re.findall(r'(?<![\w:>])!\s*([A-Za-z_]\w*)::([A-Za-z_]\w+)(?![\w(])', code)):
         _cls, _me = _m
-        if not _pmf_target_safe('%s::%s' % (_cls, _me)):
+        if not _pmf_target_safe('%s::%s' % (_cls, _me), allow_overload=True, ctx=ctx):
             continue
         _rt = 'int'
         _mm = re.search(r'\((\w+)\s*\(\s*\*\s*\)\s*\(\s*' + _cls + r'\s*\*', code)
@@ -4311,7 +4341,7 @@ def _run_inner(code, ctx):
 
     code = _fix_574_absolute_memory(code, ctx)
     code = _fix_614_nval_ptr(code)
-    code = _fix_614_pmf(code)
+    code = _fix_614_pmf(code, ctx)
     code = _fix_618_free_artifacts(code)
     code = _fix_617_com_value_locals(code)
     code = _fix_590_batch(code, ctx)
@@ -6926,34 +6956,78 @@ def _fix_linkimp_refget_addr(code):
 
 
 def _fix_581_overload_and_fnptr(code, ctx=None):
-    """#581: _PmfToInt overloaded -> cast concrete PMF; decl/cast fnptr param reconcile.
+    """Rewrite overloaded PMF occurrences using caller annotation sites.
 
-    PassCmdToThread 有两个重载；不能用全局文本替换猜目标。这里按
-    (cls_name, method_name) + 源码出现顺序查 `_PASS_CMD_SITE_TABLE`
-    （11 调用 + 1 个已知比较），逐站点换成目标地址对应的具体 PMF 形。
-    未知站点或数量不符直接抛错（fail-closed，不静默改错）。无实际
-    occurrence 时保持原样（例如仅 TODO 注释的旧生成源）。
+    `pmf_call_sites` lives on the caller method annotation
+    (`methods[addr].pmf_call_sites`: ordered `{site_va,target,kind}` entries).
+    The target method annotation supplies the concrete PMF signature.  This
+    replaces the former per-function `_PASS_CMD_SITE_TABLE`/`_PASS_CMD_SIGNATURES`
+    while keeping fail-closed behavior: unknown ambiguous targets or count
+    mismatches raise instead of guessing an overload.
     """
     import re as _re
     protected, restores = _protect_cpp_noncode(code)
-    occ = list(_PASS_CMD_OCC_RE.finditer(protected))
+    occ = list(_PMF_OVERLOAD_OCC_RE.finditer(protected))
+    cls = getattr(ctx, 'cls_name', None) if ctx is not None else None
+    meth = getattr(ctx, 'method_name', None) if ctx is not None else None
+    if occ and (not cls or not meth):
+        # Free functions/global initializers have no caller annotation.  Only
+        # ambiguous overloads are an error; unique targets are handled by the
+        # normal PMF conversion.
+        if any(_pmf_is_overloaded(m.group('qual')) for m in occ):
+            raise ValueError('overloaded PMF occurrence without caller annotation')
+        occ = []
     if occ:
-        cls = getattr(ctx, 'cls_name', None) if ctx is not None else None
-        meth = getattr(ctx, 'method_name', None) if ctx is not None else None
-        entries = _PASS_CMD_SITE_TABLE.get((cls, meth))
-        if entries is None:
-            raise ValueError(
-                'PassCmdToThread site not in table (class=%r method=%r)' % (cls, meth))
-        if len(occ) != len(entries):
-            raise ValueError(
-                'PassCmdToThread site count mismatch for %s::%s: expected %d, got %d'
-                % (cls, meth, len(entries), len(occ)))
-        for m, ent in zip(reversed(occ), reversed(entries)):
-            sig = _PASS_CMD_SIGNATURES.get(ent.get('target'))
+        av = _annotation_view()
+        raw_sites = av.method_call_sites(cls, meth, store=store)
+        if not raw_sites:
+            # Only fail if an actually ambiguous occurrence is present; unique
+            # safe targets are left to normal PMF conversion.
+            for m in occ:
+                if _pmf_is_overloaded(m.group('qual')):
+                    raise ValueError('overloaded PMF occurrence has no pmf_call_sites: %s::%s' % (cls, meth))
+            raw_sites = []
+        sites = []
+        for ent in raw_sites:
+            if not isinstance(ent, dict):
+                raise ValueError('bad pmf_call_sites entry for %s::%s' % (cls, meth))
+            info = _pmf_target_info_by_addr(ent.get('target'))
+            if info is None:
+                raise ValueError('pmf_call_sites target not uniquely annotated: %r (%s::%s)'
+                                 % (ent.get('target'), cls, meth))
+            tcls, tname, tent = info
+            qual = '%s::%s' % (tcls, tname)
+            if not _pmf_is_overloaded(qual) or not _pmf_target_safe(qual, allow_overload=True, ctx=ctx):
+                raise ValueError('pmf_call_sites target not a safe overload: %s (%s::%s)' % (qual, cls, meth))
+            sites.append((qual, tcls, tname, tent))
+        by_qual = {}
+        for qual, tcls, tname, tent in sites:
+            by_qual.setdefault(qual, []).append((tcls, tname, tent))
+        used = {q: 0 for q in by_qual}
+        repls = []
+        for m in occ:
+            q = m.group('qual')
+            if not _pmf_is_overloaded(q):
+                continue
+            entries = by_qual.get(q)
+            if not entries:
+                raise ValueError('ambiguous PMF %s has no annotation site (%s::%s)' % (q, cls, meth))
+            idx = used[q]
+            if idx >= len(entries):
+                raise ValueError('PMF site count mismatch for %s in %s::%s' % (q, cls, meth))
+            tcls, tname, tent = entries[idx]
+            used[q] = idx + 1
+            sig = _pmf_signature_from_entry(tcls, tname, tent)
             if not sig:
-                raise ValueError('PassCmdToThread unknown target %r' % (ent.get('target'),))
-            repl = '_PmfToInt((%s)&CCBSystem::PassCmdToThread)' % sig
-            protected = protected[:m.start()] + repl + protected[m.end():]
+                raise ValueError('PMF target %s has no usable sig_model' % q)
+            repl = '_PmfToInt((%s)&%s::%s)' % (sig, tcls, tname)
+            repls.append((m.start(), m.end(), repl))
+        for q, n in used.items():
+            if n != len(by_qual[q]):
+                raise ValueError('unused pmf_call_sites for %s in %s::%s (used %d/%d)'
+                                 % (q, cls, meth, n, len(by_qual[q])))
+        for start, end, repl in reversed(repls):
+            protected = protected[:start] + repl + protected[end:]
     code = _restore_cpp_noncode(protected, restores)
     decls = dict(_re.findall(r'(?m)^\s*(?:void|int|char|unsigned long|float|double|BOOL|bool)\s*\(\s*(?:__thiscall\s+)?\*\*?\s*(v\d+)\s*\)\s*\(([^)]*)\)\s*;', code))
     for var, params in decls.items():
@@ -6964,6 +7038,7 @@ def _fix_581_overload_and_fnptr(code, ctx=None):
         if old:
             code = code[:old.start()] + old.group(1) + m.group(2) + old.group(2) + code[old.end():]
     return code
+
 
 # ===== [#546] C2440 生成器侧：成员函数指针→cdecl 中转 / void 调用 cast =====
 import re as _re546

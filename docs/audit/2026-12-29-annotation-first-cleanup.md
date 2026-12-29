@@ -59,9 +59,10 @@ PMF 安全判定统一走 annotation catalog：唯一同名方法、非 ctor/dto
 
 ## 仍存在的函数级/硬编码债务（全量审计入口）
 
-1. `stage5_fixup.py` 的 `_PASS_CMD_SITE_TABLE` / `_PASS_CMD_SIGNATURES`：PMF 重载逐站点表，
-   A 类 schema 缺口（无 PMF overload/site annotation 位）；不是本批新增，未删除以避免
-   重新引入 C2440/C2664。
+1. `_PASS_CMD_SITE_TABLE` / `_PASS_CMD_SIGNATURES`：已在 PassCmd 批次迁移为调用者
+   annotation `pmf_call_sites`（12 站点，目标类型由 `sig_model` 派生），stage5 不再有
+   逐函数表；`_fix_581_overload_and_fnptr` 改为 annotation 驱动 + fail-closed。见
+   `data/annotations/CHANGE_LOG.md` 2026-12-29 `_PASS_CMD_*` 节与 ev_0655。
 2. `pipeline/gen/fixups/fixups.json`：`c2664_named_calls` 20 条、`ptr_return_funcs` 4 条、
    `dword_member_addr_561` 1 条；均为既有 C 类/未知 proof_status，代码在
    `pipeline/gen/fixups/plugins.py`。
@@ -70,6 +71,16 @@ PMF 安全判定统一走 annotation catalog：唯一同名方法、非 ctor/dto
    其余 B/C 债务仍在，需逐条按 annotation 补齐或显式删除。
 4. 注意：`_PASS_CMD_SITE_TABLE` 之外，`fixups.json` 的 C2664 规则会影响大量 partial 函数；
    删除前必须确认 annotation 已承载对应参数/返回类型，否则会引入编译错误。
+
+## 第二批：`_PASS_CMD_*` 迁移（ev_0655）
+
+- 删除 stage5 `_PASS_CMD_SITE_TABLE`/`_PASS_CMD_SIGNATURES`/`_PASS_CMD_QUALIFIED`；改为
+  调用者方法 annotation `pmf_call_sites`（10 方法/12 站点）+ 目标 `sig_model` 派生 PMF 类型。
+- `_pmf_target_safe` 改为调用者作用域（只有当前 ctx 的 `pmf_call_sites` 命中才允许重载目标）；
+  `_pmf_signature_from_entry` fail-closed；`check_annotations` 拒绝未知键/重复 `site_va`。
+- 验证：39 tests passed；`cli.py check` PASS；codegen 后 `pal3/src` 无 diff；skip-loop
+  S2 249/249、errors 0、L1 1445（与上批一致，0 new），match 仅已知 1492→1445 红。
+- 对抗复核 `passcmd-review` 三轮：首轮 PASS + 3 项中风险；按风险硬化后第二轮发现 missing-`varargs` 键 fail-open；修正为 `varargs is not False` 并补测试，第三轮 PASS（缺 varargs/cc/params 均返回 None，合法 sig_model 正确）。已登记低风险遗留：`site_va/kind` 未被 codegen 消费、生产 `ctx.store` 与 `_fix_581` 全局 store 路径潜在不一致、`_fix_line_pmf_compare_bits` 依赖 ctx.store 的既有死路径。
 
 ## 结论
 
