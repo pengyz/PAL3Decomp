@@ -11635,5 +11635,23 @@
       "verdict": "resolved",
       "note": "对抗复核补证；区分源码级必需 cast 与工具层不可消灭"
     }
+  },
+  {
+    "id": "ev_0657",
+    "subject": "volatile local cleanup",
+    "claim": "Hex-Rays propagates global volatile annotations to local temporaries; MSVC then spills locals to stack and loses L1. Generic stage5 strip of volatile from generated local declarations (globals stay volatile) recovers 8 L1 with no per-function names; tests test_stage5_volatile_locals.py.",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py:_fix_volatile_locals",
+      "tests/test_stage5_volatile_locals.py",
+      "pipeline/_logs/loop_codegen.log"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-29",
+    "resolved": {
+      "date": "2026-12-29",
+      "verdict": "resolved",
+      "note": "L1 1445→1453; S2 249/249 errors0; 3 tests pass; 8 recovered functions"
+    }
   }
 ]

@@ -6861,6 +6861,35 @@ def _fix_et_assign(code):
     return re.sub(r'^[ \t]*_ET\d+\s*=\s*[^;\n]+;[ \t]*(?://[^\n]*)?\n?', '', code, flags=re.M)
 
 
+# Hex-Rays propagates `volatile` from annotated globals onto its own
+# compiler-temporary locals.  In the current corpus these are always the exact
+# scalar shape `  volatile int vN; // eax|ecx|edx` (15 functions, 54 lines).
+# Do NOT broaden this to arbitrary local declarations: `volatile` on pointees,
+# arrays, function pointers, local struct members, or storage-class variants is
+# semantic, not an artifact.
+_VOLATILE_LOCAL_DECL = re.compile(
+    r'^  volatile int (v\d+);[ \t]*(?://[ \t]*(?:eax|ecx|edx))?$'
+)
+
+
+def _fix_volatile_locals(code):
+    """Remove the Hex-Rays temporary-local `volatile` artifact only.
+
+    Volatile *global* annotations remain the source of truth for preserving
+    loads.  Only the observed scalar temporary declaration
+    `  volatile int vN; // eax|ecx|edx` is rewritten to `  int vN; ...`; all
+    other declarations (pointers, arrays, function pointers, struct members,
+    storage classes, params, signatures) are left untouched.
+    """
+    out = []
+    for line in code.split('\n'):
+        m = _VOLATILE_LOCAL_DECL.match(line)
+        if m:
+            line = '  int ' + line[len('  volatile int '):]
+        out.append(line)
+    return '\n'.join(out)
+
+
 def run(code, ctx):
     import os as _os429
     code = _run_inner(code, ctx)
@@ -6923,6 +6952,7 @@ def run(code, ctx):
     code = fix_bare_this_float_bitcast(code)
     code = fix_gbcolorquad_member_arg_cast(code)
     code = _fix_et_assign(code)
+    code = _fix_volatile_locals(code)
     # [sret-thiscall] 必须在 639/641 之后再看最终形（&gbVec3D::operator- 由 639 补上，
     # 且 thiscall 标记可能到本阶段末尾才被剥离）。
     code = _fix_sret_this_pmf_calls(code)

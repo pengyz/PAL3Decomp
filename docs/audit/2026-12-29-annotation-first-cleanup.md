@@ -107,3 +107,28 @@ PMF 安全判定统一走 annotation catalog：唯一同名方法、非 ctor/dto
 但 PassCmd 的 PMF 重载转换属于 ev_0656 证明的 A 类不可消灭工具限制，不能声称已由语义标注消灭；
 L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop 后通过 `match --rebaseline`
 显式接受（L1 1492→1445，0 新增），后续继续按 A/B/C 清单处理既有债务。
+
+## 第三批：全局 volatile 局部量清理（ev_0657；L1 1445→1453，+8）
+
+- **病灶**：前批为阻止 Hex-Rays 折叠常量全局，给 26 个全局加了 `volatile`。Hex-Rays 将
+  `volatile` 传播到 54 个局部临时（15 个函数：`compiler_init_*` 共 9 个、`CCBAI::Reset/DestroyValueAutomation`、
+  `CCBSystem::InitCmdTable1-3`、`CCBStage::Proceed`），MSVC 因此把局部量溢出到栈（`sub esp,0xc` 等），
+  破坏字节匹配。
+- **修复**：`stage5_fixup.py` 新增 `_fix_volatile_locals`，经对抗复核收紧为只匹配实测到的
+  Hex-Rays 标量临时形态 `  volatile int vN; // eax|ecx|edx`（15 函数/54 行），不触碰指针/数组/
+  函数指针/局部 struct 成员/storage-class/多行声明/普通表达式；全局 `volatile` 仍是 load 真值来源。
+  在 `run()` 中 `_fix_et_assign` 之后调用；新增 `tests/test_stage5_volatile_locals.py`（5 tests）。
+  未保留任何 per-function 名字或表。
+- **对抗复核**：独立 reviewer 首轮 FAIL（指原宽匹配会误删 `volatile int *p`、数组、函数指针、
+  struct 成员和 `volatile static/extern/typedef` 顺序变体；测试不足）；按 must-fix 收紧为实测形态并补 5 项测试，
+  二轮 PASS（15 个 decomp 文件 54/54 行均命中，0 未匹配）。
+- **验证**（Python 3.10，`pipeline/_logs/loop_codegen.log` 等）：`loop --skip-ida-if-fresh --expect-s2 249/249 --expect-errors 0`：
+  codegen 307.2s / probe 253.0s / codegen-post 8.4s / match 156.9s；**S2 249/249、errors 0、L1 1453**
+  （1445→1453，+8，0 丢失）、matched 4406/4726、link 桶 0；`[metric]` L1 字节 43461 / reloc cover 12655 (29.1%) /
+  hidden 9086（20.9% L1 / 71.8% reloc）。恢复 L1：`CCBAI::Reset`、`CCBStage::Proceed`、
+  `compiler_init_004DB360/005090A0/00509140/00509190/005091E0/00509230`（8）。
+- **仍 partial（同批线索）**：`CCBAI::DestroyValueAutomation`、`compiler_init_004DB2C0`（编译出 16-bit `66 a3` store，
+  原码为 dword store）；`CCBSystem::InitCmdTable1/2/3`（编译出 `fild/fstp`，原码为 dword store）——
+  怀疑 `Actor::m_nAnimFrame`（0x1f4，当前 `short`，audit 70/84 矛盾）与 `m_fAnimDelta`（0x218，当前 `float`，
+  audit 2/8 矛盾）的类型/位面复用问题，下一批按二进制证据做 annotation 修复后复测。`AGENTS.md` 基线行同步为
+  `--expect-s2 249/249 --expect-errors 0 --expect-l1 1453`。
