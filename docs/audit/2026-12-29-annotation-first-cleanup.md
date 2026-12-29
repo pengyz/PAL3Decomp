@@ -178,3 +178,18 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
 - **仍 partial**：`CCBAI::DestroyValueAutomation`、`CCBSystem::InitCmdTable1/2/3` 均 n_diff=3（add 顺序源形态）；
   `CCBStage::TryRelease` n_diff=45（Hex-Rays 引入 float 局部 `v2 = flt_56FFA8` 与 push ecx）。
   下一批继续按通用源形态/局部内联/annotation 处理，不恢复函数表。
+
+## 第六批：PAL3::m_snaph 类型修正（ev_0660；L1 1455→1456，+1）
+
+- **病灶**：`data/annotations/structs/PAL3.json` 0x0 `m_snaph` 原标 `float`（evidence unverified），
+  PDB PAL3A 记录 `m_snaph` 为 `int`（PAL3 条目是 size=1 退化 union，仅作类型参考，不作布局证据）；
+  二进制 `InvalidateSnapH 0x4bded0` 以 `c7 01 ff ff ff ff c3`（`mov dword [ecx],0xffffffff; ret`）写 -1，
+  `0x4bda60` 同样写 -1 并返回 `&m_snaph`，`0x47c2d0` 以 `mov (%esi),%eax; call *0x18(%eax)` 把
+  `m_snaph+24` 当 32-bit handle 使用，与 float 视图矛盾。
+- **修改**：`m_snaph` `float`→`int`（evidence A），未改动任何函数级表或按函数名匹配。
+- **验证**（主库权威完整 loop，Python 3.10）：apply 102.9s / export 503.3s / codegen 309.5s /
+  probe 266.1s / codegen-post 8.4s / match 174.7s；**S2 249/249、errors 0、match EXIT=0、L1 1456**
+  （1455→1456，+1）、matched 4406/4726、link 五桶 0。恢复 L1：`PAL3::InvalidateSnapH`。
+  `AGENTS.md` 基线行同步为 `--expect-s2 249/249 --expect-errors 0 --expect-l1 1456`；ev_0660 已登记。
+- **未采纳实验**：`PAL_GDB` 三个 Get* 返回 `FightItem*/FightSkill*` 的尝试使 `IsItemConsumable`
+  掉 L1（1455→1454）且谓词仍 partial，已回退；mangle 真值为 int，不继续该方向。

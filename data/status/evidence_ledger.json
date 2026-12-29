@@ -11693,5 +11693,23 @@
       "verdict": "resolved",
       "note": "generic codegen/annotation rule; no per-function table; main loop validated"
     }
+  },
+  {
+    "id": "ev_0660",
+    "subject": "PAL3::m_snaph type int",
+    "claim": "PAL3.m_snaph @0x0 is int, not float: PDB PAL3A lists it as int (degenerate union size 1, type reference only); 0x4bded0 c7 01 ff ff ff ff c3 stores -1; 0x4bda60 stores -1 and returns &m_snaph; 0x47c2d0 uses m_snaph+24 as 32-bit handle; annotation fix recovered L1 1456",
+    "evidence_refs": [
+      "data/pdb/pdb_export.json: PAL3 entry (idx 176) degenerate union size 1; member m_snaph type int (pdb layout not usable)",
+      "PAL3.exe 0x004bded0: c7 01 ff ff ff ff c3 (movl $-1,(%ecx); ret); 0x004bda60 stores -1 and returns &m_snaph; 0x0047c2d0 mov (%esi),%eax; call *0x18(%eax)",
+      "pipeline/_logs/loop_pal3_snaph_int.log: L1 1456, S2 249/249"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-30",
+    "resolved": {
+      "date": "2026-12-30",
+      "verdict": "resolved",
+      "note": "main full loop output + PDB extract + disasm, 2026-12-30; claim/reference wording corrected per review-pal3-snaph"
+    }
   }
 ]

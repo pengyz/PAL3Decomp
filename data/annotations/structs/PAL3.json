@@ -10,9 +10,9 @@
   },
   "0x0": {
    "name": "m_snaph",
-   "type": "float",
-   "source": "annotation",
-   "evidence_level": "unverified"
+   "type": "int",
+   "source": "A: PDB PAL3A lists m_snaph as int (PAL3 entry degenerate union size 1; type reference only) + 0x4bded0 c7 01 ff ff ff ff c3 stores -1, 0x4bda60 stores -1 and returns &m_snaph, 0x47c2d0 uses m_snaph+24 as 32-bit handle (mov (%esi),%eax; call *0x18(%eax)); ev_0660",
+   "evidence_level": "A"
   },
   "0x20": {
    "name": "m_Image2D",

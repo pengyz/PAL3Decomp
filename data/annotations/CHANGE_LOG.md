@@ -7242,3 +7242,16 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
   `AGENTS.md` 基线行同步为 `--expect-s2 249/249 --expect-errors 0 --expect-l1 1455`。
 - 仍 partial：`CCBAI::DestroyValueAutomation`、`CCBSystem::InitCmdTable1/2/3` 均 n_diff=3（add 顺序源形态）；
   `CCBStage::TryRelease` n_diff=45（volatile float 局部 `v2 = flt_56FFA8`，待通用单用局部内联）。
+
+## 2026-12-30 PAL3::m_snaph type int 批（ev_0660；L1 1455→1456，+1；S2 249/249）
+
+- `data/annotations/structs/PAL3.json` 0x0 `m_snaph`：`float`→`int`（evidence A）。
+- **证据**：PDB PAL3A 记录 `m_snaph` 为 `int`（PAL3 条目为 size=1 退化 union，仅作类型参考）；
+  二进制 `0x4bded0` 为 `c7 01 ff ff ff ff c3`（`mov dword [ecx],0xffffffff; ret`），
+  `0x4bda60` 同样写 -1 并返回 `&m_snaph`，`0x47c2d0` 以 `m_snaph+24` 作 32-bit handle 调用
+  `*0x18(%eax)`；多处以 32-bit int 读取/比较/真值判断。
+- **验证**（主库权威完整 loop，Python 3.10）：apply 102.9s / export 503.3s / codegen 309.5s /
+  probe 266.1s / codegen-post 8.4s / match 174.7s；S2 249/249、errors 0、match EXIT=0、L1 1456
+  （1455→1456，+1）、matched 4406/4726、link 五桶 0。恢复 L1：`PAL3::InvalidateSnapH`（被此前
+  annotation-first 清理移除函数表时丢失，现以真实类型恢复，无函数级补丁）。
+- 未采纳：`PAL_GDB` 三个 Get* 改为指针返回导致 L1 1455→1454（`IsItemConsumable` 丢失）且谓词仍 partial，已回退。
