@@ -11484,5 +11484,55 @@
       "note": "gbUIQuad_RenderRectQuad 8-param signature verified; loop2 and loop6 pass S2 249/249 L1 1474; no additional L1 from signature yet."
     },
     "note": "Worktree rectquad_loop2 green; final main merge loop pending."
+  },
+  {
+    "id": "ev_0650",
+    "subject": "PAL_GDB bool-return source forms",
+    "claim": "PAL_GDB 8 predicates + GetItemID: if-return/short/bool* source forms restore original bytes; worktree loop and main authoritative loop L1 1474->1492 (+18), S2 249/249, errors0, matched 4412/4732; 9 new PAL_GDB L1; AddValueItem retained after its return type is also int.",
+    "evidence_refs": [
+      "data/annotations/structs/PAL_GDB.json",
+      "data/annotations/structs/CCBStage.json",
+      "pipeline/gen/stages/stage5_fixup.py",
+      "tests/test_bool_return_forms.py",
+      "pipeline/_logs/boolforms_loop.log",
+      "data/annotations/structs/CCBAI.json",
+      "data/status/s4_l1_identity_cur.json",
+      "pipeline/_logs/boolforms_loop2.log",
+      "pipeline/_logs/boolforms_main_loop.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-29",
+    "resolved": {
+      "date": "2026-12-29",
+      "verdict": "resolved",
+      "note": "main authoritative loop 2026-12-29: L1 1474->1492 (+18, 0 lost), S2 249/249, errors0, matched 4412/4732; review-boolforms PASS; AddValueItem int return restored"
+    }
+  },
+  {
+    "id": "ev_0651",
+    "subject": "c0 FP flag and bool-return source forms",
+    "claim": "c0 FP flags + bool-return forms: CEffectSystem::SetVisible/UI3DModelNode::AddRotationAngle; CCBUI::GetMainStateFlag; CCBStage LoadAction/ProcessAction/EndTask/IsTaskExist; CCBSystem::InitObj; CCBAI::DestroyValueAutomation/AddValueItem int returns. 9 new L1 in this group (18 total with PAL_GDB), no lost L1; main loop L1 1474->1492, S2 249/249, errors0.",
+    "evidence_refs": [
+      "data/annotations/structs/CCBSystem.json",
+      "data/annotations/structs/CCBAI.json",
+      "data/annotations/structs/CCBStage.json",
+      "data/annotations/structs/CCBUI.json",
+      "pipeline/gen/stages/stage5_fixup.py",
+      "tests/test_bool_return_forms.py",
+      "pipeline/_logs/boolforms_loop.log",
+      "data/annotations/structs/CEffectSystem.json",
+      "data/annotations/structs/UI3DModelNode.json",
+      "pipeline/_logs/boolforms_loop2.log",
+      "pipeline/_logs/boolforms_main_loop.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-29",
+    "resolved": {
+      "date": "2026-12-29",
+      "verdict": "resolved",
+      "note": "main authoritative loop 2026-12-29: L1 1474->1492 (+18, 0 lost), S2 249/249, errors0; review-boolforms PASS; dead stage5 fragments removed"
+    }
   }
 ]
