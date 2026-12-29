@@ -7219,3 +7219,10 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - **对抗复核**：独立 reviewer `passcmd-review` 首轮结论 PASS（12 站点与旧表逐项一致、签名派生正确、无残留 per-function PassCmd 特判），并指出 3 项中风险（全局集合、`_fix_614_pmf` 调用者证据、sig_model 缺省 fail-open）与低风险（schema 未知键/重复 site_va）；已按上文硬化并复测。第二轮复核指出 `_pmf_signature_from_entry` 仍接受缺失 `varargs` 键的 sig_model，已改为 `varargs is not False` 即 fail-closed 并补测试；第三轮只读复核结论 **PASS**（缺 varargs/cc/params 均拒绝，合法 sig_model 仍输出正确 PMF）。证据 ev_0655（B/resolved）。
 - **主库权威 loop**（`pipeline/_logs/loop_codegen.log` 等）：apply 108.2s / export 501.9s / codegen 325.5s / probe 276.0s / codegen-post 8.5s / match 167.3s；**S2 249/249、errors 0、match EXIT=0、L1 1445**、matched 4406/4726；link 五桶全 0。
 - **剩余债务**：`pipeline/gen/fixups/fixups.json` 的 20 条 `c2664_named_calls`、4 条 `ptr_return_funcs`、1 条 `dword_member_addr_561` 仍未迁移；另有上一批移除四表造成的 47 个 L1 缺失，后续以 annotation/通用机制恢复。
+
+## 2026-12-29 Actor 0x1f4 + volatile rdata float 批（ev_0658；L1 1453→1454，+1；S2 249/249）
+
+- 0x1f4 `Actor::m_nAnimFrame`：`short`→`int`。证据：`0x004db324` dword store（`a3 84 8e 7a 01`）；`audit_member_semantics` 84 站点/70 contradiction，实际类型 `int`/`_DWORD`。`CCBAI::DestroyValueAutomation` 现在直接写 `g_RoleSystemCombat.m_partyActor.m_nAnimFrame = v1 + 28`。
+- `flt_57007C`、`flt_56FFA8`：`const volatile float`→`volatile float`。原因：const 版本 Hex-Rays 仍折叠；改后 `CCBSystem::DestroyObj` 读 `flt_57007C`（转 L1），`CCBStage::TryRelease` 读 `flt_56FFA8`。关联 ev_0644/ev_0658。
+- 主库完整 loop：S2 249/249、errors 0、L1 1454（+1）、matched 4406/4726、link 0。`AGENTS.md` 基线行更新为 `--expect-l1 1454`。
+- 仍 partial：`CCBAI::DestroyValueAutomation`/`CCBSystem::InitCmdTable2/3` 为 add 顺序 n_diff=3；`CCBSystem::InitCmdTable1`/`compiler_init_004DB2C0` 为 float 字段被原始 dword store 写入（0x1e4/0x218 位面复用）；`CCBStage::TryRelease` 为 volatile float 引出 `v2` 局部（待通用单用局部内联）。不恢复 per-function 表。

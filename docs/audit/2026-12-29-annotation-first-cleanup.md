@@ -132,3 +132,25 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   怀疑 `Actor::m_nAnimFrame`（0x1f4，当前 `short`，audit 70/84 矛盾）与 `m_fAnimDelta`（0x218，当前 `float`，
   audit 2/8 矛盾）的类型/位面复用问题，下一批按二进制证据做 annotation 修复后复测。`AGENTS.md` 基线行同步为
   `--expect-s2 249/249 --expect-errors 0 --expect-l1 1453`。
+
+## 第四批：Actor 0x1f4 类型修正 + volatile rdata float（ev_0658；L1 1453→1454，+1）
+
+- **病灶**：`Actor::m_nAnimFrame`（0x1f4）标为 `short`，与 `0x004db324` 的 dword store
+  （`a3 84 8e 7a 01`）矛盾；审计 84 站点中 70 个 contradiction（实际 `int`/`_DWORD`）。
+  `flt_57007C`/`flt_56FFA8` 标成 `const volatile float` 后仍被 Hex-Rays 折成常量
+  （`CCBSystem::DestroyObj` 的 1094713344、`CCBStage::TryRelease` 的 0.44）；二者在
+  `asm/pal3/ida_structs.json` 因 `rdata:compiler_generated` 被 skip。
+- **修改**：`data/annotations/structs/Actor.json` 0x1f4 `m_nAnimFrame` `short`→`int`（evidence A）；
+  `data/annotations/globals.json` `flt_57007C`、`flt_56FFA8` 改 `volatile float`（去掉 const）。
+  未新增 per-function 表或按函数名匹配。
+- **验证**（主库权威完整 loop）：apply 103.8s / export 489.6s / codegen 307.8s / probe 256.6s /
+  codegen-post 8.2s / match 155.7s；**S2 249/249、errors 0、match EXIT=0、L1 1454**、matched 4406/4726；
+  link 五桶 0。`DestroyObj` 转 L1；`TryRelease` 现在读 `flt_56FFA8`；`DestroyValueAutomation` 现在用
+  `m_nAnimFrame = v1 + 28`（直接 int 成员），但仍 n_diff=3（add 顺序：原 `add ecx; add edx; add eax`，
+  编译 `add eax; add ecx; add edx`）。`InitCmdTable2/3` 同类 n_diff=3；`InitCmdTable1`/`compiler_init_004DB2C0`
+  仍 partial（n_diff 31/33：`m_fAnimDelta`/`m_fBlendWeight` 是 float 字段，原始 dword store 的位面复用需要 union/overlay 建模）；
+  `TryRelease` 仍 partial（n_diff 45：Hex-Rays 生成 `v2 = flt_56FFA8; ClearAniMsg(1, v2)`，引入 float 局部与 push ecx）。
+- **结论**：本批用真实 annotation 回收 1 个 L1，并把剩余 5 的病灶定位到三类：
+  ① add 顺序源形态（DestroyValueAutomation/InitCmdTable2/3）；
+  ② float/int 位面复用字段（0x1e4 m_fBlendWeight、0x218 m_fAnimDelta）；
+  ③ volatile 全局导致 float 单用局部（TryRelease）。后续按 annotation union/类型和通用局部内联处理，不恢复函数表。

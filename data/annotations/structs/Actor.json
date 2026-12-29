@@ -1559,55 +1559,9 @@
   },
   "0x1f4": {
    "name": "m_nAnimFrame",
-   "type": "short",
-   "source": "A:66_prefix_word_access | 零访问分型20261120: Actor 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-   "evidence_level": "unverified",
-   "audit": {
-    "level": "contradicted",
-    "method": "use_site_enumeration",
-    "sites_checked": 84,
-    "sites_consistent": 0,
-    "sites_contradicted": 70,
-    "contradictions": [
-     {
-      "file": "free_functions.cpp",
-      "line": 556,
-      "expected": "short",
-      "actual": "int",
-      "detail": "cast 型别不一致"
-     },
-     {
-      "file": "free_functions.cpp",
-      "line": 589,
-      "expected": "short",
-      "actual": "int",
-      "detail": "cast 型别不一致"
-     },
-     {
-      "file": "free_functions.cpp",
-      "line": 595,
-      "expected": "short",
-      "actual": "int",
-      "detail": "cast 型别不一致"
-     },
-     {
-      "file": "free_functions.cpp",
-      "line": 12354,
-      "expected": "short",
-      "actual": "_DWORD",
-      "detail": "cast 型别不一致"
-     },
-     {
-      "file": "free_functions.cpp",
-      "line": 12676,
-      "expected": "short",
-      "actual": "_DWORD",
-      "detail": "cast 型别不一致"
-     }
-    ],
-    "timestamp": "2026-11-12"
-   },
-   "access_spectrum": "zero_access"
+   "type": "int",
+   "source": "A: 0x004db324 dword store a3 84 8e 7a 01 to g_RoleSystemCombat.m_partyActor (+0x1f4); 84-site audit 70 contradictions (actual int/_DWORD); 2026-12-29",
+   "evidence_level": "A"
   },
   "0x200": {
    "name": "m_pParticleData",

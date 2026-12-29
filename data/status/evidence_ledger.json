@@ -11653,5 +11653,25 @@
       "verdict": "resolved",
       "note": "L1 1445→1453; S2 249/249 errors0; 3 tests pass; 8 recovered functions"
     }
+  },
+  {
+    "id": "ev_0658",
+    "subject": "Actor 0x1f4 m_nAnimFrame + volatile rdata float globals",
+    "claim": "Actor 0x1f4 m_nAnimFrame is int (valid evidence: 0x4db324 dword store a3 84 8e 7a 01 at m_partyActor+0x1f4; annotation short contradicted 70/84). flt_57007C/flt_56FFA8 changed to non-const volatile float; Hex-Rays now loads them (const volatile folding is not uniform); after edits main loop S2 249/249 errors 0 L1 1454 (+1, DestroyObj recovered), remaining partials n_diff 3/31/33/45.",
+    "evidence_refs": [
+      "data/annotations/structs/Actor.json:0x1f4",
+      "data/annotations/globals.json:flt_57007C",
+      "data/annotations/globals.json:flt_56FFA8",
+      "asm/pal3/decomp/CCBAI_DestroyValueAutomationvoid_004db310.json",
+      "pipeline/_logs/loop_codegen.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-30",
+    "resolved": {
+      "date": "2026-12-30",
+      "verdict": "resolved",
+      "note": "main loop S2 249/249 errors 0 L1 1454; DestroyObj recovered; remaining 5 partials need bit-plane/local-inline follow-up"
+    }
   }
 ]

@@ -17445,9 +17445,9 @@
   "category": "const_data",
   "name": "flt_57007C",
   "name_note": "0x0057007c .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点；CCBSystem::DestroyObj (0x00515e50) 读取源。",
-  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认；[constfold-b2] 0x00515e50 mov eax,[0x57007c] 实证。",
+  "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认；[constfold-b2] 0x00515e50 mov eax,[0x57007c] 实证；2026-12-29 non-const volatile for Hex-Rays load",
   "evidence_level": "use_site_majority",
-  "type": "const volatile float"
+  "type": "volatile float"
  },
  "0x005705a8": {
   "category": "const_data",
@@ -22198,10 +22198,10 @@
  "0x0056ffa8": {
   "category": "const_data",
   "name": "flt_56FFA8",
-  "type": "const volatile float",
+  "type": "volatile float",
   "evidence_level": "use_site_majority",
   "name_note": "0x0056ffa8 .rdata float = 0.44 (0x3ee147ae); const-fold restore source constant for CCBStage::TryRelease.",
-  "source": "[constfold-b2] PE .rdata direct read; A-level objdump at 0x0050a1b0 (mov ecx,[0x56ffa8]); ev_0644."
+  "source": "[constfold-b2] PE .rdata direct read; A-level objdump at 0x0050a1b0 (mov ecx,[0x56ffa8]); ev_0644; 2026-12-29 non-const volatile for Hex-Rays load."
  },
  "0x0056fff8": {
   "category": "const_data",
