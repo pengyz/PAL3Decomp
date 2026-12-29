@@ -11534,5 +11534,62 @@
       "verdict": "resolved",
       "note": "main authoritative loop 2026-12-29: L1 1474->1492 (+18, 0 lost), S2 249/249, errors0; review-boolforms PASS; dead stage5 fragments removed"
     }
+  },
+  {
+    "id": "ev_0652",
+    "subject": "CCBControlWindow+0xB0 m_bMainStateFlag",
+    "claim": "0xB0 is a bool main-state flag: CCBUI::GetMainStateFlag 0x00518b20 returns *(bool*)(m_pMain+0xB0); m_pMain->m_nCurCtrlIndex is at 0x7C and +52=0xB0; 0xB0 was an unannotated gap (0x80..0xC3).",
+    "evidence_refs": [
+      "original/PAL3.exe 0x00518b20",
+      "data/annotations/structs/CCBUI.json:681",
+      "data/annotations/structs/CCBControlWindow.json:91-97"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-29",
+    "resolved": {
+      "date": "2026-12-29",
+      "verdict": "resolved",
+      "note": "ev_0645: generated source CCBUI::GetMainStateFlag read bool at m_pMain+0xB0; annotation diff adds CCBControlWindow 0xB0 bool; cli check PASS; worktree loop S2 249/249"
+    }
+  },
+  {
+    "id": "ev_0653",
+    "subject": "UI3DModelNode+0x60 m_fRotationAccum",
+    "claim": "m_fRotationAccum is a float accumulator: 0x004b7b60 executes fld [esp+4]/fadd [ecx+0x60]/fst [ecx+0x60] and later fstp [ecx+0x60]; annotation int was a field-type mismatch, corrected to float.",
+    "evidence_refs": [
+      "original/PAL3.exe 0x004b7b60",
+      "data/annotations/structs/UI3DModelNode.json:13-17",
+      "data/status/evidence_ledger.json ev_0411/ev_0412"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-29",
+    "resolved": {
+      "date": "2026-12-29",
+      "verdict": "resolved",
+      "note": "ev_0646: existing ev_0411/0412 body evidence; annotation 0x60 type int->float; cli check PASS; worktree loop S2 249/249"
+    }
+  },
+  {
+    "id": "ev_0654",
+    "subject": "annotation-first cleanup: stage5 per-function tables",
+    "claim": "Removed four per-function source-form tables (_UNSIGNED_TRUTHY_BY_METHOD, _CONST_FOLDED_GLOBALS_BY_METHOD, _NEAR_MATCH_CONDITIONS_BY_METHOD, _BOOL_RETURN_FORMS_BY_METHOD) and dead PMF target tables; migrated const-fold load restoration to volatile global annotations plus generic volatile/array/_ETn handling. Worktree loop: S2 249/249, errors 0, L1 1492->1445 (-47, 0 new), match ratchet holds baseline until explicit acceptance.",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py",
+      "pipeline/type_resolver.py",
+      "pipeline/gen/sig_resolve.py",
+      "data/annotations/globals.json",
+      "pipeline/_logs/loop_match.log",
+      "data/status/archive/s4_diff_detail_regressed_20261229T155119.json"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-29",
+    "resolved": {
+      "date": "2026-12-29",
+      "verdict": "resolved",
+      "note": "ev_0647: worktree loop after cleanup (S2 249/249 errors0; match L1 1445 vs baseline 1492; 0 new; 47 lost are exactly removed-table functions; no hacks reintroduced); tests 117 passed/3 skipped"
+    }
   }
 ]

@@ -47,6 +47,14 @@ PMF 安全判定统一走 annotation catalog：唯一同名方法、非 ctor/dto
   0 新增；codegen 327.2s / probe 269.0s / match 164.9s。
 - 相关测试：117 passed, 3 skipped；`python3 pipeline/cli.py check` PASS（0 new errors,
   7 warnings）。
+- 主库权威 loop（`pipeline/_logs/cleanup_main_loop.log`）：apply 125.8s / export 509.6s /
+  codegen 334.2s / probe 276.6s / codegen-post 8.4s / match 159.8s；S2 **249/249**、
+  errors **0**、link 0；L1 **1445**、matched 4406/4726，47 lost / 0 new。match ratchet 保持旧基线
+  并归档 `data/status/archive/s4_diff_detail_regressed_20261229T164551.json`；随后显式
+  `match --rebaseline "remove per-function stage5 source hacks (4 tables + dead PMF target tables); L1 -47 expected; S2 249/249 errors 0; ev_0654"`
+  接受 **L1 1445** 基线（`pipeline/_logs/cleanup_rebaseline.log`，`s4_baseline.json.rebaseline` 已记录），
+  `AGENTS.md` 基线行同步为 `--expect-l1 1445`。`[metric]`：L1 bytes 43001 / reloc 12399（28.8%）/
+  hidden 8862（20.6% of L1 / 71.5% of reloc）；L1 rate 1445/4155=34.8%。
 - 证据：ev_0652（CCBControlWindow 字段）、ev_0653（UI3DModelNode 字段）、ev_0654（清理与 L1 代价）。
 
 ## 仍存在的函数级/硬编码债务（全量审计入口）
@@ -67,4 +75,5 @@ PMF 安全判定统一走 annotation catalog：唯一同名方法、非 ctor/dto
 
 本批完成了用户指出的“函数级源码改写表”清理：4 张最近新增表 + 3 张失效 PMF 目标表已删除，
 迁移路径以 annotation 字段/类型 + 通用类型机制为主；S2 与编译错误已恢复全绿。
-L1 主动回退 47 是移除脏实现的直接代价，需主库权威 loop 后显式接受或继续 annotation 迁移。
+L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop 后通过 `match --rebaseline`
+显式接受（L1 1492→1445，0 新增），后续继续按 A/B/C 清单处理既有债务。
