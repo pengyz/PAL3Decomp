@@ -157,9 +157,16 @@ def rewrite_thiscall_fnptr_param_ex(param, cls_name):
             (name or 'pFn'), dropped)
 
 def try_struct_member_resolution(name):
-    """Resolve IDA unnamed references (dword_XXXX) to struct member expressions."""
+    """Resolve IDA unnamed references (dword_XXXX) to struct member expressions.
+
+    A globals.json entry marked raw_view is an explicit independent scalar view
+    (e.g. a raw-dword alias of a float/pointer field); honor it instead of folding
+    the reference into a struct member expression.
+    """
     if name.startswith('sub_'):
         return None
+    if name in getattr(store, 'raw_view_globals', set()):
+        return name
     try:
         addr = int(name.split('_', 1)[1], 16)
     except (ValueError, IndexError):

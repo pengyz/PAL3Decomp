@@ -436,6 +436,7 @@ class DataStore:
         self.skip_globals = {}      # {name: addr} — annotation-skipped globals
         self.skip_funcs = set()     # function names from skip_functions.json (non-thunk)
         self.annotated_globals = {} # "dword_ADDR" -> (name, type) from globals.json
+        self.raw_view_globals = set() # explicit raw-name globals that must not fold into struct fields
 
     def load(self):
         """Load all resources from disk. Call once at startup."""
@@ -809,6 +810,8 @@ class DataStore:
                 _raw = '%s_%s' % (_pfx, _addr_hex)
                 self.annotated_globals[_raw] = (_name, _type)
                 self.globals_map[_raw] = _name
+            if _info.get('raw_view'):
+                self.raw_view_globals.add(_name)
 
         # 5b. Free function sigs + static methods + scalar_dtor detection from decomp JSONs
         _decomp_dir = self.project_root / "asm" / "pal3" / "decomp"

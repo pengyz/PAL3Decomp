@@ -11673,5 +11673,25 @@
       "verdict": "resolved",
       "note": "main loop S2 249/249 errors 0 L1 1454; DestroyObj recovered; remaining 5 partials need bit-plane/local-inline follow-up"
     }
+  },
+  {
+    "id": "ev_0659",
+    "subject": "raw_view globals override struct field folding",
+    "claim": "Explicit globals.json raw_view entries are independent scalar views; try_struct_member_resolution must honor them before folding into struct members. Marked dword_17A8E74/E78/E80/E84/E90/EA8/EAC; main loop S2 249/249 errors 0 L1 1455 (+1, compiler_init_004DB2C0 recovered); remaining n_diff=3 add-order functions: DestroyValueAutomation, InitCmdTable1/2/3; TryRelease n_diff=45.",
+    "evidence_refs": [
+      "pipeline/gen/sig_resolve.py:try_struct_member_resolution",
+      "pipeline/gen/data.py:_load_annotated_globals",
+      "data/annotations/globals.json:0x017a8ea8",
+      "tests/test_raw_view_global_override.py",
+      "pipeline/_logs/loop_raw_view_marker.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-30",
+    "resolved": {
+      "date": "2026-12-30",
+      "verdict": "resolved",
+      "note": "generic codegen/annotation rule; no per-function table; main loop validated"
+    }
   }
 ]

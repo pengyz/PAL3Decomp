@@ -7226,3 +7226,19 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - `flt_57007C`、`flt_56FFA8`：`const volatile float`→`volatile float`。原因：const 版本 Hex-Rays 仍折叠；改后 `CCBSystem::DestroyObj` 读 `flt_57007C`（转 L1），`CCBStage::TryRelease` 读 `flt_56FFA8`。关联 ev_0644/ev_0658。
 - 主库完整 loop：S2 249/249、errors 0、L1 1454（+1）、matched 4406/4726、link 0。`AGENTS.md` 基线行更新为 `--expect-l1 1454`。
 - 仍 partial：`CCBAI::DestroyValueAutomation`/`CCBSystem::InitCmdTable2/3` 为 add 顺序 n_diff=3；`CCBSystem::InitCmdTable1`/`compiler_init_004DB2C0` 为 float 字段被原始 dword store 写入（0x1e4/0x218 位面复用）；`CCBStage::TryRelease` 为 volatile float 引出 `v2` 局部（待通用单用局部内联）。不恢复 per-function 表。
+
+## 2026-12-29 raw_view 独立标量视图批（ev_0659；L1 1454→1455，+1；S2 249/249）
+
+- `data/annotations/globals.json` 给 7 个 Actor 子区原始全局加 `raw_view: true`：
+  `0x017a8e74/E78/E80/E84/E90/EA8/EAC`（分别对应 Actor +0x1e4/+0x1e8/+0x1f0/+0x1f4/+0x200/+0x218/+0x21c）。
+  证据：`0x4db2d4/0x4db2e7/0x4db2f3`、`0x4db324/0x4db343`、`0x4db3d7/0x4db3dd` 的 dword store；
+  仅 `E74`（m_fBlendWeight）与 `EA8`（m_fAnimDelta）为 float 视图，其余为 int/void*/数组成员。
+- `pipeline/gen/data.py` 增加 `DataStore.raw_view_globals`，`pipeline/gen/sig_resolve.py`
+  `try_struct_member_resolution` 对标记项返回原始 IDA 名，不再折叠为结构体成员；未新增函数级表。
+  宽规则「globals_map 名字自映射」曾触发 46 个 C2065（skip/deleted/forced 全局无 extern），已撤回，改为显式 marker。
+- 测试：`tests/test_raw_view_global_override.py` 3 passed（resolver 保留 raw、未标记仍折叠、loader 载入 7 项）。
+- 主库权威 loop：apply 102.0s / export 481.3s / codegen 340.0s / probe 256.2s / codegen-post 8.3s / match 160.0s；
+  **S2 249/249、errors 0、L1 1455（+1，compiler_init_004DB2C0 恢复）、matched 4406/4726、link 0**。
+  `AGENTS.md` 基线行同步为 `--expect-s2 249/249 --expect-errors 0 --expect-l1 1455`。
+- 仍 partial：`CCBAI::DestroyValueAutomation`、`CCBSystem::InitCmdTable1/2/3` 均 n_diff=3（add 顺序源形态）；
+  `CCBStage::TryRelease` n_diff=45（volatile float 局部 `v2 = flt_56FFA8`，待通用单用局部内联）。

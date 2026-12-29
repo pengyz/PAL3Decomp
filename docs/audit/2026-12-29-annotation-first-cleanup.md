@@ -154,3 +154,27 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   ① add 顺序源形态（DestroyValueAutomation/InitCmdTable2/3）；
   ② float/int 位面复用字段（0x1e4 m_fBlendWeight、0x218 m_fAnimDelta）；
   ③ volatile 全局导致 float 单用局部（TryRelease）。后续按 annotation union/类型和通用局部内联处理，不恢复函数表。
+
+## 第五批：raw_view 独立标量视图（ev_0659；L1 1454→1455，+1）
+
+- **病灶**：`stage4_substitution.py` 与 `sig_resolve.try_struct_member_resolution` 在全局名映射前先把
+  `dword_17A8E74/E78/E80/E84/E90/EA8/EAC` 折进 `g_RoleSystemCombat.m_partyActor`（Actor +0x1a8）的成员：
+  `E74→0x1e4 m_fBlendWeight`（float）、`E78→0x1e8 m_obbox`（int）、`E80→0x1f0 m_pSelfAtt`（void*）、
+  `E84→0x1f4 m_nAnimFrame`（int）、`E90→0x200 m_pParticleData`（void*）、`EA8→0x218 m_fAnimDelta`（float）、
+  `EAC→0x21c m_dwMatMsg[0]`（unsigned int[11]）。其中只有 `E74`/`EA8` 的 float 成员视图导致
+  `InitCmdTable1` 与 `compiler_init_004DB2C0` 的 dword store 变成 `fild/fstp`；其余 5 个是 int/void*/数组成员，
+  但直接改字段类型会破坏 Actor 的真实 float/指针用法，因此统一保留原始 dword 标量视图。
+- **方案**：在 `globals.json` 给这 7 个显式全局项加 `raw_view: true`，`DataStore` 载入
+  `raw_view_globals`，`try_struct_member_resolution` 对其保留原始 IDA 名（独立标量视图），
+  不再折进结构体成员。首批曾试用「globals_map 名字自映射即视为 raw」的宽规则，触发
+  `PAL3.cpp`/`UIBigMap.cpp` 46 个 C2065（skip/deleted/forced 全局无 extern 声明），已撤回，
+  改为显式 marker。未新增 per-function 表。
+- **测试/复核**：新增 `tests/test_raw_view_global_override.py`（3 tests，pass）；独立 reviewer
+  `review-raw-view` PASS（首轮 FAIL 补齐 CHANGE_LOG/证据/loader 测试/doc 映射后复审 PASS）。`pipeline/cli.py check` PASS（0 new errors）。
+- **验证**（主库权威完整 loop，Python 3.10）：apply 102.0s / export 481.3s / codegen 340.0s /
+  probe 256.2s / codegen-post 8.3s / match 160.0s；**S2 249/249、errors 0、L1 1455**（1454→1455，+1）、
+  matched 4406/4726、link 五桶 0。恢复 L1：`compiler_init_004DB2C0`。`AGENTS.md` 基线行同步为
+  `--expect-s2 249/249 --expect-errors 0 --expect-l1 1455`。
+- **仍 partial**：`CCBAI::DestroyValueAutomation`、`CCBSystem::InitCmdTable1/2/3` 均 n_diff=3（add 顺序源形态）；
+  `CCBStage::TryRelease` n_diff=45（Hex-Rays 引入 float 局部 `v2 = flt_56FFA8` 与 push ecx）。
+  下一批继续按通用源形态/局部内联/annotation 处理，不恢复函数表。
