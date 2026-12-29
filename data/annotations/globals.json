@@ -422,7 +422,7 @@
   "category": "pending",
   "name": "g_fEffectLinkerScale",
   "source": "#560 A档落地: 0x509060 a1 84 ff 56 00 mov eax,ds:0x56ff84 (dword拷贝); 0x509080 d9 05 84 ff 56 00 fld DWORD PTR ds:0x56ff84; 0x509086 dc c0 fadd st0,st; RAW 0x41400000=12.0f",
-  "type": "float"
+  "type": "volatile float"
  },
  "0x00570080": {
   "category": "const_data",
@@ -17447,7 +17447,7 @@
   "name_note": "0x0057007c .rdata float = 12 (0x41400000)；compiler_init 源级初始化读取点；CCBSystem::DestroyObj (0x00515e50) 读取源。",
   "source": "[batch4 compiler_init] PE .rdata 直读；A 级 objdump；由 init 函数字节确认；[constfold-b2] 0x00515e50 mov eax,[0x57007c] 实证。",
   "evidence_level": "use_site_majority",
-  "type": "const float"
+  "type": "const volatile float"
  },
  "0x005705a8": {
   "category": "const_data",
@@ -17455,7 +17455,7 @@
   "name_note": "0x005705a8 .rdata float = 12 (0x41400000)；CCBLineupWindow::Update_51d590 (0x0051d590) mov eax,[0x5705a8]; store 0x17ad30c；CCBLineupWindow::Initialize (0x0051d5b0) fld [0x5705a8]; fadd st0,st; fstp 0x17ad308（12+12）.",
   "source": "[constfold-b2 2026-12-28] PE .rdata 直读 0x41400000=12.0f；objdump 0x51d590 a1 a8 05 57 00 / 0x51d5b0 d9 05 a8 05 57 00；A 级；恢复两函数 load+fadd 形态。",
   "evidence_level": "use_site_majority",
-  "type": "const float"
+  "type": "const volatile float"
  },
  "0x005705b0": {
   "category": "const_data",
@@ -19610,7 +19610,7 @@
   "name": "g_fPi",
   "name_note": "PalScriptFadeOutTimer::UpdateFadeOut 0x438540 三角函数用 π；.rdata dword 0x40490fdb。",
   "source": "PE .rdata 直读 + 原函数 load/xref 证据（2026-12-28）；恢复被 Hex-Rays 折叠的 float 全局访问。",
-  "type": "const float"
+  "type": "const volatile float"
  },
  "0x0056ab50": {
   "category": "const_data",
@@ -19642,7 +19642,7 @@
   "name": "g_fRandLerpScale",
   "name_note": "RandLerpF 0x4b8200 插值系数；.rdata dword 0x38d1b717。",
   "source": "PE .rdata 直读 + 原函数 load/xref 证据（2026-12-28）；恢复被 Hex-Rays 折叠的 float 全局访问。",
-  "type": "const float"
+  "type": "const volatile float"
  },
 "0x0056f49c":  {
   "category": "const_data",
@@ -21650,7 +21650,7 @@
  "0x0056fba0": {
   "category": "const_data",
   "name": "dword_56FBA0",
-  "type": "int",
+  "type": "volatile int",
   "define_after_init": true,
   "name_note": "0x0056fba0 .rdata dword = 491 (0x000001eb)；batch10 arr4 compiler_init 源常量读取点。",
   "source": "[batch10 arr4 compiler_init] PE .rdata 直读；A 级 objdump；由 Init 函数字节确认（目标见 globals.json arr_* init）"
@@ -21658,7 +21658,7 @@
  "0x0056fba4": {
   "category": "const_data",
   "name": "dword_56FBA4",
-  "type": "int",
+  "type": "volatile int",
   "define_after_init": true,
   "name_note": "0x0056fba4 .rdata dword = 491 (0x000001eb)；batch10 arr4 compiler_init 源常量读取点。",
   "source": "[batch10 arr4 compiler_init] PE .rdata 直读；A 级 objdump；由 Init 函数字节确认（目标见 globals.json arr_* init）"
@@ -21666,7 +21666,7 @@
  "0x0056fba8": {
   "category": "const_data",
   "name": "dword_56FBA8",
-  "type": "int",
+  "type": "volatile int",
   "define_after_init": true,
   "name_note": "0x0056fba8 .rdata dword = 491 (0x000001eb)；batch10 arr4 compiler_init 源常量读取点。",
   "source": "[batch10 arr4 compiler_init] PE .rdata 直读；A 级 objdump；由 Init 函数字节确认（目标见 globals.json arr_* init）"
@@ -21674,7 +21674,7 @@
  "0x0056fbac": {
   "category": "const_data",
   "name": "dword_56FBAC",
-  "type": "int",
+  "type": "volatile int",
   "define_after_init": true,
   "name_note": "0x0056fbac .rdata dword = 491 (0x000001eb)；batch10 arr4 compiler_init 源常量读取点。",
   "source": "[batch10 arr4 compiler_init] PE .rdata 直读；A 级 objdump；由 Init 函数字节确认（目标见 globals.json arr_* init）"
@@ -21682,7 +21682,7 @@
  "0x0056fbb8": {
   "category": "const_data",
   "name": "dword_56FBB8",
-  "type": "int",
+  "type": "volatile int",
   "define_after_init": true,
   "name_note": "0x0056fbb8 .rdata dword = 0 (0x00000000)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
   "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
@@ -21690,7 +21690,7 @@
  "0x0056fbbc": {
   "category": "const_data",
   "name": "dword_56FBBC",
-  "type": "int",
+  "type": "volatile int",
   "define_after_init": true,
   "name_note": "0x0056fbbc .rdata dword = 207 (0x000000cf)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
   "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
@@ -21698,7 +21698,7 @@
  "0x0056fbc0": {
   "category": "const_data",
   "name": "dword_56FBC0",
-  "type": "int",
+  "type": "volatile int",
   "define_after_init": true,
   "name_note": "0x0056fbc0 .rdata dword = 403 (0x00000193)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
   "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
@@ -21706,7 +21706,7 @@
  "0x0056fbc4": {
   "category": "const_data",
   "name": "dword_56FBC4",
-  "type": "int",
+  "type": "volatile int",
   "define_after_init": true,
   "name_note": "0x0056fbc4 .rdata dword = 600 (0x00000258)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
   "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
@@ -21714,7 +21714,7 @@
  "0x0056fbc8": {
   "category": "const_data",
   "name": "dword_56FBC8",
-  "type": "int",
+  "type": "volatile int",
   "define_after_init": true,
   "name_note": "0x0056fbc8 .rdata dword = 491 (0x000001eb)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
   "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
@@ -21722,7 +21722,7 @@
  "0x0056fbcc": {
   "category": "const_data",
   "name": "dword_56FBCC",
-  "type": "int",
+  "type": "volatile int",
   "define_after_init": true,
   "name_note": "0x0056fbcc .rdata dword = 491 (0x000001eb)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
   "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
@@ -21730,7 +21730,7 @@
  "0x0056fbd0": {
   "category": "const_data",
   "name": "dword_56FBD0",
-  "type": "int",
+  "type": "volatile int",
   "define_after_init": true,
   "name_note": "0x0056fbd0 .rdata dword = 491 (0x000001eb)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
   "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
@@ -21738,7 +21738,7 @@
  "0x0056fbd4": {
   "category": "const_data",
   "name": "dword_56FBD4",
-  "type": "int",
+  "type": "volatile int",
   "define_after_init": true,
   "name_note": "0x0056fbd4 .rdata dword = 491 (0x000001eb)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
   "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
@@ -22130,7 +22130,7 @@
  "0x0056ff88": {
   "category": "const_data",
   "name": "dword_56FF88",
-  "type": "int",
+  "type": "volatile int",
   "define_after_init": true,
   "evidence_level": "use_site_majority",
   "name_note": "0x0056ff88 .rdata dword = 0 (0x00000000); const-fold restore source constant (A-level PE/objdump; ev_0644).",
@@ -22139,7 +22139,7 @@
  "0x0056ff8c": {
   "category": "const_data",
   "name": "dword_56FF8C",
-  "type": "int",
+  "type": "volatile int",
   "define_after_init": true,
   "evidence_level": "use_site_majority",
   "name_note": "0x0056ff8c .rdata dword = 207 (0x000000cf); const-fold restore source constant (A-level PE/objdump; ev_0644).",
@@ -22148,7 +22148,7 @@
  "0x0056ff90": {
   "category": "const_data",
   "name": "dword_56FF90",
-  "type": "int",
+  "type": "volatile int",
   "define_after_init": true,
   "evidence_level": "use_site_majority",
   "name_note": "0x0056ff90 .rdata dword = 403 (0x00000193); const-fold restore source constant (A-level PE/objdump; ev_0644).",
@@ -22157,7 +22157,7 @@
  "0x0056ff94": {
   "category": "const_data",
   "name": "dword_56FF94",
-  "type": "int",
+  "type": "volatile int",
   "define_after_init": true,
   "evidence_level": "use_site_majority",
   "name_note": "0x0056ff94 .rdata dword = 600 (0x00000258); const-fold restore source constant (A-level PE/objdump; ev_0644).",
@@ -22166,7 +22166,7 @@
  "0x0056ff98": {
   "category": "const_data",
   "name": "dword_56FF98",
-  "type": "int",
+  "type": "volatile int",
   "define_after_init": true,
   "name_note": "0x0056ff98 .rdata dword = 491 (0x000001eb)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
   "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
@@ -22174,7 +22174,7 @@
  "0x0056ff9c": {
   "category": "const_data",
   "name": "dword_56FF9C",
-  "type": "int",
+  "type": "volatile int",
   "define_after_init": true,
   "name_note": "0x0056ff9c .rdata dword = 491 (0x000001eb)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
   "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
@@ -22182,7 +22182,7 @@
  "0x0056ffa0": {
   "category": "const_data",
   "name": "dword_56FFA0",
-  "type": "int",
+  "type": "volatile int",
   "define_after_init": true,
   "name_note": "0x0056ffa0 .rdata dword = 491 (0x000001eb)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
   "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
@@ -22190,7 +22190,7 @@
  "0x0056ffa4": {
   "category": "const_data",
   "name": "dword_56FFA4",
-  "type": "int",
+  "type": "volatile int",
   "define_after_init": true,
   "name_note": "0x0056ffa4 .rdata dword = 491 (0x000001eb)；const-fold restore 源常量读取点（A 级 PE 直读/objdump；见 ev_0634）。",
   "source": "[constfold] PE .rdata 直读；A 级 objdump；原函数按此 dword+立即数写入目标。"
@@ -22198,7 +22198,7 @@
  "0x0056ffa8": {
   "category": "const_data",
   "name": "flt_56FFA8",
-  "type": "const float",
+  "type": "const volatile float",
   "evidence_level": "use_site_majority",
   "name_note": "0x0056ffa8 .rdata float = 0.44 (0x3ee147ae); const-fold restore source constant for CCBStage::TryRelease.",
   "source": "[constfold-b2] PE .rdata direct read; A-level objdump at 0x0050a1b0 (mov ecx,[0x56ffa8]); ev_0644."

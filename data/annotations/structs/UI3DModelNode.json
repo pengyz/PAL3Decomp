@@ -11,9 +11,10 @@
   },
   "0x60": {
    "name": "m_fRotationAccum",
-   "type": "int",
-   "source": "binary: ctor sets to 0; *(this+24)",
-   "evidence_level": "unverified"
+   "type": "float",
+   "source": "binary: 0x004b7b60 fld [esp+4]/fadd [ecx+0x60]/fst [ecx+0x60] then fstp [ecx+0x60]; AddRotationAngle accumulates fAngle into float member",
+   "evidence_level": "A",
+   "name_note": "A 级本体证据（ev_0411/0412）：AddRotationAngle 对 ecx+0x60 执行 x87 float 累加；当前 m_fRotationAccum 注 int 为独立字段类型校正，不是归属推断。"
   },
   "0x64": {
    "name": "m_renderEffectHandle",

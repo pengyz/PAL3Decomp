@@ -87,6 +87,14 @@
    "evidence_level": "A",
    "source": "binary:disasm 0x0051ac02 mov [esi+0x7c],edi; 0x0051ac?? cmp/read循环索引",
    "name_note": "0x0051ac02 在当前页切换循环末尾写 edi（循环下标），同函数内 0x0051abf8 以 edi*4 索引 m_CurCtrl 指针数组；类型 int，仅替换尾部填充，语义名 CurCtrlIndex。"
+  },
+  "0xb0": {
+   "name": "m_bMainStateFlag",
+   "type": "bool",
+   "offset": 176,
+   "evidence_level": "A",
+   "source": "binary: CCBUI::GetMainStateFlag 0x00518b20 returns *(bool *)(m_pMain+0xB0); m_pMain->m_nCurCtrlIndex is at 0x7C, +52 = 0xB0",
+   "name_note": "CCBUI::GetMainStateFlag 0x00518b20 读取 CCBControlWindow+0xB0 的 bool 并返回；0xB0 原为 known_members 未标注空隙（0x80..0xC3），语义名按唯一访问函数推导。"
   }
  },
  "methods": {

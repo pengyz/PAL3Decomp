@@ -51,14 +51,16 @@ def test_safe_unique_method_gets_helper():
     assert out == 'x = _PmfToInt(&CCBStage::ProcUseRecoverItem);'
 
 
-@pytest.mark.parametrize(('target', 'helper'), [
-    ('CCBStage::ClearRoleState', 'ZeroRecord48'),
-    ('RenderTarget::Init', 'ClearThenInitSentinelRecord12'),
-    ('exception::exception', 'InitSentinelRecord12'),
+@pytest.mark.parametrize('target', [
+    'CCBStage::ClearRoleState',
+    'RenderTarget::Init',
+    'exception::exception',
 ])
-def test_migrated_unsupported_targets_map_to_free_helpers(target, helper):
+def test_misattributed_old_targets_fail_closed(target):
     line = 'x = (int)%s;' % target
-    assert _line(line) == 'x = (int)&%s;' % helper
+    out = _line(line)
+    assert '_PmfToInt' not in out
+    assert out == 'x = (int)(%s);' % target
 
 
 @pytest.mark.parametrize('target', [
@@ -137,7 +139,7 @@ def test_line_cast_idempotent():
     line = 'x = _PmfToInt(&CCBStage::ProcUseRecoverItem);'
     assert _line(line) == line
     line2 = 'x = (int)(CCBStage::ClearRoleState);'
-    assert _line(line2) == 'x = (int)&ZeroRecord48;'
+    assert _line(line2) == 'x = (int)(CCBStage::ClearRoleState);'
     assert _line('x = (int)(Unknown::Method);') == 'x = (int)(Unknown::Method);'
     assert _line('x = (int)&ZeroRecord48;') == 'x = (int)&ZeroRecord48;'
     assert _line('x = _PmfToInt(&CEffSParticle::Attach);') == \

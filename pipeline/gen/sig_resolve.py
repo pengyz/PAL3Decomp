@@ -43,6 +43,10 @@ def _resolve_offset(type_name, offset, prefix):
         elif prefix == 'flt' and 'float' not in mt:
             pass
         else:
+            # An exact offset naming an array member must address its first
+            # element; a bare array name is not an assignable C++ lvalue.
+            if re.match(r'^.+\[\d+\]$', mtype.strip()):
+                return ('.%s[0]' % mname) if mname else None
             return ('.%s' % mname) if mname else None    # 匿名聚合无路径分量（内层名另行提升）
     for moff, (mname, mtype) in sorted(members.items(), reverse=True):
         if not mname and not _anon_aggregate(mtype):

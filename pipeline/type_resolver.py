@@ -344,10 +344,15 @@ def _base_token(t):
     s = s.rstrip('*').rstrip('&').strip()
     while s.endswith('const'):
         s = s[:-5].rstrip().rstrip('*').strip()
-    for p in ('const ', 'unsigned ', 'signed ', 'struct ', 'class ',
-              'union ', 'enum ', 'typename '):
-        while s.startswith(p):
-            s = s[len(p):].strip()
+    prefixes = ('const ', 'volatile ', 'unsigned ', 'signed ', 'struct ', 'class ',
+                'union ', 'enum ', 'typename ')
+    changed = True
+    while changed:
+        changed = False
+        for p in prefixes:
+            if s.startswith(p):
+                s = s[len(p):].strip()
+                changed = True
     return s.strip()
 
 

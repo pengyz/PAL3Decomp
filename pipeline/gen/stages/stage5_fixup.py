@@ -1851,40 +1851,6 @@ _PMF_LOBYTE_LHS_RE = re.compile(r'LOBYTE\(\s*([A-Za-z_]\w*)\s*\)\s*=')
 # 本表只放本次审计已确认的“不安全”目标；其余目标由 annotation 元数据
 # 判定：唯一同名方法、非 ctor/dtor、非虚（不在 vtable）、bases<=1。
 # ------------------------------------------------------------
-_PMF_UNSAFE_TARGETS = frozenset({
-    'CCBStage::ClearRoleState',        # 0x5220e0 实为 48B 记录清零回调，归属不成立
-    'RenderTarget::Init',              # 0x486ce0 实为 12B 记录初始化器，归属存疑
-    'exception::exception',            # 0x408930 是 12B 初始化器，非 C++ ctor
-    'CEffSParticle::Attach',           # MI：不进入通用白名单；仅按下方站点低4B契约
-    'CEffShock::UpdateSegment',        # MI：同上
-})
-
-# 归属不成立的旧类方法已迁移到 functions.json（2026-12-20 阶段B）：
-# 0x5220e0=ZeroRecord48, 0x408930=InitSentinelRecord12,
-# 0x486ce0=ClearThenInitSentinelRecord12。旧 decomp/缓存仍可能给出旧限定名，
-# 逐符号映射到新 free helper 地址；不输出旧的 Class::Method。
-_PMF_FREE_HELPER_TARGETS = {
-    'CCBStage::ClearRoleState': 'ZeroRecord48',
-    'exception::exception': 'InitSentinelRecord12',
-    'RenderTarget::Init': 'ClearThenInitSentinelRecord12',
-}
-
-# MI 调用点只取 PMF 的前 4 字节（已验证为代码 VA，无第二调整量）：
-# 0x4d53e0 / 0x4d4570。名称/签名未由 PDB 证实，仅走 low4 地址契约，
-# 不进入通用 _pmf_target_safe 白名单。
-_PMF_MI_LOW4_TARGETS = frozenset({
-    'CEffSParticle::Attach',
-    'CEffShock::UpdateSegment',
-    # Effect task callbacks: original code passes the low 4-byte PMF code
-    # address explicitly as the 32-bit callback argument (objdump
-    # 0x4ca3ba `mov eax,0x4ca450` then `push eax`), so _PmfToInt(&...) is the
-    # byte-faithful reproduction for these MI classes too.
-    'CEffGrid::ProcCommonTask',
-    'CEffQuad::ProcessDestroyPass',
-    'CEffQuake::ProcCommonTask',
-    'CEffgbParticle::ProcCommonTask',
-})
-
 # BB: 唯一确定的重名目标，必须由逐站点表解析（不能全局猜重载）。
 _PASS_CMD_QUALIFIED = 'CCBSystem::PassCmdToThread'
 _PASS_CMD_SIGNATURES = {
@@ -2018,8 +1984,6 @@ def _pmf_target_safe(qualified):
     """True => 该 Class::Method 可作为普通唯一非虚 PMF 输出 _PmfToInt。"""
     if not qualified:
         return False
-    if qualified in _PMF_UNSAFE_TARGETS:
-        return False
     if qualified == _PASS_CMD_QUALIFIED:
         return True  # 重载由 _fix_581 的逐站点表解析，不在这里猜
     cls, sep, meth = qualified.partition('::')
@@ -2030,8 +1994,6 @@ def _pmf_target_safe(qualified):
         return False
     info = catalog.get(cls)
     if not info:
-        return False
-    if len(info.get('bases') or []) > 1:
         return False
     if meth == cls or meth == '~' + cls:
         return False
@@ -2215,13 +2177,6 @@ def _fix_line_pmf_int_cast_core(line, vt, ctx, pmf_vars=None, int_vars=None):
                            r'([A-Za-z_]\w*::(?:operator\s*[-+*/%=!<>&|^~]+|~?\w+))(?!\w)\s*\)(?!\s*\()')
     def _rx_sub(m):
         q = m.group(3)
-        helper = _PMF_FREE_HELPER_TARGETS.get(q)
-        if helper:
-            # free helper：普通函数指针可直接取地址（MSVC6 允许 (int)&free）。
-            return '(%s)&%s' % (m.group(1), helper)
-        if q in _PMF_MI_LOW4_TARGETS:
-            # MI/任务回调用点只取低 4 字节代码地址；仅逐目标契约。
-            return '_PmfToInt(&%s)' % q
         if _pmf_target_safe(q):
             return '_PmfToInt(&%s)' % q
         # fail-closed: 非安全/未知目标不转 _PmfToInt；额外圆括号同时挡住
@@ -2231,11 +2186,6 @@ def _fix_line_pmf_int_cast_core(line, vt, ctx, pmf_vars=None, int_vars=None):
         # `(unsigned int)(CEffGrid::ProcCommonTask)` 是 Hex-Rays 常见形；
         # 目标同样必须逐目标验证（helper/low4/safe），否则原样 fail-closed。
         q = m.group(3)
-        helper = _PMF_FREE_HELPER_TARGETS.get(q)
-        if helper:
-            return '(%s)&%s' % (m.group(1), helper)
-        if q in _PMF_MI_LOW4_TARGETS:
-            return '_PmfToInt(&%s)' % q
         if _pmf_target_safe(q):
             return '_PmfToInt(&%s)' % q
         return m.group(0)
@@ -3273,310 +3223,6 @@ def _fix_line_dword_signed_compare(line):
     def _repl(m):
         return '(int)(*(_DWORD *)(%s)) %s0' % (m.group(1), m.group(2))
     return _DWORD_SIGNED_CMP_RE.sub(_repl, line)
-
-_UNSIGNED_TRUTHY_BY_METHOD = {
-    ('Actor', 'StoreParam'): (
-        ('if ( nVal2 )', 'if ( (unsigned int)nVal2 > 0 )'),
-    ),
-    ('Actor', 'SetVideoRegions'): (
-        ('for ( i = (unsigned long)(nVal); i; --i )',
-         'for ( i = (unsigned long)(nVal); i > 0; --i )'),
-    ),
-    ('Actor', 'CopyIfValid'): (
-        ('if ( pszBuf2 )', 'if ( (unsigned int)pszBuf2 > 0 )'),
-    ),
-    ('gbBinkVideo', 'AudioFadeOut'): (
-        ('if ( this->m_Cpk.m_dwAllocGranularity )',
-         'if ( (unsigned int)this->m_Cpk.m_dwAllocGranularity > 0 )'),
-    ),
-}
-
-
-def _fix_unsigned_truthiness(code, ctx):
-    """Restore unsigned truthiness tests whose machine code uses jbe.
-
-    Verified against the original functions (all use `test reg,reg; jbe`):
-    Actor::StoreParam 0x00537510, Actor::SetVideoRegions 0x0053af70,
-    Actor::CopyIfValid 0x0053afe0, gbBinkVideo::AudioFadeOut 0x0053ea60,
-    CCBSystem::HandleMagicCommand 0x004f70a0. MSVC emits jbe for an unsigned
-    value compared with <= 0 / > 0, but je for plain truthiness. These are
-    function-scoped edits: the same patterns occur in unrelated functions.
-    """
-    if ctx is None or getattr(ctx, 'is_free_function', False):
-        return code
-    key = (getattr(ctx, 'cls_name', '') or '', getattr(ctx, 'method_name', '') or '')
-    for old, new in _UNSIGNED_TRUTHY_BY_METHOD.get(key, ()):
-        code = code.replace(old, new, 1)
-    if key == ('CCBSystem', 'HandleMagicCommand'):
-        code = re.sub(
-            r'if \( !(HIBYTE|BYTE1|BYTE2)\(([^()]+)\) \)',
-            r'if ( (unsigned char)\1(\2) <= 0 )', code)
-        code = re.sub(
-            r'if \( !\(_BYTE\)([A-Za-z_]\w*) \)',
-            r'if ( (unsigned char)((_BYTE)\1) <= 0 )', code)
-    return code
-
-
-
-_CONST_FOLDED_GLOBALS_BY_METHOD = {
-    ('CCBAI', 'Reset'): (
-        ('dword_17A89D8 = 573;', 'dword_17A89D8 = dword_56FBA0 + 0x52;'),
-        ('dword_17A89DC = 573;', 'dword_17A89DC = dword_56FBA4 + 0x52;'),
-        ('dword_17A89E0 = 573;', 'dword_17A89E0 = dword_56FBA8 + 0x52;'),
-        ('dword_17A89E4 = 573;', 'dword_17A89E4 = dword_56FBAC + 0x52;'),
-    ),
-    ('CCBAI', 'DestroyValueAutomation'): (
-        ('g_RoleSystemCombat.m_partyActor.m_nAnimFrame = 519;', '*(int *)&g_RoleSystemCombat.m_partyActor.m_nAnimFrame = dword_56FBC8 + 0x1C;'),
-        ('dword_17A8E88 = 519;', 'dword_17A8E88 = dword_56FBCC + 0x1C;'),
-        ('dword_17A8E8C = 519;', 'dword_17A8E8C = dword_56FBD0 + 0x1C;'),
-        ('g_RoleSystemCombat.m_partyActor.m_pParticleData = ((void *)519);', 'g_RoleSystemCombat.m_partyActor.m_pParticleData = ((void *)(dword_56FBD4 + 0x1C));'),
-    ),
-    ('CCBSystem', 'InitCmdTable1'): (
-        ('dword_17A8EA4 = 545;', 'dword_17A8EA4 = dword_56FBC8 + 0x36;'),
-        ('result = 545;', 'result = dword_56FBD4 + 0x36;'),
-        ('g_RoleSystemCombat.m_partyActor.m_fAnimDelta = 545;', '*(int *)&g_RoleSystemCombat.m_partyActor.m_fAnimDelta = dword_56FBCC + 0x36;'),
-        ('g_RoleSystemCombat.m_partyActor.m_dwMatMsg[0] = 545;', 'g_RoleSystemCombat.m_partyActor.m_dwMatMsg[0] = dword_56FBD0 + 0x36;'),
-        ('dword_17A8EB0 = 545;', 'dword_17A8EB0 = dword_56FBD4 + 0x36;'),
-    ),
-    ('CCBSystem', 'InitCmdTable2'): (
-        ('dword_17A8EB4 = 121;', 'dword_17A8EB4 = dword_56FBB8 + 0x79;'),
-        ('result = 709;', 'result = dword_56FBC4 + 0x6D;'),
-        ('dword_17A8EB8 = 316;', 'dword_17A8EB8 = dword_56FBBC + 0x6D;'),
-        ('dword_17A8EBC = 512;', 'dword_17A8EBC = dword_56FBC0 + 0x6D;'),
-        ('dword_17A8EC0 = 709;', 'dword_17A8EC0 = dword_56FBC4 + 0x6D;'),
-    ),
-    ('CCBSystem', 'InitCmdTable3'): (
-        ('dword_17A8EC4 = 573;', 'dword_17A8EC4 = dword_56FBC8 + 0x52;'),
-        ('result = 573;', 'result = dword_56FBD4 + 0x52;'),
-        ('dword_17A8EC8 = 573;', 'dword_17A8EC8 = dword_56FBCC + 0x52;'),
-        ('dword_17A8ECC = 573;', 'dword_17A8ECC = dword_56FBD0 + 0x52;'),
-        ('dword_17A8ED0 = 573;', 'dword_17A8ED0 = dword_56FBD4 + 0x52;'),
-    ),
-    ('CCBStage', 'Proceed'): (
-        ('g_StageRoleData.m_nLoadLinkerParams[0] = 519;', 'g_StageRoleData.m_nLoadLinkerParams[0] = dword_56FF98 + 0x1C;'),
-        ('g_StageRoleData.m_nLoadLinkerParams[1] = 519;', 'g_StageRoleData.m_nLoadLinkerParams[1] = dword_56FF9C + 0x1C;'),
-        ('g_StageRoleData.m_nLoadLinkerParams[2] = 519;', 'g_StageRoleData.m_nLoadLinkerParams[2] = dword_56FFA0 + 0x1C;'),
-        ('g_StageRoleData.m_nLoadLinkerParams[3] = 519;', 'g_StageRoleData.m_nLoadLinkerParams[3] = dword_56FFA4 + 0x1C;'),
-    ),
-    ('PalScriptFadeOutTimer', 'UpdateFadeOut'): (
-        ('  double v2; // st7', '  float v2; // st7'),
-        ('  if ( v2 >= 5.0 )', '  if ( v2 >= 5.0f )'),
-        ('  fAlpha = 1.0f - (1.0f - cos(this->m_fElapsed * 0.2f * 3.1415927410125732f)) * 0.5f;',
-         '  fAlpha = 1.0f - (float)((1.0 - cos((float)(this->m_fElapsed * 0.2f) * g_fPi)) * 0.5);'),
-    ),
-    ('', 'RandLerpF'): (
-        ('0.000099999997', 'g_fRandLerpScale'),
-    ),
-    ('', 'compiler_init_004DB2C0'): (
-        ('g_RoleSystemCombat.m_partyActor.m_fBlendWeight = 119;', '*(int *)&g_RoleSystemCombat.m_partyActor.m_fBlendWeight = dword_56FBB8 + 0x77;'),
-        ('g_RoleSystemCombat.m_partyActor.m_obbox = 314;', 'g_RoleSystemCombat.m_partyActor.m_obbox = dword_56FBBC + 0x6B;'),
-        ('dword_17A8E7C = 510;', 'dword_17A8E7C = dword_56FBC0 + 0x6B;'),
-        ('g_RoleSystemCombat.m_partyActor.m_pSelfAtt = ((void *)707);', 'g_RoleSystemCombat.m_partyActor.m_pSelfAtt = ((void *)(dword_56FBC4 + 0x6B));'),
-    ),
-    ('', 'compiler_init_004DB360'): (
-        ('dword_17A8E94 = 128;', 'dword_17A8E94 = dword_56FBB8 + 0x80;'),
-        ('dword_17A8E98 = 323;', 'dword_17A8E98 = dword_56FBBC + 0x74;'),
-        ('dword_17A8E9C = 519;', 'dword_17A8E9C = dword_56FBC0 + 0x74;'),
-        ('dword_17A8EA0 = 716;', 'dword_17A8EA0 = dword_56FBC4 + 0x74;'),
-    ),
-    ('', 'compiler_init_00509190'): (
-        ('g_StageRoleData.m_nSetVisibleParams[0] = 545;', 'g_StageRoleData.m_nSetVisibleParams[0] = dword_56FF98 + 0x36;'),
-        ('g_StageRoleData.m_nSetVisibleParams[1] = 545;', 'g_StageRoleData.m_nSetVisibleParams[1] = dword_56FF9C + 0x36;'),
-        ('g_StageRoleData.m_nSetVisibleParams[2] = 545;', 'g_StageRoleData.m_nSetVisibleParams[2] = dword_56FFA0 + 0x36;'),
-        ('g_StageRoleData.m_nSetVisibleParams[3] = 545;', 'g_StageRoleData.m_nSetVisibleParams[3] = dword_56FFA4 + 0x36;'),
-    ),
-    ('', 'compiler_init_00509230'): (
-        ('g_StageRoleData.m_nOnChangeActionParams[4] = 573;', 'g_StageRoleData.m_nOnChangeActionParams[4] = dword_56FF98 + 0x52;'),
-        ('g_StageRoleData.m_nOnChangeActionParams[5] = 573;', 'g_StageRoleData.m_nOnChangeActionParams[5] = dword_56FF9C + 0x52;'),
-        ('g_StageRoleData.m_nOnChangeActionParams[6] = 573;', 'g_StageRoleData.m_nOnChangeActionParams[6] = dword_56FFA0 + 0x52;'),
-        ('g_StageRoleData.m_nOnChangeActionParams[7] = 573;', 'g_StageRoleData.m_nOnChangeActionParams[7] = dword_56FFA4 + 0x52;'),
-    ),
-    ('', 'compiler_init_005090A0'): (
-        ('*((_DWORD *)&g_StageRoleData.m_nEffParamBase4 + 2) = 119;', '*((_DWORD *)&g_StageRoleData.m_nEffParamBase4 + 2) = dword_56FF88 + 0x77;'),
-        ('*((_DWORD *)&g_StageRoleData.m_nEffParamBase4 + 3) = 314;', '*((_DWORD *)&g_StageRoleData.m_nEffParamBase4 + 3) = dword_56FF8C + 0x6B;'),
-        ('*((_DWORD *)&g_StageRoleData.m_nEffParamBase4 + 4) = 510;', '*((_DWORD *)&g_StageRoleData.m_nEffParamBase4 + 4) = dword_56FF90 + 0x6B;'),
-        ('*((_DWORD *)&g_StageRoleData.m_nEffParamBase4 + 5) = 707;', '*((_DWORD *)&g_StageRoleData.m_nEffParamBase4 + 5) = dword_56FF94 + 0x6B;'),
-    ),
-    ('', 'compiler_init_00509140'): (
-        ('g_StageRoleData.m_nSetAliveParams[0] = 128;', 'g_StageRoleData.m_nSetAliveParams[0] = dword_56FF88 + 0x80;'),
-        ('g_StageRoleData.m_nSetAliveParams[1] = 323;', 'g_StageRoleData.m_nSetAliveParams[1] = dword_56FF8C + 0x74;'),
-        ('g_StageRoleData.m_nSetAliveParams[2] = 519;', 'g_StageRoleData.m_nSetAliveParams[2] = dword_56FF90 + 0x74;'),
-        ('g_StageRoleData.m_nSetAliveParams[3] = 716;', 'g_StageRoleData.m_nSetAliveParams[3] = dword_56FF94 + 0x74;'),
-    ),
-    ('', 'compiler_init_005091E0'): (
-        ('g_StageRoleData.m_nOnChangeActionParams[0] = 121;', 'g_StageRoleData.m_nOnChangeActionParams[0] = dword_56FF88 + 0x79;'),
-        ('g_StageRoleData.m_nOnChangeActionParams[1] = 316;', 'g_StageRoleData.m_nOnChangeActionParams[1] = dword_56FF8C + 0x6D;'),
-        ('g_StageRoleData.m_nOnChangeActionParams[2] = 512;', 'g_StageRoleData.m_nOnChangeActionParams[2] = dword_56FF90 + 0x6D;'),
-        ('g_StageRoleData.m_nOnChangeActionParams[3] = 709;', 'g_StageRoleData.m_nOnChangeActionParams[3] = dword_56FF94 + 0x6D;'),
-    ),
-    ('CCBSystem', 'DestroyObj'): (
-        ('result = 1094713344;', 'result = LODWORD(flt_57007C);'),
-        ('g_nCBCamState[0] = 1094713344;', 'g_nCBCamState[0] = result;'),
-    ),
-    ('CCBStage', 'TryRelease'): (
-        ('this->CCBStage::ClearAniMsg(1, 0.44);', 'this->CCBStage::ClearAniMsg(1, flt_56FFA8);'),
-    ),
-    ('CCBLineupWindow', 'Initialize'): (
-        ('  *(float *)&g_TempBuffer1024[904] = 12.0f + 12.0f;', '  *(float *)&g_TempBuffer1024[904] = g_fLineupGridUnit + g_fLineupGridUnit;'),
-    ),
-    ('', 'compiler_init_00509080'): (
-        ('  g_StageRoleData.m_nEffParamBase0 = 12.0 + 12.0;', '  *(float *)&g_StageRoleData.m_nEffParamBase0 = g_fEffectLinkerScale + g_fEffectLinkerScale;'),
-    ),
-}
-
-
-def _fix_const_folded_globals(code, ctx):
-    """Restore runtime const-global reads folded to immediate values by IDA.
-
-    The original functions read `dword_56FBxx/56FFxx` and add a small immediate.
-    IDA's decompiler folded these .rdata constants (even after the annotation
-    type was changed to non-const); the original bytes remain load+add+store.
-    Scope is per-function and ordered by the generated assignments (verified
-    against original objdump at the VAs listed in the table source).
-    """
-    if ctx is None:
-        return code
-    key = (getattr(ctx, 'cls_name', '') or '', getattr(ctx, 'method_name', '') or '')
-    for old, new in _CONST_FOLDED_GLOBALS_BY_METHOD.get(key, ()):
-        code = code.replace(old, new, 1)
-    return code
-
-
-_NEAR_MATCH_CONDITIONS_BY_METHOD = {
-    ('PalScript', 'Op_GetHS_Period_type'): (
-        ('= v3 != 0;', '= (unsigned int)v3 > 0;'),
-    ),
-    ('UIParticle', 'CountActiveParticles'): (
-        (
-            'while ( v2 < *(_DWORD *)&this[3]._texName[68] );',
-            'while ( v2 < *(int *)&this[3]._texName[68] );',
-        ),
-    ),
-    ('PalScript', 'Op_RolePathOut'): (
-        (
-            'SceneObject->m_partyActor.m_nState >= *(_DWORD *)UISceneUpdate()->m_aSceneRuntimeState',
-            'SceneObject->m_partyActor.m_nState >= (int)*(_DWORD *)UISceneUpdate()->m_aSceneRuntimeState',
-        ),
-    ),
-    ('PAL3', 'InvalidateSnapH'): (
-        (
-            'this->m_snaph = NAN;',
-            '*(unsigned int *)&this->m_snaph = 0xffffffffu;',
-        ),
-    ),
-    ('CEffect', 'Init'): (
-        (
-            'for ( i = 0; i < 2048; ++i )\n    *m_nQ2PIndex++ = i;',
-            'for ( i = 0; i < 2048; ++i )\n    m_nQ2PIndex[i] = i;',
-        ),
-    ),
-    ('CCBUICtrl', 'ShowEffect'): (
-        (
-            '  a2[1] = nY;\n  a2[2] = nHeight;\n  a2[0] = nWidth;',
-            '  a2[1] = nY;\n  a2[0] = nWidth;\n  a2[2] = nHeight;',
-        ),
-    ),
-}
-
-
-_BOOL_RETURN_FORMS_BY_METHOD = {
-    ('PAL_GDB', 'IsItemEquipment'): (
-        ('  return *(_BYTE *)((((PAL_GDB *)&g_pGDB))->PAL_GDB::GDB_GetRoleNum(nItemId) + 4) == 2;',
-         '  if (*(_BYTE *)((((PAL_GDB *)&g_pGDB))->PAL_GDB::GDB_GetRoleNum(nItemId) + 4) == 2)\n    return 1;\n  return 0;'),
-    ),
-    ('PAL_GDB', 'IsRoleAlive'): (
-        ('  return *(_WORD *)((((PAL_GDB *)&g_pGDB))->PAL_GDB::GDB_GetRoleNum(nRoleId) + 592) > 0;',
-         '  if (*(short *)((((PAL_GDB *)&g_pGDB))->PAL_GDB::GDB_GetRoleNum(nRoleId) + 592) > 0)\n    return 1;\n  return 0;'),
-    ),
-    ('PAL_GDB', 'IsRoleDead'): (
-        ('  return *(short *)((((PAL_GDB *)&g_pGDB))->PAL_GDB::GDB_GetRoleNum(nRoleId) + 592) < 0;',
-         '  if (*(short *)((((PAL_GDB *)&g_pGDB))->PAL_GDB::GDB_GetRoleNum(nRoleId) + 592) < 0)\n    return 1;\n  return 0;'),
-    ),
-    ('PAL_GDB', 'IsRoleAlive2'): (
-        ('  if (!RoleNum || *(_BYTE *)(RoleNum + 577) > 2u) return 1;\n  return 0;',
-         '  if (!RoleNum) return 1;\n  if (*(_BYTE *)(RoleNum + 577) > 2u) return 1;\n  return 0;'),
-    ),
-    ('PAL_GDB', 'IsItemConsumed'): (
-        ('  return *(short *)((((PAL_GDB *)&g_pGDB))->PAL_GDB::GDB_GetItemNum(nItemId) + 606) < 0;',
-         '  if (*(short *)((((PAL_GDB *)&g_pGDB))->PAL_GDB::GDB_GetItemNum(nItemId) + 606) < 0)\n    return 1;\n  return 0;'),
-    ),
-    ('PAL_GDB', 'GetSkillLevel'): (
-        ('    if ( v3 <= 1u )\n      return *(_WORD *)(SkillNum + 644) > 0;\n    if ( v3 == 2 )\n      return 1;',
-         '    if ( v3 > 1u )\n    {\n      if ( v3 == 2 )\n        return 1;\n    }\n    else\n    {\n      if ( *(short *)(SkillNum + 644) > 0 )\n        return 1;\n      return 0;\n    }'),
-    ),
-    ('PAL_GDB', 'GetSkillType'): (
-        ('    if ( v3 <= 1u )\n      return *(_WORD *)(SkillNum + 648) > 0;\n    if ( v3 == 2 )\n      return 1;',
-         '    if ( v3 > 1u )\n    {\n      if ( v3 == 2 )\n        return 1;\n    }\n    else\n    {\n      if ( *(short *)(SkillNum + 648) > 0 )\n        return 1;\n      return 0;\n    }'),
-    ),
-    ('PAL_GDB', 'IsSkillEmpty'): (
-        ('  if (!SkillNum || *(_BYTE *)(SkillNum + 612) == 2) return 1;\n  return 0;',
-         '  if (!SkillNum) return 1;\n  if (*(_BYTE *)(SkillNum + 612) == 2) return 1;\n  return 0;'),
-    ),
-    ('PAL_GDB', 'GetItemID'): (
-        ('  if ( index > 0x1F4 )\n    return 0;',
-         '  if ( (int)index < 0 || (int)index > 0x1F4 )\n    return 0;'),
-    ),
-    ('CEffectSystem', 'SetVisible'): (
-        ('  double v2; // st7\n  char v4; // c0\n\n  v2 = effect + *(float *)_this;\n  *(float *)_this = v2;\n  if ( !v4 )\n  {\n    ++LODWORD(_this->m_DefaultUVSet[2].su);\n    *(float *)_this = v2 - 0.019999999552965164f;\n  }',
-         '  float v2; // st7\n\n  v2 = effect + *(float *)_this;\n  *(float *)_this = v2;\n  if ( v2 >= 0.02f )\n  {\n    ++LODWORD(_this->m_DefaultUVSet[2].su);\n    *(float *)_this = v2 - 0.02f;\n  }'),
-    ),
-    ('UI3DModelNode', 'AddRotationAngle'): (
-        ('  double v2; // st7\n  unsigned char v4; // c0\n  unsigned char v5; // c3\n\n  v2 = fAngle + *(float *)&this->m_fRotationAccum;\n  *(float *)&this->m_fRotationAccum = v2;\n  if ( !(v4 | v5) )\n  {\n    ++this->m_nTransformRingIndex;\n    *(float *)&this->m_fRotationAccum = v2 - 0.10000000149011612f;\n  }',
-         '  float v2; // st7\n\n  v2 = fAngle + *(float *)&this->m_fRotationAccum;\n  *(float *)&this->m_fRotationAccum = v2;\n  if ( v2 > 0.1f )\n  {\n    ++this->m_nTransformRingIndex;\n    *(float *)&this->m_fRotationAccum = v2 - 0.1f;\n  }'),
-    ),
-    ('CCBUI', 'GetMainStateFlag'): (
-        ('  return *((_BYTE *)&this->m_pMain->m_nCurCtrlIndex + 52);',
-         '  return *((bool *)&this->m_pMain->m_nCurCtrlIndex + 52);'),
-    ),
-    ('CCBStage', 'LoadAction'): (
-        ('  return (((gbRay *)&nActIndex))->gbRay::IsColOBB(*WorldPos) == 1;',
-         '  if ((((gbRay *)&nActIndex))->gbRay::IsColOBB(*WorldPos) == 1)\n    return 1;\n  return 0;'),
-    ),
-    ('CCBStage', 'ProcessAction'): (
-        ('  return pData == (HWND)g_hCBStageCamDlg;',
-         '  if (pData == (HWND)g_hCBStageCamDlg)\n    return 1;\n  return 0;'),
-    ),
-    ('CCBAI', 'DestroyValueAutomation'): (
-        ('  result = 519;', '  result = dword_56FBD4 + 0x1C;'),
-    ),
-}
-
-
-def _fix_bool_return_forms(code, ctx):
-    """Restore source forms needed for original bool/int/FP return machine code."""
-    if ctx is None:
-        return code
-    key = (getattr(ctx, 'cls_name', '') or '', getattr(ctx, 'method_name', '') or '')
-    for old, new in _BOOL_RETURN_FORMS_BY_METHOD.get(key, ()):
-        code = code.replace(old, new, 1)
-    return code
-
-
-def _fix_near_match_conditions(code, ctx):
-    """Restore comparison forms whose original machine code is signed/unsigned specific.
-
-    Verified against the original functions:
-    - PalScript::Op_GetHS_Period_type 0x00436bd0: original uses seta
-      (unsigned > 0), decompiled as `!= 0` (setne).
-    - UIParticle::CountActiveParticles 0x00529400: original loop compares
-      with signed jl, decompiled with `_DWORD*` causing unsigned jb.
-    - PalScript::Op_RolePathOut 0x00434d90: original signed jl on
-      `m_nState >= runtimeState`; generated unsigned jb because runtimeState
-      is `_DWORD*` (cast to `int`).
-    - PAL3::InvalidateSnapH 0x004bded0: original stores immediate 0xffffffff
-      (NaN bit pattern); generated `NAN` loads `_nan_bytes` (0x7fc00000).
-
-    The five `PalScript::Op_Role*` alias tests (this vs result) could not be
-    reproduced by source-level condition/alias rewrites in VC6 and are not
-    changed here. Edits are strictly scoped by (cls_name, method_name).
-    """
-    if ctx is None or getattr(ctx, 'is_free_function', False):
-        return code
-    key = (getattr(ctx, 'cls_name', '') or '', getattr(ctx, 'method_name', '') or '')
-    for old, new in _NEAR_MATCH_CONDITIONS_BY_METHOD.get(key, ()):
-        code = code.replace(old, new, 1)
-    return code
-
 
 def _fix_ulong_uint_cast(code):
     """Add explicit casts for unsigned long* → unsigned int* conversions.
@@ -4681,10 +4327,6 @@ def _run_inner(code, ctx):
         _flush_fixup_hits()
     except Exception:
         pass
-    code = _fix_unsigned_truthiness(code, ctx)
-    code = _fix_const_folded_globals(code, ctx)
-    code = _fix_near_match_conditions(code, ctx)
-    code = _fix_bool_return_forms(code, ctx)
     return code
 
 
@@ -7178,6 +6820,17 @@ def fix_gbcolorquad_member_arg_cast(code):
                         '(gbColorQuad *)&this->m_btnPar[0].m_color')
 
 
+def _fix_et_assign(code):
+    """Drop assignments to read-only `_ETn` pseudo-registers.
+
+    `_ETn` are `#define _ETn 0` placeholders (include/pal3/ida_defs.h).
+    Volatile global annotations can make Hex-Rays render an x87 load as
+    `_ET1 = g_fPi;`; the actual instruction is already in the following
+    inline-asm block, so this pseudo-assignment is dead and invalid C++.
+    """
+    return re.sub(r'^[ \t]*_ET\d+\s*=\s*[^;\n]+;[ \t]*(?://[^\n]*)?\n?', '', code, flags=re.M)
+
+
 def run(code, ctx):
     import os as _os429
     code = _run_inner(code, ctx)
@@ -7239,6 +6892,7 @@ def run(code, ctx):
     code = fix_pseudo_type_alias_casts(code)
     code = fix_bare_this_float_bitcast(code)
     code = fix_gbcolorquad_member_arg_cast(code)
+    code = _fix_et_assign(code)
     # [sret-thiscall] 必须在 639/641 之后再看最终形（&gbVec3D::operator- 由 639 补上，
     # 且 thiscall 标记可能到本阶段末尾才被剥离）。
     code = _fix_sret_this_pmf_calls(code)
