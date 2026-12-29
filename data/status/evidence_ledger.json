@@ -11591,5 +11591,28 @@
       "verdict": "resolved",
       "note": "ev_0647: worktree loop after cleanup (S2 249/249 errors0; match L1 1445 vs baseline 1492; 0 new; 47 lost are exactly removed-table functions; no hacks reintroduced); tests 117 passed/3 skipped"
     }
+  },
+  {
+    "id": "ev_0655",
+    "subject": "_PASS_CMD_* migration",
+    "claim": "CCBSystem::PassCmdToThread PMF overload call sites migrated from hardcoded per-function tables to caller annotation pmf_call_sites; 12 sites across CCBAI/CCBSystem/CCBRoleState derive target PMF types from sig_model; worktree codegen/loop S2 249/249 errors 0 L1 1445, generated source unchanged.",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py",
+      "data/annotations/structs/CCBAI.json",
+      "data/annotations/structs/CCBSystem.json",
+      "data/annotations/structs/CCBRoleState.json",
+      "data/annotations/annotation_schema.json",
+      "data/status/_disasm_cache.txt",
+      "docs/audit/2026-12-09-fixup-audit.md",
+      "pipeline/_logs/loop_codegen.log"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-29",
+    "resolved": {
+      "date": "2026-12-29",
+      "verdict": "resolved",
+      "note": "adversarial review passcmd-review PASS; caller-scoped safety hardened; 39 tests pass; loop --skip-ida-if-fresh S2 249/249 errors 0 L1 1445 (match known-red baseline 1492->1445); 12 sites verified vs old table."
+    }
   }
 ]

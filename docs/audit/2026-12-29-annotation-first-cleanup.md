@@ -78,6 +78,7 @@ PMF 安全判定统一走 annotation catalog：唯一同名方法、非 ctor/dto
   调用者方法 annotation `pmf_call_sites`（10 方法/12 站点）+ 目标 `sig_model` 派生 PMF 类型。
 - `_pmf_target_safe` 改为调用者作用域（只有当前 ctx 的 `pmf_call_sites` 命中才允许重载目标）；
   `_pmf_signature_from_entry` fail-closed；`check_annotations` 拒绝未知键/重复 `site_va`。
+- 主库权威 loop：apply 108.2s/export 501.9s/codegen 325.5s/probe 276.0s/codegen-post 8.5s/match 167.3s；S2 249/249、errors 0、match EXIT=0、L1 1445、matched 4406/4726；link 五桶全 0；生成源码与迁移前一致。
 - 验证：39 tests passed；`cli.py check` PASS；codegen 后 `pal3/src` 无 diff；skip-loop
   S2 249/249、errors 0、L1 1445（与上批一致，0 new），match 仅已知 1492→1445 红。
 - 对抗复核 `passcmd-review` 三轮：首轮 PASS + 3 项中风险；按风险硬化后第二轮发现 missing-`varargs` 键 fail-open；修正为 `varargs is not False` 并补测试，第三轮 PASS（缺 varargs/cc/params 均返回 None，合法 sig_model 正确）。已登记低风险遗留：`site_va/kind` 未被 codegen 消费、生产 `ctx.store` 与 `_fix_581` 全局 store 路径潜在不一致、`_fix_line_pmf_compare_bits` 依赖 ctx.store 的既有死路径。
