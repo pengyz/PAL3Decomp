@@ -951,10 +951,10 @@
   },
   "0x004db300": {
    "name": "AddValueItem",
-   "source": "| D 案契约正名 2026-10-06：二进制 jmp→retn=0 栈参契约（A 级）——原签名 bool __thiscall(int nData, unsigned 无据证伪",
+   "source": "| D 案契约正名 2026-10-06：二进制 jmp→retn=0 栈参契约（A 级）；objdump 0x004db300: 5B jmp 0x004db310（DestroyValueAutomation，返型 int，无 bool 化），故返型改 int，0 参 thiscall；原 bool 标注无依据",
    "evidence_level": "A",
    "sig_model": {
-    "return": "bool",
+    "return": "int",
     "cc": "thiscall",
     "params": [],
     "varargs": false,
@@ -963,10 +963,10 @@
   },
   "0x004db310": {
    "name": "DestroyValueAutomation",
-   "source": "pdb_ret",
-   "evidence_level": "unverified",
+   "source": "pdb_ret | objdump 0x004db310: ret 前 eax=[0x56FBD4]+0x1C (519)，无 setne/setcc bool-ization，返型 int",
+   "evidence_level": "A",
    "sig_model": {
-    "return": "bool",
+    "return": "int",
     "cc": "thiscall",
     "params": [],
     "varargs": false,

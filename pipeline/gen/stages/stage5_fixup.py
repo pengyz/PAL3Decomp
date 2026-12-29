@@ -3479,6 +3479,79 @@ _NEAR_MATCH_CONDITIONS_BY_METHOD = {
 }
 
 
+_BOOL_RETURN_FORMS_BY_METHOD = {
+    ('PAL_GDB', 'IsItemEquipment'): (
+        ('  return *(_BYTE *)((((PAL_GDB *)&g_pGDB))->PAL_GDB::GDB_GetRoleNum(nItemId) + 4) == 2;',
+         '  if (*(_BYTE *)((((PAL_GDB *)&g_pGDB))->PAL_GDB::GDB_GetRoleNum(nItemId) + 4) == 2)\n    return 1;\n  return 0;'),
+    ),
+    ('PAL_GDB', 'IsRoleAlive'): (
+        ('  return *(_WORD *)((((PAL_GDB *)&g_pGDB))->PAL_GDB::GDB_GetRoleNum(nRoleId) + 592) > 0;',
+         '  if (*(short *)((((PAL_GDB *)&g_pGDB))->PAL_GDB::GDB_GetRoleNum(nRoleId) + 592) > 0)\n    return 1;\n  return 0;'),
+    ),
+    ('PAL_GDB', 'IsRoleDead'): (
+        ('  return *(short *)((((PAL_GDB *)&g_pGDB))->PAL_GDB::GDB_GetRoleNum(nRoleId) + 592) < 0;',
+         '  if (*(short *)((((PAL_GDB *)&g_pGDB))->PAL_GDB::GDB_GetRoleNum(nRoleId) + 592) < 0)\n    return 1;\n  return 0;'),
+    ),
+    ('PAL_GDB', 'IsRoleAlive2'): (
+        ('  if (!RoleNum || *(_BYTE *)(RoleNum + 577) > 2u) return 1;\n  return 0;',
+         '  if (!RoleNum) return 1;\n  if (*(_BYTE *)(RoleNum + 577) > 2u) return 1;\n  return 0;'),
+    ),
+    ('PAL_GDB', 'IsItemConsumed'): (
+        ('  return *(short *)((((PAL_GDB *)&g_pGDB))->PAL_GDB::GDB_GetItemNum(nItemId) + 606) < 0;',
+         '  if (*(short *)((((PAL_GDB *)&g_pGDB))->PAL_GDB::GDB_GetItemNum(nItemId) + 606) < 0)\n    return 1;\n  return 0;'),
+    ),
+    ('PAL_GDB', 'GetSkillLevel'): (
+        ('    if ( v3 <= 1u )\n      return *(_WORD *)(SkillNum + 644) > 0;\n    if ( v3 == 2 )\n      return 1;',
+         '    if ( v3 > 1u )\n    {\n      if ( v3 == 2 )\n        return 1;\n    }\n    else\n    {\n      if ( *(short *)(SkillNum + 644) > 0 )\n        return 1;\n      return 0;\n    }'),
+    ),
+    ('PAL_GDB', 'GetSkillType'): (
+        ('    if ( v3 <= 1u )\n      return *(_WORD *)(SkillNum + 648) > 0;\n    if ( v3 == 2 )\n      return 1;',
+         '    if ( v3 > 1u )\n    {\n      if ( v3 == 2 )\n        return 1;\n    }\n    else\n    {\n      if ( *(short *)(SkillNum + 648) > 0 )\n        return 1;\n      return 0;\n    }'),
+    ),
+    ('PAL_GDB', 'IsSkillEmpty'): (
+        ('  if (!SkillNum || *(_BYTE *)(SkillNum + 612) == 2) return 1;\n  return 0;',
+         '  if (!SkillNum) return 1;\n  if (*(_BYTE *)(SkillNum + 612) == 2) return 1;\n  return 0;'),
+    ),
+    ('PAL_GDB', 'GetItemID'): (
+        ('  if ( index > 0x1F4 )\n    return 0;',
+         '  if ( (int)index < 0 || (int)index > 0x1F4 )\n    return 0;'),
+    ),
+    ('CEffectSystem', 'SetVisible'): (
+        ('  double v2; // st7\n  char v4; // c0\n\n  v2 = effect + *(float *)_this;\n  *(float *)_this = v2;\n  if ( !v4 )\n  {\n    ++LODWORD(_this->m_DefaultUVSet[2].su);\n    *(float *)_this = v2 - 0.019999999552965164f;\n  }',
+         '  float v2; // st7\n\n  v2 = effect + *(float *)_this;\n  *(float *)_this = v2;\n  if ( v2 >= 0.02f )\n  {\n    ++LODWORD(_this->m_DefaultUVSet[2].su);\n    *(float *)_this = v2 - 0.02f;\n  }'),
+    ),
+    ('UI3DModelNode', 'AddRotationAngle'): (
+        ('  double v2; // st7\n  unsigned char v4; // c0\n  unsigned char v5; // c3\n\n  v2 = fAngle + *(float *)&this->m_fRotationAccum;\n  *(float *)&this->m_fRotationAccum = v2;\n  if ( !(v4 | v5) )\n  {\n    ++this->m_nTransformRingIndex;\n    *(float *)&this->m_fRotationAccum = v2 - 0.10000000149011612f;\n  }',
+         '  float v2; // st7\n\n  v2 = fAngle + *(float *)&this->m_fRotationAccum;\n  *(float *)&this->m_fRotationAccum = v2;\n  if ( v2 > 0.1f )\n  {\n    ++this->m_nTransformRingIndex;\n    *(float *)&this->m_fRotationAccum = v2 - 0.1f;\n  }'),
+    ),
+    ('CCBUI', 'GetMainStateFlag'): (
+        ('  return *((_BYTE *)&this->m_pMain->m_nCurCtrlIndex + 52);',
+         '  return *((bool *)&this->m_pMain->m_nCurCtrlIndex + 52);'),
+    ),
+    ('CCBStage', 'LoadAction'): (
+        ('  return (((gbRay *)&nActIndex))->gbRay::IsColOBB(*WorldPos) == 1;',
+         '  if ((((gbRay *)&nActIndex))->gbRay::IsColOBB(*WorldPos) == 1)\n    return 1;\n  return 0;'),
+    ),
+    ('CCBStage', 'ProcessAction'): (
+        ('  return pData == (HWND)g_hCBStageCamDlg;',
+         '  if (pData == (HWND)g_hCBStageCamDlg)\n    return 1;\n  return 0;'),
+    ),
+    ('CCBAI', 'DestroyValueAutomation'): (
+        ('  result = 519;', '  result = dword_56FBD4 + 0x1C;'),
+    ),
+}
+
+
+def _fix_bool_return_forms(code, ctx):
+    """Restore source forms needed for original bool/int/FP return machine code."""
+    if ctx is None:
+        return code
+    key = (getattr(ctx, 'cls_name', '') or '', getattr(ctx, 'method_name', '') or '')
+    for old, new in _BOOL_RETURN_FORMS_BY_METHOD.get(key, ()):
+        code = code.replace(old, new, 1)
+    return code
+
+
 def _fix_near_match_conditions(code, ctx):
     """Restore comparison forms whose original machine code is signed/unsigned specific.
 
@@ -4611,6 +4684,7 @@ def _run_inner(code, ctx):
     code = _fix_unsigned_truthiness(code, ctx)
     code = _fix_const_folded_globals(code, ctx)
     code = _fix_near_match_conditions(code, ctx)
+    code = _fix_bool_return_forms(code, ctx)
     return code
 
 
