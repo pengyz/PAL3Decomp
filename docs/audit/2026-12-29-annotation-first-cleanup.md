@@ -83,9 +83,27 @@ PMF 安全判定统一走 annotation catalog：唯一同名方法、非 ctor/dto
   S2 249/249、errors 0、L1 1445（与上批一致，0 new），match 仅已知 1492→1445 红。
 - 对抗复核 `passcmd-review` 三轮：首轮 PASS + 3 项中风险；按风险硬化后第二轮发现 missing-`varargs` 键 fail-open；修正为 `varargs is not False` 并补测试，第三轮 PASS（缺 varargs/cc/params 均返回 None，合法 sig_model 正确）。已登记低风险遗留：`site_va/kind` 未被 codegen 消费、生产 `ctx.store` 与 `_fix_581` 全局 store 路径潜在不一致、`_fix_line_pmf_compare_bits` 依赖 ctx.store 的既有死路径。
 
+### PMF 重载转换的不可消灭证据（ev_0656，2026-12-29 对抗复核补证）
+
+- `CCBAI::HandlePlayerNormalAttack`（0x004d9130）的 `v4` 是同一寄存器局部变量，分支中分别赋值
+  `IsRoleWaitForFlee`（`bool(int)`）、`GetThreadIndex`（`int(unsigned int)`）、`GetSameThreadNum`
+  （`int(int)`）、`PassCmdToThread`（两个重载 `bool(int)` / `bool(int, tagCmdData*)`）、
+  `PassCmdViaThread`（`bool(int, int)`），最后统一 `(int)v4` 传给 `CreateProtectedObj`。
+  单一 PMF lvar 类型无法描述它；decomp 文本也不含每个调用点的目标地址。
+- IDA 9.1 TIL probe（idalib，`original/PAL3.exe.i64`）：正确声明语法下
+  `bool (*__lv_ann)(int);` 的 `parse_decl` 成功；而
+  `bool (__thiscall CCBSystem::*__lv_ann)(int);` / `bool (CCBSystem::*__lv_ann)(int);`
+  等 PMF 形态全部返回 `None`；把 `v4` 设为可解析的 `unsigned long` 后 Hex-Rays 仍输出裸
+  `v4 = CCBSystem::PassCmdToThread;` 与 `(int)v4`，没有 cast/重载选择。
+- 结论：PMF 重载选择 + PMF→int 转换必须在源码层存在；当前 IDA/Hex-Rays 的 TIL + 局部类型
+  路径无法表达该 PMF 类型，故 `_fix_581` 的 cast 注入是不可消灭的 A 类工具限制。
+  `pmf_call_sites` 是最小二进制站点证据（非按函数名硬编码表）；非重载目标的
+  `_PmfToInt` 由模板推导，只有重载目标需要显式站点证据。
+
 ## 结论
 
 本批完成了用户指出的“函数级源码改写表”清理：4 张最近新增表 + 3 张失效 PMF 目标表已删除，
 迁移路径以 annotation 字段/类型 + 通用类型机制为主；S2 与编译错误已恢复全绿。
+但 PassCmd 的 PMF 重载转换属于 ev_0656 证明的 A 类不可消灭工具限制，不能声称已由语义标注消灭；
 L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop 后通过 `match --rebaseline`
 显式接受（L1 1492→1445，0 新增），后续继续按 A/B/C 清单处理既有债务。

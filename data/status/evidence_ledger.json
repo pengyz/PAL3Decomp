@@ -11614,5 +11614,26 @@
       "verdict": "resolved",
       "note": "adversarial review passcmd-review PASS; caller-scoped safety hardened; 39 tests pass; loop --skip-ida-if-fresh S2 249/249 errors 0 L1 1445 (match known-red baseline 1492->1445); 12 sites verified vs old table."
     }
+  },
+  {
+    "id": "ev_0656",
+    "subject": "PMF overload transform (PassCmdToThread)",
+    "claim": "PMF 重载选择与 PMF→int 转换无法由 Hex-Rays 语义标注自动生成：IDA TIL 的 parse_decl 对 PMF 类型返回 None（普通函数指针可解析），且 CCBAI::HandlePlayerNormalAttack 的 v4 复用 6 种不同 PMF 签名并统一转 int；当前 _fix_581 的 cast 注入是 A 类工具限制，pmf_call_sites 为最小二进制站点证据。",
+    "evidence_refs": [
+      "pipeline/ida/apply_annotations.py:4271-4322",
+      "data/annotations/structs/CCBStage.json:523",
+      "asm/pal3/decomp/CCBAI_HandlePlayerNormalAttackint_int_004d9130.json",
+      "pal3/src/Combat/CCBAI.cpp:1290,1299",
+      "pipeline/gen/stages/stage5_fixup.py:6958",
+      "idalib probe 2026-12-29: parse_decl bool(*)(int) OK; PMF forms None; v4=unsigned long still bare PassCmdToThread"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-29",
+    "resolved": {
+      "date": "2026-12-29",
+      "verdict": "resolved",
+      "note": "对抗复核补证；区分源码级必需 cast 与工具层不可消灭"
+    }
   }
 ]
