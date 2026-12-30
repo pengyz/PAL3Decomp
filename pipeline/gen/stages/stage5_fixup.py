@@ -4098,15 +4098,11 @@ def _run_inner(code, ctx):
         'v4 = this[2];\n  if ( v4 )',
         'v4 = *(int *)((char *)this + 2 * sizeof(MiniGame1));\n  if ( v4 )')
 
-    # P-A24 (2026-11-11) std namespace cast——`(((std *)v9))->std::_Xlen()`
-    #   Hex-Rays 把 std::string 内部方法调用渲染为 namespace cast → C2882。
-    #   `_Xlen()` 是 string 的内部长度溢出检查——VC6 中 private 且不可直接调用。
-    #   修: 替换为 throw_length_error 等价——`if (size > max_size) throw length_error;`
-    #   生成物已包含 `if (size > max_size)` 条件——此处只是 throw 语句。
-    #   最简修: 删除该调用（条件已检查，throw 在 release 中不应触发）。
-    code = re.sub(
-        r'\(\(\(std \*\)\w+\)\)->std::_Xlen\(\);',
-        '  /* std::_Xlen() throw removed (guarded by max_size check above) */', code)
+    # P-A24 (retired 2026-12-31) std namespace cast / std::_Xlen() rule:
+    # current decomp already emits `std::_Xlen();` (or has no `((std *)vN)` form);
+    # the old regex has 0 active hits in the current corpus and was removed.
+    # Do not reintroduce class/namespace-specific source rewrites; if this
+    # reoccurs it needs a generic std-runtime/annotation mechanism.
 
     # P-A17 (2026-11-10) 全局结构体多余解引用——`*stru_XXXX` 传引用时多余 `*`
     #   stru_ 是全局结构对象(非指针), Hex-Rays 对按引用传参误加了解引用 → C2100。

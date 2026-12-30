@@ -398,7 +398,14 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
 - 教训：判断“规则是否 active”不能只看规则执行后的生成物（被规则替换后当然 0 命中），
   也不能只看 decomp 原文（前序 generic transform 可能产生目标形态）；需以“删除后编译 +
   full loop”实测为准。本次即通过该实测发现 CEffModel 规则仍活跃并恢复。
-- 后续待办（不在本批）：P-A24 `std::_Xlen` 16 处 active、sret `gbOBBox::GetCenter`/
+- 后续待办（不在本批）：旧 P-A24 cast 规则已删，剩余直接 `std::_Xlen()` 调用 16 处 active、sret `gbOBBox::GetCenter`/
   `gbVec3D::operator-`、`_c2664_cast` 的 `gbvecptr`/`ccbuiptr`、`m_pData`/`m_btnPar`/`m_lpDI`
   字段特化净 JSON 透传、gbGfxManager 矩阵规则、`fixups.json` 的 `ptr_return_funcs`/`dword_member_addr_561` 分类。
+
+### 13.1 P-A24 dead rule removal
+
+- 删除 `pipeline/gen/stages/stage5_fixup.py` 的 P-A24 `((std *)vN)->std::_Xlen()` 规则：
+  当前 decomp 已是 `std::_Xlen();`，无 `((std *)` 形态（全量 grep 0 命中）；旧规则为 dead。
+- main loop：apply 68.7s / export 307.7s / codegen 215.7s / probe 177.2s / codegen-post 5.4s /
+  match 104.6s；**S2 249/249、errors 0、match EXIT=0、L1 1457**（matched 4406/4698），link 0。
 

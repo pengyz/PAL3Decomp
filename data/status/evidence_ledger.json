@@ -11839,5 +11839,23 @@
       "verdict": "resolved",
       "note": "review 复核 FAIL→已修：docs/UICursor note 区分 decomp 与 stage5 生成形态；MiniGame1 改记待补证 annotation 债（非 A 类定谳）；ev authority 降 B；CEffModel 证据改为 /tmp/main_loop_pa16.log 仅证明 S2 248/249+CEffModel 符号未解析，C2440:113 为当次 probe 观察、原文被后续成功 loop 覆盖；CHANGE_LOG 已同步；main loop S2 249/249 errors 0 L1 1457 matched 4406/4698 link0; check PASS; 7 files 70 tests/106 target passed."
     }
+  },
+  {
+    "id": "ev_0668",
+    "subject": "P-A24 dead std::_Xlen stage5 rule removal",
+    "claim": "Removed dead P-A24 ((std *)vN)->std::_Xlen() rule; current decomp already emits std::_Xlen() with 0 ((std *) hits; main loop S2 249/249 errors 0 L1 1457",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py",
+      "docs/audit/2026-12-29-annotation-first-cleanup.md §13.1",
+      "/tmp/main_loop_pa24.log"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-31",
+    "resolved": {
+      "date": "2026-12-31",
+      "verdict": "resolved",
+      "note": "decomp grep 0 ((std *) hits; main loop 68.7/307.7/215.7/177.2/5.4/104.6s S2 249/249 errors0 match 4406/4698 L1 1457 link0"
+    }
   }
 ]
