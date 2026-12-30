@@ -212,15 +212,16 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
 
 ## 第八批：注解优先 L1 回收状态与剩余源形态差异（2026-12-30）
 
-- 四张函数级 stage5 表删除后 L1 由 1492 降至 1445（-47）。本日经真实 annotation / 通用机制回收 11 个：
+- 四张函数级 stage5 表删除后 L1 由 1492 降至 1445（-47）。本日经真实 annotation / 通用机制回收 12 个（含后续 `RandLerpF` 返回 float + 单用 float 局部的通用内联）：
   - `volatile` 局部去除（ev_0657）：`CCBAI::Reset`、`CCBStage::Proceed`、
     `compiler_init_004DB360/005090A0/00509140/00509190/005091E0/00509230`（+8 → L1 1453）；
   - `Actor` 0x1F4 `m_nAnimFrame` `short`→`int` 与 `flt_57007C`/`flt_56FFA8` volatile 修正（ev_0658）：
     `CCBSystem::DestroyObj`（+1 → L1 1454）；
   - `raw_view` 独立标量视图（ev_0659）：`compiler_init_004DB2C0`（+1 → L1 1455）；
   - `PAL3::m_snaph` `float`→`int`（ev_0660）：`PAL3::InvalidateSnapH`（+1 → L1 1456）。
-  - `lvars` float（ev_0661）未增 L1，但把三处 x87 局部从 double 纠正为 float（`UpdateFadeOut` n_diff 6→5）。
-- 仍有 36 个原表覆盖函数为 partial（`s4_diff_detail.json` 为真值），差异已逐类核为源形态/编译器选择，
+  - `lvars` float（ev_0661）未增 L1，但把三处 x87 局部从 double 纠正为 float（`UpdateFadeOut` n_diff 6→5）；
+  - `RandLerpF` 返回 `float` + 通用 `_fix_single_use_float_local`（ev_0662）：`RandLerpF` 回收（+1 → L1 1457）。
+- 仍有 35 个原表覆盖函数为 partial（`s4_diff_detail.json` 为真值），差异已逐类核为源形态/编译器选择，
   非偏移/类型可标注缺陷：
   1. 有符号/无符号真值形（`if (x)` 被直接生成，原为 `(unsigned)x > 0`/`<= 0`）：Actor StoreParam/SetVideoRegions/CopyIfValid、
      gbBinkVideo::AudioFadeOut、CCBSystem::HandleMagicCommand 等；
@@ -229,13 +230,13 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   3. 局部变量/条件顺序（Hex-Rays 变量选择）：PalScript Op_RoleCtrl 等 5 个 n_diff=1 `test edi` vs `test eax`、
      CEffect::Init 的 inc/add 调度、ShowEffect store 顺序、DestroyValueAutomation/InitCmdTable1-3 add 顺序；
   4. 其他：TryRelease 的 volatile float 临时（push ecx）、CEffectSystem/UI3DModelNode c0 x87 标志、
-     `PAL_GDB::GetItemID`/谓词的 signedness 与字节视图、RandLerpF 表达式提升。
+     `PAL_GDB::GetItemID`/谓词的 signedness 与字节视图。
 - 未采纳实验（均带回退）：
   - `PAL_GDB` Get* 返回 `FightSkill*`/`FightItem*`：L1 1455→1454（IsItemConsumable 丢失）、谓词仍 partial，
     mangle 真值为 int，回退；
   - `GetItemID` 形参 `unsigned int`→`int`：check 过、loop L1 仍 1456（Hex-Rays 仍生成 `(unsigned int)index > 0x1F4`），回退；
   - 全局 globals_map 自映射宽规则：46 个 C2065，回退（后改 raw_view marker，ev_0659）。
-- 决策：不恢复任何函数级表；剩余 36 项必须通过通用等价 codegen 机制（若证明全局安全）或显式记录 A 类接受成本，
+- 决策：不恢复任何函数级表；剩余 35 项必须通过通用等价 codegen 机制（若证明全局安全）或显式记录 A 类接受成本，
   不允许按函数名硬编码。当前主库 L1=1457、S2=249/249、errors=0，基线已同步。
 
 ## 第九批：RandLerpF 返回 float + 单用 float 局部内联（ev_0662；worktree L1 1456→1457，+1）
