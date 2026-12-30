@@ -6985,20 +6985,6 @@ def fix_bare_this_float_bitcast(code):
     return _RE_BARE_THIS_FLOAT.sub('_pal3_coerce_f32(this)', code)
 
 
-def fix_gbcolorquad_member_arg_cast(code):
-    """[655] fresh RebuildCaptionPage emits `(int *)&this->m_btnPar[0].m_color`
-    as a gbColorQuad* argument (member type is gbColorQuad; C2664).  Correct the
-    pointer cast to the member's declared type.  env: PAL3_DISABLE_655_GBCOLOR=1.
-    2026-12-21 复核：该输入由 639 的 `(int *)&this->` 实参补全在 LineupUI.cpp:7152
-    产生（1 处链路命中），不是零命中，故保留。"""
-    if not code:
-        return code
-    if os.environ.get('PAL3_DISABLE_655_GBCOLOR') == '1':
-        return code
-    return code.replace('(int *)&this->m_btnPar[0].m_color',
-                        '(gbColorQuad *)&this->m_btnPar[0].m_color')
-
-
 def _fix_et_assign(code):
     """Drop assignments to read-only `_ETn` pseudo-registers.
 
@@ -7325,11 +7311,8 @@ def run(code, ctx):
     code = fix_gb_light_type_qualified(code)
     code = _fix_639_cleanup(code)
     code = _fix_641_cleanup(code)
-    # [655 顺序] 必须在 _fix_639_cleanup 之后：639 会对 `(*(void ...)(int *,...))(&this->...)`
-    # 补 `(int *)&this->`，若 655 先跑其 gbColorQuad cast 会被 639 覆盖回 int*。
     code = fix_pseudo_type_alias_casts(code)
     code = fix_bare_this_float_bitcast(code)
-    code = fix_gbcolorquad_member_arg_cast(code)
     code = _fix_et_assign(code)
     code = _fix_volatile_locals(code)
     code = _fix_single_use_float_local(code)

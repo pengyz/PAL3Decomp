@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""stage5 fresh-IDB body-type fixes (#653/#654/#655)."""
+"""stage5 fresh-IDB body-type fixes (#653/#654)."""
 import importlib.util
 import os
 import sys
@@ -39,18 +39,3 @@ def test_bare_this_float_coerce_only():
     assert s5.fix_bare_this_float_bitcast(keep2) == keep2
 
 
-def test_gbcolorquad_member_cast():
-    src = '(gbColorQuad *)(&this->m_btnPar[0].m_color), (int *)&this->m_btnPar[0].m_color'
-    out = s5.fix_gbcolorquad_member_arg_cast(src)
-    assert out == '(gbColorQuad *)(&this->m_btnPar[0].m_color), (gbColorQuad *)&this->m_btnPar[0].m_color'
-
-
-def test_gbcolorquad_fix_survives_639_order():
-    """639 adds (int *)&this-> after 653-655 if ordered wrongly (observed live)."""
-    line = ("  (*(void (**)(int *, char *, gbColorQuad *, LineupUI *, char *, int, float))"
-            "(v33 + 28))( this->stp_Effect.m_aSlots, g_nKeyCodeBound, "
-            "&this->m_btnPar[0].m_color, this, strcpy((char *)v43, \"Lr[\"), 1, "
-            "_pal3_coerce_f32(LODWORD(v31)));\n")
-    out = s5._fix_639_cleanup(line)
-    out = s5.fix_gbcolorquad_member_arg_cast(out)
-    assert '(gbColorQuad *)&this->m_btnPar[0].m_color' in out

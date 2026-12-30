@@ -419,3 +419,12 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
 - main loop（hardening 后）：apply 67.3s / export 306.3s / codegen 213.9s / probe 173.8s / codegen-post 5.3s /
   match 103.8s；**S2 249/249、errors 0、match EXIT=0、L1 1457**（matched 4406/4698），link 0。
 
+
+### 13.3 Dead #655 gbColorQuad rule removal
+
+- 删除 `pipeline/gen/stages/stage5_fixup.py` 的 `fix_gbcolorquad_member_arg_cast`（#655）及其调用：
+  全量 decomp 无 `(int *)&this->m_btnPar[0].m_color` 输入，当前生成物也无该形态（0 命中）；
+  `tests/test_fresh_653_655_fixes.py` 保留 #653/#654 测试，移除 #655 两条断言。
+- main loop：apply 68.1s / export 301.7s / codegen 218.4s / probe 173.7s / codegen-post 5.3s /
+  match 102.6s；**S2 249/249、errors 0、match EXIT=0、L1 1457**（matched 4406/4698），link 0；
+  targeted tests 10 passed；`check` PASS（0 new errors，7 warnings）。
