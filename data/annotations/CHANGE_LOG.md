@@ -7296,4 +7296,8 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
   matched 4406/4726、link 五桶 0。对照阶段：20 条全禁用 ⇒ S2 241/249、8 失败单元、16 C2664；
   第一轮修复后仍禁用 ⇒ S2 246/249、6 C2664；恢复 3 条后 S2 249/249。`tests/test_ref_params_tos.py`
   为 main 同源 6 failed/7 passed（含行为与空格差异，非本批引入）；`PtrVec::m_bInitFlag` evidence_level
-  降为 B（char signedness 由调用形推断）。
+  降为 B（char signedness 由调用形推断）。独立复核 `review-c2664-cleanup` 首轮 FAIL→全部 must-fix 修复→复审 PASS。
+- 主库权威 loop（合并后，Python 3.10）：apply 106.2s / export 497.8s / codegen 322.5s / probe 259.8s /
+  codegen-post 8.3s / match 154.6s；**S2 249/249、errors 0、match EXIT=0、L1 1457**、matched 4406/4726、
+  link 五桶 0；`[metric]` L1 字节 43602 / 重定位覆盖 12703 (29.1%) / 隐藏差异 9126 (20.9% L1 / 71.8% reloc)；
+  L1 rate 1457/4155=35.1%。

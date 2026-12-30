@@ -11765,5 +11765,24 @@
       "verdict": "resolved",
       "note": "main authoritative loop 2026-12-30 apply 106.1s export 503.6s codegen 327.6s probe 273.6s match 168.3s"
     }
+  },
+  {
+    "id": "ev_0664",
+    "subject": "c2664 per-function cast table cleanup",
+    "claim": "c2664_named_calls reduced 20→3 rules: 2 external Bink API casts (BinkOpen arg0 void*, BinkCopyToBuffer arg1 void*) + 1 game pointer-sign exception (ComparePointers arg2 int*, gbBinkVideo.cpp:2324 &i->m_rect.top tagRECT LONG*); 17 removed via annotation lvars/ScriptSystemData split/PtrVec char/ref_params anti-shadow+pointer-arithmetic/F83 pointer lvars+assignment casts; legacy hardcoded game-name env path removed; worktree loop S2 249/249 errors 0 L1 1457 unchanged",
+    "evidence_refs": [
+      "pipeline/gen/fixups/fixups.json",
+      "docs/audit/2026-12-29-annotation-first-cleanup.md §10",
+      "data/annotations/CHANGE_LOG.md",
+      "pal3/src/Misc/gbBinkVideo.cpp:2324"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-30",
+    "resolved": {
+      "date": "2026-12-30",
+      "verdict": "resolved",
+      "note": "3 remaining rules: 2 external Bink API casts + 1 accepted game pointer-sign exception ComparePointers (LONG*→int*; no annotation-only fix without altering Windows RECT); no other per-function game-name rules; legacy-impl hardcoded names removed. PtrVec char evidence downgraded to B; ref_params_tos pre-existing failures documented.; main authoritative loop S2 249/249 errors 0 L1 1457 (apply 106.2s/export 497.8s/codegen 322.5s/probe 259.8s/match 154.6s); review-c2664-cleanup re-review PASS"
+    }
   }
 ]

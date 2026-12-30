@@ -298,7 +298,15 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
 - **验证**（worktree 完整 loop，Python 3.10；输入变化因此实际跑 apply/export）：apply 109.3s /
   export 491.2s / codegen 308.6s / probe 246.2s / codegen-post 8.3s / match 149.1s；
   **S2 249/249、errors 0、match EXIT=0、L1 1457（持平）**、matched 4406/4726、link 五桶 0。
-  禁用 c2664 的对照实验阶段见上（241/249→246/249→恢复 3 条后 249/249）；主库权威 loop 待合并后运行。
+  禁用 c2664 的对照实验阶段见上（241/249→246/249→恢复 3 条后 249/249）。
+- **独立复核**：`review-c2664-cleanup` 首轮 FAIL（8 个 c2664 旧测试失败、ComparePointers 误分类为外部 API、
+  legacy env 分支仍硬编码游戏名、§10 测试/实验描述不实、PtrVec 证据等级过标）→ 全部修复：
+  更新/新增测试（22 passed；含 float/volatile 等 50 passed）、移除 legacy 硬编码、按调用点证据重分类、
+  修正文档与证据；复审 **PASS**，仅剩非阻塞措辞/未来类型检查建议。
+- **主库权威 loop**（合并后，Python 3.10）：apply 106.2s / export 497.8s / codegen 322.5s / probe 259.8s /
+  codegen-post 8.3s / match 154.6s；**S2 249/249、errors 0、match EXIT=0、L1 1457**、matched 4406/4726、
+  link 五桶 0。`[metric]` L1 字节 43602 / 重定位覆盖 12703 (29.1%) / 隐藏差异 9126 (20.9% of L1 / 71.8% reloc)；
+  L1 rate 1457/4155 = 35.1%。
 - **未采纳/边界**：`BinkOpen/BinkCopyToBuffer` 为外部 Bink API 原型 cast；`ComparePointers` 为游戏方法
   `LONG*→int*` 指针符号例外（见上，非外部 API）。`PtrVec::m_bInitFlag` 的 `char` 选择由调用形推断，
   evidence_level 已降为 B；`include/pal3/ida_defs.h` 未有净改动。`ptr_return_funcs` 4 个 CRT/Win32 名和
