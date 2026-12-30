@@ -323,3 +323,55 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
 - 主库权威 loop（合并后，Python 3.10）：apply 108.7s / export 505.9s / codegen 341.5s / probe 279.4s /
   codegen-post 8.6s / match 175.1s；**S2 249/249、errors 0、match EXIT=0、L1 1457**、matched 4406/4726、
   link 五桶 0。`699b56902` → main `2e89b7cea`。
+
+## 12. Generic PMF cleanup (2026-12-30, ev_0666)
+- 删除 `pipeline/gen/stages/stage5_fixup.py` 中按类/按函数硬编码块：
+  P-A23 `(CEffectSystem|ScreenEffectMgr|CEffMgr *)` cast、P-A15 `D3DXVec3Normalize` cast、
+  P-A14 `m_Slots` 规则、P-A13 `gbGeomNode` placement ctor、两处 P-A13e `gbVec3D` 指针算术
+  placement ctor、P-A12 `Object3D` static this-cast；旧 P-A15b `gbVFileSystem::Read/Init`
+  硬编码与 P-A13c `CCBStage::Proc*` PMF 正则也移除。删除后当前 probe S2 249/249；注意
+  P-A23/P-A15/P-A13 的模式文本仍在生成源码出现（复核实测约 24/1/26 处），但不再改写后仍可编译，
+  说明旧规则并非都因“零命中”才删除（其中 P-A14/P-A13e narrow 0 命中，P-A12 为 regex 不命中）；
+  删除依据是去除按类名/函数名的硬编码，而不是声称模式已消失。
+- 通用替代：
+  - `_fix_pmf_var_calls`：fail-closed——仅当函数体内所有对 `vN` 的引用都是同一
+    `vN = Cls::Method` 裸赋值、可展开的直接 `vN(args)` 调用（含单参 object-only 调用）或
+    `(((T *)(obj))->*vN)(args)` 成员指针调用（允许 `void (Cls::*vN)(...)` / `void (*vN)(...)`
+    等函数指针声明行）时，删除赋值行并把调用展开为 `((Cls *)(obj))->Cls::Method(args)`；任何
+    其它赋值形态、值使用、取址、`(*vN)`、零参/不可展开调用都整变量跳过。字符串/字符字面量与
+    注释先被等长 mask，再参与安全性判据、调用发现与替换（不会改写非代码区）；每个变量处理前
+    重算行/偏移。覆盖原 P-A15b 的 gbVFileSystem 形态，不按类名匹配；PtrArray 的 `->*v5`
+    调用与 scoped declaration 是复核 P1 实证修复。
+  - `_pmf_annotated_method_names`：从 annotation PMF catalog 派生，仅收 non-virtual、non-ctor/dtor、
+    non-overloaded 方法；`_fix_pmf_annotated_assignments` 把 annotated 方法的 PMF 名称 cast 改为
+    `_PmfToInt(&Cls::Method)`；`_fix_pmf_annotated_compares` 在 `_fix_c2440_casts` 之前输出
+    `(unsigned long)&Cls::Method`，让既有 `_fix_c2440_casts` 统一转 `_PmfToInt` 并包 LHS；
+    overloaded 方法仍交给 `_fix_614_pmf`。
+  - 旧 P-A13c 的 `CCBStage::Proc*` 正则不再按类名硬编码；新逻辑由 annotation 方法集驱动，且
+    通过 `_fix_614_pmf`/`_fix_c2440_casts` 的既有顺序保持生成形态一致。
+- 备份：实验前 `stage5_fixup.py` 保存于 `/home/peng/workspace/stage5_before_removal.py`。
+- 测试：新增 `tests/test_pmf_generic_cleanup.py`（16 passed：赋值展开、重复一致赋值、冲突赋值跳过、
+  annotated compare/assign、overloaded 跳过、member-pointer call/scoped declaration、单参展开、
+  零参跳过、字符串/注释不改写、多变量偏移、嵌套调用整变量跳过等）；连同
+  `test_pmf_stage_a.py`、`test_572_overloaded_pmf.py`、`test_pmf_bits_compare.py`、
+  `test_614_ccbsystem.py`、`test_ref_params_game_shadow.py`、`test_stage5_single_use_float_local.py`
+  共 106 passed。`cli.py check` PASS（0 new errors，7 warnings；completeness advisory 仅 advisory 趋势变化：hole_segments 837→839、semantic 计数上升）。
+- 验证（最终 main loop，Python 3.10）：apply 69.6s / export 303.5s / codegen 211.8s /
+  probe 175.4s / codegen-post 5.3s / match 100.4s；**S2 249/249、errors 0、match EXIT=0、L1 1457**，
+  matched 4406/4698，link 五桶 0。匹配分母 4726→4698 为 unmatched symbols 变化（matched 4406 与
+  L1 1457 均未下降；`s4_baseline.json` 已记录新 stats）；未发现 matched/L1 回退。
+- 第四轮复审 PASS；ev_0666 已 resolve。
+- 独立复核 `review-pmf-cleanup` 首轮 FAIL：指出 `_fix_pmf_var_calls` 只看裸赋值导致 CCBStage
+  混合赋值/值使用被误删（P0）、PtrArray `->*v5` 变量赋值被删（P1）、以及本节“零命中/未发现”
+  表述不实（P1）。已改为 fail-closed 安全判据（所有引用须为同一裸赋值或直接调用），并补
+  CCBStage/PtrArray 回归测试；文档已按实测更正。P-A23/P-A15/P-A13 仍有生成模式文本但无规则
+  仍可编译。复核要求最终验证与复审；本节结论以复审为准。后续修复 PtrArray scoped-decl
+  未识别后，第二轮复核再 FAIL：单参调用删除赋值但不展开、零参直接调用被误放行、字符串/注释内
+  同形 token 被改写、多个变量处理时偏移未重算。已补 `_split_first_arg` 单参支持、对零参/不可展开
+  调用判 unsafe、整段代码非代码区 mask、每变量重算偏移/重叠 span 拒绝，并加对应回归测试；最终
+  loop 与 105 tests 通过，复审待结果。第三轮复核再 FAIL：嵌套同变量调用导致 span 重叠时，赋值已在
+  校验前被删除（`v0(v0(x), y)` 变未初始化调用）。已把所有 span 重叠/可展开性校验前移到删除赋值
+  之前，任何失败整变量跳过；新增嵌套调用回归测试，测试增至 16 passed。第四轮复审 PASS（无 P0/P1；2 个非阻塞 P2：测试文件提交时 git add、尾注释赋值删除 regex 后续小清理）。
+- 后续待办（不在本批）：`stage5_fixup.py:3100` `gbvecptr`→`(gbVec3D *)`、P-A16 游戏名正则
+  （`:3921-3950`）、`gbOBBox::GetCenter`/`gbVec3D::operator-`（`:7318-7336`）仍是待审计的
+  按类名硬编码。

@@ -1953,6 +1953,303 @@ def _pmf_target_catalog():
     return _PMF_TARGET_CATALOG
 
 
+
+_PMF_VAR_ASSIGN_RE = re.compile(r'^\s*(v\d+)\s*=\s*([A-Za-z_]\w*)::([A-Za-z_]\w*)\s*;\s*$')
+
+
+def _find_matching_paren(text, open_idx):
+    depth = 0
+    quote = None
+    i = open_idx
+    while i < len(text):
+        ch = text[i]
+        if quote is not None:
+            if ch == '\\':
+                i += 2
+                continue
+            if ch == quote:
+                quote = None
+        else:
+            if ch in ('"', "'"):
+                quote = ch
+            elif ch == '(':
+                depth += 1
+            elif ch == ')':
+                depth -= 1
+                if depth == 0:
+                    return i
+        i += 1
+    return -1
+
+
+def _split_first_arg(args):
+    """Split a call argument list into (first_arg, rest).
+
+    Empty argument list returns (None, None); a single non-empty argument
+    returns (arg, ''). This is required by PMF call expansion (object-only
+    calls are common).
+    """
+    depth = 0
+    quote = None
+    i = 0
+    while i < len(args):
+        ch = args[i]
+        if quote is not None:
+            if ch == '\\':
+                i += 2
+                continue
+            if ch == quote:
+                quote = None
+        else:
+            if ch in ('"', "'"):
+                quote = ch
+            elif ch in '([{':
+                depth += 1
+            elif ch in ')]}':
+                depth -= 1
+            elif ch == ',' and depth == 0:
+                return args[:i], args[i + 1:].lstrip()
+        i += 1
+    if not args.strip():
+        return None, None
+    return args.strip(), ''
+
+
+def _mask_noncode(text):
+    """Blank string/char literals and comments while preserving length/newlines.
+
+    Used for token position proofs and call discovery; replacements are still
+    applied to the original text at the same offsets.
+    """
+    out = list(text)
+    i = 0
+    n = len(text)
+    state = None
+    quote = None
+    while i < n:
+        ch = text[i]
+        if state == 'line':
+            if ch == '\n':
+                state = None
+            else:
+                out[i] = ' '
+            i += 1
+            continue
+        if state == 'block':
+            if text.startswith('*/', i):
+                out[i] = ' '
+                out[i + 1] = ' '
+                i += 2
+                state = None
+                continue
+            if ch != '\n':
+                out[i] = ' '
+            i += 1
+            continue
+        if quote is not None:
+            if ch == '\\' and i + 1 < n:
+                out[i] = ' '
+                if text[i + 1] != '\n':
+                    out[i + 1] = ' '
+                i += 2
+                continue
+            if ch == quote:
+                out[i] = ' '
+                quote = None
+            elif ch != '\n':
+                out[i] = ' '
+            i += 1
+            continue
+        if text.startswith('//', i):
+            out[i] = ' '
+            out[i + 1] = ' '
+            i += 2
+            state = 'line'
+            continue
+        if text.startswith('/*', i):
+            out[i] = ' '
+            out[i + 1] = ' '
+            i += 2
+            state = 'block'
+            continue
+        if ch in ('"', "'"):
+            out[i] = ' '
+            quote = ch
+        i += 1
+    return ''.join(out)
+
+
+def _apply_code_spans(code, spans):
+    """Apply non-overlapping (start, end, replacement) spans right-to-left."""
+    for start, end, repl in sorted(spans, key=lambda x: x[0], reverse=True):
+        code = code[:start] + repl + code[end:]
+    return code
+
+
+def _fix_pmf_var_calls(code):
+    """Expand `vN = Cls::Method; ... vN(obj, args)` / member-pointer calls.
+
+    Fail-closed: only variables whose every non-declaration/non-assignment
+    reference is a direct `vN(args)` call or a recognisable
+    `(((T *)(obj))->*vN)(args)` call are expanded; any other assignment form,
+    value use, address use, `(*vN)` call or non-expandable direct call skips
+    the variable. String literals and comments are masked for all proofs and
+    searches, so they are never rewritten.
+    """
+    initial_vars = []
+    for line in _mask_noncode(code).split('\n'):
+        m = _PMF_VAR_ASSIGN_RE.match(line)
+        if m and m.group(1) not in initial_vars:
+            initial_vars.append(m.group(1))
+
+    member_rx = None
+    for var in initial_vars:
+        lines = code.split('\n')
+        masked = _mask_noncode(code)
+        masked_lines = masked.split('\n')
+        recs = []
+        assign_lines = set()
+        for idx, line in enumerate(masked_lines):
+            m = _PMF_VAR_ASSIGN_RE.match(line)
+            if m and m.group(1) == var:
+                recs.append((m.group(2), m.group(3)))
+                assign_lines.add(idx)
+        if not recs or any(r != recs[0] for r in recs):
+            continue
+        cls, meth = recs[0]
+
+        # Expandable direct calls (object-only and multi-arg).
+        direct_rx = re.compile(r'(?<![\w.*&>])' + re.escape(var) + r'\s*\(')
+        direct_positions = set()
+        direct_spans = []
+        for m in direct_rx.finditer(masked):
+            lp = masked.find('(', m.start())
+            rp = _find_matching_paren(masked, lp)
+            if rp < 0:
+                continue
+            first, rest = _split_first_arg(code[lp + 1:rp])
+            if first is None or not first.strip():
+                continue
+            direct_positions.add(m.start())
+            direct_spans.append((m.start(), rp + 1, first, rest))
+
+        # Member-pointer call shape from stage4: `(((T *)(obj))->*vN)(args)`.
+        member_rx = re.compile(
+            r'\(\(\s*\([^()]*\)\s*\(([^()]*)\)\s*\)\s*->\*\s*'
+            + re.escape(var) + r'\s*\)\s*\(')
+        member_positions = set()
+        member_spans = []
+        for m in member_rx.finditer(masked):
+            varpos = m.start() + m.group(0).rfind(var)
+            lp = m.end() - 1
+            rp = _find_matching_paren(masked, lp)
+            if rp < 0:
+                continue
+            member_positions.add(varpos)
+            member_spans.append((m.start(), rp + 1, m.group(1).strip(), code[lp + 1:rp]))
+
+        if not direct_positions and not member_positions:
+            continue
+
+        offsets = []
+        off = 0
+        for line in lines:
+            offsets.append(off)
+            off += len(line) + 1
+        decl_rx = re.compile(
+            r'^\s*[A-Za-z_][^;]*\(\s*(?:[A-Za-z_]\w*::)?(?:__thiscall\s+)?\*\s*'
+            + re.escape(var) + r'\s*\)\s*\([^;]*\);\s*(?://.*)?$')
+        token_rx = re.compile(r'(?<![\w.])' + re.escape(var) + r'(?![\w])')
+        safe = True
+        for idx, line in enumerate(masked_lines):
+            if idx in assign_lines:
+                continue
+            if decl_rx.match(line):
+                continue
+            for m in token_rx.finditer(line):
+                pos = offsets[idx] + m.start()
+                if pos in direct_positions or pos in member_positions:
+                    continue
+                safe = False
+                break
+            if not safe:
+                break
+        if not safe:
+            continue
+
+        # Validate all expansions before deleting assignments: any
+        # overlapping/unexpandable span skips the whole variable and leaves
+        # the original assignment+call untouched (fail-closed).
+        spans = []
+        for start, end, obj, args in member_spans:
+            spans.append((start, end,
+                          '((%s *)(%s))->%s::%s(%s)' % (cls, obj, cls, meth, args)))
+        for start, end, first, rest in direct_spans:
+            spans.append((start, end,
+                          '((%s *)(%s))->%s::%s(%s)' % (cls, first.strip(), cls, meth, rest)))
+        if not spans:
+            continue
+        spans.sort(key=lambda x: x[0])
+        if any(spans[i][1] > spans[i + 1][0] for i in range(len(spans) - 1)):
+            continue
+        code = _apply_code_spans(code, spans)
+        # Remove the consistent bare assignments only after every expansion
+        # span has been validated and applied.
+        code = re.sub(
+            r'^[ \t]*' + re.escape(var) + r'[ \t]*=[ \t]*' + re.escape(cls) + r'::' + re.escape(meth) + r'[ \t]*;[ \t]*\n',
+            '', code, flags=re.M)
+    return code
+
+
+def _pmf_annotated_method_names():
+    """Annotated non-virtual, non-ctor/dtor, non-overloaded PMF targets."""
+    _excluded, catalog = _pmf_target_catalog()
+    out = set()
+    for cls, info in catalog.items():
+        vt_addrs = info.get('vt_addrs') or set()
+        for m, entries in (info.get('methods') or {}).items():
+            if len(entries) != 1:
+                continue
+            ent = entries[0]
+            if ent['flags'] & {'ctor', 'dtor'}:
+                continue
+            if ent['addr'] in vt_addrs:
+                continue
+            out.add(cls + '::' + m)
+    return out
+
+
+def _fix_pmf_annotated_assignments(code, names, is_overloaded=None):
+    """Rewrite Hex-Rays PMF-name casts in assignments for annotated methods."""
+    if is_overloaded is None:
+        is_overloaded = _pmf_is_overloaded
+    def repl(m):
+        if m.group(1) in names and not is_overloaded(m.group(1)):
+            return '= _PmfToInt(&' + m.group(1) + ')'
+        return m.group(0)
+    code = re.sub(
+        r'= \((?:unsigned int|void) \( \*\)\([^)]*\)\)([A-Za-z_]\w*::[A-Za-z_]\w*)\b(?!\s*\()',
+        repl, code)
+    code = re.sub(
+        r'= \(unsigned long\)\((?:unsigned int|void) \( \*\)\([^)]*\)\)([A-Za-z_]\w*::[A-Za-z_]\w*)\b(?!\s*\()',
+        repl, code)
+    return code
+
+
+def _fix_pmf_annotated_compares(code, names, is_overloaded=None):
+    """Rewrite annotated non-overloaded PMF compares to pre-_PmfToInt form."""
+    if is_overloaded is None:
+        is_overloaded = _pmf_is_overloaded
+    def repl(m):
+        rhs = m.group(2)
+        if rhs in names and not is_overloaded(rhs):
+            return '%s (unsigned long)&%s' % (m.group(1), rhs)
+        return m.group(0)
+    return re.sub(
+        r'(==|!=)\s*([A-Za-z_]\w*::[A-Za-z_]\w*)\b(?!\s*\()',
+        repl, code)
+
+
 def _pmf_caller_has_site(qualified, ctx):
     """True when current caller annotation has pmf_call_sites for target."""
     if ctx is None:
@@ -3839,15 +4136,6 @@ def _run_inner(code, ctx):
     # P-A21 (2026-11-11) __vftable 成员访问修正——VC6 virtual 类 vptr 是编译器隐式的
     code = re.sub(r'this->\s*__vftable', '*(void **)this', code)
 
-    # P-A23 (2026-11-11) FPU 槽复用指针重解释——Hex-Rays 把 FPU 槽存了地址后
-    #   渲染为 `((Cls *)float_var)->Method()` —— VC6 禁止 float→ptr。
-    #   修: `*(Cls **)&float_var` 指针重解释(同内存位图)。
-    #   判据: `(Cls *)单个标识符` 且该标识符声明为 float（通过上下文推断太重），
-    #   窄门: 仅匹配 `((CEffectSystem *)v22)` 等 _todo_/Handle/Effect 前缀类名+单变量。
-    code = re.sub(
-        r'\(\((CEffectSystem|ScreenEffectMgr|CEffMgr) \*\)(v\d+)\)',
-        r'(*(\1 **)&\2)', code)
-
     # P-A24 (2026-11-11) std namespace cast——`(((std *)v9))->std::_Xlen()`
     #   Hex-Rays 把 std::string 内部方法调用渲染为 namespace cast → C2882。
     #   `_Xlen()` 是 string 的内部长度溢出检查——VC6 中 private 且不可直接调用。
@@ -3864,60 +4152,8 @@ def _run_inner(code, ctx):
     code = re.sub(r'\*stru_([0-9A-Fa-f]{4,})\b', r'stru_\1', code)
     code = re.sub(r'\*stru_([A-Za-z0-9_]+)\b', r'stru_\1', code)
 
-    # P-A15 (2026-11-10) D3DX 函数的 float 槽实参显式 cast——Hex-Rays 把
-    #   D3DXVECTOR3 栈实参拆成连续 dword 槽(反编译器结构限制,签名已对无法
-    #   自愈: d3dx9math.h 原型正确, lvars 栈合并是 IDA 交互态)。
-    #   &float 槽 → (D3DXVECTOR3 *)&float 槽(C 风格 cast, 同内存布局零语义损失)。
-    #   实测 sg_emission_control.cpp D3DXVec3Normalize 1 处。
-    code = re.sub(
-        r'D3DXVec3Normalize\(&([\w.]+),\s*&([\w.]+)\)',
-        r'D3DXVec3Normalize((D3DXVECTOR3 *)&\1, (D3DXVECTOR3 *)&\2)', code)
-
-    # P-A15b (2026-11-10) 成员函数指针复用形态展开——Hex-Rays 把系列成员调用
-    #   提取公共方法地址到变量(v5 = gbVFileSystem::Read; ... v5(args);)。
-    #   VC6 成员函数指针调用需 ->* 语法+精确类型——生成物无法承载。
-    #   修: 赋值行删除, 调用点展开为完整限定调用(与 L1163 已编译形态同款)。
-    #   实测: PtrArray.cpp Read×2+赋值×2, free_functions.cpp Init×2。
-    code = code.replace(
-        "      v5 = gbVFileSystem::Read;\n", "")
-    code = code.replace(
-        'v5(g_pVFileSys, &v4[68], 4u, (gbVFile *)this->m_pData);',
-        '(((gbVFileSystem *)g_pVFileSys))->gbVFileSystem::Read(g_pVFileSys, &v4[68], 4u, (gbVFile *)this->m_pData);')
-    code = code.replace(
-        'v5(g_pVFileSys, v15, v16, (gbVFile *)this->m_pData);',
-        '(((gbVFileSystem *)g_pVFileSys))->gbVFileSystem::Read(g_pVFileSys, v15, v16, (gbVFile *)this->m_pData);')
-    code = code.replace("    v0 = gbVFileSystem::Init;\n", "")
-    code = code.replace(
-        'return v0((gbVFileSystem *)&dword_60BDC8, 0);',
-        'return (((gbVFileSystem *)&g_BaseVFileSystem))->gbVFileSystem::Init((gbVFileSystem *)&dword_60BDC8, 0);')
-
-    # P-A14 (2026-11-10) 数组成员的对象→int cast 补地址符——
-    #   `(int)this->m_Slots[20]`(CCBPanelSlot 对象)缺 `&` → C2440 ×27
-    #   (CCBUIPanel 单文件)。判据窄门: m_Slots 是 CCBUIPanel.h:55 声明的
-    #   CCBPanelSlot 数组成员(对象非指针)——其余 v2[N] 等指针下标值转换
-    #   为合法形态,不纳入(泛化有误伤实证: 215 处形态各异)。
-    code = re.sub(
-        r'\((int|unsigned)\)(this->m_Slots\[[^\]]+\])',
-        r'(\1)&\2', code)
-
-    # P-A13 (2026-11-10) placement 构造展开合并——Hex-Rays 把
-    #   `p = (T *)operator new(size); if (p) { p->T::T(); }` 渲染为
-    #   错归属双 cast 链(v42=(gbVFileSystem*)new / v43=(gbGeomNode*)v42 /
-    #   v42->gbGeomNode::gbGeomNode())。真型=cast 链终点(gbGeomNode*,
-    #   operator new(0x118)=280≈sizeof(gbGeomNode) 取证)。
-    #   等价变换(B 面 P-A10 同族): 无参 ctor 展开行 → placement new。
-    #   判据: PTR->Cls::Cls(); 且 PTR 已被 cast 为 Cls*(链内)——本批仅
-    #   gbGeomNode 一型,通用化前需链分析取证。
-    code = code.replace(
-        'v42->gbGeomNode::gbGeomNode();',
-        'new ((void *)v42) gbGeomNode();')  # 无赋回(v42 声明 gbVFileSystem* 为 Hex-Rays 错归属,赋回 C2440)
-    # 泛化(2026-11-10): PTR->Cls::Cls() 全形态——C++ 禁止对象上显式调 ctor,
-    # decomp 里全部是 placement 构造展开伪形态(operator new 后紧跟)→
-    # 等价改写 placement new 赋回(同值,原逻辑构造后继续用同指针)。
-    # 实测: PAL3.cpp/GeomNode.cpp/MiniGame3.cpp/Actor.cpp 4 处。
-    code = re.sub(
-        r'\b(\w+)->gbGeomNode::gbGeomNode\(\);',
-        r'new ((void *)\1) gbGeomNode();', code)  # 无赋回: 地址不变,变量保持原声明类型(赋回致 C2440 ×3 实证)
+    # Generic expansion of PMF temporary calls (vN = Cls::Method; vN(obj, args)).
+    code = _fix_pmf_var_calls(code)
 
     # P-A13b (2026-11-11) cast-deref 接收者形态——CCBStageCam:1368 实证:
     #   `*(CEffMgr **)(*(_DWORD *)pfVal + 44)->CEffMgr::CEffMgr();`
@@ -3930,40 +4166,13 @@ def _run_inner(code, ctx):
         r'\*\((\w+) \*\*\)\(([^;]+)\)->\1::\1\(\);',
         r'new ((void *)(*(\1 **)(\2))) \1();', code)
 
-    # P-A13c (2026-11-12) PMF 比较站 & 前缀——VC6 成员函数指针比较需取址形
-    #   (`v9 == CCBStage::ProcX` → `v9 == &CCBStage::ProcX`; C2446/C2040 实证)。
-    #   窄门: ==/!= 后跟 Cls::成员名 且非调用(后随非'(')——任务表比较族形态。
-    #   (PMF 赋值站 `*(PMF)&slot = Cls::M;` MSVC6 接受无&成员名, 不在射程)
-    code = re.sub(
-        r'(==|!=)\s*(CCBStage::(?:Proc\w+|HandleKeyCtrl|ProcessCommand))\b(?!\s*\()',
-        r'\1 (unsigned long)&\2', code)
-    # P-A13c-2 (2026-11-12) 表读取赋 unsigned long 槽——外层显式 cast
-    #   (`v9 = *(__cdecl **)(v8-64);` fn-ptr=>ulong 隐式非法 C2440 实证)
-    code = re.sub(
-        r'\b(v\d+) = \*\((?:unsigned int|void) \( \*\*\)\(CCBStage \*, int\)\)\(([^;]+)\);',
-        r'\1 = (unsigned long)*(unsigned int ( **)(CCBStage *, int))(\2);', code)
-    # P-A13c-3 (2026-11-12) 赋值站 cdecl-cast 成员名——成员fn不可转平fn-ptr
-    #   (`v21 = (unsigned int ( *)(CCBStage *, int))CCBStage::ProcX;` C2440 实证)
-    #   → `(unsigned long)&Cls::M` (MSVC 合法: 成员fn地址reinterpret整数)
-    code = re.sub(
-        r'= \((?:unsigned int|void) \( \*\)\(CCBStage \*, int\)\)(CCBStage::(?:Proc\w+|HandleKeyCtrl|ProcessCommand))\b(?!\s*\()',
-        r'= (unsigned long)&\1', code)
-    # P-A13c-3b: 已带 (unsigned long) 前缀的 cdecl-cast 链 strip
-    #   (`(unsigned long)(unsigned int ( *)(CCBStage *, int))Cls::M` —— 成员fn
-    #   经 cdecl fn-ptr 中转仍 C2440(成员fn不可转平fn-ptr), 直落 (ulong)&M)
-    code = re.sub(
-        r'= \(unsigned long\)\((?:unsigned int|void) \( \*\)\(CCBStage \*, int\)\)(CCBStage::(?:Proc\w+|HandleKeyCtrl|ProcessCommand))\b(?!\s*\()',
-        r'= (unsigned long)&\1', code)
-
-    # P-A13e (2026-11-12·窄门版) 指针算术接收者就地构造——
-    #   `v3 - 1->gbVec3D::gbVec3D(0,0,0)` (游标指针数组逐元素构造, CCBStage:6892 实证;
-    #   C++无显式ctor语法 ⇒ C2653/C2059 链头)。
-    #   等价: placement `new ((void *)(EXPR)) Cls(args);`
-    #   [首版宽正则教训: `\w+::\w+` 匹配面失控, 152/755->147/1231 全树误伤,
-    #   已 git checkout 停损。窄门: 仅 gbVec3D + `vN - K` 接收者形态。]
-    code = re.sub(
-        r'\b(v\d+\s*-\s*\d+)\->gbVec3D::gbVec3D\(([^;()]+)\);',
-        r'new ((void *)(\1)) gbVec3D(\2);', code)
+    # PMF assignment/member-name casts: annotation-driven generic form
+    # (no class-name hardcode). Both forms run before _fix_c2440_casts, which
+    # converts `(unsigned long)&Cls::Method` to _PmfToInt; overloaded compares
+    # are left for _fix_614_pmf to resolve from the LHS signature.
+    _pmf_names = _pmf_annotated_method_names()
+    code = _fix_pmf_annotated_assignments(code, _pmf_names)
+    code = _fix_pmf_annotated_compares(code, _pmf_names)
 
     # P-A13d-2 (2026-11-22) 接收者前缀形态——P-A13d 宽门漏网修
     #   (CScreenMode::SetMode / gbAudioManager 实证: IAT mangle
@@ -3989,16 +4198,6 @@ def _run_inner(code, ctx):
     code = re.sub(
         r'(?<![.\w>])([A-Za-z_][\w]*)::\1\(&([A-Za-z_][\w]*)(?:\[\d*\])?,\s*([^;()]+?)\);',
         r'\2 = \1(\3);', code)
-    # P-A13e (2026-11-12·窄门版) 指针算术接收者就地构造——
-    #   `v3 - 1->gbVec3D::gbVec3D(0,0,0)` (游标指针数组逐元素构造, CCBStage:6892
-    #   实证; C++ 无显式 ctor 语法 ⇒ C2653/C2059 链头)。
-    #   等价: placement `new ((void *)(EXPR)) Cls(args);`
-    #   [首版宽正则教训: `\w+::\w+` 匹配面失控 147/1231 全树误伤已 git checkout
-    #   停损。窄门: 仅 gbVec3D + `vN - K` 接收者形态。]
-    code = re.sub(
-        r'\b(v\d+\s*-\s*\d+)\->gbVec3D::gbVec3D\(([^;()]+)\);',
-        r'new ((void *)(\1)) gbVec3D(\2);', code)
-
     # P-A30 (2026-11-12) fn-ptr cast 形参表 sret 标记剥除——
     #   IAT 白名单 SetType 后 fn-ptr 型里 IDA 的 __return_ptr __struct_ptr 标记
     #   仍保留(GB OBBox GetCenter 实证: `gbVec3D *(__thiscall *)(gbVec3D
@@ -4009,16 +4208,6 @@ def _run_inner(code, ctx):
     # #228：`RET *__return_ptr __struct_ptr, X` 剥标记时必须保留逗号，
     # 否则 `gbVec3D * gbOBBox *` 两个形参粘成一个 ⇒ C2059 `syntax error ')'`。
     code = re.sub(r'__return_ptr\s+__struct_ptr,', ', ', code)
-
-    # P-A12 (2026-11-10) static 方法 this-cast 误渲染——Hex-Rays 把按值实参
-    #   构造缓冲(gbVec3D v8)误读为 this：`(((Object3D *)v8))->RenderObjectScene(v10)`
-    #   真实语义 = static 直调 `Object3D::RenderObjectScene(v8, v10)`(第一参
-    #   gbVec3D 按值拷贝缓冲,头 Object3D.h:71 static 声明取证)。
-    #   根修=IDB 0x47D440 签名应用验证(Object3D.json methods 已有,下次
-    #   全量 export 观察 Hex-Rays 是否自愈——用户理论实验场)。
-    code = re.sub(
-        r'\(\(\(Object3D \*\)([\w.]+)\)\)->Object3D::RenderObjectScene\(',
-        r'Object3D::RenderObjectScene(\1, ', code)
 
     # P-A11 (2026-11-10) 占位字段的基类限定剥除——CEffSParticle/CEffAction 等
     #   `m_pEM->CEffObj::_tail_000[4]` 形态: m_pEM 静态类型 CEffMgr* 不含 CEffObj

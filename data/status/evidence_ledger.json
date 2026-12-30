@@ -11800,5 +11800,24 @@
       "verdict": "resolved",
       "note": "active decomp/generated 0 hits; worktree+main loops S2 249/249 L1 1457; main 2e89b7cea"
     }
+  },
+  {
+    "id": "ev_0666",
+    "subject": "generic PMF stage5 cleanup",
+    "claim": "Removed dead game-specific stage5 blocks and replaced P-A15b/P-A13c with generic PMF var-call and annotation-method compare/assign transforms; main loop S2 249/249 errors 0 match 4406/4698 L1 1457 unchanged",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py",
+      "/home/peng/workspace/stage5_before_removal.py",
+      "pipeline/_logs/loop_match.log",
+      "data/status/s4_baseline.json"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-30",
+    "resolved": {
+      "date": "2026-12-31",
+      "verdict": "resolved",
+      "note": "review-pmf-cleanup 第4轮 PASS（无 P0/P1）；main loop S2 249/249 errors 0 match 4406/4698 L1 1457；16 tests/106 passed；check PASS；失败路径 fail-closed 已覆盖（单参/零参/非代码区/多变量/嵌套/span 校验顺序）"
+    }
   }
 ]
