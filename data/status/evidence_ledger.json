@@ -11730,5 +11730,40 @@
       "verdict": "resolved",
       "note": "main full loop + generated float v2 observed, 2026-12-30"
     }
+  },
+  {
+    "id": "ev_0662",
+    "subject": "RandLerpF float return + single-use float local inline",
+    "claim": "RandLerpF 0x004b8200 returns float (x87 single-precision chain, callers consume ST0 as float); Hex-Rays double return + local v3 miscompiled. Changing annotation return to float and generically inlining a single-use float local (v3=g_fRandLerpScale) into its sole use restores byte match without any per-function codegen table.",
+    "evidence_refs": [
+      "data/annotations/functions.json RandLerpF 0x004b8200",
+      "pipeline/gen/stages/stage5_fixup.py _fix_single_use_float_local",
+      "worktree loop 2026-12-30 S2 249/249 errors 0 L1 1456→1457; RandLerpF new L1"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-30",
+    "resolved": {
+      "date": "2026-12-30",
+      "verdict": "resolved",
+      "note": "Verified by worktree full loop; main authoritative loop pending"
+    }
+  },
+  {
+    "id": "ev_0663",
+    "subject": "RandLerpF main authoritative validation",
+    "claim": "Merged RandLerpF float return + generic single-use float local inline: main loop S2 249/249 errors 0 match EXIT=0 L1 1457 (unchanged from worktree L1 1457), matched 4406/4726, link buckets 0",
+    "evidence_refs": [
+      "pipeline/_logs/loop_match.log",
+      "data/status/_loop_last.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-30",
+    "resolved": {
+      "date": "2026-12-30",
+      "verdict": "resolved",
+      "note": "main authoritative loop 2026-12-30 apply 106.1s export 503.6s codegen 327.6s probe 273.6s match 168.3s"
+    }
   }
 ]

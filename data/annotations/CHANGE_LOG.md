@@ -7277,4 +7277,6 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
   codegen-post 8.3s / match 158.1s，L1 1456→1457；加固 helper 后复跑：apply 103.0s / export 485.6s /
   codegen 311.2s / probe 263.1s / codegen-post 8.5s / match 167.9s；S2 249/249、errors 0、match EXIT=0、
   L1 1457（1457 持平）、matched 4406/4726、link 五桶 0；`RandLerpF` 在当前 L1 identity 中。
-  主库权威 loop 待合并后补记。
+  主库权威 loop（合并后，Python 3.10）：apply 106.1s / export 503.6s / codegen 327.6s / probe 273.6s /
+  codegen-post 8.6s / match 168.3s；S2 249/249、errors 0、match EXIT=0、L1 1457、matched 4406/4726、
+  link 五桶 0。

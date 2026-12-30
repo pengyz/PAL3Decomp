@@ -236,7 +236,7 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   - `GetItemID` 形参 `unsigned int`→`int`：check 过、loop L1 仍 1456（Hex-Rays 仍生成 `(unsigned int)index > 0x1F4`），回退；
   - 全局 globals_map 自映射宽规则：46 个 C2065，回退（后改 raw_view marker，ev_0659）。
 - 决策：不恢复任何函数级表；剩余 36 项必须通过通用等价 codegen 机制（若证明全局安全）或显式记录 A 类接受成本，
-  不允许按函数名硬编码。当前主库 L1=1456、S2=249/249、errors=0，基线已同步。
+  不允许按函数名硬编码。当前主库 L1=1457、S2=249/249、errors=0，基线已同步。
 
 ## 第九批：RandLerpF 返回 float + 单用 float 局部内联（ev_0662；worktree L1 1456→1457，+1）
 
@@ -258,5 +258,7 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   **S2 249/249、errors 0、match EXIT=0、L1 1457（1457 持平）**，matched 4406/4726、link 五桶 0。
   `RandLerpF` 在当前 L1 identity 中（worktree 无上一轮 identity 快照，故只声称净 +1 与该函数在场，
   不声称唯一 delta）；生成源码不再有 `float v3` 局部，返回表达式直接使用 `g_fRandLerpScale`。
-  主库权威 loop 与 `AGENTS.md` 基线 1457 待合并后同步。
+  主库权威 loop（合并后，Python 3.10）：apply 106.1s / export 503.6s / codegen 327.6s / probe 273.6s /
+  codegen-post 8.6s / match 168.3s；**S2 249/249、errors 0、match EXIT=0、L1 1457**、matched 4406/4726、
+  link 五桶 0；`AGENTS.md` 基线已同步 1457。
 - **未采纳**：不恢复 `_CONST_FOLDED_GLOBALS_BY_METHOD` 等函数级表；不按函数名做 RandLerpF 特判。
