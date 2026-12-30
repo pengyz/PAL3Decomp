@@ -6890,6 +6890,195 @@ def _fix_volatile_locals(code):
     return '\n'.join(out)
 
 
+_SINGLE_USE_FLOAT_DECL = re.compile(
+    r'^  float (v\d+);[ \t]*(?://[ \t]*et\d+)?$'
+)
+_SINGLE_USE_FLOAT_RHS = r'[A-Za-z_]\w*'
+
+
+def _strip_code_literals(line):
+    """Strip // comments and string/char literals for brace/token scanning."""
+    out = []
+    i = 0
+    quote = None
+    while i < len(line):
+        c = line[i]
+        if quote:
+            if c == '\\':
+                i += 2
+                continue
+            if c == quote:
+                quote = None
+            i += 1
+            continue
+        if c in ('"', "'"):
+            quote = c
+            i += 1
+            continue
+        if c == '/' and i + 1 < len(line) and line[i + 1] == '/':
+            break
+        out.append(c)
+        i += 1
+    return ''.join(out)
+
+
+def _global_annotation_types():
+    try:
+        g = _annotation_view().load_annotation_json('globals.json')
+    except Exception:
+        return {}
+    out = {}
+    if isinstance(g, dict):
+        for ent in g.values():
+            if isinstance(ent, dict):
+                name = ent.get('name')
+                typ = ent.get('type')
+                if isinstance(name, str) and isinstance(typ, str):
+                    out[name] = typ
+    return out
+
+
+def _replace_code_token(line, tok, repl):
+    """Replace the first token in the code portion, leaving strings/comments."""
+    out = []
+    i = 0
+    quote = None
+    replaced = False
+    while i < len(line):
+        c = line[i]
+        if quote:
+            out.append(c)
+            if c == '\\':
+                if i + 1 < len(line):
+                    out.append(line[i + 1])
+                    i += 2
+                    continue
+            elif c == quote:
+                quote = None
+            i += 1
+            continue
+        if c in ('"', "'"):
+            quote = c
+            out.append(c)
+            i += 1
+            continue
+        if c == '/' and i + 1 < len(line) and line[i + 1] == '/':
+            out.append(line[i:])
+            break
+        if not replaced:
+            m = tok.match(line, i)
+            if m:
+                out.append(repl)
+                i = m.end()
+                replaced = True
+                continue
+        out.append(c)
+        i += 1
+    return ''.join(out), replaced
+
+
+def _fix_single_use_float_local(code, global_types=None):
+    """Inline a Hex-Rays single-use float temporary of a bare global lvalue.
+
+    Narrow artifact shape:
+      float vN;             (optional `// etN` x87 register comment)
+      ...
+      vN = <bare global>;   (the global must be float, not double/pointer/array)
+      <next substantive line uses vN exactly once, no & / assignment>
+
+    The local must occur exactly three times in its enclosing function
+    (declaration, assignment LHS, one use), and the three lines must be in the
+    same lexical scope.  The RHS must be an annotated `const` global (including
+    `const volatile`); mutable/volatile-only, double/pointer/array globals,
+    member/subscript RHS, multiple uses, cross-function text, address-taking,
+    and complex RHS are skipped.
+    """
+    if global_types is None:
+        global_types = _global_annotation_types()
+    lines = code.split('\n')
+    stripped = [_strip_code_literals(line) for line in lines]
+    depth_before = []
+    depth_after = []
+    depth = 0
+    for s in stripped:
+        depth_before.append(depth)
+        depth += s.count('{') - s.count('}')
+        depth_after.append(depth)
+    skip = set()
+    for i, line in enumerate(lines):
+        m = _SINGLE_USE_FLOAT_DECL.match(line)
+        if not m or depth_before[i] <= 0:
+            continue
+        var = m.group(1)
+        tok = re.compile(r'\b' + re.escape(var) + r'\b')
+        assign = re.compile(
+            r'^  ' + re.escape(var) + r' = (' + _SINGLE_USE_FLOAT_RHS + r');$'
+        )
+        j = i + 1
+        assign_idx = None
+        while j < len(lines):
+            if stripped[j].strip():
+                if tok.search(stripped[j]):
+                    am = assign.match(lines[j])
+                    if am:
+                        assign_idx = j
+                    break
+            j += 1
+        if assign_idx is None:
+            continue
+        k = assign_idx + 1
+        while k < len(lines) and not stripped[k].strip():
+            k += 1
+        if k >= len(lines):
+            continue
+        if len(tok.findall(stripped[k])) != 1:
+            continue
+        use_line = lines[k]
+        if re.search(r'&\s*' + re.escape(var) + r'\b', use_line):
+            continue
+        if re.search(r'\b' + re.escape(var) + r'\s*=', use_line):
+            continue
+        # Locate the enclosing function by brace depth; require exactly one
+        # declaration/assignment/use in that whole function.
+        start = None
+        for x in range(i, -1, -1):
+            if depth_before[x] == 0 and '{' in stripped[x] and depth_after[x] > 0:
+                start = x
+                break
+        if start is None:
+            continue
+        end = None
+        for x in range(start + 1, len(lines)):
+            if depth_after[x] == 0:
+                end = x
+                break
+        if end is None:
+            continue
+        if sum(len(tok.findall(stripped[x])) for x in range(start, end + 1)) != 3:
+            continue
+        if not (depth_before[i] == depth_before[assign_idx] == depth_before[k]):
+            continue
+        if min(depth_before[i:k + 1]) < depth_before[i]:
+            continue
+        rhs = assign.match(lines[assign_idx]).group(1)
+        if tok.search(rhs):
+            continue
+        typ = global_types.get(rhs)
+        if not typ or '[' in typ or '*' in typ:
+            continue
+        if not re.search(r'\bfloat\b', typ) or re.search(r'\bdouble\b', typ):
+            continue
+        if 'const' not in typ:
+            continue
+        new_use, replaced = _replace_code_token(use_line, tok, rhs)
+        if not replaced:
+            continue
+        lines[k] = new_use
+        skip.add(i)
+        skip.add(assign_idx)
+    return '\n'.join(line for idx, line in enumerate(lines) if idx not in skip)
+
+
 def run(code, ctx):
     import os as _os429
     code = _run_inner(code, ctx)
@@ -6953,6 +7142,7 @@ def run(code, ctx):
     code = fix_gbcolorquad_member_arg_cast(code)
     code = _fix_et_assign(code)
     code = _fix_volatile_locals(code)
+    code = _fix_single_use_float_local(code)
     # [sret-thiscall] 必须在 639/641 之后再看最终形（&gbVec3D::operator- 由 639 补上，
     # 且 thiscall 标记可能到本阶段末尾才被剥离）。
     code = _fix_sret_this_pmf_calls(code)

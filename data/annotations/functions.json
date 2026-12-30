@@ -3685,7 +3685,7 @@
   "name_source": "IDA语义分析 2026-10-31 批1-2",
   "name_note": "从 decomp 推断（j_D3DXVec3TransformCoord）",
   "sig_model": {
-   "return": "double",
+   "return": "float",
    "cc": "cdecl",
    "params": [
     {
@@ -3700,7 +3700,7 @@
    "varargs": false,
    "pending": false
   },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
+  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建 | [return float 2026-12-30] 0x4b8200 x87 单精度链 fild/fld/fsub/fmulp/fmul DWORD [0x56f494]/fadd；调用点 0x4b91f4/0x4bac51 直接以 st0 单精度使用，原函数无 double 转换；A 级"
  },
  "0x004c4b00": {
   "name": "SetValue",

@@ -237,3 +237,26 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   - 全局 globals_map 自映射宽规则：46 个 C2065，回退（后改 raw_view marker，ev_0659）。
 - 决策：不恢复任何函数级表；剩余 36 项必须通过通用等价 codegen 机制（若证明全局安全）或显式记录 A 类接受成本，
   不允许按函数名硬编码。当前主库 L1=1456、S2=249/249、errors=0，基线已同步。
+
+## 第九批：RandLerpF 返回 float + 单用 float 局部内联（ev_0662；worktree L1 1456→1457，+1）
+
+- **病灶**：`RandLerpF` 0x004b8200 的原生代码是 x87 单精度链（`fild; fld; fsub DWORD; fmulp; fmul DWORD [0x56f494]; fadd DWORD`），
+  调用方 0x4b91f4/0x4bac51 以 ST0 单精度消费返回值；`data/annotations/functions.json` 原标返回 `double`，
+  Hex-Rays 又生成 `float v3 = g_fRandLerpScale;` 局部，导致多一次栈读写与 double 提升。
+- **修改**：annotation 返回 `double`→`float`（evidence A，x87 单精度链 + 调用方 float 消费）；
+  新增通用 stage5 机制 `_fix_single_use_float_local`（`pipeline/gen/stages/stage5_fixup.py`）：只对
+  `float vN; // etN` 声明、单次 `vN = <裸全局 float 左值>;` 赋值、随后下一实义行恰好使用一次且无取址/赋值的
+  形态，把右值内联进使用行并删除声明/赋值行；要求该局部在所属函数内总出现恰好 3 次（声明/赋值/单次使用）、
+  同一词法作用域；RHS 必须是已标注 `const` 的 float 全局（含 `const volatile`），mutable/volatile-only、double/
+  指针/数组/成员/下标/自引用 RHS 均跳过；替换只作用于代码 token，不触碰字符串/注释。不按函数名匹配。
+- **测试**：`tests/test_stage5_single_use_float_local.py` 10 passed（const/const volatile 全局内联、多用途/取址/二次使用/跨函数跳过、
+  非简单右值/非 float/mutable/非 const volatile/double/成员/下标/自引用/字符串字面量保护）；连同
+  `test_stage5_volatile_locals.py` 共 15 passed。`cli.py check` PASS。
+- **验证**（worktree 完整 loop，Python 3.10）：首轮 apply 103.2s / export 486.9s / codegen 309.9s /
+  probe 253.6s / codegen-post 8.3s / match 158.1s，L1 1456→1457；复核后加固 helper 再跑完整 loop：
+  apply 103.0s / export 485.6s / codegen 311.2s / probe 263.1s / codegen-post 8.5s / match 167.9s，
+  **S2 249/249、errors 0、match EXIT=0、L1 1457（1457 持平）**，matched 4406/4726、link 五桶 0。
+  `RandLerpF` 在当前 L1 identity 中（worktree 无上一轮 identity 快照，故只声称净 +1 与该函数在场，
+  不声称唯一 delta）；生成源码不再有 `float v3` 局部，返回表达式直接使用 `g_fRandLerpScale`。
+  主库权威 loop 与 `AGENTS.md` 基线 1457 待合并后同步。
+- **未采纳**：不恢复 `_CONST_FOLDED_GLOBALS_BY_METHOD` 等函数级表；不按函数名做 RandLerpF 特判。

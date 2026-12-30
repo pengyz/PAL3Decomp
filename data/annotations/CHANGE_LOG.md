@@ -7265,3 +7265,16 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
   剩余差异：`UpdateFadeOut` 为 cos 参数求值顺序及外层 `1.0f - (...)`（`cos` 返回 double）在偏移 67
   被提升为 double 常量（原 `d8 2d` vs 编译 `dc 2d`）；`SetVisible`/`AddRotationAngle` 为 x87 flags/c0
   条件形态，均非类型标注错误。
+
+## 2026-12-30 RandLerpF 返回 float + 单用 float 局部内联批（ev_0662；worktree L1 1456→1457，+1）
+
+- `data/annotations/functions.json` RandLerpF 0x004b8200 `sig_model.return` `double`→`float`
+  （evidence A：原生 x87 单精度链、调用方以 ST0 单精度消费）。
+- 新增通用 stage5 `_fix_single_use_float_local`：只内联 `float vN;` + 单次 `const` float 全局赋值 + 单次使用
+  的 Hex-Rays 临时局部（所属函数内恰好 3 次出现、同词法作用域；volatile 仅 const volatile；替换只作用于
+  代码 token）；`tests/test_stage5_single_use_float_local.py` 10 passed（连同 volatile 测试 15 passed）。
+- worktree 完整 loop（Python 3.10）：首轮 apply 103.2s / export 486.9s / codegen 309.9s / probe 253.6s /
+  codegen-post 8.3s / match 158.1s，L1 1456→1457；加固 helper 后复跑：apply 103.0s / export 485.6s /
+  codegen 311.2s / probe 263.1s / codegen-post 8.5s / match 167.9s；S2 249/249、errors 0、match EXIT=0、
+  L1 1457（1457 持平）、matched 4406/4726、link 五桶 0；`RandLerpF` 在当前 L1 identity 中。
+  主库权威 loop 待合并后补记。
