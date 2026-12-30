@@ -11784,5 +11784,17 @@
       "verdict": "resolved",
       "note": "3 remaining rules: 2 external Bink API casts + 1 accepted game pointer-sign exception ComparePointers (LONG*→int*; no annotation-only fix without altering Windows RECT); no other per-function game-name rules; legacy-impl hardcoded names removed. PtrVec char evidence downgraded to B; ref_params_tos pre-existing failures documented.; main authoritative loop S2 249/249 errors 0 L1 1457 (apply 106.2s/export 497.8s/codegen 322.5s/probe 259.8s/match 154.6s); review-c2664-cleanup re-review PASS"
     }
+  },
+  {
+    "id": "ev_0665",
+    "subject": "stage5 dead codecvt/GetSys hardcode removal",
+    "claim": "P-A10 codecvt/CCBStage and GetSys->UIScene hardcoded stage5 replacements have zero active decomp/generated hits and were removed; worktree loop S2 249/249 L1 1457",
+    "evidence_refs": [
+      "active decomp grep 0 hits; pal3/src grep 0 hits; worktree loop bash-2aa1b4da5bcf45b1 S2 249/249 L1 1457"
+    ],
+    "authority": "B",
+    "status": "open",
+    "created": "2026-12-30",
+    "resolved": null
   }
 ]

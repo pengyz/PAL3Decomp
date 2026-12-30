@@ -7304,3 +7304,4 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 
 ## 2026-12-30 — stage5 死硬编码清理（ev_0665）
 - 删除 P-A10 codecvt/CCBStage 源形态替换块与 `GetSys`→`UIScene::GetSys` 硬编码正则（active decomp/生成源均 0 命中）；worktree loop S2 249/249、errors 0、L1 1457 持平。
+- 主库权威 loop（合并后）：S2 249/249、errors 0、L1 1457 持平（apply 108.7s/export 505.9s/codegen 341.5s/probe 279.4s/match 175.1s）；`699b56902` → main `2e89b7cea`。

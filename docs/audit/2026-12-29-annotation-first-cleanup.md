@@ -320,3 +320,6 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
 - 验证：worktree `loop --stages codegen,probe,match --skip-ida-if-fresh`：
   codegen 309.1s / probe 245.4s / codegen-post 8.4s / match 153.4s；
   **S2 249/249、errors 0、match EXIT=0、L1 1457**（持平），link 五桶 0。
+- 主库权威 loop（合并后，Python 3.10）：apply 108.7s / export 505.9s / codegen 341.5s / probe 279.4s /
+  codegen-post 8.6s / match 175.1s；**S2 249/249、errors 0、match EXIT=0、L1 1457**、matched 4406/4726、
+  link 五桶 0。`699b56902` → main `2e89b7cea`。
