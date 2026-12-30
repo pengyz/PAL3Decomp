@@ -11819,5 +11819,25 @@
       "verdict": "resolved",
       "note": "review-pmf-cleanup 第4轮 PASS（无 P0/P1）；main loop S2 249/249 errors 0 match 4406/4698 L1 1457；16 tests/106 passed；check PASS；失败路径 fail-closed 已覆盖（单参/零参/非代码区/多变量/嵌套/span 校验顺序）"
     }
+  },
+  {
+    "id": "ev_0667",
+    "subject": "P-A16 dead hardcode cleanup + UICursor lvars",
+    "claim": "Removed P-A16 dead entries (NavFaceLayer BBTY, PalScriptFadeInTimer this[16], RenderTarget nVal, RoleCameraCtrl m_time) and dead P-A21 __vftable/P-A22 pVolMod blocks; migrated UICursor::Update v11 declaration type to annotation lvars; kept CEffModel placement-return (active via prior generic placement-new) and MiniGame1 this[2] as documented annotation debt (pending binary evidence for the offset field, not proven A-class); main loop S2 249/249 errors 0 L1 1457 matched 4406/4698",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py",
+      "data/annotations/structs/UICursor.json",
+      "docs/audit/2026-12-29-annotation-first-cleanup.md §13",
+      "/tmp/main_loop_pa16.log",
+      "/tmp/main_loop_pa16b.log"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-31",
+    "resolved": {
+      "date": "2026-12-31",
+      "verdict": "resolved",
+      "note": "review 复核 FAIL→已修：docs/UICursor note 区分 decomp 与 stage5 生成形态；MiniGame1 改记待补证 annotation 债（非 A 类定谳）；ev authority 降 B；CEffModel 证据改为 /tmp/main_loop_pa16.log 仅证明 S2 248/249+CEffModel 符号未解析，C2440:113 为当次 probe 观察、原文被后续成功 loop 覆盖；CHANGE_LOG 已同步；main loop S2 249/249 errors 0 L1 1457 matched 4406/4698 link0; check PASS; 7 files 70 tests/106 target passed."
+    }
   }
 ]

@@ -375,3 +375,30 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
 - 后续待办（不在本批）：`stage5_fixup.py:3100` `gbvecptr`→`(gbVec3D *)`、P-A16 游戏名正则
   （`:3921-3950`）、`gbOBBox::GetCenter`/`gbVec3D::operator-`（`:7318-7336`）仍是待审计的
   按类名硬编码。
+
+## 13. 2026-12-31 P-A16 dead 规则清理 + UICursor lvars 迁移
+
+- 清理 `pipeline/gen/stages/stage5_fixup.py` 的 P-A16 死条目/硬编码：
+  - 删除 P-A16 ②NavFaceLayer/BBTY、③PalScriptFadeInTimer `this[16]`、⑦RenderTarget
+    `nVal`、⑧RoleCameraCtrl `m_time` 文本替换（生成物中均无 active 命中）；
+  - 删除 P-A21 `__vftable` 与 P-A22 `pVolMod` 替换（0 active 命中）；
+  - P-A16 ⑥UICursor `v11` 声明由 `UICursor.json` 0x00535120 的 `lvars={"v11":"int"}`
+    承接（decomp 是 `v10 = (Iostream_init *)operator new(8u); ... v11 = Iostream_init::Iostream_init(v10);`，
+    stage5 生成形态才是 `v10 = new Iostream_init(); v11 = (int)v10;`；旧规则正是把声明从 Iostream_init* 改成 int）；
+  - 保留两项并记账：①CEffModel placement-ctor return 变体（删除后首次 loop 失败：`/tmp/main_loop_pa16.log`
+    记有 probe EXIT=1、S2 248/249、未解析 `??0CEffModel@@QAE@XZ`/`?Reset@CEffModel@@QAEPAHXZ`（当次完整 probe 输出另见第三个符号 `?CreateInstance@CEffModel`，该完整输出未保留）；
+    当次 probe 输出另观察到 `pal3/src/Effect/CEffModel.cpp:113 C2440: 'return': cannot convert from 'class CEffModel' to 'void *'`，
+    该行原文日志随后被成功 loop 覆盖，未保留；恢复后 `/tmp/main_loop_pa16b.log` 绿；暂记 A 类 source-shape 例外）；
+    ④MiniGame1 `this[2]` → 地址算术（decomp 用 v4 做 vtable 分发）——**尚未补到该偏移字段的二进制证据，
+    属待补证 annotation 债，不是已证明的 A 类不可表达**；在补齐 MiniGame1 该偏移字段/annotation 前暂留
+    单点规则，follow-up 需查 MiniGame1 `this + 2*sizeof(MiniGame1)` 的字段归属与类型。
+- 验证（main loop，Python 3.10）：apply 68.2s / export 299.3s / codegen 209.7s /
+  probe 171.0s / codegen-post 5.1s / match 100.1s；**S2 249/249、errors 0、match EXIT=0、
+  L1 1457**，matched 4406/4698，link 五桶 0；`check` PASS（0 new errors，7 warnings）。
+- 教训：判断“规则是否 active”不能只看规则执行后的生成物（被规则替换后当然 0 命中），
+  也不能只看 decomp 原文（前序 generic transform 可能产生目标形态）；需以“删除后编译 +
+  full loop”实测为准。本次即通过该实测发现 CEffModel 规则仍活跃并恢复。
+- 后续待办（不在本批）：P-A24 `std::_Xlen` 16 处 active、sret `gbOBBox::GetCenter`/
+  `gbVec3D::operator-`、`_c2664_cast` 的 `gbvecptr`/`ccbuiptr`、`m_pData`/`m_btnPar`/`m_lpDI`
+  字段特化净 JSON 透传、gbGfxManager 矩阵规则、`fixups.json` 的 `ptr_return_funcs`/`dword_member_addr_561` 分类。
+

@@ -63,7 +63,11 @@
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(Update): int(int,double); 原注解无"
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(Update): int(int,double); 原注解无",
+  "lvars": {
+   "v11": "int"
+  },
+  "lvars_note": "旧 P-A16 硬编码把 Hex-Rays 的 Iostream_init *v11 改成 int；decomp 为 v10=(Iostream_init*)operator new(8u); v11=Iostream_init::Iostream_init(v10);（stage5 生成形态才是 new Iostream_init()/(int)v10）；现按 annotation lvars 承接，声明类型由 emit_cpp 应用"
   },
   "0x00541cc0": {
    "name": "Update",

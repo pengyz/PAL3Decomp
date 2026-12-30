@@ -4083,58 +4083,20 @@ def _run_inner(code, ctx):
             r'(\*\(_DWORD \*\)&\w+\[\d+\]) = %s;' % re.escape(_an4),
             r'\1 = (DWORD)&%s[0];' % _an4, code)
 
-    # P-A16 (2026-11-10) 单点歼灭批次——13 个 1 错单元(影响面排序)
-    # ①CEffModel: placement ctor return 变体(P-A13 return 形态)
-    # v1 也覆盖（CEffModel.cpp:111 唯一 active 形态；二进制 0x4cfd00 尾跳构造
-    # 0x4cfc70），保留构造调用，不再由 batch531 丢弃构造。
+    # P-A16 (2026-11-10) 单点歼灭批次——保留 CEffModel 与 MiniGame1 两型；
+    # 其余条目已证实 dead 或迁移到 annotation：②BBTY/③this[16]/⑦RenderTarget nVal/
+    # ⑧m_time 生成物无 active 命中；⑥UICursor v11 已由 UICursor.json 0x00535120 的
+    # lvars={v11:int} 承接。①CEffModel 的 placement ctor return 形态由前序
+    # generic placement-new 变换产生（decomp 原文是 return CEffModel::CEffModel(v1);
+    # 已验证直接去掉会令 CEffModel.cpp:113 C2440），A 类。④MiniGame1 仍是
+    # `this[2]` 型（Hex-Rays int 槽接收对象下标，真值=地址算术），是待补
+    # MiniGame1 该偏移字段二进制证据的 annotation 债（尚非 A 类定谳）。
     code = re.sub(
         r'return\s+([A-Za-z_]\w*)->CEffModel::CEffModel\(\);',
         r'return new ((void *)\1) CEffModel();', code)
-    # ②NavFaceLayer: thunk jmp 0x452570(5B) 的 Hex-Rays 虚方法调用错归属
-    #   汇编: e9 0b000000 jmp 0x452570 = 尾跳到 0x452570(下一函数)
-    #   修复: 删非法非静态调用(thunk 的 eax 链传递返回值)
-    code = code.replace('  UITitle_BBTY::_nearby_452570();\n', '')
-    # ③PalScriptFadeInTimer: this[16] 对象下标==0 比较
-    #   → 偏移读: 类尺寸×16 处的字节是否为0(BOOL检查)
-    code = code.replace(
-        'return this[16] == 0;',
-        'return (*(unsigned char *)((char *)this + 16 * sizeof(*this))) == 0;')
-    # ④MiniGame1: v4 = this[2] → this+2*sizeof = 地址算术(decomp 用 v4 做 vtable 分发)
     code = code.replace(
         'v4 = this[2];\n  if ( v4 )',
         'v4 = *(int *)((char *)this + 2 * sizeof(MiniGame1));\n  if ( v4 )')
-    # ⑤[退役 2026-11-11] CGameData v10 对齐替换——全局裸文本 replace 误伤面实证:
-    #   decomp 原文两处均为自洽 `int *v10`(CCBUI:0x4AB2B0 全 int* 指针赋值;
-    #   CGameData:0x44F8D0 赋值带 (CCBUI*) cast), 硬替换把 CCBUI 的 v10
-    #   推成 void* ⇒ 解引用 C2100 ×3(474-476)。CGameData 的真实需求由
-    #   lvars 注解承接(methods[0x0044F8D0].lvars = {v10: CCBUI *})——
-    #   数据驱动、按地址、带证据, 替代全局文本猜改。
-    # ⑤' int *v10 声明类型错位(CCBUI* 赋值)' 原文保留于 git 历史 (42c1a2540 之前)
-    # ⑥UICursor: v11 声明类型错位(Iostream_init* vs int 赋值)
-    code = code.replace(
-        'Iostream_init *v11; // eax',
-        'int v11; // eax  [P-A16: 声明类型对齐(int)v10]')
-    # ⑦RenderTarget: nVal 类型对齐
-    code = code.replace(
-        'const char **nVal; // [esp+0x14] [ebp-0x104]',
-        'int nVal; // [esp+0x14] [ebp-0x104]  [P-A16: 类型对齐(int)&off]')
-    # ⑧RoleCameraCtrl: LODWORD 对 float 成员赋 int 值——m_needscriptdel 的 BOOL→DWORD 位转换
-    code = code.replace(
-        'LODWORD(this->m_time) = this->m_needscriptdel;',
-        'LODWORD(this->m_time) = (unsigned long)this->m_needscriptdel;')
-
-
-    # P-A21 (2026-11-11) __vftable 成员访问修正——VC6 virtual 类 vptr 是编译器隐式的，
-    #   Hex-Rays 渲染的 this->__vftable 需要转译为 *(void**)this
-    code = re.sub(r'\bthis->\s*__vftable\b', '*(void **)this', code)
-    code = re.sub(r'\bthis->\s*__vftable\b', '*(void **)this', code)  # 可能双次
-
-    # P-A22 (2026-11-11) pVolMod→m_pModObj 成员名对齐（gbengine_internal.h 已改，此处兼容旧生成物引用）
-    code = code.replace('.pVolMod', '.m_pModObj')
-    code = code.replace('->pVolMod', '->m_pModObj')
-
-    # P-A21 (2026-11-11) __vftable 成员访问修正——VC6 virtual 类 vptr 是编译器隐式的
-    code = re.sub(r'this->\s*__vftable', '*(void **)this', code)
 
     # P-A24 (2026-11-11) std namespace cast——`(((std *)v9))->std::_Xlen()`
     #   Hex-Rays 把 std::string 内部方法调用渲染为 namespace cast → C2882。
