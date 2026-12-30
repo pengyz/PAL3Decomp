@@ -3251,10 +3251,6 @@ def _c2664_cast(kind, arg):
         return '(char *)(%s)' % a
     if kind == 'floatptr':
         return '(float *)(%s)' % a
-    if kind == 'gbvecptr':
-        return '(gbVec3D *)(%s)' % a
-    if kind == 'ccbuiptr':
-        return '(CCBUI **)(%s)' % a
     if kind == 'fileptr':
         m = re.match(r'^\((?:int|unsigned int|long|unsigned long|_DWORD)\s*\)\s*(.+)$', a)
         if m:
@@ -4088,15 +4084,13 @@ def _run_inner(code, ctx):
     # ⑧m_time 生成物无 active 命中；⑥UICursor v11 已由 UICursor.json 0x00535120 的
     # lvars={v11:int} 承接。①CEffModel 的 placement ctor return 形态由前序
     # generic placement-new 变换产生（decomp 原文是 return CEffModel::CEffModel(v1);
-    # 已验证直接去掉会令 CEffModel.cpp:113 C2440），A 类。④MiniGame1 仍是
-    # `this[2]` 型（Hex-Rays int 槽接收对象下标，真值=地址算术），是待补
-    # MiniGame1 该偏移字段二进制证据的 annotation 债（尚非 A 类定谳）。
+    # 已验证直接去掉会令 CEffModel.cpp:113 C2440），A 类。④MiniGame1 的
+    # `this[2]` 已迁移到通用 `_fix_this_index_int`（按函数上下文类名取 sizeof），
+    # 不再是类名硬编码；其真实字段/布局仍是 annotation 债（待补证）。
     code = re.sub(
         r'return\s+([A-Za-z_]\w*)->CEffModel::CEffModel\(\);',
         r'return new ((void *)\1) CEffModel();', code)
-    code = code.replace(
-        'v4 = this[2];\n  if ( v4 )',
-        'v4 = *(int *)((char *)this + 2 * sizeof(MiniGame1));\n  if ( v4 )')
+    code = _fix_this_index_int(code, getattr(ctx, 'cls_name', None) if ctx is not None else None)
 
     # P-A24 (retired 2026-12-31) std namespace cast / std::_Xlen() rule:
     # current decomp already emits `std::_Xlen();` (or has no `((std *)vN)` form);
@@ -7232,6 +7226,47 @@ def _fix_single_use_float_local(code, global_types=None):
         skip.add(i)
         skip.add(assign_idx)
     return '\n'.join(line for idx, line in enumerate(lines) if idx not in skip)
+
+
+def _fix_this_index_int(code, cls_name):
+    """Generic `int v = this[N];` -> byte-offset load using the real class size.
+
+    Hex-Rays renders a DWORD load at `this + N*sizeof(Cls)` as `this[N]` when
+    the class layout is incomplete; assigning that object-typed element to an
+    `int` local is not valid C++.  This is generic pointer arithmetic, not a
+    class-specific rewrite: the class name comes from the function context.
+    """
+    if not cls_name:
+        return code
+    masked = _mask_noncode(code)
+    names = set(re.findall(r'\bint\s+(\w+)\s*;', masked))
+    if not names:
+        return code
+    # Reject ambiguous/shadowed names: require exactly one declaration of the
+    # local (any type) so a nested shadow cannot be rewritten as the outer int.
+    safe = set()
+    control = {'if', 'while', 'for', 'switch', 'return', 'sizeof', 'case'}
+    for name in names:
+        pat = re.compile(
+            r'\b([A-Za-z_]\w*)\s*(?:\*\s*)*%s\s*(?:\[[^\]]*\])*\s*(?:;|=|,|\))'
+            r'|\(\s*\*\s*%s\s*\)' % (re.escape(name), re.escape(name)))
+        decls = [m for m in pat.finditer(masked)
+                 if (m.group(1) is None or m.group(1) not in control)]
+        if len(decls) == 1:
+            safe.add(name)
+    if not safe:
+        return code
+    out = []
+    last = 0
+    for m in re.finditer(r'\b(\w+) = this\[(\d+)\];', masked):
+        name, idx = m.group(1), m.group(2)
+        if name not in safe:
+            continue
+        out.append(code[last:m.start()])
+        out.append('%s = *(int *)((char *)this + %s * sizeof(%s));' % (name, idx, cls_name))
+        last = m.end()
+    out.append(code[last:])
+    return ''.join(out)
 
 
 def run(code, ctx):

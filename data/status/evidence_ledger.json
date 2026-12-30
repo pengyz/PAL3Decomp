@@ -11857,5 +11857,81 @@
       "verdict": "resolved",
       "note": "decomp grep 0 ((std *) hits; main loop 68.7/307.7/215.7/177.2/5.4/104.6s S2 249/249 errors0 match 4406/4698 L1 1457 link0"
     }
+  },
+  {
+    "id": "ev_0669",
+    "subject": "P-A16 this[N] int-store generic transform",
+    "claim": "Replaced MiniGame1-specific this[2] rewrite with generic _fix_this_index_int(ctx.cls_name); removed unused gbvecptr/ccbuiptr cast kinds; main loop S2 249/249 errors 0 L1 1457",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py",
+      "tests/test_this_index_int.py",
+      "docs/audit/2026-12-29-annotation-first-cleanup.md §13.2",
+      "/tmp/main_loop_thisindex.log"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-31",
+    "resolved": {
+      "date": "2026-12-31",
+      "verdict": "resolved",
+      "note": "main loop 69.0/319.7/215.1/171.9/5.2/108.0s S2 249/249 errors0 match 4406/4698 L1 1457 link0"
+    }
+  },
+  {
+    "id": "ev_0670",
+    "subject": "P-A16 this[N] helper hardening (masking/shadow)",
+    "claim": "Hardened _fix_this_index_int with _mask_noncode and unique-declaration guard; added comments/strings/shadow tests (4 total); main loop S2 249/249 errors 0 L1 1457",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py",
+      "tests/test_this_index_int.py",
+      "docs/audit/2026-12-29-annotation-first-cleanup.md §13.2",
+      "/tmp/main_loop_thisindex2.log"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-31",
+    "resolved": {
+      "date": "2026-12-31",
+      "verdict": "resolved",
+      "note": "review P1 fix; main loop 68.1/306.2/239.0/183.2/5.2/104.2s S2 249/249 errors0 match 4406/4698 L1 1457 link0"
+    }
+  },
+  {
+    "id": "ev_0671",
+    "subject": "P-A16 this[N] helper pointer/array shadow hardening",
+    "claim": "Extended unique-declaration regex to pointer/array shadow declarations; tests 6 passed; main loop S2 249/249 errors 0 L1 1457",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py",
+      "tests/test_this_index_int.py",
+      "docs/audit/2026-12-29-annotation-first-cleanup.md §13.2",
+      "/tmp/main_loop_thisindex3.log"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-31",
+    "resolved": {
+      "date": "2026-12-31",
+      "verdict": "resolved",
+      "note": "main loop 67.4/306.4/223.3/174.4/5.3/102.4s S2 249/249 errors0 match 4406/4698 L1 1457 link0"
+    }
+  },
+  {
+    "id": "ev_0672",
+    "subject": "P-A16 this[N] multidimensional array shadow support",
+    "claim": "Added multidimensional array shadow recognition (7 tests); main loop S2 249/249 errors 0 L1 1457",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py",
+      "tests/test_this_index_int.py",
+      "docs/audit/2026-12-29-annotation-first-cleanup.md §13.2",
+      "/tmp/main_loop_thisindex4.log"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-31",
+    "resolved": {
+      "date": "2026-12-31",
+      "verdict": "resolved",
+      "note": "main loop 67.3/306.3/213.9/173.8/5.3/103.8s S2 249/249 errors0 match 4406/4698 L1 1457 link0"
+    }
   }
 ]

@@ -409,3 +409,13 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
 - main loop：apply 68.7s / export 307.7s / codegen 215.7s / probe 177.2s / codegen-post 5.4s /
   match 104.6s；**S2 249/249、errors 0、match EXIT=0、L1 1457**（matched 4406/4698），link 0。
 
+### 13.2 Generic `this[N]` int-store transform and dead cast-kind removal
+
+- `pipeline/gen/stages/stage5_fixup.py`：P-A16 的 `v4 = this[2]` MiniGame1 专用替换改为通用
+  `_fix_this_index_int(code, cls_name)`：当函数上下文有类名且函数内声明了 `int vN;` 时，
+  `vN = this[N];` 统一改写为 `vN = *(int *)((char *)this + N * sizeof(<ctx class>));`；
+  类名来自 `ctx.cls_name`，不再硬编码。新增 `tests/test_this_index_int.py`（7 tests：类名来源/无类名或非 int 不命中、注释与字符串不被改写、同名遮蔽含指针/数组/多维数组声明 fail-closed）。
+- `_c2664_cast` 的 `gbvecptr` / `ccbuiptr` 两个无调用者的类专用 cast kind 已删除（dead code）。
+- main loop（hardening 后）：apply 67.3s / export 306.3s / codegen 213.9s / probe 173.8s / codegen-post 5.3s /
+  match 103.8s；**S2 249/249、errors 0、match EXIT=0、L1 1457**（matched 4406/4698），link 0。
+
