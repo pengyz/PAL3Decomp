@@ -311,3 +311,12 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   `LONG*→int*` 指针符号例外（见上，非外部 API）。`PtrVec::m_bInitFlag` 的 `char` 选择由调用形推断，
   evidence_level 已降为 B；`include/pal3/ida_defs.h` 未有净改动。`ptr_return_funcs` 4 个 CRT/Win32 名和
   `dword_member_addr_561` 通用模式仍未处理，下一批另议。
+
+## 11. Dead hardcode cleanup (2026-12-30, ev_0665)
+- 删除 `stage5_fixup.py` 中 P-A10 codecvt/CCBStage 源形态替换块与 `GetSys`→`UIScene::GetSys`
+  硬编码正则。依据：当前 active `asm/pal3/decomp` 与生成 `pal3/src` 对
+  `j_j_codecvt_base`/`std::codecvt_base`/`do_always_noconv`/裸 `GetSys(` 均为 0 命中，
+  旧规则是死代码。若未来重现，须走 annotation/通用机制，禁止按类名硬编码。
+- 验证：worktree `loop --stages codegen,probe,match --skip-ida-if-fresh`：
+  codegen 309.1s / probe 245.4s / codegen-post 8.4s / match 153.4s；
+  **S2 249/249、errors 0、match EXIT=0、L1 1457**（持平），link 五桶 0。

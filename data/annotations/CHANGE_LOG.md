@@ -7301,3 +7301,6 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
   codegen-post 8.3s / match 154.6s；**S2 249/249、errors 0、match EXIT=0、L1 1457**、matched 4406/4726、
   link 五桶 0；`[metric]` L1 字节 43602 / 重定位覆盖 12703 (29.1%) / 隐藏差异 9126 (20.9% L1 / 71.8% reloc)；
   L1 rate 1457/4155=35.1%。
+
+## 2026-12-30 — stage5 死硬编码清理（ev_0665）
+- 删除 P-A10 codecvt/CCBStage 源形态替换块与 `GetSys`→`UIScene::GetSys` 硬编码正则（active decomp/生成源均 0 命中）；worktree loop S2 249/249、errors 0、L1 1457 持平。

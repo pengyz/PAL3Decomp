@@ -4029,43 +4029,9 @@ def _run_inner(code, ctx):
         r'->([A-Z]\w*)::((?:_tail_|_gap_|_pad_|_todo_)[A-Za-z0-9_]*(?:\[[^\]]*\])?)',
         r'->\2', code)
 
-    # P-A10 (2026-11-09) Hex-Rays delete 展开形态合并——虚析构 thunk 错归属 +
-    #   operator delete 双语句 → C++ delete 单语句。
-    #   病灶(CCBStage L1560): `(((j_j_codecvt_base *)v10))->j_j_codecvt_base::
-    #   do_always_noconv(); operator delete(v10);` —— Hex-Rays 把虚析构槽调用
-    #   错归属到 std 类名(j_j_=双thunk前缀),产生 C2653/C2248/C2059 级联
-    #   (CCBStage.cpp 102 错的主级联源——CEffectSystem 等后续引用全被
-    #   编译器错乱状态污染成 C2653)。
-    #   语义: 槽位调用(经vtable)=虚析构 + operator delete = `delete expr` ✓
-    #   (B 面 _scalar_dtor→delete 家族同款等价变换)
-    # v2 (2026-11-10): 三形态——虚析构槽调用按成员真实类型改显式析构调用
-    # (m_pCam=CCBStageCam* / m_pCamControl=CCBCamControl* / m_TempStorageNGH=Actor*,
-    #  CCBStage.h 成员声明取证)。delete 展开: 槽调用=析构,operator delete 保留。
-    # 孤立槽调用(无 operator delete 配对)→ 显式析构调用(p->~T(), VC6 合法,
-    # 语义=槽位虚析构)。错归属类名(std::codecvt_base/j_j_codecvt_base)一并消除。
-    code = code.replace(
-        '(((j_j_codecvt_base *)this->m_pCamControl))->j_j_codecvt_base::do_always_noconv();\n'
-        '              operator delete(v10);',
-        'delete ((CCBCamControl *)v10);')
-    code = code.replace(
-        '(((std::codecvt_base *)m_pCam))->do_always_noconv();',
-        'm_pCam->~CCBStageCam();')
-    code = code.replace(
-        '(((std::codecvt_base *)m_TempStorageNGH))->do_always_noconv();',
-        'm_TempStorageNGH->~Actor();')
-    # v2b: 错归属 cast 污染的赋值行(Hex-Rays 数据流反向污染——
-    # 槽调用解析到 codecvt_base 后,成员重赋值行也用了错 cast →
-    # 后续 ~T() 显式析构报 C2300 静态类型错)
-    # v2c: 局部变量声明行才是类型源头(Hex-Rays local_vars 错型遮蔽成员)
-    code = code.replace('std::codecvt_base *m_pCam; // ecx',
-                        'CCBStageCam *m_pCam; // ecx')
-    code = code.replace('std::codecvt_base *m_TempStorageNGH; // ecx',
-                        'Actor *m_TempStorageNGH; // ecx')
-    code = code.replace('m_pCam = (std::codecvt_base *)this->m_pCam;',
-                        'm_pCam = (CCBStageCam *)this->m_pCam;')
-    code = code.replace('m_TempStorageNGH = (std::codecvt_base *)this->m_TempStorageNGH;',
-                        'm_TempStorageNGH = (Actor *)this->m_TempStorageNGH;')
-
+    # P-A10 codecvt/CCBStage 源形态替换已于 2026-12-30 删除：当前 active decomp 与
+    # 生成源均无 j_j_codecvt_base/std::codecvt_base/do_always_noconv 命中，旧函数名硬编码
+    # 为死代码；如未来重现，先补 annotation/通用机制，不再按类名硬编码。
     # P-A4 RETIRED (2026-12-21, ev_0475): Hex-Rays leaked undeclared identifier
     #   `Buffer` in CCBAttackSequen::InitCombatSlot was the annotated global
     #   0x017a89e8 (now g_szCombatSlotButtonTexturePath, char[256]); synthesizing
@@ -4084,9 +4050,8 @@ def _run_inner(code, ctx):
     #   实测 CGameData.cpp:284 C2535/_vftable not a member。
     code = re.sub(r'\b([A-Za-z_][\w]*)->_vftable\b', r'*(void **)\1', code)
 
-    # UIScene::GetSys is a static method but Hex-Rays calls it without scope.
-    code = re.sub(r'(?<!::)\bGetSys\s*\(', 'UIScene::GetSys(', code)
-
+    # GetSys 静态限定硬编码已于 2026-12-30 删除：当前 active decomp 无裸 GetSys 调用；
+    # 如未来重现，应由 annotation/静态方法通用限定机制处理，不再写死 UIScene。
     # Win32 `ShowWindow` 被继承来的 1 参成员遮蔽 ⇒ 非限定的 **2 实参**调用补 `::`
     # （机制由真实 MSVC6 编译复现；安全性见该函数上方注释；11 处真实站点全部 2 实参）
     code = _qualify_win32_showwindow(code)
