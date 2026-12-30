@@ -262,3 +262,44 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   codegen-post 8.6s / match 168.3s；**S2 249/249、errors 0、match EXIT=0、L1 1457**、matched 4406/4726、
   link 五桶 0；`AGENTS.md` 基线已同步 1457。
 - **未采纳**：不恢复 `_CONST_FOLDED_GLOBALS_BY_METHOD` 等函数级表；不按函数名做 RandLerpF 特判。
+
+## 第十批：c2664 函数级 cast 表清理（ev_0664；worktree L1 1457 持平）
+
+- **病灶**：`pipeline/gen/fixups/fixups.json` 的 `c2664_named_calls` 有 20 条按函数名/API 名的
+  强制 cast 规则。初始对照实验把 20 条全部禁用 ⇒ probe **S2 241/249、8 个失败单元、16 个新 C2664**；
+  第一轮 annotation/generic 修复后仍禁用 c2664 ⇒ **S2 246/249、6 个 C2664**；说明规则中混有真实类型系统
+  补丁与大量掩盖 annotation/局部类型缺失的噪声。
+- **通用机制**：
+  - `pipeline/gen/ref_params.py`：裸 gbengine 引用函数名增加 game-annotation 遮蔽判定（阻止
+    `RoleSystem::GetPosition(float*, int)` 被 `gbSound3DNode::GetPosition(gbVec3D&)` 裸键误剥 `&`）；
+    引用参数支持指针算术实参（`p+1` → `*(p+1)`）。
+  - `pipeline/gen/stages/emit_cpp.py` + `transform.py`：`TransformContext` 携带函数地址；
+    lvars override 支持已初始化声明，位置/指针局部可由 annotation 覆盖。
+  - `pipeline/gen/stages/stage5_fixup.py`：F83 寄存器局部提升时读取 `lvars`（`reg_EBX/reg_EDI`
+    等指针注解），并按注解指针类型为赋值行补显式 cast；`cast_reg_ptr_rhs` 跳过已由 lvars
+    类型化的指针局部。
+- **annotation 修改**：`SaleUI::InitCombatUI` v65 `_DWORD*`→`int`；`CCBUICtrl::InitUI_4E3D90`
+  v3 `void*`→`HWND`；`ScriptVM::ExecuteBlock` reg_EBX→`float*`；`RoleSystem::AdvanceToTarget`
+  reg_EBX→`gbVec3D*`、reg_EDI→`float*`；`ScriptSystemData` 0xfb0 区按 `globals.json` 拆分为
+  `m_nFindScriptState/flags/list/count/.../m_nConditionalCleanupState` 字段；`PtrVec::m_bInitFlag`
+  `unsigned char`→`char`。`include/pal3/ida_defs.h` BinkOpen 保持 `void*`（不改变外部原型）。
+- **规则清理**：`c2664_named_calls` 由 20 条降到 3 条：2 条外部 Bink API cast（`BinkOpen` arg0 void*、
+  `BinkCopyToBuffer` arg1 void*，`include/pal3/ida_defs.h` 原型保持 `void*`）+ 1 条游戏方法指针符号例外
+  （`ComparePointers` arg2 int*，调用点 `gbBinkVideo.cpp:2324` 传 `&i->m_rect.top`，`tagRECT` 字段为
+  Windows `LONG*`，不改 RECT 类型就无法用 annotation 消去）。其余 17 条删除；`ComparePointers` 明确
+  记录为已接受的游戏方法指针符号例外，不再声称“全部是外部 API/ABI 边界”。同时移除
+  `_fix_c2664_named_calls_impl` 中 env-gated 的硬编码游戏函数名分支（多行合并改为规则表驱动）。
+- **测试**：新增 `tests/test_ref_params_game_shadow.py` 4 passed（bare-key 遮蔽、qualified 剥离、
+  指针算术 ref 参数）；更新 `tests/test_c2664_batch.py`/`test_c2664_buckets.py`/`test_fixup_migration.py`
+  以匹配 3 条剩余规则（合计含 shadow 22 passed）并补 3 条规则回归；`test_stage5_single_use_float_local.py`
+  + `test_stage5_volatile_locals.py` 15 passed。既有 `tests/test_ref_params_tos.py` 为 **6 failed/7 passed
+  （main 同源）**，既含空格期望差异，也含行为差异（如 `Translate(&vec)` 未改写、`RightMultiply(&m2)` 变 `*m2`），
+  非本批引入，不冒充“仅空格”。其余既有测试见块内记录。
+- **验证**（worktree 完整 loop，Python 3.10；输入变化因此实际跑 apply/export）：apply 109.3s /
+  export 491.2s / codegen 308.6s / probe 246.2s / codegen-post 8.3s / match 149.1s；
+  **S2 249/249、errors 0、match EXIT=0、L1 1457（持平）**、matched 4406/4726、link 五桶 0。
+  禁用 c2664 的对照实验阶段见上（241/249→246/249→恢复 3 条后 249/249）；主库权威 loop 待合并后运行。
+- **未采纳/边界**：`BinkOpen/BinkCopyToBuffer` 为外部 Bink API 原型 cast；`ComparePointers` 为游戏方法
+  `LONG*→int*` 指针符号例外（见上，非外部 API）。`PtrVec::m_bInitFlag` 的 `char` 选择由调用形推断，
+  evidence_level 已降为 B；`include/pal3/ida_defs.h` 未有净改动。`ptr_return_funcs` 4 个 CRT/Win32 名和
+  `dword_member_addr_561` 通用模式仍未处理，下一批另议。

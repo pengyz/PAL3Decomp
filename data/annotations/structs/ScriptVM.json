@@ -3,40 +3,40 @@
   "pdb_size": 4,
   "known_members": {
     "0xac": {
-     "name": "m_unk_0xac",
-     "type": "char[2]",
-     "source": "B: gap prefix 0xac-0xae, no access in class interval",
-     "evidence_level": "B"
+      "name": "m_unk_0xac",
+      "type": "char[2]",
+      "source": "B: gap prefix 0xac-0xae, no access in class interval",
+      "evidence_level": "B"
     },
     "0xae": {
-     "name": "m_unk_0xae",
-     "type": "unsigned char",
-     "source": "B: 0x00424C2C 8a 86 ae 00 00 00 mov al,BYTE PTR [esi+0xae]; 0x00425096 88 86 ae 00 00 00 mov BYTE PTR [esi+0xae],al",
-     "evidence_level": "B"
+      "name": "m_unk_0xae",
+      "type": "unsigned char",
+      "source": "B: 0x00424C2C 8a 86 ae 00 00 00 mov al,BYTE PTR [esi+0xae]; 0x00425096 88 86 ae 00 00 00 mov BYTE PTR [esi+0xae],al",
+      "evidence_level": "B"
     },
     "0xaf": {
-     "name": "m_unk_0xaf",
-     "type": "unsigned char",
-     "source": "B: 0x00424FFB 8a 86 af 00 00 00 mov al,BYTE PTR [esi+0xaf]",
-     "evidence_level": "B"
+      "name": "m_unk_0xaf",
+      "type": "unsigned char",
+      "source": "B: 0x00424FFB 8a 86 af 00 00 00 mov al,BYTE PTR [esi+0xaf]",
+      "evidence_level": "B"
     },
     "0xb0": {
-     "name": "m_unk_0xb0",
-     "type": "char[36]",
-     "source": "B: gap 0xb0-0xd4, no access in class interval",
-     "evidence_level": "B"
+      "name": "m_unk_0xb0",
+      "type": "char[36]",
+      "source": "B: gap 0xb0-0xd4, no access in class interval",
+      "evidence_level": "B"
     },
     "0xd4": {
-     "name": "m_nVmScratchD4",
-     "type": "unsigned int",
-     "source": "B: 0x00424D61 8b 86 d4 00 00 00 mov eax,DWORD PTR [esi+0xd4]; repeated 0x00424E01/0x00424EEA",
-     "evidence_level": "B"
+      "name": "m_nVmScratchD4",
+      "type": "unsigned int",
+      "source": "B: 0x00424D61 8b 86 d4 00 00 00 mov eax,DWORD PTR [esi+0xd4]; repeated 0x00424E01/0x00424EEA",
+      "evidence_level": "B"
     },
     "0xd8": {
-     "name": "m_nVmScratchD8",
-     "type": "unsigned int",
-     "source": "B: 0x00424D6A 8b 8e d8 00 00 00 mov ecx,DWORD PTR [esi+0xd8]; repeated 0x00424E0A/0x00424EF3",
-     "evidence_level": "B"
+      "name": "m_nVmScratchD8",
+      "type": "unsigned int",
+      "source": "B: 0x00424D6A 8b 8e d8 00 00 00 mov ecx,DWORD PTR [esi+0xd8]; repeated 0x00424E0A/0x00424EF3",
+      "evidence_level": "B"
     },
     "0x4": {
       "name": "m_bufHead",
@@ -82,13 +82,15 @@
       "evidence_level": "unverified"
     },
     "0xa0": {
-      "name": "m_nTodo_0A0", "name_note": "地址后缀 0x0A0 即本成员偏移；仅结构位证据，语义务未证。",
+      "name": "m_nTodo_0A0",
+      "name_note": "地址后缀 0x0A0 即本成员偏移；仅结构位证据，语义务未证。",
       "type": "int",
       "source": "binary_scan:1refs",
       "evidence_level": "unverified"
     },
     "0xa4": {
-      "name": "m_nTodo_0A4", "name_note": "地址后缀 0x0A4 即本成员偏移；仅结构位证据，语义务未证。",
+      "name": "m_nTodo_0A4",
+      "name_note": "地址后缀 0x0A4 即本成员偏移；仅结构位证据，语义务未证。",
       "type": "int",
       "source": "binary_scan:1refs",
       "evidence_level": "unverified"
@@ -245,14 +247,14 @@
       "source": "disasm 0x424cd8; decomp gbVisNode::SetTimeScale",
       "evidence_level": "A",
       "name_note": "0x424cd8/0x424ce6/0x424d13 mov ecx,[esi+0x5c]；decomp 对该指针调 gbVisNode::SetTimeScale 与虚槽24"
-    }
-  ,
+    },
     "0x104": {
       "name": "m_aScriptRuntimeState",
       "type": "unsigned char[536]",
       "source": "A级 hole: 536B unmodeled record; access hits within [reg+0x104, +536); record-level state, field-level unproven",
       "evidence_level": "B"
-    }},
+    }
+  },
   "binary_size": 888,
   "methods": {
     "0x0042cd90": {
@@ -416,7 +418,11 @@
         "params": [],
         "varargs": false,
         "pending": false
-      }
+      },
+      "lvars": {
+        "reg_EBX": "float *"
+      },
+      "lvars_evidence": "ExecuteBlock 中 reg_EBX 两处赋值均为 (float *)&v...，作为 PalScriptMgr::CmdUpdateRolePath(float*) 实参传入；按使用形改 float*"
     },
     "0x0042cb70": {
       "name": "FightInfo",

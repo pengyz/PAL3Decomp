@@ -230,6 +230,59 @@ import os
 import json as _json
 
 _MEMBER_TYPE_CACHE = None
+_GAME_METHOD_PARAMS_CACHE = None
+
+
+def _game_method_params():
+    """name -> list of parameter-type lists from game struct annotations.
+
+    The gbengine registry also emits arity-insensitive bare-name keys; a bare
+    key such as ``GetPosition`` would otherwise rewrite a game method call
+    (e.g. ``RoleSystem::GetPosition(float*, int)``) using the gbengine
+    reference signature.  These are game-owned methods and must not be
+    governed by the gbengine table.  Lazy + cached; read via annotation_view.
+    """
+    global _GAME_METHOD_PARAMS_CACHE
+    if _GAME_METHOD_PARAMS_CACHE is None:
+        try:
+            import annotation_view as _av
+        except ImportError:  # pragma: no cover - package/script dual entry
+            from pipeline.gen import annotation_view as _av
+        out = {}
+        root = _av.structs_dir()
+        for _path, d in _av.iter_structs(root):
+            for _addr, m in (d.get('methods') or {}).items():
+                if not isinstance(m, dict):
+                    continue
+                name = m.get('name')
+                if not name:
+                    continue
+                params = (m.get('sig_model') or {}).get('params') or []
+                out.setdefault(name, []).append(params)
+        _GAME_METHOD_PARAMS_CACHE = out
+    return _GAME_METHOD_PARAMS_CACHE
+
+
+def _bare_ref_name_shadowed_by_game(name, ref_indices):
+    """True when a game annotation has a same-name method whose ref slot is
+    not a reference (or is absent).  A bare gbengine key is unsafe then."""
+    methods = _game_method_params().get(name)
+    if not methods:
+        return False
+    if isinstance(ref_indices, dict):
+        indices = set()
+        for idxmap in ref_indices.values():
+            indices.update(idxmap)
+    else:
+        indices = set(ref_indices)
+    for params in methods:
+        for i in indices:
+            t = ''
+            if i < len(params) and isinstance(params[i], dict):
+                t = str(params[i].get('type') or '').strip()
+            if not t.endswith('&'):
+                return True
+    return False
 
 
 def _member_type_index():
@@ -328,6 +381,16 @@ def _fix_single_ref_arg(arg, vt=None, ref_type=None):
     deref_m = re.match(r'^\s*\*\s*((?:stru|byte|word|dword|flt|dbl|unk)_[0-9A-Fa-f]+)\s*$', arg)
     if deref_m and ref_type:
         return '*(%s *)&%s' % (ref_type, deref_m.group(1))
+    # Case 3a: pointer arithmetic on a local pointer (`p + 1`) for a reference
+    # parameter.  Evidence: the local is declared as a pointer in this
+    # function; taking a reference to the addressed element is `*(p + 1)`.
+    # gbRay::IsColTriangle(&v7[1], ...) is decompiled as `v7+1` and previously
+    # required a per-function c2664 refexpr rule.
+    arith_m = re.match(r'^(\s*)(\w+)\s*([+-])\s*([0-9]+)\s*$', arg)
+    if arith_m:
+        _kind = (vt.get(arith_m.group(2)) or {}).get('kind')
+        if _kind == 'ptr':
+            return arith_m.group(1) + '*(' + arg.strip() + ')'
     # Case 3: plain identifier (simple variable name, NOT numeric constants)
     ident_m = re.match(r'^(\s*)(\w+)\s*$', arg)
     if ident_m and not ident_m.group(2).isdigit():
@@ -403,6 +466,12 @@ def _fix_ref_params(code, ctx=None):
     """
     vt = _build_var_types(code, ctx) if ctx is not None else {}
     for func_name, ref_indices in _GB_REF_PARAM_FUNCS.items():
+        # A bare gbengine name must not rewrite a same-named game method whose
+        # annotation does not have a reference at the same slot (e.g.
+        # RoleSystem::GetPosition(float*, int) was having `&` stripped by the
+        # gbSound3DNode::GetPosition(gbVec3D&) bare key).
+        if '::' not in func_name and _bare_ref_name_shadowed_by_game(func_name, ref_indices):
+            continue
         # B 修：限定键（`Cls::fn`）与裸名双形——限定形按全名匹配（类消歧），
         # 元数感知值（dict{arity:set}）按实参数选位（gbMatrixStack::Rotate 双载）
         if '::' in func_name:

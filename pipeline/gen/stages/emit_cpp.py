@@ -1054,7 +1054,7 @@ def _apply_lvar_overrides(code, addr):
                 lambda mm: mm.group(1) + decl_text + ';' + tail,
                 code, count=1)
             continue
-        pat = re.compile(r'(?m)^(\s*)([\w ]+\**)\s*' + re.escape(var) + r'\s*;([^\n]*)$')
+        pat = re.compile(r'(?m)^(\s*)([\w ]+\**)\s*' + re.escape(var) + r'\s*(=\s*[^;]*)?;([^\n]*)$')
         m = pat.search(code)
         if not m:
             key = ('nodecl', addr, var)
@@ -1063,7 +1063,8 @@ def _apply_lvar_overrides(code, addr):
                 print('[L-VAR] WARN: %s 覆盖 %s 但函数体内无声明行（参数变量？）' % (addr, var))
             continue
         old_decl = m.group(2).strip()
-        code = pat.sub(lambda mm: mm.group(1) + newtype + ' ' + var + ';' + mm.group(3),
+        init = m.group(3) or ''
+        code = pat.sub(lambda mm: mm.group(1) + newtype + ' ' + var + init + ';' + mm.group(4),
                        code, count=1)
         if re.fullmatch(r'(?:const\s+)?float', newtype.strip()):
             code = _adapt_float_lvar_assignments(code, var)
@@ -1198,7 +1199,7 @@ def generate_class_cpp(cls_name, methods):
             + _ann_flags_for(cls_name, m.get('addr', ''))))
         ctx = make_context(cls_name, m['method'], sig=m.get('sig', ''),
                            stub_registry=_stub_reg,
-                           flags=_mflags)
+                           flags=_mflags, addr=m.get('addr', ''))
         code = _apply_lvar_overrides(m['code'].strip(), m['addr'])
         code = run_transforms(code, ctx)
         code = _strip_nullsub_calls(code)  # [#722] 空体不发射调用符号
@@ -1495,7 +1496,7 @@ def generate_free_funcs_cpp(funcs, atexit_aliases=None):
         return _code[:_m.start(2)] + _inner + _code[_m.end(2):]
     for f in funcs:
         ctx = make_context('', f['name'], sig=f.get('sig', ''), is_free=True,
-                           stub_registry=_stub_reg)
+                           stub_registry=_stub_reg, addr=f.get('addr', ''))
         code = _apply_lvar_overrides(f['code'].strip(), f['addr'])
         code = run_transforms(code, ctx)
         code = _strip_nullsub_calls(code)  # [#722] 空体不发射调用符号

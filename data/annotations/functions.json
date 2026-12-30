@@ -3097,7 +3097,7 @@
  },
  "0x00431e70": {
   "name": "InitConditionalCleanupState",
-  "name_note": "0x431e70 体 `mov ecx,0xd8c2e8; jmp 0x434470` = 对 g_ScriptSystemData +0xfd0 容器调用 InitScriptContainer(char?)（28B init）；PalScriptMgr ctor (0x431e60) call 本函数后 atexit(ConditionalCleanup)（0x431e90 守卫位+PtrArray::Remove(&m_nCmdFD0)）；调用点 0x431e65 call 0x431e70。语义名 InitConditionalCleanupState（初始化 ConditionalCleanup 清理的容器状态）。",
+  "name_note": "0x431e70 体 `mov ecx,0xd8c2e8; jmp 0x434470` = 对 g_ScriptSystemData +0xfd0 容器调用 InitScriptContainer(char?)（28B init）；PalScriptMgr ctor (0x431e60) call 本函数后 atexit(ConditionalCleanup)（0x431e90 守卫位+PtrArray::Remove(&m_nConditionalCleanupState)）；调用点 0x431e65 call 0x431e70。语义名 InitConditionalCleanupState（初始化 ConditionalCleanup 清理的容器状态）。",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；返回 PtrArray* 0 参；调用面 PalScriptMgr ctor | [函数19登记批 收编形] 声明收编形（extern 兜底）（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建 | [batch link2-core 2026-12-18] 实体=对 g_ScriptSystemData 内嵌容器的 init thunk（mov ecx,全局; jmp InitScriptContainer 0x434470），非单例 getter；改语义名并去 declaration_only 使定义发射（0x431e70→ConditionalCleanup 容器，0x431ec0→FindScript 容器）。",
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",
@@ -3114,7 +3114,7 @@
  },
  "0x00431ec0": {
   "name": "InitFindScriptState",
-  "name_note": "0x431ec0 体 `mov ecx,0xd8c2c8; jmp 0x434470`；PalScriptMgr::OpenSCE (0x431eb0) call 本函数后 atexit(FindScript)（0x431ee0 守卫位+PtrArray::Remove(&m_nTodo_FB0)）⇒ 初始化 FindScript 清理的容器状态；调用点 0x431eb5 call 0x431ec0。语义名 InitFindScriptState。",
+  "name_note": "0x431ec0 体 `mov ecx,0xd8c2c8; jmp 0x434470`；PalScriptMgr::OpenSCE (0x431eb0) call 本函数后 atexit(FindScript)（0x431ee0 守卫位+PtrArray::Remove(&m_nFindScriptState)）⇒ 初始化 FindScript 清理的容器状态；调用点 0x431eb5 call 0x431ec0。语义名 InitFindScriptState。",
   "source": "[函数19登记批 2026-10-16] A 级：idapro decompile 本体 + xrefs 调用面（跨单元被调⇒全局函数面）；签名带约定前缀（发射器 decl 解析需前缀——无前缀致声明跳过⇒C2065，ArraySort/FileSysDestory 对照实证）；返回 PtrArray* 0 参；调用面 PalScriptMgr::OpenSCE | [函数19登记批 收编形] 声明收编形（extern 兜底）（双注冲突按门禁处方声明收编=extern 兜底形） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建 | [batch link2-core 2026-12-18] 实体=对 g_ScriptSystemData 内嵌容器的 init thunk（mov ecx,全局; jmp InitScriptContainer 0x434470），非单例 getter；改语义名并去 declaration_only 使定义发射（0x431e70→ConditionalCleanup 容器，0x431ec0→FindScript 容器）。",
   "source_note": "[evidence:B 2026-10-21·降级] 原证据引用 decomp/Hex-Rays 文本 = **循环**（decomp 依赖 IDB 类型=我们写入的投影）。按证据分级规则降 **B 级**（可落盘但须标注）。**待补 A 级**：objdump opcode / 访问形 / ret N / 值位型常量。",
   "evidence_level": "B",

@@ -40,10 +40,10 @@ def test_three_migrated_plugins_registered_and_enabled():
 
 
 def test_wrapper_matches_impl_c2664():
-    src = 'x = BinkSetVolume(v, 0);'
+    src = 'x = BinkOpen(v, 0);'
     got = stage5_fixup._fix_c2664_named_calls(src)
-    want = stage5_fixup._fix_c2664_named_calls_impl(src, {'BinkSetVolume': (0, 'int')})
-    assert got == want == 'x = BinkSetVolume((int)(unsigned long)(v), 0);'
+    want = stage5_fixup._fix_c2664_named_calls_impl(src, {'BinkOpen': (0, 'voidptr')})
+    assert got == want == 'x = BinkOpen((void *)(v), 0);'
 
 
 def test_wrapper_matches_impl_561():
@@ -53,7 +53,7 @@ def test_wrapper_matches_impl_561():
 
 
 def test_dry_run_does_not_rewrite(monkeypatch):
-    src = 'x = BinkSetVolume(v, 0);'
+    src = 'x = BinkOpen(v, 0);'
     monkeypatch.setenv('PAL3_FIXUP_DRY_RUN', '1')
     assert stage5_fixup._fix_c2664_named_calls(src) == src
     monkeypatch.delenv('PAL3_FIXUP_DRY_RUN')

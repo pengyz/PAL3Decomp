@@ -4,9 +4,9 @@
  "known_members": {
   "0x0": {
    "name": "m_bInitFlag",
-   "type": "unsigned char",
-   "source": "[布局重建 20261123] InitAction@0x53A060 写 [this]=1B(mov [eax],dl)——首字节 init 标记",
-   "evidence_level": "verified"
+   "type": "char",
+   "source": "[布局重建 20261123] InitAction@0x53A060 写 [this]=1B(mov [eax],dl)——首字节 init 标记；[2026-12-30] 与 AddSoundEntry(char*) 传参形一致，signedness 二进制不可观测，改 char；[证据等级 B 2026-12-30] 1B init 写为 A，char signedness 仅由 AddSoundEntry(char*) 调用形推断，非直接二进制观测",
+   "evidence_level": "B"
   },
   "0x4": {
    "name": "m_begin",

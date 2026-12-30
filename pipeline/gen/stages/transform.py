@@ -31,12 +31,13 @@ class TransformContext:
     classless_names: object = None
     # 直接基类名（经 annotation_view.base_names；用于 ctor 冗余显式基构造清理）
     base_names: object = None
+    addr: str = ''
 
 
 _MEMBER_INDEX_CACHE = None
 
 
-def make_context(cls_name, method_name, sig='', is_free=False, stub_registry=None, flags=None):
+def make_context(cls_name, method_name, sig='', is_free=False, stub_registry=None, flags=None, addr=''):
     is_ctor = (method_name == cls_name) if cls_name else False
     is_dtor = (method_name == '~%s' % cls_name) if cls_name else False
     if is_dtor and sig:
@@ -104,7 +105,7 @@ def make_context(cls_name, method_name, sig='', is_free=False, stub_registry=Non
         stub_registry=stub_registry,
         member_index=member_index, classless_names=classless_names,
         base_names=base_names,
-        flags=flags)
+        flags=flags, addr=addr)
 
 
 def _thunk_keep_tailjump(code, ctx, is_thunk):

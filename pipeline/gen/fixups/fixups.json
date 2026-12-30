@@ -13,29 +13,9 @@
       "enabled": true,
       "priority": 5330,
       "layer": "C",
-      "note": "#628 从 stage5_fixup._C2664_RULES 迁入；规则表在这里，代码在 plugins.py",
+      "note": "#628 migrated; 2026-12-30 reduced from 20 to 3 C++ source-cast rules: 2 external Bink API casts (BinkOpen arg0 void*, BinkCopyToBuffer arg1 void*, include/pal3/ida_defs.h prototypes) + 1 game pointer-sign exception ComparePointers arg2 int* (gbBinkVideo.cpp:2324 passes &i->m_rect.top, tagRECT LONG*; no annotation-only fix without altering Windows RECT). Other 17 rules replaced by annotations/generic mechanisms; no other game-name rules.",
       "data": {
         "rules": {
-          "PtrArray::SetAt": [
-            0,
-            "int"
-          ],
-          "RoleSystem::GetPosition": [
-            0,
-            "addr"
-          ],
-          "CCBUICtrl::SendWindowMessage": [
-            0,
-            "hwnd"
-          ],
-          "CCBUICtrl::FormatCombatBuffer": [
-            0,
-            "hwnd"
-          ],
-          "SendMessageA": [
-            0,
-            "hwnd"
-          ],
           "BinkOpen": [
             0,
             "voidptr"
@@ -44,63 +24,9 @@
             1,
             "voidptr"
           ],
-          "BinkSetVolume": [
-            0,
-            "int"
-          ],
-          "PtrArray::CopyRange": [
-            0,
-            "intptr"
-          ],
-          "PalScript::CopyFrom": [
-            0,
-            "charptr"
-          ],
           "ComparePointers": [
             2,
             "intptr"
-          ],
-          "AddSoundEntry": [
-            1,
-            "charptr"
-          ],
-          "LoadAudioFromFile": [
-            1,
-            "fileptr"
-          ],
-          "gbRay::IsColTriangle": [
-            [
-              1,
-              "refexpr"
-            ],
-            [
-              2,
-              "refexpr"
-            ]
-          ],
-          "SetMoveTarget": [
-            0,
-            "floatptr"
-          ],
-          "Vec3Cross": [
-            2,
-            "gbvecptr"
-          ],
-          "NormalizeDirection": [
-            0,
-            "floatptr"
-          ],
-          "CmdUpdateRolePath": [
-            0,
-            "floatptr"
-          ],
-          "CCBSystem::CreateUIObj": [
-            0,
-            "ccbuiptr"
-          ],
-          "UIPushButton::CreateFromTemplate": [
-            1,
-            "int"
           ]
         }
       },

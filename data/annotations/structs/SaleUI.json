@@ -701,9 +701,9 @@
    "sig_note": "2026-11-18 mangle硬真值全量定谳(InitCombatUI): int(int,int); 原注解无",
    "lvars": {
     "v36": "_DWORD *",
-    "v65": "_DWORD *"
+    "v65": "int"
    },
-   "lvars_evidence": "remarkbuf dword 读出值=指针, 0x118[v] 下标走查→指针型"
+   "lvars_evidence": "v65 decomp _DWORD* 但 LOBYTE(v65) 写入且 CreateFromTemplate(...,int) 传参；使用形证明为 32-bit 标量，改 int（旧 c2664 CreateFromTemplate arg1 规则因此错配）"
   },
   "0x00461c50": {
    "name": "InitMode",
@@ -785,7 +785,7 @@
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
-"params": [
+    "params": [
      {
       "type": "int *",
       "name": "v3"

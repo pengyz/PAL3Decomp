@@ -698,14 +698,18 @@
   "0x004e3d90": {
    "evidence_level": "unverified",
    "name": "InitUI_4E3D90",
-     "name_note": "地址后缀依据：本条键 0x004e3d90；旧名后缀 `_4E3D90` 是该偏移/VA 的十六进制低段，仅作地址消歧、无独立语义；保留原名。",
+   "name_note": "地址后缀依据：本条键 0x004e3d90；旧名后缀 `_4E3D90` 是该偏移/VA 的十六进制低段，仅作地址消歧、无独立语义；保留原名。",
    "sig_model": {
     "cc": "thiscall",
     "params": [],
     "pending": false,
     "return": "void",
     "varargs": false
-   }
+   },
+   "lvars": {
+    "v3": "HWND"
+   },
+   "lvars_evidence": "v3 由 GetDlgItem HWND v4 赋值并传入 SendMessageA(HWND)；decomp void* 为寄存器类型推断失真，改 HWND"
   },
   "0x004e4a80": {
    "evidence_level": "unverified",
@@ -765,7 +769,9 @@
   },
   "0x004e53c0": {
    "evidence_level": "verified",
-   "flags": ["static"],
+   "flags": [
+    "static"
+   ],
    "name": "SendWindowMessage",
    "name_note": "[565 A级] 原始体不读ecx、ret0、实参取自[esp+4]/[esp+8] ⇒ cdecl static（无this）；20261123 thiscall裁决与体证据冲突，按机器码改正",
    "sig_model": {
@@ -788,7 +794,9 @@
   },
   "0x004e53e0": {
    "evidence_level": "verified",
-   "flags": ["static"],
+   "flags": [
+    "static"
+   ],
    "name": "FormatCombatBuffer",
    "name_note": "[565 A级] 原始体不读ecx、ret0、实参取自[esp+4]/[esp+8] ⇒ cdecl static（无this）；20261123 thiscall裁决与体证据冲突，按机器码改正",
    "sig_model": {
@@ -1164,7 +1172,7 @@
    "name": "WriteNimbusToPlayerMgr",
    "sig_model": {
     "cc": "thiscall",
-"params": [
+    "params": [
      {
       "type": "UIWnd **",
       "name": "v7"

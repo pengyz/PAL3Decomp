@@ -7280,3 +7280,20 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
   主库权威 loop（合并后，Python 3.10）：apply 106.1s / export 503.6s / codegen 327.6s / probe 273.6s /
   codegen-post 8.6s / match 168.3s；S2 249/249、errors 0、match EXIT=0、L1 1457、matched 4406/4726、
   link 五桶 0。
+
+## 2026-12-30 c2664 函数级 cast 表清理（ev_0664；worktree L1 1457 持平）
+
+- `pipeline/gen/fixups/fixups.json` 的 `c2664_named_calls` 20 条降为 3 条：2 条外部 Bink API cast
+  （`BinkOpen` arg0 void*、`BinkCopyToBuffer` arg1 void*）+ 1 条游戏方法指针符号例外
+  （`ComparePointers` arg2 int*，`gbBinkVideo.cpp:2324` 传 `&i->m_rect.top`，`tagRECT` 字段为 Windows
+  `LONG*`，不改 RECT 类型无法用 annotation 消去）；其余 17 条由 annotation lvars、`ScriptSystemData`
+  字段拆分、`PtrVec` char、`ref_params` 遮蔽/指针算术、F83 指针 lvars 与赋值 cast 通用机制替代。
+  同步移除 `_fix_c2664_named_calls_impl` 中 env-gated 的硬编码游戏函数名分支（多行合并改为规则表驱动）。
+  更新 `tests/test_c2664_batch.py`/`test_c2664_buckets.py`/`test_fixup_migration.py` 匹配 3 条剩余规则；
+  新增 `tests/test_ref_params_game_shadow.py` 4 passed（合计 22 passed）。
+- worktree 完整 loop：apply 109.3s / export 491.2s / codegen 308.6s / probe 246.2s /
+  codegen-post 8.3s / match 149.1s；S2 249/249、errors 0、match EXIT=0、L1 1457（持平）、
+  matched 4406/4726、link 五桶 0。对照阶段：20 条全禁用 ⇒ S2 241/249、8 失败单元、16 C2664；
+  第一轮修复后仍禁用 ⇒ S2 246/249、6 C2664；恢复 3 条后 S2 249/249。`tests/test_ref_params_tos.py`
+  为 main 同源 6 failed/7 passed（含行为与空格差异，非本批引入）；`PtrVec::m_bInitFlag` evidence_level
+  降为 B（char signedness 由调用形推断）。

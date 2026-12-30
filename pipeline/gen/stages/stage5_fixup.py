@@ -272,10 +272,24 @@ def _apply_text_substitutions(code, ctx):
         # `<Cls> *reg_X = this;`（R3 位移门：[N] 按 sizeof(Cls) 缩放——8692 恒等式证）
         # 无别名证 ⇒ `unsigned long reg_X = 0;`（现行为——R2 末位形态扫描留批）
         _cls = getattr(ctx, 'cls_name', None) if ctx is not None else None
+        # [L-VAR] lvars annotations may override the lifted register locals;
+        # F83 declarations are injected here (after emit_cpp's lvars pass), so
+        # consult the single annotation reader at the declaration point.
+        _lv_ov = {}
+        try:
+            _a = getattr(ctx, 'addr', '') if ctx is not None else ''
+            if _a:
+                import annotation_view as _av_reg
+                _lv_ov = _av_reg.lvar_overrides(_a) or {}
+        except Exception:
+            _lv_ov = {}
         _decls = []
         for _p in sorted(_assigned_regs):
             _rn = 'reg_' + _p[1:]
-            if _cls and re.search(r'\b%s\s*=\s*this\s*;' % re.escape(_rn), code):
+            _ovty = _lv_ov.get(_rn)
+            if isinstance(_ovty, str) and _ovty.strip():
+                _decls.append('    %s %s = 0;\n' % (_ovty.strip(), _rn))
+            elif _cls and re.search(r'\b%s\s*=\s*this\s*;' % re.escape(_rn), code):
                 _decls.append('    %s *%s = this;\n' % (_cls, _rn))
             else:
                 _decls.append('    unsigned long %s = 0;\n' % _rn)
@@ -283,6 +297,23 @@ def _apply_text_substitutions(code, ctx):
         _i = code.find('{')
         if _i != -1:
             code = code[:_i + 1] + '\n' + _decls + code[_i + 1:]
+        # Pointer-typed lvars need integer casts in assignments rewritten to the
+        # annotated pointer type (Hex-Rays emitted (unsigned long) because the
+        # local was previously a scalar register slot).
+        for _p in sorted(_assigned_regs):
+            _rn = 'reg_' + _p[1:]
+            _ovty = _lv_ov.get(_rn)
+            if isinstance(_ovty, str) and '*' in _ovty:
+                _ty = _ovty.strip()
+                _pat = re.compile(
+                    r'(?m)^(\s*)%s\s*=\s*(?!=)([^;\n]+);(\s*//[^\n]*)?$' % re.escape(_rn))
+                def _ptr_cast(_m, _rn=_rn, _ty=_ty):
+                    _rhs = _m.group(2).strip()
+                    if _rhs == '0' or _rhs.startswith('(' + _ty):
+                        return _m.group(0)
+                    return '%s%s = (%s)(%s);%s' % (
+                        _m.group(1), _rn, _ty, _rhs, _m.group(3) or '')
+                code = _pat.sub(_ptr_cast, code)
         # 【批 5 回退（2026-09-29 零回归门）】cast_reg_assignments 接线撤销——
         # 实测真新增 15（UIScene +13：类值/指针链 RHS 铸坏成员访问 C2227/2228；
         # PAL3 +2：类值铸 C2679；ScriptVM 60→102 级联）⇒ 无条件 `(unsigned long)` 铸
@@ -2972,9 +3003,12 @@ def _fix_561_dword_member_addr_impl(code):
 def _fix_c2664_named_calls_impl(code, rules):
     if os.environ.get('PAL3_DISABLE_444_C2664'):
         return code
-    # [#504] 多行调用先合并成一行：表格规则原先只处理单行，BinkOpen 的
-    # 第二处在换行后带实参，规则从未命中。合并只作用于「已知表格规则且括号未闭合」的行。
+    # [#504] 多行调用先合并成一行：只合并「调用名在规则表中且括号未闭合」的行。
+    # 规则表本身是唯一数据面，不硬编码任何游戏函数名。
     _legacy = bool(os.environ.get('PAL3_DISABLE_504_C2664'))
+    _rule_names = sorted({k.split('::')[-1] for k in rules})
+    _rule_call_re = (re.compile(r'\b(?:' + '|'.join(map(re.escape, _rule_names)) + r')\s*\(')
+                     if _rule_names else None)
     _merged, _buf = [], None
     for _ln in code.split('\n'):
         if _buf is not None:
@@ -2982,7 +3016,8 @@ def _fix_c2664_named_calls_impl(code, rules):
             if _buf.count('(') <= _buf.count(')'):
                 _merged.append(_buf); _buf = None
             continue
-        if (not _legacy) and _ln.count('(') > _ln.count(')') and re.search(r'\bBinkOpen\s*\(', _ln):
+        if (not _legacy) and _rule_call_re is not None and _ln.count('(') > _ln.count(')') \
+                and _rule_call_re.search(_ln):
             _buf = _ln
             continue
         _merged.append(_ln)
@@ -2993,21 +3028,12 @@ def _fix_c2664_named_calls_impl(code, rules):
         for m in _C2664_CALL.finditer(ln):
             callee = m.group('callee')
             rule = rules.get(callee) or rules.get(callee.split('::')[-1])
-            if _legacy:
-                _tail = callee.split('::')[-1]
-                if _tail == 'CmdUpdateRolePath':
-                    rule = (1, 'floatptr')
-                elif _tail == 'LoadAudioFromFile':
-                    rule = (1, 'int')
-                elif _tail == 'IsColTriangle':
-                    rule = None
             if not rule:
                 continue
             # 顶层的「返回型 + Cls::Name(」是函数定义/声明行，不是调用，不能改实参
             if re.match(r'^[A-Za-z_]\w*[\w\s\*&:<>,]*\s+[A-Za-z_]\w*::[A-Za-z_]\w*\s*\(', ln):
                 continue
-            _no_semi_ok = ('IsColTriangle' in callee) or ('CmdUpdateRolePath' in callee)
-            if ';' not in ln[m.end():] and not _no_semi_ok:
+            if ';' not in ln[m.end():]:
                 continue
             # 取到与本调用匹配的右括号
             depth, j = 1, m.end()
@@ -4333,7 +4359,20 @@ def _run_inner(code, ctx):
         except Exception:
             _mem_names = set()
         code = qualify_shadowed_free_calls(code, _load_free_func_names(), _mem_names)
-    code = cast_reg_ptr_rhs(code)
+    _reg_skip = set()
+    try:
+        _addr = getattr(ctx, 'addr', '') if ctx is not None else ''
+        if _addr:
+            try:
+                from pipeline.gen import annotation_view as _av_skip
+            except Exception:
+                import annotation_view as _av_skip
+            for _k, _v in (_av_skip.lvar_overrides(_addr) or {}).items():
+                if isinstance(_v, str) and '*' in _v:
+                    _reg_skip.add(_k)
+    except Exception:
+        _reg_skip = set()
+    code = cast_reg_ptr_rhs(code, skip_names=_reg_skip)
     # R1 后置：F83 改名/铸形之后 reg_X 才与 &EXPR 同现；再扫一次下标基址形。
     code = forward_addr_reg_uses(code)
     # [#375] 具名全局+成员 的重叠视图分解：g_X.m → owner.path.m（规则级，表来自注解 globals）
@@ -4905,12 +4944,14 @@ def qualify_shadowed_free_calls(code, free_names, member_names):
     return code
 
 
-def cast_reg_ptr_rhs(code):
+def cast_reg_ptr_rhs(code, skip_names=None):
     """`reg_X = (T *)expr;` ⇒ `reg_X = (unsigned long)(T *)expr;`
 
     等价变换：指针值→整型标量，32-bit 下同宽 4 字节，位不变。
     只认**顶层显式指针铸**形态；类值 / 裸指针变量 / 指针链成员 RHS 不匹配 ⇒ 豁免
     （2026-09-29 无条件铸回退教训：那类 RHS 的显式铸会改变重载决议）。
+    skip_names: reg locals whose declaration was overridden to a pointer type
+    via lvars annotations (must not be cast back to unsigned long).
     """
     if not code or 'reg_' not in code:
         return code
@@ -4921,6 +4962,8 @@ def cast_reg_ptr_rhs(code):
         masked = code
     spans = []
     for m in _RE_REG_PTR_RHS.finditer(masked):
+        if skip_names and m.group('lhs').split('=')[0].strip() in skip_names:
+            continue
         pre = masked[max(0, m.start() - 2):m.start()]
         # 语句边界：行首或 `;{}` 之后（非边界保守不动）
         if pre.strip() and not pre.rstrip().endswith((';', '{', '}')):
