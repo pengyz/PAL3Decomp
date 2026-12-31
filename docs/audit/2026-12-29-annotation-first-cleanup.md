@@ -529,3 +529,16 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
 - 证据：ev_0677（A/resolved）。独立复核 `review-vcall-general` 最终 PASS。主库权威 full loop：apply 68.1s / export 310.6s /
   codegen 219.7s / probe 282.6s / codegen-post 5.3s / match 104.1s；S2 **249/249**、errors **0**、match EXIT=0、
   L1 **1468**（+4）、matched 4406/4698、link 0；基线更新为 1468。
+
+## 19. 2026-12-31 CUtil::m_pBattleSystem 类型归正为 CCBStage*（L1 1468→1469）
+
+- 病灶：`data/annotations/structs/CUtil.json` 0x6cc `m_pBattleSystem` 旧类型 `char *`（IDB 兼容占位），但
+  `CUtil::InitGameSystems 0x5232b0` 明确 `operator new(0xA4128)` 后调用 `CCBStage::CCBStage` 并赋给该字段，
+  随后以 `CCBStage::SetWeaponSlotB/SetWeaponSlotA/UpdateWeaponSlots` 使用；`CUtil::Update 0x523820` 对该对象做
+  vtable +0x18（slot 索引 6 = `CCBStage::OnMessage`）虚派发。类型改为 `CCBStage *`（ev_0678）。
+- 验证：worktree full loop：apply 75.9 / export 325.2 / codegen 219.5 / probe 280.7 / codegen-post 5.6 / match 109.0s；
+  S2 249/249、errors 0、match EXIT=0、L1 **1469**（+1：`CUtil::DispatchCommand`）、matched 4406/4698、link 0；
+  L1 identity 无丢失。生成 `CUtil::DispatchCommand` 出现 `CCBStage *m_pBattleSystem` 与
+  `CCBStage::...` 直接调用；`CUtil::Update` 直接生成 `m_pBattleSystem->OnMessage(...)` 虚调用
+  （`CUtil::~CUtil` 中的 `CCBStage::**` PMF 在 `CUtil.cpp:75`，非 Update）。
+- 证据：ev_0678（A/open，待复核/合并）。

@@ -53,10 +53,10 @@
   },
   "0x6cc": {
    "name": "m_pBattleSystem",
-   "type": "char *",
+   "type": "CCBStage *",
    "source": "decomp:InitGameSystems_new(0xA4128)_large_combat_obj",
-   "note": "replaced void* with char* (IDB struct compat)",
-   "evidence_level": "unverified"
+   "note": "ev_0678: InitGameSystems_new allocates operator new(0xA4128) and constructs CCBStage; uses CCBStage::SetWeaponSlotB/A and UpdateWeaponSlots; Update/DispatchCommand use CCBStage vtable +0x18 (slot index 6 = OnMessage)",
+   "evidence_level": "A"
   },
   "0x6d0": {
    "name": "m_pListView",
