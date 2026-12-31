@@ -12022,5 +12022,24 @@
       "verdict": "resolved",
       "note": "review-vcall-general final PASS; worktree loop L1 1468 (+4, no lost); merged main ce03220a4; main authoritative loop S2 249/249 errors 0 L1 1468."
     }
+  },
+  {
+    "id": "ev_0678",
+    "subject": "CUtil m_pBattleSystem type",
+    "claim": "CUtil 0x6cc m_pBattleSystem is CCBStage*, not char*: InitGameSystems_new 0x5232b0 allocates operator new(0xA4128), constructs CCBStage (size 0xA4128), assigns to field, and uses CCBStage::SetWeaponSlotB/SetWeaponSlotA/UpdateWeaponSlots; CUtil::Update 0x523820 and DispatchCommand 0x523e80 dispatch CCBStage vtable +0x18 (slot index 6 = OnMessage).",
+    "evidence_refs": [
+      "asm/pal3/decomp/CUtil_InitGameSystemsvoid_005232b0.json",
+      "asm/pal3/decomp/CUtil_Updatefloat_00523820.json",
+      "asm/pal3/decomp/CUtil_DispatchCommandint_00523e80.json",
+      "data/annotations/structs/CUtil.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-31",
+    "resolved": {
+      "date": "2026-12-31",
+      "verdict": "resolved",
+      "note": "review-cutil-battletype final PASS; worktree loop L1 1469 (+1 CUtil::DispatchCommand, 0 lost); merged main 1511338e8; main authoritative loop S2 249/249 errors 0 L1 1469."
+    }
   }
 ]

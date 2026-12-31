@@ -541,4 +541,8 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   L1 identity 无丢失。生成 `CUtil::DispatchCommand` 出现 `CCBStage *m_pBattleSystem` 与
   `CCBStage::...` 直接调用；`CUtil::Update` 直接生成 `m_pBattleSystem->OnMessage(...)` 虚调用
   （`CUtil::~CUtil` 中的 `CCBStage::**` PMF 在 `CUtil.cpp:75`，非 Update）。
-- 证据：ev_0678（A/open，待复核/合并）。
+- 证据：ev_0678（A/resolved）。独立复核 `review-cutil-battletype` 首轮 FAIL（slot 24 误写、PMF 位置误述、
+  check PASS 无依据），修正为 vtable +0x18（slot 索引 6 = OnMessage）、Update 直接虚调用/析构中 PMF、
+  删除无依据 check 声明后复核 PASS。主库权威 full loop：apply 66.0s / export 303.9s / codegen 208.7s /
+  probe 170.0s / codegen-post 5.7s / match 115.9s；S2 **249/249**、errors **0**、match EXIT=0、
+  L1 **1469**（+1）、matched 4406/4698、link 0；基线更新为 1469。
