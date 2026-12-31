@@ -9,7 +9,105 @@
    "evidence_level": "unverified"
   }
  },
- "methods": {},
+ "vtables": [
+   {
+    "addr": "0x0056aaf0",
+    "base": "SceneMap",
+    "slots": [
+     {
+      "addr": "0x004209e0",
+      "name": "ResetInternal"
+     },
+     {
+      "addr": "0x004202a0",
+      "name": "AllocSlotData"
+     },
+     {
+      "addr": "0x00420910",
+      "name": "~SceneMapObj"
+     }
+    ],
+    "source": "raw .rdata 0x56aaf0..0x56aafc = [0x4209e0,0x4202a0,0x420910]; ctor 0x4208f0 writes vptr 0x56aaf0; complete dtor 0x420930 writes 0x56aaf0; PDB SceneMapObj size 20 base SceneMap.",
+    "evidence_level": "binary_ctor_write"
+   }
+  ],
+ "methods": {
+  "0x004208f0": {
+   "name": "SceneMapObj",
+   "source": "binary A: ctor 0x4208f0 calls SceneMap ctor 0x420250, writes vptr 0x56aaf0, clears [esi+0x10]; array init at 0x41f6f0 pushes offset 0x4208f0 (element size 0x14, 2 elements); PDB reference SceneMapObj::SceneMapObj.",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "flags": [
+    "ctor"
+   ],
+   "flags_evidence": "body calls base ctor 0x420250, writes vptr 0x56aaf0, clears m_scene@0x10; array-init ctor reference 0x41f6f0"
+  },
+  "0x004209e0": {
+   "name": "ResetInternal",
+   "source": "binary A: vtable 0x56aaf0 slot0; body writes 0 to [ecx+0x10] then jmp 0x4202f0 (SceneMap::ResetInternal); base slot0 0x4202f0 int thiscall. Old RoleSystem sig_model int(int,uint,int) was stale from wrong base; old RoleSystem name ResetState (C9 chain name ResetInternal).",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "flags": [
+    "override"
+   ],
+   "override_of": "0x004202f0",
+   "flags_evidence": "SceneMap vtable 0x56aad8 slot0=0x4202f0; SceneMapObj vtable 0x56aaf0 slot0=0x4209e0",
+   "adjudication": "confirmed"
+  },
+  "0x00420910": {
+   "name": "~SceneMapObj",
+   "source": "binary A: vtable 0x56aaf0 slot2 deleting dtor; body 0x420910 calls complete dtor 0x420930, tests flag, operator delete 0x541d10 (ret 4); ctor 0x4208f0 writes vptr 0x56aaf0.",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "void *",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": null
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "sig_note": "A: deleting dtor ABI 1 stack param (binary body ret 4; PDB ??_GSceneMapObj returns void* with uint flags); old RoleSystem entry params=[int].",
+   "flags": [
+    "dtor",
+    "deleting"
+   ],
+   "flags_evidence": "vtable 0x56aaf0 slot2=0x420910; deleting body call complete 0x420930 + flag test + operator delete 0x541d10"
+  },
+  "0x00420930": {
+   "name": "~SceneMapObj",
+   "source": "binary A: complete dtor 0x420930 writes vptr 0x56aaf0 then jmp 0x420290 (SceneMap complete dtor); product of deleting 0x420910; array init 0x41f6f0+4F references.",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "role": "complete_dtor",
+   "flags": [
+    "dtor"
+   ],
+   "product_of": "0x00420910",
+   "name_note": "complete dtor 0x420930: mov [ecx],0x56aaf0; jmp 0x420290; deleting companion 0x420910."
+  }
+ },
  "base_size": 16,
  "bases": [
   {

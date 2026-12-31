@@ -2,7 +2,7 @@
  "date": "2026-11-16",
  "judgement": "表归属=ctor/dtor机器码写表(.rdata立即数存储); CONFIRMED⊆写集",
  "stats": {
-  "CONFIRMED": 61,
+  "CONFIRMED": 63,
   "EXTRA": 5,
   "NO_TABLES": 40,
   "NO_EVIDENCE": 39,
@@ -1314,20 +1314,6 @@
    "extra": [],
    "missing": []
   },
-  "RoleSystem": {
-   "verdict": "CONFIRMED",
-   "sec_evidence": {
-    "0x0056aad8": "disp0x0写(ctor)"
-   },
-   "annotated": [
-    "0x0056aad8"
-   ],
-   "written": [
-    "0x0056aad8"
-   ],
-   "extra": [],
-   "missing": []
-  },
   "SaleUI": {
    "verdict": "CONFIRMED",
    "sec_evidence": {
@@ -2019,6 +2005,49 @@
    "extra": [
     "0x0056a9c0"
    ],
+   "missing": []
+
+  },
+  "SceneMap": {
+   "verdict": "CONFIRMED",
+   "sec_evidence": {
+    "0x0056aad8": "ctor 0x420250 writes vptr 0x56aad8"
+   },
+   "annotated": [
+    "0x0056aad8"
+   ],
+   "written": [
+    "0x0056aad8"
+   ],
+   "extra": [],
+   "missing": []
+  },
+  "SceneMapObj": {
+   "verdict": "CONFIRMED",
+   "sec_evidence": {
+    "0x0056aaf0": "ctor 0x4208f0 writes vptr 0x56aaf0"
+   },
+   "annotated": [
+    "0x0056aaf0"
+   ],
+   "written": [
+    "0x0056aaf0"
+   ],
+   "extra": [],
+   "missing": []
+  },
+  "SceneMapPlayer": {
+   "verdict": "CONFIRMED",
+   "sec_evidence": {
+    "0x0056aae4": "ctor 0x4203c0 writes vptr 0x56aae4"
+   },
+   "annotated": [
+    "0x0056aae4"
+   ],
+   "written": [
+    "0x0056aae4"
+   ],
+   "extra": [],
    "missing": []
   }
  }

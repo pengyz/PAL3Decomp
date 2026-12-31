@@ -622,3 +622,39 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   后续批次需建立 SceneMapPlayer/0x56aaf0 派生类 vtable 并迁回方法，避免继续在 RoleSystem 下堆错误身份。
 - 主库权威 full loop：apply 66.3 / export 299.0 / codegen 204.2 / probe 167.2 / codegen-post 5.3 / match 100.0s；S2 **249/249**、errors **0**、match EXIT=0、L1 **1481**（+4），matched 4416/4707，link 0；基线更新 1477→1481；`check` PASS（0 new errors/7 warnings，N15 10）。复核 `review-scenemap-vtable` 复审 PASS；ev_0682 A/resolved。
 - 证据：ev_0682（A/resolved）；参考 ev_0140（0x420270/0x420290 属 SceneMap）。
+
+## 23. 2027-01-01 SceneMapObj / SceneMapPlayer 派生表与方法回迁（L1 1481→1482）
+
+- 病灶：0x56aad8/0x56aae4/0x56aaf0 是连续三张独立 3 槽表。`SceneMapPlayer` 表 0x56aae4
+  = `[0x4208a0, 0x4202a0, 0x420430]`（ctor 0x4203c0 写入；complete dtor 0x420450 写表并调用
+  0x4208a0/0x420290）；`SceneMapObj` 表 0x56aaf0 = `[0x4209e0, 0x4202a0, 0x420910]`
+  （ctor 0x4208f0 写入；complete dtor 0x420930 写表并 jmp 0x420290）。PDB 佐证：
+  SceneMapObj size 20 base SceneMap，SceneMapPlayer size 392 base SceneMap。
+  此前 0x420430/0x420450/0x4208a0/0x4207d0/0x420910/0x420930/0x4209e0 全部错挂 RoleSystem；
+  0x420910/0x420930 在 plan 中都被 declaration_only，SceneMapObj dtor 产物族无定义源（C8）。
+- 修复：`SceneMapObj.json` 新增 vtable 0x56aaf0 与 ctor 0x4208f0、0x4209e0 ResetInternal、
+  0x420910/0x420930 dtor 对；`SceneMapPlayer.json` 新增 vtable 0x56aae4 与 0x420430/0x420450
+  dtor 对、0x4208a0 ResetInternal、0x4207d0 LoadRoleImage；从 RoleSystem 删除这 7 条；
+  `entity_decisions.json` 删除 0x420930 的 declaration_only 条目（保留 deleting dtor 0x420910
+  declaration_only 为产物侧），并删除 0x4208f0 的 between_std_methods 排除，使 complete dtor 与 ctor 均有定义源。0x420430/0x420910 deleting dtor 恢复 1 参 ABI（params=[int] + void*，binary ret 4/PDB ??_G）；0x420930/0x420450 complete dtor params=[] 正确。派生 slot0 名称按 C9 链律与基类一致为
+  `ResetInternal`（方法体语义仍为原 ResetState/HideAll，source 保留说明），sig 按基类
+  `int __thiscall()` 归正；`SceneMapObj`/`SceneMapPlayer` ctor 登记 `data/status/ctor_evidence_registry.json`。
+- 验证：`check` PASS（0 new errors / 7 warnings；N15 10；仅预存 [D] FAIL 2 类 Role/ScriptObj）。
+  worktree full loop（review 修复后最终，Python 3.10）：apply 65.9 / export 299.0 / codegen 218.7 /
+  probe 176.0 / codegen-post 5.5 / match 104.9s；S2 **250/250**（新增 `SceneMapObj.cpp` 单元）、
+  errors 0、match EXIT=0、L1 **1482**（+1）、matched 4415/4708、link 0（无未解析符号）。
+  L1 identity 0x4208f0 `SceneMapObj::SceneMapObj`、0x4209e0 `SceneMapObj::ResetInternal`、
+  0x420930 `SceneMapObj::~SceneMapObj` 为 3 个新 L1；0x420430/0x4208a0/0x420910 为同址改名
+  （RoleSystem→SceneMapPlayer/SceneMapObj，0 丢失）；另有 0x420430/0x420910 两条重复 L1 行收敛，
+  故 net +1。
+- 独立复核 `review-scenemapobj` 首轮 FAIL（8 项 must-fix）已修复：deleting dtor 0x420430/0x420910
+  恢复 1 参 ABI（params=[int] + void*，binary ret 4 / PDB ??_G）；移除不实 PDB 引用（0x4209e0/0x4207d0）；
+  ctor 0x4203c0 的 vptr 写表改 0x56AAE4；source 记录旧注名 ResetState/HideAll；plan provenance 与
+  `data/status/declaration_only_audit.json` 改为 SceneMapObj/SceneMapPlayer（0x420270→SceneMap）；删除 ctor_evidence_registry 的过时 RoleSystem 条目；文档补充 0x4208f0
+  between_std_methods 排除删除；`ctor_write_table_census_20261116.json` 删除过时 RoleSystem@0x56aad8 条目并补 SceneMap/SceneMapObj/
+  SceneMapPlayer 三条 CONFIRMED 证据（stats CONFIRMED 61→63，registry 引用属实）；plan/declaration_only_audit
+  中 0x420270 归属由 RoleSystem 改 SceneMap；CHANGE_LOG 同址改名
+  数改 3；0x4207d0 sig_note 过期 pending 说明清除。复核已确认 raw 三张表、ctor/dtor 写表、ownership、
+  C8/C9、循环与 L1 账均正确。
+- 独立复核复审 PASS（无剩余 must-fix；复核确认元数据/计划归属修正不进 codegen，不改变上轮 loop 结果）；证据 ev_0683（A/open，待主库 loop 后 resolve）。
+

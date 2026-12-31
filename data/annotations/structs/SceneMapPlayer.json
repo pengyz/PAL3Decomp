@@ -64,6 +64,86 @@
   }
  },
  "methods": {
+  "0x00420430": {
+   "name": "~SceneMapPlayer",
+   "source": "binary A: SceneMapPlayer vtable 0x56aae4 slot2 deleting dtor [0x4208a0 ResetInternal, 0x4202a0 AllocSlotData, 0x420430]; ctor 0x4203c0 writes vptr 0x56aae4; complete dtor 0x420450 writes 0x56aae4 and calls ResetInternal 0x4208a0/SceneMap dtor 0x420290. Body 0x420430 calls complete dtor, tests flag, operator delete 0x541d10 (ret 4).",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "void *",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": null
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "sig_note": "A: deleting dtor ABI 1 stack param (binary body ret 4; PDB ??_GSceneMapPlayer returns void* with uint flags); old RoleSystem entry params=[int].",
+   "flags": [
+    "dtor",
+    "deleting"
+   ],
+   "flags_evidence": "vtable 0x56aae4 slot2=0x420430; deleting body call complete 0x420450 + flag test + operator delete 0x541d10"
+  },
+  "0x00420450": {
+   "name": "~SceneMapPlayer",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "role": "complete_dtor",
+   "flags": [
+    "dtor"
+   ],
+   "product_of": "0x00420430",
+   "name_note": "complete dtor 0x420450 writes vptr 0x56aae4, calls ResetInternal 0x4208a0, destroys m_image@0x38, calls SceneMap dtor 0x420290; called from deleting 0x420430."
+  },
+  "0x004208a0": {
+   "name": "ResetInternal",
+   "source": "binary A: SceneMapPlayer vtable 0x56aae4 slot0 (written by ctor 0x4203c0); overrides SceneMap slot0 0x4202f0 (vtable 0x56aad8). Body releases m_tex@0x34, destroys m_image@0x38, calls SceneMap::ResetInternal 0x4202f0, clears m_layer@0x100 and tail name buffer. Old RoleSystem name HideAll (C9 chain name ResetInternal); moved from RoleSystem.",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "flags": [
+    "override"
+   ],
+   "override_of": "0x004202f0",
+   "flags_evidence": "SceneMap vtable 0x56aad8 slot0=0x4202f0; SceneMapPlayer vtable 0x56aae4 slot0=0x4208a0 written by ctor 0x4203c0",
+   "adjudication": "confirmed"
+  },
+  "0x004207d0": {
+   "name": "LoadRoleImage",
+   "evidence_level": "A",
+   "sig_model": {
+    "return": "unsigned char *",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "nIndex"
+     },
+     {
+      "type": "const char *",
+      "name": "pszPath"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "source": "moved from RoleSystem: body 0x4207d0 uses SceneMapPlayer vtable slot0, AllocSlotData 0x4202a0, stores m_layer@0x100, and accesses m_tex/m_image offsets; vtable/owner evidence from RoleSystem cleanup and binary body.",
+   "sig_note": "A: body uses SceneMapPlayer vtable slot0 / AllocSlotData 0x4202a0 / m_layer@0x100 / m_tex/m_image offsets; sig_model pending=false per body call/ret evidence."
+  },
   "0x004220f0": {
    "name": "ClearName",
    "evidence_level": "unverified",
@@ -88,7 +168,7 @@
     "varargs": false,
     "pending": false
    },
-   "source": "归属纠错 20261124: ①ehvec_ctor 元素构造器字面量(SingletonThunk 0x4225A5 push offset 本函数, 元素 392B=SceneMapPlayer.binary_size 精确) ②this-form 全域 ≤0x185(392 内) ③vptr 写表 [this+0]=0x56AAD8(写表铁律) ④成员逐域吻合: +0x10 m_nLayerIndex←0/+0x100 m_layer←0/+0x105 m_szName rep stosd 128B/+0x38 gbImage2D 子对象构造(ds:??0gbImage2D@@ A 级) | 旧名 RoleSystem::InitRoleImage(改名链史归 archive 台账)"
+   "source": "归属纠错 20261124: ①ehvec_ctor 元素构造器字面量(SingletonThunk 0x4225A5 push offset 本函数, 元素 392B=SceneMapPlayer.binary_size 精确) ②this-form 全域 ≤0x185(392 内) ③vptr 写表 [this+0]=0x56AAE4(写表铁律) ④成员逐域吻合: +0x10 m_nLayerIndex←0/+0x100 m_layer←0/+0x105 m_szName rep stosd 128B/+0x38 gbImage2D 子对象构造(ds:??0gbImage2D@@ A 级) | 旧名 RoleSystem::InitRoleImage(改名链史归 archive 台账)"
   },
   "0x004206f0": {
     "name": "InitScreenRect",
@@ -164,6 +244,28 @@
    "source": "batch link2-core 2026-12-18: 从 RoleSystem 迁回 SceneMapPlayer（体读 m_map/m_layer/m_width/m_height 全属 SceneMapPlayer 布局；RoleSystem 错挂自 batch UI declared_undefined）"
   }
  },
+ "vtables": [
+   {
+    "addr": "0x0056aae4",
+    "base": "SceneMap",
+    "slots": [
+     {
+      "addr": "0x004208a0",
+      "name": "ResetInternal"
+     },
+     {
+      "addr": "0x004202a0",
+      "name": "AllocSlotData"
+     },
+     {
+      "addr": "0x00420430",
+      "name": "~SceneMapPlayer"
+     }
+    ],
+    "source": "raw .rdata 0x56aae4..0x56aaf0 = [0x4208a0,0x4202a0,0x420430]; ctor 0x4203c0 writes vptr 0x56aae4; complete dtor 0x420450 writes 0x56aae4; PDB SceneMapPlayer base SceneMap size 392.",
+    "evidence_level": "binary_ctor_write"
+   }
+  ],
  "base_size": 16,
  "bases": [
   {
