@@ -4594,7 +4594,7 @@ def generate_header(cls_name, ida_struct, methods, known_classes=None, enum_name
         # 读偏移由 −4（0xe0cc vs 原始 0xe0e0）恶化到 **−24（0xe0c8）** ⇒ 说明 `static` 别名会打乱
         # 生成器的 `_gap_` 记账（后续 gap 填充少算/多算），必须先修 gap 记账才能真正放宽。
         # 故本轮回退到 F59 的窄门（仅"注解带 vtable"的类），F63 待做。
-        if any('// vtable (' in _l for _l in lines):
+        if any('// vtable (' in _l for _l in lines) or ann_struct_fb.get('vtables'):
             _m0 = re.compile(r'^(\s+)([A-Za-z_][\w:<>,\*&\s]*?[\w\]\*&])\s*(;\s*// \+0x0\s*)$')
             _rewritten = []
             _static_rewritten = False

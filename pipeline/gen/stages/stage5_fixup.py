@@ -7255,6 +7255,48 @@ def _fix_this_index_int(code, cls_name):
     return ''.join(out)
 
 
+def _fix_static_vfptr_addr(code, cls_name):
+    """Replace `&this-><offset0 vfptr placeholder>` with `this`.
+
+    emit_headers F59 staticizes an offset-0 former vptr member for classes whose
+    annotation carries vtables, so the compiler supplies the implicit vptr at +0.
+    Hex-Rays still renders virtual dispatch as `*(_DWORD *)&this->member + N`;
+    taking the address of the now-static member would point at static storage,
+    not the object's vptr.  Replace only that address-of form for the class's
+    own offset-0 member; comments/strings are masked out.
+    """
+    if not cls_name:
+        return code
+    try:
+        info = _annotation_view().struct_by_class(cls_name)
+    except Exception:
+        return code
+    if not isinstance(info, dict) or not info.get('vtables'):
+        return code
+    members = info.get('known_members') or {}
+    m0 = members.get('0x0') if isinstance(members, dict) else None
+    if not isinstance(m0, dict):
+        return code
+    name = m0.get('name')
+    if not name or '[' in str(name) or '[' in str(m0.get('type', '')):
+        return code
+    n = re.escape(str(name))
+    pats = [
+        re.compile(r'&\s*this\s*->\s*' + n + r'\b(?!\s*\[)'),
+        re.compile(r'&\s*\(\s*this\s*->\s*' + n + r'\s*\)(?!\s*\[)'),
+    ]
+    masked = _mask_noncode(code)
+    matches = []
+    for pat in pats:
+        matches.extend(pat.finditer(masked))
+    if not matches:
+        return code
+    matches.sort(key=lambda m: m.start(), reverse=True)
+    for m in matches:
+        code = code[:m.start()] + 'this' + code[m.end():]
+    return code
+
+
 def run(code, ctx):
     import os as _os429
     code = _run_inner(code, ctx)
@@ -7316,6 +7358,7 @@ def run(code, ctx):
     code = _fix_et_assign(code)
     code = _fix_volatile_locals(code)
     code = _fix_single_use_float_local(code)
+    code = _fix_static_vfptr_addr(code, ctx.cls_name)
     # [sret-thiscall] 必须在 639/641 之后再看最终形（&gbVec3D::operator- 由 639 补上，
     # 且 thiscall 标记可能到本阶段末尾才被剥离）。
     code = _fix_sret_this_pmf_calls(code)

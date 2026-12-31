@@ -429,3 +429,24 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
 - main loop：apply 68.1s / export 301.7s / codegen 218.4s / probe 173.7s / codegen-post 5.3s /
   match 102.6s；**S2 249/249、errors 0、match EXIT=0、L1 1457**（matched 4406/4698），link 0；
   targeted tests 10 passed；`check` PASS（0 new errors，7 warnings）。
+
+## 14. 2026-12-31 CUtil vptr gate + static vfptr dispatch address
+
+- 问题：CUtil 注解带 `vtables`（vptr 在 +0），offset0 `m_bCanWarp` 实为 vptr 占位；
+  `emit_headers.py` F59 只对 header 带 `// vtable (` 的类 static 化 +0x0，CUtil 未被命中，
+  头文件把 `m_bCanWarp` 当数据成员并叠加隐式 vptr，字段偏移整体错位。修复：F59 门禁加
+  `or ann_struct_fb.get('vtables')`，CUtil 头变为 `static unsigned char m_bCanWarp; // +0x0`，
+  后续字段回到 +4/+6/+8…。
+- 语义补洞：static 化后 Hex-Rays 的虚调用仍是 `*(_DWORD *)&this->m_bCanWarp + N`，取地址会指向
+  静态成员而不是对象 vptr。新增通用 `_fix_static_vfptr_addr`（stage5_fixup.py）：仅对带 `vtables`
+  且 offset0 成员非数组的类，将 `&this-><member>` 改为 `this`（注释/字符串 mask，数组/`_tail_`
+  不命中）；新增 `tests/test_static_vfptr_addr.py` 3 tests（dispatch 改写、注释/字符串保留、
+  数组成员跳过）。
+- 验证：worktree 完整 loop（Python 3.10）：apply 72.5s / export 321.1s / codegen 235.3s /
+  probe 190.4s / codegen-post 5.7s / match 111.3s；S2 249/249、errors 0、match EXIT=0、L1 1458（+1
+  `CUtil::CountActiveFlags`）、matched 4406/4698、link 0。中间失败教训：把 F59 数组放宽误伤
+  `EffCallBackNode`（`&this->_tail_000[28]`→`this[28]`，C2440 ×7），已回退数组放宽并加数组跳过测试。
+  另支持 `&(this->id)` 括号形（RoleAtt）；4 tests passed。CUtil::Update 剩余差异是虚调用 cdecl vs
+  thiscall 调用约定，非本批范围。
+- 证据：ev_0674（B/resolved）；独立复核 `review-cutil-gate` PASS（门禁正确/安全，L1 实得 1458 与预期
+  1458 一致；指出旧 L1 1459 预期不成立、父括号 gap 已补；建议后续加 emit_headers/CUtil 布局测试）。

@@ -7317,3 +7317,5 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - 2026-12-31 P-A16 MiniGame1 `this[2]` 规则通用化：`_fix_this_index_int(code, cls_name)` 按函数上下文类名取 `sizeof`，新增 tests/test_this_index_int.py（7 tests，含 notes/strings/shadow 指针/数组/多维数组回归）；删除 `_c2664_cast` 的 dead `gbvecptr`/`ccbuiptr` kinds；main loop S2 249/249 errors 0 L1 1457（67.3/306.3/213.9/173.8/5.3/103.8s）；ev_0671。
 
 - 2026-12-31 P-A16 后续清理：删除 dead #655 `fix_gbcolorquad_member_arg_cast` 规则及测试断言（decomp/生成物 0 命中），main loop S2 249/249 errors 0 L1 1457（68.1/301.7/218.4/173.7/5.3/102.6s）；ev_0673。
+
+- 2026-12-31 CUtil vptr gate + static vfptr dispatch address：`emit_headers.py` F59 门禁加 `or ann_struct_fb.get('vtables')`（CUtil 头 `static m_bCanWarp` + 字段回到 +4）；新增 `stage5_fixup._fix_static_vfptr_addr` 把 `&this-><offset0 static vptr>` / `&(this-><...>)` 改为 `this`（带 vtables、非数组成员、注释/字符串 mask）；tests/test_static_vfptr_addr.py 4 passed。worktree full loop（Python 3.10）apply 72.5/export 321.1/codegen 235.3/probe 190.4/codegen-post 5.7/match 111.3s；S2 249/249 errors 0 match EXIT=0 L1 1458（+1 CUtil::CountActiveFlags）matched 4406/4698 link 0；review PASS；ev_0674。
