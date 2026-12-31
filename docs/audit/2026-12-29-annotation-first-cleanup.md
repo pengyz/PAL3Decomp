@@ -595,3 +595,29 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   `hole_bytes 114539→124175`）；P1 修正前 check 曾提示生成树早于最终注解，故最终以 P1 修正后的 full loop 读数为准。
 - 独立复核 `review-palgdb-layout` 首轮 FAIL：P1「最终 loop 早于最终注解」「getter 参数 signedness 与 PDB/二进制矛盾」已修复（参数按 PDB/比较指令归正：0x479050/0x4791b0 int、0x479080/0x479130/0x4791e0 unsigned long；重跑 full loop），P2 文档错误已改（noinline 三址调用点、check 警告/空洞 advisory、移除不可复现的 partial delta 断言）；复核复审 PASS，仅余参数 signedness 措辞 nit 已改（int 由二进制有符号比较确认，unsigned long 按 PDB 形）。证据：ev_0681（A/resolved）。
 - 主库权威 full loop：apply 70.2s / export 310.0s / codegen 228.4s / probe 168.9s / codegen-post 5.4s / match 102.2s；S2 **249/249**、errors **0**、match EXIT=0、L1 **1477**（+1）、matched 4412/4704、link 0；population 与 main 基线一致；基线更新 1476→1477。本批无新测试；diff 仅 2 个 annotation JSON + 文档。
+
+## 22. 2027-01-01 SceneMap vtable 重定谳 + 虚拟方法迁回（L1 1477→1481）
+
+- 病灶：`SceneMap.json` 只有 name_note 散文里的 vtable 0x56aad8，没有 `vtables` 字段；`0x4202f0`/`0x4202a0`
+  被错挂在 `RoleSystem.json`。#311 当年把 0x56aad8 起连续 9 个 dword 当作一张表（slot0 ResetInternal、slot1/3/5/7 重复 0x4202a0）判“非真 vtable”；重新直读 raw .rdata：
+  `0x56aad8..0x56aae4` 是 3 槽 `[0x4202f0,0x4202a0,0x420270]`，`0x56aae4` 起是相邻的 SceneMapPlayer 表
+  （由 0x4203c0 ctor 写入 0x56aae4），不是同一张表的后续槽。
+- 修复：`SceneMap.json` 增加 vtable 0x56aad8（3 槽：ResetInternal/AllocSlotData/`~SceneMap`），
+  把 `0x4202f0` ResetInternal、`0x4202a0` AllocSlotData 从 RoleSystem 迁回 SceneMap；更新过时的
+  `adjudication: rejected`/#311/#403 note，证据 A（raw .rdata + ctor 0x420250 写 vptr + complete dtor 0x420290 写同一 vptr）。
+- 验证（复核后最终 full loop，Python 3.10）：apply 65.4 / export 297.6 / codegen 215.6 / probe 173.8 / codegen-post 5.3 / match 98.7s；
+  S2 **249/249**、errors **0**、match EXIT=0、L1 **1481**（+4），matched 4416/4707，link 0；L1 identity 0 丢失。
+  新增 4 个 L1：`SceneMap::SceneMap(void)`、`SceneMap::~SceneMap(void)`、`SceneMapPlayer::SceneMapPlayer(void)`、
+  `RoleSystem::HideAll(void)`。最终 `check` PASS（0 new errors/7 warnings；预存 [D] FAIL 2 类）；N15 由 11 回 10
+  （`data/status/ctor_evidence_registry.json` 登记 SceneMap ctor 0x00420250，来源 ctor_write_census+annotation_flags）。
+- 独立复核 `review-scenemap-vtable` 首轮 FAIL：3 项必须修复已处理——(1) 0x4202f0 source 原写“zeros colors”改为
+  “frees m_map and zeros m_width/m_height”；(2) check 曾早于最终 codegen/loop 且 N15 10→11，已重跑最终 check 并登记
+  ctor 证据；(3) 修正 RoleSystem.json 中过时的表归属断言：0x4208a0 HideAll 的 override_of 由 UIWnd 0x00445c10
+  改为 SceneMap slot0 0x004202f0，0x420910 的“写表 0x56AAF0→RoleSystem”与 0x420430 的 RoleSystem 表声明改为真实
+  表主（0x56aaf0 为 0x4208f0 构造的 SceneMap 派生类；0x56aae4 为 SceneMapPlayer 表）。复审 PASS（确认 0x56aad8/0x56aae4 表、最终 loop/check、N15=10、债务清单）。
+- 已知债务（明确登记，未在本批移动归属）：`AllocSlotData` 体读 `[esp+0x10]`（caller 0x4207d0 压入参数，最小为 int/指针），
+  当前 sig_model 仍无参数；`0x420430/0x420450`（SceneMapPlayer dtor 对，表 0x56aae4）、`0x4208a0` HideAll、
+  `0x420910/0x420930`（0x56aaf0 派生类 dtor 对）、`0x4207d0` LoadRoleImage、`0x4209e0` ResetState 仍挂在
+  RoleSystem 名下（名称/签名亦未正名；生成器按名字解析到 SceneMap 并加 cast）；0x420930 的 sig_model 仍带 1 参（应为 0 参）。
+  后续批次需建立 SceneMapPlayer/0x56aaf0 派生类 vtable 并迁回方法，避免继续在 RoleSystem 下堆错误身份。
+- 证据：ev_0682（A/resolved）；参考 ev_0140（0x420270/0x420290 属 SceneMap）。

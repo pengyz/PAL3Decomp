@@ -21,6 +21,19 @@
    "evidence_level": "unverified"
   }
  },
+ "vtables": [
+  {
+   "addr": "0x0056aad8",
+   "base": null,
+   "slots": [
+    {"addr": "0x004202f0", "name": "ResetInternal"},
+    {"addr": "0x004202a0", "name": "AllocSlotData"},
+    {"addr": "0x00420270", "name": "~SceneMap"}
+   ],
+   "source": "binary:raw .rdata 0x56aad8..0x56aae4 is 3 slots [0x4202f0,0x4202a0,0x420270]; ctor 0x420250 writes vptr 0x56aad8; complete dtor 0x420290 writes same; 0x56aae4 is separate SceneMapPlayer table written by 0x4203c0; #311 misread the 9 contiguous dwords as one table",
+   "evidence_level": "binary_ctor_write"
+  }
+ ],
  "methods": {
     "0x00420250": {
       "name": "SceneMap",
@@ -114,6 +127,32 @@
      },
      "name_note": "A: 0x420380 thiscall ret4；if(rect->left<0)rect->left=0; if(rect->top<0)rect->top=0; if(rect->right>=m_width)rect->right=m_width-1; if(rect->bottom>=m_height)rect->bottom=m_height-1（this+4/+8 宽高）。调用点 0x420320 FillMap(this,pRect)。原 RoleSystem.json 错挂，迁回 SceneMap。",
      "source": "batch link2-core 2026-12-18: 从 RoleSystem 迁回 SceneMap"
+    },
+    "0x004202a0": {
+      "name": "AllocSlotData",
+      "source": "A: vtable 0x56aad8 slot1; ctor 0x420250 writes 0x56aad8; body allocates m_map (this+0xc) from [esp+0x10]+0x98/+0x9c; caller 0x4207d0 pushes arg",
+      "evidence_level": "A",
+      "name_note": "vtable 0x56aad8 3 slots [0x4202f0,0x4202a0,0x420270] (0x56aae4 separate SceneMapPlayer table); decomp param at [esp+0x10] not yet annotated (signature debt, audit §22)",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x004202f0": {
+      "name": "ResetInternal",
+      "source": "A: vtable 0x56aad8 slot0; ctor 0x420250 and complete dtor 0x420290 write table; body frees m_map and zeros m_width/m_height",
+      "evidence_level": "A",
+      "name_note": "A: vtable 0x56aad8 slot0; #311 old reading treated 9 contiguous dwords as one table (repeated 0x4202a0); reread 0x56aad8..0x56aae4 = 3 slots and 0x56aae4 is separate SceneMapPlayer table written by 0x4203c0; complete dtor is 0x420290 (not 0x531e70).",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
     }
  }
 }
