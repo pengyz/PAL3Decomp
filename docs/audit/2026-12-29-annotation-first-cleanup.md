@@ -475,7 +475,7 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
 - 复核：`review-virtual-pmf` 三轮 FAIL 后已按意见加固（传递多继承/非零基偏移/虚基/非 vtable EXPR 守卫、masking、
   引号感知拆分、docs/evidence 校正、PAL3 offset0 vptr 成员表达式恢复）；最终 worktree loop（源码 commit cd951c07c）：
   codegen 314.7s / probe 339.8s / codegen-post 6.1s / match 139.8s，S2 249/249、errors 0、match EXIT=0、
-  L1 1459、matched 4406/4698；ev_0675 待最终复核。
+  L1 1459、matched 4406/4698；`review-virtual-pmf` 最终 PASS；ev_0675 A/resolved。
 
 - 多继承最小复现（VC6 SP0，记录于 `/tmp/thiscall_test/m.cpp`；非仓库 fixture）：
   `struct D : A, B { void f(); };` 的 PMF 调用生成 `mov ecx,[eax+4]; add ecx,edx; call [eax]`（8 字节 PMF）；
@@ -499,4 +499,12 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   独立复核首轮指出该丢失与文档/守卫缺口，已按意见修复；二轮又指出按位 `&`/`~` 与 `return` 后注释缺口，
   已补 token 级守卫/整句注释检测与测试（17 passed）。中间失败教训：loop2 因 blanket `&` 排除丢失 4 条
   （L1 1459），恢复取址；loop4 因强转后 `&`（`(PAL_GDB *)&g_pGDB`）被误判二进制按位再次丢失 4 条
-  （L1 1459），加 `_paren_is_cast` 区分后 loop5 恢复 1463。ev_0676（待复核）。
+  （L1 1459），加 `_paren_is_cast` 区分后 loop5 恢复 1463。`review-bool-cmp` 最终 PASS；ev_0676 A/resolved。
+
+## 17. 2026-12-31 组合主库权威 loop（L1 1458→1464）
+
+- 合并 `3f9391529`（虚调用 PMF，+1）与 `abb08a22a`（bool if-return，+5）后，主库权威全量 loop：
+  apply 70.2s / export 327.6s / codegen 258.9s / probe 500.1s / codegen-post 5.6s / match 115.8s；
+  S2 **249/249**、errors **0**、match EXIT=0、L1 **1464**（+6）、matched 4406/4698、link 0；
+  基线断言全部满足。两项独立复核均 PASS（虚拟 PMF 三轮加固后、bool 两轮加固后）；
+  ev_0675/ev_0676 均 A/resolved；主库基线更新为 L1 1464。

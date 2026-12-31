@@ -11968,5 +11968,40 @@
       "verdict": "resolved",
       "note": "Worktree loop6 2026-12-31: S2 249/249 errors 0 L1 1458 matched 4406/4698; review-cutil-gate pending final"
     }
+  },
+  {
+    "id": "ev_0675",
+    "subject": "stage5 virtual PMF dispatch",
+    "claim": "Generated C++ virtual dispatch via cdecl function pointer pushes this on stack; member-function-pointer call on this emits VC6 thiscall (ecx=this) matching binary; generic rewrite for exact (Cls*)(this) receivers + tests, L1 1458->1459",
+    "evidence_refs": [
+      "tests/test_static_vfptr_addr.py",
+      "pipeline/gen/stages/stage5_fixup.py:_fix_virtual_pmf_dispatch"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-31",
+    "resolved": {
+      "date": "2026-12-31",
+      "verdict": "resolved",
+      "note": "review-virtual-pmf final PASS; worktree loop L1 1459 (+1), PAL3 DispatchModeCommand thiscall; merged main 3f9391529; combined main loop L1 1464."
+    }
+  },
+  {
+    "id": "ev_0676",
+    "subject": "stage5 bool comparison return",
+    "claim": "VC6 emits branchy if-return for bool comparison functions lost in removed _BOOL_RETURN_FORMS table; generic stage5 rewrite of final top-level comparison return in exact bool functions restores L1 +5 (0 lost; RandBool preserved via % exclusion), excluding &&/||, %, ?, shifts, bitwise ~ and binary & (unary &/cast-followed & allowed via _paren_is_cast), bool*&, comments in return span, and unbraced controlled returns; tests 17 passed; intermediate loop2/loop4 over-strict & guard lost 4 L1 each (1459) then fixed; worktree loop5 L1 1463, S2 249/249 errors 0.",
+    "evidence_refs": [
+      "tests/test_bool_cmp_return.py",
+      "pipeline/gen/stages/stage5_fixup.py:_fix_bool_cmp_return",
+      "docs/audit/2026-12-29-annotation-first-cleanup.md"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-31",
+    "resolved": {
+      "date": "2026-12-31",
+      "verdict": "resolved",
+      "note": "review-bool-cmp final PASS; worktree loop L1 1463 (+5, 0 lost, RandBool preserved, tests 17); merged main abb08a22a; combined main loop L1 1464."
+    }
   }
 ]
