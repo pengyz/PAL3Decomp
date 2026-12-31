@@ -22,15 +22,23 @@
   },
   "0x614e0": {
    "name": "m_ItemData",
-   "type": "FightItem[512]",
+   "type": "FightItem[500]",
    "source": "annotation",
-   "evidence_level": "unverified"
+   "evidence_level": "A"
   },
-  "0xc54e0": {
+  "0xc2f60": {
    "name": "m_ComboData",
    "type": "ComboAttack[10]",
    "source": "annotation",
-   "evidence_level": "unverified"
+   "evidence_level": "A",
+   "name_note": "binary: PAL_GDB ctor 0x478e00 loads 632*ComboNum into &m_ItemData[500] (0xc2f60); ResetAllData 0x478c00 loops 10 records stride 632"
+  },
+  "0xc4810": {
+   "name": "m_nSearchIndex",
+   "type": "int",
+   "source": "annotation",
+   "evidence_level": "A",
+   "name_note": "binary/decomp: lookup index at 0xc4810 (disasm mov [ecx+0xc4810]) used by GDB_Get* search loops"
   },
   "0xc6db8": {
    "name": "i",
@@ -105,63 +113,68 @@
    }
   },
   "0x00479050": {
-   "name": "GDB_GetRole",
-   "evidence_level": "unverified",
+   "name": "GDB_GetRoleID",
+   "name_note": "decomp/binary: body returns m_RoleData[ID].id; PDB GDB_GetRoleID(int)->unsigned long (PAL3 body matches)",
+   "evidence_level": "A",
    "sig_model": {
-    "return": "int",
+    "return": "unsigned long",
     "cc": "thiscall",
     "params": [
      {
-      "type": "unsigned int",
+      "type": "int",
       "name": "ID"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(GDB_GetRole): int(int,unsigned int); 原注解2026-11-18 mangle硬真值定谳(HI): int(unsigned"
+   "sig_note": "binary/decomp: GDB_GetRoleID body returns m_RoleData[ID].id; PDB GDB_GetRoleID(int)->unsigned long"
   },
   "0x00479080": {
-   "name": "GDB_GetRoleNum",
-   "evidence_level": "unverified",
-   "name_note": "剥壳定谳(验证pass): GDB_GetRoleNum: m_SkillData/m_head查表语义一致",
+   "name": "GDB_GetSkill",
+   "evidence_level": "A",
+   "name_note": "binary/decomp: GDB_GetSkill body returns &m_SkillData[idx]; PDB GDB_GetSkill(unsigned long)->FightSkill*; callers call 0x479080 (noinline preserved)",
+   "flags": ["noinline"],
    "sig_model": {
-    "return": "int",
+    "return": "FightSkill *",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
+      "type": "unsigned long",
       "name": "nVal"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(GDB_GetRoleNum): int(int,int); 原注解无"
+   "sig_note": "binary/decomp: GDB_GetSkill body returns &m_SkillData[idx]; PDB GDB_GetSkill(unsigned long)->FightSkill*"
   },
   "0x00479130": {
-   "name": "GDB_GetSkillNum",
-   "evidence_level": "unverified",
+   "name": "GDB_GetItem",
+   "evidence_level": "A",
+   "flags": ["noinline"],
+   "name_note": "binary/decomp: GDB_GetItem body returns &m_ItemData[idx]; PDB GDB_GetItem(unsigned long)->FightItem*; callers call 0x479130 (noinline preserved)",
    "sig_model": {
-    "return": "int",
+    "return": "FightItem *",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
+      "type": "unsigned long",
       "name": "nVal"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(GDB_GetSkillNum): int(int,int); 原注解无"
+   "sig_note": "binary/decomp: GDB_GetItem body returns &m_ItemData[idx]; PDB GDB_GetItem(unsigned long)->FightItem*"
   },
   "0x004791a0": {
-   "name": "GDB_GetSkillID",
+   "name": "GDB_GetItemNum",
+   "name_note": "decomp body returns m_head.ItemNum; PDB GDB_GetItemNum(void)->int",
    "source": "pdb_ret",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "sig_model": {
-    "return": "unsigned long",
+    "return": "int",
     "cc": "thiscall",
     "params": [],
     "varargs": false,
@@ -169,22 +182,23 @@
    }
   },
   "0x004791e0": {
-   "name": "GDB_GetItemNum",
-   "evidence_level": "unverified",
-   "name_note": "剥壳定谳(验证pass): GDB_GetItemNum: m_ItemData查表语义一致",
+   "name": "GDB_GetCombo",
+   "evidence_level": "A",
+   "name_note": "binary/decomp: GDB_GetCombo searches m_ComboData (base 0xc2f60, stride 632) and returns pointer; PDB GDB_GetCombo(unsigned long)->ComboAttack*; callers call 0x4791e0 (noinline preserved)",
+   "flags": ["noinline"],
    "sig_model": {
-    "return": "int",
+    "return": "ComboAttack *",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
+      "type": "unsigned long",
       "name": "nVal"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(GDB_GetItemNum): int(int,int); 原注解无"
+   "sig_note": "binary/decomp: GDB_GetCombo searches m_ComboData (0xc2f60, stride 632); PDB GDB_GetCombo(unsigned long)->ComboAttack*"
   },
   "0x0049ca70": {
    "name": "IsValidItem",
@@ -310,21 +324,22 @@
    "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
   },
   "0x004791b0": {
-   "name": "GetItemID",
-   "evidence_level": "unverified",
+   "name": "GDB_GetItemID",
+   "name_note": "decomp body returns m_ItemData[index].id with index<=0x1F4; PDB GDB_GetItemID(int)->unsigned long",
+   "evidence_level": "A",
    "sig_model": {
-    "return": "int",
+    "return": "unsigned long",
     "cc": "thiscall",
     "params": [
      {
-      "type": "unsigned int",
+      "type": "int",
       "name": "index"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(GetItemID): int(int,unsigned int); 原注解2026-11-18 mangle硬真值定谳(HI): int(unsigned"
+   "sig_note": "binary/decomp: GDB_GetItemID body returns m_ItemData[index].id; PDB GDB_GetItemID(int)->unsigned long"
   },
   "0x004e5500": {
    "name": "LoadConfigFromINI",
@@ -840,9 +855,9 @@
    "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
   },
   "0x004790f0": {
-   "name": "GDB_GetRoleNum",
-   "source": "[函数归属 2026-10-17·余 8] PAL_GDB——②`GDB_GetRoleNum(PAL_GDB *this)` 类名直证 ✓ + ①NPC::Create/Init ③return m_head.SkillNum ✓（**decompile 类名直证**（非 signature this ✗ 铁律）=decomp 产出的类限定 ✓）",
-   "evidence_level": "unverified",
+   "name": "GDB_GetSkillNum",
+   "source": "binary/decomp: GDB_GetSkillNum returns m_head.SkillNum",
+   "evidence_level": "A",
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
@@ -850,12 +865,12 @@
     "varargs": false,
     "pending": false
    },
-   "name_note": "#432 正名：GDB_GetRoleNum_90F0→GDB_GetRoleNum；地址 0x004790f0，原语义已由函数体/调用点证据确认，去地址后缀。二进制证据见 #432 doc §2。"
+   "name_note": "binary/decomp: body returns m_head.SkillNum; PDB GDB_GetSkillNum(void)->int"
   },
   "0x00479250": {
-   "name": "GDB_GetItemNum",
-   "source": "[函数归属 2026-10-17·余 8] PAL_GDB——②`GDB_GetItemNum(PAL_GDB *this)` 类名直证 ✓ + ①CCBCamControl/CCBRoleState ③return m_head.ComboNum ✓（**decompile 类名直证**（非 signature this ✗ 铁律）=decomp 产出的类限定 ✓）",
-   "evidence_level": "unverified",
+   "name": "GDB_GetComboNum",
+   "source": "binary/decomp: GDB_GetComboNum returns m_head.ComboNum",
+   "evidence_level": "A",
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
@@ -863,7 +878,7 @@
     "varargs": false,
     "pending": false
    },
-   "name_note": "#432 正名：GDB_GetItemNum_9250→GDB_GetItemNum；地址 0x00479250，原语义已由函数体/调用点证据确认，去地址后缀。二进制证据见 #432 doc §2。"
+   "name_note": "binary/decomp: body returns m_head.ComboNum; PDB GDB_GetComboNum(void)->int"
   }
  },
  "source": " | [W1 查二 2026-11-25] 方法 disp 全普查 49 方法 max=0xC8CE4=101.0%(RefreshSkillNumbers)——尺寸 814524 真实(数据库容器: ctor 仅写头 0xA0, 方法走查全库)。捏造嫌疑撤。"

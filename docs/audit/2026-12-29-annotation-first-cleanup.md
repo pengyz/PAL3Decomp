@@ -569,3 +569,28 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   match 102.0s；S2 **249/249**、errors **0**、match EXIT=0、L1 **1476**（+7）、matched 4412/4704、
   link 0；population 已变化，随后显式 `match --rebaseline` 记录 6 个 `_$E` 对齐函数进入 matched。
   基线更新为 1476。
+
+## 21. 2027-01-01 PAL_GDB 容器布局 + getter 语义/签名归正（L1 1476→1477）
+
+- 病灶：`PAL_GDB` annotation 的 `m_ItemData FightItem[512]` 与 `m_ComboData @0xc54e0` 与二进制冲突。二进制
+  `PAL_GDB::PAL_GDB 0x478e00` 用 `800*ItemNum` 读取物品表，combo 用 `632*ComboNum` 写入
+  `&m_ItemData[500]`（0xc2f60）；`ResetAllData 0x478c00` 循环 10 个 combo（stride 632）；查表计数在
+  0xc4810（`mov [ecx+0xc4810]`）。`ComboAttack` 注解 636 且含未验证 `hj_EffectRate @0x278`，与 stride 632 冲突。
+- 修复：`PAL_GDB.json` 改 `m_ItemData FightItem[500]`、`m_ComboData @0xc2f60`、新增 `m_nSearchIndex int @0xc4810`；
+  `ComboAttack.json` binary_size 636→632，删除 `0x278 hj_EffectRate`（无证据字段）。按函数体/PDB 归正 8 个 getter：
+  0x479050 `GDB_GetRoleID`(int ID, unsigned long)、0x479080 `GDB_GetSkill`(unsigned long, FightSkill*)、
+  0x4790f0 `GDB_GetSkillNum`(int)、0x479130 `GDB_GetItem`(unsigned long, FightItem*)、0x4791a0 `GDB_GetItemNum`(int)、
+  0x4791b0 `GDB_GetItemID`(int index, unsigned long)、0x4791e0 `GDB_GetCombo`(unsigned long, ComboAttack*)、
+  0x479250 `GDB_GetComboNum`(int)。参数 signedness：0x479050/0x4791b0 的 int 由二进制有符号比较确认；0x479080/0x479130/0x4791e0 的 unsigned long 按 PDB 形归正。
+- 关键发现：仅改布局（不标 noinline）时 L1 1476→1472（−4：`IsItemConsumable/IsItemConsumed/IsItemEquipment/IsRoleDead`
+  被 MSVC 内联查表，PAL_GDB partial 总差异 7926→8396）；二进制调用点确实 `call 0x479080`（89 处）、`0x479130`（113 处）、`0x4791e0`（10 处），因此对
+  0x479080/0x479130/0x4791e0 标 `flags:["noinline"]`（调用点证据）后 L1 回到 1476、partial 总差异不增，证明
+  布局/noinline 等价；随后 getter 名称/返回类型修正带来净 +1。
+- 验证：P1 修正（getter 参数 signedness 按 PDB/二进制归正）后重跑 worktree full loop（Python 3.10）：
+  apply 72.0 / export 322.5 / codegen 232.3 / probe 178.3 / codegen-post 5.6 / match 103.8s；
+  S2 249/249、errors 0、match EXIT=0、L1 **1477**（+1），matched 4412/4704、link 0。
+  L1 identity：4 个新名 `GDB_GetSkillNum`(0x4790f0)、`GDB_GetItemNum`(0x4791a0)、`GDB_GetComboNum`(0x479250)、
+  `IsRoleAlive`(0x4f6a40)；3 个“丢失”为同址改名（GDB_GetRoleNum/GDB_GetSkillID/GDB_GetItemNum）。
+  `check` PASS（0 new errors/7 warnings；仍含预存 `[D] FAIL` 2 个类、以及新暴露空洞导致的 completeness advisory
+  `hole_bytes 114539→124175`）；P1 修正前 check 曾提示生成树早于最终注解，故最终以 P1 修正后的 full loop 读数为准。
+- 独立复核 `review-palgdb-layout` 首轮 FAIL：P1「最终 loop 早于最终注解」「getter 参数 signedness 与 PDB/二进制矛盾」已修复（参数按 PDB/比较指令归正：0x479050/0x4791b0 int、0x479080/0x479130/0x4791e0 unsigned long；重跑 full loop），P2 文档错误已改（noinline 三址调用点、check 警告/空洞 advisory、移除不可复现的 partial delta 断言）。证据：ev_0681（A/open，待复审核主库 loop）。本批无新测试；diff 仅 2 个 annotation JSON。
