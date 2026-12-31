@@ -442,11 +442,12 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   且 offset0 成员非数组的类，将 `&this-><member>` 改为 `this`（注释/字符串 mask，数组/`_tail_`
   不命中）；新增 `tests/test_static_vfptr_addr.py` 3 tests（dispatch 改写、注释/字符串保留、
   数组成员跳过）。
-- 验证：worktree 完整 loop（Python 3.10）：apply 72.5s / export 321.1s / codegen 235.3s /
-  probe 190.4s / codegen-post 5.7s / match 111.3s；S2 249/249、errors 0、match EXIT=0、L1 1458（+1
-  `CUtil::CountActiveFlags`）、matched 4406/4698、link 0。中间失败教训：把 F59 数组放宽误伤
-  `EffCallBackNode`（`&this->_tail_000[28]`→`this[28]`，C2440 ×7），已回退数组放宽并加数组跳过测试。
-  另支持 `&(this->id)` 括号形（RoleAtt）；4 tests passed。CUtil::Update 剩余差异是虚调用 cdecl vs
-  thiscall 调用约定，非本批范围。
+- 验证（main 权威全量 loop，Python 3.10）：apply 78.7s / export 344.0s / codegen 246.8s /
+  probe 199.1s / codegen-post 5.3s / match 111.1s；S2 249/249、errors 0、match EXIT=0、L1 1458（+1
+  `CUtil::CountActiveFlags`）、matched 4406/4698、link 0。worktree 同结果（apply 72.5 / export 321.1 /
+  codegen 235.3 / probe 190.4 / match 111.3s）。中间失败教训：把 F59 数组放宽误伤 `EffCallBackNode`
+  （`&this->_tail_000[28]`→`this[28]`，C2440 ×7），已回退数组放宽并加数组跳过测试；数组放宽对
+  SceneObjParam 无 L1 收益，已回退。另支持 `&(this->id)` 括号形（RoleAtt）；4 tests passed。
+  `CUtil::Update` 剩余差异是虚调用 cdecl vs thiscall 调用约定，非本批范围。
 - 证据：ev_0674（B/resolved）；独立复核 `review-cutil-gate` PASS（门禁正确/安全，L1 实得 1458 与预期
   1458 一致；指出旧 L1 1459 预期不成立、父括号 gap 已补；建议后续加 emit_headers/CUtil 布局测试）。

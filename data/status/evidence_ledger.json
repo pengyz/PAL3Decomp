@@ -11952,5 +11952,21 @@
       "verdict": "resolved",
       "note": "main loop 68.1/301.7/218.4/173.7/5.3/102.6s S2 249/249 errors0 match 4406/4698 L1 1457 link0"
     }
+  },
+  {
+    "id": "ev_0674",
+    "subject": "CUtil vptr gate + static vfptr dispatch address",
+    "claim": "CUtil annotation carries vtables (vptr at +0); offset0 m_bCanWarp is a vptr placeholder. F59 gate must staticize offset0 member when annotation vtables exists; generated virtual dispatch must use this instead of &this-><static placeholder>. Worktree loop: S2 249/249, errors 0, L1 1457->1458 (+1 CUtil::CountActiveFlags), matched 4406/4698.",
+    "evidence_refs": [
+      "pipeline/gen/stages/emit_headers.py:4597; pipeline/gen/stages/stage5_fixup.py:_fix_static_vfptr_addr; tests/test_static_vfptr_addr.py"
+    ],
+    "authority": "B",
+    "status": "resolved",
+    "created": "2026-12-31",
+    "resolved": {
+      "date": "2026-12-31",
+      "verdict": "resolved",
+      "note": "Worktree loop6 2026-12-31: S2 249/249 errors 0 L1 1458 matched 4406/4698; review-cutil-gate pending final"
+    }
   }
 ]
