@@ -473,9 +473,9 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   S2 249/249、errors 0、match EXIT=0、L1 **1459**（+1，matched 4406/4698）、link 0；loop 断言 expected 1458
   报“L1 实得 1459”（改进方向，匹配成功）。evidence ev_0675（A/open，待独立复核）。
 - 复核：`review-virtual-pmf` 三轮 FAIL 后已按意见加固（传递多继承/非零基偏移/虚基/非 vtable EXPR 守卫、masking、
-  引号感知拆分、docs/evidence 校正、PAL3 offset0 vptr 成员表达式恢复）；加固后 worktree loop：codegen 417.3s /
-  probe 375.5s / codegen-post 6.5s / match 120.8s，S2 249/249、errors 0、match EXIT=0、L1 1459、
-  matched 4406/4698；ev_0675 待最终复核。
+  引号感知拆分、docs/evidence 校正、PAL3 offset0 vptr 成员表达式恢复）；最终 worktree loop（源码 commit cd951c07c）：
+  codegen 314.7s / probe 339.8s / codegen-post 6.1s / match 139.8s，S2 249/249、errors 0、match EXIT=0、
+  L1 1459、matched 4406/4698；ev_0675 待最终复核。
 
 - 多继承最小复现（VC6 SP0，记录于 `/tmp/thiscall_test/m.cpp`；非仓库 fixture）：
   `struct D : A, B { void f(); };` 的 PMF 调用生成 `mov ecx,[eax+4]; add ecx,edx; call [eax]`（8 字节 PMF）；
