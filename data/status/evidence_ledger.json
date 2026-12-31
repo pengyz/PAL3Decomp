@@ -12125,5 +12125,24 @@
       "verdict": "resolved",
       "note": "review-scenemap-vtable re-review PASS; worktree loop L1 1481 (+4, 0 lost), main authoritative loop S2 249/249 errors 0 L1 1481 matched 4416/4707 link 0; check PASS N15 10; docs §22/CHANGE_LOG updated; remaining misattached methods documented debt."
     }
+  },
+  {
+    "id": "ev_0683",
+    "subject": "SceneMapObj/SceneMapPlayer vtable 与 dtor/ResetInternal",
+    "claim": "0x56aae4/0x56aaf0 为相邻独立 3 槽表；SceneMapObj/SceneMapPlayer 方法回迁并补 vtable 后 worktree loop S2 250/250 errors 0 L1 1482 (+1；3 个新 L1，2 个重复行收敛，0 丢失)；link 0",
+    "evidence_refs": [
+      "data/annotations/structs/SceneMapObj.json",
+      "data/annotations/structs/SceneMapPlayer.json",
+      "data/annotations/structs/RoleSystem.json",
+      "data/status/s4_baseline.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2027-01-01",
+    "resolved": {
+      "date": "2027-01-01",
+      "verdict": "resolved",
+      "note": "main loop S2 250/250 errors 0 L1 1482; review-scenemapobj PASS"
+    }
   }
 ]

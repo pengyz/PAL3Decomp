@@ -656,5 +656,6 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   中 0x420270 归属由 RoleSystem 改 SceneMap；CHANGE_LOG 同址改名
   数改 3；0x4207d0 sig_note 过期 pending 说明清除。复核已确认 raw 三张表、ctor/dtor 写表、ownership、
   C8/C9、循环与 L1 账均正确。
-- 独立复核复审 PASS（无剩余 must-fix；复核确认元数据/计划归属修正不进 codegen，不改变上轮 loop 结果）；证据 ev_0683（A/open，待主库 loop 后 resolve）。
+- 独立复核复审 PASS（无剩余 must-fix；复核确认元数据/计划归属修正不进 codegen，不改变上轮 loop 结果）；证据 ev_0683 A/resolved。
+- 主库权威 loop：apply 65.8s / export 300.7s / codegen 211.5s / probe 167.7s / codegen-post 5.4s / match 100.0s；S2 **250/250**、errors 0、match EXIT=0、L1 **1482**（+1）、matched 4415/4708、link 0；基线 1481→1482；review-scenemapobj 复审 PASS。
 
