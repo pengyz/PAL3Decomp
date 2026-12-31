@@ -605,7 +605,7 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
 - 修复：`SceneMap.json` 增加 vtable 0x56aad8（3 槽：ResetInternal/AllocSlotData/`~SceneMap`），
   把 `0x4202f0` ResetInternal、`0x4202a0` AllocSlotData 从 RoleSystem 迁回 SceneMap；更新过时的
   `adjudication: rejected`/#311/#403 note，证据 A（raw .rdata + ctor 0x420250 写 vptr + complete dtor 0x420290 写同一 vptr）。
-- 验证（复核后最终 full loop，Python 3.10）：apply 65.4 / export 297.6 / codegen 215.6 / probe 173.8 / codegen-post 5.3 / match 98.7s；
+- 验证（worktree 复核后最终 full loop，Python 3.10）：apply 65.4 / export 297.6 / codegen 215.6 / probe 173.8 / codegen-post 5.3 / match 98.7s；
   S2 **249/249**、errors **0**、match EXIT=0、L1 **1481**（+4），matched 4416/4707，link 0；L1 identity 0 丢失。
   新增 4 个 L1：`SceneMap::SceneMap(void)`、`SceneMap::~SceneMap(void)`、`SceneMapPlayer::SceneMapPlayer(void)`、
   `RoleSystem::HideAll(void)`。最终 `check` PASS（0 new errors/7 warnings；预存 [D] FAIL 2 类）；N15 由 11 回 10
@@ -620,4 +620,5 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   `0x420910/0x420930`（0x56aaf0 派生类 dtor 对）、`0x4207d0` LoadRoleImage、`0x4209e0` ResetState 仍挂在
   RoleSystem 名下（名称/签名亦未正名；生成器按名字解析到 SceneMap 并加 cast）；0x420930 的 sig_model 仍带 1 参（应为 0 参）。
   后续批次需建立 SceneMapPlayer/0x56aaf0 派生类 vtable 并迁回方法，避免继续在 RoleSystem 下堆错误身份。
+- 主库权威 full loop：apply 66.3 / export 299.0 / codegen 204.2 / probe 167.2 / codegen-post 5.3 / match 100.0s；S2 **249/249**、errors **0**、match EXIT=0、L1 **1481**（+4），matched 4416/4707，link 0；基线更新 1477→1481；`check` PASS（0 new errors/7 warnings，N15 10）。复核 `review-scenemap-vtable` 复审 PASS；ev_0682 A/resolved。
 - 证据：ev_0682（A/resolved）；参考 ev_0140（0x420270/0x420290 属 SceneMap）。

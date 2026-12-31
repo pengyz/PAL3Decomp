@@ -12104,5 +12104,26 @@
       "verdict": "resolved",
       "note": "main authoritative loop 2027-01-01: S2 249/249, errors 0, match EXIT=0, L1 1477 (+1), matched 4412/4704, link 0; review-palgdb-layout re-review PASS; pipeline/_logs/loop_match.log; commit 4eb468356 + docs commit"
     }
+  },
+  {
+    "id": "ev_0682",
+    "subject": "SceneMap vtable re-adjudication and +4 L1",
+    "claim": "0x56aad8 is SceneMap's 3-slot vtable [0x4202f0 ResetInternal, 0x4202a0 AllocSlotData, 0x420270 scalar dtor] (raw .rdata 0x56aad8..0x56aae4; ctor 0x420250 and complete dtor 0x420290 write 0x56aad8); 0x56aae4 is a separate SceneMapPlayer table written by 0x4203c0, not slots 3..8 of 0x56aad8 (#311 misread 9 contiguous dwords). Adding vtables + moving 0x4202a0/0x4202f0 to SceneMap gives L1 1477->1481 (+4: SceneMap::SceneMap, SceneMap::~SceneMap, SceneMapPlayer::SceneMapPlayer, RoleSystem::HideAll), 0 lost, S2 249/249 errors 0. AllocSlotData decomp still reads [esp+0x10] with no annotated param; SceneMapPlayer/HideAll/LoadRoleImage ownership remains debt.",
+    "evidence_refs": [
+      "ev_0140",
+      "original/PAL3.exe 0x56aad8 raw dwords [0x4202f0,0x4202a0,0x420270,0x4208a0,...]",
+      "data/annotations/structs/SceneMap.json",
+      "data/annotations/structs/RoleSystem.json",
+      "/tmp/pal3_wt_bool/loop_scenemap2.log",
+      "asm/pal3/decomp/AllocSlotData_004202a0.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2027-01-01",
+    "resolved": {
+      "date": "2027-01-01",
+      "verdict": "resolved",
+      "note": "review-scenemap-vtable re-review PASS; worktree loop L1 1481 (+4, 0 lost), main authoritative loop S2 249/249 errors 0 L1 1481 matched 4416/4707 link 0; check PASS N15 10; docs §22/CHANGE_LOG updated; remaining misattached methods documented debt."
+    }
   }
 ]
