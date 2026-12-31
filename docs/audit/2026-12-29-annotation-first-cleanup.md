@@ -546,3 +546,21 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   删除无依据 check 声明后复核 PASS。主库权威 full loop：apply 66.0s / export 303.9s / codegen 208.7s /
   probe 170.0s / codegen-post 5.7s / match 115.9s；S2 **249/249**、errors **0**、match EXIT=0、
   L1 **1469**（+1）、matched 4406/4698、link 0；基线更新为 1469。
+## 20. 2026-12-31 volatile 标量全局源发射 + 单用 float 局部通用化（L1 1469→1476）
+
+- 病灶：26 个全局的 annotation `volatile` 是 Hex-Rays 防常量折叠手段，但生成 C++ 也发 `volatile` 后
+  VC6 对 volatile float 参数用 `fld/fstp`，与原程序不符。原始 `CCBStage::TryRelease 0x50a1b0`：
+  `0x50a1c8 mov ecx, ds:[0x56ffa8]; push ecx` 是普通 float 读取（无 volatile 语义）。
+- 修复：`pipeline/gen/stages/emit_headers.py` 新增 `_strip_source_volatile_scalar`，仅在生成
+  `globals.h`/`globals.cpp` 时剥掉顶层标量 `volatile`（`volatile float`→`float`、`const volatile float`→
+  `const float`；指针/数组不变；annotation/IDB 不变）。`pipeline/gen/stages/stage5_fixup.py`
+  `_fix_single_use_float_local` 支持 register 注释声明（`// ecx`）、缩进赋值、depth≤、volatile 单次 float 全局
+  （`CCBStage::TryRelease` 的 `float v2; v2 = flt_56FFA8; ClearAniMsg(1, v2)` 内联为直接实参）。
+- 验证：worktree loop（Python 3.10，`--skip-ida-if-fresh --stages codegen,probe,match`）codegen 255.4s /
+  probe 331.7s / codegen-post 6.0s / match 126.0s；S2 **249/249**、errors **0**、match EXIT=0、L1 **1476**
+  （+7：`CCBStage::TryRelease` + 6 个 `compiler_init_*`）、L1 identity 0 丢失；matched 4412/4704
+  （前 4406/4698；+6 为 6 个 `_$E` compiler-init 经 `_compiler_init_alias` 对齐后进入 symbols/matched，
+  `unmatched` 566 不变）；link 0；L1 字节 44678 / 重定位覆盖 12923 (28.9%) / 隐藏差异 9294 (20.8%)；
+  `match_L1_semantic` 38→34（L1+sem 1507→1510）。`check` PASS；`tests/test_emit_headers_p0.py` 6 passed、
+  `tests/test_stage5_single_use_float_local.py` 12 passed。
+- 证据：ev_0680（A/open，待独立复核）。主库权威 loop/基线更新待本批合并后执行。

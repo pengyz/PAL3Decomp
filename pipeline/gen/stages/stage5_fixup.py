@@ -7026,7 +7026,7 @@ def _fix_volatile_locals(code):
 
 
 _SINGLE_USE_FLOAT_DECL = re.compile(
-    r'^  float (v\d+);[ \t]*(?://[ \t]*et\d+)?$'
+    r'^  float (v\d+);[ \t]*(?://[ \t]*(?:et\d+|e[a-z]{2}))?$'
 )
 _SINGLE_USE_FLOAT_RHS = r'[A-Za-z_]\w*'
 
@@ -7116,17 +7116,18 @@ def _fix_single_use_float_local(code, global_types=None):
     """Inline a Hex-Rays single-use float temporary of a bare global lvalue.
 
     Narrow artifact shape:
-      float vN;             (optional `// etN` x87 register comment)
+      float vN;             (optional `// etN` or `// eax/ecx/edx` register comment)
       ...
       vN = <bare global>;   (the global must be float, not double/pointer/array)
       <next substantive line uses vN exactly once, no & / assignment>
 
     The local must occur exactly three times in its enclosing function
-    (declaration, assignment LHS, one use), and the three lines must be in the
-    same lexical scope.  The RHS must be an annotated `const` global (including
-    `const volatile`); mutable/volatile-only, double/pointer/array globals,
-    member/subscript RHS, multiple uses, cross-function text, address-taking,
-    and complex RHS are skipped.
+    (declaration, assignment LHS, one use).  The declaration may be in an
+    enclosing block, but assignment and use must be at the same depth and
+    adjacent (the use is the next substantive line after the assignment).
+    The RHS must be an annotated `const` or `volatile` float global; mutable,
+    double/pointer/array globals, member/subscript RHS, multiple uses,
+    cross-function text, address-taking, and complex RHS are skipped.
     """
     if global_types is None:
         global_types = _global_annotation_types()
@@ -7147,7 +7148,7 @@ def _fix_single_use_float_local(code, global_types=None):
         var = m.group(1)
         tok = re.compile(r'\b' + re.escape(var) + r'\b')
         assign = re.compile(
-            r'^  ' + re.escape(var) + r' = (' + _SINGLE_USE_FLOAT_RHS + r');$'
+            r'^\s+' + re.escape(var) + r' = (' + _SINGLE_USE_FLOAT_RHS + r');$'
         )
         j = i + 1
         assign_idx = None
@@ -7191,7 +7192,7 @@ def _fix_single_use_float_local(code, global_types=None):
             continue
         if sum(len(tok.findall(stripped[x])) for x in range(start, end + 1)) != 3:
             continue
-        if not (depth_before[i] == depth_before[assign_idx] == depth_before[k]):
+        if not (depth_before[i] <= depth_before[assign_idx] == depth_before[k]):
             continue
         if min(depth_before[i:k + 1]) < depth_before[i]:
             continue
@@ -7203,7 +7204,7 @@ def _fix_single_use_float_local(code, global_types=None):
             continue
         if not re.search(r'\bfloat\b', typ) or re.search(r'\bdouble\b', typ):
             continue
-        if 'const' not in typ:
+        if 'const' not in typ and 'volatile' not in typ:
             continue
         new_use, replaced = _replace_code_token(use_line, tok, rhs)
         if not replaced:

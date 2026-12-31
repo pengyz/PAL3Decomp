@@ -114,7 +114,7 @@ def test_skips_non_simple_rhs_and_non_float():
     assert "g_b = v4;" in out
 
 
-def test_skips_volatile_nonconst_double_and_member_or_subscript_rhs():
+def test_inlines_volatile_nonconst_single_use_float():
     code = (
         "void a()\n"
         "{\n"
@@ -145,7 +145,9 @@ def test_skips_volatile_nonconst_double_and_member_or_subscript_rhs():
         'g_vol': 'volatile float',
         'g_dbl': 'double',
     })
-    assert out == code
+    assert "float v2" not in out
+    assert "g_a = g_vol;" in out
+    assert "float v3" in out and "g_a = (float)v3;" in out
 
 
 def test_skips_self_referential_rhs():
@@ -186,3 +188,34 @@ def test_skips_mutable_float_global():
     )
     out = _fix_single_use_float_local(code, {'g_mut': 'float'})
     assert out == code
+
+
+def test_inlines_register_comment_declaration():
+    code = (
+        "void f(CCBStage *this)\n"
+        "{\n"
+        "  float v2; // ecx\n"
+        "  v2 = g_fPi;\n"
+        "  this->CCBStage::ClearAniMsg(1, v2);\n"
+        "}\n"
+    )
+    out = _fix_single_use_float_local(code, {'g_fPi': 'const volatile float'})
+    assert "float v2" not in out
+    assert "ClearAniMsg(1, g_fPi);" in out
+
+
+def test_inlines_indented_assignment_inside_if():
+    code = (
+        "void f(CCBStage *this)\n"
+        "{\n"
+        "  float v2; // ecx\n"
+        "  if ( x )\n"
+        "  {\n"
+        "    v2 = g_fPi;\n"
+        "    this->CCBStage::ClearAniMsg(1, v2);\n"
+        "  }\n"
+        "}\n"
+    )
+    out = _fix_single_use_float_local(code, {'g_fPi': 'const volatile float'})
+    assert "float v2" not in out
+    assert "ClearAniMsg(1, g_fPi);" in out

@@ -716,6 +716,24 @@ def _sanitize_filename(name):
     return name
 
 
+# [hexrays-only volatile 2026-12-31] 26 个全局的 `volatile` 是防止 Hex-Rays
+# 常量折叠的标注手段；原程序是普通标量全局（mov 加载，非 x87 volatile 形）。
+# 在生成的 C++ 头/定义里剥掉标量 volatile，保持 IDA/Hex-Rays 侧注解不变。
+_SCALAR_VOLATILE_GLOBAL_RE = re.compile(
+    r'^(?P<pre>(?:const\s+)?)volatile\s+(?P<base>'
+    r'(?:unsigned\s+|signed\s+)?(?:char|short|int|long|float|double|bool)'
+    r'|__int(?:8|16|32|64)|BYTE|WORD|DWORD|BOOL|UINT|ULONG|FLOAT|DOUBLE)$'
+)
+
+
+def _strip_source_volatile_scalar(tp):
+    s = str(tp).strip()
+    m = _SCALAR_VOLATILE_GLOBAL_RE.match(s)
+    if not m:
+        return tp
+    return (m.group('pre') + m.group('base')).strip()
+
+
 # Primitives that cannot be forward-declared as class in C++
 _GLOBALS_PRIMITIVES = {
     'int', 'char', 'float', 'double', 'void', 'long', 'short', 'bool',
@@ -6037,6 +6055,7 @@ def generate_globals():
                            % (typ, name, addr_str))
             continue
 
+        typ = _strip_source_volatile_scalar(typ)
         base_typ = extract_base_type(typ)
         is_pointer_only = '*' in typ and '[' not in typ
         has_header = any((gen_header_dir / d / ("%s.h" % base_typ)).exists()
@@ -6657,6 +6676,7 @@ def generate_globals_cpp():
             # 名字启发仅最后回退（pEnd/dword_C057EC 曾被 int 吞 void*/int[5] ⇒ C2664/C2109）
             tp = (ann_info or {}).get('orig_type') or _prefix_type(nm) or 'int'
             info = dict(info, type=tp)
+        tp = _strip_source_volatile_scalar(tp)
         if _should_skip_global(addr, nm, tp, ann_info):
             continue
         if nm in _emitted_names:
