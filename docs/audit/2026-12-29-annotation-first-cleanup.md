@@ -481,3 +481,22 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   `struct D : A, B { void f(); };` 的 PMF 调用生成 `mov ecx,[eax+4]; add ecx,edx; call [eax]`（8 字节 PMF）；
   无基类/单继承生成 `mov ecx,this; call [vtable+off]`（4 字节）。仓库内以 `tests/test_static_vfptr_addr.py` 的
   多继承用例固化跳过行为。
+
+## 16. bool 尾 return 比较形式通用化（2026-12-31，L1 1458→1463）
+
+- 病灶：Hex-Rays 把原源 `if (cond) return 1; return 0;` 折成 `return cond;`；VC6 对两种形态的 bool 返回采用不同的
+  branch/setcc 指令序列。删除 stage5 的 `_BOOL_RETURN_FORMS_BY_METHOD` 表后，`PAL_GDB` 谓词与 `CCBStage`
+  `LoadAction`/`ProcessAction` 等失配。
+- 修复：新增通用 `_fix_bool_cmp_return`（`pipeline/gen/stages/stage5_fixup.py`），仅处理 `bool` 返回函数**最后一条
+  顶层 return**，且表达式为比较（`== != <= >= < >`，排除 `&&/||`、`%`、`?`、移位、按位运算与注释/字符串；
+  排除 `bool*`/`bool&` 返回；按位 `&`/`~` 也排除（`&` 依据前驱 token 区分取址——`&x`/`&obj.field` 允许，
+  `x & 1`/`(x) & 1` 跳过；`return` 与表达式间有注释时整句不改写）；若 return 受无括号 if/循环控制（含多行条件）
+  则跳过。将其改为 `if (expr) return 1; return 0;`；不针对具体函数名/类名。tests/test_bool_cmp_return.py 17 passed。
+- 验证（最终加固后）：worktree loop codegen 282.2s / probe 401.1s / codegen-post 6.1s / match 116.8s；
+  S2 249/249、errors 0、match EXIT=0、L1 **1463**（+5，前值 1458）、matched 4406/4698、link 0。新增匹配：
+  `PAL_GDB::IsItemEquipment`, `PAL_GDB::IsRoleDead`, `PAL_GDB::IsItemConsumed`, `CCBStage::ProcessAction`,
+  `CCBStage::LoadAction`；没有 L1 丢失（`RandBool` 因 `%` 排除保持原 L1；初版曾因 `%` 被改而丢失，已修正）。
+  独立复核首轮指出该丢失与文档/守卫缺口，已按意见修复；二轮又指出按位 `&`/`~` 与 `return` 后注释缺口，
+  已补 token 级守卫/整句注释检测与测试（17 passed）。中间失败教训：loop2 因 blanket `&` 排除丢失 4 条
+  （L1 1459），恢复取址；loop4 因强转后 `&`（`(PAL_GDB *)&g_pGDB`）被误判二进制按位再次丢失 4 条
+  （L1 1459），加 `_paren_is_cast` 区分后 loop5 恢复 1463。ev_0676（待复核）。

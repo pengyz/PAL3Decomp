@@ -7394,6 +7394,96 @@ def _fix_virtual_pmf_dispatch(code, cls_name=None):
         code = code[:m.start()] + replacement + code[m.end():]
     return code
 
+def _paren_is_cast(expr, close_idx):
+    """Return True if the parenthesized token ending at close_idx is a cast."""
+    depth = 0
+    i = close_idx
+    while i >= 0:
+        if expr[i] == ')':
+            depth += 1
+        elif expr[i] == '(':
+            depth -= 1
+            if depth == 0:
+                inner = expr[i + 1:close_idx].strip()
+                return bool(inner) and (inner.endswith('*') or inner.endswith('&'))
+        i -= 1
+    return False
+
+_CMP_OP_RE = re.compile(r'(?:^|\s)(?:==|!=|<=|>=|<|>)(?:\s|$)')
+_BOOL_RET_RE = re.compile(r'^bool(?=\s|$)')
+
+def _fix_bool_cmp_return(code, sig):
+    """Rewrite a bool function's final `return <comparison>;` to if-return.
+
+    VC6 emits branchy `test/jcc` for the original source shape `if (cond)
+    return 1; return 0;`; Hex-Rays folds it to `return cond;` and MSVC then
+    emits `setcc` instead. Only the final top-level return statement of a
+    `bool`-returning function whose expression is a comparison (no &&/||) is
+    rewritten; comments/strings are masked and other returns are untouched.
+    """
+    if not sig:
+        return code
+    ret = sig.split('(', 1)[0].strip()
+    if not _BOOL_RET_RE.match(ret) or '*' in ret or '&' in ret:
+        return code
+    masked = _mask_noncode(code)
+    pat = re.compile(r'(?m)^(?P<indent>[ \t]*)(?P<stmt>return\s+(?P<expr>[^;]+);)\s*\}\s*$', re.S)
+    m = pat.search(masked)
+    if not m:
+        return code
+    # ensure final return is at function top level (brace depth 1)
+    depth = 0
+    for ch in masked[:m.start('stmt')]:
+        if ch == '{':
+            depth += 1
+        elif ch == '}':
+            depth -= 1
+    if depth != 1:
+        return code
+    stmt_src = code[m.start('stmt'):m.end('stmt')]
+    if any(tok in stmt_src for tok in ('//', '/*', '"', "'")):
+        return code
+    expr_src = code[m.start('expr'):m.end('expr')]
+    expr = expr_src.strip()
+    if ('&&' in expr or '||' in expr or '%' in expr or '?' in expr
+            or '<<' in expr or '>>' in expr or '|' in expr
+            or '^' in expr or '~' in expr or not _CMP_OP_RE.search(expr)):
+        return code
+    # Reject binary bitwise &, but allow unary address-of (&x, &obj.field).
+    # Heuristic: an ampersand preceded by an operand token is binary.
+    for i, ch in enumerate(expr):
+        if ch == '&':
+            j = i - 1
+            while j >= 0 and expr[j].isspace():
+                j -= 1
+            if j >= 0 and expr[j] in ')]':
+                # `(Type *)&g_pGDB` is address-of after a cast, not binary &.
+                if expr[j] == ')' and _paren_is_cast(expr, j):
+                    continue
+                return code
+            if j >= 0 and expr[j].isalnum():
+                return code
+    # skip a return controlled by an unbraced if/else/loop statement
+    pre = masked[:m.start('stmt')].rstrip()
+    if pre.endswith(')'):
+        depth = 0
+        i = len(pre) - 1
+        while i >= 0:
+            if pre[i] == ')':
+                depth += 1
+            elif pre[i] == '(':
+                depth -= 1
+                if depth == 0:
+                    break
+            i -= 1
+        before = pre[:i].rstrip() if i >= 0 else ''
+        if re.search(r'\b(?:if|for|while|switch)\s*$', before):
+            return code
+    elif pre.endswith('else'):
+        return code
+    replacement = 'if (%s) return 1; return 0;' % expr
+    return code[:m.start('stmt')] + replacement + code[m.end('stmt'):]
+
 def _fix_static_vfptr_addr(code, cls_name):
     """Replace `&this-><offset0 vfptr placeholder>` with `this`.
 
@@ -7501,6 +7591,7 @@ def run(code, ctx):
     code = _fix_virtual_pmf_dispatch(code, ctx.cls_name)
     # [sret-thiscall] 必须在 639/641 之后再看最终形（&gbVec3D::operator- 由 639 补上，
     # 且 thiscall 标记可能到本阶段末尾才被剥离）。
+    code = _fix_bool_cmp_return(code, ctx.sig)
     code = _fix_sret_this_pmf_calls(code)
     return code
 
