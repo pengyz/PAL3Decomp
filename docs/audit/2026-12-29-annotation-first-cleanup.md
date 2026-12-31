@@ -563,4 +563,9 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   `unmatched` 566 不变）；link 0；L1 字节 44678 / 重定位覆盖 12923 (28.9%) / 隐藏差异 9294 (20.8%)；
   `match_L1_semantic` 38→34（L1+sem 1507→1510）。`check` PASS；`tests/test_emit_headers_p0.py` 6 passed、
   `tests/test_stage5_single_use_float_local.py` 12 passed。
-- 证据：ev_0680（A/open，待独立复核）。主库权威 loop/基线更新待本批合并后执行。
+- 证据：ev_0680（A/open，待独立复核）。独立复核 `review-volatile-strip` PASS（无 must-fix；核对 26 个
+  scalar volatile、gen 头/源对称、binary 0x50a1c8、L1 +7/0 丢失、6 compiler_init 进入 symbols/matched）。
+  主库权威 full loop：apply 67.0s / export 316.6s / codegen 223.8s / probe 171.1s / codegen-post 5.3s /
+  match 102.0s；S2 **249/249**、errors **0**、match EXIT=0、L1 **1476**（+7）、matched 4412/4704、
+  link 0；population 已变化，随后显式 `match --rebaseline` 记录 6 个 `_$E` 对齐函数进入 matched。
+  基线更新为 1476。

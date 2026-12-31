@@ -199,7 +199,7 @@ idb_xrefs(database="<session_id>", address="0x401000")
 
 **唯一例外（B1 增量预检，2026-12-28）**：`loop --skip-ida-if-fresh` 可在**上一次完整 apply→export 成功且无未登记的单函数 export 失败**、并写出 `asm/pal3/ida_input_stamp.json` 后，跳过 apply/export；判定要求当前 annotations 全部输入（含 `include/gbengine`、apply_blocked_structs）、输出 `asm/pal3/ida_structs.json` 与 IDB 状态完全未变，另有 apply→export 交接 stamp（`ida_apply_stamp.json`）防止并发/中途改动。任何输入变化、export 失败/未知 SKIP 或缺失/损坏 stamp 都会自动回退为完整 apply→export；`[!] SKIP` 仅对 annotation 标为 `role=scalar_deleting_dtor` 且**同类存在 `complete_dtor` 兄弟**的编译器产物（由 stage1 从兄弟合成）豁免登记；同类无 `complete_dtor`、或地址同时出现在此类无兄弟标注中的 SKIP 一律阻止写 stamp。`data/status/enum_reconcile.json` 是 apply 输出，不列入输入。手工删改 decomp/vtables 等中间产物不在 stamp 覆盖范围，存疑或需提交前权威全量验证时仍必须显式全跑 apply→export（不带 skip 标志）。
 
-| **一轮完整迭代** | 一键循环 + 基线断言 | `python pipeline/cli.py loop --expect-s2 249/249 --expect-errors 0 --expect-l1 1469` | 断言不满足 ⇒ exit 1；恒红门禁被**显式标 TOLERATED**，不静默吞掉。 当前基线以本行命令为准、随实况刷新；历史读数记录在 data/status 与 loop 日志，不写入本规则文件。|
+| **一轮完整迭代** | 一键循环 + 基线断言 | `python pipeline/cli.py loop --expect-s2 249/249 --expect-errors 0 --expect-l1 1476` | 断言不满足 ⇒ exit 1；恒红门禁被**显式标 TOLERATED**，不静默吞掉。 当前基线以本行命令为准、随实况刷新；历史读数记录在 data/status 与 loop 日志，不写入本规则文件。|
 | **codegen all 后** | 编译回归检测 | `python tools/compile_regression.py` | 发现退化立即报警，不提交 |
 | **apply 后** | annotation diff | `python tools/annotation_diff.py` | 显示变更摘要，确认无意外修改 |
 | **probe_compile 后** | 错误分类 | `python tools/error_classifier.py --summary` | 输出根因分布，指导下一步修复方向 |

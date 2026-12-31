@@ -12041,5 +12041,40 @@
       "verdict": "resolved",
       "note": "review-cutil-battletype final PASS; worktree loop L1 1469 (+1 CUtil::DispatchCommand, 0 lost); merged main 1511338e8; main authoritative loop S2 249/249 errors 0 L1 1469."
     }
+  },
+  {
+    "id": "ev_0679",
+    "subject": "CEffAction ctor 0x4c04c0 ownership",
+    "claim": "0x4c04c0 is CEffAction ctor, not RenderTarget2::ClearTarget: AllocEffect 0x4c0520 push 0x34/operator new then mov ecx,eax; jmp 0x4c04c0; body writes CEffAction vtables 0x56f5e4@+0 and 0x56f5d8@+0xc and clears +4/+8/+0x10..+0x2c. Also flt_56FFA8 is const volatile float (PE .rdata 0.44) enabling TryRelease direct-load inline.",
+    "evidence_refs": [
+      "original/PAL3.exe 0x4c04c0/0x4c0520 disassembly",
+      "data/annotations/structs/CEffAction.json#0x004c04c0",
+      "data/annotations/structs/RenderTarget2.json",
+      "data/annotations/globals.json#flt_56FFA8"
+    ],
+    "authority": "A",
+    "status": "open",
+    "created": "2026-12-31",
+    "resolved": null
+  },
+  {
+    "id": "ev_0680",
+    "subject": "volatile scalar globals source emission",
+    "claim": "annotation volatile on globals is a Hex-Rays anti-fold aid, not original C++ qualifier: original CCBStage::TryRelease 0x50a1c8 uses mov ecx,ds:[0x56ffa8]; push ecx (nonvolatile load), while VC6 volatile float args compile as fld/fstp. Stripping top-level volatile in generated scalar global header/source (emit_headers._strip_source_volatile_scalar; annotation/IDB unchanged) gives worktree loop L1 1469->1476 (+7: TryRelease + compiler_init_0050FB70/0050FB80/00511D30/00511D40/005417A0/005417B0), 0 lost; matched population 4406/4698->4412/4704 (6 previously unmatched init funcs); S2 249/249 errors 0. Single-use float local helper also generalized to volatile globals and register comments.",
+    "evidence_refs": [
+      "original/PAL3.exe:0x50a1c8",
+      "pipeline/gen/stages/emit_headers.py",
+      "pipeline/gen/stages/stage5_fixup.py",
+      "tests/test_emit_headers_p0.py",
+      "tests/test_stage5_single_use_float_local.py"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-31",
+    "resolved": {
+      "date": "2026-12-31",
+      "verdict": "resolved",
+      "note": "review-volatile-strip PASS; main loop S2 249/249 errors 0 L1 1476 (+7), matched 4412/4704, 0 L1 lost; explicit rebaseline recorded 6 _ init funcs aligned; commit 3f0cfd2a8"
+    }
   }
 ]
