@@ -47,3 +47,94 @@ def test_static_vfptr_addr_parenthesized(monkeypatch):
     out = sf._fix_static_vfptr_addr(code, 'Cls')
     assert '*(unsigned long *)this' in out
     assert '&(' not in out
+
+
+def test_virtual_pmf_dispatch_rewrite(monkeypatch):
+    info = {'vtables': [{'addr': '0x1'}], 'bases': None}
+    monkeypatch.setattr(sf, '_annotation_view', lambda: _AV(info))
+    code = ('(*(void (**)(CUtil *, int, int, _DWORD))(*(_DWORD *)this + 24))'
+            '((CUtil *)(this), (int)(1000), (int)(1), (_DWORD)(0));')
+    out = sf._fix_virtual_pmf_dispatch(code, 'CUtil')
+    assert '((CUtil *)(this))->*' in out
+    assert 'CUtil::**' in out
+    assert '(int)(1000), (int)(1), (_DWORD)(0)' in out
+    assert '(CUtil *)(this),' not in out
+
+
+def test_virtual_pmf_dispatch_non_this_untouched(monkeypatch):
+    info = {'vtables': [{'addr': '0x1'}], 'bases': None}
+    monkeypatch.setattr(sf, '_annotation_view', lambda: _AV(info))
+    code = ('(*(void (**)(CUtil *, int))(*(_DWORD *)v3 + 24))(v3, 1);')
+    assert sf._fix_virtual_pmf_dispatch(code, 'CUtil') == code
+
+
+def test_virtual_pmf_dispatch_multiple_inheritance_untouched(monkeypatch):
+    info = {'vtables': [], 'bases': [{'name': 'UIFrameWnd', 'offset': 0},
+                                     {'name': 'PalScriptWaitObj', 'offset': 72}]}
+    monkeypatch.setattr(sf, '_annotation_view', lambda: _AV(info))
+    code = ('(*(void (**)(ChoseCompose *, int))(*(_DWORD *)this + 24))'
+            '((ChoseCompose *)(this), 1);')
+    assert sf._fix_virtual_pmf_dispatch(code, 'ChoseCompose') == code
+
+
+def test_virtual_pmf_dispatch_ignores_comments_and_preserves_strings(monkeypatch):
+    info = {'vtables': [{'addr': '0x1'}], 'bases': None}
+    monkeypatch.setattr(sf, '_annotation_view', lambda: _AV(info))
+    code = ('// (*(void (**)(CUtil *, int))(*(_DWORD *)this + 24))((CUtil *)(this), 1);\n'
+            'const char *s = "(*(void (**)(CUtil *, int))(*(_DWORD *)this + 24))((CUtil *)(this), 1);";\n'
+            'f((*(void (**)(CUtil *, const char *))(*(_DWORD *)this + 24))((CUtil *)(this), "a,b"));\n')
+    out = sf._fix_virtual_pmf_dispatch(code, 'CUtil')
+    assert '// (*(void (**)(CUtil *, int))' in out
+    assert 'const char *s = "(*(void (**)(CUtil *, int))' in out
+    assert '((CUtil *)(this))->*' in out
+    assert '"a,b"' in out
+
+
+class _AVByClass:
+    def __init__(self, m):
+        self.m = m
+    def struct_by_class(self, cls):
+        return self.m.get(cls)
+
+
+def test_virtual_pmf_dispatch_transitive_multiple_inheritance_untouched(monkeypatch):
+    info = {'classes': {
+        'D': {'bases': [{'name': 'M', 'offset': 0}]},
+        'M': {'bases': [{'name': 'A', 'offset': 0}, {'name': 'B', 'offset': 0}]},
+    }}
+    monkeypatch.setattr(sf, '_annotation_view', lambda: _AVByClass(info['classes']))
+    code = ('(*(void (**)(D *, int))(*(_DWORD *)this + 24))'
+            '((D *)(this), 1);')
+    assert sf._fix_virtual_pmf_dispatch(code, 'D') == code
+
+
+def test_virtual_pmf_dispatch_nonzero_base_offset_untouched(monkeypatch):
+    classes = {'D': {'bases': [{'name': 'B', 'offset': 4}]}, 'B': {'bases': None}}
+    monkeypatch.setattr(sf, '_annotation_view', lambda: _AVByClass(classes))
+    code = ('(*(void (**)(D *, int))(*(_DWORD *)this + 24))'
+            '((D *)(this), 1);')
+    assert sf._fix_virtual_pmf_dispatch(code, 'D') == code
+
+
+def test_virtual_pmf_dispatch_non_vtable_expr_untouched(monkeypatch):
+    classes = {'C': {'bases': None}}
+    monkeypatch.setattr(sf, '_annotation_view', lambda: _AVByClass(classes))
+    code = ('(*(void (**)(C *, int))(pfn))((C *)(this), 1);')
+    assert sf._fix_virtual_pmf_dispatch(code, 'C') == code
+
+
+def test_virtual_pmf_dispatch_offset0_vptr_member_rewritten(monkeypatch):
+    info = {'bases': None, 'known_members': {'0x0': {'name': 'm_snaph'}}}
+    monkeypatch.setattr(sf, '_annotation_view', lambda: _AV(info))
+    code = ('(*(int (**)(PAL3 *, int))(this->m_snaph + 24))'
+            '((PAL3 *)(this), 1);')
+    out = sf._fix_virtual_pmf_dispatch(code, 'PAL3')
+    assert '((PAL3 *)(this))->*' in out
+    assert 'this->m_snaph + 24' in out
+
+
+def test_virtual_pmf_dispatch_arbitrary_callback_untouched(monkeypatch):
+    info = {'bases': None, 'known_members': {'0x0': {'name': 'm_snaph'}}}
+    monkeypatch.setattr(sf, '_annotation_view', lambda: _AV(info))
+    code = '(*(void (**)(C *, int))(*(pfn) + 24))((C *)(this), 1);'
+    assert sf._fix_virtual_pmf_dispatch(code, 'C') == code

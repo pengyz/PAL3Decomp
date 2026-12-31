@@ -7255,6 +7255,145 @@ def _fix_this_index_int(code, cls_name):
     return ''.join(out)
 
 
+def _fix_virtual_pmf_dispatch(code, cls_name=None):
+    """Rewrite this-call virtual dispatch spilled as cdecl function pointers.
+
+    Hex-Rays emits virtual calls through function pointers whose first parameter
+    is the class pointer and whose explicit first argument is this, e.g.
+    (*(void (**)(CUtil *, int))(*(_DWORD *)this + 24))((CUtil *)(this), x).
+    The binary uses a thiscall indirect call (ecx=this). Emit the equivalent
+    member-function-pointer call on this so VC6 generates ecx=this and drops the
+    stack push of this. Restrict to exact (Cls *)(this) receiver patterns and
+    classes whose annotated bases give a 4-byte PMF (none or single non-virtual
+    base; multiple inheritance has an 8-byte representation whose adjustment
+    word must not be read from the next vtable slot).
+    """
+    if not cls_name:
+        return code
+    def _pmf_4byte(name, seen):
+        if name in seen:
+            return False
+        seen.add(name)
+        try:
+            info = _annotation_view().struct_by_class(name)
+        except Exception:
+            return False
+        if not isinstance(info, dict):
+            return False
+        bases = info.get('bases')
+        if bases is None:
+            return True
+        if not isinstance(bases, list):
+            return False
+        if len(bases) > 1:
+            return False
+        if not bases:
+            return True
+        b = bases[0]
+        if not isinstance(b, dict):
+            return False
+        if b.get('virtual') or b.get('is_virtual') or b.get('virtual_base'):
+            return False
+        off = b.get('offset', 0)
+        if off not in (0, None):
+            return False
+        bn = b.get('name')
+        if not bn:
+            return False
+        return _pmf_4byte(bn, seen)
+    if not _pmf_4byte(cls_name, set()):
+        return code
+    try:
+        _info = _annotation_view().struct_by_class(cls_name)
+    except Exception:
+        _info = None
+    _members = _info.get('known_members') if isinstance(_info, dict) else None
+    _m0 = _members.get('0x0') if isinstance(_members, dict) else None
+    _m0_name = _m0.get('name') if isinstance(_m0, dict) else None
+    pat = re.compile(
+        r'\(\*\((?P<ret>\w+)\s*\(\*\*\)\((?P<params>[^)]*)\)\)'
+        r'\((?P<expr>[^;]+?)\)\)\((?P<args>[^;]+)\);')
+    def split_args(text, templates):
+        out, start, depth, angle = [], 0, 0, 0
+        i, n = 0, len(text)
+        quote = None
+        while i < n:
+            ch = text[i]
+            if quote is not None:
+                if ch == '\\':
+                    i += 2
+                    continue
+                if ch == quote:
+                    quote = None
+                i += 1
+                continue
+            if ch == '/' and i + 1 < n and text[i + 1] == '/':
+                j = text.find('\n', i + 2)
+                i = n if j < 0 else j + 1
+                continue
+            if ch == '/' and i + 1 < n and text[i + 1] == '*':
+                j = text.find('*/', i + 2)
+                i = n if j < 0 else j + 2
+                continue
+            if ch in ('"', "'"):
+                quote = ch
+            elif ch in '([{':
+                depth += 1
+            elif ch in ')]}':
+                depth -= 1
+            elif templates and ch == '<':
+                angle += 1
+            elif templates and ch == '>' and angle > 0:
+                angle -= 1
+            elif ch == ',' and depth == 0 and (not templates or angle == 0):
+                out.append(text[start:i].strip())
+                start = i + 1
+            i += 1
+        out.append(text[start:].strip())
+        return out
+    masked = _mask_noncode(code)
+    matches = list(pat.finditer(masked))
+    if not matches:
+        return code
+    for m in reversed(matches):
+        params_src = code[m.start('params'):m.end('params')]
+        expr_src = code[m.start('expr'):m.end('expr')]
+        args_src = code[m.start('args'):m.end('args')]
+        # Do not rewrite across comments/string literals in structural fields.
+        if any(tok in expr_src for tok in ('//', '/*', '"', "'")):
+            continue
+        if any(tok in params_src for tok in ('//', '/*', '"', "'")):
+            continue
+        params = split_args(params_src, True)
+        args = split_args(args_src, False)
+        if not params or not args:
+            continue
+        mm = re.match(r'(?:(?:struct|class)\s+)?([A-Za-z_]\w*)\s*\*$', params[0].strip())
+        if not mm:
+            continue
+        cls = mm.group(1)
+        if cls != cls_name:
+            continue
+        if args[0].strip() != '(%s *)(this)' % cls:
+            continue
+        rest_params = ', '.join(params[1:])
+        rest_args = ', '.join(args[1:])
+        ret = m.group('ret')
+        expr = expr_src.strip()
+        # Vtable slot expressions use this: `*(_DWORD *)this + N` (vptr
+        # placeholder) or `this-><offset0 vptr member> + N` (PAL3 m_snaph).
+        # Require `this` to reject arbitrary cdecl callbacks.
+        if not re.search(r'\bthis\b', expr):
+            continue
+        if not re.match(r'^\*\(.*\)[^+;]*\+\s*\d+$', expr):
+            if not (_m0_name and re.match(
+                    r'^this\s*->\s*' + re.escape(str(_m0_name)) + r'\s*\+\s*\d+$', expr)):
+                continue
+        replacement = ('(((%s *)(this))->*(*(%s (%s::**)(%s))(%s)))(%s);'
+                       % (cls, ret, cls, rest_params, expr, rest_args))
+        code = code[:m.start()] + replacement + code[m.end():]
+    return code
+
 def _fix_static_vfptr_addr(code, cls_name):
     """Replace `&this-><offset0 vfptr placeholder>` with `this`.
 
@@ -7359,6 +7498,7 @@ def run(code, ctx):
     code = _fix_volatile_locals(code)
     code = _fix_single_use_float_local(code)
     code = _fix_static_vfptr_addr(code, ctx.cls_name)
+    code = _fix_virtual_pmf_dispatch(code, ctx.cls_name)
     # [sret-thiscall] 必须在 639/641 之后再看最终形（&gbVec3D::operator- 由 639 补上，
     # 且 thiscall 标记可能到本阶段末尾才被剥离）。
     code = _fix_sret_this_pmf_calls(code)

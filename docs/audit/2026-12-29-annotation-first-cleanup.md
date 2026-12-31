@@ -451,3 +451,33 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   `CUtil::Update` 剩余差异是虚调用 cdecl vs thiscall 调用约定，非本批范围。
 - 证据：ev_0674（B/resolved）；独立复核 `review-cutil-gate` PASS（门禁正确/安全，L1 实得 1458 与预期
   1458 一致；指出旧 L1 1459 预期不成立、父括号 gap 已补；建议后续加 emit_headers/CUtil 布局测试）。
+
+
+## 15. 虚调用 thiscall 派发通用化（2026-12-31，L1 1458→1459）
+
+- 病灶：Hex-Rays 把虚调用渲染成 cdecl 函数指针调用，显式把 `this` 作为第一个实参压栈；原二进制是
+  thiscall（`ecx=this`、`call *slot(%eax)`）。CUtil::Update 之前仅修了 vptr 地址仍未匹配（cdecl vs thiscall）。
+- 修复：`pipeline/gen/stages/stage5_fixup.py:_fix_virtual_pmf_dispatch` 通用改写精确形
+  `(*(RET (**)(Cls *, ...))(EXPR))((Cls *)(this), ARGS)` → member-function-pointer 调用
+  `(((Cls *)(this))->*(*(RET (Cls::**)(...))(EXPR)))(ARGS)`；限制 receiver 精确为 `(Cls *)(this)`，不碰
+  非 this 调用；**完整继承守卫**：递归遍历注解 `bases`，只有整条继承链均为“无基类或单一 offset-0 非虚基类”时才改写
+  （VC6 多继承/非零基偏移 PMF 为 8 字节，误用会从 vtable 下一槽读取 adjustor 字）；`ChoseCompose`（UIFrameWnd+
+  PalScriptWaitObj）5 处保持原形；`EXPR` 必须是含 `this` 的 vtable 槽形态：`*(...) + 常量` 或
+  `this-><offset0 vptr 成员> + 常量`（PAL3 `m_snaph`，需注解 0x0 成员名匹配；`bases: None` 视为无基类），
+  拒绝 `*(pfn)+常量` 等任意 cdecl 回调。
+  助手用 `_mask_noncode` 屏蔽注释/字符串后再匹配，实参拆分器处理字符串/字符/注释/模板逗号；
+  tests/test_static_vfptr_addr.py 13 passed（传递多继承、非零基偏移、非 vtable 回调跳过、PAL3 offset0 成员表达式、注释/字符串保留、`"a,b"` 不拆）。
+- 证据：VC6 SP0 最小实验：PMF 调用生成 `mov ecx,this; call [vtable+off]`，cdecl 函数指针会 push this；
+  CUtil::Update 由 16.5%→18.7%（n_diff 1785→1754）但尚未 L1，说明还有其它差异。全量 worktree loop
+  （codegen/probe/match，Python 3.10）：codegen 239.6s / probe 197.1s / codegen-post 5.4s / match 111.5s；
+  S2 249/249、errors 0、match EXIT=0、L1 **1459**（+1，matched 4406/4698）、link 0；loop 断言 expected 1458
+  报“L1 实得 1459”（改进方向，匹配成功）。evidence ev_0675（A/open，待独立复核）。
+- 复核：`review-virtual-pmf` 三轮 FAIL 后已按意见加固（传递多继承/非零基偏移/虚基/非 vtable EXPR 守卫、masking、
+  引号感知拆分、docs/evidence 校正、PAL3 offset0 vptr 成员表达式恢复）；加固后 worktree loop：codegen 417.3s /
+  probe 375.5s / codegen-post 6.5s / match 120.8s，S2 249/249、errors 0、match EXIT=0、L1 1459、
+  matched 4406/4698；ev_0675 待最终复核。
+
+- 多继承最小复现（VC6 SP0，记录于 `/tmp/thiscall_test/m.cpp`；非仓库 fixture）：
+  `struct D : A, B { void f(); };` 的 PMF 调用生成 `mov ecx,[eax+4]; add ecx,edx; call [eax]`（8 字节 PMF）；
+  无基类/单继承生成 `mov ecx,this; call [vtable+off]`（4 字节）。仓库内以 `tests/test_static_vfptr_addr.py` 的
+  多继承用例固化跳过行为。

@@ -7319,3 +7319,7 @@ R15 test_gbengine_reloc_sites.py 4/4 绿 + pre-commit 存量豁免无关）。
 - 2026-12-31 P-A16 后续清理：删除 dead #655 `fix_gbcolorquad_member_arg_cast` 规则及测试断言（decomp/生成物 0 命中），main loop S2 249/249 errors 0 L1 1457（68.1/301.7/218.4/173.7/5.3/102.6s）；ev_0673。
 
 - 2026-12-31 CUtil vptr gate + static vfptr dispatch address：`emit_headers.py` F59 门禁加 `or ann_struct_fb.get('vtables')`（CUtil 头 `static m_bCanWarp` + 字段回到 +4）；新增 `stage5_fixup._fix_static_vfptr_addr` 把 `&this-><offset0 static vptr>` / `&(this-><...>)` 改为 `this`（带 vtables、非数组成员、注释/字符串 mask）；tests/test_static_vfptr_addr.py 4 passed。worktree full loop（Python 3.10）apply 72.5/export 321.1/codegen 235.3/probe 190.4/codegen-post 5.7/match 111.3s；S2 249/249 errors 0 match EXIT=0 L1 1458（+1 CUtil::CountActiveFlags）matched 4406/4698 link 0；review PASS；ev_0674。
+
+- 2026-12-31 虚调用 thiscall 派发通用化：stage5 `_fix_virtual_pmf_dispatch` 将 `(*(RET (**)(Cls*,...))(EXPR))((Cls*)(this),ARGS)` 改为 PMF 调用 `((Cls*)(this))->*(*(RET (Cls::**)(...))(EXPR))(ARGS)`（仅精确 this receiver）；tests 6 passed；worktree loop S2 249/249 errors 0 L1 1459（+1）matched 4406/4698；ev_0675。
+- 2026-12-31 虚调用 PMF 助手加固：仅无/单非虚基类改写（多继承 PMF 8 字节跳过），`_mask_noncode` + 引号/注释感知实参拆分；tests 8 passed；worktree loop S2 249/249 errors 0 L1 1459（+1），matched 4406/4698；ev_0675 仍 A/open。
+- 2026-12-31 虚调用 PMF 助手三次加固：递归检查整条 bases 链（多继承/非零基偏移/虚基跳过）+ EXPR 必须含 this 的 vtable 槽（`*(...)+常量` 或 `this-><offset0 vptr 成员>+常量`，PAL3 m_snaph 恢复）；拒绝任意 cdecl 回调；tests 13 passed；worktree loop S2 249/249 errors 0 L1 1459 matched 4406/4698；ev_0675 仍 A/open。
