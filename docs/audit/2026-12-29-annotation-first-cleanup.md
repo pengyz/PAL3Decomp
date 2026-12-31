@@ -593,4 +593,5 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   `IsRoleAlive`(0x4f6a40)；3 个“丢失”为同址改名（GDB_GetRoleNum/GDB_GetSkillID/GDB_GetItemNum）。
   `check` PASS（0 new errors/7 warnings；仍含预存 `[D] FAIL` 2 个类、以及新暴露空洞导致的 completeness advisory
   `hole_bytes 114539→124175`）；P1 修正前 check 曾提示生成树早于最终注解，故最终以 P1 修正后的 full loop 读数为准。
-- 独立复核 `review-palgdb-layout` 首轮 FAIL：P1「最终 loop 早于最终注解」「getter 参数 signedness 与 PDB/二进制矛盾」已修复（参数按 PDB/比较指令归正：0x479050/0x4791b0 int、0x479080/0x479130/0x4791e0 unsigned long；重跑 full loop），P2 文档错误已改（noinline 三址调用点、check 警告/空洞 advisory、移除不可复现的 partial delta 断言）。证据：ev_0681（A/open，待复审核主库 loop）。本批无新测试；diff 仅 2 个 annotation JSON。
+- 独立复核 `review-palgdb-layout` 首轮 FAIL：P1「最终 loop 早于最终注解」「getter 参数 signedness 与 PDB/二进制矛盾」已修复（参数按 PDB/比较指令归正：0x479050/0x4791b0 int、0x479080/0x479130/0x4791e0 unsigned long；重跑 full loop），P2 文档错误已改（noinline 三址调用点、check 警告/空洞 advisory、移除不可复现的 partial delta 断言）；复核复审 PASS，仅余参数 signedness 措辞 nit 已改（int 由二进制有符号比较确认，unsigned long 按 PDB 形）。证据：ev_0681（A/resolved）。
+- 主库权威 full loop：apply 70.2s / export 310.0s / codegen 228.4s / probe 168.9s / codegen-post 5.4s / match 102.2s；S2 **249/249**、errors **0**、match EXIT=0、L1 **1477**（+1）、matched 4412/4704、link 0；population 与 main 基线一致；基线更新 1476→1477。本批无新测试；diff 仅 2 个 annotation JSON + 文档。

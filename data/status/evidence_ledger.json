@@ -12076,5 +12076,33 @@
       "verdict": "resolved",
       "note": "review-volatile-strip PASS; main loop S2 249/249 errors 0 L1 1476 (+7), matched 4412/4704, 0 L1 lost; explicit rebaseline recorded 6 _ init funcs aligned; commit 3f0cfd2a8"
     }
+  },
+  {
+    "id": "ev_0681",
+    "subject": "PAL_GDB layout and getter annotations",
+    "claim": "PAL_GDB m_ItemData is FightItem[500] @0x614e0; combo array is at 0xc2f60 (10 x ComboAttack stride 632); scratch lookup index at 0xc4810; getter addresses 0x479050/0x479080/0x4790f0/0x479130/0x4791a0/0x4791b0/0x4791e0/0x479250 map to GDB_GetRoleID/GDB_GetSkill/GDB_GetSkillNum/GDB_GetItem/GDB_GetItemNum/GDB_GetItemID/GDB_GetCombo/GDB_GetComboNum; noinline flags preserve original calls",
+    "evidence_refs": [
+      "data/annotations/structs/PAL_GDB.json",
+      "data/annotations/structs/ComboAttack.json",
+      "asm/pal3/decomp/PAL_GDB_PAL_GDBvoid_00478e00.json",
+      "asm/pal3/decomp/PAL_GDB_ResetAllDatavoid_00478c00.json",
+      "asm/pal3/decomp/PAL_GDB_GDB_GetRoleuint_00479050.json",
+      "asm/pal3/decomp/PAL_GDB_GDB_GetRoleNumint_00479080.json",
+      "asm/pal3/decomp/PAL_GDB_GDB_GetSkillNumint_00479130.json",
+      "asm/pal3/decomp/PAL_GDB_GDB_GetItemNumint_004791e0.json",
+      "asm/pal3/decomp/PAL_GDB_GDB_GetRoleNumvoid_004790f0.json",
+      "asm/pal3/decomp/PAL_GDB_GDB_GetSkillIDvoid_004791a0.json",
+      "asm/pal3/decomp/PAL_GDB_GDB_GetItemNumvoid_00479250.json",
+      "asm/pal3/decomp/PAL_GDB_GetItemIDuint_004791b0.json",
+      "data/status/_disasm_cache.txt"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2027-01-01",
+    "resolved": {
+      "date": "2027-01-01",
+      "verdict": "resolved",
+      "note": "main authoritative loop 2027-01-01: S2 249/249, errors 0, match EXIT=0, L1 1477 (+1), matched 4412/4704, link 0; review-palgdb-layout re-review PASS; pipeline/_logs/loop_match.log; commit 4eb468356 + docs commit"
+    }
   }
 ]
