@@ -526,4 +526,6 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   扫描生成物 `->*(` 232 处（193 ident receiver / 26 this receiver；31 个 receiver class 全为 4-byte PMF），
   `CTaskTpl<...>` 13 处未改；未改写任意 cdecl callback。独立复核 `review-vcall-general` 两轮：首轮两条 must-fix
   （双星号 receiver 丢指针层级、`cls_name=None` 早退漏 free function）已修复并补测试，最终 PASS。
-- 证据：ev_0677（A/open，待最终复核/合并）。
+- 证据：ev_0677（A/resolved）。独立复核 `review-vcall-general` 最终 PASS。主库权威 full loop：apply 68.1s / export 310.6s /
+  codegen 219.7s / probe 282.6s / codegen-post 5.3s / match 104.1s；S2 **249/249**、errors **0**、match EXIT=0、
+  L1 **1468**（+4）、matched 4406/4698、link 0；基线更新为 1468。

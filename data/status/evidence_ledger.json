@@ -12003,5 +12003,24 @@
       "verdict": "resolved",
       "note": "review-bool-cmp final PASS; worktree loop L1 1463 (+5, 0 lost, RandBool preserved, tests 17); merged main abb08a22a; combined main loop L1 1464."
     }
+  },
+  {
+    "id": "ev_0677",
+    "subject": "stage5 generalized virtual PMF dispatch",
+    "claim": "Cdecl virtual dispatch with explicit single-pointer cast receiver of this or simple identifier (local/global/member) inside a receiver-class vtable-slot expression is generically rewritten to PMF thiscall; class taken from first PMF parameter, 4-byte PMF hierarchy guard per receiver class, free functions eligible (cls_name no longer early-returns); 232 generated sites, worktree loop S2 249/249 errors 0 L1 1468 (+4, no lost), tests 21 passed; review-vcall-general PASS.",
+    "evidence_refs": [
+      "pipeline/gen/stages/stage5_fixup.py",
+      "tests/test_static_vfptr_addr.py",
+      "docs/audit/2026-12-29-annotation-first-cleanup.md",
+      "data/annotations/CHANGE_LOG.md"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2026-12-31",
+    "resolved": {
+      "date": "2026-12-31",
+      "verdict": "resolved",
+      "note": "review-vcall-general final PASS; worktree loop L1 1468 (+4, no lost); merged main ce03220a4; main authoritative loop S2 249/249 errors 0 L1 1468."
+    }
   }
 ]
