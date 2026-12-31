@@ -138,3 +138,78 @@ def test_virtual_pmf_dispatch_arbitrary_callback_untouched(monkeypatch):
     monkeypatch.setattr(sf, '_annotation_view', lambda: _AV(info))
     code = '(*(void (**)(C *, int))(*(pfn) + 24))((C *)(this), 1);'
     assert sf._fix_virtual_pmf_dispatch(code, 'C') == code
+
+
+def test_virtual_pmf_dispatch_local_receiver_rewritten(monkeypatch):
+    classes = {'CUtil': {'bases': None}, 'CScreenMode': {'bases': None}}
+    monkeypatch.setattr(sf, '_annotation_view', lambda: _AVByClass(classes))
+    code = ('(*(void (**)(CScreenMode *, int, _DWORD, _DWORD))'
+            '(*(_DWORD *)((UIWnd *)m_pScreenMode) + 24))'
+            '((CScreenMode *)(m_pScreenMode), (int)(1000), (_DWORD)(0), (_DWORD)(0));')
+    out = sf._fix_virtual_pmf_dispatch(code, 'CUtil')
+    assert '((CScreenMode *)(m_pScreenMode))->*' in out
+    assert 'CScreenMode::**' in out
+    assert '(_DWORD)(0)' in out
+
+
+def test_virtual_pmf_dispatch_local_receiver_requires_receiver_in_expr(monkeypatch):
+    classes = {'CUtil': {'bases': None}, 'CScreenMode': {'bases': None}}
+    monkeypatch.setattr(sf, '_annotation_view', lambda: _AVByClass(classes))
+    code = ('(*(void (**)(CScreenMode *, int))'
+            '(*(_DWORD *)((UIWnd *)m_pOther) + 24))'
+            '((CScreenMode *)(m_pScreenMode), 1);')
+    assert sf._fix_virtual_pmf_dispatch(code, 'CUtil') == code
+
+
+def test_virtual_pmf_dispatch_local_receiver_missing_annotation_untouched(monkeypatch):
+    classes = {'CUtil': {'bases': None}}
+    monkeypatch.setattr(sf, '_annotation_view', lambda: _AVByClass(classes))
+    code = ('(*(void (**)(Unknown *, int))(*(_DWORD *)v + 24))'
+            '((Unknown *)(v), 1);')
+    assert sf._fix_virtual_pmf_dispatch(code, 'CUtil') == code
+
+
+def test_virtual_pmf_dispatch_local_receiver_multi_inheritance_untouched(monkeypatch):
+    classes = {'CUtil': {'bases': None},
+               'CScreenMode': {'bases': [{'name': 'A', 'offset': 0},
+                                         {'name': 'B', 'offset': 8}]},
+               'A': {'bases': None}, 'B': {'bases': None}}
+    monkeypatch.setattr(sf, '_annotation_view', lambda: _AVByClass(classes))
+    code = ('(*(void (**)(CScreenMode *, int))'
+            '(*(_DWORD *)((UIWnd *)m_pScreenMode) + 24))'
+            '((CScreenMode *)(m_pScreenMode), 1);')
+    assert sf._fix_virtual_pmf_dispatch(code, 'CUtil') == code
+
+
+def test_virtual_pmf_dispatch_double_pointer_receiver_untouched(monkeypatch):
+    classes = {'C': {'bases': None}}
+    monkeypatch.setattr(sf, '_annotation_view', lambda: _AVByClass(classes))
+    code = ('(*(void (**)(C *, int))(*(_DWORD *)v3 + 24))'
+            '((C **)(v3), 1);')
+    assert sf._fix_virtual_pmf_dispatch(code, 'C') == code
+
+
+def test_virtual_pmf_dispatch_free_function_receiver_rewritten(monkeypatch):
+    classes = {'C': {'bases': None}}
+    monkeypatch.setattr(sf, '_annotation_view', lambda: _AVByClass(classes))
+    code = ('(*(void (**)(C *, int))(*(_DWORD *)v + 24))'
+            '((C *)(v), 1);')
+    out = sf._fix_virtual_pmf_dispatch(code, None)
+    assert '((C *)(v))->*' in out
+    assert 'C::**' in out
+
+
+def test_virtual_pmf_dispatch_cast_class_mismatch_untouched(monkeypatch):
+    classes = {'C': {'bases': None}, 'D': {'bases': None}}
+    monkeypatch.setattr(sf, '_annotation_view', lambda: _AVByClass(classes))
+    code = ('(*(void (**)(C *, int))(*(_DWORD *)v + 24))'
+            '((D *)(v), 1);')
+    assert sf._fix_virtual_pmf_dispatch(code, 'C') == code
+
+
+def test_virtual_pmf_dispatch_word_boundary_receiver_untouched(monkeypatch):
+    classes = {'C': {'bases': None}}
+    monkeypatch.setattr(sf, '_annotation_view', lambda: _AVByClass(classes))
+    code = ('(*(void (**)(C *, int))(*(_DWORD *)v3x + 24))'
+            '((C *)(v3), 1);')
+    assert sf._fix_virtual_pmf_dispatch(code, 'C') == code

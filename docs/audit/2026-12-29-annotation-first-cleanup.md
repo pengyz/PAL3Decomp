@@ -508,3 +508,22 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
   S2 **249/249**、errors **0**、match EXIT=0、L1 **1464**（+6）、matched 4406/4698、link 0；
   基线断言全部满足。两项独立复核均 PASS（虚拟 PMF 三轮加固后、bool 两轮加固后）；
   ev_0675/ev_0676 均 A/resolved；主库基线更新为 L1 1464。
+
+
+## 18. 2026-12-31 虚调用 thiscall 派发扩展到局部/全局 receiver（L1 1464→1468）
+
+- 病灶：上一批只改写精确 `(Cls *)(this)` receiver；Hex-Rays 对局部/全局/成员 receiver 仍生成 cdecl 函数指针调用（如
+  `CUtil::Update` 的 `m_pScreenMode`），二进制是 thiscall（`ecx=receiver; call *slot(vtable)`）。
+- 修复：`_fix_virtual_pmf_dispatch` 接受显式单指针 cast 的 `this` 或简单标识符 receiver（局部/全局/成员/参数；如
+  `(CScreenMode *)(m_pScreenMode)`），receiver class 取函数指针首参类型；`_pmf_4byte(cls)` 按 receiver class 重新校验
+  （递归 bases，拒绝多继承/非零基偏移/虚基）；EXPR 必须包含 receiver token 且为 vtable slot 形
+  （`*(...)recv + N` 或 `recv-><offset0 member> + N`）；移除 `if not cls_name` 早退，使 free function 的
+  `gbGfxManager` 调用（`gfxMgr` 全局，5 处）也可改写；仅匹配单星号 cast，双指针 receiver 不改写。
+- 验证：worktree full loop（Python 3.10）：apply 68.6 / export 312.3 / codegen 236.3 / probe 304.0 / codegen-post 5.4 /
+  match 110.2s；S2 249/249、errors 0、match EXIT=0、L1 **1468**（+4）、matched 4406/4698、link 0；新增匹配
+  `CCBControlWindow::HideAll`、`CCBSkillWindow::HideAll`、`CCBUICtrl::HideAll`、`PalScriptWaitObj::ReleaseObject`；
+  L1 identity diff 无丢失；`check` PASS（0 new errors/7 warnings）；`tests/test_static_vfptr_addr.py` 21 passed。
+  扫描生成物 `->*(` 232 处（193 ident receiver / 26 this receiver；31 个 receiver class 全为 4-byte PMF），
+  `CTaskTpl<...>` 13 处未改；未改写任意 cdecl callback。独立复核 `review-vcall-general` 两轮：首轮两条 must-fix
+  （双星号 receiver 丢指针层级、`cls_name=None` 早退漏 free function）已修复并补测试，最终 PASS。
+- 证据：ev_0677（A/open，待最终复核/合并）。

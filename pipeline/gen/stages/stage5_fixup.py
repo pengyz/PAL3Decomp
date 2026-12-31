@@ -7263,13 +7263,13 @@ def _fix_virtual_pmf_dispatch(code, cls_name=None):
     (*(void (**)(CUtil *, int))(*(_DWORD *)this + 24))((CUtil *)(this), x).
     The binary uses a thiscall indirect call (ecx=this). Emit the equivalent
     member-function-pointer call on this so VC6 generates ecx=this and drops the
-    stack push of this. Restrict to exact (Cls *)(this) receiver patterns and
-    classes whose annotated bases give a 4-byte PMF (none or single non-virtual
-    base; multiple inheritance has an 8-byte representation whose adjustment
-    word must not be read from the next vtable slot).
+    stack push of this. Restrict to explicit casts of this or a simple
+    identifier (local/global/member) to the receiver class, and classes whose
+    annotated bases give a 4-byte PMF (none or single non-virtual base;
+    multiple inheritance has an 8-byte representation whose adjustment word
+    must not be read from the next vtable slot). The enclosing function may be
+    a free function; cls_name is retained for API compatibility only.
     """
-    if not cls_name:
-        return code
     def _pmf_4byte(name, seen):
         if name in seen:
             return False
@@ -7301,15 +7301,14 @@ def _fix_virtual_pmf_dispatch(code, cls_name=None):
         if not bn:
             return False
         return _pmf_4byte(bn, seen)
-    if not _pmf_4byte(cls_name, set()):
-        return code
-    try:
-        _info = _annotation_view().struct_by_class(cls_name)
-    except Exception:
-        _info = None
-    _members = _info.get('known_members') if isinstance(_info, dict) else None
-    _m0 = _members.get('0x0') if isinstance(_members, dict) else None
-    _m0_name = _m0.get('name') if isinstance(_m0, dict) else None
+    def _m0_name_for(name):
+        try:
+            info = _annotation_view().struct_by_class(name)
+        except Exception:
+            info = None
+        members = info.get('known_members') if isinstance(info, dict) else None
+        m0 = members.get('0x0') if isinstance(members, dict) else None
+        return m0.get('name') if isinstance(m0, dict) else None
     pat = re.compile(
         r'\(\*\((?P<ret>\w+)\s*\(\*\*\)\((?P<params>[^)]*)\)\)'
         r'\((?P<expr>[^;]+?)\)\)\((?P<args>[^;]+)\);')
@@ -7372,25 +7371,35 @@ def _fix_virtual_pmf_dispatch(code, cls_name=None):
         if not mm:
             continue
         cls = mm.group(1)
-        if cls != cls_name:
+        # Receiver must be an explicit cast of this or a simple local
+        # identifier to cls, e.g. `(CScreenMode *)(m_pScreenMode)`.  The
+        # PMF representation depends on the receiver class, not on the
+        # enclosing function's class.
+        recv_m = re.match(
+            r'^\(\s*([A-Za-z_]\w*)\s*\*\s*\)\s*\(\s*(this|[A-Za-z_]\w*)\s*\)$',
+            args[0].strip())
+        if not recv_m or recv_m.group(1) != cls:
             continue
-        if args[0].strip() != '(%s *)(this)' % cls:
+        recv = recv_m.group(2)
+        if not _pmf_4byte(cls, set()):
             continue
+        m0_name = _m0_name_for(cls)
         rest_params = ', '.join(params[1:])
         rest_args = ', '.join(args[1:])
         ret = m.group('ret')
         expr = expr_src.strip()
-        # Vtable slot expressions use this: `*(_DWORD *)this + N` (vptr
-        # placeholder) or `this-><offset0 vptr member> + N` (PAL3 m_snaph).
-        # Require `this` to reject arbitrary cdecl callbacks.
-        if not re.search(r'\bthis\b', expr):
+        # Vtable slot expressions use the same receiver:
+        # `*(...)recv + N` (vptr placeholder) or `recv-><offset0 member> + N`.
+        # Require the receiver token in the expression to reject arbitrary
+        # cdecl callbacks and unrelated function pointers.
+        if not re.search(r'\b%s\b' % re.escape(recv), expr):
             continue
         if not re.match(r'^\*\(.*\)[^+;]*\+\s*\d+$', expr):
-            if not (_m0_name and re.match(
-                    r'^this\s*->\s*' + re.escape(str(_m0_name)) + r'\s*\+\s*\d+$', expr)):
+            if not (m0_name and re.match(
+                    r'^%s\s*->\s*%s\s*\+\s*\d+$' % (re.escape(recv), re.escape(str(m0_name))), expr)):
                 continue
-        replacement = ('(((%s *)(this))->*(*(%s (%s::**)(%s))(%s)))(%s);'
-                       % (cls, ret, cls, rest_params, expr, rest_args))
+        replacement = ('(((%s *)(%s))->*(*(%s (%s::**)(%s))(%s)))(%s);'
+                       % (cls, recv, ret, cls, rest_params, expr, rest_args))
         code = code[:m.start()] + replacement + code[m.end():]
     return code
 
