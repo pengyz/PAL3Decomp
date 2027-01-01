@@ -3195,10 +3195,10 @@
     },
     "0x004126d0": {
       "name": "GetAnimOffset",
-      "evidence_level": "unverified",
+      "evidence_level": "A",
       "sig_model": {
         "return": "int",
-        "cc": "thiscall",
+        "cc": "cdecl",
         "params": [
           {
             "type": "int",
@@ -3212,8 +3212,11 @@
         "varargs": false,
         "pending": false
       },
-      "sig_note": "2026-11-18 mangle硬真值全量定谳(GetAnimOffset): int(int,int,int); 原注解2026-11-18 mangle硬真值定谳(HHH): int(int,int",
-      "name_note": "[static裁决 20261123] 探针 static_thiscall_adjudicator_20261123 调用点ecx装载实锤=thiscall ABI真值, static标记删除(静态形调用点push实参无ecx=运行期ABI坏). cc=thiscall保留"
+      "sig_note": "2027-01-01 复核修正: ARITY-STATIC 批判定为 static cdecl（ret 0、body 无 this、非 vtable、调用点不装 ecx）；旧 thiscall ABI 描述作废，以 sig_model+flags 为准。",
+      "name_note": "2027-01-01 复核修正: ARITY-STATIC 批判定为 static cdecl（ret 0、body 无 this、非 vtable、调用点不装 ecx）；旧 thiscall ABI 描述作废，以 sig_model+flags 为准。",
+      "flags": [
+        "static"
+      ]
     },
     "0x00412c30": {
       "name": "SetPathWaypoint",
@@ -3336,10 +3339,10 @@
     },
     "0x00418970": {
       "name": "AddVec3ToTarget",
-      "evidence_level": "unverified",
+      "evidence_level": "A",
       "sig_model": {
         "return": "void",
-        "cc": "thiscall",
+        "cc": "cdecl",
         "params": [
           {
             "type": "int",
@@ -3348,12 +3351,20 @@
           {
             "type": "int",
             "name": "nVal2"
+          },
+          {
+            "type": "float *",
+            "name": "pAdd"
           }
         ],
         "varargs": false,
         "pending": false
       },
-      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(AddVec3ToTarget"
+      "sig_note": "2027-01-01 复核修正: ARITY-STATIC 批改为 static cdecl（ret 0；函数尾 add esp 为局部栈清理；body 无 this、非 vtable、调用点不装 ecx）；decomp 读取第三参数 float *v6（[esp+18h][ebp+Ch]），调用点 push 3 参并 add esp,0x18；旧 mangle/thiscall 前缀描述作废，以 sig_model+flags 为准。",
+      "flags": [
+        "static"
+      ],
+      "name_note": "2027-01-01 复核修正: static cdecl；参数为 nVal(int out ptr), nVal2(int in ptr), pAdd(float* addend)，以 sig_model 为准。"
     },
     "0x00418d90": {
       "name": "IsInBounds",

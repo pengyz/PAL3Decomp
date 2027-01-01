@@ -1377,7 +1377,7 @@
   "0x0048c610": {
    "name": "HandleCameraEvent",
    "_misattrib_evidence": "max_offset=207612>class_size=4088",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "sig_model": {
     "return": "BOOL",
     "cc": "thiscall",
@@ -1389,12 +1389,16 @@
      {
       "type": "BOOL",
       "name": "bFlag"
+     },
+     {
+      "type": "int",
+      "name": null
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(HandleCameraEvent): int(int,int,int); 原注解2026-11-18 mangle硬真值定谳(HHH): int(int,int"
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(HandleCameraEvent): int(int,int,int); 原注解2026-11-18 mangle硬真值定谳(HHH): int(int,int | add int third param: body uses v27 [ebp+0Ch]; ret 0xc"
   },
   "0x0048d5d0": {
    "name": "CreateCameraUI",

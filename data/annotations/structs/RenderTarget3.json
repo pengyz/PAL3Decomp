@@ -77,24 +77,19 @@
     },
     "0x004b66b0": {
       "name": "ResetAndRender",
-      "evidence_level": "unverified",
+      "evidence_level": "A",
       "sig_model": {
         "return": "bool",
-        "cc": "thiscall",
-        "params": [
-          {
-            "type": "int",
-            "name": "nVal"
-          },
-          {
-            "type": "int",
-            "name": "nVal2"
-          }
-        ],
+        "cc": "cdecl",
+        "params": [],
         "varargs": false,
         "pending": false
       },
-      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+      "sig_note": "2027-01-01 复核修正: ARITY-STATIC 批改为 static cdecl；binary ret 0，调用点 push 0 参，decomp body 不使用 nVal/nVal2（均为误加），已移除。",
+      "flags": [
+        "static"
+      ],
+      "name_note": "2027-01-01 复核修正: static cdecl、无参数（caller-clean ret 0）；旧 thiscall/两参数描述作废。"
     },
     "0x004b67b0": {
       "name": "EndSceneGraph",

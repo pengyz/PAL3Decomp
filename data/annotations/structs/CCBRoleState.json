@@ -2492,7 +2492,7 @@
       "sig_note": "2026-11-18 mangle硬真值全量定谳(ApplyItemEffect): int(int,int,int); 原注解无"
     },
     "0x004f2910": {
-      "evidence_level": "unverified",
+      "evidence_level": "A",
       "name": "SetRoleHP",
       "sig_model": {
         "cc": "thiscall",
@@ -2504,13 +2504,17 @@
           {
             "name": "value",
             "type": "int"
+          },
+          {
+            "type": "int",
+            "name": null
           }
         ],
         "pending": false,
         "return": "int",
         "varargs": false
       },
-      "sig_note": "2026-11-18 mangle硬真值全量定谳(SetRoleHP): int(int,int,int); 原注解无",
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(SetRoleHP): int(int,int,int); 原注解无 | add int third param: body uses v11 [ebp+0Ch] in CheckBuff; ret 0xc",
       "source": "| 签名缺参批量 2026-10-06：ret 12/4=3 参 vs 签名 2——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）"
     },
     "0x004f2bb0": {

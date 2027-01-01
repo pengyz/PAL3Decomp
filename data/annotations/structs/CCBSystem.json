@@ -1371,7 +1371,7 @@
   "0x004dc650": {
    "name": "FindFreeThread",
    "source": "| 签名缺参批量 2026-10-06：ret 40/4=10 参 vs 签名 9——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
@@ -1411,12 +1411,16 @@
      {
       "type": "int",
       "name": "nVal9"
+     },
+     {
+      "type": "int",
+      "name": null
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(FindFreeThread): int(int,int,int,int,int,int,int,int,int,int); 原注解无"
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(FindFreeThread): int(int,int,int,int,int,int,int,int,int,int); 原注解无 | add 10th int param: body uses v16 [ebp+28h]; ret 0x28=10 args"
   },
   "0x004f7050": {
    "name": "IsMagicSlotMsg",
@@ -1765,7 +1769,7 @@
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
-"params": [
+    "params": [
      {
       "type": "char",
       "name": "v6"

@@ -115,7 +115,7 @@
    }
   },
   "0x0043dd60": {
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "name": "SetSelTexture",
    "name_note": "[双类定谳20261126 体证] 本址=72B类 own 非虚方法: 经 [0xBFDA60] 管理器虚表+8 载纹理→[esi+0x44](m_selcolor), 非零则 [0x56A594] AddRef, 再 call UIWnd::Create 0x445B90 重创窗口; ret 0x18(6栈参); 体[43DD60,43DEE3)",
    "sig_model": {
@@ -140,13 +140,17 @@
      {
       "name": "nVal3",
       "type": "int"
+     },
+     {
+      "type": "int",
+      "name": null
      }
     ],
     "pending": false,
     "return": "void",
     "varargs": false
    },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetSelTexture):"
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetSelTexture): ret 0x18=6 stack args | 2027-01-01 复核修正: 第6参数已使用（v7=a7; if(a7) OpenBaseFile/GetTexture/LoadTexture/OpenNULLFile）；此前“6th unused”错误。"
   },
   "0x0043ddf0": {
    "evidence_level": "chain_unified",

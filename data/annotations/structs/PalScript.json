@@ -1387,10 +1387,10 @@
  },
  "methods": {
   "0x00410840": {
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "name": "InitParticleSlht",
    "sig_model": {
-    "cc": "thiscall",
+    "cc": "cdecl",
     "params": [
      {
       "name": "pPalScript",
@@ -1401,7 +1401,10 @@
     "return": "PalScript *",
     "varargs": false
    },
-   "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 m"
+   "sig_note": "2027-01-01 复核修正: ARITY-STATIC 批判定为 static cdecl（ret 0、body 无 this、非 vtable、调用点不装 ecx）；旧 thiscall ABI 描述作废，以 sig_model+flags 为准。",
+   "flags": [
+    "static"
+   ]
   },
   "0x00412680": {
    "evidence_level": "unverified",
@@ -1700,21 +1703,29 @@
    "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只"
   },
   "0x004314f0": {
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "name": "ConstructStringObj",
    "sig_model": {
-    "cc": "thiscall",
+    "cc": "cdecl",
     "params": [
      {
       "name": "pszBuf",
       "type": "char *"
+     },
+     {
+      "name": "pSrc",
+      "type": "int *"
      }
     ],
     "pending": false,
     "return": "void",
     "varargs": false
    },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ConstructString"
+   "sig_note": "2027-01-01 复核修正: ARITY-STATIC 批改为 static cdecl（ret 0；函数尾 add esp 为局部栈清理；body 无 this、非 vtable、调用点不装 ecx）；decomp 第二参数 int *p_DWORD（[esp+28h][ebp+8h]），调用点 0x43114e push 2 参；旧 mangle/thiscall 前缀描述作废，以 sig_model+flags 为准。",
+   "flags": [
+    "static"
+   ],
+   "name_note": "2027-01-01 复核修正: static cdecl；参数 pszBuf(char*) + pSrc(int* 源对象)，以 sig_model 为准。"
   },
   "0x00431640": {
    "evidence_level": "unverified",

@@ -23503,5 +23503,35 @@
   "name": "aUiCombatContro_30",
   "source": "L-EVID 2027-01-01: PE 字节直读 VA 0x005DF5E0 = 'ui\\\\combat\\\\control\\\\Protect\\\\Progress.tga' (NUL 终止, 39B); IDA name aUiCombatContro_30; referenced by generated code after UIScene::GetChildAt/SetTextParam signature fix; globals.json 原缺该条 → extern 无定义",
   "type": "char[39]"
+ },
+ "0x005e2c34": {
+  "name": "g_pszCUtilMusicPI23",
+  "type": "char *",
+  "source": "binary: CUtil::InitGameSystems 0x52352b mov eax,ds:0x5e2c34; value 0x00583654 -> 'Music\\\\PI23.mp3'; GetInstance 0x53df70 at 0x523534; PlayCPKStream 0x53ea80 at 0x52353b; type char* (load, not lea)"
+ },
+ "0x00598c0c": {
+  "name": "g_pszCCBUIPanelMusicPI01",
+  "type": "char *",
+  "source": "binary: CCBUIPanel::InitPanel 0x4462c0 references ds:0x598c0c; value 0x00583644 -> 'Music\\\\PI01.mp3'; passed to PlayCPKStream; char* load"
+ },
+ "0x005b20b4": {
+  "name": "g_pszUISceneFrmMusicPI23",
+  "type": "char *",
+  "source": "binary: UISceneFrm::InitGameUI 0x4593c0 references ds:0x5b20b4; value 0x00583654 -> 'Music\\\\PI23.mp3'; char* load passed to PlayCPKStream"
+ },
+ "0x0059dd00": {
+  "name": "g_pszUIScenePanelMusicPI01",
+  "type": "char *",
+  "source": "binary: UIScenePanel::CreateSettingsUI 0x44c120 references ds:0x59dd00; value 0x00583644 -> 'Music\\\\PI01.mp3'; char* load"
+ },
+ "0x005e9310": {
+  "name": "g_pszBinkSceneAudioPI23",
+  "type": "char *",
+  "source": "binary: gbBinkVideo::InitSceneAudio 0x527f50 references ds:0x5e9310; value 0x00583654 -> 'Music\\\\PI23.mp3'; char* load"
+ },
+ "0x005f2718": {
+  "name": "g_pszBinkEndScreenPI24",
+  "type": "char *",
+  "source": "binary: gbBinkVideo::InitEndScreen 0x52ed30 references ds:0x5f2718; PE value 0x00583634 -> 'Music\\\\PI24.mp3'; char* load"
  }
 }

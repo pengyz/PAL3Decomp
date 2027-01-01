@@ -583,10 +583,10 @@
    }
   },
   "0x0053ee60": {
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "name": "StringCopyReplace",
    "sig_model": {
-    "cc": "thiscall",
+    "cc": "cdecl",
     "params": [
      {
       "name": null,
@@ -602,17 +602,20 @@
      }
     ],
     "pending": false,
-    "return": "signed __int32",
+    "return": "int",
     "varargs": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2027-01-01 复核修正: ARITY-STATIC 批判定为 static cdecl（ret 0、body 无 this、非 vtable、调用点不装 ecx）；旧 thiscall ABI 描述作废，以 sig_model+flags 为准。",
+   "flags": [
+    "static"
+   ]
   },
   "0x0053ef60": {
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "name": "LoadFromConfig",
-   "name_note": "[static裁决 20261123] 探针 static_thiscall_adjudicator_20261123 调用点ecx装载实锤=thiscall ABI真值, static标记删除(静态形调用点push实参无ecx=运行期ABI坏). cc=thiscall保留",
+   "name_note": "2027-01-01 复核修正: ARITY-STATIC 批判定为 static cdecl（ret 0、body 无 this、非 vtable、调用点不装 ecx）；旧 thiscall ABI 描述作废，以 sig_model+flags 为准。",
    "sig_model": {
-    "cc": "thiscall",
+    "cc": "cdecl",
     "params": [
      {
       "name": "p_DWORD",
@@ -631,7 +634,10 @@
     "return": "int",
     "varargs": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(LoadFromConfig): int(int,int *,int *,int); 原注解2026-11-18 mangle硬真值定谳(HPAHPAHH): int(in"
+   "sig_note": "2027-01-01 复核修正: ARITY-STATIC 批判定为 static cdecl（ret 0、body 无 this、非 vtable、调用点不装 ecx）；旧 thiscall ABI 描述作废，以 sig_model+flags 为准。",
+   "flags": [
+    "static"
+   ]
   },
   "0x0053f060": {
    "evidence_level": "unverified",

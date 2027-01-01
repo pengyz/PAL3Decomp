@@ -2993,7 +2993,7 @@
   },
   "0x00538fa0": {
    "name": "BuildCollisionMesh",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
@@ -3006,11 +3006,11 @@
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(BuildCollisionM",
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(BuildCollisionM | lvars pVal=char: generated assignment pVal=*(v20-129) char; IDA inferred Array struct (latent decomp type artifact)",
    "lvars": {
-    "pVal": "Array"
+    "pVal": "char"
    },
-   "lvars_note": "[修正 20261123] _WORD→Array: 语料三链实证 Array::Free(&pVal)+memset(&pVal.m_nSize,0,12)+LOBYTE(pVal.m_pDataStart)=v23 (Array 布局 m_pDataStart@0/m_nSize@4 实锤); _WORD 原标注(20261122 PtrVec C2664 修正)与 Array::Free 语义矛盾——PtrVec_Insert_word(&pVal) 侧=把 Array 首址当 word 传(原程序真貌, 调用点 cast 语义非类型语义)"
+   "lvars_note": "2027-01-01 复核修正: pVal=char；生成赋值 pVal=*(v20-129) 为 char；旧 _WORD→Array 的 lvars_note 为过期 decomp 类型产物，已作废（binary/生成侧使用 char）。"
   },
   "0x0053beb0": {
    "name": "GetActionCountEx",
@@ -3265,20 +3265,19 @@
   "0x0041f2d0": {
    "name": "SortAnimData",
    "name_source": "IDA语义分析 2026-10-31 批3-6",
-   "name_note": "动画数组排序（55 次循环）",
+   "name_note": "动画数组排序（55 次循环）；2027-01-01 复核修正: static cdecl、无参数（caller-clean ret 0）。",
    "sig_model": {
     "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "a2"
-     }
-    ],
+    "cc": "cdecl",
+    "params": [],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SortAnimData): "
+   "sig_note": "2027-01-01 复核修正: ARITY-STATIC 批改为 static cdecl；binary ret 0，调用点 push 0 参，decomp body 不使用参数；旧 a2 参数为误加，已移除。",
+   "flags": [
+    "static"
+   ],
+   "evidence_level": "A"
   },
   "0x0051dfd0": {
    "name": "InitBattleSystem",

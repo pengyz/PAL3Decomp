@@ -806,7 +806,7 @@
    "source": " | [第四孪生方法迁移 2026-11-25] 自 CScreenMode 迁入(单例族: GetInstance 前向扫/Audio 语义/媒体语义)"
   },
   "0x0053ea80": {
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "name": "PlayCPKStream",
    "sig_model": {
     "cc": "thiscall",
@@ -814,13 +814,21 @@
      {
       "name": "nVal1",
       "type": "int"
+     },
+     {
+      "name": "pszPath",
+      "type": "char *"
+     },
+     {
+      "name": "nVal2",
+      "type": "int"
      }
     ],
     "pending": false,
     "return": "int",
     "varargs": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(PlayCPKStream): int(int,int); 原注解无",
+   "sig_note": "2027-01-01 复核修正: sig_model 为 int __thiscall(int nVal1, char *pszPath, int nVal2)；旧 mangle 前缀 int(int,int) 已过时，以 sig_model 为准。body CPK::Open(...,pszPath)/PlaySoundStream(...,pszPath,nVal2); ret 0xc。",
    "source": "| 签名缺参批量 2026-10-06：ret 12/4=3 参 vs 签名 0——补 3 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧） | [第四孪生方法迁移 2026-11-25] 自 SoundMgr 迁入(单例族: GetInstance 前向扫/Audio 语义/媒体语义)"
   },
   "0x0053eb50": {

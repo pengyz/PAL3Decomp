@@ -303,11 +303,11 @@
    "source": "| sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl)"
   },
   "0x004235b0": {
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "name": "ProcessInput",
-   "name_note": "[static裁决 20261123] 探针 static_thiscall_adjudicator_20261123 调用点ecx装载实锤=thiscall ABI真值, static标记删除(静态形调用点push实参无ecx=运行期ABI坏). cc=thiscall保留",
+   "name_note": "2027-01-01 复核修正: ARITY-STATIC 批判定为 static cdecl（ret 0、body 无 this、非 vtable、调用点不装 ecx）；旧 thiscall ABI 描述作废，以 sig_model+flags 为准。",
    "sig_model": {
-    "cc": "thiscall",
+    "cc": "cdecl",
     "params": [
      {
       "name": "String1",
@@ -322,7 +322,10 @@
     "return": "BOOL",
     "varargs": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(ProcessInput): int(int,char *,char *); 原注解2026-11-18 mangle硬真值定谳(HPADPAD): int(cha"
+   "sig_note": "2027-01-01 复核修正: ARITY-STATIC 批判定为 static cdecl（ret 0、body 无 this、非 vtable、调用点不装 ecx）；旧 thiscall ABI 描述作废，以 sig_model+flags 为准。",
+   "flags": [
+    "static"
+   ]
   },
   "0x0043a4b0": {
    "_misattrib_evidence": "max_offset=68>class_size=4",

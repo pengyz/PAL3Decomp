@@ -90,7 +90,7 @@
    "name_note": "流读取数组初始化",
    "sig_model": {
     "return": "void",
-    "cc": "thiscall",
+    "cc": "cdecl",
     "params": [
      {
       "type": "int",
@@ -108,7 +108,11 @@
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(InitFromStream)"
+   "sig_note": "2027-01-01 复核修正: ARITY-STATIC 批判定为 static cdecl（ret 0、body 无 this、非 vtable、调用点不装 ecx）；旧 thiscall ABI 描述作废，以 sig_model+flags 为准。",
+   "flags": [
+    "static"
+   ],
+   "evidence_level": "A"
   },
   "0x00434240": {
    "name": "SetSize",
@@ -152,7 +156,7 @@
    "evidence_level": "A",
    "sig_model": {
     "return": "void",
-    "cc": "thiscall",
+    "cc": "cdecl",
     "params": [
      {
       "type": "const char *",
@@ -162,7 +166,10 @@
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2027-01-01 复核修正: ARITY-STATIC 批判定为 static cdecl（ret 0、body 无 this、非 vtable、调用点不装 ecx）；旧 thiscall ABI 描述作废，以 sig_model+flags 为准。",
+   "flags": [
+    "static"
+   ]
   },
   "0x00434490": {
    "name": "Remove",
@@ -389,10 +396,10 @@
   },
   "0x00433dc0": {
    "name": "CopyRange",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "sig_model": {
     "return": "int *",
-    "cc": "thiscall",
+    "cc": "cdecl",
     "params": [
      {
       "type": "int *",
@@ -410,8 +417,11 @@
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 mangle硬真值全量定谳(CopyRange): int(int *,int",
-   "name_note": "[static裁决 20261123] 探针 static_thiscall_adjudicator_20261123 调用点ecx装载实锤=thiscall ABI真值, static标记删除(静态形调用点push实参无ecx=运行期ABI坏). cc=thiscall保留"
+   "sig_note": "2027-01-01 复核修正: ARITY-STATIC 批判定为 static cdecl（ret 0、body 无 this、非 vtable、调用点不装 ecx）；旧 thiscall ABI 描述作废，以 sig_model+flags 为准。",
+   "name_note": "2027-01-01 复核修正: ARITY-STATIC 批判定为 static cdecl（ret 0、body 无 this、非 vtable、调用点不装 ecx）；旧 thiscall ABI 描述作废，以 sig_model+flags 为准。",
+   "flags": [
+    "static"
+   ]
   },
   "0x0053d0b0": {
    "name": "ClearBoth",
@@ -468,7 +478,7 @@
    "sig_model": {
     "return": "int",
     "cc": "cdecl",
-"params": [
+    "params": [
      {
       "type": "char *",
       "name": "String1"
