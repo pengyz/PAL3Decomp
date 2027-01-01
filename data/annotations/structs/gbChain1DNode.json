@@ -17,9 +17,9 @@
    "evidence_level": "verified",
    "role": "complete_dtor",
    "source": "[batch 2026-12-17] sub_4B70B0→gbChain1DNode::~gbChain1DNode(complete)：plan 原 exclude(between_std_methods)；A 级证据=0x4b7090 deleting dtor 体首 `call 0x4b70b0` + 0x4b70b0 写 vptr 0x56f3b8（gbChain1DNode vtable）。",
-   "flags": ["dtor"],
+   "flags": ["dtor", "noinline"],
    "product_of": "0x004b7090",
-   "flags_evidence": "complete dtor 写 vptr 0x56f3b8；deleting 0x4b7090 体 call 本址（C8 产物对）。",
+   "flags_evidence": "complete dtor 写 vptr 0x56f3b8；deleting 0x4b7090 体 call 本址（C8 产物对）。 | noinline per ev_0690: original deleting dtor 0x004b7090 calls complete dtor 0x004b70b0 (PE call target verified); suppresses /Ob2 same-TU inlining so ??_G emits call-form.",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",

@@ -74,9 +74,8 @@
   },
   "0x00411ba0": {
    "name": "~PalScriptBlendTimer",
-   "flags": [
-    "dtor"
-   ],
+   "flags": ["dtor", "noinline"],
+   "flags_evidence": "noinline per ev_0690: original deleting dtor 0x00434d50 calls complete dtor 0x00411ba0 (PE call target verified); suppresses /Ob2 same-TU inlining so ??_G emits call-form.",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",

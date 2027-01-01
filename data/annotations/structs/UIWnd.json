@@ -382,9 +382,8 @@
     },
     "0x00445b40": {
       "name": "~UIWnd",
-      "flags": [
-        "dtor"
-      ],
+      "flags": ["dtor", "noinline"],
+      "flags_evidence": "noinline per ev_0690: original deleting dtor 0x00445b20 calls complete dtor 0x00445b40 (PE call target verified); suppresses /Ob2 same-TU inlining so ??_G emits call-form.",
       "evidence_level": "A",
       "source": "S2 UIWnd旗舰案20261121: 完全形注册(定义源)",
       "sig_model": {

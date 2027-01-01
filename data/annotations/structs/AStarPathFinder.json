@@ -175,9 +175,8 @@
     "varargs": false,
     "pending": false
    },
-   "flags": [
-    "dtor"
-   ],
+   "flags": ["dtor", "noinline"],   "flags_evidence": "noinline per ev_0690: original deleting dtor 0x00401030 calls complete dtor 0x00401050 (PE call target verified); suppresses /Ob2 same-TU inlining so ??_G emits call-form.",
+
    "name_note": "完整析构形：401030: 56 8b f1 e8 18 00 00 00 call 0x401050; test [esp+8],1; call 0x541d10; ret 4",
    "role": "complete_dtor"
   },

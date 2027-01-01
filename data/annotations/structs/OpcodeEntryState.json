@@ -18,9 +18,8 @@
    },
    "role": "complete_dtor",
    "product_of": "0x00432960",
-   "flags": [
-    "dtor"
-   ],
+   "flags": ["dtor", "noinline"],
+   "flags_evidence": "noinline per ev_0690: original deleting dtor 0x00432960 calls complete dtor 0x00432980 (PE call target verified); suppresses /Ob2 same-TU inlining so ??_G emits call-form.",
    "name_note": "N22 #403：同删除式 0x00432960 的 call@3 REL32 目标=本址；完全形首指令 complete；精确名 ~OpcodeEntryState（0x432980 写 vptr 0x56AB9C 且 tail-jmp 0x434240）"
   },
   "0x00432960": {

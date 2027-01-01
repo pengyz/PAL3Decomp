@@ -56,9 +56,8 @@
     "pending": false
    },
    "role": "complete_dtor",
-   "flags": [
-    "dtor"
-   ],
+   "flags": ["dtor", "noinline"],
+   "flags_evidence": "noinline per ev_0690: original deleting dtor 0x0053f4d0 calls complete dtor 0x0053f4f0 (PE call target verified); suppresses /Ob2 same-TU inlining so ??_G emits call-form.",
    "product_of": "0x0053f4d0",
    "source": "binary: 0x53f4f0 bytes c7 01 58 0a 57 00 c3 = mov [ecx],0x570a58; ret (7B); deleting 0x53f4d0 slot0 call rel32 -> 0x53f4f0; TextureLib deleting 0x53f5c0 -> complete 0x53f5e0 -> 0x53f4f0",
    "name_note": "ev_0345: complete dtor of abstract base TextureLibBase (writes base vtable 0x570a58); 0x53f4f0 previously misattributed as SceneObj::ProcessNearby."

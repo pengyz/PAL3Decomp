@@ -720,9 +720,8 @@
   },
   "0x00450eb0": {
    "name": "~RoleAtt",
-   "flags": [
-    "dtor"
-   ],
+   "flags": ["dtor", "noinline"],
+   "flags_evidence": "noinline per ev_0690: original deleting dtor 0x00450e90 calls complete dtor 0x00450eb0 (PE call target verified); suppresses /Ob2 same-TU inlining so ??_G emits call-form.",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",

@@ -55,9 +55,8 @@
     "varargs": false,
     "pending": false
    },
-   "flags": [
-    "dtor"
-   ],
+   "flags": ["dtor", "noinline"],
+   "flags_evidence": "noinline per ev_0690: original deleting dtor 0x00533d80 calls complete dtor 0x00533da0 (PE call target verified); suppresses /Ob2 same-TU inlining so ??_G emits call-form.",
    "name_note": "| [dtor对偶探针 20261122] 删除式存根 call@3 REL32 目标=本址(+0x20 邻接, 编译器配对语义)——'FlushCommands'=同类误名"
   },
   "0x00533d80": {

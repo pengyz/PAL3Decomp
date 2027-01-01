@@ -81,9 +81,8 @@
         "varargs": false,
         "pending": false
       },
-      "flags": [
-        "dtor"
-      ],
+      "flags": ["dtor", "noinline"],
+      "flags_evidence": "noinline per ev_0690: original deleting dtor 0x00420270 calls complete dtor 0x00420290 (PE call target verified); suppresses /Ob2 same-TU inlining so ??_G emits call-form.",
       "role": "complete_dtor",
       "product_of": "0x00420270",
       "name_note": "stdcall? no: c7 01 d8 aa 56 00 c3 90 = mov dword ptr [ecx],0x56aad8; ret（thiscall 无栈参）。原注解名 RoleSystem+ctor 为错挂（RoleSystem 实为 0x408460 区段、vtable 0x56ae..）；plan 原 exclude declaration_only/compiler_product 已解除使发射定义"

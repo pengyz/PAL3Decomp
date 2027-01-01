@@ -238,9 +238,8 @@
       "name_source": "IDA语义分析 2026-10-31 批5",
       "name_note": "#403 N22：删除式 0x004b6c80 的 call@3 目标=本址；完全形体首指令 mov [ecx],0x56f4b0；精确名 ~RenderTarget3 + flags dtor + product_of。",
       "role": "complete_dtor",
-      "flags": [
-        "dtor"
-      ],
+      "flags": ["dtor", "noinline"],
+      "flags_evidence": "noinline per ev_0690: original deleting dtor 0x004b6c80 calls complete dtor 0x004b6ca0 (PE call target verified); suppresses /Ob2 same-TU inlining so ??_G emits call-form.",
       "product_of": "0x004b6c80",
       "sig_model": {
         "return": "void",

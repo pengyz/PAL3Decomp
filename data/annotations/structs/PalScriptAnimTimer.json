@@ -86,10 +86,8 @@
     "varargs": false,
     "pending": false
    },
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA 形态=??1 PalScriptAnimTimer complete dtor(写双 vtable 链序)",
+   "flags": ["dtor", "noinline"],
+   "flags_evidence": "IDA 形态=??1 PalScriptAnimTimer complete dtor(写双 vtable 链序) | noinline per ev_0690: original deleting dtor 0x00438e90 calls complete dtor 0x00438eb0 (PE call target verified); suppresses /Ob2 same-TU inlining so ??_G emits call-form.",
    "role": "complete_dtor",
    "name_note": "完整析构形：438e90: 56 8b f1 e8 18 00 00 00 call 0x438eb0; test [esp+8],1; call 0x541d10; ret 4"
   }
