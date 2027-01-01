@@ -12213,5 +12213,40 @@
       "verdict": "resolved",
       "note": "main authoritative loop L1 1484 S2 250/250 errors 0; review PASS; docs commit"
     }
+  },
+  {
+    "id": "ev_0687",
+    "subject": "2027-01-01 static/cdecl + arity + music globals batch",
+    "claim": "17 static/cdecl methods (ret0/caller-clean/no-this/no-vtable), 8 arity fixes (retN+push+stack slots; PlayCPKStream char* pszPath/int nVal2), 6 PE-verified char* music pointer globals, Actor lvars pVal char, SceneObj StringCopyReplace return int; loop_static_arity6 S2 250/250 errors0 L1 1486 matched 4415/4708 link0 (+2 CheckWidgetReady/PlayCombatMusic, 0 lost)",
+    "evidence_refs": [
+      "docs/audit/2026-12-29-annotation-first-cleanup.md",
+      "data/annotations/structs/Actor.json",
+      "data/annotations/structs/CCBLineupWindow.json",
+      "data/annotations/structs/CCBRoleState.json",
+      "data/annotations/structs/CCBSystem.json",
+      "data/annotations/structs/CameraCtrl.json",
+      "data/annotations/structs/GeomNode.json",
+      "data/annotations/structs/PalScript.json",
+      "data/annotations/structs/PtrArray.json",
+      "data/annotations/structs/RenderTarget3.json",
+      "data/annotations/structs/RoleCamera.json",
+      "data/annotations/structs/RoleSystem.json",
+      "data/annotations/structs/Scene.json",
+      "data/annotations/structs/SceneObj.json",
+      "data/annotations/structs/UIItem.json",
+      "data/annotations/structs/UIListBox.json",
+      "data/annotations/structs/UIScene.json",
+      "data/annotations/structs/gbBinkVideo.json",
+      "data/annotations/globals.json",
+      "loop_static_arity6.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2027-01-01",
+    "resolved": {
+      "date": "2027-01-01",
+      "verdict": "resolved",
+      "note": "review-static-arity 复审 PASS；主库权威 full loop L1 1485（worktree 1486 的 CheckWidgetReady 差异来自 IDB local 状态 gbOBBox vs int actionId[19]，非 annotation）；主库增量确认 loop L1 1485 断言满足；audit §26/AGENTS/CHANGE_LOG 已记录"
+    }
   }
 ]
