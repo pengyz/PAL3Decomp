@@ -12144,5 +12144,74 @@
       "verdict": "resolved",
       "note": "main loop S2 250/250 errors 0 L1 1482; review-scenemapobj PASS"
     }
+  },
+  {
+    "id": "ev_0684",
+    "subject": "CCBRoleState/CCBStage arity + abs32 helper batch",
+    "claim": "CCBStage::GetStatus 0x50a520 returns float (ST0 via fld/fmul/cmp/fsub/ret; callers 0x5033ca etc fstp/fadd) and annotation return int->float improves semantic match. CCBRoleState missing-parameter annotations were corrected for 16 methods with ret-N + call-site push count + local_vars stack-offset evidence: AddCommand, CalcAttackPower, CalcDefensePower, GetMaxHP, GetMaxMP, CalcMagicAttack, CalcMPRegen, CalcMagicDefense, ProcessSkillEffect, ProcessItemEffect, CheckBuff, CanUseSkill, ProcessAttackResult, ProcessMagicResult, CalcPhysicalDamage, CalcMagicDamage. noinline flags on GetRole 0x4f2c30 and GetRoleGPBak 0x4f2bf0 preserve original direct calls; include/pal3/ida_defs.h abs32 changed from ternary to abs(x) to match MSVC branchless abs (cdq/xor/sub). Worktree loop: S2 250/250, errors 0, L1 1482->1484 (+2: GetMaxHP/GetMaxMP), matched 4415/4708, no losses; check PASS.",
+    "evidence_refs": [
+      "data/annotations/structs/CCBRoleState.json",
+      "data/annotations/structs/CCBStage.json",
+      "include/pal3/ida_defs.h:168",
+      "data/status/_disasm_cache.txt",
+      "/tmp/pal3_wt_bool/loop_batch4.log",
+      "asm/pal3/decomp/CCBStage_GetStatusvoid_0050a520.json",
+      "/tmp/pal3_wt_bool/data/status/s4_l1_identity_cur.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2027-01-01",
+    "resolved": {
+      "date": "2027-01-01",
+      "verdict": "resolved",
+      "note": "main authoritative loop L1 1484 S2 250/250 errors 0; review PASS; docs commit"
+    }
+  },
+  {
+    "id": "ev_0685",
+    "subject": "Arity/return batch 2: 15 method signatures + 10 string globals + stage5 regex LONG*",
+    "claim": "ret-N + call-site + stack-slot evidence for 15 method signature fixes (Object3D::SetupCamera second param LONG*, CCBStage::GetRole index+nSkillId, Actor::LoadSaveData slot+outbuf, CCBStage::Init/AnimCallback_Throw/CCBLineupWindow::Create/CCBAIWindow::OnMessage/CCBRoleState::HandleInput/RoleSystem::GetActorState/UpdateMoveSubMode/PalScript::FindSaveStateString/PalScriptMgr::CmdRoleMoveSmooth/UIBigMap::UpdateTransform/UITitle_JDHY::SaveData/UIScene::GetChildAt/SetTextParam); 9 missing UI combat string globals added from PE/IDA names and PathName_0 IDB export; stage5 _fix_line_uint_minus_ptr negative lookahead protects ->. Worktree loop: apply 65.6/export 300.6/codegen 210.0/probe 171.3/codegen-post 5.3/match 99.3s, S2 250/250 errors 0 match EXIT=0 L1 1484 matched 4415/4708 link 0, check PASS. Array Insert/Erase 3-param fix deferred (pNewBuffer dedupe int/char* conflict), CCBUICtrl::Update skipped (C2511 ownership debt).",
+    "evidence_refs": [
+      "data/annotations/structs/Object3D.json",
+      "data/annotations/structs/CCBStage.json",
+      "data/annotations/structs/Actor.json",
+      "data/annotations/structs/UIScene.json",
+      "data/annotations/structs/RoleSystem.json",
+      "data/annotations/structs/CCBRoleState.json",
+      "data/annotations/globals.json",
+      "pipeline/gen/stages/stage5_fixup.py",
+      "/tmp/pal3_wt_bool/loop_arity4.log",
+      "asm/pal3/ida_structs.json"
+    ],
+    "authority": "A",
+    "status": "contradicted",
+    "created": "2027-01-01",
+    "resolved": {
+      "date": "2027-01-01",
+      "verdict": "contradicted",
+      "note": "superseded by ev_0686: PathName_0 is char*[] pointer table, not char[256]"
+    }
+  },
+  {
+    "id": "ev_0686",
+    "subject": "Arity batch + combat globals final (20 methods; PathName_0 pointer table)",
+    "claim": "Worktree batch: 20 evidence-backed arity signature fixes (CCBStage GetRole/Init/AnimCallback_Throw; Actor::LoadSaveData; Object3D SetupCamera(LONG*)/LoadActorModel; CameraCtrl CalcStatPower(+nRoleIdx, arg1 int debt); UIListBox Update; UIScene GetChildAt/SetTextParam; SceneObj UpdateAutoDelete; PalScript FindSaveStateString; RoleSystem GetActorState(float fPosX,float fPosZ,int nVal)/UpdateMoveSubMode(float); PalScriptMgr CmdRoleMoveSmooth; UIBigMap UpdateTransform; CCBAIWindow OnMessage; CCBLineupWindow Create; CCBRoleState HandleInput; UITitle_JDHY SaveData), plus 9 PE-verified aUiCombat string globals, PathName_0 0x601528 char*[] (11-pointer table; IDA char[256] wrong), SetupCamera LONG*, stage5 _fix_line_uint_minus_ptr -(?!>) guard with single-paren regression test, and 21 targeted tests. Deferred: Array::Insert/Erase (14 same-slot pNewBuffer decls: 1 char*+11 void*+1 int+1 signed __int32), CCBUICtrl::Update 0x51b8c0 (C2511 ownership debt). Final worktree loop_arity5: S2 250/250, errors 0, match EXIT=0, L1 1484, matched 4415/4708, link 0; check PASS. review-arity-batch re-review PASS after fixes.",
+    "evidence_refs": [
+      "docs/audit/2026-12-29-annotation-first-cleanup.md#25",
+      "data/annotations/CHANGE_LOG.md:7358",
+      "/tmp/pal3_wt_bool/loop_arity5.log",
+      "data/annotations/structs/RoleSystem.json",
+      "data/annotations/globals.json",
+      "tests/test_stage5_uint_minus_ptr.py",
+      "pipeline/gen/stages/stage5_fixup.py:2750"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2027-01-01",
+    "resolved": {
+      "date": "2027-01-01",
+      "verdict": "resolved",
+      "note": "main authoritative loop L1 1484 S2 250/250 errors 0; review PASS; docs commit"
+    }
   }
 ]
