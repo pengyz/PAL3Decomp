@@ -72,5 +72,20 @@
     "pending": false
    }
   }
- }
+ },
+ "_adjudicated_tables": [
+  {
+   "addr": "0x0056afb0",
+   "verdict": "ArraySlots primary vtable (7 slots)",
+   "evidence": "raw 0x56AFB0=[0x445E70,0x44A870,0x44A820,0x43D920,0x445B90,0x44A7D0,0x445D10]；0x44A790 ctor 写表；待建模（ev_0691/audit §29）",
+   "date": "2027-01-02"
+  },
+  {
+   "addr": "0x0056afa4",
+   "verdict": "ArraySlots secondary vtable (3 slots)",
+   "evidence": "raw 0x56AFA4=[0x44AB40 thunk→0x44A7D0,0x44AB00,0x4AF760]；slot0 adjustor thunk；待建模（ev_0691/audit §29）",
+   "date": "2027-01-02"
+  }
+ ],
+ "note": " | 2027-01-02: 0x56AFB0/0x56AFA4 按 ArraySlots primary/secondary 表挂账（0x44A790 ctor 写主表；0x44AB40 thunk→0x44A7D0）；当前未建模 vtable，留债 audit §29（ev_0691）。"
 }

@@ -3113,17 +3113,6 @@
     "va": "0x0043a760"
   },
 {
-    "basis": "decompile_plan.json#0x0043b4d0（provenance 指回旧条目）",
-    "decision": "exclude",
-    "evidence_level": "A",
-    "provenance": "structs.methods:UIScenePanel#0x0043b4d0",
-    "reason": "declaration_only",
-    "rule_fired": [
-      "compiler_product"
-    ],
-    "va": "0x0043b4d0"
-  },
-{
     "basis": "skip_functions.json#0x0043bb30",
     "decision": "exclude",
     "evidence_level": "A",
@@ -16277,19 +16266,6 @@
     ],
     "source": "#633 C8 产物族回迁",
     "va": "0x00442d40"
-  },
-{
-    "basis": "#629 N22a 对偶闭环 §6.3；C8 产物族豁免（complete 侧=编译器产物，无独立源定义）",
-    "decision": "exclude",
-    "evidence": "target 0x0044bda0 body=6a ff 68 88 05 56 00 64 (vptr->None); deleting 0x0044be00 slot0 call rel32 -> 0x0044bda0; vtable writer = class ctor/array-construct path (see asm)",
-    "evidence_level": "A",
-    "provenance": "n22_pair_closure.json#0x0044bda0",
-    "reason": "declaration_only",
-    "rule_fired": [
-      "compiler_product"
-    ],
-    "source": "#633 C8 产物族回迁",
-    "va": "0x0044bda0"
   },
 {
     "basis": "ev_0468; 2026-12-21 NOP-padding phantom function cleanup",

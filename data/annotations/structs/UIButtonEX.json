@@ -1,20 +1,172 @@
 {
- "name": "UIButtonEX",
- "binary_size": 392,
- "known_members": {
-  "0x158": {
-   "name": "m_optData",
-   "type": "_btnOPTDATA[3]",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  }
- },
- "methods": {},
- "base_size": 344,
- "bases": [
-  {
-   "name": "UIButton",
-   "offset": 0
-  }
- ]
+  "name": "UIButtonEX",
+  "binary_size": 392,
+  "known_members": {
+    "0x158": {
+      "name": "m_optData",
+      "type": "_btnOPTDATA[3]",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    }
+  },
+  "methods": {
+    "0x0043b1e0": {
+      "evidence_level": "A",
+      "flags": [
+        "override"
+      ],
+      "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x0043bbc0(UIScene)注解签名匹配 2026-11-17 机械推导",
+      "name": "Update",
+      "name_note": " | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
+      "override_of": "0x0043ab20",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": null,
+            "type": "int"
+          },
+          {
+            "name": null,
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "BOOL",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ；C9-UI-family 20270102: param0 float (base UIWnd::Update; same-slot overrides unified; UI3DCtrl/UIProgressBar/PalScript/UIScenePanel use arg as float)"
+    },
+    "0x0044bda0": {
+      "flags": [
+        "dtor"
+      ],
+      "evidence_level": "A",
+      "name": "~UIButtonEX",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "source": "batch:sub_fix_from_decomp_this_type",
+      "role": "complete_dtor",
+      "sig_note": "A: complete dtor ~UIButtonEX void(); companion deleting dtor.",
+      "name_note": "UIButtonEX complete dtor 0x44BDA0（与 deleting 0x44BE00 配对；vtable 0x56B018 slot5 产物族；ev_0691）。"
+    },
+    "0x0044be00": {
+      "evidence_level": "A",
+      "flags": [
+        "dtor",
+        "deleting"
+      ],
+      "flags_evidence": "vtable 0x56B018 slot5；decomp 旧名 UIScenePanel_scalar_deleting_destructor 为误挂；现按 UIButtonEX vtable/ctor 归属正名（ev_0691）。",
+      "name": "~UIButtonEX",
+      "reason": "[N20b 修复 20261122] 解除压制: deleted-form ABI 删除式可当定义源——??1/??_G 载体恢复(类级载体全空债务清偿)",
+      "sig_model": {
+        "return": "void *",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": null
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "source": "| [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=UIButtonEX（vtable 0x56B018；ev_0691）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56B018）",
+      "sig_note": "A: deleting dtor ~UIButtonEX ABI (ret 4, flag arg); companion complete dtor.",
+      "name_note": "UIButtonEX 删除式 dtor：call complete 0x44BDA0; test al,1; je; operator delete; ret 4（vtable 0x56B018 slot5；ev_0691）。"
+    },
+    "0x0043b060": {
+      "evidence_level": "A",
+      "name": "CreateTextureWidget",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": null,
+            "type": "short"
+          },
+          {
+            "name": null,
+            "type": "int"
+          },
+          {
+            "name": null,
+            "type": "void *"
+          },
+          {
+            "name": null,
+            "type": "char"
+          },
+          {
+            "name": null,
+            "type": "char"
+          }
+        ],
+        "pending": false,
+        "return": "signed __int32",
+        "varargs": false
+      },
+      "sig_note": "2027-01-02 评审修正：param0 原 signed(int) 与 decomp/definition signed short 不一致导致 C2511；改 short（等价 signed short）",
+      "ordinal": 8,
+      "source": "moved from UIScene.json 2027-01-02 (vtable 0x56B018 slot8; body uses UIWnd/UIButton fields and UITextureArray)",
+      "name_note": "UIButtonEX vtable 0x56B018 slot8 CreateTextureWidget; 原误挂 UIScene::CreateTextureWidget；raw rdata 0x56B038=0x43B060；body 读 m_bVisible/m_nClipW 并构造 UITextureArray（ev_0691）"
+    }
+  },
+  "base_size": 344,
+  "bases": [
+    {
+      "name": "UIButton",
+      "offset": 0
+    }
+  ],
+  "vtables": [
+    {
+      "addr": "0x0056b018",
+      "base": "UIButton",
+      "slots": [
+        {
+          "addr": "0x00445e70",
+          "name": "ShowClipped"
+        },
+        {
+          "addr": "0x0043ad40",
+          "name": "Render"
+        },
+        {
+          "addr": "0x0043b1e0",
+          "name": "Update"
+        },
+        {
+          "addr": "0x0043ab00",
+          "name": "HideAll"
+        },
+        {
+          "addr": "0x00445b90",
+          "name": "Create"
+        },
+        {
+          "addr": "0x0044be00",
+          "name": "~UIButtonEX"
+        },
+        {
+          "addr": "0x00445d10",
+          "name": "OnMessage"
+        },
+        {
+          "addr": "0x0043a870",
+          "name": "CreateChildWidget"
+        },
+        {
+          "addr": "0x0043b060",
+          "name": "CreateTextureWidget"
+        }
+      ],
+      "source": "binary: raw .rdata 0x56B018 9 slots; UIButtonEX embedded in UIScenePanel ctor 0x44BA60 writes 0x56B018 (9 slots; slot8 0x43B060); PDB UIButtonEX size 392 base UIButton."
+    }
+  ]
 }

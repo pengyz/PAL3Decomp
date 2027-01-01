@@ -1,19 +1,4 @@
 {
-  "_phantom_tables_removed": [
-    {
-      "addr": "0x0056afa4",
-      "date": "2026-11-16",
-      "evidence": "后址=UIWnd七槽骨架(445e70/445b90/445d10)",
-      "keep": "0056afb0"
-    }
-  ],
-  "_purge_reverted": [
-    {
-      "addr": "0x0056afa4",
-      "date": "2026-11-16",
-      "reason": "对抗复核P0-1: 12字节移位视图=MI次基类表(adjustor thunk指纹+ctor双写), 原purge误判为普查伪影; 从二进制重建"
-    }
-  ],
   "base_size": 76,
   "bases": [
     {
@@ -59,114 +44,6 @@
     }
   },
   "methods": {
-    "0x0043a7f0": {
-      "evidence_level": "chain_unified",
-      "flags": [
-        "dtor",
-        "deleting"
-      ],
-      "name": "~UICaption",
-      "name_note": "[#229 首批] 删除式析构伴生：体形 call <callee>; test al,1; je; operator delete; ret 4 与源函数 dtor 成对；callee UICaption::Destroy2 后 delete",
-      "sig_model": {
-        "cc": "thiscall",
-        "params": [
-          {
-            "name": null,
-            "type": "char"
-          }
-        ],
-        "pending": false,
-        "return": "void",
-        "varargs": false
-      }
-    },
-    "0x0043a810": {
-      "evidence_level": "A",
-      "name": "~UICaption",
-      "name_note": "完整形析构源：删除式 0x0043a7f0 的 +0x3 call 目标，体写 vptr 后 Destroy+MoveWindow+UIWnd::~UIWnd；#384 A pilot：dtor flag + 合法类名",
-      "sig_model": {
-        "cc": "thiscall",
-        "params": [],
-        "pending": false,
-        "return": "void",
-        "varargs": false
-      },
-      "role": "complete_dtor",
-      "flags": [
-        "dtor"
-      ]
-    },
-    "0x0043a870": {
-      "adjudication": "rejected",
-      "evidence_level": "unverified",
-      "name": "CreateChildWidget",
-      "sig_model": {
-        "cc": "thiscall",
-        "params": [
-          {
-            "name": null,
-            "type": "int"
-          },
-          {
-            "name": "pRect",
-            "type": "void *"
-          },
-          {
-            "name": "parent",
-            "type": "UIWnd *"
-          },
-          {
-            "name": "pszName",
-            "type": "const char *"
-          },
-          {
-            "name": null,
-            "type": "char"
-          }
-        ],
-        "pending": false,
-        "return": "gbVFileSystem *",
-        "varargs": false
-      },
-      "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只",
-      "source": "vtable_gap_fill_v1(from UICaption.json) | multiclaim 裁决 2026-11-03: 败于 UICaption（uniq=2）"
-    },
-    "0x0043ab00": {
-      "adjudication": "confirmed",
-      "evidence_level": "verified",
-      "name": "Destroy",
-      "sig_model": {
-        "cc": "thiscall",
-        "params": [],
-        "pending": false,
-        "return": "void",
-        "varargs": false
-      },
-      "sig_note": "返回型定谳20261222(A): 0x43ab00-0x43ab13 无 EAX 写值——43ab03 lea ecx,[esi+74h]; 43ab06 call 0x445f20(UITextureArray::ReleaseAllTextures, 返回忽略); 43ab0b mov ecx,esi; 43ab0d call 0x445c10(UIWnd::HideAll, void); 43ab12 pop esi; 43ab13 ret(普通ret无栈清理, ecx=this) ⇒ thiscall/params=[]/void; 最后调用 HideAll 为 void 且其后无 EAX 写，返回未定义。唯一直接调用者 0x43a83b(call 0x43ab00，位于 0x43a810 析构体) 后接 0x43a840 lea ecx,[esi+74h]，不读 EAX。vtable slot3: 0x56ac7c(0x56ac70+0xc)/0x56ac9c(0x56ac90+0xc)/0x56b024(0x56b018+0xc) 均存 0x0043ab00；基类 UIWnd vtable 0x56aec8 slot3=0x445c10 HideAll 为 void，各表 slot3 均指向同址，无依赖返回型的派生覆盖。",
-      "source": "vtable_gap_fill_v1(from UICaption.json) | [重裁决 20261123] 撤销 rejected(gap-fill时代拒绝前提=槽证据缺失, 现已存在): ①UIScenePanel vtable 0x56b018 slot#3=0x43ab00 在册(五面卡:base(UICaption) ctor三写MI组装) ②hexrays this型=UICaption*(IDB类型互证) ③家族面=UICaption::Destroy2(0x43a810)调本址+DestroyPanel/DestroyAll兄弟; IDB名Destroy_27=UIScenePanel时代编号残留→apply改名后语料限定形渲染, UICaption.cpp C2065清偿"
-    },
-    "0x0043ab20": {
-      "adjudication": "rejected",
-      "evidence_level": "unverified",
-      "name": "Update2",
-      "sig_model": {
-        "cc": "thiscall",
-        "params": [
-          {
-            "name": "nVal",
-            "type": "int"
-          },
-          {
-            "name": "nVal2",
-            "type": "int"
-          }
-        ],
-        "pending": false,
-        "return": "BOOL",
-        "varargs": false
-      },
-      "source": "vtable_gap_fill_v1(from UICaption.json)"
-    },
     "0x004427c0": {
       "evidence_level": "unverified",
       "name": "SetEnable",
@@ -187,17 +64,6 @@
         "varargs": false
       },
       "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(SetEnable): int"
-    },
-    "0x004461f0": {
-      "evidence_level": "unverified",
-      "name": "DestroyPanel",
-      "sig_model": {
-        "cc": "thiscall",
-        "params": [],
-        "pending": false,
-        "return": "void",
-        "varargs": false
-      }
     },
     "0x00450320": {
       "evidence_level": "unverified",
@@ -268,28 +134,24 @@
         "varargs": false
       },
       "source": "| [method 27 余量批 2026-10-16 analyzer] 表 0x0056B0E0 认领连带注册"
+    },
+    "0x004461f0": {
+      "evidence_level": "A",
+      "name": "DestroyPanel",
+      "name_note": "UIButtonEXA 嵌入子对象删除 dtor 的 adjustor thunk（UICaption this+0x60 → jmp UIButtonEXA::~UIButtonEXA 0x43B4D0；body 仅 8B add ecx,0x60; jmp）；保留在 UICaption 模型以让 codegen 由 Hex-Rays body 发射原 8B thunk（L1 0x4461f0）；非真实 UICaption 业务方法。旧名 DestroyPanel 为语料名，保留仅为 L1 与生成等价（ev_0693）。",
+      "name_source": "Hex-Rays 语料 UICaption::DestroyPanel + 二进制 0x4461F0 raw 8B; 2027-01-02 复核",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [],
+        "pending": false,
+        "return": "void",
+        "varargs": false
+      },
+      "source": "binary: 0x4461F0 raw 8B `add ecx,0x60; jmp 0x43B4D0` = UIButtonEXA dtor adjustor thunk; removal caused L1 loss (loop_ui_family9 UICaption::DestroyPanel lost); restored as explicit compiler-thunk carrier."
     }
   },
   "name": "UICaption",
-  "note": " | C8伴生治理20261121: 非vtable绑定~X伴生删除(1条)——编译器自唯一virtual ~UICaption()再生(deleting/adjustor/ICF形态均再生); 槽绑定0+完整形2留",
-  "size_evidence": "[IMPOSSIBLE 尺寸修正 2026-10-16] 96 → 344（A 级 new-ctor 三元组：new@0x4a7a05 push $0x158(344) → call 0x43a810（注解名 Destroy2=疑 ctor 误名族））· req=344 吻合 ✓ 原尺寸低估（IMPOSSIBLE 成因）",
-  "size_note": "尺寸矫正20261117: 344→96。双证=成员末端m_linetime@0x5c+4恰96 + UIGameFrm布局区间[0x104,0x164)=96(m_cap@0x104, 下一成员m_note@0x164); 原344=chimera",
-  "table_addr_authority": {
-    "date": "2026-11-15",
-    "note": "现注解3表址(0x56AC70/0x56B0E0/0x56B0D4)全错; 0x56B0D4的thunk sub=72与声明PSWO@68矛盾; V1误报除名样本",
-    "source": "_cleanup_vtable_class_reconcile.md:569 (完备性裁决书D节确认权威源)",
-    "true_tables": {
-      "primary": "0x56afb0",
-      "second_pswo": "0x56afa4"
-    }
-  },
-  "vtables": [
-    {
-      "addr": "0x0056afb0",
-      "base": null,
-      "evidence_level": "binary_reconcile",
-      "slots": [],
-      "source": "主表(reconcile:569权威源)"
-    }
-  ]
+  "note": " | C8伴生治理20261121: 非vtable绑定~X伴生删除(1条)——编译器自唯一virtual ~UICaption()再生(deleting/adjustor/ICF形态均再生); 槽绑定0+完整形2留 | 2027-01-02 UI重裁(ev_0691): 0x56AFA4/0x56AFB0 不再归 UICaption，按 ArraySlots 二基/主表挂账；0x4461F0 为 UIButtonEXA 删除 dtor 的 adjustor thunk (add ecx,0x60; jmp 0x43B4D0)，从本类 methods 移除。",
+  "size_evidence": "96：members 末端 0x5c+4=0x60；PDB 报 UICaption 132（差 0x60..0x81 未标注）为既有结构债务（ev_0691/audit §29），当前不改 binary_size。",
+  "size_note": "尺寸矫正20261117: 344→96。双证=成员末端m_linetime@0x5c+4恰96 + UIGameFrm布局区间[0x104,0x164)=96(m_cap@0x104, 下一成员m_note@0x164); 原344=chimera"
 }

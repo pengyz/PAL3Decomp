@@ -5,287 +5,320 @@
   "0x44": {
    "name": "m_hasDBclk",
    "type": "unsigned char",
-   "source": "annotation",
-   "evidence_level": "unverified"
+   "source": "PDB UIButton m_hasDBclk @68; binary ctor 0x43a770 writes byte @0x44",
+   "evidence_level": "A"
   },
   "0x48": {
    "name": "m_ratiow",
    "type": "float",
-   "source": "annotation",
-   "evidence_level": "unverified"
+   "source": "PDB UIButton m_ratiow @72; ctor 0x43a770 stores 1.0f @0x48",
+   "evidence_level": "A"
   },
   "0x4c": {
-   "name": "m_state",
-   "type": "int",
-   "source": "binary B 级 20261205: UIButton+0x4C 按 32 位整数读写（生成侧 5 条 C2440 为 long/__int64/uint→enum）；全库无对 enum 类型的取址/成员指针依赖，UIBUTTON_STATE 常量仍用于比较，整数存储不丢值",
-   "evidence_level": "B"
+   "name": "m_ratioh",
+   "type": "float",
+   "source": "PDB UIButton m_ratioh @76; ctor 0x43a770 stores 1.0f @0x4c",
+   "evidence_level": "A"
   },
   "0x50": {
-   "name": "m_canctrl",
-   "type": "BYTE",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x51": {
-   "name": "m_bLockUpdate",
-   "type": "BYTE",
-   "source": "gen_headers_9.2",
-   "evidence_level": "unverified"
-  },
-  "0x54": {
-   "name": "m_offsetx",
-   "type": "int",
-   "source": "gen_headers_9.2",
-   "evidence_level": "unverified"
-  },
-  "0x58": {
-   "name": "m_offsety",
-   "type": "float",
-   "source": "A:FPU_disp8_in_class_method",
-   "evidence_level": "unverified"
-  },
-  "0x5c": {
-   "name": "m_bBigFont",
-   "type": "char",
-   "source": "B:call_site_char_ptr_contract(MainEquipUI.cpp:3029 <= 0x49e8e0 ?(int (**)(char*,...))(v33+28) &m_Ctrlbtn[0].m_bBigFont);原 gen_headers_9.2",
-   "evidence_level": "unverified"
+   "name": "m_drawrc",
+   "type": "tagRECT",
+   "source": "PDB UIButton m_drawrc @80",
+   "evidence_level": "A"
   },
   "0x60": {
+   "name": "m_state",
+   "type": "int",
+   "source": "PDB UIButton m_state @96 (UIBUTTON_STATE); ctor 0x43a770 zeroes @0x60",
+   "evidence_level": "A"
+  },
+  "0x64": {
+   "name": "m_canctrl",
+   "type": "unsigned char",
+   "source": "PDB UIButton m_canctrl @100",
+   "evidence_level": "A"
+  },
+  "0x65": {
+   "name": "m_bLockUpdate",
+   "type": "unsigned char",
+   "source": "PDB UIButton m_bLockUpdate @101",
+   "evidence_level": "A"
+  },
+  "0x68": {
+   "name": "m_offsetx",
+   "type": "int",
+   "source": "PDB UIButton m_offsetx @104",
+   "evidence_level": "A"
+  },
+  "0x6c": {
+   "name": "m_offsety",
+   "type": "int",
+   "source": "PDB UIButton m_offsety @108",
+   "evidence_level": "A"
+  },
+  "0x70": {
+   "name": "m_bBigFont",
+   "type": "unsigned char",
+   "source": "PDB UIButton m_bBigFont @112",
+   "evidence_level": "A"
+  },
+  "0x74": {
    "name": "m_texarray",
    "type": "UITextureArray",
-   "source": "gen_headers_9.2",
-   "evidence_level": "unverified"
-  },
-  "0xa4": {
-   "name": "m_texarrayInfo",
-   "type": "_PlugInfo *[3]",
-   "source": "pdb_fill_incomplete",
-   "evidence_level": "unverified"
-  },
-  "0xb0": {
-   "name": "m_disablepic",
-   "type": "gbTexture *",
-   "source": "gen_headers_9.2",
-   "evidence_level": "unverified"
-  },
-  "0xb4": {
-   "name": "m_disablepicInfo",
-   "type": "_PlugInfo *",
-   "source": "gen_headers_9.2",
-   "evidence_level": "unverified"
+   "source": "PDB UIButton m_texarray @116; ctor 0x43a770 constructs UITextureArray at +0x74",
+   "evidence_level": "A"
   },
   "0xb8": {
+   "name": "m_texarrayInfo",
+   "type": "_PlugInfo *[3]",
+   "source": "PDB UIButton m_texarrayInfo @184",
+   "evidence_level": "A"
+  },
+  "0xc4": {
+   "name": "m_disablepic",
+   "type": "gbTexture *",
+   "source": "PDB UIButton m_disablepic @196",
+   "evidence_level": "A"
+  },
+  "0xc8": {
+   "name": "m_disablepicInfo",
+   "type": "_PlugInfo *",
+   "source": "PDB UIButton m_disablepicInfo @200",
+   "evidence_level": "A"
+  },
+  "0xcc": {
    "name": "m_mouseoff",
-   "type": "BYTE",
-   "source": "gen_headers_9.2",
-   "evidence_level": "unverified"
+   "type": "unsigned char",
+   "source": "PDB UIButton m_mouseoff @204",
+   "evidence_level": "A"
   },
-  "0xb9": {
+  "0xcd": {
    "name": "m_mouseon",
-   "type": "BYTE",
-   "source": "gen_headers_9.2",
-   "evidence_level": "unverified"
+   "type": "unsigned char",
+   "source": "PDB UIButton m_mouseon @205",
+   "evidence_level": "A"
   },
-  "0xbc": {
+  "0xd0": {
    "name": "m_alignmode",
    "type": "int",
-   "source": "gen_headers_9.2",
-   "evidence_level": "unverified"
+   "source": "PDB UIButton m_alignmode @208",
+   "evidence_level": "A"
   },
-  "0xc0": {
+  "0xd4": {
    "name": "m_caption",
    "type": "char[128]",
-   "source": "pdb_fill_incomplete",
-   "evidence_level": "unverified"
+   "source": "PDB UIButton m_caption @212",
+   "evidence_level": "A"
   },
-  "0x140": {
+  "0x154": {
    "name": "m_benable_snd",
-   "type": "BYTE",
-   "source": "gen_headers_9.2",
-   "evidence_level": "unverified"
+   "type": "unsigned char",
+   "source": "PDB UIButton m_benable_snd @340",
+   "evidence_level": "A"
+  },
+  "0x155": {
+   "name": "_tail_000",
+   "type": "char[3]",
+   "source": "PDB UIButton size 344; tail padding after m_benable_snd",
+   "evidence_level": "A"
   }
  },
  "methods": {
-  "0x0043f970": {
-   "name": "~UIButton",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "flags": [
-    "dtor"
-   ],
-   "flags_evidence": "IDA名字形态=~UIButton(??1/??_G析构族); decomp文件=UIButton_~UIButtonvoid_0043f970 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
-  },
-  "0x0043f7f0": {
-   "name": "ctor",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "int *",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x00440560": {
-   "name": "Update",
-   "ordinal": 2,
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "BOOL",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": null
-     },
-     {
-      "type": "int",
-      "name": null
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": " | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x00445c60",
-   "flags_evidence": "同名+同归一签名(CCBUI,int)+基槽0x00445c60(UIWnd)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x0043f9c0": {
-   "name": "HideAll",
-   "ordinal": 3,
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": "C9级联正名20261116: slot3位+表归属CONFIRMED(ctor写表)+ABI与根槽一致(RET普查) → 链律名HideAll(基类同槽); 原名Destroy=体读数命名 | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x00445c10",
-   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445c10(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)"
-  },
-  "0x0043ff00": {
-   "name": "Create",
-   "ordinal": 4,
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "id"
-     },
-     {
-      "type": "tagRECT *",
-      "name": null
-     },
-     {
-      "type": "UIWnd *",
-      "name": "parent"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": " | C9sig基锚定20261117→int __thiscall(int id, tagRECT *, UIWnd * parent)(基=UIWnd) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 标签基锚20261117→int __thiscall(int id, tagRECT *pRect, UIWnd *parent parent) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x00445b90",
-   "flags_evidence": "sig_model同名+同参数结构(int,tagRECT*,UIWnd*)+基槽0x00445b90(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)",
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
-  },
-  "0x0043ff70": {
-   "name": "Render",
-   "ordinal": 1,
-   "source": "+fix:sig_match_base",
-   "evidence_level": "chain_unified",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   },
-   "name_note": " | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
-   "flags": [
-    "override"
-   ],
-   "override_of": "0x00445cd0",
-   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445cd0(UIWnd) 2026-11-17 机械推导(sig退役后纯结构化判定)"
-  },
-  "0x0043f950": {
-   "name": "~UIButton",
-   "source": "vtable_migrated | [删析构 133 正名 2026-10-17 analyzer 证据账目制] 五面卡正名：①调用者面=vtable 槽虚分派（槽归属）②被调用者面=deleting 三段式体形证 ③成员访问面=析构清理语义 ④类归属面=UIButton（表主归属已闭合）⑤交互模式面=虚析构删除路径；evidence=vtable 槽成员（表 0x56AD64）",
-   "ordinal": 5,
+  "0x0043a770": {
+   "name": "UIButton",
+   "name_source": "binary A 级 2026-12-20（反汇编体+vtable/调用点）",
+   "name_note": "0x43A770 原 __thiscall 构造函数：写 vptr 0x56AC70，UIWnd::UIWnd(0x445AA0) 后 lea ecx,[esi+0x74]/call 0x445EA0，写 [esi+0x60]/[esi+0xC4]/[esi+0xD4..0x150] 及 [esi+0x48]/[esi+0x4C]=1.0、[esi+0xCC]=1、[esi+0xD0]=1，ret返this；对象 0x158=344B，UIWnd 派生未登记类（vtable 0x56AC70），类名已按 vtable 0x56AC70/ctor 0x43A770 归属 UIButton（ev_0691）；旧 NameSys::GetSys 误挂已正名 UIButton（ev_0453/ev_0691）。",
    "evidence_level": "A",
+   "source": "batch link-startup-smoke 2026-12-20: 修 startup crash（ev_0453）；原 NameSys::GetSys cdecl 无参数丢 ECX，改为此类 thiscall 方法（隐式 this），调用点传接收者。",
    "sig_model": {
-    "return": "int",
+    "return": "void",
     "cc": "thiscall",
-    "params": [
-     {
-      "type": "char",
-      "name": null
-     }
-    ],
+    "params": [],
     "varargs": false,
     "pending": false
    },
+   "flags": [
+    "ctor"
+   ],
+   "sig_note": "A: UIButton ctor; vtable/ctor-write evidence; sig void() per project ctor convention."
+  },
+  "0x0043a7f0": {
+   "evidence_level": "A",
    "flags": [
     "dtor",
     "deleting"
    ],
-   "flags_evidence": "IDA名字形态=_scalar_dtor_F950(??1/??_G析构族); decomp文件=UIButton_scalar_dtor_F950void_char_0043f950 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | [补标v3b 2026-11-19·复核P0-1] 体证据(删尾+flags位测, 裸真形宽容); 伴生条目同标(deleting=形态 与 declaration_only=角色 正交)。",
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(_scalar_dtor_F950): int(int,void *,char); 原注解2026-11-18 mangle硬真值定谳(HPAXD): int(void "
+   "name": "~UIButton",
+   "name_note": "[#229 首批] 删除式析构伴生：体形 call 0x43A810 (UIButton::~UIButton complete dtor); test al,1; je; operator delete; ret 4；原注 callee UICaption::Destroy2 为旧误挂，已按 vtable 0x56AC70 正名（ev_0691）。",
+   "sig_model": {
+    "return": "void *",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": null
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   },
+   "sig_note": "A: deleting dtor ~UIButton ABI (ret 4, flag arg); companion complete dtor."
+  },
+  "0x0043a810": {
+   "evidence_level": "A",
+   "name": "~UIButton",
+   "name_note": "完整形析构源：删除式 0x0043a7f0 的 +0x3 call 目标，体写 vptr 后 Destroy+MoveWindow+UIWnd::~UIWnd；#384 A pilot：dtor flag + 合法类名",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   },
+   "role": "complete_dtor",
+   "flags": [
+    "dtor"
+   ],
+   "sig_note": "A: complete dtor ~UIButton void(); companion deleting dtor."
+  },
+  "0x0043a870": {
+   "adjudication": "rejected",
+   "evidence_level": "A",
+   "name": "CreateChildWidget",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": null,
+      "type": "int"
+     },
+     {
+      "name": "pRect",
+      "type": "void *"
+     },
+     {
+      "name": "parent",
+      "type": "UIWnd *"
+     },
+     {
+      "name": "pszName",
+      "type": "char *"
+     },
+     {
+      "name": null,
+      "type": "char"
+     }
+    ],
+    "pending": false,
+    "return": "gbVFileSystem *",
+    "varargs": false
+   },
+   "sig_note": "2026-11-18 cc=null补thiscall(成员方法默认约定; cc=null致SetType跳过→__userpurge渲染族)。2026-11-18 sig_model.return粘cc剥离(cc应在cc字段, return只",
+   "source": "vtable_gap_fill_v1(from UIButton.json; 旧UICaption误挂) | multiclaim 裁决 2026-11-03: 败于 UICaption（uniq=2）"
+  },
+  "0x0043ab00": {
+   "adjudication": "confirmed",
+   "evidence_level": "A",
+   "name": "HideAll",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   },
+   "sig_note": "返回型定谳20261222(A): 0x43ab00-0x43ab13 无 EAX 写值——43ab03 lea ecx,[esi+74h]; 43ab06 call 0x445f20(UITextureArray::ReleaseAllTextures, 返回忽略); 43ab0b mov ecx,esi; 43ab0d call 0x445c10(UIWnd::HideAll, void); 43ab12 pop esi; 43ab13 ret(普通ret无栈清理, ecx=this) ⇒ thiscall/params=[]/void; 最后调用 HideAll 为 void 且其后无 EAX 写，返回未定义。唯一直接调用者 0x43a83b(call 0x43ab00，位于 0x43a810 析构体) 后接 0x43a840 lea ecx,[esi+74h]，不读 EAX。vtable slot3: 0x56ac7c(0x56ac70+0xc)/0x56ac9c(0x56ac90+0xc)/0x56b024(0x56b018+0xc) 均存 0x0043ab00；基类 UIWnd vtable 0x56aec8 slot3=0x445c10 HideAll 为 void，各表 slot3 均指向同址，无依赖返回型的派生覆盖。",
+   "source": "vtable_gap_fill_v1(from UIButton.json; 旧UICaption误挂) | [重裁决 20261123] 撤销 rejected(gap-fill时代拒绝前提=槽证据缺失, 现已存在): ①UIButtonEX vtable 0x56B018 slot#3=0x43AB00 在册(五面卡:base(UIButton) ctor三写MI组装) ②hexrays this型=UICaption*(IDB类型互证) ③家族面=UIButton::~UIButton(0x43A810)调本址+DestroyPanel/DestroyAll兄弟; IDB名Destroy_27=UIScenePanel时代编号残留→apply改名后语料限定形渲染, UIButton.cpp C2065清偿",
+   "flags": [
+    "override"
+   ],
+   "override_of": "0x00445c10"
+  },
+  "0x0043ab20": {
+   "adjudication": "rejected",
+   "evidence_level": "A",
+   "name": "Update",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [
+     {
+      "name": "nVal",
+      "type": "int"
+     },
+     {
+      "name": "nVal2",
+      "type": "int"
+     }
+    ],
+    "pending": false,
+    "return": "BOOL",
+    "varargs": false
+   },
+   "source": "vtable_gap_fill_v1(from UIButton.json; 旧UICaption误挂)",
+   "flags": [
+    "override"
+   ],
+   "override_of": "0x00445c60",
+   "sig_note": "；C9-UI-family 20270102: param0 float (base UIWnd::Update; same-slot overrides unified; UI3DCtrl/UIProgressBar/PalScript/UIScenePanel use arg as float)"
+  },
+  "0x0043ad40": {
+   "confidence": "中",
+   "evidence_level": "A",
+   "flags": [
+    "override"
+   ],
+   "flags_evidence": "sig_model同名+同参数结构()+基槽0x00445CD0(UIWnd::Render) 2026-11-17 机械推导；旧注 UIScene 0x43CDF0 为误挂，已按 UIWnd 基链修正（ev_0691）。",
+   "name": "Render",
+   "name_note": "G2批: slot1折叠Render(UIWnd 0x445CD0 void链) | C9sig链统一20261117→void __thiscall(): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染)",
+   "override_of": "0x00445cd0",
+   "sig_model": {
+    "cc": "thiscall",
+    "params": [],
+    "pending": false,
+    "return": "void",
+    "varargs": false
+   }
   }
  },
  "vtables": [
   {
-   "addr": "0x0056ad64",
+   "addr": "0x0056ac70",
    "base": "UIWnd",
    "slots": [
     {
-     "addr": "0x00445e70"
+     "addr": "0x00445e70",
+     "name": "ShowClipped"
     },
     {
-     "addr": "0x0043ff70",
+     "addr": "0x0043ad40",
      "name": "Render"
     },
     {
-     "addr": "0x00440560",
+     "addr": "0x0043ab20",
      "name": "Update"
     },
     {
-     "addr": "0x0043f9c0",
+     "addr": "0x0043ab00",
      "name": "HideAll"
     },
     {
-     "addr": "0x0043ff00",
+     "addr": "0x00445b90",
      "name": "Create"
     },
     {
-     "addr": "0x0043f950",
-     "name": "_scalar_dtor_F950"
+     "addr": "0x0043a7f0",
+     "name": "~UIButton"
     },
     {
-     "addr": "0x00445d10"
+     "addr": "0x00445d10",
+     "name": "OnMessage"
+    },
+    {
+     "addr": "0x0043a870",
+     "name": "CreateChildWidget"
     }
-   ]
+   ],
+   "source": "binary: ctor 0x43a770 writes 0x56AC70; raw .rdata 8 slots; PDB UIButton size 344."
   }
  ],
  "base_size": 68,

@@ -1,96 +1,100 @@
 {
- "name": "PalScriptWaitObj",
- "binary_size": 8,
- "known_members": {
-  "0x4": {
-   "name": "m_needscriptdel",
-   "type": "gbImage2D *",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  }
- },
- "methods": {
-  "0x004a68d0": {
-   "name": "ReleaseObject",
-   "evidence_level": "unverified",
-   "sig_model": {
-    "return": "char",
-    "cc": "thiscall",
-    "params": [
-     {
-      "type": "char *",
-      "name": "pszBuf"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(ReleaseObject): int(char,char *); 原注解2026-11-18 mangle硬真值定谳(DPAD): char(char "
-  },
-  "0x0044ab00": {
-   "name": "GetType",
-   "source": "A裁定2026-11-27 #53 槽位契约(同址UIEmote/ArraySlots链)",
-   "evidence_level": "A",
-   "name_note": "槽链同址语义名 GetType; PSWO 声明为虚槽, 实现由派生/折叠载体提供; ev_0569: 原体 4B `8b 41 f4 c3`=mov eax,[ecx-0xc]; ret，原注解 return void 只生成空体/ret；改 return int 以还原 eax 返回值（同址 UIEmote/ArraySlots 槽共享该函数，唯一函数体属本 annotation）",
-   "sig_model": {
-    "return": "int",
-    "cc": "thiscall",
-    "params": [],
-    "varargs": false,
-    "pending": false
-   }
-  },
-  "0x004af760": {
-   "name": "UpdateFrame",
-   "source": "A裁定2026-11-27 #53 槽位契约(同址Role链)",
-   "evidence_level": "A",
-   "name_note": "槽链同址语义名 UpdateFrame; PSWO 声明为虚槽, 实现由派生/折叠载体提供",
-   "sig_note": "ev_0328: 二进制 c2 04 00 ret4 + 直调点 0x4a682f push edi/mov ecx,esi/call 0x4af760; 0x4a682f 循环游标 16B stride 指针实参; 原0参签名漏栈参",
-   "sig_model": {
-    "return": "void",
-    "cc": "thiscall",
-    "params": [
-     {
-      "name": null,
-      "type": "void *"
-     }
-    ],
-    "varargs": false,
-    "pending": false
-   }
-  }
- },
- "_adjudicated_tables": [
-  {
-   "addr": "0x0056afa4",
-   "verdict": "PSWO型3槽第二基表(派生对象遍布: UICaption第二真表同型[thunk,ICF取成员,Object::Update])",
-   "evidence": "adjustor sub=0x44/0x48簇+Role族bases引用+reconcile铁证",
-   "date": "2026-11-15"
-  }
- ],
- "vtables": [
-  {
-   "addr": "0x0056afa4",
-   "base": null,
-   "slots": [
-    {
-     "addr": "0x0044ab40",
-     "name": "~UICaption",
-     "flags": ["dtor"],
-     "name_note": "0x44AB40 体=`sub ecx,0x44; jmp 0x44A7D0`（8B，objdump data/status/_disasm_cache.txt）⇒ 二基子对象(PSWO@+0x44)的 adjustor thunk，落 UICaption 标量删除 dtor 0x44A7D0（??_G 体：call 0x44A7F0 → test al,1 → call 0x541D10 operator delete → ret 4）；0x44A7F0 双写 0x56AFB0(UI主表)/0x56AFA4(本表)；PDB 11412 条函数中无此 VA ⇒ 非本类自有析构器；名用 `~UICaption` 但语义是 **UICaption 第二基子对象的析构器**（本表 slot0 存的是它的 adjustor thunk），与 PalScriptWaitObj 无关。2026-11-27 #59；2026-12-04 #253 补 flags=dtor/product_of",
-     "source": "共享跳板：jmp 0x44a7d0（~UICaption 删除形）；宿主表错挂，属一址两名待裁定"
-    },
-    {
-     "addr": "0x0044ab00",
-     "name": "GetType"
-    },
-    {
-     "addr": "0x004af760",
-     "name": "UpdateFrame"
+  "name": "PalScriptWaitObj",
+  "binary_size": 8,
+  "known_members": {
+    "0x4": {
+      "name": "m_needscriptdel",
+      "type": "gbImage2D *",
+      "source": "annotation",
+      "evidence_level": "unverified"
     }
-   ],
-   "source": "A裁定2026-11-27 #53: 0x56AFA4=PSWO型3槽第二基表(ArraySlots/UIEmote族同构); slot0=UICaption族complete dtor adjustor thunk(0x44A7F0双写0x56AFB0/0x56AFA4), slot1/2=同址GetType/UpdateFrame",
-   "evidence_level": "A"
-  }
- ]
+  },
+  "methods": {
+    "0x004a68d0": {
+      "name": "ReleaseObject",
+      "evidence_level": "unverified",
+      "sig_model": {
+        "return": "char",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "char *",
+            "name": "pszBuf"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(ReleaseObject): int(char,char *); 原注解2026-11-18 mangle硬真值定谳(DPAD): char(char "
+    },
+    "0x0044ab00": {
+      "name": "GetType",
+      "source": "A裁定2026-11-27 #53 槽位契约(同址UIEmote/ArraySlots链)",
+      "evidence_level": "A",
+      "name_note": "槽链同址语义名 GetType; PSWO 声明为虚槽, 实现由派生/折叠载体提供; ev_0569: 原体 4B `8b 41 f4 c3`=mov eax,[ecx-0xc]; ret，原注解 return void 只生成空体/ret；改 return int 以还原 eax 返回值（同址 UIEmote/ArraySlots 槽共享该函数，唯一函数体属本 annotation）",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      }
+    },
+    "0x004af760": {
+      "name": "UpdateFrame",
+      "source": "A裁定2026-11-27 #53 槽位契约(同址Role链)",
+      "evidence_level": "A",
+      "name_note": "槽链同址语义名 UpdateFrame; PSWO 声明为虚槽, 实现由派生/折叠载体提供",
+      "sig_note": "ev_0328: 二进制 c2 04 00 ret4 + 直调点 0x4a682f push edi/mov ecx,esi/call 0x4af760; 0x4a682f 循环游标 16B stride 指针实参; 原0参签名漏栈参",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": null,
+            "type": "void *"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      }
+    }
+  },
+  "_adjudicated_tables": [
+    {
+      "addr": "0x0056afa4",
+      "verdict": "PSWO型3槽第二基表(派生对象遍布: UICaption第二真表同型[thunk,ICF取成员,Object::Update])",
+      "evidence": "adjustor sub=0x44/0x48簇+Role族bases引用+reconcile铁证",
+      "date": "2026-11-15"
+    }
+  ],
+  "vtables": [
+    {
+      "addr": "0x0056afa4",
+      "base": null,
+      "slots": [
+        {
+          "addr": "0x0044ab40",
+          "name": "~ArraySlots",
+          "flags": [
+            "dtor"
+          ],
+          "name_note": "0x44AB40 体=`sub ecx,0x44; jmp 0x44A7D0`（8B）⇒ ArraySlots 二基子对象 adjustor thunk，落 ArraySlots deleting dtor 0x44A7D0（??_G 体：call 0x44A7F0 → test al,1 → call 0x541D10 operator delete → ret 4）；0x44A7F0 双写 0x56AFB0(主表)/0x56AFA4(本表)。2026-11-27 #59；2026-12-04 #253；2027-01-02 复审更正为 ArraySlots（非 UICaption）。",
+          "source": "共享跳板：jmp 0x44a7d0（~ArraySlots deleting dtor adjustor thunk）；旧“~UICaption”为错名，2027-01-02 复审更正。"
+        },
+        {
+          "addr": "0x0044ab00",
+          "name": "GetType"
+        },
+        {
+          "addr": "0x004af760",
+          "name": "UpdateFrame"
+        }
+      ],
+      "source": "binary/PDB: 0x56AFA4=ArraySlots 第二基表（3 slots: 0x44AB40 ~ArraySlots adjustor thunk→0x44A7D0 ArraySlots deleting dtor；0x44AB00 GetType；0x4AF760 UpdateFrame）；旧注记误称 PalScriptWaitObj/UICaption 第二基表，2027-01-02 复审更正（ev_0691/§29）。",
+      "evidence_level": "A",
+      "note": "0x56AFA4 为 ArraySlots 第二基表（ArraySlots secondary；slot0=0x44AB40 adjustor thunk→0x44A7D0 ArraySlots deleting dtor，slot1/2=GetType/UpdateFrame）；原注 ~UICaption/PSWO 为误挂（ev_0691）。"
+    }
+  ],
+  "note": " | 2027-01-02: 0x56AFA4 归属 ArraySlots 第二基表（slot0 thunk→0x44A7D0）；PalScriptWaitObj 为 UICaption 第二基类接口，非该表独立类（ev_0691）。"
 }

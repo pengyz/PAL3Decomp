@@ -1,44 +1,228 @@
 {
- "name": "UIButtonEXA",
- "binary_size": 376,
- "known_members": {
-  "0x158": {
-   "name": "m_optData",
-   "type": "_btnOPTDATA",
-   "source": "annotation",
-   "evidence_level": "unverified"
+  "name": "UIButtonEXA",
+  "binary_size": 376,
+  "known_members": {
+    "0x158": {
+      "name": "m_optData",
+      "type": "_btnOPTDATA",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x168": {
+      "name": "m_EnableMode",
+      "type": "int",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x16c": {
+      "name": "m_color",
+      "type": "gbColorQuad",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x170": {
+      "name": "m_enablecolor",
+      "type": "gbColorQuad",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    },
+    "0x174": {
+      "name": "m_surecolor",
+      "type": "gbColorQuad",
+      "source": "annotation",
+      "evidence_level": "unverified"
+    }
   },
-  "0x168": {
-   "name": "m_EnableMode",
-   "type": "int",
-   "source": "annotation",
-   "evidence_level": "unverified"
+  "methods": {
+    "0x0043b3e0": {
+      "name": "UIButtonEXA",
+      "name_note": "0x43B3E0 UIButtonEXA ctor（旧误挂 UIScenePanel）：调用 UIButton ctor 0x43A770，写 vptr 0x56AC90，初始化 0x158/0x160/0x164 等 UIButtonEXA 字段；调用点 0x4461B0 lea 0x60(esi),ecx 构造内嵌子对象（ev_0691）。",
+      "name_source": "binary A 级 2026-12-17（objdump 0x43b3e0 体字段偏移 + decomp 体语义 + UIButtonEXA 成员表）",
+      "source": "[loop32 2026-12-17] 自由 sub_ 转类方法：decomp sub_43B3E0_0043b3e0.json；callsite 0x4461b0（CCBItemWindow.cpp:26，ecx=&this+0x60 的 UIButtonEXA 子对象）；该地址原不在任何 methods（UIScenePanel.json methods 夹在 0x43b1e0 Update 与 0x43b4b0 dtor 之间）。",
+      "evidence_level": "A",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "flags": [
+        "ctor"
+      ],
+      "sig_note": "A: UIButtonEXA ctor; vtable/ctor-write evidence; sig void() per project ctor convention."
+    },
+    "0x0043b4b0": {
+      "evidence_level": "A",
+      "flags": [
+        "dtor",
+        "deleting"
+      ],
+      "name": "~UIButtonEXA",
+      "name_note": "[#229 首批] UIButtonEXA 删除式析构伴生：call complete 0x43B4D0; test al,1; je; operator delete; ret 4；旧注 UIScenePanel 为误挂（vtable 0x56AC90 slot5；ev_0691）。",
+      "sig_model": {
+        "return": "void *",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": null
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "A: deleting dtor ~UIButtonEXA ABI (ret 4, flag arg); companion complete dtor."
+    },
+    "0x0043b4d0": {
+      "evidence_level": "A",
+      "flags": [
+        "dtor"
+      ],
+      "flags_evidence": "vtable 0x56AC90 slot5；旧 decomp 名 UIScenePanel::~UIScenePanel 为误挂；现按 UIButtonEXA vtable/ctor 0x43B3E0 归属正名（ev_0691）。",
+      "name": "~UIButtonEXA",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "source": "A-evidence: 本函数与 ctor 0x0043B3E0(已在本类 methods) 写同一个 vptr 0x0056AC90(本类 vtables[0])；析构 [this+0x158](=known_members[344] m_SlotData) 并清零；被 0x004461F0(adjustor thunk: add ecx,0x60; jmp 0x43B4D0) 与 0x0043B4B0(??_GUIButtonEXA 标量删除析构) 调用。多继承下 UIButtonEXA 子对象位于 UICaption(binary_size=96=0x60) 之后。",
+      "role": "complete_dtor",
+      "sig_note": "A: complete dtor ~UIButtonEXA void(); companion deleting dtor."
+    },
+    "0x0043b570": {
+      "evidence_level": "A",
+      "name": "CreateLabelWidget",
+      "ordinal": 8,
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": null,
+            "type": "int"
+          },
+          {
+            "name": null,
+            "type": "int"
+          },
+          {
+            "name": null,
+            "type": "void *"
+          },
+          {
+            "name": null,
+            "type": "int"
+          },
+          {
+            "name": null,
+            "type": "char"
+          }
+        ],
+        "pending": false,
+        "return": "signed __int32",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
+      "source": "vtable_migrated+pdb_correct"
+    },
+    "0x0043b900": {
+      "name": "Update",
+      "name_note": "UIButtonEXA::Update（vtable 0x56AC90 slot2；基 UIButton/UIWnd）；旧注“UIScene 消息处理”为误挂（ev_0691）。",
+      "name_source": "IDA语义分析 2026-10-31 批3-6",
+      "sig_model": {
+        "cc": "thiscall",
+        "params": [
+          {
+            "name": null,
+            "type": "int"
+          },
+          {
+            "name": null,
+            "type": "int"
+          }
+        ],
+        "pending": false,
+        "return": "BOOL",
+        "varargs": false
+      },
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(ProcessMessage): int(int,int,int); 原注解无；C9-UI-family 20270102: param0 float (base UIWnd::Update; same-slot overrides unified; UI3DCtrl/UIProgressBar/PalScript/UIScenePanel use arg as float)",
+      "flags": [
+        "override"
+      ],
+      "override_of": "0x0043ab20",
+      "evidence_level": "A",
+      "flags_evidence": "同名+同归一签名(BOOL,float,int)+基槽 UIWnd::Update 0x445C60；旧注 UIScene 为误挂（ev_0691）。"
+    },
+    "0x0043b660": {
+      "name": "Render",
+      "evidence_level": "A",
+      "flags": [
+        "override"
+      ],
+      "override_of": "0x0043ad40",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "A: vtable 0x56AC90 slot1=0x43B660; base UIButton Render 0x43AD40.",
+      "source": "binary A: vtable 0x56AC90 slot1 0x43B660; raw .rdata/ctor 0x43B3E0 writes 0x56AC90."
+    }
   },
-  "0x16c": {
-   "name": "m_color",
-   "type": "gbColorQuad",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x170": {
-   "name": "m_enablecolor",
-   "type": "gbColorQuad",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  },
-  "0x174": {
-   "name": "m_surecolor",
-   "type": "gbColorQuad",
-   "source": "annotation",
-   "evidence_level": "unverified"
-  }
- },
- "methods": {},
- "base_size": 344,
- "bases": [
-  {
-   "name": "UIButton",
-   "offset": 0
-  }
- ]
+  "base_size": 344,
+  "bases": [
+    {
+      "name": "UIButton",
+      "offset": 0
+    }
+  ],
+  "vtables": [
+    {
+      "addr": "0x0056ac90",
+      "base": "UIButton",
+      "slots": [
+        {
+          "addr": "0x00445e70",
+          "name": "ShowClipped"
+        },
+        {
+          "addr": "0x0043b660",
+          "name": "Render"
+        },
+        {
+          "addr": "0x0043b900",
+          "name": "Update"
+        },
+        {
+          "addr": "0x0043ab00",
+          "name": "HideAll"
+        },
+        {
+          "addr": "0x00445b90",
+          "name": "Create"
+        },
+        {
+          "addr": "0x0043b4b0",
+          "name": "~UIButtonEXA"
+        },
+        {
+          "addr": "0x00445d10",
+          "name": "OnMessage"
+        },
+        {
+          "addr": "0x0043a870",
+          "name": "CreateChildWidget"
+        },
+        {
+          "addr": "0x0043b570",
+          "name": "CreateLabelWidget"
+        }
+      ],
+      "source": "binary: ctor 0x43b3e0 writes 0x56AC90; raw .rdata 9 slots (含 slot8 0x43B570 CreateLabelWidget); PDB UIButtonEXA size 376 base UIButton."
+    }
+  ]
 }

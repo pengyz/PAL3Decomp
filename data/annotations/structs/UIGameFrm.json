@@ -8,7 +8,7 @@
       "offset": 0
     }
   ],
- "base_size": 68,
+  "base_size": 68,
   "bases_note": "继承证据: 表slot0=UIWnd删除式dtor 0x445e70(继承指纹) | 链法定谳20261117: dtor 0x44F050 call UIWnd~(0x445B40) → [UIWnd]保; ctor 0x44EB40存表待深trace",
   "binary_size": 28268,
   "known_members": {
@@ -21,7 +21,7 @@
     "0x104": {
       "evidence_level": "A",
       "name": "m_nInit",
-      "source": "[R6-T2 20261127] ctor0x44F3C1 lea 0x104；dtor0x44F0FA lea 0x104 + call 0x44A7F0（写 vtable 0x56AFB0=UICaption 96B）。语料 m_nInit 引用 4 处（m_nInit->...）⇒ 保留名/指针类型；span 余量见 0x10c。",
+      "source": "[R6-T2 20261127] ctor0x44F3C1 lea 0x104；dtor0x44F0FA lea 0x104 + call 0x44A7F0（写 vtable 0x56AFB0=ArraySlots primary(旧误标 UICaption) 96B）。语料 m_nInit 引用 4 处（m_nInit->...）⇒ 保留名/指针类型；span 余量见 0x10c。",
       "type": "UIWnd *"
     },
     "0x108": {
@@ -347,7 +347,8 @@
         "return": "BOOL",
         "varargs": false
       },
-      "source": " | multiclaim 裁决 2026-11-03: 败于 CGameData（uniq=8）"
+      "source": " | multiclaim 裁决 2026-11-03: 败于 CGameData（uniq=8）",
+      "sig_note": "；C9-UI-family 20270102: param0 float (base UIWnd::Update; same-slot overrides unified; UI3DCtrl/UIProgressBar/PalScript/UIScenePanel use arg as float)"
     },
     "0x0044f5b0": {
       "evidence_level": "chain_unified",
