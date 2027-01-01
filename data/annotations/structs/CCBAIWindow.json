@@ -102,22 +102,14 @@
   },
   "0x0051cd90": {
    "name": "OnMessage",
-   "evidence_level": "chain_unified",
+   "evidence_level": "A",
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "a2"
-     },
-     {
-      "type": "unsigned int",
-      "name": "nVal"
-     },
-     {
-      "type": "int",
-      "name": "nVal2"
+      "type": "int *",
+      "name": "pResult"
      }
     ],
     "varargs": false,
@@ -129,7 +121,8 @@
    ],
    "override_of": "0x00445d10",
    "flags_evidence": "同名+同归一签名(int,unsignedint,int)+基槽0x00445d10(UIWnd)注解签名匹配 2026-11-17 机械推导",
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un"
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(OnMessage): int(int,int,unsigned int,int); 原注解2026-11-18 mangle硬真值定谳(HHIH): int(int,un | arity batch 2027-01-01: ret 0x4/1 arg; body writes result through a2 pointer; nVal/nVal2 unused",
+   "source": "[arity batch 2027-01-01] ret/call/body evidence; see sig_note"
   },
   "0x0051ce40": {
    "name": "Update",

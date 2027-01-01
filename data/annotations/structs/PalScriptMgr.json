@@ -1481,7 +1481,7 @@
    "sig_model": {
     "return": "void",
     "cc": "cdecl",
-"params": [
+    "params": [
      {
       "type": "unsigned int",
       "name": "nVal"
@@ -1582,7 +1582,7 @@
    "sig_model": {
     "return": "int",
     "cc": "cdecl",
-"params": [
+    "params": [
      {
       "type": "int",
       "name": "v3"
@@ -2127,24 +2127,21 @@
   },
   "0x0042e4d0": {
    "name": "CmdRoleMoveSmooth",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
     "params": [
      {
       "type": "int",
-      "name": "nVal"
-     },
-     {
-      "type": "unsigned __int8",
-      "name": "pData"
+      "name": "nRoleIdx"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(CmdRoleMoveSmooth): int(int,int,int); 原注解2026-11-18 mangle硬真值定谳(HHH): int(int,int"
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(CmdRoleMoveSmooth): int(int,int,int); 原注解2026-11-18 mangle硬真值定谳(HHH): int(int,int | arity batch 2027-01-01: ret 0x4/1 arg; body uses nVal as role index, pData unused",
+   "source": "[arity batch 2027-01-01] ret/call/body evidence; see sig_note"
   },
   "0x00429d80": {
    "name": "InitControlBlock",

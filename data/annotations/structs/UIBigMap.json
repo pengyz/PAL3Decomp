@@ -240,25 +240,21 @@
    "lvars": {
     "nVal": "gbVec3D"
    },
-   "source": "| [T131] Update 族命名约定确立（Update<Aspect>——T120 Render<Scope> 模式对应）+ 正名：0x00418260 调用簇=RoleSystem::AddVec3ToTarget + 子窗/矩形簇（变换更新）（调用簇/成员簇证据）⇒ 语义名 UpdateTransform（禁伪语义 ✓）",
-   "evidence_level": "unverified",
+   "source": "| [T131] Update 族命名约定确立（Update<Aspect>——T120 Render<Scope> 模式对应）+ 正名：0x00418260 调用簇=RoleSystem::AddVec3ToTarget + 子窗/矩形簇（变换更新）（调用簇/成员簇证据）⇒ 语义名 UpdateTransform（禁伪语义 ✓） | [arity batch 2027-01-01] ret/call/body evidence; see sig_note",
+   "evidence_level": "A",
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "deltatime"
-     },
-     {
       "type": "float *",
-      "name": "haveinput"
+      "name": "pTransform"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(UpdateTransform): int(int,int,float *); 原注解2026-11-18 mangle硬真值定谳(HHPAM): int(int,f"
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(UpdateTransform): int(int,int,float *); 原注解2026-11-18 mangle硬真值定谳(HHPAM): int(int,f | arity batch 2027-01-01: ret 0x4/1 arg; body uses only haveinput pointer (writes 16 floats), deltatime unused"
   },
   "0x00423a70": {
    "name": "LoadScene",

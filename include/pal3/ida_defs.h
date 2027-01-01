@@ -165,7 +165,7 @@ __forceinline POINT  _pal3_pair_to_point(unsigned int high, unsigned int low) {
 #define __OFSUB__(x, y) (((x) ^ ((x) - (y))) & ((x) ^ (y)))
 
 // IDA helper functions
-inline int abs32(int x) { return x < 0 ? -x : x; }
+inline int abs32(int x) { return abs(x); }
 inline void memset32(void *dst, unsigned long val, unsigned int count) {
     unsigned long *p = (unsigned long *)dst;
     while (count--) *p++ = val;

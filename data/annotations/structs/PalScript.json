@@ -5,7 +5,7 @@
    "offset": 0
   }
  ],
-  "base_size": 68,
+ "base_size": 68,
  "bases_note": "继承证据(slot指纹): 表含0x445e70/0x445d10/0x445b90三UIWnd值; G2审计恢复 | 链法定谳20261117: ctor 0x43A160 call UIWnd ctor(0x445AA0)+存己表0x56AC4C@+0(本机capstone) → [UIWnd]保",
  "binary_size": 2176,
  "known_members": {
@@ -1867,33 +1867,30 @@
    }
   },
   "0x00431c10": {
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "name": "FindSaveStateString",
    "sig_model": {
     "cc": "thiscall",
     "params": [
      {
-      "name": null,
-      "type": "char"
+      "type": "char *",
+      "name": "pszName"
      },
      {
-      "name": null,
-      "type": "char *"
+      "type": "char *",
+      "name": "pszDest"
      },
      {
-      "name": null,
-      "type": "char *"
-     },
-     {
-      "name": null,
-      "type": "int"
+      "type": "int",
+      "name": "nSize"
      }
     ],
     "pending": false,
     "return": "signed __int32",
     "varargs": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "ret 0xc (3 params) + callers 11x3 pushes: arg1 char* pszName ([esp+4], strcmpi), arg2 char* pszDest ([esp+8]), arg3 int nSize ([esp+0xc], strncpy nSize-1); old 4-param a4/a5 annotation retired",
+   "source": "[arity batch 2027-01-01] ret/call/body evidence; see sig_note | corrected 4->3 params: (char *pszName, char *pszDest, int nSize) per ret 0xc/stack offsets"
   },
   "0x00431d20": {
    "evidence_level": "unverified",
@@ -1980,7 +1977,10 @@
   "0x00434c00": {
    "evidence_level": "unverified",
    "name": "GetString",
-   "flags": ["noinline", "static"],
+   "flags": [
+    "noinline",
+    "static"
+   ],
    "name_note": "noinline + static: original Op_* callers (137 partial caller functions / 243 call sites) call 0x00434c00 directly without saving/reloading ecx around the call; VC6 inlines the 52B GetString body into 64B+ callers and, if treated as non-static thiscall, emits extra push edi/mov esi,ecx/mov ecx,esi. Body uses only globals g_ScriptSlotIdx/g_ScriptSlotData and never this; VC6 test static+noinline reproduces original caller shape (push esi; call; mov esi,eax; call). ev_0602.",
    "sig_model": {
     "cc": "cdecl",

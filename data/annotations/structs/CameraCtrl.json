@@ -386,7 +386,7 @@
   },
   "0x2bc": {
    "name": "m_nTodo_2BC",
-    "name_note": "地址后缀依据：本条键 0x2bc；旧名后缀 `_2BC` 是该偏移/VA 的十六进制低段，仅作地址消歧、无独立语义；保留原名。",
+   "name_note": "地址后缀依据：本条键 0x2bc；旧名后缀 `_2BC` 是该偏移/VA 的十六进制低段，仅作地址消歧、无独立语义；保留原名。",
    "type": "int",
    "source": "gap_fill:ida_decomp_access",
    "evidence_level": "unverified"
@@ -608,14 +608,14 @@
    "source": "binary:disp32_class_scoped",
    "name_note": "类内访问：0x48c5d8/0x48c748/0x48cb2b 对 WORD [reg+0x272] 比较/搬运（short）；0x41de8b 起 0x274 多处 dword 比较/读写（int）。",
    "evidence_level": "B"
+  },
+  "0x800": {
+   "name": "m_aCameraRuntimeState",
+   "type": "unsigned char[1288]",
+   "source": "A级 hole: 1288B unmodeled record; access hits within [reg+0x800, +1288); record-level state, field-level unproven",
+   "evidence_level": "B"
   }
- ,
-    "0x800": {
-      "name": "m_aCameraRuntimeState",
-      "type": "unsigned char[1288]",
-      "source": "A级 hole: 1288B unmodeled record; access hits within [reg+0x800, +1288); record-level state, field-level unproven",
-      "evidence_level": "B"
-    }},
+ },
  "binary_size": 4088,
  "methods": {
   "0x0041c1b0": {
@@ -1177,7 +1177,7 @@
   },
   "0x0048c520": {
    "name": "CalcStatPower",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
@@ -1185,12 +1185,17 @@
      {
       "type": "int",
       "name": "nVal"
+     },
+     {
+      "type": "int",
+      "name": "nRoleIdx"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(CalcStatPower):"
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(CalcStatPower): | arity batch 2027-01-01: ret 0x8/2 args; arg1 [esp+4] pointer-like (+8/+592), arg2 [esp+8] indexes 352-stride g_RoleSlotBuf | DEBT: arg1 nVal is pointer-like in body (mov eax,[esp+4]; mov ebx,[eax+8]; +0x250) and callers pass int-cast pointers; exact pointer type unresolved, kept int for caller compatibility; not claimed fully verified.",
+   "source": "[arity batch 2027-01-01] ret/call/body evidence; see sig_note | arg1 type int is pre-existing debt (pointer-like access +8/+592); added nRoleIdx evidence A"
   },
   "0x0048d040": {
    "name": "UpdateBlendWeight",

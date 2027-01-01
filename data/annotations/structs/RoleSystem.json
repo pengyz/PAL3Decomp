@@ -2558,24 +2558,21 @@
     },
     "0x00417c50": {
       "name": "UpdateMoveSubMode",
-      "evidence_level": "unverified",
+      "evidence_level": "A",
       "sig_model": {
         "return": "double",
         "cc": "thiscall",
         "params": [
           {
-            "type": "double",
-            "name": "result"
-          },
-          {
             "type": "float",
-            "name": "result_4"
+            "name": "fDeltaTime"
           }
         ],
         "varargs": false,
         "pending": false
       },
-      "sig_note": "2026-11-18 mangle硬真值全量定谳(UpdateMoveSubMode): int(double,double,float); 原注解无"
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(UpdateMoveSubMode): int(double,double,float); 原注解无 | arity batch 2027-01-01: ret 0x4/1 arg; body uses low dword of result as float multiplier; result_4 unused",
+      "source": "[arity batch 2027-01-01] ret/call/body evidence; see sig_note"
     },
     "0x0041a1a0": {
       "name": "ScanMoveDirections",
@@ -2930,32 +2927,29 @@
     },
     "0x00419a20": {
       "name": "GetActorState",
-      "evidence_level": "unverified",
+      "evidence_level": "A",
       "sig_model": {
         "return": "void",
         "cc": "thiscall",
         "params": [
           {
-            "type": "double",
-            "name": "thisa"
+            "type": "float",
+            "name": "fPosX"
+          },
+          {
+            "type": "float",
+            "name": "fPosZ"
           },
           {
             "type": "int",
             "name": "nVal"
-          },
-          {
-            "type": "int",
-            "name": "nVal2"
-          },
-          {
-            "type": "int",
-            "name": "nVal3"
           }
         ],
         "varargs": false,
         "pending": false
       },
-      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(GetActorState):"
+      "sig_note": "ret 0xc (3 dwords) + call site 0x40e340 pushes 3 args (float x, float z, 0x2): body uses LODWORD/HIDWORD(thisa) as two floats passed as (float*)&pfVal to Scene::SetRoleParam and StartLinearMove; double thisa was ABI-equivalent but wrong source type; now float fPosX,float fPosZ,int nVal",
+      "source": "[arity batch 2027-01-01] ret/call/body evidence; see sig_note | corrected double thisa -> float fPosX,fPosZ per body LODWORD/HIDWORD and caller pushes"
     },
     "0x00419b30": {
       "name": "UpdateFollowBehavior",

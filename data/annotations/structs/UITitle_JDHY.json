@@ -400,24 +400,21 @@
     },
     "0x004b2750": {
       "name": "SaveData",
-      "evidence_level": "unverified",
+      "evidence_level": "A",
       "sig_model": {
         "return": "FILE *",
         "cc": "thiscall",
         "params": [
           {
-            "type": "double",
-            "name": "Data"
-          },
-          {
             "type": "int",
-            "name": "nVal"
+            "name": "nSaveData"
           }
         ],
         "varargs": false,
         "pending": false
       },
-      "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 m"
+      "sig_note": "2026-11-18 return粘cc剥离(N8双调用约定检测器显形)。2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 m | arity batch 2027-01-01: ret 0x4/1 arg; body uses LODWORD(Data) as int slot index, nVal unused",
+      "source": "[arity batch 2027-01-01] ret/call/body evidence; see sig_note"
     },
     "0x004b2c70": {
       "name": "Render",

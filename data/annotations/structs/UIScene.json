@@ -8,7 +8,12 @@
  ],
  "binary_size": 344,
  "known_members": {
-  "0xdc": {"name": "m_nSceneStateValue", "type": "int", "source": "B类洞#507: 0x4220A6 mov eax,[ebx+0xdc]", "evidence_level": "B"},
+  "0xdc": {
+   "name": "m_nSceneStateValue",
+   "type": "int",
+   "source": "B类洞#507: 0x4220A6 mov eax,[ebx+0xdc]",
+   "evidence_level": "B"
+  },
   "0x44": {
    "evidence_level": "unverified",
    "name": "m_nViewW",
@@ -749,26 +754,48 @@
    }
   },
   "0x0043fae0": {
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "name": "GetChildAt",
    "sig_model": {
     "cc": "thiscall",
-    "params": [],
+    "params": [
+     {
+      "type": "char *",
+      "name": "pszPath"
+     },
+     {
+      "type": "char",
+      "name": "bTexture"
+     }
+    ],
     "pending": false,
     "return": "int",
     "varargs": false
-   }
+   },
+   "sig_note": "arity batch 2027-01-01: ret 0x8/2 args; arg1 [esp+4] resource path, arg2 [esp+8] flag selects texture vs font load",
+   "source": "[arity batch 2027-01-01] ret/call/body evidence; see sig_note"
   },
   "0x0043fbc0": {
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "name": "SetTextParam",
    "sig_model": {
     "cc": "thiscall",
-    "params": [],
+    "params": [
+     {
+      "type": "char *",
+      "name": "pszPath"
+     },
+     {
+      "type": "char",
+      "name": "bTexture"
+     }
+    ],
     "pending": false,
     "return": "void",
     "varargs": false
-   }
+   },
+   "sig_note": "arity batch 2027-01-01: ret 0x8/2 args; arg1 [esp+4] resource path, arg2 [esp+8] flag selects texture vs font load",
+   "source": "[arity batch 2027-01-01] ret/call/body evidence; see sig_note"
   },
   "0x0043fd90": {
    "evidence_level": "verified",

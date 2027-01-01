@@ -77,7 +77,7 @@
    }
   },
   "0x0043dcf0": {
-      "role": "scalar_deleting_dtor",
+   "role": "scalar_deleting_dtor",
    "evidence_level": "chain_unified",
    "flags": [
     "dtor",
@@ -513,7 +513,7 @@
    "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(GetGridOffset):"
   },
   "0x0043ebe0": {
-   "evidence_level": "chain_unified",
+   "evidence_level": "A",
    "name": "Update",
    "name_note": " | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | C9sig链统一20261117→BOOL __thiscall(CCBUI **deltatime): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census | param0真值化20261121: CCBUI**=基链编造类型复制(0x445c60基体从不解引用param0), 改int",
    "ordinal": 2,
@@ -521,15 +521,20 @@
     "cc": "thiscall",
     "params": [
      {
-      "name": null,
-      "type": "int"
+      "type": "int",
+      "name": "deltatime"
+     },
+     {
+      "type": "int",
+      "name": "haveinput"
      }
     ],
     "pending": false,
     "return": "BOOL",
     "varargs": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending,  | arity batch 2027-01-01: ret 0x8/2 args; body passes a2/v46 to UIWnd::Update(this,a2,v46)",
+   "source": "[arity batch 2027-01-01] ret/call/body evidence; see sig_note"
   },
   "0x0043f080": {
    "evidence_level": "unverified",
@@ -610,7 +615,7 @@
    "name": "GetItem",
    "sig_model": {
     "cc": "thiscall",
-"params": [
+    "params": [
      {
       "type": "int",
       "name": "v7"
@@ -827,7 +832,7 @@
    "name": "ResizeToContent",
    "sig_model": {
     "cc": "thiscall",
-"params": [
+    "params": [
      {
       "type": "int",
       "name": "v8"

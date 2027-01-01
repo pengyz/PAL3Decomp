@@ -41,7 +41,7 @@
  },
  "methods": {
   "0x0051b160": {
-      "role": "scalar_deleting_dtor",
+   "role": "scalar_deleting_dtor",
    "evidence_level": "unverified",
    "flags": [
     "dtor",
@@ -65,7 +65,7 @@
    }
   },
   "0x0051b180": {
-      "role": "complete_dtor",
+   "role": "complete_dtor",
    "evidence_level": "A",
    "source": "ev_0624: complete dtor source carrier; deleting ??_G 0x0051b160 (30B) calls this address; stale decomp size 79 matches function_identity.json",
    "flags": [
@@ -245,26 +245,22 @@
    "source": "pdb_ret"
   },
   "0x0051d1d0": {
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "name": "Create",
    "sig_model": {
     "cc": "thiscall",
     "params": [
      {
-      "name": "rc",
-      "type": "tagRECT *"
-     },
-     {
-      "name": "pFather",
-      "type": "UIWnd *"
+      "type": "tagRECT *",
+      "name": "rc"
      }
     ],
     "pending": false,
     "return": "bool",
     "varargs": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
-   "source": "pdb_ret | sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl)"
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending,  | arity batch 2027-01-01: ret 0x4/1 arg; body uses rc only, pFather unused",
+   "source": "pdb_ret | sig-normalized: double-cc/double-paren cleanup, applied form unchanged (apply [6] cleanup already stripped __cdecl) | [arity batch 2027-01-01] ret/call/body evidence; see sig_note"
   },
   "0x0051d290": {
    "evidence_level": "A",
@@ -274,7 +270,7 @@
    ],
    "sig_model": {
     "cc": "cdecl",
-"params": [
+    "params": [
      {
       "type": "void *",
       "name": "v6"

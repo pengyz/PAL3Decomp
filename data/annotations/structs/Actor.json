@@ -2462,12 +2462,12 @@
      {
       "type": "int",
       "name": "nVal2"
-     }
-    ,
+     },
      {
       "type": "int",
       "name": "nVal3"
-     }],
+     }
+    ],
     "varargs": false,
     "pending": false
    },
@@ -2498,21 +2498,25 @@
   },
   "0x005376e0": {
    "name": "LoadSaveData",
-   "source": "| 签名缺参批量 2026-10-06：ret 8/4=2 参 vs 签名 1——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）",
-   "evidence_level": "unverified",
+   "source": "| 签名缺参批量 2026-10-06：ret 8/4=2 参 vs 签名 1——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧） | [arity batch 2027-01-01] ret/call/body evidence; see sig_note",
+   "evidence_level": "A",
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
     "params": [
      {
+      "type": "int",
+      "name": "nSlotIndex"
+     },
+     {
       "type": "char *",
-      "name": "pszSlotIdx"
+      "name": "pOutBuf"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(LoadSaveData): int(int,char *); 原注解2026-11-18 mangle硬真值定谳(HPAD): int(char *"
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(LoadSaveData): int(int,char *); 原注解2026-11-18 mangle硬真值定谳(HPAD): int(char * | arity batch 2027-01-01: ret 0x8/2 args; arg1 [esp+4] used as int slot in sprintf(\"save\\\\pal%02d.arc\"), arg2 [esp+8] copied output buffer"
   },
   "0x00537770": {
    "name": "LoadActions",

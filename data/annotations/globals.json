@@ -23442,5 +23442,66 @@
   "category": "global_data",
   "source": "A: 0x437b70 and $0xdba118,%eax; ida_structs.json type int; used as NotifyEvent object arg",
   "name_note": "0x437b70 raw and $0xdba118,%eax; when nonzero passed as NotifyEvent object; IDA type int; object type unknown"
+ },
+ "0x00601528": {
+  "name": "PathName_0",
+  "type": "char *[]",
+  "category": "global_data",
+  "source": "L-EVID 2027-01-01: PE 0x601528..0x601554 为 11 项字符串指针表（wa040/wd001/wd002/wd003/wd006/Music\\PI23.mp3/Music\\PI01.mp3/Music\\PI24.mp3/ui\\GameMainUI\\Communal\\Bar_2.tga/SubGame\\Row\\ship_hp.tga/SubGame\\Row\\q17\\q17\\）；0x60154c（index 9）指向 0x5fc3ac \"SubGame\\Row\\ship_hp.tga\"，代码 0x53662c 读取 DWORD PTR ds:0x60154c。IDA 原类型 char[256] 是误判；真实为字符串指针表。生成端 char *PathName_0[]={0} 仅作占位定义（数据不参与 L1）。",
+  "name_note": "PE pointer-table evidence; IDA char[256] is wrong (first dword is pointer 0x583684->\"wa040\"); index 9 @0x60154c -> \"SubGame\\Row\\ship_hp.tga\"; use char *[] so decomp/GetChildAt sees pointer table."
+ },
+ "0x005dee60": {
+  "category": "data",
+  "name": "aUiCombatStateP_2",
+  "source": "L-EVID 2027-01-01: PE 字节直读 VA 0x005DEE60 = 'ui\\\\combat\\\\state\\\\ProgBar_MP.tga' (NUL 终止, 31B); IDA name aUiCombatStateP_2; referenced by generated code after UIScene::GetChildAt/SetTextParam signature fix; globals.json 原缺该条 → extern 无定义",
+  "type": "char[31]"
+ },
+ "0x005dee80": {
+  "category": "data",
+  "name": "aUiCombatStateP_1",
+  "source": "L-EVID 2027-01-01: PE 字节直读 VA 0x005DEE80 = 'ui\\\\combat\\\\state\\\\ProgBar_GP.tga' (NUL 终止, 31B); IDA name aUiCombatStateP_1; referenced by generated code after UIScene::GetChildAt/SetTextParam signature fix; globals.json 原缺该条 → extern 无定义",
+  "type": "char[31]"
+ },
+ "0x005deea0": {
+  "category": "data",
+  "name": "aUiCombatStateP_0",
+  "source": "L-EVID 2027-01-01: PE 字节直读 VA 0x005DEEA0 = 'ui\\\\combat\\\\state\\\\ProgBar_HP.tga' (NUL 终止, 31B); IDA name aUiCombatStateP_0; referenced by generated code after UIScene::GetChildAt/SetTextParam signature fix; globals.json 原缺该条 → extern 无定义",
+  "type": "char[31]"
+ },
+ "0x005deefc": {
+  "category": "data",
+  "name": "aUiCombatStateS_1",
+  "source": "L-EVID 2027-01-01: PE 字节直读 VA 0x005DEEFC = 'ui\\\\combat\\\\state\\\\sword.tga' (NUL 终止, 26B); IDA name aUiCombatStateS_1; referenced by generated code after UIScene::GetChildAt/SetTextParam signature fix; globals.json 原缺该条 → extern 无定义",
+  "type": "char[26]"
+ },
+ "0x005df494": {
+  "category": "data",
+  "name": "aUiCombatResult_3",
+  "source": "L-EVID 2027-01-01: PE 字节直读 VA 0x005DF494 = 'ui\\\\combat\\\\result\\\\face\\\\MP.tga' (NUL 终止, 29B); IDA name aUiCombatResult_3; referenced by generated code after UIScene::GetChildAt/SetTextParam signature fix; globals.json 原缺该条 → extern 无定义",
+  "type": "char[29]"
+ },
+ "0x005df4b4": {
+  "category": "data",
+  "name": "aUiCombatResult_2",
+  "source": "L-EVID 2027-01-01: PE 字节直读 VA 0x005DF4B4 = 'ui\\\\combat\\\\result\\\\face\\\\GP.tga' (NUL 终止, 29B); IDA name aUiCombatResult_2; referenced by generated code after UIScene::GetChildAt/SetTextParam signature fix; globals.json 原缺该条 → extern 无定义",
+  "type": "char[29]"
+ },
+ "0x005df4d4": {
+  "category": "data",
+  "name": "aUiCombatResult_1",
+  "source": "L-EVID 2027-01-01: PE 字节直读 VA 0x005DF4D4 = 'ui\\\\combat\\\\result\\\\face\\\\HP.tga' (NUL 终止, 29B); IDA name aUiCombatResult_1; referenced by generated code after UIScene::GetChildAt/SetTextParam signature fix; globals.json 原缺该条 → extern 无定义",
+  "type": "char[29]"
+ },
+ "0x005df5bc": {
+  "category": "data",
+  "name": "aUiCombatContro_31",
+  "source": "L-EVID 2027-01-01: PE 字节直读 VA 0x005DF5BC = 'ui\\\\combat\\\\control\\\\Protect\\\\Ball.tga' (NUL 终止, 35B); IDA name aUiCombatContro_31; referenced by generated code after UIScene::GetChildAt/SetTextParam signature fix; globals.json 原缺该条 → extern 无定义",
+  "type": "char[35]"
+ },
+ "0x005df5e0": {
+  "category": "data",
+  "name": "aUiCombatContro_30",
+  "source": "L-EVID 2027-01-01: PE 字节直读 VA 0x005DF5E0 = 'ui\\\\combat\\\\control\\\\Protect\\\\Progress.tga' (NUL 终止, 39B); IDA name aUiCombatContro_30; referenced by generated code after UIScene::GetChildAt/SetTextParam signature fix; globals.json 原缺该条 → extern 无定义",
+  "type": "char[39]"
  }
 }

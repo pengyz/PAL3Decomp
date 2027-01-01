@@ -322,21 +322,26 @@
    }
   },
   "0x00407b50": {
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "name": "UpdateAutoDelete",
    "sig_model": {
     "cc": "thiscall",
     "params": [
      {
-      "name": "deltatime",
-      "type": "unsigned int"
+      "type": "unsigned int",
+      "name": "deltatime"
+     },
+     {
+      "type": "char",
+      "name": "bAutoDelete"
      }
     ],
     "pending": false,
     "return": "char",
     "varargs": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(UpdateAutoDelete): int(char,unsigned int); 原注解2026-11-18 mangle硬真值定谳(DI): char(unsigne"
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(UpdateAutoDelete): int(char,unsigned int); 原注解2026-11-18 mangle硬真值定谳(DI): char(unsigne | arity batch 2027-01-01: ret 0x8/2 args; arg1 [esp+4] compared >0xFFFFFFFD and decremented; arg2 [esp+8] byte flag controls auto-delete branch",
+   "source": "[arity batch 2027-01-01] ret/call/body evidence; see sig_note"
   },
   "0x00452fd0": {
    "evidence_level": "unverified",

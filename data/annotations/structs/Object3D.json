@@ -440,21 +440,25 @@
   },
   "0x0047d9d0": {
    "name": "SetupCamera",
-   "source": "| 签名缺参批量 2026-10-06：ret 8/4=2 参 vs 签名 0——补 2 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）",
-   "evidence_level": "unverified",
+   "source": "| 签名缺参批量 2026-10-06：ret 8/4=2 参 vs 签名 0——补 2 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧） | [arity batch 2027-01-01] ret/call/body evidence; see sig_note",
+   "evidence_level": "A",
    "sig_model": {
     "return": "void *",
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nVal1"
+      "type": "gbRay *",
+      "name": "pOutRay"
+     },
+     {
+      "type": "LONG *",
+      "name": "pScreenPos"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetupCamera): int(void *,int); 原注解无"
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetupCamera): int(void *,int); 原注解无 | arity batch 2027-01-01: ret 0x8/2 args; caller pushes screen-point then output buffer (arg1 output qmemcpy 0x18, arg2 reads [arg2]/[arg2+4])"
   },
   "0x0047da60": {
    "name": "Update",
@@ -562,8 +566,8 @@
   "0x0047fd90": {
    "name": "LoadActorModel",
    "_misattrib_evidence": "max_offset=162708>class_size=152",
-   "source": "| 签名缺参批量 2026-10-06：ret 8/4=2 参 vs 签名 1——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）",
-   "evidence_level": "unverified",
+   "source": "| 签名缺参批量 2026-10-06：ret 8/4=2 参 vs 签名 1——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧） | [arity batch 2027-01-01] ret/call/body evidence; see sig_note",
+   "evidence_level": "A",
    "sig_model": {
     "return": "void *",
     "cc": "thiscall",
@@ -571,12 +575,16 @@
      {
       "type": "int",
       "name": "nParam"
+     },
+     {
+      "type": "int",
+      "name": "nLod"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(LoadActorModel): int(void *,int); 原注解无"
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(LoadActorModel): int(void *,int); 原注解无 | arity batch 2027-01-01: ret 0x8/2 args; arg1 [esp+4] switch 0..5, arg2 [esp+8] clamped 0..1 state"
   }
  }
 }
