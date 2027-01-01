@@ -12323,5 +12323,74 @@
       "verdict": "resolved",
       "note": "Main authoritative loop /tmp/main_dtor_noinline.log: apply 66.4/export 302.7/codegen 208.1/probe 167.6/codegen-post 5.3/match 100.6s; S2 250/250 errors 0 match EXIT=0 L1 1501 matched 4419/4707 link 0; baseline 1486→1501; review-dtor PASS after docs/evidence fixes; all 13 structs+audit+CHANGE_LOG verified."
     }
+  },
+  {
+    "id": "ev_0691",
+    "subject": "UI class-family vtable/ctor ownership re-adjudication",
+    "claim": "UI3DCtrl/UIFlexBar/UIButton/UIButtonEX/UIButtonEXA/UIProgressBar/UIScenePanel/UICaption/NameSys vtables/ctors/dtors/fields re-homed per binary/PDB; UICaption misattributed 0x56AFA4/0x56AFB0 removed; worktree loop S2 252/252 errors0 L1 1490 (unique L1 VA +1 0x44BE40, 12 duplicate alias rows removed); check PASS",
+    "evidence_refs": [
+      "data/annotations/structs/UIButton.json",
+      "data/annotations/structs/UIButtonEX.json",
+      "data/annotations/structs/UIButtonEXA.json",
+      "data/annotations/structs/UIProgressBar.json",
+      "data/annotations/structs/UI3DCtrl.json",
+      "data/annotations/structs/UIFlexBar.json",
+      "data/annotations/structs/UIScenePanel.json",
+      "data/annotations/structs/UICaption.json",
+      "data/annotations/structs/NameSys.json",
+      "docs/audit/2026-12-29-annotation-first-cleanup.md",
+      "data/annotations/CHANGE_LOG.md",
+      "data/annotations/decompile_plan/entity_decisions.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2027-01-02",
+    "resolved": {
+      "date": "2027-01-02",
+      "verdict": "resolved",
+      "note": "main UI class-family loop + rebaseline: S2 252/252 errors 0 L1 1490 matched 4416/4682 link 0; unique L1 VA +1, 12 duplicate ICF rows dedup; review-ui-family PASS (0b243af45)"
+    }
+  },
+  {
+    "id": "ev_0692",
+    "subject": "UIWnd-family Update float param0",
+    "claim": "UIWnd::Update 0x445c60 and 54 vtable slot2 overrides unified param0 int->float per body evidence: UI3DCtrl 0x439a20/UIProgressBar 0x440560 use *(float*)&a2, UIScenePanel 0x44db70 flds [esp+0x18], PalScript 0x42d3c0 float compare; UI family batch review C9 fix",
+    "evidence_refs": [
+      "data/annotations/structs/UIWnd.json",
+      "data/annotations/structs/UI3DCtrl.json",
+      "data/annotations/structs/UIProgressBar.json",
+      "data/annotations/structs/UIScenePanel.json",
+      "docs/audit/2026-12-29-annotation-first-cleanup.md"
+    ],
+    "authority": "A",
+    "status": "contradicted",
+    "created": "2027-01-02",
+    "resolved": {
+      "date": "2027-01-02",
+      "verdict": "contradicted",
+      "note": "reverted 2027-01-02: systemic Update float param0 caused L1 1490->1489 (9 lost incl 9 same-address new; UICaption::DestroyPanel loss restored separately); base/54 overrides remain int; UIScenePanel C9 resolved by int sig"
+    }
+  },
+  {
+    "id": "ev_0693",
+    "subject": "UI family review fixes / 0x4461F0 thunk",
+    "claim": "UI family review must-fix resolution: added UIButtonEX/EXA slot8 (0x43B060 CreateTextureWidget, 0x43B570 CreateLabelWidget), UIScenePanel vtable 0x56AFFC (7 slots), renamed UIScenePanel 0x44c910 Destroy->HideAll, 0x44dac0 PostRender->Render void, 0x44db70 StopAllSounds->Update BOOL(int,int); UICaption 0x4461F0 is UIButtonEXA dtor adjustor thunk (add ecx,0x60; jmp 0x43B4D0), retained as compiler-thunk carrier to preserve L1; 54 UIWnd-family Update overrides stay int after float experiment regressed 1490->1489; docs/notes metadata corrected",
+    "evidence_refs": [
+      "data/annotations/structs/UIButtonEX.json",
+      "data/annotations/structs/UIButtonEXA.json",
+      "data/annotations/structs/UIScenePanel.json",
+      "data/annotations/structs/UICaption.json",
+      "data/annotations/structs/UIWnd.json",
+      "docs/audit/2026-12-29-annotation-first-cleanup.md",
+      "data/annotations/CHANGE_LOG.md"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2027-01-02",
+    "resolved": {
+      "date": "2027-01-02",
+      "verdict": "resolved",
+      "note": "UI review must-fix all closed; review-ui-family final PASS; final tree worktree loop11 + main loop S2 252/252 errors0 L1 1490; 0x4461F0 carrier retained; ev_0692 contradicted"
+    }
   }
 ]
