@@ -12248,5 +12248,26 @@
       "verdict": "resolved",
       "note": "review-static-arity 复审 PASS；主库权威 full loop L1 1485（worktree 1486 的 CheckWidgetReady 差异来自 IDB local 状态 gbOBBox vs int actionId[19]，非 annotation）；主库增量确认 loop L1 1485 断言满足；audit §26/AGENTS/CHANGE_LOG 已记录"
     }
+  },
+  {
+    "id": "ev_0688",
+    "subject": "RoleSystem UIListBox base + vtable 0x570890 + dtor/Update/OnMessage",
+    "claim": "RoleSystem derives UIListBox (ctor 0x531d20 calls UIListBox ctor 0x43dcd0@0x531d3e, writes vtable 0x570890@0x531e27; complete dtor 0x531e70 writes vtable/calls 0x43dd10; deleting 0x531e50 calls 0x531e70). Raw vtable slots [0x445e70,0x524970,0x532710,0x43de40,0x445b90,0x531e50,0x5329a0]; 0x524970 shared ICF Render owner CCBRoleState (dossier), 0x532710 Update override 0x445c60, 0x5329a0 OnMessage override 0x445d10; remove bogus 0x44 m_pVTable, base_size 72. Worktree loop_rolesystem2 after IDB reset: S2 250/250 errors 0; match EXIT=1 ratchet 1487→1486 (lost stale IDB CheckWidgetReady artifact, 0 new), explicit rebaseline to 1486; vs main ddf730482 (1485): +1 scalar deleting dtor, 0 lost; matched 4419/4707 link 0; main loop pending.",
+    "evidence_refs": [
+      "data/annotations/structs/RoleSystem.json",
+      "data/status/bases_adjudications.json",
+      "data/status/ctor_evidence_registry.json",
+      "data/status/ctor_write_table_census_20261116.json",
+      "data/status/dossier_pending.json",
+      "loop_rolesystem2.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2027-01-01",
+    "resolved": {
+      "date": "2027-01-01",
+      "verdict": "resolved",
+      "note": "main authoritative loop L1 1486 (1485→1486, +1 RoleSystem scalar deleting dtor), S2 250/250 errors 0 matched 4419/4707 link 0; review-rolesystem PASS; docs/AGENTS updated"
+    }
   }
 ]
