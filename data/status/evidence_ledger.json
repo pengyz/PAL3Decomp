@@ -12269,5 +12269,59 @@
       "verdict": "resolved",
       "note": "main authoritative loop L1 1486 (1485→1486, +1 RoleSystem scalar deleting dtor), S2 250/250 errors 0 matched 4419/4707 link 0; review-rolesystem PASS; docs/AGENTS updated"
     }
+  },
+  {
+    "id": "ev_0689",
+    "subject": "noinline complete-dtor batch (13 classes)",
+    "claim": "13 complete-dtor annotation entries marked noinline; original deleting dtors call complete dtor (verified PE call targets); worktree full loop S2 250/250 errors 0 L1 1501 (+15 vs main 1486), 0 lost; 14 unique partial functions removed (12 deleting dtors + 2 complete dtors), extra +1 from duplicate accounting",
+    "evidence_refs": [
+      "data/annotations/structs/SceneMap.json",
+      "data/annotations/structs/AStarPathFinder.json",
+      "data/annotations/structs/CEffect.json",
+      "data/annotations/structs/UIWnd.json",
+      "data/annotations/structs/RoleAtt.json",
+      "data/annotations/structs/TextureLibBase.json",
+      "/tmp/pal3_wt_bool/loop_dtor_noinline.log",
+      "/tmp/pal3_wt_bool/data/status/s4_diff_detail.json"
+    ],
+    "authority": "A",
+    "status": "contradicted",
+    "created": "2027-01-01",
+    "resolved": {
+      "date": "2027-01-01",
+      "verdict": "contradicted",
+      "note": "Accounting claim corrected by ev_0690: SceneObjParam deleting row 0x533d80 changes partial→L1 while duplicate ??1 row at same VA remains partial; +15 = 14 unique partial VAs + that deleting row; missing refs added in ev_0690."
+    }
+  },
+  {
+    "id": "ev_0690",
+    "subject": "noinline complete-dtor batch (13 classes) corrected accounting",
+    "claim": "13 complete-dtor annotation entries marked noinline + flags_evidence; original deleting dtors call complete dtor (PE call targets verified); worktree full loop S2 250/250 errors 0 L1 1501 (+15 vs main 1486), 0 lost; L1 +15 = 12 unique deleting VAs + 2 complete dtors (AStarPathFinder 0x401050, CEffect 0x4c5d70) + SceneObjParam deleting row 0x533d80 (same-VA duplicate ??1 row stays partial); 14 unique partial VAs disappear. noinline also suppresses member-call inlining inside complete dtor; generated bodies byte-identical except pragmas; beneficial here (AStar/CEffect complete dtor L1; RoleAtt n_diff 50→4, UIWnd 68→20).",
+    "evidence_refs": [
+      "data/annotations/structs/AStarPathFinder.json",
+      "data/annotations/structs/CCBPanelSlot.json",
+      "data/annotations/structs/CEffect.json",
+      "data/annotations/structs/OpcodeEntryState.json",
+      "data/annotations/structs/PalScriptAnimTimer.json",
+      "data/annotations/structs/PalScriptBlendTimer.json",
+      "data/annotations/structs/RenderTarget3.json",
+      "data/annotations/structs/RoleAtt.json",
+      "data/annotations/structs/SceneMap.json",
+      "data/annotations/structs/SceneObjParam.json",
+      "data/annotations/structs/TextureLibBase.json",
+      "data/annotations/structs/UIWnd.json",
+      "data/annotations/structs/gbChain1DNode.json",
+      "docs/audit/2026-12-29-annotation-first-cleanup.md",
+      "data/annotations/CHANGE_LOG.md",
+      "/tmp/pal3_wt_bool/loop_dtor_noinline.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2027-01-01",
+    "resolved": {
+      "date": "2027-01-01",
+      "verdict": "resolved",
+      "note": "Main authoritative loop /tmp/main_dtor_noinline.log: apply 66.4/export 302.7/codegen 208.1/probe 167.6/codegen-post 5.3/match 100.6s; S2 250/250 errors 0 match EXIT=0 L1 1501 matched 4419/4707 link 0; baseline 1486→1501; review-dtor PASS after docs/evidence fixes; all 13 structs+audit+CHANGE_LOG verified."
+    }
   }
 ]
