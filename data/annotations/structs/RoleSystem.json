@@ -1,14 +1,6 @@
 {
   "name": "RoleSystem",
   "known_members": {
-    "0x44": {
-      "name": "m_pVtable",
-      "type": "char *",
-      "source": "A:decomp CCBRoleState::ProcessActions uses this->m_pSceneMgr->m_rect.left as RoleSystem* -- offset 0 is vtable ptr, not int | 零访问分型20261120: RoleSystem 子对象基座锚/写入通道候选(弱名访问-子对象判别定律)",
-      "note": "replaced void* with char* (IDB struct compat)",
-      "evidence_level": "unverified",
-      "access_spectrum": "zero_access"
-    },
     "0x48": {
       "name": "m_fStateX",
       "type": "float",
@@ -1825,8 +1817,8 @@
     }
   },
   "binary_size": 8704,
-  "base_size": 68,
-  "note": " | binary_size set to 8704 (stride from binary, was 8908) | C8伴生治理20261121: 非vtable绑定~X伴生删除(1条)——编译器自唯一virtual ~RoleSystem()再生(deleting/adjustor/ICF形态均再生); 槽绑定4+完整形0留",
+  "base_size": 72,
+  "note": " | binary_size set to 8704 (stride from binary, was 8908) | vtable 0x570890 + deleting/complete dtor pair 0x531e50/0x531e70; C8 dtor family present",
   "methods": {
     "0x0040be50": {
       "name": "Init",
@@ -2109,16 +2101,20 @@
       }
     },
     "0x00531d20": {
-      "name": "SetData",
-      "name_source": "IDA语义分析 2026-11-01 批16",
-      "name_note": "从 decomp 推断",
+      "name": "RoleSystem",
       "sig_model": {
         "return": "void",
         "cc": "thiscall",
         "params": [],
         "varargs": false,
         "pending": false
-      }
+      },
+      "flags": [
+        "ctor"
+      ],
+      "flags_evidence": "body calls UIListBox ctor 0x43dcd0, initializes members, writes vptr 0x570890 at 0x531e27",
+      "evidence_level": "A",
+      "source": "binary A: 0x531d20 calls UIListBox::UIListBox(0x43dcd0), constructs members, writes vtable 0x570890@0x531e27; vtable 0x570890 slots = [0x445e70,0x524970,0x532710,0x43de40,0x445b90,0x531e50,0x5329a0]."
     },
     "0x0042a010": {
       "name": "ProcessAction",
@@ -3914,9 +3910,9 @@
       }
     },
     "0x00532710": {
-      "name": "UpdateTimer",
+      "name": "Update",
       "ordinal": 2,
-      "evidence_level": "unverified",
+      "evidence_level": "A",
       "sig_model": {
         "return": "BOOL",
         "cc": "thiscall",
@@ -3933,7 +3929,12 @@
         "varargs": false,
         "pending": false
       },
-      "sig_note": "2026-11-18 mangle硬真值全量定谳(UpdateTimer): int(int,int,int); 原注解无"
+      "flags": [
+        "override"
+      ],
+      "override_of": "0x00445c60",
+      "flags_evidence": "vtable 0x570890 slot2=0x532710; UIListBox/UIWnd slot2=0x445c60 Update",
+      "source": "binary A: vtable 0x570890 slot2=0x532710; body updates timers and returns BOOL; matches UIWnd::Update(int,int) signature."
     },
     "0x00532960": {
       "name": "ScaleValue",
@@ -3962,11 +3963,11 @@
       "name_note": "[static裁决 20261123] 探针 static_thiscall_adjudicator_20261123 调用点ecx装载实锤=thiscall ABI真值, static标记删除(静态形调用点push实参无ecx=运行期ABI坏). cc=thiscall保留"
     },
     "0x005329a0": {
-      "name": "HandleMsgDLL",
+      "name": "OnMessage",
       "ordinal": 6,
-      "evidence_level": "chain_unified",
+      "evidence_level": "A",
       "sig_model": {
-        "return": "signed __int32",
+        "return": "int",
         "cc": "thiscall",
         "params": [
           {
@@ -3974,7 +3975,7 @@
             "name": null
           },
           {
-            "type": "int",
+            "type": "unsigned int",
             "name": null
           },
           {
@@ -3985,8 +3986,12 @@
         "varargs": false,
         "pending": false
       },
-      "name_note": " | C9sig链统一20261117→int __thiscall(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved): 家族投票获胜签名(真体票body证据加权) | P0修复20261117: 参数重建=本址decomp体(防族投票参数串污染) | 三源重建20261117: 参数=9a06bc4e8编译态+返回=族投票+个数=census",
-      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+      "flags": [
+        "override"
+      ],
+      "override_of": "0x00445d10",
+      "flags_evidence": "vtable 0x570890 slot6=0x5329a0; UIListBox/UIWnd slot6=0x445d10 OnMessage; body routes 1000 to HandleDllEntryRoleSystem else UIWnd::OnMessage",
+      "source": "binary A: vtable 0x570890 slot6=0x5329a0; if a2==1000 HandleDllEntryRoleSystem(1000,a3,a4) else UIWnd::OnMessage(this,a2,a3,a4); matches UIWnd::OnMessage(int,unsigned int,int)."
     },
     "0x00532c80": {
       "name": "AdjustHeight",
@@ -4268,15 +4273,91 @@
         "varargs": false,
         "pending": false
       }
+    },
+    "0x00531e50": {
+      "name": "~RoleSystem",
+      "evidence_level": "A",
+      "flags": [
+        "dtor",
+        "deleting"
+      ],
+      "flags_evidence": "vtable 0x570890 slot5=0x531e50; body calls complete dtor 0x531e70, tests flag (a2&1), operator delete 0x541d10, returns this; ret 4",
+      "sig_model": {
+        "return": "void *",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int",
+            "name": null
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      },
+      "sig_note": "A: deleting dtor ABI 1 stack param (binary ret 4); companion complete dtor 0x531e70.",
+      "source": "binary A: vtable 0x570890 slot5 deleting dtor; 0x531e50 calls complete dtor 0x531e70, tests flag, calls operator delete 0x541d10."
+    },
+    "0x00531e70": {
+      "name": "~RoleSystem",
+      "evidence_level": "A",
+      "flags": [
+        "dtor"
+      ],
+      "role": "complete_dtor",
+      "flags_evidence": "complete dtor 0x531e70 writes vptr 0x570890, destroys members, calls UIListBox complete dtor 0x43dd10; companion deleting 0x531e50",
+      "sig_model": {
+        "return": "void",
+        "cc": "thiscall",
+        "params": [],
+        "varargs": false,
+        "pending": false
+      },
+      "name_note": "complete dtor 0x531e70: vptr 0x570890; calls member dtors and UIListBox::~UIListBox (0x43dd10); deleting companion 0x531e50.",
+      "source": "binary A: vtable 0x570890 complete dtor; 0x531e70 writes 0x570890, destroys members, calls 0x43dd10; deleting companion 0x531e50."
     }
   },
-  "vtables": [],
+  "vtables": [
+    {
+      "addr": "0x00570890",
+      "base": "UIListBox",
+      "slots": [
+        {
+          "addr": "0x00445e70"
+        },
+        {
+          "addr": "0x00524970",
+          "name": "Render"
+        },
+        {
+          "addr": "0x00532710",
+          "name": "Update"
+        },
+        {
+          "addr": "0x0043de40",
+          "name": "HideAll"
+        },
+        {
+          "addr": "0x00445b90"
+        },
+        {
+          "addr": "0x00531e50",
+          "name": "~RoleSystem"
+        },
+        {
+          "addr": "0x005329a0",
+          "name": "OnMessage"
+        }
+      ],
+      "source": "raw .rdata 0x570890..0x5708a8 = [0x445e70,0x524970,0x532710,0x43de40,0x445b90,0x531e50,0x5329a0]; ctor 0x531d20 writes 0x570890@0x531e27; complete dtor 0x531e70 writes 0x570890; UIListBox ctor 0x43dcd0 called at ctor entry; UIListBox vtable 0x56ad20 shares slots0/3/4 addresses (0x445e70/0x43de40/0x445b90); slot6 is RoleSystem override 0x5329a0.",
+      "evidence_level": "binary_ctor_write"
+    }
+  ],
   "_change_log": [],
   "size_note": "Type/size under re-adjudication (round 6b/7): the global g_RoleSlotBuf @0xC043A0 shows a 5-slot x 1408B structure (raw decomp &::Buffer+1408*elem; slot-boundary instance starts at 2x/4x/5x1408). RoleSystem size 4868 does not tile 5 slots - either the global type is wrong or RoleSystem layout needs the slot-row model. Access-radius census: data/status/_buffer_zone_census.json",
   "size_evidence": "[IMPOSSIBLE 尺寸修正 2026-10-16] 4868 → 7600（A 级 new-ctor 三元组：new@0x52eda7 push $0x1db0(7600) → call 0x531D20（_todo_531D20=SEH ctor 候选 ✓ C2084 消歧件的 ctor 真值证））· req=7600 吻合 ✓ 原尺寸低估（IMPOSSIBLE 成因）",
   "bases": [
     {
-      "name": "UIWnd",
+      "name": "UIListBox",
       "offset": 0
     }
   ],

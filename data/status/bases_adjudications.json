@@ -325,5 +325,14 @@
   "ctor_evidence": "0x4c6240 CEffectSimple ctor calls 0x4c5d00 CEffect ctor; writes vptr 0x56f844 at this+0 and sets [this+8]=1; CEffectSimple size245800, CEffect size245800, same fields layout (base at offset0).",
   "dtor_evidence": "0x4c6280 complete dtor tail-jumps 0x4c5d70 CEffect complete dtor; 0x4c6260 deleting dtor calls 0x4c6280; vtable 0x56f844 slots1-7 same as CEffect 0x56f824.",
   "verdict_by": "binary: raw 0x4c6240/0x4c6280 + PDB CEffectSimple : CEffect; ev_0622"
+ },
+ "RoleSystem": {
+  "bases": [
+   "UIListBox"
+  ],
+  "date": "2027-01-01",
+  "ctor_evidence": "0x531D20 call 0x43DCD0(UIListBox ctor)@0x531D3E + 存表0x570890@0x531E27",
+  "dtor_evidence": "0x531E70 complete dtor→0x43DD10(UIListBox complete dtor); 0x531E50 deleting→0x531E70",
+  "verdict_by": "本机capstone+decomp验证; ev_0688"
  }
 }
