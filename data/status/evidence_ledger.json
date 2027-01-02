@@ -12592,5 +12592,76 @@
       "verdict": "resolved",
       "note": "review-rendertarget2-layout binary analysis 2027-01-03; Batch B cfcadc225 not merged; worktree reset to main f806d8c54"
     }
+  },
+  {
+    "id": "ev_0702",
+    "subject": "Batch C (amended) worktree loop",
+    "claim": "Batch C annotation-only (15 functions): FILE* signature fixes (NPC 0x40f6f0 ReadBufferData, 0x40f950 SaveToStream, 0x40f9e0 LoadFromStream; Actor 0x537770 LoadActions only FILE->FILE*, second param kept int *pnVal per binary arg2 load/deref [arg2+0xa0/+0xa4/+0xb8] and caller 0x537bab lea; UIBigMap 0x539810 SetElementVisible thiscall(UIBigMap*, FILE* Stream) single stack arg ret 4); 6 free thiscall+explicit this (CalcWeightedOffset 0x442000, SyncState 0x442100, SafeDeletePtr 0x44bd80, CEffectSystem_DestroyEffect 0x4c6370, CCBStageScene_Update 0x511690, ZeroInitPair 0x530270); method moves (CCBParabolaWindow::FindMessageTarget 0x51b9a0, CCBRoleState::CheckBossCommand 0x4f2750, UITextArea complete dtor 0x445010 dtor+noinline); UICaption 0x450670 dedup. Deferred: GetActorMgr 0x429ca0 remains cdecl/0 params, thunk 0x429da0 NOT annotated (first-loop C2660 GetActorMgr() because thunk lacks IDB signature; C2440 local thiscall fnptr vs fastcall cast); UIQuadManager::SetCurrentIndex 0x541590 reverted to cdecl (C2110 pointer add in PAL3_LoadUICursor 0x5414a0). Worktree loop: S2 252/252, errors 0, match EXIT=0, L1 1503 (main 1501, +2, 0 lost), matched 4410/4681, link 0; apply 78.1/export 323.6/codegen 213.6/probe 460.5/codegen-post 5.9/match 114.0 s (review-fix rerun loop_batchc_fix3); check PASS. 6 free thiscall targets leave partial but are unmatched (cdecl->fastcall symbol mangling change) so L1 +2 all from callers DestroyAllEffect 0x4c6410 and ResetAllSlots 0x4e0690; matched population 4416/4682->4410/4681 (-6).",
+    "evidence_refs": [
+      "data/annotations/functions.json",
+      "data/annotations/structs/NPC.json",
+      "data/annotations/structs/Actor.json",
+      "data/annotations/structs/UIBigMap.json",
+      "data/annotations/structs/CCBParabolaWindow.json",
+      "data/annotations/structs/CCBRoleState.json",
+      "data/annotations/structs/UITextArea.json",
+      "/tmp/pal3_wt_l1_b1/loop_batchc_fix3.log",
+      "/tmp/pal3_wt_l1_b1/check_batchc_fix3.log",
+      "/tmp/pal3_wt_l1_b1/loop_batchc_fix2.log",
+      "/tmp/pal3_wt_l1_b1/check_batchc_fix2.log",
+      "docs/audit/2026-12-29-annotation-first-cleanup.md §34"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2027-01-03",
+    "resolved": {
+      "date": "2027-01-03",
+      "verdict": "resolved",
+      "note": "worktree full loop green; main authoritative merge pending"
+    }
+  },
+  {
+    "id": "ev_0703",
+    "subject": "Batch C review must-fix resolution (second param, GetActorMgr deferral, evidence)",
+    "claim": "Actor::LoadActions 0x537770 second param restored to int *pnVal: binary 0x53777e loads arg2, body derefs [arg2+0xa0]/[arg2+0xa4]/[arg2+0xb8], caller 0x537bab lea ecx,[esp+0x20c]; only FILE->FILE* changed. GetActorMgr 0x429ca0 deferred (cdecl/0 params) and thunk 0x429da0 NOT annotated in commit; future restoration needs thunk signature annotation or codegen target-signature inheritance plus local fnptr cast type fix. UIQuadManager::SetCurrentIndex 0x541590 deferred (reverted to cdecl gbUIObject_SetCurrentIndex) pending codegen pointer-arithmetic legalization (C2110 in PAL3_LoadUICursor 0x5414a0). UIBigMap 0x539810 single stack arg FILE* Stream ret 4. Evidence notes: CEffectSystem offsets +0x33C/+0x340; CCBStageScene_Update unique caller 0x4e0690 (call 0x4e06ad); SafeDeletePtr callback/no direct call; CalcWeightedOffset ECX=object this (callers 0x441240/0x441730/0x442060; owner unresolved); UITextArea 9 callers/noinline; evidence_level unverified is ownership-level, signature A-level in sig_note.",
+    "evidence_refs": [
+      "data/annotations/structs/Actor.json",
+      "data/annotations/structs/UIBigMap.json",
+      "data/annotations/structs/UITextArea.json",
+      "data/annotations/functions.json",
+      "data/annotations/CHANGE_LOG.md",
+      "/tmp/pal3_wt_l1_b1/loop_batchc_fix3.log",
+      "/tmp/pal3_wt_l1_b1/check_batchc_fix3.log",
+      "/tmp/pal3_wt_l1_b1/loop_batchc_fix2.log",
+      "/tmp/pal3_wt_l1_b1/check_batchc_fix2.log",
+      "docs/audit/2026-12-29-annotation-first-cleanup.md §34"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2027-01-03",
+    "resolved": {
+      "date": "2027-01-03",
+      "verdict": "resolved",
+      "note": "review must-fix closed/deferred; worktree loop green; main merge/review pending"
+    }
+  },
+  {
+    "id": "ev_0704",
+    "subject": "Batch C main authoritative loop",
+    "claim": "Batch C merged to main as 8dd855d8b; main authoritative loop (Python 3.10): apply 67.1/export 307.0/codegen 207.1/probe 169.8/codegen-post 5.3/match 101.3s; S2 252/252, errors 0, match EXIT=0, L1 1503 (+2 vs baseline 1501, 0 lost), matched 4410/4681, link buckets 0; audit §34; L1 gains CEffectSystem::DestroyAllEffect 0x4c6410 and CCBUICtrl::ResetAllSlots 0x4e0690; 6 free thiscall targets unmatched due symbol mangling (-6 matched, documented trade-off).",
+    "evidence_refs": [
+      "/tmp/main_loop_batchC.log",
+      "docs/audit/2026-12-29-annotation-first-cleanup.md §34",
+      "data/annotations/CHANGE_LOG.md",
+      "commit 8dd855d8b"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2027-01-03",
+    "resolved": {
+      "date": "2027-01-03",
+      "verdict": "resolved",
+      "note": "main loop assertions satisfied; L1 1501→1503"
+    }
   }
 ]
