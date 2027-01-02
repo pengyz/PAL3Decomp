@@ -12556,5 +12556,24 @@
       "verdict": "resolved",
       "note": "review-batch3 PASS; main authoritative loop assertions satisfied"
     }
+  },
+  {
+    "id": "ev_0700",
+    "subject": "Batch A sig_model arity/cc",
+    "claim": "Batch A 12 sig_model arity/cc fixes; worktree cd531bece review PASS; main fbeee2c70 authoritative loop S2 252/252 errors 0 L1 1501 matched 4416/4682 link 0; PassCmdToThread 0x515200 reverted (CXX_GATE/C8 conflict); no L1 gain/loss",
+    "evidence_refs": [
+      "data/annotations/structs/RoleSystem.json",
+      "data/annotations/structs/TextureLib.json",
+      "/tmp/main_loop_batchA2.log",
+      "loop_arity2b.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2027-01-03",
+    "resolved": {
+      "date": "2027-01-03",
+      "verdict": "resolved",
+      "note": "worktree loop_arity2b.log + review-batch-arity2 PASS; main loop /tmp/main_loop_batchA2.log 01:22-01:36; commit fbeee2c70; AGENTS baseline 1501"
+    }
   }
 ]
