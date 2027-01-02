@@ -527,6 +527,27 @@
     }
   },
   "methods": {
+    "0x004f2750": {
+      "name": "CheckBossCommand",
+      "evidence_level": "A",
+      "source": "A: 0x004F2750 原版 thiscall（ECX=CCBRoleState，2 栈参 ret 8），调用点 0x4F1A30 `push esi; push ebx; mov ecx,edi; call 0x4F2750`；体：arg0[1]==6230 且 IsRoleInForce(roleIdx)==0 时 AddCommand(roleIdx,-99999999,1,-1) 返回 0，否则 CheckRoleNimbus/IsBoss/CalcCombatDamage。自 functions.json CCBRoleState_CheckBoss 迁移；与既有 CheckBoss 0x4F2690 区别：后者无条件执行 nimbus/boss/damage。",
+      "sig_model": {
+        "return": "int",
+        "cc": "thiscall",
+        "params": [
+          {
+            "type": "int *",
+            "name": "arg0"
+          },
+          {
+            "type": "int",
+            "name": "roleIdx"
+          }
+        ],
+        "varargs": false,
+        "pending": false
+      }
+    },
     "0x00456c20": {
       "name": "InitSlotButtons",
       "evidence_level": "A",

@@ -512,18 +512,14 @@
     "cc": "thiscall",
     "params": [
      {
-      "type": "FILE",
-      "name": "Buffer"
-     },
-     {
-      "type": "FILE",
+      "type": "FILE *",
       "name": "Stream"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending,  | [Batch C 2027-01-02] A: binary ret 4 => exactly one stack arg; body reads 0x84 bytes into this and fread loops via the sole FILE* arg (decomp mis-displayed the FILE* as by-value FILE Buffer._ptr). Correct: thiscall(UIBigMap*, FILE* Stream). evidence_level 保持 unverified 系 ownership/attribution 层未重裁；本条签名证据为 A 级（IDA FILE* + binary ret）。"
   },
   "0x00492e10": {
    "name": "SetEntryVisible",

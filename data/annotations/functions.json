@@ -417,14 +417,20 @@
  "0x00442000": {
   "name": "CalcWeightedOffset",
   "source": " | 非语义名再创作 2026-10-17（verifier·功能驱动·A 级 decompile 语义）：原名 sub_442000（地址后缀伪语义禁族）⇒ 再创作命名（功能驱动）：加权插值算式：`(v[42]-v[41])` 分母 + `v[85]+v[79]+v[43]*(v[81]-2*v[85]-v[87]/2-v[79])/span` 加权位移计算（0x442000 decompile） | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
-  "source_note": "[非语义 5 条补面 2026-10-17·五面满卡] CalcWeightedOffset 保留（补面完成）：①调用者 4 站（UIBigMap::SetScrollRange/UIMap::ProcessHitTest **滚动/命中测试族** ✓）②本体=计算形 ✓ ③成员=无 this ④类归属=自由工具 ✓ ⑤交互=坐标计算路径 ✓ **5/5 满卡**——体语义单面 → **机械补面**（调用者 xref 具名族 + 调用约定 + 交互路径）",
+  "source_note": "[非语义 5 条补面 2026-10-17·五面满卡] CalcWeightedOffset 保留（补面完成）：①调用者 4 站（UIBigMap::SetScrollRange/UIMap::ProcessHitTest **滚动/命中测试族** ✓）②本体=计算形 ✓ ③成员=无 this ④类归属=自由工具 ✓ ⑤交互=坐标计算路径 ✓ **5/5 满卡**——体语义单面 → **机械补面**（调用者 xref 具名族 + 调用约定 + 交互路径） | [Batch C 2027-01-02] 修正：原版 ECX=对象 this（callers 0x441240/0x441730/0x442060；体访问 +0x9c/+0xa4/+0xa8/+0x13c/+0x154/+0x15c），非无 this 自由工具；类归属仍未定，以自由 thiscall + 显式 this 参数表示。",
   "sig_model": {
    "return": "int",
-   "cc": "cdecl",
-   "params": [],
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "void *",
+     "name": "this"
+    }
+   ],
    "varargs": false,
    "pending": false
-  }
+  },
+  "sig_note": "用 ECX 作 this（调用者 UIBigMap::SetScrollRange 0x441240、UIMap::Update 0x441730、UIScene::SetFirstShow 0x442060，均 `mov ecx,esi; call`）；体访问 [ecx+0x9c/+0xa4/+0xa8/+0x13c/+0x154/+0x15c + index] 读地图/场景布局。改 thiscall + 显式 this 参数（自由 thiscall 先例 ZeroInitSelf68 0x445EA0）；类归属未定，保持自由函数表示。"
  },
  "0x00442100": {
   "name": "SyncState",
@@ -432,12 +438,18 @@
   "name_note": "状态同步（v[4,5]→v[76,77]）",
   "sig_model": {
    "return": "int",
-   "cc": "cdecl",
-   "params": [],
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "void *",
+     "name": "this"
+    }
+   ],
    "varargs": false,
    "pending": false
   },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
+  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
+  "sig_note": "用 ECX 作 this（caller 0x4412C0+72 `mov ecx,esi; call`；体访问 [ecx+0x130..0x154 / +0x10..0x1c]）。改 thiscall + 显式 this 参数（自由 thiscall 先例 ZeroInitSelf68 0x445EA0）。"
  },
  "0x00445ea0": {
   "name": "ZeroInitSelf68",
@@ -588,11 +600,17 @@
   "evidence_level": "B",
   "sig_model": {
    "return": "void *",
-   "cc": "cdecl",
-   "params": [],
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "void *",
+     "name": "this"
+    }
+   ],
    "varargs": false,
    "pending": false
-  }
+  },
+  "sig_note": "原版第1参在 ECX（`mov eax,ecx; mov [eax+4],0; mov [eax],0; ret`，caller 0x52EDF0 `mov ecx,eax; call`）；旧 cdecl 0 参致生成未初始化 v0。改 thiscall + 显式 this 参数（自由 thiscall 先例 ZeroInitSelf68 0x445EA0，ev_0453），保留 evidence_level B（仅名称证据为 decomp，cc 证据为 opcode A 级）。"
  },
  "0x00541210": {
   "name": "gbFont_RenderString",
@@ -630,30 +648,8 @@
   },
   "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
  },
- "0x00445010": {
-  "name": "UITextArea_Destroy",
-  "sig_model": {
-   "return": "void",
-   "cc": "cdecl",
-   "params": [],
-   "varargs": false,
-   "pending": false
-  },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
- },
  "0x0044a7f0": {
   "name": "UIWnd_RenderText",
-  "sig_model": {
-   "return": "void",
-   "cc": "cdecl",
-   "params": [],
-   "varargs": false,
-   "pending": false
-  },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
- },
- "0x00450670": {
-  "name": "UICaption_Destroy",
   "sig_model": {
    "return": "void",
    "cc": "cdecl",
@@ -667,12 +663,18 @@
   "name": "CEffectSystem_DestroyEffect",
   "sig_model": {
    "return": "CEffectSystem *",
-   "cc": "cdecl",
-   "params": [],
+   "cc": "thiscall",
+   "params": [
+    {
+     "type": "void *",
+     "name": "this"
+    }
+   ],
    "varargs": false,
    "pending": false
   },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
+  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
+  "sig_note": "原版 ECX=对象（调用者 CEffectSystem::DestroyAllEffect 0x4c6410；`mov ecx, offset dword_DE93B0; call`；体写 +0xC/+0x30..+0x38/+0x40..+0x54/+0x33C/+0x340，返回 v0）；CEffectSystem 注解 size 360 与 +0x33C/+0x340 访问矛盾，不改类归属，按自由 thiscall + 显式 this 参数修调用约定；函数名/返回型为既有债务。"
  },
  "0x004cc4c0": {
   "name": "CEffCylinder_Update",
@@ -683,26 +685,6 @@
     {
      "type": "int",
      "name": "nVal"
-    }
-   ],
-   "varargs": false,
-   "pending": false
-  },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
- },
- "0x004f2750": {
-  "name": "CCBRoleState_CheckBoss",
-  "sig_model": {
-   "return": "int",
-   "cc": "cdecl",
-   "params": [
-    {
-     "type": "int *arg0",
-     "name": null
-    },
-    {
-     "type": "int",
-     "name": "roleIdx"
     }
    ],
    "varargs": false,
@@ -725,32 +707,18 @@
   "name": "CCBStageScene_Update",
   "sig_model": {
    "return": "char",
-   "cc": "cdecl",
-   "params": [],
-   "varargs": false,
-   "pending": false
-  },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
- },
- "0x0051b9a0": {
-  "name": "CCBParabolaWindow_Update",
-  "sig_model": {
-   "return": "int",
-   "cc": "cdecl",
+   "cc": "thiscall",
    "params": [
     {
-     "type": "int",
-     "name": "deltatime"
-    },
-    {
-     "type": "int",
-     "name": "haveinput"
+     "type": "void *",
+     "name": "this"
     }
    ],
    "varargs": false,
    "pending": false
   },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
+  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
+  "sig_note": "原版 ECX=嵌套对象（唯一调用者 CCBUICtrl::ResetAllSlots 0x4e0690，call 0x4e06ad `mov eax,[esi]; mov ecx,[eax+14h]; mov ecx,[ecx+14h]; call`；体读 g_dwGameFlags&2、写 INI、读 [ecx+0x19B8]）；CCBStageScene 已有 Update 0x50FE50，不改类归属，按自由 thiscall + 显式 this 参数修。"
  },
  "0x0051dd80": {
   "name": "CCBProtectWindow_Destroy",
@@ -1715,17 +1683,18 @@
   "name": "SafeDeletePtr",
   "sig_model": {
    "return": "void",
-   "cc": "cdecl",
+   "cc": "thiscall",
    "params": [
     {
-     "type": "void **pptr",
-     "name": null
+     "type": "void *",
+     "name": "this"
     }
    ],
    "varargs": false,
    "pending": false
   },
-  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建"
+  "source": " | [sig_model 回填 20261123] signature 退役收尾, parse_signature 解析旧 signature 补建",
+  "sig_note": "原版第1参在 ECX（`sub_44BD80(void *)` IDA `__thiscall`；体 `mov esi,ecx; mov eax,[esi]; test; operator delete; [esi]=0; ret`）；无直接 call 调用者，IDB 列为 `void (__thiscall *)(void *)` 回调（listing 多处 `push offset sub_44BD80`，如 0x44BA60 域）。旧 sig_model cdecl 单栈参误当参数。改 thiscall + 显式 this 参数。"
  },
  "0x00456fc0": {
   "name": "ReadRegistryString",

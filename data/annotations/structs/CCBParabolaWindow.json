@@ -28,6 +28,28 @@
   }
  },
  "methods": {
+  "0x0051b9a0": {
+   "name": "FindMessageTarget",
+   "evidence_level": "A",
+   "source": "A: 0x0051B9A0 原版 `push ebx; push ebp; mov ebp,[esp+0x10]; mov ebx,ecx; push esi; push edi; xor esi,esi; lea edi,[ebx+0x60]; ...; mov ecx,ebx; call 0x51B950; ...; ret 8`（thiscall，ECX=this，2 int 栈参）；调用点 CCBRoleState::EndRoundTasks 0x4DDC90 `mov ecx,[edx+0x470]; push y; push x; call 0x51B9A0`。遍历 this+0x60 处 5 个 UIWnd* 子窗口（this[1].m_id），跳过 [child+0x38]!=1 的项，调 CCBParabolaWindow::OnMessage(this, idx, deltatime, haveinput)，命中返回 idx(0..4)，否则 -1。自 functions.json CCBParabolaWindow_Update 迁移。",
+   "name_note": "遍历 5 个 UIWnd* 子窗口（this+0x60，base UIFrameWnd 之后 m_id 数组）找首个可见且 OnMessage 命中的索引，返回 0..4/-1",
+   "sig_model": {
+    "return": "int",
+    "cc": "thiscall",
+    "params": [
+     {
+      "type": "int",
+      "name": "deltatime"
+     },
+     {
+      "type": "int",
+      "name": "haveinput"
+     }
+    ],
+    "varargs": false,
+    "pending": false
+   }
+  },
   "0x00440be0": {
    "evidence_level": "unverified",
    "name": "LoadResourceEx",

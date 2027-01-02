@@ -259,14 +259,14 @@
     "cc": "thiscall",
     "params": [
      {
-      "type": "FILE",
+      "type": "FILE *",
       "name": "Stream"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending,  | [Batch C 2027-01-02] A: IDA listing `; int __stdcall sub_40F9E0(FILE *Stream)`；0x40F950 SaveToStream 调 0x40F9E0，0x40F230 LoadGameState 调 0x40F9E0（FILE* 局部）；params FILE→FILE *。 evidence_level 保持 unverified 系 ownership/attribution 层未重裁；本条签名证据为 A 级（IDA FILE* + binary ret）。"
   },
   "0x00410580": {
    "name": "SetSceneFlag",
@@ -381,14 +381,14 @@
     "cc": "thiscall",
     "params": [
      {
-      "type": "FILE",
+      "type": "FILE *",
       "name": "Stream"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending,  | [Batch C 2027-01-02] A: IDA listing `; int __stdcall sub_40F6F0(FILE *Stream)`；原版 `ret 4` vs 当前 comp `ret 32`（FILE 结构体按值传参）；调用点 `push esi; mov ecx, offset dword_C05F20; call sub_40F6F0` 单 dword 栈参。params FILE→FILE *。同款先例 0x421F20 GetFontColor（FILE→FILE *，现 L1）。 evidence_level 保持 unverified 系 ownership/attribution 层未重裁；本条签名证据为 A 级（IDA FILE* + binary ret）。"
   },
   "0x0040f760": {
    "name": "LoadBufferFromStream",
@@ -415,14 +415,14 @@
     "cc": "thiscall",
     "params": [
      {
-      "type": "FILE",
+      "type": "FILE *",
       "name": "Stream"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending,  | [Batch C 2027-01-02] A: IDA listing `; int __stdcall sub_40F950(FILE *Stream)`；原版 `ret 4` vs 当前 comp `ret 32`（FILE 结构体按值传参）；0x40F0C0 SaveGameState 调 0x40F950（FILE* 局部）；params FILE→FILE *。 evidence_level 保持 unverified 系 ownership/attribution 层未重裁；本条签名证据为 A 级（IDA FILE* + binary ret）。"
   },
   "0x00479100": {
    "name": "GetPropertyByIndex",

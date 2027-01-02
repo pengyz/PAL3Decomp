@@ -2526,7 +2526,7 @@
     "cc": "thiscall",
     "params": [
      {
-      "type": "FILE",
+      "type": "FILE *",
       "name": "Stream"
      },
      {
@@ -2538,7 +2538,8 @@
     "pending": false
    },
    "owner": "Actor",
-   "source": " | [owner 声明 20261123] N20b 同族迁移完成判据①——functions.json 自由条目不被 structs 合并覆盖(合并条件 owner==sname) ⇒ this 注入跳过 ⇒ 运行期 thiscall 语义丢失风险(SetCurrentAction 同款)"
+   "source": " | [owner 声明 20261123] N20b 同族迁移完成判据①——functions.json 自由条目不被 structs 合并覆盖(合并条件 owner==sname) ⇒ this 注入跳过 ⇒ 运行期 thiscall 语义丢失风险(SetCurrentAction 同款)",
+   "sig_note": " | [Batch C 2027-01-02] A: IDA listing `; int __stdcall sub_537770(FILE *Stream, int)`（第二参 int 为 IDA 不精确）；binary 0x53777e 载入 arg2，体解引用 [arg2+0xa0]/[arg2+0xa4]/[arg2+0xb8]（decomp fseek(Stream, *(...)(pnVal+...))），call site 0x537bab `lea ecx,[esp+0x20c]` 传指针 ⇒ 第二参保持 `int *pnVal`；本批仅 params FILE→FILE *。evidence_level 保持 unverified 系 ownership/attribution 层未重裁；本条签名证据为 A 级（binary FILE* + ret）。"
   },
   "0x00537a30": {
    "name": "ClearAllocBuffers",

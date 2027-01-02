@@ -95,6 +95,23 @@
   }
  },
  "methods": {
+  "0x00445010": {
+   "name": "~UITextArea",
+   "evidence_level": "A",
+   "flags": [
+    "dtor",
+    "noinline"
+   ],
+   "flags_evidence": "A: 0x00445010 是 0x00444FF0 deleting dtor 调用的 complete dtor 体（`mov esi,ecx; call 0x445010`）；体 ReleaseAllTextures(this+0x68) + color 引用释放 + 清零 + 尾调 UIWnd::~UIWnd(this)。9 个 call 站点：0x444ff3（~UITextArea deleting dtor，L1）、0x450afe（RoleCameraCtrl::~RoleCameraCtrl）、0x450f42（RoleAtt::~RoleAtt）、0x45193b（UIListBox::DestroyContent）、0x452891（UIAnimateCtrlEX::~UIAnimateCtrlEX）、0x47de08（UITitle_YXXX::~UITitle_YXXX）、0x4a148a（UIRoleDialog::~UIRoleDialog）、0x525625（SkillUI::~SkillUI）、0x5297d4（UIRoleSelectDialog::~UIRoleSelectDialog）；后 8 者当前均 partial。noinline 防 /Ob2 内联破坏 L1 的 deleting dtor 0x444FF0，同时抑制向这 8 个 callers 的内联（同 §28/§30 ev_0690 机制）。",
+   "source": "A: 0x00445010 原版 thiscall 0 栈参（9 个 call 站点见 flags_evidence；体读 ECX 作 this）。自 functions.json UITextArea_Destroy 迁移为 complete dtor（与 deleting dtor 0x444FF0 同名 ~UITextArea，C8 dtor 对豁免）。",
+   "sig_model": {
+    "return": "void",
+    "cc": "thiscall",
+    "params": [],
+    "varargs": false,
+    "pending": false
+   }
+  },
   "0x00445920": {
    "name": "HideAll",
    "ordinal": 3,
