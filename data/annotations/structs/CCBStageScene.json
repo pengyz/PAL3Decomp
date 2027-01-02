@@ -786,9 +786,10 @@
     "pending": false
    },
    "flags": [
-    "dtor"
+    "dtor",
+    "noinline"
    ],
-   "flags_evidence": "IDA名字形态=~CCBStageScene(??1/??_G析构族); decomp文件=CCBStageScene_~CCBStageScenevoid_005100d0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
+   "flags_evidence": "IDA名字形态=~CCBStageScene(??1/??_G析构族); decomp文件=CCBStageScene_~CCBStageScenevoid_005100d0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | ev_0690 noinline mechanism: original complete dtor 0x005100d0 size=162 n_diff=128 calls 0x00511630 DestroyGeomObjects before member cleanup; compiler /Ob2 inlines helper, suppressing call/EH shape; #pragma inline_depth(0)/auto_inline(off) restores original call-form (ev_0690, audit §30)."
   },
   "0x00510180": {
    "name": "Reset",
@@ -1038,7 +1039,7 @@
   },
   "0x0050fd00": {
    "name": "CCBStageScene_FD00",
-       "name_note": "地址后缀依据：本条键 0x0050fd00；旧名后缀 `_FD00` 是该偏移/VA 的十六进制低段，仅作地址消歧、无独立语义；保留原名。",
+   "name_note": "地址后缀依据：本条键 0x0050fd00；旧名后缀 `_FD00` 是该偏移/VA 的十六进制低段，仅作地址消歧、无独立语义；保留原名。",
    "evidence_level": "unverified",
    "sig_model": {
     "return": "CCBStageScene *",

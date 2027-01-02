@@ -524,7 +524,8 @@
   "0x0043be30": {
    "evidence_level": "A",
    "flags": [
-    "dtor"
+    "dtor",
+    "noinline"
    ],
    "name": "~UIScene",
    "name_note": "完全形dtor定谳20261121(idalib探针): ①删除式0x43BE10体内call sub_43BE30(D1调用链判据) ②本址体 mov [esi],stru_56ACD8=写UIScene vtable表1(写表身份铁律;表1=已注册vtables[1]槽5=0x43be10~UIScene同表互证) ③后调ReleaseTexture(析构清理语义)④地址相邻(0x43BE10+0x20). sub_43BE30未名→注册~UIScene(定义源; 4d织入剥离). 合成链: vtables槽证据+本定义→??1/??_GUIScene载体",
@@ -535,7 +536,8 @@
     "return": "void",
     "varargs": false
    },
-   "source": "S2槽5战役20261121: 完全形注册(定义源), 复制UIWnd旗舰案模式"
+   "source": "S2槽5战役20261121: 完全形注册(定义源), 复制UIWnd旗舰案模式",
+   "flags_evidence": "ev_0690 noinline mechanism: original complete dtor 0x0043be30 size=79 n_diff=45 calls same-TU helper 0x0043be80 ReleaseTexture before base dtor; compiler /Ob2 inlines helper, suppressing call/EH shape; #pragma inline_depth(0)/auto_inline(off) restores original call-form (ev_0690, audit §30)."
   },
   "0x0043be80": {
    "evidence_level": "unverified",

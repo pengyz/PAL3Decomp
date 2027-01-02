@@ -83,9 +83,10 @@
     "pending": false
    },
    "flags": [
-    "dtor"
+    "dtor",
+    "noinline"
    ],
-   "flags_evidence": "IDA名字形态=~CCBFiveNimbusWindow(??1/??_G析构族); decomp文件=CCBFiveNimbusWindow_~CCBFiveNimbusWindowvoid_00519b60 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
+   "flags_evidence": "IDA名字形态=~CCBFiveNimbusWindow(??1/??_G析构族); decomp文件=CCBFiveNimbusWindow_~CCBFiveNimbusWindowvoid_00519b60 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | ev_0690 noinline mechanism: original complete dtor 0x00519b60 size=79 n_diff=40 calls same-TU helper 0x00519bb0 ResetChildControls before base dtor; compiler /Ob2 inlines helper, suppressing call/EH shape; #pragma inline_depth(0)/auto_inline(off) restores original call-form (ev_0690, audit §30)."
   },
   "0x0043a070": {
    "name": "SetFloatParam",

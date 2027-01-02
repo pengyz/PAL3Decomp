@@ -1036,9 +1036,10 @@
   "0x00519380": {
    "evidence_level": "unverified",
    "flags": [
-    "dtor"
+    "dtor",
+    "noinline"
    ],
-   "flags_evidence": "C8源模型修正20261121: 完全dtor=源析构定义源(体: ClearAttackSequence+~UIListBox基析构); IDB名Release=假名已正名",
+   "flags_evidence": "C8源模型修正20261121: 完全dtor=源析构定义源(体: ClearAttackSequence+~UIListBox基析构); IDB名Release=假名已正名 | ev_0690 noinline mechanism: original complete dtor 0x00519380 size=79 n_diff=40 calls same-TU helper 0x005193d0 ClearAttackSequence before base dtor; compiler /Ob2 inlines helper, suppressing call/EH shape; #pragma inline_depth(0)/auto_inline(off) restores original call-form (ev_0690, audit §30).",
    "name": "~CCBUICtrl",
    "role": "complete_dtor",
    "name_note": " | C8源模型修正20261121: 正名~CCBUICtrl(原Release=完全形假名)",

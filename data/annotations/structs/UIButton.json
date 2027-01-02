@@ -177,9 +177,11 @@
    },
    "role": "complete_dtor",
    "flags": [
-    "dtor"
+    "dtor",
+    "noinline"
    ],
-   "sig_note": "A: complete dtor ~UIButton void(); companion deleting dtor."
+   "sig_note": "A: complete dtor ~UIButton void(); companion deleting dtor.",
+   "flags_evidence": "ev_0690 noinline mechanism: original complete dtor 0x0043a810 size=92 n_diff=44 calls same-TU helper 0x0043ab00 HideAll before base dtor; compiler /Ob2 inlines helper, suppressing call/EH shape; #pragma inline_depth(0)/auto_inline(off) restores original call-form (ev_0690, audit §30)."
   },
   "0x0043a870": {
    "adjudication": "rejected",

@@ -195,9 +195,10 @@
     "pending": false
    },
    "flags": [
-    "dtor"
+    "dtor",
+    "noinline"
    ],
-   "flags_evidence": "IDA名字形态=~CCBControlWindow(??1/??_G析构族); decomp文件=CCBControlWindow_~CCBControlWindowvoid_0051acb0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注)"
+   "flags_evidence": "IDA名字形态=~CCBControlWindow(??1/??_G析构族); decomp文件=CCBControlWindow_~CCBControlWindowvoid_0051acb0 2026-11-17 机械迁移(P0-1-B, 用户裁定: 身份需明确标注) | ev_0690 noinline mechanism: original complete dtor 0x0051acb0 size=79 n_diff=24 calls same-TU helper 0x0051ad00 CheckKeyInput before base dtor; compiler /Ob2 inlines helper, suppressing call/EH shape; #pragma inline_depth(0)/auto_inline(off) restores original call-form (ev_0690, audit §30)."
   },
   "0x0051ad00": {
    "name": "CheckKeyInput",
