@@ -12520,5 +12520,41 @@
       "verdict": "resolved",
       "note": "main authoritative loop L1 1499 S2 252/252 errors 0; compile_baseline refreshed 252/252; docs/AGENTS updated"
     }
+  },
+  {
+    "id": "ev_0698",
+    "subject": "Batch3 ret-N/cc/arity + combat strings",
+    "claim": "12 struct+globals annotation fixes; worktree loop S2 252/252 errors0 L1 1501 (+2 Scene::UIUpdate 0x420150, Actor::CompareModelName 0x538d20; 0 lost); Array/CCBUICtrl reverted",
+    "evidence_refs": [
+      "docs/audit/2026-12-29-annotation-first-cleanup.md §31",
+      "loop_batch3e.log",
+      "data/annotations/structs/Actor.json",
+      "data/annotations/globals.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2027-01-02",
+    "resolved": {
+      "date": "2027-01-02",
+      "verdict": "resolved",
+      "note": "review-batch3 PASS; final loop_batch3g apply 66.7/export 305.0/codegen 213.0/probe 166.1/codegen-post 5.1/match 101.1s; S2 252/252 errors0 match EXIT0 L1 1501 (+2 Scene::UIUpdate 0x420150, Actor::CompareModelName 0x538d20; 0 lost), matched 4416/4682 link0; check_batch3g PASS; audit §31 + CHANGE_LOG updated with 5-entry loading table (0x5a6234..0x5a6244) retained"
+    }
+  },
+  {
+    "id": "ev_0699",
+    "subject": "Batch3 main authoritative loop",
+    "claim": "main merge 92a5c9cb0; loop S2 252/252 errors0 match EXIT0 L1 1501 (+2 Scene::UIUpdate 0x420150, Actor::CompareModelName 0x538d20; 0 lost), matched 4416/4682 link0; apply 67.2/export 303.6/codegen 212.1/probe 176.1/codegen-post 5.7/match 104.2s",
+    "evidence_refs": [
+      "/tmp/main_loop_batch3.log",
+      "docs/audit/2026-12-29-annotation-first-cleanup.md §31"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2027-01-02",
+    "resolved": {
+      "date": "2027-01-02",
+      "verdict": "resolved",
+      "note": "review-batch3 PASS; main authoritative loop assertions satisfied"
+    }
   }
 ]
