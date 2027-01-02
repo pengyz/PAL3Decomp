@@ -12575,5 +12575,22 @@
       "verdict": "resolved",
       "note": "worktree loop_arity2b.log + review-batch-arity2 PASS; main loop /tmp/main_loop_batchA2.log 01:22-01:36; commit fbeee2c70; AGENTS baseline 1501"
     }
+  },
+  {
+    "id": "ev_0701",
+    "subject": "RenderTarget2 non-polymorphic / Batch B rejection",
+    "claim": "RenderTarget2 singleton 0xde8b40 is non-polymorphic: ctor 0x4bf760 writes no vptr, +0 is byte flag (cmp BYTE PTR [esi],bl), 0x56f768 is another class's 48-byte vtable written at +0xC by 0x4c3450; RenderTarget2 4 virtual/ordinal methods are pre-existing misattributions; Batch B tail 0->4 move rejected",
+    "evidence_refs": [
+      "data/annotations/structs/RenderTarget2.json",
+      "data/status/evidence_ledger.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2027-01-03",
+    "resolved": {
+      "date": "2027-01-03",
+      "verdict": "resolved",
+      "note": "review-rendertarget2-layout binary analysis 2027-01-03; Batch B cfcadc225 not merged; worktree reset to main f806d8c54"
+    }
   }
 ]

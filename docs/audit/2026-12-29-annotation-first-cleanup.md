@@ -751,3 +751,9 @@ L1 主动回退 47 是移除脏实现的直接代价，已在主库权威 loop �
 - 验证：`check` PASS（0 new errors/7 warnings；仅预存 [D] FAIL Role/ScriptObj 2 类）。worktree `/tmp/pal3_wt_dtor2` 分支 `batch-arity2` full loop（`loop_arity2b.log`，Python 3.10）：S2 **252/252**、errors 0、match EXIT=0、**L1 1501**（与主库 1501 持平，0 gained/0 lost）、matched 4416/4682、link 0；`review-batch-arity2` 首轮 FAIL 的 4 项（AdvanceToTarget/UpdateMovement 返型、dtor-shaped trio A 证据、TextureLib 过期 source、验证记录）修复后复审 **PASS**。
 - 主库权威 loop（cherry-pick `cd531bece` → `fbeee2c70` 后，`/tmp/main_loop_batchA2.log`）：apply 68.1 / export 317.5 / codegen 226.6 / probe 175.6 / codegen-post 5.3 / match 105.7s；S2 **252/252**、errors 0、match EXIT=0、L1 **1501**（0 gained/0 lost）、matched 4416/4682、link 0；断言全部满足。首次主库 loop 因 Python 3.12 启动失败后遗留的并发 export 导致 apply 失败，确认无残留进程后重跑；不是语义失败。
 - 证据：ev_0700 A/resolved；`data/annotations/structs/{RoleSystem,TextureLib,CEffSParticle,EffBinkNode,EffMultiPassNode,EffObjectPool,PalScriptMgr,ParticleEffect,UI3DModelNode,UICamera}.json`；worktree 日志 `loop_arity2b.log`；主库日志 `/tmp/main_loop_batchA2.log`；commit `fbeee2c70`。残留 advisory：`EffObjectPool 0x4c1490` 同属 deleting-destructor 形状但名称/返回语义仍为 A/confirmed，登记后续债务。
+
+## 33. 2027-01-03 Batch B RenderTarget2 布局提案被证伪（不合并）
+
+- 提案：把 `RenderTarget2._tail_000` 从 +0 移到 +4（长度 4292→4288），以让布局审计无冲突（commit `cfcadc225`，worktree `/tmp/pal3_wt_bool`）。
+- 对抗复核 FAIL（ev_0701 A/resolved）：RenderTarget2 单例 0xde8b40 由 0x4bf760 构造时**不写 vptr**（`mov [eax+0x10],-1; mov BYTE PTR [eax],cl; mov [eax+0xc],0; mov [eax+8],0; ...`），Update/Resolve/Begin 使用 `cmp BYTE PTR [esi],0` → +0 是 byte flag，不是 vfptr；4 个 virtual/ordinal 方法为既有 misattribution；0x56f768 是另一 48 字节对象的 vtable（+0xC 由 0x4c3450 写入），非 RenderTarget2 表。移动 tail 只是掩盖布局审计，无二进制证据、无 L1 收益；复核还发现其 worktree loop 证据为主库根运行（L1 642/matched 3692/4178），不是隔离 worktree loop。
+- 处置：不合并 `cfcadc225`；worktree `/tmp/pal3_wt_bool` 已 reset 到 main `f806d8c54`；证据 ev_0701 入主台账。后续若重审 RenderTarget2，应先处理 4 个虚拟方法归属/表 0x56f768 所有权，再谈字段偏移；+0 保持 byte flag。
