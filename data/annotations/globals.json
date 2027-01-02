@@ -1,4 +1,74 @@
 {
+ "0x005deec0": {
+  "category": "const_data",
+  "name": "aUiCombatStateP",
+  "type": "char[28]",
+  "source": "A: PE .data 0x5deec0 = 'ui\\combat\\state\\ProgBar.tga' (28B incl NUL); pointer table 0x570414/418/41c -> this string; decomp CCBUI::SetupAIWindow GetChildCount/GetChildAt; IDB/globals lacked entry -> extern unresolved",
+  "evidence_level": "A"
+ },
+ "0x005deedc": {
+  "category": "const_data",
+  "name": "aUiCombatStateS_2",
+  "type": "char[32]",
+  "source": "A: PE .data 0x5deedc = 'ui\\combat\\state\\swordbar.tga' (32B capacity); pointer table 0x570410 -> this string; decomp CCBUI::SetupAIWindow GetChildCount",
+  "evidence_level": "A"
+ },
+ "0x005df474": {
+  "category": "const_data",
+  "name": "aUiCombatResult_4",
+  "type": "char[32]",
+  "source": "A: PE .data 0x5df474 = 'ui\\combat\\result\\face\\SLOT.tga' (32B capacity); pointer table 0x570348 -> this string; decomp CCBSkillWindow::Create GetChildCount",
+  "evidence_level": "A"
+ },
+ "0x005df608": {
+  "category": "const_data",
+  "name": "aUiCombatContro_29",
+  "type": "char[48]",
+  "source": "A: PE .data 0x5df608 = 'ui\\combat\\control\\Protect\\ProgressBar.tga' (48B capacity); pointer table 0x5702fc -> this string; decomp CCBMagicWindow::CreateButton GetChildCount",
+  "evidence_level": "A"
+ },
+ "0x005a6234": {
+  "category": "const_data",
+  "name": "g_pszLoadingScreen1",
+  "type": "const char *",
+  "source": "A: PE pointer table 0x5a6234..0x5a6244 -> 0x58b74c 'UI\\Loading\\loading_1.tga'; referenced 0x450855 in UILoadingFrm::InitFullScreen 0x4507f0 -> UIScene::GetChildCount",
+  "evidence_level": "A"
+ },
+ "0x005a6238": {
+  "category": "const_data",
+  "name": "g_pszLoadingScreen2",
+  "type": "const char *",
+  "source": "A: PE pointer table 0x5a6234..0x5a6244 -> 0x58b730 'UI\\Loading\\loading_2.tga'; referenced 0x450865 -> UIScene::GetChildAt",
+  "evidence_level": "A"
+ },
+ "0x005a623c": {
+  "category": "const_data",
+  "name": "g_pszLoadingScreen3",
+  "type": "const char *",
+  "source": "A: PE pointer table 0x5a6234..0x5a6244 -> 0x58b714 'UI\\Loading\\loading_3.tga'; referenced 0x450874/0x450939",
+  "evidence_level": "A"
+ },
+ "0x005a6240": {
+  "category": "const_data",
+  "name": "g_pszLoadingScreen4",
+  "type": "const char *",
+  "source": "A: PE pointer table 0x5a6234..0x5a6244 -> 0x58b6f8 'UI\\Loading\\loading_4.tga' (completes the 5-entry table)",
+  "evidence_level": "A"
+ },
+ "0x005a6244": {
+  "category": "const_data",
+  "name": "g_pszLoadingScreen5",
+  "type": "const char *",
+  "source": "A: PE pointer table 0x5a6234..0x5a6244 -> 0x58b6dc 'UI\\Loading\\loading_5.tga' (completes the 5-entry table)",
+  "evidence_level": "A"
+ },
+ "0x005a665c": {
+  "category": "const_data",
+  "name": "g_szTimeBackgroundPath",
+  "type": "char[20]",
+  "source": "A: PE .data 0x5a665c = 'ui\\scene\\timebk.tga' (20 bytes incl NUL); referenced 0x451184 push 0x5a665c -> UIScene::GetChildCount(0x43fa00) in CJ_FindFile::Create 0x450f90; IDB name String collides with class String in generated C++",
+  "evidence_level": "A"
+ },
  "0x00de54ec": {
   "category": "game_state",
   "name": "unk_DE54EC",

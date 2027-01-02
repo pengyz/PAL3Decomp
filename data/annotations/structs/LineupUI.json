@@ -829,21 +829,26 @@
       "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
     },
     "0x00480450": {
-      "evidence_level": "unverified",
+      "evidence_level": "A",
       "name": "DispatchCmd",
+      "name_note": "2027-01-02: callers push command index and flag (0x480270 push ebx; push edi; mov ecx,esi); body switch(command 0..5) forwards [ebp+0xc] unsigned char flag to button vtable",
       "sig_model": {
         "cc": "thiscall",
         "params": [
           {
-            "name": "bFlag",
+            "name": "nCommand",
             "type": "BOOL"
+          },
+          {
+            "name": "bFlag",
+            "type": "unsigned char"
           }
         ],
         "pending": false,
         "return": "int",
         "varargs": false
       },
-      "sig_note": "2026-11-18 mangle硬真值全量定谳(DispatchCmd): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
+      "sig_note": "2026-11-18 mangle硬真值全量定谳(DispatchCmd): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注 || A 2027-01-02 ret 8; call 0x480270 push ebx, push edi, mov ecx,esi; body v3=[esp+8]/[ebp+0xc] uchar passed to vtable"
     },
     "0x00480530": {
       "evidence_level": "unverified",

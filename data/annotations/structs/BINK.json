@@ -629,20 +629,24 @@
   "0x004517a0": {
    "name": "SetVideoRect",
    "source": "| 签名缺参批量 2026-10-06：ret 8/4=2 参 vs 签名 1——补 1 参（int 占位·nVal 序号惯例） | 回滚 2026-10-06：方向混（渲染丢参族不该补签名——调用缺参侧）",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
     "params": [
      {
+      "type": "tagRECT *",
+      "name": "pRect"
+     },
+     {
       "type": "char",
-      "name": "pData"
+      "name": "bFullScreen"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetVideoRect): int(int,char); 原注解无"
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(SetVideoRect): int(int,char); 原注解无 | A 2027-01-02 ret 8; call 0x4510d3 pushes 1,ecx; body writes 4 DWORDs at pData+0/+4/+8/+12, reads cl [esp+8]"
   }
  }
 }

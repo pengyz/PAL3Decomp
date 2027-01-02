@@ -2603,17 +2603,17 @@
   },
   "0x00538d20": {
    "name": "CompareModelName",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "sig_model": {
     "return": "BOOL",
-    "cc": "thiscall",
+    "cc": "cdecl",
     "params": [
      {
-      "type": "char",
+      "type": "char *",
       "name": "String1"
      },
      {
-      "type": "char",
+      "type": "char *",
       "name": "String2"
      }
     ],
@@ -2621,7 +2621,10 @@
     "pending": false
    },
    "sig_note": "2026-11-18 mangle硬真值全量定谳(CompareModelName): int(int,char *,char *); 原注解2026-11-18 mangle硬真值定谳(HPADPAD): int(cha",
-   "name_note": "[static裁决 20261123] 探针 static_thiscall_adjudicator_20261123 调用点ecx装载实锤=thiscall ABI真值, static标记删除(静态形调用点push实参无ecx=运行期ABI坏). cc=thiscall保留"
+   "name_note": "[A 2027-01-02] call sites 0x538de8/0x53905a/0x5395fb push 2 args + add esp,8, no ECX load; binary ret c3; body strcmp two char*; static cdecl supersedes old thiscall note",
+   "flags": [
+    "static"
+   ]
   },
   "0x005392c0": {
    "name": "ActionEntry_Assign",

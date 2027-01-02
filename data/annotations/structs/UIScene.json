@@ -715,15 +715,25 @@
    "sig_note": "2026-11-18 mangle硬真值全量定谳(CheckMouseHit): int(int,int,int); 原注解无"
   },
   "0x0043fa00": {
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "name": "GetChildCount",
    "sig_model": {
     "cc": "thiscall",
-    "params": [],
+    "params": [
+     {
+      "type": "const char *",
+      "name": "lpString"
+     },
+     {
+      "type": "char",
+      "name": "bFlag"
+     }
+    ],
     "pending": false,
     "return": "int",
     "varargs": false
-   }
+   },
+   "sig_note": "A 2027-01-02 ret 8; callers 0x450860/0x45118b push path+0; body uses lpString and char flag"
   },
   "0x0043fae0": {
    "evidence_level": "A",

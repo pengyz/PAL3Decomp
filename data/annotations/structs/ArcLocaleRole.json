@@ -53,20 +53,15 @@
   },
   "0x005350c0": {
    "name": "GetScreenLeft",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "sig_model": {
     "return": "void",
     "cc": "thiscall",
-    "params": [
-     {
-      "type": "double",
-      "name": "thisa"
-     }
-    ],
+    "params": [],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(GetScreenLeft):"
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(GetScreenLeft): | A 2027-01-02 ret 0; call 0x44fdcf no push; body uses this only"
   },
   "0x0047f930": {
    "name": "HandleKeyInput",

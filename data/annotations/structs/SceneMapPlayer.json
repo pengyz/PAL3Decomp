@@ -132,8 +132,8 @@
     "cc": "thiscall",
     "params": [
      {
-      "type": "int",
-      "name": "nIndex"
+      "type": "NavTileLayer *",
+      "name": "pLayer"
      },
      {
       "type": "const char *",
@@ -144,7 +144,7 @@
     "pending": false
    },
    "source": "moved from RoleSystem: body 0x4207d0 uses SceneMapPlayer vtable slot0, AllocSlotData 0x4202a0, stores m_layer@0x100, and accesses m_tex/m_image offsets; vtable/owner evidence from RoleSystem cleanup and binary body.",
-   "sig_note": "A: body uses SceneMapPlayer vtable slot0 / AllocSlotData 0x4202a0 / m_layer@0x100 / m_tex/m_image offsets; sig_model pending=false per body call/ret evidence."
+   "sig_note": "A: body uses SceneMapPlayer vtable slot0 / AllocSlotData 0x4202a0 / m_layer@0x100 / m_tex/m_image offsets; sig_model pending=false per body call/ret evidence. | A 2027-01-02 param0 assigned to m_layer=(NavTileLayer*) and passed to AllocSlotData which reads +0x98/+0x9c"
   },
   "0x004220f0": {
    "name": "ClearName",

@@ -115,10 +115,16 @@
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
-    "params": [],
+    "params": [
+     {
+      "type": "void *",
+      "name": "pData"
+     }
+    ],
     "varargs": false,
     "pending": false
-   }
+   },
+   "sig_note": "A 2027-01-02 ret 4; decomp v10=[ebp+4] used as (gbMatrix4*)(v10+32)"
   },
   "0x004b8030": {
    "name": "UpdateRenderInfo",

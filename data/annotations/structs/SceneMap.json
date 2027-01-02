@@ -129,13 +129,18 @@
     },
     "0x004202a0": {
       "name": "AllocSlotData",
-      "source": "A: vtable 0x56aad8 slot1; ctor 0x420250 writes 0x56aad8; body allocates m_map (this+0xc) from [esp+0x10]+0x98/+0x9c; caller 0x4207d0 pushes arg",
+      "source": "A: vtable 0x56aad8 slot1; ctor 0x420250 writes 0x56aad8; body allocates m_map (this+0xc) from arg+0x98/+0x9c (NavTileLayer.width/height); caller 0x4207d0 pushes arg (SceneMapPlayer.cpp:14 alloc new(0x750),10 then sub_4202A0(this,v10))",
       "evidence_level": "A",
-      "name_note": "vtable 0x56aad8 3 slots [0x4202f0,0x4202a0,0x420270] (0x56aae4 separate SceneMapPlayer table); decomp param at [esp+0x10] not yet annotated (signature debt, audit §22)",
+      "name_note": "param [esp+0x10] read +0x98/+0x9c = NavTileLayer.width/height (NavTileLayer.json width@0x98,height@0x9c); caller 0x422a8a pushes ebp (nav tile ptr); 0x4207d0 receives NavTileLayer* and passes to AllocSlotData",
       "sig_model": {
         "return": "int",
         "cc": "thiscall",
-        "params": [],
+        "params": [
+          {
+            "type": "NavTileLayer *",
+            "name": "pLayer"
+          }
+        ],
         "varargs": false,
         "pending": false
       }

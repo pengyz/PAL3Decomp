@@ -471,10 +471,10 @@
   },
   "0x00411f60": {
    "name": "UpdateTimers",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "sig_model": {
     "return": "int",
-    "cc": "cdecl",
+    "cc": "thiscall",
     "params": [
      {
       "type": "float",
@@ -484,11 +484,8 @@
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(UpdateTimers): int(int,float); 原注解无",
-   "flags": [
-    "static"
-   ],
-   "name_note": "[static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变"
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(UpdateTimers): int(int,float); 原注解无 || A 2027-01-02 ret 4; callers 0x40c240/40c270/40c2c3/40c2ee push edi, mov ecx,esi (stride 0x2200), so thiscall (this=ScriptSystem slot, dt=float)",
+   "name_note": "this=ScriptSystem slot (stride 0x2200), dt is float arg; 0x411f60 runs a TimerList callback loop"
   },
   "0x004194c0": {
    "name": "UpdateObjects",

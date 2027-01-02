@@ -611,28 +611,20 @@
   },
   "0x004fcd50": {
    "name": "IsTaskValidButNotFinish",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "sig_model": {
     "return": "unsigned char *",
-    "cc": "stdcall",
+    "cc": "thiscall",
     "params": [
      {
       "type": "unsigned char *",
       "name": "result"
-     },
-     {
-      "type": "int",
-      "name": "eTask"
-     },
-     {
-      "type": "int",
-      "name": "nVal"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(IsTaskValidButNotFinish): int(unsigned int *,unsigned int *,int,int); 原注解无"
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(IsTaskValidButNotFinish): int(unsigned int *,unsigned int *,int,int); 原注解无 | A 2027-01-02 call 0x4f8b89 mov ecx,[esi+0x20c]; push edi; ret 4 => thiscall 1 arg; eTask/nVal unused"
   },
   "0x004fcda0": {
    "name": "IsTaskExist",
@@ -769,16 +761,12 @@
      {
       "type": "int",
       "name": "n"
-     },
-     {
-      "type": "int",
-      "name": "nSub"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
+   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending,  | A 2027-01-02 ret 4=1 stack arg; body uses this only; drop nSub",
    "name_note": " | REF修复20261120: it→int (同条目兄弟参数int直证+参数名n任务索引语义, N1拼写病)"
   },
   "0x004fd3d0": {

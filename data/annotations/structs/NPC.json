@@ -237,24 +237,15 @@
   },
   "0x00517ac0": {
    "name": "HandleAIMessage",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "sig_model": {
     "return": "char",
     "cc": "thiscall",
-    "params": [
-     {
-      "type": "int",
-      "name": "thisa"
-     },
-     {
-      "type": "int",
-      "name": "nVal"
-     }
-    ],
+    "params": [],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(HandleAIMessage): int(char,int,int); 原注解无"
+   "sig_note": "2026-11-18 mangle硬真值全量定谳(HandleAIMessage): int(char,int,int); 原注解无 | A 2027-01-02 ret 0; call 0x51643e sets ecx, no push; body uses this only"
   },
   "0x0040f9e0": {
    "name": "LoadFromStream",
@@ -287,7 +278,7 @@
    "sig_model": {
     "return": "void",
     "cc": "cdecl",
-"params": [
+    "params": [
      {
       "type": "int",
       "name": "v1"

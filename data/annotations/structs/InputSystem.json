@@ -32,10 +32,10 @@
   },
   "0x0041c540": {
    "name": "ProcessMouse",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "sig_model": {
     "return": "void",
-    "cc": "cdecl",
+    "cc": "thiscall",
     "params": [
      {
       "type": "int",
@@ -45,10 +45,7 @@
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ProcessMouse): ",
-   "flags": [
-    "static"
-   ],
+   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ProcessMouse):  | A 2027-01-02 ret 4; call 0x41c51f push ecx; mov ecx,esi; body uses ecx as this",
    "name_note": "[static迁移 20261123] static:true字段退役→flags(发射唯一决策源=flags), 语义不变"
   },
   "0x00410360": {
