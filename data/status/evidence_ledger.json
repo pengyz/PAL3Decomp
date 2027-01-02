@@ -12392,5 +12392,133 @@
       "verdict": "resolved",
       "note": "UI review must-fix all closed; review-ui-family final PASS; final tree worktree loop11 + main loop S2 252/252 errors0 L1 1490; 0x4461F0 carrier retained; ev_0692 contradicted"
     }
+  },
+  {
+    "id": "ev_0694",
+    "subject": "complete-dtor noinline batch 2 (18 dtors)",
+    "claim": "18 complete dtors marked noinline: UIListBox 0x43dd10, UIScene 0x43be30, UIPushButton 0x4407c0, UIProgressBar 0x43f970, CCBControlWindow 0x51acb0, CCBItemWindow 0x51a3b0, CCBMagicWindow 0x51b690, CCBUICtrl 0x519380, CCBFiveNimbusWindow 0x519b60, UIButton 0x43a810, UIMap 0x4411d0, UIRoleDialog 0x4a1410, UI3DCtrl 0x439130, CCBStageScene 0x5100d0, UISceneMap 0x450090, RoleCameraCtrl 0x450ad0, SceneMapPlayer 0x420450, UIEmote 0x44e5e0. Original complete dtors call same-TU helper; /Ob2 inlines helper; noinline restores call/EH shape. Worktree full loop: S2 252/252, errors 0, L1 1490->1499 (+9: UIScene/UIListBox/UIProgressBar/UIPushButton/CCBUICtrl/CCBFiveNimbusWindow/CCBItemWindow/CCBControlWindow/CCBMagicWindow dtors), 0 lost, matched 4416/4682, link 0.",
+    "evidence_refs": [
+      "data/annotations/structs/UIListBox.json",
+      "docs/audit/2026-12-29-annotation-first-cleanup.md",
+      "data/status/s4_diff_detail.json"
+    ],
+    "authority": "A",
+    "status": "contradicted",
+    "created": "2027-01-02",
+    "resolved": {
+      "date": "2027-01-02",
+      "verdict": "contradicted",
+      "note": "review-dtor-noinline2 FAIL: 4/18 no-op (UIRoleDialog/UISceneMap/RoleCameraCtrl/UIEmote), 3 cross-TU claims wrong; corrected by ev_0695 (14 effective flags)"
+    }
+  },
+  {
+    "id": "ev_0695",
+    "subject": "complete-dtor noinline batch 2 corrected (14 effective)",
+    "claim": "14 complete dtors marked noinline after dropping 4 no-op entries (UIRoleDialog/UISceneMap/RoleCameraCtrl/UIEmote); 9 L1 gains (UIScene/UIListBox/UIProgressBar/UIPushButton/CCBUICtrl/CCBFiveNimbusWindow/CCBItemWindow/CCBControlWindow/CCBMagicWindow), 5 partials improved (UIButton/UIMap/UI3DCtrl/CCBStageScene/SceneMapPlayer); worktree loop2b S2 252/252, errors 0, L1 1490->1499, matched 4416/4682, link 0; check PASS; tests/test_noinline_flag.py 3 passed; expected L1 assertion failure recorded.",
+    "evidence_refs": [
+      "data/annotations/structs/UIListBox.json",
+      "data/annotations/structs/UIScene.json",
+      "data/annotations/structs/UIPushButton.json",
+      "data/annotations/structs/UIProgressBar.json",
+      "data/annotations/structs/CCBControlWindow.json",
+      "data/annotations/structs/CCBItemWindow.json",
+      "data/annotations/structs/CCBMagicWindow.json",
+      "data/annotations/structs/CCBUICtrl.json",
+      "data/annotations/structs/CCBFiveNimbusWindow.json",
+      "data/annotations/structs/UIButton.json",
+      "data/annotations/structs/UIMap.json",
+      "data/annotations/structs/UI3DCtrl.json",
+      "data/annotations/structs/CCBStageScene.json",
+      "data/annotations/structs/SceneMapPlayer.json",
+      "data/annotations/structs/UIRoleDialog.json",
+      "data/annotations/structs/UISceneMap.json",
+      "data/annotations/structs/RoleCameraCtrl.json",
+      "data/annotations/structs/UIEmote.json",
+      "docs/audit/2026-12-29-annotation-first-cleanup.md",
+      "data/annotations/CHANGE_LOG.md",
+      "/tmp/pal3_wt_bool/loop_dtor_noinline2b.log",
+      "/tmp/test_noinline_flag.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2027-01-02",
+    "resolved": {
+      "date": "2027-01-02",
+      "verdict": "resolved",
+      "note": "evidence refs completed by ev_0696 (final loop2c + s4_diff_detail + prior flags_evidence preserved)"
+    }
+  },
+  {
+    "id": "ev_0696",
+    "subject": "complete-dtor noinline batch 2 final evidence (14 effective, 4 no-op)",
+    "claim": "14 complete dtors noinline; 4 no-op entries restored to main (UIRoleDialog 0x4a1410, UISceneMap 0x450090, RoleCameraCtrl 0x450ad0, UIEmote 0x44e5e0); prior flags_evidence preserved and appended for 10 entries; helpers corrected; final worktree full loop2d: apply 70.1/export 331.8/codegen 250.1/probe 203.0/codegen-post 5.9/match 103.4s, S2 252/252, errors 0, L1 1499 (+9), matched 4416/4682, link 0, expected L1 1490 assertion failure recorded; loop2b/2c earlier had same L1 1499; check PASS; tests 3 passed; n_diff/partials cited from s4_diff_detail.",
+    "evidence_refs": [
+      "data/annotations/structs/UIListBox.json",
+      "data/annotations/structs/UIScene.json",
+      "data/annotations/structs/UIPushButton.json",
+      "data/annotations/structs/UIProgressBar.json",
+      "data/annotations/structs/CCBControlWindow.json",
+      "data/annotations/structs/CCBItemWindow.json",
+      "data/annotations/structs/CCBMagicWindow.json",
+      "data/annotations/structs/CCBUICtrl.json",
+      "data/annotations/structs/CCBFiveNimbusWindow.json",
+      "data/annotations/structs/UIButton.json",
+      "data/annotations/structs/UIMap.json",
+      "data/annotations/structs/UI3DCtrl.json",
+      "data/annotations/structs/CCBStageScene.json",
+      "data/annotations/structs/SceneMapPlayer.json",
+      "data/annotations/structs/UIRoleDialog.json",
+      "data/annotations/structs/UISceneMap.json",
+      "data/annotations/structs/RoleCameraCtrl.json",
+      "data/annotations/structs/UIEmote.json",
+      "docs/audit/2026-12-29-annotation-first-cleanup.md",
+      "data/annotations/CHANGE_LOG.md",
+      "data/status/s4_diff_detail.json",
+      "/tmp/pal3_wt_bool/loop_dtor_noinline2b.log",
+      "/tmp/pal3_wt_bool/loop_dtor_noinline2c.log",
+      "/tmp/test_noinline_flag.log",
+      "/tmp/pal3_wt_bool/loop_dtor_noinline2d.log"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2027-01-02",
+    "resolved": {
+      "date": "2027-01-02",
+      "verdict": "resolved",
+      "note": "worktree final tree validated; main authoritative loop recorded in ev_0697 (L1 1499)"
+    }
+  },
+  {
+    "id": "ev_0697",
+    "subject": "complete-dtor noinline batch 2 main authoritative loop (L1 1499)",
+    "claim": "main authoritative loop after cherry-pick 427577d7e: apply 71.2/export 386.3/codegen 260.5/probe 201.1/codegen-post 6.0/match 113.6s; S2 252/252, errors 0, match EXIT=0, L1 1499 (+9 vs 1490), matched 4416/4682, link 0; codegen-post known-red tolerated (compile_baseline 249/249 stale; refreshed to 252/252 deliberately, no real regression); L1/S2 assertions satisfied.",
+    "evidence_refs": [
+      "data/annotations/structs/UIListBox.json",
+      "data/annotations/structs/UIScene.json",
+      "data/annotations/structs/UIPushButton.json",
+      "data/annotations/structs/UIProgressBar.json",
+      "data/annotations/structs/CCBControlWindow.json",
+      "data/annotations/structs/CCBItemWindow.json",
+      "data/annotations/structs/CCBMagicWindow.json",
+      "data/annotations/structs/CCBUICtrl.json",
+      "data/annotations/structs/CCBFiveNimbusWindow.json",
+      "data/annotations/structs/UIButton.json",
+      "data/annotations/structs/UIMap.json",
+      "data/annotations/structs/UI3DCtrl.json",
+      "data/annotations/structs/CCBStageScene.json",
+      "data/annotations/structs/SceneMapPlayer.json",
+      "docs/audit/2026-12-29-annotation-first-cleanup.md",
+      "data/annotations/CHANGE_LOG.md",
+      "/tmp/main_loop_dtor_noinline2.log",
+      "data/status/compile_baseline.json"
+    ],
+    "authority": "A",
+    "status": "resolved",
+    "created": "2027-01-02",
+    "resolved": {
+      "date": "2027-01-02",
+      "verdict": "resolved",
+      "note": "main authoritative loop L1 1499 S2 252/252 errors 0; compile_baseline refreshed 252/252; docs/AGENTS updated"
+    }
   }
 ]
