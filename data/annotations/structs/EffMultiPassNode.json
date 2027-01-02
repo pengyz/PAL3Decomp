@@ -34,18 +34,14 @@
     "cc": "thiscall",
     "params": [
      {
-      "type": "void *",
-      "name": null
-     },
-     {
-      "type": "char",
+      "type": "unsigned int",
       "name": null
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(BeginNextPass):"
+   "sig_note": "2027-01-03 body: scalar-deleting-destructor shape (writes vptr 0x56f704, frees task array, test BYTE PTR [esp+8],1, conditional operator delete(this), mov eax,esi, ret 4); arg is delete-flags unsigned int, not pointer. Name/return-type conflict pre-existing; debt."
   },
   "0x004c2030": {
    "name": "_adjustor_c",

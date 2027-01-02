@@ -1739,20 +1739,15 @@
   },
   "0x0042e6c0": {
    "name": "CmdRoleMoveDirect",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
-    "params": [
-     {
-      "type": "unsigned __int8",
-      "name": "pData"
-     }
-    ],
+    "params": [],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(CmdRoleMoveDirect): int(int,int); 原注解2026-11-18 mangle硬真值定谳(HH): int(int); 原注"
+   "sig_note": "2027-01-03 RET+body: ret 0 stack args; pData unused; callers no stack push."
   },
   "0x0042fcc0": {
    "name": "PopScript",

@@ -129,7 +129,7 @@
   "0x004ba510": {
    "name": "LoadSceneFile",
    "_misattrib_evidence": "max_offset=362828>class_size=200",
-   "evidence_level": "unverified",
+   "evidence_level": "A",
    "sig_model": {
     "return": "int",
     "cc": "thiscall",
@@ -137,16 +137,12 @@
      {
       "type": "const char *",
       "name": "pszName"
-     },
-     {
-      "type": "const char *",
-      "name": "pszName2"
      }
     ],
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, "
+   "sig_note": "2027-01-03 RET+body: ret 4 = one stack arg const char*; second pszName2 unused."
   },
   "0x004bc790": {
    "name": "~ParticleEffect",

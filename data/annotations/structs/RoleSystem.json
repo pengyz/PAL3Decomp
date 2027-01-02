@@ -2355,8 +2355,11 @@
     },
     "0x00411e00": {
       "name": "ApplyMoveStep",
-      "evidence_level": "unverified",
-      "lvars_source": " | L-VAR 2026-11-12 R2类(asm寄存器别名): reg_EAX = (ulong)(&reg_ESI[..].m_fSpeed + 2) 取址惯例存地址, 下标写 [1]/[2]=元素——真值指针槽(unsigned long*), C2109/C2106 x9 消 | 移除 2026-11-12: 重导出后 Hex-Rays 已自洽(reg_EAX 零出现, gbVec3D pB 真型出现)——F83 reg_ 族系 codegen stage5 注入伪名,属留批 F 深水区, 非 lvars 可修",
+      "evidence_level": "A",
+      "lvars": {
+        "reg_EAX": "gbVec3D *"
+      },
+      "lvars_source": " | L-VAR 2026-11-12 R2类(asm寄存器别名): reg_EAX = (ulong)(&reg_ESI[..].m_fSpeed + 2) 取址惯例存地址, 下标写 [1]/[2]=元素——真值指针槽(unsigned long*), C2109/C2106 x9 消 | 移除 2026-11-12: 重导出后 Hex-Rays 已自洽(reg_EAX 零出现, gbVec3D pB 真型出现)——F83 reg_ 族系 codegen stage5 注入伪名,属留批 F 深水区, 非 lvars 可修 | L-VAR 2027-01-03 复现: decomp _EAX = &_ESI->m_vTargetRotation; _EAX->x/.y/.z 三处成员写 + UpdateMovement(_ESI,_EAX) 传址 = 真值 gbVec3D*, 但 stage5 F83 因 _EAX 赋值降为 unsigned long reg_EAX ⇒ C2664 传参失配; lvars reg_EAX=gbVec3D* 恢复真型(stage5 指针 cast 保位)",
       "sig_model": {
         "return": "void",
         "cc": "thiscall",
@@ -2364,24 +2367,12 @@
           {
             "type": "double",
             "name": "fInput"
-          },
-          {
-            "type": "int",
-            "name": "nVal"
-          },
-          {
-            "type": "float",
-            "name": "fVal"
-          },
-          {
-            "type": "char",
-            "name": "bCollide"
           }
         ],
         "varargs": false,
         "pending": false
       },
-      "sig_note": "2026-11-18 mangle X解码歧义修正: void参数→void*(mangle X在参数区=不透明4字节slot)。2026-11-18 mangle硬真值全量定谳(ApplyMoveStep):"
+      "sig_note": "2027-01-03 RET+body: ret 8 = one double stack arg; body uses fInput; nVal/fVal/bCollide unused."
     },
     "0x00412a90": {
       "name": "MoveToTile",
@@ -2431,20 +2422,15 @@
     },
     "0x00413850": {
       "name": "AdvanceToTarget",
-      "evidence_level": "unverified",
+      "evidence_level": "A",
       "sig_model": {
-        "return": "double",
+        "return": "int",
         "cc": "thiscall",
-        "params": [
-          {
-            "type": "double",
-            "name": "fDelta"
-          }
-        ],
+        "params": [],
         "varargs": false,
         "pending": false
       },
-      "sig_note": "2026-11-18 mangle硬真值全量定谳(AdvanceToTarget): int(double,double); 原注解无",
+      "sig_note": "2027-01-03 RET+body: ret 0 stack args; 5 exits set integer eax (mov eax,1 / xor eax,eax); callers push no args and test eax; return int. Params [] per ret0/callers (old mangle truth int(double,double) conflicts).",
       "lvars": {
         "reg_EBX": "gbVec3D *",
         "reg_EDI": "float *"
@@ -2453,24 +2439,20 @@
     },
     "0x00414350": {
       "name": "UpdateMovement",
-      "evidence_level": "unverified",
+      "evidence_level": "A",
       "sig_model": {
-        "return": "double",
+        "return": "int",
         "cc": "thiscall",
         "params": [
           {
-            "type": "double",
-            "name": "result"
-          },
-          {
             "type": "gbVec3D *",
-            "name": "pB"
+            "name": null
           }
         ],
         "varargs": false,
         "pending": false
       },
-      "sig_note": "2026-11-18 IDB类型+RET判据双证定谳(?X垃圾清除后重建)。2026-11-18 mangle解码器?X垃圾参数发现——sig_model标记pending, ",
+      "sig_note": "2027-01-03 RET+body: ret 4 = one stack pointer arg; 3 exits set eax to 1/1/0 and callers test eax => return int; decomp first arg used as pointer 13x.",
       "name_note": "#432 正名：UpdateMovement_4350→UpdateMovement；地址 0x00414350，原语义已由函数体/调用点证据确认，去地址后缀。二进制证据见 #432 doc §2。"
     },
     "0x004150c0": {

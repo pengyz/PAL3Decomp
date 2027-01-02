@@ -165,7 +165,7 @@
    "name_note": "可见性过滤搜索",
    "sig_model": {
     "return": "float *",
-    "cc": "cdecl",
+    "cc": "thiscall",
     "params": [
      {
       "type": "float *",
@@ -175,7 +175,7 @@
     "varargs": false,
     "pending": false
    },
-   "sig_note": "2026-11-18 mangle硬真值全量定谳(FindVisible): int(float *,float *); 原注解无"
+   "sig_note": "2027-01-03 RET+call-site: ret 4 = thiscall one stack float*; caller 0x41dd94 sets ecx and pushes pMat."
   },
   "0x004230d0": {
    "name": "FindNearestTarget",
